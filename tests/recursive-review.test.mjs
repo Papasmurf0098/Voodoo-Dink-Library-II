@@ -1,0 +1,87 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
+const { entries } = read('../data/drinks.json');
+const audit = read('../data/flavor-audit.json');
+const byId = new Map(entries.map(x => [x.id,x]));
+test('new profile reviews have a dated evidence ledger and exact coverage, not blanket date changes', () => {
+  const ledger = read('../audits/recursive-review.json');
+  const latest = new Map(ledger.reviews.map(row => [row.id,row]));
+  assert.equal(ledger.totalRecords, entries.length);
+  assert.ok(latest.size >= 6);
+  assert.equal(audit.recursiveReview.reviewedRecords, latest.size);
+  for (const entry of entries) {
+    const row = latest.get(entry.id);
+    assert.equal(entry.research.flavorCheck.checkedAt, row?.checkedAt ?? '2026-10-03', entry.id);
+    if (!row) continue;
+    assert.equal(entry.research.reviewedAt, row.checkedAt);
+    assert.ok(['corrected','verified','partial','unresolved'].includes(row.outcome));
+    assert.ok(row.before.tasting && row.after.tasting);
+    assert.deepEqual(row.after.tasting, entry.tasting);
+    assert.ok(row.sources.length && row.remainingUncertainty, row.id);
+    for (const source of row.sources) {
+      assert.equal(source.accessed, row.checkedAt);
+      assert.ok(source.supports);
+      assert.ok(entry.research.sources.some(s => s.url === source.url && s.accessed === source.accessed));
+    }
+  }
+});
+test('first wine batch has stronger vintage or cuvee-specific evidence and no invented strength', () => {
+  for (const id of ['belle-glos-clark-telephone','sterling-vintners','terrazas','opera-prima','boneshaker','3-finger-jack']) {
+    const item = byId.get(id);
+    assert.ok(item.research.reviewedAt >= '2026-12-22', id);
+    assert.equal(item.strength.abv, undefined, id);
+    assert.ok(item.research.flavorCheck.evidenceUrls.length);
+    assert.ok(!item.tasting.aroma.some(t => /unverified reference/i.test(t)));
+    assert.equal(item.pairings.restaurant.length, 2);
+  }
+  assert.match(byId.get('belle-glos-clark-telephone').tasting.aroma.join(' '), /cranberry/i);
+  assert.match(byId.get('sterling-vintners').tasting.finish, /dry/i);
+  assert.match(byId.get('terrazas').tasting.aroma.join(' '), /violet/i);
+  assert.match(byId.get('opera-prima').tasting.flavor.join(' '), /lychee/i);
+  assert.match(byId.get('boneshaker').tasting.aroma.join(' '), /cocoa/i);
+  assert.match(byId.get('3-finger-jack').tasting.finish, /long/i);
+});
+
+test('second spirit batch resolves missing sensory stages without assigning uncertain venue expressions', () => {
+  const ids = ['iron-smoke-straight-bourbon-whiskey','widow-jane-lucky-thirteen','cynar-70-proof','corazon-tequila-blanco','ghost-blanco-tequila'];
+  for (const id of ids) {
+    const item = byId.get(id);
+    assert.equal(item.research.reviewedAt >= '2026-12-23', true, id);
+    assert.equal(item.pairings.restaurant.length, 2, id);
+    assert.ok(item.research.flavorCheck.evidenceUrls.length, id);
+  }
+  assert.match(byId.get(ids[0]).tasting.finish, /applewood/i);
+  assert.match(byId.get(ids[1]).tasting.finish, /oak/i);
+  assert.ok(!byId.get(ids[1]).tags.includes('roasted peanut'));
+  assert.equal(byId.get(ids[1]).strength.confirmation, 'label-required');
+  assert.match(byId.get(ids[2]).tasting.finish, /caramel/i);
+  assert.match(byId.get(ids[3]).research.profileLevel, /single estate/i);
+  const ghost = byId.get(ids[4]);
+  assert.match(ghost.tasting.aroma.join(' '), /agave/i);
+  assert.match(ghost.research.profileLevel, /blanco/i);
+  assert.equal(ghost.strength.confirmation, 'label-required');
+  assert.match(ghost.research.ambiguityStatus, /expression/i);
+  assert.ok(!ghost.research.caveats.some(s=>/unflavored Blanco and Ghost Spicy/i.test(s)));
+});
+
+test('every whiskey and spirit record has individual fresh evidence and unresolved identities remain truthful', () => {
+ const ledger = read('../audits/recursive-review.json');
+ const rows = new Map(ledger.reviews.map(r=>[r.id,r]));
+ const spirits = entries.filter(x=>['Whiskey','Spirit'].includes(x.family));
+ assert.equal(spirits.length,265);
+ for(const d of spirits){
+   const r=rows.get(d.id);
+   assert.ok(r, d.id);
+   assert.ok(r.checkedAt>='2026-12-23',d.id);
+   assert.ok(r.sources.every(x=>x.accessed===r.checkedAt), d.id);
+   assert.ok(r.remainingUncertainty,d.id);
+   assert.deepEqual(r.after.tasting,d.tasting,d.id);
+   if(r.outcome==='unresolved')assert.equal(d.research.confidence,'Low',d.id);
+ }
+ for(const id of ['james-e-pepper-1776-straight-rye','james-e-pepper-1776-bourbon']) assert.equal(byId.get(id).strength.abv,50);
+ assert.equal(byId.get('old-charter-oak-chinkapin-oak').strength.proof,93);
+ assert.equal(byId.get('whistlepig-piggyback-6-year-rye').strength.abv,48.28);
+ assert.equal(byId.get('luxardo-amaretto-di-saschira').strength.confirmation,'label-required');
+});

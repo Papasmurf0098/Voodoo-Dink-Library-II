@@ -84,3 +84,11 @@ Keyboard: `/` focuses search, `R` opens a random profile, and `Escape` closes an
 Open **Saved → Back up saved** to download all saved profiles, including entries hidden by filters. **Restore saved** accepts that JSON file and adds known profiles to the current collection. It never replaces or clears existing saves. Legacy IDs map to canonical profiles; unknown IDs are counted as unavailable. Files over 256 KB, malformed files, and unsupported backup versions are rejected before any saved data changes.
 
 Favorites, recent history, and density/sort preferences remain local to the browser. Backup files contain saved profile IDs and the export date, not recent history or research data. If the browser blocks storage, the current session stays usable and shows a persistent notice. Share links contain only the selected profile, not your Saved/Recent scope or search filters.
+
+## December 22 recursive profile review
+
+The new item-by-item review starts with six wine profiles. See [the review ledger](audits/recursive-review.json) for each source, exact reference vintage/cuvée, prior claims, corrected fields, and remaining questions. The active catalog retains its 359 records (358 distinct profiles), IDs, original source records and local saved-profile compatibility. The earlier October audit remains the all-record baseline; the new ledger is not a claim that all profiles have been reverified in December.
+
+**December 23 checkpoint:** 11 of 359 stored records reviewed (11 of 358 distinct profiles). The second batch covers five spirits. All reviewed records have fresh source links and reference scope; venue identity remains conditional where needed. Publication is being grouped into larger batches; this working checkpoint is not a live release.
+
+**December 23 spirits audit complete (working release):** every whiskey and spirit record has a fresh individual review, 265 stored records (264 distinct; one legacy alias), with 126 corrections, 128 verified references, one partial and ten unresolved identities/compositions. Six wines are also reviewed (271 of 359 records total). See the detailed dated ledger for evidence, reference scope and unresolved label checks. These results are not a venue stock or firsthand tasting verification. Remaining audit: 30 wines, 33 cocktails, 13 beers, one RTD, two mocktails, seven soft drinks and two waters.

@@ -7,6 +7,7 @@ const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
 const payload = JSON.parse(read('data/drinks.json'));
 const food = JSON.parse(read('data/food.json'));
+const reviewDates = new Map(JSON.parse(read('audits/recursive-review.json')).reviews.map(row=>[row.id,row.checkedAt]));
 const entries = normalizeCatalog(payload);
 const base = { query: '', family: 'All', category: 'All', confidence: 'All', scope: 'all', favorites: new Set(), recent: [], dish: '', flavor: '', menu: '' };
 const find = (id) => entries.find((entry) => entry.id === id);
@@ -23,7 +24,7 @@ test('catalog copies match and duplicate keeps a legacy route', () => {
 
 test('every record has scoped evidence, a review date and a strength qualification', () => {
   for (const entry of payload.entries) {
-    assert.ok(['2026-09-06', '2026-09-07', '2026-09-18', '2026-10-03'].includes(entry.research.reviewedAt), entry.id);
+    assert.ok(reviewDates.has(entry.id) ? entry.research.reviewedAt === reviewDates.get(entry.id) : ['2026-09-06', '2026-09-07', '2026-09-18', '2026-10-03'].includes(entry.research.reviewedAt), entry.id);
     assert.ok(entry.research.tastingBasis, entry.id);
     assert.ok(entry.research.sources.length, entry.id);
     assert.ok(entry.strength.confirmation, entry.id);

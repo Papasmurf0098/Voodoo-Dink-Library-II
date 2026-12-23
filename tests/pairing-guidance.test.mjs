@@ -5,6 +5,7 @@ import { pairingGuidance, profileGuidance } from '../js/pairing-guidance.js';
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
 const { entries } = read('../data/drinks.json');
 const report = read('../data/flavor-audit.json');
+const reviewDates = new Map(read('../audits/recursive-review.json').reviews.map(row=>[row.id,row.checkedAt]));
 const get = (id) => entries.find((entry) => entry.id === id);
 
 test('audit accounts for every record without claiming fresh verification of inherited evidence', () => {
@@ -15,7 +16,7 @@ test('audit accounts for every record without claiming fresh verification of inh
   assert.ok(Object.keys(report.counts.evidenceStatuses).length > 1, 'source evidence and unresolved cases remain distinguished');
   for (const row of report.profiles) {
     const entry = get(row.id);
-    assert.equal(entry.research.flavorCheck.checkedAt, '2026-10-03');
+    assert.equal(entry.research.flavorCheck.checkedAt, reviewDates.get(entry.id) ?? '2026-10-03');
     assert.equal(row.flavorEvidence, entry.research.flavorCheck.status);
     assert.equal(row.pairingCount, entry.pairings.restaurant.length);
     assert.equal(row.pairingCautionCount, entry.pairings.restaurant.reduce((sum, pair) => sum + pairingGuidance(entry, pair).length, 0));
