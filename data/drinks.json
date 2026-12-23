@@ -48065,24 +48065,27 @@
           "citrus"
         ],
         "flavor": [
-          "Rounded fruit character; specific palate fruits are not separately named"
+          "Lychee",
+          "light sweetness"
         ],
-        "body": "Delicate bubbles and a rounded palate.",
-        "finish": "Crisp, refreshing close."
+        "body": "Fresh and effervescent; body not separately specified.",
+        "finish": "No separate finish stated in the Brut technical sheet."
       },
       "pairings": {
         "restaurant": [
           {
             "dishId": "frenchmen-fried-oysters",
             "name": "Frenchmen Fried Oysters",
-            "reason": "For the stated reference Champagne or sparkling wine, bubbles offer a contrast to the fried coating; the dish adds honeydew and green-goddess flavors.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "If Brut is poured, the bubbles can cut through fried oysters; fruit notes may echo the honeydew accompaniment.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true
           },
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "For the stated reference, freshness and bubbles offer a contrast to the creamy egg; caviar supplies a savory accent. This is an editorial suggestion.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The fresh bubbles contrast with the creamy egg while caviar adds a savory accent.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true
           }
         ]
       },
@@ -48095,15 +48098,22 @@
         "Rounded fruit character; specific palate fruits are not separately named"
       ],
       "research": {
-        "reviewedAt": "2026-10-03",
+        "reviewedAt": "2026-12-22",
         "confidence": "Medium",
-        "profileLevel": "Product-specific reference",
-        "ambiguityStatus": "Brut is a conditional interpretation of the broad Opera Prima listing; confirm label. Direct source fetch timed out.",
+        "profileLevel": "Brut cuvée reference",
+        "ambiguityStatus": "The broad Opera Prima menu name does not establish Brut versus another cuvée. Confirm the exact bottle.",
         "caveats": [
-          "Vintage/release not stated on the restaurant menu.",
-          "Brut is a conditional interpretation of the broad Opera Prima listing; confirm label. Direct source fetch timed out."
+          "The broad Opera Prima menu name does not establish Brut versus another cuvée. Confirm the exact bottle."
         ],
         "sources": [
+          {
+            "url": "https://garciacarrionusa.com/wp-content/uploads/2024/09/Opera-Prima-SparklingSPARKLING-WINE-OPERA-PRIMA_Part2.pdf",
+            "title": "García Carrión Opera Prima Brut technical sheet",
+            "type": "producer technical sheet",
+            "supports": "Brut Macabeo/Airén reference: pear and citrus aromas, lychee palate, fresh bubbles, slight sweetness. Reference strength/sugar not asserted as venue facts.",
+            "accessed": "2026-12-22",
+            "accessStatus": "retrieved"
+          },
           {
             "url": "https://civusa.garciacarrion.com/wine-type/op-brut-sparkling/",
             "title": "Opera Prima Brut Sparkling",
@@ -48128,16 +48138,20 @@
           }
         ],
         "sourceTypesConsulted": [
+          "producer technical sheet",
           "producer",
           "venue"
         ],
-        "tastingBasis": "Published reference descriptions, not a tasting of the venue pour. Exact bottle and vintage are unconfirmed. Brut is a conditional interpretation of the broad Opera Prima listing; confirm label. Direct source fetch timed out.",
-        "resolution": "Fresh indexed producer note confirms pear/citrus aromas, delicate bubbles, rounded palate, crisp finish. Direct fetch timed out; indexed source read only.",
-        "conflictsFound": "Vintage/release not stated on the restaurant menu.",
+        "tastingBasis": "Published brut cuvée reference. Aroma, palate and finish are distinguished where documented; not a tasting of the venue pour.",
+        "resolution": "Retrieved the branded Brut sheet directly; added the lychee palate and light sweetness and removed unsupported finish precision.",
+        "conflictsFound": "The broad Opera Prima menu name does not establish Brut versus another cuvée. Confirm the exact bottle.",
         "flavorCheck": {
-          "checkedAt": "2026-10-03",
-          "status": "primary-indexed-reference",
-          "summary": "Fresh indexed producer note confirms pear/citrus aromas, delicate bubbles, rounded palate, crisp finish. Direct fetch timed out; indexed source read only."
+          "checkedAt": "2026-12-22",
+          "status": "primary-reference-reverified",
+          "summary": "Retrieved the branded Brut sheet directly; added the lychee palate and light sweetness and removed unsupported finish precision.",
+          "evidenceUrls": [
+            "https://garciacarrionusa.com/wp-content/uploads/2024/09/Opera-Prima-SparklingSPARKLING-WINE-OPERA-PRIMA_Part2.pdf"
+          ]
         }
       },
       "sourceRecord": {
@@ -48223,8 +48237,8 @@
         "availability": "Menu listing; current stock not confirmed"
       },
       "pairingReview": {
-        "reviewedAt": "2026-10-03",
-        "basis": "Editorial suggestions conditional on the stated reference bottling and listed dish preparation. Venue bottle, vintage and current menu availability are not confirmed by this flavor pass. These are not restaurant endorsements or tested guarantees.",
+        "reviewedAt": "2026-12-22",
+        "basis": "Editorial sensory matches using the cited reference and existing dish components, not restaurant endorsements or tested guarantees. Dish evidence and availability have not been rechecked.",
         "conditional": true,
         "rulesCheckedAt": "2026-09-18"
       }
@@ -51957,31 +51971,35 @@
       },
       "tasting": {
         "aroma": [
-          "Conditional, unverified reference: Blackberry",
-          "Conditional, unverified reference: cherry",
-          "Conditional, unverified reference: boysenberry"
+          "Cranberry",
+          "raspberry preserves",
+          "clove",
+          "cedar",
+          "baking spice"
         ],
         "flavor": [
-          "Conditional, unverified reference: Dark berries",
-          "Conditional, unverified reference: cocoa",
-          "Conditional, unverified reference: baking spice"
+          "Ripe cherry",
+          "cranberry",
+          "blueberry pastry"
         ],
-        "body": "Conditional, unverified reference: Rich and full for Pinot Noir.",
-        "finish": "Conditional, unverified reference: Dark fruit and cocoa linger."
+        "body": "Rich, animated texture (2018 reference).",
+        "finish": "Warm, structured close."
       },
       "pairings": {
         "restaurant": [
           {
             "dishId": "mushroom",
             "name": "Mushroom “Bolognese”",
-            "reason": "If the bottle shows the earlier unverified berry reference, fruit could contrast with savory mushrooms and Grana Padano. Primary sensory confirmation is still missing.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The red-berry fruit contrasts with the savory mushrooms and Grana Padano.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true
           },
           {
             "dishId": "roast-chicken",
             "name": "Brick Oven Roasted Chicken",
-            "reason": "If the bottle shows the earlier unverified rich, spiced reference, it could accompany roasted chicken and bourbon jus. These sensory assumptions require confirmation.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Rich fruit and baking-spice aromas can complement the roast chicken and bourbon jus.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true
           }
         ]
       },
@@ -51996,15 +52014,22 @@
         "Conditional, unverified reference: baking spice"
       ],
       "research": {
-        "reviewedAt": "2026-10-03",
-        "confidence": "Low",
-        "profileLevel": "Product-specific reference",
-        "ambiguityStatus": "Producer identity checked; primary tasting note could not be retrieved. Earlier sensory descriptors remain conditional and have not been independently confirmed in this pass.",
+        "reviewedAt": "2026-12-22",
+        "confidence": "Medium",
+        "profileLevel": "2018 vintage reference",
+        "ambiguityStatus": "Venue vintage is unknown; the 2018 reference does not establish the poured bottle.",
         "caveats": [
-          "Vintage/release not stated on the restaurant menu.",
-          "Producer identity checked; primary tasting note could not be retrieved. Earlier sensory descriptors remain conditional and have not been independently confirmed in this pass."
+          "Venue vintage is unknown; the 2018 reference does not establish the poured bottle."
         ],
         "sources": [
+          {
+            "url": "https://belleglos.com/wp-content/uploads/sites/6/2019/12/2018-Belle-Glos-Clark-Telephone-Pinot-Noir-Tech-Sheet.pdf",
+            "title": "Belle Glos Clark & Telephone Pinot Noir 2018 technical sheet",
+            "type": "producer technical sheet",
+            "supports": "Santa Maria Valley identity and vintage-specific nose, palate, texture and finish.",
+            "accessed": "2026-12-22",
+            "accessStatus": "retrieved"
+          },
           {
             "url": "https://www.wineexpress.com/belle-glos-2022-pinot-noir-clark-telephone-vineyard-santa-maria-valley-magnum-1-5l",
             "title": "Belle Glos 2022 Pinot Noir, Clark & Telephone Vineyard ...",
@@ -52029,16 +52054,20 @@
           }
         ],
         "sourceTypesConsulted": [
+          "producer technical sheet",
           "merchant or independent tasting",
           "venue"
         ],
-        "tastingBasis": "Published reference descriptions, not a tasting of the venue pour. Exact bottle and vintage are unconfirmed. Producer identity checked; primary tasting note could not be retrieved. Earlier sensory descriptors remain conditional and have not been independently confirmed in this pass.",
-        "resolution": "Current producer confirms Clark & Telephone identity and Santa Maria Valley, but sensory sheet unavailable and legacy URL 404. Retain earlier sensory notes only as conditional unverified reference.",
-        "conflictsFound": "Vintage/release not stated on the restaurant menu.",
+        "tastingBasis": "Published 2018 vintage reference. Aroma, palate and finish are distinguished where documented; not a tasting of the venue pour.",
+        "resolution": "Retrieved the producer’s 2018 technical sheet. Replaced inherited unsupported blackberry, boysenberry and cocoa with the documented red-fruit, spice and berry-pastry profile.",
+        "conflictsFound": "Venue vintage is unknown; the 2018 reference does not establish the poured bottle.",
         "flavorCheck": {
-          "checkedAt": "2026-10-03",
-          "status": "identity-only-sensory-unresolved",
-          "summary": "Current producer confirms Clark & Telephone identity and Santa Maria Valley, but sensory sheet unavailable and legacy URL 404. Retain earlier sensory notes only as conditional unverified reference."
+          "checkedAt": "2026-12-22",
+          "status": "primary-reference-reverified",
+          "summary": "Retrieved the producer’s 2018 technical sheet. Replaced inherited unsupported blackberry, boysenberry and cocoa with the documented red-fruit, spice and berry-pastry profile.",
+          "evidenceUrls": [
+            "https://belleglos.com/wp-content/uploads/sites/6/2019/12/2018-Belle-Glos-Clark-Telephone-Pinot-Noir-Tech-Sheet.pdf"
+          ]
         }
       },
       "sourceRecord": {
@@ -52110,8 +52139,8 @@
         "availability": "Menu listing; current stock not confirmed"
       },
       "pairingReview": {
-        "reviewedAt": "2026-10-03",
-        "basis": "Editorial suggestions conditional on the stated reference bottling and listed dish preparation. Venue bottle, vintage and current menu availability are not confirmed by this flavor pass. These are not restaurant endorsements or tested guarantees.",
+        "reviewedAt": "2026-12-22",
+        "basis": "Editorial sensory matches using the cited reference and existing dish components, not restaurant endorsements or tested guarantees. Dish evidence and availability have not been rechecked.",
         "conditional": true,
         "rulesCheckedAt": "2026-09-18"
       }
@@ -52135,30 +52164,36 @@
       },
       "tasting": {
         "aroma": [
-          "Plum",
-          "blackberry"
+          "Dried red berries",
+          "orange zest",
+          "coriander"
         ],
         "flavor": [
-          "Dark fruit",
-          "vanilla",
-          "gentle oak"
+          "Red berry concentrate",
+          "toasted wood",
+          "earthy spice",
+          "clove",
+          "cardamom",
+          "coffee"
         ],
-        "body": "Merchant reference: velvety texture and balanced acidity; body is not specified.",
-        "finish": "Merchant reference: lingering; no separate finish flavor specified."
+        "body": "Body not separately rated in the 2022 blind tasting.",
+        "finish": "Soft-textured, dry finish."
       },
       "pairings": {
         "restaurant": [
           {
             "dishId": "ribeye",
             "name": "Cajun Ribeye",
-            "reason": "The merchant reference’s plum, blackberry and velvety texture offer an accompaniment to marbled beef and bourbon jus; tannin firmness is not documented.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The reference’s red berries and toasted spice can accompany marbled beef and bourbon jus; chile butter may intensify perceived heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true
           },
           {
             "dishId": "burger",
             "name": "Voodoo Smash Burger",
-            "reason": "The merchant reference’s dark fruit and vanilla offer contrast to beef and cheddar; pickles add tang. A firmly structured palate is not assumed.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Red fruit, earthy spice and oak offer contrast to beef and cheddar, alongside the tangy pickles.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true
           }
         ]
       },
@@ -52173,15 +52208,30 @@
         "gentle oak"
       ],
       "research": {
-        "reviewedAt": "2026-10-03",
-        "confidence": "Low",
-        "profileLevel": "Product-specific reference",
-        "ambiguityStatus": "Fresh merchant read only; producer confirmation and venue vintage remain outstanding.",
+        "reviewedAt": "2026-12-22",
+        "confidence": "Medium",
+        "profileLevel": "2022 blind-tasting reference",
+        "ambiguityStatus": "Venue vintage and producer tasting sheet remain unconfirmed; the 2022 independent review is a reference.",
         "caveats": [
-          "Vintage/release not stated on the restaurant menu.",
-          "Fresh merchant read only; producer confirmation and venue vintage remain outstanding."
+          "Venue vintage and producer tasting sheet remain unconfirmed; the 2022 independent review is a reference."
         ],
         "sources": [
+          {
+            "url": "https://www.wineenthusiast.com/buying-guide/sterling-2022-vintners-collection-merlot-california/",
+            "title": "Wine Enthusiast: Sterling Vintner’s Collection Merlot 2022 (July 2025)",
+            "type": "published tasting reference",
+            "supports": "Vintage-specific firsthand blind tasting: nose, palate, supple dry finish.",
+            "accessed": "2026-12-22",
+            "accessStatus": "retrieved"
+          },
+          {
+            "url": "https://www.wineenthusiast.com/buying-guide/sterling-2021-vintners-collection-merlot-california/",
+            "title": "Wine Enthusiast: Sterling Vintner’s Collection Merlot 2021",
+            "type": "published tasting reference",
+            "supports": "Separate vintage has dried cherry, prune, coffee, toasted wood and chalkier tannins; demonstrates vintage variation.",
+            "accessed": "2026-12-22",
+            "accessStatus": "retrieved"
+          },
           {
             "url": "https://www.purdyswine.com/product/sterling-vineyards-vintners-collection-california-merlot/",
             "title": "Buy Sterling Vineyards Vintner's Collection California Merlot",
@@ -52206,16 +52256,21 @@
           }
         ],
         "sourceTypesConsulted": [
+          "published tasting reference",
           "merchant or independent tasting",
           "venue"
         ],
-        "tastingBasis": "Published reference descriptions, not a tasting of the venue pour. Exact bottle and vintage are unconfirmed. Fresh merchant read only; producer confirmation and venue vintage remain outstanding.",
-        "resolution": "Merchant sensory paragraph supports plum/blackberry/oak/vanilla and velvety balanced acidity; no producer confirmation found. Retain merchant reference explicitly.",
-        "conflictsFound": "Vintage/release not stated on the restaurant menu.",
+        "tastingBasis": "Published 2022 blind-tasting reference. Aroma, palate and finish are distinguished where documented; not a tasting of the venue pour.",
+        "resolution": "Replaced an undated merchant description with a 2022 independent blind-tasting profile. The 2021 review documents different tannin and fruit character; do not merge the references or assign precise body.",
+        "conflictsFound": "Venue vintage and producer tasting sheet remain unconfirmed; the 2022 independent review is a reference.",
         "flavorCheck": {
-          "checkedAt": "2026-10-03",
-          "status": "secondary-reference-only",
-          "summary": "Merchant sensory paragraph supports plum/blackberry/oak/vanilla and velvety balanced acidity; no producer confirmation found. Retain merchant reference explicitly."
+          "checkedAt": "2026-12-22",
+          "status": "reference-reverified",
+          "summary": "Replaced an undated merchant description with a 2022 independent blind-tasting profile. The 2021 review documents different tannin and fruit character; do not merge the references or assign precise body.",
+          "evidenceUrls": [
+            "https://www.wineenthusiast.com/buying-guide/sterling-2022-vintners-collection-merlot-california/",
+            "https://www.wineenthusiast.com/buying-guide/sterling-2021-vintners-collection-merlot-california/"
+          ]
         }
       },
       "sourceRecord": {
@@ -52283,8 +52338,8 @@
         "availability": "Menu listing; current stock not confirmed"
       },
       "pairingReview": {
-        "reviewedAt": "2026-10-03",
-        "basis": "Editorial suggestions conditional on the stated reference bottling and listed dish preparation. Venue bottle, vintage and current menu availability are not confirmed by this flavor pass. These are not restaurant endorsements or tested guarantees.",
+        "reviewedAt": "2026-12-22",
+        "basis": "Editorial sensory matches using the cited reference and existing dish components, not restaurant endorsements or tested guarantees. Dish evidence and availability have not been rechecked.",
         "conditional": true,
         "rulesCheckedAt": "2026-09-18"
       }
@@ -52308,30 +52363,34 @@
       },
       "tasting": {
         "aroma": [
-          "Conditional, unverified reference: Plum",
-          "Conditional, unverified reference: raspberry",
-          "Conditional, unverified reference: light flowers"
+          "Raspberry",
+          "cherry",
+          "violet",
+          "pepper",
+          "hints of vanilla and coconut"
         ],
         "flavor": [
-          "Conditional, unverified reference: Ripe red and black fruit",
-          "Conditional, unverified reference: fresh fruit acidity"
+          "Fresh fruit",
+          "bright acidity"
         ],
-        "body": "Conditional, unverified reference: Medium-bodied, youthful and rounded.",
-        "finish": "Conditional, unverified reference: Fresh plum and berry fruit."
+        "body": "Soft, rounded mouthfeel (2012 reference); weight not specified.",
+        "finish": "No separately documented finish in the 2012 sheet."
       },
       "pairings": {
         "restaurant": [
           {
             "dishId": "ribeye",
             "name": "Cajun Ribeye",
-            "reason": "If the served Altos del Plata shows the earlier unverified fruit reference, it could contrast with beef and bourbon jus. Primary tasting evidence and tannin structure remain unconfirmed.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The reference’s rounded fruit and fresh acidity offer contrast to beef and bourbon jus.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true
           },
           {
             "dishId": "burger",
             "name": "Voodoo Smash Burger",
-            "reason": "If the served Altos del Plata shows the earlier unverified fruit reference, it could accompany beef and cheddar; pickles add contrast. Body and tannin structure require confirmation.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Red fruit and acidity can accompany the beef and cheddar; pickles add their own tang.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true
           }
         ]
       },
@@ -52345,15 +52404,30 @@
         "Conditional, unverified reference: fresh fruit acidity"
       ],
       "research": {
-        "reviewedAt": "2026-10-03",
-        "confidence": "Low",
-        "profileLevel": "Product-specific reference",
-        "ambiguityStatus": "Tasting source could not be read; inherited sensory notes are conditional and independently unverified. Confirm Altos del Plata versus other Terrazas lines.",
+        "reviewedAt": "2026-12-22",
+        "confidence": "Medium",
+        "profileLevel": "2012 Altos del Plata reference",
+        "ambiguityStatus": "Confirm actual Altos del Plata label and vintage. The 2012 reference is historical; 2014 shows darker fruits and toasted notes.",
         "caveats": [
-          "Vintage/release not stated on the restaurant menu.",
-          "Tasting source could not be read; inherited sensory notes are conditional and independently unverified. Confirm Altos del Plata versus other Terrazas lines."
+          "Confirm actual Altos del Plata label and vintage. The 2012 reference is historical; 2014 shows darker fruits and toasted notes."
         ],
         "sources": [
+          {
+            "url": "https://www1.mhusa.com/files/media/838terz5204_altos_malbec_2012_ss.pdf",
+            "title": "Moët Hennessy USA: Altos del Plata Malbec 2012 technical sheet",
+            "type": "importer technical sheet",
+            "supports": "Exact Altos del Plata 2012 identity, aromatic descriptors, acidity and mouthfeel.",
+            "accessed": "2026-12-22",
+            "accessStatus": "retrieved"
+          },
+          {
+            "url": "https://www.winequest.com/wineinsight/winesheets/276138-ADPMC20141.pdf",
+            "title": "Altos del Plata Malbec 2014 branded technical sheet, distributor-hosted",
+            "type": "producer technical sheet (distributor-hosted)",
+            "supports": "Separate 2014 vintage: plum, berries, toast and white pepper; fresh fruit taste, slight oak toast.",
+            "accessed": "2026-12-22",
+            "accessStatus": "retrieved"
+          },
           {
             "url": "https://williamsburgwine.com/product/terrazes-altos-del-plata-malbec/",
             "title": "Terrazas Altos del Plata Malbec",
@@ -52378,16 +52452,22 @@
           }
         ],
         "sourceTypesConsulted": [
+          "importer technical sheet",
+          "producer technical sheet (distributor-hosted)",
           "merchant or independent tasting",
           "venue"
         ],
-        "tastingBasis": "Published reference descriptions, not a tasting of the venue pour. Exact bottle and vintage are unconfirmed. Tasting source could not be read; inherited sensory notes are conditional and independently unverified. Confirm Altos del Plata versus other Terrazas lines.",
-        "resolution": "Original cited merchant blocked by Anubis; official Altos del Plata sensory source not found. Earlier notes retained only as unverified conditional reference.",
-        "conflictsFound": "Vintage/release not stated on the restaurant menu.",
+        "tastingBasis": "Published 2012 altos del plata reference. Aroma, palate and finish are distinguished where documented; not a tasting of the venue pour.",
+        "resolution": "Recovered a vintage-specific importer sheet for the exact Altos del Plata line, rather than Reserva. A separate 2014 branded sheet supports a darker fruit profile for that vintage; no blended vintage claim.",
+        "conflictsFound": "Confirm actual Altos del Plata label and vintage. The 2012 reference is historical; 2014 shows darker fruits and toasted notes.",
         "flavorCheck": {
-          "checkedAt": "2026-10-03",
-          "status": "sensory-source-inaccessible",
-          "summary": "Original cited merchant blocked by Anubis; official Altos del Plata sensory source not found. Earlier notes retained only as unverified conditional reference."
+          "checkedAt": "2026-12-22",
+          "status": "reference-reverified",
+          "summary": "Recovered a vintage-specific importer sheet for the exact Altos del Plata line, rather than Reserva. A separate 2014 branded sheet supports a darker fruit profile for that vintage; no blended vintage claim.",
+          "evidenceUrls": [
+            "https://www1.mhusa.com/files/media/838terz5204_altos_malbec_2012_ss.pdf",
+            "https://www.winequest.com/wineinsight/winesheets/276138-ADPMC20141.pdf"
+          ]
         }
       },
       "sourceRecord": {
@@ -52458,8 +52538,8 @@
         "availability": "Menu listing; current stock not confirmed"
       },
       "pairingReview": {
-        "reviewedAt": "2026-10-03",
-        "basis": "Editorial suggestions conditional on the stated reference bottling and listed dish preparation. Venue bottle, vintage and current menu availability are not confirmed by this flavor pass. These are not restaurant endorsements or tested guarantees.",
+        "reviewedAt": "2026-12-22",
+        "basis": "Editorial sensory matches using the cited reference and existing dish components, not restaurant endorsements or tested guarantees. Dish evidence and availability have not been rechecked.",
         "conditional": true,
         "rulesCheckedAt": "2026-09-18"
       }
@@ -52483,29 +52563,34 @@
       },
       "tasting": {
         "aroma": [
-          "Specific aromas not separated in indexed producer note"
+          "Cocoa",
+          "blackberry"
         ],
         "flavor": [
-          "Concentrated dark fruit",
+          "Blueberry",
+          "blackberry",
+          "black pepper",
           "vanilla",
-          "spice"
+          "warm spice"
         ],
-        "body": "Bold and concentrated in the indexed producer reference.",
-        "finish": "Finish is not separately specified in indexed producer text."
+        "body": "Full-bodied, dense fruit (2021 reference).",
+        "finish": "Silky finish; no separate finish flavor or length specified."
       },
       "pairings": {
         "restaurant": [
           {
             "dishId": "ribeye",
             "name": "Cajun Ribeye",
-            "reason": "The indexed producer reference’s concentrated dark fruit and spice offer an accompaniment to marbled beef and bourbon jus; tannin intensity is not established.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Concentrated dark fruit and peppery spice can stand alongside marbled beef and bourbon jus; take chile heat into account.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true
           },
           {
             "dishId": "burger",
             "name": "Voodoo Smash Burger",
-            "reason": "The indexed producer reference’s dark fruit and bold concentration offer contrast to beef and cheddar; pickles add tang. Tannin firmness is not asserted.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The dense dark-berry character and vanilla spice contrast with savory beef and cheddar.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true
           }
         ]
       },
@@ -52520,15 +52605,22 @@
         "spice"
       ],
       "research": {
-        "reviewedAt": "2026-10-03",
+        "reviewedAt": "2026-12-22",
         "confidence": "Medium",
-        "profileLevel": "Product-specific reference",
-        "ambiguityStatus": "Indexed legacy producer text was read; direct URL redirects to a portfolio with no Boneshaker note. Venue vintage and current formulation are not confirmed.",
+        "profileLevel": "2021 vintage reference",
+        "ambiguityStatus": "Exact venue vintage and label remain unconfirmed.",
         "caveats": [
-          "Vintage/release not stated on the restaurant menu.",
-          "Indexed legacy producer text was read; direct URL redirects to a portfolio with no Boneshaker note. Venue vintage and current formulation are not confirmed."
+          "Exact venue vintage and label remain unconfirmed."
         ],
         "sources": [
+          {
+            "url": "https://castelnau.co.uk/wine/download/570/boneshaker-zinfandel",
+            "title": "Boneshaker Old Vine Zinfandel 2021 branded technical sheet (Castelnau-hosted)",
+            "type": "producer technical sheet (distributor-hosted)",
+            "supports": "2021 Lodi Zinfandel: nose, palate, full body, silky finish; vintage-specific ABV not assigned to venue.",
+            "accessed": "2026-12-22",
+            "accessStatus": "retrieved"
+          },
           {
             "url": "https://www.reversewinesnob.com/boneshaker-zinfandel",
             "title": "Boneshaker Zinfandel - Full-Tilt Taste",
@@ -52553,16 +52645,20 @@
           }
         ],
         "sourceTypesConsulted": [
+          "producer technical sheet (distributor-hosted)",
           "merchant or independent tasting",
           "venue"
         ],
-        "tastingBasis": "Published reference descriptions, not a tasting of the venue pour. Exact bottle and vintage are unconfirmed. Indexed legacy producer text was read; direct URL redirects to a portfolio with no Boneshaker note. Venue vintage and current formulation are not confirmed.",
-        "resolution": "Indexed producer supports concentrated dark fruit/vanilla/spice and bold profile; direct page now redirects to portfolio without Boneshaker. Plum/licorice/warm finish not documented in primary note.",
-        "conflictsFound": "Vintage/release not stated on the restaurant menu.",
+        "tastingBasis": "Published 2021 vintage reference. Aroma, palate and finish are distinguished where documented; not a tasting of the venue pour.",
+        "resolution": "Recovered complete branded 2021 technical sheet in place of an indexed legacy snippet. Added stage-specific cocoa, blackberry, blueberry, pepper and silky finish.",
+        "conflictsFound": "Exact venue vintage and label remain unconfirmed.",
         "flavorCheck": {
-          "checkedAt": "2026-10-03",
-          "status": "primary-indexed-reference",
-          "summary": "Indexed producer supports concentrated dark fruit/vanilla/spice and bold profile; direct page now redirects to portfolio without Boneshaker. Plum/licorice/warm finish not documented in primary note."
+          "checkedAt": "2026-12-22",
+          "status": "primary-reference-reverified",
+          "summary": "Recovered complete branded 2021 technical sheet in place of an indexed legacy snippet. Added stage-specific cocoa, blackberry, blueberry, pepper and silky finish.",
+          "evidenceUrls": [
+            "https://castelnau.co.uk/wine/download/570/boneshaker-zinfandel"
+          ]
         }
       },
       "sourceRecord": {
@@ -52635,8 +52731,8 @@
         "availability": "Menu listing; current stock not confirmed"
       },
       "pairingReview": {
-        "reviewedAt": "2026-10-03",
-        "basis": "Editorial suggestions conditional on the stated reference bottling and listed dish preparation. Venue bottle, vintage and current menu availability are not confirmed by this flavor pass. These are not restaurant endorsements or tested guarantees.",
+        "reviewedAt": "2026-12-22",
+        "basis": "Editorial sensory matches using the cited reference and existing dish components, not restaurant endorsements or tested guarantees. Dish evidence and availability have not been rechecked.",
         "conditional": true,
         "rulesCheckedAt": "2026-09-18"
       }
@@ -53024,30 +53120,33 @@
       },
       "tasting": {
         "aroma": [
-          "Specific aromas not separately defined in the producer launch note"
+          "Specific nose descriptors not separately established"
         ],
         "flavor": [
-          "2016 reference: black cherry",
-          "blackberry",
-          "cassis",
-          "charred oak"
+          "Cherry",
+          "blackcurrant",
+          "earth",
+          "charred oak",
+          "black pepper"
         ],
-        "body": "Producer describes the line as smooth and full-bodied; exact vintage tannin is unconfirmed.",
-        "finish": "Finish is not separately specified in producer releases."
+        "body": "Bold mouthfeel and noticeable acidity (2020 reference); exact tannin firmness not reported.",
+        "finish": "Long-lasting close."
       },
       "pairings": {
         "restaurant": [
           {
             "dishId": "ribeye",
             "name": "Cajun Ribeye",
-            "reason": "The 2016 reference’s black cherry, blackberry and charred oak suggest an accompaniment to beef and bourbon jus. The current line is described as full-bodied; exact vintage tannin is unconfirmed.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The reference’s dark fruits, earthy character and toasted oak complement the beef and bourbon jus; chile butter can increase perceived heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true
           },
           {
             "dishId": "burger",
             "name": "Voodoo Smash Burger",
-            "reason": "Reference dark fruit and the line’s full-bodied style offer an accompaniment to beef and cheddar; pickles add contrast. No exact tannin firmness is assumed.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Blackcurrant, cherry and charred oak contrast with the beef and cheddar; pickles add brightness.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true
           }
         ]
       },
@@ -53063,15 +53162,30 @@
         "charred oak"
       ],
       "research": {
-        "reviewedAt": "2026-10-03",
+        "reviewedAt": "2026-12-22",
         "confidence": "Medium",
-        "profileLevel": "Product-specific reference",
-        "ambiguityStatus": "Detailed tasting reference is producer-issued 2016 vintage launch material; current venue vintage is not established.",
+        "profileLevel": "2020 vintage reference",
+        "ambiguityStatus": "Current venue vintage is unknown; select the 2020 tasting as a reference, not a combined or actual-pour claim.",
         "caveats": [
-          "Vintage/release not stated on the restaurant menu.",
-          "Detailed tasting reference is producer-issued 2016 vintage launch material; current venue vintage is not established."
+          "Current venue vintage is unknown; select the 2020 tasting as a reference, not a combined or actual-pour claim."
         ],
         "sources": [
+          {
+            "url": "https://vinumlector.com/wp-content/uploads/2023/01/Three-Finger-Jack-East-Side-Ridge-Cabernet-Sauvignon-2020.pdf",
+            "title": "Vinum Lector: Three Finger Jack East Side Ridge Cabernet Sauvignon 2020 sheet",
+            "type": "distributor technical sheet",
+            "supports": "2020 vintage palate: fruit, earth, oak, pepper, acidity and lingering finish. Nose not separated.",
+            "accessed": "2026-12-22",
+            "accessStatus": "retrieved"
+          },
+          {
+            "url": "https://www.delicato.com/press/delicato-family-wines-launches-three-finger-jack-east-side-ridge-cabernet-sauvignon/",
+            "title": "Delicato launch release for 2016 East Side Ridge Cabernet Sauvignon",
+            "type": "producer",
+            "supports": "Historical 2016 palate overlaps cherry, blackberry, cassis and charred oak; not a venue vintage.",
+            "accessed": "2026-12-22",
+            "accessStatus": "retrieved"
+          },
           {
             "url": "https://www.finewineandgoodspirits.com/three-finger-jack-cabernet-sauvignon-lodi/product/000098769",
             "title": "Three Finger Jack Cabernet Sauvignon Lodi",
@@ -53096,16 +53210,22 @@
           }
         ],
         "sourceTypesConsulted": [
+          "distributor technical sheet",
+          "producer",
           "merchant or independent tasting",
           "venue"
         ],
-        "tastingBasis": "Published reference descriptions, not a tasting of the venue pour. Exact bottle and vintage are unconfirmed. Detailed tasting reference is producer-issued 2016 vintage launch material; current venue vintage is not established.",
-        "resolution": "Producer-issued 2019 launch release describes 2016 East Side Ridge: black cherry/blackberry/cassis/charred oak. 2026 producer release corroborates smooth full body; no primary coffee/pepper support.",
-        "conflictsFound": "Vintage/release not stated on the restaurant menu.",
+        "tastingBasis": "Published 2020 vintage reference. Aroma, palate and finish are distinguished where documented; not a tasting of the venue pour.",
+        "resolution": "Retrieved a 2020 distributor technical sheet with a specific palate and finish and confirmed the 2016 producer release directly. Replaced the older indexed-only reference without assigning aroma or venue vintage.",
+        "conflictsFound": "Current venue vintage is unknown; select the 2020 tasting as a reference, not a combined or actual-pour claim.",
         "flavorCheck": {
-          "checkedAt": "2026-10-03",
-          "status": "primary-indexed-reference",
-          "summary": "Producer-issued 2019 launch release describes 2016 East Side Ridge: black cherry/blackberry/cassis/charred oak. 2026 producer release corroborates smooth full body; no primary coffee/pepper support."
+          "checkedAt": "2026-12-22",
+          "status": "reference-reverified",
+          "summary": "Retrieved a 2020 distributor technical sheet with a specific palate and finish and confirmed the 2016 producer release directly. Replaced the older indexed-only reference without assigning aroma or venue vintage.",
+          "evidenceUrls": [
+            "https://vinumlector.com/wp-content/uploads/2023/01/Three-Finger-Jack-East-Side-Ridge-Cabernet-Sauvignon-2020.pdf",
+            "https://www.delicato.com/press/delicato-family-wines-launches-three-finger-jack-east-side-ridge-cabernet-sauvignon/"
+          ]
         }
       },
       "sourceRecord": {
@@ -53180,8 +53300,8 @@
         "availability": "Menu listing; current stock not confirmed"
       },
       "pairingReview": {
-        "reviewedAt": "2026-10-03",
-        "basis": "Editorial suggestions conditional on the stated reference bottling and listed dish preparation. Venue bottle, vintage and current menu availability are not confirmed by this flavor pass. These are not restaurant endorsements or tested guarantees.",
+        "reviewedAt": "2026-12-22",
+        "basis": "Editorial sensory matches using the cited reference and existing dish components, not restaurant endorsements or tested guarantees. Dish evidence and availability have not been rechecked.",
         "conditional": true,
         "rulesCheckedAt": "2026-09-18"
       }
@@ -63943,6 +64063,13 @@
       "checkedAt": "2026-10-03",
       "scope": "Every record evaluated in category reviews. Source accessibility, reference release and recipe evidence vary; this is not a firsthand tasting or venue inventory verification. See audits/2026-10-03 for per-record evidence and limitations.",
       "report": "data/flavor-audit.json"
+    },
+    "recursiveReview": {
+      "checkedAt": "2026-12-22",
+      "reviewedRecords": 6,
+      "remainingRecords": 353,
+      "ledger": "audits/recursive-review.json",
+      "scope": "The October category review remains the all-record baseline. Only these ledger records received new evidence checks."
     }
   }
 }

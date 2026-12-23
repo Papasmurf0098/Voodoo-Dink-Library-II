@@ -7,11 +7,11 @@
     "distinctProfiles": 358,
     "pairings": 696,
     "unpaired": 11,
-    "lowConfidenceProfiles": 37,
+    "lowConfidenceProfiles": 34,
     "evaluatedRecords": 359,
     "evidenceStatuses": {
       "independently-reverified-reference": 80,
-      "reference-reverified": 44,
+      "reference-reverified": 47,
       "source-checked-identity-unresolved": 3,
       "conditional-reference-reverified": 37,
       "source-checked-partial-evidence": 2,
@@ -20,12 +20,9 @@
       "source-checked-partial-reference": 64,
       "identity-only-reference": 1,
       "conditional-expression-reference": 2,
-      "primary-reference-reverified": 26,
-      "primary-indexed-reference": 4,
+      "primary-reference-reverified": 29,
       "primary-reference-identity-unresolved": 3,
-      "identity-only-sensory-unresolved": 1,
-      "secondary-reference-only": 1,
-      "sensory-source-inaccessible": 1,
+      "primary-indexed-reference": 1,
       "recipe-and-menu-source-check": 25,
       "menu-source-check": 8,
       "conditional-reference-reviewed": 12,
@@ -6551,19 +6548,19 @@
     {
       "id": "opera-prima",
       "duplicateOf": null,
-      "flavorEvidence": "primary-indexed-reference",
-      "evidenceBasis": "Product-specific reference",
+      "flavorEvidence": "primary-reference-reverified",
+      "evidenceBasis": "Brut cuvée reference",
       "corrections": [
         "tasting.flavor",
         "tasting.body",
         "tasting.finish",
-        "pairings.restaurant reasons"
+        "pairings.restaurant reasons",
+        "Retrieved the branded Brut sheet directly; added the lychee palate and light sweetness and removed unsupported finish precision."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 2,
       "openQuestions": [
-        "Brut is a conditional interpretation of the broad Opera Prima listing; confirm label. Direct source fetch timed out.",
-        "Confirm venue cuvée and vintage; reference vintages are not bottle verification."
+        "The broad Opera Prima menu name does not establish Brut versus another cuvée. Confirm the exact bottle."
       ]
     },
     {
@@ -6943,81 +6940,76 @@
     {
       "id": "belle-glos-clark-telephone",
       "duplicateOf": null,
-      "flavorEvidence": "identity-only-sensory-unresolved",
-      "evidenceBasis": "Product-specific reference",
-      "corrections": [
-        "tasting.aroma",
-        "tasting.flavor",
-        "tasting.body",
-        "tasting.finish",
-        "pairings.restaurant reasons"
-      ],
-      "pairingCount": 2,
-      "pairingCautionCount": 2,
-      "openQuestions": [
-        "Producer identity checked; primary tasting note could not be retrieved. Earlier sensory descriptors remain conditional and have not been independently confirmed in this pass.",
-        "Independent re-verification of the retained tasting evidence is outstanding.",
-        "Producer identity checked; primary tasting note could not be retrieved. Earlier sensory descriptors remain conditional and have not been independently confirmed in this pass.",
-        "Confirm venue cuvée and vintage; reference vintages are not bottle verification."
-      ]
-    },
-    {
-      "id": "sterling-vintners",
-      "duplicateOf": null,
-      "flavorEvidence": "secondary-reference-only",
-      "evidenceBasis": "Product-specific reference",
-      "corrections": [
-        "tasting.body",
-        "tasting.finish",
-        "pairings.restaurant reasons"
-      ],
-      "pairingCount": 2,
-      "pairingCautionCount": 3,
-      "openQuestions": [
-        "Fresh merchant read only; producer confirmation and venue vintage remain outstanding.",
-        "Fresh merchant read only; producer confirmation and venue vintage remain outstanding.",
-        "Confirm venue cuvée and vintage; reference vintages are not bottle verification."
-      ]
-    },
-    {
-      "id": "terrazas",
-      "duplicateOf": null,
-      "flavorEvidence": "sensory-source-inaccessible",
-      "evidenceBasis": "Product-specific reference",
+      "flavorEvidence": "primary-reference-reverified",
+      "evidenceBasis": "2018 vintage reference",
       "corrections": [
         "tasting.aroma",
         "tasting.flavor",
         "tasting.body",
         "tasting.finish",
         "pairings.restaurant reasons",
-        "research.sources type: retailer, not producer"
+        "Retrieved the producer’s 2018 technical sheet. Replaced inherited unsupported blackberry, boysenberry and cocoa with the documented red-fruit, spice and berry-pastry profile."
+      ],
+      "pairingCount": 2,
+      "pairingCautionCount": 2,
+      "openQuestions": [
+        "Venue vintage is unknown; the 2018 reference does not establish the poured bottle."
+      ]
+    },
+    {
+      "id": "sterling-vintners",
+      "duplicateOf": null,
+      "flavorEvidence": "reference-reverified",
+      "evidenceBasis": "2022 blind-tasting reference",
+      "corrections": [
+        "tasting.body",
+        "tasting.finish",
+        "pairings.restaurant reasons",
+        "Replaced an undated merchant description with a 2022 independent blind-tasting profile. The 2021 review documents different tannin and fruit character; do not merge the references or assign precise body."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 3,
       "openQuestions": [
-        "Tasting source could not be read; inherited sensory notes are conditional and independently unverified. Confirm Altos del Plata versus other Terrazas lines.",
-        "Independent re-verification of the retained tasting evidence is outstanding.",
-        "Tasting source could not be read; inherited sensory notes are conditional and independently unverified. Confirm Altos del Plata versus other Terrazas lines.",
-        "Confirm venue cuvée and vintage; reference vintages are not bottle verification."
+        "Venue vintage and producer tasting sheet remain unconfirmed; the 2022 independent review is a reference."
       ]
     },
     {
-      "id": "boneshaker",
+      "id": "terrazas",
       "duplicateOf": null,
-      "flavorEvidence": "primary-indexed-reference",
-      "evidenceBasis": "Product-specific reference",
+      "flavorEvidence": "reference-reverified",
+      "evidenceBasis": "2012 Altos del Plata reference",
       "corrections": [
         "tasting.aroma",
         "tasting.flavor",
         "tasting.body",
         "tasting.finish",
-        "pairings.restaurant reasons"
+        "pairings.restaurant reasons",
+        "research.sources type: retailer, not producer",
+        "Recovered a vintage-specific importer sheet for the exact Altos del Plata line, rather than Reserva. A separate 2014 branded sheet supports a darker fruit profile for that vintage; no blended vintage claim."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 3,
       "openQuestions": [
-        "Indexed legacy producer text was read; direct URL redirects to a portfolio with no Boneshaker note. Venue vintage and current formulation are not confirmed.",
-        "Confirm venue cuvée and vintage; reference vintages are not bottle verification."
+        "Confirm actual Altos del Plata label and vintage. The 2012 reference is historical; 2014 shows darker fruits and toasted notes."
+      ]
+    },
+    {
+      "id": "boneshaker",
+      "duplicateOf": null,
+      "flavorEvidence": "primary-reference-reverified",
+      "evidenceBasis": "2021 vintage reference",
+      "corrections": [
+        "tasting.aroma",
+        "tasting.flavor",
+        "tasting.body",
+        "tasting.finish",
+        "pairings.restaurant reasons",
+        "Recovered complete branded 2021 technical sheet in place of an indexed legacy snippet. Added stage-specific cocoa, blackberry, blueberry, pepper and silky finish."
+      ],
+      "pairingCount": 2,
+      "pairingCautionCount": 3,
+      "openQuestions": [
+        "Exact venue vintage and label remain unconfirmed."
       ]
     },
     {
@@ -7061,20 +7053,20 @@
     {
       "id": "3-finger-jack",
       "duplicateOf": null,
-      "flavorEvidence": "primary-indexed-reference",
-      "evidenceBasis": "Product-specific reference",
+      "flavorEvidence": "reference-reverified",
+      "evidenceBasis": "2020 vintage reference",
       "corrections": [
         "tasting.aroma",
         "tasting.flavor",
         "tasting.body",
         "tasting.finish",
-        "pairings.restaurant reasons"
+        "pairings.restaurant reasons",
+        "Retrieved a 2020 distributor technical sheet with a specific palate and finish and confirmed the 2016 producer release directly. Replaced the older indexed-only reference without assigning aroma or venue vintage."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 3,
       "openQuestions": [
-        "Detailed tasting reference is producer-issued 2016 vintage launch material; current venue vintage is not established.",
-        "Confirm venue cuvée and vintage; reference vintages are not bottle verification."
+        "Current venue vintage is unknown; select the 2020 tasting as a reference, not a combined or actual-pour claim."
       ]
     },
     {
@@ -8319,5 +8311,12 @@
         "Recipe evidence does not establish measured finished-drink balance or current service."
       ]
     }
-  ]
+  ],
+  "recursiveReview": {
+    "checkedAt": "2026-12-22",
+    "reviewedRecords": 6,
+    "remainingRecords": 353,
+    "ledger": "audits/recursive-review.json",
+    "scope": "The October category review remains the all-record baseline. Only these ledger records received new evidence checks."
+  }
 }

@@ -132,3 +132,9 @@ Pairings are withheld for Buffalo Trace wheated bourbon, Four Roses Private Sele
 Automated validation checks both catalog copies, unique IDs and duplicate targets, every record's evidence fields, all dish references, ABV qualification, search/filter behavior, local-storage recovery, and simulated offline routing/cache isolation. JavaScript syntax and whitespace checks are also run.
 
 No browser-rendered visual review, touch-device test, screen-reader session, or installed service-worker upgrade test was performed. No direct restaurant confirmation, bottle-label inspection, or firsthand tasting was performed. This branch is a reviewable research and implementation revision, not a certification of restaurant inventory or a live deployment.
+
+## December 22 recursive review · wave 1
+
+Six individual profiles received new evidence and corrected tasting and pairing descriptions: Belle Glos Clark & Telephone (winery's 2018 sheet), Sterling Vintner's Collection Merlot (2022 blind tasting with a separate 2021 comparator), Altos del Plata Malbec (2012 importer sheet and distinct 2014 branded reference), Opera Prima Brut (producer's Brut sheet), Boneshaker Zinfandel (2021 branded sheet hosted by distributor), and Three Finger Jack East Side Ridge Cabernet Sauvignon (2020 distributor sheet plus 2016 producer release). The [per-record ledger](audits/recursive-review.json) records source scope and prior/after values.
+
+New review coverage: 6 of 359 stored records (6 distinct profiles); remaining 353. None of the new sources confirms the restaurant's actual vintage/cuvée, bottle strength, or stock. No house menu/dish facts were reverified by this wine review, and no numeric wine ABV was assigned. Flavor notes are readable without repeating caveats before every descriptor; scope remains visible in the profile level and research. Pairings remain conditional editorial suggestions. The October report remains historical baseline coverage.
