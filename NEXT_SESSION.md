@@ -1,5 +1,13 @@
 # Voodoo Drink Library II · recursive improvement checkpoint
 
+## Responsive QA prerequisite · December 24, 16:39 ET
+
+Create test-only `tests/browser/layout.html` to inspect the real published application at 320/390/768 CSS viewport widths after prior browser zoom was unavailable. It has five fixed public scenarios, real iframe geometry, explicit measurement, no production runtime or data changes. Two new test-only cases cover fixture routes and geometry classification. Publish this prerequisite via CI, check Pages, use the fixture to reproduce concrete layout issues and implement meaningful fixes; count functional cycles separately (75 live until an actual product change).
+
+## Latest resume point · December 24, 16:20 ET
+
+Cycles 74–75 published PR #17 main e179f2ca8be800185e9357681824aba473836b59, exact tested tree e1c4053c9c1e14dcfc9433c8830ee418a9b2f952; 334 tests, Node 22/24 PR CI, Pages workflow 51668742027 success, all eight rechecked live paths byte-identical, release d55f2f7d4cbce65c65e5c38f. 75 functional rounds live; 360 stored/359 distinct profiles, 42 active dishes, 718 editorial pairings, no catalog changes. Actual Chrome observed update banner then close of own two test tabs and reopened current library. Training round card 2/10 Grasshopper exact revealed answer preserved on pause and real reload; End resets button, test tab closed. Resume local dot/dec24-continuation from verified merged main; prior branch retained. Continue only meaningful independent service/UX/reliability/evidence-backed changes, not further minor study controls. Real narrow/iPhone/VoiceOver and offline disconnection remain unverified; previous zoom attempt unsupported.
+
 ## Cycle 75 candidate · December 24, 16:16 ET
 
 Build on cycle 74 commit b954bcc (329 tests). Versioned same-tab checkpoint now preserves only validated IDs/position/queues for all four practice modes, uses current eligible sources, warns on storage failure or stale checkpoint removal; no permanent progress or catalog changes. Release d55f2f7d4cbce65c65e5c38f. Complete gate passed 334/334; fixed an intermediate selector collision without weakening tests. 44 release hashes and 237 source-PDF lines verified, identical catalog files. Checkpoint and publish together cycles 74–75 with exact native tree, Node 22/24 CI and Pages bytes; actual browser same-tab reload QA. Do not claim physical iPhone or VoiceOver.

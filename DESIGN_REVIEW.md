@@ -24,3 +24,7 @@ Design revision: October 3, 2026.
 - **Rendered desktop/mobile visual QA remains pending.** This environment has no installed Chromium; the official browser download returned an unavailable page, and the cloud browser cannot access the local preview or shared HTML files. No screenshots or browser-layout measurements are claimed.
 
 The change does not modify drink data or tasting/pairing research.
+
+## December 24 · responsive QA fixture
+
+To move beyond DOM tests and a fixed desktop viewport, `tests/browser/layout.html` embeds the unmodified public library at three CSS viewport widths (320, 390, 768). The fixed starting scenarios are public catalog/dish/profile URLs, and the fixture only reads rendered geometry when Measure current layout is clicked. It does not inspect storage, collect profile content, submit requests, or add runtime code, assets or cache dependencies. Compare document width, scroll width, selected container geometry and short visible controls. Intentional contained scrolling is classified separately; short-control counts are diagnostic, not accessibility conformance. The iframe is desktop Chrome with real CSS media queries, not an emulated or physical iPhone, native touch, VoiceOver or installed-PWA run. After a fixture-only deploy, observe the measurements and fix concrete issues in the next functional cycle.
