@@ -338,3 +338,8 @@ Actual Chrome narrow profile had a 265px breadcrumb list with 447px scroll conte
 ### Improvement cycle 78: mint compound false positives (candidate)
 
 Audit the entire current flavor index; actual live Redemption Rye fruit result falsely displayed spearmint. The regex found embedded pear and pepper in spearmint/peppermint. Boundary-aware explicit inflections preserve genuine pear, pear-like, peppers, peppery, peppercorn(s), and existing berry, fruitcake, allspice/gingerbread matches. Compared exact full before/after note-match sets against main: ten false mint rows removed, zero new or unrelated changed rows; four false theme memberships removed, legitimate Fruit and Herbal retained. Two red-to-green tests and exact expected counts corrected based on measured full dataset. No database or source changes.
+
+
+### Improvement cycle 79: missing exact named flavor evidence (candidate)
+
+Independent audit of positive recorded sensory text found 41 supported matches omitted by the dictionary: 21 Fruit, 3 Citrus, 9 Herbal, 7 Spice, 1 Roast. Add explicit word-boundary terms only for concrete named notes (not generic botanical or ambiguous coriander). All old links retained; 6 additional Fruit profile memberships and 1 conditional Spice membership. Preserve original note stage, wording, provenance, conditional label and negation/unresolved exclusions. Two red-to-green checks across actual data and synthetic negative/positive notes; exact membership counts updated using full before/after set comparison.
