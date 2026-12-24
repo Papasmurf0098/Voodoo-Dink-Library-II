@@ -100,3 +100,15 @@ test('tasting search round trips, excludes conflicts and does not leak into shar
   assert.equal(other.ingredientsOnly,true);assert.equal(other.tastingOnly,false);
   assert.equal(profileUrl('https://example.com/library/?tasting=1&q=pear','four-roses-bourbon'),'https://example.com/library/?drink=four-roses-bourbon');
 });
+
+test('tasting stage is validated and only survives in tasting-reference collections',()=>{
+  for(const stage of ['Palate','Aroma','Body','Finish']){
+    const route=readRoute('?tasting=1&tastingStage='+stage+'&q=smoke',entries,food);
+    assert.equal(route.tastingStage,stage);
+    assert.equal(new URL(routeUrl('/library/',route),'https://example.com').searchParams.get('tastingStage'),stage);
+    assert.equal(profileUrl('https://example.com/library/?tasting=1&tastingStage='+stage,'verdita'),'https://example.com/library/?drink=verdita');
+  }
+  assert.equal(readRoute('?tastingStage=Palate',entries,food).tastingStage,'');
+  assert.equal(readRoute('?tasting=1&tastingStage=unknown',entries,food).tastingStage,'');
+  assert.equal(readRoute('?ingredients=1&tasting=1&tastingStage=Palate',entries,food).tastingStage,'');
+});

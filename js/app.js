@@ -18,6 +18,7 @@ import {
   ingredientMatchLines,
   tastingMatchLines,
   TRAINING_FIELDS,
+  TASTING_STAGES,
   searchMatchContext,
   searchMatchExcerpts,
   searchDishes,
@@ -89,6 +90,7 @@ const state = {
   trainingField: '',
   ingredientsOnly: false,
   tastingOnly: false,
+  tastingStage: '',
   food: [],
   foodUnavailable: false,
   foodLoading: false,
@@ -434,6 +436,9 @@ function renderShell() {
             <span id="tastingSearchNote" hidden>Matches word beginnings in recorded palate, aroma, body and finish notes. Negative clauses and unresolved identity-only references omitted. Not venue tasting or ingredient verification.</span>
             <span id="ingredientSearchNote" hidden>Recorded ingredients may be incomplete or from different recipe versions; not allergen verification.</span>
           </div>
+          <label id="tastingStageControl" class="training-field-control" for="tastingStageSelect" hidden>Search tasting stage
+            <select id="tastingStageSelect" class="select-control" disabled><option value="">All stages</option>${TASTING_STAGES.map(stage=>`<option value="${stage}">${stage}</option>`).join('')}</select>
+          </label>
           <label id="trainingFieldControl" class="training-field-control" for="trainingFieldSelect" hidden>Search training text in
             <select id="trainingFieldSelect" class="select-control" disabled><option value="">All fields & names</option>${Object.entries(TRAINING_FIELDS).map(([key,label])=>`<option value="${key}">${escapeHtml(label)}</option>`).join('')}</select>
           </label>
@@ -746,6 +751,7 @@ function handleClick(event) {
       state[key] = FILTER_DEFAULTS[key];
       if (key === 'family') state.category = 'All';
       if (key === 'trainingOnly') state.trainingField = '';
+      if (key === 'tastingOnly') state.tastingStage = '';
       state.visible = PAGE_STEP; cancelSearch(); syncUrl(); renderAll();
       elements.resultCount.focus({ preventScroll: true });
     }
@@ -760,7 +766,7 @@ function handleClick(event) {
       // Preserve the explicit corpus and field. Widen a private group or
       // scope solely when the empty-state action explicitly names it.
       Object.assign(state,FILTER_DEFAULTS,{
-        trainingOnly:state.trainingOnly,trainingField:state.trainingField,ingredientsOnly:state.ingredientsOnly,tastingOnly:state.tastingOnly,
+        trainingOnly:state.trainingOnly,trainingField:state.trainingField,ingredientsOnly:state.ingredientsOnly,tastingOnly:state.tastingOnly,tastingStage:state.tastingStage,
         scope:target==='all'?'all':state.scope,
         savedGroup:target==='current'?state.savedGroup:'',
         pendingDish:'',visible:PAGE_STEP,
@@ -803,7 +809,7 @@ function handleClick(event) {
     // while they type. Preserve the search corpus and chosen sort.
     if (normalizeText(state.query)) {
       if (studyRound) closeStudy();
-      Object.assign(state,FILTER_DEFAULTS,{query:state.query,trainingOnly:state.trainingOnly,trainingField:state.trainingField,ingredientsOnly:state.ingredientsOnly,tastingOnly:state.tastingOnly,scope:'all',savedGroup:'',pendingDish:'',visible:PAGE_STEP});
+      Object.assign(state,FILTER_DEFAULTS,{query:state.query,trainingOnly:state.trainingOnly,trainingField:state.trainingField,ingredientsOnly:state.ingredientsOnly,tastingOnly:state.tastingOnly,tastingStage:state.tastingStage,scope:'all',savedGroup:'',pendingDish:'',visible:PAGE_STEP});
       syncUrl(); renderAll();
     } else {
       state.visible=PAGE_STEP; syncUrl(); renderLibrary();
@@ -811,12 +817,12 @@ function handleClick(event) {
     focusSearchResults();
   } else if (action === 'ingredient-search') {
     if(state.trainingOnly)return;
-    cancelSearch(); state.ingredientsOnly=!state.ingredientsOnly; state.tastingOnly=false; state.visible=PAGE_STEP; syncUrl(); renderLibrary(); focusSearchResults();
+    cancelSearch(); state.ingredientsOnly=!state.ingredientsOnly; state.tastingOnly=false; state.tastingStage=''; state.visible=PAGE_STEP; syncUrl(); renderLibrary(); focusSearchResults();
   } else if (action === 'tasting-search') {
     if(state.trainingOnly)return;
-    cancelSearch(); state.tastingOnly=!state.tastingOnly; state.ingredientsOnly=false; state.visible=PAGE_STEP; syncUrl(); renderLibrary(); focusSearchResults();
+    cancelSearch(); state.tastingOnly=!state.tastingOnly; state.tastingStage=''; state.ingredientsOnly=false; state.visible=PAGE_STEP; syncUrl(); renderLibrary(); focusSearchResults();
   } else if (action === 'training-search') {
-    cancelSearch(); state.ingredientsOnly=false; state.tastingOnly=false; state.trainingOnly = true; state.trainingField = ''; state.visible = PAGE_STEP; syncUrl(); renderAll();
+    cancelSearch(); state.ingredientsOnly=false; state.tastingOnly=false; state.tastingStage=''; state.trainingOnly = true; state.trainingField = ''; state.visible = PAGE_STEP; syncUrl(); renderAll();
     elements.resultCount.focus({preventScroll:true});
   } else if (action === 'add-group') {
     event.preventDefault(); addCurrentGroup();
@@ -913,7 +919,7 @@ function handleClick(event) {
     flushProfilePosition();
     if(studyRound)closeStudy();
     state.dish = dishId; state.dishLegacy='';
-    state.family = 'All'; state.category = 'All'; state.scope = 'all'; state.query = ''; state.flavor = ''; state.menu = ''; state.strengthScope = ''; state.trainingOnly = false; state.trainingField = ''; state.ingredientsOnly=false; state.tastingOnly=false; state.confidence = 'All'; state.pairingsOnly = false; state.caveatsOnly = false;
+    state.family = 'All'; state.category = 'All'; state.scope = 'all'; state.query = ''; state.flavor = ''; state.menu = ''; state.strengthScope = ''; state.trainingOnly = false; state.trainingField = ''; state.ingredientsOnly=false; state.tastingOnly=false; state.tastingStage=''; state.confidence = 'All'; state.pairingsOnly = false; state.caveatsOnly = false;
     state.selectedId = null; state.visible = PAGE_STEP; state.scrollY = 0; state.pendingDish = '';
     syncUrl({ push: true, depth: 0, pairingReturn:{id:origin.id,dish:dishId} }); renderAll();
     elements.dishSelect.focus({preventScroll:true});
@@ -967,8 +973,11 @@ function handleChange(event) {
     state.caveatsOnly = event.target.checked;
   } else if (event.target === elements.trainingOnly) {
     state.trainingOnly = event.target.checked;
-    if(state.trainingOnly){state.ingredientsOnly=false;state.tastingOnly=false;}
+    if(state.trainingOnly){state.ingredientsOnly=false;state.tastingOnly=false;state.tastingStage='';}
     if (!state.trainingOnly) state.trainingField = '';
+    cancelSearch();
+  } else if (event.target.id==='tastingStageSelect' && state.tastingOnly) {
+    state.tastingStage=TASTING_STAGES.includes(event.target.value)?event.target.value:'';
     cancelSearch();
   } else if (event.target === elements.trainingFieldSelect && state.trainingOnly) {
     state.trainingField = Object.hasOwn(TRAINING_FIELDS,event.target.value) ? event.target.value : '';
@@ -1113,6 +1122,16 @@ function renderLibrary() {
   document.querySelector('#ingredientSearchNote').hidden=!state.ingredientsOnly;
   ingredientControl.querySelector('[data-action="tasting-search"]').setAttribute('aria-pressed',String(state.tastingOnly));
   document.querySelector('#tastingSearchNote').hidden=!state.tastingOnly;
+  document.querySelector('#tastingStageControl').hidden=!state.tastingOnly;
+  const tastingSelect=document.querySelector('#tastingStageSelect');
+  tastingSelect.disabled=!state.tastingOnly;
+  tastingSelect.value=state.tastingOnly?state.tastingStage:'';
+  if(state.tastingOnly){
+    for(const option of tastingSelect.options){
+      const text=(option.value||'All stages')+' ('+(navigationCounts.tastingStages.get(option.value)||0)+')';
+      if(option.textContent!==text)option.textContent=text;
+    }
+  }
   document.querySelector('#trainingFieldControl').hidden = !state.trainingOnly;
   elements.trainingFieldSelect.disabled = !state.trainingOnly;
   elements.trainingFieldSelect.value = state.trainingOnly ? state.trainingField : '';
@@ -1157,7 +1176,7 @@ function renderLibrary() {
   document.querySelector('[data-action="edit-search"]').textContent=normalizeText(state.query)?'Edit search':'Search selection';
   const searchScopeNotice = document.querySelector('#searchScopeNotice');
   const narrowed = state.scope !== 'all' || Boolean(state.pendingDish)
-    || Object.entries(FILTER_DEFAULTS).some(([key,value]) => key !== 'query' && key !== 'trainingOnly' && key !== 'trainingField' && key !== 'ingredientsOnly' && key !== 'tastingOnly' && state[key] !== value);
+    || Object.entries(FILTER_DEFAULTS).some(([key,value]) => key !== 'query' && key !== 'trainingOnly' && key !== 'trainingField' && key !== 'ingredientsOnly' && key !== 'tastingOnly' && key !== 'tastingStage' && state[key] !== value);
   searchScopeNotice.hidden = !normalizeText(state.query) || !narrowed;
   searchScopeNotice.querySelector('button').textContent = state.trainingOnly ? 'Search all training sheets' : state.ingredientsOnly ? 'Search all ingredient references' : state.tastingOnly ? 'Search all tasting notes' : 'Search all drinks';
   renderResults({ results, navigationCounts });
@@ -1263,7 +1282,7 @@ function renderStageHeader(filtered) {
   if (state.scope === 'favorites' && activeSavedGroup()) descriptors.push(activeSavedGroup().name);
   if (state.trainingOnly) descriptors.push(state.trainingField ? 'Training · '+TRAINING_FIELDS[state.trainingField] : 'Original training sheets');
   if(state.ingredientsOnly)descriptors.push('Ingredient references');
-  if(state.tastingOnly)descriptors.push('Tasting notes');
+  if(state.tastingOnly)descriptors.push(state.tastingStage?'Tasting · '+state.tastingStage:'Tasting notes');
   if (state.query) descriptors.push(`“${state.query}”`);
   elements.stageSummary.textContent = descriptors.length
     ? `${filtered.length} matching profile${filtered.length === 1 ? '' : 's'} · ${descriptors.join(' · ')}`
@@ -1294,6 +1313,7 @@ function renderActiveFilters() {
   if (state.trainingOnly) filters.push(['trainingOnly','Search in','Training sheets']);
   if(state.ingredientsOnly)filters.push(['ingredientsOnly','Search in','Ingredient references']);
   if(state.tastingOnly)filters.push(['tastingOnly','Search in','Tasting notes']);
+  if(state.tastingOnly&&state.tastingStage)filters.push(['tastingStage','Tasting stage',state.tastingStage]);
   if (state.trainingOnly && state.trainingField) filters.push(['trainingField','Source field',TRAINING_FIELDS[state.trainingField]]);
   const markup = filters.map(([key, label, value]) => `
     <button class="active-filter" data-action="remove-filter" data-filter="${key}" aria-label="Remove ${escapeAttribute(label)} filter: ${escapeAttribute(value)}"><small>${label}</small><span>${escapeHtml(value)}</span>${icon('x')}</button>
@@ -1314,12 +1334,12 @@ function setLoadMoreMarkup(markup) {
   elements.loadMoreWrap.innerHTML = markup;
 }
 function createNavigationCounts() {
-  return {families:new Map(),categories:new Map(),dishes:new Map()};
+  return {families:new Map(),categories:new Map(),dishes:new Map(),tastingStages:new Map()};
 }
 function renderResults({ appendFrom = 0, navigationCounts = createNavigationCounts(), results = getFiltered(navigationCounts) } = {}) {
   const visible = results.slice(0, state.visible);
   const ids = visible.map(entry => entry.id);
-  const searchContext = JSON.stringify([state.trainingOnly,state.trainingField,state.ingredientsOnly,state.tastingOnly,normalizeText(state.query),state.flavor]);
+  const searchContext = JSON.stringify([state.trainingOnly,state.trainingField,state.ingredientsOnly,state.tastingOnly,state.tastingStage,normalizeText(state.query),state.flavor]);
   elements.resultCount.textContent = `${results.length} ${results.length === 1 ? 'profile' : 'profiles'}`;
   const showStrengthNote = state.scope !== 'recent' && ['abv-asc','abv-desc'].includes(state.sort);
   elements.strengthSortNote.hidden = !showStrengthNote;
@@ -1844,7 +1864,7 @@ function ingredientCardMarkup(entry) {
 }
 
 function tastingCardMarkup(entry) {
-  const rows=tastingMatchLines(entry,state.query);
+  const rows=tastingMatchLines(entry,state.query,state.tastingStage);
   const visible=rows.slice(0,4);
   const context=tastingEvidenceContext(entry);
   return `<div class="card-training-match card-tasting-match"><strong>${normalizeText(state.query)?'Matching tasting notes':'Recorded tasting notes'}</strong>
@@ -1877,7 +1897,7 @@ function flavorCardMarkup(entry) {
   const recipe=['Cocktail','Mocktail'].includes(entry.family);
   const scope=recipe?'Ingredient expectation':entry._previewLabel==='Style expectation'?'Style expectation':
     entry._previewLabel?.startsWith('Conditional reference')?'Conditional reference':'Reference note';
-  const corpus=state.trainingOnly?' · Profile, not training sheet':state.ingredientsOnly?' · Profile, not ingredient list':'';
+  const corpus=state.trainingOnly?' · Profile, not training sheet':state.ingredientsOnly?' · Profile, not ingredient list':state.tastingOnly&&state.tastingStage?' · Flavor theme across stages':'';
   return `<div class="card-flavor-match"><strong>${escapeHtml(state.flavor)} match · ${scope}${corpus}</strong>
     <ul>${notes.slice(0,2).map(row=>`<li><b>${escapeHtml(row.field)}:</b> ${escapeHtml(row.note)}</li>`).join('')}</ul>
     ${corpus&&entry._previewScope?`<small>${escapeHtml(entry._previewScope)}</small>`:''}</div>`;
@@ -2271,7 +2291,7 @@ function resetState() {
   Object.assign(state, {
     query: '', family: 'All', category: 'All', confidence: 'All',
     pairingsOnly: false, caveatsOnly: false, scope: 'all', visible: PAGE_STEP, selectedId: null,
-    dish: '', dishLegacy: '', flavor: '', menu: '', strengthScope: '', trainingOnly: false, trainingField:'', ingredientsOnly:false, tastingOnly:false, pendingDish: '', savedGroup: '',
+    dish: '', dishLegacy: '', flavor: '', menu: '', strengthScope: '', trainingOnly: false, trainingField:'', ingredientsOnly:false, tastingOnly:false, tastingStage:'', pendingDish: '', savedGroup: '',
   });
   syncUrl();
   renderAll();
@@ -2356,7 +2376,7 @@ function getFiltered(navigationCounts = null) {
     const order = new Map(state.recent.map((id, index) => [id, index]));
     return filtered.sort((a, b) => (order.get(a.id) ?? 99) - (order.get(b.id) ?? 99));
   }
-  return sortCatalog(filtered, state.sort, state.query, {trainingOnly:state.trainingOnly,tastingOnly:state.tastingOnly});
+  return sortCatalog(filtered, state.sort, state.query, {trainingOnly:state.trainingOnly,tastingOnly:state.tastingOnly,tastingStage:state.tastingStage});
 }
 
 // Save only at meaningful checkpoints, not on every scroll event. The
@@ -2991,8 +3011,9 @@ function emptyState(counts) {
   const training=state.trainingOnly;
   const ingredients=state.ingredientsOnly;
   const tasting=state.tastingOnly;
-  const scopedSuffix=ingredients?' with ingredient references':tasting?' with tasting notes':'';
-  const keepMode=training?' and training mode':ingredients?' and ingredient references':tasting?' and tasting notes':'';
+  const tastingLabel=state.tastingStage?state.tastingStage.toLowerCase()+' notes':'tasting notes';
+  const scopedSuffix=ingredients?' with ingredient references':tasting?' with '+tastingLabel:'';
+  const keepMode=training?' and training mode':ingredients?' and ingredient references':tasting?' and '+tastingLabel:'';
   const corpus=training?'training sheet':'profile';
   let copy = isEmptyCollection
     ? state.scope === 'favorites'
@@ -3020,7 +3041,7 @@ function emptyState(counts) {
       label=`Show ${noun(counts.current,subject)}${scopedSuffix}${context}`;
       copy=['No matching profiles',group
         ? `Clear search and other filters; keep this Saved group${keepMode}.`
-        : ingredients?'Clear search and other filters; keep ingredient reference search.':tasting?'Clear search and other filters; keep tasting-note search.':'Clear search and other filters; keep training mode and your source field.'];
+        : ingredients?'Clear search and other filters; keep ingredient reference search.':tasting?'Clear search and other filters; keep '+tastingLabel+' search.':'Clear search and other filters; keep training mode and your source field.'];
     } else if (group && counts.scope>0) {
       recovery='scope';
       label=`Show ${noun(counts.scope,training?'saved training sheet':'saved profile')}${scopedSuffix}`;

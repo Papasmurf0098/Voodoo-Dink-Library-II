@@ -1,8 +1,8 @@
-import { FAMILY_ORDER, FLAVOR_FILTERS, getCategories, DEFAULT_SORT, SORT_OPTIONS, STRENGTH_SCOPES, TRAINING_FIELDS } from './catalog.js';
+import { FAMILY_ORDER, FLAVOR_FILTERS, getCategories, DEFAULT_SORT, SORT_OPTIONS, STRENGTH_SCOPES, TRAINING_FIELDS, TASTING_STAGES } from './catalog.js';
 
 export const FILTER_DEFAULTS = Object.freeze({
   query: '', family: 'All', category: 'All', confidence: 'All',
-  pairingsOnly: false, caveatsOnly: false, dish: '', dishLegacy: '', flavor: '', menu: '', strengthScope: '', trainingOnly: false, trainingField: '', ingredientsOnly:false, tastingOnly:false,
+  pairingsOnly: false, caveatsOnly: false, dish: '', dishLegacy: '', flavor: '', menu: '', strengthScope: '', trainingOnly: false, trainingField: '', ingredientsOnly:false, tastingOnly:false, tastingStage:'',
 });
 
 // Keep the active dish ID canonical for filtering, but retain the original
@@ -18,6 +18,7 @@ export function readRoute(search, entries, food, defaultSort = DEFAULT_SORT) {
   const category = getCategories(entries, family).some(({ name }) => name === params.get('category')) ? params.get('category') : 'All';
   const drink = params.get('drink');
   const selectedId = entries.find((entry) => entry.id === drink || entry.legacyIds.includes(drink))?.id || null;
+  const tastingOnly=params.get('training') !== '1' && params.get('ingredients') !== '1' && params.get('tasting') === '1';
   return {
     ...FILTER_DEFAULTS, family, category, selectedId,
     query: params.get('q') || '',
@@ -32,7 +33,8 @@ export function readRoute(search, entries, food, defaultSort = DEFAULT_SORT) {
     strengthScope: Object.hasOwn(STRENGTH_SCOPES, params.get('strength')) ? params.get('strength') : '',
     trainingOnly: params.get('training') === '1',
     ingredientsOnly: params.get('training') !== '1' && params.get('ingredients') === '1',
-    tastingOnly: params.get('training') !== '1' && params.get('ingredients') !== '1' && params.get('tasting') === '1',
+    tastingOnly,
+    tastingStage:tastingOnly&&TASTING_STAGES.includes(params.get('tastingStage'))?params.get('tastingStage'):'',
     trainingField: params.get('training') === '1' && Object.hasOwn(TRAINING_FIELDS,params.get('trainingField')) ? params.get('trainingField') : '',
     missingDrink: Boolean(drink && !selectedId),
   };
@@ -51,7 +53,10 @@ export function routeUrl(pathname, state) {
     params.set('training', '1');
     if (Object.hasOwn(TRAINING_FIELDS,state.trainingField)) params.set('trainingField',state.trainingField);
   } else if (state.ingredientsOnly) params.set('ingredients','1');
-  else if (state.tastingOnly) params.set('tasting','1');
+  else if (state.tastingOnly) {
+    params.set('tasting','1');
+    if(TASTING_STAGES.includes(state.tastingStage)) params.set('tastingStage',state.tastingStage);
+  }
   return `${pathname}${params.size ? `?${params}` : ''}`;
 }
 

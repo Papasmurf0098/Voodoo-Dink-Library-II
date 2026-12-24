@@ -3129,3 +3129,35 @@ test('empty tasting search recovery retains its corpus and broad search remains 
     assert.equal(ui.$('#resultCount').textContent,'359 profiles');
   }finally{ui.close();}
 });
+
+test('tasting stage selector predicts exact scope, shows only that stage and changes no other filters',async()=>{
+  const ui=await mount('?q=smoke&tasting=1');
+  try{
+    assert.equal(ui.$('#resultCount').textContent,'26 profiles');
+    const select=ui.$('#tastingStageSelect');
+    assert.ok(select);
+    assert.equal(ui.$('#tastingStageControl').hidden,false);
+    assert.equal(select.value,'');
+    const options=()=>[...select.options].map(o=>o.textContent);
+    assert.deepEqual(options(),['All stages (26)','Palate (9)','Aroma (16)','Body (0)','Finish (7)']);
+    select.value='Palate';select.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
+    assert.equal(ui.$('#resultCount').textContent,'9 profiles');
+    assert.deepEqual(options(),['All stages (26)','Palate (9)','Aroma (16)','Body (0)','Finish (7)']);
+    assert.ok([...ui.win.document.querySelectorAll('.card-tasting-match li b')].every(b=>b.textContent==='Palate:'));
+    assert.equal(new URL(ui.win.location.href).searchParams.get('tastingStage'),'Palate');
+    select.value='Body';select.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
+    assert.equal(ui.$('#resultCount').textContent,'0 profiles');
+    assert.match(ui.$('[data-action="recover-selection"]').textContent,/with body notes/i);
+    ui.click('[data-action="recover-selection"]');
+    assert.ok(parseInt(ui.$('#resultCount').textContent)>0);
+    assert.equal(new URL(ui.win.location.href).searchParams.get('tastingStage'),'Body');
+    assert.equal(ui.$('#searchInput').value,'');
+    ui.click('[data-action="remove-filter"][data-filter="tastingStage"]');
+    assert.equal(select.value,'');
+    assert.equal(new URL(ui.win.location.href).searchParams.get('tasting'),'1');
+    assert.equal(ui.$('#resultCount').textContent,'349 profiles');
+    ui.click('[data-action="tasting-search"]');
+    assert.equal(ui.$('#tastingStageControl').hidden,true);
+    assert.equal(select.disabled,true);
+  }finally{ui.close();}
+});

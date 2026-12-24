@@ -2,6 +2,7 @@ import './data-schema.js';
 import { getBuildSheet } from './build-sheets.js';
 
 export const TRAINING_FIELDS = Object.freeze({ingredients:'Ingredients',build:'Build / batch',ice:'Ice / method',presentation:'Glass / garnish'});
+export const TASTING_STAGES = Object.freeze(['Palate','Aroma','Body','Finish']);
 export const DEFAULT_SORT = 'relevance';
 export const SORT_OPTIONS = Object.freeze(['relevance','name','name-desc','abv-asc','abv-desc','family','confidence','original']);
 export const FAMILY_ORDER = ['All', ...globalThis.VoodooDataSchema.families];
@@ -141,9 +142,9 @@ function indexTastingWords(entry,summary) {
     return tokens.length?[{...row,tokens}]:[];
   });
 }
-export function tastingMatchLines(entry,query) {
+export function tastingMatchLines(entry,query,stage='') {
   const terms=tokenize(query);
-  return (entry._tastingRows||[]).filter(row=>!terms.length||terms.some(term=>row.tokens.some(token=>token.startsWith(term))))
+  return (entry._tastingRows||[]).filter(row=>(!TASTING_STAGES.includes(stage)||row.field===stage)&&(!terms.length||terms.some(term=>row.tokens.some(token=>token.startsWith(term)))))
     .map(({field,line})=>({field,line}));
 }
 
@@ -221,6 +222,7 @@ export function enrichEntry(entry, index = 0) {
     _ingredientTokens: ingredientRows.flatMap(row=>row.tokens),
     _tastingRows:tastingRows,
     _tastingTokens:tastingRows.flatMap(row=>row.tokens),
+    _tastingStageTokens:Object.fromEntries(TASTING_STAGES.map(stage=>[stage,tastingRows.filter(row=>row.field===stage).flatMap(row=>row.tokens)])),
     _trainingSearch: trainingSearch,
     _trainingLines: trainingLines,
     _trainingFieldTokens: trainingFieldTokens,
@@ -314,13 +316,16 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
   const terms = tokenize(state.query);
   const ingredients = !state.trainingOnly && state.ingredientsOnly;
   const tasting = !state.trainingOnly && !ingredients && state.tastingOnly;
+  const stage = tasting&&TASTING_STAGES.includes(state.tastingStage)?state.tastingStage:'';
+  const countStages=tasting&&navigationCounts?.tastingStages;
+  const matchesWords=tokens=>Boolean(tokens?.length)&&terms.every(term=>tokens.some(token=>token.startsWith(term)));
   const field = state.trainingOnly && Object.hasOwn(TRAINING_FIELDS,state.trainingField) ? state.trainingField : '';
   const add = (map,key) => map.set(key,(map.get(key)||0)+1);
   // Unrestricted counts within the chosen search corpus let empty-state
   // recovery offer the narrowest useful destination without extra scans.
   const recovery = navigationCounts ? (navigationCounts.recovery={all:0,scope:0,current:0,currentProfiles:0}) : null;
   return entries.filter((entry) => {
-    const inCorpus = state.trainingOnly ? Boolean(entry._trainingSearch) : ingredients ? Boolean(entry._ingredientRows?.length) : tasting ? Boolean(entry._tastingRows?.length) : true;
+    const inCorpus = state.trainingOnly ? Boolean(entry._trainingSearch) : ingredients ? Boolean(entry._ingredientRows?.length) : tasting ? Boolean((stage?entry._tastingStageTokens?.[stage]:entry._tastingTokens)?.length) : true;
     if (recovery && inCorpus) recovery.all++;
     if (state.scope === 'favorites' && !state.favorites.has(entry.id)) return false;
     if (state.scope === 'recent' && !state.recent.includes(entry.id)) return false;
@@ -330,7 +335,7 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
       recovery.currentProfiles++;
       if (inCorpus) recovery.current++;
     }
-    if (!inCorpus) return false;
+    if (!inCorpus && (!countStages||!entry._tastingTokens?.length)) return false;
     const familyMatches = state.family === 'All' || entry.family === state.family;
     const categoryMatches = state.category === 'All' || entry.category === state.category;
     if (!navigationCounts && (!familyMatches || !categoryMatches)) return false;
@@ -347,7 +352,13 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
     if (ingredients) {
       if (!terms.every(term=>(entry._ingredientTokens||[]).some(token=>token.startsWith(term)))) return false;
     } else if (tasting) {
-      if (!terms.every(term=>(entry._tastingTokens||[]).some(token=>token.startsWith(term)))) return false;
+      // Predict the alternatives while ignoring only this stage selection.
+      // All other filters, including a selected dish, still apply.
+      if (countStages && familyMatches && categoryMatches && dishMatches) {
+        if (matchesWords(entry._tastingTokens)) add(countStages,'');
+        for (const candidate of TASTING_STAGES) if(matchesWords(entry._tastingStageTokens?.[candidate])) add(countStages,candidate);
+      }
+      if (!matchesWords(stage?entry._tastingStageTokens?.[stage]:entry._tastingTokens)) return false;
     } else if (field) {
       // An explicit field uses word prefixes, so "ice" does not match "juice".
       // All query terms must occur within that original field, not a name or menu.
@@ -460,7 +471,7 @@ export function searchMatchExcerpts(entry,query,limit=2) {
   return selected;
 }
 
-export function sortCatalog(entries, sort, query = "", {trainingOnly = false,tastingOnly=false} = {}) {
+export function sortCatalog(entries, sort, query = "", {trainingOnly = false,tastingOnly=false,tastingStage=''} = {}) {
   const result = [...entries];
   switch (sort) {
     case 'relevance': {
@@ -469,8 +480,9 @@ export function sortCatalog(entries, sort, query = "", {trainingOnly = false,tas
       const terms = normalized.split(/\s+/);
       if(tastingOnly&&!trainingOnly){
         const ranks=result.map(entry=>{
-          const all=entry._tastingTokens||[];
-          const palate=(entry._tastingRows||[]).filter(row=>row.field==='Palate').flatMap(row=>row.tokens);
+          const stage=TASTING_STAGES.includes(tastingStage)?tastingStage:'';
+          const all=(stage?entry._tastingStageTokens?.[stage]:entry._tastingTokens)||[];
+          const palate=(!stage||stage==='Palate')?entry._tastingStageTokens?.Palate||[]:[];
           return {entry,exact:terms.filter(term=>all.includes(term)).length,palate:terms.filter(term=>palate.some(token=>token.startsWith(term))).length};
         });
         return ranks.sort((a,b)=>b.exact-a.exact||b.palate-a.palate||a.entry.name.localeCompare(b.entry.name)).map(row=>row.entry);
