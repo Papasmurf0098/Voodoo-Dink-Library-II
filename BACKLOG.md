@@ -357,3 +357,8 @@ Real 320×568 dish link opened generic hero at scroll 0 with relevant collection
 ### Improvement cycle 82: readable smallest-screen service selects (candidate)
 
 Actual 320px pairing finder dual columns leave 114px for a long dish and 87px for flavor, visibly truncating even Fruit. Stack native controls at <=380px; retain wider layout, exact options and full selected-dish summary. One new static regression and actual after-deploy geometry required. No new controls or data.
+
+
+### Improvement cycle 83: return to search without clearing selection (candidate)
+
+Actual 320×568 combined roast-chicken/Fruit + vanilla result shows 72 matches at top, original search field 2297px above viewport. Add one context-aware 44px action beside count (Edit search, or Search selection when blank) that synchronously focuses/selects the existing input and scrolls it into view. No route/storage changes until existing input/submit action; preserve all filters, result membership and training/ingredient scope. Two red-to-green tests, actual one-tap return pending.

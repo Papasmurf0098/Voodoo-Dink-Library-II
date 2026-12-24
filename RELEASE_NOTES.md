@@ -1,6 +1,12 @@
-# December 24, 2026 · cycles 81–82 (candidate)
+# December 24, 2026 · cycle 83 (candidate)
 
-Direct service links now open in the appropriate existing collection/result destination rather than showing the generic hero first. Submitted-search-like query links focus the result count; filtered collection links focus the collection title; known explicit anchors win. Plain home, invalid filters, direct profile and restored navigation remain unchanged, and a delayed food menu cannot re-jump or steal focus. At 320px, dish/flavor controls were too narrow even to display “Fruit”; stack them at <=380px, leaving 390px and wider two-column behavior. Four new regression groups. No change to catalog, food, pairings, saved data, or storage. Candidate until CI and actual Pages/browser verification.
+A result-row “Edit search” / “Search selection” action focuses the original search input and selects the current words, without changing query, filters, results, history or saved data. Existing search form handles subsequent typing/submission; no second field, mode, or permanent control preference. Actual short 320×568 service result placed the search field 2,297px above screen; one touch-sized action avoids the long return scroll. Two new DOM regression groups; 354/354 tests locally. Candidate until CI and live verification.
+
+---
+
+# December 24, 2026 · cycles 81–82 (published)
+
+Direct service links now open in the appropriate existing collection/result destination rather than showing the generic hero first. Submitted-search-like query links focus the result count; filtered collection links focus the collection title; known explicit anchors win. Plain home, invalid filters, direct profile and restored navigation remain unchanged, and a delayed food menu cannot re-jump or steal focus. At 320px, dish/flavor controls were too narrow even to display “Fruit”; stack them at <=380px, leaving 390px and wider two-column behavior. Four new regression groups. No change to catalog, food, pairings, saved data, or storage. PR #24 main `fac3b5d6`; 352 tests, Node 22/24 CI, Pages 51680639443 and nine live paths matched. Actual Chrome fresh 320×568 dish title top23px/focused stageTitle; 215px client select widths and unchanged 390px two-column layout, no measured container overflow.
 
 ---
 

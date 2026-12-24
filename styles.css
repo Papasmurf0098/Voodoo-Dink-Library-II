@@ -774,6 +774,7 @@ body { background-color: var(--obsidian); }
 .command-search__icon { align-items: center; justify-content: center; flex: 0 0 44px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
 .command-search__icon:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; }
 #resultCount { scroll-margin-top: 24px; }
+[data-action="edit-search"] { min-height: 44px; white-space: normal; }
 .search-scope-notice { flex: 1 0 100%; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; color: var(--muted); font-size: 13px; }
 .search-scope-notice[hidden] { display: none; }
 .search-scope-notice .text-button { min-height: 44px; white-space: normal; }
