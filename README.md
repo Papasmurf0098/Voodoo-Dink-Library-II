@@ -2,9 +2,9 @@
 
 A drink reference for Voodoo Bayou, Palm Beach Gardens: tasting profiles, qualified strength references, and pairings with named dishes from the location-linked menu.
 
-## Current development candidate · December 24, 2026
+## Current published release · December 24, 2026
 
-**Tested locally; not yet published.** The [live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) remains the merged spirits-audit release ([PR #14](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/14)). The branch has completed the existing catalog review and 71 functional improvement cycles.
+**Published and verified.** The [live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) serves the completed catalog review and 71 functional improvement cycles ([PR #15](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/15), merged main `191b604c`). All 47 live application paths matched the tested content on December 24 at 2:59 PM ET.
 
 - **360 stored drink records / 359 distinct profiles**: all 359 original records individually reviewed (186 corrected, 156 verified against scoped references, seven partial, ten unresolved), plus the separately sourced seasonal Grinch listing. Review does not confirm actual venue bottles or sensory experience.
 - **42 active dishes / 45 stored** and **718 editorial pairing relationships** across the active catalog; all original 696 relationships remain, with 22 added separately. No stock, allergen, pour strength or taste-test claim.

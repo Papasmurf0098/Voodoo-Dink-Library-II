@@ -500,19 +500,48 @@ export function searchComparison(entries,originId,query) {
 // substitution or sensory similarity prediction. A user can still explicitly
 // compare any two drinks. Use indexed positive profile themes, not generic
 // repeated tags or a lone word shared with another kind of beverage.
+// A universal Cocktail/Mocktail category and generic house labels do not
+// establish a meaningful recipe connection. These literal phrases occur in
+// existing recorded recipe lists. Match
+// whole words in individual lines only (including conditional alternatives),
+// never tasting prose, ingredient absence, or a specific current recipe.
+const RECIPE_REFERENCE_TERMS=[
+  'espresso','borghetti','whipped cream','coconut cream','nutmeg','milkshake',
+  'creme de cacao','creme de menthe','fernet branca','brancamenta',
+  'bloody mary mix','bacon','amaro nonino','angostura bitters','orange bitters',
+  'maple syrup','brown sugar','orange peel','champagne','peach','orange juice',
+  'aperol','orgeat','ancho reyes','st germain','pineapple','grapefruit','blackberries',
+  'basil','hibiscus','passionfruit','pear','mint','jalapeno','cacao','chai',
+  'chartreuse','yuzu','egg white','rosemary','strawberries','cinnamon','licor 43',
+  'luxardo amaretto','munyons paw paw','corazon reposado','redemption bourbon',
+  'benchmark bourbon','chinola','cocchi americano','carpano bianco','orange blossom honey',
+];
+const recipeFamily=entry=>['Cocktail','Mocktail'].includes(entry.family);
+const genericHouse=entry=>recipeFamily(entry)&&normalizeText(entry.subtype)==='house cocktail';
+function recordedRecipeTerms(entry) {
+  const lines=(entry.ingredients||[]).map(line=>' '+normalizeText(line)+' ');
+  return RECIPE_REFERENCE_TERMS.filter(term=>lines.some(line=>line.includes(' '+term+' ')));
+}
 function relatedContext(a,b) {
   const same=(x,y)=>typeof x==='string'&&typeof y==='string'&&Boolean(normalizeText(x)&&normalizeText(x)===normalizeText(y));
   const category=same(a.category,b.category);
-  const subtype=same(a.subtype,b.subtype);
+  const subtype=same(a.subtype,b.subtype)&&!genericHouse(a);
   const producer=!['Cocktail','Mocktail'].includes(a.family)&&same(a.producer,b.producer);
   const flavors=a.research?.confidence==='Low'||b.research?.confidence==='Low' ? [] :
     (a._flavors||[]).filter(theme=>(b._flavors||[]).includes(theme));
   const union=new Set([...(a._flavors||[]),...(b._flavors||[])]).size;
-  return {category,subtype,producer,flavors,overlap:union?flavors.length/union:0};
+  const otherTerms=recipeFamily(a)?new Set(recordedRecipeTerms(b)):null;
+  const ingredientTerms=otherTerms?recordedRecipeTerms(a).filter(term=>otherTerms.has(term)):[];
+  return {category,subtype,producer,flavors,ingredientTerms,overlap:union?flavors.length/union:0};
 }
 export function relatedReasons(a,b) {
   if(!a||!b||a.id===b.id||a.family!==b.family)return [];
   const context=relatedContext(a,b);
+  if(recipeFamily(a))return [
+    ...(context.subtype?['Same recorded subtype']:[]),
+    ...(context.ingredientTerms.length?['Shared ingredient-reference terms: '+context.ingredientTerms.join(', ')]:[]),
+    ...(context.flavors.length>=2?['Shared profile themes: '+context.flavors.join(', ')]:[]),
+  ];
   return [
     context.category ? 'Same category: '+b.category : 'Same beverage family: '+b.family,
     ...(context.subtype?['Same recorded subtype']:[]),
@@ -526,9 +555,9 @@ export function getRelated(entries, entry, limit = 6) {
     .filter(candidate=>candidate.id!==entry.id&&candidate.family===entry.family)
     .map(candidate=>{
       const context=relatedContext(entry,candidate);
-      return {candidate,context,score:5*Number(context.subtype)+5*Number(context.producer)+2*context.flavors.length};
+      return {candidate,context,score:5*Number(context.subtype)+5*Number(context.producer)+2*context.flavors.length+5*context.ingredientTerms.length};
     })
-    .filter(({context})=>context.category||context.subtype||context.producer||context.flavors.length>=2)
+    .filter(({context})=>recipeFamily(entry)?context.subtype||context.ingredientTerms.length>0||context.flavors.length>=2:context.category||context.subtype||context.producer||context.flavors.length>=2)
     .sort((a,b)=>Number(b.context.category)-Number(a.context.category)||b.score-a.score||
       b.context.overlap-a.context.overlap||
       Number(b.candidate.menu?.status==='listed')-Number(a.candidate.menu?.status==='listed')||

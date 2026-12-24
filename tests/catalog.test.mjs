@@ -509,3 +509,36 @@ test('menu lookup matches word starts and recorded aliases without incidental em
   assert.ok(ids('brunch crab').includes('crab-benedict'));
   assert.equal(ids('').length,42);
 });
+
+test('generic house cocktail related references use specific recorded terms instead of alphabetical filler',()=>{
+  const lebowski=find('the-big-lebowski');
+  const results=getRelated(entries,lebowski);
+  const ids=results.map(x=>x.id);
+  assert.ok(ids.slice(0,3).includes('hooo-lawd'));
+  assert.ok(ids.slice(0,3).includes('turbo-lover-espresso-martini'));
+  assert.ok(ids.includes('grasshopper'));
+  for(const id of ['aperol-spritz','bellini','boujie-mimosa','breakfast-old-fashioned','endless-bloody-mary'])assert.ok(!ids.includes(id),id);
+  assert.ok(relatedReasons(lebowski,find('turbo-lover-espresso-martini')).some(r=>/Shared ingredient-reference terms:.*espresso.*borghetti/i.test(r)));
+  assert.ok(relatedReasons(lebowski,find('grasshopper')).some(r=>/Shared ingredient-reference terms:.*whipped cream/i.test(r)));
+  assert.ok(!relatedReasons(lebowski,find('grasshopper')).includes('Same recorded subtype'));
+  assert.deepEqual(getRelated(entries,find('happy-hour-margarita')),[]);
+  assert.ok(getRelated(entries,find('breakfast-old-fashioned')).some(e=>e.id==='blantons-private-barrel-old-fashioned'));
+  assert.ok(getRelated(entries,find('shakeys-cajun-bloody-mary')).some(e=>e.id==='endless-bloody-mary'));
+});
+
+test('specific cocktail references prioritize reciprocal recorded recipe terms and avoid category-only filler',()=>{
+  const espresso=find('turbo-lover-espresso-martini');
+  const ids=getRelated(entries,espresso).map(x=>x.id);
+  assert.equal(ids[0],'the-big-lebowski');
+  for(const id of ['hooo-lawd','espresso-old-fashioned','grasshopper'])assert.ok(ids.includes(id),id);
+  for(const id of ['endless-bloody-mary','shakeys-cajun-bloody-mary','fortunate-son','blantons-private-barrel-old-fashioned'])assert.ok(!ids.includes(id),id);
+  assert.ok(relatedReasons(espresso,find('the-big-lebowski')).some(reason=>/Shared ingredient-reference terms: espresso, borghetti/i.test(reason)));
+  assert.ok(!relatedReasons(espresso,find('the-big-lebowski')).some(reason=>/Shared profile themes/.test(reason)),'Low sensory evidence is not promoted');
+  for(const entry of entries.filter(e=>['Cocktail','Mocktail'].includes(e.family))){
+    assert.ok(getRelated(entries,entry).every(other=>other.family===entry.family&&relatedReasons(entry,other).some(reason=>/Shared ingredient-reference terms|Shared profile themes|Same recorded subtype/.test(reason))),entry.id);
+  }
+  const historical=find('pimp-chalice');
+  assert.ok(getRelated(entries,historical).some(e=>e.id==='voodoo-child'));
+  assert.ok(relatedReasons(historical,find('voodoo-child')).some(r=>/yuzu.*egg white/i.test(r)));
+  assert.ok(!relatedReasons(historical,find('voodoo-child')).some(r=>/Shared profile themes/.test(r)));
+});

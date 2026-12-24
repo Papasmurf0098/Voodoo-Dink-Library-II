@@ -2630,3 +2630,42 @@ test('a delayed historical menu link resolves once and its separate recipe notic
     assert.match(ui.$('.service-pairings .legacy-dish-note').textContent,/Fried Oysters.*not found.*Frenchmen Fried Oysters.*separate dish/is);
   }finally{release(new Response('',{status:503}));ui?.close();}
 });
+
+test('generic house cocktail related choices show specific ingredient-reference evidence and only one named close button',async()=>{
+  const ui=await mount('?drink=the-big-lebowski');
+  try{
+    const panel=ui.$('#profilePanel');
+    const related=panel.querySelectorAll('.related-card');
+    const ids=[...related].map(b=>b.dataset.drinkId);
+    assert.ok(ids.includes('turbo-lover-espresso-martini'));
+    assert.ok(ids.includes('hooo-lawd'));
+    assert.doesNotMatch([...related].map(b=>b.textContent).join(' '),/Same recorded subtype/);
+    assert.ok(!ids.includes('aperol-spritz'));
+    assert.match(panel.querySelector('.related-reason').textContent,/Shared ingredient-reference terms/);
+    const scrim=ui.$('.profile-scrim');
+    assert.equal(scrim.getAttribute('aria-hidden'),'true');
+    assert.equal(scrim.matches('button,[role="button"],[tabindex]'),false);
+    assert.equal(ui.win.document.querySelectorAll('[aria-label="Close profile"]').length,1);
+    assert.match(ui.$('.library-footer').textContent,/item-level check dates/i);
+    assert.doesNotMatch(ui.$('.library-footer').textContent,/September 7, 2026/);
+    ui.click('.profile-scrim');
+    await until(()=>ui.$('#profileLayer').getAttribute('aria-hidden')==='true');
+  }finally{ui.close();}
+});
+
+test('specific espresso cocktail comparison defaults use shared ingredient references rather than generic spice',async()=>{
+  const ui=await mount('?drink=turbo-lover-espresso-martini');
+  try{
+    const panel=ui.$('#profilePanel');
+    assert.equal(panel.querySelector('.related-card').dataset.drinkId,'the-big-lebowski');
+    assert.match(panel.querySelector('.related-reason').textContent,/espresso, borghetti/i);
+    ui.click('#profileSections > summary');ui.click('[data-profile-section="profileCompare"]');
+    const first=ui.$('#compareResults').firstElementChild;
+    assert.equal(first.dataset.compareId,'the-big-lebowski');
+    assert.match(first.textContent,/Shared ingredient-reference terms: espresso, borghetti/i);
+    assert.equal(ui.$('#compareResults [data-compare-id="shakeys-cajun-bloody-mary"]'),null);
+    const field=ui.$('#compareSearch');
+    field.value='Shakey Cajun Bloody Mary';field.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    assert.ok(ui.$('#compareResults [data-compare-id="shakeys-cajun-bloody-mary"]'),'explicit compare may still select any drink');
+  }finally{ui.close();}
+});

@@ -397,12 +397,12 @@ function renderShell() {
         <section id="studyPanel" class="study-panel" aria-labelledby="studyTitle" hidden></section>
         <section id="catalogDeck" class="catalog-deck" aria-label="Drink profiles"></section>
         <div id="loadMoreWrap" class="load-more-wrap"></div>
-        <footer class="library-footer"><span>Location-linked menu checked September 7, 2026</span><a href="RESEARCH_AUDIT.md">Menu scope</a><a href="https://voodoobayou.com/palmbeachgardens/" target="_blank" rel="noopener noreferrer">Palm Beach Gardens ↗</a><a href="ASSET_CREDITS.md">Photo credits</a><button type="button" class="text-button" data-action="offline-check" aria-describedby="offlineCheckStatus">Check offline files</button><button type="button" class="text-button" data-action="offline-repair" aria-describedby="offlineCheckStatus" hidden>Repair offline core &amp; menu</button><p id="offlineCheckStatus" role="status" hidden></p></footer>
+        <footer class="library-footer"><span>Location-linked menu · item-level check dates</span><a href="RESEARCH_AUDIT.md">Menu scope</a><a href="https://voodoobayou.com/palmbeachgardens/" target="_blank" rel="noopener noreferrer">Palm Beach Gardens ↗</a><a href="ASSET_CREDITS.md">Photo credits</a><button type="button" class="text-button" data-action="offline-check" aria-describedby="offlineCheckStatus">Check offline files</button><button type="button" class="text-button" data-action="offline-repair" aria-describedby="offlineCheckStatus" hidden>Repair offline core &amp; menu</button><p id="offlineCheckStatus" role="status" hidden></p></footer>
       </section>
     </main>
 
     <div id="profileLayer" class="profile-layer" aria-hidden="true" inert>
-      <button class="profile-scrim" data-action="close-profile" tabindex="-1" aria-label="Close profile"></button>
+      <div class="profile-scrim" data-action="close-profile" aria-hidden="true"></div>
       <article id="profilePanel" class="profile-panel" role="dialog" aria-modal="true" aria-labelledby="profileTitle"></article>
     </div>
 
