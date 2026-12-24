@@ -1,0 +1,1115 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { root, pause, until, mount } from './app-fixture.mjs';
+
+test('remote display preferences preserve active route sort and open profile history',async()=>{
+  const key='nightcap:v2:preferences';
+  const ui=await mount('?q=old+fashioned&sort=name',{storage:{[key]:{sort:'abv-desc',density:'comfortable',shortcuts:true}}});
+  try{
+    const order=()=>[...ui.win.document.querySelectorAll('.catalog-card')].map(card=>card.dataset.cardId);
+    const before=order();
+    assert.equal(before[0],'breakfast-old-fashioned');
+    ui.click('.card-open');await pause();
+    const scroll=ui.$('.profile-scroll');
+    scroll.scrollTop=472;
+    scroll.dispatchEvent(new ui.win.Event('scroll'));
+    const url=ui.win.location.href;
+    ui.win.localStorage.setItem(key,JSON.stringify({sort:'relevance',density:'compact',shortcuts:false}));
+    ui.win.dispatchEvent(new ui.win.StorageEvent('storage',{key,storageArea:ui.win.localStorage}));
+    assert.equal(ui.win.location.href,url);
+    assert.equal(ui.$('#sortSelect').value,'name');
+    assert.equal(ui.win.document.body.dataset.density,'compact');
+    assert.equal(ui.$('#shortcutToggle').checked,false);
+    assert.equal(ui.$('.profile-scroll'),scroll);
+    assert.equal(scroll.scrollTop,472);
+    assert.deepEqual(order(),before);
+    ui.click('.profile-back');await until(()=>ui.$('#profileLayer').getAttribute('aria-hidden')==='true');
+    assert.equal(ui.$('#sortSelect').value,'name');
+    assert.deepEqual(order(),before);
+  }finally{ui.close();}
+});
+
+test('only an explicit sort change changes the stored default; other preference edits merge newest fields',async()=>{
+  const key='nightcap:v2:preferences';
+  const ui=await mount('?q=old+fashioned&sort=name',{storage:{[key]:{sort:'abv-desc',density:'comfortable',shortcuts:true}}});
+  try{
+    // No storage event delivered yet: local edit must read newest saved fields.
+    ui.win.localStorage.setItem(key,JSON.stringify({sort:'abv-asc',density:'comfortable',shortcuts:false}));
+    ui.click('[data-density="compact"]');
+    assert.deepEqual(JSON.parse(ui.win.localStorage.getItem(key)),{sort:'abv-asc',density:'compact',shortcuts:false});
+    assert.equal(ui.$('#sortSelect').value,'name');
+    assert.equal(ui.$('#shortcutToggle').checked,false);
+    const select=ui.$('#sortSelect');select.value='relevance';
+    select.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
+    assert.deepEqual(JSON.parse(ui.win.localStorage.getItem(key)),{sort:'relevance',density:'compact',shortcuts:false});
+    assert.equal(ui.$('.card-open').dataset.drinkId,'house-old-fashioned');
+  }finally{ui.close();}
+});
+
+test('failed preference writes stay session-only and merge on the next explicit edit',async()=>{
+  const key='nightcap:v2:preferences';
+  const ui=await mount('?sort=name',{storage:{[key]:{sort:'abv-desc',density:'comfortable',shortcuts:true}}});
+  try{
+    const prototype=ui.win.Storage.prototype,write=prototype.setItem;
+    prototype.setItem=function(k,v){if(k===key)throw new Error('disabled');return write.call(this,k,v);};
+    ui.click('[data-density="compact"]');
+    assert.equal(ui.win.document.body.dataset.density,'compact');
+    assert.equal(ui.$('#storageStatus').hidden,false);
+    assert.match(ui.$('#storageMessage').textContent,/preference/i);
+    assert.equal(JSON.parse(ui.win.localStorage.getItem(key)).density,'comfortable');
+    prototype.setItem=write;
+    ui.win.localStorage.setItem(key,JSON.stringify({sort:'abv-asc',density:'comfortable',shortcuts:true}));
+    ui.win.dispatchEvent(new ui.win.StorageEvent('storage',{key,storageArea:ui.win.localStorage}));
+    assert.equal(ui.win.document.body.dataset.density,'compact');
+    assert.equal(ui.$('#sortSelect').value,'name');
+    ui.$('#shortcutToggle').click();
+    assert.deepEqual(JSON.parse(ui.win.localStorage.getItem(key)),{sort:'abv-asc',density:'compact',shortcuts:false});
+    assert.equal(ui.$('#storageStatus').hidden,true);
+  }finally{ui.close();}
+});
+
+test('closing the originating profile after dish exploration focuses its own collection card, not the later drink',async()=>{
+  const ui=await mount('?dish=redfish');
+  try{
+    const first=ui.$('.card-open'), id=first.dataset.drinkId;
+    first.click();await pause();
+    ui.click('[data-action="pair-dish"][data-dish="redfish"]');
+    const second=[...ui.win.document.querySelectorAll('.card-open')].find(node=>node.dataset.drinkId!==id);
+    second.click();await pause();
+    ui.click('.profile-back');
+    await until(()=>ui.$('#profileLayer').getAttribute('aria-hidden')==='true' && ui.win.document.activeElement===second);
+    ui.click('[data-action="return-pairing-profile"]');
+    await until(()=>ui.$('#profileLayer').getAttribute('aria-hidden')==='false');
+    ui.click('.profile-back');
+    await until(()=>ui.$('#profileLayer').getAttribute('aria-hidden')==='true');
+    await pause(50);
+    assert.equal(ui.win.document.activeElement.dataset.drinkId,id);
+    assert.equal(ui.win.document.activeElement,ui.$('.card-open'));
+  }finally{ui.close();}
+});
+
+test('returning to a recreated dish example restores its original disclosure and exact control',async()=>{
+  const ui=await mount('?dish=roast-chicken');
+  try{
+    ui.click('#dishExamples summary');
+    const example=ui.$('.dish-example-open'),id=example.dataset.drinkId;
+    example.click();await pause();
+    const alternative=[...ui.win.document.querySelectorAll('.pairing-explore')].find(node=>node.dataset.dish!=='roast-chicken');
+    assert.ok(alternative,'fixture should offer a different dish');
+    alternative.click();
+    assert.notEqual(ui.$('#dishSelect').value,'roast-chicken');
+    ui.click('[data-action="return-pairing-profile"]');
+    await until(()=>ui.$('#profileLayer').getAttribute('aria-hidden')==='false');
+    ui.click('.profile-back');
+    await until(()=>ui.$('#profileLayer').getAttribute('aria-hidden')==='true');
+    await pause(50);
+    assert.equal(ui.$('#dishExamples').open,true);
+    assert.equal(ui.win.document.activeElement.dataset.drinkId,id);
+    assert.ok(ui.win.document.activeElement.matches('.dish-example-open'));
+  }finally{ui.close();}
+});
+
+test('initial slow optional food request does not block catalog lookup and late completion preserves open profile',async()=>{
+  let finishFood,calls=0,ui;
+  const delayed=new Promise(resolve=>{finishFood=resolve;});
+  try{
+    ui=await mount('?q=verdita',{fetch:async path=>{
+      if(path.endsWith('food.json')){calls++;return delayed;}
+      return new Response(readFileSync(new URL(path,root),'utf8'));
+    }});
+    assert.equal(calls,1);
+    assert.equal(ui.$('#dishSelect').disabled,true);
+    assert.match(ui.$('#foodStatus').textContent,/loading/i);
+    assert.equal(ui.$('[data-action="retry-food"]').disabled,true);
+    ui.click('.card-open');
+    await pause();
+    const scroll=ui.$('.profile-scroll');scroll.scrollTop=385;
+    const bookmark=ui.$('.profile-toolbar [data-favorite-id]');bookmark.focus();
+    finishFood(new Response(readFileSync(new URL('data/food.json',root),'utf8')));
+    await until(()=>!ui.$('#dishSelect').disabled);
+    assert.equal(ui.$('#profileLayer').getAttribute('aria-hidden'),'false');
+    assert.equal(ui.$('.profile-scroll'),scroll);
+    assert.equal(scroll.scrollTop,385);
+    assert.equal(ui.win.document.activeElement,bookmark);
+    assert.equal(ui.$('#foodStatus').hidden,true);
+    assert.equal(calls,1);
+  }finally{finishFood(new Response('',{status:503}));ui?.close();}
+});
+
+test('pending initial dish is applied only if still selected and menu failure offers retry',async()=>{
+  let finishFood,calls=0,ui;
+  const delayed=new Promise(resolve=>{finishFood=resolve;});
+  try{
+    ui=await mount('?dish=redfish',{fetch:async path=>{
+      if(path.endsWith('food.json')&&++calls===1)return delayed;
+      return new Response(readFileSync(new URL(path,root),'utf8'));
+    }});
+    assert.equal(new URL(ui.win.location.href).searchParams.get('dish'),'redfish');
+    assert.equal(ui.$('#dishSelect').disabled,true);
+    ui.click('[data-action="remove-filter"][data-filter="dish"]');
+    assert.equal(new URL(ui.win.location.href).searchParams.has('dish'),false);
+    finishFood(new Response('',{status:503}));
+    await until(()=>!ui.$('[data-action="retry-food"]').disabled);
+    assert.match(ui.$('#foodStatus').textContent,/unavailable/i);
+    ui.click('[data-action="retry-food"]');
+    await until(()=>!ui.$('#dishSelect').disabled);
+    assert.equal(ui.$('#dishSelect').value,'');
+    assert.equal(new URL(ui.win.location.href).searchParams.has('dish'),false);
+    assert.equal(calls,2);
+  }finally{finishFood(new Response('',{status:503}));ui?.close();}
+});
+
+test('pending deep-linked dish resolves to exact filtered pairings without a second request',async()=>{
+  let finishFood,ui,calls=0;
+  const delayed=new Promise(resolve=>{finishFood=resolve;});
+  try{
+    ui=await mount('?dish=redfish',{fetch:async path=>{
+      if(path.endsWith('food.json')){calls++;return delayed;}
+      return new Response(readFileSync(new URL(path,root),'utf8'));
+    }});
+    assert.ok(ui.$('[data-action="remove-filter"][data-filter="dish"]'));
+    finishFood(new Response(readFileSync(new URL('data/food.json',root),'utf8')));
+    await until(()=>ui.$('#dishSelect').value==='redfish');
+    assert.equal(calls,1);
+    assert.match(ui.$('#selectedDish').textContent,/braised green beans/i);
+    const cards=[...ui.win.document.querySelectorAll('.catalog-card')];
+    assert.ok(cards.length);
+    assert.ok(cards.every(card=>card.querySelector('.catalog-card__pairing--selected')));
+    assert.equal(new URL(ui.win.location.href).searchParams.get('dish'),'redfish');
+  }finally{finishFood(new Response('',{status:503}));ui?.close();}
+});
+
+test('service brief retains the exact conditional pairing reasons of narrower verified wine references',async()=>{
+  const catalog=JSON.parse(readFileSync(new URL('data/drinks.json',root),'utf8')).entries;
+  for(const id of ['thomas-schmitt','chalk-hill','barone-fini']){
+    const entry=catalog.find(item=>item.id===id);
+    const pair=entry.pairings.restaurant[0];
+    const ui=await mount('?drink='+id+'&dish='+pair.dishId);
+    try{
+      const brief=ui.$('.service-pairings');
+      assert.equal(brief.querySelector('p').textContent,pair.reason);
+      assert.match(brief.textContent,/Confirm reference bottle or recipe/);
+      assert.doesNotMatch(brief.textContent,/No reviewed suggestion/);
+      assert.match(ui.$('.service-scope').textContent,new RegExp(entry.research.profileLevel));
+      assert.equal(ui.$('.pairing-group--selected p').textContent,pair.reason);
+    }finally{ui.close();}
+  }
+});
+
+test('lower-confidence existing suggestions are acknowledged without promoting their rationale to a confirmed match',async()=>{
+  for(const id of ['red-bull','sugar-free-red-bull']){
+    const ui=await mount('?drink='+id+'&dish=gator');
+    try{
+      const brief=ui.$('.service-pairings');
+      assert.match(brief.textContent,/Recorded suggestion.*confirm/is);
+      assert.doesNotMatch(brief.textContent,/No reviewed suggestion|sweet-tart carbonation contrasts/i);
+      assert.match(ui.$('.pairing-group--selected').textContent,/Sweet-tart carbonation contrasts.*Confirm the bottle or recipe/is);
+    }finally{ui.close();}
+  }
+  const absent=await mount('?drink=red-bull&dish=redfish');
+  try{assert.match(absent.$('.service-pairings').textContent,/No reviewed suggestion for/);}
+  finally{absent.close();}
+});
+
+test('a conditional reference retains recorded dish names when no dish is selected',async()=>{
+  const ui=await mount('?drink=chalk-hill');
+  try{
+    assert.match(ui.$('.service-pairings').textContent,/Conditional suggestions/i);
+    assert.match(ui.$('.service-pairings').textContent,/Brick Oven Roasted Chicken/i);
+    assert.match(ui.$('.service-pairings').textContent,/Confirm reference bottle or recipe/);
+  }finally{ui.close();}
+});
+
+test('full tasting profile clearly labels unresolved identity text without deleting original notes',async()=>{
+  const ui=await mount('?drink=the-macallan-12-year');
+  try{
+    const tasting=ui.$('#profileTasting');
+    assert.match(tasting.querySelector('.tasting-evidence-scope').textContent,/Recorded context only.*specific tasting not established/is);
+    assert.match(tasting.textContent,/Unspecified Macallan 12-year cask range/);
+    assert.match(tasting.textContent,/Recorded palate context.*Oak, dried fruit and spice.*cask range must be checked/is);
+    assert.match(tasting.textContent,/Recorded aroma context.*Bottle expression unconfirmed/is);
+  }finally{ui.close();}
+});
+
+test('comparison puts exact conditional scope and unresolved context beside the original tasting cells',async()=>{
+  const ui=await mount('?drink=the-macallan-12-year');
+  try{
+    ui.click('#profileSections > summary');
+    ui.click('[data-profile-section="profileCompare"]');
+    const field=ui.$('#compareSearch');
+    field.value='Chalk Hill';field.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    ui.click('[data-compare-id="chalk-hill"]');
+    const scopes=[...ui.win.document.querySelectorAll('.compare-name-row .tasting-evidence-scope')];
+    assert.equal(scopes.length,2);
+    assert.match(scopes[0].textContent,/Recorded context only.*not established/is);
+    assert.match(scopes[1].textContent,/Conditional reference.*2024 Sonoma Coast/i);
+    const palate=[...ui.win.document.querySelectorAll('.compare-row')].find(row=>row.querySelector('h4').textContent==='Palate');
+    const cells=palate.querySelectorAll('p');
+    assert.match(cells[0].textContent,/Recorded context only: Oak, dried fruit and spice · cask range must be checked/i);
+    assert.match(cells[1].textContent,/Fuji apple · lemon curd/);
+    assert.equal(ui.$('#compareOutput').querySelectorAll('.compare-row').length,7);
+  }finally{ui.close();}
+});
+
+test('full tasting preserves narrower wine reference and distinguishes recipe and style expectations',async()=>{
+  for(const [id,scope,notes] of [
+    ['chalk-hill',/Conditional reference.*2024 Sonoma Coast/i,/Fuji apple.*lemon curd/is],
+    ['verdita',/Ingredient-based expectation/i,/Palate/i],
+    ['red-bull',/Style expectation/i,/sweet-tart energy-drink character/i],
+  ]){
+    const ui=await mount('?drink='+id);
+    try{
+      const tasting=ui.$('#profileTasting');
+      assert.match(tasting.querySelector('.tasting-evidence-scope').textContent,scope);
+      assert.match(tasting.textContent,notes);
+    }finally{ui.close();}
+  }
+});
+
+test('cocktail comparison shows exact recorded ingredient versions and keeps seven other rows',async()=>{
+  const catalog=JSON.parse(readFileSync(new URL('data/drinks.json',root),'utf8')).entries;
+  const ui=await mount('?drink=the-big-lebowski');
+  try{
+    ui.click('#profileSections > summary');ui.click('[data-profile-section="profileCompare"]');
+    const field=ui.$('#compareSearch');field.value='Breakfast Old Fashioned';field.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    ui.click('[data-compare-id="breakfast-old-fashioned"]');
+    const row=ui.$('#compareIngredientRow');
+    assert.match(row.textContent,/incomplete.*different versions.*not allergen verification/is);
+    const columns=row.querySelectorAll('.compare-columns > div');
+    assert.equal(columns.length,2);
+    for(const [i,id] of ['the-big-lebowski','breakfast-old-fashioned'].entries()){
+      assert.deepEqual([...columns[i].querySelectorAll('li')].map(li=>li.textContent),catalog.find(e=>e.id===id).ingredients);
+    }
+    assert.match(columns[0].textContent,/coconut cream \(menu\) OR whipped cream \(training sheet\)/i);
+    assert.match(columns[1].textContent,/maple syrup \(menu\) OR brown sugar cube \(training\)/i);
+    assert.equal(ui.$('#compareOutput').querySelectorAll('.compare-row').length,8);
+    ui.click('[data-action="compare-open-profile"]');
+    await until(()=>ui.$('#profileTitle').textContent.includes('Breakfast'));
+    ui.click('[data-action="previous-profile"]');
+    await until(()=>ui.$('#compareIngredientRow'));
+    assert.match(ui.$('#compareIngredientRow').textContent,/coconut cream \(menu\) OR whipped cream \(training sheet\)/i);
+  }finally{ui.close();}
+});
+
+test('ingredient comparison distinguishes an absent list from an explicit menu warning',async()=>{
+  const ui=await mount('?drink=blanche-devereaux-vol-3');
+  try{
+    ui.click('#profileSections > summary');ui.click('[data-profile-section="profileCompare"]');
+    const field=ui.$('#compareSearch');field.value='Casamigos Blanco';field.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    ui.click('[data-compare-id="casamigos-blanco"]');
+    const columns=ui.$('#compareIngredientRow').querySelectorAll('.compare-columns > div');
+    assert.match(columns[0].textContent,/Menu warning.*Nut Allergy.*amaretto and orgeat/is);
+    assert.match(columns[0].textContent,/confirm.*venue/i);
+    assert.match(columns[1].textContent,/No ingredient list recorded/i);
+    assert.doesNotMatch(columns[1].textContent,/allergen-free|no allergens/i);
+  }finally{ui.close();}
+});
+
+test('distinct Rockefeller lookup with a synthetic no-review roster offers a real clear-dish action',async()=>{
+  const catalog=JSON.parse(readFileSync(new URL('data/drinks.json',root),'utf8'));
+  for(const entry of catalog.entries)entry.pairings.restaurant=entry.pairings.restaurant.filter(pair=>pair.dishId!=='oysters-rockefeller');
+  const ui=await mount('?family=Wine',{fetch:async path=>path.includes('drinks')?new Response(JSON.stringify(catalog)):new Response(readFileSync(new URL(path,root),'utf8'))});
+  try{
+    ui.click('#dishLookup summary');
+    const field=ui.$('#dishLookupInput');
+    field.value='rockefeller';field.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    assert.match(ui.$('#dishLookupCount').textContent,/1 dish/);
+    const result=ui.$('[data-action="choose-dish"][data-dish="oysters-rockefeller"]');
+    assert.match(result.textContent,/Oysters Rockefeller.*garlic bread.*topping not specified.*Lunch \/ Dinner.*0 reviewed drink suggestions/is);
+    result.click();
+    assert.equal(ui.$('#dishSelect').value,'oysters-rockefeller');
+    assert.match(ui.$('.empty-state').textContent,/No reviewed pairings for Oysters Rockefeller/i);
+    assert.equal(ui.$('[data-action="study-start-pairing"]').disabled,true);
+    assert.equal(ui.$('.empty-state [data-action="browse-dish-all"]'),null);
+    ui.click('.empty-state [data-action="remove-filter"][data-filter="dish"]');
+    assert.equal(ui.$('#dishSelect').value,'');
+    assert.equal(new URL(ui.win.location.href).searchParams.get('family'),'Wine');
+    assert.ok(ui.$('.card-open'));
+    field.value='oyster';field.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    const ids=[...ui.win.document.querySelectorAll('#dishLookupResults [data-dish]')].map(node=>node.dataset.dish);
+    for(const id of ['oysters-rockefeller','raw-oysters','wood-oysters','frenchmen-fried-oysters'])assert.ok(ids.includes(id),id);
+  }finally{ui.close();}
+});
+
+test('Rockefeller shows only two newly sourced choices and exact conditional evidence in pairing practice',async()=>{
+  const ui=await mount('?dish=oysters-rockefeller');
+  try{
+    assert.equal(ui.$('#resultCount').textContent,'2 profiles');
+    const ids=[...ui.win.document.querySelectorAll('.card-open')].map(node=>node.dataset.drinkId).sort();
+    assert.deepEqual(ids,['laurent-perrier-brut-champagne','santa-margherita']);
+    const card=ui.$('[data-card-id="laurent-perrier-brut-champagne"]');
+    assert.match(card.querySelector('.catalog-card__pairing--selected').textContent,/Oysters Rockefeller.*Reference-dependent.*topping/is);
+    ui.click('[data-drink-id="laurent-perrier-brut-champagne"]');
+    const pairing=ui.$('.pairing-group--selected');
+    assert.match(pairing.textContent,/2026-12-24.*topping not specified/is);
+    assert.ok(pairing.querySelector('a[href="https://www.laurent-perrier.com/en/champagnes/la-cuvee/"]'));
+    ui.click('.profile-back');
+    await until(()=>ui.$('#profileLayer').getAttribute('aria-hidden')==='true');
+    assert.match(ui.$('[data-action="study-start-pairing"]').textContent,/\(2\)/);
+    ui.click('[data-action="study-start-pairing"]');ui.click('[data-action="study-reveal"]');
+    assert.match(ui.$('#studyAnswer').textContent,/topping/i);
+  }finally{ui.close();}
+});
+
+test('dish lookup shows the exact recorded alias and avoids an embedded-word false ingredient match',async()=>{
+  const ui=await mount('?family=Wine');
+  try{
+    ui.click('#dishLookup summary');
+    await until(()=>ui.win.document.activeElement.id==='dishLookupInput');
+    const field=ui.$('#dishLookupInput');
+    const search=query=>{
+      field.value=query;
+      field.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    };
+    search('ham');
+    assert.match(ui.$('#dishLookupCount').textContent,/0 dishes/);
+    assert.equal(ui.$('#dishLookupResults').children.length,0);
+    search('Frenchman Fried Oysters');
+    assert.match(ui.$('#dishLookupCount').textContent,/1 dish/);
+    const result=ui.$('[data-action="choose-dish"][data-dish="frenchmen-fried-oysters"]');
+    assert.match(result.textContent,/Frenchmen Fried Oysters/);
+    assert.match(result.textContent,/Recorded alias: Frenchman Fried Oysters/);
+    ui.click('[data-action="choose-dish"][data-dish="frenchmen-fried-oysters"]');
+    assert.equal(ui.$('#dishSelect').value,'frenchmen-fried-oysters');
+    assert.equal(new URL(ui.win.location.href).searchParams.get('family'),'Wine');
+    assert.equal(new URL(ui.win.location.href).searchParams.get('dish'),'frenchmen-fried-oysters');
+  }finally{ui.close();}
+});
+
+test('comparison aligns the exact original training versions, sources and warnings without merging recipes',async()=>{
+  const {COCKTAIL_BUILD_SHEETS:sheets}=await import('../js/build-sheets.js');
+  const ids=['blanche-devereaux-vol-3','blanche-devereaux-vol-2'];
+  const ui=await mount('?drink='+ids[0]);
+  try{
+    ui.click('#profileSections > summary');ui.click('[data-profile-section="profileCompare"]');
+    const field=ui.$('#compareSearch');field.value='Blanche Devereaux Vol 2';field.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    ui.click('[data-compare-id="'+ids[1]+'"]');
+    const detail=ui.$('#compareTraining');
+    assert.ok(detail);
+    assert.equal(detail.open,false);
+    ui.click('#compareTraining > summary');
+    assert.equal(detail.open,true);
+    assert.match(detail.textContent,/not confirmed current house recipes/i);
+    assert.match(detail.textContent,/ingredient measures and batch pours are separate/i);
+    const headers=detail.querySelectorAll('.compare-build-sources > div');
+    assert.equal(headers.length,2);
+    for(const [i,id] of ids.entries()){
+      assert.match(headers[i].textContent,new RegExp('Original training page '+sheets[id].page));
+      assert.equal(headers[i].querySelector('.training-source-link').getAttribute('href'),sheets[id].href);
+      for(const key of ['ingredients','build','ice','presentation']){
+        const cells=detail.querySelectorAll('[data-build-field="'+key+'"] .compare-columns > div');
+        assert.deepEqual([...cells[i].querySelectorAll('li')].map(li=>li.textContent),sheets[id].text[key]);
+      }
+    }
+    assert.match(headers[0].textContent,/Nut Allergy/);
+    assert.ok(headers[0].querySelector('a[href="https://voodoobayou.com/menu/"]'));
+    assert.match(headers[0].textContent,/confirm.*venue/i);
+    assert.match(headers[1].textContent,/Historical reference/);
+    assert.match(headers[1].textContent,/not Vol\. 3/i);
+    assert.equal(ui.$('#compareOutput').querySelectorAll('.compare-row').length,8);
+    ui.click('[data-action="compare-open-profile"]');
+    await until(()=>ui.$('#profileTitle').textContent.includes('Vol. 2'));
+    ui.click('[data-action="previous-profile"]');
+    await until(()=>ui.$('#compareTraining'));
+    assert.equal(ui.$('#compareTraining').open,true);
+    await until(()=>ui.win.document.activeElement===ui.$('[data-action="compare-open-profile"]'));
+  }finally{ui.close();}
+});
+
+test('training comparison is optional and absent when either original is unavailable',async()=>{
+  const ui=await mount('?drink=the-big-lebowski');
+  try{
+    ui.click('#profileSections > summary');ui.click('[data-profile-section="profileCompare"]');
+    const field=ui.$('#compareSearch');
+    const choose=(query,id)=>{
+      field.value=query;field.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+      ui.click('[data-compare-id="'+id+'"]');
+    };
+    choose('Breakfast Old Fashioned','breakfast-old-fashioned');
+    ui.click('#compareTraining > summary');
+    const detail=ui.$('#compareTraining');
+    assert.equal(detail.open,true);
+    assert.match(detail.textContent,/whipped cream/i);
+    assert.match(detail.textContent,/brown sugar cube/i);
+    const dish=ui.$('#compareDishSelect');dish.value='all';dish.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
+    assert.equal(ui.$('#compareTraining'),detail);
+    assert.equal(detail.open,true);
+    choose('Casamigos Blanco','casamigos-blanco');
+    assert.equal(ui.$('#compareTraining'),null);
+    choose('Breakfast Old Fashioned','breakfast-old-fashioned');
+    assert.equal(ui.$('#compareTraining').open,false);
+    ui.click('[data-action="compare-clear"]');
+    assert.equal(ui.$('#compareTraining'),null);
+  }finally{ui.close();}
+});
+
+test('legacy food links name the old and replacement dishes throughout collection and profile navigation',async()=>{
+  const ui=await mount('?dish=mac&family=Wine');
+  try{
+    assert.equal(ui.$('#dishSelect').value,'corn-ribs');
+    assert.equal(new URL(ui.win.location.href).searchParams.get('dish'),'mac');
+    const notice=ui.$('#selectedDish .legacy-dish-note');
+    assert.match(notice.textContent,/Stuffed Mac & Cheese.*not found.*Corn Ribs.*separate dish/is);
+    ui.click('[data-action="browse-dish-all"]');
+    assert.equal(new URL(ui.win.location.href).searchParams.get('dish'),'mac');
+    assert.match(ui.$('#selectedDish .legacy-dish-note').textContent,/Stuffed Mac & Cheese/);
+    ui.click('[data-drink-id="funky-buddha-hop-gun"]');
+    assert.match(ui.$('.service-pairings .legacy-dish-note').textContent,/Stuffed Mac & Cheese.*Corn Ribs/is);
+    assert.equal(new URL(ui.win.location.href).searchParams.get('dish'),'mac');
+    ui.click('#profileSections > summary');ui.click('[data-profile-section="profileCompare"]');
+    const field=ui.$('#compareSearch');field.value='Gris Gris Rita';field.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    ui.click('[data-compare-id="gris-gris-rita"]');
+    assert.match(ui.$('#compareDishHint').textContent,/Stuffed Mac & Cheese.*Corn Ribs/is);
+    const compareDish=ui.$('#compareDishSelect');compareDish.value='all';compareDish.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
+    assert.doesNotMatch(ui.$('#compareDishHint').textContent,/Stuffed Mac & Cheese/);
+    assert.equal(new URL(ui.win.location.href).searchParams.get('dish'),'mac');
+    ui.click('[data-action="close-profile"]');
+    await until(()=>ui.$('#profileLayer').getAttribute('aria-hidden')==='true');
+    assert.match(ui.$('#selectedDish .legacy-dish-note').textContent,/Stuffed Mac & Cheese/);
+    const select=ui.$('#dishSelect');select.value='corn-ribs';select.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
+    assert.equal(ui.$('#selectedDish .legacy-dish-note'),null);
+    assert.equal(new URL(ui.win.location.href).searchParams.get('dish'),'corn-ribs');
+    ui.click('[data-action="remove-filter"][data-filter="dish"]');
+    assert.equal(new URL(ui.win.location.href).searchParams.has('dish'),false);
+  }finally{ui.close();}
+});
+
+test('a delayed historical menu link resolves once and its separate recipe notice reaches the open profile',async()=>{
+  let release,ui,calls=0;
+  const delayed=new Promise(resolve=>release=resolve);
+  try{
+    ui=await mount('?drink=laurent-perrier-brut-champagne&dish=fried-oysters',{fetch:async path=>{
+      if(path.endsWith('food.json')){calls++;return delayed;}
+      return new Response(readFileSync(new URL(path,root),'utf8'));
+    }});
+    assert.equal(new URL(ui.win.location.href).searchParams.get('dish'),'fried-oysters');
+    release(new Response(readFileSync(new URL('data/food.json',root),'utf8')));
+    await until(()=>ui.$('#dishSelect').value==='frenchmen-fried-oysters');
+    assert.equal(calls,1);
+    assert.equal(new URL(ui.win.location.href).searchParams.get('dish'),'fried-oysters');
+    assert.match(ui.$('.service-pairings .legacy-dish-note').textContent,/Fried Oysters.*not found.*Frenchmen Fried Oysters.*separate dish/is);
+  }finally{release(new Response('',{status:503}));ui?.close();}
+});
+
+test('generic house cocktail related choices show specific ingredient-reference evidence and only one named close button',async()=>{
+  const ui=await mount('?drink=the-big-lebowski');
+  try{
+    const panel=ui.$('#profilePanel');
+    const related=panel.querySelectorAll('.related-card');
+    const ids=[...related].map(b=>b.dataset.drinkId);
+    assert.ok(ids.includes('turbo-lover-espresso-martini'));
+    assert.ok(ids.includes('hooo-lawd'));
+    assert.doesNotMatch([...related].map(b=>b.textContent).join(' '),/Same recorded subtype/);
+    assert.ok(!ids.includes('aperol-spritz'));
+    assert.match(panel.querySelector('.related-reason').textContent,/Shared ingredient-reference terms/);
+    const scrim=ui.$('.profile-scrim');
+    assert.equal(scrim.getAttribute('aria-hidden'),'true');
+    assert.equal(scrim.matches('button,[role="button"],[tabindex]'),false);
+    assert.equal(ui.win.document.querySelectorAll('[aria-label="Close profile"]').length,1);
+    assert.match(ui.$('.library-footer').textContent,/item-level check dates/i);
+    assert.doesNotMatch(ui.$('.library-footer').textContent,/September 7, 2026/);
+    ui.click('.profile-scrim');
+    await until(()=>ui.$('#profileLayer').getAttribute('aria-hidden')==='true');
+  }finally{ui.close();}
+});
+
+test('specific espresso cocktail comparison defaults use shared ingredient references rather than generic spice',async()=>{
+  const ui=await mount('?drink=turbo-lover-espresso-martini');
+  try{
+    const panel=ui.$('#profilePanel');
+    assert.equal(panel.querySelector('.related-card').dataset.drinkId,'the-big-lebowski');
+    assert.match(panel.querySelector('.related-reason').textContent,/espresso, borghetti/i);
+    ui.click('#profileSections > summary');ui.click('[data-profile-section="profileCompare"]');
+    const first=ui.$('#compareResults').firstElementChild;
+    assert.equal(first.dataset.compareId,'the-big-lebowski');
+    assert.match(first.textContent,/Shared ingredient-reference terms: espresso, borghetti/i);
+    assert.equal(ui.$('#compareResults [data-compare-id="shakeys-cajun-bloody-mary"]'),null);
+    const field=ui.$('#compareSearch');
+    field.value='Shakey Cajun Bloody Mary';field.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    assert.ok(ui.$('#compareResults [data-compare-id="shakeys-cajun-bloody-mary"]'),'explicit compare may still select any drink');
+  }finally{ui.close();}
+});
+
+test('interrupted training practice resumes its exact revealed card and deferred queue',async()=>{
+  const ui=await mount('');
+  try{
+    const start=ui.$('[data-action="study-start-build"]');
+    const before=JSON.stringify(ui.win.localStorage),route=ui.win.location.href;
+    ui.click('[data-action="study-start-build"]');
+    const deferred=ui.$('#studyQuestion').textContent;
+    ui.click('[data-action="study-reveal"]');ui.click('[data-action="study-mark"]');
+    const name=ui.$('#studyQuestion').textContent;
+    ui.click('[data-action="study-reveal"]');
+    const answer=ui.$('#studyAnswer').textContent;
+    ui.click('[data-action="study-exit"]');
+    assert.match(start.textContent,/Resume.*2 of 10/);
+    assert.equal(ui.win.document.activeElement,start);
+    assert.equal(ui.$('#studyPanel').hidden,true);
+    start.click();
+    assert.equal(ui.$('#studyQuestion').textContent,name);
+    assert.equal(ui.$('#studyAnswer').textContent,answer);
+    assert.match(ui.$('#studyProgress').textContent,/2 of 10/);
+    ui.click('[data-action="study-next"]');
+    for(let i=2;i<10;i++){ui.click('[data-action="study-reveal"]');ui.click('[data-action="study-next"]');}
+    assert.match(ui.$('[data-action="study-repeat"]').textContent,/Review 1 card again/);
+    ui.click('[data-action="study-exit"]');
+    assert.match(start.textContent,/Resume/);start.click();
+    assert.equal(ui.$('#studyQuestion').textContent,'Round complete');
+    assert.match(ui.$('[data-action="study-continue"]').textContent,/Next 10 new cards/);
+    ui.click('[data-action="study-repeat"]');
+    assert.equal(ui.$('#studyQuestion').textContent,deferred);
+    assert.equal(ui.$('#studyAnswer'),null);
+    assert.equal(ui.win.location.href,route);
+    assert.equal(JSON.stringify(ui.win.localStorage),before);
+  }finally{ui.close();}
+});
+
+test('practice detours retain matching selections and another mode does not discard them',async()=>{
+  const ui=await mount('?family=Cocktail');
+  try{
+    const build=ui.$('[data-action="study-start-build"]'),tasting=ui.$('[data-action="study-start"]');
+    build.click();ui.click('[data-action="study-next"]');
+    const card=ui.$('#studyQuestion').textContent;
+    ui.click('.family-tab[data-family="Wine"]');
+    assert.equal(build.hidden,true);
+    tasting.click();ui.click('[data-action="study-next"]');
+    const wine=ui.$('#studyQuestion').textContent;
+    ui.click('[data-action="study-exit"]');
+    assert.match(tasting.textContent,/Resume.*2 of 10/);
+    ui.click('.family-tab[data-family="Cocktail"]');
+    assert.match(build.textContent,/Resume.*2 of 10/);
+    assert.doesNotMatch(tasting.textContent,/Resume/);
+    build.click();
+    assert.equal(ui.$('#studyQuestion').textContent,card);
+    ui.click('[data-action="study-end"]');
+    assert.match(build.textContent,/^Study builds \(25\)$/);
+    ui.click('.family-tab[data-family="Wine"]');tasting.click();
+    assert.equal(ui.$('#studyQuestion').textContent,wine);
+    assert.match(ui.$('#studyProgress').textContent,/2 of 10/);
+  }finally{ui.close();}
+});
+
+test('pairing resume never reuses an answer for a different dish and completed practice starts fresh',async()=>{
+  const ui=await mount('?dish=roast-chicken');
+  try{
+    const start=ui.$('[data-action="study-start-pairing"]'),dish=ui.$('#dishSelect');
+    start.click();ui.click('[data-action="study-next"]');
+    const card=ui.$('#studyQuestion').textContent;
+    ui.click('[data-action="study-reveal"]');
+    const answer=ui.$('#studyAnswer').textContent;
+    ui.click('[data-action="study-exit"]');
+    dish.value='jambalaya';dish.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
+    assert.doesNotMatch(start.textContent,/Resume/);
+    dish.value='roast-chicken';dish.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
+    assert.match(start.textContent,/Resume.*2 of 10/);
+    start.click();assert.equal(ui.$('#studyQuestion').textContent,card);
+    assert.equal(ui.$('#studyAnswer').textContent,answer);
+    ui.click('[data-action="study-end"]');
+    dish.value='jambalaya';dish.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
+    start.click();
+    for(let i=0;i<3;i++){ui.click('[data-action="study-reveal"]');ui.click('[data-action="study-next"]');}
+    assert.equal(ui.$('#studyQuestion').textContent,'Round complete');
+    ui.click('[data-action="study-exit"]');assert.doesNotMatch(start.textContent,/Resume/);
+  }finally{ui.close();}
+});
+
+test('style practice pause preserves exact question, revealed source, and guide focus in matching category',async()=>{
+  const ui=await mount('?family=Whiskey');
+  try{
+    const guide=ui.$('#styleGuide'),start=ui.$('[data-action="study-start-style"]');
+    guide.open=true;start.click();ui.click('[data-action="study-next"]');
+    const question=ui.$('#studyQuestion').textContent;
+    ui.click('[data-action="study-reveal"]');
+    const answer=ui.$('#studyAnswer').textContent;
+    ui.$('#studyAnswer').dispatchEvent(new ui.win.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+    assert.equal(guide.open,true);assert.equal(guide.hidden,false);
+    assert.equal(ui.win.document.activeElement,start);
+    assert.match(start.textContent,/Resume styles \(2 of 10\)/);
+    start.click();assert.equal(ui.$('#studyQuestion').textContent,question);
+    assert.equal(ui.$('#studyAnswer').textContent,answer);
+    assert.equal(ui.win.document.activeElement.id,'studyAnswer');
+    ui.click('[data-action="study-end"]');
+    assert.match(start.textContent,/^Practice styles/);
+  }finally{ui.close();}
+});
+
+test('a stale Resume button cannot discard the paused round when a new eligible search is pending',async()=>{
+  const ui=await mount('?family=Cocktail');
+  try{
+    const start=ui.$('[data-action="study-start-build"]'),input=ui.$('#searchInput');
+    start.click();ui.click('[data-action="study-next"]');
+    const original=ui.$('#studyQuestion').textContent;
+    ui.click('[data-action="study-exit"]');
+    assert.match(start.textContent,/Resume/);
+    input.value='big lebowski';input.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    start.click();
+    assert.equal(ui.$('#studyPanel').hidden,true);
+    assert.match(start.textContent,/^Study builds \(1\)$/);
+    assert.equal(ui.win.document.activeElement,ui.$('#resultCount'));
+    input.value='';input.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    await until(()=>/Resume/.test(start.textContent));
+    start.click();assert.equal(ui.$('#studyQuestion').textContent,original);
+    assert.match(ui.$('#studyProgress').textContent,/2 of 10/);
+  }finally{ui.close();}
+});
+
+const STUDY_CHECKPOINT_KEY='voodoo:study-session:v1';
+test('same-tab reload offers exact active practice recovery without saving answers or permanent history',async()=>{
+  const original=await mount('?family=Cocktail');
+  let checkpoint,card,answer,prior;
+  try{
+    original.click('[data-action="study-start-build"]');prior=original.$('#studyQuestion').textContent;
+    original.click('[data-action="study-next"]');card=original.$('#studyQuestion').textContent;
+    original.click('[data-action="study-reveal"]');answer=original.$('#studyAnswer').textContent;
+    checkpoint=original.win.sessionStorage.getItem(STUDY_CHECKPOINT_KEY);
+    assert.ok(checkpoint);assert.doesNotMatch(checkpoint,/Original training reference|oz |https:/);
+  }finally{original.close();}
+  const reopened=await mount('?family=Cocktail',{sessionStorage:{[STUDY_CHECKPOINT_KEY]:checkpoint}});
+  try{
+    const before=JSON.stringify(reopened.win.localStorage),start=reopened.$('[data-action="study-start-build"]');
+    assert.equal(reopened.$('#studyPanel').hidden,true);
+    assert.match(start.textContent,/Resume builds \(2 of 10\)/);
+    start.click();assert.equal(reopened.$('#studyQuestion').textContent,card);
+    assert.equal(reopened.$('#studyAnswer').textContent,answer);
+    reopened.click('[data-action="study-next"]');
+    for(let i=2;i<10;i++){reopened.click('[data-action="study-reveal"]');reopened.click('[data-action="study-next"]');}
+    reopened.click('[data-action="study-repeat"]');
+    assert.equal(reopened.$('#studyQuestion').textContent,prior);
+    reopened.click('[data-action="study-end"]');
+    assert.equal(reopened.win.sessionStorage.getItem(STUDY_CHECKPOINT_KEY),null);
+    assert.equal(JSON.stringify(reopened.win.localStorage),before);
+  }finally{reopened.close();}
+});
+
+test('same-tab checkpoint restores only the matching eligible source scope and ignores malformed records',async()=>{
+  const original=await mount('?dish=roast-chicken');
+  let saved,expected;
+  try{
+    original.click('[data-action="study-start-pairing"]');original.click('[data-action="study-next"]');
+    expected=original.$('#studyQuestion').textContent;
+    original.click('[data-action="study-exit"]');
+    saved=original.win.sessionStorage.getItem(STUDY_CHECKPOINT_KEY);
+    assert.ok(saved);
+  }finally{original.close();}
+  const reopened=await mount('?dish=jambalaya',{sessionStorage:{[STUDY_CHECKPOINT_KEY]:saved}});
+  try{
+    const start=reopened.$('[data-action="study-start-pairing"]'),dish=reopened.$('#dishSelect');
+    assert.doesNotMatch(start.textContent,/Resume/);
+    dish.value='roast-chicken';dish.dispatchEvent(new reopened.win.Event('change',{bubbles:true}));
+    assert.match(start.textContent,/Resume pairings \(2 of 10\)/);
+    start.click();assert.equal(reopened.$('#studyQuestion').textContent,expected);
+  }finally{reopened.close();}
+  const broken=JSON.parse(saved);
+  broken.rounds.pairing.cards[0]='nonexistent-drink';
+  const invalid=await mount('?dish=roast-chicken',{sessionStorage:{[STUDY_CHECKPOINT_KEY]:JSON.stringify(broken)}});
+  try{
+    assert.equal(invalid.$('.fatal-state'),null);
+    const start=invalid.$('[data-action="study-start-pairing"]');
+    assert.doesNotMatch(start.textContent,/Resume/);
+    start.click();assert.match(invalid.$('#studyProgress').textContent,/1 of 10/);
+  }finally{invalid.close();}
+});
+
+test('blocked tab storage leaves in-page pause usable and explains reload recovery limitation',async()=>{
+  const ui=await mount('?family=Whiskey',{configureSessionStorage(win){
+    Object.defineProperty(win,'sessionStorage',{get(){throw new Error('test denied');}});
+  }});
+  try{
+    assert.equal(ui.$('.fatal-state'),null);
+    ui.click('[data-action="study-start"]');ui.click('[data-action="study-next"]');
+    const card=ui.$('#studyQuestion').textContent;
+    assert.match(ui.$('#studyPanel').textContent,/Reload recovery unavailable/);
+    ui.click('[data-action="study-exit"]');
+    assert.match(ui.$('[data-action="study-start"]').textContent,/Resume/);
+    ui.click('[data-action="study-start"]');
+    assert.equal(ui.$('#studyQuestion').textContent,card);
+    assert.match(ui.$('#studyProgress').textContent,/2 of 10/);
+  }finally{ui.close();}
+});
+
+test('completed study clears temporary checkpoint but preserves other practice mode',async()=>{
+  const ui=await mount('?q=verdita');
+  try{
+    ui.click('[data-action="study-start-build"]');ui.click('[data-action="study-reveal"]');ui.click('[data-action="study-exit"]');
+    ui.click('[data-action="study-start"]');ui.click('[data-action="study-reveal"]');ui.click('[data-action="study-next"]');
+    assert.equal(ui.$('#studyQuestion').textContent,'Round complete');
+    ui.click('[data-action="study-exit"]');
+    const snapshot=JSON.parse(ui.win.sessionStorage.getItem(STUDY_CHECKPOINT_KEY));
+    assert.deepEqual(Object.keys(snapshot.rounds),['build']);
+    ui.click('[data-action="study-start-build"]');assert.equal(ui.$('#studyQuestion').textContent,'Verdita');
+    assert.ok(ui.$('#studyAnswer'));
+    ui.click('[data-action="study-end"]');assert.equal(ui.win.sessionStorage.getItem(STUDY_CHECKPOINT_KEY),null);
+  }finally{ui.close();}
+});
+
+test('failed checkpoint removal reports that ended practice may reappear after reload without changing Saved',async()=>{
+  let deny=false;
+  const ui=await mount('?q=verdita',{configureSessionStorage(win){
+    const store=win.sessionStorage;
+    Object.defineProperty(win,'sessionStorage',{get(){if(deny)throw new Error('quota');return store;}});
+  }});
+  try{
+    const before=JSON.stringify(ui.win.localStorage);
+    ui.click('[data-action="study-start-build"]');
+    assert.ok(ui.win.sessionStorage.getItem(STUDY_CHECKPOINT_KEY));
+    deny=true;ui.click('[data-action="study-end"]');
+    assert.equal(ui.$('#studyPanel').hidden,true);
+    assert.match(ui.$('#studyRecoveryNotice').textContent,/could not clear.*reappear after reload/i);
+    assert.equal(ui.$('#studyRecoveryNotice').hidden,false);
+    assert.doesNotMatch(ui.$('[data-action="study-start-build"]').textContent,/Resume/);
+    deny=false;ui.click('[data-action="study-start-build"]');ui.click('[data-action="study-end"]');
+    assert.equal(ui.$('#studyRecoveryNotice').hidden,true);
+    assert.equal(ui.win.sessionStorage.getItem(STUDY_CHECKPOINT_KEY),null);
+    assert.equal(JSON.stringify(ui.win.localStorage),before);
+  }finally{ui.close();}
+});
+
+test('a pending deep-linked dish lands once at the collection without jumping again when food arrives',async()=>{
+  let finish;
+  const foodPromise=new Promise(resolve=>{finish=resolve});
+  const scrolls=[];
+  const ui=await mount('?dish=roast-chicken',{
+    fetch:async path=>path.includes('food')?foodPromise:new Response(readFileSync(new URL(path,root),'utf8')),
+    onScrollIntoView:id=>scrolls.push(id)
+  });
+  try{
+    assert.equal(ui.win.document.activeElement.id,'stageTitle');
+    assert.deepEqual(scrolls,['stageTitle']);
+    ui.$('#searchInput').focus();
+    finish(new Response(readFileSync(new URL('data/food.json',root),'utf8')));
+    await until(()=>ui.$('#dishSelect').value==='roast-chicken');
+    assert.equal(ui.win.document.activeElement.id,'searchInput');
+    assert.deepEqual(scrolls,['stageTitle']);
+  }finally{ui.close();}
+});
+
+test('expanded result pagination and current reading position survive a fresh mount with the saved history entry',async()=>{
+  const route='?q=vanilla&dish=roast-chicken&flavor=Fruit';
+  let checkpoint;
+  const ui=await mount(route);
+  try{
+    assert.equal(ui.$('#catalogDeck').children.length,42);
+    ui.win.scrollTo({top:11400});
+    ui.click('[data-action="load-more"]');
+    assert.equal(ui.$('#catalogDeck').children.length,72);
+    assert.ok(ui.win.history.state.voodoo.visible>=72,'pagination is checkpointed immediately');
+    ui.win.scrollTo({top:11913});
+    ui.win.dispatchEvent(new ui.win.Event('pagehide'));
+    checkpoint=JSON.parse(JSON.stringify(ui.win.history.state));
+    assert.equal(checkpoint.voodoo.collectionCheckpoint,true);
+    assert.equal(checkpoint.voodoo.scrollY,11913);
+  }finally{ui.close();}
+  const reloaded=await mount(route,{initialHistory:checkpoint});
+  try{
+    assert.equal(reloaded.$('#catalogDeck').children.length,72);
+    assert.equal(reloaded.win.scrollY,11913);
+    assert.equal(reloaded.$('#resultCount').textContent,'72 profiles');
+    assert.equal(reloaded.win.document.activeElement,reloaded.win.document.body);
+  }finally{reloaded.close();}
+});
+
+test('collection checkpoint is bounded to current route and does not write repeatedly on unchanged visibility',async()=>{
+  const ui=await mount('?family=Whiskey');
+  try{
+    const writes=[];
+    const real=ui.win.history.replaceState.bind(ui.win.history);
+    ui.win.history.replaceState=(...args)=>{writes.push(args);return real(...args);};
+    ui.win.scrollTo({top:4400});
+    Object.defineProperty(ui.win.document,'visibilityState',{value:'hidden',configurable:true});
+    ui.win.document.dispatchEvent(new ui.win.Event('visibilitychange'));
+    assert.equal(ui.win.history.state.voodoo.collectionCheckpoint,true);
+    assert.equal(ui.win.history.state.voodoo.scrollY,4400);
+    assert.equal(writes.length,1);
+    ui.win.document.dispatchEvent(new ui.win.Event('visibilitychange'));
+    ui.win.dispatchEvent(new ui.win.Event('pagehide'));
+    assert.equal(writes.length,1);
+    const prior=JSON.stringify(ui.win.history.state);
+    const input=ui.$('#searchInput');input.value='pear';input.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    ui.win.scrollTo({top:120});
+    ui.win.dispatchEvent(new ui.win.Event('pagehide'));
+    assert.equal(JSON.stringify(ui.win.history.state),prior,'do not checkpoint against an old URL during debounce');
+    await until(()=>ui.win.location.search.includes('q=pear'));
+    assert.equal(ui.win.history.state.voodoo.collectionCheckpoint,false,'a changed selection cannot reuse previous checkpoint');
+  }finally{ui.close();}
+});
+
+test('collection reload restore ignores invalid checkpoints or a pending optional dish',async()=>{
+  for(const [route,historyState,fetch] of [
+    ['?family=Whiskey',{voodoo:{visible:84,scrollY:Infinity,collectionCheckpoint:true}},undefined],
+    ['?family=Whiskey',{voodoo:{visible:84,scrollY:1200,collectionCheckpoint:'yes'}},undefined],
+    ['?dish=roast-chicken',{voodoo:{visible:84,scrollY:8000,collectionCheckpoint:true}},
+      async path=>path.includes('food')?new Response('',{status:503}):new Response(readFileSync(new URL(path,root),'utf8'))],
+  ]){
+    const ui=await mount(route,{initialHistory:historyState,fetch});
+    try{
+      assert.equal(ui.win.scrollY,0);
+      if(route.includes('dish=')){
+        const before=JSON.stringify(ui.win.history.state);
+        ui.win.scrollTo({top:1800});
+        ui.win.dispatchEvent(new ui.win.Event('pagehide'));
+        assert.equal(JSON.stringify(ui.win.history.state),before,'do not replace position with pending unfiltered results');
+      }
+    }finally{ui.close();}
+  }
+});
+
+test('dish finder shows prospective filtered counts and can omit zero-match dishes without changing drink filters',async()=>{
+  const ui=await mount('?family=Wine&flavor=Citrus&dish=crab-benedict');
+  try{
+    assert.equal(ui.$('#resultCount').textContent,'0 profiles');
+    const url=ui.win.location.href;
+    ui.click('#dishLookup summary');
+    await until(()=>ui.win.document.activeElement.id==='dishLookupInput');
+    const field=ui.$('#dishLookupInput');
+    const setQuery=value=>{field.value=value;field.dispatchEvent(new ui.win.Event('input',{bubbles:true}));};
+    setQuery('brunch crab');
+    assert.match(ui.$('[data-dish="crab-benedict"][data-action="choose-dish"]').textContent,/0 in your selection.*4 reviewed drink suggestions overall/s);
+    const only=ui.$('#dishMatchesOnly');
+    assert.ok(only);
+    assert.equal(only.checked,false);
+    ui.click('#dishMatchesOnly');
+    assert.match(ui.$('#dishLookupCount').textContent,/0 dishes/);
+    assert.equal(ui.$('#dishLookupResults').children.length,0);
+    assert.match(ui.$('#dishLookupEmpty').textContent,/turn off/i);
+    assert.equal(ui.$('#dishLookupEmpty').hidden,false);
+    assert.equal(ui.win.location.href,url);
+    setQuery('');
+    assert.match(ui.$('#dishLookupCount').textContent,/16 dishes/);
+    assert.equal(ui.$('#dishLookupResults').children.length,8);
+    setQuery('redfish');
+    const choice=ui.$('[data-action="choose-dish"][data-dish="redfish"]');
+    assert.match(choice.textContent,/2 in your selection/);
+    ui.click('[data-action="choose-dish"][data-dish="redfish"]');
+    assert.equal(ui.$('#resultCount').textContent,'2 profiles');
+    assert.equal(ui.$('#dishSelect').value,'redfish');
+    assert.equal(ui.$('#flavorSelect').value,'Citrus');
+    assert.equal(new URL(ui.win.location.href).searchParams.get('family'),'Wine');
+    assert.equal(ui.$('#dishMatchesOnly').checked,true);
+    ui.click('#dishLookup summary');
+    await until(()=>ui.win.document.activeElement.id==='dishLookupInput');
+    setQuery('brunch crab');
+    assert.equal(ui.$('#dishLookupResults').children.length,0);
+    ui.click('#dishMatchesOnly');
+    assert.match(ui.$('[data-action="choose-dish"][data-dish="crab-benedict"]').textContent,/0 in your selection/);
+  }finally{ui.close();}
+});
+
+test('dish lookup updates prospective counts after drink filters change and restores focused dish identity',async()=>{
+  const ui=await mount('?family=Wine&flavor=Citrus');
+  try{
+    ui.click('#dishLookup summary');
+    await until(()=>ui.win.document.activeElement.id==='dishLookupInput');
+    const field=ui.$('#dishLookupInput');
+    field.value='brunch crab';field.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    const old=ui.$('[data-action="choose-dish"][data-dish="crab-benedict"]');
+    assert.match(old.textContent,/0 in your selection/);
+    old.focus();
+    const flavor=ui.$('#flavorSelect');
+    flavor.value='';flavor.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
+    const replacement=ui.$('[data-action="choose-dish"][data-dish="crab-benedict"]');
+    const expected=Number(replacement.textContent.match(/(\d+) in your selection/)[1]);
+    assert.equal(ui.win.document.activeElement,replacement);
+    ui.click('[data-action="choose-dish"][data-dish="crab-benedict"]');
+    assert.equal(parseInt(ui.$('#resultCount').textContent),expected);
+  }finally{ui.close();}
+});
+
+test('a queued drink query cannot select a newly empty dish from matching-only lookup',async()=>{
+  const ui=await mount('?family=Wine&flavor=Citrus');
+  try{
+    ui.click('#dishLookup summary');
+    await until(()=>ui.win.document.activeElement.id==='dishLookupInput');
+    const field=ui.$('#dishLookupInput');
+    field.value='redfish';field.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    ui.click('#dishMatchesOnly');
+    const old=ui.$('[data-action="choose-dish"][data-dish="redfish"]');
+    assert.match(old.textContent,/2 in your selection/);
+    const search=ui.$('#searchInput');
+    search.value='unmatchable query';search.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    old.click();
+    assert.equal(ui.$('#dishSelect').value,'');
+    assert.equal(ui.$('#resultCount').textContent,'0 profiles');
+    assert.equal(ui.$('#dishLookup').open,true);
+    assert.equal(ui.$('#dishLookupResults').children.length,0);
+    assert.equal(ui.win.document.activeElement,field);
+  }finally{ui.close();}
+});
+
+test('tasting-reference search narrows broad lookup, preserves filters and opens the exact existing tasting section',async()=>{
+  const ui=await mount('?q=pear&family=Whiskey');
+  try{
+    const broad=parseInt(ui.$('#resultCount').textContent);
+    ui.click('[data-action="tasting-search"]');
+    assert.equal(ui.$('[data-action="tasting-search"]').getAttribute('aria-pressed'),'true');
+    assert.equal(ui.$('[data-action="ingredient-search"]').getAttribute('aria-pressed'),'false');
+    assert.equal(ui.$('#searchInput').value,'pear');
+    assert.equal(ui.$('#searchInput').getAttribute('aria-label'),'Search recorded tasting notes');
+    assert.equal(new URL(ui.win.location.href).searchParams.get('tasting'),'1');
+    assert.equal(new URL(ui.win.location.href).searchParams.get('family'),'Whiskey');
+    assert.ok(parseInt(ui.$('#resultCount').textContent)<broad);
+    const first=ui.$('.card-tasting-match');
+    assert.ok(first);
+    assert.match(first.textContent,/Palate|Aroma|Finish|Body/);
+    assert.match(first.textContent,/pear/i);
+    assert.doesNotMatch(first.textContent,/Paired dish name|Pairing reason/);
+    const card=first.closest('.catalog-card'),id=card.dataset.cardId;
+    ui.click('[data-card-id="'+id+'"] .card-open');
+    await until(()=>ui.win.document.activeElement.id==='profileTasting');
+    assert.match(ui.$('#profileTasting').textContent,/pear/i);
+    ui.click('[data-action="close-profile"]');
+    await until(()=>ui.$('#profileLayer').getAttribute('aria-hidden')==='true');
+    assert.equal(new URL(ui.win.location.href).searchParams.get('tasting'),'1');
+    ui.click('[data-action="search-all"]');
+    assert.equal(new URL(ui.win.location.href).searchParams.has('family'),false);
+    assert.equal(new URL(ui.win.location.href).searchParams.get('tasting'),'1');
+    ui.click('[data-action="ingredient-search"]');
+    assert.equal(new URL(ui.win.location.href).searchParams.has('tasting'),false);
+    assert.equal(new URL(ui.win.location.href).searchParams.get('ingredients'),'1');
+    ui.click('[data-action="tasting-search"]');
+    assert.equal(new URL(ui.win.location.href).searchParams.get('tasting'),'1');
+    assert.equal(new URL(ui.win.location.href).searchParams.has('ingredients'),false);
+    ui.click('[data-action="toggle-filters"]');
+    ui.click('#trainingOnly');
+    assert.equal(new URL(ui.win.location.href).searchParams.has('tasting'),false);
+    assert.equal(new URL(ui.win.location.href).searchParams.get('training'),'1');
+  }finally{ui.close();}
+});
+
+test('empty tasting search recovery retains its corpus and broad search remains available',async()=>{
+  const ui=await mount('?q=unmatchable&tasting=1&family=Wine');
+  try{
+    assert.equal(ui.$('#resultCount').textContent,'0 profiles');
+    assert.match(ui.$('[data-action="recover-selection"]').textContent,/with tasting notes/);
+    ui.click('[data-action="recover-selection"]');
+    assert.equal(new URL(ui.win.location.href).searchParams.get('tasting'),'1');
+    assert.ok(parseInt(ui.$('#resultCount').textContent)>0);
+    assert.equal(ui.$('#searchInput').value,'');
+    ui.click('[data-action="remove-filter"][data-filter="tastingOnly"]');
+    assert.equal(new URL(ui.win.location.href).searchParams.has('tasting'),false);
+    assert.equal(ui.$('#resultCount').textContent,'359 profiles');
+  }finally{ui.close();}
+});
+
+test('tasting stage selector predicts exact scope, shows only that stage and changes no other filters',async()=>{
+  const ui=await mount('?q=smoke&tasting=1');
+  try{
+    assert.equal(ui.$('#resultCount').textContent,'26 profiles');
+    const select=ui.$('#tastingStageSelect');
+    assert.ok(select);
+    assert.equal(ui.$('#tastingStageControl').hidden,false);
+    assert.equal(select.value,'');
+    const options=()=>[...select.options].map(o=>o.textContent);
+    assert.deepEqual(options(),['All stages (26)','Palate (9)','Aroma (16)','Body (0)','Finish (7)']);
+    select.value='Palate';select.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
+    assert.equal(ui.$('#resultCount').textContent,'9 profiles');
+    assert.deepEqual(options(),['All stages (26)','Palate (9)','Aroma (16)','Body (0)','Finish (7)']);
+    assert.ok([...ui.win.document.querySelectorAll('.card-tasting-match li b')].every(b=>b.textContent==='Palate:'));
+    assert.equal(new URL(ui.win.location.href).searchParams.get('tastingStage'),'Palate');
+    select.value='Body';select.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
+    assert.equal(ui.$('#resultCount').textContent,'0 profiles');
+    assert.match(ui.$('[data-action="recover-selection"]').textContent,/with body notes/i);
+    ui.click('[data-action="recover-selection"]');
+    assert.ok(parseInt(ui.$('#resultCount').textContent)>0);
+    assert.equal(new URL(ui.win.location.href).searchParams.get('tastingStage'),'Body');
+    assert.equal(ui.$('#searchInput').value,'');
+    ui.click('[data-action="remove-filter"][data-filter="tastingStage"]');
+    assert.equal(select.value,'');
+    assert.equal(new URL(ui.win.location.href).searchParams.get('tasting'),'1');
+    assert.equal(ui.$('#resultCount').textContent,'349 profiles');
+    ui.click('[data-action="tasting-search"]');
+    assert.equal(ui.$('#tastingStageControl').hidden,true);
+    assert.equal(select.disabled,true);
+  }finally{ui.close();}
+});
+
+test('cocktail ingredient reference links open scoped product profiles and restore the original exact ingredient focus',async()=>{
+  const ui=await mount('?family=Cocktail&q=espresso&drink=espresso-old-fashioned');
+  try{
+    const links=[...ui.win.document.querySelectorAll('#profileIngredients .ingredient-reference-link')];
+    assert.deepEqual(links.map(el=>el.dataset.drinkId),['old-forester-rye','licor-43-original']);
+    assert.match(links[0].textContent,/Old Forester Rye.*Library reference/s);
+    assert.match(links[1].textContent,/Licor 43.*Name-level.*Licor 43 Original/s);
+    assert.match(ui.$('#profileIngredientScope').textContent,/not.*confirmation/i);
+    assert.match(ui.$('#profileIngredients').textContent,/Pierre Ferrand Cognac/);
+    const scroll=ui.$('.profile-scroll');scroll.scrollTop=432;
+    ui.click('#profileIngredients [data-drink-id="old-forester-rye"]');
+    assert.equal(ui.$('#profileTitle').textContent,'Old Forester Rye');
+    assert.match(ui.$('#recipeReferences').textContent,/Espresso Old Fashioned/);
+    assert.match(ui.$('#recipeReferences').textContent,/Old Forester Rye/);
+    assert.match(ui.$('#recipeReferences').textContent,/not.*confirmed current/i);
+    ui.click('[data-action="previous-profile"]');
+    await until(()=>ui.$('#profileTitle').textContent==='Espresso Old Fashioned');
+    await until(()=>ui.win.document.activeElement.dataset.drinkId==='old-forester-rye');
+    assert.equal(ui.$('.profile-scroll').scrollTop,432);
+    assert.equal(new URL(ui.win.location.href).searchParams.get('family'),'Cocktail');
+    assert.equal(new URL(ui.win.location.href).searchParams.get('q'),'espresso');
+  }finally{ui.close();}
+});
+
+test('reverse cocktail references preserve name-level scope, source text, and stable Back focus without speculative alternatives',async()=>{
+  const ui=await mount('?drink=licor-43-original');
+  try{
+    const refs=ui.$('#recipeReferences');
+    assert.ok(refs);
+    assert.deepEqual([...refs.querySelectorAll('[data-drink-id]')].map(el=>el.dataset.drinkId).sort(),['espresso-old-fashioned','frozen-bourbon-milk-punch']);
+    assert.equal(refs.querySelectorAll('[data-reference-kind="name"]').length,2);
+    assert.match(refs.textContent,/Name-level/);
+    ui.click('#recipeReferences [data-drink-id="frozen-bourbon-milk-punch"]');
+    assert.equal(ui.$('#profileTitle').textContent,'Frozen Bourbon Milk Punch');
+    assert.match(ui.$('#profileIngredients').textContent,/Licor 43 Original/);
+    ui.click('[data-action="previous-profile"]');
+    await until(()=>ui.$('#profileTitle').textContent==='Licor 43 Original');
+    await until(()=>ui.win.document.activeElement.dataset.drinkId==='frozen-bourbon-milk-punch');
+  }finally{ui.close();}
+  const none=await mount('?drink=blantons-private-barrel-old-fashioned');
+  try{
+    assert.equal(none.$('#profileIngredients .ingredient-reference-link'),null);
+    assert.match(none.$('#profileIngredients').textContent,/Blanton/);
+  }finally{none.close();}
+});
+
+test('original training product links preserve source lines and restore the training occurrence rather than the menu occurrence',async()=>{
+  const ui=await mount('?drink=espresso-old-fashioned');
+  try{
+    const training=ui.$('#profileTraining');training.open=true;
+    assert.match(ui.$('#profileTraining [data-training-field="ingredients"]').textContent,/1 oz Old Forester Rye/);
+    const original=ui.$('#profileTraining .ingredient-reference-link[data-drink-id="old-forester-rye"]');
+    assert.ok(original);
+    assert.equal(original.dataset.referenceSource,'training');
+    assert.match(original.textContent,/1 oz Old Forester Rye/);
+    ui.$('.profile-scroll').scrollTop=640;
+    ui.click('#profileTraining .ingredient-reference-link[data-drink-id="old-forester-rye"]');
+    assert.equal(ui.$('#profileTitle').textContent,'Old Forester Rye');
+    const reverse=ui.$('#recipeReferences [data-drink-id="espresso-old-fashioned"]');
+    assert.match(reverse.textContent,/Recorded: Old Forester Rye.*Original training page 2: 1 oz Old Forester Rye/s);
+    assert.equal(ui.win.document.querySelectorAll('#recipeReferences [data-drink-id="espresso-old-fashioned"]').length,1);
+    ui.click('[data-action="previous-profile"]');
+    await until(()=>ui.$('#profileTitle').textContent==='Espresso Old Fashioned');
+    await until(()=>ui.win.document.activeElement.dataset.referenceSource==='training');
+    assert.equal(ui.$('#profileTraining').open,true);
+    assert.equal(ui.$('.profile-scroll').scrollTop,640);
+    assert.equal(ui.win.document.activeElement.dataset.drinkId,'old-forester-rye');
+  }finally{ui.close();}
+});
+
+test('a training-only spirit reference opens its original build and never adds a link to a conflicting menu ingredient',async()=>{
+  const ui=await mount('?drink=corazon-tequila-blanco');
+  try{
+    const reverse=ui.$('#recipeReferences [data-drink-id="snake-oil-saloon"]');
+    assert.ok(reverse);
+    assert.match(reverse.textContent,/Original training page 11: 1.0 oz Corazon Blanco/);
+    assert.doesNotMatch(reverse.textContent,/Recorded: Coraz/);
+    assert.equal(reverse.dataset.trainingOnly,'true');
+    ui.click('#recipeReferences [data-drink-id="snake-oil-saloon"]');
+    assert.equal(ui.$('#profileTitle').textContent,'Snake Oil Salesman');
+    assert.match(ui.$('#profileIngredients').textContent,/Corazón Silver Tequila/);
+    assert.equal(ui.$('#profileIngredients [data-drink-id="corazon-tequila-blanco"]'),null);
+    assert.equal(ui.$('#profileTraining').open,true);
+    await until(()=>ui.win.document.activeElement.id==='profileTraining');
+    assert.match(ui.$('#profileTraining .ingredient-reference-link[data-drink-id="corazon-tequila-blanco"]').textContent,/1.0 oz Corazon Blanco/);
+    ui.click('[data-action="previous-profile"]');
+    await until(()=>ui.$('#profileTitle').textContent==='Corazón Tequila Blanco');
+    await until(()=>ui.win.document.activeElement.dataset.drinkId==='snake-oil-saloon');
+  }finally{ui.close();}
+});

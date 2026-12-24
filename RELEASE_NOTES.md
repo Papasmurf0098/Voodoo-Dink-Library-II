@@ -1,6 +1,18 @@
-# December 24, 2026 · cycle 88 (candidate)
+# December 24, 2026 · cycle 90 (candidate)
 
-Tasting-only search now offers an optional stage selector (All stages, Palate, Aroma, Body, Finish). Each option includes the exact prospective count while preserving all other restrictions, including dish and Saved group; all terms must occur within the selected stage and only exact matching original notes display. Default all-stage unchanged; narrow flavor themes separately and clearly, preserve the selected stage in URLs and empty recovery, clear on mode switch. Smoke 26 across stages, 9 palate and 7 finish; dry 43 overall, 7 palate and 34 finish. No sensory evidence, pairing or personal-data changes. Three red-to-green regression groups; complete local gate 372/372 and 44 hashes; actual live verification pending.
+Cross-reference the supplied original training ingredient lines separately from the catalog ingredient list. 16 new training source rows (3 exact names, 13 scoped name-level) plus 16 catalog rows yield 17 unique recipe/product navigation pairs across 15 cocktail profiles and 13 products. Reciprocal links show original page and literal source line separately from the recorded catalog line. Snake Oil Salesman page 11 is a training-only Corazón Blanco reference, not a claim about its separate catalog Silver ingredient; follow it directly to the original build disclosure. Existing source lists, comparison and study remain verbatim. Distinct training/catalog/reverse link focus and reading position restored. Three red-to-green groups. No data, recipe, bottle or source claims amended; complete local gate 379/379 and 44 hashes; live check pending.
+
+---
+
+# December 24, 2026 · cycle 89 (candidate)
+
+Connect recorded cocktail ingredients to separate product-reference profiles and reciprocal cocktail links within the Service brief. Seven exact normalized product names and nine explicitly scoped name-level recorded-line mappings span 14 recipes and 13 separate products. Retain all original ingredient lines; name-level links show the full separate reference and do not confirm actual bottle, recipe, stock or variant. Unknown or ambiguous products, unresolved identities, missing or renamed targets and duplicates are not guessed. Existing Back/previous-profile navigation restores the exact originating link and reading position. Four red-to-green groups and duplicate-case guard, no catalog or source changes. Actual baseline Espresso Old Fashioned named Old Forester Rye and Licor 43 as plain text, no direct product links. Initial full run exposed static rendering contract and test-worker heap limit; retained no-link rendering fallback and split 141 advanced/service groups 94/47 without deleting or weakening tests. Complete rerun 376/376, 44 asset hashes; live check pending.
+
+---
+
+# December 24, 2026 · cycle 88 (published)
+
+Tasting-only search now offers an optional stage selector (All stages, Palate, Aroma, Body, Finish). Each option includes the exact prospective count while preserving all other restrictions, including dish and Saved group; all terms must occur within the selected stage and only exact matching original notes display. Default all-stage unchanged; narrow flavor themes separately and clearly, preserve the selected stage in URLs and empty recovery, clear on mode switch. Smoke 26 across stages, 9 palate and 7 finish; dry 43 overall, 7 palate and 34 finish. No sensory evidence, pairing or personal-data changes. PR #29 main 3c9bbad0, 372/372, Node22/24 CI 51686133960, Pages 51686360181 and 11 live assets exact. Actual 320×568 Chrome: smoke stage options 26/9/16/0/7, Palate 9 cards with exact Palate rows, Finish 7 with Finish rows. Body 0 → explicit recovery 210 body-reference profiles, stage retained. 168×44px control, no measured overflow. No physical-device or sensory verification claim.
 
 ---
 

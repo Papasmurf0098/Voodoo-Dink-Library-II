@@ -239,6 +239,95 @@ export function enrichEntry(entry, index = 0) {
   };
 }
 
+// Navigation only: the existing recorded ingredient wording and the
+// separate library product reference are never combined into a recipe or
+// a venue-bottle claim. These specific shortened names are reviewed
+// references, not a fuzzy brand/variant inference. If the recorded line
+// or exact target name changes, the explicit mapping disappears.
+const INGREDIENT_NAME_REFERENCES = new Map([
+  ["Tito's Vodka",'titos-handmade-vodka',"Tito's Handmade Vodka"],
+  ['Gray Whale Gin (sheet spells Grey Whale)','gray-whale-gin','Gray Whale Gin'],
+  ['St-Germain','stgermain-elderflower-liqueur','St‑Germain Elderflower Liqueur'],
+  ['Licor 43','licor-43-original','Licor 43 Original'],
+  ['Amaro Nonino','amaro-nonino-quintessentia','Amaro Nonino Quintessentia'],
+  ['Corazón Blanco','corazon-tequila-blanco','Corazón Tequila Blanco'],
+  ['Luxardo Amaretto','luxardo-amaretto-di-saschira','Luxardo Amaretto di Saschira'],
+].map(([line,id,name])=>[normalizeText(line),{id,name:normalizeText(name)}]));
+
+// Original training rows are separate evidence from catalog ingredient
+// descriptions. Each exact page and full line is curated, not parsed from
+// arbitrary batch text or treated as the current house recipe.
+const TRAINING_INGREDIENT_REFERENCES = [
+  ['saint-vallencourt',9,'2 oz Tito’s','titos-handmade-vodka',"Tito's Handmade Vodka",'name'],
+  ['pimp-chalice',27,'0.75 oz Grey Whale Gin','gray-whale-gin','Gray Whale Gin','name'],
+  ['pimp-chalice',27,'0.50 oz Grey Goose','grey-goose-vodka','Grey Goose Vodka','name'],
+  ['snake-oil-saloon',11,'1.0 oz Corazon Blanco','corazon-tequila-blanco','Corazón Tequila Blanco','name'],
+  ['blanche-devereaux-vol-2',29,'0.50oz St Germain','stgermain-elderflower-liqueur','St‑Germain Elderflower Liqueur','name'],
+  ['turbo-lover-espresso-martini',13,'1.5 oz Ketel One Vodka','ketel-one-vodka','Ketel One Vodka','exact'],
+  ['frozen-bourbon-milk-punch',16,'Liquor 43','licor-43-original','Licor 43 Original','name'],
+  ['the-big-lebowski',23,'1.5 oz Svedka','svedka-vodka','SVEDKA Vodka','name'],
+  ['hooo-lawd',24,'1 oz Fernet Branca','fernet-branca','Fernet-Branca','exact'],
+  ['shakeys-cajun-bloody-mary',21,'2 oz Grey Goose','grey-goose-vodka','Grey Goose Vodka','name'],
+  ['breakfast-old-fashioned',22,'0.5 oz Amaro Nonino','amaro-nonino-quintessentia','Amaro Nonino Quintessentia','name'],
+  ['gris-gris-rita',6,'1.75 oz Corazon Blanco','corazon-tequila-blanco','Corazón Tequila Blanco','name'],
+  ['jameoretto-sour',7,'.25 oz Luxardo Amaretto','luxardo-amaretto-di-saschira','Luxardo Amaretto di Saschira','name'],
+  ['blanche-devereaux-vol-3',4,'.5 oz Luxardo Amaretto','luxardo-amaretto-di-saschira','Luxardo Amaretto di Saschira','name'],
+  ['espresso-old-fashioned',2,'1 oz Old Forester Rye','old-forester-rye','Old Forester Rye','exact'],
+  ['espresso-old-fashioned',2,'.25 oz Licor 43','licor-43-original','Licor 43 Original','name'],
+];
+
+export function buildIngredientReferences(entries) {
+  const recipes=entries.filter(entry=>['Cocktail','Mocktail'].includes(entry.family));
+  const products=entries.filter(entry=>!['Cocktail','Mocktail'].includes(entry.family));
+  const byId=new Map(products.map(entry=>[entry.id,entry]));
+  const byName=new Map();
+  for(const entry of products){
+    const key=normalizeText(entry.name);
+    if(!key)continue;
+    if(!byName.has(key))byName.set(key,[]);
+    byName.get(key).push(entry);
+  }
+  const forward=new Map(),reverse=new Map();
+  for(const recipe of recipes){
+    const seen=new Set();
+    for(const line of recipe.ingredients||[]){
+      const key=normalizeText(line);
+      const exact=byName.get(key)||[];
+      if(exact.length>1)continue;
+      const mapped=INGREDIENT_NAME_REFERENCES.get(key);
+      const candidate=exact[0]||byId.get(mapped?.id);
+      const kind=exact.length?'exact':'name';
+      if(!candidate || candidate._previewLabel==='Reference needs confirmation' ||
+        (kind==='name'&&normalizeText(candidate.name)!==mapped?.name))continue;
+      // One destination per recipe/product keeps forward and reverse
+      // navigation unambiguous; the source ingredient list stays intact.
+      if(seen.has(candidate.id))continue;
+      seen.add(candidate.id);
+      const row={recipeId:recipe.id,productId:candidate.id,line,kind};
+      if(!forward.has(recipe.id))forward.set(recipe.id,[]);
+      if(!reverse.has(candidate.id))reverse.set(candidate.id,[]);
+      forward.get(recipe.id).push(row);
+      reverse.get(candidate.id).push(row);
+    }
+  }
+  const trainingForward=new Map(),trainingReverse=new Map();
+  const recipesById=new Map(recipes.map(recipe=>[recipe.id,recipe]));
+  for(const [recipeId,page,line,productId,expectedName,kind] of TRAINING_INGREDIENT_REFERENCES){
+    const recipe=recipesById.get(recipeId),product=byId.get(productId);
+    const sheet=recipe&&getBuildSheet(recipe);
+    if(!product||product._previewLabel==='Reference needs confirmation'||
+      normalizeText(product.name)!==normalizeText(expectedName)||
+      (byName.get(normalizeText(product.name))||[]).length!==1||
+      sheet?.page!==page||!sheet.text?.ingredients.includes(line))continue;
+    const row={recipeId,productId,page,line,kind};
+    if(!trainingForward.has(recipeId))trainingForward.set(recipeId,[]);
+    if(!trainingReverse.has(productId))trainingReverse.set(productId,[]);
+    trainingForward.get(recipeId).push(row);
+    trainingReverse.get(productId).push(row);
+  }
+  return {forward,reverse,trainingForward,trainingReverse};
+}
+
 export function deriveFacets(entries) {
   const familyCounts = { All: entries.length };
   const categoryCounts = new Map();

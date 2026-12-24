@@ -387,7 +387,7 @@ Recorded-data computation across 359 distinct profiles: 349 have conservatively 
 
 Live baseline Chrome confirmed 159 results for honey; the candidate's top five are exact documented palate honey notes, while prefix-only honeydew/honeysuckle remain clearly labeled when present lower in the results. No claim these are physically tasted or measured in service. DOM tests verify direct tasting section focus, mutually exclusive scope, explicit sort, conservative rejection of negatives and unknown terms, saved/route recovery, match-count integration and continued availability of broad search. Actual after-deployment Chrome 320×568: honey 159→68, Blanton’s Gold first (Palate honey/Aroma honey), tasting section aligned to reader top118px; close returns to mode and count. No measured layout errors or real phone/VoiceOver claim.
 
-### Stage-refined tasting lookup (cycle 88, candidate)
+### Stage-refined tasting lookup (cycle 88, published)
 
 Deterministic stage evidence counts (distinct drink profiles; one can occur in several stages):
 
@@ -399,4 +399,12 @@ Deterministic stage evidence counts (distinct drink profiles; one can occur in s
 | sweet | 87 | 52 | 16 | 4 | 28 |
 | silky | 15 | 0 | 0 | 11 | 4 |
 
-Each count uses eligible recorded text, not physical taste evidence or ingredient verification. Four composite synthetic scenarios verify all-stage/current-stage counts and every active dish count against independently filtered lists; cross-stage multi-word matches cannot satisfy a single-stage request. Options update in place, zero-result recovery keeps selected stage, scope switch and share links do not leak stage. Visual verification follows deployment.
+Each count uses eligible recorded text, not physical taste evidence or ingredient verification. Four composite synthetic scenarios verify all-stage/current-stage counts and every active dish count against independently filtered lists; cross-stage multi-word matches cannot satisfy a single-stage request. Options update in place, zero-result recovery keeps selected stage, scope switch and share links do not leak stage. Actual 320×568 desktop Chrome showed the exact predicted smoke counts; Palate yielded 9 profiles with all Palate rows, Finish 7 with Finish rows; Body 0, recovery offered and returned 210 body-note profiles. Stage chooser 168×44px, no measured layout issues.
+
+### Recorded recipe-to-product navigation (cycle 89, candidate)
+
+Actual live Espresso Old Fashioned: seven recorded ingredient lines, zero direct product-reference controls, Old Forester Rye and Licor 43 plain text. The new local index identifies **16** recipe/product links across **14** cocktail profiles and **13** separate product profiles: **7** exact normalized product names and **9** explicitly scoped name-level cross-references. One click can open a separate reference; reciprocal references navigate back to a cocktail without another search. Existing source contents unchanged. All linked original lines checked against their recipe entry; unknown/different variants remain unlinked; independent tests cover duplicate cases, missing or renamed product, unresolved identity and exact origin focus/scroll. No stock, current recipe, product equivalence or actual service-timing claim. Actual live browser walkthrough pending.
+
+### Original training-to-product reference navigation (cycle 90, candidate)
+
+16 exact preserved catalog-line reference rows plus 16 exact original training-page/line rows (3 exact product names, 13 name-level) produce 32 source rows and 17 unique recipe/product navigation pairs across 15 cocktails and 13 products. Fifteen catalog relationships also have a training row; Aperol Spritz remains catalog-only, Snake Oil Salesman training-only. A combined reverse card displays each source separately without claiming recipe consistency. Original sheet transcription, build, comparison and study evidence remain unchanged. Synthetic navigation confirms training-only opens the existing source disclosure and returns to the original reverse link; exact training occurrence is restored when the same product also appears in catalog ingredients.
