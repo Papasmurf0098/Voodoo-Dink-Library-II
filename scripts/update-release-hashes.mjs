@@ -1,0 +1,28 @@
+// Generates the committed release identity and exact byte hashes. No build step
+// is required for GitHub Pages. Run after editing protected assets or sw.js.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { COCKTAIL_BUILD_SHEETS } from '../js/build-sheets.js';
+const root = new URL('../', import.meta.url);
+const file = new URL('sw.js',root);
+const source = readFileSync(file,'utf8');
+const start = '// BEGIN GENERATED RELEASE';
+const end = '// END GENERATED RELEASE';
+const pattern = /\/\/ BEGIN GENERATED RELEASE[\s\S]*?\/\/ END GENERATED RELEASE/;
+if (!pattern.test(source)) throw Error('Missing generated release block');
+const required = source.match(/const REQUIRED = (\[[^;]+\]);/);
+if (!required) throw Error('Missing required asset array');
+const paths = JSON.parse(required[1].replaceAll("'",'"'));
+const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+const names = [...new Set([...paths, './data/food.json', ...Object.values(COCKTAIL_BUILD_SHEETS).map(sheet=>sheet.href)].map(path => path==='./'?'index.html':path.replace(/^\.\//,'')))].sort();
+const hashes = Object.fromEntries(names.map(path=>[path,hash(readFileSync(new URL(path,root)))]));
+const release = hash(source.replace(pattern,'// generated release') + JSON.stringify(hashes));
+const block = `${start}\nconst RELEASE_ID = '${release.slice(0,24)}';\nconst RELEASE_HASHES = ${JSON.stringify(hashes,null,2)};\n${end}`;
+const output = source.replace(pattern,block);
+if (process.argv.includes('--check')) {
+  if (source !== output) { console.error('Release hashes are stale. Run node scripts/update-release-hashes.mjs.'); process.exitCode=1; }
+  else console.log(`Release hashes verified for ${names.length} assets.`);
+} else {
+  writeFileSync(file,output);
+  console.log(`Generated release ${release.slice(0,24)} for ${names.length} assets.`);
+}

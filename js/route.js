@@ -1,12 +1,18 @@
-import { FAMILY_ORDER, FLAVOR_FILTERS, getCategories } from './catalog.js';
+import { FAMILY_ORDER, FLAVOR_FILTERS, getCategories, DEFAULT_SORT, SORT_OPTIONS, STRENGTH_SCOPES, TRAINING_FIELDS } from './catalog.js';
 
 export const FILTER_DEFAULTS = Object.freeze({
   query: '', family: 'All', category: 'All', confidence: 'All',
-  pairingsOnly: false, caveatsOnly: false, dish: '', flavor: '', menu: '',
+  pairingsOnly: false, caveatsOnly: false, dish: '', dishLegacy: '', flavor: '', menu: '', strengthScope: '', trainingOnly: false, trainingField: '', ingredientsOnly:false,
 });
-const SORTS = ['name', 'name-desc', 'abv-asc', 'abv-desc', 'family', 'confidence', 'original'];
 
-export function readRoute(search, entries, food, defaultSort = 'name') {
+// Keep the active dish ID canonical for filtering, but retain the original
+// historical link in the URL until the user explicitly selects another dish.
+export function resolveDishRoute(id, food) {
+  const dish=food.find(item=>item.id===id||item.legacyIds?.includes(id));
+  return {dish:dish?.id||'',dishLegacy:dish&&dish.id!==id?id:''};
+}
+
+export function readRoute(search, entries, food, defaultSort = DEFAULT_SORT) {
   const params = new URLSearchParams(search);
   const family = FAMILY_ORDER.includes(params.get('family')) ? params.get('family') : 'All';
   const category = getCategories(entries, family).some(({ name }) => name === params.get('category')) ? params.get('category') : 'All';
@@ -17,25 +23,33 @@ export function readRoute(search, entries, food, defaultSort = 'name') {
     query: params.get('q') || '',
     confidence: ['High', 'Medium', 'Low'].includes(params.get('confidence')) ? params.get('confidence') : 'All',
     scope: ['favorites', 'recent'].includes(params.get('scope')) ? params.get('scope') : 'all',
-    sort: SORTS.includes(params.get('sort')) ? params.get('sort') : defaultSort,
+    sort: SORT_OPTIONS.includes(params.get('sort')) ? params.get('sort') : defaultSort,
     pairingsOnly: params.get('pairings') === '1',
     caveatsOnly: params.get('caveats') === '1',
-    dish: food.find((dish) => dish.id === params.get('dish') || dish.legacyIds?.includes(params.get('dish')))?.id || '',
+    ...resolveDishRoute(params.get('dish'),food),
     flavor: Object.hasOwn(FLAVOR_FILTERS, params.get('flavor')) ? params.get('flavor') : '',
     menu: ['listed', 'not-found'].includes(params.get('menu')) ? params.get('menu') : '',
+    strengthScope: Object.hasOwn(STRENGTH_SCOPES, params.get('strength')) ? params.get('strength') : '',
+    trainingOnly: params.get('training') === '1',
+    ingredientsOnly: params.get('training') !== '1' && params.get('ingredients') === '1',
+    trainingField: params.get('training') === '1' && Object.hasOwn(TRAINING_FIELDS,params.get('trainingField')) ? params.get('trainingField') : '',
     missingDrink: Boolean(drink && !selectedId),
   };
 }
 
 export function routeUrl(pathname, state) {
   const params = new URLSearchParams();
-  const fields = { query: 'q', family: 'family', category: 'category', confidence: 'confidence', scope: 'scope', sort: 'sort', selectedId: 'drink', dish: 'dish', flavor: 'flavor', menu: 'menu' };
-  const defaults = { ...FILTER_DEFAULTS, scope: 'all', sort: 'name', selectedId: null };
+  const fields = { query: 'q', family: 'family', category: 'category', confidence: 'confidence', scope: 'scope', sort: 'sort', selectedId: 'drink', dish: 'dish', flavor: 'flavor', menu: 'menu', strengthScope: 'strength' };
+  const defaults = { ...FILTER_DEFAULTS, scope: 'all', sort: DEFAULT_SORT, selectedId: null };
   for (const [key, param] of Object.entries(fields)) {
-    if (state[key] && state[key] !== defaults[key]) params.set(param, state[key]);
+    if (state[key] && state[key] !== defaults[key]) params.set(param, key==='dish'&&state.dishLegacy?state.dishLegacy:state[key]);
   }
   if (state.pairingsOnly) params.set('pairings', '1');
   if (state.caveatsOnly) params.set('caveats', '1');
+  if (state.trainingOnly) {
+    params.set('training', '1');
+    if (Object.hasOwn(TRAINING_FIELDS,state.trainingField)) params.set('trainingField',state.trainingField);
+  } else if (state.ingredientsOnly) params.set('ingredients','1');
   return `${pathname}${params.size ? `?${params}` : ''}`;
 }
 

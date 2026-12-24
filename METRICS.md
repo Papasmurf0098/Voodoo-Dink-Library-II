@@ -1,0 +1,277 @@
+# Voodoo Drink Library · measured development scorecard
+
+## December 23 cycle 10: filtering and stable card rendering
+
+Baseline: `793009a407396f3096902736e7805402f9fb0180`. Compared against the tested cycle-10 working tree using the same catalog (359 visible profiles), Node 24 and jsdom, no network. Seven warmed samples per scenario. The script instruments a temporary in-memory copy of the app and counts actual filter calls/source partition calculations and direct card-deck child-list mutations. Raw samples: [audits/performance-2026-12-23.json](audits/performance-2026-12-23.json).
+
+| Scenario/metric | Baseline median | Cycle 10 median |
+|---|---:|---:|
+| 13 category/sort/dish changes: filter and sort calls | 52 | 13 |
+| Filter/sort compute time (all 13 actions) | 10.19 ms | 2.58 ms |
+| Repeated study source partitions | 2,211 | 0 |
+| Direct card-deck mutations | 13 | 12 |
+| Aggregate jsdom interaction time | 668.39 ms | 458.35 ms |
+| 10 density/Saved cross-tab updates: filter and sort calls | 40 | 10 |
+| Repeated study source partitions | 3,100 | 0 |
+| Direct card-deck mutations | 10 | 0 |
+| Aggregate jsdom interaction time | 415.17 ms | 130.67 ms |
+
+Timings varied across separate runs; an earlier changed-selection series was slower after the first optimization. The deterministic operation and mutation counts are stronger evidence than a wall-clock speed estimate. These are synthetic desktop DOM timings, not material user timing, physical iPhone performance, browser paint or clinical outcomes. No claim of equal gains on a phone.
+
+Reproduce: `node scripts/benchmark-library.mjs --ref 793009a407396f3096902736e7805402f9fb0180` and `node scripts/benchmark-library.mjs` from the current checkout. The recorded cases include ordinary category/sort/dish changes and updates that need not reconstruct cards; no actual private saved items.
+
+Other verified workflow measurements: dish selection render corrected 349 previously unrelated previews (696/696 relationships checked in simulated DOM); source panel shows 486 latest rows before 797 historical rows across the catalog, with all 1,283 preserved. Study rounds contain up to ten distinct cards; no score or persistent study history. Native device/VoiceOver/offline install and actual usage remain unmeasured.
+
+### Strength reference clarity (cycle 12)
+
+Verified exact counts on the normalized 359-profile catalog: 223 numeric product references, 11 menu-designated non-alcoholic records (9 numeric zeros, 2 mocktails without numeric values), 125 unestablished strengths. Thus 232 valid numeric records and 127 unranked records. Previously the card/header amount had no adjacent evidence-scope label and the result summary did not distinguish these counts; after this cycle all card/header render paths use the explicit evidence-scope label, and the three filter sets are mutually exclusive and exhaustive (tested). These are deterministic software/catalog checks, not measured comprehension, native layout, or consumption advice.
+
+### Training build accessibility (cycle 13)
+
+25/25 individually mapped existing training pages now have readable ingredients, build, ice and presentation sections in the profile (previously 0/25 text builds; all required an external PDF view for those details). All 237/237 transcribed lines matched normalized text in their exact source PDF via local Poppler, including left-column line wraps; this is a source-text check, not a visual check. The chapter requires one tap after opening a mapped profile, and no separate request for the text because the previously precached build-sheets module contains it. The original remains linked for verification. No measured service speed, physical-device offline, or current house recipe claim.
+
+### Coherent release cache (cycle 14)
+
+18 unique exact-byte hashes cover the required runtime set and optional food menu. In the synthetic VM reproduction, previously a valid changed script replaced the known-good script after one fetch; the new worker returns the validated cached bytes on the second request with no additional fetch, rejects a cache miss served a different valid release and recovers when matching bytes become available. An install with a valid but wrong catalog module previously succeeded; now it rejects. An upgrade with active clients previously called skipWaiting; now it does not. These are simulated lifecycle/cache checks, not real browser update measurements. Initial uncontrolled fetches, optional unpinned PDFs/photos and native iPhone behaviour remain limitations.
+
+### Original training PDFs across releases (cycle 15)
+
+Exact manifest coverage 18 → 43 unique assets: 25 mapped PDF originals added on demand, no extra required install downloads. In synthetic cache activation, the matching whole PDF previously was lost on cleanup (0 retained); the new implementation migrated 1/1 matching available fixture and rejected two wrong/incomplete fixtures plus unrelated files. A first range request then multiple online/offline range/full reads required just one complete PDF network transfer in the VM test, and a failed migration write preserved the exact older copy for offline recovery. These are reproducible VM assertions, not native viewer performance or device-retention claims.
+
+### Training build recall (cycle 16)
+
+25/25 mapped training pages now eligible for optional source-specific recall, versus 0/25 before this feature. Each simulated round draws at most ten distinct profiles; tests verify every revealed PDF corresponds to its own profile, absent pages excluded, and the card answer is hidden before reveal. Current filters and private Saved group membership constrain the pool. Existing tasting study remains separate and no history/score added. This is feature and interaction coverage, not measured retention or service performance.
+
+### Exact training-source discovery (cycle 17)
+
+Actual catalog deterministic queries: black tape, candle reviver, green tape, smoke skull and baby beignet each returned 0 ordinary profiles and now return exactly 1 correct original sheet in training mode. Whipped cream ordinary 4, source-only 3; coconut cream ordinary 2, source-only 0. Training-only browse 25 distinct mapped profiles (no invented matches). Source preview updates with query even when card IDs are unchanged, and source opens directly rather than requiring an additional chapter tap. Measured software interactions only, not real-service timing or improvement in user comprehension.
+
+### Food lookup and pairing coverage (cycle 18)
+
+Verified on the exact current catalog: 696 reviewed drink/dish relationships, 41 active dishes, 19 suggestions for Deviled Eggs, 4 for Crabcake Benedict, 1 for Gumbo Ya Ya, 163 for Brick Oven Roasted Chicken. Before the optional lookup, users browsed a 41-dish select; now recorded name/components/service queries “brunch crab” and “caviar” each reduce candidates to one, “coffee ice cream” to two and “bourbon jus” to four, with query-specific source text and coverage. Existing menu status and original pairing reasons unchanged. 751/820 unordered dish pairs have no shared reviewed drink, so no multi-dish compatibility assertion. These are deterministic catalog counts and synthetic workflow checks, not measured service outcomes.
+
+### Diverse reviewed food examples (cycle 19)
+
+Actual roast-chicken: 163 distinct paired profiles; 102 distinct explanation strings, including two repeated reasons (25 and 11 occurrences). New optional starting set has five distinct eligible profiles, five service styles and five distinct source reasons, without altering the 163-match list. The whiskey-only selection returns five different category examples; mixed-category redfish never returns more than two same-category examples. Tests assert exact pair identity, deterministic order independent of input order, dialog return and no reveal during study. These are software/content counts, not taste testing, real service time or proof of pairing superiority.
+
+### Targeted pairing coverage (cycle 20)
+
+Five previously single-suggestion dishes now have 3 each (BBQ Shrimp, Caesar Salad, Cajun Crab Hushpuppies, Salmon Tartare, Cajun Carbonara). Active canonical pairings 696 → 706; original relationships preserved 696/696 against the precise historical drink ledger. Single-suggestion dishes 10 → 5. New editorial evidence rows 10/10 with exact drink and dish references, no tested compatibility claims. This is catalog coverage, not proof of taste preference, venue stock, or service outcomes.
+
+## Cycle 21 · search context (2026-12-23)
+
+Deterministic search comparison on the same 359 distinct active records, no human timings or native-device observations. "Direct" here means every query token occurs somewhere in identity, ingredients, tasting text or profile descriptor fields, not confirmation of a recipe or a positive flavor claim.
+
+| Query | Results before/after | Direct matches in first five before/after | First result before/after |
+|---|---:|---:|---|
+| maple | 68 / 68 | 1 / 5 | Widow Jane Decadence / same |
+| coffee | 36 / 36 | 1 / 5 | Espresso Old Fashioned / same |
+| coconut cream | 2 / 2 | 1 / 1 | Appleton Estate 12 Year Old Rare Casks / The Big Lebowski |
+| vanilla | 164 / 164 | 5 / 5 | Licor 43 Original / same |
+| orange | 60 / 60 | 5 / 5 | Aperol / same |
+
+The broad index is unchanged. New labels expose match context; no claim of measured service accuracy, recall or iPhone layout.
+
+## Cycle 22 · remaining sparse dish coverage (2026-12-23)
+
+Five remaining one-suggestion dishes each have three (biscuits, gumbo, étouffée, jambalaya, Holy Sunday). Canonical links 706→716, previous 706 exact; all 41 active dishes have at least two, singleton dishes 5→0 (10→0 over both waves). Each newly covered group has a menu non-alcoholic alternative. All ten added links have separately scoped evidence; no claim of tasted compatibility or confirmed service inventory. Five food records updated, others exact. Catalog counts are deterministic, not user outcome metrics.
+
+## Cycle 23 · dish pairing practice (2026-12-23)
+
+New optional study mode: 0→41 active dishes with at least one eligible source-qualified pairing card, 629 of 716 canonical links eligible under current rules (87 excluded). Roast chicken 151/163, jambalaya 3/3, étouffée 2/3. Round caps at ten distinct profiles; selected dish and current filters remain in force; 0 persistent study writes by design and regression test. Counts are deterministic catalog evaluations, not demonstrated user knowledge, training efficacy or mobile timing.
+
+## Cycle 24 · bookmark recovery (2026-12-23)
+
+Four reproduced synthetic regression scenarios resolved: failed edits + cross-tab update + explicit retry; stale view write before cross-tab event; unreadable/corrupt raw storage; failed backup import + cross-tab refresh. One pure snapshot test covers absent versus invalid/unreadable storage. Pending add/remove intents survive session refresh from another tab and verified retry persists known edits while retaining unknown stored IDs. No atomic concurrent-writer guarantee or actual-device failure rate measured. No new backup schema or catalog data changes.
+
+## Cycle 25 · group storage recovery (2026-12-23)
+
+Four synthetic regressions fixed: stale group write retaining remote/unknown memberships; denied or corrupt read with retry preserving original; 24-group remote capacity conflict resolved by removal of pending 25th group; failed grouped backup restore merged and retried. Two pure tests distinguish valid/invalid snapshot and validate final replay capacity. No real-device recovery or atomic simultaneous write guarantee. Prior bookmark retry integrated into one recovery control; private group names remain local.
+
+## Cycle 26 · comparison continuity (2026-12-23)
+
+Synthetic workflow: comparison result previously could not directly open the second profile (would leave the comparison and search again); now one contextual action opens it, one Back restores state. Verified restoration of exact result, entered name, disclosure, 540px modeled scroll position, and originating focus; cleared selection stays cleared, comparison writes no Saved data or URL parameters. Direct-link nested navigation returns to its origin and the Library button closes to browsing. Four new DOM tests exercise exact history and IME behavior; not measured human timing or native iPhone layout.
+
+## Cycle 27 · persistent section navigation (2026-12-23)
+
+Static DOM comparison: 0→1 persistent section navigators outside the scroll pane; 0→2 direct Service brief and Tasting profile destinations where applicable. From the middle/end of a profile, section jumping now needs two explicit actions (open chooser, choose destination), rather than returning to the top then choosing; no measured scroll time or native-phone performance. Two synthetic DOM regressions confirm all available target elements, focus, disclosure opening/closing, Escape, and unchanged URL/local storage. Existing links and profile data preserved.
+
+## Cycle 28 · profile Undo and asynchronous share (2026-12-23)
+
+Profile bookmark removal previously offered zero Undo actions; now one, within the dialog's tab order. Simulated restoration preserves 410px reading position, exact bookmark node and persisted membership; failure still preserves session intent and reports unavailable storage. Nested profile navigation retains notification identity and drink-specific removal context. Three initial scenarios reproduced failures; four final regressions exercise modal Undo, failed persistence and navigation, stale native share rejection and clipboard completion. No native share success-rate, real device or screen-reader outcome claimed.
+
+## Cycle 29 · delayed menu recovery (2026-12-23)
+
+Before: retry success replaced the whole profile, including comparison query/control and expanded dish evidence; after: original reading pane, comparison output and open-profile action identities retained, exact pairing card moved rather than reconstructed. Modeled 480px and 650px reading offsets, exact selected Jambalaya match and focused evidence summary preserved. Active library search keeps its focus and typed query; removed pending dish remains removed. Failed retry preserves pending bookmark Undo and reports failure persistently. Four new DOM tests; initial third scenario had a fixture timing error corrected by waiting for fetch invocation. No native viewport timing or scroll anchoring measurements.
+
+## Cycle 30 · style guide (2026-12-23)
+
+Five general educational topics map to seven existing category labels and 180 of 359 canonical profiles. One optional collapsed guide, no mandatory prompts or additional navigation dashboard. Two DOM tests demonstrate scoped visibility, unchanged filters/URL/storage and source links; one pure test verifies exact taxonomy mapping, category coverage and sources. Existing service-worker runtime-import coverage includes the new pinned module; 44 protected assets instead of 43. No user learning outcomes, real-device performance or venue stock assertions.
+
+## Cycle 31 · service education coverage (2026-12-23)
+
+Five to ten topics; seven to fifteen category labels; 180 to 266 canonical records have contextual general education (50.1%→74.1% of 359). All wine and beer category records now included. No new visible control beyond the previously optional guide. Two DOM regressions verify wine scope and beer/spirit category switches; expanded pure mapping test retains initial coverage. No measured learning gain, current stock, or actual serving claims.
+
+## Cycle 32 · category style recall (2026-12-23)
+
+35 distinct authored question/answer pairs mapped one-to-one to the 10 existing style guides, covering every guide point without duplicating answers. Category-scoped pools; e.g. bourbon/rye three, Whiskey All caps the sampled round at ten. Three synthetic DOM tests confirm reveal/skip/finish, no pre-reveal answers, exact source links/date, URL/storage invariance, search independence, category-change exit and focus restoration. One pure mapping test checks all 35 question IDs and unique prompts. No measured recall or service accuracy improvement.
+
+## Cycle 33 · flavor and texture lookup evidence (2026-12-23)
+
+Measured actual canonical catalog before and after: Citrus 143→143; Fruit 226→224; Herbal 86→86; Smoke 26→26; Spice 200→200; Roast 97→105; Creamy 17→61. Reviewed all 52 added profile-filter relationships against exact recorded fields; two removed Fruit matches contained explicit unnamed/unidentified fruit disclaimers. All current indexed notes are exact existing aroma/palate/body/finish strings. Card previously showed zero exact filter-specific notes; now up to two, with source-field labels and original conditional scope. Synthetic DOM verifies same-ID cache refresh and conditional cocktail result. No invented texture or measured sensory claims.
+
+## Cycle 34 · direct search and widening (2026-12-23)
+
+Interaction inspection: a header search previously had no explicit result jump (manual scrolling required); now one magnifier or Search/Enter action focuses and scrolls the result count, without automatic jumps while typing. In a synthetic Whiskey + Saved + High confidence + Smoke + original-training-sheet query, widening while preserving the query previously required changing the scope and removing three filters individually (four actions, excluding any scrolling); the new action does so in one action, retaining the training corpus and sort. Verified both empty and nonempty results, a pending debounced query, IME submission, and leaving practice via the actual submit button without local storage changes. No physical keyboard, mobile Safari keyboard or actual user timing measurement.
+
+## Cycle 35 · fast search interaction consistency (2026-12-23)
+
+Five initially failing synthetic scenarios now pass: outdated open, outdated bookmark, still-matching open with correct background selection, Discover on newly empty selection, and family navigation Back retaining typed query. Sixth test covers obsolete dish-example selection. In the explicit Cocktail-to-Grinch scenario, stale background count 34 became the correct 1 before opening; stale bookmark writes 1→0 and stale profile opens 1→0. With a pending Discover action the refreshed results are reused rather than performing a second filter. These are deterministic DOM event sequences, not measured tap speed or physical-device error rates.
+
+## Cycle 36 · whiskey label literacy (2026-12-23)
+
+Bourbon/Rye guide 3→8 sourced points; total exact recall prompts 35→40. In the existing 120 canonical bourbon/rye profiles, 48 (40%) have one or more explicit matching stored name terms, 54 point relationships: bond 8, barrel/entry proof 5, age 21, single barrel/small batch 20. Before: zero contextual label-definition sections; after: one optional section with only matching points on those 48 profiles. No extra section on other profiles. All 10 guide topics and 266 category-covered canonical records retained. Synthetic tests validate exact name match, point-specific source lists, all eight unique guide practice answers, chapter focus and Back disclosure. No actual learning outcome, label inspection, current stock or physical-device claim.
+
+## Cycle 37 · source-separated recipe references (2026-12-23)
+
+Six selected profiles now present two distinct source panels rather than one combined service caveat: two differences, three specificity distinctions, one explicit menu warning. Each carries the menu link and page-specific original PDF link; no change to the 25 training sheet transcriptions (237/237 lines verified with Poppler). The same menu context is outside original ingredient fields in training and recall. Four synthetic DOM/data tests verify exact references, recipe-version separation, menu warning and absence of unsupported generalizations; no actual recipe verification, allergy screening, serving or mobile-time measurement.
+
+## Cycle 38 · field-focused training lookup (2026-12-23)
+
+Measured current 25 original training pages. Broad training search → explicit field result counts: mint 3 → ingredient 0 / presentation 3; lemon 8 → ingredient 7 / presentation 5; shake 17 → build 11 / ice-method 5 / presentation 1; ice 16 → ingredient 0 / build 6 (word-prefix match excludes juice); orange 8 → ingredient 4 / presentation 5; pellet 4 → build 4 / ice-method 4, with distinct exact preview lines even though profile IDs are unchanged. No changed broad-search matches. In selected field, terms cannot combine text from separate fields or names; partial words are supported from token starts. Before: one broad training mode, manual scanning of mixed fields; now one explicit selector, exact field lines in results, one opening action reaches relevant source section. Five new pure/DOM/route regressions, no measured real user timing.
+
+## Cycle 39 · filter-aware navigation counts (2026-12-23)
+
+Actual catalog, 359 canonical profiles. Training presentation search "mint": before, family badges showed All 359 / Cocktail 34 / Whiskey 172 / Wine 36 despite only three results; after, 3 / 3 / 0 / 0. Switching to Ingredients gives zero in every family. A synthetic private-group test proves dormant membership is not counted, and cross-tab Saved changes update the same controls. Five catalog states compare every family and applicable category's predicted count to the actual independently filtered result; current result IDs are unchanged. Counts share the same eligibility pass and existing one-sort-per-render architecture; no new full filter calls and no control replacement for count/selection changes within the same family. More entries can need predicate checks when a family is selected; no measured native speed improvement or physical phone layout claim.
+
+## Cycle 40 · recent-history reliability (2026-12-23)
+
+Four reproduced failures: stale-tab open dropped two newer/unknown stored IDs (old 2 vs expected 4 after a view); a clear removed focus from the results path and its Undo would replace subsequent visits; rejected write left zero visible profiles vs one still stored; opening with malformed history replaced the original bytes. Final tests retain all four expected IDs, restore focus to result count, merge three known and one unknown IDs in newest-first order after Undo, retain the one stored profile and explicit retry on failed clear, and preserve malformed bytes. Two additional regressions cover session-only view recovery versus an external clear and strict snapshot/alias handling. Existing 24-entry list cap, v1 Saved backup and history locality retained. These are deterministic synthetic storage/DOM checks, not native multi-device synchronization or guaranteed atomic simultaneous browser edits.
+
+## Cycle 41 · context-preserving empty states (2026-12-23)
+
+Four reproduced synthetic scenarios: training Ingredients + mint under Wine showed zero and the generic clear returned 359 ordinary profiles; now one recovery tap shows all 25 original sheets while preserving field and sort. A two-item private group with one supplied sheet restores exactly that one sheet, not all Saved; a seasonal-only group with no sheet offers the single eligible sheet outside that group (still Saved); a dormant group with one other saved profile offers exactly that one; zero Saved with training active offers 25 training sheets, not 359 drinks. Counts are independently verified against relaxed catalog filtering in four scenarios and computed with existing navigation/eligibility pass, not a second filter pass. Existing global Refine Clear filters remains unchanged, ordinary empty-state clear now focuses results. No measured user time, physical browser accessibility or venue inventory outcome.
+
+## Cycle 42 · focused study review (2026-12-23)
+
+Synthetic actual-catalog study paths: four original training pages matching build-field "pellet," two set aside (one skipped, one explicitly marked after reveal), then one counted action repeats exactly those two instead of starting a new random round over the four eligible pages. In the eight-prompt Bourbon guide, one skipped prompt creates an exact one-card revisit (8→1 card), with all evidence preserved and guide restored on exit. One audited tasting and one dish pairing card also repeat unchanged on request; the next pass hides the prior answer and has no third pass if no cards are set aside. All four modes use common action markup; existing 44px minimum controls/wrapping applies. Four new DOM regressions initially red; include pending changed query exit and storage/route invariance. These are reproducible counts of cards and controls, not measured retention, accuracy, service time or physical iPhone layout.
+
+## Cycle 43 · comparison identity lookup and paging (2026-12-24)
+
+Actual canonical catalog (Maker's Mark excluded as origin), prior comparison lookup → new: "Suntory Japanese" 0→5 recorded identity matches; "red wine" 0→16; "Buffalo Trace" 4→26. Broad name queries previously stopped at eight displayed results: the expanded lookup now reaches all 26 in 8/16/24/26 visible increments. "ripe cherry" and "black tape" remain zero (no sensory or training prose in comparison). Exhaustive old-match preservation test across canonical names, IDs, aliases and representative broad queries checks exact canonical name priority and no duplicate/origin IDs. Three initially failing DOM regressions verify identity lookup, append focus/control identity, every result reachable, Back restores all 26 and exact comparison, reset on new words, and IME guard. No measured service time, native viewport layout or actual producer/venue-bottle confirmation; counts are deterministic catalog search results.
+
+## Cycle 44 · comparison-only dish context (2026-12-24)
+
+Actual Maker's Mark and Woodford Reserve Rye: 3 union dishes, exactly 1 shared (Brick Oven Roasted Chicken), 1 left-only (Chicken and Waffles), 1 right-only (Famous Cornbread). Previously changing the contextual row required leaving the open comparison for a library dish filter and re-opening/rebuilding the comparison; now one selector change updates just that row, retaining the exact two stored reasons/cautions or explicit absence. Switching the second drink to Verdita while comparing cornbread preserves the same dish and shows two explicit absent suggestions (not incompatibility). History Back restores the local dish; clearing comparison returns to the library context. Three synthetic DOM regressions initially red, including recovery after a delayed menu download with the same selector and comparison DOM. One test fixture needed to wait for the delayed fetch to start before resolving it. No new pairing relationships, tested sensory compatibility, actual service speed or physical iPhone layout claim.
+
+## Cycle 45 · offline cache verification (2026-12-24)
+
+Synthetic worker cache with exact release bytes: 19/19 required cache entries (root and index are separate keys), food menu valid, 1/25 original PDFs. Delete the stylesheet, replace app.js with different valid JavaScript, corrupt food JSON and replace the PDF with partial content: now 17/19, menu not verified, 0/25. Cache absence returns zero without opening/creating it; blocked cache returns unverified. Network fetch and cache write calls both zero throughout the check. DOM tests cover uncontrolled offline page, exact displayed counts, incomplete core/menu status and a stale worker reply after controller change. Three initial red tests now pass after regenerating release hashes. Check is explicit and sequential to bound memory; no claim of persistent browser storage, whole-app physical iPhone offline testing, actual post-check availability or measured timing.
+
+## Cycle 46 · in-profile original preparation (2026-12-24)
+
+Before: open a new viewer tab and return to the profile, no confirmed cache write. After: one explicit in-profile action, no route change, exact verified readback required; zero network requests if the file is verified already. Synthetic worker request uses the real Verdita PDF bytes; rejects unlisted path without any request, partial cache/network failure, wrong complete PDF, quota failure and silent write failure; repaired complete bytes match. DOM tests verify missing controller and wrong response path, successful status, stale worker controller and preservation of the original view link. This is simulated interaction testing, not measured device download timing, storage persistence or native iPhone viewing.
+
+## Cycle 47 · related reference relevance (2026-12-24)
+
+Replayed previous exact scoring on the existing 359 canonical records and compared to updated ranking. Cross-family default cards 12 across 3 origins → 0; total suggested card slots 2,140 → 2,054; origins with fewer than six 3 → 21 (intentional, no filler). Actual Verdita suggestions sharing at least two indexed themes 4/6 → 6/6, Black Magic Lemonade 1/6 → 6/6; Grinch two-theme matches 1/6 → 2/6 (Grasshopper and Hooo Lawd now first). Sole RTD High Noon Black Cherry 2 red-wine suggestions → no automatic suggestions, explicit comparison still works. Plymouth Sloe Gin six suggestions → one explicit same-reference-producer link (Plymouth Gin), no claimed flavor equivalence. Maker's Mark keeps Maker's Mark 46 among first two plus same recorded subtype Larceny. These are deterministic catalog/heuristic comparisons, not expert sensory measurements or actual user satisfaction. Low confidence sensory text, duplicate generic tags and null producer/subtype cannot contribute false relationships.
+
+## Cycle 48 · recorded ingredient lookup (2026-12-24)
+
+Actual catalog: broad mint search 40 profiles, ingredient mode 1 (Verdita, exact “mint” line); broad lime 19 → 5 ingredient-list records; broad cream 80 → 3 ingredient-list records; broad bourbon 219 → 9 ingredient-list records; broad ginger 23 → 0 (no recorded ingredient word match, not evidence of no ginger in any drink). “gin lime” matches Verdita's two listed lines, no name/tasting/pairing or training-only matches. “ice” does not match “juice.” 34 profiles have ingredient lists. Exact Big Lebowski line preserves coconut cream (menu) OR whipped cream (training sheet), no combined current recipe inferred. One optional toggle rather than opening successive broad results; these are deterministic corpus counts and simulated interactions, not observed staff task time or confirmation of venue ingredients/allergens.
+
+## Cycle 49 · practice reference inspection (2026-12-24)
+
+Previously no in-round profile inspection; leaving practice discarded the exact card order and revisit list. Now one action after reveal and one Back to practice action retain the same question, visible answer, progress, trigger focus and optional marked-card repeat. Synthetic tasting card opens related reference and browser Back restores original profile, then closes to same revealed card; no Recent or other storage write. Build focuses readable original detail; pairing focuses recorded dish section; Escape/Back preserve answer. Style has no drink action. Simulated cross-tab bookmark removal invalidates the Saved study pool while profile remains open; toolbar reverts to Library, closing reaches correct empty Saved state with no old round. These are tested state transitions, not actual learning outcomes/timing.
+
+Full test runner first attempt hit Node's 2 GiB heap limit at the end of the growing single jsdom test module (all printed individual assertions passed before process OOM; not a passing suite). The fixture deliberately creates isolated module instances for each test, which Node's ESM cache retains until the process ends. Split the same 173 app test bodies into two normal Node-discovered test files (107 + 66) sharing the unchanged fixture; no test deletion, skip, timeout relaxation or raised heap limit. Re-run the complete check.
+
+Repeated complete run: 253/253 passed, including all 173 app cases, without increasing the heap.
+
+## Cycle 50 · exact search contexts (2026-12-24)
+
+Actual broad result sets unchanged: coconut cream 2 profiles, maple 68, coffee 36, lychee 1, lime 19, mint 40, gin lime 7. Previously field labels only; now algorithm supplies 3 exact examples across both coconut cream results, including Big Lebowski's explicit menu OR training cream wording and Appleton's separate tasting note and dessert pairing reason (not an ingredient). Maple 68 exact examples (54 contextual), coffee 36 (21 contextual), lime 19 (1 contextual), mint 40 (0 contextual), all query terms covered by bounded examples for these specific query sets. UI can omit a redundant identity example already visible on card, and longer queries may not fit every word in two examples; field labels remain. For ingredient-only result opening, previously focus on header and separate navigation to Service brief; now the same tap focuses the full recorded ingredient list with source caveat. Synthetic DOM verifies route, Back focus and exact strings; no real device timing or new research claims.
+
+## Cycle 51 · nested-data reliability (2026-12-24)
+
+Replayed previous and updated shared validator in separate VM contexts: 14/14 malformed synthetic active catalog variants accepted before → 0/14; 8/8 malformed synthetic menu variants accepted before → 0/8. Variants include numeric pairing reason, duplicate/empty dish ID, array confidence/body, nonboolean flags, unbounded/non-numeric strength, object source URL/editorial facts, invalid menu status/components/aliases/redirect and no current dishes. Current 359 canonical beverages/41 listed dishes validate; previous published git data at aa9130dc also validates (358/41). Minimal optional unknown reference and valid old-to-current menu ID accepted. DOM synthetic tests confirm catalog recoverable error before rendering, malformed menu leaves drinks usable, valid retry restores pending jambalaya and exact 3 results. This is structural validation, not proof of factual accuracy or a claim that production data was corrupted.
+
+## Cycle 52 · nested profile navigation (2026-12-24)
+
+Before: nested profile toolbar had zero one-step in-app returns; both visible close controls exited the entire inspection, although browser Back worked. Related-card return restored reading scroll but focused the toolbar, not the originating card. After: one contextual previous-profile control only when nested, named for the actual prior drink; one tap instead of leaving the profile and finding the origin again. Synthetic DOM traverses two nested related steps and Forward, restores exact 480px synthetic scroll and triggering card ID; direct-link comparison restores selected drink and all 16 previously displayed matches; double-tap during study returns only one step and preserves revealed answer, original trigger and unchanged local storage. Existing full-close behavior unchanged. This is an interaction-count and DOM verification, not measured phone latency or physical accessibility testing.
+
+## Cycle 53 · offline repair (2026-12-24)
+
+Before: read-only check could report 17/19 core entries and absent food with no repair for corrupt pinned assets. Synthetic cache with missing CSS, stale valid-JS bytes and missing menu: explicit repair obtains one exact older scoped CSS copy, makes exactly two network requests (JS and menu), persists exactly three entries, then verifies 19/19 core and menu. The already downloaded 1/25 original PDFs stays intact; no original or image prefetch. Concurrent requests share one repair; repeat on a verified cache performs zero downloads and zero writes. Wrong-version bytes, quota failure, silent discarded write and offline failure keep the missing entry unverified; valid retry restores it. DOM tests verify conditional action, readback report, controller-change staleness, and directly linked fatal catalog recovery without forced reload or saved-data changes. 24s network budget, at most 8s per request (not an actual device timing measurement); offline check remains read-only.
+
+## Cycle 54 · continuous practice coverage (2026-12-24)
+
+Before: selecting all 25 supplied training sheets drew a fresh random ten on each separately started round, so no guaranteed coverage even with multiple rounds. After: shuffle once, retain the unseen portion in session memory, continue through 10+10+5 with exactly 25 distinct questions and no replacement or forced restart. All 18 Whiskey general style prompts likewise cover 10+8 with exact sourced answers; tasting and selected-dish practice continue in the original scope. Simulated 13 deferred cards across two batches remain in queue; review 10, then 3, while five new cards remain available. No scores, permanent learner records or inferred learning outcomes. Search changes flush before continuation and close a stale session. Five new regressions; no physical-device timing claim.
+
+## Cycle 55 · forward-compatible saved backups (2026-12-24)
+
+Before: the display projection discarded unavailable IDs and group membership during import, and export used that projection instead of the full latest storage snapshot. A synthetic backup with a known legacy ID, one future ID and two groups previously lost one ID and the unavailable memberships. After: version-1 roundtrip keeps both canonical/future IDs and both groups; when the future profile becomes known in the test's newer catalog, unavailable count changes 1→0. Actual DOM uses synthetic unknown references: known-visible count remains one or zero (no phantom cards); export contains latest unannounced other-tab snapshot, unknown-only collection can export, quota failure retains pending unknown import and group through backup/retry over new remote changes. All 24 unknown-only groups count toward existing capacity, refusing a 25th group before any favorite write. Version-1 export refuses oversized data rather than truncating; old format/read limits preserved. No real user data used.
+
+## Cycle 56 · coalesced profile history writes (2026-12-24)
+
+Baseline synthetic jsdom: 160 scroll events called history.replaceState 160 times; a mocked SecurityError lost the intended reading point on Forward. After: same 160-event burst makes zero immediate history writes, latest 800px position survives immediate native-history Back/Forward, another 160-event burst settles to one write after 400ms idle and exact 1280px position. A rejected optional checkpoint keeps exact 765px in session memory; nested A→B→A visits retain independent 111/222/333px positions. Pagehide flushes the latest point; unchanged events do not write again. Session cache bounded to 128 profile entries. These are simulated event counts and positions, not native Safari performance. Actual browser throttling policies vary.
+
+## Cycle 57 · flavor-first service previews (2026-12-24)
+
+Actual canonical catalog: 332/359 ordinary preview strings changed from aroma-first to exact palate-first or precise confirmation text; 7 previously displayed only “Not separately specified/established” aroma despite recorded palate (E.H. Taylor Small Batch now caramel corn · butterscotch · licorice, Stagg chocolate · brown sugar · rye spice, Michter's caramel · vanilla · stone fruit). Those 7 generic-only previews →0. Stage partition: 253 reference palate, 55 conditional reference palate (exact reference scope kept), 36 expected recipe palate, five explicit style expectations, ten unresolved identity/flight confirmation-only. The three medium-confidence exact wine references (Thomas Schmitt QbA, Chalk Hill 2024 Sonoma Coast, Barone Fini Valdadige) now expose useful qualified palate in Service brief without asserting venue label/vintage. Unresolved ten do not gain flavors; two Red Bull style-only records preserve explicit expectation, not formulation or actual taste. All 359 retain original full notes, zero catalog/pairing changes, study eligibility/note arrays unchanged on actual data. Four regressions cover exact source-stage strings, scope, fallback aroma, and related/dish example integration. No actual guest experience or device timing claim.
+
+## Cycle 58 · flavor evidence boundary (2026-12-24)
+
+Actual catalog diff of filter membership: only two unresolved reference IDs (Four Roses Private Selection and Macallan 12) lose Fruit and Spice, four unsupported positive associations. Fruit 224→222, Spice 200→198; Citrus143, Herbal86, Smoke26, Roast105, Creamy61 unchanged. Perrier-Jouët retains Fruit via exact “fresh fruit” aroma while the separate “producer does not name separate palate fruits” sentence no longer counts as a positive palate row. Synthetic variants “does not name/describe” and “did not identify” also excluded. Broad search text and ordering preserved; unresolved exact palate/descriptor text labelled contextual so duplicate descriptor cannot erase scope. Chalk Hill scoped 2024 Sonoma Coast Fruit remains, and ingredient-search flavor evidence explicitly distinguishes profile from ingredient list. Original source text/catalog and 716 pairing relationships unchanged; no claim of tasted or verified availability.
+
+## Cycle 59 · return from dish exploration (2026-12-24)
+
+Baseline: zero named in-app returns from a profile-originated dish collection (native Back exists); the profile-to-dish action did not explicitly checkpoint its reading position or exact pairing control. After: one named, contextual 44px control only on the originating collection entry. Simulated DOM: 625px reading position and exact Redfish pairing control recovered after inspecting a second option and closing it; two immediate return taps perform one back navigation. Forward restores the contextual collection; removing the dish removes the button. Ordinary dish URL has no return; direct drink URL can explore, return and still close normally. No catalog or storage changes. Native iPhone rendering and timing not measured.
+
+## Cycle 60 · independent collection order (2026-12-24)
+
+Synthetic actual Old Fashioned search with a linked A–Z sort: a remote Best match/Compact/shortcuts-off write previously removed `sort=name` from the open profile URL and reordered the results. After: zero route mutations from preference-only events, identical result IDs/order and same open profile scroll node at 472px, while density and shortcuts update. A density-only write previously overwrote two unrelated remote preference fields (ABV ascending and shortcuts-off); now zero unintended changes. Explicit Sort still updates the stored fresh-launch default. Stored preference writes fail safely: simulated failure retains Compact in session, reports pending, then merges over remote ABV ascending on next explicit shortcut change. Simulated read-only access failure results in zero replacement writes. Four tests; no concurrent storage atomicity, physical device or performance promise.
+
+## Cycle 61 · collection focus identity (2026-12-24)
+
+Synthetic DOM on actual catalog: Aviation → Redfish collection → Beefeater → Return to Aviation → close formerly focused Beefeater; now focuses Aviation. Starting with an opened Roast Chicken example, exploring a different recorded dish then returning and closing formerly left the example disclosure collapsed; now reopens the original example and focuses its exact drink button. In these two reproduced workflows incorrect return targets 2→0. Existing revealed practice, ingredient-only and nested pairing returns still pass. No new navigation controls, persistent storage, catalog or pairing changes. No device or screen reader timing claims.
+
+## Cycle 62 · nonblocking optional menu (2026-12-24)
+
+Previously holding the food response in a synthetic unresolved promise prevented even the catalog shell from mounting; a foreground lookup timed out at the test fixture's ~2s wait. The code's food deadline was 10s and the first render waited on it. After: catalog/search and a Verdita profile open before the food response is released, menu controls disabled and loading label visible, one food request only. A valid late response keeps the same profile scroll node at 385px and bookmark focus. A deep-linked Redfish selection resolves to exact matching cards when the menu succeeds; removing the pending selection before a failed response and Retry does not restore it. Tests are controlled ordering/DOM checks, not absolute latency measurements. No data or offline cache scope changes.
+
+## Cycle 63 · optional migration integrity (2026-12-24)
+
+Simulated compatible upgrade with four exact older references: menu, Verdita PDF, Grasshopper PDF and Big Lebowski PDF. Current cache held invalid menu, another PDF's bytes at Verdita's URL, missing Grasshopper, and exact Big Lebowski. Baseline migration attempted only the missing write, skipped two corrupt destinations and would retire the older cache. After: exactly three targeted writes, no rewrite of valid Big Lebowski; all four read back correctly, old cache can retire. Simulated silent discard preserves old cache and all four exact files remain readable offline (including two invalid current entries and one missing). With no usable old copy or network, wrong optional menu/PDF returns 503 instead of misleading 200; no automatic purge. Zero network requests succeed in simulation, other-app cache unchanged. Runtime verification adds hash/schema checks only to optional menu/PDF hits; not a measured device-speed claim.
+
+## Cycle 64 · scoped pairing brief consistency (2026-12-24)
+
+The current catalog has five unresolved-status profiles with two retained conditional pairings each: Thomas Schmitt, Chalk Hill, Barone Fini (narrower sourced Medium references) and Red Bull Original/Sugarfree (Low conditional style expectations). Previously selection of any of those ten existing links produced “No reviewed suggestion” in Service brief despite the exact relationship in Food pairings. New conditional branch shows six source-scoped exact reasons and acknowledges four weaker recorded suggestions without presenting their rationale as established. Actual DOM tests verify first exact wine relation for each, both lower-confidence Gator links, a genuinely absent Redfish link, and unselected Chalk Hill names. No 716 relationship edits, new pairing claims, eligibility expansion or venue-stock claims.
+
+## Cycle 65 · full tasting evidence scope (2026-12-24)
+
+Actual canonical catalog partition already used by previews: ten confirmation-only records, 55 conditional producer/reference profiles, five explicit style expectations, 36 recipe expectations and 253 ordinary reference profiles. Previously full tasting and comparison did not label those ten confirmation-only notes as contextual, and conditional scope in Compare was below sensory rows. Now scope is adjacent to each affected profile/column before tasting content; unresolved aroma/palate/body/finish visibly identified as recorded context, exact note text remains. Actual Macallan/Chalk Hill comparison retains seven rows, raw Macallan cask-range text and exact Chalk Hill 2024 Sonoma Coast scope. Tests also verify Verdita recipe and Red Bull style labels; no flavor, catalog, pairing, inclusion or method claims changed. Simulated DOM coverage, not device or usability timing.
+
+## Cycle 66 · comparative ingredient references (2026-12-24)
+
+Before: Compare had seven rows and zero recorded ingredient list rows, even when either of the 34 canonical ingredient-list profiles was selected. After: one additional pre-tasting row for applicable pairs, exact list preserved; ordinary no-list comparisons remain seven rows. Big Lebowski (four list lines) vs Breakfast Old Fashioned (seven lines) shown simultaneously at the same place, with coconut versus whipped and maple versus brown sugar alternatives unaltered. No separate second-profile opening needed to view both lists; Back from optional full-profile inspection restores the comparison. Blanche Vol. 3 vs Casamigos Blanco displays existing explicit menu “Nut Allergy” warning and correctly unknown spirit list, not a safety assessment. No data, recipe, quantity, source or pairing changes. Test interaction counts, not observed service or device performance.
+
+## Cycle 67 · separate oyster menu lookup (2026-12-24)
+
+Actual menu roster 41→42 active (44→45 stored). Search “Rockefeller” previously had zero choices, now one source-backed distinct dish, alongside the three original active oyster identities. Four existing service labels Dinner→Lunch / Dinner, regular burger double patty explicitly scoped, dated history retained. No false inherited pairings (0 Rockefeller, all 716 existing preserved). DOM confirms exact result, garlic bread and unspecified topping, 0 reviewed suggestions, no active pairing practice or misleading browse-all-for-dish action; one real clear-dish button restores Wine family scope. Legacy Frenchmen Fried alias and beverage catalog preserved. No fresh menu-wide check claim.
+
+## Cycle 68 · targeted Rockefeller coverage (2026-12-24)
+
+Rockefeller 0→2 independent editorial references (sparkling and still wine) based on precise primary product and official dish sources. Catalog pairing count 716→718 across all 42 active dishes; prior 716 unchanged. Actual DOM returns exactly those two profile IDs, conditional reason, 2026-12-24 evidence and two eligible practice cards. The previous empty-state workflow remains tested with a synthetic catalog that omits the two new links, keeping every other match and filter. No new tasting, ABV, current topping, availability, ranking or tested-taste claim. Two beverage records change only by appending one relationship each, plus aggregate audit counts.
+
+## Cycle 69 · dish word-boundary relevance (2026-12-24)
+
+Actual 42-dish catalog: query "ham" 1 misleading result (Holy Sunday via graham) → 0; "fish" 4 results (Redfish and three crawfish-related dishes) → 1 (Redfish). Exact recorded aliases "Frenchman Fried Oysters" and "SCorn Ribs" each 0 → 1, with the original alias visibly labelled when needed. "Bread" retains seven prior matches, "crab cake" retains three, "brunch crab" remains one; "hush puppies" 0 → 1 from the existing joined Hushpuppies name. All dish identities and menu data unchanged. These are reproducible lexical search counts and synthetic DOM interactions, not evidence of menu availability, ingredient absence or allergen safety.
+
+## Cycle 70 · original training build comparison (2026-12-24)
+
+Before: comparison had zero side-by-side original training detail; reading the second source required leaving the comparison to open its profile and training disclosure. After: one optional disclosure for any two of the 25 supplied pages (300 possible unordered pairs), aligned ingredients, build/batch, ice and presentation, with exact source page numbers and PDF links. No control when either original is absent, no change to seven standard rows or the conditional recorded-ingredients row. Actual DOM verifies exact all four fields for original Blanche Vol. 3/page 4 and historical Vol. 2/page 29; separate current menu warning and historical caveat, no inferred recipe. Big Lebowski/Breakfast references retain separate whipped cream/brown sugar and disclosure across dish change. Previous profile restores open comparison. Exact 237/237 transcribed lines matched own original PDFs. Synthetic interactions only, not physical iPhone or staff effectiveness measurements.
+
+## Cycle 71 · historical dish routing (2026-12-24)
+
+All three preserved historical dish links previously changed their URLs to distinct replacement IDs with zero explanation. After: 3/3 retain original public link while canonical selection continues to return only the current dish's exact existing pairings; actual historical name from recorded menu data and separate-dish caveat. DOM verifies old Mac link through empty Wine selection, browse-all, Hop Gun profile, comparison and return, then explicit current selection and clearing; delayed Fried Oysters link resolves once to Frenchmen Fried Oysters and updates the existing open Champagne profile. Route test covers all three historical names, same-ID current links and unknown IDs; no menu/recipe/ingredient/strength/pairing data changes. No real venue or device behavior inferred.

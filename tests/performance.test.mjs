@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createBench} from '../scripts/benchmark-library.mjs';
+
+test('each library render computes exactly one filtered order and reuses static study evidence',async()=>{
+  const {run,stableUpdates,bench,close,$}=await createBench();
+  try{
+    run(); // warm entries; all profiles visited in the unfiltered view.
+    bench.filterCalls=0;bench.studyPartitions=0;
+    run();
+    assert.equal(bench.filterCalls,13);
+    assert.equal(bench.studyPartitions,0);
+    assert.equal($('#resultCount').textContent,'359 profiles');
+    const card = $('.catalog-card');
+    bench.filterCalls=0;bench.studyPartitions=0;
+    stableUpdates();
+    assert.equal(bench.filterCalls,10);
+    assert.equal(bench.studyPartitions,0);
+    assert.equal($('.catalog-card'),card);
+  }finally{close();}
+});

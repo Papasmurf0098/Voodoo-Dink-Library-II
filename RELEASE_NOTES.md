@@ -1,3 +1,44 @@
+# December 24, 2026 · consolidated release candidate (not live)
+
+## Verified status
+
+The locally tested runtime/data checkpoint is commit `73ba420a30ddd616b82fd39a51ee9ad2f8caa17b`, tree `10cf9f5a72ff0e6e63115ee9c69cfe073574908d`, release identity `04e2a0bd122fed075dd5ac11`. Subsequent documentation-only consolidation does not change the tested runtime/data.
+
+At the 14:38 ET check, remote `main` was still `aa9130dc463cfd8c5f43e9f010b710c8607055a4` (merged [spirits audit PR #14](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/14)); no remote development branch was returned. Cache-busted downloads of the [live application](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) catalog, compatibility catalog, service worker and application JS were byte-matched by Git blob hash to that published main, not this candidate. The outstanding publication approval was not retried. No later feature is claimed live.
+
+| Measure | Published main | Tested candidate |
+|---|---:|---:|
+| Stored / distinct drink records | 359 / 358 | 360 / 359 |
+| Individually reviewed December records | 265 spirits/whiskey + six wine | All 359 original + one sourced seasonal addition |
+| Active / stored dishes | 41 / 44 | 42 / 45 |
+| Editorial drink–dish relationships | 696 | 718 |
+| Automated tests | 57 previously verified | 320 freshly verified |
+
+Independent data reconciliation: all 359 prior stored IDs and their archived `sourceRecord` are unchanged in identity/provenance, all 360 current IDs have exactly one ledger row, and all 696 old canonical drink–dish links survive (668 exact pair objects, 28 updated evidence/reasons, plus 22 new links). All 42 active dishes have at least two suggestions. The existing duplicate-to-canonical mapping remains intact. The candidate does not change any previous numeric reference ABV; Spearfish Amber's source-scope text is clarified without changing 5.4%.
+
+The current review ledger outcomes are **186 corrected, 156 verified against scoped references, seven partial, ten unresolved, one added**. Thirty-five distinct profiles retain Low confidence. See [research ledger and limitations](RESEARCH_AUDIT.md), [per-record audit](audits/recursive-review.json) and the three dated pairing expansion ledgers.
+
+## What changed across the 71 tested functional cycles
+
+- **Service and tasting:** palate-first source-scoped previews; concise Service briefs; exact matching notes; related-reference explanations; range/identity caveats; numeric-strength and confidence distinctions; no fabricated venue bottle, recipe, sensory, inventory or allergen claims.
+- **Search and dish discovery:** direct beverage match priority, exact ingredients and original training fields, clear lexical match excerpts, filter-aware counts, narrow-scope recovery, dish-name/component/service lookup, exact historical dish-link context, menu additions/corrections and 22 evidence-scoped editorial links.
+- **Comparison:** two-drink tasting/strength/evidence, exact recorded ingredient lists, original training build comparison when both source pages exist, dish-specific comparison and named return to the exact reading position.
+- **Training:** all 25 supplied cocktail pages have readable source-exact ingredients, batch/build, ice and presentation; optional tasting, builds, pairing and style recall, bounded no-repeat continuing rounds and deferred review; source references remain distinct.
+- **Privacy and reliability:** private Saved groups, merge-only v1 backup preserving unavailable IDs, retry/Undo and storage failure recovery, separate route/device preferences, progressive independent menu load and validated data.
+- **Offline and accessibility:** coherent pinned releases, exact optional PDF continuity, explicit offline check/repair, accessible section chooser and focus restoration, optional keyboard shortcuts, no runtime dependencies or backend.
+
+The detailed sequence, acceptance tests, measured synthetic interactions and retained caveats are recorded in [BACKLOG.md](BACKLOG.md), [METRICS.md](METRICS.md) and [NEXT_SESSION.md](NEXT_SESSION.md).
+
+## Release gate and outstanding work
+
+Local Node 24.24.0: `npm run check` passed 320/320, including 44 pinned asset hashes; `node scripts/check-build-transcription.mjs` matched 237/237 normalized lines to their own source PDF; cumulative `git diff --check aa9130dc..73ba420` clean. Catalog copies byte-identical (Git blob `103d4fcb660a99bb0ec744cf67ea376c2c9072fe`, 2,696,785 bytes); review ledger blob `fed219f82c7101404ee1f60e42ef8de1b2839989`, 3,837,748 bytes. The runtime/data checkpoint Git bundle was independently verified recoverable.
+
+Before publishing: obtain the required publication approval once, use the exact tested branch and deduplicate identical catalog blobs, verify remote tree contents, open a PR, pass Node 22/24 CI, merge and byte-check deployed Pages. Prior canceled/pending publication requests must not be repeated automatically. Keep existing live main working until that gate succeeds.
+
+First priority after publication is actual mobile/browser QA at 320/390px, larger text, VoiceOver, native touch/keyboard, real service-worker update/offline and PDF-viewer behavior. The available local Chromium wrapper lacks its executable and the previous cloud browser could not reach the local preview. Simulated DOM/worker tests do not establish real device usability, timing, accessibility conformance or successful on-phone cache behavior. Unresolved product/venue identities, flight components, exact batch recipes and current stock remain evidence-limited; no more blanket re-review or speculative features.
+
+---
+
 # Internal release iterations — September 18, 2026
 
 ## Cocktail-specific build-sheet links

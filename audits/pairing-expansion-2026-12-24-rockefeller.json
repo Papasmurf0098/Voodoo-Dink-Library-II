@@ -1,0 +1,55 @@
+{
+  "checkedAt": "2026-12-24",
+  "baselineCommit": "e5cbf1ec89f750579142632d4140d5c367ed6848",
+  "baselinePairings": 716,
+  "addedPairings": 2,
+  "activePairings": 718,
+  "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Topping is not specified; confirm the served bottle and actual dish.",
+  "foodLocationUrl": "https://voodoobayou.com/palmbeachgardens/",
+  "foodMenuUrl": "https://voodoobayou.com/menu/",
+  "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/",
+  "additions": [
+    {
+      "drinkId": "laurent-perrier-brut-champagne",
+      "before": null,
+      "pair": {
+        "dishId": "oysters-rockefeller",
+        "name": "Oysters Rockefeller",
+        "reason": "The cited La Cuvée has delicate fruit and fine bubbles; the producer suggests seafood. Consider it alongside the oysters and garlic bread after confirming the topping and actual bottle.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-24",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.laurent-perrier.com/en/champagnes/la-cuvee/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/",
+          "drinkFacts": "Producer describes fine bubbles, fresh delicate fruit and general fish/seafood suggestions, including a langoustine example.",
+          "dishFacts": "Oysters with garlic bread, listed separately from the other preparations; topping not specified in the current Lunch/Dinner HTML.",
+          "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Topping is not specified; confirm the served bottle and actual dish."
+        }
+      }
+    },
+    {
+      "drinkId": "santa-margherita",
+      "before": null,
+      "pair": {
+        "dishId": "oysters-rockefeller",
+        "name": "Oysters Rockefeller",
+        "reason": "A dry, bright Pinot Grigio offers a still-wine alternative alongside oysters and garlic bread; the producer recommends its reference for shellfish. Confirm the topping and actual bottle.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-24",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.santamargheritawines.com/pinotgrigio",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/",
+          "drinkFacts": "Producer describes the signature Pinot Grigio as dry and bright and explicitly suggests shellfish.",
+          "dishFacts": "Oysters with garlic bread, listed separately from the other preparations; topping not specified in the current Lunch/Dinner HTML.",
+          "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Topping is not specified; confirm the served bottle and actual dish."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,390 @@
+{
+  "checkedAt": "2026-12-23",
+  "baselineCommit": "e79b55cbc9c94feb56bc9129e7237e306a5d9213",
+  "baselinePairings": 696,
+  "addedPairings": 10,
+  "activePairings": 706,
+  "scope": "Targeted menu component check and editorial pairing applications. Producer sources verified for stated product facts; no specific combination was tasted or endorsed by the restaurant. Original per-drink review ledger is a historical checkpoint, unchanged.",
+  "foodLocationUrl": "https://voodoobayou.com/palmbeachgardens/",
+  "foodMenuUrl": "https://voodoobayou.com/menu/",
+  "principleSourceUrl": "https://www.wsetglobal.com/knowledge-centre/blog/2023/july/13/four-rules-to-masterful-food-and-wine-pairing",
+  "foodChanges": [
+    {
+      "dishId": "bbq-shrimp",
+      "before": {
+        "id": "bbq-shrimp",
+        "name": "BBQ Shrimp",
+        "components": "Garlic, shallot, NOLA BBQ sauce and grilled bread",
+        "service": "Dinner",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-09-07",
+        "status": "listed"
+      },
+      "after": {
+        "id": "bbq-shrimp",
+        "name": "BBQ Shrimp",
+        "components": "Jumbo shrimp, garlic and shallot, NOLA-style BBQ sauce, grilled baguette",
+        "service": "Lunch / Dinner",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-23",
+        "status": "listed",
+        "menuHistory": [
+          {
+            "replacedAt": "2026-12-23",
+            "name": "BBQ Shrimp",
+            "components": "Garlic, shallot, NOLA BBQ sauce and grilled bread",
+            "service": "Dinner",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "checkedAt": "2026-09-07"
+          }
+        ]
+      },
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "scope": "Both Lunch and Dinner sections in the menu linked from the Palm Beach Gardens location; listed components only."
+    },
+    {
+      "dishId": "caesar",
+      "before": {
+        "id": "caesar",
+        "name": "Caesar Salad",
+        "components": "Leafy greens, capers, pistachio and Parmesan",
+        "service": "Dinner",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-09-07",
+        "status": "listed"
+      },
+      "after": {
+        "id": "caesar",
+        "name": "Caesar Salad",
+        "components": "Shaved Brussels sprouts, young kale, Little Gem lettuce, sourdough croutons, capers, pistachio and Parmesan",
+        "service": "Lunch / Dinner",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-23",
+        "status": "listed",
+        "menuHistory": [
+          {
+            "replacedAt": "2026-12-23",
+            "name": "Caesar Salad",
+            "components": "Leafy greens, capers, pistachio and Parmesan",
+            "service": "Dinner",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "checkedAt": "2026-09-07"
+          }
+        ]
+      },
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "scope": "Both Lunch and Dinner sections in the menu linked from the Palm Beach Gardens location; listed components only."
+    },
+    {
+      "dishId": "cajun-crab-hushpuppies",
+      "before": {
+        "id": "cajun-crab-hushpuppies",
+        "name": "Cajun Crab Hushpuppies",
+        "components": "Lump crab in a Cajun-seasoned beer batter with remoulade",
+        "service": "Lunch / Dinner",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-09-07",
+        "status": "listed",
+        "addedAt": "2026-09-07"
+      },
+      "after": {
+        "id": "cajun-crab-hushpuppies",
+        "name": "Cajun Crab Hushpuppies",
+        "components": "Lump crab in a crisp Cajun-seasoned beer batter with remoulade",
+        "service": "Lunch / Dinner",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-23",
+        "status": "listed",
+        "addedAt": "2026-09-07",
+        "menuHistory": [
+          {
+            "replacedAt": "2026-12-23",
+            "name": "Cajun Crab Hushpuppies",
+            "components": "Lump crab in a Cajun-seasoned beer batter with remoulade",
+            "service": "Lunch / Dinner",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "checkedAt": "2026-09-07"
+          }
+        ]
+      },
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "scope": "Both Lunch and Dinner sections in the menu linked from the Palm Beach Gardens location; listed components only."
+    },
+    {
+      "dishId": "salmon-tartare",
+      "before": {
+        "id": "salmon-tartare",
+        "name": "Salmon Tartare au Citron",
+        "components": "Salmon, shallots, capers, relish and parsley with white-wine vinaigrette, lemon crème fraîche and kettle chips",
+        "service": "Lunch / Dinner",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-09-07",
+        "status": "listed",
+        "addedAt": "2026-09-07"
+      },
+      "after": {
+        "id": "salmon-tartare",
+        "name": "Salmon Tartare au Citron",
+        "components": "Salmon tartare with shallots, capers, relish, parsley, white-wine vinaigrette, lemon crème fraîche and kettle chips",
+        "service": "Lunch / Dinner",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-23",
+        "status": "listed",
+        "addedAt": "2026-09-07",
+        "menuHistory": [
+          {
+            "replacedAt": "2026-12-23",
+            "name": "Salmon Tartare au Citron",
+            "components": "Salmon, shallots, capers, relish and parsley with white-wine vinaigrette, lemon crème fraîche and kettle chips",
+            "service": "Lunch / Dinner",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "checkedAt": "2026-09-07"
+          }
+        ]
+      },
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "scope": "Both Lunch and Dinner sections in the menu linked from the Palm Beach Gardens location; listed components only."
+    },
+    {
+      "dishId": "carbonara",
+      "before": {
+        "id": "carbonara",
+        "name": "Cajun Carbonara",
+        "components": "Rigatoni, smoked pork belly, egg, Parmesan and peas",
+        "service": "Dinner",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-09-07",
+        "status": "listed"
+      },
+      "after": {
+        "id": "carbonara",
+        "name": "Cajun Carbonara",
+        "components": "Rigatoni, smoked pork belly, poached egg, shaved Parmesan and peas",
+        "service": "Lunch / Dinner",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-23",
+        "status": "listed",
+        "menuHistory": [
+          {
+            "replacedAt": "2026-12-23",
+            "name": "Cajun Carbonara",
+            "components": "Rigatoni, smoked pork belly, egg, Parmesan and peas",
+            "service": "Dinner",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "checkedAt": "2026-09-07"
+          }
+        ]
+      },
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "scope": "Both Lunch and Dinner sections in the menu linked from the Palm Beach Gardens location; listed components only."
+    }
+  ],
+  "additions": [
+    {
+      "drinkId": "santa-margherita",
+      "before": null,
+      "pair": {
+        "dishId": "bbq-shrimp",
+        "name": "BBQ Shrimp",
+        "reason": "The producer describes a bright, dry white wine and suggests shellfish generally. This reference may offer contrast to the garlic and NOLA BBQ sauce; judge the actual dressing and served wine together.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-23",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.santamargheritawines.com/pinotgrigio",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.wsetglobal.com/knowledge-centre/blog/2023/july/13/four-rules-to-masterful-food-and-wine-pairing",
+          "drinkFacts": "Signature Pinot Grigio producer describes a dry, bright profile, apple on the nose and general suitability for shellfish.",
+          "dishFacts": "Jumbo shrimp, garlic and shallot, NOLA-style BBQ sauce, grilled baguette",
+          "scope": "Editorial suggestion based on cited product reference and menu components, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm the served product and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "san-pellegrino",
+      "before": null,
+      "pair": {
+        "dishId": "bbq-shrimp",
+        "name": "BBQ Shrimp",
+        "reason": "Gentle carbonation and mineral character offer a non-alcoholic textural contrast to the garlic and savory BBQ sauce, without competing with the shrimp.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-23",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Plain sparkling mineral water producer describes gentle carbonation, mineral balance and subtle bitterness.",
+          "dishFacts": "Jumbo shrimp, garlic and shallot, NOLA-style BBQ sauce, grilled baguette",
+          "scope": "Editorial suggestion based on cited product reference and menu components, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm the served product and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "taittinger",
+      "before": null,
+      "pair": {
+        "dishId": "caesar",
+        "name": "Caesar Salad",
+        "reason": "The reference’s brioche impression echoes sourdough croutons; lively mousse offers a contrast to the Parmesan and capers.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-23",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://medias.taittinger.com/files/user-1/en-brut-reserve-6a214cfa2cf46000961037.pdf",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.wsetglobal.com/knowledge-centre/blog/2023/july/13/four-rules-to-masterful-food-and-wine-pairing",
+          "drinkFacts": "Brut Réserve NV technical sheet describes lively mousse, bread-like palate impression and lightly toasted almond on the finish.",
+          "dishFacts": "Shaved Brussels sprouts, young kale, Little Gem lettuce, sourdough croutons, capers, pistachio and Parmesan",
+          "scope": "Editorial suggestion based on cited product reference and menu components, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm the served product and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "san-pellegrino",
+      "before": null,
+      "pair": {
+        "dishId": "caesar",
+        "name": "Caesar Salad",
+        "reason": "The plain sparkling reference offers a non-alcoholic textural contrast to Parmesan and leafy greens, without adding another strong flavor to the capers and croutons.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-23",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Plain sparkling mineral water producer describes gentle carbonation, mineral balance and subtle bitterness.",
+          "dishFacts": "Shaved Brussels sprouts, young kale, Little Gem lettuce, sourdough croutons, capers, pistachio and Parmesan",
+          "scope": "Editorial suggestion based on cited product reference and menu components, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm the served product and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "corona-light",
+      "before": null,
+      "pair": {
+        "dishId": "cajun-crab-hushpuppies",
+        "name": "Cajun Crab Hushpuppies",
+        "reason": "The light lager’s crisp taste and malt character offer contrast to the fried crab batter and remoulade. Cajun seasoning may change the balance; this is not a cooling claim.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-23",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.coronausa.com/pages/corona-light",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "US producer describes a light, clean lager with malt and hops and a crisp taste.",
+          "dishFacts": "Lump crab in a crisp Cajun-seasoned beer batter with remoulade",
+          "scope": "Editorial suggestion based on cited product reference and menu components, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm the served product and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "santa-margherita",
+      "before": null,
+      "pair": {
+        "dishId": "cajun-crab-hushpuppies",
+        "name": "Cajun Crab Hushpuppies",
+        "reason": "This dry, bright Pinot Grigio is a producer-described shellfish accompaniment; its reference freshness may contrast with the fried batter and remoulade. Confirm the sauce’s heat and actual bottle.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-23",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.santamargheritawines.com/pinotgrigio",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.wsetglobal.com/knowledge-centre/blog/2023/july/13/four-rules-to-masterful-food-and-wine-pairing",
+          "drinkFacts": "Signature Pinot Grigio producer describes a dry, bright profile, apple on the nose and general suitability for shellfish.",
+          "dishFacts": "Lump crab in a crisp Cajun-seasoned beer batter with remoulade",
+          "scope": "Editorial suggestion based on cited product reference and menu components, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm the served product and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "laurent-perrier-brut-champagne",
+      "before": null,
+      "pair": {
+        "dishId": "salmon-tartare",
+        "name": "Salmon Tartare au Citron",
+        "reason": "The delicate reference citrus aroma links with lemon crème fraîche; fine mousse contrasts with the salmon and vinaigrette. The dressing’s acidity may change perceived balance.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-23",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.laurent-perrier.com/en/champagnes/la-cuvee/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.wsetglobal.com/knowledge-centre/blog/2023/july/13/four-rules-to-masterful-food-and-wine-pairing",
+          "drinkFacts": "NV La Cuvée producer describes persistent fine bubbles, citrus on the nose and fresh, delicate fruit on the palate.",
+          "dishFacts": "Salmon tartare with shallots, capers, relish, parsley, white-wine vinaigrette, lemon crème fraîche and kettle chips",
+          "scope": "Editorial suggestion based on cited product reference and menu components, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm the served product and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "san-pellegrino",
+      "before": null,
+      "pair": {
+        "dishId": "salmon-tartare",
+        "name": "Salmon Tartare au Citron",
+        "reason": "The gentle bubbles and mineral character of the plain sparkling reference offer a non-alcoholic contrast to the salmon and lemon crème fraîche, while leaving room for parsley and capers.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-23",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Plain sparkling mineral water producer describes gentle carbonation, mineral balance and subtle bitterness.",
+          "dishFacts": "Salmon tartare with shallots, capers, relish, parsley, white-wine vinaigrette, lemon crème fraîche and kettle chips",
+          "scope": "Editorial suggestion based on cited product reference and menu components, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm the served product and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "beeker",
+      "before": null,
+      "pair": {
+        "dishId": "carbonara",
+        "name": "Cajun Carbonara",
+        "reason": "The reference’s earth and spice impressions accompany the smoky pork; balanced acidity and fine tannin offer contrast to the egg and Parmesan. Judge the served bottle and sauce.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-23",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.theseekerwines.com/pinot-noir",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.wsetglobal.com/knowledge-centre/blog/2023/july/13/four-rules-to-masterful-food-and-wine-pairing",
+          "drinkFacts": "French Vin de Pays Pinot Noir producer describes cherry, earth and spice with balanced acidity and fine tannin.",
+          "dishFacts": "Rigatoni, smoked pork belly, poached egg, shaved Parmesan and peas",
+          "scope": "Editorial suggestion based on cited product reference and menu components, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm the served product and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "moet-chandon",
+      "before": null,
+      "pair": {
+        "dishId": "carbonara",
+        "name": "Cajun Carbonara",
+        "reason": "Fine mousse and the reference citrus freshness provide a textural and aromatic contrast to the rich egg, Parmesan and smoked pork belly.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-23",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.moet.com/en-us/moet-imperial",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.wsetglobal.com/knowledge-centre/blog/2023/july/13/four-rules-to-masterful-food-and-wine-pairing",
+          "drinkFacts": "Brut Impérial NV producer describes fine mousse, white fruit and citrus character.",
+          "dishFacts": "Rigatoni, smoked pork belly, poached egg, shaved Parmesan and peas",
+          "scope": "Editorial suggestion based on cited product reference and menu components, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm the served product and dish."
+        }
+      }
+    }
+  ]
+}

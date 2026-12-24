@@ -27,11 +27,21 @@
     {
       "id": "biscuits",
       "name": "Buttermilk Biscuits",
-      "components": "Honey butter and jalapeño–pear jam",
-      "service": "Dinner",
+      "components": "Honey butter with jalapeño and pear jam",
+      "service": "Lunch / Dinner",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
-      "status": "listed"
+      "checkedAt": "2026-12-23",
+      "status": "listed",
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-23",
+          "name": "Buttermilk Biscuits",
+          "components": "Honey butter and jalapeño–pear jam",
+          "service": "Dinner",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-09-07"
+        }
+      ]
     },
     {
       "id": "gator",
@@ -72,11 +82,21 @@
     {
       "id": "bbq-shrimp",
       "name": "BBQ Shrimp",
-      "components": "Garlic, shallot, NOLA BBQ sauce and grilled bread",
-      "service": "Dinner",
+      "components": "Jumbo shrimp, garlic and shallot, NOLA-style BBQ sauce, grilled baguette",
+      "service": "Lunch / Dinner",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
-      "status": "listed"
+      "checkedAt": "2026-12-23",
+      "status": "listed",
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-23",
+          "name": "BBQ Shrimp",
+          "components": "Garlic, shallot, NOLA BBQ sauce and grilled bread",
+          "service": "Dinner",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-09-07"
+        }
+      ]
     },
     {
       "id": "mac",
@@ -102,20 +122,40 @@
     {
       "id": "gumbo",
       "name": "Gumbo Ya Ya",
-      "components": "Shrimp, andouille, chicken, okra and rice",
-      "service": "Dinner",
+      "components": "Shrimp, andouille, chicken, okra and white rice",
+      "service": "Lunch / Dinner",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
-      "status": "listed"
+      "checkedAt": "2026-12-23",
+      "status": "listed",
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-23",
+          "name": "Gumbo Ya Ya",
+          "components": "Shrimp, andouille, chicken, okra and rice",
+          "service": "Dinner",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-09-07"
+        }
+      ]
     },
     {
       "id": "caesar",
       "name": "Caesar Salad",
-      "components": "Leafy greens, capers, pistachio and Parmesan",
-      "service": "Dinner",
+      "components": "Shaved Brussels sprouts, young kale, Little Gem lettuce, sourdough croutons, capers, pistachio and Parmesan",
+      "service": "Lunch / Dinner",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
-      "status": "listed"
+      "checkedAt": "2026-12-23",
+      "status": "listed",
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-23",
+          "name": "Caesar Salad",
+          "components": "Leafy greens, capers, pistachio and Parmesan",
+          "service": "Dinner",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-09-07"
+        }
+      ]
     },
     {
       "id": "pear",
@@ -188,20 +228,40 @@
     {
       "id": "etouffee",
       "name": "Shrimp & Crawfish Étouffée",
-      "components": "Spicy Creole sauce, trinity vegetables and rice",
-      "service": "Dinner",
+      "components": "Shrimp and crawfish with spicy Creole sauce, trinity vegetables and white rice; optional andouille",
+      "service": "Lunch / Dinner",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
-      "status": "listed"
+      "checkedAt": "2026-12-23",
+      "status": "listed",
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-23",
+          "name": "Shrimp & Crawfish Étouffée",
+          "components": "Spicy Creole sauce, trinity vegetables and rice",
+          "service": "Dinner",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-09-07"
+        }
+      ]
     },
     {
       "id": "jambalaya",
       "name": "Jambalaya",
-      "components": "Shrimp, andouille, chicken, tasso, tomato and rice",
-      "service": "Dinner",
+      "components": "Spicy; shrimp, andouille, chicken, okra, white rice, peppers, tomatoes and tasso; optional crawfish or crab cake",
+      "service": "Lunch / Dinner",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
-      "status": "listed"
+      "checkedAt": "2026-12-23",
+      "status": "listed",
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-23",
+          "name": "Jambalaya",
+          "components": "Shrimp, andouille, chicken, tasso, tomato and rice",
+          "service": "Dinner",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-09-07"
+        }
+      ]
     },
     {
       "id": "mushroom",
@@ -215,29 +275,61 @@
     {
       "id": "carbonara",
       "name": "Cajun Carbonara",
-      "components": "Rigatoni, smoked pork belly, egg, Parmesan and peas",
-      "service": "Dinner",
+      "components": "Rigatoni, smoked pork belly, poached egg, shaved Parmesan and peas",
+      "service": "Lunch / Dinner",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
-      "status": "listed"
+      "checkedAt": "2026-12-23",
+      "status": "listed",
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-23",
+          "name": "Cajun Carbonara",
+          "components": "Rigatoni, smoked pork belly, egg, Parmesan and peas",
+          "service": "Dinner",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-09-07"
+        }
+      ]
     },
     {
       "id": "roast-chicken",
       "name": "Brick Oven Roasted Chicken",
-      "components": "Bourbon jus, herb butter, rice and smoky collards",
-      "service": "Dinner",
+      "components": "Bourbon jus, herb butter, white rice and smoky collards (menu lists pork)",
+      "service": "Lunch / Dinner",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
-      "status": "listed"
+      "checkedAt": "2026-12-23",
+      "status": "listed",
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-23",
+          "name": "Brick Oven Roasted Chicken",
+          "components": "Bourbon jus, herb butter, rice and smoky collards",
+          "service": "Dinner",
+          "checkedAt": "2026-09-07",
+          "sourceUrl": "https://voodoobayou.com/menu/"
+        }
+      ],
+      "note": "Both lunch and dinner Wood-Fired sections on the menu linked from the Palm Beach Gardens location identify this side as containing pork. Confirm actual preparation with the venue; no dietary or allergen guarantee."
     },
     {
       "id": "redfish",
       "name": "Redfish",
-      "components": "Chili butter, charred lemon, rice and braised green beans",
-      "service": "Dinner",
+      "components": "Half-shell redfish, chili butter, charred lemon, white rice and braised green beans (menu lists pork)",
+      "service": "Lunch / Dinner",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
-      "status": "listed"
+      "checkedAt": "2026-12-23",
+      "status": "listed",
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-23",
+          "name": "Redfish",
+          "components": "Chili butter, charred lemon, rice and braised green beans",
+          "service": "Dinner",
+          "checkedAt": "2026-09-07",
+          "sourceUrl": "https://voodoobayou.com/menu/"
+        }
+      ],
+      "note": "Both lunch and dinner Wood-Fired sections on the menu linked from the Palm Beach Gardens location identify this side as containing pork. Confirm actual preparation with the venue; no dietary or allergen guarantee."
     },
     {
       "id": "salmon",
@@ -279,19 +371,39 @@
       "id": "raw-oysters",
       "name": "Raw Oysters",
       "components": "Daily oyster selection with accompaniments",
-      "service": "Dinner",
+      "service": "Lunch / Dinner",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
-      "status": "listed"
+      "checkedAt": "2026-12-24",
+      "status": "listed",
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-24",
+          "name": "Raw Oysters",
+          "components": "Daily oyster selection with accompaniments",
+          "service": "Dinner",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-09-07"
+        }
+      ]
     },
     {
       "id": "wood-oysters",
       "name": "Wood-Fired Oysters",
       "components": "Chili butter and garlic bread",
-      "service": "Dinner",
+      "service": "Lunch / Dinner",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
-      "status": "listed"
+      "checkedAt": "2026-12-24",
+      "status": "listed",
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-24",
+          "name": "Wood-Fired Oysters",
+          "components": "Chili butter and garlic bread",
+          "service": "Dinner",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-09-07"
+        }
+      ]
     },
     {
       "id": "fried-oysters",
@@ -317,11 +429,22 @@
     {
       "id": "burger",
       "name": "Voodoo Smash Burger",
-      "components": "Beef, cheddar, Cajun aioli and pickles",
-      "service": "Dinner",
+      "components": "Double patty, yellow cheddar, Cajun aioli, shredded lettuce, tomato and house pickles",
+      "service": "Lunch / Dinner",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
-      "status": "listed"
+      "checkedAt": "2026-12-24",
+      "status": "listed",
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-24",
+          "name": "Voodoo Smash Burger",
+          "components": "Beef, cheddar, Cajun aioli and pickles",
+          "service": "Dinner",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-09-07"
+        }
+      ],
+      "note": "Regular lunch and dinner listing; the single-patty happy-hour version is separate."
     },
     {
       "id": "beignets",
@@ -420,22 +543,42 @@
     {
       "id": "cajun-crab-hushpuppies",
       "name": "Cajun Crab Hushpuppies",
-      "components": "Lump crab in a Cajun-seasoned beer batter with remoulade",
+      "components": "Lump crab in a crisp Cajun-seasoned beer batter with remoulade",
       "service": "Lunch / Dinner",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
+      "checkedAt": "2026-12-23",
       "status": "listed",
-      "addedAt": "2026-09-07"
+      "addedAt": "2026-09-07",
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-23",
+          "name": "Cajun Crab Hushpuppies",
+          "components": "Lump crab in a Cajun-seasoned beer batter with remoulade",
+          "service": "Lunch / Dinner",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-09-07"
+        }
+      ]
     },
     {
       "id": "salmon-tartare",
       "name": "Salmon Tartare au Citron",
-      "components": "Salmon, shallots, capers, relish and parsley with white-wine vinaigrette, lemon crème fraîche and kettle chips",
+      "components": "Salmon tartare with shallots, capers, relish, parsley, white-wine vinaigrette, lemon crème fraîche and kettle chips",
       "service": "Lunch / Dinner",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
+      "checkedAt": "2026-12-23",
       "status": "listed",
-      "addedAt": "2026-09-07"
+      "addedAt": "2026-09-07",
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-23",
+          "name": "Salmon Tartare au Citron",
+          "components": "Salmon, shallots, capers, relish and parsley with white-wine vinaigrette, lemon crème fraîche and kettle chips",
+          "service": "Lunch / Dinner",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-09-07"
+        }
+      ]
     },
     {
       "id": "roasted-peach-salad",
@@ -451,13 +594,23 @@
       "id": "frenchmen-fried-oysters",
       "name": "Frenchmen Fried Oysters",
       "components": "Fried oysters with compressed honeydew, white balsamic vinegar and green goddess",
-      "service": "Dinner",
+      "service": "Lunch / Dinner",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
+      "checkedAt": "2026-12-24",
       "status": "listed",
       "addedAt": "2026-09-07",
       "aliases": [
         "Frenchman Fried Oysters"
+      ],
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-24",
+          "name": "Frenchmen Fried Oysters",
+          "components": "Fried oysters with compressed honeydew, white balsamic vinegar and green goddess",
+          "service": "Dinner",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-09-07"
+        }
       ]
     },
     {
@@ -474,11 +627,32 @@
       "id": "holy-sunday",
       "name": "Holy Sunday",
       "components": "Warm chocolate-chip cookie with butter-pecan, cookies-and-cream and coffee ice creams, brownie pieces, beignets, wafers and graham crumbs",
-      "service": "Dessert",
+      "service": "Dessert (Lunch / Dinner)",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
+      "checkedAt": "2026-12-23",
       "status": "listed",
-      "addedAt": "2026-09-07"
+      "addedAt": "2026-09-07",
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-23",
+          "name": "Holy Sunday",
+          "components": "Warm chocolate-chip cookie with butter-pecan, cookies-and-cream and coffee ice creams, brownie pieces, beignets, wafers and graham crumbs",
+          "service": "Dessert",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-09-07"
+        }
+      ]
+    },
+    {
+      "id": "oysters-rockefeller",
+      "name": "Oysters Rockefeller",
+      "components": "Oysters with garlic bread; topping not specified in the retrieved menu.",
+      "service": "Lunch / Dinner",
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "checkedAt": "2026-12-24",
+      "status": "listed",
+      "addedAt": "2026-12-24",
+      "note": "Separate from chili-butter Wood-Fired Oysters. No current topping or allergen details established."
     }
   ]
 }

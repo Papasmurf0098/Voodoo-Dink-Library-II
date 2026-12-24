@@ -1,0 +1,384 @@
+{
+  "checkedAt": "2026-12-23",
+  "baselineCommit": "793ec053bce3497c1265245ef13e9e1313377aed",
+  "baselinePairings": 706,
+  "addedPairings": 10,
+  "activePairings": 716,
+  "scope": "Second targeted editorial wave: menu and cited drink facts independently checked; no specific combination tasted, stock confirmed, or restaurant pairing endorsement. Still water uses only separately supported product type, not a new sensory claim.",
+  "foodLocationUrl": "https://voodoobayou.com/palmbeachgardens/",
+  "foodMenuUrl": "https://voodoobayou.com/menu/",
+  "principleSourceUrl": "https://www.wsetglobal.com/knowledge-centre/blog/2023/july/13/four-rules-to-masterful-food-and-wine-pairing",
+  "foodChanges": [
+    {
+      "dishId": "biscuits",
+      "before": {
+        "id": "biscuits",
+        "name": "Buttermilk Biscuits",
+        "components": "Honey butter and jalapeño–pear jam",
+        "service": "Dinner",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-09-07",
+        "status": "listed"
+      },
+      "after": {
+        "id": "biscuits",
+        "name": "Buttermilk Biscuits",
+        "components": "Honey butter with jalapeño and pear jam",
+        "service": "Lunch / Dinner",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-23",
+        "status": "listed",
+        "menuHistory": [
+          {
+            "replacedAt": "2026-12-23",
+            "name": "Buttermilk Biscuits",
+            "components": "Honey butter and jalapeño–pear jam",
+            "service": "Dinner",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "checkedAt": "2026-09-07"
+          }
+        ]
+      },
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "scope": "Both Lunch and Dinner sections in the menu linked from Palm Beach Gardens; listed components only. Optional additions are not assumed served."
+    },
+    {
+      "dishId": "gumbo",
+      "before": {
+        "id": "gumbo",
+        "name": "Gumbo Ya Ya",
+        "components": "Shrimp, andouille, chicken, okra and rice",
+        "service": "Dinner",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-09-07",
+        "status": "listed"
+      },
+      "after": {
+        "id": "gumbo",
+        "name": "Gumbo Ya Ya",
+        "components": "Shrimp, andouille, chicken, okra and white rice",
+        "service": "Lunch / Dinner",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-23",
+        "status": "listed",
+        "menuHistory": [
+          {
+            "replacedAt": "2026-12-23",
+            "name": "Gumbo Ya Ya",
+            "components": "Shrimp, andouille, chicken, okra and rice",
+            "service": "Dinner",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "checkedAt": "2026-09-07"
+          }
+        ]
+      },
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "scope": "Both Lunch and Dinner sections in the menu linked from Palm Beach Gardens; listed components only. Optional additions are not assumed served."
+    },
+    {
+      "dishId": "etouffee",
+      "before": {
+        "id": "etouffee",
+        "name": "Shrimp & Crawfish Étouffée",
+        "components": "Spicy Creole sauce, trinity vegetables and rice",
+        "service": "Dinner",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-09-07",
+        "status": "listed"
+      },
+      "after": {
+        "id": "etouffee",
+        "name": "Shrimp & Crawfish Étouffée",
+        "components": "Shrimp and crawfish with spicy Creole sauce, trinity vegetables and white rice; optional andouille",
+        "service": "Lunch / Dinner",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-23",
+        "status": "listed",
+        "menuHistory": [
+          {
+            "replacedAt": "2026-12-23",
+            "name": "Shrimp & Crawfish Étouffée",
+            "components": "Spicy Creole sauce, trinity vegetables and rice",
+            "service": "Dinner",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "checkedAt": "2026-09-07"
+          }
+        ]
+      },
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "scope": "Both Lunch and Dinner sections in the menu linked from Palm Beach Gardens; listed components only. Optional additions are not assumed served."
+    },
+    {
+      "dishId": "jambalaya",
+      "before": {
+        "id": "jambalaya",
+        "name": "Jambalaya",
+        "components": "Shrimp, andouille, chicken, tasso, tomato and rice",
+        "service": "Dinner",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-09-07",
+        "status": "listed"
+      },
+      "after": {
+        "id": "jambalaya",
+        "name": "Jambalaya",
+        "components": "Spicy; shrimp, andouille, chicken, okra, white rice, peppers, tomatoes and tasso; optional crawfish or crab cake",
+        "service": "Lunch / Dinner",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-23",
+        "status": "listed",
+        "menuHistory": [
+          {
+            "replacedAt": "2026-12-23",
+            "name": "Jambalaya",
+            "components": "Shrimp, andouille, chicken, tasso, tomato and rice",
+            "service": "Dinner",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "checkedAt": "2026-09-07"
+          }
+        ]
+      },
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "scope": "Both Lunch and Dinner sections in the menu linked from Palm Beach Gardens; listed components only. Optional additions are not assumed served."
+    },
+    {
+      "dishId": "holy-sunday",
+      "before": {
+        "id": "holy-sunday",
+        "name": "Holy Sunday",
+        "components": "Warm chocolate-chip cookie with butter-pecan, cookies-and-cream and coffee ice creams, brownie pieces, beignets, wafers and graham crumbs",
+        "service": "Dessert",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-09-07",
+        "status": "listed",
+        "addedAt": "2026-09-07"
+      },
+      "after": {
+        "id": "holy-sunday",
+        "name": "Holy Sunday",
+        "components": "Warm chocolate-chip cookie with butter-pecan, cookies-and-cream and coffee ice creams, brownie pieces, beignets, wafers and graham crumbs",
+        "service": "Dessert (Lunch / Dinner)",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-23",
+        "status": "listed",
+        "addedAt": "2026-09-07",
+        "menuHistory": [
+          {
+            "replacedAt": "2026-12-23",
+            "name": "Holy Sunday",
+            "components": "Warm chocolate-chip cookie with butter-pecan, cookies-and-cream and coffee ice creams, brownie pieces, beignets, wafers and graham crumbs",
+            "service": "Dessert",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "checkedAt": "2026-09-07"
+          }
+        ]
+      },
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "scope": "Both Lunch and Dinner sections in the menu linked from Palm Beach Gardens; listed components only. Optional additions are not assumed served."
+    }
+  ],
+  "additions": [
+    {
+      "drinkId": "taittinger",
+      "before": null,
+      "pair": {
+        "dishId": "biscuits",
+        "name": "Buttermilk Biscuits",
+        "reason": "Brioche and honey impressions provide an aromatic connection to the biscuits and honey butter. Brut is a dry style; sweet jam can make it taste sharper, and jalapeño heat may be intensified by alcohol.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-23",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://medias.taittinger.com/files/user-1/en-brut-reserve-6a214cfa2cf46000961037.pdf",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.wsetglobal.com/knowledge-centre/blog/2023/july/13/four-rules-to-masterful-food-and-wine-pairing",
+          "drinkFacts": "The producer reference for Brut Réserve NV describes brioche, honey and vanilla aromas/flavors; honey-like notes do not establish sweetness.",
+          "dishFacts": "Honey butter with jalapeño and pear jam",
+          "scope": "Editorial suggestion based on the cited beverage reference or menu ingredients and dish components, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm the served product and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "vicki-vallencourt",
+      "before": null,
+      "pair": {
+        "dishId": "biscuits",
+        "name": "Buttermilk Biscuits",
+        "reason": "Honey in the mocktail links to the butter, while strawberry and lemon provide a fruit-and-citrus contrast to pear jam. A menu-designated non-alcoholic option; no cooling effect assumed.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-23",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://voodoobayou.com/menu/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Menu mocktail lists strawberry, lemon and honey; proportions and sweetness of the finished drink are not established.",
+          "dishFacts": "Honey butter with jalapeño and pear jam",
+          "scope": "Editorial suggestion based on the cited beverage reference or menu ingredients and dish components, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm the served product and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "santa-margherita",
+      "before": null,
+      "pair": {
+        "dishId": "gumbo",
+        "name": "Gumbo Ya Ya",
+        "reason": "The clean dry white-wine reference offers a restrained fruit contrast to shrimp and savory sausage and chicken without relying on sweetness. Confirm the served wine and sauce heat.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-23",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.santamargheritawines.com/pinotgrigio",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.wsetglobal.com/knowledge-centre/blog/2023/july/13/four-rules-to-masterful-food-and-wine-pairing",
+          "drinkFacts": "Producer identifies the Pinot Grigio as clean and dry with delicate fruit and floral character.",
+          "dishFacts": "Shrimp, andouille, chicken, okra and white rice",
+          "scope": "Editorial suggestion based on the cited beverage reference or menu ingredients and dish components, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm the served product and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "blackberry-lemonade",
+      "before": null,
+      "pair": {
+        "dishId": "gumbo",
+        "name": "Gumbo Ya Ya",
+        "reason": "Menu-listed lemon and rosemary can contrast with the savory shrimp, sausage and chicken; blackberry adds a fruit dimension. Non-alcoholic menu alternative, not a heat remedy.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-23",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://voodoobayou.com/menu/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Menu mocktail lists blackberry, lemon and torched rosemary; proportions and final balance are not established.",
+          "dishFacts": "Shrimp, andouille, chicken, okra and white rice",
+          "scope": "Editorial suggestion based on the cited beverage reference or menu ingredients and dish components, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm the served product and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "vicki-vallencourt",
+      "before": null,
+      "pair": {
+        "dishId": "etouffee",
+        "name": "Shrimp & Crawfish Étouffée",
+        "reason": "Strawberry, honey and lemon offer a fruit-and-tart contrast to shellfish and Creole sauce without alcohol as listed; actual sweetness and heat response are individual.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-23",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://voodoobayou.com/menu/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Menu mocktail lists strawberry, lemon and honey; proportions and sweetness of the finished drink are not established.",
+          "dishFacts": "Shrimp and crawfish with spicy Creole sauce, trinity vegetables and white rice; optional andouille",
+          "scope": "Editorial suggestion based on the cited beverage reference or menu ingredients and dish components, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm the served product and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "aqua-panna",
+      "before": null,
+      "pair": {
+        "dishId": "etouffee",
+        "name": "Shrimp & Crawfish Étouffée",
+        "reason": "Still water is an unflavored menu alternative for a spicy shellfish dish when the guest prefers no cocktail or carbonation. No claim that it reduces chile burn.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-23",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.acquapanna.com/us/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer identifies Acqua Panna as still spring water; no new flavor or finish claims are made.",
+          "dishFacts": "Shrimp and crawfish with spicy Creole sauce, trinity vegetables and white rice; optional andouille",
+          "scope": "Editorial suggestion based only on independently supported still spring water type and menu components, with no new sensory claims; not a tested pairing, stock confirmation, venue endorsement or dietary guarantee."
+        }
+      }
+    },
+    {
+      "drinkId": "blackberry-lemonade",
+      "before": null,
+      "pair": {
+        "dishId": "jambalaya",
+        "name": "Jambalaya",
+        "reason": "Lemon and rosemary provide an aromatic contrast to the tomato, peppers and savory chicken and sausage. The menu mocktail provides a non-alcoholic choice, not a cooling guarantee.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-23",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://voodoobayou.com/menu/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Menu mocktail lists blackberry, lemon and torched rosemary; proportions and final balance are not established.",
+          "dishFacts": "Spicy; shrimp, andouille, chicken, okra, white rice, peppers, tomatoes and tasso; optional crawfish or crab cake",
+          "scope": "Editorial suggestion based on the cited beverage reference or menu ingredients and dish components, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm the served product and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "aqua-panna",
+      "before": null,
+      "pair": {
+        "dishId": "jambalaya",
+        "name": "Jambalaya",
+        "reason": "Still water keeps the spicy rice, peppers and savory meats as the main flavors. Choose this as a non-carbonated alternative, not as a treatment for chile heat.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-23",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.acquapanna.com/us/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer identifies Acqua Panna as still spring water; no new flavor or finish claims are made.",
+          "dishFacts": "Spicy; shrimp, andouille, chicken, okra, white rice, peppers, tomatoes and tasso; optional crawfish or crab cake",
+          "scope": "Editorial suggestion based only on independently supported still spring water type and menu components, with no new sensory claims; not a tested pairing, stock confirmation, venue endorsement or dietary guarantee."
+        }
+      }
+    },
+    {
+      "drinkId": "frozen-bourbon-milk-punch",
+      "before": null,
+      "pair": {
+        "dishId": "holy-sunday",
+        "name": "Holy Sunday",
+        "reason": "The menu vanilla milkshake and nutmeg offer dessert-style aromatic continuity with the cookie, brownie and ice cream. This is a rich-on-rich option; actual sweetness and strength remain unknown.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-23",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://voodoobayou.com/menu/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Menu identifies bourbon, Licor 43, vanilla milkshake and nutmeg; finished sweetness, texture and strength have not been measured.",
+          "dishFacts": "Warm chocolate-chip cookie with butter-pecan, cookies-and-cream and coffee ice creams, brownie pieces, beignets, wafers and graham crumbs",
+          "scope": "Editorial suggestion based on the cited beverage reference or menu ingredients and dish components, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm the served product and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "san-pellegrino",
+      "before": null,
+      "pair": {
+        "dishId": "holy-sunday",
+        "name": "Holy Sunday",
+        "reason": "Sparkling mineral water gives a contrasting texture between bites of the ice cream, cookie and brownie without another sweet dessert-style drink.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-23",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer identifies carbonated natural mineral water with added CO₂.",
+          "dishFacts": "Warm chocolate-chip cookie with butter-pecan, cookies-and-cream and coffee ice creams, brownie pieces, beignets, wafers and graham crumbs",
+          "scope": "Editorial suggestion based on the cited beverage reference or menu ingredients and dish components, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm the served product and dish."
+        }
+      }
+    }
+  ]
+}
