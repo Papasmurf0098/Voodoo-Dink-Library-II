@@ -310,3 +310,12 @@ PR #19 deploy, exact tree and ten asset paths matched. At identical 320 CSS widt
 ### Cycle 77 baseline · profile breadcrumb
 
 At 320×720 CSS pixels in actual Chrome, after opening HoneyDew from long Angel’s Envy: breadcrumb list 265px client width, 447px scroll width, 50px client height; screenshot showed a horizontal scrollbar and truncated current crumb, with the complete current name repeated immediately underneath. Long-profile open section chooser leaves 434px reading pane at 720px height; selecting Service brief closes it, focuses the actual heading and restores 598px reading area. The related return includes the full prior name, without truncation. These measured layouts are not phone or large-text verification. Candidate changes only the breadcrumb rule and test fixture; after-deploy measure 320×568/720, 390×844 and unchanged desktop.
+
+
+### Live cycle 77 after-measurement
+
+PR #20 exact tree, Node 22/24 CI, Pages and eleven live paths verified. At 320×568 in actual desktop Chrome, HoneyDew list width/scroll 265/447→265/265, height 50→44px; three ancestor links 44px, full heading and exact semantic current label retained. Long-profile chooser open reader 292px, selecting Service brief restored 446px and correct focus; nested HoneyDew chooser open 214px, Tasting selection restored 368px/focus; named previous profile returned. No selected-container overflow at 320×568, 390×844, 768×844. Desktop current crumb normal. These are actual browser geometry, not physical phone/touch or accessibility certification.
+
+### Cycle 78 flavor-index precision
+
+Actual cycle 77 live query Redemption Rye + Fruit yielded “Palate: spearmint / Aroma: spearmint”; Herbal also correctly listed both. Before/after exact set comparison across all 359 distinct profiles: seven spurious spearmint Fruit notes removed across five profiles, three spurious peppermint Spice notes across three, zero added; no other note relationships removed. Fruit 222→221 profiles (445→438 exact note links); Spice 198→195 profiles (326→323). Remaining five theme counts unchanged. All original source text preserved and mint still Herbal. No sensory testing or new flavor claim.
