@@ -1,6 +1,12 @@
-# December 24, 2026 · cycle 78 (candidate)
+# December 24, 2026 · cycle 79 (candidate)
 
-Flavor evidence accuracy: spearmint falsely matched “pear” and peppermint falsely matched “pepper.” Live Redemption Rye's Fruit match explicitly quoted spearmint. Whole-word common inflections retain genuine pears and peppers, including peppercorns, while retaining mint notes under Herbal and exact broad-search text. Whole-catalog index diff: 10 misleading note matches removed, zero added; 4 fewer falsely classified drink/theme relationships. Unchanged catalog, tasting claims, sources, recipes and pairings. Two new regression tests. Candidate until CI and live validation.
+Expanded existing flavor filter vocabulary using exact recorded notes, not new sensory descriptions. The full before/after index comparison identifies 41 additional supported note relationships: 21 Fruit, 3 Citrus, 9 Herbal, 7 Spice and 1 Roast, no removals. Six previously omitted Fruit profiles and one conditional Spice profile now qualify (all other membership counts stable). Explicit named descriptors such as fig, honeydew, mandarin, chamomile, dill, cassia and cacao; no generic botanicals, inferred coriander stage, invented flavor, or change to catalog or pairing data. Two red-to-green regression groups and exact-count checks. Candidate until CI and live verification.
+
+---
+
+# December 24, 2026 · cycle 78 (published)
+
+Flavor evidence accuracy: spearmint falsely matched “pear” and peppermint falsely matched “pepper.” Live Redemption Rye's Fruit match explicitly quoted spearmint. Whole-word common inflections retain genuine pears and peppers, including peppercorns, while retaining mint notes under Herbal and exact broad-search text. Whole-catalog index diff: 10 misleading note matches removed, zero added; 4 fewer falsely classified drink/theme relationships. Unchanged catalog, tasting claims, sources, recipes and pairings. Two new regression tests. PR #21 merged main `f5ac3f96`; 343 tests, Node 22/24 CI, Pages 51677222031 and nine live paths verified, exact tree. Actual worker update/close/reopen; Redemption Rye Fruit and Suntory Toki Spice no longer falsely match, both correctly match Herbal, and Redemption High Rye’s genuine red-berry Fruit match remains.
 
 ---
 

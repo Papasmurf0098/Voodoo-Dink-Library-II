@@ -295,8 +295,9 @@ test('every active flavor match points to exact existing sensory text',async()=>
       }
     }
   }
-  // Cycle 78 removes only seven spearmint→Fruit and three peppermint→Spice note links: one Fruit and three Spice profiles.
-  assert.deepEqual(counts,{Citrus:143,Fruit:221,Herbal:86,Smoke:26,Spice:195,Roast:105,Creamy:61});
+  // Cycle 78 removes four false memberships; cycle 79 adds six Fruit
+  // and one Spice memberships using exact recorded flavor names.
+  assert.deepEqual(counts,{Citrus:143,Fruit:227,Herbal:86,Smoke:26,Spice:196,Roast:105,Creamy:61});
 });
 
 test('explicit training field search matches only the selected original source tokens, never names or other fields',async()=>{
@@ -569,4 +570,43 @@ test('real flavor index retains only genuine fruit and spice evidence when mint 
     assert.ok(!filterCatalog(entries,{...base,flavor:id==='redemption-rye'?'Fruit':'Spice'}).some(row=>row.id===id),id);
   }
   assert.ok(flavorMatchNotes(find('siete-leguas-blanco'),'Fruit').some(row=>row.note==='pear'));
+});
+
+test('explicit recorded fruit, citrus, herb and spice names count as matching profile evidence',async()=>{
+  const {flavorMatchNotes}=await import('../js/catalog.js');
+  const cases=[
+    ['colonel-eh-taylor-jr-single-barrel','Fruit','Aroma','dried fig'],
+    ['planteray-original-dark','Fruit','Aroma','dates'],
+    ['casamigos-mezcal-joven','Fruit','Aroma','pomegranate'],
+    ['barone-fini','Fruit','Palate','For Valdadige: honeydew'],
+    ['opera-prima','Fruit','Palate','Lychee'],
+    ['cointreau-lunique','Citrus','Aroma','mandarin'],
+    ['redemption-rye','Herbal','Aroma','dill'],
+    ['casamigos-mezcal-joven','Herbal','Aroma','oregano'],
+    ['fernet-branca','Herbal','Palate','chamomile'],
+    ['monkey-47-schwarzwald-dry-gin','Herbal','Aroma','lemon verbena'],
+    ['woodford-reserve-rye','Spice','Aroma','cassia'],
+    ['yellow-chartreuse','Spice','Palate','turmeric'],
+    ['snake-oil-saloon','Spice','Aroma','jalapeño'],
+    ['veuve-clicquot-rose','Spice','Aroma','saffron'],
+    ['turbo-lover-espresso-martini','Roast','Aroma','cacao'],
+  ];
+  for(const [id,theme,field,note] of cases){
+    const e=find(id);assert.ok(e,id);
+    assert.ok(flavorMatchNotes(e,theme).some(r=>r.field===field&&r.note===note),id+' / '+theme+' / '+note);
+    assert.ok(filterCatalog(entries,{...base,flavor:theme}).some(r=>r.id===id),id+' / '+theme);
+  }
+});
+
+test('new literal terms preserve negation, avoid unrelated substrings and never turn ambiguous botanicals into herb claims',async()=>{
+  const {flavorMatchNotes}=await import('../js/catalog.js');
+  const mixed=enrichEntry({name:'Synthetic',tasting:{
+    flavor:['figs','prunes','nectarines','black currant','tamarind','quince','lychees','candied dates','honeydew','mandarin oranges',
+      'dill','oregano','chamomile','eucalyptus','lemon verbena','cassia','turmeric','jalapeño','saffron','cacao'],
+    aroma:['figment','updated','mandarin-like','dillicious','botanical liqueur','coriander','No pomegranate claim','No jalapeño is established','No cacao identified']}});
+  assert.deepEqual(flavorMatchNotes(mixed,'Fruit').map(r=>r.note),['figs','prunes','nectarines','black currant','tamarind','quince','lychees','candied dates','honeydew']);
+  assert.deepEqual(flavorMatchNotes(mixed,'Citrus').map(r=>r.note),['mandarin oranges','lemon verbena','mandarin-like']);
+  assert.deepEqual(flavorMatchNotes(mixed,'Herbal').map(r=>r.note),['dill','oregano','chamomile','eucalyptus','lemon verbena']);
+  assert.deepEqual(flavorMatchNotes(mixed,'Spice').map(r=>r.note),['cassia','turmeric','jalapeño','saffron']);
+  assert.deepEqual(flavorMatchNotes(mixed,'Roast').map(r=>r.note),['cacao']);
 });

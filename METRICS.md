@@ -319,3 +319,12 @@ PR #20 exact tree, Node 22/24 CI, Pages and eleven live paths verified. At 320×
 ### Cycle 78 flavor-index precision
 
 Actual cycle 77 live query Redemption Rye + Fruit yielded “Palate: spearmint / Aroma: spearmint”; Herbal also correctly listed both. Before/after exact set comparison across all 359 distinct profiles: seven spurious spearmint Fruit notes removed across five profiles, three spurious peppermint Spice notes across three, zero added; no other note relationships removed. Fruit 222→221 profiles (445→438 exact note links); Spice 198→195 profiles (326→323). Remaining five theme counts unchanged. All original source text preserved and mint still Herbal. No sensory testing or new flavor claim.
+
+
+### Live cycle 78 after-measurement
+
+PR #21 exact tested tree, Node 22/24 and nine live paths verified. Real Chrome old-worker query Redemption Rye/Fruit included wrong mint card; after observed update-ready and own-tab close/reopen, exact card absent (results 2→1, genuine Redemption High Rye Bourbon red berries still present). Herbal retains two spearmint notes. Suntory Toki/Spice false card 1→0, Herbal displays peppermint and thyme. No tasting data altered.
+
+### Cycle 79 quantified coverage
+
+Exact set comparison 359 canonical records: 41 new pre-existing note/theme relationships, 0 removed (21 Fruit, 3 Citrus, 9 Herbal, 7 Spice, 1 Roast). Fruit profile count 221→227, Spice 195→196; all other profile counts unchanged. The added themes reveal already documented notes (including E.H. Taylor dried fig, Far Niente honeydew/nectarine/fig, Corazón conditional charred jalapeño) and do not introduce new evidence or ingredients. Whole-catalog counts, not real tasting or user time.
