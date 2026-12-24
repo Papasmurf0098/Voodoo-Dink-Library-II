@@ -2166,3 +2166,15 @@ test('late clipboard completion cannot replace the current profile notification 
     assert.equal(ui.$('#toast [data-action="undo"]').hidden,false);
   }finally{ui.close();}
 });
+
+test('partial-word search result is explicitly identified even when the matched identity is already on the card',async()=>{
+  const ui=await mount('?q=pear&family=Beer');
+  try{
+    const card=ui.$('[data-card-id="spearfish-amber"]');
+    assert.ok(card,'broad substring match remains available');
+    assert.match(card.querySelector('.card-search-context')?.textContent||'',/Partial-word search matches/);
+    const input=ui.$('#searchInput');input.value='spearf';input.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    await until(()=>!ui.$('[data-card-id="spearfish-amber"] .card-search-context')?.textContent.includes('Partial-word'));
+    assert.ok(ui.$('[data-card-id="spearfish-amber"]'));
+  }finally{ui.close();}
+});

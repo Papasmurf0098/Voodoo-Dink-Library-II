@@ -610,3 +610,30 @@ test('new literal terms preserve negation, avoid unrelated substrings and never 
   assert.deepEqual(flavorMatchNotes(mixed,'Spice').map(r=>r.note),['cassia','turmeric','jalapeño','saffron']);
   assert.deepEqual(flavorMatchNotes(mixed,'Roast').map(r=>r.note),['cacao']);
 });
+
+test('Best match puts complete word beginnings ahead of embedded text but retains the broad corpus',()=>{
+  const pear=filterCatalog(entries,{...base,query:'pear'});
+  const ranked=sortCatalog(pear,'relevance','pear');
+  const pos=id=>ranked.findIndex(e=>e.id===id);
+  assert.ok(pos('four-roses-bourbon-formerly-yellow-label')>=0);
+  assert.ok(pos('four-roses-bourbon-formerly-yellow-label')<pos('spearfish-amber'));
+  assert.ok(pos('four-roses-single-barrel')<pos('branca-menta'));
+  assert.deepEqual(ranked.map(e=>e.id).sort(),pear.map(e=>e.id).sort());
+  const exact=sortCatalog(filterCatalog(entries,{...base,query:'Spearfish Amber'}),'relevance','Spearfish Amber');
+  assert.equal(exact[0].id,'spearfish-amber');
+  const ice=sortCatalog(filterCatalog(entries,{...base,query:'ice'}),'relevance','ice');
+  assert.equal(ice[0].id,'iced-tea');
+});
+
+test('search excerpts prioritize word beginnings and explicitly distinguish partial-only text',async()=>{
+  const {searchMatchContext,searchMatchExcerpts}=await import('../js/catalog.js');
+  const mixed=enrichEntry({name:'Synthetic',tasting:{flavor:['spearmint'],aroma:['pear']}});
+  assert.equal(searchMatchExcerpts(mixed,'pear')[0].line,'pear');
+  assert.equal(searchMatchContext(mixed,'pear').partialWord,false);
+  const embedded=enrichEntry({name:'Spearfish Amber',tasting:{flavor:['spearmint']}});
+  assert.equal(searchMatchContext(embedded,'pear').partialWord,true);
+  assert.equal(searchMatchContext(embedded,'spearf').partialWord,false);
+  assert.equal(searchMatchExcerpts(embedded,'pear')[0].line,'spearmint');
+  const contextual=enrichEntry({name:'Synthetic',tasting:{flavor:['spearmint']},pairings:{restaurant:[{name:'Pear salad',reason:'Pairs with salad'}]}});
+  assert.equal(searchMatchExcerpts(contextual,'pear')[0].line,'Pear salad');
+});
