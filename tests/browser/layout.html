@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Voodoo responsive QA fixture</title>
+  <style>
+    body { margin: 16px; background: #171321; color: #fff; font: 16px system-ui,sans-serif; }
+    h1 { font-size: 1.35rem; margin: 0 0 8px; }
+    p { max-width: 70ch; }
+    .toolbar { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin:12px 0; }
+    select,button { min-height:44px; font:inherit; }
+    .fixture { display:flex; align-items:flex-start; flex-wrap:wrap; gap:20px; }
+    iframe { box-sizing:content-box; background:#10051c; width:390px; height:720px; border:2px solid #bea06b; flex:none; }
+    pre { flex:1 1 290px; white-space:pre-wrap; overflow-wrap:anywhere; margin:0; max-height:720px; overflow:auto; font-size:13px; }
+  </style>
+</head>
+<body>
+  <h1>Voodoo responsive QA fixture</h1>
+  <p>Desktop browser rendering at fixed CSS viewport widths. Not a physical phone, touch, VoiceOver or offline test. Interact with the public library inside the frame, then measure the current layout. No personal data is collected or transmitted by this fixture.</p>
+  <div class="toolbar">
+    <label for="viewportWidth">CSS viewport width</label>
+    <select id="viewportWidth"><option>320</option><option selected>390</option><option>768</option></select>
+    <label for="scenario">Starting scenario</label>
+    <select id="scenario"><option value="library">Library home</option><option value="cocktails">Cocktail collection</option><option value="profile">Original training profile</option><option value="long-profile">Long-name whiskey profile</option><option value="dish">Dish-filtered results</option></select>
+    <button id="measureLayout" type="button">Measure current layout</button>
+  </div>
+  <div class="fixture">
+    <iframe id="libraryFrame" title="Library test viewport" src="../../"></iframe>
+    <pre id="layoutResult" role="status" aria-live="polite">Ready to measure after the library opens.</pre>
+  </div>
+  <script type="module">
+    import {VIEWPORTS,SCENARIOS,measureLayout} from './layout-probe.mjs';
+    const width=document.querySelector('#viewportWidth'),scenario=document.querySelector('#scenario'),
+      frame=document.querySelector('#libraryFrame'),result=document.querySelector('#layoutResult');
+    width.addEventListener('change',()=>{
+      const value=Number(width.value);
+      if(VIEWPORTS.includes(value)){frame.style.width=value+'px';result.textContent='Width changed. Measure current layout.';}
+    });
+    scenario.addEventListener('change',()=>{
+      if(Object.hasOwn(SCENARIOS,scenario.value)){frame.src=SCENARIOS[scenario.value];result.textContent='Loading scenario…';}
+    });
+    document.querySelector('#measureLayout').addEventListener('click',()=>{
+      try{result.textContent=JSON.stringify(measureLayout(frame),null,2);}catch{result.textContent='Layout unavailable; check that the same-origin library has opened.';}
+    });
+  </script>
+</body>
+</html>

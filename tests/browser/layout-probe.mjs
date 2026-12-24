@@ -1,0 +1,47 @@
+// Test-only geometry probe. The parent fixture reads rendered geometry,
+// not storage, profile content, session IDs or network data.
+export const VIEWPORTS=Object.freeze([320,390,768]);
+export const SCENARIOS=Object.freeze({
+  library:'../../',
+  cocktails:'../../?family=Cocktail',
+  profile:'../../?drink=the-big-lebowski',
+  'long-profile':'../../?drink=angels-envy-kentucky-straight-bourbon-finished-in-port-wine-barrels',
+  dish:'../../?dish=roast-chicken',
+});
+export function classifyLayoutBox(box,viewportWidth){
+  // Allow a pixel for rounding of fractional CSS coordinates.
+  const exceedsViewport=box.left < -1 || box.right > viewportWidth+1;
+  const contentOverrun=box.scrollWidth-box.clientWidth>1;
+  const intentionalScroll=['auto','scroll'].includes(box.overflowX);
+  return {exceedsViewport,contentOverrun,intentionalScroll,issue:exceedsViewport||(contentOverrun&&!intentionalScroll)};
+}
+const CONTAINERS=[
+  '.masthead','.command-search','.tray-hero','.rolodex__controls','.library-stage',
+  '.stage-header','.category-browser','.filter-drawer','.pairing-finder',
+  '.result-bar','.study-panel','.catalog-card','.profile-panel','.profile-toolbar',
+  '.profile-scroll','.profile-hero','.profile-grid','.profile-facts',
+  '.service-brief','.comparison-panel','.compare-columns','.training-build-grid',
+];
+export function measureLayout(frame){
+  const doc=frame.contentDocument,win=frame.contentWindow;
+  if(!doc?.querySelector('#catalogDeck')||!win)return {ready:false};
+  const viewport=win.innerWidth,documentWidth=doc.documentElement.clientWidth;
+  const visible=el=>el.getClientRects().length>0 && !el.closest('[hidden],[aria-hidden="true"],[inert]')
+    && win.getComputedStyle(el).visibility!=='hidden';
+  const read=(el,selector)=>{
+    const rect=el.getBoundingClientRect(),style=win.getComputedStyle(el);
+    const box={left:rect.left,right:rect.right,clientWidth:el.clientWidth,scrollWidth:el.scrollWidth,overflowX:style.overflowX};
+    return {selector,left:Math.round(box.left),right:Math.round(box.right),
+      clientWidth:box.clientWidth,scrollWidth:box.scrollWidth,overflowX:box.overflowX,...classifyLayoutBox(box,documentWidth)};
+  };
+  const boxes=CONTAINERS.flatMap(selector=>[...doc.querySelectorAll(selector)].filter(visible).slice(0,8).map(el=>read(el,selector)));
+  const controls=[...doc.querySelectorAll('button,select,input,summary,a[href]')].filter(el=>visible(el)
+    && !el.closest('.family-rack__tabs,.breadcrumbs,.rolodex-card:not([data-offset="0"]),.skip-link'));
+  const shortControls=controls.map(el=>{
+    const rect=el.getBoundingClientRect();
+    return {control:el.id||el.dataset.action||el.className||el.tagName,height:Math.round(rect.height),width:Math.round(rect.width)};
+  }).filter(x=>x.height>0&&x.height<44&&x.width>0);
+  return {ready:true,viewport,documentWidth,documentScrollWidth:doc.documentElement.scrollWidth,
+    bodyScrollWidth:doc.body.scrollWidth,containerCount:boxes.length,issues:boxes.filter(x=>x.issue),
+    shortControlCount:shortControls.length,shortControls:shortControls.slice(0,15),boxes};
+}

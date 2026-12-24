@@ -4,12 +4,12 @@ A drink reference for Voodoo Bayou, Palm Beach Gardens: tasting profiles, qualif
 
 ## Current published release · December 24, 2026
 
-**Published and verified.** The [live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) serves the completed catalog review and 73 functional improvement cycles ([PR #15](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/15) and [PR #16](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/16), merged main `57ad6250`). All 47 live paths matched the first release; all eight rechecked paths, including the four changed runtime files, matched the second release at 3:44 PM ET.
+**Published and verified.** The [live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) serves the completed catalog review and 75 functional improvement cycles ([PR #15](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/15), [PR #16](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/16) and [PR #17](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/17), merged main `e179f2ca`). All 47 live paths matched the first release; eight rechecked paths including all changed runtime assets matched the latest release. Live desktop Chrome verified the update-ready notice, close/reopen, exact practice pause, same-tab reload and explicit End practice.
 
 - **360 stored drink records / 359 distinct profiles**: all 359 original records individually reviewed (186 corrected, 156 verified against scoped references, seven partial, ten unresolved), plus the separately sourced seasonal Grinch listing. Review does not confirm actual venue bottles or sensory experience.
 - **42 active dishes / 45 stored** and **718 editorial pairing relationships** across the active catalog; all original 696 relationships remain, with 22 added separately. No stock, allergen, pour strength or taste-test claim.
 - Faster, scoped lookup; useful palate-first previews; Service brief; drink/ingredient/original training build comparison; separate study modes; private Saved groups and safer backups; exact offline-cache checks and repair.
-- **324/324 automated tests**, verified 44 release asset hashes, and 237/237 normalized training lines matched against their own original PDFs. Physical iPhone, VoiceOver and real-browser installed/offline upgrade verification remain open.
+- **334/334 automated tests**, verified 44 release asset hashes, and 237/237 normalized training lines matched against their own original PDFs. Physical iPhone, VoiceOver and real-browser installed/offline upgrade verification remain open.
 
 See [the current release notes and readiness gate](RELEASE_NOTES.md) for the verified scope and deployment status. Older sections below are dated history; their counts and earlier planned steps are not the current state.
 
