@@ -549,8 +549,14 @@ body { background-color: var(--obsidian); }
 }
 @media (max-width: 700px) {
   .breadcrumbs { font-size: 13px; }
-  .breadcrumbs ol { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
-  .breadcrumbs li { flex-shrink: 0; white-space: nowrap; }
+  .breadcrumbs ol { flex-wrap: wrap; position: relative; }
+  .breadcrumbs li { max-width: 100%; }
+  .breadcrumbs a { min-width: 0; overflow-wrap: anywhere; }
+  /* The full profile name immediately follows as its heading. Keep
+     aria-current and the exact label in the accessibility tree without
+     making narrow readers swipe through that same long name twice. */
+  .profile-scroll .breadcrumbs li:last-child { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); }
+  .profile-scroll .breadcrumbs li:last-child::before { content: none; }
 }
 
 /* In-profile, local-only comparison. Keep both drinks visible without a second modal. */

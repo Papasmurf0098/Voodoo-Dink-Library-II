@@ -1,6 +1,7 @@
 // Test-only geometry probe. The parent fixture reads rendered geometry,
 // not storage, profile content, session IDs or network data.
 export const VIEWPORTS=Object.freeze([320,390,768]);
+export const HEIGHTS=Object.freeze([568,720,844]);
 export const SCENARIOS=Object.freeze({
   library:'../../',
   cocktails:'../../?family=Cocktail',
@@ -18,7 +19,7 @@ export function classifyLayoutBox(box,viewportWidth,{allowHorizontalScroll=true}
 const CONTAINERS=[
   '.masthead','.command-search','.tray-hero','.rolodex__controls','.library-stage',
   '.stage-header','.category-browser','.filter-drawer','.pairing-finder',
-  '.result-bar','.study-panel','.catalog-card','.profile-panel','.profile-toolbar',
+  '.result-bar','.study-panel','.catalog-card','.breadcrumbs ol','.profile-panel','.profile-toolbar','.profile-section-chooser','.profile-previous',
   '.profile-scroll','.profile-hero','.profile-grid','.profile-facts',
   '.service-brief','.comparison-panel','.compare-columns','.training-build-grid',
 ];
@@ -43,7 +44,9 @@ export function measureLayout(frame){
   }).filter(x=>x.height>0&&x.height<44&&x.width>0);
   const title=doc.querySelector('#profileTitle'),titleStyle=title?win.getComputedStyle(title):null;
   const titleMetrics=title&&visible(title)?{fontSize:titleStyle.fontSize,lineHeight:titleStyle.lineHeight,height:Math.round(title.getBoundingClientRect().height)}:null;
-  return {ready:true,viewport,documentWidth,titleMetrics,documentScrollWidth:doc.documentElement.scrollWidth,
+  const reader=doc.querySelector('.profile-scroll');
+  const readerHeight=reader&&visible(reader)?reader.clientHeight:null;
+  return {ready:true,viewport,viewportHeight:win.innerHeight,documentWidth,titleMetrics,readerHeight,documentScrollWidth:doc.documentElement.scrollWidth,
     bodyScrollWidth:doc.body.scrollWidth,containerCount:boxes.length,issues:boxes.filter(x=>x.issue),
     shortControlCount:shortControls.length,shortControls:shortControls.slice(0,15),boxes};
 }

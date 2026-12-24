@@ -50,3 +50,29 @@ test('a vertical reader with automatic overflow is not an intentional horizontal
   const box={left:0,right:320,clientWidth:305,scrollWidth:308,overflowX:'auto'};
   assert.deepEqual(classifyLayoutBox(box,320,{allowHorizontalScroll:false}),{exceedsViewport:false,contentOverrun:true,intentionalScroll:false,issue:true});
 });
+
+test('mobile breadcrumbs wrap within the viewport while redundant profile-only current title retains semantic markup',()=>{
+  const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+  // At 320px the list was 265px wide but 447px of scrolling content.
+  // Both navigation trails must wrap; only the duplicated profile title
+  // is visually concealed, never the library's selected-category crumb.
+  const mobile=css.match(/@media \(max-width: 700px\)\s*\{\s*\.breadcrumbs \{[\s\S]*?\n\}/)?.[0];
+  assert.ok(mobile);
+  assert.match(mobile,/\.breadcrumbs ol\s*\{[^}]*flex-wrap:\s*wrap/);
+  assert.doesNotMatch(mobile,/overflow-x:\s*auto|white-space:\s*nowrap/);
+  assert.match(mobile,/\.profile-scroll \.breadcrumbs li:last-child\s*\{[^}]*position:\s*absolute[^}]*clip-path:\s*inset\(50%\)/);
+  assert.doesNotMatch(mobile,/display:\s*none|visibility:\s*hidden/);
+});
+
+test('responsive fixture offers short and tall viewports and reports remaining reading-pane height',async()=>{
+  const {HEIGHTS}=await import('./browser/layout-probe.mjs');
+  assert.deepEqual(HEIGHTS,[568,720,844]);
+  const html=readFileSync(new URL('./browser/layout.html',import.meta.url),'utf8');
+  assert.match(html,/id="viewportHeight"/);
+  assert.match(html,/frame\.style\.height=value\+'px'/);
+  assert.match(html,/layout-probe\.mjs\?v=2/);
+  const probe=readFileSync(new URL('./browser/layout-probe.mjs',import.meta.url),'utf8');
+  assert.match(probe,/viewportHeight:\s*win\.innerHeight/);
+  assert.match(probe,/readerHeight/);
+  assert.match(probe,/\.breadcrumbs ol/);
+});

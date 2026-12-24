@@ -1,6 +1,12 @@
-# December 24, 2026 · cycle 76 (candidate)
+# December 24, 2026 · cycle 77 (candidate)
 
-The test-only responsive fixture PR #18 deployed with 336 tests and no functional change. Real 320 CSS-px desktop Chrome iframe identified a 23px profile-hero strength overrun and actual horizontal reading scrollbar. This candidate bounds and wraps mobile strength, reduces only <=380px long-heading size with a relative clamp, and restores 44px targets for the menu link and original-build Source details. The probe flags horizontal overflow in the vertical reading pane and records title geometry. No data, research, Saved, practice or recipe changes. 339/339 local tests and 44 release hashes passed; same-scene live verification after CI/Pages, not a physical iPhone/accessibility conformance claim.
+Mobile navigation: actual 320px viewport showed unnecessary horizontal scrolling (265px client width, 447px content) in HoneyDew's profile breadcrumb. Both mobile breadcrumb trails now wrap, and only the duplicate current-profile name is visually concealed on narrow screens; full title, semantic current label and ancestor links remain. Existing test-only fixture now offers 568/720/844px heights and reports available profile reading height. No beverage/menu/recipe changes. This is a local candidate until CI and live verification.
+
+---
+
+# December 24, 2026 · cycle 76 (published)
+
+The test-only responsive fixture PR #18 deployed with 336 tests and no functional change. Real 320 CSS-px desktop Chrome iframe identified a 23px profile-hero strength overrun and actual horizontal reading scrollbar. This candidate bounds and wraps mobile strength, reduces only <=380px long-heading size with a relative clamp, and restores 44px targets for the menu link and original-build Source details. The probe flags horizontal overflow in the vertical reading pane and records title geometry. No data, research, Saved, practice or recipe changes. 339/339 local tests, Node 22/24 CI and 44 release hashes passed. PR #19 merged main `4d8992c58b26d84ae40bc13b91b5e165c32cb9a1`, exact tree `616148784f8b2c2b5c545175a531f05d363df62c`, Pages workflow 51673266065 success. All ten inspected live paths byte-identical. Actual Chrome update banner, close of own fixture tab/reopen: menu link 30→44px, Source details 35→44px, Big Lebowski hero scroll 288→265px at 265 client, vertical reader scroll 308→305px at 305 client, no horizontal scrollbar even expanded original build comparison (all eight comparison rows 243/243px). Angel’s Envy title 238→132px at 320 width, 30px relative heading; at 390 remains 36px. All actual geometry observed in connected desktop Chrome at fixed CSS widths, not physical iPhone/touch/VoiceOver or WCAG conformance.
 
 ---
 
