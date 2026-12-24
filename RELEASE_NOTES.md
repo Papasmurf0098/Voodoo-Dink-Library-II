@@ -1,3 +1,15 @@
+# December 24, 2026 · cycles 74–75 (candidate)
+
+Interrupted practice now pauses in all four modes, preserving progress, deferred/unseen queues and reveal state. Resume appears only for the matching currently eligible source set, with explicit End practice and guarded pending-search behavior. Same-tab reload recovery stores a bounded versioned queue of IDs and position, not answer text, permanent history, Saved or Recent; storage denial leaves in-page pause usable and reports if stale reload recovery cannot be cleared. Ten new regression tests (334/334 local tests passed after correcting an intermediate hidden-notice selector collision); no beverage, menu, pairing or source changes. Main remains PR #16 until CI, merge and exact Pages verification.
+
+---
+
+# December 24, 2026 · cycles 72–73 (published)
+
+[PR #16](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/16) merged main `57ad62507f5968500f0c1c6905907c50d1b114de`, exact tested tree `ead59894eef0adc9db98dab340bb0da6f4cb4519`. Both Node 22/24 checks passed (324 local tests), GitHub Pages deployment succeeded, and eight cache-busted live paths including both changed JS modules, CSS, SW, catalog copies, menu and index matched exactly at 3:44 PM ET. More specific ingredient-reference terms and supported themes across all cocktail/mocktail related choices replace generic category filler, duplicate named modal close fixed, and menu check-date scope clarified. No catalog/pairing changes. Desktop Chrome service, comparison and actual cache-integrity checks passed for the prior release; mobile-width, physical iPhone, VoiceOver and real disconnected operation remain unverified.
+
+---
+
 # December 24, 2026 · consolidated release (published)
 
 ## Verified deployment · December 24, 2:59 PM ET

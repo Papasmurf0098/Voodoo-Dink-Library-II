@@ -1,6 +1,18 @@
 # Voodoo Drink Library II · recursive improvement checkpoint
 
-## Latest resume point · December 24, 14:59 ET
+## Cycle 75 candidate · December 24, 16:16 ET
+
+Build on cycle 74 commit b954bcc (329 tests). Versioned same-tab checkpoint now preserves only validated IDs/position/queues for all four practice modes, uses current eligible sources, warns on storage failure or stale checkpoint removal; no permanent progress or catalog changes. Release d55f2f7d4cbce65c65e5c38f. Complete gate passed 334/334; fixed an intermediate selector collision without weakening tests. 44 release hashes and 237 source-PDF lines verified, identical catalog files. Checkpoint and publish together cycles 74–75 with exact native tree, Node 22/24 CI and Pages bytes; actual browser same-tab reload QA. Do not claim physical iPhone or VoiceOver.
+
+## Cycle 74 checkpoint · December 24, 16:13 ET
+
+Live Chrome demonstrated unfinished study resetting from card 2/10 to a different card 1/10. Candidate: all four practice modes now pause/resume in the same page, with exact eligible-set key, reveal/queue preservation, one paused round per mode, explicit End practice and pending-query guard. 329 tests after five new regression cases; release 500b2d1a03ea4352c0509159, no data changes. Main still PR #16 (73 functional rounds) until publication gate. Resume latest local branch dot/dec24-next. Next cohesive opportunity: validated same-tab reload recovery without permanent progress tracking or new unsupported source content; then batch release and actual browser verification. Do not claim installed iPhone or VoiceOver.
+
+## Latest resume point · December 24, 15:44 ET
+
+Cycles 72–73 (grounded recipe-related choices, accessibility, release notes) published together via PR #16, Node 22/24 CI passed and Pages deployment succeeded. Main `57ad62507f5968500f0c1c6905907c50d1b114de`, exact tested tree `ead59894eef0adc9db98dab340bb0da6f4cb4519`, release `00c93f9aae2562f9103bf47f`. Eight live paths including all four changed runtime assets and unchanged catalog/menu copies checked byte-identically. 73 functional rounds live, 324 tests, 360 stored drinks/359 distinct, 42 active dishes and 718 pairings. Resume local branch `dot/dec24-next` based on verified merged main; old branch retained. Continue 30-minute loop and group next meaningful tested changes. No new catalog evidence or real narrow/physical device claims.
+
+## Earlier publication checkpoint · December 24, 14:59 ET
 
 Publication completed after explicit retry. PR #15 merged `191b604c76ce9f0d911cd8845edd352366e4aca4` (tree `5726ed6a238e548e5ea44e0f3c1888bfc3f78c55`, same as tested local candidate), after successful Node 22/24 CI. All 47 live paths matched local release SHA-256; 360 stored drink records, 359 distinct, 42 active dishes and 718 pairings, 71 functional rounds live. Local branch `dot/dec24-post-release` starts from exact verified merged main; old local branch preserved. Do not retry old catalog upload (previous blocker resolved). Keep ongoing 30-minute loop and prioritize actual live browser QA, independent valuable changes and regularly publishing grouped tested batches. Never claim physical iPhone or VoiceOver verification without observing it; do not restart complete audit. This documentation-only update belongs with the next tested release.
 

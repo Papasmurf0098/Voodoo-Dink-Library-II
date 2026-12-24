@@ -2669,3 +2669,237 @@ test('specific espresso cocktail comparison defaults use shared ingredient refer
     assert.ok(ui.$('#compareResults [data-compare-id="shakeys-cajun-bloody-mary"]'),'explicit compare may still select any drink');
   }finally{ui.close();}
 });
+
+test('interrupted training practice resumes its exact revealed card and deferred queue',async()=>{
+  const ui=await mount('');
+  try{
+    const start=ui.$('[data-action="study-start-build"]');
+    const before=JSON.stringify(ui.win.localStorage),route=ui.win.location.href;
+    ui.click('[data-action="study-start-build"]');
+    const deferred=ui.$('#studyQuestion').textContent;
+    ui.click('[data-action="study-reveal"]');ui.click('[data-action="study-mark"]');
+    const name=ui.$('#studyQuestion').textContent;
+    ui.click('[data-action="study-reveal"]');
+    const answer=ui.$('#studyAnswer').textContent;
+    ui.click('[data-action="study-exit"]');
+    assert.match(start.textContent,/Resume.*2 of 10/);
+    assert.equal(ui.win.document.activeElement,start);
+    assert.equal(ui.$('#studyPanel').hidden,true);
+    start.click();
+    assert.equal(ui.$('#studyQuestion').textContent,name);
+    assert.equal(ui.$('#studyAnswer').textContent,answer);
+    assert.match(ui.$('#studyProgress').textContent,/2 of 10/);
+    ui.click('[data-action="study-next"]');
+    for(let i=2;i<10;i++){ui.click('[data-action="study-reveal"]');ui.click('[data-action="study-next"]');}
+    assert.match(ui.$('[data-action="study-repeat"]').textContent,/Review 1 card again/);
+    ui.click('[data-action="study-exit"]');
+    assert.match(start.textContent,/Resume/);start.click();
+    assert.equal(ui.$('#studyQuestion').textContent,'Round complete');
+    assert.match(ui.$('[data-action="study-continue"]').textContent,/Next 10 new cards/);
+    ui.click('[data-action="study-repeat"]');
+    assert.equal(ui.$('#studyQuestion').textContent,deferred);
+    assert.equal(ui.$('#studyAnswer'),null);
+    assert.equal(ui.win.location.href,route);
+    assert.equal(JSON.stringify(ui.win.localStorage),before);
+  }finally{ui.close();}
+});
+
+test('practice detours retain matching selections and another mode does not discard them',async()=>{
+  const ui=await mount('?family=Cocktail');
+  try{
+    const build=ui.$('[data-action="study-start-build"]'),tasting=ui.$('[data-action="study-start"]');
+    build.click();ui.click('[data-action="study-next"]');
+    const card=ui.$('#studyQuestion').textContent;
+    ui.click('.family-tab[data-family="Wine"]');
+    assert.equal(build.hidden,true);
+    tasting.click();ui.click('[data-action="study-next"]');
+    const wine=ui.$('#studyQuestion').textContent;
+    ui.click('[data-action="study-exit"]');
+    assert.match(tasting.textContent,/Resume.*2 of 10/);
+    ui.click('.family-tab[data-family="Cocktail"]');
+    assert.match(build.textContent,/Resume.*2 of 10/);
+    assert.doesNotMatch(tasting.textContent,/Resume/);
+    build.click();
+    assert.equal(ui.$('#studyQuestion').textContent,card);
+    ui.click('[data-action="study-end"]');
+    assert.match(build.textContent,/^Study builds \(25\)$/);
+    ui.click('.family-tab[data-family="Wine"]');tasting.click();
+    assert.equal(ui.$('#studyQuestion').textContent,wine);
+    assert.match(ui.$('#studyProgress').textContent,/2 of 10/);
+  }finally{ui.close();}
+});
+
+test('pairing resume never reuses an answer for a different dish and completed practice starts fresh',async()=>{
+  const ui=await mount('?dish=roast-chicken');
+  try{
+    const start=ui.$('[data-action="study-start-pairing"]'),dish=ui.$('#dishSelect');
+    start.click();ui.click('[data-action="study-next"]');
+    const card=ui.$('#studyQuestion').textContent;
+    ui.click('[data-action="study-reveal"]');
+    const answer=ui.$('#studyAnswer').textContent;
+    ui.click('[data-action="study-exit"]');
+    dish.value='jambalaya';dish.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
+    assert.doesNotMatch(start.textContent,/Resume/);
+    dish.value='roast-chicken';dish.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
+    assert.match(start.textContent,/Resume.*2 of 10/);
+    start.click();assert.equal(ui.$('#studyQuestion').textContent,card);
+    assert.equal(ui.$('#studyAnswer').textContent,answer);
+    ui.click('[data-action="study-end"]');
+    dish.value='jambalaya';dish.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
+    start.click();
+    for(let i=0;i<3;i++){ui.click('[data-action="study-reveal"]');ui.click('[data-action="study-next"]');}
+    assert.equal(ui.$('#studyQuestion').textContent,'Round complete');
+    ui.click('[data-action="study-exit"]');assert.doesNotMatch(start.textContent,/Resume/);
+  }finally{ui.close();}
+});
+
+test('style practice pause preserves exact question, revealed source, and guide focus in matching category',async()=>{
+  const ui=await mount('?family=Whiskey');
+  try{
+    const guide=ui.$('#styleGuide'),start=ui.$('[data-action="study-start-style"]');
+    guide.open=true;start.click();ui.click('[data-action="study-next"]');
+    const question=ui.$('#studyQuestion').textContent;
+    ui.click('[data-action="study-reveal"]');
+    const answer=ui.$('#studyAnswer').textContent;
+    ui.$('#studyAnswer').dispatchEvent(new ui.win.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+    assert.equal(guide.open,true);assert.equal(guide.hidden,false);
+    assert.equal(ui.win.document.activeElement,start);
+    assert.match(start.textContent,/Resume styles \(2 of 10\)/);
+    start.click();assert.equal(ui.$('#studyQuestion').textContent,question);
+    assert.equal(ui.$('#studyAnswer').textContent,answer);
+    assert.equal(ui.win.document.activeElement.id,'studyAnswer');
+    ui.click('[data-action="study-end"]');
+    assert.match(start.textContent,/^Practice styles/);
+  }finally{ui.close();}
+});
+
+test('a stale Resume button cannot discard the paused round when a new eligible search is pending',async()=>{
+  const ui=await mount('?family=Cocktail');
+  try{
+    const start=ui.$('[data-action="study-start-build"]'),input=ui.$('#searchInput');
+    start.click();ui.click('[data-action="study-next"]');
+    const original=ui.$('#studyQuestion').textContent;
+    ui.click('[data-action="study-exit"]');
+    assert.match(start.textContent,/Resume/);
+    input.value='big lebowski';input.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    start.click();
+    assert.equal(ui.$('#studyPanel').hidden,true);
+    assert.match(start.textContent,/^Study builds \(1\)$/);
+    assert.equal(ui.win.document.activeElement,ui.$('#resultCount'));
+    input.value='';input.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    await until(()=>/Resume/.test(start.textContent));
+    start.click();assert.equal(ui.$('#studyQuestion').textContent,original);
+    assert.match(ui.$('#studyProgress').textContent,/2 of 10/);
+  }finally{ui.close();}
+});
+
+const STUDY_CHECKPOINT_KEY='voodoo:study-session:v1';
+test('same-tab reload offers exact active practice recovery without saving answers or permanent history',async()=>{
+  const original=await mount('?family=Cocktail');
+  let checkpoint,card,answer,prior;
+  try{
+    original.click('[data-action="study-start-build"]');prior=original.$('#studyQuestion').textContent;
+    original.click('[data-action="study-next"]');card=original.$('#studyQuestion').textContent;
+    original.click('[data-action="study-reveal"]');answer=original.$('#studyAnswer').textContent;
+    checkpoint=original.win.sessionStorage.getItem(STUDY_CHECKPOINT_KEY);
+    assert.ok(checkpoint);assert.doesNotMatch(checkpoint,/Original training reference|oz |https:/);
+  }finally{original.close();}
+  const reopened=await mount('?family=Cocktail',{sessionStorage:{[STUDY_CHECKPOINT_KEY]:checkpoint}});
+  try{
+    const before=JSON.stringify(reopened.win.localStorage),start=reopened.$('[data-action="study-start-build"]');
+    assert.equal(reopened.$('#studyPanel').hidden,true);
+    assert.match(start.textContent,/Resume builds \(2 of 10\)/);
+    start.click();assert.equal(reopened.$('#studyQuestion').textContent,card);
+    assert.equal(reopened.$('#studyAnswer').textContent,answer);
+    reopened.click('[data-action="study-next"]');
+    for(let i=2;i<10;i++){reopened.click('[data-action="study-reveal"]');reopened.click('[data-action="study-next"]');}
+    reopened.click('[data-action="study-repeat"]');
+    assert.equal(reopened.$('#studyQuestion').textContent,prior);
+    reopened.click('[data-action="study-end"]');
+    assert.equal(reopened.win.sessionStorage.getItem(STUDY_CHECKPOINT_KEY),null);
+    assert.equal(JSON.stringify(reopened.win.localStorage),before);
+  }finally{reopened.close();}
+});
+
+test('same-tab checkpoint restores only the matching eligible source scope and ignores malformed records',async()=>{
+  const original=await mount('?dish=roast-chicken');
+  let saved,expected;
+  try{
+    original.click('[data-action="study-start-pairing"]');original.click('[data-action="study-next"]');
+    expected=original.$('#studyQuestion').textContent;
+    original.click('[data-action="study-exit"]');
+    saved=original.win.sessionStorage.getItem(STUDY_CHECKPOINT_KEY);
+    assert.ok(saved);
+  }finally{original.close();}
+  const reopened=await mount('?dish=jambalaya',{sessionStorage:{[STUDY_CHECKPOINT_KEY]:saved}});
+  try{
+    const start=reopened.$('[data-action="study-start-pairing"]'),dish=reopened.$('#dishSelect');
+    assert.doesNotMatch(start.textContent,/Resume/);
+    dish.value='roast-chicken';dish.dispatchEvent(new reopened.win.Event('change',{bubbles:true}));
+    assert.match(start.textContent,/Resume pairings \(2 of 10\)/);
+    start.click();assert.equal(reopened.$('#studyQuestion').textContent,expected);
+  }finally{reopened.close();}
+  const broken=JSON.parse(saved);
+  broken.rounds.pairing.cards[0]='nonexistent-drink';
+  const invalid=await mount('?dish=roast-chicken',{sessionStorage:{[STUDY_CHECKPOINT_KEY]:JSON.stringify(broken)}});
+  try{
+    assert.equal(invalid.$('.fatal-state'),null);
+    const start=invalid.$('[data-action="study-start-pairing"]');
+    assert.doesNotMatch(start.textContent,/Resume/);
+    start.click();assert.match(invalid.$('#studyProgress').textContent,/1 of 10/);
+  }finally{invalid.close();}
+});
+
+test('blocked tab storage leaves in-page pause usable and explains reload recovery limitation',async()=>{
+  const ui=await mount('?family=Whiskey',{configureSessionStorage(win){
+    Object.defineProperty(win,'sessionStorage',{get(){throw new Error('test denied');}});
+  }});
+  try{
+    assert.equal(ui.$('.fatal-state'),null);
+    ui.click('[data-action="study-start"]');ui.click('[data-action="study-next"]');
+    const card=ui.$('#studyQuestion').textContent;
+    assert.match(ui.$('#studyPanel').textContent,/Reload recovery unavailable/);
+    ui.click('[data-action="study-exit"]');
+    assert.match(ui.$('[data-action="study-start"]').textContent,/Resume/);
+    ui.click('[data-action="study-start"]');
+    assert.equal(ui.$('#studyQuestion').textContent,card);
+    assert.match(ui.$('#studyProgress').textContent,/2 of 10/);
+  }finally{ui.close();}
+});
+
+test('completed study clears temporary checkpoint but preserves other practice mode',async()=>{
+  const ui=await mount('?q=verdita');
+  try{
+    ui.click('[data-action="study-start-build"]');ui.click('[data-action="study-reveal"]');ui.click('[data-action="study-exit"]');
+    ui.click('[data-action="study-start"]');ui.click('[data-action="study-reveal"]');ui.click('[data-action="study-next"]');
+    assert.equal(ui.$('#studyQuestion').textContent,'Round complete');
+    ui.click('[data-action="study-exit"]');
+    const snapshot=JSON.parse(ui.win.sessionStorage.getItem(STUDY_CHECKPOINT_KEY));
+    assert.deepEqual(Object.keys(snapshot.rounds),['build']);
+    ui.click('[data-action="study-start-build"]');assert.equal(ui.$('#studyQuestion').textContent,'Verdita');
+    assert.ok(ui.$('#studyAnswer'));
+    ui.click('[data-action="study-end"]');assert.equal(ui.win.sessionStorage.getItem(STUDY_CHECKPOINT_KEY),null);
+  }finally{ui.close();}
+});
+
+test('failed checkpoint removal reports that ended practice may reappear after reload without changing Saved',async()=>{
+  let deny=false;
+  const ui=await mount('?q=verdita',{configureSessionStorage(win){
+    const store=win.sessionStorage;
+    Object.defineProperty(win,'sessionStorage',{get(){if(deny)throw new Error('quota');return store;}});
+  }});
+  try{
+    const before=JSON.stringify(ui.win.localStorage);
+    ui.click('[data-action="study-start-build"]');
+    assert.ok(ui.win.sessionStorage.getItem(STUDY_CHECKPOINT_KEY));
+    deny=true;ui.click('[data-action="study-end"]');
+    assert.equal(ui.$('#studyPanel').hidden,true);
+    assert.match(ui.$('#studyRecoveryNotice').textContent,/could not clear.*reappear after reload/i);
+    assert.equal(ui.$('#studyRecoveryNotice').hidden,false);
+    assert.doesNotMatch(ui.$('[data-action="study-start-build"]').textContent,/Resume/);
+    deny=false;ui.click('[data-action="study-start-build"]');ui.click('[data-action="study-end"]');
+    assert.equal(ui.$('#studyRecoveryNotice').hidden,true);
+    assert.equal(ui.win.sessionStorage.getItem(STUDY_CHECKPOINT_KEY),null);
+    assert.equal(JSON.stringify(ui.win.localStorage),before);
+  }finally{ui.close();}
+});
