@@ -1,6 +1,10 @@
-# December 24, 2026 · consolidated release candidate (not live)
+# December 24, 2026 · consolidated release (published)
 
-## Verified status
+## Verified deployment · December 24, 2:59 PM ET
+
+The full candidate was successfully uploaded as `c2c1c8902e33ba9679537f4fd548f04689310dd0`, exactly matching the locally tested tree `5726ed6a238e548e5ea44e0f3c1888bfc3f78c55`. [PR #15](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/15) passed Node 22 and 24 CI and merged at `191b604c76ce9f0d911cd8845edd352366e4aca4`, same exact tree. All 47 cache-busted live paths (44 pinned assets, root entry, compatibility catalog, and service worker) matched the tested release by SHA-256. The prior publication limitation is resolved; real-device iPhone/VoiceOver/installed PWA behavior remains unverified.
+
+## Pre-publication verification (historical checkpoint)
 
 The locally tested runtime/data checkpoint is commit `73ba420a30ddd616b82fd39a51ee9ad2f8caa17b`, tree `10cf9f5a72ff0e6e63115ee9c69cfe073574908d`, release identity `04e2a0bd122fed075dd5ac11`. Subsequent documentation-only consolidation does not change the tested runtime/data.
 
@@ -29,7 +33,7 @@ The current review ledger outcomes are **186 corrected, 156 verified against sco
 
 The detailed sequence, acceptance tests, measured synthetic interactions and retained caveats are recorded in [BACKLOG.md](BACKLOG.md), [METRICS.md](METRICS.md) and [NEXT_SESSION.md](NEXT_SESSION.md).
 
-## Release gate and outstanding work
+## Pre-merge release gate and outstanding device checks
 
 Local Node 24.24.0: `npm run check` passed 320/320, including 44 pinned asset hashes; `node scripts/check-build-transcription.mjs` matched 237/237 normalized lines to their own source PDF; cumulative `git diff --check aa9130dc..73ba420` clean. Catalog copies byte-identical (Git blob `103d4fcb660a99bb0ec744cf67ea376c2c9072fe`, 2,696,785 bytes); review ledger blob `fed219f82c7101404ee1f60e42ef8de1b2839989`, 3,837,748 bytes. The runtime/data checkpoint Git bundle was independently verified recoverable.
 
