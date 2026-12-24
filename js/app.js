@@ -130,6 +130,14 @@ let favoriteStorageUnreadable = false;
 let groupMergeConflict = false;
 let groupStorageUnreadable = false;
 let studyRound = null;
+// Same-tab recovery only. Never write study progress to permanent storage,
+// backups, URLs or Recent. Store IDs/position, not answer or source text.
+const STUDY_CHECKPOINT_KEY='voodoo:study-session:v1';
+const STUDY_MODES=['tasting','build','pairing','style'];
+const STUDY_CHECKPOINT_LIMIT=256*1024;
+let studyCheckpointUnavailable=false;
+const pausedStudyRounds = readStudyCheckpoints();
+let availableStudySelections = {};
 // Catalog entries are immutable after boot; cached evidence is scoped to the
 // normalized object, so a future catalog replacement gets new keys.
 const studyEvidenceCache = new WeakMap();
@@ -393,6 +401,7 @@ function renderShell() {
           <button class="text-button" data-action="study-start-pairing" aria-controls="studyPanel" aria-expanded="false" hidden>Study pairings</button>
         </div>
 
+        <p id="studyRecoveryNotice" class="study-recovery-note" role="status" hidden></p>
         <p id="strengthSortNote" class="strength-sort-note" role="status" hidden></p>
         <section id="studyPanel" class="study-panel" aria-labelledby="studyTitle" hidden></section>
         <section id="catalogDeck" class="catalog-deck" aria-label="Drink profiles"></section>
@@ -761,8 +770,8 @@ function handleClick(event) {
     if (currentStudyAction(actionTarget)) advanceStudy(action === 'study-mark');
   } else if (action === 'study-repeat' || action === 'study-continue') {
     if (currentStudyAction(actionTarget)) continueStudy(action === 'study-repeat');
-  } else if (action === 'study-exit') {
-    closeStudy({ restoreFocus: true });
+  } else if (action === 'study-exit' || action === 'study-end') {
+    if (currentStudyAction(actionTarget)) closeStudy({restoreFocus:true,discard:action==='study-end'});
   } else if (action === 'load-more') {
     // The visible button belongs to the previous selection while a new
     // query is waiting for its debounce. Finish that query first.
@@ -1324,51 +1333,142 @@ function pairingStudyPool(results = getFiltered()) {
   });
 }
 
+function validStudyCheckpoint(value){
+  const ids=(items,max)=>Array.isArray(items)&&items.length<=max
+    && items.every(id=>typeof id==='string'&&id.length>0&&id.length<=240)
+    && new Set(items).size===items.length;
+  return value && typeof value==='object' && typeof value.key==='string' && value.key.length>0 && value.key.length<=65536
+    && ids(value.cards,STUDY_STEP)&&value.cards.length>0&&ids(value.remaining,2048)&&ids(value.revisit,2048)
+    && Number.isInteger(value.index)&&value.index>=0&&value.index<=value.cards.length
+    && typeof value.revealed==='boolean'&&(!value.revealed||value.index<value.cards.length)
+    && typeof value.styleGuideOpen==='boolean'
+    && Boolean(value.index<value.cards.length||value.remaining.length||value.revisit.length);
+}
+function readStudyCheckpoints(){
+  const rounds=new Map();
+  try{
+    const raw=window.sessionStorage.getItem(STUDY_CHECKPOINT_KEY);
+    if(!raw||raw.length>STUDY_CHECKPOINT_LIMIT)return rounds;
+    const value=JSON.parse(raw);
+    if(value?.version!==1||!value.rounds)return rounds;
+    for(const mode of STUDY_MODES){
+      const snapshot=value.rounds[mode];
+      if(validStudyCheckpoint(snapshot))rounds.set(mode,snapshot);
+    }
+  }catch{studyCheckpointUnavailable=true;}
+  return rounds;
+}
+function studyCheckpoint(round){
+  if(!round || !(round.index<round.cards.length||round.remaining.length||round.revisit.length))return null;
+  const ids=items=>items.map(item=>item.id);
+  return {key:round.key,cards:ids(round.cards),remaining:ids(round.remaining),revisit:ids(round.revisit),
+    index:round.index,revealed:round.revealed,styleGuideOpen:Boolean(round.styleGuideOpen)};
+}
+function restoreStudyCheckpoint(mode,value,pool,key){
+  if(!validStudyCheckpoint(value)||value.key!==key)return null;
+  const byId=new Map(pool.map(entry=>[entry.id,entry]));
+  const listed=[...value.cards,...value.remaining,...value.revisit];
+  if(listed.some(id=>!byId.has(id)))return null;
+  const reserved=new Set([...value.cards,...value.revisit]);
+  const upcoming=new Set(value.cards.slice(value.index));
+  if(value.remaining.some(id=>reserved.has(id))||value.revisit.some(id=>upcoming.has(id)))return null;
+  const entries=ids=>ids.map(id=>byId.get(id));
+  return {mode,key,cards:entries(value.cards),remaining:entries(value.remaining),revisit:entries(value.revisit),
+    index:value.index,revealed:value.revealed,styleGuideOpen:value.styleGuideOpen};
+}
+function saveStudyCheckpoints(){
+  const rounds=Object.fromEntries(pausedStudyRounds);
+  const active=studyCheckpoint(studyRound);
+  if(active)rounds[studyRound.mode]=active;
+  try{
+    if(Object.keys(rounds).length){
+      const raw=JSON.stringify({version:1,rounds});
+      if(raw.length>STUDY_CHECKPOINT_LIMIT)throw new Error('Practice checkpoint too large');
+      window.sessionStorage.setItem(STUDY_CHECKPOINT_KEY,raw);
+    }else window.sessionStorage.removeItem(STUDY_CHECKPOINT_KEY);
+    studyCheckpointUnavailable=false;
+  }catch{studyCheckpointUnavailable=true;}
+}
+const STUDY_CONTROLS = {
+  tasting: ['study-start','Study selection','Resume tasting'],
+  build: ['study-start-build','Study builds','Resume builds'],
+  pairing: ['study-start-pairing','Study pairings','Resume pairings'],
+  style: ['study-start-style','Practice styles','Resume styles'],
+};
+function refreshStudyLabels() {
+  for (const [mode,[action,start,resume]] of Object.entries(STUDY_CONTROLS)) {
+    const button=document.querySelector(`[data-action="${action}"]`);
+    const available=availableStudySelections[mode];
+    if(!available)continue;
+    const paused=pausedStudyRounds.get(mode);
+    const matching=paused?.key===available.key && available.count>0;
+    const position=matching && paused.index<paused.cards.length ? `${paused.index+1} of ${paused.cards.length}` : 'next round';
+    const label=matching ? `${resume} (${position})` : mode==='tasting'?start:`${start} (${available.count})`;
+    if(button.textContent!==label)button.textContent=label;
+  }
+}
 function syncStudySelection(results) {
-  const pool = studyPool(results);
-  const builds = buildStudyPool(results);
-  const pairings = pairingStudyPool(results);
+  const pools={
+    tasting:studyPool(results),build:buildStudyPool(results),pairing:pairingStudyPool(results),
+    style:getStyleStudyCards(state.family,state.category),
+  };
+  availableStudySelections=Object.fromEntries(Object.entries(pools).map(([mode,pool])=>[mode,{count:pool.length,key:studySelectionKey(pool,mode)}]));
+  // Restore only if every queued ID still belongs to this exact eligible
+  // source set. A different selection may simply be a temporary detour.
+  for(const [mode,paused] of pausedStudyRounds){
+    const key=availableStudySelections[mode].key;
+    if(paused.key===key&&!restoreStudyCheckpoint(mode,paused,pools[mode],key))pausedStudyRounds.delete(mode);
+  }
   const button = document.querySelector('[data-action="study-start"]');
   const buildButton = document.querySelector('[data-action="study-start-build"]');
   const pairingButton = document.querySelector('[data-action="study-start-pairing"]');
-  button.disabled = !pool.length;
-  pairingButton.disabled = !pairings.length;
-  pairingButton.hidden = !pairings.length || Boolean(studyRound);
-  const pairingLabel = `Study pairings (${pairings.length})`;
-  if (pairingButton.textContent !== pairingLabel) pairingButton.textContent = pairingLabel;
+  button.disabled = !pools.tasting.length;
+  pairingButton.disabled = !pools.pairing.length;
+  pairingButton.hidden = !pools.pairing.length || Boolean(studyRound);
   pairingButton.title = 'Recall editorial pairing reasons and caveats for this dish';
-  buildButton.disabled = !builds.length;
-  buildButton.hidden = !builds.length || Boolean(studyRound);
-  const label = `Study builds (${builds.length})`;
-  if (buildButton.textContent !== label) buildButton.textContent = label;
-  if (studyRound) {
-    const mode=studyRound.mode;
-    const current=mode==='style' ? getStyleStudyCards(state.family,state.category) : mode==='build' ? builds : mode==='pairing' ? pairings : pool;
-    if (studyRound.key!==studySelectionKey(current,mode)) closeStudy();
-  }
-  button.title = pool.length ? 'Practice up to ten drinks from these results' : 'No source-backed tasting cards in these results';
+  buildButton.disabled = !pools.build.length;
+  buildButton.hidden = !pools.build.length || Boolean(studyRound);
+  if(studyRound && studyRound.key!==availableStudySelections[studyRound.mode].key)closeStudy();
+  refreshStudyLabels();
+  button.title = pools.tasting.length ? 'Practice up to ten drinks from these results' : 'No source-backed tasting cards in these results';
   buildButton.title = 'Practice up to ten exact original training sheets from these results';
 }
 function startStudy(mode = 'tasting') {
   if (studyRound) return;
+  const priorPause=pausedStudyRounds.get(mode);
+  const requestedResume=priorPause && priorPause.key===availableStudySelections[mode]?.key;
   // The visible start button may still belong to the previous search.
   if (searchTimer) {
     cancelSearch(); state.visible = PAGE_STEP; syncUrl(); renderLibrary();
   }
   const pool = mode === 'style' ? getStyleStudyCards(state.family,state.category) : mode === 'build' ? buildStudyPool() : mode === 'pairing' ? pairingStudyPool() : studyPool();
   if (!pool.length) { elements.resultCount.focus({preventScroll:true}); return; }
-  const cards = [...pool];
-  // Shuffle once so every new-card batch in this session is distinct.
-  for (let i = cards.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [cards[i], cards[j]] = [cards[j], cards[i]];
+  const key=studySelectionKey(pool,mode);
+  // A visible Resume belongs to that exact old selection. Settling a
+  // pending query must not turn it into an unsolicited fresh round.
+  if(requestedResume && priorPause.key!==key){
+    elements.resultCount.focus({preventScroll:true});return;
   }
-  studyRound = { mode, cards: cards.slice(0, STUDY_STEP), remaining:cards.slice(STUDY_STEP), key: studySelectionKey(pool,mode), index: 0, revealed: false, revisit: [],
-    styleGuideOpen:mode==='style' && document.querySelector('#styleGuide').open };
+  const paused=restoreStudyCheckpoint(mode,pausedStudyRounds.get(mode),pool,key);
+  if(paused) {
+    studyRound=paused;
+    if(mode==='style')studyRound.styleGuideOpen=document.querySelector('#styleGuide').open;
+  } else {
+    const cards = [...pool];
+    // Shuffle once so every new-card batch in this session is distinct.
+    for (let i = cards.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [cards[i], cards[j]] = [cards[j], cards[i]];
+    }
+    studyRound = { mode, cards: cards.slice(0, STUDY_STEP), remaining:cards.slice(STUDY_STEP), key, index: 0, revealed: false, revisit: [],
+      styleGuideOpen:mode==='style' && document.querySelector('#styleGuide').open };
+  }
+  pausedStudyRounds.delete(mode);
+  refreshStudyLabels();
   updateShortcutUI();
   renderStudy();
-  document.querySelector('#studyQuestion')?.focus();
-  document.querySelector('#studyPanel')?.scrollIntoView?.({ block: 'nearest', behavior: 'instant' });
+  document.querySelector(studyRound.revealed?'#studyAnswer':'#studyQuestion')?.focus();
+  if(!studyRound.revealed)document.querySelector('#studyPanel')?.scrollIntoView?.({ block: 'nearest', behavior: 'instant' });
 }
 // The selected pool can change while the search debounce is outstanding.
 // Commit that search first, and never act on a removed round's controls.
@@ -1413,6 +1513,9 @@ function studyActionsMarkup() {
 }
 
 function renderStudy() {
+  saveStudyCheckpoints();
+  const notice=document.querySelector('#studyRecoveryNotice');
+  notice.hidden=true;notice.textContent='';
   const panel = document.querySelector('#studyPanel');
   const button = document.querySelector('[data-action="study-start"]');
   panel.hidden = false;
@@ -1431,7 +1534,9 @@ function renderStudy() {
   document.querySelector('#dishExamples').hidden = true;
   const { mode, cards, index, revealed } = studyRound;
   const entry = cards[index];
-  const header = `<div class="study-heading"><h2 id="studyTitle">${mode === 'style' ? 'Style practice' : mode === 'build' ? 'Training builds' : mode === 'pairing' ? 'Dish pairing practice' : 'Study selection'}</h2><button class="text-button" data-action="study-exit">${mode==='style' ? 'Back to style guide' : 'Back to results'}</button></div>`;
+  const unfinished=Boolean(entry||studyRound.remaining.length||studyRound.revisit.length);
+  const backLabel=mode==='style'?'Back to style guide':'Back to results';
+  const header = `<div class="study-heading"><h2 id="studyTitle">${mode === 'style' ? 'Style practice' : mode === 'build' ? 'Training builds' : mode === 'pairing' ? 'Dish pairing practice' : 'Study selection'}</h2><div class="study-return-actions"><button class="text-button" data-action="study-exit"${unfinished?' title="Keep this practice in the current tab only"':''}>${unfinished?'Pause &amp; '+(mode==='style'?'return to guide':'browse results'):backLabel}</button>${unfinished?'<button class="text-button" data-action="study-end">End practice</button>':''}</div></div>${studyCheckpointUnavailable?'<p class="study-recovery-note" role="status">Reload recovery unavailable. You can still pause while this page stays open.</p>':''}`;
   if (!entry) {
     const count=studyRound.revisit.length,remaining=studyRound.remaining.length;
     const reviewLabel=count>STUDY_STEP?`Review ${STUDY_STEP} of ${count} cards`:`Review ${count} card${count===1?'':'s'} again`;
@@ -1496,12 +1601,26 @@ function renderStudy() {
       <ul class="source-links">${sourceMarkup}</ul></div>` : ''}
     ${studyActionsMarkup()}`;
 }
-function closeStudy({ restoreFocus = false } = {}) {
+function closeStudy({restoreFocus=false,discard=false}={}) {
   const panel = document.querySelector('#studyPanel');
   const hadFocus = panel.contains(document.activeElement);
   const previous=studyRound;
   const mode = previous?.mode;
+  if(previous){
+    const checkpoint=discard?null:studyCheckpoint(previous);
+    if(checkpoint)pausedStudyRounds.set(mode,checkpoint);
+    else pausedStudyRounds.delete(mode);
+  }
   studyRound = null;
+  if(previous){
+    saveStudyCheckpoints();
+    const notice=document.querySelector('#studyRecoveryNotice');
+    const paused=pausedStudyRounds.has(mode);
+    notice.hidden=!studyCheckpointUnavailable;
+    notice.textContent=studyCheckpointUnavailable
+      ? paused?'Practice paused in this page, but reload recovery is unavailable.':'Practice ended here, but the browser could not clear its checkpoint. It may reappear after reload.'
+      : '';
+  }
   const backLabel=elements.profilePanel.querySelector('.profile-back-label');
   if(backLabel)backLabel.textContent='Library';
   panel.hidden = true;
@@ -1529,6 +1648,7 @@ function closeStudy({ restoreFocus = false } = {}) {
     guide.hidden=!stylePool.length;
     if (sameGuide) guide.open=previous.styleGuideOpen;
   }
+  refreshStudyLabels();
   updateShortcutUI();
   const origin = mode==='style' ? (sameGuide && guide.open ? styleStart : elements.resultCount) : mode === 'build' ? buildButton : mode === 'pairing' ? pairingButton : button;
   if (restoreFocus || hadFocus) {

@@ -21,6 +21,8 @@ export async function mount(search = '', options = {}) {
   if (options.serviceWorker) Object.defineProperty(win.navigator,'serviceWorker',{value:options.serviceWorker(win),configurable:true});
   globalThis.fetch = options.fetch || (async (path) => new Response(readFileSync(new URL(path, root), 'utf8')));
   for (const [key, value] of Object.entries(options.storage || {})) win.localStorage.setItem(key, JSON.stringify(value));
+  for(const [key,value] of Object.entries(options.sessionStorage||{}))win.sessionStorage.setItem(key,value);
+  if(options.configureSessionStorage)options.configureSessionStorage(win);
   await import(`../js/app.js?test=${++instance}`);
   await until(() => win.document.querySelector('#catalogDeck, .fatal-state'));
   const $ = (selector) => win.document.querySelector(selector);
