@@ -1,6 +1,12 @@
-# December 24, 2026 · cycle 80 (candidate)
+# December 24, 2026 · cycles 81–82 (candidate)
 
-Improve Best match without narrowing broad search eligibility. Word beginnings in direct fields precede word beginnings in contextual text, then embedded partial-word matches; the existing name, alias and relevance tie-break still operates within tiers. Searching “pear” previously ranked Spearfish #1 and three mint-related hits before actual pear references; candidate ranks real recorded pear notes first while retaining all 52 results. Prefer whole/prefix-word explanatory excerpts and visibly label partial-only matches. Incremental typing, exact name/alias, explicit sort, ingredient/training restrictions, data and provenance remain intact. Three red-to-green tests; candidate until CI and actual Pages/browser verification.
+Direct service links now open in the appropriate existing collection/result destination rather than showing the generic hero first. Submitted-search-like query links focus the result count; filtered collection links focus the collection title; known explicit anchors win. Plain home, invalid filters, direct profile and restored navigation remain unchanged, and a delayed food menu cannot re-jump or steal focus. At 320px, dish/flavor controls were too narrow even to display “Fruit”; stack them at <=380px, leaving 390px and wider two-column behavior. Four new regression groups. No change to catalog, food, pairings, saved data, or storage. Candidate until CI and actual Pages/browser verification.
+
+---
+
+# December 24, 2026 · cycle 80 (published)
+
+Improve Best match without narrowing broad search eligibility. Word beginnings in direct fields precede word beginnings in contextual text, then embedded partial-word matches; the existing name, alias and relevance tie-break still operates within tiers. Searching “pear” previously ranked Spearfish #1 and three mint-related hits before actual pear references; candidate ranks real recorded pear notes first while retaining all 52 results. Prefer whole/prefix-word explanatory excerpts and visibly label partial-only matches. Incremental typing, exact name/alias, explicit sort, ingredient/training restrictions, data and provenance remain intact. Three red-to-green tests; PR #23 main `838577e9`, exact tree, 348 local tests, Node 22/24 CI and Pages 51678391155, nine live paths matched. Actual Chrome update/reopen verified 52 pear matches, true pear notes first five, Spearfish #46 and visibly partial-word; ice top two Iced/Southern Sweet Tea; exact Spearfish name alone returned it. No physical-device claim.
 
 ---
 

@@ -76,3 +76,11 @@ test('responsive fixture offers short and tall viewports and reports remaining r
   assert.match(probe,/readerHeight/);
   assert.match(probe,/\.breadcrumbs ol/);
 });
+
+test('small-phone service filters stack rather than compressing native selection text into unusably narrow columns',()=>{
+  const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+  // Observed at 320px: controls only 114px and 87px wide,
+  // truncating the selected dish and even the Fruit label.
+  assert.match(css,/@media \(max-width: 380px\)\s*\{[^}]*\.pairing-finder\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/);
+  assert.match(css,/@media \(max-width: 560px\)\s*\{[\s\S]*?\.pairing-finder\s*\{[^}]*grid-template-columns:\s*minmax\(0,1\.3fr\)\s*minmax\(0,1fr\)/);
+});

@@ -337,3 +337,13 @@ PR #22 exact tree, Node 22/24 CI, Pages and nine live assets verified. Real prev
 ### Cycle 80 search relevance
 
 Real live Chrome broad query “pear” first five: Spearfish Amber, Branca Menta, Clase Azul Plata, Fernet-Branca, Four Roses former Yellow Label. Candidate deterministic before/after: 52 results unchanged, Spearfish rank 1→46, Four Roses 5→1; first five all explicitly contain pear notes (Four Roses core and single barrel, Hakushu, Ichiro’s and Michter’s Rye). “ice” 204 results unchanged, first Iced Tea stays first, second changes from spiced rum to Southern Sweet Tea. 12 representative query ID sets unchanged, including rum, maple, coconut cream, exact Old Fashioned, Buffalo Trace, Tito’s, ham, pepper, mint and fig. No time or user behavior claim. Actual after-release browser order pending.
+
+
+### Live cycle 80 after-measurement
+
+PR #23 Node 22/24 CI, Pages and nine live assets exact. Actual Chrome after observed update-ready and own-tab close/reopen: all 52 pear results retained, first five Four Roses core/Single Barrel, Hakushu 12, Ichiro’s Malt & Grain, Michter’s Single Barrel Rye (source excerpts pear); Show 10 more renders all 52 and Spearfish rank 46 with visible “Partial-word search matches: name / identity · research caveats”. Ice top five Iced Tea, Southern Sweet Tea, Black Magic Lemonade, Frozen Bourbon Milk Punch, Saint Vallencourt. Exact Spearfish Amber search returns only that profile. No measured user-time or phone claims.
+
+
+### Cycles 81–82 baseline: actual short-screen service link
+
+Real Chrome fixed 320×568 CSS viewport, dish route roast-chicken and Fruit selected: heading top 1437px at scrollY 0; manual Enter the library jumps to heading top 24px, scrollY 1413 (+1 user action). Pairing finder width 245px, 114px Pair with select and 87px Fruit select, visually “Brick…” and “Fr…”. At 390px finder width 315px and selects 153/118px. No measured horizontal container overflow. Candidate initial jump and <=380px stack; after-deploy geometry and focus required, not actual iPhone or user time.
