@@ -2903,3 +2903,22 @@ test('failed checkpoint removal reports that ended practice may reappear after r
     assert.equal(JSON.stringify(ui.win.localStorage),before);
   }finally{ui.close();}
 });
+
+test('a pending deep-linked dish lands once at the collection without jumping again when food arrives',async()=>{
+  let finish;
+  const foodPromise=new Promise(resolve=>{finish=resolve});
+  const scrolls=[];
+  const ui=await mount('?dish=roast-chicken',{
+    fetch:async path=>path.includes('food')?foodPromise:new Response(readFileSync(new URL(path,root),'utf8')),
+    onScrollIntoView:id=>scrolls.push(id)
+  });
+  try{
+    assert.equal(ui.win.document.activeElement.id,'stageTitle');
+    assert.deepEqual(scrolls,['stageTitle']);
+    ui.$('#searchInput').focus();
+    finish(new Response(readFileSync(new URL('data/food.json',root),'utf8')));
+    await until(()=>ui.$('#dishSelect').value==='roast-chicken');
+    assert.equal(ui.win.document.activeElement.id,'searchInput');
+    assert.deepEqual(scrolls,['stageTitle']);
+  }finally{ui.close();}
+});

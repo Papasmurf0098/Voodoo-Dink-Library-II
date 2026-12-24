@@ -2178,3 +2178,40 @@ test('partial-word search result is explicitly identified even when the matched 
     assert.ok(ui.$('[data-card-id="spearfish-amber"]'));
   }finally{ui.close();}
 });
+
+test('fresh deep-linked service collections and queries reach their relevant section on first render',async()=>{
+  const cases=[
+    ['?dish=roast-chicken&flavor=Fruit','stageTitle'],
+    ['?family=Whiskey','stageTitle'],
+    ['?scope=favorites','stageTitle'],
+    ['?q=pear&family=Whiskey','resultCount'],
+    ['?training=1&q=black+tape','resultCount'],
+    ['?q=pear#stageTitle','stageTitle'],
+    ['#mainContent','mainContent'],
+  ];
+  for(const [route,target] of cases){
+    const scrolls=[];
+    const ui=await mount(route,{onScrollIntoView:(id,settings)=>scrolls.push([id,settings])});
+    try{
+      assert.equal(ui.win.document.activeElement.id,target,route);
+      assert.deepEqual(scrolls,[[target,{block:'start',behavior:'instant'}]],route);
+      assert.ok(!ui.$('#profileLayer').classList.contains('is-open'));
+      assert.equal(ui.win.history.length,1,'no extra history row');
+    }finally{ui.close();}
+  }
+});
+
+test('home, invalid filters, restored navigation and direct drink links never force a library jump',async()=>{
+  for(const [route,initialHistory] of [
+    ['',null],['?unknown=1',null],['?family=not-a-family',null],
+    ['?family=Whiskey',{voodoo:{selectedId:null,visible:42,scrollY:840}}],['?drink=the-big-lebowski&q=pear',null],
+  ]){
+    const scrolls=[];
+    const ui=await mount(route,{initialHistory,onScrollIntoView:id=>scrolls.push(id)});
+    try{
+      assert.ok(!scrolls.includes('stageTitle')&&!scrolls.includes('resultCount'),route);
+      if(route.includes('drink='))assert.equal(ui.$('#profileTitle').textContent,'The Big Lebowski');
+      else assert.equal(ui.win.document.activeElement,ui.win.document.body,route);
+    }finally{ui.close();}
+  }
+});

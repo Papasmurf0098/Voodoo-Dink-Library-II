@@ -152,6 +152,9 @@ let renderedLoadMoreMarkup = null;
 boot();
 
 async function boot() {
+  // Snapshot before URL canonicalization, which also removes anchors.
+  // Existing history entries/reloads keep their own scroll restoration.
+  const initialLanding=history.state?.voodoo ? null : {search:Boolean(location.search),hash:location.hash};
   try {
     // Food is optional: start its request in parallel, but never hold the
     // drink catalog behind an unavailable or slow menu response.
@@ -172,6 +175,7 @@ async function boot() {
     renderShell();
     bindEvents();
     renderAll();
+    focusInitialLanding(initialLanding);
     registerServiceWorker();
     updateConnectionStatus();
     updateStorageStatus();
@@ -198,6 +202,25 @@ async function boot() {
       navigator.serviceWorker.addEventListener?.('controllerchange',invalidateOfflineCheck);
     }
   }
+}
+
+// A fresh link to a selected collection should not land on the tall
+// marketing hero. Query links behave like submitting the search form;
+// collection links show the selected filters. Never jump during hydration
+// of an existing history entry or after the optional food menu resolves.
+function focusInitialLanding(initial) {
+  if (!initial || state.selectedId) return;
+  if (initial.hash === '#resultCount' || (!initial.hash && initial.search && normalizeText(state.query))) {
+    focusSearchResults();
+    return;
+  }
+  const filtered=initial.search && (state.pendingDish || state.missingDrink ||
+    state.scope!=='all' || state.sort!==DEFAULT_SORT ||
+    Object.entries(FILTER_DEFAULTS).some(([key,value])=>state[key]!==value));
+  const target=initial.hash==='#mainContent' ? document.querySelector('#mainContent') :
+    initial.hash==='#stageTitle' || (!initial.hash && filtered) ? elements.stageTitle : null;
+  target?.focus({preventScroll:true});
+  target?.scrollIntoView?.({block:'start',behavior:'instant'});
 }
 
 function renderShell() {

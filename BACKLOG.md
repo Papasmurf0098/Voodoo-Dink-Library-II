@@ -348,3 +348,12 @@ Independent audit of positive recorded sensory text found 41 supported matches o
 ### Improvement cycle 80: real word-start search ranking (candidate)
 
 Actual broad “pear” lookup put Spearfish first and three spearmint profiles ahead of genuine pear. Preserve all existing lexical matches but rank complete word-start direct matches before contextual word-start and then embedded text, retaining prior identity relevance within tiers. Excerpts prefer word-start coverage, and partial-only results are explicitly identified. 12 representative searches retain exact membership; direct names/aliases, incremental typing and explicit sorts remain. Three red-to-green regression groups, including actual data/rank, synthetic direct versus contextual exact excerpts, and scoped Beer result label. No new settings or data.
+
+
+### Improvement cycle 81: fresh link landing (candidate)
+
+Real 320×568 dish link opened generic hero at scroll 0 with relevant collection heading 1437px below top. Jump fresh validated collection links to the existing heading, search links to the existing result count, known explicit anchors win. No new history entry, no scroll/focus changes to plain home, invalid filters, direct profiles or existing history/reload, no late-menu focus theft. Three red-to-green checks including pending dish. This removes an observed extra click/scroll on fresh shared service URLs.
+
+### Improvement cycle 82: readable smallest-screen service selects (candidate)
+
+Actual 320px pairing finder dual columns leave 114px for a long dish and 87px for flavor, visibly truncating even Fruit. Stack native controls at <=380px; retain wider layout, exact options and full selected-dish summary. One new static regression and actual after-deploy geometry required. No new controls or data.

@@ -639,6 +639,8 @@ body { background-color: var(--obsidian); }
   .filter-drawer .switch-row { min-height: 44px; }
 }
 @media (max-width: 380px) {
+  /* Give native dish and flavor selections their full readable width. */
+  .pairing-finder { grid-template-columns: minmax(0, 1fr); }
   .filter-drawer.is-open { grid-template-columns: minmax(0, 1fr); }
   .filter-group--toggles { flex-direction: column; gap: 0; }
   .filter-group--toggles .switch-row { width: 100%; }
