@@ -154,7 +154,8 @@ boot();
 async function boot() {
   // Snapshot before URL canonicalization, which also removes anchors.
   // Existing history entries/reloads keep their own scroll restoration.
-  const initialLanding=history.state?.voodoo ? null : {search:Boolean(location.search),hash:location.hash};
+  const initialHistory=history.state?.voodoo;
+  const initialLanding=initialHistory ? null : {search:Boolean(location.search),hash:location.hash};
   try {
     // Food is optional: start its request in parallel, but never hold the
     // drink catalog behind an unavailable or slow menu response.
@@ -175,7 +176,7 @@ async function boot() {
     renderShell();
     bindEvents();
     renderAll();
-    focusInitialLanding(initialLanding);
+    if (!restoreInitialCollection(initialHistory)) focusInitialLanding(initialLanding);
     registerServiceWorker();
     updateConnectionStatus();
     updateStorageStatus();
@@ -221,6 +222,16 @@ function focusInitialLanding(initial) {
     initial.hash==='#stageTitle' || (!initial.hash && filtered) ? elements.stageTitle : null;
   target?.focus({preventScroll:true});
   target?.scrollIntoView?.({block:'start',behavior:'instant'});
+}
+
+// Session history already carries the collection's expanded page count.
+// Restore only a validated checkpoint for this same entry, after rendering
+// its cards; do not move a directly opened profile or a pending dish.
+function restoreInitialCollection(snapshot) {
+  if (snapshot?.collectionCheckpoint!==true || state.selectedId || state.pendingDish ||
+      !Number.isFinite(snapshot.scrollY) || snapshot.scrollY<0 || snapshot.scrollY>10000000) return false;
+  window.scrollTo({top:Math.round(snapshot.scrollY),behavior:'auto'});
+  return true;
 }
 
 function renderShell() {
@@ -592,7 +603,13 @@ function bindEvents() {
   window.addEventListener('online', updateConnectionStatus);
   window.addEventListener('offline', updateConnectionStatus);
   window.addEventListener('storage', syncDeviceStorage);
-  window.addEventListener('pagehide',flushProfilePosition);
+  window.addEventListener('pagehide',()=>{
+    flushProfilePosition();
+    checkpointCollectionPosition();
+  });
+  document.addEventListener('visibilitychange',()=>{
+    if(document.visibilityState==='hidden') checkpointCollectionPosition();
+  });
   window.addEventListener('popstate', () => {
     cancelProfilePositionTimer();
     cancelSearch();
@@ -815,6 +832,7 @@ function handleClick(event) {
     state.visible += PAGE_STEP;
     renderResults({ appendFrom: nextIndex });
     elements.catalogDeck.querySelectorAll('.card-open')[nextIndex]?.focus();
+    checkpointCollectionPosition();
   } else if (action === 'previous-profile') {
     previousProfile();
   } else if (action === 'close-profile') {
@@ -2289,6 +2307,21 @@ function getFiltered(navigationCounts = null) {
   return sortCatalog(filtered, state.sort, state.query, {trainingOnly:state.trainingOnly});
 }
 
+// Save only at meaningful checkpoints, not on every scroll event. The
+// entry must still describe the visible collection, never a pending query,
+// active practice, or fixed-body profile. No new storage key is needed.
+function checkpointCollectionPosition() {
+  const snapshot=history.state?.voodoo;
+  if(!snapshot || state.selectedId || snapshot.selectedId || studyRound || searchTimer || state.pendingDish ||
+      routeUrl(location.pathname,{...state,dish:state.pendingDish||state.dish})!==location.pathname+location.search) return;
+  const scrollY=Math.round(window.scrollY);
+  if(!Number.isFinite(scrollY)||scrollY<0||scrollY>10000000)return;
+  const visible=Math.max(PAGE_STEP,Math.min(state.entries.length,state.visible));
+  state.scrollY=scrollY;
+  if(snapshot.collectionCheckpoint===true&&snapshot.scrollY===scrollY&&snapshot.visible===visible)return;
+  try{history.replaceState({...history.state,voodoo:{...snapshot,visible,scrollY,collectionCheckpoint:true}},'');}catch{}
+}
+
 function currentProfilePosition() {
   const snapshot=history.state?.voodoo;
   const position=snapshot?.profileKey && profilePositions.get(snapshot.profileKey);
@@ -2361,6 +2394,7 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn } = {}) {
     profileKey:state.selectedId ? (!push && previous?.selectedId===state.selectedId && previous.profileKey || profileSessionKey+'-'+(++profileSequence)) : '',
     depth: depth ?? (state.selectedId ? history.state?.voodoo?.depth || 0 : 0),
     visible: state.visible, scrollY: state.scrollY, returnId, returnOrigin, selectedId: state.selectedId,
+    collectionCheckpoint:Boolean(!state.selectedId && !push && previous?.collectionCheckpoint===true && location.pathname+location.search===url),
     savedGroup: state.scope === 'favorites' ? state.savedGroup : '',
     pairingReturn: !state.selectedId ? (pairingReturn || (!push && previous?.pairingReturn?.dish === (state.pendingDish || state.dish) ? previous.pairingReturn : null)) : null,
     parentProfileId: parentProfileId ?? (state.selectedId && previous?.selectedId === state.selectedId ? previous.parentProfileId || '' : ''),
