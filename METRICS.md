@@ -347,3 +347,8 @@ PR #23 Node 22/24 CI, Pages and nine live assets exact. Actual Chrome after obse
 ### Cycles 81–82 baseline: actual short-screen service link
 
 Real Chrome fixed 320×568 CSS viewport, dish route roast-chicken and Fruit selected: heading top 1437px at scrollY 0; manual Enter the library jumps to heading top 24px, scrollY 1413 (+1 user action). Pairing finder width 245px, 114px Pair with select and 87px Fruit select, visually “Brick…” and “Fr…”. At 390px finder width 315px and selects 153/118px. No measured horizontal container overflow. Candidate initial jump and <=380px stack; after-deploy geometry and focus required, not actual iPhone or user time.
+
+
+### Live cycles 81–82 after-measurement and cycle 83 baseline
+
+PR #24 exact tree, Node 22/24 CI, Pages and nine live assets verified. Actual 320×568 previous-worker fresh dish heading top1542px/scroll0; after update-ready close/reopen, fresh heading top23px/scroll1414, focused stageTitle and no extra click. Fruit selection native controls width 114/87→215/215 client (44 outer height, no overflow); 390 widths unchanged 153/118. Actual result for roast-chicken/Fruit with vanilla query: 72 profiles, focused resultCount top24, scrollY2408, original search input top -2297 (more than four 568px heights). No direct mobile edit-search control; candidate one tap. Actual geometry, not user performance or physical device.

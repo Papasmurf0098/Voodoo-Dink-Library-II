@@ -2215,3 +2215,49 @@ test('home, invalid filters, restored navigation and direct drink links never fo
     }finally{ui.close();}
   }
 });
+
+test('search result toolbar can reopen the existing search field without altering active selection or query',async()=>{
+  const scrolls=[];
+  const ui=await mount('?q=vanilla&family=Whiskey&dish=roast-chicken',{onScrollIntoView:(id,settings)=>scrolls.push([id,settings])});
+  try{
+    const url=ui.win.location.href,history=JSON.stringify(ui.win.history.state),storage=JSON.stringify(ui.win.localStorage);
+    const input=ui.$('#searchInput'),button=ui.$('[data-action="edit-search"]');
+    assert.ok(button,'result toolbar has a direct search affordance');
+    assert.equal(button.textContent.trim(),'Edit search');
+    const ids=[...ui.win.document.querySelectorAll('.card-open')].map(x=>x.dataset.drinkId);
+    ui.click('[data-action="edit-search"]');
+    assert.equal(ui.win.document.activeElement,input);
+    assert.equal(input.value,'vanilla');
+    assert.equal(input.selectionStart,0);
+    assert.equal(input.selectionEnd,input.value.length);
+    assert.deepEqual(scrolls.at(-1),['searchInput',{block:'center',behavior:'instant'}]);
+    assert.equal(ui.win.location.href,url);
+    assert.equal(JSON.stringify(ui.win.history.state),history);
+    assert.equal(JSON.stringify(ui.win.localStorage),storage);
+    assert.deepEqual([...ui.win.document.querySelectorAll('.card-open')].map(x=>x.dataset.drinkId),ids);
+    input.value='pear';input.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    input.closest('form').dispatchEvent(new ui.win.Event('submit',{bubbles:true,cancelable:true}));
+    assert.equal(ui.win.document.activeElement.id,'resultCount');
+    const params=new URL(ui.win.location.href).searchParams;
+    assert.equal(params.get('q'),'pear');assert.equal(params.get('family'),'Whiskey');assert.equal(params.get('dish'),'roast-chicken');
+  }finally{ui.close();}
+});
+
+test('search selection action starts from empty query and retains training and ingredient search modes',async()=>{
+  const cases=[
+    ['?family=Cocktail','Search selection','Search the drink library'],
+    ['?training=1&trainingField=presentation','Search selection','Search original training sheets'],
+    ['?ingredients=1&q=lime','Edit search','Search recorded ingredient references'],
+  ];
+  for(const [route,label,inputLabel] of cases){
+    const ui=await mount(route);
+    try{
+      const before=ui.win.location.href,button=ui.$('[data-action="edit-search"]');
+      assert.equal(button?.textContent.trim(),label);
+      ui.click('[data-action="edit-search"]');
+      assert.equal(ui.win.document.activeElement.id,'searchInput');
+      assert.equal(ui.$('#searchInput').getAttribute('aria-label'),inputLabel);
+      assert.equal(ui.win.location.href,before);
+    }finally{ui.close();}
+  }
+});

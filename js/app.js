@@ -407,6 +407,7 @@ function renderShell() {
 
         <div class="result-bar">
           <p id="resultCount" tabindex="-1" role="status" aria-live="polite"></p>
+          <button type="button" class="text-button" data-action="edit-search">Search selection</button>
           <div id="searchScopeNotice" class="search-scope-notice" hidden>
             <span>Search is limited by your current selection.</span>
             <button type="button" class="text-button" data-action="search-all">Search all drinks</button>
@@ -756,6 +757,13 @@ function handleClick(event) {
       Object.assign(state,FILTER_DEFAULTS,{dish:state.dish,dishLegacy:state.dishLegacy,scope:'all',savedGroup:'',pendingDish:'',visible:PAGE_STEP});
       syncUrl(); renderAll(); elements.resultCount.focus({preventScroll:true});
     }
+  } else if (action === 'edit-search') {
+    if (state.selectedId) return;
+    // Reopen the existing search without clearing selection or committing
+    // a pending query; the ordinary live/submit handlers remain in charge.
+    elements.searchInput.focus({preventScroll:true});
+    elements.searchInput.select();
+    elements.searchInput.scrollIntoView?.({block:'center',behavior:'instant'});
   } else if (action === 'search-all') {
     cancelSearch();
     // Widen an explicit query, never silently discard the user's selection
@@ -1106,6 +1114,7 @@ function renderLibrary() {
   elements.sortSelect.disabled = state.scope === 'recent';
   elements.sortSelect.title = state.scope === 'recent' ? 'Newest viewed first' : '';
   renderActiveFilters();
+  document.querySelector('[data-action="edit-search"]').textContent=normalizeText(state.query)?'Edit search':'Search selection';
   const searchScopeNotice = document.querySelector('#searchScopeNotice');
   const narrowed = state.scope !== 'all' || Boolean(state.pendingDish)
     || Object.entries(FILTER_DEFAULTS).some(([key,value]) => key !== 'query' && key !== 'trainingOnly' && key !== 'trainingField' && key !== 'ingredientsOnly' && state[key] !== value);
