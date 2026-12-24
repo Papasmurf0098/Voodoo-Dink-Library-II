@@ -5,12 +5,14 @@ export const TRAINING_FIELDS = Object.freeze({ingredients:'Ingredients',build:'B
 export const DEFAULT_SORT = 'relevance';
 export const SORT_OPTIONS = Object.freeze(['relevance','name','name-desc','abv-asc','abv-desc','family','confidence','original']);
 export const FAMILY_ORDER = ['All', ...globalThis.VoodooDataSchema.families];
+// Match pear and pepper as genuine words/inflections: spearmint and
+// peppermint are herbal evidence, not fruit or pepper spice.
 export const FLAVOR_FILTERS = {
   Citrus: /citrus|lemon|lime|orange|grapefruit|yuzu|bergamot|tangerine/,
-  Fruit: /fruit|berry|berries|cherry|cherries|apple|pear|plum|peach|apricot|pineapple|mango|banana|guava|raisin|grape|melon|cassis/,
+  Fruit: /fruit|berry|berries|cherry|cherries|apple|\bpear(?:s|like)?\b|plum|peach|apricot|pineapple|mango|banana|guava|raisin|grape|melon|cassis/,
   Herbal: /herb|mint|basil|rosemary|thyme|sage|juniper|\bpine\b|fennel|anise|licorice|\bbay\b|\bfir\b/,
   Smoke: /smok|peat|bonfire/,
-  Spice: /spice|pepper|cinnamon|clove|ginger|nutmeg|cardamom|chile/,
+  Spice: /spice|\bpepper(?:s|y|iness|corns?)?\b|cinnamon|clove|ginger|nutmeg|cardamom|chile/,
   Roast: /cocoa|chocolate|coffee|espresso|mocha|toast|\broast(?:ed|ing)?\b/,
   Creamy: /cream|milkshake|silky|velvety|\bbutter\b/,
 };

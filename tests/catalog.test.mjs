@@ -295,7 +295,8 @@ test('every active flavor match points to exact existing sensory text',async()=>
       }
     }
   }
-  assert.deepEqual(counts,{Citrus:143,Fruit:222,Herbal:86,Smoke:26,Spice:198,Roast:105,Creamy:61});
+  // Cycle 78 removes only seven spearmint→Fruit and three peppermint→Spice note links: one Fruit and three Spice profiles.
+  assert.deepEqual(counts,{Citrus:143,Fruit:221,Herbal:86,Smoke:26,Spice:195,Roast:105,Creamy:61});
 });
 
 test('explicit training field search matches only the selected original source tokens, never names or other fields',async()=>{
@@ -541,4 +542,31 @@ test('specific cocktail references prioritize reciprocal recorded recipe terms a
   assert.ok(getRelated(entries,historical).some(e=>e.id==='voodoo-child'));
   assert.ok(relatedReasons(historical,find('voodoo-child')).some(r=>/yuzu.*egg white/i.test(r)));
   assert.ok(!relatedReasons(historical,find('voodoo-child')).some(r=>/Shared profile themes/.test(r)));
+});
+
+test('mint compounds never create pear or pepper matches, and exact fruit and spice inflections remain',async()=>{
+  const {flavorMatchNotes}=await import('../js/catalog.js');
+  const e=enrichEntry({name:'Synthetic mint',tasting:{flavor:['spearmint','peppermint'],aroma:['spearmint','peppermint']}});
+  assert.deepEqual(e._flavors,['Herbal']);
+  assert.deepEqual(flavorMatchNotes(e,'Fruit'),[]);
+  assert.deepEqual(flavorMatchNotes(e,'Spice'),[]);
+  const fruit=['pear','pears','pear-like','pear skin','blackberry','pineapple','fruitcake'];
+  const spice=['pepper','peppers','peppery','peppercorn','peppercorns','pepperiness','allspice','gingerbread'];
+  const positives=enrichEntry({name:'Synthetic actual fruit and spice',tasting:{flavor:[...fruit,...spice]}});
+  assert.deepEqual(flavorMatchNotes(positives,'Fruit').map(row=>row.note),fruit);
+  assert.deepEqual(flavorMatchNotes(positives,'Spice').map(row=>row.note),spice);
+});
+
+test('real flavor index retains only genuine fruit and spice evidence when mint is recorded',async()=>{
+  const {flavorMatchNotes}=await import('../js/catalog.js');
+  for(const entry of entries){
+    assert.ok(flavorMatchNotes(entry,'Fruit').every(row=>!/^spearmint$/i.test(row.note)),entry.name);
+    assert.ok(flavorMatchNotes(entry,'Spice').every(row=>!/^peppermint$/i.test(row.note)),entry.name);
+  }
+  for(const id of ['redemption-rye','suntory-toki','branca-menta','fernet-branca']){
+    const entry=find(id);
+    assert.ok(entry,id);assert.ok(entry._flavors.includes('Herbal'),id);
+    assert.ok(!filterCatalog(entries,{...base,flavor:id==='redemption-rye'?'Fruit':'Spice'}).some(row=>row.id===id),id);
+  }
+  assert.ok(flavorMatchNotes(find('siete-leguas-blanco'),'Fruit').some(row=>row.note==='pear'));
 });

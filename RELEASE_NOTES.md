@@ -1,6 +1,12 @@
-# December 24, 2026 · cycle 77 (candidate)
+# December 24, 2026 · cycle 78 (candidate)
 
-Mobile navigation: actual 320px viewport showed unnecessary horizontal scrolling (265px client width, 447px content) in HoneyDew's profile breadcrumb. Both mobile breadcrumb trails now wrap, and only the duplicate current-profile name is visually concealed on narrow screens; full title, semantic current label and ancestor links remain. Existing test-only fixture now offers 568/720/844px heights and reports available profile reading height. No beverage/menu/recipe changes. This is a local candidate until CI and live verification.
+Flavor evidence accuracy: spearmint falsely matched “pear” and peppermint falsely matched “pepper.” Live Redemption Rye's Fruit match explicitly quoted spearmint. Whole-word common inflections retain genuine pears and peppers, including peppercorns, while retaining mint notes under Herbal and exact broad-search text. Whole-catalog index diff: 10 misleading note matches removed, zero added; 4 fewer falsely classified drink/theme relationships. Unchanged catalog, tasting claims, sources, recipes and pairings. Two new regression tests. Candidate until CI and live validation.
+
+---
+
+# December 24, 2026 · cycle 77 (published)
+
+Mobile navigation: actual 320px viewport showed unnecessary horizontal scrolling (265px client width, 447px content) in HoneyDew's profile breadcrumb. Both mobile breadcrumb trails now wrap, and only the duplicate current-profile name is visually concealed on narrow screens; full title, semantic current label and ancestor links remain. Existing test-only fixture now offers 568/720/844px heights and reports available profile reading height. No beverage/menu/recipe changes. PR #20 main `1f2c46b7`, 341 tests, Node 22/24 CI, Pages 51676354969 and 11 live paths verified. Actual desktop Chrome HoneyDew list 265/447→265/265px (no sideways scrolling), 50→44px height, three 44px links. 320×568 section chooser and nested return worked; 390×844 and 768×844 had no measured overflow. Desktop full current crumb remains visible. No physical phone or VoiceOver claim.
 
 ---
 

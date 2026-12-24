@@ -333,3 +333,8 @@ A test-only responsive fixture (PR #18; 336 tests; no product-runtime change) ex
 ### Improvement cycle 77: mobile breadcrumb reflow (candidate)
 
 Actual Chrome narrow profile had a 265px breadcrumb list with 447px scroll content for HoneyDew, duplicating the full header name and adding an unnecessary horizontal scrollbar. Restore wrapping to both mobile trails, visually conceal only the profile's current-name crumb while preserving exact semantic label and heading, and retain 44px link heights. Extend the test-only fixture to 568/720/844px heights with remaining reader-height and nested-navigation diagnostics and versioned probe import. Two failing tests reproduced CSS and missing fixture capabilities, then passed. No change to route, profile title, desktop navigation or data. Actual after-deploy geometry and short viewport remain to be verified.
+
+
+### Improvement cycle 78: mint compound false positives (candidate)
+
+Audit the entire current flavor index; actual live Redemption Rye fruit result falsely displayed spearmint. The regex found embedded pear and pepper in spearmint/peppermint. Boundary-aware explicit inflections preserve genuine pear, pear-like, peppers, peppery, peppercorn(s), and existing berry, fruitcake, allspice/gingerbread matches. Compared exact full before/after note-match sets against main: ten false mint rows removed, zero new or unrelated changed rows; four false theme memberships removed, legitimate Fruit and Herbal retained. Two red-to-green tests and exact expected counts corrected based on measured full dataset. No database or source changes.
