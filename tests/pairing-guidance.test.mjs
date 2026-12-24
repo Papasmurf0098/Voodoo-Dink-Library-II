@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { pairingGuidance, profileGuidance } from '../js/pairing-guidance.js';
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
@@ -30,8 +31,13 @@ test('category evidence covers each record once and recipe corrections stay expl
     const evidence = read(`../audits/2026-10-03/${category}-review.json`);
     return Array.isArray(evidence) ? evidence : evidence.entries || evidence.records || evidence.profiles;
   });
-  assert.equal(reviewed.length, entries.length);
-  assert.deepEqual(new Set(reviewed.map(row => row.id)), new Set(entries.map(entry => entry.id)));
+  const ledger = read('../audits/recursive-review.json');
+  const added = new Set(ledger.reviews.filter(row=>row.outcome==='added').map(row=>row.id));
+  const baseline = entries.filter(entry=>!added.has(entry.id));
+  assert.equal(reviewed.length, ledger.baselineRecords);
+  assert.equal(baseline.length, ledger.baselineRecords);
+  assert.deepEqual(new Set(reviewed.map(row => row.id)), new Set(baseline.map(entry => entry.id)));
+  assert.equal(added.size + baseline.length, entries.length);
   assert.ok(!get('lavender-love').ingredients.includes('edible rose'));
   assert.ok(get('pimp-chalice').ingredients.some(ingredient => /yuzu/i.test(ingredient)));
   assert.ok(!get('pimp-chalice').ingredients.some(ingredient => /bergamot/i.test(ingredient)));
@@ -66,5 +72,120 @@ test('corrected tasting and pairing claims do not regress', () => {
     assert.doesNotMatch(pair.reason, /honey butter and honey butter|its drier finish|its lighter tannin profile/);
   }
   for (const id of ['meiomi', 'belle-glos-clark-telephone']) assert.ok(get(id).pairings.restaurant.some((pair) => pair.dishId === 'roast-chicken'));
-  assert.equal(entries.filter((entry) => !entry.duplicateOf && !entry.pairings.restaurant.length).length, 11);
+  assert.equal(entries.filter((entry) => !entry.duplicateOf && !entry.pairings.restaurant.length).length, 12);
+});
+
+test('dish starting examples diversify actual listed, source-backed pairings without ranking or duplicate reasons',async()=>{
+  const {pairingExamples}=await import('../js/pairing-guidance.js');
+  const distinct=entries.filter(e=>!e.duplicateOf);
+  const examples=pairingExamples(distinct,'roast-chicken');
+  assert.equal(examples.length,5);
+  assert.deepEqual(new Set(examples.map(x=>x.style)),new Set(['Non-alcoholic menu option','Wine','Beer / ready-to-drink','Cocktail','Whiskey / spirit']));
+  assert.equal(new Set(examples.map(x=>x.pair.reason)).size,5);
+  for(const {entry,pair} of examples){
+    assert.equal(entry.menu.status,'listed');
+    assert.ok(['High','Medium'].includes(entry.research.confidence));
+    assert.doesNotMatch(entry.research.flavorCheck.status,/unresolved|partial/i);
+    assert.equal(pair,entry.pairings.restaurant.find(x=>x.dishId==='roast-chicken'));
+  }
+  const whiskey=pairingExamples(distinct.filter(e=>e.family==='Whiskey'),'roast-chicken');
+  assert.equal(whiskey.length,5);
+  assert.equal(new Set(whiskey.map(x=>x.pair.reason)).size,5);
+  assert.ok(whiskey.every(x=>x.entry.family==='Whiskey'));
+  assert.ok(new Set(whiskey.map(x=>x.entry.category)).size>1);
+  assert.equal(pairingExamples(distinct,'gumbo').length,3);
+  assert.equal(pairingExamples(distinct,'unknown').length,0);
+  assert.deepEqual(pairingExamples([...distinct].reverse(),'roast-chicken').map(x=>x.entry.id),examples.map(x=>x.entry.id));
+});
+
+test('dish example shortlist does not fill a diverse selection with repeated same-category alternatives',async()=>{
+  const {pairingExamples}=await import('../js/pairing-guidance.js');
+  const picks=pairingExamples(entries,'redfish');
+  assert.ok(picks.some(x=>x.entry.family==='Wine'));
+  assert.ok(picks.some(x=>x.entry.family==='Beer'));
+  assert.ok(picks.filter(x=>x.entry.category==='Gin').length<=2);
+});
+
+test('added dish suggestions preserve the exact original audit relationships and have independent editorial evidence',()=>{
+  const expansion=read('../audits/pairing-expansion-2026-12-23.json');
+  const ledger=read('../audits/recursive-review.json');
+  const baseline=new Map(ledger.reviews.map(row=>[row.id,row.after.pairings.restaurant]));
+  const wave2=read('../audits/pairing-expansion-2026-12-23-wave2.json');
+  const wave3=read('../audits/pairing-expansion-2026-12-24-rockefeller.json');
+  assert.equal(createHash('sha256').update(readFileSync(new URL('../audits/pairing-expansion-2026-12-23.json',import.meta.url))).digest('hex'),'9ed782555ae6a168fa63c95b8068db75586f18c3ec9b53a8f3ad1c888cd6b234');
+  const newPairs=entries.flatMap(entry=>entry.pairings.restaurant.filter(pair=>pair.editorialReview).map(pair=>({drinkId:entry.id,pair})));
+  assert.equal(expansion.baselinePairings,696);
+  assert.equal(expansion.addedPairings,10);
+  assert.equal(wave2.baselinePairings,706);
+  assert.equal(wave2.addedPairings,10);
+  assert.equal(wave2.activePairings,716);
+  assert.equal(wave3.baselinePairings,716);
+  assert.equal(wave3.addedPairings,2);
+  assert.equal(wave3.activePairings,718);
+  assert.equal(newPairs.length,22);
+  for(const entry of entries) assert.deepEqual(entry.pairings.restaurant.filter(pair=>!pair.editorialReview),baseline.get(entry.id),entry.id);
+  assert.deepEqual(new Set([...expansion.additions,...wave2.additions,...wave3.additions].map(row=>row.drinkId+'|'+row.pair.dishId)),new Set(newPairs.map(row=>row.drinkId+'|'+row.pair.dishId)));
+  for(const row of expansion.additions){
+    const entry=get(row.drinkId);
+    const pair=entry.pairings.restaurant.find(p=>p.dishId===row.pair.dishId);
+    assert.deepEqual(pair,row.pair);
+    assert.equal(row.before,null);
+    assert.equal(pair.conditional,true);
+    assert.equal(pair.editorialReview.checkedAt,'2026-12-23');
+    assert.match(pair.editorialReview.scope,/not.*tested/i);
+    assert.ok(entry.research.flavorCheck.evidenceUrls.includes(pair.editorialReview.drinkSourceUrl));
+    assert.equal(pair.editorialReview.foodSourceUrl,'https://voodoobayou.com/menu/');
+    assert.ok(pair.editorialReview.drinkFacts && pair.editorialReview.dishFacts);
+    assert.equal(entry.menu.status,'listed');
+    assert.ok(['High','Medium'].includes(entry.research.confidence));
+    assert.doesNotMatch(entry.research.flavorCheck.status,/unresolved|partial/i);
+  }
+  for(const row of wave2.additions){
+    const entry=get(row.drinkId);
+    const pair=entry.pairings.restaurant.find(p=>p.dishId===row.pair.dishId);
+    assert.deepEqual(pair,row.pair);
+    assert.equal(row.before,null);
+    assert.equal(pair.conditional,true);
+    assert.equal(pair.editorialReview.checkedAt,'2026-12-23');
+    assert.match(pair.editorialReview.scope,/not.*tested/i);
+    assert.ok(entry.research.flavorCheck.evidenceUrls.includes(pair.editorialReview.drinkSourceUrl));
+    assert.equal(pair.editorialReview.foodSourceUrl,'https://voodoobayou.com/menu/');
+    assert.ok(pair.editorialReview.drinkFacts && pair.editorialReview.dishFacts);
+    assert.equal(entry.menu.status,'listed');
+    if(entry.id==='aqua-panna'){assert.match(entry.research.flavorCheck.status,/partial/);assert.match(pair.editorialReview.drinkFacts,/still spring water/i);assert.match(pair.editorialReview.scope,/no new sensory/i);}
+    else assert.doesNotMatch(entry.research.flavorCheck.status,/unresolved|partial/i);
+  }
+  for(const dish of ['bbq-shrimp','caesar','cajun-crab-hushpuppies','salmon-tartare','carbonara','biscuits','gumbo','etouffee','jambalaya','holy-sunday']){
+    assert.equal(entries.filter(e=>!e.duplicateOf&&e.pairings.restaurant.some(p=>p.dishId===dish)).length,3,dish);
+  }
+});
+
+test('all formerly singleton dishes have a menu non-alcoholic alternative, with new spicy-dish cautions',()=>{
+  for(const id of ['biscuits','gumbo','etouffee','jambalaya','holy-sunday']){
+    const options=entries.filter(e=>!e.duplicateOf&&e.pairings.restaurant.some(p=>p.dishId===id));
+    assert.equal(options.length,3);
+    assert.ok(options.some(e=>['Mocktail','Soft Drink','Water'].includes(e.family)));
+  }
+  const amber=entries.find(e=>e.name==='Spearfish Amber');
+  assert.match(pairingGuidance(amber,amber.pairings.restaurant.find(p=>p.dishId==='jambalaya')).join(' '),/may intensify.*chile heat/i);
+  const biscuit=get('taittinger');
+  assert.match(pairingGuidance(biscuit,biscuit.pairings.restaurant.find(p=>p.dishId==='biscuits')).join(' '),/may intensify.*chile heat/i);
+});
+
+test('Rockefeller suggestions are separately source-qualified, not inherited chili-butter matches',()=>{
+  const matches=entries.filter(entry=>!entry.duplicateOf&&entry.pairings.restaurant.some(pair=>pair.dishId==='oysters-rockefeller'));
+  assert.deepEqual(matches.map(entry=>entry.id).sort(),['laurent-perrier-brut-champagne','santa-margherita']);
+  const ledger=read('../audits/pairing-expansion-2026-12-24-rockefeller.json');
+  assert.equal(ledger.baselinePairings,716);assert.equal(ledger.activePairings,718);
+  for(const entry of matches){
+    const pair=entry.pairings.restaurant.find(p=>p.dishId==='oysters-rockefeller');
+    assert.equal(pair.conditional,true);
+    assert.equal(pair.editorialReview.checkedAt,'2026-12-24');
+    assert.match(pair.editorialReview.dishFacts,/garlic bread.*topping not specified/i);
+    assert.match(pair.reason,/topping/i);
+    assert.doesNotMatch(pair.reason,/chili butter|spinach|bacon|lemon juice|vinegar/i);
+    assert.match(pair.editorialReview.scope,/not a tested pairing/i);
+    assert.ok(entry.research.flavorCheck.evidenceUrls.includes(pair.editorialReview.drinkSourceUrl));
+    assert.deepEqual(pair,ledger.additions.find(row=>row.drinkId===entry.id).pair);
+  }
 });

@@ -1,0 +1,289 @@
+{
+  "environment": "Local Node 24/jsdom simulation with actual 359 visible profiles, warmed, no network or native-device timing",
+  "baseline": {
+    "revision": "793009a407396f3096902736e7805402f9fb0180",
+    "changedSelection": {
+      "interactions": 13,
+      "samples": 7,
+      "median": {
+        "totalMs": 668.39,
+        "filterCalls": 52,
+        "filterMs": 10.19,
+        "studyCalls": 2211,
+        "studyPartitions": 2211,
+        "deckMutations": 13
+      },
+      "samplesRaw": [
+        {
+          "totalMs": 768.7805349999999,
+          "filterCalls": 52,
+          "filterMs": 13.9267170000021,
+          "studyCalls": 2211,
+          "studyPartitions": 2211,
+          "deckMutations": 13
+        },
+        {
+          "totalMs": 668.3893509999998,
+          "filterCalls": 52,
+          "filterMs": 10.187785999999505,
+          "studyCalls": 2211,
+          "studyPartitions": 2211,
+          "deckMutations": 13
+        },
+        {
+          "totalMs": 605.2892939999992,
+          "filterCalls": 52,
+          "filterMs": 8.40136899999743,
+          "studyCalls": 2211,
+          "studyPartitions": 2211,
+          "deckMutations": 13
+        },
+        {
+          "totalMs": 719.9221899999993,
+          "filterCalls": 52,
+          "filterMs": 7.88941800000066,
+          "studyCalls": 2211,
+          "studyPartitions": 2211,
+          "deckMutations": 13
+        },
+        {
+          "totalMs": 601.2048160000004,
+          "filterCalls": 52,
+          "filterMs": 8.56985700000132,
+          "studyCalls": 2211,
+          "studyPartitions": 2211,
+          "deckMutations": 13
+        },
+        {
+          "totalMs": 674.5437979999997,
+          "filterCalls": 52,
+          "filterMs": 10.482756000001245,
+          "studyCalls": 2211,
+          "studyPartitions": 2211,
+          "deckMutations": 13
+        },
+        {
+          "totalMs": 587.6442170000009,
+          "filterCalls": 52,
+          "filterMs": 24.78659699999571,
+          "studyCalls": 2211,
+          "studyPartitions": 2211,
+          "deckMutations": 13
+        }
+      ]
+    },
+    "stableSelection": {
+      "interactions": 10,
+      "samples": 7,
+      "median": {
+        "totalMs": 415.17,
+        "filterCalls": 40,
+        "filterMs": 8.27,
+        "studyCalls": 3100,
+        "studyPartitions": 3100,
+        "deckMutations": 10
+      },
+      "samplesRaw": [
+        {
+          "totalMs": 476.4790410000005,
+          "filterCalls": 40,
+          "filterMs": 9.210583999994924,
+          "studyCalls": 3100,
+          "studyPartitions": 3100,
+          "deckMutations": 10
+        },
+        {
+          "totalMs": 415.1678469999988,
+          "filterCalls": 40,
+          "filterMs": 8.163985000001048,
+          "studyCalls": 3100,
+          "studyPartitions": 3100,
+          "deckMutations": 10
+        },
+        {
+          "totalMs": 425.02723200000037,
+          "filterCalls": 40,
+          "filterMs": 8.274343999995835,
+          "studyCalls": 3100,
+          "studyPartitions": 3100,
+          "deckMutations": 10
+        },
+        {
+          "totalMs": 408.5709289999995,
+          "filterCalls": 40,
+          "filterMs": 8.00879900000109,
+          "studyCalls": 3100,
+          "studyPartitions": 3100,
+          "deckMutations": 10
+        },
+        {
+          "totalMs": 415.0928810000005,
+          "filterCalls": 40,
+          "filterMs": 8.9094150000019,
+          "studyCalls": 3100,
+          "studyPartitions": 3100,
+          "deckMutations": 10
+        },
+        {
+          "totalMs": 409.8853589999999,
+          "filterCalls": 40,
+          "filterMs": 8.026072999999087,
+          "studyCalls": 3100,
+          "studyPartitions": 3100,
+          "deckMutations": 10
+        },
+        {
+          "totalMs": 482.51994299999933,
+          "filterCalls": 40,
+          "filterMs": 8.973461000001407,
+          "studyCalls": 3100,
+          "studyPartitions": 3100,
+          "deckMutations": 10
+        }
+      ]
+    }
+  },
+  "working": {
+    "revision": "cycle 10 tested working tree (before commit)",
+    "changedSelection": {
+      "interactions": 13,
+      "samples": 7,
+      "median": {
+        "totalMs": 458.35,
+        "filterCalls": 13,
+        "filterMs": 2.58,
+        "studyCalls": 2211,
+        "studyPartitions": 0,
+        "deckMutations": 12
+      },
+      "samplesRaw": [
+        {
+          "totalMs": 491.5536109999998,
+          "filterCalls": 13,
+          "filterMs": 2.842436999998881,
+          "studyCalls": 2211,
+          "studyPartitions": 0,
+          "deckMutations": 12
+        },
+        {
+          "totalMs": 429.72358299999996,
+          "filterCalls": 13,
+          "filterMs": 3.4910970000000816,
+          "studyCalls": 2211,
+          "studyPartitions": 0,
+          "deckMutations": 12
+        },
+        {
+          "totalMs": 457.21656600000006,
+          "filterCalls": 13,
+          "filterMs": 2.5833599999996295,
+          "studyCalls": 2211,
+          "studyPartitions": 0,
+          "deckMutations": 12
+        },
+        {
+          "totalMs": 458.34799999999996,
+          "filterCalls": 13,
+          "filterMs": 2.4102440000010574,
+          "studyCalls": 2211,
+          "studyPartitions": 0,
+          "deckMutations": 12
+        },
+        {
+          "totalMs": 460.97781100000066,
+          "filterCalls": 13,
+          "filterMs": 2.690100999999231,
+          "studyCalls": 2211,
+          "studyPartitions": 0,
+          "deckMutations": 12
+        },
+        {
+          "totalMs": 445.58565199999975,
+          "filterCalls": 13,
+          "filterMs": 2.2730879999990066,
+          "studyCalls": 2211,
+          "studyPartitions": 0,
+          "deckMutations": 12
+        },
+        {
+          "totalMs": 475.84904599999936,
+          "filterCalls": 13,
+          "filterMs": 2.342937000001257,
+          "studyCalls": 2211,
+          "studyPartitions": 0,
+          "deckMutations": 12
+        }
+      ]
+    },
+    "stableSelection": {
+      "interactions": 10,
+      "samples": 7,
+      "median": {
+        "totalMs": 130.67,
+        "filterCalls": 10,
+        "filterMs": 1.69,
+        "studyCalls": 3100,
+        "studyPartitions": 0,
+        "deckMutations": 0
+      },
+      "samplesRaw": [
+        {
+          "totalMs": 163.39065799999935,
+          "filterCalls": 10,
+          "filterMs": 1.6887549999983094,
+          "studyCalls": 3100,
+          "studyPartitions": 0,
+          "deckMutations": 0
+        },
+        {
+          "totalMs": 131.6558930000001,
+          "filterCalls": 10,
+          "filterMs": 1.917594000000463,
+          "studyCalls": 3100,
+          "studyPartitions": 0,
+          "deckMutations": 0
+        },
+        {
+          "totalMs": 142.56164399999943,
+          "filterCalls": 10,
+          "filterMs": 1.7724840000000768,
+          "studyCalls": 3100,
+          "studyPartitions": 0,
+          "deckMutations": 0
+        },
+        {
+          "totalMs": 124.26215400000001,
+          "filterCalls": 10,
+          "filterMs": 1.5985280000013518,
+          "studyCalls": 3100,
+          "studyPartitions": 0,
+          "deckMutations": 0
+        },
+        {
+          "totalMs": 126.01314000000002,
+          "filterCalls": 10,
+          "filterMs": 1.6072500000000218,
+          "studyCalls": 3100,
+          "studyPartitions": 0,
+          "deckMutations": 0
+        },
+        {
+          "totalMs": 130.6749949999994,
+          "filterCalls": 10,
+          "filterMs": 1.9278749999984939,
+          "studyCalls": 3100,
+          "studyPartitions": 0,
+          "deckMutations": 0
+        },
+        {
+          "totalMs": 125.33655700000054,
+          "filterCalls": 10,
+          "filterMs": 1.6732959999990271,
+          "studyCalls": 3100,
+          "studyPartitions": 0,
+          "deckMutations": 0
+        }
+      ]
+    }
+  }
+}

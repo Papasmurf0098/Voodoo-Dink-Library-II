@@ -1,29 +1,27 @@
 {
   "checkedAt": "2026-10-03",
-  "scope": "Every record evaluated in category reviews. Source accessibility, reference release and recipe evidence vary; this is not a firsthand tasting or venue inventory verification. See audits/2026-10-03 for per-record evidence and limitations.",
+  "scope": "The October category review covers the 359-record historical baseline. Active profiles include separately documented post-baseline additions. Reference and ingredient evidence vary; not firsthand tasting or venue inventory verification.",
   "venueScope": "Drink source checks do not certify inventory. Corn Ribs components freshly corrected; other food item evidence dates are preserved.",
   "counts": {
-    "records": 359,
-    "distinctProfiles": 358,
-    "pairings": 696,
-    "unpaired": 11,
+    "records": 360,
+    "distinctProfiles": 359,
+    "pairings": 718,
+    "unpaired": 12,
     "lowConfidenceProfiles": 35,
-    "evaluatedRecords": 359,
+    "evaluatedRecords": 360,
     "evidenceStatuses": {
-      "primary-reference-reverified": 174,
+      "primary-reference-reverified": 188,
       "independently-reverified-reference": 51,
-      "conditional-reference-reverified": 48,
-      "source-checked-identity-unresolved": 3,
+      "conditional-reference-reverified": 52,
+      "source-checked-identity-unresolved": 5,
       "unresolved-identity-or-composition": 7,
-      "conditional-reference-reviewed": 13,
-      "source-checked-partial-reference": 9,
+      "conditional-reference-reviewed": 1,
+      "source-checked-partial-reference": 11,
       "conditional-expression-reference": 1,
       "primary-reference-identity-unresolved": 3,
-      "primary-indexed-reference": 1,
       "reference-reverified": 3,
       "recipe-and-menu-source-check": 25,
-      "menu-source-check": 8,
-      "primary-reference-reviewed": 11,
+      "menu-source-check": 11,
       "recipe-reviewed-conditional": 2
     }
   },
@@ -2165,7 +2163,7 @@
         "Retained directly reviewed sample notes; primary source corroborates French oak, caramel, baking spice and vanilla. Not Cask Strength."
       ],
       "pairingCount": 2,
-      "pairingCautionCount": 2,
+      "pairingCautionCount": 3,
       "openQuestions": [
         "Venue bottle and lot not inspected; reference is not venue tasting."
       ]
@@ -3728,17 +3726,14 @@
       "id": "laurent-perrier-brut-champagne",
       "duplicateOf": null,
       "flavorEvidence": "primary-reference-reverified",
-      "evidenceBasis": "Product-specific reference",
+      "evidenceBasis": "NV La Cuvée producer reference",
       "corrections": [
-        "tasting.flavor",
-        "tasting.finish",
-        "pairings.restaurant reasons"
+        "Producer confirms citrus and white blossoms aroma, vine peach and white fruits palate, persistent mousse and fruit-forward close."
       ],
-      "pairingCount": 2,
-      "pairingCautionCount": 2,
+      "pairingCount": 4,
+      "pairingCautionCount": 4,
       "openQuestions": [
-        "Venue vintage/release and bottle identity not independently confirmed; reference only.",
-        "Confirm venue cuvée and vintage; reference vintages are not bottle verification."
+        "Venue vintage, label and release unknown; reference only. No venue strength assigned."
       ]
     },
     {
@@ -3763,374 +3758,280 @@
       "id": "perrier-jouet",
       "duplicateOf": null,
       "flavorEvidence": "primary-reference-reverified",
-      "evidenceBasis": "Product-specific reference",
+      "evidenceBasis": "Grand Brut NV producer reference",
       "corrections": [
-        "tasting.aroma",
-        "tasting.flavor",
-        "tasting.body",
-        "tasting.finish",
-        "pairings.restaurant reasons"
+        "Producer confirms floral-fresh fruit nose with brioche and vanilla, crisp light palate, supple structured texture and lingering rich finish."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 2,
       "openQuestions": [
-        "Venue vintage/release and bottle identity not independently confirmed; reference only.",
-        "Confirm venue cuvée and vintage; reference vintages are not bottle verification."
+        "Venue vintage, label and release unknown; reference only. No venue strength assigned."
       ]
     },
     {
       "id": "taittinger",
       "duplicateOf": null,
       "flavorEvidence": "primary-reference-reverified",
-      "evidenceBasis": "Product-specific reference",
+      "evidenceBasis": "Brut Réserve NV technical-sheet reference",
       "corrections": [
-        "tasting.aroma",
-        "tasting.flavor",
-        "tasting.body",
-        "tasting.finish",
-        "pairings.restaurant reasons"
+        "Producer PDF lists dosage and assemblage but venue bottle unknown. Clarified specifically full-bodied finish, not a claim about the initial palate; sheet recommends deviled eggs generally."
       ],
-      "pairingCount": 2,
-      "pairingCautionCount": 2,
+      "pairingCount": 4,
+      "pairingCautionCount": 5,
       "openQuestions": [
-        "Venue vintage/release and bottle identity not independently confirmed; reference only.",
-        "Confirm venue cuvée and vintage; reference vintages are not bottle verification."
+        "Venue vintage, label and release unknown; reference only. No venue strength assigned."
       ]
     },
     {
       "id": "veuve-clicquot-yellow-label",
       "duplicateOf": null,
       "flavorEvidence": "primary-reference-reverified",
-      "evidenceBasis": "Product-specific reference",
+      "evidenceBasis": "Yellow Label Brut NV producer reference",
       "corrections": [
-        "tasting.aroma",
-        "tasting.flavor",
-        "tasting.finish",
-        "pairings.restaurant reasons"
+        "Producer confirms pear/apple/peach/citrus/brioche aroma, pear/peach/pastry/dried fruit flavor and persistent effervescence; core note does not state finish length."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 2,
       "openQuestions": [
-        "Venue vintage/release and bottle identity not independently confirmed; reference only.",
-        "Confirm venue cuvée and vintage; reference vintages are not bottle verification."
+        "Venue vintage, label and release unknown; reference only. No venue strength assigned."
       ]
     },
     {
       "id": "veuve-clicquot-rose",
       "duplicateOf": null,
       "flavorEvidence": "primary-reference-reverified",
-      "evidenceBasis": "Product-specific reference",
+      "evidenceBasis": "Brut Rosé NV producer reference",
       "corrections": [
-        "tasting.aroma",
-        "tasting.flavor",
-        "tasting.body",
-        "tasting.finish",
-        "pairings.restaurant reasons"
+        "Producer confirms expanded aromatic spectrum; the palate stays red-fruit and pastry-led, not every aroma transposed to flavor."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 2,
       "openQuestions": [
-        "Venue vintage/release and bottle identity not independently confirmed; reference only.",
-        "Confirm venue cuvée and vintage; reference vintages are not bottle verification."
+        "Venue vintage, label and release unknown; reference only. No venue strength assigned."
       ]
     },
     {
       "id": "laurent-perrier-rose-brut",
       "duplicateOf": null,
       "flavorEvidence": "primary-reference-reverified",
-      "evidenceBasis": "Product-specific reference",
+      "evidenceBasis": "Cuvée Rosé NV producer reference",
       "corrections": [
-        "tasting.aroma",
-        "tasting.flavor",
-        "tasting.finish",
-        "pairings.restaurant reasons"
+        "Producer confirms raspberry, redcurrant, strawberry, black-cherry aroma and red-berry palate, fresh attack and supple texture; no distinct finish specified."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 2,
       "openQuestions": [
-        "Venue vintage/release and bottle identity not independently confirmed; reference only.",
-        "Confirm venue cuvée and vintage; reference vintages are not bottle verification."
+        "Venue vintage, label and release unknown; reference only. No venue strength assigned."
       ]
     },
     {
       "id": "moet-chandon",
       "duplicateOf": null,
       "flavorEvidence": "primary-reference-reverified",
-      "evidenceBasis": "Product-specific reference",
+      "evidenceBasis": "Brut Impérial NV producer reference",
       "corrections": [
-        "tasting.aroma",
-        "tasting.flavor",
-        "tasting.body",
-        "tasting.finish",
-        "pairings.restaurant reasons"
+        "Producer explicitly includes mineral aromatic nuance; restored missing note and kept white fruit, citrus and gooseberry as palate cues."
       ],
-      "pairingCount": 2,
-      "pairingCautionCount": 2,
+      "pairingCount": 3,
+      "pairingCautionCount": 3,
       "openQuestions": [
-        "Venue vintage/release and bottle identity not independently confirmed; reference only.",
-        "Confirm venue cuvée and vintage; reference vintages are not bottle verification."
+        "Venue vintage, label and release unknown; reference only. No venue strength assigned."
       ]
     },
     {
       "id": "thomas-schmitt",
       "duplicateOf": null,
       "flavorEvidence": "primary-reference-identity-unresolved",
-      "evidenceBasis": "Product-specific reference",
+      "evidenceBasis": "Conditional Thomas Schmitt estate QbA reference",
       "corrections": [
-        "tasting.aroma",
-        "tasting.flavor",
-        "tasting.body",
-        "tasting.finish",
-        "pairings.restaurant reasons"
+        "Producer distinguishes QbA restrained sweetness and crisp acidity, Dry fruit-led clean finish, and Kabinett pleasant sweetness. Exact label remains unresolved. Existing conditional pairings remain appropriate only for QbA."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 3,
       "openQuestions": [
-        "QbA, QbA Dry and Kabinett are distinct references; the broad menu name cannot establish sweetness.",
-        "Independent re-verification of the retained tasting evidence is outstanding.",
-        "Confirm venue cuvée and vintage; reference vintages are not bottle verification."
+        "Exact QbA, Dry, Kabinett or other Private Collection label required. The cited QbA reference cannot determine venue residual sugar or strength."
       ]
     },
     {
       "id": "fleurs-de-prairie",
       "duplicateOf": null,
-      "flavorEvidence": "primary-reference-reverified",
-      "evidenceBasis": "Product-specific reference",
+      "flavorEvidence": "conditional-reference-reverified",
+      "evidenceBasis": "2024 Languedoc Rosé blind-tasting reference",
       "corrections": [
-        "tasting.aroma",
-        "tasting.flavor",
-        "tasting.body",
-        "tasting.finish",
-        "pairings.restaurant reasons"
+        "Wine Enthusiast’s 2024 Languedoc blind tasting supports a specific, useful nose/palate reference. Deutsch brand page supports bright acidity but its general herb note is not conflated with vintage-specific tasting."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 2,
       "openQuestions": [
-        "Venue vintage/release and bottle identity not independently confirmed; reference only.",
-        "Confirm venue cuvée and vintage; reference vintages are not bottle verification."
+        "Venue appellation and vintage unknown; Côtes de Provence branded version also exists. 2024 Languedoc sensory reference only."
       ]
     },
     {
       "id": "whispering-angel",
       "duplicateOf": null,
       "flavorEvidence": "primary-reference-reverified",
-      "evidenceBasis": "Product-specific reference",
+      "evidenceBasis": "2024 Côtes de Provence reference (named independent critics in winery sheet)",
       "corrections": [
-        "tasting.aroma",
-        "tasting.flavor",
-        "tasting.body",
-        "pairings.restaurant reasons"
+        "Winery's 2024 vintage sheet republishes James Suckling’s nose/body and persistent finish plus Decanter competition's orange/grapefruit aroma and strawberry/lees palate. These are named reference tastings, not a venue pour."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 2,
       "openQuestions": [
-        "Venue vintage/release and bottle identity not independently confirmed; reference only.",
-        "Confirm venue cuvée and vintage; reference vintages are not bottle verification."
+        "Venue vintage unknown; notes refer to 2024 only."
       ]
     },
     {
       "id": "cave-de-lugny-les-charmes",
       "duplicateOf": null,
       "flavorEvidence": "primary-reference-reverified",
-      "evidenceBasis": "Product-specific reference",
+      "evidenceBasis": "Mâcon-Lugny Les Charmes producer reference",
       "corrections": [
-        "tasting.aroma",
-        "tasting.flavor",
-        "tasting.body",
-        "tasting.finish",
-        "pairings.restaurant reasons"
+        "Current French-language winery page confirms hazelnut, honey, acacia and citrus nose, broad and velvety gently spiced palate. Does not specify separate finish."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 2,
       "openQuestions": [
-        "Venue vintage/release and bottle identity not independently confirmed; reference only.",
-        "Confirm venue cuvée and vintage; reference vintages are not bottle verification."
+        "Venue vintage, label and release unknown; reference only. No venue strength assigned."
       ]
     },
     {
       "id": "proverb",
       "duplicateOf": null,
       "flavorEvidence": "primary-reference-reverified",
-      "evidenceBasis": "Product-specific reference",
+      "evidenceBasis": "2016 California Chardonnay producer presentation",
       "corrections": [
-        "tasting.aroma",
-        "tasting.flavor",
-        "tasting.body",
-        "tasting.finish",
-        "pairings.restaurant reasons"
+        "Historical 2016 Proverb-branded technical deck is available despite original page failure. It explicitly describes lively aroma and flavor plus expressive mouthfeel, but no specific weight or finish."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 2,
       "openQuestions": [
-        "Published note explicitly describes the 2016 vintage; it is a historical reference, not identification of the venue vintage.",
-        "Confirm venue cuvée and vintage; reference vintages are not bottle verification."
+        "Historical vintage reference only; venue vintage and exact ABV remain unknown."
       ]
     },
     {
       "id": "chalk-hill",
       "duplicateOf": null,
       "flavorEvidence": "primary-reference-identity-unresolved",
-      "evidenceBasis": "Product-specific reference",
+      "evidenceBasis": "Conditional 2024 Sonoma Coast Chardonnay technical reference",
       "corrections": [
-        "tasting.aroma",
-        "tasting.flavor",
-        "tasting.body",
-        "tasting.finish",
-        "pairings.restaurant reasons"
+        "Exact 2024 Sonoma Coast fact sheet confirms shared aroma/flavor notes, not separate stages. Current 2024 Estate Chardonnay is weightier and has a different flavor profile; do not conflate."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 2,
       "openQuestions": [
-        "Sonoma Coast 2024 is the reference only. Russian River, Sonoma Coast and Estate labels cannot be treated as interchangeable.",
-        "Independent re-verification of the retained tasting evidence is outstanding.",
-        "Confirm venue cuvée and vintage; reference vintages are not bottle verification."
+        "Menu does not establish Sonoma Coast vs Estate or other bottling. No venue vintage or strength assignment."
       ]
     },
     {
       "id": "barone-fini",
       "duplicateOf": null,
       "flavorEvidence": "primary-reference-identity-unresolved",
-      "evidenceBasis": "Product-specific reference",
+      "evidenceBasis": "Conditional Valdadige Pinot Grigio producer reference",
       "corrections": [
-        "tasting.flavor",
-        "tasting.body",
-        "tasting.finish",
-        "pairings.restaurant reasons"
+        "Producer page confirms Valdadige flowers/lemon on nose, honeydew/apple/mineral on palate and lingering crispness. Distinct Alto Adige has lychee and mountain herbs; retain conditional pairings."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 2,
       "openQuestions": [
-        "Producer offers both Valdadige and Alto Adige Pinot Grigio; confirm appellation before using these Valdadige notes.",
-        "Independent re-verification of the retained tasting evidence is outstanding.",
-        "Confirm venue cuvée and vintage; reference vintages are not bottle verification."
+        "Venue appellation not confirmed, Valdadige vs Alto Adige. No venue vintage/ABV."
       ]
     },
     {
       "id": "santa-margherita",
       "duplicateOf": null,
       "flavorEvidence": "primary-reference-reverified",
-      "evidenceBasis": "Product-specific reference",
+      "evidenceBasis": "Signature Pinot Grigio producer reference",
       "corrections": [
-        "tasting.aroma",
-        "tasting.flavor",
-        "tasting.body",
-        "tasting.finish",
-        "pairings.restaurant reasons"
+        "Producer confirms clean intense aroma with Golden Delicious apple, bright well-balanced dry palate. Does not assign specific palate fruit or finish length."
       ],
-      "pairingCount": 2,
-      "pairingCautionCount": 2,
+      "pairingCount": 6,
+      "pairingCautionCount": 6,
       "openQuestions": [
-        "Venue vintage/release and bottle identity not independently confirmed; reference only.",
-        "Confirm venue cuvée and vintage; reference vintages are not bottle verification."
+        "Venue vintage, label and release unknown; reference only. No venue strength assigned."
       ]
     },
     {
       "id": "kim-crawford",
       "duplicateOf": null,
       "flavorEvidence": "primary-reference-reverified",
-      "evidenceBasis": "Product-specific reference",
+      "evidenceBasis": "Marlborough Sauvignon Blanc winery product reference (vintage unspecified in sensory paragraph)",
       "corrections": [
-        "tasting.flavor",
-        "tasting.body",
-        "tasting.finish",
-        "pairings.restaurant reasons"
+        "Verified distinct nose and palate, acidity and long finish; 2024 award does not identify vintage of sensory notes."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 3,
       "openQuestions": [
-        "Venue vintage/release and bottle identity not independently confirmed; reference only.",
-        "Confirm venue cuvée and vintage; reference vintages are not bottle verification."
+        "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
       ]
     },
     {
       "id": "wither-hills",
       "duplicateOf": null,
       "flavorEvidence": "primary-reference-reverified",
-      "evidenceBasis": "Product-specific reference",
+      "evidenceBasis": "Wairau Valley Sauvignon Blanc producer product reference, vintage unspecified",
       "corrections": [
-        "tasting.aroma",
-        "tasting.flavor",
-        "tasting.body",
-        "tasting.finish",
-        "pairings.restaurant reasons"
+        "Fresh producer page confirms citrus palate, guava and greens nose, textual acidity, without separate finish."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 4,
       "openQuestions": [
-        "Venue vintage/release and bottle identity not independently confirmed; reference only.",
-        "Confirm venue cuvée and vintage; reference vintages are not bottle verification."
+        "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
       ]
     },
     {
       "id": "far-niente",
       "duplicateOf": null,
-      "flavorEvidence": "primary-indexed-reference",
-      "evidenceBasis": "Product-specific reference",
+      "flavorEvidence": "primary-reference-reverified",
+      "evidenceBasis": "2020 Far Niente Estate Bottled Napa Valley Chardonnay",
       "corrections": [
-        "tasting.finish",
-        "pairings.restaurant reasons"
+        "Current 2020 estate page indexed exact notes, corroborated by dated winery description carried in wine review. No venue vintage or strength inference."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 2,
       "openQuestions": [
-        "Producer note is explicitly 2020; direct page rendered incompletely. Indexed primary text supports the historical reference, not venue vintage.",
-        "Confirm venue cuvée and vintage; reference vintages are not bottle verification."
+        "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
       ]
     },
     {
       "id": "mannequin",
       "duplicateOf": null,
       "flavorEvidence": "primary-reference-reverified",
-      "evidenceBasis": "Product-specific reference",
+      "evidenceBasis": "2022 Orin Swift Mannequin Chardonnay",
       "corrections": [
-        "tasting.aroma",
-        "tasting.flavor",
-        "tasting.body",
-        "tasting.finish",
-        "pairings.restaurant reasons"
+        "Exact 2022 winery product page available, verifies palate, texture and toffee finish. Removed repeated vintage qualifier from active descriptors; visible in scope."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 2,
       "openQuestions": [
-        "Explicit 2022 Chardonnay reference. Venue vintage and white-blend versus Chardonnay label remain unconfirmed.",
-        "Confirm venue cuvée and vintage; reference vintages are not bottle verification."
+        "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
       ]
     },
     {
       "id": "beeker",
       "duplicateOf": null,
       "flavorEvidence": "primary-reference-reverified",
-      "evidenceBasis": "Product-specific reference",
+      "evidenceBasis": "The Seeker French Vin de Pays Pinot Noir producer reference",
       "corrections": [
-        "tasting.flavor",
-        "tasting.body",
-        "tasting.finish",
-        "pairings.restaurant reasons"
+        "Producer describes overall red fruit and spice and specifically cherry, earth and spice flavor, but no separate nose descriptors; avoid assigning those into both stages."
       ],
-      "pairingCount": 2,
-      "pairingCautionCount": 2,
+      "pairingCount": 3,
+      "pairingCautionCount": 3,
       "openQuestions": [
-        "Venue vintage/release and bottle identity not independently confirmed; reference only.",
-        "Confirm venue cuvée and vintage; reference vintages are not bottle verification."
+        "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
       ]
     },
     {
       "id": "meiomi",
       "duplicateOf": null,
       "flavorEvidence": "primary-reference-reverified",
-      "evidenceBasis": "Product-specific reference",
+      "evidenceBasis": "2017 Meiomi Pinot Noir winery-branded technical sheet",
       "corrections": [
-        "tasting.aroma",
-        "tasting.flavor",
-        "tasting.body",
-        "tasting.finish",
-        "pairings.restaurant reasons"
+        "Exact 2017 technical sheet confirms staged aromas, palate and texture. No separate finish; no current venue vintage or strength inference."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 2,
       "openQuestions": [
-        "Producer-authored 2017 sheet hosted by a distributor; historical reference only. Current brand page returned an age gate.",
-        "Confirm venue cuvée and vintage; reference vintages are not bottle verification."
+        "Venue vintage not identified; 2017 historical reference only."
       ]
     },
     {
@@ -4212,38 +4113,28 @@
       "id": "8-years-in-the-desert",
       "duplicateOf": null,
       "flavorEvidence": "primary-reference-reverified",
-      "evidenceBasis": "Product-specific reference",
+      "evidenceBasis": "2024 Orin Swift Eight Years in the Desert red blend",
       "corrections": [
-        "tasting.aroma",
-        "tasting.flavor",
-        "tasting.body",
-        "tasting.finish",
-        "pairings.restaurant reasons"
+        "Exact winery 2024 reference confirms all stages; removed repetitive prefix within descriptors."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 3,
       "openQuestions": [
-        "Explicit 2024 reference; no venue vintage inferred.",
-        "Confirm venue cuvée and vintage; reference vintages are not bottle verification."
+        "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
       ]
     },
     {
       "id": "abstract",
       "duplicateOf": null,
       "flavorEvidence": "primary-reference-reverified",
-      "evidenceBasis": "Product-specific reference",
+      "evidenceBasis": "2023 Orin Swift Abstract California red blend",
       "corrections": [
-        "tasting.aroma",
-        "tasting.flavor",
-        "tasting.body",
-        "tasting.finish",
-        "pairings.restaurant reasons"
+        "Exact 2023 producer technical sheet reverified; removed repetitive vintage qualifiers from active flavors."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 3,
       "openQuestions": [
-        "Explicit 2023 reference; do not transfer precise descriptors to an unconfirmed venue vintage.",
-        "Confirm venue cuvée and vintage; reference vintages are not bottle verification."
+        "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
       ]
     },
     {
@@ -4269,114 +4160,84 @@
       "id": "josh-cellars",
       "duplicateOf": null,
       "flavorEvidence": "primary-reference-reverified",
-      "evidenceBasis": "Product-specific reference",
+      "evidenceBasis": "Josh Cellars California Cabernet Sauvignon core product reference",
       "corrections": [
-        "tasting.aroma",
-        "tasting.flavor",
-        "tasting.body",
-        "tasting.finish",
-        "pairings.restaurant reasons"
+        "Fresh winery page gives overall blackberry, toasted nut, cinnamon, vanilla, oak notes, round juicy body but no separate aroma stage or finish; not Reserve or Hearth."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 3,
       "openQuestions": [
-        "Venue vintage/release and bottle identity not independently confirmed; reference only.",
-        "Confirm venue cuvée and vintage; reference vintages are not bottle verification."
+        "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
       ]
     },
     {
       "id": "martin-ray",
       "duplicateOf": null,
       "flavorEvidence": "primary-reference-reverified",
-      "evidenceBasis": "Product-specific reference",
+      "evidenceBasis": "2023 Martin Ray Napa Valley Cabernet Sauvignon, winery wine-on-tap sheet and same-vintage shelf talker",
       "corrections": [
-        "tasting.aroma",
-        "tasting.flavor",
-        "tasting.body",
-        "tasting.finish",
-        "pairings.restaurant reasons"
+        "2023 wine-on-tap sheet gives nose and chalky palate, exact-vintage producer shelf talker contributes overall black cherry, mint chocolate and plum; avoid assuming venue keg/bottle or isolated finish."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 3,
       "openQuestions": [
-        "2023 Napa Valley wine-on-tap producer reference; no venue vintage or serving format inferred. Producer also makes distinct appellation Cabernets.",
-        "Confirm venue cuvée and vintage; reference vintages are not bottle verification."
+        "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
       ]
     },
     {
       "id": "mise-en-place",
       "duplicateOf": null,
       "flavorEvidence": "primary-reference-reverified",
-      "evidenceBasis": "Product-specific reference",
+      "evidenceBasis": "2023 Textbook Mise en Place Oakville Cabernet Sauvignon",
       "corrections": [
-        "tasting.aroma",
-        "tasting.flavor",
-        "tasting.body",
-        "tasting.finish",
-        "pairings.restaurant reasons"
+        "Exact 2023 producer page verifies blackcurrant, graphite and cacao, pepper nuance, tannin and long finish; not 2022 image vintage."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 3,
       "openQuestions": [
-        "The producer page is explicitly 2023; venue vintage is unconfirmed.",
-        "Confirm venue cuvée and vintage; reference vintages are not bottle verification."
+        "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
       ]
     },
     {
       "id": "silver-oak",
       "duplicateOf": null,
       "flavorEvidence": "primary-reference-reverified",
-      "evidenceBasis": "Product-specific reference",
+      "evidenceBasis": "2019 Silver Oak Alexander Valley Cabernet Sauvignon",
       "corrections": [
-        "tasting.aroma",
-        "tasting.flavor",
-        "tasting.body",
-        "tasting.finish",
-        "pairings.restaurant reasons"
+        "2019 notes describe overall berries, floral and spice without separate nose; separate finish explicitly blackcurrant and baking spice. No assumption that other vintages share profile."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 3,
       "openQuestions": [
-        "Descriptors are specifically the producer 2019 reference; other vintages differ in fruit, texture and tannin.",
-        "Confirm venue cuvée and vintage; reference vintages are not bottle verification."
+        "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
       ]
     },
     {
       "id": "caymus",
       "duplicateOf": null,
       "flavorEvidence": "primary-reference-reverified",
-      "evidenceBasis": "Product-specific reference",
+      "evidenceBasis": "2022 Caymus Napa Valley Cabernet Sauvignon 50th anniversary reference",
       "corrections": [
-        "tasting.aroma",
-        "tasting.flavor",
-        "tasting.body",
-        "tasting.finish",
-        "pairings.restaurant reasons"
+        "Exact winery winemaker sheet adds rich rounded palate, non-bitter tannin texture, balanced acidity and restrained French oak. Winery notes reproduced with 2022 bottle distinguish cocoa, cassis and ripe berries; no venue vintage or strength assertion."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 3,
       "openQuestions": [
-        "Venue vintage/release and bottle identity not independently confirmed; reference only.",
-        "Confirm venue cuvée and vintage; reference vintages are not bottle verification."
+        "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
       ]
     },
     {
       "id": "darioush",
       "duplicateOf": null,
       "flavorEvidence": "primary-reference-reverified",
-      "evidenceBasis": "Product-specific reference",
+      "evidenceBasis": "2022 Darioush Signature Cabernet Sauvignon winery reference",
       "corrections": [
-        "tasting.aroma",
-        "tasting.flavor",
-        "tasting.body",
-        "tasting.finish",
-        "pairings.restaurant reasons"
+        "Exact 2022 magnum product page identifies same vintage and cuvée; winery sensory stages retained, separate critic prose not merged."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 3,
       "openQuestions": [
-        "Detailed descriptors come from the 2022 Signature Cabernet; venue vintage is not established. Do not substitute Darius II.",
-        "Confirm venue cuvée and vintage; reference vintages are not bottle verification."
+        "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
       ]
     },
     {
@@ -4385,18 +4246,12 @@
       "flavorEvidence": "recipe-and-menu-source-check",
       "evidenceBasis": "Ingredient/build-based expectation",
       "corrections": [
-        "tasting",
-        "signatureTraits",
-        "tags",
-        "research",
-        "pairings",
-        "pairingReview"
+        "Sheet p.8 confirms actual muddled berries, lemon juice, rosemary syrup, bourbon and torched garnish; listed on menu. Component sum 3 oz before fruit vs separate 3.25 oz infusion; do not reconstruct batch ratio."
       ],
       "pairingCount": 2,
-      "pairingCautionCount": 0,
+      "pairingCautionCount": 2,
       "openQuestions": [
-        "Ingredient totals and infusion pour differ; do not infer a batch ratio or ABV.",
-        "Recipe evidence does not establish measured finished-drink balance or current service."
+        "Ingredient totals and infusion pour differ; do not infer a batch ratio or ABV. No firsthand tasting or measured finished strength."
       ]
     },
     {
@@ -4405,60 +4260,40 @@
       "flavorEvidence": "recipe-and-menu-source-check",
       "evidenceBasis": "Ingredient/build-based expectation",
       "corrections": [
-        "tasting",
-        "signatureTraits",
-        "tags",
-        "research",
-        "pairings",
-        "pairingReview"
+        "Sheet p.9 corroborates puree, muddled basil, honey syrup and lemon; menu specifies orange blossom honey but sheet says only honey syrup. Liquid measures total 4.25 oz, matching listed batch, but basil/puree and exact dilution not measured."
       ],
       "pairingCount": 2,
-      "pairingCautionCount": 0,
+      "pairingCautionCount": 2,
       "openQuestions": [
-        "Menu specifies orange-blossom honey; the sheet says honey syrup without identifying the honey. Batch pour differs from summed measures.",
-        "Recipe evidence does not establish measured finished-drink balance or current service."
+        "Menu specifies orange-blossom honey, sheet only honey syrup. Listed liquid measures total 4.25 oz, matching batch listing; actual dilution and input mixture unknown. No firsthand tasting or measured finished strength."
       ]
     },
     {
       "id": "pimp-chalice",
       "duplicateOf": null,
       "flavorEvidence": "recipe-and-menu-source-check",
-      "evidenceBasis": "Conditional recipe reference",
+      "evidenceBasis": "Historical ingredient/build expectation",
       "corrections": [
-        "tasting",
-        "signatureTraits",
-        "tags",
-        "research",
-        "pairings",
-        "pairingReview",
-        "ingredients"
+        "Historical sheet p.27 supports yuzu and green apple, egg white and bitters; absence from menu current retrieval retained. Historical lemon/bergamot not merged. Gin brand spelling discrepancy retained."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 3,
       "openQuestions": [
-        "Historical menu-based profile says lemon and bergamot; supplied sheet says yuzu and unnamed Pimp Bitters. Chartreuse color and bitters composition remain unconfirmed.",
-        "Historical menu-based profile says lemon and bergamot; supplied sheet says yuzu and unnamed Pimp Bitters. Chartreuse color and bitters composition remain unconfirmed.",
-        "Recipe evidence does not establish measured finished-drink balance or current service."
+        "Historical menu-based profile says lemon and bergamot; supplied sheet says yuzu and unnamed Pimp Bitters. Chartreuse color and bitters composition remain unconfirmed. No firsthand tasting or measured finished strength."
       ]
     },
     {
       "id": "voodoo-child",
       "duplicateOf": null,
       "flavorEvidence": "recipe-and-menu-source-check",
-      "evidenceBasis": "Ingredient/build-based expectation",
+      "evidenceBasis": "Historical ingredient/build expectation",
       "corrections": [
-        "tasting",
-        "signatureTraits",
-        "tags",
-        "research",
-        "pairings",
-        "pairingReview"
+        "Historical sheet p.28 identifies mixed whiskey sour, Bulleit and unspecified Macallan 12 (unit missing), pomegranate and activated charcoal; absent from newer menu. Never substitute smoky descriptors based on charcoal."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 2,
       "openQuestions": [
-        "Macallan expression is not specified beyond 12, and its measure lacks a unit. Historical menu absence is not discontinuation.",
-        "Recipe evidence does not establish measured finished-drink balance or current service."
+        "Macallan expression is not specified beyond 12, and its measure lacks a unit. Historical menu absence is not discontinuation. No firsthand tasting or measured finished strength."
       ]
     },
     {
@@ -4467,38 +4302,26 @@
       "flavorEvidence": "recipe-and-menu-source-check",
       "evidenceBasis": "Ingredient/build-based expectation",
       "corrections": [
-        "tasting",
-        "signatureTraits",
-        "tags",
-        "research",
-        "pairings",
-        "pairingReview"
+        "Sheet p.11 explicitly uses Verde liqueur, jalapeño syrup without seeds, mint and Fresno garnish; menu only says Ancho Reyes. Split juice/batch quantities remain unresolved."
       ],
       "pairingCount": 2,
-      "pairingCautionCount": 1,
+      "pairingCautionCount": 3,
       "openQuestions": [
-        "Batch and juice measures cannot be reconciled from this sheet alone; chile heat cannot be quantified. The menu only says Ancho Reyes.",
-        "Recipe evidence does not establish measured finished-drink balance or current service."
+        "Batch and juice measures cannot be reconciled from this sheet alone; chile heat cannot be quantified. The menu only says Ancho Reyes. No firsthand tasting or measured finished strength."
       ]
     },
     {
       "id": "blanche-devereaux-vol-2",
       "duplicateOf": null,
       "flavorEvidence": "recipe-and-menu-source-check",
-      "evidenceBasis": "Ingredient/build-based expectation",
+      "evidenceBasis": "Historical ingredient/build expectation",
       "corrections": [
-        "tasting",
-        "signatureTraits",
-        "tags",
-        "research",
-        "pairings",
-        "pairingReview"
+        "Historical p.29 lists grapefruit as build/garnish, lemon and cinnamon vanilla demerara. The menu now lists Vol.3 with amaretto and orgeat, not Vol.2. Retain version separation."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 3,
       "openQuestions": [
-        "The build lists grapefruit juice separately from ingredient list. Vol. 2 is absent from the fresh menu; Vol. 3 is a separate recipe.",
-        "Recipe evidence does not establish measured finished-drink balance or current service."
+        "The build lists grapefruit juice separately from ingredient list. Vol. 2 is absent from the fresh menu; Vol. 3 is a separate recipe. No firsthand tasting or measured finished strength."
       ]
     },
     {
@@ -4507,39 +4330,26 @@
       "flavorEvidence": "recipe-and-menu-source-check",
       "evidenceBasis": "Ingredient/build-based expectation",
       "corrections": [
-        "tasting",
-        "signatureTraits",
-        "tags",
-        "research",
-        "pairings",
-        "pairingReview",
-        "ingredients"
+        "Sheet p.12 and menu agree on gin, lavender syrup, lemon and Champagne; sheet specifies BTG Champagne and Love Powder with no makeup. No champagne brand or gin expression inferred."
       ],
       "pairingCount": 2,
-      "pairingCautionCount": 1,
+      "pairingCautionCount": 3,
       "openQuestions": [
-        "Empress expression, Champagne bottle and Love Powder composition are unspecified. Measures are supplied but do not establish finished balance.",
-        "Recipe evidence does not establish measured finished-drink balance or current service."
+        "Empress expression, Champagne bottle and Love Powder composition are unspecified. Measures are supplied but do not establish finished balance. No firsthand tasting or measured finished strength."
       ]
     },
     {
       "id": "depeache-mode",
       "duplicateOf": null,
       "flavorEvidence": "recipe-and-menu-source-check",
-      "evidenceBasis": "Ingredient/build-based expectation",
+      "evidenceBasis": "Historical ingredient/build expectation",
       "corrections": [
-        "tasting",
-        "signatureTraits",
-        "tags",
-        "research",
-        "pairings",
-        "pairingReview"
+        "Historical sheet p.30 confirms tea infusion, peach puree, pineapple and lemon with Horse Soldier. Listed 4.5 oz batch differs from components; newer menu Bourbon Peach Tea is not same recipe."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 4,
       "openQuestions": [
-        "The sheet sums to a different volume from the 4.5 oz batch build; no invented batch correction. This is not the newer Bourbon Peach Tea recipe.",
-        "Recipe evidence does not establish measured finished-drink balance or current service."
+        "The sheet sums to a different volume from the 4.5 oz batch build; no invented batch correction. This is not the newer Bourbon Peach Tea recipe. No firsthand tasting or measured finished strength."
       ]
     },
     {
@@ -4548,18 +4358,12 @@
       "flavorEvidence": "recipe-and-menu-source-check",
       "evidenceBasis": "Ingredient/build-based expectation",
       "corrections": [
-        "tasting",
-        "signatureTraits",
-        "tags",
-        "research",
-        "pairings",
-        "pairingReview"
+        "Sheet p.13 lists Tempus F creme de cacao, Borghetti unlabelled measure, espresso shot, Turbo Bitters (chocolate bitters and Ango) and Baby Beignet. The menu agrees on headline ingredients but not garnish bitters. No dairy-free or allergen guarantee."
       ],
       "pairingCount": 2,
-      "pairingCautionCount": 2,
+      "pairingCautionCount": 4,
       "openQuestions": [
-        "Borghetti measure lacks its unit, espresso pull volume and dilution are unspecified. Beignet garnish is not evidence that the liquid is dairy-free or allergen-free.",
-        "Recipe evidence does not establish measured finished-drink balance or current service."
+        "Borghetti measure lacks its unit, espresso pull volume and dilution are unspecified. Beignet garnish is not evidence that the liquid is dairy-free or allergen-free. No firsthand tasting or measured finished strength."
       ]
     },
     {
@@ -4568,18 +4372,12 @@
       "flavorEvidence": "recipe-and-menu-source-check",
       "evidenceBasis": "Ingredient/build-based expectation",
       "corrections": [
-        "tasting",
-        "signatureTraits",
-        "tags",
-        "research",
-        "pairings",
-        "pairingReview"
+        "Sheet p.10 confirms passion fruit expectation in description and hibiscus-infused Brugal with Chinola, lime, honey and Li Hing Mua; current menu spelling Li Hing Mui. Exact Chinola expression and mix composition not stated; 3.5 oz listed liquids vs 4.5 oz batch."
       ],
       "pairingCount": 2,
-      "pairingCautionCount": 1,
+      "pairingCautionCount": 3,
       "openQuestions": [
-        "Chinola expression and Li Hing Mua preparation are unspecified. Do not invent extra juices or exact salinity.",
-        "Recipe evidence does not establish measured finished-drink balance or current service."
+        "Chinola expression and Li Hing Mua preparation are unspecified. Do not invent extra juices or exact salinity. No firsthand tasting or measured finished strength."
       ]
     },
     {
@@ -4588,18 +4386,12 @@
       "flavorEvidence": "recipe-and-menu-source-check",
       "evidenceBasis": "Ingredient/build-based expectation",
       "corrections": [
-        "tasting",
-        "signatureTraits",
-        "tags",
-        "research",
-        "pairings",
-        "pairingReview"
+        "Sheet p.14 confirms Old Forester, cinnamon/vanilla demerara, unnamed Voodoo Bitters, orange peel and smoke skull. 4 oz batch not component sum; menu agrees. No quantified ABV or smoke wood."
       ],
       "pairingCount": 2,
-      "pairingCautionCount": 2,
+      "pairingCautionCount": 4,
       "openQuestions": [
-        "The 4 oz batch build differs from the component measures. Smoke fuel and Voodoo Bitters composition are unspecified.",
-        "Recipe evidence does not establish measured finished-drink balance or current service."
+        "The 4 oz batch build differs from the component measures. Smoke fuel and Voodoo Bitters composition are unspecified. No firsthand tasting or measured finished strength."
       ]
     },
     {
@@ -4608,18 +4400,12 @@
       "flavorEvidence": "recipe-and-menu-source-check",
       "evidenceBasis": "Ingredient/build-based expectation",
       "corrections": [
-        "tasting",
-        "signatureTraits",
-        "tags",
-        "research",
-        "pairings",
-        "pairingReview"
+        "Sheet p.15 explicitly says classic sour, equal lemon and almond orgeat, Angostura float after strain, orange peel. Current menu files under Spirit Forward; does not make it an Old Fashioned. No final balance measurement."
       ],
       "pairingCount": 2,
-      "pairingCautionCount": 1,
+      "pairingCautionCount": 3,
       "openQuestions": [
-        "Menu placement under Spirit Forward is not evidence that the drink is an Old Fashioned or that its sweetness is low.",
-        "Recipe evidence does not establish measured finished-drink balance or current service."
+        "Menu placement under Spirit Forward is not evidence that the drink is an Old Fashioned or that its sweetness is low. No firsthand tasting or measured finished strength."
       ]
     },
     {
@@ -4628,18 +4414,12 @@
       "flavorEvidence": "menu-source-check",
       "evidenceBasis": "Ingredient/build-based expectation",
       "corrections": [
-        "tasting",
-        "signatureTraits",
-        "tags",
-        "research",
-        "pairings",
-        "pairingReview"
+        "Current menu names private barrel Blanton’s, Jefferson Ocean OR Woodford Double Oak, not blend. No build sheet in manifest, no measures or garnish confirmed."
       ],
       "pairingCount": 2,
-      "pairingCautionCount": 1,
+      "pairingCautionCount": 3,
       "openQuestions": [
-        "Bottle choice, barrel identity, measures and dilution remain unknown. No corresponding training sheet.",
-        "Recipe evidence does not establish measured finished-drink balance or current service."
+        "Bottle choice, barrel identity, measures and dilution remain unknown. No corresponding training sheet. No firsthand tasting or measured finished strength."
       ]
     },
     {
@@ -4648,18 +4428,12 @@
       "flavorEvidence": "recipe-and-menu-source-check",
       "evidenceBasis": "Ingredient/build-based expectation",
       "corrections": [
-        "tasting",
-        "signatureTraits",
-        "tags",
-        "research",
-        "pairings",
-        "pairingReview"
+        "Sheet p.16 names bourbon, Licor 43, milk/sugar/vanilla bean paste and powdered nutmeg. Menu calls homemade vanilla milkshake. No quantities or fat content; milk directly identified. No ABV."
       ],
-      "pairingCount": 2,
-      "pairingCautionCount": 2,
+      "pairingCount": 3,
+      "pairingCautionCount": 6,
       "openQuestions": [
-        "Training sheet has no batch quantities. Do not infer ice cream or an exact fat content from milkshake wording.",
-        "Recipe evidence does not establish measured finished-drink balance or current service."
+        "Training sheet has no batch quantities. Do not infer ice cream or an exact fat content from milkshake wording. No firsthand tasting or measured finished strength."
       ]
     },
     {
@@ -4668,448 +4442,362 @@
       "flavorEvidence": "recipe-and-menu-source-check",
       "evidenceBasis": "Ingredient/build-based expectation",
       "corrections": [
-        "tasting",
-        "signatureTraits",
-        "tags",
-        "research",
-        "pairings",
-        "pairingReview"
+        "Sheet p.17 identifies Papa’s Pilar Blonde and Hurricane Mix with orange wheel garnish; menu lists citrus/tropical/grenadine. No batch proportion or specific juices known. The orange wheel is garnish, not evidence of orange juice."
       ],
       "pairingCount": 2,
-      "pairingCautionCount": 2,
+      "pairingCautionCount": 4,
       "openQuestions": [
-        "The mix formula and machine batch quantities are not supplied. Do not name passion fruit, pineapple or other specific juices as established ingredients.",
-        "Recipe evidence does not establish measured finished-drink balance or current service."
+        "The mix formula and machine batch quantities are not supplied. Do not name passion fruit, pineapple or other specific juices as established ingredients. No firsthand tasting or measured finished strength."
       ]
     },
     {
       "id": "stella",
       "duplicateOf": null,
-      "flavorEvidence": "conditional-reference-reviewed",
-      "evidenceBasis": "Product-specific reference",
+      "flavorEvidence": "primary-reference-reverified",
+      "evidenceBasis": "AB US 5.0% reference; current Voodoo draft menu says 5.2%, label required.",
       "corrections": [
-        "aroma",
-        "flavor",
-        "body",
-        "finish"
+        "2024 producer trade sheet specifies malt and floral hops nose, balanced malt and slight hop bitterness, medium dry finish; previous broad flavor expanded."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 2,
       "openQuestions": [
-        "Producer reference supports broad flavor only; market ABV differs from venue 5.2%, served label not inspected."
+        "Venue keg/can and current stock not directly verified. AB US 5.0% reference; current Voodoo draft menu says 5.2%, label required."
       ]
     },
     {
       "id": "singin-in-havana",
       "duplicateOf": null,
-      "flavorEvidence": "primary-reference-reviewed",
-      "evidenceBasis": "Product-specific reference",
+      "flavorEvidence": "primary-reference-reverified",
+      "evidenceBasis": "Barrel of Monks Single in Havana blonde ale; reference 4.5%.",
       "corrections": [
-        "aroma",
-        "flavor",
-        "body",
-        "finish"
+        "Current brewery flagship listing adds floral and lightly sweet character; direct product confirms guava aroma and flavor plus deliberately dry and crisp beer."
       ],
       "pairingCount": 2,
-      "pairingCautionCount": 1,
+      "pairingCautionCount": 3,
       "openQuestions": [
-        "Venue bottle/release not inspected"
+        "Venue keg/can and current stock not directly verified. Barrel of Monks Single in Havana blonde ale; reference 4.5%."
       ]
     },
     {
       "id": "funky-buddha-floridian",
       "duplicateOf": null,
-      "flavorEvidence": "primary-reference-reviewed",
-      "evidenceBasis": "Product-specific reference",
+      "flavorEvidence": "primary-reference-reverified",
+      "evidenceBasis": "Funky Buddha Floridian wheat ale; reference 5.2%.",
       "corrections": [
-        "aroma",
-        "flavor",
-        "body",
-        "finish"
+        "Current brand page confirms wheat body and tropical fruit/spice; brewer's candy pairing text confirms banana, citrus and clove."
       ],
       "pairingCount": 2,
-      "pairingCautionCount": 1,
+      "pairingCautionCount": 3,
       "openQuestions": [
-        "Venue bottle/release not inspected"
+        "Venue keg/can and current stock not directly verified. Funky Buddha Floridian wheat ale; reference 5.2%."
       ]
     },
     {
       "id": "abita-purple-haze",
       "duplicateOf": null,
-      "flavorEvidence": "primary-reference-reviewed",
-      "evidenceBasis": "Product-specific reference",
+      "flavorEvidence": "primary-reference-reverified",
+      "evidenceBasis": "Current 4.2% Abita Purple Haze formulation.",
       "corrections": [
-        "aroma",
-        "flavor",
-        "body",
-        "finish"
+        "Producer notes a greater raspberry presence in refreshed formulation; earlier yeast/malt/hop ingredients do not establish separate sensory stages. Retain raspberry-centric palate."
       ],
       "pairingCount": 2,
-      "pairingCautionCount": 1,
+      "pairingCautionCount": 3,
       "openQuestions": [
-        "Venue bottle/release not inspected"
+        "Venue keg/can and current stock not directly verified. Current 4.2% Abita Purple Haze formulation."
       ]
     },
     {
       "id": "funky-buddha-hop-gun",
       "duplicateOf": null,
-      "flavorEvidence": "primary-reference-reviewed",
-      "evidenceBasis": "Product-specific reference",
+      "flavorEvidence": "primary-reference-reverified",
+      "evidenceBasis": "Funky Buddha Hop Gun IPA; reference 7%.",
       "corrections": [
-        "aroma",
-        "flavor",
-        "body",
-        "finish"
+        "Producer identifies grapefruit and pineapple hop flavors, caramel malt balancing finish; no inferred texture or aroma. Current posts use differing coast-style wording, so exact beer name is key."
       ],
       "pairingCount": 2,
-      "pairingCautionCount": 0,
+      "pairingCautionCount": 2,
       "openQuestions": [
-        "Venue bottle/release not inspected"
+        "Venue keg/can and current stock not directly verified. Funky Buddha Hop Gun IPA; reference 7%."
       ]
     },
     {
       "id": "spearfish-amber",
       "duplicateOf": null,
-      "flavorEvidence": "conditional-reference-reviewed",
-      "evidenceBasis": "Identified product; conditional style expectations",
+      "flavorEvidence": "primary-reference-reverified",
+      "evidenceBasis": "Florida Keys Brewing Spearfish Amber, 5.4% producer reference.",
       "corrections": [
-        "aroma",
-        "flavor",
-        "body",
-        "finish"
+        "Current brewery keg event page specifically documents subtle caramel/toffee and mild hop finish, resolving previous lack of exact flavor-stage detail."
       ],
       "pairingCount": 2,
-      "pairingCautionCount": 2,
+      "pairingCautionCount": 3,
       "openQuestions": [
-        "Producer confirms balanced American amber and hop backbone; exact aroma, caramel/toast/earthy notes, body weight and finish are not documented."
+        "Venue keg/can and current stock not directly verified. Florida Keys Brewing Spearfish Amber, 5.4% producer reference."
       ]
     },
     {
       "id": "la-fin-du-monde",
       "duplicateOf": null,
-      "flavorEvidence": "primary-reference-reviewed",
-      "evidenceBasis": "Product-specific reference",
+      "flavorEvidence": "primary-reference-reverified",
+      "evidenceBasis": "Unibroue golden Belgian-style tripel, 9% reference.",
       "corrections": [
-        "aroma",
-        "flavor",
-        "body",
-        "finish"
+        "Official producer separates floral/bread/honey/coriander nose from grain, fruit and spice palate and mild hop bitterness; smooth dry finish reverified."
       ],
       "pairingCount": 2,
-      "pairingCautionCount": 0,
+      "pairingCautionCount": 2,
       "openQuestions": [
-        "Venue bottle/release not inspected"
+        "Venue keg/can and current stock not directly verified. Unibroue golden Belgian-style tripel, 9% reference."
       ]
     },
     {
       "id": "voodoo-ranger",
       "duplicateOf": null,
-      "flavorEvidence": "primary-reference-reviewed",
-      "evidenceBasis": "Product-specific reference",
+      "flavorEvidence": "primary-reference-reverified",
+      "evidenceBasis": "Exact Juicy Haze IPA reference, not other Voodoo Ranger expressions; venue menu specifies Juicy Haze 7.5.",
       "corrections": [
-        "aroma",
-        "flavor",
-        "body",
-        "finish"
+        "Producer confirms tropical aroma, citrus flavor and smooth finish, venue published menu specifies Juicy Haze (not Juicifer, Juice Force or original IPA). Actual tap uninspected."
       ],
       "pairingCount": 2,
-      "pairingCautionCount": 1,
+      "pairingCautionCount": 3,
       "openQuestions": [
-        "Venue bottle/release not inspected"
+        "Venue keg/can and current stock not directly verified. Exact Juicy Haze IPA reference, not other Voodoo Ranger expressions; venue menu specifies Juicy Haze 7.5."
       ]
     },
     {
       "id": "bud-light",
       "duplicateOf": null,
-      "flavorEvidence": "conditional-reference-reviewed",
-      "evidenceBasis": "Product-specific reference",
+      "flavorEvidence": "primary-reference-reverified",
+      "evidenceBasis": "US 4.2% reference; conflicting venue 5.0% menu. Verify package.",
       "corrections": [
-        "aroma",
-        "flavor",
-        "body",
-        "finish"
+        "US producer page verifies 4.2%; 2024 trade sheet supplies aroma and palate previously shown as style guesses, including mild fruity hop and malt."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 3,
       "openQuestions": [
-        "The venue menu lists 5.0%; Bud Light’s producer lists 4.2%. Producer ABV retained."
+        "Venue keg/can and current stock not directly verified. US 4.2% reference; conflicting venue 5.0% menu. Verify package."
       ]
     },
     {
       "id": "michelob-ultra",
       "duplicateOf": null,
-      "flavorEvidence": "conditional-reference-reviewed",
-      "evidenceBasis": "Product-specific reference",
+      "flavorEvidence": "primary-reference-reverified",
+      "evidenceBasis": "Michelob ULTRA original US 4.2% trade sheet reference.",
       "corrections": [
-        "aroma",
-        "flavor",
-        "body",
-        "finish"
+        "Trade sheet replaces prior generic style expectations with actual product-specific sensory evidence."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 2,
       "openQuestions": [
-        "Venue bottle/release not inspected"
+        "Venue keg/can and current stock not directly verified. Michelob ULTRA original US 4.2% trade sheet reference."
       ]
     },
     {
       "id": "corona-light",
       "duplicateOf": null,
-      "flavorEvidence": "primary-reference-reviewed",
-      "evidenceBasis": "Product-specific reference",
+      "flavorEvidence": "primary-reference-reverified",
+      "evidenceBasis": "Corona Light US 4.0% reference; menu says 4.1%, package required.",
       "corrections": [
-        "flavor",
-        "body",
-        "finish"
+        "Producer confirms fruit/honey/malt nose and light crisp hops/malt taste, retaining US/venue ABV discrepancy. No citrus garnish inferred."
       ],
-      "pairingCount": 2,
-      "pairingCautionCount": 2,
+      "pairingCount": 3,
+      "pairingCautionCount": 5,
       "openQuestions": [
-        "The venue menu lists 4.1%; Corona’s current U.S. page lists 4.0%. Producer ABV retained."
+        "Venue keg/can and current stock not directly verified. Corona Light US 4.0% reference; menu says 4.1%, package required."
       ]
     },
     {
       "id": "victory-golden-monkey",
       "duplicateOf": null,
-      "flavorEvidence": "primary-reference-reviewed",
-      "evidenceBasis": "Product-specific reference",
+      "flavorEvidence": "primary-reference-reverified",
+      "evidenceBasis": "Victory Golden Monkey Belgian-style Tripel 9.5% reference; menu 9.0%, package required.",
       "corrections": [
-        "flavor",
-        "body"
+        "Producer exact expression confirms banana and clove nose, fruity and earthy hop character, orange spice and dry finish; no invented body weight."
       ],
       "pairingCount": 2,
-      "pairingCautionCount": 1,
+      "pairingCautionCount": 3,
       "openQuestions": [
-        "The venue menu lists 9.0%; Victory lists 9.5%. Producer ABV retained."
+        "Venue keg/can and current stock not directly verified. Victory Golden Monkey Belgian-style Tripel 9.5% reference; menu 9.0%, package required."
       ]
     },
     {
       "id": "abita-andygator",
       "duplicateOf": null,
-      "flavorEvidence": "conditional-reference-reviewed",
-      "evidenceBasis": "Product-specific reference",
+      "flavorEvidence": "primary-reference-reverified",
+      "evidenceBasis": "Abita AndyGator Helles Doppelbock 8.0% reference.",
       "corrections": [
-        "aroma",
-        "flavor",
-        "body",
-        "finish"
+        "Producer confirms smooth, slightly sweet and strong finish. Older Abita food-pairing article expressly documents malty sweetness and dry, slightly fruity finish as tasting reference; keep source scope clear."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 3,
       "openQuestions": [
-        "Venue bottle/release not inspected"
+        "Venue keg/can and current stock not directly verified. Abita AndyGator Helles Doppelbock 8.0% reference."
       ]
     },
     {
       "id": "high-noon-black-cherry",
       "duplicateOf": null,
-      "flavorEvidence": "primary-reference-reviewed",
-      "evidenceBasis": "Product-specific reference",
+      "flavorEvidence": "primary-reference-reverified",
+      "evidenceBasis": "High Noon Black Cherry Vodka Seltzer 4.5% reference.",
       "corrections": [
-        "aroma",
-        "flavor",
-        "body",
-        "finish"
+        "Producer directly confirms black cherry and red cherry hints, light sparkling character; not malt-based beer or tequila seltzer. Finish and aroma remain unstated."
       ],
       "pairingCount": 2,
-      "pairingCautionCount": 0,
+      "pairingCautionCount": 2,
       "openQuestions": [
-        "Venue bottle/release not inspected"
+        "Venue keg/can and current stock not directly verified. High Noon Black Cherry Vodka Seltzer 4.5% reference."
       ]
     },
     {
       "id": "vicki-vallencourt",
       "duplicateOf": null,
       "flavorEvidence": "recipe-reviewed-conditional",
-      "evidenceBasis": "Supplied recipe; conditional sensory expectations",
+      "evidenceBasis": "Menu and previously supplied recipe; conditional ingredient-based expectations",
       "corrections": [
-        "aroma",
-        "flavor",
-        "body",
-        "finish"
+        "Fresh menu corroborates three ingredients; basil is only prior recipe expectation and exact measures remain unresolved. No direct tasting or finished ABV measured."
       ],
-      "pairingCount": 2,
-      "pairingCautionCount": 2,
+      "pairingCount": 4,
+      "pairingCautionCount": 4,
       "openQuestions": [
-        "Supplied ingredient list and BUILD instructions disagree on measures; exact service recipe unresolved.",
-        "Recipe evidence does not establish measured finished-drink balance or current service."
+        "Menu lists strawberry, lemon and honey only; prior supplied PDF records basil and internal measure discrepancies. Served recipe, proportions and texture not verified."
       ]
     },
     {
       "id": "blackberry-lemonade",
       "duplicateOf": null,
       "flavorEvidence": "recipe-reviewed-conditional",
-      "evidenceBasis": "Supplied recipe; conditional sensory expectations",
+      "evidenceBasis": "Menu and previously supplied recipe; conditional ingredient-based expectations",
       "corrections": [
-        "aroma",
-        "flavor",
-        "body",
-        "finish"
+        "Fresh menu confirms torched rosemary; syrup remains only prior supplied recipe evidence and no sensory strength or exact build asserted."
       ],
-      "pairingCount": 2,
-      "pairingCautionCount": 2,
+      "pairingCount": 4,
+      "pairingCautionCount": 4,
       "openQuestions": [
-        "Supplied ingredient list and BUILD instructions disagree on measures; exact service recipe unresolved.",
-        "Recipe evidence does not establish measured finished-drink balance or current service."
+        "Prior supplied PDF ingredient-list and build measures disagree. Menu lists torched rosemary; exact syrup, sweetness and served proportions remain unresolved."
       ]
     },
     {
       "id": "iced-tea",
       "duplicateOf": null,
-      "flavorEvidence": "conditional-reference-reviewed",
-      "evidenceBasis": "Identified product/category; conditional sensory expectations",
+      "flavorEvidence": "menu-source-check",
+      "evidenceBasis": "Menu listing only; general sensory style expectation",
       "corrections": [
-        "aroma",
-        "flavor",
-        "body",
-        "finish"
+        "Iced tea named independently of sweet tea; no inference of specific tea blend, unsweetened recipe, caffeine or lemon garnish."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 2,
       "openQuestions": [
-        "Tea brand, brew concentration and garnish are not published. No citrus or floral additions are assumed.",
-        "Tea brand, brew concentration and garnish are not published. No citrus or floral additions are assumed."
+        "Brand, tea variety, concentration, sweetening, and garnish are unpublished; unsweetened service not assumed."
       ]
     },
     {
       "id": "southern-sweet-tea",
       "duplicateOf": null,
-      "flavorEvidence": "conditional-reference-reviewed",
-      "evidenceBasis": "Identified product/category; conditional sensory expectations",
+      "flavorEvidence": "menu-source-check",
+      "evidenceBasis": "Menu listing only; general sensory style expectation",
       "corrections": [
-        "aroma",
-        "flavor",
-        "body",
-        "finish"
+        "Sweet tea title supports sweetened brewed-tea expectation only; no quantity, formulation or caffeine estimate."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 2,
       "openQuestions": [
-        "The menu confirms sweet tea, but sugar quantity and tea blend are not published.",
-        "The menu confirms sweet tea, but sugar quantity and tea blend are not published."
+        "Tea blend, sweetness level, sweetener, caffeine and garnish are unpublished."
       ]
     },
     {
       "id": "bottled-coca-cola",
       "duplicateOf": null,
-      "flavorEvidence": "conditional-reference-reviewed",
-      "evidenceBasis": "Product-specific reference",
+      "flavorEvidence": "conditional-reference-reverified",
+      "evidenceBasis": "Coca-Cola Original Taste conditional reference",
       "corrections": [
-        "aroma",
-        "flavor",
-        "body",
-        "finish"
+        "Original Taste is the likely unqualified Coca-Cola reference; does not establish sugar source, ingredient quantities or exact bottle."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 2,
       "openQuestions": [
-        "Bottle origin, sweetener formulation and size are not published. No specific sugar formulation is assumed."
+        "Venue lists bottled Coca-Cola; exact regional recipe, package size and sweetener are unconfirmed."
       ]
     },
     {
       "id": "abita-root-beer",
       "duplicateOf": null,
-      "flavorEvidence": "primary-reference-reviewed",
-      "evidenceBasis": "Product-specific reference",
+      "flavorEvidence": "source-checked-partial-reference",
+      "evidenceBasis": "Abita Root Beer product reference",
       "corrections": [
-        "aroma",
-        "flavor",
-        "body",
-        "finish"
+        "Producer confirms the reference flavor/body and no separately documented finish; product label still not inspected."
       ],
       "pairingCount": 2,
-      "pairingCautionCount": 0,
+      "pairingCautionCount": 2,
       "openQuestions": [
-        "Venue bottle/release not inspected"
+        "Venue bottle/release and served sample not inspected."
       ]
     },
     {
       "id": "aqua-panna",
       "duplicateOf": null,
-      "flavorEvidence": "conditional-reference-reviewed",
-      "evidenceBasis": "Product-specific reference",
+      "flavorEvidence": "source-checked-partial-reference",
+      "evidenceBasis": "Acqua Panna Natural Spring Water product reference",
       "corrections": [
-        "aroma",
-        "flavor",
-        "body",
-        "finish"
+        "Confirms still water and reference mineral character; no numerical composition, health or package claims."
       ],
-      "pairingCount": 3,
-      "pairingCautionCount": 3,
+      "pairingCount": 5,
+      "pairingCautionCount": 5,
       "openQuestions": [
-        "Venue bottle/release not inspected"
+        "Venue bottle/release and served sample not inspected."
       ]
     },
     {
       "id": "san-pellegrino",
       "duplicateOf": null,
-      "flavorEvidence": "primary-reference-reviewed",
-      "evidenceBasis": "Product-specific reference",
+      "flavorEvidence": "conditional-reference-reverified",
+      "evidenceBasis": "Plain S.Pellegrino sparkling mineral water conditional reference",
       "corrections": [
-        "aroma",
-        "flavor",
-        "body",
-        "finish"
+        "Confirmed sparkling plain mineral water reference, not citrus soda or flavored sparkling water; no bottle composition amounts."
       ],
-      "pairingCount": 3,
-      "pairingCautionCount": 0,
+      "pairingCount": 7,
+      "pairingCautionCount": 7,
       "openQuestions": [
-        "Venue bottle/release not inspected"
+        "Venue bottle/release and served sample not inspected."
       ]
     },
     {
       "id": "red-bull",
       "duplicateOf": null,
-      "flavorEvidence": "conditional-reference-reviewed",
-      "evidenceBasis": "Identified product/category; conditional sensory expectations",
+      "flavorEvidence": "source-checked-identity-unresolved",
+      "evidenceBasis": "Original Red Bull product identity; conditional style expectation",
       "corrections": [
-        "aroma",
-        "flavor",
-        "body",
-        "finish"
+        "Original reference distinct from flavored editions; sweet-tart character is a sensory expectation, not manufacturer tasting data."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 2,
       "openQuestions": [
-        "The original flavor has no confirmed fruit identity; candy and fruit comparisons are subjective, not ingredients.",
-        "The original flavor has no confirmed fruit identity; candy and fruit comparisons are subjective, not ingredients."
+        "Exact can, formulation and portion not verified; producer does not name a specific original fruit flavor. No nutrition or caffeine amounts asserted."
       ]
     },
     {
       "id": "sugar-free-red-bull",
       "duplicateOf": null,
-      "flavorEvidence": "conditional-reference-reviewed",
-      "evidenceBasis": "Identified product/category; conditional sensory expectations",
+      "flavorEvidence": "source-checked-identity-unresolved",
+      "evidenceBasis": "Red Bull Sugarfree product identity; conditional style expectation",
       "corrections": [
-        "aroma",
-        "flavor",
-        "body",
-        "finish"
+        "Retains original Sugarfree rather than assigning Zero or named fruit; sweet-tart expectation only, no quantities."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 2,
       "openQuestions": [
-        "Sugarfree is a sweet-tasting drink; it is not described as unsweetened. Exact sweetener formulation is market-dependent.",
-        "Sugarfree is a sweet-tasting drink; it is not described as unsweetened. Exact sweetener formulation is market-dependent."
+        "Venue can, exact market formulation and serving size unverified; product is sweet-tasting, not unsweetened. No numerical sugar or caffeine claims."
       ]
     },
     {
       "id": "eric-louis-pinot-noir",
       "duplicateOf": null,
       "flavorEvidence": "primary-reference-reverified",
-      "evidenceBasis": "Product-specific reference",
+      "evidenceBasis": "2025 Éric Louis Pinot Noir Vin de France producer technical sheet",
       "corrections": [
-        "tasting.aroma",
-        "tasting.flavor",
-        "tasting.body",
-        "tasting.finish",
-        "pairings.restaurant reasons"
+        "Exact 2025 producer PDF adds fresh raspberry and strawberry plus round, light style; current English page changed to 2026, not conflated."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 2,
       "openQuestions": [
-        "2025 Vin de France reference only; broad Eric Louis listing does not establish vintage or appellation.",
-        "Confirm venue cuvée and vintage; reference vintages are not bottle verification."
+        "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
       ]
     },
     {
@@ -5118,19 +4806,12 @@
       "flavorEvidence": "recipe-and-menu-source-check",
       "evidenceBasis": "Conditional recipe reference",
       "corrections": [
-        "tasting",
-        "signatureTraits",
-        "tags",
-        "research",
-        "pairings",
-        "pairingReview"
+        "Common vodka + coffee liqueur core verified both sources. Separate cream versions; source gives nutmeg only in training recipe. No final balance measured. Ingredient list now displays alternative menu and training versions rather than claiming a composite recipe."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 4,
       "openQuestions": [
-        "Fresh menu lists coconut cream while training sheet lists whipped cream. Keep versions explicit and do not claim a single confirmed cream recipe.",
-        "Fresh menu lists coconut cream while training sheet lists whipped cream. Keep versions explicit and do not claim a single confirmed cream recipe.",
-        "Recipe evidence does not establish measured finished-drink balance or current service."
+        "Fresh menu specifies coconut cream; training build instead specifies whipped cream layered on top with powdered nutmeg; confirm the served version."
       ]
     },
     {
@@ -5139,18 +4820,12 @@
       "flavorEvidence": "recipe-and-menu-source-check",
       "evidenceBasis": "Ingredient/build-based expectation",
       "corrections": [
-        "tasting",
-        "signatureTraits",
-        "tags",
-        "research",
-        "pairings",
-        "pairingReview"
+        "Menu matches training: Tempus Fugit cacao and mint liqueurs plus cream; garnish mint. Cacao/menthe liqueur names alone do not establish dairy, whipped cream does establish cream ingredient."
       ],
       "pairingCount": 2,
-      "pairingCautionCount": 2,
+      "pairingCautionCount": 4,
       "openQuestions": [
-        "Brand-specific cream liqueurs are not present; creme de cacao and creme de menthe do not themselves imply dairy. Finished balance is not tasted.",
-        "Recipe evidence does not establish measured finished-drink balance or current service."
+        "Training build gives matching three components, with whipped cream layered rather than assumed classic shaken build. No finished taste or current service verified."
       ]
     },
     {
@@ -5159,18 +4834,12 @@
       "flavorEvidence": "recipe-and-menu-source-check",
       "evidenceBasis": "Ingredient/build-based expectation",
       "corrections": [
-        "tasting",
-        "signatureTraits",
-        "tags",
-        "research",
-        "pairings",
-        "pairingReview"
+        "Both sources agree herbal amaro, mint amaro, coffee liqueur and whipped cream; coffee bean garnish disclosed in sheet."
       ],
       "pairingCount": 2,
-      "pairingCautionCount": 2,
+      "pairingCautionCount": 4,
       "openQuestions": [
-        "The exact mint product is written Fernet Menta on the sheet and Fernet Mentha on the menu. No specific bitterness or sweetness intensity is established.",
-        "Recipe evidence does not establish measured finished-drink balance or current service."
+        "Fernet Menta in sheet / Fernet Mentha on menu; exact variant and intensity unconfirmed."
       ]
     },
     {
@@ -5179,18 +4848,12 @@
       "flavorEvidence": "recipe-and-menu-source-check",
       "evidenceBasis": "Ingredient/build-based expectation",
       "corrections": [
-        "tasting",
-        "signatureTraits",
-        "tags",
-        "research",
-        "pairings",
-        "pairingReview"
+        "Menu and sheet match the vodka/mix and featured garnishes. Training specifies regular ice, mild spice and Tajín rim; garnishes also include olive, lemon, lime, and celery."
       ],
       "pairingCount": 2,
-      "pairingCautionCount": 0,
+      "pairingCautionCount": 2,
       "openQuestions": [
-        "Bloody Mary mix volume is top-to-glass, not measured. Garnishes are accompaniments and can change perceived aroma; do not treat their solids as blended ingredients.",
-        "Recipe evidence does not establish measured finished-drink balance or current service."
+        "Mix top-up quantity unmeasured; meat, seafood and citrus are garnishes, not blended ingredients."
       ]
     },
     {
@@ -5199,178 +4862,124 @@
       "flavorEvidence": "recipe-and-menu-source-check",
       "evidenceBasis": "Conditional recipe reference",
       "corrections": [
-        "tasting",
-        "signatureTraits",
-        "tags",
-        "research",
-        "pairings",
-        "pairingReview"
+        "Both support bacon-infused bourbon, Nonino, orange and aromatic bitters. Redemption is named only on training sheet. Orange-peel garnish on sheet. Distinguish recipes rather than assume maple. Ingredient list now displays alternative menu and training versions rather than claiming a composite recipe."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 2,
       "openQuestions": [
-        "Fresh menu lists maple syrup and double-smoked bacon while training sheet uses a brown-sugar cube and thick bacon. Current sweetener requires confirmation.",
-        "Fresh menu lists maple syrup and double-smoked bacon while training sheet uses a brown-sugar cube and thick bacon. Current sweetener requires confirmation.",
-        "Recipe evidence does not establish measured finished-drink balance or current service."
+        "Menu maple syrup vs training brown sugar cube; menu double-smoked bacon vs training thick bacon; current sweetener and garnish preparation need confirmation."
       ]
     },
     {
       "id": "bellini",
       "duplicateOf": null,
       "flavorEvidence": "menu-source-check",
-      "evidenceBasis": "Ingredient/build-based expectation",
+      "evidenceBasis": "Menu ingredient expectation",
       "corrections": [
-        "tasting",
-        "signatureTraits",
-        "tags",
-        "research",
-        "pairings",
-        "pairingReview"
+        "Current menu specifies peach liqueur, peach nectar, and Brut Champagne; not necessarily Prosecco or classic ratios."
       ],
       "pairingCount": 2,
-      "pairingCautionCount": 1,
+      "pairingCautionCount": 3,
       "openQuestions": [
-        "House proportions and Champagne bottle are unspecified; no matching training sheet.",
-        "Recipe evidence does not establish measured finished-drink balance or current service."
+        "House proportions and Champagne identity unspecified; no matching build sheet."
       ]
     },
     {
       "id": "aperol-spritz",
       "duplicateOf": null,
       "flavorEvidence": "menu-source-check",
-      "evidenceBasis": "Ingredient/build-based expectation",
+      "evidenceBasis": "Menu ingredient expectation",
       "corrections": [
-        "tasting",
-        "signatureTraits",
-        "tags",
-        "research",
-        "pairings",
-        "pairingReview"
+        "Current menu names Aperol, Champagne Brut and sparkling water. No presumed Prosecco or classic ratio."
       ],
       "pairingCount": 2,
-      "pairingCautionCount": 0,
+      "pairingCautionCount": 2,
       "openQuestions": [
-        "Menu specifies Champagne Brut, but no bottle or recipe measures. No matching training sheet.",
-        "Recipe evidence does not establish measured finished-drink balance or current service."
+        "Champagne identity and house measurements unspecified; no matching build sheet."
       ]
     },
     {
       "id": "bottomless-mimosa",
       "duplicateOf": null,
       "flavorEvidence": "menu-source-check",
-      "evidenceBasis": "Ingredient/build-based expectation",
+      "evidenceBasis": "Menu ingredient expectation",
       "corrections": [
-        "tasting",
-        "signatureTraits",
-        "tags",
-        "research",
-        "pairings",
-        "pairingReview"
+        "Current menu lists Champagne and freshly squeezed OJ; bottomless is service description only."
       ],
       "pairingCount": 2,
-      "pairingCautionCount": 1,
+      "pairingCautionCount": 3,
       "openQuestions": [
-        "Sparkling wine identity, measures and juice ratio are unknown. Bottomless is a service offer, not an ABV specification.",
-        "Recipe evidence does not establish measured finished-drink balance or current service."
+        "Champagne identity and juice ratio unspecified; no matching build sheet."
       ]
     },
     {
       "id": "boujie-mimosa",
       "duplicateOf": null,
       "flavorEvidence": "menu-source-check",
-      "evidenceBasis": "Ingredient/build-based expectation",
+      "evidenceBasis": "Menu ingredient expectation",
       "corrections": [
-        "tasting",
-        "signatureTraits",
-        "tags",
-        "research",
-        "pairings",
-        "pairingReview"
+        "Current menu specifically names Moët & Chandon and freshly squeezed OJ. No cuvée-specific claim."
       ],
       "pairingCount": 2,
-      "pairingCautionCount": 0,
+      "pairingCautionCount": 2,
       "openQuestions": [
-        "Moet & Chandon cuvee and house proportions are unspecified. No matching training sheet.",
-        "Recipe evidence does not establish measured finished-drink balance or current service."
+        "Moët & Chandon cuvée and house proportions unknown; no matching build sheet."
       ]
     },
     {
       "id": "endless-bloody-mary",
       "duplicateOf": null,
       "flavorEvidence": "menu-source-check",
-      "evidenceBasis": "Ingredient/build-based expectation",
+      "evidenceBasis": "Menu ingredient expectation",
       "corrections": [
-        "tasting",
-        "signatureTraits",
-        "tags",
-        "research",
-        "pairings",
-        "pairingReview"
+        "Menu names Irvine Vodka, Zing Zang Bloody Mary Mix and spiced rim. Distinct from Shakey’s garnished build."
       ],
       "pairingCount": 2,
-      "pairingCautionCount": 0,
+      "pairingCautionCount": 2,
       "openQuestions": [
-        "No garnish detail or heat level is specified. Irvine Vodka spelling is retained as venue wording; exact product identity is not resolved.",
-        "Recipe evidence does not establish measured finished-drink balance or current service."
+        "No matching build sheet; ratio, garnish beyond spiced rim, heat, and Irvine Vodka exact identity unconfirmed."
       ]
     },
     {
       "id": "happy-hour-margarita",
       "duplicateOf": null,
       "flavorEvidence": "menu-source-check",
-      "evidenceBasis": "Conditional recipe reference",
+      "evidenceBasis": "Conditional name-only recipe reference",
       "corrections": [
-        "tasting",
-        "signatureTraits",
-        "tags",
-        "research",
-        "pairings",
-        "pairingReview"
+        "Name-only happy hour menu listing verified. Conventional Margarita may involve tequila and citrus; no confirmed house ingredients, strength or proportions."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 3,
       "openQuestions": [
-        "No house ingredient list or training sheet. Do not borrow Snake Oil or Gris-Gris Rita recipe, or assume orange liqueur.",
-        "No house ingredient list or training sheet. Do not borrow Snake Oil or Gris-Gris Rita recipe, or assume orange liqueur.",
-        "Recipe evidence does not establish measured finished-drink balance or current service."
+        "No matching build sheet or ingredient description. Do not adopt Snake Oil or Gris-Gris build."
       ]
     },
     {
       "id": "house-old-fashioned",
       "duplicateOf": null,
       "flavorEvidence": "menu-source-check",
-      "evidenceBasis": "Conditional recipe reference",
+      "evidenceBasis": "Conditional name-only recipe reference",
       "corrections": [
-        "tasting",
-        "signatureTraits",
-        "tags",
-        "research",
-        "pairings",
-        "pairingReview"
+        "Name-only happy hour listing verified; no base spirit, sweetener or bitter identity assured."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 3,
       "openQuestions": [
-        "No house recipe or training sheet. Do not borrow the Smoked or Private Barrel builds, bourbon brand or proof.",
-        "No house recipe or training sheet. Do not borrow the Smoked or Private Barrel builds, bourbon brand or proof.",
-        "Recipe evidence does not establish measured finished-drink balance or current service."
+        "No matching build sheet or recipe. Do not borrow Smoked or Private Barrel recipes."
       ]
     },
     {
       "id": "red-bull-watermelon",
       "duplicateOf": null,
-      "flavorEvidence": "conditional-reference-reviewed",
-      "evidenceBasis": "Product-specific reference",
+      "flavorEvidence": "conditional-reference-reverified",
+      "evidenceBasis": "Red Bull Watermelon edition conditional product reference",
       "corrections": [
-        "aroma",
-        "flavor",
-        "body",
-        "finish"
+        "Verified watermelon flavor; remove ungrounded sweetness precision and explicitly distinguish historical sugarfree variant."
       ],
       "pairingCount": 2,
       "pairingCautionCount": 2,
       "openQuestions": [
-        "The producer reference confirms watermelon flavor only; nutrition and formulation are market-specific."
+        "Menu does not specify regular vs prior Sugarfree watermelon edition, exact can, or formulation; no nutrition or caffeine claim."
       ]
     },
     {
@@ -5393,18 +5002,12 @@
       "flavorEvidence": "recipe-and-menu-source-check",
       "evidenceBasis": "Ingredient/build-based expectation",
       "corrections": [
-        "tasting",
-        "signatureTraits",
-        "tags",
-        "research",
-        "pairings",
-        "pairingReview"
+        "Menu peach-infused Benchmark, peach tea syrup and orchard citrus verified. Training details peach oleo, tea cordial, brewed tea blend, Orchard and Saline Solutions. Orchard Solution is not assumed to be a particular citrus juice."
       ],
       "pairingCount": 2,
-      "pairingCautionCount": 0,
+      "pairingCautionCount": 2,
       "openQuestions": [
-        "House tea, oleo, cordial and Orchard Solution recipes are missing. Measures are supplied, but batch composition and solution strength are not.",
-        "Recipe evidence does not establish measured finished-drink balance or current service."
+        "House peach oleo/tea cordial/Orchard Solution formulation unknown. Listed individual liquid ingredients sum to 3.75 oz before brewed tea, but drops and final dilution are not specified; no exact strength."
       ]
     },
     {
@@ -5413,18 +5016,12 @@
       "flavorEvidence": "recipe-and-menu-source-check",
       "evidenceBasis": "Ingredient/build-based expectation",
       "corrections": [
-        "tasting",
-        "signatureTraits",
-        "tags",
-        "research",
-        "pairings",
-        "pairingReview"
+        "Menu and training share gin, pear, aloe, lime, Carpano Bianco and Cocchi Americano. Training adds Chareau brand, herb rim and pear-cube garnish; menu lists herbs and vanilla."
       ],
       "pairingCount": 2,
-      "pairingCautionCount": 1,
+      "pairingCautionCount": 3,
       "openQuestions": [
-        "Pear Verdita and Lady Creme Syrup formulations are not supplied; the sheet does not independently spell out cilantro, mint or vanilla. Ingredient measures and batched build differ.",
-        "Recipe evidence does not establish measured finished-drink balance or current service."
+        "Pear Verdita and Lady Creme Syrup formulations not supplied; menu states cilantro, mint and vanilla, but component mapping is not explicit. Ingredient measures and grouped build cannot be reconciled without batch recipes; sheet also contains typo '.25 voz'."
       ]
     },
     {
@@ -5433,18 +5030,12 @@
       "flavorEvidence": "recipe-and-menu-source-check",
       "evidenceBasis": "Ingredient/build-based expectation",
       "corrections": [
-        "tasting",
-        "signatureTraits",
-        "tags",
-        "research",
-        "pairings",
-        "pairingReview"
+        "Menu and training support tequila, Paw-Paw, bell pepper and pineapple preparations, and lime. 3.5 oz Gris Booze plus lime is named in build, but no complete batch formula; no finished ABV. Paw-Paw ingredient list supports a botanical citrus and spice expectation."
       ],
       "pairingCount": 2,
-      "pairingCautionCount": 1,
+      "pairingCautionCount": 3,
       "openQuestions": [
-        "Rim composition is unspecified in the sheet; current menu specifies Tony Chachere's. Corn Ribs pairing must reflect fresh Parmesan/aioli/blackening rather than old cheddar/crema/pork components.",
-        "Recipe evidence does not establish measured finished-drink balance or current service."
+        "Menu names Tony Chachere's seasoning; training says Gris Gris rim with yellow bell pepper garnish. No rim recipe or heat level established. Do not infer chile heat from bell pepper."
       ]
     },
     {
@@ -5453,18 +5044,12 @@
       "flavorEvidence": "recipe-and-menu-source-check",
       "evidenceBasis": "Ingredient/build-based expectation",
       "corrections": [
-        "tasting",
-        "signatureTraits",
-        "tags",
-        "research",
-        "pairings",
-        "pairingReview"
+        "Menu and training match Jameson, Luxardo Amaretto, Paw-Paw, citrus sherbet, lemon and thyme. Smoked thyme and lemon swathe specified in garnish. Paw-Paw ingredient list supports a botanical citrus and spice expectation."
       ],
       "pairingCount": 2,
-      "pairingCautionCount": 0,
+      "pairingCautionCount": 2,
       "openQuestions": [
-        "Citrus Sherbet is an unspecified house preparation; do not infer frozen dairy or an allergen-free recipe. No exact sweet-tart balance is established.",
-        "Recipe evidence does not establish measured finished-drink balance or current service."
+        "No formula for house citrus sherbet; neither dairy-free nor frozen dairy can be inferred. No foaming ingredient specified. Smoked thyme garnish does not imply smoked whiskey."
       ]
     },
     {
@@ -5473,18 +5058,12 @@
       "flavorEvidence": "recipe-and-menu-source-check",
       "evidenceBasis": "Ingredient/build-based expectation",
       "corrections": [
-        "tasting",
-        "signatureTraits",
-        "tags",
-        "research",
-        "pairings",
-        "pairingReview"
+        "Menu and sheet confirm Vol. 3 grapefruit, lime, orgeat, reposado and amaretto. Training additionally identifies Angostura, black walnut and cherry bitters blend and smoked-cinnamon glass."
       ],
       "pairingCount": 2,
-      "pairingCautionCount": 0,
+      "pairingCautionCount": 2,
       "openQuestions": [
-        "Vol. 3 bitters are Angostura, black walnut and cherry; their intensity is not known. Batched pour and ingredient measures differ. Do not import Vol. 2 elderflower.",
-        "Recipe evidence does not establish measured finished-drink balance or current service."
+        "Training lists tequila, amaretto and nine dashes bitters separately; build lists a 1.75 oz batch pour, not equal to separate 2 oz spirit/liqueur measures before bitters. Actual grouped formulation unknown; do not substitute Vol. 2 elderflower. Menu explicitly flags nut allergy; venue confirmation required."
       ]
     },
     {
@@ -5493,26 +5072,45 @@
       "flavorEvidence": "recipe-and-menu-source-check",
       "evidenceBasis": "Ingredient/build-based expectation",
       "corrections": [
-        "tasting",
-        "signatureTraits",
-        "tags",
-        "research",
-        "pairings",
-        "pairingReview"
+        "Menu and training share Pierre Ferrand Cognac, Old Forester Rye, Licor 43, chicory, espresso and orange. Training adds Hoodoo Chicory Liqueur, saline, Regans Orange Bitters and Lady Creme Tea Syrup; grouped batch build given without exact composition."
       ],
       "pairingCount": 2,
-      "pairingCautionCount": 2,
+      "pairingCautionCount": 4,
       "openQuestions": [
-        "Espresso pull and dilution are not measured; Lady Creme Tea Syrup composition is not provided. The menu's vanilla note is not a separately documented vanilla measure.",
-        "Recipe evidence does not establish measured finished-drink balance or current service."
+        "Espresso-pull size, syrup composition and dilution not specified. Menu vanilla note not an independently documented vanilla ingredient; no batch concentration or finished ABV."
+      ]
+    },
+    {
+      "id": "the-grinch",
+      "duplicateOf": null,
+      "flavorEvidence": "menu-source-check",
+      "evidenceBasis": "Seasonal menu ingredient-based expectation",
+      "corrections": [
+        "New seasonal listing confirmed by the Palm Beach Gardens-linked menu and separate venue holiday feature; both identify mint liqueur and vanilla milkshake. Holiday feature specifies Redemption bourbon, while menu names Redemption whiskey. No supplied training sheet or measured tasting."
+      ],
+      "pairingCount": 0,
+      "pairingCautionCount": 0,
+      "openQuestions": [
+        "Location-linked menu names Redemption whiskey; the holiday feature specifies Redemption bourbon. Exact bottle/expression, proportions, milkshake formulation, preparation, allergens, current availability and finished ABV are not verified."
       ]
     }
   ],
   "recursiveReview": {
     "checkedAt": "2026-12-23",
-    "reviewedRecords": 271,
-    "remainingRecords": 88,
+    "reviewedRecords": 360,
+    "remainingRecords": 0,
     "ledger": "audits/recursive-review.json",
-    "scope": "The October category review remains the all-record baseline. Only these ledger records received new evidence checks."
+    "scope": "The October category review covers the 359-record historical baseline. New additions have independent dated evidence in this ledger.",
+    "baselineRecords": 359,
+    "addedRecords": 1
+  },
+  "pairingExpansion": {
+    "checkedAt": "2026-12-23",
+    "baselinePairings": 696,
+    "addedPairings": 20,
+    "activePairings": 716,
+    "ledger": "audits/pairing-expansion-2026-12-23.json",
+    "scope": "Editorial menu-component and product-reference application; no new tasting review or venue confirmation.",
+    "additionalLedger": "audits/pairing-expansion-2026-12-23-wave2.json"
   }
 }

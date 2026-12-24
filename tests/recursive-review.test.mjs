@@ -11,13 +11,22 @@ test('new profile reviews have a dated evidence ledger and exact coverage, not b
   assert.equal(ledger.totalRecords, entries.length);
   assert.ok(latest.size >= 6);
   assert.equal(audit.recursiveReview.reviewedRecords, latest.size);
+  assert.equal(ledger.reviews.filter(row=>row.outcome!=='added').length,ledger.baselineRecords);
+  assert.equal(ledger.reviews.filter(row=>row.outcome==='added').length,audit.recursiveReview.addedRecords);
   for (const entry of entries) {
     const row = latest.get(entry.id);
     assert.equal(entry.research.flavorCheck.checkedAt, row?.checkedAt ?? '2026-10-03', entry.id);
     if (!row) continue;
     assert.equal(entry.research.reviewedAt, row.checkedAt);
-    assert.ok(['corrected','verified','partial','unresolved'].includes(row.outcome));
-    assert.ok(row.before.tasting && row.after.tasting);
+    if (row.outcome === 'added') {
+      assert.equal(row.before, null, row.id);
+      assert.equal(entry.sourceRecord.addedAt, row.checkedAt, row.id);
+      assert.ok(entry.sourceRecord.addedFrom, row.id);
+    } else {
+      assert.ok(['corrected','verified','partial','unresolved'].includes(row.outcome));
+      assert.ok(row.before.tasting, row.id);
+    }
+    assert.ok(row.after.tasting, row.id);
     assert.deepEqual(row.after.tasting, entry.tasting);
     assert.ok(row.sources.length && row.remainingUncertainty, row.id);
     for (const source of row.sources) {
@@ -84,4 +93,50 @@ test('every whiskey and spirit record has individual fresh evidence and unresolv
  assert.equal(byId.get('old-charter-oak-chinkapin-oak').strength.proof,93);
  assert.equal(byId.get('whistlepig-piggyback-6-year-rye').strength.abv,48.28);
  assert.equal(byId.get('luxardo-amaretto-di-saschira').strength.confirmation,'label-required');
+});
+
+test('December review covers every stored record and preserves recipe/strength uncertainty', () => {
+ const ledger = read('../audits/recursive-review.json');
+ const rows = new Map(ledger.reviews.map(r=>[r.id,r]));
+ assert.equal(rows.size, entries.length);
+ assert.equal(ledger.reviews.length, entries.length);
+ assert.equal(audit.recursiveReview.remainingRecords, 0);
+ for(const item of entries) {
+   const row=rows.get(item.id);
+   assert.ok(row, item.id);
+   assert.ok(row.sources.every(s=>s.url.startsWith('https://')),item.id);
+   if(['Cocktail','Mocktail'].includes(item.family)) {
+     assert.match(item.research.tastingBasis,/ingredient|build/i,item.id);
+     assert.equal(item.strength.abv,undefined,item.id);
+   }
+ }
+ assert.match(byId.get('saint-vallencourt').research.resolution,/4\.25 oz, matching/);
+ assert.ok(byId.get('the-big-lebowski').ingredients.some(s=>/coconut cream.*OR whipped cream/.test(s)));
+ assert.ok(byId.get('breakfast-old-fashioned').ingredients.some(s=>/maple syrup.*OR brown sugar/.test(s)));
+ for(const id of ['gris-gris-rita','jameoretto-sour'])assert.ok(rows.get(id).sources.some(s=>s.url==='https://munyonspawpaw.com/our-recipe/'));
+});
+
+test('new seasonal profile has its own evidence and no invented prior record, build or strength', () => {
+  const entry = byId.get('the-grinch');
+  assert.ok(entry);
+  assert.equal(entry.menu.status,'listed');
+  assert.equal(entry.menu.seasonal,true);
+  assert.equal(entry.menu.checkedAt,'2026-12-23');
+  assert.match(entry.research.tastingBasis,/ingredient.*expectation/i);
+  assert.match(entry.research.ambiguityStatus,/whiskey.*bourbon/i);
+  assert.equal(entry.strength.confirmation,'recipe-dependent');
+  assert.equal(entry.strength.abv,undefined);
+  assert.equal(entry.strength.proof,undefined);
+  assert.equal(entry.pairings.restaurant.length,0);
+  assert.ok(entry.pairingReview.note);
+  const ledger=read('../audits/recursive-review.json');
+  const row=ledger.reviews.find(row=>row.id===entry.id);
+  assert.equal(row.outcome,'added');
+  assert.equal(row.before,null);
+  assert.equal(ledger.baselineRecords,359);
+  assert.equal(ledger.totalRecords,360);
+  assert.equal(row.sources.length,2);
+  assert.ok(row.sources.some(source=>source.url==='https://voodoobayou.com/menu/'));
+  assert.ok(row.sources.some(source=>source.url==='https://voodoobayou.com/the-grinch-voodoo-bayous-limited-holiday-cocktail/'));
+  assert.equal(entry.sourceRecord.addedAt,row.checkedAt);
 });

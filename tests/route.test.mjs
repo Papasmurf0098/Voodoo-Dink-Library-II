@@ -12,7 +12,7 @@ test('route validation canonicalizes legacy IDs and rejects invalid filters', ()
   assert.equal(state.selectedId, duplicate.id);
   assert.equal(state.dish, 'new-dish');
   assert.equal(state.category, 'All');
-  assert.equal(state.sort, 'name');
+  assert.equal(state.sort, 'relevance');
   assert.equal(state.flavor, '');
   const roundTrip = readRoute(new URL(routeUrl('/library/', state), 'https://example.com').search, entries, food);
   assert.deepEqual(roundTrip, state);
@@ -21,6 +21,68 @@ test('route validation canonicalizes legacy IDs and rejects invalid filters', ()
 
 test('shared profile URLs omit private collection scopes and unrelated filters', () => {
   assert.equal(profileUrl('https://example.com/library/?scope=favorites&q=smoke#old', 'bourbon-peach-tea'), 'https://example.com/library/?drink=bourbon-peach-tea');
-  assert.equal(readRoute('', entries, food).sort, 'name');
+  assert.equal(readRoute('', entries, food).sort, 'relevance');
   assert.equal(readRoute('', entries, food, 'family').sort, 'family');
+  assert.equal(readRoute('?sort=name', entries, food).sort, 'name');
+  assert.match(routeUrl('/library/',{ ...readRoute('',entries,food), sort:'name' }), /sort=name/);
+});
+
+test('strength scope is a validated shareable collection filter, not a private profile link field', () => {
+  for (const filter of ['reference','menu-nonalcoholic','unconfirmed']) {
+    const state=readRoute('?strength='+filter+'&sort=abv-asc',entries,food);
+    assert.equal(state.strengthScope,filter);
+    assert.equal(routeUrl('/library/',state),'/library/?sort=abv-asc&strength='+filter);
+    assert.equal(profileUrl('https://example.com/library/?strength='+filter,'the-grinch'),'https://example.com/library/?drink=the-grinch');
+  }
+  assert.equal(readRoute('?strength=invalid',entries,food).strengthScope,'');
+});
+
+test('training source search round-trips as a collection flag but not a shared profile field', () => {
+  const state=readRoute('?q=black+tape&training=1',entries,food);
+  assert.equal(state.trainingOnly,true);
+  assert.equal(routeUrl('/library/',state),'/library/?q=black+tape&training=1');
+  assert.equal(readRoute('?training=true',entries,food).trainingOnly,false);
+  assert.equal(profileUrl('https://example.com/library/?training=1&q=black+tape','espresso-old-fashioned'),'https://example.com/library/?drink=espresso-old-fashioned');
+});
+
+test('training field route is validated, backward compatible and only active in training mode',()=>{
+  for(const field of ['ingredients','build','ice','presentation']){
+    const state=readRoute('?training=1&trainingField='+field+'&q=mint',entries,food);
+    assert.equal(state.trainingField,field);
+    assert.equal(new URL(routeUrl('/library/',state),'https://example.com').searchParams.get('trainingField'),field);
+    assert.equal(profileUrl('https://example.com/library/?training=1&trainingField='+field,'verdita'),'https://example.com/library/?drink=verdita');
+  }
+  assert.equal(readRoute('?training=1&trainingField=invalid',entries,food).trainingField,'');
+  assert.equal(readRoute('?trainingField=ingredients',entries,food).trainingField,'');
+  assert.equal(readRoute('?training=1',entries,food).trainingField,'');
+  assert.equal(routeUrl('/library/',{...readRoute('',entries,food),trainingField:'build'}),'/library/');
+});
+
+test('ingredient reference search round trips and cannot conflict with training mode',()=>{
+  const state=readRoute('?q=gin+lime&ingredients=1',entries,food);
+  assert.equal(state.ingredientsOnly,true);
+  assert.equal(routeUrl('/library/',state),'/library/?q=gin+lime&ingredients=1');
+  assert.equal(readRoute('?ingredients=true',entries,food).ingredientsOnly,false);
+  assert.equal(readRoute('?ingredients=1&training=1',entries,food).ingredientsOnly,false);
+  assert.equal(routeUrl('/library/',{...state,trainingOnly:true}),'/library/?q=gin+lime&training=1');
+  assert.equal(profileUrl('https://example.com/library/?ingredients=1&q=mint','verdita'),'https://example.com/library/?drink=verdita');
+});
+
+test('historical dish routes retain the requested legacy identity until explicit selection',async()=>{
+  const {validateFood}=await import('../js/data.js');
+  const dishes=validateFood(JSON.parse(readFileSync(new URL('../data/food.json',import.meta.url))));
+  for(const [oldId,currentId,oldName] of [
+    ['mac','corn-ribs','Stuffed Mac & Cheese'],
+    ['grits','voodoo-krewe-snapper','Shrimp & Grits'],
+    ['fried-oysters','frenchmen-fried-oysters','Fried Oysters'],
+  ]){
+    const state=readRoute('?dish='+oldId,entries,dishes);
+    assert.equal(state.dish,currentId);
+    assert.equal(state.dishLegacy,oldId);
+    assert.equal(dishes.find(d=>d.id===currentId).legacyDishes.find(d=>d.id===oldId).name,oldName);
+    assert.equal(routeUrl('/library/',state),'/library/?dish='+oldId);
+    assert.deepEqual(readRoute(new URL(routeUrl('/library/',state),'https://example.com').search,entries,dishes),state);
+    assert.equal(routeUrl('/library/',{...state,dishLegacy:''}),'/library/?dish='+currentId);
+  }
+  assert.equal(readRoute('?dish=nonexistent',entries,dishes).dishLegacy,'');
 });

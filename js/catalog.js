@@ -1,13 +1,46 @@
-export const FAMILY_ORDER = ['All', 'Whiskey', 'Wine', 'Spirit', 'Cocktail', 'Beer', 'RTD', 'Mocktail', 'Soft Drink', 'Water'];
+import './data-schema.js';
+import { getBuildSheet } from './build-sheets.js';
+
+export const TRAINING_FIELDS = Object.freeze({ingredients:'Ingredients',build:'Build / batch',ice:'Ice / method',presentation:'Glass / garnish'});
+export const DEFAULT_SORT = 'relevance';
+export const SORT_OPTIONS = Object.freeze(['relevance','name','name-desc','abv-asc','abv-desc','family','confidence','original']);
+export const FAMILY_ORDER = ['All', ...globalThis.VoodooDataSchema.families];
 export const FLAVOR_FILTERS = {
   Citrus: /citrus|lemon|lime|orange|grapefruit|yuzu|bergamot|tangerine/,
   Fruit: /fruit|berry|berries|cherry|cherries|apple|pear|plum|peach|apricot|pineapple|mango|banana|guava|raisin|grape|melon|cassis/,
   Herbal: /herb|mint|basil|rosemary|thyme|sage|juniper|\bpine\b|fennel|anise|licorice|\bbay\b|\bfir\b/,
   Smoke: /smok|peat|bonfire/,
   Spice: /spice|pepper|cinnamon|clove|ginger|nutmeg|cardamom|chile/,
-  Roast: /cocoa|chocolate|coffee|espresso|mocha|toast/,
+  Roast: /cocoa|chocolate|coffee|espresso|mocha|toast|\broast(?:ed|ing)?\b/,
   Creamy: /cream|milkshake|silky|velvety|\bbutter\b/,
 };
+
+export const STRENGTH_SCOPES = Object.freeze({
+  reference: 'Numeric product reference',
+  'menu-nonalcoholic': 'Menu-designated non-alcoholic',
+  unconfirmed: 'Strength not established',
+});
+
+export function hasNumericStrength(strength) {
+  return Number.isFinite(strength?.abv) && strength.abv >= 0 && strength.abv <= 100;
+}
+
+export function strengthScope(strength) {
+  if (['non-alcoholic-menu', 'menu-designation'].includes(strength?.confirmation)) return 'menu-nonalcoholic';
+  if (['reference-bottling', 'menu-and-secondary-reference'].includes(strength?.confirmation) && hasNumericStrength(strength)) return 'reference';
+  return 'unconfirmed';
+}
+
+export function strengthScopeLabel(strength) {
+  const scope = strengthScope(strength);
+  if (scope === 'reference') return 'Reference ABV';
+  if (scope === 'menu-nonalcoholic') return 'Menu designation';
+  return ({
+    'label-required': 'Label needed',
+    'vintage-dependent': 'Vintage / label needed',
+    'recipe-dependent': 'Recipe dependent',
+  })[strength?.confirmation] || 'Not established';
+}
 
 const CONFIDENCE_RANK = { High: 0, Medium: 1, Low: 2 };
 
@@ -19,6 +52,70 @@ export function normalizeCatalog(payload) {
     legacyIds: duplicates.filter((old) => old.duplicateOf === entry.id).map((old) => old.id),
     aliases: [...(entry.aliases || []), ...duplicates.filter((old) => old.duplicateOf === entry.id).map((old) => old.name)],
   }, index));
+}
+
+// A filter is an index of existing sensory text, not a claim about
+// ingredients or a venue tasting. Exclude explicit absence/no-evidence
+// clauses; retain conditional positive descriptors verbatim for display.
+const CREAMY_TEXTURE = /\b(?:creamy|creaminess|silky|silkiness|velvety|velvetiness)\b/;
+function noteClaimsFlavor(note,pattern) {
+  if (typeof note!=='string' || !note.trim()) return false;
+  return note.split(/[;.!?]+/).some(clause=>{
+    const text=normalizeText(clause).trim();
+    if (!pattern.test(text)) return false;
+    if (/^(?:no|not|without|unknown|unconfirmed|unspecified|selection dependent|depends on)\b/.test(text)) return false;
+    if (/\b(?:not (?:separately )?(?:identified|listed|named|documented|established|specified|measured)|(?:does|did|do) not (?:name|identify|list|specify|describe|document|establish|report|confirm|mention)|no (?:specific|documented|verified)\b)\b/.test(text)) {
+      // Only treat the part before a clear contrast as positive evidence.
+      return text.split(/\b(?:but|while|although)\b/).length>1 &&
+        pattern.test(text.split(/\b(?:but|while|although)\b/)[0]) &&
+        !/\bnot\b/.test(text.split(/\b(?:but|while|although)\b/)[0]);
+    }
+    return true;
+  });
+}
+function indexFlavorNotes(entry,summary) {
+  const tasting=entry.tasting || {};
+  const rows=[...(tasting.flavor || []).map(note=>({field:'Palate',note})),...(tasting.aroma || []).map(note=>({field:'Aroma',note}))];
+  const texture=[{field:'Body',note:tasting.body},{field:'Finish',note:tasting.finish}];
+  return Object.fromEntries(Object.entries(FLAVOR_FILTERS).map(([name,pattern])=>{
+    // An identity-only reference may remain discoverable by lexical search,
+    // but its unresolved tasting text cannot establish a flavor filter match.
+    if(summary.label==='Reference needs confirmation')return [name,[]];
+    const matches=rows.filter(row=>noteClaimsFlavor(row.note,pattern));
+    const evidence=name==='Creamy' ? [...texture.filter(row=>noteClaimsFlavor(row.note,CREAMY_TEXTURE)),...matches] : matches;
+    return [name,evidence];
+  }));
+}
+export function flavorMatchNotes(entry,flavor) {
+  return entry._flavorMatches?.[flavor] || [];
+}
+
+// A brief is a stage-labelled excerpt of the existing reference, not a
+// new tasting. Prefer the palate; never turn an unresolved identity into
+// a specific flavor claim. Some unresolved listings have a separately
+// scoped producer reference or an explicitly documented style expectation.
+export function usableTastingNotes(values) {
+  return (values||[]).filter(value=>typeof value==='string' && value.trim() &&
+    !/^(?:not (?:established|documented|specified|independently established|separately established|separately specified|independently documented)|unknown|selection-dependent|depends on|unspecified)/i.test(value.trim()));
+}
+export function tastingSummary(entry,limit=3) {
+  const status=entry.research?.flavorCheck?.status||'';
+  const profileLevel=entry.research?.profileLevel||'';
+  const recipe=['Cocktail','Mocktail'].includes(entry.family);
+  const palate=usableTastingNotes(entry.tasting?.flavor);
+  const aroma=usableTastingNotes(entry.tasting?.aroma);
+  const style=!recipe && /(?:style|sensory) expectation/i.test([profileLevel,...palate,...aroma].join(' '));
+  const scopedUnresolved=status==='primary-reference-identity-unresolved' &&
+    ['Medium','High'].includes(entry.research?.confidence) && Boolean(profileLevel);
+  if(/unresolved/i.test(status)&&!scopedUnresolved&&!style){
+    return {label:'Reference needs confirmation',notes:[],field:'',scope:'',text:entry.research?.ambiguityStatus||'Specific tasting not established.'};
+  }
+  const field=palate.length?'Palate':'Aroma';
+  const notes=(palate.length?palate:aroma).slice(0,limit);
+  if(!notes.length)return {label:'Tasting detail',notes,field:'',scope:'',text:'Specific tasting notes not documented.'};
+  const conditional=/conditional/i.test(status)||scopedUnresolved;
+  const label=style?'Style expectation':recipe?`Expected ${field.toLowerCase()}`:`${conditional?'Conditional reference':'Reference'} ${field.toLowerCase()}`;
+  return {label,notes,field,scope:!recipe&&(conditional||style)?profileLevel:'',text:notes.join(' · ')};
 }
 
 export function enrichEntry(entry, index = 0) {
@@ -54,18 +151,56 @@ export function enrichEntry(entry, index = 0) {
     ...pairingTerms,
   ].filter(Boolean).join(' ');
 
-  const preview = entry.tasting?.aroma?.slice(0, 3).join(' · ')
-    || entry.tasting?.flavor?.slice(0, 3).join(' · ')
-    || entry.signatureTraits?.[0]
-    || 'Tasting profile available';
+  // Search scope is explicit: a dish or caveat match must not masquerade as
+  // a beverage ingredient. Retain the original broad searchable index.
+  const searchGroups = [
+    ['name / identity', [entry.name, ...(entry.aliases || []), entry.menu?.displayName,
+      entry.family, entry.category, entry.subtype, entry.varietal, entry.producer,
+      entry.origin?.country, entry.origin?.region, entry.origin?.display]],
+    ['ingredients', entry.ingredients || []],
+    ['tasting notes', tastingTerms],
+    ['profile descriptors', [...(entry.tags || []), ...(entry.whiskey?.displayTags || []),
+      ...(entry.whiskey?.styleTerms || []), ...(entry.signatureTraits || [])]],
+    ['research caveats', entry.research?.caveats || []],
+    ['pairing text', pairingTerms],
+  ].map(([label,values]) => ({label,text:normalizeText(values.filter(Boolean).join(' '))}));
 
+  // Keep supplied training evidence separate from the active catalog search.
+  const sheet = getBuildSheet(entry);
+  const trainingLines = sheet?.text ? ['ingredients','build','ice','presentation'].flatMap(field =>
+    sheet.text[field].map(line=>({field,line,normalized:normalizeText(line)}))) : [];
+  const trainingFieldTokens = sheet?.text ? Object.fromEntries(Object.keys(TRAINING_FIELDS).map(field=>[
+    field,trainingLines.filter(row=>row.field===field).flatMap(row=>tokenize(row.line)),
+  ])) : {};
+  const trainingSearch = sheet?.text ? normalizeText([
+    entry.name, ...(entry.aliases || []), sheet.title, sheet.text.kind,
+    ...trainingLines.map(row=>row.line),
+  ].filter(Boolean).join(' ')) : '';
+
+  const preview = tastingSummary(entry);
+
+  const ingredientRows=(entry.ingredients||[]).filter(value=>typeof value==='string'&&value.trim()).map(line=>({line,tokens:tokenize(line)}));
+  const flavorMatches=indexFlavorNotes(entry,preview);
   return {
     ...entry,
     _index: index,
     _search: normalizeText(searchable),
-    _preview: preview,
+    _searchGroups: searchGroups,
+    _directSearch: searchGroups.slice(0,4).map(group=>group.text).join(" "),
+    _ingredientRows: ingredientRows,
+    _ingredientTokens: ingredientRows.flatMap(row=>row.tokens),
+    _trainingSearch: trainingSearch,
+    _trainingLines: trainingLines,
+    _trainingFieldTokens: trainingFieldTokens,
+    _searchName: normalizeText(entry.name),
+    _searchAliases: [...(entry.aliases || []), entry.menu?.displayName].filter(Boolean).map(normalizeText),
+    _searchIdentity: normalizeText([entry.producer, entry.subtype, entry.varietal, entry.category, entry.family].filter(Boolean).join(" ")),
+    _preview: preview.text,
+    _previewLabel:preview.label,
+    _previewScope:preview.scope,
     _hasPairings: pairingTerms.length > 0,
-    _flavors: Object.entries(FLAVOR_FILTERS).filter(([, pattern]) => pattern.test(normalizeText([...(entry.tasting?.aroma || []), ...(entry.tasting?.flavor || [])].join(' ')))).map(([name]) => name),
+    _flavorMatches: flavorMatches,
+    _flavors: Object.keys(flavorMatches).filter(name=>flavorMatches[name].length),
     _hasCaveat: Boolean(entry.research?.caveats?.length || (entry.research?.ambiguityStatus && entry.research.ambiguityStatus !== 'Clear')),
   };
 }
@@ -74,15 +209,62 @@ export function deriveFacets(entries) {
   const familyCounts = { All: entries.length };
   const categoryCounts = new Map();
   const producers = new Set();
+  const dishCounts = new Map();
 
   for (const entry of entries) {
     familyCounts[entry.family] = (familyCounts[entry.family] || 0) + 1;
     const key = `${entry.family}::${entry.category}`;
     categoryCounts.set(key, (categoryCounts.get(key) || 0) + 1);
     if (entry.producer) producers.add(entry.producer);
+    for (const id of new Set((entry.pairings?.restaurant || []).map(pair=>pair.dishId).filter(Boolean))) dishCounts.set(id,(dishCounts.get(id)||0)+1);
   }
 
-  return { familyCounts, categoryCounts, producerCount: producers.size };
+  return { familyCounts, categoryCounts, dishCounts, producerCount: producers.size };
+}
+
+// Only recorded menu words and aliases, not inferred ingredients. Index a
+// few literal joined menu spellings as their familiar separated words too;
+// arbitrary substring matching (ham in graham; fish in crawfish) is misleading.
+const DISH_JOINED_WORDS = new Map([
+  ['cornbread',['cornbread','corn','bread']],
+  ['crabcake',['crabcake','crab','cake']],
+  ['redfish',['redfish','red','fish']],
+  ['hushpuppies',['hushpuppies','hush','puppies']],
+]);
+function dishTokens(text) {
+  return tokenize(text).flatMap(word=>DISH_JOINED_WORDS.get(word) || [word]);
+}
+const matchesDishTerm = (tokens,term)=>tokens.some(token=>token.startsWith(term));
+const matchesDishTerms = (tokens,terms)=>terms.every(term=>matchesDishTerm(tokens,term));
+
+export function dishSearchAlias(dish, query = '') {
+  const terms=tokenize(query);
+  if (!terms.length) return '';
+  const current=dishTokens([dish.name,dish.components,dish.service].filter(Boolean).join(' '));
+  const missing=terms.filter(term=>!matchesDishTerm(current,term));
+  if (!missing.length) return '';
+  return (dish.aliases||[]).find(alias=>missing.some(term=>matchesDishTerm(dishTokens(alias),term))) || '';
+}
+
+export function searchDishes(dishes, query = '') {
+  const normalized = normalizeText(query);
+  const terms = tokenize(query);
+  return dishes.filter(dish=>dish.status !== 'not-found').map(dish=>{
+    const name = normalizeText(dish.name);
+    const aliases=(dish.aliases||[]).map(normalizeText);
+    const nameTokens=dishTokens(dish.name);
+    const aliasTokens=(dish.aliases||[]).flatMap(dishTokens);
+    const words=[...nameTokens,...aliasTokens,...dishTokens([dish.components,dish.service].filter(Boolean).join(' '))];
+    if (!matchesDishTerms(words,terms)) return null;
+    const rank = !normalized || name===normalized ? 0 :
+      aliases.includes(normalized) ? 1 :
+      name.startsWith(normalized) ? 2 :
+      aliases.some(alias=>alias.startsWith(normalized)) ? 3 :
+      (' '+name).includes(' '+normalized) ? 4 :
+      matchesDishTerms(nameTokens,terms) ? 5 :
+      matchesDishTerms([...nameTokens,...aliasTokens],terms) ? 6 : 7;
+    return {dish,rank};
+  }).filter(Boolean).sort((a,b)=>a.rank-b.rank || a.dish.name.localeCompare(b.dish.name)).map(item=>item.dish);
 }
 
 export function getCategories(entries, family = 'All') {
@@ -96,34 +278,178 @@ export function getCategories(entries, family = 'All') {
     .map(([name, count]) => ({ name, count }));
 }
 
-export function filterCatalog(entries, state) {
+export function filterCatalog(entries, state, {navigationCounts=null,members=null} = {}) {
   const terms = tokenize(state.query);
+  const ingredients = !state.trainingOnly && state.ingredientsOnly;
+  const field = state.trainingOnly && Object.hasOwn(TRAINING_FIELDS,state.trainingField) ? state.trainingField : '';
+  const add = (map,key) => map.set(key,(map.get(key)||0)+1);
+  // Unrestricted counts within the chosen search corpus let empty-state
+  // recovery offer the narrowest useful destination without extra scans.
+  const recovery = navigationCounts ? (navigationCounts.recovery={all:0,scope:0,current:0,currentProfiles:0}) : null;
   return entries.filter((entry) => {
+    const inCorpus = state.trainingOnly ? Boolean(entry._trainingSearch) : ingredients ? Boolean(entry._ingredientRows?.length) : true;
+    if (recovery && inCorpus) recovery.all++;
     if (state.scope === 'favorites' && !state.favorites.has(entry.id)) return false;
     if (state.scope === 'recent' && !state.recent.includes(entry.id)) return false;
-    if (state.family !== 'All' && entry.family !== state.family) return false;
-    if (state.category !== 'All' && entry.category !== state.category) return false;
+    if (recovery && inCorpus) recovery.scope++;
+    if (members && !members.has(entry.id)) return false;
+    if (recovery) {
+      recovery.currentProfiles++;
+      if (inCorpus) recovery.current++;
+    }
+    if (!inCorpus) return false;
+    const familyMatches = state.family === 'All' || entry.family === state.family;
+    const categoryMatches = state.category === 'All' || entry.category === state.category;
+    if (!navigationCounts && (!familyMatches || !categoryMatches)) return false;
     if (state.confidence !== 'All' && entry.research?.confidence !== state.confidence) return false;
     if (state.pairingsOnly && !entry._hasPairings) return false;
     if (state.caveatsOnly && !entry._hasCaveat) return false;
     if (state.dish && !entry.pairings?.restaurant?.some((pairing) => pairing.dishId === state.dish)) return false;
     if (state.flavor && !entry._flavors.includes(state.flavor)) return false;
     if (state.menu && entry.menu?.status !== state.menu) return false;
-    if (terms.length && !terms.every((term) => entry._search.includes(term))) return false;
-    return true;
+    if (state.strengthScope && strengthScope(entry.strength) !== state.strengthScope) return false;
+    if (ingredients) {
+      if (!terms.every(term=>(entry._ingredientTokens||[]).some(token=>token.startsWith(term)))) return false;
+    } else if (field) {
+      // An explicit field uses word prefixes, so "ice" does not match "juice".
+      // All query terms must occur within that original field, not a name or menu.
+      if (!terms.every(term=>(entry._trainingFieldTokens?.[field] || []).some(token=>token.startsWith(term)))) return false;
+    } else {
+      const search = state.trainingOnly ? entry._trainingSearch : entry._search;
+      if (terms.length && !terms.every((term) => search.includes(term))) return false;
+    }
+    if (navigationCounts) {
+      // Choosing a family resets category; choosing a category retains family.
+      // All other eligibility restrictions are evaluated once for both counts.
+      add(navigationCounts.families,'All');
+      add(navigationCounts.families,entry.family);
+      if (familyMatches) {
+        add(navigationCounts.categories,'All');
+        add(navigationCounts.categories,entry.category);
+      }
+    }
+    return familyMatches && categoryMatches;
   });
 }
 
-export function sortCatalog(entries, sort) {
+// Display original lines unchanged, including alternatives and source qualifiers.
+export function ingredientMatchLines(entry,query) {
+  const terms=tokenize(query);
+  return (entry._ingredientRows||[]).filter(row=>!terms.length||terms.some(term=>row.tokens.some(token=>token.startsWith(term)))).map(row=>row.line);
+}
+
+export function trainingMatchLines(entry,query,limit=3,field='') {
+  const terms = tokenize(query);
+  const scoped = Object.hasOwn(TRAINING_FIELDS,field);
+  const lines = (entry._trainingLines || []).filter(row=>!scoped || row.field===field);
+  if (!terms.length) return scoped ? lines.slice(0,limit) : [];
+  return lines.map((row,index)=>({
+    row,index,score:terms.filter(term=>scoped ? row.normalized.split(/\s+/).some(token=>token.startsWith(term)) : row.normalized.includes(term)).length,
+  })).filter(match=>match.score>0)
+    .sort((a,b)=>b.score-a.score || a.index-b.index)
+    .slice(0,limit).map(match=>match.row);
+}
+
+// Labels identify where query terms occur, not whether they are positive
+// tasting claims. Mixed terms can span multiple groups.
+export function searchMatchContext(entry, query) {
+  const terms = tokenize(query);
+  const groups = entry._searchGroups || [];
+  return {
+    direct: terms.length > 0 && terms.every(term=>(entry._directSearch || '').includes(term)),
+    labels: groups.filter(group=>terms.some(term=>group.text.includes(term))).map(group=>group.label),
+  };
+}
+
+// Broad search still matches the original corpus. On visible result cards,
+// select at most two exact field values that explain different query terms.
+// Never truncate a qualifier or reconstruct a quote from the search index.
+export function searchMatchExcerpts(entry,query,limit=2) {
+  const remaining=new Set(tokenize(query));
+  if(!remaining.size||limit<1)return [];
+  const recipe=['Cocktail','Mocktail'].includes(entry.family);
+  const summaryLabel=entry._previewLabel||tastingSummary(entry).label;
+  const unresolved=summaryLabel==='Reference needs confirmation';
+  const sensoryField=stage=>unresolved?`Unresolved ${stage.toLowerCase()} text`:recipe?`Expected ${stage.toLowerCase()}`:
+    summaryLabel==='Style expectation'?`Style expectation (${stage.toLowerCase()})`:
+      summaryLabel.startsWith('Conditional reference')?`Conditional ${stage.toLowerCase()} reference`:`${stage} reference`;
+  const rows=[];
+  const add=(group,field,values,contextual=false)=>{
+    for(const line of values) {
+      if(typeof line!=='string'||!line.trim())continue;
+      const normalized=normalizeText(line);
+      const terms=new Set([...remaining].filter(term=>normalized.includes(term)));
+      if(terms.size)rows.push({group,field,line,contextual,terms});
+    }
+  };
+  add('ingredients','Ingredient reference',entry.ingredients||[]);
+  add('tasting notes',sensoryField('Palate'),entry.tasting?.flavor||[],unresolved);
+  add('tasting notes',sensoryField('Aroma'),entry.tasting?.aroma||[],unresolved);
+  add('tasting notes',sensoryField('Body'),[entry.tasting?.body],unresolved);
+  add('tasting notes',sensoryField('Finish'),[entry.tasting?.finish],unresolved);
+  add('name / identity','Name or alias',[entry.name,...(entry.aliases||[]),entry.menu?.displayName]);
+  add('name / identity','Recorded style',[entry.family,entry.category,entry.subtype,entry.varietal]);
+  add('name / identity','Reference producer',[entry.producer]);
+  add('name / identity','Recorded origin',[entry.origin?.display,entry.origin?.country,entry.origin?.region]);
+  add('profile descriptors',unresolved?'Unresolved descriptor text':'Profile descriptor',[...(entry.tags||[]),...(entry.whiskey?.displayTags||[]),...(entry.whiskey?.styleTerms||[]),...(entry.signatureTraits||[])],unresolved);
+  add('research caveats','Research caveat',entry.research?.caveats||[],true);
+  for(const pair of entry.pairings?.restaurant||[]){
+    add('pairing text','Paired dish name',[pair.name],true);
+    add('pairing text','Pairing reason',[pair.reason],true);
+  }
+  const selected=[];
+  while(remaining.size&&selected.length<limit){
+    let best=null,bestCoverage=[];
+    for(const row of rows){
+      const coverage=[...row.terms].filter(term=>remaining.has(term));
+      if(!coverage.length)continue;
+      if(!best || Number(row.contextual)<Number(best.contextual) ||
+          (row.contextual===best.contextual&&coverage.length>bestCoverage.length)){
+        best=row;bestCoverage=coverage;
+      }
+    }
+    if(!best)break;
+    selected.push({group:best.group,field:best.field,line:best.line,contextual:best.contextual});
+    bestCoverage.forEach(term=>remaining.delete(term));
+  }
+  return selected;
+}
+
+export function sortCatalog(entries, sort, query = "", {trainingOnly = false} = {}) {
   const result = [...entries];
   switch (sort) {
+    case 'relevance': {
+      const normalized = normalizeText(query);
+      if (!normalized) return result.sort((a,b)=>a.name.localeCompare(b.name));
+      const terms = normalized.split(/\s+/);
+      const allTerms = text => terms.every(term => text.includes(term));
+      // Compute ranks once, not on each sort comparison. Exact/prefix identity wins
+      // over descriptions, but every existing filter still controls eligibility.
+      const rank = entry => {
+        const name = entry._searchName ?? normalizeText(entry.name);
+        const aliases = entry._searchAliases ?? (entry.aliases || []).map(normalizeText);
+        if (name === normalized) return 0;
+        if (aliases.includes(normalized)) return 1;
+        if (name.startsWith(normalized)) return 2;
+        if (name.includes(normalized)) return 3;
+        if (allTerms(name)) return 4;
+        if (aliases.some(alias => alias.includes(normalized))) return 5;
+        if (aliases.some(allTerms)) return 6;
+        if (allTerms(entry._searchIdentity ?? normalizeText(entry.producer))) return 7;
+        if (!trainingOnly && allTerms(entry._directSearch || "")) return 8;
+        return 9;
+      };
+      return result.map(entry => ({entry,rank:rank(entry)}))
+        .sort((a,b)=>a.rank-b.rank || a.entry.name.localeCompare(b.entry.name))
+        .map(item=>item.entry);
+    }
     case 'abv-asc':
     case 'abv-desc':
       return result.sort((a, b) => {
         const aAbv = a.strength?.abv;
         const bAbv = b.strength?.abv;
-        const aKnown = Number.isFinite(aAbv) && aAbv >= 0 && aAbv <= 100;
-        const bKnown = Number.isFinite(bAbv) && bAbv >= 0 && bAbv <= 100;
+        const aKnown = hasNumericStrength(a.strength);
+        const bKnown = hasNumericStrength(b.strength);
         // Unknown strength stays last in either direction; 0% is a known ABV.
         if (aKnown !== bKnown) return aKnown ? -1 : 1;
         const difference = aKnown && bKnown ? (aAbv - bAbv) * (sort === 'abv-desc' ? -1 : 1) : 0;
@@ -149,28 +475,65 @@ export function sortCatalog(entries, sort) {
   }
 }
 
+// Comparison is an identity lookup, not the broad library's sensory or
+// pairing search. Keep old name/alias/ID matches and allow documented
+// identity fields to work together; exact name and alias win.
+export function searchComparison(entries,originId,query) {
+  const normalized=normalizeText(query);
+  if (!normalized) return [];
+  const terms=normalized.split(/\s+/);
+  const allTerms=value=>terms.every(term=>value.includes(term));
+  return entries.filter(entry=>entry.id!==originId).map(entry=>{
+    const name=entry._searchName ?? normalizeText(entry.name);
+    const aliases=[...(entry._searchAliases || [...(entry.aliases||[]),entry.menu?.displayName].filter(Boolean).map(normalizeText)),
+      normalizeText(entry.id),...(entry.legacyIds||[]).map(normalizeText)];
+    const identity=entry._searchIdentity ?? normalizeText([entry.producer,entry.subtype,entry.varietal,entry.category,entry.family].filter(Boolean).join(' '));
+    const rank=name===normalized?0:aliases.includes(normalized)?1:name.startsWith(normalized)?2:
+      name.includes(normalized)?3:allTerms(name)?4:aliases.some(alias=>alias.startsWith(normalized))?5:
+      aliases.some(allTerms)?6:allTerms([name,...aliases,identity].join(' '))?7:-1;
+    return {entry,rank};
+  }).filter(item=>item.rank>=0)
+    .sort((a,b)=>a.rank-b.rank || a.entry.name.localeCompare(b.entry.name)).map(item=>item.entry);
+}
+
+// The default rail is a browsing aid within a beverage family, not a
+// substitution or sensory similarity prediction. A user can still explicitly
+// compare any two drinks. Use indexed positive profile themes, not generic
+// repeated tags or a lone word shared with another kind of beverage.
+function relatedContext(a,b) {
+  const same=(x,y)=>typeof x==='string'&&typeof y==='string'&&Boolean(normalizeText(x)&&normalizeText(x)===normalizeText(y));
+  const category=same(a.category,b.category);
+  const subtype=same(a.subtype,b.subtype);
+  const producer=!['Cocktail','Mocktail'].includes(a.family)&&same(a.producer,b.producer);
+  const flavors=a.research?.confidence==='Low'||b.research?.confidence==='Low' ? [] :
+    (a._flavors||[]).filter(theme=>(b._flavors||[]).includes(theme));
+  const union=new Set([...(a._flavors||[]),...(b._flavors||[])]).size;
+  return {category,subtype,producer,flavors,overlap:union?flavors.length/union:0};
+}
+export function relatedReasons(a,b) {
+  if(!a||!b||a.id===b.id||a.family!==b.family)return [];
+  const context=relatedContext(a,b);
+  return [
+    context.category ? 'Same category: '+b.category : 'Same beverage family: '+b.family,
+    ...(context.subtype?['Same recorded subtype']:[]),
+    ...(context.producer?['Same reference producer']:[]),
+    ...(context.flavors.length?['Shared profile themes: '+context.flavors.join(', ')]:[]),
+  ];
+}
 export function getRelated(entries, entry, limit = 6) {
   if (!entry) return [];
   const scored = entries
-    .filter((candidate) => candidate.id !== entry.id)
-    .map((candidate) => ({ candidate, score: relatedScore(entry, candidate) }))
-    .filter((item) => item.score > 0)
-    .sort((a, b) => b.score - a.score || a.candidate.name.localeCompare(b.candidate.name));
-  return scored.slice(0, limit).map((item) => item.candidate);
-}
-
-function relatedScore(a, b) {
-  let score = 0;
-  if (a.family === b.family) score += 6;
-  if (a.category === b.category) score += 7;
-  if (a.subtype && b.subtype && a.subtype.toLowerCase() === b.subtype.toLowerCase()) score += 4;
-  if (a.producer && b.producer && a.producer === b.producer) score += 5;
-
-  const aTerms = new Set([...(a.tags || []), ...(a.whiskey?.styleTerms || []), ...(a.tasting?.flavor || [])].map(lower));
-  for (const term of [...(b.tags || []), ...(b.whiskey?.styleTerms || []), ...(b.tasting?.flavor || [])]) {
-    if (aTerms.has(lower(term))) score += 1;
-  }
-  return score;
+    .filter(candidate=>candidate.id!==entry.id&&candidate.family===entry.family)
+    .map(candidate=>{
+      const context=relatedContext(entry,candidate);
+      return {candidate,context,score:5*Number(context.subtype)+5*Number(context.producer)+2*context.flavors.length};
+    })
+    .filter(({context})=>context.category||context.subtype||context.producer||context.flavors.length>=2)
+    .sort((a,b)=>Number(b.context.category)-Number(a.context.category)||b.score-a.score||
+      b.context.overlap-a.context.overlap||
+      Number(b.candidate.menu?.status==='listed')-Number(a.candidate.menu?.status==='listed')||
+      a.candidate.name.localeCompare(b.candidate.name));
+  return scored.slice(0,limit).map(item=>item.candidate);
 }
 
 export function catalogStats(entries) {

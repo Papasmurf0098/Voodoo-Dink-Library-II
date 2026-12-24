@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { normalizeCatalog, normalizeText, enrichEntry, filterCatalog, sortCatalog, getRelated, deriveFacets } from '../js/catalog.js';
+import { normalizeCatalog, normalizeText, enrichEntry, filterCatalog, sortCatalog, getRelated, relatedReasons, deriveFacets } from '../js/catalog.js';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
@@ -14,9 +14,9 @@ const find = (id) => entries.find((entry) => entry.id === id);
 
 test('catalog copies match and duplicate keeps a legacy route', () => {
   assert.equal(read('data/drinks.json'), read('drinks.json'));
-  assert.equal(payload.entries.length, 359);
-  assert.equal(entries.length, 358);
-  assert.equal(new Set(payload.entries.map((entry) => entry.id)).size, 359);
+  assert.equal(payload.entries.length, 360);
+  assert.equal(entries.length, 359);
+  assert.equal(new Set(payload.entries.map((entry) => entry.id)).size, 360);
   const duplicate = payload.entries.find((entry) => entry.duplicateOf);
   assert.ok(find(duplicate.duplicateOf).legacyIds.includes(duplicate.id));
   assert.ok(!find(duplicate.id));
@@ -38,8 +38,8 @@ test('every record has scoped evidence, a review date and a strength qualificati
 
 test('pairings resolve to real menu records and uncertain identities stay unpaired', () => {
   const dishes = new Map(food.dishes.map((dish) => [dish.id, dish]));
-  assert.equal(dishes.size, 44);
-  assert.equal(food.dishes.filter((dish) => dish.status === 'listed').length, 41);
+  assert.equal(dishes.size, 45);
+  assert.equal(food.dishes.filter((dish) => dish.status === 'listed').length, 42);
   let count = 0;
   for (const entry of entries) {
     assert.ok(entry.pairingReview.basis.includes('not restaurant endorsements'), entry.id);
@@ -53,8 +53,8 @@ test('pairings resolve to real menu records and uncertain identities stay unpair
       count++;
     }
   }
-  assert.equal(count, 696);
-  assert.equal(entries.filter((entry) => !entry._hasPairings).length, 11);
+  assert.equal(count, 718);
+  assert.equal(entries.filter((entry) => !entry._hasPairings).length, 12);
 });
 
 test('flavor inference does not turn pineapple into pine or disclaimer text into smoke', () => {
@@ -80,7 +80,8 @@ test('accent and punctuation search, dish filters and combined flavor filters wo
   assert.ok(filterCatalog(entries, { ...base, query: 'creme de menthe' }).some((entry) => entry.id === 'grasshopper'));
   for (const dish of food.dishes.filter((dish) => dish.status === 'listed')) {
     const matches = filterCatalog(entries, { ...base, dish: dish.id });
-    assert.ok(matches.length, dish.id);
+    if(dish.id==='oysters-rockefeller')assert.equal(matches.length,2,'only two separately documented new suggestions');
+    else assert.ok(matches.length, dish.id);
     assert.ok(matches.every((entry) => entry.pairings.restaurant.some((pair) => pair.dishId === dish.id)));
   }
   const citrus = filterCatalog(entries, { ...base, family: 'Cocktail', flavor: 'Citrus', menu: 'listed' });
@@ -96,7 +97,7 @@ test('saved/recent scopes and sorting preserve the input catalog', () => {
   const sorted = sortCatalog(entries, 'name');
   assert.notEqual(sorted, entries);
   assert.deepEqual(entries.map((entry) => entry.id), before);
-  assert.equal(deriveFacets(entries).familyCounts.All, 358);
+  assert.equal(deriveFacets(entries).familyCounts.All, 359);
   const related = getRelated(entries, entries[0]);
   assert.ok(related.length > 0 && related.length <= 6);
   assert.ok(related.every((entry) => entry.id !== id));
@@ -105,7 +106,7 @@ test('saved/recent scopes and sorting preserve the input catalog', () => {
 test('static app assets, accessible modal hooks and ingredient rendering are present', () => {
   for (const path of ['assets/whiskey-rocks.jpg', 'assets/citrus-cocktail.jpg', 'assets/wine-service.jpg', 'ASSET_CREDITS.md']) assert.ok(existsSync(new URL(path, root)), path);
   const app = read('js/app.js');
-  assert.ok(app.includes("noteGroup('Menu ingredients', entry.ingredients)"));
+  assert.ok(app.includes("noteGroup(recipe ? 'Ingredients · menu / training reference' : 'Documented ingredients', entry.ingredients)"));
   assert.ok(app.includes('role="dialog" aria-modal="true"'));
   assert.ok(app.includes('elements.profileLayer.inert = false'));
   assert.ok(app.includes("event.key === 'Tab'"));
@@ -168,4 +169,343 @@ test('ABV sorting is numeric, preserves zero, and puts unknown strengths last bo
     assert.deepEqual(sorted.slice(4).map(({ name }) => name), [...drinks.slice(4)].map(({ name }) => name).sort());
   }
   assert.deepEqual(drinks, original);
+});
+
+test('best match ranks exact names and aliases before incidental flavor or producer matches', () => {
+  const base = { family: 'All', category: 'All', confidence: 'All', scope: 'all', favorites: new Set(), recent: [] };
+  const matches = filterCatalog(entries, { ...base, query: 'old fashioned' });
+  const best = sortCatalog(matches, 'relevance', 'old fashioned');
+  assert.equal(best[0].id, 'house-old-fashioned');
+  assert.notEqual(sortCatalog(matches, 'name')[0].id, best[0].id);
+  assert.deepEqual(sortCatalog(matches, 'relevance', '').map(x=>x.id),sortCatalog(matches,'name').map(x=>x.id));
+  const synthetic = [
+    enrichEntry({id:'alpha',name:'Alpha',tasting:{flavor:['Café Noir']}}),
+    enrichEntry({id:'alias',name:'Zeta',aliases:['Cafe Noir']}),
+    enrichEntry({id:'exact',name:'Café Noir'}),
+    enrichEntry({id:'prefix',name:'Cafe Noir Reserva'}),
+  ];
+  assert.deepEqual(sortCatalog(synthetic,'relevance','CAFE noir').map(x=>x.id),['exact','alias','prefix','alpha']);
+  assert.deepEqual(synthetic.map(x=>x.id),['alpha','alias','exact','prefix']);
+});
+
+test('strength reference filters distinguish numeric bottle references, menu-designated non-alcoholic, and unresolved strengths', () => {
+  const reference = filterCatalog(entries, {...base, strengthScope:'reference'});
+  const menu = filterCatalog(entries, {...base, strengthScope:'menu-nonalcoholic'});
+  const unresolved = filterCatalog(entries, {...base, strengthScope:'unconfirmed'});
+  assert.equal(reference.length, 223);
+  assert.equal(menu.length, 11);
+  assert.equal(unresolved.length, 125);
+  assert.equal(new Set([...reference,...menu,...unresolved].map(e=>e.id)).size, entries.length);
+  assert.ok(reference.every(e=>Number.isFinite(e.strength.abv) && e.strength.abv > 0));
+  assert.ok(menu.some(e=>e.strength.abv === 0));
+  assert.ok(menu.some(e=>e.family === 'Mocktail' && e.strength.abv === undefined));
+  assert.ok(unresolved.some(e=>e.id === 'the-grinch'));
+  assert.ok(unresolved.some(e=>e.family === 'Wine'));
+  assert.ok(unresolved.every(e=>e.strength.abv === undefined));
+  assert.equal(filterCatalog(entries,{...base, family:'Wine',strengthScope:'reference'}).length,0);
+});
+
+test('training-only search covers exact supplied build text without mixing menu claims or tasting prose', () => {
+  const training={...base,trainingOnly:true};
+  assert.equal(filterCatalog(entries,training).length,25);
+  const samples=[
+    ['black tape',['espresso-old-fashioned']],
+    ['candle reviver',['saint-vallencourt']],
+    ['green tape',['verdita']],
+    ['smoke skull',['voodoo-smoked-old-fashioned']],
+    ['baby beignet',['turbo-lover-espresso-martini']],
+    ['whipped cream',['the-big-lebowski','grasshopper','hooo-lawd']],
+    ['coconut cream',[]],
+  ];
+  for(const [query,expected] of samples)
+    assert.deepEqual(filterCatalog(entries,{...training,query}).map(e=>e.id).sort(),expected.sort(),query);
+  assert.equal(filterCatalog(entries,{...training,query:'black tape',family:'Whiskey'}).length,0);
+  assert.equal(filterCatalog(entries,{...training,scope:'favorites',favorites:new Set(['the-grinch','verdita']),query:''}).length,1);
+  assert.equal(filterCatalog(entries,{...base,query:'black tape'}).length,0);
+  assert.ok(filterCatalog(entries,{...base,query:'coconut cream'}).some(e=>e.id==='the-big-lebowski'));
+});
+
+test('dish facets count each reviewed drink once and search names, menu components and service without inventing matches', async () => {
+  const { searchDishes }=await import('../js/catalog.js');
+  const dishes=food.dishes.filter(dish=>dish.status!=='not-found');
+  const {dishCounts}=deriveFacets(entries);
+  assert.equal([...dishCounts.values()].reduce((a,b)=>a+b,0),718);
+  assert.equal(dishCounts.get('oysters-rockefeller'),2);
+  assert.equal(dishCounts.get('roast-chicken'),163);
+  assert.equal(dishCounts.get('eggs'),19);
+  assert.equal(dishCounts.get('gumbo'),3);
+  assert.equal(searchDishes(dishes,'raw oysters')[0].id,'raw-oysters');
+  assert.deepEqual(searchDishes(dishes,'brunch crab').map(d=>d.id),['crab-benedict']);
+  assert.deepEqual(searchDishes(dishes,'caviar').map(d=>d.id),['eggs']);
+  assert.deepEqual(searchDishes(dishes,'coffee ice cream').map(d=>d.id).sort(),['chocolate','holy-sunday']);
+  assert.deepEqual(searchDishes(dishes,'imaginary menu ingredient'),[]);
+});
+
+test('best match puts direct beverage terms ahead of incidental pairings and caveats, without dropping matches', async () => {
+  const { searchMatchContext } = await import('../js/catalog.js');
+  const matching = query => filterCatalog(entries,{...base,query});
+  const maple = matching('maple');
+  assert.equal(maple.length,68);
+  const ranked = sortCatalog(maple,'relevance','maple');
+  assert.equal(ranked[0].id,'widow-jane-decadence');
+  assert.ok(ranked.slice(0,5).every(e=>searchMatchContext(e,'maple').direct));
+  assert.deepEqual(ranked.map(e=>e.id).sort(),maple.map(e=>e.id).sort());
+  const coconut = sortCatalog(matching('coconut cream'),'relevance','coconut cream');
+  assert.deepEqual(coconut.map(e=>e.id),['the-big-lebowski','appleton-estate-12-year-old-rare-casks']);
+  assert.ok(searchMatchContext(coconut[0],'coconut cream').labels.includes('ingredients'));
+  assert.equal(searchMatchContext(coconut[1],'coconut cream').direct,false);
+  assert.ok(searchMatchContext(coconut[1],'coconut cream').labels.includes('pairing text'));
+  assert.ok(!searchMatchContext(coconut[1],'coconut cream').labels.includes('ingredients'));
+  const synthetic = enrichEntry({name:'Test',ingredients:['orange'],research:{caveats:['vanilla not confirmed']},pairings:{restaurant:[{name:'Cake',reason:'Chocolate topping'}]}});
+  assert.equal(searchMatchContext(synthetic,'orange vanilla').direct,false);
+  assert.deepEqual(searchMatchContext(synthetic,'orange vanilla').labels,['ingredients','research caveats']);
+  assert.equal(searchMatchContext(synthetic,'chocolate').direct,false);
+  assert.deepEqual(searchMatchContext(synthetic,'chocolate').labels,['pairing text']);
+});
+
+test('flavor matches exclude explicit absence while keeping positive exact notes and qualified texture',async()=>{
+  const {flavorMatchNotes}=await import('../js/catalog.js');
+  const disclaimer=enrichEntry({name:'Fixture',tasting:{aroma:['Subtle fragrance; specific fruits not identified','No smoke claim is documented'],flavor:['Citrus only if conventional recipe','Subtle spice; specific palate fruits are not separately listed'],body:'Expected hard-shaken coffee texture; foam not measured and no cream listed in liquid build.'}});
+  assert.ok(!disclaimer._flavors.includes('Fruit'));
+  assert.ok(!disclaimer._flavors.includes('Smoke'));
+  assert.ok(!disclaimer._flavors.includes('Creamy'));
+  assert.ok(disclaimer._flavors.includes('Spice'));
+  assert.deepEqual(flavorMatchNotes(disclaimer,'Citrus'),[{field:'Palate',note:'Citrus only if conventional recipe'}]);
+  const textured=enrichEntry({name:'Fixture',tasting:{aroma:['vanilla'],flavor:['roasted hazelnut'],body:'Silky and full, with freshness.'}});
+  assert.ok(textured._flavors.includes('Roast'));
+  assert.ok(textured._flavors.includes('Creamy'));
+  assert.deepEqual(flavorMatchNotes(textured,'Creamy'),[{field:'Body',note:'Silky and full, with freshness.'}]);
+  assert.ok(!find('thomas-schmitt')._flavors.includes('Fruit'));
+  assert.ok(!find('cave-de-lugny-les-charmes')._flavors.includes('Fruit'));
+  assert.ok(find('redbreast-12-year')._flavors.includes('Creamy'));
+  assert.ok(!find('turbo-lover-espresso-martini')._flavors.includes('Creamy'));
+});
+
+test('every active flavor match points to exact existing sensory text',async()=>{
+  const {flavorMatchNotes,FLAVOR_FILTERS}=await import('../js/catalog.js');
+  const counts=Object.fromEntries(Object.keys(FLAVOR_FILTERS).map(flavor=>[flavor,0]));
+  for(const entry of entries){
+    for(const flavor of Object.keys(counts)){
+      const matches=flavorMatchNotes(entry,flavor);
+      assert.equal(entry._flavors.includes(flavor),matches.length>0,entry.id+' / '+flavor);
+      if(matches.length) counts[flavor]++;
+      for(const {field,note} of matches){
+        const expected=field==='Body'?[entry.tasting?.body]:field==='Finish'?[entry.tasting?.finish]:field==='Aroma'?entry.tasting?.aroma:entry.tasting?.flavor;
+        assert.ok(expected?.includes(note),entry.id+' / '+field);
+      }
+    }
+  }
+  assert.deepEqual(counts,{Citrus:143,Fruit:222,Herbal:86,Smoke:26,Spice:198,Roast:105,Creamy:61});
+});
+
+test('explicit training field search matches only the selected original source tokens, never names or other fields',async()=>{
+  const {trainingMatchLines}=await import('../js/catalog.js');
+  const count=(query,trainingField)=>filterCatalog(entries,{...base,query,trainingOnly:true,trainingField});
+  assert.equal(count('mint','').length,3);
+  assert.equal(count('mint','ingredients').length,0);
+  assert.equal(count('mint','presentation').length,3);
+  assert.equal(count('ice','ingredients').length,0,'ice is not a word prefix of juice');
+  assert.equal(count('ice','build').length,6);
+  assert.equal(count('lemon','ingredients').length,7);
+  assert.equal(count('lemon','presentation').length,5);
+  const match=count('black tape','build');
+  assert.deepEqual(match.map(e=>e.id),['espresso-old-fashioned']);
+  assert.equal(count('black tape','ingredients').length,0);
+  assert.deepEqual(trainingMatchLines(match[0],'black tape',3,'build').map(x=>x.field),['build']);
+  assert.deepEqual(trainingMatchLines(match[0],'black tape',3,'ingredients'),[]);
+  assert.equal(count('verdita','ice').length,0);
+  assert.equal(count('candle honey','').length,1);
+  assert.equal(count('candle honey','ingredients').length,0);
+  assert.equal(count('candle honey','presentation').length,0);
+  assert.equal(count('','presentation').length,25);
+  assert.ok(trainingMatchLines(match[0],'',3,'presentation').every(row=>row.field==='presentation'));
+});
+
+test('navigation counts predict every family and category under the same remaining filters', () => {
+  const scenarios = [
+    {...base, family:'Whiskey',category:'Bourbon',query:'maple'},
+    {...base, family:'Cocktail',category:'All',trainingOnly:true,trainingField:'presentation',query:'mint'},
+    {...base, family:'Spirit',category:'Gin',scope:'favorites',favorites:new Set(entries.slice(0,80).map(e=>e.id)), members:new Set(entries.slice(0,20).map(e=>e.id))},
+    {...base, family:'Wine',category:'Red Wine',dish:'chocolate',flavor:'Fruit'},
+    {...base, family:'All',query:'nobody matches this'},
+  ];
+  for (const state of scenarios) {
+    const counts = {families:new Map(),categories:new Map()};
+    const options = {navigationCounts:counts,members:state.members};
+    const filtered = filterCatalog(entries,state,options);
+    const pool = state.members ? entries.filter(e=>state.members.has(e.id)) : entries;
+    assert.deepEqual(filtered,filterCatalog(pool,state));
+    for (const family of ['All',...new Set(entries.map(e=>e.family))]) {
+      assert.equal(counts.families.get(family)||0,filterCatalog(pool,{...state,family,category:'All'}).length,JSON.stringify([state.query,family]));
+    }
+    for (const category of ['All',...new Set(entries.filter(e=>state.family==='All'||e.family===state.family).map(e=>e.category))]) {
+      assert.equal(counts.categories.get(category)||0,filterCatalog(pool,{...state,category}).length,JSON.stringify([state.query,category]));
+    }
+  }
+});
+
+test('empty-state recovery counts predict the narrowest collection and corpus without query restrictions',()=>{
+  const mixes=[
+    {...base,trainingOnly:true,trainingField:'ingredients',query:'mint',family:'Wine'},
+    {...base,trainingOnly:true,trainingField:'build',query:'impossible',scope:'favorites',favorites:new Set(['verdita','the-grinch']),members:new Set(['the-grinch'])},
+    {...base,scope:'recent',recent:['verdita','the-grinch'],trainingOnly:true,query:'impossible'},
+    {...base,scope:'favorites',favorites:new Set(['verdita']),members:new Set(['the-grinch'])},
+  ];
+  for(const state of mixes){
+    const counts={families:new Map(),categories:new Map()};
+    const result=filterCatalog(entries,state,{navigationCounts:counts,members:state.members});
+    const relaxed={...base,scope:state.scope,favorites:state.favorites,recent:state.recent,trainingOnly:state.trainingOnly,trainingField:state.trainingField};
+    assert.equal(counts.recovery.all,filterCatalog(entries,{...relaxed,scope:'all'}).length);
+    assert.equal(counts.recovery.scope,filterCatalog(entries,relaxed).length);
+    const subset=state.members?entries.filter(e=>state.members.has(e.id)):entries;
+    assert.equal(counts.recovery.current,filterCatalog(subset,relaxed).length);
+    assert.equal(counts.recovery.currentProfiles,filterCatalog(subset,{...relaxed,trainingOnly:false}).length);
+    assert.deepEqual(result,filterCatalog(subset,state));
+  }
+});
+
+test('comparison identity search retains every original name, alias and ID match and prioritizes exact names',async()=>{
+  const {searchComparison}=await import('../js/catalog.js');
+  const origin='makers-mark';
+  const queries=[...new Set(entries.flatMap(e=>[e.name,e.id,...(e.aliases||[])])), 'bourbon','rye','single barrel','buffalo trace','red wine','suntory japanese'];
+  for(const query of queries){
+    const normalized=normalizeText(query);
+    if(!normalized)continue;
+    const terms=normalized.split(/\s+/);
+    const prior=entries.filter(e=>e.id!==origin&&[e.name,e.id,...(e.aliases||[])].map(normalizeText).some(field=>terms.every(term=>field.includes(term))));
+    const results=searchComparison(entries,origin,query);
+    const ids=new Set(results.map(e=>e.id));
+    assert.equal(ids.size,results.length);
+    assert.ok(!ids.has(origin));
+    for(const e of prior) assert.ok(ids.has(e.id),query+' lost '+e.id);
+    const exact=prior.filter(e=>normalizeText(e.name)===normalized);
+    if(exact.length)assert.ok(exact.includes(results[0]),query);
+  }
+  assert.equal(searchComparison(entries,origin,'buffalo trace').length,26);
+  assert.equal(searchComparison(entries,origin,'suntory japanese').length,5);
+  assert.equal(searchComparison(entries,origin,'red wine').length,16);
+  assert.equal(searchComparison(entries,origin,'ripe cherry').length,0);
+  assert.equal(searchComparison(entries,origin,'black tape').length,0);
+});
+
+test('default related references stay in the same beverage family and favor documented flavor overlap',()=>{
+  for(const entry of entries) {
+    const related=getRelated(entries,entry);
+    assert.ok(related.every(other=>other.family===entry.family),entry.id);
+  }
+  assert.deepEqual(getRelated(entries,find('high-noon-black-cherry')),[]);
+  const verdita=find('verdita');
+  assert.ok(getRelated(entries,verdita).every(other=>verdita._flavors.filter(f=>other._flavors.includes(f)).length>=2));
+  const grinch=getRelated(entries,find('the-grinch'));
+  assert.ok(grinch.slice(0,2).some(other=>other.id==='grasshopper'));
+  const makers=getRelated(entries,find('makers-mark'));
+  assert.ok(makers.every(other=>other.category==='Bourbon'));
+  assert.ok(makers.slice(0,2).some(e=>e.name==="Maker's Mark 46"&&relatedReasons(find('makers-mark'),e).includes('Same reference producer')));
+  assert.deepEqual(getRelated(entries,find('plymouth-sloe-gin')).map(e=>e.name),['Plymouth Gin']);
+});
+
+test('related reasons do not count low-confidence sensory text, null identity or repeated generic tags',()=>{
+  const make=(id,category,extra={})=>enrichEntry({id,name:id,family:'Spirit',category,producer:null,subtype:null,tags:['Spirit','Spirit','Fruit'],tasting:{flavor:['lemon','cherry']},research:{confidence:'Medium'},...extra});
+  const origin=make('origin','A');
+  const low=make('low','B',{research:{confidence:'Low'}});
+  const oneTheme=make('one-theme','B',{tasting:{flavor:['cherry']}});
+  const sameCategory=make('same-category','A',{research:{confidence:'Low'}});
+  const shared=make('shared','B');
+  assert.deepEqual(getRelated([origin,low,oneTheme,sameCategory,shared],origin).map(x=>x.id),['same-category','shared']);
+  assert.deepEqual(relatedReasons(origin,sameCategory),['Same category: A']);
+  assert.deepEqual(relatedReasons(origin,shared),['Same beverage family: Spirit','Shared profile themes: Citrus, Fruit']);
+});
+
+test('ingredient reference search checks only recorded ingredient words, never tasting or training text',()=>{
+  const mode={...base,ingredientsOnly:true};
+  assert.equal(filterCatalog(entries,mode).length,34);
+  assert.deepEqual(filterCatalog(entries,{...mode,query:'mint'}).map(e=>e.id),['verdita']);
+  assert.deepEqual(filterCatalog(entries,{...mode,query:'gin lime'}).map(e=>e.id),['verdita']);
+  assert.equal(filterCatalog(entries,{...mode,query:'lime'}).length,5);
+  assert.equal(filterCatalog(entries,{...mode,query:'ice'}).length,0);
+  assert.equal(filterCatalog(entries,{...mode,query:'ginger'}).length,0);
+  assert.equal(filterCatalog(entries,{...mode,query:'cream'}).length,3);
+});
+
+test('search evidence excerpts retain exact source fields and cover mixed direct/contextual query terms',async()=>{
+  const {searchMatchExcerpts}=await import('../js/catalog.js');
+  const big=find('the-big-lebowski');
+  const exact=searchMatchExcerpts(big,'coconut cream');
+  assert.equal(exact[0].field,'Ingredient reference');
+  assert.equal(exact[0].line,'coconut cream (menu) OR whipped cream (training sheet)');
+  const appleton=find('appleton-estate-12-year-old-rare-casks');
+  const mixed=searchMatchExcerpts(appleton,'coconut cream');
+  assert.equal(mixed.length,2);
+  assert.ok(mixed.some(row=>row.group==='tasting notes'&&normalizeText(row.line).includes('coconut')));
+  assert.ok(mixed.some(row=>row.group==='pairing text'&&appleton.pairings.restaurant.some(pair=>pair.reason===row.line)));
+  const synthetic=enrichEntry({name:'Test',ingredients:['orange'],research:{caveats:['vanilla not confirmed']},pairings:{restaurant:[{name:'Cake',reason:'Chocolate topping'}]}});
+  assert.deepEqual(searchMatchExcerpts(synthetic,'orange vanilla').map(({field,line})=>[field,line]),[['Ingredient reference','orange'],['Research caveat','vanilla not confirmed']]);
+  assert.deepEqual(searchMatchExcerpts(synthetic,'chocolate').map(({field,line})=>[field,line]),[['Pairing reason','Chocolate topping']]);
+  assert.deepEqual(searchMatchExcerpts(big,''),[]);
+});
+
+test('flavor-first previews use exact palate evidence and truthful reference/expectation stages',async()=>{
+  const {tastingSummary}=await import('../js/catalog.js');
+  const eligible=entries.filter(e=>e._previewLabel);
+  assert.equal(eligible.length,entries.length);
+  for(const e of entries){
+    const summary=tastingSummary(e);
+    if(summary.notes.length){
+      const notes=summary.field==='Aroma'?e.tasting.aroma:e.tasting.flavor;
+      assert.ok(summary.notes.every(note=>notes.includes(note)),e.id);
+      assert.equal(e._preview,summary.notes.join(' · '));
+    }
+  }
+  const t=find('colonel-eh-taylor-jr-small-batch');
+  assert.ok(t);
+  assert.equal(t._previewLabel,'Reference palate');
+  assert.equal(t._preview,'caramel corn · butterscotch · licorice');
+  const unresolved=find('membership-flight');
+  assert.equal(tastingSummary(unresolved).notes.length,0);
+  assert.equal(unresolved._previewLabel,'Reference needs confirmation');
+  const conditional=find('chalk-hill');
+  assert.equal(conditional._previewLabel,'Conditional reference palate');
+  assert.match(conditional._previewScope,/2024 Sonoma Coast/);
+  assert.match(conditional._preview,/Fuji apple/);
+  const recipe=find('the-big-lebowski');
+  assert.equal(recipe._previewLabel,'Expected palate');
+  assert.match(recipe._preview,/Coconut conditional/);
+  const fallback=tastingSummary({tasting:{flavor:['Not established'],aroma:['lemon']}});
+  assert.deepEqual(fallback.notes,['lemon']);assert.equal(fallback.label,'Reference aroma');
+});
+
+test('unresolved bottle notes and negated palate claims never become positive flavor-filter evidence',async()=>{
+  const {flavorMatchNotes,searchMatchExcerpts}=await import('../js/catalog.js');
+  for(const id of ['four-roses-private-selection','the-macallan-12-year']){
+    const entry=find(id);
+    assert.deepEqual(entry._flavors,[],id);
+    assert.deepEqual(flavorMatchNotes(entry,'Spice'),[],id);
+    assert.ok(filterCatalog(entries,{...base,query:entry.name}).some(row=>row.id===id));
+    assert.ok(!filterCatalog(entries,{...base,flavor:'Fruit'}).some(row=>row.id===id));
+    const excerpts=searchMatchExcerpts(entry,'spice');
+    assert.ok(excerpts.some(row=>row.field==='Unresolved palate text'&&row.contextual&&entry.tasting.flavor.includes(row.line)),id);
+  }
+  const champagne=find('perrier-jouet');
+  assert.deepEqual(flavorMatchNotes(champagne,'Fruit'),[{field:'Aroma',note:'fresh fruit'}]);
+  const fixture=enrichEntry({name:'Synthetic',tasting:{flavor:['Freshness; producer does not name separate palate fruits','Producer did not identify citrus character','Producer does not describe smoky notes']}});
+  assert.deepEqual(fixture._flavors,[]);
+  const conditional=find('chalk-hill');
+  assert.ok(conditional._flavors.includes('Fruit'));
+  assert.ok(searchMatchExcerpts(conditional,'Fuji apple').some(row=>row.field==='Conditional palate reference'&&row.line==='Fuji apple'));
+});
+
+test('menu lookup matches word starts and recorded aliases without incidental embedded ingredients', async () => {
+  const { searchDishes }=await import('../js/catalog.js');
+  const ids=query=>searchDishes(food.dishes,query).map(d=>d.id);
+  assert.deepEqual(ids('ham'),[],'graham crumbs are not ham');
+  assert.deepEqual(ids('fish'),['redfish'],'crawfish is not a fish lookup match');
+  assert.deepEqual(ids('Frenchman Fried Oysters'),['frenchmen-fried-oysters']);
+  assert.deepEqual(ids('SCorn Ribs'),['corn-ribs']);
+  assert.equal(ids('crab cake')[0],'crab');
+  assert.ok(ids('crab cake').includes('crab-benedict'));
+  assert.ok(ids('bread').includes('cornbread'));
+  assert.ok(ids('hush puppies').includes('cajun-crab-hushpuppies'));
+  assert.ok(ids('jalapeno').includes('biscuits'));
+  assert.ok(ids('brunch crab').includes('crab-benedict'));
+  assert.equal(ids('').length,42);
 });
