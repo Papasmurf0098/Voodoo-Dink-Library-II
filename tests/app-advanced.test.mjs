@@ -2922,3 +2922,73 @@ test('a pending deep-linked dish lands once at the collection without jumping ag
     assert.deepEqual(scrolls,['stageTitle']);
   }finally{ui.close();}
 });
+
+test('expanded result pagination and current reading position survive a fresh mount with the saved history entry',async()=>{
+  const route='?q=vanilla&dish=roast-chicken&flavor=Fruit';
+  let checkpoint;
+  const ui=await mount(route);
+  try{
+    assert.equal(ui.$('#catalogDeck').children.length,42);
+    ui.win.scrollTo({top:11400});
+    ui.click('[data-action="load-more"]');
+    assert.equal(ui.$('#catalogDeck').children.length,72);
+    assert.ok(ui.win.history.state.voodoo.visible>=72,'pagination is checkpointed immediately');
+    ui.win.scrollTo({top:11913});
+    ui.win.dispatchEvent(new ui.win.Event('pagehide'));
+    checkpoint=JSON.parse(JSON.stringify(ui.win.history.state));
+    assert.equal(checkpoint.voodoo.collectionCheckpoint,true);
+    assert.equal(checkpoint.voodoo.scrollY,11913);
+  }finally{ui.close();}
+  const reloaded=await mount(route,{initialHistory:checkpoint});
+  try{
+    assert.equal(reloaded.$('#catalogDeck').children.length,72);
+    assert.equal(reloaded.win.scrollY,11913);
+    assert.equal(reloaded.$('#resultCount').textContent,'72 profiles');
+    assert.equal(reloaded.win.document.activeElement,reloaded.win.document.body);
+  }finally{reloaded.close();}
+});
+
+test('collection checkpoint is bounded to current route and does not write repeatedly on unchanged visibility',async()=>{
+  const ui=await mount('?family=Whiskey');
+  try{
+    const writes=[];
+    const real=ui.win.history.replaceState.bind(ui.win.history);
+    ui.win.history.replaceState=(...args)=>{writes.push(args);return real(...args);};
+    ui.win.scrollTo({top:4400});
+    Object.defineProperty(ui.win.document,'visibilityState',{value:'hidden',configurable:true});
+    ui.win.document.dispatchEvent(new ui.win.Event('visibilitychange'));
+    assert.equal(ui.win.history.state.voodoo.collectionCheckpoint,true);
+    assert.equal(ui.win.history.state.voodoo.scrollY,4400);
+    assert.equal(writes.length,1);
+    ui.win.document.dispatchEvent(new ui.win.Event('visibilitychange'));
+    ui.win.dispatchEvent(new ui.win.Event('pagehide'));
+    assert.equal(writes.length,1);
+    const prior=JSON.stringify(ui.win.history.state);
+    const input=ui.$('#searchInput');input.value='pear';input.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    ui.win.scrollTo({top:120});
+    ui.win.dispatchEvent(new ui.win.Event('pagehide'));
+    assert.equal(JSON.stringify(ui.win.history.state),prior,'do not checkpoint against an old URL during debounce');
+    await until(()=>ui.win.location.search.includes('q=pear'));
+    assert.equal(ui.win.history.state.voodoo.collectionCheckpoint,false,'a changed selection cannot reuse previous checkpoint');
+  }finally{ui.close();}
+});
+
+test('collection reload restore ignores invalid checkpoints or a pending optional dish',async()=>{
+  for(const [route,historyState,fetch] of [
+    ['?family=Whiskey',{voodoo:{visible:84,scrollY:Infinity,collectionCheckpoint:true}},undefined],
+    ['?family=Whiskey',{voodoo:{visible:84,scrollY:1200,collectionCheckpoint:'yes'}},undefined],
+    ['?dish=roast-chicken',{voodoo:{visible:84,scrollY:8000,collectionCheckpoint:true}},
+      async path=>path.includes('food')?new Response('',{status:503}):new Response(readFileSync(new URL(path,root),'utf8'))],
+  ]){
+    const ui=await mount(route,{initialHistory:historyState,fetch});
+    try{
+      assert.equal(ui.win.scrollY,0);
+      if(route.includes('dish=')){
+        const before=JSON.stringify(ui.win.history.state);
+        ui.win.scrollTo({top:1800});
+        ui.win.dispatchEvent(new ui.win.Event('pagehide'));
+        assert.equal(JSON.stringify(ui.win.history.state),before,'do not replace position with pending unfiltered results');
+      }
+    }finally{ui.close();}
+  }
+});

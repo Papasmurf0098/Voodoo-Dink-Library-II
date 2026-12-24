@@ -1,6 +1,12 @@
-# December 24, 2026 · cycle 83 (candidate)
+# December 24, 2026 · cycle 84 (candidate)
 
-A result-row “Edit search” / “Search selection” action focuses the original search input and selects the current words, without changing query, filters, results, history or saved data. Existing search form handles subsequent typing/submission; no second field, mode, or permanent control preference. Actual short 320×568 service result placed the search field 2,297px above screen; one touch-sized action avoids the long return scroll. Two new DOM regression groups; 354/354 tests locally. Candidate until CI and live verification.
+Recovered interrupted collection reading state: stable pagination and scroll are checkpointed on Load More, pagehide and hidden visibility in the existing tab history entry. Actual direct 72-result query previously reloaded as 42 rendered cards at the page top. Valid same-entry reload renders the expanded list and restores bounded reading position after render without stealing focus; fresh links, profile, study, pending query/menu and malformed checkpoints remain safe. Route changes clear the marker and repeated unchanged checkpoint events do not write. Three regression groups, no persistent storage or catalog changes. Candidate until CI/Pages/browser verification.
+
+---
+
+# December 24, 2026 · cycle 83 (published)
+
+A result-row “Edit search” / “Search selection” action focuses the original search input and selects the current words, without changing query, filters, results, history or saved data. Existing search form handles subsequent typing/submission; no second field, mode, or permanent control preference. Actual short 320×568 service result placed the search field 2,297px above screen; one touch-sized action avoids the long return scroll. Two new DOM regression groups; 354/354 tests locally. PR #25 merged main `18cb71a6`; 354 tests, Node 22/24 CI, Pages 51681200925 and nine live assets. Actual 320×568 result row Edit search 44px, vanilla field moved from top -2309 to 111px, focused/selected all seven characters, same 72 results/dish/fruit. Enter pear returned 12 same-scope results; zero measured overflow.
 
 ---
 

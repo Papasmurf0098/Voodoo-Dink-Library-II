@@ -352,3 +352,8 @@ Real Chrome fixed 320×568 CSS viewport, dish route roast-chicken and Fruit sele
 ### Live cycles 81–82 after-measurement and cycle 83 baseline
 
 PR #24 exact tree, Node 22/24 CI, Pages and nine live assets verified. Actual 320×568 previous-worker fresh dish heading top1542px/scroll0; after update-ready close/reopen, fresh heading top23px/scroll1414, focused stageTitle and no extra click. Fruit selection native controls width 114/87→215/215 client (44 outer height, no overflow); 390 widths unchanged 153/118. Actual result for roast-chicken/Fruit with vanilla query: 72 profiles, focused resultCount top24, scrollY2408, original search input top -2297 (more than four 568px heights). No direct mobile edit-search control; candidate one tap. Actual geometry, not user performance or physical device.
+
+
+### Live cycle 83 after-measurement and cycle 84 baseline
+
+PR #25 exact tree, Node 22/24 CI and nine live paths. Actual Chrome 320×568 combined roast-chicken + Fruit + vanilla: 72 results, field top -2309, button 44px. One Edit search click: original input top 111, focused, seven characters selected, same 72 results and exact dish/flavor. Typed pear + Enter: 12 results, focus resultCount top24, same filters, no selected-container overflow. Fresh top-level scoped query resultCount focus/top24, scroll1448. Load More: 72 rendered, focused Monkey Shoulder top828/scrollY11913; real reload: 42 rendered, scroll 0, still 72 total text. This is actual browser baseline for restoring expanded collection, not actual phone or user performance.

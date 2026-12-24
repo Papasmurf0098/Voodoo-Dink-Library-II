@@ -362,3 +362,8 @@ Actual 320px pairing finder dual columns leave 114px for a long dish and 87px fo
 ### Improvement cycle 83: return to search without clearing selection (candidate)
 
 Actual 320×568 combined roast-chicken/Fruit + vanilla result shows 72 matches at top, original search field 2297px above viewport. Add one context-aware 44px action beside count (Edit search, or Search selection when blank) that synchronously focuses/selects the existing input and scrolls it into view. No route/storage changes until existing input/submit action; preserve all filters, result membership and training/ingredient scope. Two red-to-green tests, actual one-tap return pending.
+
+
+### Improvement cycle 84: recover expanded collection across reload (candidate)
+
+Actual vanilla + roast chicken/Fruit query: Load More rendered all 72 and focused Monkey Shoulder after the first 42, then reload returned only 42 rendered cards and scroll 0 despite 72 matching profiles. Existing history saved visible and scroll only during other navigation/profile opening. Save updated visible/scroll in the same history entry at Load More/pagehide/hidden, validated route, bounded value, no repeated writes, no pending query/menu, active study/profile updates. Restore after initial render only for marked same-entry checkpoint; preserve direct profile, warm navigation, fresh link and malformed history treatment. Three red-to-green groups. No private or permanent storage.
