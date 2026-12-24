@@ -2,7 +2,7 @@ importScripts('./js/data-schema.js');
 
 const PREFIX = `voodoo-library:${self.registration.scope}:`;
 // BEGIN GENERATED RELEASE
-const RELEASE_ID = '17590d6f108d2649f2ce3f07';
+const RELEASE_ID = 'bfc2739473ccbfdfcd454749';
 const RELEASE_HASHES = {
   "assets/build-sheets/black-magic-lemonade.pdf": "a12509a862580fdad3eafb60f408e633f3b8a9e4156e039ab08b35fd0166272a",
   "assets/build-sheets/blanche-devereaux-vol-2.pdf": "79bf6c728dda042a159ca7ae01f3f8cb0ae5bfd506c972cea177f96c759cf694",
@@ -36,9 +36,9 @@ const RELEASE_HASHES = {
   "data/drinks.json": "019e0c35723e3bb2e0ccfc1f1786178d82d29483601ed45d26861b81c2ba1d52",
   "data/food.json": "90a928de3c4241719703fd2bd4ff7c022c92b2df2a47eab02aadf2b7ac173f25",
   "index.html": "eff6e95be7b55980389a4c650299065c208ec90afe8461d851c9b80c9a7972c6",
-  "js/app.js": "2e03453d75f2ff01808eb161f3f992f7f782d18417e41eb59fa7be8e2aacbb8d",
+  "js/app.js": "5755ab44e90dd8afab1ec8f5351526668ad6143ee58272ba1223b4b1b7bd5f94",
   "js/build-sheets.js": "0de225cfcb3d321ebdf857694a0beaca22ad7496a5c96a9dbbd3b9083f978cb3",
-  "js/catalog.js": "58f599aac978e0f397466a949512eecc309c80e64aa412bfb4d3c9e0893487ed",
+  "js/catalog.js": "73132a625cafcd6c2fc1e6d8167fce858468167efe3e8b2e49e3f91af990bdc2",
   "js/data-schema.js": "1a7b86775f698d2f1753922509767dba563ebecde294ad7197345f2947443e4c",
   "js/data.js": "fe02c0a713f3fa6c0c96754def5a138e15af316fe816c1ed8e601cc637169331",
   "js/pairing-guidance.js": "3948ebedf84b04a084d500ba6b2b5f9036e933050558c9303edce70f0e2ea505",
@@ -47,7 +47,7 @@ const RELEASE_HASHES = {
   "js/storage.js": "64a4c24ce024633ac130bae015d8a041add4ecbbaaf604ea19318a83ab757c47",
   "js/style-guides.js": "b69bb9c8ede34bb8cdf1c8c2d1d47728988c8cae5c0964c74f53082c94441d93",
   "manifest.webmanifest": "2da16551e41489aba7173f1c40fdde09be27fba0c377fc6adb29ed9206305ca2",
-  "styles.css": "500ba0acb9a07e287c4d87f033b425ba9c2a1ad9c4c043d01179a2d674fa5908"
+  "styles.css": "a261010dd5b0985497664e76306a8e607331f3d619a34ddec342427383f2f625"
 };
 // END GENERATED RELEASE
 const CACHE = `${PREFIX}${RELEASE_ID}`;

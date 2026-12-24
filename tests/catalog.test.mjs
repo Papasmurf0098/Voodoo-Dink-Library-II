@@ -726,3 +726,57 @@ test('tasting stage restricts all words to the requested stage and predicts alte
     for(const dish of food.dishes.filter(d=>d.status==='listed'))assert.equal(counts.dishes.get(dish.id)||0,filterCatalog(pool,{...state,dish:dish.id}).length,dish.id);
   }
 });
+
+test('ingredient reference links preserve original lines, unique exact products and narrowly scoped recorded-name mappings',async()=>{
+  const {buildIngredientReferences}=await import('../js/catalog.js');
+  const {forward,reverse}=buildIngredientReferences(entries);
+  const rows=[...forward.values()].flat();
+  assert.equal(rows.length,16);
+  assert.equal(rows.filter(r=>r.kind==='exact').length,7);
+  assert.equal(rows.filter(r=>r.kind==='name').length,9);
+  for(const row of rows){
+    assert.ok(find(row.recipeId).ingredients.includes(row.line));
+    assert.ok(['Cocktail','Mocktail'].includes(find(row.recipeId).family));
+    assert.ok(!['Cocktail','Mocktail'].includes(find(row.productId).family));
+    assert.ok(reverse.get(row.productId).includes(row));
+  }
+  assert.deepEqual(forward.get('espresso-old-fashioned').map(r=>[r.line,r.productId,r.kind]),[
+    ['Old Forester Rye','old-forester-rye','exact'],
+    ['Licor 43','licor-43-original','name']
+  ]);
+  assert.deepEqual(reverse.get('grey-goose-vodka').map(r=>r.recipeId).sort(),['pimp-chalice','shakeys-cajun-bloody-mary']);
+  assert.ok(!forward.get('jameoretto-sour').some(r=>r.line==='Jameson'));
+  assert.ok(!forward.get('pimp-chalice').some(r=>r.line.includes('Chartreuse')));
+  assert.ok(!forward.has('blantons-private-barrel-old-fashioned'));
+  assert.ok(!forward.has('snake-oil-saloon'));
+});
+test('ingredient reference resolution rejects duplicate matches, missing/renamed mapped targets and unresolved identities',async()=>{
+  const {buildIngredientReferences}=await import('../js/catalog.js');
+  const recipe=enrichEntry({id:'recipe',name:'Recipe',family:'Cocktail',ingredients:['Grey Goose Vodka','Grey Goose Vodka','grey goose vodka','Licor 43','white chocolate','Old Forester Rye OR bourbon']});
+  const vodka=find('grey-goose-vodka'),licor=find('licor-43-original'),rye=find('old-forester-rye');
+  const unique=buildIngredientReferences([recipe,vodka,licor,rye]);
+  assert.deepEqual(unique.forward.get('recipe').map(r=>r.productId),[vodka.id,licor.id]);
+  assert.equal(unique.reverse.get(vodka.id).length,1);
+  assert.ok(!buildIngredientReferences([recipe,vodka,{...vodka,id:'other'},rye]).forward.has('recipe'));
+  assert.ok(!buildIngredientReferences([recipe,{...vodka,_previewLabel:'Reference needs confirmation'}, {...licor,name:'Different expression'},rye]).forward.has('recipe'));
+});
+
+test('training ingredient navigation retains exact original source page and line without merging the menu reference',async()=>{
+  const {buildIngredientReferences}=await import('../js/catalog.js');
+  const {getBuildSheet}=await import('../js/build-sheets.js');
+  const {forward,trainingForward,trainingReverse}=buildIngredientReferences(entries);
+  const rows=[...trainingForward.values()].flat();
+  assert.equal(rows.length,16);
+  for(const row of rows){
+    const sheet=getBuildSheet(find(row.recipeId));
+    assert.equal(sheet.page,row.page);
+    assert.ok(sheet.text.ingredients.includes(row.line),row.line);
+    assert.ok(trainingReverse.get(row.productId).includes(row));
+  }
+  assert.equal(forward.has('snake-oil-saloon'),false);
+  assert.deepEqual(trainingForward.get('snake-oil-saloon'),[{recipeId:'snake-oil-saloon',productId:'corazon-tequila-blanco',page:11,line:'1.0 oz Corazon Blanco',kind:'name'}]);
+  assert.equal(trainingForward.get('pimp-chalice').some(row=>row.line.includes('Chartreuse')),false);
+  assert.equal(trainingForward.has('voodoo-smoked-old-fashioned'),false);
+  const missing=buildIngredientReferences([find('snake-oil-saloon'),{...find('corazon-tequila-blanco'),name:'Other expression'}]);
+  assert.equal(missing.trainingForward.size,0);
+});

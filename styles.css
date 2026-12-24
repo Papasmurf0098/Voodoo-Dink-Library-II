@@ -603,6 +603,14 @@ body { background-color: var(--obsidian); }
 .service-brief-grid p { font-size: .95rem; margin: 0; line-height: 1.45; }
 .service-brief-grid small { display: block; color: var(--muted); font-size: .8rem; line-height: 1.45; margin-top: 5px; }
 .service-brief .note-group span { font-size: .875rem; }
+.ingredient-reference-link { display: grid; gap: 3px; align-content: center; min-height: 44px; min-width: 0; max-width: 100%; overflow-wrap: anywhere; text-align: left; padding: 7px 10px; border: 1px solid var(--line); border-radius: 10px; background: #71449d26; color: var(--ink); font-size: .875rem; }
+.ingredient-reference-link strong { font-weight: 600; }
+.ingredient-reference-link small { color: var(--green); font-size: .75rem; line-height: 1.35; }
+.ingredient-reference-link:hover { border-color: var(--gold); }
+.recipe-references { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 10px; min-width: 0; }
+.recipe-references h3 { font-size: .875rem; color: var(--gold); margin: 0 0 4px; }
+.recipe-references > div { display: grid; gap: 7px; }
+
 @media (max-width: 540px) { .service-brief-grid { grid-template-columns: minmax(0,1fr); gap: 8px; } }
 
 /* Optional practice replaces, rather than duplicates, the result deck. */
