@@ -357,3 +357,8 @@ PR #24 exact tree, Node 22/24 CI, Pages and nine live assets verified. Actual 32
 ### Live cycle 83 after-measurement and cycle 84 baseline
 
 PR #25 exact tree, Node 22/24 CI and nine live paths. Actual Chrome 320×568 combined roast-chicken + Fruit + vanilla: 72 results, field top -2309, button 44px. One Edit search click: original input top 111, focused, seven characters selected, same 72 results and exact dish/flavor. Typed pear + Enter: 12 results, focus resultCount top24, same filters, no selected-container overflow. Fresh top-level scoped query resultCount focus/top24, scroll1448. Load More: 72 rendered, focused Monkey Shoulder top828/scrollY11913; real reload: 42 rendered, scroll 0, still 72 total text. This is actual browser baseline for restoring expanded collection, not actual phone or user performance.
+
+
+### Live cycle 84 after-measurement and cycle 85 baseline
+
+PR #26 exact tree, Node 22/24 and nine live paths verified. Real same-tab Chrome before reload 72 rendered cards, scrollY11913, focused Monkey Shoulder top828. After reload, all 72 cards immediately (previously 42), scroll briefly 0 then settled at 11913, Monkey Shoulder top808. No focus theft or claim of instantaneous restore. Actual 1792 Small Batch roast-chicken selected-card pairing block measured height206px/width271px, generic-only Consider panel63px. Current deterministic count across 718 pairings: all include generic reference confirmation, 406 only that warning. Candidate combines confirmation in existing scope line, retaining other exact warnings. Actual after-deploy measurement pending.

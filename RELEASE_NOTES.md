@@ -1,6 +1,12 @@
-# December 24, 2026 · cycle 84 (candidate)
+# December 24, 2026 · cycle 85 (candidate)
 
-Recovered interrupted collection reading state: stable pagination and scroll are checkpointed on Load More, pagehide and hidden visibility in the existing tab history entry. Actual direct 72-result query previously reloaded as 42 rendered cards at the page top. Valid same-entry reload renders the expanded list and restores bounded reading position after render without stealing focus; fresh links, profile, study, pending query/menu and malformed checkpoints remain safe. Route changes clear the marker and repeated unchanged checkpoint events do not write. Three regression groups, no persistent storage or catalog changes. Candidate until CI/Pages/browser verification.
+Pairing result cards now consolidate the repetitive reference-confirmation sentence into their existing editorial/reference-dependent scope line. All 718 exact pair reasons preserved; 406 generic-only Consider panels can disappear, and the 312 relationships with specific heat, overpowering or sweetness cautions retain those exact warnings. Full guidance unchanged in profiles, comparative views, study and examples. No catalog data or sensory claim changes. Two regression groups, actual after-release visual check required.
+
+---
+
+# December 24, 2026 · cycle 84 (published)
+
+Recovered interrupted collection reading state: stable pagination and scroll are checkpointed on Load More, pagehide and hidden visibility in the existing tab history entry. Actual direct 72-result query previously reloaded as 42 rendered cards at the page top. Valid same-entry reload renders the expanded list and restores bounded reading position after render without stealing focus; fresh links, profile, study, pending query/menu and malformed checkpoints remain safe. Route changes clear the marker and repeated unchanged checkpoint events do not write. Three regression groups, no persistent storage or catalog changes. PR #26 merged main `f10366f8`, 357 local tests, Node 22/24 CI, Pages 51682054719 and nine paths exact. Actual same-entry Chrome reload retained 72 cards; initially scroll 0, once settled restored exact 11913px. Prior release rendered only 42. No claim of instantaneous or installed-phone restore.
 
 ---
 
