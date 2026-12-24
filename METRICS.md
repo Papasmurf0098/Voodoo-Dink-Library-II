@@ -401,10 +401,25 @@ Deterministic stage evidence counts (distinct drink profiles; one can occur in s
 
 Each count uses eligible recorded text, not physical taste evidence or ingredient verification. Four composite synthetic scenarios verify all-stage/current-stage counts and every active dish count against independently filtered lists; cross-stage multi-word matches cannot satisfy a single-stage request. Options update in place, zero-result recovery keeps selected stage, scope switch and share links do not leak stage. Actual 320×568 desktop Chrome showed the exact predicted smoke counts; Palate yielded 9 profiles with all Palate rows, Finish 7 with Finish rows; Body 0, recovery offered and returned 210 body-note profiles. Stage chooser 168×44px, no measured layout issues.
 
-### Recorded recipe-to-product navigation (cycle 89, candidate)
+### Recorded recipe-to-product navigation (cycle 89, published)
 
-Actual live Espresso Old Fashioned: seven recorded ingredient lines, zero direct product-reference controls, Old Forester Rye and Licor 43 plain text. The new local index identifies **16** recipe/product links across **14** cocktail profiles and **13** separate product profiles: **7** exact normalized product names and **9** explicitly scoped name-level cross-references. One click can open a separate reference; reciprocal references navigate back to a cocktail without another search. Existing source contents unchanged. All linked original lines checked against their recipe entry; unknown/different variants remain unlinked; independent tests cover duplicate cases, missing or renamed product, unresolved identity and exact origin focus/scroll. No stock, current recipe, product equivalence or actual service-timing claim. Actual live browser walkthrough pending.
+Actual live Espresso Old Fashioned: seven recorded ingredient lines, zero direct product-reference controls, Old Forester Rye and Licor 43 plain text. The new local index identifies **16** recipe/product links across **14** cocktail profiles and **13** separate product profiles: **7** exact normalized product names and **9** explicitly scoped name-level cross-references. One click can open a separate reference; reciprocal references navigate back to a cocktail without another search. Existing source contents unchanged. All linked original lines checked against their recipe entry; unknown/different variants remain unlinked; independent tests cover duplicate cases, missing or renamed product, unresolved identity and exact origin focus/scroll. No stock, current recipe, product equivalence or actual service-timing claim. Actual 320×568 browser Big Lebowski showed original Svedka catalog link (130.5×56.9px) and original training link; no measured layout issues, separate reciprocal source rows and exact training focus on return.
 
-### Original training-to-product reference navigation (cycle 90, candidate)
+### Original training-to-product reference navigation (cycle 90, published)
 
-16 exact preserved catalog-line reference rows plus 16 exact original training-page/line rows (3 exact product names, 13 name-level) produce 32 source rows and 17 unique recipe/product navigation pairs across 15 cocktails and 13 products. Fifteen catalog relationships also have a training row; Aperol Spritz remains catalog-only, Snake Oil Salesman training-only. A combined reverse card displays each source separately without claiming recipe consistency. Original sheet transcription, build, comparison and study evidence remain unchanged. Synthetic navigation confirms training-only opens the existing source disclosure and returns to the original reverse link; exact training occurrence is restored when the same product also appears in catalog ingredients.
+16 exact preserved catalog-line reference rows plus 16 exact original training-page/line rows (3 exact product names, 13 name-level) produce 32 source rows and 17 unique recipe/product navigation pairs across 15 cocktails and 13 products. Fifteen catalog relationships also have a training row; Aperol Spritz remains catalog-only, Snake Oil Salesman training-only. A combined reverse card displays each source separately without claiming recipe consistency. Original sheet transcription, build, comparison and study evidence remain unchanged. Synthetic navigation confirms training-only opens the existing source disclosure and returns to the original reverse link; exact training occurrence is restored when the same product also appears in catalog ingredients. Actual Big Lebowski → SVEDKA → Previous returned original training source focus and open disclosure at scroll2991; actual Corazón Blanco training-only Snake Oil link opened page11, catalog Silver plain text intact.
+
+### Qualified numeric strength range retrieval (cycle 91, candidate)
+
+Deterministic counts from the 359 distinct current profiles, using only numeric product-reference evidence:
+
+| Strength evidence | Distinct profiles |
+|---|---:|
+| Numeric product reference | 223 |
+| Reference ABV ≤15% | 15 |
+| Reference ABV >15–40% | 78 |
+| Reference ABV >40% | 130 |
+| Menu-designated non-alcoholic (not included in numeric ranges) | 11 |
+| Strength not established | 125 |
+
+The three ranges partition exactly 223 qualified product reference profiles; 0, 15, 40 and 100 synthetic boundaries checked; menu designations, label-dependent values and invalid numeric values do not silently enter the ranges. All 36 distinct Wine profiles are strength-unconfirmed, so a zero numeric range cannot be interpreted as no suitable wine. Prospective evidence counts and exact selected results compared in four composite scenarios across dish, taste stage, scope and query; old evidence filters and ABV sort remain intact. No verified actual venue serving or alcohol-amount claim. Actual UI verification pending.

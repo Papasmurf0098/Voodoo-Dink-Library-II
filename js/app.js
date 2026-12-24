@@ -12,6 +12,7 @@ import {
   tastingSummary,
   usableTastingNotes,
   STRENGTH_SCOPES,
+  REFERENCE_ABV_RANGES,
   hasNumericStrength,
   strengthScopeLabel,
   trainingMatchLines,
@@ -412,7 +413,7 @@ function renderShell() {
             <label class="switch-row"><input id="trainingOnly" type="checkbox" /> <span>Search original training sheets</span></label>
           </div>
           <div class="filter-group"><label class="filter-label" for="menuSelect">Menu status</label><select id="menuSelect" class="select-control"><option value="">All records</option><option value="listed">Menu listed</option><option value="not-found">Not found on menu</option></select></div>
-          <div class="filter-group"><label class="filter-label" for="strengthScopeSelect">Strength evidence</label><select id="strengthScopeSelect" class="select-control"><option value="">Any evidence</option>${Object.entries(STRENGTH_SCOPES).map(([key,label]) => `<option value="${key}">${escapeHtml(label)}</option>`).join('')}</select></div>
+          <div class="filter-group"><label class="filter-label" for="strengthScopeSelect">Strength evidence</label><select id="strengthScopeSelect" class="select-control"><option value="">Any evidence</option><optgroup label="Evidence type">${Object.entries(STRENGTH_SCOPES).filter(([key])=>!Object.hasOwn(REFERENCE_ABV_RANGES,key)).map(([key,label]) => `<option value="${key}">${escapeHtml(label)}</option>`).join('')}</optgroup><optgroup label="Numeric product reference ranges">${Object.entries(REFERENCE_ABV_RANGES).map(([key,label])=>`<option value="${key}">${escapeHtml(label)}</option>`).join('')}</optgroup></select></div>
           <div class="filter-group filter-group--density">
             <span class="filter-label">Density</span>
             <div class="segmented-control">
@@ -793,6 +794,12 @@ function handleClick(event) {
     dishLookupVisible += DISH_LOOKUP_STEP;
     renderDishLookup();
     document.querySelector('#dishLookupResults').children[next]?.focus();
+  } else if(action==='show-unconfirmed-strength'){
+    if(searchTimer)renderLibrary();
+    if(Object.hasOwn(REFERENCE_ABV_RANGES,state.strengthScope)&&document.querySelector('[data-action="show-unconfirmed-strength"]')){
+      state.strengthScope='unconfirmed';state.visible=PAGE_STEP;
+      syncUrl();renderAll();focusSearchResults();
+    }
   } else if (action === 'browse-dish-all') {
     if (state.dish && !state.foodUnavailable) {
       cancelSearch();
@@ -1115,6 +1122,11 @@ function renderLibrary() {
   const navigationCounts = createNavigationCounts();
   const results = getFiltered(navigationCounts);
   selectionDishCounts=navigationCounts.dishes;
+  for(const option of elements.strengthScopeSelect.options){
+    const label=option.value?STRENGTH_SCOPES[option.value]:'Any evidence';
+    const text=label+' ('+(navigationCounts.strengths.get(option.value)||0)+')';
+    if(option.textContent!==text)option.textContent=text;
+  }
   elements.trainingOnly.checked=state.trainingOnly;
   elements.searchInput.placeholder = state.trainingOnly ? 'Search original training sheets…' : state.ingredientsOnly ? 'Recorded ingredient words…' : state.tastingOnly ? 'Recorded tasting words…' : 'Drink, flavor, or dish…';
   elements.searchInput.setAttribute('aria-label',state.trainingOnly ? 'Search original training sheets' : state.ingredientsOnly ? 'Search recorded ingredient references' : state.tastingOnly ? 'Search recorded tasting notes' : 'Search the drink library');
@@ -1337,7 +1349,7 @@ function setLoadMoreMarkup(markup) {
   elements.loadMoreWrap.innerHTML = markup;
 }
 function createNavigationCounts() {
-  return {families:new Map(),categories:new Map(),dishes:new Map(),tastingStages:new Map()};
+  return {families:new Map(),categories:new Map(),dishes:new Map(),tastingStages:new Map(),strengths:new Map()};
 }
 function renderResults({ appendFrom = 0, navigationCounts = createNavigationCounts(), results = getFiltered(navigationCounts) } = {}) {
   const visible = results.slice(0, state.visible);
@@ -1345,12 +1357,16 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
   const searchContext = JSON.stringify([state.trainingOnly,state.trainingField,state.ingredientsOnly,state.tastingOnly,state.tastingStage,normalizeText(state.query),state.flavor]);
   elements.resultCount.textContent = `${results.length} ${results.length === 1 ? 'profile' : 'profiles'}`;
   const showStrengthNote = state.scope !== 'recent' && ['abv-asc','abv-desc'].includes(state.sort);
-  elements.strengthSortNote.hidden = !showStrengthNote;
+  const rangeActive=Object.hasOwn(REFERENCE_ABV_RANGES,state.strengthScope);
+  elements.strengthSortNote.hidden = !showStrengthNote&&!rangeActive;
   const numeric = showStrengthNote ? results.filter(entry => hasNumericStrength(entry.strength)).length : 0;
-  const note = showStrengthNote ? `${numeric} with numeric ABV · ${results.length - numeric} without (shown last). Figures are recorded references, not measured venue pours or alcohol amounts per serving.` : '';
+  const note = [
+    showStrengthNote?`${numeric} with numeric ABV · ${results.length - numeric} without (shown last). Figures are recorded references, not measured venue pours or alcohol amounts per serving.`:'',
+    rangeActive?'Only numeric product references in this range; menu-designated non-alcoholic and unknown label/recipe strengths are excluded. Not actual venue pours or alcohol per serving.':''
+  ].filter(Boolean).join(' ');
   if (elements.strengthSortNote.textContent !== note) elements.strengthSortNote.textContent = note;
   if (!results.length) {
-    const markup = emptyState(navigationCounts.recovery);
+    const markup = emptyState(navigationCounts.recovery,navigationCounts.strengths);
     if (markup !== renderedEmptyMarkup) elements.catalogDeck.innerHTML = markup;
     renderedEmptyMarkup = markup;
     renderedCardIds = [];
@@ -3060,7 +3076,7 @@ function cardTags(entry) {
   return tags;
 }
 
-function emptyState(counts) {
+function emptyState(counts,strengthCounts=new Map()) {
   const selectedDish=state.food.find(dish=>dish.id===state.dish);
   if(selectedDish && !(facets.dishCounts.get(selectedDish.id)||0))return `<div class="empty-state">
     <span>${icon('search')}</span><h2>No reviewed pairings for ${escapeHtml(selectedDish.name)}</h2>
@@ -3117,6 +3133,7 @@ function emptyState(counts) {
     <h2>${copy[0]}</h2><p>${copy[1]}</p>
     <button class="button" data-action="${action}"${recovery?` data-recovery="${recovery}"`:''}>${label}</button>
     ${state.dish && (facets.dishCounts.get(state.dish)||0)>0 ? '<button class="text-button" data-action="browse-dish-all">Browse all drinks for this dish</button>' : ''}
+    ${Object.hasOwn(REFERENCE_ABV_RANGES,state.strengthScope)&&(strengthCounts.get('unconfirmed')||0)>0?`<button class="text-button" data-action="show-unconfirmed-strength">Show ${strengthCounts.get('unconfirmed')} matching profiles with unconfirmed strength</button>`:''}
     ${!isEmptyCollection && state.query && !training ? '<button class="text-button" data-action="training-search">Search original training sheets instead</button>' : ''}
   </div>`;
 }
