@@ -2261,3 +2261,23 @@ test('search selection action starts from empty query and retains training and i
     }finally{ui.close();}
   }
 });
+
+test('dish cards consolidate generic reference caution but keep full guidance in the profile and specific warnings on cards',async()=>{
+  const plain=await mount('?dish=roast-chicken&q=1792');
+  try{
+    const card=plain.$('[data-card-id="1792-small-batch"] .catalog-card__pairing--selected');
+    assert.match(card.querySelector('small').textContent,/Editorial suggestion.*Reference-dependent.*confirm bottle or recipe/i);
+    assert.equal(card.querySelector('.catalog-card__pairing-caution'),null);
+    assert.match(card.querySelector('.catalog-card__pairing-reason').textContent,/Bourbon jus bridges/);
+    plain.click('[data-card-id="1792-small-batch"] .card-open');
+    assert.match(plain.$('.pairing-group--selected').textContent,/Confirm the bottle or recipe first; this match uses the reference profile/);
+  }finally{plain.close();}
+  const spicy=await mount('?dish=garden-district-ceviche&q=casamigos+blanco');
+  try{
+    const card=spicy.$('[data-card-id="casamigos-blanco"] .catalog-card__pairing--selected');
+    assert.match(card.querySelector('small').textContent,/Reference-dependent.*confirm bottle or recipe/i);
+    const cautions=card.querySelector('.catalog-card__pairing-caution').textContent;
+    assert.match(cautions,/may overpower this dish/i);assert.match(cautions,/may intensify chile heat/i);
+    assert.doesNotMatch(cautions,/Confirm the bottle or recipe first/);
+  }finally{spicy.close();}
+});

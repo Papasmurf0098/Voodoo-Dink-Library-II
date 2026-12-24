@@ -189,3 +189,16 @@ test('Rockefeller suggestions are separately source-qualified, not inherited chi
     assert.deepEqual(pair,ledger.additions.find(row=>row.drinkId===entry.id).pair);
   }
 });
+
+test('compact pairing guidance excludes only the generic reference sentence, retaining every specific caution',()=>{
+  const generic='Confirm the bottle or recipe first; this match uses the reference profile.';
+  let count=0,only=0;
+  for(const entry of entries.filter(e=>!e.duplicateOf))for(const pair of entry.pairings.restaurant){
+    const full=pairingGuidance(entry,pair);
+    const compact=pairingGuidance(entry,pair,{includeReferenceNote:false});
+    assert.deepEqual(compact,full.filter(note=>note!==generic),entry.id+' / '+pair.dishId);
+    if(full.includes(generic)){count++;if(full.length===1)only++;}
+  }
+  assert.equal(count,718);
+  assert.equal(only,406);
+});

@@ -367,3 +367,8 @@ Actual 320×568 combined roast-chicken/Fruit + vanilla result shows 72 matches a
 ### Improvement cycle 84: recover expanded collection across reload (candidate)
 
 Actual vanilla + roast chicken/Fruit query: Load More rendered all 72 and focused Monkey Shoulder after the first 42, then reload returned only 42 rendered cards and scroll 0 despite 72 matching profiles. Existing history saved visible and scroll only during other navigation/profile opening. Save updated visible/scroll in the same history entry at Load More/pagehide/hidden, validated route, bounded value, no repeated writes, no pending query/menu, active study/profile updates. Restore after initial render only for marked same-entry checkpoint; preserve direct profile, warm navigation, fresh link and malformed history treatment. Three red-to-green groups. No private or permanent storage.
+
+
+### Improvement cycle 85: concise pairing cards (candidate)
+
+Real results repeated the reference confirmation in a separate Consider region; 718/718 canonical relationships have the same generic sentence (406 no additional caution). Keep explicit reference-dependent, confirm-bottle-or-recipe wording in the existing selected-card editorial scope line, preserve exact item/dish-specific cautions, no generic-only Consider panel. Full profile, study, comparison, examples and audit remain unchanged. Two red-to-green tests, full before/after note comparison across 718 and card/profile DOM checks.

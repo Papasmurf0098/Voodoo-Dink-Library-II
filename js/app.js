@@ -1779,11 +1779,13 @@ function pairingCardMarkup(entry) {
   const match = selectedPairing(entry);
   if (!match) return entry.pairings?.restaurant?.length
     ? `<p class="catalog-card__pairing">With ${escapeHtml(entry.pairings.restaurant[0].name)}</p>` : '';
-  const cautions = pairingGuidance(entry, match);
+  // The compact card's scope line already asks to confirm the reference.
+  // Keep every dish-specific caution and the full guidance in profiles/study.
+  const cautions = pairingGuidance(entry, match, {includeReferenceNote:false});
   const conditional = entry.pairingReview?.conditional || match.conditional;
   return `<div class="catalog-card__pairing catalog-card__pairing--selected">
     <strong>For ${escapeHtml(match.name)}</strong>
-    <small>Editorial suggestion${conditional ? ' · Reference-dependent' : ''}</small>
+    <small>Editorial suggestion${conditional ? ' · Reference-dependent; confirm bottle or recipe' : ''}</small>
     <p class="catalog-card__pairing-reason">${escapeHtml(match.reason || 'No specific pairing reason documented.')}</p>
     ${cautions.length ? `<div class="catalog-card__pairing-caution"><strong>Consider</strong><ul>${cautions.map(note => `<li>${escapeHtml(note)}</li>`).join('')}</ul></div>` : ''}
   </div>`;
