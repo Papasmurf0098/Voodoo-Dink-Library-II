@@ -1759,14 +1759,17 @@ function ingredientCardMarkup(entry) {
 
 function searchContextMarkup(entry) {
   if (!normalizeText(state.query)) return '';
-  const {labels,direct} = searchMatchContext(entry,state.query);
+  const {labels,direct,partialWord} = searchMatchContext(entry,state.query);
   if (!labels.length) return '';
   // Identity already visible on the card need not be repeated, but hidden
   // aliases/origin and exact evidence in other fields can explain the match.
   const shownIdentity=[entry.name,entry.family,entry.category,entry.subtype||entry.varietal,entry.producer].map(normalizeText);
   const rows=searchMatchExcerpts(entry,state.query).filter(row=>row.group!=='name / identity'||!shownIdentity.includes(normalizeText(row.line)));
-  if (!rows.length&&labels.length===1&&labels[0]==='name / identity')return '';
-  return `<div class="card-search-context"><strong>${direct&&!rows.some(row=>row.contextual) ? 'Search matches' : 'Search matches include contextual text'}:</strong> ${labels.map(escapeHtml).join(' · ')}
+  if (!partialWord&&!rows.length&&labels.length===1&&labels[0]==='name / identity')return '';
+  const context=(!direct||rows.some(row=>row.contextual));
+  const label=partialWord?(context?'Partial-word search matches include contextual text':'Partial-word search matches'):
+    (context?'Search matches include contextual text':'Search matches');
+  return `<div class="card-search-context"><strong>${label}:</strong> ${labels.map(escapeHtml).join(' · ')}
     ${rows.length?`<ul class="card-search-excerpts" aria-label="Matching text examples">${rows.map(row=>`<li><b>${escapeHtml(row.field)}:</b> ${escapeHtml(row.line)}</li>`).join('')}</ul>`:''}</div>`;
 }
 

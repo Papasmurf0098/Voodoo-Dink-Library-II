@@ -1,6 +1,12 @@
-# December 24, 2026 · cycle 79 (candidate)
+# December 24, 2026 · cycle 80 (candidate)
 
-Expanded existing flavor filter vocabulary using exact recorded notes, not new sensory descriptions. The full before/after index comparison identifies 41 additional supported note relationships: 21 Fruit, 3 Citrus, 9 Herbal, 7 Spice and 1 Roast, no removals. Six previously omitted Fruit profiles and one conditional Spice profile now qualify (all other membership counts stable). Explicit named descriptors such as fig, honeydew, mandarin, chamomile, dill, cassia and cacao; no generic botanicals, inferred coriander stage, invented flavor, or change to catalog or pairing data. Two red-to-green regression groups and exact-count checks. Candidate until CI and live verification.
+Improve Best match without narrowing broad search eligibility. Word beginnings in direct fields precede word beginnings in contextual text, then embedded partial-word matches; the existing name, alias and relevance tie-break still operates within tiers. Searching “pear” previously ranked Spearfish #1 and three mint-related hits before actual pear references; candidate ranks real recorded pear notes first while retaining all 52 results. Prefer whole/prefix-word explanatory excerpts and visibly label partial-only matches. Incremental typing, exact name/alias, explicit sort, ingredient/training restrictions, data and provenance remain intact. Three red-to-green tests; candidate until CI and actual Pages/browser verification.
+
+---
+
+# December 24, 2026 · cycle 79 (published)
+
+Expanded existing flavor filter vocabulary using exact recorded notes, not new sensory descriptions. The full before/after index comparison identifies 41 additional supported note relationships: 21 Fruit, 3 Citrus, 9 Herbal, 7 Spice and 1 Roast, no removals. Six previously omitted Fruit profiles and one conditional Spice profile now qualify (all other membership counts stable). Explicit named descriptors such as fig, honeydew, mandarin, chamomile, dill, cassia and cacao; no generic botanicals, inferred coriander stage, invented flavor, or change to catalog or pairing data. Two red-to-green regression groups and exact-count checks. PR #22 merged main `05aee78d`, exact tested tree; 345 local tests, Node 22/24 CI, Pages 51677773410 and nine live paths verified. Actual Chrome update/reopen: Far Niente Fruit 0→1 (Honeydew, nectarine), Corazón Blanco Spice 0→1 (conditional Aroma charred jalapeño).
 
 ---
 

@@ -343,3 +343,8 @@ Audit the entire current flavor index; actual live Redemption Rye fruit result f
 ### Improvement cycle 79: missing exact named flavor evidence (candidate)
 
 Independent audit of positive recorded sensory text found 41 supported matches omitted by the dictionary: 21 Fruit, 3 Citrus, 9 Herbal, 7 Spice, 1 Roast. Add explicit word-boundary terms only for concrete named notes (not generic botanical or ambiguous coriander). All old links retained; 6 additional Fruit profile memberships and 1 conditional Spice membership. Preserve original note stage, wording, provenance, conditional label and negation/unresolved exclusions. Two red-to-green checks across actual data and synthetic negative/positive notes; exact membership counts updated using full before/after set comparison.
+
+
+### Improvement cycle 80: real word-start search ranking (candidate)
+
+Actual broad “pear” lookup put Spearfish first and three spearmint profiles ahead of genuine pear. Preserve all existing lexical matches but rank complete word-start direct matches before contextual word-start and then embedded text, retaining prior identity relevance within tiers. Excerpts prefer word-start coverage, and partial-only results are explicitly identified. 12 representative searches retain exact membership; direct names/aliases, incremental typing and explicit sorts remain. Three red-to-green regression groups, including actual data/rank, synthetic direct versus contextual exact excerpts, and scoped Beer result label. No new settings or data.

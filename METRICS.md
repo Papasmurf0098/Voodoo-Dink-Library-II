@@ -328,3 +328,12 @@ PR #21 exact tested tree, Node 22/24 and nine live paths verified. Real Chrome o
 ### Cycle 79 quantified coverage
 
 Exact set comparison 359 canonical records: 41 new pre-existing note/theme relationships, 0 removed (21 Fruit, 3 Citrus, 9 Herbal, 7 Spice, 1 Roast). Fruit profile count 221→227, Spice 195→196; all other profile counts unchanged. The added themes reveal already documented notes (including E.H. Taylor dried fig, Far Niente honeydew/nectarine/fig, Corazón conditional charred jalapeño) and do not introduce new evidence or ingredients. Whole-catalog counts, not real tasting or user time.
+
+
+### Live cycle 79 after-measurement
+
+PR #22 exact tree, Node 22/24 CI, Pages and nine live assets verified. Real previous-worker Far Niente/Fruit and Corazón Blanco/Spice each returned zero. After update-ready notice/own-tab close/reopen, each exact card present: Far Niente Fruit match Palate Honeydew and nectarine; Corazón Spice match Conditional reference, Aroma charred jalapeño. Original evidence and qualifiers retained.
+
+### Cycle 80 search relevance
+
+Real live Chrome broad query “pear” first five: Spearfish Amber, Branca Menta, Clase Azul Plata, Fernet-Branca, Four Roses former Yellow Label. Candidate deterministic before/after: 52 results unchanged, Spearfish rank 1→46, Four Roses 5→1; first five all explicitly contain pear notes (Four Roses core and single barrel, Hakushu, Ichiro’s and Michter’s Rye). “ice” 204 results unchanged, first Iced Tea stays first, second changes from spiced rum to Southern Sweet Tea. 12 representative query ID sets unchanged, including rum, maple, coconut cream, exact Old Fashioned, Buffalo Trace, Tito’s, ham, pepper, mint and fig. No time or user behavior claim. Actual after-release browser order pending.

@@ -361,6 +361,7 @@ export function searchMatchContext(entry, query) {
   const groups = entry._searchGroups || [];
   return {
     direct: terms.length > 0 && terms.every(term=>(entry._directSearch || '').includes(term)),
+    partialWord: terms.some(term=>!hasWordStart(entry._search || '',term)),
     labels: groups.filter(group=>terms.some(term=>group.text.includes(term))).map(group=>group.label),
   };
 }
@@ -383,7 +384,7 @@ export function searchMatchExcerpts(entry,query,limit=2) {
       if(typeof line!=='string'||!line.trim())continue;
       const normalized=normalizeText(line);
       const terms=new Set([...remaining].filter(term=>normalized.includes(term)));
-      if(terms.size)rows.push({group,field,line,contextual,terms});
+      if(terms.size)rows.push({group,field,line,contextual,terms,wordTerms:new Set([...terms].filter(term=>hasWordStart(normalized,term)))});
     }
   };
   add('ingredients','Ingredient reference',entry.ingredients||[]);
@@ -403,13 +404,15 @@ export function searchMatchExcerpts(entry,query,limit=2) {
   }
   const selected=[];
   while(remaining.size&&selected.length<limit){
-    let best=null,bestCoverage=[];
+    let best=null,bestCoverage=[],bestWordCoverage=0;
     for(const row of rows){
       const coverage=[...row.terms].filter(term=>remaining.has(term));
       if(!coverage.length)continue;
-      if(!best || Number(row.contextual)<Number(best.contextual) ||
-          (row.contextual===best.contextual&&coverage.length>bestCoverage.length)){
-        best=row;bestCoverage=coverage;
+      const wordCoverage=coverage.filter(term=>row.wordTerms.has(term)).length;
+      if(!best || wordCoverage>bestWordCoverage ||
+          (wordCoverage===bestWordCoverage && (Number(row.contextual)<Number(best.contextual) ||
+          (row.contextual===best.contextual&&coverage.length>bestCoverage.length)))){
+        best=row;bestCoverage=coverage;bestWordCoverage=wordCoverage;
       }
     }
     if(!best)break;
@@ -443,8 +446,14 @@ export function sortCatalog(entries, sort, query = "", {trainingOnly = false} = 
         if (!trainingOnly && allTerms(entry._directSearch || "")) return 8;
         return 9;
       };
-      return result.map(entry => ({entry,rank:rank(entry)}))
-        .sort((a,b)=>a.rank-b.rank || a.entry.name.localeCompare(b.entry.name))
+      // Broad lookup deliberately keeps substrings, but a query like
+      // "pear" should show actual pear notes before Spearfish or spearmint.
+      // Word-prefix matching still supports incremental typing.
+      const wordTier=entry=>trainingOnly?0:
+        terms.every(term=>hasWordStart(entry._directSearch||'',term))?0:
+        terms.every(term=>hasWordStart(entry._search||'',term))?1:2;
+      return result.map(entry => ({entry,rank:rank(entry),tier:wordTier(entry)}))
+        .sort((a,b)=>a.tier-b.tier || a.rank-b.rank || a.entry.name.localeCompare(b.entry.name))
         .map(item=>item.entry);
     }
     case 'abv-asc':
@@ -577,6 +586,11 @@ export function catalogStats(entries) {
     families: families.size,
     highConfidencePct: entries.length ? Math.round((highConfidence / entries.length) * 100) : 0,
   };
+}
+
+// Normalized text uses single ASCII spaces between words.
+function hasWordStart(text,term) {
+  return text.startsWith(term)||text.includes(" "+term);
 }
 
 function tokenize(value = '') {
