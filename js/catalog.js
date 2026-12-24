@@ -122,6 +122,31 @@ export function tastingSummary(entry,limit=3) {
   return {label,notes,field,scope:!recipe&&(conditional||style)?profileLevel:'',text:notes.join(' · ')};
 }
 
+// A narrow sensory lookup indexes only affirmative clauses in the four
+// existing tasting stages. It deliberately gives up ambiguous negatives;
+// the broad search still exposes all exact source text. Display the whole
+// original note, never the extracted clause as a standalone tasting claim.
+function indexTastingWords(entry,summary) {
+  if (summary.label==='Reference needs confirmation') return [];
+  const tasting=entry.tasting||{};
+  const rows=[...(tasting.flavor||[]).map(line=>({field:'Palate',line})),
+    ...(tasting.aroma||[]).map(line=>({field:'Aroma',line})),{field:'Body',line:tasting.body},{field:'Finish',line:tasting.finish}];
+  const unsupported=/\b(?:no|not|without|unknown|unconfirmed|unspecified|unresolved|absent|lack(?:s|ing)?|depends|dependent|undocumented|unestablished|unavailable|unverified|unclear|uncertain|missing|neither|nor|never|cannot|cant|doesnt|didnt|isnt|arent|wont|wouldnt)\b/;
+  return rows.flatMap(row=>{
+    if(typeof row.line!=='string'||!row.line.trim())return [];
+    const tokens=row.line.split(/[;.!?]+/).flatMap(clause=>{
+      const text=normalizeText(clause);
+      return unsupported.test(text)?[]:tokenize(text);
+    });
+    return tokens.length?[{...row,tokens}]:[];
+  });
+}
+export function tastingMatchLines(entry,query) {
+  const terms=tokenize(query);
+  return (entry._tastingRows||[]).filter(row=>!terms.length||terms.some(term=>row.tokens.some(token=>token.startsWith(term))))
+    .map(({field,line})=>({field,line}));
+}
+
 export function enrichEntry(entry, index = 0) {
   const tastingTerms = [
     ...(entry.tasting?.aroma || []),
@@ -185,6 +210,7 @@ export function enrichEntry(entry, index = 0) {
 
   const ingredientRows=(entry.ingredients||[]).filter(value=>typeof value==='string'&&value.trim()).map(line=>({line,tokens:tokenize(line)}));
   const flavorMatches=indexFlavorNotes(entry,preview);
+  const tastingRows=indexTastingWords(entry,preview);
   return {
     ...entry,
     _index: index,
@@ -193,6 +219,8 @@ export function enrichEntry(entry, index = 0) {
     _directSearch: searchGroups.slice(0,4).map(group=>group.text).join(" "),
     _ingredientRows: ingredientRows,
     _ingredientTokens: ingredientRows.flatMap(row=>row.tokens),
+    _tastingRows:tastingRows,
+    _tastingTokens:tastingRows.flatMap(row=>row.tokens),
     _trainingSearch: trainingSearch,
     _trainingLines: trainingLines,
     _trainingFieldTokens: trainingFieldTokens,
@@ -285,13 +313,14 @@ export function getCategories(entries, family = 'All') {
 export function filterCatalog(entries, state, {navigationCounts=null,members=null} = {}) {
   const terms = tokenize(state.query);
   const ingredients = !state.trainingOnly && state.ingredientsOnly;
+  const tasting = !state.trainingOnly && !ingredients && state.tastingOnly;
   const field = state.trainingOnly && Object.hasOwn(TRAINING_FIELDS,state.trainingField) ? state.trainingField : '';
   const add = (map,key) => map.set(key,(map.get(key)||0)+1);
   // Unrestricted counts within the chosen search corpus let empty-state
   // recovery offer the narrowest useful destination without extra scans.
   const recovery = navigationCounts ? (navigationCounts.recovery={all:0,scope:0,current:0,currentProfiles:0}) : null;
   return entries.filter((entry) => {
-    const inCorpus = state.trainingOnly ? Boolean(entry._trainingSearch) : ingredients ? Boolean(entry._ingredientRows?.length) : true;
+    const inCorpus = state.trainingOnly ? Boolean(entry._trainingSearch) : ingredients ? Boolean(entry._ingredientRows?.length) : tasting ? Boolean(entry._tastingRows?.length) : true;
     if (recovery && inCorpus) recovery.all++;
     if (state.scope === 'favorites' && !state.favorites.has(entry.id)) return false;
     if (state.scope === 'recent' && !state.recent.includes(entry.id)) return false;
@@ -308,12 +337,17 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
     if (state.confidence !== 'All' && entry.research?.confidence !== state.confidence) return false;
     if (state.pairingsOnly && !entry._hasPairings) return false;
     if (state.caveatsOnly && !entry._hasCaveat) return false;
-    if (state.dish && !entry.pairings?.restaurant?.some((pairing) => pairing.dishId === state.dish)) return false;
+    const dishMatches = !state.dish || entry.pairings?.restaurant?.some(pair=>pair.dishId===state.dish);
+    // Prospective dish counts must ignore just the selected dish, while
+    // still requiring the current family/category and every other filter.
+    if (!dishMatches && (!navigationCounts?.dishes || !familyMatches || !categoryMatches)) return false;
     if (state.flavor && !entry._flavors.includes(state.flavor)) return false;
     if (state.menu && entry.menu?.status !== state.menu) return false;
     if (state.strengthScope && strengthScope(entry.strength) !== state.strengthScope) return false;
     if (ingredients) {
       if (!terms.every(term=>(entry._ingredientTokens||[]).some(token=>token.startsWith(term)))) return false;
+    } else if (tasting) {
+      if (!terms.every(term=>(entry._tastingTokens||[]).some(token=>token.startsWith(term)))) return false;
     } else if (field) {
       // An explicit field uses word prefixes, so "ice" does not match "juice".
       // All query terms must occur within that original field, not a name or menu.
@@ -322,6 +356,10 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
       const search = state.trainingOnly ? entry._trainingSearch : entry._search;
       if (terms.length && !terms.every((term) => search.includes(term))) return false;
     }
+    if (navigationCounts?.dishes && familyMatches && categoryMatches) {
+      for (const id of new Set((entry.pairings?.restaurant||[]).map(pair=>pair.dishId).filter(Boolean))) add(navigationCounts.dishes,id);
+    }
+    if (!dishMatches) return false;
     if (navigationCounts) {
       // Choosing a family resets category; choosing a category retains family.
       // All other eligibility restrictions are evaluated once for both counts.
@@ -422,13 +460,21 @@ export function searchMatchExcerpts(entry,query,limit=2) {
   return selected;
 }
 
-export function sortCatalog(entries, sort, query = "", {trainingOnly = false} = {}) {
+export function sortCatalog(entries, sort, query = "", {trainingOnly = false,tastingOnly=false} = {}) {
   const result = [...entries];
   switch (sort) {
     case 'relevance': {
       const normalized = normalizeText(query);
       if (!normalized) return result.sort((a,b)=>a.name.localeCompare(b.name));
       const terms = normalized.split(/\s+/);
+      if(tastingOnly&&!trainingOnly){
+        const ranks=result.map(entry=>{
+          const all=entry._tastingTokens||[];
+          const palate=(entry._tastingRows||[]).filter(row=>row.field==='Palate').flatMap(row=>row.tokens);
+          return {entry,exact:terms.filter(term=>all.includes(term)).length,palate:terms.filter(term=>palate.some(token=>token.startsWith(term))).length};
+        });
+        return ranks.sort((a,b)=>b.exact-a.exact||b.palate-a.palate||a.entry.name.localeCompare(b.entry.name)).map(row=>row.entry);
+      }
       const allTerms = text => terms.every(term => text.includes(term));
       // Compute ranks once, not on each sort comparison. Exact/prefix identity wins
       // over descriptions, but every existing filter still controls eligibility.

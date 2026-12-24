@@ -2,7 +2,7 @@ import { FAMILY_ORDER, FLAVOR_FILTERS, getCategories, DEFAULT_SORT, SORT_OPTIONS
 
 export const FILTER_DEFAULTS = Object.freeze({
   query: '', family: 'All', category: 'All', confidence: 'All',
-  pairingsOnly: false, caveatsOnly: false, dish: '', dishLegacy: '', flavor: '', menu: '', strengthScope: '', trainingOnly: false, trainingField: '', ingredientsOnly:false,
+  pairingsOnly: false, caveatsOnly: false, dish: '', dishLegacy: '', flavor: '', menu: '', strengthScope: '', trainingOnly: false, trainingField: '', ingredientsOnly:false, tastingOnly:false,
 });
 
 // Keep the active dish ID canonical for filtering, but retain the original
@@ -32,6 +32,7 @@ export function readRoute(search, entries, food, defaultSort = DEFAULT_SORT) {
     strengthScope: Object.hasOwn(STRENGTH_SCOPES, params.get('strength')) ? params.get('strength') : '',
     trainingOnly: params.get('training') === '1',
     ingredientsOnly: params.get('training') !== '1' && params.get('ingredients') === '1',
+    tastingOnly: params.get('training') !== '1' && params.get('ingredients') !== '1' && params.get('tasting') === '1',
     trainingField: params.get('training') === '1' && Object.hasOwn(TRAINING_FIELDS,params.get('trainingField')) ? params.get('trainingField') : '',
     missingDrink: Boolean(drink && !selectedId),
   };
@@ -50,6 +51,7 @@ export function routeUrl(pathname, state) {
     params.set('training', '1');
     if (Object.hasOwn(TRAINING_FIELDS,state.trainingField)) params.set('trainingField',state.trainingField);
   } else if (state.ingredientsOnly) params.set('ingredients','1');
+  else if (state.tastingOnly) params.set('tasting','1');
   return `${pathname}${params.size ? `?${params}` : ''}`;
 }
 

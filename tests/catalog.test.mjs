@@ -637,3 +637,58 @@ test('search excerpts prioritize word beginnings and explicitly distinguish part
   const contextual=enrichEntry({name:'Synthetic',tasting:{flavor:['spearmint']},pairings:{restaurant:[{name:'Pear salad',reason:'Pairs with salad'}]}});
   assert.equal(searchMatchExcerpts(contextual,'pear')[0].line,'Pear salad');
 });
+
+test('prospective dish counts predict each selection under all other drink restrictions',()=>{
+  const scenarios=[
+    {...base,family:'Wine',flavor:'Citrus',dish:'crab-benedict'},
+    {...base,family:'Whiskey',category:'Bourbon',query:'vanilla',dish:'redfish',menu:'listed'},
+    {...base,trainingOnly:true,trainingField:'ingredients',query:'lime',dish:'redfish'},
+    {...base,ingredientsOnly:true,query:'lime',dish:'gumbo'},
+    {...base,tastingOnly:true,query:'pear',dish:'gumbo'},
+    {...base,scope:'favorites',favorites:new Set(entries.slice(0,80).map(e=>e.id)),members:new Set(entries.slice(0,20).map(e=>e.id)),dish:'gumbo'},
+    {...base,scope:'recent',recent:['verdita','the-grinch','1792-small-batch'],dish:'roast-chicken'},
+    {...base,query:'no such drink',dish:'gumbo'}
+  ];
+  for(const state of scenarios){
+    const counts={families:new Map(),categories:new Map(),dishes:new Map()};
+    const pool=state.members?entries.filter(e=>state.members.has(e.id)):entries;
+    const result=filterCatalog(entries,state,{navigationCounts:counts,members:state.members});
+    assert.deepEqual(result,filterCatalog(pool,state));
+    for(const dish of food.dishes.filter(d=>d.status==='listed')){
+      assert.equal(counts.dishes.get(dish.id)||0,filterCatalog(pool,{...state,dish:dish.id}).length,JSON.stringify([state.family,state.query,state.scope,dish.id]));
+    }
+  }
+});
+
+test('tasting-only search excludes incidental names, food text, unresolved identities and negated clauses while retaining exact stages',async()=>{
+  const {tastingMatchLines}=await import('../js/catalog.js');
+  const mode={...base,tastingOnly:true};
+  const ids=q=>filterCatalog(entries,{...mode,query:q}).map(e=>e.id);
+  assert.ok(!ids('pear').includes('spearfish-amber'));
+  assert.ok(ids('pear').includes('four-roses-bourbon-formerly-yellow-label'));
+  assert.ok(!ids('spearmint').includes('four-roses-private-selection'));
+  assert.ok(!ids('crawfish').includes('redemption-rye'));
+  assert.ok(ids('honey').length<filterCatalog(entries,{...base,query:'honey'}).length);
+  const fixture=enrichEntry({id:'fixture',name:'Synthetic Pear',family:'Wine',tasting:{
+    flavor:['pear','vanilla; no documented smoke','producer does not isolate a dry finish'],
+    aroma:['spearmint','without chocolate','no peach','source cannot confirm vanilla extract'],body:'Silky',finish:'Long, warm finish; spice not established; coffee detail unavailable'
+  },pairings:{restaurant:[{name:'Coffee ice cream',reason:'coffee pairs with dessert'}]}});
+  const matches=q=>filterCatalog([fixture],{...mode,query:q}).length;
+  for(const q of ['pear','vanilla','silky','warm','pear silky','spearmint','van'])assert.equal(matches(q),1,q);
+  for(const q of ['smoke','dry','chocolate','spice','coffee','peach','extract','synthetic','mint'])assert.equal(matches(q),0,q);
+  assert.deepEqual(tastingMatchLines(fixture,'vanilla'),[{field:'Palate',line:'vanilla; no documented smoke'}]);
+  assert.deepEqual(tastingMatchLines(fixture,'silky'),[{field:'Body',line:'Silky'}]);
+  assert.ok(ids('pear').every(id=>tastingMatchLines(find(id),'pear').length));
+  const unresolved=enrichEntry({...fixture,id:'unresolved',research:{flavorCheck:{status:'identity-unresolved'}},tasting:{flavor:['pear']}});
+  assert.equal(filterCatalog([unresolved],{...mode,query:'pear'}).length,0);
+});
+
+test('tasting Best match prioritizes exact palate words without changing explicit sorts',()=>{
+  const pool=[
+    enrichEntry({id:'a-prefix',name:'A prefix',family:'Wine',tasting:{flavor:['honeydew']}}),
+    enrichEntry({id:'b-aroma',name:'B aroma',family:'Wine',tasting:{aroma:['honey']}}),
+    enrichEntry({id:'z-palate',name:'Z palate',family:'Wine',tasting:{flavor:['honey']}}),
+  ];
+  assert.deepEqual(sortCatalog(pool,'relevance','honey',{tastingOnly:true}).map(e=>e.id),['z-palate','b-aroma','a-prefix']);
+  assert.deepEqual(sortCatalog(pool,'name','honey',{tastingOnly:true}).map(e=>e.id),['a-prefix','b-aroma','z-palate']);
+});
