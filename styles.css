@@ -233,7 +233,7 @@ body[data-density="compact"] .catalog-card__preview { display: -webkit-box; -web
   .stage-header { min-height: 180px; }
   .stage-header__tools { flex-direction: column; gap: 6px; }
   .pairing-finder { grid-template-columns: minmax(160px,1.4fr) minmax(130px,1fr); gap: 12px; }
-  .pairing-finder .menu-link { grid-column: 1 / -1; min-height: 30px; }
+  .pairing-finder .menu-link { grid-column: 1 / -1; min-height: 44px; }
   .profile-grid { grid-template-columns: minmax(0,1fr) 255px; gap: 24px; }
   .profile-scroll { padding: 28px; }
 }
@@ -294,7 +294,7 @@ body[data-density="compact"] .catalog-card__preview { display: -webkit-box; -web
   .profile-hero { flex-wrap: wrap; gap: 15px; }
   .profile-hero__copy { flex-basis: 100%; }
   .profile-hero h1 { font-size: 36px; }
-  .profile-hero__strength { padding: 0; text-align: left; max-width: none; display: flex; align-items: baseline; gap: 9px; }
+  .profile-hero__strength { padding: 0; text-align: left; max-width: 100%; min-width: 0; flex-shrink: 1; display: flex; align-items: baseline; gap: 9px; }
   .profile-hero__strength strong { font-size: 21px; }
   .profile-facts { grid-template-columns: 1fr 1fr; gap: 17px; }
   .profile-grid { padding-top: 25px; gap: 0; }
@@ -482,7 +482,7 @@ button:disabled { cursor: default; opacity: .45; }
 .build-sheet-link span { font-size: 11px; }
 .build-sheet p,.build-sheet-missing { margin: 8px 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
 .build-sheet .build-sheet-note { color: var(--gold); }
-.build-sheet summary { cursor: pointer; font-size: 12px; color: var(--green); padding: 8px 0; }
+.build-sheet summary { cursor: pointer; font-size: 12px; color: var(--green); padding: 8px 0; min-height: 44px; align-content: center; }
 html { scrollbar-color: #6f5685 var(--obsidian); }
 body { background-color: var(--obsidian); }
 .category-browser { margin-bottom: 22px; padding: 18px; border: 1px solid var(--glass-line); border-radius: 20px; background: var(--glass); box-shadow: var(--glass-shadow); }
@@ -670,6 +670,10 @@ body { background-color: var(--obsidian); }
 .profile-hero__strength { overflow-wrap: anywhere; }
 @media (max-width: 640px) {
   .profile-hero__strength { flex-wrap: wrap; }
+  .profile-hero__strength strong, .profile-hero__strength small { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+}
+@media (max-width: 380px) {
+  .profile-hero h1 { font-size: clamp(1.875rem, 8.5vw, 2.25rem); }
 }
 
 .training-build { margin: 16px 0 24px; padding: 16px 20px; border: 1px solid var(--glass-line); border-radius: 18px; background: var(--glass); overflow-wrap: anywhere; }

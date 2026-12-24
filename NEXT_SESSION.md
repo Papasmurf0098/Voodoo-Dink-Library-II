@@ -1,5 +1,9 @@
 # Voodoo Drink Library II · recursive improvement checkpoint
 
+## Cycle 76 candidate · December 24, 16:48 ET
+
+Test-only fixture PR #18 main 86e9ccf35ef1681e75e4446e33ce6b673773ce55 exact tree 7ea8b050f6cb22486c9de3bb1f40febb43dd9a6a; Node 22/24 CI and Pages 51672283239 succeeded, fixture HTML/module and unchanged app/CSS byte-matched. 336 tests, 75 functional rounds still live. Actual Chrome 320/390/768 CSS widths measured (desktop scrollbar; not phone). Big Lebowski at 320 hero 265px→288px content, vertical reading pane 305→308 caused real horizontal scroll. Exact cause strength item non-shrinking. At 390 compare no overflow; 320 home/refine/dish/study already fit. Long Angel’s Envy heading baseline 238px high, 36px font, width265; menu link 30px and Source details 35px. Candidate CSS constrains strength, narrow-only relative title, two 44px targets; fixture now classifies vertical pane horizontal overflow and reports title geometry. 3 new regression checks. Release a4c1616764b0b45d40778634; complete gate passed 339/339, 44 exact asset hashes, identical catalogs, clean diff; publish and verify actual same scenario after. Branch dot/dec24-mobile-fixes based on merged fixture. Do not restart research.
+
 ## Responsive QA prerequisite · December 24, 16:39 ET
 
 Create test-only `tests/browser/layout.html` to inspect the real published application at 320/390/768 CSS viewport widths after prior browser zoom was unavailable. It has five fixed public scenarios, real iframe geometry, explicit measurement, no production runtime or data changes. Two new test-only cases cover fixture routes and geometry classification. Publish this prerequisite via CI, check Pages, use the fixture to reproduce concrete layout issues and implement meaningful fixes; count functional cycles separately (75 live until an actual product change).

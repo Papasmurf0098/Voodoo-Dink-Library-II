@@ -8,11 +8,11 @@ export const SCENARIOS=Object.freeze({
   'long-profile':'../../?drink=angels-envy-kentucky-straight-bourbon-finished-in-port-wine-barrels',
   dish:'../../?dish=roast-chicken',
 });
-export function classifyLayoutBox(box,viewportWidth){
+export function classifyLayoutBox(box,viewportWidth,{allowHorizontalScroll=true}={}){
   // Allow a pixel for rounding of fractional CSS coordinates.
   const exceedsViewport=box.left < -1 || box.right > viewportWidth+1;
   const contentOverrun=box.scrollWidth-box.clientWidth>1;
-  const intentionalScroll=['auto','scroll'].includes(box.overflowX);
+  const intentionalScroll=allowHorizontalScroll&&['auto','scroll'].includes(box.overflowX);
   return {exceedsViewport,contentOverrun,intentionalScroll,issue:exceedsViewport||(contentOverrun&&!intentionalScroll)};
 }
 const CONTAINERS=[
@@ -32,7 +32,7 @@ export function measureLayout(frame){
     const rect=el.getBoundingClientRect(),style=win.getComputedStyle(el);
     const box={left:rect.left,right:rect.right,clientWidth:el.clientWidth,scrollWidth:el.scrollWidth,overflowX:style.overflowX};
     return {selector,left:Math.round(box.left),right:Math.round(box.right),
-      clientWidth:box.clientWidth,scrollWidth:box.scrollWidth,overflowX:box.overflowX,...classifyLayoutBox(box,documentWidth)};
+      clientWidth:box.clientWidth,scrollWidth:box.scrollWidth,overflowX:box.overflowX,...classifyLayoutBox(box,documentWidth,{allowHorizontalScroll:false})};
   };
   const boxes=CONTAINERS.flatMap(selector=>[...doc.querySelectorAll(selector)].filter(visible).slice(0,8).map(el=>read(el,selector)));
   const controls=[...doc.querySelectorAll('button,select,input,summary,a[href]')].filter(el=>visible(el)
@@ -41,7 +41,9 @@ export function measureLayout(frame){
     const rect=el.getBoundingClientRect();
     return {control:el.id||el.dataset.action||el.className||el.tagName,height:Math.round(rect.height),width:Math.round(rect.width)};
   }).filter(x=>x.height>0&&x.height<44&&x.width>0);
-  return {ready:true,viewport,documentWidth,documentScrollWidth:doc.documentElement.scrollWidth,
+  const title=doc.querySelector('#profileTitle'),titleStyle=title?win.getComputedStyle(title):null;
+  const titleMetrics=title&&visible(title)?{fontSize:titleStyle.fontSize,lineHeight:titleStyle.lineHeight,height:Math.round(title.getBoundingClientRect().height)}:null;
+  return {ready:true,viewport,documentWidth,titleMetrics,documentScrollWidth:doc.documentElement.scrollWidth,
     bodyScrollWidth:doc.body.scrollWidth,containerCount:boxes.length,issues:boxes.filter(x=>x.issue),
     shortControlCount:shortControls.length,shortControls:shortControls.slice(0,15),boxes};
 }
