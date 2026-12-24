@@ -1113,3 +1113,34 @@ test('a training-only spirit reference opens its original build and never adds a
     await until(()=>ui.win.document.activeElement.dataset.drinkId==='snake-oil-saloon');
   }finally{ui.close();}
 });
+
+test('existing strength selector predicts reference ABV bands and excludes menu-designated and unresolved entries',async()=>{
+  const ui=await mount('');
+  try{
+    ui.click('[data-action="toggle-filters"]');
+    const select=ui.$('#strengthScopeSelect');
+    const getText=key=>select.querySelector('[value="'+key+'"]').textContent;
+    assert.match(getText('reference-up-to-15'),/15%.*\(15\)/);
+    assert.match(getText('reference-15-to-40'),/40%.*\(78\)/);
+    assert.match(getText('reference-over-40'),/40%.*\(130\)/);
+    select.value='reference-up-to-15';select.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
+    assert.equal(ui.$('#resultCount').textContent,'15 profiles');
+    assert.equal(new URL(ui.win.location.href).searchParams.get('strength'),'reference-up-to-15');
+    assert.equal(ui.$('#strengthSortNote').hidden,false);
+    assert.match(ui.$('#strengthSortNote').textContent,/menu-designated.*unknown.*not.*venue pour/is);
+    assert.equal(ui.$('[data-card-id="iced-tea"]'),null);
+    assert.equal(ui.$('[data-card-id="aperol"]')!==null,true);
+    assert.ok([...ui.win.document.querySelectorAll('.card-strength small')].every(el=>el.textContent==='Reference ABV'));
+    assert.match(getText('reference-over-40'),/\(130\)/);
+    ui.click('.family-tab[data-family="Wine"]');
+    assert.equal(ui.$('#resultCount').textContent,'0 profiles');
+    assert.match(getText('reference-up-to-15'),/\(0\)/);
+    assert.match(getText('unconfirmed'),/\(36\)/);
+    assert.match(ui.$('[data-action="show-unconfirmed-strength"]').textContent,/36.*unconfirmed strength/);
+    ui.click('[data-action="show-unconfirmed-strength"]');
+    assert.equal(ui.$('#resultCount').textContent,'36 profiles');
+    ui.click('[data-filter="strengthScope"]');
+    assert.equal(select.value,'');
+    assert.equal(new URL(ui.win.location.href).searchParams.get('family'),'Wine');
+  }finally{ui.close();}
+});

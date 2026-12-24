@@ -727,6 +727,7 @@ body { background-color: var(--obsidian); }
 .dish-lookup-choice strong { color: var(--gold); }
 .dish-lookup [data-action="dish-lookup-more"], .empty-state [data-action="browse-dish-all"] { min-height: 44px; }
 .empty-state [data-action="browse-dish-all"] { display: block; margin: 8px auto 0; }
+.empty-state [data-action="show-unconfirmed-strength"] { display: block; min-height: 44px; margin: 8px auto 0; white-space: normal; }
 
 .dish-examples { grid-column: 1 / -1; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
 .dish-examples[hidden] { display: none; }

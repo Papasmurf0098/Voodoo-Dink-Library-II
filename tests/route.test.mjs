@@ -112,3 +112,12 @@ test('tasting stage is validated and only survives in tasting-reference collecti
   assert.equal(readRoute('?tasting=1&tastingStage=unknown',entries,food).tastingStage,'');
   assert.equal(readRoute('?ingredients=1&tasting=1&tastingStage=Palate',entries,food).tastingStage,'');
 });
+
+test('reference ABV range round trips without leaking into single profile links',()=>{
+  for(const key of ['reference-up-to-15','reference-15-to-40','reference-over-40']){
+    const r=readRoute('?strength='+key+'&sort=abv-asc',entries,food);
+    assert.equal(r.strengthScope,key);
+    assert.equal(routeUrl('/library/',r),'/library/?sort=abv-asc&strength='+key);
+    assert.equal(profileUrl('https://example.com/library/?strength='+key,'verdita'),'https://example.com/library/?drink=verdita');
+  }
+});

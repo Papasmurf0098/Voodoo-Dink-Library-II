@@ -20,10 +20,16 @@ export const FLAVOR_FILTERS = {
   Creamy: /cream|milkshake|silky|velvety|\bbutter\b/,
 };
 
+export const REFERENCE_ABV_RANGES=Object.freeze({
+  'reference-up-to-15':'Reference ABV ≤15%',
+  'reference-15-to-40':'Reference ABV >15–40%',
+  'reference-over-40':'Reference ABV >40%',
+});
 export const STRENGTH_SCOPES = Object.freeze({
   reference: 'Numeric product reference',
   'menu-nonalcoholic': 'Menu-designated non-alcoholic',
   unconfirmed: 'Strength not established',
+  ...REFERENCE_ABV_RANGES,
 });
 
 export function hasNumericStrength(strength) {
@@ -34,6 +40,17 @@ export function strengthScope(strength) {
   if (['non-alcoholic-menu', 'menu-designation'].includes(strength?.confirmation)) return 'menu-nonalcoholic';
   if (['reference-bottling', 'menu-and-secondary-reference'].includes(strength?.confirmation) && hasNumericStrength(strength)) return 'reference';
   return 'unconfirmed';
+}
+
+// Bands use only numeric product-reference evidence, not the numeric
+// zero of a menu designation or a recipe/vintage/label-dependent estimate.
+export function strengthRange(strength) {
+  if(strengthScope(strength)!=='reference')return '';
+  return strength.abv<=15?'reference-up-to-15':strength.abv<=40?'reference-15-to-40':'reference-over-40';
+}
+export function matchesStrengthScope(strength,scope) {
+  if(!scope)return true;
+  return Object.hasOwn(REFERENCE_ABV_RANGES,scope)?strengthRange(strength)===scope:strengthScope(strength)===scope;
 }
 
 export function strengthScopeLabel(strength) {
@@ -437,13 +454,16 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
     if (!dishMatches && (!navigationCounts?.dishes || !familyMatches || !categoryMatches)) return false;
     if (state.flavor && !entry._flavors.includes(state.flavor)) return false;
     if (state.menu && entry.menu?.status !== state.menu) return false;
-    if (state.strengthScope && strengthScope(entry.strength) !== state.strengthScope) return false;
+    const strengthMatches=matchesStrengthScope(entry.strength,state.strengthScope);
+    // Strength options predict the active selection ignoring just strength.
+    // Ineligible strength still cannot enter dish or tasting-stage counts.
+    if(!strengthMatches&&(!navigationCounts?.strengths||!familyMatches||!categoryMatches||!dishMatches))return false;
     if (ingredients) {
       if (!terms.every(term=>(entry._ingredientTokens||[]).some(token=>token.startsWith(term)))) return false;
     } else if (tasting) {
       // Predict the alternatives while ignoring only this stage selection.
       // All other filters, including a selected dish, still apply.
-      if (countStages && familyMatches && categoryMatches && dishMatches) {
+      if (countStages && familyMatches && categoryMatches && dishMatches && strengthMatches) {
         if (matchesWords(entry._tastingTokens)) add(countStages,'');
         for (const candidate of TASTING_STAGES) if(matchesWords(entry._tastingStageTokens?.[candidate])) add(countStages,candidate);
       }
@@ -456,6 +476,13 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
       const search = state.trainingOnly ? entry._trainingSearch : entry._search;
       if (terms.length && !terms.every((term) => search.includes(term))) return false;
     }
+    if(navigationCounts?.strengths && familyMatches && categoryMatches && dishMatches){
+      add(navigationCounts.strengths,'');
+      add(navigationCounts.strengths,strengthScope(entry.strength));
+      const range=strengthRange(entry.strength);
+      if(range)add(navigationCounts.strengths,range);
+    }
+    if(!strengthMatches)return false;
     if (navigationCounts?.dishes && familyMatches && categoryMatches) {
       for (const id of new Set((entry.pairings?.restaurant||[]).map(pair=>pair.dishId).filter(Boolean))) add(navigationCounts.dishes,id);
     }

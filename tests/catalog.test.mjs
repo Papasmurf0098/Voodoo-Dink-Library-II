@@ -780,3 +780,35 @@ test('training ingredient navigation retains exact original source page and line
   const missing=buildIngredientReferences([find('snake-oil-saloon'),{...find('corazon-tequila-blanco'),name:'Other expression'}]);
   assert.equal(missing.trainingForward.size,0);
 });
+
+test('numeric product reference ABV ranges exclude menu-designated and unconfirmed strengths with exact boundaries',async()=>{
+  const {matchesStrengthScope,STRENGTH_SCOPES}=await import('../js/catalog.js');
+  const valid=abv=>({abv,confirmation:'reference-bottling'});
+  for(const [abv,band] of [[0,'reference-up-to-15'],[15,'reference-up-to-15'],[15.01,'reference-15-to-40'],[40,'reference-15-to-40'],[40.01,'reference-over-40'],[100,'reference-over-40']]){
+    assert.ok(matchesStrengthScope(valid(abv),band));
+    assert.equal(['reference-up-to-15','reference-15-to-40','reference-over-40'].filter(key=>matchesStrengthScope(valid(abv),key)).length,1);
+  }
+  for(const strength of [{abv:0,confirmation:'menu-designation'},{abv:12,confirmation:'label-required'},{abv:12,confirmation:'vintage-dependent'},{abv:40,confirmation:'recipe-dependent'},valid(-1),valid(101),valid(NaN)]){
+    assert.ok(['reference-up-to-15','reference-15-to-40','reference-over-40'].every(key=>!matchesStrengthScope(strength,key)));
+  }
+  assert.equal(filterCatalog(entries,{...base,strengthScope:'reference-up-to-15'}).length,15);
+  assert.equal(filterCatalog(entries,{...base,strengthScope:'reference-15-to-40'}).length,78);
+  assert.equal(filterCatalog(entries,{...base,strengthScope:'reference-over-40'}).length,130);
+  assert.equal(filterCatalog(entries,{...base,strengthScope:'menu-nonalcoholic'}).length,11);
+  assert.equal(filterCatalog(entries,{...base,strengthScope:'reference'}).length,223);
+  const scenarios=[
+    {...base,strengthScope:'reference-up-to-15',dish:'roast-chicken',flavor:'Fruit'},
+    {...base,strengthScope:'menu-nonalcoholic',scope:'favorites',favorites:new Set(entries.slice(0,80).map(e=>e.id)),members:new Set(entries.slice(0,40).map(e=>e.id))},
+    {...base,strengthScope:'reference-over-40',tastingOnly:true,tastingStage:'Palate',query:'smoke',dish:'roast-chicken'},
+    {...base,strengthScope:'reference-up-to-15',family:'Wine',query:'citrus'}
+  ];
+  for(const state of scenarios){
+    const counts={families:new Map(),categories:new Map(),dishes:new Map(),tastingStages:new Map(),strengths:new Map()};
+    const result=filterCatalog(entries,state,{navigationCounts:counts,members:state.members});
+    const pool=state.members?entries.filter(e=>state.members.has(e.id)):entries;
+    assert.deepEqual(result,filterCatalog(pool,state));
+    for(const key of ['',...Object.keys(STRENGTH_SCOPES)])assert.equal(counts.strengths.get(key)||0,filterCatalog(pool,{...state,strengthScope:key}).length,JSON.stringify([state.scope,state.query,key]));
+    for(const dish of food.dishes.filter(d=>d.status==='listed'))assert.equal(counts.dishes.get(dish.id)||0,filterCatalog(pool,{...state,dish:dish.id}).length,dish.id);
+    if(state.tastingOnly)for(const stage of ['','Palate','Aroma','Body','Finish'])assert.equal(counts.tastingStages.get(stage)||0,filterCatalog(pool,{...state,tastingStage:stage}).length,stage);
+  }
+});
