@@ -17,10 +17,12 @@
 </head>
 <body>
   <h1>Voodoo responsive QA fixture</h1>
-  <p>Desktop browser rendering at fixed CSS viewport widths. Not a physical phone, touch, VoiceOver or offline test. Interact with the public library inside the frame, then measure the current layout. No personal data is collected or transmitted by this fixture.</p>
+  <p>Desktop browser rendering at fixed CSS viewport widths and heights. Not a physical phone, touch, VoiceOver or offline test. Interact with the public library inside the frame, then measure the current layout. No personal data is collected or transmitted by this fixture.</p>
   <div class="toolbar">
     <label for="viewportWidth">CSS viewport width</label>
     <select id="viewportWidth"><option>320</option><option selected>390</option><option>768</option></select>
+    <label for="viewportHeight">CSS viewport height</label>
+    <select id="viewportHeight"><option>568</option><option selected>720</option><option>844</option></select>
     <label for="scenario">Starting scenario</label>
     <select id="scenario"><option value="library">Library home</option><option value="cocktails">Cocktail collection</option><option value="profile">Original training profile</option><option value="long-profile">Long-name whiskey profile</option><option value="dish">Dish-filtered results</option></select>
     <button id="measureLayout" type="button">Measure current layout</button>
@@ -30,12 +32,16 @@
     <pre id="layoutResult" role="status" aria-live="polite">Ready to measure after the library opens.</pre>
   </div>
   <script type="module">
-    import {VIEWPORTS,SCENARIOS,measureLayout} from './layout-probe.mjs';
-    const width=document.querySelector('#viewportWidth'),scenario=document.querySelector('#scenario'),
+    import {VIEWPORTS,HEIGHTS,SCENARIOS,measureLayout} from './layout-probe.mjs?v=2';
+    const width=document.querySelector('#viewportWidth'),height=document.querySelector('#viewportHeight'),scenario=document.querySelector('#scenario'),
       frame=document.querySelector('#libraryFrame'),result=document.querySelector('#layoutResult');
     width.addEventListener('change',()=>{
       const value=Number(width.value);
       if(VIEWPORTS.includes(value)){frame.style.width=value+'px';result.textContent='Width changed. Measure current layout.';}
+    });
+    height.addEventListener('change',()=>{
+      const value=Number(height.value);
+      if(HEIGHTS.includes(value)){frame.style.height=value+'px';result.textContent='Height changed. Measure current layout.';}
     });
     scenario.addEventListener('change',()=>{
       if(Object.hasOwn(SCENARIOS,scenario.value)){frame.src=SCENARIOS[scenario.value];result.textContent='Loading scenario…';}
