@@ -2992,3 +2992,140 @@ test('collection reload restore ignores invalid checkpoints or a pending optiona
     }finally{ui.close();}
   }
 });
+
+test('dish finder shows prospective filtered counts and can omit zero-match dishes without changing drink filters',async()=>{
+  const ui=await mount('?family=Wine&flavor=Citrus&dish=crab-benedict');
+  try{
+    assert.equal(ui.$('#resultCount').textContent,'0 profiles');
+    const url=ui.win.location.href;
+    ui.click('#dishLookup summary');
+    await until(()=>ui.win.document.activeElement.id==='dishLookupInput');
+    const field=ui.$('#dishLookupInput');
+    const setQuery=value=>{field.value=value;field.dispatchEvent(new ui.win.Event('input',{bubbles:true}));};
+    setQuery('brunch crab');
+    assert.match(ui.$('[data-dish="crab-benedict"][data-action="choose-dish"]').textContent,/0 in your selection.*4 reviewed drink suggestions overall/s);
+    const only=ui.$('#dishMatchesOnly');
+    assert.ok(only);
+    assert.equal(only.checked,false);
+    ui.click('#dishMatchesOnly');
+    assert.match(ui.$('#dishLookupCount').textContent,/0 dishes/);
+    assert.equal(ui.$('#dishLookupResults').children.length,0);
+    assert.match(ui.$('#dishLookupEmpty').textContent,/turn off/i);
+    assert.equal(ui.$('#dishLookupEmpty').hidden,false);
+    assert.equal(ui.win.location.href,url);
+    setQuery('');
+    assert.match(ui.$('#dishLookupCount').textContent,/16 dishes/);
+    assert.equal(ui.$('#dishLookupResults').children.length,8);
+    setQuery('redfish');
+    const choice=ui.$('[data-action="choose-dish"][data-dish="redfish"]');
+    assert.match(choice.textContent,/2 in your selection/);
+    ui.click('[data-action="choose-dish"][data-dish="redfish"]');
+    assert.equal(ui.$('#resultCount').textContent,'2 profiles');
+    assert.equal(ui.$('#dishSelect').value,'redfish');
+    assert.equal(ui.$('#flavorSelect').value,'Citrus');
+    assert.equal(new URL(ui.win.location.href).searchParams.get('family'),'Wine');
+    assert.equal(ui.$('#dishMatchesOnly').checked,true);
+    ui.click('#dishLookup summary');
+    await until(()=>ui.win.document.activeElement.id==='dishLookupInput');
+    setQuery('brunch crab');
+    assert.equal(ui.$('#dishLookupResults').children.length,0);
+    ui.click('#dishMatchesOnly');
+    assert.match(ui.$('[data-action="choose-dish"][data-dish="crab-benedict"]').textContent,/0 in your selection/);
+  }finally{ui.close();}
+});
+
+test('dish lookup updates prospective counts after drink filters change and restores focused dish identity',async()=>{
+  const ui=await mount('?family=Wine&flavor=Citrus');
+  try{
+    ui.click('#dishLookup summary');
+    await until(()=>ui.win.document.activeElement.id==='dishLookupInput');
+    const field=ui.$('#dishLookupInput');
+    field.value='brunch crab';field.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    const old=ui.$('[data-action="choose-dish"][data-dish="crab-benedict"]');
+    assert.match(old.textContent,/0 in your selection/);
+    old.focus();
+    const flavor=ui.$('#flavorSelect');
+    flavor.value='';flavor.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
+    const replacement=ui.$('[data-action="choose-dish"][data-dish="crab-benedict"]');
+    const expected=Number(replacement.textContent.match(/(\d+) in your selection/)[1]);
+    assert.equal(ui.win.document.activeElement,replacement);
+    ui.click('[data-action="choose-dish"][data-dish="crab-benedict"]');
+    assert.equal(parseInt(ui.$('#resultCount').textContent),expected);
+  }finally{ui.close();}
+});
+
+test('a queued drink query cannot select a newly empty dish from matching-only lookup',async()=>{
+  const ui=await mount('?family=Wine&flavor=Citrus');
+  try{
+    ui.click('#dishLookup summary');
+    await until(()=>ui.win.document.activeElement.id==='dishLookupInput');
+    const field=ui.$('#dishLookupInput');
+    field.value='redfish';field.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    ui.click('#dishMatchesOnly');
+    const old=ui.$('[data-action="choose-dish"][data-dish="redfish"]');
+    assert.match(old.textContent,/2 in your selection/);
+    const search=ui.$('#searchInput');
+    search.value='unmatchable query';search.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    old.click();
+    assert.equal(ui.$('#dishSelect').value,'');
+    assert.equal(ui.$('#resultCount').textContent,'0 profiles');
+    assert.equal(ui.$('#dishLookup').open,true);
+    assert.equal(ui.$('#dishLookupResults').children.length,0);
+    assert.equal(ui.win.document.activeElement,field);
+  }finally{ui.close();}
+});
+
+test('tasting-reference search narrows broad lookup, preserves filters and opens the exact existing tasting section',async()=>{
+  const ui=await mount('?q=pear&family=Whiskey');
+  try{
+    const broad=parseInt(ui.$('#resultCount').textContent);
+    ui.click('[data-action="tasting-search"]');
+    assert.equal(ui.$('[data-action="tasting-search"]').getAttribute('aria-pressed'),'true');
+    assert.equal(ui.$('[data-action="ingredient-search"]').getAttribute('aria-pressed'),'false');
+    assert.equal(ui.$('#searchInput').value,'pear');
+    assert.equal(ui.$('#searchInput').getAttribute('aria-label'),'Search recorded tasting notes');
+    assert.equal(new URL(ui.win.location.href).searchParams.get('tasting'),'1');
+    assert.equal(new URL(ui.win.location.href).searchParams.get('family'),'Whiskey');
+    assert.ok(parseInt(ui.$('#resultCount').textContent)<broad);
+    const first=ui.$('.card-tasting-match');
+    assert.ok(first);
+    assert.match(first.textContent,/Palate|Aroma|Finish|Body/);
+    assert.match(first.textContent,/pear/i);
+    assert.doesNotMatch(first.textContent,/Paired dish name|Pairing reason/);
+    const card=first.closest('.catalog-card'),id=card.dataset.cardId;
+    ui.click('[data-card-id="'+id+'"] .card-open');
+    await until(()=>ui.win.document.activeElement.id==='profileTasting');
+    assert.match(ui.$('#profileTasting').textContent,/pear/i);
+    ui.click('[data-action="close-profile"]');
+    await until(()=>ui.$('#profileLayer').getAttribute('aria-hidden')==='true');
+    assert.equal(new URL(ui.win.location.href).searchParams.get('tasting'),'1');
+    ui.click('[data-action="search-all"]');
+    assert.equal(new URL(ui.win.location.href).searchParams.has('family'),false);
+    assert.equal(new URL(ui.win.location.href).searchParams.get('tasting'),'1');
+    ui.click('[data-action="ingredient-search"]');
+    assert.equal(new URL(ui.win.location.href).searchParams.has('tasting'),false);
+    assert.equal(new URL(ui.win.location.href).searchParams.get('ingredients'),'1');
+    ui.click('[data-action="tasting-search"]');
+    assert.equal(new URL(ui.win.location.href).searchParams.get('tasting'),'1');
+    assert.equal(new URL(ui.win.location.href).searchParams.has('ingredients'),false);
+    ui.click('[data-action="toggle-filters"]');
+    ui.click('#trainingOnly');
+    assert.equal(new URL(ui.win.location.href).searchParams.has('tasting'),false);
+    assert.equal(new URL(ui.win.location.href).searchParams.get('training'),'1');
+  }finally{ui.close();}
+});
+
+test('empty tasting search recovery retains its corpus and broad search remains available',async()=>{
+  const ui=await mount('?q=unmatchable&tasting=1&family=Wine');
+  try{
+    assert.equal(ui.$('#resultCount').textContent,'0 profiles');
+    assert.match(ui.$('[data-action="recover-selection"]').textContent,/with tasting notes/);
+    ui.click('[data-action="recover-selection"]');
+    assert.equal(new URL(ui.win.location.href).searchParams.get('tasting'),'1');
+    assert.ok(parseInt(ui.$('#resultCount').textContent)>0);
+    assert.equal(ui.$('#searchInput').value,'');
+    ui.click('[data-action="remove-filter"][data-filter="tastingOnly"]');
+    assert.equal(new URL(ui.win.location.href).searchParams.has('tasting'),false);
+    assert.equal(ui.$('#resultCount').textContent,'359 profiles');
+  }finally{ui.close();}
+});

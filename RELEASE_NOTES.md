@@ -1,6 +1,18 @@
-# December 24, 2026 · cycle 85 (candidate)
+# December 24, 2026 · cycle 87 (candidate)
 
-Pairing result cards now consolidate the repetitive reference-confirmation sentence into their existing editorial/reference-dependent scope line. All 718 exact pair reasons preserved; 406 generic-only Consider panels can disappear, and the 312 relationships with specific heat, overpowering or sweetness cautions retain those exact warnings. Full guidance unchanged in profiles, comparative views, study and examples. No catalog data or sensory claim changes. Two regression groups, actual after-release visual check required.
+Optional “Search tasting notes only” narrows ordinary search to exact recorded palate, aroma, body and finish word beginnings. Omit unresolved identity-only and explicit negative/unknown clauses; display exact whole original notes with conditional/style/recipe scope, with best-match ranking exact words then palate. The broad query and all filters remain available, while this scope shares in collection URLs, preserves empty recovery and never conflicts with ingredient/training mode. Open a result directly to its existing tasting section. Actual catalog computation: honey 159 broad to 68 tasting, pear 52→18, coffee 36→15, smoke 35→26; 349 eligible profiles and 2,980 original note rows. No new catalog or source claims. Five initial red-to-green regression groups, strengthened negative clauses and prospective dish counts. Complete local gate: 369/369 tests, 44 release hashes and identical untouched catalogs; live verification pending.
+
+---
+
+# December 24, 2026 · cycle 86 (candidate)
+
+The dish finder now predicts the number of reviewed suggestions under the current drink filters if each dish is selected, independently of the current dish itself. Retains the global count and offers an optional “Only dishes with matching drinks” checkbox, with understandable empty results, unchanged search/selection state until explicit choice, and a 44px flexible label. Actual baseline Wine/Citrus: four global Crabcake Benedict suggestions but zero filtered results; 16 of 42 dishes have prospective matches, Redfish two. Seven exact corpus/scope scenarios checked across all 42 dishes; three initial red-to-green groups, additional delayed-query and CSS checks. 364/364 local tests, 44 release hashes, no data changes. Live verification pending.
+
+---
+
+# December 24, 2026 · cycle 85 (published)
+
+Pairing result cards now consolidate the repetitive reference-confirmation sentence into their existing editorial/reference-dependent scope line. All 718 exact pair reasons preserved; 406 generic-only Consider panels can disappear, and the 312 relationships with specific heat, overpowering or sweetness cautions retain those exact warnings. Full guidance unchanged in profiles, comparative views, study and examples. No catalog data or sensory claim changes. Two regression groups. PR #27 main `f4f7b118`, 359 tests, Node 22/24 CI, Pages 51682891078 and ten live paths verified. Actual identical-width 1792 pairing block 206→149px; exact reference scope and reason present, full profile note unchanged, Casamigos ceviche retains both specific cautions.
 
 ---
 

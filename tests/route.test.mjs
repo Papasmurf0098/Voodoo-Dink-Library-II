@@ -86,3 +86,17 @@ test('historical dish routes retain the requested legacy identity until explicit
   }
   assert.equal(readRoute('?dish=nonexistent',entries,dishes).dishLegacy,'');
 });
+
+test('tasting search round trips, excludes conflicts and does not leak into share profile links',()=>{
+  const tasting=readRoute('?q=pear&tasting=1&family=Wine',entries,food);
+  assert.equal(tasting.tastingOnly,true);
+  const url=routeUrl('/library/',tasting);
+  assert.match(url,/tasting=1/);
+  assert.deepEqual(readRoute(new URL(url,'https://example.com').search,entries,food),tasting);
+  assert.equal(readRoute('?tasting=true',entries,food).tastingOnly,false);
+  const conflicting=readRoute('?tasting=1&ingredients=1&training=1',entries,food);
+  assert.equal(conflicting.trainingOnly,true);assert.equal(conflicting.ingredientsOnly,false);assert.equal(conflicting.tastingOnly,false);
+  const other=readRoute('?tasting=1&ingredients=1',entries,food);
+  assert.equal(other.ingredientsOnly,true);assert.equal(other.tastingOnly,false);
+  assert.equal(profileUrl('https://example.com/library/?tasting=1&q=pear','four-roses-bourbon'),'https://example.com/library/?drink=four-roses-bourbon');
+});

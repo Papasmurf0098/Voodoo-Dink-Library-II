@@ -84,3 +84,9 @@ test('small-phone service filters stack rather than compressing native selection
   assert.match(css,/@media \(max-width: 380px\)\s*\{[^}]*\.pairing-finder\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/);
   assert.match(css,/@media \(max-width: 560px\)\s*\{[\s\S]*?\.pairing-finder\s*\{[^}]*grid-template-columns:\s*minmax\(0,1\.3fr\)\s*minmax\(0,1fr\)/);
 });
+
+test('dish matching-only option has a flexible full-height touch label',()=>{
+  const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+  assert.match(css,/\.dish-lookup\s+label\.switch-row\s*\{[^}]*display:\s*flex[^}]*min-height:\s*44px/);
+  assert.match(css,/\.dish-lookup\s+\.switch-row\s+input\s*\{[^}]*flex-shrink:\s*0/);
+});
