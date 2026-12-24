@@ -692,3 +692,37 @@ test('tasting Best match prioritizes exact palate words without changing explici
   assert.deepEqual(sortCatalog(pool,'relevance','honey',{tastingOnly:true}).map(e=>e.id),['z-palate','b-aroma','a-prefix']);
   assert.deepEqual(sortCatalog(pool,'name','honey',{tastingOnly:true}).map(e=>e.id),['a-prefix','b-aroma','z-palate']);
 });
+
+test('tasting stage restricts all words to the requested stage and predicts alternatives under the current filters',async()=>{
+  const {tastingMatchLines}=await import('../js/catalog.js');
+  const mode={...base,tastingOnly:true,query:'smoke'};
+  const stageCounts={Palate:9,Aroma:16,Body:0,Finish:7};
+  for(const [stage,expected] of Object.entries(stageCounts)){
+    const matches=filterCatalog(entries,{...mode,tastingStage:stage});
+    assert.equal(matches.length,expected,stage);
+    assert.ok(matches.every(e=>tastingMatchLines(e,'smoke',stage).every(r=>r.field===stage)));
+  }
+  const dry={...mode,query:'dry'};
+  assert.equal(filterCatalog(entries,{...dry,tastingStage:'Palate'}).length,7);
+  assert.equal(filterCatalog(entries,{...dry,tastingStage:'Finish'}).length,34);
+  const example=enrichEntry({id:'synthetic',name:'Synthetic',family:'Wine',tasting:{flavor:['pear'],aroma:['vanilla'],finish:'pear vanilla'}});
+  assert.equal(filterCatalog([example],{...mode,query:'pear vanilla',tastingStage:'Palate'}).length,0);
+  assert.deepEqual(filterCatalog([example],{...mode,query:'pear vanilla',tastingStage:'Finish'}).map(e=>e.id),['synthetic']);
+  assert.deepEqual(tastingMatchLines(example,'pear','Finish'),[{field:'Finish',line:'pear vanilla'}]);
+  const scenarios=[
+    {...mode,tastingStage:'Body'},
+    {...dry,tastingStage:'Palate',family:'Wine',dish:'redfish',flavor:'Citrus'},
+    {...mode,query:'honey',tastingStage:'Aroma',scope:'favorites',favorites:new Set(entries.slice(0,80).map(e=>e.id)),members:new Set(entries.slice(0,25).map(e=>e.id))},
+    {...mode,query:'',tastingStage:'Body',scope:'recent',recent:['verdita','1792-small-batch','the-grinch']}
+  ];
+  for(const state of scenarios){
+    const counts={families:new Map(),categories:new Map(),dishes:new Map(),tastingStages:new Map()};
+    const result=filterCatalog(entries,state,{navigationCounts:counts,members:state.members});
+    const pool=state.members?entries.filter(e=>state.members.has(e.id)):entries;
+    assert.deepEqual(result,filterCatalog(pool,state));
+    for(const stage of ['',...Object.keys(stageCounts)]){
+      assert.equal(counts.tastingStages.get(stage)||0,filterCatalog(pool,{...state,tastingStage:stage}).length,JSON.stringify([state.query,state.family,state.scope,stage]));
+    }
+    for(const dish of food.dishes.filter(d=>d.status==='listed'))assert.equal(counts.dishes.get(dish.id)||0,filterCatalog(pool,{...state,dish:dish.id}).length,dish.id);
+  }
+});

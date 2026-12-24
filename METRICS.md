@@ -368,11 +368,11 @@ PR #26 exact tree, Node 22/24 and nine live paths verified. Real same-tab Chrome
 
 PR #27 exact tree, Node 22/24 CI, Pages and ten live assets verified. Actual same 271px pairing area width for 1792 roast-chicken card: baseline height206px with 63px generic-only Consider panel; after update/reopen height149px, 57px saved, reference confirmation visible in scope line and unchanged reason. Full profile still contains exact generic caution. Casamigos Blanco ceviche card still has exact spirit-overpowering and chile-heat warnings. 718 reasons and detailed cautions unchanged. Desktop browser measurement only, not phone, tasting or measured user performance.
 
-### Prospective dish suggestions (cycle 86, candidate)
+### Prospective dish suggestions (cycle 86, published)
 
-Actual live Chrome Wine/Citrus + dish finder query “brunch crab”: Crabcake Benedict advertised four full-library suggestions, selection then yielded 0 drink profiles. Independent deterministic calculation over the 359 distinct entries: 16 of the 42 active dishes have at least one Wine/Citrus match (Redfish 2, Crabcake Benedict 0); 26 would return an empty selection. The new finder displays both prospective and full-library counts and optionally hides zero-match rows before choosing. Eight synthetic filter scenarios × 42 active dish choices compare the computed counter to the actual selection while retaining remaining restrictions. No observed staff timing or venue-stock comparison; actual after-deployment walkthrough pending.
+Actual live Chrome Wine/Citrus + dish finder query “brunch crab”: Crabcake Benedict advertised four full-library suggestions, selection then yielded 0 drink profiles. Independent deterministic calculation over the 359 distinct entries: 16 of the 42 active dishes have at least one Wine/Citrus match (Redfish 2, Crabcake Benedict 0); 26 would return an empty selection. The new finder displays both prospective and full-library counts and optionally hides zero-match rows before choosing. Eight synthetic filter scenarios × 42 active dish choices compare the computed counter to the actual selection while retaining remaining restrictions. No observed staff timing or venue-stock comparison; actual after-deployment 320×568 Chrome confirmed zero current/four overall for Crabcake Benedict, matching-only 16 dishes, Redfish two current/13 overall and exactly two filtered results. Label 44px, no measured issues.
 
-### Exact tasting reference retrieval (cycle 87, candidate)
+### Exact tasting reference retrieval (cycle 87, published)
 
 Recorded-data computation across 359 distinct profiles: 349 have conservatively eligible tasting rows (2,980 rows, four original stages). Counts are text-query eligibility, not verified venue sensory characteristics. Broad search remains available; tasting-only scope matches word beginnings, skips negative/unknown clauses and unresolved identity-only references, and retains full original lines with stage and scope.
 
@@ -385,4 +385,18 @@ Recorded-data computation across 359 distinct profiles: 349 have conservatively 
 | dry | 49 | 43 |
 | sweet | 142 | 87 |
 
-Live baseline Chrome confirmed 159 results for honey; the candidate's top five are exact documented palate honey notes, while prefix-only honeydew/honeysuckle remain clearly labeled when present lower in the results. No claim these are physically tasted or measured in service. DOM tests verify direct tasting section focus, mutually exclusive scope, explicit sort, conservative rejection of negatives and unknown terms, saved/route recovery, match-count integration and continued availability of broad search. Actual after-deployment Chrome verification pending.
+Live baseline Chrome confirmed 159 results for honey; the candidate's top five are exact documented palate honey notes, while prefix-only honeydew/honeysuckle remain clearly labeled when present lower in the results. No claim these are physically tasted or measured in service. DOM tests verify direct tasting section focus, mutually exclusive scope, explicit sort, conservative rejection of negatives and unknown terms, saved/route recovery, match-count integration and continued availability of broad search. Actual after-deployment Chrome 320×568: honey 159→68, Blanton’s Gold first (Palate honey/Aroma honey), tasting section aligned to reader top118px; close returns to mode and count. No measured layout errors or real phone/VoiceOver claim.
+
+### Stage-refined tasting lookup (cycle 88, candidate)
+
+Deterministic stage evidence counts (distinct drink profiles; one can occur in several stages):
+
+| Query | Any stage | Palate | Aroma | Body | Finish |
+|---|---:|---:|---:|---:|---:|
+| smoke | 26 | 9 | 16 | 0 | 7 |
+| dry | 43 | 7 | 1 | 5 | 34 |
+| honey | 68 | 43 | 29 | 2 | 10 |
+| sweet | 87 | 52 | 16 | 4 | 28 |
+| silky | 15 | 0 | 0 | 11 | 4 |
+
+Each count uses eligible recorded text, not physical taste evidence or ingredient verification. Four composite synthetic scenarios verify all-stage/current-stage counts and every active dish count against independently filtered lists; cross-stage multi-word matches cannot satisfy a single-stage request. Options update in place, zero-result recovery keeps selected stage, scope switch and share links do not leak stage. Visual verification follows deployment.
