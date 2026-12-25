@@ -1,5 +1,5 @@
 import { loadCatalog, loadFood } from './data.js';
-import { getBuildSheet, getRecipeContrast, getSupplementalIngredientNotes, buildSupplementalRecipeReferences, getIngredientTermNotes, getTrainingTechniqueNotes, getTermStudyCards } from './build-sheets.js';
+import { getBuildSheet, getRecipeContrast, getSupplementalIngredientNotes, buildSupplementalRecipeReferences, getIngredientTermNotes, getTrainingTechniqueNotes, getTermStudyCards, getConsolidatedProductNote } from './build-sheets.js';
 import { getStyleGuides, getStyleStudyCards, getWhiskeyLabelTerms, STYLE_GUIDES_CHECKED_AT } from './style-guides.js';
 import { pairingGuidance, pairingExamples } from './pairing-guidance.js';
 import { partitionSources, accessStatusLabel, reviewStatusLabel } from './provenance.js';
@@ -2132,7 +2132,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
       <nav class="profile-chapters" aria-label="Inside this profile">
         <button data-profile-section="profileOverview">Overview</button>
         <button data-profile-section="profileService">Service brief</button>
-        ${getSupplementalIngredientNotes(entry).length ? '<button data-profile-section="profileIngredientNotes">Ingredient product notes</button>' : getIngredientTermNotes(entry).length ? '<button data-profile-section="profileIngredientNotes">Ingredient terms</button>' : ''}
+        ${getSupplementalIngredientNotes(entry).length ? '<button data-profile-section="profileIngredientNotes">Ingredient product notes</button>' : getIngredientTermNotes(entry).length ? '<button data-profile-section="profileIngredientNotes">Ingredient terms</button>' : getConsolidatedProductNote(entry)?'<button data-profile-section="profileIngredientNotes">Producer product reference</button>':''}
         ${labelTerms.length ? '<button data-profile-section="profileLabelTerms">Label terms</button>' : ''}
         ${getBuildSheet(entry)?.text ? '<button data-profile-section="profileTraining">Training build</button>' : ''}
         ${tasting ? '<button data-profile-section="profileTasting">Tasting profile</button>' : ''}
@@ -3142,6 +3142,13 @@ function ingredientTermMarkup(entry,terms){
 function supplementalIngredientMarkup(entry) {
   const refs=getSupplementalIngredientNotes(entry);
   const terms=getIngredientTermNotes(entry);
+  const product=getConsolidatedProductNote(entry);
+  if(product)return `<details id="profileIngredientNotes" tabindex="-1" class="recipe-references ingredient-product-notes"><summary>Producer product reference</summary>
+    <div><article data-product-note="brancamenta"><h3>Brancamenta · producer reference</h3><p>${escapeHtml(product.notes)}</p>
+      <p class="ingredient-note-evidence">${escapeHtml(product.menuContext)}</p><p class="ingredient-note-evidence">Source checked ${escapeHtml(product.checkedAt)}</p>
+      <div class="ingredient-note-links"><a href="${escapeAttribute(product.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Producer reference: Brancamenta (opens in new tab)">Producer reference ↗</a>
+      <a href="https://voodoobayou.com/menu/" target="_blank" rel="noopener noreferrer" aria-label="Menu reference for Brancamenta (opens in new tab)">Menu ↗</a></div>
+    </article></div></details>`;
   if(!refs.length&&!terms.length)return '';
   const summary=refs.length?`Ingredient product notes · ${refs.length}${terms.length?` · ${terms.length} ${terms.length===1?'term':'terms'}`:''}`:`Ingredient terms · ${terms.length}`;
   return `<details id="profileIngredientNotes" tabindex="-1" class="recipe-references ingredient-product-notes">

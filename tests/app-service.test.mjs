@@ -1240,42 +1240,55 @@ test('training and section chooser jump directly to the single ingredient notes 
   }finally{unrelated.close();}
 });
 
-test('additional ingredient references give exact training provenance and separate retrieved menu context',async()=>{
+test('consolidated Brancamenta links use exact original lines and preserve producer/menu context on canonical profile',async()=>{
   const ui=await mount('?drink=hooo-lawd');
   try{
     const notes=ui.$('#profileIngredientNotes');notes.open=true;
-    assert.match(notes.querySelector('summary').textContent,/2/);
-    const menta=notes.querySelector('[data-product-note="brancamenta"]');
-    assert.match(menta.textContent,/Recorded ingredient: Brancamenta/);
-    assert.match(menta.textContent,/Original training page 24: 1 oz Fernet Menta/);
+    assert.match(notes.querySelector('summary').textContent,/1/);
+    assert.equal(notes.querySelector('[data-product-note="brancamenta"]'),null);
+    const catalog=ui.$('#profileIngredients [data-drink-id="branca-menta"]');
+    assert.match(catalog.textContent,/Brancamenta/);
+    ui.$('#profileTraining').open=true;
+    const training=ui.$('#profileTraining [data-drink-id="branca-menta"]');
+    assert.match(training.textContent,/1 oz Fernet Menta/);
+    training.click();
+    assert.equal(ui.$('#profileTitle').textContent,'Branca Menta');
+    const menta=ui.$('[data-product-note="brancamenta"]');
     assert.match(menta.textContent,/Retrieved menu.*Fernet-Menta/s);
     assert.match(menta.querySelector('a[href="https://voodoobayou.com/menu/"]').textContent,/Menu/);
     assert.match(menta.textContent,/not.*bottle/i);
+    assert.match(menta.querySelector('a').href,/brancamenta-en/);
+    const reverse=ui.$('#recipeReferences [data-drink-id="hooo-lawd"]');
+    assert.match(reverse.textContent,/Recorded: Brancamenta.*Original training page 24: 1 oz Fernet Menta/s);
+    ui.click('[data-action="previous-profile"]');
+    await until(()=>ui.$('#profileTitle').textContent==='Hooo Lawd');
+    await until(()=>ui.win.document.activeElement.dataset.referenceSource==='training');
+    assert.equal(ui.win.document.activeElement.dataset.drinkId,'branca-menta');
   }finally{ui.close();}
 });
 
 test('supplemental source links have distinct accessible names, preserve exact URLs and roomy wrapping targets',async()=>{
-  const ui=await mount('?drink=hooo-lawd');
+  const ui=await mount('?drink=gris-gris-rita');
   try{
     const note=ui.$('#profileIngredientNotes');assert.equal(note.open,false);note.open=true;
-    const menta=note.querySelector('[data-product-note="brancamenta"]');
-    const group=menta.querySelector('.ingredient-note-links');
+    const product=note.querySelector('[data-product-note="munyons-paw-paw"]');
+    const group=product.querySelector('.ingredient-note-links');
     assert.ok(group);
     const links=[...group.querySelectorAll('a')];
     assert.equal(links.length,3);
-    assert.equal(links[0].href,'https://www.brancadistillerie.com/en/product/brancamenta-en/');
-    assert.match(links[0].getAttribute('aria-label'),/Producer reference.*Brancamenta.*new tab/);
-    assert.equal(links[1].href,'https://voodoobayou.com/menu/');
-    assert.match(links[1].getAttribute('aria-label'),/Menu.*new tab/);
-    assert.match(links[2].href,/hooo-lawd\.pdf$/);
-    assert.match(links[2].getAttribute('aria-label'),/Original PDF.*Hooo Lawd.*new tab/i);
+    assert.equal(links[0].href,'https://www.wineenthusiast.com/buying-guide/munyons-paw-paw-liqueur/');
+    assert.match(links[0].getAttribute('aria-label'),/Independent blind review.*Munyon.*new tab/);
+    assert.equal(links[1].href,'https://munyonspawpaw.com/our-recipe/');
+    assert.match(links[1].getAttribute('aria-label'),/Product details.*new tab/);
+    assert.match(links[2].href,/gris-gris-rita\.pdf$/);
+    assert.match(links[2].getAttribute('aria-label'),/Original PDF.*Gris-Gris Rita.*new tab/i);
     for(const link of links){
       assert.equal(link.target,'_blank');
       assert.match(link.rel,/noopener/);
       assert.match(link.rel,/noreferrer/);
     }
-    assert.match(menta.textContent,/checked 2026-12-24/);
-    assert.equal(menta.querySelectorAll('a').length,3);
+    assert.match(product.textContent,/checked 2026-12-24/);
+    assert.equal(product.querySelectorAll('a').length,3);
     const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
     assert.match(css,/\.ingredient-note-links\s*\{[^}]*flex-wrap:\s*wrap/);
     assert.match(css,/\.ingredient-note-links\s+a\s*\{[^}]*min-height:\s*44px/);
@@ -1300,7 +1313,7 @@ test('shared product note shortcuts open the exact destination note and restore 
     assert.equal(ui.$('#profileIngredientNotes').open,true);
     await until(()=>ui.win.document.activeElement.dataset.productNote==='caffe-borghetti');
     assert.match(ui.win.document.activeElement.textContent,/Original training page 24: 1 oz Borghetti/);
-    assert.equal(ui.$('[data-product-note="brancamenta"] [data-ingredient-note-jump]'),null);
+    assert.equal(ui.$('[data-product-note="brancamenta"]'),null);
     ui.click('[data-action="previous-profile"]');
     await until(()=>ui.$('#profileTitle').textContent==='Turbo Lover Espresso Martini');
     await until(()=>ui.win.document.activeElement.dataset.ingredientNoteJump==='caffe-borghetti');

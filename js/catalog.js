@@ -72,7 +72,7 @@ export function normalizeCatalog(payload) {
   return entries.filter((entry) => !entry.duplicateOf).map((entry, index) => enrichEntry({
     ...entry,
     legacyIds: duplicates.filter((old) => old.duplicateOf === entry.id).map((old) => old.id),
-    aliases: [...(entry.aliases || []), ...duplicates.filter((old) => old.duplicateOf === entry.id).map((old) => old.name)],
+    aliases: [...(entry.aliases || []), ...duplicates.filter((old) => old.duplicateOf === entry.id).map((old) => old.name), ...(entry.id==='branca-menta'&&entry.name==='Branca Menta'?['Brancamenta','Fernet-Menta']:[])],
   }, index));
 }
 
@@ -269,6 +269,7 @@ const INGREDIENT_NAME_REFERENCES = new Map([
   ['Amaro Nonino','amaro-nonino-quintessentia','Amaro Nonino Quintessentia'],
   ['Corazón Blanco','corazon-tequila-blanco','Corazón Tequila Blanco'],
   ['Luxardo Amaretto','luxardo-amaretto-di-saschira','Luxardo Amaretto di Saschira'],
+  ['Brancamenta','branca-menta','Branca Menta'],
 ].map(([line,id,name])=>[normalizeText(line),{id,name:normalizeText(name)}]));
 
 // Original training rows are separate evidence from catalog ingredient
@@ -284,6 +285,7 @@ const TRAINING_INGREDIENT_REFERENCES = [
   ['frozen-bourbon-milk-punch',16,'Liquor 43','licor-43-original','Licor 43 Original','name'],
   ['the-big-lebowski',23,'1.5 oz Svedka','svedka-vodka','SVEDKA Vodka','name'],
   ['hooo-lawd',24,'1 oz Fernet Branca','fernet-branca','Fernet-Branca','exact'],
+  ['hooo-lawd',24,'1 oz Fernet Menta','branca-menta','Branca Menta','name'],
   ['shakeys-cajun-bloody-mary',21,'2 oz Grey Goose','grey-goose-vodka','Grey Goose Vodka','name'],
   ['breakfast-old-fashioned',22,'0.5 oz Amaro Nonino','amaro-nonino-quintessentia','Amaro Nonino Quintessentia','name'],
   ['gris-gris-rita',6,'1.75 oz Corazon Blanco','corazon-tequila-blanco','Corazón Tequila Blanco','name'],

@@ -1,3 +1,9 @@
+# December 24, 2026 · cycle 103 (tested candidate)
+
+Two quality corrections: authored flex/grid styles could defeat hidden attributes (observed unfiltered home Study terms height 44px), so explicitly enforce hidden semantic state. Brancamenta already exists as Branca Menta: consolidate extra producer/menu evidence into that stable profile, add source-specific reciprocal Hooo Lawd links and aliases, leave original independently reviewed data unchanged. 14 ingredient-only notes remain; one producer note now canonical. 407/407 checks and 44 hashes; pending CI/Pages.
+
+---
+
 # December 24, 2026 · cycle 102 (tested candidate)
 
 Direct original-field technique vocabulary jumps to one disclosure, preserves current training field; stale vocabulary start cannot open an unintended round when query is cleared. Grouped 99–102 educational release: 405/405 tests and 44 hashes; pending CI and actual Pages.

@@ -382,7 +382,6 @@ const supplementalIngredientRows = [
   ['verdita','cocchi-americano','Cocchi Americano',3,'.25 voz Cocchi Americano'],
   ['gris-gris-rita','munyons-paw-paw','Munyon’s Paw-Paw',6,'.5 oz Munyons Paw Paw'],
   ['jameoretto-sour','munyons-paw-paw','Munyon’s Paw-Paw',7,'.5 oz Munyons Paw Paw'],
-  ['hooo-lawd','brancamenta','Brancamenta',24,'1 oz Fernet Menta'],
   ['espresso-old-fashioned','regans-orange-bitters',null,2,'3 Drops Regans Orange Bitters'],
 ];
 
@@ -509,4 +508,11 @@ export function getTermStudyCards(entries){
   }
   for(const card of cards.values())card.examples.sort((a,b)=>a.recipeName.localeCompare(b.recipeName));
   return [...cards.values()].sort((a,b)=>a.id.localeCompare(b.id));
+}
+
+// The restaurant's Fernet-Menta and the producer's Brancamenta refer
+// to the same already-reviewed Branca Menta catalog reference by name.
+// Keep the additional producer/menu context without duplicating a recipe note.
+export function getConsolidatedProductNote(entry){
+  return entry?.id==='branca-menta'&&entry.name==='Branca Menta'?{...supplementalProducts.brancamenta,checkedAt:'2026-12-24'}:null;
 }

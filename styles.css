@@ -16,6 +16,8 @@
   --sans: 'DM Sans', system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
+/* Authored flex/grid display must never reveal controls marked hidden. */
+[hidden]:not([hidden="until-found"]) { display: none !important; }
 html { scroll-behavior: smooth; scrollbar-color: #785096 #190a2b; }
 body { margin: 0; background: #10051c; color: var(--ink); font: 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
 button,input,select { font: inherit; }

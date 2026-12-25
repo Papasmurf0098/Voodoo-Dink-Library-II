@@ -455,3 +455,5 @@ Cycle 100: 7 general technique definitions, 26 term/profile associations across 
 Cycle 101: 12 unique source-backed educational terms, 10+2 unique review batch and 3 terms for Fortunate Son selection; one optional existing result-bar action on narrowed eligible scope. Synthetic exact resume and End clearing verified, no additional permanent user data.
 
 Cycle 102: original Build/Ice/Presentation field jumps directly open and focus the single technique disclosure, preserving selected field; disabled stale term practice start rejected. DePeache exact 2 Build/1 Ice terms, no unrelated Presentation control; synthetic verified.
+
+Cycle 103: 15→14 supplementary-only products by consolidating Brancamenta into existing reviewed Branca Menta profile; 32→34 direct source-specific catalog/training links, original evidence preserved. Actual source audit also found hidden Study terms had computed display flex and height44 on unfiltered home. Explicit hidden CSS contract applies to all hidden controls; after-measure pending.

@@ -98,3 +98,8 @@ test('compact search scopes have one responsive three-column group and visible n
   assert.match(css,/\.search-mode-buttons\s+\.text-button\[aria-pressed="true"\]\s*\{[^}]*border-color:/);
   assert.match(css,/\.search-mode-buttons\s+\.text-button\[aria-pressed="true"\]\s+\.search-mode-check\s*\{[^}]*display:\s*inline/);
 });
+
+test('hidden controls cannot be resurrected by authored component display styles',()=>{
+  const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+  assert.match(css,/\[hidden\](?:\:not\(\[hidden="until-found"\]\))?\s*\{[^}]*display:\s*none\s*!important/i);
+});

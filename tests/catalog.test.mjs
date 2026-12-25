@@ -731,9 +731,9 @@ test('ingredient reference links preserve original lines, unique exact products 
   const {buildIngredientReferences}=await import('../js/catalog.js');
   const {forward,reverse}=buildIngredientReferences(entries);
   const rows=[...forward.values()].flat();
-  assert.equal(rows.length,16);
+  assert.equal(rows.length,17);
   assert.equal(rows.filter(r=>r.kind==='exact').length,7);
-  assert.equal(rows.filter(r=>r.kind==='name').length,9);
+  assert.equal(rows.filter(r=>r.kind==='name').length,10);
   for(const row of rows){
     assert.ok(find(row.recipeId).ingredients.includes(row.line));
     assert.ok(['Cocktail','Mocktail'].includes(find(row.recipeId).family));
@@ -766,7 +766,7 @@ test('training ingredient navigation retains exact original source page and line
   const {getBuildSheet}=await import('../js/build-sheets.js');
   const {forward,trainingForward,trainingReverse}=buildIngredientReferences(entries);
   const rows=[...trainingForward.values()].flat();
-  assert.equal(rows.length,16);
+  assert.equal(rows.length,17);
   for(const row of rows){
     const sheet=getBuildSheet(find(row.recipeId));
     assert.equal(sheet.page,row.page);
@@ -859,4 +859,19 @@ test('product note lookup covers all exact names and counts only recipes satisfy
     const expected=selection.pendingDish?[]:filterCatalog(entries,{...selection,query:''}).filter(e=>candidates.has(e.id)).map(e=>e.id).sort();
     assert.deepEqual([...counts.supplementalEligible].sort(),expected,JSON.stringify(extra));
   }
+});
+
+test('Brancamenta and menu Fernet-Menta resolve the existing Branca Menta profile and exact separate recipe lines',async()=>{
+  const {buildIngredientReferences,findSupplementalProductMatches}=await import('../js/catalog.js');
+  const {buildSupplementalRecipeReferences}=await import('../js/build-sheets.js');
+  for(const query of ['Brancamenta','Fernet-Menta']){
+    const result=sortCatalog(filterCatalog(entries,{...base,query}), 'relevance',query);
+    assert.equal(result[0].id,'branca-menta');
+  }
+  const {forward,trainingForward,reverse}=buildIngredientReferences(entries);
+  assert.ok(forward.get('hooo-lawd').some(row=>row.productId==='branca-menta'&&row.line==='Brancamenta'));
+  assert.ok(trainingForward.get('hooo-lawd').some(row=>row.productId==='branca-menta'&&row.page===24&&row.line==='1 oz Fernet Menta'));
+  assert.equal(reverse.get('branca-menta').length,1);
+  assert.equal(findSupplementalProductMatches(buildSupplementalRecipeReferences(entries),'Brancamenta').size,0);
+  assert.equal(entries.length,359);
 });

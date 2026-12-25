@@ -20,6 +20,10 @@ Five source-backed general meanings were added for terms appearing in actual rec
 
 Seven carefully scoped general meanings (dry shake, wet shake, whip shake, dirty dump, float/layered top, expressed citrus peel, citrus swathe) sourced to Difford’s Guide technique explainers and Liquor.com bartender-methods guide. Matched bounded literal terms only in original Build/Ice/Presentation fields: 26 term/profile associations across 17 original sheets, 27 exact field-line excerpts (one repeated term in separate Build and Ice fields). The record is authoritative for the actual house sequence and ice. No timings, quantities, ingredient substitutions, recipe reconstruction, or inference that a swathe was expressed/smoked. Optional disclosure inside the readable original training block; no comparison/study alteration or catalog/tasting search inflation.
 
+### Cycle 103 canonical correction
+
+The producer spells Brancamenta as a single word, the retrieved location-linked menu lists Fernet-Menta, and the existing reviewed catalog profile ID `branca-menta` is titled Branca Menta. Prior supplemental note was duplicative in name, not a new catalog record. Consolidated the producer and separately scoped menu evidence in that existing profile while retaining its original dated independent tasting and all source data. Added precise name-level recorded and original page 24 Hooo Lawd links, reciprocal references, and explicitly reviewed search aliases. No new catalog ID or changed strength, tasting, food pairing or actual recipe/bottle confirmation. Fourteen ingredient-only note products remain across 18 recipe associations, 9 recorded ingredient lines and 18 original lines; the 15th producer source is preserved on its canonical profile. Existing product crosslinks now total 34 source-specific rows, not inserted into the original source catalog.
+
 ---
 
 # Drink and pairing audit — September 6, 2026
