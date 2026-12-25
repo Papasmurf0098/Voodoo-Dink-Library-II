@@ -4,8 +4,11 @@
 
 A tasting and service reference for Voodoo Bayou, Palm Beach Gardens. 360 stored beverage records (359 distinct profiles), 56 active menu dishes, 776 editorial drink/dish suggestions, and 25 readable original training sheets containing 237 exact transcribed source lines. Menu listings and producer references are educational records, not confirmation of current stock, actual pours, recipes, vintages, or allergy status.
 
-## Candidate 259–262
-Three separate conditional ingredient brand references, four exact original line links, 22 product study cards, safe additive recovery and variant cue. Full validation pending.
+## Candidate 263
+Five independent core spirit references (100 total); preserve primary bottle strength and additive study recovery. Full validation pending.
+
+## Verified 259–262
+Three separate conditional ingredient brand references, four exact original line links, 22 product study cards, safe additive recovery and variant cue. NY/UTC, CI, Pages and actual exact Benchmark lookup passed.
 
 ## Verified 256–258
 Dated Happy hour and Brunch service notes in existing selector, section summary and profile; recipe-aware pairing heading. NY/UTC, CI, Pages and actual mobile-width verification passed.
@@ -63,14 +66,14 @@ Exact menu/product ABV difference follow-up, scoped count and card/profile badge
 Private label-check follow-up queue and counted review/return using existing Saved groups, no new storage schema or source claims. Full verification passed.
 
 ## Current release
-258 rounds deployed through [PR #90](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/90); 684 tests in New York and UTC, Node22/24 CI and 17 exact public assets. 56 listed dishes, 776 editorial suggestions, 95 additional tasting references, 25 original training sheets and 46 style questions. Actual narrow desktop precise menu recovery and enlarged notes, exact strength conflicts, private label-check queue, comparison, training search, typography and study controls verified. No physical iPhone, VoiceOver, native touch, installed disconnection or actual venue bottle confirmation. See [NEXT_SESSION.md](NEXT_SESSION.md).
+262 rounds deployed through [PR #91](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/91); 689 tests in New York and UTC, Node22/24 CI and 17 exact public assets. 56 listed dishes, 776 editorial suggestions, 95 additional tasting references, 25 original training sheets and 46 style questions. Actual narrow desktop precise menu recovery and enlarged notes, exact strength conflicts, private label-check queue, comparison, training search, typography and study controls verified. No physical iPhone, VoiceOver, native touch, installed disconnection or actual venue bottle confirmation. See [NEXT_SESSION.md](NEXT_SESSION.md).
 
 ## Find, compare and study
 
 - **Browse / search:** Exact names and aliases lead Best match. Narrow by family, category, taste/texture, documented strength reference, menu status, cocktail menu section, dish or Saved group. Ingredient-only, tasting-only and original training search are distinct corpora. Search matches identify their context; unresolved tasting claims do not enter positive flavor matches.
 - **Service brief:** The documented palate comes first, followed by relevant pairing and source scope. The full profile retains aroma, body, finish, qualified strength, provenance and original sources. Menu-listed and historical references are distinguished, not actual stock claims.
 - **Compare:** Open the in-profile comparison, select a related drink or search by name, producer, alias or category. Palate, aroma, body, finish and strength appear before the longer recipe comparison. Exact identical wording is marked only within the same source field; quantities, differing versions, warnings and full original lines remain intact. Compare a particular dish without altering the library filter, and use Previous/Return to restore the exact reading context.
-- **Recipe / ingredient references:** Original training pages remain separate from current menu descriptions. Named product and technique notes link to their precise documented sources, including 19 ingredient-only product notes, 26 exact recipe associations and 22 original source lines. Exact original fields constrain product search and practice; the Angostura aromatic bitters note is separate from Amaro di ANGOSTURA and from generic orange bitters.
+- **Recipe / ingredient references:** Original training pages remain separate from current menu descriptions. Named product and technique notes link to their precise documented sources, including 22 ingredient-only product notes, 30 exact recipe associations and 26 original source lines. Exact original fields constrain product search and practice; the Angostura aromatic bitters note is separate from Amaro di ANGOSTURA and from generic orange bitters.
 - **Find a dish:** Search recorded menu names, components and service with a counted service selector and one-tap scoped recovery; choose a dish to see its editorial pairing reasons, scoped evidence and reviewed examples without inventing tested matches. The full catalog is always accessible.
 - **Study:** Practice bounded rounds of ten eligible cards for tasting, original builds, pairings, category/style, ingredient/technique terms or named products. Pause, resume, mark for review or finish without scores, streaks, timers or persistent study analytics.
 

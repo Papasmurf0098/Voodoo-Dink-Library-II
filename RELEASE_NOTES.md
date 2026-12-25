@@ -1,15 +1,21 @@
 # Voodoo Drink Library II · release notes
 
-## Candidate 262 · early variant-scope cue
-Conditional product results show short Variant unconfirmed cue in existing heading/accessibility name before opening note; ordinary exact product notes unmarked. Four rounds, five new regression tests red→green (5/5); surrounding79 initial78 passed, one stale Mixtress ingredient disclosure count1→2 corrected and exact focused test passed. Initial full NY688/689, one stale prior no-Chinola lookup expectation: corrected to exact conditional brand result and explicitly reject Mango, Guava and Benchmark Full Proof variants; focused test PASS. Fresh standard NY689/689 PASS; UTC/CI/Pages pending.
+## Candidate 263 · five core well / Old Forester sample references
+Separate independent reviewed examples for the conditional Old Forester house label, exact 1910 and 1920, Corazón Blanco Single Estate NOM 1103 and Tito's. All 95 prior reference objects are deep-equal; 100 total (35 Whiskey, 45 Spirit, 15 Wine, 5 Beer); 90 aroma, 100 palate/texture, 85 finish. Explicit Tito creamy full body only; no new unsupported body size, bottle strength, menu, pairing or recipe claim. Red→green exact identity and stage tests, third profile test green. Added 95→100 recovery checks. Targeted 46 initially 44 passed; corrected the exact Whiskey family count (35) and final ten-card batch size; focused 5/5 passed. Fresh standard New York 693/693, UTC/CI/Pages pending. Source URLs and scope in RESEARCH_AUDIT.md. New local candidate based on exact verified 262 after cloud reset; never assume an unpushed checkout survives.
 
-## Candidate 261 · additive ingredient-practice recovery
+## Verified release 259–262
+[PR91](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/91), main 572974fa8fd96e7178b1e28d22e910e25adcf223, exact tree eed821a37e7c1358f02d8fc7ed7696048603f80a, runtime 3c0e1b996395a3bfae10f177. NY/UTC 689/689, CI 51795861023 and Pages 51796218675 success; rechecked 17 exact live files plus reconstructed NY 689/689 after cloud workspace reset. Actual browser Dec25: Benchmark ingredient search returned exactly two profiles and one separate product note, variant unconfirmed before opening, original pages 8 and 5 displayed with 1.5 oz and 2 oz respectively. Black Magic exact note focused; explicitly 80-proof example only; jump to original focused 1.5 oz line; Back restored same query and counts. No physical-device or venue variant confirmation.
+
+## Verified 262 · early variant-scope cue
+Conditional product results show short Variant unconfirmed cue in existing heading/accessibility name before opening note; ordinary exact product notes unmarked. Four rounds, five new regression tests red→green (5/5); surrounding79 initial78 passed, one stale Mixtress ingredient disclosure count1→2 corrected and exact focused test passed. Initial full NY688/689, one stale prior no-Chinola lookup expectation: corrected to exact conditional brand result and explicitly reject Mango, Guava and Benchmark Full Proof variants; focused test PASS. Fresh standard NY/UTC689/689 PASS; see PR91 live verification above.
+
+## Verified 261 · additive ingredient-practice recovery
 Known additive product checkpoint migration: remove only three new IDs, require exact historical complete old key including training mode/field and old example recipe IDs, restore valid queue, then append only eligible new cards. Prior 19-card whole collection and 16-card training collection retain revealed answer, pending cards and order; different query cannot migrate. No new storage key or stored performance data.
 
-## Candidate 260 · exact source dates and scope practice
+## Verified 260 · exact source dates and scope practice
 Distinct checkedAt for three newly researched brand notes (Dec25; 26 previous rows retain Dec24). Conditional product card asks which example and what remains unconfirmed rather than implying exact product, preserving existing card objects. 22 cards and 19 training-only cards; existing exact source links unchanged.
 
-## Candidate 259 · three source-qualified ingredient examples
+## Verified 259 · three source-qualified ingredient examples
 Three source-qualified named brand examples (Benchmark Old No.8, original Chinola Passion Fruit, Ferrand 1840) in existing ingredient-note disclosure, four exact menu/original training line associations. Brand/variant not confirmed: Black Magic page8 1.5 oz Benchmark Bourbon, Bourbon Peach page5 2 oz Peach Infused Benchmark, Mistress page10 0.50 oz Chinola, Espresso Old Fashioned page2 1 oz Pierre Ferrand Cognac. No inferred infusion formula, exact venue product, recipe strength or allergen assurance. Earlier 19 exact product cards deep equal, 22 total. 21 recipes/30 rows/21 recorded ingredients/26 original lines; all 237 original source lines unchanged. Current catalog/food/pairings unchanged.
 
 ## Verified release 256–258

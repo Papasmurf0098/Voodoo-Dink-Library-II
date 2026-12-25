@@ -49,6 +49,121 @@ export function reviewStatusLabel(status) {
 // they do not establish the current formulation or venue pour. No generic
 // brand or other expression may inherit the notes.
 const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
+  "old-forester-house-bourbon": {
+    "family": "Whiskey",
+    "name": "Old Forester House Bourbon",
+    "sampleYear": null,
+    "dateLabel": "September 10, 2025 review · Old Forester Classic 86 proof example (43%); producer-provided sample; venue variant and proof unconfirmed",
+    "checkedAt": "2026-12-25",
+    "sourceName": "Breaking Bourbon · Jordan Moskal",
+    "sourceUrl": "https://www.breakingbourbon.com/review/old-forester-classic-86-proof-bourbon",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Brown sugar and dilute vanilla give way to young oak, rye spice, green peppercorn and a little caramel."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Light oak and vanilla, with caramel, nutmeg, browned butter, walnut and leather."
+      },
+      {
+        "stage": "Finish",
+        "line": "Brief rye-spice warmth, fading vanilla and lightly toasted oak."
+      }
+    ]
+  },
+  "old-forester-1910-old-fine-whisky": {
+    "family": "Whiskey",
+    "name": "Old Forester 1910 Old Fine Whisky",
+    "sampleYear": null,
+    "dateLabel": "March 11, 2022 review · Old Fine Whisky, 93 proof (46.5%); tasting date not stated",
+    "checkedAt": "2026-12-25",
+    "sourceName": "Liquor.com · Tony Sachs",
+    "sourceUrl": "https://www.liquor.com/old-forester-1910-old-fine-whisky-review-5219206",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Charred wood, pepper, honey, berries and caramel, with a banana accent."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Dry oak, vanilla, baking spice and toasted bread."
+      },
+      {
+        "stage": "Finish",
+        "line": "Lingering dry spice with a smoky edge."
+      }
+    ]
+  },
+  "old-forester-1920-prohibition-style": {
+    "family": "Whiskey",
+    "name": "Old Forester 1920 Prohibition Style",
+    "sampleYear": null,
+    "dateLabel": "March 11, 2022 review · Prohibition Style, 115 proof (57.5%); tasting date not stated",
+    "checkedAt": "2026-12-25",
+    "sourceName": "Liquor.com · Tony Sachs",
+    "sourceUrl": "https://www.liquor.com/old-forester-1920-prohibition-style-bourbon-review-5219193",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Vanilla custard and caramelized sugar contrast with oak and cherry candy."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Caramel, vanilla, pear and dark cherry with gentle wood."
+      },
+      {
+        "stage": "Finish",
+        "line": "Prolonged dry char and tobacco."
+      }
+    ]
+  },
+  "corazon-tequila-blanco": {
+    "family": "Spirit",
+    "name": "Corazón Tequila Blanco",
+    "sampleYear": null,
+    "dateLabel": "April 3, 2024 review · Single Estate Blanco, NOM 1103, 40%; tasting date not stated",
+    "checkedAt": "2026-12-25",
+    "sourceName": "Best Tasting Spirits · Jeff Ellingson",
+    "sourceUrl": "https://www.besttastingspirits.com/review-corazon-blanco-single-estate-tequila/",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Sweet cooked-agave impression, lime and orange, rising to ripe pineapple."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Cooked agave, zucchini, grilled pineapple, chile and pepper; later tangerine."
+      },
+      {
+        "stage": "Finish",
+        "line": "Pepper, earthier agave, lime and orange zest."
+      }
+    ]
+  },
+  "titos-handmade-vodka": {
+    "family": "Spirit",
+    "name": "Tito's Handmade Vodka",
+    "sampleYear": null,
+    "dateLabel": "August 16, 2023 tasting-panel review · Tito's Handmade Vodka, 40%; tasting date not stated",
+    "checkedAt": "2026-12-25",
+    "sourceName": "Liquor.com · Tony Abou-Ganim, LP O’Brien, Julie Reiner",
+    "sourceUrl": "https://www.liquor.com/titos-handmade-vodka-review-7644401",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Full body, creamy texture; corn sweetness, vanilla, pepper and pineapple."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Cornbread, cereal, vanilla, fennel and lemon."
+      },
+      {
+        "stage": "Finish",
+        "line": "Warm, with lingering pepper, toffee and toasted hazelnut."
+      }
+    ]
+  },
   'bulleit-95-rye': {
     family:'Whiskey', name:'Bulleit 95 Rye', sampleYear:null, dateLabel:'September 26, 2026 review · standard 95% rye; sample proof and tasting date not stated', checkedAt:'2026-12-25',
     sourceName:'The Whiskey Wash · Phil Dwyer',
