@@ -43,7 +43,10 @@ test('first wine batch has stronger vintage or cuvee-specific evidence and no in
     assert.equal(item.strength.abv, undefined, id);
     assert.ok(item.research.flavorCheck.evidenceUrls.length);
     assert.ok(!item.tasting.aroma.some(t => /unverified reference/i.test(t)));
-    assert.equal(item.pairings.restaurant.length, 2);
+    if(id==='opera-prima'){
+      assert.deepEqual(item.pairings.restaurant.map(p=>p.dishId),['frenchmen-fried-oysters','eggs','fried-chicken-lunch-special','cajun-fries-lunch-special']);
+      assert.ok(item.pairings.restaurant.slice(2).every(p=>p.editorialReview?.checkedAt==='2026-12-25'&&p.conditional));
+    }else assert.equal(item.pairings.restaurant.length, 2);
   }
   assert.match(byId.get('belle-glos-clark-telephone').tasting.aroma.join(' '), /cranberry/i);
   assert.match(byId.get('sterling-vintners').tasting.finish, /dry/i);

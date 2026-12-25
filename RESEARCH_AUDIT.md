@@ -1,5 +1,9 @@
 # Current audit status · December 24, 2026 (published)
 
+## Candidate 326–328 · conditional You Pick 2 pairings (Dec 25, 2026)
+
+[Exact six-product, ten-relationship ledger](audits/pairing-expansion-2026-12-25-lunch-specials.json). The [official menu](https://voodoobayou.com/menu/) names two-piece fried chicken and Cajun Fries separately from regular dishes; fries preparation/shape/seasoning and chicken accompaniments unspecified. [WSET: fried chicken and chips with sparkling wine](https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-wine-with-your-favourite-takeaway-meals/), exact producer references in ledger; [CraftBeer.com poultry and beer pairing context](https://www.craftbeer.com/full-pour/bird-brew-a-culinary-coupling), [Corona Light producer](https://www.coronausa.com/pages/corona-light); [S.Pellegrino producer](https://www.sanpellegrino.com/s.pellegrino-water/origins) plus [Grassetti and Carlini, Gastronomy 2025, 3(3),12](https://www.mdpi.com/2813-513X/3/3/12), proposed water-food pairing framework section3.3. All new suggestions editorial and conditional, not actual tested matches, venue endorsement, stock, diet or health assurance. No new wine vintage, ABV, beer strength, cooking method, ingredients or service availability claims.
+
 ## Verified 319 · separate dated IWSC bourbon samples (Dec 25, 2026)
 
 [Exact source ledger](audits/independent-bourbon-iwsc-2026-12-25.json). Observations from competition judges, not venue bottle verification; no tasting date, barrel, ingredient or present formulation inferred.

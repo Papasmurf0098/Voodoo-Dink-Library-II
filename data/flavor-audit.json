@@ -5,7 +5,7 @@
   "counts": {
     "records": 360,
     "distinctProfiles": 359,
-    "pairings": 781,
+    "pairings": 791,
     "unpaired": 11,
     "lowConfidenceProfiles": 35,
     "evaluatedRecords": 360,
@@ -3730,8 +3730,8 @@
       "corrections": [
         "Producer confirms citrus and white blossoms aroma, vine peach and white fruits palate, persistent mousse and fruit-forward close."
       ],
-      "pairingCount": 9,
-      "pairingCautionCount": 9,
+      "pairingCount": 11,
+      "pairingCautionCount": 11,
       "openQuestions": [
         "Venue vintage, label and release unknown; reference only. No venue strength assigned."
       ]
@@ -3748,8 +3748,8 @@
         "pairings.restaurant reasons",
         "Retrieved the branded Brut sheet directly; added the lychee palate and light sweetness and removed unsupported finish precision."
       ],
-      "pairingCount": 2,
-      "pairingCautionCount": 2,
+      "pairingCount": 4,
+      "pairingCautionCount": 4,
       "openQuestions": [
         "The broad Opera Prima menu name does not establish Brut versus another cuvée. Confirm the exact bottle."
       ]
@@ -3762,8 +3762,8 @@
       "corrections": [
         "Producer confirms floral-fresh fruit nose with brioche and vanilla, crisp light palate, supple structured texture and lingering rich finish."
       ],
-      "pairingCount": 2,
-      "pairingCautionCount": 2,
+      "pairingCount": 3,
+      "pairingCautionCount": 3,
       "openQuestions": [
         "Venue vintage, label and release unknown; reference only. No venue strength assigned."
       ]
@@ -3832,8 +3832,8 @@
       "corrections": [
         "Producer explicitly includes mineral aromatic nuance; restored missing note and kept white fruit, citrus and gooseberry as palate cues."
       ],
-      "pairingCount": 3,
-      "pairingCautionCount": 3,
+      "pairingCount": 5,
+      "pairingCautionCount": 5,
       "openQuestions": [
         "Venue vintage, label and release unknown; reference only. No venue strength assigned."
       ]
@@ -4598,8 +4598,8 @@
       "corrections": [
         "Producer confirms fruit/honey/malt nose and light crisp hops/malt taste, retaining US/venue ABV discrepancy. No citrus garnish inferred."
       ],
-      "pairingCount": 3,
-      "pairingCautionCount": 5,
+      "pairingCount": 4,
+      "pairingCautionCount": 6,
       "openQuestions": [
         "Venue keg/can and current stock not directly verified. Corona Light US 4.0% reference; menu says 4.1%, package required."
       ]
@@ -4752,8 +4752,8 @@
       "corrections": [
         "Confirmed sparkling plain mineral water reference, not citrus soda or flavored sparkling water; no bottle composition amounts."
       ],
-      "pairingCount": 19,
-      "pairingCautionCount": 19,
+      "pairingCount": 21,
+      "pairingCautionCount": 21,
       "openQuestions": [
         "Venue bottle/release and served sample not inspected."
       ]
@@ -5136,5 +5136,13 @@
     "activePairings": 781,
     "ledger": "audits/pairing-expansion-2026-12-25-prime-rib.json",
     "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+  },
+  "pairingExpansion20261225LunchSpecials": {
+    "checkedAt": "2026-12-25",
+    "baselinePairings": 781,
+    "addedPairings": 10,
+    "activePairings": 791,
+    "ledger": "audits/pairing-expansion-2026-12-25-lunch-specials.json",
+    "scope": "Conditional editorial suggestion based on the cited beverage reference and listed special, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual preparation and beverage; personal preference matters."
   }
 }

@@ -52004,6 +52004,40 @@
               "dishFacts": "Smoked pork belly over buttermilk biscuits, poached eggs and Cajun hollandaise; choice of one side: breakfast potatoes, cheddar grits, multigrain toast or watermelon salad. Listed in Brunch.",
               "scope": "Conditional editorial suggestion based on the cited beverage reference and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and beverage; serving and personal preference matter."
             }
+          },
+          {
+            "dishId": "fried-chicken-lunch-special",
+            "name": "Two-piece Fried Chicken (You Pick 2)",
+            "reason": "Fine bubbles and delicate white-fruit character are a refreshing contrast to fried chicken; the producer also lists white meat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.laurent-perrier.com/en/champagnes/la-cuvee/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-wine-with-your-favourite-takeaway-meals/",
+              "drinkFacts": "La Cuvée producer describes delicate fresh fruit on the palate and fine persistent bubbles; white meat is a producer pairing category.",
+              "dishFacts": "Lunch special explicitly lists two-piece fried chicken with wing and thigh, drum and breast, breast and wing, or thigh and drum. No biscuit, sauce, side or seasoning is specified.",
+              "scope": "Conditional editorial suggestion based on the cited beverage reference and listed special, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual preparation and beverage; personal preference matters."
+            }
+          },
+          {
+            "dishId": "cajun-fries-lunch-special",
+            "name": "Cajun Fries (You Pick 2)",
+            "reason": "If served fried, the reference’s fine bubbles and delicate fresh fruit offer a lighter contrast to the fries; confirm preparation and seasoning.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.laurent-perrier.com/en/champagnes/la-cuvee/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-wine-with-your-favourite-takeaway-meals/",
+              "drinkFacts": "La Cuvée producer describes delicate fresh fruit on the palate and fine persistent bubbles; white meat is a producer pairing category.",
+              "dishFacts": "Lunch special lists Cajun Fries by name only; shape, seasoning and preparation not specified. Not established as the regular Cajun Waffle Fries side.",
+              "scope": "Conditional editorial suggestion based on the cited beverage reference and listed special, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual preparation and beverage; personal preference matters."
+            }
           }
         ]
       },
@@ -52206,6 +52240,40 @@
             "reason": "The fresh bubbles contrast with the creamy egg while caviar adds a savory accent.",
             "sourceUrl": "https://voodoobayou.com/menu/",
             "conditional": true
+          },
+          {
+            "dishId": "fried-chicken-lunch-special",
+            "name": "Two-piece Fried Chicken (You Pick 2)",
+            "reason": "A fruitier sparkling option: fresh bubbles and light perceived sweetness contrast savory fried chicken. No degree of spice is assumed.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://garciacarrionusa.com/wp-content/uploads/2024/09/Opera-Prima-SparklingSPARKLING-WINE-OPERA-PRIMA_Part2.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-wine-with-your-favourite-takeaway-meals/",
+              "drinkFacts": "Single-page Opera Prima Brut producer sheet: fresh, effervescent, with light sweetness and lychee-like flavor.",
+              "dishFacts": "Lunch special explicitly lists two-piece fried chicken with wing and thigh, drum and breast, breast and wing, or thigh and drum. No biscuit, sauce, side or seasoning is specified.",
+              "scope": "Conditional editorial suggestion based on the cited beverage reference and listed special, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual preparation and beverage; personal preference matters."
+            }
+          },
+          {
+            "dishId": "cajun-fries-lunch-special",
+            "name": "Cajun Fries (You Pick 2)",
+            "reason": "If served fried, the fresh bubbles and lightly sweet fruit character offer a fruit-led sparkling contrast; confirm preparation.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://garciacarrionusa.com/wp-content/uploads/2024/09/Opera-Prima-SparklingSPARKLING-WINE-OPERA-PRIMA_Part2.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-wine-with-your-favourite-takeaway-meals/",
+              "drinkFacts": "Single-page Opera Prima Brut producer sheet: fresh, effervescent, with light sweetness and lychee-like flavor.",
+              "dishFacts": "Lunch special lists Cajun Fries by name only; shape, seasoning and preparation not specified. Not established as the regular Cajun Waffle Fries side.",
+              "scope": "Conditional editorial suggestion based on the cited beverage reference and listed special, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual preparation and beverage; personal preference matters."
+            }
           }
         ]
       },
@@ -52408,6 +52476,23 @@
             "reason": "The reference's soft yet structured feel and rich finish sit beside the creamy egg; crisp entry offers contrast with the caviar's savory accent. Editorial suggestion.",
             "sourceUrl": "https://voodoobayou.com/menu/",
             "conditional": true
+          },
+          {
+            "dishId": "fried-chicken-lunch-special",
+            "name": "Two-piece Fried Chicken (You Pick 2)",
+            "reason": "The crisp opening and richer finish give a sparkling-wine contrast to fried chicken without assuming a sauce or specific coating.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.perrier-jouet.com/en-us/champagnes/grand-brut",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-wine-with-your-favourite-takeaway-meals/",
+              "drinkFacts": "Grand Brut producer describes a crisp, light palate and rich lingering finish; producer lists chicken breast, not the venue preparation.",
+              "dishFacts": "Lunch special explicitly lists two-piece fried chicken with wing and thigh, drum and breast, breast and wing, or thigh and drum. No biscuit, sauce, side or seasoning is specified.",
+              "scope": "Conditional editorial suggestion based on the cited beverage reference and listed special, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual preparation and beverage; personal preference matters."
+            }
           }
         ]
       },
@@ -53507,6 +53592,40 @@
               "drinkFacts": "Brut Impérial NV producer describes fine mousse, white fruit and citrus character.",
               "dishFacts": "Rigatoni, smoked pork belly, poached egg, shaved Parmesan and peas",
               "scope": "Editorial suggestion based on cited product reference and menu components, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm the served product and dish."
+            }
+          },
+          {
+            "dishId": "fried-chicken-lunch-special",
+            "name": "Two-piece Fried Chicken (You Pick 2)",
+            "reason": "Fine bubbles, citrus and white-fruit flavors offer a fresh contrast to fried chicken; the bready aroma of the reference provides another sensory dimension.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.moet.com/en-us/moet-imperial",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-wine-with-your-favourite-takeaway-meals/",
+              "drinkFacts": "Brut Impérial producer describes white-fleshed fruit, fine bubbles and citrus vivacity; brioche, cereal and nuts are aroma notes.",
+              "dishFacts": "Lunch special explicitly lists two-piece fried chicken with wing and thigh, drum and breast, breast and wing, or thigh and drum. No biscuit, sauce, side or seasoning is specified.",
+              "scope": "Conditional editorial suggestion based on the cited beverage reference and listed special, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual preparation and beverage; personal preference matters."
+            }
+          },
+          {
+            "dishId": "cajun-fries-lunch-special",
+            "name": "Cajun Fries (You Pick 2)",
+            "reason": "If served fried, fine bubbles and citrus vivacity can refresh between bites. The exact fry shape and seasoning are unspecified.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.moet.com/en-us/moet-imperial",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-wine-with-your-favourite-takeaway-meals/",
+              "drinkFacts": "Brut Impérial producer describes white-fleshed fruit, fine bubbles and citrus vivacity; brioche, cereal and nuts are aroma notes.",
+              "dishFacts": "Lunch special lists Cajun Fries by name only; shape, seasoning and preparation not specified. Not established as the regular Cajun Waffle Fries side.",
+              "scope": "Conditional editorial suggestion based on the cited beverage reference and listed special, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual preparation and beverage; personal preference matters."
             }
           }
         ]
@@ -64877,6 +64996,23 @@
               "dishFacts": "Lump crab in a crisp Cajun-seasoned beer batter with remoulade",
               "scope": "Editorial suggestion based on cited product reference and menu components, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm the served product and dish."
             }
+          },
+          {
+            "dishId": "fried-chicken-lunch-special",
+            "name": "Two-piece Fried Chicken (You Pick 2)",
+            "reason": "A light, crisp lager reference offers a less intense hop-and-malt accompaniment to fried chicken; confirm the actual served beer.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.coronausa.com/pages/corona-light",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.craftbeer.com/full-pour/bird-brew-a-culinary-coupling",
+              "drinkFacts": "Corona Light producer page describes a pilsner-style lager with light crisp hop and malt flavor. CraftBeer.com introduces fried chicken and light beer as a general culinary pairing; not a test of this dish.",
+              "dishFacts": "Lunch special explicitly lists two-piece fried chicken with wing and thigh, drum and breast, breast and wing, or thigh and drum. No biscuit, sauce, side or seasoning is specified.",
+              "scope": "Conditional editorial suggestion based on the cited beverage reference and listed special, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual preparation and beverage; personal preference matters."
+            }
           }
         ]
       },
@@ -67486,6 +67622,40 @@
               "drinkFacts": "Producer describes plain sparkling mineral water with gentle bubbles; water listed on venue menu.",
               "dishFacts": "Crawfish tails and spicy Creole sauce over buttermilk biscuits, poached eggs and Cajun hollandaise; choice of one side: breakfast potatoes, cheddar grits, multigrain toast or watermelon salad. Listed in Brunch.",
               "scope": "Conditional editorial suggestion based on the cited beverage reference and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and beverage; serving and personal preference matter."
+            }
+          },
+          {
+            "dishId": "fried-chicken-lunch-special",
+            "name": "Two-piece Fried Chicken (You Pick 2)",
+            "reason": "A non-alcoholic option: gentle bubbles and mineral character offer a fresh contrast between bites of fried chicken.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.mdpi.com/2813-513X/3/3/12",
+              "drinkFacts": "Plain sparkling mineral water producer describes gentle bubbles, added carbon dioxide and mineral character. Grassetti and Carlini (Gastronomy 2025, doi:10.3390/gastronomy3030012, section 3.3) propose sparkling water as a fried-food contrast; conceptual framework, not a measured pairing here.",
+              "dishFacts": "Lunch special explicitly lists two-piece fried chicken with wing and thigh, drum and breast, breast and wing, or thigh and drum. No biscuit, sauce, side or seasoning is specified.",
+              "scope": "Conditional editorial suggestion based on the cited beverage reference and listed special, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual preparation and beverage; personal preference matters."
+            }
+          },
+          {
+            "dishId": "cajun-fries-lunch-special",
+            "name": "Cajun Fries (You Pick 2)",
+            "reason": "If served fried, plain sparkling mineral water offers a non-alcoholic bubble and mineral contrast; actual seasoning and preference matter.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.mdpi.com/2813-513X/3/3/12",
+              "drinkFacts": "Plain sparkling mineral water producer describes gentle bubbles, added carbon dioxide and mineral character. Grassetti and Carlini (Gastronomy 2025, doi:10.3390/gastronomy3030012, section 3.3) propose sparkling water as a fried-food contrast; conceptual framework, not a measured pairing here.",
+              "dishFacts": "Lunch special lists Cajun Fries by name only; shape, seasoning and preparation not specified. Not established as the regular Cajun Waffle Fries side.",
+              "scope": "Conditional editorial suggestion based on the cited beverage reference and listed special, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual preparation and beverage; personal preference matters."
             }
           }
         ]
@@ -71312,6 +71482,14 @@
       "activePairings": 781,
       "ledger": "audits/pairing-expansion-2026-12-25-prime-rib.json",
       "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+    },
+    "pairingExpansion20261225LunchSpecials": {
+      "checkedAt": "2026-12-25",
+      "baselinePairings": 781,
+      "addedPairings": 10,
+      "activePairings": 791,
+      "ledger": "audits/pairing-expansion-2026-12-25-lunch-specials.json",
+      "scope": "Conditional editorial suggestion based on the cited beverage reference and listed special, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual preparation and beverage; personal preference matters."
     }
   }
 }
