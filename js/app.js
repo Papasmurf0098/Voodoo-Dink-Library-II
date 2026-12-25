@@ -2079,6 +2079,27 @@ function referenceCheckpointMeta(){
   return {referenceStage:state.tastingStage,referenceContext:studyFingerprint(JSON.stringify(scope)),
     referenceCatalogIds:state.entries.filter(getIndependentTastingReference).map(entry=>entry.id).sort()};
 }
+// Build and pairing answer text can change while the drink IDs stay
+// identical. Keep the historical selection keys, and independently guard
+// newly saved answer sources with a compact same-tab fingerprint.
+function practiceSourceFingerprint(mode,pool){
+  if(mode!=='build'&&mode!=='pairing')return undefined;
+  const dish=mode==='pairing'?state.food.find(item=>item.id===state.dish):null;
+  const refs=pool.map(entry=>{
+    if(mode==='build'){
+      const sheet=getBuildSheet(entry);
+      return [entry.id,entry.name,entry.menu?.status,sheet?.page,sheet?.title,sheet?.href,sheet?.note,sheet?.text,getRecipeContrast(entry)];
+    }
+    const pair=entry.pairings?.restaurant?.find(item=>item.dishId===dish?.id);
+    return [entry.id,entry.name,pair,pair?pairingGuidance(entry,pair):[],
+      studyEvidence(entry).map(source=>[source.url,source.title,source.accessed,source.accessStatus])];
+  }).sort((one,two)=>one[0].localeCompare(two[0]));
+  // Object-key order is not a correction to a source observation. Preserve
+  // exact list order (e.g. recipe steps), but canonicalize record fields.
+  const canonical=(key,value)=>value&&typeof value==='object'&&!Array.isArray(value)
+    ?Object.fromEntries(Object.keys(value).sort().map(name=>[name,value[name]])):value;
+  return studyFingerprint(JSON.stringify([mode,dish?[dish.id,dish.name,dish.checkedAt]:null,refs],canonical));
+}
 function studySelectionKey(pool,mode) {
   if(mode==='reference'){
     // Invalidate a changed reference without storing source text or answers.
@@ -2160,10 +2181,12 @@ function studyCheckpoint(round){
   if(!round || !(round.index<round.cards.length||round.remaining.length||round.revisit.length))return null;
   const ids=items=>items.map(item=>item.id);
   return {key:round.key,cards:ids(round.cards),remaining:ids(round.remaining),revisit:ids(round.revisit),
-    index:round.index,revealed:round.revealed,styleGuideOpen:Boolean(round.styleGuideOpen),...(round.mode==='terms'?{termVersion:2}:{}),...(round.mode==='reference'?{referenceStage:round.referenceStage,referenceContext:round.referenceContext,referenceCatalogIds:round.referenceCatalogIds}:{}),...(round.revealed&&round.examplesExpanded&&['terms','products'].includes(round.mode)?{examplesExpanded:true}:{})};
+    index:round.index,revealed:round.revealed,styleGuideOpen:Boolean(round.styleGuideOpen),...(round.sourceFingerprint!==undefined?{sourceFingerprint:round.sourceFingerprint}:{}),...(round.mode==='terms'?{termVersion:2}:{}),...(round.mode==='reference'?{referenceStage:round.referenceStage,referenceContext:round.referenceContext,referenceCatalogIds:round.referenceCatalogIds}:{}),...(round.revealed&&round.examplesExpanded&&['terms','products'].includes(round.mode)?{examplesExpanded:true}:{})};
 }
 function restoreStudyCheckpoint(mode,value,pool,key){
   if(!validStudyCheckpoint(value)||value.key!==key)return null;
+  const sourceFingerprint=practiceSourceFingerprint(mode,pool);
+  if(sourceFingerprint!==undefined&&value.sourceFingerprint!==undefined&&value.sourceFingerprint!==sourceFingerprint)return null;
   const byId=new Map(pool.map(entry=>[entry.id,entry]));
   const listed=[...value.cards,...value.remaining,...value.revisit];
   if(listed.some(id=>!byId.has(id)))return null;
@@ -2172,7 +2195,7 @@ function restoreStudyCheckpoint(mode,value,pool,key){
   if(value.remaining.some(id=>reserved.has(id))||value.revisit.some(id=>upcoming.has(id)))return null;
   const entries=ids=>ids.map(id=>byId.get(id));
   return {mode,key,cards:entries(value.cards),remaining:entries(value.remaining),revisit:entries(value.revisit),
-    index:value.index,revealed:value.revealed,styleGuideOpen:value.styleGuideOpen,...(mode==='reference'?referenceCheckpointMeta():{}),examplesExpanded:value.examplesExpanded===true&&value.revealed&&['terms','products'].includes(mode)&&Boolean(byId.get(value.cards[value.index])?.examples?.length>3)};
+    index:value.index,revealed:value.revealed,styleGuideOpen:value.styleGuideOpen,...(sourceFingerprint!==undefined?{sourceFingerprint}:{}),...(mode==='reference'?referenceCheckpointMeta():{}),examplesExpanded:value.examplesExpanded===true&&value.revealed&&['terms','products'].includes(mode)&&Boolean(byId.get(value.cards[value.index])?.examples?.length>3)};
 }
 // Cycle 143 added four vocabulary cards without changing any existing
 // example IDs. Upgrade only a legacy term checkpoint whose complete old
@@ -2324,6 +2347,7 @@ function syncStudySelection(results,navigationCounts) {
   // Restore only if every queued ID still belongs to this exact eligible
   // source set. A different selection may simply be a temporary detour.
   let migratedCheckpoint=false;
+  const changedPracticeSources=[];
   for(const [mode,{key}] of Object.entries(availableStudySelections)){
     const slot=currentStudyCheckpointSlot(mode,key);
     if(mode==='reference'&&!additionalTastingSelected())continue;
@@ -2344,7 +2368,12 @@ function syncStudySelection(results,navigationCounts) {
       }
     }
     if(!paused)continue;
-    if(paused.key===key&&!restoreStudyCheckpoint(mode,paused,pools[mode],key))pausedStudyRounds.delete(slot);
+    if(paused.key===key&&!restoreStudyCheckpoint(mode,paused,pools[mode],key)){
+      if(['build','pairing'].includes(mode)&&paused.sourceFingerprint!==undefined&&paused.sourceFingerprint!==practiceSourceFingerprint(mode,pools[mode])){
+        changedPracticeSources.push(mode);migratedCheckpoint=true;
+      }
+      pausedStudyRounds.delete(slot);
+    }
     else if(mode==='terms'){
       const migrated=migrateAdditiveTermCheckpoint(paused,pools[mode],key);
       if(migrated){pausedStudyRounds.set(slot,migrated);migratedCheckpoint=true;}
@@ -2379,6 +2408,17 @@ function syncStudySelection(results,navigationCounts) {
   productButton.hidden=productButton.disabled||Boolean(studyRound);
   productButton.title='Recall named ingredient product references in this selection';
   if(studyRound && studyRound.key!==availableStudySelections[studyRound.mode].key)closeStudy();
+  else if(studyRound?.sourceFingerprint!==undefined&&studyRound.sourceFingerprint!==practiceSourceFingerprint(studyRound.mode,pools[studyRound.mode])){
+    changedPracticeSources.push(studyRound.mode);
+    closeStudy({discard:true});
+  }
+  if(changedPracticeSources.length){
+    const notice=document.querySelector('#studyRecoveryNotice');
+    const label=changedPracticeSources.join(' and ');
+    notice.textContent='Paused '+label+' practice source changed. Start a fresh round for the updated answers.'+
+      (studyCheckpointUnavailable?' Browser could not clear the old checkpoint; it may reappear on reload.':'');
+    notice.hidden=false;
+  }
   refreshStudyLabels();
   button.title = additionalTastingSelected()?'Practice separately sourced independent tasting references':pools.tasting.length ? 'Practice up to ten drinks from these results' : 'No source-backed tasting cards in these results';
   buildButton.title = 'Practice up to ten exact original training sheets from these results';
@@ -2402,6 +2442,11 @@ function startStudy(mode = 'tasting') {
   }
   const slot=currentStudyCheckpointSlot(mode,key);
   const paused=restoreStudyCheckpoint(mode,pausedStudyRounds.get(slot),pool,key);
+  if(requestedResume&&!paused&&['build','pairing'].includes(mode)){
+    // The selected IDs can still match after a source correction. Never
+    // reinterpret an explicit Resume click as consent to a new round.
+    renderLibrary();elements.resultCount.focus({preventScroll:true});return;
+  }
   if(paused) {
     studyRound=paused;
     if(mode==='style')studyRound.styleGuideOpen=document.querySelector('#styleGuide').open;
@@ -2413,7 +2458,7 @@ function startStudy(mode = 'tasting') {
       [cards[i], cards[j]] = [cards[j], cards[i]];
     }
     studyRound = { mode, cards: cards.slice(0, STUDY_STEP), remaining:cards.slice(STUDY_STEP), key, index: 0, revealed: false, revisit: [],
-      styleGuideOpen:mode==='style' && document.querySelector('#styleGuide').open,...(mode==='reference'?referenceCheckpointMeta():{}) };
+      styleGuideOpen:mode==='style' && document.querySelector('#styleGuide').open,...(['build','pairing'].includes(mode)?{sourceFingerprint:practiceSourceFingerprint(mode,pool)}:{}),...(mode==='reference'?referenceCheckpointMeta():{}) };
   }
   pausedStudyRounds.delete(slot);
   refreshStudyLabels();
