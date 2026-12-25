@@ -119,10 +119,13 @@ export function matchesStrengthScope(strength,scope) {
 // An isolated numeric strength query is a precise product-reference lookup,
 // not a search for numbers appearing in old labels or research caveats.
 export function parseReferenceStrengthQuery(query){
-  const text=String(query||'').trim().toLowerCase();
+  const input=String(query||'').trim().toLowerCase();
+  const cutoff=/^(under|below|less than|at most|up to|over|above|more than|at least)\s+(.+)$/.exec(input);
+  const text=cutoff?cutoff[2]:input;
   const proofRange=/^(-?\d{1,3}(?:\.\d{1,3})?)\s*(?:-|–|—|to)\s*(-?\d{1,3}(?:\.\d{1,3})?)\s*proof$/.exec(text)||/^proof\s+(-?\d{1,3}(?:\.\d{1,3})?)\s*(?:-|–|—|to)\s*(-?\d{1,3}(?:\.\d{1,3})?)$/.exec(text);
   const abvRange=/^(-?\d{1,3}(?:\.\d{1,3})?)\s*%?\s*(?:-|–|—|to)\s*(-?\d{1,3}(?:\.\d{1,3})?)\s*(?:%\s*(?:abv)?|abv)$/.exec(text)||/^abv\s+(-?\d{1,3}(?:\.\d{1,3})?)\s*%?\s*(?:-|–|—|to)\s*(-?\d{1,3}(?:\.\d{1,3})?)\s*%?$/.exec(text);
   if(proofRange||abvRange){
+    if(cutoff)return null;
     const unit=proofRange?'proof':'abv',min=Number((proofRange||abvRange)[1]),max=Number((proofRange||abvRange)[2]);
     return {unit,min,max,range:true,valid:Number.isFinite(min)&&Number.isFinite(max)&&min>=0&&min<=max&&max<=(unit==='proof'?200:100)};
   }
@@ -130,14 +133,20 @@ export function parseReferenceStrengthQuery(query){
   const abv=/^(-?\d{1,3}(?:\.\d{1,3})?)\s*(?:%\s*(?:abv)?|abv)$/.exec(text)||/^abv\s+(-?\d{1,3}(?:\.\d{1,3})?)\s*%?$/.exec(text);
   if(!proof&&!abv)return null;
   const unit=proof?'proof':'abv',value=Number((proof||abv)[1]);
-  return {unit,value,valid:Number.isFinite(value)&&value>=0&&value<=(unit==='proof'?200:100)};
+  const bound={unit,value,valid:Number.isFinite(value)&&value>=0&&value<=(unit==='proof'?200:100)};
+  if(!cutoff)return bound;
+  const direction=['under','below','less than','at most','up to'].includes(cutoff[1])?'below':'above';
+  const inclusive=['at most','up to','at least'].includes(cutoff[1]);
+  return {...bound,cutoff:direction,inclusive};
 }
 export function formatReferenceStrengthQuery(query){
-  return `${query.range?query.min+'–'+query.max:query.value}${query.unit==='proof'?' proof':'% ABV'}`;
+  return `${query.cutoff?(query.cutoff==='below'?(query.inclusive?'at most ':'under '):(query.inclusive?'at least ':'over ')):''}${query.range?query.min+'–'+query.max:query.value}${query.unit==='proof'?' proof':'% ABV'}`;
 }
 function referenceStrengthMatches(strength,query){
   if(!query.valid||strengthScope(strength)!=='reference'||!Number.isFinite(strength?.[query.unit]))return false;
   const value=strength[query.unit];
+  if(query.cutoff==='below')return query.inclusive?value<=query.value:value<query.value;
+  if(query.cutoff==='above')return query.inclusive?value>=query.value:value>query.value;
   return query.range?value>=query.min&&value<=query.max:value===query.value;
 }
 
