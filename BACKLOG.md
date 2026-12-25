@@ -1,5 +1,11 @@
 # Voodoo Drink Library · actionable backlog
 
+## Candidate 226–227
+Direct private Saved Label checks review, exact return and counted locally available membership. Validate actual narrow service flow with synthetic isolated data and remove only test adds.
+
+## Candidate 225
+Private label-check follow-up group using existing Saved/backup controls. Verify actual narrow workflow and storage-failure safety; no venue verification or source changes.
+
 ## Candidate 222–224
 Direct Training mode and exact prospective count; equal-set comparison scope preservation and efficient membership filtering. Validate actual narrow source controls, reload/return, and full tests.
 

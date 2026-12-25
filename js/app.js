@@ -15,7 +15,7 @@ import {
   STRENGTH_SCOPES,
   REFERENCE_ABV_RANGES,
   hasNumericStrength,
-  strengthScopeLabel,
+  strengthScope, strengthScopeLabel,
   trainingMatchLines,
   ingredientMatchLines,
   tastingMatchLines,
@@ -935,6 +935,8 @@ function handleClick(event) {
     if(action==='training-mode'&&state.trainingOnly){settlePendingSearch();renderLibrary();focusSearchResults();return;}
     cancelSearch(); state.ingredientsOnly=false; state.tastingOnly=false; state.tastingStage=''; state.trainingOnly = true; state.trainingField = ''; state.visible = PAGE_STEP; syncUrl(); renderLibrary();
     elements.resultCount.focus({preventScroll:true});
+  } else if (action === 'label-check-queue') {
+    if(actionTarget.isConnected)toggleLabelCheck();
   } else if (action === 'add-group') {
     event.preventDefault(); addCurrentGroup();
   } else if (action === 'remove-group') {
@@ -1097,6 +1099,14 @@ function handleClick(event) {
       cancelSearch();
       history.back();
     }
+  } else if (action === 'browse-label-checks') {
+    const origin=state.entries.find(entry=>entry.id===state.selectedId);
+    const key=groupKey(LABEL_CHECK_GROUP);
+    if(!origin||studyRound||!actionTarget.isConnected||actionTarget.hidden||profileBackPending||closingProfile||!hasLabelCheck(origin.id))return;
+    rememberProfilePosition(actionTarget);flushProfilePosition();cancelSearch();
+    Object.assign(state,FILTER_DEFAULTS,{scope:'favorites',selectedId:null,visible:PAGE_STEP,pendingDish:'',savedGroup:key,scrollY:0});
+    syncUrl({push:true,depth:0,labelQueueReturn:{id:origin.id,group:key}});
+    renderAll();focusSearchResults();
   } else if (action === 'browse-menu-section') {
     const origin=state.entries.find(entry=>entry.id===state.selectedId);
     const section=actionTarget.dataset.section;
@@ -1311,6 +1321,11 @@ function renderAll({ fromHistory = false } = {}) {
 function explorationReturnEntry() {
   if(state.selectedId)return null;
   const snapshot=history.state?.voodoo;
+  const labelQueue=snapshot?.labelQueueReturn;
+  if(labelQueue?.id&&state.scope==='favorites'&&(state.savedGroup===labelQueue.group||
+      !state.savedGroup&&!state.groups.some(group=>groupKey(group.name)===labelQueue.group))){
+    return state.entries.find(entry=>entry.id===labelQueue.id)||null;
+  }
   const section=snapshot?.sectionReturn;
   if(section?.section===state.menuSection&&section?.id){
     const entry=state.entries.find(item=>item.id===section.id);
@@ -2748,9 +2763,10 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
         ? [...elements.profilePanel.querySelectorAll('.related-card,.ingredient-reference-link')].find(button=>button.dataset.drinkId===position.relatedFocus) : null;
       const pairingTrigger=position?.selectedId===id && position.pairingFocus
         ? [...elements.profilePanel.querySelectorAll('.pairing-explore:not(:disabled)')].find(button=>button.dataset.dish===position.pairingFocus) : null;
+      const labelQueueTrigger=position?.selectedId===id&&position.labelQueueFocus?elements.profilePanel.querySelector('[data-action="browse-label-checks"]:not([hidden])')||elements.profilePanel.querySelector('[data-action="label-check-queue"]'):null;
       const sectionTrigger=position?.selectedId===id&&position.sectionFocus
         ? [...elements.profilePanel.querySelectorAll('[data-action="browse-menu-section"]')].find(button=>button.dataset.section===position.sectionFocus):null;
-      (restored || referenceTrigger || relatedTrigger || pairingTrigger || sectionTrigger || elements.profilePanel.querySelector('.profile-back'))?.focus({ preventScroll: true });
+      (restored || referenceTrigger || relatedTrigger || pairingTrigger || sectionTrigger || labelQueueTrigger || elements.profilePanel.querySelector('.profile-back'))?.focus({ preventScroll: true });
     }
   });
   updateFavoriteUI();
@@ -3064,6 +3080,7 @@ function rememberProfilePosition(trigger) {
     referenceFocus:active?.matches?.('.ingredient-reference-link') ? active.dataset.referenceSource+'|'+active.dataset.drinkId : '',
     pairingFocus:active?.dataset?.action==='pair-dish' ? active.dataset.dish : '',
     sectionFocus:active?.dataset?.action==='browse-menu-section' ? active.dataset.section : '',
+    labelQueueFocus:active?.dataset?.action==='browse-label-checks',
   };
   const key=snapshot.profileKey;
   profilePositions.delete(key);
@@ -3089,7 +3106,7 @@ function hydrateFromUrl({ initial = false } = {}) {
   returnOrigin = snapshot?.returnOrigin || null;
 }
 
-function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionReturn } = {}) {
+function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionReturn, labelQueueReturn } = {}) {
   const url = routeUrl(location.pathname, { ...state, dish: state.pendingDish || state.dish });
   if(push)flushProfilePosition();
   else cancelProfilePositionTimer();
@@ -3102,6 +3119,7 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
     savedGroup: state.scope === 'favorites' ? state.savedGroup : '',
     pairingReturn: !state.selectedId ? (pairingReturn || (!push && previous?.pairingReturn?.dish === (state.pendingDish || state.dish) ? previous.pairingReturn : null)) : null,
     sectionReturn:!state.selectedId?(sectionReturn||(!push&&previous?.sectionReturn?.section===state.menuSection?previous.sectionReturn:null)):null,
+    labelQueueReturn:!state.selectedId&&state.scope==='favorites'?(labelQueueReturn||(!push&&previous?.labelQueueReturn?.group===state.savedGroup?previous.labelQueueReturn:null)):null,
     parentProfileId: parentProfileId ?? (state.selectedId && previous?.selectedId === state.selectedId ? previous.parentProfileId || '' : ''),
     profileScroll: previous?.selectedId === state.selectedId ? previous?.profileScroll || 0 : 0,
     researchOpen: previous?.selectedId === state.selectedId ? Boolean(previous?.researchOpen) : false,
@@ -3122,6 +3140,7 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
     referenceFocus: previous?.selectedId === state.selectedId ? previous?.referenceFocus || '' : '',
     pairingFocus: previous?.selectedId === state.selectedId ? previous?.pairingFocus || '' : '',
     sectionFocus:previous?.selectedId===state.selectedId?previous?.sectionFocus||'':'',
+    labelQueueFocus:previous?.selectedId===state.selectedId?Boolean(previous?.labelQueueFocus):false,
     compareFocus: previous?.selectedId === state.selectedId ? previous?.compareFocus || '' : '',
   };
   history[push ? 'pushState' : 'replaceState']({ voodoo: snapshot }, '', url);
@@ -3992,6 +4011,61 @@ function cocktailMenuSectionMarkup(entry) {
   </div>`;
 }
 
+// A private Saved group is a to-check list only. It cannot change the
+// audited catalog, resolve an expression, or substantiate a venue bottle.
+const LABEL_CHECK_GROUP='Label checks';
+function needsLabelCheck(entry){
+  return Boolean(entry&&entry.menu?.status==='listed'&&['Whiskey','Spirit','Wine','Beer','RTD'].includes(entry.family)&&
+    !/flight/i.test(entry.category||'')&&(strengthScope(entry.strength)==='unconfirmed'||
+    /unresolved|conditional/i.test(entry.research?.flavorCheck?.status||'')));
+}
+function hasLabelCheck(id){
+  return state.favorites.has(id)&&state.groups.some(group=>groupKey(group.name)===groupKey(LABEL_CHECK_GROUP)&&group.ids.includes(id));
+}
+function labelCheckQueueCount(){
+  return state.groups.find(group=>groupKey(group.name)===groupKey(LABEL_CHECK_GROUP))?.ids.filter(id=>state.favorites.has(id)).length||0;
+}
+
+function labelCheckMarkup(entry){
+  if(!needsLabelCheck(entry))return '';
+  const active=hasLabelCheck(entry.id);
+  return `<button type="button" class="text-button service-label-check" data-action="label-check-queue" aria-pressed="${active}">${active?'Remove from Label checks':'Save to Label checks'}</button><button type="button" class="text-button service-label-check" data-action="browse-label-checks"${active&&!studyRound?'':' hidden'}>Review Label checks (${labelCheckQueueCount()}) ↗</button><small class="service-scope">Private Saved group, not a verified bottle.</small>`;
+}
+function updateLabelCheckUI(){
+  const button=elements.profilePanel?.querySelector('[data-action="label-check-queue"]');
+  if(!button)return;
+  const active=hasLabelCheck(state.selectedId);
+  button.setAttribute('aria-pressed',String(active));
+  const label=active?'Remove from Label checks':'Save to Label checks';
+  if(button.textContent!==label)button.textContent=label;
+  const review=elements.profilePanel.querySelector('[data-action="browse-label-checks"]');
+  if(review){const hide=!active||Boolean(studyRound);if(hide&&document.activeElement===review)button.focus({preventScroll:true});review.hidden=hide;const text='Review Label checks ('+labelCheckQueueCount()+') ↗';if(review.textContent!==text)review.textContent=text;}
+}
+function toggleLabelCheck(){
+  const id=state.selectedId,entry=state.entries.find(item=>item.id===id);
+  if(!needsLabelCheck(entry))return;
+  refreshFavoritesFromStorage();
+  refreshGroupsFromStorage();
+  const active=hasLabelCheck(id);
+  const edit=active?{type:'remove',key:groupKey(LABEL_CHECK_GROUP),id}:{type:'merge',groups:[{name:LABEL_CHECK_GROUP,ids:[id]}]};
+  // Preflight against the complete (including unavailable) snapshot before
+  // changing a bookmark. Never erase other memberships or replace bad data.
+  let next;
+  try{next=replayGroupEdit(groupRaw,edit);}catch(error){showToast(error.message);updateLabelCheckUI();return;}
+  let favoriteOk=true;
+  if(!active&&!state.favorites.has(id))favoriteOk=persistFavoriteEdits([[id,true]]);
+  let groupsOk;
+  if(favoriteOk){
+    groupsOk=persistGroupEdit(projectSavedGroups(next,state.entries),active?'Removed from Label checks.':'Added to Label checks.',edit);
+  }else{
+    // The unsaved bookmark remains available in session memory and backup.
+    // Queue its membership too rather than persisting only the new group.
+    groupRaw=next;state.groups=projectSavedGroups(next,state.entries);pendingGroupEdits.push(edit);
+    renderLibrary();updateStorageStatus();groupsOk=false;
+  }
+  updateFavoriteUI();
+  showToast((active?'Removed from Label checks · still in Saved':'Added to Label checks')+(favoriteOk&&groupsOk?'':' · kept in this session; back up before leaving'));
+}
 function quickReadMarkup(entry) {
   const contrast = getRecipeContrast(entry);
   const recipe = ['Cocktail', 'Mocktail'].includes(entry.family);
@@ -4012,7 +4086,7 @@ function quickReadMarkup(entry) {
         ${summary.notes.length ? `<div class="service-taste"><h3>${escapeHtml(summary.label)}</h3><p>${escapeHtml(summary.text)}</p>${additionalTasting?`<button type="button" class="text-button service-tasting-reference" data-profile-section="profileIndependentTasting" aria-controls="profileIndependentTasting">Additional tasting reference ↓</button>`:''}</div>` : ''}
         ${pairingBrief}
         <div class="service-confirm${contrast ? ' service-confirm--contrast' : ''}"><h3>Confirm before describing</h3>${contrast ? recipeContrastMarkup(contrast) : `<p>${escapeHtml(entry.research?.ambiguityStatus || 'Reference only; venue pour not inspected.')}</p>`}
-        <small>${seasonal ? 'Seasonal listing checked ' + escapeHtml(entry.menu.checkedAt || 'unknown date') + '. Confirm current availability.' : entry.menu?.status === 'listed' ? 'Menu listing is not a stock guarantee.' : 'Not found on retrieved menu; not a confirmed discontinuation.'}</small>${recipeVersionMarkup(entry)}</div>
+        <small>${seasonal ? 'Seasonal listing checked ' + escapeHtml(entry.menu.checkedAt || 'unknown date') + '. Confirm current availability.' : entry.menu?.status === 'listed' ? 'Menu listing is not a stock guarantee.' : 'Not found on retrieved menu; not a confirmed discontinuation.'}</small>${recipeVersionMarkup(entry)}${labelCheckMarkup(entry)}</div>
         ${entry.strength?.note ? `<div class="service-strength"><h3>Strength reference</h3><p>${escapeHtml(formatStrength(entry.strength) || 'Not published')}</p><small>${escapeHtml(entry.strength.note)}</small></div>` : ''}
       </div>
       ${cocktailMenuSectionMarkup(entry)}
@@ -4201,6 +4275,7 @@ function renderSavedGroupSelect() {
   select.value = state.savedGroup;
 }
 function renderProfileGroups() {
+  updateLabelCheckUI();
   const panel = elements.profilePanel?.querySelector('#profileGroups');
   if (!panel) return;
   const saved = state.favorites.has(state.selectedId);
@@ -4261,6 +4336,7 @@ function persistGroupEdit(next, message, edit) {
   const feedback = elements.profilePanel.querySelector('#groupFeedback');
   if (feedback) feedback.textContent = message + (persisted ? '' : groupMergeConflict ? ' · this session only; collection limit conflict' : ' · this session only; storage unavailable');
   updateStorageStatus();
+  return persisted;
 }
 
 function addCurrentGroup() {
