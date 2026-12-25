@@ -278,6 +278,29 @@ export function getRecipeContrast(entry) {
 // lines. They are not independent menu entries, tasting notes for the mixed
 // cocktail, or additions to the reviewed catalog/availability counts.
 const supplementalProducts = {
+  'benchmark-bourbon-reference':{
+    name:'Benchmark Bourbon',kind:'Kentucky straight bourbon family · expression unconfirmed',
+    notes:'Old No. 8 reference only: dry tobacco, leather, oak and dried cherry on the palate, with caramel and stone fruit on the nose. The producer identifies this as its original 80-proof expression and lists several other bottlings.',
+    sourceUrl:'https://www.buffalotracedistillery.com/our-brands/benchmark/benchmark-old-no-8-brand/',sourceLabel:'Producer Old No. 8 reference',
+    additionalSource:'https://www.buffalotracedistillery.com/brands/benchmark/',
+    menuContext:'The retrieved menu and original sheets name Benchmark for Black Magic Lemonade and peach-infused Benchmark for Bourbon Peach Tea. The expression and house infusion are not confirmed; the reference is not a tasting of the infused bourbon.',
+    checkedAt:'2026-12-25',referenceOnly:true,
+  },
+  'chinola-reference':{
+    name:'Chinola',kind:'Dominican fruit liqueur family · variant unconfirmed',
+    notes:'Original Passion Fruit reference only: the cofounder describes a tart, sour fruit impression. The maker separately lists mango, pineapple and guava liqueurs.',
+    sourceUrl:'https://chinola.com/chinola-chat-meet-ceo-cofounder-andrew-merinoff/',sourceLabel:'Producer interview (October 16, 2024)',
+    additionalSource:'https://chinola.com/',
+    menuContext:'The Mixtress menu and original training line name Chinola without a fruit variant. The original passion fruit example is not confirmation of the venue product.',
+    checkedAt:'2026-12-25',referenceOnly:true,
+  },
+  'ferrand-cognac-reference':{
+    name:'Pierre Ferrand Cognac',kind:'Cognac family · expression unconfirmed',
+    notes:'1840 Original Formula reference only: ripe grape, spice and honey impressions from the producer; the description does not specify separate tasting stages. Other Ferrand cognac expressions are distinct.',
+    sourceUrl:'https://ferrandcognac.com/en/collection/1840/',sourceLabel:'Producer 1840 collection reference',
+    menuContext:'The Espresso Old Fashioned menu and original sheet name Pierre Ferrand Cognac but do not specify an expression. The 1840 example is not confirmation of the venue bottle.',
+    checkedAt:'2026-12-25',referenceOnly:true,
+  },
   'charleston-fresh-veggie':{
     name:'Charleston Fresh & Veggie Bloody Mary Mix',kind:'Vegetable-based cocktail mixer',
     notes:'Tomato, vegetable base, cider vinegar, herbs and ground peppercorn are listed by the maker. The producer label page lists fish (anchovies); this is a reference ingredient list, not venue allergen clearance. Confirm the actual label and recipe.',
@@ -396,6 +419,10 @@ const supplementalProducts = {
 // matching: generic menu cacao, mint, aloe and unspecified Ancho Reyes do not
 // identify a particular product. A training-only line stays training-only.
 const supplementalIngredientRows = [
+  ['black-magic-lemonade','benchmark-bourbon-reference','Benchmark Bourbon',8,'1.5 oz Benchmark Bourbon'],
+  ['bourbon-peach-tea','benchmark-bourbon-reference','Peach-infused Benchmark bourbon',5,'2 oz Peach Infused Benchmark'],
+  ['the-mixtress','chinola-reference','Chinola',10,'0.50 oz Chinola'],
+  ['espresso-old-fashioned','ferrand-cognac-reference','Pierre Ferrand Cognac',2,'1 oz Pierre Ferrand Cognac'],
   ['blanche-devereaux-vol-2','corazon-reposado','Corazón Reposado Tequila',29,'2.0oz Corazon Reposado'],
   ['blanche-devereaux-vol-3','corazon-reposado','Corazón Reposado',4,'1.5 oz Corazon Reposado'],
   ['the-mixtress','brugal-1888','Brugal 1888',10,'1.5 oz Brugal 1888 Hibiscus infused'],
@@ -433,13 +460,13 @@ export function getSupplementalIngredientNotes(entry) {
   const sheet=getBuildSheet(entry);
   const original=supplementalIngredientRows.flatMap(([recipeId,id,catalogLine,page,trainingLine,trainingField='ingredients'])=>{
     if(recipeId!==entry.id||sheet?.page!==page||!['ingredients','build','ice','presentation'].includes(trainingField)||!sheet.text?.[trainingField]?.includes(trainingLine))return [];
-    return [{recipeId,product:{id,...supplementalProducts[id],checkedAt:'2026-12-24'},
+    return [{recipeId,product:{id,...supplementalProducts[id],checkedAt:supplementalProducts[id].checkedAt||'2026-12-24'},
       catalogLine:catalogLine&&entry.ingredients?.includes(catalogLine)?catalogLine:null,
       page,trainingLine,trainingField,href:sheet.href}];
   });
   const menu=entry.menu?.status==='listed'?supplementalMenuRows.flatMap(([recipeId,id,catalogLine])=>
     recipeId===entry.id&&entry.ingredients?.includes(catalogLine)
-      ? [{recipeId,product:{id,...supplementalProducts[id],checkedAt:'2026-12-24'},catalogLine,page:null,trainingLine:null,trainingField:null,href:null}]
+      ? [{recipeId,product:{id,...supplementalProducts[id],checkedAt:supplementalProducts[id].checkedAt||'2026-12-24'},catalogLine,page:null,trainingLine:null,trainingField:null,href:null}]
       : []):[];
   return [...original,...menu];
 }
@@ -585,7 +612,7 @@ export function getProductStudyCards(entries,{trainingOnly=false,trainingField='
     const product=selected[0].product;
     cards.set(id,{
       id:'product:'+id,term:product.name,type:'product',
-      question:'What is the documented character of '+product.name+'?',
+      question:product.referenceOnly?'What example is documented for '+product.name+', and what remains unconfirmed?':'What is the documented character of '+product.name+'?',
       answer:product.kind+'. '+product.notes,
       scope:'Separate named product reference, not confirmation of the venue bottle, finished cocktail or allergen status.'+(product.menuContext?' '+product.menuContext:''),
       sourceUrl:product.sourceUrl,sourceLabel:product.sourceLabel,additionalSource:product.additionalSource,

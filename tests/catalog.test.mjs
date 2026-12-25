@@ -831,7 +831,10 @@ test('supplemental name matching is separate, accent-insensitive, and does not i
   assert.deepEqual([...findSupplementalProductMatches(index,'Angostura',{trainingOnly:true,trainingField:'presentation'}).keys()],['fortunate-son']);
   assert.deepEqual([...findSupplementalProductMatches(index,'Angostura',{trainingOnly:true,trainingField:'ingredients'}).keys()],['breakfast-old-fashioned']);
   assert.equal(findSupplementalProductMatches(index,'Angostura',{trainingOnly:true,trainingField:'ice'}).size,0);
-  for(const query of ['rum','gin','liqueur','white','bitters','aromatic','creme de cacao','Chinola','Chartreuse','orange bitters','coffee','ca',''])assert.equal(match(query).size,0,query);
+  const chinola=match('Chinola');
+  assert.deepEqual([...chinola.keys()],['the-mixtress']);
+  assert.equal(chinola.get('the-mixtress')[0].product.referenceOnly,true);
+  for(const query of ['rum','gin','liqueur','white','bitters','aromatic','creme de cacao','Chinola mango','Chinola guava','Benchmark Full Proof','Chartreuse','orange bitters','coffee','ca',''])assert.equal(match(query).size,0,query);
   const counts={families:new Map(),categories:new Map(),dishes:new Map(),strengths:new Map(),supplementalCandidates:match('Caffe Borghetti'),supplementalEligible:new Set()};
   const selection={...base,query:'Caffe Borghetti'};
   assert.equal(filterCatalog(entries,selection,{navigationCounts:counts}).length,0);

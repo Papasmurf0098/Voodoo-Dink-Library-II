@@ -301,8 +301,9 @@ test('ingredient term explanations reuse existing note disclosure without produc
   const mix=await mount('?drink=the-mixtress');
   try{
     const notes=mix.$('#profileIngredientNotes');notes.open=true;
-    assert.match(notes.querySelector('summary').textContent,/1.*1 term/);
-    assert.equal(notes.querySelectorAll('[data-product-note]').length,1);
+    assert.match(notes.querySelector('summary').textContent,/2.*1 term/);
+    assert.equal(notes.querySelectorAll('[data-product-note]').length,2);
+    assert.match(notes.querySelector('[data-product-note="chinola-reference"]').textContent,/variant unconfirmed.*not confirmation/is);
     assert.equal(notes.querySelectorAll('[data-ingredient-term]').length,1);
     assert.match(notes.querySelector('[data-ingredient-term="li-hing-mui"]').textContent,/0.25 oz Li Hing Mua/);
     assert.match(notes.querySelector('[data-ingredient-term="li-hing-mui"]').textContent,/preparation/i);
@@ -685,17 +686,17 @@ test('product note practice uses exact selected references, independently pauses
   }finally{ui.close();}
   const all=await mount('?family=Cocktail');
   try{
-    assert.match(all.$('[data-action="study-start-products"]').textContent,/\(19\)/);
+    assert.match(all.$('[data-action="study-start-products"]').textContent,/\(22\)/);
     all.click('[data-action="study-start-products"]');
     const seen=new Set();
-    for(const length of [10,9]){
+    for(const length of [10,10,2]){
       for(let i=0;i<length;i++){
         const question=all.$('#studyQuestion').textContent;assert.equal(seen.has(question),false);seen.add(question);
         all.click('[data-action="study-reveal"]');all.click('[data-action="study-next"]');
       }
       if(length===10)all.click('[data-action="study-continue"]');
     }
-    assert.equal(seen.size,19);
+    assert.equal(seen.size,22);
     assert.equal(all.$('[data-action="study-continue"]'),null);
   }finally{all.close();}
   const home=await mount('');
@@ -1046,7 +1047,7 @@ test('every mapped supplemental ingredient is actionable at its original line an
     const {getBuildSheet}=await import('../js/build-sheets.js');
     const sheet=getBuildSheet({id:'espresso-old-fashioned',family:'Cocktail'});
     assert.deepEqual([...ingredients.querySelectorAll('li')].map(li=>li.textContent),sheet.text.ingredients);
-    for(const [line,product] of [['.5 oz Hoodoo Chicory Liqueur','hoodoo-chicory'],['3 Drops Regans Orange Bitters','regans-orange-bitters']]){
+    for(const [line,product] of [['1 oz Pierre Ferrand Cognac','ferrand-cognac-reference'],['.5 oz Hoodoo Chicory Liqueur','hoodoo-chicory'],['3 Drops Regans Orange Bitters','regans-orange-bitters']]){
       const row=[...ingredients.querySelectorAll('li')].find(li=>li.textContent===line);
       const direct=row.querySelector('button[data-profile-section="profileIngredientNotes"][data-profile-note="'+product+'"]');
       assert.ok(direct,line);
@@ -1057,7 +1058,7 @@ test('every mapped supplemental ingredient is actionable at its original line an
       assert.equal(ui.$('#profileTitle').textContent,'Espresso Old Fashioned');
       assert.match(note.textContent,/Original training page 2/);
     }
-    assert.equal(ingredients.querySelectorAll('.training-inline-product-note[data-profile-note]').length,2);
+    assert.equal(ingredients.querySelectorAll('.training-inline-product-note[data-profile-note]').length,3);
     assert.match(ingredients.textContent,/underlined.*product notes/i);
   }finally{ui.close();}
 });

@@ -84,15 +84,15 @@ test('supplemental ingredient notes are exact source-scoped references, not cata
   const entries=JSON.parse(readFileSync(new URL('../data/drinks.json',import.meta.url),'utf8')).entries;
   const get=id=>entries.find(e=>e.id===id);
   const all=entries.flatMap(e=>getSupplementalIngredientNotes(e));
-  assert.equal(new Set(all.map(n=>n.product.id)).size,19);
-  assert.equal(new Set(all.map(n=>n.recipeId)).size,19);
-  assert.equal(all.length,26);
-  assert.equal(all.filter(n=>n.catalogLine).length,17);
-  assert.equal(all.filter(n=>n.trainingLine).length,22);
+  assert.equal(new Set(all.map(n=>n.product.id)).size,22);
+  assert.equal(new Set(all.map(n=>n.recipeId)).size,21);
+  assert.equal(all.length,30);
+  assert.equal(all.filter(n=>n.catalogLine).length,21);
+  assert.equal(all.filter(n=>n.trainingLine).length,26);
   for(const row of all){
     assert.match(row.product.sourceUrl,/^https:\/\//);
     assert.ok(row.product.notes.length);
-    assert.equal(row.product.checkedAt,'2026-12-24');
+    assert.equal(row.product.checkedAt,row.product.referenceOnly?'2026-12-25':'2026-12-24');
     assert.ok(!entries.some(e=>e.id===row.product.id));
     const sheet=getBuildSheet(get(row.recipeId));
     if(row.trainingLine){assert.equal(sheet.page,row.page);assert.ok(['ingredients','build','ice','presentation'].includes(row.trainingField));assert.ok(sheet.text[row.trainingField].includes(row.trainingLine));}
@@ -134,7 +134,8 @@ test('additional ingredient notes distinguish named products from generic brand 
   const regans=rows('espresso-old-fashioned').find(n=>n.product.id==='regans-orange-bitters');
   assert.equal(regans.catalogLine,null);
   assert.equal(regans.trainingLine,'3 Drops Regans Orange Bitters');
-  assert.equal(rows('the-mixtress').some(n=>n.product.name.includes('Chinola')),false);
+  const chinola=rows('the-mixtress').find(n=>n.product.id==='chinola-reference');
+  assert.equal(chinola.product.referenceOnly,true);assert.match(chinola.product.menuContext,/without a fruit variant/i);
   assert.equal(rows('pimp-chalice').length,0);
   assert.deepEqual(rows('breakfast-old-fashioned').map(row=>row.product.id),['angostura-aromatic-bitters']);
 });
@@ -142,10 +143,10 @@ test('additional ingredient notes distinguish named products from generic brand 
 test('shared supplemental ingredient references index only exact present recipe/product associations',async()=>{
   const {buildSupplementalRecipeReferences}=await import('../js/build-sheets.js');
   const groups=buildSupplementalRecipeReferences(entries);
-  assert.equal(groups.size,19);
-  assert.equal([...groups.values()].reduce((n,rows)=>n+rows.length*(rows.length-1),0),18);
+  assert.equal(groups.size,22);
+  assert.equal([...groups.values()].reduce((n,rows)=>n+rows.length*(rows.length-1),0),20);
   const shared=[...groups].filter(([,rows])=>rows.length>1).map(([id,rows])=>[id,rows.length]);
-  assert.deepEqual(shared.sort(),[['angostura-aromatic-bitters',3],['caffe-borghetti',3],['corazon-reposado',2],['munyons-paw-paw',2],['tempus-fugit-cacao',2]]);
+  assert.deepEqual(shared.sort(),[['angostura-aromatic-bitters',3],['benchmark-bourbon-reference',2],['caffe-borghetti',3],['corazon-reposado',2],['munyons-paw-paw',2],['tempus-fugit-cacao',2]]);
   const subset=buildSupplementalRecipeReferences(entries.filter(e=>e.id!=='hooo-lawd'));
   assert.equal(subset.get('caffe-borghetti').length,2);
   assert.equal(subset.has('brancamenta'),false);
@@ -275,15 +276,15 @@ test('exact menu-only product notes never claim the generic original sheet confi
 test('named ingredient product practice uses one card per exact reference and source-scoped selected examples',async()=>{
   const {getProductStudyCards}=await import('../js/build-sheets.js');
   const cards=getProductStudyCards(entries);
-  assert.equal(cards.length,19);
-  assert.equal(new Set(cards.map(c=>c.id)).size,19);
+  assert.equal(cards.length,22);
+  assert.equal(new Set(cards.map(c=>c.id)).size,22);
   assert.ok(cards.every(c=>c.id.startsWith('product:')&&c.sourceUrl.startsWith('https://')&&c.answer&&c.examples.length));
   const borghetti=cards.find(c=>c.id==='product:caffe-borghetti');
   assert.equal(borghetti.examples.length,3);
   const selected=getProductStudyCards(entries.filter(e=>e.id==='endless-bloody-mary'));
   assert.deepEqual(selected.map(c=>c.id),['product:irvines-vodka','product:zing-zang-bloody-mary']);
   assert.ok(selected.every(c=>c.examples[0].lines.every(l=>l.field==='Recorded menu ingredient')));
-  assert.equal(getProductStudyCards(entries,{trainingOnly:true}).length,16);
+  assert.equal(getProductStudyCards(entries,{trainingOnly:true}).length,19);
   assert.equal(getProductStudyCards(entries.filter(e=>e.id==='endless-bloody-mary'),{trainingOnly:true}).length,0);
   const training=getProductStudyCards(entries,{trainingOnly:true}).find(c=>c.id==='product:caffe-borghetti');
   assert.ok(training.examples.every(e=>e.lines.every(l=>l.field.startsWith('Original training page'))));

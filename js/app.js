@@ -1743,8 +1743,8 @@ function renderSupplementalResults(navigationCounts,profileCount){
   }
   const markup=`<details><summary>Ingredient product notes · ${groups.size} ${groups.size===1?'product':'products'}, ${count} recipe ${count===1?'reference':'references'}</summary>
     <p class="service-scope">Separate named product notes in this selection, not part of the drink profile count. Original training and recorded menu references do not confirm current recipes or bottles.</p>
-    ${[...groups.values()].sort((a,b)=>a[0].product.name.localeCompare(b[0].product.name)).map(rows=>`<section><h3>${escapeHtml(rows[0].product.name)}</h3><div>
-      ${rows.sort(orderSupplementalRecipes).map(row=>`<button type="button" class="ingredient-reference-link supplemental-result-link" data-drink-id="${escapeAttribute(row.recipeId)}" data-ingredient-note-jump="${escapeAttribute(row.product.id)}" aria-label="Open ${escapeAttribute(row.recipeName)}: ${escapeAttribute(row.product.name)} product note · ${supplementalRecipeStatus(row)}"><strong>${escapeHtml(row.recipeName)}</strong><small>${supplementalRecipeStatus(row)} · ${escapeHtml(supplementalEvidenceLine(row))} ↗</small></button>`).join('')}
+    ${[...groups.values()].sort((a,b)=>a[0].product.name.localeCompare(b[0].product.name)).map(rows=>`<section><h3>${escapeHtml(rows[0].product.name)}${rows[0].product.referenceOnly?' <small class="service-scope">· Variant unconfirmed</small>':''}</h3><div>
+      ${rows.sort(orderSupplementalRecipes).map(row=>`<button type="button" class="ingredient-reference-link supplemental-result-link" data-drink-id="${escapeAttribute(row.recipeId)}" data-ingredient-note-jump="${escapeAttribute(row.product.id)}" aria-label="Open ${escapeAttribute(row.recipeName)}: ${escapeAttribute(row.product.name)} product note${row.product.referenceOnly?' · variant unconfirmed':''} · ${supplementalRecipeStatus(row)}"><strong>${escapeHtml(row.recipeName)}</strong><small>${supplementalRecipeStatus(row)} · ${escapeHtml(supplementalEvidenceLine(row))} ↗</small></button>`).join('')}
     </div></section>`).join('')}
   </details>`;
   if(renderedSupplementalMarkup!==markup||!panel.firstChild){
@@ -1983,6 +1983,20 @@ function migrateAdditiveTermCheckpoint(value,pool,key){
   return restoreStudyCheckpoint('terms',next,pool,key)?next:null;
 }
 
+// 259 added three brand-level reference cards, without altering existing
+// products or their exact example recipe memberships. Recover only a prior
+// checkpoint whose full historical selection key matches (including its
+// training-only and field scope); unrelated selections remain untouched.
+const ADDED_PRODUCT_IDS_259=new Set(['product:benchmark-bourbon-reference','product:chinola-reference','product:ferrand-cognac-reference']);
+function migrateAdditiveProductCheckpoint(value,pool,key){
+  if(!validStudyCheckpoint(value)||value.key===key||state.pendingDish)return null;
+  const oldPool=pool.filter(card=>!ADDED_PRODUCT_IDS_259.has(card.id));
+  const newCards=pool.filter(card=>ADDED_PRODUCT_IDS_259.has(card.id));
+  if(!oldPool.length||!newCards.length||!restoreStudyCheckpoint('products',value,oldPool,studySelectionKey(oldPool,'products')))return null;
+  const next={...value,key,remaining:[...value.remaining,...newCards.map(card=>card.id)]};
+  return restoreStudyCheckpoint('products',next,pool,key)?next:null;
+}
+
 // Known additive style guide: recover only the exact old Spirit All pool.
 function migrateAdditiveStyleCheckpoint(value,pool,key){
   if(!validStudyCheckpoint(value)||value.key===key||state.family!=='Spirit'||state.category!=='All')return null;
@@ -2126,6 +2140,9 @@ function syncStudySelection(results,navigationCounts) {
     if(paused.key===key&&!restoreStudyCheckpoint(mode,paused,pools[mode],key))pausedStudyRounds.delete(slot);
     else if(mode==='terms'){
       const migrated=migrateAdditiveTermCheckpoint(paused,pools[mode],key);
+      if(migrated){pausedStudyRounds.set(slot,migrated);migratedCheckpoint=true;}
+    }else if(mode==='products'){
+      const migrated=migrateAdditiveProductCheckpoint(paused,pools[mode],key);
       if(migrated){pausedStudyRounds.set(slot,migrated);migratedCheckpoint=true;}
     }else if(mode==='style'){
       const migrated=migrateAdditiveStyleCheckpoint(paused,pools[mode],key);

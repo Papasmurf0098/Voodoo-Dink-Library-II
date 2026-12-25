@@ -1,6 +1,9 @@
 # Voodoo Drink Library · actionable backlog
 
-## Candidate 256–258
+## Candidate 259–262
+Three source-qualified ingredient brand examples, exact original links, date/evidence scope, additive product study recovery and early conditional badge. Targeted tests passed after changed counts; full validation pending.
+
+## Verified 256–258
 Source-dated service windows, recipe-aware pairing wording and direct menu-section context. Four targeted tests passed; full validation pending.
 
 ## Verified 254–255
@@ -60,7 +63,7 @@ Private label-check follow-up group using existing Saved/backup controls. Storag
 ## Verified 222–224
 Direct Training mode and exact prospective count; equal-set comparison scope preservation and efficient membership filtering. Actual narrow comparison and training search/return, 610 tests, CI and Pages verified.
 
-Status: 255 rounds deployed; 680 tests and actual seasonal pairing workflow passed. See [NEXT_SESSION](NEXT_SESSION.md) for exact checkpoint.
+Status: 258 rounds deployed; 684 tests and actual narrow service context workflow passed. See [NEXT_SESSION](NEXT_SESSION.md) for exact checkpoint.
 
 | Priority | Opportunity | Acceptance / risk |
 |---|---|---|
