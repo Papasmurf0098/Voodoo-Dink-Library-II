@@ -273,3 +273,92 @@ export function getRecipeContrast(entry) {
   return {kind:record.kind,menu:record.menu,training,confirm:record.confirm,
     page:sheet.page,href:sheet.href,menuUrl:'https://voodoobayou.com/menu/',checkedAt:'2026-12-23'};
 }
+
+// These are supplementary product references tied to exact recorded recipe
+// lines. They are not independent menu entries, tasting notes for the mixed
+// cocktail, or additions to the reviewed catalog/availability counts.
+const supplementalProducts = {
+  'brugal-1888':{
+    name:'Brugal 1888',kind:'Double-aged Dominican rum',
+    notes:'Rounded palate with toffee, vanilla, peach, cocoa and clove; dried fruit and cinnamon on the nose. This describes the uninfused reference rum.',
+    sourceUrl:'https://www.brugal-rum.com/sites/g/files/jrulke206/files/2020-11/Brugal%201888_The%20Wonder%20of%20Home%20Bartending_Cocktail%20Book_0.pdf#page=4',
+    sourceLabel:'Producer tasting guide (2020, p. 4)',
+  },
+  'bulleit-bourbon':{
+    name:'Bulleit Bourbon',kind:'Kentucky straight bourbon',
+    notes:'Maple, oak, nutmeg and a little toffee on the palate; woody, smoky aromas with spice.',
+    sourceUrl:'https://www.bulleit.com/whiskeys/bulleit-bourbon',sourceLabel:'Producer reference',
+  },
+  'papas-pilar-blonde':{
+    name:"Papa’s Pilar Blonde Rum",kind:'Blended blonde rum',
+    notes:'The producer describes a creamy texture, with citrus, almond, apricot and butterscotch on the nose. The standard expression is a reference, not verification of a venue barrel.',
+    sourceUrl:'https://www.papaspilar.com/pages/papas-rum',
+    sourceLabel:'Producer rum guide',additionalSource:'https://www.papaspilar.com/products/papas-pilar-blonde-rum',
+  },
+  'caffe-borghetti':{
+    name:'Caffè Borghetti',kind:'Espresso coffee liqueur',
+    notes:'Sweet, soft palate with an espresso finish; intense coffee aroma. Made with Arabica and Robusta coffee.',
+    sourceUrl:'https://www.brancadistillerie.com/en/product/caffe-borghetti-2/',sourceLabel:'Producer reference',
+  },
+  'tempus-fugit-cacao':{
+    name:'Tempus Fugit Crème de Cacao',kind:'Cacao liqueur',
+    notes:'Sweet, rich chocolate character with buttery cocoa at entry and powdered cocoa and vanilla on the nose.',
+    sourceUrl:'https://www.tempusfugitspirits.com/products/creme-de-cacao/',sourceLabel:'Producer-published tasting notes',
+  },
+  'tempus-fugit-menthe':{
+    name:'Tempus Fugit Crème de Menthe Glaciale',kind:'Mint liqueur',
+    notes:'Sweet and viscous, with an intense mint palate and fresh, herbal peppermint aroma.',
+    sourceUrl:'https://www.tempusfugitspirits.com/products/creme-de-menthe-glaciale/',sourceLabel:'Producer-published tasting notes',
+  },
+  'chareau-aloe':{
+    name:'Chareau Aloe Liqueur',kind:'Aloe and botanical liqueur',
+    notes:'Ingredient reference: aloe, cucumber, lemon peel, muskmelon and spearmint, with eau de vie, sugar and water. The maker describes it as light and refreshing.',
+    sourceUrl:'https://chareau.us/products/chareau',sourceLabel:'Producer ingredients (not a staged tasting)',
+  },
+  'carpano-bianco':{
+    name:'Carpano Bianco',kind:'White vermouth',
+    notes:'Soft, velvety entry with wine-like character and mineral tones; fresh citrus, tropical fruit, cocoa and almond in the bouquet.',
+    sourceUrl:'https://carpano.com/en/prodotto/carpano-bianco-2/',sourceLabel:'Producer reference',
+  },
+  'hoodoo-chicory':{
+    name:'Hoodoo Chicory Liqueur',kind:'Chicory liqueur',
+    notes:'Roasty walnut, dark chicory and espresso notes; sweet, rounded, medium-to-full body.',
+    sourceUrl:'https://catheaddistillery.com/shop-spirits/hoodoo-chicory-liqueur/',sourceLabel:'Producer reference',
+  },
+  'ancho-reyes-verde':{
+    name:'Ancho Reyes Verde',kind:'Green poblano chile liqueur',
+    notes:'The producer describes a fresh, bright chile character with warmth; made from green poblanos that are fire-roasted. No measured heat level.',
+    sourceUrl:'https://www.anchoreyes.com/products/ancho-reyes-verde/',sourceLabel:'Producer reference',
+  },
+};
+
+// Exact recipe id, product reference key, optional catalog ingredient line,
+// original training page and entire original ingredient line. No brand-only
+// matching: generic menu cacao, mint, aloe and unspecified Ancho Reyes do not
+// identify a particular product. A training-only line stays training-only.
+const supplementalIngredientRows = [
+  ['the-mixtress','brugal-1888','Brugal 1888',10,'1.5 oz Brugal 1888 Hibiscus infused'],
+  ['voodoo-child','bulleit-bourbon','Bulleit Bourbon',28,'1.75 oz Bulleit Bourbon'],
+  ['frozen-hurricane','papas-pilar-blonde',"Papa's Pilar Blonde Rum",17,'Papa’s Pilar Blonde'],
+  ['turbo-lover-espresso-martini','caffe-borghetti','Borghetti',13,'0.5 Borghetti'],
+  ['the-big-lebowski','caffe-borghetti',null,23,'1.5 oz Borghetti'],
+  ['hooo-lawd','caffe-borghetti',null,24,'1 oz Borghetti'],
+  ['turbo-lover-espresso-martini','tempus-fugit-cacao',null,13,'0.5 oz Creme de Cacao (Tempus F)'],
+  ['grasshopper','tempus-fugit-cacao',null,25,'1.5 oz Tempus Fugit Crème de Cacao'],
+  ['grasshopper','tempus-fugit-menthe',null,25,'1.5 oz Tempus Fugit Crème de Menthe'],
+  ['verdita','chareau-aloe',null,3,'.25 oz Chareau Aloe Liqueur'],
+  ['verdita','carpano-bianco','Carpano Bianco',3,'.25 oz Carpano Bianco Vermouth'],
+  ['espresso-old-fashioned','hoodoo-chicory',null,2,'.5 oz Hoodoo Chicory Liqueur'],
+  ['snake-oil-saloon','ancho-reyes-verde',null,11,'0.50 oz Ancho Reyes Verde'],
+];
+
+export function getSupplementalIngredientNotes(entry) {
+  if(entry?.family!=='Cocktail')return [];
+  const sheet=getBuildSheet(entry);
+  return supplementalIngredientRows.flatMap(([recipeId,id,catalogLine,page,trainingLine])=>{
+    if(recipeId!==entry.id||sheet?.page!==page||!sheet.text?.ingredients.includes(trainingLine))return [];
+    return [{recipeId,product:{id,...supplementalProducts[id],checkedAt:'2026-12-24'},
+      catalogLine:catalogLine&&entry.ingredients?.includes(catalogLine)?catalogLine:null,
+      page,trainingLine,href:sheet.href}];
+  });
+}

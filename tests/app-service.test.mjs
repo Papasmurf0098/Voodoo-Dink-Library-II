@@ -1175,3 +1175,67 @@ test('compact search-mode group makes broad scope explicit and preserves every r
     assert.equal(ui.$('#resultCount').textContent,broad);
   }finally{ui.close();}
 });
+
+test('recipe-only ingredient notes are a compact optional disclosure with separate source lines and unchanged catalog',async()=>{
+  const ui=await mount('?drink=turbo-lover-espresso-martini');
+  try{
+    const notes=ui.$('#profileIngredientNotes');
+    assert.ok(notes);
+    assert.equal(notes.open,false);
+    assert.match(notes.querySelector('summary').textContent,/Ingredient product notes.*2/);
+    notes.open=true;
+    assert.match(notes.textContent,/not separate menu listings or confirmation of current bottles/i);
+    const borghetti=notes.querySelector('[data-product-note="caffe-borghetti"]');
+    assert.match(borghetti.textContent,/Recorded ingredient: Borghetti/);
+    assert.match(borghetti.textContent,/Original training page 13: 0.5 Borghetti/);
+    assert.match(borghetti.textContent,/espresso/i);
+    assert.match(borghetti.querySelector('a').href,/brancadistillerie\.com/);
+    const cacao=notes.querySelector('[data-product-note="tempus-fugit-cacao"]');
+    assert.doesNotMatch(cacao.textContent,/Recorded ingredient:/);
+    assert.match(cacao.textContent,/Original training page 13: 0.5 oz Creme de Cacao \(Tempus F\)/);
+    assert.equal(ui.$('#profileIngredients [data-drink-id="tempus-fugit-cacao"]'),null);
+    assert.equal(ui.$('#profileIngredients [data-drink-id="ketel-one-vodka"]')!==null,true);
+    ui.click('#profileIngredients [data-drink-id="ketel-one-vodka"]');
+    ui.click('[data-action="previous-profile"]');
+    await until(()=>ui.$('#profileTitle').textContent==='Turbo Lover Espresso Martini');
+    assert.equal(ui.$('#profileIngredientNotes').open,true);
+  }finally{ui.close();}
+  const snake=await mount('?drink=snake-oil-saloon');
+  try{
+    assert.match(snake.$('#profileIngredientNotes').textContent,/Original training page 11: 0.50 oz Ancho Reyes Verde/);
+    assert.doesNotMatch(snake.$('#profileIngredientNotes').textContent,/Recorded ingredient: Ancho Reyes/);
+    assert.match(snake.$('#profileIngredients').textContent,/Ancho Reyes/);
+  }finally{snake.close();}
+});
+
+test('training and section chooser jump directly to the single ingredient notes disclosure without changing routes or study content',async()=>{
+  const ui=await mount('?drink=grasshopper');
+  try{
+    const url=ui.win.location.href;
+    const disclosure=ui.$('#profileIngredientNotes');
+    const chooser=ui.$('#profileSections');chooser.open=true;
+    assert.equal(chooser.querySelectorAll('[data-profile-section="profileIngredientNotes"]').length,1);
+    ui.click('#profileSections [data-profile-section="profileIngredientNotes"]');
+    assert.equal(chooser.open,false);
+    assert.equal(disclosure.open,true);
+    assert.equal(ui.win.document.activeElement,disclosure);
+    assert.equal(ui.win.location.href,url);
+    disclosure.open=false;
+    const training=ui.$('#profileTraining');training.open=true;
+    const direct=training.querySelector('[data-training-field="ingredients"] [data-profile-section="profileIngredientNotes"]');
+    assert.ok(direct);
+    assert.match(direct.textContent,/2 ingredient product notes/i);
+    direct.click();
+    assert.equal(disclosure.open,true);
+    assert.equal(training.open,true);
+    assert.equal(ui.win.document.activeElement,disclosure);
+    assert.equal(ui.win.location.href,url);
+    assert.equal(ui.win.document.querySelectorAll('#profileIngredientNotes').length,1);
+    assert.equal(ui.$('#profileCompare [data-profile-section="profileIngredientNotes"]'),null);
+  }finally{ui.close();}
+  const unrelated=await mount('?drink=saint-vallencourt');
+  try{
+    assert.equal(unrelated.$('[data-profile-section="profileIngredientNotes"]'),null);
+    assert.equal(unrelated.$('#profileIngredientNotes'),null);
+  }finally{unrelated.close();}
+});

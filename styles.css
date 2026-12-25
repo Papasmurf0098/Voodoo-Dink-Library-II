@@ -881,3 +881,13 @@ body { background-color: var(--obsidian); }
 
 /* A historical menu link may refer to a different dish, never a recipe alias. */
 .selected-dish .legacy-dish-note, .service-pairings .legacy-dish-note { display: block; color: var(--gold); font-size: .875rem; line-height: 1.45; margin: 6px 0; overflow-wrap: anywhere; }
+
+/* Optional ingredient-only product notes: no added controls on catalog cards. */
+.ingredient-product-notes > summary { min-height: 44px; display: list-item; align-content: center; padding: 7px 0; color: var(--gold); cursor: pointer; overflow-wrap: anywhere; }
+.ingredient-product-notes article { padding: 10px; min-width: 0; border: 1px solid var(--line); border-radius: 10px; overflow-wrap: anywhere; }
+.ingredient-product-notes article > small { color: var(--green); }
+.ingredient-product-notes article p { margin: 8px 0; }
+.ingredient-product-notes article .ingredient-note-evidence { font-size: .8rem; line-height: 1.5; }
+.ingredient-product-notes article .ingredient-note-evidence a { color: var(--gold); text-decoration: underline; text-underline-offset: 2px; }
+.training-product-note-jump { display: block; min-height: 44px; max-width: 100%; padding: 8px 12px; margin: 10px 0; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); background: #71449d26; overflow-wrap: anywhere; text-align: left; }
+.training-product-note-jump:hover { border-color: var(--gold); }

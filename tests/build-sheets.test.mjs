@@ -77,3 +77,35 @@ test('six reviewed recipe contrasts use exact original training lines and separa
   assert.equal(getRecipeContrast({family:'Whiskey',id:'the-big-lebowski',menu:{status:'listed'}}),null);
   assert.equal(getRecipeContrast({family:'Cocktail',id:'the-big-lebowski',menu:{status:'not-found'}}),null);
 });
+
+test('supplemental ingredient notes are exact source-scoped references, not catalog profiles or inferred brands',async()=>{
+  const {getSupplementalIngredientNotes}=await import('../js/build-sheets.js');
+  const {readFileSync}=await import('node:fs');
+  const entries=JSON.parse(readFileSync(new URL('../data/drinks.json',import.meta.url),'utf8')).entries;
+  const get=id=>entries.find(e=>e.id===id);
+  const all=entries.flatMap(e=>getSupplementalIngredientNotes(e));
+  assert.equal(new Set(all.map(n=>n.product.id)).size,10);
+  assert.equal(all.length,13);
+  assert.equal(all.filter(n=>n.catalogLine).length,5);
+  assert.equal(all.filter(n=>n.trainingLine).length,13);
+  for(const row of all){
+    assert.match(row.product.sourceUrl,/^https:\/\//);
+    assert.ok(row.product.notes.length);
+    assert.equal(row.product.checkedAt,'2026-12-24');
+    assert.ok(!entries.some(e=>e.id===row.product.id));
+    const sheet=getBuildSheet(get(row.recipeId));
+    assert.equal(sheet.page,row.page);
+    assert.ok(sheet.text.ingredients.includes(row.trainingLine));
+    if(row.catalogLine)assert.ok(get(row.recipeId).ingredients.includes(row.catalogLine));
+  }
+  const snake=getSupplementalIngredientNotes(get('snake-oil-saloon'));
+  assert.equal(snake[0].product.name,'Ancho Reyes Verde');
+  assert.equal(snake[0].catalogLine,null);
+  const grass=getSupplementalIngredientNotes(get('grasshopper'));
+  assert.equal(grass.length,2);
+  assert.ok(grass.every(n=>n.catalogLine===null));
+  const bully=getSupplementalIngredientNotes({...get('voodoo-child'),ingredients:['Bulleit Rye']});
+  assert.equal(bully[0].catalogLine,null);
+  assert.equal(getSupplementalIngredientNotes({...get('the-mixtress'),family:'Spirit'}).length,0);
+  assert.equal(getSupplementalIngredientNotes(get('the-grinch')).length,0);
+});
