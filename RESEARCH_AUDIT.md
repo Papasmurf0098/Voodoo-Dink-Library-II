@@ -1,5 +1,10 @@
 # Current audit status · December 24, 2026 (published)
 
+## Cycle 111 · exact menu-only mixer and vodka references
+
+[Retrieved venue menu](https://voodoobayou.com/menu/) Dec24 ET explicitly names Charleston Fresh & Veggie in Shakey’s, Irvine Vodka and Zing Zang Bloody Mary Mix in Endless; all three exact recorded ingredients already exist but no independent product profile (normalized IDs/names checked). [Charleston producer ingredient/label page](https://www.charlestonmix.com/ingredients) lists vegetable/tomato base, cider vinegar, herbs and peppercorn and fish (anchovies); no vegetarian/gluten-free/allergen clearance. Original Shakey p21 only names Charleston Bloody Mary Mix, not variant; no new training association. [Irvine producer](https://www.irvinespirits.com/spirits), [distillery](https://boardroomspirits.com/product/irvines-vodka/): neutral aroma, mildly sweet finish, corn. [Zing Zang producer ingredients](https://zingzang.com/products/bloody-mary-mix/): tomato, vegetable juices, Worcestershire seasoning, pepper, package-specific variants/formulations require label confirmation. Endless has no mapped original PDF. Three menu-only product notes, no training page/title/link or current bottle claim.
+
+
 ## Cycle 107 · exact menu-section placements
 
 [Venue menu](https://voodoobayou.com/menu/), retrieved December 24 ET: the source lists 12 named profiles in Cocktails, four Spirit Forward, two Frozen Cocktails, seven brunch (two Brunch Cocktails, three Bottomless, two Bubbles), five After-Dinner Drinks, eight happy-hour named cocktail/Old Fashions. Fortunate Son spelling differs in happy-hour heading but exact full name is in Spirit Forward; High Noon bucket not mapped to catalog’s single Black Cherry product. 30 distinct listed cocktails, 38 affiliations, four historical excluded. No stock, price, hour or promotion guarantee; do not map generic spirits, bucket or ambiguous daily special to a specific profile.

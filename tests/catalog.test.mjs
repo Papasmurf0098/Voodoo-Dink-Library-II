@@ -933,3 +933,15 @@ test('prospective menu-section counts ignore only their own selection and other 
     for(const strengthScope of ['','reference','unconfirmed'])assert.equal(counts.strengths.get(strengthScope)||0,filterCatalog(entries,{...state,strengthScope}).length);
   }
 });
+
+test('menu-only product lookups are excluded from original training scope and generic ingredient style queries',async()=>{
+  const {findSupplementalProductMatches}=await import('../js/catalog.js');
+  const {buildSupplementalRecipeReferences}=await import('../js/build-sheets.js');
+  const index=buildSupplementalRecipeReferences(entries);
+  for(const [query,expected] of [['Charleston Fresh Veggie','shakeys-cajun-bloody-mary'],['Irvine Vodka','endless-bloody-mary'],['Zing Zang Bloody Mary Mix','endless-bloody-mary']]){
+    assert.deepEqual([...findSupplementalProductMatches(index,query).keys()],[expected]);
+    assert.equal(findSupplementalProductMatches(index,query,{trainingOnly:true}).size,0);
+  }
+  for(const query of ['Bloody Mary Mix','vodka','Fresh Veggie','Mary'])assert.equal(findSupplementalProductMatches(index,query).size,0,query);
+  assert.equal(findSupplementalProductMatches(index,'Caffè Borghetti',{trainingOnly:true}).size,3);
+});

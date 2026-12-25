@@ -687,12 +687,15 @@ function handleClick(event) {
   const sectionLink = event.target.closest('[data-profile-section]');
   if (sectionLink) {
     const section = elements.profilePanel.querySelector('#' + sectionLink.dataset.profileSection);
-    if (section) {
+    if (section && sectionLink.isConnected) {
+      const noteId=sectionLink.dataset.profileNote;
+      const target=noteId?[...section.querySelectorAll('[data-product-note]')].find(node=>node.dataset.productNote===noteId):section;
+      if(!target)return;
       const chooser = sectionLink.closest('#profileSections');
       if (chooser) chooser.open = false;
       if (section.tagName === 'DETAILS') section.open = true;
-      section.scrollIntoView?.({ block: 'start', behavior: 'instant' });
-      section.focus({ preventScroll: true });
+      target.scrollIntoView?.({ block: 'start', behavior: 'instant' });
+      target.focus({ preventScroll: true });
     }
     return;
   }
@@ -952,11 +955,20 @@ function handleClick(event) {
   } else if (action === 'compare-clear') {
     clearComparison();
   } else if (action === 'return-pairing-profile') {
-    if (!profileBackPending && !state.selectedId && pairingReturnEntry() && !actionTarget.hidden) {
+    if (!profileBackPending && !state.selectedId && explorationReturnEntry() && !actionTarget.hidden) {
       profileBackPending=true;
       cancelSearch();
       history.back();
     }
+  } else if (action === 'browse-menu-section') {
+    const origin=state.entries.find(entry=>entry.id===state.selectedId);
+    const section=actionTarget.dataset.section;
+    if(!origin||studyRound||!actionTarget.isConnected||profileBackPending||closingProfile||!getCocktailMenuSections(origin).includes(section))return;
+    rememberProfilePosition(actionTarget);
+    flushProfilePosition();
+    Object.assign(state,FILTER_DEFAULTS,{family:'Cocktail',menuSection:section,scope:'all',selectedId:null,visible:PAGE_STEP,pendingDish:'',savedGroup:'',scrollY:0});
+    syncUrl({push:true,depth:0,sectionReturn:{id:origin.id,section}});
+    renderAll();focusSearchResults();
   } else if (action === 'pair-dish') {
     const origin=state.entries.find(entry=>entry.id===state.selectedId);
     const dishId=actionTarget.dataset.dish;
@@ -1150,9 +1162,16 @@ function renderAll({ fromHistory = false } = {}) {
   }
 }
 
-function pairingReturnEntry() {
-  const origin=history.state?.voodoo?.pairingReturn;
-  if(state.selectedId || !origin || origin.dish!==state.dish) return null;
+function explorationReturnEntry() {
+  if(state.selectedId)return null;
+  const snapshot=history.state?.voodoo;
+  const section=snapshot?.sectionReturn;
+  if(section?.section===state.menuSection&&section?.id){
+    const entry=state.entries.find(item=>item.id===section.id);
+    if(getCocktailMenuSections(entry).includes(section.section))return entry;
+  }
+  const origin=snapshot?.pairingReturn;
+  if(!origin||origin.dish!==state.dish)return null;
   return state.entries.find(entry=>entry.id===origin.id && entry.pairings?.restaurant?.some(pair=>pair.dishId===origin.dish)) || null;
 }
 
@@ -1213,7 +1232,7 @@ function renderLibrary() {
   dishDetail.hidden = !dish;
   dishDetail.innerHTML = dish ? `<strong>${escapeHtml(dish.name)}</strong>${legacyDishNotice(dish)}<p>${escapeHtml(dish.components)}</p><small>${escapeHtml(dish.service)} · Menu checked ${escapeHtml(dish.checkedAt)} · ${dishSuggestionCount(dish.id)} in full library</small>` : '';
   const pairingReturn=document.querySelector('[data-action="return-pairing-profile"]');
-  const origin=pairingReturnEntry();
+  const origin=explorationReturnEntry();
   pairingReturn.hidden=!origin;
   const returnLabel=origin?'Return to '+origin.name:'';
   if(pairingReturn.querySelector('span').textContent!==returnLabel)pairingReturn.querySelector('span').textContent=returnLabel;
@@ -1405,6 +1424,9 @@ function supplementalRecipeStatus(row) {
   if(row.menuStatus==='listed')return row.seasonal?'Seasonal menu listing':'Menu listed';
   return row.menuStatus==='not-found'?'Historical reference':'Menu status unconfirmed';
 }
+function supplementalEvidenceLine(row) {
+  return row.trainingLine?`Original training page ${row.page}: ${row.trainingLine}`:`Recorded menu ingredient: ${row.catalogLine}`;
+}
 function orderSupplementalRecipes(a,b) {
   return Number(b.menuStatus==='listed')-Number(a.menuStatus==='listed')||a.recipeName.localeCompare(b.recipeName);
 }
@@ -1431,9 +1453,9 @@ function renderSupplementalResults(navigationCounts,profileCount){
     return;
   }
   const markup=`<details><summary>Ingredient product notes · ${groups.size} ${groups.size===1?'product':'products'}, ${count} recipe ${count===1?'reference':'references'}</summary>
-    <p class="service-scope">Separate named product notes in this selection, not part of the drink profile count. Original training lines do not confirm current recipes or bottles.</p>
+    <p class="service-scope">Separate named product notes in this selection, not part of the drink profile count. Original training and recorded menu references do not confirm current recipes or bottles.</p>
     ${[...groups.values()].sort((a,b)=>a[0].product.name.localeCompare(b[0].product.name)).map(rows=>`<section><h3>${escapeHtml(rows[0].product.name)}</h3><div>
-      ${rows.sort(orderSupplementalRecipes).map(row=>`<button type="button" class="ingredient-reference-link supplemental-result-link" data-drink-id="${escapeAttribute(row.recipeId)}" data-ingredient-note-jump="${escapeAttribute(row.product.id)}" aria-label="Open ${escapeAttribute(row.recipeName)}: ${escapeAttribute(row.product.name)} product note · ${supplementalRecipeStatus(row)}"><strong>${escapeHtml(row.recipeName)}</strong><small>${supplementalRecipeStatus(row)} · Original training page ${row.page}: ${escapeHtml(row.trainingLine)} ↗</small></button>`).join('')}
+      ${rows.sort(orderSupplementalRecipes).map(row=>`<button type="button" class="ingredient-reference-link supplemental-result-link" data-drink-id="${escapeAttribute(row.recipeId)}" data-ingredient-note-jump="${escapeAttribute(row.product.id)}" aria-label="Open ${escapeAttribute(row.recipeName)}: ${escapeAttribute(row.product.name)} product note · ${supplementalRecipeStatus(row)}"><strong>${escapeHtml(row.recipeName)}</strong><small>${supplementalRecipeStatus(row)} · ${escapeHtml(supplementalEvidenceLine(row))} ↗</small></button>`).join('')}
     </div></section>`).join('')}
   </details>`;
   if(renderedSupplementalMarkup!==markup||!panel.firstChild){
@@ -2304,7 +2326,9 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
         ? [...elements.profilePanel.querySelectorAll('.related-card,.ingredient-reference-link')].find(button=>button.dataset.drinkId===position.relatedFocus) : null;
       const pairingTrigger=position?.selectedId===id && position.pairingFocus
         ? [...elements.profilePanel.querySelectorAll('.pairing-explore:not(:disabled)')].find(button=>button.dataset.dish===position.pairingFocus) : null;
-      (restored || referenceTrigger || relatedTrigger || pairingTrigger || elements.profilePanel.querySelector('.profile-back'))?.focus({ preventScroll: true });
+      const sectionTrigger=position?.selectedId===id&&position.sectionFocus
+        ? [...elements.profilePanel.querySelectorAll('[data-action="browse-menu-section"]')].find(button=>button.dataset.section===position.sectionFocus):null;
+      (restored || referenceTrigger || relatedTrigger || pairingTrigger || sectionTrigger || elements.profilePanel.querySelector('.profile-back'))?.focus({ preventScroll: true });
     }
   });
   updateFavoriteUI();
@@ -2533,7 +2557,7 @@ function activeSavedGroup() {
 function getFiltered(navigationCounts = null) {
   const group = state.scope === 'favorites' ? activeSavedGroup() : null;
   const members = group ? new Set(group.ids) : null;
-  if(navigationCounts)navigationCounts.supplementalCandidates=(!state.tastingOnly&&(!state.trainingOnly||!state.trainingField||state.trainingField==='ingredients')&&!state.pendingDish)?findSupplementalProductMatches(supplementalRecipeReferences,state.query):new Map();
+  if(navigationCounts)navigationCounts.supplementalCandidates=(!state.tastingOnly&&(!state.trainingOnly||!state.trainingField||state.trainingField==='ingredients')&&!state.pendingDish)?findSupplementalProductMatches(supplementalRecipeReferences,state.query,{trainingOnly:state.trainingOnly}):new Map();
   const filtered = filterCatalog(state.entries, state, {navigationCounts,members});
   if (state.scope === 'recent') {
     const order = new Map(state.recent.map((id, index) => [id, index]));
@@ -2598,6 +2622,7 @@ function rememberProfilePosition(trigger) {
     relatedFocus:active?.matches?.('.related-card') ? active.dataset.drinkId : '',
     referenceFocus:active?.matches?.('.ingredient-reference-link') ? active.dataset.referenceSource+'|'+active.dataset.drinkId : '',
     pairingFocus:active?.dataset?.action==='pair-dish' ? active.dataset.dish : '',
+    sectionFocus:active?.dataset?.action==='browse-menu-section' ? active.dataset.section : '',
   };
   const key=snapshot.profileKey;
   profilePositions.delete(key);
@@ -2623,7 +2648,7 @@ function hydrateFromUrl({ initial = false } = {}) {
   returnOrigin = snapshot?.returnOrigin || null;
 }
 
-function syncUrl({ push = false, depth, parentProfileId, pairingReturn } = {}) {
+function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionReturn } = {}) {
   const url = routeUrl(location.pathname, { ...state, dish: state.pendingDish || state.dish });
   if(push)flushProfilePosition();
   else cancelProfilePositionTimer();
@@ -2635,6 +2660,7 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn } = {}) {
     collectionCheckpoint:Boolean(!state.selectedId && !push && previous?.collectionCheckpoint===true && location.pathname+location.search===url),
     savedGroup: state.scope === 'favorites' ? state.savedGroup : '',
     pairingReturn: !state.selectedId ? (pairingReturn || (!push && previous?.pairingReturn?.dish === (state.pendingDish || state.dish) ? previous.pairingReturn : null)) : null,
+    sectionReturn:!state.selectedId?(sectionReturn||(!push&&previous?.sectionReturn?.section===state.menuSection?previous.sectionReturn:null)):null,
     parentProfileId: parentProfileId ?? (state.selectedId && previous?.selectedId === state.selectedId ? previous.parentProfileId || '' : ''),
     profileScroll: previous?.selectedId === state.selectedId ? previous?.profileScroll || 0 : 0,
     researchOpen: previous?.selectedId === state.selectedId ? Boolean(previous?.researchOpen) : false,
@@ -2651,6 +2677,7 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn } = {}) {
     relatedFocus: previous?.selectedId === state.selectedId ? previous?.relatedFocus || '' : '',
     referenceFocus: previous?.selectedId === state.selectedId ? previous?.referenceFocus || '' : '',
     pairingFocus: previous?.selectedId === state.selectedId ? previous?.pairingFocus || '' : '',
+    sectionFocus:previous?.selectedId===state.selectedId?previous?.sectionFocus||'':'',
     compareFocus: previous?.selectedId === state.selectedId ? previous?.compareFocus || '' : '',
   };
   history[push ? 'pushState' : 'replaceState']({ voodoo: snapshot }, '', url);
@@ -2975,7 +3002,7 @@ function trainingTechniqueMarkup(entry){
 function trainingReferenceMarkup(entry,sheet,linkProducts=false) {
   const contrast = getRecipeContrast(entry);
   const sections = TRAINING_REFERENCE_FIELDS;
-  const productNoteCount=linkProducts?getSupplementalIngredientNotes(entry).length:0;
+  const productNoteCount=linkProducts?getSupplementalIngredientNotes(entry).filter(row=>row.trainingLine).length:0;
   const termNoteCount=linkProducts?getIngredientTermNotes(entry).length:0;
   const techniques=linkProducts?getTrainingTechniqueNotes(entry):[];
   const fieldTechniqueCounts=Object.fromEntries(TRAINING_REFERENCE_FIELDS.map(([field])=>[field,techniques.filter(term=>term.lines.some(ref=>ref.field===field)).length]));
@@ -3102,20 +3129,28 @@ function profileIngredientMarkup(entry,recipe) {
   if(!entry.ingredients?.length)return '';
   const references=ingredientReferences.forward.get(entry.id)||[];
   const linkByLine=new Map(references.map(row=>[row.line,row]));
+  const notesByLine=new Map(getSupplementalIngredientNotes(entry).filter(row=>row.catalogLine).map(row=>[row.catalogLine,row.product]));
   const shown=new Set();
   const rows=entry.ingredients.map(line=>{
     const ref=linkByLine.get(line);
     const product=ref&&state.entries.find(item=>item.id===ref.productId);
-    if(!product||shown.has(product.id))return `<span>${escapeHtml(line)}</span>`;
+    if(!product||shown.has(product.id)){
+      const note=notesByLine.get(line);
+      if(note&&!shown.has(note.id)){
+        shown.add(note.id);
+        return `<button type="button" class="ingredient-note-button" data-profile-section="profileIngredientNotes" data-profile-note="${escapeAttribute(note.id)}" aria-label="Read ${escapeAttribute(note.name)} product note"><strong>${escapeHtml(line)}</strong><small>Product note ↓</small></button>`;
+      }
+      return `<span>${escapeHtml(line)}</span>`;
+    }
     shown.add(product.id);
     return `<button type="button" class="ingredient-reference-link" data-drink-id="${escapeAttribute(product.id)}" data-reference-source="catalog" data-reference-kind="${ref.kind}" aria-label="Open ${escapeAttribute(product.name)} library reference"><strong>${escapeHtml(line)}</strong><small>${ref.kind==='exact'?'Library reference ↗':'Name-level reference: '+escapeHtml(product.name)+' ↗'}</small></button>`;
   }).join('');
-  const ingredients=references.length
+  const ingredients=references.length||notesByLine.size
     ? `<div class="note-group"><small>${recipe?'Ingredients · menu / training reference':'Documented ingredients'}</small><div>${rows}</div></div>`
     : noteGroup(recipe ? 'Ingredients · menu / training reference' : 'Documented ingredients', entry.ingredients);
   return `<div id="profileIngredients" tabindex="-1" role="group" aria-label="Recorded ingredients" aria-describedby="profileIngredientScope">
       ${ingredients}
-      <p id="profileIngredientScope" class="service-scope">Recorded references may be incomplete or describe different versions. Not allergen verification.${references.length?' Linked names open separate library references, not a confirmation of the current recipe or bottle.':''}</p>
+      <p id="profileIngredientScope" class="service-scope">Recorded references may be incomplete or describe different versions. Not allergen verification.${references.length?' Linked names open separate library references, not a confirmation of the current recipe or bottle.':''}${notesByLine.size?' Product note buttons reveal the exact named ingredient reference in this profile.':''}</p>
     </div>`;
 }
 function trainingIngredientReferencesMarkup(entry) {
@@ -3153,7 +3188,7 @@ function supplementalRelatedRecipeMarkup(entry,product) {
   return `<div class="ingredient-note-related">
     <h4>Also recorded in</h4>
     <p class="service-scope">Original ingredient references, not a confirmed current recipe, bottle or stock.</p>
-    ${related.map(row=>`<button type="button" class="ingredient-reference-link" data-reference-source="supplemental:${escapeAttribute(product.id)}" data-drink-id="${escapeAttribute(row.recipeId)}" data-ingredient-note-jump="${escapeAttribute(product.id)}" aria-label="Open ${escapeAttribute(row.recipeName)}: ${escapeAttribute(product.name)} product note · ${supplementalRecipeStatus(row)}"><strong>${escapeHtml(row.recipeName)}</strong><small>${supplementalRecipeStatus(row)} · Original training page ${row.page}: ${escapeHtml(row.trainingLine)} ↗</small></button>`).join('')}
+    ${related.map(row=>`<button type="button" class="ingredient-reference-link" data-reference-source="supplemental:${escapeAttribute(product.id)}" data-drink-id="${escapeAttribute(row.recipeId)}" data-ingredient-note-jump="${escapeAttribute(product.id)}" aria-label="Open ${escapeAttribute(row.recipeName)}: ${escapeAttribute(product.name)} product note · ${supplementalRecipeStatus(row)}"><strong>${escapeHtml(row.recipeName)}</strong><small>${supplementalRecipeStatus(row)} · ${escapeHtml(supplementalEvidenceLine(row))} ↗</small></button>`).join('')}
   </div>`;
 }
 
@@ -3191,15 +3226,15 @@ function supplementalIngredientMarkup(entry) {
     <div>${refs.map(({product,catalogLine,page,trainingLine,href})=>`<article tabindex="-1" aria-label="${escapeAttribute(product.name)} ingredient product note" data-product-note="${escapeAttribute(product.id)}">
       <h3>${escapeHtml(product.name)}</h3><small>${escapeHtml(product.kind)}</small>
       <p>${escapeHtml(product.notes)}</p>
-      ${catalogLine?`<p class="ingredient-note-evidence">Recorded ingredient: ${escapeHtml(catalogLine)}</p>`:''}
-      <p class="ingredient-note-evidence">Original training page ${page}: ${escapeHtml(trainingLine)}</p>
+      ${catalogLine?`<p class="ingredient-note-evidence">Recorded ${trainingLine?'':'menu '}ingredient: ${escapeHtml(catalogLine)}</p>`:''}
+      ${trainingLine?`<p class="ingredient-note-evidence">Original training page ${page}: ${escapeHtml(trainingLine)}</p>`:''}
       ${product.menuContext?`<p class="ingredient-note-evidence">${escapeHtml(product.menuContext)}</p>`:''}
       <p class="ingredient-note-evidence">Source checked ${escapeHtml(product.checkedAt)}</p>
       <div class="ingredient-note-links" role="group" aria-label="Sources for ${escapeAttribute(product.name)}">
         <a href="${escapeAttribute(product.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttribute(product.sourceLabel)}: ${escapeAttribute(product.name)} (opens in new tab)">${escapeHtml(product.sourceLabel)} ↗</a>
         ${product.additionalSource?`<a href="${escapeAttribute(product.additionalSource)}" target="_blank" rel="noopener noreferrer" aria-label="Product details: ${escapeAttribute(product.name)} (opens in new tab)">Product details ↗</a>`:''}
         ${product.menuContext?`<a href="https://voodoobayou.com/menu/" target="_blank" rel="noopener noreferrer" aria-label="Menu reference for ${escapeAttribute(product.name)} (opens in new tab)">Menu ↗</a>`:''}
-        <a href="${escapeAttribute(href)}" target="_blank" rel="noopener noreferrer" aria-label="Original PDF: ${escapeAttribute(entry.name)} (opens in new tab)">Original PDF ↗</a>
+        ${href?`<a href="${escapeAttribute(href)}" target="_blank" rel="noopener noreferrer" aria-label="Original PDF: ${escapeAttribute(entry.name)} (opens in new tab)">Original PDF ↗</a>`:''}
       </div>
       ${supplementalRelatedRecipeMarkup(entry,product)}
     </article>`).join('')}${ingredientTermMarkup(entry,terms)}</div>
@@ -3226,6 +3261,7 @@ function cocktailMenuSectionMarkup(entry) {
   return `<div id="profileMenuSections" class="service-menu-sections">
     <p class="service-scope"><strong>Menu sections:</strong> ${sections.map(id=>escapeHtml(COCKTAIL_MENU_SECTIONS[id])).join(' · ')}. Checked ${COCKTAIL_MENU_SECTIONS_CHECKED_AT}; not confirmation of stock or current service.</p>
     <a class="training-source-link" href="https://voodoobayou.com/menu/" target="_blank" rel="noopener noreferrer" aria-label="Venue menu section reference (opens in new tab)">Venue menu ↗</a>
+    ${studyRound?'':`<div class="menu-section-browse" aria-label="Browse documented cocktail menu sections">${sections.map(id=>`<button type="button" class="text-button menu-section-link" data-action="browse-menu-section" data-section="${id}">Browse ${escapeHtml(COCKTAIL_MENU_SECTIONS[id])} ↗</button>`).join('')}</div>`}
   </div>`;
 }
 

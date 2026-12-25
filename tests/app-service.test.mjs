@@ -1632,3 +1632,122 @@ test('cocktail menu section filter scopes search, persists across profile return
     assert.equal(new URL(ui.win.location.href).searchParams.has('menuSection'),false);
   }finally{ui.close();}
 });
+
+test('direct menu-section browsing returns to the exact origin profile, reading position and prior search',async()=>{
+  const ui=await mount('?q=Hooo+Lawd');
+  try{
+    const first=ui.$('.card-open');first.click();await pause();
+    const originURL=ui.win.location.href;
+    const target=ui.$('[data-action="browse-menu-section"][data-section="after-dinner"]');
+    assert.ok(target);
+    ui.$('.profile-scroll').scrollTop=521;
+    target.click();
+    const ret=ui.$('[data-action="return-pairing-profile"]');
+    assert.equal(ret.hidden,false);
+    assert.match(ret.textContent,/Hooo Lawd/);
+    assert.equal(ui.$('#resultCount').textContent,'5 profiles');
+    assert.equal(new URL(ui.win.location.href).searchParams.get('menuSection'),'after-dinner');
+    assert.equal(new URL(ui.win.location.href).searchParams.has('q'),false);
+    ui.click('.card-open[data-drink-id="grasshopper"]');
+    ui.click('.profile-back');
+    await until(()=>ui.$('#profileLayer').getAttribute('aria-hidden')==='true');
+    assert.equal(ret.hidden,false);
+    ret.click();
+    await until(()=>ui.$('#profileTitle').textContent==='Hooo Lawd');
+    await until(()=>ui.win.document.activeElement.dataset.action==='browse-menu-section');
+    assert.equal(ui.win.document.activeElement.dataset.section,'after-dinner');
+    assert.equal(ui.$('.profile-scroll').scrollTop,521);
+    assert.equal(ui.win.location.href,originURL);
+    ui.click('.profile-back');
+    await until(()=>ui.$('#profileLayer').getAttribute('aria-hidden')==='true');
+    assert.equal(ui.$('#searchInput').value,'Hooo Lawd');
+    await until(()=>ui.win.document.activeElement.dataset.drinkId==='hooo-lawd');
+  }finally{ui.close();}
+});
+
+test('menu section exploration validates direct links and clears contextual return when section is changed',async()=>{
+  const ui=await mount('?drink=frozen-bourbon-milk-punch');
+  try{
+    const controls=[...ui.win.document.querySelectorAll('[data-action="browse-menu-section"]')];
+    assert.deepEqual(controls.map(e=>e.dataset.section),['frozen','after-dinner','happy-hour']);
+    const link=controls[0];link.dataset.section='brunch';link.click();
+    assert.equal(ui.$('#profileTitle').textContent,'Frozen Bourbon Milk Punch');
+    controls[1].click();
+    assert.equal(ui.$('[data-action="return-pairing-profile"]').hidden,false);
+    const select=ui.$('#menuSectionSelect');select.value='brunch';select.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
+    assert.equal(ui.$('[data-action="return-pairing-profile"]').hidden,true);
+    assert.equal(ui.$('#resultCount').textContent,'7 profiles');
+  }finally{ui.close();}
+});
+
+test('a multi-section profile restores the exact activated menu-section button rather than the first one',async()=>{
+  const ui=await mount('?drink=frozen-bourbon-milk-punch');
+  try{
+    ui.click('[data-action="browse-menu-section"][data-section="happy-hour"]');
+    ui.click('[data-action="return-pairing-profile"]');
+    await until(()=>ui.$('#profileLayer').getAttribute('aria-hidden')==='false');
+    await until(()=>ui.win.document.activeElement.dataset.action==='browse-menu-section');
+    assert.equal(ui.win.document.activeElement.dataset.section,'happy-hour');
+  }finally{ui.close();}
+});
+
+test('menu-only named product results and source notes do not invent a training page or PDF',async()=>{
+  const ui=await mount('?q=Irvine+Vodka');
+  try{
+    const panel=ui.$('#supplementalProductResults');
+    assert.equal(panel.hidden,false);
+    panel.querySelector('details').open=true;
+    assert.match(panel.textContent,/Recorded menu ingredient: Irvine Vodka/);
+    assert.doesNotMatch(panel.textContent,/Original training page/);
+    ui.click('#supplementalProductResults [data-ingredient-note-jump="irvines-vodka"]');
+    const note=ui.$('[data-product-note="irvines-vodka"]');
+    assert.match(note.textContent,/Recorded menu ingredient: Irvine Vodka/);
+    assert.doesNotMatch(note.textContent,/Original training page|null|undefined/);
+    assert.deepEqual([...note.querySelectorAll('a')].map(a=>a.href),['https://www.irvinespirits.com/spirits','https://boardroomspirits.com/product/irvines-vodka/','https://voodoobayou.com/menu/']);
+    assert.equal(note.querySelector('a[href="https://voodoobayou.com/menu/"]')!==null,true);
+    assert.equal(note.querySelector('a[href$=".pdf"]'),null);
+    assert.equal(ui.$('#profileTraining'),null);
+    ui.click('.profile-back');
+    await until(()=>ui.$('#profileLayer').getAttribute('aria-hidden')==='true');
+    await until(()=>ui.win.document.activeElement.dataset.ingredientNoteJump==='irvines-vodka');
+  }finally{ui.close();}
+  const sh=await mount('?q=Charleston&training=1&trainingField=ingredients');
+  try{
+    assert.equal(sh.$('#supplementalProductResults').hidden,true);
+    sh.click('.card-open[data-drink-id="shakeys-cajun-bloody-mary"]');
+    assert.ok(sh.$('[data-product-note="charleston-fresh-veggie"]'));
+    assert.equal(sh.$('#profileTraining [data-profile-section="profileIngredientNotes"]'),null);
+    assert.match(sh.$('#profileTraining').textContent,/Top with Charleston Bloody Mary Mix/);
+  }finally{sh.close();}
+});
+
+test('exact recorded ingredient names jump to their own in-profile product note without opening a second drink',async()=>{
+  const ui=await mount('?drink=endless-bloody-mary');
+  try{
+    const url=ui.win.location.href;
+    const controls=[...ui.$('#profileIngredients').querySelectorAll('[data-profile-note]')];
+    assert.deepEqual(controls.map(e=>e.dataset.profileNote),['irvines-vodka','zing-zang-bloody-mary']);
+    assert.match(controls[0].textContent,/Irvine Vodka/);
+    assert.match(controls[1].textContent,/Zing Zang Bloody Mary Mix/);
+    assert.equal(ui.$('#profileIngredientNotes').open,false);
+    controls[1].click();
+    assert.equal(ui.$('#profileIngredientNotes').open,true);
+    assert.equal(ui.win.document.activeElement,ui.$('[data-product-note="zing-zang-bloody-mary"]'));
+    assert.equal(ui.win.location.href,url);
+    assert.equal(ui.$('#profileTitle').textContent,'Endless Bloody Mary');
+    controls[0].click();
+    assert.equal(ui.win.document.activeElement,ui.$('[data-product-note="irvines-vodka"]'));
+    assert.equal(ui.win.location.href,url);
+    assert.equal(ui.$('#profileIngredients [data-drink-id]'),null);
+  }finally{ui.close();}
+  const sh=await mount('?drink=shakeys-cajun-bloody-mary');
+  try{
+    assert.ok(sh.$('#profileIngredients [data-drink-id="grey-goose-vodka"]'));
+    const button=sh.$('#profileIngredients [data-profile-note="charleston-fresh-veggie"]');
+    assert.ok(button);
+    button.click();
+    assert.equal(sh.win.document.activeElement,sh.$('[data-product-note="charleston-fresh-veggie"]'));
+    assert.equal(sh.$('#profileTraining [data-profile-note]'),null);
+    assert.match(sh.$('#profileTraining').textContent,/Top with Charleston Bloody Mary Mix/);
+  }finally{sh.close();}
+});

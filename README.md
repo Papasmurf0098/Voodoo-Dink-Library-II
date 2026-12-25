@@ -1,5 +1,10 @@
 # Voodoo Drink Library II
 
+## Candidate menu and ingredient integration (110–112)
+
+Browse exact menu sections from the Service brief and return to the originating profile. Three separately sourced menu-only products join ingredient notes without inventing training-page associations; exact recorded ingredient names jump to their own note. 425/425 local checks. See [release notes](RELEASE_NOTES.md) for verified publication.
+
+
 ## Current menu-section discovery candidate (107–108)
 
 All 30 named menu-listed cocktail profiles have dated section placement from the retrieved venue menu, with 38 memberships in six overlapping sections. Optional Refine → Cocktail menu section predicts counts with the existing selection, and the Service brief identifies sections and source; no live stock, prices or service hours are inferred. 417 automated tests and 44 release hashes pass locally. [Release notes](RELEASE_NOTES.md) record deployment separately.

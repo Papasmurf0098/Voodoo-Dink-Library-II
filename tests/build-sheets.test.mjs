@@ -84,10 +84,10 @@ test('supplemental ingredient notes are exact source-scoped references, not cata
   const entries=JSON.parse(readFileSync(new URL('../data/drinks.json',import.meta.url),'utf8')).entries;
   const get=id=>entries.find(e=>e.id===id);
   const all=entries.flatMap(e=>getSupplementalIngredientNotes(e));
-  assert.equal(new Set(all.map(n=>n.product.id)).size,15);
-  assert.equal(new Set(all.map(n=>n.recipeId)).size,14);
-  assert.equal(all.length,20);
-  assert.equal(all.filter(n=>n.catalogLine).length,11);
+  assert.equal(new Set(all.map(n=>n.product.id)).size,18);
+  assert.equal(new Set(all.map(n=>n.recipeId)).size,16);
+  assert.equal(all.length,23);
+  assert.equal(all.filter(n=>n.catalogLine).length,14);
   assert.equal(all.filter(n=>n.trainingLine).length,20);
   for(const row of all){
     assert.match(row.product.sourceUrl,/^https:\/\//);
@@ -95,8 +95,8 @@ test('supplemental ingredient notes are exact source-scoped references, not cata
     assert.equal(row.product.checkedAt,'2026-12-24');
     assert.ok(!entries.some(e=>e.id===row.product.id));
     const sheet=getBuildSheet(get(row.recipeId));
-    assert.equal(sheet.page,row.page);
-    assert.ok(sheet.text.ingredients.includes(row.trainingLine));
+    if(row.trainingLine){assert.equal(sheet.page,row.page);assert.ok(sheet.text.ingredients.includes(row.trainingLine));}
+    else {assert.equal(row.page,null);assert.equal(row.href,null);assert.ok(row.catalogLine&&row.product.menuContext);}
     if(row.catalogLine)assert.ok(get(row.recipeId).ingredients.includes(row.catalogLine));
   }
   const snake=getSupplementalIngredientNotes(get('snake-oil-saloon'));
@@ -142,7 +142,7 @@ test('additional ingredient notes distinguish named products from generic brand 
 test('shared supplemental ingredient references index only exact present recipe/product associations',async()=>{
   const {buildSupplementalRecipeReferences}=await import('../js/build-sheets.js');
   const groups=buildSupplementalRecipeReferences(entries);
-  assert.equal(groups.size,15);
+  assert.equal(groups.size,18);
   assert.equal([...groups.values()].reduce((n,rows)=>n+rows.length*(rows.length-1),0),12);
   const shared=[...groups].filter(([,rows])=>rows.length>1).map(([id,rows])=>[id,rows.length]);
   assert.deepEqual(shared.sort(),[['caffe-borghetti',3],['corazon-reposado',2],['munyons-paw-paw',2],['tempus-fugit-cacao',2]]);
@@ -238,4 +238,30 @@ test('Corazon Reposado references preserve both exact Blanche versions without l
   assert.equal(getSupplementalIngredientNotes(get('gris-gris-rita')).some(r=>r.product.id==='corazon-reposado'),false);
   assert.equal(getSupplementalIngredientNotes(get('snake-oil-saloon')).some(r=>r.product.id==='corazon-reposado'),false);
   assert.equal(getSupplementalIngredientNotes(get('corazon-tequila-blanco')).length,0);
+});
+
+test('exact menu-only product notes never claim the generic original sheet confirms a variant',async()=>{
+  const {getSupplementalIngredientNotes}=await import('../js/build-sheets.js');
+  const get=id=>entries.find(e=>e.id===id);
+  const sh=get('shakeys-cajun-bloody-mary');
+  const charleston=getSupplementalIngredientNotes(sh).find(r=>r.product.id==='charleston-fresh-veggie');
+  assert.ok(charleston);
+  assert.equal(charleston.catalogLine,'Charleston Fresh & Veggie Bloody Mary Mix');
+  assert.equal(charleston.trainingLine,null);
+  assert.equal(charleston.page,null);
+  assert.equal(charleston.href,null);
+  assert.match(charleston.product.notes,/anchovies/i);
+  assert.match(charleston.product.notes,/not.*allerg/i);
+  assert.match(charleston.product.sourceUrl,/charlestonmix.com\/ingredients/);
+  assert.equal(getSupplementalIngredientNotes({...sh,ingredients:['Charleston Bloody Mary Mix']}).length,0);
+  assert.equal(getSupplementalIngredientNotes({...sh,menu:{status:'not-found'}}).length,0);
+  const endless=get('endless-bloody-mary');
+  const refs=getSupplementalIngredientNotes(endless);
+  assert.deepEqual(refs.map(r=>[r.product.id,r.catalogLine]),[
+    ['irvines-vodka','Irvine Vodka'],['zing-zang-bloody-mary','Zing Zang Bloody Mary Mix']
+  ]);
+  assert.ok(refs.every(r=>r.trainingLine===null&&r.href===null&&r.product.menuContext));
+  assert.match(refs[0].product.notes,/neutral aroma.*sweet finish/i);
+  assert.match(refs[1].product.notes,/tomato.*vegetable.*pepper/i);
+  assert.match(refs[1].product.notes,/not.*venue/i);
 });
