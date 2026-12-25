@@ -969,3 +969,6 @@ body { background-color: var(--obsidian); }
 .compare-independent-tasting article { min-width: 0; overflow-wrap: anywhere; }
 .compare-independent-tasting article p { font-size: .875rem; line-height: 1.5; margin: .5rem 0; }
 .compare-independent-tasting article .service-scope { font-size: .8125rem; }
+
+.training-technique-source-link { display: block; min-height: 44px; max-width: 100%; padding: .4rem 0; text-align: left; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+[data-training-technique-line]:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }

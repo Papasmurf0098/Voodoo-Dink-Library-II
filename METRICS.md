@@ -1,8 +1,13 @@
 # Voodoo Drink Library · measured development scorecard
 
-## Candidate cycles 140–142
+## Candidate cycles 143–145
 
-Five new source-specific observations across five existing spirits, now 8 independent reference profiles. No new catalog IDs/primary taste, strength, pairing or study changes. In pair comparison, before no independent source context; candidate shows one or both exact dated reference(s) below primary taste/strength, preserves primary row order and explicit missing-evidence state, zero duplicate notes in unrelated pair. Santa Teresa full reviewed title 0→1 canonical first in ordinary/compare search, no coffee-cask mapping. Targeted checks green and full local 470/470, actual live remeasure pending.
+Technique vocabulary7→11; profiles17→22, term associations26→44, exact evidence lines27→45; ingredient+technique practice12→16, 10+6 unique cards through existing recall workflow. All historical term counts checked as a subset. 18 added exact source matches, no positive match for NOT Strained or ambiguous Full Build. 45 term evidence lines now actionable direct to original field/line; same dirty-dump term on build/ice remains distinct. No change to 237 source lines or house directions. First full 471/472 source-field selector collision, corrected without weakening tests. Cycle145 synthetic old 12-card checkpoint retains active 3rd revealed card, exact cards/revisit and remaining2, appends only four eligible new terms; narrower and already-current mismatches do not resume. Targeted old and new tests passed; full 473/473 and 44 hashes verified. Browser pending.
+
+
+## Cycles 140–142
+
+Five new source-specific observations across five existing spirits, now 8 independent reference profiles. No new catalog IDs/primary taste, strength, pairing or study changes. In pair comparison, before no independent source context; candidate shows one or both exact dated reference(s) below primary taste/strength, preserves primary row order and explicit missing-evidence state, zero duplicate notes in unrelated pair. Santa Teresa full reviewed title 0→1 canonical first in ordinary/compare search, no coffee-cask mapping. Full470/470, 15 exact live paths. Actual Santa Teresa 0→1 canonical after worker update, BTI March2026 scoped source visible. Actual Campari/Amaro comparison primary row order unchanged and independent source labels/links distinct; 320×568/200% grid243px single, no measured overflow/short targets.
 
 
 ## Cycles 138–139

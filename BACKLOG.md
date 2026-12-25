@@ -1,12 +1,14 @@
 # Voodoo Dink Library · improvement backlog
 
-## Next opportunities after rounds 129–137
+## Next opportunities after rounds 143–145
 
 | Priority | Candidate | Evidence and acceptance | Complexity / guardrails |
 |---|---|---|---|
-| 1 | Consolidate case-only American whiskey navigation facets | Actual Whiskey collection shows American whiskey (6) and American Whiskey (2), the only normalized same-family duplicate. One 8-profile canonical category; old-case links resolve to the same selection; counts and Back/history stay correct. | Medium; preserve original category source data, IDs and both JSON copies, no regrouping of distinct expressions. |
-| 2 | Make family and category navigation respect text enlargement | Actual 320×568 root16→32 left family names15/counts12, category names13/counts12, stage title46, breadcrumb/stage summary13 unchanged. Use equivalent relative type and capacity-aware category layout; test normal/200% and long labels at 320/390. | Medium; preserve intentional navigation scrolling and source/route identity; desktop CSS simulation only. |
-| 3 | Continue source-backed service review | Three incomplete producer-stage profiles now have separate exact dated independent references. Identify other genuine gaps with exact expression evidence and make useful stage detail easy to find; no repetitive whole-catalog audit. | Small–medium; distinguish reference sample from current venue, preserve provenance, avoid speculative claims and duplicate note systems. |
+| 1 | Directly inspect an original recipe line from technique practice | Revealed technique cards currently show exact source excerpts without a direct route to the full original recipe. Each displayed source line should open the corresponding recipe, reveal and focus the exact field line, and return to the same revealed card and source button without changing the study checkpoint, filters, or Recent. Test duplicate wording in different fields, stale/pending selections, and missing source fallback. | Medium; reuse existing profile/return machinery and exact source-line targets; no new study mode, speculation, or route format. |
+| 2 | Service and accessibility workflow audit | Exercise an actual phone-width training lookup, comparison, practice detour and return at normal and enlarged text; fix material observed friction rather than adding controls. | Small–medium; measured desktop browser simulation is not physical iPhone, native Dynamic Type, or VoiceOver. |
+| 3 | Continue targeted exact-expression service references | Only prioritize useful producer or independent-review details with precise identity/source/date scope; existing comprehensive audit and eight independent notes need no wholesale repetition. | Small–medium; keep palate-first primary notes, evidence separation, and original data intact. |
+
+Rounds 138–139 implemented both previously listed American whiskey case consolidation and scalable navigation typography. Rounds 140–142 added five independent tasting references, exact comparison links and Santa Teresa alternate title. Rounds 143–145 expand original training vocabulary, exact source-line returns and restore eligible legacy study checkpoints.
 
 ## Historical next opportunities after rounds 119–121
 

@@ -1406,7 +1406,7 @@ test('original build technique vocabulary is optional and keeps field-specific o
     const notes=ui.$('#profileTrainingTerms');
     assert.ok(notes);
     assert.equal(notes.open,false);
-    assert.match(notes.querySelector('summary').textContent,/Technique terms.*2/);
+    assert.match(notes.querySelector('summary').textContent,/Technique terms.*3/);
     notes.open=true;
     assert.match(notes.textContent,/General bartending meanings.*not.*current house/i);
     const dry=notes.querySelector('[data-technique-term="dry-shake"]');
@@ -1431,7 +1431,7 @@ test('vocabulary study uses source-backed terms from selected profiles with inde
   try{
     const button=ui.$('[data-action="study-start-terms"]');
     assert.ok(button);
-    assert.equal(button.hidden,false);assert.match(button.textContent,/Study terms \(3\)/);
+    assert.equal(button.hidden,false);assert.match(button.textContent,/Study terms \(4\)/);
     ui.click('[data-action="study-start-terms"]');
     assert.match(ui.$('#studyTitle').textContent,/Ingredient & technique terms/);
     const question=ui.$('#studyQuestion').textContent;
@@ -1446,7 +1446,7 @@ test('vocabulary study uses source-backed terms from selected profiles with inde
     assert.equal(ui.win.document.activeElement,button);
     const saved=JSON.parse(ui.win.sessionStorage.getItem('voodoo:study-session:v1'));
     assert.ok(saved.rounds.terms.revealed);
-    assert.equal(saved.rounds.terms.cards.length,3);
+    assert.equal(saved.rounds.terms.cards.length,4);
     ui.click('[data-action="study-start-terms"]');
     assert.equal(ui.$('#studyQuestion').textContent,question);
     assert.ok(ui.$('#studyAnswer'));
@@ -1460,11 +1460,11 @@ test('vocabulary study uses source-backed terms from selected profiles with inde
   try{assert.equal(home.$('[data-action="study-start-terms"]').hidden,true);}finally{home.close();}
 });
 
-test('all twelve vocabulary cards continue without duplicates and recover the exact round after reload',async()=>{
+test('all sixteen vocabulary cards continue without duplicates and recover the exact round after reload',async()=>{
   const first=await mount('?family=Cocktail');
   let checkpoint,question;
   try{
-    assert.match(first.$('[data-action="study-start-terms"]').textContent,/\(12\)/);
+    assert.match(first.$('[data-action="study-start-terms"]').textContent,/\(16\)/);
     first.click('[data-action="study-start-terms"]');
     first.click('[data-action="study-reveal"]');
     question=first.$('#studyQuestion').textContent;
@@ -1483,13 +1483,13 @@ test('all twelve vocabulary cards continue without duplicates and recover the ex
       ui.click('[data-action="study-next"]');
     }
     assert.equal(seen.size,10);
-    assert.match(ui.$('[data-action="study-continue"]').textContent,/Next 2 new cards/);
+    assert.match(ui.$('[data-action="study-continue"]').textContent,/Next 6 new cards/);
     ui.click('[data-action="study-continue"]');
-    for(let i=0;i<2;i++){
+    for(let i=0;i<6;i++){
       seen.add(ui.$('#studyQuestion').textContent);
       ui.click('[data-action="study-reveal"]');ui.click('[data-action="study-next"]');
     }
-    assert.equal(seen.size,12);
+    assert.equal(seen.size,16);
     assert.match(ui.$('#studyPanel').textContent,/No new cards remaining/);
     assert.equal(ui.win.sessionStorage.getItem('voodoo:study-session:v1'),null);
   }finally{ui.close();}
@@ -2269,4 +2269,53 @@ test('comparison shows separate dated independent tasting sources without substi
     none.click('[data-compare-id="cynar-70-proof"]');
     assert.equal(none.$('#compareIndependentTasting'),null);
   }finally{none.close();}
+});
+
+test('technique evidence links return to the exact original field and line without changing the active profile',async()=>{
+  const ui=await mount('?drink=depeache-mode&training=1&trainingField=ice');
+  try{
+    const url=ui.win.location.href, notes=ui.$('#profileTrainingTerms');notes.open=true;
+    const dirty=notes.querySelector('[data-technique-term="dirty-dump"]');
+    const links=[...dirty.querySelectorAll('button[data-technique-source-line]')];
+    assert.equal(links.length,2);
+    for(const [field,line] of [['ice','Dirty Dump'],['build','Wet Shake (1”x1”), Dirty Dump']]){
+      const link=links.find(x=>x.dataset.techniqueSourceField===field);
+      assert.equal(link.dataset.techniqueSourceLine,line);
+      link.focus();link.click();
+      const target=ui.win.document.activeElement;
+      assert.equal(target.tagName,'LI');
+      assert.equal(target.closest('[data-training-field]').dataset.trainingField,field);
+      assert.equal(target.textContent,line);
+      assert.equal(ui.$('#profileTraining').open,true);
+      assert.equal(ui.win.location.href,url);
+    }
+  }finally{ui.close();}
+});
+
+test('additive vocabulary release resumes exact legacy term practice and queues only the four newly eligible cards',async()=>{
+  const {normalizeCatalog}=await import('../js/catalog.js');
+  const {getTermStudyCards}=await import('../js/build-sheets.js');
+  const catalog=normalizeCatalog(JSON.parse(readFileSync(new URL('data/drinks.json',root),'utf8')));
+  const pool=getTermStudyCards(catalog.filter(e=>e.family==='Cocktail'));
+  const additions=new Set(['technique:strain','technique:stir','technique:muddle','technique:build-in-glass']);
+  const old=pool.filter(c=>!additions.has(c.id));assert.equal(old.length,12);
+  const oldKey=JSON.stringify(old.map(card=>[card.id,card.examples.map(e=>e.recipeId).sort()]).sort())+':'+old.map(c=>c.id).sort().join('|');
+  const snap={key:oldKey,cards:old.slice(0,10).map(c=>c.id),remaining:old.slice(10).map(c=>c.id),revisit:[old[0].id],index:2,revealed:true,styleGuideOpen:false};
+  const saved=round=>({'voodoo:study-session:v1':JSON.stringify({version:1,rounds:{terms:round}})});
+  const ui=await mount('?family=Cocktail',{sessionStorage:saved(snap)});
+  try{
+    assert.match(ui.$('[data-action="study-start-terms"]').textContent,/Resume terms/);
+    ui.click('[data-action="study-start-terms"]');
+    assert.equal(ui.$('#studyQuestion').textContent,old[2].question);
+    assert.ok(ui.$('#studyAnswer'));
+    const updated=JSON.parse(ui.win.sessionStorage.getItem('voodoo:study-session:v1')).rounds.terms;
+    assert.deepEqual(updated.cards,snap.cards);assert.deepEqual(updated.revisit,snap.revisit);assert.equal(updated.index,2);
+    assert.deepEqual(updated.remaining.slice(0,2),snap.remaining);
+    assert.deepEqual(new Set(updated.remaining.slice(2)),additions);
+    assert.equal(updated.termVersion,2);
+  }finally{ui.close();}
+  const narrow=await mount('?q=Fortunate+Son',{sessionStorage:saved(snap)});
+  try{assert.doesNotMatch(narrow.$('[data-action="study-start-terms"]').textContent,/Resume/);}finally{narrow.close();}
+  const current=await mount('?family=Cocktail',{sessionStorage:saved({...snap,termVersion:2})});
+  try{assert.doesNotMatch(current.$('[data-action="study-start-terms"]').textContent,/Resume/);}finally{current.close();}
 });

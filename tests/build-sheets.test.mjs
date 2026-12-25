@@ -185,16 +185,21 @@ test('training vocabulary is matched only to exact original build, ice and prese
   const {getTrainingTechniqueNotes}=await import('../js/build-sheets.js');
   const get=id=>entries.find(e=>e.id===id);
   const all=entries.flatMap(getTrainingTechniqueNotes);
-  assert.equal(new Set(all.map(row=>row.id)).size,7);
-  assert.equal(new Set(all.map(row=>row.recipeId)).size,17);
-  assert.equal(all.length,26);
-  assert.equal(all.reduce((n,r)=>n+r.lines.length,0),27);
+  const legacy=all.filter(row=>!['strain','stir','muddle','build-in-glass'].includes(row.id));
+  assert.equal(new Set(legacy.map(row=>row.id)).size,7);
+  assert.equal(new Set(legacy.map(row=>row.recipeId)).size,17);
+  assert.equal(legacy.length,26);
+  assert.equal(legacy.reduce((n,r)=>n+r.lines.length,0),27);
+  assert.equal(new Set(all.map(row=>row.id)).size,11);
+  assert.equal(new Set(all.map(row=>row.recipeId)).size,22);
+  assert.equal(all.length,44);
+  assert.equal(all.reduce((n,r)=>n+r.lines.length,0),45);
   for(const row of all){
     assert.match(row.sourceUrl,/^https:\/\//);
     assert.ok(row.definition);
     for(const ref of row.lines)assert.ok(getBuildSheet(get(row.recipeId)).text[ref.field].includes(ref.line));
   }
-  assert.deepEqual(getTrainingTechniqueNotes(get('pimp-chalice')).map(t=>t.id),['dry-shake','wet-shake']);
+  assert.deepEqual(getTrainingTechniqueNotes(get('pimp-chalice')).map(t=>t.id),['dry-shake','wet-shake','strain']);
   const mode=getTrainingTechniqueNotes(get('depeache-mode')).find(t=>t.id==='dirty-dump');
   assert.deepEqual(mode.lines,[{field:'build',line:'Wet Shake (1”x1”), Dirty Dump'},{field:'ice',line:'Dirty Dump'}]);
   const jameo=getTrainingTechniqueNotes(get('jameoretto-sour'));
@@ -207,14 +212,15 @@ test('training vocabulary is matched only to exact original build, ice and prese
 test('vocabulary recall cards deduplicate exact sourced terms and keep selected profile examples',async()=>{
   const {getTermStudyCards}=await import('../js/build-sheets.js');
   const all=getTermStudyCards(entries);
-  assert.equal(all.length,12);
-  assert.equal(new Set(all.map(c=>c.id)).size,12);
+  assert.equal(all.length,16);
+  assert.equal(new Set(all.map(c=>c.id)).size,16);
+  assert.equal(all.filter(c=>!["technique:strain","technique:stir","technique:muddle","technique:build-in-glass"].includes(c.id)).length,12);
   const dry=all.find(c=>c.id==='technique:dry-shake');
   assert.match(dry.answer,/without ice/i);
   assert.deepEqual(dry.examples.map(e=>e.recipeId).sort(),['pimp-chalice','voodoo-child']);
   assert.ok(dry.examples.every(e=>e.lines.some(line=>line.line==='Dry Shake, Wet Shake, Strain')));
   const one=getTermStudyCards(entries.filter(e=>e.id==='fortunate-son'));
-  assert.deepEqual(one.map(c=>c.id).sort(),['ingredient:orgeat','technique:float','technique:wet-shake']);
+  assert.deepEqual(one.map(c=>c.id).sort(),['ingredient:orgeat','technique:float','technique:strain','technique:wet-shake']);
   assert.ok(one.every(c=>c.examples.every(e=>e.recipeId==='fortunate-son')));
   assert.match(one.find(c=>c.id==='ingredient:orgeat').scope,/allerg/i);
   assert.equal(getTermStudyCards(entries.filter(e=>e.family==='Wine')).length,0);
@@ -322,4 +328,19 @@ test('new standard Gray Whale producer reference enriches its canonical profile,
   assert.equal(getSupplementalIngredientNotes(gray).length,0);
   assert.equal(buildSupplementalRecipeReferences(entries).has('gray-whale-gin'),false);
   assert.equal(getConsolidatedProductNote(entries.find(e=>e.id==='branca-menta')).id,'brancamenta');
+});
+
+test('four core bar techniques explain exact original source lines without turning negative directions into actions',async()=>{
+  const {getTrainingTechniqueNotes,getTermStudyCards}=await import('../js/build-sheets.js');
+  const by=id=>entries.find(e=>e.id===id);
+  const term=(id,key)=>getTrainingTechniqueNotes(by(id)).find(t=>t.id===key);
+  assert.deepEqual(term('pimp-chalice','strain')?.lines,[{field:'build',line:'Dry Shake, Wet Shake, Strain'}]);
+  assert.equal(term('blanche-devereaux-vol-2','strain'),undefined,'NOT Strained is not a positive straining cue');
+  assert.deepEqual(term('the-big-lebowski','stir')?.lines,[{field:'build',line:'Stirred, Strained with Cream Layered on Top Using Bar Spoon'}]);
+  assert.ok(term('breakfast-old-fashioned','muddle')?.definition.includes('press'));
+  assert.deepEqual(term('shakeys-cajun-bloody-mary','build-in-glass')?.lines,[{field:'build',line:'Build in Glass Over Ice'}]);
+  assert.equal(term('jameoretto-sour','build-in-glass'),undefined,'Full Build does not say built in serving glass');
+  const cards=getTermStudyCards(entries);
+  for(const key of ['strain','stir','muddle','build-in-glass'])assert.ok(cards.some(c=>c.id==='technique:'+key&&c.sourceUrl.startsWith('https://')));
+  assert.equal(cards.find(c=>c.id==='technique:strain').examples.some(e=>e.recipeId==='blanche-devereaux-vol-2'),false);
 });
