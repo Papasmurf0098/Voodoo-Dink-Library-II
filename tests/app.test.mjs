@@ -875,7 +875,8 @@ test('seasonal Grinch shows dated scope, ingredient expectations, and missing ex
     assert.match(ui.$('#profileService').textContent,/vanilla.*mint|mint.*vanilla/i);
     assert.match(ui.$('.profile-hero__strength').textContent,/ABV not published/);
     assert.ok(ui.$('.build-sheet-missing'));
-    assert.match(ui.$('#profilePairings').textContent,/No reviewed pairing/);
+    assert.match(ui.$('#profilePairings').textContent,/Midnight Fortune.*Beignets/is);
+    assert.match(ui.$('#profilePairings').textContent,/Seasonal listing: confirm current service/i);
   }finally{ui.close();}
 });
 

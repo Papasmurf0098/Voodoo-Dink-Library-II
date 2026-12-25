@@ -53,8 +53,8 @@ test('pairings resolve to real menu records and uncertain identities stay unpair
       count++;
     }
   }
-  assert.equal(count, 774);
-  assert.equal(entries.filter((entry) => !entry._hasPairings).length, 12);
+  assert.equal(count, 776);
+  assert.equal(entries.filter((entry) => !entry._hasPairings).length, 11);
 });
 
 test('flavor inference does not turn pineapple into pine or disclaimer text into smoke', () => {
@@ -229,7 +229,7 @@ test('dish facets count each reviewed drink once and search names, menu componen
   const { searchDishes }=await import('../js/catalog.js');
   const dishes=food.dishes.filter(dish=>dish.status!=='not-found');
   const {dishCounts}=deriveFacets(entries);
-  assert.equal([...dishCounts.values()].reduce((a,b)=>a+b,0),774);
+  assert.equal([...dishCounts.values()].reduce((a,b)=>a+b,0),776);
   assert.equal(dishCounts.get('oysters-rockefeller'),2);
   assert.equal(dishCounts.get('roast-chicken'),163);
   assert.equal(dishCounts.get('eggs'),19);

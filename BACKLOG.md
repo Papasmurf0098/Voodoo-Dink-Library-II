@@ -1,7 +1,10 @@
 # Voodoo Drink Library · actionable backlog
 
-## Candidate 253
-Five separate exact rye samples, including two annual-release references; verify all stage, compare and historical queue recovery tests.
+## Candidate 254–255
+Grinch seasonal pairing gaps and automatic-example safeguard; current source and exact historical provenance verified. Full regression and deployment pending.
+
+## Verified 253
+Five separate exact rye samples, including two annual-release references; 95 refs and 677 tests, actual separated annual sample and stage search verified.
 
 ## Verified 251–252
 Explicit cutoff support, bounded malformed-query handling and accessible syntax examples, targeted tests passed. NY/UTC673/673, CI/Pages and actual 320px cutoff/compare verified.
@@ -54,7 +57,7 @@ Private label-check follow-up group using existing Saved/backup controls. Storag
 ## Verified 222–224
 Direct Training mode and exact prospective count; equal-set comparison scope preservation and efficient membership filtering. Actual narrow comparison and training search/return, 610 tests, CI and Pages verified.
 
-Status: 252 rounds deployed; 673 tests and actual narrow strength browser verification passed. See [NEXT_SESSION](NEXT_SESSION.md) for exact checkpoint.
+Status: 253 rounds deployed; 677 tests and separate rye evidence browser verification passed. See [NEXT_SESSION](NEXT_SESSION.md) for exact checkpoint.
 
 | Priority | Opportunity | Acceptance / risk |
 |---|---|---|

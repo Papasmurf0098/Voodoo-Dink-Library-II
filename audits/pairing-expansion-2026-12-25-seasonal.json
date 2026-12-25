@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-25",
+  "baselinePairings": 774,
+  "addedPairings": 2,
+  "activePairings": 776,
+  "scope": "Conditional editorial suggestion based on the cited menu ingredients and dessert components, not a tested pairing, venue endorsement, seasonal stock confirmation or dietary guarantee. Confirm current service, the actual recipe and dish; serving and personal preference matter.",
+  "additions": [
+    {
+      "drinkId": "the-grinch",
+      "before": null,
+      "pair": {
+        "dishId": "chocolate",
+        "name": "Midnight Fortune",
+        "reason": "Mint liqueur and the chocolate dessert offer a familiar aromatic contrast; vanilla echoes the creaminess. Both are rich dessert-style choices, so sharing or choosing the drink instead of dessert may suit the guest.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-25",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://voodoobayou.com/menu/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Menu lists Redemption whiskey, crème de menthe and homemade vanilla milkshake as a holiday cocktail; the separate promotion specifies bourbon. Exact seasonal service, recipe and sensory balance unverified.",
+          "dishFacts": "Chocolate, hazelnut, brownie and coffee ice cream",
+          "scope": "Conditional editorial suggestion based on the cited menu ingredients and dessert components, not a tested pairing, venue endorsement, seasonal stock confirmation or dietary guarantee. Confirm current service, the actual recipe and dish; serving and personal preference matter."
+        }
+      }
+    },
+    {
+      "drinkId": "the-grinch",
+      "before": null,
+      "pair": {
+        "dishId": "beignets",
+        "name": "Beignets",
+        "reason": "The listed vanilla milkshake and mint liqueur offer aromatic contrast to the sweet fried pastry. These are both dessert-style choices; not a palate cleanser or a measured sweetness match.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-25",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://voodoobayou.com/menu/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Menu lists Redemption whiskey, crème de menthe and homemade vanilla milkshake as a holiday cocktail; the separate promotion specifies bourbon. Exact seasonal service, recipe and sensory balance unverified.",
+          "dishFacts": "Sweet fried pastry",
+          "scope": "Conditional editorial suggestion based on the cited menu ingredients and dessert components, not a tested pairing, venue endorsement, seasonal stock confirmation or dietary guarantee. Confirm current service, the actual recipe and dish; serving and personal preference matter."
+        }
+      }
+    }
+  ]
+}
