@@ -5,7 +5,7 @@
   "counts": {
     "records": 360,
     "distinctProfiles": 359,
-    "pairings": 796,
+    "pairings": 802,
     "unpaired": 11,
     "lowConfidenceProfiles": 35,
     "evaluatedRecords": 360,
@@ -3730,8 +3730,8 @@
       "corrections": [
         "Producer confirms citrus and white blossoms aroma, vine peach and white fruits palate, persistent mousse and fruit-forward close."
       ],
-      "pairingCount": 11,
-      "pairingCautionCount": 11,
+      "pairingCount": 12,
+      "pairingCautionCount": 12,
       "openQuestions": [
         "Venue vintage, label and release unknown; reference only. No venue strength assigned."
       ]
@@ -3748,8 +3748,8 @@
         "pairings.restaurant reasons",
         "Retrieved the branded Brut sheet directly; added the lychee palate and light sweetness and removed unsupported finish precision."
       ],
-      "pairingCount": 5,
-      "pairingCautionCount": 5,
+      "pairingCount": 7,
+      "pairingCautionCount": 7,
       "openQuestions": [
         "The broad Opera Prima menu name does not establish Brut versus another cuvée. Confirm the exact bottle."
       ]
@@ -4458,8 +4458,8 @@
       "corrections": [
         "2024 producer trade sheet specifies malt and floral hops nose, balanced malt and slight hop bitterness, medium dry finish; previous broad flavor expanded."
       ],
-      "pairingCount": 5,
-      "pairingCautionCount": 5,
+      "pairingCount": 6,
+      "pairingCautionCount": 6,
       "openQuestions": [
         "Venue keg/can and current stock not directly verified. AB US 5.0% reference; current Voodoo draft menu says 5.2%, label required."
       ]
@@ -4752,8 +4752,8 @@
       "corrections": [
         "Confirmed sparkling plain mineral water reference, not citrus soda or flavored sparkling water; no bottle composition amounts."
       ],
-      "pairingCount": 22,
-      "pairingCautionCount": 22,
+      "pairingCount": 24,
+      "pairingCautionCount": 24,
       "openQuestions": [
         "Venue bottle/release and served sample not inspected."
       ]
@@ -5152,5 +5152,13 @@
     "activePairings": 796,
     "ledger": "audits/pairing-expansion-2026-12-25-charred-side.json",
     "scope": "Conditional editorial suggestion based on the cited beverage reference and listed side components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm the actual dish preparation and beverage; personal preference matters."
+  },
+  "pairingExpansion20261225RegularSides": {
+    "checkedAt": "2026-12-25",
+    "baselinePairings": 796,
+    "addedPairings": 6,
+    "activePairings": 802,
+    "ledger": "audits/pairing-expansion-2026-12-25-regular-sides.json",
+    "scope": "Conditional editorial suggestion based on the cited beverage reference and named regular adult lunch/dinner side, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Actual preparation and intensity matter; confirm the beverage and dish. No lunch-special or kids-menu pairing is implied."
   }
 }

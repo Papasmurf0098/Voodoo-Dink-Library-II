@@ -23,7 +23,9 @@ test('eight standalone regular sides keep source-specific names and pork markers
  const old=food.dishes.find(d=>d.id==='mac');assert.equal(old.status,'not-found');assert.equal(old.replacedBy,'corn-ribs');assert.equal(old.components,'Chipotle cheddar, smoked pork belly and crema');
  const catalog=normalizeCatalog(read('data/drinks.json')),reviewed='charred-broccolini-cauliflower';
  assert.deepEqual(catalog.filter(e=>e.pairings.restaurant.some(p=>p.dishId===reviewed)).map(e=>e.id).sort(),['kim-crawford','mannequin','opera-prima','san-pellegrino','stella']);
- assert.ok(!catalog.some(e=>e.pairings.restaurant.some(p=>ids.includes(p.dishId)&&p.dishId!==reviewed)),'the remaining seven side IDs retain no inferred relationships');
+ assert.deepEqual(catalog.filter(e=>e.pairings.restaurant.some(p=>p.dishId==='tasso-ham-mac-cheese')).map(e=>e.id).sort(),['opera-prima','san-pellegrino','stella']);
+ assert.deepEqual(catalog.filter(e=>e.pairings.restaurant.some(p=>p.dishId==='cajun-waffle-fries')).map(e=>e.id).sort(),['laurent-perrier-brut-champagne','opera-prima','san-pellegrino']);
+ assert.ok(!catalog.some(e=>e.pairings.restaurant.some(p=>ids.includes(p.dishId)&&![reviewed,'tasso-ham-mac-cheese','cajun-waffle-fries'].includes(p.dishId))),'the remaining five side IDs retain no inferred relationships');
 });
 test('recorded Sides section, meal and exact Tasso names are searchable without replacing old mac',()=>{
  for(const service of ['','Lunch','Dinner'])assert.deepEqual(searchDishes(current,'sides',service).map(d=>d.id).sort(),ids.slice().sort());
@@ -40,11 +42,11 @@ test('menu side lookup exposes zero suggestions as a valid selection and counted
   ui.click('#dishLookup summary');const input=ui.$('#dishLookupInput');input.value='sides';input.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
   assert.match(ui.$('#dishLookupCount').textContent,/8 dishes/);
   const tasso='[data-action="choose-dish"][data-dish="tasso-ham-mac-cheese"]';
-  assert.match(ui.$(tasso).textContent,/Tasso Ham Mac.*Dinner menu.*pork.*Sides.*Lunch \/ Dinner.*0 reviewed drink suggestions/is);
-  ui.click(tasso);
+  assert.match(ui.$(tasso).textContent,/Tasso Ham Mac.*Dinner menu.*pork.*Sides.*Lunch \/ Dinner.*3 reviewed drink suggestions/is);
+  const side='[data-action="choose-dish"][data-dish="scalloped-potatoes"]';ui.click(side);
   assert.equal(ui.$('#resultCount').textContent,'0 profiles');
-  assert.match(ui.$('#selectedDish').textContent,/Tasso Ham Mac.*Sides.*Lunch \/ Dinner.*0 reviewed drink suggestions/is);
-  assert.match(ui.$('.empty-state').textContent,/No reviewed pairings for Tasso Ham Mac/);
+  assert.match(ui.$('#selectedDish').textContent,/Scalloped Potatoes.*Sides.*Lunch \/ Dinner.*0 reviewed drink suggestions/is);
+  assert.match(ui.$('.empty-state').textContent,/No reviewed pairings for Scalloped Potatoes/);
   assert.match(ui.$('[data-action="clear-dish-only"]').textContent,/Clear dish only \(14\)/i);
   ui.click('[data-action="clear-dish-only"]');
   assert.equal(ui.$('#resultCount').textContent,'14 profiles');
@@ -58,13 +60,13 @@ test('invalid menu-section fields are rejected rather than rendered as objects',
  assert.throws(()=>validateFood(broken),/invalid dishes/);
 });
 test('unpaired side recovery never offers stale count after a pending new query',async()=>{
- const ui=await mount('?dish=tasso-ham-mac-cheese&family=Whiskey&q=cinnamon&tasting=1&tastingStage=Palate');
+ const ui=await mount('?dish=scalloped-potatoes&family=Whiskey&q=cinnamon&tasting=1&tastingStage=Palate');
  try{
   const button=ui.$('[data-action="clear-dish-only"]');assert.ok(button);
   const field=ui.$('#searchInput');field.value='unmatchable-synthetic-query';field.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
   assert.equal(button.hidden,true);button.click();
   await until(()=>!ui.$('[data-action="clear-dish-only"]'));
-  assert.equal(ui.$('#dishSelect').value,'tasso-ham-mac-cheese');
+  assert.equal(ui.$('#dishSelect').value,'scalloped-potatoes');
   assert.equal(new URL(ui.win.location.href).searchParams.get('q'),'unmatchable-synthetic-query');
   assert.match(ui.$('.empty-state').textContent,/No reviewed pairings/);
   assert.ok(ui.$('.empty-state [data-action="remove-filter"][data-filter="dish"]'),'uncounted clear remains available');
