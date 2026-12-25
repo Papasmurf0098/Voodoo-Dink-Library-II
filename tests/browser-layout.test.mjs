@@ -420,3 +420,10 @@ test('lunch table grouping explanation and shared drink type remain scalable and
  assert.match(css,/\.table-pairing-type\s*\{[^}]*font-size:\s*\.8125rem[^}]*overflow-wrap:\s*anywhere/);
  const probe=readFileSync(new URL('./browser/layout-probe.mjs',import.meta.url),'utf8');assert.match(probe,/'#tablePairingProgram','\.table-pairing-type'/);
 });
+
+test('optional table swap uses wrapping full-height controls in the existing measured panel',()=>{
+ const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+ assert.match(css,/#tablePairing \[data-action="table-pairing-swap"\]\s*\{[^}]*min-height:\s*44px[^}]*max-width:\s*100%[^}]*white-space:\s*normal[^}]*overflow-wrap:\s*anywhere/);
+ const probe=readFileSync(new URL('./browser/layout-probe.mjs',import.meta.url),'utf8');
+ assert.match(probe,/'\.table-pairing','\.table-pairing-card'/);
+});

@@ -72,6 +72,14 @@ const TABLE_LUNCH_CHOICES=Object.freeze({
   'fried-chicken-lunch-special':{label:'You Pick 2 · soup, salad or side choices',ids:['caesar','cajun-fries-lunch-special','gumbo','pear','red-beans-rice','smokey-collards']},
   'cajun-fries-lunch-special':{label:'You Pick 2 · entree choices',ids:['blackened-chicken-po-boy','fried-chicken-lunch-special','fried-oyster-po-boy','shrimp-po-boy','wings']},
 });
+function exactLunchNote(dish){
+  return dish?.serviceEvidence?.some(n=>n.label==='You Pick 2 lunch special'&&n.sourceUrl==='https://voodoobayou.com/menu/');
+}
+function exactLunchTablePair(primary,secondary){
+  if(!exactLunchNote(primary)||!exactLunchNote(secondary))return false;
+  return [[primary,secondary],[secondary,primary]].some(([one,other])=>
+    Object.hasOwn(TABLE_LUNCH_CHOICES,one.id)&&TABLE_LUNCH_CHOICES[one.id].ids.includes(other.id));
+}
 let tablePairing=null;
 let renderedTablePairingMarkup=null;
 const ROLODEX = [
@@ -455,6 +463,7 @@ function renderShell() {
             <select id="tablePairingSelect" class="select-control" aria-describedby="tablePairingCount"><option value="">Choose a second dish</option></select>
             <p id="tablePairingCount" role="status" aria-atomic="true"></p>
             <button type="button" class="text-button" data-action="table-pairing-browse-all" hidden>Show shared · clear drink filters</button>
+            <button type="button" class="text-button" data-action="table-pairing-swap" hidden>Swap dishes</button>
             <button type="button" class="text-button" data-action="table-pairing-clear" hidden>Clear second dish</button>
             <div id="tablePairingResults" class="table-pairing-results" hidden></div>
             <button type="button" class="text-button" data-action="table-pairing-more" hidden>Show more shared pairings</button>
@@ -686,6 +695,7 @@ function bindEvents() {
       document.querySelector('[data-action="table-pairing-search-clear"]').hidden=true;
       document.querySelector('[data-action="table-pairing-more"]').hidden=true;
       document.querySelector('[data-action="table-pairing-browse-all"]').hidden=true;
+      document.querySelector('[data-action="table-pairing-swap"]').hidden=true;
     }
     for(const recovery of elements.catalogDeck.querySelectorAll('[data-action="clear-dish-only"],[data-action="clear-menu-section-only"]')){
       recovery.hidden=true;renderedEmptyMarkup=null;
@@ -954,6 +964,21 @@ function handleClick(event) {
        tablePairing?.primary!==state.dish||actionTarget.hidden||!actionTarget.isConnected||
        actionTarget!==table.querySelector('[data-action="table-pairing-search-clear"]'))return;
     tablePairing.query='';renderTablePairing(getFiltered());syncUrl();field.focus({preventScroll:true});return;
+  }
+  if(action==='table-pairing-swap'){
+    const table=document.querySelector('#tablePairing');
+    if(searchTimer||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||
+       !tablePairing?.second||tablePairing.primary!==state.dish||table.hidden||!table.open||
+       actionTarget.hidden||!actionTarget.isConnected||actionTarget!==table.querySelector('[data-action="table-pairing-swap"]'))return;
+    const {primary,second,visible}=tablePairing;
+    if(actionTarget.dataset.primary!==primary||actionTarget.dataset.secondary!==second||
+       primary===second||![primary,second].every(id=>facets.dishCounts.get(id)&&state.food.some(d=>d.id===id&&d.status==='listed')))return;
+    checkpointCollectionPosition();cancelSearch();
+    Object.assign(state,{dish:second,dishLegacy:'',pendingDish:'',visible:PAGE_STEP,scrollY:0});
+    tablePairing={primary:second,second:primary,open:true,visible,query:''};
+    syncUrl({push:true,depth:0});renderAll();
+    table.querySelector('[data-action="table-pairing-swap"]').focus({preventScroll:true});
+    return;
   }
   if(action==='table-pairing-clear'){
     if(state.selectedId||studyRound||!tablePairing?.second||actionTarget.hidden||actionTarget.closest('details:not([open]),[hidden]'))return;
@@ -2747,6 +2772,8 @@ function renderTablePairing(results){
   const clear=document.querySelector('[data-action="table-pairing-clear"]'),program=document.querySelector('#tablePairingProgram'),recover=document.querySelector('[data-action="table-pairing-browse-all"]');
   const field=document.querySelector('#tablePairingSearch'),searchCount=document.querySelector('#tablePairingSearchCount'),searchClear=document.querySelector('[data-action="table-pairing-search-clear"]');
   const hideSearch=()=>{field.disabled=true;searchCount.hidden=true;searchClear.hidden=true;};
+  const swap=document.querySelector('[data-action="table-pairing-swap"]');
+  swap.hidden=true;delete swap.dataset.primary;delete swap.dataset.secondary;
   recover.hidden=true;delete recover.dataset.primary;delete recover.dataset.secondary;delete recover.dataset.count;
   const resetOptions=()=>{
     if(select.options.length!==1||select.querySelector('optgroup')){const option=document.createElement('option');option.value='';option.textContent='Choose a second dish';select.replaceChildren(option);}
@@ -2789,7 +2816,6 @@ function renderTablePairing(results){
       pairsByDish.get(pair.dishId).push({entry,first,second:pair});
     }
   }
-  const exactLunchNote=d=>d.serviceEvidence?.find(n=>n.label==='You Pick 2 lunch special'&&n.sourceUrl==='https://voodoobayou.com/menu/');
   const lunch=Object.hasOwn(TABLE_LUNCH_CHOICES,primary.id)&&exactLunchNote(primary)?TABLE_LUNCH_CHOICES[primary.id]:null;
   // Both the exact menu roster and retained evidence are required. Other
   // ordinary dish choices remain available; no filtering or new route state.
@@ -2822,15 +2848,22 @@ function renderTablePairing(results){
     }
     select.replaceChildren(...nodes);select.dataset.tableGroups=groupKey;
   }
-  program.hidden=!lunchChoices.length;
-  if(lunchChoices.length){
-    const text='Recorded You Pick 2 complementary choices are grouped first. Confirm current service and portion; reasons for an ordinary dish may describe its regular preparation, not the special.';
+  const second=choices.find(d=>d.id===tablePairing.second),matches=pairsByDish.get(second?.id)||[];
+  const lunchContext=Boolean(lunchChoices.length||exactLunchTablePair(primary,second));
+  program.hidden=!lunchContext;
+  if(lunchContext){
+    const grouping=grouped.length&&!pinned?'Recorded You Pick 2 complementary choices are grouped first.':lunchChoices.length?'Recorded You Pick 2 complementary choices are labeled when shown.':'Recorded You Pick 2 combination.';
+    const text=grouping+' Confirm current service and portion; reasons for an ordinary dish may describe its regular preparation, not the special.';
     if(program.textContent!==text)program.textContent=text;
   }
-  select.setAttribute('aria-describedby',lunchChoices.length?'tablePairingProgram tablePairingSearchCount tablePairingCount':'tablePairingSearchCount tablePairingCount');
+  select.setAttribute('aria-describedby',lunchContext?'tablePairingProgram tablePairingSearchCount tablePairingCount':'tablePairingSearchCount tablePairingCount');
   [...select.options].forEach((option,i)=>{if(option.textContent!==optionLabels[i][1])option.textContent=optionLabels[i][1];});
   select.value=tablePairing.second;
-  const second=choices.find(d=>d.id===tablePairing.second),matches=pairsByDish.get(second?.id)||[];
+  if(second&&facets.dishCounts.get(second.id)){
+    swap.hidden=false;swap.dataset.primary=primary.id;swap.dataset.secondary=second.id;
+    const swapLabel='Swap dishes · show '+second.name+' pairings';
+    if(swap.textContent!==swapLabel)swap.textContent=swapLabel;
+  }
   let label='Choose a second dish to see shared reviewed suggestions.';
   if(second){
     if(!facets.dishCounts.get(primary.id)||!facets.dishCounts.get(second.id))label=`${!facets.dishCounts.get(primary.id)?primary.name:second.name} has no reviewed drink suggestions. This is an evidence gap, not an unsuitable pairing.`;
@@ -4490,8 +4523,7 @@ function tableProfileSecondary(entry){
   const dish=state.food.find(d=>d.id===tablePairing.second&&d.status==='listed');
   if(!primary||!dish)return null;
   const pair=entry.pairings.restaurant.find(p=>p.dishId===dish.id);
-  const lunchNote=d=>d.serviceEvidence?.some(n=>n.label==='You Pick 2 lunch special'&&n.sourceUrl==='https://voodoobayou.com/menu/');
-  const lunch=Boolean(lunchNote(primary)&&lunchNote(dish)&&Object.hasOwn(TABLE_LUNCH_CHOICES,primary.id)&&TABLE_LUNCH_CHOICES[primary.id].ids.includes(dish.id));
+  const lunch=exactLunchTablePair(primary,dish);
   return {dish,pair,lunch};
 }
 function secondaryServicePairingMarkup(entry,summary){

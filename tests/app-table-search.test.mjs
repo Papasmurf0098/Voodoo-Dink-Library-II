@@ -57,3 +57,72 @@ test('composition and main drink debounce do not advertise stale secondary match
   await until(()=>field(ui).disabled===false);assert.equal(field(ui).value,'Rockefeller');assert.match(ui.$('#tablePairingSearchCount').textContent,/matching dish/);
  }finally{ui.close();}
 });
+test('explicit table swap shows other dish pairings without recreating the shared context',async()=>{
+ const ui=await mount('?dish=raw-oysters&family=Wine');try{
+  await open(ui);query(ui,'Rockefeller');choose(ui,'oysters-rockefeller');
+  const swap=()=>ui.$('[data-action="table-pairing-swap"]');
+  assert.ok(swap()&&!swap().hidden);assert.match(swap().textContent,/Oysters Rockefeller/);
+  const before=ui.$('#resultCount').textContent,original=ui.win.location.href;
+  assert.match(before,/3 profiles/);assert.deepEqual(shared(ui),['santa-margherita']);
+  ui.click('[data-action="table-pairing-swap"]');
+  assert.equal(ui.$('#dishSelect').value,'oysters-rockefeller');
+  assert.equal(select(ui).value,'raw-oysters');assert.equal(field(ui).value,'');
+  assert.match(ui.$('#resultCount').textContent,/2 profiles/);
+  assert.deepEqual(shared(ui),['santa-margherita']);assert.equal(ui.win.document.activeElement,swap());
+  assert.equal(new URL(ui.win.location.href).searchParams.get('family'),'Wine');
+  assert.equal(new URL(ui.win.location.href).searchParams.get('dish'),'oysters-rockefeller');
+  ui.click('.table-pairing-open[data-drink-id="santa-margherita"]');
+  assert.match(ui.$('#profileService .service-secondary-pairing').textContent,/Second dish.*Raw Oysters/);
+  ui.click('.profile-back');await until(()=>ui.$('#profileLayer').getAttribute('aria-hidden')==='true');
+  ui.win.history.back();await until(()=>ui.win.location.href===original);
+  assert.equal(ui.$('#dishSelect').value,'raw-oysters');assert.equal(select(ui).value,'oysters-rockefeller');
+  assert.equal(field(ui).value,'Rockefeller');assert.deepEqual(shared(ui),['santa-margherita']);
+ }finally{ui.close();}
+});
+test('swap refuses pending main search and unreviewed second dish',async()=>{
+ const ui=await mount('?dish=raw-oysters&family=Wine');try{
+  await open(ui);choose(ui,'oysters-rockefeller');
+  const swap=()=>ui.$('[data-action="table-pairing-swap"]');
+  assert.ok(swap()&&!swap().hidden);
+  const main=ui.$('#searchInput');main.value='Kim Crawford';main.dispatchEvent(new ui.win.InputEvent('input',{bubbles:true}));
+  assert.equal(swap().hidden,true);swap().click();assert.equal(ui.$('#dishSelect').value,'raw-oysters');
+  await until(()=>select(ui).disabled===false);
+  choose(ui,'braised-green-beans');assert.equal(swap().hidden,true);swap().click();
+  assert.equal(ui.$('#dishSelect').value,'raw-oysters');assert.match(ui.$('#tablePairingCount').textContent,/has no reviewed drink suggestions/);
+ }finally{ui.close();}
+});
+test('complementary group notice describes filtered choices accurately without losing prep caveat',async()=>{
+ const ui=await mount('?dish=fried-chicken-lunch-special');try{
+  await open(ui);choose(ui,'red-beans-rice');query(ui,'synthetic no match');
+  const notice=ui.$('#tablePairingProgram').textContent;
+  assert.doesNotMatch(notice,/grouped first/);
+  assert.match(notice,/regular preparation, not the special/);
+  assert.match(ui.$('#tablePairingSearchCount').textContent,/0 matching dishes.*retained/);
+  assert.deepEqual(shared(ui),['san-pellegrino']);
+ }finally{ui.close();}
+});
+test('swapping the lunch special and its ordinary side preserves exact special-preparation caution in both views',async()=>{
+ const ui=await mount('?dish=fried-chicken-lunch-special');try{
+  await open(ui);choose(ui,'red-beans-rice');
+  ui.click('[data-action="table-pairing-swap"]');
+  assert.equal(ui.$('#dishSelect').value,'red-beans-rice');assert.equal(select(ui).value,'fried-chicken-lunch-special');
+  assert.equal(ui.$('#tablePairingProgram').hidden,false);
+  assert.match(ui.$('#tablePairingProgram').textContent,/regular preparation, not the special/);
+  assert.deepEqual(shared(ui),['san-pellegrino']);
+  ui.click('.table-pairing-open[data-drink-id="san-pellegrino"]');
+  assert.match(ui.$('#profileService .service-secondary-pairing').textContent,/regular preparation, not the special/);
+ }finally{ui.close();}
+});
+test('swap preserves Saved and query scope and rejects stale exact identity',async()=>{
+ const key='nightcap:v2:favorites',stored=['aqua-panna','santa-margherita'];
+ const ui=await mount('?dish=raw-oysters&scope=favorites&q=Santa',{storage:{[key]:stored}});try{
+  await open(ui);choose(ui,'oysters-rockefeller');
+  const swap=ui.$('[data-action="table-pairing-swap"]');assert.equal(swap.hidden,false);
+  swap.dataset.secondary='redfish';swap.click();assert.equal(ui.$('#dishSelect').value,'raw-oysters');
+  swap.dataset.secondary='oysters-rockefeller';swap.click();
+  assert.equal(ui.$('#dishSelect').value,'oysters-rockefeller');assert.equal(select(ui).value,'raw-oysters');
+  assert.deepEqual(shared(ui),['santa-margherita']);
+  const url=new URL(ui.win.location.href);assert.equal(url.searchParams.get('scope'),'favorites');assert.equal(url.searchParams.get('q'),'Santa');
+  assert.deepEqual(JSON.parse(ui.win.localStorage.getItem(key)),stored);
+ }finally{ui.close();}
+});
