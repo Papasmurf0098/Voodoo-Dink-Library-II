@@ -116,6 +116,20 @@ export function matchesStrengthScope(strength,scope) {
   return Object.hasOwn(REFERENCE_ABV_RANGES,scope)?strengthRange(strength)===scope:strengthScope(strength)===scope;
 }
 
+// An isolated numeric strength query is a precise product-reference lookup,
+// not a search for numbers appearing in old labels or research caveats.
+export function parseReferenceStrengthQuery(query){
+  const text=String(query||'').trim().toLowerCase();
+  const proof=/^(\d{1,3}(?:\.\d{1,3})?)\s*-?\s*proof$/.exec(text)||/^proof\s+(\d{1,3}(?:\.\d{1,3})?)$/.exec(text);
+  const abv=/^(\d{1,3}(?:\.\d{1,3})?)\s*(?:%\s*(?:abv)?|abv)$/.exec(text)||/^abv\s+(\d{1,3}(?:\.\d{1,3})?)\s*%?$/.exec(text);
+  if(!proof&&!abv)return null;
+  const unit=proof?'proof':'abv',value=Number((proof||abv)[1]);
+  return {unit,value,valid:Number.isFinite(value)&&value>=0&&value<=(unit==='proof'?200:100)};
+}
+function exactReferenceStrengthMatches(strength,query){
+  return query.valid&&strengthScope(strength)==='reference'&&Number.isFinite(strength?.[query.unit])&&strength[query.unit]===query.value;
+}
+
 export function strengthScopeLabel(strength) {
   const scope = strengthScope(strength);
   if (scope === 'reference') return 'Reference ABV';
@@ -280,23 +294,46 @@ function indexTastingWords(entry,summary) {
     ...(tasting.aroma||[]).map(line=>({field:'Aroma',line})),{field:'Body',line:tasting.body},{field:'Finish',line:tasting.finish}];
   return indexAffirmativeTastingRows(rows);
 }
+const UNSUPPORTED_TASTING_CLAUSE=/\b(?:no|not|without|unknown|unconfirmed|unspecified|unresolved|absent|lack(?:s|ing)?|depends|dependent|undocumented|unestablished|unavailable|unverified|unclear|uncertain|missing|neither|nor|never|cannot|cant|doesnt|didnt|isnt|arent|wont|wouldnt)\b/;
+function affirmativeTastingClauses(line){
+  return typeof line==='string'?line.split(/[;.!?]+/).map(normalizeText).filter(text=>text&&!UNSUPPORTED_TASTING_CLAUSE.test(text)):[];
+}
 function indexAffirmativeTastingRows(rows) {
-  const unsupported=/\b(?:no|not|without|unknown|unconfirmed|unspecified|unresolved|absent|lack(?:s|ing)?|depends|dependent|undocumented|unestablished|unavailable|unverified|unclear|uncertain|missing|neither|nor|never|cannot|cant|doesnt|didnt|isnt|arent|wont|wouldnt)\b/;
   return rows.flatMap(row=>{
-    if(typeof row.line!=='string'||!row.line.trim())return [];
-    const tokens=row.line.split(/[;.!?]+/).flatMap(clause=>{
-      const text=normalizeText(clause);
-      return unsupported.test(text)?[]:tokenize(text);
-    });
+    const tokens=affirmativeTastingClauses(row.line).flatMap(tokenize);
     return tokens.length?[{...row,tokens}]:[];
   });
+}
+// A literal named body-size phrase is different from incidental words in
+// other descriptors (lightly tannic, medium-long finish, full flavor).
+// Accept a stated range at either endpoint, without inferring an intensity
+// from the drink style or inventing any new source wording.
+const BODY_SIZE_PHRASE=/\b(light|medium|full)(?: to (light|medium|full))? (?:body|bodied|weight)\b/g;
+function bodySizePhrases(text){
+  return [...new Set([...text.matchAll(BODY_SIZE_PHRASE)].flatMap(match=>[match[1],match[2]].filter(Boolean)))];
+}
+function bodySizeQuery(terms){
+  const text=terms.join(' ');
+  const sizes=bodySizePhrases(text);
+  // Preserve token-order tolerance for the isolated two-word query.
+  if(!sizes.length&&terms.length===2&&['body','bodied','weight'].includes(terms[0])&&['light','medium','full'].includes(terms[1]))return [terms[1]];
+  return sizes;
+}
+function hasReviewBodySize(entry,stage,sizes){
+  if(!sizes.length||!isAdditionalTastingScope(stage))return true;
+  if(stage!==ADDITIONAL_TASTING_SCOPE&&stage!=='Additional palate / texture')return false;
+  return (entry._additionalTastingRows||[]).some(row=>sizes.every(size=>row.bodySizes?.includes(size)));
 }
 export function tastingMatchLines(entry,query,stage='') {
   const terms=tokenize(query);
   const additional=isAdditionalTastingScope(stage);
   const rows=additional?entry._additionalTastingRows||[]:entry._tastingRows||[];
   const reviewFields=ADDITIONAL_STAGE_FIELDS[stage];
-  return rows.filter(row=>(additional?(!reviewFields||reviewFields.includes(row.field)):!TASTING_STAGES.includes(stage)||row.field===stage)&&(!terms.length||terms.some(term=>row.tokens.some(token=>token.startsWith(term)))))
+  const sizes=additional?bodySizeQuery(terms):[];
+  if(sizes.length&&!hasReviewBodySize(entry,stage,sizes))return [];
+  const otherTerms=sizes.length?terms.filter(term=>!['body','bodied','weight','to',...sizes].includes(term)):terms;
+  return rows.filter(row=>(additional?(!reviewFields||reviewFields.includes(row.field)):!TASTING_STAGES.includes(stage)||row.field===stage)&&
+    (sizes.length?(sizes.every(size=>row.bodySizes?.includes(size))||otherTerms.some(term=>row.tokens.some(token=>token.startsWith(term)))):(!terms.length||terms.some(term=>row.tokens.some(token=>token.startsWith(term))))))
     .map(({field,line})=>({field,line}));
 }
 
@@ -370,7 +407,7 @@ export function enrichEntry(entry, index = 0) {
     // weight in this source stage, not a new sensory or ingredient claim.
     const bodyWords=['body','bodied','weight'];
     return row.field==='Texture / palate'&&row.tokens.some(token=>bodyWords.includes(token))
-      ? {...row,tokens:[...new Set([...row.tokens,...bodyWords])]} : row;
+      ? {...row,tokens:[...new Set([...row.tokens,...bodyWords])],bodySizes:[...new Set(affirmativeTastingClauses(row.line).flatMap(bodySizePhrases))]} : row;
   });
   return {
     ...entry,
@@ -606,7 +643,10 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
   const tasting = !state.trainingOnly && !ingredients && state.tastingOnly;
   const stage = tasting&&TASTING_SEARCH_SCOPES.includes(state.tastingStage)?state.tastingStage:'';
   const countStages=tasting&&navigationCounts?.tastingStages;
+  const exactStrength=!state.trainingOnly&&!ingredients&&!tasting?parseReferenceStrengthQuery(state.query):null;
   const matchesWords=tokens=>Boolean(tokens?.length)&&terms.every(term=>tokens.some(token=>token.startsWith(term)));
+  const sizes=bodySizeQuery(terms);
+  const matchesStage=(entry,stage)=>matchesWords(stage?entry._tastingStageTokens?.[stage]:entry._tastingTokens)&&hasReviewBodySize(entry,stage,sizes);
   if(navigationCounts){navigationCounts.additionalReferenceCount=0;navigationCounts.trainingReferenceCount=0;}
   const field = state.trainingOnly && Object.hasOwn(TRAINING_FIELDS,state.trainingField) ? state.trainingField : '';
   const add = (map,key) => map.set(key,(map.get(key)||0)+1);
@@ -624,7 +664,7 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
       recovery.currentProfiles++;
       if (inCorpus) recovery.current++;
     }
-    const matchesAdditional=Boolean(navigationCounts&&matchesWords(entry._tastingStageTokens?.[ADDITIONAL_TASTING_SCOPE]));
+    const matchesAdditional=Boolean(navigationCounts&&matchesStage(entry,ADDITIONAL_TASTING_SCOPE));
     const matchesTraining=Boolean(navigationCounts&&entry._trainingSearch&&terms.every(term=>entry._trainingSearch.includes(term)));
     if (!inCorpus && !matchesAdditional && !matchesTraining && (!countStages||(!entry._tastingTokens?.length&&!entry._tastingStageTokens?.[ADDITIONAL_TASTING_SCOPE]?.length))) return false;
     const familyMatches = state.family === 'All' || entry.family === state.family;
@@ -671,13 +711,15 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
       // All other filters, including a selected dish, still apply.
       if (countStages && menuMatches && familyMatches && categoryMatches && dishMatches && strengthMatches && sectionMatches && flavorMatches) {
         if (matchesWords(entry._tastingTokens)) add(countStages,'');
-        for (const candidate of TASTING_SEARCH_SCOPES) if(matchesWords(entry._tastingStageTokens?.[candidate])) add(countStages,candidate);
+        for (const candidate of TASTING_SEARCH_SCOPES) if(matchesStage(entry,candidate)) add(countStages,candidate);
       }
-      if (!matchesWords(stage?entry._tastingStageTokens?.[stage]:entry._tastingTokens)) return false;
+      if (!matchesStage(entry,stage)) return false;
     } else if (field) {
       // An explicit field uses word prefixes, so "ice" does not match "juice".
       // All query terms must occur within that original field, not a name or menu.
       if (!terms.every(term=>(entry._trainingFieldTokens?.[field] || []).some(token=>token.startsWith(term)))) return false;
+    } else if(exactStrength) {
+      if(!exactReferenceStrengthMatches(entry.strength,exactStrength))return false;
     } else {
       const search = state.trainingOnly ? entry._trainingSearch : entry._search;
       if (terms.length && !terms.every((term) => search.includes(term))) return false;
@@ -913,6 +955,8 @@ export function sortCatalog(entries, sort, query = "", {trainingOnly = false,tas
 export function searchComparison(entries,originId,query) {
   const normalized=normalizeText(query);
   if (!normalized) return [];
+  const exactStrength=parseReferenceStrengthQuery(query);
+  if(exactStrength)return entries.filter(entry=>entry.id!==originId&&exactReferenceStrengthMatches(entry.strength,exactStrength)).sort((a,b)=>a.name.localeCompare(b.name));
   const terms=normalized.split(/\s+/);
   const allTerms=value=>terms.every(term=>value.includes(term));
   return entries.filter(entry=>entry.id!==originId).map(entry=>{

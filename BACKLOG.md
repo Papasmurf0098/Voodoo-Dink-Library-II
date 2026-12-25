@@ -1,7 +1,16 @@
 # Voodoo Drink Library · actionable backlog
 
-## Candidate 244
-Five reviewed vintage-specific wines and exact study recovery; run final NY/UTC/CI/Pages and verify actual evidence lookup.
+## Candidate 247
+Exact proof/ABV comparison candidate lookup, scoped result count and original-profile return. Full tests and actual verification pending.
+
+## Candidate 246
+Exact isolated numeric reference proof/ABV lookup; tests and live narrow service verification pending.
+
+## Candidate 245
+Literal body-size lookup corrects false light-body matching; verify full suites and actual stage/corpus counts after round244.
+
+## Verified 244
+Five reviewed vintage-specific wines and exact study recovery, 656 tests/CI/Pages and actual evidence lookup verified.
 
 ## Verified 243
 Actual browser reload restored Dinner, matching-only, 16 rows; oyster query restored four dishes; same URL/no focus jump.
@@ -30,7 +39,7 @@ Private label-check follow-up group using existing Saved/backup controls. Storag
 ## Verified 222–224
 Direct Training mode and exact prospective count; equal-set comparison scope preservation and efficient membership filtering. Actual narrow comparison and training search/return, 610 tests, CI and Pages verified.
 
-Status: 243 rounds live and verified. See [NEXT_SESSION](NEXT_SESSION.md) for exact checkpoint.
+Status: 244 rounds live and verified. See [NEXT_SESSION](NEXT_SESSION.md) for exact checkpoint.
 
 | Priority | Opportunity | Acceptance / risk |
 |---|---|---|

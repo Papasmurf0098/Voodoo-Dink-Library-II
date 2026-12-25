@@ -34,3 +34,42 @@ test('searching for full body surfaces the exact original weight wording on a wh
   assert.match(card.querySelector('.card-tasting-match').textContent,/48.28% reference sample/);
  }finally{ui.close();}
 });
+
+test('explicit body-size queries never read lightly tannic or medium finish as an unrelated body size',()=>{
+ const light=['bacardi-superior-rum','espolon-blanco','planteray-3-stars'].sort();
+ const exact=ids('light body').sort();
+ assert.deepEqual(exact,light);
+ assert.deepEqual(ids('light bodied').sort(),light);
+ assert.deepEqual(ids('light weight').sort(),light);
+ const zacapa=entries.find(e=>e.id==='ron-zacapa-no-23');
+ assert.ok(ids('medium body').includes(zacapa.id));
+ assert.ok(!ids('light body').includes(zacapa.id));
+ assert.deepEqual(tastingMatchLines(zacapa,'light body','Additional references'),[]);
+ for(const id of light){
+  const e=entries.find(x=>x.id===id);
+  assert.ok(tastingMatchLines(e,'light body','Additional references').every(r=>r.field==='Texture / palate'&&/light-to-medium/i.test(r.line)));
+ }
+ assert.deepEqual(ids('light body vanilla').sort(),light.filter(id=>['bacardi-superior-rum','planteray-3-stars'].includes(id)));
+ const nav={families:new Map(),categories:new Map(),dishes:new Map(),tastingStages:new Map(),strengths:new Map(),flavors:new Map()};
+ const state={...s,query:'light body'};
+ const results=filterCatalog(entries,state,{navigationCounts:nav});
+ assert.equal(results.length,3);assert.equal(nav.additionalReferenceCount,3);
+ assert.equal(nav.tastingStages.get('Additional references'),3);
+ assert.equal(nav.tastingStages.get('Additional palate / texture'),3);
+ assert.equal(nav.tastingStages.get('Additional finish')||0,0);
+ assert.equal(nav.tastingStages.get('Additional aroma')||0,0);
+});
+
+
+test('light-body search card and stage counts show the documented range, not a different texture descriptor',async()=>{
+ const ui=await mount('?q=light+body&family=Spirit&tasting=1&tastingStage=Additional+references');
+ try{
+  assert.equal(ui.$('#resultCount').textContent,'3 profiles');
+  assert.equal(ui.$('[data-drink-id="ron-zacapa-no-23"]'),null);
+  assert.match(ui.$('#tastingSearchNote').textContent,/size phrases match recorded body ranges, not finish length/);
+  const card=ui.$('[data-drink-id="planteray-3-stars"]').closest('.catalog-card');
+  assert.match(card.querySelector('.card-tasting-match').textContent,/Texture \/ palate:.*Light-to-medium body/i);
+  assert.doesNotMatch(card.querySelector('.card-tasting-match').textContent,/Finish:/);
+  assert.equal([...ui.$('#tastingStageSelect').options].find(o=>o.value==='Additional finish').textContent,'Additional finish (0)');
+ }finally{ui.close();}
+});
