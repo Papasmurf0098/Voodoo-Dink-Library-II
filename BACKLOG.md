@@ -1,7 +1,10 @@
 # Voodoo Drink Library · actionable backlog
 
-## Candidate 269–271
-Exact recorded ingredient focus and per-source accessible scopes, plus static review test roster and query/dish expectations to avoid recurring stale counts. Full New York708/708 passed; UTC, CI and Pages pending.
+## Candidate 272 · five separately reviewed international whiskies
+Five independent international whisky reviews: Chivas 12 (40%, June 18 2026 BTI), Redbreast 15 (46%, June 23 2026 BTI), Jameson Caskmates IPA (40%, May 29 2026 BTI, not Stout), Monkey Shoulder (40%, 2025 IWSC judged sample) and Lagavulin 16 (43%, 2026 IWSC judged sample). All 110 prior reference objects exactly unchanged; now 115 (45 Whiskey,45 Spirit,20 Wine,5 Beer), 104 aroma/115 palate/99 finish; body55/full36/medium34/light3. Smoke6, stage4/1/2; cinnamon20 stage8/4/10 unchanged. Two new red→green tests, explicit 110→115 practice recovery and unchanged historical cohorts; 23/23 targeted. Static expectation fixture changed only exact five new identities and justified query IDs (no removed matches, dish intersections unchanged). No primary catalog, food, recipe, pairing or storage changes. Full NY711/711 PASS; UTC, CI and live checks pending.
+
+## Verified 269–271
+Exact recorded ingredient focus and per-source accessible scopes, plus static review test roster and query/dish expectations to avoid recurring stale counts. Standard full NY/UTC708/708 PASS; CI51802951852 Node22/24 green. [PR96](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/96) main3c12d1e87ef5590a2787d4453aa243807e10988b exact tree0986763bf42c57a039d8e62ae8f6ff03a4e66612, runtime094c799a00a4218dbb911915; Pages51803330613 all three jobs passed,17 exact assets. Actual Chrome after cache update: Grey Goose reverse Shakey’s label separates recorded exact/original name-level, opens exact Grey Goose Vodka catalog button with training closed; Previous restores exact reverse link focus. Licor43 reverse label/name-level and Frozen Bourbon Milk Punch target verified; exact name-level focus in synthetic tests. No physical iPhone or VoiceOver test.
 
 ## Verified 268
 Five separate core international whisky sample notes; exact bottle scopes kept separate. NY/UTC704, CI, Pages and actual lookup verified.

@@ -19,7 +19,7 @@ test('five standard reviewed samples add sourced body or finish without assignin
   assert.ok(r.sourceUrl.endsWith(url));assert.match(r.rows.find(x=>x.stage==='Texture / palate').line,body);assert.match(r.rows.find(x=>x.stage==='Finish').line,finish);
   assert.equal(getIndependentTastingReference({...e,name:name+' Cask Strength'}),null);
  }
- for(const id of ['the-glenlivet-14-year-cognac-cask-selection','jameson-caskmates-ipa-edition','knob-creek-rye'])assert.equal(getIndependentTastingReference(data.find(x=>x.id===id)),null);
+ for(const id of ['the-glenlivet-14-year-cognac-cask-selection','knob-creek-rye'])assert.equal(getIndependentTastingReference(data.find(x=>x.id===id)),null);
  const stout=getIndependentTastingReference(data.find(x=>x.id==='jameson-caskmates-stout-edition'));assert.match(stout.dateLabel,/Stout Edition, 40% reference sample, not IPA Edition/);
 });
 test('the Glenlivet reference stages are searchable and comparable without blending age or sample proof',async()=>{
