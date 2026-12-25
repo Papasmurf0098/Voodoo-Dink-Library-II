@@ -1629,7 +1629,7 @@ function renderLibrary() {
   const dish = state.food.find((item) => item.id === state.dish);
   const dishDetail = document.querySelector('#selectedDish');
   dishDetail.hidden = !dish;
-  const dishDetailMarkup = dish ? `<strong>${escapeHtml(dish.name)}</strong>${legacyDishNotice(dish)}<p>${escapeHtml(dish.components)}</p><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · Menu checked ${escapeHtml(dish.checkedAt)} · ${dishSuggestionCount(dish.id)} in full library</small>${dishServiceEvidenceMarkup(dish,{selected:true})}` : '';
+  const dishDetailMarkup = dish ? `<strong>${escapeHtml(dish.name)}</strong>${legacyDishNotice(dish)}<p>${escapeHtml(dish.components)}</p><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · Menu checked ${escapeHtml(dish.checkedAt)} · ${dishSuggestionCount(dish.id)} in full library</small>${dishMenuContextMarkup(dish)}${dishServiceEvidenceMarkup(dish,{selected:true})}` : '';
   // Ordinary query/family changes must not close a source disclosure or
   // destroy its focused link while the exact selected dish is unchanged.
   if(renderedDishDetailMarkup!==dishDetailMarkup){
@@ -2589,6 +2589,13 @@ function legacyDishNotice(dish) {
   return text?`<small class="legacy-dish-note">${escapeHtml(text)}</small>`:'';
 }
 
+// Existing dish context is provenance, not another ingredient or special.
+function dishMenuContextMarkup(dish) {
+  if(dish?.status==='not-found'||!dish?.note?.trim())return '';
+  const url=safeUrl(dish.sourceUrl);
+  return `<div class="dish-menu-context"><b>Menu context</b><p>${escapeHtml(dish.note)}</p><small>${dish.checkedAt?.trim()?'Source checked '+escapeHtml(dish.checkedAt):'Check date not recorded'}</small>${url?` <a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated menu source for ${escapeAttribute(dish.name)} (opens in a new tab)">Menu source ↗</a>`:''}</div>`;
+}
+
 function dishServiceEvidenceMarkup(dish,{selected=false}={}) {
   const notes=dish?.serviceEvidence||[];
   if(!notes.length)return '';
@@ -2652,7 +2659,7 @@ function renderDishLookup() {
   const markup = visible.map(dish=>{
     const alias=dishSearchAlias(dish,field.value);
     const context=dishServiceContextMatch(dish,field.value,service.value);
-    return `<button type="button" class="dish-lookup-choice" data-action="choose-dish" data-dish="${escapeAttribute(dish.id)}" aria-pressed="${state.dish===dish.id}"><strong>${escapeHtml(dish.name)}</strong>${alias?`<small>Recorded alias: ${escapeHtml(alias)}</small>`:''}${context?`<small class="dish-context-match">Matches special service note: ${escapeHtml(context)} · ${Object.hasOwn(DISH_PROGRAMS,service.value)?'recorded dish service below':'ordinary service below'}</small>`:''}<span>${escapeHtml(dish.components)}</span><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · ${selectionDishCounts.get(dish.id)||0} in your selection · ${dishSuggestionCount(dish.id)} overall</small>${dish.serviceEvidence?.length?`<small>Special service notes (${dish.serviceEvidence.length}) · select to read</small>`:''}</button>`;
+    return `<button type="button" class="dish-lookup-choice" data-action="choose-dish" data-dish="${escapeAttribute(dish.id)}" aria-pressed="${state.dish===dish.id}"><strong>${escapeHtml(dish.name)}</strong>${alias?`<small>Recorded alias: ${escapeHtml(alias)}</small>`:''}${context?`<small class="dish-context-match">Matches special service note: ${escapeHtml(context)} · ${Object.hasOwn(DISH_PROGRAMS,service.value)?'recorded dish service below':'ordinary service below'}</small>`:''}<span>${escapeHtml(dish.components)}</span><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · ${selectionDishCounts.get(dish.id)||0} in your selection · ${dishSuggestionCount(dish.id)} overall</small>${dish.note?.trim()?`<small class="dish-menu-context-marker">Menu context available</small>`:''}${dish.serviceEvidence?.length?`<small>Special service notes (${dish.serviceEvidence.length}) · select to read</small>`:''}</button>`;
   }).join('');
   // Avoid replacing the focused row on a redraw that changes no dish content.
   if (renderedDishLookupMarkup !== markup) {
@@ -4392,12 +4399,12 @@ function servicePairingMarkup(entry,summary) {
   const match = selectedPairing(entry);
   const qualified=pair=>Boolean(entry.pairingReview?.conditional || pair?.conditional);
   if(dish) {
-    if(!match)return `<div class="service-pairings"><h3>Selected dish</h3>${legacyDishNotice(dish)}<p>No reviewed suggestion for ${escapeHtml(dish.name)}.</p>${dishServiceEvidenceMarkup(dish)}</div>`;
+    if(!match)return `<div class="service-pairings"><h3>Selected dish</h3>${legacyDishNotice(dish)}<p>No reviewed suggestion for ${escapeHtml(dish.name)}.</p>${dishMenuContextMarkup(dish)}${dishServiceEvidenceMarkup(dish)}</div>`;
     // A narrower explicitly scoped producer reference can retain its exact
     // conditional reason. Other unresolved identities must not be promoted,
     // but an existing recorded link is not the same as no suggestion.
-    if(unresolved&&!(scopedReference&&qualified(match)))return `<div class="service-pairings"><h3>Selected dish · ${escapeHtml(match.name)}</h3>${legacyDishNotice(dish)}<p>Recorded suggestion; confirm the reference first.</p><small>See Food pairings for the recorded rationale and considerations.</small>${dishServiceEvidenceMarkup(dish)}</div>`;
-    return `<div class="service-pairings"><h3>Selected dish · ${escapeHtml(match.name)}</h3>${legacyDishNotice(dish)}<p>${escapeHtml(match.reason || 'No specific pairing reason documented.')}</p><small>Editorial suggestion${qualified(match) ? ' · Confirm reference bottle or recipe' : ''}. See Food pairings for considerations.</small>${dishServiceEvidenceMarkup(dish)}</div>`;
+    if(unresolved&&!(scopedReference&&qualified(match)))return `<div class="service-pairings"><h3>Selected dish · ${escapeHtml(match.name)}</h3>${legacyDishNotice(dish)}<p>Recorded suggestion; confirm the reference first.</p><small>See Food pairings for the recorded rationale and considerations.</small>${dishMenuContextMarkup(dish)}${dishServiceEvidenceMarkup(dish)}</div>`;
+    return `<div class="service-pairings"><h3>Selected dish · ${escapeHtml(match.name)}</h3>${legacyDishNotice(dish)}<p>${escapeHtml(match.reason || 'No specific pairing reason documented.')}</p><small>Editorial suggestion${qualified(match) ? ' · Confirm reference bottle or recipe' : ''}. See Food pairings for considerations.</small>${dishMenuContextMarkup(dish)}${dishServiceEvidenceMarkup(dish)}</div>`;
   }
   if(!pairs.length)return '';
   const label=unresolved?(scopedReference&&pairs.every(qualified)?'Conditional suggestions':'Recorded suggestions · confirmation needed'):'Suggested pairings';
