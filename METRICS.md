@@ -1,5 +1,13 @@
 # Voodoo Drink Library · current verified scorecard
 
+## Candidate 374–378 · swap dishes while retaining shared table context
+
+374: one optional, explicit Swap dishes · show [exact second dish] pairings action within the existing open table panel. Only current exact listed distinct dishes with reviewed references qualify; unreviewed second keeps evidence-gap notice and no swap. Raw Oysters Wine (3) + Rockefeller (2) share Santa Margherita (1); swap shows the two Rockefeller profiles without recreating either dish or widening drink filters.
+375: retain both exact dish IDs in reversed order, current drink query/family/Saved group, disclosure and shared visible count. Former secondary-search query is reset because the new second is the old primary; Back restores original query and selection. Ordinary URL changes only its primary dish; no extra URL parameter, storage or catalog changes. Focus stays on the explicit swap button; directly entering shared profile shows the correct reversed pair. Pending query, study/profile, hidden, stale exact button IDs and missing evidence suppress action.
+376: correct complementary-group language when a local search filters out all matching lunch choices or pins current first. Preserve preparation caution. Reversed chicken + red beans special retains exact source-scoped You Pick 2 combination warning in both table panel and shared profile; requires evidence on both current records and exact recorded complementary membership in either direction.
+377: synthetic Saved/query scope and immutable local bookmarks verified; exact stale dataset action rejected, unreviewed side0 no action. Five targeted workflow regressions (three initial red→green, reverse caveat red→green, additional preservation guard PASS), existing table recovery/selection and accessibility fixture checks 63/63 PASS. No fabricated dish compatibility, recipe, flavor or strength.
+378: button wraps and uses 44px minimum in the existing measured panel; exact runtime c4b7afa54374c20bcccf3d72, hashes44. Full New York/UTC, CI, and Pages/browser verification pending. Plan docs/superpowers/plans/2026-12-25-swap-dishes.md.
+
 ## Candidate 370–373 · quick search in the second-dish chooser
 
 370: Shared pairing's native second-dish chooser previously exposed 66 recorded alternatives without a local search. Add one compact labeled search within the existing optional panel, reusing exact recorded name, alias, components and menu section matching. Ranking and current drink intersection counts preserved; complementary You Pick 2 choices remain grouped first. No automatic dish selection.
