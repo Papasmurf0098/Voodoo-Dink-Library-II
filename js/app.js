@@ -929,6 +929,16 @@ function handleClick(event) {
     retryFood();
   } else if (action === 'share-profile') {
     shareCurrentProfile();
+  } else if (action === 'compare-recipe-version') {
+    const origin=state.entries.find(item=>item.id===state.selectedId);
+    const target=recipeVersionTarget(origin);
+    const compare=elements.profilePanel.querySelector('#profileCompare');
+    if(actionTarget.isConnected&&target?.id===actionTarget.dataset.versionId&&compare){
+      compare.open=true;
+      showComparison(target.id,{trainingOpen:true});
+      compare.querySelector('#compareTraining > summary')?.focus();
+      rememberProfilePosition();
+    }
   } else if (action === 'compare-choice') {
     if (actionTarget.isConnected) showComparison(actionTarget.dataset.compareId);
   } else if (action === 'compare-more') {
@@ -1375,6 +1385,13 @@ function setLoadMoreMarkup(markup) {
 function createNavigationCounts() {
   return {families:new Map(),categories:new Map(),dishes:new Map(),tastingStages:new Map(),strengths:new Map(),supplementalEligible:new Set()};
 }
+function supplementalRecipeStatus(row) {
+  if(row.menuStatus==='listed')return row.seasonal?'Seasonal menu listing':'Menu listed';
+  return row.menuStatus==='not-found'?'Historical reference':'Menu status unconfirmed';
+}
+function orderSupplementalRecipes(a,b) {
+  return Number(b.menuStatus==='listed')-Number(a.menuStatus==='listed')||a.recipeName.localeCompare(b.recipeName);
+}
 // A product note is not a drink match. Show a separate, compact disclosure
 // using the same traversal's eligible recipe IDs and existing note navigation.
 function renderSupplementalResults(navigationCounts,profileCount){
@@ -1400,7 +1417,7 @@ function renderSupplementalResults(navigationCounts,profileCount){
   const markup=`<details><summary>Ingredient product notes · ${groups.size} ${groups.size===1?'product':'products'}, ${count} recipe ${count===1?'reference':'references'}</summary>
     <p class="service-scope">Separate named product notes in this selection, not part of the drink profile count. Original training lines do not confirm current recipes or bottles.</p>
     ${[...groups.values()].sort((a,b)=>a[0].product.name.localeCompare(b[0].product.name)).map(rows=>`<section><h3>${escapeHtml(rows[0].product.name)}</h3><div>
-      ${rows.sort((a,b)=>a.recipeName.localeCompare(b.recipeName)).map(row=>`<button type="button" class="ingredient-reference-link supplemental-result-link" data-drink-id="${escapeAttribute(row.recipeId)}" data-ingredient-note-jump="${escapeAttribute(row.product.id)}" aria-label="Open ${escapeAttribute(row.recipeName)}: ${escapeAttribute(row.product.name)} product note"><strong>${escapeHtml(row.recipeName)}</strong><small>Original training page ${row.page}: ${escapeHtml(row.trainingLine)} ↗</small></button>`).join('')}
+      ${rows.sort(orderSupplementalRecipes).map(row=>`<button type="button" class="ingredient-reference-link supplemental-result-link" data-drink-id="${escapeAttribute(row.recipeId)}" data-ingredient-note-jump="${escapeAttribute(row.product.id)}" aria-label="Open ${escapeAttribute(row.recipeName)}: ${escapeAttribute(row.product.name)} product note · ${supplementalRecipeStatus(row)}"><strong>${escapeHtml(row.recipeName)}</strong><small>${supplementalRecipeStatus(row)} · Original training page ${row.page}: ${escapeHtml(row.trainingLine)} ↗</small></button>`).join('')}
     </div></section>`).join('')}
   </details>`;
   if(renderedSupplementalMarkup!==markup||!panel.firstChild){
@@ -3115,12 +3132,12 @@ function recipeReferencesMarkup(entry) {
 }
 
 function supplementalRelatedRecipeMarkup(entry,product) {
-  const related=(supplementalRecipeReferences.get(product.id)||[]).filter(row=>row.recipeId!==entry.id);
+  const related=(supplementalRecipeReferences.get(product.id)||[]).filter(row=>row.recipeId!==entry.id).sort(orderSupplementalRecipes);
   if(!related.length)return '';
   return `<div class="ingredient-note-related">
     <h4>Also recorded in</h4>
     <p class="service-scope">Original ingredient references, not a confirmed current recipe, bottle or stock.</p>
-    ${related.map(row=>`<button type="button" class="ingredient-reference-link" data-reference-source="supplemental:${escapeAttribute(product.id)}" data-drink-id="${escapeAttribute(row.recipeId)}" data-ingredient-note-jump="${escapeAttribute(product.id)}" aria-label="Open ${escapeAttribute(row.recipeName)}: ${escapeAttribute(product.name)} product note"><strong>${escapeHtml(row.recipeName)}</strong><small>Original training page ${row.page}: ${escapeHtml(row.trainingLine)} ↗</small></button>`).join('')}
+    ${related.map(row=>`<button type="button" class="ingredient-reference-link" data-reference-source="supplemental:${escapeAttribute(product.id)}" data-drink-id="${escapeAttribute(row.recipeId)}" data-ingredient-note-jump="${escapeAttribute(product.id)}" aria-label="Open ${escapeAttribute(row.recipeName)}: ${escapeAttribute(product.name)} product note · ${supplementalRecipeStatus(row)}"><strong>${escapeHtml(row.recipeName)}</strong><small>${supplementalRecipeStatus(row)} · Original training page ${row.page}: ${escapeHtml(row.trainingLine)} ↗</small></button>`).join('')}
   </div>`;
 }
 
@@ -3173,6 +3190,20 @@ function supplementalIngredientMarkup(entry) {
   </details>`;
 }
 
+// Only explicitly documented versions with both exact original pages may
+// enter this shortcut. Do not infer a version from similar cocktail names.
+function recipeVersionTarget(entry) {
+  const pairs={'blanche-devereaux-vol-2':'blanche-devereaux-vol-3','blanche-devereaux-vol-3':'blanche-devereaux-vol-2'};
+  if(!entry||!Object.hasOwn(pairs,entry.id)||!getBuildSheet(entry)?.text)return null;
+  return state.entries.find(item=>item.id===pairs[entry.id]&&getBuildSheet(item)?.text)||null;
+}
+function recipeVersionMarkup(entry) {
+  const target=recipeVersionTarget(entry);
+  if(!target)return '';
+  const status=supplementalRecipeStatus({menuStatus:target.menu?.status,seasonal:target.menu?.seasonal});
+  return `<button type="button" class="training-product-note-jump" data-action="compare-recipe-version" data-version-id="${escapeAttribute(target.id)}">Compare original with ${escapeHtml(target.name)} · ${status}</button>`;
+}
+
 function quickReadMarkup(entry) {
   const contrast = getRecipeContrast(entry);
   const recipe = ['Cocktail', 'Mocktail'].includes(entry.family);
@@ -3192,7 +3223,7 @@ function quickReadMarkup(entry) {
         ${summary.notes.length ? `<div class="service-taste"><h3>${escapeHtml(summary.label)}</h3><p>${escapeHtml(summary.text)}</p></div>` : ''}
         ${pairingBrief}
         <div class="service-confirm${contrast ? ' service-confirm--contrast' : ''}"><h3>Confirm before describing</h3>${contrast ? recipeContrastMarkup(contrast) : `<p>${escapeHtml(entry.research?.ambiguityStatus || 'Reference only; venue pour not inspected.')}</p>`}
-        <small>${seasonal ? 'Seasonal listing checked ' + escapeHtml(entry.menu.checkedAt || 'unknown date') + '. Confirm current availability.' : entry.menu?.status === 'listed' ? 'Menu listing is not a stock guarantee.' : 'Not found on retrieved menu; not a confirmed discontinuation.'}</small></div>
+        <small>${seasonal ? 'Seasonal listing checked ' + escapeHtml(entry.menu.checkedAt || 'unknown date') + '. Confirm current availability.' : entry.menu?.status === 'listed' ? 'Menu listing is not a stock guarantee.' : 'Not found on retrieved menu; not a confirmed discontinuation.'}</small>${recipeVersionMarkup(entry)}</div>
         ${entry.strength?.note ? `<div class="service-strength"><h3>Strength reference</h3><p>${escapeHtml(formatStrength(entry.strength) || 'Not published')}</p><small>${escapeHtml(entry.strength.note)}</small></div>` : ''}
       </div>
       ${profileIngredientMarkup(entry,recipe)}

@@ -422,7 +422,7 @@ export function getCategories(entries, family = 'All') {
 
 // Keep producer-name matches apart from drink identity, tasting and original
 // source text. Generic ingredient words alone do not establish a brand.
-const GENERIC_PRODUCT_NAME_WORDS=new Set(['rum','gin','bourbon','whiskey','liqueur','creme','de','cacao','menthe','blonde','white','bitters','orange','aloe','chicory','coffee','espresso','verde','glaciale','no','6','1888','americano']);
+const GENERIC_PRODUCT_NAME_WORDS=new Set(['rum','gin','bourbon','whiskey','liqueur','creme','de','cacao','menthe','blonde','white','bitters','orange','aloe','chicory','coffee','espresso','verde','glaciale','no','6','1888','americano','tequila','reposado']);
 export function findSupplementalProductMatches(index,query) {
   const terms=tokenize(query);
   const matches=new Map();

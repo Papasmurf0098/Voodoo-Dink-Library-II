@@ -875,3 +875,13 @@ test('Brancamenta and menu Fernet-Menta resolve the existing Branca Menta profil
   assert.equal(findSupplementalProductMatches(buildSupplementalRecipeReferences(entries),'Brancamenta').size,0);
   assert.equal(entries.length,359);
 });
+
+test('the Corazon Reposado note is discoverable by distinct producer name, not generic style words',async()=>{
+  const {findSupplementalProductMatches}=await import('../js/catalog.js');
+  const {buildSupplementalRecipeReferences}=await import('../js/build-sheets.js');
+  const index=buildSupplementalRecipeReferences(entries);
+  for(const query of ['Corazon Reposado','Corazón Reposado Tequila']){
+    assert.deepEqual([...findSupplementalProductMatches(index,query).keys()].sort(),['blanche-devereaux-vol-2','blanche-devereaux-vol-3']);
+  }
+  for(const query of ['Reposado','Tequila','Reposado Tequila','Corazon Blanco'])assert.equal(findSupplementalProductMatches(index,query).size,0,query);
+});

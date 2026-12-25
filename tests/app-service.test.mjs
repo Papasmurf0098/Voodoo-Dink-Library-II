@@ -1530,3 +1530,65 @@ test('stale vocabulary button cannot start a round when a pending search returns
     assert.equal(ui.win.sessionStorage.getItem('voodoo:study-session:v1'),null);
   }finally{ui.close();}
 });
+
+test('supplemental note links distinguish listed and historical recipe versions before opening',async()=>{
+  const ui=await mount('?q=Corazon+Reposado');
+  try{
+    const panel=ui.$('#supplementalProductResults');
+    assert.equal(panel.hidden,false);
+    panel.querySelector('details').open=true;
+    const links=[...panel.querySelectorAll('[data-ingredient-note-jump="corazon-reposado"]')];
+    assert.deepEqual(links.map(e=>e.dataset.drinkId),['blanche-devereaux-vol-3','blanche-devereaux-vol-2']);
+    assert.match(links[0].textContent,/Menu listed/);
+    assert.match(links[1].textContent,/Historical reference/);
+    assert.match(links[0].getAttribute('aria-label'),/Menu listed/);
+    assert.match(links[1].getAttribute('aria-label'),/Historical reference/);
+    links[0].click();
+    const reverse=ui.$('#profileIngredientNotes [data-ingredient-note-jump="corazon-reposado"][data-drink-id="blanche-devereaux-vol-2"]');
+    assert.match(reverse.textContent,/Historical reference/);
+    assert.match(reverse.getAttribute('aria-label'),/Historical reference/);
+    reverse.click();
+    assert.equal(ui.$('#profileTitle').textContent,'Blanche Devereaux Vol. 2');
+    const forward=ui.$('#profileIngredientNotes [data-ingredient-note-jump="corazon-reposado"][data-drink-id="blanche-devereaux-vol-3"]');
+    assert.match(forward.textContent,/Menu listed/);
+    ui.click('[data-action="previous-profile"]');
+    await until(()=>ui.$('#profileTitle').textContent==='Blanche Devereaux Vol. 3');
+    assert.equal(ui.$('#profileIngredientNotes').open,true);
+    await until(()=>ui.win.document.activeElement.dataset.drinkId==='blanche-devereaux-vol-2');
+  }finally{ui.close();}
+});
+
+test('exact Blanche recipe versions can open their original build comparison directly from the Service brief',async()=>{
+  for(const [from,to,pageA,pageB] of [
+    ['blanche-devereaux-vol-3','blanche-devereaux-vol-2',4,29],
+    ['blanche-devereaux-vol-2','blanche-devereaux-vol-3',29,4],
+  ]){
+    const ui=await mount('?drink='+from);
+    try{
+      const url=ui.win.location.href;
+      const jump=ui.$('#profileService [data-action="compare-recipe-version"]');
+      assert.ok(jump,'missing direct original-version comparison');
+      assert.equal(jump.dataset.versionId,to);
+      assert.match(jump.textContent,from.endsWith('3')?/Historical reference/:/Menu listed/);
+      assert.equal(ui.$('#profileCompare').open,false);
+      jump.click();
+      assert.equal(ui.$('#profileCompare').open,true);
+      assert.equal(ui.$('#compareOutput').dataset.compareId,to);
+      assert.equal(ui.$('#compareTraining').open,true);
+      assert.equal(ui.win.document.activeElement,ui.$('#compareTraining > summary'));
+      assert.equal(ui.win.location.href,url);
+      const headers=[...ui.$('#compareTraining').querySelectorAll('.compare-build-sources > div')];
+      assert.match(headers[0].textContent,new RegExp('Original training page '+pageA));
+      assert.match(headers[1].textContent,new RegExp('Original training page '+pageB));
+      assert.match(ui.$('#compareTraining').textContent,/Nut Allergy/);
+      assert.match(ui.$('#compareTraining').textContent,/Historical reference/);
+      ui.click('[data-action="compare-open-profile"]');
+      await until(()=>ui.$('#profileTitle').textContent.includes(from.endsWith('3')?'Vol. 2':'Vol. 3'));
+      ui.click('[data-action="previous-profile"]');
+      await until(()=>ui.$('#compareTraining')?.open);
+      assert.equal(ui.$('#compareOutput').dataset.compareId,to);
+    }finally{ui.close();}
+  }
+  const ui=await mount('?drink=fortunate-son');
+  try{assert.equal(ui.$('[data-action="compare-recipe-version"]'),null);}finally{ui.close();}
+});

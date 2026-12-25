@@ -1,5 +1,10 @@
 # Voodoo Drink Library II
 
+## Current improvement candidate (104–106)
+
+Standard Corazón Reposado is a separate educational ingredient reference for the exact Blanche Vol. 2 and Vol. 3 sources, distinct from the canonical Blanco profile. Search and reciprocal product notes label recorded menu status; one-step original version comparison in the Service brief preserves each source and explicit warning. Full local validation: 411/411 tests, 44 release hashes, unchanged matching beverage catalogs. See [release notes](RELEASE_NOTES.md) for deployment gate.
+
+
 A drink reference for Voodoo Bayou, Palm Beach Gardens: tasting profiles, qualified strength references, and pairings with named dishes from the location-linked menu.
 
 ## Current published release · December 24, 2026

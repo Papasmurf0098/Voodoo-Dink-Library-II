@@ -84,11 +84,11 @@ test('supplemental ingredient notes are exact source-scoped references, not cata
   const entries=JSON.parse(readFileSync(new URL('../data/drinks.json',import.meta.url),'utf8')).entries;
   const get=id=>entries.find(e=>e.id===id);
   const all=entries.flatMap(e=>getSupplementalIngredientNotes(e));
-  assert.equal(new Set(all.map(n=>n.product.id)).size,14);
-  assert.equal(new Set(all.map(n=>n.recipeId)).size,12);
-  assert.equal(all.length,18);
-  assert.equal(all.filter(n=>n.catalogLine).length,9);
-  assert.equal(all.filter(n=>n.trainingLine).length,18);
+  assert.equal(new Set(all.map(n=>n.product.id)).size,15);
+  assert.equal(new Set(all.map(n=>n.recipeId)).size,14);
+  assert.equal(all.length,20);
+  assert.equal(all.filter(n=>n.catalogLine).length,11);
+  assert.equal(all.filter(n=>n.trainingLine).length,20);
   for(const row of all){
     assert.match(row.product.sourceUrl,/^https:\/\//);
     assert.ok(row.product.notes.length);
@@ -142,10 +142,10 @@ test('additional ingredient notes distinguish named products from generic brand 
 test('shared supplemental ingredient references index only exact present recipe/product associations',async()=>{
   const {buildSupplementalRecipeReferences}=await import('../js/build-sheets.js');
   const groups=buildSupplementalRecipeReferences(entries);
-  assert.equal(groups.size,14);
-  assert.equal([...groups.values()].reduce((n,rows)=>n+rows.length*(rows.length-1),0),10);
+  assert.equal(groups.size,15);
+  assert.equal([...groups.values()].reduce((n,rows)=>n+rows.length*(rows.length-1),0),12);
   const shared=[...groups].filter(([,rows])=>rows.length>1).map(([id,rows])=>[id,rows.length]);
-  assert.deepEqual(shared.sort(),[['caffe-borghetti',3],['munyons-paw-paw',2],['tempus-fugit-cacao',2]]);
+  assert.deepEqual(shared.sort(),[['caffe-borghetti',3],['corazon-reposado',2],['munyons-paw-paw',2],['tempus-fugit-cacao',2]]);
   const subset=buildSupplementalRecipeReferences(entries.filter(e=>e.id!=='hooo-lawd'));
   assert.equal(subset.get('caffe-borghetti').length,2);
   assert.equal(subset.has('brancamenta'),false);
@@ -218,4 +218,24 @@ test('vocabulary recall cards deduplicate exact sourced terms and keep selected 
   assert.ok(one.every(c=>c.examples.every(e=>e.recipeId==='fortunate-son')));
   assert.match(one.find(c=>c.id==='ingredient:orgeat').scope,/allerg/i);
   assert.equal(getTermStudyCards(entries.filter(e=>e.family==='Wine')).length,0);
+});
+
+test('Corazon Reposado references preserve both exact Blanche versions without linking Blanco or asserting stock',async()=>{
+  const {getSupplementalIngredientNotes,buildSupplementalRecipeReferences}=await import('../js/build-sheets.js');
+  const get=id=>entries.find(e=>e.id===id);
+  const refs=buildSupplementalRecipeReferences(entries).get('corazon-reposado');
+  assert.ok(refs,'missing standard reposado product reference');
+  assert.deepEqual(refs.map(r=>[r.recipeId,r.page,r.catalogLine,r.trainingLine]),[
+    ['blanche-devereaux-vol-2',29,'Corazón Reposado Tequila','2.0oz Corazon Reposado'],
+    ['blanche-devereaux-vol-3',4,'Corazón Reposado','1.5 oz Corazon Reposado'],
+  ]);
+  assert.match(refs[0].product.notes,/standard Single Estate/i);
+  assert.match(refs[0].product.notes,/not.*venue/i);
+  assert.match(refs[0].product.notes,/earthy.*vanilla.*almond.*herb/i);
+  assert.match(refs[0].product.sourceUrl,/tequilacorazon.com\/single-estate-tequila/);
+  assert.match(refs[0].product.menuContext,/Vol\. 3/);
+  assert.match(refs[0].product.menuContext,/historical Vol\. 2/);
+  assert.equal(getSupplementalIngredientNotes(get('gris-gris-rita')).some(r=>r.product.id==='corazon-reposado'),false);
+  assert.equal(getSupplementalIngredientNotes(get('snake-oil-saloon')).some(r=>r.product.id==='corazon-reposado'),false);
+  assert.equal(getSupplementalIngredientNotes(get('corazon-tequila-blanco')).length,0);
 });

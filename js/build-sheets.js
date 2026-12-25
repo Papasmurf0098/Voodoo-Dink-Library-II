@@ -278,6 +278,12 @@ export function getRecipeContrast(entry) {
 // lines. They are not independent menu entries, tasting notes for the mixed
 // cocktail, or additions to the reviewed catalog/availability counts.
 const supplementalProducts = {
+  'corazon-reposado':{
+    name:'Corazón Reposado Tequila',kind:'Reposado tequila',
+    notes:'Earthy palate, rounded with gentle vanilla, almond and fresh herb notes; thyme, grass and agave on the nose. This is the standard Single Estate reference aged 6–8 months in American oak, not a confirmed venue bottle or private barrel.',
+    sourceUrl:'https://www.tequilacorazon.com/single-estate-tequila',sourceLabel:'Producer Single Estate reference',
+    menuContext:'Retrieved menu names Corazon Reposado for Blanche Devereaux Vol. 3 (December 24); historical Vol. 2 is a separate original training recipe, not a current menu claim.',
+  },
   'brugal-1888':{
     name:'Brugal 1888',kind:'Double-aged Dominican rum',
     notes:'Rounded palate with toffee, vanilla, peach, cocoa and clove; dried fruit and cinnamon on the nose. This describes the uninfused reference rum.',
@@ -365,6 +371,8 @@ const supplementalProducts = {
 // matching: generic menu cacao, mint, aloe and unspecified Ancho Reyes do not
 // identify a particular product. A training-only line stays training-only.
 const supplementalIngredientRows = [
+  ['blanche-devereaux-vol-2','corazon-reposado','Corazón Reposado Tequila',29,'2.0oz Corazon Reposado'],
+  ['blanche-devereaux-vol-3','corazon-reposado','Corazón Reposado',4,'1.5 oz Corazon Reposado'],
   ['the-mixtress','brugal-1888','Brugal 1888',10,'1.5 oz Brugal 1888 Hibiscus infused'],
   ['voodoo-child','bulleit-bourbon','Bulleit Bourbon',28,'1.75 oz Bulleit Bourbon'],
   ['frozen-hurricane','papas-pilar-blonde',"Papa's Pilar Blonde Rum",17,'Papa’s Pilar Blonde'],
@@ -405,7 +413,7 @@ export function buildSupplementalRecipeReferences(entries) {
     for(const row of getSupplementalIngredientNotes(entry)){
       const refs=groups.get(row.product.id)||[];
       if(refs.some(ref=>ref.recipeId===entry.id))continue;
-      refs.push({...row,recipeName:entry.name});
+      refs.push({...row,recipeName:entry.name,menuStatus:entry.menu?.status||null,seasonal:entry.menu?.seasonal===true});
       groups.set(row.product.id,refs);
     }
   }
