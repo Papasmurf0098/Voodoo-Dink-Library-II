@@ -1,5 +1,12 @@
 # December 24, 2026 · cycle 103 (published)
 
+## Candidate cycles 113–114
+
+- Optional study products practice uses 18 named source-backed ingredient cards, 15 in original training-only scope, exact selected examples, 10+8 bounded batches, independent pause/resume and no new persisted scores.
+- Compact overlapping menu sections reduce duplication, exact navigation/return and source scope preserved.
+- 428/428 local automated checks, 44 exact asset hashes, unchanged beverage catalog. Publish and measure actual narrow rendering separately.
+
+
 ## Candidate cycles 110–112
 
 - One-step exact menu-section browsing from Service brief; contextual return preserves origin and focus, including multi-section cocktails.

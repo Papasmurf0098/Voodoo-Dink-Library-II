@@ -1,5 +1,10 @@
 # Voodoo Drink Library II
 
+## Candidate product practice and compact menu sections (113–114)
+
+Study products in a narrowed cocktail selection recalls 18 source-scoped ingredient product notes; original training mode includes only 15 training-backed notes. Existing pause, bounded batches, selected examples and exact source links reused. Menu sections appear once as compact direct browse actions instead of duplicate labels. Local 428/428 tests; see [release notes](RELEASE_NOTES.md) for publication.
+
+
 ## Candidate menu and ingredient integration (110–112)
 
 Browse exact menu sections from the Service brief and return to the originating profile. Three separately sourced menu-only products join ingredient notes without inventing training-page associations; exact recorded ingredient names jump to their own note. 425/425 local checks. See [release notes](RELEASE_NOTES.md) for verified publication.

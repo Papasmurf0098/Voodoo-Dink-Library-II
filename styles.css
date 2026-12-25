@@ -914,9 +914,11 @@ body { background-color: var(--obsidian); }
 
 /* Compact source-scoped cocktail menu placement, with a comfortable source link. */
 .menu-section-scope { font-size:.8rem; color:var(--muted); overflow-wrap:anywhere; }
-.service-menu-sections { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; }
-.service-menu-sections > p { flex:1 1 180px; margin:4px 0; }
-.service-menu-sections > a { display:inline-flex; align-items:center; min-height:44px; max-width:100%; overflow-wrap:anywhere; }
+.service-menu-sections { display:grid; min-width:0; gap:4px; }
+.service-menu-sections > p { margin:2px 0; }
+.menu-section-evidence { display:flex; flex-wrap:wrap; gap:2px 8px; align-items:center; }
+.menu-section-evidence > p { flex:1 1 125px; margin:2px 0; }
+.menu-section-evidence > a { display:inline-flex; align-items:center; min-height:44px; max-width:100%; overflow-wrap:anywhere; }
 
 /* Keep the two measured narrow evidence links tappable, without making the
    existing source ledger rows needlessly taller or changing other link lists. */
@@ -924,5 +926,5 @@ body { background-color: var(--obsidian); }
 .profile-scroll .source-links a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; overflow-wrap: anywhere; }
 .profile-scroll .source-links li { padding: 4px 0; }
 
-.menu-section-browse { flex:1 0 100%; display:flex; flex-wrap:wrap; gap:6px; }
-.menu-section-browse button { min-width:0; flex:1 1 145px; overflow-wrap:anywhere; }
+.menu-section-browse { display:flex; flex-wrap:wrap; gap:6px; min-width:0; }
+.menu-section-browse button { min-width:0; flex:1 1 100px; padding:6px; min-height:44px; line-height:1.25; overflow-wrap:anywhere; border:1px solid var(--line); border-radius:8px; }

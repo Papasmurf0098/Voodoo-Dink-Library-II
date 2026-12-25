@@ -1751,3 +1751,62 @@ test('exact recorded ingredient names jump to their own in-profile product note 
     assert.match(sh.$('#profileTraining').textContent,/Top with Charleston Bloody Mary Mix/);
   }finally{sh.close();}
 });
+
+test('product note practice uses exact selected references, independently pauses and continues bounded unique batches',async()=>{
+  const ui=await mount('?q=Endless+Bloody+Mary');
+  try{
+    const button=ui.$('[data-action="study-start-products"]');
+    assert.ok(button);assert.equal(button.hidden,false);assert.match(button.textContent,/Study products \(2\)/);
+    button.click();
+    const question=ui.$('#studyQuestion').textContent;
+    assert.match(question,/Irvine|Zing Zang/);
+    ui.click('[data-action="study-reveal"]');
+    assert.match(ui.$('#studyAnswer').textContent,/Recorded menu ingredient/);
+    assert.match(ui.$('#studyAnswer').textContent,/not.*venue/i);
+    assert.doesNotMatch(ui.$('#studyAnswer').textContent,/Original training page/);
+    assert.equal(ui.$('[data-action="study-open-profile"]'),null);
+    ui.click('[data-action="study-exit"]');
+    assert.match(button.textContent,/Resume products/);
+    assert.ok(JSON.parse(ui.win.sessionStorage.getItem('voodoo:study-session:v1')).rounds.products.revealed);
+    ui.click('[data-action="study-start-products"]');
+    assert.equal(ui.$('#studyQuestion').textContent,question);
+    ui.click('[data-action="study-end"]');
+    assert.equal(ui.win.sessionStorage.getItem('voodoo:study-session:v1'),null);
+  }finally{ui.close();}
+  const all=await mount('?family=Cocktail');
+  try{
+    assert.match(all.$('[data-action="study-start-products"]').textContent,/\(18\)/);
+    all.click('[data-action="study-start-products"]');
+    const seen=new Set();
+    for(const length of [10,8]){
+      for(let i=0;i<length;i++){
+        const question=all.$('#studyQuestion').textContent;assert.equal(seen.has(question),false);seen.add(question);
+        all.click('[data-action="study-reveal"]');all.click('[data-action="study-next"]');
+      }
+      if(length===10)all.click('[data-action="study-continue"]');
+    }
+    assert.equal(seen.size,18);
+    assert.equal(all.$('[data-action="study-continue"]'),null);
+  }finally{all.close();}
+  const home=await mount('');
+  try{assert.equal(home.$('[data-action="study-start-products"]').hidden,true);}finally{home.close();}
+});
+
+test('multi-membership menu browse lists each section once, with descriptive actions and dated scope',async()=>{
+  const ui=await mount('?drink=frozen-bourbon-milk-punch');
+  try{
+    const section=ui.$('#profileMenuSections');
+    for(const label of ['Frozen cocktails','After-dinner drinks','Happy hour cocktails']){
+      assert.equal(section.textContent.split(label).length-1,1,label);
+    }
+    const buttons=[...section.querySelectorAll('[data-action="browse-menu-section"]')];
+    assert.equal(buttons.length,3);
+    assert.ok(buttons.every(e=>e.getAttribute('aria-label')?.startsWith('Browse ')&&!e.textContent.startsWith('Browse ')));
+    assert.match(section.textContent,/2026-12-24/);
+    assert.match(section.textContent,/not.*stock/i);
+    ui.click('[data-action="browse-menu-section"][data-section="happy-hour"]');
+    assert.equal(ui.$('#resultCount').textContent,'8 profiles');
+    ui.click('[data-action="return-pairing-profile"]');
+    await until(()=>ui.win.document.activeElement.dataset.section==='happy-hour');
+  }finally{ui.close();}
+});

@@ -1,5 +1,10 @@
 # Voodoo Drink Library · measured development scorecard
 
+## Cycles 113–114
+
+18 named ingredient-product practice cards, 15 when original training-only; selected Endless two, no duplicate cards across 10+8 batches. Actual 320×568 cycle112 menu block 309.3px and redundant visible labels (each three sections twice): candidate shows each once with descriptive accessible action and flexible wrapping. Actual cycle112 Irvine/Zing Zang buttons 107.9/200.8×56.9, exact Irvine focus, zero measured issues. 428/428 tests, 44 release hashes, no actual user knowledge/rate inferred.
+
+
 ## Cycles 110–112
 
 38 menu memberships now offer exact full-section browse/return; 3 menu-only products increase distinct ingredient-only notes to 18 and associations to 23 across 16 cocktails; original 20 training associations unchanged. Fourteen exact recorded ingredient links reveal respective local note with one action, not another standalone profile. 425/425 verified checks and 44 release hashes; no real service behavior measured.

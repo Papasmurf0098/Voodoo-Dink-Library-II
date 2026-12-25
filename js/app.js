@@ -1,5 +1,5 @@
 import { loadCatalog, loadFood } from './data.js';
-import { getBuildSheet, getRecipeContrast, getSupplementalIngredientNotes, buildSupplementalRecipeReferences, getIngredientTermNotes, getTrainingTechniqueNotes, getTermStudyCards, getConsolidatedProductNote } from './build-sheets.js';
+import { getBuildSheet, getRecipeContrast, getSupplementalIngredientNotes, buildSupplementalRecipeReferences, getIngredientTermNotes, getTrainingTechniqueNotes, getTermStudyCards, getProductStudyCards, getConsolidatedProductNote } from './build-sheets.js';
 import { getStyleGuides, getStyleStudyCards, getWhiskeyLabelTerms, STYLE_GUIDES_CHECKED_AT } from './style-guides.js';
 import { pairingGuidance, pairingExamples } from './pairing-guidance.js';
 import { partitionSources, accessStatusLabel, reviewStatusLabel } from './provenance.js';
@@ -146,7 +146,7 @@ let studyRound = null;
 // Same-tab recovery only. Never write study progress to permanent storage,
 // backups, URLs or Recent. Store IDs/position, not answer or source text.
 const STUDY_CHECKPOINT_KEY='voodoo:study-session:v1';
-const STUDY_MODES=['tasting','build','pairing','style','terms'];
+const STUDY_MODES=['tasting','build','pairing','style','terms','products'];
 const STUDY_CHECKPOINT_LIMIT=256*1024;
 let studyCheckpointUnavailable=false;
 const pausedStudyRounds = readStudyCheckpoints();
@@ -460,6 +460,7 @@ function renderShell() {
           <button class="text-button" data-action="study-start" aria-controls="studyPanel" aria-expanded="false">Study selection</button>
           <button class="text-button" data-action="study-start-build" aria-controls="studyPanel" aria-expanded="false" hidden>Study builds</button>
           <button class="text-button" data-action="study-start-terms" aria-controls="studyPanel" aria-expanded="false" hidden>Study terms</button>
+          <button class="text-button" data-action="study-start-products" aria-controls="studyPanel" aria-expanded="false" hidden>Study products</button>
           <button class="text-button" data-action="study-start-pairing" aria-controls="studyPanel" aria-expanded="false" hidden>Study pairings</button>
         </div>
 
@@ -868,14 +869,14 @@ function handleClick(event) {
     event.preventDefault(); addCurrentGroup();
   } else if (action === 'remove-group') {
     removeCurrentGroup(actionTarget.dataset.group);
-  } else if (action === 'study-start' || action === 'study-start-build' || action === 'study-start-pairing' || action === 'study-start-style' || action === 'study-start-terms') {
-    startStudy(action === 'study-start-build' ? 'build' : action === 'study-start-pairing' ? 'pairing' : action === 'study-start-style' ? 'style' : action==='study-start-terms'?'terms':'tasting');
+  } else if (action === 'study-start' || action === 'study-start-build' || action === 'study-start-pairing' || action === 'study-start-style' || action === 'study-start-terms' || action==='study-start-products') {
+    startStudy(action === 'study-start-build' ? 'build' : action === 'study-start-pairing' ? 'pairing' : action === 'study-start-style' ? 'style' : action==='study-start-terms'?'terms':action==='study-start-products'?'products':'tasting');
   } else if (action === 'study-reveal') {
     if (currentStudyAction(actionTarget) && studyRound.cards[studyRound.index]) {
       studyRound.revealed = true; renderStudy(); document.querySelector('#studyAnswer')?.focus();
     }
   } else if (action === 'study-open-profile') {
-    if(currentStudyAction(actionTarget)&&studyRound.revealed&&!['style','terms'].includes(studyRound.mode)&&!state.selectedId) {
+    if(currentStudyAction(actionTarget)&&studyRound.revealed&&!['style','terms','products'].includes(studyRound.mode)&&!state.selectedId) {
       const entry=studyRound.cards[studyRound.index];
       if(entry)openProfile(entry.id,actionTarget);
     }
@@ -1536,7 +1537,7 @@ function studyPool(results = getFiltered()) {
   });
 }
 function studySelectionKey(pool,mode) {
-  const scope=mode==='style' ? JSON.stringify([state.family,state.category])+':' : mode==='pairing' ? state.dish+':' : mode==='terms'?JSON.stringify(pool.map(card=>[card.id,card.examples.map(e=>e.recipeId).sort()]).sort())+':':'';
+  const scope=mode==='style' ? JSON.stringify([state.family,state.category])+':' : mode==='pairing' ? state.dish+':' : mode==='terms'?JSON.stringify(pool.map(card=>[card.id,card.examples.map(e=>e.recipeId).sort()]).sort())+':':mode==='products'?JSON.stringify([Boolean(state.trainingOnly),pool.map(card=>[card.id,card.examples.map(e=>e.recipeId).sort()]).sort()])+':':'';
   return scope + pool.map(entry => entry.id).sort().join('|');
 }
 function buildStudyPool(results = getFiltered()) {
@@ -1626,6 +1627,7 @@ const STUDY_CONTROLS = {
   pairing: ['study-start-pairing','Study pairings','Resume pairings'],
   style: ['study-start-style','Practice styles','Resume styles'],
   terms: ['study-start-terms','Study terms','Resume terms'],
+  products: ['study-start-products','Study products','Resume products'],
 };
 function refreshStudyLabels() {
   for (const [mode,[action,start,resume]] of Object.entries(STUDY_CONTROLS)) {
@@ -1642,7 +1644,7 @@ function refreshStudyLabels() {
 function syncStudySelection(results) {
   const pools={
     tasting:studyPool(results),build:buildStudyPool(results),pairing:pairingStudyPool(results),
-    style:getStyleStudyCards(state.family,state.category),terms:getTermStudyCards(results),
+    style:getStyleStudyCards(state.family,state.category),terms:getTermStudyCards(results),products:getProductStudyCards(results,{trainingOnly:state.trainingOnly}),
   };
   availableStudySelections=Object.fromEntries(Object.entries(pools).map(([mode,pool])=>[mode,{count:pool.length,key:studySelectionKey(pool,mode)}]));
   // Restore only if every queued ID still belongs to this exact eligible
@@ -1661,10 +1663,14 @@ function syncStudySelection(results) {
   buildButton.disabled = !pools.build.length;
   buildButton.hidden = !pools.build.length || Boolean(studyRound);
   const termsButton=document.querySelector('[data-action="study-start-terms"]');
-  const termContext=state.family!=='All'||state.category!=='All'||state.trainingOnly||state.scope!=='all'||Boolean(normalizeText(state.query)||state.dish);
+  const termContext=state.family!=='All'||state.category!=='All'||state.trainingOnly||state.scope!=='all'||Boolean(normalizeText(state.query)||state.dish||state.menuSection);
   termsButton.disabled=!pools.terms.length||!termContext;
   termsButton.hidden=termsButton.disabled||Boolean(studyRound);
   termsButton.title='Recall sourced ingredient and technique terms in these profiles';
+  const productButton=document.querySelector('[data-action="study-start-products"]');
+  productButton.disabled=!pools.products.length||!termContext;
+  productButton.hidden=productButton.disabled||Boolean(studyRound);
+  productButton.title='Recall named ingredient product references in this selection';
   if(studyRound && studyRound.key!==availableStudySelections[studyRound.mode].key)closeStudy();
   refreshStudyLabels();
   button.title = pools.tasting.length ? 'Practice up to ten drinks from these results' : 'No source-backed tasting cards in these results';
@@ -1678,8 +1684,8 @@ function startStudy(mode = 'tasting') {
   if (searchTimer) {
     cancelSearch(); state.visible = PAGE_STEP; syncUrl(); renderLibrary();
   }
-  if(mode==='terms'&&document.querySelector('[data-action="study-start-terms"]').disabled){focusSearchResults();return;}
-  const pool = mode === 'style' ? getStyleStudyCards(state.family,state.category) : mode === 'build' ? buildStudyPool() : mode === 'pairing' ? pairingStudyPool() : mode==='terms'?getTermStudyCards(getFiltered()):studyPool();
+  if(['terms','products'].includes(mode)&&document.querySelector('[data-action="study-start-'+mode+'"]').disabled){focusSearchResults();return;}
+  const pool = mode === 'style' ? getStyleStudyCards(state.family,state.category) : mode === 'build' ? buildStudyPool() : mode === 'pairing' ? pairingStudyPool() : mode==='terms'?getTermStudyCards(getFiltered()):mode==='products'?getProductStudyCards(getFiltered(),{trainingOnly:state.trainingOnly}):studyPool();
   if (!pool.length) { elements.resultCount.focus({preventScroll:true}); return; }
   const key=studySelectionKey(pool,mode);
   // A visible Resume belongs to that exact old selection. Settling a
@@ -1747,7 +1753,7 @@ function studyActionsMarkup() {
   return `<div class="study-actions">${revealed ? '' : '<button class="button button--primary" data-action="study-reveal">Reveal answer</button>'}
     <button class="text-button" data-action="study-next">${revealed ? (index+1===cards.length?'Finish':'Next card') : 'Skip card'}</button>
     ${revealed?'<button class="text-button" data-action="study-mark" title="Set this card aside and continue">Review again later</button>':''}
-    ${revealed&&!['style','terms'].includes(studyRound.mode)?'<button type="button" class="text-button" data-action="study-open-profile">Inspect full profile</button>':''}</div>`;
+    ${revealed&&!['style','terms','products'].includes(studyRound.mode)?'<button type="button" class="text-button" data-action="study-open-profile">Inspect full profile</button>':''}</div>`;
 }
 
 function renderStudy() {
@@ -1763,11 +1769,12 @@ function renderStudy() {
   buildButton.hidden = true;
   pairingButton.hidden = true;
   const termsButton=document.querySelector('[data-action="study-start-terms"]');termsButton.hidden=true;
+  const productButton=document.querySelector('[data-action="study-start-products"]');productButton.hidden=true;
   const guide=document.querySelector('#styleGuide');
   const styleStart=guide.querySelector('[data-action="study-start-style"]');
   styleStart.disabled=true;
   if (studyRound.mode==='style') { guide.hidden=true; styleStart.setAttribute('aria-expanded','true'); }
-  else (studyRound.mode === 'build' ? buildButton : studyRound.mode === 'pairing' ? pairingButton : studyRound.mode==='terms'?termsButton:button).setAttribute('aria-expanded', 'true');
+  else (studyRound.mode === 'build' ? buildButton : studyRound.mode === 'pairing' ? pairingButton : studyRound.mode==='terms'?termsButton:studyRound.mode==='products'?productButton:button).setAttribute('aria-expanded', 'true');
   elements.catalogDeck.hidden = true;
   elements.supplementalProductResults.hidden=true;
   elements.loadMoreWrap.hidden = true;
@@ -1776,7 +1783,7 @@ function renderStudy() {
   const entry = cards[index];
   const unfinished=Boolean(entry||studyRound.remaining.length||studyRound.revisit.length);
   const backLabel=mode==='style'?'Back to style guide':'Back to results';
-  const header = `<div class="study-heading"><h2 id="studyTitle">${mode === 'style' ? 'Style practice' : mode === 'build' ? 'Training builds' : mode === 'pairing' ? 'Dish pairing practice' : mode==='terms'?'Ingredient & technique terms':'Study selection'}</h2><div class="study-return-actions"><button class="text-button" data-action="study-exit"${unfinished?' title="Keep this practice in the current tab only"':''}>${unfinished?'Pause &amp; '+(mode==='style'?'return to guide':'browse results'):backLabel}</button>${unfinished?'<button class="text-button" data-action="study-end">End practice</button>':''}</div></div>${studyCheckpointUnavailable?'<p class="study-recovery-note" role="status">Reload recovery unavailable. You can still pause while this page stays open.</p>':''}`;
+  const header = `<div class="study-heading"><h2 id="studyTitle">${mode === 'style' ? 'Style practice' : mode === 'build' ? 'Training builds' : mode === 'pairing' ? 'Dish pairing practice' : mode==='terms'?'Ingredient & technique terms':mode==='products'?'Ingredient product practice':'Study selection'}</h2><div class="study-return-actions"><button class="text-button" data-action="study-exit"${unfinished?' title="Keep this practice in the current tab only"':''}>${unfinished?'Pause &amp; '+(mode==='style'?'return to guide':'browse results'):backLabel}</button>${unfinished?'<button class="text-button" data-action="study-end">End practice</button>':''}</div></div>${studyCheckpointUnavailable?'<p class="study-recovery-note" role="status">Reload recovery unavailable. You can still pause while this page stays open.</p>':''}`;
   if (!entry) {
     const count=studyRound.revisit.length,remaining=studyRound.remaining.length;
     const reviewLabel=count>STUDY_STEP?`Review ${STUDY_STEP} of ${count} cards`:`Review ${count} card${count===1?'':'s'} again`;
@@ -1788,14 +1795,15 @@ function renderStudy() {
         ${count?`<button class="${remaining?'text-button':'button button--primary'}" data-action="study-repeat">${reviewLabel}</button>`:''}</div>`:''}`;
     return;
   }
-  if(mode==='terms'){
+  if(['terms','products'].includes(mode)){
+    const productMode=mode==='products';
     panel.innerHTML=`${header}
-      <p id="studyProgress" role="status">${index+1} of ${cards.length} · General vocabulary</p>
+      <p id="studyProgress" role="status">${index+1} of ${cards.length} · ${productMode?'Named product references':'General vocabulary'}</p>
       <h3 id="studyQuestion" tabindex="-1">${escapeHtml(entry.question)}</h3>
-      <p>Recall the general meaning of a term recorded in these selected profiles, not a specific current recipe.</p>
+      <p>${productMode?'Recall the documented character of a named ingredient, not a specific current recipe.':'Recall the general meaning of a term recorded in these selected profiles, not a specific current recipe.'}</p>
       ${revealed?`<div id="studyAnswer" tabindex="-1" class="study-answer"><h4>${escapeHtml(entry.term)}</h4><p>${escapeHtml(entry.answer)}</p><p class="service-scope">${escapeHtml(entry.scope)}</p>
-        <small class="source-meta">General education · Source checked ${escapeHtml(entry.checkedAt)}</small>
-        <div class="ingredient-note-links"><a href="${escapeAttribute(safeUrl(entry.sourceUrl))}" target="_blank" rel="noopener noreferrer">${escapeHtml(entry.sourceLabel)} ↗</a></div>
+        <small class="source-meta">${productMode?'Ingredient reference':'General education'} · Source checked ${escapeHtml(entry.checkedAt)}</small>
+        <div class="ingredient-note-links"><a href="${escapeAttribute(safeUrl(entry.sourceUrl))}" target="_blank" rel="noopener noreferrer">${escapeHtml(entry.sourceLabel)} ↗</a>${productMode&&entry.additionalSource?`<a href="${escapeAttribute(safeUrl(entry.additionalSource))}" target="_blank" rel="noopener noreferrer">Product details ↗</a>`:''}${productMode&&entry.menuContext?`<a href="https://voodoobayou.com/menu/" target="_blank" rel="noopener noreferrer">Venue menu ↗</a>`:''}</div>
         <h4>Recorded examples in selection (${entry.examples.length})</h4>
         ${entry.examples.slice(0,3).map(example=>`<div class="note-group"><strong>${escapeHtml(example.recipeName)}</strong>${example.lines.map(line=>`<p>${escapeHtml(line.field)}: ${escapeHtml(line.line)}</p>`).join('')}</div>`).join('')}
         ${entry.examples.length>3?`<small>Showing 3 of ${entry.examples.length} recorded profiles.</small>`:''}</div>`:''}
@@ -1891,6 +1899,7 @@ function closeStudy({restoreFocus=false,discard=false}={}) {
   buildButton.hidden = buildButton.disabled;
   pairingButton.hidden = pairingButton.disabled;
   const termsButton=document.querySelector('[data-action="study-start-terms"]');termsButton.hidden=termsButton.disabled;termsButton.setAttribute('aria-expanded','false');
+  const productButton=document.querySelector('[data-action="study-start-products"]');productButton.hidden=productButton.disabled;productButton.setAttribute('aria-expanded','false');
   button.setAttribute('aria-expanded', 'false');
   buildButton.setAttribute('aria-expanded', 'false');
   pairingButton.setAttribute('aria-expanded', 'false');
@@ -1906,7 +1915,7 @@ function closeStudy({restoreFocus=false,discard=false}={}) {
   }
   refreshStudyLabels();
   updateShortcutUI();
-  const origin = mode==='style' ? (sameGuide && guide.open ? styleStart : elements.resultCount) : mode === 'build' ? buildButton : mode === 'pairing' ? pairingButton : mode==='terms'?termsButton:button;
+  const origin = mode==='style' ? (sameGuide && guide.open ? styleStart : elements.resultCount) : mode === 'build' ? buildButton : mode === 'pairing' ? pairingButton : mode==='terms'?termsButton:mode==='products'?productButton:button;
   if (restoreFocus || hadFocus) {
     const target=origin.disabled ? elements.resultCount : origin;
     target.focus({preventScroll:true});
@@ -3259,9 +3268,11 @@ function cocktailMenuSectionMarkup(entry) {
   const sections=getCocktailMenuSections(entry);
   if(!sections.length)return '';
   return `<div id="profileMenuSections" class="service-menu-sections">
-    <p class="service-scope"><strong>Menu sections:</strong> ${sections.map(id=>escapeHtml(COCKTAIL_MENU_SECTIONS[id])).join(' · ')}. Checked ${COCKTAIL_MENU_SECTIONS_CHECKED_AT}; not confirmation of stock or current service.</p>
-    <a class="training-source-link" href="https://voodoobayou.com/menu/" target="_blank" rel="noopener noreferrer" aria-label="Venue menu section reference (opens in new tab)">Venue menu ↗</a>
-    ${studyRound?'':`<div class="menu-section-browse" aria-label="Browse documented cocktail menu sections">${sections.map(id=>`<button type="button" class="text-button menu-section-link" data-action="browse-menu-section" data-section="${id}">Browse ${escapeHtml(COCKTAIL_MENU_SECTIONS[id])} ↗</button>`).join('')}</div>`}
+    <p class="service-scope"><strong>${studyRound?'Menu sections':'Browse menu sections'}:</strong>${studyRound?' '+sections.map(id=>escapeHtml(COCKTAIL_MENU_SECTIONS[id])).join(' · '):''}</p>
+    ${studyRound?'':`<div class="menu-section-browse" aria-label="Browse documented cocktail menu sections">${sections.map(id=>`<button type="button" class="text-button menu-section-link" data-action="browse-menu-section" data-section="${id}" aria-label="Browse ${escapeAttribute(COCKTAIL_MENU_SECTIONS[id])} menu section">${escapeHtml(COCKTAIL_MENU_SECTIONS[id])} ↗</button>`).join('')}</div>`}
+    <div class="menu-section-evidence"><p class="service-scope">Checked ${COCKTAIL_MENU_SECTIONS_CHECKED_AT}; not confirmation of stock or current service.</p>
+      <a class="training-source-link" href="https://voodoobayou.com/menu/" target="_blank" rel="noopener noreferrer" aria-label="Venue menu section reference (opens in new tab)">Venue menu ↗</a>
+    </div>
   </div>`;
 }
 

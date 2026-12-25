@@ -1,5 +1,15 @@
 # Voodoo Drink Library II · recursive improvement checkpoint
 
+## Candidate cycle 114 · December 24
+
+Cycle113 committed 5693085, 427/427. Actual live 112 Chrome 320×568 Frozen Bourbon Milk Punch service menu-section block height309.3; three 239×44 actions repeated three names already in the paragraph. Removed duplication, each exact section displayed once as a compact descriptive action; flex wraps into two columns when available; scope/date and 44px source link remain. Live 112 exact Happy hour eight → named Return Frozen Bourbon Milk Punch → original search restored; Endless two exact recorded note buttons 107.9/200.8×56.875, Irvine exact focus, producer/distillery/menu only, menu-only text and zero layout issues/short controls. Synthetic exact multi-button focus retained. Cycle114 red→green, 428/428, 44 hashes, unchanged catalogs and clean diff; release 4d04b028df43f56809ea9ae4. Publish grouped 113–114, measure actual 320px product recall/compact block.
+
+
+## Candidate cycle 113 · December 24
+
+PR #42 cycles110–112 main 92d96b2195b6432386cb04650cc322288b68c4ed, exact tree 40e13179285a6a9b98c69a9e8a2bac9a74724b77, release f16bceea386a9c621ac4ea96, 425/425 local and CI51708354491 Node22/24, Pages51708537915 success, eleven live paths exact. Cycle113 optional Study products makes 18 named ingredient reference cards from selected profiles; source-backed answer and selected original/recorded examples, 10+8 unique batches, separate pause/reveal/End, exact context, source URLs and scope, no new persistent scores or unfiltered-home action. Original training-only mode has 15 cards and no menu-only examples. Existing 12 term mode and checkpoint key unchanged. Two red→green groups and full 427/427, 44 hashes, identical catalog copies and clean diff; release 0cd33ddbe8b254d2d5e7f470. Next actual 320px menu navigation and note source, compact overlapping membership UI if measured duplication, product practice QA.
+
+
 ## Candidate cycle 112 · December 24
 
 Cycle111 d4ac886, 424/424. Exact recorded ingredient names now directly reveal and focus their specific product note in the existing Service brief without opening another drink or changing route. All 14 recorded menu/training ingredient lines with supplemental notes supported, canonical profile references take precedence, unrelated and generic original lines remain plain. Red→green UI test covers Endless (two separately focusable notes) and Shakey (Charleston note and canonical Grey Goose preserved); full 425/425, 44 hashes, unchanged matching catalogs and clean diff; release f16bceea386a9c621ac4ea96. Publish grouped 110–112 and actual mobile-width navigation/notes.
