@@ -1489,7 +1489,7 @@ function renderStyleGuide() {
   content.innerHTML=guides.length ? `<p class="style-guide-scope">General category education, not confirmation of any venue bottle or product compliance. For specific flavor and strength references, open an individual profile.</p>
     ${guides.map(guide=>`<section class="style-guide-topic"><h3>${escapeHtml(guide.title)}</h3>
       <dl>${guide.points.map(([label,description])=>`<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(description)}</dd></div>`).join('')}</dl>
-      <p class="style-guide-sources">Sources checked ${STYLE_GUIDES_CHECKED_AT}:${guide.sources.map(source=>` <a href="${escapeAttribute(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title)} ↗</a>`).join('')}</p>
+      <p class="style-guide-sources">Sources checked ${guide.checkedAt||STYLE_GUIDES_CHECKED_AT}:${guide.sources.map(source=>` <a href="${escapeAttribute(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title)} ↗</a>`).join('')}</p>
     </section>`).join('')}` : '';
 }
 
@@ -1784,6 +1784,16 @@ function migrateAdditiveTermCheckpoint(value,pool,key){
   return restoreStudyCheckpoint('terms',next,pool,key)?next:null;
 }
 
+// Known additive style guide: recover only the exact old Spirit All pool.
+function migrateAdditiveStyleCheckpoint(value,pool,key){
+  if(!validStudyCheckpoint(value)||value.key===key||state.family!=='Spirit'||state.category!=='All')return null;
+  const oldPool=pool.filter(card=>!card.id.startsWith('aperitifs-liqueurs:'));
+  const newCards=pool.filter(card=>card.id.startsWith('aperitifs-liqueurs:'));
+  if(!newCards.length||!oldPool.length||!restoreStudyCheckpoint('style',value,oldPool,studySelectionKey(oldPool,'style')))return null;
+  const next={...value,key,remaining:[...value.remaining,...newCards.map(card=>card.id)]};
+  return restoreStudyCheckpoint('style',next,pool,key)?next:null;
+}
+
 // Modern snapshots prove that a newly eligible reference was absent from
 // the old public catalog and that the user's filter/scope did not change.
 // For the legacy all-corpus snapshot only, the precise post-legacy added
@@ -1879,6 +1889,9 @@ function syncStudySelection(results,navigationCounts) {
     if(paused.key===key&&!restoreStudyCheckpoint(mode,paused,pools[mode],key))pausedStudyRounds.delete(mode);
     else if(mode==='terms'){
       const migrated=migrateAdditiveTermCheckpoint(paused,pools[mode],key);
+      if(migrated){pausedStudyRounds.set(mode,migrated);migratedCheckpoint=true;}
+    }else if(mode==='style'){
+      const migrated=migrateAdditiveStyleCheckpoint(paused,pools[mode],key);
       if(migrated){pausedStudyRounds.set(mode,migrated);migratedCheckpoint=true;}
     }else if(mode==='reference'){
       const migrated=migrateAdditiveReferenceCheckpoint(paused,pools[mode],key);
@@ -2060,7 +2073,7 @@ function renderStudy() {
       <h3 id="studyQuestion" tabindex="-1">${escapeHtml(entry.question)}</h3>
       <p>Recall the category distinction, not a particular drink. Guide topics follow the selected collection, not drink search filters.</p>
       ${revealed ? `<div id="studyAnswer" tabindex="-1" class="study-answer"><h4>${escapeHtml(entry.label)} · ${escapeHtml(entry.title)}</h4><p>${escapeHtml(entry.answer)}</p>
-        <small class="source-meta">Guide sources checked ${STYLE_GUIDES_CHECKED_AT} · General education, not a venue bottle claim.</small>
+        <small class="source-meta">Guide sources checked ${entry.checkedAt||STYLE_GUIDES_CHECKED_AT} · General education, not a venue bottle claim.</small>
         <ul class="source-links">${entry.sources.map(source=>`<li><a href="${escapeAttribute(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title)} ↗</a></li>`).join('')}</ul></div>` : ''}
       ${studyActionsMarkup()}`;
     return;

@@ -1,18 +1,24 @@
 # December 24, 2026 · cycle 103 (published)
 
-## Candidate 196 · compare actual recorded review stages
+## Candidate rounds 197–198 · category education and accessible citations
+
+197: six general, U.S.-scoped and point-specific aperitif/liqueur teaching cards (meal role, cordial/dry, orange liqueurs, amaretto, sloe gin, crème de). 10→11 guides; 15→17 mapped categories; 266→285 profiles; 40→46 questions. All prior 10 guide objects and 40 card objects exact, dates unchanged. New guide and its answers use Dec25 source check only. No health, ingredient/allergen, bottle strength, taste or venue-compliance inference; no catalog or pairing changes. Existing Spirit All ten-question checkpoint renews against exact old scoped key, preserves revealed question, batch order, index, and revisit list, and appends only six new cards. Unrelated Gin-only checkpoint is retained without widening. Seven guide tests and ten integrated style tests passed. 198: actual live190 320×568/200% Bourbon style citation was 17px high and fixed 13px text. Style practice now uses the existing 44px minimum full-height wrapping relative .875rem source link treatment alongside (not replacing) pairing practice. Layout test red→green; 27 layout tests passed. Remote checkpoint and complete final tests pending; no real device verification. New runtime f0cfef04eeb1109e270749eb; 44 release hashes, primary catalog unchanged.
+
+PR68 rounds 191–196 LIVE: main ffa5b3d10bc8a221e0fc68e8527c381b5a93c33a, tree 3696d3bd7bd96beb0d115152b25c166b8e3a2b4b, runtime e98a2f87f19d015b27dcf384. Local final NY and UTC each 564/564, CI51754034195 Node22/24 passed, Pages51755268340 build/report/deploy succeeded, all 16 exact public paths match. Both catalog copies, food and primary audit unchanged; 360 stored/359 distinct,56 listed/59 stored dishes,774 pairings,58 additional references (21 Whiskey; aroma53, palate/texture58, finish53),25 original sheets/237 exact lines,44 hashes. Ten new scope-specific reviews and additive recall preserve earlier evidence and queued answers; stage-specific comparison offers exact recorded-field candidates and optional intersection with dish scope. Initial full validation found two stale expectations for newly added Tobalá smoke and Don Julio identity; corrected exact expectations, all targeted and full final checks passed. A concurrently run NY test process had two terminated test files; sequential rerun passed all 564. Actual post-deploy browser navigation timed out, so no new actual device or UI verification claimed; exact deployed asset bytes verified. No physical iPhone/VoiceOver/native touch/installed disconnection or venue bottle claims.
+
+## Deployed 196 · compare actual recorded review stages
 In additional tasting mode, optionally narrow comparison candidates to actual recorded stage, including intersection with dish choices. Existing comparisons, main library filters and profile return context preserved.
 
 
-## Candidate 195 · keep paused practice through the new panel additions
+## Deployed 195 · keep paused practice through the new panel additions
 Compatible older rounds preserve previous answers, queued cards and selection while appending newly documented references, with strict signature guard.
 
 
-## Candidate 194 · five further independent tequila/mezcal/gin references
+## Deployed 194 · five further independent tequila/mezcal/gin references
 Two exact 2025 competition samples and three standard-gin 2026 blind panel observations, stage-limited with report dates and no unverified proof/current venue bottle inference.
 
 
-## Candidate cycles 191–193 · more precise independent tasting notes
+## Deployed cycles 191–193 · more precise independent tasting notes
 Five scoped exact whiskey, tequila and chilled vodka observations; no unstated sample proof or formulation inference. Older compatible paused review rounds preserve prior work through both additive batches. Stage-selected comparison states when a reviewed sample lacks the requested stage while preserving its real notes. Full final New York 558/558 passes; initial full run exposed only obsolete 48-reference aggregate count, corrected to verified 53 and targeted green. UTC and CI pending combined batch. Next exact sources for Don Julio 1942, Tobalá and three gin panel entries documented in BACKLOG.md.
 
 

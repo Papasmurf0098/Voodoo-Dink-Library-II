@@ -1,13 +1,17 @@
 # Voodoo Dink Library · improvement backlog
 
-## Next practical candidates after live rounds 185–190
+## Candidate 197–198, implemented; verify and publish
+- Six point-specific aperitif and liqueur category cards and additive old Spirit All checkpoint recovery; style citation links share 44px minimum and scalable text. Check actual mobile-width style practice after release.
+- Avoid redundant category guides or training menus. Continue only with demonstrably useful service gaps or accessibility/reliability regressions.
+
+## Next practical candidates after live rounds 191–196
 
 - Verify remaining independent product-stage references for actual gaps in tasting coverage (focus on exact standard expressions; no variant extrapolation and no full audit restart).
 - Source-qualified menu detail or service workflow only when materially missing; the seven previously omitted standalone brunch dishes have now been added and all existing four brunch records rechecked. Service and group lookup, contextual empty recovery, and enlarged study evidence validated in deployed desktop simulation.
 - Review practical service friction/diminishing returns before adding controls. Preserve static/offline guarantees, exact records, local state and source boundaries. No venue stock or exact bottle assumptions.
 
-## Exact-source wave (Dec25 preflight; implemented in candidate194; publication pending)
-Candidate191–193 has 53 additional references and supports incomplete tasting stages. Further useful exact references identified during verification:
+## Exact-source wave (Dec25 preflight; implemented, deployed 194)
+Deployed191–193 introduced 53 additional references and supports incomplete tasting stages. Further useful exact references identified during verification:
 - [Beverage Dynamics Fall 2025 competition review](https://read.epgmediallc.com/beverage-dynamics-fall-2025/0844531001757448488/article/tequila-review), 16th annual NY International Spirits Competition blind trade panel; exact Don Julio 1942 (not core añejo or special bottling) and Del Maguey Tobalá Single Village (not Chichicapa or Vida). Don Julio sample: velvety palate, tropical-fruit/dark-cocoa nuance; aroma of caramelized agave with warm vanilla/cinnamon; soft vanilla/oak close. Tobalá: earthy fruit smoke nose, silky tropical fruit/pepper palate, prolonged smoky sweet-fruit finish. Article issue date does not establish exact sample date, proof or venue bottle. Both are useful distinct secondary references to the actual producer entries; exact form of each in catalog verified. Do not include competition rankings or unrelated variants.
 - [Bon Appétit May 12, 2026 blind gin panel](https://www.bonappetit.com/story/best-gin) tested unflavored gins neat; three eligible existing profiles without additional references: standard Plymouth Gin (herbal/savory structure, citrus peel, pepper, earthy mineral impression; not Sloe), Hendrick’s Gin (sweet, orange-candy impression; not limited editions), The Botanist Islay Dry Gin (lemon and perceived astringency). Reported palate/general impressions only; no unstated aroma, texture, proof or finish. Aviation and Beefeater already have independent samples; do not overwrite them or merge results. Roku, Fords and Stratusphere not in catalog.
 - If implemented together as another exact independent addition wave, retain the 48 and 53 previous objects, preserve base sensory data, update grouped 53-ref counts, ensure partial stage eligibility and modern paused snapshot additive migration. Extend precisely known legacy unfiltered ID set only with these new stable IDs; require complete old signature proof, as in 192. Keep other reference stages and prior exact query regressions intact.

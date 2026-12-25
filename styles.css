@@ -945,8 +945,8 @@ body { background-color: var(--obsidian); }
 .profile-scroll .source-links li { padding: 4px 0; }
 /* Editorial citations inside practice use the same generous touch height,
    while their smaller reading area needs full-width wrapping at large text. */
-.study-answer .pairing-editorial-evidence .source-links a { display: flex; align-items: center; min-height: 44px; max-width: 100%; overflow-wrap: anywhere; font-size: .875rem; line-height: 1.4; }
-.study-answer .pairing-editorial-evidence .source-links li { padding: 4px 0; }
+.study-answer > .source-links a, .study-answer .pairing-editorial-evidence .source-links a { display: flex; align-items: center; min-height: 44px; max-width: 100%; overflow-wrap: anywhere; font-size: .875rem; line-height: 1.4; }
+.study-answer > .source-links li, .study-answer .pairing-editorial-evidence .source-links li { padding: 4px 0; }
 .study-answer .pairing-editorial-evidence summary, .study-answer .pairing-editorial-evidence p { font-size: .875rem; line-height: 1.4; }
 
 

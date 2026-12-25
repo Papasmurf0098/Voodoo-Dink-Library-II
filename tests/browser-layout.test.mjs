@@ -313,3 +313,11 @@ test('pairing practice evidence links use full-height wrapping targets and scale
   assert.match(css,/\.study-answer \.pairing-editorial-evidence \.source-links a\s*\{[^}]*display:\s*flex[^}]*min-height:\s*44px[^}]*max-width:\s*100%[^}]*overflow-wrap:\s*anywhere[^}]*font-size:\s*\.875rem/);
   assert.match(css,/\.study-answer \.pairing-editorial-evidence \.source-links li\s*\{[^}]*padding:\s*4px 0/);
 });
+
+test('style practice source links share the full-height wrapping, scalable treatment of pairing practice',()=>{
+  const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+  // Live 320×568/200% style question citation measured 17px height and
+  // fixed 13px text, unlike the already improved pairing practice links.
+  assert.match(css,/\.study-answer > \.source-links a,\s*\.study-answer \.pairing-editorial-evidence \.source-links a\s*\{[^}]*display:\s*flex[^}]*min-height:\s*44px[^}]*max-width:\s*100%[^}]*overflow-wrap:\s*anywhere[^}]*font-size:\s*\.875rem/);
+  assert.match(css,/\.study-answer > \.source-links li,\s*\.study-answer \.pairing-editorial-evidence \.source-links li\s*\{[^}]*padding:\s*4px 0/);
+});
