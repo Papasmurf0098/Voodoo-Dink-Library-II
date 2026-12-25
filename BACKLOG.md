@@ -3,10 +3,10 @@
 ## Candidate 208–209 · implemented, verify
 - Primary-stage focused recall and exact source/selection identity with legacy general palate round preserved; verify direct stage practice, profile return and reload after full suite.
 
-## Candidate 207 · implemented, verify
+## Deployed 207
 - Existing primary tasting view leads with palate by default or intentionally selected positive stage with all other fields and evidence scope retained. Verify actual stage order and narrow layout on live build.
 
-## Candidate 204–206 · implemented, full verification pending
+## Deployed 204–206
 - Exact count on existing Refine checkbox, explicit review corpus/stage name and placeholder, no stale count during debounce; verify actual narrow UI and current source counts rather than adding another control.
 
 ## Deployed 201–203
