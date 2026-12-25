@@ -80,7 +80,7 @@ test('responsive fixture offers short and tall viewports and reports remaining r
   const html=readFileSync(new URL('./browser/layout.html',import.meta.url),'utf8');
   assert.match(html,/id="viewportHeight"/);
   assert.match(html,/frame\.style\.height=value\+'px'/);
-  assert.match(html,/layout-probe\.mjs\?v=11/);
+  assert.match(html,/layout-probe\.mjs\?v=12/);
   const probe=readFileSync(new URL('./browser/layout-probe.mjs',import.meta.url),'utf8');
   assert.match(probe,/viewportHeight:\s*win\.innerHeight/);
   assert.match(probe,/readerHeight/);

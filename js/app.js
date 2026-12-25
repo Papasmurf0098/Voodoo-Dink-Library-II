@@ -834,13 +834,17 @@ function handleClick(event) {
       const noteId=sectionLink.dataset.profileNote;
       const trainingNote=sectionLink.dataset.trainingNote;
       const trainingField=sectionLink.dataset.trainingField;
+      const pairingDish=sectionLink.dataset.profilePairing;
+      const pairingContext=pairingDish&&tableProfileSecondary(state.entries.find(item=>item.id===state.selectedId));
+      const exactPairingTarget=pairingContext?.dish.id===pairingDish&&section.id==='profilePairings'&&sectionLink.closest('.service-secondary-pairing')
+        ? [...section.querySelectorAll('[data-pairing-dish]')].find(node=>node.dataset.pairingDish===pairingDish):null;
       const techniqueLine=sectionLink.dataset.techniqueSourceLine;
       const techniqueField=sectionLink.dataset.techniqueSourceField;
       const exactTechniqueLines=techniqueLine===undefined?[]:[...section.querySelectorAll('li[data-training-technique-line]')].filter(node=>
         node.textContent===techniqueLine&&node.closest('[data-training-field]')?.dataset.trainingField===techniqueField);
       // A source return uses an exact mapped product and original field;
       // never substitute a different field or a generic menu ingredient.
-      const target=section.id==='profilePalateSearch'?section.querySelector('summary'):
+      const target=pairingDish?exactPairingTarget:section.id==='profilePalateSearch'?section.querySelector('summary'):
         sectionLink.hasAttribute('data-service-palate-return')&&section.id==='profileService'?section.querySelector('.service-palate-search'):
         sectionLink.hasAttribute('data-service-tasting-return')&&section.id==='profileService'?section.querySelector('.service-tasting-reference'):techniqueLine!==undefined?(exactTechniqueLines.length===1?exactTechniqueLines[0]:null):trainingNote?[...section.querySelectorAll('button[data-profile-note]')].find(node=>
         node.dataset.profileNote===trainingNote&&node.closest('[data-training-field]')?.dataset.trainingField===trainingField)
@@ -4372,7 +4376,7 @@ function pairingsMarkup(entry) {
       <div class="section-heading"><span>02</span><h2 id="profilePairingsTitle">From the kitchen</h2></div>
       <p class="pairing-note">${pairs.length ? 'Suggested Voodoo Bayou pairings' : escapeHtml(entry.pairingReview?.note || 'Pairing pending bottle confirmation.')}${pairs.length && entry.pairingReview?.conditional ? (['Cocktail','Mocktail'].includes(entry.family)?' · conditional on the documented recipe':' · conditional on the reference bottle') : ''}${pairs.length && entry.menu?.seasonal?' · Seasonal listing: confirm current service.':''}</p>
       <div class="pairing-grid">${pairs.map((pair) => `
-        <div class="pairing-group${pair === match ? ' pairing-group--selected' : ''}">
+        <div class="pairing-group${pair === match ? ' pairing-group--selected' : ''}" data-pairing-dish="${escapeAttribute(pair.dishId)}" tabindex="-1">
           ${pair === match ? '<span class="pairing-selected-label">Selected dish</span>' : ''}
           <h3>${escapeHtml(pair.name)}</h3>
           <p>${escapeHtml(pair.reason)}</p>
@@ -4433,6 +4437,32 @@ function recipeContrastMarkup(contrast) {
   </div>`;
 }
 
+// Only the profile directly entered from a currently valid shared result
+// gets the second dish. A public route and nested/ordinary opens do not.
+function tableProfileSecondary(entry){
+  if(!entry||state.foodUnavailable||returnId!==entry.id||returnOrigin?.kind!=='table-pairing'||
+     returnOrigin.dish!==state.dish||returnOrigin.dish!==tablePairing?.primary||
+     returnOrigin.second!==tablePairing?.second||!tablePairing.open||history.state?.voodoo?.depth!==1||
+     !hasExactTablePairing(entry,state.dish,tablePairing.second))return null;
+  const primary=state.food.find(d=>d.id===state.dish&&d.status==='listed');
+  const dish=state.food.find(d=>d.id===tablePairing.second&&d.status==='listed');
+  if(!primary||!dish)return null;
+  const pair=entry.pairings.restaurant.find(p=>p.dishId===dish.id);
+  const lunchNote=d=>d.serviceEvidence?.some(n=>n.label==='You Pick 2 lunch special'&&n.sourceUrl==='https://voodoobayou.com/menu/');
+  const lunch=Boolean(lunchNote(primary)&&lunchNote(dish)&&Object.hasOwn(TABLE_LUNCH_CHOICES,primary.id)&&TABLE_LUNCH_CHOICES[primary.id].ids.includes(dish.id));
+  return {dish,pair,lunch};
+}
+function secondaryServicePairingMarkup(entry,summary){
+  const context=tableProfileSecondary(entry);
+  if(!context)return '';
+  const {dish,pair,lunch}=context;
+  const unresolved=/unresolved/i.test(entry.research?.flavorCheck?.status||'');
+  const scoped=summary.label.startsWith('Conditional reference')&&Boolean(summary.scope)&&summary.notes.length>0;
+  const qualified=Boolean(entry.pairingReview?.conditional||pair.conditional);
+  const reason=unresolved&&!(scoped&&qualified)?'Recorded suggestion; confirm the reference first.':(pair.reason||'No specific pairing reason documented.');
+  return `<div class="service-secondary-pairing"><h3>Second dish · ${escapeHtml(dish.name)}</h3><p>${escapeHtml(reason)}</p><small>Editorial suggestion${qualified?' · Confirm reference bottle or recipe':''}.</small>${lunch?'<small>For the ordinary dish, notes may describe its regular preparation, not the special. Confirm current service and portion.</small>':''}${dishMenuContextMarkup(dish)}${dishServiceEvidenceMarkup(dish)}<button type="button" class="text-button service-pairing-jump" data-profile-section="profilePairings" data-profile-pairing="${escapeAttribute(dish.id)}" aria-controls="profilePairings">Read pairing details for ${escapeHtml(dish.name)} ↓</button></div>`;
+}
+
 function servicePairingMarkup(entry,summary) {
   const unresolved = /unresolved/i.test(entry.research?.flavorCheck?.status || '');
   const scopedReference=summary.label.startsWith('Conditional reference') && Boolean(summary.scope) && summary.notes.length>0;
@@ -4445,8 +4475,8 @@ function servicePairingMarkup(entry,summary) {
     // A narrower explicitly scoped producer reference can retain its exact
     // conditional reason. Other unresolved identities must not be promoted,
     // but an existing recorded link is not the same as no suggestion.
-    if(unresolved&&!(scopedReference&&qualified(match)))return `<div class="service-pairings"><h3>Selected dish · ${escapeHtml(match.name)}</h3>${legacyDishNotice(dish)}<p>Recorded suggestion; confirm the reference first.</p><small>See Food pairings for the recorded rationale and considerations.</small>${dishMenuContextMarkup(dish)}${dishServiceEvidenceMarkup(dish)}</div>`;
-    return `<div class="service-pairings"><h3>Selected dish · ${escapeHtml(match.name)}</h3>${legacyDishNotice(dish)}<p>${escapeHtml(match.reason || 'No specific pairing reason documented.')}</p><small>Editorial suggestion${qualified(match) ? ' · Confirm reference bottle or recipe' : ''}. See Food pairings for considerations.</small>${dishMenuContextMarkup(dish)}${dishServiceEvidenceMarkup(dish)}</div>`;
+    if(unresolved&&!(scopedReference&&qualified(match)))return `<div class="service-pairings"><h3>Selected dish · ${escapeHtml(match.name)}</h3>${legacyDishNotice(dish)}<p>Recorded suggestion; confirm the reference first.</p><small>See Food pairings for the recorded rationale and considerations.</small>${dishMenuContextMarkup(dish)}${dishServiceEvidenceMarkup(dish)}${secondaryServicePairingMarkup(entry,summary)}</div>`;
+    return `<div class="service-pairings"><h3>Selected dish · ${escapeHtml(match.name)}</h3>${legacyDishNotice(dish)}<p>${escapeHtml(match.reason || 'No specific pairing reason documented.')}</p><small>Editorial suggestion${qualified(match) ? ' · Confirm reference bottle or recipe' : ''}. See Food pairings for considerations.</small>${dishMenuContextMarkup(dish)}${dishServiceEvidenceMarkup(dish)}${secondaryServicePairingMarkup(entry,summary)}</div>`;
   }
   if(!pairs.length)return '';
   const label=unresolved?(scopedReference&&pairs.every(qualified)?'Conditional suggestions':'Recorded suggestions · confirmation needed'):'Suggested pairings';
