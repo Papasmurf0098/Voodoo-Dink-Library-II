@@ -49,6 +49,121 @@ export function reviewStatusLabel(status) {
 // they do not establish the current formulation or venue pour. No generic
 // brand or other expression may inherit the notes.
 const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
+  "eagle-rare-10-year": {
+    "family": "Whiskey",
+    "name": "Eagle Rare 10 Year",
+    "sampleYear": "2026",
+    "dateLabel": "2026 IWSC judged sample · Eagle Rare 10 Year, 45%, 700 mL; tasting date and batch unstated",
+    "checkedAt": "2026-12-25",
+    "sourceName": "International Wine & Spirit Competition",
+    "sourceUrl": "https://iwsc.net/results/detail/175634/eagle-rare-10-yo-kentucky-straight-bourbon-whiskey",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Salted caramel, cherry and powdered-sugar sweetness."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Floral character alongside chocolate."
+      },
+      {
+        "stage": "Finish",
+        "line": "Dry close, subtly astringent."
+      }
+    ]
+  },
+  "wl-weller-antique-107": {
+    "family": "Whiskey",
+    "name": "W.L. Weller Antique 107",
+    "sampleYear": "2025",
+    "dateLabel": "2025 IWSC judged sample · Antique 107, 53.5%, 750 mL; tasting date and batch unstated",
+    "checkedAt": "2026-12-25",
+    "sourceName": "International Wine & Spirit Competition",
+    "sourceUrl": "https://www.iwsc.net/results/detail/161363/wl-weller-antique-107-kentucky-straight-bourbon-whiskey",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Golden-syrup sweetness, toasted oak, cinnamon and menthol-like freshness."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Pine and honey, with a warming impression."
+      },
+      {
+        "stage": "Finish",
+        "line": "Clove spice and a cocoa-powder impression persist."
+      }
+    ]
+  },
+  "heaven-hill-bottled-in-bond-7-year": {
+    "family": "Whiskey",
+    "name": "Heaven Hill Bottled-in-Bond 7 Year",
+    "sampleYear": "2025",
+    "dateLabel": "July 16, 2025 tasting · standard 7-Year Bottled-in-Bond, 50% reference sample",
+    "checkedAt": "2026-12-25",
+    "sourceName": "Beverage Testing Institute",
+    "sourceUrl": "https://www.tastings.com/Spirits-Review/HEAVEN-HILL-7-Year-Bottled-In-Bond-Kentucky-Straight-Bourbon-Whiskey-USA-100-Proof-08-02-2025.aspx",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Dry, full body with a slightly chewy softness; nutty toffee, almond butter and buttered corn."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Peanut, butterscotch, caramel, almond butter and buttered corn."
+      },
+      {
+        "stage": "Finish",
+        "line": "Peppery warmth, cinnamon oatmeal, maple, pecan and peach-toffee impressions."
+      }
+    ]
+  },
+  "larceny-small-batch": {
+    "family": "Whiskey",
+    "name": "Larceny Small Batch",
+    "sampleYear": "2025",
+    "dateLabel": "July 24, 2025 tasting · standard Small Batch, 46% reference sample, not Barrel Proof",
+    "checkedAt": "2026-12-25",
+    "sourceName": "Beverage Testing Institute",
+    "sourceUrl": "https://www.tastings.com/Spirits-Review/Larceny-Small-Batch-Kentucky-Straight-Bourbon-Whiskey-USA-92-Proof-08-02-2025.aspx",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Velvety, dry-fruity medium-to-full body, caramelized pear, vanilla wafer, cola and yellow apple peel."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Roasted apricot, vanilla, the peel of a blood orange and sweet popcorn."
+      },
+      {
+        "stage": "Finish",
+        "line": "Warming, medium-long; caramelized pear, vanilla wafer, cola and yellow apple peel."
+      }
+    ]
+  },
+  "makers-mark-46": {
+    "family": "Whiskey",
+    "name": "Maker's Mark 46",
+    "sampleYear": "2026",
+    "dateLabel": "July 28, 2026 tasting · standard No. 46 French-oaked, 47% reference sample, not Cask Strength",
+    "checkedAt": "2026-12-25",
+    "sourceName": "Beverage Testing Institute",
+    "sourceUrl": "https://www.tastings.com/Spirits-Review/Makers-Mark-No-46-French-Oaked-Kentucky-Straight-Bourbon-Whiskey-USA-94-Proof-08-02-2026.aspx?Id=WS",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Dry medium-to-full body; orchard fruit, sherry-like banana and raisin pudding, earthy honey and floral character."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Fresh-cut apple and pear, sherried banana-raisin pudding, truffle-like honey and wildflowers."
+      },
+      {
+        "stage": "Finish",
+        "line": "Warming, with lightly smoked apple, baking spice and an ice wine impression."
+      }
+    ]
+  },
   "whispering-angel": {
     "family": "Wine",
     "name": "Whispering Angel Rose",
