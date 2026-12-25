@@ -15,7 +15,7 @@ import {
   STRENGTH_SCOPES,
   REFERENCE_ABV_RANGES,
   hasNumericStrength,
-  strengthScope, strengthScopeLabel,
+  strengthScope, strengthScopeLabel, recordedStrengthConflict,
   trainingMatchLines,
   ingredientMatchLines,
   tastingMatchLines,
@@ -1102,7 +1102,7 @@ function handleClick(event) {
   } else if (action === 'browse-label-checks') {
     const origin=state.entries.find(entry=>entry.id===state.selectedId);
     const key=groupKey(LABEL_CHECK_GROUP);
-    if(!origin||studyRound||!actionTarget.isConnected||actionTarget.hidden||profileBackPending||closingProfile||!hasLabelCheck(origin.id))return;
+    if(!needsLabelCheck(origin)||studyRound||!actionTarget.isConnected||actionTarget.hidden||profileBackPending||closingProfile||!labelCheckQueueCount())return;
     rememberProfilePosition(actionTarget);flushProfilePosition();cancelSearch();
     Object.assign(state,FILTER_DEFAULTS,{scope:'favorites',selectedId:null,visible:PAGE_STEP,pendingDish:'',savedGroup:key,scrollY:0});
     syncUrl({push:true,depth:0,labelQueueReturn:{id:origin.id,group:key}});
@@ -1666,11 +1666,13 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
   renderSupplementalResults(navigationCounts,results.length);
   const showStrengthNote = state.scope !== 'recent' && ['abv-asc','abv-desc'].includes(state.sort);
   const rangeActive=Object.hasOwn(REFERENCE_ABV_RANGES,state.strengthScope);
-  elements.strengthSortNote.hidden = !showStrengthNote&&!rangeActive;
+  const conflictActive=state.strengthScope==='menu-strength-conflict';
+  elements.strengthSortNote.hidden = !showStrengthNote&&!rangeActive&&!conflictActive;
   const numeric = showStrengthNote ? results.filter(entry => hasNumericStrength(entry.strength)).length : 0;
   const note = [
     showStrengthNote?`${numeric} with numeric ABV · ${results.length - numeric} without (shown last). Figures are recorded references, not measured venue pours or alcohol amounts per serving.`:'',
-    rangeActive?'Only numeric product references in this range; menu-designated non-alcoholic and unknown label/recipe strengths are excluded. Not actual venue pours or alcohol per serving.':''
+    rangeActive?'Only numeric product references in this range; menu-designated non-alcoholic and unknown label/recipe strengths are excluded. Not actual venue pours or alcohol per serving.':'',
+    conflictActive?'Recorded menu and product ABV disagree for these references. Figures are not verified venue strengths; check the served package or keg.':''
   ].filter(Boolean).join(' ');
   if (elements.strengthSortNote.textContent !== note) elements.strengthSortNote.textContent = note;
   if (!results.length) {
@@ -2475,6 +2477,9 @@ function flavorPreviewMarkup(entry) {
 function previewReferenceMarkup(entry) {
   return `<small class="preview-reference">${escapeHtml(entry._previewScope)}</small>`;
 }
+function strengthConflictBadge(entry) {
+  return recordedStrengthConflict(entry)?'<span class="strength-conflict-badge">Menu differs</span>':'';
+}
 function cardMarkup(entry, index) {
   const strength = formatStrength(entry.strength);
   const tags = cardTags(entry).slice(0, 2);
@@ -2497,7 +2502,7 @@ function cardMarkup(entry, index) {
       </div>
       <footer class="catalog-card__footer">
         <div class="micro-tags">${tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join('')}</div>
-        <div class="card-strength"><strong>${escapeHtml(strength || 'Not published')}</strong><small>${escapeHtml(strengthScopeLabel(entry.strength))}</small></div>
+        <div class="card-strength"><strong>${escapeHtml(strength || 'Not published')}</strong><small>${escapeHtml(strengthScopeLabel(entry.strength))}</small>${strengthConflictBadge(entry)}</div>
       </footer>
     </article>`;
 }
@@ -2614,7 +2619,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
           <div class="profile-badges">${profileBadges(entry).map((badge) => `<span>${escapeHtml(badge)}</span>`).join('')}</div>
         </div>
         <div class="profile-hero__strength">
-          <strong>${escapeHtml(strength || 'Not published')}</strong><small>${escapeHtml(strengthScopeLabel(entry.strength))}</small>
+          <strong>${escapeHtml(strength || 'Not published')}</strong><small>${escapeHtml(strengthScopeLabel(entry.strength))}</small>${strengthConflictBadge(entry)}
         </div>
       </section>
 
@@ -4016,7 +4021,7 @@ function cocktailMenuSectionMarkup(entry) {
 const LABEL_CHECK_GROUP='Label checks';
 function needsLabelCheck(entry){
   return Boolean(entry&&entry.menu?.status==='listed'&&['Whiskey','Spirit','Wine','Beer','RTD'].includes(entry.family)&&
-    !/flight/i.test(entry.category||'')&&(strengthScope(entry.strength)==='unconfirmed'||
+    !/flight/i.test(entry.category||'')&&(strengthScope(entry.strength)==='unconfirmed'||recordedStrengthConflict(entry)||
     /unresolved|conditional/i.test(entry.research?.flavorCheck?.status||'')));
 }
 function hasLabelCheck(id){
@@ -4029,7 +4034,8 @@ function labelCheckQueueCount(){
 function labelCheckMarkup(entry){
   if(!needsLabelCheck(entry))return '';
   const active=hasLabelCheck(entry.id);
-  return `<button type="button" class="text-button service-label-check" data-action="label-check-queue" aria-pressed="${active}">${active?'Remove from Label checks':'Save to Label checks'}</button><button type="button" class="text-button service-label-check" data-action="browse-label-checks"${active&&!studyRound?'':' hidden'}>Review Label checks (${labelCheckQueueCount()}) ↗</button><small class="service-scope">Private Saved group, not a verified bottle.</small>`;
+  const count=labelCheckQueueCount();
+  return `<button type="button" class="text-button service-label-check" data-action="label-check-queue" aria-pressed="${active}">${active?'Remove from Label checks':'Save to Label checks'}</button><button type="button" class="text-button service-label-check" data-action="browse-label-checks"${count&&!studyRound?'':' hidden'}>Review Label checks (${count}) ↗</button><small class="service-scope">Private Saved group, not a verified bottle${recordedStrengthConflict(entry)?' or keg':''}.</small>`;
 }
 function updateLabelCheckUI(){
   const button=elements.profilePanel?.querySelector('[data-action="label-check-queue"]');
@@ -4039,7 +4045,7 @@ function updateLabelCheckUI(){
   const label=active?'Remove from Label checks':'Save to Label checks';
   if(button.textContent!==label)button.textContent=label;
   const review=elements.profilePanel.querySelector('[data-action="browse-label-checks"]');
-  if(review){const hide=!active||Boolean(studyRound);if(hide&&document.activeElement===review)button.focus({preventScroll:true});review.hidden=hide;const text='Review Label checks ('+labelCheckQueueCount()+') ↗';if(review.textContent!==text)review.textContent=text;}
+  if(review){const count=labelCheckQueueCount();const hide=!count||Boolean(studyRound);if(hide&&document.activeElement===review)button.focus({preventScroll:true});review.hidden=hide;const text='Review Label checks ('+count+') ↗';if(review.textContent!==text)review.textContent=text;}
 }
 function toggleLabelCheck(){
   const id=state.selectedId,entry=state.entries.find(item=>item.id===id);
@@ -4086,7 +4092,7 @@ function quickReadMarkup(entry) {
         ${summary.notes.length ? `<div class="service-taste"><h3>${escapeHtml(summary.label)}</h3><p>${escapeHtml(summary.text)}</p>${additionalTasting?`<button type="button" class="text-button service-tasting-reference" data-profile-section="profileIndependentTasting" aria-controls="profileIndependentTasting">Additional tasting reference ↓</button>`:''}</div>` : ''}
         ${pairingBrief}
         <div class="service-confirm${contrast ? ' service-confirm--contrast' : ''}"><h3>Confirm before describing</h3>${contrast ? recipeContrastMarkup(contrast) : `<p>${escapeHtml(entry.research?.ambiguityStatus || 'Reference only; venue pour not inspected.')}</p>`}
-        <small>${seasonal ? 'Seasonal listing checked ' + escapeHtml(entry.menu.checkedAt || 'unknown date') + '. Confirm current availability.' : entry.menu?.status === 'listed' ? 'Menu listing is not a stock guarantee.' : 'Not found on retrieved menu; not a confirmed discontinuation.'}</small>${recipeVersionMarkup(entry)}${labelCheckMarkup(entry)}</div>
+        <small>${seasonal ? 'Seasonal listing checked ' + escapeHtml(entry.menu.checkedAt || 'unknown date') + '. Confirm current availability.' : entry.menu?.status === 'listed' ? 'Menu listing is not a stock guarantee.' : 'Not found on retrieved menu; not a confirmed discontinuation.'}</small>${recipeVersionMarkup(entry)}${recordedStrengthConflict(entry)?'<small>Check the served package or keg before stating ABV.</small>':''}${labelCheckMarkup(entry)}</div>
         ${entry.strength?.note ? `<div class="service-strength"><h3>Strength reference</h3><p>${escapeHtml(formatStrength(entry.strength) || 'Not published')}</p><small>${escapeHtml(entry.strength.note)}</small></div>` : ''}
       </div>
       ${cocktailMenuSectionMarkup(entry)}
