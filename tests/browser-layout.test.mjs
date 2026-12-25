@@ -70,7 +70,7 @@ test('responsive fixture offers short and tall viewports and reports remaining r
   const html=readFileSync(new URL('./browser/layout.html',import.meta.url),'utf8');
   assert.match(html,/id="viewportHeight"/);
   assert.match(html,/frame\.style\.height=value\+'px'/);
-  assert.match(html,/layout-probe\.mjs\?v=3/);
+  assert.match(html,/layout-probe\.mjs\?v=4/);
   const probe=readFileSync(new URL('./browser/layout-probe.mjs',import.meta.url),'utf8');
   assert.match(probe,/viewportHeight:\s*win\.innerHeight/);
   assert.match(probe,/readerHeight/);
@@ -136,5 +136,51 @@ test('geometry probe preserves raw short counts and distinguishes labelled and g
     assert.deepEqual(measurement.labelCoveredControls.map(x=>[x.control,x.labelWidth,x.labelHeight]),[['covered',215,44]]);
     assert.deepEqual(measurement.effectiveShortTargets.map(x=>x.control),['uncovered','hidden-label-input','short','thin']);
     assert.equal(measurement.effectiveShortTargetCount,4);
+  }finally{dom.window.close();}
+});
+
+test('root text-scale simulation offers bounded percentages without changing storage or the outer viewport',async()=>{
+  const {JSDOM}=await import('jsdom');
+  const {TEXT_SCALES,applyRootFontScale}=await import('./browser/layout-probe.mjs');
+  assert.deepEqual(TEXT_SCALES,[100,125,150,200]);
+  const dom=new JSDOM('<main id="catalogDeck"></main>');
+  try{
+    const frame={contentDocument:dom.window.document};
+    assert.equal(applyRootFontScale(frame,200),true);
+    assert.equal(frame.contentDocument.documentElement.style.fontSize,'200%');
+    assert.equal(applyRootFontScale(frame,999),false);
+    assert.equal(frame.contentDocument.documentElement.style.fontSize,'200%');
+    assert.equal(applyRootFontScale(frame,100),true);
+    assert.equal(frame.contentDocument.documentElement.style.fontSize,'');
+    const html=readFileSync(new URL('./browser/layout.html',import.meta.url),'utf8');
+    assert.match(html,/id="rootFontScale"/);
+    assert.match(html,/not.*Dynamic Type/i);
+    assert.doesNotMatch(html,/localStorage|sessionStorage|postMessage/);
+  }finally{dom.window.close();}
+});
+
+test('opt-in focus trace records safe element kinds and bounded event samples without content',async()=>{
+  const {JSDOM}=await import('jsdom');
+  const {startFocusTrace}=await import('./browser/layout-probe.mjs');
+  const dom=new JSDOM('<button class="supplemental-result-link">PRIVATE TEXT</button><div id="profileLayer" class="is-open"><article data-product-note="secret-id" tabindex="-1">PRIVATE NOTE</article><button class="profile-back">Close</button></div>',{pretendToBeVisual:true});
+  try{
+    const doc=dom.window.document;
+    const trace=startFocusTrace({contentDocument:doc,contentWindow:dom.window});
+    assert.ok(trace);
+    const trigger=doc.querySelector('button'),note=doc.querySelector('article');
+    trigger.focus();trigger.click();note.focus();
+    await new Promise(resolve=>dom.window.setTimeout(resolve,80));
+    const info=trace.snapshot();
+    assert.ok(info.some(e=>e.event==='click'&&e.target==='product-result'));
+    assert.ok(info.some(e=>e.event==='focusin'&&e.active==='product-note'));
+    assert.ok(info.some(e=>e.event==='frame'&&e.active==='product-note'));
+    assert.ok(info.every(e=>e.elapsedMs>=0&&typeof e.layerOpen==='boolean'));
+    assert.doesNotMatch(JSON.stringify(info),/PRIVATE|secret-id/);
+    for(let i=0;i<100;i++){trigger.focus();note.focus();}
+    assert.ok(trace.snapshot().length<=80);
+    trace.stop();const before=trace.snapshot();
+    trigger.click();trigger.focus();
+    await new Promise(resolve=>dom.window.setTimeout(resolve,450));
+    assert.deepEqual(trace.snapshot(),before);
   }finally{dom.window.close();}
 });

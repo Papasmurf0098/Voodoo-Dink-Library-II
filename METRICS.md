@@ -1,8 +1,12 @@
 # Voodoo Drink Library · measured development scorecard
 
+## Cycle 123 diagnostic baseline
+
+Direct-page Chrome independent of the fixture: exact presentation result opened and scrolled to product note (scroll1242, visible, active BODY); ordinary Fortunate Son card opened with visible Close control but active BODY. This is a shared modal-opening focus issue, not established cause. Fixture v4 adds bounded safe focus event trace and root-font scale, plus actual computed reading text samples. W3C [Resize Text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html) and [Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) inform 200% and narrow 320px investigation, not a compliance claim; CSS root enlargement is not native Dynamic Type, real browser zoom, touch or assistive technology.
+
 ## Cycle 122 baseline
 
-Actual 320×568 after cycle121 deployed: exact presentation note result opened and scrolled the visible Fortunate Son article to top118.45px; document active element remained BODY on two independent openings. Direct original garnish button 203×61.19 focused same article correctly. Candidate bounded focus retries only when BODY still holds focus, exact profile/target remains current and connected, and profile isn't closing. Precise browser timing not established; verify actual target focus after publication. README and NEXT_SESSION compacted from 55,528 and 187,519 bytes respectively with exact originals retained as separate historical documents. 442/442 full tests, 44 release hashes; measured document size is not application loading performance.
+Actual 320×568 after cycle121 deployed: exact presentation note result opened and scrolled the visible Fortunate Son article to top118.45px; document active element remained BODY on two independent openings. Direct original garnish button 203×61.19 focused same article correctly. Bounded focus retries only when BODY still holds focus, exact profile/target remains current and connected, and profile isn't closing. Actual cycle122 postdeployment worker update/reopen at 320×568: target top118.45px, scroll2147, visible/open and non-inert; BODY still focused on retest despite synthetic-tested retries. No actual fix claimed; investigate loss after initial focus vs immediate rejection. README and NEXT_SESSION compacted from 55,528 and 187,519 bytes respectively with exact originals retained as separate historical documents. 442/442 full tests, 44 release hashes; measured document size is not application loading performance.
 
 ## Cycles 119–121
 
