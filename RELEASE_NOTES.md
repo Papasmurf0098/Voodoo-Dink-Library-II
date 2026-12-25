@@ -1,6 +1,14 @@
-# December 24, 2026 · cycle 103 (tested candidate)
+# December 24, 2026 · cycle 103 (published)
 
-Two quality corrections: authored flex/grid styles could defeat hidden attributes (observed unfiltered home Study terms height 44px), so explicitly enforce hidden semantic state. Brancamenta already exists as Branca Menta: consolidate extra producer/menu evidence into that stable profile, add source-specific reciprocal Hooo Lawd links and aliases, leave original independently reviewed data unchanged. 14 ingredient-only notes remain; one producer note now canonical. 407/407 checks and 44 hashes; pending CI/Pages.
+## Candidate cycles 104–106
+
+- Corazón Reposado producer reference in both Blanche cocktail versions: 15 ingredient-only product notes, 20 original associations across 14 cocktails, 11 recorded ingredient lines separately; the canonical Branca Menta producer note remains.
+- Supplemental lookup and reciprocal recipe links show recorded menu status, with menu-listed results first.
+- One-step exact original version comparison from the Service brief, preserving Vol. 3 menu allergy warning and historical Vol. 2 scope. No altered recipe or ingredient amounts.
+- Local full check 411/411 after fixing a selector collision; 44 release hashes and unchanged matching catalogs. Publication/actual mobile-width verification pending.
+
+
+Two quality corrections: authored flex/grid styles could defeat hidden attributes (observed unfiltered home Study terms height 44px), so explicitly enforce hidden semantic state. Brancamenta already exists as Branca Menta: consolidate extra producer/menu evidence into that stable profile, add source-specific reciprocal Hooo Lawd links and aliases, leave original independently reviewed data unchanged. 14 ingredient-only notes remain; one producer note now canonical. 407/407 checks and 44 hashes; PR #38 merged main 733cc0b9, Node22/24 CI51698659127 and Pages51698827612 passed; eleven paths exact. Actual 320px hidden Study terms display none/height0 and Brancamenta canonical search/reverse confirmed.
 
 ---
 

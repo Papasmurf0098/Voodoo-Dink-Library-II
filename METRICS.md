@@ -1,5 +1,15 @@
 # Voodoo Drink Library · measured development scorecard
 
+## Cycles 105–106
+
+20 supplemental recipe lookup buttons and 12 reciprocal links carry explicit menu status and accessible names, listed first. Direct Blanche version comparison takes one action from Service brief versus opening Compare, typing, selecting, expanding original builds (four logical actions; synthetic UI path, not measured staff behavior). Targeted regression restored manual comparison defaults and full gate 411/411; actual device use remains unverified.
+
+
+## Cycle 104
+
+15 ingredient-only notes (+1), 20 original recipe associations (+2), 14 cocktails (+2), 11 separate recorded lines (+2); 12 reciprocal note links (+2). Two exact full producer name searches reach both recipe versions; generic tequila/reposado searches do not yield named notes. 409/409 full checks, 44 asset hashes. No user behavior measured.
+
+
 ## December 23 cycle 10: filtering and stable card rendering
 
 Baseline: `793009a407396f3096902736e7805402f9fb0180`. Compared against the tested cycle-10 working tree using the same catalog (359 visible profiles), Node 24 and jsdom, no network. Seven warmed samples per scenario. The script instruments a temporary in-memory copy of the app and counts actual filter calls/source partition calculations and direct card-deck child-list mutations. Raw samples: [audits/performance-2026-12-23.json](audits/performance-2026-12-23.json).
@@ -457,3 +467,5 @@ Cycle 101: 12 unique source-backed educational terms, 10+2 unique review batch a
 Cycle 102: original Build/Ice/Presentation field jumps directly open and focus the single technique disclosure, preserving selected field; disabled stale term practice start rejected. DePeache exact 2 Build/1 Ice terms, no unrelated Presentation control; synthetic verified.
 
 Cycle 103: 15→14 supplementary-only products by consolidating Brancamenta into existing reviewed Branca Menta profile; 32→34 direct source-specific catalog/training links, original evidence preserved. Actual source audit also found hidden Study terms had computed display flex and height44 on unfiltered home. Explicit hidden CSS contract applies to all hidden controls; after-measure pending.
+
+PR #38 actual 320×568: hidden Study terms height44/computed flex→height0/display none; Brancamenta search returns two normal profiles (canonical first, Hooo Lawd second), no duplicate product result. Existing profile retains producer and separately named menu reference and reciprocal exact original page24 line.

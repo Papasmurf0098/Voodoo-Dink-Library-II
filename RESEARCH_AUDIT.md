@@ -1,5 +1,10 @@
 # Current audit status · December 24, 2026 (published)
 
+## Cycle 104 · Corazón Reposado ingredient reference (December 24)
+
+[Corazón Single Estate producer reference](https://www.tequilacorazon.com/single-estate-tequila), checked December 24 ET: standard Reposado aged 6–8 months in American oak; producer palate is earthy, with soft vanilla, almond and herbs; nose thyme, grass and agave. The separate [venue menu](https://voodoobayou.com/menu/) names Corazon Reposado for Vol. 3. Original PDF pages 29 and 4 independently name 2.0oz and 1.5 oz Corazon Reposado respectively; their exact lines and separate recorded catalog wording preserved. Vol. 2 remains historical and this producer reference does not establish private barrel, bottle, allergen or stock. No new standalone catalog entry.
+
+
 The December item-by-item review is complete: 359 original records, of which 186 were corrected, 156 verified against scoped references, seven partial and ten unresolved. The separately sourced seasonal Grinch adds one ledger row, for 360 stored and 359 distinct profiles. All original IDs and archived sourceRecord values remain. The completed audit and tested improvements are now live via [PR #15](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/15); see [verified release status](RELEASE_NOTES.md). The complete [December ledger](audits/recursive-review.json) is authoritative for exact per-record claims, scope, outcome and dates. Thirty-five distinct profiles retain Low confidence. All original 696 editorial pairing relationships remain; three separate dated source-qualified expansions add 22 across the 42 active dishes. A reviewed entry does not verify the actual venue bottle, ingredient completeness, measured pour, tasted experience or inventory. Do not repeat the completed review or upgrade uncertain claims without fresh exact evidence. Earlier dated analyses below describe the state at their own checkpoints.
 
 ## December 24 supplemental ingredient references (cycle 93)
