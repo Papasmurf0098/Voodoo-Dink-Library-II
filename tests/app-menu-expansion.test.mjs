@@ -1,4 +1,4 @@
-import {EXPECTED_ACTIVE_DISH_COUNT,expectedServiceCount} from './food-expectations.mjs';
+import {EXPECTED_ACTIVE_DISH_COUNT,expectedServiceCount,expectedServiceIds} from './food-expectations.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -33,7 +33,8 @@ test('seven missing location-menu entrees have separate food IDs and individuall
  assert.match(food.find(d=>d.id==='hanger-steak').components,/chili butter/i);
  assert.doesNotMatch(food.find(d=>d.id==='fried-oyster-po-boy').components,/green goddess|compressed honeydew/i);
  assert.equal(searchDishes(food,'poboy').length,4);
- assert.equal(searchDishes(food,'lunch').length,expectedServiceCount('Lunch'));
+ assert.deepEqual(searchDishes(food,'lunch').map(d=>d.id).sort(),[...expectedServiceIds('Lunch'),'cajun-fries-lunch-special','fried-chicken-lunch-special'].sort());
+ assert.equal(searchDishes(food,'','Lunch').length,expectedServiceCount('Lunch'));
  assert.equal(searchDishes(food,'dessert').length,5);
 });
 test('service lookup, selected dish and practice work for independently added po boy options',async()=>{

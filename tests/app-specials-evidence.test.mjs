@@ -18,7 +18,7 @@ test('Thursday prime rib is a distinct sourced dine-in special, not a meal-menu 
  assert.deepEqual(searchDishes(food,'daily specials').map(e=>e.id),['thursday-prime-rib']);
  assert.deepEqual(searchDishes(food,'prime rib','Lunch').map(e=>e.id),['prime-rib-po-boy']);
  assert.deepEqual(searchDishes(food,'prime rib','Dinner').map(e=>e.id),['prime-rib-po-boy']);
- assert.ok(!normalizeCatalog(read('data/drinks.json')).some(e=>e.pairings.restaurant.some(p=>p.dishId===d.id)));
+ assert.deepEqual(normalizeCatalog(read('data/drinks.json')).filter(e=>e.pairings.restaurant.some(p=>p.dishId===d.id)).map(e=>e.id).sort(),['caymus','darioush','martin-ray','mise-en-place','silver-oak']);
  assert.equal(d.serviceEvidence[0].sourceUrl,pdf+'#page=2');
 });
 test('dated special service evidence never changes regular oyster components or independently assigns a pork marker',()=>{
@@ -38,17 +38,17 @@ test('dated special service evidence never changes regular oyster components or 
  assert.match(beans.serviceEvidence[0].detail,/pork/i);assert.match(beans.serviceEvidence[0].label,/You Pick 2 lunch special/i);
 });
 test('remaining dated food specials remain contextual notes, not new recipes or duplicate menu identities',()=>{
- const wings=byId.get('wings');assert.equal(wings.serviceEvidence.length,2);
+ const wings=byId.get('wings');assert.equal(wings.serviceEvidence.length,3);
  assert.equal(wings.serviceEvidence[0].label,'Fat Tuesday wings special');assert.match(wings.serviceEvidence[0].detail,/Tuesday dine-in.*minimum order of three/i);
  assert.equal(wings.serviceEvidence[1].label,'Happy Hour wings');assert.match(wings.serviceEvidence[1].detail,/bar-only.*minimum order of three/i);
  for(const id of ['blackened-chicken-po-boy','shrimp-po-boy','fried-oyster-po-boy','prime-rib-po-boy']){
-  const d=byId.get(id);assert.equal(d.service,'Lunch / Dinner');assert.equal(d.serviceEvidence.length,1);
+  const d=byId.get(id);assert.equal(d.service,'Lunch / Dinner');assert.equal(d.serviceEvidence.length,id==='prime-rib-po-boy'?1:2);
   assert.equal(d.serviceEvidence[0].label,'Fat Tuesday po’ boy special');assert.match(d.serviceEvidence[0].detail,/dine-in.*as a group/i);
  }
  const tom=byId.get('cajun-tomahawk');assert.equal(tom.service,'Lunch / Dinner');assert.match(tom.serviceEvidence[0].detail,/Thursday dine-in.*does not restate.*size/i);
 });
 test('optional service evidence rejects malformed entries and unsafe sources before rendering',()=>{
- for(const invalid of [{label:'Special'},[null],[{label:'a',detail:'b',sourceUrl:'javascript:alert(1)',checkedAt:'2026-12-25'}],[{label:'a',detail:[],sourceUrl:web,checkedAt:'2026-12-25'}]]){
+ for(const invalid of [{label:'Special'},[null],[{label:'a',detail:'b',sourceUrl:'javascript:alert(1)',checkedAt:'2026-12-25'}],[{label:'a',detail:[],sourceUrl:web,checkedAt:'2026-12-25'}],[{label:'a',detail:'b',sourceUrl:web,checkedAt:'2026-12-25',aliases:'wrong'}],[{label:'a',detail:'b',sourceUrl:web,checkedAt:'2026-12-25',aliases:['']}],[{label:'a',detail:'b',sourceUrl:web,checkedAt:'2026-12-25',aliases:[3]}]]){
   const broken=structuredClone(raw);broken.dishes[0].serviceEvidence=invalid;assert.throws(()=>validateFood(broken),/invalid dishes/i);
  }
 });
@@ -72,12 +72,12 @@ test('selected dish shows regular details first, optional special evidence and e
   assert.equal(brief.open,false);assert.match(brief.textContent,/combined.*chili-butter or Rockefeller/i);
  }finally{ui.close();}
 });
-test('Thursday special has a valid zero-pairing lookup, with explicit service and counted clearing',async()=>{
- const ui=await mount('?dish=thursday-prime-rib&family=Wine');
+test('Cajun Fries lunch special has a valid zero-pairing lookup, with explicit service and counted clearing',async()=>{
+ const ui=await mount('?dish=cajun-fries-lunch-special&family=Wine');
  try{
   assert.equal(ui.$('#resultCount').textContent,'0 profiles');
-  assert.match(ui.$('#selectedDish').textContent,/Daily Specials.*Thursday special \(Dine-in only\)/is);
-  assert.match(ui.$('.empty-state').textContent,/No reviewed pairings for House-Smoked Angus Prime Rib/);
+  assert.match(ui.$('#selectedDish').textContent,/Lunch Special.*Monday–Friday special \(Open–3 PM\)/is);
+  assert.match(ui.$('.empty-state').textContent,/No reviewed pairings for Cajun Fries/);
   assert.match(ui.$('[data-action="clear-dish-only"]').textContent,/Clear dish only \(36\)/);
   ui.click('[data-action="clear-dish-only"]');assert.equal(ui.$('#resultCount').textContent,'36 profiles');
   assert.equal(new URL(ui.win.location.href).searchParams.get('family'),'Wine');

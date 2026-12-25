@@ -5,7 +5,7 @@
   "counts": {
     "records": 360,
     "distinctProfiles": 359,
-    "pairings": 776,
+    "pairings": 781,
     "unpaired": 11,
     "lowConfidenceProfiles": 35,
     "evaluatedRecords": 360,
@@ -4178,8 +4178,8 @@
       "corrections": [
         "2023 wine-on-tap sheet gives nose and chalky palate, exact-vintage producer shelf talker contributes overall black cherry, mint chocolate and plum; avoid assuming venue keg/bottle or isolated finish."
       ],
-      "pairingCount": 2,
-      "pairingCautionCount": 3,
+      "pairingCount": 3,
+      "pairingCautionCount": 4,
       "openQuestions": [
         "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
       ]
@@ -4192,8 +4192,8 @@
       "corrections": [
         "Exact 2023 producer page verifies blackcurrant, graphite and cacao, pepper nuance, tannin and long finish; not 2022 image vintage."
       ],
-      "pairingCount": 4,
-      "pairingCautionCount": 6,
+      "pairingCount": 5,
+      "pairingCautionCount": 7,
       "openQuestions": [
         "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
       ]
@@ -4206,8 +4206,8 @@
       "corrections": [
         "2019 notes describe overall berries, floral and spice without separate nose; separate finish explicitly blackcurrant and baking spice. No assumption that other vintages share profile."
       ],
-      "pairingCount": 5,
-      "pairingCautionCount": 7,
+      "pairingCount": 6,
+      "pairingCautionCount": 8,
       "openQuestions": [
         "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
       ]
@@ -4220,8 +4220,8 @@
       "corrections": [
         "Exact winery winemaker sheet adds rich rounded palate, non-bitter tannin texture, balanced acidity and restrained French oak. Winery notes reproduced with 2022 bottle distinguish cocoa, cassis and ripe berries; no venue vintage or strength assertion."
       ],
-      "pairingCount": 2,
-      "pairingCautionCount": 3,
+      "pairingCount": 3,
+      "pairingCautionCount": 4,
       "openQuestions": [
         "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
       ]
@@ -4234,8 +4234,8 @@
       "corrections": [
         "Exact 2022 magnum product page identifies same vintage and cuvée; winery sensory stages retained, separate critic prose not merged."
       ],
-      "pairingCount": 3,
-      "pairingCautionCount": 4,
+      "pairingCount": 4,
+      "pairingCautionCount": 5,
       "openQuestions": [
         "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
       ]
@@ -5128,5 +5128,13 @@
     "activePairings": 774,
     "ledger": "audits/pairing-expansion-2026-12-25-brunch.json",
     "scope": "Conditional editorial suggestion based on the cited beverage reference and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and beverage; serving and personal preference matter."
+  },
+  "pairingExpansion20261225PrimeRib": {
+    "checkedAt": "2026-12-25",
+    "baselinePairings": 776,
+    "addedPairings": 5,
+    "activePairings": 781,
+    "ledger": "audits/pairing-expansion-2026-12-25-prime-rib.json",
+    "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
   }
 }

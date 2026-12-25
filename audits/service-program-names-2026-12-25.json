@@ -1,0 +1,206 @@
+{
+  "checkedAt": "2026-12-25",
+  "sourceUrl": "https://voodoobayou.com/menu/",
+  "sourceSection": "Daily Specials",
+  "scope": "Literal official program heading aliases for existing dated notes only. No regular recipe, actual current service, price or dietary guarantee; complete program phrase must be present for alias matching.",
+  "changes": [
+    {
+      "dishId": "wings",
+      "before": {
+        "label": "Fat Tuesday wings special",
+        "detail": "Tuesday dine-in program lists the smoked wings with a minimum order of three.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-25"
+      },
+      "after": {
+        "label": "Fat Tuesday wings special",
+        "detail": "Tuesday dine-in program lists the smoked wings with a minimum order of three.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-25",
+        "aliases": [
+          "Fat Tuesdays"
+        ]
+      }
+    },
+    {
+      "dishId": "raw-oysters",
+      "before": {
+        "label": "Wednesday oyster special",
+        "detail": "Listed for dine-in only; minimum three of the same oyster option.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-25"
+      },
+      "after": {
+        "label": "Wednesday oyster special",
+        "detail": "Listed for dine-in only; minimum three of the same oyster option.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-25",
+        "aliases": [
+          "Wild Oyster Wednesdays"
+        ]
+      }
+    },
+    {
+      "dishId": "wood-oysters",
+      "before": {
+        "label": "Wednesday oyster special",
+        "detail": "Listed for dine-in only; minimum three of the same oyster option.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-25"
+      },
+      "after": {
+        "label": "Wednesday oyster special",
+        "detail": "Listed for dine-in only; minimum three of the same oyster option.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-25",
+        "aliases": [
+          "Wild Oyster Wednesdays"
+        ]
+      }
+    },
+    {
+      "dishId": "frenchmen-fried-oysters",
+      "before": {
+        "label": "Wednesday oyster special",
+        "detail": "Listed for dine-in only; minimum three of the same oyster option.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-25"
+      },
+      "after": {
+        "label": "Wednesday oyster special",
+        "detail": "Listed for dine-in only; minimum three of the same oyster option.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-25",
+        "aliases": [
+          "Wild Oyster Wednesdays"
+        ]
+      }
+    },
+    {
+      "dishId": "oysters-rockefeller",
+      "before": {
+        "label": "Wednesday oyster special",
+        "detail": "Listed for dine-in only; minimum three of the same oyster option.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-25"
+      },
+      "after": {
+        "label": "Wednesday oyster special",
+        "detail": "Listed for dine-in only; minimum three of the same oyster option.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-25",
+        "aliases": [
+          "Wild Oyster Wednesdays"
+        ]
+      }
+    },
+    {
+      "dishId": "cajun-tomahawk",
+      "before": {
+        "label": "Thursday tomahawk special",
+        "detail": "The Thursday dine-in program separately lists Cajun Tomahawks. The special does not restate the cut size or accompaniments.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-25"
+      },
+      "after": {
+        "label": "Thursday tomahawk special",
+        "detail": "The Thursday dine-in program separately lists Cajun Tomahawks. The special does not restate the cut size or accompaniments.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-25",
+        "aliases": [
+          "Prime Rib Thursday"
+        ]
+      }
+    },
+    {
+      "dishId": "prime-rib-po-boy",
+      "before": {
+        "label": "Fat Tuesday po’ boy special",
+        "detail": "The Tuesday dine-in program lists po’ boys as a group. Confirm the offered choice and portion.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-25"
+      },
+      "after": {
+        "label": "Fat Tuesday po’ boy special",
+        "detail": "The Tuesday dine-in program lists po’ boys as a group. Confirm the offered choice and portion.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-25",
+        "aliases": [
+          "Fat Tuesdays"
+        ]
+      }
+    },
+    {
+      "dishId": "blackened-chicken-po-boy",
+      "before": {
+        "label": "Fat Tuesday po’ boy special",
+        "detail": "The Tuesday dine-in program lists po’ boys as a group. Confirm the offered choice and portion.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-25"
+      },
+      "after": {
+        "label": "Fat Tuesday po’ boy special",
+        "detail": "The Tuesday dine-in program lists po’ boys as a group. Confirm the offered choice and portion.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-25",
+        "aliases": [
+          "Fat Tuesdays"
+        ]
+      }
+    },
+    {
+      "dishId": "shrimp-po-boy",
+      "before": {
+        "label": "Fat Tuesday po’ boy special",
+        "detail": "The Tuesday dine-in program lists po’ boys as a group. Confirm the offered choice and portion.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-25"
+      },
+      "after": {
+        "label": "Fat Tuesday po’ boy special",
+        "detail": "The Tuesday dine-in program lists po’ boys as a group. Confirm the offered choice and portion.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-25",
+        "aliases": [
+          "Fat Tuesdays"
+        ]
+      }
+    },
+    {
+      "dishId": "fried-oyster-po-boy",
+      "before": {
+        "label": "Fat Tuesday po’ boy special",
+        "detail": "The Tuesday dine-in program lists po’ boys as a group. Confirm the offered choice and portion.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-25"
+      },
+      "after": {
+        "label": "Fat Tuesday po’ boy special",
+        "detail": "The Tuesday dine-in program lists po’ boys as a group. Confirm the offered choice and portion.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-25",
+        "aliases": [
+          "Fat Tuesdays"
+        ]
+      }
+    },
+    {
+      "dishId": "thursday-prime-rib",
+      "before": {
+        "label": "Thursday special · October 12, 2026 PDF",
+        "detail": "The dated Daily Specials PDF also identifies this distinct Thursday dine-in prime rib. Not an ordinary lunch/dinner entrée or the separate prime rib po’ boy.",
+        "sourceUrl": "https://voodoobayou.com/wp-content/uploads/2026/10/VB-MENU-Happy-Hour-10.12.26.pdf#page=2",
+        "checkedAt": "2026-12-25"
+      },
+      "after": {
+        "label": "Thursday special · October 12, 2026 PDF",
+        "detail": "The dated Daily Specials PDF also identifies this distinct Thursday dine-in prime rib. Not an ordinary lunch/dinner entrée or the separate prime rib po’ boy.",
+        "sourceUrl": "https://voodoobayou.com/wp-content/uploads/2026/10/VB-MENU-Happy-Hour-10.12.26.pdf#page=2",
+        "checkedAt": "2026-12-25",
+        "aliases": [
+          "Prime Rib Thursday"
+        ]
+      }
+    }
+  ]
+}

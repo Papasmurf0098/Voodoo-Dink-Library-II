@@ -609,7 +609,17 @@ export function dishSearchAlias(dish, query = '') {
 // evidence text as if that text described ordinary recipe ingredients.
 function matchDishServiceLabel(dish,words,terms) {
   if(!terms.length||matchesDishTerms(words,terms))return '';
-  return (dish.serviceEvidence||[]).find(note=>matchesDishTerms([...words,...dishTokens(note.label)],terms))?.label||'';
+  // Combine a special name with dish identity/ingredients, never the
+  // ordinary service or section label: "Lunch Special" must not imply
+  // that a Wednesday or evening promotion belongs to the lunch program.
+  const identityWords=[...dishTokens([dish.name,dish.components].filter(Boolean).join(' ')),...(dish.aliases||[]).flatMap(dishTokens)];
+  const phrase=' '+terms.join(' ')+' ';
+  return (dish.serviceEvidence||[]).find(note=>
+    matchesDishTerms([...identityWords,...dishTokens(note.label)],terms)||
+    // A full literal program heading can be searched as a phrase. Do
+    // not treat "prime rib" alone as matching the Tomahawk promotion.
+    (note.aliases||[]).some(alias=>phrase.includes(' '+normalizeText(alias)+' ')&&matchesDishTerms([...identityWords,...dishTokens(alias)],terms))
+  )?.label||'';
 }
 export function dishServiceContextMatch(dish,query='') {
   const words=[...dishTokens([dish.name,dish.components,dish.service,dish.menuSection].filter(Boolean).join(' ')),...(dish.aliases||[]).flatMap(dishTokens)];
