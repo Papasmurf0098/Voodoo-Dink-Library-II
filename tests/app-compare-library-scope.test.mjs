@@ -72,3 +72,19 @@ test('unresolved Bardstown does not suggest category filler but manual compariso
   ui.click(choice('1792-small-batch'));assert.equal(ui.$('#compareOutput').dataset.compareId,'1792-small-batch');
  }finally{ui.close();}
 });
+
+test('active library scope does not become empty when comparison-only dish happens to match the same candidates',async()=>{
+ const ids=['high-west-campfire','iron-smoke-straight-bourbon-whiskey','compass-box-peat-monster','lagavulin-16-year','laphroaig-10-year','oban-14-year','nikka-taketsuru-pure-malt'];
+ const ui=await mount('?scope=favorites',{storage:{'nightcap:v2:favorites':ids}});
+ try{
+  ui.click('[data-drink-id="lagavulin-16-year"]');await until(()=>ui.$('#profileTitle')?.textContent==='Lagavulin 16 Year');ui.$('#profileCompare').open=true;
+  ui.click(scope);assert.equal(ui.$('#compareResults').children.length,6);
+  ui.click(choice('laphroaig-10-year'));
+  const selector=ui.$('#compareDishSelect');selector.value='wings';selector.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
+  assert.equal(ui.$(scope).getAttribute('aria-pressed'),'true');
+  assert.equal(ui.$(scope).textContent,'Library matches (6)');
+  assert.equal(ui.$('#compareResults').children.length,6);
+  ui.click(dish);assert.equal(ui.$(dish).getAttribute('aria-pressed'),'true');
+  assert.equal(ui.$('#compareResults').children.length,6);assert.equal(ui.$('#dishSelect').value,'');
+ }finally{ui.close();}
+});

@@ -52,3 +52,24 @@ test('typing removes the old prospective count until the new exact search is set
   assert.equal(input.value,'raspberry');
  }finally{ui.close();}
 });
+
+test('prospective original training count predicts exact switch while preserving other filters and existing results',()=>{
+ for(const state of [{...base,family:'Cocktail',query:'orgeat'}, {...base,family:'Cocktail',query:'lime',tastingOnly:true,tastingStage:'Palate'}, {...base,family:'Cocktail',query:'orgeat',ingredientsOnly:true}, {...base,family:'Whiskey',query:'malt'}, {...base,scope:'favorites',favorites:new Set(['fortunate-son','blanche-devereaux-vol-3']),query:'orgeat'}]){
+  const counts=nav();const actual=filterCatalog(entries,state,{navigationCounts:counts});
+  assert.deepEqual(actual.map(e=>e.id),filterCatalog(entries,state).map(e=>e.id));
+  assert.equal(counts.trainingReferenceCount,filterCatalog(entries,{...state,tastingOnly:false,tastingStage:'',trainingOnly:true,trainingField:'',ingredientsOnly:false}).length);
+ }
+});
+test('training shortcut predicts orgeat two, clears stale count during debounce, then matches new exact query',async()=>{
+ const ui=await mount('?family=Cocktail&q=orgeat');
+ try{
+  const button=ui.$('[data-action="training-mode"]');
+  assert.match(button.textContent,/Training \(2\)/);
+  const input=ui.$('#searchInput');input.value='nonexistent';input.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+  assert.doesNotMatch(button.textContent,/\(2\)/);
+  await until(()=>button.textContent.includes('Training (0)'));
+  input.value='orgeat';input.dispatchEvent(new ui.win.Event('input',{bubbles:true}));await until(()=>button.textContent.includes('Training (2)'));
+  ui.click('[data-action="training-mode"]');assert.equal(ui.$('#resultCount').textContent,'2 profiles');
+  assert.equal(button.getAttribute('aria-pressed'),'true');assert.doesNotMatch(button.textContent,/\(2\)/);
+ }finally{ui.close();}
+});

@@ -1152,15 +1152,15 @@ test('compact search-mode group makes broad scope explicit and preserves every r
     assert.ok(group);
     assert.equal(group.getAttribute('role'),'group');
     const modes=()=>[...group.querySelectorAll('button')].map(el=>[el.dataset.action,el.getAttribute('aria-pressed')]);
-    assert.deepEqual(modes(),[['broad-search','true'],['ingredient-search','false'],['tasting-search','false']]);
-    assert.deepEqual([...group.querySelectorAll('button .search-mode-label')].map(el=>el.textContent),['All text','Ingredients','Tasting']);
+    assert.deepEqual(modes(),[['broad-search','true'],['ingredient-search','false'],['tasting-search','false'],['training-mode','false']]);
+    assert.deepEqual([...group.querySelectorAll('button .search-mode-label')].map(el=>el.textContent),['All text','Ingredients','Tasting','Training (0)']);
     for(const button of group.querySelectorAll('button'))assert.ok(button.getAttribute('aria-label').toLowerCase().includes(button.querySelector('.search-mode-label').textContent.toLowerCase()));
     const broad=ui.$('#resultCount').textContent;
     ui.click('[data-action="tasting-search"]');
-    assert.deepEqual(modes(),[['broad-search','false'],['ingredient-search','false'],['tasting-search','true']]);
+    assert.deepEqual(modes(),[['broad-search','false'],['ingredient-search','false'],['tasting-search','true'],['training-mode','false']]);
     const stage=ui.$('#tastingStageSelect');stage.value='Palate';stage.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
     ui.click('[data-action="broad-search"]');
-    assert.deepEqual(modes(),[['broad-search','true'],['ingredient-search','false'],['tasting-search','false']]);
+    assert.deepEqual(modes(),[['broad-search','true'],['ingredient-search','false'],['tasting-search','false'],['training-mode','false']]);
     const params=new URL(ui.win.location.href).searchParams;
     assert.equal(params.get('q'),'pear');
     assert.equal(params.get('family'),'Whiskey');
@@ -1169,7 +1169,7 @@ test('compact search-mode group makes broad scope explicit and preserves every r
     assert.equal(params.has('tastingStage'),false);
     assert.equal(ui.$('#resultCount').textContent,broad);
     ui.click('[data-action="ingredient-search"]');
-    assert.deepEqual(modes(),[['broad-search','false'],['ingredient-search','true'],['tasting-search','false']]);
+    assert.deepEqual(modes(),[['broad-search','false'],['ingredient-search','true'],['tasting-search','false'],['training-mode','false']]);
     ui.click('[data-action="ingredient-search"]');
     assert.equal(ui.$('[data-action="broad-search"]').getAttribute('aria-pressed'),'true');
     assert.equal(ui.$('#resultCount').textContent,broad);

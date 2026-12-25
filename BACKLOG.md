@@ -1,5 +1,8 @@
 # Voodoo Drink Library · actionable backlog
 
+## Candidate 222–224
+Direct Training mode and exact prospective count; equal-set comparison scope preservation and efficient membership filtering. Validate actual narrow source controls, reload/return, and full tests.
+
 Status: 218 rounds live. Candidate 219–221 service comparison and identity guidance. See [NEXT_SESSION](NEXT_SESSION.md) for exact checkpoint.
 
 | Priority | Opportunity | Acceptance / risk |

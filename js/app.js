@@ -471,6 +471,7 @@ function renderShell() {
               <button type="button" class="text-button" data-action="broad-search" aria-label="All text within current selection" aria-pressed="true"><span class="search-mode-check" aria-hidden="true">✓</span><span class="search-mode-label">All text</span></button>
               <button type="button" class="text-button" data-action="ingredient-search" aria-label="Ingredients (recorded references only)" aria-pressed="false"><span class="search-mode-check" aria-hidden="true">✓</span><span class="search-mode-label">Ingredients</span></button>
               <button type="button" class="text-button" data-action="tasting-search" aria-label="Tasting notes only" aria-pressed="false"><span class="search-mode-check" aria-hidden="true">✓</span><span class="search-mode-label">Tasting</span></button>
+              <button type="button" class="text-button" data-action="training-mode" aria-label="Training (original source sheets)" aria-pressed="false"><span class="search-mode-check" aria-hidden="true">✓</span><span class="search-mode-label" id="trainingModeLabel">Training</span></button>
             </div>
             <span id="tastingSearchNote" hidden>Word beginnings in primary tasting stages, or choose Additional references for separate review notes. Omits negative clauses and unresolved identities; not verified venue taste or ingredients.</span>
             <span id="ingredientSearchNote" hidden>Recorded ingredients may be incomplete or from different recipe versions; not allergen verification.</span>
@@ -591,6 +592,8 @@ function bindEvents() {
     // the short interval before the new query renders.
     const prospectiveLabel=document.querySelector('#additionalTastingLabel');
     if(prospectiveLabel&&!additionalTastingSelected())prospectiveLabel.textContent='Additional tasting references';
+    const trainingLabel=document.querySelector('#trainingModeLabel');
+    if(trainingLabel&&!state.trainingOnly){trainingLabel.textContent='Training';trainingLabel.parentElement.setAttribute('aria-label','Training · original source sheets');}
     searchTimer = setTimeout(() => {
       searchTimer = null;
       state.visible = PAGE_STEP;
@@ -921,18 +924,16 @@ function handleClick(event) {
     }
     focusSearchResults();
   } else if(action==='broad-search'){
-    if(state.trainingOnly)return;
-    if(!state.ingredientsOnly&&!state.tastingOnly&&!searchTimer)return;
-    cancelSearch(); state.ingredientsOnly=false;state.tastingOnly=false;state.tastingStage='';state.visible=PAGE_STEP;
+    if(!state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly&&!searchTimer)return;
+    cancelSearch(); state.trainingOnly=false;state.trainingField='';state.ingredientsOnly=false;state.tastingOnly=false;state.tastingStage='';state.visible=PAGE_STEP;
     syncUrl();renderLibrary();focusSearchResults();
   } else if (action === 'ingredient-search') {
-    if(state.trainingOnly)return;
-    cancelSearch(); state.ingredientsOnly=!state.ingredientsOnly; state.tastingOnly=false; state.tastingStage=''; state.visible=PAGE_STEP; syncUrl(); renderLibrary(); focusSearchResults();
+    cancelSearch(); state.trainingOnly=false;state.trainingField='';state.ingredientsOnly=!state.ingredientsOnly; state.tastingOnly=false; state.tastingStage=''; state.visible=PAGE_STEP; syncUrl(); renderLibrary(); focusSearchResults();
   } else if (action === 'tasting-search') {
-    if(state.trainingOnly)return;
-    cancelSearch(); state.tastingOnly=!state.tastingOnly; state.tastingStage=''; state.ingredientsOnly=false; state.visible=PAGE_STEP; syncUrl(); renderLibrary(); focusSearchResults();
-  } else if (action === 'training-search') {
-    cancelSearch(); state.ingredientsOnly=false; state.tastingOnly=false; state.tastingStage=''; state.trainingOnly = true; state.trainingField = ''; state.visible = PAGE_STEP; syncUrl(); renderAll();
+    cancelSearch(); state.trainingOnly=false;state.trainingField='';state.tastingOnly=!state.tastingOnly; state.tastingStage=''; state.ingredientsOnly=false; state.visible=PAGE_STEP; syncUrl(); renderLibrary(); focusSearchResults();
+  } else if (action === 'training-search' || action === 'training-mode') {
+    if(action==='training-mode'&&state.trainingOnly){settlePendingSearch();renderLibrary();focusSearchResults();return;}
+    cancelSearch(); state.ingredientsOnly=false; state.tastingOnly=false; state.tastingStage=''; state.trainingOnly = true; state.trainingField = ''; state.visible = PAGE_STEP; syncUrl(); renderLibrary();
     elements.resultCount.focus({preventScroll:true});
   } else if (action === 'add-group') {
     event.preventDefault(); addCurrentGroup();
@@ -1362,12 +1363,18 @@ function renderLibrary() {
   elements.searchInput.placeholder = state.trainingOnly ? 'Search original training sheets…' : state.ingredientsOnly ? 'Recorded ingredient words…' : additionalSelected ? (reviewStage?'Additional '+reviewStage+' words…':'Independent tasting words…') : state.tastingOnly ? 'Recorded tasting words…' : 'Drink, flavor, or dish…';
   elements.searchInput.setAttribute('aria-label',state.trainingOnly ? 'Search original training sheets' : state.ingredientsOnly ? 'Search recorded ingredient references' : additionalSelected ? (reviewStage?'Search additional '+reviewStage+' notes':'Search additional tasting references') : state.tastingOnly ? 'Search recorded tasting notes' : 'Search the drink library');
   const ingredientControl=document.querySelector('#ingredientSearchControl');
-  ingredientControl.hidden=state.trainingOnly||(!state.ingredientsOnly&&!state.tastingOnly&&!normalizeText(state.query));
+  ingredientControl.hidden=!state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly&&!normalizeText(state.query);
   const ingredientButton=ingredientControl.querySelector('[data-action="ingredient-search"]');
   ingredientControl.querySelector('[data-action="broad-search"]').setAttribute('aria-pressed',String(!state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly));
   ingredientButton.setAttribute('aria-pressed',String(state.ingredientsOnly));
   document.querySelector('#ingredientSearchNote').hidden=!state.ingredientsOnly;
   ingredientControl.querySelector('[data-action="tasting-search"]').setAttribute('aria-pressed',String(state.tastingOnly));
+  ingredientControl.querySelector('[data-action="training-mode"]').setAttribute('aria-pressed',String(state.trainingOnly));
+  const trainingLabel=document.querySelector('#trainingModeLabel');
+  const trainingLabelText='Training'+(!state.trainingOnly&&!state.pendingDish?' ('+(navigationCounts.trainingReferenceCount||0)+')':'');
+  if(trainingLabel.textContent!==trainingLabelText)trainingLabel.textContent=trainingLabelText;
+  trainingLabel.parentElement.setAttribute('aria-label',trainingLabelText+' · original source sheets');
+
   const tastingSearchNote=document.querySelector('#tastingSearchNote');
   tastingSearchNote.hidden=!state.tastingOnly;
   const tastingScopeCopy=additionalTastingSelected()?'Separate review word matches. Body, bodied and weight are equivalent when explicitly stated in a texture note; not verified venue taste or ingredients.':'Word beginnings in primary tasting stages, or choose Additional references for separate review notes. Omits negative clauses and unresolved identities; not verified venue taste or ingredients.';
@@ -3180,18 +3187,26 @@ function comparisonReferenceCandidates(origin,stage,pool=state.entries){
 }
 // Use the exact existing library result set rather than reinterpreting
 // its flavor, recipe, menu and identity filters in comparison search.
-function comparisonLibraryCandidates(origin,context,stage,selection=getFiltered()){
-  if(state.pendingDish)return [];
+function comparisonLibraryCandidates(origin,context,stage,selection,keepRedundant=false){
+  if(state.pendingDish||state.scope==='all'&&!Object.entries(FILTER_DEFAULTS).some(([key,value])=>state[key]!==value))return [];
+  if(!selection){
+    // Comparison orders candidates by name/identity separately, so don't
+    // sort the entire filtered library just to obtain its exact members.
+    const group=state.scope==='favorites'?activeSavedGroup():null;
+    selection=filterCatalog(state.entries,state,{members:group?new Set(group.ids):null});
+  }
   if(!selection.some(entry=>entry.id===origin.id))return [];
   const entries=selection.filter(entry=>entry.id!==origin.id&&!entry.duplicateOf);
-  const same=pool=>pool.length===entries.length&&pool.every(entry=>entries.some(item=>item.id===entry.id));
-  if(!entries.length||entries.length===state.entries.length-1||same(context.entries)||stage&&same(comparisonReferenceCandidates(origin,stage)))return [];
+  const ids=new Set(entries.map(entry=>entry.id));
+  const same=pool=>pool.length===entries.length&&pool.every(entry=>ids.has(entry.id));
+  if(!entries.length||entries.length===state.entries.length-1||!keepRedundant&&(same(context.entries)||stage&&same(comparisonReferenceCandidates(origin,stage))))return [];
   return entries;
 }
 function comparisonLibraryKey(entries){return entries.map(entry=>entry.id).sort().join('|');}
 function syncCompareLibraryScopeControl(results,origin,context,selection){
-  const entries=comparisonLibraryCandidates(origin,context,comparisonReferenceStage(),selection);
-  const active=results.dataset.libraryScope==='1',available=active||Boolean(entries.length);
+  const active=results.dataset.libraryScope==='1';
+  const entries=comparisonLibraryCandidates(origin,context,comparisonReferenceStage(),selection,active);
+  const available=active||Boolean(entries.length);
   results.dataset.libraryKey=comparisonLibraryKey(entries);
 
   const button=elements.profilePanel.querySelector('[data-action="compare-library-scope"]');
@@ -3216,7 +3231,7 @@ function refreshCompareLibrarySelection(selection){
   const input=elements.profilePanel.querySelector('#compareSearch');
   if(!origin||!results||!input||results.dataset.originId!==origin.id)return;
   const context=comparisonDishCandidateContext(origin);
-  const key=comparisonLibraryKey(comparisonLibraryCandidates(origin,context,comparisonReferenceStage(),selection));
+  const key=comparisonLibraryKey(comparisonLibraryCandidates(origin,context,comparisonReferenceStage(),selection,results.dataset.libraryScope==='1'));
   if(key===results.dataset.libraryKey)return;
   const activeElement=document.activeElement;
   const focusedId=results.contains(activeElement)?activeElement.dataset.compareId:'';
