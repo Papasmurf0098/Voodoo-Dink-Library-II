@@ -8,12 +8,12 @@ const entries=normalizeCatalog(JSON.parse(readFileSync(new URL('data/drinks.json
 const s={family:'All',category:'All',scope:'all',query:'',favorites:new Set(),recent:[],confidence:'All',dish:'',flavor:'',menu:'',tastingOnly:true,tastingStage:'Additional references'};
 const ids=q=>sortCatalog(filterCatalog(entries,{...s,query:q}),'relevance',q,s).map(e=>e.id);
 test('additional exact texture rows match body, bodied and weight wording without changing claims or counting absent texture',()=>{
- const full=ids('full body');assert.equal(full.length,33);
+ const full=ids('full body');assert.equal(full.length,35);
  assert.deepEqual(full,ids('full bodied'));assert.deepEqual(full,ids('full weight'));
- const medium=ids('medium body');assert.equal(medium.length,30);
+ const medium=ids('medium body');assert.equal(medium.length,31);
  assert.ok(medium.includes('taittinger'));assert.ok(medium.includes('santa-margherita'));assert.deepEqual(medium,ids('medium bodied'));assert.deepEqual(medium,ids('medium weight'));
- const all=ids('body');assert.equal(all.length,50);assert.deepEqual(all,ids('bodied'));assert.deepEqual(all,ids('weight'));
- assert.ok(full.includes('titos-handmade-vodka'));assert.ok(full.includes('evan-williams-bottled-in-bond-100-proof'));assert.ok(full.includes('whistlepig-piggyback-6-year-rye'));
+ const all=ids('body');assert.equal(all.length,52);assert.deepEqual(all,ids('bodied'));assert.deepEqual(all,ids('weight'));
+ assert.ok(full.includes('redbreast-12-year'));assert.ok(full.includes('jameson-caskmates-stout-edition'));assert.ok(full.includes('titos-handmade-vodka'));assert.ok(full.includes('evan-williams-bottled-in-bond-100-proof'));assert.ok(full.includes('whistlepig-piggyback-6-year-rye'));
  assert.ok(!all.includes('teremana-blanco'));assert.ok(!all.includes('st-george-terroir-gin'));
  for(const id of full){
   const entry=entries.find(e=>e.id===id),ref=getIndependentTastingReference(entry);
@@ -27,7 +27,7 @@ test('additional exact texture rows match body, bodied and weight wording withou
 test('searching for full body surfaces the exact original weight wording on a whiskey card',async()=>{
  const ui=await mount('?q=full+body&family=Whiskey&tasting=1&tastingStage=Additional+references');
  try{
-  assert.equal(ui.$('#resultCount').textContent,'22 profiles');
+  assert.equal(ui.$('#resultCount').textContent,'24 profiles');
   assert.match(ui.$('#tastingSearchNote').textContent,/Body, bodied and weight.*explicitly stated/i);
   const card=ui.$('[data-drink-id="whistlepig-piggyback-6-year-rye"]').closest('.catalog-card');
   assert.match(card.querySelector('.card-tasting-match').textContent,/Texture \/ palate:.*full weight/i);

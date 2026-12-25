@@ -7,14 +7,14 @@ const entries=normalizeCatalog(JSON.parse(readFileSync(new URL('data/drinks.json
 const base={query:'cinnamon',family:'All',category:'All',confidence:'All',scope:'all',favorites:new Set(),recent:[],dish:'',flavor:'',menu:'',tastingOnly:true,tastingStage:'Additional references'};
 const ids=stage=>filterCatalog(entries,{...base,tastingStage:stage}).map(e=>e.id).sort();
 test('additional tasting stages narrow positive evidence and exact excerpts to recorded fields',()=>{
- assert.equal(ids('Additional references').length,19);
- assert.deepEqual(ids('Additional aroma'),['belle-meade-sour-mash-straight-bourbon-whiskey','whistlepig-15-year-estate-oak-rye','whistlepig-piggyback-6-year-rye','widow-jane-decadence','don-julio-1942','chalk-hill','thomas-h-handy-sazerac-rye'].sort());
+ assert.equal(ids('Additional references').length,20);
+ assert.deepEqual(ids('Additional aroma'),['belle-meade-sour-mash-straight-bourbon-whiskey','whistlepig-15-year-estate-oak-rye','whistlepig-piggyback-6-year-rye','widow-jane-decadence','don-julio-1942','chalk-hill','thomas-h-handy-sazerac-rye','redbreast-12-year'].sort());
  assert.deepEqual(ids('Additional finish'),['pikesville-straight-rye','rittenhouse-rye-bottled-in-bond','sipsmith-london-dry-gin','whistlepig-10-year','jim-beam-black','the-glenlivet-18-year','casamigos-reposado','makers-mark','four-roses-small-batch','sazerac-18-year-rye'].sort());
- assert.deepEqual(ids('Additional palate / texture'),['amaro-di-angostura','belle-glos-clark-telephone','makers-mark']);
+ assert.deepEqual(ids('Additional palate / texture'),['amaro-di-angostura','belle-glos-clark-telephone','makers-mark','redbreast-12-year']);
  const sample=entries.find(e=>e.id==='whistlepig-10-year');
  assert.deepEqual(tastingMatchLines(sample,'cinnamon','Additional aroma'),[]);
  assert.deepEqual(tastingMatchLines(sample,'cinnamon','Additional finish').map(x=>x.field),['Finish']);
- assert.equal(filterCatalog(entries,{...base,query:'full body',tastingStage:'Additional palate / texture'}).length,33);
+ assert.equal(filterCatalog(entries,{...base,query:'full body',tastingStage:'Additional palate / texture'}).length,35);
  assert.equal(filterCatalog(entries,{...base,query:'full body',tastingStage:'Additional finish'}).length,0);
 });
 test('existing selector counts review stages, preserving scope, source jump and return',async()=>{
@@ -22,9 +22,9 @@ test('existing selector counts review stages, preserving scope, source jump and 
  try{
   const stage=ui.$('#tastingStageSelect');
   const options=Object.fromEntries([...stage.options].map(o=>[o.value,o.textContent]));
-  assert.equal(options['Additional aroma'],'Additional aroma (7)');
+  assert.equal(options['Additional aroma'],'Additional aroma (8)');
   assert.equal(options['Additional finish'],'Additional finish (10)');
-  assert.equal(options['Additional palate / texture'],'Additional palate / texture (3)');
+  assert.equal(options['Additional palate / texture'],'Additional palate / texture (4)');
   stage.value='Additional finish';stage.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
   assert.equal(ui.$('#resultCount').textContent,'10 profiles');
   assert.ok(ui.$('#additionalTastingOnly').checked);
