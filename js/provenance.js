@@ -49,6 +49,117 @@ export function reviewStatusLabel(status) {
 // they do not establish the current formulation or venue pour. No generic
 // brand or other expression may inherit the notes.
 const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
+  "fortaleza-blanco": {
+    "family": "Spirit",
+    "name": "Fortaleza Blanco",
+    "sampleYear": null,
+    "dateLabel": "December 13, 2025 review · standard blanco, 40% listed; not Still Strength; batch/tasting date unstated",
+    "checkedAt": "2026-12-25",
+    "sourceName": "The Tequila Report · Brad Buskirk",
+    "sourceUrl": "https://www.tequilareport.com/p/fortaleza-blanco-tequila-review",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Agave-led, then citrus and mineral notes, green vegetal accents, pepper and a gentle cinnamon note."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Agave, lime, mineral character, pepper and earthy greenery."
+      },
+      {
+        "stage": "Finish",
+        "line": "Cinnamon candy warmth with a peppery edge."
+      }
+    ]
+  },
+  "fortaleza-reposado": {
+    "family": "Spirit",
+    "name": "Fortaleza Reposado",
+    "sampleYear": null,
+    "dateLabel": "September 14, 2026 review · core reposado, 40% listed; batch unstated, not Winter Blend; reviewer interviewed producer",
+    "checkedAt": "2026-12-25",
+    "sourceName": "The Tequila Report · Christine Hansen",
+    "sourceUrl": "https://www.tequilareport.com/p/fortaleza-reposado-tequila-review",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Agave sweetness, caramel, vanilla, citrus, cinnamon and a whiskey-like accent; anise and berry notes developed with air."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Cooked agave and gentle oak spice, then caramel, vanilla, cinnamon, pepper, fruit, citrus and vegetal mineral tones."
+      },
+      {
+        "stage": "Finish",
+        "line": "Gentle heat, oak spice, fruit and brown sugar."
+      }
+    ]
+  },
+  "fortaleza-anejo": {
+    "family": "Spirit",
+    "name": "Fortaleza Añejo",
+    "sampleYear": null,
+    "dateLabel": "November 11, 2026 review · Lote 59-A añejo, 40% listed; reviewer disclosed producer visit by invitation in 2021",
+    "checkedAt": "2026-12-25",
+    "sourceName": "The Tequila Report · Lauren Castano",
+    "sourceUrl": "https://www.tequilareport.com/p/fortaleza-anejo-tequila-review",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Warm spice, oak, mellow caramel and a light char note."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Fresh wood, leather, baking spice and faint stone fruit."
+      },
+      {
+        "stage": "Finish",
+        "line": "A tingling warmth as cinnamon and allspice persist."
+      }
+    ]
+  },
+  "siete-leguas-blanco": {
+    "family": "Spirit",
+    "name": "Siete Leguas Blanco",
+    "sampleYear": null,
+    "dateLabel": "December 23, 2025 review · standard blanco, 40% listed, not Blanco 47; batch/tasting date unstated",
+    "checkedAt": "2026-12-25",
+    "sourceName": "The Tequila Report · Jay Baer",
+    "sourceUrl": "https://www.tequilareport.com/p/siete-leguas-blanco-tequila-review",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Relatively low viscosity; initial agave sweetness followed by black and white pepper, grass and mineral notes."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Sweet cooked agave, black pepper, lemongrass and earthiness."
+      }
+    ]
+  },
+  "siete-leguas-anejo": {
+    "family": "Spirit",
+    "name": "Siete Leguas Añejo",
+    "sampleYear": null,
+    "dateLabel": "June 17, 2026 review · standard añejo, 40% listed; batch unstated; reviewer describes distillery visit",
+    "checkedAt": "2026-12-25",
+    "sourceName": "The Tequila Report · Mike Barad",
+    "sourceUrl": "https://www.tequilareport.com/p/siete-leguas-anejo-tequila-review",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Agave, vanilla, soft oak and grapefruit with black pepper, earth and a mineral impression."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Cooked agave, vanilla, gentle wood and grapefruit."
+      },
+      {
+        "stage": "Finish",
+        "line": "Vanilla and pepper with slight bitterness attributed to oak or grapefruit; light finish fades quickly."
+      }
+    ]
+  },
   "chivas-regal-12-year": {
     "family": "Whiskey",
     "name": "Chivas Regal 12 Year",
