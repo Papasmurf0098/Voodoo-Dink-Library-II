@@ -54,5 +54,11 @@
         "cajun-waffle-fries"
       ]
     }
-  ]
+  ],
+  "sideNames": {
+    "crawfish-cornbread-stuffing": "Crawfish-Cornbread Stuffing",
+    "smokey-collards": "Smokey Collards",
+    "braised-green-beans": "Braised Green Beans",
+    "cajun-waffle-fries": "Cajun Waffle Fries"
+  }
 }

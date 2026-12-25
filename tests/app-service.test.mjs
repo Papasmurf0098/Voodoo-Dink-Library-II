@@ -877,7 +877,7 @@ test('dish finder shows prospective filtered counts and can omit zero-match dish
     assert.equal(ui.$('#dishLookupEmpty').hidden,false);
     assert.equal(ui.win.location.href,url);
     setQuery('');
-    assert.match(ui.$('#dishLookupCount').textContent,/30 dishes/); // original 22, two exact lunch specials, charred, two regular sides, wings, collards and red beans
+    assert.match(ui.$('#dishLookupCount').textContent,/31 dishes/); // original 22 plus exact additions through red beans, then Far Niente for scalloped potatoes
     assert.equal(ui.$('#dishLookupResults').children.length,8);
     setQuery('two-piece fried chicken');
     assert.match(ui.$('[data-action="choose-dish"][data-dish="fried-chicken-lunch-special"]').textContent,/3 in your selection.*6 reviewed drink suggestions overall/s);
@@ -885,6 +885,12 @@ test('dish finder shows prospective filtered counts and can omit zero-match dish
     assert.match(ui.$('[data-action="choose-dish"][data-dish="cajun-fries-lunch-special"]').textContent,/3 in your selection.*4 reviewed drink suggestions overall/s);
     setQuery('Charred Broccolini');
     assert.match(ui.$('[data-action="choose-dish"][data-dish="charred-broccolini-cauliflower"]').textContent,/3 in your selection.*5 reviewed drink suggestions overall/s);
+    setQuery('Scalloped Potatoes');
+    assert.match(ui.$('[data-action="choose-dish"][data-dish="scalloped-potatoes"]').textContent,/1 in your selection.*2 reviewed drink suggestions overall/s);
+    setQuery('Crawfish-Cornbread Stuffing');
+    assert.match(ui.$('#dishLookupCount').textContent,/1 dish/);
+    assert.equal(ui.$('[data-action="choose-dish"][data-dish="crawfish-cornbread-stuffing"]'),null);
+    assert.ok(ui.$('[data-action="choose-dish"][data-dish="voodoo-krewe-snapper"]'));
     setQuery('redfish');
     const choice=ui.$('[data-action="choose-dish"][data-dish="redfish"]');
     assert.match(choice.textContent,/2 in your selection/);

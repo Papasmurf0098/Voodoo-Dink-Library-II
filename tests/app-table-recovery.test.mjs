@@ -24,7 +24,7 @@ test('exact counted shared recovery clears drink filters only after explicit act
 test('shared recovery never offers a nonexistent full overlap or missing reviewed evidence',async()=>{
  const ui=await mount('?dish=burger');try{
   await open(ui);choose(ui,'gumbo');assert.equal(recovery(ui).hidden,true);
-  choose(ui,'scalloped-potatoes');assert.equal(recovery(ui).hidden,true);
+  choose(ui,'braised-green-beans');assert.equal(recovery(ui).hidden,true);
   choose(ui,'');assert.equal(recovery(ui).hidden,true);
  }finally{ui.close();}
 });

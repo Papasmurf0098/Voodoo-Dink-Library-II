@@ -721,6 +721,12 @@ export const dishServiceMatches = (dish,service='') => !service ||
 // If a record changes, suppress that relationship until reviewed again.
 const MENU_LINK_SOURCE='https://voodoobayou.com/menu/';
 const MENU_LINK_CHECKED_AT='2026-12-25';
+const MENU_LINK_SIDE_NAMES=Object.freeze({
+  "crawfish-cornbread-stuffing": "Crawfish-Cornbread Stuffing",
+  "smokey-collards": "Smokey Collards",
+  "braised-green-beans": "Braised Green Beans",
+  "cajun-waffle-fries": "Cajun Waffle Fries"
+});
 const MENU_LINK_RECORDS=Object.freeze([
   {
     "plateId": "redfish",
@@ -782,7 +788,7 @@ export function getDishMenuLinks(dishes,id){
     if(!plate||plate.components!==record.components)continue;
     for(const sideId of record.sideIds){
       const side=current.get(sideId);
-      if(!side||side.menuSection!=='Sides')continue;
+      if(!side||side.menuSection!=='Sides'||side.name!==MENU_LINK_SIDE_NAMES[sideId])continue;
       if(id===sideId)result.push({dish:plate,kind:'plate',sourceUrl:MENU_LINK_SOURCE,checkedAt:MENU_LINK_CHECKED_AT});
       else if(id===plate.id)result.push({dish:side,kind:'side',sourceUrl:MENU_LINK_SOURCE,checkedAt:MENU_LINK_CHECKED_AT});
     }

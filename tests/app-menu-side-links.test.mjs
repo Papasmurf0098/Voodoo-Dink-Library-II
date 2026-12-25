@@ -71,6 +71,8 @@ test('dated source ledger exactly describes all eight links, and filters do not 
  const ledger=JSON.parse(readFileSync(new URL('audits/menu-side-links-2026-12-25.json',root),'utf8'));
  assert.equal(ledger.checkedAt,'2026-12-25');assert.equal(ledger.sourceUrl,'https://voodoobayou.com/menu/');
  assert.equal(ledger.links.reduce((n,row)=>n+row.sideIds.length,0),8);
+ assert.deepEqual(Object.keys(ledger.sideNames).sort(),['braised-green-beans','cajun-waffle-fries','crawfish-cornbread-stuffing','smokey-collards']);
+ for(const [id,name] of Object.entries(ledger.sideNames))assert.equal(food.find(d=>d.id===id).name,name);
  for(const row of ledger.links){assert.equal(food.find(d=>d.id===row.plateId).components,row.components);assert.deepEqual(ids(food,row.plateId),row.sideIds.slice().sort());}
  const ui=await mount('?dish=voodoo-krewe-snapper');try{
   const details=box(ui);ui.click('#selectedDish .dish-menu-links summary');
@@ -83,4 +85,12 @@ test('dated source ledger exactly describes all eight links, and filters do not 
   ui.win.history.back();await until(()=>ui.$('#dishSelect').value==='voodoo-krewe-snapper');
   assert.equal(new URL(ui.win.location.href).searchParams.get('q'),'Kim Crawford');assert.ok(box(ui));
  }finally{ui.close();}
+});
+test('renamed standalone side suppresses exact named links without changing other stable identities',()=>{
+ const changed=structuredClone(food);
+ changed.find(d=>d.id==='braised-green-beans').name='Seasonal vegetables';
+ assert.deepEqual(ids(changed,'braised-green-beans'),[]);
+ assert.deepEqual(ids(changed,'redfish'),[]);
+ assert.deepEqual(ids(changed,'voodoo-krewe-snapper'),['crawfish-cornbread-stuffing']);
+ assert.equal(changed.flatMap(d=>linked(changed,d.id)).length,12);
 });
