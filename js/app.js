@@ -6,7 +6,7 @@ import { partitionSources, accessStatusLabel, reviewStatusLabel, getIndependentT
 import { FILTER_DEFAULTS, readRoute, routeUrl, profileUrl, comparisonUrl, resolveDishRoute } from './route.js';
 import {
   FAMILY_ORDER,
-  COCKTAIL_MENU_SECTIONS, COCKTAIL_MENU_SECTIONS_CHECKED_AT, COCKTAIL_SERVICE_WINDOWS, COCKTAIL_SERVICE_WINDOWS_CHECKED_AT, getCocktailMenuSections,
+  BEVERAGE_MENU_SECTIONS, COCKTAIL_MENU_SECTIONS_CHECKED_AT, BEVERAGE_SERVICE_WINDOWS, WINE_SPECIAL_CHECKED_AT, beverageMenuSectionFamily, beverageMenuSectionServiceCheckedAt, getBeverageMenuSections,
   DEFAULT_SORT,
   FLAVOR_FILTERS,
   flavorMatchNotes,
@@ -472,7 +472,7 @@ function renderShell() {
             <label class="switch-row"><input id="additionalTastingOnly" type="checkbox" /> <span id="additionalTastingLabel">Additional tasting references</span></label>
           </div>
           <div class="filter-group"><label class="filter-label" for="menuSelect">Menu status</label><select id="menuSelect" class="select-control"><option value="">All records</option><option value="listed">Menu listed</option><option value="not-found">Not found on menu</option></select></div>
-          <div class="filter-group" id="menuSectionFilter"><label class="filter-label" for="menuSectionSelect">Cocktail menu section</label><select id="menuSectionSelect" class="select-control" aria-describedby="menuSectionScope"><option value="">Any menu section</option>${Object.entries(COCKTAIL_MENU_SECTIONS).map(([key,label])=>`<option value="${key}">${escapeHtml(label)}</option>`).join('')}</select><small id="menuSectionScope" class="menu-section-scope">Dated menu sections, not current hours or stock.</small></div>
+          <div class="filter-group" id="menuSectionFilter"><label class="filter-label" for="menuSectionSelect">Menu section or special</label><select id="menuSectionSelect" class="select-control" aria-describedby="menuSectionScope"><option value="">Any menu section</option>${Object.entries(BEVERAGE_MENU_SECTIONS).map(([key,label])=>`<option value="${key}">${escapeHtml(label)}</option>`).join('')}</select><small id="menuSectionScope" class="menu-section-scope">Dated menu sections, not current hours or stock.</small></div>
           <div class="filter-group"><label class="filter-label" for="strengthScopeSelect">Strength evidence</label><select id="strengthScopeSelect" class="select-control" aria-describedby="strengthSearchHint"><option value="">Any evidence</option><optgroup label="Evidence type">${Object.entries(STRENGTH_SCOPES).filter(([key])=>!Object.hasOwn(REFERENCE_ABV_RANGES,key)).map(([key,label]) => `<option value="${key}">${escapeHtml(label)}</option>`).join('')}</optgroup><optgroup label="Numeric product reference ranges">${Object.entries(REFERENCE_ABV_RANGES).map(([key,label])=>`<option value="${key}">${escapeHtml(label)}</option>`).join('')}</optgroup></select><small id="strengthSearchHint" class="menu-section-scope">All text search also accepts 90–100 proof or under 40% ABV.</small></div>
           <div class="filter-group filter-group--density">
             <span class="filter-label">Density</span>
@@ -1225,10 +1225,10 @@ function handleClick(event) {
   } else if (action === 'browse-menu-section') {
     const origin=state.entries.find(entry=>entry.id===state.selectedId);
     const section=actionTarget.dataset.section;
-    if(!origin||studyRound||!actionTarget.isConnected||profileBackPending||closingProfile||!getCocktailMenuSections(origin).includes(section))return;
+    if(!origin||studyRound||!actionTarget.isConnected||profileBackPending||closingProfile||!getBeverageMenuSections(origin).includes(section))return;
     rememberProfilePosition(actionTarget);
     flushProfilePosition();
-    Object.assign(state,FILTER_DEFAULTS,{family:'Cocktail',menuSection:section,scope:'all',selectedId:null,visible:PAGE_STEP,pendingDish:'',savedGroup:'',scrollY:0});
+    Object.assign(state,FILTER_DEFAULTS,{family:origin.family,menuSection:section,scope:'all',selectedId:null,visible:PAGE_STEP,pendingDish:'',savedGroup:'',scrollY:0});
     syncUrl({push:true,depth:0,sectionReturn:{id:origin.id,section}});
     renderAll();focusSearchResults();
   } else if (action === 'pair-dish') {
@@ -1282,7 +1282,7 @@ function handleChange(event) {
   } else if (event.target === elements.menuSelect) {
     state.menu = event.target.value;
   } else if (event.target === elements.menuSectionSelect) {
-    state.menuSection=Object.hasOwn(COCKTAIL_MENU_SECTIONS,event.target.value)?event.target.value:'';
+    state.menuSection=Object.hasOwn(BEVERAGE_MENU_SECTIONS,event.target.value)?event.target.value:'';
   } else if (event.target === elements.strengthScopeSelect) {
     state.strengthScope = event.target.value;
   } else if (event.target === elements.confidenceSelect) {
@@ -1449,7 +1449,7 @@ function explorationReturnEntry() {
   const section=snapshot?.sectionReturn;
   if(section?.section===state.menuSection&&section?.id){
     const entry=state.entries.find(item=>item.id===section.id);
-    if(getCocktailMenuSections(entry).includes(section.section))return entry;
+    if(getBeverageMenuSections(entry).includes(section.section))return entry;
   }
   const origin=snapshot?.pairingReturn;
   if(!origin||origin.dish!==state.dish)return null;
@@ -1486,14 +1486,21 @@ function renderLibrary() {
     if(option.textContent!==text)option.textContent=text;
   }
   const menuSectionFilter=document.querySelector('#menuSectionFilter');
-  menuSectionFilter.hidden=!state.menuSection&&!['All','Cocktail'].includes(state.family);
-  elements.menuSectionSelect.value=state.menuSection;
+  menuSectionFilter.hidden=!state.menuSection&&!['All','Cocktail','Wine'].includes(state.family);
+  const select=elements.menuSectionSelect;
+  // Avoid filling the iPhone selector with unrelated sections. A retained
+  // explicit section remains visible after switching families for recovery.
+  const keys=['',...Object.keys(BEVERAGE_MENU_SECTIONS).filter(key=>state.family==='All'||beverageMenuSectionFamily(key)===state.family||key===state.menuSection)];
+  if(keys.join('|')!==[...select.options].map(option=>option.value).join('|')){
+    select.replaceChildren(...keys.map(key=>{const option=document.createElement('option');option.value=key;return option;}));
+  }
+  select.value=state.menuSection;
   const menuSectionScope=document.querySelector('#menuSectionScope');
-  const serviceWindow=COCKTAIL_SERVICE_WINDOWS[state.menuSection];
-  const serviceText=serviceWindow?serviceWindow+' Checked '+COCKTAIL_SERVICE_WINDOWS_CHECKED_AT+'; confirm current service.':'Dated menu sections, not current hours or stock.';
+  const serviceWindow=BEVERAGE_SERVICE_WINDOWS[state.menuSection];
+  const serviceText=serviceWindow?serviceWindow+' Checked '+beverageMenuSectionServiceCheckedAt(state.menuSection)+'; confirm current service.':'Dated menu sections, not current hours or stock.';
   if(menuSectionScope.textContent!==serviceText)menuSectionScope.textContent=serviceText;
-  for(const option of elements.menuSectionSelect.options){
-    const label=option.value?COCKTAIL_MENU_SECTIONS[option.value]:'Any menu section';
+  for(const option of select.options){
+    const label=option.value?BEVERAGE_MENU_SECTIONS[option.value]:'Any menu section';
     const text=label+' ('+(navigationCounts.menuSections.get(option.value)||0)+')';
     if(option.textContent!==text)option.textContent=text;
   }
@@ -1690,8 +1697,8 @@ function renderStageHeader(filtered) {
   if (state.category !== 'All') descriptors.push(state.category);
   if (state.scope === 'favorites' && activeSavedGroup()) descriptors.push(activeSavedGroup().name);
   if(state.menuSection){
-    const serviceWindow=COCKTAIL_SERVICE_WINDOWS[state.menuSection];
-    descriptors.push(serviceWindow?serviceWindow+' Checked '+COCKTAIL_SERVICE_WINDOWS_CHECKED_AT+'; confirm current service.':COCKTAIL_MENU_SECTIONS[state.menuSection]);
+    const serviceWindow=BEVERAGE_SERVICE_WINDOWS[state.menuSection];
+    descriptors.push(serviceWindow?serviceWindow+' Checked '+beverageMenuSectionServiceCheckedAt(state.menuSection)+'; confirm current service.':BEVERAGE_MENU_SECTIONS[state.menuSection]);
   }
   if (state.trainingOnly) descriptors.push(state.trainingField ? 'Training · '+TRAINING_FIELDS[state.trainingField] : 'Original training sheets');
   if(state.ingredientsOnly)descriptors.push('Ingredient references');
@@ -1722,7 +1729,7 @@ function renderActiveFilters() {
   if (state.flavor) filters.push(['flavor', 'Flavor', state.flavor]);
   if (state.scope === 'favorites' && activeSavedGroup()) filters.push(['savedGroup','Group',activeSavedGroup().name]);
   if (state.menu) filters.push(['menu', 'Menu', state.menu === 'listed' ? 'Listed' : 'Not found']);
-  if(state.menuSection) filters.push(['menuSection','Menu section',COCKTAIL_MENU_SECTIONS[state.menuSection]]);
+  if(state.menuSection) filters.push(['menuSection','Menu section',BEVERAGE_MENU_SECTIONS[state.menuSection]]);
   if (state.strengthScope) filters.push(['strengthScope', 'Strength', STRENGTH_SCOPES[state.strengthScope]]);
   if (state.trainingOnly) filters.push(['trainingOnly','Search in','Training sheets']);
   if(state.ingredientsOnly)filters.push(['ingredientsOnly','Search in','Ingredient references']);
@@ -4342,14 +4349,14 @@ function recipeVersionMarkup(entry) {
   return `<button type="button" class="training-product-note-jump" data-action="compare-recipe-version" data-version-id="${escapeAttribute(target.id)}">Compare original with ${escapeHtml(target.name)} · ${status}</button>`;
 }
 
-function cocktailMenuSectionMarkup(entry) {
-  const sections=getCocktailMenuSections(entry);
+function beverageMenuSectionMarkup(entry) {
+  const sections=getBeverageMenuSections(entry);
   if(!sections.length)return '';
   return `<div id="profileMenuSections" class="service-menu-sections">
-    <p class="service-scope"><strong>${studyRound?'Menu sections':'Browse menu sections'}:</strong>${studyRound?' '+sections.map(id=>escapeHtml(COCKTAIL_MENU_SECTIONS[id])).join(' · '):''}</p>
-    ${studyRound?'':`<div class="menu-section-browse" aria-label="Browse documented cocktail menu sections">${sections.map(id=>`<button type="button" class="text-button menu-section-link" data-action="browse-menu-section" data-section="${id}" aria-label="Browse ${escapeAttribute(COCKTAIL_MENU_SECTIONS[id])} menu section">${escapeHtml(COCKTAIL_MENU_SECTIONS[id])} ↗</button>`).join('')}</div>`}
-    ${sections.filter(id=>COCKTAIL_SERVICE_WINDOWS[id]).map(id=>`<p class="service-scope">${escapeHtml(COCKTAIL_SERVICE_WINDOWS[id])} Checked ${COCKTAIL_SERVICE_WINDOWS_CHECKED_AT}; confirm current service.</p>`).join('')}
-    <div class="menu-section-evidence"><p class="service-scope">Checked ${COCKTAIL_MENU_SECTIONS_CHECKED_AT}; not confirmation of stock or current service.</p>
+    <p class="service-scope"><strong>${studyRound?'Menu sections':'Browse menu sections'}:</strong>${studyRound?' '+sections.map(id=>escapeHtml(BEVERAGE_MENU_SECTIONS[id])).join(' · '):''}</p>
+    ${studyRound?'':`<div class="menu-section-browse" aria-label="Browse documented ${entry.family==='Wine'?'wine specials':'cocktail menu sections'}">${sections.map(id=>`<button type="button" class="text-button menu-section-link" data-action="browse-menu-section" data-section="${id}" aria-label="Browse ${escapeAttribute(BEVERAGE_MENU_SECTIONS[id])} menu section">${escapeHtml(BEVERAGE_MENU_SECTIONS[id])} ↗</button>`).join('')}</div>`}
+    ${sections.filter(id=>BEVERAGE_SERVICE_WINDOWS[id]).map(id=>`<p class="service-scope">${escapeHtml(BEVERAGE_SERVICE_WINDOWS[id])} Checked ${beverageMenuSectionServiceCheckedAt(id)}; confirm current service.</p>`).join('')}
+    <div class="menu-section-evidence"><p class="service-scope">Checked ${entry.family==='Wine'?WINE_SPECIAL_CHECKED_AT:COCKTAIL_MENU_SECTIONS_CHECKED_AT}; not confirmation of stock or current service.</p>
       <a class="training-source-link" href="https://voodoobayou.com/menu/" target="_blank" rel="noopener noreferrer" aria-label="Venue menu section reference (opens in new tab)">Venue menu ↗</a>
     </div>
   </div>`;
@@ -4435,7 +4442,7 @@ function quickReadMarkup(entry) {
         <small>${seasonal ? 'Seasonal listing checked ' + escapeHtml(entry.menu.checkedAt || 'unknown date') + '. Confirm current availability.' : entry.menu?.status === 'listed' ? 'Menu listing is not a stock guarantee.' : 'Not found on retrieved menu; not a confirmed discontinuation.'}</small>${recipeVersionMarkup(entry)}${recordedStrengthConflict(entry)?'<small>Check the served package or keg before stating ABV.</small>':''}${labelCheckMarkup(entry)}</div>
         ${entry.strength?.note ? `<div class="service-strength"><h3>Strength reference</h3><p>${escapeHtml(formatStrength(entry.strength) || 'Not published')}</p><small>${escapeHtml(entry.strength.note)}</small></div>` : ''}
       </div>
-      ${cocktailMenuSectionMarkup(entry)}
+      ${beverageMenuSectionMarkup(entry)}
       ${profileIngredientMarkup(entry,recipe)}
       ${supplementalIngredientMarkup(entry)}
       ${recipeReferencesMarkup(entry)}
