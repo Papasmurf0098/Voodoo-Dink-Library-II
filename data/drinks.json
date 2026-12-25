@@ -52274,6 +52274,23 @@
               "dishFacts": "Lunch special lists Cajun Fries by name only; shape, seasoning and preparation not specified. Not established as the regular Cajun Waffle Fries side.",
               "scope": "Conditional editorial suggestion based on the cited beverage reference and listed special, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual preparation and beverage; personal preference matters."
             }
+          },
+          {
+            "dishId": "charred-broccolini-cauliflower",
+            "name": "Charred Broccolini & Cauliflower",
+            "reason": "Fresh bubbles and lightly sweet fruit offer a contrasting sparkling option alongside the Parmesan and pecans; the producer separately suggests cheese and nuts.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://garciacarrionusa.com/wp-content/uploads/2024/09/Opera-Prima-SparklingSPARKLING-WINE-OPERA-PRIMA_Part2.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/winter-wine-and-food-matching/",
+              "drinkFacts": "Producer Brut PDF p1 describes fresh bubbles, lightly sweet lychee-like flavor and a suggested pairing with cheese plates and nuts. It does not measure the cited sample’s acidity.",
+              "dishFacts": "The menu lists charred broccolini and cauliflower with pecan romesco, Parmesan, pepitas and extra-virgin olive oil. Other sauce ingredients, seasoning and preparation details are not specified.",
+              "scope": "Conditional editorial suggestion based on the cited beverage reference and listed side components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm the actual dish preparation and beverage; personal preference matters."
+            }
           }
         ]
       },
@@ -55585,6 +55602,23 @@
               "dishFacts": "Poached eggs, tomatoes, tomato jam and Cajun hollandaise on the named avocado toast; optional bacon. Listed in Brunch.",
               "scope": "Conditional editorial suggestion based on the cited beverage reference and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and beverage; serving and personal preference matter."
             }
+          },
+          {
+            "dishId": "charred-broccolini-cauliflower",
+            "name": "Charred Broccolini & Cauliflower",
+            "reason": "Vibrant reference acidity and juicy citrus-tropical fruit can contrast the olive oil and Parmesan, while the crushed-herb aroma connects with the vegetable character.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.kimcrawfordwines.com/products/sauvignon-blanc",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/winter-wine-and-food-matching/",
+              "drinkFacts": "Marlborough Sauvignon Blanc producer describes citrus, tropical fruit and crushed herbs on the nose; vibrant acidity and ripe passion fruit, melon and grapefruit palate; suggests asparagus and summer salads as separate pairing examples.",
+              "dishFacts": "The menu lists charred broccolini and cauliflower with pecan romesco, Parmesan, pepitas and extra-virgin olive oil. Other sauce ingredients, seasoning and preparation details are not specified.",
+              "scope": "Conditional editorial suggestion based on the cited beverage reference and listed side components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm the actual dish preparation and beverage; personal preference matters."
+            }
           }
         ]
       },
@@ -56188,6 +56222,23 @@
             "name": "Brick Oven Roasted Chicken",
             "reason": "The 2022 reference’s caramel-apple and toffee notes suggest an aromatic accompaniment to roasted chicken and bourbon jus; oak spice is not separately asserted.",
             "sourceUrl": "https://voodoobayou.com/menu/"
+          },
+          {
+            "dishId": "charred-broccolini-cauliflower",
+            "name": "Charred Broccolini & Cauliflower",
+            "reason": "The 2022 reference’s walnut-like palate note can echo the pecan romesco; its rounded mouthfeel makes this a richer option. Confirm actual vintage and whether it overwhelms the vegetables.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.orinswift.com/product/2022-mannequin/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/winter-wine-and-food-matching/",
+              "drinkFacts": "2022 Mannequin California Chardonnay producer describes white peach, Bosc pear, caramel apple, candied-walnut and lemon-pith palate, with rounded, supple mouthfeel; no venue vintage established.",
+              "dishFacts": "The menu lists charred broccolini and cauliflower with pecan romesco, Parmesan, pepitas and extra-virgin olive oil. Other sauce ingredients, seasoning and preparation details are not specified.",
+              "scope": "Conditional editorial suggestion based on the cited beverage reference and listed side components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm the actual dish preparation and beverage; personal preference matters."
+            }
           }
         ]
       },
@@ -62865,6 +62916,23 @@
               "dishFacts": "Fried oyster filling with shredded lettuce, tomato, NOLA remoulade and Cajun waffle fries. Listed in both Lunch and Dinner.",
               "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
             }
+          },
+          {
+            "dishId": "charred-broccolini-cauliflower",
+            "name": "Charred Broccolini & Cauliflower",
+            "reason": "Balanced malt and hop character and a quick dry finish make this a restrained lager option beside the charred vegetables and richer oil and cheese; actual seasoning matters.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.abdraught.com/assets/pdf/BEER_BRAND_PROFILES_4-16-2024_003.pdf#page=5",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/beer-and-food-pairing-basics/",
+              "drinkFacts": "2024 trade sheet p5 describes Stella Artois as international pale lager, balanced malt and hop character, slight bitterness, medium body and quick dry finish; suggests salads and light pasta but not this side.",
+              "dishFacts": "The menu lists charred broccolini and cauliflower with pecan romesco, Parmesan, pepitas and extra-virgin olive oil. Other sauce ingredients, seasoning and preparation details are not specified.",
+              "scope": "Conditional editorial suggestion based on the cited beverage reference and listed side components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm the actual dish preparation and beverage; personal preference matters."
+            }
           }
         ]
       },
@@ -67657,6 +67725,23 @@
               "dishFacts": "Lunch special lists Cajun Fries by name only; shape, seasoning and preparation not specified. Not established as the regular Cajun Waffle Fries side.",
               "scope": "Conditional editorial suggestion based on the cited beverage reference and listed special, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual preparation and beverage; personal preference matters."
             }
+          },
+          {
+            "dishId": "charred-broccolini-cauliflower",
+            "name": "Charred Broccolini & Cauliflower",
+            "reason": "A non-alcoholic option: gentle bubbles and mineral character offer a texture contrast to olive oil and Parmesan without adding a sweet drink.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.mdpi.com/2813-513X/3/3/12",
+              "drinkFacts": "Plain sparkling mineral water producer describes gentle bubbles and mineral character. Grassetti and Carlini (Gastronomy 2025, doi:10.3390/gastronomy3030012, section 3.3) propose effervescence with rich foods; conceptual framework, not a measured pairing here.",
+              "dishFacts": "The menu lists charred broccolini and cauliflower with pecan romesco, Parmesan, pepitas and extra-virgin olive oil. Other sauce ingredients, seasoning and preparation details are not specified.",
+              "scope": "Conditional editorial suggestion based on the cited beverage reference and listed side components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm the actual dish preparation and beverage; personal preference matters."
+            }
           }
         ]
       },
@@ -71490,6 +71575,14 @@
       "activePairings": 791,
       "ledger": "audits/pairing-expansion-2026-12-25-lunch-specials.json",
       "scope": "Conditional editorial suggestion based on the cited beverage reference and listed special, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual preparation and beverage; personal preference matters."
+    },
+    "pairingExpansion20261225CharredSide": {
+      "checkedAt": "2026-12-25",
+      "baselinePairings": 791,
+      "addedPairings": 5,
+      "activePairings": 796,
+      "ledger": "audits/pairing-expansion-2026-12-25-charred-side.json",
+      "scope": "Conditional editorial suggestion based on the cited beverage reference and listed side components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm the actual dish preparation and beverage; personal preference matters."
     }
   }
 }

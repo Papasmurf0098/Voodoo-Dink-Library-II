@@ -66,6 +66,12 @@ let renderedDishDetailMarkup = null;
 let renderedDishExamplesMarkup = null;
 let renderedDishExamplesId = '';
 const TABLE_PAIRING_STEP=6;
+// Explicitly recorded complementary menu choices, not inferred from an ordinary
+// dish name. Source: audits/you-pick-2-2026-12-25.json; do not infer a portion.
+const TABLE_LUNCH_CHOICES=Object.freeze({
+  'fried-chicken-lunch-special':{label:'You Pick 2 · soup, salad or side choices',ids:['caesar','cajun-fries-lunch-special','gumbo','pear','red-beans-rice','smokey-collards']},
+  'cajun-fries-lunch-special':{label:'You Pick 2 · entree choices',ids:['blackened-chicken-po-boy','fried-chicken-lunch-special','fried-oyster-po-boy','shrimp-po-boy','wings']},
+});
 let tablePairing=null;
 let renderedTablePairingMarkup=null;
 const ROLODEX = [
@@ -440,6 +446,7 @@ function renderShell() {
           <details id="tablePairing" class="table-pairing" hidden>
             <summary>Find one drink for two dishes</summary>
             <p class="table-pairing-note">Choose another dish to see drinks with a reviewed suggestion for both. This uses your current drink selection; it does not change the catalog below. Confirm actual bottle, recipe and service.</p>
+            <p id="tablePairingProgram" class="table-pairing-note" hidden></p>
             <label for="tablePairingSelect">Second dish</label>
             <select id="tablePairingSelect" class="select-control" aria-describedby="tablePairingCount"><option value="">Choose a second dish</option></select>
             <p id="tablePairingCount" role="status" aria-atomic="true"></p>
@@ -2663,13 +2670,17 @@ function renderDishLookup() {
 
 function renderTablePairing(results){
   const details=document.querySelector('#tablePairing'),select=document.querySelector('#tablePairingSelect'),count=document.querySelector('#tablePairingCount'),deck=document.querySelector('#tablePairingResults'),more=document.querySelector('[data-action="table-pairing-more"]');
-  const clear=document.querySelector('[data-action="table-pairing-clear"]');
+  const clear=document.querySelector('[data-action="table-pairing-clear"]'),program=document.querySelector('#tablePairingProgram');
+  const resetOptions=()=>{
+    if(select.options.length!==1||select.querySelector('optgroup')){const option=document.createElement('option');option.value='';option.textContent='Choose a second dish';select.replaceChildren(option);}
+    delete select.dataset.tableGroups;program.hidden=true;select.setAttribute('aria-describedby','tablePairingCount');
+  };
   const primary=state.food.find(d=>d.id===state.dish&&d.status==='listed');
   const reviewedPrimary=primary&&Boolean(facets.dishCounts.get(primary.id));
   details.hidden=state.foodUnavailable||!reviewedPrimary||Boolean(studyRound);
   if(!reviewedPrimary){
     if(!state.foodUnavailable)tablePairing=null;
-    details.open=false;select.disabled=true;deck.hidden=true;more.hidden=true;clear.hidden=true;
+    details.open=false;select.disabled=true;deck.hidden=true;more.hidden=true;clear.hidden=true;resetOptions();
     if(renderedTablePairingMarkup!==''){deck.innerHTML='';renderedTablePairingMarkup='';}
     return;
   }
@@ -2678,8 +2689,7 @@ function renderTablePairing(results){
   if(!choices.some(d=>d.id===tablePairing.second))tablePairing.second='';
   if(details.open!==tablePairing.open)details.open=tablePairing.open;
   if(!details.open||details.hidden){
-    if(select.options.length!==1){const option=document.createElement('option');option.value='';option.textContent='Choose a second dish';select.replaceChildren(option);}
-    select.disabled=true;deck.hidden=true;more.hidden=true;clear.hidden=true;
+    resetOptions();select.disabled=true;deck.hidden=true;more.hidden=true;clear.hidden=true;
     if(renderedTablePairingMarkup!==''){deck.innerHTML='';renderedTablePairingMarkup='';}
     return;
   }
@@ -2699,8 +2709,32 @@ function renderTablePairing(results){
       pairsByDish.get(pair.dishId).push({entry,first,second:pair});
     }
   }
-  const optionLabels=[['','Choose a second dish'],...choices.map(d=>[d.id,`${d.name}${d.menuSection?' · '+d.menuSection:d.service==='Brunch'?' · Brunch':''} (${pairsByDish.get(d.id)?.length||0})`])];
-  if(optionLabels.map(([id])=>id).join('|')!==[...select.options].map(o=>o.value).join('|'))select.replaceChildren(...optionLabels.map(([id])=>{const o=document.createElement('option');o.value=id;return o;}));
+  const exactLunchNote=d=>d.serviceEvidence?.find(n=>n.label==='You Pick 2 lunch special'&&n.sourceUrl==='https://voodoobayou.com/menu/');
+  const lunch=Object.hasOwn(TABLE_LUNCH_CHOICES,primary.id)&&exactLunchNote(primary)?TABLE_LUNCH_CHOICES[primary.id]:null;
+  // Both the exact menu roster and retained evidence are required. Other
+  // ordinary dish choices remain available; no filtering or new route state.
+  const grouped=lunch?choices.filter(d=>lunch.ids.includes(d.id)&&exactLunchNote(d)):[];
+  const groupedIds=new Set(grouped.map(d=>d.id));
+  const others=choices.filter(d=>!groupedIds.has(d.id));
+  const optionGroups=grouped.length?[{label:lunch.label,dishes:grouped},{label:'Other recorded dishes',dishes:others}]:[{label:'',dishes:others}];
+  const groupKey=JSON.stringify(optionGroups.map(g=>[g.label,g.dishes.map(d=>d.id)]));
+  const optionLabels=[['','Choose a second dish'],...optionGroups.flatMap(g=>g.dishes.map(d=>[d.id,`${d.name}${d.menuSection?' · '+d.menuSection:d.service==='Brunch'?' · Brunch':''} (${pairsByDish.get(d.id)?.length||0})`]))];
+  if(select.dataset.tableGroups!==groupKey){
+    const option=id=>{const o=document.createElement('option');o.value=id;return o;};
+    const nodes=[option('')];
+    for(const g of optionGroups){
+      const children=g.dishes.map(d=>option(d.id));
+      if(g.label&&children.length){const group=document.createElement('optgroup');group.label=g.label;group.append(...children);nodes.push(group);}
+      else nodes.push(...children);
+    }
+    select.replaceChildren(...nodes);select.dataset.tableGroups=groupKey;
+  }
+  program.hidden=!grouped.length;
+  if(grouped.length){
+    const text='Recorded You Pick 2 complementary choices are grouped first. Confirm current service and portion; reasons for an ordinary dish may describe its regular preparation, not the special.';
+    if(program.textContent!==text)program.textContent=text;
+  }
+  select.setAttribute('aria-describedby',grouped.length?'tablePairingProgram tablePairingCount':'tablePairingCount');
   [...select.options].forEach((option,i)=>{if(option.textContent!==optionLabels[i][1])option.textContent=optionLabels[i][1];});
   select.value=tablePairing.second;
   const second=choices.find(d=>d.id===tablePairing.second),matches=pairsByDish.get(second?.id)||[];
@@ -2716,7 +2750,7 @@ function renderTablePairing(results){
   if(count.textContent!==label)count.textContent=label;
   const visible=details.open&&!details.hidden?matches.slice(0,tablePairing.visible):[];
   const focused=document.activeElement,activeId=deck.contains(focused)?focused.dataset.drinkId:null;
-  const markup=visible.map(({entry,first,second:pair})=>`<article class="table-pairing-card"><h3><button type="button" class="table-pairing-open" data-drink-id="${escapeAttribute(entry.id)}" data-table-primary="${escapeAttribute(primary.id)}" data-table-secondary="${escapeAttribute(second.id)}">${escapeHtml(entry.name)}</button></h3>${[first,pair].map(p=>`<div class="table-pairing-reason"><strong>${escapeHtml(p.name)}</strong><small>Editorial suggestion${entry.pairingReview?.conditional||p.conditional?' · Reference-dependent; confirm bottle or recipe':''}</small><p>${escapeHtml(p.reason||'No specific pairing reason documented.')}</p>${pairingGuidance(entry,p,{includeReferenceNote:false}).map(note=>`<p class="table-pairing-caution">${escapeHtml(note)}</p>`).join('')}</div>`).join('')}</article>`).join('');
+  const markup=visible.map(({entry,first,second:pair})=>`<article class="table-pairing-card"><h3><button type="button" class="table-pairing-open" data-drink-id="${escapeAttribute(entry.id)}" data-table-primary="${escapeAttribute(primary.id)}" data-table-secondary="${escapeAttribute(second.id)}">${escapeHtml(entry.name)}</button></h3><p class="table-pairing-type">${escapeHtml([entry.family,entry.category&&entry.category!==entry.family?entry.category:entry.subtype].filter(Boolean).join(' · '))}</p>${[first,pair].map(p=>`<div class="table-pairing-reason"><strong>${escapeHtml(p.name)}</strong><small>Editorial suggestion${entry.pairingReview?.conditional||p.conditional?' · Reference-dependent; confirm bottle or recipe':''}</small><p>${escapeHtml(p.reason||'No specific pairing reason documented.')}</p>${pairingGuidance(entry,p,{includeReferenceNote:false}).map(note=>`<p class="table-pairing-caution">${escapeHtml(note)}</p>`).join('')}</div>`).join('')}</article>`).join('');
   if(markup!==renderedTablePairingMarkup){deck.innerHTML=markup;renderedTablePairingMarkup=markup;}
   deck.hidden=visible.length===0;
   more.hidden=visible.length===0||visible.length>=matches.length;

@@ -772,6 +772,7 @@ body { background-color: var(--obsidian); }
 .table-pairing-results { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: 8px; }
 .table-pairing-card { min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 10px; overflow-wrap: anywhere; }
 .table-pairing-card h3 { margin: 0 0 4px; font-size: 1rem; }
+.table-pairing-type { color: var(--muted); font-size: .8125rem; line-height: 1.45; margin: 0 0 6px; overflow-wrap: anywhere; }
 .table-pairing-open { min-height: 44px; min-width: 44px; max-width: 100%; color: var(--ink); font: inherit; text-align: left; overflow-wrap: anywhere; }
 .table-pairing-reason { display: grid; gap: 4px; padding: 8px 0; border-top: 1px solid var(--line); font-size: .875rem; line-height: 1.45; }
 .table-pairing-reason strong { color: var(--gold); }

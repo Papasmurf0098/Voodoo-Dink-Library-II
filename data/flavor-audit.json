@@ -5,7 +5,7 @@
   "counts": {
     "records": 360,
     "distinctProfiles": 359,
-    "pairings": 791,
+    "pairings": 796,
     "unpaired": 11,
     "lowConfidenceProfiles": 35,
     "evaluatedRecords": 360,
@@ -3748,8 +3748,8 @@
         "pairings.restaurant reasons",
         "Retrieved the branded Brut sheet directly; added the lychee palate and light sweetness and removed unsupported finish precision."
       ],
-      "pairingCount": 4,
-      "pairingCautionCount": 4,
+      "pairingCount": 5,
+      "pairingCautionCount": 5,
       "openQuestions": [
         "The broad Opera Prima menu name does not establish Brut versus another cuvée. Confirm the exact bottle."
       ]
@@ -3958,8 +3958,8 @@
       "corrections": [
         "Verified distinct nose and palate, acidity and long finish; 2024 award does not identify vintage of sensory notes."
       ],
-      "pairingCount": 4,
-      "pairingCautionCount": 5,
+      "pairingCount": 5,
+      "pairingCautionCount": 6,
       "openQuestions": [
         "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
       ]
@@ -4000,8 +4000,8 @@
       "corrections": [
         "Exact 2022 winery product page available, verifies palate, texture and toffee finish. Removed repeated vintage qualifier from active descriptors; visible in scope."
       ],
-      "pairingCount": 2,
-      "pairingCautionCount": 2,
+      "pairingCount": 3,
+      "pairingCautionCount": 3,
       "openQuestions": [
         "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
       ]
@@ -4458,8 +4458,8 @@
       "corrections": [
         "2024 producer trade sheet specifies malt and floral hops nose, balanced malt and slight hop bitterness, medium dry finish; previous broad flavor expanded."
       ],
-      "pairingCount": 4,
-      "pairingCautionCount": 4,
+      "pairingCount": 5,
+      "pairingCautionCount": 5,
       "openQuestions": [
         "Venue keg/can and current stock not directly verified. AB US 5.0% reference; current Voodoo draft menu says 5.2%, label required."
       ]
@@ -4752,8 +4752,8 @@
       "corrections": [
         "Confirmed sparkling plain mineral water reference, not citrus soda or flavored sparkling water; no bottle composition amounts."
       ],
-      "pairingCount": 21,
-      "pairingCautionCount": 21,
+      "pairingCount": 22,
+      "pairingCautionCount": 22,
       "openQuestions": [
         "Venue bottle/release and served sample not inspected."
       ]
@@ -5144,5 +5144,13 @@
     "activePairings": 791,
     "ledger": "audits/pairing-expansion-2026-12-25-lunch-specials.json",
     "scope": "Conditional editorial suggestion based on the cited beverage reference and listed special, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual preparation and beverage; personal preference matters."
+  },
+  "pairingExpansion20261225CharredSide": {
+    "checkedAt": "2026-12-25",
+    "baselinePairings": 791,
+    "addedPairings": 5,
+    "activePairings": 796,
+    "ledger": "audits/pairing-expansion-2026-12-25-charred-side.json",
+    "scope": "Conditional editorial suggestion based on the cited beverage reference and listed side components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm the actual dish preparation and beverage; personal preference matters."
   }
 }

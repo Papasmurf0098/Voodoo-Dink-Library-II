@@ -412,3 +412,11 @@ test('shared dish context has wrapping relative text and full-height controls mo
  const probe=readFileSync(new URL('./browser/layout-probe.mjs',import.meta.url),'utf8');
  assert.match(probe,/'\.table-pairing','\.table-pairing-card'/);assert.match(probe,/'\.table-pairing-reason p','#tablePairingCount'/);
 });
+
+
+test('lunch table grouping explanation and shared drink type remain scalable and geometry-monitored',()=>{
+ const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+ assert.match(css,/\.table-pairing-note,\s*#tablePairingCount\s*\{[^}]*font-size:\s*\.875rem/);
+ assert.match(css,/\.table-pairing-type\s*\{[^}]*font-size:\s*\.8125rem[^}]*overflow-wrap:\s*anywhere/);
+ const probe=readFileSync(new URL('./browser/layout-probe.mjs',import.meta.url),'utf8');assert.match(probe,/'#tablePairingProgram','\.table-pairing-type'/);
+});
