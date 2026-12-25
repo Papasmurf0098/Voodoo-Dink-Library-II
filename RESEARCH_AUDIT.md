@@ -1,5 +1,15 @@
 # Current audit status · December 24, 2026 (published)
 
+## Candidate 319 · separate dated IWSC bourbon samples (Dec 25, 2026)
+
+[Exact source ledger](audits/independent-bourbon-iwsc-2026-12-25.json). Observations from competition judges, not venue bottle verification; no tasting date, barrel, ingredient or present formulation inferred.
+
+- [1792 Small Batch](https://www.iwsc.net/results/detail/175364/1792-small-batch-kentucky-straight-bourbon-whiskey) — 2026 IWSC judged sample · Small Batch, 46.85%, 750 mL; tasting date and batch unstated.
+- [Colonel E.H. Taylor, Jr. Small Batch](https://iwsc.net/results/detail/135713/colonel-eh-taylor-small-batch-kentucky-straight-bourbon-whiskey) — 2023 IWSC judged sample · E.H. Taylor Small Batch, 50%, 750 mL; tasting date and batch unstated.
+- [Colonel E.H. Taylor, Jr. Single Barrel](https://iwsc.net/results/detail/135735/colonel-eh-taylor-single-barrel-kentucky-straight-bourbon-whiskey) — 2023 IWSC judged sample · E.H. Taylor Single Barrel, 50%, 750 mL; barrel and tasting date unstated; flavor wording not further staged.
+- [Elijah Craig Toasted Barrel](https://www.iwsc.net/results/detail/134164/elijah-craig-toasted-barrel-kentucky-straight-bourbon-whiskey) — 2023 IWSC judged sample · Toasted Barrel, 47%, 750 mL; tasting date and batch unstated; length wording not a separately specified finish flavor.
+- [Wild Turkey Rare Breed](https://www.iwsc.net/results/detail/135720/wild-turkey-rare-breed-kentucky-straight-bourbon-whiskey) — 2023 IWSC judged sample · Rare Breed bourbon, 58.4%, 750 mL; tasting date and batch unstated; not Rare Breed rye.
+
 ## Candidate 295–296 · separately scoped food specials (Dec 25, 2026)
 
 Source: [location-linked official menu](https://voodoobayou.com/menu/), [October 12, 2026 Happy Hour and Daily Specials PDF](https://voodoobayou.com/wp-content/uploads/2026/10/VB-MENU-Happy-Hour-10.12.26.pdf). The PDF was visually inspected on both pages to confirm the combined oyster pork icon; the web menu supplies the narrower HH oyster window. [Exact source ledger](audits/service-specials-2026-12-25.json). Current listing, not confirmed actual availability, ingredients, dietary clearance or recipe.

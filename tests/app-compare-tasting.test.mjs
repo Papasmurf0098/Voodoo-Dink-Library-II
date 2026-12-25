@@ -39,6 +39,9 @@ test('compare shows tasting jump only for an exact available reference and count
   assert.match(ui.$('[data-action="compare-jump-tasting"]').textContent,/1.*tasting|tasting.*1/i);
   assert.match(ui.$('#compareIndependentTasting').textContent,/September 18, 2024/);
   compare(ui,'1792 Small Batch','1792-small-batch');
+  assert.match(ui.$('[data-action="compare-jump-tasting"]').textContent,/1.*tasting|tasting.*1/i);
+  assert.match(ui.$('#compareIndependentTasting').textContent,/2026 IWSC.*46\.85%/s);
+  compare(ui,'Knob Creek Bourbon','knob-creek-bourbon');
   assert.equal(ui.$('[data-action="compare-jump-tasting"]'),null);
   assert.equal(ui.$('[data-action="compare-return-tasting"]'),null);
   assert.equal(ui.$('#compareIndependentTasting'),null);
