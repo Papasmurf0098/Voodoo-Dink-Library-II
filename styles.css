@@ -982,3 +982,14 @@ body { background-color: var(--obsidian); }
 
 /* Review the definition before optional long examples; do not duplicate actions. */
 #studyAnswer > .study-actions { margin: .5rem 0 1rem; }
+
+/* Exact food-pairing shortcut keeps the tasting rows in their original order. */
+.compare-pairing-jump, .compare-return-overview { min-height: 44px; max-width: 100%; overflow-wrap: anywhere; text-align: left; }
+.compare-pairing-jump { margin: .5rem 0; }
+.compare-return-overview { margin-bottom: .5rem; }
+
+.compare-dish-scope { min-height: 44px; margin: .35rem 0; max-width: 100%; overflow-wrap: anywhere; text-align: left; }
+.compare-dish-scope[aria-pressed="true"] { border-color: var(--green); color: var(--green); }
+.compare-dish-scope[aria-pressed="true"]::before { content: "✓ "; }
+
+.service-tasting-reference, .tasting-reference-return { display: block; min-height: 44px; max-width: 100%; overflow-wrap: anywhere; text-align: left; margin-top: .5rem; }

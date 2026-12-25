@@ -49,6 +49,56 @@ export function reviewStatusLabel(status) {
 // they do not establish the current formulation or venue pour. No generic
 // brand or other expression may inherit the notes.
 const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
+  'beefeater-london-dry-gin': {
+    name:'Beefeater London Dry Gin', sampleYear:'2024', dateLabel:'February 26, 2024 · 47% reference sample', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/Beefeater-London-Dry-Gin-England-94-Proof-04-01-2024.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Crisp, velvety medium body, very dry, with juniper and bright citrus.'},
+      {stage:'Finish',line:'Tingling, medium-length orange, marzipan and juniper, with anise and pepper.'},
+      {stage:'Aroma',line:'Juniper, white lilies, citrus peel, ginger and herbal roots.'},
+    ],
+  },
+  'aviation-american-gin': {
+    name:'Aviation American Gin', sampleYear:'2024', dateLabel:'March 19, 2024 · 42% reference sample', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/Aviation-American-Gin-USA-84-Proof-04-01-2024.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Round, dry medium body; bright berry-citrus character with anise, juniper and spice.'},
+      {stage:'Finish',line:'Tingling, medium-length finish of cedar, cocoa, licorice, coriander and mint.'},
+      {stage:'Aroma',line:'Anise, juniper, lavender, raspberry, lemon, orange and pepper.'},
+    ],
+  },
+  'sipsmith-london-dry-gin': {
+    name:'Sipsmith London Dry Gin', sampleYear:'2024', dateLabel:'March 18, 2024 · 41.6% reference sample', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/Sipsmith-London-Dry-Gin-United-Kingdom-83-2-Proof-04-01-2024.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Full body with candied citrus balanced by juniper and spice.'},
+      {stage:'Finish',line:'Extended citrus and juniper, with coriander, cinnamon and angelica.'},
+      {stage:'Aroma',line:'Dried floral impression, candied lemon and orange peel, licorice and sesame sweets.'},
+    ],
+  },
+  'empress-1908-indigo-gin': {
+    name:'Empress 1908 Indigo Gin', sampleYear:'2024', dateLabel:'August 27, 2024 · 42.5% reference sample', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/Empress-1908-Indigo-Gin-Canada-85-Proof-10-01-2024.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Silky, round and dry medium body, floral character and a lively spice core.'},
+      {stage:'Finish',line:'Tingling, medium-long finish with blood orange, marzipan, herbs and lavender.'},
+      {stage:'Aroma',line:'Orange and clove with lavender, juniper, cardamom and mint.'},
+    ],
+  },
+  'monkey-47-schwarzwald-dry-gin': {
+    name:'Monkey 47 Schwarzwald Dry Gin', sampleYear:'2026', dateLabel:'March 24, 2026 · 47% reference sample', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/Monkey-47-Schwarzwald-Dry-Gin-Germany-94-Proof-04-01-2026.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Dry medium-to-full texture, fresh green herbs, lime and lemongrass.'},
+      {stage:'Finish',line:'Peppery, medium-long finish with curry leaf, bay and juniper.'},
+      {stage:'Aroma',line:'Lime peel, Thai basil, lemongrass and a Provençal herb impression.'},
+    ],
+  },
   'casamigos-blanco': {
     name:'Casamigos Blanco', sampleYear:'2025', dateLabel:'May 20, 2025 · 40% reference sample',
     sourceName:'Beverage Testing Institute',
@@ -179,5 +229,5 @@ const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
 export function getIndependentTastingReference(entry) {
   if(entry?.family!=='Spirit'||entry.duplicateOf||!Object.hasOwn(INDEPENDENT_TASTING_REFERENCES,entry.id))return null;
   const reference=INDEPENDENT_TASTING_REFERENCES[entry.id];
-  return entry.name===reference.name?{sourceName:'Difford’s Guide',...reference,checkedAt:'2026-12-24'}:null;
+  return entry.name===reference.name?{sourceName:'Difford’s Guide',checkedAt:'2026-12-24',...reference}:null;
 }

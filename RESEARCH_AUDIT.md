@@ -1,6 +1,18 @@
 # Current audit status · December 24, 2026 (published)
 
 
+## Cycle 155 · exact independently tasted gin samples (Dec 25 ET)
+
+All five canonical profiles have primary body marked not separately established. Independent Beverage Testing Institute sample notes are kept separately and linked in Tasting/Compare. Dates and strengths are the reported sample only, not venue confirmation.
+
+- [Beefeater London Dry Gin, Feb 26 2024](https://www.tastings.com/Spirits-Review/Beefeater-London-Dry-Gin-England-94-Proof-04-01-2024.aspx), specifically 47% (94 proof) market sample; very dry velvety medium texture, juniper and citrus, medium orange/marzipan/anise/pepper finish. The library's strength still requires bottle label.
+- [Aviation American Gin, Mar 19 2024](https://www.tastings.com/Spirits-Review/Aviation-American-Gin-USA-84-Proof-04-01-2024.aspx), 42% sample; dry rounded medium texture, berry citrus/herb/spice, cedar/cocoa/licorice and mint finish.
+- [Sipsmith London Dry Gin, Mar 18 2024](https://www.tastings.com/Spirits-Review/Sipsmith-London-Dry-Gin-United-Kingdom-83-2-Proof-04-01-2024.aspx), specifically 41.6% sample; full texture, candied citrus, juniper/coriander/cinnamon/angelica; rich citrus aromas. Not VJOP.
+- [Empress 1908 Indigo Gin, Aug 27 2024](https://www.tastings.com/Spirits-Review/Empress-1908-Indigo-Gin-Canada-85-Proof-10-01-2024.aspx), 42.5% sample; rounded silky dry medium body, floral spice and blood orange/marzipan/herbal finish. Not Elderflower Rose or Cucumber Lemon.
+- [Monkey 47 Schwarzwald Dry Gin, Mar 24 2026](https://www.tastings.com/Spirits-Review/Monkey-47-Schwarzwald-Dry-Gin-Germany-94-Proof-04-01-2026.aspx), standard 47% sample, not Distiller's Cut or Barrel Cut; dry medium-to-full texture, fresh lime, herbs, peppery curry/bay/juniper finish.
+
+These are paraphrased specific review impressions; never infer ingredients from sensory metaphors, current bottling formulation, strength or stock. Primary catalog, flavor filters, study, pairing evidence and original recipes remain unchanged. Explicit check date Dec 25; older notes keep Dec 24 date.
+
 ## Cycle 151 · independently dated agave samples (Dec 24 ET)
 
 Five exact Beverage Testing Institute reviews, each with a missing separately supported primary stage; all are reference-sample observations only, not the venue's bottle:
