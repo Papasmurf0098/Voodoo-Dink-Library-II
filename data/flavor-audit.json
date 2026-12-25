@@ -5,7 +5,7 @@
   "counts": {
     "records": 360,
     "distinctProfiles": 359,
-    "pairings": 810,
+    "pairings": 813,
     "unpaired": 11,
     "lowConfidenceProfiles": 35,
     "evaluatedRecords": 360,
@@ -4000,8 +4000,8 @@
       "corrections": [
         "Exact 2022 winery product page available, verifies palate, texture and toffee finish. Removed repeated vintage qualifier from active descriptors; visible in scope."
       ],
-      "pairingCount": 3,
-      "pairingCautionCount": 3,
+      "pairingCount": 4,
+      "pairingCautionCount": 4,
       "openQuestions": [
         "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
       ]
@@ -4028,8 +4028,8 @@
       "corrections": [
         "Exact 2017 technical sheet confirms staged aromas, palate and texture. No separate finish; no current venue vintage or strength inference."
       ],
-      "pairingCount": 2,
-      "pairingCautionCount": 2,
+      "pairingCount": 3,
+      "pairingCautionCount": 3,
       "openQuestions": [
         "Venue vintage not identified; 2017 historical reference only."
       ]
@@ -4752,8 +4752,8 @@
       "corrections": [
         "Confirmed sparkling plain mineral water reference, not citrus soda or flavored sparkling water; no bottle composition amounts."
       ],
-      "pairingCount": 26,
-      "pairingCautionCount": 26,
+      "pairingCount": 27,
+      "pairingCautionCount": 27,
       "openQuestions": [
         "Venue bottle/release and served sample not inspected."
       ]
@@ -5168,5 +5168,13 @@
     "activePairings": 810,
     "ledger": "audits/pairing-expansion-2026-12-25-wings-collards.json",
     "scope": "Conditional editorial suggestion from the cited reference and exact recorded menu context, not a tested pairing, restaurant endorsement, stock confirmation or dietary guarantee. Confirm actual dish preparation and beverage. Pairing reasons for the ordinary dish may not apply to special portions or sauces."
+  },
+  "pairingExpansion20261225RedBeans": {
+    "checkedAt": "2026-12-25",
+    "baselinePairings": 810,
+    "addedPairings": 3,
+    "activePairings": 813,
+    "ledger": "audits/pairing-expansion-2026-12-25-red-beans.json",
+    "scope": "Conditional editorial suggestion based on the cited beverage reference and named menu side, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm actual bottle, pork preparation, richness and seasoning; the special listing does not specify a full recipe."
   }
 }

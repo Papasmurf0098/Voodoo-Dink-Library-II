@@ -877,7 +877,7 @@ test('dish finder shows prospective filtered counts and can omit zero-match dish
     assert.equal(ui.$('#dishLookupEmpty').hidden,false);
     assert.equal(ui.win.location.href,url);
     setQuery('');
-    assert.match(ui.$('#dishLookupCount').textContent,/29 dishes/); // original 22, two exact lunch specials, charred, two regular sides, wings and collards
+    assert.match(ui.$('#dishLookupCount').textContent,/30 dishes/); // original 22, two exact lunch specials, charred, two regular sides, wings, collards and red beans
     assert.equal(ui.$('#dishLookupResults').children.length,8);
     setQuery('two-piece fried chicken');
     assert.match(ui.$('[data-action="choose-dish"][data-dish="fried-chicken-lunch-special"]').textContent,/3 in your selection.*6 reviewed drink suggestions overall/s);

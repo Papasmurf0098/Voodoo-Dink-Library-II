@@ -56341,6 +56341,23 @@
               "dishFacts": "The menu lists charred broccolini and cauliflower with pecan romesco, Parmesan, pepitas and extra-virgin olive oil. Other sauce ingredients, seasoning and preparation details are not specified.",
               "scope": "Conditional editorial suggestion based on the cited beverage reference and listed side components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm the actual dish preparation and beverage; personal preference matters."
             }
+          },
+          {
+            "dishId": "red-beans-rice",
+            "name": "Red Beans & Rice",
+            "reason": "If served rich and not very hot, the 2022 Chardonnay reference’s round texture, fruit and oak character can complement the named beans and rice. Confirm actual vintage; a lighter or hot preparation may be overwhelmed.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.orinswift.com/product/2022-mannequin/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wineenthusiast.com/culture/wine/expert-wine-picks-for-classic-new-orleans-dishes/",
+              "drinkFacts": "2022 California Chardonnay producer describes white peach, pear, caramel-apple and walnut-like palate, supple rounded texture and French oak maturation. The 2023 Wine Enthusiast article suggests a different oak-influenced Chardonnay with red beans and rice; not a test here.",
+              "dishFacts": "Red Beans & Rice is listed as a regular lunch and dinner side marked pork. The You Pick 2 side listing also marks pork. Actual cut, other ingredients, preparation, richness and heat level are not specified.",
+              "scope": "Conditional editorial suggestion based on the cited beverage reference and named menu side, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm actual bottle, pork preparation, richness and seasoning; the special listing does not specify a full recipe."
+            }
           }
         ]
       },
@@ -56830,6 +56847,23 @@
             "name": "Brick Oven Roasted Chicken",
             "reason": "The historical 2017 reference’s berry fruit and toasty mocha offer an aromatic accompaniment to roasted chicken and bourbon jus; the source describes supple tannins.",
             "sourceUrl": "https://voodoobayou.com/menu/"
+          },
+          {
+            "dishId": "red-beans-rice",
+            "name": "Red Beans & Rice",
+            "reason": "For a richer savory preparation, the 2017 Pinot Noir reference offers rounded fruit, silky texture and balanced acidity. Confirm actual vintage; alcohol can accentuate heat if the dish is spicy.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://products.bottlecollective.com/assets/images/products/media/Meiomi-2017-Pinot-Noir-Tasting-Notes.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wineenthusiast.com/culture/wine/expert-wine-picks-for-classic-new-orleans-dishes/",
+              "drinkFacts": "California 2017 sample sheet p1 describes dark berries, cherry, strawberry and mocha on the palate, supple tannins, silky texture and balance of acidity. The 2023 professional Wine Enthusiast article recommends a different California Pinot Noir with a red-beans-and-rice preparation; not this venue recipe or current Meiomi vintage.",
+              "dishFacts": "Red Beans & Rice is listed as a regular lunch and dinner side marked pork. The You Pick 2 side listing also marks pork. Actual cut, other ingredients, preparation, richness and heat level are not specified.",
+              "scope": "Conditional editorial suggestion based on the cited beverage reference and named menu side, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm actual bottle, pork preparation, richness and seasoning; the special listing does not specify a full recipe."
+            }
           }
         ]
       },
@@ -67980,6 +68014,23 @@
               "dishFacts": "The regular lunch and dinner Smokey Collards side marks pork; the You Pick 2 lunch special explicitly names ham hock. The regular cut of pork, other ingredients, preparation and degree of richness are not specified.",
               "scope": "Conditional editorial suggestion from the cited reference and exact recorded menu context, not a tested pairing, restaurant endorsement, stock confirmation or dietary guarantee. Confirm actual dish preparation and beverage. Pairing reasons for the ordinary dish may not apply to special portions or sauces."
             }
+          },
+          {
+            "dishId": "red-beans-rice",
+            "name": "Red Beans & Rice",
+            "reason": "A non-alcoholic option: if the pork-containing side is rich, gentle bubbles and mineral character offer a texture contrast; confirm actual preparation.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.mdpi.com/2813-513X/3/3/12",
+              "drinkFacts": "Plain sparkling mineral water producer describes gentle bubbles and mineral balance. Grassetti and Carlini, Gastronomy 2025 doi:10.3390/gastronomy3030012 section 3.3, propose effervescence with rich foods; conceptual framework, not a direct test of this dish.",
+              "dishFacts": "Red Beans & Rice is listed as a regular lunch and dinner side marked pork. The You Pick 2 side listing also marks pork. Actual cut, other ingredients, preparation, richness and heat level are not specified.",
+              "scope": "Conditional editorial suggestion based on the cited beverage reference and named menu side, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm actual bottle, pork preparation, richness and seasoning; the special listing does not specify a full recipe."
+            }
           }
         ]
       },
@@ -71837,6 +71888,14 @@
       "activePairings": 810,
       "ledger": "audits/pairing-expansion-2026-12-25-wings-collards.json",
       "scope": "Conditional editorial suggestion from the cited reference and exact recorded menu context, not a tested pairing, restaurant endorsement, stock confirmation or dietary guarantee. Confirm actual dish preparation and beverage. Pairing reasons for the ordinary dish may not apply to special portions or sauces."
+    },
+    "pairingExpansion20261225RedBeans": {
+      "checkedAt": "2026-12-25",
+      "baselinePairings": 810,
+      "addedPairings": 3,
+      "activePairings": 813,
+      "ledger": "audits/pairing-expansion-2026-12-25-red-beans.json",
+      "scope": "Conditional editorial suggestion based on the cited beverage reference and named menu side, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm actual bottle, pork preparation, richness and seasoning; the special listing does not specify a full recipe."
     }
   }
 }
