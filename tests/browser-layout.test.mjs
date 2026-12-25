@@ -103,3 +103,12 @@ test('hidden controls cannot be resurrected by authored component display styles
   const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
   assert.match(css,/\[hidden\](?:\:not\(\[hidden="until-found"\]\))?\s*\{[^}]*display:\s*none\s*!important/i);
 });
+
+test('measured warning and profile evidence hyperlinks have full-height touch targets without clipping wrapped text',()=>{
+  const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+  // Real 320px original-version comparison: 17px warning menu link,
+  // 20px live-menu link in the profile source history.
+  assert.match(css,/#compareIngredientRow \.compare-menu-warning a\s*\{[^}]*display:\s*inline-flex[^}]*min-height:\s*44px[^}]*overflow-wrap:\s*anywhere/);
+  assert.match(css,/\.profile-scroll \.source-links a\s*\{[^}]*display:\s*inline-flex[^}]*min-height:\s*44px[^}]*overflow-wrap:\s*anywhere/);
+  assert.match(css,/\.profile-scroll \.source-links li\s*\{[^}]*padding:\s*4px 0/);
+});
