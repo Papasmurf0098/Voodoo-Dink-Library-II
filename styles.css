@@ -979,3 +979,6 @@ body { background-color: var(--obsidian); }
 #studyExamples .note-group { grid-template-columns: minmax(0,1fr); gap: .35rem; align-items: start; overflow-wrap: anywhere; }
 #studyExamples .note-group > p { margin: 0; }
 #studyExamples .note-group > button { width: 100%; min-height: 44px; text-align: left; }
+
+/* Review the definition before optional long examples; do not duplicate actions. */
+#studyAnswer > .study-actions { margin: .5rem 0 1rem; }

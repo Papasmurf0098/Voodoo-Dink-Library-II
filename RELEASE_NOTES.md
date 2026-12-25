@@ -1,8 +1,17 @@
 # December 24, 2026 · cycle 103 (published)
 
-## Candidate cycle 150 · practice example readability
+## Candidate cycle 152 · earlier vocabulary feedback actions
 
-Actual 320px/200% Chrome revealed examples used a 50px first column, producing an approximately 1,014px-tall two-line recipe example. Use full-width stacked recipe headings and source lines/actions without shrinking text, with 44px minimum buttons. Added content-free practice example geometry to the existing browser fixture. Targeted tests passed; full 482/482 passed, actual after verification pending.
+Existing Next/Finish and Review again later controls now sit immediately after the revealed definition and scope, before the long optional source example list. No duplicate controls, fixed toolbar, or new state. On the prior release the expanded Strain answer at 200% was 6503px tall and Next was 5156px beyond current viewport top. Targeted regression passed; full 485/485 passed; live verification pending. Initial full attempt hit the Node test-worker 2GB heap limit during the large app-service file, not an assertion failure. Moved 10 intact source-practice tests into a separate test file (all 10 pass independently); full rerun 485/485 passed; no tests removed or weakened.
+
+
+## Candidate cycle 151 · agave sensory references
+
+Five exact-expression Beverage Testing Institute samples add scoped reference-sample texture and finish to existing Casamigos Blanco/Mezcal Joven and Don Fulano Blanco/Reposado/Añejo profiles. All date/sample scopes separate from primary catalog and actual venue strength; links also appear in Compare. Two targeted tests green; full 484/484 passed; publication pending.
+
+## Cycles 146–150 (deployed) · practice example readability
+
+Actual 320px/200% Chrome revealed examples used a 50px first column, producing an approximately 1,014px-tall two-line recipe example. Use full-width stacked recipe headings and source lines/actions without shrinking text, with 44px minimum buttons. Added content-free practice example geometry to the existing browser fixture. Targeted tests passed; full 482/482 passed, PR #58 merged main `2a16a55c`, CI51727364603 Node22/24 and Pages51727553916 passed, 15 live paths exact. Actual 320×568 group263→161px normal, 1014→520px at200% with all children217px, no measured overrun/short targets. Technique ice, Yuzu note, Big Lebowski Borghetti and expanded fourth Strain example source/return verified live.
 
 ## Candidate cycle 149 · show all recorded examples
 

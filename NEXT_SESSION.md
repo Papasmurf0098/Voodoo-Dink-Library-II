@@ -1,18 +1,27 @@
 # Voodoo Drink Library II · next session
 
-## Candidate cycle 150 · readable practice example layout
+## Candidate cycle 152 · earlier feedback actions
 
-Observed first-column 50px at 320px with 200% root enlargement: DePeache Dirty Dump example height1014px, heading298px, ice line595px despite no horizontal-overflow flag. New scoped single-column example grid, full-width actions, 44px minimum and content-free QA metrics. Two regression targets red→green; full 482/482 passed, publication pending. Actual before/after remeasure 320×568 normal/200%, and verify new technique/product/ingredient actions, expansion and exact return following worker update.
+Actual Strain expanded at 320×568/200%: answer6503px, Next top5156px from viewport. Move existing feedback action group above the optional long source list, after meaningful definition and scope, preserving reveal, queue, marks and exact detours. DOM test verified unique controls before examples in both vocabulary and named product modes, expansion, marking and reset. Full 485/485 passed; publication pending. Initial full attempt hit the Node test-worker 2GB heap limit during the large app-service file, not an assertion failure. Moved 10 intact source-practice tests into a separate test file (all 10 pass independently); full rerun 485/485 passed; no tests removed or weakened.
 
-## Candidate cycle 149 · complete recorded examples
+
+## Candidate cycle 151 · agave sensory references
+
+Five actual exact-expression BTI review sources retrieved; Casamigos Blanco May20 2025, Mezcal Joven May29 2025, Don Fulano Blanco Mar25 2026 (40%, not Fuerte), Reposado May28 and Añejo May18 2026 (not Imperial). Reference samples only; missing body/finish evidence supplemented in separate notes, main data unchanged. Two tests red→green for five identity guards and actual DOM comparison; full 484/484 passed; publication pending.
+
+## Deployed cycle 150 · readable practice example layout
+
+Observed first-column 50px at 320px with 200% root enlargement: DePeache Dirty Dump example height1014px, heading298px, ice line595px despite no horizontal-overflow flag. New scoped single-column example grid, full-width actions, 44px minimum and content-free QA metrics. Two regression targets red→green; full 482/482 passed, PR #58, main 2a16a55c9256cdc49f34849115d894edd2894c95, exact tree 091d57e7a49db21b5d5e5c0c503f49648e2633e1, release 734602f1b5c657e5122521f9; CI51727364603 Node22/24 and Pages51727553916 success; 15 live paths exact. Actual after worker update same 217px group full-width: 100% height263→161px; 200% 1014→520px, each heading and two buttons full217px, root32, zero measured overflow/short targets. Exact Dirty Dump ice focus/return, Pimp Chalice Yuzu focus/return, Caffè Borghetti supplemental-only note and exact Big Lebowski return all verified. Strain 3→12, fourth Grasshopper exact build line and return at same expanded 12, collapse 3. At 200% all12 answer height6503px, Next button 5156px below current viewport top after expansion. Next reduce mandatory scroll for normal answer progression without adding duplicate controls.
+
+## Deployed cycle 149 · complete recorded examples
 
 Baseline 479/479 after 147–148. Six technique cards previously exposed only 18 of 37 recipe examples; 19 additional exact examples optionally accessible. Strain 3→12 revealed examples, exact fourth recipe/line source inspection and return, collapse, unchanged card checkpoint, reload restores expansion, advance clears flag. Targeted test red→green. Default remains 3; no new app mode or records. Full 480/480 passed; publication pending.
 
-## Candidate cycles 147–148 · product and ingredient practice inspection
+## Deployed cycles 147–148 · product and ingredient practice inspection
 
 19 named product and five general ingredient cards now offer exact in-profile note detours for displayed examples. Menu-only product note retains no original PDF, recorded training-backed note retains exact field and line, general term opens only exact general note. Guards validate current card type/ID, shown recipe, revealed state and current selection. Three targeted tests including Borghetti 0-profile supplemental-only selection and nested reference return passed. Candidate full 479/479 passed; publication pending. No new data or checkpoints, original records and 237 lines unchanged.
 
-## Candidate cycle 146 · technique practice source inspection
+## Deployed cycle 146 · technique practice source inspection
 
 Baseline main145, 473/473. Technique example links now preserve explicit original field metadata and validate current revealed term, shown recipe, exact field and line. Open original recipe, focus exact matching line (safe bounded deferred focus), Back restores the same source button, revealed answer, queue and search without touching Recent. Three targeted DOM tests red then green, including both DePeache fields, invalid/stale source, and disappearing Saved selection. Full 476/476 passed, 44 release hashes and both identical beverage catalogs verified. Publication pending. Next: named product and general ingredient term practice can open their precise matching note through the same verified current-card guard and return path.
 
@@ -31,12 +40,10 @@ Five exact-expression independent review references (Campari 2024 25%; Amaro di 
 Baseline main137, full 462/462. Case-only American whiskey (6) / American Whiskey (2) duplicate normalized as one runtime category with eight profiles, exact family/name alias only; raw category preserved as recordedCategory, catalog JSON and sourceRecord unchanged. Both old-case direct URLs and query/filters map to canonical category, count facets and Back/focus tested. Separate measured nav enlargement: equivalent relative family/category labels/counts, breadcrumb, stage and result text; category grid uses capacity minimum 6.5rem and at most two columns. Preserve default type, original horizontal family navigation and all source records. Four targeted tests green; full 466/466, Node22/24 CI51722837234, [PR #55](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/55), main cc75d1f1a15f6dc6d51a71386e1cff85e4aa306a tree 802221c9e033e769f8209241f4d84a617eeaf943, Pages51723070360 success, 15 exact live paths. Actual 320×568: one American whiskey tab, 8 profiles. 100→200% family15→30/count12→24, category13→26/count12→24, title46→92, summary/breadcrumb13→26; grid104.5px×2→217px×1; no measured overflow/short targets at 320/390. Actual click opens correct profile, return focus verified synthetically (browser close transition not awaited).
 
 
-## Current state · December 24, 23:30 ET (Dec 25 UTC)
+## Current state · December 24, 23:55 ET (Dec 25 UTC)
 
-- Active autonomous focus: Voodoo, not Quick Capture. Full item-by-item beverage audit complete; continue meaningful recursive service, functionality, accessibility, and reliability improvements at the 30-minute recovery cadence. Preserve exact source and user-data compatibility.
-- **145 rounds live**, full 473/473. [PR #57](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/57), main `9d8fc3c3c201040095ba1fa79ac16b6c475eb901`, exact tested tree `c4000dea2ef76bda929053f9cbc9a4c3af497a7e`, runtime `a6bbdaa5cb3775c2fb83c4db`. CI51724379929 Node22/24 and Pages51724554567 success, 15 matched live paths. Actual after service-worker update verified two distinct exact DePeache source-line focus targets, Pimp three technique terms, full cocktail collection 16 study terms; 320×568/200% no measured layout or target-size issues.
-- Catalog unchanged: 360 stored/359 distinct profiles, 42 active dishes, 718 editorial suggestions, 25 original training sheets/237 exact lines, 44 release hashes. Both beverage JSON copies are byte-identical. No physical iPhone, native Dynamic Type, VoiceOver, touch, actual installed offline-disconnect or venue bottle/tasting/stock verification.
-- Current remote branch and exact main verified; previous local bundle recoverable. If scratch unavailable, clone exact main and proceed from this document. Older recovery records retained byte-identically in CHECKPOINT_HISTORY_001-121.md and CHECKPOINT_HISTORY_122-137.md; detailed dated changes in RELEASE_NOTES.md, METRICS.md, RESEARCH_AUDIT.md.
+- Active Voodoo only; Quick Capture paused. Full 360 stored/359 distinct beverage review completed, 42 dishes, 718 editorial pairings, 25 original training sheets/237 lines; both catalogs identical. 150 rounds live, 482/482 tests. [PR #58](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/58), main `2a16a55c9256cdc49f34849115d894edd2894c95`, exact tree `091d57e7a49db21b5d5e5c0c503f49648e2633e1`, release `734602f1b5c657e5122521f9`; CI51727364603 Node22/24, Pages51727553916 success, 15 deployed assets exact. 44 release hashes; no physical iPhone/VoiceOver/touch/installed disconnected or venue sample confirmation.
+- Next: five individually sourced exact agave samples (Casamigos Blanco/Mezcal Joven and Don Fulano Blanco/Reposado/Añejo), independent, no venue ABV claim. Also observed actual Next control 5156px below current viewport top after Strain expansion at 200%; relocate the existing controls before optional examples, no duplicate actions or state change.
 
 ## Previous session's verified improvements
 

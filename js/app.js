@@ -1881,6 +1881,7 @@ function renderStudy() {
       <h3 id="studyQuestion" tabindex="-1">${escapeHtml(entry.question)}</h3>
       <p>${productMode?'Recall the documented character of a named ingredient, not a specific current recipe.':'Recall the general meaning of a term recorded in these selected profiles, not a specific current recipe.'}</p>
       ${revealed?`<div id="studyAnswer" tabindex="-1" class="study-answer"><h4>${escapeHtml(entry.term)}</h4><p>${escapeHtml(entry.answer)}</p><p class="service-scope">${escapeHtml(entry.scope)}</p>
+        ${studyActionsMarkup()}
         <small class="source-meta">${productMode?'Ingredient reference':'General education'} · Source checked ${escapeHtml(entry.checkedAt)}</small>
         <div class="ingredient-note-links"><a href="${escapeAttribute(safeUrl(entry.sourceUrl))}" target="_blank" rel="noopener noreferrer">${escapeHtml(entry.sourceLabel)} ↗</a>${productMode&&entry.additionalSource?`<a href="${escapeAttribute(safeUrl(entry.additionalSource))}" target="_blank" rel="noopener noreferrer">Product details ↗</a>`:''}${productMode&&entry.menuContext?`<a href="https://voodoobayou.com/menu/" target="_blank" rel="noopener noreferrer">Venue menu ↗</a>`:''}</div>
         <h4>Recorded examples in selection (${entry.examples.length})</h4>
@@ -1891,7 +1892,7 @@ function renderStudy() {
           ?`<button type="button" class="training-technique-source-link" data-action="study-open-training-line" data-recipe-id="${escapeAttribute(example.recipeId)}" data-study-training-field="${escapeAttribute(line.trainingField)}" data-study-training-line="${escapeAttribute(line.line)}" aria-label="Open ${escapeAttribute(example.recipeName)} · original ${escapeAttribute(line.trainingField)} line: ${escapeAttribute(line.line)}">${escapeHtml(line.field)}: ${escapeHtml(line.line)}</button>`
           :`<p>${escapeHtml(line.field)}: ${escapeHtml(line.line)}</p>`).join('')}</div>`).join('')}
         </div>${entry.examples.length>3&&!studyRound.examplesExpanded?`<small>Showing 3 of ${entry.examples.length} recorded profiles.</small>`:''}</div>`:''}
-      ${studyActionsMarkup()}`;
+      ${revealed?'':studyActionsMarkup()}`;
     return;
   }
   if (mode==='style') {

@@ -1,8 +1,17 @@
 # Voodoo Drink Library · measured development scorecard
 
+## Cycle 152 · practice action reading order
+
+Actual live Strain card at 320×568/200% after optional expansion: 12 examples, answer height6503px, Next top5156px below current viewport top. This makes the normal answer-feedback workflow require navigating past supplemental reference content. Candidate moves the existing single Next/Review again later action group immediately after revealed meaning/scope and before optional sources/examples, with the same checkpoint logic; unrevealed actions and other modes remain unchanged. Targeted DOM order/unique controls, expanded state, marking a card and named product Finish tested. Full 485/485 passed; actual after pending. Initial full attempt hit the Node test-worker 2GB heap limit during the large app-service file, not an assertion failure. Moved 10 intact source-practice tests into a separate test file (all 10 pass independently); full rerun 485/485 passed; no tests removed or weakened.
+
+
+## Cycle 151 · agave reference samples
+
+Five existing exact agave profiles gain independent dated texture/finish references (13 vs 8 total independent review profiles), with no primary record, body/strength filter, tasting-study or pairing changes. Five identity and sample scopes verified against source; DOM comparison between two Don Fulano samples asserts distinct date/source and unchanged primary body/strength row order. Targeted tests green, full 484/484 passed; publication pending.
+
 ## Cycle 150 · readable practice example layout
 
-Observed release145 actual desktop Chrome fixture, 320×568. DePeache Dirty Dump example group 217px wide, grid 50+159px; original heading and ice line both only 50px, build line159px. At 100% group height263; at 200% group height1014px with heading298px and ice line595px. No horizontal overflow reported, but practical reading severely fragmented. Candidate uses a single 217px column for heading and each original line/action, relative gap and no paragraph margin; unrelated tasting tag grid untouched. Added content-free geometry probe (group/child widths, heights, tag kinds, font sizes, grid), no example text or IDs. Two target tests pass; full 482/482 passed; actual after measurements pending.
+Observed release145 actual desktop Chrome fixture, 320×568. DePeache Dirty Dump example group 217px wide, grid 50+159px; original heading and ice line both only 50px, build line159px. At 100% group height263; at 200% group height1014px with heading298px and ice line595px. No horizontal overflow reported, but practical reading severely fragmented. Candidate uses a single 217px column for heading and each original line/action, relative gap and no paragraph margin; unrelated tasting tag grid untouched. Added content-free geometry probe (group/child widths, heights, tag kinds, font sizes, grid), no example text or IDs. Two target tests pass; full 482/482 passed; actual after worker update 320×568: single217px column, group263→161px at100%, 1014→520px at200%; root32, all children217px, no measured overflow or short targets. DePeache ice exact source/return, Pimp Yuzu and supplemental-only Borghetti note returns confirmed. Strain 3→12→3 and fourth Grasshopper exact line/return live; expansion at200% answer height6503px and Next top5156px beyond viewport after expansion.
 
 ## Cycle 149 · optional complete recorded practice examples
 
