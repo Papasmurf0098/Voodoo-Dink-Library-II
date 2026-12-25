@@ -439,3 +439,7 @@ PR #33 actual desktop Chrome 320×568: training Ingredients jump 223×67.6px, no
 Cycle 95: 10→15 unique supplementary product notes, 13→19 exact recipe/product associations, 10→12 cocktail profiles with optional notes, 5→10 separately recorded ingredient lines. Original 237 training lines remain unchanged; counts reflect dataset not observed staff behavior.
 
 Cycle 96: existing actual source anchors measured 17px; new flexible targets specify min-height 44px and wrapping with safe new-tab links, separate reference labels and date. Actual after-measure pending.
+
+PR #34 actual 320×568 Chrome: Big Lebowski replaced the two 17px source anchors with two 104.5×50.5px controls. Hooo Lawd Brancamenta three source links 104.5×50.5, 104.5×50.5, and 217×44px, client/scroll widths equal and no measured overflow. One pre-existing 20px unrelated anchor remains. Verified labels/URLs/sources distinct; no physical phone or true offline test.
+
+Cycle 97: 0→10 directed shortcuts between existing notes tied to 3 shared products (Caffè Borghetti in three recipes, Tempus Fugit cacao and Munyon's Paw-Paw in two each). A direct activation now opens the destination note instead of requiring manual search and another disclosure. All 19 original associations unchanged. Exact source line, one-tap navigation and return focus/scroll verified synthetically; actual after-release check pending.

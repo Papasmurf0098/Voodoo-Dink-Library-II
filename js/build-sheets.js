@@ -396,3 +396,20 @@ export function getSupplementalIngredientNotes(entry) {
       page,trainingLine,href:sheet.href}];
   });
 }
+
+// Reuse only validated recipe rows. A missing or redirected cocktail cannot
+// generate an orphaned shortcut. This is a note index, not menu availability.
+export function buildSupplementalRecipeReferences(entries) {
+  const groups=new Map();
+  for(const entry of entries){
+    if(entry?.duplicateOf)continue;
+    for(const row of getSupplementalIngredientNotes(entry)){
+      const refs=groups.get(row.product.id)||[];
+      if(refs.some(ref=>ref.recipeId===entry.id))continue;
+      refs.push({...row,recipeName:entry.name});
+      groups.set(row.product.id,refs);
+    }
+  }
+  for(const refs of groups.values())refs.sort((a,b)=>a.recipeName.localeCompare(b.recipeName));
+  return groups;
+}

@@ -1,12 +1,18 @@
-# December 24, 2026 · cycle 96 (tested candidate)
+# December 24, 2026 · cycle 97 (tested candidate)
 
-Source links in optional product notes now have flexible 44px targets, distinct accessible reference labels, exact original URLs and one checked date. Grouped 95–96: 390/390 tests, 44 release assets and unchanged catalog data. Pending Pages and actual mobile-width verification.
+Ten exact source crosslinks connect recipes sharing three supplemental products (Borghetti, Tempus Fugit cacao and Munyon’s Paw-Paw). Direct note-to-note navigation and exact Previous restoration, preserving original source lines and scope. No new profile records, no sensory or recipe claims. 392/392 checks and 44 release hashes, pending CI/Pages.
 
 ---
 
-# December 24, 2026 · cycle 95 (tested candidate)
+# December 24, 2026 · cycles 95–96 (published)
 
-Five additional exact recipe ingredient references, 15 total across 19 original training lines in 12 cocktail profiles; 10 named recorded ingredients separately. Source-specific producer and one dated blind review; no new venue bottle, recipe, strength or inventory assertions. 389/389 tests and 44 release hashes; pending grouped release.
+Source links in optional product notes now have flexible 44px targets, distinct accessible reference labels, exact original URLs and one checked date. Grouped 95–96: 390/390 tests, 44 release assets and unchanged catalog data. PR #34, merged main fb9bbadf, Node22/24 CI51693509000 and Pages51693706915 passed; eleven exact paths. Actual 320×568 source links increased 17→50.5/44px, no measured overflow.
+
+---
+
+# December 24, 2026 · cycle 95 (published with cycle 96)
+
+Five additional exact recipe ingredient references, 15 total across 19 original training lines in 12 cocktail profiles; 10 named recorded ingredients separately. Source-specific producer and one dated blind review; no new venue bottle, recipe, strength or inventory assertions. 389/389 tests and 44 release hashes; published in PR #34.
 
 ---
 

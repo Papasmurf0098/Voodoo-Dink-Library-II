@@ -136,3 +136,15 @@ test('additional ingredient notes distinguish named products from generic brand 
   assert.equal(rows('pimp-chalice').length,0);
   assert.equal(rows('breakfast-old-fashioned').length,0);
 });
+
+test('shared supplemental ingredient references index only exact present recipe/product associations',async()=>{
+  const {buildSupplementalRecipeReferences}=await import('../js/build-sheets.js');
+  const groups=buildSupplementalRecipeReferences(entries);
+  assert.equal(groups.size,15);
+  assert.equal([...groups.values()].reduce((n,rows)=>n+rows.length*(rows.length-1),0),10);
+  const shared=[...groups].filter(([,rows])=>rows.length>1).map(([id,rows])=>[id,rows.length]);
+  assert.deepEqual(shared.sort(),[['caffe-borghetti',3],['munyons-paw-paw',2],['tempus-fugit-cacao',2]]);
+  const subset=buildSupplementalRecipeReferences(entries.filter(e=>e.id!=='hooo-lawd'));
+  assert.equal(subset.get('caffe-borghetti').length,2);
+  assert.equal(subset.has('brancamenta'),false);
+});
