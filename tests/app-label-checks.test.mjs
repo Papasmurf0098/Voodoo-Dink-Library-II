@@ -92,3 +92,19 @@ test('review label checks opens the existing private Saved group and returns to 
   assert.equal(ui.$('#searchInput').value,'Bardstown Cabernet');
  }finally{ui.close();}
 });
+
+test('review return survives the label-check group being cleared in another tab',async()=>{
+ const ui=await mount('?q=Bardstown+Cabernet');
+ try{
+  ui.click('[data-drink-id="'+id+'"]');await until(()=>ui.$('#profileTitle'));const source=ui.win.location.href;
+  ui.click(button);ui.click('[data-action="browse-label-checks"]');
+  await until(()=>ui.$('#profileLayer').getAttribute('aria-hidden')==='true');
+  ui.win.localStorage.setItem(groups,JSON.stringify([]));
+  ui.win.dispatchEvent(new ui.win.StorageEvent('storage',{key:groups,storageArea:ui.win.localStorage}));
+  const back='[data-action="return-pairing-profile"]';assert.equal(ui.$(back).hidden,false);ui.click(back);
+  await until(()=>ui.$('#profileTitle')?.textContent.includes('Bardstown'));
+  await until(()=>ui.win.document.activeElement?.dataset.action==='label-check-queue');
+  assert.equal(ui.win.location.href,source);assert.equal(ui.$(button).getAttribute('aria-pressed'),'false');
+  assert.ok(JSON.parse(ui.win.localStorage.getItem(fav)).includes(id));
+ }finally{ui.close();}
+});

@@ -8,7 +8,7 @@ A tasting and service reference for Voodoo Bayou, Palm Beach Gardens. 360 stored
 Private label-check follow-up queue and counted review/return using existing Saved groups, no new storage schema or source claims. Final verification pending.
 
 ## Current release
-218 rounds deployed through [PR #75](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/75); 601 tests in New York and UTC, Node22/24 CI and 17 exact public assets. 56 listed dishes, 774 editorial suggestions, 73 additional tasting references, 25 original training sheets and 46 style questions. Actual narrow desktop typography and study controls verified. No physical iPhone, VoiceOver, native touch, installed disconnection or actual venue bottle confirmation. See [NEXT_SESSION.md](NEXT_SESSION.md).
+224 rounds deployed through [PR #76](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/76); 610 tests in New York and UTC, Node22/24 CI and 17 exact public assets. 56 listed dishes, 774 editorial suggestions, 73 additional tasting references, 25 original training sheets and 46 style questions. Actual narrow desktop comparison, training search, typography and study controls verified. No physical iPhone, VoiceOver, native touch, installed disconnection or actual venue bottle confirmation. See [NEXT_SESSION.md](NEXT_SESSION.md).
 
 ## Find, compare and study
 
