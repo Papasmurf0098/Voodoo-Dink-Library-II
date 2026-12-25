@@ -1,7 +1,10 @@
 # Voodoo Drink Library · actionable backlog
 
-## Candidate 264–266
-Practical service audit: prioritize listed recipe cross-references, exact original training line focus, consistent conditional product warnings. Targeted 55/55 passed; full validation pending.
+## Candidate 267
+Five new independent wine notes with exact NV/dated vintage scope, no venue strength; preserve staged search and historical study cohorts. Full validation pending.
+
+## Verified 264–266
+Practical service audit: prioritize listed recipe cross-references, exact original training line focus, consistent conditional product warnings. Targeted55/55, NY/UTC696, CI, deployed files and actual recipe navigation passed.
 
 ## Verified 263
 Five source-qualified independent reviews for frequently encountered spirits; 100 total. Exact old-card recovery, stage/texture searches and label-required separation verified. NY/UTC693, CI, Pages, live lookup; no menu or recipe changes.
@@ -69,7 +72,7 @@ Private label-check follow-up group using existing Saved/backup controls. Storag
 ## Verified 222–224
 Direct Training mode and exact prospective count; equal-set comparison scope preservation and efficient membership filtering. Actual narrow comparison and training search/return, 610 tests, CI and Pages verified.
 
-Status: 263 rounds deployed; 693 tests, exact deployed files and actual additional tasting workflow passed. See [NEXT_SESSION](NEXT_SESSION.md) for exact checkpoint.
+Status: 266 rounds deployed; 696 tests, exact deployed files and actual recipe navigation passed. See [NEXT_SESSION](NEXT_SESSION.md) for exact checkpoint.
 
 | Priority | Opportunity | Acceptance / risk |
 |---|---|---|

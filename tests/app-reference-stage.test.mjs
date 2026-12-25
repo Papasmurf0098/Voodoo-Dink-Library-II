@@ -129,9 +129,9 @@ test('study action and heading name the selected independent stage before reveal
  const ui=await mount('?family=Wine&tasting=1&tastingStage=Additional+references');
  try{
   const start='[data-action="study-start"]';
-  assert.equal(ui.$(start).textContent,'Study additional references (15)');
+  assert.equal(ui.$(start).textContent,'Study additional references (20)');
   const select=ui.$('#tastingStageSelect');
-  for(const [stage,count] of [['Additional aroma',13],['Additional palate / texture',15],['Additional finish',10]]){
+  for(const [stage,count] of [['Additional aroma',17],['Additional palate / texture',20],['Additional finish',14]]){
    select.value=stage;select.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
    assert.equal(ui.$(start).textContent,'Study '+stage.toLowerCase()+' ('+count+')');
    ui.click(start);assert.match(ui.$('#studyTitle').textContent,new RegExp(stage.slice('Additional '.length),'i'));ui.click('[data-action="study-end"]');

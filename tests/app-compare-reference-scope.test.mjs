@@ -16,7 +16,7 @@ test('additional finish candidate scope is optional, excludes missing stages and
  try{
   await openCompare(ui,'ketel-one-vodka');const route=ui.win.location.href,before=JSON.stringify(ui.win.localStorage);
   assert.ok(ui.$(scope));assert.equal(ui.$(scope).getAttribute('aria-pressed'),'false');
-  assert.match(ui.$(scope).textContent,/Additional finish \(84\)/);
+  assert.match(ui.$(scope).textContent,/Additional finish \(88\)/);
   query(ui,'Grey Goose');assert.ok(ui.$(choice('grey-goose-vodka')));
   ui.click(scope);assert.equal(ui.$(scope).getAttribute('aria-pressed'),'true');
   assert.equal(ui.$(choice('grey-goose-vodka')),null);assert.match(ui.$('#compareStatus').textContent,/No matching drink.*Additional finish.*Turn off/i);
@@ -33,11 +33,11 @@ test('scope does not appear for primary tasting; explicit stage plus dish filter
  const ui=await mount('?dish=eggs&tasting=1&tastingStage=Additional+finish&q=harsh');
  try{
   await openCompare(ui,'ketel-one-vodka');const url=ui.win.location.href;
-  ui.click(scope);assert.match(ui.$('#compareStatus').textContent,/of 84.*Additional finish/i);
+  ui.click(scope);assert.match(ui.$('#compareStatus').textContent,/of 88.*Additional finish/i);
   ui.click(dish);assert.equal(ui.$(scope).getAttribute('aria-pressed'),'true');assert.equal(ui.$(dish).getAttribute('aria-pressed'),'true');
-  assert.match(ui.$(scope).textContent,/Additional finish \(2\)/);
-  assert.match(ui.$('#compareStatus').textContent,/2.*Deviled Eggs.*Additional finish/i);
-  assert.equal(ui.$('#compareResults').children.length,2);assert.ok(ui.$(choice('veuve-clicquot-rose')));assert.ok(ui.$(choice('titos-handmade-vodka')));
+  assert.match(ui.$(scope).textContent,/Additional finish \(5\)/);
+  assert.match(ui.$('#compareStatus').textContent,/5.*Deviled Eggs.*Additional finish/i);
+  assert.equal(ui.$('#compareResults').children.length,5);assert.ok(ui.$(choice('veuve-clicquot-rose')));assert.ok(ui.$(choice('titos-handmade-vodka')));for(const id of ['laurent-perrier-brut-champagne','taittinger','laurent-perrier-rose-brut'])assert.ok(ui.$(choice(id)));
   ui.click(scope);assert.equal(ui.$(dish).getAttribute('aria-pressed'),'true');
   assert.match(ui.$('#compareStatus').textContent,/of 18 reviewed suggestions/i);
   query(ui,'grey goose');assert.ok(ui.$(choice('grey-goose-vodka')));
