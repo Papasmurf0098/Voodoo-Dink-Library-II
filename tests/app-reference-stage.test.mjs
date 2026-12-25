@@ -28,7 +28,7 @@ test('existing selector counts review stages, preserving scope, source jump and 
   stage.value='Additional finish';stage.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
   assert.equal(ui.$('#resultCount').textContent,'7 profiles');
   assert.ok(ui.$('#additionalTastingOnly').checked);
-  assert.match(ui.$('[data-action="study-start"]').textContent,/Study additional references \(7\)/);
+  assert.match(ui.$('[data-action="study-start"]').textContent,/Study additional finish \(7\)/);
   assert.ok([...ui.win.document.querySelectorAll('.card-tasting-match li b')].every(x=>x.textContent==='Finish:'));
   assert.equal(new URL(ui.win.location.href).searchParams.get('tastingStage'),'Additional finish');
   const trigger=ui.$('[data-drink-id="pikesville-straight-rye"]');trigger.focus();trigger.click();
@@ -60,7 +60,7 @@ test('stage-selected recall reveals only that stage and does not resume a differ
  const ui=await mount(url);let stored;
  try{
   const start='[data-action="study-start"]',reveal='[data-action="study-reveal"]',pause='[data-action="study-exit"]';
-  assert.match(ui.$(start).textContent,/Study additional references \(1\)/);
+  assert.match(ui.$(start).textContent,/Study additional finish \(1\)/);
   ui.click(start);assert.match(ui.$('#studyPanel').textContent,/Recall the separately documented finish/i);
   ui.click(reveal);
   const answer=ui.$('#studyAnswer').textContent;assert.match(answer,/Finish:.*ginseng/is);assert.doesNotMatch(answer,/Texture \/ palate:|Aroma:/);
@@ -69,16 +69,16 @@ test('stage-selected recall reveals only that stage and does not resume a differ
   assert.match(ui.$('#profileIndependentTasting').textContent,/Aroma:.*cinnamon/is);
   ui.click('[data-action="close-profile"]');await until(()=>ui.win.document.activeElement?.dataset.action==='study-open-profile');
   assert.equal(ui.$('#studyAnswer').textContent,answer);
-  ui.click(pause);assert.match(ui.$(start).textContent,/Resume additional references/);
+  ui.click(pause);assert.match(ui.$(start).textContent,/Resume additional finish/);
   const stage=ui.$('#tastingStageSelect');stage.value='Additional references';stage.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
   assert.match(ui.$(start).textContent,/Study additional references \(1\)/);
   stage.value='Additional finish';stage.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
-  assert.match(ui.$(start).textContent,/Resume additional references/);
+  assert.match(ui.$(start).textContent,/Resume additional finish/);
   stored=Object.fromEntries(Array.from({length:ui.win.sessionStorage.length},(_,i)=>ui.win.sessionStorage.key(i)).map(k=>[k,ui.win.sessionStorage.getItem(k)]));
  }finally{ui.close();}
  const resumed=await mount(url,{sessionStorage:stored});
  try{
-  assert.match(resumed.$('[data-action="study-start"]').textContent,/Resume additional references/);
+  assert.match(resumed.$('[data-action="study-start"]').textContent,/Resume additional finish/);
   resumed.click('[data-action="study-start"]');
   assert.match(resumed.$('#studyAnswer').textContent,/Finish:.*ginseng/is);
   assert.doesNotMatch(resumed.$('#studyAnswer').textContent,/Texture \/ palate:|Aroma:/);
@@ -123,4 +123,76 @@ test('opening a stage-specific reference puts the sought field first in the full
   assert.equal(note.querySelector('h3').textContent,'Additional independent tasting');
   assert.equal(note.querySelector('p>strong').textContent,'Texture / palate:');
  }finally{direct.close();}
+});
+
+test('study action and heading name the selected independent stage before revealing, while all-reference label remains familiar',async()=>{
+ const ui=await mount('?family=Wine&tasting=1&tastingStage=Additional+references');
+ try{
+  const start='[data-action="study-start"]';
+  assert.equal(ui.$(start).textContent,'Study additional references (10)');
+  const select=ui.$('#tastingStageSelect');
+  for(const [stage,count] of [['Additional aroma',8],['Additional palate / texture',10],['Additional finish',5]]){
+   select.value=stage;select.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
+   assert.equal(ui.$(start).textContent,'Study '+stage.toLowerCase()+' ('+count+')');
+   ui.click(start);assert.match(ui.$('#studyTitle').textContent,new RegExp(stage.slice('Additional '.length),'i'));ui.click('[data-action="study-end"]');
+  }
+ }finally{ui.close();}
+});
+
+test('independent finish and full review remain separate paused rounds with the same exact profile ID',async()=>{
+ const url='?q=ginseng&family=Whiskey&tasting=1&tastingStage=Additional+finish';
+ const start='[data-action="study-start"]',reveal='[data-action="study-reveal"]',pause='[data-action="study-exit"]',key='voodoo:study-session:v1';
+ const select=(ui,value)=>{let stage=ui.$('#tastingStageSelect');stage.value=value;stage.dispatchEvent(new ui.win.Event('change',{bubbles:true}));};
+ let stored,finish,all;
+ const ui=await mount(url);
+ try{
+  ui.click(start);ui.click(reveal);finish=ui.$('#studyAnswer').textContent;ui.click(pause);
+  select(ui,'Additional references');ui.click(start);ui.click(reveal);all=ui.$('#studyAnswer').textContent;assert.notEqual(finish,all);ui.click(pause);
+  select(ui,'Additional finish');assert.match(ui.$(start).textContent,/Resume additional finish/);ui.click(start);assert.equal(ui.$('#studyAnswer').textContent,finish);ui.click(pause);
+  stored=ui.win.sessionStorage.getItem(key);
+ }finally{ui.close();}
+ const next=await mount(url,{sessionStorage:{[key]:stored}});
+ try{
+  assert.match(next.$(start).textContent,/Resume additional finish/);next.click(start);assert.equal(next.$('#studyAnswer').textContent,finish);
+  next.click('[data-action="study-end"]');select(next,'Additional references');
+  assert.match(next.$(start).textContent,/Resume additional references/);next.click(start);assert.equal(next.$('#studyAnswer').textContent,all);
+ }finally{next.close();}
+});
+
+test('old ambiguous independent-stage checkpoint is preserved until its exact scope proves recovery',async()=>{
+ const finishUrl='?q=ginseng&family=Whiskey&tasting=1&tastingStage=Additional+finish',allUrl=finishUrl.replace('Additional+finish','Additional+references');
+ const start='[data-action="study-start"]',reveal='[data-action="study-reveal"]',pause='[data-action="study-exit"]',key='voodoo:study-session:v1';let stored,answer;
+ const old=await mount(finishUrl);
+ try{old.click(start);old.click(reveal);answer=old.$('#studyAnswer').textContent;old.click(pause);
+  const oldFormat=JSON.parse(old.win.sessionStorage.getItem(key));
+  oldFormat.rounds.reference=oldFormat.rounds['reference:Finish'];delete oldFormat.rounds['reference:Finish'];delete oldFormat.rounds.reference.referenceStage;stored=JSON.stringify(oldFormat);
+ }finally{old.close();}
+ const ui=await mount(allUrl,{sessionStorage:{[key]:stored}});
+ try{
+  assert.match(ui.$(start).textContent,/Study additional references/);assert.equal(ui.win.sessionStorage.getItem(key),stored);
+  ui.click(start);ui.click(reveal);const full=ui.$('#studyAnswer').textContent;assert.notEqual(full,answer);ui.click(pause);
+  const stage=ui.$('#tastingStageSelect');stage.value='Additional finish';stage.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
+  assert.match(ui.$(start).textContent,/Resume additional finish/);ui.click(start);assert.equal(ui.$('#studyAnswer').textContent,answer);ui.click(pause);
+  const next=JSON.parse(ui.win.sessionStorage.getItem(key));assert.ok(next.rounds.reference);assert.ok(next.rounds['reference:Finish']);assert.equal(next.rounds['reference:legacy'],undefined);
+ }finally{ui.close();}
+});
+
+test('all eight tasting-stage checkpoint slots remain bounded and private even on the full catalog',async()=>{
+ const url='?tasting=1&tastingStage=Palate',key='voodoo:study-session:v1',start='[data-action="study-start"]',pause='[data-action="study-exit"]';
+ const stages=['Palate','Aroma','Body','Finish','Additional references','Additional aroma','Additional palate / texture','Additional finish'];
+ const select=(ui,value)=>{const el=ui.$('#tastingStageSelect');el.value=value;el.dispatchEvent(new ui.win.Event('change',{bubbles:true}));};
+ let saved;
+ const ui=await mount(url);
+ try{
+  const local=JSON.stringify(ui.win.localStorage);
+  for(const stage of stages){
+   select(ui,stage);assert.ok(!ui.$(start).disabled,stage);ui.click(start);ui.click('[data-action="study-reveal"]');ui.click(pause);
+  }
+  saved=ui.win.sessionStorage.getItem(key);const slots=Object.keys(JSON.parse(saved).rounds).sort();
+  assert.deepEqual(slots,['reference','reference:Aroma','reference:Finish','reference:PalateTexture','tasting','tasting:Aroma','tasting:Body','tasting:Finish']);
+  assert.ok(saved.length<256*1024);assert.doesNotMatch(saved,/https?:\/\/|Reference palate|Source-backed reference cards/);assert.equal(JSON.stringify(ui.win.localStorage),local);
+ }finally{ui.close();}
+ const resumed=await mount(url,{sessionStorage:{[key]:saved}});
+ try{for(const stage of stages){select(resumed,stage);assert.match(resumed.$(start).textContent,/^Resume /,stage);}}
+ finally{resumed.close();}
 });

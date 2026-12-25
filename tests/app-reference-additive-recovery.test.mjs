@@ -20,7 +20,7 @@ async function oldCheckpoint(url,{stripMeta=false}={}){
   ui.click(start);ui.click(reveal);const card=ui.$('#studyQuestion').textContent,answer=ui.$('#studyAnswer').textContent;
   ui.click(pause);
   const saved=JSON.parse(ui.win.sessionStorage.getItem(key));
-  if(stripMeta){delete saved.rounds.reference.referenceContext;delete saved.rounds.reference.referenceCatalogIds;}
+  if(stripMeta){delete saved.rounds.reference.referenceStage;delete saved.rounds.reference.referenceContext;delete saved.rounds.reference.referenceCatalogIds;}
   return {saved,card,answer};
  }finally{ui.close();}
 }
@@ -42,17 +42,17 @@ test('a legacy all-reference round resumes the same revealed card after six addi
 test('new checkpoint metadata permits an additive upgrade only in the same filtered stage and never on a different query',async()=>{
  const url='?family=Spirit&tasting=1&tastingStage=Additional+finish';
  const old=await oldCheckpoint(url);
- assert.equal(old.saved.rounds.reference.referenceCatalogIds.length,43);
- assert.ok(old.saved.rounds.reference.referenceContext);
- assert.doesNotMatch(old.saved.rounds.reference.referenceContext,/Spirit|finish|http/);
+ assert.equal(old.saved.rounds['reference:Finish'].referenceCatalogIds.length,43);
+ assert.ok(old.saved.rounds['reference:Finish'].referenceContext);
+ assert.doesNotMatch(old.saved.rounds['reference:Finish'].referenceContext,/Spirit|finish|http/);
  const different=await mount(url+'&q=melon',{sessionStorage:{[key]:JSON.stringify(old.saved)}});
- try{assert.doesNotMatch(different.$(start).textContent,/Resume additional references/);}
+ try{assert.doesNotMatch(different.$(start).textContent,/Resume additional finish/);}
  finally{different.close();}
  const ui=await mount(url,{sessionStorage:{[key]:JSON.stringify(old.saved)}});
  try{
-  assert.match(ui.$(start).textContent,/Resume additional references/);
-  const migrated=JSON.parse(ui.win.sessionStorage.getItem(key)).rounds.reference;
-  const appended=migrated.remaining.slice(old.saved.rounds.reference.remaining.length);
+  assert.match(ui.$(start).textContent,/Resume additional finish/);
+  const migrated=JSON.parse(ui.win.sessionStorage.getItem(key)).rounds['reference:Finish'];
+  const appended=migrated.remaining.slice(old.saved.rounds['reference:Finish'].remaining.length);
   assert.deepEqual(new Set(appended),new Set([...added179,'patron-silver','ketel-one-vodka','don-julio-1942','del-maguey-tobala']));
   ui.click(start);assert.equal(ui.$('#studyAnswer').textContent,old.answer);
  }finally{ui.close();}
@@ -60,12 +60,12 @@ test('new checkpoint metadata permits an additive upgrade only in the same filte
 test('an unchanged route cannot migrate a checkpoint whose old evidence signature is no longer identical',async()=>{
  const url='?family=Spirit&tasting=1&tastingStage=Additional+finish';
  const old=await oldCheckpoint(url);
- const snapshot=old.saved.rounds.reference;
+ const snapshot=old.saved.rounds['reference:Finish'];
  snapshot.key=snapshot.key.replace(/^reference:[^:]+:/,'reference:00000000:');
  const serialized=JSON.stringify(old.saved);
  const ui=await mount(url,{sessionStorage:{[key]:serialized}});
  try{
-  assert.doesNotMatch(ui.$(start).textContent,/Resume additional references/);
+  assert.doesNotMatch(ui.$(start).textContent,/Resume additional finish/);
   assert.equal(ui.win.sessionStorage.getItem(key),serialized,'do not rewrite incompatible checkpoint');
  }finally{ui.close();}
 });

@@ -150,6 +150,17 @@ let studyRound = null;
 // backups, URLs or Recent. Store IDs/position, not answer or source text.
 const STUDY_CHECKPOINT_KEY='voodoo:study-session:v1';
 const STUDY_MODES=['tasting','reference','build','pairing','style','terms','products'];
+const PRIMARY_STAGE_CHECKPOINTS=['tasting:Aroma','tasting:Body','tasting:Finish'];
+const REFERENCE_STAGE_SLOTS=Object.freeze({'Additional references':'reference','Additional aroma':'reference:Aroma','Additional palate / texture':'reference:PalateTexture','Additional finish':'reference:Finish'});
+const REFERENCE_STAGE_CHECKPOINTS=['reference:legacy','reference:Aroma','reference:PalateTexture','reference:Finish'];
+// Keep one bounded round per explicitly chosen non-palate stage. The original
+// general/Palate key remains in the legacy tasting slot.
+function studyCheckpointSlot(mode,key,referenceStage){
+  if(mode==='reference')return typeof referenceStage==='string'&&Object.hasOwn(REFERENCE_STAGE_SLOTS,referenceStage)?REFERENCE_STAGE_SLOTS[referenceStage]:'reference:legacy';
+  const stage=mode==='tasting'&&typeof key==='string'?/^primary:(Aroma|Body|Finish):[0-9a-f]+:/.exec(key)?.[1]:null;
+  return stage?'tasting:'+stage:mode;
+}
+function currentStudyCheckpointSlot(mode,key){return studyCheckpointSlot(mode,key,state.tastingStage);}
 const STUDY_CHECKPOINT_LIMIT=256*1024;
 let studyCheckpointUnavailable=false;
 const pausedStudyRounds = readStudyCheckpoints();
@@ -1698,7 +1709,7 @@ function studyFingerprint(signature){
 // are persisted; the metadata stays in the existing same-tab snapshot.
 function referenceCheckpointMeta(){
   const scope=[state.family,state.category,state.confidence,state.pairingsOnly,state.caveatsOnly,state.dish,state.flavor,state.menu,state.menuSection,state.strengthScope,state.scope,state.savedGroup,state.tastingStage,normalizeText(state.query)];
-  return {referenceContext:studyFingerprint(JSON.stringify(scope)),
+  return {referenceStage:state.tastingStage,referenceContext:studyFingerprint(JSON.stringify(scope)),
     referenceCatalogIds:state.entries.filter(getIndependentTastingReference).map(entry=>entry.id).sort()};
 }
 function studySelectionKey(pool,mode) {
@@ -1763,7 +1774,17 @@ function readStudyCheckpoints(){
     if(value?.version!==1||!value.rounds)return rounds;
     for(const mode of STUDY_MODES){
       const snapshot=value.rounds[mode];
-      if(validStudyCheckpoint(snapshot))rounds.set(mode,snapshot);
+      // 208–209 stored a focused primary stage in the tasting slot. Move
+      // that exact key into its own slot without discarding old palate data.
+      if(validStudyCheckpoint(snapshot))rounds.set(studyCheckpointSlot(mode,snapshot.key,snapshot.referenceStage),snapshot);
+    }
+    for(const slot of PRIMARY_STAGE_CHECKPOINTS){
+      const snapshot=value.rounds[slot];
+      if(validStudyCheckpoint(snapshot)&&studyCheckpointSlot('tasting',snapshot.key)===slot)rounds.set(slot,snapshot);
+    }
+    for(const slot of REFERENCE_STAGE_CHECKPOINTS){
+      const snapshot=value.rounds[slot];
+      if(validStudyCheckpoint(snapshot)&&studyCheckpointSlot('reference',snapshot.key,snapshot.referenceStage)===slot)rounds.set(slot,snapshot);
     }
   }catch{studyCheckpointUnavailable=true;}
   return rounds;
@@ -1772,7 +1793,7 @@ function studyCheckpoint(round){
   if(!round || !(round.index<round.cards.length||round.remaining.length||round.revisit.length))return null;
   const ids=items=>items.map(item=>item.id);
   return {key:round.key,cards:ids(round.cards),remaining:ids(round.remaining),revisit:ids(round.revisit),
-    index:round.index,revealed:round.revealed,styleGuideOpen:Boolean(round.styleGuideOpen),...(round.mode==='terms'?{termVersion:2}:{}),...(round.mode==='reference'?{referenceContext:round.referenceContext,referenceCatalogIds:round.referenceCatalogIds}:{}),...(round.revealed&&round.examplesExpanded&&['terms','products'].includes(round.mode)?{examplesExpanded:true}:{})};
+    index:round.index,revealed:round.revealed,styleGuideOpen:Boolean(round.styleGuideOpen),...(round.mode==='terms'?{termVersion:2}:{}),...(round.mode==='reference'?{referenceStage:round.referenceStage,referenceContext:round.referenceContext,referenceCatalogIds:round.referenceCatalogIds}:{}),...(round.revealed&&round.examplesExpanded&&['terms','products'].includes(round.mode)?{examplesExpanded:true}:{})};
 }
 function restoreStudyCheckpoint(mode,value,pool,key){
   if(!validStudyCheckpoint(value)||value.key!==key)return null;
@@ -1845,7 +1866,7 @@ function migrateAdditiveReferenceCheckpoint(value,pool,key){
 function saveStudyCheckpoints(){
   const rounds=Object.fromEntries(pausedStudyRounds);
   const active=studyCheckpoint(studyRound);
-  if(active)rounds[studyRound.mode]=active;
+  if(active)rounds[studyCheckpointSlot(studyRound.mode,active.key,active.referenceStage)]=active;
   try{
     if(Object.keys(rounds).length){
       const raw=JSON.stringify({version:1,rounds});
@@ -1870,11 +1891,13 @@ function refreshStudyLabels() {
     const button=document.querySelector(`[data-action="${action}"]`);
     const available=availableStudySelections[mode];
     if(!available)continue;
-    const paused=pausedStudyRounds.get(mode);
+    const paused=pausedStudyRounds.get(currentStudyCheckpointSlot(mode,available.key));
     const matching=paused?.key===available.key && available.count>0;
     const position=matching && paused.index<paused.cards.length ? `${paused.index+1} of ${paused.cards.length}` : 'next round';
     const primaryStage=mode==='tasting'?primaryStudyStage():'';
-    const label=primaryStage?(matching?`Resume ${primaryStage.toLowerCase()} (${position})`:`Study ${primaryStage.toLowerCase()} (${available.count})`):matching ? `${resume} (${position})` : mode==='tasting'?start:`${start} (${available.count})`;
+    const referenceStage=mode==='reference'&&state.tastingStage!==ADDITIONAL_TASTING_SCOPE?state.tastingStage.toLowerCase():'';
+    const focusStage=primaryStage?primaryStage.toLowerCase():referenceStage;
+    const label=focusStage?(matching?`Resume ${focusStage} (${position})`:`Study ${focusStage} (${available.count})`):matching ? `${resume} (${position})` : mode==='tasting'?start:`${start} (${available.count})`;
     if(button.textContent!==label)button.textContent=label;
   }
 }
@@ -1903,18 +1926,36 @@ function syncStudySelection(results,navigationCounts) {
   // Restore only if every queued ID still belongs to this exact eligible
   // source set. A different selection may simply be a temporary detour.
   let migratedCheckpoint=false;
-  for(const [mode,paused] of pausedStudyRounds){
-    const key=availableStudySelections[mode].key;
-    if(paused.key===key&&!restoreStudyCheckpoint(mode,paused,pools[mode],key))pausedStudyRounds.delete(mode);
+  for(const [mode,{key}] of Object.entries(availableStudySelections)){
+    const slot=currentStudyCheckpointSlot(mode,key);
+    if(mode==='reference'&&!additionalTastingSelected())continue;
+    let paused=pausedStudyRounds.get(slot);
+    // A pre-stage-slot reference checkpoint may be scoped or broad. Move
+    // it only after the exact old key or additive source proof matches
+    // this current selection; otherwise keep it isolated from new rounds.
+    if(mode==='reference'&&!paused){
+      const legacy=pausedStudyRounds.get('reference:legacy');
+      if(legacy){
+        const recovered=legacy.key===key&&restoreStudyCheckpoint(mode,legacy,pools[mode],key)
+          ? {...legacy,...referenceCheckpointMeta()}
+          : migrateAdditiveReferenceCheckpoint(legacy,pools[mode],key);
+        if(recovered){
+          pausedStudyRounds.delete('reference:legacy');
+          pausedStudyRounds.set(slot,recovered);paused=recovered;migratedCheckpoint=true;
+        }
+      }
+    }
+    if(!paused)continue;
+    if(paused.key===key&&!restoreStudyCheckpoint(mode,paused,pools[mode],key))pausedStudyRounds.delete(slot);
     else if(mode==='terms'){
       const migrated=migrateAdditiveTermCheckpoint(paused,pools[mode],key);
-      if(migrated){pausedStudyRounds.set(mode,migrated);migratedCheckpoint=true;}
+      if(migrated){pausedStudyRounds.set(slot,migrated);migratedCheckpoint=true;}
     }else if(mode==='style'){
       const migrated=migrateAdditiveStyleCheckpoint(paused,pools[mode],key);
-      if(migrated){pausedStudyRounds.set(mode,migrated);migratedCheckpoint=true;}
+      if(migrated){pausedStudyRounds.set(slot,migrated);migratedCheckpoint=true;}
     }else if(mode==='reference'){
       const migrated=migrateAdditiveReferenceCheckpoint(paused,pools[mode],key);
-      if(migrated){pausedStudyRounds.set(mode,migrated);migratedCheckpoint=true;}
+      if(migrated){pausedStudyRounds.set(slot,migrated);migratedCheckpoint=true;}
     }
   }
   if(migratedCheckpoint)saveStudyCheckpoints();
@@ -1943,7 +1984,7 @@ function syncStudySelection(results,navigationCounts) {
 }
 function startStudy(mode = 'tasting') {
   if (studyRound) return;
-  const priorPause=pausedStudyRounds.get(mode);
+  const priorPause=pausedStudyRounds.get(currentStudyCheckpointSlot(mode,availableStudySelections[mode]?.key));
   const requestedResume=priorPause && priorPause.key===availableStudySelections[mode]?.key;
   // The visible start button may still belong to the previous search.
   if (searchTimer) {
@@ -1958,7 +1999,8 @@ function startStudy(mode = 'tasting') {
   if(requestedResume && priorPause.key!==key){
     elements.resultCount.focus({preventScroll:true});return;
   }
-  const paused=restoreStudyCheckpoint(mode,pausedStudyRounds.get(mode),pool,key);
+  const slot=currentStudyCheckpointSlot(mode,key);
+  const paused=restoreStudyCheckpoint(mode,pausedStudyRounds.get(slot),pool,key);
   if(paused) {
     studyRound=paused;
     if(mode==='style')studyRound.styleGuideOpen=document.querySelector('#styleGuide').open;
@@ -1972,7 +2014,7 @@ function startStudy(mode = 'tasting') {
     studyRound = { mode, cards: cards.slice(0, STUDY_STEP), remaining:cards.slice(STUDY_STEP), key, index: 0, revealed: false, revisit: [],
       styleGuideOpen:mode==='style' && document.querySelector('#styleGuide').open,...(mode==='reference'?referenceCheckpointMeta():{}) };
   }
-  pausedStudyRounds.delete(mode);
+  pausedStudyRounds.delete(slot);
   refreshStudyLabels();
   updateShortcutUI();
   renderStudy();
@@ -2053,7 +2095,7 @@ function renderStudy() {
   const entry = cards[index];
   const unfinished=Boolean(entry||studyRound.remaining.length||studyRound.revisit.length);
   const backLabel=mode==='style'?'Back to style guide':'Back to results';
-  const header = `<div class="study-heading"><h2 id="studyTitle">${mode === 'style' ? 'Style practice' : mode === 'build' ? 'Training builds' : mode === 'pairing' ? 'Dish pairing practice' : mode==='terms'?'Ingredient & technique terms':mode==='products'?'Ingredient product practice':mode==='reference'?'Additional tasting practice':'Study selection'}</h2><div class="study-return-actions"><button class="text-button" data-action="study-exit"${unfinished?' title="Keep this practice in the current tab only"':''}>${unfinished?'Pause &amp; '+(mode==='style'?'return to guide':'browse results'):backLabel}</button>${unfinished?'<button class="text-button" data-action="study-end">End practice</button>':''}</div></div>${studyCheckpointUnavailable?'<p class="study-recovery-note" role="status">Reload recovery unavailable. You can still pause while this page stays open.</p>':''}`;
+  const header = `<div class="study-heading"><h2 id="studyTitle">${mode === 'style' ? 'Style practice' : mode === 'build' ? 'Training builds' : mode === 'pairing' ? 'Dish pairing practice' : mode==='terms'?'Ingredient & technique terms':mode==='products'?'Ingredient product practice':mode==='reference'?('Additional tasting practice'+(state.tastingStage!==ADDITIONAL_TASTING_SCOPE?' · '+escapeHtml(state.tastingStage.slice('Additional '.length)):'')):primaryStudyStage()?'Study '+primaryStudyStage().toLowerCase():'Study selection'}</h2><div class="study-return-actions"><button class="text-button" data-action="study-exit"${unfinished?' title="Keep this practice in the current tab only"':''}>${unfinished?'Pause &amp; '+(mode==='style'?'return to guide':'browse results'):backLabel}</button>${unfinished?'<button class="text-button" data-action="study-end">End practice</button>':''}</div></div>${studyCheckpointUnavailable?'<p class="study-recovery-note" role="status">Reload recovery unavailable. You can still pause while this page stays open.</p>':''}`;
   if (!entry) {
     const count=studyRound.revisit.length,remaining=studyRound.remaining.length;
     const reviewLabel=count>STUDY_STEP?`Review ${STUDY_STEP} of ${count} cards`:`Review ${count} card${count===1?'':'s'} again`;
@@ -2158,16 +2200,17 @@ function closeStudy({restoreFocus=false,discard=false}={}) {
   const hadFocus = panel.contains(document.activeElement);
   const previous=studyRound;
   const mode = previous?.mode;
+  const slot=previous?studyCheckpointSlot(mode,previous.key,previous.referenceStage):null;
   if(previous){
     const checkpoint=discard?null:studyCheckpoint(previous);
-    if(checkpoint)pausedStudyRounds.set(mode,checkpoint);
-    else pausedStudyRounds.delete(mode);
+    if(checkpoint)pausedStudyRounds.set(slot,checkpoint);
+    else pausedStudyRounds.delete(slot);
   }
   studyRound = null;
   if(previous){
     saveStudyCheckpoints();
     const notice=document.querySelector('#studyRecoveryNotice');
-    const paused=pausedStudyRounds.has(mode);
+    const paused=pausedStudyRounds.has(slot);
     notice.hidden=!studyCheckpointUnavailable;
     notice.textContent=studyCheckpointUnavailable
       ? paused?'Practice paused in this page, but reload recovery is unavailable.':'Practice ended here, but the browser could not clear its checkpoint. It may reappear after reload.'

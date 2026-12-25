@@ -1,5 +1,11 @@
 # Voodoo Dink Library · improvement backlog
 
+## Candidate 214 · implemented, verify
+- Verified bounded independent stage slots and exact legacy recovery without cross-scope overwrites; all eight slots can resume on full catalog. Proceed with full regression tests and live mobile-width workflow.
+
+## Candidate 212–213 · implemented, verify
+- Multiple primary-stage checkpoints plus explicit stage-specific practice controls. Next, preserve independent-review stage checkpoints across stage detours and legacy recovery if robust; full test suite and browser verification.
+
 ## Candidate 210–211 · implemented, verify
 - Five additional independent wine sample notes and exact additive recall continuity through six waves. Full suite and desktop primary/secondary stage workflow verification. Avoid unsupported variant or older archival additions.
 

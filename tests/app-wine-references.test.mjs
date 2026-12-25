@@ -30,7 +30,7 @@ test('wine-specific independent practice and comparison preserve exact vintage a
  const ui=await mount('?family=Wine&tasting=1&tastingStage=Additional+finish');
  try{
   assert.equal(ui.$('#resultCount').textContent,'5 profiles');
-  assert.equal(ui.$('[data-action="study-start"]').textContent,'Study additional references (5)');
+  assert.equal(ui.$('[data-action="study-start"]').textContent,'Study additional finish (5)');
   ui.click('[data-drink-id="kim-crawford"]');await until(()=>ui.win.document.activeElement?.id==='profileIndependentTasting');
   assert.match(ui.$('#profileIndependentTasting').textContent,/2024 vintage.*September 11, 2025.*13.5%/s);
   assert.match(ui.$('#profileIndependentTasting').textContent,/not confirmation of the current venue bottle/i);

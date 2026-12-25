@@ -64,3 +64,37 @@ test('primary cocktail finish cards retain ingredient-based expectations and con
   assert.ok(ui.$('#studyAnswer .source-links a'));
  }finally{ui.close();}
 });
+
+test('starting a second primary stage preserves the previous stage checkpoint and both resume after reload',async()=>{
+ const url='?scope=favorites&family=Wine&tasting=1&tastingStage=Aroma';let saved,aroma,finish;
+ const ui=await mount(url,{storage:fav});
+ try{
+  ui.click(start);ui.click(reveal);aroma=ui.$('#studyAnswer p').textContent;ui.click(pause);
+  select(ui,'Finish');assert.match(ui.$(start).textContent,/Study finish/);ui.click(start);ui.click(reveal);finish=ui.$('#studyAnswer p').textContent;
+  assert.notEqual(finish,aroma);ui.click(pause);
+  select(ui,'Aroma');assert.match(ui.$(start).textContent,/Resume aroma/);
+  ui.click(start);assert.equal(ui.$('#studyAnswer p').textContent,aroma);ui.click(pause);
+  saved=ui.win.sessionStorage.getItem(key);
+ }finally{ui.close();}
+ const next=await mount(url,{storage:fav,sessionStorage:{[key]:saved}});
+ try{
+  assert.match(next.$(start).textContent,/Resume aroma/);next.click(start);assert.equal(next.$('#studyAnswer p').textContent,aroma);
+  next.click(pause);select(next,'Finish');assert.match(next.$(start).textContent,/Resume finish/);next.click(start);assert.equal(next.$('#studyAnswer p').textContent,finish);
+  next.click('[data-action="study-end"]');select(next,'Aroma');assert.match(next.$(start).textContent,/Resume aroma/);
+ }finally{next.close();}
+});
+
+test('old 208–209 focused checkpoint in tasting slot recovers when starting separate ordinary palate practice',async()=>{
+ const url='?scope=favorites&family=Wine&tasting=1&tastingStage=Aroma';let old,aroma;
+ const ui=await mount(url,{storage:fav});
+ try{ui.click(start);ui.click(reveal);aroma=ui.$('#studyAnswer p').textContent;ui.click(pause);
+  old=JSON.parse(ui.win.sessionStorage.getItem(key));
+  old.rounds.tasting=old.rounds['tasting:Aroma'];delete old.rounds['tasting:Aroma'];
+ }finally{ui.close();}
+ const next=await mount(url,{storage:fav,sessionStorage:{[key]:JSON.stringify(old)}});
+ try{
+  select(next,'Palate');next.click(start);next.click(reveal);const palate=next.$('#studyAnswer p').textContent;assert.match(palate,/melon/i);next.click(pause);
+  select(next,'Aroma');assert.match(next.$(start).textContent,/Resume aroma/);next.click(start);assert.equal(next.$('#studyAnswer p').textContent,aroma);next.click(pause);
+  select(next,'Palate');assert.match(next.$(start).textContent,/Resume palate/);next.click(start);assert.equal(next.$('#studyAnswer p').textContent,palate);
+ }finally{next.close();}
+});
