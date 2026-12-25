@@ -1,5 +1,25 @@
 # Voodoo Drink Library · measured development scorecard
 
+## Candidate cycle 190 · group spelling discoverability
+Benedicts 0→3, Po Boys/Poboys 0→4, specific shrimp group name 1; exact aliases and false-fragment guards preserved. 73 related tests pass.
+
+
+## Candidate cycle 189 · accuracy across prior brunch dishes
+Four rechecked prior records, three component clarifications and one confirmation only. Common Benedict side choice now consistent across all three. Item-level history retained; zero relationship or beverage changes. 71 integrated tests pass.
+
+
+## Candidate cycle 188 · zero-result dish recovery
+Previously no actionable help for a plain no-match lookup; now one action with prospective counts, preserves other constraints. Measured synthetic cases Dinner/Benedict0→3, Wine-only Crawfish0→1, invalid query0→11, multi-constraint reset0→56. 13 related tests pass.
+
+
+## Candidate cycle 187 · one-tap service scope
+Before typing a service word was required to narrow 56 dishes; now native selection (Brunch11/Lunch45/Dinner45/Dessert5), supports query+matching count. No drink filter/route mutation until dish selected. Two new and 11 combined targeted tests pass, actual phone-width after publication pending.
+
+
+## Candidate cycle 186 · brunch coverage
+7 menu-listed mains; Brunch4→11, listed49→56, 25 new editorial suggestions (749→774), all prior exact. Two sweet/spicy dishes each three alcohol-free alternatives. 360 stored/359 distinct, no changed tasting or strength facts. New tests confirm exact IDs/options and study/inspection return; broad maple match adds one explicitly incidental pairing, not sensory evidence.
+
+
 ## Candidate cycle 185 · study evidence usability
 Live184 before: three visible evidence links at 17px hit height (128/106/164px widths) on 320×568, 200% CSS root text. Candidate sets min44px, wraps links, scales source text. 30 targeted tests passed; actual after measurement pending publication. Full New York candidate check 545/545, git diff check and all 44 release asset hashes clean; same catalog copies. UTC/full CI and published measurement pending combined release. Brunch expansion preflight in BACKLOG.md confirms seven omitted dishes and research boundaries.
 

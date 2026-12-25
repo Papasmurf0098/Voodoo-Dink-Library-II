@@ -14,7 +14,7 @@ const rows=[
 test('seven missing location-menu entrees have separate food IDs and individually sourced diverse suggestions',()=>{
  const food=validateFood(read('data/food.json')),all=normalizeCatalog(read('data/drinks.json'));
  const ledger=read('audits/pairing-expansion-2026-12-25-entrees.json');
- assert.equal(food.length,49);assert.equal(ledger.baselinePairings,718);assert.equal(ledger.activePairings,749);
+ assert.equal(food.length,56);assert.equal(ledger.baselinePairings,718);assert.equal(ledger.activePairings,749);
  for(const [id,name,count] of rows){
   const dish=food.find(x=>x.id===id);assert.ok(dish,id);assert.equal(dish.name,name);assert.equal(dish.service,'Lunch / Dinner');assert.equal(dish.checkedAt,'2026-12-25');
   assert.deepEqual(dish.legacyIds,[]);assert.equal(dish.sourceUrl,'https://voodoobayou.com/menu/');

@@ -26,6 +26,7 @@ import {
   searchMatchContext,
   searchMatchExcerpts,
   searchDishes,
+  DISH_SERVICES, dishServiceMatches,
   dishSearchAlias,
   searchComparison,
   catalogStats,
@@ -376,11 +377,21 @@ function renderShell() {
             <summary>Find a dish by name or ingredient</summary>
             <label for="dishLookupInput">Search recorded menu dishes</label>
             <input id="dishLookupInput" type="search" class="select-control" placeholder="e.g. crab, brunch, caviar" autocomplete="off" />
+            <label for="dishServiceSelect">Menu service</label>
+            <select id="dishServiceSelect" class="select-control"><option value="">Any service</option>${DISH_SERVICES.map(service=>`<option value="${service}">${service}</option>`).join('')}</select>
             <label class="switch-row"><input id="dishMatchesOnly" type="checkbox" /> <span>Only dishes with matching drinks</span></label>
             <p class="dish-lookup-note">Search recorded menu words, aliases and service. Counts keep your other drink filters and replace only the dish. Reviewed suggestions, not availability or allergen verification.</p>
             <p id="dishLookupCount" role="status"></p>
             <div id="dishLookupResults" class="dish-lookup-results"></div>
-            <p id="dishLookupEmpty" class="dish-lookup-note" hidden>No dishes match these drink filters and dish search. Turn off “Only dishes with matching drinks” to see all matching menu dishes.</p>
+            <div id="dishLookupEmpty" class="dish-lookup-note" hidden>
+              <p id="dishLookupEmptyMessage"></p>
+              <div class="dish-lookup-recovery">
+                <button type="button" class="text-button" data-action="dish-lookup-recover" data-recovery="query" hidden>Clear dish search</button>
+                <button type="button" class="text-button" data-action="dish-lookup-recover" data-recovery="service" hidden>Show all services</button>
+                <button type="button" class="text-button" data-action="dish-lookup-recover" data-recovery="include" hidden>Include menu dishes</button>
+                <button type="button" class="text-button" data-action="dish-lookup-recover" data-recovery="reset" hidden>Reset dish lookup</button>
+              </div>
+            </div>
             <button class="text-button" type="button" data-action="dish-lookup-more" hidden>Show more dishes</button>
           </details>
           <div id="selectedDish" class="selected-dish" hidden></div>
@@ -611,6 +622,7 @@ function bindEvents() {
   dishLookupInput.addEventListener('input',event=>{if(!event.isComposing) updateLookup();});
   dishLookupInput.addEventListener('compositionend',updateLookup);
   document.querySelector('#dishMatchesOnly').addEventListener('change',updateLookup);
+  document.querySelector('#dishServiceSelect').addEventListener('change',updateLookup);
 
   renderRolodex();
   const viewport = document.querySelector('.rolodex__viewport');
@@ -820,8 +832,11 @@ function handleClick(event) {
   } else if (action === 'choose-dish') {
     const id = actionTarget.dataset.dish;
     if (searchTimer) renderLibrary();
-    if (document.querySelector('#dishMatchesOnly').checked && !selectionDishCounts.get(id)) {
-      document.querySelector('#dishLookupInput').focus({preventScroll:true});
+    const lookupField = document.querySelector('#dishLookupInput');
+    const lookupService = document.querySelector('#dishServiceSelect').value;
+    if ((document.querySelector('#dishMatchesOnly').checked && !selectionDishCounts.get(id)) ||
+        !searchDishes(state.food,lookupField.value,lookupService).some(dish=>dish.id===id)) {
+      lookupField.focus({preventScroll:true});
       return;
     }
     if (!state.foodUnavailable && state.food.some(dish=>dish.id===id)) {
@@ -829,6 +844,22 @@ function handleClick(event) {
       document.querySelector('#dishLookup').open = false;
       syncUrl(); renderAll(); elements.dishSelect.focus({preventScroll:true});
     }
+  } else if (action === 'dish-lookup-recover') {
+    if (searchTimer) renderLibrary();
+    if (state.foodUnavailable || actionTarget.hidden || document.querySelector('#dishLookupEmpty').hidden) return;
+    const field=document.querySelector('#dishLookupInput');
+    const service=document.querySelector('#dishServiceSelect');
+    const only=document.querySelector('#dishMatchesOnly');
+    let focus=field;
+    switch(actionTarget.dataset.recovery){
+      case 'query': field.value=''; break;
+      case 'service': service.value='';focus=service;break;
+      case 'include': only.checked=false;focus=only;break;
+      case 'reset': field.value='';service.value='';only.checked=false;break;
+      default:return;
+    }
+    dishLookupVisible=DISH_LOOKUP_STEP;
+    renderDishLookup();focus.focus({preventScroll:true});
   } else if (action === 'dish-lookup-more') {
     const next = dishLookupVisible;
     dishLookupVisible += DISH_LOOKUP_STEP;
@@ -2157,11 +2188,40 @@ function renderDishLookup() {
   if (state.foodUnavailable) return;
   const field = document.querySelector('#dishLookupInput');
   const only = document.querySelector('#dishMatchesOnly').checked;
-  const results = searchDishes(state.food,field.value).filter(dish=>!only||selectionDishCounts.get(dish.id)>0);
+  const service = document.querySelector('#dishServiceSelect');
+  const prospective = searchDishes(state.food,field.value).filter(dish=>!only||selectionDishCounts.get(dish.id)>0);
+  // Option counts are prospective, excluding only the current service
+  // constraint; changing the lookup service never changes the library route.
+  for(const option of service.options){
+    const count=prospective.filter(dish=>dishServiceMatches(dish,option.value)).length;
+    const label=(option.value||'Any service')+' ('+count+')';
+    if(option.textContent!==label)option.textContent=label;
+  }
+  const results=prospective.filter(dish=>dishServiceMatches(dish,service.value));
   const deck = document.querySelector('#dishLookupResults');
   const focused=deck.contains(document.activeElement)?document.activeElement:null;
   const focusedId=focused?.dataset?.dish;
-  document.querySelector('#dishLookupEmpty').hidden=!only||results.length>0;
+  const empty=document.querySelector('#dishLookupEmpty');
+  empty.hidden=results.length>0;
+  if(!empty.hidden){
+    const recorded=searchDishes(state.food,field.value,service.value);
+    const message=only&&recorded.length
+      ? 'No dishes match these drink filters and dish search. Turn off “Only dishes with matching drinks” to see matching menu dishes.'
+      : 'No recorded dishes match these words and service. Try changing only the dish lookup.';
+    document.querySelector('#dishLookupEmptyMessage').textContent=message;
+    const queryCount=field.value.trim()?searchDishes(state.food,'',service.value).filter(dish=>!only||selectionDishCounts.get(dish.id)>0).length:0;
+    const serviceCount=service.value?prospective.length:0;
+    const includeCount=only?recorded.length:0;
+    const resetCount=!queryCount&&!serviceCount&&!includeCount&&(field.value.trim()||service.value||only)?searchDishes(state.food).length:0;
+    for(const [kind,label,amount] of [
+      ['query','Clear dish search',queryCount],['service','Show all services',serviceCount],
+      ['include','Include menu dishes',includeCount],['reset','Reset dish lookup',resetCount],
+    ]){
+      const button=empty.querySelector('[data-recovery="'+kind+'"]');
+      button.hidden=!amount;
+      if(amount)button.textContent=label+' ('+amount+')';
+    }
+  }
   const count = document.querySelector('#dishLookupCount');
   const visible = results.slice(0,dishLookupVisible);
   const summary = `${results.length} ${results.length===1?'dish':'dishes'} · Showing ${visible.length}`;

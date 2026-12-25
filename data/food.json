@@ -230,7 +230,7 @@
       "components": "Listed as a brunch side; current ingredients are not specified.",
       "service": "Brunch",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
+      "checkedAt": "2026-12-25",
       "status": "listed",
       "menuHistory": [
         {
@@ -240,6 +240,14 @@
           "ingredients": [],
           "components": "Feta, fennel, pistachio vinaigrette and citronette",
           "service": "Dinner"
+        },
+        {
+          "replacedAt": "2026-12-25",
+          "name": "Watermelon Salad",
+          "components": "Listed as a brunch side; current ingredients are not specified.",
+          "service": "Brunch",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-09-07"
         }
       ],
       "note": "Do not assume the previous full salad’s feta, fennel or vinaigrette recipe."
@@ -653,29 +661,59 @@
     {
       "id": "steak-eggs",
       "name": "Wood-Fired Steak & Eggs",
-      "components": "Blackened sirloin, eggs, potatoes and bourbon jus",
+      "components": "6 oz blackened sirloin, two eggs, breakfast potatoes and bourbon au jus.",
       "service": "Brunch",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
-      "status": "listed"
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-25",
+          "name": "Wood-Fired Steak & Eggs",
+          "components": "Blackened sirloin, eggs, potatoes and bourbon jus",
+          "service": "Brunch",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-09-07"
+        }
+      ]
     },
     {
       "id": "gravy",
       "name": "Biscuits & Gravy",
-      "components": "Buttermilk biscuits and smoky andouille gravy",
+      "components": "Buttermilk biscuits with smoky andouille sausage gravy.",
       "service": "Brunch",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
-      "status": "listed"
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-25",
+          "name": "Biscuits & Gravy",
+          "components": "Buttermilk biscuits and smoky andouille gravy",
+          "service": "Brunch",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-09-07"
+        }
+      ]
     },
     {
       "id": "crab-benedict",
       "name": "Crabcake Benedict",
-      "components": "Crab cake, fried green tomato, poached eggs and Cajun hollandaise",
+      "components": "Jumbo lump crab cake over fried green tomatoes, poached eggs and Cajun hollandaise; choice of one side: breakfast potatoes, cheddar grits, multigrain toast or watermelon salad.",
       "service": "Brunch",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
-      "status": "listed"
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-25",
+          "name": "Crabcake Benedict",
+          "components": "Crab cake, fried green tomato, poached eggs and Cajun hollandaise",
+          "service": "Brunch",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-09-07"
+        }
+      ]
     },
     {
       "id": "garden-district-ceviche",
@@ -919,6 +957,69 @@
       "aliases": [
         "Chicken Sandwich"
       ]
+    },
+    {
+      "id": "bayou-breakfast-slam",
+      "name": "Bayou Breakfast Slam",
+      "components": "Two eggs, choice of smoked bacon or sausage, breakfast potatoes and multigrain toast.",
+      "service": "Brunch",
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "checkedAt": "2026-12-25",
+      "status": "listed"
+    },
+    {
+      "id": "avocado-toast",
+      "name": "Avocado Toast",
+      "components": "Poached eggs, tomatoes, tomato jam and Cajun hollandaise on the named avocado toast; optional bacon.",
+      "service": "Brunch",
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "checkedAt": "2026-12-25",
+      "status": "listed"
+    },
+    {
+      "id": "eggs-sardou",
+      "name": "Baked Eggs Sardou",
+      "components": "Three baked eggs with creamy spinach and artichoke fondue, plus grilled garlic-herb crostini.",
+      "service": "Brunch",
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "checkedAt": "2026-12-25",
+      "status": "listed"
+    },
+    {
+      "id": "voodoo-brunch-burger",
+      "name": "Voodoo Brunch Burger",
+      "components": "Double burger patty, fried egg, Cajun aioli, yellow cheddar, lettuce, tomatoes and house pickles.",
+      "service": "Brunch",
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "checkedAt": "2026-12-25",
+      "status": "listed"
+    },
+    {
+      "id": "banana-french-toast-sticks",
+      "name": "Banana French Toast Sticks",
+      "components": "Fried banana bread pudding sticks with a cinnamon-sugar coating and maple syrup.",
+      "service": "Brunch",
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "checkedAt": "2026-12-25",
+      "status": "listed"
+    },
+    {
+      "id": "crawfish-benedict",
+      "name": "Crawfish Benedict",
+      "components": "Crawfish tails and spicy Creole sauce over buttermilk biscuits, poached eggs and Cajun hollandaise; choice of one side: breakfast potatoes, cheddar grits, multigrain toast or watermelon salad.",
+      "service": "Brunch",
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "checkedAt": "2026-12-25",
+      "status": "listed"
+    },
+    {
+      "id": "bacon-benedict",
+      "name": "Bacon Benedict",
+      "components": "Smoked pork belly over buttermilk biscuits, poached eggs and Cajun hollandaise; choice of one side: breakfast potatoes, cheddar grits, multigrain toast or watermelon salad.",
+      "service": "Brunch",
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "checkedAt": "2026-12-25",
+      "status": "listed"
     }
   ]
 }

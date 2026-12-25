@@ -2,9 +2,13 @@
 
 [Open the live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · iPhone-first, static GitHub Pages · serves locally after the initial verified cache.
 
-A tasting and service reference for Voodoo Bayou, Palm Beach Gardens. 360 stored beverage records (359 distinct profiles), 49 active menu dishes, 749 editorial drink/dish suggestions, and 25 readable original training sheets containing 237 exact transcribed source lines. Menu listings and producer references are educational records, not confirmation of current stock, actual pours, recipes, vintages, or allergy status.
+A tasting and service reference for Voodoo Bayou, Palm Beach Gardens. 360 stored beverage records (359 distinct profiles), 56 active menu dishes, 774 editorial drink/dish suggestions, and 25 readable original training sheets containing 237 exact transcribed source lines. Menu listings and producer references are educational records, not confirmation of current stock, actual pours, recipes, vintages, or allergy status.
 
-## Current release
+## Development candidate
+
+Rounds 185–190 add seven previously omitted brunch dishes with 25 separately sourced suggestions, recheck four prior brunch dishes, add counted service lookup and narrow empty-state recovery, improve practice evidence touch targets and official menu-group spelling lookup. Candidate publication is tracked separately below.
+
+## Current live release
 
 184 development rounds deployed through [PR #66](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/66); 544 tests in New York and UTC, Node 22/24 CI, 16 exact public assets. The library covers 49 active dishes and 749 editorial suggestions. Nine counted flavor filters distinguish primary sensory notes (not measured sugar); 48 independently scoped tasting references (20 Whiskey) are browsable from Refine. Select all references, aroma, palate/texture or finish for exact word matches, relevant-stage-first profile/comparison and source-aware recall. Compatible paused tasting rounds preserve old cards and append new references. Original training sources and menu profiles remain separate. Native iPhone, VoiceOver, installed disconnect and actual venue bottle identity remain unverified. See [NEXT_SESSION.md](NEXT_SESSION.md).
 
@@ -14,7 +18,7 @@ A tasting and service reference for Voodoo Bayou, Palm Beach Gardens. 360 stored
 - **Service brief:** The documented palate comes first, followed by relevant pairing and source scope. The full profile retains aroma, body, finish, qualified strength, provenance and original sources. Menu-listed and historical references are distinguished, not actual stock claims.
 - **Compare:** Open the in-profile comparison, select a related drink or search by name, producer, alias or category. Palate, aroma, body, finish and strength appear before the longer recipe comparison. Exact identical wording is marked only within the same source field; quantities, differing versions, warnings and full original lines remain intact. Compare a particular dish without altering the library filter, and use Previous/Return to restore the exact reading context.
 - **Recipe / ingredient references:** Original training pages remain separate from current menu descriptions. Named product and technique notes link to their precise documented sources, including 19 ingredient-only product notes, 26 exact recipe associations and 22 original source lines. Exact original fields constrain product search and practice; the Angostura aromatic bitters note is separate from Amaro di ANGOSTURA and from generic orange bitters.
-- **Find a dish:** Search recorded menu names, components and service; choose a dish to see its editorial pairing reasons, scoped evidence and reviewed examples without inventing tested matches. The full catalog is always accessible.
+- **Find a dish:** Search recorded menu names, components and service with a counted service selector and one-tap scoped recovery; choose a dish to see its editorial pairing reasons, scoped evidence and reviewed examples without inventing tested matches. The full catalog is always accessible.
 - **Study:** Practice bounded rounds of ten eligible cards for tasting, original builds, pairings, category/style, ingredient/technique terms or named products. Pause, resume, mark for review or finish without scores, streaks, timers or persistent study analytics.
 
 ## Data, privacy and offline use

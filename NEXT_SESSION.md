@@ -1,5 +1,25 @@
 # Voodoo Drink Library II · next session
 
+## Candidate cycle 190 · exact menu group plural lookup
+Official menu group wording Benedicts/Po’ Boys now resolves the separate singular dish records through limited known word forms. Benedicts with Brunch3, Dinner0; Po Boys / Po’ Boys / Poboys each4; shrimp Po Boys1, no generic substring stemming or identity merging. Preserve exact recorded alias label and ham/graham, fish/crawfish guards. Direct red→green and 73 related tests passed. Candidate batch 185–190 ready for full NY/UTC and publication.
+
+
+## Candidate cycle 189 · four existing brunch records rechecked
+Same location-linked brunch menu explicitly gives one side choice for all Benedicts; existing Crab Benedict now has the same optional sides, jumbo lump and tomato scope. Steak & Eggs explicitly 6 oz blackened sirloin, two eggs, breakfast potatoes and bourbon jus; gravy specifies andouille sausage; Watermelon Salad remains side-only with no current ingredient inference. Four item-level dates with exact prior history, global date unchanged. All 774 existing pairing objects and both beverage files unchanged. Red→green one direct test; 71 integrated tests pass. Full immutable cycle186 snapshot 548/548 passed.
+
+
+## Candidate cycle 188 · counted dish lookup recovery
+A zero-result lookup previously had no helpful message unless matching-drinks was on, and no one-tap recovery. Show only productive scoped actions with measured result counts: clear dish words, show all services, include unmatched menu dishes; fallback reset only lookup if no single change helps. No actual drink query, route, selected dish, family, Saved or history mutation. Focus goes to the changed control. Dinner+Benedict 0→all services3; Wine-only Crawfish 0→include1; invalid query→clear11 brunch; multi-constraint reset56 even when drink results remain0. Red→green 2 new tests, all four service tests, and 13 integrated tests.
+
+
+## Candidate cycle 187 · counted service lookup
+With 56 listed dishes and 11 brunch options, dish lookup now has one optional native service selector; Brunch11, Lunch45, Dinner45, Dessert5. Uses recorded service tokens only, allows overlapping dessert/lunch/dinner; counts are prospective under current dish query and optional matching-drinks switch. Service changes do not alter the active drink route, selected dish, query or storage. Brunch + Benedict shows3, Wine-only matching narrows to Bacon Benedict1 with 2 existing suggested wines; selection and lookup reopen keep explicit filters. Stale dish lookup choices rechecked. Two direct red→green and 11 integrated tests pass.
+
+
+## Candidate cycle 186 · seven brunch mains and 25 sourced suggestions
+Direct location-linked brunch menu reviewed Dec25: Bayou Breakfast Slam, Avocado Toast, Baked Eggs Sardou, Voodoo Brunch Burger, Banana French Toast Sticks, Crawfish Benedict, Bacon Benedict. 49→56 listed/52→59 stored dishes, Brunch4→11, 749→774 unique active editorial relationships (all 749 prior exact), 53→78 separately ledgered. 25 food/reference/guidance records use nine existing exact beverage references. Both sweet banana sticks and spicy crawfish have three nonalcoholic alternatives, no dry-wine or heat-relief claim. Eggs/artichoke caution. Common Benedict sides are choices; optional bacon not assumed. Historical and earlier profile/food data exact; derived audit counts only; new dish IDs distinct. Search maple gains only incidental Acqua Panna pairing text (68→69; top beverage ranking unchanged), Citrus/Wine dish count19→22, recovered dropdown50→57. Cautions for future alcoholic matches with sweet/spicy dishes. New dish, ledger and study tests red→green. Candidate only; verification and publication pending.
+
+
 ## Candidate cycle 185 · practice evidence targets
 Actual released 184 responsive QA at 320×568, 200% CSS root text found 17px-high inline anchors in expanded pairing-study evidence. Applied full-width flex link, minimum 44px, wrapping and relative .875rem text (including evidence paragraph and disclosure) only inside practice; compact 4px source row padding. Before regression CSS test failed; 30 browser-layout/menu-expansion tests passed after. Actual candidate dimensions still need a live deployed measurement; no physical iPhone claim. Runtime a723adcde94ecf2934df67c7, 44 assets. Full New York candidate check 545/545, git diff check and all 44 release asset hashes clean; same catalog copies. UTC/full CI and published measurement pending combined release. Brunch expansion preflight in BACKLOG.md confirms seven omitted dishes and research boundaries.
 

@@ -1,5 +1,13 @@
 # Current audit status · December 24, 2026 (published)
 
+## Cycle 189 · prior brunch dish scope (Dec25)
+The [location-linked menu](https://voodoobayou.com/menu/) lists the previously recorded four brunch items; [recheck ledger](audits/brunch-existing-recheck-2026-12-25.json) retains exact before/after. Common Benedict side choice applies to all three; steak portion and eggs count explicitly listed, andouille sausage in gravy. Watermelon is a side, no component list. No claim about actual portion received or ingredients beyond the menu.
+
+
+## Cycle 186 · seven missing standalone brunch dishes (Dec25)
+[Location menu](https://voodoobayou.com/menu/) rechecked via the [Palm Beach Gardens location](https://voodoobayou.com/palmbeachgardens/). [Exact additions ledger](audits/pairing-expansion-2026-12-25-brunch.json) records every dish, product/producer or menu reference, separate general guidance and specific editorial reason. 25 new relationships across nine existing beverage references; no primary source/profile changes. Artichoke/egg caveat; dessert-like banana sticks no unsupported dry wine match; explicitly spicy crawfish no alcohol or claimed cooling; optional bacon/side choices explicit. No actual stock, tasting, heat relief, recipe proportions or allergy claim. All 749 previous relationships and original data remain exact.
+
+
 ## Cycle 183 · complete seven missing lunch/dinner entrée references (Dec25)
 Direct [Palm Beach Gardens location](https://voodoobayou.com/palmbeachgardens/) links the [retrieved menu](https://voodoobayou.com/menu/). Both Lunch/Dinner sections explicitly list the seven named entrees in the new [ledger](audits/pairing-expansion-2026-12-25-entrees.json). Differentiate fried oyster Po’ Boy from historical fried oysters and current Frenchmen Fried Oysters; shrimp choice recorded as blackened or fried. New relationships are individual editorial applications of the rechecked product/winery, brewery or mineral-water references; WSET wine/beer principles and general bourbon flavor matching do not prove these matches. No actual stock, recipe proportions, heat scale, ingredient declaration or compatibility test. 31 exact added pairings; earlier 718 unchanged, derived flavor-audit counts refreshed only. Menu dates are per item.
 

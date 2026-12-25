@@ -1,5 +1,25 @@
 # December 24, 2026 · cycle 103 (published)
 
+## Candidate cycle 190 · find named menu groups in dish lookup
+Search Benedicts, Po’ Boys or Poboys to locate separate actual menu dishes, preserving exact names and other filters. No generic stemming or new dish IDs.
+
+
+## Candidate cycle 189 · clarify four existing brunch items
+Crab Benedict shares the menu-listed side choices; clarify actual published steak-and-eggs and andouille-gravy descriptions; keep watermelon side components unknown. Preserve earlier history.
+
+
+## Candidate cycle 188 · recover empty dish lookup
+Counted actions clear only dish search words, service or matching-drink switch when useful; reset lookup only if one change cannot recover an option. Active drink filters and selected dish stay intact.
+
+
+## Candidate cycle 187 · filter dishes by recorded service
+Choose Brunch, Lunch, Dinner or Dessert in dish lookup with live counts; combine with recorded words and matching-drink scope without replacing active dish until selection.
+
+
+## Candidate cycle 186 · seven brunch dishes
+Fill seven previously omitted brunch menu dishes with 25 separately sourced editorial beverage suggestions, including alcohol-free choices, explicit Benedict side choice, sweet/spicy caveats and distinct brunch burger. No prior pairings changed or venue compatibility implied.
+
+
 ## Candidate cycle 185 · easier-to-read and tap pairing practice evidence
 Full-width reachable citation links and scalable source text inside study; unchanged profile evidence, roles, local state and study flow. Full New York candidate check 545/545, git diff check and all 44 release asset hashes clean; same catalog copies. UTC/full CI and published measurement pending combined release. Brunch expansion preflight in BACKLOG.md confirms seven omitted dishes and research boundaries.
 

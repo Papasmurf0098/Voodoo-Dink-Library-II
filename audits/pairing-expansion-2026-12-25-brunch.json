@@ -1,0 +1,601 @@
+{
+  "checkedAt": "2026-12-25",
+  "scope": "Conditional editorial suggestion based on the cited beverage reference and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and beverage; serving and personal preference matter.",
+  "foodLocationUrl": "https://voodoobayou.com/palmbeachgardens/",
+  "foodMenuUrl": "https://voodoobayou.com/menu/",
+  "baselinePairings": 749,
+  "addedPairings": 25,
+  "activePairings": 774,
+  "dishes": [
+    {
+      "id": "bayou-breakfast-slam",
+      "name": "Bayou Breakfast Slam",
+      "components": "Two eggs, choice of smoked bacon or sausage, breakfast potatoes and multigrain toast.",
+      "service": "Brunch",
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "checkedAt": "2026-12-25",
+      "status": "listed"
+    },
+    {
+      "id": "avocado-toast",
+      "name": "Avocado Toast",
+      "components": "Poached eggs, tomatoes, tomato jam and Cajun hollandaise on the named avocado toast; optional bacon.",
+      "service": "Brunch",
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "checkedAt": "2026-12-25",
+      "status": "listed"
+    },
+    {
+      "id": "eggs-sardou",
+      "name": "Baked Eggs Sardou",
+      "components": "Three baked eggs with creamy spinach and artichoke fondue, plus grilled garlic-herb crostini.",
+      "service": "Brunch",
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "checkedAt": "2026-12-25",
+      "status": "listed"
+    },
+    {
+      "id": "voodoo-brunch-burger",
+      "name": "Voodoo Brunch Burger",
+      "components": "Double burger patty, fried egg, Cajun aioli, yellow cheddar, lettuce, tomatoes and house pickles.",
+      "service": "Brunch",
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "checkedAt": "2026-12-25",
+      "status": "listed"
+    },
+    {
+      "id": "banana-french-toast-sticks",
+      "name": "Banana French Toast Sticks",
+      "components": "Fried banana bread pudding sticks with a cinnamon-sugar coating and maple syrup.",
+      "service": "Brunch",
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "checkedAt": "2026-12-25",
+      "status": "listed"
+    },
+    {
+      "id": "crawfish-benedict",
+      "name": "Crawfish Benedict",
+      "components": "Crawfish tails and spicy Creole sauce over buttermilk biscuits, poached eggs and Cajun hollandaise; choice of one side: breakfast potatoes, cheddar grits, multigrain toast or watermelon salad.",
+      "service": "Brunch",
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "checkedAt": "2026-12-25",
+      "status": "listed"
+    },
+    {
+      "id": "bacon-benedict",
+      "name": "Bacon Benedict",
+      "components": "Smoked pork belly over buttermilk biscuits, poached eggs and Cajun hollandaise; choice of one side: breakfast potatoes, cheddar grits, multigrain toast or watermelon salad.",
+      "service": "Brunch",
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "checkedAt": "2026-12-25",
+      "status": "listed"
+    }
+  ],
+  "additions": [
+    {
+      "drinkId": "laurent-perrier-brut-champagne",
+      "before": null,
+      "pair": {
+        "dishId": "bayou-breakfast-slam",
+        "name": "Bayou Breakfast Slam",
+        "reason": "For someone who likes a sparkling wine at brunch, La Cuvée’s fine bubbles and fresh character offer contrast to eggs and the chosen breakfast meat.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-25",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.laurent-perrier.com/en/champagnes/la-cuvee/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/",
+          "drinkFacts": "La Cuvée producer reference: fine bubbles, delicate fresh character, citrus aroma and white-fruit palate.",
+          "dishFacts": "Two eggs, choice of smoked bacon or sausage, breakfast potatoes and multigrain toast. Listed in Brunch.",
+          "scope": "Conditional editorial suggestion based on the cited beverage reference and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and beverage; serving and personal preference matter."
+        }
+      }
+    },
+    {
+      "drinkId": "spearfish-amber",
+      "before": null,
+      "pair": {
+        "dishId": "bayou-breakfast-slam",
+        "name": "Bayou Breakfast Slam",
+        "reason": "If the guest favors malt-forward beer with breakfast meats, the amber reference’s toffee and caramel notes can echo browned potatoes and toast.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-25",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://floridakeysbrewingco.com/kegs/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/beer-and-food-pairing-basics/",
+          "drinkFacts": "Brewery describes its Spearfish Amber as a balanced amber ale with subtle caramel, toffee and light hop impressions.",
+          "dishFacts": "Two eggs, choice of smoked bacon or sausage, breakfast potatoes and multigrain toast. Listed in Brunch.",
+          "scope": "Conditional editorial suggestion based on the cited beverage reference and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and beverage; serving and personal preference matter."
+        }
+      }
+    },
+    {
+      "drinkId": "aqua-panna",
+      "before": null,
+      "pair": {
+        "dishId": "bayou-breakfast-slam",
+        "name": "Bayou Breakfast Slam",
+        "reason": "A still-water option for a guest who wants the eggs, toast and chosen bacon or sausage to remain the focus.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-25",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.acquapanna.com/us/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.acquapanna.com/us/",
+          "drinkFacts": "Producer confirms natural spring water; the menu lists the still-water brand. No new sensory test or specific mineral content asserted.",
+          "dishFacts": "Two eggs, choice of smoked bacon or sausage, breakfast potatoes and multigrain toast. Listed in Brunch.",
+          "scope": "Conditional editorial suggestion based on the cited beverage reference and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and beverage; serving and personal preference matter. No new sensory test."
+        }
+      }
+    },
+    {
+      "drinkId": "blackberry-lemonade",
+      "before": null,
+      "pair": {
+        "dishId": "bayou-breakfast-slam",
+        "name": "Bayou Breakfast Slam",
+        "reason": "For an alcohol-free fruit-led choice with the savory breakfast, the listed lemon and blackberry ingredients suggest a brighter contrast; sweetness depends on the actual preparation.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-25",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://voodoobayou.com/menu/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Venue mocktail listing names blackberries, lemon and torched rosemary; fruit/tart/herbal impressions are ingredient expectations only.",
+          "dishFacts": "Two eggs, choice of smoked bacon or sausage, breakfast potatoes and multigrain toast. Listed in Brunch.",
+          "scope": "Conditional editorial suggestion based on the cited beverage reference and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and beverage; serving and personal preference matter."
+        }
+      }
+    },
+    {
+      "drinkId": "kim-crawford",
+      "before": null,
+      "pair": {
+        "dishId": "avocado-toast",
+        "name": "Avocado Toast",
+        "reason": "If a guest likes bright white wine, the reference grapefruit and lively acidity offer contrast to hollandaise and tomatoes.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-25",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.kimcrawfordwines.com/products/sauvignon-blanc",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/",
+          "drinkFacts": "Standard Sauvignon Blanc producer reference: lively acidity and grapefruit, passion fruit and melon impressions.",
+          "dishFacts": "Poached eggs, tomatoes, tomato jam and Cajun hollandaise on the named avocado toast; optional bacon. Listed in Brunch.",
+          "scope": "Conditional editorial suggestion based on the cited beverage reference and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and beverage; serving and personal preference matter."
+        }
+      }
+    },
+    {
+      "drinkId": "laurent-perrier-brut-champagne",
+      "before": null,
+      "pair": {
+        "dishId": "avocado-toast",
+        "name": "Avocado Toast",
+        "reason": "The cited sparkling wine has a delicate, fresh texture that could contrast with the poached eggs and sauce; optional bacon changes richness.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-25",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.laurent-perrier.com/en/champagnes/la-cuvee/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/",
+          "drinkFacts": "La Cuvée producer reference: fine bubbles, delicate fresh character, citrus aroma and white-fruit palate.",
+          "dishFacts": "Poached eggs, tomatoes, tomato jam and Cajun hollandaise on the named avocado toast; optional bacon. Listed in Brunch.",
+          "scope": "Conditional editorial suggestion based on the cited beverage reference and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and beverage; serving and personal preference matter."
+        }
+      }
+    },
+    {
+      "drinkId": "san-pellegrino",
+      "before": null,
+      "pair": {
+        "dishId": "avocado-toast",
+        "name": "Avocado Toast",
+        "reason": "Plain sparkling mineral water offers bubbles without adding fruit sweetness to the tomato jam and hollandaise.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-25",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+          "drinkFacts": "Producer describes plain sparkling mineral water with gentle bubbles; water listed on venue menu.",
+          "dishFacts": "Poached eggs, tomatoes, tomato jam and Cajun hollandaise on the named avocado toast; optional bacon. Listed in Brunch.",
+          "scope": "Conditional editorial suggestion based on the cited beverage reference and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and beverage; serving and personal preference matter."
+        }
+      }
+    },
+    {
+      "drinkId": "blackberry-lemonade",
+      "before": null,
+      "pair": {
+        "dishId": "avocado-toast",
+        "name": "Avocado Toast",
+        "reason": "The listed berry-and-lemon mocktail is an alcohol-free fruit option; its expected tartness may contrast with the sauce but sweetness depends on the actual recipe.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-25",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://voodoobayou.com/menu/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Venue mocktail listing names blackberries, lemon and torched rosemary; fruit/tart/herbal impressions are ingredient expectations only.",
+          "dishFacts": "Poached eggs, tomatoes, tomato jam and Cajun hollandaise on the named avocado toast; optional bacon. Listed in Brunch.",
+          "scope": "Conditional editorial suggestion based on the cited beverage reference and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and beverage; serving and personal preference matter."
+        }
+      }
+    },
+    {
+      "drinkId": "spearfish-amber",
+      "before": null,
+      "pair": {
+        "dishId": "eggs-sardou",
+        "name": "Baked Eggs Sardou",
+        "reason": "For a beer-preferring guest, gentle malt and toffee impressions are an editorial echo of toasted crostini; the artichoke and egg combination can complicate wine matching.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-25",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://floridakeysbrewingco.com/kegs/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-sake-with-food/",
+          "drinkFacts": "Brewery describes its Spearfish Amber as a balanced amber ale with subtle caramel, toffee and light hop impressions.",
+          "dishFacts": "Three baked eggs with creamy spinach and artichoke fondue, plus grilled garlic-herb crostini. Listed in Brunch.",
+          "scope": "Conditional editorial suggestion based on the cited beverage reference and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and beverage; serving and personal preference matter."
+        }
+      }
+    },
+    {
+      "drinkId": "aqua-panna",
+      "before": null,
+      "pair": {
+        "dishId": "eggs-sardou",
+        "name": "Baked Eggs Sardou",
+        "reason": "Still spring water is a straightforward alcohol-free option with the strongly flavored spinach, artichoke and garlic components.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-25",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.acquapanna.com/us/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.acquapanna.com/us/",
+          "drinkFacts": "Producer confirms natural spring water; the menu lists the still-water brand. No new sensory test or specific mineral content asserted.",
+          "dishFacts": "Three baked eggs with creamy spinach and artichoke fondue, plus grilled garlic-herb crostini. Listed in Brunch.",
+          "scope": "Conditional editorial suggestion based on the cited beverage reference and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and beverage; serving and personal preference matter. No new sensory test."
+        }
+      }
+    },
+    {
+      "drinkId": "san-pellegrino",
+      "before": null,
+      "pair": {
+        "dishId": "eggs-sardou",
+        "name": "Baked Eggs Sardou",
+        "reason": "If the guest prefers bubbles, plain sparkling water offers a separate texture alongside the creamy fondue and avoids presuming an artichoke-wine match.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-25",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-sake-with-food/",
+          "drinkFacts": "Producer describes plain sparkling mineral water with gentle bubbles; water listed on venue menu.",
+          "dishFacts": "Three baked eggs with creamy spinach and artichoke fondue, plus grilled garlic-herb crostini. Listed in Brunch.",
+          "scope": "Conditional editorial suggestion based on the cited beverage reference and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and beverage; serving and personal preference matter."
+        }
+      }
+    },
+    {
+      "drinkId": "mise-en-place",
+      "before": null,
+      "pair": {
+        "dishId": "voodoo-brunch-burger",
+        "name": "Voodoo Brunch Burger",
+        "reason": "For a guest who wants a structured red, the 2023 reference tannins and dark fruit may contrast with the double patty and cheddar; the actual aioli matters.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-25",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://textbookvineyards.com/wines/oakville-napa-valley-mise-en-place-cabernet-sauvignon-2023/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/",
+          "drinkFacts": "2023 Oakville Mise en Place reference: dark-fruit and cocoa palate, refined tannins.",
+          "dishFacts": "Double burger patty, fried egg, Cajun aioli, yellow cheddar, lettuce, tomatoes and house pickles. Listed in Brunch.",
+          "scope": "Conditional editorial suggestion based on the cited beverage reference and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and beverage; serving and personal preference matter."
+        }
+      }
+    },
+    {
+      "drinkId": "spearfish-amber",
+      "before": null,
+      "pair": {
+        "dishId": "voodoo-brunch-burger",
+        "name": "Voodoo Brunch Burger",
+        "reason": "For a guest who likes malt-forward beer, gentle caramel and toffee notes can sit alongside the browned burger and cheese, rather than presuming a spicy sauce.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-25",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://floridakeysbrewingco.com/kegs/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/beer-and-food-pairing-basics/",
+          "drinkFacts": "Brewery describes its Spearfish Amber as a balanced amber ale with subtle caramel, toffee and light hop impressions.",
+          "dishFacts": "Double burger patty, fried egg, Cajun aioli, yellow cheddar, lettuce, tomatoes and house pickles. Listed in Brunch.",
+          "scope": "Conditional editorial suggestion based on the cited beverage reference and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and beverage; serving and personal preference matter."
+        }
+      }
+    },
+    {
+      "drinkId": "san-pellegrino",
+      "before": null,
+      "pair": {
+        "dishId": "voodoo-brunch-burger",
+        "name": "Voodoo Brunch Burger",
+        "reason": "A plain bubbly alcohol-free option against the rich patty, egg and cheese; preserves the pickle and aioli flavors.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-25",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+          "drinkFacts": "Producer describes plain sparkling mineral water with gentle bubbles; water listed on venue menu.",
+          "dishFacts": "Double burger patty, fried egg, Cajun aioli, yellow cheddar, lettuce, tomatoes and house pickles. Listed in Brunch.",
+          "scope": "Conditional editorial suggestion based on the cited beverage reference and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and beverage; serving and personal preference matter."
+        }
+      }
+    },
+    {
+      "drinkId": "abita-root-beer",
+      "before": null,
+      "pair": {
+        "dishId": "voodoo-brunch-burger",
+        "name": "Voodoo Brunch Burger",
+        "reason": "For someone who wants a sweet soda with the savory burger, the cited root beer’s creamy character and cane-sugar sweetness provide a distinct option rather than a claim of balance.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-25",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://abita.com/brew/root-beer/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://abita.com/brew/root-beer/",
+          "drinkFacts": "Producer describes cane-sugar sweetened root beer with a rich, creamy reference character.",
+          "dishFacts": "Double burger patty, fried egg, Cajun aioli, yellow cheddar, lettuce, tomatoes and house pickles. Listed in Brunch.",
+          "scope": "Conditional editorial suggestion based on the cited beverage reference and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and beverage; serving and personal preference matter."
+        }
+      }
+    },
+    {
+      "drinkId": "abita-root-beer",
+      "before": null,
+      "pair": {
+        "dishId": "banana-french-toast-sticks",
+        "name": "Banana French Toast Sticks",
+        "reason": "For a guest who enjoys a sweet soda with dessert-like brunch, the root beer reference’s creamy sweetness can accompany banana and cinnamon; it is a deliberately sweet option.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-25",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://abita.com/brew/root-beer/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://abita.com/brew/root-beer/",
+          "drinkFacts": "Producer describes cane-sugar sweetened root beer with a rich, creamy reference character.",
+          "dishFacts": "Fried banana bread pudding sticks with a cinnamon-sugar coating and maple syrup. Listed in Brunch.",
+          "scope": "Conditional editorial suggestion based on the cited beverage reference and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and beverage; serving and personal preference matter."
+        }
+      }
+    },
+    {
+      "drinkId": "aqua-panna",
+      "before": null,
+      "pair": {
+        "dishId": "banana-french-toast-sticks",
+        "name": "Banana French Toast Sticks",
+        "reason": "Still water is an alcohol-free, non-sweet option if the guest wants to taste the maple and cinnamon without another sweet beverage.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-25",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.acquapanna.com/us/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.acquapanna.com/us/",
+          "drinkFacts": "Producer confirms natural spring water; the menu lists the still-water brand. No new sensory test or specific mineral content asserted.",
+          "dishFacts": "Fried banana bread pudding sticks with a cinnamon-sugar coating and maple syrup. Listed in Brunch.",
+          "scope": "Conditional editorial suggestion based on the cited beverage reference and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and beverage; serving and personal preference matter. No new sensory test."
+        }
+      }
+    },
+    {
+      "drinkId": "san-pellegrino",
+      "before": null,
+      "pair": {
+        "dishId": "banana-french-toast-sticks",
+        "name": "Banana French Toast Sticks",
+        "reason": "Plain sparkling water provides a contrasting texture for the fried banana sticks without introducing sweetness or relying on a dry-wine match.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-25",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/winter-wine-and-food-matching/",
+          "drinkFacts": "Producer describes plain sparkling mineral water with gentle bubbles; water listed on venue menu.",
+          "dishFacts": "Fried banana bread pudding sticks with a cinnamon-sugar coating and maple syrup. Listed in Brunch.",
+          "scope": "Conditional editorial suggestion based on the cited beverage reference and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and beverage; serving and personal preference matter."
+        }
+      }
+    },
+    {
+      "drinkId": "aqua-panna",
+      "before": null,
+      "pair": {
+        "dishId": "crawfish-benedict",
+        "name": "Crawfish Benedict",
+        "reason": "For a guest who prefers a still alcohol-free beverage with explicitly spicy Creole sauce, choose the listed spring-water option; it is not a claim of heat relief.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-25",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.acquapanna.com/us/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-drinks-with-spice/",
+          "drinkFacts": "Producer confirms natural spring water; the menu lists the still-water brand. No new sensory test or specific mineral content asserted.",
+          "dishFacts": "Crawfish tails and spicy Creole sauce over buttermilk biscuits, poached eggs and Cajun hollandaise; choice of one side: breakfast potatoes, cheddar grits, multigrain toast or watermelon salad. Listed in Brunch.",
+          "scope": "Conditional editorial suggestion based on the cited beverage reference and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and beverage; serving and personal preference matter. No new sensory test."
+        }
+      }
+    },
+    {
+      "drinkId": "san-pellegrino",
+      "before": null,
+      "pair": {
+        "dishId": "crawfish-benedict",
+        "name": "Crawfish Benedict",
+        "reason": "For a guest who likes bubbles with a rich Benedict, the plain mineral water avoids alcohol; carbonation does not establish chile-heat relief.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-25",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-drinks-with-spice/",
+          "drinkFacts": "Producer describes plain sparkling mineral water with gentle bubbles; water listed on venue menu.",
+          "dishFacts": "Crawfish tails and spicy Creole sauce over buttermilk biscuits, poached eggs and Cajun hollandaise; choice of one side: breakfast potatoes, cheddar grits, multigrain toast or watermelon salad. Listed in Brunch.",
+          "scope": "Conditional editorial suggestion based on the cited beverage reference and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and beverage; serving and personal preference matter."
+        }
+      }
+    },
+    {
+      "drinkId": "blackberry-lemonade",
+      "before": null,
+      "pair": {
+        "dishId": "crawfish-benedict",
+        "name": "Crawfish Benedict",
+        "reason": "A fruit-led alcohol-free option with the rich biscuit and hollandaise. The menu lists berries and lemon; do not promise cooling of the spicy Creole sauce.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-25",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://voodoobayou.com/menu/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-drinks-with-spice/",
+          "drinkFacts": "Venue mocktail listing names blackberries, lemon and torched rosemary; fruit/tart/herbal impressions are ingredient expectations only.",
+          "dishFacts": "Crawfish tails and spicy Creole sauce over buttermilk biscuits, poached eggs and Cajun hollandaise; choice of one side: breakfast potatoes, cheddar grits, multigrain toast or watermelon salad. Listed in Brunch.",
+          "scope": "Conditional editorial suggestion based on the cited beverage reference and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and beverage; serving and personal preference matter."
+        }
+      }
+    },
+    {
+      "drinkId": "laurent-perrier-brut-champagne",
+      "before": null,
+      "pair": {
+        "dishId": "bacon-benedict",
+        "name": "Bacon Benedict",
+        "reason": "For a sparkling-wine preference, La Cuvée’s fresh profile and fine bubbles offer a contrasting texture alongside pork belly and hollandaise.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-25",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.laurent-perrier.com/en/champagnes/la-cuvee/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/",
+          "drinkFacts": "La Cuvée producer reference: fine bubbles, delicate fresh character, citrus aroma and white-fruit palate.",
+          "dishFacts": "Smoked pork belly over buttermilk biscuits, poached eggs and Cajun hollandaise; choice of one side: breakfast potatoes, cheddar grits, multigrain toast or watermelon salad. Listed in Brunch.",
+          "scope": "Conditional editorial suggestion based on the cited beverage reference and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and beverage; serving and personal preference matter."
+        }
+      }
+    },
+    {
+      "drinkId": "spearfish-amber",
+      "before": null,
+      "pair": {
+        "dishId": "bacon-benedict",
+        "name": "Bacon Benedict",
+        "reason": "The amber ale’s gentle caramel and toffee reference can echo browned biscuit and smoked pork belly for a guest who favors malt.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-25",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://floridakeysbrewingco.com/kegs/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/beer-and-food-pairing-basics/",
+          "drinkFacts": "Brewery describes its Spearfish Amber as a balanced amber ale with subtle caramel, toffee and light hop impressions.",
+          "dishFacts": "Smoked pork belly over buttermilk biscuits, poached eggs and Cajun hollandaise; choice of one side: breakfast potatoes, cheddar grits, multigrain toast or watermelon salad. Listed in Brunch.",
+          "scope": "Conditional editorial suggestion based on the cited beverage reference and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and beverage; serving and personal preference matter."
+        }
+      }
+    },
+    {
+      "drinkId": "beeker",
+      "before": null,
+      "pair": {
+        "dishId": "bacon-benedict",
+        "name": "Bacon Benedict",
+        "reason": "For a red-wine preference, the French Pinot Noir reference’s cherry and balanced acidity provide a lighter-framed fruit contrast to the pork belly.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-25",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.theseekerwines.com/pinot-noir",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/",
+          "drinkFacts": "French Pinot Noir producer reference: cherry, earth and spice, silky palate with balanced acidity and fine tannin.",
+          "dishFacts": "Smoked pork belly over buttermilk biscuits, poached eggs and Cajun hollandaise; choice of one side: breakfast potatoes, cheddar grits, multigrain toast or watermelon salad. Listed in Brunch.",
+          "scope": "Conditional editorial suggestion based on the cited beverage reference and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and beverage; serving and personal preference matter."
+        }
+      }
+    },
+    {
+      "drinkId": "aqua-panna",
+      "before": null,
+      "pair": {
+        "dishId": "bacon-benedict",
+        "name": "Bacon Benedict",
+        "reason": "A still-water option lets the guest focus on the smoked pork belly and hollandaise without adding another strong flavor.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-25",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.acquapanna.com/us/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.acquapanna.com/us/",
+          "drinkFacts": "Producer confirms natural spring water; the menu lists the still-water brand. No new sensory test or specific mineral content asserted.",
+          "dishFacts": "Smoked pork belly over buttermilk biscuits, poached eggs and Cajun hollandaise; choice of one side: breakfast potatoes, cheddar grits, multigrain toast or watermelon salad. Listed in Brunch.",
+          "scope": "Conditional editorial suggestion based on the cited beverage reference and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and beverage; serving and personal preference matter. No new sensory test."
+        }
+      }
+    }
+  ]
+}
