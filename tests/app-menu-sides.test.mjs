@@ -21,7 +21,9 @@ test('eight standalone regular sides keep source-specific names and pork markers
  assert.match(byId.get('braised-green-beans').components,/standalone.*not specified/i);
  assert.doesNotMatch(byId.get('braised-green-beans').components,/pork|bacon|ham/i);
  const old=food.dishes.find(d=>d.id==='mac');assert.equal(old.status,'not-found');assert.equal(old.replacedBy,'corn-ribs');assert.equal(old.components,'Chipotle cheddar, smoked pork belly and crema');
- assert.ok(!normalizeCatalog(read('data/drinks.json')).some(e=>e.pairings.restaurant.some(p=>ids.includes(p.dishId))));
+ const catalog=normalizeCatalog(read('data/drinks.json')),reviewed='charred-broccolini-cauliflower';
+ assert.deepEqual(catalog.filter(e=>e.pairings.restaurant.some(p=>p.dishId===reviewed)).map(e=>e.id).sort(),['kim-crawford','mannequin','opera-prima','san-pellegrino','stella']);
+ assert.ok(!catalog.some(e=>e.pairings.restaurant.some(p=>ids.includes(p.dishId)&&p.dishId!==reviewed)),'the remaining seven side IDs retain no inferred relationships');
 });
 test('recorded Sides section, meal and exact Tasso names are searchable without replacing old mac',()=>{
  for(const service of ['','Lunch','Dinner'])assert.deepEqual(searchDishes(current,'sides',service).map(d=>d.id).sort(),ids.slice().sort());
