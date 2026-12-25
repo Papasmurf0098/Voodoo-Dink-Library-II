@@ -3659,6 +3659,11 @@ function sharedComparisonWording(lists) {
 function comparisonLineList(lines,shared) {
   return `<ul class="compare-ingredient-list">${lines.map(line=>`<li><span class="compare-source-line">${escapeHtml(line)}</span>${shared.has(line)?' <span class="compare-shared-wording">Same wording</span>':''}</li>`).join('')}</ul>`;
 }
+function comparisonSharedPalateMarkup(entries,contexts) {
+  if(entries.some(entry=>contexts.get(entry.id)||tastingSummary(entry).label!=='Reference palate'))return '';
+  const shared=sharedComparisonWording(entries.map(entry=>tastingMatchLines(entry,'','Palate').map(row=>row.line)));
+  return shared.size?`<p class="comparison-hint" id="compareSharedPalate"><strong>Both reference palates mention:</strong> ${escapeHtml([...shared].join(' · '))}. Separate samples, not identical tastes.</p>`:'';
+}
 function comparisonIngredientMarkup(entries) {
   if(!entries.some(entry=>entry.ingredients?.length))return '';
   const shared=sharedComparisonWording(entries.map(entry=>entry.ingredients||[]));
@@ -3792,6 +3797,7 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen} = {}) {
     <button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-pairings" aria-controls="comparePairingRow" hidden>Jump to food pairing suggestions ↓</button>
     ${independentCount?`<button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-tasting" aria-controls="compareIndependentTasting">Jump to additional tasting (${independentCount} reference${independentCount===1?'':'s'}) ↓</button>`:''}
     <div class="compare-columns compare-name-row"><div><strong>${escapeHtml(left.name)}</strong>${tastingEvidenceScopeMarkup(contexts.get(left.id))}</div><div><strong>${escapeHtml(right.name)}</strong>${tastingEvidenceScopeMarkup(contexts.get(right.id))}<button type="button" class="text-button compare-open-profile" data-action="compare-open-profile" data-profile-id="${escapeAttribute(right.id)}" aria-label="Open ${escapeAttribute(right.name)} profile">Open profile ↗</button></div></div>
+    ${comparisonSharedPalateMarkup([left,right],contexts)}
     ${tastingRows.map(row=>comparisonRowMarkup(row,[left,right])).join('')}
     ${comparisonIndependentTastingMarkup([left,right])}
     ${comparisonIngredientMarkup([left,right])}
