@@ -1,5 +1,8 @@
 # Voodoo Dink Library · improvement backlog
 
+## Candidate 204–206 · implemented, full verification pending
+- Exact count on existing Refine checkbox, explicit review corpus/stage name and placeholder, no stale count during debounce; verify actual narrow UI and current source counts rather than adding another control.
+
 ## Candidate 201–203 · implemented, full validation pending
 - First five contemporary beer reviews and safe additive recovery through five waves, larger measured direct source citation targets. Verify public wine/beer scope, narrow simulated standard and doubled text in profile, comparison, and practice.
 - Any further improvement should address an independently observed service/navigation gap or credible exact sample coverage. Avoid obsolete beer archives or broad unsupported suggestions.

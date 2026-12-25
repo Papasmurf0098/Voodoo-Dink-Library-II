@@ -430,7 +430,7 @@ function renderShell() {
             <label class="switch-row"><input id="pairingsOnly" type="checkbox" /> <span>Has pairings</span></label>
             <label class="switch-row"><input id="caveatsOnly" type="checkbox" /> <span>Has caveats</span></label>
             <label class="switch-row"><input id="trainingOnly" type="checkbox" /> <span>Search original training sheets</span></label>
-            <label class="switch-row"><input id="additionalTastingOnly" type="checkbox" /> <span>Additional tasting references</span></label>
+            <label class="switch-row"><input id="additionalTastingOnly" type="checkbox" /> <span id="additionalTastingLabel">Additional tasting references</span></label>
           </div>
           <div class="filter-group"><label class="filter-label" for="menuSelect">Menu status</label><select id="menuSelect" class="select-control"><option value="">All records</option><option value="listed">Menu listed</option><option value="not-found">Not found on menu</option></select></div>
           <div class="filter-group" id="menuSectionFilter"><label class="filter-label" for="menuSectionSelect">Cocktail menu section</label><select id="menuSectionSelect" class="select-control" aria-describedby="menuSectionScope"><option value="">Any menu section</option>${Object.entries(COCKTAIL_MENU_SECTIONS).map(([key,label])=>`<option value="${key}">${escapeHtml(label)}</option>`).join('')}</select><small id="menuSectionScope" class="menu-section-scope">Dated menu sections, not current hours or stock.</small></div>
@@ -576,6 +576,10 @@ function bindEvents() {
   const commitSearch = (event) => {
     cancelSearch();
     state.query = event.target.value;
+    // Do not advertise the previous query's prospective result count during
+    // the short interval before the new query renders.
+    const prospectiveLabel=document.querySelector('#additionalTastingLabel');
+    if(prospectiveLabel&&!additionalTastingSelected())prospectiveLabel.textContent='Additional tasting references';
     searchTimer = setTimeout(() => {
       searchTimer = null;
       state.visible = PAGE_STEP;
@@ -1329,9 +1333,14 @@ function renderLibrary() {
     if(option.textContent!==text)option.textContent=text;
   }
   elements.trainingOnly.checked=state.trainingOnly;
-  document.querySelector('#additionalTastingOnly').checked=additionalTastingSelected();
-  elements.searchInput.placeholder = state.trainingOnly ? 'Search original training sheets…' : state.ingredientsOnly ? 'Recorded ingredient words…' : state.tastingOnly ? 'Recorded tasting words…' : 'Drink, flavor, or dish…';
-  elements.searchInput.setAttribute('aria-label',state.trainingOnly ? 'Search original training sheets' : state.ingredientsOnly ? 'Search recorded ingredient references' : state.tastingOnly ? 'Search recorded tasting notes' : 'Search the drink library');
+  const additionalSelected=additionalTastingSelected();
+  document.querySelector('#additionalTastingOnly').checked=additionalSelected;
+  const additionalLabel=document.querySelector('#additionalTastingLabel');
+  const countLabel='Additional tasting references'+(!additionalSelected&&!state.pendingDish?' ('+(navigationCounts.additionalReferenceCount||0)+')':'');
+  if(additionalLabel.textContent!==countLabel)additionalLabel.textContent=countLabel;
+  const reviewStage=additionalSelected&&state.tastingStage!==ADDITIONAL_TASTING_SCOPE?state.tastingStage.slice('Additional '.length):'';
+  elements.searchInput.placeholder = state.trainingOnly ? 'Search original training sheets…' : state.ingredientsOnly ? 'Recorded ingredient words…' : additionalSelected ? (reviewStage?'Additional '+reviewStage+' words…':'Independent tasting words…') : state.tastingOnly ? 'Recorded tasting words…' : 'Drink, flavor, or dish…';
+  elements.searchInput.setAttribute('aria-label',state.trainingOnly ? 'Search original training sheets' : state.ingredientsOnly ? 'Search recorded ingredient references' : additionalSelected ? (reviewStage?'Search additional '+reviewStage+' notes':'Search additional tasting references') : state.tastingOnly ? 'Search recorded tasting notes' : 'Search the drink library');
   const ingredientControl=document.querySelector('#ingredientSearchControl');
   ingredientControl.hidden=state.trainingOnly||(!state.ingredientsOnly&&!state.tastingOnly&&!normalizeText(state.query));
   const ingredientButton=ingredientControl.querySelector('[data-action="ingredient-search"]');
