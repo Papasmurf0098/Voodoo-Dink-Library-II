@@ -65,6 +65,9 @@ let renderedDishLookupMarkup = null;
 let renderedDishDetailMarkup = null;
 let renderedDishExamplesMarkup = null;
 let renderedDishExamplesId = '';
+const TABLE_PAIRING_STEP=6;
+let tablePairing=null;
+let renderedTablePairingMarkup=null;
 const ROLODEX = [
   { family: 'Cocktail', label: 'Cocktails', image: 'citrus-cocktail.jpg', note: 'A little ritual. A little magic.' },
   { family: 'Whiskey', label: 'Whiskey', image: 'whiskey-rocks.jpg', note: 'Oak, warmth & a story in every pour.' },
@@ -434,6 +437,16 @@ function renderShell() {
             <button class="text-button" type="button" data-action="dish-lookup-more" hidden>Show more dishes</button>
           </details>
           <div id="selectedDish" class="selected-dish" hidden></div>
+          <details id="tablePairing" class="table-pairing" hidden>
+            <summary>Find one drink for two dishes</summary>
+            <p class="table-pairing-note">Choose another dish to see drinks with a reviewed suggestion for both. This uses your current drink selection; it does not change the catalog below. Confirm actual bottle, recipe and service.</p>
+            <label for="tablePairingSelect">Second dish</label>
+            <select id="tablePairingSelect" class="select-control" aria-describedby="tablePairingCount"><option value="">Choose a second dish</option></select>
+            <p id="tablePairingCount" role="status" aria-atomic="true"></p>
+            <button type="button" class="text-button" data-action="table-pairing-clear" hidden>Clear second dish</button>
+            <div id="tablePairingResults" class="table-pairing-results" hidden></div>
+            <button type="button" class="text-button" data-action="table-pairing-more" hidden>Show more shared pairings</button>
+          </details>
           <button type="button" class="pairing-return" data-action="return-pairing-profile" hidden>${icon('arrow-left')} <span></span></button>
           <details id="dishExamples" class="dish-examples" hidden>
             <summary>Browse a few reviewed examples</summary>
@@ -608,6 +621,16 @@ function settlePendingSearch() {
 // A card touched during the debounce may belong to the previous selection.
 // Only activate the same named control if it survives the latest render.
 function currentLibraryControl(target,key) {
+  if(target.matches('.table-pairing-open')){
+    if(state.selectedId||studyRound)return null;
+    const id=target.dataset.drinkId,primary=target.dataset.tablePrimary,secondary=target.dataset.tableSecondary;
+    if(searchTimer)renderLibrary();
+    const details=document.querySelector('#tablePairing');
+    const current=!details.hidden&&details.open&&tablePairing?.primary===primary&&tablePairing?.second===secondary&&
+      [...details.querySelectorAll('.table-pairing-open')].find(node=>node.dataset.drinkId===id&&!node.closest('[hidden]'));
+    if(!current){focusSearchResults();return null;}
+    current.focus({preventScroll:true});return current;
+  }
   if (!searchTimer || state.selectedId) return target;
   const id = target.dataset[key];
   if(target.matches('.supplemental-result-link')){
@@ -641,6 +664,13 @@ function bindEvents() {
     const prospectiveLabel=document.querySelector('#additionalTastingLabel');
     if(prospectiveLabel&&!additionalTastingSelected())prospectiveLabel.textContent='Additional tasting references';
     updateDishOptionCounts();
+    const table=document.querySelector('#tablePairing');
+    if(table.open&&!table.hidden){
+      document.querySelector('#tablePairingResults').hidden=true;
+      document.querySelector('#tablePairingCount').textContent='Updating shared pairing selection…';
+      document.querySelector('#tablePairingSelect').disabled=true;
+      document.querySelector('[data-action="table-pairing-more"]').hidden=true;
+    }
     for(const recovery of elements.catalogDeck.querySelectorAll('[data-action="clear-dish-only"],[data-action="clear-menu-section-only"]')){
       recovery.hidden=true;renderedEmptyMarkup=null;
     }
@@ -680,6 +710,13 @@ function bindEvents() {
     focusSearchResults();
   });
 
+  const table=document.querySelector('#tablePairing');
+  table.addEventListener('toggle',()=>{
+    if(table.hidden||!tablePairing||tablePairing.primary!==state.dish||tablePairing.open===table.open)return;
+    tablePairing.open=table.open;
+    if(searchTimer)renderLibrary();else renderTablePairing(getFiltered());
+    syncUrl();
+  });
   const lookup = document.querySelector('#dishLookup');
   const dishLookupInput = document.querySelector('#dishLookupInput');
   lookup.addEventListener('toggle',()=>{
@@ -872,6 +909,19 @@ function handleClick(event) {
 
   if (!actionTarget) return;
   const action = actionTarget.dataset.action;
+  if(action==='table-pairing-clear'){
+    if(state.selectedId||studyRound||!tablePairing?.second||actionTarget.hidden||actionTarget.closest('details:not([open]),[hidden]'))return;
+    tablePairing.second='';tablePairing.visible=TABLE_PAIRING_STEP;
+    if(searchTimer)renderLibrary();else renderTablePairing(getFiltered());
+    syncUrl();document.querySelector('#tablePairingSelect').focus({preventScroll:true});return;
+  }
+  if(action==='table-pairing-more'){
+    if(searchTimer||state.selectedId||studyRound||!tablePairing?.second||actionTarget.hidden||actionTarget.closest('details:not([open]),[hidden]'))return;
+    const previous=tablePairing.visible;tablePairing.visible+=TABLE_PAIRING_STEP;
+    renderTablePairing(getFiltered());syncUrl();
+    if(actionTarget.hidden)document.querySelectorAll('#tablePairingResults .table-pairing-open')[previous]?.focus({preventScroll:true});
+    return;
+  }
   if (action === 'reset') {
     event.preventDefault();
     resetState();
@@ -1256,6 +1306,15 @@ function handleClick(event) {
 
 function handleChange(event) {
   if (event.target.id === 'backupInput') { restoreSaved(event.target); return; }
+  if(event.target.id==='tablePairingSelect'){
+    const details=document.querySelector('#tablePairing');
+    if(!tablePairing||details.hidden||!details.open||state.selectedId||studyRound||event.target.disabled)return;
+    const second=event.target.value;
+    if(second&&(second===state.dish||!state.food.some(d=>d.id===second&&d.status==='listed')))return;
+    tablePairing={primary:state.dish,second,open:true,visible:TABLE_PAIRING_STEP};
+    if(searchTimer)renderLibrary();else renderTablePairing(getFiltered());
+    syncUrl();return;
+  }
   if (event.target.id === 'compareDishSelect') {
     const output=elements.profilePanel.querySelector('#compareOutput');
     if (output && !output.hidden && !event.target.disabled) {
@@ -1577,6 +1636,7 @@ function renderLibrary() {
   const lookup = document.querySelector('#dishLookup');
   lookup.hidden = state.foodUnavailable;
   if (lookup.open && !lookup.hidden) renderDishLookup();
+  renderTablePairing(results);
   renderDishExamples(results);
   renderFamilyTabs(navigationCounts.families);
   renderCategories(navigationCounts.categories);
@@ -2344,6 +2404,7 @@ function renderStudy() {
   document.querySelector('#menuScopeRecovery').hidden=true;
   elements.loadMoreWrap.hidden = true;
   document.querySelector('#dishExamples').hidden = true;
+  document.querySelector('#tablePairing').hidden = true;
   const { mode, cards, index, revealed } = studyRound;
   const entry = cards[index];
   const unfinished=Boolean(entry||studyRound.remaining.length||studyRound.revisit.length);
@@ -2480,6 +2541,7 @@ function closeStudy({restoreFocus=false,discard=false}={}) {
   elements.loadMoreWrap.hidden = false;
   const examples = document.querySelector('#dishExamples');
   examples.hidden = examples.dataset.hasExamples !== 'true';
+  renderTablePairing(tablePairing?.open?getFiltered():[]);
   const button = document.querySelector('[data-action="study-start"]');
   const buildButton = document.querySelector('[data-action="study-start-build"]');
   const pairingButton = document.querySelector('[data-action="study-start-pairing"]');
@@ -2597,6 +2659,69 @@ function renderDishLookup() {
   const more = document.querySelector('[data-action="dish-lookup-more"]');
   more.hidden = visible.length>=results.length;
   more.textContent = `Show ${Math.min(DISH_LOOKUP_STEP,results.length-visible.length)} more dishes`;
+}
+
+function renderTablePairing(results){
+  const details=document.querySelector('#tablePairing'),select=document.querySelector('#tablePairingSelect'),count=document.querySelector('#tablePairingCount'),deck=document.querySelector('#tablePairingResults'),more=document.querySelector('[data-action="table-pairing-more"]');
+  const clear=document.querySelector('[data-action="table-pairing-clear"]');
+  const primary=state.food.find(d=>d.id===state.dish&&d.status==='listed');
+  const reviewedPrimary=primary&&Boolean(facets.dishCounts.get(primary.id));
+  details.hidden=state.foodUnavailable||!reviewedPrimary||Boolean(studyRound);
+  if(!reviewedPrimary){
+    if(!state.foodUnavailable)tablePairing=null;
+    details.open=false;select.disabled=true;deck.hidden=true;more.hidden=true;clear.hidden=true;
+    if(renderedTablePairingMarkup!==''){deck.innerHTML='';renderedTablePairingMarkup='';}
+    return;
+  }
+  if(tablePairing?.primary!==primary.id)tablePairing={primary:primary.id,second:'',open:false,visible:TABLE_PAIRING_STEP};
+  const choices=state.food.filter(d=>d.status==='listed'&&d.id!==primary.id);
+  if(!choices.some(d=>d.id===tablePairing.second))tablePairing.second='';
+  if(details.open!==tablePairing.open)details.open=tablePairing.open;
+  if(!details.open||details.hidden){
+    if(select.options.length!==1){const option=document.createElement('option');option.value='';option.textContent='Choose a second dish';select.replaceChildren(option);}
+    select.disabled=true;deck.hidden=true;more.hidden=true;clear.hidden=true;
+    if(renderedTablePairingMarkup!==''){deck.innerHTML='';renderedTablePairingMarkup='';}
+    return;
+  }
+  select.disabled=false;
+  clear.hidden=!tablePairing.second;
+  const pairsByDish=new Map();
+  for(const entry of results){
+    if(entry.duplicateOf)continue;
+    const pairs=entry.pairings?.restaurant||[];
+    const first=pairs.find(p=>p.dishId===primary.id);
+    if(!first)continue;
+    const seen=new Set();
+    for(const pair of pairs){
+      if(pair.dishId===primary.id||seen.has(pair.dishId))continue;
+      seen.add(pair.dishId);
+      if(!pairsByDish.has(pair.dishId))pairsByDish.set(pair.dishId,[]);
+      pairsByDish.get(pair.dishId).push({entry,first,second:pair});
+    }
+  }
+  const optionLabels=[['','Choose a second dish'],...choices.map(d=>[d.id,`${d.name}${d.menuSection?' · '+d.menuSection:d.service==='Brunch'?' · Brunch':''} (${pairsByDish.get(d.id)?.length||0})`])];
+  if(optionLabels.map(([id])=>id).join('|')!==[...select.options].map(o=>o.value).join('|'))select.replaceChildren(...optionLabels.map(([id])=>{const o=document.createElement('option');o.value=id;return o;}));
+  [...select.options].forEach((option,i)=>{if(option.textContent!==optionLabels[i][1])option.textContent=optionLabels[i][1];});
+  select.value=tablePairing.second;
+  const second=choices.find(d=>d.id===tablePairing.second),matches=pairsByDish.get(second?.id)||[];
+  let label='Choose a second dish to see shared reviewed suggestions.';
+  if(second){
+    if(!facets.dishCounts.get(primary.id)||!facets.dishCounts.get(second.id))label=`${!facets.dishCounts.get(primary.id)?primary.name:second.name} has no reviewed drink suggestions. This is an evidence gap, not an unsuitable pairing.`;
+    else if(matches.length)label=`${matches.length} reviewed ${matches.length===1?'profile':'profiles'} for both dishes in this selection.`;
+    else{
+      const overall=state.entries.filter(entry=>!entry.duplicateOf&&[primary.id,second.id].every(id=>entry.pairings?.restaurant?.some(p=>p.dishId===id))).length;
+      label=overall?`No shared reviewed pairings in this selection (${overall} in the full library). Your current filters remain active.`:'No shared reviewed pairings in the full library. This does not mean a shared pairing is impossible.';
+    }
+  }
+  if(count.textContent!==label)count.textContent=label;
+  const visible=details.open&&!details.hidden?matches.slice(0,tablePairing.visible):[];
+  const focused=document.activeElement,activeId=deck.contains(focused)?focused.dataset.drinkId:null;
+  const markup=visible.map(({entry,first,second:pair})=>`<article class="table-pairing-card"><h3><button type="button" class="table-pairing-open" data-drink-id="${escapeAttribute(entry.id)}" data-table-primary="${escapeAttribute(primary.id)}" data-table-secondary="${escapeAttribute(second.id)}">${escapeHtml(entry.name)}</button></h3>${[first,pair].map(p=>`<div class="table-pairing-reason"><strong>${escapeHtml(p.name)}</strong><small>Editorial suggestion${entry.pairingReview?.conditional||p.conditional?' · Reference-dependent; confirm bottle or recipe':''}</small><p>${escapeHtml(p.reason||'No specific pairing reason documented.')}</p>${pairingGuidance(entry,p,{includeReferenceNote:false}).map(note=>`<p class="table-pairing-caution">${escapeHtml(note)}</p>`).join('')}</div>`).join('')}</article>`).join('');
+  if(markup!==renderedTablePairingMarkup){deck.innerHTML=markup;renderedTablePairingMarkup=markup;}
+  deck.hidden=visible.length===0;
+  more.hidden=visible.length===0||visible.length>=matches.length;
+  more.textContent=`Show ${Math.min(TABLE_PAIRING_STEP,Math.max(0,matches.length-visible.length))} more (${visible.length}/${matches.length})`;
+  if(activeId&&!focused.isConnected&&!details.hidden&&details.open)([...deck.querySelectorAll('[data-drink-id]')].find(n=>n.dataset.drinkId===activeId)||select).focus({preventScroll:true});
 }
 
 function renderDishExamples(results) {
@@ -2768,6 +2893,7 @@ function openProfile(id, trigger = document.activeElement, {studyTrainingSource=
     state.scrollY = window.scrollY;
     returnId = id;
     returnOrigin = trigger?.matches?.('.supplemental-result-link') ? {kind:'supplemental',product:productNoteJump}
+      : trigger?.matches?.('.table-pairing-open') ? {kind:'table-pairing',dish:state.dish,second:tablePairing?.second}
       : trigger?.matches?.('.dish-example-open') ? {kind:'example',dish:state.dish}
       : trigger?.matches?.('.card-open') ? {kind:'card'}
       : studyTrainingSource ? {kind:'study-training-line',...studyTrainingSource}
@@ -3055,6 +3181,15 @@ function collectionReturnTarget(origin,id) {
     const panel=elements.supplementalProductResults;
     const target=[...panel.querySelectorAll('.supplemental-result-link')].find(node=>node.dataset.drinkId===id&&node.dataset.ingredientNoteJump===origin.product);
     if(target&&!panel.hidden){target.closest('details').open=true;if(usable(target))return target;}
+    return elements.resultCount;
+  }
+  if(origin?.kind==='table-pairing'){
+    const details=document.querySelector('#tablePairing');
+    if(origin.dish===state.dish&&origin.second===tablePairing?.second&&!details.hidden){
+      const exact=byId(details,'.table-pairing-open');
+      if(exact){details.open=true;tablePairing.open=true;if(usable(exact))return exact;}
+      return details.querySelector('#tablePairingSelect');
+    }
     return elements.resultCount;
   }
   if(origin?.kind==='example' && origin.dish===state.dish) {
@@ -3359,6 +3494,8 @@ function hydrateFromUrl({ initial = false } = {}) {
   state.scrollY = Math.max(0, Number(snapshot?.scrollY) || 0);
   returnId = snapshot?.returnId || null;
   returnOrigin = snapshot?.returnOrigin || null;
+  const table=snapshot?.tablePairing;
+  tablePairing=table&&typeof table.primary==='string'&&typeof table.second==='string'&&table.primary===(state.dish||state.pendingDish)&&table.second!==table.primary?{primary:table.primary,second:table.second,open:table.open===true,visible:Math.min(360,Math.max(TABLE_PAIRING_STEP,Math.floor(Number(table.visible)||TABLE_PAIRING_STEP)))}:null;
 }
 
 function palateReturnMatches(origin) {
@@ -3381,6 +3518,7 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
     visible: state.visible, scrollY: state.scrollY, returnId, returnOrigin, selectedId: state.selectedId,
     collectionCheckpoint:Boolean(!state.selectedId && !push && previous?.collectionCheckpoint===true && location.pathname+location.search===url),
     dishLookup:!state.selectedId&&!push&&previous?.dishLookup?.route===url?previous.dishLookup:null,
+    tablePairing:tablePairing?.primary===(state.dish||state.pendingDish)&&(tablePairing.open||tablePairing.second)?{...tablePairing}:null,
     savedGroup: state.scope === 'favorites' ? state.savedGroup : '',
     pairingReturn: !state.selectedId ? (pairingReturn || (!push && previous?.pairingReturn?.dish === (state.pendingDish || state.dish) ? previous.pairingReturn : null)) : null,
     sectionReturn:!state.selectedId?(sectionReturn||(!push&&previous?.sectionReturn?.section===state.menuSection?previous.sectionReturn:null)):null,

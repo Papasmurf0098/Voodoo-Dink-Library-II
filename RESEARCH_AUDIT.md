@@ -1,6 +1,6 @@
 # Current audit status · December 24, 2026 (published)
 
-## Candidate 319 · separate dated IWSC bourbon samples (Dec 25, 2026)
+## Verified 319 · separate dated IWSC bourbon samples (Dec 25, 2026)
 
 [Exact source ledger](audits/independent-bourbon-iwsc-2026-12-25.json). Observations from competition judges, not venue bottle verification; no tasting date, barrel, ingredient or present formulation inferred.
 
