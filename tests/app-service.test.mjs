@@ -1810,3 +1810,31 @@ test('multi-membership menu browse lists each section once, with descriptive act
     await until(()=>ui.win.document.activeElement.dataset.section==='happy-hour');
   }finally{ui.close();}
 });
+
+test('exact product-note searches support targeted practice even without matching ordinary drink profiles',async()=>{
+  const ui=await mount('?q=Caff%C3%A8+Borghetti');
+  try{
+    assert.equal(ui.$('#resultCount').textContent,'0 profiles');
+    const button=ui.$('[data-action="study-start-products"]');
+    assert.equal(button.hidden,false);
+    assert.match(button.textContent,/Study products \(1\)/);
+    button.click();
+    assert.match(ui.$('#studyQuestion').textContent,/Caffè Borghetti/);
+    ui.click('[data-action="study-reveal"]');
+    const answer=ui.$('#studyAnswer');
+    for(const name of ['Hooo Lawd','The Big Lebowski','Turbo Lover Espresso Martini'])assert.match(answer.textContent,new RegExp(name));
+    assert.doesNotMatch(answer.textContent,/Tempus Fugit/);
+    ui.click('[data-action="study-end"]');
+    ui.click('.family-tab[data-family="Wine"]');
+    assert.equal(button.hidden,true);
+    assert.equal(ui.$('#supplementalProductResults').hidden,true);
+  }finally{ui.close();}
+  const named=await mount('?q=Irvine+Vodka');
+  try{
+    assert.match(named.$('[data-action="study-start-products"]').textContent,/\(1\)/);
+    named.click('[data-action="study-start-products"]');
+    assert.match(named.$('#studyQuestion').textContent,/Irvine/);
+    named.click('[data-action="study-reveal"]');
+    assert.doesNotMatch(named.$('#studyAnswer').textContent,/Zing Zang/);
+  }finally{named.close();}
+});

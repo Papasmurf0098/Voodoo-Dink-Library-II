@@ -1264,7 +1264,7 @@ function renderLibrary() {
   searchScopeNotice.hidden = !normalizeText(state.query) || !narrowed;
   searchScopeNotice.querySelector('button').textContent = state.trainingOnly ? 'Search all training sheets' : state.ingredientsOnly ? 'Search all ingredient references' : state.tastingOnly ? 'Search all tasting notes' : 'Search all drinks';
   renderResults({ results, navigationCounts });
-  syncStudySelection(results);
+  syncStudySelection(results,navigationCounts);
   renderDensityControl();
   updateShortcutUI();
   updateFavoriteUI();
@@ -1641,10 +1641,26 @@ function refreshStudyLabels() {
     if(button.textContent!==label)button.textContent=label;
   }
 }
-function syncStudySelection(results) {
+// A distinct named-product search may have zero ordinary profile matches.
+// Reuse the exact eligible note associations instead of collecting unrelated
+// ingredient notes from the matching recipes.
+function productPracticePool(results,navigationCounts) {
+  if(!navigationCounts){
+    navigationCounts=createNavigationCounts();
+    results=getFiltered(navigationCounts);
+  }
+  if(!navigationCounts.supplementalCandidates?.size)return getProductStudyCards(results,{trainingOnly:state.trainingOnly});
+  const selection=new Map();
+  for(const id of navigationCounts.supplementalEligible){
+    const refs=navigationCounts.supplementalCandidates.get(id)||[];
+    if(refs.length)selection.set(id,new Set(refs.map(row=>row.product.id)));
+  }
+  return getProductStudyCards(state.entries.filter(entry=>selection.has(entry.id)),{trainingOnly:state.trainingOnly,referenceSelection:selection});
+}
+function syncStudySelection(results,navigationCounts) {
   const pools={
     tasting:studyPool(results),build:buildStudyPool(results),pairing:pairingStudyPool(results),
-    style:getStyleStudyCards(state.family,state.category),terms:getTermStudyCards(results),products:getProductStudyCards(results,{trainingOnly:state.trainingOnly}),
+    style:getStyleStudyCards(state.family,state.category),terms:getTermStudyCards(results),products:productPracticePool(results,navigationCounts),
   };
   availableStudySelections=Object.fromEntries(Object.entries(pools).map(([mode,pool])=>[mode,{count:pool.length,key:studySelectionKey(pool,mode)}]));
   // Restore only if every queued ID still belongs to this exact eligible
@@ -1685,7 +1701,7 @@ function startStudy(mode = 'tasting') {
     cancelSearch(); state.visible = PAGE_STEP; syncUrl(); renderLibrary();
   }
   if(['terms','products'].includes(mode)&&document.querySelector('[data-action="study-start-'+mode+'"]').disabled){focusSearchResults();return;}
-  const pool = mode === 'style' ? getStyleStudyCards(state.family,state.category) : mode === 'build' ? buildStudyPool() : mode === 'pairing' ? pairingStudyPool() : mode==='terms'?getTermStudyCards(getFiltered()):mode==='products'?getProductStudyCards(getFiltered(),{trainingOnly:state.trainingOnly}):studyPool();
+  const pool = mode === 'style' ? getStyleStudyCards(state.family,state.category) : mode === 'build' ? buildStudyPool() : mode === 'pairing' ? pairingStudyPool() : mode==='terms'?getTermStudyCards(getFiltered()):mode==='products'?productPracticePool():studyPool();
   if (!pool.length) { elements.resultCount.focus({preventScroll:true}); return; }
   const key=studySelectionKey(pool,mode);
   // A visible Resume belongs to that exact old selection. Settling a

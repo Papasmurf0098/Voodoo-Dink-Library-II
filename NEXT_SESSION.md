@@ -1,5 +1,10 @@
 # Voodoo Drink Library II · recursive improvement checkpoint
 
+## Candidate cycle 115 · December 24
+
+PR #43 cycles113–114 main a82823399eb30459b260df38a3194b813ebb20d2, exact tree 7c67c47e5a747392c6ba31f2fd77537efe5e572e, release 4d04b028df43f56809ea9ae4, 428/428 local, CI51709259298 Node22/24 Pages51709450696 success, eleven live paths exact. Cycle115 integrates exact supplemental note search with Study products even if ordinary profile count is zero. Uses the existing eligible note association map, not unrelated notes from a recipe. Caffè Borghetti full name → one card, three examples; Irvine Vodka → one card, no Zing Zang; Endless Bloody Mary ordinary profile selection still two cards. Filter context respected, existing 18-card deck unchanged. Red-to-green and 429/429 full, 44 release hashes, exact matching unchanged catalogs, clean diff; release 8a9021d226537939ccd53e49. Publish after 114 verified Pages and actual narrow menu section/recall QA.
+
+
 ## Candidate cycle 114 · December 24
 
 Cycle113 committed 5693085, 427/427. Actual live 112 Chrome 320×568 Frozen Bourbon Milk Punch service menu-section block height309.3; three 239×44 actions repeated three names already in the paragraph. Removed duplication, each exact section displayed once as a compact descriptive action; flex wraps into two columns when available; scope/date and 44px source link remain. Live 112 exact Happy hour eight → named Return Frozen Bourbon Milk Punch → original search restored; Endless two exact recorded note buttons 107.9/200.8×56.875, Irvine exact focus, producer/distillery/menu only, menu-only text and zero layout issues/short controls. Synthetic exact multi-button focus retained. Cycle114 red→green, 428/428, 44 hashes, unchanged catalogs and clean diff; release 4d04b028df43f56809ea9ae4. Publish grouped 113–114, measure actual 320px product recall/compact block.

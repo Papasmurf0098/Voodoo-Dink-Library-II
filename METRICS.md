@@ -1,5 +1,10 @@
 # Voodoo Drink Library · measured development scorecard
 
+## Cycle 115
+
+Full producer-name lookup now supports named product recall even with zero ordinary profiles; Borghetti 0 drink profiles, one practice card with three exact recipes. Irvine name two to one targeted cards; ordinary Endless selection remains two. 429/429 full tests, exact 44 hashes.
+
+
 ## Cycles 113–114
 
 18 named ingredient-product practice cards, 15 when original training-only; selected Endless two, no duplicate cards across 10+8 batches. Actual 320×568 cycle112 menu block 309.3px and redundant visible labels (each three sections twice): candidate shows each once with descriptive accessible action and flexible wrapping. Actual cycle112 Irvine/Zing Zang buttons 107.9/200.8×56.9, exact Irvine focus, zero measured issues. 428/428 tests, 44 release hashes, no actual user knowledge/rate inferred.

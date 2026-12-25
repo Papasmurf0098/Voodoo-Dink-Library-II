@@ -550,10 +550,10 @@ export function getTermStudyCards(entries){
 }
 
 // One named ingredient per selected set, with exact example source scope.
-export function getProductStudyCards(entries,{trainingOnly=false}={}) {
+export function getProductStudyCards(entries,{trainingOnly=false,referenceSelection=null}={}) {
   const cards=new Map();
   for(const [id,rows] of buildSupplementalRecipeReferences(entries)){
-    const selected=rows.filter(row=>!trainingOnly||row.trainingLine);
+    const selected=rows.filter(row=>(!trainingOnly||row.trainingLine)&&(!referenceSelection||referenceSelection.get(row.recipeId)?.has(id)));
     if(!selected.length)continue;
     const product=selected[0].product;
     cards.set(id,{
