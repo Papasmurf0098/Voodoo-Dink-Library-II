@@ -1,26 +1,45 @@
 # Voodoo Drink Library · measured development scorecard
 
-## Candidate cycle 190 · group spelling discoverability
+## Candidate 196 · comparison search stage accessibility
+Optional one-click scope in explicit additional-review context: Finish52 other eligible candidates, dish intersection4 for PATRÓN/gator, 0 for Ketel/eggs with reversible controls. Preserved existing comparison, query, route, prior profile focus; no primary profile clutter. Three direct and 19 integrated tests pass; actual narrow UI after deployment pending.
+
+
+## Candidate 195 · additive recall continuity
+43→58 legacy compatible exact-signature migration; modern48→58/53→58 old batch/card/queue preserved and additions unique. 58 reference practice cards in six bounded batches. 27 integrated tests pass.
+
+
+## Candidate 194 · second exact panel wave
+53→58 independent references; additional aroma51→53, palate/texture53→58, finish51→53. No inferred missing stages or strength; all 53 prior references exact. Two targeted tests pass.
+
+
+## Candidate cycles 191–193 · additional sensory scope and sustained recall
+48→53 independent references (20→21 Whiskey); actual scoped eligibility aroma51 / palate-texture53 / finish51; full-body matches23→25, medium23→24, body forms34→36. All prior reference rows untouched. 48-ref paused practice appends 5 while preserving prior 38 queued cards; legacy 43 proof appends ten; partial missing finish shown explicitly in comparison. 22 integrated tests + 3 panel checks pass; no primary profile or dish changes. Full final New York 558/558 passes; initial full run exposed only obsolete 48-reference aggregate count, corrected to verified 53 and targeted green. UTC and CI pending combined batch. Next exact sources for Don Julio 1942, Tobalá and three gin panel entries documented in BACKLOG.md.
+
+
+PR67 rounds 185–190 LIVE: main 62d41c54fc5298879ccd6f015a144209b4751fb6 exact tree b4b5c431462f3d9fad47b6db42e654e9eea414ff, runtime 761694e89e0bed6a166360ef. Full immutable186 548/548; combined New York and UTC 554/554, CI51750325777 Node22/24 success, Pages51750675217 build/deploy/report success; 16 exact public assets. 360 stored/359 distinct profiles,56 listed/59 stored dishes,774 active pairings,48 additional references (20 Whiskey),25 original sheets/237 exact source lines,44 release hashes. Seven newly covered brunch mains each 3–4 individually scoped suggestions, 25 total (all 749 old exact), and 4 old brunch records rechecked with item histories; no other prior beverage/food facts changed. Actual 320×568/200% CSS viewport: service dropdown Any56,Brunch11,Lunch45,Dinner45,Dessert5, client/scroll189/189, height64 width191px. Brunch Benedicts3; Dinner+Benedicts0 with Clear dish search45 and Show all services3 buttons each 97.2px height; clear service restores 3 while retaining words and active dish unchanged. Crawfish Benedict3, selected menu details include one side choice; practice evidence expanded links 78.4px high, 217px wide, 28px font, three distinct dish-specific labels, no measured issues/short targets, no heat-relief claim. Inspect profile / Back restored revealed answer and exact focus. Banana French Toast Sticks3 (Abita Root Beer, Acqua Panna and S.Pellegrino), Po Boys4. Original Fried Oyster Po’ Boy practice evidence links previously measured17px; now actual 78.4/117.6px high with 28px text and combined role, zero measured issues/short targets. No physical iPhone, VoiceOver, native touch, installed disconnection or actual venue bottle verification.
+
+
+## Deployed cycle 190 · group spelling discoverability
 Benedicts 0→3, Po Boys/Poboys 0→4, specific shrimp group name 1; exact aliases and false-fragment guards preserved. 73 related tests pass.
 
 
-## Candidate cycle 189 · accuracy across prior brunch dishes
+## Deployed cycle 189 · accuracy across prior brunch dishes
 Four rechecked prior records, three component clarifications and one confirmation only. Common Benedict side choice now consistent across all three. Item-level history retained; zero relationship or beverage changes. 71 integrated tests pass.
 
 
-## Candidate cycle 188 · zero-result dish recovery
+## Deployed cycle 188 · zero-result dish recovery
 Previously no actionable help for a plain no-match lookup; now one action with prospective counts, preserves other constraints. Measured synthetic cases Dinner/Benedict0→3, Wine-only Crawfish0→1, invalid query0→11, multi-constraint reset0→56. 13 related tests pass.
 
 
-## Candidate cycle 187 · one-tap service scope
+## Deployed cycle 187 · one-tap service scope
 Before typing a service word was required to narrow 56 dishes; now native selection (Brunch11/Lunch45/Dinner45/Dessert5), supports query+matching count. No drink filter/route mutation until dish selected. Two new and 11 combined targeted tests pass, actual phone-width after publication pending.
 
 
-## Candidate cycle 186 · brunch coverage
+## Deployed cycle 186 · brunch coverage
 7 menu-listed mains; Brunch4→11, listed49→56, 25 new editorial suggestions (749→774), all prior exact. Two sweet/spicy dishes each three alcohol-free alternatives. 360 stored/359 distinct, no changed tasting or strength facts. New tests confirm exact IDs/options and study/inspection return; broad maple match adds one explicitly incidental pairing, not sensory evidence.
 
 
-## Candidate cycle 185 · study evidence usability
+## Deployed cycle 185 · study evidence usability
 Live184 before: three visible evidence links at 17px hit height (128/106/164px widths) on 320×568, 200% CSS root text. Candidate sets min44px, wraps links, scales source text. 30 targeted tests passed; actual after measurement pending publication. Full New York candidate check 545/545, git diff check and all 44 release asset hashes clean; same catalog copies. UTC/full CI and published measurement pending combined release. Brunch expansion preflight in BACKLOG.md confirms seven omitted dishes and research boundaries.
 
 

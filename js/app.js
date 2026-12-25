@@ -1039,6 +1039,15 @@ function handleClick(event) {
       renderCompareResults(input.value);
       rememberProfilePosition();
     }
+  } else if (action === 'compare-reference-scope') {
+    const results=elements.profilePanel.querySelector('#compareResults');
+    const input=elements.profilePanel.querySelector('#compareSearch');
+    const stage=comparisonReferenceStage();
+    if(results&&input&&stage&&actionTarget.isConnected&&!actionTarget.hidden&&!compareComposing.has(input)){
+      results.dataset.referenceScope=results.dataset.referenceScope===stage?'':stage;
+      renderCompareResults(input.value);
+      rememberProfilePosition();
+    }
   } else if (action === 'compare-more') {
     expandCompareResults();
   } else if (action === 'compare-open-profile') {
@@ -1777,10 +1786,10 @@ function migrateAdditiveTermCheckpoint(value,pool,key){
 
 // Modern snapshots prove that a newly eligible reference was absent from
 // the old public catalog and that the user's filter/scope did not change.
-// For the legacy all-corpus snapshot only, the precise five added review IDs
-// are known. Recompute the old source fingerprint in both paths: any changed,
+// For the legacy all-corpus snapshot only, the precise post-legacy added
+// review IDs are known. Recompute the old source fingerprint in both paths: any changed,
 // removed or unrelated old reference blocks migration rather than faking it.
-const ADDED_REFERENCE_IDS_179=new Set(['del-maguey-chichicapa','del-maguey-vida','casamigos-reposado','casamigos-anejo','fernet-branca']);
+const ADDED_REFERENCE_IDS_SINCE_LEGACY=new Set(['del-maguey-chichicapa','del-maguey-vida','casamigos-reposado','casamigos-anejo','fernet-branca','few-straight-bourbon','patron-silver','grey-goose-vodka','svedka-vodka','ketel-one-vodka','don-julio-1942','del-maguey-tobala','plymouth-gin','hendricks-gin','the-botanist-islay-dry-gin']);
 function migrateAdditiveReferenceCheckpoint(value,pool,key){
   if(!validStudyCheckpoint(value)||value.key===key||!additionalTastingSelected()||state.pendingDish||!pool.length)return null;
   const current=referenceCheckpointMeta();
@@ -1795,7 +1804,7 @@ function migrateAdditiveReferenceCheckpoint(value,pool,key){
     // A legacy snapshot has no filter fingerprint; only the unfiltered
     // reference scope is recoverable by the exact known additive wave.
     if(state.family!=='All'||state.category!=='All'||state.scope!=='all'||normalizeText(state.query)||state.dish||state.flavor||state.menu||state.menuSection||state.strengthScope||state.confidence!=='All'||state.pairingsOnly||state.caveatsOnly)return null;
-    isNew=card=>ADDED_REFERENCE_IDS_179.has(card.id);
+    isNew=card=>ADDED_REFERENCE_IDS_SINCE_LEGACY.has(card.id);
   }
   const oldPool=pool.filter(card=>!isNew(card)),newCards=pool.filter(isNew);
   if(!newCards.length||!oldPool.length)return null;
@@ -2577,6 +2586,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
     if (typeof position.compareQuery==='string') {
       compareSearch.value=position.compareQuery.slice(0,240);
       elements.profilePanel.querySelector('#compareResults').dataset.dishScope=position.compareDishScope||'';
+      elements.profilePanel.querySelector('#compareResults').dataset.referenceScope=position.compareReferenceScope||'';
       renderCompareResults(compareSearch.value,{visible:position.compareVisible});
     }
     elements.profilePanel.querySelector('.profile-scroll').scrollTop = position.profileScroll || 0;
@@ -2950,6 +2960,7 @@ function rememberProfilePosition(trigger) {
     compareOpen:Boolean(compare?.open), compareQuery:choices?.dataset.query?.slice(0,240) || '',
     compareVisible:Number(choices?.dataset.visible)||COMPARE_STEP,
     compareDishScope:choices?.dataset.dishScope||'',
+    compareReferenceScope:choices?.dataset.referenceScope||'',
     compareId:output && !output.hidden ? output.dataset.compareId || '' : '',
     compareDish:output && !output.hidden ? output.dataset.compareDish || 'library' : 'library',
     compareTrainingOpen:Boolean(output && !output.hidden && output.querySelector('#compareTraining')?.open),
@@ -3007,6 +3018,7 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
     compareQuery: previous?.selectedId === state.selectedId ? previous?.compareQuery || '' : '',
     compareVisible: previous?.selectedId === state.selectedId ? previous?.compareVisible || COMPARE_STEP : COMPARE_STEP,
     compareDishScope: previous?.selectedId === state.selectedId ? previous?.compareDishScope || '' : '',
+    compareReferenceScope: previous?.selectedId === state.selectedId ? previous?.compareReferenceScope || '' : '',
     compareId: previous?.selectedId === state.selectedId ? previous?.compareId || '' : '',
     compareDish: previous?.selectedId === state.selectedId ? previous?.compareDish || 'library' : 'library',
     compareTrainingOpen: previous?.selectedId === state.selectedId ? Boolean(previous?.compareTrainingOpen) : false,
@@ -3065,6 +3077,34 @@ function comparisonDishCandidateContext(origin,choice=currentComparisonDishChoic
   const entries=dish?state.entries.filter(item=>item.id!==origin.id&&!item.duplicateOf&&item.pairings?.restaurant?.some(pair=>pair.dishId===dish.id)):[];
   return {dish,entries};
 }
+// Only an expressly selected additional-review corpus can activate this
+// candidate filter. The stage itself is public route context, not a new
+// preference, and partial references must actually contain that stage.
+function comparisonReferenceStage(){
+  return additionalTastingSelected()?state.tastingStage:'';
+}
+function hasComparisonReferenceStage(entry,stage){
+  return Boolean(stage&&getIndependentTastingReference(entry)&&tastingMatchLines(entry,'',stage).length);
+}
+function comparisonReferenceCandidates(origin,stage,pool=state.entries){
+  return stage?pool.filter(entry=>entry.id!==origin.id&&!entry.duplicateOf&&hasComparisonReferenceStage(entry,stage)):[];
+}
+function syncCompareReferenceScopeControl(results,origin,context,scoped){
+  const stage=comparisonReferenceStage();
+  const all=comparisonReferenceCandidates(origin,stage);
+  const available=Boolean(stage&&all.length);
+  const active=available&&results.dataset.referenceScope===stage;
+  if(!active)results.dataset.referenceScope='';
+  const entries=scoped?comparisonReferenceCandidates(origin,stage,context.entries):all;
+  const button=elements.profilePanel.querySelector('[data-action="compare-reference-scope"]');
+  if(button){
+    button.hidden=!available;
+    button.setAttribute('aria-pressed',String(active));
+    const label=stage?stage+' ('+entries.length+')':'Additional references';
+    if(button.textContent!==label)button.textContent=label;
+  }
+  return {stage,active,entries};
+}
 function syncCompareDishScopeControl(results,context) {
   const button=elements.profilePanel.querySelector('[data-action="compare-dish-scope"]');
   const available=Boolean(context.dish&&context.entries.length);
@@ -3073,7 +3113,10 @@ function syncCompareDishScopeControl(results,context) {
   if(button){
     button.hidden=!available;
     button.setAttribute('aria-pressed',String(active));
-    const label=context.dish?'Dish matches: '+context.dish.name+' ('+context.entries.length+')':'Dish matches';
+    const stage=comparisonReferenceStage();
+    const stageScoped=stage&&results.dataset.referenceScope===stage;
+    const count=stageScoped?context.entries.filter(entry=>hasComparisonReferenceStage(entry,stage)).length:context.entries.length;
+    const label=context.dish?'Dish matches: '+context.dish.name+' ('+count+')':'Dish matches';
     if(button.textContent!==label)button.textContent=label;
   }
   return active;
@@ -3085,11 +3128,12 @@ function refreshCompareCandidateScope({followChoice=false}={}){
   const results=elements.profilePanel.querySelector('#compareResults');
   const input=elements.profilePanel.querySelector('#compareSearch');
   if(!origin||!results||!input)return;
-  const previous=results.dataset.dishScope||'';
+  const previous=results.dataset.dishScope||'',previousReference=results.dataset.referenceScope||'';
   const context=comparisonDishCandidateContext(origin);
   if(followChoice&&previous)results.dataset.dishScope=context.dish&&context.entries.length?context.dish.id:'';
-  syncCompareDishScopeControl(results,context);
-  if(previous!==(results.dataset.dishScope||'')){
+  const scoped=syncCompareDishScopeControl(results,context);
+  syncCompareReferenceScopeControl(results,origin,context,scoped);
+  if(previous!==(results.dataset.dishScope||'')||previousReference!==(results.dataset.referenceScope||'')){
     // A dish selector cannot commit text still being composed in the
     // separate comparison search field.
     renderCompareResults(results.dataset.query||'');
@@ -3098,12 +3142,14 @@ function refreshCompareCandidateScope({followChoice=false}={}){
 }
 function compareMarkup(entry, related) {
   const context=comparisonDishCandidateContext(entry,'library');
+  const stage=comparisonReferenceStage(),referenceCandidates=comparisonReferenceCandidates(entry,stage);
   return `<details id="profileCompare" class="comparison-panel" tabindex="-1">
     <summary>Compare with another drink ${icon('chevron-down')}</summary>
     <p class="comparison-hint">Compare the documented tasting and strength references, not measured venue pours.</p>
     <label for="compareSearch">Find a second drink by name, producer, alias or category</label>
     <input type="search" class="select-control comparison-search" id="compareSearch" maxlength="240" placeholder="Name, producer or category" autocomplete="off" />
     <button type="button" class="text-button compare-dish-scope" data-action="compare-dish-scope" aria-pressed="false" aria-controls="compareResults"${context.dish&&context.entries.length?'':' hidden'}>${context.dish?escapeHtml('Dish matches: '+context.dish.name+' ('+context.entries.length+')'):'Dish matches'}</button>
+    <button type="button" class="text-button compare-reference-scope" data-action="compare-reference-scope" aria-pressed="false" aria-controls="compareResults"${stage&&referenceCandidates.length?'':' hidden'}>${escapeHtml(stage?stage+' ('+referenceCandidates.length+')':'Additional references')}</button>
     <p id="compareStatus" role="status" aria-live="polite" class="comparison-hint">${related.length ? 'Related references to compare' : `No closely related ${escapeHtml(entry.family)} reference. Search for another drink.`}</p>
     <div id="compareResults" class="compare-results" data-query="" data-visible="${Math.min(related.length,6)}">${compareChoices(related.filter(item => item.id !== entry.id).slice(0, 6),entry)}</div>
     <button type="button" class="text-button compare-more" data-action="compare-more" hidden>Show more matches</button>
@@ -3120,11 +3166,13 @@ function renderCompareResults(query,{visible=COMPARE_STEP,append=false}={}) {
   const normalized = normalizeText(query);
   const context=comparisonDishCandidateContext(origin);
   const scoped=syncCompareDishScopeControl(results,context);
+  const reference=syncCompareReferenceScopeControl(results,origin,context,scoped);
   const previous=Number(results.dataset.visible)||0;
-  const same=results.dataset.query===query&&results.dataset.renderedDishScope===results.dataset.dishScope;
+  const same=results.dataset.query===query&&results.dataset.renderedDishScope===results.dataset.dishScope&&results.dataset.renderedReferenceScope===results.dataset.referenceScope;
   results.dataset.query=query;
   results.dataset.renderedDishScope=results.dataset.dishScope;
-  if (!normalized&&!scoped) {
+  results.dataset.renderedReferenceScope=results.dataset.referenceScope;
+  if (!normalized&&!scoped&&!reference.active) {
     const related = getRelated(state.entries, origin, 6);
     results.innerHTML = compareChoices(related,origin);
     results.dataset.visible=String(related.length);
@@ -3132,14 +3180,19 @@ function renderCompareResults(query,{visible=COMPARE_STEP,append=false}={}) {
     more.hidden=true;
     return;
   }
-  const pool=scoped?context.entries:state.entries;
+  const pool=reference.active?reference.entries:scoped?context.entries:state.entries;
   const matches=normalized?searchComparison(pool,origin.id,query):[...pool].sort((a,b)=>a.name.localeCompare(b.name));
   const count=Math.min(matches.length,Math.max(COMPARE_STEP,Math.trunc(Number(visible))||COMPARE_STEP));
   if (append && same && previous===results.children.length && previous<count) {
     results.insertAdjacentHTML('beforeend',compareChoices(matches.slice(previous,count)));
   } else results.innerHTML=compareChoices(matches.slice(0,count));
   results.dataset.visible=String(count);
-  status.textContent = scoped
+  if(reference.active){
+    const restriction=scoped?`reviewed suggestions for ${context.dish.name} with ${reference.stage}`:`matches with ${reference.stage}`;
+    status.textContent=matches.length?`${count} of ${matches.length} ${restriction}`
+      :scoped?`No matching drink for ${context.dish.name} with ${reference.stage}. Turn off a candidate scope to widen.`
+        :`No matching drink with ${reference.stage}. Turn off the additional reference scope to search all drinks.`;
+  }else status.textContent = scoped
     ? matches.length?`${count} of ${matches.length} reviewed suggestions for ${context.dish.name}`:`No matching drink for ${context.dish.name}. Turn off Dish matches to search all drinks.`
     : matches.length ? `${count} of ${matches.length} matches` : 'No matching drink. Try another name, producer or category.';
   more.hidden=count>=matches.length;
@@ -3402,14 +3455,15 @@ function comparisonIndependentTastingMarkup(entries) {
   if(!refs.some(Boolean))return '';
   const stage=selectedReviewStage();
   const prioritized=refs.map((ref,i)=>prioritizeReviewStage(entries[i],ref,stage));
-  const stageLabel=prioritized.some((ref,i)=>ref!==refs[i])?stage.slice('Additional '.length):'';
+  const requestedStage=stage?stage.slice('Additional '.length):'';
+  const stageLabel=prioritized.some((ref,i)=>ref!==refs[i])?requestedStage:'';
   const allRecorded=refs.every((ref,i)=>!ref||prioritized[i]!==ref);
   return `<section id="compareIndependentTasting" class="compare-independent-tasting" aria-labelledby="compareIndependentTastingTitle">
     <h4 id="compareIndependentTastingTitle" tabindex="-1">Additional independent tastings</h4>
     <button type="button" class="text-button compare-return-overview" data-action="compare-return-tasting" aria-controls="compareHeading">Back to comparison top ↑</button>
     <p class="service-scope">Separate sample references, not confirmation of current venue bottles.</p>
     ${stageLabel?`<p class="service-scope">${escapeHtml(stageLabel[0].toUpperCase()+stageLabel.slice(1))} shown first${allRecorded?'':' where recorded'}; all recorded review notes follow.</p>`: ''}
-    <div class="compare-columns">${entries.map((entry,i)=>`<article><h5>${escapeHtml(entry.name)}</h5>${prioritized[i]?independentTastingBody(entry,prioritized[i],false):'<p class="service-scope">No additional independent tasting reference in this library.</p>'}</article>`).join('')}</div>
+    <div class="compare-columns">${entries.map((entry,i)=>`<article><h5>${escapeHtml(entry.name)}</h5>${refs[i]&&requestedStage&&prioritized[i]===refs[i]?`<p class="service-scope">${escapeHtml(requestedStage[0].toUpperCase()+requestedStage.slice(1))} not separately recorded in this review.</p>`:''}${prioritized[i]?independentTastingBody(entry,prioritized[i],false):'<p class="service-scope">No additional independent tasting reference in this library.</p>'}</article>`).join('')}</div>
   </section>`;
 }
 

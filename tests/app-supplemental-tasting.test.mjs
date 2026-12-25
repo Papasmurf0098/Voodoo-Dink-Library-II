@@ -25,7 +25,9 @@ test('exact supplemental references distinguish tasting date, publication date a
  }
  assert.match(getIndependentTastingReference(catalog.find(e=>e.id===cases[0][0])).sourceUrl,/Rare-Casks-12-Year-Old-Rum/);
  assert.equal(getIndependentTastingReference({...catalog.find(e=>e.id===cases[0][0]),name:'Appleton Estate 12 Year Old Rare Blend'}),null);
- assert.equal(getIndependentTastingReference(catalog.find(e=>e.id==='don-julio-1942')),null);
+ const donJulio=catalog.find(e=>e.id==='don-julio-1942');
+ assert.match(getIndependentTastingReference(donJulio).dateLabel,/Fall 2025.*sample date and proof not stated/);
+ assert.equal(getIndependentTastingReference({...donJulio,name:'Don Julio 1942 special edition'}),null);
 });
 test('supplemental exact Teremana references keep primary notes and two comparison samples distinct',async()=>{
  const ui=await mount('?drink=teremana-blanco');

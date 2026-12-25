@@ -10,7 +10,7 @@ const food=JSON.parse(readFileSync(new URL('data/food.json',root),'utf8')).dishe
 const base={query:'',family:'All',category:'All',confidence:'All',scope:'all',favorites:new Set(),recent:[],dish:'',flavor:'',menu:'',tastingOnly:true,tastingStage:'Additional references'};
 test('additional reference search is an explicit corpus with exact identity, note word-prefix matching and legacy counts intact',()=>{
  const refs=entries.filter(getIndependentTastingReference);
- assert.equal(refs.length,48);
+ assert.equal(refs.length,58);
  assert.deepEqual(filterCatalog(entries,base).map(e=>e.id),refs.map(e=>e.id));
  assert.deepEqual(filterCatalog(entries,{...base,query:'chicory'}).map(e=>e.id),['appleton-estate-12-year-old-rare-casks']);
  assert.deepEqual(filterCatalog(entries,{...base,query:'lemon oil'}).map(e=>e.id),['teremana-blanco']);

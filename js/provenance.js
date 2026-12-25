@@ -49,6 +49,96 @@ export function reviewStatusLabel(status) {
 // they do not establish the current formulation or venue pour. No generic
 // brand or other expression may inherit the notes.
 const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
+  'don-julio-1942': {
+    family:'Spirit', name:'Don Julio 1942', sampleYear:null, dateLabel:'Fall 2025 competition report · sample date and proof not stated', checkedAt:'2026-12-25',
+    sourceName:'NY International Spirits Competition trade panel',
+    sourceUrl:'https://read.epgmediallc.com/beverage-dynamics-fall-2025/0844531001757448488/article/tequila-review',
+    rows:[
+      {stage:'Texture / palate',line:'Velvety coating sensation, with tropical fruit and dark cocoa nuances.'},
+      {stage:'Aroma',line:'Caramelized agave, with cinnamon and vanilla accents.'},
+      {stage:'Finish',line:'Soft, smooth vanilla and oak close.'},
+    ],
+  },
+  'del-maguey-tobala': {
+    family:'Spirit', name:'Del Maguey Tobalá', sampleYear:null, dateLabel:'Fall 2025 competition report · sample date and proof not stated', checkedAt:'2026-12-25',
+    sourceName:'NY International Spirits Competition trade panel',
+    sourceUrl:'https://read.epgmediallc.com/beverage-dynamics-fall-2025/0844531001757448488/article/tequila-review',
+    rows:[
+      {stage:'Texture / palate',line:'Silky texture, tropical fruit and a peppery accent.'},
+      {stage:'Aroma',line:'Earthy smoke intertwined with fruit.'},
+      {stage:'Finish',line:'Long, smoky close with gentle sweet-fruit impressions.'},
+    ],
+  },
+  'plymouth-gin': {
+    family:'Spirit', name:'Plymouth Gin', sampleYear:null, dateLabel:'May 12, 2026 blind panel report · neat sample; proof not stated', checkedAt:'2026-12-25',
+    sourceName:'Bon Appétit tasting panel',
+    sourceUrl:'https://www.bonappetit.com/story/best-gin',
+    rows:[
+      {stage:'Palate',line:'Herbal and savory balance with citrus peel, light pepper and an earthy mineral impression.'},
+    ],
+  },
+  'hendricks-gin': {
+    family:'Spirit', name:"Hendrick's Gin", sampleYear:null, dateLabel:'May 12, 2026 blind panel report · neat sample; proof not stated', checkedAt:'2026-12-25',
+    sourceName:'Bon Appétit tasting panel',
+    sourceUrl:'https://www.bonappetit.com/story/best-gin',
+    rows:[
+      {stage:'Palate',line:'The panel noted sweetness reminiscent of orange candy.'},
+    ],
+  },
+  'the-botanist-islay-dry-gin': {
+    family:'Spirit', name:'The Botanist Islay Dry Gin', sampleYear:null, dateLabel:'May 12, 2026 blind panel report · neat sample; proof not stated', checkedAt:'2026-12-25',
+    sourceName:'Bon Appétit tasting panel',
+    sourceUrl:'https://www.bonappetit.com/story/best-gin',
+    rows:[
+      {stage:'Palate',line:'Distinct lemon flavor; some panellists perceived astringency.'},
+    ],
+  },
+  'few-straight-bourbon': {
+    family:'Whiskey', name:'FEW Straight Bourbon', sampleYear:'2025', dateLabel:'July 16, 2025 · 46.5% standard bourbon sample', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/FEW-Straight-Bourbon-Whiskey-USA-93-Proof-08-02-2025.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Velvety, dry medium-to-full body.'},
+      {stage:'Finish',line:'Silky medium-long close; caramel, tea, toasted hazelnuts and dried plum.'},
+      {stage:'Aroma',line:'Raisins, sweet almond, coriander and praline impressions.'},
+    ],
+  },
+  'patron-silver': {
+    family:'Spirit', name:'PATRÓN Silver', sampleYear:null, dateLabel:'May 16, 2025 panel report · room-temperature sample; proof not stated', checkedAt:'2026-12-25',
+    sourceName:'Bon Appétit tasting panel',
+    sourceUrl:'https://www.bonappetit.com/story/best-tequila-taste-test',
+    rows:[
+      {stage:'Texture / palate',line:'Gentle, velvety palate; mint, mellow citrus and pepper-like warmth.'},
+      {stage:'Finish',line:'Brief, clean close.'},
+    ],
+  },
+  'grey-goose-vodka': {
+    family:'Spirit', name:'Grey Goose Vodka', sampleYear:null, updatedAt:'2026-12-08', dateLabel:'Report first published May 2024; updated December 8, 2026 · chilled sample; proof not stated', checkedAt:'2026-12-25',
+    sourceName:'Bon Appétit tasting panel',
+    sourceUrl:'https://www.bonappetit.com/story/best-vodka-taste-test',
+    rows:[
+      {stage:'Texture / palate',line:'Soft, velvety texture and a melon-like sake impression when tasted plain and chilled.'},
+      {stage:'Aroma',line:'The plain chilled sample had a solvent-like aroma to the panel.'},
+    ],
+  },
+  'svedka-vodka': {
+    family:'Spirit', name:'SVEDKA Vodka', sampleYear:null, updatedAt:'2026-12-08', dateLabel:'Report first published May 2024; updated December 8, 2026 · chilled sample, formulation unconfirmed; proof not stated', checkedAt:'2026-12-25',
+    sourceName:'Bon Appétit tasting panel',
+    sourceUrl:'https://www.bonappetit.com/story/best-vodka-taste-test',
+    rows:[
+      {stage:'Texture / palate',line:'Full body with buttery, mild texture and little perceived alcohol burn.'},
+      {stage:'Aroma',line:'Creamy butter-like impression.'},
+    ],
+  },
+  'ketel-one-vodka': {
+    family:'Spirit', name:'Ketel One Vodka', sampleYear:null, updatedAt:'2026-12-08', dateLabel:'Report first published May 2024; updated December 8, 2026 · chilled sample; proof not stated', checkedAt:'2026-12-25',
+    sourceName:'Bon Appétit tasting panel',
+    sourceUrl:'https://www.bonappetit.com/story/best-vodka-taste-test',
+    rows:[
+      {stage:'Palate',line:'Dominant pepper impression in the panel tasting.'},
+      {stage:'Finish',line:'Long, somewhat harsh close.'},
+    ],
+  },
   'del-maguey-chichicapa': {
     family:'Spirit', name:'Del Maguey Chichicapa', sampleYear:'2026', dateLabel:'May 29, 2026 · 48% reference sample', checkedAt:'2026-12-25',
     sourceName:'Beverage Testing Institute',
