@@ -1,4 +1,4 @@
-import { FAMILY_ORDER, COCKTAIL_MENU_SECTIONS, FLAVOR_FILTERS, getCategories, canonicalCategory, DEFAULT_SORT, SORT_OPTIONS, STRENGTH_SCOPES, TRAINING_FIELDS, TASTING_SEARCH_SCOPES } from './catalog.js';
+import { FAMILY_ORDER, BEVERAGE_MENU_SECTIONS, FLAVOR_FILTERS, getCategories, canonicalCategory, DEFAULT_SORT, SORT_OPTIONS, STRENGTH_SCOPES, TRAINING_FIELDS, TASTING_SEARCH_SCOPES } from './catalog.js';
 
 export const FILTER_DEFAULTS = Object.freeze({
   query: '', family: 'All', category: 'All', confidence: 'All',
@@ -35,7 +35,7 @@ export function readRoute(search, entries, food, defaultSort = DEFAULT_SORT) {
     ...resolveDishRoute(params.get('dish'),food),
     flavor: Object.hasOwn(FLAVOR_FILTERS, params.get('flavor')) ? params.get('flavor') : '',
     menu: ['listed', 'not-found'].includes(params.get('menu')) ? params.get('menu') : '',
-    menuSection: Object.hasOwn(COCKTAIL_MENU_SECTIONS,params.get('menuSection')) ? params.get('menuSection') : '',
+    menuSection: Object.hasOwn(BEVERAGE_MENU_SECTIONS,params.get('menuSection')) ? params.get('menuSection') : '',
     strengthScope: Object.hasOwn(STRENGTH_SCOPES, params.get('strength')) ? params.get('strength') : '',
     trainingOnly: params.get('training') === '1',
     ingredientsOnly: params.get('training') !== '1' && params.get('ingredients') === '1',

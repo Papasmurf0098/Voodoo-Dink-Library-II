@@ -1,0 +1,64 @@
+{
+  "checkedAt": "2026-12-25",
+  "sourceUrl": "https://voodoobayou.com/menu/",
+  "locationUrl": "https://voodoobayou.com/palmbeachgardens/",
+  "sourceSection": "Wine List / Weekly Wine Special",
+  "scope": "Selected bottles explicitly marked Monday Special; not confirmation of current service, price, actual vintage, individual pour or stock. All unmarked wines excluded.",
+  "members": [
+    {
+      "id": "beeker",
+      "menuName": "Seeker",
+      "listedProgram": "Monday Special"
+    },
+    {
+      "id": "meiomi",
+      "menuName": "Meiomi",
+      "listedProgram": "Monday Special"
+    },
+    {
+      "id": "sterling-vintners",
+      "menuName": "Sterling Vintners",
+      "listedProgram": "Monday Special"
+    },
+    {
+      "id": "boneshaker",
+      "menuName": "Boneshaker",
+      "listedProgram": "Monday Special"
+    },
+    {
+      "id": "thomas-schmitt",
+      "menuName": "Thomas Schmitt",
+      "listedProgram": "Monday Special"
+    },
+    {
+      "id": "fleurs-de-prairie",
+      "menuName": "Fleurs De Prairie",
+      "listedProgram": "Monday Special"
+    },
+    {
+      "id": "proverb",
+      "menuName": "Proverb",
+      "listedProgram": "Monday Special"
+    },
+    {
+      "id": "chalk-hill",
+      "menuName": "Chalk Hill",
+      "listedProgram": "Monday Special"
+    },
+    {
+      "id": "barone-fini",
+      "menuName": "Barone Fini",
+      "listedProgram": "Monday Special"
+    },
+    {
+      "id": "opera-prima",
+      "menuName": "Opera Prima",
+      "listedProgram": "Monday Special"
+    },
+    {
+      "id": "moet-chandon",
+      "menuName": "Moet & Chandon",
+      "listedProgram": "Monday Special"
+    }
+  ]
+}

@@ -35,6 +35,19 @@ export function getCocktailMenuSections(entry) {
   return Object.keys(COCKTAIL_MENU_SECTIONS).filter(key=>MENU_SECTION_IDS[key].includes(entry.id));
 }
 
+// The location-linked wine list explicitly marks these eleven IDs. This
+// is the named bottle program, not all wines or verified stock/vintage.
+export const WINE_SPECIAL_CHECKED_AT='2026-12-25';
+const MONDAY_WINE_IDS=new Set(['beeker','meiomi','sterling-vintners','boneshaker','thomas-schmitt','fleurs-de-prairie','proverb','chalk-hill','barone-fini','opera-prima','moet-chandon']);
+export const BEVERAGE_MENU_SECTIONS=Object.freeze({...COCKTAIL_MENU_SECTIONS,'monday-wines':'Monday wine special'});
+export const BEVERAGE_SERVICE_WINDOWS=Object.freeze({...COCKTAIL_SERVICE_WINDOWS,'monday-wines':'Monday wine special: selected bottles explicitly marked in the retrieved wine list.'});
+export const beverageMenuSectionFamily=key=>key==='monday-wines'?'Wine':Object.hasOwn(COCKTAIL_MENU_SECTIONS,key)?'Cocktail':'';
+export const beverageMenuSectionServiceCheckedAt=key=>key==='monday-wines'?WINE_SPECIAL_CHECKED_AT:COCKTAIL_SERVICE_WINDOWS_CHECKED_AT;
+export function getBeverageMenuSections(entry) {
+  if(entry?.family==='Wine'&&entry.menu?.status==='listed'&&!entry.duplicateOf&&MONDAY_WINE_IDS.has(entry.id))return ['monday-wines'];
+  return getCocktailMenuSections(entry);
+}
+
 export const TRAINING_FIELDS = Object.freeze({ingredients:'Ingredients',build:'Build / batch',ice:'Ice / method',presentation:'Glass / garnish'});
 export const TASTING_STAGES = Object.freeze(['Palate','Aroma','Body','Finish']);
 export const ADDITIONAL_TASTING_SCOPE='Additional references';
@@ -736,7 +749,7 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
     const menuMatches=!state.menu||entry.menu?.status===state.menu;
     // Predict only alternatives that satisfy every other filter.
     if(!menuMatches&&(!navigationCounts?.menuStatuses||!familyMatches||!categoryMatches||!dishMatches||!flavorMatches))return false;
-    const sectionKeys=(state.menuSection||navigationCounts?.menuSections)?getCocktailMenuSections(entry):[];
+    const sectionKeys=(state.menuSection||navigationCounts?.menuSections)?getBeverageMenuSections(entry):[];
     const sectionMatches=!state.menuSection||sectionKeys.includes(state.menuSection);
     if(!sectionMatches&&(!navigationCounts?.menuSections||!familyMatches||!categoryMatches||!dishMatches))return false;
     const strengthConflict=Boolean((state.strengthScope==='menu-strength-conflict'||navigationCounts?.strengths)&&recordedStrengthConflict(entry));
