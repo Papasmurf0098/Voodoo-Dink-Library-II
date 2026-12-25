@@ -50,22 +50,22 @@ test('additional and primary tasting practice retain distinct paused checkpoints
   select(next,'');assert.match(next.$(start).textContent,/Resume tasting/);
  }finally{next.close();}
 });
-test('all 90 additional tasting references remain eligible in unique bounded rounds without recordings of performance',async()=>{
+test('all 95 additional tasting references remain eligible in unique bounded rounds without recordings of performance',async()=>{
  const ui=await mount('?tasting=1&tastingStage=Additional+references');
  try{
-  assert.equal(ui.$(start).textContent,'Study additional references (90)');
+  assert.equal(ui.$(start).textContent,'Study additional references (95)');
   const seen=new Set(),before=JSON.stringify(ui.win.localStorage);
   ui.click(start);
-  for(const length of [10,10,10,10,10,10,10,10,10]){
+  for(const length of [10,10,10,10,10,10,10,10,10,5]){
    for(let i=0;i<length;i++){
     const name=ui.$('#studyQuestion').textContent;assert.ok(!seen.has(name),name);seen.add(name);
     assert.match(ui.$('#studyProgress').textContent,new RegExp((i+1)+' of '+length));
     ui.click(reveal);assert.match(ui.$('#studyAnswer').textContent,/Additional independent tasting/);
     ui.click('[data-action="study-next"]');
    }
-   if(seen.size<90)ui.click('[data-action="study-continue"]');
+   if(seen.size<95)ui.click('[data-action="study-continue"]');
   }
-  assert.equal(seen.size,90);assert.equal(ui.$('[data-action="study-continue"]'),null);
+  assert.equal(seen.size,95);assert.equal(ui.$('[data-action="study-continue"]'),null);
   assert.equal(JSON.stringify(ui.win.localStorage),before);
  }finally{ui.close();}
 });

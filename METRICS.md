@@ -1,9 +1,15 @@
 # Voodoo Drink Library · current verified scorecard
 
-## Candidate 252 · bounded parsing and discoverable reference syntax
+## Candidate 253 · five fresh exact rye references
+Five independently documented rye samples: Bulleit standard 95% rye (Sep26 2026 Whiskey Wash; proof not stated), Elijah Craig 47% Jul22 2025 BTI, Michter’s 42.4% Nov29 2025 Falstaff 0.7L single barrel (barrel unspecified), Sazerac18 Oct2025 90-proof and Thomas H. Handy Oct2025 129.8-proof annual releases (Nov28 2025 Breaking Bourbon producer-provided samples). Existing Sazerac2020 and Handy2023 primary references kept separate; Handy venue label-required strength unchanged. 90 prior references exactly identical, five added, 95 total (Whiskey32, Spirit43, Wine15, Beer5), aroma85/palate95/finish80; full body32, medium28, body47; cinnamon19 (aroma7, palate3, finish10). Verified old reference objects by deep equality and both native beverage/food files unchanged. Pure targeted two tests red→green. Historical fixture cohorts preserved; 90→95 exact recovery and unique 95 practice passed. Targeted 42/43 initial with one stale full-body count (20→22 Whiskey, exactly two additions); corrected, 4/4 body tests passed. NY initial676/677 (stale all-reference count90→95 corrected, all other tests passed), fresh standard NY677/677 PASS; UTC, CI and actual Pages pending.
+
+## Verified release 251–252
+PR87 rounds251–252 live Dec25 13:19 UTC. Main985d6245c34735cdda1d2716a4f83a8670d4da34 exact tree d66fadda3e850aabb4ab406a0163ded7334186ed runtime521a8fd15cf7234b698d74c3. Exact PR head ce82c719900ef5db1509d246584a644aec6cbe34; standard NY/UTC673/673, Node22/24 CI51790746113 both success, Pages51791066361 all jobs and 17 exact public assets. Actual 320×568/200%: under 40% ABV26 exclusive vs at most40%93 inclusive, Refine syntax hint visible, no measured layout issues/effective short targets. Evan Williams at least100 proof32 alternatives and exact shortcut19; exact selection focused compareStatus, not search input. User notified. No physical iPhone, VoiceOver, installed disconnect or venue bottle confirmation.
+
+## Verified 252 · bounded parsing and discoverable reference syntax
 Review found malformed deeply nested cutoff caused Maximum call stack size exceeded (synthetic repeated 12,000 times). Replaced recursive parse with one prefix, rejected compound/range cutoffs without reinterpreting. Existing Strength evidence filter gets short query examples, accessible description for general search only; Compare label and placeholder mention reference strength/range. No additional filter or menu. Four new tests across rounds251–252; 15/15 targeted exact/range/cutoff/same-strength tests passed. Standard NY673/673 passed, UTC and exact CI/Pages and narrow fixture pending.
 
-## Candidate 251 · explicit inclusive and exclusive cutoffs
+## Verified 251 · explicit inclusive and exclusive cutoffs
 Isolated explicit reference-strength cutoffs: under/below/less than (exclusive), at most/up to (inclusive), over/above/more than (exclusive), at least (inclusive). Under 40% ABV 26; at most40% 93; over100 proof13; at least100 proof33 (Compare excludes origin32). Exact recorded product reference only, no venue pours or menu designation; retains existing scopes, exact and range syntax. Notes state inclusive/exclusive. Same-strength shortcut remains available for broader cutoff with exact matching bound. Invalid/out-of-range input yields no matching refs; named and corpus searches retain existing semantics. Two new regression tests red→green.
 
 ## Verified release 248–250

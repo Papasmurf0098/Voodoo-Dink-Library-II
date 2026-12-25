@@ -49,6 +49,56 @@ export function reviewStatusLabel(status) {
 // they do not establish the current formulation or venue pour. No generic
 // brand or other expression may inherit the notes.
 const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
+  'bulleit-95-rye': {
+    family:'Whiskey', name:'Bulleit 95 Rye', sampleYear:null, dateLabel:'September 26, 2026 review · standard 95% rye; sample proof and tasting date not stated', checkedAt:'2026-12-25',
+    sourceName:'The Whiskey Wash · Phil Dwyer',
+    sourceUrl:'https://thewhiskeywash.com/whiskey-reviews/review-bulleit-small-batch-rye-whiskey-review-2026/',
+    rows:[
+      {stage:'Palate',line:'Initial spice recedes into mint, dill, vanilla and toffee, with a briny, salty impression.'},
+      {stage:'Aroma',line:'Fresh mint and herbs, pickled peppercorn and mint toffee.'},
+      {stage:'Finish',line:'Savory dill and peppercorn brine with sweet mint and a faint jalapeño-like accent.'},
+    ],
+  },
+  'elijah-craig-straight-rye': {
+    family:'Whiskey', name:'Elijah Craig Straight Rye', sampleYear:'2025', dateLabel:'July 22, 2025 · 47% standard Kentucky Straight Rye sample', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/Elijah-Craig-Kentucky-Straight-Rye-Whiskey-USA-94-Proof-08-04-2025.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Full body; cola, walnut-butter and orchard-fruit impressions.'},
+      {stage:'Aroma',line:'Spiced oatmeal, biscotti, caramelized banana and seasoned nuts.'},
+      {stage:'Finish',line:'Cola, walnut-butter and orchard fruit carry through a lasting finish.'},
+    ],
+  },
+  'michters-us1-single-barrel-straight-rye': {
+    family:'Whiskey', name:"Michter's US*1 Single Barrel Straight Rye", sampleYear:'2025', dateLabel:'November 29, 2025 · 42.4% 0.7 L single-barrel sample; barrel not stated', checkedAt:'2026-12-25',
+    sourceName:'Falstaff · Alexander Thürer, Roland Graf, Erhard Ruthner',
+    sourceUrl:'https://www.falstaff.com/en/spirits/michters-distillery-llc',
+    rows:[
+      {stage:'Texture / palate',line:'Full body; mellow sweetness balances rye spice, fresh oak, vanilla, a touch of pepper and toffee.'},
+      {stage:'Aroma',line:'Gentle rye spice, a nutty accent, caramel, vanilla and honey with a fresh impression.'},
+      {stage:'Finish',line:'Long, cohesive ending.'},
+    ],
+  },
+  'sazerac-18-year-rye': {
+    family:'Whiskey', name:'Sazerac 18 Year Rye', sampleYear:'2025', dateLabel:'November 28, 2025 review · October 2025 annual release, 90 proof · producer-provided sample', checkedAt:'2026-12-25',
+    sourceName:'Breaking Bourbon · Nick Beiter',
+    sourceUrl:'https://www.breakingbourbon.com/review/sazerac-18-year-2025',
+    rows:[
+      {stage:'Palate',line:'Oak maturity and baking spice balanced by ripe plum, raisin, apricot and pale grape.'},
+      {stage:'Aroma',line:'Seasoned oak, rye spice, leather, plum, dried grapes and vanilla cake.'},
+      {stage:'Finish',line:'Easing spice, nutmeg and cinnamon sugar with mature wood and leather.'},
+    ],
+  },
+  'thomas-h-handy-sazerac-rye': {
+    family:'Whiskey', name:'Thomas H. Handy Sazerac Rye', sampleYear:'2025', dateLabel:'November 28, 2025 review · October 2025 annual release, 129.8 proof · producer-provided sample; venue release unconfirmed', checkedAt:'2026-12-25',
+    sourceName:'Breaking Bourbon · Nick Beiter',
+    sourceUrl:'https://www.breakingbourbon.com/review/thomas-h-handy-2025',
+    rows:[
+      {stage:'Palate',line:'Pronounced rye spice, peppery oak, raisin and cane-sugar sweetness, with a rich impression.'},
+      {stage:'Aroma',line:'Strong baking spices and cinnamon, golden raisin and burnt-sugar custard, with warmth.'},
+      {stage:'Finish',line:'Fading baking spice, charred wood, vanilla custard, toasted mint and persistent warmth.'},
+    ],
+  },
   'bacardi-superior-rum': {
     family:'Spirit', name:'BACARDÍ Superior Rum', sampleYear:'2026', dateLabel:'October 29, 2026 · 40% Puerto Rico Superior sample; venue label required', checkedAt:'2026-12-25',
     sourceName:'Beverage Testing Institute',
