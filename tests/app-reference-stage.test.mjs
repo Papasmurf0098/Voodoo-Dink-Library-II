@@ -7,14 +7,14 @@ const entries=normalizeCatalog(JSON.parse(readFileSync(new URL('data/drinks.json
 const base={query:'cinnamon',family:'All',category:'All',confidence:'All',scope:'all',favorites:new Set(),recent:[],dish:'',flavor:'',menu:'',tastingOnly:true,tastingStage:'Additional references'};
 const ids=stage=>filterCatalog(entries,{...base,tastingStage:stage}).map(e=>e.id).sort();
 test('additional tasting stages narrow positive evidence and exact excerpts to recorded fields',()=>{
- assert.equal(ids('Additional references').length,17);
- assert.deepEqual(ids('Additional aroma'),['belle-meade-sour-mash-straight-bourbon-whiskey','whistlepig-15-year-estate-oak-rye','whistlepig-piggyback-6-year-rye','widow-jane-decadence','don-julio-1942','chalk-hill'].sort());
- assert.deepEqual(ids('Additional finish'),['pikesville-straight-rye','rittenhouse-rye-bottled-in-bond','sipsmith-london-dry-gin','whistlepig-10-year','jim-beam-black','the-glenlivet-18-year','casamigos-reposado','makers-mark','four-roses-small-batch'].sort());
+ assert.equal(ids('Additional references').length,19);
+ assert.deepEqual(ids('Additional aroma'),['belle-meade-sour-mash-straight-bourbon-whiskey','whistlepig-15-year-estate-oak-rye','whistlepig-piggyback-6-year-rye','widow-jane-decadence','don-julio-1942','chalk-hill','thomas-h-handy-sazerac-rye'].sort());
+ assert.deepEqual(ids('Additional finish'),['pikesville-straight-rye','rittenhouse-rye-bottled-in-bond','sipsmith-london-dry-gin','whistlepig-10-year','jim-beam-black','the-glenlivet-18-year','casamigos-reposado','makers-mark','four-roses-small-batch','sazerac-18-year-rye'].sort());
  assert.deepEqual(ids('Additional palate / texture'),['amaro-di-angostura','belle-glos-clark-telephone','makers-mark']);
  const sample=entries.find(e=>e.id==='whistlepig-10-year');
  assert.deepEqual(tastingMatchLines(sample,'cinnamon','Additional aroma'),[]);
  assert.deepEqual(tastingMatchLines(sample,'cinnamon','Additional finish').map(x=>x.field),['Finish']);
- assert.equal(filterCatalog(entries,{...base,query:'full body',tastingStage:'Additional palate / texture'}).length,30);
+ assert.equal(filterCatalog(entries,{...base,query:'full body',tastingStage:'Additional palate / texture'}).length,32);
  assert.equal(filterCatalog(entries,{...base,query:'full body',tastingStage:'Additional finish'}).length,0);
 });
 test('existing selector counts review stages, preserving scope, source jump and return',async()=>{
@@ -22,13 +22,13 @@ test('existing selector counts review stages, preserving scope, source jump and 
  try{
   const stage=ui.$('#tastingStageSelect');
   const options=Object.fromEntries([...stage.options].map(o=>[o.value,o.textContent]));
-  assert.equal(options['Additional aroma'],'Additional aroma (6)');
-  assert.equal(options['Additional finish'],'Additional finish (9)');
+  assert.equal(options['Additional aroma'],'Additional aroma (7)');
+  assert.equal(options['Additional finish'],'Additional finish (10)');
   assert.equal(options['Additional palate / texture'],'Additional palate / texture (3)');
   stage.value='Additional finish';stage.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
-  assert.equal(ui.$('#resultCount').textContent,'9 profiles');
+  assert.equal(ui.$('#resultCount').textContent,'10 profiles');
   assert.ok(ui.$('#additionalTastingOnly').checked);
-  assert.match(ui.$('[data-action="study-start"]').textContent,/Study additional finish \(9\)/);
+  assert.match(ui.$('[data-action="study-start"]').textContent,/Study additional finish \(10\)/);
   assert.ok([...ui.win.document.querySelectorAll('.card-tasting-match li b')].every(x=>x.textContent==='Finish:'));
   assert.equal(new URL(ui.win.location.href).searchParams.get('tastingStage'),'Additional finish');
   const trigger=ui.$('[data-drink-id="pikesville-straight-rye"]');trigger.focus();trigger.click();
@@ -36,7 +36,7 @@ test('existing selector counts review stages, preserving scope, source jump and 
   ui.click('[data-action="close-profile"]');
   await until(()=>ui.win.document.activeElement?.dataset.drinkId==='pikesville-straight-rye');
   assert.equal(stage.value,'Additional finish');
-  assert.equal(ui.$('#resultCount').textContent,'9 profiles');
+  assert.equal(ui.$('#resultCount').textContent,'10 profiles');
  }finally{ui.close();}
 });
 test('no matching independent stage can widen to all review stages without losing words, family or primary flavor filter',async()=>{

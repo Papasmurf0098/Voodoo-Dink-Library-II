@@ -1,7 +1,10 @@
 # Voodoo Drink Library · actionable backlog
 
-## Candidate 251–252
-Explicit cutoff support, bounded malformed-query handling and accessible syntax examples, targeted tests passed. NY673/673; UTC, CI, Pages and actual narrow verification pending.
+## Candidate 253
+Five separate exact rye samples, including two annual-release references; verify all stage, compare and historical queue recovery tests.
+
+## Verified 251–252
+Explicit cutoff support, bounded malformed-query handling and accessible syntax examples, targeted tests passed. NY/UTC673/673, CI/Pages and actual 320px cutoff/compare verified.
 
 ## Verified 250
 V8 heap failure in giant app-service test worker: exact test-body split, bounded common runner; 669/669 NY/UTC and CI without increased heap.
@@ -51,7 +54,7 @@ Private label-check follow-up group using existing Saved/backup controls. Storag
 ## Verified 222–224
 Direct Training mode and exact prospective count; equal-set comparison scope preservation and efficient membership filtering. Actual narrow comparison and training search/return, 610 tests, CI and Pages verified.
 
-Status: 250 rounds deployed; 669 tests and actual narrow strength browser verification passed. See [NEXT_SESSION](NEXT_SESSION.md) for exact checkpoint.
+Status: 252 rounds deployed; 673 tests and actual narrow strength browser verification passed. See [NEXT_SESSION](NEXT_SESSION.md) for exact checkpoint.
 
 | Priority | Opportunity | Acceptance / risk |
 |---|---|---|
