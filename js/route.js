@@ -25,6 +25,7 @@ export function readRoute(search, entries, food, defaultSort = DEFAULT_SORT) {
   const tastingOnly=params.get('training') !== '1' && params.get('ingredients') !== '1' && params.get('tasting') === '1';
   return {
     ...FILTER_DEFAULTS, family, category, selectedId, sharedCompareId,
+    missingCompare:Boolean(selectedId&&comparison&&!sharedCompareId),
     query: params.get('q') || '',
     confidence: ['High', 'Medium', 'Low'].includes(params.get('confidence')) ? params.get('confidence') : 'All',
     scope: ['favorites', 'recent'].includes(params.get('scope')) ? params.get('scope') : 'all',

@@ -212,6 +212,7 @@ async function boot() {
     updateConnectionStatus();
     updateStorageStatus();
     if (state.missingDrink) showToast('That profile is unavailable. Browse the library below.');
+    else if(state.missingCompare)notifyUnavailableComparison();
     if(state.foodLoading)void completeFoodLoad(foodTask.then(result=>{
       if(result.status==='rejected')throw result.reason;
       return result.value;
@@ -756,6 +757,7 @@ function bindEvents() {
     // A nested direct-link profile closes to the root collection, not back out of the site.
     if (closing && state.selectedId) { state.selectedId = null; syncUrl({depth:0}); }
     renderAll({ fromHistory: true });
+    if(state.missingCompare)notifyUnavailableComparison();
     if (wasOpen && !state.selectedId) hideProfile();
   });
 }
@@ -2861,7 +2863,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
   elements.profilePanel.append(elements.toast);
   document.body.classList.add('profile-open');
   document.body.dataset.family = entry.family || state.family;
-  if(state.sharedCompareId)syncUrl();
+  if(state.sharedCompareId||(state.missingCompare&&new URLSearchParams(location.search).has('compare')))syncUrl();
   const position = currentProfilePosition();
   const sharedComparisonHeading=position?.selectedId===id&&position.compareOpen&&position.compareFocus==='heading';
   if (position?.selectedId === id) {
@@ -3291,7 +3293,8 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
   // An incoming shared pair seeds a normal per-entry reading checkpoint.
   // The normal profile route remains canonical; later changes are private.
   const shared=state.selectedId&&state.sharedCompareId;
-  if(shared&&previous?.profileKey)profilePositions.delete(previous.profileKey);
+  const incomingComparison=Boolean(shared||state.missingCompare);
+  if(incomingComparison&&previous?.profileKey)profilePositions.delete(previous.profileKey);
   state.sharedCompareId=null;
   const snapshot = {
     profileKey:state.selectedId ? (!push && previous?.selectedId===state.selectedId && previous.profileKey || profileSessionKey+'-'+(++profileSequence)) : '',
@@ -3310,23 +3313,28 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
     groupsOpen: previous?.selectedId === state.selectedId ? Boolean(previous?.groupsOpen) : false,
     trainingOpen: previous?.selectedId === state.selectedId ? Boolean(previous?.trainingOpen) : false,
     labelTermsOpen: previous?.selectedId === state.selectedId ? Boolean(previous?.labelTermsOpen) : false,
-    compareOpen: shared ? true : previous?.selectedId === state.selectedId ? Boolean(previous?.compareOpen) : false,
-    compareQuery: shared ? '' : previous?.selectedId === state.selectedId ? previous?.compareQuery || '' : '',
-    compareVisible: shared ? COMPARE_STEP : previous?.selectedId === state.selectedId ? previous?.compareVisible || COMPARE_STEP : COMPARE_STEP,
-    compareDishScope: shared ? '' : previous?.selectedId === state.selectedId ? previous?.compareDishScope || '' : '',
-    compareReferenceScope: shared ? '' : previous?.selectedId === state.selectedId ? previous?.compareReferenceScope || '' : '',
-    compareLibraryScope: shared ? '' : previous?.selectedId === state.selectedId ? previous?.compareLibraryScope || '' : '',
-    compareId: shared ? shared : previous?.selectedId === state.selectedId ? previous?.compareId || '' : '',
-    compareDish: shared ? 'library' : previous?.selectedId === state.selectedId ? previous?.compareDish || 'library' : 'library',
-    compareTrainingOpen: shared ? false : previous?.selectedId === state.selectedId ? Boolean(previous?.compareTrainingOpen) : false,
+    compareOpen: incomingComparison ? Boolean(shared) : previous?.selectedId === state.selectedId ? Boolean(previous?.compareOpen) : false,
+    compareQuery: incomingComparison ? '' : previous?.selectedId === state.selectedId ? previous?.compareQuery || '' : '',
+    compareVisible: incomingComparison ? COMPARE_STEP : previous?.selectedId === state.selectedId ? previous?.compareVisible || COMPARE_STEP : COMPARE_STEP,
+    compareDishScope: incomingComparison ? '' : previous?.selectedId === state.selectedId ? previous?.compareDishScope || '' : '',
+    compareReferenceScope: incomingComparison ? '' : previous?.selectedId === state.selectedId ? previous?.compareReferenceScope || '' : '',
+    compareLibraryScope: incomingComparison ? '' : previous?.selectedId === state.selectedId ? previous?.compareLibraryScope || '' : '',
+    compareId: incomingComparison ? shared||'' : previous?.selectedId === state.selectedId ? previous?.compareId || '' : '',
+    compareDish: incomingComparison ? 'library' : previous?.selectedId === state.selectedId ? previous?.compareDish || 'library' : 'library',
+    compareTrainingOpen: incomingComparison ? false : previous?.selectedId === state.selectedId ? Boolean(previous?.compareTrainingOpen) : false,
     relatedFocus: previous?.selectedId === state.selectedId ? previous?.relatedFocus || '' : '',
     referenceFocus: previous?.selectedId === state.selectedId ? previous?.referenceFocus || '' : '',
     pairingFocus: previous?.selectedId === state.selectedId ? previous?.pairingFocus || '' : '',
     sectionFocus:previous?.selectedId===state.selectedId?previous?.sectionFocus||'':'',
     labelQueueFocus:previous?.selectedId===state.selectedId?Boolean(previous?.labelQueueFocus):false,
-    compareFocus: shared ? 'heading' : previous?.selectedId === state.selectedId ? previous?.compareFocus || '' : '',
+    compareFocus: incomingComparison ? (shared?'heading':'') : previous?.selectedId === state.selectedId ? previous?.compareFocus || '' : '',
   };
   history[push ? 'pushState' : 'replaceState']({ voodoo: snapshot }, '', url);
+}
+
+function notifyUnavailableComparison(){
+  state.missingCompare=false;
+  if(state.selectedId)showToast('That comparison is unavailable. Showing the first profile.');
 }
 
 let shareSequence = 0;

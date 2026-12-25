@@ -66,3 +66,15 @@ test('late share failure cannot copy an old pair after comparison is cleared',as
   assert.deepEqual(copied,[]);assert.equal(ui.$('#shareLink').hidden,true);
  }finally{ui.close();}
 });
+test('an unavailable shared second identity resets a prior comparison and explains the recovery',async()=>{
+ const prior=await mount('?drink='+left+'&compare='+right);let saved;
+ try{await until(()=>prior.win.document.activeElement.id==='compareHeading');prior.win.dispatchEvent(new prior.win.Event('pagehide'));saved=prior.win.history.state;}
+ finally{prior.close();}
+ const ui=await mount('?drink='+left+'&compare=missing-second',{initialHistory:saved});
+ try{
+  assert.equal(ui.$('#profileTitle').textContent,'Lagavulin 16 Year');
+  assert.equal(ui.$('#profileCompare').open,false);assert.equal(ui.$('#compareOutput').hidden,true);
+  assert.match(ui.$('#toast').textContent,/comparison.*unavailable.*first profile/i);
+  assert.equal(ui.win.location.search,'?drink='+left);
+ }finally{ui.close();}
+});

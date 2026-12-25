@@ -165,3 +165,30 @@ export function expectedRounds(count){
  if(!Number.isInteger(count)||count<1)throw new Error('Invalid practice count');
  return Array.from({length:Math.ceil(count/10)},(_,i)=>Math.min(10,count-i*10));
 }
+
+// Exact historical cohorts, in chronological order. Append a single new
+// wave with the prior total and actual added IDs; the recovery suite runs
+// every earlier checkpoint independently and never reads production data
+// to decide its expected additions.
+export const ADDITIVE_REFERENCE_WAVES=Object.freeze([
+  [43,["del-maguey-chichicapa","del-maguey-vida","casamigos-reposado","casamigos-anejo","fernet-branca"]],
+  [48,["few-straight-bourbon","patron-silver","grey-goose-vodka","svedka-vodka","ketel-one-vodka"]],
+  [53,["don-julio-1942","del-maguey-tobala","plymouth-gin","hendricks-gin","the-botanist-islay-dry-gin"]],
+  [58,["kim-crawford","meiomi","perrier-jouet","veuve-clicquot-yellow-label","darioush"]],
+  [63,["abita-purple-haze","voodoo-ranger","bud-light","corona-light","michelob-ultra"]],
+  [68,["veuve-clicquot-rose","moet-chandon","belle-glos-clark-telephone","abstract","8-years-in-the-desert"]],
+  [73,["basil-hayden","woodford-reserve-kentucky-straight-bourbon-whiskey","makers-mark","buffalo-trace-bourbon","four-roses-small-batch","elijah-craig-small-batch"]],
+  [79,["bacardi-superior-rum","diplomatico-reserva-exclusiva","planteray-3-stars","planteray-stiggins-fancy-pineapple","ron-zacapa-no-23","sailor-jerry-spiced-rum"]],
+  [85,["chalk-hill","wither-hills","far-niente","josh-cellars","caymus"]],
+  [90,["bulleit-95-rye","elijah-craig-straight-rye","michters-us1-single-barrel-straight-rye","sazerac-18-year-rye","thomas-h-handy-sazerac-rye"]],
+  [95,["old-forester-house-bourbon","old-forester-1910-old-fine-whisky","old-forester-1920-prohibition-style","corazon-tequila-blanco","titos-handmade-vodka"]],
+  [100,["laurent-perrier-brut-champagne","laurent-perrier-rose-brut","taittinger","santa-margherita","martin-ray"]],
+  [105,["suntory-toki","green-spot","redbreast-12-year","jameson-caskmates-stout-edition","compass-box-peat-monster"]],
+  [110,["chivas-regal-12-year","redbreast-15-year","jameson-caskmates-ipa-edition","monkey-shoulder","lagavulin-16-year"]],
+  [115,["fortaleza-blanco","fortaleza-reposado","fortaleza-anejo","siete-leguas-blanco","siete-leguas-anejo"]],
+]);
+export function referenceIdsAfterCount(count){
+ const index=ADDITIVE_REFERENCE_WAVES.findIndex(([before])=>before===count);
+ if(index<0)throw new Error("Unknown historical cohort "+count);
+ return ADDITIVE_REFERENCE_WAVES.slice(index).flatMap(([,ids])=>ids);
+}
