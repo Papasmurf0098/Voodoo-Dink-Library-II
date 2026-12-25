@@ -1,12 +1,27 @@
 # Voodoo Drink Library · current verified scorecard
 
-## Candidate 258 · visible section context
+## Candidate 262 · early variant-scope cue
+Conditional product results show short Variant unconfirmed cue in existing heading/accessibility name before opening note; ordinary exact product notes unmarked. Four rounds, five new regression tests red→green (5/5); surrounding79 initial78 passed, one stale Mixtress ingredient disclosure count1→2 corrected and exact focused test passed. Initial full NY688/689, one stale prior no-Chinola lookup expectation: corrected to exact conditional brand result and explicitly reject Mango, Guava and Benchmark Full Proof variants; focused test PASS. Fresh standard NY689/689 PASS; UTC/CI/Pages pending.
+
+## Candidate 261 · additive ingredient-practice recovery
+Known additive product checkpoint migration: remove only three new IDs, require exact historical complete old key including training mode/field and old example recipe IDs, restore valid queue, then append only eligible new cards. Prior 19-card whole collection and 16-card training collection retain revealed answer, pending cards and order; different query cannot migrate. No new storage key or stored performance data.
+
+## Candidate 260 · exact source dates and scope practice
+Distinct checkedAt for three newly researched brand notes (Dec25; 26 previous rows retain Dec24). Conditional product card asks which example and what remains unconfirmed rather than implying exact product, preserving existing card objects. 22 cards and 19 training-only cards; existing exact source links unchanged.
+
+## Candidate 259 · three source-qualified ingredient examples
+Three source-qualified named brand examples (Benchmark Old No.8, original Chinola Passion Fruit, Ferrand 1840) in existing ingredient-note disclosure, four exact menu/original training line associations. Brand/variant not confirmed: Black Magic page8 1.5 oz Benchmark Bourbon, Bourbon Peach page5 2 oz Peach Infused Benchmark, Mistress page10 0.50 oz Chinola, Espresso Old Fashioned page2 1 oz Pierre Ferrand Cognac. No inferred infusion formula, exact venue product, recipe strength or allergen assurance. Earlier 19 exact product cards deep equal, 22 total. 21 recipes/30 rows/21 recorded ingredients/26 original lines; all 237 original source lines unchanged. Current catalog/food/pairings unchanged.
+
+## Verified release 256–258
+PR90 rounds256–258 live Dec25 13:50 UTC. Main9f87450a815e7071330ac3220c0bb366935b3674 tree8db781862731b73c68d09cd56eee0c662bdc01aa runtime d2a51e28bcc00fdd788ed638, exact head14845f325ee1a82cc7a411e6e8de34f58073617b. Standard NY/UTC684/684, CI51794502197 Node22/24 success, Pages51794790471 all jobs and 17 exact assets. Actual 320×568/200%: Happy hour8 correct dated bar-only windows in stage summary with Refine closed; Brunch7 dated window plus bottomless limit; After-dinner5 no invented time; Frozen Bourbon Milk Punch source window and historical placement date separately, conditional on documented recipe. No measured overflow/effective short targets in selection and profile. User notified. No current service availability or physical-device claim.
+
+## Verified 258 · visible section context
 Previously a deep link into a specific cocktail menu section displayed generic 'choose a category' stage summary, hiding the user's context until Refine or filter chip. Existing stage summary now labels the selected menu section and shows applicable dated service window directly without opening Refine; standard headings show only the section, clearing filter removes note. Existing result counts/routes unchanged (Happy hour8, After-dinner5, brunch7). Four targeted red→green tests total across all three. Standard NY684/684 PASS; UTC, CI, Pages and actual narrow layout pending.
 
-## Candidate 257 · recipe-specific pairing wording
+## Verified 257 · recipe-specific pairing wording
 House cocktail/mocktail conditional pairing heading now references documented recipe (not reference bottle); named whiskey still reference bottle; seasonal caution retained. No tasting, data, menu, source, pairing or storage changes. Red→green across four representative profile cases.
 
-## Candidate 256 · dated service windows
+## Verified 256 · dated service windows
 Official location-linked menu explicitly lists Happy hour at bar only, Mon–Fri open–7 PM and Mon–Thu 10 PM–close; Brunch Sat–Sun open–3 PM, bottomless subsection two-hour limit. Dec25 source date separately scoped from menu-section membership Dec24 check. Existing Refine hint and service brief show relevant window only, no actual current hours/stock/price promise; no inference for standard, spirit-forward, frozen, or after-dinner. Red→green two regressions.
 
 ## Verified release 254–255
