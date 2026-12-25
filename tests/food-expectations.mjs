@@ -19,3 +19,6 @@ export const expectedServiceCount=service=>expectedServiceIds(service).length;
 export const expectedSectionIds=section=>FOOD_GROUPS.filter(group=>group.section===section).flatMap(group=>group.ids).sort();
 
 export const EXPECTED_YOU_PICK_IDS=Object.freeze(['blackened-chicken-po-boy','cajun-fries-lunch-special','caesar','fried-chicken-lunch-special','fried-oyster-po-boy','gumbo','pear','red-beans-rice','shrimp-po-boy','smokey-collards','wings'].sort());
+
+export const EXPECTED_HAPPY_HOUR_BAR_BITE_IDS=Object.freeze(['biscuits','burger','cornbread','eggs','garden-district-ceviche','gator','gumbo','pear']);
+export const EXPECTED_HAPPY_HOUR_IDS=Object.freeze([...EXPECTED_HAPPY_HOUR_BAR_BITE_IDS,'frenchmen-fried-oysters','oysters-rockefeller','raw-oysters','wood-oysters','wings'].sort());

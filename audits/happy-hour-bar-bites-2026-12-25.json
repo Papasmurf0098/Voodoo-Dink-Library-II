@@ -1,0 +1,131 @@
+{
+  "checkedAt": "2026-12-25",
+  "sourceUrl": "https://voodoobayou.com/menu/",
+  "locationUrl": "https://voodoobayou.com/palmbeachgardens/",
+  "sourceSection": "Happy Hour / Happy Hour Bar Bites",
+  "scope": "Dated menu listings only. No current service, recipes, portion beyond explicit wording, price, pairing, dietary or availability inference. General bar-only parent program hours are not proof of actual availability.",
+  "updates": [
+    {
+      "dishId": "gumbo",
+      "before": [
+        {
+          "label": "You Pick 2 lunch special",
+          "detail": "Listed Monday–Friday from open–3 PM; choose one soup, salad or side and one entree. Cup of gumbo is a choice in the soup/salad/side group; large gumbo upgrade listed.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ],
+      "after": [
+        {
+          "label": "You Pick 2 lunch special",
+          "detail": "Listed Monday–Friday from open–3 PM; choose one soup, salad or side and one entree. Cup of gumbo is a choice in the soup/salad/side group; large gumbo upgrade listed.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        },
+        {
+          "label": "Happy Hour bar bites",
+          "detail": "Listed under Happy Hour Bar Bites; the parent program is bar only, Mon–Fri open–7 PM and Mon–Thu 10 PM–close. Confirm actual service. Cup of Gumbo Ya Ya; regular recipe and other portion sizes are not restated.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "dishId": "gator",
+      "before": [],
+      "after": [
+        {
+          "label": "Happy Hour bar bites",
+          "detail": "Listed under Happy Hour Bar Bites; the parent program is bar only, Mon–Fri open–7 PM and Mon–Thu 10 PM–close. Confirm actual service. Shakey’s Gator Tail is named; portion and accompaniments are not restated.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "dishId": "biscuits",
+      "before": [],
+      "after": [
+        {
+          "label": "Happy Hour bar bites",
+          "detail": "Listed under Happy Hour Bar Bites; the parent program is bar only, Mon–Fri open–7 PM and Mon–Thu 10 PM–close. Confirm actual service. Buttermilk Biscuits are named; portion and accompaniments are not restated.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "dishId": "eggs",
+      "before": [],
+      "after": [
+        {
+          "label": "Happy Hour bar bites",
+          "detail": "Listed under Happy Hour Bar Bites; the parent program is bar only, Mon–Fri open–7 PM and Mon–Thu 10 PM–close. Confirm actual service. Deviled Eggs are named; portion and toppings are not restated.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "dishId": "cornbread",
+      "before": [],
+      "after": [
+        {
+          "label": "Happy Hour bar bites",
+          "detail": "Listed under Happy Hour Bar Bites; the parent program is bar only, Mon–Fri open–7 PM and Mon–Thu 10 PM–close. Confirm actual service. Cornbread is named; portion and accompaniments are not restated.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "dishId": "burger",
+      "before": [],
+      "after": [
+        {
+          "label": "Happy Hour bar bites",
+          "detail": "Listed under Happy Hour Bar Bites; the parent program is bar only, Mon–Fri open–7 PM and Mon–Thu 10 PM–close. Confirm actual service. Voodoo Smash Burger is listed as a single patty, unlike the regular double-patty listing. Other components are not restated.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "dishId": "pear",
+      "before": [
+        {
+          "label": "You Pick 2 lunch special",
+          "detail": "Listed Monday–Friday from open–3 PM; choose one soup, salad or side and one entree. Pear & Pecan is a choice in the soup/salad/side group; full salad upgrade listed.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ],
+      "after": [
+        {
+          "label": "You Pick 2 lunch special",
+          "detail": "Listed Monday–Friday from open–3 PM; choose one soup, salad or side and one entree. Pear & Pecan is a choice in the soup/salad/side group; full salad upgrade listed.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        },
+        {
+          "label": "Happy Hour bar bites",
+          "detail": "Listed under Happy Hour Bar Bites; the parent program is bar only, Mon–Fri open–7 PM and Mon–Thu 10 PM–close. Confirm actual service. Pear & Pecan Salad is listed as the lunch portion; other components are not restated.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "dishId": "garden-district-ceviche",
+      "before": [],
+      "after": [
+        {
+          "label": "Happy Hour bar bites",
+          "detail": "Listed under Happy Hour Bar Bites; the parent program is bar only, Mon–Fri open–7 PM and Mon–Thu 10 PM–close. Confirm actual service. Garden District Ceviche is named; portion and accompaniments are not separately specified.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ]
+    }
+  ]
+}
