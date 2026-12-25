@@ -954,7 +954,7 @@ function handleClick(event) {
     const current=elements.catalogDeck.querySelector('[data-action="switch-tasting-corpus"]');
     const target=actionTarget.dataset.tastingScope;
     if(state.tastingOnly&&current&&target===current.dataset.tastingScope&&
-      ((target===ADDITIONAL_TASTING_SCOPE&&(!state.tastingStage||(additionalTastingSelected()&&state.tastingStage!==ADDITIONAL_TASTING_SCOPE)))||(target===''&&state.tastingStage===ADDITIONAL_TASTING_SCOPE))){
+      (target===''||target===ADDITIONAL_TASTING_SCOPE)&&target!==state.tastingStage){
       state.tastingStage=target;state.visible=PAGE_STEP;
       syncUrl();renderAll();focusSearchResults();
     }
@@ -4445,16 +4445,25 @@ function emptyState(counts,strengthCounts=new Map(),tastingCounts=new Map(),dish
     }
     if (recovery) action='recover-selection';
   }
-  const narrowedReview=additionalTastingSelected()&&state.tastingStage!==ADDITIONAL_TASTING_SCOPE;
-  const alternative=state.tastingOnly&&normalizeText(state.query)&&!state.pendingDish&&!isEmptyCollection&&(!state.tastingStage||additionalTastingSelected())
-    ? (state.tastingStage===ADDITIONAL_TASTING_SCOPE?'':ADDITIONAL_TASTING_SCOPE):null;
+  // Try the same corpus first, widening only the selected stage. If there
+  // are no matches in that corpus, offer the exact other corpus instead.
+  // The prospective stage counts already keep all other filters intact.
+  const independent=additionalTastingSelected();
+  const allCurrent=independent?ADDITIONAL_TASTING_SCOPE:'';
+  const allOther=independent?'':ADDITIONAL_TASTING_SCOPE;
+  const broader=state.tastingStage!==allCurrent?allCurrent:null;
+  const alternateEnabled=state.tastingOnly&&normalizeText(state.query)&&!state.pendingDish&&!isEmptyCollection;
+  const alternative=alternateEnabled?(broader!==null&&(tastingCounts.get(broader)||0)>0?broader:allOther):null;
   const alternateCount=alternative===null?0:tastingCounts.get(alternative)||0;
+  const alternateLabel=alternative===broader
+    ? (independent?'Search all review stages':'Search all primary tasting stages')+' ('+alternateCount+' match'+(alternateCount===1?'':'es')+')'
+    : 'See '+alternateCount+' matching '+(alternative?'additional reference'+(alternateCount===1?'':'s'):'primary tasting profile'+(alternateCount===1?'':'s'));
   const withoutDishCount=state.dish&&!state.pendingDish&&!state.foodUnavailable?dishCounts.get('')||0:0;
   const overallPairingCount=state.dish?facets.dishCounts.get(state.dish)||0:0;
   return `<div class="empty-state">
     <span>${icon(state.scope === 'favorites' ? 'bookmark' : 'search')}</span>
     <h2>${copy[0]}</h2><p>${copy[1]}</p>
-    ${alternateCount?`<button class="button" data-action="switch-tasting-corpus" data-tasting-scope="${escapeAttribute(alternative)}">${narrowedReview?'Search all review stages ('+alternateCount+' match'+(alternateCount===1?'':'es')+')':'See '+alternateCount+' matching '+(alternative?'additional reference'+(alternateCount===1?'':'s'):'primary tasting profile'+(alternateCount===1?'':'s'))}</button>`:''}
+    ${alternateCount?`<button class="button" data-action="switch-tasting-corpus" data-tasting-scope="${escapeAttribute(alternative)}">${alternateLabel}</button>`:''}
     ${withoutDishCount?`<button class="${alternateCount?'text-button':'button'}" data-action="clear-dish-only">Clear dish only (${withoutDishCount})</button>`:''}
     <button class="${alternateCount||withoutDishCount?'text-button':'button'}" data-action="${action}"${recovery?` data-recovery="${recovery}"`:''}>${label}</button>
     ${overallPairingCount ? `<button class="text-button" data-action="browse-dish-all">Browse all reviewed drinks for this dish (${overallPairingCount})</button>` : ''}
