@@ -129,11 +129,20 @@ function reviewedNameAliases(entry) {
 }
 
 
+// Exact case-only presentation alias observed in the whiskey catalog. This
+// does not reclassify any expression or rewrite source JSON.
+export function canonicalCategory(family, category) {
+  return (family === 'Whiskey' || family === 'All') && category === 'American Whiskey'
+    ? 'American whiskey' : category;
+}
+
 export function normalizeCatalog(payload) {
   const entries = Array.isArray(payload?.entries) ? payload.entries : [];
   const duplicates = entries.filter((entry) => entry.duplicateOf);
   return entries.filter((entry) => !entry.duplicateOf).map((entry, index) => enrichEntry({
     ...entry,
+    recordedCategory: entry.category,
+    category: canonicalCategory(entry.family, entry.category),
     legacyIds: duplicates.filter((old) => old.duplicateOf === entry.id).map((old) => old.id),
     aliases: [...(entry.aliases || []), ...duplicates.filter((old) => old.duplicateOf === entry.id).map((old) => old.name), ...reviewedNameAliases(entry)],
   }, index));
@@ -530,7 +539,7 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
     }
     if (!inCorpus && (!countStages||!entry._tastingTokens?.length)) return false;
     const familyMatches = state.family === 'All' || entry.family === state.family;
-    const categoryMatches = state.category === 'All' || entry.category === state.category;
+    const categoryMatches = state.category === 'All' || entry.category === canonicalCategory(state.family,state.category);
     if (!navigationCounts && (!familyMatches || !categoryMatches)) return false;
     if (state.confidence !== 'All' && entry.research?.confidence !== state.confidence) return false;
     if (state.pairingsOnly && !entry._hasPairings) return false;

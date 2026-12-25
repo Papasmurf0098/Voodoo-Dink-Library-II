@@ -1,4 +1,4 @@
-import { FAMILY_ORDER, COCKTAIL_MENU_SECTIONS, FLAVOR_FILTERS, getCategories, DEFAULT_SORT, SORT_OPTIONS, STRENGTH_SCOPES, TRAINING_FIELDS, TASTING_STAGES } from './catalog.js';
+import { FAMILY_ORDER, COCKTAIL_MENU_SECTIONS, FLAVOR_FILTERS, getCategories, canonicalCategory, DEFAULT_SORT, SORT_OPTIONS, STRENGTH_SCOPES, TRAINING_FIELDS, TASTING_STAGES } from './catalog.js';
 
 export const FILTER_DEFAULTS = Object.freeze({
   query: '', family: 'All', category: 'All', confidence: 'All',
@@ -15,7 +15,8 @@ export function resolveDishRoute(id, food) {
 export function readRoute(search, entries, food, defaultSort = DEFAULT_SORT) {
   const params = new URLSearchParams(search);
   const family = FAMILY_ORDER.includes(params.get('family')) ? params.get('family') : 'All';
-  const category = getCategories(entries, family).some(({ name }) => name === params.get('category')) ? params.get('category') : 'All';
+  const requestedCategory = canonicalCategory(family,params.get('category'));
+  const category = getCategories(entries, family).some(({ name }) => name === requestedCategory) ? requestedCategory : 'All';
   const drink = params.get('drink');
   const selectedId = entries.find((entry) => entry.id === drink || entry.legacyIds.includes(drink))?.id || null;
   const tastingOnly=params.get('training') !== '1' && params.get('ingredients') !== '1' && params.get('tasting') === '1';

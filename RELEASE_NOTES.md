@@ -1,13 +1,19 @@
 # December 24, 2026 · cycle 103 (published)
 
-## Candidate cycle 137
+## Candidate cycles 138–139
 
-Three independently documented alternate name queries now rank the exact canonical profile first: Cuarenta Y Tres and Cuarenta Y Tres liqueur → Licor 43 Original; Saint Germain → St-Germain Elderflower Liqueur. Source-specific result excerpt, no original-training or generic brand inference. Targeted red→green and previous alias regressions pass; full local 462/462, deployment pending.
+- Combine the sole case-only whiskey category duplication into one eight-profile navigational facet. Both historical URL spellings resolve to the canonical category; raw category preserved, no expression reclassified.
+- Measured navigation labels and category layout honor root enlargement, with two-column maximum and capacity-aware stacking; retain ordinary font metrics and existing controls. Targeted tests passed; full local 466/466, deployment pending.
 
 
-## Candidate cycle 136
+## Deployed cycle 137
 
-Three existing spirit profiles now show additional independent tasting details within their existing Tasting section: historic Licor 43 sample (2012), St-Germain sample (2023), and Amaro Nonino review updated March 2026 without a specified sample date. Source-linked, dated and scoped; independent observations remain separate from the producer-based main catalog, search filters and study content. Two targeted red-to-green tests, full local suite 461/461, deployment pending.
+Three independently documented alternate name queries now rank the exact canonical profile first: Cuarenta Y Tres and Cuarenta Y Tres liqueur → Licor 43 Original; Saint Germain → St-Germain Elderflower Liqueur. Source-specific result excerpt, no original-training or generic brand inference. Targeted red→green and previous alias regressions pass; full local 462/462, Node22/24 CI and [PR #54](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/54) Pages succeeded with 14 exact live paths. Browser after worker reopening verifies Cuarenta Y Tres and Saint Germain canonical first.
+
+
+## Deployed cycle 136
+
+Three existing spirit profiles now show additional independent tasting details within their existing Tasting section: historic Licor 43 sample (2012), St-Germain sample (2023), and Amaro Nonino review updated March 2026 without a specified sample date. Source-linked, dated and scoped; independent observations remain separate from the producer-based main catalog, search filters and study content. Two targeted red-to-green tests, full local suite 461/461 and final 462/462. All three notes and source links verified in live browser; Licor 43 and Nonino at 320×568/200% zero measured overflow/effective short targets.
 
 
 ## Deployed cycles 132–135

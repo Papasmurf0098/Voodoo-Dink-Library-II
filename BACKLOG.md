@@ -1,6 +1,14 @@
 # Voodoo Dink Library · improvement backlog
 
-## Next opportunities after rounds 119–121
+## Next opportunities after rounds 129–137
+
+| Priority | Candidate | Evidence and acceptance | Complexity / guardrails |
+|---|---|---|---|
+| 1 | Consolidate case-only American whiskey navigation facets | Actual Whiskey collection shows American whiskey (6) and American Whiskey (2), the only normalized same-family duplicate. One 8-profile canonical category; old-case links resolve to the same selection; counts and Back/history stay correct. | Medium; preserve original category source data, IDs and both JSON copies, no regrouping of distinct expressions. |
+| 2 | Make family and category navigation respect text enlargement | Actual 320×568 root16→32 left family names15/counts12, category names13/counts12, stage title46, breadcrumb/stage summary13 unchanged. Use equivalent relative type and capacity-aware category layout; test normal/200% and long labels at 320/390. | Medium; preserve intentional navigation scrolling and source/route identity; desktop CSS simulation only. |
+| 3 | Continue source-backed service review | Three incomplete producer-stage profiles now have separate exact dated independent references. Identify other genuine gaps with exact expression evidence and make useful stage detail easy to find; no repetitive whole-catalog audit. | Small–medium; distinguish reference sample from current venue, preserve provenance, avoid speculative claims and duplicate note systems. |
+
+## Historical next opportunities after rounds 119–121
 
 The original ranked list below is the historical baseline: most items are already implemented. Do not restart those projects. Current candidates are hypotheses, not actual user feedback; prioritize observed failures over a score.
 
