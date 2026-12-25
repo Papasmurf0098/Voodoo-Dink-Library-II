@@ -23,7 +23,7 @@ test('five new exact dated wine references retain the distinct observed stages a
  }
  const normalized=normalizeCatalog({entries:es});
  const scope={family:'Wine',category:'All',scope:'all',query:'',favorites:new Set(),recent:[],confidence:'All',dish:'',flavor:'',menu:'',tastingOnly:true};
- for(const [stage,count] of [['Additional references',10],['Additional aroma',8],['Additional palate / texture',10],['Additional finish',5]])assert.equal(filterCatalog(normalized,{...scope,tastingStage:stage}).length,count,stage);
+ for(const [stage,count] of [['Additional references',15],['Additional aroma',13],['Additional palate / texture',15],['Additional finish',10]])assert.equal(filterCatalog(normalized,{...scope,tastingStage:stage}).length,count,stage);
  for(const id of ['moet-chandon','belle-glos-clark-telephone','8-years-in-the-desert'])assert.deepEqual(tastingMatchLines(normalized.find(e=>e.id===id),'','Additional finish'),[],id);
 });
 test('new Veuve Rosé finish is searchable with exact sample scope and does not fill missing Moët finish',async()=>{

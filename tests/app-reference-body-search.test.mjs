@@ -8,11 +8,11 @@ const entries=normalizeCatalog(JSON.parse(readFileSync(new URL('data/drinks.json
 const s={family:'All',category:'All',scope:'all',query:'',favorites:new Set(),recent:[],confidence:'All',dish:'',flavor:'',menu:'',tastingOnly:true,tastingStage:'Additional references'};
 const ids=q=>sortCatalog(filterCatalog(entries,{...s,query:q}),'relevance',q,s).map(e=>e.id);
 test('additional exact texture rows match body, bodied and weight wording without changing claims or counting absent texture',()=>{
- const full=ids('full body');assert.equal(full.length,29);
+ const full=ids('full body');assert.equal(full.length,30);
  assert.deepEqual(full,ids('full bodied'));assert.deepEqual(full,ids('full weight'));
  const medium=ids('medium body');assert.equal(medium.length,28);
  assert.deepEqual(medium,ids('medium bodied'));assert.deepEqual(medium,ids('medium weight'));
- const all=ids('body');assert.equal(all.length,44);assert.deepEqual(all,ids('bodied'));assert.deepEqual(all,ids('weight'));
+ const all=ids('body');assert.equal(all.length,45);assert.deepEqual(all,ids('bodied'));assert.deepEqual(all,ids('weight'));
  assert.ok(full.includes('evan-williams-bottled-in-bond-100-proof'));assert.ok(full.includes('whistlepig-piggyback-6-year-rye'));
  assert.ok(!all.includes('teremana-blanco'));assert.ok(!all.includes('st-george-terroir-gin'));
  for(const id of full){

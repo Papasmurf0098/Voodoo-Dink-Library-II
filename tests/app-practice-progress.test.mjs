@@ -13,10 +13,14 @@ test('ordinary primary selection shows exact count of eligible study cards rathe
 test('last card distinguishes finishing this round from finishing all available practice',async()=>{
  const ui=await mount('?tasting=1&tastingStage=Additional+references&family=Wine');
  try{
-  // Wine currently contains exactly 10 independent review cards. Mark the
+  // Wine currently contains exactly 15 independent review cards. Mark the
   // first for optional review so the final card still has another round.
   ui.click(start);ui.click(reveal);ui.click('[data-action="study-mark"]');
   for(let n=1;n<9;n++){ui.click(reveal);ui.click(next);}
+  ui.click(reveal);assert.equal(ui.$(next).textContent,'Finish round');
+  ui.click(next);assert.match(ui.$('#studyPanel').textContent,/1 set aside for optional review/);
+  ui.click('[data-action="study-continue"]');
+  for(let n=0;n<4;n++){ui.click(reveal);ui.click(next);}
   ui.click(reveal);assert.equal(ui.$(next).textContent,'Finish round');
   ui.click(next);assert.match(ui.$('#studyPanel').textContent,/1 set aside for optional review/);
   ui.click('[data-action="study-repeat"]');ui.click(reveal);

@@ -1,7 +1,10 @@
 # Voodoo Drink Library · actionable backlog
 
-## Candidate 243
-Actual browser reload did not retain open lookup. Checkpoint meaningful interactions, repeat exact browser reload after full tests/CI/Pages.
+## Candidate 244
+Five reviewed vintage-specific wines and exact study recovery; run final NY/UTC/CI/Pages and verify actual evidence lookup.
+
+## Verified 243
+Actual browser reload restored Dinner, matching-only, 16 rows; oyster query restored four dishes; same URL/no focus jump.
 
 ## Verified 240–242
 Counted native dish selection and counted narrow zero-result recovery actual browser confirmed; pagehide-only recovery needs correction in 243.
@@ -27,7 +30,7 @@ Private label-check follow-up group using existing Saved/backup controls. Storag
 ## Verified 222–224
 Direct Training mode and exact prospective count; equal-set comparison scope preservation and efficient membership filtering. Actual narrow comparison and training search/return, 610 tests, CI and Pages verified.
 
-Status: 242 rounds deployed; actual lookup reload correction pending. See [NEXT_SESSION](NEXT_SESSION.md) for exact checkpoint.
+Status: 243 rounds live and verified. See [NEXT_SESSION](NEXT_SESSION.md) for exact checkpoint.
 
 | Priority | Opportunity | Acceptance / risk |
 |---|---|---|
