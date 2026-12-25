@@ -250,3 +250,26 @@ test('validated lookup checkpoint remains dormant while food menu is unavailable
   assert.equal(ui.win.document.activeElement,ui.$('#searchInput'));
  }finally{ui.close();}
 });
+
+test('dish lookup writes meaningful interactions before pagehide so browser reload can recover immediately',async()=>{
+ const route='?family=Wine';let checkpoint;
+ const ui=await mount(route);
+ try{
+  ui.click('#dishLookup summary');await until(()=>ui.$('#dishLookupResults').children.length===8);
+  assert.equal(ui.win.history.state.voodoo.dishLookup?.route,'/library/'+route);
+  const service=ui.$('#dishServiceSelect');service.value='Dinner';service.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
+  assert.equal(ui.win.history.state.voodoo.dishLookup.service,'Dinner');
+  ui.click('#dishMatchesOnly');assert.equal(ui.win.history.state.voodoo.dishLookup.only,true);
+  ui.click('[data-action="dish-lookup-more"]');
+  assert.equal(ui.win.history.state.voodoo.dishLookup.visible,16);
+  checkpoint=JSON.parse(JSON.stringify(ui.win.history.state)); // No synthetic pagehide.
+ }finally{ui.close();}
+ const reloaded=await mount(route,{initialHistory:checkpoint});
+ try{
+  await until(()=>reloaded.$('#dishLookupResults').children.length===16);
+  assert.equal(reloaded.$('#dishLookup').open,true);assert.equal(reloaded.$('#dishServiceSelect').value,'Dinner');assert.equal(reloaded.$('#dishMatchesOnly').checked,true);
+  const input=reloaded.$('#dishLookupInput');input.value='oyster';input.dispatchEvent(new reloaded.win.Event('input',{bubbles:true}));
+  await until(()=>reloaded.win.history.state.voodoo.dishLookup?.query==='oyster');
+  reloaded.click('#dishLookup summary');await until(()=>reloaded.win.history.state.voodoo.dishLookup===null);
+ }finally{reloaded.close();}
+});

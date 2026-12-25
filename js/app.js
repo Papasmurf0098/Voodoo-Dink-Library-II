@@ -686,10 +686,14 @@ function bindEvents() {
       if (searchTimer) renderLibrary(); else renderDishLookup();
       if(!restoring)dishLookupInput.focus({preventScroll:true});
     }
+    // Save before an actual browser reload. A history update attempted only
+    // inside pagehide may be too late for the browser's next history snapshot.
+    if(!restoring)checkpointCollectionPosition();
   });
   const updateLookup = () => {
     dishLookupVisible = DISH_LOOKUP_STEP;
     if (searchTimer) renderLibrary(); else renderDishLookup();
+    checkpointCollectionPosition();
   };
   dishLookupInput.addEventListener('input',event=>{if(!event.isComposing) updateLookup();});
   dishLookupInput.addEventListener('compositionend',updateLookup);
@@ -936,12 +940,13 @@ function handleClick(event) {
       default:return;
     }
     dishLookupVisible=DISH_LOOKUP_STEP;
-    renderDishLookup();focus.focus({preventScroll:true});
+    renderDishLookup();focus.focus({preventScroll:true});checkpointCollectionPosition();
   } else if (action === 'dish-lookup-more') {
     const next = dishLookupVisible;
     dishLookupVisible += DISH_LOOKUP_STEP;
     renderDishLookup();
     document.querySelector('#dishLookupResults').children[next]?.focus();
+    checkpointCollectionPosition();
   } else if(action==='switch-tasting-corpus'){
     if(searchTimer)renderLibrary();
     const current=elements.catalogDeck.querySelector('[data-action="switch-tasting-corpus"]');
