@@ -7,12 +7,12 @@ import { getStyleGuides, STYLE_GUIDES_CHECKED_AT } from '../js/style-guides.js';
 test('general category guides map to actual catalog categories, not individual profiles or unrelated collections',()=>{
   const entries=normalizeCatalog(JSON.parse(readFileSync(new URL('../data/drinks.json',import.meta.url),'utf8')));
   const guides=['Whiskey','Spirit','Wine','Beer'].flatMap(family=>getStyleGuides(family));
-  assert.equal(guides.length,10);
+  assert.equal(guides.length,11);
   const originalGuideIds=['bourbon-rye','american-single-malt','scotch','irish','agave'];
   assert.equal(guides.filter(guide=>originalGuideIds.includes(guide.id)).length,5);
   assert.equal(entries.filter(entry=>getStyleGuides(entry.family,entry.category).some(guide=>originalGuideIds.includes(guide.id))).length,180);
   const mapped=entries.filter(entry=>getStyleGuides(entry.family,entry.category).length);
-  assert.equal(mapped.length,266);
+  assert.equal(mapped.length,285);
   const keys=new Set();
   for(const guide of guides){
     const categories=getCategories(entries,guide.family).map(category=>category.name);
@@ -29,7 +29,7 @@ test('general category guides map to actual catalog categories, not individual p
       assert.ok(source.title);
     }
   }
-  assert.equal(keys.size,15);
+  assert.equal(keys.size,17);
   assert.deepEqual(getStyleGuides('All'),[]);
   assert.deepEqual(getStyleGuides('Whiskey','Whiskey flight'),[]);
   assert.deepEqual(getStyleGuides('Spirit','Mezcal unknown'),[]);
@@ -40,7 +40,7 @@ test('style recall cards use exactly one authored prompt and existing answer per
   const {getStyleStudyCards}=await import('../js/style-guides.js');
   const families=['Whiskey','Spirit','Wine','Beer'];
   const cards=families.flatMap(family=>getStyleStudyCards(family));
-  assert.equal(cards.length,40);
+  assert.equal(cards.length,46);
   assert.equal(new Set(cards.map(card=>card.id)).size,cards.length);
   assert.equal(new Set(cards.map(card=>card.question)).size,cards.length);
   for(const family of families){

@@ -1,5 +1,9 @@
 # Voodoo Dink Library · improvement backlog
 
+## Candidate 197–198, implemented; verify and publish
+- Six point-specific aperitif and liqueur category cards and additive old Spirit All checkpoint recovery; style citation links share 44px minimum and scalable text. Check actual mobile-width style practice after release.
+- Avoid redundant category guides or training menus. Continue only with demonstrably useful service gaps or accessibility/reliability regressions.
+
 ## Next practical candidates after live rounds 185–190
 
 - Verify remaining independent product-stage references for actual gaps in tasting coverage (focus on exact standard expressions; no variant extrapolation and no full audit restart).

@@ -6,6 +6,9 @@ const US_AGE_LABEL={title:'U.S. 27 CFR § 5.74 · 2025 edition',url:'https://www
 const US_LABEL_ROLES={title:'TTB · Name and address on distilled-spirit labels',url:'https://www.ttb.gov/regulated-commodities/beverage-alcohol/distilled-spirits/ds-labeling-home/ds-name-address'};
 const FOUR_ROSES_PROCESS={title:'Four Roses · Bottling process (example only)',url:'https://www.fourrosesbourbon.com/our-process'};
 const FOUR_ROSES_BATCH={title:'Four Roses · Small Batch (example only)',url:'https://www.fourrosesbourbon.com/bourbon/small-batch'};
+const US_LIQUEUR={title:'U.S. 27 CFR § 5.150 · Cordials and liqueurs',url:'https://www.ecfr.gov/current/title-27/chapter-I/subchapter-A/part-5/subpart-I/section-5.150'};
+const CAMPARI_APERITIVO={title:'Campari · Aperitivo tradition (producer example)',url:'https://www.campari.com/en-us/our-history/'};
+const FERNET_SERVICE={title:'Fernet-Branca · Traditional service (producer example)',url:'https://us.fernetbranca.com/'};
 const guides = [
   {
     id:'bourbon-rye',family:'Whiskey',categories:['Bourbon','Rye whiskey'],title:'Bourbon vs. rye',
@@ -125,6 +128,18 @@ const guides = [
       {title:'BACARDÍ US · Rum FAQ (spiced vs. gold)',url:'https://www.bacardi.com/us/en/faq/'}
     ],
   },
+
+  {
+    id:'aperitifs-liqueurs',family:'Spirit',categories:['Aperitif','Liqueur'],title:'Aperitifs, digestifs and liqueur labels',checkedAt:'2026-12-25',
+    points:[
+      ['Before or after a meal','An aperitif is traditionally served before a meal (Campari is one example); a digestif is traditionally served after (Fernet-Branca is one example). These describe service roles, not guaranteed strength, composition or health benefits.',[CAMPARI_APERITIVO,FERNET_SERVICE]],
+      ['Cordial, liqueur and dry','Under the U.S. cordial or liqueur standard, a flavored distilled spirit contains at least 2.5% sugar by weight. The dry designation may be used below 10% sugar by weight; it does not mean sugar-free. Check the specific label or producer for actual sugar and strength.',[US_LIQUEUR]],
+      ['Orange liqueurs','U.S. triple sec and curaçao designations both describe orange-flavored liqueurs. Neither name alone establishes sweetness, the base spirit or exact strength.',[US_LIQUEUR]],
+      ['Amaretto','The U.S. amaretto designation describes almond flavor. A flavor designation alone does not prove an almond ingredient or establish allergen safety; verify the particular product.',[US_LIQUEUR]],
+      ['Sloe gin','Under the U.S. standard, sloe gin is a cordial or liqueur characterized by the flavor of sloe berries. Treat it separately from standard gin, even when both carry the same brand.',[US_LIQUEUR]],
+      ['Crème de','The U.S. crème de designation refers to the predominant flavor, such as mint or cacao. It does not by itself establish dairy ingredients or allergen safety; check the actual product.',[US_LIQUEUR]],
+    ],sources:[CAMPARI_APERITIVO,FERNET_SERVICE,US_LIQUEUR],
+  },
 ];
 
 export const STYLE_GUIDES_CHECKED_AT='2026-12-23';
@@ -191,6 +206,14 @@ const questions = {
     'Does vodka have to be made from potatoes under U.S. rules?',
     'Can gin age in oak, and what does a flavored vodka designation tell you?'
   ],
+  'aperitifs-liqueurs':[
+    'When are aperitifs and digestifs traditionally served, and what does the distinction not establish?',
+    'What sugar threshold applies to U.S. cordials or liqueurs, and does dry mean sugar-free?',
+    'What flavor do U.S. triple sec and curaçao designations share?',
+    'What does amaretto describe, and can the name establish allergen safety?',
+    'What distinguishes sloe gin from standard gin under the U.S. labeling rules?',
+    'What does crème de describe, and does it establish dairy ingredients?'
+  ],
   'rum-styles':[
     'Which sugarcane-derived materials can be used for rum under U.S. rules?',
     'Does clear rum necessarily mean unaged rum?',
@@ -200,7 +223,7 @@ const questions = {
 export function getStyleStudyCards(family,category='All'){
   return getStyleGuides(family,category).flatMap(guide=>guide.points.map(([label,answer,pointSources],index)=>({
     id:guide.id+':'+index,title:guide.title,label,answer,
-    question:questions[guide.id]?.[index],sources:pointSources || guide.sources
+    question:questions[guide.id]?.[index],sources:pointSources || guide.sources,...(guide.checkedAt?{checkedAt:guide.checkedAt}:{})
   })).filter(card=>card.question));
 }
 

@@ -1,5 +1,9 @@
 # December 24, 2026 · cycle 103 (published)
 
+## Candidate rounds 197–198 · category education and accessible citations
+
+197: six general, U.S.-scoped and point-specific aperitif/liqueur teaching cards (meal role, cordial/dry, orange liqueurs, amaretto, sloe gin, crème de). 10→11 guides; 15→17 mapped categories; 266→285 profiles; 40→46 questions. All prior 10 guide objects and 40 card objects exact, dates unchanged. New guide and its answers use Dec25 source check only. No health, ingredient/allergen, bottle strength, taste or venue-compliance inference; no catalog or pairing changes. Existing Spirit All ten-question checkpoint renews against exact old scoped key, preserves revealed question, batch order, index, and revisit list, and appends only six new cards. Unrelated Gin-only checkpoint is retained without widening. Seven guide tests and ten integrated style tests passed. 198: actual live190 320×568/200% Bourbon style citation was 17px high and fixed 13px text. Style practice now uses the existing 44px minimum full-height wrapping relative .875rem source link treatment alongside (not replacing) pairing practice. Layout test red→green; 27 layout tests passed. Remote checkpoint and complete final tests pending; no real device verification. New runtime f0cfef04eeb1109e270749eb; 44 release hashes, primary catalog unchanged.
+
 ## Candidate 196 · compare actual recorded review stages
 In additional tasting mode, optionally narrow comparison candidates to actual recorded stage, including intersection with dish choices. Existing comparisons, main library filters and profile return context preserved.
 

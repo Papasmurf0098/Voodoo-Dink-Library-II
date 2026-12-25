@@ -1,5 +1,8 @@
 # Current audit status · December 24, 2026 (published)
 
+## Cycle 197 · aperitif and liqueur general service education (Dec25)
+[U.S. 27 CFR § 5.150, cordials and liqueurs](https://www.ecfr.gov/current/title-27/chapter-I/subchapter-A/part-5/subpart-I/section-5.150), [Campari aperitivo history](https://www.campari.com/en-us/our-history/), and [Fernet-Branca producer service example](https://us.fernetbranca.com/) support six optional style-guide points. US labeling distinction: at least 2.5% sugar by weight, dry under 10% not sugar-free, orange flavor of triple sec/curaçao, amaretto's almond flavor, sloe berries as characteristic flavor, crème de predominant flavor. These describe the regulatory designations, not verification of any venue bottle, measured composition, ingredient lists or allergens. Pre-/post-meal service is traditional, not a health benefit. Prior guides/card content and source-check dates are unchanged; no base catalog changes.
+
 ## Cycle 194 · five exact independent panel records (Dec25)
 [Fall 2025 Beverage Dynamics NYISC trade panel](https://read.epgmediallc.com/beverage-dynamics-fall-2025/0844531001757448488/article/tequila-review) separately supports Don Julio 1942 velvet/tropical fruit/cocoa/vanilla-oak and Del Maguey Tobalá silky fruit/pepper/smoky finish; exact named expressions only. [May 12 2026 Bon Appétit gin panel](https://www.bonappetit.com/story/best-gin) records neat blind palate observations for Plymouth, Hendrick’s and The Botanist. No exact proof/sample date or additional unknown stages; no production, ingredient, rating or availability inference. Prior 53 independent objects and all base profiles retained.
 
