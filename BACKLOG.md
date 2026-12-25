@@ -3,8 +3,8 @@
 ## Candidate 210–211 · implemented, verify
 - Five additional independent wine sample notes and exact additive recall continuity through six waves. Full suite and desktop primary/secondary stage workflow verification. Avoid unsupported variant or older archival additions.
 
-## Candidate 208–209 · implemented, verify
-- Primary-stage focused recall and exact source/selection identity with legacy general palate round preserved; verify direct stage practice, profile return and reload after full suite.
+## Deployed 208–209
+- Primary-stage focused recall and exact source/selection identity with legacy general palate round preserved; direct aroma practice, profile return, reload and legacy palate verified on live desktop.
 
 ## Deployed 207
 - Existing primary tasting view leads with palate by default or intentionally selected positive stage with all other fields and evidence scope retained. Verify actual stage order and narrow layout on live build.
