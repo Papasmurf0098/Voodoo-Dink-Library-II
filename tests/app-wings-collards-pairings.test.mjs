@@ -25,7 +25,7 @@ test('wings add exact wine, beer and water choices without losing seven whiskey 
  assert.match(qba.reason,/QbA.*confirm.*label/i);assert.match(qba.editorialReview.drinkFacts,/Dry.*Kabinett.*not established/i);
  const wine=data.find(d=>d.id==='thomas-schmitt');assert.match(pairingGuidance(wine,qba).join(' '),/Alcohol may intensify chile heat/i);
  const water=data.find(d=>d.id==='san-pellegrino');assert.doesNotMatch(pairingGuidance(water,water.pairings.restaurant.find(p=>p.dishId==='wings')).join(' '),/Alcohol may|Hop bitterness/i);
- assert.deepEqual(ids('red-beans-rice'),[]);
+ assert.deepEqual(ids('red-beans-rice'),['mannequin','meiomi','san-pellegrino']);
  assert.equal(food.find(d=>d.id==='wings').components,'Buffalo sauce, blue cheese and celery');
  assert.ok(readFileSync(new URL('data/drinks.json',root)).equals(readFileSync(new URL('drinks.json',root))));
 });

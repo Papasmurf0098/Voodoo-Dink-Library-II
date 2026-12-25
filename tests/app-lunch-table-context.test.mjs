@@ -14,7 +14,7 @@ test('You Pick 2 exact entree groups recorded soup salad and side choices first 
   assert.equal(ui.$('#tablePairingSelect').options.length,1);await open(ui);
   const [side,other]=groups(ui);assert.ok(side,'native menu-listed context group');assert.match(side.label,/You Pick 2.*soup.*salad.*side/i);assert.deepEqual(ids(side),sideIds);assert.match(other.label,/Other recorded dishes/);
   assert.equal(ui.$('#tablePairingSelect').options.length,67);assert.equal(new Set([...ui.$('#tablePairingSelect').options].map(o=>o.value)).size,67);assert.ok(ids(other).includes('burger'));assert.ok(!option(ui,'fried-chicken-lunch-special'));
-  assert.match(option(ui,'cajun-fries-lunch-special').textContent,/\(4\)$/);assert.match(option(ui,'smokey-collards').textContent,/\(1\)$/);
+  assert.match(option(ui,'cajun-fries-lunch-special').textContent,/\(4\)$/);assert.match(option(ui,'smokey-collards').textContent,/\(1\)$/);assert.match(option(ui,'red-beans-rice').textContent,/\(1\)$/);
   const note=ui.$('#tablePairingProgram');assert.ok(!note.hidden);assert.match(note.textContent,/confirm current service.*portion/i);assert.match(note.textContent,/ordinary dish/i);
   const href=ui.win.location.href;choose(ui,'cajun-fries-lunch-special');assert.equal(ui.$('#resultCount').textContent,'6 profiles');assert.match(ui.$('#tablePairingCount').textContent,/4 reviewed profiles/);
   assert.equal(ui.win.location.href,href);
