@@ -14,7 +14,7 @@ test('additional tasting stages narrow positive evidence and exact excerpts to r
  const sample=entries.find(e=>e.id==='whistlepig-10-year');
  assert.deepEqual(tastingMatchLines(sample,'cinnamon','Additional aroma'),[]);
  assert.deepEqual(tastingMatchLines(sample,'cinnamon','Additional finish').map(x=>x.field),['Finish']);
- assert.equal(filterCatalog(entries,{...base,query:'full body',tastingStage:'Additional palate / texture'}).length,32);
+ assert.equal(filterCatalog(entries,{...base,query:'full body',tastingStage:'Additional palate / texture'}).length,33);
  assert.equal(filterCatalog(entries,{...base,query:'full body',tastingStage:'Additional finish'}).length,0);
 });
 test('existing selector counts review stages, preserving scope, source jump and return',async()=>{
