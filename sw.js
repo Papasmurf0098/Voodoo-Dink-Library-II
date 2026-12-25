@@ -2,7 +2,7 @@ importScripts('./js/data-schema.js');
 
 const PREFIX = `voodoo-library:${self.registration.scope}:`;
 // BEGIN GENERATED RELEASE
-const RELEASE_ID = '03b0c0596f53fe2b6a50db1f';
+const RELEASE_ID = 'a0fea090bbf85898573231d0';
 const RELEASE_HASHES = {
   "assets/build-sheets/black-magic-lemonade.pdf": "a12509a862580fdad3eafb60f408e633f3b8a9e4156e039ab08b35fd0166272a",
   "assets/build-sheets/blanche-devereaux-vol-2.pdf": "79bf6c728dda042a159ca7ae01f3f8cb0ae5bfd506c972cea177f96c759cf694",
@@ -42,7 +42,7 @@ const RELEASE_HASHES = {
   "js/data-schema.js": "09cc08fd679945da0b413ddafe9ac1adf25e04f6999235cfc660aa10aa553348",
   "js/data.js": "fe02c0a713f3fa6c0c96754def5a138e15af316fe816c1ed8e601cc637169331",
   "js/pairing-guidance.js": "3b3909601ac253814842bdf7b9250d9dcd3d9c29cd743414856e686c3aa0a2e8",
-  "js/provenance.js": "25c6ada5e9eac9b60268c44222a44e5200cd18689ac51b6e532c1566789e1938",
+  "js/provenance.js": "4232ac5a85bbff753dc32de7c17828c0217b3018865ba302b63091f1056e82f4",
   "js/route.js": "ba146a4f0d9d64d7191c9fa20e59ce1e9bd3f8f91af295ddb8d8ac0420e1a7ac",
   "js/storage.js": "64a4c24ce024633ac130bae015d8a041add4ecbbaaf604ea19318a83ab757c47",
   "js/style-guides.js": "5f4cb6a7511021f2021759cf62f8c2f9cf5c5955454e80d1c8e76bcc59a330da",
