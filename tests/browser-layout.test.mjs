@@ -184,3 +184,34 @@ test('opt-in focus trace records safe element kinds and bounded event samples wi
     assert.deepEqual(trace.snapshot(),before);
   }finally{dom.window.close();}
 });
+
+test('opening a profile does not animate visibility away from an initially focusable dialog',()=>{
+  const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+  // Real fixture trace: first animation frame still hidden even though
+  // layer had open class and inert=false; the original trigger blurred later.
+  assert.match(css,/\.profile-layer\s*\{[^}]*visibility:\s*hidden[^}]*transition:\s*opacity[^;]*visibility/);
+  assert.match(css,/\.profile-layer\.is-open\s*\{[^}]*visibility:\s*visible[^}]*transition-property:\s*opacity\s*;/);
+});
+
+test('key reading text honors root font enlargement while preserving default sixteen-pixel equivalent sizes',()=>{
+  const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+  assert.match(css,/body\s*\{[^}]*font:\s*1rem\/1\.55/);
+  assert.match(css,/\.tasting-prose p\s*\{[^}]*font-size:\s*1rem/);
+  assert.match(css,/\.training-build > p\s*\{[^}]*font-size:\s*\.875rem/);
+  assert.match(css,/\.training-build-grid h3\s*\{[^}]*font-size:\s*\.875rem/);
+  assert.match(css,/\.profile-hero h1\s*\{[^}]*font-size:\s*2\.25rem/);
+  assert.match(css,/\.note-group span\s*\{[^}]*font-size:\s*\.875rem/);
+});
+
+test('enlarged comparisons stack at a relative capacity threshold and reveal existing drink column labels',()=>{
+  const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+  // 320px fixture still had 117.5px columns with 28px text at 200%.
+  // Default width243 > 14rem (224); at root32 width243 < 14rem (448).
+  assert.match(css,/#compareOutput\s*\{[^}]*container-type:\s*inline-size[^}]*container-name:\s*drink-comparison/);
+  const compact=css.match(/@container drink-comparison\s*\(max-width:\s*14rem\)\s*\{[\s\S]*?\n\}/)?.[0];
+  assert.ok(compact);
+  assert.match(compact,/\.compare-columns\s*\{[^}]*grid-template-columns:\s*minmax\(0,1fr\)/);
+  assert.match(compact,/\.comparison-sr\s*\{[^}]*position:\s*static[^}]*clip:\s*auto[^}]*white-space:\s*normal/);
+  const source=readFileSync(new URL('../js/app.js',import.meta.url),'utf8');
+  assert.match(source,/class="comparison-sr">\$\{escapeHtml\(entry\.name\)\}/);
+});

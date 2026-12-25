@@ -1,5 +1,11 @@
 # December 24, 2026 · cycle 103 (published)
 
+## Candidate cycles 124–126
+
+- Deployed diagnostic fixture v4, PR48, 444/444 and Node22/24 CI/Pages, 13 live paths exact. Actual focus trace showed opening animation's computed visibility stayed hidden through first animation frame even when open and non-inert; source later blurred to BODY. Opening now animates opacity without a visibility transition; exit visibility transition retained. Actual retest required before marking solved.
+- Actual root-font scale doubled from 16px to32px, but tasting and original training-list text stayed16px and 390px-width title stayed36px. Equivalent rem font sizes on critical reading/body/title/strength/facts/recipe/pairing text preserve default scale while honoring enlarged root; wrapping safeguards.
+- Actual 200% comparison uses 28px body text in 117.5px columns at 320px. Container capacity now stacks comparisons at ≤14rem and reveals the existing per-column drink labels; default layout and sources retained, older engines retain previous wrapped grid. Three red-to-green checks; 447/447 full local suite, 44 hashes, unchanged catalogs. CI, deployment and actual remeasure pending.
+
 ## Candidate cycle 123 · diagnostic fixture
 
 Actual direct-page Chrome reproduced BODY focus on exact product-note opening **and ordinary profile opening**, so the issue is not limited to the narrow iframe or the new ingredient field. Added opt-in, bounded focus trace to the existing public QA fixture: fixed element kinds, focus/click/window events and computed modal visibility/inert state, no typed text, IDs, entry content, storage or network telemetry. Capture stops and clears timers/listeners on navigation or explicit Stop. Added test-only root-scale simulation (100/125/150/200%) with measured computed text sizes and existing responsive layout/target metrics. No app runtime change. 444/444 complete local check, 44 hashes unchanged; CI/Pages and diagnostic measurement pending.

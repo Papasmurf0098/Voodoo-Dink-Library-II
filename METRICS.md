@@ -1,5 +1,10 @@
 # Voodoo Drink Library · measured development scorecard
 
+## Cycles 124–126 baseline and candidate
+
+Actual v4 trace at 320×568: ordinary card first frame after click (86ms later) layer class open, non-inert, computed visibility hidden, active card; visible at next timeout then source loses focus to BODY, no modal focusin by 400ms. Exact note first frame 75ms after click similarly hidden; source loses focus while visibility hidden, then BODY and visible by later samples. Candidate removes transition of visibility on entering, preserves exit transition/opacity and exact note URL.
+Actual root simulation 16→32px, 320×568: title 30→60px and service brief 15.2→30.4px correctly scale; tasting paragraph and training-list row both remain16px. At 200%, compare text 28px spread across 117.5px per column (243 total). At 390px title stays36px at both root sizes, comparison tracks145.5px each at 200%; reader 446→431px. Candidate rem conversion mathematically preserves defaults, and uses relative container width threshold ≤14rem, stack existing columns and visible existing labels. Actual after-measurements pending; no WCAG compliance or real-device claims.
+
 ## Cycle 123 diagnostic baseline
 
 Direct-page Chrome independent of the fixture: exact presentation result opened and scrolled to product note (scroll1242, visible, active BODY); ordinary Fortunate Son card opened with visible Close control but active BODY. This is a shared modal-opening focus issue, not established cause. Fixture v4 adds bounded safe focus event trace and root-font scale, plus actual computed reading text samples. W3C [Resize Text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html) and [Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) inform 200% and narrow 320px investigation, not a compliance claim; CSS root enlargement is not native Dynamic Type, real browser zoom, touch or assistive technology.
