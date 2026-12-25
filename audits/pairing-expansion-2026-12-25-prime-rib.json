@@ -1,0 +1,141 @@
+{
+  "checkedAt": "2026-12-25",
+  "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter.",
+  "foodLocationUrl": "https://voodoobayou.com/palmbeachgardens/",
+  "foodMenuUrl": "https://voodoobayou.com/menu/",
+  "baselinePairings": 776,
+  "addedPairings": 5,
+  "activePairings": 781,
+  "dishes": [
+    {
+      "id": "thursday-prime-rib",
+      "name": "House-Smoked Angus Prime Rib",
+      "components": "12 oz house-smoked Angus prime rib; accompaniments not specified.",
+      "service": "Thursday special (Dine-in only)",
+      "menuSection": "Daily Specials",
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "addedAt": "2026-12-25",
+      "aliases": [
+        "Prime Rib Thursday",
+        "Thursday Prime Rib"
+      ],
+      "serviceEvidence": [
+        {
+          "label": "Thursday special · October 12, 2026 PDF",
+          "detail": "The dated Daily Specials PDF also identifies this distinct Thursday dine-in prime rib. Not an ordinary lunch/dinner entrée or the separate prime rib po’ boy.",
+          "sourceUrl": "https://voodoobayou.com/wp-content/uploads/2026/10/VB-MENU-Happy-Hour-10.12.26.pdf#page=2",
+          "checkedAt": "2026-12-25"
+        }
+      ]
+    }
+  ],
+  "additions": [
+    {
+      "drinkId": "martin-ray",
+      "before": null,
+      "pair": {
+        "dishId": "thursday-prime-rib",
+        "name": "House-Smoked Angus Prime Rib",
+        "reason": "For a guest wanting a textured Cabernet, the 2023 wine-on-tap reference has fine tannins and a black-cherry aroma to accompany the smoked beef. Confirm the actual bottle or serving format.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-25",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.martinraywinery.com/wp-content/uploads/2025/05/MR_23_Napa-Valley_Cab-Sauv_Wine-on-Tap_Sell-Sheet.pdf",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://wine.napavintners.com/wine/cabernet-sauvignon",
+          "drinkFacts": "2023 Napa Valley wine-on-tap sheet: rich texture, fine chalky tannins and black-cherry aroma. The serving format at the venue is not established.",
+          "dishFacts": "Thursday dine-in special lists 12 oz house-smoked Angus prime rib; accompaniments not specified.",
+          "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+        }
+      }
+    },
+    {
+      "drinkId": "mise-en-place",
+      "before": null,
+      "pair": {
+        "dishId": "thursday-prime-rib",
+        "name": "House-Smoked Angus Prime Rib",
+        "reason": "The cited 2023 Cabernet offers dark fruit, cocoa and refined tannins for a structured red-wine accompaniment to smoked prime rib.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-25",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://textbookvineyards.com/wines/oakville-napa-valley-mise-en-place-cabernet-sauvignon-2023/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://wine.napavintners.com/wine/cabernet-sauvignon",
+          "drinkFacts": "2023 Oakville reference: dark fruit and cocoa on the palate, with refined tannins and a long finish.",
+          "dishFacts": "Thursday dine-in special lists 12 oz house-smoked Angus prime rib; accompaniments not specified.",
+          "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+        }
+      }
+    },
+    {
+      "drinkId": "silver-oak",
+      "before": null,
+      "pair": {
+        "dishId": "thursday-prime-rib",
+        "name": "House-Smoked Angus Prime Rib",
+        "reason": "For a fresher contrast to the richness of prime rib, the 2019 Alexander Valley reference has lively acidity and a berry-and-spice finish.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-25",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://silveroak.com/pages/tasting-notes/alexander-valley",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/",
+          "drinkFacts": "2019 Alexander Valley reference: lively acidity and lift, deep berry fruit and warm spice on the finish. Tannin firmness not stated.",
+          "dishFacts": "Thursday dine-in special lists 12 oz house-smoked Angus prime rib; accompaniments not specified.",
+          "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+        }
+      }
+    },
+    {
+      "drinkId": "darioush",
+      "before": null,
+      "pair": {
+        "dishId": "thursday-prime-rib",
+        "name": "House-Smoked Angus Prime Rib",
+        "reason": "The 2022 magnum reference has firm tannins and dark-fruit, cocoa and smoked-thyme character, a structured option alongside the house-smoked beef. Confirm the listed expression and vintage.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-25",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.darioush.com/shop/product/2022-signature-cabernet-sauvignon/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://wine.napavintners.com/wine/cabernet-sauvignon",
+          "drinkFacts": "2022 Signature Cabernet Sauvignon magnum winery reference: dark fruit, cocoa and smoked-thyme palate notes, velvety body and firm, polished tannins.",
+          "dishFacts": "Thursday dine-in special lists 12 oz house-smoked Angus prime rib; accompaniments not specified.",
+          "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+        }
+      }
+    },
+    {
+      "drinkId": "caymus",
+      "before": null,
+      "pair": {
+        "dishId": "thursday-prime-rib",
+        "name": "House-Smoked Angus Prime Rib",
+        "reason": "For a rounder red-wine style, the 2022 anniversary reference has rich texture, non-bitter tannins and balanced acidity to accompany the prime rib.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-25",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.caymus.com/wp-content/uploads/2024/06/2022-Caymus-Cab-50th-tasting-notes.pdf",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://wine.napavintners.com/wine/cabernet-sauvignon",
+          "drinkFacts": "2022 50th-anniversary Napa Valley winery sheet, page 2: rich, round texture, non-bitter textural tannins, restrained French oak and balancing acidity.",
+          "dishFacts": "Thursday dine-in special lists 12 oz house-smoked Angus prime rib; accompaniments not specified.",
+          "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+        }
+      }
+    }
+  ]
+}

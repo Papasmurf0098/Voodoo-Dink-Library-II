@@ -1032,6 +1032,7 @@ body { background-color: var(--obsidian); }
 .dish-service-evidence ul { padding: 0; margin: .35rem 0; list-style: none; }
 .dish-service-evidence li { border-top: 1px solid var(--line); padding: .5rem 0; min-width: 0; overflow-wrap: anywhere; }
 .dish-service-evidence h4 { margin: 0 0 .35rem; font-size: .875rem; color: var(--gold); }
+.dish-service-evidence h4:focus { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 2px; }
 .dish-service-evidence p, .dish-service-evidence small { font-size: .875rem; line-height: 1.45; overflow-wrap: anywhere; }
 .dish-service-evidence__scope { color: var(--muted); }
 .dish-service-evidence a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; color: var(--green); font-size: .875rem; }

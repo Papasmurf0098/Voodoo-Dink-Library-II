@@ -413,13 +413,13 @@ function renderShell() {
           <div><label for="flavorSelect">Flavor / texture notes</label><select id="flavorSelect" class="select-control"><option value="">Any profile</option>${Object.keys(FLAVOR_FILTERS).map((flavor) => `<option value="${escapeAttribute(flavor)}">${escapeHtml(flavor)}</option>`).join('')}</select></div>
           <a class="menu-link" href="https://voodoobayou.com/menu/" target="_blank" rel="noopener noreferrer">Voodoo Bayou menu ↗</a>
           <details id="dishLookup" class="dish-lookup" ${state.foodUnavailable ? 'hidden' : ''}>
-            <summary>Find a dish by name, ingredient or section</summary>
+            <summary>Find a dish or menu special</summary>
             <label for="dishLookupInput">Search recorded dishes or special names</label>
             <input id="dishLookupInput" type="search" class="select-control" placeholder="e.g. crab, sides, Wednesday" autocomplete="off" />
             <label for="dishServiceSelect">Menu service</label>
             <select id="dishServiceSelect" class="select-control"><option value="">Any service</option>${DISH_SERVICES.map(service=>`<option value="${service}">${service}</option>`).join('')}</select>
             <label class="switch-row"><input id="dishMatchesOnly" type="checkbox" /> <span>Only dishes with matching drinks</span></label>
-            <p class="dish-lookup-note">Search recorded menu words, aliases and service. Counts keep your other drink filters and replace only the dish. Reviewed suggestions, not availability or allergen verification.</p>
+            <p class="dish-lookup-note">Search dish names, ingredients or sections. Use Any service to find a named special; selecting its match opens the dated note. Counts preserve other drink filters. Reviewed suggestions, not current availability or allergen verification.</p>
             <p id="dishLookupCount" role="status"></p>
             <div id="dishLookupResults" class="dish-lookup-results"></div>
             <div id="dishLookupEmpty" class="dish-lookup-note" hidden>
@@ -925,10 +925,21 @@ function handleClick(event) {
       lookupField.focus({preventScroll:true});
       return;
     }
-    if (!state.foodUnavailable && state.food.some(dish=>dish.id===id)) {
+    const dish=state.food.find(dish=>dish.id===id);
+    if (!state.foodUnavailable && dish) {
+      const context=dishServiceContextMatch(dish,lookupField.value);
       cancelSearch(); state.dish = id; state.pendingDish = ''; state.dishLegacy=''; state.visible = PAGE_STEP;
       document.querySelector('#dishLookup').open = false;
-      syncUrl(); renderAll(); elements.dishSelect.focus({preventScroll:true});
+      syncUrl(); renderAll();
+      // A contextual search identifies an exact note, not the regular
+      // preparation. Reuse the disclosure and land on that heading only.
+      const evidence=context&&document.querySelector('#selectedDish .dish-service-evidence');
+      const heading=evidence&&[...evidence.querySelectorAll('h4')].find(node=>node.textContent===context);
+      if(heading){
+        evidence.open=true;
+        heading.focus({preventScroll:true});
+        heading.scrollIntoView?.({block:'nearest',behavior:'instant'});
+      }else elements.dishSelect.focus({preventScroll:true});
     }
   } else if (action === 'dish-lookup-recover') {
     if (searchTimer) renderLibrary();
@@ -1539,7 +1550,7 @@ function renderLibrary() {
   const dish = state.food.find((item) => item.id === state.dish);
   const dishDetail = document.querySelector('#selectedDish');
   dishDetail.hidden = !dish;
-  const dishDetailMarkup = dish ? `<strong>${escapeHtml(dish.name)}</strong>${legacyDishNotice(dish)}<p>${escapeHtml(dish.components)}</p><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · Menu checked ${escapeHtml(dish.checkedAt)} · ${dishSuggestionCount(dish.id)} in full library</small>${dishServiceEvidenceMarkup(dish)}` : '';
+  const dishDetailMarkup = dish ? `<strong>${escapeHtml(dish.name)}</strong>${legacyDishNotice(dish)}<p>${escapeHtml(dish.components)}</p><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · Menu checked ${escapeHtml(dish.checkedAt)} · ${dishSuggestionCount(dish.id)} in full library</small>${dishServiceEvidenceMarkup(dish,{selected:true})}` : '';
   // Ordinary query/family changes must not close a source disclosure or
   // destroy its focused link while the exact selected dish is unchanged.
   if(renderedDishDetailMarkup!==dishDetailMarkup){
@@ -2493,15 +2504,15 @@ function legacyDishNotice(dish) {
   return text?`<small class="legacy-dish-note">${escapeHtml(text)}</small>`:'';
 }
 
-function dishServiceEvidenceMarkup(dish) {
+function dishServiceEvidenceMarkup(dish,{selected=false}={}) {
   const notes=dish?.serviceEvidence||[];
   if(!notes.length)return '';
   return `<details class="dish-service-evidence">
     <summary>Special service notes (${notes.length})</summary>
-    <p class="dish-service-evidence__scope">Dated listing context only, not confirmation of current service or dietary clearance.</p>
+    <p class="dish-service-evidence__scope"${selected?' id="selected-dish-service-scope"':''}>Dated listing context only, not confirmation of current service or dietary clearance.</p>
     <ul>${notes.map(note=>{
       const url=safeUrl(note.sourceUrl);
-      return `<li><h4>${escapeHtml(note.label)}</h4><p>${escapeHtml(note.detail)}</p><small>Source checked ${escapeHtml(note.checkedAt)}</small>${url?`<a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Read source for ${escapeAttribute(note.label)} (opens in a new tab)">Read source ↗</a>`:''}</li>`;
+      return `<li><h4${selected?' tabindex="-1" aria-describedby="selected-dish-service-scope"':''}>${escapeHtml(note.label)}</h4>${note.aliases?.length?`<small>Recorded program: ${escapeHtml(note.aliases.join(" · "))}</small>`:""}<p>${escapeHtml(note.detail)}</p><small>Source checked ${escapeHtml(note.checkedAt)}</small>${url?`<a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Read source for ${escapeAttribute(note.label)} (opens in a new tab)">Read source ↗</a>`:''}</li>`;
     }).join('')}</ul>
   </details>`;
 }

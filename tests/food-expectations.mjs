@@ -7,12 +7,15 @@ export const FOOD_GROUPS=Object.freeze([
   {service:'Brunch',section:'',meals:['Brunch'],ids:['watermelon','steak-eggs','gravy','crab-benedict','bayou-breakfast-slam','avocado-toast','eggs-sardou','voodoo-brunch-burger','banana-french-toast-sticks','crawfish-benedict','bacon-benedict']},
   {service:'Lunch / Dinner',section:'Sides',meals:['Lunch','Dinner'],ids:['tasso-ham-mac-cheese','crawfish-cornbread-stuffing','smokey-collards','scalloped-potatoes','braised-green-beans','cajun-waffle-fries','red-beans-rice','charred-broccolini-cauliflower']},
   {service:'Thursday special (Dine-in only)',section:'Daily Specials',meals:[],ids:['thursday-prime-rib']},
+  {service:'Monday–Friday special (Open–3 PM)',section:'Lunch Special',meals:[],ids:['cajun-fries-lunch-special','fried-chicken-lunch-special']},
 ]);
 export const HISTORICAL_FOOD_ROUTES=Object.freeze([['mac','corn-ribs'],['grits','voodoo-krewe-snapper'],['fried-oysters','frenchmen-fried-oysters']]);
-export const UNPAIRED_DISH_IDS=Object.freeze(['tasso-ham-mac-cheese','crawfish-cornbread-stuffing','smokey-collards','scalloped-potatoes','braised-green-beans','cajun-waffle-fries','red-beans-rice','charred-broccolini-cauliflower','thursday-prime-rib']);
+export const UNPAIRED_DISH_IDS=Object.freeze(['tasso-ham-mac-cheese','crawfish-cornbread-stuffing','smokey-collards','scalloped-potatoes','braised-green-beans','cajun-waffle-fries','red-beans-rice','charred-broccolini-cauliflower','cajun-fries-lunch-special','fried-chicken-lunch-special']);
 export const EXPECTED_ACTIVE_DISH_IDS=FOOD_GROUPS.flatMap(group=>group.ids).sort();
 export const EXPECTED_ACTIVE_DISH_COUNT=EXPECTED_ACTIVE_DISH_IDS.length;
 export const EXPECTED_FOOD_RECORD_COUNT=EXPECTED_ACTIVE_DISH_COUNT+HISTORICAL_FOOD_ROUTES.length;
 export const expectedServiceIds=(service='')=>FOOD_GROUPS.filter(group=>!service||group.meals.includes(service)).flatMap(group=>group.ids).sort();
 export const expectedServiceCount=service=>expectedServiceIds(service).length;
 export const expectedSectionIds=section=>FOOD_GROUPS.filter(group=>group.section===section).flatMap(group=>group.ids).sort();
+
+export const EXPECTED_YOU_PICK_IDS=Object.freeze(['blackened-chicken-po-boy','cajun-fries-lunch-special','caesar','fried-chicken-lunch-special','fried-oyster-po-boy','gumbo','pear','red-beans-rice','shrimp-po-boy','smokey-collards','wings'].sort());

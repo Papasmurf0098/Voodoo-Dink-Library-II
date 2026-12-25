@@ -1,3 +1,4 @@
+import {EXPECTED_PAIRING_COUNT} from './pairing-expectations.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -39,7 +40,7 @@ test('seven individually checked brunch mains have separate IDs and exact menu b
 });
 test('brunch suggestions are individually ledgered, diverse and appropriate for sweet and spicy dishes',()=>{
  const all=normalizeCatalog(read('data/drinks.json'));
- assert.equal(all.flatMap(e=>e.pairings.restaurant).length,776);
+ assert.equal(all.flatMap(e=>e.pairings.restaurant).length,EXPECTED_PAIRING_COUNT);
  const ledger=read('audits/pairing-expansion-2026-12-25-brunch.json');
  assert.equal(ledger.baselinePairings,749);assert.equal(ledger.addedPairings,25);assert.equal(ledger.activePairings,774);
  const nonalcohol=new Set(['Water','Mocktail','Soft Drink']);
@@ -99,7 +100,7 @@ test('four prior brunch records are rechecked without erasing historical item fa
  assert.equal(payload.reviewedAt,'2026-09-07');
  const all=normalizeCatalog(read('data/drinks.json'));
  assert.equal(all.filter(e=>e.pairings.restaurant.some(p=>p.dishId==='crab-benedict')).length,4);
- assert.equal(all.flatMap(e=>e.pairings.restaurant).length,776);
+ assert.equal(all.flatMap(e=>e.pairings.restaurant).length,EXPECTED_PAIRING_COUNT);
  const ledger=read('audits/brunch-existing-recheck-2026-12-25.json');
  assert.deepEqual(ledger.updates.map(x=>x.id).sort(),Object.keys(prior).sort());
 });

@@ -65,6 +65,7 @@
   function checkedServiceEvidence(value) {
     return value == null || (Array.isArray(value) && value.every(row=>{
       if(!row||!object(row)||!['label','detail','sourceUrl','checkedAt'].every(key=>hasText(row[key])))return false;
+      if(row.aliases!=null&&(!Array.isArray(row.aliases)||!row.aliases.every(hasText)))return false;
       try{const url=new URL(row.sourceUrl);return url.protocol==='https:'&&Boolean(url.hostname);}catch{return false;}
     }));
   }

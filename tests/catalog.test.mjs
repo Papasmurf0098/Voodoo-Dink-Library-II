@@ -1,3 +1,4 @@
+import {EXPECTED_PAIRING_COUNT} from './pairing-expectations.mjs';
 import {EXPECTED_ACTIVE_DISH_COUNT,EXPECTED_FOOD_RECORD_COUNT,UNPAIRED_DISH_IDS} from './food-expectations.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -54,7 +55,7 @@ test('pairings resolve to real menu records and uncertain identities stay unpair
       count++;
     }
   }
-  assert.equal(count, 776);
+  assert.equal(count, EXPECTED_PAIRING_COUNT);
   assert.equal(entries.filter((entry) => !entry._hasPairings).length, 11);
 });
 
@@ -231,7 +232,7 @@ test('dish facets count each reviewed drink once and search names, menu componen
   const { searchDishes }=await import('../js/catalog.js');
   const dishes=food.dishes.filter(dish=>dish.status!=='not-found');
   const {dishCounts}=deriveFacets(entries);
-  assert.equal([...dishCounts.values()].reduce((a,b)=>a+b,0),776);
+  assert.equal([...dishCounts.values()].reduce((a,b)=>a+b,0),EXPECTED_PAIRING_COUNT);
   assert.equal(dishCounts.get('oysters-rockefeller'),2);
   assert.equal(dishCounts.get('roast-chicken'),163);
   assert.equal(dishCounts.get('eggs'),19);

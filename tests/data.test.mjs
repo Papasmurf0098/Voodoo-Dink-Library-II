@@ -1,3 +1,4 @@
+import {EXPECTED_PAIRING_COUNT} from './pairing-expectations.mjs';
 import {EXPECTED_ACTIVE_DISH_COUNT} from './food-expectations.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -104,7 +105,7 @@ test('Rockefeller has its own sourced dish identity and the four rechecked class
   assert.match(byId.get('burger').components,/double patty/i);
   assert.equal(byId.get('biscuits').checkedAt,'2026-12-23');
   const catalog=read('drinks').entries.filter(e=>!e.duplicateOf);
-  assert.equal(catalog.flatMap(e=>e.pairings.restaurant).length,776);
+  assert.equal(catalog.flatMap(e=>e.pairings.restaurant).length,EXPECTED_PAIRING_COUNT);
   assert.deepEqual(catalog.filter(e=>e.pairings.restaurant.some(p=>p.dishId===rockefeller.id)).map(e=>e.id).sort(),['laurent-perrier-brut-champagne','santa-margherita']);
 });
 test('17 rechecked existing menu items expose actual lunch and dinner service and preserve prior dates',()=>{

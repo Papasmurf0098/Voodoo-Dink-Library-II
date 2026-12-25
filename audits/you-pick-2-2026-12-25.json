@@ -1,0 +1,241 @@
+{
+  "checkedAt": "2026-12-25",
+  "sourceUrl": "https://voodoobayou.com/menu/",
+  "sourceSection": "Lunch Special / You Pick 2",
+  "scope": "Dated listing context only. Do not infer the full regular dish, side, condiment, recipe, stock, serving size outside the listed special, or dietary status. No prices or live availability claims.",
+  "priorRecordCount": 68,
+  "activeRecordCount": 70,
+  "changes": [
+    {
+      "dishId": "caesar",
+      "before": null,
+      "after": [
+        {
+          "label": "You Pick 2 lunch special",
+          "detail": "Listed Monday–Friday from open–3 PM; choose one soup, salad or side and one entree. Caesar Salad is a choice in the soup/salad/side group; full salad upgrade listed.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "dishId": "pear",
+      "before": null,
+      "after": [
+        {
+          "label": "You Pick 2 lunch special",
+          "detail": "Listed Monday–Friday from open–3 PM; choose one soup, salad or side and one entree. Pear & Pecan is a choice in the soup/salad/side group; full salad upgrade listed.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "dishId": "gumbo",
+      "before": null,
+      "after": [
+        {
+          "label": "You Pick 2 lunch special",
+          "detail": "Listed Monday–Friday from open–3 PM; choose one soup, salad or side and one entree. Cup of gumbo is a choice in the soup/salad/side group; large gumbo upgrade listed.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "dishId": "blackened-chicken-po-boy",
+      "before": [
+        {
+          "label": "Fat Tuesday po’ boy special",
+          "detail": "The Tuesday dine-in program lists po’ boys as a group. Confirm the offered choice and portion.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ],
+      "after": [
+        {
+          "label": "Fat Tuesday po’ boy special",
+          "detail": "The Tuesday dine-in program lists po’ boys as a group. Confirm the offered choice and portion.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        },
+        {
+          "label": "You Pick 2 lunch special",
+          "detail": "Listed Monday–Friday from open–3 PM; choose one soup, salad or side and one entree. Blackened chicken is listed as a half po’ boy entree choice; full po’ boy upgrade listed. Regular sandwich accompaniments are not restated.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "dishId": "fried-oyster-po-boy",
+      "before": [
+        {
+          "label": "Fat Tuesday po’ boy special",
+          "detail": "The Tuesday dine-in program lists po’ boys as a group. Confirm the offered choice and portion.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ],
+      "after": [
+        {
+          "label": "Fat Tuesday po’ boy special",
+          "detail": "The Tuesday dine-in program lists po’ boys as a group. Confirm the offered choice and portion.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        },
+        {
+          "label": "You Pick 2 lunch special",
+          "detail": "Listed Monday–Friday from open–3 PM; choose one soup, salad or side and one entree. Fried oyster is listed as a half po’ boy entree choice; full po’ boy upgrade listed. Regular sandwich accompaniments are not restated.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "dishId": "shrimp-po-boy",
+      "before": [
+        {
+          "label": "Fat Tuesday po’ boy special",
+          "detail": "The Tuesday dine-in program lists po’ boys as a group. Confirm the offered choice and portion.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ],
+      "after": [
+        {
+          "label": "Fat Tuesday po’ boy special",
+          "detail": "The Tuesday dine-in program lists po’ boys as a group. Confirm the offered choice and portion.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        },
+        {
+          "label": "You Pick 2 lunch special",
+          "detail": "Listed Monday–Friday from open–3 PM; choose one soup, salad or side and one entree. Blackened or fried shrimp is listed as a half po’ boy entree choice; full po’ boy upgrade listed. Regular sandwich accompaniments are not restated.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "dishId": "wings",
+      "before": [
+        {
+          "label": "Fat Tuesday wings special",
+          "detail": "Tuesday dine-in program lists the smoked wings with a minimum order of three.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        },
+        {
+          "label": "Happy Hour wings",
+          "detail": "The bar-only Happy Hour menu lists smoked wings with a minimum order of three. Confirm actual service.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ],
+      "after": [
+        {
+          "label": "Fat Tuesday wings special",
+          "detail": "Tuesday dine-in program lists the smoked wings with a minimum order of three.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        },
+        {
+          "label": "Happy Hour wings",
+          "detail": "The bar-only Happy Hour menu lists smoked wings with a minimum order of three. Confirm actual service.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        },
+        {
+          "label": "You Pick 2 lunch special",
+          "detail": "Listed Monday–Friday from open–3 PM; choose one soup, salad or side and one entree. Four hickory-smoked chicken wings are listed as an entree choice; sauce and accompaniments are not restated.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "dishId": "smokey-collards",
+      "before": [
+        {
+          "label": "You Pick 2 lunch special",
+          "detail": "That lunch-special listing specifically names ham hock in the collards. The regular Sides listing only marks pork; its complete recipe is not specified.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ],
+      "after": [
+        {
+          "label": "You Pick 2 lunch special",
+          "detail": "Listed Monday–Friday from open–3 PM; choose one soup, salad or side and one entree. That lunch-special listing specifically names ham hock in the collards. The regular Sides listing only marks pork; its complete recipe is not specified.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "dishId": "red-beans-rice",
+      "before": [
+        {
+          "label": "You Pick 2 lunch special",
+          "detail": "The lunch-special listing marks the red beans and rice as containing pork; it does not specify the complete recipe.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ],
+      "after": [
+        {
+          "label": "You Pick 2 lunch special",
+          "detail": "Listed Monday–Friday from open–3 PM; choose one soup, salad or side and one entree. The lunch-special listing marks the red beans and rice as containing pork; it does not specify the complete recipe.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ]
+    }
+  ],
+  "additions": [
+    {
+      "id": "cajun-fries-lunch-special",
+      "name": "Cajun Fries (You Pick 2)",
+      "components": "Listed as Cajun Fries; shape, seasoning and preparation not specified.",
+      "service": "Monday–Friday special (Open–3 PM)",
+      "menuSection": "Lunch Special",
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "addedAt": "2026-12-25",
+      "serviceEvidence": [
+        {
+          "label": "You Pick 2 lunch special",
+          "detail": "Listed Monday–Friday from open–3 PM; choose one soup, salad or side and one entree. Cajun Fries is one soup/salad/side group option; this listing does not specify waffle shape or establish identity with the regular Cajun Waffle Fries side.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "id": "fried-chicken-lunch-special",
+      "name": "Two-piece Fried Chicken (You Pick 2)",
+      "components": "Two-piece fried chicken; listed choices are wing and thigh, drum and breast, breast and wing, or thigh and drum; no biscuit, sauce or side specified.",
+      "service": "Monday–Friday special (Open–3 PM)",
+      "menuSection": "Lunch Special",
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "addedAt": "2026-12-25",
+      "serviceEvidence": [
+        {
+          "label": "You Pick 2 lunch special",
+          "detail": "Listed Monday–Friday from open–3 PM; choose one soup, salad or side and one entree. Two-piece fried chicken is one entree choice. The menu lists exact combinations separately from its regular chicken-and-biscuit plate.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ]
+    }
+  ],
+  "notInferred": [
+    "Prime rib Po’ Boy is not listed in the half-po’ boy choice list.",
+    "Cajun Fries special is not assumed to be waffle-shaped.",
+    "Two-piece fried chicken excludes unstated biscuit or sauce claims; no inherited pairings."
+  ]
+}
