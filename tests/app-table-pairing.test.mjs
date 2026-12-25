@@ -30,7 +30,7 @@ test('table pairing distinguishes two known dishes with no overlap from a dish w
  const ui=await mount('?dish=burger');
  try{
   assert.ok(ui.$('#tablePairing'));await open(ui);choose(ui,'gumbo');assert.equal(ids(ui).length,0);assert.match(ui.$('#tablePairingCount').textContent,/No shared reviewed pairings/);assert.match(ui.$('#tablePairingCount').textContent,/not.*impossible|not.*unsuitable/i);
-  choose(ui,'tasso-ham-mac-cheese');assert.match(ui.$('#tablePairingCount').textContent,/has no reviewed drink suggestions/);
+  choose(ui,'scalloped-potatoes');assert.match(ui.$('#tablePairingCount').textContent,/has no reviewed drink suggestions/);
   choose(ui,'');assert.match(ui.$('#tablePairingCount').textContent,/Choose a second dish/);assert.equal(ui.$('#dishSelect').value,'burger');assert.equal(ui.$('#resultCount').textContent,'20 profiles');
   select(ui,'#dishSelect','');assert.equal(ui.$('#tablePairing').hidden,true);assert.equal(ui.$('#tablePairing').open,false);
  }finally{ui.close();}
@@ -86,7 +86,7 @@ test('table selection rejects invalid historical checkpoint and cannot leak to a
 });
 
 test('an unpaired primary stays with the existing evidence-gap message and no redundant disclosure',async()=>{
- const ui=await mount('?dish=tasso-ham-mac-cheese');
+ const ui=await mount('?dish=scalloped-potatoes');
  try{assert.equal(ui.$('#tablePairing').hidden,true);assert.match(ui.$('.empty-state').textContent,/No reviewed pairings/);}finally{ui.close();}
 });
 test('a restored second dish waits for the optional menu without exposing stale controls',async()=>{

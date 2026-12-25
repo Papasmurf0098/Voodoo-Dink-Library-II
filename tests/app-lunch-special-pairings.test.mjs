@@ -18,7 +18,7 @@ test('two distinct You Pick 2 records have exact conditional, provenance-backed 
   if(pair.dishId===fries){assert.match(pair.reason,/if.*fried/i);assert.match(pair.editorialReview.dishFacts,/shape, seasoning and preparation not specified/i);}
   assert.doesNotMatch(pair.reason,/hot honey|buttermilk biscuit|waffle fries|included drink/i);
  }
- assert.equal(ids('cajun-waffle-fries').length,0);assert.equal(ids('fried-chicken').length,10);
+ assert.deepEqual(ids('cajun-waffle-fries'),['laurent-perrier-brut-champagne','opera-prima','san-pellegrino']);assert.equal(ids('fried-chicken').length,10);
  assert.deepEqual(fsSame(),true);
 });
 function fsSame(){return readFileSync(new URL('data/drinks.json',root)).equals(readFileSync(new URL('drinks.json',root)));}

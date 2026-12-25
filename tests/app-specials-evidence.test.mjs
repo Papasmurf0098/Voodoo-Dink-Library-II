@@ -72,15 +72,19 @@ test('selected dish shows regular details first, optional special evidence and e
   assert.equal(brief.open,false);assert.match(brief.textContent,/combined.*chili-butter or Rockefeller/i);
  }finally{ui.close();}
 });
-test('Cajun Fries lunch special has three exact conditional wine references and separate regular fries remain unpaired',async()=>{
+test('Cajun Fries lunch special has three exact conditional wine references and separate regular fries keep their own two wine references',async()=>{
  const ui=await mount('?dish=cajun-fries-lunch-special&family=Wine');
  try{
   assert.equal(ui.$('#resultCount').textContent,'3 profiles');
   assert.match(ui.$('#selectedDish').textContent,/Lunch Special.*Monday–Friday special (?:\(Open–3 PM\))/is);
   assert.deepEqual([...ui.win.document.querySelectorAll('.card-open')].map(n=>n.dataset.drinkId).sort(),['laurent-perrier-brut-champagne','moet-chandon','opera-prima']);
   const primary=ui.$('#dishSelect');primary.value='cajun-waffle-fries';primary.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
+  assert.equal(ui.$('#resultCount').textContent,'2 profiles');
+  assert.deepEqual([...ui.win.document.querySelectorAll('.card-open')].map(n=>n.dataset.drinkId).sort(),['laurent-perrier-brut-champagne','opera-prima']);
+  assert.equal(ui.$('#selectedDish .dish-service-evidence'),null);
+  primary.value='scalloped-potatoes';primary.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
   assert.equal(ui.$('#resultCount').textContent,'0 profiles');
-  assert.match(ui.$('.empty-state').textContent,/No reviewed pairings for Cajun Waffle Fries/);
+  assert.match(ui.$('.empty-state').textContent,/No reviewed pairings for Scalloped Potatoes/);
   assert.match(ui.$('[data-action="clear-dish-only"]').textContent,/Clear dish only \(36\)/);
   ui.click('[data-action="clear-dish-only"]');assert.equal(ui.$('#resultCount').textContent,'36 profiles');
   assert.equal(new URL(ui.win.location.href).searchParams.get('family'),'Wine');
