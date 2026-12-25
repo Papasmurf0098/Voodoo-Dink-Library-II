@@ -376,3 +376,8 @@ test('dish-palate QA scenario is a fixed publicly documented drink and dish with
  const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
  assert.match(css,/\.palate-exploration > h4\s*\{[^}]*font-size:\s*\.875rem[^}]*overflow-wrap:\s*anywhere/);
 });
+
+test('service-palate shortcut and named return reuse full-height wrapping controls',()=>{
+ const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+ assert.match(css,/\.service-palate-search,\s*\.service-palate-return\s*\{[^}]*min-height:\s*44px[^}]*max-width:\s*100%[^}]*white-space:\s*normal[^}]*overflow-wrap:\s*anywhere/);
+});

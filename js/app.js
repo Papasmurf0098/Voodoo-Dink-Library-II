@@ -792,7 +792,9 @@ function handleClick(event) {
         node.textContent===techniqueLine&&node.closest('[data-training-field]')?.dataset.trainingField===techniqueField);
       // A source return uses an exact mapped product and original field;
       // never substitute a different field or a generic menu ingredient.
-      const target=sectionLink.hasAttribute('data-service-tasting-return')&&section.id==='profileService'?section.querySelector('.service-tasting-reference'):techniqueLine!==undefined?(exactTechniqueLines.length===1?exactTechniqueLines[0]:null):trainingNote?[...section.querySelectorAll('button[data-profile-note]')].find(node=>
+      const target=section.id==='profilePalateSearch'?section.querySelector('summary'):
+        sectionLink.hasAttribute('data-service-palate-return')&&section.id==='profileService'?section.querySelector('.service-palate-search'):
+        sectionLink.hasAttribute('data-service-tasting-return')&&section.id==='profileService'?section.querySelector('.service-tasting-reference'):techniqueLine!==undefined?(exactTechniqueLines.length===1?exactTechniqueLines[0]:null):trainingNote?[...section.querySelectorAll('button[data-profile-note]')].find(node=>
         node.dataset.profileNote===trainingNote&&node.closest('[data-training-field]')?.dataset.trainingField===trainingField)
         :noteId?[...section.querySelectorAll('[data-product-note]')].find(node=>node.dataset.productNote===noteId):section;
       if(!target)return;
@@ -3961,6 +3963,7 @@ function palateExplorationMarkup(entry) {
     ${dishChoices.length?`<h4>Keep pairing suggestions for ${escapeHtml(dish.name)} · all ${escapeHtml(entry.family)}</h4>${buttons(dishChoices,dish)}`:''}
     <p class="service-scope">Search all ${escapeHtml(entry.family)} primary palate notes, not just your current filters.</p>
     ${buttons(choices,null)}
+    <button type="button" class="text-button service-palate-return" data-profile-section="profileService" data-service-palate-return aria-controls="profileService">Back to service brief ↑</button>
   </details>`;
 }
 
@@ -4382,6 +4385,7 @@ function quickReadMarkup(entry) {
   const summary=tastingSummary(entry,4);
   const pairingBrief=servicePairingMarkup(entry,summary);
   const additionalTasting=getIndependentTastingReference(entry);
+  const palateLookup=!studyRound&&palateExplorationOptions(entry).length>0;
   const seasonal = entry.menu?.status === 'listed' && entry.menu?.seasonal;
   const menuLabel = seasonal ? 'Seasonal menu listing' : entry.menu?.status === 'listed' ? 'Menu listed' : 'Historical reference';
   return `
@@ -4392,7 +4396,7 @@ function quickReadMarkup(entry) {
       </div>
       <p class="service-scope">${recipe ? 'Ingredient-based expectation · ' : ''}${escapeHtml(scope)}</p>
       <div class="service-brief-grid">
-        ${summary.notes.length ? `<div class="service-taste"><h3>${escapeHtml(summary.label)}</h3><p>${escapeHtml(summary.text)}</p>${additionalTasting?`<button type="button" class="text-button service-tasting-reference" data-profile-section="profileIndependentTasting" aria-controls="profileIndependentTasting">Additional tasting reference ↓</button>`:''}</div>` : ''}
+        ${summary.notes.length ? `<div class="service-taste"><h3>${escapeHtml(summary.label)}</h3><p>${escapeHtml(summary.text)}</p>${palateLookup?`<button type="button" class="text-button service-palate-search" data-profile-section="profilePalateSearch" aria-controls="profilePalateSearch">Find drinks by a palate note ↓</button>`:''}${additionalTasting?`<button type="button" class="text-button service-tasting-reference" data-profile-section="profileIndependentTasting" aria-controls="profileIndependentTasting">Additional tasting reference ↓</button>`:''}</div>` : ''}
         ${pairingBrief}
         <div class="service-confirm${contrast ? ' service-confirm--contrast' : ''}"><h3>Confirm before describing</h3>${contrast ? recipeContrastMarkup(contrast) : `<p>${escapeHtml(entry.research?.ambiguityStatus || 'Reference only; venue pour not inspected.')}</p>`}
         <small>${seasonal ? 'Seasonal listing checked ' + escapeHtml(entry.menu.checkedAt || 'unknown date') + '. Confirm current availability.' : entry.menu?.status === 'listed' ? 'Menu listing is not a stock guarantee.' : 'Not found on retrieved menu; not a confirmed discontinuation.'}</small>${recipeVersionMarkup(entry)}${recordedStrengthConflict(entry)?'<small>Check the served package or keg before stating ABV.</small>':''}${labelCheckMarkup(entry)}</div>
