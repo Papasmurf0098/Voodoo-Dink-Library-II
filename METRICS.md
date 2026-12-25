@@ -4,7 +4,7 @@
 |---|---|
 | Active drink coverage | 359 distinct / 360 stored; all individually reviewed |
 | Food | 67 active / 70 stored menu dishes; 817 reviewed drink/food relationships; 121 targeted editorial additions; 495 generic-only |
-| Independent notes | 140 → 146 distinct; 55 Whiskey, 61 Spirit, 25 Wine, 5 Beer; actual precise stages 134 aroma, 145 palate/texture, 124 finish |
+| Independent notes | 140 → 146 distinct; 55 Whiskey, 61 Spirit, 25 Wine, 5 Beer; actual precise stages 134 aroma, 145 palate/texture, 124 finish. Candidate 146 → 151: Beer 5 → 10; 139 aroma, 150 palate/texture, 127 finish. All 146 prior reference objects exact. |
 | Original training | 25 sheets, 237 original source lines, exact PDF references |
 | Pairing workflow | Actual desktop 320×568 at simulated root32: 66 second options → 2 results for “red beans”; unmatched query retains shared selection, Clear restores66. Raw Oysters Wine3 + Rockefeller2 share Santa Margherita1, swap changes main3→2 without losing shared result; browser Back restores query/dishes. |
 | Study source drift (389) | Synthetic unchanged and metadata-free legacy checkpoints resume; actual corrected source synthetic tests prevent stale answers while preserving unrelated mode. New checkpoint stores only compact hash. Actual Chrome Pause/Resume and profile detour retained Fortunate Son page 15 exact answer. |

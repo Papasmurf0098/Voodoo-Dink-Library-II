@@ -1,5 +1,13 @@
 # Voodoo Drink Library II · release notes
 
+## Candidate 395–399 · five separately reported beer samples
+
+395: La Fin du Monde exact judge review (2019, updated 2025, 9% reference) adds full texture, fruit and malt with lengthy peppery/herbal bitterness. Golden Monkey panel (2015 issue, page labels 2020, 9.5% reference not 9% venue menu) adds caramelized malt/citrus and long bitterness, does not turn panel's absent dry finish into a claim.
+396: Hop Gun IPA panel (2016 issue, page says 2020, 7% reference) distinguishes light/thin texture from fruit, pine/honey/plum aroma. Floridian bottled 2016 individual reviewer (5.2%) reports bread-to-banana/citrus palate and smooth medium body; neither independently establishes a finish. Their current producer descriptions remain separate.
+397: AndyGator judge review (2015, updated 2025, 8% reference) adds malt aroma and distinct bread/graham/honey palate and clean full-textured finish. No ingredient or actual pour claims; Stella, Single in Havana and Spearfish deferred.
+398: exact stage roster, queries and historical practice cohorts 146→151; all 146 original objects unchanged; Beer5→10, aroma139, palate/texture150, finish127; five new Beer IDs only. Both drink catalog files, food and flavor audit unchanged.
+399: three red→green to reproduce missing references and stage lookup; eight focused tests pass including historical beer cohort, exact roster, live UI simulation, and source link. Audit ledger audits/independent-beer-2026-12-25.json; runtime 03b0c0596f53fe2b6a50db1f hashes44. Full NY/UTC, CI and Pages/browser pending. Plan docs/superpowers/plans/2026-12-25-independent-beer-evidence.md.
+
 ## Candidate 390–394 · source-aware recipe comparison navigation
 
 390: live narrow-browser audit demonstrated Fortunate Son/Snake Oil original comparison disclosure 4,256 CSS pixels below the comparison heading at 320×568/root32, closed and no direct jump; prior Blanche exact-version direct shortcut remains unchanged.

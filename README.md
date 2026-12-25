@@ -6,7 +6,7 @@ A tasting and service reference for Voodoo Bayou, Palm Beach Gardens. 360 stored
 
 ## Current release
 
-389 rounds live and verified, including 146 independent tasting references, 67 active menu dishes, 817 reviewed drink/dish relationships and 25 original training pages. 867 tests in both New York and UTC and CI; see [verified handoff](NEXT_SESSION.md). Candidate 390–394 adds source-aware recipe comparison navigation without changing drink, menu, tasting or recipe content.
+389 rounds live and verified, including 146 independent tasting references, 67 active menu dishes, 817 reviewed drink/dish relationships and 25 original training pages. 867 tests in both New York and UTC and CI; see [verified handoff](NEXT_SESSION.md). Candidate 390–394 adds source-aware recipe comparison navigation; candidate 395–399 adds five distinct historical beer tasting references. Neither changes catalog drinks, recipes or menu.
 
 ## Find, compare and study
 
