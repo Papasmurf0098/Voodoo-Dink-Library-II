@@ -25,7 +25,8 @@ test('eight standalone regular sides keep source-specific names and pork markers
  assert.deepEqual(catalog.filter(e=>e.pairings.restaurant.some(p=>p.dishId===reviewed)).map(e=>e.id).sort(),['kim-crawford','mannequin','opera-prima','san-pellegrino','stella']);
  assert.deepEqual(catalog.filter(e=>e.pairings.restaurant.some(p=>p.dishId==='tasso-ham-mac-cheese')).map(e=>e.id).sort(),['opera-prima','san-pellegrino','stella']);
  assert.deepEqual(catalog.filter(e=>e.pairings.restaurant.some(p=>p.dishId==='cajun-waffle-fries')).map(e=>e.id).sort(),['laurent-perrier-brut-champagne','opera-prima','san-pellegrino']);
- assert.ok(!catalog.some(e=>e.pairings.restaurant.some(p=>ids.includes(p.dishId)&&![reviewed,'tasso-ham-mac-cheese','cajun-waffle-fries'].includes(p.dishId))),'the remaining five side IDs retain no inferred relationships');
+ assert.deepEqual(catalog.filter(e=>e.pairings.restaurant.some(p=>p.dishId==='smokey-collards')).map(e=>e.id).sort(),['beeker','kim-crawford','san-pellegrino']);
+ assert.ok(!catalog.some(e=>e.pairings.restaurant.some(p=>ids.includes(p.dishId)&&![reviewed,'tasso-ham-mac-cheese','cajun-waffle-fries','smokey-collards'].includes(p.dishId))),'the remaining four side IDs retain no inferred relationships');
 });
 test('recorded Sides section, meal and exact Tasso names are searchable without replacing old mac',()=>{
  for(const service of ['','Lunch','Dinner'])assert.deepEqual(searchDishes(current,'sides',service).map(d=>d.id).sort(),ids.slice().sort());

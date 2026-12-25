@@ -52342,6 +52342,23 @@
               "dishFacts": "Ordinary lunch Sides list Tasso Mac & Cheese; dinner Sides specifies Tasso Ham Mac & Cheese and marks pork. Cheese variety, other ingredients, preparation and richness are not specified. Distinct from historical Stuffed Mac & Cheese.",
               "scope": "Conditional editorial suggestion based on the cited beverage reference and named regular adult lunch/dinner side, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Actual preparation and intensity matter; confirm the beverage and dish. No lunch-special or kids-menu pairing is implied."
             }
+          },
+          {
+            "dishId": "wings",
+            "name": "Hickory Smoked Chicken Wings",
+            "reason": "Fresh bubbles and lightly sweet fruit can contrast the regular wing plate’s blue cheese; if served as a special, confirm its accompaniments and sauce intensity.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://garciacarrionusa.com/wp-content/uploads/2024/09/Opera-Prima-SparklingSPARKLING-WINE-OPERA-PRIMA_Part2.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/winter-wine-and-food-matching/",
+              "drinkFacts": "Brut producer sheet p1 notes lively bubbles, slight sweetness and lychee-like palate; separately recommends cheese plates. No measured acidity stated in this sheet.",
+              "dishFacts": "Ordinary lunch and dinner list hickory-smoked wings with Buffalo sauce, blue cheese and celery. The You Pick 2 four-wing special, Happy Hour and Fat Tuesday listings do not restate ordinary sauce or accompaniments; heat level is not specified.",
+              "scope": "Conditional editorial suggestion from the cited reference and exact recorded menu context, not a tested pairing, restaurant endorsement, stock confirmation or dietary guarantee. Confirm actual dish preparation and beverage. Pairing reasons for the ordinary dish may not apply to special portions or sauces."
+            }
           }
         ]
       },
@@ -53897,6 +53914,23 @@
             "name": "Shrimp & Crawfish Étouffée",
             "reason": "If the served bottle is the cited QbA, restrained sweetness offers a sweet contrast to spicy Creole sauce. Dry and Kabinett bottlings require a separate assessment.",
             "sourceUrl": "https://voodoobayou.com/menu/"
+          },
+          {
+            "dishId": "wings",
+            "name": "Hickory Smoked Chicken Wings",
+            "reason": "For the QbA Estate Bottled Riesling reference, restrained sweetness and crisp acidity contrast a hot Buffalo sauce if served; confirm the exact label and heat. Alcohol can still accentuate heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.schmitt-soehne.com/products/pi-thomas-schmitt-riesling-qba-estate-bottled-984288547",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/winter-wine-and-food-matching/",
+              "drinkFacts": "Mosel QbA Estate Bottled producer describes moderate perceived sweetness countered by crisp acidity, with poultry among its listed pairings. Venue exact QbA, Dry or Kabinett label not established; no sweetness transfer to other expressions.",
+              "dishFacts": "Ordinary lunch and dinner list hickory-smoked wings with Buffalo sauce, blue cheese and celery. The You Pick 2 four-wing special, Happy Hour and Fat Tuesday listings do not restate ordinary sauce or accompaniments; heat level is not specified.",
+              "scope": "Conditional editorial suggestion from the cited reference and exact recorded menu context, not a tested pairing, restaurant endorsement, stock confirmation or dietary guarantee. Confirm actual dish preparation and beverage. Pairing reasons for the ordinary dish may not apply to special portions or sauces."
+            }
           }
         ]
       },
@@ -55670,6 +55704,23 @@
               "dishFacts": "The menu lists charred broccolini and cauliflower with pecan romesco, Parmesan, pepitas and extra-virgin olive oil. Other sauce ingredients, seasoning and preparation details are not specified.",
               "scope": "Conditional editorial suggestion based on the cited beverage reference and listed side components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm the actual dish preparation and beverage; personal preference matters."
             }
+          },
+          {
+            "dishId": "smokey-collards",
+            "name": "Smokey Collards",
+            "reason": "Crushed-herb aroma can complement the named greens, while vibrant acidity can contrast richness if the pork preparation is rich. The regular pork cut is unspecified.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.kimcrawfordwines.com/products/sauvignon-blanc",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.decanter.com/wine/what-to-pair-with-food-of-the-american-south-555643/",
+              "drinkFacts": "Marlborough Sauvignon Blanc producer describes crushed-herb and citrus/tropical aromas, juicy passion fruit/melon/grapefruit and bright acidity. Decanter May 2025 quotes a sommelier suggesting acidic wine to contrast a different Southern collards recipe; no venue bitterness or fat level verified.",
+              "dishFacts": "The regular lunch and dinner Smokey Collards side marks pork; the You Pick 2 lunch special explicitly names ham hock. The regular cut of pork, other ingredients, preparation and degree of richness are not specified.",
+              "scope": "Conditional editorial suggestion from the cited reference and exact recorded menu context, not a tested pairing, restaurant endorsement, stock confirmation or dietary guarantee. Confirm actual dish preparation and beverage. Pairing reasons for the ordinary dish may not apply to special portions or sauces."
+            }
           }
         ]
       },
@@ -56565,6 +56616,23 @@
               "drinkFacts": "French Pinot Noir producer reference: cherry, earth and spice, silky palate with balanced acidity and fine tannin.",
               "dishFacts": "Smoked pork belly over buttermilk biscuits, poached eggs and Cajun hollandaise; choice of one side: breakfast potatoes, cheddar grits, multigrain toast or watermelon salad. Listed in Brunch.",
               "scope": "Conditional editorial suggestion based on the cited beverage reference and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and beverage; serving and personal preference matter."
+            }
+          },
+          {
+            "dishId": "smokey-collards",
+            "name": "Smokey Collards",
+            "reason": "Cherry fruit, earthy spice and fine tannins offer a red-wine alternative alongside the named greens and pork; the fruit can contrast bitterness if present. Confirm actual preparation.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.theseekerwines.com/pinot-noir",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wineenthusiast.com/basics/how-to-pair-wine-soul-food/",
+              "drinkFacts": "The Seeker Pinot Noir producer notes cherry fruit, earth and spice, balanced acidity and ripe fine tannins. Wine Enthusiast 2022 interviews recommend Pinot Noir with a different chicken-and-ham-hock collards preparation; not a venue recipe or measured sweetness.",
+              "dishFacts": "The regular lunch and dinner Smokey Collards side marks pork; the You Pick 2 lunch special explicitly names ham hock. The regular cut of pork, other ingredients, preparation and degree of richness are not specified.",
+              "scope": "Conditional editorial suggestion from the cited reference and exact recorded menu context, not a tested pairing, restaurant endorsement, stock confirmation or dietary guarantee. Confirm actual dish preparation and beverage. Pairing reasons for the ordinary dish may not apply to special portions or sauces."
             }
           }
         ]
@@ -63445,6 +63513,23 @@
               "dishFacts": "Brioche, brown butter, house pickles, Slap Ya Momma aioli and Cajun waffle fries. Listed in both Lunch and Dinner.",
               "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
             }
+          },
+          {
+            "dishId": "wings",
+            "name": "Hickory Smoked Chicken Wings",
+            "reason": "Citrus fruit and smooth wheat texture offer a different beer contrast to the smoky wing and regular sauce/cheese combination. Confirm actual accompaniments and intensity.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://funkybuddha.com/beer/floridian/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/beer-and-food-pairing-basics/",
+              "drinkFacts": "Producer identifies German-style wheat beer with banana, citrus and clove profile, smooth wheat body and tropical fruit/spice. Lists spicy-aioli onion rings as a separate pairing, not this wing recipe.",
+              "dishFacts": "Ordinary lunch and dinner list hickory-smoked wings with Buffalo sauce, blue cheese and celery. The You Pick 2 four-wing special, Happy Hour and Fat Tuesday listings do not restate ordinary sauce or accompaniments; heat level is not specified.",
+              "scope": "Conditional editorial suggestion from the cited reference and exact recorded menu context, not a tested pairing, restaurant endorsement, stock confirmation or dietary guarantee. Confirm actual dish preparation and beverage. Pairing reasons for the ordinary dish may not apply to special portions or sauces."
+            }
           }
         ]
       },
@@ -65148,6 +65233,23 @@
               "drinkFacts": "Corona Light producer page describes a pilsner-style lager with light crisp hop and malt flavor. CraftBeer.com introduces fried chicken and light beer as a general culinary pairing; not a test of this dish.",
               "dishFacts": "Lunch special explicitly lists two-piece fried chicken with wing and thigh, drum and breast, breast and wing, or thigh and drum. No biscuit, sauce, side or seasoning is specified.",
               "scope": "Conditional editorial suggestion based on the cited beverage reference and listed special, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual preparation and beverage; personal preference matters."
+            }
+          },
+          {
+            "dishId": "wings",
+            "name": "Hickory Smoked Chicken Wings",
+            "reason": "A lighter, crisp malt-and-hop lager offers a refreshing contrast alongside Buffalo sauce if served; the producer separately suggests spicy dishes. Alcohol and bitterness can accentuate heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.coronausa.com/pages/corona-light",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/beer-and-food-pairing-basics/",
+              "drinkFacts": "U.S. producer describes a light pilsner-style lager with crisp malt and hop flavor, and separately recommends spicy/citrus dishes. Venue bottle and strength not established.",
+              "dishFacts": "Ordinary lunch and dinner list hickory-smoked wings with Buffalo sauce, blue cheese and celery. The You Pick 2 four-wing special, Happy Hour and Fat Tuesday listings do not restate ordinary sauce or accompaniments; heat level is not specified.",
+              "scope": "Conditional editorial suggestion from the cited reference and exact recorded menu context, not a tested pairing, restaurant endorsement, stock confirmation or dietary guarantee. Confirm actual dish preparation and beverage. Pairing reasons for the ordinary dish may not apply to special portions or sauces."
             }
           }
         ]
@@ -67843,6 +67945,40 @@
               "drinkFacts": "Plain sparkling mineral water maker describes delicate effervescence and mineral balance. The cited 2025 Grassetti and Carlini article, doi:10.3390/gastronomy3030012, section 3.3, proposes sparkling water with fried or rich foods; framework rather than direct test of this dish.",
               "dishFacts": "Ordinary lunch Sides list Tasso Mac & Cheese; dinner Sides specifies Tasso Ham Mac & Cheese and marks pork. Cheese variety, other ingredients, preparation and richness are not specified. Distinct from historical Stuffed Mac & Cheese.",
               "scope": "Conditional editorial suggestion based on the cited beverage reference and named regular adult lunch/dinner side, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Actual preparation and intensity matter; confirm the beverage and dish. No lunch-special or kids-menu pairing is implied."
+            }
+          },
+          {
+            "dishId": "wings",
+            "name": "Hickory Smoked Chicken Wings",
+            "reason": "A non-alcoholic option: gentle bubbles and mineral character can refresh between rich bites if the regular cheese and sauce are served; no heat-relief guarantee.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.mdpi.com/2813-513X/3/3/12",
+              "drinkFacts": "Plain sparkling mineral water maker describes delicate effervescence and mineral balance. Grassetti and Carlini, Gastronomy 2025 doi:10.3390/gastronomy3030012 section 3.3, propose sparkling water with rich foods in a conceptual framework, not a test of these dishes.",
+              "dishFacts": "Ordinary lunch and dinner list hickory-smoked wings with Buffalo sauce, blue cheese and celery. The You Pick 2 four-wing special, Happy Hour and Fat Tuesday listings do not restate ordinary sauce or accompaniments; heat level is not specified.",
+              "scope": "Conditional editorial suggestion from the cited reference and exact recorded menu context, not a tested pairing, restaurant endorsement, stock confirmation or dietary guarantee. Confirm actual dish preparation and beverage. Pairing reasons for the ordinary dish may not apply to special portions or sauces."
+            }
+          },
+          {
+            "dishId": "smokey-collards",
+            "name": "Smokey Collards",
+            "reason": "A non-alcoholic choice: gentle bubbles and mineral character offer a texture contrast if the pork-containing greens are rich; confirm actual preparation.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.mdpi.com/2813-513X/3/3/12",
+              "drinkFacts": "Plain sparkling mineral water maker describes delicate effervescence and mineral balance. Grassetti and Carlini, Gastronomy 2025 doi:10.3390/gastronomy3030012 section 3.3, propose sparkling water with rich foods in a conceptual framework, not a test of these dishes.",
+              "dishFacts": "The regular lunch and dinner Smokey Collards side marks pork; the You Pick 2 lunch special explicitly names ham hock. The regular cut of pork, other ingredients, preparation and degree of richness are not specified.",
+              "scope": "Conditional editorial suggestion from the cited reference and exact recorded menu context, not a tested pairing, restaurant endorsement, stock confirmation or dietary guarantee. Confirm actual dish preparation and beverage. Pairing reasons for the ordinary dish may not apply to special portions or sauces."
             }
           }
         ]
@@ -71693,6 +71829,14 @@
       "activePairings": 802,
       "ledger": "audits/pairing-expansion-2026-12-25-regular-sides.json",
       "scope": "Conditional editorial suggestion based on the cited beverage reference and named regular adult lunch/dinner side, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Actual preparation and intensity matter; confirm the beverage and dish. No lunch-special or kids-menu pairing is implied."
+    },
+    "pairingExpansion20261225WingsCollards": {
+      "checkedAt": "2026-12-25",
+      "baselinePairings": 802,
+      "addedPairings": 8,
+      "activePairings": 810,
+      "ledger": "audits/pairing-expansion-2026-12-25-wings-collards.json",
+      "scope": "Conditional editorial suggestion from the cited reference and exact recorded menu context, not a tested pairing, restaurant endorsement, stock confirmation or dietary guarantee. Confirm actual dish preparation and beverage. Pairing reasons for the ordinary dish may not apply to special portions or sauces."
     }
   }
 }
