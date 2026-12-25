@@ -22,6 +22,7 @@ import {
   TRAINING_FIELDS,
   TASTING_SEARCH_SCOPES,
   ADDITIONAL_TASTING_SCOPE,
+  isAdditionalTastingScope,
   searchMatchContext,
   searchMatchExcerpts,
   searchDishes,
@@ -838,7 +839,7 @@ function handleClick(event) {
     const current=elements.catalogDeck.querySelector('[data-action="switch-tasting-corpus"]');
     const target=actionTarget.dataset.tastingScope;
     if(state.tastingOnly&&current&&target===current.dataset.tastingScope&&
-      ((target===ADDITIONAL_TASTING_SCOPE&&!state.tastingStage)||(target===''&&state.tastingStage===ADDITIONAL_TASTING_SCOPE))){
+      ((target===ADDITIONAL_TASTING_SCOPE&&(!state.tastingStage||(additionalTastingSelected()&&state.tastingStage!==ADDITIONAL_TASTING_SCOPE)))||(target===''&&state.tastingStage===ADDITIONAL_TASTING_SCOPE))){
       state.tastingStage=target;state.visible=PAGE_STEP;
       syncUrl();renderAll();focusSearchResults();
     }
@@ -1267,7 +1268,7 @@ function renderLibrary() {
   }
   const sensoryScopeNotice=document.querySelector('#sensoryScopeNotice');
   const impressionSelected=['Sweet notes','Dry impressions'].includes(state.flavor);
-  const combinedReferenceFilter=Boolean(state.flavor)&&state.tastingOnly&&state.tastingStage===ADDITIONAL_TASTING_SCOPE;
+  const combinedReferenceFilter=Boolean(state.flavor)&&additionalTastingSelected();
   const notice=[combinedReferenceFilter?'Flavor filter uses the primary profile tasting notes, separate from additional review matches.':'',
     impressionSelected?'Sensory impressions from recorded tasting notes, not sugar content or measured sweetness.':''].filter(Boolean).join(' ');
   if(sensoryScopeNotice.textContent!==notice)sensoryScopeNotice.textContent=notice;
@@ -1358,7 +1359,7 @@ function renderLibrary() {
   const narrowed = state.scope !== 'all' || Boolean(state.pendingDish)
     || Object.entries(FILTER_DEFAULTS).some(([key,value]) => key !== 'query' && key !== 'trainingOnly' && key !== 'trainingField' && key !== 'ingredientsOnly' && key !== 'tastingOnly' && key !== 'tastingStage' && state[key] !== value);
   searchScopeNotice.hidden = !normalizeText(state.query) || !narrowed;
-  searchScopeNotice.querySelector('button').textContent = state.trainingOnly ? 'Search all training sheets' : state.ingredientsOnly ? 'Search all ingredient references' : state.tastingOnly ? (state.tastingStage===ADDITIONAL_TASTING_SCOPE?'Search all additional references':'Search all tasting notes') : 'Search all drinks';
+  searchScopeNotice.querySelector('button').textContent = state.trainingOnly ? 'Search all training sheets' : state.ingredientsOnly ? 'Search all ingredient references' : state.tastingOnly ? (additionalTastingSelected()?(state.tastingStage===ADDITIONAL_TASTING_SCOPE?'Search all additional references':'Search all profiles in this review stage'):'Search all tasting notes') : 'Search all drinks';
   renderResults({ results, navigationCounts });
   syncStudySelection(results,navigationCounts);
   renderDensityControl();
@@ -1624,7 +1625,7 @@ function studyEvidence(entry) {
   studyEvidenceCache.set(entry, evidence);
   return evidence;
 }
-function additionalTastingSelected(){return state.tastingOnly&&state.tastingStage===ADDITIONAL_TASTING_SCOPE;}
+function additionalTastingSelected(){return state.tastingOnly&&isAdditionalTastingScope(state.tastingStage);}
 function referenceStudyPool(results=getFiltered()){return additionalTastingSelected()?results.filter(getIndependentTastingReference):[];}
 function studyPool(results = getFiltered()) {
   return results.filter(entry => {
@@ -1638,7 +1639,9 @@ function studySelectionKey(pool,mode) {
   if(mode==='reference'){
     // Invalidate a changed reference without storing source text or answers.
     const refs=pool.map(entry=>{const ref=getIndependentTastingReference(entry);return [entry.id,ref.sourceUrl,ref.dateLabel,ref.rows];}).sort((a,b)=>a[0].localeCompare(b[0]));
-    const signature=JSON.stringify(refs);
+    // A narrower stage can have the same IDs as the full review. Keep its
+    // pause/resume identity distinct, while preserving the old full-review key.
+    const signature=JSON.stringify(state.tastingStage===ADDITIONAL_TASTING_SCOPE?refs:[state.tastingStage,refs]);
     let fingerprint=2166136261;
     for(let i=0;i<signature.length;i++)fingerprint=Math.imul(fingerprint^signature.charCodeAt(i),16777619);
     return 'reference:'+((fingerprint>>>0).toString(16))+':'+refs.map(row=>row[0]).join('|');
@@ -2008,11 +2011,14 @@ function renderStudy() {
   }
   if(mode==='reference'){
     const reference=getIndependentTastingReference(entry);
+    const narrowSuggestion=state.tastingStage!==ADDITIONAL_TASTING_SCOPE;
+    const stageLabel=narrowSuggestion?state.tastingStage.slice('Additional '.length):'review impressions';
+    const scopedReference=narrowSuggestion?{...reference,rows:tastingMatchLines(entry,'',state.tastingStage).map(row=>({stage:row.field,line:row.line}))}:reference;
     panel.innerHTML=`${header}
       <p id="studyProgress" role="status">${index+1} of ${cards.length} · Additional independent tasting cards</p>
       <h3 id="studyQuestion" tabindex="-1">${escapeHtml(entry.name)}</h3>
-      <p>Recall the separately documented review impressions from ${escapeHtml(reference.sourceName)} · ${escapeHtml(reference.dateLabel)}.</p>
-      ${revealed?`<div id="studyAnswer" tabindex="-1" class="study-answer"><h4>Additional independent tasting</h4>${independentTastingBody(entry,reference)}</div>`:''}
+      <p>Recall the separately documented ${escapeHtml(stageLabel)} from ${escapeHtml(reference.sourceName)} · ${escapeHtml(reference.dateLabel)}.</p>
+      ${revealed?`<div id="studyAnswer" tabindex="-1" class="study-answer"><h4>Additional independent tasting${narrowSuggestion?' · '+escapeHtml(stageLabel):''}</h4>${independentTastingBody(entry,scopedReference)}</div>`:''}
       ${studyActionsMarkup()}`;
     return;
   }
@@ -2205,7 +2211,7 @@ function tastingCardMarkup(entry) {
   const rows=tastingMatchLines(entry,state.query,state.tastingStage);
   const visible=rows.slice(0,4);
   const context=tastingEvidenceContext(entry);
-  const additional=state.tastingStage===ADDITIONAL_TASTING_SCOPE?getIndependentTastingReference(entry):null;
+  const additional=additionalTastingSelected()?getIndependentTastingReference(entry):null;
   return `<div class="card-training-match card-tasting-match"><strong>${additional?'Additional tasting reference':normalizeText(state.query)?'Matching tasting notes':'Recorded tasting notes'}</strong>
     <small>${additional?escapeHtml(additional.sourceName+' · '+additional.dateLabel+' · Not confirmation of venue taste.'):escapeHtml(context?.label||'Reference tasting')+(context?.scope?' · '+escapeHtml(context.scope):'')}</small>
     <ul>${visible.map(({field,line})=>`<li><b>${escapeHtml(field)}:</b> ${escapeHtml(line)}</li>`).join('')}</ul>
@@ -2236,7 +2242,7 @@ function flavorCardMarkup(entry) {
   const recipe=['Cocktail','Mocktail'].includes(entry.family);
   const scope=recipe?'Ingredient expectation':entry._previewLabel==='Style expectation'?'Style expectation':
     entry._previewLabel?.startsWith('Conditional reference')?'Conditional reference':'Reference note';
-  const corpus=state.trainingOnly?' · Profile, not training sheet':state.ingredientsOnly?' · Profile, not ingredient list':state.tastingOnly&&state.tastingStage===ADDITIONAL_TASTING_SCOPE?' · Primary profile':state.tastingOnly&&state.tastingStage?' · Flavor theme across stages':'';
+  const corpus=state.trainingOnly?' · Profile, not training sheet':state.ingredientsOnly?' · Profile, not ingredient list':additionalTastingSelected()?' · Primary profile':state.tastingOnly&&state.tastingStage?' · Flavor theme across stages':'';
   return `<div class="card-flavor-match"><strong>${escapeHtml(state.flavor)} match · ${scope}${corpus}</strong>
     <ul>${notes.slice(0,2).map(row=>`<li><b>${escapeHtml(row.field)}:</b> ${escapeHtml(row.note)}</li>`).join('')}</ul>
     ${corpus&&entry._previewScope?`<small>${escapeHtml(entry._previewScope)}</small>`:''}</div>`;
@@ -2474,7 +2480,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
   const studyInspection=!fromHistory&&studyRound?.revealed&&studyRound.cards[studyRound.index]?.id===id;
   const trainingTarget = !fromHistory&&(trainingJump||studyTrainingSource||state.trainingOnly||(studyInspection&&studyRound.mode==='build')) ? elements.profilePanel.querySelector('#profileTraining') : null;
   const ingredientTarget=ingredientJump&&!fromHistory?elements.profilePanel.querySelector('#profileIngredients'):null;
-  const tastingTarget=!fromHistory&&(tastingJump||studyInspection&&studyRound.mode==='reference')?elements.profilePanel.querySelector(state.tastingStage===ADDITIONAL_TASTING_SCOPE?'#profileIndependentTasting':'#profileTasting'):null;
+  const tastingTarget=!fromHistory&&(tastingJump||studyInspection&&studyRound.mode==='reference')?elements.profilePanel.querySelector(additionalTastingSelected()?'#profileIndependentTasting':'#profileTasting'):null;
   const pairingTarget=studyInspection&&studyRound.mode==='pairing'?elements.profilePanel.querySelector('#profilePairings'):null;
   const productNoteTarget=!fromHistory&&productNoteJump?[...elements.profilePanel.querySelectorAll('[data-product-note]')].find(node=>node.dataset.productNote===productNoteJump):null;
   const studyIngredientTermTarget=!fromHistory&&studyIngredientSource?.type==='ingredient'?[...elements.profilePanel.querySelectorAll('[data-ingredient-term]')].find(node=>node.dataset.ingredientTerm===studyIngredientSource.noteId):null;
@@ -3275,11 +3281,22 @@ function independentTastingMarkup(entry) {
 function comparisonIndependentTastingMarkup(entries) {
   const refs=entries.map(getIndependentTastingReference);
   if(!refs.some(Boolean))return '';
+  const stage=additionalTastingSelected()&&state.tastingStage!==ADDITIONAL_TASTING_SCOPE?state.tastingStage:'';
+  // Prioritize the explicit search stage in both exact reviews, without
+  // removing other stages or changing their content/source links.
+  const prioritized=refs.map((ref,i)=>{
+    if(!ref||!stage)return ref;
+    const fields=tastingMatchLines(entries[i],'',stage);
+    const isSelected=row=>fields.some(field=>field.field===row.stage&&field.line===row.line);
+    return {...ref,rows:[...ref.rows.filter(isSelected),...ref.rows.filter(row=>!isSelected(row))]};
+  });
+  const stageLabel=stage?stage.slice('Additional '.length):'';
   return `<section id="compareIndependentTasting" class="compare-independent-tasting" aria-labelledby="compareIndependentTastingTitle">
     <h4 id="compareIndependentTastingTitle" tabindex="-1">Additional independent tastings</h4>
     <button type="button" class="text-button compare-return-overview" data-action="compare-return-tasting" aria-controls="compareHeading">Back to comparison top ↑</button>
     <p class="service-scope">Separate sample references, not confirmation of current venue bottles.</p>
-    <div class="compare-columns">${entries.map((entry,i)=>`<article><h5>${escapeHtml(entry.name)}</h5>${refs[i]?independentTastingBody(entry,refs[i],false):'<p class="service-scope">No additional independent tasting reference in this library.</p>'}</article>`).join('')}</div>
+    ${stageLabel?`<p class="service-scope">${escapeHtml(stageLabel[0].toUpperCase()+stageLabel.slice(1))} shown first; all recorded review notes follow.</p>`: ''}
+    <div class="compare-columns">${entries.map((entry,i)=>`<article><h5>${escapeHtml(entry.name)}</h5>${prioritized[i]?independentTastingBody(entry,prioritized[i],false):'<p class="service-scope">No additional independent tasting reference in this library.</p>'}</article>`).join('')}</div>
   </section>`;
 }
 
@@ -3767,13 +3784,14 @@ function emptyState(counts,strengthCounts=new Map(),tastingCounts=new Map()) {
     }
     if (recovery) action='recover-selection';
   }
-  const alternative=state.tastingOnly&&normalizeText(state.query)&&!state.pendingDish&&!isEmptyCollection&&(!state.tastingStage||state.tastingStage===ADDITIONAL_TASTING_SCOPE)
+  const narrowedReview=additionalTastingSelected()&&state.tastingStage!==ADDITIONAL_TASTING_SCOPE;
+  const alternative=state.tastingOnly&&normalizeText(state.query)&&!state.pendingDish&&!isEmptyCollection&&(!state.tastingStage||additionalTastingSelected())
     ? (state.tastingStage===ADDITIONAL_TASTING_SCOPE?'':ADDITIONAL_TASTING_SCOPE):null;
   const alternateCount=alternative===null?0:tastingCounts.get(alternative)||0;
   return `<div class="empty-state">
     <span>${icon(state.scope === 'favorites' ? 'bookmark' : 'search')}</span>
     <h2>${copy[0]}</h2><p>${copy[1]}</p>
-    ${alternateCount?`<button class="button" data-action="switch-tasting-corpus" data-tasting-scope="${escapeAttribute(alternative)}">See ${alternateCount} matching ${alternative?'additional reference'+(alternateCount===1?'':'s'):'primary tasting profile'+(alternateCount===1?'':'s')}</button>`:''}
+    ${alternateCount?`<button class="button" data-action="switch-tasting-corpus" data-tasting-scope="${escapeAttribute(alternative)}">${narrowedReview?'Search all review stages ('+alternateCount+' match'+(alternateCount===1?'':'es')+')':'See '+alternateCount+' matching '+(alternative?'additional reference'+(alternateCount===1?'':'s'):'primary tasting profile'+(alternateCount===1?'':'s'))}</button>`:''}
     <button class="${alternateCount?'text-button':'button'}" data-action="${action}"${recovery?` data-recovery="${recovery}"`:''}>${label}</button>
     ${state.dish && (facets.dishCounts.get(state.dish)||0)>0 ? '<button class="text-button" data-action="browse-dish-all">Browse all drinks for this dish</button>' : ''}
     ${Object.hasOwn(REFERENCE_ABV_RANGES,state.strengthScope)&&(strengthCounts.get('unconfirmed')||0)>0?`<button class="text-button" data-action="show-unconfirmed-strength">Show ${strengthCounts.get('unconfirmed')} matching profiles with unconfirmed strength</button>`:''}

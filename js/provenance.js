@@ -49,6 +49,106 @@ export function reviewStatusLabel(status) {
 // they do not establish the current formulation or venue pour. No generic
 // brand or other expression may inherit the notes.
 const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
+  'jim-beam-black': {
+    family:'Whiskey', name:'Jim Beam Black', sampleYear:'2025', dateLabel:'July 21, 2025 · 45% seven-year sample', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/Jim-Beam-Black-Aged-7-Years-Kentucky-Straight-Bourbon-Whiskey-USA-90-Proof-08-02-2025.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Medium-to-full body in this seven-year sample.'},
+      {stage:'Finish',line:'Fairly long, recalling corn cereal in milk, cinnamon sweets and ginger.'},
+      {stage:'Aroma',line:'Vanilla, damp clay and flour, and bakery pastry.'},
+    ],
+  },
+  'jameson-black-barrel': {
+    family:'Whiskey', name:'Jameson Black Barrel', sampleYear:'2026', dateLabel:'May 29, 2026 · 40% reference sample', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/Jameson-Black-Barrel-Irish-Blended-Whiskey-Ireland-700-ml-07-02-2026.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Full-bodied, with a smooth caramel-led impression.'},
+      {stage:'Finish',line:'Long; banana pudding, honey and caramel with sherry-like notes.'},
+      {stage:'Aroma',line:'Red berries, nougat, banana loaf and walnut.'},
+    ],
+  },
+  'yellow-spot-12-year': {
+    family:'Whiskey', name:'Yellow Spot 12 Year', sampleYear:'2026', dateLabel:'June 17, 2026 · 46% reference sample', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/Yellow-Spot-12-Year-Old-Single-Pot-Still-Irish-Whiskey-Ireland-92-Proof-700-ml-07-02-2026.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Dry yet fruity medium-to-full body.'},
+      {stage:'Finish',line:'Warming and fairly long, with spiced pear, walnut and a trace of saffron.'},
+      {stage:'Aroma',line:'Sugar-cookie dough, cider doughnut, butterscotch and an orange-liqueur impression.'},
+    ],
+  },
+  'the-glenlivet-12-year': {
+    family:'Whiskey', name:'The Glenlivet 12 Year', sampleYear:'2025', dateLabel:'May 29, 2025 · 40% Distillers’ sample', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/The-Glenlivet-12-Year-Distillers-Speyside-Single-Malt-Scotch-Whisky-Scotland-07-03-2025.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Supple and lively with a fruity medium-to-full body.'},
+      {stage:'Finish',line:'Fairly long and tingling, with apricot, flavored butter, rooibos and dried fig.'},
+      {stage:'Aroma',line:'Oats, heather honey, banana-nut loaf and walnut oil.'},
+    ],
+  },
+  'the-glenlivet-18-year': {
+    family:'Whiskey', name:'The Glenlivet 18 Year', sampleYear:'2025', dateLabel:'May 29, 2025 · 43% Distillers’ sample', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/The-Glenlivet-18-Year-Distillers-Speyside-Single-Malt-Scotch-Whisky-Scotland-86-Proof-07-03-2025.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Rounded, lively medium-to-full body with a little tannic grip.'},
+      {stage:'Finish',line:'Long; brown sugar, black tea, cinnamon, poached pear and cantaloupe.'},
+      {stage:'Aroma',line:'Orchard fruit, clementine, peach stone and marzipan.'},
+    ],
+  },
+  'sagamore-spirit-rye-whiskey': {
+    family:'Whiskey', name:'Sagamore Spirit Rye Whiskey', sampleYear:'2025', dateLabel:'June 24, 2025 · 46.5% Small Batch 2G sample', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/Sagamore-Spirit-Small-Batch-Straight-Rye-Whiskey-Batch-2G-USA-93-Proof-08-04-2025.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Bright, dry impression with medium-to-full body.'},
+      {stage:'Finish',line:'Warming and fairly long, with coffee-cake, granola, smoked peach tea and cedar nuances.'},
+      {stage:'Aroma',line:'Spiced almond pastry, caraway and black licorice, baked apple custard.'},
+    ],
+  },
+  'sagamore-spirit-double-oak-rye': {
+    family:'Whiskey', name:'Sagamore Spirit Double Oak Rye', sampleYear:'2024', dateLabel:'May 24, 2024 · 48.3% Double Oak batch 8AI sample', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/Sagamore-Spirit-Double-Oak-Straight-Rye-Whiskey-Batch-8AI-USA-96-6-Proof-08-01-2024.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Rounded and lively, with a dry medium-to-full body.'},
+      {stage:'Finish',line:'Tingling, medium-long; coconut with chocolate, candied walnut and roasted toffee.'},
+      {stage:'Aroma',line:'Milk chocolate and hazelnut spread, kola, baking spice and brown sugar.'},
+    ],
+  },
+  'rabbit-hole-cavehill-bourbon': {
+    family:'Whiskey', name:'Rabbit Hole Cavehill Bourbon', sampleYear:'2025', dateLabel:'March 20, 2025 · 47.5% four-grain sample', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/Rabbit-Hole-Cavehill-Kentucky-Four-Grain-Straight-Bourbon-Whiskey-USA-95-Proof-08-02-2025.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Dry and lively medium-to-full body with a little tannic grip.'},
+      {stage:'Finish',line:'Warming, fairly long; cocoa, coffee and challah toasted with honey.'},
+      {stage:'Aroma',line:'Buttery boiled-peanut, maple, caramel and pale raisin impressions.'},
+    ],
+  },
+  'widow-jane-decadence': {
+    family:'Whiskey', name:'Widow Jane Decadence', sampleYear:'2025', dateLabel:'July 23, 2025 · 45.5% maple-cask batch 2 sample', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/Widow-Jane-Decadence-Maple-Cask-Finished-Blended-Straight-Bourbon-Whiskey-Batch-No2-USA-91-Proof-08-02-2025.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Full-bodied sample with creamy and bakery-like impressions.'},
+      {stage:'Finish',line:'Long; hickory, roasted peach and maple cream.'},
+      {stage:'Aroma',line:'Creamy vanilla, cinnamon icing, muffins, maple and biscuit-like dough.'},
+    ],
+  },
+  'widow-jane-lucky-thirteen': {
+    family:'Whiskey', name:'Widow Jane Lucky Thirteen', sampleYear:'2025', dateLabel:'July 21, 2025 · 46.5% blended sample, batch not stated', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/Widow-Jane-Lucky-Thirteen-Blended-Straight-Bourbon-Whiskey-USA-93-Proof-08-02-2025.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Medium-to-full body with fruity and nutty character.'},
+      {stage:'Finish',line:'Fairly long; caramel apple, marzipan, puffed rice and cooked banana dessert.'},
+      {stage:'Aroma',line:'Walnut oil, banana loaf, spiced oak and almond pastry.'},
+    ],
+  },
   'belle-meade-sour-mash-straight-bourbon-whiskey': {
     family:'Whiskey', name:'Belle Meade Sour Mash Straight Bourbon Whiskey', sampleYear:'2026', dateLabel:'July 22, 2026 · 45.2% reference sample', checkedAt:'2026-12-25',
     sourceName:'Beverage Testing Institute',

@@ -1,5 +1,25 @@
 # Current audit status · December 24, 2026 (published)
 
+## Cycle 178 · five core American, Irish and Speyside whiskey observations (Dec 25)
+Read the individual dated BTI samples rather than general category notes; do not infer venue stock/formulation, ingredient or strength.
+- [Jim Beam Black age 7](https://www.tastings.com/Spirits-Review/Jim-Beam-Black-Aged-7-Years-Kentucky-Straight-Bourbon-Whiskey-USA-90-Proof-08-02-2025.aspx), July 21 2025, 45%; medium-to-full body and corn cereal/cinnamon/ginger finish. Matches the current-profile age reference; not the prior NAS Black edition or Bonded.
+- [Jameson Black Barrel](https://www.tastings.com/Spirits-Review/Jameson-Black-Barrel-Irish-Blended-Whiskey-Ireland-700-ml-07-02-2026.aspx), May 29 2026, 40%; full body with caramel-led smooth impression, banana pudding/honey/sherry-like finish. Independent from prior 2024 tasting, not Caskmates or Crested.
+- [Yellow Spot 12](https://www.tastings.com/Spirits-Review/Yellow-Spot-12-Year-Old-Single-Pot-Still-Irish-Whiskey-Ireland-92-Proof-700-ml-07-02-2026.aspx), June 17 2026, 46%; dry fruity medium-full body; walnut, spiced pear, saffron on finish. Not Green, Red, Gold or Blue Spot.
+- [The Glenlivet 12 Distillers’](https://www.tastings.com/Spirits-Review/The-Glenlivet-12-Year-Distillers-Speyside-Single-Malt-Scotch-Whisky-Scotland-07-03-2025.aspx), May 29 2025, 40%; lively medium-to-full and fruit, apricot, flavored butter, rooibos, dried fig on finish.
+- [The Glenlivet 18 Distillers’](https://www.tastings.com/Spirits-Review/The-Glenlivet-18-Year-Distillers-Speyside-Single-Malt-Scotch-Whisky-Scotland-86-Proof-07-03-2025.aspx), May 29 2025, 43%; brisk rounded medium-full texture and slight tannic impression; black tea/cinnamon/pear/melon close. No assertion of carbonation based on reviewer 'petillant' descriptor; keep separate from 12 and the 14 Cognac-finished reference.
+- Excluded: Knob Creek 10-year rye review is different from the catalog 7-year reference; Proper No. Twelve 2022 source explicitly old; apple version distinct. Jefferson's Ocean voyage 31 and aged/finished variants not generalized to voyage-unknown listing. No alternate samples allowed to overwrite a general current profile.
+
+
+## Cycle 173 · five precisely scoped rye and bourbon samples (Dec 25)
+Read the BTI review records separately from earlier producer/historical notes. Samples are not interchangeable, no venue strength or ingredient inference.
+- [Sagamore Small Batch 2G](https://www.tastings.com/Spirits-Review/Sagamore-Spirit-Small-Batch-Straight-Rye-Whiskey-Batch-2G-USA-93-Proof-08-04-2025.aspx), June 24 2025, 46.5%: dry medium-to-full body, smoked peach tea/cedar close. The current-profile reference is Small Batch; this exact numbered review is NOT a match to the venue's legacy 41.5% listing.
+- [Sagamore Double Oak 8AI](https://www.tastings.com/Spirits-Review/Sagamore-Spirit-Double-Oak-Straight-Rye-Whiskey-Batch-8AI-USA-96-6-Proof-08-01-2024.aspx), May 24 2024, 48.3%, dry rounded medium-to-full texture, coconut/walnut/toffee finish. Not the standard or cask-strength rye.
+- [Rabbit Hole Cavehill four-grain](https://www.tastings.com/Spirits-Review/Rabbit-Hole-Cavehill-Kentucky-Four-Grain-Straight-Bourbon-Whiskey-USA-95-Proof-08-02-2025.aspx), March 20 2025, 47.5%; slight tannic grip and medium-to-full body, cocoa/coffee/challah finish. Heigold, Boxergrail and PX-finished are different and not added.
+- [Widow Jane Decadence maple-cask batch 2](https://www.tastings.com/Spirits-Review/Widow-Jane-Decadence-Maple-Cask-Finished-Blended-Straight-Bourbon-Whiskey-Batch-No2-USA-91-Proof-08-02-2025.aspx), July 23 2025, 45.5%; full body and peach/hickory/maple finish. No assertion that the independently reviewed 2025 sample is the earlier 2020 batch-2 bottle 3121 in primary profile.
+- [Widow Jane Lucky Thirteen blended](https://www.tastings.com/Spirits-Review/Widow-Jane-Lucky-Thirteen-Blended-Straight-Bourbon-Whiskey-USA-93-Proof-08-02-2025.aspx), July 21 2025, 46.5%; medium-to-full texture, banana, caramel apple, almond confection and rice finish. No batch number in this review; not necessarily 2023 or private-barrel. Existing exact batch 40 applewood rye not replaced with a later distinct batch. The 10-year 2026 profile already has a directly scoped texture.
+- Excluded: BTI PATRÓN 100 Silver, El Cielo, El Alto and Cristalino (distinct from standard catalog); Herradura reviews from 2021/2016 and Fortaleza Blanco 2023 explicitly no longer certify quality; Tapatio old reviews for other expressions. No stage transfer. Continue only with exact useful sample or stronger source.
+
+
 ## Cycle 168 · five further standard whiskey samples (Dec 25)
 
 Full BTI tasting samples scoped to exact existing expressions, not their private barrels or actual venue pours.

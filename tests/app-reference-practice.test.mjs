@@ -7,7 +7,7 @@ const inspect='[data-action="study-open-profile"]';
 const pause='[data-action="study-exit"]';
 function select(ui,value){const el=ui.$('#tastingStageSelect');el.value=value;el.dispatchEvent(new ui.win.Event('change',{bubbles:true}));}
 test('additional reference practice reveals exact scoped review notes and inspects the existing note without changing the card or history',async()=>{
- const ui=await mount('?q=marzipan&tasting=1&tastingStage=Additional+references');
+ const ui=await mount('?family=Spirit&q=marzipan&tasting=1&tastingStage=Additional+references');
  try{
   const button=ui.$(start);assert.equal(button.textContent,'Study additional references (2)');assert.equal(button.disabled,false);
   const before=JSON.stringify(ui.win.localStorage);
@@ -30,7 +30,7 @@ test('additional reference practice reveals exact scoped review notes and inspec
  }finally{ui.close();}
 });
 test('additional and primary tasting practice retain distinct paused checkpoints in the same tab and after reload',async()=>{
- const url='?q=marzipan&tasting=1&tastingStage=Additional+references';
+ const url='?family=Spirit&q=marzipan&tasting=1&tastingStage=Additional+references';
  const ui=await mount(url);let refName,refAnswer,stored;
  try{
   ui.click(start);ui.click(reveal);refName=ui.$('#studyQuestion').textContent;refAnswer=ui.$('#studyAnswer').textContent;ui.click(pause);
@@ -50,13 +50,13 @@ test('additional and primary tasting practice retain distinct paused checkpoints
   select(next,'');assert.match(next.$(start).textContent,/Resume tasting/);
  }finally{next.close();}
 });
-test('all 33 additional tasting references remain eligible in unique bounded rounds without recordings of performance',async()=>{
+test('all 43 additional tasting references remain eligible in unique bounded rounds without recordings of performance',async()=>{
  const ui=await mount('?tasting=1&tastingStage=Additional+references');
  try{
-  assert.equal(ui.$(start).textContent,'Study additional references (33)');
+  assert.equal(ui.$(start).textContent,'Study additional references (43)');
   const seen=new Set(),before=JSON.stringify(ui.win.localStorage);
   ui.click(start);
-  for(const length of [10,10,10,3]){
+  for(const length of [10,10,10,10,3]){
    for(let i=0;i<length;i++){
     const name=ui.$('#studyQuestion').textContent;assert.ok(!seen.has(name),name);seen.add(name);
     assert.match(ui.$('#studyProgress').textContent,new RegExp((i+1)+' of '+length));
@@ -65,7 +65,7 @@ test('all 33 additional tasting references remain eligible in unique bounded rou
    }
    if(length===10)ui.click('[data-action="study-continue"]');
   }
-  assert.equal(seen.size,33);assert.equal(ui.$('[data-action="study-continue"]'),null);
+  assert.equal(seen.size,43);assert.equal(ui.$('[data-action="study-continue"]'),null);
   assert.equal(JSON.stringify(ui.win.localStorage),before);
  }finally{ui.close();}
 });
