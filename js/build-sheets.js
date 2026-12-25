@@ -527,14 +527,27 @@ const trainingTechniqueDefinitions=[
   {id:'citrus-swathe',term:'Citrus swathe',pattern:/\bswathe\b/i,
     definition:'A broad strip of citrus peel, used here as a garnish term. The word alone does not establish that the peel is expressed, torched or discarded.',
     sourceUrl:'https://www.diffordsguide.com/g/1269/cocktail-garnishes/citrus-zest-twists',sourceLabel:'Difford’s Guide · citrus zest'},
+  {id:'strain',term:'Strain',pattern:/\bstrain(?:ed|ing)?\b/i,exclude:/\b(?:not|never|without)\s+(?:being\s+)?strain(?:ed|ing)?\b/i,
+    definition:'Separate the mixed liquid from spent ice or solids as it is transferred to a glass. The original sheet determines whether to strain, which ice to use and when.',
+    sourceUrl:'https://www.diffordsguide.com/g/1150/how-to-make-cocktails/how-to-strain-a-cocktail',sourceLabel:'Difford’s Guide · straining'},
+  {id:'stir',term:'Stir',pattern:/\b(?:stir|stirred|stirring)\b/i,
+    definition:'Mix with a bar spoon; stirring with ice can chill and dilute the drink without the agitation of shaking. Follow the recorded method for serving or mixing glass.',
+    sourceUrl:'https://www.diffordsguide.com/g/1150/how-to-make-cocktails/how-to-stir-a-cocktail',sourceLabel:'Difford’s Guide · stirring'},
+  {id:'muddle',term:'Muddle',pattern:/\bmuddle(?:d|ing)?\b/i,
+    definition:'Gently press ingredients with a muddler to release or combine their flavors; use an appropriate sturdy vessel. The source recipe determines the ingredients and sequence.',
+    sourceUrl:'https://www.diffordsguide.com/g/1150/how-to-make-cocktails/how-to-muddle',sourceLabel:'Difford’s Guide · muddling'},
+  {id:'build-in-glass',term:'Build in glass',pattern:/\bbuild in glass\b/i,
+    definition:'Assemble the drink directly in the glass used for serving, rather than combining it in a separate mixing vessel. The original sheet specifies ice and the actual sequence.',
+    sourceUrl:'https://www.mastersommeliers.org/wp-content/uploads/2025/05/2025-ADV-MS-HS-Standards-and-Guidlines-FINAL.pdf#page=25',sourceLabel:'Court of Master Sommeliers · service guidelines'},
+
 ];
 
 export function getTrainingTechniqueNotes(entry){
   if(entry?.family!=='Cocktail')return [];
   const sheet=getBuildSheet(entry);
   if(!sheet?.text)return [];
-  return trainingTechniqueDefinitions.flatMap(({pattern,...term})=>{
-    const lines=['build','ice','presentation'].flatMap(field=>(sheet.text[field]||[]).filter(line=>pattern.test(line)).map(line=>({field,line})));
+  return trainingTechniqueDefinitions.flatMap(({pattern,exclude,...term})=>{
+    const lines=['build','ice','presentation'].flatMap(field=>(sheet.text[field]||[]).filter(line=>pattern.test(line)&&!exclude?.test(line)).map(line=>({field,line})));
     return lines.length?[{...term,recipeId:entry.id,lines,page:sheet.page,href:sheet.href,checkedAt:'2026-12-24'}]:[];
   });
 }

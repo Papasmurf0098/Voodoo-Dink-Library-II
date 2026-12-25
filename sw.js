@@ -2,7 +2,7 @@ importScripts('./js/data-schema.js');
 
 const PREFIX = `voodoo-library:${self.registration.scope}:`;
 // BEGIN GENERATED RELEASE
-const RELEASE_ID = '169682c283e336c12136f3d8';
+const RELEASE_ID = 'a6bbdaa5cb3775c2fb83c4db';
 const RELEASE_HASHES = {
   "assets/build-sheets/black-magic-lemonade.pdf": "a12509a862580fdad3eafb60f408e633f3b8a9e4156e039ab08b35fd0166272a",
   "assets/build-sheets/blanche-devereaux-vol-2.pdf": "79bf6c728dda042a159ca7ae01f3f8cb0ae5bfd506c972cea177f96c759cf694",
@@ -36,8 +36,8 @@ const RELEASE_HASHES = {
   "data/drinks.json": "019e0c35723e3bb2e0ccfc1f1786178d82d29483601ed45d26861b81c2ba1d52",
   "data/food.json": "90a928de3c4241719703fd2bd4ff7c022c92b2df2a47eab02aadf2b7ac173f25",
   "index.html": "eff6e95be7b55980389a4c650299065c208ec90afe8461d851c9b80c9a7972c6",
-  "js/app.js": "880dfce3f89ee795f75c1637be5764d71af5f11d74ee495d79b093e2431cfc70",
-  "js/build-sheets.js": "1455cfacefe59e0a60d65a436f11599dfe5f260ac8f4cfb840b89c7e3eae7486",
+  "js/app.js": "a440310a021683e9889dc4ed24795ea5c63d6500f340953c593e72e1f59c8e39",
+  "js/build-sheets.js": "2505ad52caf7687ca6fd6bc4e06937b26d9b0d5621913af810fd99eba11fd89b",
   "js/catalog.js": "db960037c0117b0a1cfb5590932deecb3d3702553d6c4c0817465362c8aea4aa",
   "js/data-schema.js": "1a7b86775f698d2f1753922509767dba563ebecde294ad7197345f2947443e4c",
   "js/data.js": "fe02c0a713f3fa6c0c96754def5a138e15af316fe816c1ed8e601cc637169331",
@@ -47,7 +47,7 @@ const RELEASE_HASHES = {
   "js/storage.js": "64a4c24ce024633ac130bae015d8a041add4ecbbaaf604ea19318a83ab757c47",
   "js/style-guides.js": "b69bb9c8ede34bb8cdf1c8c2d1d47728988c8cae5c0964c74f53082c94441d93",
   "manifest.webmanifest": "2da16551e41489aba7173f1c40fdde09be27fba0c377fc6adb29ed9206305ca2",
-  "styles.css": "821caa7d97168dfa5cc4d2e7c28d05e8566a03e595dbbe95b074668d60b0faf6"
+  "styles.css": "bbcb28f547507acdb01badac7b7c6955fcf2d79795ab27425ae212efc2d18405"
 };
 // END GENERATED RELEASE
 const CACHE = `${PREFIX}${RELEASE_ID}`;

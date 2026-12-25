@@ -1,8 +1,13 @@
 # December 24, 2026 · cycle 103 (published)
 
-## Candidate cycles 140–142
+## Candidate cycles 143–145
 
-Five separately attributed exact spirit reviews: Campari, Amaro di ANGOSTURA, Luxardo Maraschino, Stoli Vanil and Santa Teresa 1796. Date and market sample scope preserved. Comparisons now surface additional independent tasting references when applicable, keeping regular evidence/strength rows unchanged; other side explicitly marked when no supplemental note exists. Full alternate Santa Teresa standard product name now resolves without mapping a different finish. Targeted tests and full local 470/470; deployment pending.
+Sourced original vocabulary for four techniques: strain, stir, muddle, build in glass. Eighteen additional exact term/line associations, all original 7 technique terms and 26 associations retained. NOT Strained remains a negative direction and Full Build is not inferred to mean built in glass. Practice expands from12 to16 cards in 10+6 batches. The technique evidence itself now links back to the exact original build, ice or presentation line, without profile/route changes. First full test exposed field-selector collision; evidence links now use a distinct data attribute, preserving original fields and existing tests. For exact eligible legacy term checkpoints only, migrate the additive expansion without losing card position, reveal, previous review or remaining queue; append only new eligible cards, mark revision so unrelated/current selections never migrate. Targeted tests and full 473/473 passed; 44 release hashes verified, CI/Pages and browser pending.
+
+
+## Deployed cycles 140–142
+
+Five separately attributed exact spirit reviews: Campari, Amaro di ANGOSTURA, Luxardo Maraschino, Stoli Vanil and Santa Teresa 1796. Date and market sample scope preserved. Comparisons now surface additional independent tasting references when applicable, keeping regular evidence/strength rows unchanged; other side explicitly marked when no supplemental note exists. Full alternate Santa Teresa standard product name now resolves without mapping a different finish. 470/470, Node22/24 CI and [PR #56](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/56) Pages success, 15 exact paths; actual Santa Teresa lookup and independently scoped Campari/Amaro comparison verified at narrow 200%.
 
 
 ## Deployed cycles 138–139

@@ -692,9 +692,13 @@ function handleClick(event) {
       const noteId=sectionLink.dataset.profileNote;
       const trainingNote=sectionLink.dataset.trainingNote;
       const trainingField=sectionLink.dataset.trainingField;
+      const techniqueLine=sectionLink.dataset.techniqueSourceLine;
+      const techniqueField=sectionLink.dataset.techniqueSourceField;
+      const exactTechniqueLines=techniqueLine===undefined?[]:[...section.querySelectorAll('li[data-training-technique-line]')].filter(node=>
+        node.textContent===techniqueLine&&node.closest('[data-training-field]')?.dataset.trainingField===techniqueField);
       // A source return uses an exact mapped product and original field;
       // never substitute a different field or a generic menu ingredient.
-      const target=trainingNote?[...section.querySelectorAll('button[data-profile-note]')].find(node=>
+      const target=techniqueLine!==undefined?(exactTechniqueLines.length===1?exactTechniqueLines[0]:null):trainingNote?[...section.querySelectorAll('button[data-profile-note]')].find(node=>
         node.dataset.profileNote===trainingNote&&node.closest('[data-training-field]')?.dataset.trainingField===trainingField)
         :noteId?[...section.querySelectorAll('[data-product-note]')].find(node=>node.dataset.productNote===noteId):section;
       if(!target)return;
@@ -1600,7 +1604,7 @@ function studyCheckpoint(round){
   if(!round || !(round.index<round.cards.length||round.remaining.length||round.revisit.length))return null;
   const ids=items=>items.map(item=>item.id);
   return {key:round.key,cards:ids(round.cards),remaining:ids(round.remaining),revisit:ids(round.revisit),
-    index:round.index,revealed:round.revealed,styleGuideOpen:Boolean(round.styleGuideOpen)};
+    index:round.index,revealed:round.revealed,styleGuideOpen:Boolean(round.styleGuideOpen),...(round.mode==='terms'?{termVersion:2}:{})};
 }
 function restoreStudyCheckpoint(mode,value,pool,key){
   if(!validStudyCheckpoint(value)||value.key!==key)return null;
@@ -1614,6 +1618,22 @@ function restoreStudyCheckpoint(mode,value,pool,key){
   return {mode,key,cards:entries(value.cards),remaining:entries(value.remaining),revisit:entries(value.revisit),
     index:value.index,revealed:value.revealed,styleGuideOpen:value.styleGuideOpen};
 }
+// Cycle 143 added four vocabulary cards without changing any existing
+// example IDs. Upgrade only a legacy term checkpoint whose complete old
+// selection signature still matches the current pool minus those four cards.
+// Never migrate a version-2 checkpoint or widen an unrelated paused selection.
+const ADDED_TERM_IDS_143=new Set(['technique:strain','technique:stir','technique:muddle','technique:build-in-glass']);
+function migrateAdditiveTermCheckpoint(value,pool,key){
+  if(!validStudyCheckpoint(value)||value.termVersion!==undefined||value.key===key)return null;
+  const oldPool=pool.filter(card=>!ADDED_TERM_IDS_143.has(card.id));
+  const newCards=pool.filter(card=>ADDED_TERM_IDS_143.has(card.id));
+  if(!newCards.length)return null;
+  const oldKey=studySelectionKey(oldPool,'terms');
+  if(!restoreStudyCheckpoint('terms',value,oldPool,oldKey))return null;
+  const next={...value,key,remaining:[...value.remaining,...newCards.map(card=>card.id)],termVersion:2};
+  return restoreStudyCheckpoint('terms',next,pool,key)?next:null;
+}
+
 function saveStudyCheckpoints(){
   const rounds=Object.fromEntries(pausedStudyRounds);
   const active=studyCheckpoint(studyRound);
@@ -1671,10 +1691,16 @@ function syncStudySelection(results,navigationCounts) {
   availableStudySelections=Object.fromEntries(Object.entries(pools).map(([mode,pool])=>[mode,{count:pool.length,key:studySelectionKey(pool,mode)}]));
   // Restore only if every queued ID still belongs to this exact eligible
   // source set. A different selection may simply be a temporary detour.
+  let migratedTermCheckpoint=false;
   for(const [mode,paused] of pausedStudyRounds){
     const key=availableStudySelections[mode].key;
     if(paused.key===key&&!restoreStudyCheckpoint(mode,paused,pools[mode],key))pausedStudyRounds.delete(mode);
+    else if(mode==='terms'){
+      const migrated=migrateAdditiveTermCheckpoint(paused,pools[mode],key);
+      if(migrated){pausedStudyRounds.set(mode,migrated);migratedTermCheckpoint=true;}
+    }
   }
+  if(migratedTermCheckpoint)saveStudyCheckpoints();
   const button = document.querySelector('[data-action="study-start"]');
   const buildButton = document.querySelector('[data-action="study-start-build"]');
   const pairingButton = document.querySelector('[data-action="study-start-pairing"]');
@@ -3080,7 +3106,7 @@ function trainingTechniqueMarkup(entry){
     <p class="service-scope">General bartending meanings, not a substitute for the current house training instructions. Exact recorded wording stays unchanged.</p>
     <div>${terms.map(term=>`<article data-technique-term="${escapeAttribute(term.id)}">
       <h3>${escapeHtml(term.term)}</h3><p>${escapeHtml(term.definition)}</p>
-      ${term.lines.map(ref=>`<p class="ingredient-note-evidence">Original ${escapeHtml(ref.field)}: ${escapeHtml(ref.line)}</p>`).join('')}
+      ${term.lines.map(ref=>`<button type="button" class="ingredient-note-evidence training-technique-source-link" data-profile-section="profileTraining" data-technique-source-field="${escapeAttribute(ref.field)}" data-technique-source-line="${escapeAttribute(ref.line)}" aria-label="Go to original ${escapeAttribute(ref.field)} line: ${escapeAttribute(ref.line)}">Original ${escapeHtml(ref.field)}: ${escapeHtml(ref.line)}</button>`).join('')}
       <p class="ingredient-note-evidence">Training page ${term.page} · source checked ${escapeHtml(term.checkedAt)}</p>
       <div class="ingredient-note-links"><a href="${escapeAttribute(term.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttribute(term.sourceLabel)}: ${escapeAttribute(term.term)} (opens in new tab)">${escapeHtml(term.sourceLabel)} ↗</a></div>
     </article>`).join('')}</div>
@@ -3114,12 +3140,13 @@ function trainingReferenceMarkup(entry,sheet,linkProducts=false) {
   };
   const termNoteCount=linkProducts?getIngredientTermNotes(entry).length:0;
   const techniques=linkProducts?getTrainingTechniqueNotes(entry):[];
+  const techniqueLines=new Set(techniques.flatMap(term=>term.lines.map(ref=>ref.field+'|'+ref.line)));
   const fieldTechniqueCounts=Object.fromEntries(TRAINING_REFERENCE_FIELDS.map(([field])=>[field,techniques.filter(term=>term.lines.some(ref=>ref.field===field)).length]));
   const noteJumpLabel=[productNoteCount?`${productNoteCount} ingredient product ${productNoteCount===1?'note':'notes'}`:"",termNoteCount?`${termNoteCount} ingredient ${termNoteCount===1?'term':'terms'}`:""].filter(Boolean).join(" · ");
   return `<p>Original training page ${sheet.page}${sheet.text.kind ? ' · ' + escapeHtml(sheet.text.kind) : ''}${entry.menu?.status === 'not-found' ? ' · Historical reference' : ''}. This transcription is not a confirmed current house recipe. Ingredient measures and batch pours are separate; batch preparation may not be included. Check the original PDF and current service instructions.</p>
     ${contrast ? recipeMenuContextMarkup(contrast) : sheet.note ? `<p class="training-build-note">${escapeHtml(sheet.note)}</p>` : ''}
     ${linkProducts?trainingTechniqueMarkup(entry):''}
-    <div class="training-build-grid">${sections.map(([key,label]) => `<section data-training-field="${key}" tabindex="-1"><h3>${label}</h3>${key==='ingredients'&&(libraryRefs.size||productNoteCount)?`<p class="service-scope">Underlined ingredient lines open ${[libraryRefs.size?'separate library references':'',productNoteCount?'exact product notes':''].filter(Boolean).join(' or ')}, not confirmation of a current recipe or bottle.</p>`:''}${key==='ingredients'&&noteJumpLabel?`<button type="button" class="training-product-note-jump" data-profile-section="profileIngredientNotes">Read ${noteJumpLabel}</button>`:''}<ul>${sheet.text[key].map(line=>`<li>${sourceLine(key,line)}</li>`).join('')}</ul> ${fieldTechniqueCounts[key]?`<button type="button" class="training-product-note-jump" data-profile-section="profileTrainingTerms">Read ${fieldTechniqueCounts[key]} technique ${fieldTechniqueCounts[key]===1?'term':'terms'}</button>`:''}</section>`).join('')}</div>
+    <div class="training-build-grid">${sections.map(([key,label]) => `<section data-training-field="${key}" tabindex="-1"><h3>${label}</h3>${key==='ingredients'&&(libraryRefs.size||productNoteCount)?`<p class="service-scope">Underlined ingredient lines open ${[libraryRefs.size?'separate library references':'',productNoteCount?'exact product notes':''].filter(Boolean).join(' or ')}, not confirmation of a current recipe or bottle.</p>`:''}${key==='ingredients'&&noteJumpLabel?`<button type="button" class="training-product-note-jump" data-profile-section="profileIngredientNotes">Read ${noteJumpLabel}</button>`:''}<ul>${sheet.text[key].map(line=>`<li${techniqueLines.has(key+'|'+line)?' tabindex="-1" data-training-technique-line':''}>${sourceLine(key,line)}</li>`).join('')}</ul> ${fieldTechniqueCounts[key]?`<button type="button" class="training-product-note-jump" data-profile-section="profileTrainingTerms">Read ${fieldTechniqueCounts[key]} technique ${fieldTechniqueCounts[key]===1?'term':'terms'}</button>`:''}</section>`).join('')}</div>
     <a class="training-source-link" href="${escapeAttribute(sheet.href)}" target="_blank" rel="noopener noreferrer">Open original source PDF ↗</a>`;
 }
 
