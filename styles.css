@@ -318,9 +318,9 @@ body[data-density="compact"] .catalog-card__preview { display: -webkit-box; -web
 }
 .selected-dish { grid-column: 1 / -1; border-left: 2px solid var(--green); padding: 10px 16px; background: #170a25ed; border-radius: 0 6px 6px 0; }
 .selected-dish[hidden] { display: none; }
-.selected-dish strong { color: var(--ink); font: 22px var(--serif); }
-.selected-dish p { color: #e6d9ed; font-size: 16px; margin: 8px 0; }
-.selected-dish small { color: var(--muted); font-size: 13px; }
+.selected-dish strong { color: var(--ink); font: 1.375rem var(--serif); overflow-wrap: anywhere; }
+.selected-dish p { color: #e6d9ed; font-size: 1rem; margin: 8px 0; overflow-wrap: anywhere; }
+.selected-dish small { color: var(--muted); font-size: .8125rem; overflow-wrap: anywhere; }
 
 /* Native card buttons keep profile navigation and bookmarking separate. */
 .card-open { font: inherit; letter-spacing: inherit; text-align: left; padding: 0; min-height: 0; }
@@ -746,7 +746,8 @@ body { background-color: var(--obsidian); }
 .dish-lookup-recovery .text-button { min-height: 44px; max-width: 100%; text-align: left; overflow-wrap: anywhere; font-size: .875rem; }
 .dish-lookup-choice { display: grid; gap: 4px; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; text-align: left; color: var(--ink); background: var(--surface); min-height: 44px; overflow-wrap: anywhere; }
 .dish-lookup-choice[aria-pressed="true"] { border-color: var(--green); }
-.dish-lookup-choice span, .dish-lookup-choice small { font-size: 13px; color: var(--muted); }
+.dish-lookup-choice span, .dish-lookup-choice small { font-size: .8125rem; color: var(--muted); overflow-wrap: anywhere; }
+.dish-lookup-choice .dish-context-match { font-size: .875rem; color: var(--gold); overflow-wrap: anywhere; }
 .dish-lookup-choice strong { color: var(--gold); }
 .dish-lookup [data-action="dish-lookup-more"], .empty-state [data-action="browse-dish-all"] { min-height: 44px; }
 .empty-state [data-action="browse-dish-all"] { display: block; margin: 8px auto 0; }
