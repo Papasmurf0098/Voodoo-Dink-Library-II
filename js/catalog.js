@@ -7,6 +7,13 @@ import { getIndependentTastingReference } from './provenance.js';
 // happy hour combines both named cocktail headings. No timing/price or stock
 // inference, and no generic brand or bucket-to-single-product mapping.
 export const COCKTAIL_MENU_SECTIONS_CHECKED_AT='2026-12-24';
+// The venue's explicit section-window wording was rechecked separately. This
+// is not a current opening/stock assertion or an inferred time for other menus.
+export const COCKTAIL_SERVICE_WINDOWS_CHECKED_AT='2026-12-25';
+export const COCKTAIL_SERVICE_WINDOWS=Object.freeze({
+  'happy-hour':'Happy hour: bar only · Mon–Fri open–7 PM · Mon–Thu 10 PM–close.',
+  brunch:'Brunch: Sat–Sun, open–3 PM. Bottomless options: 2-hour limit.',
+});
 export const COCKTAIL_MENU_SECTIONS=Object.freeze({
   cocktails:'Cocktails',
   'spirit-forward':'Spirit forward',
