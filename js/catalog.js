@@ -1,5 +1,6 @@
 import './data-schema.js';
 import { getBuildSheet } from './build-sheets.js';
+import { getIndependentTastingReference } from './provenance.js';
 
 // Exact named cocktail placements on the retrieved venue menu. The brunch
 // entries combine its Brunch Cocktails, Bottomless and Bubbles subsections;
@@ -29,6 +30,8 @@ export function getCocktailMenuSections(entry) {
 
 export const TRAINING_FIELDS = Object.freeze({ingredients:'Ingredients',build:'Build / batch',ice:'Ice / method',presentation:'Glass / garnish'});
 export const TASTING_STAGES = Object.freeze(['Palate','Aroma','Body','Finish']);
+export const ADDITIONAL_TASTING_SCOPE='Additional references';
+export const TASTING_SEARCH_SCOPES=Object.freeze([...TASTING_STAGES,ADDITIONAL_TASTING_SCOPE]);
 export const DEFAULT_SORT = 'relevance';
 export const SORT_OPTIONS = Object.freeze(['relevance','name','name-desc','abv-asc','abv-desc','family','confidence','original']);
 export const FAMILY_ORDER = ['All', ...globalThis.VoodooDataSchema.families];
@@ -246,6 +249,9 @@ function indexTastingWords(entry,summary) {
   const tasting=entry.tasting||{};
   const rows=[...(tasting.flavor||[]).map(line=>({field:'Palate',line})),
     ...(tasting.aroma||[]).map(line=>({field:'Aroma',line})),{field:'Body',line:tasting.body},{field:'Finish',line:tasting.finish}];
+  return indexAffirmativeTastingRows(rows);
+}
+function indexAffirmativeTastingRows(rows) {
   const unsupported=/\b(?:no|not|without|unknown|unconfirmed|unspecified|unresolved|absent|lack(?:s|ing)?|depends|dependent|undocumented|unestablished|unavailable|unverified|unclear|uncertain|missing|neither|nor|never|cannot|cant|doesnt|didnt|isnt|arent|wont|wouldnt)\b/;
   return rows.flatMap(row=>{
     if(typeof row.line!=='string'||!row.line.trim())return [];
@@ -258,7 +264,9 @@ function indexTastingWords(entry,summary) {
 }
 export function tastingMatchLines(entry,query,stage='') {
   const terms=tokenize(query);
-  return (entry._tastingRows||[]).filter(row=>(!TASTING_STAGES.includes(stage)||row.field===stage)&&(!terms.length||terms.some(term=>row.tokens.some(token=>token.startsWith(term)))))
+  const additional=stage===ADDITIONAL_TASTING_SCOPE;
+  const rows=additional?entry._additionalTastingRows||[]:entry._tastingRows||[];
+  return rows.filter(row=>(additional||!TASTING_STAGES.includes(stage)||row.field===stage)&&(!terms.length||terms.some(term=>row.tokens.some(token=>token.startsWith(term)))))
     .map(({field,line})=>({field,line}));
 }
 
@@ -326,6 +334,8 @@ export function enrichEntry(entry, index = 0) {
   const ingredientRows=(entry.ingredients||[]).filter(value=>typeof value==='string'&&value.trim()).map(line=>({line,tokens:tokenize(line)}));
   const flavorMatches=indexFlavorNotes(entry,preview);
   const tastingRows=indexTastingWords(entry,preview);
+  const reference=getIndependentTastingReference(entry);
+  const additionalRows=indexAffirmativeTastingRows((reference?.rows||[]).map(({stage,line})=>({field:stage,line})));
   return {
     ...entry,
     _index: index,
@@ -335,8 +345,9 @@ export function enrichEntry(entry, index = 0) {
     _ingredientRows: ingredientRows,
     _ingredientTokens: ingredientRows.flatMap(row=>row.tokens),
     _tastingRows:tastingRows,
+    _additionalTastingRows:additionalRows,
     _tastingTokens:tastingRows.flatMap(row=>row.tokens),
-    _tastingStageTokens:Object.fromEntries(TASTING_STAGES.map(stage=>[stage,tastingRows.filter(row=>row.field===stage).flatMap(row=>row.tokens)])),
+    _tastingStageTokens:{...Object.fromEntries(TASTING_STAGES.map(stage=>[stage,tastingRows.filter(row=>row.field===stage).flatMap(row=>row.tokens)])),[ADDITIONAL_TASTING_SCOPE]:additionalRows.flatMap(row=>row.tokens)},
     _trainingSearch: trainingSearch,
     _trainingLines: trainingLines,
     _trainingFieldTokens: trainingFieldTokens,
@@ -543,7 +554,7 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
   const terms = tokenize(state.query);
   const ingredients = !state.trainingOnly && state.ingredientsOnly;
   const tasting = !state.trainingOnly && !ingredients && state.tastingOnly;
-  const stage = tasting&&TASTING_STAGES.includes(state.tastingStage)?state.tastingStage:'';
+  const stage = tasting&&TASTING_SEARCH_SCOPES.includes(state.tastingStage)?state.tastingStage:'';
   const countStages=tasting&&navigationCounts?.tastingStages;
   const matchesWords=tokens=>Boolean(tokens?.length)&&terms.every(term=>tokens.some(token=>token.startsWith(term)));
   const field = state.trainingOnly && Object.hasOwn(TRAINING_FIELDS,state.trainingField) ? state.trainingField : '';
@@ -562,7 +573,7 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
       recovery.currentProfiles++;
       if (inCorpus) recovery.current++;
     }
-    if (!inCorpus && (!countStages||!entry._tastingTokens?.length)) return false;
+    if (!inCorpus && (!countStages||(!entry._tastingTokens?.length&&!entry._tastingStageTokens?.[ADDITIONAL_TASTING_SCOPE]?.length))) return false;
     const familyMatches = state.family === 'All' || entry.family === state.family;
     const categoryMatches = state.category === 'All' || entry.category === canonicalCategory(state.family,state.category);
     if (!navigationCounts && (!familyMatches || !categoryMatches)) return false;
@@ -597,7 +608,7 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
       // All other filters, including a selected dish, still apply.
       if (countStages && familyMatches && categoryMatches && dishMatches && strengthMatches && sectionMatches && flavorMatches) {
         if (matchesWords(entry._tastingTokens)) add(countStages,'');
-        for (const candidate of TASTING_STAGES) if(matchesWords(entry._tastingStageTokens?.[candidate])) add(countStages,candidate);
+        for (const candidate of TASTING_SEARCH_SCOPES) if(matchesWords(entry._tastingStageTokens?.[candidate])) add(countStages,candidate);
       }
       if (!matchesWords(stage?entry._tastingStageTokens?.[stage]:entry._tastingTokens)) return false;
     } else if (field) {
@@ -756,7 +767,7 @@ export function sortCatalog(entries, sort, query = "", {trainingOnly = false,tas
       const terms = normalized.split(/\s+/);
       if(tastingOnly&&!trainingOnly){
         const ranks=result.map(entry=>{
-          const stage=TASTING_STAGES.includes(tastingStage)?tastingStage:'';
+          const stage=TASTING_SEARCH_SCOPES.includes(tastingStage)?tastingStage:'';
           const all=(stage?entry._tastingStageTokens?.[stage]:entry._tastingTokens)||[];
           const palate=(!stage||stage==='Palate')?entry._tastingStageTokens?.Palate||[]:[];
           return {entry,exact:terms.filter(term=>all.includes(term)).length,palate:terms.filter(term=>palate.some(token=>token.startsWith(term))).length};

@@ -2,7 +2,7 @@ importScripts('./js/data-schema.js');
 
 const PREFIX = `voodoo-library:${self.registration.scope}:`;
 // BEGIN GENERATED RELEASE
-const RELEASE_ID = '416a119b9a2893a349960e17';
+const RELEASE_ID = '47bd60c69b03e1a82e16223b';
 const RELEASE_HASHES = {
   "assets/build-sheets/black-magic-lemonade.pdf": "a12509a862580fdad3eafb60f408e633f3b8a9e4156e039ab08b35fd0166272a",
   "assets/build-sheets/blanche-devereaux-vol-2.pdf": "79bf6c728dda042a159ca7ae01f3f8cb0ae5bfd506c972cea177f96c759cf694",
@@ -36,14 +36,14 @@ const RELEASE_HASHES = {
   "data/drinks.json": "019e0c35723e3bb2e0ccfc1f1786178d82d29483601ed45d26861b81c2ba1d52",
   "data/food.json": "90a928de3c4241719703fd2bd4ff7c022c92b2df2a47eab02aadf2b7ac173f25",
   "index.html": "eff6e95be7b55980389a4c650299065c208ec90afe8461d851c9b80c9a7972c6",
-  "js/app.js": "0a44fdbf954cd6f02108752715e61228203fa605cac8ffc80d7dc8e7fa6bdc04",
+  "js/app.js": "bf596c487f4614d9ba818c30af35bf20fa837fc5ed629a7f64cc6d6583ef1da4",
   "js/build-sheets.js": "10a09c0903b9c1d5dd6d6c339cdc47ad41560a4e75d10a87ac720571ed496c63",
-  "js/catalog.js": "ae54a15d5579447bc5c9b1edc90ae476ff59e69889708f71090870027307d331",
+  "js/catalog.js": "b11951aa55463947f425d7fc774961c1663ce55e7e41f522c89efab5b71a5980",
   "js/data-schema.js": "1a7b86775f698d2f1753922509767dba563ebecde294ad7197345f2947443e4c",
   "js/data.js": "fe02c0a713f3fa6c0c96754def5a138e15af316fe816c1ed8e601cc637169331",
   "js/pairing-guidance.js": "3948ebedf84b04a084d500ba6b2b5f9036e933050558c9303edce70f0e2ea505",
-  "js/provenance.js": "bd9aebd62d98561099577a39e442f2b3299c73057281a117abd451ad2df3576d",
-  "js/route.js": "74f02690e3a8e35b918364a4eabdccc8a10c11d62a18767d4fbadf4c43f88572",
+  "js/provenance.js": "689487f0e5ffc5186fa698c4302baccc11eb0f80b65294ec8ff381889f3879d3",
+  "js/route.js": "98019ae816bb9ee97196735d4fd6c8d70abd92894a3dcd1b6622b5f2cae42e13",
   "js/storage.js": "64a4c24ce024633ac130bae015d8a041add4ecbbaaf604ea19318a83ab757c47",
   "js/style-guides.js": "b69bb9c8ede34bb8cdf1c8c2d1d47728988c8cae5c0964c74f53082c94441d93",
   "manifest.webmanifest": "2da16551e41489aba7173f1c40fdde09be27fba0c377fc6adb29ed9206305ca2",

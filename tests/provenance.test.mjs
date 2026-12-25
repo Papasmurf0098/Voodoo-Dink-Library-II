@@ -78,5 +78,7 @@ test('five additional exact spirit reviews distinguish dated market samples and 
     assert.ok(note.rows.some(r=>r.stage==='Finish'));
     assert.equal(getIndependentTastingReference({...entry,name:name+' variant'}),null);
   }
-  assert.equal(getIndependentTastingReference({id:'appleton-estate-12-year-old-rare-casks',name:'Appleton Estate 12 Year Old Rare Casks',family:'Spirit'}),null,'older Rare Blend must not be silently mapped');
+  const rareCasks={id:'appleton-estate-12-year-old-rare-casks',name:'Appleton Estate 12 Year Old Rare Casks',family:'Spirit'};
+  assert.match(getIndependentTastingReference(rareCasks).sourceUrl,/Rare-Casks-12-Year-Old-Rum/,'new exact Rare Casks source only; older Rare Blend must not be silently mapped');
+  assert.equal(getIndependentTastingReference({...rareCasks,name:'Appleton Estate 12 Year Old Rare Blend'}),null);
 });
