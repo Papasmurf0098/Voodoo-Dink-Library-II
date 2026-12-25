@@ -877,8 +877,12 @@ test('dish finder shows prospective filtered counts and can omit zero-match dish
     assert.equal(ui.$('#dishLookupEmpty').hidden,false);
     assert.equal(ui.win.location.href,url);
     setQuery('');
-    assert.match(ui.$('#dishLookupCount').textContent,/22 dishes/);
+    assert.match(ui.$('#dishLookupCount').textContent,/24 dishes/); // original 22 plus two exact sourced lunch-special identities
     assert.equal(ui.$('#dishLookupResults').children.length,8);
+    setQuery('two-piece fried chicken');
+    assert.match(ui.$('[data-action="choose-dish"][data-dish="fried-chicken-lunch-special"]').textContent,/3 in your selection.*6 reviewed drink suggestions overall/s);
+    setQuery('Cajun Fries');
+    assert.match(ui.$('[data-action="choose-dish"][data-dish="cajun-fries-lunch-special"]').textContent,/3 in your selection.*4 reviewed drink suggestions overall/s);
     setQuery('redfish');
     const choice=ui.$('[data-action="choose-dish"][data-dish="redfish"]');
     assert.match(choice.textContent,/2 in your selection/);
