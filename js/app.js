@@ -447,6 +447,10 @@ function renderShell() {
             <summary>Find one drink for two dishes</summary>
             <p class="table-pairing-note">Choose another dish to see drinks with a reviewed suggestion for both. This uses your current drink selection; it does not change the catalog below. Confirm actual bottle, recipe and service.</p>
             <p id="tablePairingProgram" class="table-pairing-note" hidden></p>
+            <label for="tablePairingSearch">Find second dish</label>
+            <input id="tablePairingSearch" type="search" class="select-control" placeholder="Dish, ingredient or menu section" autocomplete="off" maxlength="100" aria-describedby="tablePairingSearchCount" disabled />
+            <p id="tablePairingSearchCount" class="table-pairing-note" role="status" aria-atomic="true" hidden></p>
+            <button type="button" class="text-button" data-action="table-pairing-search-clear" hidden>Clear second-dish search</button>
             <label for="tablePairingSelect">Second dish</label>
             <select id="tablePairingSelect" class="select-control" aria-describedby="tablePairingCount"><option value="">Choose a second dish</option></select>
             <p id="tablePairingCount" role="status" aria-atomic="true"></p>
@@ -677,6 +681,9 @@ function bindEvents() {
       document.querySelector('#tablePairingResults').hidden=true;
       document.querySelector('#tablePairingCount').textContent='Updating shared pairing selection…';
       document.querySelector('#tablePairingSelect').disabled=true;
+      document.querySelector('#tablePairingSearch').disabled=true;
+      document.querySelector('#tablePairingSearchCount').hidden=true;
+      document.querySelector('[data-action="table-pairing-search-clear"]').hidden=true;
       document.querySelector('[data-action="table-pairing-more"]').hidden=true;
       document.querySelector('[data-action="table-pairing-browse-all"]').hidden=true;
     }
@@ -726,6 +733,16 @@ function bindEvents() {
     if(searchTimer)renderLibrary();else renderTablePairing(getFiltered());
     syncUrl();
   });
+  const tableSearch=document.querySelector('#tablePairingSearch');
+  const commitTableSearch=event=>{
+    if(event.isComposing||table.hidden||!table.open||tableSearch.disabled||searchTimer||
+       state.selectedId||studyRound||tablePairing?.primary!==state.dish)return;
+    tablePairing.query=tableSearch.value.slice(0,100);
+    renderTablePairing(getFiltered());
+    syncUrl();
+  };
+  tableSearch.addEventListener('input',commitTableSearch);
+  tableSearch.addEventListener('compositionend',commitTableSearch);
   const lookup = document.querySelector('#dishLookup');
   const dishLookupInput = document.querySelector('#dishLookupInput');
   lookup.addEventListener('toggle',()=>{
@@ -930,6 +947,13 @@ function handleClick(event) {
     if(originDish!==state.dish||!getDishMenuLinks(state.food,originDish).some(row=>row.dish.id===id))return;
     checkpointCollectionPosition();cancelSearch();state.dish=id;state.dishLegacy='';state.pendingDish='';state.visible=PAGE_STEP;state.scrollY=0;
     syncUrl({push:true,depth:0});renderAll();focusSearchResults();return;
+  }
+  if(action==='table-pairing-search-clear'){
+    const table=document.querySelector('#tablePairing'),field=document.querySelector('#tablePairingSearch');
+    if(searchTimer||state.selectedId||studyRound||table.hidden||!table.open||field.disabled||
+       tablePairing?.primary!==state.dish||actionTarget.hidden||!actionTarget.isConnected||
+       actionTarget!==table.querySelector('[data-action="table-pairing-search-clear"]'))return;
+    tablePairing.query='';renderTablePairing(getFiltered());syncUrl();field.focus({preventScroll:true});return;
   }
   if(action==='table-pairing-clear'){
     if(state.selectedId||studyRound||!tablePairing?.second||actionTarget.hidden||actionTarget.closest('details:not([open]),[hidden]'))return;
@@ -1351,7 +1375,7 @@ function handleChange(event) {
     if(!tablePairing||details.hidden||!details.open||state.selectedId||studyRound||event.target.disabled)return;
     const second=event.target.value;
     if(second&&(second===state.dish||!state.food.some(d=>d.id===second&&d.status==='listed')))return;
-    tablePairing={primary:state.dish,second,open:true,visible:TABLE_PAIRING_STEP};
+    tablePairing={primary:state.dish,second,open:true,visible:TABLE_PAIRING_STEP,query:tablePairing.query||''};
     if(searchTimer)renderLibrary();else renderTablePairing(getFiltered());
     syncUrl();return;
   }
@@ -2721,6 +2745,8 @@ function hasExactTablePairing(entry,primary,secondary){
 function renderTablePairing(results){
   const details=document.querySelector('#tablePairing'),select=document.querySelector('#tablePairingSelect'),count=document.querySelector('#tablePairingCount'),deck=document.querySelector('#tablePairingResults'),more=document.querySelector('[data-action="table-pairing-more"]');
   const clear=document.querySelector('[data-action="table-pairing-clear"]'),program=document.querySelector('#tablePairingProgram'),recover=document.querySelector('[data-action="table-pairing-browse-all"]');
+  const field=document.querySelector('#tablePairingSearch'),searchCount=document.querySelector('#tablePairingSearchCount'),searchClear=document.querySelector('[data-action="table-pairing-search-clear"]');
+  const hideSearch=()=>{field.disabled=true;searchCount.hidden=true;searchClear.hidden=true;};
   recover.hidden=true;delete recover.dataset.primary;delete recover.dataset.secondary;delete recover.dataset.count;
   const resetOptions=()=>{
     if(select.options.length!==1||select.querySelector('optgroup')){const option=document.createElement('option');option.value='';option.textContent='Choose a second dish';select.replaceChildren(option);}
@@ -2731,20 +2757,23 @@ function renderTablePairing(results){
   details.hidden=state.foodUnavailable||!reviewedPrimary||Boolean(studyRound);
   if(!reviewedPrimary){
     if(!state.foodUnavailable)tablePairing=null;
-    details.open=false;select.disabled=true;deck.hidden=true;more.hidden=true;clear.hidden=true;resetOptions();
+    details.open=false;select.disabled=true;deck.hidden=true;more.hidden=true;clear.hidden=true;resetOptions();hideSearch();
     if(renderedTablePairingMarkup!==''){deck.innerHTML='';renderedTablePairingMarkup='';}
     return;
   }
-  if(tablePairing?.primary!==primary.id)tablePairing={primary:primary.id,second:'',open:false,visible:TABLE_PAIRING_STEP};
+  if(tablePairing?.primary!==primary.id)tablePairing={primary:primary.id,second:'',open:false,visible:TABLE_PAIRING_STEP,query:''};
   const choices=state.food.filter(d=>d.status==='listed'&&d.id!==primary.id);
   if(!choices.some(d=>d.id===tablePairing.second))tablePairing.second='';
   if(details.open!==tablePairing.open)details.open=tablePairing.open;
   if(!details.open||details.hidden){
-    resetOptions();select.disabled=true;deck.hidden=true;more.hidden=true;clear.hidden=true;
+    resetOptions();select.disabled=true;deck.hidden=true;more.hidden=true;clear.hidden=true;hideSearch();
     if(renderedTablePairingMarkup!==''){deck.innerHTML='';renderedTablePairingMarkup='';}
     return;
   }
   select.disabled=false;
+  field.disabled=false;
+  const query=tablePairing.query||'';
+  if(field.value!==query)field.value=query;
   clear.hidden=!tablePairing.second;
   const pairsByDish=new Map();
   for(const entry of results){
@@ -2764,10 +2793,23 @@ function renderTablePairing(results){
   const lunch=Object.hasOwn(TABLE_LUNCH_CHOICES,primary.id)&&exactLunchNote(primary)?TABLE_LUNCH_CHOICES[primary.id]:null;
   // Both the exact menu roster and retained evidence are required. Other
   // ordinary dish choices remain available; no filtering or new route state.
-  const grouped=lunch?choices.filter(d=>lunch.ids.includes(d.id)&&exactLunchNote(d)):[];
-  const groupedIds=new Set(grouped.map(d=>d.id));
-  const others=choices.filter(d=>!groupedIds.has(d.id));
-  const optionGroups=grouped.length?[{label:lunch.label,dishes:grouped},{label:'Other recorded dishes',dishes:others}]:[{label:'',dishes:others}];
+  const lunchChoices=lunch?choices.filter(d=>lunch.ids.includes(d.id)&&exactLunchNote(d)):[];
+  const matching=query.trim()?searchDishes(choices,query):choices;
+  const pinned=choices.find(d=>d.id===tablePairing.second&&!matching.some(row=>row.id===d.id));
+  const groupedIds=new Set(lunchChoices.map(d=>d.id));
+  const grouped=matching.filter(d=>groupedIds.has(d.id));
+  const others=matching.filter(d=>!groupedIds.has(d.id));
+  const optionGroups=[
+    ...(pinned?[{label:'Current choice · outside search',dishes:[pinned]}]:[]),
+    ...(grouped.length?[{label:lunch.label,dishes:grouped}]:[]),
+    ...(others.length?[{label:lunchChoices.length?'Other recorded dishes':'',dishes:others}]:[])
+  ];
+  searchCount.hidden=false;searchClear.hidden=!query;
+  const searchLabel=query.trim()
+    ? `${matching.length} matching ${matching.length===1?'dish':'dishes'}${pinned?' · current choice retained':''}`
+    : `${matching.length} available dishes`;
+  if(searchCount.textContent!==searchLabel)searchCount.textContent=searchLabel;
+  select.disabled=!matching.length&&!pinned;
   const groupKey=JSON.stringify(optionGroups.map(g=>[g.label,g.dishes.map(d=>d.id)]));
   const optionLabels=[['','Choose a second dish'],...optionGroups.flatMap(g=>g.dishes.map(d=>[d.id,`${d.name}${d.menuSection?' · '+d.menuSection:d.service==='Brunch'?' · Brunch':''} (${pairsByDish.get(d.id)?.length||0})`]))];
   if(select.dataset.tableGroups!==groupKey){
@@ -2780,12 +2822,12 @@ function renderTablePairing(results){
     }
     select.replaceChildren(...nodes);select.dataset.tableGroups=groupKey;
   }
-  program.hidden=!grouped.length;
-  if(grouped.length){
+  program.hidden=!lunchChoices.length;
+  if(lunchChoices.length){
     const text='Recorded You Pick 2 complementary choices are grouped first. Confirm current service and portion; reasons for an ordinary dish may describe its regular preparation, not the special.';
     if(program.textContent!==text)program.textContent=text;
   }
-  select.setAttribute('aria-describedby',grouped.length?'tablePairingProgram tablePairingCount':'tablePairingCount');
+  select.setAttribute('aria-describedby',lunchChoices.length?'tablePairingProgram tablePairingSearchCount tablePairingCount':'tablePairingSearchCount tablePairingCount');
   [...select.options].forEach((option,i)=>{if(option.textContent!==optionLabels[i][1])option.textContent=optionLabels[i][1];});
   select.value=tablePairing.second;
   const second=choices.find(d=>d.id===tablePairing.second),matches=pairsByDish.get(second?.id)||[];
@@ -3581,7 +3623,7 @@ function hydrateFromUrl({ initial = false } = {}) {
   returnId = snapshot?.returnId || null;
   returnOrigin = snapshot?.returnOrigin || null;
   const table=snapshot?.tablePairing;
-  tablePairing=table&&typeof table.primary==='string'&&typeof table.second==='string'&&table.primary===(state.dish||state.pendingDish)&&table.second!==table.primary?{primary:table.primary,second:table.second,open:table.open===true,visible:Math.min(360,Math.max(TABLE_PAIRING_STEP,Math.floor(Number(table.visible)||TABLE_PAIRING_STEP)))}:null;
+  tablePairing=table&&typeof table.primary==='string'&&typeof table.second==='string'&&table.primary===(state.dish||state.pendingDish)&&table.second!==table.primary?{primary:table.primary,second:table.second,open:table.open===true,visible:Math.min(360,Math.max(TABLE_PAIRING_STEP,Math.floor(Number(table.visible)||TABLE_PAIRING_STEP))),query:typeof table.query==='string'?table.query.slice(0,100):''}:null;
 }
 
 function palateReturnMatches(origin) {
