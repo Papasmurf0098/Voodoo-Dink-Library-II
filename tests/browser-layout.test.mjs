@@ -80,7 +80,7 @@ test('responsive fixture offers short and tall viewports and reports remaining r
   const html=readFileSync(new URL('./browser/layout.html',import.meta.url),'utf8');
   assert.match(html,/id="viewportHeight"/);
   assert.match(html,/frame\.style\.height=value\+'px'/);
-  assert.match(html,/layout-probe\.mjs\?v=10/);
+  assert.match(html,/layout-probe\.mjs\?v=11/);
   const probe=readFileSync(new URL('./browser/layout-probe.mjs',import.meta.url),'utf8');
   assert.match(probe,/viewportHeight:\s*win\.innerHeight/);
   assert.match(probe,/readerHeight/);
@@ -391,4 +391,15 @@ test('special service note disclosure, source links and fixture remain narrow-sa
  assert.match(css,/\.dish-service-evidence a\s*\{[^}]*min-height:\s*44px[^}]*max-width:\s*100%[^}]*overflow-wrap:\s*anywhere/);
  const probe=readFileSync(new URL('./browser/layout-probe.mjs',import.meta.url),'utf8');
  assert.match(probe,/'\.selected-dish','\.dish-service-evidence'/);
+});
+
+test('dish finder and selected dish ordinary text scale with root text, and source-context labels wrap',()=>{
+ const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+ assert.match(css,/\.selected-dish p\s*\{[^}]*font-size:\s*1rem[^}]*overflow-wrap:\s*anywhere/);
+ assert.match(css,/\.selected-dish small\s*\{[^}]*font-size:\s*\.8125rem[^}]*overflow-wrap:\s*anywhere/);
+ assert.match(css,/\.dish-lookup-choice span,\s*\.dish-lookup-choice small\s*\{[^}]*font-size:\s*\.8125rem[^}]*overflow-wrap:\s*anywhere/);
+ assert.match(css,/\.dish-lookup-choice \.dish-context-match\s*\{[^}]*font-size:\s*\.875rem[^}]*overflow-wrap:\s*anywhere/);
+ const probe=readFileSync(new URL('./browser/layout-probe.mjs',import.meta.url),'utf8');
+ assert.match(probe,/'\.selected-dish','\.dish-service-evidence','\.dish-lookup-choice'/);
+ assert.match(probe,/'\.selected-dish > p','\.dish-lookup-choice span','\.dish-context-match'/);
 });

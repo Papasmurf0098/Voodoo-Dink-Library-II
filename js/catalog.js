@@ -604,6 +604,18 @@ export function dishSearchAlias(dish, query = '') {
   return (dish.aliases||[]).find(alias=>missing.some(term=>matchesDishTerm(dishTokens(alias),term))) || '';
 }
 
+// Context-only lookup is limited to one recorded special name plus
+// ordinary dish words. Never combine separate programs or index the
+// evidence text as if that text described ordinary recipe ingredients.
+function matchDishServiceLabel(dish,words,terms) {
+  if(!terms.length||matchesDishTerms(words,terms))return '';
+  return (dish.serviceEvidence||[]).find(note=>matchesDishTerms([...words,...dishTokens(note.label)],terms))?.label||'';
+}
+export function dishServiceContextMatch(dish,query='') {
+  const words=[...dishTokens([dish.name,dish.components,dish.service,dish.menuSection].filter(Boolean).join(' ')),...(dish.aliases||[]).flatMap(dishTokens)];
+  return matchDishServiceLabel(dish,words,tokenize(query));
+}
+
 // A menu record can belong to lunch, dinner and dessert at the same
 // time. Use only its recorded service label, never inferred components.
 export const DISH_SERVICES = ['Brunch','Lunch','Dinner','Dessert'];
@@ -619,8 +631,11 @@ export function searchDishes(dishes, query = '', service = '') {
     const nameTokens=dishTokens(dish.name);
     const aliasTokens=(dish.aliases||[]).flatMap(dishTokens);
     const words=[...nameTokens,...aliasTokens,...dishTokens([dish.components,dish.service,dish.menuSection].filter(Boolean).join(' '))];
-    if (!matchesDishTerms(words,terms)) return null;
-    const rank = !normalized || name===normalized ? 0 :
+    const ordinary=matchesDishTerms(words,terms);
+    // Any service permits matching a named special. A selected ordinary
+    // meal never implies that the special is served during that meal.
+    if(!ordinary&&(service||!matchDishServiceLabel(dish,words,terms)))return null;
+    const rank = !ordinary ? 8 : !normalized || name===normalized ? 0 :
       aliases.includes(normalized) ? 1 :
       name.startsWith(normalized) ? 2 :
       aliases.some(alias=>alias.startsWith(normalized)) ? 3 :

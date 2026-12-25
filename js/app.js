@@ -27,7 +27,7 @@ import {
   searchMatchExcerpts,
   searchDishes,
   DISH_SERVICES, dishServiceMatches,
-  dishSearchAlias,
+  dishSearchAlias, dishServiceContextMatch,
   searchComparison,
   catalogStats,
   deriveFacets,
@@ -414,8 +414,8 @@ function renderShell() {
           <a class="menu-link" href="https://voodoobayou.com/menu/" target="_blank" rel="noopener noreferrer">Voodoo Bayou menu ↗</a>
           <details id="dishLookup" class="dish-lookup" ${state.foodUnavailable ? 'hidden' : ''}>
             <summary>Find a dish by name, ingredient or section</summary>
-            <label for="dishLookupInput">Search recorded menu dishes</label>
-            <input id="dishLookupInput" type="search" class="select-control" placeholder="e.g. crab, brunch, sides" autocomplete="off" />
+            <label for="dishLookupInput">Search recorded dishes or special names</label>
+            <input id="dishLookupInput" type="search" class="select-control" placeholder="e.g. crab, sides, Wednesday" autocomplete="off" />
             <label for="dishServiceSelect">Menu service</label>
             <select id="dishServiceSelect" class="select-control"><option value="">Any service</option>${DISH_SERVICES.map(service=>`<option value="${service}">${service}</option>`).join('')}</select>
             <label class="switch-row"><input id="dishMatchesOnly" type="checkbox" /> <span>Only dishes with matching drinks</span></label>
@@ -2515,14 +2515,17 @@ function renderDishLookup() {
   const only = document.querySelector('#dishMatchesOnly').checked;
   const service = document.querySelector('#dishServiceSelect');
   const prospective = searchDishes(state.food,field.value).filter(dish=>!only||selectionDishCounts.get(dish.id)>0);
+  // Match the public query helper's scope: special-context-only matches
+  // appear only under Any service, not a claimed ordinary meal.
+  const matchesService=(dish,value)=>dishServiceMatches(dish,value)&&(!value||!dishServiceContextMatch(dish,field.value));
   // Option counts are prospective, excluding only the current service
   // constraint; changing the lookup service never changes the library route.
   for(const option of service.options){
-    const count=prospective.filter(dish=>dishServiceMatches(dish,option.value)).length;
+    const count=prospective.filter(dish=>matchesService(dish,option.value)).length;
     const label=(option.value||'Any service')+' ('+count+')';
     if(option.textContent!==label)option.textContent=label;
   }
-  const results=prospective.filter(dish=>dishServiceMatches(dish,service.value));
+  const results=prospective.filter(dish=>matchesService(dish,service.value));
   const deck = document.querySelector('#dishLookupResults');
   const focused=deck.contains(document.activeElement)?document.activeElement:null;
   const focusedId=focused?.dataset?.dish;
@@ -2553,7 +2556,8 @@ function renderDishLookup() {
   if (count.textContent !== summary) count.textContent = summary;
   const markup = visible.map(dish=>{
     const alias=dishSearchAlias(dish,field.value);
-    return `<button type="button" class="dish-lookup-choice" data-action="choose-dish" data-dish="${escapeAttribute(dish.id)}" aria-pressed="${state.dish===dish.id}"><strong>${escapeHtml(dish.name)}</strong>${alias?`<small>Recorded alias: ${escapeHtml(alias)}</small>`:''}<span>${escapeHtml(dish.components)}</span><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · ${selectionDishCounts.get(dish.id)||0} in your selection · ${dishSuggestionCount(dish.id)} overall</small>${dish.serviceEvidence?.length?`<small>Special service notes (${dish.serviceEvidence.length}) · select to read</small>`:''}</button>`;
+    const context=dishServiceContextMatch(dish,field.value);
+    return `<button type="button" class="dish-lookup-choice" data-action="choose-dish" data-dish="${escapeAttribute(dish.id)}" aria-pressed="${state.dish===dish.id}"><strong>${escapeHtml(dish.name)}</strong>${alias?`<small>Recorded alias: ${escapeHtml(alias)}</small>`:''}${context?`<small class="dish-context-match">Matches special service note: ${escapeHtml(context)} · ordinary service below</small>`:''}<span>${escapeHtml(dish.components)}</span><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · ${selectionDishCounts.get(dish.id)||0} in your selection · ${dishSuggestionCount(dish.id)} overall</small>${dish.serviceEvidence?.length?`<small>Special service notes (${dish.serviceEvidence.length}) · select to read</small>`:''}</button>`;
   }).join('');
   // Avoid replacing the focused row on a redraw that changes no dish content.
   if (renderedDishLookupMarkup !== markup) {
