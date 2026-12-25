@@ -1,5 +1,17 @@
 # Voodoo Drink Library · measured development scorecard
 
+## Candidate cycle 160 · concise sensory filter scope
+
+Candidate 158 repeated its sugar-content caveat on each visible matching card (up to 42 initially). Moved the same qualification to one accessible selection-level notice beside result filters, linked from the native select; each card retains exact source stage and reference/expectation scope. Synthetic multi-card results contain one notice, no repeated caveat, preserved evidence and keyboard focus; hides when ordinary filters selected. Targeted tests green; full 500/500 passed, publication pending.
+
+## Candidate cycle 159 · prospective flavor facet counts
+
+All nine flavor/texture options now predict counts under the current selection, excluding only the active flavor filter. Empty options display zero rather than inviting a blind selection. Counts share the existing single scan; other family/category/dish/strength/section/tasting-stage and supplemental eligibility maps unchanged. Targeted tests compare each option against an independent actual filter invocation under six mixed scopes including private Saved, source field, tasting stage and strength; exact UI option values, focus and dish route preserved. Full 499/499 passed; actual pending.
+
+## Candidate cycle 158 · explicit sweet and dry sensory filters
+
+Existing flavor facets: seven categories, no direct documented sweet/dry impression lookup. Candidate adds Sweet notes (71 profiles) and Dry impressions (22), based on exact positive palate/body/finish wording, not aroma, ingredient names, category or sugar content; conditional/expected notes retain their existing scope. Exhaustive one-off review of matched exact source lines excluded dry wood/barley, dry shake, both unknown sweetness and source-not-established dry finish. Original counts 143/227/86/26/196/105/61 unchanged; all 359 default related rankings and explanation strings exactly identical before/after. Targeted tests red→green; full 497/497 passed; live verification pending.
+
 ## Cycle 157 · service-brief independent reference access
 
 Actual release152 320×568/200% Campari: service brief top133px/height1540px, independent tasting note y2735 (2602px below service top), no quick service control. Candidate adds one conditional exact note jump under unchanged palate-first brief for all 18 reviewed references, and exact return to source button. No repeated notes or profile route changes, no shortcut on unreviewed profiles. Targeted DOM test red→green; full 495/495 passed, actual after pending.
@@ -18,7 +30,7 @@ Before: from the selected Cajun Ribeye profile, default Compare showed 6 general
 
 ## Cycle 153 · direct pairing comparison navigation
 
-Actual 320×568/200% Cajun Ribeye workflow: 32 reviewed candidate profiles, 30 eligible pairing practice cards, five reviewed examples, no measured overflow or short targets. Comparing Boneshaker to Compass Box Peat Monster produced a 6868px comparison output and dish control y3499 (search y39). Candidate adds reciprocal jump from comparison heading to exact selected-dish pairing heading, and Back to comparison top, no changes to row order, comparison, route or user storage. Three tests including unavailable menu and no-evidence case; full 488/488 passed. Actual after pending.
+Actual 320×568/200% Cajun Ribeye workflow: 32 reviewed candidate profiles, 30 eligible pairing practice cards, five reviewed examples, no measured overflow or short targets. Comparing Boneshaker to Compass Box Peat Monster produced a 6868px comparison output and dish control y3499 (search y39). Candidate adds reciprocal jump from comparison heading to exact selected-dish pairing heading, and Back to comparison top, no changes to row order, comparison, route or user storage. Three tests including unavailable menu and no-evidence case; full 488/488 passed. Actual after release157: Cajun Ribeye scope8 of31; Verdita0 scoped/1 all; direct pairing row top124, correct heading and reciprocal focus; comparison-only Burger19, search result empty but selected comparison remains. Beefeater direct independent note y133, return exact Service button, no measured overrun/short controls.
 
 ## Cycle 152 · practice action reading order
 

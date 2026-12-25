@@ -1,12 +1,12 @@
 # Voodoo Dink Library · improvement backlog
 
-## Next opportunities after rounds 153–157
+## Next opportunities after cycles 158–160
 
 | Priority | Candidate | Evidence and acceptance | Guardrails |
 |---|---|---|---|
-| 1 | Verify exact dish comparison scope and shortcut live | Actual 320×568/200% baseline dish control y3499, comparison output height6868; scoped candidate and direct reciprocal jump solve this. Check Ribeye candidate count31, scope on/off, chosen comparison-only dish follows exact count, primary palate row order, Back and no horizontal overflow. | Static Pages; user selection preserved, no inferred pairing or stock. |
-| 2 | Verify and expand useful exact sensory discovery | Campari baseline independent note y2735 vs Service y133, zero service shortcut. New exact jump/return for 18 dated notes. Consider direct explicit sweet/dry sensory impression filters if exact positive palate/body/finish evidence permits, not sugar estimates or dry ingredient names; preserve legacy filter counts and related ranking. | Evidence only, no new primary records, no context-only filter matches. |
-| 3 | Continue high-value exact sample research and observed service friction | Five gin body gaps covered by independent date/sample review. Focus subsequent work on specific high-value references or real interface problems, not repeat the full audit. | Preserve all provenance and 44 release hashes; desktop browser simulation not actual phone testing. |
+| 1 | Verify live sensory choice counts and concise evidence | 71 Sweet notes,22 Dry impressions; ribeye32 with Sweet7,Dry3, preserving the other option counts. Check native-value persistence, exact field excerpt, selection-level notice and phone-width enlarged layout. | No sugar quantity, dryness level, ingredient or venue strength inference. |
+| 2 | Continue exact-expression gaps and practical service audit | 18 independent references now; evaluate genuine body/finish gaps where exact modern sample or producer evidence exists (e.g. St George Terroir finish, Don Julio 1942). Reject variant or stale/reformulated product claims. | Source/date scope, no primary catalog overwrites; avoid repeating full individual audit. |
+| 3 | Reassess diminishing returns | Core service, dish search, compare, recall, local saved data, offline and mobile browser accessibility have extensive regression coverage. Prioritize only material observed friction or accurate missing content. | No claim of physical iPhone, touch or VoiceOver; no additional cost or backend. |
 
 ## Historical next opportunities after rounds 119–121
 

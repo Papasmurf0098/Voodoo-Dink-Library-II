@@ -1,5 +1,17 @@
 # December 24, 2026 · cycle 103 (published)
 
+## Candidate cycle 160 · reduce repetitive sensory caveats
+
+Sweet/dry filters display one clear selection-level explanation that sensory impressions are not sugar content or measured sweetness, associated with the selector. Individual cards retain precise stage and evidence rather than repeating the same qualification throughout the list. Full 500/500 passed; publication pending.
+
+## Candidate cycle 159 · counted flavor choices
+
+Every flavor option now shows its predicted profile count given the current other filters, including active dish, saved scope and search corpus. The selected flavor itself is ignored only for prospective flavor counts; other facet, search and product counts remain unchanged. Native select values and focus retained. Full 499/499 passed; publication pending.
+
+## Candidate cycle 158 · sweet and dry impression lookup
+
+Two optional flavor/texture filters show explicit documented sensory Sweet notes (71 profiles) and Dry impressions (22). They never establish actual sugar content, ingredients or measured dryness; unresolved/absence/measurement caveats and dry ingredient or shaking terms do not create matches. Source stage excerpts and conditional/recipe expectation scope retained. Existing seven counts and all 359 related rankings/reasons unchanged. Targeted green; full 497/497 passed, publication pending.
+
 ## Candidate cycle 157 · service reference shortcut
 
 The existing palate-first Service brief now links directly to its exact dated additional independent tasting where one exists; the note links back to the same button. Actual Campari note originally 2602px below Service brief at 320×568/200% with no shortcut. No new note system, no replacement of the primary palate, no reference shortcut where unavailable. Targeted green; full 495/495 passed; publication pending.

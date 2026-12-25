@@ -368,7 +368,7 @@ function renderShell() {
         </div>
         <section class="pairing-finder" aria-label="Find a drink">
           <div><label for="dishSelect">Pair with</label><select id="dishSelect" ${state.foodUnavailable ? 'disabled' : ''} class="select-control"><option value="">Any dish</option>${state.food.map((dish) => `<option value="${escapeAttribute(dish.id)}">${escapeHtml(dish.name)}${dish.service === 'Brunch' ? ' · Brunch' : ''}</option>`).join('')}</select></div>
-          <div><label for="flavorSelect">Flavor / texture notes</label><select id="flavorSelect" class="select-control"><option value="">Any profile</option>${Object.keys(FLAVOR_FILTERS).map((flavor) => `<option>${flavor}</option>`).join('')}</select></div>
+          <div><label for="flavorSelect">Flavor / texture notes</label><select id="flavorSelect" class="select-control"><option value="">Any profile</option>${Object.keys(FLAVOR_FILTERS).map((flavor) => `<option value="${escapeAttribute(flavor)}">${escapeHtml(flavor)}</option>`).join('')}</select></div>
           <a class="menu-link" href="https://voodoobayou.com/menu/" target="_blank" rel="noopener noreferrer">Voodoo Bayou menu ↗</a>
           <details id="dishLookup" class="dish-lookup" ${state.foodUnavailable ? 'hidden' : ''}>
             <summary>Find a dish by name or ingredient</summary>
@@ -457,6 +457,7 @@ function renderShell() {
             <select id="trainingFieldSelect" class="select-control" disabled><option value="">All fields & names</option>${Object.entries(TRAINING_FIELDS).map(([key,label])=>`<option value="${key}">${escapeHtml(label)}</option>`).join('')}</select>
           </label>
           <div id="activeFilters" class="active-filters"></div>
+          <p id="sensoryScopeNotice" class="sensory-scope-notice" role="note" hidden>Sensory impressions from recorded tasting notes, not sugar content or measured sweetness.</p>
           <button class="text-button" data-action="study-start" aria-controls="studyPanel" aria-expanded="false">Study selection</button>
           <button class="text-button" data-action="study-start-build" aria-controls="studyPanel" aria-expanded="false" hidden>Study builds</button>
           <button class="text-button" data-action="study-start-terms" aria-controls="studyPanel" aria-expanded="false" hidden>Study terms</button>
@@ -1240,6 +1241,15 @@ function renderLibrary() {
   const navigationCounts = createNavigationCounts();
   const results = getFiltered(navigationCounts);
   selectionDishCounts=navigationCounts.dishes;
+  for(const option of elements.flavorSelect.options){
+    const text=(option.value||'Any profile')+' ('+(navigationCounts.flavors.get(option.value)||0)+')';
+    if(option.textContent!==text)option.textContent=text;
+  }
+  const sensoryScopeNotice=document.querySelector('#sensoryScopeNotice');
+  const impressionSelected=['Sweet notes','Dry impressions'].includes(state.flavor);
+  sensoryScopeNotice.hidden=!impressionSelected;
+  if(impressionSelected)elements.flavorSelect.setAttribute('aria-describedby','sensoryScopeNotice');
+  else elements.flavorSelect.removeAttribute('aria-describedby');
   for(const option of elements.strengthScopeSelect.options){
     const label=option.value?STRENGTH_SCOPES[option.value]:'Any evidence';
     const text=label+' ('+(navigationCounts.strengths.get(option.value)||0)+')';
@@ -1477,7 +1487,7 @@ function setLoadMoreMarkup(markup) {
   elements.loadMoreWrap.innerHTML = markup;
 }
 function createNavigationCounts() {
-  return {families:new Map(),categories:new Map(),dishes:new Map(),tastingStages:new Map(),strengths:new Map(),menuSections:new Map(),supplementalEligible:new Set()};
+  return {families:new Map(),categories:new Map(),dishes:new Map(),tastingStages:new Map(),strengths:new Map(),menuSections:new Map(),flavors:new Map(),supplementalEligible:new Set()};
 }
 function supplementalRecipeStatus(row) {
   if(row.menuStatus==='listed')return row.seasonal?'Seasonal menu listing':'Menu listed';
