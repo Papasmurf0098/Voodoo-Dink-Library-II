@@ -1282,3 +1282,30 @@ test('supplemental source links have distinct accessible names, preserve exact U
     assert.match(css,/\.ingredient-note-links\s+a\s*\{[^}]*overflow-wrap:\s*anywhere/);
   }finally{ui.close();}
 });
+
+test('shared product note shortcuts open the exact destination note and restore the originating control on Previous',async()=>{
+  const ui=await mount('?drink=turbo-lover-espresso-martini');
+  try{
+    ui.$('#profileIngredientNotes').open=true;
+    const borghetti=ui.$('[data-product-note="caffe-borghetti"]');
+    const links=[...borghetti.querySelectorAll('[data-ingredient-note-jump]')];
+    assert.deepEqual(links.map(e=>e.dataset.drinkId).sort(),['hooo-lawd','the-big-lebowski']);
+    assert.match(links.find(e=>e.dataset.drinkId==='the-big-lebowski').textContent,/Original training page 23: 1.5 oz Borghetti/);
+    assert.match(borghetti.textContent,/not.*current recipe/i);
+    const cacao=ui.$('[data-product-note="tempus-fugit-cacao"]');
+    assert.deepEqual([...cacao.querySelectorAll('[data-ingredient-note-jump]')].map(e=>e.dataset.drinkId),['grasshopper']);
+    ui.$('.profile-scroll').scrollTop=567;
+    ui.click('[data-product-note="caffe-borghetti"] [data-drink-id="hooo-lawd"]');
+    assert.equal(ui.$('#profileTitle').textContent,'Hooo Lawd');
+    assert.equal(ui.$('#profileIngredientNotes').open,true);
+    await until(()=>ui.win.document.activeElement.dataset.productNote==='caffe-borghetti');
+    assert.match(ui.win.document.activeElement.textContent,/Original training page 24: 1 oz Borghetti/);
+    assert.equal(ui.$('[data-product-note="brancamenta"] [data-ingredient-note-jump]'),null);
+    ui.click('[data-action="previous-profile"]');
+    await until(()=>ui.$('#profileTitle').textContent==='Turbo Lover Espresso Martini');
+    await until(()=>ui.win.document.activeElement.dataset.ingredientNoteJump==='caffe-borghetti');
+    assert.equal(ui.win.document.activeElement.dataset.drinkId,'hooo-lawd');
+    assert.equal(ui.$('#profileIngredientNotes').open,true);
+    assert.equal(ui.$('.profile-scroll').scrollTop,567);
+  }finally{ui.close();}
+});
