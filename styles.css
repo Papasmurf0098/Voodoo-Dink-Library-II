@@ -571,6 +571,7 @@ body { background-color: var(--obsidian); }
 .comparison-panel label { display: block; font-size: .875rem; color: var(--muted); margin: 8px 0 4px; }
 .comparison-search { width: 100%; min-width: 0; min-height: 44px; font-size: 1rem; }
 .comparison-hint { color: var(--muted); font-size: .8125rem; margin: 8px 0; }
+#compareSharedPalate { overflow-wrap: anywhere; }
 .compare-results { display: grid; gap: 6px; margin: 8px 0 14px; }
 .compare-option { text-align: left; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
 .compare-option { min-height: 44px; }
