@@ -89,7 +89,7 @@ export function classifyLayoutBox(box,viewportWidth,{allowHorizontalScroll=true}
 const CONTAINERS=[
   '.masthead','.command-search','.tray-hero','.rolodex__controls','.library-stage',
   '.stage-header','.category-browser','.filter-drawer','.pairing-finder',
-  '.result-bar','.study-panel','.catalog-card','.breadcrumbs ol','.profile-panel','.profile-toolbar','.profile-section-chooser','.profile-previous',
+  '.result-bar','.study-panel','#studyExamples .note-group','.catalog-card','.breadcrumbs ol','.profile-panel','.profile-toolbar','.profile-section-chooser','.profile-previous',
   '.profile-scroll','.profile-hero','.profile-grid','.profile-facts',
   '.service-brief','.comparison-panel','.compare-columns','.training-build-grid',
 ];
@@ -136,7 +136,15 @@ export function measureLayout(frame){
       const style=win.getComputedStyle(sample);
       return [{selector,fontSize:style.fontSize,lineHeight:style.lineHeight}];
     });
-  return {ready:true,viewport,viewportHeight:win.innerHeight,documentWidth,titleMetrics,readerHeight,rootFontSize:win.getComputedStyle(doc.documentElement).fontSize,readingMetrics,documentScrollWidth:doc.documentElement.scrollWidth,
+  const exampleGroup=[...doc.querySelectorAll('#studyExamples .note-group')].find(visible);
+  // Geometry only: never expose the recipe name, line, entered text or IDs.
+  const dimensions=el=>{
+    const rect=el.getBoundingClientRect(),style=win.getComputedStyle(el);
+    return {width:Math.round(rect.width),height:Math.round(rect.height),fontSize:style.fontSize};
+  };
+  const studyExampleMetrics=exampleGroup?{...dimensions(exampleGroup),gridColumns:win.getComputedStyle(exampleGroup).gridTemplateColumns,
+    children:[...exampleGroup.children].filter(visible).map(child=>({kind:child.tagName,...dimensions(child)}))}:null;
+  return {ready:true,viewport,viewportHeight:win.innerHeight,documentWidth,titleMetrics,readerHeight,rootFontSize:win.getComputedStyle(doc.documentElement).fontSize,readingMetrics,studyExampleMetrics,documentScrollWidth:doc.documentElement.scrollWidth,
     bodyScrollWidth:doc.body.scrollWidth,containerCount:boxes.length,issues:boxes.filter(x=>x.issue),
     shortControlCount:shortControls.length,shortControls:shortControls.slice(0,15),
     labelCoveredControlCount:labelCoveredControls.length,labelCoveredControls:labelCoveredControls.slice(0,15),

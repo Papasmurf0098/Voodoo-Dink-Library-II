@@ -1,8 +1,24 @@
 # Voodoo Drink Library · measured development scorecard
 
-## Candidate cycles 143–145
+## Cycle 150 · readable practice example layout
 
-Technique vocabulary7→11; profiles17→22, term associations26→44, exact evidence lines27→45; ingredient+technique practice12→16, 10+6 unique cards through existing recall workflow. All historical term counts checked as a subset. 18 added exact source matches, no positive match for NOT Strained or ambiguous Full Build. 45 term evidence lines now actionable direct to original field/line; same dirty-dump term on build/ice remains distinct. No change to 237 source lines or house directions. First full 471/472 source-field selector collision, corrected without weakening tests. Cycle145 synthetic old 12-card checkpoint retains active 3rd revealed card, exact cards/revisit and remaining2, appends only four eligible new terms; narrower and already-current mismatches do not resume. Targeted old and new tests passed; full 473/473 and 44 hashes verified. Browser pending.
+Observed release145 actual desktop Chrome fixture, 320×568. DePeache Dirty Dump example group 217px wide, grid 50+159px; original heading and ice line both only 50px, build line159px. At 100% group height263; at 200% group height1014px with heading298px and ice line595px. No horizontal overflow reported, but practical reading severely fragmented. Candidate uses a single 217px column for heading and each original line/action, relative gap and no paragraph margin; unrelated tasting tag grid untouched. Added content-free geometry probe (group/child widths, heights, tag kinds, font sizes, grid), no example text or IDs. Two target tests pass; full 482/482 passed; actual after measurements pending.
+
+## Cycle 149 · optional complete recorded practice examples
+
+Six technique cards contain 37 recipe-example associations, previously displayed only the first 18; 19 were unreachable from their revealed cards. Candidate preserves three by default, optional one-tap Show all (maximum current card 12). Strain synthetic test 3→12, exact fourth recipe/source line direct detour and return, collapse 12→3, no persistent app data and explicit expansion recovered from same-tab checkpoint after reload. Advancing resets the flag. Full 480/480 passed; live layout pending.
+
+## Cycles 147–148 · named product and general ingredient practice notes
+
+Before: named product (19 cards) and general ingredient (5 cards) examples were plain recipe headings and source lines. Candidate: one exact example heading action opens the corresponding existing product/general ingredient note; original lines and definition copied nowhere else. Synthetic menu-only Endless Bloody Mary, source-backed Fortunate Son, general Yuzu in Pimp Chalice and 3-recipe supplemental-only Borghetti selection (0 normal catalog results) all focus exact note and restore matching example, including a nested note-to-note detour. Stale/modified target rejected; no additional study checkpoint fields, profile records, recipe content or Recent history. Full 479/479 passed; browser pending.
+
+## Cycle 146 · technique practice source inspection
+
+Before: revealed technique source excerpts were noninteractive, requiring pause, manual recipe search, disclosure and line lookup. Candidate: 45 exact source field lines across 22 original sheets are eligible as visible example actions (up to 3 profiles per card, as before). One activation opens the exact line in the full original training section; Back returns to the original revealed source button, same checkpoint and route. Synthetic DePeache Mode build and ice targets separately verified, with unchanged Recent, invalid target and pending-search rejection, plus safe return when Saved selection disappears. No actual usability timing or physical-device claim. Full 476/476 passed, 44 release hashes and both identical beverage catalogs verified. Publication pending.
+
+## Cycles 143–145 (deployed)
+
+Technique vocabulary7→11; profiles17→22, term associations26→44, exact evidence lines27→45; ingredient+technique practice12→16, 10+6 unique cards through existing recall workflow. All historical term counts checked as a subset. 18 added exact source matches, no positive match for NOT Strained or ambiguous Full Build. 45 term evidence lines now actionable direct to original field/line; same dirty-dump term on build/ice remains distinct. No change to 237 source lines or house directions. First full 471/472 source-field selector collision, corrected without weakening tests. Cycle145 synthetic old 12-card checkpoint retains active 3rd revealed card, exact cards/revisit and remaining2, appends only four eligible new terms; narrower and already-current mismatches do not resume. Targeted old and new tests passed; full 473/473 and 44 hashes verified. 15 live paths exact. Actual after worker update: Dirty Dump source buttons focus both exact original build and ice lines separately; training remains open, 320×568/200% root32 and training text32, zero measured overflow/short controls. Pimp Chalice technique terms 3 (Dry shake, Wet shake, Strain); cocktail collection offers 16 terms. Legacy checkpoint migration verified synthetically only.
 
 
 ## Cycles 140–142

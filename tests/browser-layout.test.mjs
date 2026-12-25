@@ -70,7 +70,7 @@ test('responsive fixture offers short and tall viewports and reports remaining r
   const html=readFileSync(new URL('./browser/layout.html',import.meta.url),'utf8');
   assert.match(html,/id="viewportHeight"/);
   assert.match(html,/frame\.style\.height=value\+'px'/);
-  assert.match(html,/layout-probe\.mjs\?v=4/);
+  assert.match(html,/layout-probe\.mjs\?v=5/);
   const probe=readFileSync(new URL('./browser/layout-probe.mjs',import.meta.url),'utf8');
   assert.match(probe,/viewportHeight:\s*win\.innerHeight/);
   assert.match(probe,/readerHeight/);
@@ -265,4 +265,28 @@ test('measured category and family navigation labels honor text enlargement with
   assert.match(css,/\.stage-kicker\s*\{[^}]*font-size:\s*\.75rem/);
   assert.match(css,/\.stage-summary\s*\{[^}]*font-size:\s*\.8125rem/);
   assert.match(css,/\.category-tabs\s*\{[^}]*grid-template-columns:\s*repeat\(auto-fit,minmax\(min\(100%,max\(6\.5rem,calc\(\(100% - 8px\) \/ 2\)\)\),1fr\)\)/);
+});
+test('practice source example groups use a full-width single column rather than the tasting tag grid',()=>{
+  const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+  assert.match(css,/#studyExamples \.note-group\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)[^}]*overflow-wrap:\s*anywhere/);
+  assert.match(css,/#studyExamples \.note-group > p\s*\{[^}]*margin:\s*0/);
+  assert.match(css,/#studyExamples \.note-group > button\s*\{[^}]*width:\s*100%[^}]*min-height:\s*44px/);
+});
+test('geometry probe reports content-free example group dimensions for visible practice only',async()=>{
+  const {JSDOM}=await import('jsdom');const {measureLayout}=await import('./browser/layout-probe.mjs');
+  const dom=new JSDOM('<main id="catalogDeck"></main><div id="studyExamples"><div class="note-group" style="grid-template-columns:217px"><strong>PRIVATE TITLE</strong><button>PRIVATE LINE</button></div></div>');
+  try{
+    const doc=dom.window.document;
+    for(const [el,w,h] of [[doc.querySelector('.note-group'),217,170],[doc.querySelector('strong'),217,44],[doc.querySelector('button'),217,90]]){
+      const r={width:w,height:h,left:0,right:w,top:0,bottom:h};el.getBoundingClientRect=()=>r;el.getClientRects=()=>[r];
+    }
+    const measured=measureLayout({contentDocument:doc,contentWindow:dom.window});
+    assert.equal(measured.studyExampleMetrics.gridColumns,'217px');
+    assert.equal(measured.studyExampleMetrics.width,217);
+    assert.equal(measured.studyExampleMetrics.height,170);
+    assert.deepEqual(measured.studyExampleMetrics.children.map(c=>[c.kind,c.width,c.height]),[['STRONG',217,44],['BUTTON',217,90]]);
+    assert.doesNotMatch(JSON.stringify(measured.studyExampleMetrics),/PRIVATE/);
+    doc.querySelector('#studyExamples').hidden=true;
+    assert.equal(measureLayout({contentDocument:doc,contentWindow:dom.window}).studyExampleMetrics,null);
+  }finally{dom.window.close();}
 });
