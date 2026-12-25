@@ -1,5 +1,8 @@
 # Voodoo Dink Library · improvement backlog
 
+## Candidate 210–211 · implemented, verify
+- Five additional independent wine sample notes and exact additive recall continuity through six waves. Full suite and desktop primary/secondary stage workflow verification. Avoid unsupported variant or older archival additions.
+
 ## Candidate 208–209 · implemented, verify
 - Primary-stage focused recall and exact source/selection identity with legacy general palate round preserved; verify direct stage practice, profile return and reload after full suite.
 

@@ -1817,7 +1817,7 @@ function migrateAdditiveStyleCheckpoint(value,pool,key){
 // For the legacy all-corpus snapshot only, the precise post-legacy added
 // review IDs are known. Recompute the old source fingerprint in both paths: any changed,
 // removed or unrelated old reference blocks migration rather than faking it.
-const ADDED_REFERENCE_IDS_SINCE_LEGACY=new Set(['del-maguey-chichicapa','del-maguey-vida','casamigos-reposado','casamigos-anejo','fernet-branca','few-straight-bourbon','patron-silver','grey-goose-vodka','svedka-vodka','ketel-one-vodka','don-julio-1942','del-maguey-tobala','plymouth-gin','hendricks-gin','the-botanist-islay-dry-gin','kim-crawford','meiomi','perrier-jouet','veuve-clicquot-yellow-label','darioush','abita-purple-haze','voodoo-ranger','bud-light','corona-light','michelob-ultra']);
+const ADDED_REFERENCE_IDS_SINCE_LEGACY=new Set(['del-maguey-chichicapa','del-maguey-vida','casamigos-reposado','casamigos-anejo','fernet-branca','few-straight-bourbon','patron-silver','grey-goose-vodka','svedka-vodka','ketel-one-vodka','don-julio-1942','del-maguey-tobala','plymouth-gin','hendricks-gin','the-botanist-islay-dry-gin','kim-crawford','meiomi','perrier-jouet','veuve-clicquot-yellow-label','darioush','abita-purple-haze','voodoo-ranger','bud-light','corona-light','michelob-ultra','veuve-clicquot-rose','moet-chandon','belle-glos-clark-telephone','abstract','8-years-in-the-desert']);
 function migrateAdditiveReferenceCheckpoint(value,pool,key){
   if(!validStudyCheckpoint(value)||value.key===key||!additionalTastingSelected()||state.pendingDish||!pool.length)return null;
   const current=referenceCheckpointMeta();

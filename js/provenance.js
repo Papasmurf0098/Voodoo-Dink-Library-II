@@ -94,6 +94,54 @@ const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
     ],
   },
 
+  'veuve-clicquot-rose': {
+    family:'Wine', name:'Veuve Clicquot Rose Brut Champagne NV', sampleYear:null, dateLabel:'NV · February 1, 2026 issue · 12.5% reference; sample date not stated', checkedAt:'2026-12-25',
+    sourceName:'Wine Enthusiast · Anna-Christina Cabrales',
+    sourceUrl:'https://www.wineenthusiast.com/buying-guide/veuve-clicquot-ponsardin-nv-brut-rose-champagne-blend-champagne/',
+    rows:[
+      {stage:'Palate',line:'Brisk, fresh opening.'},
+      {stage:'Aroma',line:'Pink Lady apple, citrus peel and crushed-stone impression; hibiscus develops with air.'},
+      {stage:'Finish',line:'Mineral close with a white tea nuance.'},
+    ],
+  },
+  'moet-chandon': {
+    family:'Wine', name:'Moet & Chandon Imperial Brut Champagne NV', sampleYear:null, dateLabel:'NV · December 1, 2024 issue · 12% reference; sample date not stated', checkedAt:'2026-12-25',
+    sourceName:'Wine Enthusiast · Roger Voss',
+    sourceUrl:'https://www.wineenthusiast.com/buying-guide/moet-chandon-brut-imperial-champagne/',
+    rows:[
+      {stage:'Texture / palate',line:'Soft, dry impression with lively white fruit and a slight mature, toasty note.'},
+      {stage:'Aroma',line:'Light toast character.'},
+    ],
+  },
+  'belle-glos-clark-telephone': {
+    family:'Wine', name:'Belle Glos Clark & Telephone Pinot Noir', sampleYear:null, dateLabel:'Santa Maria Valley 2023 vintage · December 31, 2024 issue · 14.9% reference; sample date not stated', checkedAt:'2026-12-25',
+    sourceName:'Wine Enthusiast · Matt Kettmann',
+    sourceUrl:'https://www.wineenthusiast.com/buying-guide/belle-glos-2023-clark-telephone-pinot-noir-santa-maria-valley/',
+    rows:[
+      {stage:'Texture / palate',line:'Dense, bold mouthfeel; cooked blackberry, coffee cake and cinnamon pastry impressions.'},
+      {stage:'Aroma',line:'Ripe boysenberry, elderberry, cola and root beer.'},
+    ],
+  },
+  'abstract': {
+    family:'Wine', name:'Orin Swift Abstract', sampleYear:null, dateLabel:'California 2024 vintage · July 1, 2026 issue · 15.3% reference; sample date not stated', checkedAt:'2026-12-25',
+    sourceName:'Wine Enthusiast · Tonya Pitts',
+    sourceUrl:'https://www.wineenthusiast.com/buying-guide/orin-swift-2024-abstract-red-blend-california/',
+    rows:[
+      {stage:'Texture / palate',line:'Full body with bramble-like blackberry, sarsaparilla and cola.'},
+      {stage:'Aroma',line:'Boysenberry, blueberry, bayberry and dried flowers.'},
+      {stage:'Finish',line:'Orange peel nuance.'},
+    ],
+  },
+  '8-years-in-the-desert': {
+    family:'Wine', name:'Orin Swift 8 Years in the Desert', sampleYear:null, dateLabel:'California 2023 vintage · December 31, 2025 issue · 15.6% reference; sample date not stated', checkedAt:'2026-12-25',
+    sourceName:'Wine Enthusiast Buying Guide · Tonya Pitts (p. 14)',
+    sourceUrl:'https://www.wineenthusiast.com/wp-content/uploads/2025/11/BOY2025_ABG_R2-1.pdf#page=14',
+    rows:[
+      {stage:'Texture / palate',line:'Boysenberry, cola and clove flavors with silky tannins and mineral impressions.'},
+      {stage:'Aroma',line:'Blackberry, cassis, vanilla spice, cocoa and dried floral potpourri.'},
+    ],
+  },
+
   'kim-crawford': {
     family:'Wine', name:'Kim Crawford Sauvignon Blanc', sampleYear:'2025', dateLabel:'2024 vintage · tasted September 11, 2025 · 13.5% reference sample', checkedAt:'2026-12-25',
     sourceName:'Beverage Testing Institute',
