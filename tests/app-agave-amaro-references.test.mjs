@@ -23,7 +23,11 @@ test('five new agave and amaro samples preserve exact identity, variant and prod
  assert.equal(getIndependentTastingReference({...vida,name:'Del Maguey Vida Puebla'}),null);
  assert.match(data.find(x=>x.id==='casamigos-reposado').tasting.finish,/medium to long/i);
  assert.match(data.find(x=>x.id==='fernet-branca').tasting.body,/not separately established/i);
- assert.equal(getIndependentTastingReference(data.find(x=>x.id==='planteray-stiggins-fancy-pineapple')),null,'same BTI source already included in primary profile');
+ const pineapple=data.find(x=>x.id==='planteray-stiggins-fancy-pineapple');
+ const pineappleRef=getIndependentTastingReference(pineapple);
+ assert.equal(pineappleRef.sourceName,'World Rum Awards · 2025 tasting panel','supplement uses a different panel from the BTI source already included in the primary profile');
+ assert.match(pineappleRef.sourceUrl,/worldrumawards\.com/);
+ assert.equal(pineappleRef.rows.some(row=>row.stage==='Finish'),false);
 });
 test('the existing conditional Vida profile has a separate exact Clásico sample, searchable by finish',async()=>{
  const ui=await mount('?family=Spirit&tasting=1&tastingStage=Additional+finish&q=melon+rind');

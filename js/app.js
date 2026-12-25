@@ -1912,12 +1912,29 @@ function migrateAdditiveStyleCheckpoint(value,pool,key){
   return restoreStudyCheckpoint('style',next,pool,key)?next:null;
 }
 
-// Modern snapshots prove that a newly eligible reference was absent from
-// the old public catalog and that the user's filter/scope did not change.
-// For the legacy all-corpus snapshot only, the precise post-legacy added
-// review IDs are known. Recompute the old source fingerprint in both paths: any changed,
-// removed or unrelated old reference blocks migration rather than faking it.
-const ADDED_REFERENCE_IDS_SINCE_LEGACY=new Set(['del-maguey-chichicapa','del-maguey-vida','casamigos-reposado','casamigos-anejo','fernet-branca','few-straight-bourbon','patron-silver','grey-goose-vodka','svedka-vodka','ketel-one-vodka','don-julio-1942','del-maguey-tobala','plymouth-gin','hendricks-gin','the-botanist-islay-dry-gin','kim-crawford','meiomi','perrier-jouet','veuve-clicquot-yellow-label','darioush','abita-purple-haze','voodoo-ranger','bud-light','corona-light','michelob-ultra','veuve-clicquot-rose','moet-chandon','belle-glos-clark-telephone','abstract','8-years-in-the-desert','basil-hayden','woodford-reserve-kentucky-straight-bourbon-whiskey','makers-mark','buffalo-trace-bourbon','four-roses-small-batch','elijah-craig-small-batch']);
+// Modern snapshots prove the old catalog membership and identical filter.
+// The legacy metadata-free all-corpus checkpoint corresponds to exactly
+// these 43 historical IDs, recovered from the verified pre-addition roster.
+// Keep this baseline immutable: future additive references are not members,
+// and the old evidence fingerprint still must match in full. Changed,
+// removed or unrelated old references block migration.
+const LEGACY_REFERENCE_IDS=new Set([
+  'amaro-di-angostura','amaro-nonino-quintessentia','appleton-estate-12-year-old-rare-casks',
+  'aviation-american-gin','beefeater-london-dry-gin','belle-meade-sour-mash-straight-bourbon-whiskey',
+  'bernheim-original-wheat-whiskey','campari','casamigos-blanco',
+  'casamigos-mezcal-joven','don-fulano-anejo','don-fulano-blanco',
+  'don-fulano-reposado','empress-1908-indigo-gin','espolon-blanco',
+  'evan-williams-1783-small-batch','evan-williams-black-label','evan-williams-bottled-in-bond-100-proof',
+  'jameson-black-barrel','jim-beam-black','licor-43-original',
+  'luxardo-maraschino-originale','monkey-47-schwarzwald-dry-gin','pikesville-straight-rye',
+  'rabbit-hole-cavehill-bourbon','rittenhouse-rye-bottled-in-bond','sagamore-spirit-double-oak-rye',
+  'sagamore-spirit-rye-whiskey','santa-teresa-1796','sipsmith-london-dry-gin',
+  'st-george-terroir-gin','stgermain-elderflower-liqueur','stoli-vanil',
+  'teremana-blanco','teremana-reposado','the-glenlivet-12-year',
+  'the-glenlivet-18-year','whistlepig-10-year','whistlepig-15-year-estate-oak-rye',
+  'whistlepig-piggyback-6-year-rye','widow-jane-decadence','widow-jane-lucky-thirteen',
+  'yellow-spot-12-year',
+]);
 function migrateAdditiveReferenceCheckpoint(value,pool,key){
   if(!validStudyCheckpoint(value)||value.key===key||!additionalTastingSelected()||state.pendingDish||!pool.length)return null;
   const current=referenceCheckpointMeta();
@@ -1930,9 +1947,9 @@ function migrateAdditiveReferenceCheckpoint(value,pool,key){
     isNew=card=>!previous.has(card.id);
   }else{
     // A legacy snapshot has no filter fingerprint; only the unfiltered
-    // reference scope is recoverable by the exact known additive wave.
+    // reference scope is recoverable by the exact known historical roster.
     if(state.family!=='All'||state.category!=='All'||state.scope!=='all'||normalizeText(state.query)||state.dish||state.flavor||state.menu||state.menuSection||state.strengthScope||state.confidence!=='All'||state.pairingsOnly||state.caveatsOnly)return null;
-    isNew=card=>ADDED_REFERENCE_IDS_SINCE_LEGACY.has(card.id);
+    isNew=card=>!LEGACY_REFERENCE_IDS.has(card.id);
   }
   const oldPool=pool.filter(card=>!isNew(card)),newCards=pool.filter(isNew);
   if(!newCards.length||!oldPool.length)return null;

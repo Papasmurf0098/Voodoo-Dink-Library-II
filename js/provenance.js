@@ -49,6 +49,64 @@ export function reviewStatusLabel(status) {
 // they do not establish the current formulation or venue pour. No generic
 // brand or other expression may inherit the notes.
 const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
+  'bacardi-superior-rum': {
+    family:'Spirit', name:'BACARDÍ Superior Rum', sampleYear:'2026', dateLabel:'October 29, 2026 · 40% Puerto Rico Superior sample; venue label required', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/Bacardi-Superior-White-Rum-Puerto-Rico-11-01-2026.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Dry, light-to-medium body with toasted coconut, vanilla and a peppery, pungent edge.'},
+      {stage:'Aroma',line:'Toasted coconut, vanilla fondant and peppered poached-fruit impressions.'},
+      {stage:'Finish',line:'Brisk, hot ending with creamy vanilla candy, chalk, a fuel-like note, chile and grassy cane.'},
+    ],
+  },
+  'planteray-3-stars': {
+    family:'Spirit', name:'Planteray 3 Stars', sampleYear:'2026', dateLabel:'November 23, 2026 · 41.2% 3 Stars sample', checkedAt:'2026-12-25',
+    sourceName:'Difford’s Guide · Simon Difford',
+    sourceUrl:'https://www.diffordsguide.com/beer-wine-spirits/2552/planteray-3-stars-rum',
+    rows:[
+      {stage:'Texture / palate',line:'Light-to-medium body, milk-chocolate fudge and vanilla custard, with traces of toffee, white pepper and cardamom.'},
+      {stage:'Aroma',line:'Toffee, cocoa and tropical fruit, including very ripe banana, with vanilla soda and spun-sugar impressions.'},
+      {stage:'Finish',line:'Vanilla fudge and Brazil nut-like notes with gentle spice.'},
+    ],
+  },
+  'ron-zacapa-no-23': {
+    family:'Spirit', name:'Ron Zacapa No. 23', sampleYear:'2025', dateLabel:'April 22, 2025 · 40% Solera Gran Reserva No. 23 sample; venue label required', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/Ron-Zacapa-Solera-Gran-Reserva-No-23-Rum-Guatemala-05-01-2025.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Fruity-sweet, lightly tannic medium body; maple, black tea, dark cocoa and orange impressions.'},
+      {stage:'Aroma',line:'Maple, violets, dark chocolate cake and spiced tree fruit, with leather and tobacco.'},
+      {stage:'Finish',line:'Very prolonged, with black-tea grip, bitter chocolate, oatmeal biscuit, raisin toast, green apple and tobacco.'},
+    ],
+  },
+  'planteray-stiggins-fancy-pineapple': {
+    family:'Spirit', name:'Planteray Stiggins’ Fancy Pineapple', sampleYear:null, dateLabel:'2025 World Rum Awards · 40% judged sample; exact tasting date not stated', checkedAt:'2026-12-25',
+    sourceName:'World Rum Awards · 2025 tasting panel',
+    sourceUrl:'https://www.worldrumawards.com/winner-rum/style-winner-56926-world-rum-awards-2025',
+    rows:[
+      {stage:'Palate',line:'Coconut-like and juicy pineapple impressions, gently tart with a dry wood accent.'},
+      {stage:'Aroma',line:'Soft fruit notes of pineapple, banana and pear.'},
+    ],
+  },
+  'diplomatico-reserva-exclusiva': {
+    family:'Spirit', name:'Diplomático Reserva Exclusiva', sampleYear:null, dateLabel:'December 15, 2025 review · 40% US reference; exact sample date not stated', checkedAt:'2026-12-25',
+    sourceName:'Got Rum? Magazine · Paul Senft',
+    sourceUrl:'https://www.gotrum.com/rumreviews/angels-share-rum-reviews/ron-diplomatico-reserva-exclusiva/',
+    rows:[
+      {stage:'Palate',line:'Brown sugar, prunes and toffee, with anise, candied orange, mocha, curry-like spice, charred oak and tobacco.'},
+      {stage:'Aroma',line:'Caramelized vanilla, sweet dried plum, milk chocolate, scorched wood and dark cherry.'},
+      {stage:'Finish',line:'Lingering sweet-spicy character with a mineral impression.'},
+    ],
+  },
+  'sailor-jerry-spiced-rum': {
+    family:'Spirit', name:'Sailor Jerry Spiced Rum', sampleYear:null, dateLabel:'2025 IWSC · 40% 700 mL judged market sample (not the catalog’s 46% product reference); exact tasting date not stated', checkedAt:'2026-12-25',
+    sourceName:'International Wine & Spirit Competition · 2025 tasting panel',
+    sourceUrl:'https://www.iwsc.net/results/detail/162058/sailor-jerry-spiced-rum',
+    rows:[
+      {stage:'Texture / palate',line:'Creamy texture with honey-like sweetness.'},
+      {stage:'Aroma',line:'Cocoa and bitter orange impressions.'},
+    ],
+  },
   'basil-hayden': {
     family:'Whiskey', name:'Basil Hayden', sampleYear:null, dateLabel:'January 3, 2025 review · 40% standard bourbon · producer-provided sample; sample date not stated', checkedAt:'2026-12-25',
     sourceName:'Breaking Bourbon · Eric Hasman',
