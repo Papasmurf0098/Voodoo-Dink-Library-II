@@ -678,7 +678,8 @@ function matchDishServiceLabel(dish,words,terms) {
     (note.aliases||[]).some(alias=>phrase.includes(' '+normalizeText(alias)+' ')&&matchesDishTerms([...identityWords,...dishTokens(alias)],terms))
   )?.label||'';
 }
-export function dishServiceContextMatch(dish,query='') {
+export function dishServiceContextMatch(dish,query='',service='') {
+  if(Object.hasOwn(DISH_PROGRAMS,service))return programDishNote(dish,service,query)?.label||'';
   const words=[...dishTokens([dish.name,dish.components,dish.service,dish.menuSection].filter(Boolean).join(' ')),...(dish.aliases||[]).flatMap(dishTokens)];
   return matchDishServiceLabel(dish,words,tokenize(query));
 }
@@ -686,8 +687,34 @@ export function dishServiceContextMatch(dish,query='') {
 // A menu record can belong to lunch, dinner and dessert at the same
 // time. Use only its recorded service label, never inferred components.
 export const DISH_SERVICES = ['Brunch','Lunch','Dinner','Dessert'];
+// Exact recorded note labels, not inferred hours, dish availability or ordinary meals.
+export const DISH_PROGRAMS=Object.freeze({
+  'program:happy-hour':{label:'Happy Hour',notes:['Happy Hour bar bites','Happy Hour oysters','Happy Hour wings']},
+  'program:happy-hour-bar-bites':{label:'Happy Hour bar bites',notes:['Happy Hour bar bites']},
+  'program:happy-hour-oysters':{label:'Happy Hour oysters',notes:['Happy Hour oysters']},
+  'program:happy-hour-wings':{label:'Happy Hour wings',notes:['Happy Hour wings']},
+  'program:you-pick-2':{label:'You Pick 2 lunch special',notes:['You Pick 2 lunch special']},
+  'program:wild-oyster-wednesday':{label:'Wild Oyster Wednesdays',notes:['Wednesday oyster special']},
+  'program:fat-tuesdays':{label:'Fat Tuesdays',notes:['Fat Tuesday wings special','Fat Tuesday po’ boy special']},
+  'program:prime-rib-thursday':{label:'Prime Rib Thursday',notes:['Thursday tomahawk special','Thursday special · October 12, 2026 PDF']},
+});
+export const DISH_LOOKUP_SERVICES=Object.freeze([...DISH_SERVICES,...Object.keys(DISH_PROGRAMS)]);
+export const dishLookupServiceLabel=service=>Object.hasOwn(DISH_PROGRAMS,service)?DISH_PROGRAMS[service].label:service||'Any service';
+function programDishNote(dish,service,query=''){
+  if(!Object.hasOwn(DISH_PROGRAMS,service))return null;
+  const notes=(dish.serviceEvidence||[]).filter(note=>DISH_PROGRAMS[service].notes.includes(note.label)&&typeof note.sourceUrl==='string'&&note.sourceUrl.startsWith('https://voodoobayou.com/'));
+  const terms=tokenize(query);
+  if(!terms.length)return notes[0]||null;
+  const identity=[...dishTokens([dish.name,dish.components].filter(Boolean).join(' ')),...(dish.aliases||[]).flatMap(dishTokens)];
+  const phrase=' '+terms.join(' ')+' ';
+  // Same special labels only. A literal full alias can be matched, never
+  // another program or a fragment of a program alias as a dish ingredient.
+  return notes.find(note=>matchesDishTerms([...identity,...dishTokens(note.label)],terms)||
+    (note.aliases||[]).some(alias=>phrase.includes(' '+normalizeText(alias)+' ')&&matchesDishTerms([...identity,...dishTokens(alias)],terms)))||null;
+}
 export const dishServiceMatches = (dish,service='') => !service ||
-  (DISH_SERVICES.includes(service) && tokenize(dish.service || '').includes(normalizeText(service)));
+  (Object.hasOwn(DISH_PROGRAMS,service)?Boolean(programDishNote(dish,service)):
+    DISH_SERVICES.includes(service)&&tokenize(dish.service || '').includes(normalizeText(service)));
 
 export function searchDishes(dishes, query = '', service = '') {
   const normalized = normalizeText(query);
@@ -698,10 +725,12 @@ export function searchDishes(dishes, query = '', service = '') {
     const nameTokens=dishTokens(dish.name);
     const aliasTokens=(dish.aliases||[]).flatMap(dishTokens);
     const words=[...nameTokens,...aliasTokens,...dishTokens([dish.components,dish.service,dish.menuSection].filter(Boolean).join(' '))];
-    const ordinary=matchesDishTerms(words,terms);
+    const program=Object.hasOwn(DISH_PROGRAMS,service);
+    const ordinary=matchesDishTerms(program?[...nameTokens,...aliasTokens,...dishTokens(dish.components||'')]:words,terms);
+    if(program&&!programDishNote(dish,service,query))return null;
     // Any service permits matching a named special. A selected ordinary
     // meal never implies that the special is served during that meal.
-    if(!ordinary&&(service||!matchDishServiceLabel(dish,words,terms)))return null;
+    if(!program&&!ordinary&&(service||!matchDishServiceLabel(dish,words,terms)))return null;
     const rank = !ordinary ? 8 : !normalized || name===normalized ? 0 :
       aliases.includes(normalized) ? 1 :
       name.startsWith(normalized) ? 2 :
