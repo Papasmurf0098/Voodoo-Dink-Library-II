@@ -1,8 +1,28 @@
 # December 24, 2026 · cycle 103 (published)
 
-## Candidate cycle 152 · earlier vocabulary feedback actions
+## Candidate cycle 157 · service reference shortcut
 
-Existing Next/Finish and Review again later controls now sit immediately after the revealed definition and scope, before the long optional source example list. No duplicate controls, fixed toolbar, or new state. On the prior release the expanded Strain answer at 200% was 6503px tall and Next was 5156px beyond current viewport top. Targeted regression passed; full 485/485 passed; live verification pending. Initial full attempt hit the Node test-worker 2GB heap limit during the large app-service file, not an assertion failure. Moved 10 intact source-practice tests into a separate test file (all 10 pass independently); full rerun 485/485 passed; no tests removed or weakened.
+The existing palate-first Service brief now links directly to its exact dated additional independent tasting where one exists; the note links back to the same button. Actual Campari note originally 2602px below Service brief at 320×568/200% with no shortcut. No new note system, no replacement of the primary palate, no reference shortcut where unavailable. Targeted green; full 495/495 passed; publication pending.
+
+## Candidate cycle 156 · comparison-only dish candidate scope
+
+Candidate discovery follows an explicit comparison dish as well as the library default. Previously a comparison-only dish without a library dish had no candidate scope; now the button appears for exact suggestions, preserves an already enabled scope across explicit dish changes and returns to library/default on clear. Selection, query, second drink, existing evidence and stored data unchanged. Targeted green; full 494/494 passed; publication pending.
+
+## Candidate cycle 155 · dated gin reference samples
+
+Five exact BTI sample observations on Beefeater London Dry, Aviation American, Sipsmith London Dry, Empress 1908 Indigo and standard Monkey 47 add body/finish context without modifying the primary catalog or venue proof, and preserve older source-check dates. Existing Comparison sees both exact dated samples. Two targets green; full 493/493 passed; publication pending.
+
+## Candidate cycle 154 · compare within selected dish
+
+When there is a selected, available library dish with recorded drink suggestions, optional Dish matches restricts the comparison search to other exact existing associated drinks. Counted and paginated, plain identity search within the scope, explicit return to all drinks, no alteration of selected dish, active second drink, or main catalog filters. Current exact scope restored on profile Back; late food recovery updates control without discarding comparison, and partial IME input is not committed. Full 491/491 passed, publication pending.
+
+## Candidate cycle 153 · pairing comparison jump
+
+Direct “Jump to [dish] pairing” and reciprocal return to comparison top avoid traversing thousands of enlarged-text pixels. Labels follow the comparison-only dish choice, showing recorded names when food metadata is unavailable; no buttons for absent evidence. Primary palate/strength rows remain in original order; no new state. Full 488/488 passed; publication pending.
+
+## Cycles 151–152 (deployed) · earlier vocabulary feedback actions
+
+Existing Next/Finish and Review again later controls now sit immediately after the revealed definition and scope, before the long optional source example list. No duplicate controls, fixed toolbar, or new state. On the prior release the expanded Strain answer at 200% was 6503px tall and Next was 5156px beyond current viewport top. Targeted regression passed; full 485/485 passed; PR #59 main `44679163`, CI51728783947 Node22/24, Pages51728999129 success; 15 exact live paths. Actual new worker: Don Fulano Reposado and Blanco independent date/scope shown separately in comparison; expanded Strain 12 examples with one Next above them (y=-430 vs prior +5156), no measured overflow/short targets. Initial full attempt hit the Node test-worker 2GB heap limit during the large app-service file, not an assertion failure. Moved 10 intact source-practice tests into a separate test file (all 10 pass independently); full rerun 485/485 passed; no tests removed or weakened.
 
 
 ## Candidate cycle 151 · agave sensory references

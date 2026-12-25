@@ -698,7 +698,7 @@ function handleClick(event) {
         node.textContent===techniqueLine&&node.closest('[data-training-field]')?.dataset.trainingField===techniqueField);
       // A source return uses an exact mapped product and original field;
       // never substitute a different field or a generic menu ingredient.
-      const target=techniqueLine!==undefined?(exactTechniqueLines.length===1?exactTechniqueLines[0]:null):trainingNote?[...section.querySelectorAll('button[data-profile-note]')].find(node=>
+      const target=sectionLink.hasAttribute('data-service-tasting-return')&&section.id==='profileService'?section.querySelector('.service-tasting-reference'):techniqueLine!==undefined?(exactTechniqueLines.length===1?exactTechniqueLines[0]:null):trainingNote?[...section.querySelectorAll('button[data-profile-note]')].find(node=>
         node.dataset.profileNote===trainingNote&&node.closest('[data-training-field]')?.dataset.trainingField===trainingField)
         :noteId?[...section.querySelectorAll('[data-product-note]')].find(node=>node.dataset.productNote===noteId):section;
       if(!target)return;
@@ -985,10 +985,31 @@ function handleClick(event) {
     }
   } else if (action === 'compare-choice') {
     if (actionTarget.isConnected) showComparison(actionTarget.dataset.compareId);
+  } else if (action === 'compare-dish-scope') {
+    const results=elements.profilePanel.querySelector('#compareResults');
+    const input=elements.profilePanel.querySelector('#compareSearch');
+    const origin=state.entries.find(item=>item.id===state.selectedId);
+    const context=origin&&comparisonDishCandidateContext(origin);
+    if(results&&input&&actionTarget.isConnected&&!actionTarget.hidden&&!compareComposing.has(input)&&context?.dish&&context.entries.length){
+      results.dataset.dishScope=results.dataset.dishScope===context.dish.id?'':context.dish.id;
+      renderCompareResults(input.value);
+      rememberProfilePosition();
+    }
   } else if (action === 'compare-more') {
     expandCompareResults();
   } else if (action === 'compare-open-profile') {
     openProfile(actionTarget.dataset.profileId,actionTarget);
+  } else if (action === 'compare-jump-pairings' || action === 'compare-return-overview') {
+    const output=elements.profilePanel.querySelector('#compareOutput');
+    const jump=output?.querySelector('[data-action="compare-jump-pairings"]');
+    if(output&&!output.hidden&&actionTarget.isConnected&&output.contains(actionTarget)&&jump&&!jump.hidden){
+      const destination=action==='compare-jump-pairings'?output.querySelector('#comparePairingRow h4'):jump;
+      if(destination){
+        destination.scrollIntoView?.({block:'start',behavior:'instant'});
+        destination.focus({preventScroll:true});
+        rememberProfilePosition();
+      }
+    }
   } else if (action === 'compare-clear') {
     clearComparison();
   } else if (action === 'return-pairing-profile') {
@@ -1032,6 +1053,7 @@ function handleChange(event) {
       if ([...event.target.options].some(option=>option.value===choice)) {
         output.dataset.compareDish=choice;
         refreshComparisonDish(output);
+        refreshCompareCandidateScope({followChoice:true});
         rememberProfilePosition();
       }
     }
@@ -2379,11 +2401,12 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
     const compare=elements.profilePanel.querySelector('#profileCompare');
     const compareSearch=elements.profilePanel.querySelector('#compareSearch');
     compare.open=Boolean(position.compareOpen);
+    if (position.compareId) showComparison(position.compareId,{restoring:true,dishChoice:position.compareDish,trainingOpen:position.compareTrainingOpen});
     if (typeof position.compareQuery==='string') {
       compareSearch.value=position.compareQuery.slice(0,240);
+      elements.profilePanel.querySelector('#compareResults').dataset.dishScope=position.compareDishScope||'';
       renderCompareResults(compareSearch.value,{visible:position.compareVisible});
     }
-    if (position.compareId) showComparison(position.compareId,{restoring:true,dishChoice:position.compareDish,trainingOpen:position.compareTrainingOpen});
     elements.profilePanel.querySelector('.profile-scroll').scrollTop = position.profileScroll || 0;
   }
   const studyInspection=!fromHistory&&studyRound?.revealed&&studyRound.cards[studyRound.index]?.id===id;
@@ -2754,6 +2777,7 @@ function rememberProfilePosition(trigger) {
     ingredientNotesOpen:Boolean(elements.profilePanel.querySelector('#profileIngredientNotes')?.open),
     compareOpen:Boolean(compare?.open), compareQuery:choices?.dataset.query?.slice(0,240) || '',
     compareVisible:Number(choices?.dataset.visible)||COMPARE_STEP,
+    compareDishScope:choices?.dataset.dishScope||'',
     compareId:output && !output.hidden ? output.dataset.compareId || '' : '',
     compareDish:output && !output.hidden ? output.dataset.compareDish || 'library' : 'library',
     compareTrainingOpen:Boolean(output && !output.hidden && output.querySelector('#compareTraining')?.open),
@@ -2810,6 +2834,7 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
     compareOpen: previous?.selectedId === state.selectedId ? Boolean(previous?.compareOpen) : false,
     compareQuery: previous?.selectedId === state.selectedId ? previous?.compareQuery || '' : '',
     compareVisible: previous?.selectedId === state.selectedId ? previous?.compareVisible || COMPARE_STEP : COMPARE_STEP,
+    compareDishScope: previous?.selectedId === state.selectedId ? previous?.compareDishScope || '' : '',
     compareId: previous?.selectedId === state.selectedId ? previous?.compareId || '' : '',
     compareDish: previous?.selectedId === state.selectedId ? previous?.compareDish || 'library' : 'library',
     compareTrainingOpen: previous?.selectedId === state.selectedId ? Boolean(previous?.compareTrainingOpen) : false,
@@ -2858,12 +2883,55 @@ function compareChoices(entries,origin=null) {
   return entries.map((entry) => `<button type="button" class="compare-option" data-action="compare-choice" data-compare-id="${escapeAttribute(entry.id)}"><strong>${escapeHtml(entry.name)}</strong><span>${escapeHtml(entry.category)}${entry.menu?.status === 'not-found' ? ' · Historical reference' : ''}</span>${entry.producer? `<span>Reference producer: ${escapeHtml(entry.producer)}</span>`:''}${origin?relatedReasonMarkup(origin,entry):''}</button>`).join('');
 }
 
+function currentComparisonDishChoice(){
+  const output=elements.profilePanel.querySelector('#compareOutput');
+  return output&&!output.hidden?validCompareDish(output.dataset.compareDish):'library';
+}
+function comparisonDishCandidateContext(origin,choice=currentComparisonDishChoice()) {
+  const dishId=comparisonDishId(choice);
+  const dish=state.foodUnavailable?null:state.food.find(item=>item.id===dishId&&item.status==='listed');
+  const entries=dish?state.entries.filter(item=>item.id!==origin.id&&!item.duplicateOf&&item.pairings?.restaurant?.some(pair=>pair.dishId===dish.id)):[];
+  return {dish,entries};
+}
+function syncCompareDishScopeControl(results,context) {
+  const button=elements.profilePanel.querySelector('[data-action="compare-dish-scope"]');
+  const available=Boolean(context.dish&&context.entries.length);
+  const active=available&&results.dataset.dishScope===context.dish.id;
+  if(!active)results.dataset.dishScope='';
+  if(button){
+    button.hidden=!available;
+    button.setAttribute('aria-pressed',String(active));
+    const label=context.dish?'Dish matches: '+context.dish.name+' ('+context.entries.length+')':'Dish matches';
+    if(button.textContent!==label)button.textContent=label;
+  }
+  return active;
+}
+// Follow an explicit comparison dish change only if the reader had
+// already enabled candidate scoping; never automatically enable a filter.
+function refreshCompareCandidateScope({followChoice=false}={}){
+  const origin=state.entries.find(item=>item.id===state.selectedId);
+  const results=elements.profilePanel.querySelector('#compareResults');
+  const input=elements.profilePanel.querySelector('#compareSearch');
+  if(!origin||!results||!input)return;
+  const previous=results.dataset.dishScope||'';
+  const context=comparisonDishCandidateContext(origin);
+  if(followChoice&&previous)results.dataset.dishScope=context.dish&&context.entries.length?context.dish.id:'';
+  syncCompareDishScopeControl(results,context);
+  if(previous!==(results.dataset.dishScope||'')){
+    // A dish selector cannot commit text still being composed in the
+    // separate comparison search field.
+    renderCompareResults(results.dataset.query||'');
+    if(document.activeElement?.dataset?.action==='compare-dish-scope'&&document.activeElement.hidden)input.focus({preventScroll:true});
+  }
+}
 function compareMarkup(entry, related) {
+  const context=comparisonDishCandidateContext(entry,'library');
   return `<details id="profileCompare" class="comparison-panel" tabindex="-1">
     <summary>Compare with another drink ${icon('chevron-down')}</summary>
     <p class="comparison-hint">Compare the documented tasting and strength references, not measured venue pours.</p>
     <label for="compareSearch">Find a second drink by name, producer, alias or category</label>
     <input type="search" class="select-control comparison-search" id="compareSearch" maxlength="240" placeholder="Name, producer or category" autocomplete="off" />
+    <button type="button" class="text-button compare-dish-scope" data-action="compare-dish-scope" aria-pressed="false" aria-controls="compareResults"${context.dish&&context.entries.length?'':' hidden'}>${context.dish?escapeHtml('Dish matches: '+context.dish.name+' ('+context.entries.length+')'):'Dish matches'}</button>
     <p id="compareStatus" role="status" aria-live="polite" class="comparison-hint">${related.length ? 'Related references to compare' : `No closely related ${escapeHtml(entry.family)} reference. Search for another drink.`}</p>
     <div id="compareResults" class="compare-results" data-query="" data-visible="${Math.min(related.length,6)}">${compareChoices(related.filter(item => item.id !== entry.id).slice(0, 6),entry)}</div>
     <button type="button" class="text-button compare-more" data-action="compare-more" hidden>Show more matches</button>
@@ -2878,10 +2946,13 @@ function renderCompareResults(query,{visible=COMPARE_STEP,append=false}={}) {
   const more = elements.profilePanel.querySelector('[data-action="compare-more"]');
   if (!origin || !results || !status || !more) return;
   const normalized = normalizeText(query);
+  const context=comparisonDishCandidateContext(origin);
+  const scoped=syncCompareDishScopeControl(results,context);
   const previous=Number(results.dataset.visible)||0;
-  const same=results.dataset.query===query;
+  const same=results.dataset.query===query&&results.dataset.renderedDishScope===results.dataset.dishScope;
   results.dataset.query=query;
-  if (!normalized) {
+  results.dataset.renderedDishScope=results.dataset.dishScope;
+  if (!normalized&&!scoped) {
     const related = getRelated(state.entries, origin, 6);
     results.innerHTML = compareChoices(related,origin);
     results.dataset.visible=String(related.length);
@@ -2889,13 +2960,16 @@ function renderCompareResults(query,{visible=COMPARE_STEP,append=false}={}) {
     more.hidden=true;
     return;
   }
-  const matches=searchComparison(state.entries,origin.id,query);
+  const pool=scoped?context.entries:state.entries;
+  const matches=normalized?searchComparison(pool,origin.id,query):[...pool].sort((a,b)=>a.name.localeCompare(b.name));
   const count=Math.min(matches.length,Math.max(COMPARE_STEP,Math.trunc(Number(visible))||COMPARE_STEP));
   if (append && same && previous===results.children.length && previous<count) {
     results.insertAdjacentHTML('beforeend',compareChoices(matches.slice(previous,count)));
   } else results.innerHTML=compareChoices(matches.slice(0,count));
   results.dataset.visible=String(count);
-  status.textContent = matches.length ? `${count} of ${matches.length} matches` : 'No matching drink. Try another name, producer or category.';
+  status.textContent = scoped
+    ? matches.length?`${count} of ${matches.length} reviewed suggestions for ${context.dish.name}`:`No matching drink for ${context.dish.name}. Turn off Dish matches to search all drinks.`
+    : matches.length ? `${count} of ${matches.length} matches` : 'No matching drink. Try another name, producer or category.';
   more.hidden=count>=matches.length;
   more.textContent=`Show ${Math.min(COMPARE_STEP,matches.length-count)} more matches`;
 }
@@ -2929,7 +3003,7 @@ function comparisonPairingRow(dishId=state.dish) {
   return [dish ? `Selected dish · ${dish.name}` : 'Food pairing suggestions',get,'comparePairingRow'];
 }
 function comparisonRowMarkup([label,get,id],entries) {
-  return `<div class="compare-row"${id ? ` id="${id}"` : ''}><h4>${escapeHtml(label)}</h4><div class="compare-columns">${entries.map(entry=>`<p><span class="comparison-sr">${escapeHtml(entry.name)}: </span>${escapeHtml(get(entry))}</p>`).join('')}</div></div>`;
+  return `<div class="compare-row"${id ? ` id="${id}"` : ''}><h4${id==='comparePairingRow'?' tabindex="-1"':''}>${escapeHtml(label)}</h4>${id==='comparePairingRow'?'<button type="button" class="text-button compare-return-overview" data-action="compare-return-overview" aria-controls="compareHeading">Back to comparison top ↑</button>':''}<div class="compare-columns">${entries.map(entry=>`<p><span class="comparison-sr">${escapeHtml(entry.name)}: </span>${escapeHtml(get(entry))}</p>`).join('')}</div></div>`;
 }
 
 // Mark only literal source text shared within the same field. Never infer
@@ -3023,6 +3097,15 @@ function updateCompareDishControl(output,left,right) {
   select.value=choice;
   select.disabled=state.foodUnavailable;
   control.hidden=!state.foodUnavailable && !libraryDish && !current && !groups.some(([,items])=>items.length);
+  const jump=output.querySelector('[data-action="compare-jump-pairings"]');
+  const back=output.querySelector('[data-action="compare-return-overview"]');
+  const hasPairing=Boolean(libraryDish||current||leftIds.size||rightIds.size);
+  const activeDish=state.food.find(dish=>dish.id===comparisonDishId(choice));
+  if(jump){
+    jump.hidden=!hasPairing;
+    jump.textContent=activeDish?'Jump to '+activeDish.name+' pairing ↓':'Jump to food pairing suggestions ↓';
+  }
+  if(back)back.hidden=!hasPairing;
   output.querySelector('#compareDishHint').textContent=state.foodUnavailable
     ? 'Dish details are currently unavailable; recorded pairing names remain below.'
     : 'Only this comparison changes; the library dish stays the same. Suggestions are editorial references, not tested matches.'+(choice==='library'&&legacyDishMessage()?' '+legacyDishMessage():'');
@@ -3032,9 +3115,10 @@ function refreshComparisonDish(output) {
   const right=state.entries.find(item=>item.id===output.dataset.compareId);
   const row=output.querySelector('#comparePairingRow');
   if (!left || !right || !row || output.hidden) return;
-  updateCompareDishControl(output,left,right);
+  output.dataset.compareDish=validCompareDish(output.dataset.compareDish);
   const markup=comparisonRowMarkup(comparisonPairingRow(comparisonDishId(output.dataset.compareDish)),[left,right]);
   if (row.outerHTML!==markup) row.outerHTML=markup;
+  updateCompareDishControl(output,left,right);
 }
 
 function showComparison(id, {restoring=false,dishChoice,trainingOpen} = {}) {
@@ -3060,6 +3144,7 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen} = {}) {
     ['Evidence and availability', entry => [entry.research?.profileLevel, entry.research?.ambiguityStatus, entry.menu?.status === 'listed' ? (entry.menu.seasonal ? 'Seasonal listing checked ' + (entry.menu.checkedAt || 'unknown date') + '; current availability not confirmed.' : 'Menu listed; actual venue availability not confirmed.') : 'Historical reference; not found on retrieved menu.'].filter(Boolean).join(' — ')],
   ];
   output.innerHTML = `<div class="compare-output-heading"><h3 id="compareHeading" tabindex="-1">Drink comparison</h3><button class="text-button" data-action="compare-clear">Clear comparison</button></div>
+    <button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-pairings" aria-controls="comparePairingRow" hidden>Jump to food pairing suggestions ↓</button>
     <div class="compare-columns compare-name-row"><div><strong>${escapeHtml(left.name)}</strong>${tastingEvidenceScopeMarkup(contexts.get(left.id))}</div><div><strong>${escapeHtml(right.name)}</strong>${tastingEvidenceScopeMarkup(contexts.get(right.id))}<button type="button" class="text-button compare-open-profile" data-action="compare-open-profile" data-profile-id="${escapeAttribute(right.id)}" aria-label="Open ${escapeAttribute(right.name)} profile">Open profile ↗</button></div></div>
     ${tastingRows.map(row=>comparisonRowMarkup(row,[left,right])).join('')}
     ${comparisonIndependentTastingMarkup([left,right])}
@@ -3073,7 +3158,11 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen} = {}) {
   const builds=output.querySelector('#compareTraining');
   if(builds)builds.open=Boolean(buildsOpen);
   updateCompareDishControl(output,left,right);
-  if (!restoring) { output.querySelector('#compareHeading').focus(); rememberProfilePosition(); }
+  if (!restoring) {
+    refreshCompareCandidateScope({followChoice:true});
+    output.querySelector('#compareHeading').focus();
+    rememberProfilePosition();
+  }
 }
 
 function clearComparison() {
@@ -3083,6 +3172,7 @@ function clearComparison() {
   output.innerHTML = '';
   delete output.dataset.compareId;
   delete output.dataset.compareDish;
+  refreshCompareCandidateScope({followChoice:true});
   elements.profilePanel.querySelector('#compareSearch')?.focus();
   rememberProfilePosition();
 }
@@ -3109,9 +3199,10 @@ function independentTastingBody(entry,reference,includeScope=true) {
 function independentTastingMarkup(entry) {
   const reference=getIndependentTastingReference(entry);
   if(!reference)return '';
-  return `<aside class="tasting-reference-note" data-independent-tasting aria-label="Additional independent tasting reference">
+  return `<aside class="tasting-reference-note" id="profileIndependentTasting" tabindex="-1" data-independent-tasting aria-label="Additional independent tasting reference">
     <h3>Additional independent tasting</h3>
     ${independentTastingBody(entry,reference)}
+    <button type="button" class="text-button tasting-reference-return" data-profile-section="profileService" data-service-tasting-return aria-controls="profileService">Back to service brief ↑</button>
   </aside>`;
 }
 
@@ -3469,6 +3560,7 @@ function quickReadMarkup(entry) {
   const scope = entry.research?.profileLevel || 'Reference profile';
   const summary=tastingSummary(entry,4);
   const pairingBrief=servicePairingMarkup(entry,summary);
+  const additionalTasting=getIndependentTastingReference(entry);
   const seasonal = entry.menu?.status === 'listed' && entry.menu?.seasonal;
   const menuLabel = seasonal ? 'Seasonal menu listing' : entry.menu?.status === 'listed' ? 'Menu listed' : 'Historical reference';
   return `
@@ -3479,7 +3571,7 @@ function quickReadMarkup(entry) {
       </div>
       <p class="service-scope">${recipe ? 'Ingredient-based expectation · ' : ''}${escapeHtml(scope)}</p>
       <div class="service-brief-grid">
-        ${summary.notes.length ? `<div class="service-taste"><h3>${escapeHtml(summary.label)}</h3><p>${escapeHtml(summary.text)}</p></div>` : ''}
+        ${summary.notes.length ? `<div class="service-taste"><h3>${escapeHtml(summary.label)}</h3><p>${escapeHtml(summary.text)}</p>${additionalTasting?`<button type="button" class="text-button service-tasting-reference" data-profile-section="profileIndependentTasting" aria-controls="profileIndependentTasting">Additional tasting reference ↓</button>`:''}</div>` : ''}
         ${pairingBrief}
         <div class="service-confirm${contrast ? ' service-confirm--contrast' : ''}"><h3>Confirm before describing</h3>${contrast ? recipeContrastMarkup(contrast) : `<p>${escapeHtml(entry.research?.ambiguityStatus || 'Reference only; venue pour not inspected.')}</p>`}
         <small>${seasonal ? 'Seasonal listing checked ' + escapeHtml(entry.menu.checkedAt || 'unknown date') + '. Confirm current availability.' : entry.menu?.status === 'listed' ? 'Menu listing is not a stock guarantee.' : 'Not found on retrieved menu; not a confirmed discontinuation.'}</small>${recipeVersionMarkup(entry)}</div>
@@ -3969,6 +4061,7 @@ function refreshProfileFoodContext(dishChanged) {
   }
   const comparison=panel.querySelector('#compareOutput');
   if (comparison && !comparison.hidden) refreshComparisonDish(comparison);
+  refreshCompareCandidateScope();
   if (panel.contains(active) && document.activeElement!==active) active.focus({preventScroll:true});
   // Keep a visible focused control anchored even if its pairing moved.
   scroll.scrollTop=activeInReadingView && active.isConnected

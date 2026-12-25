@@ -6,7 +6,7 @@ A tasting and service reference for Voodoo Bayou, Palm Beach Gardens. 360 stored
 
 ## Current release
 
-150 development rounds deployed through [PR #58](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/58); 482 automated tests, Node 22/24 CI and 15 matched live assets. Eight exact independent tasting references appear separately in profiles and comparisons. Original recipe vocabulary and named product practice can inspect the exact recorded recipe line/note and return to the same answer, with optional extra examples and single-column reading layout. Native iPhone and VoiceOver remain unverified. See [NEXT_SESSION.md](NEXT_SESSION.md).
+152 development rounds deployed through [PR #59](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/59); 485 automated tests, Node 22/24 CI and 15 matched live assets. Thirteen exact independent tasting references appear separately in profiles and comparisons. Recipe/named product practice inspects exact source lines/notes, restores the same answer, shows optional extra examples, and places feedback actions before long reference lists. Native iPhone and VoiceOver remain unverified. See [NEXT_SESSION.md](NEXT_SESSION.md).
 
 ## Find, compare and study
 

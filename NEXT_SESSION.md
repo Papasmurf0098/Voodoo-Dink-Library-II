@@ -1,11 +1,33 @@
 # Voodoo Drink Library II · next session
 
-## Candidate cycle 152 · earlier feedback actions
+## Candidate cycle 157 · direct service tasting reference
+
+Observed live Campari 320×568/200% service brief y133/height1540px, independent tasting note y2735, no service shortcut. Candidate exact note focus and return to same source button for 18 dated references; original primary palate remains first. No control on Aperol without independent review. Targeted red→green; full 495/495 passed; publication pending. Group 153–157, verify CI/Pages, actual dish scoped comparison and reciprocal jump, gin reference and service shortcut.
+
+## Candidate cycle 156 · comparison-only dish scope
+
+Now exact candidate scope follows library or explicit comparison-only dish without forcing scope on, and a deliberately enabled scope follows changed dish selection. Synthetic cornbread→waffles, same output/route/storage/focus, restoring scope on nested Back and clearing to ordinary search. Targeted green; full 494/494 passed; publication pending.
+
+## Candidate cycle 155 · gin texture references
+
+Five exact source samples (Beefeater 47% Feb26 2024, Aviation 42% Mar19 2024, Sipsmith 41.6% Mar18 2024, Empress Indigo 42.5% Aug27 2024, standard Monkey47 47% Mar24 2026). Distinct sample dates/strengths, checked Dec25; old reference check date still Dec24. Missing primary body supplemented separately, no main catalog changes. Two target tests red→green; full 493/493 passed; publication pending.
+
+## Candidate cycle 154 · compare within selected dish
+
+Actual Cajun Ribeye profile default Compare six generally related wines; 31 other exact dish suggestions available. Added opt-in comparison-only scope; 8 at a time, searchable, exact count, no selection or stored data mutation. Synthetic 0 vs 1 Verdita, Peat Monster result, restored route history, menu recovery, no partial IME commit. Full 491/491 passed, publication pending.
+
+## Candidate cycle 153 · pairing comparison shortcut
+
+Baseline 485/485, live Cajun Ribeye service flow 32 candidates, 30 study pairings, 5 examples. At 320×568/200% Boneshaker vs Compass Box Peat Monster comparison output height6868px, dish control y3499. Added exact pairing-row jump and back, dynamic label, safe hidden/unavailable state, unchanged route/row order/storage. Three tests green, full 488/488. Next scope candidates to exact library dish only via reversible compare-only filter.
+
+## Deployed cycle 152 · earlier feedback actions
 
 Actual Strain expanded at 320×568/200%: answer6503px, Next top5156px from viewport. Move existing feedback action group above the optional long source list, after meaningful definition and scope, preserving reveal, queue, marks and exact detours. DOM test verified unique controls before examples in both vocabulary and named product modes, expansion, marking and reset. Full 485/485 passed; publication pending. Initial full attempt hit the Node test-worker 2GB heap limit during the large app-service file, not an assertion failure. Moved 10 intact source-practice tests into a separate test file (all 10 pass independently); full rerun 485/485 passed; no tests removed or weakened.
 
 
-## Candidate cycle 151 · agave sensory references
+PR59 main 44679163e1469a8841131f35b819600292a6d5a0, tree c2b9ad6109fe34adcd0cdde449bbdaf8cb9906d4, release c9ca84644dccef2e22d9f816; CI51728783947 Node22/24 and Pages51728999129 success, 15 live paths exact. Actual new worker at 320×568/200% expanded Strain 12 examples, one Next at y=-430 vs y=5156 prior, first example y=312, zero measured overflow/short targets. Actual Reposado and Blanco separate 2026 dated 40% reference samples verified in comparison.
+
+## Deployed cycle 151 · agave sensory references
 
 Five actual exact-expression BTI review sources retrieved; Casamigos Blanco May20 2025, Mezcal Joven May29 2025, Don Fulano Blanco Mar25 2026 (40%, not Fuerte), Reposado May28 and Añejo May18 2026 (not Imperial). Reference samples only; missing body/finish evidence supplemented in separate notes, main data unchanged. Two tests red→green for five identity guards and actual DOM comparison; full 484/484 passed; publication pending.
 
@@ -40,10 +62,11 @@ Five exact-expression independent review references (Campari 2024 25%; Amaro di 
 Baseline main137, full 462/462. Case-only American whiskey (6) / American Whiskey (2) duplicate normalized as one runtime category with eight profiles, exact family/name alias only; raw category preserved as recordedCategory, catalog JSON and sourceRecord unchanged. Both old-case direct URLs and query/filters map to canonical category, count facets and Back/focus tested. Separate measured nav enlargement: equivalent relative family/category labels/counts, breadcrumb, stage and result text; category grid uses capacity minimum 6.5rem and at most two columns. Preserve default type, original horizontal family navigation and all source records. Four targeted tests green; full 466/466, Node22/24 CI51722837234, [PR #55](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/55), main cc75d1f1a15f6dc6d51a71386e1cff85e4aa306a tree 802221c9e033e769f8209241f4d84a617eeaf943, Pages51723070360 success, 15 exact live paths. Actual 320×568: one American whiskey tab, 8 profiles. 100→200% family15→30/count12→24, category13→26/count12→24, title46→92, summary/breadcrumb13→26; grid104.5px×2→217px×1; no measured overflow/short targets at 320/390. Actual click opens correct profile, return focus verified synthetically (browser close transition not awaited).
 
 
-## Current state · December 24, 23:55 ET (Dec 25 UTC)
+## Current state · Dec 25, 00:06 ET
 
-- Active Voodoo only; Quick Capture paused. Full 360 stored/359 distinct beverage review completed, 42 dishes, 718 editorial pairings, 25 original training sheets/237 lines; both catalogs identical. 150 rounds live, 482/482 tests. [PR #58](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/58), main `2a16a55c9256cdc49f34849115d894edd2894c95`, exact tree `091d57e7a49db21b5d5e5c0c503f49648e2633e1`, release `734602f1b5c657e5122521f9`; CI51727364603 Node22/24, Pages51727553916 success, 15 deployed assets exact. 44 release hashes; no physical iPhone/VoiceOver/touch/installed disconnected or venue sample confirmation.
-- Next: five individually sourced exact agave samples (Casamigos Blanco/Mezcal Joven and Don Fulano Blanco/Reposado/Añejo), independent, no venue ABV claim. Also observed actual Next control 5156px below current viewport top after Strain expansion at 200%; relocate the existing controls before optional examples, no duplicate actions or state change.
+152 rounds live, 485/485 tests, exact main `44679163e1469a8841131f35b819600292a6d5a0`, [PR #59](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/59), tree `c2b9ad6109fe34adcd0cdde449bbdaf8cb9906d4`, release `c9ca84644dccef2e22d9f816`, CI51728783947 / Pages51728999129 passed; 15 public assets match. 360 stored/359 distinct reviewed, 42 dishes, 718 editorial pairings, 25 original training sheets/237 lines, 44 release hashes; both catalog JSON byte-identical. 13 independent exact review profiles. Native iPhone/VoiceOver/touch/installed offline disconnection and venue samples are not verified. Voodoo-only continuing; Quick Capture paused.
+
+Next focus: test practical service workflows on actual phone-width browser, identify material friction, or research additional exact-expression stage gaps (e.g. Beefeater 2024 BTI 94-proof sample explicitly separate from venue ABV). No whole audit repeat, no speculative or duplicate features. Preserve source context and existing compatibility.
 
 ## Previous session's verified improvements
 

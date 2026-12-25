@@ -1,8 +1,28 @@
 # Voodoo Drink Library · measured development scorecard
 
+## Cycle 157 · service-brief independent reference access
+
+Actual release152 320×568/200% Campari: service brief top133px/height1540px, independent tasting note y2735 (2602px below service top), no quick service control. Candidate adds one conditional exact note jump under unchanged palate-first brief for all 18 reviewed references, and exact return to source button. No repeated notes or profile route changes, no shortcut on unreviewed profiles. Targeted DOM test red→green; full 495/495 passed, actual after pending.
+
+## Cycle 156 · comparison-only dish candidates
+
+Extension of cycle154: changing the independent comparison dish (rather than the library dish) previously left the candidate scope tied to the library. Now the available candidate label/count follows the exact comparison dish, an already enabled scope follows explicit changes, while default stays unfiltered. Synthetic Maker's Mark no library dish → cornbread → chicken and waffles; zero/nonzero candidates, same second drink, select focus, route and storage; explicit scope restored on nested profile return, clearing reverts to ordinary candidate lookup. Targeted green; full 494/494 passed; publication pending.
+
+## Cycle 155 · independently dated gin textures
+
+Five existing gin profiles with primary body not separately established now have separately scoped exact sample texture/finish references; 18 independent review profiles vs 13. Date label includes each sample strength; market-specific Beefeater 47% does not change label-needed strength, Sipsmith 41.6% separate. Individual check date Dec25, old entries keep Dec24. Two target tests red→green including source identity and actual DOM comparison primary body/strength untouched; full 493/493 passed; publication pending.
+
+## Cycle 154 · exact dish comparison candidates
+
+Before: from the selected Cajun Ribeye profile, default Compare showed 6 generally related red wine references, requiring manual searches to select another exact dish match. Candidate adds an explicit comparison-only Dish matches option (31 eligible other canonical profiles for Boneshaker + Ribeye), paginated 8 at a time and searchable by identity. Ordinary all-catalog search remains one switch away; route, selected comparison, dish, stored data unchanged. DOM verifies pagination, Verdita 0 in scoped search / 1 ordinary, exact Peat Monster, restored Back scope/query, late food recovery and composition guard. No inferred matching or strength. Full 491/491 passed, publication pending.
+
+## Cycle 153 · direct pairing comparison navigation
+
+Actual 320×568/200% Cajun Ribeye workflow: 32 reviewed candidate profiles, 30 eligible pairing practice cards, five reviewed examples, no measured overflow or short targets. Comparing Boneshaker to Compass Box Peat Monster produced a 6868px comparison output and dish control y3499 (search y39). Candidate adds reciprocal jump from comparison heading to exact selected-dish pairing heading, and Back to comparison top, no changes to row order, comparison, route or user storage. Three tests including unavailable menu and no-evidence case; full 488/488 passed. Actual after pending.
+
 ## Cycle 152 · practice action reading order
 
-Actual live Strain card at 320×568/200% after optional expansion: 12 examples, answer height6503px, Next top5156px below current viewport top. This makes the normal answer-feedback workflow require navigating past supplemental reference content. Candidate moves the existing single Next/Review again later action group immediately after revealed meaning/scope and before optional sources/examples, with the same checkpoint logic; unrevealed actions and other modes remain unchanged. Targeted DOM order/unique controls, expanded state, marking a card and named product Finish tested. Full 485/485 passed; actual after pending. Initial full attempt hit the Node test-worker 2GB heap limit during the large app-service file, not an assertion failure. Moved 10 intact source-practice tests into a separate test file (all 10 pass independently); full rerun 485/485 passed; no tests removed or weakened.
+Actual live Strain card at 320×568/200% after optional expansion: 12 examples, answer height6503px, Next top5156px below current viewport top. This makes the normal answer-feedback workflow require navigating past supplemental reference content. Candidate moves the existing single Next/Review again later action group immediately after revealed meaning/scope and before optional sources/examples, with the same checkpoint logic; unrevealed actions and other modes remain unchanged. Targeted DOM order/unique controls, expanded state, marking a card and named product Finish tested. Full 485/485 passed; actual release152 at 320×568/200% expanded 12: Next y=-430 vs prior +5156, first example y=312; one Next control, no measured overflow or short targets. Answer height6706 includes action group. Initial full attempt hit the Node test-worker 2GB heap limit during the large app-service file, not an assertion failure. Moved 10 intact source-practice tests into a separate test file (all 10 pass independently); full rerun 485/485 passed; no tests removed or weakened.
 
 
 ## Cycle 151 · agave reference samples

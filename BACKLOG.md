@@ -1,14 +1,12 @@
 # Voodoo Dink Library · improvement backlog
 
-## Next opportunities after rounds 146–150
+## Next opportunities after rounds 153–157
 
-| Priority | Candidate | Evidence and acceptance | Complexity / guardrails |
+| Priority | Candidate | Evidence and acceptance | Guardrails |
 |---|---|---|---|
-| 1 | Verify exact study-source navigation and enlarged layout in the live app | Check revealed technique original-line focus, named product and general ingredient notes, return to same example, expanded 12-example Strain card, and normal/200% full-width source layout at 320 and 390. If actions remain too far down under long optional reference lists, measure and improve their reading order without adding duplicate actions. | Medium; preserve pending-search, scope, paused round and source provenance; desktop CSS simulation only. |
-| 2 | Review remaining practical service and discovery friction | Exercise actual narrow-width profile → comparison → find-a-dish and practice lookup; fix material observed errors before adding features. | Small–medium; no new dashboard, no speculation or redundant producer claims. |
-| 3 | Continue targeted exact-expression service references | Prioritize useful producer or independent review details only with exact identity/source/date scope. The completed item-by-item review and eight independent notes need no wholesale repetition. | Small–medium; palate-first source boundaries and original catalog remain intact. |
-
-Rounds 146–149 add exact practice-to-source inspection for technique, ingredient and named product examples and retain reveal/queue and exact return, including 19 further optional source associations. Round 150 stacks practice example headings and source lines in one readable column after measured 50px column friction. Verify deployment before relying on these candidate changes.
+| 1 | Verify exact dish comparison scope and shortcut live | Actual 320×568/200% baseline dish control y3499, comparison output height6868; scoped candidate and direct reciprocal jump solve this. Check Ribeye candidate count31, scope on/off, chosen comparison-only dish follows exact count, primary palate row order, Back and no horizontal overflow. | Static Pages; user selection preserved, no inferred pairing or stock. |
+| 2 | Verify and expand useful exact sensory discovery | Campari baseline independent note y2735 vs Service y133, zero service shortcut. New exact jump/return for 18 dated notes. Consider direct explicit sweet/dry sensory impression filters if exact positive palate/body/finish evidence permits, not sugar estimates or dry ingredient names; preserve legacy filter counts and related ranking. | Evidence only, no new primary records, no context-only filter matches. |
+| 3 | Continue high-value exact sample research and observed service friction | Five gin body gaps covered by independent date/sample review. Focus subsequent work on specific high-value references or real interface problems, not repeat the full audit. | Preserve all provenance and 44 release hashes; desktop browser simulation not actual phone testing. |
 
 ## Historical next opportunities after rounds 119–121
 
