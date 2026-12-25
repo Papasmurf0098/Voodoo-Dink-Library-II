@@ -306,3 +306,20 @@ test('Angostura aromatic bitters is a separate documented product with the exact
   assert.deepEqual(ingredientCard.examples.map(e=>e.recipeId),['breakfast-old-fashioned']);
   assert.equal(getProductStudyCards(entries,{trainingOnly:true,trainingField:'ice'}).length,0);
 });
+
+test('new standard Gray Whale producer reference enriches its canonical profile, not a duplicate ingredient product',async()=>{
+  const {getConsolidatedProductNote,getSupplementalIngredientNotes,buildSupplementalRecipeReferences}=await import('../js/build-sheets.js');
+  const gray=entries.find(e=>e.id==='gray-whale-gin');
+  const note=getConsolidatedProductNote(gray);
+  assert.ok(note);
+  assert.equal(note.id,'gray-whale-gin');
+  assert.equal(note.name,'Gray Whale Gin');
+  assert.match(note.sourceUrl,/graywhalespirits.com\/pages\/gin/);
+  assert.match(note.notes,/citrus.*mint.*pine.*almond.*kombu.*dry/i);
+  assert.match(note.menuContext,/not.*venue.*bottle/i);
+  assert.match(note.menuContext,/allerg/i);
+  assert.equal(getConsolidatedProductNote({...gray,name:'Different gin'}),null);
+  assert.equal(getSupplementalIngredientNotes(gray).length,0);
+  assert.equal(buildSupplementalRecipeReferences(entries).has('gray-whale-gin'),false);
+  assert.equal(getConsolidatedProductNote(entries.find(e=>e.id==='branca-menta')).id,'brancamenta');
+});

@@ -586,9 +586,18 @@ export function getProductStudyCards(entries,{trainingOnly=false,trainingField='
   return [...cards.values()].sort((a,b)=>a.id.localeCompare(b.id));
 }
 
-// The restaurant's Fernet-Menta and the producer's Brancamenta refer
-// to the same already-reviewed Branca Menta catalog reference by name.
-// Keep the additional producer/menu context without duplicating a recipe note.
+// Extra exact producer evidence belongs to the canonical profile, not
+// a second catalog record or a named ingredient-only practice card.
+const canonicalProductNotes={
+  'branca-menta':{catalogName:'Branca Menta',id:'brancamenta',...supplementalProducts.brancamenta},
+  'gray-whale-gin':{
+    catalogName:'Gray Whale Gin',id:'gray-whale-gin',name:'Gray Whale Gin',
+    notes:'The producer describes lively citrus and cool mint, soft pine, gentle almond creaminess, a savory kombu accent and a dry finish. Its six listed botanicals are California juniper, lime, mint, almond, fir and kombu (sea kelp). This complements the independent tasting reference in this profile.',
+    sourceUrl:'https://graywhalespirits.com/pages/gin',sourceLabel:'Producer botanical and tasting reference',
+    menuContext:'The retrieved venue menu lists Gray Whale Gin under Gin. This standard producer reference is not confirmation of the venue bottle, preparation or allergen status; confirm the actual label and allergy concerns with the venue.',
+  },
+};
 export function getConsolidatedProductNote(entry){
-  return entry?.id==='branca-menta'&&entry.name==='Branca Menta'?{...supplementalProducts.brancamenta,checkedAt:'2026-12-24'}:null;
+  const row=entry&&Object.hasOwn(canonicalProductNotes,entry.id)?canonicalProductNotes[entry.id]:null;
+  return row&&entry.name===row.catalogName?{...row,checkedAt:'2026-12-24'}:null;
 }

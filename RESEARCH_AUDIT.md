@@ -1,5 +1,9 @@
 # Current audit status · December 24, 2026 (published)
 
+## December 24 · Gray Whale Gin producer context (cycle 127)
+
+Fresh official reference: [Gray Whale Gin product and FAQ](https://graywhalespirits.com/pages/gin) (retrieved Dec24 ET). The standard producer description leads with citrus and mint, followed by pine, mild almond creaminess, savory kombu and a dry finish; it identifies six botanicals (California juniper, lime, mint, almond, fir, kombu). The [location-linked venue menu](https://voodoobayou.com/menu/) lists Gray Whale Gin under Gin; the historical Pimp Chalice original p27 source spells it Grey Whale and already points to the same canonical profile. Preserve the existing independent tasting reference, sourceRecord, qualified strength and pairings unchanged. Added separate optional producer product note to existing canonical Gray Whale profile, not a duplicate catalog product or ingredient practice card. Standard expression and listed botanicals are producer evidence, not verification of the venue bottle/formulation, recipe or allergen status.
+
 ## December 24 · Aromatic bitters exact field references (cycles 120–121)
 
 - **Angostura Aromatic Bitters (ingredient-only product reference):** [producer aromatic bitters page](https://angosturabitters.com/portfolio/aromatic-bitters/) describes aromatic fruit, herbs and spices in both taste and nose. [Producer portfolio](https://angosturabitters.com/portfolio/) distinguishes aromatic and orange bitters from the separate Amaro di ANGOSTURA product. Product identity and producer description only, not the restaurant's bottle, formulation, measured strength or allergy status.
