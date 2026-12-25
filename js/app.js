@@ -450,6 +450,7 @@ function renderShell() {
             <label for="tablePairingSelect">Second dish</label>
             <select id="tablePairingSelect" class="select-control" aria-describedby="tablePairingCount"><option value="">Choose a second dish</option></select>
             <p id="tablePairingCount" role="status" aria-atomic="true"></p>
+            <button type="button" class="text-button" data-action="table-pairing-browse-all" hidden>Show shared · clear drink filters</button>
             <button type="button" class="text-button" data-action="table-pairing-clear" hidden>Clear second dish</button>
             <div id="tablePairingResults" class="table-pairing-results" hidden></div>
             <button type="button" class="text-button" data-action="table-pairing-more" hidden>Show more shared pairings</button>
@@ -677,6 +678,7 @@ function bindEvents() {
       document.querySelector('#tablePairingCount').textContent='Updating shared pairing selection…';
       document.querySelector('#tablePairingSelect').disabled=true;
       document.querySelector('[data-action="table-pairing-more"]').hidden=true;
+      document.querySelector('[data-action="table-pairing-browse-all"]').hidden=true;
     }
     for(const recovery of elements.catalogDeck.querySelectorAll('[data-action="clear-dish-only"],[data-action="clear-menu-section-only"]')){
       recovery.hidden=true;renderedEmptyMarkup=null;
@@ -921,6 +923,24 @@ function handleClick(event) {
     tablePairing.second='';tablePairing.visible=TABLE_PAIRING_STEP;
     if(searchTimer)renderLibrary();else renderTablePairing(getFiltered());
     syncUrl();document.querySelector('#tablePairingSelect').focus({preventScroll:true});return;
+  }
+  if(action==='table-pairing-browse-all'){
+    if(searchTimer||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||
+       !tablePairing?.second||tablePairing.primary!==state.dish||actionTarget.hidden||
+       actionTarget.closest('details:not([open]),[hidden]')||
+       actionTarget!==document.querySelector('[data-action="table-pairing-browse-all"]'))return;
+    const {primary,second}=tablePairing;
+    if(actionTarget.dataset.primary!==primary||actionTarget.dataset.secondary!==second||
+       !state.food.some(d=>d.id===primary&&d.status==='listed')||!state.food.some(d=>d.id===second&&d.status==='listed')||
+       getFiltered().some(e=>hasExactTablePairing(e,primary,second)))return;
+    const count=state.entries.filter(e=>hasExactTablePairing(e,primary,second)).length;
+    if(!count||actionTarget.dataset.count!==String(count))return;
+    cancelSearch();
+    Object.assign(state,FILTER_DEFAULTS,{dish:primary,dishLegacy:state.dishLegacy,scope:'all',savedGroup:'',pendingDish:'',visible:PAGE_STEP});
+    tablePairing.visible=TABLE_PAIRING_STEP;
+    syncUrl();renderAll();
+    (document.querySelector('#tablePairingResults .table-pairing-open')||document.querySelector('#tablePairingSelect')).focus({preventScroll:true});
+    return;
   }
   if(action==='table-pairing-more'){
     if(searchTimer||state.selectedId||studyRound||!tablePairing?.second||actionTarget.hidden||actionTarget.closest('details:not([open]),[hidden]'))return;
@@ -2674,9 +2694,14 @@ function renderDishLookup() {
   more.textContent = `Show ${Math.min(DISH_LOOKUP_STEP,results.length-visible.length)} more dishes`;
 }
 
+function hasExactTablePairing(entry,primary,secondary){
+  return Boolean(primary&&secondary&&primary!==secondary&&!entry.duplicateOf&&
+    [primary,secondary].every(id=>entry.pairings?.restaurant?.some(p=>p.dishId===id)));
+}
 function renderTablePairing(results){
   const details=document.querySelector('#tablePairing'),select=document.querySelector('#tablePairingSelect'),count=document.querySelector('#tablePairingCount'),deck=document.querySelector('#tablePairingResults'),more=document.querySelector('[data-action="table-pairing-more"]');
-  const clear=document.querySelector('[data-action="table-pairing-clear"]'),program=document.querySelector('#tablePairingProgram');
+  const clear=document.querySelector('[data-action="table-pairing-clear"]'),program=document.querySelector('#tablePairingProgram'),recover=document.querySelector('[data-action="table-pairing-browse-all"]');
+  recover.hidden=true;delete recover.dataset.primary;delete recover.dataset.secondary;delete recover.dataset.count;
   const resetOptions=()=>{
     if(select.options.length!==1||select.querySelector('optgroup')){const option=document.createElement('option');option.value='';option.textContent='Choose a second dish';select.replaceChildren(option);}
     delete select.dataset.tableGroups;program.hidden=true;select.setAttribute('aria-describedby','tablePairingCount');
@@ -2749,7 +2774,8 @@ function renderTablePairing(results){
     if(!facets.dishCounts.get(primary.id)||!facets.dishCounts.get(second.id))label=`${!facets.dishCounts.get(primary.id)?primary.name:second.name} has no reviewed drink suggestions. This is an evidence gap, not an unsuitable pairing.`;
     else if(matches.length)label=`${matches.length} reviewed ${matches.length===1?'profile':'profiles'} for both dishes in this selection.`;
     else{
-      const overall=state.entries.filter(entry=>!entry.duplicateOf&&[primary.id,second.id].every(id=>entry.pairings?.restaurant?.some(p=>p.dishId===id))).length;
+      const overall=state.entries.filter(entry=>hasExactTablePairing(entry,primary.id,second.id)).length;
+      if(overall){recover.hidden=false;recover.dataset.primary=primary.id;recover.dataset.secondary=second.id;recover.dataset.count=String(overall);recover.textContent='Show '+overall+' shared · clear drink filters';}
       label=overall?`No shared reviewed pairings in this selection (${overall} in the full library). Your current filters remain active.`:'No shared reviewed pairings in the full library. This does not mean a shared pairing is impossible.';
     }
   }
