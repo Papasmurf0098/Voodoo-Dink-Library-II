@@ -1,5 +1,10 @@
 # Voodoo Drink Library · measured development scorecard
 
+## Cycles 110–112
+
+38 menu memberships now offer exact full-section browse/return; 3 menu-only products increase distinct ingredient-only notes to 18 and associations to 23 across 16 cocktails; original 20 training associations unchanged. Fourteen exact recorded ingredient links reveal respective local note with one action, not another standalone profile. 425/425 verified checks and 44 release hashes; no real service behavior measured.
+
+
 ## Cycle 109
 
 Actual 320×568 desktop Chrome: comparison warning menu link 47.6×17 and source-history venue menu link 189.1×20. Candidate CSS sets scoped 44px minimum and wrapped width; original source row padding 14→4px to preserve density. 418/418 full checks. Actual postdeployment dimensions pending.

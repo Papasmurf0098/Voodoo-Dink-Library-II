@@ -1,5 +1,13 @@
 # December 24, 2026 · cycle 103 (published)
 
+## Candidate cycles 110–112
+
+- One-step exact menu-section browsing from Service brief; contextual return preserves origin and focus, including multi-section cocktails.
+- Source-only menu ingredient evidence for Charleston Fresh & Veggie, Irvine’s Vodka and Zing Zang Bloody Mary Mix. Source boundaries prevent misleading training page/PDF claims.
+- Exact recorded ingredient links reveal specific product note; canonical drink links preserved.
+- 425/425 local tests, 44 release hashes, identical beverage catalogs. GitHub CI/Pages and actual narrow-width verification pending.
+
+
 ## Candidate cycles 107–108
 
 Source-dated menu section discovery for all 30 listed cocktail profiles (38 overlapping section placements). The existing Service brief shows the relevant sections and source, and Refine adds an optional counted Cocktail menu section selector, composable with the existing filters and exact URL return. Historical profiles remain searchable when no section filter applies. No prices, time eligibility, actual stock or menu guarantees. 417/417 local tests, 44 verified release assets and unchanged catalogs. Deployment to verify.

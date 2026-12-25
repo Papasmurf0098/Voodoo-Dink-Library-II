@@ -278,6 +278,25 @@ export function getRecipeContrast(entry) {
 // lines. They are not independent menu entries, tasting notes for the mixed
 // cocktail, or additions to the reviewed catalog/availability counts.
 const supplementalProducts = {
+  'charleston-fresh-veggie':{
+    name:'Charleston Fresh & Veggie Bloody Mary Mix',kind:'Vegetable-based cocktail mixer',
+    notes:'Tomato, vegetable base, cider vinegar, herbs and ground peppercorn are listed by the maker. The producer label page lists fish (anchovies); this is a reference ingredient list, not venue allergen clearance. Confirm the actual label and recipe.',
+    sourceUrl:'https://www.charlestonmix.com/ingredients',sourceLabel:'Producer ingredient/label reference',
+    menuContext:'The retrieved menu explicitly names Fresh & Veggie for Shakey’s Cajun Bloody Mary. The original sheet only says Charleston Bloody Mary Mix; it does not confirm the specific variant.',
+  },
+  'irvines-vodka':{
+    name:'Irvine’s Vodka',kind:'Corn-distilled vodka',
+    notes:'The producer describes a neutral aroma and gently sweet finish from American-grown corn. This is a producer reference, not verification of the venue bottle.',
+    sourceUrl:'https://www.irvinespirits.com/spirits',sourceLabel:'Producer reference',
+    additionalSource:'https://boardroomspirits.com/product/irvines-vodka/',
+    menuContext:'The retrieved menu names Irvine Vodka in Endless Bloody Mary; no original training sheet is mapped to this drink.',
+  },
+  'zing-zang-bloody-mary':{
+    name:'Zing Zang Bloody Mary Mix',kind:'Tomato and vegetable cocktail mixer',
+    notes:'The standard reference mix lists tomato, vegetable juices, Worcestershire-style seasoning and pepper. The producer lists packaging-specific formulations; this is not verification of the venue package or an allergen assessment.',
+    sourceUrl:'https://zingzang.com/products/bloody-mary-mix/',sourceLabel:'Producer ingredient reference',
+    menuContext:'The retrieved menu names Zing Zang Bloody Mary Mix for Endless Bloody Mary. The standard product is a reference; the menu does not confirm the exact packaging or variant.',
+  },
   'corazon-reposado':{
     name:'Corazón Reposado Tequila',kind:'Reposado tequila',
     notes:'Earthy palate, rounded with gentle vanilla, almond and fresh herb notes; thyme, grass and agave on the nose. This is the standard Single Estate reference aged 6–8 months in American oak, not a confirmed venue bottle or private barrel.',
@@ -393,15 +412,27 @@ const supplementalIngredientRows = [
   ['espresso-old-fashioned','regans-orange-bitters',null,2,'3 Drops Regans Orange Bitters'],
 ];
 
+// Menu-only named references require the listed recipe and exact recorded
+// ingredient wording. No generic ingredient or inferred original PDF link.
+const supplementalMenuRows=[
+  ['shakeys-cajun-bloody-mary','charleston-fresh-veggie','Charleston Fresh & Veggie Bloody Mary Mix'],
+  ['endless-bloody-mary','irvines-vodka','Irvine Vodka'],
+  ['endless-bloody-mary','zing-zang-bloody-mary','Zing Zang Bloody Mary Mix'],
+];
 export function getSupplementalIngredientNotes(entry) {
   if(entry?.family!=='Cocktail')return [];
   const sheet=getBuildSheet(entry);
-  return supplementalIngredientRows.flatMap(([recipeId,id,catalogLine,page,trainingLine])=>{
+  const original=supplementalIngredientRows.flatMap(([recipeId,id,catalogLine,page,trainingLine])=>{
     if(recipeId!==entry.id||sheet?.page!==page||!sheet.text?.ingredients.includes(trainingLine))return [];
     return [{recipeId,product:{id,...supplementalProducts[id],checkedAt:'2026-12-24'},
       catalogLine:catalogLine&&entry.ingredients?.includes(catalogLine)?catalogLine:null,
       page,trainingLine,href:sheet.href}];
   });
+  const menu=entry.menu?.status==='listed'?supplementalMenuRows.flatMap(([recipeId,id,catalogLine])=>
+    recipeId===entry.id&&entry.ingredients?.includes(catalogLine)
+      ? [{recipeId,product:{id,...supplementalProducts[id],checkedAt:'2026-12-24'},catalogLine,page:null,trainingLine:null,href:null}]
+      : []):[];
+  return [...original,...menu];
 }
 
 // Reuse only validated recipe rows. A missing or redirected cocktail cannot
