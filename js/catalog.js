@@ -120,14 +120,25 @@ export function matchesStrengthScope(strength,scope) {
 // not a search for numbers appearing in old labels or research caveats.
 export function parseReferenceStrengthQuery(query){
   const text=String(query||'').trim().toLowerCase();
-  const proof=/^(\d{1,3}(?:\.\d{1,3})?)\s*-?\s*proof$/.exec(text)||/^proof\s+(\d{1,3}(?:\.\d{1,3})?)$/.exec(text);
-  const abv=/^(\d{1,3}(?:\.\d{1,3})?)\s*(?:%\s*(?:abv)?|abv)$/.exec(text)||/^abv\s+(\d{1,3}(?:\.\d{1,3})?)\s*%?$/.exec(text);
+  const proofRange=/^(-?\d{1,3}(?:\.\d{1,3})?)\s*(?:-|–|—|to)\s*(-?\d{1,3}(?:\.\d{1,3})?)\s*proof$/.exec(text)||/^proof\s+(-?\d{1,3}(?:\.\d{1,3})?)\s*(?:-|–|—|to)\s*(-?\d{1,3}(?:\.\d{1,3})?)$/.exec(text);
+  const abvRange=/^(-?\d{1,3}(?:\.\d{1,3})?)\s*%?\s*(?:-|–|—|to)\s*(-?\d{1,3}(?:\.\d{1,3})?)\s*(?:%\s*(?:abv)?|abv)$/.exec(text)||/^abv\s+(-?\d{1,3}(?:\.\d{1,3})?)\s*%?\s*(?:-|–|—|to)\s*(-?\d{1,3}(?:\.\d{1,3})?)\s*%?$/.exec(text);
+  if(proofRange||abvRange){
+    const unit=proofRange?'proof':'abv',min=Number((proofRange||abvRange)[1]),max=Number((proofRange||abvRange)[2]);
+    return {unit,min,max,range:true,valid:Number.isFinite(min)&&Number.isFinite(max)&&min>=0&&min<=max&&max<=(unit==='proof'?200:100)};
+  }
+  const proof=/^(-?\d{1,3}(?:\.\d{1,3})?)\s*-?\s*proof$/.exec(text)||/^proof\s+(-?\d{1,3}(?:\.\d{1,3})?)$/.exec(text);
+  const abv=/^(-?\d{1,3}(?:\.\d{1,3})?)\s*(?:%\s*(?:abv)?|abv)$/.exec(text)||/^abv\s+(-?\d{1,3}(?:\.\d{1,3})?)\s*%?$/.exec(text);
   if(!proof&&!abv)return null;
   const unit=proof?'proof':'abv',value=Number((proof||abv)[1]);
   return {unit,value,valid:Number.isFinite(value)&&value>=0&&value<=(unit==='proof'?200:100)};
 }
-function exactReferenceStrengthMatches(strength,query){
-  return query.valid&&strengthScope(strength)==='reference'&&Number.isFinite(strength?.[query.unit])&&strength[query.unit]===query.value;
+export function formatReferenceStrengthQuery(query){
+  return `${query.range?query.min+'–'+query.max:query.value}${query.unit==='proof'?' proof':'% ABV'}`;
+}
+function referenceStrengthMatches(strength,query){
+  if(!query.valid||strengthScope(strength)!=='reference'||!Number.isFinite(strength?.[query.unit]))return false;
+  const value=strength[query.unit];
+  return query.range?value>=query.min&&value<=query.max:value===query.value;
 }
 
 export function strengthScopeLabel(strength) {
@@ -719,7 +730,7 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
       // All query terms must occur within that original field, not a name or menu.
       if (!terms.every(term=>(entry._trainingFieldTokens?.[field] || []).some(token=>token.startsWith(term)))) return false;
     } else if(exactStrength) {
-      if(!exactReferenceStrengthMatches(entry.strength,exactStrength))return false;
+      if(!referenceStrengthMatches(entry.strength,exactStrength))return false;
     } else {
       const search = state.trainingOnly ? entry._trainingSearch : entry._search;
       if (terms.length && !terms.every((term) => search.includes(term))) return false;
@@ -956,7 +967,7 @@ export function searchComparison(entries,originId,query) {
   const normalized=normalizeText(query);
   if (!normalized) return [];
   const exactStrength=parseReferenceStrengthQuery(query);
-  if(exactStrength)return entries.filter(entry=>entry.id!==originId&&exactReferenceStrengthMatches(entry.strength,exactStrength)).sort((a,b)=>a.name.localeCompare(b.name));
+  if(exactStrength)return entries.filter(entry=>entry.id!==originId&&referenceStrengthMatches(entry.strength,exactStrength)).sort((a,b)=>a.name.localeCompare(b.name));
   const terms=normalized.split(/\s+/);
   const allTerms=value=>terms.every(term=>value.includes(term));
   return entries.filter(entry=>entry.id!==originId).map(entry=>{

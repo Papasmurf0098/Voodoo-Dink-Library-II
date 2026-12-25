@@ -1,5 +1,11 @@
 # Voodoo Drink Library · actionable backlog
 
+## Candidate 249
+Inclusive reference-strength ranges, full validation and actual narrow service use pending.
+
+## Candidate 248
+Exact same-reference strength shortcut in Compare; scope and focus tests green; full verification pending after 245–247 release.
+
 ## Candidate 247
 Exact proof/ABV comparison candidate lookup, scoped result count and original-profile return. Full tests and actual verification pending.
 
