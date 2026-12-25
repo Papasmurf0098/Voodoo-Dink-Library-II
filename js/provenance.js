@@ -1977,6 +1977,144 @@ const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
       {stage:'Aroma',line:'Sharp orange zest, apricot, dark caramel and herbal spice.'},
     ],
   },
+  "captain-morgan-original-spiced-rum": {
+    "name": "Captain Morgan Original Spiced Rum",
+    "family": "Spirit",
+    "sampleYear": null,
+    "dateLabel": "May 25, 2023 review · 35% reformulated Madagascar vanilla reference; exact tasting date unstated",
+    "checkedAt": "2026-12-25",
+    "sourceName": "Best Tasting Spirits · Jeff Ellingson",
+    "sourceUrl": "https://www.besttastingspirits.com/review-captain-morgan-spiced-rum-with-real-madagascar-vanilla/",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Caramel and cinnamon, with clove and intensifying vanilla; dried cherry emerges as the sweetness fades."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Vanilla, brown sugar and warm baking spices."
+      },
+      {
+        "stage": "Finish",
+        "line": "Cinnamon, allspice, vanilla and faint oak, ending with a scorched-sugar impression."
+      }
+    ]
+  },
+  "rhum-clement-canne-bleue": {
+    "name": "Rhum Clément Canne Bleue",
+    "family": "Spirit",
+    "sampleYear": null,
+    "dateLabel": "May 19, 2024 individual review · 50% unaged Canne Bleue; harvest vintage and exact tasting date unstated",
+    "checkedAt": "2026-12-25",
+    "sourceName": "Memphis Rum Club · Geoff Davis",
+    "sourceUrl": "https://memphisrum.club/blog/review-163-clement-canne-bleue/",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Grass and cane impressions with green bell pepper pith, coconut, banana and vanilla sweetness."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Grassy fresh cane, sweet vanilla icing and coconut, with subtle wine-vinegar tang."
+      },
+      {
+        "stage": "Finish",
+        "line": "Extended vegetal warmth, sweet grassy cane, vanilla and a little spice."
+      }
+    ]
+  },
+  "cruzan-black-strap-rum": {
+    "name": "Cruzan Black Strap Rum",
+    "family": "Spirit",
+    "sampleYear": null,
+    "dateLabel": "December 2026 indexed individual review · 40% labeled reference; exact publication and tasting dates unstated",
+    "checkedAt": "2026-12-25",
+    "sourceName": "The Fat Rum Pirate",
+    "sourceUrl": "https://thefatrumpirate.com/cruzan-black-strap-rum-2",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Burnt sugar and dark treacle, licorice, anise and faint cocoa; syrup-like sweetness despite a surprisingly thin texture."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Scorched caramel, treacle and maple, followed by licorice, coffee and a touch of vanilla-like confectionery."
+      },
+      {
+        "stage": "Finish",
+        "line": "Brief and bittersweet, with clinging treacle, licorice, maple-like sweetness and tobacco."
+      }
+    ]
+  },
+  "goslings-black-seal-rum": {
+    "name": "Goslings Black Seal Rum",
+    "family": "Spirit",
+    "sampleYear": null,
+    "dateLabel": "2020 World Rum Awards historical panel · 40% Black Seal (not 151 proof); exact tasting date unstated",
+    "checkedAt": "2026-12-25",
+    "sourceName": "World Rum Awards · 2020 tasting panel",
+    "sourceUrl": "https://worldrumawards.com/winner-rum/bronze-20-world-rum-awards-2020",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Sweet at first, developing toward bitterness."
+      },
+      {
+        "stage": "Aroma",
+        "line": "An impression of light tannin and a trace of orange."
+      },
+      {
+        "stage": "Finish",
+        "line": "Brief, with a bitter edge."
+      }
+    ]
+  },
+  "planteray-original-dark": {
+    "name": "Planteray Original Dark",
+    "family": "Spirit",
+    "sampleYear": "2021",
+    "dateLabel": "July 18, 2021 · 40% Original Dark historical sample; page updated August 29, 2026, no newer sample recorded",
+    "checkedAt": "2026-12-25",
+    "sourceName": "Difford’s Guide · Simon Difford",
+    "sourceUrl": "https://www.diffordsguide.com/beer-wine-spirits/1770/planteray-original-dark-rum",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Dry charred-oak grip against dark caramelized sugar, fruitcake, clove and cinnamon."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Toasty oak, ripe cherry and banana, coconut, vanilla and clove."
+      },
+      {
+        "stage": "Finish",
+        "line": "Long, with spiced custard and toasted-sugar character."
+      }
+    ]
+  },
+  "the-real-mccoy-5-year-aged-rum": {
+    "name": "The Real McCoy 5 Year Aged Rum",
+    "family": "Spirit",
+    "sampleYear": null,
+    "dateLabel": "September 16, 2025 individual review · 40% 5 Year reference; exact tasting date unstated",
+    "checkedAt": "2026-12-25",
+    "sourceName": "Tuesday Pints · Biruski",
+    "sourceUrl": "https://tuesdaypints.wordpress.com/2025/09/16/real-mccoy-5-year/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Full body, with toasted wood giving way to gentle caramel, honey and light fruit."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Prominent barrel, caramel, subtle vanilla, solvent-like edge, cracked pepper and whipped-honey impression."
+      },
+      {
+        "stage": "Finish",
+        "line": "Black pepper gives way to a softer honey-like impression."
+      }
+    ]
+  },
 });
 export function getIndependentTastingReference(entry) {
   if(!entry||entry.duplicateOf||!Object.hasOwn(INDEPENDENT_TASTING_REFERENCES,entry.id))return null;
