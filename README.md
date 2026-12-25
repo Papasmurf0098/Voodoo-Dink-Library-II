@@ -4,13 +4,13 @@
 
 A tasting and service reference for Voodoo Bayou, Palm Beach Gardens. 360 stored beverage records (359 distinct profiles), 56 active menu dishes, 774 editorial drink/dish suggestions, and 25 readable original training sheets containing 237 exact transcribed source lines. Menu listings and producer references are educational records, not confirmation of current stock, actual pours, recipes, vintages, or allergy status.
 
-## Candidate rounds 210–211
+## Candidate rounds 212–214
 
-Five new exact independent wine sample observations and additive recovery through all six source waves; 73 separate references, with 10 wines. Final tests pending.
+Separate bounded checkpoints for each primary and additional tasting stage, clear stage-specific practice controls, and exact legacy recovery. Full validation pending.
 
 ## Current release
 
-209 development rounds deployed through [PR #72](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/72); 590 tests in New York and UTC, Node 22/24 CI and 17 exact public assets. 56 listed menu dishes, 774 editorial suggestions, 68 additional tasting references, 25 original training sheets and 46 style questions. Primary tasting practice follows an explicitly selected stage, with exact source-aware pause/reload recovery and original palate practice retained. Actual 320×568/200% desktop flow verified; physical iPhone, VoiceOver, native touch, installed disconnection and venue bottle identity remain unverified. See [NEXT_SESSION.md](NEXT_SESSION.md).
+211 development rounds deployed through [PR #73](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/73); 593 tests in New York and UTC, Node 22/24 CI and 17 exact public assets. 56 listed menu dishes, 774 editorial suggestions, 73 additional tasting references including 10 wines, 25 original training sheets and 46 style questions. Primary tasting practice follows an explicitly selected stage, independent reviews retain exact sample and stage boundaries, and additive review waves preserve the existing session. Actual 320×568/200% desktop flow and Veuve Rosé/Moët comparison verified; physical iPhone, VoiceOver, native touch, installed disconnection and venue bottle identity remain unverified. See [NEXT_SESSION.md](NEXT_SESSION.md).
 
 ## Find, compare and study
 

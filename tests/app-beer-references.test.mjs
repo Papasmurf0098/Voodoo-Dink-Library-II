@@ -31,7 +31,7 @@ test('beer comparison and study keep sample strength distinct from conflicting v
  const ui=await mount('?family=Beer&tasting=1&tastingStage=Additional+finish');
  try{
   assert.equal(ui.$('#resultCount').textContent,'2 profiles');
-  assert.equal(ui.$('[data-action="study-start"]').textContent,'Study additional references (2)');
+  assert.equal(ui.$('[data-action="study-start"]').textContent,'Study additional finish (2)');
   ui.click('[data-drink-id="bud-light"]');await until(()=>ui.win.document.activeElement?.id==='profileIndependentTasting');
   const ref=ui.$('#profileIndependentTasting');assert.match(ref.textContent,/sample date and ABV not stated/);assert.match(ref.textContent,/not confirmation of the current venue bottle/i);
   assert.match(ui.$('#profileService').textContent,/menu/i);
