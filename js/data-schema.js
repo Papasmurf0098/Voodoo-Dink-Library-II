@@ -68,7 +68,7 @@
     const ids = new Set();
     for (const dish of dishes) {
       if (!dish || !hasText(dish.id) || !hasText(dish.name) || ids.has(dish.id) ||
-          !textFields(dish,['components','service','sourceUrl','checkedAt','status','note','replacedBy','addedAt']) ||
+          !textFields(dish,['components','service','menuSection','sourceUrl','checkedAt','status','note','replacedBy','addedAt']) ||
           !menuStatus(dish.status)||!strings(dish.aliases)) throw new Error('The food menu contains invalid dishes.');
       ids.add(dish.id);
     }

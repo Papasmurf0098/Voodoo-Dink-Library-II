@@ -6,7 +6,7 @@ const read = (path) => JSON.parse(readFileSync(new URL(`../data/${path}.json`, i
 
 test('data boundaries accept the reviewed catalog and reject malformed data before rendering', () => {
   assert.equal(validateCatalog(read('drinks')).length, 359);
-  assert.equal(validateFood(read('food')).length, 56);
+  assert.equal(validateFood(read('food')).length, 64);
   for (const payload of [null, {}, { entries: [] }, { entries: [null] }]) assert.throws(() => validateCatalog(payload));
   const data = read('drinks');
   data.entries[0].tasting.aroma = 'wrong shape';
@@ -79,7 +79,7 @@ test('menu record types and replacement targets are validated without changing v
     {...old,status:'listed'},
   ]) assert.throws(()=>validateFood({dishes:[{...valid,id:'other'},dish]}));
   assert.throws(()=>validateFood({dishes:[{...old,replacedBy:undefined}]}));
-  assert.equal(validateFood(read('food')).length,56);
+  assert.equal(validateFood(read('food')).length,64);
 });
 
 test('Rockefeller has its own sourced dish identity and the four rechecked classic listings keep history',()=>{

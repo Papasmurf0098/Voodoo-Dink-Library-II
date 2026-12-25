@@ -323,7 +323,8 @@ test('distinct Rockefeller lookup with a synthetic no-review roster offers a rea
     assert.match(ui.$('.empty-state').textContent,/No reviewed pairings for Oysters Rockefeller/i);
     assert.equal(ui.$('[data-action="study-start-pairing"]').disabled,true);
     assert.equal(ui.$('.empty-state [data-action="browse-dish-all"]'),null);
-    ui.click('.empty-state [data-action="remove-filter"][data-filter="dish"]');
+    assert.match(ui.$('.empty-state [data-action="clear-dish-only"]').textContent,/Clear dish only \(36\)/);
+    ui.click('.empty-state [data-action="clear-dish-only"]');
     assert.equal(ui.$('#dishSelect').value,'');
     assert.equal(new URL(ui.win.location.href).searchParams.get('family'),'Wine');
     assert.ok(ui.$('.card-open'));
@@ -364,8 +365,8 @@ test('dish lookup shows the exact recorded alias and avoids an embedded-word fal
       field.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
     };
     search('ham');
-    assert.match(ui.$('#dishLookupCount').textContent,/0 dishes/);
-    assert.equal(ui.$('#dishLookupResults').children.length,0);
+    assert.match(ui.$('#dishLookupCount').textContent,/1 dish/);
+    assert.deepEqual([...ui.$('#dishLookupResults').children].map(node=>node.dataset.dish),['tasso-ham-mac-cheese']);
     search('Frenchman Fried Oysters');
     assert.match(ui.$('#dishLookupCount').textContent,/1 dish/);
     const result=ui.$('[data-action="choose-dish"][data-dish="frenchmen-fried-oysters"]');

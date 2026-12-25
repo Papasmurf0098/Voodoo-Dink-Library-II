@@ -246,7 +246,8 @@ test('a failed food menu leaves drinks usable and can be retried without resetti
     foodFails = false;
     ui.click('[data-action="retry-food"]');
     await until(() => ui.$('#foodStatus').hidden);
-    assert.equal(ui.$('#dishSelect').options.length, 57);
+    assert.equal(ui.$('#dishSelect').options.length, 65);
+    assert.match(ui.$('#dishSelect option[value="tasso-ham-mac-cheese"]').textContent,/Tasso Ham Mac & Cheese · Sides \(0\)/);
     assert.ok(ui.$('#dishSelect option[value="oysters-rockefeller"]'));
     assert.equal(ui.$('#searchInput').value, 'peach');
   } finally { ui.close(); }

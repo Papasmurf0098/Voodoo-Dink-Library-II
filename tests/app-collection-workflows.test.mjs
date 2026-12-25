@@ -508,7 +508,7 @@ test('dish lookup limits its initial list, can reveal all choices, and recovers 
     await until(()=>!ui.$('#dishLookup').hidden);
     ui.click('#dishLookup summary');
     await until(()=>ui.$('#dishLookupResults').children.length===8);
-    assert.match(ui.$('#dishLookupCount').textContent,/56 dishes/);
+    assert.match(ui.$('#dishLookupCount').textContent,/64 dishes/);
     ui.click('[data-action="dish-lookup-more"]');
     assert.equal(ui.$('#dishLookupResults').children.length,16);
     assert.equal(ui.win.document.activeElement,ui.$('#dishLookupResults').children[8]);

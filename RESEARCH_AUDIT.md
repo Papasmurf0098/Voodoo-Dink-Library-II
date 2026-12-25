@@ -1,5 +1,21 @@
 # Current audit status · December 24, 2026 (published)
 
+## Candidate 289 · eight location-linked regular sides (Dec 25, 2026)
+
+[Locations: Palm Beach Gardens](https://voodoobayou.com/palmbeachgardens/) links the [official menu](https://voodoobayou.com/menu/). The Lunch and Dinner Sides headings each list the same eight standalone selections. Ledger: [audits/menu-sides-2026-12-25.json](audits/menu-sides-2026-12-25.json). No prior objects, historical recipes, pairings or beverage records changed.
+
+- **tasso-ham-mac-cheese** · Tasso Ham Mac & Cheese — Lunch uses the shorter Tasso Mac & Cheese name. Dinner menu identifies ham and marks pork; other ingredients not specified. Distinct from historical Stuffed Mac & Cheese (mac); historical ID and redirect remain unchanged. Listed Lunch / Dinner, checked Dec 25.
+- **crawfish-cornbread-stuffing** · Crawfish-Cornbread Stuffing — Named stuffing; additional ingredients and preparation not specified. Listed Lunch / Dinner, checked Dec 25.
+- **smokey-collards** · Smokey Collards — Menu marks this side as containing pork at lunch and dinner; other ingredients not specified. Listed Lunch / Dinner, checked Dec 25.
+- **scalloped-potatoes** · Scalloped Potatoes — Listed by name; preparation and additional ingredients not specified. Listed Lunch / Dinner, checked Dec 25.
+- **braised-green-beans** · Braised Green Beans — Standalone side listed by name; other ingredients not specified. Pork marker occurs on the Redfish plate description, not on the standalone side line. No standalone recipe or dietary clearance inferred. Listed Lunch / Dinner, checked Dec 25.
+- **cajun-waffle-fries** · Cajun Waffle Fries — Listed by name; seasoning details and preparation not specified. Listed Lunch / Dinner, checked Dec 25.
+- **red-beans-rice** · Red Beans & Rice — Menu marks this side as containing pork at lunch and dinner; other ingredients not specified. Listed Lunch / Dinner, checked Dec 25.
+- **charred-broccolini-cauliflower** · Charred Broccolini & Cauliflower — Pecan romesco, Parmesan, pepitas and extra-virgin olive oil. Listed Lunch / Dinner, checked Dec 25.
+
+Scope: listing facts, not actual served ingredients, stock, recipe, dietary clearance or actual availability. Pork markers only where the side's own menu line identifies them, no assumption for standalone green beans based on the Redfish plate. Historical Stuffed Mac & Cheese and its old URL mapping remain separate. No newly reviewed pairings for these sides; current 776 editorial suggestions preserved.
+
+
 ## Candidate 286 · five exact tequila sample references (Dec 25, 2026)
 
 - **don-julio-blanco** · Don Julio Blanco. The Tequila Report · Jay Baer; August 9, 2026 review · standard blanco, 40% listed; batch/tasting date unstated; subjective sensory impressions. https://www.tequilareport.com/p/don-julio-blanco-tequila-review . Texture / palate: Light-to-medium mouthfeel, prominent alcohol and a rubber-like impression, with white pepper and earthy tones. Aroma: A light nose of spirit heat, pepper, tart citrus and butter. Finish: Long, pronounced tingling heat with a lightly charred rubber-like sensory impression. Existing primary reference and venue strength unchanged.

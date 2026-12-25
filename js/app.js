@@ -412,9 +412,9 @@ function renderShell() {
           <div><label for="flavorSelect">Flavor / texture notes</label><select id="flavorSelect" class="select-control"><option value="">Any profile</option>${Object.keys(FLAVOR_FILTERS).map((flavor) => `<option value="${escapeAttribute(flavor)}">${escapeHtml(flavor)}</option>`).join('')}</select></div>
           <a class="menu-link" href="https://voodoobayou.com/menu/" target="_blank" rel="noopener noreferrer">Voodoo Bayou menu ↗</a>
           <details id="dishLookup" class="dish-lookup" ${state.foodUnavailable ? 'hidden' : ''}>
-            <summary>Find a dish by name or ingredient</summary>
+            <summary>Find a dish by name, ingredient or section</summary>
             <label for="dishLookupInput">Search recorded menu dishes</label>
-            <input id="dishLookupInput" type="search" class="select-control" placeholder="e.g. crab, brunch, caviar" autocomplete="off" />
+            <input id="dishLookupInput" type="search" class="select-control" placeholder="e.g. crab, brunch, sides" autocomplete="off" />
             <label for="dishServiceSelect">Menu service</label>
             <select id="dishServiceSelect" class="select-control"><option value="">Any service</option>${DISH_SERVICES.map(service=>`<option value="${service}">${service}</option>`).join('')}</select>
             <label class="switch-row"><input id="dishMatchesOnly" type="checkbox" /> <span>Only dishes with matching drinks</span></label>
@@ -577,7 +577,7 @@ function renderShell() {
 
 function dishOptionsMarkup(){
   return [{id:'',name:'Any dish'},...state.food].map(dish=>{
-    const label=dish.name+(dish.service==='Brunch'?' · Brunch':'');
+    const label=dish.name+(dish.menuSection?' · '+dish.menuSection:dish.service==='Brunch'?' · Brunch':'');
     return `<option value="${escapeAttribute(dish.id)}" data-base-label="${escapeAttribute(label)}">${escapeHtml(label)}</option>`;
   }).join('');
 }
@@ -1536,7 +1536,7 @@ function renderLibrary() {
   const dish = state.food.find((item) => item.id === state.dish);
   const dishDetail = document.querySelector('#selectedDish');
   dishDetail.hidden = !dish;
-  dishDetail.innerHTML = dish ? `<strong>${escapeHtml(dish.name)}</strong>${legacyDishNotice(dish)}<p>${escapeHtml(dish.components)}</p><small>${escapeHtml(dish.service)} · Menu checked ${escapeHtml(dish.checkedAt)} · ${dishSuggestionCount(dish.id)} in full library</small>` : '';
+  dishDetail.innerHTML = dish ? `<strong>${escapeHtml(dish.name)}</strong>${legacyDishNotice(dish)}<p>${escapeHtml(dish.components)}</p><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · Menu checked ${escapeHtml(dish.checkedAt)} · ${dishSuggestionCount(dish.id)} in full library</small>` : '';
   const pairingReturn=document.querySelector('[data-action="return-pairing-profile"]');
   const origin=explorationReturnEntry();
   pairingReturn.hidden=!origin;
@@ -2533,7 +2533,7 @@ function renderDishLookup() {
   if (count.textContent !== summary) count.textContent = summary;
   const markup = visible.map(dish=>{
     const alias=dishSearchAlias(dish,field.value);
-    return `<button type="button" class="dish-lookup-choice" data-action="choose-dish" data-dish="${escapeAttribute(dish.id)}" aria-pressed="${state.dish===dish.id}"><strong>${escapeHtml(dish.name)}</strong>${alias?`<small>Recorded alias: ${escapeHtml(alias)}</small>`:''}<span>${escapeHtml(dish.components)}</span><small>${escapeHtml(dish.service)} · ${selectionDishCounts.get(dish.id)||0} in your selection · ${dishSuggestionCount(dish.id)} overall</small></button>`;
+    return `<button type="button" class="dish-lookup-choice" data-action="choose-dish" data-dish="${escapeAttribute(dish.id)}" aria-pressed="${state.dish===dish.id}"><strong>${escapeHtml(dish.name)}</strong>${alias?`<small>Recorded alias: ${escapeHtml(alias)}</small>`:''}<span>${escapeHtml(dish.components)}</span><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · ${selectionDishCounts.get(dish.id)||0} in your selection · ${dishSuggestionCount(dish.id)} overall</small></button>`;
   }).join('');
   // Avoid replacing the focused row on a redraw that changes no dish content.
   if (renderedDishLookupMarkup !== markup) {
@@ -4473,11 +4473,14 @@ function cardTags(entry) {
 
 function emptyState(counts,strengthCounts=new Map(),tastingCounts=new Map(),dishCounts=new Map()) {
   const selectedDish=state.food.find(dish=>dish.id===state.dish);
-  if(selectedDish && !(facets.dishCounts.get(selectedDish.id)||0))return `<div class="empty-state">
+  if(selectedDish && !(facets.dishCounts.get(selectedDish.id)||0)){
+    const withoutDishCount=!state.pendingDish&&!state.foodUnavailable?dishCounts.get('')||0:0;
+    return `<div class="empty-state">
     <span>${icon('search')}</span><h2>No reviewed pairings for ${escapeHtml(selectedDish.name)}</h2>
     <p>This dish is listed in the menu, but the library has no reviewed drink suggestions for it yet.</p>
-    <button class="button" data-action="remove-filter" data-filter="dish">Clear dish filter</button>
+    ${withoutDishCount?`<button class="button" data-action="clear-dish-only">Clear dish only (${withoutDishCount})</button>`:'<button class="button" data-action="remove-filter" data-filter="dish">Clear dish filter</button>'}
   </div>`;
+  }
   const isEmptyCollection = state.scope === 'favorites' ? state.favorites.size === 0 : state.scope === 'recent' ? state.recent.length === 0 : false;
   const group = state.scope==='favorites' ? activeSavedGroup() : null;
   const training=state.trainingOnly;

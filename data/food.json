@@ -1020,6 +1020,99 @@
       "sourceUrl": "https://voodoobayou.com/menu/",
       "checkedAt": "2026-12-25",
       "status": "listed"
+    },
+    {
+      "id": "tasso-ham-mac-cheese",
+      "name": "Tasso Ham Mac & Cheese",
+      "components": "Lunch uses the shorter Tasso Mac & Cheese name. Dinner menu identifies ham and marks pork; other ingredients not specified.",
+      "service": "Lunch / Dinner",
+      "menuSection": "Sides",
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "addedAt": "2026-12-25",
+      "aliases": [
+        "Tasso Mac & Cheese"
+      ],
+      "note": "Distinct from historical Stuffed Mac & Cheese (mac); historical ID and redirect remain unchanged."
+    },
+    {
+      "id": "crawfish-cornbread-stuffing",
+      "name": "Crawfish-Cornbread Stuffing",
+      "components": "Named stuffing; additional ingredients and preparation not specified.",
+      "service": "Lunch / Dinner",
+      "menuSection": "Sides",
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "addedAt": "2026-12-25"
+    },
+    {
+      "id": "smokey-collards",
+      "name": "Smokey Collards",
+      "components": "Menu marks this side as containing pork at lunch and dinner; other ingredients not specified.",
+      "service": "Lunch / Dinner",
+      "menuSection": "Sides",
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "addedAt": "2026-12-25"
+    },
+    {
+      "id": "scalloped-potatoes",
+      "name": "Scalloped Potatoes",
+      "components": "Listed by name; preparation and additional ingredients not specified.",
+      "service": "Lunch / Dinner",
+      "menuSection": "Sides",
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "addedAt": "2026-12-25"
+    },
+    {
+      "id": "braised-green-beans",
+      "name": "Braised Green Beans",
+      "components": "Standalone side listed by name; other ingredients not specified.",
+      "service": "Lunch / Dinner",
+      "menuSection": "Sides",
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "addedAt": "2026-12-25",
+      "note": "Pork marker occurs on the Redfish plate description, not on the standalone side line. No standalone recipe or dietary clearance inferred."
+    },
+    {
+      "id": "cajun-waffle-fries",
+      "name": "Cajun Waffle Fries",
+      "components": "Listed by name; seasoning details and preparation not specified.",
+      "service": "Lunch / Dinner",
+      "menuSection": "Sides",
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "addedAt": "2026-12-25"
+    },
+    {
+      "id": "red-beans-rice",
+      "name": "Red Beans & Rice",
+      "components": "Menu marks this side as containing pork at lunch and dinner; other ingredients not specified.",
+      "service": "Lunch / Dinner",
+      "menuSection": "Sides",
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "addedAt": "2026-12-25"
+    },
+    {
+      "id": "charred-broccolini-cauliflower",
+      "name": "Charred Broccolini & Cauliflower",
+      "components": "Pecan romesco, Parmesan, pepitas and extra-virgin olive oil.",
+      "service": "Lunch / Dinner",
+      "menuSection": "Sides",
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "addedAt": "2026-12-25"
     }
   ]
 }
