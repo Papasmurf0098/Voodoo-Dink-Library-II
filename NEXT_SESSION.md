@@ -1,5 +1,10 @@
 # Voodoo Drink Library II · recursive improvement checkpoint
 
+## Candidate cycle 109 · December 24
+
+PR #40 merged main 71625f1d15826030994d271f6b48d91b3cbc6c91, exact 108 tree 3b9bf532d0721e5a3c1aab69a8c54d7af8e28cf5, 417 local tests and CI51705305564 Node22/24 success. Actual 320×568 cycle106 rechecked: 17px Menu link under compare-menu-warning and 20px Voodoo Bayou live menu link under source-history .source-links. Scope both anchors to 44px flexible wrapped targets; profile source row padding reduced 14→4px, preserving vertical density. No link URL/source edits. Red→green CSS regression, 418/418 full gate, 44 release hashes, identical catalog copies and clean diff; release af894490185a92e046713ef3. Publish after verifying 108 Pages, then actual 320px menu section selector and target remeasure.
+
+
 ## Candidate cycle 108 · December 24
 
 Cycle107 committed 2e0d5c2 (413/413). Optional Cocktail menu section Refine selector integrates six dated section labels and exact prospective counts (one existing filter traversal), shared URL round-trip, visible clear chip, scope/search/food/strength/training/Saved intersections, and current selection/profile return. Noncocktail families hide the selector when no section filter active; explicit active section remains removable. 30 listed profiles/38 associations; after-dinner 5, brunch 7, happy-hour 8, frozen 2, spirit-forward 4, cocktails 12. Four red→green/coverage tests; initial 416/417 detected shared Service brief CSS class in filter help text, corrected scoped class without modifying old test. Complete 417/417, 44 release hashes, identical catalogs and clean diff; release 6e262c6c03e804d76539b7dd. Publish cycles107–108, verify actual mobile native options/counts, profile source date, exact route return and no overflow. Further narrow QA: measured two short comparison anchors (17/20px) in cycle106; identify exact visible controls before changing, avoid global effects.

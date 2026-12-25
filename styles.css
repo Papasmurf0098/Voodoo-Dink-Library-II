@@ -917,3 +917,9 @@ body { background-color: var(--obsidian); }
 .service-menu-sections { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; }
 .service-menu-sections > p { flex:1 1 180px; margin:4px 0; }
 .service-menu-sections > a { display:inline-flex; align-items:center; min-height:44px; max-width:100%; overflow-wrap:anywhere; }
+
+/* Keep the two measured narrow evidence links tappable, without making the
+   existing source ledger rows needlessly taller or changing other link lists. */
+#compareIngredientRow .compare-menu-warning a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; overflow-wrap: anywhere; }
+.profile-scroll .source-links a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; overflow-wrap: anywhere; }
+.profile-scroll .source-links li { padding: 4px 0; }

@@ -1,5 +1,10 @@
 # Voodoo Drink Library · measured development scorecard
 
+## Cycle 109
+
+Actual 320×568 desktop Chrome: comparison warning menu link 47.6×17 and source-history venue menu link 189.1×20. Candidate CSS sets scoped 44px minimum and wrapped width; original source row padding 14→4px to preserve density. 418/418 full checks. Actual postdeployment dimensions pending.
+
+
 ## Cycles 107–108
 
 Six new source-scoped menu-section filters, 30 distinct cocktail profiles and 38 source affiliations, with exact prospective result counts. Intersection verification across 11 heterogeneous selections included family, query, menu status, strength, dish, tasting and Saved restrictions; profile return and clear preserve collection context. 417/417 full checks, 44 assets, no changed catalog data or claimed real behavior.
