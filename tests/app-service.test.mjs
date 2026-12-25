@@ -2175,3 +2175,27 @@ test('product notes return directly to the exact original training field and lin
     assert.equal(menuOnly.$('[data-product-note="angostura-aromatic-bitters"] [data-training-note]'),null);
   }finally{menuOnly.close();}
 });
+
+test('dated supplementary tastings remain visibly separate from the existing catalog and link the exact independent review',async()=>{
+  const cases=[
+    ['licor-43-original',/2012.*historical/i,/syrup.*vanilla.*toffee.*cocoa/is,'https://www.diffordsguide.com/beer-wine-spirits/1632/licor-43-original'],
+    ['stgermain-elderflower-liqueur',/2023.*sample/i,/lychee.*syrup.*gooseberry/is,'https://www.diffordsguide.com/beer-wine-spirits/182/st-germain-elderflower-liqueur'],
+    ['amaro-nonino-quintessentia',/March 2026.*sample date not stated/i,/apricot.*caramel.*gentian/is,'https://www.diffordsguide.com/beer-wine-spirits/6682/amaro-nonino-quintessentia'],
+  ];
+  for(const [id,date,notes,url] of cases){
+    const ui=await mount('?drink='+id);
+    try{
+      const supplemental=ui.$('#profileTasting [data-independent-tasting]');
+      assert.ok(supplemental,id);
+      assert.match(supplemental.textContent,date);
+      assert.match(supplemental.textContent,notes);
+      assert.match(supplemental.textContent,/not.*venue bottle/i);
+      assert.equal(supplemental.querySelector('a').href,url);
+      assert.match(supplemental.querySelector('a').getAttribute('aria-label'),/Difford.*review/i);
+      assert.ok(ui.$('#profileTasting .tasting-prose'),'existing catalog stages remain');
+      assert.equal(ui.$('#profileIngredientNotes [data-independent-tasting]'),null);
+    }finally{ui.close();}
+  }
+  const unrelated=await mount('?drink=gray-whale-gin');
+  try{assert.equal(unrelated.$('[data-independent-tasting]'),null);}finally{unrelated.close();}
+});

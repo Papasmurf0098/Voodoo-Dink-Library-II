@@ -955,3 +955,10 @@ body { background-color: var(--obsidian); }
 /* An exact source line keeps its original reading size while providing a link. */
 .training-inline-product-note { font: inherit; min-height: 44px; }
 .training-inline-library-reference { display: inline-block; }
+
+/* Source-specific tasting observations belong with the reader's existing
+   tasting stages, not in a new menu or in the audited catalog filters. */
+.tasting-reference-note { margin-block: 1.25rem 0; padding-block-start: 1rem; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.tasting-reference-note h3 { margin: 0 0 .5rem; font-size: 1rem; color: var(--gold); }
+.tasting-reference-note p { margin: .45rem 0; font-size: .9375rem; }
+.tasting-reference-note .service-scope { font-size: .8125rem; }

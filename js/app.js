@@ -2,7 +2,7 @@ import { loadCatalog, loadFood } from './data.js';
 import { getBuildSheet, getRecipeContrast, getSupplementalIngredientNotes, buildSupplementalRecipeReferences, getIngredientTermNotes, getTrainingTechniqueNotes, getTermStudyCards, getProductStudyCards, getConsolidatedProductNote, supplementalTrainingEvidenceLabel } from './build-sheets.js';
 import { getStyleGuides, getStyleStudyCards, getWhiskeyLabelTerms, STYLE_GUIDES_CHECKED_AT } from './style-guides.js';
 import { pairingGuidance, pairingExamples } from './pairing-guidance.js';
-import { partitionSources, accessStatusLabel, reviewStatusLabel } from './provenance.js';
+import { partitionSources, accessStatusLabel, reviewStatusLabel, getIndependentTastingReference } from './provenance.js';
 import { FILTER_DEFAULTS, readRoute, routeUrl, profileUrl, resolveDishRoute } from './route.js';
 import {
   FAMILY_ORDER,
@@ -3002,6 +3002,18 @@ function tastingEvidenceScopeMarkup(context) {
   return context?`<p class="tasting-evidence-scope"><strong>${escapeHtml(context.label)}</strong>${context.scope?' · '+escapeHtml(context.scope):''}</p>`:'';
 }
 
+function independentTastingMarkup(entry) {
+  const reference=getIndependentTastingReference(entry);
+  if(!reference)return '';
+  return `<aside class="tasting-reference-note" data-independent-tasting aria-label="Additional independent tasting reference">
+    <h3>Additional independent tasting</h3>
+    <p class="service-scope">Difford’s Guide · ${escapeHtml(reference.dateLabel)}</p>
+    ${reference.rows.map(row=>`<p><strong>${escapeHtml(row.stage)}:</strong> ${escapeHtml(row.line)}</p>`).join('')}
+    <p class="service-scope">Reference tasting only, not confirmation of the current venue bottle. Checked ${reference.checkedAt}.</p>
+    <a class="training-source-link" href="${escapeAttribute(reference.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Difford’s Guide independent tasting review for ${escapeAttribute(entry.name)} (opens in new tab)">Read the tasting review ↗</a>
+  </aside>`;
+}
+
 function tastingMarkup(entry) {
   const aroma = entry.tasting?.aroma || [];
   const flavor = entry.tasting?.flavor || [];
@@ -3018,6 +3030,7 @@ function tastingMarkup(entry) {
         ${entry.tasting?.body ? `<div><small>${label('Body')}</small><p>${escapeHtml(entry.tasting.body)}</p></div>` : ''}
         ${entry.tasting?.finish ? `<div><small>${label('Finish')}</small><p>${escapeHtml(entry.tasting.finish)}</p></div>` : ''}
       </div>
+      ${independentTastingMarkup(entry)}
     </section>`;
 }
 

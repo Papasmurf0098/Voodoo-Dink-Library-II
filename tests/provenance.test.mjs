@@ -36,3 +36,26 @@ test('missing dates and linked-source limitations remain explicit instead of imp
   assert.match(reviewStatusLabel('source-checked-identity-unresolved'),/Identity unresolved/);
   assert.match(reviewStatusLabel('source-checked-partial-reference'),/Partial reference/);
 });
+
+test('additional independent tasting references are exact identity-guarded and keep review date separate from sample date',async()=>{
+  const {getIndependentTastingReference}=await import('../js/provenance.js');
+  const cases=[
+    [{id:'licor-43-original',name:'Licor 43 Original',family:'Spirit'},'2012','https://www.diffordsguide.com/beer-wine-spirits/1632/licor-43-original'],
+    [{id:'stgermain-elderflower-liqueur',name:'St‑Germain Elderflower Liqueur',family:'Spirit'},'2023','https://www.diffordsguide.com/beer-wine-spirits/182/st-germain-elderflower-liqueur'],
+    [{id:'amaro-nonino-quintessentia',name:'Amaro Nonino Quintessentia',family:'Spirit'},null,'https://www.diffordsguide.com/beer-wine-spirits/6682/amaro-nonino-quintessentia'],
+  ];
+  for(const [entry,year,url] of cases){
+    const ref=getIndependentTastingReference(entry);
+    assert.ok(ref,entry.id);
+    assert.equal(ref.sampleYear,year);
+    assert.equal(ref.sourceUrl,url);
+    assert.equal(ref.checkedAt,'2026-12-24');
+    assert.ok(ref.rows.some(row=>row.stage==='Finish'));
+    assert.equal(getIndependentTastingReference({...entry,name:'Different expression'}),null);
+    assert.equal(getIndependentTastingReference({...entry,family:'Cocktail'}),null);
+  }
+  const nonino=getIndependentTastingReference(cases[2][0]);
+  assert.equal(nonino.updatedAt,'2026-03-02');
+  assert.equal(nonino.rows.some(row=>row.stage==='Texture'),false,'review does not establish texture');
+  assert.equal(getIndependentTastingReference({id:'licor-43-original',name:'Licor 43 Original',family:'Spirit',duplicateOf:'other'}),null);
+});

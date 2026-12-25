@@ -1,8 +1,18 @@
 # Voodoo Drink Library · measured development scorecard
 
+## Cycle 137
+
+Three exact alternate-name queries (Cuarenta Y Tres, its liqueur form, Saint Germain) baseline zero ordinary/comparison matches; candidate 3/3 canonical first, exact independent-review label and zero original-training field matches. Full local 462/462. User time not measured.
+
+
+## Cycle 136
+
+Three added independent tasting reference sections (two dated samples and one publication-update date only) supply nine attributed stage/texture/finish lines. Zero new catalog IDs, changes to audited catalog tasting, recipes, pairing links, strength, search filters or study answers. Candidate exact identity guarding and three profile DOM tests pass; full local suite 461/461.
+
+
 ## Cycles 132–135
 
-Actual release128 baseline 320×568 root16→32: Pimp Chalice title28→28px, preview16→16, category/family/meta/ABV12→12, search excerpt13→13, pairing14→14, ABV qualifier11→11. Candidate equivalent rem values and relative footer capacity, no normal-size font increase. Actual after pending. Baseline 17 source-mapped library references in 14 original sheets require scanning a separate list; candidate 17 directly on original lines, duplicate list removed. Baseline 21 ingredient-only original ingredient lines cannot open their particular note directly; candidate 21 exact direct links plus existing one presentation link. All 22 original-note associations now have a reciprocal field-scoped return to the exact source line. 38 newly inline source links and 22 return links, zero new products or recipe data. Exact original text including source typos preserved; user time not measured. Initial full suite 458/459 exposed grouped disclosure ordering regression; moved the existing grouped action above the exact lines, retaining its first focus/activation and all new exact links. Four targeted old/new tests passed; full recheck 459/459.
+Actual release128 baseline 320×568 root16→32: Pimp Chalice title28→28px, preview16→16, category/family/meta/ABV12→12, search excerpt13→13, pairing14→14, ABV qualifier11→11. Candidate equivalent rem values and relative footer capacity, no normal-size font increase. Actual after release135 at 320×568 root16→32: title28→56, preview16→32, family/category/meta/ABV12→24, context & excerpt13→26, pairing14→28, qualifier11→22; footer row→column, zero measured horizontal overflow/short targets at 200%. Compact normal title21px and preview16px, clipped52.8px/79px scroll; enlarged title42px and preview32px, full316.8px/317px scroll, footer row→column, zero measured issues/effective short targets; restored comfortable mode. Baseline 17 source-mapped library references in 14 original sheets require scanning a separate list; candidate 17 directly on original lines, duplicate list removed. Baseline 21 ingredient-only original ingredient lines cannot open their particular note directly; candidate 21 exact direct links plus existing one presentation link. All 22 original-note associations now have a reciprocal field-scoped return to the exact source line. 38 newly inline source links and 22 return links, zero new products or recipe data. Exact original text including source typos preserved; user time not measured. Initial full suite 458/459 exposed grouped disclosure ordering regression; moved the existing grouped action above the exact lines, retaining its first focus/activation and all new exact links. Four targeted old/new tests passed; full recheck 459/459. Exhaustive one-off synthetic DOM check: all 25 sheets, 237 exact source lines, 17 canonical links, 22 note jumps, 22 original-line returns. Actual 320/200 p27 exact link 203×112.375 at 32px, opens Gray Whale, Previous restores line; 390/200 p2 Hoodoo note and exact source return correctly focus both destinations. Both measured zero overflow/short targets; actual native device not tested.
 
 
 ## Cycles 129–131

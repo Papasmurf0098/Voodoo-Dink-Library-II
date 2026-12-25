@@ -1016,3 +1016,18 @@ test('explicit menu Silver names locate the reviewed blanco references without a
   assert.deepEqual(find('fortaleza-blanco').research,original.research);
   assert.equal(filterCatalog(entries,{...base,query:'Forteleza Still Strength'}).length,0);
 });
+
+test('documented independent-review alternate product names stay distinct from menu and training spellings',async()=>{
+  const {searchMatchExcerpts,searchComparison}=await import('../js/catalog.js');
+  for(const [query,id] of [
+    ['Cuarenta Y Tres','licor-43-original'],['Cuarenta Y Tres liqueur','licor-43-original'],
+    ['Saint Germain','stgermain-elderflower-liqueur'],
+  ]){
+    const result=sortCatalog(filterCatalog(entries,{...base,query}),'relevance',query);
+    assert.equal(result[0]?.id,id,query);
+    assert.equal(searchComparison(entries,'',query)[0]?.id,id,query);
+    assert.equal(searchMatchExcerpts(find(id),query)[0].field,'Alternate name · independent review');
+    assert.equal(filterCatalog(entries,{...base,query,trainingOnly:true,trainingField:'ingredients'}).length,0,query);
+  }
+  assert.equal(searchMatchExcerpts(find('licor-43-original'),'Liquor 43')[0].field,'Menu / original training spelling · p16');
+});
