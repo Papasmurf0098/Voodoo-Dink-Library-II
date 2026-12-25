@@ -84,10 +84,11 @@ test('supplemental ingredient notes are exact source-scoped references, not cata
   const entries=JSON.parse(readFileSync(new URL('../data/drinks.json',import.meta.url),'utf8')).entries;
   const get=id=>entries.find(e=>e.id===id);
   const all=entries.flatMap(e=>getSupplementalIngredientNotes(e));
-  assert.equal(new Set(all.map(n=>n.product.id)).size,10);
-  assert.equal(all.length,13);
-  assert.equal(all.filter(n=>n.catalogLine).length,5);
-  assert.equal(all.filter(n=>n.trainingLine).length,13);
+  assert.equal(new Set(all.map(n=>n.product.id)).size,15);
+  assert.equal(new Set(all.map(n=>n.recipeId)).size,12);
+  assert.equal(all.length,19);
+  assert.equal(all.filter(n=>n.catalogLine).length,10);
+  assert.equal(all.filter(n=>n.trainingLine).length,19);
   for(const row of all){
     assert.match(row.product.sourceUrl,/^https:\/\//);
     assert.ok(row.product.notes.length);
@@ -108,4 +109,30 @@ test('supplemental ingredient notes are exact source-scoped references, not cata
   assert.equal(bully[0].catalogLine,null);
   assert.equal(getSupplementalIngredientNotes({...get('the-mixtress'),family:'Spirit'}).length,0);
   assert.equal(getSupplementalIngredientNotes(get('the-grinch')).length,0);
+});
+
+test('additional ingredient notes distinguish named products from generic brand and style mentions',async()=>{
+  const {getSupplementalIngredientNotes}=await import('../js/build-sheets.js');
+  const get=id=>entries.find(e=>e.id===id);
+  const rows=id=>getSupplementalIngredientNotes(get(id));
+  assert.equal(rows('verdita').length,4);
+  const americano=rows('verdita').find(n=>n.product.id==='cocchi-americano');
+  assert.match(americano.product.notes,/white wine/i);
+  assert.equal(americano.trainingLine,'.25 voz Cocchi Americano');
+  assert.equal(americano.catalogLine,'Cocchi Americano');
+  const munyon=rows('gris-gris-rita').find(n=>n.product.id==='munyons-paw-paw');
+  assert.equal(munyon.trainingLine,'.5 oz Munyons Paw Paw');
+  assert.equal(rows('jameoretto-sour').find(n=>n.product.id==='munyons-paw-paw').catalogLine,'Munyon’s Paw-Paw');
+  assert.match(munyon.product.sourceLabel,/May 2025/);
+  assert.match(munyon.product.additionalSource,/munyonspawpaw.com/);
+  const menta=rows('hooo-lawd').find(n=>n.product.id==='brancamenta');
+  assert.equal(menta.trainingLine,'1 oz Fernet Menta');
+  assert.equal(menta.catalogLine,'Brancamenta');
+  assert.match(menta.product.menuContext,/Fernet-Menta/);
+  const regans=rows('espresso-old-fashioned').find(n=>n.product.id==='regans-orange-bitters');
+  assert.equal(regans.catalogLine,null);
+  assert.equal(regans.trainingLine,'3 Drops Regans Orange Bitters');
+  assert.equal(rows('the-mixtress').some(n=>n.product.name.includes('Chinola')),false);
+  assert.equal(rows('pimp-chalice').length,0);
+  assert.equal(rows('breakfast-old-fashioned').length,0);
 });

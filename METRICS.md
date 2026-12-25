@@ -433,3 +433,9 @@ Actual prior 320×568 Chrome group client width 247px, height 96px in broad mode
 Baseline: 0 separate product-note disclosures for these missing names. Candidate: 10 sourced product notes available through 13 exact recipe/product associations across ten cocktail profiles; 13 original sheet excerpts and five exact recorded ingredient lines. One tap to reveal inside the existing Service brief, without another route, catalog entry, extra storage or source merge. Counts are verified by regression fixtures, not staff behavior or real-world effectiveness.
 
 Cycle 94: all ten relevant profiles expose two optional discovery paths (section chooser or one direct button under the original training ingredients). One button activation from an already open training build reveals/focuses notes; no new route. Synthetic focus verified, actual narrow-width rendering pending.
+
+PR #33 actual desktop Chrome 320×568: training Ingredients jump 223×67.6px, note section width239 and focused at top118.3px after activation; no measured overflow. Two new source links 17px tall; next refinement improves these targets. No physical-device or disconnected-network result.
+
+Cycle 95: 10→15 unique supplementary product notes, 13→19 exact recipe/product associations, 10→12 cocktail profiles with optional notes, 5→10 separately recorded ingredient lines. Original 237 training lines remain unchanged; counts reflect dataset not observed staff behavior.
+
+Cycle 96: existing actual source anchors measured 17px; new flexible targets specify min-height 44px and wrapping with safe new-tab links, separate reference labels and date. Actual after-measure pending.

@@ -325,6 +325,34 @@ const supplementalProducts = {
     notes:'Roasty walnut, dark chicory and espresso notes; sweet, rounded, medium-to-full body.',
     sourceUrl:'https://catheaddistillery.com/shop-spirits/hoodoo-chicory-liqueur/',sourceLabel:'Producer reference',
   },
+  'breckenridge-gin':{
+    name:'Breckenridge Gin',kind:'American-style gin',
+    notes:'Juniper leads, with lively citrus, gentle spice and floral aromas.',
+    sourceUrl:'https://www.breckenridgedistillery.com/spirits/breckenridge-gin/',sourceLabel:'Producer reference',
+  },
+  'cocchi-americano':{
+    name:'Cocchi Americano (white)',kind:'Aromatized aperitif wine',
+    notes:'Bitter and aromatic white wine; the producer lists gentian, wormwood, cinchona bark, bitter orange peel and elderflower among the botanicals. This is the standard Americano, not Cocchi Rosa.',
+    sourceUrl:'https://www.cocchi.it/en/wines/americano/',sourceLabel:'Producer ingredients and style',
+  },
+  'munyons-paw-paw':{
+    name:'Munyon’s Paw-Paw',kind:'Florida aperitif liqueur',
+    notes:'A blind review describes grapefruit peel and pith with touches of peach and vanilla, lingering bitterness and a floral finish. The producer identifies paw-paw here as papaya, not the unrelated northern pawpaw.',
+    sourceUrl:'https://www.wineenthusiast.com/buying-guide/munyons-paw-paw-liqueur/',sourceLabel:'Independent blind review (May 2025)',
+    additionalSource:'https://munyonspawpaw.com/our-recipe/',
+  },
+  'brancamenta':{
+    name:'Brancamenta',kind:'Mint-accented herbal bitter liqueur',
+    notes:'A refreshing bitter herbal character with peppermint and spice; the maker identifies Piedmont peppermint oil among its ingredients. Distinct from Fernet-Branca.',
+    sourceUrl:'https://www.brancadistillerie.com/en/product/brancamenta-en/',sourceLabel:'Producer reference',
+    menuContext:'Retrieved menu lists Fernet-Menta under Aperitifs (December 24). This is a name-level reference, not confirmation of the actual bottle.',
+  },
+  'regans-orange-bitters':{
+    name:'Regans’ Orange Bitters No. 6',kind:'Cocktail seasoning bitters',
+    notes:'Orange and warm spice, with cardamom and coriander in the producer portfolio. The original line names Regans orange bitters; this describes the named reference seasoning, not the finished drink.',
+    sourceUrl:'https://sazerac.co.uk/portfolio/regans-bitter/',sourceLabel:'Producer portfolio',
+    additionalSource:'https://shop.buffalotracedistillery.com/products/regans-5oz-orange-bitters-no-6',
+  },
   'ancho-reyes-verde':{
     name:'Ancho Reyes Verde',kind:'Green poblano chile liqueur',
     notes:'The producer describes a fresh, bright chile character with warmth; made from green poblanos that are fire-roasted. No measured heat level.',
@@ -350,6 +378,12 @@ const supplementalIngredientRows = [
   ['verdita','carpano-bianco','Carpano Bianco',3,'.25 oz Carpano Bianco Vermouth'],
   ['espresso-old-fashioned','hoodoo-chicory',null,2,'.5 oz Hoodoo Chicory Liqueur'],
   ['snake-oil-saloon','ancho-reyes-verde',null,11,'0.50 oz Ancho Reyes Verde'],
+  ['verdita','breckenridge-gin','Breckenridge Gin',3,'1.5 oz Breckenridge Gin'],
+  ['verdita','cocchi-americano','Cocchi Americano',3,'.25 voz Cocchi Americano'],
+  ['gris-gris-rita','munyons-paw-paw','Munyon’s Paw-Paw',6,'.5 oz Munyons Paw Paw'],
+  ['jameoretto-sour','munyons-paw-paw','Munyon’s Paw-Paw',7,'.5 oz Munyons Paw Paw'],
+  ['hooo-lawd','brancamenta','Brancamenta',24,'1 oz Fernet Menta'],
+  ['espresso-old-fashioned','regans-orange-bitters',null,2,'3 Drops Regans Orange Bitters'],
 ];
 
 export function getSupplementalIngredientNotes(entry) {
