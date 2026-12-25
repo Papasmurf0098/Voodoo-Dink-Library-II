@@ -924,6 +924,14 @@ body { background-color: var(--obsidian); }
 /* A historical menu link may refer to a different dish, never a recipe alias. */
 .selected-dish .legacy-dish-note, .service-pairings .legacy-dish-note { display: block; color: var(--gold); font-size: .875rem; line-height: 1.45; margin: 6px 0; overflow-wrap: anywhere; }
 
+/* Dated, existing menu context remains separate from dish ingredients. */
+.dish-menu-context { margin: 8px 0 0; padding: 8px 0 0; border-top: 1px solid var(--line); min-width: 0; overflow-wrap: anywhere; }
+.dish-menu-context b { color: var(--gold); font-size: .875rem; }
+.dish-menu-context p { margin: 4px 0; font-size: .875rem; line-height: 1.45; overflow-wrap: anywhere; }
+.dish-menu-context small { font-size: .8125rem; }
+.dish-menu-context a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; color: var(--green); text-decoration: underline; font-size: .8125rem; overflow-wrap: anywhere; }
+.dish-lookup-choice .dish-menu-context-marker { color: var(--gold); }
+
 /* Optional ingredient-only product notes: no added controls on catalog cards. */
 .ingredient-product-notes > summary { min-height: 44px; display: list-item; align-content: center; padding: 7px 0; color: var(--gold); cursor: pointer; overflow-wrap: anywhere; }
 .ingredient-product-notes article { padding: 10px; min-width: 0; border: 1px solid var(--line); border-radius: 10px; overflow-wrap: anywhere; }
