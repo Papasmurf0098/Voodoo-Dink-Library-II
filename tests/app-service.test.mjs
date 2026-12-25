@@ -1592,3 +1592,43 @@ test('exact Blanche recipe versions can open their original build comparison dir
   const ui=await mount('?drink=fortunate-son');
   try{assert.equal(ui.$('[data-action="compare-recipe-version"]'),null);}finally{ui.close();}
 });
+
+test('Service brief shows source-dated overlapping cocktail menu sections without assigning historical recipes',async()=>{
+  const ui=await mount('?drink=frozen-bourbon-milk-punch');
+  try{
+    const sections=ui.$('#profileMenuSections');
+    assert.ok(sections);
+    assert.match(sections.textContent,/Frozen.*After-dinner.*Happy hour/s);
+    assert.match(sections.textContent,/2026-12-24/);
+    assert.match(sections.textContent,/not.*stock|not.*availability/i);
+    assert.match(sections.querySelector('a').href,/voodoobayou.com\/menu/);
+  }finally{ui.close();}
+  const old=await mount('?drink=blanche-devereaux-vol-2');
+  try{assert.equal(old.$('#profileMenuSections'),null);}finally{old.close();}
+});
+
+test('cocktail menu section filter scopes search, persists across profile return, and clears without losing explicit family',async()=>{
+  const ui=await mount('?family=Cocktail&menuSection=after-dinner');
+  try{
+    const select=ui.$('#menuSectionSelect');
+    assert.ok(select);
+    assert.equal(select.value,'after-dinner');
+    assert.equal(ui.$('#resultCount').textContent,'5 profiles');
+    const ids=[...ui.win.document.querySelectorAll('.catalog-card')].map(e=>e.dataset.cardId);
+    assert.equal(ids.length,5);
+    assert.ok(ids.includes('hooo-lawd')&&ids.includes('frozen-bourbon-milk-punch'));
+    assert.ok(ui.$('[data-filter="menuSection"]'));
+    ui.click('.card-open[data-drink-id="hooo-lawd"]');
+    ui.click('.profile-back');
+    await until(()=>ui.$('#profileLayer').getAttribute('aria-hidden')==='true');
+    assert.equal(select.value,'after-dinner');
+    assert.equal(new URL(ui.win.location.href).searchParams.get('menuSection'),'after-dinner');
+    select.value='brunch';select.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
+    assert.equal(ui.$('#resultCount').textContent,'7 profiles');
+    ui.click('[data-filter="menuSection"]');
+    assert.equal(select.value,'');
+    assert.equal(ui.$('#resultCount').textContent,'34 profiles');
+    assert.equal(new URL(ui.win.location.href).searchParams.get('family'),'Cocktail');
+    assert.equal(new URL(ui.win.location.href).searchParams.has('menuSection'),false);
+  }finally{ui.close();}
+});

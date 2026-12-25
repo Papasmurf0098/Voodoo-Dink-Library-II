@@ -1,5 +1,10 @@
 # Voodoo Drink Library II
 
+## Current menu-section discovery candidate (107–108)
+
+All 30 named menu-listed cocktail profiles have dated section placement from the retrieved venue menu, with 38 memberships in six overlapping sections. Optional Refine → Cocktail menu section predicts counts with the existing selection, and the Service brief identifies sections and source; no live stock, prices or service hours are inferred. 417 automated tests and 44 release hashes pass locally. [Release notes](RELEASE_NOTES.md) record deployment separately.
+
+
 ## Current improvement candidate (104–106)
 
 Standard Corazón Reposado is a separate educational ingredient reference for the exact Blanche Vol. 2 and Vol. 3 sources, distinct from the canonical Blanco profile. Search and reciprocal product notes label recorded menu status; one-step original version comparison in the Service brief preserves each source and explicit warning. Full local validation: 411/411 tests, 44 release hashes, unchanged matching beverage catalogs. See [release notes](RELEASE_NOTES.md) for deployment gate.

@@ -121,3 +121,11 @@ test('reference ABV range round trips without leaking into single profile links'
     assert.equal(profileUrl('https://example.com/library/?strength='+key,'verdita'),'https://example.com/library/?drink=verdita');
   }
 });
+
+test('cocktail menu section is validated, shareable for collection and omitted from profile links',()=>{
+  const state=readRoute('?menuSection=after-dinner&family=Cocktail',entries,food);
+  assert.equal(state.menuSection,'after-dinner');
+  assert.equal(routeUrl('/library/',state),'/library/?family=Cocktail&menuSection=after-dinner');
+  assert.equal(readRoute('?menuSection=unknown',entries,food).menuSection,'');
+  assert.equal(profileUrl('https://example.com/library/?menuSection=after-dinner','the-big-lebowski'),'https://example.com/library/?drink=the-big-lebowski');
+});

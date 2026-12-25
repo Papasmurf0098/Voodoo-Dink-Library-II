@@ -1,6 +1,32 @@
 import './data-schema.js';
 import { getBuildSheet } from './build-sheets.js';
 
+// Exact named cocktail placements on the retrieved venue menu. The brunch
+// entries combine its Brunch Cocktails, Bottomless and Bubbles subsections;
+// happy hour combines both named cocktail headings. No timing/price or stock
+// inference, and no generic brand or bucket-to-single-product mapping.
+export const COCKTAIL_MENU_SECTIONS_CHECKED_AT='2026-12-24';
+export const COCKTAIL_MENU_SECTIONS=Object.freeze({
+  cocktails:'Cocktails',
+  'spirit-forward':'Spirit forward',
+  frozen:'Frozen cocktails',
+  brunch:'Brunch cocktails and bubbles',
+  'after-dinner':'After-dinner drinks',
+  'happy-hour':'Happy hour cocktails',
+});
+const MENU_SECTION_IDS={
+  cocktails:['black-magic-lemonade','saint-vallencourt','verdita','gris-gris-rita','jameoretto-sour','snake-oil-saloon','blanche-devereaux-vol-3','lavender-love','bourbon-peach-tea','turbo-lover-espresso-martini','the-mixtress','the-grinch'],
+  'spirit-forward':['voodoo-smoked-old-fashioned','espresso-old-fashioned','fortunate-son','blantons-private-barrel-old-fashioned'],
+  frozen:['frozen-bourbon-milk-punch','frozen-hurricane'],
+  brunch:['shakeys-cajun-bloody-mary','breakfast-old-fashioned','bottomless-mimosa','boujie-mimosa','endless-bloody-mary','bellini','aperol-spritz'],
+  'after-dinner':['frozen-bourbon-milk-punch','turbo-lover-espresso-martini','the-big-lebowski','grasshopper','hooo-lawd'],
+  'happy-hour':['black-magic-lemonade','frozen-hurricane','snake-oil-saloon','frozen-bourbon-milk-punch','happy-hour-margarita','voodoo-smoked-old-fashioned','house-old-fashioned','fortunate-son'],
+};
+export function getCocktailMenuSections(entry) {
+  if(entry?.family!=='Cocktail'||entry.menu?.status!=='listed'||entry.duplicateOf)return [];
+  return Object.keys(COCKTAIL_MENU_SECTIONS).filter(key=>MENU_SECTION_IDS[key].includes(entry.id));
+}
+
 export const TRAINING_FIELDS = Object.freeze({ingredients:'Ingredients',build:'Build / batch',ice:'Ice / method',presentation:'Glass / garnish'});
 export const TASTING_STAGES = Object.freeze(['Palate','Aroma','Body','Finish']);
 export const DEFAULT_SORT = 'relevance';
@@ -477,13 +503,16 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
     if (!dishMatches && (!navigationCounts?.dishes || !familyMatches || !categoryMatches)) return false;
     if (state.flavor && !entry._flavors.includes(state.flavor)) return false;
     if (state.menu && entry.menu?.status !== state.menu) return false;
+    const sectionKeys=(state.menuSection||navigationCounts?.menuSections)?getCocktailMenuSections(entry):[];
+    const sectionMatches=!state.menuSection||sectionKeys.includes(state.menuSection);
+    if(!sectionMatches&&(!navigationCounts?.menuSections||!familyMatches||!categoryMatches||!dishMatches))return false;
     const strengthMatches=matchesStrengthScope(entry.strength,state.strengthScope);
     // Strength options predict the active selection ignoring just strength.
     // Ineligible strength still cannot enter dish or tasting-stage counts.
     if(!strengthMatches&&(!navigationCounts?.strengths||!familyMatches||!categoryMatches||!dishMatches))return false;
     // Separate name results obey all current recipe filters but not the
     // original text query; never add them to the ordinary profile counts.
-    if(navigationCounts?.supplementalCandidates?.has(entry.id)&&familyMatches&&categoryMatches&&dishMatches&&strengthMatches&&
+    if(navigationCounts?.supplementalCandidates?.has(entry.id)&&familyMatches&&categoryMatches&&dishMatches&&strengthMatches&&sectionMatches&&
       !tasting&&(!state.trainingOnly||!field||field==='ingredients')&&!state.pendingDish)
       navigationCounts.supplementalEligible?.add(entry.id);
     if (ingredients) {
@@ -491,7 +520,7 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
     } else if (tasting) {
       // Predict the alternatives while ignoring only this stage selection.
       // All other filters, including a selected dish, still apply.
-      if (countStages && familyMatches && categoryMatches && dishMatches && strengthMatches) {
+      if (countStages && familyMatches && categoryMatches && dishMatches && strengthMatches && sectionMatches) {
         if (matchesWords(entry._tastingTokens)) add(countStages,'');
         for (const candidate of TASTING_STAGES) if(matchesWords(entry._tastingStageTokens?.[candidate])) add(countStages,candidate);
       }
@@ -504,6 +533,11 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
       const search = state.trainingOnly ? entry._trainingSearch : entry._search;
       if (terms.length && !terms.every((term) => search.includes(term))) return false;
     }
+    if(navigationCounts?.menuSections&&familyMatches&&categoryMatches&&dishMatches&&strengthMatches){
+      add(navigationCounts.menuSections,'');
+      for(const key of sectionKeys)add(navigationCounts.menuSections,key);
+    }
+    if(!sectionMatches)return false;
     if(navigationCounts?.strengths && familyMatches && categoryMatches && dishMatches){
       add(navigationCounts.strengths,'');
       add(navigationCounts.strengths,strengthScope(entry.strength));
