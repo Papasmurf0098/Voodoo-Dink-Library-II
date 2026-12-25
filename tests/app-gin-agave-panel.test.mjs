@@ -31,7 +31,7 @@ test('five new exact trade and gin panel references keep stage and sample identi
  assert.match(byId('don-julio-1942').tasting.body,/not separately established/i);
  const normalized=normalizeCatalog({entries:es});
  const state={family:'All',category:'All',scope:'all',query:'',favorites:new Set(),recent:[],confidence:'All',dish:'',flavor:'',menu:'',tastingOnly:true};
- for(const [stage,count] of [['Additional references',100],['Additional aroma',90],['Additional palate / texture',100],['Additional finish',85]])assert.equal(filterCatalog(normalized,{...state,tastingStage:stage}).length,count,stage);
+ for(const [stage,count] of [['Additional references',105],['Additional aroma',94],['Additional palate / texture',105],['Additional finish',89]])assert.equal(filterCatalog(normalized,{...state,tastingStage:stage}).length,count,stage);
  const plymouth=normalized.find(x=>x.id==='plymouth-gin');assert.deepEqual(tastingMatchLines(plymouth,'','Additional aroma'),[]);
  assert.deepEqual(tastingMatchLines(plymouth,'','Additional finish'),[]);
 });

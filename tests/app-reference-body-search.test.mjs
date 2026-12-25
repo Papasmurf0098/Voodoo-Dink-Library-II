@@ -10,9 +10,9 @@ const ids=q=>sortCatalog(filterCatalog(entries,{...s,query:q}),'relevance',q,s).
 test('additional exact texture rows match body, bodied and weight wording without changing claims or counting absent texture',()=>{
  const full=ids('full body');assert.equal(full.length,33);
  assert.deepEqual(full,ids('full bodied'));assert.deepEqual(full,ids('full weight'));
- const medium=ids('medium body');assert.equal(medium.length,28);
- assert.deepEqual(medium,ids('medium bodied'));assert.deepEqual(medium,ids('medium weight'));
- const all=ids('body');assert.equal(all.length,48);assert.deepEqual(all,ids('bodied'));assert.deepEqual(all,ids('weight'));
+ const medium=ids('medium body');assert.equal(medium.length,30);
+ assert.ok(medium.includes('taittinger'));assert.ok(medium.includes('santa-margherita'));assert.deepEqual(medium,ids('medium bodied'));assert.deepEqual(medium,ids('medium weight'));
+ const all=ids('body');assert.equal(all.length,50);assert.deepEqual(all,ids('bodied'));assert.deepEqual(all,ids('weight'));
  assert.ok(full.includes('titos-handmade-vodka'));assert.ok(full.includes('evan-williams-bottled-in-bond-100-proof'));assert.ok(full.includes('whistlepig-piggyback-6-year-rye'));
  assert.ok(!all.includes('teremana-blanco'));assert.ok(!all.includes('st-george-terroir-gin'));
  for(const id of full){

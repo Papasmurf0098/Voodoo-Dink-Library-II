@@ -49,6 +49,113 @@ export function reviewStatusLabel(status) {
 // they do not establish the current formulation or venue pour. No generic
 // brand or other expression may inherit the notes.
 const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
+  "laurent-perrier-brut-champagne": {
+    "family": "Wine",
+    "name": "Laurent-Perrier La Cuvee Brut Champagne NV",
+    "sampleYear": null,
+    "dateLabel": "October 4, 2024 tasting · La Cuvée Brut NV Champagne, 12%; disgorgement not stated",
+    "checkedAt": "2026-12-25",
+    "sourceName": "Falstaff · Peter Moser and panel",
+    "sourceUrl": "https://www.falstaff.com/en/wines/champagne-laurent-perrier-champagne-laurent-perrier-la-cuvee-brut-nv-1",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Slender impression with subtle acidity and gentle fruit sweetness."
+      },
+      {
+        "stage": "Aroma",
+        "line": "A faint tobacco edge, roasted touches, meadow herbs, nutty depth and mandarin peel."
+      },
+      {
+        "stage": "Finish",
+        "line": "Developed floral-honey aftertaste."
+      }
+    ]
+  },
+  "laurent-perrier-rose-brut": {
+    "family": "Wine",
+    "name": "Laurent-Perrier Cuvee Rose Brut Champagne NV",
+    "sampleYear": null,
+    "dateLabel": "June 12, 2026 tasting · Cuvée Rosé Brut NV Champagne, 12% listed; disgorgement not stated",
+    "checkedAt": "2026-12-25",
+    "sourceName": "Falstaff · Benjamin Herzog, Dominik Vombach, Peter Moser and panel",
+    "sourceUrl": "https://www.falstaff.com/en/wines/laurent-perrier-cuvee-rose",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Silky, juicy red-berry impression with delicate mineral character and fine structure."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Preserved cherries, wild berries, sponge cake and candied mandarin peel."
+      },
+      {
+        "stage": "Finish",
+        "line": "Persistent, delicate extract sweetness."
+      }
+    ]
+  },
+  "taittinger": {
+    "family": "Wine",
+    "name": "Taittinger Brut Reserve Champagne NV",
+    "sampleYear": null,
+    "dateLabel": "September 30, 2022 tasting · Brut Réserve NV Champagne, 12.5%; disgorgement not stated",
+    "checkedAt": "2026-12-25",
+    "sourceName": "Falstaff · Gerhild Burkhard, Anne Krebiehl MW, Peter Moser",
+    "sourceUrl": "https://www.falstaff.com/en/wines/champagne-taittinger-champagne-taittinger-reserve-brut-nv",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Medium body; balanced acidity with a mildly sweet impression."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Floral lime blossom, meadow herbs, citrus and pineapple."
+      },
+      {
+        "stage": "Finish",
+        "line": "Moderately long, with sweet apple lingering."
+      }
+    ]
+  },
+  "santa-margherita": {
+    "family": "Wine",
+    "name": "Santa Margherita Pinot Grigio",
+    "sampleYear": "2024",
+    "dateLabel": "June 2026 tasting · 2024 Valdadige Pinot Grigio, Canadian 1.5 L listing, 12.5%; sample format and venue vintage unconfirmed",
+    "checkedAt": "2026-12-25",
+    "sourceName": "Natalie MacLean community review · Deborah Podurgiel, certified sommelier",
+    "sourceUrl": "https://www.nataliemaclean.com/wine-reviews/santa-margherita-pinot-grigio-2024/357086",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Dry, medium body with a smooth texture; crisp lime peel, white floral notes, mineral accents and white pepper."
+      }
+    ]
+  },
+  "martin-ray": {
+    "family": "Wine",
+    "name": "Martin Ray Cabernet Sauvignon",
+    "sampleYear": "2023",
+    "dateLabel": "September 1, 2026 issue · 2023 Napa Valley Cabernet Sauvignon, 14.5%; actual tasting date and venue vintage unconfirmed",
+    "checkedAt": "2026-12-25",
+    "sourceName": "Wine Enthusiast · Elaine Chukan Brown",
+    "sourceUrl": "https://www.wineenthusiast.com/buying-guide/martin-ray-2023-cabernet-sauvignon-napa-valley/",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Ample flavor and lively tannins, balanced fruit, savor and earth, with cassis and dark cocoa."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Fennel flower, blackcurrant and cassis, dark chocolate and gunmetal."
+      },
+      {
+        "stage": "Finish",
+        "line": "Long and persistent; the dark fruit, herbal, cocoa and mineral impressions carry through."
+      }
+    ]
+  },
   "old-forester-house-bourbon": {
     "family": "Whiskey",
     "name": "Old Forester House Bourbon",
