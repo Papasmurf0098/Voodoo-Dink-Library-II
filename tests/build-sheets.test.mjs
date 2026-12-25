@@ -84,11 +84,11 @@ test('supplemental ingredient notes are exact source-scoped references, not cata
   const entries=JSON.parse(readFileSync(new URL('../data/drinks.json',import.meta.url),'utf8')).entries;
   const get=id=>entries.find(e=>e.id===id);
   const all=entries.flatMap(e=>getSupplementalIngredientNotes(e));
-  assert.equal(new Set(all.map(n=>n.product.id)).size,15);
+  assert.equal(new Set(all.map(n=>n.product.id)).size,14);
   assert.equal(new Set(all.map(n=>n.recipeId)).size,12);
-  assert.equal(all.length,19);
-  assert.equal(all.filter(n=>n.catalogLine).length,10);
-  assert.equal(all.filter(n=>n.trainingLine).length,19);
+  assert.equal(all.length,18);
+  assert.equal(all.filter(n=>n.catalogLine).length,9);
+  assert.equal(all.filter(n=>n.trainingLine).length,18);
   for(const row of all){
     assert.match(row.product.sourceUrl,/^https:\/\//);
     assert.ok(row.product.notes.length);
@@ -125,10 +125,12 @@ test('additional ingredient notes distinguish named products from generic brand 
   assert.equal(rows('jameoretto-sour').find(n=>n.product.id==='munyons-paw-paw').catalogLine,'Munyon’s Paw-Paw');
   assert.match(munyon.product.sourceLabel,/May 2025/);
   assert.match(munyon.product.additionalSource,/munyonspawpaw.com/);
-  const menta=rows('hooo-lawd').find(n=>n.product.id==='brancamenta');
-  assert.equal(menta.trainingLine,'1 oz Fernet Menta');
-  assert.equal(menta.catalogLine,'Brancamenta');
-  assert.match(menta.product.menuContext,/Fernet-Menta/);
+  const {getConsolidatedProductNote}=await import('../js/build-sheets.js');
+  assert.equal(rows('hooo-lawd').some(n=>n.product.id==='brancamenta'),false);
+  const menta=getConsolidatedProductNote(get('branca-menta'));
+  assert.match(menta.menuContext,/Fernet-Menta/);
+  assert.match(menta.sourceUrl,/brancamenta-en/);
+  assert.equal(getConsolidatedProductNote(get('fernet-branca')),null);
   const regans=rows('espresso-old-fashioned').find(n=>n.product.id==='regans-orange-bitters');
   assert.equal(regans.catalogLine,null);
   assert.equal(regans.trainingLine,'3 Drops Regans Orange Bitters');
@@ -140,7 +142,7 @@ test('additional ingredient notes distinguish named products from generic brand 
 test('shared supplemental ingredient references index only exact present recipe/product associations',async()=>{
   const {buildSupplementalRecipeReferences}=await import('../js/build-sheets.js');
   const groups=buildSupplementalRecipeReferences(entries);
-  assert.equal(groups.size,15);
+  assert.equal(groups.size,14);
   assert.equal([...groups.values()].reduce((n,rows)=>n+rows.length*(rows.length-1),0),10);
   const shared=[...groups].filter(([,rows])=>rows.length>1).map(([id,rows])=>[id,rows.length]);
   assert.deepEqual(shared.sort(),[['caffe-borghetti',3],['munyons-paw-paw',2],['tempus-fugit-cacao',2]]);
