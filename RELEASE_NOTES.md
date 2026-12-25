@@ -1,11 +1,18 @@
 # December 24, 2026 · cycle 103 (published)
 
+## Candidate cycles 119–121
+
+- Palate, aroma, body, finish and qualified strength now precede lengthy recipe comparisons in the ordinary comparison flow, while the original version jump still focuses the original build.
+- Added one named aromatic bitters reference in three exact cocktails. Breakfast Old Fashioned original p22 ingredients and Fortunate Son original p15 glass/garnish both print “2 Dashes Angostura Bitters”; private barrel menu-only, no mapped PDF. Standard aromatic bitters distinguished from orange/cocoa bitters and Amaro di ANGOSTURA; no venue bottle guarantee.
+- Product notes/search/recall respect the selected original field. Fortunate Son exact presentation line reveals its qualified product note in place, preserving original source text and separate build line. No new catalog record or change to the original PDFs and recipes.
+- 439/439 complete local automated checks, 44 exact release hashes, no catalog change; CI/Pages and mobile-width QA pending.
+
 ## Candidate cycles 116–118
 
 - Mark literal same wording in recorded ingredient lists, excluding missing lists, placeholder N/A and altered quantities or spelling. Keep full source text and the existing recipe/allergen cautions.
 - Mark exact identical original training lines only within the same field; never equate a garnish with an ingredient or infer the current recipe.
 - Actual 320×568 zero-profile product recall: two footer links were 32px high; native checkbox glyph was 17px inside a 191×44 label. Refine had five small glyphs, each within a 44px-high associated label. Enlarge footer links to 44px, prevent checkbox flex shrink and report label-covered vs genuinely short targets as separate metrics while retaining historical raw counts.
-- 435/435 complete automated checks, 44 exact release hashes, no catalog change; GitHub CI/Pages and actual post-deployment narrow QA pending.
+- 435/435 local and Node22/24 CI, [PR #45](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/45) verified Pages success and 13 byte-identical live paths. In actual 320×568 desktop Chrome practice and Refine effective short targets 2→0; both exact comparison examples have no measured overflow.
 
 ## Candidate cycles 113–114
 

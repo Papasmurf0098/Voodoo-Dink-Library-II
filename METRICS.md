@@ -1,8 +1,12 @@
 # Voodoo Drink Library · measured development scorecard
 
+## Cycles 119–121
+
+Ordinary comparison now shows the palate in its first comparison row (previously third for a cocktail, after recorded ingredients and aroma). Exactly 1 added named product note, 3 associations (2 original, 1 menu-only), leading to 19 distinct notes in 19 cocktails, 26 associations, 17 recorded lines, 22 original lines, 16 distinct original-training product cards. Original source field is explicit: Fortunate p15 glass/garnish vs Breakfast p22 ingredients; full producer-name search scoped to either field yields exactly one corresponding recipe reference/card and zero in ice. No actual user behavior measured.
+
 ## Cycles 116–118
 
-Actual pre-change 320×568 desktop Chrome: product-practice raw short controls 3, of which 1 was an associated 191×44 label and 2 footer anchors measured 68.2×32 and 127.7×32. Refine raw 7, of which 5 label-covered checkboxes (191–215px wide, ≥44px high), 2 anchors; no viewport overflow. Candidate footer minimum 44px, checkbox glyph retains 17px width, fixture now keeps raw height metric and reports effective width/height targets separately. Exact source matching: Blanche Vol. 3/2 recorded grapefruit and cinnamon (2 identical lines each; differing Corazón wording excluded), Big Lebowski/Hooo Lawd shared one exact original ingredient and one exact method; N/A is unmarked; matching text in different fields unmarked. Actual post-deployment remeasurement pending.
+Actual pre-change 320×568 desktop Chrome: product-practice raw short controls 3, of which 1 was an associated 191×44 label and 2 footer anchors measured 68.2×32 and 127.7×32. Refine raw 7, of which 5 label-covered checkboxes (191–215px wide, ≥44px high), 2 anchors; no viewport overflow. Candidate footer minimum 44px, checkbox glyph retains 17px width, fixture now keeps raw height metric and reports effective width/height targets separately. Exact source matching: Blanche Vol. 3/2 recorded grapefruit and cinnamon (2 identical lines each; differing Corazón wording excluded), Big Lebowski/Hooo Lawd shared one exact original ingredient and one exact method; N/A is unmarked; matching text in different fields unmarked. Actual 320×568 post-deployment practice raw 1, label-covered1, effective0; Refine raw5, label-covered5, effective0, all five labels ≥44px, footer links 68.2×44 and 127.7×44. Both tested original comparisons width243, zero overflow or short targets.
 
 ## Cycle 115
 

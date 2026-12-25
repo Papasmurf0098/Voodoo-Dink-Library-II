@@ -1374,7 +1374,7 @@ test('ingredient term explanations reuse existing note disclosure without produc
   try{
     const panel=ui.$('#profileIngredientNotes');
     assert.ok(panel);
-    assert.match(panel.querySelector('summary').textContent,/Ingredient terms.*1/);
+    assert.match(panel.querySelector('summary').textContent,/Ingredient product notes · 1 · 1 term/);
     panel.open=true;
     const orgeat=panel.querySelector('[data-ingredient-term="orgeat"]');
     assert.ok(orgeat);
@@ -1382,7 +1382,7 @@ test('ingredient term explanations reuse existing note disclosure without produc
     assert.match(orgeat.textContent,/allerg/i);
     assert.match(orgeat.textContent,/Recorded ingredient: orgeat/);
     assert.match(orgeat.textContent,/Original training page 15: 0.75 oz Almond Orgeat/);
-    assert.equal(panel.querySelectorAll('[data-product-note]').length,0);
+    assert.deepEqual([...panel.querySelectorAll('[data-product-note]')].map(note=>note.dataset.productNote),['angostura-aromatic-bitters']);
     assert.equal(ui.$('#profileIngredients [data-drink-id]'),null);
     ui.$('#profileTraining').open=true;
     ui.click('#profileTraining [data-profile-section="profileIngredientNotes"]');
@@ -1775,17 +1775,17 @@ test('product note practice uses exact selected references, independently pauses
   }finally{ui.close();}
   const all=await mount('?family=Cocktail');
   try{
-    assert.match(all.$('[data-action="study-start-products"]').textContent,/\(18\)/);
+    assert.match(all.$('[data-action="study-start-products"]').textContent,/\(19\)/);
     all.click('[data-action="study-start-products"]');
     const seen=new Set();
-    for(const length of [10,8]){
+    for(const length of [10,9]){
       for(let i=0;i<length;i++){
         const question=all.$('#studyQuestion').textContent;assert.equal(seen.has(question),false);seen.add(question);
         all.click('[data-action="study-reveal"]');all.click('[data-action="study-next"]');
       }
       if(length===10)all.click('[data-action="study-continue"]');
     }
-    assert.equal(seen.size,18);
+    assert.equal(seen.size,19);
     assert.equal(all.$('[data-action="study-continue"]'),null);
   }finally{all.close();}
   const home=await mount('');
@@ -1925,4 +1925,67 @@ test('identical training wording in different fields is never labelled as a shar
       assert.equal(target.querySelector('.compare-shared-wording'),null);
     }
   }finally{ui.close();}
+});
+
+test('ordinary drink comparison leads with palate and keeps strength ahead of long recipe references',async()=>{
+  const ui=await mount('?drink=the-big-lebowski');
+  try{
+    ui.click('#profileSections > summary');ui.click('[data-profile-section="profileCompare"]');
+    const input=ui.$('#compareSearch');input.value='Hooo Lawd';input.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    ui.click('[data-compare-id="hooo-lawd"]');
+    const rows=[...ui.$('#compareOutput').querySelectorAll('.compare-row')].map(row=>row.querySelector('h4').textContent);
+    assert.deepEqual(rows.slice(0,6),['Palate','Aroma','Body','Finish','Strength reference','Recorded ingredients']);
+    assert.deepEqual(rows.slice(6),['Food pairing suggestions','Evidence and availability']);
+    assert.ok(ui.$('#compareTraining'));
+    assert.equal(ui.$('#compareTraining').open,false);
+    assert.equal(ui.win.document.activeElement,ui.$('#compareHeading'));
+  }finally{ui.close();}
+});
+
+test('exact product search in presentation uses the matching original field and one scoped practice example',async()=>{
+  const ui=await mount('?q=Angostura+Aromatic+Bitters&training=1&trainingField=presentation');
+  try{
+    assert.equal(ui.$('#resultCount').textContent,'0 profiles');
+    const panel=ui.$('#supplementalProductResults');
+    assert.equal(panel.hidden,false);
+    assert.match(panel.textContent,/1 product, 1 recipe reference/);
+    assert.match(panel.textContent,/Fortunate Son.*Original training page 15 · Glass and garnish: 2 Dashes Angostura Bitters/is);
+    assert.doesNotMatch(panel.textContent,/Breakfast Old Fashioned|Private Barrel/i);
+    ui.click('[data-action="study-start-products"]');
+    assert.match(ui.$('#studyQuestion').textContent,/Angostura Aromatic Bitters/i);
+    ui.click('[data-action="study-reveal"]');
+    assert.match(ui.$('#studyAnswer').textContent,/Original training page 15 · Glass and garnish/);
+    assert.doesNotMatch(ui.$('#studyAnswer').textContent,/Breakfast Old Fashioned|Private Barrel Old Fashioned/i);
+    ui.click('[data-action="study-end"]');
+    const select=ui.$('#trainingFieldSelect');select.value='ingredients';select.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
+    assert.match(panel.textContent,/Breakfast Old Fashioned.*Original training page 22/is);
+    assert.doesNotMatch(panel.textContent,/Fortunate Son|Private Barrel/i);
+    select.value='ice';select.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
+    assert.equal(panel.hidden,true);
+    assert.equal(ui.$('[data-action="study-start-products"]').hidden,true);
+  }finally{ui.close();}
+});
+
+test('original garnish reference opens the named product note without changing field or route',async()=>{
+  const ui=await mount('?drink=fortunate-son');
+  try{
+    const presentation=ui.$('#profileTraining [data-training-field="presentation"]');
+    const button=presentation.querySelector('[data-profile-note="angostura-aromatic-bitters"]');
+    assert.ok(button);
+    assert.match(button.textContent,/2 Dashes Angostura Bitters/);
+    assert.equal(ui.$('#profileTraining [data-training-field="ingredients"] [data-profile-note="angostura-aromatic-bitters"]'),null);
+    button.click();
+    const note=ui.$('[data-product-note="angostura-aromatic-bitters"]');
+    assert.equal(ui.win.document.activeElement,note);
+    assert.match(note.textContent,/Original training page 15 · Glass and garnish: 2 Dashes Angostura Bitters/);
+    assert.ok(note.querySelector('a[href="./assets/build-sheets/fortunate-son.pdf"]'));
+    assert.equal(ui.$('#profileTitle').textContent,'Fortunate Son');
+  }finally{ui.close();}
+  const p=await mount('?drink=blantons-private-barrel-old-fashioned');
+  try{
+    const note=p.$('[data-product-note="angostura-aromatic-bitters"]');
+    assert.ok(note);
+    assert.match(note.textContent,/Recorded menu ingredient: Angostura bitters/);
+    assert.equal(note.querySelector('a[href$=".pdf"]'),null);
+  }finally{p.close();}
 });

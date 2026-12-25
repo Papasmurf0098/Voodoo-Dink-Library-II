@@ -1,5 +1,9 @@
 # Voodoo Drink Library II
 
+## Candidate palate-first comparison and aromatic bitters reference (119–121)
+
+Ordinary comparison starts with palate, then aroma, body, finish and qualified strength before the longer recipe reference. Direct original-version comparison still opens the original-build disclosure. Angostura Aromatic Bitters now has a separate producer-backed note distinct from the catalog Amaro di ANGOSTURA and generic orange bitters. Its exact original references are linked to their respective source fields (Breakfast ingredients; Fortunate Son glass/garnish), with a menu-only reference for Private Barrel. The selected training field now constrains product search and recall; no menu-only or differently filed reference enters the result.
+
 ## Candidate comparison and narrow-layout refinements (116–118)
 
 Compare recorded ingredients and original training builds with literal **Same wording** markers. Both original lists, their exact quantities and source warnings remain intact; matching text does not establish equivalent recipes or allergen status. Footer links are enlarged and the QA fixture distinguishes labelled native checkbox glyphs from undersized effective targets. Latest verified release before this candidate: [115 rounds, PR #44](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/44), 429 tests.
