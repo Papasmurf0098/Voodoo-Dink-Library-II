@@ -1,26 +1,40 @@
 # Voodoo Drink Library II · next session
 
-## Candidate cycle 178 · five further exact standard samples
-Jim Beam Black 7-year (finish gap), Jameson Black Barrel, Yellow Spot 12, Glenlivet 12 and 18 (body gaps), separate dated BTI references. Exact age/expression guards, no primary data changes. 38→43 reviews, Whiskey15→20. Natural body aliases all29, full21 (18 Whiskey), medium20; cinnamon now 11 additional refs, 4 aroma, 1 palate/texture, 6 finish. Stage-focused search, comparison and recall retained. Targeted red→green, 16/16 related tests. Isolated 174 full checkpoint 528/528 passed; earlier 173 mixed-state test run had an outdated expanded count fixture and concurrent source edit, fixed and superseded by that isolated pass. Full current candidate 533/533 passed on local Node 24; isolated America/New_York check running; 648 legacy search/sort combinations, 359 related ranks/reasons and 9 flavor facets identical to release172. 44 release asset hashes verified; both catalog JSONs, food and base audit byte-identical and unchanged. Publication pending.
+## Candidate cycle 181 · preserve paused independent-review practice across additive catalog updates
+A legacy 43-reference round used to become a new 48-reference round when five notes were added. Exact old source-signature proof now preserves its 10-card batch, current revealed card, index, original 33 queued items, and appends only 5 new items (38 remaining). For future additions persist public reference catalog IDs and compact selection fingerprint in existing same-tab session only; changed filter/stage or source signature cannot migrate. Old legacy migration constrained to unfiltered scope and known 179 IDs. New-format test scoped Spirit finish same-filter upgrade and changed query rejection, corrupted prior source signature retains untouched checkpoint. No source/answer text or raw query in checkpoint, no permanent storage changes. Three additive tests and 11 integrated targeted tests passed. Full current 539/539 passed; 648 prior query/sort combinations,359 related ranks/reasons,9 flavor facets unchanged. 44 exact hashes; both catalogs/food/audit unchanged. Candidate not live; prepare further meaningful cycles before one combined PR. Legacy filtered checkpoints without metadata deliberately do not widen.
 
 
-## Candidate cycle 177 · relevant review stage first in comparison
+## Candidate cycle 180 · sought review field first in full profile
+Actual 178 rooibos finish search opened Glenlivet12 note at its source but texture preceded the matched finish. The selected stage now comes first in the existing full review note, with visible heading suffix; all source rows and links remain. Ordinary direct profiles retain previous texture-first order. Shared stable partition helper also supports compare; missing stages never claim priority. Fifteen related tests passed. Candidate only.
+
+
+## Candidate cycle 179 · five additional agave/amaro references
+Five exact BTI sample observations: Chichicapa, conditional Vida Clásico (not Puebla or de Muertos), Casamigos Reposado and Añejo, Fernet-Branca. Chichicapa/Fernet primary body gaps, two Casamigos contrast to producer stage and finish, Vida sample explicitly variant scoped. No primary data changes or measured sugar/ingredient claims. 43→48 reviews (Whiskey stays20), body forms29→34, full21→23, medium20→23; cinnamon12, finish7 / aroma4 / palate1. 14/14 targeted passed; full batch and publication pending.
+
+
+PR65 rounds 173–178 LIVE: main 3c1b568ccb97918d6601304dd38a8fb3de7b3209 exact tree 71160ad43d15fbd439cff5ef6cc3b7ac7aec8f3d runtime 0034b38ff9419ca5a9374fe1; full 533/533 local, explicit America/New_York and UTC both 533/533, CI51742607330 Node22/24 and Pages51742862889 build/deploy/report success; 15 exact public paths. Actual 320×568 desktop CSS viewport at 200% root text: 43 additional reviews, cinnamon 11 split aroma4 / palate-texture1 / finish6; finish cards all exact Finish field. Native select label width247px, select client/scroll245/245 and height64px, zero measured issues/short targets. Full body21 in additional palate/texture; ginseng + Whiskey + Spice aroma0→all-review1 preserves query/flavor, finish recall shows only finish and corresponding source. Inspect full note focused and all three stages; close restored revealed study and Inspect control. Rooibos finish gives Glenlivet12, comparison Glenlivet18 separate 40/43% samples, both Finish first then texture/aroma, exact two links; close restores one result, query and scope. Zero layout/short-target issues in measured search, texture, practice and comparison. 648 legacy search/filter/ranks,359 related ranks/reasons,9 flavor facets unchanged. 360 stored/359 distinct,42 dishes,718 pairings,25 sheets/237 lines,44 hashes, both catalogs/food/audit byte-identical. No physical iPhone, VoiceOver, native touch, installed disconnection or venue bottle verification.
+
+## Deployed cycle 178 · five further exact standard samples
+Jim Beam Black 7-year (finish gap), Jameson Black Barrel, Yellow Spot 12, Glenlivet 12 and 18 (body gaps), separate dated BTI references. Exact age/expression guards, no primary data changes. 38→43 reviews, Whiskey15→20. Natural body aliases all29, full21 (18 Whiskey), medium20; cinnamon now 11 additional refs, 4 aroma, 1 palate/texture, 6 finish. Stage-focused search, comparison and recall retained. Targeted red→green, 16/16 related tests. Isolated 174 full checkpoint 528/528 passed; earlier 173 mixed-state test run had an outdated expanded count fixture and concurrent source edit, fixed and superseded by that isolated pass. Full current candidate 533/533 passed on local Node 24; isolated America/New_York and UTC both 533 tests passed; 648 legacy search/sort combinations, 359 related ranks/reasons and 9 flavor facets identical to release172. 44 release asset hashes verified; both catalog JSONs, food and base audit byte-identical and unchanged. Deployed via PR65.
+
+
+## Deployed cycle 177 · relevant review stage first in comparison
 When comparing from an explicit additional review stage, order that stage first for both samples, retaining every exact note, source link, date and scope. No change to normal all-stage comparison. PiggyBack and standard WhistlePig 10 finish moves from second row to first for each; two separate proofs remain visible. Nine targeted tests passed.
 
 
-## Candidate cycle 176 · stage-aware recall with exact checkpoint identity
+## Deployed cycle 176 · stage-aware recall with exact checkpoint identity
 When the reference stage selector is narrowed, study asks and reveals just the selected review stage; the full profile still contains all sources and return preserves the card. Scope is part of the checkpoint signature, so matching IDs cannot resume a different stage. Legacy all-review fingerprint unchanged. Ginseng finish round pauses, switches to all reviews (new start), switches back and resumes exact answer after reload. Seven target tests green.
 
 
-## Candidate cycle 175 · review-stage empty recovery
+## Deployed cycle 175 · review-stage empty recovery
 When a narrower independent review stage has zero matches but the same query has matches across all independent stages, show a counted one-tap 'Search all review stages' action. Guard current result and pending query; preserve family, dish, query, Saved, flavor and sort; focus result count. Ginseng + Whiskey + Spice, aroma zero → one all-review match, primary flavor scope retained. Regression and prior corpus alternatives pass.
 
 
-## Candidate cycle 174 · additional stage selection
-Live release172 at 320×568/200%: cinnamon returned eight mixed stages with no narrower independent-note option. Across expanded 38 refs, cinnamon nine exact matches now split by new options in the existing counted stage selector: four aroma, one palate/texture, four finish. Full-body16 limited to explicit texture, finish0. Refine, direct note opening, scope notice, study selection and return focus follow all independent-review stages, not primary notes. Two new target tests red→green; 11 related tests passed; full batch verification pending. No catalog edit.
+## Deployed cycle 174 · additional stage selection
+Live release172 at 320×568/200%: cinnamon returned eight mixed stages with no narrower independent-note option. Across expanded 38 refs, cinnamon nine exact matches now split by new options in the existing counted stage selector: four aroma, one palate/texture, four finish. Full-body16 limited to explicit texture, finish0. Refine, direct note opening, scope notice, study selection and return focus follow all independent-review stages, not primary notes. Two new target tests red→green; 11 related tests passed; full batch passed 533/533. No catalog edit.
 
 
-## Candidate cycle 173 · batch-scoped and standard whiskey references
+## Deployed cycle 173 · batch-scoped and standard whiskey references
 Five independent reviews add explicit body and finish observations for Sagamore Small Batch 2G and Double Oak 8AI, Rabbit Hole Cavehill four-grain, Widow Jane Decadence 2025 maple-cask batch 2 and Lucky Thirteen 2025 blend (batch not stated). Preserve primary, venue and earlier historical references including Sagamore 41.5% listing and Decadence 2020 record. 33→38 reference notes, 10→15 Whiskey; body aliases now 24 explicit, full forms16, medium forms16, Whiskey full13. Details in RESEARCH_AUDIT.md. No suitable current standard PATRÓN/Herradura/Fortaleza sample located in reviewed BTI sources; do not transfer alternate labels or stale tasting. Pending full suite/publication.
 
 

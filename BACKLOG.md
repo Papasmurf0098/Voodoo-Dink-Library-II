@@ -1,5 +1,20 @@
 # Voodoo Dink Library · improvement backlog
 
+## Next practical candidates after local rounds 179–181
+- Reconstruct candidate from local checkpoint or verified development branch; verify full check and selected source note heading/learning recovery when deployed. Main remains 178. No second upload of the same tree.
+- Review genuine menu updates for new listed dishes/drinks, only from the location-linked venue reference; no stock/recipe speculation or full audit restart.
+- Assess practical service workflows and source gaps not already resolved. Add only independently useful feature or correction; e.g. cache public reference ID metadata by immutable catalog array if repeated pause validation is measurable. Preserve stage and evidence scope, study data and old direct routes.
+
+## Next source opportunities (verified source identity; implemented in local candidate 179)
+The five direct 2025/2026 reviewer pages below identify exact present profiles or explicitly conditional standard reference. No reuse of previous source, no venue taste or proof assumption.
+- del-maguey-chichicapa: May 29 2026, 48%; weighty body, very long agave, white pepper, lemon-curd and butterscotch close, eucalyptus/wet clay/almond aroma. Primary body gap. https://www.tastings.com/Spirits-Review/Del-Maguey-Chichicapa-Single-Village-Blanco-Mezcal-Mexico-96-Proof-06-20-2026.aspx
+- del-maguey-vida: May 20 2026, 42% Clásico sample only; full body, agave/ginger/white pepper/melon rind; flower/stone fruit/coriander/apple aromas. Venue label ambiguous: never extend to Puebla or de Muertos. https://www.tastings.com/Spirits-Review/Del-Maguey-Vida-Clasico-Blanco-Mezcal-Mexico-84-Proof-06-20-2026.aspx
+- casamigos-reposado: April 29 2025, 40%; round sweet medium body, brief tingling cocoa/cinnamon finish. Contrasts producer's medium-long close, not measured sugar. https://www.tastings.com/Spirits-Review/Casamigos-Reposado-Tequila-Mexico-06-17-2025.aspx
+- casamigos-anejo: May 22 2025, 40%; chewy dry-fruity medium body, long buttery chocolate/banana/caramel/popcorn close; full-bodied descriptor belongs to finish, not general body. https://www.tastings.com/Spirits-Review/Casamigos-Anejo-Tequila-Mexico-06-17-2025.aspx
+- fernet-branca: July 24 2025, 39% reviewed sample; medium-to-full velvety body, mint/herbs/bitter orange/clove, medium-long menthol/buckwheat honey/clove/tobacco nuance; not proof of venue ABV or actual ingredients. Prior Difford’s body gap. https://www.tastings.com/Spirits-Review/Fernet-Branca-Amaro-Italy-08-15-2025.aspx
+
+Stiggins has already been directly reviewed against the same 2025 BTI source in the primary profile, so do not duplicate; Wray/Nephew and Diplomático archives not current.
+
 ## Next opportunities after cycles 173–178
 
 - Further exact stage gaps only where genuinely suitable sources exist, e.g. exact Del Maguey Chichicapa, scoped current Vida Clásico, standard rum or other exact whiskey; no alternate PATRÓN lines, old Herradura/Fortaleza archives, Don Julio 1942 or SKYY formulation assertions without a suitable source. No whole-audit restart.

@@ -1,5 +1,15 @@
 # Current audit status · December 24, 2026 (published)
 
+## Cycle 179 · four agave samples and one amaro (Dec 25)
+Same individual full BTI review pages inspected; exact label/sample scope and no assumed venue strength.
+- del-maguey-chichicapa: May 29 2026, 48%; weighty body, very long agave, white pepper, lemon-curd and butterscotch close, eucalyptus/wet clay/almond aroma. Primary body gap. https://www.tastings.com/Spirits-Review/Del-Maguey-Chichicapa-Single-Village-Blanco-Mezcal-Mexico-96-Proof-06-20-2026.aspx
+- del-maguey-vida: May 20 2026, 42% Clásico sample only; full body, agave/ginger/white pepper/melon rind; flower/stone fruit/coriander/apple aromas. Venue label ambiguous: never extend to Puebla or de Muertos. https://www.tastings.com/Spirits-Review/Del-Maguey-Vida-Clasico-Blanco-Mezcal-Mexico-84-Proof-06-20-2026.aspx
+- casamigos-reposado: April 29 2025, 40%; round sweet medium body, brief tingling cocoa/cinnamon finish. Contrasts producer's medium-long close, not measured sugar. https://www.tastings.com/Spirits-Review/Casamigos-Reposado-Tequila-Mexico-06-17-2025.aspx
+- casamigos-anejo: May 22 2025, 40%; chewy dry-fruity medium body, long buttery chocolate/banana/caramel/popcorn close; full-bodied descriptor belongs to finish, not general body. https://www.tastings.com/Spirits-Review/Casamigos-Anejo-Tequila-Mexico-06-17-2025.aspx
+- fernet-branca: July 24 2025, 39% reviewed sample; medium-to-full velvety body, mint/herbs/bitter orange/clove, medium-long menthol/buckwheat honey/clove/tobacco nuance; not proof of venue ABV or actual ingredients. Prior Difford’s body gap. https://www.tastings.com/Spirits-Review/Fernet-Branca-Amaro-Italy-08-15-2025.aspx
+- Vida review prose says long while the summary field says normal; preserve only documented finish descriptors without duration. Casamigos Reposado is explicitly a shorter finish in this independent review, not proof the producer-described medium-long finish is inaccurate in the venue sample. Casamigos Añejo full-bodied descriptor is attached to its finish; keep medium texture as reviewed. Fernet sample sweetness is sensory only. Stiggins same BTI tasting already included in base profile, so no duplication. No older archive or alternate PATRÓN/Knob Creek transfer.
+
+
 ## Cycle 178 · five core American, Irish and Speyside whiskey observations (Dec 25)
 Read the individual dated BTI samples rather than general category notes; do not infer venue stock/formulation, ingredient or strength.
 - [Jim Beam Black age 7](https://www.tastings.com/Spirits-Review/Jim-Beam-Black-Aged-7-Years-Kentucky-Straight-Bourbon-Whiskey-USA-90-Proof-08-02-2025.aspx), July 21 2025, 45%; medium-to-full body and corn cereal/cinnamon/ginger finish. Matches the current-profile age reference; not the prior NAS Black edition or Bonded.

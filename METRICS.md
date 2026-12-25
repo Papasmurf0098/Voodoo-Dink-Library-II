@@ -1,26 +1,40 @@
 # Voodoo Drink Library · measured development scorecard
 
-## Candidate cycle 178 · exact reference breadth
+## Candidate cycle 181 · additive reference recall recovery
+Before, adding five references to 43 changed the exact selection key and a paused revealed answer was lost. Now same-scope compatible checkpoints preserve the paused card, ten-card batch, all 33 queued originals and append five uniquely (38 remaining). Modern scoped snapshots prove scope and previously absent public IDs; a changed query or signature cannot restore/mutate the old round. Three direct tests and 11 integrated target checks pass; full current 539/539. Legacy 648 query/filter/sort combinations, 359 related rankings/reasons and nine primary flavor facets unchanged vs deployed178.
+
+
+## Candidate cycle 180 · direct reference readability
+A stage-selected profile now shows the requested field first (Glenlivet12 finish from second to first), retaining its other two exact stage rows and source scope. Direct ordinary profile unchanged; no extra tap or control. Fifteen related tests pass.
+
+
+## Candidate cycle 179 · additional agave/amaro coverage
+Five exact reference additions, 43→48 total and 20 Whiskey unchanged. Complete recall 10/10/10/10/8; explicit body 29→34, full21→23, medium20→23. Cinnamon additional12, finish7. Separate Vida 42% sample, existing unknown primary strength retained, previous producer finish unchanged. Fourteen related tests pass. Candidate only.
+
+
+PR65 rounds 173–178 LIVE: main 3c1b568ccb97918d6601304dd38a8fb3de7b3209 exact tree 71160ad43d15fbd439cff5ef6cc3b7ac7aec8f3d runtime 0034b38ff9419ca5a9374fe1; full 533/533 local, explicit America/New_York and UTC both 533/533, CI51742607330 Node22/24 and Pages51742862889 build/deploy/report success; 15 exact public paths. Actual 320×568 desktop CSS viewport at 200% root text: 43 additional reviews, cinnamon 11 split aroma4 / palate-texture1 / finish6; finish cards all exact Finish field. Native select label width247px, select client/scroll245/245 and height64px, zero measured issues/short targets. Full body21 in additional palate/texture; ginseng + Whiskey + Spice aroma0→all-review1 preserves query/flavor, finish recall shows only finish and corresponding source. Inspect full note focused and all three stages; close restored revealed study and Inspect control. Rooibos finish gives Glenlivet12, comparison Glenlivet18 separate 40/43% samples, both Finish first then texture/aroma, exact two links; close restores one result, query and scope. Zero layout/short-target issues in measured search, texture, practice and comparison. 648 legacy search/filter/ranks,359 related ranks/reasons,9 flavor facets unchanged. 360 stored/359 distinct,42 dishes,718 pairings,25 sheets/237 lines,44 hashes, both catalogs/food/audit byte-identical. No physical iPhone, VoiceOver, native touch, installed disconnection or venue bottle verification.
+
+## Deployed cycle 178 · exact reference breadth
 Four standard Irish/Speyside body-stage gaps and one Jim Beam 7-year finish gap addressed by independently scoped tastings, 38→43 reviews and 15→20 Whiskey. Full-body matches16→21 (18 Whiskey), medium aliases16→20, explicit body forms24→29. Review-stage cinnamon result count9→11 (4 aroma,1 palate/texture,6 finish); all 43 practice records remain unique in 10/10/10/10/3 bounded rounds. 16 related tests pass; full current candidate 533/533 locally. Same 648 legacy query/sort combinations, all 359 related ranks and reasons and nine flavor facets identical to release172; no catalog/strength change.
 
 
-## Candidate cycle 177 · scope-aware comparison order
+## Deployed cycle 177 · scope-aware comparison order
 Scoped finish search reorders the independent comparison only: both PiggyBack and standard WhistlePig 10 finish go from second to first row; original three fields per review and separate sample proofs/source links retained. Nine related tests pass.
 
 
-## Candidate cycle 176 · matched-stage recall
+## Deployed cycle 176 · matched-stage recall
 In a single ginseng finish example, prior study revealed all three stage rows; narrowed practice now reveals one exact finish, with source and one-tap full inspection preserved. Different stage scopes with identical IDs do not resume the wrong round. Seven related automated checks passed.
 
 
-## Candidate cycle 175 · narrow recovery
+## Deployed cycle 175 · narrow recovery
 A zero-match review stage previously offered only clearing filters or manually choosing all reviews; now one counted action retains the original query and filters. Synthetic ginseng + Spice + Whiskey aroma0→all-review1, result focus restored.
 
 
-## Candidate cycle 174 · additional review stage precision
+## Deployed cycle 174 · additional review stage precision
 Live 172 cinnamon returned eight mixed-stage results; after five new sources, nine all-stage matches. Three optional choices inside the existing native selector isolate exactly four aroma, four finish, one palate/texture. Full body16 in palate/texture, zero finish; same source text and matched profile IDs. Two tests red→green, 11 related passed.
 
 
-## Candidate cycle 173 · five batch-aware references
+## Deployed cycle 173 · five batch-aware references
 Five explicit texture-stage gaps covered using separate independent sample notes, 33→38 reference entries and 10→15 Whiskey. Full body/bodied/weight forms 11→16, medium forms12→16, all body forms19→24; original exact query and count contracts retained with expanded data. Practice coverage 38 eligible unique cards in 10/10/10/8. Tests preserve date/ABV scope and exact query across navigation. No real-world sensory or venue claims.
 
 

@@ -49,6 +49,56 @@ export function reviewStatusLabel(status) {
 // they do not establish the current formulation or venue pour. No generic
 // brand or other expression may inherit the notes.
 const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
+  'del-maguey-chichicapa': {
+    family:'Spirit', name:'Del Maguey Chichicapa', sampleYear:'2026', dateLabel:'May 29, 2026 · 48% reference sample', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/Del-Maguey-Chichicapa-Single-Village-Blanco-Mezcal-Mexico-96-Proof-06-20-2026.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Weighty body, described by the reviewer as fat.'},
+      {stage:'Finish',line:'Very long; agave sweetness, white pepper, lemon curd and butterscotch.'},
+      {stage:'Aroma',line:'Eucalyptus, rain-soaked clay and toasted almond impressions.'},
+    ],
+  },
+  'del-maguey-vida': {
+    family:'Spirit', name:'Del Maguey Vida', sampleYear:'2026', dateLabel:'May 20, 2026 · 42% Clásico sample, venue variant unconfirmed', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/Del-Maguey-Vida-Clasico-Blanco-Mezcal-Mexico-84-Proof-06-20-2026.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Full body, in this Clásico sample specifically.'},
+      {stage:'Finish',line:'Agave-led close with ginger, white pepper and melon rind.'},
+      {stage:'Aroma',line:'Purple floral notes, stone fruit, coriander and Fuji apple.'},
+    ],
+  },
+  'casamigos-reposado': {
+    family:'Spirit', name:'Casamigos Reposado', sampleYear:'2025', dateLabel:'April 29, 2025 · 40% reference sample', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/Casamigos-Reposado-Tequila-Mexico-06-17-2025.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Rounded medium body with a candied sweetness impression.'},
+      {stage:'Finish',line:'Brief and tingling; cocoa drink powder, chocolate cereal and cinnamon.'},
+      {stage:'Aroma',line:'White chocolate, cake frosting and mole-like spice.'},
+    ],
+  },
+  'casamigos-anejo': {
+    family:'Spirit', name:'Casamigos Añejo', sampleYear:'2025', dateLabel:'May 22, 2025 · 40% reference sample', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/Casamigos-Anejo-Tequila-Mexico-06-17-2025.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Chewy, dry yet fruity medium body.'},
+      {stage:'Finish',line:'Long, tingling and buttery; chocolate-banana pancakes, green banana, caramel and popcorn.'},
+      {stage:'Aroma',line:'Vanilla pastry, dark chocolate, red-fruit jam and coconut.'},
+    ],
+  },
+  'fernet-branca': {
+    family:'Spirit', name:'Fernet-Branca', sampleYear:'2025', dateLabel:'July 24, 2025 · 39% reference sample', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/Fernet-Branca-Amaro-Italy-08-15-2025.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Velvety, lively medium-to-full body with fruity sweetness.'},
+      {stage:'Finish',line:'Smooth and fairly long; menthol, buckwheat honey, clove and pipe tobacco impressions.'},
+      {stage:'Aroma',line:'Mint, dry herbal notes, roasted bitter-orange peel and clove.'},
+    ],
+  },
   'jim-beam-black': {
     family:'Whiskey', name:'Jim Beam Black', sampleYear:'2025', dateLabel:'July 21, 2025 · 45% seven-year sample', checkedAt:'2026-12-25',
     sourceName:'Beverage Testing Institute',

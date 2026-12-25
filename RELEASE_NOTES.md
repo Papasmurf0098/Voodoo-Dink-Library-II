@@ -1,26 +1,40 @@
 # December 24, 2026 · cycle 103 (published)
 
-## Candidate cycle 178 · five standard whiskey reference samples
+## Candidate cycle 181 · retain a compatible paused additional-reference round when sources are added
+A compatible existing practice round can recover its current card and queued reviews after genuinely additive reference releases, with new cards appended exactly once. Unrelated filters, changed reference notes and corrupted keys do not migrate. Existing same-tab checkpoint stores only public IDs, positions and compact scope signature.
+
+
+## Candidate cycle 180 · show the chosen review stage first in a profile
+Opening a tasting-stage match puts that stage first in the full source note, with all other notes and source details still visible; ordinary profile order does not change.
+
+
+## Candidate cycle 179 · agave and amaro sample observations
+Exact dated independent notes for Del Maguey Chichicapa and explicitly Clásico-only Vida, Casamigos Reposado/Añejo, Fernet-Branca. Distinct sample texture and finish, with source dates and strength separated from existing profile facts. No primary catalog edit.
+
+
+PR65 rounds 173–178 LIVE: main 3c1b568ccb97918d6601304dd38a8fb3de7b3209 exact tree 71160ad43d15fbd439cff5ef6cc3b7ac7aec8f3d runtime 0034b38ff9419ca5a9374fe1; full 533/533 local, explicit America/New_York and UTC both 533/533, CI51742607330 Node22/24 and Pages51742862889 build/deploy/report success; 15 exact public paths. Actual 320×568 desktop CSS viewport at 200% root text: 43 additional reviews, cinnamon 11 split aroma4 / palate-texture1 / finish6; finish cards all exact Finish field. Native select label width247px, select client/scroll245/245 and height64px, zero measured issues/short targets. Full body21 in additional palate/texture; ginseng + Whiskey + Spice aroma0→all-review1 preserves query/flavor, finish recall shows only finish and corresponding source. Inspect full note focused and all three stages; close restored revealed study and Inspect control. Rooibos finish gives Glenlivet12, comparison Glenlivet18 separate 40/43% samples, both Finish first then texture/aroma, exact two links; close restores one result, query and scope. Zero layout/short-target issues in measured search, texture, practice and comparison. 648 legacy search/filter/ranks,359 related ranks/reasons,9 flavor facets unchanged. 360 stored/359 distinct,42 dishes,718 pairings,25 sheets/237 lines,44 hashes, both catalogs/food/audit byte-identical. No physical iPhone, VoiceOver, native touch, installed disconnection or venue bottle verification.
+
+## Deployed cycle 178 · five standard whiskey reference samples
 Add dated seven-year Jim Beam Black, Jameson Black Barrel, Yellow Spot 12 and two distinct Glenlivet age-statement samples from independent reviews. Stronger body/finish lookup, exact expression and age, separate reference strength and date. All remain available through current stage-aware search, compare and practice.
 
 
-## Candidate cycle 177 · compare the review stage you selected
+## Deployed cycle 177 · compare the review stage you selected
 Comparing while an additional tasting stage is selected puts that stage first on both review references, while keeping all other notes, dates and links visible.
 
 
-## Candidate cycle 176 · practice only the review stage selected
+## Deployed cycle 176 · practice only the review stage selected
 Choose a specific additional tasting stage and start existing review practice to recall that stage. Full source and inspection remain available, and a paused stage-specific round is never confused with an all-stage round.
 
 
-## Candidate cycle 175 · widen a review-stage search without losing context
+## Deployed cycle 175 · widen a review-stage search without losing context
 If a selected independent tasting stage has no matches but the whole review does, one counted button returns to all stages of additional reviews with the original words and filters intact.
 
 
-## Candidate cycle 174 · search independent references by stage
+## Deployed cycle 174 · search independent references by stage
 Use the existing Tasting selector to choose additional aroma, palate/texture or finish, alongside all additional reviews. Match counts and source excerpts use exact recorded stages, and opening a result returns to the same query and scope.
 
 
-## Candidate cycle 173 · additional whiskey body and finish
+## Deployed cycle 173 · additional whiskey body and finish
 Five documented reviewer samples are searchable, comparable and available to study, keeping exact expression and batch scope separate from existing producer profiles and venue strength. Adds Sagamore Small Batch and Double Oak, Rabbit Hole Cavehill, Widow Jane Decadence and Lucky Thirteen.
 
 
