@@ -716,6 +716,80 @@ export const dishServiceMatches = (dish,service='') => !service ||
   (Object.hasOwn(DISH_PROGRAMS,service)?Boolean(programDishNote(dish,service)):
     DISH_SERVICES.includes(service)&&tokenize(dish.service || '').includes(normalizeText(service)));
 
+// Dated exact menu relationship ledger: a plate mentioning a side does not
+// establish the standalone recipe or transfer any pairing/ingredient claim.
+// If a record changes, suppress that relationship until reviewed again.
+const MENU_LINK_SOURCE='https://voodoobayou.com/menu/';
+const MENU_LINK_CHECKED_AT='2026-12-25';
+const MENU_LINK_RECORDS=Object.freeze([
+  {
+    "plateId": "redfish",
+    "components": "Half-shell redfish, chili butter, charred lemon, white rice and braised green beans (menu lists pork)",
+    "sideIds": [
+      "braised-green-beans"
+    ]
+  },
+  {
+    "plateId": "voodoo-krewe-snapper",
+    "components": "Snapper with Creole sauce, braised green beans and crawfish-cornbread stuffing",
+    "sideIds": [
+      "braised-green-beans",
+      "crawfish-cornbread-stuffing"
+    ]
+  },
+  {
+    "plateId": "roast-chicken",
+    "components": "Bourbon jus, herb butter, white rice and smoky collards (menu lists pork)",
+    "sideIds": [
+      "smokey-collards"
+    ]
+  },
+  {
+    "plateId": "blackened-chicken-po-boy",
+    "components": "Blackened chicken, lettuce, tomato, NOLA remoulade and Cajun waffle fries.",
+    "sideIds": [
+      "cajun-waffle-fries"
+    ]
+  },
+  {
+    "plateId": "shrimp-po-boy",
+    "components": "Choice of blackened or fried shrimp; lettuce, tomatoes, NOLA remoulade and Cajun waffle fries.",
+    "sideIds": [
+      "cajun-waffle-fries"
+    ]
+  },
+  {
+    "plateId": "fried-oyster-po-boy",
+    "components": "Fried oyster filling with shredded lettuce, tomato, NOLA remoulade and Cajun waffle fries.",
+    "sideIds": [
+      "cajun-waffle-fries"
+    ]
+  },
+  {
+    "plateId": "fried-chicken-sandwich",
+    "components": "Brioche, brown butter, house pickles, Slap Ya Momma aioli and Cajun waffle fries.",
+    "sideIds": [
+      "cajun-waffle-fries"
+    ]
+  }
+]);
+export function getDishMenuLinks(dishes,id){
+  const current=new Map(dishes.filter(d=>d.status==='listed'&&d.sourceUrl===MENU_LINK_SOURCE).map(d=>[d.id,d]));
+  if(!current.has(id))return [];
+  const result=[];
+  for(const record of MENU_LINK_RECORDS){
+    const plate=current.get(record.plateId);
+    if(!plate||plate.components!==record.components)continue;
+    for(const sideId of record.sideIds){
+      const side=current.get(sideId);
+      if(!side||side.menuSection!=='Sides')continue;
+      if(id===sideId)result.push({dish:plate,kind:'plate',sourceUrl:MENU_LINK_SOURCE,checkedAt:MENU_LINK_CHECKED_AT});
+      else if(id===plate.id)result.push({dish:side,kind:'side',sourceUrl:MENU_LINK_SOURCE,checkedAt:MENU_LINK_CHECKED_AT});
+    }
+  }
+  return result.sort((a,b)=>a.dish.name.localeCompare(b.dish.name)||a.dish.id.localeCompare(b.dish.id));
+}
+
 export function searchDishes(dishes, query = '', service = '') {
   const normalized = normalizeText(query);
   const terms = tokenize(query);

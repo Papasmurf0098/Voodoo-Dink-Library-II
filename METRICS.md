@@ -1,5 +1,12 @@
 # Voodoo Drink Library · current verified scorecard
 
+## Candidate 355–358 · exact regular plate and side navigation
+
+355: Eight separately documented current menu links, reciprocal for four standalone sides: braised green beans ↔ Redfish/Snapper, smoky collards ↔ roast chicken, crawfish-cornbread stuffing ↔ Snapper, regular waffle fries ↔ three exact po’ boys and fried chicken sandwich. Dated ledger audits/menu-side-links-2026-12-25.json; exact source and current record component snapshot required; changed/unlisted/unknown/historical/special identities produce no link. No ingredient inference or pairing transfer.
+356: selected dish includes one optional compact disclosure (Also listed on these plates or Listed standalone sides) with exact target and full-library pairing count. Text explicitly states drink suggestions are dish-specific, preparation may differ, confirm dietary needs; dated menu source included. No extra mandatory menu, no data/plan/storage change.
+357: one tap navigates to exact linked dish through current route, preserving drink filters, saved view and query; resets only ordinary selected dish and existing table context, focuses result count. Native Back restores prior dish/query. Closed, disconnected, stale or pending-search action rejected. Link identities and open disclosure remain stable through filter changes.
+358: narrow-friendly wrapping and minimum 44px button/source controls; exact four initial red tests→4/4 green, ledger/Back/focus guard1/1 PASS. 810 prior pairing relationships retained, drink/food/audit bytes unchanged. Full NY/UTC, CI and actual Pages/browser QA pending.
+
 ## Candidate 350–354 · diversified wings and collards references
 
 350: Ordinary hickory-smoked chicken wings list Buffalo sauce, blue cheese and celery. Seven prior suggestions were all whiskey; five exact source-qualified editorial options now add Thomas Schmitt Riesling (only if QbA Estate Bottled, Dry/Kabinett label not confirmed), Opera Prima Brut, Corona Light, Funky Buddha Floridian and S.Pellegrino plain sparkling water. The official location-linked special portions do not restate ordinary accompaniments/heat. No actual sauce, sweetness for unconfirmed label, cooling guarantee, bottle, stock or strength assumptions. WSET heat/intensity/contrast, producer-specific references and the conceptual water framework inform the options.
