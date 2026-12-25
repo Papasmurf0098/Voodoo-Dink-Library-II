@@ -4,13 +4,13 @@
 
 A tasting and service reference for Voodoo Bayou, Palm Beach Gardens. 360 stored beverage records (359 distinct profiles), 56 active menu dishes, 774 editorial drink/dish suggestions, and 25 readable original training sheets containing 237 exact transcribed source lines. Menu listings and producer references are educational records, not confirmation of current stock, actual pours, recipes, vintages, or allergy status.
 
-## Candidate rounds 204–207
+## Candidate rounds 208–209
 
-Exact prospective independent-reference counts with clearer search scope, protection from stale counts while typing, and palate-first / expressly selected primary tasting stage ordering. Candidate full validation and publication pending.
+Primary-stage focused recall, exact answer/source checkpoint scope and legacy general palate practice preserved. Full verification pending.
 
 ## Current release
 
-203 development rounds deployed through [PR #70](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/70); 576 tests in New York and UTC, Node 22/24 CI and 17 exact public assets. 56 listed menu dishes, 774 editorial suggestions, 68 independently scoped tasting references (21 Whiskey,37 Spirit,5 Wine,5 Beer), 25 original training sheets, 11 optional style guides and 46 style questions. Actual desktop 320×568 CSS simulation verified Wine and Beer review counts, source vintage/sample scope, and review links at 44px minimum (100%) and 99px (200%). Native iPhone, VoiceOver, installed disconnection and venue bottle identity remain unverified. See [NEXT_SESSION.md](NEXT_SESSION.md).
+207 development rounds deployed through [PR #71](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/71); 585 tests in New York and UTC, Node 22/24 CI and 17 exact public assets. 56 listed menu dishes, 774 editorial suggestions, 68 additional tasting references, 25 original training sheets and 46 style questions. The existing Refine checkbox predicts independent-reference matches, the search identifies the evidence corpus and primary profile leads with palate or chosen tasting stage. Actual 320×568/200% desktop UI verified; physical iPhone, VoiceOver, native touch, offline installed disconnection and venue bottle identity remain unverified. See [NEXT_SESSION.md](NEXT_SESSION.md).
 
 ## Find, compare and study
 
