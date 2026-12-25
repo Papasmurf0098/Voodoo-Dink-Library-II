@@ -49,6 +49,56 @@ export function reviewStatusLabel(status) {
 // they do not establish the current formulation or venue pour. No generic
 // brand or other expression may inherit the notes.
 const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
+  'casamigos-blanco': {
+    name:'Casamigos Blanco', sampleYear:'2025', dateLabel:'May 20, 2025 · 40% reference sample',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/Casamigos-Blanco-Tequila-Mexico-06-17-2025.aspx?Id=WS',
+    rows:[
+      {stage:'Texture / palate',line:'Satiny medium-full texture, cocoa and vanilla, bright herbal citrus.'},
+      {stage:'Finish',line:'Warm, medium-length finish with candy-like sweetness, vanilla and lime yogurt.'},
+      {stage:'Aroma',line:'Milk cocoa and vanilla cream, with corn masa and horchata impressions.'},
+    ],
+  },
+  'casamigos-mezcal-joven': {
+    name:'Casamigos Mezcal Joven', sampleYear:'2025', dateLabel:'May 29, 2025 · 40% reference sample',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/Casamigos-Joven-Blanco-Mezcal-Mexico-06-20-2025.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Dry, fruit-accented medium body; lime, green pepper and roasted pineapple.'},
+      {stage:'Finish',line:'Long and tingling, with zesty lime and a eucalyptus accent.'},
+      {stage:'Aroma',line:'Agave, prickly pear, plum, apple and fresh green pepper.'},
+    ],
+  },
+  'don-fulano-blanco': {
+    name:'Don Fulano Blanco', sampleYear:'2026', dateLabel:'March 25, 2026 · 40% reference sample',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/Don-Fulano-Blanco-Tequila-Mexico-06-17-2026.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Dry, medium-to-full texture; vivid agave with lemongrass, cumin and epazote.'},
+      {stage:'Finish',line:'Tingling and medium-long, suggesting green chile, corn masa, lime and white pepper.'},
+      {stage:'Aroma',line:'Herbal agave, lemongrass, cumin and epazote.'},
+    ],
+  },
+  'don-fulano-reposado': {
+    name:'Don Fulano Reposado', sampleYear:'2026', dateLabel:'May 28, 2026 · 40% reference sample',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/Don-Fulano-Reposado-Tequila-Mexico-06-17-2026.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Full body, with savory and tropical accents, butterscotch and cocoa.'},
+      {stage:'Finish',line:'Long and nutty, with cocoa nib, nutmeg and green coconut.'},
+      {stage:'Aroma',line:'Pineapple, warm agave, olive brine and caramel.'},
+    ],
+  },
+  'don-fulano-anejo': {
+    name:'Don Fulano Añejo', sampleYear:'2026', dateLabel:'May 18, 2026 · 40% reference sample',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/Don-Fulano-Anejo-Tequila-Mexico-06-17-2026.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Dry yet fruity, medium-to-full texture; coconut, creamy banana, spiced caramel cake and grilled corn.'},
+      {stage:'Finish',line:'Very long, with cherry cola, cedar, vanilla custard and peppery baking spices.'},
+      {stage:'Aroma',line:'Coconut and banana cream pie, caramel spice cake and grilled corn.'},
+    ],
+  },
   'campari': {
     name:'Campari', sampleYear:'2024', dateLabel:'2024 · 25% reference sample',
     sourceUrl:'https://www.diffordsguide.com/beer-wine-spirits/190/campari-bitter',

@@ -1,5 +1,18 @@
 # Current audit status · December 24, 2026 (published)
 
+
+## Cycle 151 · independently dated agave samples (Dec 24 ET)
+
+Five exact Beverage Testing Institute reviews, each with a missing separately supported primary stage; all are reference-sample observations only, not the venue's bottle:
+
+- [Casamigos Blanco, May 20, 2025](https://www.tastings.com/Spirits-Review/Casamigos-Blanco-Tequila-Mexico-06-17-2025.aspx?Id=WS), 40% sample. Satiny medium-full texture, vanilla/cocoa, corn and horchata, warm medium finish with lime yogurt. Primary record lacks separately established body.
+- [Casamigos Joven Blanco Mezcal, May 29, 2025](https://www.tastings.com/Spirits-Review/Casamigos-Joven-Blanco-Mezcal-Mexico-06-20-2025.aspx), 40% sample. Medium dry-fruity texture, agave/fruit/green pepper, long lime/eucalyptus finish. Separate from Blanco tequila; primary body unestablished.
+- [Don Fulano Blanco, March 25, 2026](https://www.tastings.com/Spirits-Review/Don-Fulano-Blanco-Tequila-Mexico-06-17-2026.aspx), standard 40% review, explicitly not Fuerte 50%. Dry medium-to-full, lemongrass and herbal agave, chile/masa/lime and pepper on finish; primary finish unestablished.
+- [Don Fulano Reposado, May 28, 2026](https://www.tastings.com/Spirits-Review/Don-Fulano-Reposado-Tequila-Mexico-06-17-2026.aspx), 40%. Full body, savory/tropical notes, caramel/cocoa/nutmeg and coconut finish. Primary body and finish unestablished.
+- [Don Fulano Añejo, May 18, 2026](https://www.tastings.com/Spirits-Review/Don-Fulano-Anejo-Tequila-Mexico-06-17-2026.aspx), 40%, not Imperial Extra Añejo. Dry-fruity medium-to-full, creamy tropical fruit and grilled corn, lengthy spiced wood/vanilla/cherry-cola finish. Primary body unestablished.
+
+Preserve existing producer/source-backed catalog flavor, strength, filters, pairings and study. Use exact canonical name/ID only; separately date and link independent sample at existing Tasting and Compare positions. No new additives, stock, current ABV or recipe claims. Sources retrieved on Dec 24 ET.
+
 ## Cycles 143–144 · four core training technique terms and exact source returns
 
 Source terminology verified against [Difford's straining](https://www.diffordsguide.com/g/1150/how-to-make-cocktails/how-to-strain-a-cocktail), [stirring](https://www.diffordsguide.com/g/1150/how-to-make-cocktails/how-to-stir-a-cocktail), [muddling](https://www.diffordsguide.com/g/1150/how-to-make-cocktails/how-to-muddle) and [Court of Master Sommeliers service guidelines p25](https://www.mastersommeliers.org/wp-content/uploads/2025/05/2025-ADV-MS-HS-Standards-and-Guidlines-FINAL.pdf#page=25). Four general terms match literal source phrases, not guesses: strain (12 source lines), stir (4), muddle (1), build in glass (1). Original Blanche Vol.2 “NOT Strained” excluded from positive strain vocabulary; Jameoretto “Full Build” does not establish build-in-glass. Generic definitions do not prescribe actual house quantities, technique order, timing, ice, equipment or substitutions; current house uses original source sequence (including dirty dump where specified), not general external service rules. All 7 previous techniques and 26 associations/27 field lines preserved; 11 total techniques across22 original sheets,44 associations/45 field lines and 16 unique ingredient/technique recall cards. Technique evidence buttons also go to the exact original field and line, only when unique, with no route/profile change. Original source text remains authoritative.
