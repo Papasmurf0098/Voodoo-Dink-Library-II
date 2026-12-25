@@ -435,7 +435,7 @@ function renderShell() {
           <button type="button" class="pairing-return" data-action="return-pairing-profile" hidden>${icon('arrow-left')} <span></span></button>
           <details id="dishExamples" class="dish-examples" hidden>
             <summary>Browse a few reviewed examples</summary>
-            <p class="dish-examples-note">A few different styles from your current matching drinks, not a ranking. Menu-listed references only; confirm actual bottle, recipe and availability. All matching drinks remain below.</p>
+            <p class="dish-examples-note">A few different styles from your current matching drinks, not a ranking. Nonseasonal menu-listed references only; confirm actual bottle, recipe and availability. All matching drinks, including seasonal listings, remain below.</p>
             <div id="dishExamplesResults" class="dish-examples-results"></div>
           </details>
         </section>
@@ -3969,7 +3969,7 @@ function pairingsMarkup(entry) {
   return `
     <section class="content-section" id="profilePairings" tabindex="-1" aria-labelledby="profilePairingsTitle">
       <div class="section-heading"><span>02</span><h2 id="profilePairingsTitle">From the kitchen</h2></div>
-      <p class="pairing-note">${pairs.length ? 'Suggested Voodoo Bayou pairings' : escapeHtml(entry.pairingReview?.note || 'Pairing pending bottle confirmation.')}${pairs.length && entry.pairingReview?.conditional ? ' · conditional on the reference bottle' : ''}</p>
+      <p class="pairing-note">${pairs.length ? 'Suggested Voodoo Bayou pairings' : escapeHtml(entry.pairingReview?.note || 'Pairing pending bottle confirmation.')}${pairs.length && entry.pairingReview?.conditional ? ' · conditional on the reference bottle' : ''}${pairs.length && entry.menu?.seasonal?' · Seasonal listing: confirm current service.':''}</p>
       <div class="pairing-grid">${pairs.map((pair) => `
         <div class="pairing-group${pair === match ? ' pairing-group--selected' : ''}">
           ${pair === match ? '<span class="pairing-selected-label">Selected dish</span>' : ''}

@@ -32,6 +32,7 @@ export function profileGuidance(entry) {
   const notes = ['Editorial suggestions, not restaurant endorsements or tested guarantees. Sauce, serving temperature, dilution and personal preference can change the match.'];
   if (['Whiskey', 'Spirit'].includes(entry.family)) notes.push('Fruit or citrus aromas do not establish acidity; vanilla or caramel aromas do not establish sweetness.');
   if (entry.menu?.status === 'not-found') notes.push('This is a retained reference drink, not a confirmed current menu option.');
+  if (entry.menu?.seasonal) notes.push('Seasonal listing: confirm current service before recommending.');
   notes.push('Flavor notes are not ingredient or allergen declarations; confirm dietary needs with the venue.');
   return notes.join(' ');
 }
@@ -52,7 +53,7 @@ export function pairingExamples(entries,dishId,limit=5) {
     const pair=entry.pairings?.restaurant?.find(p=>p.dishId===dishId);
     const review=entry.research?.flavorCheck?.status;
     const style=exampleStyles.find(([,families])=>families.includes(entry.family))?.[0];
-    if (!style || !pair?.reason?.trim() || entry.duplicateOf || entry.menu?.status!=='listed'
+    if (!style || !pair?.reason?.trim() || entry.duplicateOf || entry.menu?.status!=='listed' || entry.menu?.seasonal
       || !['High','Medium'].includes(entry.research?.confidence)
       || !review || /unresolved|partial|inherited/i.test(review)) return [];
     return [{entry,pair,style,reasonKey:pair.reason.trim().replace(/\s+/g,' ').toLowerCase()}];

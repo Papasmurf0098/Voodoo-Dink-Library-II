@@ -1,5 +1,8 @@
 # Current audit status · December 24, 2026 (published)
 
+## Candidate 254 · seasonal menu and dessert sources rechecked Dec 25 2026
+The Grinch is already cataloged; the [location-linked menu](https://voodoobayou.com/menu/) and [venue holiday feature](https://voodoobayou.com/the-grinch-voodoo-bayous-limited-holiday-cocktail/) still identify the drink as seasonal and describe Redemption whiskey (feature specifies bourbon), crème de menthe and vanilla milkshake. The same menu lists Midnight Fortune and Beignets at Lunch/Dinner. Editorial suggestions are ingredient-component reasoning, not a tested pairing, current seasonal stock, ingredients/allergens guarantee, actual sweetness or measured strength. No training sheet or quantities assumed. Existing profile's Dec23 recheck remains intact.
+
 ## Candidate 253 · five separate rye reference samples (source rechecked Dec 25 2026)
 These ID/name pairs exist and have no additional independent tasting reference in verified main 730e1b09 (90 existing reviews). Each URL differs from existing primary research URLs; preserve catalog and old 90 review objects exactly, scope to reviewed sample, no venue ABV changes. No evidence from ads or generic class text. Use independent source fields and study recovery as in prior additive waves.
 

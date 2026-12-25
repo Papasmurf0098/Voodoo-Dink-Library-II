@@ -127,12 +127,13 @@ test('new seasonal profile has its own evidence and no invented prior record, bu
   assert.equal(entry.strength.confirmation,'recipe-dependent');
   assert.equal(entry.strength.abv,undefined);
   assert.equal(entry.strength.proof,undefined);
-  assert.equal(entry.pairings.restaurant.length,0);
+  assert.deepEqual(entry.pairings.restaurant.map(p=>p.dishId),['chocolate','beignets']);
   assert.ok(entry.pairingReview.note);
   const ledger=read('../audits/recursive-review.json');
   const row=ledger.reviews.find(row=>row.id===entry.id);
   assert.equal(row.outcome,'added');
   assert.equal(row.before,null);
+  assert.deepEqual(row.after.pairings.restaurant,[],'original historical review did not fabricate a pairing');
   assert.equal(ledger.baselineRecords,359);
   assert.equal(ledger.totalRecords,360);
   assert.equal(row.sources.length,2);

@@ -5,8 +5,8 @@
   "counts": {
     "records": 360,
     "distinctProfiles": 359,
-    "pairings": 774,
-    "unpaired": 12,
+    "pairings": 776,
+    "unpaired": 11,
     "lowConfidenceProfiles": 35,
     "evaluatedRecords": 360,
     "evidenceStatuses": {
@@ -5088,8 +5088,8 @@
       "corrections": [
         "New seasonal listing confirmed by the Palm Beach Gardens-linked menu and separate venue holiday feature; both identify mint liqueur and vanilla milkshake. Holiday feature specifies Redemption bourbon, while menu names Redemption whiskey. No supplied training sheet or measured tasting."
       ],
-      "pairingCount": 0,
-      "pairingCautionCount": 0,
+      "pairingCount": 2,
+      "pairingCautionCount": 4,
       "openQuestions": [
         "Location-linked menu names Redemption whiskey; the holiday feature specifies Redemption bourbon. Exact bottle/expression, proportions, milkshake formulation, preparation, allergens, current availability and finished ABV are not verified."
       ]
