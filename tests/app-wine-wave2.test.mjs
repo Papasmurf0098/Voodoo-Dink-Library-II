@@ -1,3 +1,4 @@
+import {expectedReferenceCount} from './reference-expectations.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -23,7 +24,7 @@ test('five new exact dated wine references retain the distinct observed stages a
  }
  const normalized=normalizeCatalog({entries:es});
  const scope={family:'Wine',category:'All',scope:'all',query:'',favorites:new Set(),recent:[],confidence:'All',dish:'',flavor:'',menu:'',tastingOnly:true};
- for(const [stage,count] of [['Additional references',20],['Additional aroma',17],['Additional palate / texture',20],['Additional finish',14]])assert.equal(filterCatalog(normalized,{...scope,tastingStage:stage}).length,count,stage);
+ for(const [stage,count] of ['Additional references','Additional aroma','Additional palate / texture','Additional finish'].map(stage=>[stage,expectedReferenceCount(stage,'Wine')]))assert.equal(filterCatalog(normalized,{...scope,tastingStage:stage}).length,count,stage);
  for(const id of ['moet-chandon','belle-glos-clark-telephone','8-years-in-the-desert'])assert.deepEqual(tastingMatchLines(normalized.find(e=>e.id===id),'','Additional finish'),[],id);
 });
 test('new Veuve Rosé finish is searchable with exact sample scope and does not fill missing Moët finish',async()=>{

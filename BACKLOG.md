@@ -1,7 +1,10 @@
 # Voodoo Drink Library · actionable backlog
 
-## Candidate 268
-Five separate core international whisky sample notes; keep exact bottle strength and evidence scope. Full validation pending.
+## Candidate 269–271
+Exact recorded ingredient focus and per-source accessible scopes, plus static review test roster and query/dish expectations to avoid recurring stale counts. Full New York708/708 passed; UTC, CI and Pages pending.
+
+## Verified 268
+Five separate core international whisky sample notes; exact bottle scopes kept separate. NY/UTC704, CI, Pages and actual lookup verified.
 
 ## Verified 267
 Five new independent wine notes with exact NV/dated vintage scope, no venue strength; staged search and historical study cohorts preserved. NY/UTC700, CI, Pages and live Martin Ray lookup verified.
@@ -75,7 +78,7 @@ Private label-check follow-up group using existing Saved/backup controls. Storag
 ## Verified 222–224
 Direct Training mode and exact prospective count; equal-set comparison scope preservation and efficient membership filtering. Actual narrow comparison and training search/return, 610 tests, CI and Pages verified.
 
-Status: 267 rounds deployed; 700 tests, exact deployed files and actual vintage-specific source lookup passed. See [NEXT_SESSION](NEXT_SESSION.md) for exact checkpoint.
+Status: 268 rounds deployed; 704 tests, exact deployed files and actual whisky source lookup passed. See [NEXT_SESSION](NEXT_SESSION.md) for exact checkpoint.
 
 | Priority | Opportunity | Acceptance / risk |
 |---|---|---|
