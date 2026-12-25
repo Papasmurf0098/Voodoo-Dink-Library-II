@@ -1,0 +1,119 @@
+{
+  "checkedAt": "2026-12-25",
+  "scope": "Conditional editorial suggestion based on the cited beverage reference and named regular menu side, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm actual preparation, intensity and beverage. The named side is not a complete ingredient or recipe list.",
+  "foodLocationUrl": "https://voodoobayou.com/palmbeachgardens/",
+  "foodMenuUrl": "https://voodoobayou.com/menu/",
+  "baselinePairings": 813,
+  "addedPairings": 4,
+  "activePairings": 817,
+  "dishes": [
+    {
+      "id": "scalloped-potatoes",
+      "name": "Scalloped Potatoes",
+      "components": "Listed by name; preparation and additional ingredients not specified.",
+      "service": "Lunch / Dinner",
+      "menuSection": "Sides",
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "addedAt": "2026-12-25"
+    },
+    {
+      "id": "crawfish-cornbread-stuffing",
+      "name": "Crawfish-Cornbread Stuffing",
+      "components": "Named stuffing; additional ingredients and preparation not specified.",
+      "service": "Lunch / Dinner",
+      "menuSection": "Sides",
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "addedAt": "2026-12-25"
+    }
+  ],
+  "additions": [
+    {
+      "drinkId": "far-niente",
+      "before": null,
+      "pair": {
+        "dishId": "scalloped-potatoes",
+        "name": "Scalloped Potatoes",
+        "reason": "If the potatoes are served rich, the 2020 Chardonnay reference has silky fruit, bright acidity and toasted oak for contrast. Confirm actual preparation and vintage.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-25",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://farniente.com/shop/wines/2020-far-niente-estate-bottled-chardonnay-napa-valley?id=001-CH0204W",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://winecountryontario.ca/events/vqaathome-live-chef-sessions-episode-3-anna-michael-olson/anna-michael-olson-potatoes-au-gratin-recipe/#page=1",
+          "drinkFacts": "2020 Napa Valley Chardonnay producer describes honeydew, nectarine and lemon zest, silky fruit with lively acidity and toasted oak finish; Wine Country Ontario chef-session guide recommends other Chardonnay with its richer scalloped-potato style preparation. Neither is a test of venue food or vintage.",
+          "dishFacts": "Scalloped Potatoes is listed by name at regular lunch and dinner; actual preparation, richness and additional ingredients not specified.",
+          "scope": "Conditional editorial suggestion based on the cited beverage reference and named regular menu side, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm actual preparation, intensity and beverage. The named side is not a complete ingredient or recipe list."
+        }
+      }
+    },
+    {
+      "drinkId": "san-pellegrino",
+      "before": null,
+      "pair": {
+        "dishId": "scalloped-potatoes",
+        "name": "Scalloped Potatoes",
+        "reason": "A non-alcoholic option if the potatoes are rich: gentle bubbles give a texture contrast. Confirm actual preparation.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-25",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.mdpi.com/2813-513X/3/3/12",
+          "drinkFacts": "Plain sparkling mineral water producer describes gentle bubbles and mineral balance. Grassetti and Carlini, Gastronomy 2025 doi:10.3390/gastronomy3030012 section 3.3, propose effervescence with rich foods; conceptual framework, not a direct test of this dish.",
+          "dishFacts": "Scalloped Potatoes is listed by name at regular lunch and dinner; actual preparation, richness and additional ingredients not specified.",
+          "scope": "Conditional editorial suggestion based on the cited beverage reference and named regular menu side, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm actual preparation, intensity and beverage. The named side is not a complete ingredient or recipe list."
+        }
+      }
+    },
+    {
+      "drinkId": "santa-margherita",
+      "before": null,
+      "pair": {
+        "dishId": "crawfish-cornbread-stuffing",
+        "name": "Crawfish-Cornbread Stuffing",
+        "reason": "If the named crawfish stuffing has a lighter savory preparation, the dry, bright Pinot Grigio reference can complement its shellfish character. Confirm preparation; a richer or hotter version may warrant another choice.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-25",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.santamargheritawines.com/pinotgrigio",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://wsetglobal.com/knowledge-centre/blog/2023/july/13/four-rules-to-masterful-food-and-wine-pairing",
+          "drinkFacts": "Producer describes the Pinot Grigio as dry, bright and balanced with apple aroma; suggests shellfish and seafood in general. WSET discusses acidity with shellfish, preference and the effect of the particular food. Neither source evaluates this named stuffing.",
+          "dishFacts": "Crawfish-Cornbread Stuffing is named as a standalone lunch and dinner side; additional ingredients, seasoning, richness and preparation not specified. No recipe inferred from the Snapper plate.",
+          "scope": "Conditional editorial suggestion based on the cited beverage reference and named regular menu side, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm actual preparation, intensity and beverage. The named side is not a complete ingredient or recipe list."
+        }
+      }
+    },
+    {
+      "drinkId": "san-pellegrino",
+      "before": null,
+      "pair": {
+        "dishId": "crawfish-cornbread-stuffing",
+        "name": "Crawfish-Cornbread Stuffing",
+        "reason": "A non-alcoholic option if the stuffing is rich: gentle effervescence and mineral character provide texture contrast. Confirm actual preparation.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-25",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://www.mdpi.com/2813-513X/3/3/12",
+          "drinkFacts": "Plain sparkling mineral water producer describes gentle bubbles and mineral balance. Grassetti and Carlini, Gastronomy 2025 doi:10.3390/gastronomy3030012 section 3.3, propose effervescence with rich foods; conceptual framework, not a direct test of this dish.",
+          "dishFacts": "Crawfish-Cornbread Stuffing is named as a standalone lunch and dinner side; additional ingredients, seasoning, richness and preparation not specified. No recipe inferred from the Snapper plate.",
+          "scope": "Conditional editorial suggestion based on the cited beverage reference and named regular menu side, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm actual preparation, intensity and beverage. The named side is not a complete ingredient or recipe list."
+        }
+      }
+    }
+  ]
+}

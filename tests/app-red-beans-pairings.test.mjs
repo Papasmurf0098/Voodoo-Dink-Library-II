@@ -23,7 +23,7 @@ test('red beans and rice has three exact source-qualified choices, completing re
   if(entry.family==='Wine')assert.match(pair.reason,/confirm.*vintage/i);
   else assert.match(pair.reason,/non-alcoholic/i);
  }
- for(const id of ['crawfish-cornbread-stuffing','scalloped-potatoes','braised-green-beans'])assert.deepEqual(ids(id),[]);
+ for(const id of ['braised-green-beans'])assert.deepEqual(ids(id),[]);
  assert.ok(readFileSync(new URL('data/drinks.json',root)).equals(readFileSync(new URL('drinks.json',root))));
 });
 test('two-piece chicken and red beans share the exact plain water option, without inheriting special recipe',async()=>{
