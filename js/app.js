@@ -1777,10 +1777,10 @@ function migrateAdditiveTermCheckpoint(value,pool,key){
 
 // Modern snapshots prove that a newly eligible reference was absent from
 // the old public catalog and that the user's filter/scope did not change.
-// For the legacy all-corpus snapshot only, the precise five added review IDs
-// are known. Recompute the old source fingerprint in both paths: any changed,
+// For the legacy all-corpus snapshot only, the precise post-legacy added
+// review IDs are known. Recompute the old source fingerprint in both paths: any changed,
 // removed or unrelated old reference blocks migration rather than faking it.
-const ADDED_REFERENCE_IDS_179=new Set(['del-maguey-chichicapa','del-maguey-vida','casamigos-reposado','casamigos-anejo','fernet-branca']);
+const ADDED_REFERENCE_IDS_SINCE_LEGACY=new Set(['del-maguey-chichicapa','del-maguey-vida','casamigos-reposado','casamigos-anejo','fernet-branca','few-straight-bourbon','patron-silver','grey-goose-vodka','svedka-vodka','ketel-one-vodka']);
 function migrateAdditiveReferenceCheckpoint(value,pool,key){
   if(!validStudyCheckpoint(value)||value.key===key||!additionalTastingSelected()||state.pendingDish||!pool.length)return null;
   const current=referenceCheckpointMeta();
@@ -1795,7 +1795,7 @@ function migrateAdditiveReferenceCheckpoint(value,pool,key){
     // A legacy snapshot has no filter fingerprint; only the unfiltered
     // reference scope is recoverable by the exact known additive wave.
     if(state.family!=='All'||state.category!=='All'||state.scope!=='all'||normalizeText(state.query)||state.dish||state.flavor||state.menu||state.menuSection||state.strengthScope||state.confidence!=='All'||state.pairingsOnly||state.caveatsOnly)return null;
-    isNew=card=>ADDED_REFERENCE_IDS_179.has(card.id);
+    isNew=card=>ADDED_REFERENCE_IDS_SINCE_LEGACY.has(card.id);
   }
   const oldPool=pool.filter(card=>!isNew(card)),newCards=pool.filter(isNew);
   if(!newCards.length||!oldPool.length)return null;
@@ -3402,14 +3402,15 @@ function comparisonIndependentTastingMarkup(entries) {
   if(!refs.some(Boolean))return '';
   const stage=selectedReviewStage();
   const prioritized=refs.map((ref,i)=>prioritizeReviewStage(entries[i],ref,stage));
-  const stageLabel=prioritized.some((ref,i)=>ref!==refs[i])?stage.slice('Additional '.length):'';
+  const requestedStage=stage?stage.slice('Additional '.length):'';
+  const stageLabel=prioritized.some((ref,i)=>ref!==refs[i])?requestedStage:'';
   const allRecorded=refs.every((ref,i)=>!ref||prioritized[i]!==ref);
   return `<section id="compareIndependentTasting" class="compare-independent-tasting" aria-labelledby="compareIndependentTastingTitle">
     <h4 id="compareIndependentTastingTitle" tabindex="-1">Additional independent tastings</h4>
     <button type="button" class="text-button compare-return-overview" data-action="compare-return-tasting" aria-controls="compareHeading">Back to comparison top ↑</button>
     <p class="service-scope">Separate sample references, not confirmation of current venue bottles.</p>
     ${stageLabel?`<p class="service-scope">${escapeHtml(stageLabel[0].toUpperCase()+stageLabel.slice(1))} shown first${allRecorded?'':' where recorded'}; all recorded review notes follow.</p>`: ''}
-    <div class="compare-columns">${entries.map((entry,i)=>`<article><h5>${escapeHtml(entry.name)}</h5>${prioritized[i]?independentTastingBody(entry,prioritized[i],false):'<p class="service-scope">No additional independent tasting reference in this library.</p>'}</article>`).join('')}</div>
+    <div class="compare-columns">${entries.map((entry,i)=>`<article><h5>${escapeHtml(entry.name)}</h5>${refs[i]&&requestedStage&&prioritized[i]===refs[i]?`<p class="service-scope">${escapeHtml(requestedStage[0].toUpperCase()+requestedStage.slice(1))} not separately recorded in this review.</p>`:''}${prioritized[i]?independentTastingBody(entry,prioritized[i],false):'<p class="service-scope">No additional independent tasting reference in this library.</p>'}</article>`).join('')}</div>
   </section>`;
 }
 

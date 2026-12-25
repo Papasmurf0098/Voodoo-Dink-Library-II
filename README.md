@@ -4,13 +4,9 @@
 
 A tasting and service reference for Voodoo Bayou, Palm Beach Gardens. 360 stored beverage records (359 distinct profiles), 56 active menu dishes, 774 editorial drink/dish suggestions, and 25 readable original training sheets containing 237 exact transcribed source lines. Menu listings and producer references are educational records, not confirmation of current stock, actual pours, recipes, vintages, or allergy status.
 
-## Development candidate
+## Current release
 
-Rounds 185–190 add seven previously omitted brunch dishes with 25 separately sourced suggestions, recheck four prior brunch dishes, add counted service lookup and narrow empty-state recovery, improve practice evidence touch targets and official menu-group spelling lookup. Candidate publication is tracked separately below.
-
-## Current live release
-
-184 development rounds deployed through [PR #66](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/66); 544 tests in New York and UTC, Node 22/24 CI, 16 exact public assets. The library covers 49 active dishes and 749 editorial suggestions. Nine counted flavor filters distinguish primary sensory notes (not measured sugar); 48 independently scoped tasting references (20 Whiskey) are browsable from Refine. Select all references, aroma, palate/texture or finish for exact word matches, relevant-stage-first profile/comparison and source-aware recall. Compatible paused tasting rounds preserve old cards and append new references. Original training sources and menu profiles remain separate. Native iPhone, VoiceOver, installed disconnect and actual venue bottle identity remain unverified. See [NEXT_SESSION.md](NEXT_SESSION.md).
+190 development rounds deployed through [PR #67](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/67); 554 tests in New York and UTC, Node 22/24 CI and 16 exact public assets. 56 listed menu dishes, 774 editorial suggestions, 48 independently scoped tasting references (20 Whiskey) and 25 original training sheets. Dish lookup now supports counted service selection, exact menu group spellings and contextual recovery without altering the current drink selection. Additional reviews support stage-specific search, recall, profile and comparison. Larger practice evidence targets verified in narrow desktop browser simulation; native iPhone, VoiceOver, installed disconnection and actual venue bottle identity remain unverified. See [NEXT_SESSION.md](NEXT_SESSION.md).
 
 ## Find, compare and study
 

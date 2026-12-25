@@ -1,26 +1,33 @@
 # December 24, 2026 · cycle 103 (published)
 
-## Candidate cycle 190 · find named menu groups in dish lookup
+## Candidate cycles 191–193 · more precise independent tasting notes
+Five scoped exact whiskey, tequila and chilled vodka observations; no unstated sample proof or formulation inference. Older compatible paused review rounds preserve prior work through both additive batches. Stage-selected comparison states when a reviewed sample lacks the requested stage while preserving its real notes.
+
+
+PR67 rounds 185–190 LIVE: main 62d41c54fc5298879ccd6f015a144209b4751fb6 exact tree b4b5c431462f3d9fad47b6db42e654e9eea414ff, runtime 761694e89e0bed6a166360ef. Full immutable186 548/548; combined New York and UTC 554/554, CI51750325777 Node22/24 success, Pages51750675217 build/deploy/report success; 16 exact public assets. 360 stored/359 distinct profiles,56 listed/59 stored dishes,774 active pairings,48 additional references (20 Whiskey),25 original sheets/237 exact source lines,44 release hashes. Seven newly covered brunch mains each 3–4 individually scoped suggestions, 25 total (all 749 old exact), and 4 old brunch records rechecked with item histories; no other prior beverage/food facts changed. Actual 320×568/200% CSS viewport: service dropdown Any56,Brunch11,Lunch45,Dinner45,Dessert5, client/scroll189/189, height64 width191px. Brunch Benedicts3; Dinner+Benedicts0 with Clear dish search45 and Show all services3 buttons each 97.2px height; clear service restores 3 while retaining words and active dish unchanged. Crawfish Benedict3, selected menu details include one side choice; practice evidence expanded links 78.4px high, 217px wide, 28px font, three distinct dish-specific labels, no measured issues/short targets, no heat-relief claim. Inspect profile / Back restored revealed answer and exact focus. Banana French Toast Sticks3 (Abita Root Beer, Acqua Panna and S.Pellegrino), Po Boys4. Original Fried Oyster Po’ Boy practice evidence links previously measured17px; now actual 78.4/117.6px high with 28px text and combined role, zero measured issues/short targets. No physical iPhone, VoiceOver, native touch, installed disconnection or actual venue bottle verification.
+
+
+## Deployed cycle 190 · find named menu groups in dish lookup
 Search Benedicts, Po’ Boys or Poboys to locate separate actual menu dishes, preserving exact names and other filters. No generic stemming or new dish IDs.
 
 
-## Candidate cycle 189 · clarify four existing brunch items
+## Deployed cycle 189 · clarify four existing brunch items
 Crab Benedict shares the menu-listed side choices; clarify actual published steak-and-eggs and andouille-gravy descriptions; keep watermelon side components unknown. Preserve earlier history.
 
 
-## Candidate cycle 188 · recover empty dish lookup
+## Deployed cycle 188 · recover empty dish lookup
 Counted actions clear only dish search words, service or matching-drink switch when useful; reset lookup only if one change cannot recover an option. Active drink filters and selected dish stay intact.
 
 
-## Candidate cycle 187 · filter dishes by recorded service
+## Deployed cycle 187 · filter dishes by recorded service
 Choose Brunch, Lunch, Dinner or Dessert in dish lookup with live counts; combine with recorded words and matching-drink scope without replacing active dish until selection.
 
 
-## Candidate cycle 186 · seven brunch dishes
+## Deployed cycle 186 · seven brunch dishes
 Fill seven previously omitted brunch menu dishes with 25 separately sourced editorial beverage suggestions, including alcohol-free choices, explicit Benedict side choice, sweet/spicy caveats and distinct brunch burger. No prior pairings changed or venue compatibility implied.
 
 
-## Candidate cycle 185 · easier-to-read and tap pairing practice evidence
+## Deployed cycle 185 · easier-to-read and tap pairing practice evidence
 Full-width reachable citation links and scalable source text inside study; unchanged profile evidence, roles, local state and study flow. Full New York candidate check 545/545, git diff check and all 44 release asset hashes clean; same catalog copies. UTC/full CI and published measurement pending combined release. Brunch expansion preflight in BACKLOG.md confirms seven omitted dishes and research boundaries.
 
 

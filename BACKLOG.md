@@ -1,12 +1,12 @@
 # Voodoo Dink Library · improvement backlog
 
-## Next practical candidates after development rounds 185–190
+## Next practical candidates after live rounds 185–190
 
-- **Observed 320×568 / 200% QA defect:** pairing study expanded evidence links are inline 17px-high, unlike full profile. Candidate185 implements min44px links and relative text; after publication measure before/after in the fixture and confirm layout/recovery.
-- Candidate186 adds seven previously omitted standalone brunch mains (Bayou Breakfast Slam, Avocado Toast, Baked Eggs Sardou, Voodoo Brunch Burger, Banana French Toast Sticks, Crawfish Benedict, Bacon Benedict). Existing four brunch records retained. Recheck exact names, components and common Benedict side choices; do not treat optional bacon as standard. Source https://voodoobayou.com/menu/. Add restaurant pairings only after separately confirming suitable drink/house recipe and general rationale; preserve existing sources. For those dishes, compare only exact venue-listed components; preserve IDs, old links and source-separated editorial suggestions. No seasonal stock/ingredient guessing.
-- Continue high-value service workflow, research gap, reliability or accessibility work without restarting full review or duplicating existing functionality.
+- Verify remaining independent product-stage references for actual gaps in tasting coverage (focus on exact standard expressions; no variant extrapolation and no full audit restart).
+- Source-qualified menu detail or service workflow only when materially missing; the seven previously omitted standalone brunch dishes have now been added and all existing four brunch records rechecked. Service and group lookup, contextual empty recovery, and enlarged study evidence validated in deployed desktop simulation.
+- Review practical service friction/diminishing returns before adding controls. Preserve static/offline guarantees, exact records, local state and source boundaries. No venue stock or exact bottle assumptions.
 
-## Brunch expansion preflight (Dec 25, 2026; implemented in candidate186/189; final release pending)
+## Brunch expansion preflight (Dec 25, 2026; implemented in live rounds 186/189)
 The location-linked venue menu (https://voodoobayou.com/menu/) lists the following standalone missing dishes. Existing Steak & Eggs, Biscuits & Gravy, Crabcake Benedict and Watermelon Salad retain their IDs. Only menu facts below are confirmed; proposed pairing references require final identity/provenance and source-to-rationale checks.
 
 | Proposed stable dish | Menu-derived components and boundaries | Candidate directions, not verified pairings |
