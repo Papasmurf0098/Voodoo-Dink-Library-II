@@ -1,0 +1,58 @@
+{
+  "checkedAt": "2026-12-25",
+  "locationUrl": "https://voodoobayou.com/palmbeachgardens/",
+  "sourceUrl": "https://voodoobayou.com/menu/",
+  "scope": "Only eight exact regular-menu plate and side mentions. Preserve separate identities; no recipe, pork marker, dietary clearance, serving or beverage-pairing relationship is inherited. Special-program options and historical dishes remain separate.",
+  "links": [
+    {
+      "plateId": "redfish",
+      "components": "Half-shell redfish, chili butter, charred lemon, white rice and braised green beans (menu lists pork)",
+      "sideIds": [
+        "braised-green-beans"
+      ]
+    },
+    {
+      "plateId": "voodoo-krewe-snapper",
+      "components": "Snapper with Creole sauce, braised green beans and crawfish-cornbread stuffing",
+      "sideIds": [
+        "braised-green-beans",
+        "crawfish-cornbread-stuffing"
+      ]
+    },
+    {
+      "plateId": "roast-chicken",
+      "components": "Bourbon jus, herb butter, white rice and smoky collards (menu lists pork)",
+      "sideIds": [
+        "smokey-collards"
+      ]
+    },
+    {
+      "plateId": "blackened-chicken-po-boy",
+      "components": "Blackened chicken, lettuce, tomato, NOLA remoulade and Cajun waffle fries.",
+      "sideIds": [
+        "cajun-waffle-fries"
+      ]
+    },
+    {
+      "plateId": "shrimp-po-boy",
+      "components": "Choice of blackened or fried shrimp; lettuce, tomatoes, NOLA remoulade and Cajun waffle fries.",
+      "sideIds": [
+        "cajun-waffle-fries"
+      ]
+    },
+    {
+      "plateId": "fried-oyster-po-boy",
+      "components": "Fried oyster filling with shredded lettuce, tomato, NOLA remoulade and Cajun waffle fries.",
+      "sideIds": [
+        "cajun-waffle-fries"
+      ]
+    },
+    {
+      "plateId": "fried-chicken-sandwich",
+      "components": "Brioche, brown butter, house pickles, Slap Ya Momma aioli and Cajun waffle fries.",
+      "sideIds": [
+        "cajun-waffle-fries"
+      ]
+    }
+  ]
+}

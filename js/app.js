@@ -25,7 +25,7 @@ import {
   isAdditionalTastingScope,
   searchMatchContext,
   searchMatchExcerpts,
-  searchDishes,
+  searchDishes, getDishMenuLinks,
   DISH_SERVICES,DISH_PROGRAMS,DISH_LOOKUP_SERVICES,dishLookupServiceLabel,
   dishSearchAlias, dishServiceContextMatch,
   searchComparison,
@@ -918,6 +918,15 @@ function handleClick(event) {
 
   if (!actionTarget) return;
   const action = actionTarget.dataset.action;
+  if(action==='browse-menu-linked-dish'){
+    if(searchTimer||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||
+       !actionTarget.isConnected||actionTarget.closest('details:not([open]),[hidden]')||
+       !document.querySelector('#selectedDish .dish-menu-links')?.contains(actionTarget))return;
+    const {originDish,dish:id}=actionTarget.dataset;
+    if(originDish!==state.dish||!getDishMenuLinks(state.food,originDish).some(row=>row.dish.id===id))return;
+    checkpointCollectionPosition();cancelSearch();state.dish=id;state.dishLegacy='';state.pendingDish='';state.visible=PAGE_STEP;state.scrollY=0;
+    syncUrl({push:true,depth:0});renderAll();focusSearchResults();return;
+  }
   if(action==='table-pairing-clear'){
     if(state.selectedId||studyRound||!tablePairing?.second||actionTarget.hidden||actionTarget.closest('details:not([open]),[hidden]'))return;
     tablePairing.second='';tablePairing.visible=TABLE_PAIRING_STEP;
@@ -1649,7 +1658,7 @@ function renderLibrary() {
   const dish = state.food.find((item) => item.id === state.dish);
   const dishDetail = document.querySelector('#selectedDish');
   dishDetail.hidden = !dish;
-  const dishDetailMarkup = dish ? `<strong>${escapeHtml(dish.name)}</strong>${legacyDishNotice(dish)}<p>${escapeHtml(dish.components)}</p><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · Menu checked ${escapeHtml(dish.checkedAt)} · ${dishSuggestionCount(dish.id)} in full library</small>${dishMenuContextMarkup(dish)}${dishServiceEvidenceMarkup(dish,{selected:true})}` : '';
+  const dishDetailMarkup = dish ? `<strong>${escapeHtml(dish.name)}</strong>${legacyDishNotice(dish)}<p>${escapeHtml(dish.components)}</p><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · Menu checked ${escapeHtml(dish.checkedAt)} · ${dishSuggestionCount(dish.id)} in full library</small>${dishMenuContextMarkup(dish)}${dishServiceEvidenceMarkup(dish,{selected:true})}${dishMenuLinksMarkup(dish)}` : '';
   // Ordinary query/family changes must not close a source disclosure or
   // destroy its focused link while the exact selected dish is unchanged.
   if(renderedDishDetailMarkup!==dishDetailMarkup){
@@ -2610,6 +2619,13 @@ function legacyDishNotice(dish) {
 }
 
 // Existing dish context is provenance, not another ingredient or special.
+function dishMenuLinksMarkup(dish){
+  const rows=getDishMenuLinks(state.food,dish.id);
+  if(!rows.length)return '';
+  const label=rows[0].kind==='plate'?'Also listed on these plates':'Listed standalone sides';
+  return `<details class="dish-menu-links"><summary>${label} (${rows.length})</summary><p>Menu links only. Pairings are for each exact dish; preparation may differ. Confirm dietary needs with the venue.</p><small>Menu links checked ${escapeHtml(rows[0].checkedAt)}</small> <a href="${escapeAttribute(rows[0].sourceUrl)}" target="_blank" rel="noopener noreferrer">Menu source ↗</a><div class="dish-menu-link-choices">${rows.map(row=>`<button type="button" data-action="browse-menu-linked-dish" data-origin-dish="${escapeAttribute(dish.id)}" data-dish="${escapeAttribute(row.dish.id)}"><b>${escapeHtml(row.dish.name)}</b><small>${dishSuggestionCount(row.dish.id)} in full library</small></button>`).join('')}</div></details>`;
+}
+
 function dishMenuContextMarkup(dish) {
   if(dish?.status==='not-found'||!dish?.note?.trim())return '';
   const url=safeUrl(dish.sourceUrl);
