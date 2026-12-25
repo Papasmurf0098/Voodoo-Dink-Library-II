@@ -23,3 +23,16 @@ test('reviewed query and dish intersections preserve exact IDs rather than count
  }
  for(const [dish,ids] of EXPECTED_DISH_FINISH)assert.deepEqual(filterCatalog(entries,{...base,dish,tastingStage:'Additional finish'}).map(e=>e.id).sort(),ids,dish);
 });
+
+test('historical reference waves are explicit, unique and cover the whole additive ledger',async()=>{
+ const {ADDITIVE_REFERENCE_WAVES,referenceIdsAfterCount,EXPECTED_REFERENCE_TOTAL}=await import('./reference-expectations.mjs');
+ assert.deepEqual(ADDITIVE_REFERENCE_WAVES.slice(0,15).map(([before])=>before),[43,48,53,58,63,68,73,79,85,90,95,100,105,110,115]);
+ let previous=43;
+ const all=new Set(expectedReferenceIds());
+ const added=referenceIdsAfterCount(43);
+ assert.equal(added.length,EXPECTED_REFERENCE_TOTAL-43);assert.equal(new Set(added).size,added.length);
+ for(const [count,ids] of ADDITIVE_REFERENCE_WAVES){assert.equal(count,previous);assert.ok(ids.length);assert.ok(ids.every(id=>all.has(id)));previous+=ids.length;}
+ assert.equal(previous,EXPECTED_REFERENCE_TOTAL);
+ assert.deepEqual(referenceIdsAfterCount(115).slice(0,5),['fortaleza-blanco','fortaleza-reposado','fortaleza-anejo','siete-leguas-blanco','siete-leguas-anejo']);
+ assert.throws(()=>referenceIdsAfterCount(42),/Unknown historical cohort/);
+});
