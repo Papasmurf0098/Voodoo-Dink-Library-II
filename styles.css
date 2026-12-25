@@ -698,6 +698,7 @@ body { background-color: var(--obsidian); }
 .card-strength { text-align: right; max-width: 58%; min-width: 0; overflow-wrap: anywhere; }
 .card-strength strong, .card-strength small { display: block; }
 .card-strength small { margin-top: 4px; font-size: .6875rem; color: var(--muted); line-height: 1.35; }
+.strength-conflict-badge { display: block; color: var(--gold); font-size: .75rem; line-height: 1.35; overflow-wrap: anywhere; }
 .profile-hero__strength { overflow-wrap: anywhere; }
 @media (max-width: 640px) {
   .profile-hero__strength { flex-wrap: wrap; }
