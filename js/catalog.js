@@ -598,7 +598,7 @@ const matchesDishTerms = (tokens,terms)=>terms.every(term=>matchesDishTerm(token
 export function dishSearchAlias(dish, query = '') {
   const terms=tokenize(query);
   if (!terms.length) return '';
-  const current=dishTokens([dish.name,dish.components,dish.service].filter(Boolean).join(' '));
+  const current=dishTokens([dish.name,dish.components,dish.service,dish.menuSection].filter(Boolean).join(' '));
   const missing=terms.filter(term=>!matchesDishTerm(current,term));
   if (!missing.length) return '';
   return (dish.aliases||[]).find(alias=>missing.some(term=>matchesDishTerm(dishTokens(alias),term))) || '';
@@ -618,7 +618,7 @@ export function searchDishes(dishes, query = '', service = '') {
     const aliases=(dish.aliases||[]).map(normalizeText);
     const nameTokens=dishTokens(dish.name);
     const aliasTokens=(dish.aliases||[]).flatMap(dishTokens);
-    const words=[...nameTokens,...aliasTokens,...dishTokens([dish.components,dish.service].filter(Boolean).join(' '))];
+    const words=[...nameTokens,...aliasTokens,...dishTokens([dish.components,dish.service,dish.menuSection].filter(Boolean).join(' '))];
     if (!matchesDishTerms(words,terms)) return null;
     const rank = !normalized || name===normalized ? 0 :
       aliases.includes(normalized) ? 1 :

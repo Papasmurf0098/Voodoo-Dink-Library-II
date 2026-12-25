@@ -7,8 +7,8 @@ import {searchDishes} from '../js/catalog.js';
 const food=validateFood(JSON.parse(readFileSync(new URL('data/food.json',root),'utf8')));
 test('service filter matches only recorded service, with overlapping lunch/dinner and dessert scope',()=>{
  assert.equal(searchDishes(food,'','Brunch').length,11);
- assert.equal(searchDishes(food,'','Lunch').length,45);
- assert.equal(searchDishes(food,'','Dinner').length,45);
+ assert.equal(searchDishes(food,'','Lunch').length,53);
+ assert.equal(searchDishes(food,'','Dinner').length,53);
  assert.equal(searchDishes(food,'','Dessert').length,5);
  assert.ok(searchDishes(food,'eggs','Brunch').some(d=>d.id==='eggs-sardou'));
  assert.ok(!searchDishes(food,'eggs','Brunch').some(d=>d.id==='eggs'));
@@ -22,7 +22,7 @@ test('one service selection narrows only prospective dish lookup and combines wi
   const url=ui.win.location.href,before=ui.$('#resultCount').textContent;
   ui.click('#dishLookup summary');await until(()=>ui.$('#dishLookupResults').children.length===8);
   const service=ui.$('#dishServiceSelect');assert.ok(service);
-  assert.equal(service.value,'');assert.match(service.options[0].textContent,/Any service \(56\)/);
+  assert.equal(service.value,'');assert.match(service.options[0].textContent,/Any service \(64\)/);
   assert.match([...service.options].find(o=>o.value==='Brunch').textContent,/Brunch \(11\)/);
   service.value='Brunch';service.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
   assert.match(ui.$('#dishLookupCount').textContent,/11 dishes/);
@@ -55,7 +55,7 @@ test('empty dish lookup offers counted narrow recoveries without changing active
   setService('Dinner');setQuery('benedict');
   assert.equal(ui.$('#dishLookupEmpty').hidden,false);assert.match(ui.$('#dishLookupEmpty').textContent,/no recorded dishes/i);
   assert.match(action('service').textContent,/all services \(3\)/i);
-  assert.match(action('query').textContent,/clear dish search \(45\)/i);
+  assert.match(action('query').textContent,/clear dish search \(53\)/i);
   assert.equal(action('include').hidden,true);
   ui.click('[data-action="dish-lookup-recover"][data-recovery="service"]');
   assert.equal(service.value,'');assert.equal(input.value,'benedict');assert.equal(ui.win.document.activeElement,service);
@@ -87,13 +87,13 @@ test('when no single lookup change recovers any dish, reset only local lookup co
   input.value='unknown dish';input.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
   ui.click('#dishMatchesOnly');
   const reset=ui.$('[data-action="dish-lookup-recover"][data-recovery="reset"]');
-  assert.ok(!reset.hidden);assert.match(reset.textContent,/reset dish lookup \(56\)/i);
+  assert.ok(!reset.hidden);assert.match(reset.textContent,/reset dish lookup \(64\)/i);
   const url=ui.win.location.href;
   ui.click('[data-action="dish-lookup-recover"][data-recovery="reset"]');
   assert.equal(input.value,'');assert.equal(service.value,'');assert.equal(only.checked,false);
   assert.equal(ui.$('#searchInput').value,'not-a-drink');assert.equal(ui.$('#dishSelect').value,'roast-chicken');
   assert.equal(ui.win.location.href,url);assert.equal(ui.$('#resultCount').textContent,'0 profiles');
-  assert.match(ui.$('#dishLookupCount').textContent,/56 dishes/);
+  assert.match(ui.$('#dishLookupCount').textContent,/64 dishes/);
  }finally{ui.close();}
 });
 
@@ -108,7 +108,7 @@ test('menu group plural lookups find exact separate Benedict and Po Boy records 
  assert.deepEqual(ids('poboys'),boys);
  assert.deepEqual(ids('shrimp po boys'),['shrimp-po-boy']);
  assert.deepEqual(ids('fish'),['redfish']);
- assert.deepEqual(ids('ham'),[]);
+ assert.deepEqual(ids('ham'),['tasso-ham-mac-cheese']);
 });
 
 test('native dish choices predict replacement counts and keep current selection through query changes',async()=>{

@@ -38,8 +38,8 @@ test('every record has scoped evidence, a review date and a strength qualificati
 
 test('pairings resolve to real menu records and uncertain identities stay unpaired', () => {
   const dishes = new Map(food.dishes.map((dish) => [dish.id, dish]));
-  assert.equal(dishes.size, 59);
-  assert.equal(food.dishes.filter((dish) => dish.status === 'listed').length, 56);
+  assert.equal(dishes.size, 67);
+  assert.equal(food.dishes.filter((dish) => dish.status === 'listed').length, 64);
   let count = 0;
   for (const entry of entries) {
     assert.ok(entry.pairingReview.basis.includes('not restaurant endorsements'), entry.id);
@@ -81,6 +81,7 @@ test('accent and punctuation search, dish filters and combined flavor filters wo
   for (const dish of food.dishes.filter((dish) => dish.status === 'listed')) {
     const matches = filterCatalog(entries, { ...base, dish: dish.id });
     if(dish.id==='oysters-rockefeller')assert.equal(matches.length,2,'only two separately documented new suggestions');
+    else if(['tasso-ham-mac-cheese','crawfish-cornbread-stuffing','smokey-collards','scalloped-potatoes','braised-green-beans','cajun-waffle-fries','red-beans-rice','charred-broccolini-cauliflower'].includes(dish.id))assert.equal(matches.length,0,'new side with no reviewed pairings: '+dish.id);
     else assert.ok(matches.length, dish.id);
     assert.ok(matches.every((entry) => entry.pairings.restaurant.some((pair) => pair.dishId === dish.id)));
   }
@@ -503,7 +504,7 @@ test('unresolved bottle notes and negated palate claims never become positive fl
 test('menu lookup matches word starts and recorded aliases without incidental embedded ingredients', async () => {
   const { searchDishes }=await import('../js/catalog.js');
   const ids=query=>searchDishes(food.dishes,query).map(d=>d.id);
-  assert.deepEqual(ids('ham'),[],'graham crumbs are not ham');
+  assert.deepEqual(ids('ham'),['tasso-ham-mac-cheese'],'only actual ham name matches, not graham crumbs');
   assert.deepEqual(ids('fish'),['redfish'],'crawfish is not a fish lookup match');
   assert.deepEqual(ids('Frenchman Fried Oysters'),['frenchmen-fried-oysters']);
   assert.deepEqual(ids('SCorn Ribs'),['corn-ribs']);
@@ -513,7 +514,7 @@ test('menu lookup matches word starts and recorded aliases without incidental em
   assert.ok(ids('hush puppies').includes('cajun-crab-hushpuppies'));
   assert.ok(ids('jalapeno').includes('biscuits'));
   assert.ok(ids('brunch crab').includes('crab-benedict'));
-  assert.equal(ids('').length,56);
+  assert.equal(ids('').length,64);
 });
 
 test('generic house cocktail related references use specific recorded terms instead of alphabetical filler',()=>{
