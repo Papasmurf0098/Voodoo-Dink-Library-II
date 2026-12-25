@@ -2149,7 +2149,7 @@ const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
     "rows": [
       {
         "stage": "Texture / palate",
-        "line": "Fairly weighty; sweet caramelized malt, tart lemon candy, medicinal phenolic character and a noticeable alcohol impression."
+        "line": "A little heavy on the tongue, with sweet caramelized malt, tart lemon candy, medicinal phenolic character and noticeable alcohol."
       },
       {
         "stage": "Aroma",

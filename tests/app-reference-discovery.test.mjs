@@ -45,7 +45,7 @@ test('search field explicitly identifies the independent corpus and exact stage 
 test('typing removes the old prospective count until the new exact search is settled',async()=>{
  const ui=await mount('?family=Beer');
  try{
-  assert.match(ui.$('#additionalTastingLabel').textContent,/\(5\)$/);
+  assert.equal(ui.$('#additionalTastingLabel').textContent,'Additional tasting references (10)');
   const input=ui.$('#searchInput');input.value='raspberry';input.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
   assert.equal(ui.$('#additionalTastingLabel').textContent,'Additional tasting references');
   await until(()=>ui.$('#additionalTastingLabel').textContent==='Additional tasting references (1)');
