@@ -112,6 +112,7 @@ test('added dish suggestions preserve the exact original audit relationships and
   const baseline=new Map(ledger.reviews.map(row=>[row.id,row.after.pairings.restaurant]));
   const wave2=read('../audits/pairing-expansion-2026-12-23-wave2.json');
   const wave3=read('../audits/pairing-expansion-2026-12-24-rockefeller.json');
+  const wave4=read('../audits/pairing-expansion-2026-12-25-entrees.json');
   assert.equal(createHash('sha256').update(readFileSync(new URL('../audits/pairing-expansion-2026-12-23.json',import.meta.url))).digest('hex'),'9ed782555ae6a168fa63c95b8068db75586f18c3ec9b53a8f3ad1c888cd6b234');
   const newPairs=entries.flatMap(entry=>entry.pairings.restaurant.filter(pair=>pair.editorialReview).map(pair=>({drinkId:entry.id,pair})));
   assert.equal(expansion.baselinePairings,696);
@@ -122,9 +123,12 @@ test('added dish suggestions preserve the exact original audit relationships and
   assert.equal(wave3.baselinePairings,716);
   assert.equal(wave3.addedPairings,2);
   assert.equal(wave3.activePairings,718);
-  assert.equal(newPairs.length,22);
+  assert.equal(wave4.baselinePairings,718);
+  assert.equal(wave4.addedPairings,31);
+  assert.equal(wave4.activePairings,749);
+  assert.equal(newPairs.length,53);
   for(const entry of entries) assert.deepEqual(entry.pairings.restaurant.filter(pair=>!pair.editorialReview),baseline.get(entry.id),entry.id);
-  assert.deepEqual(new Set([...expansion.additions,...wave2.additions,...wave3.additions].map(row=>row.drinkId+'|'+row.pair.dishId)),new Set(newPairs.map(row=>row.drinkId+'|'+row.pair.dishId)));
+  assert.deepEqual(new Set([...expansion.additions,...wave2.additions,...wave3.additions,...wave4.additions].map(row=>row.drinkId+'|'+row.pair.dishId)),new Set(newPairs.map(row=>row.drinkId+'|'+row.pair.dishId)));
   for(const row of expansion.additions){
     const entry=get(row.drinkId);
     const pair=entry.pairings.restaurant.find(p=>p.dishId===row.pair.dishId);
@@ -199,6 +203,6 @@ test('compact pairing guidance excludes only the generic reference sentence, ret
     assert.deepEqual(compact,full.filter(note=>note!==generic),entry.id+' / '+pair.dishId);
     if(full.includes(generic)){count++;if(full.length===1)only++;}
   }
-  assert.equal(count,718);
-  assert.equal(only,406);
+  assert.equal(count,749);
+  assert.equal(only,433);
 });

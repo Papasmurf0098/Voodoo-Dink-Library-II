@@ -5,7 +5,7 @@
   "counts": {
     "records": 360,
     "distinctProfiles": 359,
-    "pairings": 718,
+    "pairings": 749,
     "unpaired": 12,
     "lowConfidenceProfiles": 35,
     "evaluatedRecords": 360,
@@ -2148,8 +2148,8 @@
       "corrections": [
         "Producer now explicitly describes velvety mouthfeel and cherry/caramel soft spice summary; restore body and maintain staged notes."
       ],
-      "pairingCount": 2,
-      "pairingCautionCount": 3,
+      "pairingCount": 3,
+      "pairingCautionCount": 4,
       "openQuestions": [
         "Venue bottle and lot not inspected; reference is not venue tasting."
       ]
@@ -2330,8 +2330,8 @@
       "corrections": [
         "Producer verifies nose, chewy rounded taste and long warm finish. Broad flavor-wheel descriptors are not individually assigned to stages."
       ],
-      "pairingCount": 2,
-      "pairingCautionCount": 3,
+      "pairingCount": 4,
+      "pairingCautionCount": 6,
       "openQuestions": [
         "Venue bottle and lot not inspected; reference is not venue tasting."
       ]
@@ -3730,8 +3730,8 @@
       "corrections": [
         "Producer confirms citrus and white blossoms aroma, vine peach and white fruits palate, persistent mousse and fruit-forward close."
       ],
-      "pairingCount": 4,
-      "pairingCautionCount": 4,
+      "pairingCount": 6,
+      "pairingCautionCount": 6,
       "openQuestions": [
         "Venue vintage, label and release unknown; reference only. No venue strength assigned."
       ]
@@ -3944,8 +3944,8 @@
       "corrections": [
         "Producer confirms clean intense aroma with Golden Delicious apple, bright well-balanced dry palate. Does not assign specific palate fruit or finish length."
       ],
-      "pairingCount": 6,
-      "pairingCautionCount": 6,
+      "pairingCount": 10,
+      "pairingCautionCount": 10,
       "openQuestions": [
         "Venue vintage, label and release unknown; reference only. No venue strength assigned."
       ]
@@ -3958,8 +3958,8 @@
       "corrections": [
         "Verified distinct nose and palate, acidity and long finish; 2024 award does not identify vintage of sensory notes."
       ],
-      "pairingCount": 2,
-      "pairingCautionCount": 3,
+      "pairingCount": 3,
+      "pairingCautionCount": 4,
       "openQuestions": [
         "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
       ]
@@ -4014,8 +4014,8 @@
       "corrections": [
         "Producer describes overall red fruit and spice and specifically cherry, earth and spice flavor, but no separate nose descriptors; avoid assigning those into both stages."
       ],
-      "pairingCount": 3,
-      "pairingCautionCount": 3,
+      "pairingCount": 5,
+      "pairingCautionCount": 5,
       "openQuestions": [
         "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
       ]
@@ -4192,8 +4192,8 @@
       "corrections": [
         "Exact 2023 producer page verifies blackcurrant, graphite and cacao, pepper nuance, tannin and long finish; not 2022 image vintage."
       ],
-      "pairingCount": 2,
-      "pairingCautionCount": 3,
+      "pairingCount": 3,
+      "pairingCautionCount": 5,
       "openQuestions": [
         "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
       ]
@@ -4206,8 +4206,8 @@
       "corrections": [
         "2019 notes describe overall berries, floral and spice without separate nose; separate finish explicitly blackcurrant and baking spice. No assumption that other vintages share profile."
       ],
-      "pairingCount": 2,
-      "pairingCautionCount": 3,
+      "pairingCount": 5,
+      "pairingCautionCount": 7,
       "openQuestions": [
         "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
       ]
@@ -4234,8 +4234,8 @@
       "corrections": [
         "Exact 2022 magnum product page identifies same vintage and cuvée; winery sensory stages retained, separate critic prose not merged."
       ],
-      "pairingCount": 2,
-      "pairingCautionCount": 3,
+      "pairingCount": 3,
+      "pairingCautionCount": 4,
       "openQuestions": [
         "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
       ]
@@ -4458,8 +4458,8 @@
       "corrections": [
         "2024 producer trade sheet specifies malt and floral hops nose, balanced malt and slight hop bitterness, medium dry finish; previous broad flavor expanded."
       ],
-      "pairingCount": 2,
-      "pairingCautionCount": 2,
+      "pairingCount": 4,
+      "pairingCautionCount": 4,
       "openQuestions": [
         "Venue keg/can and current stock not directly verified. AB US 5.0% reference; current Voodoo draft menu says 5.2%, label required."
       ]
@@ -4486,8 +4486,8 @@
       "corrections": [
         "Current brand page confirms wheat body and tropical fruit/spice; brewer's candy pairing text confirms banana, citrus and clove."
       ],
-      "pairingCount": 2,
-      "pairingCautionCount": 3,
+      "pairingCount": 4,
+      "pairingCautionCount": 5,
       "openQuestions": [
         "Venue keg/can and current stock not directly verified. Funky Buddha Floridian wheat ale; reference 5.2%."
       ]
@@ -4528,8 +4528,8 @@
       "corrections": [
         "Current brewery keg event page specifically documents subtle caramel/toffee and mild hop finish, resolving previous lack of exact flavor-stage detail."
       ],
-      "pairingCount": 2,
-      "pairingCautionCount": 3,
+      "pairingCount": 5,
+      "pairingCautionCount": 7,
       "openQuestions": [
         "Venue keg/can and current stock not directly verified. Florida Keys Brewing Spearfish Amber, 5.4% producer reference."
       ]
@@ -4752,8 +4752,8 @@
       "corrections": [
         "Confirmed sparkling plain mineral water reference, not citrus soda or flavored sparkling water; no bottle composition amounts."
       ],
-      "pairingCount": 7,
-      "pairingCautionCount": 7,
+      "pairingCount": 14,
+      "pairingCautionCount": 14,
       "openQuestions": [
         "Venue bottle/release and served sample not inspected."
       ]
@@ -5112,5 +5112,13 @@
     "ledger": "audits/pairing-expansion-2026-12-23.json",
     "scope": "Editorial menu-component and product-reference application; no new tasting review or venue confirmation.",
     "additionalLedger": "audits/pairing-expansion-2026-12-23-wave2.json"
+  },
+  "pairingExpansion20261225": {
+    "checkedAt": "2026-12-25",
+    "baselinePairings": 718,
+    "addedPairings": 31,
+    "activePairings": 749,
+    "ledger": "audits/pairing-expansion-2026-12-25-entrees.json",
+    "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
   }
 }

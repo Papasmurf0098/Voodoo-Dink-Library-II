@@ -6,7 +6,7 @@ const read = (path) => JSON.parse(readFileSync(new URL(`../data/${path}.json`, i
 
 test('data boundaries accept the reviewed catalog and reject malformed data before rendering', () => {
   assert.equal(validateCatalog(read('drinks')).length, 359);
-  assert.equal(validateFood(read('food')).length, 42);
+  assert.equal(validateFood(read('food')).length, 49);
   for (const payload of [null, {}, { entries: [] }, { entries: [null] }]) assert.throws(() => validateCatalog(payload));
   const data = read('drinks');
   data.entries[0].tasting.aroma = 'wrong shape';
@@ -79,7 +79,7 @@ test('menu record types and replacement targets are validated without changing v
     {...old,status:'listed'},
   ]) assert.throws(()=>validateFood({dishes:[{...valid,id:'other'},dish]}));
   assert.throws(()=>validateFood({dishes:[{...old,replacedBy:undefined}]}));
-  assert.equal(validateFood(read('food')).length,42);
+  assert.equal(validateFood(read('food')).length,49);
 });
 
 test('Rockefeller has its own sourced dish identity and the four rechecked classic listings keep history',()=>{
@@ -103,6 +103,21 @@ test('Rockefeller has its own sourced dish identity and the four rechecked class
   assert.match(byId.get('burger').components,/double patty/i);
   assert.equal(byId.get('biscuits').checkedAt,'2026-12-23');
   const catalog=read('drinks').entries.filter(e=>!e.duplicateOf);
-  assert.equal(catalog.flatMap(e=>e.pairings.restaurant).length,718);
+  assert.equal(catalog.flatMap(e=>e.pairings.restaurant).length,749);
   assert.deepEqual(catalog.filter(e=>e.pairings.restaurant.some(p=>p.dishId===rockefeller.id)).map(e=>e.id).sort(),['laurent-perrier-brut-champagne','santa-margherita']);
+});
+test('17 rechecked existing menu items expose actual lunch and dinner service and preserve prior dates',()=>{
+ const payload=read('food'),dishes=validateFood(payload),byId=new Map(dishes.map(d=>[d.id,d]));
+ const meals=['cornbread','gator','wings','eggs','tomato','pear','fried-chicken','waffles','mushroom','salmon','crab','filet','ribeye'];
+ const desserts=['beignets','chocolate','date-cake','elvis'];
+ for(const id of [...meals,...desserts]){
+  const d=byId.get(id);assert.ok(d,id);
+  assert.equal(d.service,meals.includes(id)?'Lunch / Dinner':'Dessert (Lunch / Dinner)',id);
+  assert.equal(d.checkedAt,'2026-12-25',id);
+  const history=d.menuHistory.find(h=>h.replacedAt==='2026-12-25');assert.ok(history,id);
+  assert.equal(history.service,'Dinner',id);assert.equal(history.checkedAt,'2026-09-07',id);
+  assert.equal(history.components,d.components,'service-only review preserves original component scope');
+ }
+ assert.equal(payload.reviewedAt,'2026-09-07');
+ assert.deepEqual(dishes.filter(d=>d.checkedAt==='2026-12-25'&&d.menuHistory?.some(h=>h.replacedAt==='2026-12-25')).map(d=>d.id).sort(),[...meals,...desserts].sort());
 });

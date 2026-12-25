@@ -7,14 +7,14 @@ const entries=normalizeCatalog(JSON.parse(readFileSync(new URL('data/drinks.json
 const base={query:'cinnamon',family:'All',category:'All',confidence:'All',scope:'all',favorites:new Set(),recent:[],dish:'',flavor:'',menu:'',tastingOnly:true,tastingStage:'Additional references'};
 const ids=stage=>filterCatalog(entries,{...base,tastingStage:stage}).map(e=>e.id).sort();
 test('additional tasting stages narrow positive evidence and exact excerpts to recorded fields',()=>{
- assert.equal(ids('Additional references').length,11);
+ assert.equal(ids('Additional references').length,12);
  assert.deepEqual(ids('Additional aroma'),['belle-meade-sour-mash-straight-bourbon-whiskey','whistlepig-15-year-estate-oak-rye','whistlepig-piggyback-6-year-rye','widow-jane-decadence'].sort());
- assert.deepEqual(ids('Additional finish'),['pikesville-straight-rye','rittenhouse-rye-bottled-in-bond','sipsmith-london-dry-gin','whistlepig-10-year','jim-beam-black','the-glenlivet-18-year'].sort());
+ assert.deepEqual(ids('Additional finish'),['pikesville-straight-rye','rittenhouse-rye-bottled-in-bond','sipsmith-london-dry-gin','whistlepig-10-year','jim-beam-black','the-glenlivet-18-year','casamigos-reposado'].sort());
  assert.deepEqual(ids('Additional palate / texture'),['amaro-di-angostura']);
  const sample=entries.find(e=>e.id==='whistlepig-10-year');
  assert.deepEqual(tastingMatchLines(sample,'cinnamon','Additional aroma'),[]);
  assert.deepEqual(tastingMatchLines(sample,'cinnamon','Additional finish').map(x=>x.field),['Finish']);
- assert.equal(filterCatalog(entries,{...base,query:'full body',tastingStage:'Additional palate / texture'}).length,21);
+ assert.equal(filterCatalog(entries,{...base,query:'full body',tastingStage:'Additional palate / texture'}).length,23);
  assert.equal(filterCatalog(entries,{...base,query:'full body',tastingStage:'Additional finish'}).length,0);
 });
 test('existing selector counts review stages, preserving scope, source jump and return',async()=>{
@@ -23,12 +23,12 @@ test('existing selector counts review stages, preserving scope, source jump and 
   const stage=ui.$('#tastingStageSelect');
   const options=Object.fromEntries([...stage.options].map(o=>[o.value,o.textContent]));
   assert.equal(options['Additional aroma'],'Additional aroma (4)');
-  assert.equal(options['Additional finish'],'Additional finish (6)');
+  assert.equal(options['Additional finish'],'Additional finish (7)');
   assert.equal(options['Additional palate / texture'],'Additional palate / texture (1)');
   stage.value='Additional finish';stage.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
-  assert.equal(ui.$('#resultCount').textContent,'6 profiles');
+  assert.equal(ui.$('#resultCount').textContent,'7 profiles');
   assert.ok(ui.$('#additionalTastingOnly').checked);
-  assert.match(ui.$('[data-action="study-start"]').textContent,/Study additional references \(6\)/);
+  assert.match(ui.$('[data-action="study-start"]').textContent,/Study additional references \(7\)/);
   assert.ok([...ui.win.document.querySelectorAll('.card-tasting-match li b')].every(x=>x.textContent==='Finish:'));
   assert.equal(new URL(ui.win.location.href).searchParams.get('tastingStage'),'Additional finish');
   const trigger=ui.$('[data-drink-id="pikesville-straight-rye"]');trigger.focus();trigger.click();
@@ -36,7 +36,7 @@ test('existing selector counts review stages, preserving scope, source jump and 
   ui.click('[data-action="close-profile"]');
   await until(()=>ui.win.document.activeElement?.dataset.drinkId==='pikesville-straight-rye');
   assert.equal(stage.value,'Additional finish');
-  assert.equal(ui.$('#resultCount').textContent,'6 profiles');
+  assert.equal(ui.$('#resultCount').textContent,'7 profiles');
  }finally{ui.close();}
 });
 test('no matching independent stage can widen to all review stages without losing words, family or primary flavor filter',async()=>{
@@ -103,4 +103,24 @@ test('a scoped comparison prioritizes the chosen stage on both sample references
   assert.match(articles[0].textContent,/48.28% reference sample/);
   assert.match(articles[1].textContent,/50% standard small-batch blended rye sample/);
  }finally{ui.close();}
+});
+test('opening a stage-specific reference puts the sought field first in the full profile without deleting other stages',async()=>{
+ const ui=await mount('?q=rooibos&family=Whiskey&tasting=1&tastingStage=Additional+finish');
+ try{
+  const trigger=ui.$('[data-drink-id="the-glenlivet-12-year"]');trigger.focus();trigger.click();
+  await until(()=>ui.win.document.activeElement?.id==='profileIndependentTasting');
+  const note=ui.$('#profileIndependentTasting');
+  assert.match(note.querySelector('h3').textContent,/finish first/i);
+  assert.deepEqual([...note.querySelectorAll('p>strong')].map(x=>x.textContent),['Finish:','Texture / palate:','Aroma:']);
+  assert.match(note.textContent,/rooibos/);assert.match(note.textContent,/40% Distillers’ sample/);
+  assert.equal(note.querySelector('a').href,'https://www.tastings.com/Spirits-Review/The-Glenlivet-12-Year-Distillers-Speyside-Single-Malt-Scotch-Whisky-Scotland-07-03-2025.aspx');
+  ui.click('[data-action="close-profile"]');await until(()=>ui.win.document.activeElement?.dataset.drinkId==='the-glenlivet-12-year');
+  assert.equal(ui.$('#searchInput').value,'rooibos');assert.equal(ui.$('#tastingStageSelect').value,'Additional finish');
+ }finally{ui.close();}
+ const direct=await mount('?drink=the-glenlivet-12-year');
+ try{
+  const note=direct.$('#profileIndependentTasting');
+  assert.equal(note.querySelector('h3').textContent,'Additional independent tasting');
+  assert.equal(note.querySelector('p>strong').textContent,'Texture / palate:');
+ }finally{direct.close();}
 });

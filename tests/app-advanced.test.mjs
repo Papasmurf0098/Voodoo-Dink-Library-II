@@ -1135,7 +1135,7 @@ test('comparison dish selector groups exact shared and individual suggestions wi
     const groups=[...select.querySelectorAll('optgroup')];
     assert.deepEqual(groups.map(group=>[group.label,[...group.children].map(o=>o.value)]),[
       ['Both drinks · 1',['roast-chicken']],
-      ["Only Maker's Mark · 1",['waffles']],
+      ["Only Maker's Mark · 2",['waffles','prime-rib-po-boy']],
       ['Only Woodford Reserve Rye · 1',['cornbread']],
     ]);
     assert.equal(select.value,'library');

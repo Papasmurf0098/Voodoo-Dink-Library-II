@@ -1635,6 +1635,19 @@ function studyPool(results = getFiltered()) {
       && studyEvidence(entry).length && studyNotes(entry).length;
   });
 }
+function studyFingerprint(signature){
+  let fingerprint=2166136261;
+  for(let i=0;i<signature.length;i++)fingerprint=Math.imul(fingerprint^signature.charCodeAt(i),16777619);
+  return (fingerprint>>>0).toString(16);
+}
+// Public reference IDs and a compact selection fingerprint are sufficient
+// for additive recovery. No query, source text, answers or study scores
+// are persisted; the metadata stays in the existing same-tab snapshot.
+function referenceCheckpointMeta(){
+  const scope=[state.family,state.category,state.confidence,state.pairingsOnly,state.caveatsOnly,state.dish,state.flavor,state.menu,state.menuSection,state.strengthScope,state.scope,state.savedGroup,state.tastingStage,normalizeText(state.query)];
+  return {referenceContext:studyFingerprint(JSON.stringify(scope)),
+    referenceCatalogIds:state.entries.filter(getIndependentTastingReference).map(entry=>entry.id).sort()};
+}
 function studySelectionKey(pool,mode) {
   if(mode==='reference'){
     // Invalidate a changed reference without storing source text or answers.
@@ -1642,9 +1655,7 @@ function studySelectionKey(pool,mode) {
     // A narrower stage can have the same IDs as the full review. Keep its
     // pause/resume identity distinct, while preserving the old full-review key.
     const signature=JSON.stringify(state.tastingStage===ADDITIONAL_TASTING_SCOPE?refs:[state.tastingStage,refs]);
-    let fingerprint=2166136261;
-    for(let i=0;i<signature.length;i++)fingerprint=Math.imul(fingerprint^signature.charCodeAt(i),16777619);
-    return 'reference:'+((fingerprint>>>0).toString(16))+':'+refs.map(row=>row[0]).join('|');
+    return 'reference:'+studyFingerprint(signature)+':'+refs.map(row=>row[0]).join('|');
   }
   const scope=mode==='style' ? JSON.stringify([state.family,state.category])+':' : mode==='pairing' ? state.dish+':' : mode==='terms'?JSON.stringify(pool.map(card=>[card.id,card.examples.map(e=>e.recipeId).sort()]).sort())+':':mode==='products'?JSON.stringify([Boolean(state.trainingOnly),pool.map(card=>[card.id,card.examples.map(e=>e.recipeId).sort()]).sort(),...(state.trainingOnly&&state.trainingField?[state.trainingField]:[])])+':':'';
   return scope + pool.map(entry => entry.id).sort().join('|');
@@ -1703,7 +1714,7 @@ function studyCheckpoint(round){
   if(!round || !(round.index<round.cards.length||round.remaining.length||round.revisit.length))return null;
   const ids=items=>items.map(item=>item.id);
   return {key:round.key,cards:ids(round.cards),remaining:ids(round.remaining),revisit:ids(round.revisit),
-    index:round.index,revealed:round.revealed,styleGuideOpen:Boolean(round.styleGuideOpen),...(round.mode==='terms'?{termVersion:2}:{}),...(round.revealed&&round.examplesExpanded&&['terms','products'].includes(round.mode)?{examplesExpanded:true}:{})};
+    index:round.index,revealed:round.revealed,styleGuideOpen:Boolean(round.styleGuideOpen),...(round.mode==='terms'?{termVersion:2}:{}),...(round.mode==='reference'?{referenceContext:round.referenceContext,referenceCatalogIds:round.referenceCatalogIds}:{}),...(round.revealed&&round.examplesExpanded&&['terms','products'].includes(round.mode)?{examplesExpanded:true}:{})};
 }
 function restoreStudyCheckpoint(mode,value,pool,key){
   if(!validStudyCheckpoint(value)||value.key!==key)return null;
@@ -1715,7 +1726,7 @@ function restoreStudyCheckpoint(mode,value,pool,key){
   if(value.remaining.some(id=>reserved.has(id))||value.revisit.some(id=>upcoming.has(id)))return null;
   const entries=ids=>ids.map(id=>byId.get(id));
   return {mode,key,cards:entries(value.cards),remaining:entries(value.remaining),revisit:entries(value.revisit),
-    index:value.index,revealed:value.revealed,styleGuideOpen:value.styleGuideOpen,examplesExpanded:value.examplesExpanded===true&&value.revealed&&['terms','products'].includes(mode)&&Boolean(byId.get(value.cards[value.index])?.examples?.length>3)};
+    index:value.index,revealed:value.revealed,styleGuideOpen:value.styleGuideOpen,...(mode==='reference'?referenceCheckpointMeta():{}),examplesExpanded:value.examplesExpanded===true&&value.revealed&&['terms','products'].includes(mode)&&Boolean(byId.get(value.cards[value.index])?.examples?.length>3)};
 }
 // Cycle 143 added four vocabulary cards without changing any existing
 // example IDs. Upgrade only a legacy term checkpoint whose complete old
@@ -1731,6 +1742,36 @@ function migrateAdditiveTermCheckpoint(value,pool,key){
   if(!restoreStudyCheckpoint('terms',value,oldPool,oldKey))return null;
   const next={...value,key,remaining:[...value.remaining,...newCards.map(card=>card.id)],termVersion:2};
   return restoreStudyCheckpoint('terms',next,pool,key)?next:null;
+}
+
+// Modern snapshots prove that a newly eligible reference was absent from
+// the old public catalog and that the user's filter/scope did not change.
+// For the legacy all-corpus snapshot only, the precise five added review IDs
+// are known. Recompute the old source fingerprint in both paths: any changed,
+// removed or unrelated old reference blocks migration rather than faking it.
+const ADDED_REFERENCE_IDS_179=new Set(['del-maguey-chichicapa','del-maguey-vida','casamigos-reposado','casamigos-anejo','fernet-branca']);
+function migrateAdditiveReferenceCheckpoint(value,pool,key){
+  if(!validStudyCheckpoint(value)||value.key===key||!additionalTastingSelected()||state.pendingDish||!pool.length)return null;
+  const current=referenceCheckpointMeta();
+  let isNew;
+  if(value.referenceContext!==undefined||value.referenceCatalogIds!==undefined){
+    const ids=value.referenceCatalogIds;
+    if(value.referenceContext!==current.referenceContext||!Array.isArray(ids)||ids.length>2048||
+      !ids.every(id=>typeof id==='string'&&id.length>0&&id.length<=240)||new Set(ids).size!==ids.length)return null;
+    const previous=new Set(ids);
+    isNew=card=>!previous.has(card.id);
+  }else{
+    // A legacy snapshot has no filter fingerprint; only the unfiltered
+    // reference scope is recoverable by the exact known additive wave.
+    if(state.family!=='All'||state.category!=='All'||state.scope!=='all'||normalizeText(state.query)||state.dish||state.flavor||state.menu||state.menuSection||state.strengthScope||state.confidence!=='All'||state.pairingsOnly||state.caveatsOnly)return null;
+    isNew=card=>ADDED_REFERENCE_IDS_179.has(card.id);
+  }
+  const oldPool=pool.filter(card=>!isNew(card)),newCards=pool.filter(isNew);
+  if(!newCards.length||!oldPool.length)return null;
+  const oldKey=studySelectionKey(oldPool,'reference');
+  if(!restoreStudyCheckpoint('reference',value,oldPool,oldKey))return null;
+  const next={...value,...current,key,remaining:[...value.remaining,...newCards.map(card=>card.id)]};
+  return restoreStudyCheckpoint('reference',next,pool,key)?next:null;
 }
 
 function saveStudyCheckpoints(){
@@ -1792,16 +1833,19 @@ function syncStudySelection(results,navigationCounts) {
   availableStudySelections=Object.fromEntries(Object.entries(pools).map(([mode,pool])=>[mode,{count:pool.length,key:studySelectionKey(pool,mode)}]));
   // Restore only if every queued ID still belongs to this exact eligible
   // source set. A different selection may simply be a temporary detour.
-  let migratedTermCheckpoint=false;
+  let migratedCheckpoint=false;
   for(const [mode,paused] of pausedStudyRounds){
     const key=availableStudySelections[mode].key;
     if(paused.key===key&&!restoreStudyCheckpoint(mode,paused,pools[mode],key))pausedStudyRounds.delete(mode);
     else if(mode==='terms'){
       const migrated=migrateAdditiveTermCheckpoint(paused,pools[mode],key);
-      if(migrated){pausedStudyRounds.set(mode,migrated);migratedTermCheckpoint=true;}
+      if(migrated){pausedStudyRounds.set(mode,migrated);migratedCheckpoint=true;}
+    }else if(mode==='reference'){
+      const migrated=migrateAdditiveReferenceCheckpoint(paused,pools[mode],key);
+      if(migrated){pausedStudyRounds.set(mode,migrated);migratedCheckpoint=true;}
     }
   }
-  if(migratedTermCheckpoint)saveStudyCheckpoints();
+  if(migratedCheckpoint)saveStudyCheckpoints();
   const button = document.querySelector('[data-action="study-start"]');
   const buildButton = document.querySelector('[data-action="study-start-build"]');
   const pairingButton = document.querySelector('[data-action="study-start-pairing"]');
@@ -1854,7 +1898,7 @@ function startStudy(mode = 'tasting') {
       [cards[i], cards[j]] = [cards[j], cards[i]];
     }
     studyRound = { mode, cards: cards.slice(0, STUDY_STEP), remaining:cards.slice(STUDY_STEP), key, index: 0, revealed: false, revisit: [],
-      styleGuideOpen:mode==='style' && document.querySelector('#styleGuide').open };
+      styleGuideOpen:mode==='style' && document.querySelector('#styleGuide').open,...(mode==='reference'?referenceCheckpointMeta():{}) };
   }
   pausedStudyRounds.delete(mode);
   refreshStudyLabels();
@@ -3266,12 +3310,27 @@ function independentTastingBody(entry,reference,includeScope=true) {
     <a class="training-source-link" href="${escapeAttribute(reference.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttribute(reference.sourceName)} independent tasting review for ${escapeAttribute(entry.name)} (opens in new tab)">Read the tasting review ↗</a>`;
 }
 
+// Existing catalog/compare entry points share the exact same detected stage
+// and stable partition; no source rows are rewritten or hidden.
+function selectedReviewStage(){
+  return additionalTastingSelected()&&state.tastingStage!==ADDITIONAL_TASTING_SCOPE?state.tastingStage:'';
+}
+function prioritizeReviewStage(entry,reference,stage){
+  if(!reference||!stage)return reference;
+  const fields=tastingMatchLines(entry,'',stage);
+  if(!fields.length)return reference;
+  const isSelected=row=>fields.some(field=>field.field===row.stage&&field.line===row.line);
+  return {...reference,rows:[...reference.rows.filter(isSelected),...reference.rows.filter(row=>!isSelected(row))]};
+}
 function independentTastingMarkup(entry) {
   const reference=getIndependentTastingReference(entry);
   if(!reference)return '';
+  const stage=selectedReviewStage();
+  const prioritized=prioritizeReviewStage(entry,reference,stage);
+  const stageLabel=prioritized!==reference?stage.slice('Additional '.length):'';
   return `<aside class="tasting-reference-note" id="profileIndependentTasting" tabindex="-1" data-independent-tasting aria-label="Additional independent tasting reference">
-    <h3>Additional independent tasting</h3>
-    ${independentTastingBody(entry,reference)}
+    <h3>Additional independent tasting${stageLabel?' · '+escapeHtml(stageLabel)+' first':''}</h3>
+    ${independentTastingBody(entry,prioritized)}
     <button type="button" class="text-button tasting-reference-return" data-profile-section="profileService" data-service-tasting-return aria-controls="profileService">Back to service brief ↑</button>
   </aside>`;
 }
@@ -3281,21 +3340,15 @@ function independentTastingMarkup(entry) {
 function comparisonIndependentTastingMarkup(entries) {
   const refs=entries.map(getIndependentTastingReference);
   if(!refs.some(Boolean))return '';
-  const stage=additionalTastingSelected()&&state.tastingStage!==ADDITIONAL_TASTING_SCOPE?state.tastingStage:'';
-  // Prioritize the explicit search stage in both exact reviews, without
-  // removing other stages or changing their content/source links.
-  const prioritized=refs.map((ref,i)=>{
-    if(!ref||!stage)return ref;
-    const fields=tastingMatchLines(entries[i],'',stage);
-    const isSelected=row=>fields.some(field=>field.field===row.stage&&field.line===row.line);
-    return {...ref,rows:[...ref.rows.filter(isSelected),...ref.rows.filter(row=>!isSelected(row))]};
-  });
-  const stageLabel=stage?stage.slice('Additional '.length):'';
+  const stage=selectedReviewStage();
+  const prioritized=refs.map((ref,i)=>prioritizeReviewStage(entries[i],ref,stage));
+  const stageLabel=prioritized.some((ref,i)=>ref!==refs[i])?stage.slice('Additional '.length):'';
+  const allRecorded=refs.every((ref,i)=>!ref||prioritized[i]!==ref);
   return `<section id="compareIndependentTasting" class="compare-independent-tasting" aria-labelledby="compareIndependentTastingTitle">
     <h4 id="compareIndependentTastingTitle" tabindex="-1">Additional independent tastings</h4>
     <button type="button" class="text-button compare-return-overview" data-action="compare-return-tasting" aria-controls="compareHeading">Back to comparison top ↑</button>
     <p class="service-scope">Separate sample references, not confirmation of current venue bottles.</p>
-    ${stageLabel?`<p class="service-scope">${escapeHtml(stageLabel[0].toUpperCase()+stageLabel.slice(1))} shown first; all recorded review notes follow.</p>`: ''}
+    ${stageLabel?`<p class="service-scope">${escapeHtml(stageLabel[0].toUpperCase()+stageLabel.slice(1))} shown first${allRecorded?'':' where recorded'}; all recorded review notes follow.</p>`: ''}
     <div class="compare-columns">${entries.map((entry,i)=>`<article><h5>${escapeHtml(entry.name)}</h5>${prioritized[i]?independentTastingBody(entry,prioritized[i],false):'<p class="service-scope">No additional independent tasting reference in this library.</p>'}</article>`).join('')}</div>
   </section>`;
 }
@@ -3400,14 +3453,24 @@ function noteGroup(label, notes) {
 function editorialPairingEvidence(pair) {
   const review = pair.editorialReview;
   if (!review) return '';
-  const links = [
+  const links = new Map();
+  for (const [role, rawUrl] of [
     ['Menu components',review.foodSourceUrl],
     ['Drink reference',review.drinkSourceUrl],
     ['General pairing guidance',review.principleSourceUrl],
-  ].filter(([,url])=>safeUrl(url));
+  ]) {
+    const url = safeUrl(rawUrl);
+    if (!url) continue;
+    const roles = links.get(url) || [];
+    roles.push(role);
+    links.set(url, roles);
+  }
   return `<details class="pairing-editorial-evidence"><summary>Editorial suggestion · evidence checked ${escapeHtml(review.checkedAt)}</summary>
     <p>${escapeHtml(review.scope)}</p><p><strong>Drink reference:</strong> ${escapeHtml(review.drinkFacts)}</p><p><strong>Menu components:</strong> ${escapeHtml(review.dishFacts)}</p>
-    <ul class="source-links">${links.map(([label,url])=>`<li><a href="${escapeAttribute(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${label} ↗</a></li>`).join('')}</ul></details>`;
+    <ul class="source-links">${[...links].map(([url,roles])=>{
+      const label = roles.join(' · ');
+      return `<li><a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttribute(label+' for '+pair.name+' (opens in new tab)')}">${escapeHtml(label)} ↗</a></li>`;
+    }).join('')}</ul></details>`;
 }
 
 function pairingsMarkup(entry) {
