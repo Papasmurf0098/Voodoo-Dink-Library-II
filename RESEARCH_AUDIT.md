@@ -1,6 +1,18 @@
 # Current audit status · December 24, 2026 (published)
 
-## Candidate 379–383 · six distinct rum references (checked Dec 25, 2026)
+## Candidate 395–399 · five distinct historical beer sensory reviews (checked Dec 25, 2026)
+
+The [individual evidence ledger](audits/independent-beer-2026-12-25.json) records five exact expressions and reports only the reviewer or panel observations, not the separate producer description. Historical sample/reference strengths are not the venue pour, package, formulation, current stock or recipe. The older dates are explicit, not claimed contemporary simply because a page changed.
+
+- [La Fin du Monde](https://beerconnoisseur.com/beer/la-fin-du-monde/): David Sapsis judge, Aug 31 2019 article updated Feb 19 2025, 9% reference (exact sample date unstated). Full, highly carbonated texture, malt and stone-fruit flavors, lingering dry peppery bitterness. Use the separate judge section, not the site's introduction.
+- [Victory Golden Monkey](https://www.beerandbrewing.com/review/golden-monkey): Craft Beer & Brewing panel, Oct–Nov 2015 print issue; web page says Aug 16 2020 date reviewed. Both retained; exact sample date unresolved, 9.5% reference distinct from venue menu 9%. Caramelized malt, citrus and prolonged bitterness. Refrain from positive dry/yeast spice claims where panel specifically did not find them.
+- [Funky Buddha Hop Gun IPA](https://www.beerandbrewing.com/review/hop-gun-ipa): panel, Feb–Mar 2016 print issue; web page lists Aug 16 2020, exact sample date unclear, 7% reference. Fruit/malt and thin texture, warming plum aroma; no distinct finish. Do not import the separate brewer's finish.
+- [Funky Buddha Floridian](https://absolutebeer.com/reviews/floridian-hefeweizen/): David Keith bottled sample, published Aug 7 2016, 5.2% reference; exact sample date unprinted. Medium soft texture, bread-to-banana/citrus palate, grassy/clove yeast aroma; no distinct finish or claim that fruit appeared on the nose.
+- [Abita AndyGator](https://beerconnoisseur.com/beer/andygator/): BC Review judge section published Mar 19 2015, updated Feb 20 2025, 8% reference; malt aroma, bread/graham and honey-like palate, full clean ending. No ingredient claims inferred from tasting terms.
+
+Ten of 13 beer profiles now have separate evidence; Stella, Spearfish and Single in Havana deferred rather than counting weaker or mismatched sources. All existing 146 supplemental records and four data files byte-exact. New independent references are 151; none of these historical samples establishes the actual venue bottle.
+
+## Verified 379–383 · six distinct rum references (checked Dec 25, 2026)
 
 [Source-specific ledger](audits/independent-rum-2026-12-25.json) keeps each observation separate from the original 140 references and from current venue bottle identity, strength, recipe and availability. No inherited descriptors from other strengths, releases or years. No ingredient, allergen, additive/concentration or bottle claim. Individual reviewer observations are less generalizable than blind-panel results.
 

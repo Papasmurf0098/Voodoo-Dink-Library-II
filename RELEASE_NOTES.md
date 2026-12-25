@@ -1,6 +1,14 @@
 # Voodoo Drink Library II · release notes
 
-## Candidate 390–394 · source-aware recipe comparison navigation
+## Candidate 395–399 · five separately reported beer samples
+
+395: La Fin du Monde exact judge review (2019, updated 2025, 9% reference) adds full texture, fruit and malt with lengthy peppery/herbal bitterness. Golden Monkey panel (2015 issue, page labels 2020, 9.5% reference not 9% venue menu) adds caramelized malt/citrus and long bitterness, does not turn panel's absent dry finish into a claim.
+396: Hop Gun IPA panel (2016 issue, page says 2020, 7% reference) distinguishes light/thin texture from fruit, pine/honey/plum aroma. Floridian bottled 2016 individual reviewer (5.2%) reports bread-to-banana/citrus palate and smooth medium body; neither independently establishes a finish. Their current producer descriptions remain separate.
+397: AndyGator judge review (2015, updated 2025, 8% reference) adds malt aroma and distinct bread/graham/honey palate and clean full-textured finish. No ingredient or actual pour claims; Stella, Single in Havana and Spearfish deferred.
+398: exact stage roster, queries and historical practice cohorts 146→151; all 146 original objects unchanged; Beer5→10, aroma139, palate/texture150, finish127; five new Beer IDs only. Both drink catalog files, food and flavor audit unchanged.
+399: three red→green to reproduce missing references and stage lookup; eight focused tests pass including historical beer cohort, exact roster, DOM UI simulation, and source link; exact legacy and 146-cohort recovery 2/2. Audit ledger audits/independent-beer-2026-12-25.json; runtime 03b0c0596f53fe2b6a50db1f hashes44. Full NY/UTC, CI and Pages/browser pending. Plan docs/superpowers/plans/2026-12-25-independent-beer-evidence.md.
+
+## Verified 390–394 · source-aware recipe comparison navigation
 
 390: live narrow-browser audit demonstrated Fortunate Son/Snake Oil original comparison disclosure 4,256 CSS pixels below the comparison heading at 320×568/root32, closed and no direct jump; prior Blanche exact-version direct shortcut remains unchanged.
 
@@ -10,7 +18,7 @@
 
 393: return-to-overview from either source and from end of the long original training field list; same comparison, query, selected dish, history/URL, storage and opened training disclosure preserved. Prior full-profile detour/Previous retains both drinks and disclosure.
 
-394: 3 initial red→green; shared deep-link end-of-build regression red→green; five focused source-navigation tests, new exact release hashes. Full NY/UTC, CI and Pages browser verification pending. Plan docs/superpowers/plans/2026-12-25-recipe-comparison-navigation.md. No catalog, food, flavor audit or source data changes.
+394: 3 initial red→green; shared deep-link end-of-build regression red→green; five focused source-navigation tests pass, runtime910607c4c8ea628076dcd60d hashes44. Full NY/UTC872/872 and CI51865835202 Node22/24; [PR132](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/132) exact tree78588b34363d7bd3e480820b68a01ffce42cfb2e merged mainb5a8dc7d4d0b5ff30c4386ee4974025c087edeec. Pages51866856377 all3 and 29 files byte exact. Actual Chrome320×568 root32 shortcut at +426px vs prior summary +4256px; one click opens and focuses summary at viewport 134px, exact source pages 15/11 and measures, recorded-source jump/back, return from bottom, Previous restores both drinks/query/open build. Zero measured overflow and effective short targets. Plan docs/superpowers/plans/2026-12-25-recipe-comparison-navigation.md. No catalog, food, flavor audit or source data changes.
 
 ## Verified 384–389 · guard source changes in paused training and pairing practice
 

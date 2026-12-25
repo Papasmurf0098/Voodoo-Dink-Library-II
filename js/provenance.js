@@ -2115,6 +2115,113 @@ const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
       }
     ]
   },
+  "la-fin-du-monde": {
+    "name": "La Fin du Monde",
+    "family": "Beer",
+    "sampleYear": null,
+    "dateLabel": "August 31, 2019 judge review, updated February 19, 2025 · 9% reference; exact sample date not stated",
+    "checkedAt": "2026-12-25",
+    "sourceName": "The Beer Connoisseur · David Sapsis, judge",
+    "sourceUrl": "https://beerconnoisseur.com/beer/la-fin-du-monde/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Full body with lively gas and slight grip; biscuit-like malt, dried apricot and peach, apple, peppery herbs and warming alcohol."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Dry toasted biscuit, pepper, sage, bay and eucalyptus, with quieter honey and dried stone-fruit impressions."
+      },
+      {
+        "stage": "Finish",
+        "line": "Long and dry; peppery phenolic spice and bitterness outlast faint malt sweetness."
+      }
+    ]
+  },
+  "victory-golden-monkey": {
+    "name": "Victory Golden Monkey",
+    "family": "Beer",
+    "sampleYear": null,
+    "dateLabel": "October–November 2015 print issue; page lists August 16, 2020 review date · 9.5% reference; exact sample date not stated",
+    "checkedAt": "2026-12-25",
+    "sourceName": "Craft Beer & Brewing · tasting panel",
+    "sourceUrl": "https://www.beerandbrewing.com/review/golden-monkey",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Fairly weighty; sweet caramelized malt, tart lemon candy, medicinal phenolic character and a noticeable alcohol impression."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Coriander, ginger pickle and lemon liqueur-like citrus, a suggestion of mint, toasted caramel and pear-like esters."
+      },
+      {
+        "stage": "Finish",
+        "line": "A long close settles into gentle bitterness."
+      }
+    ]
+  },
+  "funky-buddha-hop-gun": {
+    "name": "Funky Buddha Hop Gun",
+    "family": "Beer",
+    "sampleYear": null,
+    "dateLabel": "February–March 2016 print issue; page lists August 16, 2020 review date · 7% reference; exact sample date not stated",
+    "checkedAt": "2026-12-25",
+    "sourceName": "Craft Beer & Brewing · tasting panel",
+    "sourceUrl": "https://www.beerandbrewing.com/review/hop-gun-ipa",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Passionfruit, mango, banana and pineapple over flavorful malt; slightly thin on the tongue, restrained bitterness and some initial graininess."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Fresh-fruit impression with marked pine, a little honey and mustiness; plum emerges as it warms."
+      }
+    ]
+  },
+  "funky-buddha-floridian": {
+    "name": "Funky Buddha Floridian",
+    "family": "Beer",
+    "sampleYear": null,
+    "dateLabel": "August 7, 2016 bottled hefeweizen review · 5.2% reference; exact sample date not stated",
+    "checkedAt": "2026-12-25",
+    "sourceName": "Absolute Beer · David Keith",
+    "sourceUrl": "https://absolutebeer.com/reviews/floridian-hefeweizen/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Soft, smooth medium body with moderate fizz; bread dough opens into ripe banana and tart citrus."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Earthy yeast character, grassy notes and clove."
+      }
+    ]
+  },
+  "abita-andygator": {
+    "name": "Abita AndyGator",
+    "family": "Beer",
+    "sampleYear": null,
+    "dateLabel": "March 19, 2015 judge review, updated February 20, 2025 · 8% reference; exact sample date not stated",
+    "checkedAt": "2026-12-25",
+    "sourceName": "The Beer Connoisseur · BC Review judges",
+    "sourceUrl": "https://beerconnoisseur.com/beer/andygator/",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Layered malt from bread to graham-cracker richness, with honey, gentle caramelized sweetness and a vanilla-like smoothness."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Clear malt character."
+      },
+      {
+        "stage": "Finish",
+        "line": "Clean, full-textured ending."
+      }
+    ]
+  },
 });
 export function getIndependentTastingReference(entry) {
   if(!entry||entry.duplicateOf||!Object.hasOwn(INDEPENDENT_TASTING_REFERENCES,entry.id))return null;
