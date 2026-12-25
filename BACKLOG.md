@@ -1,9 +1,9 @@
 # Voodoo Dink Library · improvement backlog
 
-## Next opportunities after cycles 161–166
+## Next opportunities after cycles 173–178
 
-- Further exact stage gaps where genuinely suitable sources exist (e.g. standard PATRÓN/Herradura, rum/whiskey body, not alternate expressions); Don Julio 1942 old review and SKYY formulation remain unresolved. No whole-audit restart.
-- Practical service scenario review at narrow normal and enlarged text, focusing only on observed workflow friction, exact source retrieval or material reliability.
+- Further exact stage gaps only where genuinely suitable sources exist, e.g. exact Del Maguey Chichicapa, scoped current Vida Clásico, standard rum or other exact whiskey; no alternate PATRÓN lines, old Herradura/Fortaleza archives, Don Julio 1942 or SKYY formulation assertions without a suitable source. No whole-audit restart.
+- Practical service scenario review at narrow normal and enlarged text; verify review-stage select, empty recovery, scoped recall and comparison at 320×568/200%, focusing only on observed workflow friction, exact source retrieval or material reliability.
 - Reassess diminishing returns; compare, additional tasting search and separate practice now integrated, no need for duplicate dashboards.
 
 

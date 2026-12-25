@@ -1,22 +1,48 @@
 # Voodoo Drink Library · measured development scorecard
 
-## Candidate cycle 172 · body wording search
+## Candidate cycle 178 · exact reference breadth
+Four standard Irish/Speyside body-stage gaps and one Jim Beam 7-year finish gap addressed by independently scoped tastings, 38→43 reviews and 15→20 Whiskey. Full-body matches16→21 (18 Whiskey), medium aliases16→20, explicit body forms24→29. Review-stage cinnamon result count9→11 (4 aroma,1 palate/texture,6 finish); all 43 practice records remain unique in 10/10/10/10/3 bounded rounds. 16 related tests pass; full current candidate 533/533 locally. Same 648 legacy query/sort combinations, all 359 related ranks and reasons and nine flavor facets identical to release172; no catalog/strength change.
+
+
+## Candidate cycle 177 · scope-aware comparison order
+Scoped finish search reorders the independent comparison only: both PiggyBack and standard WhistlePig 10 finish go from second to first row; original three fields per review and separate sample proofs/source links retained. Nine related tests pass.
+
+
+## Candidate cycle 176 · matched-stage recall
+In a single ginseng finish example, prior study revealed all three stage rows; narrowed practice now reveals one exact finish, with source and one-tap full inspection preserved. Different stage scopes with identical IDs do not resume the wrong round. Seven related automated checks passed.
+
+
+## Candidate cycle 175 · narrow recovery
+A zero-match review stage previously offered only clearing filters or manually choosing all reviews; now one counted action retains the original query and filters. Synthetic ginseng + Spice + Whiskey aroma0→all-review1, result focus restored.
+
+
+## Candidate cycle 174 · additional review stage precision
+Live 172 cinnamon returned eight mixed-stage results; after five new sources, nine all-stage matches. Three optional choices inside the existing native selector isolate exactly four aroma, four finish, one palate/texture. Full body16 in palate/texture, zero finish; same source text and matched profile IDs. Two tests red→green, 11 related passed.
+
+
+## Candidate cycle 173 · five batch-aware references
+Five explicit texture-stage gaps covered using separate independent sample notes, 33→38 reference entries and 10→15 Whiskey. Full body/bodied/weight forms 11→16, medium forms12→16, all body forms19→24; original exact query and count contracts retained with expanded data. Practice coverage 38 eligible unique cards in 10/10/10/8. Tests preserve date/ABV scope and exact query across navigation. No real-world sensory or venue claims.
+
+
+PR64 rounds 167–172 LIVE: main 53d5a2a8359a4496a2a1c650d10c77c1719295f9 exact tree 0042671c7a5d9859d80452837f2e42a25efc1a70 runtime 514e0bace5323910ead80540; 524/524 local tests, CI 51739616032 Node22/24 and Pages 51739853142 build/deploy/report success, 15 public paths exact. Actual 320×568 desktop CSS viewport at 200% root text: Refine Whiskey 172→10 extra references with blank query, Study additional references (10); full body eight matches with exact PiggyBack full weight excerpt; ginseng + Spice one match with primary-flavor scope notice. Discover opened PiggyBack independent note focused at y133.56; comparison with standard 10-year displayed distinct 48.28% / 50% sample scope; close restored ginseng and Discover focus. Zero measured overflow/effective short targets in Refine and comparison. No physical iPhone, VoiceOver, touch or installed offline-disconnect test. All 44 release hashes, 648 legacy combinations, 359 related ranks/reasons and nine flavor facets unchanged as applicable; both catalogs, food and base audit unchanged.
+
+## Deployed cycle 172 · body wording search
 Same 33 references, synthetic full body 3→11, full bodied 4→11, medium body 5→12, medium bodied 0→12. Identical results and ranking across body/bodied/weight aliases; 19 explicit weight/body references only. Eight Whiskey matches for full body incl exact PiggyBack full-weight excerpt. No primary corpus changes or implied measured body. Differential check against release166: all 648 legacy search/filter/ranking combinations (including body wording), all 359 related rankings and explanation strings, and nine flavor facets identical.
 
-## Candidate cycle 171 · discover additional notes without typing
+## Deployed cycle 171 · discover additional notes without typing
 Existing Refine opens one new source-mode toggle, no separate screen; 172 Whiskey results to 10 exact reference entries, Study additional references (10) without query. Prior family/sort, source-stage and training switching preserved. Two target tests green.
 
-## Candidate cycle 170 · combined-corpus scope clarity
+## Deployed cycle 170 · combined-corpus scope clarity
 Chicory/ginger/nuts plus Roast remains exactly one Appleton; Limestone plus Dry impressions remains one Evan 1783, no match on Roast. One combined selector notice, same exact source excerpts/counts, accessible description and hide on clear. Targeted checks green.
 
-## Candidate cycle 169 · discovery source detour
-Actual release166 selected additional reference Appleton was y4758; profile title y302 after Discover (4456px gap). Single existing action now opens selected source directly just like result cards; no new control. Targeted tests show three scopes plus pending keyboard query, exact return; actual after pending.
+## Deployed cycle 169 · discovery source detour
+Actual release166 selected additional reference Appleton was y4758; profile title y302 after Discover (4456px gap). Single existing action now opens selected source directly just like result cards; no new control. Targeted tests show three scopes plus pending keyboard query, exact return; actual checked below.
 
-## Candidate cycle 168 · further exact texture coverage
+## Deployed cycle 168 · further exact texture coverage
 28→33 independent references, now ten Whiskey references without altering catalog or ABV. Seven targeted checks incl exact source, 33 unique bounded cards, search ginseng→PiggyBack and compare standard 10-year separate sample scope. No private barrel mapping.
 
 
-## Candidate cycle 167 · source-scoped whiskey textures
+## Deployed cycle 167 · source-scoped whiskey textures
 Five formerly unestablished body fields now have separately scoped independent review observations. Baseline 512/512; targets 7/7 incl 28 cards in 10/10/8 bounded batches, exact sample scope, primary/venue retained. No new catalog IDs or negative-note claims.
 
 

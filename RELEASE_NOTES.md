@@ -1,22 +1,48 @@
 # December 24, 2026 · cycle 103 (published)
 
-## Candidate cycle 172 · body, bodied and weight word matching
+## Candidate cycle 178 · five standard whiskey reference samples
+Add dated seven-year Jim Beam Black, Jameson Black Barrel, Yellow Spot 12 and two distinct Glenlivet age-statement samples from independent reviews. Stronger body/finish lookup, exact expression and age, separate reference strength and date. All remain available through current stage-aware search, compare and practice.
+
+
+## Candidate cycle 177 · compare the review stage you selected
+Comparing while an additional tasting stage is selected puts that stage first on both review references, while keeping all other notes, dates and links visible.
+
+
+## Candidate cycle 176 · practice only the review stage selected
+Choose a specific additional tasting stage and start existing review practice to recall that stage. Full source and inspection remain available, and a paused stage-specific round is never confused with an all-stage round.
+
+
+## Candidate cycle 175 · widen a review-stage search without losing context
+If a selected independent tasting stage has no matches but the whole review does, one counted button returns to all stages of additional reviews with the original words and filters intact.
+
+
+## Candidate cycle 174 · search independent references by stage
+Use the existing Tasting selector to choose additional aroma, palate/texture or finish, alongside all additional reviews. Match counts and source excerpts use exact recorded stages, and opening a result returns to the same query and scope.
+
+
+## Candidate cycle 173 · additional whiskey body and finish
+Five documented reviewer samples are searchable, comparable and available to study, keeping exact expression and batch scope separate from existing producer profiles and venue strength. Adds Sagamore Small Batch and Double Oak, Rabbit Hole Cavehill, Widow Jane Decadence and Lucky Thirteen.
+
+
+PR64 rounds 167–172 LIVE: main 53d5a2a8359a4496a2a1c650d10c77c1719295f9 exact tree 0042671c7a5d9859d80452837f2e42a25efc1a70 runtime 514e0bace5323910ead80540; 524/524 local tests, CI 51739616032 Node22/24 and Pages 51739853142 build/deploy/report success, 15 public paths exact. Actual 320×568 desktop CSS viewport at 200% root text: Refine Whiskey 172→10 extra references with blank query, Study additional references (10); full body eight matches with exact PiggyBack full weight excerpt; ginseng + Spice one match with primary-flavor scope notice. Discover opened PiggyBack independent note focused at y133.56; comparison with standard 10-year displayed distinct 48.28% / 50% sample scope; close restored ginseng and Discover focus. Zero measured overflow/effective short targets in Refine and comparison. No physical iPhone, VoiceOver, touch or installed offline-disconnect test. All 44 release hashes, 648 legacy combinations, 359 related ranks/reasons and nine flavor facets unchanged as applicable; both catalogs, food and base audit unchanged.
+
+## Deployed cycle 172 · body, bodied and weight word matching
 The additional review search now recognizes these direct linguistic equivalents only where an affirmative texture note explicitly uses one. Shows the actual recorded line, not rewritten claims; primary flavor and tasting corpus unchanged.
 
-## Candidate cycle 171 · browse exact additional notes from Refine
+## Deployed cycle 171 · browse exact additional notes from Refine
 One source-scope toggle in existing advanced filters makes all 33 references (or current matching subset) discoverable directly without typing. Same study, search and compare workflows; existing primary/training corpus controls remain consistent.
 
-## Candidate cycle 170 · distinguish primary flavor filters from independent reviews
+## Deployed cycle 170 · distinguish primary flavor filters from independent reviews
 When both are active, one concise existing notice and source-stage marker clarify which corpus supplied the match. No new claim, no altered flavor counts.
 
-## Candidate cycle 169 · Discover respects explicit search corpus
+## Deployed cycle 169 · Discover respects explicit search corpus
 Browse a random match in tasting, additional reference, or ingredients mode and land directly at the relevant existing profile section. Normal discovery, exact search selection and Back preserved.
 
-## Candidate cycle 168 · exact rye and bourbon reference expansion
+## Deployed cycle 168 · exact rye and bourbon reference expansion
 Additional sample texture and finish coverage for Belle Meade Classic, Rittenhouse and three standard WhistlePig expressions. Source and sample proof separate from primary and actual venue, with no private barrel inference.
 
 
-## Candidate cycle 167 · whiskey texture evidence
+## Deployed cycle 167 · whiskey texture evidence
 Five exact dated whiskey references join the existing independent tasting lookup, comparison and practice. Three standard Evan Williams expressions, Bernheim Original and Pikesville. Original notes and strengths remain separate and unchanged.
 
 

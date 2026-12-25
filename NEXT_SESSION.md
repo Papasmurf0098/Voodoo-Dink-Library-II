@@ -1,23 +1,49 @@
 # Voodoo Drink Library II · next session
 
-## Candidate cycle 172 · natural body wording in exact additional notes
-With same 33 references, before: full body 3 results, full bodied 4, body7/bodied4; after: full body/bodied/weight each identical 11; medium forms identical12; all body forms19; eight Whiskey full/medium-to-full sample references. Explicit body/weight/bodied alias only in affirmative Texture / palate source lines; no inference, source wording unchanged; separate scope note explains equivalence. Two targeted red→green, full 524/524 passed; publication pending.
-
-## Candidate cycle 171 · direct additional reference browsing
-Existing Refine drawer now offers Additional tasting references, so the user can browse/study without entering a dummy search word. Explicit scope switch preserves query/family/dish/flavor/sort/Saved and syncs when selecting other tasting stages; training mode and additional references mutually exclusive. Synthetic Whiskey 172→10, ten reference practice cards, uncheck 172; targets red→green, full 522/522 passed; publication pending.
-
-## Candidate cycle 170 · explicit primary flavor filter scope
-When Additional references search combines with any flavor facet, the existing accessible selection note clarifies the flavor facet matches primary profile notes, not the separate review; card excerpt labels primary. Sweet/dry caveat retained when relevant and hidden otherwise. Exact result/ingredient/strength and other facets unchanged. Two targets red→green, full 520/520 passed; publication pending.
-
-## Candidate cycle 169 · scope-aware Discover
-Actual release166 320×568/200% chicory ginger nuts Additional scope 1 Appleton; Discover opened header (y302), reference y4758. Collection random action now opens exact matching ingredient, primary tasting or additional note when explicit corpus is active, preserving random selection, route and return focus. Keyboard pending query ginseng resolves PiggyBack before opening. Two tests red→green, full 518/518 passed; publication pending.
-
-## Candidate cycle 168 · further five standard whiskey samples
-Belle Meade Classic, Rittenhouse 100-proof, WhistlePig standard PiggyBack 6, 10 and 15 added separately. Explicit 10-year small-batch blended sample; private-barrel Old World 12-year excluded. 33 exact references total, 10 Whiskey, 33 unique practice cards in 10/10/10/3. Seven targets green; full 516/516 passed; publication pending.
+## Candidate cycle 178 · five further exact standard samples
+Jim Beam Black 7-year (finish gap), Jameson Black Barrel, Yellow Spot 12, Glenlivet 12 and 18 (body gaps), separate dated BTI references. Exact age/expression guards, no primary data changes. 38→43 reviews, Whiskey15→20. Natural body aliases all29, full21 (18 Whiskey), medium20; cinnamon now 11 additional refs, 4 aroma, 1 palate/texture, 6 finish. Stage-focused search, comparison and recall retained. Targeted red→green, 16/16 related tests. Isolated 174 full checkpoint 528/528 passed; earlier 173 mixed-state test run had an outdated expanded count fixture and concurrent source edit, fixed and superseded by that isolated pass. Full current candidate 533/533 passed on local Node 24; isolated America/New_York check running; 648 legacy search/sort combinations, 359 related ranks/reasons and 9 flavor facets identical to release172. 44 release asset hashes verified; both catalog JSONs, food and base audit byte-identical and unchanged. Publication pending.
 
 
-## Candidate cycle 167 · first whiskey independent reference batch
-Five exact body/finish notes for Evan Williams Black Label/1783/BiB, Bernheim Original 7-year and Pikesville rye. Family-aware exact identity guard; 23→28 independently sourced references, no primary catalog, strength or flavor changes. Seven targeted checks including 28 unique recall cards and new Whiskey search/compare green; full 514/514 passed; publication pending.
+## Candidate cycle 177 · relevant review stage first in comparison
+When comparing from an explicit additional review stage, order that stage first for both samples, retaining every exact note, source link, date and scope. No change to normal all-stage comparison. PiggyBack and standard WhistlePig 10 finish moves from second row to first for each; two separate proofs remain visible. Nine targeted tests passed.
+
+
+## Candidate cycle 176 · stage-aware recall with exact checkpoint identity
+When the reference stage selector is narrowed, study asks and reveals just the selected review stage; the full profile still contains all sources and return preserves the card. Scope is part of the checkpoint signature, so matching IDs cannot resume a different stage. Legacy all-review fingerprint unchanged. Ginseng finish round pauses, switches to all reviews (new start), switches back and resumes exact answer after reload. Seven target tests green.
+
+
+## Candidate cycle 175 · review-stage empty recovery
+When a narrower independent review stage has zero matches but the same query has matches across all independent stages, show a counted one-tap 'Search all review stages' action. Guard current result and pending query; preserve family, dish, query, Saved, flavor and sort; focus result count. Ginseng + Whiskey + Spice, aroma zero → one all-review match, primary flavor scope retained. Regression and prior corpus alternatives pass.
+
+
+## Candidate cycle 174 · additional stage selection
+Live release172 at 320×568/200%: cinnamon returned eight mixed stages with no narrower independent-note option. Across expanded 38 refs, cinnamon nine exact matches now split by new options in the existing counted stage selector: four aroma, one palate/texture, four finish. Full-body16 limited to explicit texture, finish0. Refine, direct note opening, scope notice, study selection and return focus follow all independent-review stages, not primary notes. Two new target tests red→green; 11 related tests passed; full batch verification pending. No catalog edit.
+
+
+## Candidate cycle 173 · batch-scoped and standard whiskey references
+Five independent reviews add explicit body and finish observations for Sagamore Small Batch 2G and Double Oak 8AI, Rabbit Hole Cavehill four-grain, Widow Jane Decadence 2025 maple-cask batch 2 and Lucky Thirteen 2025 blend (batch not stated). Preserve primary, venue and earlier historical references including Sagamore 41.5% listing and Decadence 2020 record. 33→38 reference notes, 10→15 Whiskey; body aliases now 24 explicit, full forms16, medium forms16, Whiskey full13. Details in RESEARCH_AUDIT.md. No suitable current standard PATRÓN/Herradura/Fortaleza sample located in reviewed BTI sources; do not transfer alternate labels or stale tasting. Pending full suite/publication.
+
+
+PR64 rounds 167–172 LIVE: main 53d5a2a8359a4496a2a1c650d10c77c1719295f9 exact tree 0042671c7a5d9859d80452837f2e42a25efc1a70 runtime 514e0bace5323910ead80540; 524/524 local tests, CI 51739616032 Node22/24 and Pages 51739853142 build/deploy/report success, 15 public paths exact. Actual 320×568 desktop CSS viewport at 200% root text: Refine Whiskey 172→10 extra references with blank query, Study additional references (10); full body eight matches with exact PiggyBack full weight excerpt; ginseng + Spice one match with primary-flavor scope notice. Discover opened PiggyBack independent note focused at y133.56; comparison with standard 10-year displayed distinct 48.28% / 50% sample scope; close restored ginseng and Discover focus. Zero measured overflow/effective short targets in Refine and comparison. No physical iPhone, VoiceOver, touch or installed offline-disconnect test. All 44 release hashes, 648 legacy combinations, 359 related ranks/reasons and nine flavor facets unchanged as applicable; both catalogs, food and base audit unchanged.
+
+## Deployed cycle 172 · natural body wording in exact additional notes
+With same 33 references, before: full body 3 results, full bodied 4, body7/bodied4; after: full body/bodied/weight each identical 11; medium forms identical12; all body forms19; eight Whiskey full/medium-to-full sample references. Explicit body/weight/bodied alias only in affirmative Texture / palate source lines; no inference, source wording unchanged; separate scope note explains equivalence. Two targeted red→green, full 524/524 passed; deployed via PR64.
+
+## Deployed cycle 171 · direct additional reference browsing
+Existing Refine drawer now offers Additional tasting references, so the user can browse/study without entering a dummy search word. Explicit scope switch preserves query/family/dish/flavor/sort/Saved and syncs when selecting other tasting stages; training mode and additional references mutually exclusive. Synthetic Whiskey 172→10, ten reference practice cards, uncheck 172; targets red→green, full 522/522 passed; deployed via PR64.
+
+## Deployed cycle 170 · explicit primary flavor filter scope
+When Additional references search combines with any flavor facet, the existing accessible selection note clarifies the flavor facet matches primary profile notes, not the separate review; card excerpt labels primary. Sweet/dry caveat retained when relevant and hidden otherwise. Exact result/ingredient/strength and other facets unchanged. Two targets red→green, full 520/520 passed; deployed via PR64.
+
+## Deployed cycle 169 · scope-aware Discover
+Actual release166 320×568/200% chicory ginger nuts Additional scope 1 Appleton; Discover opened header (y302), reference y4758. Collection random action now opens exact matching ingredient, primary tasting or additional note when explicit corpus is active, preserving random selection, route and return focus. Keyboard pending query ginseng resolves PiggyBack before opening. Two tests red→green, full 518/518 passed; deployed via PR64.
+
+## Deployed cycle 168 · further five standard whiskey samples
+Belle Meade Classic, Rittenhouse 100-proof, WhistlePig standard PiggyBack 6, 10 and 15 added separately. Explicit 10-year small-batch blended sample; private-barrel Old World 12-year excluded. 33 exact references total, 10 Whiskey, 33 unique practice cards in 10/10/10/3. Seven targets green; full 516/516 passed; deployed via PR64.
+
+
+## Deployed cycle 167 · first whiskey independent reference batch
+Five exact body/finish notes for Evan Williams Black Label/1783/BiB, Bernheim Original 7-year and Pikesville rye. Family-aware exact identity guard; 23→28 independently sourced references, no primary catalog, strength or flavor changes. Seven targeted checks including 28 unique recall cards and new Whiskey search/compare green; full 514/514 passed; deployed via PR64.
 
 
 PR63 round166 LIVE: main f986e0a19be6e4904bae8ba651b368335c256df4 exact tree 48c26e3d056aa63638419131337469e2061c6857 runtime 244e72a29962bb859b017682; 512/512 tests, CI 51736328289 Node22/24 and Pages 51736587494 build/deploy/report success, 15 public paths exact. Actual same 320×568/200% Appleton revealed practice now library-stage scroll/client 271/271 (was434/271), result-bar247/247 (was422/247), label247/247 (was422), select245/245 (was420) and 64px height, answer visible, zero measured overflows or effective short targets. Native phone/VoiceOver/touch unverified.

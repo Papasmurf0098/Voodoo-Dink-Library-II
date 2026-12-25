@@ -31,7 +31,15 @@ export function getCocktailMenuSections(entry) {
 export const TRAINING_FIELDS = Object.freeze({ingredients:'Ingredients',build:'Build / batch',ice:'Ice / method',presentation:'Glass / garnish'});
 export const TASTING_STAGES = Object.freeze(['Palate','Aroma','Body','Finish']);
 export const ADDITIONAL_TASTING_SCOPE='Additional references';
-export const TASTING_SEARCH_SCOPES=Object.freeze([...TASTING_STAGES,ADDITIONAL_TASTING_SCOPE]);
+const ADDITIONAL_STAGE_FIELDS=Object.freeze({
+  'Additional aroma':['Aroma'],
+  'Additional palate / texture':['Palate','Texture / palate'],
+  'Additional finish':['Finish'],
+});
+export function isAdditionalTastingScope(stage) {
+  return stage===ADDITIONAL_TASTING_SCOPE||Object.hasOwn(ADDITIONAL_STAGE_FIELDS,stage);
+}
+export const TASTING_SEARCH_SCOPES=Object.freeze([...TASTING_STAGES,ADDITIONAL_TASTING_SCOPE,...Object.keys(ADDITIONAL_STAGE_FIELDS)]);
 export const DEFAULT_SORT = 'relevance';
 export const SORT_OPTIONS = Object.freeze(['relevance','name','name-desc','abv-asc','abv-desc','family','confidence','original']);
 export const FAMILY_ORDER = ['All', ...globalThis.VoodooDataSchema.families];
@@ -264,9 +272,10 @@ function indexAffirmativeTastingRows(rows) {
 }
 export function tastingMatchLines(entry,query,stage='') {
   const terms=tokenize(query);
-  const additional=stage===ADDITIONAL_TASTING_SCOPE;
+  const additional=isAdditionalTastingScope(stage);
   const rows=additional?entry._additionalTastingRows||[]:entry._tastingRows||[];
-  return rows.filter(row=>(additional||!TASTING_STAGES.includes(stage)||row.field===stage)&&(!terms.length||terms.some(term=>row.tokens.some(token=>token.startsWith(term)))))
+  const reviewFields=ADDITIONAL_STAGE_FIELDS[stage];
+  return rows.filter(row=>(additional?(!reviewFields||reviewFields.includes(row.field)):!TASTING_STAGES.includes(stage)||row.field===stage)&&(!terms.length||terms.some(term=>row.tokens.some(token=>token.startsWith(term)))))
     .map(({field,line})=>({field,line}));
 }
 
@@ -353,7 +362,7 @@ export function enrichEntry(entry, index = 0) {
     _tastingRows:tastingRows,
     _additionalTastingRows:additionalRows,
     _tastingTokens:tastingRows.flatMap(row=>row.tokens),
-    _tastingStageTokens:{...Object.fromEntries(TASTING_STAGES.map(stage=>[stage,tastingRows.filter(row=>row.field===stage).flatMap(row=>row.tokens)])),[ADDITIONAL_TASTING_SCOPE]:additionalRows.flatMap(row=>row.tokens)},
+    _tastingStageTokens:{...Object.fromEntries(TASTING_STAGES.map(stage=>[stage,tastingRows.filter(row=>row.field===stage).flatMap(row=>row.tokens)])),[ADDITIONAL_TASTING_SCOPE]:additionalRows.flatMap(row=>row.tokens),...Object.fromEntries(Object.entries(ADDITIONAL_STAGE_FIELDS).map(([scope,fields])=>[scope,additionalRows.filter(row=>fields.includes(row.field)).flatMap(row=>row.tokens)]))},
     _trainingSearch: trainingSearch,
     _trainingLines: trainingLines,
     _trainingFieldTokens: trainingFieldTokens,
