@@ -549,6 +549,29 @@ export function getTermStudyCards(entries){
   return [...cards.values()].sort((a,b)=>a.id.localeCompare(b.id));
 }
 
+// One named ingredient per selected set, with exact example source scope.
+export function getProductStudyCards(entries,{trainingOnly=false}={}) {
+  const cards=new Map();
+  for(const [id,rows] of buildSupplementalRecipeReferences(entries)){
+    const selected=rows.filter(row=>!trainingOnly||row.trainingLine);
+    if(!selected.length)continue;
+    const product=selected[0].product;
+    cards.set(id,{
+      id:'product:'+id,term:product.name,type:'product',
+      question:'What is the documented character of '+product.name+'?',
+      answer:product.kind+'. '+product.notes,
+      scope:'Separate named product reference, not confirmation of the venue bottle, finished cocktail or allergen status.'+(product.menuContext?' '+product.menuContext:''),
+      sourceUrl:product.sourceUrl,sourceLabel:product.sourceLabel,additionalSource:product.additionalSource,
+      menuContext:product.menuContext,checkedAt:product.checkedAt,
+      examples:selected.map(row=>({recipeId:row.recipeId,recipeName:row.recipeName,lines:[
+        ...(!trainingOnly&&row.catalogLine?[{field:row.trainingLine?'Recorded ingredient':'Recorded menu ingredient',line:row.catalogLine}]:[]),
+        ...(row.trainingLine?[{field:'Original training page '+row.page,line:row.trainingLine}]:[]),
+      ]})),
+    });
+  }
+  return [...cards.values()].sort((a,b)=>a.id.localeCompare(b.id));
+}
+
 // The restaurant's Fernet-Menta and the producer's Brancamenta refer
 // to the same already-reviewed Branca Menta catalog reference by name.
 // Keep the additional producer/menu context without duplicating a recipe note.

@@ -265,3 +265,20 @@ test('exact menu-only product notes never claim the generic original sheet confi
   assert.match(refs[1].product.notes,/tomato.*vegetable.*pepper/i);
   assert.match(refs[1].product.notes,/not.*venue/i);
 });
+
+test('named ingredient product practice uses one card per exact reference and source-scoped selected examples',async()=>{
+  const {getProductStudyCards}=await import('../js/build-sheets.js');
+  const cards=getProductStudyCards(entries);
+  assert.equal(cards.length,18);
+  assert.equal(new Set(cards.map(c=>c.id)).size,18);
+  assert.ok(cards.every(c=>c.id.startsWith('product:')&&c.sourceUrl.startsWith('https://')&&c.answer&&c.examples.length));
+  const borghetti=cards.find(c=>c.id==='product:caffe-borghetti');
+  assert.equal(borghetti.examples.length,3);
+  const selected=getProductStudyCards(entries.filter(e=>e.id==='endless-bloody-mary'));
+  assert.deepEqual(selected.map(c=>c.id),['product:irvines-vodka','product:zing-zang-bloody-mary']);
+  assert.ok(selected.every(c=>c.examples[0].lines.every(l=>l.field==='Recorded menu ingredient')));
+  assert.equal(getProductStudyCards(entries,{trainingOnly:true}).length,15);
+  assert.equal(getProductStudyCards(entries.filter(e=>e.id==='endless-bloody-mary'),{trainingOnly:true}).length,0);
+  const training=getProductStudyCards(entries,{trainingOnly:true}).find(c=>c.id==='product:caffe-borghetti');
+  assert.ok(training.examples.every(e=>e.lines.every(l=>l.field.startsWith('Original training page'))));
+});
