@@ -2199,3 +2199,24 @@ test('dated supplementary tastings remain visibly separate from the existing cat
   const unrelated=await mount('?drink=gray-whale-gin');
   try{assert.equal(unrelated.$('[data-independent-tasting]'),null);}finally{unrelated.close();}
 });
+
+test('legacy capitalized whiskey category deep link selects the unified tab and restores eight-profile collection on Back',async()=>{
+  const ui=await mount('?family=Whiskey&category=American+Whiskey');
+  try{
+    const tab=ui.$('[data-category="American whiskey"]');
+    assert.ok(tab);
+    assert.equal(tab.getAttribute('aria-pressed'),'true');
+    assert.match(tab.getAttribute('aria-label'),/8 matching profiles/);
+    assert.equal(ui.$('[data-category="American Whiskey"]'),null);
+    assert.match(ui.$('#resultCount').textContent,/^8 profiles/);
+    assert.equal(new URL(ui.win.location.href).searchParams.get('category'),'American whiskey');
+    ui.click('[data-card-id="high-west-american-prairie"] .card-open');
+    assert.ok(ui.$('#profileTitle').textContent.includes('High West American Prairie'));
+    ui.click('.profile-back');
+    await until(()=>ui.$('#profileLayer').getAttribute('aria-hidden')==='true');
+    assert.equal(ui.$('[data-category="American whiskey"]').getAttribute('aria-pressed'),'true');
+    assert.match(ui.$('#resultCount').textContent,/^8 profiles/);
+    await until(()=>ui.win.document.activeElement.closest('[data-card-id]')?.dataset.cardId==='high-west-american-prairie');
+    assert.equal(ui.win.document.activeElement.closest('[data-card-id]')?.dataset.cardId,'high-west-american-prairie');
+  }finally{ui.close();}
+});

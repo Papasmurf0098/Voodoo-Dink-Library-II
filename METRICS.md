@@ -1,13 +1,23 @@
 # Voodoo Drink Library · measured development scorecard
 
+## Candidate cycles 138–139
+
+Actual baseline case-only tabs 6+2; candidate one facet 8, both legacy routes same selection, exact result/filtered counts and Back/focus verified synthetically. Relative text sizes preserve default measured values (family15/count12, category13/count12, breadcrumb13, stage46/summary13). Category grid uses at least 6.5rem when room permits and at most two columns. Actual live remeasure pending. No physical device or staff behavior measurement.
+
+
+## Next navigation baseline (actual release135)
+
+Whiskey category shows two case-only tabs: American whiskey 6 and American Whiskey 2; dataset normalization confirms exactly one duplicate category label within a family. Target union 8 without changing source category wording. Actual 320×568 CSS root16→32: family names15→15 and counts12→12; category names13→13 and counts12→12; breadcrumb13→13; stage kicker12→12, title46→46, summary13→13; category button width105px at both scales. No observed horizontal overflow/effective short targets, but text does not honor enlargement. Candidate work next session; no physical device claim.
+
+
 ## Cycle 137
 
-Three exact alternate-name queries (Cuarenta Y Tres, its liqueur form, Saint Germain) baseline zero ordinary/comparison matches; candidate 3/3 canonical first, exact independent-review label and zero original-training field matches. Full local 462/462. User time not measured.
+Three exact alternate-name queries (Cuarenta Y Tres, its liqueur form, Saint Germain) baseline zero ordinary/comparison matches; candidate 3/3 canonical first, exact independent-review label and zero original-training field matches. Full local 462/462 and Node22/24 CI. Actual Cuarenta Y Tres 0→1 after update; Saint Germain 1 canonical, exact independent-review labels. No real user time measured.
 
 
 ## Cycle 136
 
-Three added independent tasting reference sections (two dated samples and one publication-update date only) supply nine attributed stage/texture/finish lines. Zero new catalog IDs, changes to audited catalog tasting, recipes, pairing links, strength, search filters or study answers. Candidate exact identity guarding and three profile DOM tests pass; full local suite 461/461.
+Three added independent tasting reference sections (two dated samples and one publication-update date only) supply nine attributed stage/texture/finish lines. Zero new catalog IDs, changes to audited catalog tasting, recipes, pairing links, strength, search filters or study answers. Exact identity guarding and three profile DOM tests pass; full local suite 461/461, final 462/462. Actual after worker reopening all three source/date-scoped notes and correct review links visible in existing Tasting section; Licor 43/Nonino sampled 320×568 root32 had zero measured overflow/effective short targets.
 
 
 ## Cycles 132–135

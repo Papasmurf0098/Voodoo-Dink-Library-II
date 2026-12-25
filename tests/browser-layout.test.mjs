@@ -249,3 +249,20 @@ test('measured catalog card typography honors enlarged root text without fixed-s
   assert.match(css,/\.catalog-card\s*\{[^}]*container-type:\s*inline-size[^}]*container-name:\s*catalog-readability/);
   assert.match(css,/@container catalog-readability\s*\(max-width:\s*11rem\)\s*\{[\s\S]*?\.catalog-card__footer\s*\{[^}]*flex-direction:\s*column/);
 });
+
+test('measured category and family navigation labels honor text enlargement with relative category capacity',()=>{
+  const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+  // Actual 320×568 root16→32: family15→15/count12→12,
+  // category13→13/count12→12, breadcrumb13→13, stage46→46.
+  assert.match(css,/\.family-tab__name\s*\{[^}]*font-size:\s*\.9375rem/);
+  assert.match(css,/\.family-tab__count\s*\{[^}]*font-size:\s*\.75rem/);
+  assert.match(css,/\.family-tab__index\s*\{[^}]*font-size:\s*\.75rem/);
+  assert.match(css,/\.category-tab\s*\{[^}]*font-size:\s*\.8125rem/);
+  assert.match(css,/\.category-tab \[data-nav-count\]\s*\{[^}]*font-size:\s*\.75rem/);
+  assert.match(css,/\.category-browser__heading\s*\{[^}]*font-size:\s*\.6875rem/);
+  assert.match(css,/\.breadcrumbs\s*\{[^}]*font-size:\s*\.8125rem/);
+  assert.match(css,/\.stage-header h1\s*\{[^}]*font-size:\s*2\.875rem/);
+  assert.match(css,/\.stage-kicker\s*\{[^}]*font-size:\s*\.75rem/);
+  assert.match(css,/\.stage-summary\s*\{[^}]*font-size:\s*\.8125rem/);
+  assert.match(css,/\.category-tabs\s*\{[^}]*grid-template-columns:\s*repeat\(auto-fit,minmax\(min\(100%,max\(6\.5rem,calc\(\(100% - 8px\) \/ 2\)\)\),1fr\)\)/);
+});

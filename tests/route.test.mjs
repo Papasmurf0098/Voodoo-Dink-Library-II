@@ -129,3 +129,17 @@ test('cocktail menu section is validated, shareable for collection and omitted f
   assert.equal(readRoute('?menuSection=unknown',entries,food).menuSection,'');
   assert.equal(profileUrl('https://example.com/library/?menuSection=after-dinner','the-big-lebowski'),'https://example.com/library/?drink=the-big-lebowski');
 });
+
+test('either historical capitalization of the category resolves to one canonical route without dropping filters',()=>{
+  for(const family of ['Whiskey','All']){
+    for(const category of ['American Whiskey','American whiskey']){
+      const state=readRoute('?family='+family+'&category='+encodeURIComponent(category)+'&q=High+West&scope=favorites',entries,food);
+      assert.equal(state.category,'American whiskey');
+      assert.equal(state.query,'High West');
+      assert.equal(state.scope,'favorites');
+      const roundTrip=readRoute(new URL(routeUrl('/library/',state),'https://example.com').search,entries,food);
+      assert.deepEqual(roundTrip,state);
+    }
+  }
+  assert.equal(readRoute('?family=Spirit&category=American+Whiskey',entries,food).category,'All');
+});

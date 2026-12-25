@@ -1031,3 +1031,25 @@ test('documented independent-review alternate product names stay distinct from m
   }
   assert.equal(searchMatchExcerpts(find('licor-43-original'),'Liquor 43')[0].field,'Menu / original training spelling · p16');
 });
+
+test('case-only American whiskey category labels share one eight-profile navigation facet without changing source data',async()=>{
+  const {getCategories}=await import('../js/catalog.js');
+  const original=payload.entries.filter(e=>e.family==='Whiskey'&&/^american whiskey$/i.test(e.category));
+  assert.equal(original.length,8);
+  assert.deepEqual(getCategories(entries,'Whiskey').filter(c=>/^american whiskey$/i.test(c.name)),[{name:'American whiskey',count:8}]);
+  assert.equal(deriveFacets(entries).categoryCounts.get('Whiskey::American whiskey'),8);
+  assert.equal(deriveFacets(entries).categoryCounts.has('Whiskey::American Whiskey'),false);
+  for(const category of ['American whiskey','American Whiskey']){
+    const state={...base,family:'Whiskey',category};
+    assert.deepEqual(filterCatalog(entries,state).map(e=>e.id).sort(),original.map(e=>e.id).sort());
+    const counts={families:new Map(),categories:new Map()};
+    assert.equal(filterCatalog(entries,state,{navigationCounts:counts}).length,8);
+    assert.equal(counts.categories.get('American whiskey'),8);
+    assert.equal(counts.categories.has('American Whiskey'),false);
+  }
+  assert.equal(original.filter(e=>e.category==='American Whiskey').length,2);
+  const legacy=original.find(e=>e.category==='American Whiskey');
+  assert.equal(find(legacy.id).recordedCategory,'American Whiskey');
+  assert.deepEqual(find(legacy.id).sourceRecord,legacy.sourceRecord);
+  assert.deepEqual(normalizeCatalog({entries:[{id:'unrelated',family:'Spirit',category:'American Whiskey',name:'Synthetic'}]})[0].category,'American Whiskey');
+});
