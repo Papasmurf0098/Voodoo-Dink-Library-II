@@ -1,14 +1,14 @@
 # Voodoo Dink Library · improvement backlog
 
-## Next opportunities after rounds 143–145
+## Next opportunities after rounds 146–150
 
 | Priority | Candidate | Evidence and acceptance | Complexity / guardrails |
 |---|---|---|---|
-| 1 | Directly inspect an original recipe line from technique practice | Revealed technique cards currently show exact source excerpts without a direct route to the full original recipe. Each displayed source line should open the corresponding recipe, reveal and focus the exact field line, and return to the same revealed card and source button without changing the study checkpoint, filters, or Recent. Test duplicate wording in different fields, stale/pending selections, and missing source fallback. | Medium; reuse existing profile/return machinery and exact source-line targets; no new study mode, speculation, or route format. |
-| 2 | Service and accessibility workflow audit | Exercise an actual phone-width training lookup, comparison, practice detour and return at normal and enlarged text; fix material observed friction rather than adding controls. | Small–medium; measured desktop browser simulation is not physical iPhone, native Dynamic Type, or VoiceOver. |
-| 3 | Continue targeted exact-expression service references | Only prioritize useful producer or independent-review details with precise identity/source/date scope; existing comprehensive audit and eight independent notes need no wholesale repetition. | Small–medium; keep palate-first primary notes, evidence separation, and original data intact. |
+| 1 | Verify exact study-source navigation and enlarged layout in the live app | Check revealed technique original-line focus, named product and general ingredient notes, return to same example, expanded 12-example Strain card, and normal/200% full-width source layout at 320 and 390. If actions remain too far down under long optional reference lists, measure and improve their reading order without adding duplicate actions. | Medium; preserve pending-search, scope, paused round and source provenance; desktop CSS simulation only. |
+| 2 | Review remaining practical service and discovery friction | Exercise actual narrow-width profile → comparison → find-a-dish and practice lookup; fix material observed errors before adding features. | Small–medium; no new dashboard, no speculation or redundant producer claims. |
+| 3 | Continue targeted exact-expression service references | Prioritize useful producer or independent review details only with exact identity/source/date scope. The completed item-by-item review and eight independent notes need no wholesale repetition. | Small–medium; palate-first source boundaries and original catalog remain intact. |
 
-Rounds 138–139 implemented both previously listed American whiskey case consolidation and scalable navigation typography. Rounds 140–142 added five independent tasting references, exact comparison links and Santa Teresa alternate title. Rounds 143–145 expand original training vocabulary, exact source-line returns and restore eligible legacy study checkpoints.
+Rounds 146–149 add exact practice-to-source inspection for technique, ingredient and named product examples and retain reveal/queue and exact return, including 19 further optional source associations. Round 150 stacks practice example headings and source lines in one readable column after measured 50px column friction. Verify deployment before relying on these candidate changes.
 
 ## Historical next opportunities after rounds 119–121
 

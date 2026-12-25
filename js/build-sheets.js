@@ -570,7 +570,7 @@ export function getTermStudyCards(entries){
       ...row.catalogLines.map(line=>({field:'Recorded ingredient',line})),
       ...row.trainingLines.map(line=>({field:'Original training page '+row.page,line})),
     ]);
-    for(const row of getTrainingTechniqueNotes(entry))add(entry,'technique',row,row.lines.map(ref=>({field:'Original '+ref.field+' · page '+row.page,line:ref.line})));
+    for(const row of getTrainingTechniqueNotes(entry))add(entry,'technique',row,row.lines.map(ref=>({field:'Original '+ref.field+' · page '+row.page,trainingField:ref.field,line:ref.line})));
   }
   for(const card of cards.values())card.examples.sort((a,b)=>a.recipeName.localeCompare(b.recipeName));
   return [...cards.values()].sort((a,b)=>a.id.localeCompare(b.id));

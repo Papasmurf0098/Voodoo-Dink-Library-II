@@ -885,6 +885,32 @@ function handleClick(event) {
     if (currentStudyAction(actionTarget) && studyRound.cards[studyRound.index]) {
       studyRound.revealed = true; renderStudy(); document.querySelector('#studyAnswer')?.focus();
     }
+  } else if (action === 'study-toggle-examples') {
+    if(currentStudyAction(actionTarget)&&studyRound.revealed&&['terms','products'].includes(studyRound.mode)&&!state.selectedId){
+      const card=studyRound.cards[studyRound.index];
+      if(card?.examples?.length>3){
+        studyRound.examplesExpanded=!studyRound.examplesExpanded;
+        renderStudy();
+        document.querySelector('[data-action="study-toggle-examples"]')?.focus({preventScroll:true});
+      }
+    }
+  } else if (action === 'study-open-ingredient-note') {
+    if(currentStudyAction(actionTarget)&&studyRound.revealed&&!state.selectedId) {
+      const card=studyRound.cards[studyRound.index];
+      const {recipeId,studyNoteType:type,studyNoteId:noteId}=actionTarget.dataset;
+      const currentType=studyRound.mode==='products'?'product':studyRound.mode==='terms'&&card?.type==='ingredient'?'ingredient':'';
+      if(currentType&&type===currentType&&card?.id===type+':'+noteId&&visibleStudyExamples(card).some(example=>example.recipeId===recipeId)){
+        openProfile(recipeId,actionTarget,{studyIngredientSource:{cardId:card.id,type,noteId}});
+      }
+    }
+  } else if (action === 'study-open-training-line') {
+    if(currentStudyAction(actionTarget)&&studyRound.revealed&&studyRound.mode==='terms'&&!state.selectedId) {
+      const card=studyRound.cards[studyRound.index];
+      const {recipeId,studyTrainingField:field,studyTrainingLine:line}=actionTarget.dataset;
+      const matched=card?.type==='technique'&&visibleStudyExamples(card).some(example=>example.recipeId===recipeId&&
+        example.lines.some(ref=>ref.trainingField===field&&ref.line===line));
+      if(matched)openProfile(recipeId,actionTarget,{studyTrainingSource:{cardId:card.id,field,line}});
+    }
   } else if (action === 'study-open-profile') {
     if(currentStudyAction(actionTarget)&&studyRound.revealed&&!['style','terms','products'].includes(studyRound.mode)&&!state.selectedId) {
       const entry=studyRound.cards[studyRound.index];
@@ -1604,7 +1630,7 @@ function studyCheckpoint(round){
   if(!round || !(round.index<round.cards.length||round.remaining.length||round.revisit.length))return null;
   const ids=items=>items.map(item=>item.id);
   return {key:round.key,cards:ids(round.cards),remaining:ids(round.remaining),revisit:ids(round.revisit),
-    index:round.index,revealed:round.revealed,styleGuideOpen:Boolean(round.styleGuideOpen),...(round.mode==='terms'?{termVersion:2}:{})};
+    index:round.index,revealed:round.revealed,styleGuideOpen:Boolean(round.styleGuideOpen),...(round.mode==='terms'?{termVersion:2}:{}),...(round.revealed&&round.examplesExpanded&&['terms','products'].includes(round.mode)?{examplesExpanded:true}:{})};
 }
 function restoreStudyCheckpoint(mode,value,pool,key){
   if(!validStudyCheckpoint(value)||value.key!==key)return null;
@@ -1616,7 +1642,7 @@ function restoreStudyCheckpoint(mode,value,pool,key){
   if(value.remaining.some(id=>reserved.has(id))||value.revisit.some(id=>upcoming.has(id)))return null;
   const entries=ids=>ids.map(id=>byId.get(id));
   return {mode,key,cards:entries(value.cards),remaining:entries(value.remaining),revisit:entries(value.revisit),
-    index:value.index,revealed:value.revealed,styleGuideOpen:value.styleGuideOpen};
+    index:value.index,revealed:value.revealed,styleGuideOpen:value.styleGuideOpen,examplesExpanded:value.examplesExpanded===true&&value.revealed&&['terms','products'].includes(mode)&&Boolean(byId.get(value.cards[value.index])?.examples?.length>3)};
 }
 // Cycle 143 added four vocabulary cards without changing any existing
 // example IDs. Upgrade only a legacy term checkpoint whose complete old
@@ -1780,6 +1806,7 @@ function advanceStudy(marked) {
   if (marked || !studyRound.revealed) studyRound.revisit.push(card);
   studyRound.index++;
   studyRound.revealed=false;
+  studyRound.examplesExpanded=false;
   renderStudy();
   document.querySelector('#studyQuestion')?.focus();
 }
@@ -1793,6 +1820,7 @@ function continueStudy(reviewOnly=false) {
   studyRound.cards=queue.splice(0,STUDY_STEP);
   studyRound.index=0;
   studyRound.revealed=false;
+  studyRound.examplesExpanded=false;
   renderStudy();
   document.querySelector('#studyQuestion')?.focus();
 }
@@ -1804,6 +1832,9 @@ function studyActionsMarkup() {
     ${revealed&&!['style','terms','products'].includes(studyRound.mode)?'<button type="button" class="text-button" data-action="study-open-profile">Inspect full profile</button>':''}</div>`;
 }
 
+function visibleStudyExamples(card){
+  return studyRound?.revealed&&studyRound.examplesExpanded?card.examples:card.examples.slice(0,3);
+}
 function renderStudy() {
   saveStudyCheckpoints();
   const notice=document.querySelector('#studyRecoveryNotice');
@@ -1853,8 +1884,13 @@ function renderStudy() {
         <small class="source-meta">${productMode?'Ingredient reference':'General education'} · Source checked ${escapeHtml(entry.checkedAt)}</small>
         <div class="ingredient-note-links"><a href="${escapeAttribute(safeUrl(entry.sourceUrl))}" target="_blank" rel="noopener noreferrer">${escapeHtml(entry.sourceLabel)} ↗</a>${productMode&&entry.additionalSource?`<a href="${escapeAttribute(safeUrl(entry.additionalSource))}" target="_blank" rel="noopener noreferrer">Product details ↗</a>`:''}${productMode&&entry.menuContext?`<a href="https://voodoobayou.com/menu/" target="_blank" rel="noopener noreferrer">Venue menu ↗</a>`:''}</div>
         <h4>Recorded examples in selection (${entry.examples.length})</h4>
-        ${entry.examples.slice(0,3).map(example=>`<div class="note-group"><strong>${escapeHtml(example.recipeName)}</strong>${example.lines.map(line=>`<p>${escapeHtml(line.field)}: ${escapeHtml(line.line)}</p>`).join('')}</div>`).join('')}
-        ${entry.examples.length>3?`<small>Showing 3 of ${entry.examples.length} recorded profiles.</small>`:''}</div>`:''}
+        ${entry.examples.length>3?`<button type="button" class="text-button" data-action="study-toggle-examples" aria-expanded="${Boolean(studyRound.examplesExpanded)}" aria-controls="studyExamples">${studyRound.examplesExpanded?'Show fewer examples':'Show all '+entry.examples.length+' recorded profiles'}</button>`:''}
+        <div id="studyExamples">${visibleStudyExamples(entry).map(example=>`<div class="note-group">${productMode||entry.type==='ingredient'
+          ?`<button type="button" class="training-technique-source-link" data-action="study-open-ingredient-note" data-recipe-id="${escapeAttribute(example.recipeId)}" data-study-note-type="${escapeAttribute(entry.type)}" data-study-note-id="${escapeAttribute(entry.id.slice(entry.type.length+1))}" aria-label="Open ${escapeAttribute(example.recipeName)} · ${escapeAttribute(entry.term)} reference"><strong>${escapeHtml(example.recipeName)}</strong> · Read exact note ↗</button>`
+          :`<strong>${escapeHtml(example.recipeName)}</strong>`}${example.lines.map(line=>mode==='terms'&&entry.type==='technique'&&line.trainingField
+          ?`<button type="button" class="training-technique-source-link" data-action="study-open-training-line" data-recipe-id="${escapeAttribute(example.recipeId)}" data-study-training-field="${escapeAttribute(line.trainingField)}" data-study-training-line="${escapeAttribute(line.line)}" aria-label="Open ${escapeAttribute(example.recipeName)} · original ${escapeAttribute(line.trainingField)} line: ${escapeAttribute(line.line)}">${escapeHtml(line.field)}: ${escapeHtml(line.line)}</button>`
+          :`<p>${escapeHtml(line.field)}: ${escapeHtml(line.line)}</p>`).join('')}</div>`).join('')}
+        </div>${entry.examples.length>3&&!studyRound.examplesExpanded?`<small>Showing 3 of ${entry.examples.length} recorded profiles.</small>`:''}</div>`:''}
       ${studyActionsMarkup()}`;
     return;
   }
@@ -2162,12 +2198,12 @@ function renderDensityControl() {
   });
 }
 
-function openProfile(id, trigger = document.activeElement) {
+function openProfile(id, trigger = document.activeElement, {studyTrainingSource=null,studyIngredientSource=null} = {}) {
   if (closingProfile || profileBackPending || state.selectedId === id || !state.entries.some((entry) => entry.id === id)) return;
   const ingredientJump=!state.selectedId&&state.ingredientsOnly&&trigger?.matches?.('.card-open');
   const tastingJump=!state.selectedId&&state.tastingOnly&&trigger?.matches?.('.card-open');
   const trainingJump=trigger?.dataset?.referenceSource==='reverse'&&trigger.dataset.trainingOnly==='true';
-  const requestedNote=trigger?.dataset?.ingredientNoteJump;
+  const requestedNote=studyIngredientSource?.type==='product'?studyIngredientSource.noteId:trigger?.dataset?.ingredientNoteJump;
   const productNoteJump=requestedNote&&supplementalRecipeReferences.get(requestedNote)?.some(row=>row.recipeId===id)?requestedNote:'';
   cancelSearch();
   if (!state.selectedId) {
@@ -2176,6 +2212,8 @@ function openProfile(id, trigger = document.activeElement) {
     returnOrigin = trigger?.matches?.('.supplemental-result-link') ? {kind:'supplemental',product:productNoteJump}
       : trigger?.matches?.('.dish-example-open') ? {kind:'example',dish:state.dish}
       : trigger?.matches?.('.card-open') ? {kind:'card'}
+      : studyTrainingSource ? {kind:'study-training-line',...studyTrainingSource}
+      : studyIngredientSource ? {kind:'study-ingredient-note',...studyIngredientSource}
       : trigger?.dataset?.action==='study-open-profile' ? {kind:'study'}
       : trigger?.dataset?.action==='random' ? {kind:trigger.closest('.masthead')?'masthead-random':'stage-random'}
       : null;
@@ -2192,10 +2230,10 @@ function openProfile(id, trigger = document.activeElement) {
   const depth = parentProfileId ? currentDepth + 1 : 1;
   state.selectedId = id;
   syncUrl({ push: true, depth, parentProfileId });
-  renderProfile(id,{ingredientJump,tastingJump,trainingJump,productNoteJump});
+  renderProfile(id,{ingredientJump,tastingJump,trainingJump,productNoteJump,studyTrainingSource,studyIngredientSource});
 }
 
-function renderProfile(id, { fromHistory = false, ingredientJump = false, tastingJump=false, trainingJump=false, productNoteJump='' } = {}) {
+function renderProfile(id, { fromHistory = false, ingredientJump = false, tastingJump=false, trainingJump=false, productNoteJump='', studyTrainingSource=null, studyIngredientSource=null } = {}) {
   const entry = state.entries.find((item) => item.id === id);
   if (entry && history.state?.voodoo?.selectedId===id && !history.state.voodoo.profileKey) syncUrl();
   if (!entry) {
@@ -2348,29 +2386,35 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
     elements.profilePanel.querySelector('.profile-scroll').scrollTop = position.profileScroll || 0;
   }
   const studyInspection=!fromHistory&&studyRound?.revealed&&studyRound.cards[studyRound.index]?.id===id;
-  const trainingTarget = !fromHistory&&(trainingJump||state.trainingOnly||(studyInspection&&studyRound.mode==='build')) ? elements.profilePanel.querySelector('#profileTraining') : null;
+  const trainingTarget = !fromHistory&&(trainingJump||studyTrainingSource||state.trainingOnly||(studyInspection&&studyRound.mode==='build')) ? elements.profilePanel.querySelector('#profileTraining') : null;
   const ingredientTarget=ingredientJump&&!fromHistory?elements.profilePanel.querySelector('#profileIngredients'):null;
   const tastingTarget=tastingJump&&!fromHistory?elements.profilePanel.querySelector('#profileTasting'):null;
   const pairingTarget=studyInspection&&studyRound.mode==='pairing'?elements.profilePanel.querySelector('#profilePairings'):null;
   const productNoteTarget=!fromHistory&&productNoteJump?[...elements.profilePanel.querySelectorAll('[data-product-note]')].find(node=>node.dataset.productNote===productNoteJump):null;
-  if(productNoteTarget)productNoteTarget.closest('#profileIngredientNotes').open=true;
+  const studyIngredientTermTarget=!fromHistory&&studyIngredientSource?.type==='ingredient'?[...elements.profilePanel.querySelectorAll('[data-ingredient-term]')].find(node=>node.dataset.ingredientTerm===studyIngredientSource.noteId):null;
+  const ingredientNotesSection=!fromHistory&&studyIngredientSource?elements.profilePanel.querySelector('#profileIngredientNotes'):null;
+  const noteTarget=productNoteTarget||studyIngredientTermTarget||ingredientNotesSection;
+  if(noteTarget)noteTarget.closest('#profileIngredientNotes').open=true;
   if (trainingTarget) trainingTarget.open = true;
-  const fieldTarget = state.trainingField && trainingTarget?.querySelector(`[data-training-field="${state.trainingField}"]`);
+  const targetField=studyTrainingSource?.field||state.trainingField;
+  const fieldTarget=targetField&&[...(trainingTarget?.querySelectorAll('section[data-training-field]')||[])].find(node=>node.dataset.trainingField===targetField);
+  const exactTrainingLines=studyTrainingSource&&fieldTarget?[...fieldTarget.querySelectorAll('li[data-training-technique-line]')].filter(node=>node.textContent===studyTrainingSource.line):[];
+  const exactTrainingTarget=exactTrainingLines.length===1?exactTrainingLines[0]:null;
   requestAnimationFrame(() => {
     if (state.selectedId !== id) return;
-    if(productNoteTarget?.isConnected){
-      productNoteTarget.scrollIntoView?.({block:'start',behavior:'instant'});
-      productNoteTarget.focus({preventScroll:true});
+    if(noteTarget?.isConnected){
+      noteTarget.scrollIntoView?.({block:'start',behavior:'instant'});
+      noteTarget.focus({preventScroll:true});
       // Modal opening can defer focus in a rendering engine even when the
       // exact note is visible and scrolled. Recover only an unclaimed focus;
       // never move a reader who has already focused another control.
-      const canRetry=()=>state.selectedId===id&&productNoteTarget.isConnected&&!closingProfile&&!profileBackPending&&
+      const canRetry=()=>state.selectedId===id&&noteTarget.isConnected&&!closingProfile&&!profileBackPending&&
         elements.profileLayer.classList.contains('is-open')&&document.activeElement===document.body;
       if(canRetry())requestAnimationFrame(()=>{
         if(!canRetry())return;
-        productNoteTarget.focus({preventScroll:true});
+        noteTarget.focus({preventScroll:true});
         if(canRetry())setTimeout(()=>{
-          if(canRetry())productNoteTarget.focus({preventScroll:true});
+          if(canRetry())noteTarget.focus({preventScroll:true});
         },300);
       });
     } else if(pairingTarget?.isConnected){
@@ -2383,9 +2427,18 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
       tastingTarget.scrollIntoView?.({block:'start',behavior:'instant'});
       tastingTarget.focus({preventScroll:true});
     } else if (trainingTarget?.isConnected) {
-      const destination = fieldTarget || trainingTarget;
+      const destination = exactTrainingTarget || fieldTarget || trainingTarget;
       destination.scrollIntoView?.({block:'start',behavior:'instant'});
       destination.focus({preventScroll:true});
+      // The page may not yet accept focus while its overlay is opening.
+      // Retry only the explicit study inspection target and only when focus is unclaimed.
+      const canRetry=()=>studyTrainingSource&&state.selectedId===id&&destination.isConnected&&!closingProfile&&!profileBackPending&&
+        elements.profileLayer.classList.contains('is-open')&&document.activeElement===document.body;
+      if(canRetry())requestAnimationFrame(()=>{
+        if(!canRetry())return;
+        destination.focus({preventScroll:true});
+        if(canRetry())setTimeout(()=>{if(canRetry())destination.focus({preventScroll:true});},300);
+      });
     } else {
       const restored = position?.selectedId===id && position.compareOpen && position.compareFocus==='open'
         ? elements.profilePanel.querySelector('[data-action="compare-open-profile"]') : null;
@@ -2448,6 +2501,22 @@ function collectionReturnTarget(origin,id) {
       details.open=true;
       if(usable(example))return example;
     }
+  }
+  if(origin?.kind==='study-ingredient-note'){
+    if(studyRound?.revealed&&studyRound.cards[studyRound.index]?.id===origin.cardId){
+      const source=[...document.querySelectorAll('#studyAnswer [data-action="study-open-ingredient-note"]')].find(node=>
+        node.dataset.recipeId===id&&node.dataset.studyNoteType===origin.type&&node.dataset.studyNoteId===origin.noteId);
+      if(usable(source))return source;
+    }
+    return elements.resultCount;
+  }
+  if(origin?.kind==='study-training-line'){
+    if(studyRound?.mode==='terms'&&studyRound.revealed&&studyRound.cards[studyRound.index]?.id===origin.cardId){
+      const source=[...document.querySelectorAll('#studyAnswer [data-action="study-open-training-line"]')].find(node=>
+        node.dataset.recipeId===id&&node.dataset.studyTrainingField===origin.field&&node.dataset.studyTrainingLine===origin.line);
+      if(usable(source))return source;
+    }
+    return elements.resultCount;
   }
   if(origin?.kind==='study' && studyRound?.revealed && studyRound.cards[studyRound.index]?.id===id) {
     const button=document.querySelector('[data-action="study-open-profile"]');
@@ -3320,7 +3389,7 @@ function supplementalRelatedRecipeMarkup(entry,product) {
 // Notes about the named ingredient, not tasting claims for the cocktail.
 // This native disclosure is offline-readable and adds no catalog IDs.
 function ingredientTermMarkup(entry,terms){
-  return terms.map(term=>`<article data-ingredient-term="${escapeAttribute(term.id)}">
+  return terms.map(term=>`<article tabindex="-1" aria-label="${escapeAttribute(term.term)} general ingredient note" data-ingredient-term="${escapeAttribute(term.id)}">
     <h3>${escapeHtml(term.term)}</h3><small>General ingredient term</small>
     <p>${escapeHtml(term.definition)}</p>
     <p class="service-scope">${escapeHtml(term.scope)}</p>

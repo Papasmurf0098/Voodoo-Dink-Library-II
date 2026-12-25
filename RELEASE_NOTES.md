@@ -1,8 +1,24 @@
 # December 24, 2026 · cycle 103 (published)
 
-## Candidate cycles 143–145
+## Candidate cycle 150 · practice example readability
 
-Sourced original vocabulary for four techniques: strain, stir, muddle, build in glass. Eighteen additional exact term/line associations, all original 7 technique terms and 26 associations retained. NOT Strained remains a negative direction and Full Build is not inferred to mean built in glass. Practice expands from12 to16 cards in 10+6 batches. The technique evidence itself now links back to the exact original build, ice or presentation line, without profile/route changes. First full test exposed field-selector collision; evidence links now use a distinct data attribute, preserving original fields and existing tests. For exact eligible legacy term checkpoints only, migrate the additive expansion without losing card position, reveal, previous review or remaining queue; append only new eligible cards, mark revision so unrelated/current selections never migrate. Targeted tests and full 473/473 passed; 44 release hashes verified, CI/Pages and browser pending.
+Actual 320px/200% Chrome revealed examples used a 50px first column, producing an approximately 1,014px-tall two-line recipe example. Use full-width stacked recipe headings and source lines/actions without shrinking text, with 44px minimum buttons. Added content-free practice example geometry to the existing browser fixture. Targeted tests passed; full 482/482 passed, actual after verification pending.
+
+## Candidate cycle 149 · show all recorded examples
+
+Revealed vocabulary cards retain their concise three-recipe preview; six technique terms now optionally expose the remaining exact source examples (19 additional associations). Source inspection works from the expanded list and returns there, while collapse/advance and older checkpoints retain their existing semantics. Only an optional true flag is stored with the existing bounded checkpoint. Full 480/480 passed; publication pending.
+
+## Candidate cycles 147–148 · product and ingredient practice inspection
+
+Named product and general ingredient term practice examples now open their exact existing in-profile note, with the same revealed card, original recorded menu/training references, selection scope and Recent preserved. This also works for supplemental-only searches that return zero normal catalog profiles; nested product-reference inspection returns to the matching recipe example. Existing technique source line actions and independent modes remain intact. Three targeted DOM tests passed; full 479/479 passed; publication pending.
+
+## Candidate cycle 146 · technique practice source inspection
+
+Revealed technique examples link directly into the original recipe, opening and focusing the exact recorded field/line rather than requiring pause and manual search. The return restores the exact revealed card/source button and unchanged checkpoint; invalid/stale source requests are rejected, and a lost Saved selection returns to results. Existing 237 original lines, term selection signature, other practice modes and catalog copies unchanged. Full 476/476 passed, 44 release hashes and both identical beverage catalogs verified. Publication pending.
+
+## Cycles 143–145 (deployed)
+
+Sourced original vocabulary for four techniques: strain, stir, muddle, build in glass. Eighteen additional exact term/line associations, all original 7 technique terms and 26 associations retained. NOT Strained remains a negative direction and Full Build is not inferred to mean built in glass. Practice expands from12 to16 cards in 10+6 batches. The technique evidence itself now links back to the exact original build, ice or presentation line, without profile/route changes. First full test exposed field-selector collision; evidence links now use a distinct data attribute, preserving original fields and existing tests. For exact eligible legacy term checkpoints only, migrate the additive expansion without losing card position, reveal, previous review or remaining queue; append only new eligible cards, mark revision so unrelated/current selections never migrate. Targeted tests and full 473/473 passed; 44 release hashes verified, PR #57, main `9d8fc3c3`, CI51724379929 Node22/24 and Pages51724554567 success; 15 live paths exact. Actual after worker update: both exact Dirty Dump source field links focus separate correct source lines; 320×568/200% zero measured layout or target issues. Pimp Chalice strain definition and 16-card cocktail vocabulary selection verified live.
 
 
 ## Deployed cycles 140–142
