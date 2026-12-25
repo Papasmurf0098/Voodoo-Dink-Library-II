@@ -1,10 +1,20 @@
 # December 24, 2026 · cycle 103 (published)
 
-## Candidate cycles 132–135
+## Candidate cycle 137
 
-- Catalog title, preview, context, source excerpts and strength/type labels now honor root text enlargement. The footer stacks only when relative text capacity is small; compact mode shows its existing preview without a line clamp there. Normal sizes preserved, actual browser remeasure pending.
+Three independently documented alternate name queries now rank the exact canonical profile first: Cuarenta Y Tres and Cuarenta Y Tres liqueur → Licor 43 Original; Saint Germain → St-Germain Elderflower Liqueur. Source-specific result excerpt, no original-training or generic brand inference. Targeted red→green and previous alias regressions pass; full local 462/462, deployment pending.
+
+
+## Candidate cycle 136
+
+Three existing spirit profiles now show additional independent tasting details within their existing Tasting section: historic Licor 43 sample (2012), St-Germain sample (2023), and Amaro Nonino review updated March 2026 without a specified sample date. Source-linked, dated and scoped; independent observations remain separate from the producer-based main catalog, search filters and study content. Two targeted red-to-green tests, full local suite 461/461, deployment pending.
+
+
+## Deployed cycles 132–135
+
+- Catalog title, preview, context, source excerpts and strength/type labels now honor root text enlargement. The footer stacks only when relative text capacity is small; compact mode shows its existing preview without a line clamp there. Normal sizes preserved; actual 320/200 Chrome text doubles and footer stacks, no measured overflow. Compact mode retains its normal preview clamp but enlarged preview becomes fully visible with no measured overflow.
 - Move 17 verified canonical original-training ingredient references from the repeated list to their exact original line; source wording, distinct recipe and reference ID, reverse link and return-focus identity preserved.
-- Provide direct exact-note access from 21 more original ingredient lines; retain the existing original presentation link, grouped note access and general terminology. 22 original-source notes link back to their exact training field/line; no false link on menu-only references. Targeted red→green and existing normal/return checks passed; full recheck 459/459, deployment pending.
+- Provide direct exact-note access from 21 more original ingredient lines; retain the existing original presentation link, grouped note access and general terminology. 22 original-source notes link back to their exact training field/line; no false link on menu-only references. Targeted red→green and existing normal/return checks passed; full recheck 459/459, Node22/24 CI and [PR #53](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/53) Pages success, 13 exact paths. Actual narrow Chrome confirms exact canonical return and original product-note reciprocal focus at 200%; exhaustive synthetic DOM check preserves 237 lines across 25 sheets.
 
 
 ## Deployed cycles 129–131

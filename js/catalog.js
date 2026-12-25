@@ -96,12 +96,15 @@ const CONFIDENCE_RANK = { High: 0, Medium: 1, Low: 2 };
 // display names, source recipes and reference scope unchanged. Exact ID and
 // name guard against silently inheriting an alias after identity changes.
 // Source: venue menu (https://voodoobayou.com/menu/, 2026-12-24 ET);
-// original Pimp Chalice p27 and Frozen Bourbon Milk Punch p16.
+// original Pimp Chalice p27 and Frozen Bourbon Milk Punch p16;
+// exact alternate names from the independent Difford tasting references
+// for Licor 43 Original and St-Germain (provenance.js, cycle 136).
 // Generic/ambiguous expressions (e.g. menu "Epsolon") are not mapped.
 const REVIEWED_NAME_ALIASES = new Map([
   ['branca-menta',['Branca Menta','Brancamenta','Fernet-Menta','Fernet Mentha']],
   ['gray-whale-gin',['Gray Whale Gin','Grey Whale Gin']],
-  ['licor-43-original',['Licor 43 Original','Liquor 43']],
+  ['licor-43-original',['Licor 43 Original','Liquor 43','Cuarenta Y Tres','Cuarenta Y Tres liqueur']],
+  ['stgermain-elderflower-liqueur',['St‑Germain Elderflower Liqueur','Saint Germain']],
   ['fortunate-son',['Fortunate Son','Fortunare Son']],
   ['aqua-panna',['Acqua Panna Natural Spring Water','Acqua Pana','Aqua Panna']],
   ['san-pellegrino',['S.Pellegrino Sparkling Natural Mineral Water','San Pelligrino']],
@@ -644,6 +647,9 @@ export function searchMatchExcerpts(entry,query,limit=2) {
       'Liquor 43':'Menu / original training spelling · p16',
       'Brancamenta':'Producer spelling',
       'Aqua Panna':'Historical catalog spelling',
+      'Cuarenta Y Tres':'Alternate name · independent review',
+      'Cuarenta Y Tres liqueur':'Alternate name · independent review',
+      'Saint Germain':'Alternate name · independent review',
       'Fernet-Menta':'Menu / original training spelling · p24',
     })[exactAlias]||'Menu spelling';
     return [{group:'name / identity',field,line:exactAlias,contextual:false}];
