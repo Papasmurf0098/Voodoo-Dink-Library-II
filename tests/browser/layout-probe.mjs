@@ -9,6 +9,7 @@ export const SCENARIOS=Object.freeze({
   'long-profile':'../../?drink=angels-envy-kentucky-straight-bourbon-finished-in-port-wine-barrels',
   dish:'../../?dish=roast-chicken',
   comparison:'../../?drink=lagavulin-16-year&compare=laphroaig-10-year',
+  'palate-dish':'../../?drink=makers-mark-46&dish=roast-chicken&family=Whiskey',
 });
 // Test-only root text scaling. It is not iOS Dynamic Type, page zoom, or
 // a guarantee that px-based app text responds to this simulation.

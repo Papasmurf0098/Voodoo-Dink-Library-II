@@ -5,7 +5,7 @@ import {classifyLayoutBox,VIEWPORTS,SCENARIOS} from './browser/layout-probe.mjs'
 
 test('narrow QA fixture exposes only fixed public-library routes and supported viewport sizes',()=>{
   assert.deepEqual(VIEWPORTS,[320,390,768]);
-  assert.deepEqual(Object.keys(SCENARIOS),['library','cocktails','profile','long-profile','dish','comparison']);
+  assert.deepEqual(Object.keys(SCENARIOS),['library','cocktails','profile','long-profile','dish','comparison','palate-dish']);
   assert.ok(Object.values(SCENARIOS).every(route=>route.startsWith('../../')&&!route.includes('http')));
   const entries=JSON.parse(readFileSync(new URL('../data/drinks.json',import.meta.url),'utf8')).entries;
   const food=JSON.parse(readFileSync(new URL('../data/food.json',import.meta.url),'utf8'));
@@ -80,7 +80,7 @@ test('responsive fixture offers short and tall viewports and reports remaining r
   const html=readFileSync(new URL('./browser/layout.html',import.meta.url),'utf8');
   assert.match(html,/id="viewportHeight"/);
   assert.match(html,/frame\.style\.height=value\+'px'/);
-  assert.match(html,/layout-probe\.mjs\?v=8/);
+  assert.match(html,/layout-probe\.mjs\?v=9/);
   const probe=readFileSync(new URL('./browser/layout-probe.mjs',import.meta.url),'utf8');
   assert.match(probe,/viewportHeight:\s*win\.innerHeight/);
   assert.match(probe,/readerHeight/);
@@ -366,4 +366,13 @@ test('palate exploration disclosure and choices have scalable wrapping full-size
  assert.match(css,/\.palate-exploration > summary\s*\{[^}]*min-height:\s*44px[^}]*overflow-wrap:\s*anywhere/);
  assert.match(css,/\.palate-exploration__choices > button\s*\{[^}]*min-height:\s*44px[^}]*flex-wrap:\s*wrap[^}]*font-size:\s*\.875rem[^}]*overflow-wrap:\s*anywhere/);
  assert.match(probe,/'\.palate-exploration','\.palate-exploration__choices'/);
+});
+
+test('dish-palate QA scenario is a fixed publicly documented drink and dish with a wrapping scope heading',()=>{
+ const route=new URL(SCENARIOS['palate-dish'],'https://example.com/library/tests/browser/layout.html');
+ assert.equal(route.searchParams.get('drink'),'makers-mark-46');
+ assert.equal(route.searchParams.get('dish'),'roast-chicken');
+ assert.equal(route.searchParams.get('family'),'Whiskey');
+ const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+ assert.match(css,/\.palate-exploration > h4\s*\{[^}]*font-size:\s*\.875rem[^}]*overflow-wrap:\s*anywhere/);
 });
