@@ -1355,3 +1355,165 @@ test('supplemental lookup preserves source corpus and rejects obsolete shortcuts
     assert.equal(panel.hidden,true);
   }finally{ui.close();}
 });
+
+test('ingredient term explanations reuse existing note disclosure without product or allergen inference',async()=>{
+  const ui=await mount('?drink=fortunate-son');
+  try{
+    const panel=ui.$('#profileIngredientNotes');
+    assert.ok(panel);
+    assert.match(panel.querySelector('summary').textContent,/Ingredient terms.*1/);
+    panel.open=true;
+    const orgeat=panel.querySelector('[data-ingredient-term="orgeat"]');
+    assert.ok(orgeat);
+    assert.match(orgeat.textContent,/General ingredient term/);
+    assert.match(orgeat.textContent,/allerg/i);
+    assert.match(orgeat.textContent,/Recorded ingredient: orgeat/);
+    assert.match(orgeat.textContent,/Original training page 15: 0.75 oz Almond Orgeat/);
+    assert.equal(panel.querySelectorAll('[data-product-note]').length,0);
+    assert.equal(ui.$('#profileIngredients [data-drink-id]'),null);
+    ui.$('#profileTraining').open=true;
+    ui.click('#profileTraining [data-profile-section="profileIngredientNotes"]');
+    assert.equal(ui.win.document.activeElement,panel);
+  }finally{ui.close();}
+  const mix=await mount('?drink=the-mixtress');
+  try{
+    const notes=mix.$('#profileIngredientNotes');notes.open=true;
+    assert.match(notes.querySelector('summary').textContent,/1.*1 term/);
+    assert.equal(notes.querySelectorAll('[data-product-note]').length,1);
+    assert.equal(notes.querySelectorAll('[data-ingredient-term]').length,1);
+    assert.match(notes.querySelector('[data-ingredient-term="li-hing-mui"]').textContent,/0.25 oz Li Hing Mua/);
+    assert.match(notes.querySelector('[data-ingredient-term="li-hing-mui"]').textContent,/preparation/i);
+  }finally{mix.close();}
+});
+
+test('original build technique vocabulary is optional and keeps field-specific original lines unchanged',async()=>{
+  const ui=await mount('?drink=pimp-chalice');
+  try{
+    const training=ui.$('#profileTraining');training.open=true;
+    const notes=ui.$('#profileTrainingTerms');
+    assert.ok(notes);
+    assert.equal(notes.open,false);
+    assert.match(notes.querySelector('summary').textContent,/Technique terms.*2/);
+    notes.open=true;
+    assert.match(notes.textContent,/General bartending meanings.*not.*current house/i);
+    const dry=notes.querySelector('[data-technique-term="dry-shake"]');
+    const wet=notes.querySelector('[data-technique-term="wet-shake"]');
+    assert.match(dry.textContent,/without ice/i);
+    assert.match(wet.textContent,/with ice/i);
+    assert.match(dry.textContent,/Original build: Dry Shake, Wet Shake, Strain/);
+    assert.match(ui.$('#profileTraining [data-training-field="build"]').textContent,/Dry Shake, Wet Shake, Strain/);
+    assert.equal(ui.win.document.querySelectorAll('#profileTrainingTerms').length,1);
+    ui.click('#profileIngredients [data-drink-id="gray-whale-gin"]');
+    ui.click('[data-action="previous-profile"]');
+    await until(()=>ui.$('#profileTitle').textContent==='Pimp Chalice');
+    assert.equal(ui.$('#profileTraining').open,true);
+    assert.equal(ui.$('#profileTrainingTerms').open,true);
+  }finally{ui.close();}
+  const other=await mount('?drink=frozen-hurricane');
+  try{assert.equal(other.$('#profileTrainingTerms'),null);}finally{other.close();}
+});
+
+test('vocabulary study uses source-backed terms from selected profiles with independent pause and resume',async()=>{
+  const ui=await mount('?q=Fortunate+Son');
+  try{
+    const button=ui.$('[data-action="study-start-terms"]');
+    assert.ok(button);
+    assert.equal(button.hidden,false);assert.match(button.textContent,/Study terms \(3\)/);
+    ui.click('[data-action="study-start-terms"]');
+    assert.match(ui.$('#studyTitle').textContent,/Ingredient & technique terms/);
+    const question=ui.$('#studyQuestion').textContent;
+    assert.match(question,/What does/);
+    ui.click('[data-action="study-reveal"]');
+    assert.match(ui.$('#studyAnswer').textContent,/General education/i);
+    assert.match(ui.$('#studyAnswer').textContent,/Fortunate Son/);
+    assert.equal(ui.$('[data-action="study-open-profile"]'),null);
+    assert.ok(ui.$('#studyAnswer a[href^="https://"]'));
+    ui.click('[data-action="study-exit"]');
+    assert.match(button.textContent,/Resume terms/);
+    assert.equal(ui.win.document.activeElement,button);
+    const saved=JSON.parse(ui.win.sessionStorage.getItem('voodoo:study-session:v1'));
+    assert.ok(saved.rounds.terms.revealed);
+    assert.equal(saved.rounds.terms.cards.length,3);
+    ui.click('[data-action="study-start-terms"]');
+    assert.equal(ui.$('#studyQuestion').textContent,question);
+    assert.ok(ui.$('#studyAnswer'));
+    ui.click('[data-action="study-end"]');
+    assert.doesNotMatch(button.textContent,/Resume/);
+    assert.equal(ui.win.sessionStorage.getItem('voodoo:study-session:v1'),null);
+    ui.click('.family-tab[data-family="Wine"]');
+    assert.equal(button.hidden,true);
+  }finally{ui.close();}
+  const home=await mount('');
+  try{assert.equal(home.$('[data-action="study-start-terms"]').hidden,true);}finally{home.close();}
+});
+
+test('all twelve vocabulary cards continue without duplicates and recover the exact round after reload',async()=>{
+  const first=await mount('?family=Cocktail');
+  let checkpoint,question;
+  try{
+    assert.match(first.$('[data-action="study-start-terms"]').textContent,/\(12\)/);
+    first.click('[data-action="study-start-terms"]');
+    first.click('[data-action="study-reveal"]');
+    question=first.$('#studyQuestion').textContent;
+    checkpoint=first.win.sessionStorage.getItem('voodoo:study-session:v1');
+  }finally{first.close();}
+  const ui=await mount('?family=Cocktail',{sessionStorage:{'voodoo:study-session:v1':checkpoint}});
+  try{
+    assert.match(ui.$('[data-action="study-start-terms"]').textContent,/Resume terms/);
+    ui.click('[data-action="study-start-terms"]');
+    assert.equal(ui.$('#studyQuestion').textContent,question);
+    assert.ok(ui.$('#studyAnswer'));
+    const seen=new Set();
+    for(let i=0;i<10;i++){
+      seen.add(ui.$('#studyQuestion').textContent);
+      if(ui.$('[data-action="study-reveal"]'))ui.click('[data-action="study-reveal"]');
+      ui.click('[data-action="study-next"]');
+    }
+    assert.equal(seen.size,10);
+    assert.match(ui.$('[data-action="study-continue"]').textContent,/Next 2 new cards/);
+    ui.click('[data-action="study-continue"]');
+    for(let i=0;i<2;i++){
+      seen.add(ui.$('#studyQuestion').textContent);
+      ui.click('[data-action="study-reveal"]');ui.click('[data-action="study-next"]');
+    }
+    assert.equal(seen.size,12);
+    assert.match(ui.$('#studyPanel').textContent,/No new cards remaining/);
+    assert.equal(ui.win.sessionStorage.getItem('voodoo:study-session:v1'),null);
+  }finally{ui.close();}
+});
+
+test('training field technique shortcuts reveal the original field terms directly without duplicate notes',async()=>{
+  const ui=await mount('?drink=depeache-mode&training=1&trainingField=ice');
+  try{
+    const training=ui.$('#profileTraining');
+    assert.equal(training.open,true);
+    const notes=ui.$('#profileTrainingTerms');
+    assert.equal(notes.open,false);
+    const ice=training.querySelector('[data-training-field="ice"] [data-profile-section="profileTrainingTerms"]');
+    const build=training.querySelector('[data-training-field="build"] [data-profile-section="profileTrainingTerms"]');
+    assert.ok(ice);assert.ok(build);
+    assert.match(ice.textContent,/1 technique term/);
+    assert.match(build.textContent,/2 technique terms/);
+    assert.equal(training.querySelector('[data-training-field="presentation"] [data-profile-section="profileTrainingTerms"]'),null);
+    ice.click();
+    assert.equal(notes.open,true);
+    assert.equal(ui.win.document.activeElement,notes);
+    assert.match(notes.textContent,/Original ice: Dirty Dump/);
+    assert.match(notes.textContent,/Original build: Wet Shake/);
+    assert.equal(ui.win.document.querySelectorAll('#profileTrainingTerms').length,1);
+    assert.equal(new URL(ui.win.location.href).searchParams.get('trainingField'),'ice');
+  }finally{ui.close();}
+});
+
+test('stale vocabulary button cannot start a round when a pending search returns to unfiltered home',async()=>{
+  const ui=await mount('?q=Fortunate+Son');
+  try{
+    const button=ui.$('[data-action="study-start-terms"]');
+    assert.equal(button.hidden,false);
+    const input=ui.$('#searchInput');input.value='';input.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    button.click();
+    assert.equal(button.disabled,true);assert.equal(button.hidden,true);
+    assert.equal(ui.$('#studyPanel').hidden,true);
+    assert.equal(ui.win.sessionStorage.getItem('voodoo:study-session:v1'),null);
+  }finally{ui.close();}
+});

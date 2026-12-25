@@ -903,3 +903,9 @@ body { background-color: var(--obsidian); }
 .supplemental-product-results section { min-width: 0; padding: 8px 0; }
 .supplemental-product-results h3 { margin: 0 0 6px; font-size: .94rem; color: var(--gold); }
 .supplemental-product-results section > div { display: grid; gap: 6px; }
+
+.training-technique-notes { margin: 10px 0 14px; }
+.training-technique-notes > summary { min-height: 44px; display: list-item; align-content: center; padding: 7px 0; color: var(--gold); cursor: pointer; overflow-wrap: anywhere; }
+.training-technique-notes article { padding: 10px; min-width: 0; border: 1px solid var(--line); border-radius: 10px; overflow-wrap: anywhere; }
+.training-technique-notes article p { margin: 7px 0; }
+.training-technique-notes .ingredient-note-evidence { font-size: .8rem; line-height: 1.5; }

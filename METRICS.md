@@ -445,3 +445,13 @@ PR #34 actual 320×568 Chrome: Big Lebowski replaced the two 17px source anchors
 Cycle 97: 0→10 directed shortcuts between existing notes tied to 3 shared products (Caffè Borghetti in three recipes, Tempus Fugit cacao and Munyon's Paw-Paw in two each). A direct activation now opens the destination note instead of requiring manual search and another disclosure. All 19 original associations unchanged. Exact source line, one-tap navigation and return focus/scroll verified synthetically; actual after-release check pending.
 
 Cycle 98: baseline actual “Caffè Borghetti” 0 profile results/0 supplemental results; candidate retains 0 profile results and displays 1 separately named product, 3 exact recipe references. Dataset all 15 full names now resolve their respective 19 source-specific recipe associations; 8 previously zero broad/recorded ingredient searches and 6 zero original training ingredient searches. Synthetic filter intersection and exact return verified; actual after-release pending.
+
+PR #36 actual 320×568: Caffè Borghetti 0 profiles unchanged, 1 product/3 separate recipe references (open), each 221×73.1px panel width247, zero measured overflow. Hooo Lawd opens exact note top118.1, immediate focus not observed (synthetic passed); close restores exact Hooo/Borghetti button and disclosure. Wine hides panel retaining query.
+
+Cycle 99: five new educational ingredient terms, 10 exact term/profile associations across 9 cocktail profiles, 7 recorded and 10 original training excerpts unchanged. One existing ingredient disclosure rather than another dashboard; product notes and general ingredient definitions separately labeled.
+
+Cycle 100: 7 general technique definitions, 26 term/profile associations across 17 original sheets, 27 exact line excerpts (one duplicate term in separate original Build/Ice fields). One optional disclosure, source links and nested profile return, no change to 237 normalized source lines.
+
+Cycle 101: 12 unique source-backed educational terms, 10+2 unique review batch and 3 terms for Fortunate Son selection; one optional existing result-bar action on narrowed eligible scope. Synthetic exact resume and End clearing verified, no additional permanent user data.
+
+Cycle 102: original Build/Ice/Presentation field jumps directly open and focus the single technique disclosure, preserving selected field; disabled stale term practice start rejected. DePeache exact 2 Build/1 Ice terms, no unrelated Presentation control; synthetic verified.

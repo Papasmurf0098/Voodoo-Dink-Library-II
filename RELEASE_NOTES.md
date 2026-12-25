@@ -1,6 +1,30 @@
-# December 24, 2026 · cycle 98 (tested candidate)
+# December 24, 2026 · cycle 102 (tested candidate)
 
-Ingredient product-name search now displays distinct supplemental results, retaining original profile count and exact training source lines. All 15 names searchable and 19 recipe associations discoverable with the existing filters, not tasting or generic ingredient inference. Direct note jump and exact return, stale-query checks, no new profile records. 396/396 tests and 44 hashes; pending publication.
+Direct original-field technique vocabulary jumps to one disclosure, preserves current training field; stale vocabulary start cannot open an unintended round when query is cleared. Grouped 99–102 educational release: 405/405 tests and 44 hashes; pending CI and actual Pages.
+
+---
+
+# December 24, 2026 · cycle 101 (tested candidate)
+
+Optional source-backed vocabulary recall integrated into existing study tools, 12 unique definitions with selected-profile exact examples, independent pause/resume and 10+2 new-card batches. No new app screen or permanent score, hidden on unfiltered home. 403/403 checks and 44 hashes; pending grouped release.
+
+---
+
+# December 24, 2026 · cycle 100 (tested candidate)
+
+Seven scoped training technique meanings, 26 term/profile associations across 17 original sheets and 27 exact original field-line excerpts. Optional disclosure within original training build, no new recipe information or altered original lines. General definitions not substitute for current house instructions; nested return preserves open state. 400/400 tests and 44 hashes; pending grouped release.
+
+---
+
+# December 24, 2026 · cycle 99 (tested candidate)
+
+Five scoped general ingredient definitions in the existing ingredient note disclosure. Ten verified line-linked term/profile associations across nine cocktails; original training and catalog lines separate, no inferred house formula, allergen status, stock or product listing. 398/398 tests and 44 hashes; pending grouped publication.
+
+---
+
+# December 24, 2026 · cycle 98 (published)
+
+Ingredient product-name search now displays distinct supplemental results, retaining original profile count and exact training source lines. All 15 names searchable and 19 recipe associations discoverable with the existing filters, not tasting or generic ingredient inference. Direct note jump and exact return, stale-query checks, no new profile records. 396/396 tests and 44 hashes; PR #36 main a3cca1e9, Node22/24 CI51696062450, Pages51696273963, eleven paths exact; actual 320px Caffè Borghetti 0 profiles + separate 3 references, direct note opens, exact focus on collection return; Wine hides panel; no measured overflow.
 
 ---
 
