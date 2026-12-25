@@ -1,16 +1,37 @@
 # December 24, 2026 · cycle 103 (published)
 
-## Candidate cycle 160 · reduce repetitive sensory caveats
+## Candidate cycle 165 · study additional tasting references
+When Additional references is selected, existing Study selection becomes a separate source-scoped recall mode, not primary notes. Exact sourced review impressions reveal separately; inspect the original note and return to the same card; independent same-tab checkpoints, optional review and unique bounded batches.
 
-Sweet/dry filters display one clear selection-level explanation that sensory impressions are not sugar content or measured sweetness, associated with the selector. Individual cards retain precise stage and evidence rather than repeating the same qualification throughout the list. Full 500/500 passed; publication pending.
+## Candidate cycle 164 · recover matching tasting sources
+If a search returns zero profiles in primary or additional notes but the other corpus has exact matches, one counted action switches only that search field. No automatic broadening, no additional dashboard.
 
-## Candidate cycle 159 · counted flavor choices
+## Candidate cycle 163 · additional tasting reference search
+One explicit choice under existing tasting lookup finds source-scoped review words without combining primary and independent notes or changing legacy flavor counts. Results link directly to the existing note; other filter choices, exact field excerpts and Back maintained.
 
-Every flavor option now shows its predicted profile count given the current other filters, including active dish, saved scope and search corpus. The selected flavor itself is ignored only for prospective flavor counts; other facet, search and product counts remain unchanged. Native select values and focus retained. Full 499/499 passed; publication pending.
+## Candidate cycle 162 · direct comparison tasting navigation
+Compare has a single counted shortcut to its existing additional tasting evidence, with an exact return to the same control. Only present when at least one reference exists.
 
-## Candidate cycle 158 · sweet and dry impression lookup
+## Candidate cycle 161 · exact additional tasting observations
+Five independent exact sample references: Appleton Rare Casks 12, St. George Terroir, Teremana Blanco and Reposado, Espolòn Blanco. Source and date scope separate from venue profile; 23 additional references, no primary changes.
 
-Two optional flavor/texture filters show explicit documented sensory Sweet notes (71 profiles) and Dry impressions (22). They never establish actual sugar content, ingredients or measured dryness; unresolved/absence/measurement caveats and dry ingredient or shaking terms do not create matches. Source stage excerpts and conditional/recipe expectation scope retained. Existing seven counts and all 359 related rankings/reasons unchanged. Targeted green; full 497/497 passed, publication pending.
+
+PR61 rounds 158–160 merged main 4cb12ecbbecacd1c8cc650a10b4dee220df7fd91, exact tree d6bdb1094b011704996e20d11098856fa92fb27f, runtime 416a119b9a2893a349960e17; 500/500 full tests, CI 51732236976 Node22/24, Pages 51732457820 all success; 15 live assets exact. PR60 rounds153–157 also deployed, 495/495.
+
+Live PR61 verification: 320×568 desktop CSS viewport at 200% root text. All nine global options showed expected counts (71 Sweet notes, 22 Dry impressions); Ribeye scope 32 profiles, 7 sweet and 3 dry exact matches, unchanged prospective option counts through selection. All dry matches cited exact finish wording; sweet cited palate/finish. One selection-level notice with aria-describedby, hidden after clearing (return to 32). Measured zero layout issues and zero effective short targets. No physical phone, touch, VoiceOver or measured sugar claim.
+
+
+## Deployed cycle 160 · reduce repetitive sensory caveats
+
+Sweet/dry filters display one clear selection-level explanation that sensory impressions are not sugar content or measured sweetness, associated with the selector. Individual cards retain precise stage and evidence rather than repeating the same qualification throughout the list. Full 500/500 passed; deployed and verified.
+
+## Deployed cycle 159 · counted flavor choices
+
+Every flavor option now shows its predicted profile count given the current other filters, including active dish, saved scope and search corpus. The selected flavor itself is ignored only for prospective flavor counts; other facet, search and product counts remain unchanged. Native select values and focus retained. Full 499/499 passed; deployed and verified.
+
+## Deployed cycle 158 · sweet and dry impression lookup
+
+Two optional flavor/texture filters show explicit documented sensory Sweet notes (71 profiles) and Dry impressions (22). They never establish actual sugar content, ingredients or measured dryness; unresolved/absence/measurement caveats and dry ingredient or shaking terms do not create matches. Source stage excerpts and conditional/recipe expectation scope retained. Existing seven counts and all 359 related rankings/reasons unchanged. Targeted green; full 497/497 passed, deployed and verified.
 
 ## Candidate cycle 157 · service reference shortcut
 

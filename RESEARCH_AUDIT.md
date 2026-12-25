@@ -1,5 +1,17 @@
 # Current audit status · December 24, 2026 (published)
 
+## Cycle 161 · five additional exact independently tasted profiles (Dec 25)
+
+Primary stage gaps or meaningful contrast, not replacements of the current catalog. Checked Dec 25; published review dates are not inferred tasting dates. Scope never establishes the venue sample.
+
+- [Appleton Estate Rare Casks 12 Year, BTI](https://www.tastings.com/Spirits-Review/APPLETON-ESTATE-Rare-Casks-12-Year-Old-Rum-Jamaica-86-Proof-05-01-2024.aspx?Id=WS): full source opened, Jan 19 2024, 43%; fills body gap with rounded, tangy medium-to-full impression; finish includes orange/chocolate, chicory, spice and nuts. Exact Rare Casks, not old Rare Blend.
+- [St. George Terroir Gin, Drinkhacker](https://www.drinkhacker.com/2022/10/05/review-st-george-terroir-gin/): full source opened, published Oct 5 2022, 45% review; exact tasting date unreported. Clean leafy palate, evergreen and spice finish; no body weight stated.
+- [Teremana Blanco and Reposado, Drinkhacker](https://www.drinkhacker.com/2026/07/30/review-teremana-tequila-complete-lineup-updated-2026/): full indexed excerpts for both distinct 2026 review sections, published July 30; direct web open unavailable. Both 40% references, exact sample date unreported. Blanco earthy citrus/pepper, green note on finish; Reposado restrained barrel sweetness/caramel, warm pepper finish. Do not merge 2020 impressions or aging conjecture; avoid measured sweetness claims.
+- [Espolòn Blanco, BTI](https://www.tastings.com/Spirits-Review/Espolon-Blanco-Tequila-Mexico-06-01-2024.aspx): April 18 2024, 40%; exact standard blanco, separately scoped contrast to producer description, tropical/buttery savory impressions and spice finish. Not Cristalino.
+
+No new independent Don Julio 1942 note: producer already supports oak/vanilla finish; retrieved independent review from 2008 too old to fill a current stage gap. BTI Fortaleza Blanco 2023 archive supplies identity, date and strength but no sensory text; not used. No old SKYY or 151-proof Goslings mis-mapping. Catalog/pairings/legacy source history unchanged; additional exact references 18→23.
+
+
 
 ## Cycle 155 · exact independently tasted gin samples (Dec 25 ET)
 

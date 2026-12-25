@@ -1,4 +1,4 @@
-import { FAMILY_ORDER, COCKTAIL_MENU_SECTIONS, FLAVOR_FILTERS, getCategories, canonicalCategory, DEFAULT_SORT, SORT_OPTIONS, STRENGTH_SCOPES, TRAINING_FIELDS, TASTING_STAGES } from './catalog.js';
+import { FAMILY_ORDER, COCKTAIL_MENU_SECTIONS, FLAVOR_FILTERS, getCategories, canonicalCategory, DEFAULT_SORT, SORT_OPTIONS, STRENGTH_SCOPES, TRAINING_FIELDS, TASTING_SEARCH_SCOPES } from './catalog.js';
 
 export const FILTER_DEFAULTS = Object.freeze({
   query: '', family: 'All', category: 'All', confidence: 'All',
@@ -36,7 +36,7 @@ export function readRoute(search, entries, food, defaultSort = DEFAULT_SORT) {
     trainingOnly: params.get('training') === '1',
     ingredientsOnly: params.get('training') !== '1' && params.get('ingredients') === '1',
     tastingOnly,
-    tastingStage:tastingOnly&&TASTING_STAGES.includes(params.get('tastingStage'))?params.get('tastingStage'):'',
+    tastingStage:tastingOnly&&TASTING_SEARCH_SCOPES.includes(params.get('tastingStage'))?params.get('tastingStage'):'',
     trainingField: params.get('training') === '1' && Object.hasOwn(TRAINING_FIELDS,params.get('trainingField')) ? params.get('trainingField') : '',
     missingDrink: Boolean(drink && !selectedId),
   };
@@ -57,7 +57,7 @@ export function routeUrl(pathname, state) {
   } else if (state.ingredientsOnly) params.set('ingredients','1');
   else if (state.tastingOnly) {
     params.set('tasting','1');
-    if(TASTING_STAGES.includes(state.tastingStage)) params.set('tastingStage',state.tastingStage);
+    if(TASTING_SEARCH_SCOPES.includes(state.tastingStage)) params.set('tastingStage',state.tastingStage);
   }
   return `${pathname}${params.size ? `?${params}` : ''}`;
 }

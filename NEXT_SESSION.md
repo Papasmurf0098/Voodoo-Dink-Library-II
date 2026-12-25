@@ -1,16 +1,37 @@
 # Voodoo Drink Library II · next session
 
-## Candidate cycle 160 · concise sensory scope
+## Candidate cycle 165 · additional tasting recall
+Existing Study selection control follows explicit Additional references scope, with its own practice mode and separate resumable checkpoint; all 23 eligible references in unique 10/10/3 rounds, exact source date and scoped stage answers, direct inspection/return to same card. Same-tab and reload recovery preserve independent primary and additional practice; compact content fingerprint stores no answer/source text. Three tests red→green, full 511/511 passed; publication pending.
 
-Move candidate sweet/dry warning from every card to one accessible selection-level notice beside result filters, with exact card stage/scope unchanged. Tested one notice for many cards, hidden for other filters and focus/ARIA stable. Full 500/500 passed; publication pending. Group 158–160 for final publication following verified PR60.
+## Candidate cycle 164 · exact empty-search recovery
+When default primary tasting has zero results but independent references match, show counted switch and vice versa. Existing query/family/category/group/dish/flavor restrictions retained; stale changed queries settle before action. No suggestion based on pending dish or zero alternate count. Two targets red→green, full 508/508 passed; publication pending.
 
-## Candidate cycle 159 · prospective flavor counts
+## Candidate cycle 163 · searchable additional references
+Existing tasting field selector now offers explicit Additional references (23 exact profiles) with prospective counts, source-stage excerpts, exact profile note focus and route/Back restore. All primary stages remain separate; 540 legacy search/filter/ranking combinations identical. Two target tests red→green, full 506/506 passed; publication pending.
 
-All nine flavor options show exact independent prospective counts in the existing single scan, excluding only flavor. Original facet maps and supplemental set verified unchanged across six synthetic cases; select focus and route stable. Two targeted tests green; full 499/499 passed; publication pending.
+## Candidate cycle 162 · comparison tasting jump
+Baseline live Beefeater–Sipsmith at 320×568/200%: overview y437, additional tasting y3647, no shortcut. Added one conditional counted jump and exact return with focus; no route/data mutation. Targeted 2 red→green; full 504/504 passed; publication pending.
 
-## Candidate cycle 158 · sensory impression lookup
+## Candidate cycle 161 · five additional references
+Separate exact sourced observations for Appleton Rare Casks 12, St. George Terroir, Teremana Blanco/Reposado and Espolòn Blanco; 23 scoped references. Direct BTI tasting dates vs Drinkhacker publication dates explicitly distinguished; no unsupported body, venue ABV, variant or measured sweetness claims. Two targeted tests red→green. Full baseline 500/500; candidate full 502/502 passed; publication pending.
 
-71 Sweet notes and 22 Dry impressions exact positive palate/body/finish profiles, no inferred sugar/ingredients/category or aroma-only sweetness. All 359 related rankings/reasons unchanged and legacy seven filters counts unchanged. Exact evidence audit excluded dry wood/barley, dry shaking, missing/unknown sweetness. Two targeted tests green; full 497/497 passed, publication pending. Candidate follows tested 153–157; publish only from verified main after that release.
+
+PR61 rounds 158–160 merged main 4cb12ecbbecacd1c8cc650a10b4dee220df7fd91, exact tree d6bdb1094b011704996e20d11098856fa92fb27f, runtime 416a119b9a2893a349960e17; 500/500 full tests, CI 51732236976 Node22/24, Pages 51732457820 all success; 15 live assets exact. PR60 rounds153–157 also deployed, 495/495.
+
+Live PR61 verification: 320×568 desktop CSS viewport at 200% root text. All nine global options showed expected counts (71 Sweet notes, 22 Dry impressions); Ribeye scope 32 profiles, 7 sweet and 3 dry exact matches, unchanged prospective option counts through selection. All dry matches cited exact finish wording; sweet cited palate/finish. One selection-level notice with aria-describedby, hidden after clearing (return to 32). Measured zero layout issues and zero effective short targets. No physical phone, touch, VoiceOver or measured sugar claim.
+
+
+## Deployed cycle 160 · concise sensory scope
+
+Move candidate sweet/dry warning from every card to one accessible selection-level notice beside result filters, with exact card stage/scope unchanged. Tested one notice for many cards, hidden for other filters and focus/ARIA stable. Full 500/500 passed; deployed and verified. Group 158–160 for final publication following verified PR60.
+
+## Deployed cycle 159 · prospective flavor counts
+
+All nine flavor options show exact independent prospective counts in the existing single scan, excluding only flavor. Original facet maps and supplemental set verified unchanged across six synthetic cases; select focus and route stable. Two targeted tests green; full 499/499 passed; deployed and verified.
+
+## Deployed cycle 158 · sensory impression lookup
+
+71 Sweet notes and 22 Dry impressions exact positive palate/body/finish profiles, no inferred sugar/ingredients/category or aroma-only sweetness. All 359 related rankings/reasons unchanged and legacy seven filters counts unchanged. Exact evidence audit excluded dry wood/barley, dry shaking, missing/unknown sweetness. Two targeted tests green; full 497/497 passed, deployed and verified. Candidate follows tested 153–157; publish only from verified main after that release.
 
 ## Deployed cycle 157 · direct service tasting reference
 

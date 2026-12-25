@@ -49,6 +49,56 @@ export function reviewStatusLabel(status) {
 // they do not establish the current formulation or venue pour. No generic
 // brand or other expression may inherit the notes.
 const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
+  'appleton-estate-12-year-old-rare-casks': {
+    name:'Appleton Estate 12 Year Old Rare Casks', sampleYear:'2024', dateLabel:'January 19, 2024 · 43% reference sample', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/APPLETON-ESTATE-Rare-Casks-12-Year-Old-Rum-Jamaica-86-Proof-05-01-2024.aspx?Id=WS',
+    rows:[
+      {stage:'Texture / palate',line:'Rounded, tangy and slightly dry; medium-to-full weight with ripe fruit and dark, earthy complexity.'},
+      {stage:'Finish',line:'Warm, moderately lingering orange-chocolate character, chicory, ginger, nuts and tea.'},
+      {stage:'Aroma',line:'Very ripe banana and pineapple, mint, leather, tobacco and citrus peel.'},
+    ],
+  },
+  'st-george-terroir-gin': {
+    name:'St. George Terroir Gin', sampleYear:null, updatedAt:'2022-10-05', dateLabel:'Review published October 5, 2022 · 45% reference · sample date not stated', checkedAt:'2026-12-25',
+    sourceName:'Drinkhacker',
+    sourceUrl:'https://www.drinkhacker.com/2022/10/05/review-st-george-terroir-gin/',
+    rows:[
+      {stage:'Palate',line:'Clean bay leaf and juniper with gentle pepper.'},
+      {stage:'Finish',line:'Coriander and cardamom build into a broad evergreen character softened by a hint of fruit.'},
+      {stage:'Aroma',line:'Fresh bay, subdued juniper, lemon and lime with faint smoke.'},
+    ],
+  },
+  'teremana-blanco': {
+    name:'Teremana Blanco', sampleYear:null, updatedAt:'2026-07-30', dateLabel:'2026 review published July 30, 2026 · 40% reference · sample date not stated', checkedAt:'2026-12-25',
+    sourceName:'Drinkhacker',
+    sourceUrl:'https://www.drinkhacker.com/2026/07/30/review-teremana-tequila-complete-lineup-updated-2026/',
+    rows:[
+      {stage:'Palate',line:'Sweet-toned but earthy agave with black pepper and lemon oil; noticeable alcohol.'},
+      {stage:'Finish',line:'Citrus and a somewhat cooked green-vegetable impression.'},
+      {stage:'Aroma',line:'Roasted agave and stewed green pepper.'},
+    ],
+  },
+  'teremana-reposado': {
+    name:'Teremana Reposado', sampleYear:null, updatedAt:'2026-07-30', dateLabel:'2026 review published July 30, 2026 · 40% reference · sample date not stated', checkedAt:'2026-12-25',
+    sourceName:'Drinkhacker',
+    sourceUrl:'https://www.drinkhacker.com/2026/07/30/review-teremana-tequila-complete-lineup-updated-2026/',
+    rows:[
+      {stage:'Palate',line:'Restrained oak sweetness, silky caramel and citrus soften the earthy agave.'},
+      {stage:'Finish',line:'Warm lingering pepper with an agave-syrup impression.'},
+      {stage:'Aroma',line:'Cooked agave, brown sugar, butterscotch, white pepper and lime.'},
+    ],
+  },
+  'espolon-blanco': {
+    name:'Espolòn Blanco', sampleYear:'2024', dateLabel:'April 18, 2024 · 40% reference sample', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/Espolon-Blanco-Tequila-Mexico-06-01-2024.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Sweetish light-to-medium weight, with tropical fruit, buttery and savory tones.'},
+      {stage:'Finish',line:'Warm, mid-length and gently spicy; turmeric, salted cream, pepper and aloe.'},
+      {stage:'Aroma',line:'Butter, green pepper, aloe, mild cheese, banana and mango.'},
+    ],
+  },
   'beefeater-london-dry-gin': {
     name:'Beefeater London Dry Gin', sampleYear:'2024', dateLabel:'February 26, 2024 · 47% reference sample', checkedAt:'2026-12-25',
     sourceName:'Beverage Testing Institute',

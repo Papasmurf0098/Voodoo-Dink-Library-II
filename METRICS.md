@@ -1,16 +1,37 @@
 # Voodoo Drink Library · measured development scorecard
 
-## Candidate cycle 160 · concise sensory filter scope
+## Candidate cycle 165 · exact independent reference practice
+23 additional reference profiles can now be studied, 10/10/3 unique cards in synthetic full pass. Separate selection checkpoint and source fingerprint; no answer/source text stored, no Recent or permanent storage change. Synthetic exact profile detour focus and return, primary and additional pause/reload, all 23 once. Three target tests green. Physical iPhone/VoiceOver unverified.
 
-Candidate 158 repeated its sugar-content caveat on each visible matching card (up to 42 initially). Moved the same qualification to one accessible selection-level notice beside result filters, linked from the native select; each card retains exact source stage and reference/expectation scope. Synthetic multi-card results contain one notice, no repeated caveat, preserved evidence and keyboard focus; hides when ordinary filters selected. Targeted tests green; full 500/500 passed, publication pending.
+## Candidate cycle 164 · counted corpus recovery
+Synthetic chicory in Spirit/Rum: 0 primary, 1 independent Appleton. Yuzu in Cocktail: 0 independent, 2 primary. One explicit alternate action preserves query and all other restrictions; obsolete action after changed query cannot switch. Target tests green.
 
-## Candidate cycle 159 · prospective flavor facet counts
+## Candidate cycle 163 · discover scoped independent tasting words
+23 independently sourced profiles become explicitly searchable via existing tasting selector. Report actual word beginnings and exact source stage/date, not provider/date metadata. Synthetic 540 broad plus all four primary stages, varied query/dish/flavor/favorites/family filters and Best match ranking unchanged compared to 162. Alternative counts and exact card detour/return tested, no new flavor claims.
 
-All nine flavor/texture options now predict counts under the current selection, excluding only the active flavor filter. Empty options display zero rather than inviting a blind selection. Counts share the existing single scan; other family/category/dish/strength/section/tasting-stage and supplemental eligibility maps unchanged. Targeted tests compare each option against an independent actual filter invocation under six mixed scopes including private Saved, source field, tasting stage and strength; exact UI option values, focus and dish route preserved. Full 499/499 passed; actual pending.
+## Candidate cycle 162 · navigation
+Observed additional comparison evidence 3210px below overview at 320×568/200%. One optional jump when either exact reference exists, reciprocal return focus; existing rows/selection unchanged. Two targeted tests green; actual after pending.
 
-## Candidate cycle 158 · explicit sweet and dry sensory filters
+## Candidate cycle 161 · additional source context
+18→23 independent exact references, 5 profiles with new aroma/palate/finish context (Appleton body gap specifically addressed). Source/date/variant guards and comparison(primary notes intact) tests red→green. No change to either catalog JSON or existing flavor counts. Actual baseline Beefeater→Sipsmith at 320×568/200%: additional reference section y3647, overview y437, Body y1902 (no shortcut).
 
-Existing flavor facets: seven categories, no direct documented sweet/dry impression lookup. Candidate adds Sweet notes (71 profiles) and Dry impressions (22), based on exact positive palate/body/finish wording, not aroma, ingredient names, category or sugar content; conditional/expected notes retain their existing scope. Exhaustive one-off review of matched exact source lines excluded dry wood/barley, dry shake, both unknown sweetness and source-not-established dry finish. Original counts 143/227/86/26/196/105/61 unchanged; all 359 default related rankings and explanation strings exactly identical before/after. Targeted tests red→green; full 497/497 passed; live verification pending.
+
+PR61 rounds 158–160 merged main 4cb12ecbbecacd1c8cc650a10b4dee220df7fd91, exact tree d6bdb1094b011704996e20d11098856fa92fb27f, runtime 416a119b9a2893a349960e17; 500/500 full tests, CI 51732236976 Node22/24, Pages 51732457820 all success; 15 live assets exact. PR60 rounds153–157 also deployed, 495/495.
+
+Live PR61 verification: 320×568 desktop CSS viewport at 200% root text. All nine global options showed expected counts (71 Sweet notes, 22 Dry impressions); Ribeye scope 32 profiles, 7 sweet and 3 dry exact matches, unchanged prospective option counts through selection. All dry matches cited exact finish wording; sweet cited palate/finish. One selection-level notice with aria-describedby, hidden after clearing (return to 32). Measured zero layout issues and zero effective short targets. No physical phone, touch, VoiceOver or measured sugar claim.
+
+
+## Deployed cycle 160 · concise sensory filter scope
+
+Candidate 158 repeated its sugar-content caveat on each visible matching card (up to 42 initially). Moved the same qualification to one accessible selection-level notice beside result filters, linked from the native select; each card retains exact source stage and reference/expectation scope. Synthetic multi-card results contain one notice, no repeated caveat, preserved evidence and keyboard focus; hides when ordinary filters selected. Targeted tests green; full 500/500 passed, deployed and verified.
+
+## Deployed cycle 159 · prospective flavor facet counts
+
+All nine flavor/texture options now predict counts under the current selection, excluding only the active flavor filter. Empty options display zero rather than inviting a blind selection. Counts share the existing single scan; other family/category/dish/strength/section/tasting-stage and supplemental eligibility maps unchanged. Targeted tests compare each option against an independent actual filter invocation under six mixed scopes including private Saved, source field, tasting stage and strength; exact UI option values, focus and dish route preserved. Full 499/499 passed. Synthetic benchmark 200 iterations each variant after 100 warmups, three mixed selections: median 0.576→0.690 ms, p90 1.197→1.353 ms; one additional prospective count map. Not real-device performance.
+
+## Deployed cycle 158 · explicit sweet and dry sensory filters
+
+Existing flavor facets: seven categories, no direct documented sweet/dry impression lookup. Candidate adds Sweet notes (71 profiles) and Dry impressions (22), based on exact positive palate/body/finish wording, not aroma, ingredient names, category or sugar content; conditional/expected notes retain their existing scope. Exhaustive one-off review of matched exact source lines excluded dry wood/barley, dry shake, both unknown sweetness and source-not-established dry finish. Original counts 143/227/86/26/196/105/61 unchanged; all 359 default related rankings and explanation strings exactly identical before/after. Targeted tests red→green; full 497/497 passed; deployed and verified.
 
 ## Cycle 157 · service-brief independent reference access
 
