@@ -117,6 +117,7 @@ test('added dish suggestions preserve the exact original audit relationships and
   const wave5=read('../audits/pairing-expansion-2026-12-25-brunch.json');
   const wave6=read('../audits/pairing-expansion-2026-12-25-seasonal.json');
   const wave7=read('../audits/pairing-expansion-2026-12-25-prime-rib.json');
+  const wave8=read('../audits/pairing-expansion-2026-12-25-lunch-specials.json');
   assert.equal(createHash('sha256').update(readFileSync(new URL('../audits/pairing-expansion-2026-12-23.json',import.meta.url))).digest('hex'),'9ed782555ae6a168fa63c95b8068db75586f18c3ec9b53a8f3ad1c888cd6b234');
   const newPairs=entries.flatMap(entry=>entry.pairings.restaurant.filter(pair=>pair.editorialReview).map(pair=>({drinkId:entry.id,pair})));
   assert.equal(expansion.baselinePairings,696);
@@ -135,9 +136,10 @@ test('added dish suggestions preserve the exact original audit relationships and
   assert.equal(wave5.activePairings,774);
   assert.equal(wave6.baselinePairings,774);assert.equal(wave6.addedPairings,2);assert.equal(wave6.activePairings,776);
   assert.equal(wave7.baselinePairings,776);assert.equal(wave7.addedPairings,5);assert.equal(wave7.activePairings,781);
+  assert.equal(wave8.baselinePairings,781);assert.equal(wave8.addedPairings,10);assert.equal(wave8.activePairings,791);
   assert.equal(newPairs.length,EXPECTED_EDITORIAL_PAIRING_COUNT);
   for(const entry of entries) assert.deepEqual(entry.pairings.restaurant.filter(pair=>!pair.editorialReview),baseline.get(entry.id),entry.id);
-  assert.deepEqual(new Set([...expansion.additions,...wave2.additions,...wave3.additions,...wave4.additions,...wave5.additions,...wave6.additions,...wave7.additions].map(row=>row.drinkId+'|'+row.pair.dishId)),new Set(newPairs.map(row=>row.drinkId+'|'+row.pair.dishId)));
+  assert.deepEqual(new Set([...expansion.additions,...wave2.additions,...wave3.additions,...wave4.additions,...wave5.additions,...wave6.additions,...wave7.additions,...wave8.additions].map(row=>row.drinkId+'|'+row.pair.dishId)),new Set(newPairs.map(row=>row.drinkId+'|'+row.pair.dishId)));
   for(const row of wave7.additions){
     const entry=get(row.drinkId),pair=entry.pairings.restaurant.find(p=>p.dishId===row.pair.dishId);
     assert.deepEqual(pair,row.pair);assert.equal(row.before,null);assert.equal(pair.conditional,true);

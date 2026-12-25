@@ -34,7 +34,7 @@ test('You Pick 2 finds all eleven precise option profiles without including prim
  assert.equal(note('cajun-waffle-fries'),undefined);
  assert.equal(note('fried-chicken'),undefined);
 });
-test('special-only fries and two-piece chicken remain distinct identities with no assumed regular accompaniments or pairings',async()=>{
+test('special-only fries and two-piece chicken remain distinct identities with no assumed regular accompaniments and exact source-qualified pairings',async()=>{
  const fries=byId.get('cajun-fries-lunch-special'),chicken=byId.get('fried-chicken-lunch-special');
  assert.ok(fries);assert.ok(chicken);
  assert.match(fries.components,/shape.*not specified/i);
@@ -44,8 +44,7 @@ test('special-only fries and two-piece chicken remain distinct identities with n
  const ui=await mount('?family=Wine&dish=fried-chicken-lunch-special');
  try{
   assert.equal(ui.$('#dishSelect').value,'fried-chicken-lunch-special');
-  assert.equal(ui.$('#resultCount').textContent,'0 profiles');
-  assert.match(ui.$('.empty-state').textContent,/No reviewed pairings/);
-  assert.match(ui.$('[data-action="clear-dish-only"]').textContent,/Clear dish only \(36\)/);
+  assert.equal(ui.$('#resultCount').textContent,'4 profiles');
+  assert.deepEqual([...ui.win.document.querySelectorAll('.card-open')].map(n=>n.dataset.drinkId).sort(),['laurent-perrier-brut-champagne','moet-chandon','opera-prima','perrier-jouet']);
  }finally{ui.close();}
 });
