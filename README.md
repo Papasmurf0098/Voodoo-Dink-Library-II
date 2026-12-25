@@ -4,13 +4,13 @@
 
 A tasting and service reference for Voodoo Bayou, Palm Beach Gardens. 360 stored beverage records (359 distinct profiles), 56 active menu dishes, 774 editorial drink/dish suggestions, and 25 readable original training sheets containing 237 exact transcribed source lines. Menu listings and producer references are educational records, not confirmation of current stock, actual pours, recipes, vintages, or allergy status.
 
-## Candidate rounds 197–198
+## Candidate rounds 199–203
 
-Six optional source-backed aperitif/liqueur lessons, compatible style recall recovery, and larger style-study citation targets. Candidate full validation and publication pending.
+Ten separately scoped independent wine and beer sample references, compatible additive practice checkpoint recovery, and larger profile citation targets. Candidate full validation and publication pending.
 
 ## Current release
 
-196 development rounds deployed through [PR #68](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/68); 564 tests in New York and UTC, Node 22/24 CI and 16 exact public assets. 56 listed menu dishes, 774 editorial suggestions, 58 independently scoped tasting references (21 Whiskey) and 25 original training sheets. Additional tasting search, recall, profiles and stage-specific comparison preserve original sources and independently scoped observations. Dish lookup supports counted service selection and contextual recovery. Browser QA of the latest deployment timed out; exact public assets verified. Native iPhone, VoiceOver, installed disconnection and actual venue bottle identity remain unverified. See [NEXT_SESSION.md](NEXT_SESSION.md).
+198 development rounds deployed through [PR #69](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/69); 569 tests in New York and UTC, Node 22/24 CI and 17 exact public assets. 56 listed menu dishes, 774 editorial suggestions, 58 independently scoped tasting references (21 Whiskey), 25 original training sheets, 11 optional style guides and 46 style questions. At desktop 320×568/200% simulation the new aperitif guide has 6 evidence-specific questions and measured source citation height 117px, without detected overflow or short targets. Native iPhone, VoiceOver, installed disconnection and venue bottle identity remain unverified. See [NEXT_SESSION.md](NEXT_SESSION.md).
 
 ## Find, compare and study
 

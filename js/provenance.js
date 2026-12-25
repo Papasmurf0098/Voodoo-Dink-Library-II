@@ -49,6 +49,98 @@ export function reviewStatusLabel(status) {
 // they do not establish the current formulation or venue pour. No generic
 // brand or other expression may inherit the notes.
 const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
+  'abita-purple-haze': {
+    family:'Beer', name:'Abita Purple Haze', sampleYear:null, dateLabel:'Revised Purple Haze · May 23, 2025 review, updated May 14, 2026 · 4.2% reference; sample date not stated', checkedAt:'2026-12-25',
+    sourceName:'The Beer Connoisseur · John C. Tull, BJCP judge',
+    sourceUrl:'https://beerconnoisseur.com/beer/purple-haze-2025/',
+    rows:[
+      {stage:'Texture / palate',line:'Pronounced raspberry flavor over reserved malt; lightly astringent mouthfeel.'},
+      {stage:'Aroma',line:'Intense raspberry with a faint woody, fruit-pith character.'},
+      {stage:'Finish',line:'A slight tannic pucker gives a dry impression.'},
+    ],
+  },
+  'voodoo-ranger': {
+    family:'Beer', name:'Voodoo Ranger Juicy Haze IPA', sampleYear:null, dateLabel:'October 23, 2024 packaged-beer review · 7.5% reference; sample date not stated', checkedAt:'2026-12-25',
+    sourceName:'VinePair · Pete O’Connell',
+    sourceUrl:'https://vinepair.com/articles/new-belgium-voodoo-ranger-ipas-tasted-and-ranked/',
+    rows:[
+      {stage:'Palate',line:'The reviewer found it somewhat sweeter than the flagship IPA sample.'},
+      {stage:'Aroma',line:'Dank, mothball-like note with bubblegum and banana impressions.'},
+    ],
+  },
+  'bud-light': {
+    family:'Beer', name:'Bud Light', sampleYear:null, dateLabel:'May 12, 2026 packaged-beer review · sample date and ABV not stated', checkedAt:'2026-12-25',
+    sourceName:'The Takeout · Sam Skopp',
+    sourceUrl:'https://www.thetakeout.com/2168243/most-popular-light-beers-america-ranked/',
+    rows:[
+      {stage:'Texture / palate',line:'Subtle hops, biscuit-like malt, pronounced fizz.'},
+      {stage:'Finish',line:'Lingering biscuit-like malt.'},
+    ],
+  },
+  'corona-light': {
+    family:'Beer', name:'Corona Light', sampleYear:null, dateLabel:'May 12, 2026 packaged-beer review · sample date and ABV not stated', checkedAt:'2026-12-25',
+    sourceName:'The Takeout · Sam Skopp',
+    sourceUrl:'https://www.thetakeout.com/2168243/most-popular-light-beers-america-ranked/',
+    rows:[
+      {stage:'Texture / palate',line:'Grainy malt, mild hops, abundant carbonation; lime-like impression.'},
+    ],
+  },
+  'michelob-ultra': {
+    family:'Beer', name:'Michelob ULTRA', sampleYear:null, dateLabel:'May 12, 2026 packaged-beer review · sample date and ABV not stated', checkedAt:'2026-12-25',
+    sourceName:'The Takeout · Sam Skopp',
+    sourceUrl:'https://www.thetakeout.com/2168243/most-popular-light-beers-america-ranked/',
+    rows:[
+      {stage:'Texture / palate',line:'Faint hop bitterness, forceful carbonation.'},
+    ],
+  },
+
+  'kim-crawford': {
+    family:'Wine', name:'Kim Crawford Sauvignon Blanc', sampleYear:'2025', dateLabel:'2024 vintage · tasted September 11, 2025 · 13.5% reference sample', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Wine-Review/Kim-Crawford-2024-Sauvignon-Blanc-Marlborough-New-Zealand-11-18-2025.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Supple, bright medium-to-full body; passionfruit, grapefruit, Meyer lemon and yellow pepper.'},
+      {stage:'Aroma',line:'Passionfruit, grapefruit, Meyer lemon and yellow pepper, also noted on the palate.'},
+      {stage:'Finish',line:'Smooth, medium-long close suggesting grapefruit sorbet and peach.'},
+    ],
+  },
+  'meiomi': {
+    family:'Wine', name:'Meiomi Pinot Noir', sampleYear:null, dateLabel:'2023 vintage · December 31, 2025 issue · 14.5% reference; sample date not stated', checkedAt:'2026-12-25',
+    sourceName:'Wine Enthusiast · Tonya Pitts',
+    sourceUrl:'https://www.wineenthusiast.com/buying-guide/meiomi-2023-meiomi-2023-pinot-noir-pinot-noir-california/',
+    rows:[
+      {stage:'Palate',line:'Dark cherry, loganberry, vanilla and mocha.'},
+      {stage:'Aroma',line:'Fresh raspberry and red plum with coriander and mushroom nuances.'},
+      {stage:'Finish',line:'Juicy fruit and a dry tannin impression.'},
+    ],
+  },
+  'perrier-jouet': {
+    family:'Wine', name:'Perrier-Jouet Grand Brut Champagne NV', sampleYear:null, dateLabel:'NV · October 1, 2024 issue · 12.5% reference; sample date not stated', checkedAt:'2026-12-25',
+    sourceName:'Wine Enthusiast · Roger Voss',
+    sourceUrl:'https://www.wineenthusiast.com/buying-guide/perrier-jouet-nv-grand-brut-champagne-454075/',
+    rows:[
+      {stage:'Texture / palate',line:'Lively mouthfeel and crisp acidity, with gentle white fruit and citrus flavors.'},
+    ],
+  },
+  'veuve-clicquot-yellow-label': {
+    family:'Wine', name:'Veuve Clicquot Yellow Label Brut Champagne NV', sampleYear:null, dateLabel:'NV · December 1, 2024 issue · 12.5% reference; sample date not stated', checkedAt:'2026-12-25',
+    sourceName:'Wine Enthusiast · Roger Voss',
+    sourceUrl:'https://www.wineenthusiast.com/buying-guide/veuve-clicquot-ponsardin-brut-yellow-label-champagne/',
+    rows:[
+      {stage:'Texture / palate',line:'Soft, fruit-forward palate.'},
+      {stage:'Aroma',line:'White fruit and floral notes.'},
+    ],
+  },
+  'darioush': {
+    family:'Wine', name:'Darioush Signature Cabernet Sauvignon', sampleYear:null, dateLabel:'2021 vintage · April 1, 2025 issue · 15.4% reference; sample date not stated', checkedAt:'2026-12-25',
+    sourceName:'Wine Enthusiast · Elaine Chukan Brown',
+    sourceUrl:'https://www.wineenthusiast.com/buying-guide/darioush-2021-signature-cabernet-sauvignon-cabernet-sauvignon-napa-valley/',
+    rows:[
+      {stage:'Texture / palate',line:'Robust, succulent full body; the review notes dark fruit and abundant spice across aroma and flavor.'},
+      {stage:'Finish',line:'Extended finish with a mineral impression.'},
+    ],
+  },
+
   'don-julio-1942': {
     family:'Spirit', name:'Don Julio 1942', sampleYear:null, dateLabel:'Fall 2025 competition report · sample date and proof not stated', checkedAt:'2026-12-25',
     sourceName:'NY International Spirits Competition trade panel',
