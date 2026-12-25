@@ -2966,6 +2966,7 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen} = {}) {
   output.innerHTML = `<div class="compare-output-heading"><h3 id="compareHeading" tabindex="-1">Drink comparison</h3><button class="text-button" data-action="compare-clear">Clear comparison</button></div>
     <div class="compare-columns compare-name-row"><div><strong>${escapeHtml(left.name)}</strong>${tastingEvidenceScopeMarkup(contexts.get(left.id))}</div><div><strong>${escapeHtml(right.name)}</strong>${tastingEvidenceScopeMarkup(contexts.get(right.id))}<button type="button" class="text-button compare-open-profile" data-action="compare-open-profile" data-profile-id="${escapeAttribute(right.id)}" aria-label="Open ${escapeAttribute(right.name)} profile">Open profile ↗</button></div></div>
     ${tastingRows.map(row=>comparisonRowMarkup(row,[left,right])).join('')}
+    ${comparisonIndependentTastingMarkup([left,right])}
     ${comparisonIngredientMarkup([left,right])}
     ${comparisonTrainingMarkup([left,right])}
     ${serviceRows.map(row => (row[2]==='comparePairingRow'?compareDishControlMarkup():'')+comparisonRowMarkup(row,[left,right])).join('')}
@@ -3002,16 +3003,32 @@ function tastingEvidenceScopeMarkup(context) {
   return context?`<p class="tasting-evidence-scope"><strong>${escapeHtml(context.label)}</strong>${context.scope?' · '+escapeHtml(context.scope):''}</p>`:'';
 }
 
+function independentTastingBody(entry,reference,includeScope=true) {
+  return `<p class="service-scope">${escapeHtml(reference.sourceName)} · ${escapeHtml(reference.dateLabel)}</p>
+    ${reference.rows.map(row=>`<p><strong>${escapeHtml(row.stage)}:</strong> ${escapeHtml(row.line)}</p>`).join('')}
+    <p class="service-scope">${includeScope?'Reference tasting only, not confirmation of the current venue bottle. ':''}Source checked ${reference.checkedAt}.</p>
+    <a class="training-source-link" href="${escapeAttribute(reference.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttribute(reference.sourceName)} independent tasting review for ${escapeAttribute(entry.name)} (opens in new tab)">Read the tasting review ↗</a>`;
+}
+
 function independentTastingMarkup(entry) {
   const reference=getIndependentTastingReference(entry);
   if(!reference)return '';
   return `<aside class="tasting-reference-note" data-independent-tasting aria-label="Additional independent tasting reference">
     <h3>Additional independent tasting</h3>
-    <p class="service-scope">Difford’s Guide · ${escapeHtml(reference.dateLabel)}</p>
-    ${reference.rows.map(row=>`<p><strong>${escapeHtml(row.stage)}:</strong> ${escapeHtml(row.line)}</p>`).join('')}
-    <p class="service-scope">Reference tasting only, not confirmation of the current venue bottle. Checked ${reference.checkedAt}.</p>
-    <a class="training-source-link" href="${escapeAttribute(reference.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Difford’s Guide independent tasting review for ${escapeAttribute(entry.name)} (opens in new tab)">Read the tasting review ↗</a>
+    ${independentTastingBody(entry,reference)}
   </aside>`;
+}
+
+// Extra dated sample observations sit beside each other, never replacing
+// the primary catalog tasting rows, strength, or selection filters.
+function comparisonIndependentTastingMarkup(entries) {
+  const refs=entries.map(getIndependentTastingReference);
+  if(!refs.some(Boolean))return '';
+  return `<section id="compareIndependentTasting" class="compare-independent-tasting" aria-labelledby="compareIndependentTastingTitle">
+    <h4 id="compareIndependentTastingTitle">Additional independent tastings</h4>
+    <p class="service-scope">Separate sample references, not confirmation of current venue bottles.</p>
+    <div class="compare-columns">${entries.map((entry,i)=>`<article><h5>${escapeHtml(entry.name)}</h5>${refs[i]?independentTastingBody(entry,refs[i],false):'<p class="service-scope">No additional independent tasting reference in this library.</p>'}</article>`).join('')}</div>
+  </section>`;
 }
 
 function tastingMarkup(entry) {

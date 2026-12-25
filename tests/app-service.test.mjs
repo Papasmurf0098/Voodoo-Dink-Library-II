@@ -2220,3 +2220,53 @@ test('legacy capitalized whiskey category deep link selects the unified tab and 
     assert.equal(ui.win.document.activeElement.closest('[data-card-id]')?.dataset.cardId,'high-west-american-prairie');
   }finally{ui.close();}
 });
+
+test('additional dated market tastings and BTI source are visible without asserting venue strength',async()=>{
+  for(const [id,label,href] of [
+    ['campari',/2024 · 25% reference sample/,'https://www.diffordsguide.com/beer-wine-spirits/190/campari-bitter'],
+    ['stoli-vanil',/2024 · 37.5% reference sample/,'https://www.diffordsguide.com/beer-wine-spirits/1178/stoli-vanilla-vodka'],
+    ['santa-teresa-1796',/Beverage Testing Institute · March 25, 2026/,'https://www.tastings.com/Spirits-Review/Santa-Teresa-1796-Triple-Aged-Solera-Rum-Venezuela-05-01-2026.aspx'],
+    ['amaro-di-angostura',/2015 historical sample/,'https://www.diffordsguide.com/beer-wine-spirits/5112/amaro-di-angostura'],
+    ['luxardo-maraschino-originale',/June 2026 sample/,'https://www.diffordsguide.com/beer-wine-spirits/237/luxardo-maraschino-liqueur'],
+  ]){
+    const ui=await mount('?drink='+id);
+    try{
+      const note=ui.$('#profileTasting [data-independent-tasting]');
+      assert.ok(note,id);assert.match(note.textContent,label);assert.equal(note.querySelector('a').href,href);
+      assert.match(note.textContent,/not confirmation of the current venue bottle/);
+      if(id==='campari'||id==='stoli-vanil')assert.match(ui.$('#profileService').textContent,/Check bottle label|Venue expression, release or market strength is not established/i);
+      if(id==='santa-teresa-1796')assert.match(note.querySelector('a').getAttribute('aria-label'),/Beverage Testing Institute/);
+    }finally{ui.close();}
+  }
+});
+
+test('comparison shows separate dated independent tasting sources without substituting primary rows or mislabeling missing evidence',async()=>{
+  const ui=await mount('?drink=campari');
+  try{
+    ui.click('#profileSections > summary');ui.click('[data-profile-section="profileCompare"]');
+    const input=ui.$('#compareSearch');input.value='Amaro di ANGOSTURA';input.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    ui.click('[data-compare-id="amaro-di-angostura"]');
+    const section=ui.$('#compareIndependentTasting');
+    assert.ok(section);
+    assert.match(section.textContent,/Campari.*25% reference sample.*Amaro di ANGOSTURA.*2015 historical sample/is);
+    assert.deepEqual([...section.querySelectorAll('a')].map(a=>a.href),[
+      'https://www.diffordsguide.com/beer-wine-spirits/190/campari-bitter',
+      'https://www.diffordsguide.com/beer-wine-spirits/5112/amaro-di-angostura',
+    ]);
+    const rows=[...ui.$('#compareOutput').querySelectorAll('.compare-row')];
+    assert.deepEqual(rows.slice(0,5).map(row=>row.querySelector('h4').textContent),['Palate','Aroma','Body','Finish','Strength reference']);
+    assert.match(rows[2].textContent,/Not separately established/);
+    assert.match(rows[4].textContent,/Check bottle label|not established/i);
+    input.value='Aperol';input.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    ui.click('[data-compare-id="aperol"]');
+    assert.match(ui.$('#compareIndependentTasting').textContent,/Aperol.*No additional independent tasting reference in this library/is);
+    assert.equal(ui.$('#compareIndependentTasting').querySelectorAll('a').length,1);
+  }finally{ui.close();}
+  const none=await mount('?drink=aperol');
+  try{
+    none.click('#profileSections > summary');none.click('[data-profile-section="profileCompare"]');
+    const source=none.$('#compareSearch');source.value='Cynar';source.dispatchEvent(new none.win.Event('input',{bubbles:true}));
+    none.click('[data-compare-id="cynar-70-proof"]');
+    assert.equal(none.$('#compareIndependentTasting'),null);
+  }finally{none.close();}
+});

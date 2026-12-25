@@ -49,6 +49,52 @@ export function reviewStatusLabel(status) {
 // they do not establish the current formulation or venue pour. No generic
 // brand or other expression may inherit the notes.
 const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
+  'campari': {
+    name:'Campari', sampleYear:'2024', dateLabel:'2024 · 25% reference sample',
+    sourceUrl:'https://www.diffordsguide.com/beer-wine-spirits/190/campari-bitter',
+    rows:[
+      {stage:'Texture / palate',line:'Lightly syrupy sweetness, offset by assertive herbal bitterness; blood orange, mint and cherry.'},
+      {stage:'Finish',line:'Persistent bitter orange peel and pith, with quinine-like bitterness and a little clove.'},
+      {stage:'Aroma',line:'Zesty grapefruit and orange, with woody herbs and bay.'},
+    ],
+  },
+  'amaro-di-angostura': {
+    name:'Amaro di ANGOSTURA', sampleYear:'2015', dateLabel:'2015 historical sample',
+    sourceUrl:'https://www.diffordsguide.com/beer-wine-spirits/5112/amaro-di-angostura',
+    rows:[
+      {stage:'Texture / palate',line:'Slight syrupiness and cola-like roots, with cinnamon, clove, caramel and a building bitter warmth.'},
+      {stage:'Finish',line:'A prolonged root-and-spice finish, with gentle lingering chilli-like heat.'},
+      {stage:'Aroma',line:'Rooty licorice and baking spices, with a little orange zest.'},
+    ],
+  },
+  'luxardo-maraschino-originale': {
+    name:'Luxardo Maraschino Originale', sampleYear:'2026', dateLabel:'June 2026 sample',
+    sourceUrl:'https://www.diffordsguide.com/beer-wine-spirits/237/luxardo-maraschino-liqueur',
+    rows:[
+      {stage:'Palate',line:'Sweet cherry and a spirituous edge, with dark cocoa, vanilla and a touch of orange preserve.'},
+      {stage:'Finish',line:'White chocolate, generous cherry and gentle tannic grip.'},
+      {stage:'Aroma',line:'Cherry distillate and a roasted-nut impression.'},
+    ],
+  },
+  'stoli-vanil': {
+    name:'Stoli Vanil', sampleYear:'2024', dateLabel:'2024 · 37.5% reference sample',
+    sourceUrl:'https://www.diffordsguide.com/beer-wine-spirits/1178/stoli-vanilla-vodka',
+    rows:[
+      {stage:'Texture / palate',line:'Initially light in texture, then vanilla custard, chocolate and black pepper warmth.'},
+      {stage:'Finish',line:'Vanilla biscuit sweetness and a lingering peppery edge.'},
+      {stage:'Aroma',line:'Soft vanilla cream and biscuit, with faint white pepper.'},
+    ],
+  },
+  'santa-teresa-1796': {
+    name:'Santa Teresa 1796', sampleYear:'2026', dateLabel:'March 25, 2026 · 40% standard solera sample',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/Santa-Teresa-1796-Triple-Aged-Solera-Rum-Venezuela-05-01-2026.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Dry, medium-weight and gently chewy, with dried apricot, caramel, cocoa and coconut shell.'},
+      {stage:'Finish',line:'Tingly, medium-length finish suggesting grilled pineapple, milky coffee and caramelized banana.'},
+      {stage:'Aroma',line:'Caramel and dried apricot with chocolate and coconut.'},
+    ],
+  },
   'licor-43-original': {
     name:'Licor 43 Original', sampleYear:'2012', updatedAt:'2024-02-13',
     dateLabel:'2012 historical sample',
@@ -83,5 +129,5 @@ const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
 export function getIndependentTastingReference(entry) {
   if(entry?.family!=='Spirit'||entry.duplicateOf||!Object.hasOwn(INDEPENDENT_TASTING_REFERENCES,entry.id))return null;
   const reference=INDEPENDENT_TASTING_REFERENCES[entry.id];
-  return entry.name===reference.name?{...reference,checkedAt:'2026-12-24'}:null;
+  return entry.name===reference.name?{sourceName:'Difford’s Guide',...reference,checkedAt:'2026-12-24'}:null;
 }
