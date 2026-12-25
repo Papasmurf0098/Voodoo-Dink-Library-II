@@ -1,12 +1,21 @@
 # Voodoo Drink Library · actionable backlog
 
-## Candidate 247
+## Candidate 250
+V8 heap failure in giant app-service test worker: split exact original test bodies, bound common runner concurrency; verify NY/UTC and CI without reducing assertions.
+
+## Candidate 249
+Inclusive reference-strength ranges, full validation and actual narrow service use pending.
+
+## Candidate 248
+Exact same-reference strength shortcut in Compare; scope and focus tests green; full verification pending after 245–247 release.
+
+## Verified 247
 Exact proof/ABV comparison candidate lookup, scoped result count and original-profile return. Full tests and actual verification pending.
 
-## Candidate 246
+## Verified 246
 Exact isolated numeric reference proof/ABV lookup; tests and live narrow service verification pending.
 
-## Candidate 245
+## Verified 245
 Literal body-size lookup corrects false light-body matching; verify full suites and actual stage/corpus counts after round244.
 
 ## Verified 244
@@ -39,7 +48,7 @@ Private label-check follow-up group using existing Saved/backup controls. Storag
 ## Verified 222–224
 Direct Training mode and exact prospective count; equal-set comparison scope preservation and efficient membership filtering. Actual narrow comparison and training search/return, 610 tests, CI and Pages verified.
 
-Status: 244 rounds live and verified. See [NEXT_SESSION](NEXT_SESSION.md) for exact checkpoint.
+Status: 247 rounds deployed; actual narrow body/strength browser verification pending. See [NEXT_SESSION](NEXT_SESSION.md) for exact checkpoint.
 
 | Priority | Opportunity | Acceptance / risk |
 |---|---|---|
