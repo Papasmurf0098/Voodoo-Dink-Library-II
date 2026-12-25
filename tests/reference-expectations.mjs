@@ -1,4 +1,4 @@
-// Independent reference expectations, reviewed snapshot through round 399.
+// Independent reference expectations, reviewed snapshot through round 404.
 // Update this explicit test-only roster when a source-backed reference is added.
 // Never import the production catalog or provenance to compute expected values.
 export const REFERENCE_ROSTER = Object.freeze([
@@ -13,8 +13,10 @@ export const REFERENCE_ROSTER = Object.freeze([
   ["appleton-estate-12-year-old-rare-casks","Spirit","Aroma","Finish","Texture / palate"],
   ["aviation-american-gin","Spirit","Aroma","Finish","Texture / palate"],
   ["bacardi-superior-rum","Spirit","Aroma","Finish","Texture / palate"],
+  ["barone-fini","Wine","Palate"],
   ["basil-hayden","Whiskey","Aroma","Finish","Texture / palate"],
   ["beefeater-london-dry-gin","Spirit","Aroma","Finish","Texture / palate"],
+  ["beeker","Wine","Aroma","Texture / palate"],
   ["belle-glos-clark-telephone","Wine","Aroma","Texture / palate"],
   ["belle-meade-sour-mash-straight-bourbon-whiskey","Whiskey","Aroma","Finish","Texture / palate"],
   ["bernheim-original-wheat-whiskey","Whiskey","Aroma","Finish","Texture / palate"],
@@ -90,6 +92,7 @@ export const REFERENCE_ROSTER = Object.freeze([
   ["luxardo-maraschino-originale","Spirit","Aroma","Finish","Palate"],
   ["makers-mark","Whiskey","Aroma","Finish","Texture / palate"],
   ["makers-mark-46","Whiskey","Aroma","Finish","Texture / palate"],
+  ["mannequin","Wine","Texture / palate"],
   ["martin-ray","Wine","Aroma","Finish","Palate"],
   ["meiomi","Wine","Aroma","Finish","Palate"],
   ["michelob-ultra","Beer","Texture / palate"],
@@ -101,6 +104,7 @@ export const REFERENCE_ROSTER = Object.freeze([
   ["old-forester-1910-old-fine-whisky","Whiskey","Aroma","Finish","Palate"],
   ["old-forester-1920-prohibition-style","Whiskey","Aroma","Finish","Palate"],
   ["old-forester-house-bourbon","Whiskey","Aroma","Finish","Palate"],
+  ["opera-prima","Wine","Aroma","Finish","Texture / palate"],
   ["patron-silver","Spirit","Finish","Texture / palate"],
   ["perrier-jouet","Wine","Texture / palate"],
   ["pikesville-straight-rye","Whiskey","Aroma","Finish","Texture / palate"],
@@ -122,6 +126,7 @@ export const REFERENCE_ROSTER = Object.freeze([
   ["sazerac-18-year-rye","Whiskey","Aroma","Finish","Palate"],
   ["siete-leguas-anejo","Spirit","Aroma","Finish","Palate"],
   ["siete-leguas-blanco","Spirit","Aroma","Texture / palate"],
+  ["silver-oak","Wine","Aroma","Finish","Texture / palate"],
   ["sipsmith-london-dry-gin","Spirit","Aroma","Finish","Texture / palate"],
   ["st-george-terroir-gin","Spirit","Aroma","Finish","Palate"],
   ["stgermain-elderflower-liqueur","Spirit","Aroma","Finish","Texture / palate"],
@@ -170,7 +175,7 @@ export const EXPECTED_QUERIES = Object.freeze([
   ["cinnamon","All","Additional finish",["captain-morgan-original-spiced-rum","casamigos-reposado","fortaleza-anejo","fortaleza-blanco","four-roses-small-batch","heaven-hill-bottled-in-bond-7-year","jim-beam-black","makers-mark","pikesville-straight-rye","rittenhouse-rye-bottled-in-bond","sazerac-18-year-rye","sipsmith-london-dry-gin","the-glenlivet-18-year","whistlepig-10-year"]],
 ]);
 export const EXPECTED_DISH_FINISH = Object.freeze([
-  ["eggs",["ketel-one-vodka","laurent-perrier-brut-champagne","laurent-perrier-rose-brut","taittinger","titos-handmade-vodka","veuve-clicquot-rose"]],
+  ["eggs",["ketel-one-vodka","laurent-perrier-brut-champagne","laurent-perrier-rose-brut","opera-prima","taittinger","titos-handmade-vodka","veuve-clicquot-rose"]],
   ["gator",["bacardi-superior-rum","casamigos-blanco","corazon-tequila-blanco","don-fulano-blanco","don-julio-blanco","espolon-blanco","fortaleza-blanco","patron-silver","planteray-3-stars","rhum-clement-canne-bleue","teremana-blanco"]],
 ]);
 
@@ -223,6 +228,7 @@ export const ADDITIVE_REFERENCE_WAVES=Object.freeze([
   [135,["1792-small-batch","colonel-eh-taylor-jr-small-batch","colonel-eh-taylor-jr-single-barrel","elijah-craig-toasted-barrel","wild-turkey-rare-breed"]],
   [140,["captain-morgan-original-spiced-rum","rhum-clement-canne-bleue","cruzan-black-strap-rum","goslings-black-seal-rum","planteray-original-dark","the-real-mccoy-5-year-aged-rum"]],
   [146,["la-fin-du-monde","victory-golden-monkey","funky-buddha-hop-gun","funky-buddha-floridian","abita-andygator"]],
+  [151,["opera-prima","silver-oak","mannequin","beeker","barone-fini"]],
 ]);
 export function referenceIdsAfterCount(count){
  const index=ADDITIVE_REFERENCE_WAVES.findIndex(([before])=>before===count);

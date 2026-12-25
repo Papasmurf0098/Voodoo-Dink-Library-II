@@ -2222,6 +2222,101 @@ const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
       }
     ]
   },
+  "opera-prima": {
+    "name": "Opera Prima Brut Sparkling Wine",
+    "family": "Wine",
+    "sampleYear": null,
+    "dateLabel": "2026 London Wine Competition · exact Charmat Opera Prima Brut non-vintage entry; sample ABV and exact date not stated",
+    "checkedAt": "2026-12-25",
+    "sourceName": "London Wine Competition · 2026 judging panel",
+    "sourceUrl": "https://londonwinecompetition.com/en/winner-brands/wines/2026/j-garcia-carrion-2968/charmat-opera-prima-brut-10221.htm",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Green and golden apple impressions, soft effervescence, and balanced tartness and sweetness."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Light white blossom and jasmine character."
+      },
+      {
+        "stage": "Finish",
+        "line": "Brisk, dry ending with a faint autolytic nuance."
+      }
+    ]
+  },
+  "silver-oak": {
+    "name": "Silver Oak Alexander Valley Cabernet Sauvignon",
+    "family": "Wine",
+    "sampleYear": "2026",
+    "dateLabel": "2022 Alexander Valley vintage · release tasting in mid-2026; ABV and exact day not stated",
+    "checkedAt": "2026-12-25",
+    "sourceName": "The Napa Wine Project · release tasting",
+    "sourceUrl": "https://www.napawineproject.com/silver-oak-cellars/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Red plum, raspberry and slightly underripe boysenberry, with leafy tobacco and dusty, gravel-like tannins."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Bright cherry, red plum and bramble fruit, with a faint shishito pepper note."
+      },
+      {
+        "stage": "Finish",
+        "line": "Fresh, savory acidity, sage and bay leaf, with an iron-like mineral edge and dusty grip."
+      }
+    ]
+  },
+  "mannequin": {
+    "name": "Orin Swift Mannequin Chardonnay",
+    "family": "Wine",
+    "sampleYear": null,
+    "dateLabel": "2023 California vintage · September 23, 2025 individual review; sample ABV and exact date not stated",
+    "checkedAt": "2026-12-25",
+    "sourceName": "Owen Bargreen",
+    "sourceUrl": "https://owenbargreen.com/blog/2025/9/23/orin-swift",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Rich and smooth, with brioche, cooked pear and generous honeydew melon."
+      }
+    ]
+  },
+  "beeker": {
+    "name": "The Seeker Pinot Noir",
+    "family": "Wine",
+    "sampleYear": null,
+    "dateLabel": "2020 Vin de France historical vintage · November 1, 2022 issue · 12.5% reference; exact sample date not stated",
+    "checkedAt": "2026-12-25",
+    "sourceName": "Wine Enthusiast · blind review",
+    "sourceUrl": "https://www.wineenthusiast.com/buying-guide/the-seeker-2020-pinot-noir-vin-de-france/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Supple mouthfeel with rounded tannins and juicy plum and cherry flavors."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Blueberry and confectionery-like fruit."
+      }
+    ]
+  },
+  "barone-fini": {
+    "name": "Barone Fini Pinot Grigio",
+    "family": "Wine",
+    "sampleYear": null,
+    "dateLabel": "Valdadige DOC only · August 28, 2025 review · 12.5% reference; vintage and exact sample date not stated; venue appellation unconfirmed",
+    "checkedAt": "2026-12-25",
+    "sourceName": "The Philadelphia Inquirer · Marnie Old",
+    "sourceUrl": "https://www.inquirer.com/food/barone-fini-pinot-grigio-review-20250828.html",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Crisp Asian pear and Fuji apple, with a lively mineral edge."
+      }
+    ]
+  },
 });
 export function getIndependentTastingReference(entry) {
   if(!entry||entry.duplicateOf||!Object.hasOwn(INDEPENDENT_TASTING_REFERENCES,entry.id))return null;

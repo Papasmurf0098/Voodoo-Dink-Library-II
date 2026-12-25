@@ -1,5 +1,17 @@
 # Current audit status · December 24, 2026 (published)
 
+## Candidate 400–404 · five distinct wine sample observations (checked Dec 25, 2026)
+
+[Scope-specific ledger](audits/independent-wine-2026-12-25-final-five.json). No previous source or tasting replaced; explicit dates distinguish vintage, publication, review year and sample timing. No actual venue identity/strength/stock or matching claims.
+
+- [Opera Prima Brut](https://londonwinecompetition.com/en/winner-brands/wines/2026/j-garcia-carrion-2968/charmat-opera-prima-brut-10221.htm): 2026 London Wine Competition, exact J. García Carrión Charmat non-vintage Spanish sparkler entry, not nearby Cava or flavored wines. White flowers and jasmine on the nose, apple and fine bubbles, brisk dry ending. ABV and day unstated.
+- [Silver Oak Alexander Valley](https://www.napawineproject.com/silver-oak-cellars/): Napa Wine Project's 2022 vintage tasting at release in mid-2026; exact ABV and day not given. Red fruit with tobacco, dusty tannins, savory herbs and bright finish. Separate from neighboring Napa Valley, older vintages and art-label section.
+- [Mannequin Chardonnay](https://owenbargreen.com/blog/2025/9/23/orin-swift): Owen Bargreen's Sep 23 2025 review of 2023 California vintage; distinctly documented smooth, rich palate with pear, brioche and melon. No nose, finish, ABV or exact tasting day stated; no retailer or paywalled quote reconstruction.
+- [The Seeker Pinot Noir](https://www.wineenthusiast.com/buying-guide/the-seeker-2020-pinot-noir-vin-de-france/): 2020 Vin de France, November 1 2022 issue, 12.5% reviewed reference. Blind review explicitly stages blueberry/candied fruit aroma and plum/cherry supple tannin palate; no independent finish. The later 2021 review has less explicit stage scope and was not merged.
+- [Barone Fini Pinot Grigio](https://www.inquirer.com/food/barone-fini-pinot-grigio-review-20250828.html): Marnie Old, Aug 28 2025 Valdadige DOC example, 12.5% reference; actual vintage/tasting date unprinted. Asian pear, Fuji apple and mineral impression, palate only. No Alto Adige transfer, venue appellation still unconfirmed.
+
+Sterling 2021/2022 Wine Enthusiast already used in primary record; do not count twice. Éric Louis 2019 Sancerre review is different from Vin de France catalog. Other weak/older/vague candidate sources deferred in ledger. All previous 151 reference objects and four data files preserved exactly.
+
 ## Candidate 395–399 · five distinct historical beer sensory reviews (checked Dec 25, 2026)
 
 The [individual evidence ledger](audits/independent-beer-2026-12-25.json) records five exact expressions and reports only the reviewer or panel observations, not the separate producer description. Historical sample/reference strengths are not the venue pour, package, formulation, current stock or recipe. The older dates are explicit, not claimed contemporary simply because a page changed.
