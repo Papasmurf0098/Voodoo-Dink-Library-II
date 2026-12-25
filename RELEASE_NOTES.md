@@ -1,11 +1,17 @@
 # December 24, 2026 · cycle 103 (published)
 
+## Candidate cycle 122
+
+- Reproduced explicit product-note opening in desktop Chrome: visible and scrolled exact Fortunate Son note, but focus remained on BODY twice. Direct in-profile source-note action focused the intended article.
+- Recover deferred opening focus with one animation-frame retry, then one bounded delayed retry only while BODY still holds focus and the exact profile/target remains current, connected and open. Never replace the reader's focus on another control or a closed profile. Synthetic tests simulate first and twice-deferred focus, deliberate other focus and close-before-retry.
+- Keep current README and recovery checkpoint concise and retain exact historical originals under separate names at the root; no old record discarded. 442/442 full local checks, 44 release hashes, unchanged catalog copies and clean diff. CI/Pages and actual post-deployment focus remeasurement pending.
+
 ## Candidate cycles 119–121
 
 - Palate, aroma, body, finish and qualified strength now precede lengthy recipe comparisons in the ordinary comparison flow, while the original version jump still focuses the original build.
 - Added one named aromatic bitters reference in three exact cocktails. Breakfast Old Fashioned original p22 ingredients and Fortunate Son original p15 glass/garnish both print “2 Dashes Angostura Bitters”; private barrel menu-only, no mapped PDF. Standard aromatic bitters distinguished from orange/cocoa bitters and Amaro di ANGOSTURA; no venue bottle guarantee.
 - Product notes/search/recall respect the selected original field. Fortunate Son exact presentation line reveals its qualified product note in place, preserving original source text and separate build line. No new catalog record or change to the original PDFs and recipes.
-- 439/439 complete local automated checks, 44 exact release hashes, no catalog change; CI/Pages and mobile-width QA pending.
+- 439/439 local and Node22/24 CI; [PR #46](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/46) merged, Pages verified and 13 live paths byte-identical. Actual 320×568 exact field search, one-card recall, original garnish note link and palate-first comparison succeeded without measured overflow. Explicit supplemental-result note opened/scrolled but actual focus remained BODY; candidate122 addresses that observed issue.
 
 ## Candidate cycles 116–118
 

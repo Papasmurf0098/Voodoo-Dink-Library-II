@@ -1,5 +1,9 @@
 # Voodoo Drink Library · measured development scorecard
 
+## Cycle 122 baseline
+
+Actual 320×568 after cycle121 deployed: exact presentation note result opened and scrolled the visible Fortunate Son article to top118.45px; document active element remained BODY on two independent openings. Direct original garnish button 203×61.19 focused same article correctly. Candidate bounded focus retries only when BODY still holds focus, exact profile/target remains current and connected, and profile isn't closing. Precise browser timing not established; verify actual target focus after publication. README and NEXT_SESSION compacted from 55,528 and 187,519 bytes respectively with exact originals retained as separate historical documents. 442/442 full tests, 44 release hashes; measured document size is not application loading performance.
+
 ## Cycles 119–121
 
 Ordinary comparison now shows the palate in its first comparison row (previously third for a cocktail, after recorded ingredients and aroma). Exactly 1 added named product note, 3 associations (2 original, 1 menu-only), leading to 19 distinct notes in 19 cocktails, 26 associations, 17 recorded lines, 22 original lines, 16 distinct original-training product cards. Original source field is explicit: Fortunate p15 glass/garnish vs Breakfast p22 ingredients; full producer-name search scoped to either field yields exactly one corresponding recipe reference/card and zero in ice. No actual user behavior measured.

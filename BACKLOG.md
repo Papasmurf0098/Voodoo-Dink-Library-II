@@ -1,5 +1,19 @@
 # Voodoo Dink Library · improvement backlog
 
+## Next opportunities after rounds 119–121
+
+The original ranked list below is the historical baseline: most items are already implemented. Do not restart those projects. Current candidates are hypotheses, not actual user feedback; prioritize observed failures over a score.
+
+| Priority | Candidate | Acceptance and measurement | Risk / scope |
+|---|---|---|---|
+| 1 | Explicit large-text QA and targeted readability fixes | Add test-only root text-scale controls (100/125/150/200%) with fixed 320/390 widths; record actual overflow, visible text and target measurements on profile, comparison, Refine and study. Fix observed issues and preserve normal-size rendering. | Medium; not actual Dynamic Type, iPhone touch or VoiceOver verification. Avoid global CSS rewrites without measurement. |
+| 2 | New accurate producer context for already reviewed exact products | Gray Whale standard official reference newly located: https://graywhalespirits.com/pages/gin; preserve its existing canonical record, independent sensory reference, historical source and scope. Compare current source-supported notes before editing, do not repeat completed reviews. | Small-medium; no specific stock/bottle/ABV claim or unsupported variant. Keep byte-identical catalog copies. |
+| 3 | Diminishing-returns service and study review | After exact product-field integration, identify any repeating manual actions, missed source context or broken navigation via practical synthetic workflows; fix only material friction. | No added dashboards/duplicates; preserve current source boundaries and focus restoration. |
+
+Documentation maintenance now separates a concise current README and recovery checkpoint from exact archived historical copies. Keep future checkpoints short and put chronological details in existing research, release and metrics logs.
+
+## Historical initial backlog
+
 The existing catalog review is complete. These are design hypotheses, not observed staff behavior. Scores are heuristic (benefit/cognitive effort/frequency/integration/reliability/accessibility/feasibility/originality, using 25/20/15/10/10/10/5/5 weights); implementation risk and privacy are separate. Existing search, filters, related profiles, saved backups, build PDFs, menu links and offline cache remain the baseline. Do not add redundant controls or change identifiers.
 
 | Priority / estimate | Candidate and problem | Implementation / acceptance measurement | Caveat, complexity |

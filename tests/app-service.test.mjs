@@ -1989,3 +1989,75 @@ test('original garnish reference opens the named product note without changing f
     assert.equal(note.querySelector('a[href$=".pdf"]'),null);
   }finally{p.close();}
 });
+
+test('opening an exact product note retries a browser-deferred first focus without losing the destination',async()=>{
+  const ui=await mount('?q=Angostura+Aromatic+Bitters&training=1&trainingField=presentation');
+  try{
+    const original=ui.win.HTMLElement.prototype.focus;
+    let attempts=0;
+    ui.win.HTMLElement.prototype.focus=function(options){
+      if(this.dataset.productNote==='angostura-aromatic-bitters'&&++attempts===1){
+        // Simulate a real rendering engine rejecting focus while the
+        // just-opened modal is becoming visible, not a lost route.
+        ui.win.document.activeElement.blur();
+        return;
+      }
+      return original.call(this,options);
+    };
+    ui.click('#supplementalProductResults [data-ingredient-note-jump="angostura-aromatic-bitters"]');
+    const note=ui.$('[data-product-note="angostura-aromatic-bitters"]');
+    await until(()=>ui.win.document.activeElement===note);
+    assert.equal(attempts,2);
+    assert.equal(ui.$('#profileTitle').textContent,'Fortunate Son');
+    assert.equal(ui.$('#profileIngredientNotes').open,true);
+  }finally{ui.close();}
+});
+
+test('deferred profile focus never replaces a different intentional focus inside the dialog',async()=>{
+  const ui=await mount('?q=Angostura+Aromatic+Bitters&training=1&trainingField=presentation');
+  try{
+    const original=ui.win.HTMLElement.prototype.focus;
+    let attempts=0;
+    ui.win.HTMLElement.prototype.focus=function(options){
+      if(this.dataset.productNote==='angostura-aromatic-bitters'){
+        attempts++;
+        original.call(ui.$('.profile-back'),options);
+        return;
+      }
+      return original.call(this,options);
+    };
+    ui.click('#supplementalProductResults [data-ingredient-note-jump="angostura-aromatic-bitters"]');
+    await until(()=>ui.win.document.activeElement===ui.$('.profile-back'));
+    await pause(400);
+    assert.equal(attempts,1);
+    assert.equal(ui.win.document.activeElement,ui.$('.profile-back'));
+  }finally{ui.close();}
+});
+
+test('a twice-deferred note gets one bounded retry but never refocuses a closed profile',async()=>{
+  for(const closeEarly of [false,true]){
+    const ui=await mount('?q=Angostura+Aromatic+Bitters&training=1&trainingField=presentation');
+    try{
+      const original=ui.win.HTMLElement.prototype.focus;
+      let attempts=0;
+      ui.win.HTMLElement.prototype.focus=function(options){
+        if(this.dataset.productNote==='angostura-aromatic-bitters'&&++attempts<=2){
+          ui.win.document.activeElement.blur();
+          return;
+        }
+        return original.call(this,options);
+      };
+      ui.click('#supplementalProductResults [data-ingredient-note-jump="angostura-aromatic-bitters"]');
+      await until(()=>attempts===2);
+      if(closeEarly){
+        ui.click('.profile-back');
+        await until(()=>ui.$('#profileLayer').getAttribute('aria-hidden')==='true');
+        await pause(400);
+        assert.equal(attempts,2);
+      }else{
+        await until(()=>ui.win.document.activeElement===ui.$('[data-product-note="angostura-aromatic-bitters"]'));
+        assert.equal(attempts,3);
+      }
+    }finally{ui.close();}
+  }
+});
