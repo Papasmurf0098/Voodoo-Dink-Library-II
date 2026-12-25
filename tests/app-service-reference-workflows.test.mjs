@@ -16,7 +16,9 @@ test('a training-only spirit reference opens its original build and never adds a
     assert.match(ui.$('#profileIngredients').textContent,/Corazón Silver Tequila/);
     assert.equal(ui.$('#profileIngredients [data-drink-id="corazon-tequila-blanco"]'),null);
     assert.equal(ui.$('#profileTraining').open,true);
-    await until(()=>ui.win.document.activeElement.id==='profileTraining');
+    await until(()=>ui.win.document.activeElement.dataset.referenceSource==='training');
+    assert.equal(ui.win.document.activeElement.textContent,'1.0 oz Corazon Blanco');
+    assert.equal(ui.win.document.activeElement.dataset.drinkId,'corazon-tequila-blanco');
     assert.match(ui.$('#profileTraining .ingredient-reference-link[data-drink-id="corazon-tequila-blanco"]').textContent,/1.0 oz Corazon Blanco/);
     ui.click('[data-action="previous-profile"]');
     await until(()=>ui.$('#profileTitle').textContent==='Corazón Tequila Blanco');

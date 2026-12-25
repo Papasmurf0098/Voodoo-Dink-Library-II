@@ -1717,7 +1717,8 @@ function supplementalEvidenceLine(row) {
   return row.trainingLine?`${supplementalTrainingEvidenceLabel(row)}: ${row.trainingLine}`:`Recorded menu ingredient: ${row.catalogLine}`;
 }
 function orderSupplementalRecipes(a,b) {
-  return Number(b.menuStatus==='listed')-Number(a.menuStatus==='listed')||a.recipeName.localeCompare(b.recipeName);
+  const rank=row=>row.menuStatus==='listed'?(row.seasonal?1:0):row.menuStatus==='not-found'?3:2;
+  return rank(a)-rank(b)||a.recipeName.localeCompare(b.recipeName);
 }
 // A product note is not a drink match. Show a separate, compact disclosure
 // using the same traversal's eligible recipe IDs and existing note navigation.
@@ -2685,6 +2686,7 @@ function openProfile(id, trigger = document.activeElement, {studyTrainingSource=
   const ingredientJump=!state.selectedId&&state.ingredientsOnly&&fromSelection;
   const tastingJump=!state.selectedId&&state.tastingOnly&&fromSelection;
   const trainingJump=trigger?.dataset?.referenceSource==='reverse'&&trigger.dataset.trainingOnly==='true';
+  const reverseTraining=trainingJump?(ingredientReferences.trainingForward.get(id)||[]).find(ref=>ref.productId===state.selectedId):null;
   const requestedNote=studyIngredientSource?.type==='product'?studyIngredientSource.noteId:trigger?.dataset?.ingredientNoteJump;
   const productNoteJump=requestedNote&&supplementalRecipeReferences.get(requestedNote)?.some(row=>row.recipeId===id)?requestedNote:'';
   cancelSearch();
@@ -2712,10 +2714,10 @@ function openProfile(id, trigger = document.activeElement, {studyTrainingSource=
   const depth = parentProfileId ? currentDepth + 1 : 1;
   state.selectedId = id;
   syncUrl({ push: true, depth, parentProfileId });
-  renderProfile(id,{ingredientJump,tastingJump,trainingJump,productNoteJump,studyTrainingSource,studyIngredientSource});
+  renderProfile(id,{ingredientJump,tastingJump,trainingJump,reverseTraining,productNoteJump,studyTrainingSource,studyIngredientSource});
 }
 
-function renderProfile(id, { fromHistory = false, ingredientJump = false, tastingJump=false, trainingJump=false, productNoteJump='', studyTrainingSource=null, studyIngredientSource=null } = {}) {
+function renderProfile(id, { fromHistory = false, ingredientJump = false, tastingJump=false, trainingJump=false, reverseTraining=null, productNoteJump='', studyTrainingSource=null, studyIngredientSource=null } = {}) {
   const entry = state.entries.find((item) => item.id === id);
   if (entry && history.state?.voodoo?.selectedId===id && !history.state.voodoo.profileKey) syncUrl();
   if (!entry) {
@@ -2881,10 +2883,11 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
   const noteTarget=productNoteTarget||studyIngredientTermTarget||ingredientNotesSection;
   if(noteTarget)noteTarget.closest('#profileIngredientNotes').open=true;
   if (trainingTarget) trainingTarget.open = true;
-  const targetField=studyTrainingSource?.field||state.trainingField;
+  const targetField=reverseTraining?'ingredients':(studyTrainingSource?.field||state.trainingField);
   const fieldTarget=targetField&&[...(trainingTarget?.querySelectorAll('section[data-training-field]')||[])].find(node=>node.dataset.trainingField===targetField);
   const exactTrainingLines=studyTrainingSource&&fieldTarget?[...fieldTarget.querySelectorAll('li[data-training-technique-line]')].filter(node=>node.textContent===studyTrainingSource.line):[];
-  const exactTrainingTarget=exactTrainingLines.length===1?exactTrainingLines[0]:null;
+  const exactReverseLines=reverseTraining&&fieldTarget?[...fieldTarget.querySelectorAll('button[data-reference-source="training"]')].filter(node=>node.dataset.drinkId===reverseTraining.productId&&node.textContent===reverseTraining.line):[];
+  const exactTrainingTarget=exactTrainingLines.length===1?exactTrainingLines[0]:exactReverseLines.length===1?exactReverseLines[0]:null;
   requestAnimationFrame(() => {
     if (state.selectedId !== id) return;
     if(noteTarget?.isConnected){
@@ -2916,8 +2919,8 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
       destination.scrollIntoView?.({block:'start',behavior:'instant'});
       destination.focus({preventScroll:true});
       // The page may not yet accept focus while its overlay is opening.
-      // Retry only the explicit study inspection target and only when focus is unclaimed.
-      const canRetry=()=>studyTrainingSource&&state.selectedId===id&&destination.isConnected&&!closingProfile&&!profileBackPending&&
+      // Retry only an explicit source-line target and only when focus is unclaimed.
+      const canRetry=()=>(studyTrainingSource||reverseTraining)&&state.selectedId===id&&destination.isConnected&&!closingProfile&&!profileBackPending&&
         elements.profileLayer.classList.contains('is-open')&&document.activeElement===document.body;
       if(canRetry())requestAnimationFrame(()=>{
         if(!canRetry())return;
@@ -3946,7 +3949,7 @@ function trainingReferenceMarkup(entry,sheet,linkProducts=false) {
     }
     const note=productNotes.find(row=>row.trainingField===key&&row.trainingLine===line);
     if(!note)return escapeHtml(line);
-    return `<button type="button" class="training-product-note-jump training-inline-product-note" data-profile-section="profileIngredientNotes" data-profile-note="${escapeAttribute(note.product.id)}" aria-label="${escapeAttribute(line)} · Read ${escapeAttribute(note.product.name)} product note">${escapeHtml(line)}</button>`;
+    return `<button type="button" class="training-product-note-jump training-inline-product-note" data-profile-section="profileIngredientNotes" data-profile-note="${escapeAttribute(note.product.id)}" aria-label="${escapeAttribute(line)} · Read ${escapeAttribute(note.product.name)} product note${note.product.referenceOnly?' · variant unconfirmed':''}">${escapeHtml(line)}</button>`;
   };
   const termNoteCount=linkProducts?getIngredientTermNotes(entry).length:0;
   const techniques=linkProducts?getTrainingTechniqueNotes(entry):[];
@@ -4093,7 +4096,7 @@ function profileIngredientMarkup(entry,recipe) {
       const note=notesByLine.get(line);
       if(note&&!shown.has(note.id)){
         shown.add(note.id);
-        return `<button type="button" class="ingredient-note-button" data-profile-section="profileIngredientNotes" data-profile-note="${escapeAttribute(note.id)}" aria-label="Read ${escapeAttribute(note.name)} product note"><strong>${escapeHtml(line)}</strong><small>Product note ↓</small></button>`;
+        return `<button type="button" class="ingredient-note-button" data-profile-section="profileIngredientNotes" data-profile-note="${escapeAttribute(note.id)}" aria-label="Read ${escapeAttribute(note.name)} product note${note.referenceOnly?' · variant unconfirmed':''}"><strong>${escapeHtml(line)}</strong><small>${note.referenceOnly?'Variant unconfirmed · note ↓':'Product note ↓'}</small></button>`;
       }
       return `<span>${escapeHtml(line)}</span>`;
     }
@@ -4114,15 +4117,16 @@ function recipeReferencesMarkup(entry) {
   const byRecipe=new Map();
   for(const ref of catalog)byRecipe.set(ref.recipeId,{catalog:ref});
   for(const ref of training)byRecipe.set(ref.recipeId,{...byRecipe.get(ref.recipeId),training:ref});
-  const rows=[...byRecipe].flatMap(([id,refs])=>{
-    const recipe=state.entries.find(item=>item.id===id);
-    if(!recipe)return [];
+  const ordered=[...byRecipe].map(([id,refs])=>({recipe:state.entries.find(item=>item.id===id),refs})).filter(x=>x.recipe).sort((a,b)=>orderSupplementalRecipes({menuStatus:a.recipe.menu?.status,seasonal:a.recipe.menu?.seasonal,recipeName:a.recipe.name},{menuStatus:b.recipe.menu?.status,seasonal:b.recipe.menu?.seasonal,recipeName:b.recipe.name}));
+  const rows=ordered.flatMap(({recipe,refs})=>{
     const kind=refs.catalog?.kind==='name'||refs.training?.kind==='name'?'name':'exact';
     const kindLabel=ref=>ref.kind==='exact'?'Exact name':'Name-level reference';
-    return [`<button type="button" class="ingredient-reference-link" data-drink-id="${escapeAttribute(recipe.id)}" data-reference-source="reverse" data-reference-kind="${kind}" data-training-only="${!refs.catalog}" aria-label="Open ${escapeAttribute(recipe.name)} recorded recipe reference"><strong>${escapeHtml(recipe.name)}</strong>
+    const status=supplementalRecipeStatus({menuStatus:recipe.menu?.status,seasonal:recipe.menu?.seasonal});
+    const accessibleScope=refs.catalog?(refs.training?'Recorded ingredient and original training':'Recorded ingredient'):'Original training only';
+    return [`<button type="button" class="ingredient-reference-link" data-drink-id="${escapeAttribute(recipe.id)}" data-reference-source="reverse" data-reference-kind="${kind}" data-training-only="${!refs.catalog}" aria-label="Open ${escapeAttribute(recipe.name)} recorded recipe reference · ${status} · ${accessibleScope} · ${kindLabel({kind})}"><strong>${escapeHtml(recipe.name)}</strong>
       ${refs.catalog?`<small>Recorded: ${escapeHtml(refs.catalog.line)} · ${kindLabel(refs.catalog)}</small>`:''}
       ${refs.training?`<small>Original training page ${refs.training.page}: ${escapeHtml(refs.training.line)} · ${kindLabel(refs.training)}</small>`:''}
-      <small>${recipe.menu?.status==='listed'?'Menu listed':'Historical reference'} ↗</small></button>`];
+      <small>${status}${!refs.catalog?' · Original training only':''} ↗</small></button>`];
   });
   return rows.length?`<section id="recipeReferences" class="recipe-references" aria-labelledby="recipeReferencesTitle"><h3 id="recipeReferencesTitle">Recorded in cocktail profiles</h3><p class="service-scope">Linked by recorded ingredient name, not a confirmed current recipe, bottle or stock. Original training and catalog references are shown separately.</p><div>${rows.join('')}</div></section>`:'';
 }
@@ -4133,7 +4137,7 @@ function supplementalRelatedRecipeMarkup(entry,product) {
   return `<div class="ingredient-note-related">
     <h4>Also recorded in</h4>
     <p class="service-scope">Original ingredient references, not a confirmed current recipe, bottle or stock.</p>
-    ${related.map(row=>`<button type="button" class="ingredient-reference-link" data-reference-source="supplemental:${escapeAttribute(product.id)}" data-drink-id="${escapeAttribute(row.recipeId)}" data-ingredient-note-jump="${escapeAttribute(product.id)}" aria-label="Open ${escapeAttribute(row.recipeName)}: ${escapeAttribute(product.name)} product note · ${supplementalRecipeStatus(row)}"><strong>${escapeHtml(row.recipeName)}</strong><small>${supplementalRecipeStatus(row)} · ${escapeHtml(supplementalEvidenceLine(row))} ↗</small></button>`).join('')}
+    ${related.map(row=>`<button type="button" class="ingredient-reference-link" data-reference-source="supplemental:${escapeAttribute(product.id)}" data-drink-id="${escapeAttribute(row.recipeId)}" data-ingredient-note-jump="${escapeAttribute(product.id)}" aria-label="Open ${escapeAttribute(row.recipeName)}: ${escapeAttribute(product.name)} product note${product.referenceOnly?' · variant unconfirmed':''} · ${supplementalRecipeStatus(row)}"><strong>${escapeHtml(row.recipeName)}</strong><small>${supplementalRecipeStatus(row)} · ${escapeHtml(supplementalEvidenceLine(row))} ↗</small></button>`).join('')}
   </div>`;
 }
 
@@ -4168,7 +4172,7 @@ function supplementalIngredientMarkup(entry) {
     <summary>${summary}</summary>
     ${refs.length?'<p class="service-scope">Separate product references, not separate menu listings or confirmation of current bottles. The menu and original training wording are not interchangeable.</p>':''}
     ${terms.length?'<p class="service-scope">General ingredient meanings, not additional house recipe or allergy information.</p>':''}
-    <div>${refs.map(({product,catalogLine,page,trainingLine,trainingField,href})=>`<article tabindex="-1" aria-label="${escapeAttribute(product.name)} ingredient product note" data-product-note="${escapeAttribute(product.id)}">
+    <div>${refs.map(({product,catalogLine,page,trainingLine,trainingField,href})=>`<article tabindex="-1" aria-label="${escapeAttribute(product.name)} ingredient product note${product.referenceOnly?' · variant unconfirmed':''}" data-product-note="${escapeAttribute(product.id)}">
       <h3>${escapeHtml(product.name)}</h3><small>${escapeHtml(product.kind)}</small>
       <p>${escapeHtml(product.notes)}</p>
       ${catalogLine?`<p class="ingredient-note-evidence">Recorded ${trainingLine?'':'menu '}ingredient: ${escapeHtml(catalogLine)}</p>`:''}
