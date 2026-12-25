@@ -1,5 +1,8 @@
 # Voodoo Dink Library · improvement backlog
 
+## Candidate 208–209 · implemented, verify
+- Primary-stage focused recall and exact source/selection identity with legacy general palate round preserved; verify direct stage practice, profile return and reload after full suite.
+
 ## Candidate 207 · implemented, verify
 - Existing primary tasting view leads with palate by default or intentionally selected positive stage with all other fields and evidence scope retained. Verify actual stage order and narrow layout on live build.
 

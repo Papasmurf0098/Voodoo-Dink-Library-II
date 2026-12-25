@@ -1661,8 +1661,12 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
 
 // Each practice answer comes from the current audited profile, never a
 // generated distractor. Unresolved and low-confidence identities are omitted.
+function primaryStudyStage(){
+  return state.tastingOnly&&!additionalTastingSelected()&&['Aroma','Body','Finish','Palate'].includes(state.tastingStage)?state.tastingStage:'';
+}
 function studyNotes(entry) {
-  return usableTastingNotes(entry.tasting?.flavor);
+  const stage=primaryStudyStage();
+  return stage&&stage!=='Palate'?tastingMatchLines(entry,'',stage).map(row=>row.line):usableTastingNotes(entry.tasting?.flavor);
 }
 function studyEvidence(entry) {
   if (studyEvidenceCache.has(entry)) return studyEvidenceCache.get(entry);
@@ -1706,7 +1710,12 @@ function studySelectionKey(pool,mode) {
     const signature=JSON.stringify(state.tastingStage===ADDITIONAL_TASTING_SCOPE?refs:[state.tastingStage,refs]);
     return 'reference:'+studyFingerprint(signature)+':'+refs.map(row=>row[0]).join('|');
   }
-  const scope=mode==='style' ? JSON.stringify([state.family,state.category])+':' : mode==='pairing' ? state.dish+':' : mode==='terms'?JSON.stringify(pool.map(card=>[card.id,card.examples.map(e=>e.recipeId).sort()]).sort())+':':mode==='products'?JSON.stringify([Boolean(state.trainingOnly),pool.map(card=>[card.id,card.examples.map(e=>e.recipeId).sort()]).sort(),...(state.trainingOnly&&state.trainingField?[state.trainingField]:[])])+':':'';
+  const primaryStage=mode==='tasting'?primaryStudyStage():'';
+  // Non-palate stage cards have a different answer and independent
+  // pause identity. Keep the original ID-only key for ordinary palate
+  // practice; the new stage key also detects changed source observations.
+  const primarySignature=primaryStage&&primaryStage!=='Palate'?studyFingerprint(JSON.stringify(pool.map(entry=>[entry.id,studyNotes(entry),studyEvidence(entry).map(source=>[source.url,source.accessed,source.title])]).sort((a,b)=>a[0].localeCompare(b[0])))):'';
+  const scope=primarySignature?'primary:'+primaryStage+':'+primarySignature+':':mode==='style' ? JSON.stringify([state.family,state.category])+':' : mode==='pairing' ? state.dish+':' : mode==='terms'?JSON.stringify(pool.map(card=>[card.id,card.examples.map(e=>e.recipeId).sort()]).sort())+':':mode==='products'?JSON.stringify([Boolean(state.trainingOnly),pool.map(card=>[card.id,card.examples.map(e=>e.recipeId).sort()]).sort(),...(state.trainingOnly&&state.trainingField?[state.trainingField]:[])])+':':'';
   return scope + pool.map(entry => entry.id).sort().join('|');
 }
 function buildStudyPool(results = getFiltered()) {
@@ -1864,7 +1873,8 @@ function refreshStudyLabels() {
     const paused=pausedStudyRounds.get(mode);
     const matching=paused?.key===available.key && available.count>0;
     const position=matching && paused.index<paused.cards.length ? `${paused.index+1} of ${paused.cards.length}` : 'next round';
-    const label=matching ? `${resume} (${position})` : mode==='tasting'?start:`${start} (${available.count})`;
+    const primaryStage=mode==='tasting'?primaryStudyStage():'';
+    const label=primaryStage?(matching?`Resume ${primaryStage.toLowerCase()} (${position})`:`Study ${primaryStage.toLowerCase()} (${available.count})`):matching ? `${resume} (${position})` : mode==='tasting'?start:`${start} (${available.count})`;
     if(button.textContent!==label)button.textContent=label;
   }
 }
@@ -2129,13 +2139,14 @@ function renderStudy() {
     return;
   }
   const recipe = ['Cocktail', 'Mocktail'].includes(entry.family);
+  const primaryStage=primaryStudyStage();
   const sourceMarkup = studyEvidence(entry).map(source =>
     `<li><a href="${escapeAttribute(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title || 'Audit source')} ↗</a><small class="source-meta">${escapeHtml(source.accessed)} · ${escapeHtml(accessStatusLabel(source.accessStatus))}</small></li>`).join('');
   panel.innerHTML = `${header}
     <p id="studyProgress" role="status">${index + 1} of ${cards.length} · Source-backed reference cards</p>
     <h3 id="studyQuestion" tabindex="-1">${escapeHtml(entry.name)}</h3>
-    <p>What ${recipe ? 'flavors would you expect from the documented ingredients?' : 'tasting notes are documented for this reference?'}</p>
-    ${revealed ? `<div id="studyAnswer" tabindex="-1" class="study-answer"><h4>${recipe ? 'Expected flavors' : 'Reference palate'}</h4>
+    <p>${primaryStage?`Recall the ${recipe?'expected':'documented'} ${primaryStage.toLowerCase()} for this ${recipe?'recipe reference':'profile'}.`:`What ${recipe ? 'flavors would you expect from the documented ingredients?' : 'tasting notes are documented for this reference?'}`}</p>
+    ${revealed ? `<div id="studyAnswer" tabindex="-1" class="study-answer"><h4>${primaryStage?(recipe?'Expected ':'Reference ')+primaryStage.toLowerCase():recipe ? 'Expected flavors' : 'Reference palate'}</h4>
       <p>${escapeHtml(studyNotes(entry).join(' · '))}</p>
       <p class="service-scope">${escapeHtml(entry.research.profileLevel || 'Reference profile')}</p>
       <p>${escapeHtml(entry.research.ambiguityStatus || 'Reference only; venue pour not inspected.')}</p>
@@ -2616,7 +2627,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
   const studyInspection=!fromHistory&&studyRound?.revealed&&studyRound.cards[studyRound.index]?.id===id;
   const trainingTarget = !fromHistory&&(trainingJump||studyTrainingSource||state.trainingOnly||(studyInspection&&studyRound.mode==='build')) ? elements.profilePanel.querySelector('#profileTraining') : null;
   const ingredientTarget=ingredientJump&&!fromHistory?elements.profilePanel.querySelector('#profileIngredients'):null;
-  const tastingTarget=!fromHistory&&(tastingJump||studyInspection&&studyRound.mode==='reference')?elements.profilePanel.querySelector(additionalTastingSelected()?'#profileIndependentTasting':'#profileTasting'):null;
+  const tastingTarget=!fromHistory&&(tastingJump||studyInspection&&(studyRound.mode==='reference'||studyRound.mode==='tasting'&&primaryStudyStage()))?elements.profilePanel.querySelector(additionalTastingSelected()?'#profileIndependentTasting':'#profileTasting'):null;
   const pairingTarget=studyInspection&&studyRound.mode==='pairing'?elements.profilePanel.querySelector('#profilePairings'):null;
   const productNoteTarget=!fromHistory&&productNoteJump?[...elements.profilePanel.querySelectorAll('[data-product-note]')].find(node=>node.dataset.productNote===productNoteJump):null;
   const studyIngredientTermTarget=!fromHistory&&studyIngredientSource?.type==='ingredient'?[...elements.profilePanel.querySelectorAll('[data-ingredient-term]')].find(node=>node.dataset.ingredientTerm===studyIngredientSource.noteId):null;

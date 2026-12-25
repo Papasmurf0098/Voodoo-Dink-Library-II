@@ -4,9 +4,9 @@
 
 A tasting and service reference for Voodoo Bayou, Palm Beach Gardens. 360 stored beverage records (359 distinct profiles), 56 active menu dishes, 774 editorial drink/dish suggestions, and 25 readable original training sheets containing 237 exact transcribed source lines. Menu listings and producer references are educational records, not confirmation of current stock, actual pours, recipes, vintages, or allergy status.
 
-## Candidate rounds 204–207
+## Candidate rounds 204–209
 
-Exact prospective independent-reference counts with clearer search scope, protection from stale counts while typing, and palate-first / expressly selected primary tasting stage ordering. Candidate full validation and publication pending.
+Exact prospective independent-reference counts with clearer search scope, protection from stale counts while typing, and palate-first / expressly selected primary tasting stage ordering, plus primary-stage specific recall and exact evidence checkpoint identity. Candidate full validation and publication pending.
 
 ## Current release
 
