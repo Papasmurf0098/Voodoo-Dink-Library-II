@@ -49,6 +49,66 @@ export function reviewStatusLabel(status) {
 // they do not establish the current formulation or venue pour. No generic
 // brand or other expression may inherit the notes.
 const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
+  'basil-hayden': {
+    family:'Whiskey', name:'Basil Hayden', sampleYear:null, dateLabel:'January 3, 2025 review · 40% standard bourbon · producer-provided sample; sample date not stated', checkedAt:'2026-12-25',
+    sourceName:'Breaking Bourbon · Eric Hasman',
+    sourceUrl:'https://www.breakingbourbon.com/review/basil-hayden-bourbon',
+    rows:[
+      {stage:'Texture / palate',line:'Thin body; oak sweetness and vanilla, with honeyed raisin and a touch of peach.'},
+      {stage:'Aroma',line:'Caramel, candy-corn sweetness, fresh squash and red fruit; faint tea and raisin.'},
+      {stage:'Finish',line:'Dry oak bitterness and spice, with fleeting fruit and a copper-like edge.'},
+    ],
+  },
+  'woodford-reserve-kentucky-straight-bourbon-whiskey': {
+    family:'Whiskey', name:'Woodford Reserve Kentucky Straight Bourbon Whiskey', sampleYear:null, dateLabel:'March 21, 2025 review · 45.2% Distiller’s Select, bottle 6469, label batch 0208 · producer-provided sample; sample date not stated', checkedAt:'2026-12-25',
+    sourceName:'Breaking Bourbon · Jordan Moskal',
+    sourceUrl:'https://www.breakingbourbon.com/review/woodford-reserve-distillers-select-bourbon-2025',
+    rows:[
+      {stage:'Texture / palate',line:'Light, watery texture with crushed orange, oak, rye spice and a little vanilla.'},
+      {stage:'Aroma',line:'Toasty wood, caramel and vanilla; hazelnut, baking cocoa, honey and orange peel.'},
+      {stage:'Finish',line:'Green peppercorn, dry wood, leather and faint tobacco; rye spice persists.'},
+    ],
+  },
+  'makers-mark': {
+    family:'Whiskey', name:"Maker's Mark", sampleYear:null, dateLabel:'September 18, 2024 review · 45% standard Maker’s Mark · producer-provided sample; sample date not stated', checkedAt:'2026-12-25',
+    sourceName:'Breaking Bourbon · Nick Beiter',
+    sourceUrl:'https://www.breakingbourbon.com/review/makers-mark-bourbon',
+    rows:[
+      {stage:'Texture / palate',line:'Sweet caramel and vanilla, cinnamon, dark cherry and toasted oak, with slight astringency toward the end.'},
+      {stage:'Aroma',line:'Caramelized sugar, brown sugar and vanilla with a restrained floral note.'},
+      {stage:'Finish',line:'Cinnamon overtakes the sweeter core, bringing citrus, barrel char and mature oak.'},
+    ],
+  },
+  'buffalo-trace-bourbon': {
+    family:'Whiskey', name:'Buffalo Trace Bourbon', sampleYear:null, dateLabel:'July 24, 2024 review · 45% standard bourbon · producer-provided sample; sample date not stated', checkedAt:'2026-12-25',
+    sourceName:'Breaking Bourbon · Nick Beiter',
+    sourceUrl:'https://www.breakingbourbon.com/review/buffalo-trace-bourbon',
+    rows:[
+      {stage:'Texture / palate',line:'Brown-sugar and honey sweetness, vanilla, caramel and summer fruit, with leather and oak; gentle warming spice develops.'},
+      {stage:'Aroma',line:'Light honey, vanilla and caramel scents with orange rind, apricot and leather.'},
+      {stage:'Finish',line:'Short-to-medium finish; fading fruit, caramel and honey, with restrained spice and more noticeable oak.'},
+    ],
+  },
+  'four-roses-small-batch': {
+    family:'Whiskey', name:'Four Roses Small Batch', sampleYear:null, dateLabel:'April 20, 2025 review · 45% Small Batch; sample date and acquisition not specified', checkedAt:'2026-12-25',
+    sourceName:'The Whiskey Wash · Phil Dwyer',
+    sourceUrl:'https://thewhiskeywash.com/bourbon/bourbon-review-four-roses-small-batch-bourbon/',
+    rows:[
+      {stage:'Texture / palate',line:'Soft, silk-like texture; butter and caramel precede rye spice, mint, cherry and baked vanilla.'},
+      {stage:'Aroma',line:'Browned-butter biscuits, molasses, mint and cherry, with nutmeg, creamy cocoa and coffee.'},
+      {stage:'Finish',line:'A sweet impression with cinnamon and nutmeg, dried raisin, dark chocolate and a sherry-like nuance.'},
+    ],
+  },
+  'elijah-craig-small-batch': {
+    family:'Whiskey', name:'Elijah Craig Small Batch', sampleYear:'2025', dateLabel:'July 21, 2025 · 47% panel sample; prose and table differ on finish duration', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/Elijah-Craig-Small-Batch-Kentucky-Straight-Bourbon-Whiskey-USA-94-Proof-08-02-2025.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Full body and buttery texture with pecan-pie and red-fruit impressions, white chocolate, lychee, orange and ginger-turmeric spice.'},
+      {stage:'Aroma',line:'Caramelized apple, buttery oats, stone fruit and raspberry, with a savory fat-like accent.'},
+      {stage:'Finish',line:'Pecan, fruit and ginger-like spice carry through the ending.'},
+    ],
+  },
   'abita-purple-haze': {
     family:'Beer', name:'Abita Purple Haze', sampleYear:null, dateLabel:'Revised Purple Haze · May 23, 2025 review, updated May 14, 2026 · 4.2% reference; sample date not stated', checkedAt:'2026-12-25',
     sourceName:'The Beer Connoisseur · John C. Tull, BJCP judge',
