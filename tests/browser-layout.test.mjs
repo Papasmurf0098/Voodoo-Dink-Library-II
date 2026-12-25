@@ -321,3 +321,10 @@ test('style practice source links share the full-height wrapping, scalable treat
   assert.match(css,/\.study-answer > \.source-links a,\s*\.study-answer \.pairing-editorial-evidence \.source-links a\s*\{[^}]*display:\s*flex[^}]*min-height:\s*44px[^}]*max-width:\s*100%[^}]*overflow-wrap:\s*anywhere[^}]*font-size:\s*\.875rem/);
   assert.match(css,/\.study-answer > \.source-links li,\s*\.study-answer \.pairing-editorial-evidence \.source-links li\s*\{[^}]*padding:\s*4px 0/);
 });
+
+test('profile review, comparison and original-training citations share the 44px minimum and wrap within the reading pane',()=>{
+ const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+ // Actual live198 at 320px/100%: independent profile review link 21px
+ // high; the same review in study already has a 44px target.
+ assert.match(css,/\.profile-scroll \.training-source-link,\s*\.profile-scroll \.source-links a\s*\{[^}]*display:\s*inline-flex[^}]*align-items:\s*center[^}]*min-height:\s*44px[^}]*max-width:\s*100%[^}]*overflow-wrap:\s*anywhere/);
+});

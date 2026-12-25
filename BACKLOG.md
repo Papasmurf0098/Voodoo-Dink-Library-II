@@ -1,5 +1,9 @@
 # Voodoo Dink Library · improvement backlog
 
+## Candidate 201–203 · implemented, full validation pending
+- First five contemporary beer reviews and safe additive recovery through five waves, larger measured direct source citation targets. Verify public wine/beer scope, narrow simulated standard and doubled text in profile, comparison, and practice.
+- Any further improvement should address an independently observed service/navigation gap or credible exact sample coverage. Avoid obsolete beer archives or broad unsupported suggestions.
+
 ## Candidate 199–200 · implemented, test and publish
 - Five exact independent wine samples now appear in existing additional review, stage comparison and practice; all old sources and checkpoint cards remain intact. Verify with full suite and public deployment, then review actual wine UI.
 - Next: identify further source-backed wine or beer gaps without adding mandatory menu/control, and inspect practical search and service friction. Far Niente wine identity requires exact label before new reference.
