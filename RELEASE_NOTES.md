@@ -1,12 +1,24 @@
-# December 24, 2026 · cycle 94 (tested candidate)
+# December 24, 2026 · cycle 96 (tested candidate)
 
-Direct ingredient product-note jump from the existing profile section chooser or exact original training Ingredients field; a single optional disclosure focuses without changing the profile route or closing training. No new control for unrelated recipes, no duplicated source facts. Grouped 93–94 candidate: 387/387 tests and 44 release hashes verified. Main remains unchanged pending CI/publication.
+Source links in optional product notes now have flexible 44px targets, distinct accessible reference labels, exact original URLs and one checked date. Grouped 95–96: 390/390 tests, 44 release assets and unchanged catalog data. Pending Pages and actual mobile-width verification.
 
 ---
 
-# December 24, 2026 · cycle 93 (tested candidate)
+# December 24, 2026 · cycle 95 (tested candidate)
 
-Ten ingredient-only product notes (Brugal 1888, Bulleit Bourbon, Papa’s Pilar Blonde, Caffè Borghetti, Tempus Fugit cacao/menthe, Chareau, Carpano Bianco, Hoodoo, Ancho Reyes Verde) scoped to 13 exact original training lines across ten cocktail profiles. Five exact recorded ingredient lines also shown separately. Optional in-profile disclosure, no new standalone catalog entry, no new availability or actual recipe/strength claim. Verified 386/386 local tests, 44 release hashes and identical source catalogs; pending publication.
+Five additional exact recipe ingredient references, 15 total across 19 original training lines in 12 cocktail profiles; 10 named recorded ingredients separately. Source-specific producer and one dated blind review; no new venue bottle, recipe, strength or inventory assertions. 389/389 tests and 44 release hashes; pending grouped release.
+
+---
+
+# December 24, 2026 · cycles 93–94 (published)
+
+Direct ingredient product-note jump from the existing profile section chooser or exact original training Ingredients field; a single optional disclosure focuses without changing the profile route or closing training. No new control for unrelated recipes, no duplicated source facts. Grouped 93–94 candidate: 387/387 tests and 44 release hashes verified. PR #33 main fc2b558c, Node22/24 CI51692389263, Pages51692581290 success; eleven live paths matched. Actual 320×568 training button 223×67.6, focus note section at top118, original page23 separate, no measured overflow; source links were 17px tall and are next for enlargement.
+
+---
+
+# December 24, 2026 · cycle 93 (published with cycle 94)
+
+Ten ingredient-only product notes (Brugal 1888, Bulleit Bourbon, Papa’s Pilar Blonde, Caffè Borghetti, Tempus Fugit cacao/menthe, Chareau, Carpano Bianco, Hoodoo, Ancho Reyes Verde) scoped to 13 exact original training lines across ten cocktail profiles. Five exact recorded ingredient lines also shown separately. Optional in-profile disclosure, no new standalone catalog entry, no new availability or actual recipe/strength claim. Verified 386/386 local tests, 44 release hashes and identical source catalogs; published in PR #33.
 
 ---
 

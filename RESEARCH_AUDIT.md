@@ -8,6 +8,10 @@ The [Palm Beach Gardens menu](https://voodoobayou.com/menu/) was rechecked Decem
 
 The separate primary-source reference notes, exact training page and line, and links are maintained beside original sheet definitions in `js/build-sheets.js`. Producer-published tasting is summarized, not a tasting of the house cocktail. The Chareau reference is explicitly an ingredient list rather than staged sensory notes. The retrieved venue menu is not a stock guarantee; no new pairings, recipes, finished drink ABV, allergen conclusions or main catalog claims were made.
 
+### Cycle 95 further references
+
+Five additional named ingredient references verified: Breckenridge Gin (distiller’s notes), Cocchi Americano (standard white, producer ingredient/style source; not Rosa), Munyon’s Paw-Paw (producer ingredient list names papaya, plus independent blind review dated May 1, 2025), Brancamenta (distiller’s mint bitter reference, separate Fernet-Menta wording on retrieved venue menu), and Regans’ Orange Bitters No. 6 (producer portfolio and exact product name). Six original line associations, five also name the reference in recorded ingredient lists. Exact p.3 original typo “.25 voz Cocchi Americano” remains unchanged; original p.24 “1 oz Fernet Menta” and catalog Brancamenta stay distinct, current menu wording is separately shown as a name-level reference, not a bottle guarantee. Regans is original page 2 only, not inferred from generic catalog orange. Unspecified Chinola, Chartreuse and generic Angostura expressions remain unassigned. Total 15 unique notes, 19 recipe/product associations across 12 cocktails; 10 recorded ingredient lines and 19 original training lines. No main catalog, availability, recipe, pairing or strength changes.
+
 ---
 
 # Drink and pairing audit — September 6, 2026

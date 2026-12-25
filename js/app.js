@@ -3010,9 +3010,14 @@ function supplementalIngredientMarkup(entry) {
       <p>${escapeHtml(product.notes)}</p>
       ${catalogLine?`<p class="ingredient-note-evidence">Recorded ingredient: ${escapeHtml(catalogLine)}</p>`:''}
       <p class="ingredient-note-evidence">Original training page ${page}: ${escapeHtml(trainingLine)}</p>
-      <p class="ingredient-note-evidence"><a href="${escapeAttribute(product.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(product.sourceLabel)} ↗</a> · checked ${escapeHtml(product.checkedAt)}
-      ${product.additionalSource?` · <a href="${escapeAttribute(product.additionalSource)}" target="_blank" rel="noopener noreferrer">Product details ↗</a>`:''}
-       · <a href="${escapeAttribute(href)}" target="_blank" rel="noopener noreferrer">Original PDF ↗</a></p>
+      ${product.menuContext?`<p class="ingredient-note-evidence">${escapeHtml(product.menuContext)}</p>`:''}
+      <p class="ingredient-note-evidence">Source checked ${escapeHtml(product.checkedAt)}</p>
+      <div class="ingredient-note-links" role="group" aria-label="Sources for ${escapeAttribute(product.name)}">
+        <a href="${escapeAttribute(product.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttribute(product.sourceLabel)}: ${escapeAttribute(product.name)} (opens in new tab)">${escapeHtml(product.sourceLabel)} ↗</a>
+        ${product.additionalSource?`<a href="${escapeAttribute(product.additionalSource)}" target="_blank" rel="noopener noreferrer" aria-label="Product details: ${escapeAttribute(product.name)} (opens in new tab)">Product details ↗</a>`:''}
+        ${product.menuContext?`<a href="https://voodoobayou.com/menu/" target="_blank" rel="noopener noreferrer" aria-label="Menu reference for ${escapeAttribute(product.name)} (opens in new tab)">Menu ↗</a>`:''}
+        <a href="${escapeAttribute(href)}" target="_blank" rel="noopener noreferrer" aria-label="Original PDF: ${escapeAttribute(entry.name)} (opens in new tab)">Original PDF ↗</a>
+      </div>
     </article>`).join('')}</div>
   </details>`;
 }
