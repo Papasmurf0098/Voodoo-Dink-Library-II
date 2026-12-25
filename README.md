@@ -1,5 +1,9 @@
 # Voodoo Drink Library II
 
+## Candidate comparison and narrow-layout refinements (116–118)
+
+Compare recorded ingredients and original training builds with literal **Same wording** markers. Both original lists, their exact quantities and source warnings remain intact; matching text does not establish equivalent recipes or allergen status. Footer links are enlarged and the QA fixture distinguishes labelled native checkbox glyphs from undersized effective targets. Latest verified release before this candidate: [115 rounds, PR #44](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/44), 429 tests.
+
 ## Candidate product practice and compact menu sections (113–114)
 
 Study products in a narrowed cocktail selection recalls 18 source-scoped ingredient product notes; original training mode includes only 15 training-backed notes. Existing pause, bounded batches, selected examples and exact source links reused. Menu sections appear once as compact direct browse actions instead of duplicate labels. Local 428/428 tests; see [release notes](RELEASE_NOTES.md) for publication.

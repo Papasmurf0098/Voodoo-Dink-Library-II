@@ -1,5 +1,12 @@
 # December 24, 2026 · cycle 103 (published)
 
+## Candidate cycles 116–118
+
+- Mark literal same wording in recorded ingredient lists, excluding missing lists, placeholder N/A and altered quantities or spelling. Keep full source text and the existing recipe/allergen cautions.
+- Mark exact identical original training lines only within the same field; never equate a garnish with an ingredient or infer the current recipe.
+- Actual 320×568 zero-profile product recall: two footer links were 32px high; native checkbox glyph was 17px inside a 191×44 label. Refine had five small glyphs, each within a 44px-high associated label. Enlarge footer links to 44px, prevent checkbox flex shrink and report label-covered vs genuinely short targets as separate metrics while retaining historical raw counts.
+- 435/435 complete automated checks, 44 exact release hashes, no catalog change; GitHub CI/Pages and actual post-deployment narrow QA pending.
+
 ## Candidate cycles 113–114
 
 - Optional study products practice uses 18 named source-backed ingredient cards, 15 in original training-only scope, exact selected examples, 10+8 bounded batches, independent pause/resume and no new persisted scores.
