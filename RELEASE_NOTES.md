@@ -1,5 +1,11 @@
 # Voodoo Drink Library II · release notes
 
+## Candidate 240–242
+- See the exact number of matching drinks before changing a dish; counts retain other filters and disappear while search catches up.
+- Recover a zero-match pairing search without resetting everything: clear only the dish, or explicitly see all reviewed drinks for it.
+- Resume an interrupted open menu lookup with the remembered search, service, matching-only setting and expanded list, without activating the keyboard or changing the shareable URL. Same-tab browser history only.
+- Seven new DOM regressions plus expanded catalog assertion; full final tests/CI/Pages pending.
+
 ## Candidate rounds 238–239 · six rum samples and immutable legacy roster
 238–239: six distinct independent rum samples: BACARDÍ Superior BTI tasted Oct29 2026 40%, Planteray 3 Stars Difford Nov23 2026 41.2%, Ron Zacapa No.23 BTI Apr22 2025 40%, Stiggins Fancy Pineapple World Rum Awards 2025 40% (different source from BTI already used in primary audit), Diplomático Paul Senft Dec15 2025 review US40%, Sailor Jerry IWSC 2025 40% judged 700mL market sample explicitly separate from catalog46%; no separate finish for Stiggins/Sailor. All scope and citations in RESEARCH_AUDIT. Bacardi/Zacapa venue label remains unconfirmed and strength blank. 79 prior reference objects exactly unchanged; now 85 (27 Whiskey,43 Spirit,10 Wine,5 Beer), aroma75/palate85/finish70; body alias44/full29/medium28. Legacy 43→85 exact fingerprint initially failed due growing added-ID list; replaced with verified immutable 43 pre-metadata roster. Future additive waves no longer require modifying roster; modern exact catalog/filter proof unchanged, and corrupted historical fingerprint rejected. Modern 79→85 queue appends exact six, same revealed answer and prior queue; 39 targeted tests pass including all85 unique practice cards. Updated exact finish candidate scope 69 and Gator pairing intersection6 from actual computed source sets. No primary catalogs, scope claims, recipes, pairings, storage schema or private data changed. Baseline NY638/638; full final NY/UTC, CI/Pages pending.
 

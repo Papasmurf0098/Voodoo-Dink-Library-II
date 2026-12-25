@@ -1,5 +1,8 @@
 # Voodoo Drink Library · actionable backlog
 
+## Candidate 240–242
+Counted native dish selection, counted narrow zero-result recovery, same-tab open lookup checkpoint. Complete tests/CI/Pages, inspect actual narrow service workflow and reload.
+
 ## Candidate 238–239
 Six rum sample references and immutable legacy roster. Complete tests/CI/Pages and verify stage search, market strength separation, and retained source data.
 

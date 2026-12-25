@@ -59,6 +59,7 @@ const STUDY_STEP = 10;
 const compareComposing = new WeakSet();
 const DISH_LOOKUP_STEP = 8;
 let dishLookupVisible = DISH_LOOKUP_STEP;
+let restoringDishLookupToggle=false;
 let selectionDishCounts = new Map();
 let renderedDishLookupMarkup = null;
 let renderedDishExamplesMarkup = null;
@@ -204,6 +205,7 @@ async function boot() {
     syncUrl();
     renderShell();
     bindEvents();
+    restoreInitialDishLookup(initialHistory);
     renderAll();
     if (!restoreInitialCollection(initialHistory)) focusInitialLanding(initialLanding);
     registerServiceWorker();
@@ -261,6 +263,30 @@ function restoreInitialCollection(snapshot) {
       !Number.isFinite(snapshot.scrollY) || snapshot.scrollY<0 || snapshot.scrollY>10000000) return false;
   window.scrollTo({top:Math.round(snapshot.scrollY),behavior:'auto'});
   return true;
+}
+
+// A dish lookup is a local exploration, not a shareable library filter.
+// Retain only the visible same-tab exploration in the existing history entry.
+function dishLookupCheckpoint(){
+  const lookup=document.querySelector('#dishLookup');
+  if(!lookup?.open||lookup.hidden||state.foodUnavailable)return null;
+  return {route:location.pathname+location.search,
+    query:document.querySelector('#dishLookupInput').value.slice(0,240),
+    service:document.querySelector('#dishServiceSelect').value,
+    only:document.querySelector('#dishMatchesOnly').checked,visible:dishLookupVisible};
+}
+function restoreInitialDishLookup(snapshot){
+  const saved=snapshot?.dishLookup;
+  if(snapshot?.collectionCheckpoint!==true||state.selectedId||!saved||
+    saved.route!==location.pathname+location.search||typeof saved.query!=='string'||saved.query.length>240||
+    !['',...DISH_SERVICES].includes(saved.service)||typeof saved.only!=='boolean'||
+    !Number.isInteger(saved.visible)||saved.visible<DISH_LOOKUP_STEP||saved.visible>2048)return;
+  document.querySelector('#dishLookupInput').value=saved.query;
+  document.querySelector('#dishServiceSelect').value=saved.service;
+  document.querySelector('#dishMatchesOnly').checked=saved.only;
+  dishLookupVisible=saved.visible;
+  restoringDishLookupToggle=true;
+  document.querySelector('#dishLookup').open=true;
 }
 
 function renderShell() {
@@ -381,7 +407,7 @@ function renderShell() {
           <button class="text-button" data-action="retry-food" ${state.foodLoading?'disabled':''}>${state.foodLoading?'Loading…':'Retry food menu'}</button>
         </div>
         <section class="pairing-finder" aria-label="Find a drink">
-          <div><label for="dishSelect">Pair with</label><select id="dishSelect" ${state.foodUnavailable ? 'disabled' : ''} class="select-control"><option value="">Any dish</option>${state.food.map((dish) => `<option value="${escapeAttribute(dish.id)}">${escapeHtml(dish.name)}${dish.service === 'Brunch' ? ' · Brunch' : ''}</option>`).join('')}</select></div>
+          <div><label for="dishSelect">Pair with</label><select id="dishSelect" ${state.foodUnavailable ? 'disabled' : ''} class="select-control">${dishOptionsMarkup()}</select></div>
           <div><label for="flavorSelect">Flavor / texture notes</label><select id="flavorSelect" class="select-control"><option value="">Any profile</option>${Object.keys(FLAVOR_FILTERS).map((flavor) => `<option value="${escapeAttribute(flavor)}">${escapeHtml(flavor)}</option>`).join('')}</select></div>
           <a class="menu-link" href="https://voodoobayou.com/menu/" target="_blank" rel="noopener noreferrer">Voodoo Bayou menu ↗</a>
           <details id="dishLookup" class="dish-lookup" ${state.foodUnavailable ? 'hidden' : ''}>
@@ -548,6 +574,20 @@ function renderShell() {
   };
 }
 
+function dishOptionsMarkup(){
+  return [{id:'',name:'Any dish'},...state.food].map(dish=>{
+    const label=dish.name+(dish.service==='Brunch'?' · Brunch':'');
+    return `<option value="${escapeAttribute(dish.id)}" data-base-label="${escapeAttribute(label)}">${escapeHtml(label)}</option>`;
+  }).join('');
+}
+function updateDishOptionCounts(counts=null){
+  for(const option of elements.dishSelect.options){
+    const label=option.dataset.baseLabel;
+    const text=label+(counts&&!state.foodUnavailable&&!state.pendingDish?' ('+(counts.get(option.value)||0)+')':'');
+    if(option.textContent!==text)option.textContent=text;
+  }
+}
+
 const MENU_STATUS_LABELS=Object.freeze({'':'All records',listed:'Menu listed','not-found':'Not found on menu'});
 
 function cancelSearch() {
@@ -598,6 +638,9 @@ function bindEvents() {
     // the short interval before the new query renders.
     const prospectiveLabel=document.querySelector('#additionalTastingLabel');
     if(prospectiveLabel&&!additionalTastingSelected())prospectiveLabel.textContent='Additional tasting references';
+    updateDishOptionCounts();
+    const dishRecovery=elements.catalogDeck.querySelector('[data-action="clear-dish-only"]');
+    if(dishRecovery){dishRecovery.hidden=true;renderedEmptyMarkup=null;}
     for(const option of elements.menuSelect.options)option.textContent=MENU_STATUS_LABELS[option.value];
     const menuRecovery=document.querySelector('#menuScopeRecovery');
     menuRecovery.hidden=true;menuRecovery.dataset.hasAlternative='false';
@@ -637,9 +680,11 @@ function bindEvents() {
   const lookup = document.querySelector('#dishLookup');
   const dishLookupInput = document.querySelector('#dishLookupInput');
   lookup.addEventListener('toggle',()=>{
+    const restoring=restoringDishLookupToggle;
+    restoringDishLookupToggle=false;
     if (lookup.open && !state.foodUnavailable) {
       if (searchTimer) renderLibrary(); else renderDishLookup();
-      dishLookupInput.focus({preventScroll:true});
+      if(!restoring)dishLookupInput.focus({preventScroll:true});
     }
   });
   const updateLookup = () => {
@@ -838,6 +883,11 @@ function handleClick(event) {
       state.visible = PAGE_STEP; cancelSearch(); syncUrl(); renderAll();
       elements.resultCount.focus({ preventScroll: true });
     }
+  } else if (action === 'clear-dish-only') {
+    if (searchTimer) renderLibrary();
+    if (actionTarget!==elements.catalogDeck.querySelector('[data-action="clear-dish-only"]')||actionTarget.hidden||!state.dish||state.pendingDish) return;
+    state.dish='';state.dishLegacy='';state.visible=PAGE_STEP;
+    syncUrl();renderAll();focusSearchResults();
   } else if (action === 'clear-filters') {
     const fromEmpty=Boolean(actionTarget.closest('.empty-state'));
     clearFilters();
@@ -1361,6 +1411,7 @@ function renderLibrary() {
   const navigationCounts = createNavigationCounts();
   const results = getFiltered(navigationCounts);
   selectionDishCounts=navigationCounts.dishes;
+  updateDishOptionCounts(selectionDishCounts);
   for(const option of elements.flavorSelect.options){
     const text=(option.value||'Any profile')+' ('+(navigationCounts.flavors.get(option.value)||0)+')';
     if(option.textContent!==text)option.textContent=text;
@@ -1721,7 +1772,7 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
   ].filter(Boolean).join(' ');
   if (elements.strengthSortNote.textContent !== note) elements.strengthSortNote.textContent = note;
   if (!results.length) {
-    const markup = emptyState(navigationCounts.recovery,navigationCounts.strengths,navigationCounts.tastingStages);
+    const markup = emptyState(navigationCounts.recovery,navigationCounts.strengths,navigationCounts.tastingStages,navigationCounts.dishes);
     if (markup !== renderedEmptyMarkup) elements.catalogDeck.innerHTML = markup;
     renderedEmptyMarkup = markup;
     renderedCardIds = [];
@@ -3101,8 +3152,13 @@ function checkpointCollectionPosition() {
   if(!Number.isFinite(scrollY)||scrollY<0||scrollY>10000000)return;
   const visible=Math.max(PAGE_STEP,Math.min(state.entries.length,state.visible));
   state.scrollY=scrollY;
-  if(snapshot.collectionCheckpoint===true&&snapshot.scrollY===scrollY&&snapshot.visible===visible)return;
-  try{history.replaceState({...history.state,voodoo:{...snapshot,visible,scrollY,collectionCheckpoint:true}},'');}catch{}
+  const dishLookup=dishLookupCheckpoint();
+  // Preserve an existing open lookup if the optional menu is temporarily
+  // unavailable. Its rows cannot be checkpointed until the menu resolves.
+  const retainedLookup=state.foodUnavailable&&snapshot.dishLookup?snapshot.dishLookup:dishLookup;
+  if(snapshot.collectionCheckpoint===true&&snapshot.scrollY===scrollY&&snapshot.visible===visible&&
+     JSON.stringify(snapshot.dishLookup||null)===JSON.stringify(retainedLookup))return;
+  try{history.replaceState({...history.state,voodoo:{...snapshot,visible,scrollY,collectionCheckpoint:true,dishLookup:retainedLookup}},'');}catch{}
 }
 
 function currentProfilePosition() {
@@ -3186,6 +3242,7 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
     depth: depth ?? (state.selectedId ? history.state?.voodoo?.depth || 0 : 0),
     visible: state.visible, scrollY: state.scrollY, returnId, returnOrigin, selectedId: state.selectedId,
     collectionCheckpoint:Boolean(!state.selectedId && !push && previous?.collectionCheckpoint===true && location.pathname+location.search===url),
+    dishLookup:!state.selectedId&&!push&&previous?.dishLookup?.route===url?previous.dishLookup:null,
     savedGroup: state.scope === 'favorites' ? state.savedGroup : '',
     pairingReturn: !state.selectedId ? (pairingReturn || (!push && previous?.pairingReturn?.dish === (state.pendingDish || state.dish) ? previous.pairingReturn : null)) : null,
     sectionReturn:!state.selectedId?(sectionReturn||(!push&&previous?.sectionReturn?.section===state.menuSection?previous.sectionReturn:null)):null,
@@ -4233,7 +4290,7 @@ function cardTags(entry) {
   return tags;
 }
 
-function emptyState(counts,strengthCounts=new Map(),tastingCounts=new Map()) {
+function emptyState(counts,strengthCounts=new Map(),tastingCounts=new Map(),dishCounts=new Map()) {
   const selectedDish=state.food.find(dish=>dish.id===state.dish);
   if(selectedDish && !(facets.dishCounts.get(selectedDish.id)||0))return `<div class="empty-state">
     <span>${icon('search')}</span><h2>No reviewed pairings for ${escapeHtml(selectedDish.name)}</h2>
@@ -4289,12 +4346,15 @@ function emptyState(counts,strengthCounts=new Map(),tastingCounts=new Map()) {
   const alternative=state.tastingOnly&&normalizeText(state.query)&&!state.pendingDish&&!isEmptyCollection&&(!state.tastingStage||additionalTastingSelected())
     ? (state.tastingStage===ADDITIONAL_TASTING_SCOPE?'':ADDITIONAL_TASTING_SCOPE):null;
   const alternateCount=alternative===null?0:tastingCounts.get(alternative)||0;
+  const withoutDishCount=state.dish&&!state.pendingDish&&!state.foodUnavailable?dishCounts.get('')||0:0;
+  const overallPairingCount=state.dish?facets.dishCounts.get(state.dish)||0:0;
   return `<div class="empty-state">
     <span>${icon(state.scope === 'favorites' ? 'bookmark' : 'search')}</span>
     <h2>${copy[0]}</h2><p>${copy[1]}</p>
     ${alternateCount?`<button class="button" data-action="switch-tasting-corpus" data-tasting-scope="${escapeAttribute(alternative)}">${narrowedReview?'Search all review stages ('+alternateCount+' match'+(alternateCount===1?'':'es')+')':'See '+alternateCount+' matching '+(alternative?'additional reference'+(alternateCount===1?'':'s'):'primary tasting profile'+(alternateCount===1?'':'s'))}</button>`:''}
-    <button class="${alternateCount?'text-button':'button'}" data-action="${action}"${recovery?` data-recovery="${recovery}"`:''}>${label}</button>
-    ${state.dish && (facets.dishCounts.get(state.dish)||0)>0 ? '<button class="text-button" data-action="browse-dish-all">Browse all drinks for this dish</button>' : ''}
+    ${withoutDishCount?`<button class="${alternateCount?'text-button':'button'}" data-action="clear-dish-only">Clear dish only (${withoutDishCount})</button>`:''}
+    <button class="${alternateCount||withoutDishCount?'text-button':'button'}" data-action="${action}"${recovery?` data-recovery="${recovery}"`:''}>${label}</button>
+    ${overallPairingCount ? `<button class="text-button" data-action="browse-dish-all">Browse all reviewed drinks for this dish (${overallPairingCount})</button>` : ''}
     ${Object.hasOwn(REFERENCE_ABV_RANGES,state.strengthScope)&&(strengthCounts.get('unconfirmed')||0)>0?`<button class="text-button" data-action="show-unconfirmed-strength">Show ${strengthCounts.get('unconfirmed')} matching profiles with unconfirmed strength</button>`:''}
     ${!isEmptyCollection && state.query && !training ? '<button class="text-button" data-action="training-search">Search original training sheets instead</button>' : ''}
   </div>`;
@@ -4677,7 +4737,7 @@ async function completeFoodLoad(task,{initial=false}={}) {
     state.foodUnavailable = false;
     const restoreFocus=stillWaiting();
     const previousDish=state.dish;
-    elements.dishSelect.innerHTML = '<option value="">Any dish</option>' + state.food.map((dish) => `<option value="${escapeAttribute(dish.id)}">${escapeHtml(dish.name)}${dish.service === 'Brunch' ? ' · Brunch' : ''}</option>`).join('');
+    elements.dishSelect.innerHTML = dishOptionsMarkup();
     elements.dishSelect.disabled = false;
     status.hidden = true;
     if (state.pendingDish) {
