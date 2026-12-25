@@ -1,5 +1,8 @@
 # Current audit status · December 24, 2026 (published)
 
+## Candidate 256 · service window sources checked Dec25
+The [official menu](https://voodoobayou.com/menu/) linked from [Palm Beach Gardens](https://voodoobayou.com/palmbeachgardens/) documents happy hour at the bar only (Mon–Fri open–7 PM; Mon–Thu 10 PM–close), brunch Sat–Sun open–3 PM and a separately specified 2-hour bottomless limit. Exact schedule note date is Dec25, separate from Dec24 section placement review. No times inferred for other section headings, current hours/availability or price not guaranteed. The location page explicitly lists Christmas Day closed; no claim about whether the venue is open now.
+
 ## Candidate 254 · seasonal menu and dessert sources rechecked Dec 25 2026
 The Grinch is already cataloged; the [location-linked menu](https://voodoobayou.com/menu/) and [venue holiday feature](https://voodoobayou.com/the-grinch-voodoo-bayous-limited-holiday-cocktail/) still identify the drink as seasonal and describe Redemption whiskey (feature specifies bourbon), crème de menthe and vanilla milkshake. The same menu lists Midnight Fortune and Beignets at Lunch/Dinner. Editorial suggestions are ingredient-component reasoning, not a tested pairing, current seasonal stock, ingredients/allergens guarantee, actual sweetness or measured strength. No training sheet or quantities assumed. Existing profile's Dec23 recheck remains intact.
 

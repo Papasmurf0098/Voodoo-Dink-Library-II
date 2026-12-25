@@ -6,7 +6,7 @@ import { partitionSources, accessStatusLabel, reviewStatusLabel, getIndependentT
 import { FILTER_DEFAULTS, readRoute, routeUrl, profileUrl, resolveDishRoute } from './route.js';
 import {
   FAMILY_ORDER,
-  COCKTAIL_MENU_SECTIONS, COCKTAIL_MENU_SECTIONS_CHECKED_AT, getCocktailMenuSections,
+  COCKTAIL_MENU_SECTIONS, COCKTAIL_MENU_SECTIONS_CHECKED_AT, COCKTAIL_SERVICE_WINDOWS, COCKTAIL_SERVICE_WINDOWS_CHECKED_AT, getCocktailMenuSections,
   DEFAULT_SORT,
   FLAVOR_FILTERS,
   flavorMatchNotes,
@@ -1452,6 +1452,10 @@ function renderLibrary() {
   const menuSectionFilter=document.querySelector('#menuSectionFilter');
   menuSectionFilter.hidden=!state.menuSection&&!['All','Cocktail'].includes(state.family);
   elements.menuSectionSelect.value=state.menuSection;
+  const menuSectionScope=document.querySelector('#menuSectionScope');
+  const serviceWindow=COCKTAIL_SERVICE_WINDOWS[state.menuSection];
+  const serviceText=serviceWindow?serviceWindow+' Checked '+COCKTAIL_SERVICE_WINDOWS_CHECKED_AT+'; confirm current service.':'Dated menu sections, not current hours or stock.';
+  if(menuSectionScope.textContent!==serviceText)menuSectionScope.textContent=serviceText;
   for(const option of elements.menuSectionSelect.options){
     const label=option.value?COCKTAIL_MENU_SECTIONS[option.value]:'Any menu section';
     const text=label+' ('+(navigationCounts.menuSections.get(option.value)||0)+')';
@@ -1644,6 +1648,10 @@ function renderStageHeader(filtered) {
   const descriptors = [];
   if (state.category !== 'All') descriptors.push(state.category);
   if (state.scope === 'favorites' && activeSavedGroup()) descriptors.push(activeSavedGroup().name);
+  if(state.menuSection){
+    const serviceWindow=COCKTAIL_SERVICE_WINDOWS[state.menuSection];
+    descriptors.push(serviceWindow?serviceWindow+' Checked '+COCKTAIL_SERVICE_WINDOWS_CHECKED_AT+'; confirm current service.':COCKTAIL_MENU_SECTIONS[state.menuSection]);
+  }
   if (state.trainingOnly) descriptors.push(state.trainingField ? 'Training · '+TRAINING_FIELDS[state.trainingField] : 'Original training sheets');
   if(state.ingredientsOnly)descriptors.push('Ingredient references');
   if(state.tastingOnly)descriptors.push(state.tastingStage?'Tasting · '+state.tastingStage:'Tasting notes');
@@ -3969,7 +3977,7 @@ function pairingsMarkup(entry) {
   return `
     <section class="content-section" id="profilePairings" tabindex="-1" aria-labelledby="profilePairingsTitle">
       <div class="section-heading"><span>02</span><h2 id="profilePairingsTitle">From the kitchen</h2></div>
-      <p class="pairing-note">${pairs.length ? 'Suggested Voodoo Bayou pairings' : escapeHtml(entry.pairingReview?.note || 'Pairing pending bottle confirmation.')}${pairs.length && entry.pairingReview?.conditional ? ' · conditional on the reference bottle' : ''}${pairs.length && entry.menu?.seasonal?' · Seasonal listing: confirm current service.':''}</p>
+      <p class="pairing-note">${pairs.length ? 'Suggested Voodoo Bayou pairings' : escapeHtml(entry.pairingReview?.note || 'Pairing pending bottle confirmation.')}${pairs.length && entry.pairingReview?.conditional ? (['Cocktail','Mocktail'].includes(entry.family)?' · conditional on the documented recipe':' · conditional on the reference bottle') : ''}${pairs.length && entry.menu?.seasonal?' · Seasonal listing: confirm current service.':''}</p>
       <div class="pairing-grid">${pairs.map((pair) => `
         <div class="pairing-group${pair === match ? ' pairing-group--selected' : ''}">
           ${pair === match ? '<span class="pairing-selected-label">Selected dish</span>' : ''}
@@ -4182,6 +4190,7 @@ function cocktailMenuSectionMarkup(entry) {
   return `<div id="profileMenuSections" class="service-menu-sections">
     <p class="service-scope"><strong>${studyRound?'Menu sections':'Browse menu sections'}:</strong>${studyRound?' '+sections.map(id=>escapeHtml(COCKTAIL_MENU_SECTIONS[id])).join(' · '):''}</p>
     ${studyRound?'':`<div class="menu-section-browse" aria-label="Browse documented cocktail menu sections">${sections.map(id=>`<button type="button" class="text-button menu-section-link" data-action="browse-menu-section" data-section="${id}" aria-label="Browse ${escapeAttribute(COCKTAIL_MENU_SECTIONS[id])} menu section">${escapeHtml(COCKTAIL_MENU_SECTIONS[id])} ↗</button>`).join('')}</div>`}
+    ${sections.filter(id=>COCKTAIL_SERVICE_WINDOWS[id]).map(id=>`<p class="service-scope">${escapeHtml(COCKTAIL_SERVICE_WINDOWS[id])} Checked ${COCKTAIL_SERVICE_WINDOWS_CHECKED_AT}; confirm current service.</p>`).join('')}
     <div class="menu-section-evidence"><p class="service-scope">Checked ${COCKTAIL_MENU_SECTIONS_CHECKED_AT}; not confirmation of stock or current service.</p>
       <a class="training-source-link" href="https://voodoobayou.com/menu/" target="_blank" rel="noopener noreferrer" aria-label="Venue menu section reference (opens in new tab)">Venue menu ↗</a>
     </div>

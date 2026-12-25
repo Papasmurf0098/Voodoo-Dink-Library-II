@@ -1,9 +1,21 @@
 # Voodoo Drink Library · current verified scorecard
 
-## Candidate 255 · seasonal example safeguards
+## Candidate 258 · visible section context
+Previously a deep link into a specific cocktail menu section displayed generic 'choose a category' stage summary, hiding the user's context until Refine or filter chip. Existing stage summary now labels the selected menu section and shows applicable dated service window directly without opening Refine; standard headings show only the section, clearing filter removes note. Existing result counts/routes unchanged (Happy hour8, After-dinner5, brunch7). Four targeted red→green tests total across all three. Standard NY684/684 PASS; UTC, CI, Pages and actual narrow layout pending.
+
+## Candidate 257 · recipe-specific pairing wording
+House cocktail/mocktail conditional pairing heading now references documented recipe (not reference bottle); named whiskey still reference bottle; seasonal caution retained. No tasting, data, menu, source, pairing or storage changes. Red→green across four representative profile cases.
+
+## Candidate 256 · dated service windows
+Official location-linked menu explicitly lists Happy hour at bar only, Mon–Fri open–7 PM and Mon–Thu 10 PM–close; Brunch Sat–Sun open–3 PM, bottomless subsection two-hour limit. Dec25 source date separately scoped from menu-section membership Dec24 check. Existing Refine hint and service brief show relevant window only, no actual current hours/stock/price promise; no inference for standard, spirit-forward, frozen, or after-dinner. Red→green two regressions.
+
+## Verified release 254–255
+PR89 rounds254–255 live Dec25 13:42 UTC. Main 912da99c51361ae54d59207f6adbe2ab9111d813 tree14485e490cf9df8e35654ec9bcb22223c930285e runtime44b665e7ef5202e816b689a1. Exact PR head d2c1c3624f5a25e97da51746e96325c803b271c4; standard NY/UTC680/680, CI51793503567 Node22/24 success, Pages51793833659 all three jobs success and 17 exact public assets. Both catalog paths identical blob dae0c337265385fd2233bdf03016ea0432243745; single blob upload and batched tree no approval spam. Actual desktop after cache update: Grinch + Midnight Fortune0→1; full dish suggestions28→29, examples hidden for only seasonal match; exact profile Midnight Fortune and Beignets, explicit seasonal cue, ABV not published + missing build; profile back returned query/dish and 1 result without widening. User notified. No actual served recipe, availability or physical-device verification.
+
+## Verified 255 · seasonal example safeguards
 Seasonal drink now eligible for explicit matching including dish filters but excluded from automatic pairing examples pending confirmation of current service. Existing profile guidance says confirm seasonal service; no added control. Existing pairing examples disclosure explains nonseasonal selection and all explicit matches remain available. Two pure tests red→green; targeted initial89/91 due stale active audit counts and missing standard endorsement wording, corrected, fresh91/91 including actual synthetic profile and pairings. Initial full NY678/680; two UI regressions detected: examples wording omitted actual bottle and seasonal guidance only in helper, not visible pairings header. Both corrected, 2/2 exact UI retest pass; fresh standard NY680/680 PASS; UTC, CI and Pages pending.
 
-## Candidate 254 · sole unpaired seasonal cocktail
+## Verified 254 · sole unpaired seasonal cocktail
 Current PBG-linked menu and holiday feature confirm existing Grinch profile, still the sole unpaired menu-listed Cocktail in the catalog. Added two separately ledgered conditional editorial dessert suggestions (Midnight Fortune: mint-chocolate aroma contrast, vanilla and richness; Beignets: aromatic mint/vanilla versus sweet pastry; not measured or a palate cleanser). Explicitly seasonal; actual service, recipe and finished ABV remain unverified. 774→776 canonical unique pairings, raw 776→778 because unchanged duplicate alias retains two. 359 other raw records exactly equal; Grinch differs only in pairings and pairingReview; prior audit fields unchanged, root/data identical. No tasting, strength, ingredient, menu or recipe changes. New ledger audits/pairing-expansion-2026-12-25-seasonal.json. Existing historical review after record remains empty at original date (separate new additions).
 
 ## Verified release 253
