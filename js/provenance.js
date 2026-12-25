@@ -49,6 +49,121 @@ export function reviewStatusLabel(status) {
 // they do not establish the current formulation or venue pour. No generic
 // brand or other expression may inherit the notes.
 const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
+  "don-julio-blanco": {
+    "family": "Spirit",
+    "name": "Don Julio Blanco",
+    "sampleYear": null,
+    "dateLabel": "August 9, 2026 review · standard blanco, 40% listed; batch/tasting date unstated; subjective sensory impressions",
+    "checkedAt": "2026-12-25",
+    "sourceName": "The Tequila Report · Jay Baer",
+    "sourceUrl": "https://www.tequilareport.com/p/don-julio-blanco-tequila-review",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Light-to-medium mouthfeel, prominent alcohol and a rubber-like impression, with white pepper and earthy tones."
+      },
+      {
+        "stage": "Aroma",
+        "line": "A light nose of spirit heat, pepper, tart citrus and butter."
+      },
+      {
+        "stage": "Finish",
+        "line": "Long, pronounced tingling heat with a lightly charred rubber-like sensory impression."
+      }
+    ]
+  },
+  "don-julio-reposado": {
+    "family": "Spirit",
+    "name": "Don Julio Reposado",
+    "sampleYear": null,
+    "dateLabel": "April 13, 2026 review · standard reposado, 40% listed; batch/tasting date unstated; subjective sensory impressions",
+    "checkedAt": "2026-12-25",
+    "sourceName": "The Tequila Report · Elizabeth",
+    "sourceUrl": "https://www.tequilareport.com/p/don-julio-reposado-tequila-review",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Cacao, wood, caramel and toasted character, with a bitter edge; less sweet than the nose suggested."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Sweet cinnamon, raw agave, damp wood, light butter and vanilla alongside noticeable spirit heat."
+      },
+      {
+        "stage": "Finish",
+        "line": "A lingering sweet impression, sweeter than the first sip."
+      }
+    ]
+  },
+  "tapatio-reposado": {
+    "family": "Spirit",
+    "name": "Tapatio Reposado",
+    "sampleYear": null,
+    "dateLabel": "June 17, 2026 review · standard reposado, 40% listed; batch/tasting date unstated",
+    "checkedAt": "2026-12-25",
+    "sourceName": "The Tequila Report · Nick Goodnow",
+    "sourceUrl": "https://www.tequilareport.com/p/tapatio-reposado-tequila-review",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Soft texture with a gentle oak accent, baking spice, black pepper and cooked-agave sweetness."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Cooked agave, cinnamon, flowers, caramel and black pepper."
+      },
+      {
+        "stage": "Finish",
+        "line": "Agave sweetness ebbs while warm baking spices remain."
+      }
+    ]
+  },
+  "clase-azul-tequila-reposado": {
+    "family": "Spirit",
+    "name": "Clase Azul Tequila Reposado",
+    "sampleYear": null,
+    "dateLabel": "January 19, 2026 review · standard reposado, 40% listed; batch/tasting date unstated; subjective sensory impressions",
+    "checkedAt": "2026-12-25",
+    "sourceName": "The Tequila Report · Brad Niccum",
+    "sourceUrl": "https://www.tequilareport.com/p/clase-azul-reposado-tequila-review",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Pronounced sweet cake-batter-like impression with caramel and vanilla."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Very sweet-smelling caramel and vanilla dominate."
+      },
+      {
+        "stage": "Finish",
+        "line": "Brief, faintly medicinal impression with an enduring syrupy texture."
+      }
+    ]
+  },
+  "don-julio-70-cristalino": {
+    "family": "Spirit",
+    "name": "Don Julio 70 Cristalino",
+    "sampleYear": "2024",
+    "dateLabel": "October 18, 2024 tasting · 35% historical 700 mL añejo cristalino sample; not the 40% primary reference",
+    "checkedAt": "2026-12-25",
+    "sourceName": "Falstaff",
+    "sourceUrl": "https://www.falstaff.com/en/spirits/don-julio-70-tequila-anejo-cristalino-1",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Vanilla at the onset, with a soft-textured and complex body."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Early floral accents yield to agave."
+      },
+      {
+        "stage": "Finish",
+        "line": "Balanced, with delicate pepper spice."
+      }
+    ]
+  },
   "eagle-rare-10-year": {
     "family": "Whiskey",
     "name": "Eagle Rare 10 Year",
