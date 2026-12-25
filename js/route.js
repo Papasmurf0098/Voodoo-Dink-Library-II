@@ -1,8 +1,8 @@
-import { FAMILY_ORDER, FLAVOR_FILTERS, getCategories, DEFAULT_SORT, SORT_OPTIONS, STRENGTH_SCOPES, TRAINING_FIELDS, TASTING_STAGES } from './catalog.js';
+import { FAMILY_ORDER, COCKTAIL_MENU_SECTIONS, FLAVOR_FILTERS, getCategories, DEFAULT_SORT, SORT_OPTIONS, STRENGTH_SCOPES, TRAINING_FIELDS, TASTING_STAGES } from './catalog.js';
 
 export const FILTER_DEFAULTS = Object.freeze({
   query: '', family: 'All', category: 'All', confidence: 'All',
-  pairingsOnly: false, caveatsOnly: false, dish: '', dishLegacy: '', flavor: '', menu: '', strengthScope: '', trainingOnly: false, trainingField: '', ingredientsOnly:false, tastingOnly:false, tastingStage:'',
+  pairingsOnly: false, caveatsOnly: false, dish: '', dishLegacy: '', flavor: '', menu: '', menuSection: '', strengthScope: '', trainingOnly: false, trainingField: '', ingredientsOnly:false, tastingOnly:false, tastingStage:'',
 });
 
 // Keep the active dish ID canonical for filtering, but retain the original
@@ -30,6 +30,7 @@ export function readRoute(search, entries, food, defaultSort = DEFAULT_SORT) {
     ...resolveDishRoute(params.get('dish'),food),
     flavor: Object.hasOwn(FLAVOR_FILTERS, params.get('flavor')) ? params.get('flavor') : '',
     menu: ['listed', 'not-found'].includes(params.get('menu')) ? params.get('menu') : '',
+    menuSection: Object.hasOwn(COCKTAIL_MENU_SECTIONS,params.get('menuSection')) ? params.get('menuSection') : '',
     strengthScope: Object.hasOwn(STRENGTH_SCOPES, params.get('strength')) ? params.get('strength') : '',
     trainingOnly: params.get('training') === '1',
     ingredientsOnly: params.get('training') !== '1' && params.get('ingredients') === '1',
@@ -42,7 +43,7 @@ export function readRoute(search, entries, food, defaultSort = DEFAULT_SORT) {
 
 export function routeUrl(pathname, state) {
   const params = new URLSearchParams();
-  const fields = { query: 'q', family: 'family', category: 'category', confidence: 'confidence', scope: 'scope', sort: 'sort', selectedId: 'drink', dish: 'dish', flavor: 'flavor', menu: 'menu', strengthScope: 'strength' };
+  const fields = { query: 'q', family: 'family', category: 'category', confidence: 'confidence', scope: 'scope', sort: 'sort', selectedId: 'drink', dish: 'dish', flavor: 'flavor', menu: 'menu', menuSection: 'menuSection', strengthScope: 'strength' };
   const defaults = { ...FILTER_DEFAULTS, scope: 'all', sort: DEFAULT_SORT, selectedId: null };
   for (const [key, param] of Object.entries(fields)) {
     if (state[key] && state[key] !== defaults[key]) params.set(param, key==='dish'&&state.dishLegacy?state.dishLegacy:state[key]);

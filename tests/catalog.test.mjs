@@ -885,3 +885,51 @@ test('the Corazon Reposado note is discoverable by distinct producer name, not g
   }
   for(const query of ['Reposado','Tequila','Reposado Tequila','Corazon Blanco'])assert.equal(findSupplementalProductMatches(index,query).size,0,query);
 });
+
+test('source-scoped cocktail menu sections preserve overlap and exclude historical or inferred items',async()=>{
+  const {getCocktailMenuSections,COCKTAIL_MENU_SECTIONS,COCKTAIL_MENU_SECTIONS_CHECKED_AT}=await import('../js/catalog.js');
+  assert.equal(COCKTAIL_MENU_SECTIONS_CHECKED_AT,'2026-12-24');
+  assert.deepEqual(Object.keys(COCKTAIL_MENU_SECTIONS),['cocktails','spirit-forward','frozen','brunch','after-dinner','happy-hour']);
+  const sections=Object.keys(COCKTAIL_MENU_SECTIONS);
+  assert.deepEqual(sections.map(key=>entries.filter(entry=>getCocktailMenuSections(entry).includes(key)).length),[12,4,2,7,5,8]);
+  assert.equal(entries.filter(e=>getCocktailMenuSections(e).length).length,30);
+  const get=id=>entries.find(e=>e.id===id);
+  assert.deepEqual(getCocktailMenuSections(get('frozen-bourbon-milk-punch')),['frozen','after-dinner','happy-hour']);
+  assert.deepEqual(getCocktailMenuSections(get('turbo-lover-espresso-martini')),['cocktails','after-dinner']);
+  assert.deepEqual(getCocktailMenuSections(get('blanche-devereaux-vol-2')),[]);
+  assert.deepEqual(getCocktailMenuSections(get('blanche-devereaux-vol-3')),['cocktails']);
+  assert.deepEqual(getCocktailMenuSections(get('high-noon-black-cherry')),[]);
+  assert.deepEqual(getCocktailMenuSections({...get('fortunate-son'),id:'invented',family:'Cocktail'}),[]);
+  assert.deepEqual(getCocktailMenuSections({...get('blanche-devereaux-vol-3'),menu:{status:'not-found'}}),[]);
+});
+
+test('menu section filter intersects all other collection filters without adding historical or noncocktail records',async()=>{
+  const {getCocktailMenuSections,findSupplementalProductMatches}=await import('../js/catalog.js');
+  const {buildSupplementalRecipeReferences}=await import('../js/build-sheets.js');
+  for(const menuSection of ['frozen','brunch','after-dinner','happy-hour']){
+    for(const extra of [{},{family:'Wine'},{menu:'not-found'},{query:'bourbon'},{trainingOnly:true},{scope:'favorites',favorites:new Set(['frozen-bourbon-milk-punch','frozen-hurricane'])}]){
+      const state={...base,...extra};
+      const expected=filterCatalog(entries,state).filter(e=>getCocktailMenuSections(e).includes(menuSection)).map(e=>e.id);
+      assert.deepEqual(filterCatalog(entries,{...state,menuSection}).map(e=>e.id),expected,JSON.stringify(extra));
+    }
+  }
+  const candidates=findSupplementalProductMatches(buildSupplementalRecipeReferences(entries),'Corazon Reposado');
+  const counts={families:new Map(),categories:new Map(),dishes:new Map(),strengths:new Map(),supplementalCandidates:candidates,supplementalEligible:new Set()};
+  filterCatalog(entries,{...base,query:'Corazon Reposado',menuSection:'cocktails'},{navigationCounts:counts});
+  assert.deepEqual([...counts.supplementalEligible],['blanche-devereaux-vol-3']);
+});
+
+test('prospective menu-section counts ignore only their own selection and other counts retain the section',async()=>{
+  const {COCKTAIL_MENU_SECTIONS}=await import('../js/catalog.js');
+  const dish=entries.find(e=>e.id==='frozen-bourbon-milk-punch').pairings.restaurant[0]?.dishId;
+  for(const extra of [{},{family:'Cocktail'},{family:'Wine'},{query:'bourbon'},{dish},{flavor:'Fruit'},{strengthScope:'unconfirmed'},{menu:'not-found'},{trainingOnly:true,trainingField:'ingredients',query:'cream'},{tastingOnly:true,tastingStage:'Palate',query:'vanilla'},{scope:'favorites',favorites:new Set(['frozen-bourbon-milk-punch','hooo-lawd','frozen-hurricane'])}]){
+    const state={...base,...extra,menuSection:'after-dinner'};
+    const counts={families:new Map(),categories:new Map(),dishes:new Map(),strengths:new Map(),tastingStages:new Map(),menuSections:new Map()};
+    filterCatalog(entries,state,{navigationCounts:counts});
+    for(const menuSection of ['',...Object.keys(COCKTAIL_MENU_SECTIONS)]){
+      assert.equal(counts.menuSections.get(menuSection)||0,filterCatalog(entries,{...state,menuSection}).length,JSON.stringify({extra,menuSection}));
+    }
+    for(const family of ['All','Cocktail','Wine'])assert.equal(counts.families.get(family)||0,filterCatalog(entries,{...state,family,category:'All'}).length);
+    for(const strengthScope of ['','reference','unconfirmed'])assert.equal(counts.strengths.get(strengthScope)||0,filterCatalog(entries,{...state,strengthScope}).length);
+  }
+});

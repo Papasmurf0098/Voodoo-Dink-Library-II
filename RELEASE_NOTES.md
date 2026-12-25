@@ -1,5 +1,10 @@
 # December 24, 2026 · cycle 103 (published)
 
+## Candidate cycles 107–108
+
+Source-dated menu section discovery for all 30 listed cocktail profiles (38 overlapping section placements). The existing Service brief shows the relevant sections and source, and Refine adds an optional counted Cocktail menu section selector, composable with the existing filters and exact URL return. Historical profiles remain searchable when no section filter applies. No prices, time eligibility, actual stock or menu guarantees. 417/417 local tests, 44 verified release assets and unchanged catalogs. Deployment to verify.
+
+
 ## Candidate cycles 104–106
 
 - Corazón Reposado producer reference in both Blanche cocktail versions: 15 ingredient-only product notes, 20 original associations across 14 cocktails, 11 recorded ingredient lines separately; the canonical Branca Menta producer note remains.

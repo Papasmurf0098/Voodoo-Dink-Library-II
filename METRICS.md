@@ -1,5 +1,10 @@
 # Voodoo Drink Library · measured development scorecard
 
+## Cycles 107–108
+
+Six new source-scoped menu-section filters, 30 distinct cocktail profiles and 38 source affiliations, with exact prospective result counts. Intersection verification across 11 heterogeneous selections included family, query, menu status, strength, dish, tasting and Saved restrictions; profile return and clear preserve collection context. 417/417 full checks, 44 assets, no changed catalog data or claimed real behavior.
+
+
 ## Cycles 105–106
 
 20 supplemental recipe lookup buttons and 12 reciprocal links carry explicit menu status and accessible names, listed first. Direct Blanche version comparison takes one action from Service brief versus opening Compare, typing, selecting, expanding original builds (four logical actions; synthetic UI path, not measured staff behavior). Targeted regression restored manual comparison defaults and full gate 411/411; actual device use remains unverified.

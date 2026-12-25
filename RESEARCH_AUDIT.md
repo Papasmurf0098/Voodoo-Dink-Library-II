@@ -1,5 +1,10 @@
 # Current audit status · December 24, 2026 (published)
 
+## Cycle 107 · exact menu-section placements
+
+[Venue menu](https://voodoobayou.com/menu/), retrieved December 24 ET: the source lists 12 named profiles in Cocktails, four Spirit Forward, two Frozen Cocktails, seven brunch (two Brunch Cocktails, three Bottomless, two Bubbles), five After-Dinner Drinks, eight happy-hour named cocktail/Old Fashions. Fortunate Son spelling differs in happy-hour heading but exact full name is in Spirit Forward; High Noon bucket not mapped to catalog’s single Black Cherry product. 30 distinct listed cocktails, 38 affiliations, four historical excluded. No stock, price, hour or promotion guarantee; do not map generic spirits, bucket or ambiguous daily special to a specific profile.
+
+
 ## Cycle 104 · Corazón Reposado ingredient reference (December 24)
 
 [Corazón Single Estate producer reference](https://www.tequilacorazon.com/single-estate-tequila), checked December 24 ET: standard Reposado aged 6–8 months in American oak; producer palate is earthy, with soft vanilla, almond and herbs; nose thyme, grass and agave. The separate [venue menu](https://voodoobayou.com/menu/) names Corazon Reposado for Vol. 3. Original PDF pages 29 and 4 independently name 2.0oz and 1.5 oz Corazon Reposado respectively; their exact lines and separate recorded catalog wording preserved. Vol. 2 remains historical and this producer reference does not establish private barrel, bottle, allergen or stock. No new standalone catalog entry.
