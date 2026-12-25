@@ -7,12 +7,13 @@ const expected={
  'cajun-waffle-fries':['laurent-perrier-brut-champagne','opera-prima','san-pellegrino'],
  'tasso-ham-mac-cheese':['opera-prima','san-pellegrino','stella']
 };
-const others=['crawfish-cornbread-stuffing','smokey-collards','scalloped-potatoes','braised-green-beans','red-beans-rice'];
+const others=['crawfish-cornbread-stuffing','scalloped-potatoes','braised-green-beans','red-beans-rice'];
 const ids=(entries,id)=>entries.filter(e=>!e.duplicateOf&&e.pairings.restaurant.some(p=>p.dishId===id)).map(e=>e.id).sort();
-test('regular waffle fries and Tasso mac have exact separate source-qualified suggestions, five other sides remain unpaired',()=>{
+test('regular waffle fries and Tasso mac have exact separate source-qualified suggestions, four other sides remain unpaired',()=>{
  const drinks=read('data/drinks.json').entries,food=read('data/food.json').dishes;
  for(const [id,list] of Object.entries(expected))assert.deepEqual(ids(drinks,id),list);
  for(const id of others)assert.deepEqual(ids(drinks,id),[]);
+ assert.deepEqual(ids(drinks,'smokey-collards'),['beeker','kim-crawford','san-pellegrino']);
  assert.deepEqual(ids(drinks,'cajun-fries-lunch-special'),['laurent-perrier-brut-champagne','moet-chandon','opera-prima','san-pellegrino']);
  const ledger=read('audits/pairing-expansion-2026-12-25-regular-sides.json');
  assert.equal(ledger.baselinePairings,796);assert.equal(ledger.addedPairings,6);assert.equal(ledger.activePairings,802);
