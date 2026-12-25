@@ -7,12 +7,14 @@ const expected={
  'cajun-waffle-fries':['laurent-perrier-brut-champagne','opera-prima','san-pellegrino'],
  'tasso-ham-mac-cheese':['opera-prima','san-pellegrino','stella']
 };
-const others=['crawfish-cornbread-stuffing','scalloped-potatoes','braised-green-beans'];
+const others=['braised-green-beans'];
 const ids=(entries,id)=>entries.filter(e=>!e.duplicateOf&&e.pairings.restaurant.some(p=>p.dishId===id)).map(e=>e.id).sort();
-test('regular waffle fries and Tasso mac have exact separate source-qualified suggestions, three other sides remain unpaired',()=>{
+test('regular waffle fries and Tasso mac have exact separate source-qualified suggestions, one sparse side remains unpaired',()=>{
  const drinks=read('data/drinks.json').entries,food=read('data/food.json').dishes;
  for(const [id,list] of Object.entries(expected))assert.deepEqual(ids(drinks,id),list);
  for(const id of others)assert.deepEqual(ids(drinks,id),[]);
+ assert.deepEqual(ids(drinks,'scalloped-potatoes'),['far-niente','san-pellegrino']);
+ assert.deepEqual(ids(drinks,'crawfish-cornbread-stuffing'),['san-pellegrino','santa-margherita']);
  assert.deepEqual(ids(drinks,'smokey-collards'),['beeker','kim-crawford','san-pellegrino']);
  assert.deepEqual(ids(drinks,'red-beans-rice'),['mannequin','meiomi','san-pellegrino']);
  assert.deepEqual(ids(drinks,'cajun-fries-lunch-special'),['laurent-perrier-brut-champagne','moet-chandon','opera-prima','san-pellegrino']);

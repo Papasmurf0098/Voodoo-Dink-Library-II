@@ -5,7 +5,7 @@
   "counts": {
     "records": 360,
     "distinctProfiles": 359,
-    "pairings": 813,
+    "pairings": 817,
     "unpaired": 11,
     "lowConfidenceProfiles": 35,
     "evaluatedRecords": 360,
@@ -3944,8 +3944,8 @@
       "corrections": [
         "Producer confirms clean intense aroma with Golden Delicious apple, bright well-balanced dry palate. Does not assign specific palate fruit or finish length."
       ],
-      "pairingCount": 10,
-      "pairingCautionCount": 10,
+      "pairingCount": 11,
+      "pairingCautionCount": 11,
       "openQuestions": [
         "Venue vintage, label and release unknown; reference only. No venue strength assigned."
       ]
@@ -3986,8 +3986,8 @@
       "corrections": [
         "Current 2020 estate page indexed exact notes, corroborated by dated winery description carried in wine review. No venue vintage or strength inference."
       ],
-      "pairingCount": 2,
-      "pairingCautionCount": 2,
+      "pairingCount": 3,
+      "pairingCautionCount": 3,
       "openQuestions": [
         "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
       ]
@@ -4752,8 +4752,8 @@
       "corrections": [
         "Confirmed sparkling plain mineral water reference, not citrus soda or flavored sparkling water; no bottle composition amounts."
       ],
-      "pairingCount": 27,
-      "pairingCautionCount": 27,
+      "pairingCount": 29,
+      "pairingCautionCount": 29,
       "openQuestions": [
         "Venue bottle/release and served sample not inspected."
       ]
@@ -5176,5 +5176,13 @@
     "activePairings": 813,
     "ledger": "audits/pairing-expansion-2026-12-25-red-beans.json",
     "scope": "Conditional editorial suggestion based on the cited beverage reference and named menu side, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm actual bottle, pork preparation, richness and seasoning; the special listing does not specify a full recipe."
+  },
+  "pairingExpansion20261225LastSides": {
+    "checkedAt": "2026-12-25",
+    "baselinePairings": 813,
+    "addedPairings": 4,
+    "activePairings": 817,
+    "ledger": "audits/pairing-expansion-2026-12-25-last-sides.json",
+    "scope": "Conditional editorial suggestion based on the cited beverage reference and named regular menu side, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm actual preparation, intensity and beverage. The named side is not a complete ingredient or recipe list."
   }
 }

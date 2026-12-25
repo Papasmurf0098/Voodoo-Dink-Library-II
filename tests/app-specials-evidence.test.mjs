@@ -82,9 +82,9 @@ test('Cajun Fries lunch special has three exact conditional wine references and 
   assert.equal(ui.$('#resultCount').textContent,'2 profiles');
   assert.deepEqual([...ui.win.document.querySelectorAll('.card-open')].map(n=>n.dataset.drinkId).sort(),['laurent-perrier-brut-champagne','opera-prima']);
   assert.equal(ui.$('#selectedDish .dish-service-evidence'),null);
-  primary.value='scalloped-potatoes';primary.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
+  primary.value='braised-green-beans';primary.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
   assert.equal(ui.$('#resultCount').textContent,'0 profiles');
-  assert.match(ui.$('.empty-state').textContent,/No reviewed pairings for Scalloped Potatoes/);
+  assert.match(ui.$('.empty-state').textContent,/No reviewed pairings for Braised Green Beans/);
   assert.match(ui.$('[data-action="clear-dish-only"]').textContent,/Clear dish only \(36\)/);
   ui.click('[data-action="clear-dish-only"]');assert.equal(ui.$('#resultCount').textContent,'36 profiles');
   assert.equal(new URL(ui.win.location.href).searchParams.get('family'),'Wine');

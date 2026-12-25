@@ -55470,6 +55470,23 @@
               "dishFacts": "Brioche, brown butter, house pickles, Slap Ya Momma aioli and Cajun waffle fries. Listed in both Lunch and Dinner.",
               "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
             }
+          },
+          {
+            "dishId": "crawfish-cornbread-stuffing",
+            "name": "Crawfish-Cornbread Stuffing",
+            "reason": "If the named crawfish stuffing has a lighter savory preparation, the dry, bright Pinot Grigio reference can complement its shellfish character. Confirm preparation; a richer or hotter version may warrant another choice.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.santamargheritawines.com/pinotgrigio",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://wsetglobal.com/knowledge-centre/blog/2023/july/13/four-rules-to-masterful-food-and-wine-pairing",
+              "drinkFacts": "Producer describes the Pinot Grigio as dry, bright and balanced with apple aroma; suggests shellfish and seafood in general. WSET discusses acidity with shellfish, preference and the effect of the particular food. Neither source evaluates this named stuffing.",
+              "dishFacts": "Crawfish-Cornbread Stuffing is named as a standalone lunch and dinner side; additional ingredients, seasoning, richness and preparation not specified. No recipe inferred from the Snapper plate.",
+              "scope": "Conditional editorial suggestion based on the cited beverage reference and named regular menu side, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm actual preparation, intensity and beverage. The named side is not a complete ingredient or recipe list."
+            }
           }
         ]
       },
@@ -56110,6 +56127,23 @@
             "name": "Cajun Carbonara",
             "reason": "The 2020 reference’s silky palate offers a textural link to egg and cheese; lemon-zest flavor contrasts with smoky pork belly.",
             "sourceUrl": "https://voodoobayou.com/menu/"
+          },
+          {
+            "dishId": "scalloped-potatoes",
+            "name": "Scalloped Potatoes",
+            "reason": "If the potatoes are served rich, the 2020 Chardonnay reference has silky fruit, bright acidity and toasted oak for contrast. Confirm actual preparation and vintage.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://farniente.com/shop/wines/2020-far-niente-estate-bottled-chardonnay-napa-valley?id=001-CH0204W",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://winecountryontario.ca/events/vqaathome-live-chef-sessions-episode-3-anna-michael-olson/anna-michael-olson-potatoes-au-gratin-recipe/#page=1",
+              "drinkFacts": "2020 Napa Valley Chardonnay producer describes honeydew, nectarine and lemon zest, silky fruit with lively acidity and toasted oak finish; Wine Country Ontario chef-session guide recommends other Chardonnay with its richer scalloped-potato style preparation. Neither is a test of venue food or vintage.",
+              "dishFacts": "Scalloped Potatoes is listed by name at regular lunch and dinner; actual preparation, richness and additional ingredients not specified.",
+              "scope": "Conditional editorial suggestion based on the cited beverage reference and named regular menu side, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm actual preparation, intensity and beverage. The named side is not a complete ingredient or recipe list."
+            }
           }
         ]
       },
@@ -68031,6 +68065,40 @@
               "dishFacts": "Red Beans & Rice is listed as a regular lunch and dinner side marked pork. The You Pick 2 side listing also marks pork. Actual cut, other ingredients, preparation, richness and heat level are not specified.",
               "scope": "Conditional editorial suggestion based on the cited beverage reference and named menu side, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm actual bottle, pork preparation, richness and seasoning; the special listing does not specify a full recipe."
             }
+          },
+          {
+            "dishId": "scalloped-potatoes",
+            "name": "Scalloped Potatoes",
+            "reason": "A non-alcoholic option if the potatoes are rich: gentle bubbles give a texture contrast. Confirm actual preparation.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.mdpi.com/2813-513X/3/3/12",
+              "drinkFacts": "Plain sparkling mineral water producer describes gentle bubbles and mineral balance. Grassetti and Carlini, Gastronomy 2025 doi:10.3390/gastronomy3030012 section 3.3, propose effervescence with rich foods; conceptual framework, not a direct test of this dish.",
+              "dishFacts": "Scalloped Potatoes is listed by name at regular lunch and dinner; actual preparation, richness and additional ingredients not specified.",
+              "scope": "Conditional editorial suggestion based on the cited beverage reference and named regular menu side, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm actual preparation, intensity and beverage. The named side is not a complete ingredient or recipe list."
+            }
+          },
+          {
+            "dishId": "crawfish-cornbread-stuffing",
+            "name": "Crawfish-Cornbread Stuffing",
+            "reason": "A non-alcoholic option if the stuffing is rich: gentle effervescence and mineral character provide texture contrast. Confirm actual preparation.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.mdpi.com/2813-513X/3/3/12",
+              "drinkFacts": "Plain sparkling mineral water producer describes gentle bubbles and mineral balance. Grassetti and Carlini, Gastronomy 2025 doi:10.3390/gastronomy3030012 section 3.3, propose effervescence with rich foods; conceptual framework, not a direct test of this dish.",
+              "dishFacts": "Crawfish-Cornbread Stuffing is named as a standalone lunch and dinner side; additional ingredients, seasoning, richness and preparation not specified. No recipe inferred from the Snapper plate.",
+              "scope": "Conditional editorial suggestion based on the cited beverage reference and named regular menu side, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm actual preparation, intensity and beverage. The named side is not a complete ingredient or recipe list."
+            }
           }
         ]
       },
@@ -71896,6 +71964,14 @@
       "activePairings": 813,
       "ledger": "audits/pairing-expansion-2026-12-25-red-beans.json",
       "scope": "Conditional editorial suggestion based on the cited beverage reference and named menu side, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm actual bottle, pork preparation, richness and seasoning; the special listing does not specify a full recipe."
+    },
+    "pairingExpansion20261225LastSides": {
+      "checkedAt": "2026-12-25",
+      "baselinePairings": 813,
+      "addedPairings": 4,
+      "activePairings": 817,
+      "ledger": "audits/pairing-expansion-2026-12-25-last-sides.json",
+      "scope": "Conditional editorial suggestion based on the cited beverage reference and named regular menu side, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm actual preparation, intensity and beverage. The named side is not a complete ingredient or recipe list."
     }
   }
 }
