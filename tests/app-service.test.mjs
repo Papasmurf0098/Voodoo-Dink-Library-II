@@ -1309,3 +1309,49 @@ test('shared product note shortcuts open the exact destination note and restore 
     assert.equal(ui.$('.profile-scroll').scrollTop,567);
   }finally{ui.close();}
 });
+
+test('full producer name lookup offers separate exact notes and restores its control even with no catalog matches',async()=>{
+  const ui=await mount('?q=Caff%C3%A8+Borghetti');
+  try{
+    const panel=ui.$('#supplementalProductResults');
+    assert.equal(panel.hidden,false);
+    assert.match(ui.$('#resultCount').textContent,/^0 profiles$/);
+    assert.match(panel.textContent,/Caffè Borghetti/);
+    assert.match(panel.textContent,/not.*drink profile count/i);
+    assert.equal(panel.querySelector('details').open,true);
+    const links=[...panel.querySelectorAll('[data-ingredient-note-jump]')];
+    assert.equal(links.length,3);
+    assert.match(links.find(e=>e.dataset.drinkId==='hooo-lawd').textContent,/Original training page 24: 1 oz Borghetti/);
+    ui.click('#supplementalProductResults [data-drink-id="hooo-lawd"]');
+    assert.equal(ui.$('#profileTitle').textContent,'Hooo Lawd');
+    await until(()=>ui.win.document.activeElement.dataset.productNote==='caffe-borghetti');
+    assert.equal(ui.$('#profileIngredientNotes').open,true);
+    ui.click('.profile-back');
+    await until(()=>ui.$('#profileLayer').getAttribute('aria-hidden')==='true');
+    await until(()=>ui.win.document.activeElement.dataset.ingredientNoteJump==='caffe-borghetti');
+    assert.equal(ui.win.document.activeElement.dataset.drinkId,'hooo-lawd');
+    assert.equal(new URL(ui.win.location.href).searchParams.get('q'),'Caffè Borghetti');
+    ui.click('.family-tab[data-family="Wine"]');
+    assert.equal(panel.hidden,true);
+  }finally{ui.close();}
+});
+
+test('supplemental lookup preserves source corpus and rejects obsolete shortcuts during search debounce',async()=>{
+  const ui=await mount('?q=Tempus+Fugit+Cr%C3%A8me+de+Cacao&training=1&trainingField=ingredients');
+  try{
+    const panel=ui.$('#supplementalProductResults');
+    assert.equal(panel.hidden,false);
+    assert.equal(ui.$('#resultCount').textContent,'1 profile');
+    assert.equal(panel.querySelectorAll('[data-ingredient-note-jump]').length,2);
+    panel.querySelector('details').open=true;
+    const stale=panel.querySelector('[data-drink-id="grasshopper"]');
+    const input=ui.$('#searchInput');input.value='Caffè Borghetti';
+    input.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    stale.click();
+    assert.equal(ui.$('#profileLayer').getAttribute('aria-hidden'),'true');
+    assert.equal(panel.querySelectorAll('[data-ingredient-note-jump]').length,3);
+    assert.equal(ui.$('#resultCount').textContent,'0 profiles');
+    const select=ui.$('#trainingFieldSelect');select.value='ice';select.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
+    assert.equal(panel.hidden,true);
+  }finally{ui.close();}
+});
