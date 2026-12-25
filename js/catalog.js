@@ -44,7 +44,12 @@ export const FLAVOR_FILTERS = {
   Spice: /spice|\bpepper(?:s|y|iness|corns?)?\b|cinnamon|clove|ginger|nutmeg|cardamom|chile|\b(?:cassia|turmeric|jalapenos?|saffron)\b/,
   Roast: /cocoa|chocolate|coffee|espresso|mocha|toast|\broast(?:ed|ing)?\b|\bcacao\b/,
   Creamy: /cream|milkshake|silky|velvety|\bbutter\b/,
+  'Sweet notes': /\b(?:sweet(?:ness|ened)?|off dry)\b/,
+  'Dry impressions': /(?:^dry$|\b(?:bone|slightly|fairly|lightly|very|quite|mildly) dry\b|\b(?:and|but|starts|ends) dry(?:$| (?:with|and|impression|finish|close|snap|palate|body|texture)\b)|\bdry (?:and|with|impression|finish|close|snap|palate|body|texture|rounded|bright|crisp)\b)/,
 };
+// These two descriptors describe perceived impressions, never sugar
+// content or a particular formulation; do not change related drink ranks.
+const SENSORY_IMPRESSION_FILTERS=new Set(['Sweet notes','Dry impressions']);
 
 export const REFERENCE_ABV_RANGES=Object.freeze({
   'reference-up-to-15':'Reference ABV ≤15%',
@@ -169,6 +174,18 @@ function noteClaimsFlavor(note,pattern) {
     return true;
   });
 }
+function noteClaimsSensoryImpression(note,pattern,name) {
+  if(typeof note!=='string'||!note.trim())return false;
+  return note.split(/[;.!?]+/).some(clause=>{
+    const text=normalizeText(clause);
+    if(!pattern.test(text)||!noteClaimsFlavor(clause,pattern))return false;
+    // Explicitly refuse uncertainty, commentary on measurements and named
+    // recipe techniques, even if the clause contains a matching word.
+    if(/\b(?:unmeasured|unknown|unconfirmed|unspecified|reviewers differ|require(?:s)? the exact|not (?:a sugar|measured|confirmed|established|documented)|no (?:specific|final|verified)|not (?:sweet|dry)|without (?:sweetness|dryness))\b/.test(text))return false;
+    if(name==='Dry impressions'&&/\b(?:off dry|dry shake|dry shaking|dry wet)\b/.test(text))return false;
+    return true;
+  });
+}
 function indexFlavorNotes(entry,summary) {
   const tasting=entry.tasting || {};
   const rows=[...(tasting.flavor || []).map(note=>({field:'Palate',note})),...(tasting.aroma || []).map(note=>({field:'Aroma',note}))];
@@ -177,6 +194,12 @@ function indexFlavorNotes(entry,summary) {
     // An identity-only reference may remain discoverable by lexical search,
     // but its unresolved tasting text cannot establish a flavor filter match.
     if(summary.label==='Reference needs confirmation')return [name,[]];
+    if(SENSORY_IMPRESSION_FILTERS.has(name)){
+      // Do not infer sweetness from vanilla/aroma, dry taste from dry
+      // juniper or oak, or a drink's sugar concentration from a style.
+      const sensoryRows=[...rows.filter(row=>row.field==='Palate'),...texture];
+      return [name,sensoryRows.filter(row=>noteClaimsSensoryImpression(row.note,pattern,name))];
+    }
     const matches=rows.filter(row=>noteClaimsFlavor(row.note,pattern));
     const evidence=name==='Creamy' ? [...texture.filter(row=>noteClaimsFlavor(row.note,CREAMY_TEXTURE)),...matches] : matches;
     return [name,evidence];
@@ -550,7 +573,10 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
     // Prospective dish counts must ignore just the selected dish, while
     // still requiring the current family/category and every other filter.
     if (!dishMatches && (!navigationCounts?.dishes || !familyMatches || !categoryMatches)) return false;
-    if (state.flavor && !entry._flavors.includes(state.flavor)) return false;
+    const flavorMatches=!state.flavor||entry._flavors.includes(state.flavor);
+    // Predict flavor alternatives while ignoring only the active flavor.
+    // Candidates outside it must not inflate other facet or product counts.
+    if(!flavorMatches&&(!navigationCounts?.flavors||!familyMatches||!categoryMatches||!dishMatches))return false;
     if (state.menu && entry.menu?.status !== state.menu) return false;
     const sectionKeys=(state.menuSection||navigationCounts?.menuSections)?getCocktailMenuSections(entry):[];
     const sectionMatches=!state.menuSection||sectionKeys.includes(state.menuSection);
@@ -561,7 +587,7 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
     if(!strengthMatches&&(!navigationCounts?.strengths||!familyMatches||!categoryMatches||!dishMatches))return false;
     // Separate name results obey all current recipe filters but not the
     // original text query; never add them to the ordinary profile counts.
-    if(navigationCounts?.supplementalCandidates?.get(entry.id)?.some(row=>!state.trainingOnly||(row.trainingLine&&(!field||row.trainingField===field)))&&familyMatches&&categoryMatches&&dishMatches&&strengthMatches&&sectionMatches&&
+    if(navigationCounts?.supplementalCandidates?.get(entry.id)?.some(row=>!state.trainingOnly||(row.trainingLine&&(!field||row.trainingField===field)))&&familyMatches&&categoryMatches&&dishMatches&&strengthMatches&&sectionMatches&&flavorMatches&&
       !tasting&&!state.pendingDish)
       navigationCounts.supplementalEligible?.add(entry.id);
     if (ingredients) {
@@ -569,7 +595,7 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
     } else if (tasting) {
       // Predict the alternatives while ignoring only this stage selection.
       // All other filters, including a selected dish, still apply.
-      if (countStages && familyMatches && categoryMatches && dishMatches && strengthMatches && sectionMatches) {
+      if (countStages && familyMatches && categoryMatches && dishMatches && strengthMatches && sectionMatches && flavorMatches) {
         if (matchesWords(entry._tastingTokens)) add(countStages,'');
         for (const candidate of TASTING_STAGES) if(matchesWords(entry._tastingStageTokens?.[candidate])) add(countStages,candidate);
       }
@@ -582,6 +608,11 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
       const search = state.trainingOnly ? entry._trainingSearch : entry._search;
       if (terms.length && !terms.every((term) => search.includes(term))) return false;
     }
+    if(navigationCounts?.flavors&&familyMatches&&categoryMatches&&dishMatches&&sectionMatches&&strengthMatches){
+      add(navigationCounts.flavors,'');
+      for(const flavor of entry._flavors)add(navigationCounts.flavors,flavor);
+    }
+    if(!flavorMatches)return false;
     if(navigationCounts?.menuSections&&familyMatches&&categoryMatches&&dishMatches&&strengthMatches){
       add(navigationCounts.menuSections,'');
       for(const key of sectionKeys)add(navigationCounts.menuSections,key);
@@ -843,9 +874,10 @@ function relatedContext(a,b) {
   const category=same(a.category,b.category);
   const subtype=same(a.subtype,b.subtype)&&!genericHouse(a);
   const producer=!['Cocktail','Mocktail'].includes(a.family)&&same(a.producer,b.producer);
-  const flavors=a.research?.confidence==='Low'||b.research?.confidence==='Low' ? [] :
-    (a._flavors||[]).filter(theme=>(b._flavors||[]).includes(theme));
-  const union=new Set([...(a._flavors||[]),...(b._flavors||[])]).size;
+  const themes=entry=>(entry._flavors||[]).filter(theme=>!SENSORY_IMPRESSION_FILTERS.has(theme));
+  const aThemes=themes(a),bThemes=themes(b);
+  const flavors=a.research?.confidence==='Low'||b.research?.confidence==='Low' ? [] : aThemes.filter(theme=>bThemes.includes(theme));
+  const union=new Set([...aThemes,...bThemes]).size;
   const otherTerms=recipeFamily(a)?new Set(recordedRecipeTerms(b)):null;
   const ingredientTerms=otherTerms?recordedRecipeTerms(a).filter(term=>otherTerms.has(term)):[];
   return {category,subtype,producer,flavors,ingredientTerms,overlap:union?flavors.length/union:0};

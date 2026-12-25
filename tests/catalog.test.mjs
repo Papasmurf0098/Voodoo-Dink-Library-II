@@ -297,7 +297,7 @@ test('every active flavor match points to exact existing sensory text',async()=>
   }
   // Cycle 78 removes four false memberships; cycle 79 adds six Fruit
   // and one Spice memberships using exact recorded flavor names.
-  assert.deepEqual(counts,{Citrus:143,Fruit:227,Herbal:86,Smoke:26,Spice:196,Roast:105,Creamy:61});
+  assert.deepEqual(counts,{Citrus:143,Fruit:227,Herbal:86,Smoke:26,Spice:196,Roast:105,Creamy:61,'Sweet notes':71,'Dry impressions':22});
 });
 
 test('explicit training field search matches only the selected original source tokens, never names or other fields',async()=>{
