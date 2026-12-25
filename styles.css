@@ -1009,6 +1009,7 @@ body { background-color: var(--obsidian); }
 .compare-reference-scope[aria-pressed="true"]::before, .compare-dish-scope[aria-pressed="true"]::before, .compare-library-scope[aria-pressed="true"]::before { content: "✓ "; }
 
 .service-tasting-reference, .tasting-reference-return { display: block; min-height: 44px; max-width: 100%; overflow-wrap: anywhere; text-align: left; margin-top: .5rem; }
+.service-palate-search, .service-palate-return { display: block; min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: left; margin-top: .5rem; }
 
 .sensory-scope-notice { flex: 1 0 100%; min-width: 0; margin: 0; color: var(--muted); font-size: .8125rem; overflow-wrap: anywhere; }
 
