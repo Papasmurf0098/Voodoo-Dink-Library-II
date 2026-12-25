@@ -694,7 +694,7 @@ body { background-color: var(--obsidian); }
 #groupFeedback { margin: 8px 0 0; }
 
 /* Strength figures are product references, not measured serving values. */
-.strength-sort-note { margin: 0 0 16px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.strength-sort-note { margin: 0 0 16px; font-size: .8125rem; color: var(--muted); line-height: 1.5; overflow-wrap: anywhere; }
 .card-strength { text-align: right; max-width: 58%; min-width: 0; overflow-wrap: anywhere; }
 .card-strength strong, .card-strength small { display: block; }
 .card-strength small { margin-top: 4px; font-size: .6875rem; color: var(--muted); line-height: 1.35; }
@@ -806,7 +806,8 @@ body { background-color: var(--obsidian); }
 .command-search__icon:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; }
 #resultCount { scroll-margin-top: 24px; }
 [data-action="edit-search"] { min-height: 44px; white-space: normal; }
-.search-scope-notice { flex: 1 0 100%; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; color: var(--muted); font-size: 13px; }
+.search-scope-notice { flex: 1 0 100%; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; color: var(--muted); font-size: .8125rem; min-width: 0; overflow-wrap: anywhere; }
+.search-scope-notice > span { min-width: 0; }
 .search-scope-notice[hidden] { display: none; }
 .search-scope-notice .text-button { min-height: 44px; white-space: normal; }
 .search-mode-buttons { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px; width: min(100%, 340px); min-width: 0; }

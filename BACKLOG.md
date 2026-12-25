@@ -1,7 +1,10 @@
 # Voodoo Drink Library · actionable backlog
 
-## Candidate 228–231
-Exact strength discrepancy queue, existing filter count, meaningful card/header text, and direct review from unchecked eligible profile. Verify narrow published scope and queue return with synthetic data.
+## Candidate 232–235
+Precise menu counts and exact excluded title/empty training recovery, no automatic widening or availability inference. Verify actual narrow published flow and text scaling.
+
+## Verified 228–231
+Exact strength discrepancy queue, existing filter count, meaningful card/header text, and direct review from unchecked eligible profile. Actual Beer conflict4/ordinary13 and exact private review/return tested with synthetic cleanup.
 
 ## Verified 226–227
 Direct private Saved Label checks review, exact return and counted locally available membership. Actual narrow private group, exact Return and synthetic cleanup verified.
@@ -12,11 +15,11 @@ Private label-check follow-up group using existing Saved/backup controls. Storag
 ## Verified 222–224
 Direct Training mode and exact prospective count; equal-set comparison scope preservation and efficient membership filtering. Actual narrow comparison and training search/return, 610 tests, CI and Pages verified.
 
-Status: 227 rounds live. See [NEXT_SESSION](NEXT_SESSION.md) for exact checkpoint.
+Status: 231 rounds live. See [NEXT_SESSION](NEXT_SESSION.md) for exact checkpoint.
 
 | Priority | Opportunity | Acceptance / risk |
 |---|---|---|
-| 1 | Exact recorded menu/product ABV conflicts | Four reviewed beer records explicitly differ; make them visible and possible to queue without changing numeric references or claiming venue verification. Preserve ordinary reference counts and omit matching menu/product strengths. |
+| 1 | Precise menu scope recovery | Exact excluded-name and empty training result should allow changing only menu status, preserve original query and field, and not substitute versions. |
 | 2 | Real service workflow audit | Initial three scenarios audited; continue with independently observed friction in training, pairing comparison, menu, exact identity or return after interruption. Fix observed friction only; preserve existing controls, no duplicate menu or dashboard. |
 | 3 | Independently sourced tasting gaps | Review exact standard expression and modern identified sample, only if informative; separate vintage/issue/actual sample date. Recent search returned older 2015/2019 beer reviews merely updated 2025, old Whispering Angel vintages and unclear/marketing wine variants; do not present them as new observations. |
 | 4 | Venue menu scope update | Recheck location-linked actual menu only when genuinely changed or omitted; keep original training/menu conflict separate. No invented proportions, allergens, matching, stock or actual bottle. |
