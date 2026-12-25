@@ -6,7 +6,7 @@ A tasting and service reference for Voodoo Bayou, Palm Beach Gardens. 360 stored
 
 ## Current release
 
-122 development rounds deployed through [PR #47](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/47); 442 automated tests and Node 22/24 CI passed; 13 live assets matched. The exact product-note opening is correctly scrolled and visible, but its keyboard focus still remained on BODY in the narrow Chrome retest despite bounded synthetic-tested recovery; investigate before claiming that issue solved. See [NEXT_SESSION.md](NEXT_SESSION.md).
+128 development rounds deployed through [PR #51](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/51); 450 automated tests, Node 22/24 CI and 13 matched live assets. Live narrow desktop Chrome confirmed dialog focus recovery for ordinary and exact product-note openings, relative text scaling and stacked enlarged comparisons. Native iPhone and VoiceOver remain unverified. See [NEXT_SESSION.md](NEXT_SESSION.md).
 
 ## Find, compare and study
 

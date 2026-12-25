@@ -1,5 +1,17 @@
 # Voodoo Drink Library II · next session
 
+## Candidate cycles 129–131
+
+Baseline450/450. Exact existing menu and original training names verified against retrieved venue menu and original PDF lines: 19 previously missed canonical lookups across 18 profiles now rank first in both library and comparison; exact aliases have source-labelled excerpts; canonical and original training remain distinct. No data edits, no inferred Epsolon or generic variants. Targeted red→green plus synthetic UI (Grey Whale open/return and exact original field) verified. Candidate release `3cf7a64d0f2357f2c33a581b`. Full local check 455/455; deployment pending.
+
+
+## Current verified release · December 24, 22:34 ET
+
+- **128 rounds deployed**, 450/450 full tests, Node22/24 CI51717344976 and Pages51717587342 succeeded, 13 exact live paths. [PR #51](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/51), exact main `7b372ac5ea2ab95da6cb348c17f566ec1eb68ee7`, tree `a6994a40f81094717cf6e252f6eadac5c68e8968`, runtime `cd9054f9a6946f41105a1d5d`. Catalog unchanged 360 stored/359 distinct, 42 dishes, 718 suggestions, 237 original lines, 44 hashes.
+- Cycle128 actual Chrome fixture after worker update/reopen 320×568 root16→32: Refine13→26, dish/flavor/sort16→32, filter labels13→26, switch rows14→28; search16→32; select heights44→64. No measured horizontal overflow, 5 label-covered native checkboxes and 5 raw 34px card-open title boxes (whole-card pseudo-element not measured by probe). This is desktop CSS simulation, not a native iPhone/Dynamic Type or accessibility compliance claim.
+- Modal focus bug actually fixed in 124; original and exact product-note opening focus persists through 400ms, return focus exact. Gray Whale producer note verified in actual profile alongside independent tasting, source links and preserved existing records.
+- Next practical service improvement: verify exact original training spelling “Grey Whale Gin” against canonical Gray Whale Gin, add narrowly scoped exact alias if search currently misses the canonical drink. Preserve original source spelling, canonical ID, catalog bytes and exact references. Check other verified menu/training aliases only where identity is established. Continue meaningful iteration, not repeated audit; no physical-device claims.
+
 ## Cycle 128 candidate · enlarged control text
 
 Actual 320×568 at root16→32: search input16→32 (already good), Refine button13→13, dish/flavor/sort native selects16→16, filter labels13→13, switch rows14→14. Candidate equivalent rem sizes for Refine/general text buttons, labels, native selects, switch rows plus mobile stage tool wrapping and min-width safeguards. At 100% default computed sizes unchanged; at 200% verify controls actually scale, actions remain reachable and no clipping. Native select closed display may ellipsize long values; options remain available. Five raw short catalog-title rectangles at 200 in broad library (34px) correspond to existing whole-card CSS pseudo-element affordance, not newly introduced issue; do not claim actual user hit efficacy until separately verified. Candidate cd9054f9a6946f41105a1d5d, red→green targeted, 450/450 full suite, 44 hashes and unchanged catalog copies.

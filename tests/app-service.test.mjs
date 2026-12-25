@@ -2080,3 +2080,25 @@ test('canonical Gray Whale producer note adds exact botanical context without ch
     assert.match(ui.$('#profileTasting').textContent,/Minty and slightly mineral/);
   }finally{ui.close();}
 });
+
+test('historical menu and training spellings open the canonical profile and keep original-source search separate',async()=>{
+  const ui=await mount('?q=Grey+Whale+Gin');
+  try{
+    const first=ui.$('.catalog-card');
+    assert.equal(first.dataset.cardId,'gray-whale-gin');
+    assert.match(first.querySelector('.card-search-excerpts').textContent,/Original training spelling · p27: Grey Whale Gin/);
+    assert.ok(ui.$('[data-card-id="pimp-chalice"]'));
+    ui.click('[data-card-id="gray-whale-gin"] .card-open');
+    await until(()=>ui.$('#profileTasting')?.textContent.includes('Minty and slightly mineral'));
+    ui.click('.profile-back');
+    await until(()=>ui.$('#profileLayer').getAttribute('aria-hidden')==='true');
+    assert.equal(ui.$('#searchInput').value,'Grey Whale Gin');
+    assert.equal(ui.$('.catalog-card').dataset.cardId,'gray-whale-gin');
+  }finally{ui.close();}
+  const training=await mount('?q=Grey+Whale+Gin&training=1&trainingField=ingredients');
+  try{
+    assert.equal(training.$('.catalog-card').dataset.cardId,'pimp-chalice');
+    assert.equal(training.$('[data-card-id="gray-whale-gin"]'),null);
+    assert.match(training.$('.card-training-match').textContent,/0.75 oz Grey Whale Gin/);
+  }finally{training.close();}
+});

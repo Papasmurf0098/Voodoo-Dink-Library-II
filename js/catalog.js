@@ -92,13 +92,47 @@ export function strengthScopeLabel(strength) {
 
 const CONFIDENCE_RANK = { High: 0, Medium: 1, Low: 2 };
 
+// Navigation aliases for specific, reviewed source spellings. Keep canonical
+// display names, source recipes and reference scope unchanged. Exact ID and
+// name guard against silently inheriting an alias after identity changes.
+// Source: venue menu (https://voodoobayou.com/menu/, 2026-12-24 ET);
+// original Pimp Chalice p27 and Frozen Bourbon Milk Punch p16.
+// Generic/ambiguous expressions (e.g. menu "Epsolon") are not mapped.
+const REVIEWED_NAME_ALIASES = new Map([
+  ['branca-menta',['Branca Menta','Brancamenta','Fernet-Menta','Fernet Mentha']],
+  ['gray-whale-gin',['Gray Whale Gin','Grey Whale Gin']],
+  ['licor-43-original',['Licor 43 Original','Liquor 43']],
+  ['fortunate-son',['Fortunate Son','Fortunare Son']],
+  ['aqua-panna',['Acqua Panna Natural Spring Water','Acqua Pana','Aqua Panna']],
+  ['san-pellegrino',['S.Pellegrino Sparkling Natural Mineral Water','San Pelligrino']],
+  ['st-george-terroir-gin',['St. George Terroir Gin','St George Terrior']],
+  // Explicit menu Silver entries only; point to the existing reviewed
+  // blanco references, never to other expressions or a verified venue pour.
+  ['casamigos-blanco',['Casamigos Blanco','Casamigos Silver']],
+  ['corazon-tequila-blanco',['Corazón Tequila Blanco','Corazon Silver']],
+  ['fortaleza-blanco',['Fortaleza Blanco','Forteleza Silver']],
+  ['siete-leguas-blanco',['Siete Leguas Blanco','Siete Leguas Silver']],
+  ['elit-vodka-by-stoli',['elit Vodka by Stoli','Stoli Elite']],
+  ['fortaleza-reposado',['Fortaleza Reposado','Forteleza Reposado']],
+  ['fortaleza-anejo',['Fortaleza Añejo','Forteleza Añejo']],
+  ['herradura-blanco',['Herradura Blanco','Herrandura Blanco']],
+  ['herradura-reposado',['Herradura Reposado','Herrandura Reposado']],
+  ['herradura-anejo',['Herradura Añejo','Herrandura Añejo']],
+  ['svedka-vodka',['SVEDKA Vodka','Svedke Vodko']],
+]);
+function reviewedNameAliases(entry) {
+  const [name,...aliases]=REVIEWED_NAME_ALIASES.get(entry.id)||[];
+  return name===entry.name?aliases:[];
+}
+
+
 export function normalizeCatalog(payload) {
   const entries = Array.isArray(payload?.entries) ? payload.entries : [];
   const duplicates = entries.filter((entry) => entry.duplicateOf);
   return entries.filter((entry) => !entry.duplicateOf).map((entry, index) => enrichEntry({
     ...entry,
     legacyIds: duplicates.filter((old) => old.duplicateOf === entry.id).map((old) => old.id),
-    aliases: [...(entry.aliases || []), ...duplicates.filter((old) => old.duplicateOf === entry.id).map((old) => old.name), ...(entry.id==='branca-menta'&&entry.name==='Branca Menta'?['Brancamenta','Fernet-Menta']:[])],
+    aliases: [...(entry.aliases || []), ...duplicates.filter((old) => old.duplicateOf === entry.id).map((old) => old.name), ...reviewedNameAliases(entry)],
   }, index));
 }
 
@@ -600,6 +634,20 @@ export function searchMatchContext(entry, query) {
 export function searchMatchExcerpts(entry,query,limit=2) {
   const remaining=new Set(tokenize(query));
   if(!remaining.size||limit<1)return [];
+  // Exact source aliases are stronger explanations than incidental word
+  // matches. Keep the canonical heading and show the source spelling only
+  // for a full alias query, not as a new ingredient or tasting assertion.
+  const exactAlias=reviewedNameAliases(entry).find(alias=>normalizeText(alias)===normalizeText(query));
+  if(exactAlias){
+    const field=({
+      'Grey Whale Gin':'Original training spelling · p27',
+      'Liquor 43':'Menu / original training spelling · p16',
+      'Brancamenta':'Producer spelling',
+      'Aqua Panna':'Historical catalog spelling',
+      'Fernet-Menta':'Menu / original training spelling · p24',
+    })[exactAlias]||'Menu spelling';
+    return [{group:'name / identity',field,line:exactAlias,contextual:false}];
+  }
   const recipe=['Cocktail','Mocktail'].includes(entry.family);
   const summaryLabel=entry._previewLabel||tastingSummary(entry).label;
   const unresolved=summaryLabel==='Reference needs confirmation';
