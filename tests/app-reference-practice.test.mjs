@@ -34,7 +34,7 @@ test('additional and primary tasting practice retain distinct paused checkpoints
  const ui=await mount(url);let refName,refAnswer,stored;
  try{
   ui.click(start);ui.click(reveal);refName=ui.$('#studyQuestion').textContent;refAnswer=ui.$('#studyAnswer').textContent;ui.click(pause);
-  select(ui,'');assert.equal(ui.$(start).textContent,'Study selection');assert.equal(ui.$(start).disabled,false);
+  select(ui,'');assert.equal(ui.$(start).textContent,'Study selection (1)');assert.equal(ui.$(start).disabled,false);
   ui.click(start);ui.click(reveal);assert.match(ui.$('#studyTitle').textContent,/Study selection/);assert.notEqual(ui.$('#studyAnswer').textContent,refAnswer);ui.click(pause);
   assert.match(ui.$(start).textContent,/Resume tasting/);
   select(ui,'Additional references');assert.match(ui.$(start).textContent,/Resume additional references/);

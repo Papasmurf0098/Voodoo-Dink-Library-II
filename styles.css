@@ -704,7 +704,7 @@ body { background-color: var(--obsidian); }
   .profile-hero__strength strong, .profile-hero__strength small { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 }
 @media (max-width: 380px) {
-  .profile-hero h1 { font-size: clamp(1.875rem, 8.5vw, 2.25rem); }
+  .profile-hero h1 { font-size: clamp(1.5rem, 8.5vw, 2rem); }
 }
 
 .training-build { margin: 16px 0 24px; padding: 16px 20px; border: 1px solid var(--glass-line); border-radius: 18px; background: var(--glass); overflow-wrap: anywhere; }

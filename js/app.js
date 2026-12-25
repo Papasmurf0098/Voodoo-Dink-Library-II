@@ -1897,7 +1897,7 @@ function refreshStudyLabels() {
     const primaryStage=mode==='tasting'?primaryStudyStage():'';
     const referenceStage=mode==='reference'&&state.tastingStage!==ADDITIONAL_TASTING_SCOPE?state.tastingStage.toLowerCase():'';
     const focusStage=primaryStage?primaryStage.toLowerCase():referenceStage;
-    const label=focusStage?(matching?`Resume ${focusStage} (${position})`:`Study ${focusStage} (${available.count})`):matching ? `${resume} (${position})` : mode==='tasting'?start:`${start} (${available.count})`;
+    const label=focusStage?(matching?`Resume ${focusStage} (${position})`:`Study ${focusStage} (${available.count})`):matching ? `${resume} (${position})` : `${start} (${available.count})`;
     if(button.textContent!==label)button.textContent=label;
   }
 }
@@ -2060,7 +2060,7 @@ function continueStudy(reviewOnly=false) {
 function studyActionsMarkup() {
   const {revealed,index,cards}=studyRound;
   return `<div class="study-actions">${revealed ? '' : '<button class="button button--primary" data-action="study-reveal">Reveal answer</button>'}
-    <button class="text-button" data-action="study-next">${revealed ? (index+1===cards.length?'Finish':'Next card') : 'Skip card'}</button>
+    <button class="text-button" data-action="study-next">${revealed ? (index+1===cards.length?(studyRound.remaining.length||studyRound.revisit.length?'Finish round':'Finish'):'Next card') : 'Skip card'}</button>
     ${revealed?'<button class="text-button" data-action="study-mark" title="Set this card aside and continue">Review again later</button>':''}
     ${revealed&&!['style','terms','products'].includes(studyRound.mode)?'<button type="button" class="text-button" data-action="study-open-profile">' + (studyRound.mode==='reference'?'Inspect tasting reference':'Inspect full profile') + '</button>':''}</div>`;
 }

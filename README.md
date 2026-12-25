@@ -4,13 +4,11 @@
 
 A tasting and service reference for Voodoo Bayou, Palm Beach Gardens. 360 stored beverage records (359 distinct profiles), 56 active menu dishes, 774 editorial drink/dish suggestions, and 25 readable original training sheets containing 237 exact transcribed source lines. Menu listings and producer references are educational records, not confirmation of current stock, actual pours, recipes, vintages, or allergy status.
 
-## Candidate rounds 212–214
-
-Separate bounded checkpoints for each primary and additional tasting stage, clear stage-specific practice controls, and exact legacy recovery. Full validation pending.
+## Candidate rounds 215–218
+Exact ordinary study count and round completion controls, more readable narrow profile titles, and lossless development-history consolidation. Final verification pending.
 
 ## Current release
-
-211 development rounds deployed through [PR #73](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/73); 593 tests in New York and UTC, Node 22/24 CI and 17 exact public assets. 56 listed menu dishes, 774 editorial suggestions, 73 additional tasting references including 10 wines, 25 original training sheets and 46 style questions. Primary tasting practice follows an explicitly selected stage, independent reviews retain exact sample and stage boundaries, and additive review waves preserve the existing session. Actual 320×568/200% desktop flow and Veuve Rosé/Moët comparison verified; physical iPhone, VoiceOver, native touch, installed disconnection and venue bottle identity remain unverified. See [NEXT_SESSION.md](NEXT_SESSION.md).
+214 development rounds deployed through [PR #74](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/74); 599 tests in New York and UTC, Node 22/24 CI and 17 exact public assets. 56 listed dishes, 774 editorial suggestions, 73 additional tasting references including 10 wines, 25 original training sheets and 46 style questions. Eight independent primary/additional tasting-stage sessions keep their progress when changing stages, and legacy checkpoints retain exact source boundaries. Actual 320×568/200% desktop stage switch, reload and independent ending verified; physical iPhone, VoiceOver, native touch, installed disconnection and venue bottle identity remain unverified. See [NEXT_SESSION.md](NEXT_SESSION.md).
 
 ## Find, compare and study
 
