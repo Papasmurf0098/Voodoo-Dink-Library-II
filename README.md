@@ -4,13 +4,13 @@
 
 A tasting and service reference for Voodoo Bayou, Palm Beach Gardens. 360 stored beverage records (359 distinct profiles), 56 active menu dishes, 774 editorial drink/dish suggestions, and 25 readable original training sheets containing 237 exact transcribed source lines. Menu listings and producer references are educational records, not confirmation of current stock, actual pours, recipes, vintages, or allergy status.
 
-## Candidate rounds 208–209
+## Candidate rounds 210–211
 
-Primary-stage focused recall, exact answer/source checkpoint scope and legacy general palate practice preserved. Full verification pending.
+Five new exact independent wine sample observations and additive recovery through all six source waves; 73 separate references, with 10 wines. Final tests pending.
 
 ## Current release
 
-207 development rounds deployed through [PR #71](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/71); 585 tests in New York and UTC, Node 22/24 CI and 17 exact public assets. 56 listed menu dishes, 774 editorial suggestions, 68 additional tasting references, 25 original training sheets and 46 style questions. The existing Refine checkbox predicts independent-reference matches, the search identifies the evidence corpus and primary profile leads with palate or chosen tasting stage. Actual 320×568/200% desktop UI verified; physical iPhone, VoiceOver, native touch, offline installed disconnection and venue bottle identity remain unverified. See [NEXT_SESSION.md](NEXT_SESSION.md).
+209 development rounds deployed through [PR #72](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/72); 590 tests in New York and UTC, Node 22/24 CI and 17 exact public assets. 56 listed menu dishes, 774 editorial suggestions, 68 additional tasting references, 25 original training sheets and 46 style questions. Primary tasting practice follows an explicitly selected stage, with exact source-aware pause/reload recovery and original palate practice retained. Actual 320×568/200% desktop flow verified; physical iPhone, VoiceOver, native touch, installed disconnection and venue bottle identity remain unverified. See [NEXT_SESSION.md](NEXT_SESSION.md).
 
 ## Find, compare and study
 

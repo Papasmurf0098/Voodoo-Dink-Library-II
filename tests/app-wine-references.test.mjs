@@ -23,14 +23,14 @@ test('five exact wine samples separate vintage from review date and preserve una
  }
  const normalized=normalizeCatalog({entries:es});
  const scope={family:'Wine',category:'All',scope:'all',query:'',favorites:new Set(),recent:[],confidence:'All',dish:'',flavor:'',menu:'',tastingOnly:true};
- for(const [stage,count] of [['Additional references',5],['Additional aroma',3],['Additional palate / texture',5],['Additional finish',3]])assert.equal(filterCatalog(normalized,{...scope,tastingStage:stage}).length,count,stage);
+ for(const [stage,count] of [['Additional references',10],['Additional aroma',8],['Additional palate / texture',10],['Additional finish',5]])assert.equal(filterCatalog(normalized,{...scope,tastingStage:stage}).length,count,stage);
  const p=normalized.find(e=>e.id==='perrier-jouet');assert.deepEqual(tastingMatchLines(p,'','Additional aroma'),[]);assert.deepEqual(tastingMatchLines(p,'','Additional finish'),[]);
 });
 test('wine-specific independent practice and comparison preserve exact vintage and missing finish',async()=>{
  const ui=await mount('?family=Wine&tasting=1&tastingStage=Additional+finish');
  try{
-  assert.equal(ui.$('#resultCount').textContent,'3 profiles');
-  assert.equal(ui.$('[data-action="study-start"]').textContent,'Study additional references (3)');
+  assert.equal(ui.$('#resultCount').textContent,'5 profiles');
+  assert.equal(ui.$('[data-action="study-start"]').textContent,'Study additional references (5)');
   ui.click('[data-drink-id="kim-crawford"]');await until(()=>ui.win.document.activeElement?.id==='profileIndependentTasting');
   assert.match(ui.$('#profileIndependentTasting').textContent,/2024 vintage.*September 11, 2025.*13.5%/s);
   assert.match(ui.$('#profileIndependentTasting').textContent,/not confirmation of the current venue bottle/i);
