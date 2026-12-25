@@ -1,7 +1,10 @@
 # Voodoo Drink Library · actionable backlog
 
-## Candidate 238–239
-Six rum sample references and immutable legacy roster. Complete tests/CI/Pages and verify stage search, market strength separation, and retained source data.
+## Candidate 240–242
+Counted native dish selection, counted narrow zero-result recovery, same-tab open lookup checkpoint. Complete tests/CI/Pages, inspect actual narrow service workflow and reload.
+
+## Verified 238–239
+Six rum sample references and immutable legacy roster. NY/UTC, CI and Pages asset checks passed. Desktop source lookup still to be verified.
 
 ## Verified 236–237
 Six source-specific core-bourbon references and exact legacy/modern queue preservation. Exact sample scopes, tests, Pages and actual source lookup verified.
@@ -21,7 +24,7 @@ Private label-check follow-up group using existing Saved/backup controls. Storag
 ## Verified 222–224
 Direct Training mode and exact prospective count; equal-set comparison scope preservation and efficient membership filtering. Actual narrow comparison and training search/return, 610 tests, CI and Pages verified.
 
-Status: 237 rounds live. See [NEXT_SESSION](NEXT_SESSION.md) for exact checkpoint.
+Status: 239 rounds live. See [NEXT_SESSION](NEXT_SESSION.md) for exact checkpoint.
 
 | Priority | Opportunity | Acceptance / risk |
 |---|---|---|

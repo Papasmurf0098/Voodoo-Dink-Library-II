@@ -110,3 +110,143 @@ test('menu group plural lookups find exact separate Benedict and Po Boy records 
  assert.deepEqual(ids('fish'),['redfish']);
  assert.deepEqual(ids('ham'),[]);
 });
+
+test('native dish choices predict replacement counts and keep current selection through query changes',async()=>{
+ const ui=await mount('?dish=roast-chicken&family=Wine');
+ try{
+  const select=ui.$('#dishSelect');
+  const option=id=>[...select.options].find(o=>o.value===id);
+  const selected=option('roast-chicken');
+  assert.equal(select.value,'roast-chicken');
+  assert.match(selected.textContent,new RegExp('\\('+parseInt(ui.$('#resultCount').textContent,10)+'\\)$'));
+  assert.match(option('bacon-benedict').textContent,/Bacon Benedict · Brunch \(2\)$/);
+  assert.match(option('crawfish-benedict').textContent,/Crawfish Benedict · Brunch \(0\)$/);
+  const total=Number(option('').textContent.match(/\((\d+)\)$/)[1]);
+  assert.ok(total>2);
+  select.value='bacon-benedict';select.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
+  assert.equal(ui.$('#resultCount').textContent,'2 profiles');assert.equal(select.value,'bacon-benedict');
+  const query=ui.$('#searchInput');query.value='not-a-drink';query.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+  assert.equal(option('bacon-benedict').textContent,'Bacon Benedict · Brunch');
+  assert.equal(option('').textContent,'Any dish');
+  await until(()=>option('bacon-benedict').textContent.endsWith('(0)'));
+  assert.equal(select.value,'bacon-benedict');assert.equal(ui.$('#resultCount').textContent,'0 profiles');
+  query.value='';query.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+  await until(()=>option('bacon-benedict').textContent.endsWith('(2)'));
+  select.value='';select.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
+  assert.equal(parseInt(ui.$('#resultCount').textContent,10),total);
+  assert.equal(select.value,'');assert.equal(new URL(ui.win.location.href).searchParams.get('family'),'Wine');
+ }finally{ui.close();}
+});
+
+test('unavailable food suppresses dish counts until retained dish has actually loaded',async()=>{
+ let blocked=true;
+ const ui=await mount('?dish=roast-chicken&family=Wine',{fetch:async path=>path.includes('food')&&blocked?new Response('',{status:503}):new Response(readFileSync(new URL(path,root),'utf8'))});
+ try{
+  await until(()=>ui.$('[data-action="retry-food"]').disabled===false);
+  assert.equal(ui.$('#dishSelect').disabled,true);assert.equal(ui.$('#dishSelect option').textContent,'Any dish');
+  blocked=false;ui.click('[data-action="retry-food"]');
+  await until(()=>ui.$('#dishSelect').disabled===false);
+  assert.equal(ui.$('#dishSelect').value,'roast-chicken');
+  assert.ok(ui.$('#dishSelect option[value="roast-chicken"]').textContent.endsWith('('+parseInt(ui.$('#resultCount').textContent,10)+')'));
+ }finally{ui.close();}
+});
+
+test('zero pairing result offers exact narrow dish-only recovery before broadening other drink filters',async()=>{
+ const ui=await mount('?dish=crawfish-benedict&family=Wine&q=rose');
+ try{
+  assert.equal(ui.$('#resultCount').textContent,'0 profiles');
+  const button=ui.$('[data-action="clear-dish-only"]');
+  const total=Number(ui.$('#dishSelect option[value=""]').textContent.match(/\((\d+)\)$/)[1]);
+  assert.ok(total>0);
+  assert.match(button.textContent,new RegExp('Clear dish only \\('+total+'\\)'));
+  const broader=ui.$('.empty-state [data-action="browse-dish-all"]');
+  assert.match(broader.textContent,/Browse all reviewed drinks for this dish \(3\)/);
+  ui.click('[data-action="clear-dish-only"]');
+  assert.equal(parseInt(ui.$('#resultCount').textContent,10),total);
+  assert.equal(ui.$('#searchInput').value,'rose');assert.equal(ui.$('#dishSelect').value,'');
+  assert.equal(new URL(ui.win.location.href).searchParams.get('family'),'Wine');
+  assert.equal(ui.win.document.activeElement,ui.$('#resultCount'));
+ }finally{ui.close();}
+});
+
+test('dish-only recovery never promises stale counts or silently clears unrelated restrictions',async()=>{
+ const ui=await mount('?dish=crawfish-benedict&family=Wine&q=rose');
+ try{
+  const button=ui.$('[data-action="clear-dish-only"]');assert.ok(button);
+  const input=ui.$('#searchInput');input.value='not-a-drink';input.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+  assert.equal(button.hidden,true);
+  button.click();
+  await until(()=>!ui.$('[data-action="clear-dish-only"]'));
+  assert.equal(ui.$('#dishSelect').value,'crawfish-benedict');assert.equal(ui.$('#searchInput').value,'not-a-drink');
+  assert.equal(new URL(ui.win.location.href).searchParams.get('family'),'Wine');
+ }finally{ui.close();}
+});
+
+test('open dish lookup restores search service matching preference and expanded rows on same-tab reload',async()=>{
+ const route='?family=Wine';let checkpoint;
+ const ui=await mount(route);
+ try{
+  ui.click('#dishLookup summary');await until(()=>ui.$('#dishLookupResults').children.length===8);
+  const field=ui.$('#dishLookupInput'),service=ui.$('#dishServiceSelect');
+  field.value='';field.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+  service.value='Dinner';service.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
+  ui.click('#dishMatchesOnly');ui.click('[data-action="dish-lookup-more"]');
+  assert.equal(ui.$('#dishLookupResults').children.length,16);
+  ui.win.scrollTo({top:1600});
+  ui.win.dispatchEvent(new ui.win.Event('pagehide'));
+  checkpoint=JSON.parse(JSON.stringify(ui.win.history.state));
+  assert.equal(ui.win.location.search,route);
+  assert.equal(ui.win.localStorage.length,0,'lookup is not a persistent preference');
+ }finally{ui.close();}
+ const reload=await mount(route,{initialHistory:checkpoint});
+ try{
+  await until(()=>reload.$('#dishLookupResults').children.length===16);
+  assert.equal(reload.$('#dishLookup').open,true);
+  assert.equal(reload.$('#dishServiceSelect').value,'Dinner');
+  assert.equal(reload.$('#dishMatchesOnly').checked,true);
+  assert.equal(reload.win.scrollY,1600);
+  assert.equal(reload.win.document.activeElement,reload.win.document.body,'reload must not activate the keyboard');
+  const field=reload.$('#dishLookupInput');field.value='oyster';field.dispatchEvent(new reload.win.Event('input',{bubbles:true}));
+  reload.win.dispatchEvent(new reload.win.Event('pagehide'));
+  checkpoint=JSON.parse(JSON.stringify(reload.win.history.state));
+ }finally{reload.close();}
+ const second=await mount(route,{initialHistory:checkpoint});
+ try{
+  assert.equal(second.$('#dishLookupInput').value,'oyster');
+  assert.equal(second.$('#dishServiceSelect').value,'Dinner');
+  assert.equal(second.$('#dishMatchesOnly').checked,true);
+  assert.equal(second.win.location.search,route);
+  second.click('#dishLookup summary');second.win.dispatchEvent(new second.win.Event('pagehide'));
+  checkpoint=JSON.parse(JSON.stringify(second.win.history.state));
+ }finally{second.close();}
+ const closed=await mount(route,{initialHistory:checkpoint});
+ try{assert.equal(closed.$('#dishLookup').open,false);}finally{closed.close();}
+});
+
+test('malformed or unrelated dish lookup checkpoint cannot change fresh link or steal focus',async()=>{
+ const incoming={voodoo:{collectionCheckpoint:true,scrollY:0,dishLookup:{route:'/library/?family=Wine',query:'oyster',service:'not a service',only:true,visible:Infinity}}};
+ const ui=await mount('?family=Whiskey',{initialHistory:incoming});
+ try{assert.equal(ui.$('#dishLookup').open,false);assert.equal(ui.$('#dishLookupInput').value,'');assert.equal(ui.$('#dishServiceSelect').value,'');}finally{ui.close();}
+});
+
+test('validated lookup checkpoint remains dormant while food menu is unavailable and restores after retry',async()=>{
+ const route='?family=Wine',saved={route:'/library/'+route,query:'benedict',service:'Brunch',only:true,visible:8};
+ const initialHistory={voodoo:{collectionCheckpoint:true,scrollY:0,dishLookup:saved}};
+ let blocked=true;
+ const ui=await mount(route,{initialHistory,fetch:async path=>path.includes('food')&&blocked?new Response('',{status:503}):new Response(readFileSync(new URL(path,root),'utf8'))});
+ try{
+  await until(()=>ui.$('[data-action="retry-food"]').disabled===false);
+  assert.equal(ui.$('#dishLookup').hidden,true);
+  ui.win.dispatchEvent(new ui.win.Event('pagehide'));
+  assert.deepEqual(ui.win.history.state.voodoo.dishLookup,saved);
+  blocked=false;ui.click('[data-action="retry-food"]');ui.$('#searchInput').focus();
+  await until(()=>!ui.$('#dishLookup').hidden);
+  assert.equal(ui.$('#dishLookup').open,true);
+  assert.equal(ui.$('#dishLookupInput').value,'benedict');
+  assert.equal(ui.$('#dishServiceSelect').value,'Brunch');
+  assert.equal(ui.$('#dishMatchesOnly').checked,true);
+  assert.equal(ui.$('#dishLookupResults').children.length,1);
+  assert.equal(ui.$('#dishLookupResults').children[0].dataset.dish,'bacon-benedict');
+  assert.equal(ui.win.document.activeElement,ui.$('#searchInput'));
+ }finally{ui.close();}
+});
