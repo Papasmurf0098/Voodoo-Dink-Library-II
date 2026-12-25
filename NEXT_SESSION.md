@@ -1,12 +1,34 @@
 # Voodoo Drink Library II · next session
 
-## Candidate cycle 166 · enlarged-text selection shrink
+## Candidate cycle 172 · natural body wording in exact additional notes
+With same 33 references, before: full body 3 results, full bodied 4, body7/bodied4; after: full body/bodied/weight each identical 11; medium forms identical12; all body forms19; eight Whiskey full/medium-to-full sample references. Explicit body/weight/bodied alias only in affirmative Texture / palate source lines; no inference, source wording unchanged; separate scope note explains equivalence. Two targeted red→green, full 524/524 passed; publication pending.
+
+## Candidate cycle 171 · direct additional reference browsing
+Existing Refine drawer now offers Additional tasting references, so the user can browse/study without entering a dummy search word. Explicit scope switch preserves query/family/dish/flavor/sort/Saved and syncs when selecting other tasting stages; training mode and additional references mutually exclusive. Synthetic Whiskey 172→10, ten reference practice cards, uncheck 172; targets red→green, full 522/522 passed; publication pending.
+
+## Candidate cycle 170 · explicit primary flavor filter scope
+When Additional references search combines with any flavor facet, the existing accessible selection note clarifies the flavor facet matches primary profile notes, not the separate review; card excerpt labels primary. Sweet/dry caveat retained when relevant and hidden otherwise. Exact result/ingredient/strength and other facets unchanged. Two targets red→green, full 520/520 passed; publication pending.
+
+## Candidate cycle 169 · scope-aware Discover
+Actual release166 320×568/200% chicory ginger nuts Additional scope 1 Appleton; Discover opened header (y302), reference y4758. Collection random action now opens exact matching ingredient, primary tasting or additional note when explicit corpus is active, preserving random selection, route and return focus. Keyboard pending query ginseng resolves PiggyBack before opening. Two tests red→green, full 518/518 passed; publication pending.
+
+## Candidate cycle 168 · further five standard whiskey samples
+Belle Meade Classic, Rittenhouse 100-proof, WhistlePig standard PiggyBack 6, 10 and 15 added separately. Explicit 10-year small-batch blended sample; private-barrel Old World 12-year excluded. 33 exact references total, 10 Whiskey, 33 unique practice cards in 10/10/10/3. Seven targets green; full 516/516 passed; publication pending.
+
+
+## Candidate cycle 167 · first whiskey independent reference batch
+Five exact body/finish notes for Evan Williams Black Label/1783/BiB, Bernheim Original 7-year and Pikesville rye. Family-aware exact identity guard; 23→28 independently sourced references, no primary catalog, strength or flavor changes. Seven targeted checks including 28 unique recall cards and new Whiskey search/compare green; full 514/514 passed; publication pending.
+
+
+PR63 round166 LIVE: main f986e0a19be6e4904bae8ba651b368335c256df4 exact tree 48c26e3d056aa63638419131337469e2061c6857 runtime 244e72a29962bb859b017682; 512/512 tests, CI 51736328289 Node22/24 and Pages 51736587494 build/deploy/report success, 15 public paths exact. Actual same 320×568/200% Appleton revealed practice now library-stage scroll/client 271/271 (was434/271), result-bar247/247 (was422/247), label247/247 (was422), select245/245 (was420) and 64px height, answer visible, zero measured overflows or effective short targets. Native phone/VoiceOver/touch unverified.
+
+## Deployed cycle 166 · enlarged-text selection shrink
 
 PR62 rounds 161–165 deployed main 241448530846b542103086365508f91ba5d6c36a, exact tree 5f36ec4d258360f12406a75476841817611b99b2, runtime 47bd60c69b03e1a82e16223b; 511/511 local, CI 51735311172 Node22/24 success, Pages 51735510337 build/deploy/report success, 15 public paths match exact bytes. All 359 related rankings/reasons, nine flavor facets, both catalog JSONs unchanged.
 
 Actual release165, 320×568 desktop CSS viewport at 200% root text: chicory ginger nuts primary 0→1 additional Appleton, exact Jan 19 2024 43% sample finish excerpt, profile note focus top133. Appleton/Santa Teresa comparison 2 references, section y3876→133 and reciprocal focus return; zero measured issues in comparison. Practice single Appleton answer, Inspect tasting reference focus top183 and exact return to revealed card, Pause offers resume 1/1. Enlarged-text study result-bar overflow observed: result bar 247px client, 422px scroll; tasting label 422px and native select 420px client, library stage 271px client vs434px scroll. Study panel itself fit 245px. Root cause auto minimum intrinsic option width and non-shrinking flex label, not the answer. Cycle166 bounds label and select, retains 44px height and measures label explicitly.
 
-Targeted layout test red→green (25/25 layout checks); full 512/512 passed; publication pending. No native phone, VoiceOver or touch claims.
+Targeted layout test red→green (25/25 layout checks); full 512/512 passed and deployed. No native phone, VoiceOver or touch claims.
 
 
 ## Deployed cycle 165 · additional tasting recall

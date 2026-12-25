@@ -1,5 +1,12 @@
 # Voodoo Dink Library · improvement backlog
 
+## Next opportunities after cycles 161–166
+
+- Further exact stage gaps where genuinely suitable sources exist (e.g. standard PATRÓN/Herradura, rum/whiskey body, not alternate expressions); Don Julio 1942 old review and SKYY formulation remain unresolved. No whole-audit restart.
+- Practical service scenario review at narrow normal and enlarged text, focusing only on observed workflow friction, exact source retrieval or material reliability.
+- Reassess diminishing returns; compare, additional tasting search and separate practice now integrated, no need for duplicate dashboards.
+
+
 ## Next opportunities after cycles 158–160
 
 | Priority | Candidate | Evidence and acceptance | Guardrails |

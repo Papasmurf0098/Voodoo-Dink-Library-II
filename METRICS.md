@@ -1,12 +1,34 @@
 # Voodoo Drink Library · measured development scorecard
 
-## Candidate cycle 166 · enlarged-text selection shrink
+## Candidate cycle 172 · body wording search
+Same 33 references, synthetic full body 3→11, full bodied 4→11, medium body 5→12, medium bodied 0→12. Identical results and ranking across body/bodied/weight aliases; 19 explicit weight/body references only. Eight Whiskey matches for full body incl exact PiggyBack full-weight excerpt. No primary corpus changes or implied measured body. Differential check against release166: all 648 legacy search/filter/ranking combinations (including body wording), all 359 related rankings and explanation strings, and nine flavor facets identical.
+
+## Candidate cycle 171 · discover additional notes without typing
+Existing Refine opens one new source-mode toggle, no separate screen; 172 Whiskey results to 10 exact reference entries, Study additional references (10) without query. Prior family/sort, source-stage and training switching preserved. Two target tests green.
+
+## Candidate cycle 170 · combined-corpus scope clarity
+Chicory/ginger/nuts plus Roast remains exactly one Appleton; Limestone plus Dry impressions remains one Evan 1783, no match on Roast. One combined selector notice, same exact source excerpts/counts, accessible description and hide on clear. Targeted checks green.
+
+## Candidate cycle 169 · discovery source detour
+Actual release166 selected additional reference Appleton was y4758; profile title y302 after Discover (4456px gap). Single existing action now opens selected source directly just like result cards; no new control. Targeted tests show three scopes plus pending keyboard query, exact return; actual after pending.
+
+## Candidate cycle 168 · further exact texture coverage
+28→33 independent references, now ten Whiskey references without altering catalog or ABV. Seven targeted checks incl exact source, 33 unique bounded cards, search ginseng→PiggyBack and compare standard 10-year separate sample scope. No private barrel mapping.
+
+
+## Candidate cycle 167 · source-scoped whiskey textures
+Five formerly unestablished body fields now have separately scoped independent review observations. Baseline 512/512; targets 7/7 incl 28 cards in 10/10/8 bounded batches, exact sample scope, primary/venue retained. No new catalog IDs or negative-note claims.
+
+
+PR63 round166 LIVE: main f986e0a19be6e4904bae8ba651b368335c256df4 exact tree 48c26e3d056aa63638419131337469e2061c6857 runtime 244e72a29962bb859b017682; 512/512 tests, CI 51736328289 Node22/24 and Pages 51736587494 build/deploy/report success, 15 public paths exact. Actual same 320×568/200% Appleton revealed practice now library-stage scroll/client 271/271 (was434/271), result-bar247/247 (was422/247), label247/247 (was422), select245/245 (was420) and 64px height, answer visible, zero measured overflows or effective short targets. Native phone/VoiceOver/touch unverified.
+
+## Deployed cycle 166 · enlarged-text selection shrink
 
 PR62 rounds 161–165 deployed main 241448530846b542103086365508f91ba5d6c36a, exact tree 5f36ec4d258360f12406a75476841817611b99b2, runtime 47bd60c69b03e1a82e16223b; 511/511 local, CI 51735311172 Node22/24 success, Pages 51735510337 build/deploy/report success, 15 public paths match exact bytes. All 359 related rankings/reasons, nine flavor facets, both catalog JSONs unchanged.
 
 Actual release165, 320×568 desktop CSS viewport at 200% root text: chicory ginger nuts primary 0→1 additional Appleton, exact Jan 19 2024 43% sample finish excerpt, profile note focus top133. Appleton/Santa Teresa comparison 2 references, section y3876→133 and reciprocal focus return; zero measured issues in comparison. Practice single Appleton answer, Inspect tasting reference focus top183 and exact return to revealed card, Pause offers resume 1/1. Enlarged-text study result-bar overflow observed: result bar 247px client, 422px scroll; tasting label 422px and native select 420px client, library stage 271px client vs434px scroll. Study panel itself fit 245px. Root cause auto minimum intrinsic option width and non-shrinking flex label, not the answer. Cycle166 bounds label and select, retains 44px height and measures label explicitly.
 
-Targeted layout test red→green (25/25 layout checks); full 512/512 passed; publication pending. No native phone, VoiceOver or touch claims.
+Targeted layout test red→green (25/25 layout checks); full 512/512 passed and deployed. No native phone, VoiceOver or touch claims.
 
 
 ## Deployed cycle 165 · exact independent reference practice

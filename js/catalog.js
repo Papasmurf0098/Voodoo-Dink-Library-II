@@ -335,7 +335,13 @@ export function enrichEntry(entry, index = 0) {
   const flavorMatches=indexFlavorNotes(entry,preview);
   const tastingRows=indexTastingWords(entry,preview);
   const reference=getIndependentTastingReference(entry);
-  const additionalRows=indexAffirmativeTastingRows((reference?.rows||[]).map(({stage,line})=>({field:stage,line})));
+  const additionalRows=indexAffirmativeTastingRows((reference?.rows||[]).map(({stage,line})=>({field:stage,line}))).map(row=>{
+    // These are literal alternative words for an explicitly stated body or
+    // weight in this source stage, not a new sensory or ingredient claim.
+    const bodyWords=['body','bodied','weight'];
+    return row.field==='Texture / palate'&&row.tokens.some(token=>bodyWords.includes(token))
+      ? {...row,tokens:[...new Set([...row.tokens,...bodyWords])]} : row;
+  });
   return {
     ...entry,
     _index: index,
