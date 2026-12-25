@@ -2102,3 +2102,76 @@ test('historical menu and training spellings open the canonical profile and keep
     assert.match(training.$('.card-training-match').textContent,/0.75 oz Grey Whale Gin/);
   }finally{training.close();}
 });
+
+test('original mapped library products are directly actionable on the exact ingredient line, without a duplicate list',async()=>{
+  const ui=await mount('?drink=pimp-chalice');
+  try{
+    const training=ui.$('#profileTraining');training.open=true;
+    const lines=[...training.querySelectorAll('[data-training-field="ingredients"] li')];
+    const grey=lines.find(li=>li.textContent==='0.75 oz Grey Whale Gin');
+    assert.ok(grey,'original line remains byte-for-byte readable');
+    const direct=grey.querySelector('.ingredient-reference-link[data-drink-id="gray-whale-gin"]');
+    assert.ok(direct,'exact original line itself opens the library product');
+    assert.equal(direct.dataset.referenceSource,'training');
+    assert.match(direct.getAttribute('aria-label'),/Gray Whale Gin.*original training ingredient reference/);
+    assert.equal(training.querySelectorAll('.ingredient-reference-link[data-drink-id="gray-whale-gin"]').length,1);
+    assert.equal(training.querySelectorAll('[data-training-field="ingredients"] .ingredient-reference-link').length,2);
+    assert.match(training.querySelector('[data-training-field="ingredients"]').textContent,/separate library references/i);
+    ui.$('.profile-scroll').scrollTop=640;direct.focus();direct.click();
+    assert.equal(ui.$('#profileTitle').textContent,'Gray Whale Gin');
+    ui.click('[data-action="previous-profile"]');
+    await until(()=>ui.$('#profileTitle').textContent==='Pimp Chalice');
+    await until(()=>ui.win.document.activeElement.dataset.drinkId==='gray-whale-gin');
+    assert.equal(ui.win.document.activeElement.closest('li').textContent,'0.75 oz Grey Whale Gin');
+    assert.equal(ui.$('#profileTraining').open,true);
+    assert.equal(ui.$('.profile-scroll').scrollTop,640);
+  }finally{ui.close();}
+});
+
+test('every mapped supplemental ingredient is actionable at its original line and opens the exact note',async()=>{
+  const ui=await mount('?drink=espresso-old-fashioned');
+  try{
+    ui.$('#profileTraining').open=true;
+    const ingredients=ui.$('#profileTraining [data-training-field="ingredients"]');
+    const {getBuildSheet}=await import('../js/build-sheets.js');
+    const sheet=getBuildSheet({id:'espresso-old-fashioned',family:'Cocktail'});
+    assert.deepEqual([...ingredients.querySelectorAll('li')].map(li=>li.textContent),sheet.text.ingredients);
+    for(const [line,product] of [['.5 oz Hoodoo Chicory Liqueur','hoodoo-chicory'],['3 Drops Regans Orange Bitters','regans-orange-bitters']]){
+      const row=[...ingredients.querySelectorAll('li')].find(li=>li.textContent===line);
+      const direct=row.querySelector('button[data-profile-section="profileIngredientNotes"][data-profile-note="'+product+'"]');
+      assert.ok(direct,line);
+      direct.focus();direct.click();
+      const note=ui.$('[data-product-note="'+product+'"]');
+      await until(()=>ui.win.document.activeElement===note);
+      assert.equal(ui.$('#profileIngredientNotes').open,true);
+      assert.equal(ui.$('#profileTitle').textContent,'Espresso Old Fashioned');
+      assert.match(note.textContent,/Original training page 2/);
+    }
+    assert.equal(ingredients.querySelectorAll('.training-inline-product-note[data-profile-note]').length,2);
+    assert.match(ingredients.textContent,/underlined.*product notes/i);
+  }finally{ui.close();}
+});
+
+test('product notes return directly to the exact original training field and line without changing routes',async()=>{
+  const ui=await mount('?drink=fortunate-son');
+  try{
+    const note=ui.$('[data-product-note="angostura-aromatic-bitters"]');
+    ui.$('#profileIngredientNotes').open=true;
+    const direct=note.querySelector('button[data-profile-section="profileTraining"][data-training-note="angostura-aromatic-bitters"]');
+    assert.ok(direct,'note can return to its exact source line');
+    assert.equal(direct.dataset.trainingField,'presentation');
+    const route=ui.win.location.href;
+    direct.focus();direct.click();
+    const target=ui.$('#profileTraining [data-training-field="presentation"] [data-profile-note="angostura-aromatic-bitters"]');
+    await until(()=>ui.win.document.activeElement===target);
+    assert.equal(target.textContent,'2 Dashes Angostura Bitters');
+    assert.equal(ui.$('#profileTraining').open,true);
+    assert.equal(ui.win.location.href,route);
+    assert.equal(ui.$('#profileTitle').textContent,'Fortunate Son');
+    assert.equal(ui.$('#profileTraining [data-training-field="ingredients"] [data-profile-note="angostura-aromatic-bitters"]'),null);
+  }finally{ui.close();}
+  const menuOnly=await mount('?drink=blantons-private-barrel-old-fashioned');
+  try{
+    assert.equal(menuOnly.$('[data-product-note="angostura-aromatic-bitters"] [data-training-note]'),null);
+  }finally{menuOnly.close();}
+});
