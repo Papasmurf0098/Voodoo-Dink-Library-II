@@ -413,3 +413,100 @@ export function buildSupplementalRecipeReferences(entries) {
   for(const refs of groups.values())refs.sort((a,b)=>a.recipeName.localeCompare(b.recipeName));
   return groups;
 }
+
+// General ingredient meanings are deliberately separate from named products
+// and from any assertion about how the venue makes a particular batch.
+const ingredientTermDefinitions=[
+  {id:'yuzu',term:'Yuzu',pattern:/\byuzu\b/i,
+    definition:'An especially fragrant citrus fruit; its juice lends a tangy citrus character and its peel provides aromatic zest.',
+    scope:'The source explains the fruit, not the house juice blend or its quantities.',
+    sourceUrl:'https://www.maff.go.jp/j/shokusan/gaisyoku/pamphlet/pdf/washoku_english.pdf#page=47',sourceLabel:'Japan Ministry of Agriculture · culinary guide'},
+  {id:'li-hing-mui',term:'Li hing mui',pattern:/\bli hing mu[ia]\b/i,
+    definition:'A preserved plum seasoning or snack popular in Hawaiʻi, known for a sweet, salty and tart taste. Powder made from preserved plum is used as a condiment.',
+    scope:'The training spelling Li Hing Mua and recorded Li Hing Mui are preserved. The house preparation, powder versus another form, salt level and exact ingredients are not established.',
+    sourceUrl:'https://festival.si.edu/blog/taiwanese-middle-eastern-flavors',sourceLabel:'Smithsonian Folklife · plum powder'},
+  {id:'orgeat',term:'Orgeat',pattern:/\borgeat\b/i,
+    definition:'A syrup commonly made with or flavored like almond, bringing sweetness and nutty character; traditional almond versions may contain orange blossom and almond ingredients.',
+    scope:'The exact recorded line may name almond or just orgeat; formulations vary. Confirm actual ingredients and allergy concerns with the venue; the term cannot establish allergen absence.',
+    sourceUrl:'https://www.liberandcompany.com/blogs/news/syrup-spotlight-almond-orgeat-syrup',sourceLabel:'Producer · almond orgeat example'},
+  {id:'demerara',term:'Demerara',pattern:/\bdemerara\b/i,
+    definition:'A golden, coarse-grained cane sugar with some molasses character, used as a sweetener or made into syrup.',
+    scope:'This defines the sugar style, not the house syrup concentration, flavoring or quantity.',
+    sourceUrl:'https://www.sugar.org/wp-content/uploads/Sugar-types-printable-1.pdf#page=2',sourceLabel:'Sugar Association · sugar types'},
+  {id:'oleo',term:'Oleo (oleo-saccharum)',pattern:/\boleo\b/i,
+    definition:'Classic oleo-saccharum is a fragrant syrup produced when sugar extracts oils from citrus peel.',
+    scope:'The recorded peach or roasted bell pepper Oleo is a named house component, not evidence of that classic formula. Exact sugar, citrus, other ingredients and house preparation are unspecified.',
+    sourceUrl:'https://www.diffordsguide.com/encyclopedia/234/cocktails/oleo-saccharum',sourceLabel:'Difford’s Guide · technique reference'},
+];
+
+export function getIngredientTermNotes(entry){
+  if(!['Cocktail','Mocktail'].includes(entry?.family))return [];
+  const sheet=getBuildSheet(entry);
+  return ingredientTermDefinitions.flatMap(({pattern,...term})=>{
+    const catalogLines=(entry.ingredients||[]).filter(line=>pattern.test(line));
+    const trainingLines=(sheet?.text?.ingredients||[]).filter(line=>pattern.test(line));
+    if(!catalogLines.length&&!trainingLines.length)return [];
+    return [{...term,recipeId:entry.id,catalogLines,trainingLines,page:sheet?.page,href:sheet?.href,checkedAt:'2026-12-24'}];
+  });
+}
+
+// Exact original-sheet terminology. These definitions explain vocabulary
+// only: never replace the recorded house instructions or specify duration,
+// quantities, dilution, equipment settings, or a different sequence.
+const trainingTechniqueDefinitions=[
+  {id:'dry-shake',term:'Dry shake',pattern:/\bdry shake\b/i,
+    definition:'Agitate the drink without ice, often to mix foaming ingredients before chilling.',
+    sourceUrl:'https://www.diffordsguide.com/g/1150/how-to-make-cocktails/how-to-dry-shake',sourceLabel:'Difford’s Guide · dry shake'},
+  {id:'wet-shake',term:'Wet shake',pattern:/\bwet shake\b/i,
+    definition:'Shake with ice to chill and dilute. This is distinct from a dry shake; the original sheet determines the order or serving ice.',
+    sourceUrl:'https://www.diffordsguide.com/g/1150/how-to-make-cocktails/how-to-dry-shake',sourceLabel:'Difford’s Guide · shaking with ice'},
+  {id:'whip-shake',term:'Whip shake',pattern:/\bwhip shake\b/i,
+    definition:'A shake using a small amount of ice to aerate and chill the mix. The name does not specify the house timing or exact dilution.',
+    sourceUrl:'https://www.liquor.com/shaking-methods-5079516',sourceLabel:'Liquor.com · bartender methods'},
+  {id:'dirty-dump',term:'Dirty dump',pattern:/\bdirty dump\b/i,
+    definition:'Transfer the shaker’s contents, including its ice, into the serving glass without separating them through a strainer.',
+    sourceUrl:'https://www.liquor.com/shaking-methods-5079516',sourceLabel:'Liquor.com · bartender methods'},
+  {id:'float',term:'Float / layered top',pattern:/\bfloat\b|\blayered on top\b/i,
+    definition:'Place a separate final ingredient on the surface so it forms a layer rather than mixing it throughout. Actual layering depends on the ingredients and method.',
+    sourceUrl:'https://www.diffordsguide.com/g/1150/how-to-make-cocktails/how-to-layer',sourceLabel:'Difford’s Guide · layering'},
+  {id:'expressed-peel',term:'Expressed citrus peel',pattern:/\bexpressed\b/i,
+    definition:'Squeeze or bend the citrus zest so its fragrant surface oils are released over the drink. This does not establish any flamed garnish.',
+    sourceUrl:'https://www.diffordsguide.com/g/1269/cocktail-garnishes/citrus-zest-twists',sourceLabel:'Difford’s Guide · citrus zest'},
+  {id:'citrus-swathe',term:'Citrus swathe',pattern:/\bswathe\b/i,
+    definition:'A broad strip of citrus peel, used here as a garnish term. The word alone does not establish that the peel is expressed, torched or discarded.',
+    sourceUrl:'https://www.diffordsguide.com/g/1269/cocktail-garnishes/citrus-zest-twists',sourceLabel:'Difford’s Guide · citrus zest'},
+];
+
+export function getTrainingTechniqueNotes(entry){
+  if(entry?.family!=='Cocktail')return [];
+  const sheet=getBuildSheet(entry);
+  if(!sheet?.text)return [];
+  return trainingTechniqueDefinitions.flatMap(({pattern,...term})=>{
+    const lines=['build','ice','presentation'].flatMap(field=>(sheet.text[field]||[]).filter(line=>pattern.test(line)).map(line=>({field,line})));
+    return lines.length?[{...term,recipeId:entry.id,lines,page:sheet.page,href:sheet.href,checkedAt:'2026-12-24'}]:[];
+  });
+}
+
+// Practice one general term once per selected set; exact examples come
+// only from those profiles. IDs are separate from drink/catalog IDs.
+export function getTermStudyCards(entries){
+  const cards=new Map();
+  function add(entry,type,row,lines){
+    const id=type+':'+row.id;
+    const card=cards.get(id)||{id,term:row.term,type,question:'What does '+row.term+' mean?',answer:row.definition,
+      scope:row.scope||'General technique. The original training source and current house instructions determine the actual procedure.',
+      sourceUrl:row.sourceUrl,sourceLabel:row.sourceLabel,checkedAt:row.checkedAt,examples:[]};
+    if(!card.examples.some(example=>example.recipeId===entry.id))card.examples.push({recipeId:entry.id,recipeName:entry.name,lines});
+    cards.set(id,card);
+  }
+  for(const entry of entries){
+    if(entry?.duplicateOf)continue;
+    for(const row of getIngredientTermNotes(entry))add(entry,'ingredient',row,[
+      ...row.catalogLines.map(line=>({field:'Recorded ingredient',line})),
+      ...row.trainingLines.map(line=>({field:'Original training page '+row.page,line})),
+    ]);
+    for(const row of getTrainingTechniqueNotes(entry))add(entry,'technique',row,row.lines.map(ref=>({field:'Original '+ref.field+' · page '+row.page,line:ref.line})));
+  }
+  for(const card of cards.values())card.examples.sort((a,b)=>a.recipeName.localeCompare(b.recipeName));
+  return [...cards.values()].sort((a,b)=>a.id.localeCompare(b.id));
+}

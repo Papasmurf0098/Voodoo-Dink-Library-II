@@ -148,3 +148,72 @@ test('shared supplemental ingredient references index only exact present recipe/
   assert.equal(subset.get('caffe-borghetti').length,2);
   assert.equal(subset.has('brancamenta'),false);
 });
+
+test('ingredient meaning notes are scoped to actual ingredient lines with no invented house formula',async()=>{
+  const {getIngredientTermNotes}=await import('../js/build-sheets.js');
+  const get=id=>entries.find(e=>e.id===id);
+  const all=entries.flatMap(e=>getIngredientTermNotes(e));
+  assert.equal(new Set(all.map(row=>row.id)).size,5);
+  assert.equal(new Set(all.map(row=>row.recipeId)).size,9);
+  assert.equal(all.length,10);
+  assert.equal(all.reduce((n,r)=>n+r.catalogLines.length,0),7);
+  assert.equal(all.reduce((n,r)=>n+r.trainingLines.length,0),10);
+  for(const term of all){
+    assert.match(term.sourceUrl,/^https:\/\//);
+    assert.ok(term.definition&&term.scope);
+    assert.ok(term.trainingLines.every(line=>getBuildSheet(get(term.recipeId)).text.ingredients.includes(line)));
+    assert.ok(term.catalogLines.every(line=>get(term.recipeId).ingredients.includes(line)));
+  }
+  const orgeat=getIngredientTermNotes(get('fortunate-son'))[0];
+  assert.equal(orgeat.id,'orgeat');
+  assert.match(orgeat.scope,/allerg/i);
+  assert.deepEqual(orgeat.trainingLines,['0.75 oz Almond Orgeat']);
+  const li=getIngredientTermNotes(get('the-mixtress'))[0];
+  assert.deepEqual(li.catalogLines,['li hing mui']);
+  assert.deepEqual(li.trainingLines,['0.25 oz Li Hing Mua']);
+  assert.match(li.scope,/preparation/i);
+  const oleo=getIngredientTermNotes(get('gris-gris-rita'))[0];
+  assert.match(oleo.scope,/not.*house/i);
+  assert.deepEqual(oleo.catalogLines,[]);
+  assert.deepEqual(oleo.trainingLines,['.5 oz Roasted Bell Pepper Oleo']);
+  assert.equal(getIngredientTermNotes(get('blantons-private-barrel-old-fashioned')).length,0);
+});
+
+test('training vocabulary is matched only to exact original build, ice and presentation terms',async()=>{
+  const {getTrainingTechniqueNotes}=await import('../js/build-sheets.js');
+  const get=id=>entries.find(e=>e.id===id);
+  const all=entries.flatMap(getTrainingTechniqueNotes);
+  assert.equal(new Set(all.map(row=>row.id)).size,7);
+  assert.equal(new Set(all.map(row=>row.recipeId)).size,17);
+  assert.equal(all.length,26);
+  assert.equal(all.reduce((n,r)=>n+r.lines.length,0),27);
+  for(const row of all){
+    assert.match(row.sourceUrl,/^https:\/\//);
+    assert.ok(row.definition);
+    for(const ref of row.lines)assert.ok(getBuildSheet(get(row.recipeId)).text[ref.field].includes(ref.line));
+  }
+  assert.deepEqual(getTrainingTechniqueNotes(get('pimp-chalice')).map(t=>t.id),['dry-shake','wet-shake']);
+  const mode=getTrainingTechniqueNotes(get('depeache-mode')).find(t=>t.id==='dirty-dump');
+  assert.deepEqual(mode.lines,[{field:'build',line:'Wet Shake (1”x1”), Dirty Dump'},{field:'ice',line:'Dirty Dump'}]);
+  const jameo=getTrainingTechniqueNotes(get('jameoretto-sour'));
+  assert.ok(jameo.some(t=>t.id==='citrus-swathe'));
+  assert.ok(!jameo.some(t=>t.id==='expressed-peel'));
+  assert.equal(getTrainingTechniqueNotes(get('frozen-hurricane')).length,0);
+  assert.equal(getTrainingTechniqueNotes(get('bulleit-95-rye')).length,0);
+});
+
+test('vocabulary recall cards deduplicate exact sourced terms and keep selected profile examples',async()=>{
+  const {getTermStudyCards}=await import('../js/build-sheets.js');
+  const all=getTermStudyCards(entries);
+  assert.equal(all.length,12);
+  assert.equal(new Set(all.map(c=>c.id)).size,12);
+  const dry=all.find(c=>c.id==='technique:dry-shake');
+  assert.match(dry.answer,/without ice/i);
+  assert.deepEqual(dry.examples.map(e=>e.recipeId).sort(),['pimp-chalice','voodoo-child']);
+  assert.ok(dry.examples.every(e=>e.lines.some(line=>line.line==='Dry Shake, Wet Shake, Strain')));
+  const one=getTermStudyCards(entries.filter(e=>e.id==='fortunate-son'));
+  assert.deepEqual(one.map(c=>c.id).sort(),['ingredient:orgeat','technique:float','technique:wet-shake']);
+  assert.ok(one.every(c=>c.examples.every(e=>e.recipeId==='fortunate-son')));
+  assert.match(one.find(c=>c.id==='ingredient:orgeat').scope,/allerg/i);
+  assert.equal(getTermStudyCards(entries.filter(e=>e.family==='Wine')).length,0);
+});

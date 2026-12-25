@@ -1,5 +1,5 @@
 import { loadCatalog, loadFood } from './data.js';
-import { getBuildSheet, getRecipeContrast, getSupplementalIngredientNotes, buildSupplementalRecipeReferences } from './build-sheets.js';
+import { getBuildSheet, getRecipeContrast, getSupplementalIngredientNotes, buildSupplementalRecipeReferences, getIngredientTermNotes, getTrainingTechniqueNotes, getTermStudyCards } from './build-sheets.js';
 import { getStyleGuides, getStyleStudyCards, getWhiskeyLabelTerms, STYLE_GUIDES_CHECKED_AT } from './style-guides.js';
 import { pairingGuidance, pairingExamples } from './pairing-guidance.js';
 import { partitionSources, accessStatusLabel, reviewStatusLabel } from './provenance.js';
@@ -144,7 +144,7 @@ let studyRound = null;
 // Same-tab recovery only. Never write study progress to permanent storage,
 // backups, URLs or Recent. Store IDs/position, not answer or source text.
 const STUDY_CHECKPOINT_KEY='voodoo:study-session:v1';
-const STUDY_MODES=['tasting','build','pairing','style'];
+const STUDY_MODES=['tasting','build','pairing','style','terms'];
 const STUDY_CHECKPOINT_LIMIT=256*1024;
 let studyCheckpointUnavailable=false;
 const pausedStudyRounds = readStudyCheckpoints();
@@ -456,6 +456,7 @@ function renderShell() {
           <div id="activeFilters" class="active-filters"></div>
           <button class="text-button" data-action="study-start" aria-controls="studyPanel" aria-expanded="false">Study selection</button>
           <button class="text-button" data-action="study-start-build" aria-controls="studyPanel" aria-expanded="false" hidden>Study builds</button>
+          <button class="text-button" data-action="study-start-terms" aria-controls="studyPanel" aria-expanded="false" hidden>Study terms</button>
           <button class="text-button" data-action="study-start-pairing" aria-controls="studyPanel" aria-expanded="false" hidden>Study pairings</button>
         </div>
 
@@ -860,14 +861,14 @@ function handleClick(event) {
     event.preventDefault(); addCurrentGroup();
   } else if (action === 'remove-group') {
     removeCurrentGroup(actionTarget.dataset.group);
-  } else if (action === 'study-start' || action === 'study-start-build' || action === 'study-start-pairing' || action === 'study-start-style') {
-    startStudy(action === 'study-start-build' ? 'build' : action === 'study-start-pairing' ? 'pairing' : action === 'study-start-style' ? 'style' : 'tasting');
+  } else if (action === 'study-start' || action === 'study-start-build' || action === 'study-start-pairing' || action === 'study-start-style' || action === 'study-start-terms') {
+    startStudy(action === 'study-start-build' ? 'build' : action === 'study-start-pairing' ? 'pairing' : action === 'study-start-style' ? 'style' : action==='study-start-terms'?'terms':'tasting');
   } else if (action === 'study-reveal') {
     if (currentStudyAction(actionTarget) && studyRound.cards[studyRound.index]) {
       studyRound.revealed = true; renderStudy(); document.querySelector('#studyAnswer')?.focus();
     }
   } else if (action === 'study-open-profile') {
-    if(currentStudyAction(actionTarget)&&studyRound.revealed&&studyRound.mode!=='style'&&!state.selectedId) {
+    if(currentStudyAction(actionTarget)&&studyRound.revealed&&!['style','terms'].includes(studyRound.mode)&&!state.selectedId) {
       const entry=studyRound.cards[studyRound.index];
       if(entry)openProfile(entry.id,actionTarget);
     }
@@ -1480,7 +1481,7 @@ function studyPool(results = getFiltered()) {
   });
 }
 function studySelectionKey(pool,mode) {
-  const scope=mode==='style' ? JSON.stringify([state.family,state.category])+':' : mode==='pairing' ? state.dish+':' : '';
+  const scope=mode==='style' ? JSON.stringify([state.family,state.category])+':' : mode==='pairing' ? state.dish+':' : mode==='terms'?JSON.stringify(pool.map(card=>[card.id,card.examples.map(e=>e.recipeId).sort()]).sort())+':':'';
   return scope + pool.map(entry => entry.id).sort().join('|');
 }
 function buildStudyPool(results = getFiltered()) {
@@ -1569,6 +1570,7 @@ const STUDY_CONTROLS = {
   build: ['study-start-build','Study builds','Resume builds'],
   pairing: ['study-start-pairing','Study pairings','Resume pairings'],
   style: ['study-start-style','Practice styles','Resume styles'],
+  terms: ['study-start-terms','Study terms','Resume terms'],
 };
 function refreshStudyLabels() {
   for (const [mode,[action,start,resume]] of Object.entries(STUDY_CONTROLS)) {
@@ -1585,7 +1587,7 @@ function refreshStudyLabels() {
 function syncStudySelection(results) {
   const pools={
     tasting:studyPool(results),build:buildStudyPool(results),pairing:pairingStudyPool(results),
-    style:getStyleStudyCards(state.family,state.category),
+    style:getStyleStudyCards(state.family,state.category),terms:getTermStudyCards(results),
   };
   availableStudySelections=Object.fromEntries(Object.entries(pools).map(([mode,pool])=>[mode,{count:pool.length,key:studySelectionKey(pool,mode)}]));
   // Restore only if every queued ID still belongs to this exact eligible
@@ -1603,6 +1605,11 @@ function syncStudySelection(results) {
   pairingButton.title = 'Recall editorial pairing reasons and caveats for this dish';
   buildButton.disabled = !pools.build.length;
   buildButton.hidden = !pools.build.length || Boolean(studyRound);
+  const termsButton=document.querySelector('[data-action="study-start-terms"]');
+  const termContext=state.family!=='All'||state.category!=='All'||state.trainingOnly||state.scope!=='all'||Boolean(normalizeText(state.query)||state.dish);
+  termsButton.disabled=!pools.terms.length||!termContext;
+  termsButton.hidden=termsButton.disabled||Boolean(studyRound);
+  termsButton.title='Recall sourced ingredient and technique terms in these profiles';
   if(studyRound && studyRound.key!==availableStudySelections[studyRound.mode].key)closeStudy();
   refreshStudyLabels();
   button.title = pools.tasting.length ? 'Practice up to ten drinks from these results' : 'No source-backed tasting cards in these results';
@@ -1616,7 +1623,8 @@ function startStudy(mode = 'tasting') {
   if (searchTimer) {
     cancelSearch(); state.visible = PAGE_STEP; syncUrl(); renderLibrary();
   }
-  const pool = mode === 'style' ? getStyleStudyCards(state.family,state.category) : mode === 'build' ? buildStudyPool() : mode === 'pairing' ? pairingStudyPool() : studyPool();
+  if(mode==='terms'&&document.querySelector('[data-action="study-start-terms"]').disabled){focusSearchResults();return;}
+  const pool = mode === 'style' ? getStyleStudyCards(state.family,state.category) : mode === 'build' ? buildStudyPool() : mode === 'pairing' ? pairingStudyPool() : mode==='terms'?getTermStudyCards(getFiltered()):studyPool();
   if (!pool.length) { elements.resultCount.focus({preventScroll:true}); return; }
   const key=studySelectionKey(pool,mode);
   // A visible Resume belongs to that exact old selection. Settling a
@@ -1684,7 +1692,7 @@ function studyActionsMarkup() {
   return `<div class="study-actions">${revealed ? '' : '<button class="button button--primary" data-action="study-reveal">Reveal answer</button>'}
     <button class="text-button" data-action="study-next">${revealed ? (index+1===cards.length?'Finish':'Next card') : 'Skip card'}</button>
     ${revealed?'<button class="text-button" data-action="study-mark" title="Set this card aside and continue">Review again later</button>':''}
-    ${revealed&&studyRound.mode!=='style'?'<button type="button" class="text-button" data-action="study-open-profile">Inspect full profile</button>':''}</div>`;
+    ${revealed&&!['style','terms'].includes(studyRound.mode)?'<button type="button" class="text-button" data-action="study-open-profile">Inspect full profile</button>':''}</div>`;
 }
 
 function renderStudy() {
@@ -1699,11 +1707,12 @@ function renderStudy() {
   button.hidden = true;
   buildButton.hidden = true;
   pairingButton.hidden = true;
+  const termsButton=document.querySelector('[data-action="study-start-terms"]');termsButton.hidden=true;
   const guide=document.querySelector('#styleGuide');
   const styleStart=guide.querySelector('[data-action="study-start-style"]');
   styleStart.disabled=true;
   if (studyRound.mode==='style') { guide.hidden=true; styleStart.setAttribute('aria-expanded','true'); }
-  else (studyRound.mode === 'build' ? buildButton : studyRound.mode === 'pairing' ? pairingButton : button).setAttribute('aria-expanded', 'true');
+  else (studyRound.mode === 'build' ? buildButton : studyRound.mode === 'pairing' ? pairingButton : studyRound.mode==='terms'?termsButton:button).setAttribute('aria-expanded', 'true');
   elements.catalogDeck.hidden = true;
   elements.supplementalProductResults.hidden=true;
   elements.loadMoreWrap.hidden = true;
@@ -1712,7 +1721,7 @@ function renderStudy() {
   const entry = cards[index];
   const unfinished=Boolean(entry||studyRound.remaining.length||studyRound.revisit.length);
   const backLabel=mode==='style'?'Back to style guide':'Back to results';
-  const header = `<div class="study-heading"><h2 id="studyTitle">${mode === 'style' ? 'Style practice' : mode === 'build' ? 'Training builds' : mode === 'pairing' ? 'Dish pairing practice' : 'Study selection'}</h2><div class="study-return-actions"><button class="text-button" data-action="study-exit"${unfinished?' title="Keep this practice in the current tab only"':''}>${unfinished?'Pause &amp; '+(mode==='style'?'return to guide':'browse results'):backLabel}</button>${unfinished?'<button class="text-button" data-action="study-end">End practice</button>':''}</div></div>${studyCheckpointUnavailable?'<p class="study-recovery-note" role="status">Reload recovery unavailable. You can still pause while this page stays open.</p>':''}`;
+  const header = `<div class="study-heading"><h2 id="studyTitle">${mode === 'style' ? 'Style practice' : mode === 'build' ? 'Training builds' : mode === 'pairing' ? 'Dish pairing practice' : mode==='terms'?'Ingredient & technique terms':'Study selection'}</h2><div class="study-return-actions"><button class="text-button" data-action="study-exit"${unfinished?' title="Keep this practice in the current tab only"':''}>${unfinished?'Pause &amp; '+(mode==='style'?'return to guide':'browse results'):backLabel}</button>${unfinished?'<button class="text-button" data-action="study-end">End practice</button>':''}</div></div>${studyCheckpointUnavailable?'<p class="study-recovery-note" role="status">Reload recovery unavailable. You can still pause while this page stays open.</p>':''}`;
   if (!entry) {
     const count=studyRound.revisit.length,remaining=studyRound.remaining.length;
     const reviewLabel=count>STUDY_STEP?`Review ${STUDY_STEP} of ${count} cards`:`Review ${count} card${count===1?'':'s'} again`;
@@ -1722,6 +1731,20 @@ function renderStudy() {
       ${remaining||count?`<div class="study-actions">
         ${remaining?`<button class="button button--primary" data-action="study-continue">${nextLabel}</button>`:''}
         ${count?`<button class="${remaining?'text-button':'button button--primary'}" data-action="study-repeat">${reviewLabel}</button>`:''}</div>`:''}`;
+    return;
+  }
+  if(mode==='terms'){
+    panel.innerHTML=`${header}
+      <p id="studyProgress" role="status">${index+1} of ${cards.length} · General vocabulary</p>
+      <h3 id="studyQuestion" tabindex="-1">${escapeHtml(entry.question)}</h3>
+      <p>Recall the general meaning of a term recorded in these selected profiles, not a specific current recipe.</p>
+      ${revealed?`<div id="studyAnswer" tabindex="-1" class="study-answer"><h4>${escapeHtml(entry.term)}</h4><p>${escapeHtml(entry.answer)}</p><p class="service-scope">${escapeHtml(entry.scope)}</p>
+        <small class="source-meta">General education · Source checked ${escapeHtml(entry.checkedAt)}</small>
+        <div class="ingredient-note-links"><a href="${escapeAttribute(safeUrl(entry.sourceUrl))}" target="_blank" rel="noopener noreferrer">${escapeHtml(entry.sourceLabel)} ↗</a></div>
+        <h4>Recorded examples in selection (${entry.examples.length})</h4>
+        ${entry.examples.slice(0,3).map(example=>`<div class="note-group"><strong>${escapeHtml(example.recipeName)}</strong>${example.lines.map(line=>`<p>${escapeHtml(line.field)}: ${escapeHtml(line.line)}</p>`).join('')}</div>`).join('')}
+        ${entry.examples.length>3?`<small>Showing 3 of ${entry.examples.length} recorded profiles.</small>`:''}</div>`:''}
+      ${studyActionsMarkup()}`;
     return;
   }
   if (mode==='style') {
@@ -1812,6 +1835,7 @@ function closeStudy({restoreFocus=false,discard=false}={}) {
   button.hidden = false;
   buildButton.hidden = buildButton.disabled;
   pairingButton.hidden = pairingButton.disabled;
+  const termsButton=document.querySelector('[data-action="study-start-terms"]');termsButton.hidden=termsButton.disabled;termsButton.setAttribute('aria-expanded','false');
   button.setAttribute('aria-expanded', 'false');
   buildButton.setAttribute('aria-expanded', 'false');
   pairingButton.setAttribute('aria-expanded', 'false');
@@ -1827,7 +1851,7 @@ function closeStudy({restoreFocus=false,discard=false}={}) {
   }
   refreshStudyLabels();
   updateShortcutUI();
-  const origin = mode==='style' ? (sameGuide && guide.open ? styleStart : elements.resultCount) : mode === 'build' ? buildButton : mode === 'pairing' ? pairingButton : button;
+  const origin = mode==='style' ? (sameGuide && guide.open ? styleStart : elements.resultCount) : mode === 'build' ? buildButton : mode === 'pairing' ? pairingButton : mode==='terms'?termsButton:button;
   if (restoreFocus || hadFocus) {
     const target=origin.disabled ? elements.resultCount : origin;
     target.focus({preventScroll:true});
@@ -2108,7 +2132,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
       <nav class="profile-chapters" aria-label="Inside this profile">
         <button data-profile-section="profileOverview">Overview</button>
         <button data-profile-section="profileService">Service brief</button>
-        ${getSupplementalIngredientNotes(entry).length ? '<button data-profile-section="profileIngredientNotes">Ingredient product notes</button>' : ''}
+        ${getSupplementalIngredientNotes(entry).length ? '<button data-profile-section="profileIngredientNotes">Ingredient product notes</button>' : getIngredientTermNotes(entry).length ? '<button data-profile-section="profileIngredientNotes">Ingredient terms</button>' : ''}
         ${labelTerms.length ? '<button data-profile-section="profileLabelTerms">Label terms</button>' : ''}
         ${getBuildSheet(entry)?.text ? '<button data-profile-section="profileTraining">Training build</button>' : ''}
         ${tasting ? '<button data-profile-section="profileTasting">Tasting profile</button>' : ''}
@@ -2194,6 +2218,8 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
     if (sourceHistory) sourceHistory.open = Boolean(position.sourceHistoryOpen);
     const training = elements.profilePanel.querySelector('#profileTraining');
     if (training) training.open = Boolean(position.trainingOpen);
+    const technique=elements.profilePanel.querySelector('#profileTrainingTerms');
+    if(technique)technique.open=Boolean(position.trainingTermsOpen);
     const ingredientNotes=elements.profilePanel.querySelector('#profileIngredientNotes');
     if(ingredientNotes)ingredientNotes.open=Boolean(position.ingredientNotesOpen);
     const terms = elements.profilePanel.querySelector('#profileLabelTerms');
@@ -2528,6 +2554,7 @@ function rememberProfilePosition(trigger) {
   const active=trigger?.matches ? trigger : document.activeElement;
   const position={profileScroll: scroll.scrollTop, researchOpen: research.open, sourceHistoryOpen: Boolean(elements.profilePanel.querySelector('#sourceHistory')?.open), groupsOpen: Boolean(elements.profilePanel.querySelector('#profileGroups')?.open), trainingOpen: Boolean(elements.profilePanel.querySelector('#profileTraining')?.open),
     labelTermsOpen:Boolean(elements.profilePanel.querySelector('#profileLabelTerms')?.open),
+    trainingTermsOpen:Boolean(elements.profilePanel.querySelector('#profileTrainingTerms')?.open),
     ingredientNotesOpen:Boolean(elements.profilePanel.querySelector('#profileIngredientNotes')?.open),
     compareOpen:Boolean(compare?.open), compareQuery:choices?.dataset.query?.slice(0,240) || '',
     compareVisible:Number(choices?.dataset.visible)||COMPARE_STEP,
@@ -2897,13 +2924,33 @@ function trainingBuildMarkup(entry) {
   return `<details class="training-build" id="profileTraining" tabindex="-1"><summary>Training build · readable text</summary>${trainingReferenceMarkup(entry,sheet,true)}</details>`;
 }
 
+function trainingTechniqueMarkup(entry){
+  const terms=getTrainingTechniqueNotes(entry);
+  if(!terms.length)return '';
+  return `<details id="profileTrainingTerms" tabindex="-1" class="recipe-references training-technique-notes">
+    <summary>Technique terms · ${terms.length}</summary>
+    <p class="service-scope">General bartending meanings, not a substitute for the current house training instructions. Exact recorded wording stays unchanged.</p>
+    <div>${terms.map(term=>`<article data-technique-term="${escapeAttribute(term.id)}">
+      <h3>${escapeHtml(term.term)}</h3><p>${escapeHtml(term.definition)}</p>
+      ${term.lines.map(ref=>`<p class="ingredient-note-evidence">Original ${escapeHtml(ref.field)}: ${escapeHtml(ref.line)}</p>`).join('')}
+      <p class="ingredient-note-evidence">Training page ${term.page} · source checked ${escapeHtml(term.checkedAt)}</p>
+      <div class="ingredient-note-links"><a href="${escapeAttribute(term.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttribute(term.sourceLabel)}: ${escapeAttribute(term.term)} (opens in new tab)">${escapeHtml(term.sourceLabel)} ↗</a></div>
+    </article>`).join('')}</div>
+  </details>`;
+}
+
 function trainingReferenceMarkup(entry,sheet,linkProducts=false) {
   const contrast = getRecipeContrast(entry);
   const sections = TRAINING_REFERENCE_FIELDS;
   const productNoteCount=linkProducts?getSupplementalIngredientNotes(entry).length:0;
+  const termNoteCount=linkProducts?getIngredientTermNotes(entry).length:0;
+  const techniques=linkProducts?getTrainingTechniqueNotes(entry):[];
+  const fieldTechniqueCounts=Object.fromEntries(TRAINING_REFERENCE_FIELDS.map(([field])=>[field,techniques.filter(term=>term.lines.some(ref=>ref.field===field)).length]));
+  const noteJumpLabel=[productNoteCount?`${productNoteCount} ingredient product ${productNoteCount===1?'note':'notes'}`:"",termNoteCount?`${termNoteCount} ingredient ${termNoteCount===1?'term':'terms'}`:""].filter(Boolean).join(" · ");
   return `<p>Original training page ${sheet.page}${sheet.text.kind ? ' · ' + escapeHtml(sheet.text.kind) : ''}${entry.menu?.status === 'not-found' ? ' · Historical reference' : ''}. This transcription is not a confirmed current house recipe. Ingredient measures and batch pours are separate; batch preparation may not be included. Check the original PDF and current service instructions.</p>
     ${contrast ? recipeMenuContextMarkup(contrast) : sheet.note ? `<p class="training-build-note">${escapeHtml(sheet.note)}</p>` : ''}
-    <div class="training-build-grid">${sections.map(([key,label]) => `<section data-training-field="${key}" tabindex="-1"><h3>${label}</h3><ul>${sheet.text[key].map(line=>`<li>${escapeHtml(line)}</li>`).join('')}</ul>${key==='ingredients'&&productNoteCount?`<button type="button" class="training-product-note-jump" data-profile-section="profileIngredientNotes">Read ${productNoteCount} ingredient product ${productNoteCount===1?'note':'notes'}</button>`:''}</section>`).join('')}</div>
+    ${linkProducts?trainingTechniqueMarkup(entry):''}
+    <div class="training-build-grid">${sections.map(([key,label]) => `<section data-training-field="${key}" tabindex="-1"><h3>${label}</h3><ul>${sheet.text[key].map(line=>`<li>${escapeHtml(line)}</li>`).join('')}</ul> ${key==='ingredients'&&noteJumpLabel?`<button type="button" class="training-product-note-jump" data-profile-section="profileIngredientNotes">Read ${noteJumpLabel}</button>`:''}${fieldTechniqueCounts[key]?`<button type="button" class="training-product-note-jump" data-profile-section="profileTrainingTerms">Read ${fieldTechniqueCounts[key]} technique ${fieldTechniqueCounts[key]===1?'term':'terms'}</button>`:''}</section>`).join('')}</div>
     ${linkProducts?trainingIngredientReferencesMarkup(entry):''}
     <a class="training-source-link" href="${escapeAttribute(sheet.href)}" target="_blank" rel="noopener noreferrer">Open original source PDF ↗</a>`;
 }
@@ -3079,12 +3126,28 @@ function supplementalRelatedRecipeMarkup(entry,product) {
 
 // Notes about the named ingredient, not tasting claims for the cocktail.
 // This native disclosure is offline-readable and adds no catalog IDs.
+function ingredientTermMarkup(entry,terms){
+  return terms.map(term=>`<article data-ingredient-term="${escapeAttribute(term.id)}">
+    <h3>${escapeHtml(term.term)}</h3><small>General ingredient term</small>
+    <p>${escapeHtml(term.definition)}</p>
+    <p class="service-scope">${escapeHtml(term.scope)}</p>
+    ${term.catalogLines.map(line=>`<p class="ingredient-note-evidence">Recorded ingredient: ${escapeHtml(line)}</p>`).join('')}
+    ${term.trainingLines.map(line=>`<p class="ingredient-note-evidence">Original training page ${term.page}: ${escapeHtml(line)}</p>`).join('')}
+    <p class="ingredient-note-evidence">Source checked ${escapeHtml(term.checkedAt)}</p>
+    <div class="ingredient-note-links"><a href="${escapeAttribute(term.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttribute(term.sourceLabel)}: ${escapeAttribute(term.term)} (opens in new tab)">${escapeHtml(term.sourceLabel)} ↗</a>
+      ${term.trainingLines.length?`<a href="${escapeAttribute(term.href)}" target="_blank" rel="noopener noreferrer" aria-label="Original PDF: ${escapeAttribute(entry.name)} (opens in new tab)">Original PDF ↗</a>`:''}</div>
+    </article>`).join('');
+}
+
 function supplementalIngredientMarkup(entry) {
   const refs=getSupplementalIngredientNotes(entry);
-  if(!refs.length)return '';
+  const terms=getIngredientTermNotes(entry);
+  if(!refs.length&&!terms.length)return '';
+  const summary=refs.length?`Ingredient product notes · ${refs.length}${terms.length?` · ${terms.length} ${terms.length===1?'term':'terms'}`:''}`:`Ingredient terms · ${terms.length}`;
   return `<details id="profileIngredientNotes" tabindex="-1" class="recipe-references ingredient-product-notes">
-    <summary>Ingredient product notes · ${refs.length}</summary>
-    <p class="service-scope">Separate product references, not separate menu listings or confirmation of current bottles. The menu and original training wording are not interchangeable.</p>
+    <summary>${summary}</summary>
+    ${refs.length?'<p class="service-scope">Separate product references, not separate menu listings or confirmation of current bottles. The menu and original training wording are not interchangeable.</p>':''}
+    ${terms.length?'<p class="service-scope">General ingredient meanings, not additional house recipe or allergy information.</p>':''}
     <div>${refs.map(({product,catalogLine,page,trainingLine,href})=>`<article tabindex="-1" aria-label="${escapeAttribute(product.name)} ingredient product note" data-product-note="${escapeAttribute(product.id)}">
       <h3>${escapeHtml(product.name)}</h3><small>${escapeHtml(product.kind)}</small>
       <p>${escapeHtml(product.notes)}</p>
@@ -3099,7 +3162,7 @@ function supplementalIngredientMarkup(entry) {
         <a href="${escapeAttribute(href)}" target="_blank" rel="noopener noreferrer" aria-label="Original PDF: ${escapeAttribute(entry.name)} (opens in new tab)">Original PDF ↗</a>
       </div>
       ${supplementalRelatedRecipeMarkup(entry,product)}
-    </article>`).join('')}</div>
+    </article>`).join('')}${ingredientTermMarkup(entry,terms)}</div>
   </details>`;
 }
 
