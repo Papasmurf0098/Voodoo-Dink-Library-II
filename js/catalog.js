@@ -946,13 +946,16 @@ export function relatedReasons(a,b) {
 }
 export function getRelated(entries, entry, limit = 6) {
   if (!entry) return [];
+  const unresolved=tastingSummary(entry).label==='Reference needs confirmation';
+  // Unknown flight contents provide no basis for automatic related picks.
+  if(unresolved&&/flight/i.test(entry.category||''))return [];
   const scored = entries
     .filter(candidate=>candidate.id!==entry.id&&candidate.family===entry.family)
     .map(candidate=>{
       const context=relatedContext(entry,candidate);
       return {candidate,context,score:5*Number(context.subtype)+5*Number(context.producer)+2*context.flavors.length+5*context.ingredientTerms.length};
     })
-    .filter(({context})=>recipeFamily(entry)?context.subtype||context.ingredientTerms.length>0||context.flavors.length>=2:context.category||context.subtype||context.producer||context.flavors.length>=2)
+    .filter(({context})=>unresolved?context.producer||context.subtype:recipeFamily(entry)?context.subtype||context.ingredientTerms.length>0||context.flavors.length>=2:context.category||context.subtype||context.producer||context.flavors.length>=2)
     .sort((a,b)=>Number(b.context.category)-Number(a.context.category)||b.score-a.score||
       b.context.overlap-a.context.overlap||
       Number(b.candidate.menu?.status==='listed')-Number(a.candidate.menu?.status==='listed')||

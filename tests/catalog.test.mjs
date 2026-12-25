@@ -1066,3 +1066,14 @@ test('standard Santa Teresa 1796 full independent-review name resolves without m
   assert.equal(searchMatchExcerpts(find('santa-teresa-1796'),query)[0].field,'Alternate name · independent review');
   assert.equal(searchComparison(entries,'',query+' Arabica Coffee Cask Finish').some(e=>e.id==='santa-teresa-1796'),false);
 });
+
+test('unresolved identities without usable tasting notes do not get unrelated category-only suggestions',()=>{
+  const bardstown=find('bardstown-bourbon-company-cabernet-finished-bourbon');
+  assert.deepEqual(getRelated(entries,bardstown),[]);
+  const fourRoses=find('four-roses-private-selection');
+  const related=getRelated(entries,fourRoses);
+  assert.equal(related.length,3);
+  assert.ok(related.every(other=>relatedReasons(fourRoses,other).includes('Same reference producer')));
+  // Unknown flight contents cannot be inferred from another venue-defined flight.
+  assert.deepEqual(getRelated(entries,find('membership-flight')),[]);
+});
