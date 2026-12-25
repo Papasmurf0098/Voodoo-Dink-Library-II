@@ -1021,3 +1021,5 @@ body { background-color: var(--obsidian); }
 .palate-exploration__choices > button { min-height: 44px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .4rem; text-align: left; border: 1px solid var(--glass-line); border-radius: 8px; padding: .45rem .6rem; font-size: .875rem; overflow-wrap: anywhere; min-width: 0; }
 .palate-exploration__choices > button > span, .palate-exploration__choices > button > small { min-width: 0; overflow-wrap: anywhere; }
 .palate-exploration__choices > button > small { color: var(--muted); font-size: .8125rem; }
+
+.palate-exploration > h4 { margin: .6rem 0 .4rem; font-size: .875rem; color: var(--gold); overflow-wrap: anywhere; }

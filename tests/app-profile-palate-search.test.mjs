@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {mount,until} from './app-fixture.mjs';
 
 const disclosure='#profilePalateSearch';
-const option=note=>'[data-action="browse-palate-note"][data-note="'+note+'"]';
+const option=note=>'[data-action="browse-palate-note"][data-palate-dish=""][data-note="'+note+'"]';
 const back='[data-action="return-pairing-profile"]';
 
 test('two taps from a documented palate note search its family and return to the exact reading position',async()=>{
@@ -62,5 +62,46 @@ test('palate exploration cannot activate a stale or forged note, and return is h
   const input=ui.$('#searchInput');input.value='orange';input.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
   await until(()=>new URL(ui.win.location.href).searchParams.get('q')==='orange');
   assert.equal(ui.$(back).hidden,true);
+ }finally{ui.close();}
+});
+
+test('selected pairing dish offers exact counted alternatives while keeping full family choice separate',async()=>{
+ const ui=await mount('?drink=makers-mark-46&dish=roast-chicken&family=Whiskey&category=Bourbon');
+ try{
+  const origin=ui.win.location.href;
+  const scoped='[data-action="browse-palate-note"][data-note="cinnamon"][data-palate-dish="roast-chicken"]';
+  ui.click(disclosure+' > summary');
+  assert.match(ui.$(scoped).textContent,/cinnamon.*9 profiles/is);
+  assert.match(ui.$(option('cinnamon')).textContent,/cinnamon.*14 profiles/is);
+  assert.match(ui.$(scoped).getAttribute('aria-label'),/brick oven roasted chicken/i);
+  ui.click(scoped);
+  assert.equal(ui.$('#resultCount').textContent,'9 profiles');
+  const route=new URL(ui.win.location.href).searchParams;
+  assert.equal(route.get('dish'),'roast-chicken');assert.equal(route.get('family'),'Whiskey');
+  assert.equal(route.get('q'),'cinnamon');assert.equal(route.get('tastingStage'),'Palate');
+  assert.equal(route.has('category'),false);
+  assert.equal(ui.$(back).hidden,false);
+  ui.click(back);
+  await until(()=>ui.$('#profileTitle').textContent.includes('Maker'));
+  await until(()=>ui.win.document.activeElement.dataset.palateDish==='roast-chicken');
+  assert.equal(ui.win.document.activeElement.dataset.note,'cinnamon');
+  assert.equal(ui.win.location.href,origin);
+  assert.equal(ui.$(disclosure).open,true);
+  ui.click(option('cinnamon'));
+  assert.equal(ui.$('#resultCount').textContent,'14 profiles');
+  assert.equal(new URL(ui.win.location.href).searchParams.has('dish'),false);
+ }finally{ui.close();}
+});
+test('selected dish without another matching note is not presented as an alternative or allowed by forged scope',async()=>{
+ const ui=await mount('?drink=makers-mark-46&dish=biscuits');
+ try{
+  ui.click(disclosure+' > summary');
+  assert.equal(ui.$('[data-note="cinnamon"][data-palate-dish="biscuits"]'),null);
+  const button=ui.$(option('cinnamon'));assert.ok(button);
+  const origin=ui.win.location.href;
+  button.dataset.palateDish='biscuits';button.click();
+  assert.equal(ui.win.location.href,origin);
+  button.dataset.palateDish='roast-chicken';button.click();
+  assert.equal(ui.win.location.href,origin);
  }finally{ui.close();}
 });
