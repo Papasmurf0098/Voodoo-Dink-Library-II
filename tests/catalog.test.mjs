@@ -1,3 +1,4 @@
+import {EXPECTED_ACTIVE_DISH_COUNT,EXPECTED_FOOD_RECORD_COUNT,UNPAIRED_DISH_IDS} from './food-expectations.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -38,8 +39,8 @@ test('every record has scoped evidence, a review date and a strength qualificati
 
 test('pairings resolve to real menu records and uncertain identities stay unpaired', () => {
   const dishes = new Map(food.dishes.map((dish) => [dish.id, dish]));
-  assert.equal(dishes.size, 67);
-  assert.equal(food.dishes.filter((dish) => dish.status === 'listed').length, 64);
+  assert.equal(dishes.size, EXPECTED_FOOD_RECORD_COUNT);
+  assert.equal(food.dishes.filter((dish) => dish.status === 'listed').length, EXPECTED_ACTIVE_DISH_COUNT);
   let count = 0;
   for (const entry of entries) {
     assert.ok(entry.pairingReview.basis.includes('not restaurant endorsements'), entry.id);
@@ -81,7 +82,7 @@ test('accent and punctuation search, dish filters and combined flavor filters wo
   for (const dish of food.dishes.filter((dish) => dish.status === 'listed')) {
     const matches = filterCatalog(entries, { ...base, dish: dish.id });
     if(dish.id==='oysters-rockefeller')assert.equal(matches.length,2,'only two separately documented new suggestions');
-    else if(['tasso-ham-mac-cheese','crawfish-cornbread-stuffing','smokey-collards','scalloped-potatoes','braised-green-beans','cajun-waffle-fries','red-beans-rice','charred-broccolini-cauliflower'].includes(dish.id))assert.equal(matches.length,0,'new side with no reviewed pairings: '+dish.id);
+    else if(UNPAIRED_DISH_IDS.includes(dish.id))assert.equal(matches.length,0,'explicit source-listed item with no reviewed pairings: '+dish.id);
     else assert.ok(matches.length, dish.id);
     assert.ok(matches.every((entry) => entry.pairings.restaurant.some((pair) => pair.dishId === dish.id)));
   }
@@ -514,7 +515,7 @@ test('menu lookup matches word starts and recorded aliases without incidental em
   assert.ok(ids('hush puppies').includes('cajun-crab-hushpuppies'));
   assert.ok(ids('jalapeno').includes('biscuits'));
   assert.ok(ids('brunch crab').includes('crab-benedict'));
-  assert.equal(ids('').length,64);
+  assert.equal(ids('').length,EXPECTED_ACTIVE_DISH_COUNT);
 });
 
 test('generic house cocktail related references use specific recorded terms instead of alphabetical filler',()=>{

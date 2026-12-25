@@ -10,6 +10,7 @@ export const SCENARIOS=Object.freeze({
   dish:'../../?dish=roast-chicken',
   comparison:'../../?drink=lagavulin-16-year&compare=laphroaig-10-year',
   'palate-dish':'../../?drink=makers-mark-46&dish=roast-chicken&family=Whiskey',
+  'special-oysters':'../../?dish=oysters-rockefeller&family=Wine',
 });
 // Test-only root text scaling. It is not iOS Dynamic Type, page zoom, or
 // a guarantee that px-based app text responds to this simulation.
@@ -90,7 +91,7 @@ export function classifyLayoutBox(box,viewportWidth,{allowHorizontalScroll=true}
 }
 const CONTAINERS=[
   '.masthead','.command-search','.tray-hero','.rolodex__controls','.library-stage',
-  '.stage-header','.category-browser','.filter-drawer','.pairing-finder',
+  '.stage-header','.category-browser','.filter-drawer','.pairing-finder','.selected-dish','.dish-service-evidence',
   '.result-bar','.training-field-control','.study-panel','#studyExamples .note-group','.catalog-card','.breadcrumbs ol','.profile-panel','.profile-toolbar','.profile-section-chooser','.profile-previous',
   '.profile-scroll','.profile-hero','.profile-grid','.profile-facts',
   '.service-brief','.palate-exploration','.palate-exploration__choices','.comparison-panel','.compare-columns','.training-build-grid',

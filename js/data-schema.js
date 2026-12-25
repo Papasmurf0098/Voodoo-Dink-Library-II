@@ -62,6 +62,12 @@
     return payload;
   }
 
+  function checkedServiceEvidence(value) {
+    return value == null || (Array.isArray(value) && value.every(row=>{
+      if(!row||!object(row)||!['label','detail','sourceUrl','checkedAt'].every(key=>hasText(row[key])))return false;
+      try{const url=new URL(row.sourceUrl);return url.protocol==='https:'&&Boolean(url.hostname);}catch{return false;}
+    }));
+  }
   function checkFood(payload) {
     const dishes = payload?.dishes;
     if (!Array.isArray(dishes) || !dishes.length) throw new Error('The food menu is empty or invalid.');
@@ -69,7 +75,7 @@
     for (const dish of dishes) {
       if (!dish || !hasText(dish.id) || !hasText(dish.name) || ids.has(dish.id) ||
           !textFields(dish,['components','service','menuSection','sourceUrl','checkedAt','status','note','replacedBy','addedAt']) ||
-          !menuStatus(dish.status)||!strings(dish.aliases)) throw new Error('The food menu contains invalid dishes.');
+          !menuStatus(dish.status)||!strings(dish.aliases)||!checkedServiceEvidence(dish.serviceEvidence)) throw new Error('The food menu contains invalid dishes.');
       ids.add(dish.id);
     }
     const current=new Set(dishes.filter(dish=>dish.status!=='not-found').map(dish=>dish.id));

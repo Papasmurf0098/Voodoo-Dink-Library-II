@@ -1,3 +1,4 @@
+import {EXPECTED_ACTIVE_DISH_COUNT} from './food-expectations.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -508,7 +509,7 @@ test('dish lookup limits its initial list, can reveal all choices, and recovers 
     await until(()=>!ui.$('#dishLookup').hidden);
     ui.click('#dishLookup summary');
     await until(()=>ui.$('#dishLookupResults').children.length===8);
-    assert.match(ui.$('#dishLookupCount').textContent,/64 dishes/);
+    assert.match(ui.$('#dishLookupCount').textContent,new RegExp(EXPECTED_ACTIVE_DISH_COUNT+' dishes'));
     ui.click('[data-action="dish-lookup-more"]');
     assert.equal(ui.$('#dishLookupResults').children.length,16);
     assert.equal(ui.win.document.activeElement,ui.$('#dishLookupResults').children[8]);

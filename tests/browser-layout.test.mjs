@@ -5,7 +5,7 @@ import {classifyLayoutBox,VIEWPORTS,SCENARIOS} from './browser/layout-probe.mjs'
 
 test('narrow QA fixture exposes only fixed public-library routes and supported viewport sizes',()=>{
   assert.deepEqual(VIEWPORTS,[320,390,768]);
-  assert.deepEqual(Object.keys(SCENARIOS),['library','cocktails','profile','long-profile','dish','comparison','palate-dish']);
+  assert.deepEqual(Object.keys(SCENARIOS),['library','cocktails','profile','long-profile','dish','comparison','palate-dish','special-oysters']);
   assert.ok(Object.values(SCENARIOS).every(route=>route.startsWith('../../')&&!route.includes('http')));
   const entries=JSON.parse(readFileSync(new URL('../data/drinks.json',import.meta.url),'utf8')).entries;
   const food=JSON.parse(readFileSync(new URL('../data/food.json',import.meta.url),'utf8'));
@@ -80,7 +80,7 @@ test('responsive fixture offers short and tall viewports and reports remaining r
   const html=readFileSync(new URL('./browser/layout.html',import.meta.url),'utf8');
   assert.match(html,/id="viewportHeight"/);
   assert.match(html,/frame\.style\.height=value\+'px'/);
-  assert.match(html,/layout-probe\.mjs\?v=9/);
+  assert.match(html,/layout-probe\.mjs\?v=10/);
   const probe=readFileSync(new URL('./browser/layout-probe.mjs',import.meta.url),'utf8');
   assert.match(probe,/viewportHeight:\s*win\.innerHeight/);
   assert.match(probe,/readerHeight/);
@@ -380,4 +380,15 @@ test('dish-palate QA scenario is a fixed publicly documented drink and dish with
 test('service-palate shortcut and named return reuse full-height wrapping controls',()=>{
  const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
  assert.match(css,/\.service-palate-search,\s*\.service-palate-return\s*\{[^}]*min-height:\s*44px[^}]*max-width:\s*100%[^}]*white-space:\s*normal[^}]*overflow-wrap:\s*anywhere/);
+});
+
+test('special service note disclosure, source links and fixture remain narrow-safe and distinct',()=>{
+ const route=new URL(SCENARIOS['special-oysters'],'https://example.com/library/tests/browser/layout.html');
+ assert.equal(route.searchParams.get('dish'),'oysters-rockefeller');
+ assert.equal(route.searchParams.get('family'),'Wine');
+ const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+ assert.match(css,/\.dish-service-evidence > summary\s*\{[^}]*min-height:\s*44px[^}]*font-size:\s*\.875rem[^}]*overflow-wrap:\s*anywhere/);
+ assert.match(css,/\.dish-service-evidence a\s*\{[^}]*min-height:\s*44px[^}]*max-width:\s*100%[^}]*overflow-wrap:\s*anywhere/);
+ const probe=readFileSync(new URL('./browser/layout-probe.mjs',import.meta.url),'utf8');
+ assert.match(probe,/'\.selected-dish','\.dish-service-evidence'/);
 });

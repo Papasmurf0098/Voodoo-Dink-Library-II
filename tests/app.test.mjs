@@ -1,3 +1,4 @@
+import {EXPECTED_ACTIVE_DISH_COUNT} from './food-expectations.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -246,7 +247,7 @@ test('a failed food menu leaves drinks usable and can be retried without resetti
     foodFails = false;
     ui.click('[data-action="retry-food"]');
     await until(() => ui.$('#foodStatus').hidden);
-    assert.equal(ui.$('#dishSelect').options.length, 65);
+    assert.equal(ui.$('#dishSelect').options.length, EXPECTED_ACTIVE_DISH_COUNT+1);
     assert.match(ui.$('#dishSelect option[value="tasso-ham-mac-cheese"]').textContent,/Tasso Ham Mac & Cheese · Sides \(0\)/);
     assert.ok(ui.$('#dishSelect option[value="oysters-rockefeller"]'));
     assert.equal(ui.$('#searchInput').value, 'peach');
