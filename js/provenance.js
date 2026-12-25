@@ -212,6 +212,57 @@ const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
     ],
   },
 
+  'far-niente': {
+    family:'Wine', name:'Far Niente Chardonnay', sampleYear:null, dateLabel:'2024 Napa Valley vintage · September 1, 2026 issue · 14.3% reference; sample date not stated', checkedAt:'2026-12-25',
+    sourceName:'Wine Enthusiast · Tom R. Capo',
+    sourceUrl:'https://www.wineenthusiast.com/buying-guide/far-niente-2024-chardonnay-napa-valley/',
+    rows:[
+      {stage:'Palate',line:'Pineapple and apricot, toasted almond, lemon balm and ginger; lively citrus acidity.'},
+      {stage:'Aroma',line:'Fresh apple and Meyer lemon, with thyme and white blossom impressions.'},
+      {stage:'Finish',line:'Generous close sustained by bright acidity.'},
+    ],
+  },
+  'chalk-hill': {
+    family:'Wine', name:'Chalk Hill Chardonnay', sampleYear:null, dateLabel:'2023 Sonoma Coast vintage only · September 1, 2025 issue · 14.2% reference; venue bottling unconfirmed; sample date not stated', checkedAt:'2026-12-25',
+    sourceName:'Wine Enthusiast · Tom R. Capo',
+    sourceUrl:'https://www.wineenthusiast.com/buying-guide/chalk-hill-2023-chardonnay-sonoma-coast/',
+    rows:[
+      {stage:'Palate',line:'Green apple, baking spice and white floral impressions.'},
+      {stage:'Aroma',line:'Roasted pear and pineapple with cinnamon and flaky pastry impressions.'},
+      {stage:'Finish',line:'Toasted spice and lemon pith linger.'},
+    ],
+  },
+  'wither-hills': {
+    family:'Wine', name:'Wither Hills Sauvignon Blanc', sampleYear:null, dateLabel:'2025 Marlborough vintage · May 23 review (review year not stated) · 13% reference; sample date not stated',checkedAt:'2026-12-25',
+    sourceName:'Wine Writer · Sammy Wilkinson',
+    sourceUrl:'https://www.thewinewriter.com/reviews/wither-hills-sauvignon-blanc-2025',
+    rows:[
+      {stage:'Texture / palate',line:'Broad, mouth-filling palate with ripe citrus and pineapple, a chalk-like texture and lively tension.'},
+      {stage:'Aroma',line:'White flowers, creamy nuance, lemon peel, yellow grapefruit, green pepper, basil and sea-air character.'},
+      {stage:'Finish',line:'Freshness carries through with a fine mineral impression.'},
+    ],
+  },
+  'josh-cellars': {
+    family:'Wine', name:'Josh Cellars Cabernet Sauvignon', sampleYear:null, dateLabel:'2022 Lodi vintage · April 1, 2026 issue · 14% reference; sample date not stated',checkedAt:'2026-12-25',
+    sourceName:'Wine Enthusiast · Tonya Pitts',
+    sourceUrl:'https://www.wineenthusiast.com/buying-guide/josh-cellars-2022-cabernet-sauvignon-lodi/',
+    rows:[
+      {stage:'Palate',line:'Blackberry and boysenberry with vanilla cream, nutmeg and mocha accents.'},
+      {stage:'Aroma',line:'Ripe dark berries, sage and coriander with a floral edge and toasted oak.'},
+      {stage:'Finish',line:'Silky tannins at the close.'},
+    ],
+  },
+  'caymus': {
+    family:'Wine', name:'Caymus Napa Valley Cabernet Sauvignon', sampleYear:null, dateLabel:'2023 Napa Valley vintage · November 9, 2025 review · ABV not stated; sample date not stated',checkedAt:'2026-12-25',
+    sourceName:'Ken’s Wine Guide · tasting panel',
+    sourceUrl:'https://www.kenswineguide.com/wine_review/Caymus-2023-Napa-Valley-Cabernet-Sauvignon',
+    rows:[
+      {stage:'Texture / palate',line:'Full body, rounded smooth mouthfeel and integrated medium-plus acidity; concentrated black cherry and cedar, cola, licorice, toffee, clove and menthol accents.'},
+      {stage:'Aroma',line:'Restrained black licorice and cherry cola with hints of violet, tobacco and chocolate.'},
+      {stage:'Finish',line:'Fine tannins persist pleasantly.'},
+    ],
+  },
+
   'veuve-clicquot-rose': {
     family:'Wine', name:'Veuve Clicquot Rose Brut Champagne NV', sampleYear:null, dateLabel:'NV · February 1, 2026 issue · 12.5% reference; sample date not stated', checkedAt:'2026-12-25',
     sourceName:'Wine Enthusiast · Anna-Christina Cabrales',
