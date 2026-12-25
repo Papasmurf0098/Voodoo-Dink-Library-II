@@ -3270,10 +3270,10 @@ function supplementalIngredientMarkup(entry) {
   const terms=getIngredientTermNotes(entry);
   const product=getConsolidatedProductNote(entry);
   if(product)return `<details id="profileIngredientNotes" tabindex="-1" class="recipe-references ingredient-product-notes"><summary>Producer product reference</summary>
-    <div><article data-product-note="brancamenta"><h3>Brancamenta · producer reference</h3><p>${escapeHtml(product.notes)}</p>
+    <div><article data-product-note="${escapeAttribute(product.id)}"><h3>${escapeHtml(product.name)} · producer reference</h3><p>${escapeHtml(product.notes)}</p>
       <p class="ingredient-note-evidence">${escapeHtml(product.menuContext)}</p><p class="ingredient-note-evidence">Source checked ${escapeHtml(product.checkedAt)}</p>
-      <div class="ingredient-note-links"><a href="${escapeAttribute(product.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Producer reference: Brancamenta (opens in new tab)">Producer reference ↗</a>
-      <a href="https://voodoobayou.com/menu/" target="_blank" rel="noopener noreferrer" aria-label="Menu reference for Brancamenta (opens in new tab)">Menu ↗</a></div>
+      <div class="ingredient-note-links"><a href="${escapeAttribute(product.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttribute(product.sourceLabel)}: ${escapeAttribute(product.name)} (opens in new tab)">${escapeHtml(product.sourceLabel)} ↗</a>
+      <a href="https://voodoobayou.com/menu/" target="_blank" rel="noopener noreferrer" aria-label="Menu reference for ${escapeAttribute(product.name)} (opens in new tab)">Menu ↗</a></div>
     </article></div></details>`;
   if(!refs.length&&!terms.length)return '';
   const summary=refs.length?`Ingredient product notes · ${refs.length}${terms.length?` · ${terms.length} ${terms.length===1?'term':'terms'}`:''}`:`Ingredient terms · ${terms.length}`;

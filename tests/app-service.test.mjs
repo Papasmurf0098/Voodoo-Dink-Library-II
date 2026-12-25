@@ -2061,3 +2061,22 @@ test('a twice-deferred note gets one bounded retry but never refocuses a closed 
     }finally{ui.close();}
   }
 });
+
+test('canonical Gray Whale producer note adds exact botanical context without changing existing tasting or Pimp Chalice link',async()=>{
+  const ui=await mount('?drink=gray-whale-gin');
+  try{
+    const details=ui.$('#profileIngredientNotes');
+    assert.ok(details);
+    assert.match(details.querySelector('summary').textContent,/Producer product reference/);
+    assert.ok(ui.$('#profileSections [data-profile-section="profileIngredientNotes"]'));
+    ui.click('#profileSections > summary');ui.click('#profileSections [data-profile-section="profileIngredientNotes"]');
+    const note=ui.$('[data-product-note="gray-whale-gin"]');
+    assert.ok(note);
+    assert.equal(details.open,true);
+    assert.match(note.textContent,/Gray Whale Gin.*citrus.*mint.*pine.*almond.*kombu.*dry/is);
+    assert.ok(note.querySelector('a[href="https://graywhalespirits.com/pages/gin"]'));
+    assert.ok(note.querySelector('a[href="https://voodoobayou.com/menu/"]'));
+    assert.doesNotMatch(note.textContent,/Brancamenta/);
+    assert.match(ui.$('#profileTasting').textContent,/Minty and slightly mineral/);
+  }finally{ui.close();}
+});

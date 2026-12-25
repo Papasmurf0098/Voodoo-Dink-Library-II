@@ -1,10 +1,14 @@
 # December 24, 2026 · cycle 103 (published)
 
-## Candidate cycles 124–126
+## Candidate cycle 127
+
+Gray Whale Gin's canonical profile now includes a sourced producer-product note with citrus/mint, pine, almond texture, kombu and a dry finish, plus the exact listed six botanicals. Existing independent tasting, strength, Pimp Chalice historical link, pairing and catalog entries remain unchanged. Reuses the canonical Brancamenta producer disclosure rather than creating another product or dashboard. Distinguishes source and venue label/allergen scope. Two red→green targeted regressions and existing Brancamenta tests passed; 449/449 full local validation, 44 release hashes and unchanged catalogs; publication pending.
+
+## Deployed cycles 124–126
 
 - Deployed diagnostic fixture v4, PR48, 444/444 and Node22/24 CI/Pages, 13 live paths exact. Actual focus trace showed opening animation's computed visibility stayed hidden through first animation frame even when open and non-inert; source later blurred to BODY. Opening now animates opacity without a visibility transition; exit visibility transition retained. Actual retest required before marking solved.
 - Actual root-font scale doubled from 16px to32px, but tasting and original training-list text stayed16px and 390px-width title stayed36px. Equivalent rem font sizes on critical reading/body/title/strength/facts/recipe/pairing text preserve default scale while honoring enlarged root; wrapping safeguards.
-- Actual 200% comparison uses 28px body text in 117.5px columns at 320px. Container capacity now stacks comparisons at ≤14rem and reveals the existing per-column drink labels; default layout and sources retained, older engines retain previous wrapped grid. Three red-to-green checks; 447/447 full local suite, 44 hashes, unchanged catalogs. CI, deployment and actual remeasure pending.
+- Actual 200% comparison uses 28px body text in 117.5px columns at 320px. Container capacity now stacks comparisons at ≤14rem and reveals the existing per-column drink labels; default layout and sources retained, older engines retain previous wrapped grid. Three red-to-green checks; 447/447 full local suite, 44 hashes, unchanged catalogs. [PR #49](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/49) Node22/24 CI and Pages verified; 13 live paths exact. Actual visible modal and retained intended focus on ordinary and exact product-note openings, both exact return controls restored. Root 16→32 now doubles tasting/training text, 390 title36→72, single-column enlarged comparison with visible drink labels; default two columns remain. No measured overflow/undersized targets in sampled 200% desktop fixture.
 
 ## Candidate cycle 123 · diagnostic fixture
 

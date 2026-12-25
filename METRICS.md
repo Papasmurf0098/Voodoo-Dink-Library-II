@@ -1,9 +1,13 @@
 # Voodoo Drink Library · measured development scorecard
 
+## Cycle 127 candidate
+
+One existing canonical Gray Whale profile receives a second, explicitly attributed official producer reference and six named botanicals in its existing source disclosure; zero new catalog records, duplicate notes or ingredient-card associations. Existing independent notes preserved byte-identically in catalog. Two targeted red-to-green groups; full 449/449.
+
 ## Cycles 124–126 baseline and candidate
 
 Actual v4 trace at 320×568: ordinary card first frame after click (86ms later) layer class open, non-inert, computed visibility hidden, active card; visible at next timeout then source loses focus to BODY, no modal focusin by 400ms. Exact note first frame 75ms after click similarly hidden; source loses focus while visibility hidden, then BODY and visible by later samples. Candidate removes transition of visibility on entering, preserves exit transition/opacity and exact note URL.
-Actual root simulation 16→32px, 320×568: title 30→60px and service brief 15.2→30.4px correctly scale; tasting paragraph and training-list row both remain16px. At 200%, compare text 28px spread across 117.5px per column (243 total). At 390px title stays36px at both root sizes, comparison tracks145.5px each at 200%; reader 446→431px. Candidate rem conversion mathematically preserves defaults, and uses relative container width threshold ≤14rem, stack existing columns and visible existing labels. Actual after-measurements pending; no WCAG compliance or real-device claims.
+Actual root simulation 16→32px, 320×568: title 30→60px and service brief 15.2→30.4px correctly scale; tasting paragraph and training-list row both remain16px. At 200%, compare text 28px spread across 117.5px per column (243 total). At 390px title stays36px at both root sizes, comparison tracks145.5px each at 200%; reader 446→431px. Candidate rem conversion mathematically preserves defaults, and uses relative container width threshold ≤14rem, stack existing columns and visible existing labels. Actual after: modal first frame visible, focusin Close/ARTICLE and retained through 400ms, exact return restored. 320 root16→32 tasting and training text 16→32, service15.2→30.4, title30→60; compare body28 and one243px track with static drink label. At 390 title36→72 and one301px track at 200%; root16/320 retains 117.5px paired tracks. At root32 reader431px, profile/comparison/Refine and product recall zero measured overflow/effective undersized targets; study question48 and answer32. No WCAG compliance or real-device claims.
 
 ## Cycle 123 diagnostic baseline
 
