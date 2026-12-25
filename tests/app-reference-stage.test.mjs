@@ -7,14 +7,14 @@ const entries=normalizeCatalog(JSON.parse(readFileSync(new URL('data/drinks.json
 const base={query:'cinnamon',family:'All',category:'All',confidence:'All',scope:'all',favorites:new Set(),recent:[],dish:'',flavor:'',menu:'',tastingOnly:true,tastingStage:'Additional references'};
 const ids=stage=>filterCatalog(entries,{...base,tastingStage:stage}).map(e=>e.id).sort();
 test('additional tasting stages narrow positive evidence and exact excerpts to recorded fields',()=>{
- assert.equal(ids('Additional references').length,16);
- assert.deepEqual(ids('Additional aroma'),['belle-meade-sour-mash-straight-bourbon-whiskey','whistlepig-15-year-estate-oak-rye','whistlepig-piggyback-6-year-rye','widow-jane-decadence','don-julio-1942'].sort());
+ assert.equal(ids('Additional references').length,17);
+ assert.deepEqual(ids('Additional aroma'),['belle-meade-sour-mash-straight-bourbon-whiskey','whistlepig-15-year-estate-oak-rye','whistlepig-piggyback-6-year-rye','widow-jane-decadence','don-julio-1942','chalk-hill'].sort());
  assert.deepEqual(ids('Additional finish'),['pikesville-straight-rye','rittenhouse-rye-bottled-in-bond','sipsmith-london-dry-gin','whistlepig-10-year','jim-beam-black','the-glenlivet-18-year','casamigos-reposado','makers-mark','four-roses-small-batch'].sort());
  assert.deepEqual(ids('Additional palate / texture'),['amaro-di-angostura','belle-glos-clark-telephone','makers-mark']);
  const sample=entries.find(e=>e.id==='whistlepig-10-year');
  assert.deepEqual(tastingMatchLines(sample,'cinnamon','Additional aroma'),[]);
  assert.deepEqual(tastingMatchLines(sample,'cinnamon','Additional finish').map(x=>x.field),['Finish']);
- assert.equal(filterCatalog(entries,{...base,query:'full body',tastingStage:'Additional palate / texture'}).length,29);
+ assert.equal(filterCatalog(entries,{...base,query:'full body',tastingStage:'Additional palate / texture'}).length,30);
  assert.equal(filterCatalog(entries,{...base,query:'full body',tastingStage:'Additional finish'}).length,0);
 });
 test('existing selector counts review stages, preserving scope, source jump and return',async()=>{
@@ -22,7 +22,7 @@ test('existing selector counts review stages, preserving scope, source jump and 
  try{
   const stage=ui.$('#tastingStageSelect');
   const options=Object.fromEntries([...stage.options].map(o=>[o.value,o.textContent]));
-  assert.equal(options['Additional aroma'],'Additional aroma (5)');
+  assert.equal(options['Additional aroma'],'Additional aroma (6)');
   assert.equal(options['Additional finish'],'Additional finish (9)');
   assert.equal(options['Additional palate / texture'],'Additional palate / texture (3)');
   stage.value='Additional finish';stage.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
@@ -129,9 +129,9 @@ test('study action and heading name the selected independent stage before reveal
  const ui=await mount('?family=Wine&tasting=1&tastingStage=Additional+references');
  try{
   const start='[data-action="study-start"]';
-  assert.equal(ui.$(start).textContent,'Study additional references (10)');
+  assert.equal(ui.$(start).textContent,'Study additional references (15)');
   const select=ui.$('#tastingStageSelect');
-  for(const [stage,count] of [['Additional aroma',8],['Additional palate / texture',10],['Additional finish',5]]){
+  for(const [stage,count] of [['Additional aroma',13],['Additional palate / texture',15],['Additional finish',10]]){
    select.value=stage;select.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
    assert.equal(ui.$(start).textContent,'Study '+stage.toLowerCase()+' ('+count+')');
    ui.click(start);assert.match(ui.$('#studyTitle').textContent,new RegExp(stage.slice('Additional '.length),'i'));ui.click('[data-action="study-end"]');
