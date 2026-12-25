@@ -658,6 +658,7 @@ test('prospective dish counts predict each selection under all other drink restr
     const pool=state.members?entries.filter(e=>state.members.has(e.id)):entries;
     const result=filterCatalog(entries,state,{navigationCounts:counts,members:state.members});
     assert.deepEqual(result,filterCatalog(pool,state));
+    assert.equal(counts.dishes.get('')||0,filterCatalog(pool,{...state,dish:''}).length,'Any dish must predict removal of only the dish filter');
     for(const dish of food.dishes.filter(d=>d.status==='listed')){
       assert.equal(counts.dishes.get(dish.id)||0,filterCatalog(pool,{...state,dish:dish.id}).length,JSON.stringify([state.family,state.query,state.scope,dish.id]));
     }

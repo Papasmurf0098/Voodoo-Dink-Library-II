@@ -710,6 +710,7 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
     }
     if(!menuMatches)return false;
     if (navigationCounts?.dishes && familyMatches && categoryMatches) {
+      add(navigationCounts.dishes,'');
       for (const id of new Set((entry.pairings?.restaurant||[]).map(pair=>pair.dishId).filter(Boolean))) add(navigationCounts.dishes,id);
     }
     if (!dishMatches) return false;
