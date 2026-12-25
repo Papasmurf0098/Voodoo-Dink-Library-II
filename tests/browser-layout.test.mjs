@@ -70,7 +70,7 @@ test('responsive fixture offers short and tall viewports and reports remaining r
   const html=readFileSync(new URL('./browser/layout.html',import.meta.url),'utf8');
   assert.match(html,/id="viewportHeight"/);
   assert.match(html,/frame\.style\.height=value\+'px'/);
-  assert.match(html,/layout-probe\.mjs\?v=5/);
+  assert.match(html,/layout-probe\.mjs\?v=6/);
   const probe=readFileSync(new URL('./browser/layout-probe.mjs',import.meta.url),'utf8');
   assert.match(probe,/viewportHeight:\s*win\.innerHeight/);
   assert.match(probe,/readerHeight/);
@@ -289,4 +289,19 @@ test('geometry probe reports content-free example group dimensions for visible p
     doc.querySelector('#studyExamples').hidden=true;
     assert.equal(measureLayout({contentDocument:doc,contentWindow:dom.window}).studyExampleMetrics,null);
   }finally{dom.window.close();}
+});
+
+test('long tasting and training selector options cannot force the result bar beyond narrow enlarged-text bounds',()=>{
+  const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+  const label=css.match(/\.training-field-control\s*\{([^}]+)\}/)?.[1]||'';
+  assert.match(label,/min-width:\s*0/);
+  assert.match(label,/max-width:\s*100%/);
+  assert.match(label,/flex:\s*1\s+1\s+100%/);
+  assert.match(label,/overflow-wrap:\s*anywhere/);
+  const select=css.match(/\.training-field-control\s+\.select-control\s*\{([^}]+)\}/)?.[1]||'';
+  assert.match(select,/min-width:\s*0/);
+  assert.match(select,/max-width:\s*100%/);
+  assert.match(select,/min-height:\s*44px/);
+  const probe=readFileSync(new URL('./browser/layout-probe.mjs',import.meta.url),'utf8');
+  assert.match(probe,/['"]\.training-field-control['"]/);
 });

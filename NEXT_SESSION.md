@@ -1,19 +1,28 @@
 # Voodoo Drink Library II · next session
 
-## Candidate cycle 165 · additional tasting recall
-Existing Study selection control follows explicit Additional references scope, with its own practice mode and separate resumable checkpoint; all 23 eligible references in unique 10/10/3 rounds, exact source date and scoped stage answers, direct inspection/return to same card. Same-tab and reload recovery preserve independent primary and additional practice; compact content fingerprint stores no answer/source text. Three tests red→green, full 511/511 passed; publication pending.
+## Candidate cycle 166 · enlarged-text selection shrink
 
-## Candidate cycle 164 · exact empty-search recovery
-When default primary tasting has zero results but independent references match, show counted switch and vice versa. Existing query/family/category/group/dish/flavor restrictions retained; stale changed queries settle before action. No suggestion based on pending dish or zero alternate count. Two targets red→green, full 508/508 passed; publication pending.
+PR62 rounds 161–165 deployed main 241448530846b542103086365508f91ba5d6c36a, exact tree 5f36ec4d258360f12406a75476841817611b99b2, runtime 47bd60c69b03e1a82e16223b; 511/511 local, CI 51735311172 Node22/24 success, Pages 51735510337 build/deploy/report success, 15 public paths match exact bytes. All 359 related rankings/reasons, nine flavor facets, both catalog JSONs unchanged.
 
-## Candidate cycle 163 · searchable additional references
-Existing tasting field selector now offers explicit Additional references (23 exact profiles) with prospective counts, source-stage excerpts, exact profile note focus and route/Back restore. All primary stages remain separate; 540 legacy search/filter/ranking combinations identical. Two target tests red→green, full 506/506 passed; publication pending.
+Actual release165, 320×568 desktop CSS viewport at 200% root text: chicory ginger nuts primary 0→1 additional Appleton, exact Jan 19 2024 43% sample finish excerpt, profile note focus top133. Appleton/Santa Teresa comparison 2 references, section y3876→133 and reciprocal focus return; zero measured issues in comparison. Practice single Appleton answer, Inspect tasting reference focus top183 and exact return to revealed card, Pause offers resume 1/1. Enlarged-text study result-bar overflow observed: result bar 247px client, 422px scroll; tasting label 422px and native select 420px client, library stage 271px client vs434px scroll. Study panel itself fit 245px. Root cause auto minimum intrinsic option width and non-shrinking flex label, not the answer. Cycle166 bounds label and select, retains 44px height and measures label explicitly.
 
-## Candidate cycle 162 · comparison tasting jump
-Baseline live Beefeater–Sipsmith at 320×568/200%: overview y437, additional tasting y3647, no shortcut. Added one conditional counted jump and exact return with focus; no route/data mutation. Targeted 2 red→green; full 504/504 passed; publication pending.
+Targeted layout test red→green (25/25 layout checks); full 512/512 passed; publication pending. No native phone, VoiceOver or touch claims.
 
-## Candidate cycle 161 · five additional references
-Separate exact sourced observations for Appleton Rare Casks 12, St. George Terroir, Teremana Blanco/Reposado and Espolòn Blanco; 23 scoped references. Direct BTI tasting dates vs Drinkhacker publication dates explicitly distinguished; no unsupported body, venue ABV, variant or measured sweetness claims. Two targeted tests red→green. Full baseline 500/500; candidate full 502/502 passed; publication pending.
+
+## Deployed cycle 165 · additional tasting recall
+Existing Study selection control follows explicit Additional references scope, with its own practice mode and separate resumable checkpoint; all 23 eligible references in unique 10/10/3 rounds, exact source date and scoped stage answers, direct inspection/return to same card. Same-tab and reload recovery preserve independent primary and additional practice; compact content fingerprint stores no answer/source text. Three tests red→green, full 511/511 passed; deployed (PR62).
+
+## Deployed cycle 164 · exact empty-search recovery
+When default primary tasting has zero results but independent references match, show counted switch and vice versa. Existing query/family/category/group/dish/flavor restrictions retained; stale changed queries settle before action. No suggestion based on pending dish or zero alternate count. Two targets red→green, full 508/508 passed; deployed (PR62).
+
+## Deployed cycle 163 · searchable additional references
+Existing tasting field selector now offers explicit Additional references (23 exact profiles) with prospective counts, source-stage excerpts, exact profile note focus and route/Back restore. All primary stages remain separate; 540 legacy search/filter/ranking combinations identical. Two target tests red→green, full 506/506 passed; deployed (PR62).
+
+## Deployed cycle 162 · comparison tasting jump
+Baseline live Beefeater–Sipsmith at 320×568/200%: overview y437, additional tasting y3647, no shortcut. Added one conditional counted jump and exact return with focus; no route/data mutation. Targeted 2 red→green; full 504/504 passed; deployed (PR62).
+
+## Deployed cycle 161 · five additional references
+Separate exact sourced observations for Appleton Rare Casks 12, St. George Terroir, Teremana Blanco/Reposado and Espolòn Blanco; 23 scoped references. Direct BTI tasting dates vs Drinkhacker publication dates explicitly distinguished; no unsupported body, venue ABV, variant or measured sweetness claims. Two targeted tests red→green. Full baseline 500/500; candidate full 502/502 passed; deployed (PR62).
 
 
 PR61 rounds 158–160 merged main 4cb12ecbbecacd1c8cc650a10b4dee220df7fd91, exact tree d6bdb1094b011704996e20d11098856fa92fb27f, runtime 416a119b9a2893a349960e17; 500/500 full tests, CI 51732236976 Node22/24, Pages 51732457820 all success; 15 live assets exact. PR60 rounds153–157 also deployed, 495/495.

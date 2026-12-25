@@ -1,18 +1,27 @@
 # Voodoo Drink Library · measured development scorecard
 
-## Candidate cycle 165 · exact independent reference practice
+## Candidate cycle 166 · enlarged-text selection shrink
+
+PR62 rounds 161–165 deployed main 241448530846b542103086365508f91ba5d6c36a, exact tree 5f36ec4d258360f12406a75476841817611b99b2, runtime 47bd60c69b03e1a82e16223b; 511/511 local, CI 51735311172 Node22/24 success, Pages 51735510337 build/deploy/report success, 15 public paths match exact bytes. All 359 related rankings/reasons, nine flavor facets, both catalog JSONs unchanged.
+
+Actual release165, 320×568 desktop CSS viewport at 200% root text: chicory ginger nuts primary 0→1 additional Appleton, exact Jan 19 2024 43% sample finish excerpt, profile note focus top133. Appleton/Santa Teresa comparison 2 references, section y3876→133 and reciprocal focus return; zero measured issues in comparison. Practice single Appleton answer, Inspect tasting reference focus top183 and exact return to revealed card, Pause offers resume 1/1. Enlarged-text study result-bar overflow observed: result bar 247px client, 422px scroll; tasting label 422px and native select 420px client, library stage 271px client vs434px scroll. Study panel itself fit 245px. Root cause auto minimum intrinsic option width and non-shrinking flex label, not the answer. Cycle166 bounds label and select, retains 44px height and measures label explicitly.
+
+Targeted layout test red→green (25/25 layout checks); full 512/512 passed; publication pending. No native phone, VoiceOver or touch claims.
+
+
+## Deployed cycle 165 · exact independent reference practice
 23 additional reference profiles can now be studied, 10/10/3 unique cards in synthetic full pass. Separate selection checkpoint and source fingerprint; no answer/source text stored, no Recent or permanent storage change. Synthetic exact profile detour focus and return, primary and additional pause/reload, all 23 once. Three target tests green. Physical iPhone/VoiceOver unverified.
 
-## Candidate cycle 164 · counted corpus recovery
+## Deployed cycle 164 · counted corpus recovery
 Synthetic chicory in Spirit/Rum: 0 primary, 1 independent Appleton. Yuzu in Cocktail: 0 independent, 2 primary. One explicit alternate action preserves query and all other restrictions; obsolete action after changed query cannot switch. Target tests green.
 
-## Candidate cycle 163 · discover scoped independent tasting words
+## Deployed cycle 163 · discover scoped independent tasting words
 23 independently sourced profiles become explicitly searchable via existing tasting selector. Report actual word beginnings and exact source stage/date, not provider/date metadata. Synthetic 540 broad plus all four primary stages, varied query/dish/flavor/favorites/family filters and Best match ranking unchanged compared to 162. Alternative counts and exact card detour/return tested, no new flavor claims.
 
-## Candidate cycle 162 · navigation
-Observed additional comparison evidence 3210px below overview at 320×568/200%. One optional jump when either exact reference exists, reciprocal return focus; existing rows/selection unchanged. Two targeted tests green; actual after pending.
+## Deployed cycle 162 · navigation
+Observed additional comparison evidence 3210px below overview at 320×568/200%. One optional jump when either exact reference exists, reciprocal return focus; existing rows/selection unchanged. Two targeted tests green; actual after verified; see above.
 
-## Candidate cycle 161 · additional source context
+## Deployed cycle 161 · additional source context
 18→23 independent exact references, 5 profiles with new aroma/palate/finish context (Appleton body gap specifically addressed). Source/date/variant guards and comparison(primary notes intact) tests red→green. No change to either catalog JSON or existing flavor counts. Actual baseline Beefeater→Sipsmith at 320×568/200%: additional reference section y3647, overview y437, Body y1902 (no shortcut).
 
 
