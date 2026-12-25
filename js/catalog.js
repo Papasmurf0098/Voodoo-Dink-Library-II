@@ -39,13 +39,57 @@ export function getCocktailMenuSections(entry) {
 // is the named bottle program, not all wines or verified stock/vintage.
 export const WINE_SPECIAL_CHECKED_AT='2026-12-25';
 const MONDAY_WINE_IDS=new Set(['beeker','meiomi','sterling-vintners','boneshaker','thomas-schmitt','fleurs-de-prairie','proverb','chalk-hill','barone-fini','opera-prima','moet-chandon']);
-export const BEVERAGE_MENU_SECTIONS=Object.freeze({...COCKTAIL_MENU_SECTIONS,'monday-wines':'Monday wine special'});
-export const BEVERAGE_SERVICE_WINDOWS=Object.freeze({...COCKTAIL_SERVICE_WINDOWS,'monday-wines':'Monday wine special: selected bottles explicitly marked in the retrieved wine list.'});
-export const beverageMenuSectionFamily=key=>key==='monday-wines'?'Wine':Object.hasOwn(COCKTAIL_MENU_SECTIONS,key)?'Cocktail':'';
-export const beverageMenuSectionServiceCheckedAt=key=>key==='monday-wines'?WINE_SPECIAL_CHECKED_AT:COCKTAIL_SERVICE_WINDOWS_CHECKED_AT;
+export const DAILY_BEVERAGE_SPECIAL_CHECKED_AT='2026-12-25';
+export const BOURBON_BASH_GROUP_NOTE='Bourbon Bash Mondays: dine-in listing names all bourbons as a group; confirm bottle eligibility.';
+export const BEVERAGE_MENU_SECTIONS=Object.freeze({...COCKTAIL_MENU_SECTIONS,'monday-wines':'Monday wine special','bourbon-bash-monday':'Bourbon Bash Monday · named cocktail'});
+export const BEVERAGE_SERVICE_WINDOWS=Object.freeze({...COCKTAIL_SERVICE_WINDOWS,
+  'monday-wines':'Monday wine special: selected bottles explicitly marked in the retrieved wine list.',
+  'bourbon-bash-monday':'Bourbon Bash Mondays: dine-in listing. Black Magic Lemonade is the exact named cocktail; all bourbons and Voodoo Old Fashioneds are group wording, not exact bottle or expression confirmation.',
+});
+export const beverageMenuSectionFamily=key=>key==='monday-wines'?'Wine':key==='bourbon-bash-monday'||Object.hasOwn(COCKTAIL_MENU_SECTIONS,key)?'Cocktail':'';
+export const beverageMenuSectionServiceCheckedAt=key=>key==='monday-wines'?WINE_SPECIAL_CHECKED_AT:key==='bourbon-bash-monday'?DAILY_BEVERAGE_SPECIAL_CHECKED_AT:COCKTAIL_SERVICE_WINDOWS_CHECKED_AT;
+export const beverageMenuSectionCheckedAt=key=>key==='monday-wines'?WINE_SPECIAL_CHECKED_AT:key==='bourbon-bash-monday'?DAILY_BEVERAGE_SPECIAL_CHECKED_AT:COCKTAIL_MENU_SECTIONS_CHECKED_AT;
 export function getBeverageMenuSections(entry) {
-  if(entry?.family==='Wine'&&entry.menu?.status==='listed'&&!entry.duplicateOf&&MONDAY_WINE_IDS.has(entry.id))return ['monday-wines'];
-  return getCocktailMenuSections(entry);
+  if(entry?.menu?.status!=='listed'||entry.duplicateOf)return [];
+  if(entry.family==='Wine'&&MONDAY_WINE_IDS.has(entry.id))return ['monday-wines'];
+  const sections=getCocktailMenuSections(entry);
+  return entry.family==='Cocktail'&&entry.id==='black-magic-lemonade'?[...sections,'bourbon-bash-monday']:sections;
+}
+// Program wording is an independently sourced service reference, NOT an
+// exact membership. Do not rank these ambiguous versions as special results.
+const programContext=(label,detail,checkedAt=DAILY_BEVERAGE_SPECIAL_CHECKED_AT)=>Object.freeze({label,detail,checkedAt,sourceUrl:'https://voodoobayou.com/menu/'});
+const oldFashionedContext=programContext('Bourbon Bash Mondays · wording only','The dine-in program lists Voodoo Old Fashioneds but does not identify the exact expression. The classic, smoked and private-barrel versions remain separate; confirm the actual offered version.');
+const hurricaneContext=programContext('Fat Tuesdays · wording only','The dine-in program lists Hurricanes but does not specify the frozen version. Frozen Hurricane is separately named in the frozen and Happy Hour sections; confirm the actual offered version.');
+const BEVERAGE_PROGRAM_CONTEXT=Object.freeze({
+  'voodoo-smoked-old-fashioned':oldFashionedContext,
+  'house-old-fashioned':oldFashionedContext,
+  'blantons-private-barrel-old-fashioned':oldFashionedContext,
+  'frozen-hurricane':hurricaneContext,
+});
+// The featured spirits line names four brand/category families, not
+// exact expressions. These existing reference profiles have scoped
+// context only; no filter membership or measured strength is inferred.
+export const FEATURED_SPIRIT_BRANDS_CHECKED_AT='2026-12-25';
+const FEATURED_BRANDS_GROUP='The Happy Hour bar only listing names Old Forester, Svedka Vodka, Planteray Rum and Corazon Tequila, with mixers listed. The menu does not identify an exact expression or strength. Confirm the served bottle.';
+const featuredBrandContext=detail=>programContext('Happy Hour featured spirits · brand wording only',FEATURED_BRANDS_GROUP+' '+detail,FEATURED_SPIRIT_BRANDS_CHECKED_AT);
+const planterayContext=featuredBrandContext('Planteray Rum is named generically; 3 Stars, Original Dark and pineapple expressions are separate references, not confirmed featured pours.');
+const FEATURED_SPIRIT_CONTEXT=Object.freeze({
+  'old-forester-house-bourbon':featuredBrandContext('Old Forester is a brand line, not confirmation of the house bourbon release or proof.'),
+  'svedka-vodka':featuredBrandContext('Svedka Vodka is named, without a specific market release or recipe.'),
+  'planteray-3-stars':planterayContext,
+  'planteray-original-dark':planterayContext,
+  'planteray-stiggins-fancy-pineapple':planterayContext,
+  'corazon-tequila-blanco':featuredBrandContext('Corazon Tequila is named generically; it does not establish the blanco expression.'),
+});
+export function getBeverageProgramContext(entry){
+  if(entry?.menu?.status!=='listed'||entry.duplicateOf)return [];
+  if(Object.hasOwn(FEATURED_SPIRIT_CONTEXT,entry.id)){
+    const family=entry.id==='old-forester-house-bourbon'?'Whiskey':'Spirit';
+    return entry.family===family?[FEATURED_SPIRIT_CONTEXT[entry.id]]:[];
+  }
+  if(entry.family!=='Cocktail')return [];
+  const note=Object.hasOwn(BEVERAGE_PROGRAM_CONTEXT,entry.id)?BEVERAGE_PROGRAM_CONTEXT[entry.id]:null;
+  return note?[note]:[];
 }
 
 export const TRAINING_FIELDS = Object.freeze({ingredients:'Ingredients',build:'Build / batch',ice:'Ice / method',presentation:'Glass / garnish'});

@@ -1,4 +1,4 @@
-import {EXPECTED_YOU_PICK_IDS} from './food-expectations.mjs';
+import {EXPECTED_YOU_PICK_IDS,EXPECTED_HAPPY_HOUR_IDS} from './food-expectations.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -12,7 +12,7 @@ const tue=['blackened-chicken-po-boy','fried-oyster-po-boy','prime-rib-po-boy','
 test('special program label searches expose only recorded exact single-program contexts, never note ingredient details',()=>{
  assert.deepEqual(ids('Wednesday'),oysters);
  assert.deepEqual(ids('Fat Tuesday'),tue);
- assert.deepEqual(ids('Happy Hour'),[...oysters,'wings'].sort());
+ assert.deepEqual(ids('Happy Hour'),EXPECTED_HAPPY_HOUR_IDS);
  assert.deepEqual(ids('Thursday'),['cajun-tomahawk','thursday-prime-rib']);
  assert.deepEqual(ids('You Pick 2'),EXPECTED_YOU_PICK_IDS);
  assert.deepEqual(ids('Wednesday Frenchman fried oysters'),['frenchmen-fried-oysters']);

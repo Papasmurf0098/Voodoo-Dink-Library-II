@@ -1,0 +1,58 @@
+{
+  "checkedAt": "2026-12-25",
+  "sourceUrl": "https://voodoobayou.com/menu/",
+  "locationUrl": "https://voodoobayou.com/palmbeachgardens/",
+  "sourceSection": "Daily Specials / Bourbon Bash Mondays and Fat Tuesdays (Dine in only)",
+  "scope": "Dated exact named cocktail or program wording only; not current stock, exact bottle, measured strength, price or live availability. Do not map generic promotion names to any drink recipe or bottle.",
+  "exactNamedCocktailIds": [
+    "black-magic-lemonade"
+  ],
+  "exactNamedListing": "Bourbon Bash Mondays: dine-in listing. Black Magic Lemonade is the exact named cocktail; all bourbons and Voodoo Old Fashioneds are group wording, not exact bottle or expression confirmation.",
+  "groupScope": "Bourbon Bash Mondays: dine-in listing names all bourbons as a group; confirm bottle eligibility.",
+  "contextualNotes": [
+    {
+      "id": "voodoo-smoked-old-fashioned",
+      "notes": [
+        {
+          "label": "Bourbon Bash Mondays · wording only",
+          "detail": "The dine-in program lists Voodoo Old Fashioneds but does not identify the exact expression. The classic, smoked and private-barrel versions remain separate; confirm the actual offered version.",
+          "checkedAt": "2026-12-25",
+          "sourceUrl": "https://voodoobayou.com/menu/"
+        }
+      ]
+    },
+    {
+      "id": "house-old-fashioned",
+      "notes": [
+        {
+          "label": "Bourbon Bash Mondays · wording only",
+          "detail": "The dine-in program lists Voodoo Old Fashioneds but does not identify the exact expression. The classic, smoked and private-barrel versions remain separate; confirm the actual offered version.",
+          "checkedAt": "2026-12-25",
+          "sourceUrl": "https://voodoobayou.com/menu/"
+        }
+      ]
+    },
+    {
+      "id": "blantons-private-barrel-old-fashioned",
+      "notes": [
+        {
+          "label": "Bourbon Bash Mondays · wording only",
+          "detail": "The dine-in program lists Voodoo Old Fashioneds but does not identify the exact expression. The classic, smoked and private-barrel versions remain separate; confirm the actual offered version.",
+          "checkedAt": "2026-12-25",
+          "sourceUrl": "https://voodoobayou.com/menu/"
+        }
+      ]
+    },
+    {
+      "id": "frozen-hurricane",
+      "notes": [
+        {
+          "label": "Fat Tuesdays · wording only",
+          "detail": "The dine-in program lists Hurricanes but does not specify the frozen version. Frozen Hurricane is separately named in the frozen and Happy Hour sections; confirm the actual offered version.",
+          "checkedAt": "2026-12-25",
+          "sourceUrl": "https://voodoobayou.com/menu/"
+        }
+      ]
+    }
+  ]
+}

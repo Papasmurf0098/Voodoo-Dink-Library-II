@@ -1,0 +1,75 @@
+{
+  "checkedAt": "2026-12-25",
+  "sourceUrl": "https://voodoobayou.com/menu/",
+  "locationUrl": "https://voodoobayou.com/palmbeachgardens/",
+  "sourceSection": "Happy Hour / Featured Spirits",
+  "recordedBrands": [
+    "Old Forester",
+    "Svedka Vodka",
+    "Planteray Rum",
+    "Corazon Tequila"
+  ],
+  "scope": "Brand/category wording only, bar-only parent listing with mixers. No individual featured bottle, expression, ABV, current availability, price or guaranteed eligibility inferred. The six linked entries are reference profiles, not exact filter memberships.",
+  "contextualReferences": [
+    {
+      "id": "old-forester-house-bourbon",
+      "name": "Old Forester House Bourbon",
+      "note": {
+        "label": "Happy Hour featured spirits · brand wording only",
+        "detail": "The Happy Hour bar only listing names Old Forester, Svedka Vodka, Planteray Rum and Corazon Tequila, with mixers listed. The menu does not identify an exact expression or strength. Confirm the served bottle. Old Forester is a brand line, not confirmation of the house bourbon release or proof.",
+        "checkedAt": "2026-12-25",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      }
+    },
+    {
+      "id": "svedka-vodka",
+      "name": "SVEDKA Vodka",
+      "note": {
+        "label": "Happy Hour featured spirits · brand wording only",
+        "detail": "The Happy Hour bar only listing names Old Forester, Svedka Vodka, Planteray Rum and Corazon Tequila, with mixers listed. The menu does not identify an exact expression or strength. Confirm the served bottle. Svedka Vodka is named, without a specific market release or recipe.",
+        "checkedAt": "2026-12-25",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      }
+    },
+    {
+      "id": "planteray-3-stars",
+      "name": "Planteray 3 Stars",
+      "note": {
+        "label": "Happy Hour featured spirits · brand wording only",
+        "detail": "The Happy Hour bar only listing names Old Forester, Svedka Vodka, Planteray Rum and Corazon Tequila, with mixers listed. The menu does not identify an exact expression or strength. Confirm the served bottle. Planteray Rum is named generically; 3 Stars, Original Dark and pineapple expressions are separate references, not confirmed featured pours.",
+        "checkedAt": "2026-12-25",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      }
+    },
+    {
+      "id": "planteray-original-dark",
+      "name": "Planteray Original Dark",
+      "note": {
+        "label": "Happy Hour featured spirits · brand wording only",
+        "detail": "The Happy Hour bar only listing names Old Forester, Svedka Vodka, Planteray Rum and Corazon Tequila, with mixers listed. The menu does not identify an exact expression or strength. Confirm the served bottle. Planteray Rum is named generically; 3 Stars, Original Dark and pineapple expressions are separate references, not confirmed featured pours.",
+        "checkedAt": "2026-12-25",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      }
+    },
+    {
+      "id": "planteray-stiggins-fancy-pineapple",
+      "name": "Planteray Stiggins’ Fancy Pineapple",
+      "note": {
+        "label": "Happy Hour featured spirits · brand wording only",
+        "detail": "The Happy Hour bar only listing names Old Forester, Svedka Vodka, Planteray Rum and Corazon Tequila, with mixers listed. The menu does not identify an exact expression or strength. Confirm the served bottle. Planteray Rum is named generically; 3 Stars, Original Dark and pineapple expressions are separate references, not confirmed featured pours.",
+        "checkedAt": "2026-12-25",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      }
+    },
+    {
+      "id": "corazon-tequila-blanco",
+      "name": "Corazón Tequila Blanco",
+      "note": {
+        "label": "Happy Hour featured spirits · brand wording only",
+        "detail": "The Happy Hour bar only listing names Old Forester, Svedka Vodka, Planteray Rum and Corazon Tequila, with mixers listed. The menu does not identify an exact expression or strength. Confirm the served bottle. Corazon Tequila is named generically; it does not establish the blanco expression.",
+        "checkedAt": "2026-12-25",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      }
+    }
+  ]
+}
