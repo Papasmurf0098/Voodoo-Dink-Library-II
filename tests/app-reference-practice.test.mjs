@@ -1,3 +1,4 @@
+import {EXPECTED_REFERENCE_TOTAL,expectedRounds} from './reference-expectations.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mount,until} from './app-fixture.mjs';
@@ -50,22 +51,22 @@ test('additional and primary tasting practice retain distinct paused checkpoints
   select(next,'');assert.match(next.$(start).textContent,/Resume tasting/);
  }finally{next.close();}
 });
-test('all 110 additional tasting references remain eligible in unique bounded rounds without recordings of performance',async()=>{
+test('all additional tasting references remain eligible in unique bounded rounds without recordings of performance',async()=>{
  const ui=await mount('?tasting=1&tastingStage=Additional+references');
  try{
-  assert.equal(ui.$(start).textContent,'Study additional references (110)');
+  assert.equal(ui.$(start).textContent,'Study additional references ('+EXPECTED_REFERENCE_TOTAL+')');
   const seen=new Set(),before=JSON.stringify(ui.win.localStorage);
   ui.click(start);
-  for(const length of [10,10,10,10,10,10,10,10,10,10,10]){
+  for(const length of expectedRounds(EXPECTED_REFERENCE_TOTAL)){
    for(let i=0;i<length;i++){
     const name=ui.$('#studyQuestion').textContent;assert.ok(!seen.has(name),name);seen.add(name);
     assert.match(ui.$('#studyProgress').textContent,new RegExp((i+1)+' of '+length));
     ui.click(reveal);assert.match(ui.$('#studyAnswer').textContent,/Additional independent tasting/);
     ui.click('[data-action="study-next"]');
    }
-   if(seen.size<110)ui.click('[data-action="study-continue"]');
+   if(seen.size<EXPECTED_REFERENCE_TOTAL)ui.click('[data-action="study-continue"]');
   }
-  assert.equal(seen.size,110);assert.equal(ui.$('[data-action="study-continue"]'),null);
+  assert.equal(seen.size,EXPECTED_REFERENCE_TOTAL);assert.equal(ui.$('[data-action="study-continue"]'),null);
   assert.equal(JSON.stringify(ui.win.localStorage),before);
  }finally{ui.close();}
 });

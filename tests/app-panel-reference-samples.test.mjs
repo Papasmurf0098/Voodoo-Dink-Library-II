@@ -1,3 +1,4 @@
+import {expectedReferenceCount} from './reference-expectations.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -31,7 +32,7 @@ test('five new exact independent references preserve chilled panel and edition s
  assert.match(byId('few-straight-bourbon').tasting.body,/not separately described/i);
  const normalized=normalizeCatalog({entries:es}),grey=normalized.find(x=>x.id==='grey-goose-vodka');
  const state={family:'All',category:'All',scope:'all',query:'',favorites:new Set(),recent:[],confidence:'All',dish:'',flavor:'',menu:'',tastingOnly:true};
- for(const [stage,count] of [['Additional references',110],['Additional aroma',99],['Additional palate / texture',110],['Additional finish',94]])assert.equal(filterCatalog(normalized,{...state,tastingStage:stage}).length,count);
+ for(const [stage,count] of ['Additional references','Additional aroma','Additional palate / texture','Additional finish'].map(stage=>[stage,expectedReferenceCount(stage)]))assert.equal(filterCatalog(normalized,{...state,tastingStage:stage}).length,count);
  assert.deepEqual(tastingMatchLines(grey,'','Additional finish'),[]);
  assert.ok(tastingMatchLines(grey,'melon','Additional palate / texture').length);
  assert.deepEqual(tastingMatchLines(grey,'melon','Additional aroma'),[]);

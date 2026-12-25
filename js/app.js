@@ -2687,6 +2687,7 @@ function openProfile(id, trigger = document.activeElement, {studyTrainingSource=
   const tastingJump=!state.selectedId&&state.tastingOnly&&fromSelection;
   const trainingJump=trigger?.dataset?.referenceSource==='reverse'&&trigger.dataset.trainingOnly==='true';
   const reverseTraining=trainingJump?(ingredientReferences.trainingForward.get(id)||[]).find(ref=>ref.productId===state.selectedId):null;
+  const reverseCatalog=trigger?.dataset?.referenceSource==='reverse'&&!trainingJump?(ingredientReferences.forward.get(id)||[]).find(ref=>ref.productId===state.selectedId):null;
   const requestedNote=studyIngredientSource?.type==='product'?studyIngredientSource.noteId:trigger?.dataset?.ingredientNoteJump;
   const productNoteJump=requestedNote&&supplementalRecipeReferences.get(requestedNote)?.some(row=>row.recipeId===id)?requestedNote:'';
   cancelSearch();
@@ -2714,10 +2715,23 @@ function openProfile(id, trigger = document.activeElement, {studyTrainingSource=
   const depth = parentProfileId ? currentDepth + 1 : 1;
   state.selectedId = id;
   syncUrl({ push: true, depth, parentProfileId });
-  renderProfile(id,{ingredientJump,tastingJump,trainingJump,reverseTraining,productNoteJump,studyTrainingSource,studyIngredientSource});
+  renderProfile(id,{ingredientJump,tastingJump,trainingJump,reverseTraining,reverseCatalog,productNoteJump,studyTrainingSource,studyIngredientSource});
 }
 
-function renderProfile(id, { fromHistory = false, ingredientJump = false, tastingJump=false, trainingJump=false, reverseTraining=null, productNoteJump='', studyTrainingSource=null, studyIngredientSource=null } = {}) {
+// Modal opening can defer focus. Retry only explicit source targets,
+// only while focus is unclaimed and the original dialog remains active.
+function focusProfileSource(target,id,retry=false){
+  target.scrollIntoView?.({block:'start',behavior:'instant'});
+  target.focus({preventScroll:true});
+  const canRetry=()=>retry&&state.selectedId===id&&target.isConnected&&!closingProfile&&!profileBackPending&&
+    elements.profileLayer.classList.contains('is-open')&&document.activeElement===document.body;
+  if(canRetry())requestAnimationFrame(()=>{
+    if(!canRetry())return;
+    target.focus({preventScroll:true});
+    if(canRetry())setTimeout(()=>{if(canRetry())target.focus({preventScroll:true});},300);
+  });
+}
+function renderProfile(id, { fromHistory = false, ingredientJump = false, tastingJump=false, trainingJump=false, reverseTraining=null, reverseCatalog=null, productNoteJump='', studyTrainingSource=null, studyIngredientSource=null } = {}) {
   const entry = state.entries.find((item) => item.id === id);
   if (entry && history.state?.voodoo?.selectedId===id && !history.state.voodoo.profileKey) syncUrl();
   if (!entry) {
@@ -2874,7 +2888,9 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
   }
   const studyInspection=!fromHistory&&studyRound?.revealed&&studyRound.cards[studyRound.index]?.id===id;
   const trainingTarget = !fromHistory&&(trainingJump||studyTrainingSource||state.trainingOnly||(studyInspection&&studyRound.mode==='build')) ? elements.profilePanel.querySelector('#profileTraining') : null;
-  const ingredientTarget=ingredientJump&&!fromHistory?elements.profilePanel.querySelector('#profileIngredients'):null;
+  const ingredientSection=(ingredientJump||reverseCatalog)&&!fromHistory?elements.profilePanel.querySelector('#profileIngredients'):null;
+  const exactRecordedLines=reverseCatalog&&ingredientSection?[...ingredientSection.querySelectorAll('button[data-reference-source="catalog"]')].filter(node=>node.dataset.drinkId===reverseCatalog.productId&&node.querySelector('strong')?.textContent===reverseCatalog.line):[];
+  const ingredientTarget=exactRecordedLines.length===1?exactRecordedLines[0]:ingredientSection;
   const tastingTarget=!fromHistory&&(tastingJump||studyInspection&&(studyRound.mode==='reference'||studyRound.mode==='tasting'&&primaryStudyStage()))?elements.profilePanel.querySelector(additionalTastingSelected()?'#profileIndependentTasting':'#profileTasting'):null;
   const pairingTarget=studyInspection&&studyRound.mode==='pairing'?elements.profilePanel.querySelector('#profilePairings'):null;
   const productNoteTarget=!fromHistory&&productNoteJump?[...elements.profilePanel.querySelectorAll('[data-product-note]')].find(node=>node.dataset.productNote===productNoteJump):null;
@@ -2891,42 +2907,18 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
   requestAnimationFrame(() => {
     if (state.selectedId !== id) return;
     if(noteTarget?.isConnected){
-      noteTarget.scrollIntoView?.({block:'start',behavior:'instant'});
-      noteTarget.focus({preventScroll:true});
-      // Modal opening can defer focus in a rendering engine even when the
-      // exact note is visible and scrolled. Recover only an unclaimed focus;
-      // never move a reader who has already focused another control.
-      const canRetry=()=>state.selectedId===id&&noteTarget.isConnected&&!closingProfile&&!profileBackPending&&
-        elements.profileLayer.classList.contains('is-open')&&document.activeElement===document.body;
-      if(canRetry())requestAnimationFrame(()=>{
-        if(!canRetry())return;
-        noteTarget.focus({preventScroll:true});
-        if(canRetry())setTimeout(()=>{
-          if(canRetry())noteTarget.focus({preventScroll:true});
-        },300);
-      });
+      focusProfileSource(noteTarget,id,true);
     } else if(pairingTarget?.isConnected){
       pairingTarget.scrollIntoView?.({block:'start',behavior:'instant'});
       pairingTarget.focus({preventScroll:true});
     } else if (ingredientTarget?.isConnected){
-      ingredientTarget.scrollIntoView?.({block:'start',behavior:'instant'});
-      ingredientTarget.focus({preventScroll:true});
+      focusProfileSource(ingredientTarget,id,Boolean(reverseCatalog));
     } else if(tastingTarget?.isConnected){
       tastingTarget.scrollIntoView?.({block:'start',behavior:'instant'});
       tastingTarget.focus({preventScroll:true});
     } else if (trainingTarget?.isConnected) {
       const destination = exactTrainingTarget || fieldTarget || trainingTarget;
-      destination.scrollIntoView?.({block:'start',behavior:'instant'});
-      destination.focus({preventScroll:true});
-      // The page may not yet accept focus while its overlay is opening.
-      // Retry only an explicit source-line target and only when focus is unclaimed.
-      const canRetry=()=>(studyTrainingSource||reverseTraining)&&state.selectedId===id&&destination.isConnected&&!closingProfile&&!profileBackPending&&
-        elements.profileLayer.classList.contains('is-open')&&document.activeElement===document.body;
-      if(canRetry())requestAnimationFrame(()=>{
-        if(!canRetry())return;
-        destination.focus({preventScroll:true});
-        if(canRetry())setTimeout(()=>{if(canRetry())destination.focus({preventScroll:true});},300);
-      });
+      focusProfileSource(destination,id,Boolean(studyTrainingSource||reverseTraining));
     } else {
       const restored = position?.selectedId===id && position.compareOpen && position.compareFocus==='open'
         ? elements.profilePanel.querySelector('[data-action="compare-open-profile"]') : null;
@@ -4122,8 +4114,8 @@ function recipeReferencesMarkup(entry) {
     const kind=refs.catalog?.kind==='name'||refs.training?.kind==='name'?'name':'exact';
     const kindLabel=ref=>ref.kind==='exact'?'Exact name':'Name-level reference';
     const status=supplementalRecipeStatus({menuStatus:recipe.menu?.status,seasonal:recipe.menu?.seasonal});
-    const accessibleScope=refs.catalog?(refs.training?'Recorded ingredient and original training':'Recorded ingredient'):'Original training only';
-    return [`<button type="button" class="ingredient-reference-link" data-drink-id="${escapeAttribute(recipe.id)}" data-reference-source="reverse" data-reference-kind="${kind}" data-training-only="${!refs.catalog}" aria-label="Open ${escapeAttribute(recipe.name)} recorded recipe reference · ${status} · ${accessibleScope} · ${kindLabel({kind})}"><strong>${escapeHtml(recipe.name)}</strong>
+    const accessibleScope=[refs.catalog?'Recorded ingredient: '+kindLabel(refs.catalog):'Original training only',refs.training?'Original training: '+kindLabel(refs.training):''].filter(Boolean).join(' · ');
+    return [`<button type="button" class="ingredient-reference-link" data-drink-id="${escapeAttribute(recipe.id)}" data-reference-source="reverse" data-reference-kind="${kind}" data-training-only="${!refs.catalog}" aria-label="Open ${escapeAttribute(recipe.name)} recorded recipe reference · ${status} · ${accessibleScope}"><strong>${escapeHtml(recipe.name)}</strong>
       ${refs.catalog?`<small>Recorded: ${escapeHtml(refs.catalog.line)} · ${kindLabel(refs.catalog)}</small>`:''}
       ${refs.training?`<small>Original training page ${refs.training.page}: ${escapeHtml(refs.training.line)} · ${kindLabel(refs.training)}</small>`:''}
       <small>${status}${!refs.catalog?' · Original training only':''} ↗</small></button>`];

@@ -1,3 +1,4 @@
+import {expectedQueryIds,expectedQueryCount,expectedReferenceCount} from './reference-expectations.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -7,14 +8,14 @@ const entries=normalizeCatalog(JSON.parse(readFileSync(new URL('data/drinks.json
 const base={query:'cinnamon',family:'All',category:'All',confidence:'All',scope:'all',favorites:new Set(),recent:[],dish:'',flavor:'',menu:'',tastingOnly:true,tastingStage:'Additional references'};
 const ids=stage=>filterCatalog(entries,{...base,tastingStage:stage}).map(e=>e.id).sort();
 test('additional tasting stages narrow positive evidence and exact excerpts to recorded fields',()=>{
- assert.equal(ids('Additional references').length,20);
- assert.deepEqual(ids('Additional aroma'),['belle-meade-sour-mash-straight-bourbon-whiskey','whistlepig-15-year-estate-oak-rye','whistlepig-piggyback-6-year-rye','widow-jane-decadence','don-julio-1942','chalk-hill','thomas-h-handy-sazerac-rye','redbreast-12-year'].sort());
- assert.deepEqual(ids('Additional finish'),['pikesville-straight-rye','rittenhouse-rye-bottled-in-bond','sipsmith-london-dry-gin','whistlepig-10-year','jim-beam-black','the-glenlivet-18-year','casamigos-reposado','makers-mark','four-roses-small-batch','sazerac-18-year-rye'].sort());
- assert.deepEqual(ids('Additional palate / texture'),['amaro-di-angostura','belle-glos-clark-telephone','makers-mark','redbreast-12-year']);
+ assert.deepEqual(ids('Additional references'),expectedQueryIds('cinnamon'));
+ assert.deepEqual(ids('Additional aroma'),expectedQueryIds('cinnamon','Additional aroma'));
+ assert.deepEqual(ids('Additional finish'),expectedQueryIds('cinnamon','Additional finish'));
+ assert.deepEqual(ids('Additional palate / texture'),expectedQueryIds('cinnamon','Additional palate / texture'));
  const sample=entries.find(e=>e.id==='whistlepig-10-year');
  assert.deepEqual(tastingMatchLines(sample,'cinnamon','Additional aroma'),[]);
  assert.deepEqual(tastingMatchLines(sample,'cinnamon','Additional finish').map(x=>x.field),['Finish']);
- assert.equal(filterCatalog(entries,{...base,query:'full body',tastingStage:'Additional palate / texture'}).length,35);
+ assert.equal(filterCatalog(entries,{...base,query:'full body',tastingStage:'Additional palate / texture'}).length,expectedQueryCount('full body'));
  assert.equal(filterCatalog(entries,{...base,query:'full body',tastingStage:'Additional finish'}).length,0);
 });
 test('existing selector counts review stages, preserving scope, source jump and return',async()=>{
@@ -22,13 +23,13 @@ test('existing selector counts review stages, preserving scope, source jump and 
  try{
   const stage=ui.$('#tastingStageSelect');
   const options=Object.fromEntries([...stage.options].map(o=>[o.value,o.textContent]));
-  assert.equal(options['Additional aroma'],'Additional aroma (8)');
-  assert.equal(options['Additional finish'],'Additional finish (10)');
-  assert.equal(options['Additional palate / texture'],'Additional palate / texture (4)');
+  assert.equal(options['Additional aroma'],'Additional aroma ('+expectedQueryCount('cinnamon','Additional aroma')+')');
+  assert.equal(options['Additional finish'],'Additional finish ('+expectedQueryCount('cinnamon','Additional finish')+')');
+  assert.equal(options['Additional palate / texture'],'Additional palate / texture ('+expectedQueryCount('cinnamon','Additional palate / texture')+')');
   stage.value='Additional finish';stage.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
-  assert.equal(ui.$('#resultCount').textContent,'10 profiles');
+  assert.equal(ui.$('#resultCount').textContent,expectedQueryCount('cinnamon','Additional finish')+' profiles');
   assert.ok(ui.$('#additionalTastingOnly').checked);
-  assert.match(ui.$('[data-action="study-start"]').textContent,/Study additional finish \(10\)/);
+  assert.equal(ui.$('[data-action="study-start"]').textContent,'Study additional finish ('+expectedQueryCount('cinnamon','Additional finish')+')');
   assert.ok([...ui.win.document.querySelectorAll('.card-tasting-match li b')].every(x=>x.textContent==='Finish:'));
   assert.equal(new URL(ui.win.location.href).searchParams.get('tastingStage'),'Additional finish');
   const trigger=ui.$('[data-drink-id="pikesville-straight-rye"]');trigger.focus();trigger.click();
@@ -36,7 +37,7 @@ test('existing selector counts review stages, preserving scope, source jump and 
   ui.click('[data-action="close-profile"]');
   await until(()=>ui.win.document.activeElement?.dataset.drinkId==='pikesville-straight-rye');
   assert.equal(stage.value,'Additional finish');
-  assert.equal(ui.$('#resultCount').textContent,'10 profiles');
+  assert.equal(ui.$('#resultCount').textContent,expectedQueryCount('cinnamon','Additional finish')+' profiles');
  }finally{ui.close();}
 });
 test('no matching independent stage can widen to all review stages without losing words, family or primary flavor filter',async()=>{
@@ -129,9 +130,9 @@ test('study action and heading name the selected independent stage before reveal
  const ui=await mount('?family=Wine&tasting=1&tastingStage=Additional+references');
  try{
   const start='[data-action="study-start"]';
-  assert.equal(ui.$(start).textContent,'Study additional references (20)');
+  assert.equal(ui.$(start).textContent,'Study additional references ('+expectedReferenceCount('Additional references','Wine')+')');
   const select=ui.$('#tastingStageSelect');
-  for(const [stage,count] of [['Additional aroma',17],['Additional palate / texture',20],['Additional finish',14]]){
+  for(const [stage,count] of ['Additional aroma','Additional palate / texture','Additional finish'].map(stage=>[stage,expectedReferenceCount(stage,'Wine')])){
    select.value=stage;select.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
    assert.equal(ui.$(start).textContent,'Study '+stage.toLowerCase()+' ('+count+')');
    ui.click(start);assert.match(ui.$('#studyTitle').textContent,new RegExp(stage.slice('Additional '.length),'i'));ui.click('[data-action="study-end"]');

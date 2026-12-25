@@ -1,3 +1,4 @@
+import {expectedReferenceCount} from './reference-expectations.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -23,14 +24,14 @@ test('five exact wine samples separate vintage from review date and preserve una
  }
  const normalized=normalizeCatalog({entries:es});
  const scope={family:'Wine',category:'All',scope:'all',query:'',favorites:new Set(),recent:[],confidence:'All',dish:'',flavor:'',menu:'',tastingOnly:true};
- for(const [stage,count] of [['Additional references',20],['Additional aroma',17],['Additional palate / texture',20],['Additional finish',14]])assert.equal(filterCatalog(normalized,{...scope,tastingStage:stage}).length,count,stage);
+ for(const [stage,count] of ['Additional references','Additional aroma','Additional palate / texture','Additional finish'].map(stage=>[stage,expectedReferenceCount(stage,'Wine')]))assert.equal(filterCatalog(normalized,{...scope,tastingStage:stage}).length,count,stage);
  const p=normalized.find(e=>e.id==='perrier-jouet');assert.deepEqual(tastingMatchLines(p,'','Additional aroma'),[]);assert.deepEqual(tastingMatchLines(p,'','Additional finish'),[]);
 });
 test('wine-specific independent practice and comparison preserve exact vintage and missing finish',async()=>{
  const ui=await mount('?family=Wine&tasting=1&tastingStage=Additional+finish');
  try{
-  assert.equal(ui.$('#resultCount').textContent,'14 profiles');
-  assert.equal(ui.$('[data-action="study-start"]').textContent,'Study additional finish (14)');
+  assert.equal(ui.$('#resultCount').textContent,expectedReferenceCount('Additional finish','Wine')+' profiles');
+  assert.equal(ui.$('[data-action="study-start"]').textContent,'Study additional finish ('+expectedReferenceCount('Additional finish','Wine')+')');
   ui.click('[data-drink-id="kim-crawford"]');await until(()=>ui.win.document.activeElement?.id==='profileIndependentTasting');
   assert.match(ui.$('#profileIndependentTasting').textContent,/2024 vintage.*September 11, 2025.*13.5%/s);
   assert.match(ui.$('#profileIndependentTasting').textContent,/not confirmation of the current venue bottle/i);

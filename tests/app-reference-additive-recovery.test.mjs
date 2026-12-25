@@ -1,3 +1,4 @@
+import {EXPECTED_REFERENCE_TOTAL} from './reference-expectations.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -31,7 +32,7 @@ async function oldCheckpoint(url,{stripMeta=false}={}){
   return {saved,card,answer};
  }finally{ui.close();}
 }
-test('a legacy all-reference round resumes the same revealed card after thirteen additive source waves and queues each new card once',async()=>{
+test('a legacy all-reference round resumes the same revealed card after additive source waves and queues each new card once',async()=>{
  const url='?tasting=1&tastingStage=Additional+references';
  const old=await oldCheckpoint(url,{stripMeta:true}), before=old.saved.rounds.reference;
  assert.equal(before.cards.length,10);assert.equal(before.remaining.length,33);
@@ -42,7 +43,7 @@ test('a legacy all-reference round resumes the same revealed card after thirteen
   assert.deepEqual(migrated.cards,before.cards);assert.deepEqual(migrated.remaining.slice(0,33),before.remaining);
   assert.deepEqual(new Set(migrated.remaining.slice(33)),added);
   assert.equal(migrated.index,before.index);assert.equal(migrated.revealed,true);
-  assert.equal(migrated.referenceCatalogIds.length,110);
+  assert.equal(migrated.referenceCatalogIds.length,EXPECTED_REFERENCE_TOTAL);
   ui.click(start);assert.equal(ui.$('#studyQuestion').textContent,old.card);assert.equal(ui.$('#studyAnswer').textContent,old.answer);
  }finally{ui.close();}
 });
@@ -77,7 +78,7 @@ test('an unchanged route cannot migrate a checkpoint whose old evidence signatur
  }finally{ui.close();}
 });
 
-test('a modern 48-reference checkpoint resumes through sixty-two new whiskey, wine, beer and rum notes without replaying old cards',async()=>{
+test('a modern 48-reference checkpoint resumes through all later reviews without replaying old cards',async()=>{
  const url='?tasting=1&tastingStage=Additional+references';
  const payload48={...payload,entries:payload.entries.filter(x=>!added191.has(x.id)&&!added194.has(x.id)&&!added199.has(x.id)&&!added201.has(x.id)&&!added210.has(x.id)&&!added236.has(x.id)&&!added238.has(x.id)&&!added244.has(x.id)&&!added253.has(x.id)&&!added263.has(x.id)&&!added267.has(x.id)&&!added268.has(x.id))};
  const fetch48=async path=>new Response(path==='./data/drinks.json'?JSON.stringify(payload48):readFileSync(new URL(path,root),'utf8'));
@@ -93,11 +94,11 @@ test('a modern 48-reference checkpoint resumes through sixty-two new whiskey, wi
   const n=JSON.parse(ui.win.sessionStorage.getItem(key)).rounds.reference;
   assert.deepEqual(n.cards,saved.rounds.reference.cards);assert.deepEqual(n.remaining.slice(0,38),saved.rounds.reference.remaining);
   assert.deepEqual(new Set(n.remaining.slice(38)),new Set([...added191,...added194,...added199,...added201,...added210,...added236,...added238,...added244,...added253,...added263,...added267,...added268]));
-  assert.equal(n.referenceCatalogIds.length,110);ui.click(start);assert.equal(ui.$('#studyAnswer').textContent,answer);
+  assert.equal(n.referenceCatalogIds.length,EXPECTED_REFERENCE_TOTAL);ui.click(start);assert.equal(ui.$('#studyAnswer').textContent,answer);
  }finally{ui.close();}
 });
 
-test('a modern 53-reference checkpoint preserves all old cards and appends only fifty-seven exact panel, wine, beer, bourbon and rum samples',async()=>{
+test('a modern 53-reference checkpoint preserves all old cards and appends only exact later samples',async()=>{
  const url='?tasting=1&tastingStage=Additional+references';
  const payload53={...payload,entries:payload.entries.filter(x=>!added194.has(x.id)&&!added199.has(x.id)&&!added201.has(x.id)&&!added210.has(x.id)&&!added236.has(x.id)&&!added238.has(x.id)&&!added244.has(x.id)&&!added253.has(x.id)&&!added263.has(x.id)&&!added267.has(x.id)&&!added268.has(x.id))};
  const fetch53=async path=>new Response(path==='./data/drinks.json'?JSON.stringify(payload53):readFileSync(new URL(path,root),'utf8'));
@@ -114,11 +115,11 @@ test('a modern 53-reference checkpoint preserves all old cards and appends only 
   assert.deepEqual(n.cards,saved.rounds.reference.cards);
   assert.deepEqual(n.remaining.slice(0,43),saved.rounds.reference.remaining);
   assert.deepEqual(new Set(n.remaining.slice(43)),new Set([...added194,...added199,...added201,...added210,...added236,...added238,...added244,...added253,...added263,...added267,...added268]));
-  assert.equal(n.referenceCatalogIds.length,110);ui.click(start);assert.equal(ui.$('#studyAnswer').textContent,answer);
+  assert.equal(n.referenceCatalogIds.length,EXPECTED_REFERENCE_TOTAL);ui.click(start);assert.equal(ui.$('#studyAnswer').textContent,answer);
  }finally{ui.close();}
 });
 
-test('the 58-reference checkpoint migrates fifty-two wine, beer, bourbon and rum notes once, retaining revealed answer and prior queue',async()=>{
+test('the 58-reference checkpoint migrates subsequent reviews once, retaining revealed answer and prior queue',async()=>{
  const url='?tasting=1&tastingStage=Additional+references';
  const payload58={...payload,entries:payload.entries.filter(x=>!added199.has(x.id)&&!added201.has(x.id)&&!added210.has(x.id)&&!added236.has(x.id)&&!added238.has(x.id)&&!added244.has(x.id)&&!added253.has(x.id)&&!added263.has(x.id)&&!added267.has(x.id)&&!added268.has(x.id))};
  const fetch58=async path=>new Response(path==='./data/drinks.json'?JSON.stringify(payload58):readFileSync(new URL(path,root),'utf8'));
@@ -135,11 +136,11 @@ test('the 58-reference checkpoint migrates fifty-two wine, beer, bourbon and rum
   assert.deepEqual(n.cards,saved.rounds.reference.cards);
   assert.deepEqual(n.remaining.slice(0,48),saved.rounds.reference.remaining);
   assert.deepEqual(new Set(n.remaining.slice(48)),new Set([...added199,...added201,...added210,...added236,...added238,...added244,...added253,...added263,...added267,...added268]));
-  assert.equal(n.referenceCatalogIds.length,110);ui.click(start);assert.equal(ui.$('#studyAnswer').textContent,answer);
+  assert.equal(n.referenceCatalogIds.length,EXPECTED_REFERENCE_TOTAL);ui.click(start);assert.equal(ui.$('#studyAnswer').textContent,answer);
  }finally{ui.close();}
 });
 
-test('the 63-reference checkpoint survives the beer and second wine additions in exact prior order',async()=>{
+test('the 63-reference checkpoint survives later additions in exact prior order',async()=>{
  const url='?tasting=1&tastingStage=Additional+references';
  const payload63={...payload,entries:payload.entries.filter(x=>!added201.has(x.id)&&!added210.has(x.id)&&!added236.has(x.id)&&!added238.has(x.id)&&!added244.has(x.id)&&!added253.has(x.id)&&!added263.has(x.id)&&!added267.has(x.id)&&!added268.has(x.id))};
  const fetch63=async path=>new Response(path==='./data/drinks.json'?JSON.stringify(payload63):readFileSync(new URL(path,root),'utf8'));
@@ -155,11 +156,11 @@ test('the 63-reference checkpoint survives the beer and second wine additions in
   const n=JSON.parse(ui.win.sessionStorage.getItem(key)).rounds.reference;
   assert.deepEqual(n.cards,saved.rounds.reference.cards);assert.deepEqual(n.remaining.slice(0,53),saved.rounds.reference.remaining);
   assert.deepEqual(new Set(n.remaining.slice(53)),new Set([...added201,...added210,...added236,...added238,...added244,...added253,...added263,...added267,...added268]));
-  assert.equal(n.referenceCatalogIds.length,110);ui.click(start);assert.equal(ui.$('#studyAnswer').textContent,answer);
+  assert.equal(n.referenceCatalogIds.length,EXPECTED_REFERENCE_TOTAL);ui.click(start);assert.equal(ui.$('#studyAnswer').textContent,answer);
  }finally{ui.close();}
 });
 
-test('the 68-reference checkpoint survives the second wine wave without restarting the revealed card',async()=>{
+test('the 68-reference checkpoint survives later additions without restarting the revealed card',async()=>{
  const url='?tasting=1&tastingStage=Additional+references';
  const payload68={...payload,entries:payload.entries.filter(x=>!added210.has(x.id)&&!added236.has(x.id)&&!added238.has(x.id)&&!added244.has(x.id)&&!added253.has(x.id)&&!added263.has(x.id)&&!added267.has(x.id)&&!added268.has(x.id))};
  const fetch68=async path=>new Response(path==='./data/drinks.json'?JSON.stringify(payload68):readFileSync(new URL(path,root),'utf8'));
@@ -174,11 +175,11 @@ test('the 68-reference checkpoint survives the second wine wave without restarti
   const n=JSON.parse(ui.win.sessionStorage.getItem(key)).rounds.reference;
   assert.deepEqual(n.cards,saved.rounds.reference.cards);assert.deepEqual(n.remaining.slice(0,58),saved.rounds.reference.remaining);
   assert.deepEqual(new Set(n.remaining.slice(58)),new Set([...added210,...added236,...added238,...added244,...added253,...added263,...added267,...added268]));
-  assert.equal(n.referenceCatalogIds.length,110);ui.click(start);assert.equal(ui.$('#studyAnswer').textContent,answer);
+  assert.equal(n.referenceCatalogIds.length,EXPECTED_REFERENCE_TOTAL);ui.click(start);assert.equal(ui.$('#studyAnswer').textContent,answer);
  }finally{ui.close();}
 });
 
-test('a 73-reference checkpoint survives new core bourbon, rum and wine reviews preserving exact revealed answer and queue order',async()=>{
+test('a 73-reference checkpoint survives later reviews preserving exact revealed answer and queue order',async()=>{
  const url='?tasting=1&tastingStage=Additional+references';
  const payload73={...payload,entries:payload.entries.filter(x=>!added236.has(x.id)&&!added238.has(x.id)&&!added244.has(x.id)&&!added253.has(x.id)&&!added263.has(x.id)&&!added267.has(x.id)&&!added268.has(x.id))};
  const fetch73=async path=>new Response(path==='./data/drinks.json'?JSON.stringify(payload73):readFileSync(new URL(path,root),'utf8'));
@@ -194,11 +195,11 @@ test('a 73-reference checkpoint survives new core bourbon, rum and wine reviews 
   assert.deepEqual(n.cards,saved.rounds.reference.cards);
   assert.deepEqual(n.remaining.slice(0,63),saved.rounds.reference.remaining);
   assert.deepEqual(new Set(n.remaining.slice(63)),new Set([...added236,...added238,...added244,...added253,...added263,...added267,...added268]));
-  assert.equal(n.referenceCatalogIds.length,110);ui.click(start);assert.equal(ui.$('#studyAnswer').textContent,answer);
+  assert.equal(n.referenceCatalogIds.length,EXPECTED_REFERENCE_TOTAL);ui.click(start);assert.equal(ui.$('#studyAnswer').textContent,answer);
  }finally{ui.close();}
 });
 
-test('a 79-reference checkpoint appends new rum and wine reviews without replay or answer changes',async()=>{
+test('a 79-reference checkpoint appends all later reviews without replay or answer changes',async()=>{
  const url='?tasting=1&tastingStage=Additional+references';
  const payload79={...payload,entries:payload.entries.filter(x=>!added238.has(x.id)&&!added244.has(x.id)&&!added253.has(x.id)&&!added263.has(x.id)&&!added267.has(x.id)&&!added268.has(x.id))};
  const fetch79=async path=>new Response(path==='./data/drinks.json'?JSON.stringify(payload79):readFileSync(new URL(path,root),'utf8'));
@@ -214,7 +215,7 @@ test('a 79-reference checkpoint appends new rum and wine reviews without replay 
   assert.deepEqual(n.cards,saved.rounds.reference.cards);
   assert.deepEqual(n.remaining.slice(0,69),saved.rounds.reference.remaining);
   assert.deepEqual(new Set(n.remaining.slice(69)),new Set([...added238,...added244,...added253,...added263,...added267,...added268]));
-  assert.equal(n.referenceCatalogIds.length,110);ui.click(start);assert.equal(ui.$('#studyAnswer').textContent,answer);
+  assert.equal(n.referenceCatalogIds.length,EXPECTED_REFERENCE_TOTAL);ui.click(start);assert.equal(ui.$('#studyAnswer').textContent,answer);
  }finally{ui.close();}
 });
 test('a legacy checkpoint with an invalid historical evidence fingerprint is not silently migrated',async()=>{
@@ -229,7 +230,7 @@ test('a legacy checkpoint with an invalid historical evidence fingerprint is not
  }finally{ui.close();}
 });
 
-test('85-reference checkpoint queues five wine, five rye five core-well and five more wine additions, keeping the revealed answer',async()=>{
+test('85-reference checkpoint queues exact later additions, keeping the revealed answer',async()=>{
  const url='?tasting=1&tastingStage=Additional+references';
  const payload85={...payload,entries:payload.entries.filter(x=>!added244.has(x.id)&&!added253.has(x.id)&&!added263.has(x.id)&&!added267.has(x.id)&&!added268.has(x.id))};
  const old=await mount(url,{fetch:async path=>new Response(path==='./data/drinks.json'?JSON.stringify(payload85):readFileSync(new URL(path,root),'utf8'))});let saved,answer;
@@ -244,12 +245,12 @@ test('85-reference checkpoint queues five wine, five rye five core-well and five
   assert.deepEqual(n.cards,saved.rounds.reference.cards);
   assert.deepEqual(n.remaining.slice(0,75),saved.rounds.reference.remaining);
   assert.deepEqual(new Set(n.remaining.slice(75)),new Set([...added244,...added253,...added263,...added267,...added268]));
-  assert.equal(n.referenceCatalogIds.length,110);ui.click(start);assert.equal(ui.$('#studyAnswer').textContent,answer);
+  assert.equal(n.referenceCatalogIds.length,EXPECTED_REFERENCE_TOTAL);ui.click(start);assert.equal(ui.$('#studyAnswer').textContent,answer);
  }finally{ui.close();}
 });
 
 
-test('90-reference checkpoint appends five rye five core-well and five more wine additions and retains the revealed answer',async()=>{
+test('90-reference checkpoint appends exact later additions and retains the revealed answer',async()=>{
  const url='?tasting=1&tastingStage=Additional+references';
  const payload90={...payload,entries:payload.entries.filter(x=>!added253.has(x.id)&&!added263.has(x.id)&&!added267.has(x.id)&&!added268.has(x.id))};
  const old=await mount(url,{fetch:async path=>new Response(path==='./data/drinks.json'?JSON.stringify(payload90):readFileSync(new URL(path,root),'utf8'))});let saved,answer;
@@ -264,11 +265,11 @@ test('90-reference checkpoint appends five rye five core-well and five more wine
   assert.deepEqual(n.cards,saved.rounds.reference.cards);
   assert.deepEqual(n.remaining.slice(0,80),saved.rounds.reference.remaining);
   assert.deepEqual(new Set(n.remaining.slice(80)),new Set([...added253,...added263,...added267,...added268]));
-  assert.equal(n.referenceCatalogIds.length,110);ui.click(start);assert.equal(ui.$('#studyAnswer').textContent,answer);
+  assert.equal(n.referenceCatalogIds.length,EXPECTED_REFERENCE_TOTAL);ui.click(start);assert.equal(ui.$('#studyAnswer').textContent,answer);
  }finally{ui.close();}
 });
 
-test('95-reference checkpoint appends five core-well and five wine reviews without replay or answer changes',async()=>{
+test('95-reference checkpoint appends exact later reviews without replay or answer changes',async()=>{
  const url='?tasting=1&tastingStage=Additional+references';
  const payload95={...payload,entries:payload.entries.filter(x=>!added263.has(x.id)&&!added267.has(x.id)&&!added268.has(x.id))};
  const old=await mount(url,{fetch:async path=>new Response(path==='./data/drinks.json'?JSON.stringify(payload95):readFileSync(new URL(path,root),'utf8'))});let saved,answer;
@@ -283,11 +284,11 @@ test('95-reference checkpoint appends five core-well and five wine reviews witho
   assert.deepEqual(n.cards,saved.rounds.reference.cards);
   assert.deepEqual(n.remaining.slice(0,85),saved.rounds.reference.remaining);
   assert.deepEqual(new Set(n.remaining.slice(85)),new Set([...added263,...added267,...added268]));
-  assert.equal(n.referenceCatalogIds.length,110);ui.click(start);assert.equal(ui.$('#studyAnswer').textContent,answer);
+  assert.equal(n.referenceCatalogIds.length,EXPECTED_REFERENCE_TOTAL);ui.click(start);assert.equal(ui.$('#studyAnswer').textContent,answer);
  }finally{ui.close();}
 });
 
-test('100-reference checkpoint appends five wines and five world whiskies without replay or answer changes',async()=>{
+test('100-reference checkpoint appends exact later reviews without replay or answer changes',async()=>{
  const url='?tasting=1&tastingStage=Additional+references';
  const payload100={...payload,entries:payload.entries.filter(x=>!added267.has(x.id)&&!added268.has(x.id))};
  const old=await mount(url,{fetch:async path=>new Response(path==='./data/drinks.json'?JSON.stringify(payload100):readFileSync(new URL(path,root),'utf8'))});let saved,answer;
@@ -302,11 +303,11 @@ test('100-reference checkpoint appends five wines and five world whiskies withou
   assert.deepEqual(n.cards,saved.rounds.reference.cards);
   assert.deepEqual(n.remaining.slice(0,90),saved.rounds.reference.remaining);
   assert.deepEqual(new Set(n.remaining.slice(90)),new Set([...added267,...added268]));
-  assert.equal(n.referenceCatalogIds.length,110);ui.click(start);assert.equal(ui.$('#studyAnswer').textContent,answer);
+  assert.equal(n.referenceCatalogIds.length,EXPECTED_REFERENCE_TOTAL);ui.click(start);assert.equal(ui.$('#studyAnswer').textContent,answer);
  }finally{ui.close();}
 });
 
-test('105-reference checkpoint appends exactly five world-whisky samples without replay or answer changes',async()=>{
+test('105-reference checkpoint appends exact later reviews without replay or answer changes',async()=>{
  const url='?tasting=1&tastingStage=Additional+references';
  const payload105={...payload,entries:payload.entries.filter(x=>!added268.has(x.id))};
  const old=await mount(url,{fetch:async path=>new Response(path==='./data/drinks.json'?JSON.stringify(payload105):readFileSync(new URL(path,root),'utf8'))});let saved,answer;
@@ -321,6 +322,6 @@ test('105-reference checkpoint appends exactly five world-whisky samples without
   assert.deepEqual(n.cards,saved.rounds.reference.cards);
   assert.deepEqual(n.remaining.slice(0,95),saved.rounds.reference.remaining);
   assert.deepEqual(new Set(n.remaining.slice(95)),added268);
-  assert.equal(n.referenceCatalogIds.length,110);ui.click(start);assert.equal(ui.$('#studyAnswer').textContent,answer);
+  assert.equal(n.referenceCatalogIds.length,EXPECTED_REFERENCE_TOTAL);ui.click(start);assert.equal(ui.$('#studyAnswer').textContent,answer);
  }finally{ui.close();}
 });

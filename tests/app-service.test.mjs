@@ -1,3 +1,4 @@
+import {expectedQueryCount} from './reference-expectations.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -1000,10 +1001,10 @@ test('tasting stage selector predicts exact scope, shows only that stage and cha
     assert.equal(ui.$('#tastingStageControl').hidden,false);
     assert.equal(select.value,'');
     const options=()=>[...select.options].map(o=>o.textContent);
-    assert.deepEqual(options(),['All stages (26)','Palate (9)','Aroma (16)','Body (0)','Finish (7)','Additional references (5)','Additional aroma (4)','Additional palate / texture (0)','Additional finish (2)']);
+    assert.deepEqual(options(),['All stages (26)','Palate (9)','Aroma (16)','Body (0)','Finish (7)',...['Additional references','Additional aroma','Additional palate / texture','Additional finish'].map(stage=>stage+' ('+expectedQueryCount('smoke',stage)+')')]);
     select.value='Palate';select.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
     assert.equal(ui.$('#resultCount').textContent,'9 profiles');
-    assert.deepEqual(options(),['All stages (26)','Palate (9)','Aroma (16)','Body (0)','Finish (7)','Additional references (5)','Additional aroma (4)','Additional palate / texture (0)','Additional finish (2)']);
+    assert.deepEqual(options(),['All stages (26)','Palate (9)','Aroma (16)','Body (0)','Finish (7)',...['Additional references','Additional aroma','Additional palate / texture','Additional finish'].map(stage=>stage+' ('+expectedQueryCount('smoke',stage)+')')]);
     assert.ok([...ui.win.document.querySelectorAll('.card-tasting-match li b')].every(b=>b.textContent==='Palate:'));
     assert.equal(new URL(ui.win.location.href).searchParams.get('tastingStage'),'Palate');
     select.value='Body';select.dispatchEvent(new ui.win.Event('change',{bubbles:true}));

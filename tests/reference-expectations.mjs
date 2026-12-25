@@ -1,0 +1,157 @@
+// Independent reference expectations, reviewed snapshot through round 268.
+// Update this explicit test-only roster when a source-backed reference is added.
+// Never import the production catalog or provenance to compute expected values.
+export const REFERENCE_ROSTER = Object.freeze([
+  ["8-years-in-the-desert","Wine","Aroma","Texture / palate"],
+  ["abita-purple-haze","Beer","Aroma","Finish","Texture / palate"],
+  ["abstract","Wine","Aroma","Finish","Texture / palate"],
+  ["amaro-di-angostura","Spirit","Aroma","Finish","Texture / palate"],
+  ["amaro-nonino-quintessentia","Spirit","Aroma","Finish","Palate"],
+  ["appleton-estate-12-year-old-rare-casks","Spirit","Aroma","Finish","Texture / palate"],
+  ["aviation-american-gin","Spirit","Aroma","Finish","Texture / palate"],
+  ["bacardi-superior-rum","Spirit","Aroma","Finish","Texture / palate"],
+  ["basil-hayden","Whiskey","Aroma","Finish","Texture / palate"],
+  ["beefeater-london-dry-gin","Spirit","Aroma","Finish","Texture / palate"],
+  ["belle-glos-clark-telephone","Wine","Aroma","Texture / palate"],
+  ["belle-meade-sour-mash-straight-bourbon-whiskey","Whiskey","Aroma","Finish","Texture / palate"],
+  ["bernheim-original-wheat-whiskey","Whiskey","Aroma","Finish","Texture / palate"],
+  ["bud-light","Beer","Finish","Texture / palate"],
+  ["buffalo-trace-bourbon","Whiskey","Aroma","Finish","Texture / palate"],
+  ["bulleit-95-rye","Whiskey","Aroma","Finish","Palate"],
+  ["campari","Spirit","Aroma","Finish","Texture / palate"],
+  ["casamigos-anejo","Spirit","Aroma","Finish","Texture / palate"],
+  ["casamigos-blanco","Spirit","Aroma","Finish","Texture / palate"],
+  ["casamigos-mezcal-joven","Spirit","Aroma","Finish","Texture / palate"],
+  ["casamigos-reposado","Spirit","Aroma","Finish","Texture / palate"],
+  ["caymus","Wine","Aroma","Finish","Texture / palate"],
+  ["chalk-hill","Wine","Aroma","Finish","Palate"],
+  ["compass-box-peat-monster","Whiskey","Aroma","Finish","Texture / palate"],
+  ["corazon-tequila-blanco","Spirit","Aroma","Finish","Palate"],
+  ["corona-light","Beer","Texture / palate"],
+  ["darioush","Wine","Finish","Texture / palate"],
+  ["del-maguey-chichicapa","Spirit","Aroma","Finish","Texture / palate"],
+  ["del-maguey-tobala","Spirit","Aroma","Finish","Texture / palate"],
+  ["del-maguey-vida","Spirit","Aroma","Finish","Texture / palate"],
+  ["diplomatico-reserva-exclusiva","Spirit","Aroma","Finish","Palate"],
+  ["don-fulano-anejo","Spirit","Aroma","Finish","Texture / palate"],
+  ["don-fulano-blanco","Spirit","Aroma","Finish","Texture / palate"],
+  ["don-fulano-reposado","Spirit","Aroma","Finish","Texture / palate"],
+  ["don-julio-1942","Spirit","Aroma","Finish","Texture / palate"],
+  ["elijah-craig-small-batch","Whiskey","Aroma","Finish","Texture / palate"],
+  ["elijah-craig-straight-rye","Whiskey","Aroma","Finish","Texture / palate"],
+  ["empress-1908-indigo-gin","Spirit","Aroma","Finish","Texture / palate"],
+  ["espolon-blanco","Spirit","Aroma","Finish","Texture / palate"],
+  ["evan-williams-1783-small-batch","Whiskey","Aroma","Finish","Texture / palate"],
+  ["evan-williams-black-label","Whiskey","Aroma","Finish","Texture / palate"],
+  ["evan-williams-bottled-in-bond-100-proof","Whiskey","Aroma","Finish","Texture / palate"],
+  ["far-niente","Wine","Aroma","Finish","Palate"],
+  ["fernet-branca","Spirit","Aroma","Finish","Texture / palate"],
+  ["few-straight-bourbon","Whiskey","Aroma","Finish","Texture / palate"],
+  ["four-roses-small-batch","Whiskey","Aroma","Finish","Texture / palate"],
+  ["green-spot","Whiskey","Aroma","Finish","Texture / palate"],
+  ["grey-goose-vodka","Spirit","Aroma","Texture / palate"],
+  ["hendricks-gin","Spirit","Palate"],
+  ["jameson-black-barrel","Whiskey","Aroma","Finish","Texture / palate"],
+  ["jameson-caskmates-stout-edition","Whiskey","Aroma","Finish","Texture / palate"],
+  ["jim-beam-black","Whiskey","Aroma","Finish","Texture / palate"],
+  ["josh-cellars","Wine","Aroma","Finish","Palate"],
+  ["ketel-one-vodka","Spirit","Finish","Palate"],
+  ["kim-crawford","Wine","Aroma","Finish","Texture / palate"],
+  ["laurent-perrier-brut-champagne","Wine","Aroma","Finish","Palate"],
+  ["laurent-perrier-rose-brut","Wine","Aroma","Finish","Texture / palate"],
+  ["licor-43-original","Spirit","Aroma","Finish","Texture / palate"],
+  ["luxardo-maraschino-originale","Spirit","Aroma","Finish","Palate"],
+  ["makers-mark","Whiskey","Aroma","Finish","Texture / palate"],
+  ["martin-ray","Wine","Aroma","Finish","Palate"],
+  ["meiomi","Wine","Aroma","Finish","Palate"],
+  ["michelob-ultra","Beer","Texture / palate"],
+  ["michters-us1-single-barrel-straight-rye","Whiskey","Aroma","Finish","Texture / palate"],
+  ["moet-chandon","Wine","Aroma","Texture / palate"],
+  ["monkey-47-schwarzwald-dry-gin","Spirit","Aroma","Finish","Texture / palate"],
+  ["old-forester-1910-old-fine-whisky","Whiskey","Aroma","Finish","Palate"],
+  ["old-forester-1920-prohibition-style","Whiskey","Aroma","Finish","Palate"],
+  ["old-forester-house-bourbon","Whiskey","Aroma","Finish","Palate"],
+  ["patron-silver","Spirit","Finish","Texture / palate"],
+  ["perrier-jouet","Wine","Texture / palate"],
+  ["pikesville-straight-rye","Whiskey","Aroma","Finish","Texture / palate"],
+  ["planteray-3-stars","Spirit","Aroma","Finish","Texture / palate"],
+  ["planteray-stiggins-fancy-pineapple","Spirit","Aroma","Palate"],
+  ["plymouth-gin","Spirit","Palate"],
+  ["rabbit-hole-cavehill-bourbon","Whiskey","Aroma","Finish","Texture / palate"],
+  ["redbreast-12-year","Whiskey","Aroma","Finish","Texture / palate"],
+  ["rittenhouse-rye-bottled-in-bond","Whiskey","Aroma","Finish","Texture / palate"],
+  ["ron-zacapa-no-23","Spirit","Aroma","Finish","Texture / palate"],
+  ["sagamore-spirit-double-oak-rye","Whiskey","Aroma","Finish","Texture / palate"],
+  ["sagamore-spirit-rye-whiskey","Whiskey","Aroma","Finish","Texture / palate"],
+  ["sailor-jerry-spiced-rum","Spirit","Aroma","Texture / palate"],
+  ["santa-margherita","Wine","Texture / palate"],
+  ["santa-teresa-1796","Spirit","Aroma","Finish","Texture / palate"],
+  ["sazerac-18-year-rye","Whiskey","Aroma","Finish","Palate"],
+  ["sipsmith-london-dry-gin","Spirit","Aroma","Finish","Texture / palate"],
+  ["st-george-terroir-gin","Spirit","Aroma","Finish","Palate"],
+  ["stgermain-elderflower-liqueur","Spirit","Aroma","Finish","Texture / palate"],
+  ["stoli-vanil","Spirit","Aroma","Finish","Texture / palate"],
+  ["suntory-toki","Whiskey","Aroma","Finish","Texture / palate"],
+  ["svedka-vodka","Spirit","Aroma","Texture / palate"],
+  ["taittinger","Wine","Aroma","Finish","Texture / palate"],
+  ["teremana-blanco","Spirit","Aroma","Finish","Palate"],
+  ["teremana-reposado","Spirit","Aroma","Finish","Palate"],
+  ["the-botanist-islay-dry-gin","Spirit","Palate"],
+  ["the-glenlivet-12-year","Whiskey","Aroma","Finish","Texture / palate"],
+  ["the-glenlivet-18-year","Whiskey","Aroma","Finish","Texture / palate"],
+  ["thomas-h-handy-sazerac-rye","Whiskey","Aroma","Finish","Palate"],
+  ["titos-handmade-vodka","Spirit","Aroma","Finish","Texture / palate"],
+  ["veuve-clicquot-rose","Wine","Aroma","Finish","Palate"],
+  ["veuve-clicquot-yellow-label","Wine","Aroma","Texture / palate"],
+  ["voodoo-ranger","Beer","Aroma","Palate"],
+  ["whistlepig-10-year","Whiskey","Aroma","Finish","Texture / palate"],
+  ["whistlepig-15-year-estate-oak-rye","Whiskey","Aroma","Finish","Texture / palate"],
+  ["whistlepig-piggyback-6-year-rye","Whiskey","Aroma","Finish","Texture / palate"],
+  ["widow-jane-decadence","Whiskey","Aroma","Finish","Texture / palate"],
+  ["widow-jane-lucky-thirteen","Whiskey","Aroma","Finish","Texture / palate"],
+  ["wither-hills","Wine","Aroma","Finish","Texture / palate"],
+  ["woodford-reserve-kentucky-straight-bourbon-whiskey","Whiskey","Aroma","Finish","Texture / palate"],
+  ["yellow-spot-12-year","Whiskey","Aroma","Finish","Texture / palate"],
+]);
+export const EXPECTED_QUERIES = Object.freeze([
+  ["body","All","Additional references",["abstract","appleton-estate-12-year-old-rare-casks","aviation-american-gin","bacardi-superior-rum","basil-hayden","beefeater-london-dry-gin","belle-meade-sour-mash-straight-bourbon-whiskey","bernheim-original-wheat-whiskey","casamigos-anejo","casamigos-mezcal-joven","casamigos-reposado","caymus","darioush","del-maguey-chichicapa","del-maguey-vida","don-fulano-reposado","elijah-craig-small-batch","elijah-craig-straight-rye","empress-1908-indigo-gin","espolon-blanco","evan-williams-1783-small-batch","evan-williams-black-label","evan-williams-bottled-in-bond-100-proof","fernet-branca","few-straight-bourbon","jameson-black-barrel","jameson-caskmates-stout-edition","jim-beam-black","kim-crawford","michters-us1-single-barrel-straight-rye","pikesville-straight-rye","planteray-3-stars","rabbit-hole-cavehill-bourbon","redbreast-12-year","rittenhouse-rye-bottled-in-bond","ron-zacapa-no-23","sagamore-spirit-double-oak-rye","sagamore-spirit-rye-whiskey","santa-margherita","santa-teresa-1796","sipsmith-london-dry-gin","svedka-vodka","taittinger","the-glenlivet-12-year","the-glenlivet-18-year","titos-handmade-vodka","whistlepig-10-year","whistlepig-15-year-estate-oak-rye","whistlepig-piggyback-6-year-rye","widow-jane-decadence","widow-jane-lucky-thirteen","yellow-spot-12-year"]],
+  ["full body","All","Additional references",["abstract","appleton-estate-12-year-old-rare-casks","belle-meade-sour-mash-straight-bourbon-whiskey","bernheim-original-wheat-whiskey","caymus","darioush","del-maguey-vida","don-fulano-reposado","elijah-craig-small-batch","elijah-craig-straight-rye","evan-williams-black-label","evan-williams-bottled-in-bond-100-proof","fernet-branca","few-straight-bourbon","jameson-black-barrel","jameson-caskmates-stout-edition","jim-beam-black","kim-crawford","michters-us1-single-barrel-straight-rye","rabbit-hole-cavehill-bourbon","redbreast-12-year","rittenhouse-rye-bottled-in-bond","sagamore-spirit-double-oak-rye","sagamore-spirit-rye-whiskey","sipsmith-london-dry-gin","svedka-vodka","the-glenlivet-12-year","the-glenlivet-18-year","titos-handmade-vodka","whistlepig-10-year","whistlepig-15-year-estate-oak-rye","whistlepig-piggyback-6-year-rye","widow-jane-decadence","widow-jane-lucky-thirteen","yellow-spot-12-year"]],
+  ["medium body","All","Additional references",["appleton-estate-12-year-old-rare-casks","aviation-american-gin","bacardi-superior-rum","beefeater-london-dry-gin","belle-meade-sour-mash-straight-bourbon-whiskey","casamigos-anejo","casamigos-mezcal-joven","casamigos-reposado","empress-1908-indigo-gin","espolon-blanco","evan-williams-1783-small-batch","fernet-branca","few-straight-bourbon","jim-beam-black","kim-crawford","pikesville-straight-rye","planteray-3-stars","rabbit-hole-cavehill-bourbon","redbreast-12-year","ron-zacapa-no-23","sagamore-spirit-double-oak-rye","sagamore-spirit-rye-whiskey","santa-margherita","santa-teresa-1796","taittinger","the-glenlivet-12-year","the-glenlivet-18-year","whistlepig-10-year","whistlepig-15-year-estate-oak-rye","widow-jane-lucky-thirteen","yellow-spot-12-year"]],
+  ["light body","All","Additional references",["bacardi-superior-rum","espolon-blanco","planteray-3-stars"]],
+  ["full body","Whiskey","Additional references",["belle-meade-sour-mash-straight-bourbon-whiskey","bernheim-original-wheat-whiskey","elijah-craig-small-batch","elijah-craig-straight-rye","evan-williams-black-label","evan-williams-bottled-in-bond-100-proof","few-straight-bourbon","jameson-black-barrel","jameson-caskmates-stout-edition","jim-beam-black","michters-us1-single-barrel-straight-rye","rabbit-hole-cavehill-bourbon","redbreast-12-year","rittenhouse-rye-bottled-in-bond","sagamore-spirit-double-oak-rye","sagamore-spirit-rye-whiskey","the-glenlivet-12-year","the-glenlivet-18-year","whistlepig-10-year","whistlepig-15-year-estate-oak-rye","whistlepig-piggyback-6-year-rye","widow-jane-decadence","widow-jane-lucky-thirteen","yellow-spot-12-year"]],
+  ["smoke","All","Additional references",["compass-box-peat-monster","del-maguey-tobala","redbreast-12-year","sagamore-spirit-rye-whiskey","st-george-terroir-gin"]],
+  ["smoke","All","Additional aroma",["compass-box-peat-monster","del-maguey-tobala","redbreast-12-year","st-george-terroir-gin"]],
+  ["smoke","All","Additional palate / texture",[]],
+  ["smoke","All","Additional finish",["compass-box-peat-monster","sagamore-spirit-rye-whiskey"]],
+  ["cinnamon","All","Additional references",["amaro-di-angostura","belle-glos-clark-telephone","belle-meade-sour-mash-straight-bourbon-whiskey","casamigos-reposado","chalk-hill","don-julio-1942","four-roses-small-batch","jim-beam-black","makers-mark","pikesville-straight-rye","redbreast-12-year","rittenhouse-rye-bottled-in-bond","sazerac-18-year-rye","sipsmith-london-dry-gin","the-glenlivet-18-year","thomas-h-handy-sazerac-rye","whistlepig-10-year","whistlepig-15-year-estate-oak-rye","whistlepig-piggyback-6-year-rye","widow-jane-decadence"]],
+  ["cinnamon","All","Additional aroma",["belle-meade-sour-mash-straight-bourbon-whiskey","chalk-hill","don-julio-1942","redbreast-12-year","thomas-h-handy-sazerac-rye","whistlepig-15-year-estate-oak-rye","whistlepig-piggyback-6-year-rye","widow-jane-decadence"]],
+  ["cinnamon","All","Additional palate / texture",["amaro-di-angostura","belle-glos-clark-telephone","makers-mark","redbreast-12-year"]],
+  ["cinnamon","All","Additional finish",["casamigos-reposado","four-roses-small-batch","jim-beam-black","makers-mark","pikesville-straight-rye","rittenhouse-rye-bottled-in-bond","sazerac-18-year-rye","sipsmith-london-dry-gin","the-glenlivet-18-year","whistlepig-10-year"]],
+]);
+export const EXPECTED_DISH_FINISH = Object.freeze([
+  ["eggs",["ketel-one-vodka","laurent-perrier-brut-champagne","laurent-perrier-rose-brut","taittinger","titos-handmade-vodka","veuve-clicquot-rose"]],
+  ["gator",["bacardi-superior-rum","casamigos-blanco","corazon-tequila-blanco","don-fulano-blanco","espolon-blanco","patron-silver","planteray-3-stars","teremana-blanco"]],
+]);
+
+export function expectedReferenceIds(stage='Additional references',family='All'){
+ const rowStages={'Additional aroma':['Aroma'],'Additional palate / texture':['Palate','Texture / palate'],'Additional finish':['Finish']};
+ if(stage!=='Additional references'&&!Object.hasOwn(rowStages,stage))throw new Error('Unrecorded reference stage '+stage);
+ return REFERENCE_ROSTER.filter(([id,f,...fields])=>(family==='All'||f===family)&&(stage==='Additional references'||fields.some(field=>rowStages[stage].includes(field)))).map(([id])=>id).sort();
+}
+export const expectedReferenceCount=(stage,family)=>expectedReferenceIds(stage,family).length;
+export const EXPECTED_REFERENCE_TOTAL=expectedReferenceCount();
+export function expectedQueryIds(query,stage='Additional references',family='All'){
+ const row=EXPECTED_QUERIES.find(([q,f,s])=>q===query&&f===family&&s===stage);
+ if(!row)throw new Error('Unrecorded query fixture '+JSON.stringify({query,stage,family}));
+ return [...row[3]];
+}
+export const expectedQueryCount=(query,stage,family)=>expectedQueryIds(query,stage,family).length;
+export function expectedDishFinishIds(dish,except=''){
+ const row=EXPECTED_DISH_FINISH.find(([id])=>id===dish);
+ if(!row)throw new Error('Unrecorded dish fixture '+dish);
+ return row[1].filter(id=>id!==except);
+}
+export function expectedRounds(count){
+ if(!Number.isInteger(count)||count<1)throw new Error('Invalid practice count');
+ return Array.from({length:Math.ceil(count/10)},(_,i)=>Math.min(10,count-i*10));
+}
