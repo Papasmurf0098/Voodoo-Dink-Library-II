@@ -49,6 +49,121 @@ export function reviewStatusLabel(status) {
 // they do not establish the current formulation or venue pour. No generic
 // brand or other expression may inherit the notes.
 const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
+  "suntory-toki": {
+    "family": "Whiskey",
+    "name": "Suntory Toki",
+    "sampleYear": null,
+    "dateLabel": "November 15, 2026 review · standard Toki, 43%; tasting date not stated",
+    "checkedAt": "2026-12-25",
+    "sourceName": "The Whiskey Wash · Genevieve Jacot-Guillarmod",
+    "sourceUrl": "https://thewhiskeywash.com/whiskey-reviews/review-suntory-toki-review-2026/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Light texture; gentle vanilla, faint marzipan-like nuttiness, citrus and white pepper."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Green banana, pineapple, meringue, cut grass, honey and a little lemon peel."
+      },
+      {
+        "stage": "Finish",
+        "line": "Slightly drying with lingering bitterness and a peppery accent."
+      }
+    ]
+  },
+  "green-spot": {
+    "family": "Whiskey",
+    "name": "Green Spot",
+    "sampleYear": null,
+    "dateLabel": "August 25, 2026 review · standard no-age-statement Green Spot; sample proof and tasting date not stated",
+    "checkedAt": "2026-12-25",
+    "sourceName": "The Whiskey Wash · Genevieve Jacot-Guillarmod",
+    "sourceUrl": "https://thewhiskeywash.com/whiskey-reviews/review-green-spot-single-pot-still-irish-whiskey-review-2026/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Creamy feel; ripe orchard fruit and vanilla, then wine-like freshness, toasted almond, mild pepper and coffee-ground bitterness."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Green apple, pineapple, lemon biscuits, honey, vanilla, flowers, grass and faint coffee candy."
+      },
+      {
+        "stage": "Finish",
+        "line": "Moderate length; subtle fruit gives way to drying wood."
+      }
+    ]
+  },
+  "redbreast-12-year": {
+    "family": "Whiskey",
+    "name": "Redbreast 12 Year",
+    "sampleYear": "2026",
+    "dateLabel": "June 16, 2026 tasting · standard 12-Year single pot still, 40% reference sample, not cask strength",
+    "checkedAt": "2026-12-25",
+    "sourceName": "Beverage Testing Institute",
+    "sourceUrl": "https://www.tastings.com/Spirits-Review/Redbreast-12-Year-Old-Single-Pot-Still-Irish-Whiskey-Ireland-700-ml-07-02-2026.aspx?Id=WS",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Dry-fruity medium-to-full body with caramelized banana, walnut bread, smoky maple and cinnamon raisins."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Caramelized banana, walnut loaf, smoked maple and raisin with cinnamon."
+      },
+      {
+        "stage": "Finish",
+        "line": "Warm, lasting sherry, toasted caramelized almonds and banana pudding."
+      }
+    ]
+  },
+  "jameson-caskmates-stout-edition": {
+    "family": "Whiskey",
+    "name": "Jameson Caskmates Stout Edition",
+    "sampleYear": "2026",
+    "dateLabel": "May 29, 2026 tasting · Stout Edition, 40% reference sample, not IPA Edition",
+    "checkedAt": "2026-12-25",
+    "sourceName": "Beverage Testing Institute",
+    "sourceUrl": "https://www.tastings.com/Spirits-Review/Jameson-Caskmates-Stout-Edition-Irish-Blended-Whiskey-Ireland-700-ml-07-02-2026.aspx",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Full body with rye-like spice, charred wood, maple and toffee."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Vanilla bean, rye, browned butter and walnut."
+      },
+      {
+        "stage": "Finish",
+        "line": "Rye-like spice and char persist with maple and toffee."
+      }
+    ]
+  },
+  "compass-box-peat-monster": {
+    "family": "Whiskey",
+    "name": "Compass Box Peat Monster",
+    "sampleYear": null,
+    "dateLabel": "August 16, 2025 review · standard The Peat Monster blended malt, 46%; batch and tasting date not stated",
+    "checkedAt": "2026-12-25",
+    "sourceName": "The Whiskey Wash · Pete Jeffery",
+    "sourceUrl": "https://thewhiskeywash.com/whiskey-reviews/review-compass-box-the-peat-monster-2025/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Creamy texture, integrated peat, ripe mango and pineapple, with a delicate floral accent."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Peach, gentle coastal smoke, salted butter and meringue."
+      },
+      {
+        "stage": "Finish",
+        "line": "Long, sweet smoke builds alongside fruit sweets and a savory smoked-meat accent."
+      }
+    ]
+  },
   "laurent-perrier-brut-champagne": {
     "family": "Wine",
     "name": "Laurent-Perrier La Cuvee Brut Champagne NV",
