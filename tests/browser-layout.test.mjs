@@ -342,3 +342,11 @@ test('primary body or finish priority preserves readable spacing before retained
  const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
  assert.match(css,/\.tasting-stage-order \+ \.tasting-prose\s*\{[^}]*margin-top:\s*12px[^}]*margin-bottom:\s*17px/);
 });
+
+test('menu recovery and strength evidence notices scale with root text and wrap narrow content',()=>{
+  const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+  // Preserve the original 13px equivalent at root16; at root32 each
+  // notice must be 26px, not a fixed 13px while the rest of the UI grows.
+  assert.match(css,/\.search-scope-notice\s*\{[^}]*font-size:\s*\.8125rem[^}]*overflow-wrap:\s*anywhere/);
+  assert.match(css,/\.strength-sort-note\s*\{[^}]*font-size:\s*\.8125rem[^}]*overflow-wrap:\s*anywhere/);
+});

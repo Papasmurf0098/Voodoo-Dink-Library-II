@@ -483,6 +483,10 @@ function renderShell() {
             <select id="trainingFieldSelect" class="select-control" disabled><option value="">All fields & names</option>${Object.entries(TRAINING_FIELDS).map(([key,label])=>`<option value="${key}">${escapeHtml(label)}</option>`).join('')}</select>
           </label>
           <div id="activeFilters" class="active-filters"></div>
+          <div id="menuScopeRecovery" class="search-scope-notice" role="note" hidden>
+            <span id="menuScopeRecoveryText"></span>
+            <button type="button" class="text-button" data-action="switch-menu-status"></button>
+          </div>
           <p id="sensoryScopeNotice" class="sensory-scope-notice" role="note" hidden>Sensory impressions from recorded tasting notes, not sugar content or measured sweetness.</p>
           <button class="text-button" data-action="study-start" aria-controls="studyPanel" aria-expanded="false">Study selection</button>
           <button class="text-button" data-action="study-start-build" aria-controls="studyPanel" aria-expanded="false" hidden>Study builds</button>
@@ -544,6 +548,8 @@ function renderShell() {
   };
 }
 
+const MENU_STATUS_LABELS=Object.freeze({'':'All records',listed:'Menu listed','not-found':'Not found on menu'});
+
 function cancelSearch() {
   clearTimeout(searchTimer);
   searchTimer = null;
@@ -592,6 +598,9 @@ function bindEvents() {
     // the short interval before the new query renders.
     const prospectiveLabel=document.querySelector('#additionalTastingLabel');
     if(prospectiveLabel&&!additionalTastingSelected())prospectiveLabel.textContent='Additional tasting references';
+    for(const option of elements.menuSelect.options)option.textContent=MENU_STATUS_LABELS[option.value];
+    const menuRecovery=document.querySelector('#menuScopeRecovery');
+    menuRecovery.hidden=true;menuRecovery.dataset.hasAlternative='false';
     const trainingLabel=document.querySelector('#trainingModeLabel');
     if(trainingLabel&&!state.trainingOnly){trainingLabel.textContent='Training';trainingLabel.parentElement.setAttribute('aria-label','Training · original source sheets');}
     searchTimer = setTimeout(() => {
@@ -890,6 +899,16 @@ function handleClick(event) {
     if(state.tastingOnly&&current&&target===current.dataset.tastingScope&&
       ((target===ADDITIONAL_TASTING_SCOPE&&(!state.tastingStage||(additionalTastingSelected()&&state.tastingStage!==ADDITIONAL_TASTING_SCOPE)))||(target===''&&state.tastingStage===ADDITIONAL_TASTING_SCOPE))){
       state.tastingStage=target;state.visible=PAGE_STEP;
+      syncUrl();renderAll();focusSearchResults();
+    }
+  } else if(action==='switch-menu-status'){
+    const target=actionTarget.dataset.menuStatus;
+    if(searchTimer)renderLibrary();
+    const notice=document.querySelector('#menuScopeRecovery');
+    const current=notice.querySelector('[data-action="switch-menu-status"]');
+    if(!state.selectedId&&!studyRound&&!notice.hidden&&current.dataset.menuStatus===target&&
+      ((state.menu==='listed'&&target==='not-found')||(state.menu==='not-found'&&target==='listed'))){
+      state.menu=target;state.visible=PAGE_STEP;
       syncUrl();renderAll();focusSearchResults();
     }
   } else if(action==='show-unconfirmed-strength'){
@@ -1360,6 +1379,10 @@ function renderLibrary() {
     const text=label+' ('+(navigationCounts.strengths.get(option.value)||0)+')';
     if(option.textContent!==text)option.textContent=text;
   }
+  for(const option of elements.menuSelect.options){
+    const text=MENU_STATUS_LABELS[option.value]+' ('+(navigationCounts.menuStatuses.get(option.value)||0)+')';
+    if(option.textContent!==text)option.textContent=text;
+  }
   const menuSectionFilter=document.querySelector('#menuSectionFilter');
   menuSectionFilter.hidden=!state.menuSection&&!['All','Cocktail'].includes(state.family);
   elements.menuSectionSelect.value=state.menuSection;
@@ -1608,7 +1631,7 @@ function setLoadMoreMarkup(markup) {
   elements.loadMoreWrap.innerHTML = markup;
 }
 function createNavigationCounts() {
-  return {families:new Map(),categories:new Map(),dishes:new Map(),tastingStages:new Map(),strengths:new Map(),menuSections:new Map(),flavors:new Map(),supplementalEligible:new Set()};
+  return {families:new Map(),categories:new Map(),dishes:new Map(),tastingStages:new Map(),strengths:new Map(),menuSections:new Map(),menuStatuses:new Map(),menuExactTitles:new Map(),flavors:new Map(),supplementalEligible:new Set()};
 }
 function supplementalRecipeStatus(row) {
   if(row.menuStatus==='listed')return row.seasonal?'Seasonal menu listing':'Menu listed';
@@ -1658,11 +1681,33 @@ function renderSupplementalResults(navigationCounts,profileCount){
   }
 }
 
+function renderMenuScopeRecovery(navigationCounts,resultCount){
+  const notice=document.querySelector('#menuScopeRecovery');
+  const text=document.querySelector('#menuScopeRecoveryText');
+  const button=notice.querySelector('[data-action="switch-menu-status"]');
+  const alt=state.menu==='listed'?'not-found':state.menu==='not-found'?'listed':'';
+  const count=alt?(navigationCounts.menuStatuses.get(alt)||0):0;
+  const titles=alt?(navigationCounts.menuExactTitles.get(alt)||[]):[];
+  const available=Boolean(alt&&count&&!state.pendingDish&&(!resultCount||titles.length));
+  const show=available&&!studyRound;
+  notice.dataset.hasAlternative=String(available);
+  if(!show&&notice.contains(document.activeElement))elements.resultCount.focus({preventScroll:true});
+  notice.hidden=!show;
+  if(!available)return;
+  const status=alt==='not-found'?'not found on the retrieved menu':'listed on the retrieved menu';
+  const scope=alt==='not-found'?' Historical references; current availability is unconfirmed.':' A menu reference is not confirmation of current stock.';
+  const message=titles.length?titles.join(' · ')+' — '+status+'.'+scope:'Other matching records are '+status+'.'+scope;
+  if(text.textContent!==message)text.textContent=message;
+  const label='Show '+count+' '+(alt==='not-found'?'historical':'menu-listed')+' match'+(count===1?'':'es');
+  if(button.textContent!==label)button.textContent=label;
+  button.dataset.menuStatus=alt;
+}
 function renderResults({ appendFrom = 0, navigationCounts = createNavigationCounts(), results = getFiltered(navigationCounts) } = {}) {
   const visible = results.slice(0, state.visible);
   const ids = visible.map(entry => entry.id);
   const searchContext = JSON.stringify([state.trainingOnly,state.trainingField,state.ingredientsOnly,state.tastingOnly,state.tastingStage,normalizeText(state.query),state.flavor]);
   elements.resultCount.textContent = `${results.length} ${results.length === 1 ? 'profile' : 'profiles'}`;
+  renderMenuScopeRecovery(navigationCounts,results.length);
   renderSupplementalResults(navigationCounts,results.length);
   const showStrengthNote = state.scope !== 'recent' && ['abv-asc','abv-desc'].includes(state.sort);
   const rangeActive=Object.hasOwn(REFERENCE_ABV_RANGES,state.strengthScope);
@@ -2123,6 +2168,7 @@ function renderStudy() {
   else (studyRound.mode === 'build' ? buildButton : studyRound.mode === 'pairing' ? pairingButton : studyRound.mode==='terms'?termsButton:studyRound.mode==='products'?productButton:button).setAttribute('aria-expanded', 'true');
   elements.catalogDeck.hidden = true;
   elements.supplementalProductResults.hidden=true;
+  document.querySelector('#menuScopeRecovery').hidden=true;
   elements.loadMoreWrap.hidden = true;
   document.querySelector('#dishExamples').hidden = true;
   const { mode, cards, index, revealed } = studyRound;
@@ -2256,6 +2302,8 @@ function closeStudy({restoreFocus=false,discard=false}={}) {
   panel.innerHTML = '';
   elements.catalogDeck.hidden = false;
   elements.supplementalProductResults.hidden=elements.supplementalProductResults.dataset.hasMatches!=='true';
+  const menuRecovery=document.querySelector('#menuScopeRecovery');
+  menuRecovery.hidden=menuRecovery.dataset.hasAlternative!=='true';
   elements.loadMoreWrap.hidden = false;
   const examples = document.querySelector('#dishExamples');
   examples.hidden = examples.dataset.hasExamples !== 'true';

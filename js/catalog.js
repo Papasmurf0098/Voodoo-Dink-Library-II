@@ -641,7 +641,9 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
     // Predict flavor alternatives while ignoring only the active flavor.
     // Candidates outside it must not inflate other facet or product counts.
     if(!flavorMatches&&(!navigationCounts?.flavors||!familyMatches||!categoryMatches||!dishMatches))return false;
-    if (state.menu && entry.menu?.status !== state.menu) return false;
+    const menuMatches=!state.menu||entry.menu?.status===state.menu;
+    // Predict only alternatives that satisfy every other filter.
+    if(!menuMatches&&(!navigationCounts?.menuStatuses||!familyMatches||!categoryMatches||!dishMatches||!flavorMatches))return false;
     const sectionKeys=(state.menuSection||navigationCounts?.menuSections)?getCocktailMenuSections(entry):[];
     const sectionMatches=!state.menuSection||sectionKeys.includes(state.menuSection);
     if(!sectionMatches&&(!navigationCounts?.menuSections||!familyMatches||!categoryMatches||!dishMatches))return false;
@@ -652,14 +654,14 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
     if(!strengthMatches&&(!navigationCounts?.strengths||!familyMatches||!categoryMatches||!dishMatches))return false;
     // Predict an explicit switch to independent references without applying
     // the previous search corpus. All other selected filters remain intact.
-    if(matchesAdditional&&familyMatches&&categoryMatches&&dishMatches&&strengthMatches&&sectionMatches&&flavorMatches)
+    if(matchesAdditional&&menuMatches&&familyMatches&&categoryMatches&&dishMatches&&strengthMatches&&sectionMatches&&flavorMatches)
       navigationCounts.additionalReferenceCount++;
-    if(matchesTraining&&familyMatches&&categoryMatches&&dishMatches&&strengthMatches&&sectionMatches&&flavorMatches)
+    if(matchesTraining&&menuMatches&&familyMatches&&categoryMatches&&dishMatches&&strengthMatches&&sectionMatches&&flavorMatches)
       navigationCounts.trainingReferenceCount++;
     if(!inCorpus&&!countStages)return false;
     // Separate name results obey all current recipe filters but not the
     // original text query; never add them to the ordinary profile counts.
-    if(navigationCounts?.supplementalCandidates?.get(entry.id)?.some(row=>!state.trainingOnly||(row.trainingLine&&(!field||row.trainingField===field)))&&familyMatches&&categoryMatches&&dishMatches&&strengthMatches&&sectionMatches&&flavorMatches&&
+    if(navigationCounts?.supplementalCandidates?.get(entry.id)?.some(row=>!state.trainingOnly||(row.trainingLine&&(!field||row.trainingField===field)))&&menuMatches&&familyMatches&&categoryMatches&&dishMatches&&strengthMatches&&sectionMatches&&flavorMatches&&
       !tasting&&!state.pendingDish)
       navigationCounts.supplementalEligible?.add(entry.id);
     if (ingredients) {
@@ -667,7 +669,7 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
     } else if (tasting) {
       // Predict the alternatives while ignoring only this stage selection.
       // All other filters, including a selected dish, still apply.
-      if (countStages && familyMatches && categoryMatches && dishMatches && strengthMatches && sectionMatches && flavorMatches) {
+      if (countStages && menuMatches && familyMatches && categoryMatches && dishMatches && strengthMatches && sectionMatches && flavorMatches) {
         if (matchesWords(entry._tastingTokens)) add(countStages,'');
         for (const candidate of TASTING_SEARCH_SCOPES) if(matchesWords(entry._tastingStageTokens?.[candidate])) add(countStages,candidate);
       }
@@ -680,17 +682,17 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
       const search = state.trainingOnly ? entry._trainingSearch : entry._search;
       if (terms.length && !terms.every((term) => search.includes(term))) return false;
     }
-    if(navigationCounts?.flavors&&familyMatches&&categoryMatches&&dishMatches&&sectionMatches&&strengthMatches){
+    if(navigationCounts?.flavors&&menuMatches&&familyMatches&&categoryMatches&&dishMatches&&sectionMatches&&strengthMatches){
       add(navigationCounts.flavors,'');
       for(const flavor of entry._flavors)add(navigationCounts.flavors,flavor);
     }
     if(!flavorMatches)return false;
-    if(navigationCounts?.menuSections&&familyMatches&&categoryMatches&&dishMatches&&strengthMatches){
+    if(navigationCounts?.menuSections&&menuMatches&&familyMatches&&categoryMatches&&dishMatches&&strengthMatches){
       add(navigationCounts.menuSections,'');
       for(const key of sectionKeys)add(navigationCounts.menuSections,key);
     }
     if(!sectionMatches)return false;
-    if(navigationCounts?.strengths && familyMatches && categoryMatches && dishMatches){
+    if(navigationCounts?.strengths && menuMatches && familyMatches && categoryMatches && dishMatches){
       add(navigationCounts.strengths,'');
       add(navigationCounts.strengths,strengthScope(entry.strength));
       if(strengthConflict)add(navigationCounts.strengths,'menu-strength-conflict');
@@ -698,6 +700,15 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
       if(range)add(navigationCounts.strengths,range);
     }
     if(!strengthMatches)return false;
+    if(navigationCounts?.menuStatuses&&familyMatches&&categoryMatches&&dishMatches){
+      add(navigationCounts.menuStatuses,'');
+      if(entry.menu?.status)add(navigationCounts.menuStatuses,entry.menu.status);
+      if(navigationCounts.menuExactTitles&&terms.length&&entry._searchName===normalizeText(state.query)&&entry.menu?.status){
+        const titles=navigationCounts.menuExactTitles.get(entry.menu.status)||[];
+        titles.push(entry.name);navigationCounts.menuExactTitles.set(entry.menu.status,titles);
+      }
+    }
+    if(!menuMatches)return false;
     if (navigationCounts?.dishes && familyMatches && categoryMatches) {
       for (const id of new Set((entry.pairings?.restaurant||[]).map(pair=>pair.dishId).filter(Boolean))) add(navigationCounts.dishes,id);
     }
