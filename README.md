@@ -4,8 +4,11 @@
 
 A tasting and service reference for Voodoo Bayou, Palm Beach Gardens. 360 stored beverage records (359 distinct profiles), 56 active menu dishes, 774 editorial drink/dish suggestions, and 25 readable original training sheets containing 237 exact transcribed source lines. Menu listings and producer references are educational records, not confirmation of current stock, actual pours, recipes, vintages, or allergy status.
 
-## Candidate 236–237
-Six independently authored dated core-bourbon reviews, 79 total separate references; preserved 73 prior reference objects and legacy/modern paused rounds. Full verification pending.
+## Candidate 238–239
+Six exact distinct dated rum samples, 85 separate references; immutable legacy 43-ID roster and full old fingerprint guard preserve additive practice recovery. Full verification pending.
+
+## Verified 236–237
+Six independently authored dated core-bourbon reviews, 79 total separate references; preserved 73 prior reference objects and legacy/modern paused rounds. Full verification passed.
 
 ## Verified 232–235
 Counted menu-status selector, exact excluded-profile or empty training recovery preserving all other filters, practice suppression and text scaling. Full verification passed.
@@ -17,7 +20,7 @@ Exact menu/product ABV difference follow-up, scoped count and card/profile badge
 Private label-check follow-up queue and counted review/return using existing Saved groups, no new storage schema or source claims. Full verification passed.
 
 ## Current release
-235 rounds deployed through [PR #79](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/79); 634 tests in New York and UTC, Node22/24 CI and 17 exact public assets. 56 listed dishes, 774 editorial suggestions, 73 additional tasting references, 25 original training sheets and 46 style questions. Actual narrow desktop precise menu recovery and enlarged notes, exact strength conflicts, private label-check queue, comparison, training search, typography and study controls verified. No physical iPhone, VoiceOver, native touch, installed disconnection or actual venue bottle confirmation. See [NEXT_SESSION.md](NEXT_SESSION.md).
+237 rounds deployed through [PR #80](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/80); 638 tests in New York and UTC, Node22/24 CI and 17 exact public assets. 56 listed dishes, 774 editorial suggestions, 79 additional tasting references, 25 original training sheets and 46 style questions. Actual narrow desktop precise menu recovery and enlarged notes, exact strength conflicts, private label-check queue, comparison, training search, typography and study controls verified. No physical iPhone, VoiceOver, native touch, installed disconnection or actual venue bottle confirmation. See [NEXT_SESSION.md](NEXT_SESSION.md).
 
 ## Find, compare and study
 

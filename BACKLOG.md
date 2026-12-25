@@ -1,7 +1,10 @@
 # Voodoo Drink Library · actionable backlog
 
-## Candidate 236–237
-Six source-specific core-bourbon references and exact legacy/modern queue preservation. Verify exact source sample scopes, tests, Pages and reference comparison.
+## Candidate 238–239
+Six rum sample references and immutable legacy roster. Complete tests/CI/Pages and verify stage search, market strength separation, and retained source data.
+
+## Verified 236–237
+Six source-specific core-bourbon references and exact legacy/modern queue preservation. Exact sample scopes, tests, Pages and actual source lookup verified.
 
 ## Verified 232–235
 Precise menu counts and exact excluded title/empty training recovery, no automatic widening or availability inference. Actual narrow exact recipe recovery and 26px notice verified.
@@ -18,11 +21,11 @@ Private label-check follow-up group using existing Saved/backup controls. Storag
 ## Verified 222–224
 Direct Training mode and exact prospective count; equal-set comparison scope preservation and efficient membership filtering. Actual narrow comparison and training search/return, 610 tests, CI and Pages verified.
 
-Status: 235 rounds live. See [NEXT_SESSION](NEXT_SESSION.md) for exact checkpoint.
+Status: 237 rounds live. See [NEXT_SESSION](NEXT_SESSION.md) for exact checkpoint.
 
 | Priority | Opportunity | Acceptance / risk |
 |---|---|---|
-| 1 | Exact supplemental source references | Verify candidate six core bourbon references and queue migration; no change to primary data or claim of actual venue bottle. |
+| 1 | Additional exact rum references | Dated new independent sensory observations; scope market or bottle discrepancies, preserve original source records and legacy/modern study round recovery. |
 | 2 | Real service workflow audit | Initial three scenarios audited; continue with independently observed friction in training, pairing comparison, menu, exact identity or return after interruption. Fix observed friction only; preserve existing controls, no duplicate menu or dashboard. |
 | 3 | Independently sourced tasting gaps | Review exact standard expression and modern identified sample, only if informative; separate vintage/issue/actual sample date. Recent search returned older 2015/2019 beer reviews merely updated 2025, old Whispering Angel vintages and unclear/marketing wine variants; do not present them as new observations. |
 | 4 | Venue menu scope update | Recheck location-linked actual menu only when genuinely changed or omitted; keep original training/menu conflict separate. No invented proportions, allergens, matching, stock or actual bottle. |
