@@ -1,12 +1,34 @@
 # December 24, 2026 · cycle 103 (published)
 
-## Candidate cycle 166 · enlarged-text selection shrink
+## Candidate cycle 172 · body, bodied and weight word matching
+The additional review search now recognizes these direct linguistic equivalents only where an affirmative texture note explicitly uses one. Shows the actual recorded line, not rewritten claims; primary flavor and tasting corpus unchanged.
+
+## Candidate cycle 171 · browse exact additional notes from Refine
+One source-scope toggle in existing advanced filters makes all 33 references (or current matching subset) discoverable directly without typing. Same study, search and compare workflows; existing primary/training corpus controls remain consistent.
+
+## Candidate cycle 170 · distinguish primary flavor filters from independent reviews
+When both are active, one concise existing notice and source-stage marker clarify which corpus supplied the match. No new claim, no altered flavor counts.
+
+## Candidate cycle 169 · Discover respects explicit search corpus
+Browse a random match in tasting, additional reference, or ingredients mode and land directly at the relevant existing profile section. Normal discovery, exact search selection and Back preserved.
+
+## Candidate cycle 168 · exact rye and bourbon reference expansion
+Additional sample texture and finish coverage for Belle Meade Classic, Rittenhouse and three standard WhistlePig expressions. Source and sample proof separate from primary and actual venue, with no private barrel inference.
+
+
+## Candidate cycle 167 · whiskey texture evidence
+Five exact dated whiskey references join the existing independent tasting lookup, comparison and practice. Three standard Evan Williams expressions, Bernheim Original and Pikesville. Original notes and strengths remain separate and unchanged.
+
+
+PR63 round166 LIVE: main f986e0a19be6e4904bae8ba651b368335c256df4 exact tree 48c26e3d056aa63638419131337469e2061c6857 runtime 244e72a29962bb859b017682; 512/512 tests, CI 51736328289 Node22/24 and Pages 51736587494 build/deploy/report success, 15 public paths exact. Actual same 320×568/200% Appleton revealed practice now library-stage scroll/client 271/271 (was434/271), result-bar247/247 (was422/247), label247/247 (was422), select245/245 (was420) and 64px height, answer visible, zero measured overflows or effective short targets. Native phone/VoiceOver/touch unverified.
+
+## Deployed cycle 166 · enlarged-text selection shrink
 
 PR62 rounds 161–165 deployed main 241448530846b542103086365508f91ba5d6c36a, exact tree 5f36ec4d258360f12406a75476841817611b99b2, runtime 47bd60c69b03e1a82e16223b; 511/511 local, CI 51735311172 Node22/24 success, Pages 51735510337 build/deploy/report success, 15 public paths match exact bytes. All 359 related rankings/reasons, nine flavor facets, both catalog JSONs unchanged.
 
 Actual release165, 320×568 desktop CSS viewport at 200% root text: chicory ginger nuts primary 0→1 additional Appleton, exact Jan 19 2024 43% sample finish excerpt, profile note focus top133. Appleton/Santa Teresa comparison 2 references, section y3876→133 and reciprocal focus return; zero measured issues in comparison. Practice single Appleton answer, Inspect tasting reference focus top183 and exact return to revealed card, Pause offers resume 1/1. Enlarged-text study result-bar overflow observed: result bar 247px client, 422px scroll; tasting label 422px and native select 420px client, library stage 271px client vs434px scroll. Study panel itself fit 245px. Root cause auto minimum intrinsic option width and non-shrinking flex label, not the answer. Cycle166 bounds label and select, retains 44px height and measures label explicitly.
 
-Targeted layout test red→green (25/25 layout checks); full 512/512 passed; publication pending. No native phone, VoiceOver or touch claims.
+Targeted layout test red→green (25/25 layout checks); full 512/512 passed and deployed. No native phone, VoiceOver or touch claims.
 
 
 ## Deployed cycle 165 · study additional tasting references

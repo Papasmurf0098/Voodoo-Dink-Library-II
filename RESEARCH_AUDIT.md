@@ -1,5 +1,31 @@
 # Current audit status · December 24, 2026 (published)
 
+## Cycle 168 · five further standard whiskey samples (Dec 25)
+
+Full BTI tasting samples scoped to exact existing expressions, not their private barrels or actual venue pours.
+
+- [Belle Meade Sour Mash Straight Bourbon](https://www.tastings.com/Spirits-Review/Belle-Meade-Sour-Mash-Straight-Bourbon-Whiskey-USA-90-4-Proof-08-02-2026.aspx): Classic 45.2%, July 22 2026, dry fruity medium-to-full body, pepper cornbread/honey-butter finish; not the Single Barrel variant.
+- [Rittenhouse Bottled-in-Bond rye](https://www.tastings.com/Spirits-Review/Rittenhouse-Bottled-In-Bond-Straight-Rye-Whiskey-USA-100-Proof-08-04-2025.aspx): 50%, July 22 2025; full body, coffee, walnut, wheat pastry and cinnamon finish separate from the prior 2022 reference.
+- [WhistlePig PiggyBack 6-year rye](https://www.tastings.com/Spirits-Review/WhistlePig-PiggyBack-6-Year-Old-Rye-Whiskey-USA-96-56-Proof-08-04-2026.aspx): standard 48.28%, July 29 2026; fruity/full, rye crispbread, herbal honey, ginseng and pepper finish. Not PiggyBack bourbon.
+- [WhistlePig 10-year](https://www.tastings.com/Spirits-Review/WhistlePig-10-Year-Old-Small-Batch-Blended-Straight-Rye-Whiskey-USA-100-Proof-08-04-2026.aspx): exact standard 50% small-batch blended rye tasting July 29 2026; fruity creamy medium-full, cinnamon-raisin and sassafras finish. The identity wording is deliberately scoped to the review, not assumed a venue formulation.
+- [WhistlePig 15-year Estate Oak rye](https://www.tastings.com/Spirits-Review/WhistlePig-15-Year-Old-Estate-Oak-Straight-Rye-Whiskey-USA-92-Proof-08-04-2026.aspx): standard 46%, July 28 2026, dry fruity medium-full body, apricot tea and pepper/peach close.
+
+Standard WhistlePig 12-year Old World 2026 review is NOT transferred to the ambiguous private-barrel listing; 18-year and FarmStock unchanged. All five body-stage gaps remain explicit in primary notes; the additional samples provide exact dated context without catalog or strength edits. 28→33 independent notes, 10 Whiskey subset.
+
+
+## Cycle 167 · first five exact whiskey reference textures (Dec 25)
+
+Consulted the full dated Beverage Testing Institute sample reviews, retaining the earlier producer-stage and reference strength fields rather than implying the venue bottle was tasted.
+
+- [Evan Williams Bottled-in-Bond 100 Proof](https://www.tastings.com/Spirits-Review/Evan-Williams-Bottled-In-Bond-Kentucky-Straight-Bourbon-Whiskey-USA-100-Proof-08-02-2026.aspx): exact 50%, July 22 2026 sample; dry/full weight, nutty bakery palate, long chestnut/cardamom finish.
+- [Evan Williams 1783 Small Batch](https://www.tastings.com/Spirits-Review/Evan-Williams-1783-Small-Batch-Kentucky-Straight-Bourbon-Whiskey-USA-90-Proof-08-02-2026.aspx): exact 45%, June 25 2026; dry fruity medium body, spicy, woody and mineral finish.
+- [Evan Williams Black Label](https://www.tastings.com/Spirits-Review/Evan-Williams-Black-Label-Kentucky-Straight-Bourbon-Whiskey-USA-86-Proof-08-02-2026.aspx): exact 43%, July 21 2026; full weight, honey/spice aromas and apple, cereal and pecan close. The reviewed body is not an assertion of bottled-in-bond classification.
+- [Bernheim Original 7-year wheat whiskey](https://www.tastings.com/Spirits-Review/Bernheim-7-Year-Old-Small-Batch-Original-Kentucky-Straight-Wheat-Whiskey-USA-90-Proof-08-01-2026.aspx): exact standard 45% sample, July 22 2026. Dry, full and silky weight, baked wheat notes, long apricot/maple/nutmeg finish; not the barrel-proof batches.
+- [Pikesville straight rye 110 proof](https://www.tastings.com/Spirits-Review/Pikesville-Kentucky-Straight-Rye-Whiskey-USA-110-Proof-08-01-2024.aspx): July 11 2024 sample at 55%; round dry medium weight, nutty and cedar/spice palate; cinnamon, clove, coconut/chocolate and ginger on the finish.
+
+Guard explicitly requires the individual reference's family and canonical name/ID; prior Spirit references still cannot inherit from Whiskey or other families. All five primary body gaps remain correctly scoped, with additional sample observations accessible in search, comparison, service and recall. 23→28 exact references, no claims of ingredients, current production or measured venue strength.
+
+
 ## Cycle 161 · five additional exact independently tasted profiles (Dec 25)
 
 Primary stage gaps or meaningful contrast, not replacements of the current catalog. Checked Dec 25; published review dates are not inferred tasting dates. Scope never establishes the venue sample.

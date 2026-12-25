@@ -418,6 +418,7 @@ function renderShell() {
             <label class="switch-row"><input id="pairingsOnly" type="checkbox" /> <span>Has pairings</span></label>
             <label class="switch-row"><input id="caveatsOnly" type="checkbox" /> <span>Has caveats</span></label>
             <label class="switch-row"><input id="trainingOnly" type="checkbox" /> <span>Search original training sheets</span></label>
+            <label class="switch-row"><input id="additionalTastingOnly" type="checkbox" /> <span>Additional tasting references</span></label>
           </div>
           <div class="filter-group"><label class="filter-label" for="menuSelect">Menu status</label><select id="menuSelect" class="select-control"><option value="">All records</option><option value="listed">Menu listed</option><option value="not-found">Not found on menu</option></select></div>
           <div class="filter-group" id="menuSectionFilter"><label class="filter-label" for="menuSectionSelect">Cocktail menu section</label><select id="menuSectionSelect" class="select-control" aria-describedby="menuSectionScope"><option value="">Any menu section</option>${Object.entries(COCKTAIL_MENU_SECTIONS).map(([key,label])=>`<option value="${key}">${escapeHtml(label)}</option>`).join('')}</select><small id="menuSectionScope" class="menu-section-scope">Dated menu sections, not current hours or stock.</small></div>
@@ -1108,6 +1109,14 @@ function handleChange(event) {
     if(state.trainingOnly){state.ingredientsOnly=false;state.tastingOnly=false;state.tastingStage='';}
     if (!state.trainingOnly) state.trainingField = '';
     cancelSearch();
+  } else if (event.target.id==='additionalTastingOnly') {
+    if(event.target.checked){
+      state.trainingOnly=false;state.trainingField='';state.ingredientsOnly=false;
+      state.tastingOnly=true;state.tastingStage=ADDITIONAL_TASTING_SCOPE;
+    } else if(additionalTastingSelected()){
+      state.tastingOnly=false;state.tastingStage='';
+    }
+    cancelSearch();
   } else if (event.target.id==='tastingStageSelect' && state.tastingOnly) {
     state.tastingStage=TASTING_SEARCH_SCOPES.includes(event.target.value)?event.target.value:'';
     cancelSearch();
@@ -1258,8 +1267,12 @@ function renderLibrary() {
   }
   const sensoryScopeNotice=document.querySelector('#sensoryScopeNotice');
   const impressionSelected=['Sweet notes','Dry impressions'].includes(state.flavor);
-  sensoryScopeNotice.hidden=!impressionSelected;
-  if(impressionSelected)elements.flavorSelect.setAttribute('aria-describedby','sensoryScopeNotice');
+  const combinedReferenceFilter=Boolean(state.flavor)&&state.tastingOnly&&state.tastingStage===ADDITIONAL_TASTING_SCOPE;
+  const notice=[combinedReferenceFilter?'Flavor filter uses the primary profile tasting notes, separate from additional review matches.':'',
+    impressionSelected?'Sensory impressions from recorded tasting notes, not sugar content or measured sweetness.':''].filter(Boolean).join(' ');
+  if(sensoryScopeNotice.textContent!==notice)sensoryScopeNotice.textContent=notice;
+  sensoryScopeNotice.hidden=!notice;
+  if(notice)elements.flavorSelect.setAttribute('aria-describedby','sensoryScopeNotice');
   else elements.flavorSelect.removeAttribute('aria-describedby');
   for(const option of elements.strengthScopeSelect.options){
     const label=option.value?STRENGTH_SCOPES[option.value]:'Any evidence';
@@ -1275,6 +1288,7 @@ function renderLibrary() {
     if(option.textContent!==text)option.textContent=text;
   }
   elements.trainingOnly.checked=state.trainingOnly;
+  document.querySelector('#additionalTastingOnly').checked=additionalTastingSelected();
   elements.searchInput.placeholder = state.trainingOnly ? 'Search original training sheets…' : state.ingredientsOnly ? 'Recorded ingredient words…' : state.tastingOnly ? 'Recorded tasting words…' : 'Drink, flavor, or dish…';
   elements.searchInput.setAttribute('aria-label',state.trainingOnly ? 'Search original training sheets' : state.ingredientsOnly ? 'Search recorded ingredient references' : state.tastingOnly ? 'Search recorded tasting notes' : 'Search the drink library');
   const ingredientControl=document.querySelector('#ingredientSearchControl');
@@ -1284,7 +1298,10 @@ function renderLibrary() {
   ingredientButton.setAttribute('aria-pressed',String(state.ingredientsOnly));
   document.querySelector('#ingredientSearchNote').hidden=!state.ingredientsOnly;
   ingredientControl.querySelector('[data-action="tasting-search"]').setAttribute('aria-pressed',String(state.tastingOnly));
-  document.querySelector('#tastingSearchNote').hidden=!state.tastingOnly;
+  const tastingSearchNote=document.querySelector('#tastingSearchNote');
+  tastingSearchNote.hidden=!state.tastingOnly;
+  const tastingScopeCopy=additionalTastingSelected()?'Separate review word matches. Body, bodied and weight are equivalent when explicitly stated in a texture note; not verified venue taste or ingredients.':'Word beginnings in primary tasting stages, or choose Additional references for separate review notes. Omits negative clauses and unresolved identities; not verified venue taste or ingredients.';
+  if(tastingSearchNote.textContent!==tastingScopeCopy)tastingSearchNote.textContent=tastingScopeCopy;
   document.querySelector('#tastingStageControl').hidden=!state.tastingOnly;
   const tastingSelect=document.querySelector('#tastingStageSelect');
   tastingSelect.disabled=!state.tastingOnly;
@@ -2219,7 +2236,7 @@ function flavorCardMarkup(entry) {
   const recipe=['Cocktail','Mocktail'].includes(entry.family);
   const scope=recipe?'Ingredient expectation':entry._previewLabel==='Style expectation'?'Style expectation':
     entry._previewLabel?.startsWith('Conditional reference')?'Conditional reference':'Reference note';
-  const corpus=state.trainingOnly?' · Profile, not training sheet':state.ingredientsOnly?' · Profile, not ingredient list':state.tastingOnly&&state.tastingStage?' · Flavor theme across stages':'';
+  const corpus=state.trainingOnly?' · Profile, not training sheet':state.ingredientsOnly?' · Profile, not ingredient list':state.tastingOnly&&state.tastingStage===ADDITIONAL_TASTING_SCOPE?' · Primary profile':state.tastingOnly&&state.tastingStage?' · Flavor theme across stages':'';
   return `<div class="card-flavor-match"><strong>${escapeHtml(state.flavor)} match · ${scope}${corpus}</strong>
     <ul>${notes.slice(0,2).map(row=>`<li><b>${escapeHtml(row.field)}:</b> ${escapeHtml(row.note)}</li>`).join('')}</ul>
     ${corpus&&entry._previewScope?`<small>${escapeHtml(entry._previewScope)}</small>`:''}</div>`;
@@ -2265,10 +2282,11 @@ function renderDensityControl() {
   });
 }
 
-function openProfile(id, trigger = document.activeElement, {studyTrainingSource=null,studyIngredientSource=null} = {}) {
+function openProfile(id, trigger = document.activeElement, {studyTrainingSource=null,studyIngredientSource=null,selectionJump=false} = {}) {
   if (closingProfile || profileBackPending || state.selectedId === id || !state.entries.some((entry) => entry.id === id)) return;
-  const ingredientJump=!state.selectedId&&state.ingredientsOnly&&trigger?.matches?.('.card-open');
-  const tastingJump=!state.selectedId&&state.tastingOnly&&trigger?.matches?.('.card-open');
+  const fromSelection=selectionJump||trigger?.matches?.('.card-open');
+  const ingredientJump=!state.selectedId&&state.ingredientsOnly&&fromSelection;
+  const tastingJump=!state.selectedId&&state.tastingOnly&&fromSelection;
   const trainingJump=trigger?.dataset?.referenceSource==='reverse'&&trigger.dataset.trainingOnly==='true';
   const requestedNote=studyIngredientSource?.type==='product'?studyIngredientSource.noteId:trigger?.dataset?.ingredientNoteJump;
   const productNoteJump=requestedNote&&supplementalRecipeReferences.get(requestedNote)?.some(row=>row.recipeId===id)?requestedNote:'';
@@ -2753,7 +2771,7 @@ function openRandomProfile() {
   const pending = Boolean(searchTimer);
   const pool = pending ? renderLibrary() : getFiltered();
   const entry = pool[Math.floor(Math.random() * pool.length)];
-  if (entry) openProfile(entry.id);
+  if (entry) openProfile(entry.id,document.activeElement,{selectionJump:true});
   else if (pending) focusSearchResults();
 }
 

@@ -1,0 +1,36 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {normalizeCatalog,filterCatalog,tastingMatchLines,sortCatalog} from '../js/catalog.js';
+import {getIndependentTastingReference} from '../js/provenance.js';
+import {root,mount} from './app-fixture.mjs';
+const entries=normalizeCatalog(JSON.parse(readFileSync(new URL('data/drinks.json',root),'utf8')));
+const s={family:'All',category:'All',scope:'all',query:'',favorites:new Set(),recent:[],confidence:'All',dish:'',flavor:'',menu:'',tastingOnly:true,tastingStage:'Additional references'};
+const ids=q=>sortCatalog(filterCatalog(entries,{...s,query:q}),'relevance',q,s).map(e=>e.id);
+test('additional exact texture rows match body, bodied and weight wording without changing claims or counting absent texture',()=>{
+ const full=ids('full body');assert.equal(full.length,11);
+ assert.deepEqual(full,ids('full bodied'));assert.deepEqual(full,ids('full weight'));
+ const medium=ids('medium body');assert.equal(medium.length,12);
+ assert.deepEqual(medium,ids('medium bodied'));assert.deepEqual(medium,ids('medium weight'));
+ const all=ids('body');assert.equal(all.length,19);assert.deepEqual(all,ids('bodied'));assert.deepEqual(all,ids('weight'));
+ assert.ok(full.includes('evan-williams-bottled-in-bond-100-proof'));assert.ok(full.includes('whistlepig-piggyback-6-year-rye'));
+ assert.ok(!all.includes('teremana-blanco'));assert.ok(!all.includes('st-george-terroir-gin'));
+ for(const id of full){
+  const entry=entries.find(e=>e.id===id),ref=getIndependentTastingReference(entry);
+  const matches=tastingMatchLines(entry,'full body','Additional references');
+  assert.ok(matches.some(x=>x.field==='Texture / palate'));
+  for(const row of matches)assert.ok(ref.rows.some(x=>x.stage===row.field&&x.line===row.line),'source wording preserved');
+ }
+ // Aliases never leak into existing broad, primary, ingredient or flavor corpora.
+ assert.equal(filterCatalog(entries,{...s,tastingStage:'Body',query:'bodied'}).some(e=>e.id==='evan-williams-bottled-in-bond-100-proof'),false);
+});
+test('searching for full body surfaces the exact original weight wording on a whiskey card',async()=>{
+ const ui=await mount('?q=full+body&family=Whiskey&tasting=1&tastingStage=Additional+references');
+ try{
+  assert.equal(ui.$('#resultCount').textContent,'8 profiles');
+  assert.match(ui.$('#tastingSearchNote').textContent,/Body, bodied and weight.*explicitly stated/i);
+  const card=ui.$('[data-drink-id="whistlepig-piggyback-6-year-rye"]').closest('.catalog-card');
+  assert.match(card.querySelector('.card-tasting-match').textContent,/Texture \/ palate:.*full weight/i);
+  assert.match(card.querySelector('.card-tasting-match').textContent,/48.28% reference sample/);
+ }finally{ui.close();}
+});

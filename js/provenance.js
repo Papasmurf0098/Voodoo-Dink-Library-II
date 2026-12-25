@@ -49,6 +49,106 @@ export function reviewStatusLabel(status) {
 // they do not establish the current formulation or venue pour. No generic
 // brand or other expression may inherit the notes.
 const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
+  'belle-meade-sour-mash-straight-bourbon-whiskey': {
+    family:'Whiskey', name:'Belle Meade Sour Mash Straight Bourbon Whiskey', sampleYear:'2026', dateLabel:'July 22, 2026 · 45.2% reference sample', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/Belle-Meade-Sour-Mash-Straight-Bourbon-Whiskey-USA-90-4-Proof-08-02-2026.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Dry and fruit-toned medium-to-full body.'},
+      {stage:'Finish',line:'Moderately long, warming; chili-spiced cornbread and honey-butter impressions.'},
+      {stage:'Aroma',line:'Caramelized milk, cinnamon-raisin, orange and leather.'},
+    ],
+  },
+  'rittenhouse-rye-bottled-in-bond': {
+    family:'Whiskey', name:'Rittenhouse Rye Bottled-in-Bond', sampleYear:'2025', dateLabel:'July 22, 2025 · 50% reference sample', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/Rittenhouse-Bottled-In-Bond-Straight-Rye-Whiskey-USA-100-Proof-08-04-2025.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Full-bodied impression in the reviewed sample.'},
+      {stage:'Finish',line:'Long coffee-mocha, sweetened walnut, wheat pastry and cinnamon close.'},
+      {stage:'Aroma',line:'Dried-apple hotcakes, chocolate dessert and caramel.'},
+    ],
+  },
+  'whistlepig-piggyback-6-year-rye': {
+    family:'Whiskey', name:'WhistlePig PiggyBack 6 Year Rye', sampleYear:'2026', dateLabel:'July 29, 2026 · 48.28% reference sample', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/WhistlePig-PiggyBack-6-Year-Old-Rye-Whiskey-USA-96-56-Proof-08-04-2026.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Fruity, full weight with layered barrel character.'},
+      {stage:'Finish',line:'Long, warming rye crispbread, herbal honey, ginseng, pink pepper and ash impressions.'},
+      {stage:'Aroma',line:'Creamy raisin cereal, cinnamon pastry, toasted fruitcake, leather and dried blossoms.'},
+    ],
+  },
+  'whistlepig-10-year': {
+    family:'Whiskey', name:'WhistlePig 10 Year', sampleYear:'2026', dateLabel:'July 29, 2026 · 50% standard small-batch blended rye sample', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/WhistlePig-10-Year-Old-Small-Batch-Blended-Straight-Rye-Whiskey-USA-100-Proof-08-04-2026.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Creamy, nearly buttery, fruity medium-to-full weight with peach custard and confectionery notes.'},
+      {stage:'Finish',line:'Smooth, long honey-cinnamon raisin toast, raspberry-white chocolate and sassafras impressions.'},
+      {stage:'Aroma',line:'Buttery popcorn, peach custard, mocha toffee and frosted cake.'},
+    ],
+  },
+  'whistlepig-15-year-estate-oak-rye': {
+    family:'Whiskey', name:'WhistlePig 15 Year Estate Oak Rye', sampleYear:'2026', dateLabel:'July 28, 2026 · 46% reference sample', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/WhistlePig-15-Year-Old-Estate-Oak-Straight-Rye-Whiskey-USA-92-Proof-08-04-2026.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Dry, fruity medium-to-full weight with intense spice and herbal character.'},
+      {stage:'Finish',line:'Warming medium-long orange-spice and apricot tea impression, black pepper and baked peach.'},
+      {stage:'Aroma',line:'Toasted almond, allspice, stone fruit and cinnamon pastry.'},
+    ],
+  },
+  'evan-williams-bottled-in-bond-100-proof': {
+    family:'Whiskey', name:'Evan Williams Bottled-in-Bond 100 Proof', sampleYear:'2026', dateLabel:'July 22, 2026 · 50% reference sample', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/Evan-Williams-Bottled-In-Bond-Kentucky-Straight-Bourbon-Whiskey-USA-100-Proof-08-02-2026.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Dry, full-bodied impression; roasted nuts, baked grain and caramel.'},
+      {stage:'Finish',line:'Long and warming; toasted almond, chocolate-pecan pastry and chestnut with cardamom.'},
+      {stage:'Aroma',line:'Roasted peanut, warm dinner rolls, caramel popcorn and buckwheat.'},
+    ],
+  },
+  'evan-williams-1783-small-batch': {
+    family:'Whiskey', name:'Evan Williams 1783 Small Batch', sampleYear:'2026', dateLabel:'June 25, 2026 · 45% reference sample', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/Evan-Williams-1783-Small-Batch-Kentucky-Straight-Bourbon-Whiskey-USA-90-Proof-08-02-2026.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Medium weight, dry but fruity, with banana cake, woody and herbal notes.'},
+      {stage:'Finish',line:'Pepper-driven, moderately long; honeyed nuts, aromatic wood, ash, clay and limestone impressions.'},
+      {stage:'Aroma',line:'Iced banana cake, freshly cut pencil wood, birch soda and marjoram.'},
+    ],
+  },
+  'evan-williams-black-label': {
+    family:'Whiskey', name:'Evan Williams Black Label', sampleYear:'2026', dateLabel:'July 21, 2026 · 43% reference sample', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/Evan-Williams-Black-Label-Kentucky-Straight-Bourbon-Whiskey-USA-86-Proof-08-02-2026.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Full-bodied impression in the reviewed sample.'},
+      {stage:'Finish',line:'Lengthy close evoking spiced apple spread, honeyed cereal, root beer and pecan pastry.'},
+      {stage:'Aroma',line:'Wildflower honey, allspice and golden sponge cake.'},
+    ],
+  },
+  'bernheim-original-wheat-whiskey': {
+    family:'Whiskey', name:'Bernheim Original Wheat Whiskey', sampleYear:'2026', dateLabel:'July 22, 2026 · 45% reference sample', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/Bernheim-7-Year-Old-Small-Batch-Original-Kentucky-Straight-Wheat-Whiskey-USA-90-Proof-08-01-2026.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Dry, full-bodied and silky; warm wheat-bakery, banana, walnut and maple impressions.'},
+      {stage:'Finish',line:'Long, warming close with cereal, apricot pastry, maple and nutmeg.'},
+      {stage:'Aroma',line:'Whole-wheat sourdough waffle, walnut banana loaf, maple biscuit and mandarin-like honey.'},
+    ],
+  },
+  'pikesville-straight-rye': {
+    family:'Whiskey', name:'Pikesville Straight Rye', sampleYear:'2024', dateLabel:'July 11, 2024 · 55% reference sample', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Spirits-Review/Pikesville-Kentucky-Straight-Rye-Whiskey-USA-110-Proof-08-01-2024.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Rounded, lively, dry medium weight; butterscotch, toasted nuts, pepper and cedar.'},
+      {stage:'Finish',line:'Warming, moderately long; cinnamon-brown sugar, chocolate-coconut, clove and ginger candy.'},
+      {stage:'Aroma',line:'Butterscotch oatmeal cookie, praline, toasted walnuts, banana dessert, pepper and cedar.'},
+    ],
+  },
   'appleton-estate-12-year-old-rare-casks': {
     name:'Appleton Estate 12 Year Old Rare Casks', sampleYear:'2024', dateLabel:'January 19, 2024 · 43% reference sample', checkedAt:'2026-12-25',
     sourceName:'Beverage Testing Institute',
@@ -277,7 +377,7 @@ const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
   },
 });
 export function getIndependentTastingReference(entry) {
-  if(entry?.family!=='Spirit'||entry.duplicateOf||!Object.hasOwn(INDEPENDENT_TASTING_REFERENCES,entry.id))return null;
+  if(!entry||entry.duplicateOf||!Object.hasOwn(INDEPENDENT_TASTING_REFERENCES,entry.id))return null;
   const reference=INDEPENDENT_TASTING_REFERENCES[entry.id];
-  return entry.name===reference.name?{sourceName:'Difford’s Guide',checkedAt:'2026-12-24',...reference}:null;
+  return entry.family===(reference.family||'Spirit')&&entry.name===reference.name?{sourceName:'Difford’s Guide',checkedAt:'2026-12-24',...reference}:null;
 }
