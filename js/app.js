@@ -1338,6 +1338,21 @@ function handleClick(event) {
         rememberProfilePosition();
       }
     }
+  } else if (['compare-jump-recipe','compare-jump-recorded','compare-jump-build','compare-return-recipe'].includes(action)) {
+    const output=elements.profilePanel.querySelector('#compareOutput');
+    const jump=output?.querySelector('[data-action="compare-jump-recipe"]');
+    if(output&&!output.hidden&&actionTarget.isConnected&&output.contains(actionTarget)&&jump){
+      const build=output.querySelector('#compareTraining');
+      const recorded=output.querySelector('#compareIngredientRow h4');
+      const wantsBuild=action==='compare-jump-build'||action==='compare-jump-recipe'&&Boolean(build);
+      const destination=action==='compare-return-recipe'?jump:wantsBuild?build?.querySelector('summary'):recorded;
+      if(destination){
+        if(wantsBuild)build.open=true;
+        destination.scrollIntoView?.({block:'start',behavior:'instant'});
+        destination.focus({preventScroll:true});
+        rememberProfilePosition();
+      }
+    }
   } else if (action === 'compare-clear') {
     clearComparison();
   } else if (action === 'return-pairing-profile') {
@@ -4091,10 +4106,12 @@ function comparisonSharedPalateMarkup(entries,contexts) {
   const shared=sharedComparisonWording(entries.map(entry=>tastingMatchLines(entry,'','Palate').map(row=>row.line)));
   return shared.size?`<p class="comparison-hint" id="compareSharedPalate"><strong>Both reference palates mention:</strong> ${escapeHtml([...shared].join(' · '))}. Separate samples, not identical tastes.</p>`:'';
 }
-function comparisonIngredientMarkup(entries) {
+function comparisonIngredientMarkup(entries,hasTraining) {
   if(!entries.some(entry=>entry.ingredients?.length))return '';
   const shared=sharedComparisonWording(entries.map(entry=>entry.ingredients||[]));
-  return `<div class="compare-row" id="compareIngredientRow"><h4>Recorded ingredients</h4>
+  return `<div class="compare-row" id="compareIngredientRow"><h4 tabindex="-1">Recorded ingredients</h4>
+    <button type="button" class="text-button compare-return-overview" data-action="compare-return-recipe" aria-controls="compareHeading">Back to comparison top ↑</button>
+    ${hasTraining?'<button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-build" aria-controls="compareTraining">Original training builds ↓</button>':''}
     <p class="comparison-hint">Recorded lists may be incomplete or describe different versions. Not allergen verification.${shared.size?' Same wording marks exact matching text in both lists, not equivalent recipes or quantities.':''}</p>
     <div class="compare-columns">${entries.map(entry=>{
       const contrast=getRecipeContrast(entry);
@@ -4123,9 +4140,12 @@ function comparisonTrainingMarkup(entries) {
   }).join('');
   const fields=TRAINING_REFERENCE_FIELDS.map(([key,label])=>({key,label,shared:sharedComparisonWording(sheets.map(sheet=>sheet.text[key]))}));
   return `<details id="compareTraining" class="compare-training"><summary>Compare original training builds</summary>
+    <button type="button" class="text-button compare-return-overview" data-action="compare-return-recipe" aria-controls="compareHeading">Back to comparison top ↑</button>
+    ${entries.some(entry=>entry.ingredients?.length)?'<button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-recorded" aria-controls="compareIngredientRow">Recorded ingredients ↑</button>':''}
     <p class="comparison-hint">These transcriptions are not confirmed current house recipes. Ingredient measures and batch pours are separate; batch preparation may not be included. Confirm current service instructions. Not allergen verification.${fields.some(field=>field.shared.size)?' Same wording marks exact matching text in the same field on both pages, not equivalent recipes.':''}</p>
     <div class="compare-columns compare-build-sources">${headers}</div>
     ${fields.map(({key,label,shared})=>`<section class="compare-build-field" data-build-field="${key}"><h4>${label}</h4><div class="compare-columns">${entries.map((entry,i)=>`<div><span class="comparison-sr">${escapeHtml(entry.name)}: </span>${comparisonLineList(sheets[i].text[key],shared)}</div>`).join('')}</div></section>`).join('')}
+    <button type="button" class="text-button compare-return-overview" data-action="compare-return-recipe" aria-controls="compareHeading">Back to comparison top ↑</button>
     </details>`;
 }
 
@@ -4220,15 +4240,18 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen} = {}) {
     ['Evidence and availability', entry => [entry.research?.profileLevel, entry.research?.ambiguityStatus, entry.menu?.status === 'listed' ? (entry.menu.seasonal ? 'Seasonal listing checked ' + (entry.menu.checkedAt || 'unknown date') + '; current availability not confirmed.' : 'Menu listed; actual venue availability not confirmed.') : 'Historical reference; not found on retrieved menu.'].filter(Boolean).join(' — ')],
   ];
   const independentCount=[left,right].filter(getIndependentTastingReference).length;
+  const trainingMarkup=comparisonTrainingMarkup([left,right]);
+  const ingredientMarkup=comparisonIngredientMarkup([left,right],Boolean(trainingMarkup));
   output.innerHTML = `<div class="compare-output-heading"><h3 id="compareHeading" tabindex="-1">Drink comparison</h3><div class="compare-output-actions"><button type="button" class="text-button" data-action="share-comparison">Share comparison</button><button class="text-button" data-action="compare-clear">Clear comparison</button></div></div>
     <button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-pairings" aria-controls="comparePairingRow" hidden>Jump to food pairing suggestions ↓</button>
     ${independentCount?`<button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-tasting" aria-controls="compareIndependentTasting">Jump to additional tasting (${independentCount} reference${independentCount===1?'':'s'}) ↓</button>`:''}
+    ${trainingMarkup||ingredientMarkup?`<button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-recipe" aria-controls="${trainingMarkup?'compareTraining':'compareIngredientRow'}">Jump to ${trainingMarkup?'original training builds':'recorded ingredients'} ↓</button>`:''}
     <div class="compare-columns compare-name-row"><div><strong>${escapeHtml(left.name)}</strong>${tastingEvidenceScopeMarkup(contexts.get(left.id))}</div><div><strong>${escapeHtml(right.name)}</strong>${tastingEvidenceScopeMarkup(contexts.get(right.id))}<button type="button" class="text-button compare-open-profile" data-action="compare-open-profile" data-profile-id="${escapeAttribute(right.id)}" aria-label="Open ${escapeAttribute(right.name)} profile">Open profile ↗</button></div></div>
     ${comparisonSharedPalateMarkup([left,right],contexts)}
     ${tastingRows.map(row=>comparisonRowMarkup(row,[left,right])).join('')}
     ${comparisonIndependentTastingMarkup([left,right])}
-    ${comparisonIngredientMarkup([left,right])}
-    ${comparisonTrainingMarkup([left,right])}
+    ${ingredientMarkup}
+    ${trainingMarkup}
     ${serviceRows.map(row => (row[2]==='comparePairingRow'?compareDishControlMarkup():'')+comparisonRowMarkup(row,[left,right])).join('')}
     <p class="comparison-hint">These are reference notes and conditional editorial pairings, not a firsthand tasting or restaurant endorsement.</p>`;
   output.hidden = false;

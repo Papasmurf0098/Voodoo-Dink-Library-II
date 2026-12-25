@@ -1,14 +1,26 @@
 # Voodoo Drink Library II · release notes
 
-## Candidate 384–389 · guard source changes in paused training and pairing practice
+## Candidate 390–394 · source-aware recipe comparison navigation
+
+390: live narrow-browser audit demonstrated Fortunate Son/Snake Oil original comparison disclosure 4,256 CSS pixels below the comparison heading at 320×568/root32, closed and no direct jump; prior Blanche exact-version direct shortcut remains unchanged.
+
+391: one conditional jump from comparison top opens exact original training builds when both sheets exist; otherwise goes to recorded ingredients when any list exists. Neither shown where neither source exists. Exact recipe text, fields and source warnings unchanged.
+
+392: separate source cross-links between recorded ingredient list and original training reference preserve both scopes and focus. Neither treated as confirmed current recipe; no cross-link into missing source.
+
+393: return-to-overview from either source and from end of the long original training field list; same comparison, query, selected dish, history/URL, storage and opened training disclosure preserved. Prior full-profile detour/Previous retains both drinks and disclosure.
+
+394: 3 initial red→green; shared deep-link end-of-build regression red→green; five focused source-navigation tests, new exact release hashes. Full NY/UTC, CI and Pages browser verification pending. Plan docs/superpowers/plans/2026-12-25-recipe-comparison-navigation.md. No catalog, food, flavor audit or source data changes.
+
+## Verified 384–389 · guard source changes in paused training and pairing practice
 
 384: reproduced a durability gap: original build and dish-practice selection keys use drink IDs (plus selected dish), so a revised source answer with the same IDs can silently resume a previously revealed card. Newly saved build/pairing rounds now record a compact same-tab source fingerprint, independent of their existing keys; build captures exact sheet page/link/notes/lines, menu context and name. Pairing captures exact dish, reason/evidence, relevant cautions and sources. No answer text, personal data, URL or permanent storage change.
 385: compare protected fingerprint before resuming; only a matching paused round whose actual source fingerprint changed is rejected and cleared, with an explicit existing status notice and a fresh Study label. Other mode/selection preserved. Existing metadata-free rounds retain compatible legacy ID-only recovery; on resume they become protected (cannot retrospectively verify old content). Unchanged round retains same revealed answer and progress.
 386: canonicalize record property order (not ordered recipe fields) to avoid discarding for incidental serialization order or unrelated tags. If an active round's same-selection source changes during refresh, discard only the stale round, do not allow stale Next. A visible Resume during pending query cannot become unsolicited new practice when its source changed; focus returns to results and status.
 387: failed session checkpoint removal preserves clear warning that stale snapshot may reappear, without promising a deletion or presenting false Resume. Synthetic changed recipe line and pairing reason both restart explicitly, old unrelated tasting round retained; old data remains safe. No changes to source evidence, dietary/recipe/pairing claims, permanent storage or version.
-388: three initial red→3/3 green, two edge red→2/2 green, stale Resume red→green, storage guard1/1 PASS; fresh four-file focused25/25 plus storage1/1 PASS, including primary stage and recipe/product practice. Runtime cabf8a2717ce89bec6dfb76a hashes44. Full NY/UTC, CI and Pages/browser pending. Plan docs/superpowers/plans/2026-12-25-study-source-guard.md.
+388: three initial red→3/3 green, two edge red→2/2 green, stale Resume red→green, storage guard1/1 PASS; fresh four-file focused25/25 plus storage1/1 PASS, including primary stage and recipe/product practice. Runtime cabf8a2717ce89bec6dfb76a hashes44. Full NY/UTC867/867, CI51863974877 Node22/24, [PR131](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/131) exact tree de3a0366ba53161fc023f6ace9108f0fc8417d98, merged main49dec0ff5490bb7d230dfd210bc6b84b196d13e6. Pages51864986369 all3 and 29 exact assets. Actual Chrome320×568 root32 Fortunate Son build page 15 exact 0.75oz Almond Orgeat, same revealed answer after Pause/Resume and profile detour, zero layout issues/effective short targets. Plan docs/superpowers/plans/2026-12-25-study-source-guard.md.
 
-389: archive five existing navigation/history documents byte-for-byte from verified merged 383 tree at root with direct links. 565,264 prior active bytes archived, current concise README/user guide, exact next session, backlog, metrics and release notes remain. Runtime and source assets unchanged by this consolidation; no old historical record deleted.
+389: archive five existing navigation/history documents byte-for-byte from verified merged 383 tree at root with direct links. 565,264 prior active bytes archived, current concise README/user guide, exact next session, backlog, metrics and release notes remain. Runtime and source assets unchanged by this consolidation; no old historical record deleted. Verified archive bytes equal original main383 and all five deployed files.
 
 ## Verified 379–383 · six distinct additional rum observations
 
