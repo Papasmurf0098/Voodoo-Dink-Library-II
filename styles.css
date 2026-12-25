@@ -1001,7 +1001,7 @@ body { background-color: var(--obsidian); }
 .compare-pairing-jump { margin: .5rem 0; }
 .compare-return-overview { margin-bottom: .5rem; }
 
-.compare-reference-scope, .compare-dish-scope, .compare-library-scope { min-height: 44px; margin: .35rem 0; max-width: 100%; overflow-wrap: anywhere; text-align: left; }
+.compare-reference-scope, .compare-dish-scope, .compare-library-scope, .compare-same-strength { min-height: 44px; margin: .35rem 0; max-width: 100%; overflow-wrap: anywhere; text-align: left; }
 .compare-reference-scope[aria-pressed="true"], .compare-dish-scope[aria-pressed="true"], .compare-library-scope[aria-pressed="true"] { border-color: var(--green); color: var(--green); }
 .compare-reference-scope[aria-pressed="true"]::before, .compare-dish-scope[aria-pressed="true"]::before, .compare-library-scope[aria-pressed="true"]::before { content: "✓ "; }
 

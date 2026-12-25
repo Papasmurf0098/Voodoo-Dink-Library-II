@@ -15,7 +15,7 @@ import {
   STRENGTH_SCOPES,
   REFERENCE_ABV_RANGES,
   hasNumericStrength,
-  strengthScope, strengthScopeLabel, recordedStrengthConflict, parseReferenceStrengthQuery,
+  strengthScope, strengthScopeLabel, recordedStrengthConflict, parseReferenceStrengthQuery, formatReferenceStrengthQuery,
   trainingMatchLines,
   ingredientMatchLines,
   tastingMatchLines,
@@ -1121,6 +1121,16 @@ function handleClick(event) {
     }
   } else if (action === 'compare-choice') {
     if (actionTarget.isConnected) showComparison(actionTarget.dataset.compareId);
+  } else if (action === 'compare-same-strength') {
+    const origin=state.entries.find(item=>item.id===state.selectedId);
+    const input=elements.profilePanel.querySelector('#compareSearch');
+    const query=comparisonSameStrengthQuery(origin);
+    if(query&&input&&actionTarget.isConnected&&!actionTarget.hidden&&!compareComposing.has(input)){
+      input.value=query;
+      renderCompareResults(query);
+      elements.profilePanel.querySelector('#compareStatus')?.focus({preventScroll:true});
+      rememberProfilePosition();
+    }
   } else if (action === 'compare-dish-scope') {
     const results=elements.profilePanel.querySelector('#compareResults');
     const input=elements.profilePanel.querySelector('#compareSearch');
@@ -1775,7 +1785,7 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
   elements.strengthSortNote.hidden = !showStrengthNote&&!rangeActive&&!conflictActive&&!exactStrength;
   const numeric = showStrengthNote ? results.filter(entry => hasNumericStrength(entry.strength)).length : 0;
   const note = [
-    exactStrength?exactStrength.valid?`${exactStrength.value}${exactStrength.unit==='proof'?' proof':'% ABV'}: matching recorded numeric product references only, not measured venue pours or alcohol per serving.${exactStrength.unit==='abv'&&exactStrength.value===0?' Menu-designated non-alcoholic is a separate strength-evidence filter.':''}`:'That exact strength is outside the valid range (0–100% ABV or 0–200 proof).':'',
+    exactStrength?exactStrength.valid?`${formatReferenceStrengthQuery(exactStrength)}${exactStrength.range?' (inclusive range)':''}: matching recorded numeric product references only, not measured venue pours or alcohol per serving.${exactStrength.unit==='abv'&&(exactStrength.range?exactStrength.min===0:exactStrength.value===0)?' Menu-designated non-alcoholic is a separate strength-evidence filter.':''}`:'Invalid reference strength or range (use ordered bounds within 0–100% ABV or 0–200 proof).':'',
     showStrengthNote?`${numeric} with numeric ABV · ${results.length - numeric} without (shown last). Figures are recorded references, not measured venue pours or alcohol amounts per serving.`:'',
     rangeActive?'Only numeric product references in this range; menu-designated non-alcoholic and unknown label/recipe strengths are excluded. Not actual venue pours or alcohol per serving.':'',
     conflictActive?'Recorded menu and product ABV disagree for these references. Figures are not verified venue strengths; check the served package or keg.':''
@@ -3463,10 +3473,32 @@ function emptyRelatedComparisonMessage(entry){
     ? 'Identity unconfirmed; search for another drink to compare documented references.'
     : `No closely related ${entry.family} reference. Search for another drink.`;
 }
+function comparisonSameStrengthQuery(entry){
+  if(strengthScope(entry?.strength)!=='reference')return '';
+  if(['Whiskey','Spirit'].includes(entry.family)&&Number.isFinite(entry.strength.proof))return entry.strength.proof+' proof';
+  return entry.strength.abv+'% ABV';
+}
+function comparisonSameStrengthLabel(query,count){
+  const parsed=parseReferenceStrengthQuery(query);
+  return `Same ${parsed?.value}${parsed?.unit==='proof'?' proof':'% ABV'} reference (${count})`;
+}
+function syncCompareSameStrengthControl(origin,pool,query){
+  const button=elements.profilePanel.querySelector('[data-action="compare-same-strength"]');
+  if(!button)return;
+  const matchingQuery=comparisonSameStrengthQuery(origin), a=parseReferenceStrengthQuery(matchingQuery), b=parseReferenceStrengthQuery(query);
+  const count=matchingQuery?searchComparison(pool,origin.id,matchingQuery).length:0;
+  button.hidden=!count||Boolean(a&&b&&a.unit===b.unit&&a.value===b.value);
+  if(matchingQuery){
+    const label=comparisonSameStrengthLabel(matchingQuery,count);
+    if(button.textContent!==label)button.textContent=label;
+  }
+  if(button.hidden&&document.activeElement===button)elements.profilePanel.querySelector('#compareStatus')?.focus({preventScroll:true});
+}
 function compareMarkup(entry, related) {
   const context=comparisonDishCandidateContext(entry,'library');
   const stage=comparisonReferenceStage(),referenceCandidates=comparisonReferenceCandidates(entry,stage);
   const libraryCandidates=comparisonLibraryCandidates(entry,context,stage);
+  const sameStrength=comparisonSameStrengthQuery(entry),sameCount=sameStrength?searchComparison(state.entries,entry.id,sameStrength).length:0;
   return `<details id="profileCompare" class="comparison-panel" tabindex="-1">
     <summary>Compare with another drink ${icon('chevron-down')}</summary>
     <p class="comparison-hint">Compare the documented tasting and strength references, not measured venue pours.</p>
@@ -3475,7 +3507,8 @@ function compareMarkup(entry, related) {
     <button type="button" class="text-button compare-dish-scope" data-action="compare-dish-scope" aria-pressed="false" aria-controls="compareResults"${context.dish&&context.entries.length?'':' hidden'}>${context.dish?escapeHtml('Dish matches: '+context.dish.name+' ('+context.entries.length+')'):'Dish matches'}</button>
     <button type="button" class="text-button compare-reference-scope" data-action="compare-reference-scope" aria-pressed="false" aria-controls="compareResults"${stage&&referenceCandidates.length?'':' hidden'}>${escapeHtml(stage?stage+' ('+referenceCandidates.length+')':'Additional references')}</button>
     <button type="button" class="text-button compare-library-scope" data-action="compare-library-scope" aria-pressed="false" aria-controls="compareResults"${libraryCandidates.length?'':' hidden'}>Library matches (${libraryCandidates.length})</button>
-    <p id="compareStatus" role="status" aria-live="polite" class="comparison-hint">${related.length ? 'Related references to compare' : escapeHtml(emptyRelatedComparisonMessage(entry))}</p>
+    <button type="button" class="text-button compare-same-strength" data-action="compare-same-strength" aria-controls="compareResults"${sameCount?'':' hidden'}>${sameStrength?escapeHtml(comparisonSameStrengthLabel(sameStrength,sameCount)):'Same reference strength'}</button>
+    <p id="compareStatus" role="status" aria-live="polite" tabindex="-1" class="comparison-hint">${related.length ? 'Related references to compare' : escapeHtml(emptyRelatedComparisonMessage(entry))}</p>
     <div id="compareResults" class="compare-results" data-origin-id="${escapeAttribute(entry.id)}" data-library-key="${escapeAttribute(comparisonLibraryKey(libraryCandidates))}" data-query="" data-visible="${Math.min(related.length,6)}">${compareChoices(related.filter(item => item.id !== entry.id).slice(0, 6),entry)}</div>
     <button type="button" class="text-button compare-more" data-action="compare-more" hidden>Show more matches</button>
     <section id="compareOutput" aria-labelledby="compareHeading" hidden></section>
@@ -3499,6 +3532,9 @@ function renderCompareResults(query,{visible=COMPARE_STEP,append=false,librarySe
   results.dataset.renderedDishScope=results.dataset.dishScope;
   results.dataset.renderedReferenceScope=results.dataset.referenceScope;
   results.dataset.renderedLibraryScope=results.dataset.libraryScope;
+  const originalPool=reference.active?reference.entries:scoped?context.entries:state.entries;
+  const pool=library.active?originalPool.filter(entry=>library.entries.some(item=>item.id===entry.id)):originalPool;
+  syncCompareSameStrengthControl(origin,pool,query);
   if (!normalized&&!scoped&&!reference.active&&!library.active) {
     const related = getRelated(state.entries, origin, 6);
     results.innerHTML = compareChoices(related,origin);
@@ -3507,8 +3543,6 @@ function renderCompareResults(query,{visible=COMPARE_STEP,append=false,librarySe
     more.hidden=true;
     return;
   }
-  const originalPool=reference.active?reference.entries:scoped?context.entries:state.entries;
-  const pool=library.active?originalPool.filter(entry=>library.entries.some(item=>item.id===entry.id)):originalPool;
   const exactStrength=parseReferenceStrengthQuery(query);
   const matches=normalized?searchComparison(pool,origin.id,query):[...pool].sort((a,b)=>a.name.localeCompare(b.name));
   const count=Math.min(matches.length,Math.max(COMPARE_STEP,Math.trunc(Number(visible))||COMPARE_STEP));
@@ -3527,7 +3561,7 @@ function renderCompareResults(query,{visible=COMPARE_STEP,append=false,librarySe
   }else status.textContent = scoped
     ? matches.length?`${count} of ${matches.length} reviewed suggestions for ${context.dish.name}`:`No matching drink for ${context.dish.name}. Turn off Dish matches to search all drinks.`
     : matches.length ? `${count} of ${matches.length} matches` : 'No matching drink. Try another name, producer or category.';
-  if(exactStrength)status.textContent+=exactStrength.valid?` · Exact ${exactStrength.value}${exactStrength.unit==='proof'?' proof':'% ABV'} product reference; not venue pours.`:' · That strength is outside the valid reference range.';
+  if(exactStrength)status.textContent+=exactStrength.valid?` · ${exactStrength.range?'':'Exact '}${formatReferenceStrengthQuery(exactStrength)}${exactStrength.range?' inclusive range of product references':' product reference'}; not venue pours.`:' · Invalid strength or range; check the reference bounds.';
   more.hidden=count>=matches.length;
   more.textContent=`Show ${Math.min(COMPARE_STEP,matches.length-count)} more matches`;
 }
