@@ -1,5 +1,12 @@
 # Voodoo Drink Library II · release notes
 
+## Candidate 370–373 · quick search in the second-dish chooser
+
+370: Shared pairing's native second-dish chooser previously exposed 66 recorded alternatives without a local search. Add one compact labeled search within the existing optional panel, reusing exact recorded name, alias, components and menu section matching. Ranking and current drink intersection counts preserved; complementary You Pick 2 choices remain grouped first. No automatic dish selection.
+371: If the current selected dish no longer matches the typed words, retain it in a clearly labeled Current choice group and keep its exact shared results. Distinguish zero matching dishes from zero shared drinks; clear search restores the 66 alternatives without clearing either selected dish or current drink filters. No extra menu or dashboard.
+372: Search is bounded to 100 characters and stored only in current browser-history table context, not the shared URL or saved data; Back/reload restores it, different primary resets. During main-query debounce, disable secondary search and hide old counts; composition waits for commit. Exact source scopes, archived exclusions, active selection and native option controls remain intact.
+373: 44px input and clear button, wrapping scalable count plus geometry fixture. Four initial red tests; 3/4 first implementation with exact component-match expectation corrected (red beans matches its own record and Redfish because recorded name/component words); fresh 26/26 integration and 38/38 fixture tests PASS. Synthetic 66 alternatives→2 matching choices without changing main results. No catalog, recipe, storage schema or source claims. Full NY/UTC, CI and deployment pending. Plan docs/superpowers/plans/2026-12-25-second-dish-search.md.
+
 ## Candidate 366–369 · contextual shared-pairing service brief
 
 366: Inspection of a shared table result previously showed only the primary dish at the top of the drink profile. The existing service brief now exposes the exact second-dish reason, separately labeled and reference-scoped. Only a direct depth-one shared-card inspection with matching current active primary/second, current listed dish objects, return profile ID and exact two pairing relationships qualifies. Ordinary opens, public links, nested paths, stale or missing context never receive the secondary block.
