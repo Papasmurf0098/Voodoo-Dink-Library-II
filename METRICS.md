@@ -4,19 +4,21 @@
 
 197: six general, U.S.-scoped and point-specific aperitif/liqueur teaching cards (meal role, cordial/dry, orange liqueurs, amaretto, sloe gin, crème de). 10→11 guides; 15→17 mapped categories; 266→285 profiles; 40→46 questions. All prior 10 guide objects and 40 card objects exact, dates unchanged. New guide and its answers use Dec25 source check only. No health, ingredient/allergen, bottle strength, taste or venue-compliance inference; no catalog or pairing changes. Existing Spirit All ten-question checkpoint renews against exact old scoped key, preserves revealed question, batch order, index, and revisit list, and appends only six new cards. Unrelated Gin-only checkpoint is retained without widening. Seven guide tests and ten integrated style tests passed. 198: actual live190 320×568/200% Bourbon style citation was 17px high and fixed 13px text. Style practice now uses the existing 44px minimum full-height wrapping relative .875rem source link treatment alongside (not replacing) pairing practice. Layout test red→green; 27 layout tests passed. Remote checkpoint and complete final tests pending; no real device verification. New runtime f0cfef04eeb1109e270749eb; 44 release hashes, primary catalog unchanged.
 
-## Candidate 196 · comparison search stage accessibility
+PR68 rounds 191–196 LIVE: main ffa5b3d10bc8a221e0fc68e8527c381b5a93c33a, tree 3696d3bd7bd96beb0d115152b25c166b8e3a2b4b, runtime e98a2f87f19d015b27dcf384. Local final NY and UTC each 564/564, CI51754034195 Node22/24 passed, Pages51755268340 build/report/deploy succeeded, all 16 exact public paths match. Both catalog copies, food and primary audit unchanged; 360 stored/359 distinct,56 listed/59 stored dishes,774 pairings,58 additional references (21 Whiskey; aroma53, palate/texture58, finish53),25 original sheets/237 exact lines,44 hashes. Ten new scope-specific reviews and additive recall preserve earlier evidence and queued answers; stage-specific comparison offers exact recorded-field candidates and optional intersection with dish scope. Initial full validation found two stale expectations for newly added Tobalá smoke and Don Julio identity; corrected exact expectations, all targeted and full final checks passed. A concurrently run NY test process had two terminated test files; sequential rerun passed all 564. Actual post-deploy browser navigation timed out, so no new actual device or UI verification claimed; exact deployed asset bytes verified. No physical iPhone/VoiceOver/native touch/installed disconnection or venue bottle claims.
+
+## Deployed 196 · comparison search stage accessibility
 Optional one-click scope in explicit additional-review context: Finish52 other eligible candidates, dish intersection4 for PATRÓN/gator, 0 for Ketel/eggs with reversible controls. Preserved existing comparison, query, route, prior profile focus; no primary profile clutter. Three direct and 19 integrated tests pass; actual narrow UI after deployment pending.
 
 
-## Candidate 195 · additive recall continuity
+## Deployed 195 · additive recall continuity
 43→58 legacy compatible exact-signature migration; modern48→58/53→58 old batch/card/queue preserved and additions unique. 58 reference practice cards in six bounded batches. 27 integrated tests pass.
 
 
-## Candidate 194 · second exact panel wave
+## Deployed 194 · second exact panel wave
 53→58 independent references; additional aroma51→53, palate/texture53→58, finish51→53. No inferred missing stages or strength; all 53 prior references exact. Two targeted tests pass.
 
 
-## Candidate cycles 191–193 · additional sensory scope and sustained recall
+## Deployed cycles 191–193 · additional sensory scope and sustained recall
 48→53 independent references (20→21 Whiskey); actual scoped eligibility aroma51 / palate-texture53 / finish51; full-body matches23→25, medium23→24, body forms34→36. All prior reference rows untouched. 48-ref paused practice appends 5 while preserving prior 38 queued cards; legacy 43 proof appends ten; partial missing finish shown explicitly in comparison. 22 integrated tests + 3 panel checks pass; no primary profile or dish changes. Full final New York 558/558 passes; initial full run exposed only obsolete 48-reference aggregate count, corrected to verified 53 and targeted green. UTC and CI pending combined batch. Next exact sources for Don Julio 1942, Tobalá and three gin panel entries documented in BACKLOG.md.
 
 

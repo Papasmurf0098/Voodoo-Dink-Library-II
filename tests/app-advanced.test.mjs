@@ -213,7 +213,12 @@ test('beer and other spirit guides distinguish type, taste and label evidence wi
     assert.match(guide.textContent,/color.*age/i);
     assert.match(guide.textContent,/sugarcane/i);
     ui.click('.category-tab[data-category="Aperitif"]');
-    assert.equal(guide.hidden,true);
+    assert.equal(guide.hidden,false);
+    assert.equal(guide.open,false);
+    assert.match(guide.textContent,/aperitif.*digestif/i);
+    assert.match(guide.textContent,/dry.*sugar.free/i);
+    assert.doesNotMatch(guide.textContent,/sugarcane/i);
+    assert.ok(guide.querySelector('a[href*="section-5.150"]'));
   }finally{ui.close();}
 });
 
