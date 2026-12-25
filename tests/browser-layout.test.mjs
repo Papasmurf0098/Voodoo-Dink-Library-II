@@ -403,3 +403,12 @@ test('dish finder and selected dish ordinary text scale with root text, and sour
  assert.match(probe,/'\.selected-dish','\.dish-service-evidence','\.dish-lookup-choice'/);
  assert.match(probe,/'\.selected-dish > p','\.dish-lookup-choice span','\.dish-context-match'/);
 });
+
+test('shared dish context has wrapping relative text and full-height controls monitored by the probe',()=>{
+ const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+ assert.match(css,/\.table-pairing \.select-control\s*\{[^}]*min-width:\s*0[^}]*max-width:\s*100%[^}]*min-height:\s*44px[^}]*font-size:\s*1rem/);
+ assert.match(css,/\.table-pairing-open\s*\{[^}]*min-height:\s*44px[^}]*min-width:\s*44px[^}]*max-width:\s*100%[^}]*overflow-wrap:\s*anywhere/);
+ assert.match(css,/\.table-pairing-reason\s*\{[^}]*font-size:\s*\.875rem/);
+ const probe=readFileSync(new URL('./browser/layout-probe.mjs',import.meta.url),'utf8');
+ assert.match(probe,/'\.table-pairing','\.table-pairing-card'/);assert.match(probe,/'\.table-pairing-reason p','#tablePairingCount'/);
+});

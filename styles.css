@@ -764,6 +764,21 @@ body { background-color: var(--obsidian); }
 .dish-example-open { min-height: 44px; color: var(--ink); text-align: left; font: inherit; }
 .dish-example p { margin: 6px 0; line-height: 1.45; }
 
+.table-pairing { grid-column: 1 / -1; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; overflow-wrap: anywhere; }
+.table-pairing[hidden], .table-pairing [hidden] { display: none; }
+.table-pairing summary { cursor: pointer; min-height: 44px; align-content: center; color: var(--gold); font-size: 1rem; }
+.table-pairing .select-control { width: 100%; min-width: 0; max-width: 100%; min-height: 44px; font-size: 1rem; }
+.table-pairing-note, #tablePairingCount { color: var(--muted); font-size: .875rem; line-height: 1.45; margin: 8px 0; }
+.table-pairing-results { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: 8px; }
+.table-pairing-card { min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 10px; overflow-wrap: anywhere; }
+.table-pairing-card h3 { margin: 0 0 4px; font-size: 1rem; }
+.table-pairing-open { min-height: 44px; min-width: 44px; max-width: 100%; color: var(--ink); font: inherit; text-align: left; overflow-wrap: anywhere; }
+.table-pairing-reason { display: grid; gap: 4px; padding: 8px 0; border-top: 1px solid var(--line); font-size: .875rem; line-height: 1.45; }
+.table-pairing-reason strong { color: var(--gold); }
+.table-pairing-reason small, .table-pairing-caution { color: var(--muted); font-size: .8125rem; }
+.table-pairing-reason p { margin: 0; }
+.table-pairing [data-action="table-pairing-more"], .table-pairing [data-action="table-pairing-clear"] { min-height: 44px; max-width: 100%; white-space: normal; text-align: left; font-size: .875rem; }
+
 .pairing-editorial-evidence { border-top: 1px solid var(--line); margin: 8px 0; padding-top: 4px; }
 .pairing-editorial-evidence summary { cursor: pointer; min-height: 44px; align-content: center; font-size: 13px; color: var(--green); }
 .pairing-editorial-evidence p { color: var(--muted); font-size: 13px; }

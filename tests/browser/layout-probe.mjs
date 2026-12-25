@@ -91,7 +91,7 @@ export function classifyLayoutBox(box,viewportWidth,{allowHorizontalScroll=true}
 }
 const CONTAINERS=[
   '.masthead','.command-search','.tray-hero','.rolodex__controls','.library-stage',
-  '.stage-header','.category-browser','.filter-drawer','.pairing-finder','.selected-dish','.dish-service-evidence','.dish-lookup-choice',
+  '.stage-header','.category-browser','.filter-drawer','.pairing-finder','.selected-dish','.dish-service-evidence','.dish-lookup-choice','.table-pairing','.table-pairing-card',
   '.result-bar','.training-field-control','.study-panel','#studyExamples .note-group','.catalog-card','.breadcrumbs ol','.profile-panel','.profile-toolbar','.profile-section-chooser','.profile-previous',
   '.profile-scroll','.profile-hero','.profile-grid','.profile-facts',
   '.service-brief','.palate-exploration','.palate-exploration__choices','.comparison-panel','.compare-columns','.training-build-grid',
@@ -132,7 +132,7 @@ export function measureLayout(frame){
   const titleMetrics=title&&visible(title)?{fontSize:titleStyle.fontSize,lineHeight:titleStyle.lineHeight,height:Math.round(title.getBoundingClientRect().height)}:null;
   const reader=doc.querySelector('.profile-scroll');
   const readerHeight=reader&&visible(reader)?reader.clientHeight:null;
-  const readingMetrics=['.service-brief-grid p','.tasting-prose p','.compare-row p','.training-build-grid li','#studyQuestion','#studyAnswer p','.selected-dish > p','.dish-lookup-choice span','.dish-context-match']
+  const readingMetrics=['.service-brief-grid p','.tasting-prose p','.compare-row p','.training-build-grid li','#studyQuestion','#studyAnswer p','.selected-dish > p','.dish-lookup-choice span','.dish-context-match','.table-pairing-reason p','#tablePairingCount']
     .flatMap(selector=>{
       const sample=[...doc.querySelectorAll(selector)].find(visible);
       if(!sample)return [];
