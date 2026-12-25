@@ -3,7 +3,7 @@ import { getBuildSheet, getRecipeContrast, getSupplementalIngredientNotes, build
 import { getStyleGuides, getStyleStudyCards, getWhiskeyLabelTerms, STYLE_GUIDES_CHECKED_AT } from './style-guides.js';
 import { pairingGuidance, pairingExamples } from './pairing-guidance.js';
 import { partitionSources, accessStatusLabel, reviewStatusLabel, getIndependentTastingReference } from './provenance.js';
-import { FILTER_DEFAULTS, readRoute, routeUrl, profileUrl, resolveDishRoute } from './route.js';
+import { FILTER_DEFAULTS, readRoute, routeUrl, profileUrl, comparisonUrl, resolveDishRoute } from './route.js';
 import {
   FAMILY_ORDER,
   COCKTAIL_MENU_SECTIONS, COCKTAIL_MENU_SECTIONS_CHECKED_AT, COCKTAIL_SERVICE_WINDOWS, COCKTAIL_SERVICE_WINDOWS_CHECKED_AT, getCocktailMenuSections,
@@ -1109,6 +1109,8 @@ function handleClick(event) {
     retryFood();
   } else if (action === 'share-profile') {
     shareCurrentProfile();
+  } else if (action === 'share-comparison') {
+    if(actionTarget.isConnected)shareCurrentComparison();
   } else if (action === 'compare-recipe-version') {
     const origin=state.entries.find(item=>item.id===state.selectedId);
     const target=recipeVersionTarget(origin);
@@ -2859,7 +2861,9 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
   elements.profilePanel.append(elements.toast);
   document.body.classList.add('profile-open');
   document.body.dataset.family = entry.family || state.family;
+  if(state.sharedCompareId)syncUrl();
   const position = currentProfilePosition();
+  const sharedComparisonHeading=position?.selectedId===id&&position.compareOpen&&position.compareFocus==='heading';
   if (position?.selectedId === id) {
     elements.profilePanel.querySelector('.research-panel').open = Boolean(position.researchOpen);
     const sourceHistory = elements.profilePanel.querySelector('#sourceHistory');
@@ -2906,7 +2910,10 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
   const exactTrainingTarget=exactTrainingLines.length===1?exactTrainingLines[0]:exactReverseLines.length===1?exactReverseLines[0]:null;
   requestAnimationFrame(() => {
     if (state.selectedId !== id) return;
-    if(noteTarget?.isConnected){
+    if(sharedComparisonHeading){
+      const heading=elements.profilePanel.querySelector('#compareHeading');
+      if(heading)focusProfileSource(heading,id,true);
+    } else if(noteTarget?.isConnected){
       focusProfileSource(noteTarget,id,true);
     } else if(pairingTarget?.isConnected){
       pairingTarget.scrollIntoView?.({block:'start',behavior:'instant'});
@@ -3281,6 +3288,11 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
   if(push)flushProfilePosition();
   else cancelProfilePositionTimer();
   const previous = currentProfilePosition();
+  // An incoming shared pair seeds a normal per-entry reading checkpoint.
+  // The normal profile route remains canonical; later changes are private.
+  const shared=state.selectedId&&state.sharedCompareId;
+  if(shared&&previous?.profileKey)profilePositions.delete(previous.profileKey);
+  state.sharedCompareId=null;
   const snapshot = {
     profileKey:state.selectedId ? (!push && previous?.selectedId===state.selectedId && previous.profileKey || profileSessionKey+'-'+(++profileSequence)) : '',
     depth: depth ?? (state.selectedId ? history.state?.voodoo?.depth || 0 : 0),
@@ -3298,50 +3310,59 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
     groupsOpen: previous?.selectedId === state.selectedId ? Boolean(previous?.groupsOpen) : false,
     trainingOpen: previous?.selectedId === state.selectedId ? Boolean(previous?.trainingOpen) : false,
     labelTermsOpen: previous?.selectedId === state.selectedId ? Boolean(previous?.labelTermsOpen) : false,
-    compareOpen: previous?.selectedId === state.selectedId ? Boolean(previous?.compareOpen) : false,
-    compareQuery: previous?.selectedId === state.selectedId ? previous?.compareQuery || '' : '',
-    compareVisible: previous?.selectedId === state.selectedId ? previous?.compareVisible || COMPARE_STEP : COMPARE_STEP,
-    compareDishScope: previous?.selectedId === state.selectedId ? previous?.compareDishScope || '' : '',
-    compareReferenceScope: previous?.selectedId === state.selectedId ? previous?.compareReferenceScope || '' : '',
-    compareLibraryScope: previous?.selectedId === state.selectedId ? previous?.compareLibraryScope || '' : '',
-    compareId: previous?.selectedId === state.selectedId ? previous?.compareId || '' : '',
-    compareDish: previous?.selectedId === state.selectedId ? previous?.compareDish || 'library' : 'library',
-    compareTrainingOpen: previous?.selectedId === state.selectedId ? Boolean(previous?.compareTrainingOpen) : false,
+    compareOpen: shared ? true : previous?.selectedId === state.selectedId ? Boolean(previous?.compareOpen) : false,
+    compareQuery: shared ? '' : previous?.selectedId === state.selectedId ? previous?.compareQuery || '' : '',
+    compareVisible: shared ? COMPARE_STEP : previous?.selectedId === state.selectedId ? previous?.compareVisible || COMPARE_STEP : COMPARE_STEP,
+    compareDishScope: shared ? '' : previous?.selectedId === state.selectedId ? previous?.compareDishScope || '' : '',
+    compareReferenceScope: shared ? '' : previous?.selectedId === state.selectedId ? previous?.compareReferenceScope || '' : '',
+    compareLibraryScope: shared ? '' : previous?.selectedId === state.selectedId ? previous?.compareLibraryScope || '' : '',
+    compareId: shared ? shared : previous?.selectedId === state.selectedId ? previous?.compareId || '' : '',
+    compareDish: shared ? 'library' : previous?.selectedId === state.selectedId ? previous?.compareDish || 'library' : 'library',
+    compareTrainingOpen: shared ? false : previous?.selectedId === state.selectedId ? Boolean(previous?.compareTrainingOpen) : false,
     relatedFocus: previous?.selectedId === state.selectedId ? previous?.relatedFocus || '' : '',
     referenceFocus: previous?.selectedId === state.selectedId ? previous?.referenceFocus || '' : '',
     pairingFocus: previous?.selectedId === state.selectedId ? previous?.pairingFocus || '' : '',
     sectionFocus:previous?.selectedId===state.selectedId?previous?.sectionFocus||'':'',
     labelQueueFocus:previous?.selectedId===state.selectedId?Boolean(previous?.labelQueueFocus):false,
-    compareFocus: previous?.selectedId === state.selectedId ? previous?.compareFocus || '' : '',
+    compareFocus: shared ? 'heading' : previous?.selectedId === state.selectedId ? previous?.compareFocus || '' : '',
   };
   history[push ? 'pushState' : 'replaceState']({ voodoo: snapshot }, '', url);
 }
 
 let shareSequence = 0;
-async function shareCurrentProfile() {
-  const entry = state.entries.find((item) => item.id === state.selectedId);
-  if (!entry) return;
-  const url = profileUrl(window.location.href, entry.id);
-  const panel = elements.profilePanel.querySelector('#shareLink');
-  const sequence = ++shareSequence;
-  const current = () => sequence === shareSequence && state.selectedId === entry.id && panel?.isConnected;
-  if (navigator.share) {
-    try {
-      await navigator.share({ title: entry.name, text: `${entry.name} — Voodoo Drink Library`, url });
-      return;
-    } catch (error) { if (error?.name === 'AbortError') return; }
+async function sharePublicLink({url,title,kind,valid}) {
+  const panel=elements.profilePanel.querySelector('#shareLink');
+  if(!panel)return;
+  const sequence=++shareSequence;
+  const current=()=>sequence===shareSequence&&panel.isConnected&&valid();
+  panel.hidden=true;
+  if(navigator.share){
+    try{await navigator.share({title,text:title+' — Voodoo Drink Library',url});return;}
+    catch(error){if(error?.name==='AbortError')return;}
   }
-  if (!current()) return;
-  try {
+  if(!current())return;
+  try{
     await navigator.clipboard.writeText(url);
-    if (current()) showToast('Profile link copied');
-  } catch {
-    if (!current()) return;
-    panel.hidden = false;
-    const input = panel.querySelector('input');
-    input.focus(); input.select();
-    showToast('Select and copy this profile link');
+    if(current())showToast(kind+' link copied');
+  }catch{
+    if(!current())return;
+    panel.querySelector('label').textContent=kind+' link';
+    const input=panel.querySelector('input');
+    input.value=url;panel.hidden=false;input.focus();input.select();
+    showToast('Select and copy this '+kind.toLowerCase()+' link');
   }
+}
+async function shareCurrentProfile() {
+  const entry=state.entries.find(item=>item.id===state.selectedId);
+  if(!entry)return;
+  return sharePublicLink({url:profileUrl(location.href,entry.id),title:entry.name,kind:'Profile',valid:()=>state.selectedId===entry.id});
+}
+async function shareCurrentComparison(){
+  const left=state.entries.find(item=>item.id===state.selectedId);
+  const output=elements.profilePanel.querySelector('#compareOutput');
+  const right=state.entries.find(item=>item.id===output?.dataset.compareId);
+  if(!left||!right||left.id===right.id||output.hidden)return;
+  return sharePublicLink({url:comparisonUrl(location.href,left.id,right.id),title:left.name+' vs '+right.name,kind:'Comparison',valid:()=>state.selectedId===left.id&&output.isConnected&&!output.hidden&&output.dataset.compareId===right.id});
 }
 
 function relatedReasonMarkup(origin,entry) {
@@ -3740,6 +3761,7 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen} = {}) {
   const right = state.entries.find(item => item.id === id);
   const output = elements.profilePanel.querySelector('#compareOutput');
   if (!left || !right || left.id === right.id || !output) return;
+  if(output.dataset.compareId!==id&&elements.profilePanel.querySelector('#shareLink label')?.textContent==='Comparison link')elements.profilePanel.querySelector('#shareLink').hidden=true;
   const choice=validCompareDish(dishChoice ?? output.dataset.compareDish ?? 'library');
   const buildsOpen=trainingOpen??(output.dataset.compareId===id&&Boolean(output.querySelector('#compareTraining')?.open));
   const list = values => values?.length ? values.join(' · ') : 'Not documented';
@@ -3758,7 +3780,7 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen} = {}) {
     ['Evidence and availability', entry => [entry.research?.profileLevel, entry.research?.ambiguityStatus, entry.menu?.status === 'listed' ? (entry.menu.seasonal ? 'Seasonal listing checked ' + (entry.menu.checkedAt || 'unknown date') + '; current availability not confirmed.' : 'Menu listed; actual venue availability not confirmed.') : 'Historical reference; not found on retrieved menu.'].filter(Boolean).join(' — ')],
   ];
   const independentCount=[left,right].filter(getIndependentTastingReference).length;
-  output.innerHTML = `<div class="compare-output-heading"><h3 id="compareHeading" tabindex="-1">Drink comparison</h3><button class="text-button" data-action="compare-clear">Clear comparison</button></div>
+  output.innerHTML = `<div class="compare-output-heading"><h3 id="compareHeading" tabindex="-1">Drink comparison</h3><div class="compare-output-actions"><button type="button" class="text-button" data-action="share-comparison">Share comparison</button><button class="text-button" data-action="compare-clear">Clear comparison</button></div></div>
     <button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-pairings" aria-controls="comparePairingRow" hidden>Jump to food pairing suggestions ↓</button>
     ${independentCount?`<button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-tasting" aria-controls="compareIndependentTasting">Jump to additional tasting (${independentCount} reference${independentCount===1?'':'s'}) ↓</button>`:''}
     <div class="compare-columns compare-name-row"><div><strong>${escapeHtml(left.name)}</strong>${tastingEvidenceScopeMarkup(contexts.get(left.id))}</div><div><strong>${escapeHtml(right.name)}</strong>${tastingEvidenceScopeMarkup(contexts.get(right.id))}<button type="button" class="text-button compare-open-profile" data-action="compare-open-profile" data-profile-id="${escapeAttribute(right.id)}" aria-label="Open ${escapeAttribute(right.name)} profile">Open profile ↗</button></div></div>
@@ -3784,6 +3806,7 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen} = {}) {
 function clearComparison() {
   const output = elements.profilePanel.querySelector('#compareOutput');
   if (!output) return;
+  if(elements.profilePanel.querySelector('#shareLink label')?.textContent==='Comparison link')elements.profilePanel.querySelector('#shareLink').hidden=true;
   output.hidden = true;
   output.innerHTML = '';
   delete output.dataset.compareId;

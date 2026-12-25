@@ -19,9 +19,12 @@ export function readRoute(search, entries, food, defaultSort = DEFAULT_SORT) {
   const category = getCategories(entries, family).some(({ name }) => name === requestedCategory) ? requestedCategory : 'All';
   const drink = params.get('drink');
   const selectedId = entries.find((entry) => entry.id === drink || entry.legacyIds.includes(drink))?.id || null;
+  const comparison=params.get('compare');
+  const compareId=selectedId&&comparison?entries.find(entry=>entry.id===comparison||entry.legacyIds.includes(comparison))?.id:null;
+  const sharedCompareId=compareId&&compareId!==selectedId?compareId:null;
   const tastingOnly=params.get('training') !== '1' && params.get('ingredients') !== '1' && params.get('tasting') === '1';
   return {
-    ...FILTER_DEFAULTS, family, category, selectedId,
+    ...FILTER_DEFAULTS, family, category, selectedId, sharedCompareId,
     query: params.get('q') || '',
     confidence: ['High', 'Medium', 'Low'].includes(params.get('confidence')) ? params.get('confidence') : 'All',
     scope: ['favorites', 'recent'].includes(params.get('scope')) ? params.get('scope') : 'all',
@@ -67,5 +70,13 @@ export function profileUrl(href, id) {
   url.search = '';
   url.hash = '';
   url.searchParams.set('drink', id);
+  return url.href;
+}
+
+// Share just public profile identities, never the sender's query, dish,
+// saved memberships or reading history. Recipient validates both identities.
+export function comparisonUrl(href,leftId,rightId) {
+  const url=new URL(profileUrl(href,leftId));
+  if(rightId&&rightId!==leftId)url.searchParams.set('compare',rightId);
   return url.href;
 }

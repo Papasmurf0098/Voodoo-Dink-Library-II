@@ -5,13 +5,14 @@ import {classifyLayoutBox,VIEWPORTS,SCENARIOS} from './browser/layout-probe.mjs'
 
 test('narrow QA fixture exposes only fixed public-library routes and supported viewport sizes',()=>{
   assert.deepEqual(VIEWPORTS,[320,390,768]);
-  assert.deepEqual(Object.keys(SCENARIOS),['library','cocktails','profile','long-profile','dish']);
+  assert.deepEqual(Object.keys(SCENARIOS),['library','cocktails','profile','long-profile','dish','comparison']);
   assert.ok(Object.values(SCENARIOS).every(route=>route.startsWith('../../')&&!route.includes('http')));
   const entries=JSON.parse(readFileSync(new URL('../data/drinks.json',import.meta.url),'utf8')).entries;
   const food=JSON.parse(readFileSync(new URL('../data/food.json',import.meta.url),'utf8'));
   for(const route of Object.values(SCENARIOS)){
     const params=new URL(route,'https://example.com/library/tests/browser/layout.html').searchParams;
     if(params.has('drink'))assert.ok(entries.some(entry=>entry.id===params.get('drink')));
+    if(params.has('compare'))assert.ok(entries.some(entry=>entry.id===params.get('compare'))&&params.get('compare')!==params.get('drink'));
     if(params.has('dish'))assert.ok(food.dishes.some(dish=>dish.id===params.get('dish')));
   }
   const html=readFileSync(new URL('./browser/layout.html',import.meta.url),'utf8');
@@ -79,7 +80,7 @@ test('responsive fixture offers short and tall viewports and reports remaining r
   const html=readFileSync(new URL('./browser/layout.html',import.meta.url),'utf8');
   assert.match(html,/id="viewportHeight"/);
   assert.match(html,/frame\.style\.height=value\+'px'/);
-  assert.match(html,/layout-probe\.mjs\?v=6/);
+  assert.match(html,/layout-probe\.mjs\?v=7/);
   const probe=readFileSync(new URL('./browser/layout-probe.mjs',import.meta.url),'utf8');
   assert.match(probe,/viewportHeight:\s*win\.innerHeight/);
   assert.match(probe,/readerHeight/);
@@ -349,4 +350,12 @@ test('menu recovery and strength evidence notices scale with root text and wrap 
   // notice must be 26px, not a fixed 13px while the rest of the UI grows.
   assert.match(css,/\.search-scope-notice\s*\{[^}]*font-size:\s*\.8125rem[^}]*overflow-wrap:\s*anywhere/);
   assert.match(css,/\.strength-sort-note\s*\{[^}]*font-size:\s*\.8125rem[^}]*overflow-wrap:\s*anywhere/);
+});
+
+
+test('comparison share and clear have wrapping 44px targets and a scalable manual link label',()=>{
+ const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+ assert.match(css,/\.compare-output-actions\s*\{[^}]*flex-wrap:\s*wrap[^}]*max-width:\s*100%/);
+ assert.match(css,/\.compare-output-actions \.text-button\s*\{[^}]*min-height:\s*44px[^}]*max-width:\s*100%[^}]*white-space:\s*normal/);
+ assert.match(css,/\.share-link label\s*\{[^}]*font-size:\s*\.8125rem/);
 });

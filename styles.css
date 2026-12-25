@@ -336,7 +336,7 @@ button:disabled { cursor: default; opacity: .45; }
 .active-filter:hover { border-color: var(--gold); }
 .share-link { padding: 12px 24px; border-bottom: 1px solid var(--line); }
 .share-link[hidden] { display: none; }
-.share-link label { display: block; color: var(--gold); font-size: 13px; }
+.share-link label { display: block; color: var(--gold); font-size: .8125rem; }
 .share-link input { width: 100%; padding: 10px; background: #160923; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); font-size: 16px; }
 .stage-summary { overflow-wrap: anywhere; }
 .stage-header > div:first-child { min-width: 0; }
@@ -581,6 +581,8 @@ body { background-color: var(--obsidian); }
 .compare-option span { font-size: .75rem; color: var(--muted); }
 .compare-output-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 14px; }
 .compare-output-heading h3 { color: var(--gold); font: 600 1.3125rem var(--serif); margin: 0; }
+.compare-output-actions { display: flex; flex-wrap: wrap; gap: 8px; max-width: 100%; }
+.compare-output-actions .text-button { min-height: 44px; max-width: 100%; text-align: left; white-space: normal; }
 #compareOutput { container-type: inline-size; container-name: drink-comparison; min-width: 0; }
 .compare-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .compare-open-profile { display: flex; min-height: 44px; margin-top: 7px; white-space: normal; text-align: left; overflow-wrap: anywhere; }
