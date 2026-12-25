@@ -49,6 +49,50 @@ export function reviewStatusLabel(status) {
 // they do not establish the current formulation or venue pour. No generic
 // brand or other expression may inherit the notes.
 const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
+  'don-julio-1942': {
+    family:'Spirit', name:'Don Julio 1942', sampleYear:null, dateLabel:'Fall 2025 competition report · sample date and proof not stated', checkedAt:'2026-12-25',
+    sourceName:'NY International Spirits Competition trade panel',
+    sourceUrl:'https://read.epgmediallc.com/beverage-dynamics-fall-2025/0844531001757448488/article/tequila-review',
+    rows:[
+      {stage:'Texture / palate',line:'Velvety coating sensation, with tropical fruit and dark cocoa nuances.'},
+      {stage:'Aroma',line:'Caramelized agave, with cinnamon and vanilla accents.'},
+      {stage:'Finish',line:'Soft, smooth vanilla and oak close.'},
+    ],
+  },
+  'del-maguey-tobala': {
+    family:'Spirit', name:'Del Maguey Tobalá', sampleYear:null, dateLabel:'Fall 2025 competition report · sample date and proof not stated', checkedAt:'2026-12-25',
+    sourceName:'NY International Spirits Competition trade panel',
+    sourceUrl:'https://read.epgmediallc.com/beverage-dynamics-fall-2025/0844531001757448488/article/tequila-review',
+    rows:[
+      {stage:'Texture / palate',line:'Silky texture, tropical fruit and a peppery accent.'},
+      {stage:'Aroma',line:'Earthy smoke intertwined with fruit.'},
+      {stage:'Finish',line:'Long, smoky close with gentle sweet-fruit impressions.'},
+    ],
+  },
+  'plymouth-gin': {
+    family:'Spirit', name:'Plymouth Gin', sampleYear:null, dateLabel:'May 12, 2026 blind panel report · neat sample; proof not stated', checkedAt:'2026-12-25',
+    sourceName:'Bon Appétit tasting panel',
+    sourceUrl:'https://www.bonappetit.com/story/best-gin',
+    rows:[
+      {stage:'Palate',line:'Herbal and savory balance with citrus peel, light pepper and an earthy mineral impression.'},
+    ],
+  },
+  'hendricks-gin': {
+    family:'Spirit', name:"Hendrick's Gin", sampleYear:null, dateLabel:'May 12, 2026 blind panel report · neat sample; proof not stated', checkedAt:'2026-12-25',
+    sourceName:'Bon Appétit tasting panel',
+    sourceUrl:'https://www.bonappetit.com/story/best-gin',
+    rows:[
+      {stage:'Palate',line:'The panel noted sweetness reminiscent of orange candy.'},
+    ],
+  },
+  'the-botanist-islay-dry-gin': {
+    family:'Spirit', name:'The Botanist Islay Dry Gin', sampleYear:null, dateLabel:'May 12, 2026 blind panel report · neat sample; proof not stated', checkedAt:'2026-12-25',
+    sourceName:'Bon Appétit tasting panel',
+    sourceUrl:'https://www.bonappetit.com/story/best-gin',
+    rows:[
+      {stage:'Palate',line:'Distinct lemon flavor; some panellists perceived astringency.'},
+    ],
+  },
   'few-straight-bourbon': {
     family:'Whiskey', name:'FEW Straight Bourbon', sampleYear:'2025', dateLabel:'July 16, 2025 · 46.5% standard bourbon sample', checkedAt:'2026-12-25',
     sourceName:'Beverage Testing Institute',

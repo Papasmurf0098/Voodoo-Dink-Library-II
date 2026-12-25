@@ -4,6 +4,10 @@
 
 A tasting and service reference for Voodoo Bayou, Palm Beach Gardens. 360 stored beverage records (359 distinct profiles), 56 active menu dishes, 774 editorial drink/dish suggestions, and 25 readable original training sheets containing 237 exact transcribed source lines. Menu listings and producer references are educational records, not confirmation of current stock, actual pours, recipes, vintages, or allergy status.
 
+## Candidate rounds 191–196
+
+Ten additional independently scoped tasting references (58 candidate total); exact additive review recovery and per-stage evidence boundaries; optional comparison scope for actual available recorded additional stage and existing dish context. Candidate validation and publication pending.
+
 ## Current release
 
 190 development rounds deployed through [PR #67](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/67); 554 tests in New York and UTC, Node 22/24 CI and 16 exact public assets. 56 listed menu dishes, 774 editorial suggestions, 48 independently scoped tasting references (20 Whiskey) and 25 original training sheets. Dish lookup now supports counted service selection, exact menu group spellings and contextual recovery without altering the current drink selection. Additional reviews support stage-specific search, recall, profile and comparison. Larger practice evidence targets verified in narrow desktop browser simulation; native iPhone, VoiceOver, installed disconnection and actual venue bottle identity remain unverified. See [NEXT_SESSION.md](NEXT_SESSION.md).

@@ -1,5 +1,17 @@
 # Voodoo Drink Library · measured development scorecard
 
+## Candidate 196 · comparison search stage accessibility
+Optional one-click scope in explicit additional-review context: Finish52 other eligible candidates, dish intersection4 for PATRÓN/gator, 0 for Ketel/eggs with reversible controls. Preserved existing comparison, query, route, prior profile focus; no primary profile clutter. Three direct and 19 integrated tests pass; actual narrow UI after deployment pending.
+
+
+## Candidate 195 · additive recall continuity
+43→58 legacy compatible exact-signature migration; modern48→58/53→58 old batch/card/queue preserved and additions unique. 58 reference practice cards in six bounded batches. 27 integrated tests pass.
+
+
+## Candidate 194 · second exact panel wave
+53→58 independent references; additional aroma51→53, palate/texture53→58, finish51→53. No inferred missing stages or strength; all 53 prior references exact. Two targeted tests pass.
+
+
 ## Candidate cycles 191–193 · additional sensory scope and sustained recall
 48→53 independent references (20→21 Whiskey); actual scoped eligibility aroma51 / palate-texture53 / finish51; full-body matches23→25, medium23→24, body forms34→36. All prior reference rows untouched. 48-ref paused practice appends 5 while preserving prior 38 queued cards; legacy 43 proof appends ten; partial missing finish shown explicitly in comparison. 22 integrated tests + 3 panel checks pass; no primary profile or dish changes. Full final New York 558/558 passes; initial full run exposed only obsolete 48-reference aggregate count, corrected to verified 53 and targeted green. UTC and CI pending combined batch. Next exact sources for Don Julio 1942, Tobalá and three gin panel entries documented in BACKLOG.md.
 

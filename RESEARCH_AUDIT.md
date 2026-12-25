@@ -1,5 +1,9 @@
 # Current audit status · December 24, 2026 (published)
 
+## Cycle 194 · five exact independent panel records (Dec25)
+[Fall 2025 Beverage Dynamics NYISC trade panel](https://read.epgmediallc.com/beverage-dynamics-fall-2025/0844531001757448488/article/tequila-review) separately supports Don Julio 1942 velvet/tropical fruit/cocoa/vanilla-oak and Del Maguey Tobalá silky fruit/pepper/smoky finish; exact named expressions only. [May 12 2026 Bon Appétit gin panel](https://www.bonappetit.com/story/best-gin) records neat blind palate observations for Plymouth, Hendrick’s and The Botanist. No exact proof/sample date or additional unknown stages; no production, ingredient, rating or availability inference. Prior 53 independent objects and all base profiles retained.
+
+
 ## Cycle 191 · independently scoped five exact samples (Dec25)
 - [FEW Straight Bourbon BTI](https://www.tastings.com/Spirits-Review/FEW-Straight-Bourbon-Whiskey-USA-93-Proof-08-02-2025.aspx), July 16 2025 46.5% standard bourbon sample, not rye, bottled-in-bond, coffee-infused or American straight whiskey. Explicit dry medium-to-full texture, tea/hazelnut/plum finish.
 - [Bon Appétit blanco panel](https://www.bonappetit.com/story/best-tequila-taste-test), published May16 2025, plain room-temperature PATRÓN Silver sample, proof/sample date not reported. Soft velvety texture and brief clean finish; do not invent an aroma stage.

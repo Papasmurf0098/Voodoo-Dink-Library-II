@@ -1,5 +1,17 @@
 # December 24, 2026 · cycle 103 (published)
 
+## Candidate 196 · compare actual recorded review stages
+In additional tasting mode, optionally narrow comparison candidates to actual recorded stage, including intersection with dish choices. Existing comparisons, main library filters and profile return context preserved.
+
+
+## Candidate 195 · keep paused practice through the new panel additions
+Compatible older rounds preserve previous answers, queued cards and selection while appending newly documented references, with strict signature guard.
+
+
+## Candidate 194 · five further independent tequila/mezcal/gin references
+Two exact 2025 competition samples and three standard-gin 2026 blind panel observations, stage-limited with report dates and no unverified proof/current venue bottle inference.
+
+
 ## Candidate cycles 191–193 · more precise independent tasting notes
 Five scoped exact whiskey, tequila and chilled vodka observations; no unstated sample proof or formulation inference. Older compatible paused review rounds preserve prior work through both additive batches. Stage-selected comparison states when a reviewed sample lacks the requested stage while preserving its real notes. Full final New York 558/558 passes; initial full run exposed only obsolete 48-reference aggregate count, corrected to verified 53 and targeted green. UTC and CI pending combined batch. Next exact sources for Don Julio 1942, Tobalá and three gin panel entries documented in BACKLOG.md.
 
