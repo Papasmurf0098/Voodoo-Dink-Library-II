@@ -328,3 +328,8 @@ test('profile review, comparison and original-training citations share the 44px 
  // high; the same review in study already has a 44px target.
  assert.match(css,/\.profile-scroll \.training-source-link,\s*\.profile-scroll \.source-links a\s*\{[^}]*display:\s*inline-flex[^}]*align-items:\s*center[^}]*min-height:\s*44px[^}]*max-width:\s*100%[^}]*overflow-wrap:\s*anywhere/);
 });
+
+test('primary body or finish priority preserves readable spacing before retained aroma and palate rows',()=>{
+ const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+ assert.match(css,/\.tasting-stage-order \+ \.tasting-prose\s*\{[^}]*margin-top:\s*12px[^}]*margin-bottom:\s*17px/);
+});

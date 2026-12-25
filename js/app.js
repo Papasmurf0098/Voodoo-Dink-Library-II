@@ -3495,16 +3495,22 @@ function tastingMarkup(entry) {
   if (!aroma.length && !flavor.length && !entry.tasting?.body && !entry.tasting?.finish) return '';
   const context=tastingEvidenceContext(entry);
   const label=stage=>context?.kind==='context'?'Recorded '+stage.toLowerCase()+' context':stage;
+  const stage=state.tastingOnly&&!additionalTastingSelected()&&['Palate','Aroma','Body','Finish'].includes(state.tastingStage)&&tastingMatchLines(entry,'',state.tastingStage).length?state.tastingStage:'';
+  const noteRows={Palate:flavor.length?noteGroup(label('Palate'),flavor,'Palate'):'',Aroma:aroma.length?noteGroup(label('Aroma'),aroma,'Aroma'):''};
+  const proseRows={
+    Body:entry.tasting?.body?`<div data-primary-tasting-stage="Body"><small>${label('Body')}</small><p>${escapeHtml(entry.tasting.body)}</p></div>`:'',
+    Finish:entry.tasting?.finish?`<div data-primary-tasting-stage="Finish"><small>${label('Finish')}</small><p>${escapeHtml(entry.tasting.finish)}</p></div>`:'',
+  };
+  const noteOrder=stage==='Aroma'?['Aroma','Palate']:['Palate','Aroma'];
+  const notes=noteOrder.map(key=>noteRows[key]).join('');
+  const proseOrder=stage==='Finish'?['Finish','Body']:['Body','Finish'];
+  const prose=`<div class="tasting-prose">${proseOrder.map(key=>proseRows[key]).join('')}</div>`;
   return `
     <section class="content-section tasting-section" id="profileTasting" tabindex="-1" aria-labelledby="profileTastingTitle">
       <div class="section-heading"><span>01</span><h2 id="profileTastingTitle">Tasting profile</h2></div>
       ${tastingEvidenceScopeMarkup(context)}
-      ${aroma.length ? noteGroup(label('Aroma'), aroma) : ''}
-      ${flavor.length ? noteGroup(label('Palate'), flavor) : ''}
-      <div class="tasting-prose">
-        ${entry.tasting?.body ? `<div><small>${label('Body')}</small><p>${escapeHtml(entry.tasting.body)}</p></div>` : ''}
-        ${entry.tasting?.finish ? `<div><small>${label('Finish')}</small><p>${escapeHtml(entry.tasting.finish)}</p></div>` : ''}
-      </div>
+      ${stage?`<p class="service-scope tasting-stage-order">${escapeHtml(stage)} first; all recorded stages remain below.</p>`:''}
+      ${['Body','Finish'].includes(stage)?prose+notes:notes+prose}
       ${independentTastingMarkup(entry)}
     </section>`;
 }
@@ -3582,8 +3588,8 @@ function trainingReferenceMarkup(entry,sheet,linkProducts=false) {
     <a class="training-source-link" href="${escapeAttribute(sheet.href)}" target="_blank" rel="noopener noreferrer">Open original source PDF ↗</a>`;
 }
 
-function noteGroup(label, notes) {
-  return `<div class="note-group"><small>${label}</small><div>${notes.map((note) => `<span>${escapeHtml(note)}</span>`).join('')}</div></div>`;
+function noteGroup(label, notes, stage='') {
+  return `<div class="note-group"${stage?' data-primary-tasting-stage="'+escapeAttribute(stage)+'"':''}><small>${label}</small><div>${notes.map((note) => `<span>${escapeHtml(note)}</span>`).join('')}</div></div>`;
 }
 
 function editorialPairingEvidence(pair) {

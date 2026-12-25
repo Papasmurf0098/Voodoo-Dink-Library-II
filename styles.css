@@ -184,6 +184,7 @@ body[data-density="compact"] .catalog-card__preview { display: -webkit-box; -web
 .note-group > div { display: flex; flex-wrap: wrap; gap: 7px; }
 .note-group span { border: 1px solid #ae86cb40; border-radius: 5px; padding: 5px 10px; background: #71449d26; font-size: .875rem; min-width: 0; overflow-wrap: anywhere; }
 .tasting-prose { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 25px; }
+.tasting-stage-order + .tasting-prose { margin-top: 12px; margin-bottom: 17px; }
 .tasting-prose small { color: var(--gold); font-size: .8125rem; }
 .tasting-prose p { margin: 8px 0 0; color: #e6d9ed; font-size: 1rem; }
 .pairing-note { color: var(--muted); font-size: 13px; margin: -8px 0 17px; }
