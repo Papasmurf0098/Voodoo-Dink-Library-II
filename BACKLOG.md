@@ -1,5 +1,11 @@
 # Voodoo Dink Library · improvement backlog
 
+## Candidate 217 · implemented, verify
+- Reduce oversized relative display title only <=380px based on actual 330px enlarged title in 431px reader. Full tests and measure same published title at 100%/200%; verify wider layout unaffected.
+
+## Candidate 215–216 · implemented, verify
+- Exact source-backed primary study count, and clear Finish round vs Finish wording when queues remain. Verify full tests, then actual narrow controls.
+
 ## Candidate 214 · implemented, verify
 - Verified bounded independent stage slots and exact legacy recovery without cross-scope overwrites; all eight slots can resume on full catalog. Proceed with full regression tests and live mobile-width workflow.
 

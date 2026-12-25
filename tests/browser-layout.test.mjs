@@ -41,10 +41,19 @@ test('mobile profile strength stays shrinkable inside its hero and two narrow se
   assert.match(css,/\.build-sheet\s+summary\s*\{[^}]*min-height:\s*44px/);
 });
 
-test('smallest-phone long profile heading uses bounded relative type without reducing normal-width text size',()=>{
+test('smallest-phone long profile heading keeps scalable hierarchy without consuming the narrow reader',()=>{
   const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
-  assert.match(css,/@media \(max-width: 380px\)\s*\{[\s\S]*?\.profile-hero h1\s*\{[^}]*font-size:\s*clamp\(1\.875rem,\s*8\.5vw,\s*2\.25rem\)/);
+  // Live 320×568/200% Veuve Rosé title was 330px of a 431px reader,
+  // with no overflow. Keep it wrap-only but reduce excessive display type.
+  const rule=css.match(/@media \(max-width: 380px\)\s*\{[\s\S]*?\.profile-hero h1\s*\{[^}]*font-size:\s*clamp\(([\d.]+)rem,\s*([\d.]+)vw,\s*([\d.]+)rem\)/);
+  assert.ok(rule);const [,floor,viewport,ceiling]=rule.map(Number);
+  const size=root=>Math.min(ceiling*root,Math.max(floor*root,viewport*3.2));
+  assert.ok(Math.abs(size(16)-27.2)<0.001);
+  assert.equal(size(32),48);
+  assert.ok(size(32)>=1.5*32,'preserve larger text scaling and heading hierarchy');
+  assert.match(css,/\.profile-hero h1\s*\{[^}]*overflow-wrap:\s*anywhere/);
 });
+
 
 test('a vertical reader with automatic overflow is not an intentional horizontal scroller',()=>{
   const box={left:0,right:320,clientWidth:305,scrollWidth:308,overflowX:'auto'};
