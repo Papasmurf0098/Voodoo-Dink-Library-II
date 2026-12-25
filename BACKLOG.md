@@ -1,5 +1,8 @@
 # Voodoo Drink Library · actionable backlog
 
+## Candidate 250
+V8 heap failure in giant app-service test worker: split exact original test bodies, bound common runner concurrency; verify NY/UTC and CI without reducing assertions.
+
 ## Candidate 249
 Inclusive reference-strength ranges, full validation and actual narrow service use pending.
 

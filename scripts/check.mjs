@@ -9,6 +9,5 @@ for (const file of files) {
   const check = spawnSync(process.execPath, ['--check', file], { stdio: 'inherit' });
   if (check.status !== 0) process.exit(check.status || 1);
 }
-const tests = readdirSync('tests').filter((name) => name.endsWith('.test.mjs')).map((name) => `tests/${name}`);
-const result = spawnSync(process.execPath, ['--test', ...tests], { stdio: 'inherit' });
+const result = spawnSync(process.execPath, ['scripts/run-tests.mjs'], { stdio: 'inherit' });
 process.exit(result.status ?? 1);
