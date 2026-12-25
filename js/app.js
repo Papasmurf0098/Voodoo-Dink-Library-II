@@ -1,5 +1,5 @@
 import { loadCatalog, loadFood } from './data.js';
-import { getBuildSheet, getRecipeContrast, getSupplementalIngredientNotes, buildSupplementalRecipeReferences, getIngredientTermNotes, getTrainingTechniqueNotes, getTermStudyCards, getProductStudyCards, getConsolidatedProductNote } from './build-sheets.js';
+import { getBuildSheet, getRecipeContrast, getSupplementalIngredientNotes, buildSupplementalRecipeReferences, getIngredientTermNotes, getTrainingTechniqueNotes, getTermStudyCards, getProductStudyCards, getConsolidatedProductNote, supplementalTrainingEvidenceLabel } from './build-sheets.js';
 import { getStyleGuides, getStyleStudyCards, getWhiskeyLabelTerms, STYLE_GUIDES_CHECKED_AT } from './style-guides.js';
 import { pairingGuidance, pairingExamples } from './pairing-guidance.js';
 import { partitionSources, accessStatusLabel, reviewStatusLabel } from './provenance.js';
@@ -1426,7 +1426,7 @@ function supplementalRecipeStatus(row) {
   return row.menuStatus==='not-found'?'Historical reference':'Menu status unconfirmed';
 }
 function supplementalEvidenceLine(row) {
-  return row.trainingLine?`Original training page ${row.page}: ${row.trainingLine}`:`Recorded menu ingredient: ${row.catalogLine}`;
+  return row.trainingLine?`${supplementalTrainingEvidenceLabel(row)}: ${row.trainingLine}`:`Recorded menu ingredient: ${row.catalogLine}`;
 }
 function orderSupplementalRecipes(a,b) {
   return Number(b.menuStatus==='listed')-Number(a.menuStatus==='listed')||a.recipeName.localeCompare(b.recipeName);
@@ -1537,7 +1537,7 @@ function studyPool(results = getFiltered()) {
   });
 }
 function studySelectionKey(pool,mode) {
-  const scope=mode==='style' ? JSON.stringify([state.family,state.category])+':' : mode==='pairing' ? state.dish+':' : mode==='terms'?JSON.stringify(pool.map(card=>[card.id,card.examples.map(e=>e.recipeId).sort()]).sort())+':':mode==='products'?JSON.stringify([Boolean(state.trainingOnly),pool.map(card=>[card.id,card.examples.map(e=>e.recipeId).sort()]).sort()])+':':'';
+  const scope=mode==='style' ? JSON.stringify([state.family,state.category])+':' : mode==='pairing' ? state.dish+':' : mode==='terms'?JSON.stringify(pool.map(card=>[card.id,card.examples.map(e=>e.recipeId).sort()]).sort())+':':mode==='products'?JSON.stringify([Boolean(state.trainingOnly),pool.map(card=>[card.id,card.examples.map(e=>e.recipeId).sort()]).sort(),...(state.trainingOnly&&state.trainingField?[state.trainingField]:[])])+':':'';
   return scope + pool.map(entry => entry.id).sort().join('|');
 }
 function buildStudyPool(results = getFiltered()) {
@@ -1649,13 +1649,13 @@ function productPracticePool(results,navigationCounts) {
     navigationCounts=createNavigationCounts();
     results=getFiltered(navigationCounts);
   }
-  if(!navigationCounts.supplementalCandidates?.size)return getProductStudyCards(results,{trainingOnly:state.trainingOnly});
+  if(!navigationCounts.supplementalCandidates?.size)return getProductStudyCards(results,{trainingOnly:state.trainingOnly,trainingField:state.trainingField});
   const selection=new Map();
   for(const id of navigationCounts.supplementalEligible){
     const refs=navigationCounts.supplementalCandidates.get(id)||[];
     if(refs.length)selection.set(id,new Set(refs.map(row=>row.product.id)));
   }
-  return getProductStudyCards(state.entries.filter(entry=>selection.has(entry.id)),{trainingOnly:state.trainingOnly,referenceSelection:selection});
+  return getProductStudyCards(state.entries.filter(entry=>selection.has(entry.id)),{trainingOnly:state.trainingOnly,trainingField:state.trainingField,referenceSelection:selection});
 }
 function syncStudySelection(results,navigationCounts) {
   const pools={
@@ -2582,7 +2582,7 @@ function activeSavedGroup() {
 function getFiltered(navigationCounts = null) {
   const group = state.scope === 'favorites' ? activeSavedGroup() : null;
   const members = group ? new Set(group.ids) : null;
-  if(navigationCounts)navigationCounts.supplementalCandidates=(!state.tastingOnly&&(!state.trainingOnly||!state.trainingField||state.trainingField==='ingredients')&&!state.pendingDish)?findSupplementalProductMatches(supplementalRecipeReferences,state.query,{trainingOnly:state.trainingOnly}):new Map();
+  if(navigationCounts)navigationCounts.supplementalCandidates=(!state.tastingOnly&&!state.pendingDish)?findSupplementalProductMatches(supplementalRecipeReferences,state.query,{trainingOnly:state.trainingOnly,trainingField:state.trainingField}):new Map();
   const filtered = filterCatalog(state.entries, state, {navigationCounts,members});
   if (state.scope === 'recent') {
     const order = new Map(state.recent.map((id, index) => [id, index]));
@@ -2934,20 +2934,23 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen} = {}) {
   const contexts=new Map([left,right].map(entry=>[entry.id,tastingEvidenceContext(entry)]));
   const sensory=(entry,value)=>contexts.get(entry.id)?.kind==='context' && value!=='Not documented'?'Recorded context only: '+value:value;
   const strength = entry => [formatStrength(entry.strength) || 'Not published', entry.strength?.note].filter(Boolean).join(' — ');
-  const rows = [
-    ['Aroma', entry => sensory(entry,list(entry.tasting?.aroma))],
+  const tastingRows = [
     ['Palate', entry => sensory(entry,list(entry.tasting?.flavor))],
+    ['Aroma', entry => sensory(entry,list(entry.tasting?.aroma))],
     ['Body', entry => sensory(entry,entry.tasting?.body || 'Not documented')],
     ['Finish', entry => sensory(entry,entry.tasting?.finish || 'Not documented')],
     ['Strength reference', strength],
+  ];
+  const serviceRows = [
     comparisonPairingRow(comparisonDishId(choice)),
     ['Evidence and availability', entry => [entry.research?.profileLevel, entry.research?.ambiguityStatus, entry.menu?.status === 'listed' ? (entry.menu.seasonal ? 'Seasonal listing checked ' + (entry.menu.checkedAt || 'unknown date') + '; current availability not confirmed.' : 'Menu listed; actual venue availability not confirmed.') : 'Historical reference; not found on retrieved menu.'].filter(Boolean).join(' — ')],
   ];
   output.innerHTML = `<div class="compare-output-heading"><h3 id="compareHeading" tabindex="-1">Drink comparison</h3><button class="text-button" data-action="compare-clear">Clear comparison</button></div>
     <div class="compare-columns compare-name-row"><div><strong>${escapeHtml(left.name)}</strong>${tastingEvidenceScopeMarkup(contexts.get(left.id))}</div><div><strong>${escapeHtml(right.name)}</strong>${tastingEvidenceScopeMarkup(contexts.get(right.id))}<button type="button" class="text-button compare-open-profile" data-action="compare-open-profile" data-profile-id="${escapeAttribute(right.id)}" aria-label="Open ${escapeAttribute(right.name)} profile">Open profile ↗</button></div></div>
+    ${tastingRows.map(row=>comparisonRowMarkup(row,[left,right])).join('')}
     ${comparisonIngredientMarkup([left,right])}
     ${comparisonTrainingMarkup([left,right])}
-    ${rows.map(row => (row[2]==='comparePairingRow'?compareDishControlMarkup():'')+comparisonRowMarkup(row,[left,right])).join('')}
+    ${serviceRows.map(row => (row[2]==='comparePairingRow'?compareDishControlMarkup():'')+comparisonRowMarkup(row,[left,right])).join('')}
     <p class="comparison-hint">These are reference notes and conditional editorial pairings, not a firsthand tasting or restaurant endorsement.</p>`;
   output.hidden = false;
   output.dataset.compareId=id;
@@ -3039,7 +3042,13 @@ function trainingTechniqueMarkup(entry){
 function trainingReferenceMarkup(entry,sheet,linkProducts=false) {
   const contrast = getRecipeContrast(entry);
   const sections = TRAINING_REFERENCE_FIELDS;
-  const productNoteCount=linkProducts?getSupplementalIngredientNotes(entry).filter(row=>row.trainingLine).length:0;
+  const productNotes=linkProducts?getSupplementalIngredientNotes(entry).filter(row=>row.trainingLine):[];
+  const productNoteCount=productNotes.filter(row=>row.trainingField==='ingredients').length;
+  const sourceLine=(key,line)=>{
+    const note=key!=='ingredients'&&productNotes.find(row=>row.trainingField===key&&row.trainingLine===line);
+    if(!note)return escapeHtml(line);
+    return `<button type="button" class="training-product-note-jump training-inline-product-note" data-profile-section="profileIngredientNotes" data-profile-note="${escapeAttribute(note.product.id)}" aria-label="${escapeAttribute(line)} · Read ${escapeAttribute(note.product.name)} product note">${escapeHtml(line)}</button>`;
+  };
   const termNoteCount=linkProducts?getIngredientTermNotes(entry).length:0;
   const techniques=linkProducts?getTrainingTechniqueNotes(entry):[];
   const fieldTechniqueCounts=Object.fromEntries(TRAINING_REFERENCE_FIELDS.map(([field])=>[field,techniques.filter(term=>term.lines.some(ref=>ref.field===field)).length]));
@@ -3047,7 +3056,7 @@ function trainingReferenceMarkup(entry,sheet,linkProducts=false) {
   return `<p>Original training page ${sheet.page}${sheet.text.kind ? ' · ' + escapeHtml(sheet.text.kind) : ''}${entry.menu?.status === 'not-found' ? ' · Historical reference' : ''}. This transcription is not a confirmed current house recipe. Ingredient measures and batch pours are separate; batch preparation may not be included. Check the original PDF and current service instructions.</p>
     ${contrast ? recipeMenuContextMarkup(contrast) : sheet.note ? `<p class="training-build-note">${escapeHtml(sheet.note)}</p>` : ''}
     ${linkProducts?trainingTechniqueMarkup(entry):''}
-    <div class="training-build-grid">${sections.map(([key,label]) => `<section data-training-field="${key}" tabindex="-1"><h3>${label}</h3><ul>${sheet.text[key].map(line=>`<li>${escapeHtml(line)}</li>`).join('')}</ul> ${key==='ingredients'&&noteJumpLabel?`<button type="button" class="training-product-note-jump" data-profile-section="profileIngredientNotes">Read ${noteJumpLabel}</button>`:''}${fieldTechniqueCounts[key]?`<button type="button" class="training-product-note-jump" data-profile-section="profileTrainingTerms">Read ${fieldTechniqueCounts[key]} technique ${fieldTechniqueCounts[key]===1?'term':'terms'}</button>`:''}</section>`).join('')}</div>
+    <div class="training-build-grid">${sections.map(([key,label]) => `<section data-training-field="${key}" tabindex="-1"><h3>${label}</h3><ul>${sheet.text[key].map(line=>`<li>${sourceLine(key,line)}</li>`).join('')}</ul> ${key==='ingredients'&&noteJumpLabel?`<button type="button" class="training-product-note-jump" data-profile-section="profileIngredientNotes">Read ${noteJumpLabel}</button>`:''}${fieldTechniqueCounts[key]?`<button type="button" class="training-product-note-jump" data-profile-section="profileTrainingTerms">Read ${fieldTechniqueCounts[key]} technique ${fieldTechniqueCounts[key]===1?'term':'terms'}</button>`:''}</section>`).join('')}</div>
     ${linkProducts?trainingIngredientReferencesMarkup(entry):''}
     <a class="training-source-link" href="${escapeAttribute(sheet.href)}" target="_blank" rel="noopener noreferrer">Open original source PDF ↗</a>`;
 }
@@ -3260,11 +3269,11 @@ function supplementalIngredientMarkup(entry) {
     <summary>${summary}</summary>
     ${refs.length?'<p class="service-scope">Separate product references, not separate menu listings or confirmation of current bottles. The menu and original training wording are not interchangeable.</p>':''}
     ${terms.length?'<p class="service-scope">General ingredient meanings, not additional house recipe or allergy information.</p>':''}
-    <div>${refs.map(({product,catalogLine,page,trainingLine,href})=>`<article tabindex="-1" aria-label="${escapeAttribute(product.name)} ingredient product note" data-product-note="${escapeAttribute(product.id)}">
+    <div>${refs.map(({product,catalogLine,page,trainingLine,trainingField,href})=>`<article tabindex="-1" aria-label="${escapeAttribute(product.name)} ingredient product note" data-product-note="${escapeAttribute(product.id)}">
       <h3>${escapeHtml(product.name)}</h3><small>${escapeHtml(product.kind)}</small>
       <p>${escapeHtml(product.notes)}</p>
       ${catalogLine?`<p class="ingredient-note-evidence">Recorded ${trainingLine?'':'menu '}ingredient: ${escapeHtml(catalogLine)}</p>`:''}
-      ${trainingLine?`<p class="ingredient-note-evidence">Original training page ${page}: ${escapeHtml(trainingLine)}</p>`:''}
+      ${trainingLine?`<p class="ingredient-note-evidence">${escapeHtml(supplementalTrainingEvidenceLabel({page,trainingField}))}: ${escapeHtml(trainingLine)}</p>`:''}
       ${product.menuContext?`<p class="ingredient-note-evidence">${escapeHtml(product.menuContext)}</p>`:''}
       <p class="ingredient-note-evidence">Source checked ${escapeHtml(product.checkedAt)}</p>
       <div class="ingredient-note-links" role="group" aria-label="Sources for ${escapeAttribute(product.name)}">

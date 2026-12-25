@@ -372,6 +372,12 @@ const supplementalProducts = {
     sourceUrl:'https://www.brancadistillerie.com/en/product/brancamenta-en/',sourceLabel:'Producer reference',
     menuContext:'Retrieved menu lists Fernet-Menta under Aperitifs (December 24). This is a name-level reference, not confirmation of the actual bottle.',
   },
+  'angostura-aromatic-bitters':{
+    name:'Angostura Aromatic Bitters',kind:'Aromatic cocktail seasoning bitters',
+    notes:'Aromatic fruit, herb and spice character on the palate and nose. This is the standard aromatic bitters reference, not orange or cocoa bitters or the Amaro di ANGOSTURA liqueur.',
+    sourceUrl:'https://angosturabitters.com/portfolio/aromatic-bitters/',sourceLabel:'Producer reference',
+    menuContext:'The retrieved menu names Angostura bitters, including separately specified orange bitters in the brunch recipe. The reference does not confirm the bottle in use.',
+  },
   'regans-orange-bitters':{
     name:'Regans’ Orange Bitters No. 6',kind:'Cocktail seasoning bitters',
     notes:'Orange and warm spice, with cardamom and coriander in the producer portfolio. The original line names Regans orange bitters; this describes the named reference seasoning, not the finished drink.',
@@ -410,6 +416,8 @@ const supplementalIngredientRows = [
   ['gris-gris-rita','munyons-paw-paw','Munyon’s Paw-Paw',6,'.5 oz Munyons Paw Paw'],
   ['jameoretto-sour','munyons-paw-paw','Munyon’s Paw-Paw',7,'.5 oz Munyons Paw Paw'],
   ['espresso-old-fashioned','regans-orange-bitters',null,2,'3 Drops Regans Orange Bitters'],
+  ['breakfast-old-fashioned','angostura-aromatic-bitters','Angostura bitters',22,'2 Dashes Angostura Bitters'],
+  ['fortunate-son','angostura-aromatic-bitters','Angostura bitters',15,'2 Dashes Angostura Bitters','presentation'],
 ];
 
 // Menu-only named references require the listed recipe and exact recorded
@@ -418,21 +426,27 @@ const supplementalMenuRows=[
   ['shakeys-cajun-bloody-mary','charleston-fresh-veggie','Charleston Fresh & Veggie Bloody Mary Mix'],
   ['endless-bloody-mary','irvines-vodka','Irvine Vodka'],
   ['endless-bloody-mary','zing-zang-bloody-mary','Zing Zang Bloody Mary Mix'],
+  ['blantons-private-barrel-old-fashioned','angostura-aromatic-bitters','Angostura bitters'],
 ];
 export function getSupplementalIngredientNotes(entry) {
   if(entry?.family!=='Cocktail')return [];
   const sheet=getBuildSheet(entry);
-  const original=supplementalIngredientRows.flatMap(([recipeId,id,catalogLine,page,trainingLine])=>{
-    if(recipeId!==entry.id||sheet?.page!==page||!sheet.text?.ingredients.includes(trainingLine))return [];
+  const original=supplementalIngredientRows.flatMap(([recipeId,id,catalogLine,page,trainingLine,trainingField='ingredients'])=>{
+    if(recipeId!==entry.id||sheet?.page!==page||!['ingredients','build','ice','presentation'].includes(trainingField)||!sheet.text?.[trainingField]?.includes(trainingLine))return [];
     return [{recipeId,product:{id,...supplementalProducts[id],checkedAt:'2026-12-24'},
       catalogLine:catalogLine&&entry.ingredients?.includes(catalogLine)?catalogLine:null,
-      page,trainingLine,href:sheet.href}];
+      page,trainingLine,trainingField,href:sheet.href}];
   });
   const menu=entry.menu?.status==='listed'?supplementalMenuRows.flatMap(([recipeId,id,catalogLine])=>
     recipeId===entry.id&&entry.ingredients?.includes(catalogLine)
-      ? [{recipeId,product:{id,...supplementalProducts[id],checkedAt:'2026-12-24'},catalogLine,page:null,trainingLine:null,href:null}]
+      ? [{recipeId,product:{id,...supplementalProducts[id],checkedAt:'2026-12-24'},catalogLine,page:null,trainingLine:null,trainingField:null,href:null}]
       : []):[];
   return [...original,...menu];
+}
+
+export function supplementalTrainingEvidenceLabel(row) {
+  const field={build:'Build / batch',ice:'Ice / method',presentation:'Glass and garnish'}[row.trainingField];
+  return 'Original training page '+row.page+(field?' · '+field:'');
 }
 
 // Reuse only validated recipe rows. A missing or redirected cocktail cannot
@@ -550,10 +564,10 @@ export function getTermStudyCards(entries){
 }
 
 // One named ingredient per selected set, with exact example source scope.
-export function getProductStudyCards(entries,{trainingOnly=false,referenceSelection=null}={}) {
+export function getProductStudyCards(entries,{trainingOnly=false,trainingField='',referenceSelection=null}={}) {
   const cards=new Map();
   for(const [id,rows] of buildSupplementalRecipeReferences(entries)){
-    const selected=rows.filter(row=>(!trainingOnly||row.trainingLine)&&(!referenceSelection||referenceSelection.get(row.recipeId)?.has(id)));
+    const selected=rows.filter(row=>(!trainingOnly||(row.trainingLine&&(!trainingField||row.trainingField===trainingField)))&&(!referenceSelection||referenceSelection.get(row.recipeId)?.has(id)));
     if(!selected.length)continue;
     const product=selected[0].product;
     cards.set(id,{
@@ -565,7 +579,7 @@ export function getProductStudyCards(entries,{trainingOnly=false,referenceSelect
       menuContext:product.menuContext,checkedAt:product.checkedAt,
       examples:selected.map(row=>({recipeId:row.recipeId,recipeName:row.recipeName,lines:[
         ...(!trainingOnly&&row.catalogLine?[{field:row.trainingLine?'Recorded ingredient':'Recorded menu ingredient',line:row.catalogLine}]:[]),
-        ...(row.trainingLine?[{field:'Original training page '+row.page,line:row.trainingLine}]:[]),
+        ...(row.trainingLine?[{field:supplementalTrainingEvidenceLabel(row),line:row.trainingLine}]:[]),
       ]})),
     });
   }

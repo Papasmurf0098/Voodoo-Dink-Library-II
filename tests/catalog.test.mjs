@@ -822,7 +822,11 @@ test('supplemental name matching is separate, accent-insensitive, and does not i
   assert.equal(match('Caffe Borghetti').size,3);
   assert.equal(match('Tempus Fugit Crème de Cacao').size,2);
   assert.equal(match('Cocchi Americano white').size,1);
-  for(const query of ['rum','gin','liqueur','white','bitters','creme de cacao','Chinola','Chartreuse','Angostura','coffee','ca',''])assert.equal(match(query).size,0,query);
+  assert.deepEqual([...match('Angostura Aromatic Bitters').keys()].sort(),['blantons-private-barrel-old-fashioned','breakfast-old-fashioned','fortunate-son']);
+  assert.deepEqual([...findSupplementalProductMatches(index,'Angostura',{trainingOnly:true,trainingField:'presentation'}).keys()],['fortunate-son']);
+  assert.deepEqual([...findSupplementalProductMatches(index,'Angostura',{trainingOnly:true,trainingField:'ingredients'}).keys()],['breakfast-old-fashioned']);
+  assert.equal(findSupplementalProductMatches(index,'Angostura',{trainingOnly:true,trainingField:'ice'}).size,0);
+  for(const query of ['rum','gin','liqueur','white','bitters','aromatic','creme de cacao','Chinola','Chartreuse','orange bitters','coffee','ca',''])assert.equal(match(query).size,0,query);
   const counts={families:new Map(),categories:new Map(),dishes:new Map(),strengths:new Map(),supplementalCandidates:match('Caffe Borghetti'),supplementalEligible:new Set()};
   const selection={...base,query:'Caffe Borghetti'};
   assert.equal(filterCatalog(entries,selection,{navigationCounts:counts}).length,0);

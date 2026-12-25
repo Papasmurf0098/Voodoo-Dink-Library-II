@@ -448,8 +448,8 @@ export function getCategories(entries, family = 'All') {
 
 // Keep producer-name matches apart from drink identity, tasting and original
 // source text. Generic ingredient words alone do not establish a brand.
-const GENERIC_PRODUCT_NAME_WORDS=new Set(['rum','gin','bourbon','whiskey','liqueur','creme','de','cacao','menthe','blonde','white','bitters','orange','aloe','chicory','coffee','espresso','verde','glaciale','no','6','1888','americano','tequila','reposado','vodka','bloody','mary','mix','fresh','veggie']);
-export function findSupplementalProductMatches(index,query,{trainingOnly=false}={}) {
+const GENERIC_PRODUCT_NAME_WORDS=new Set(['rum','gin','bourbon','whiskey','liqueur','creme','de','cacao','menthe','blonde','white','bitters','aromatic','orange','aloe','chicory','coffee','espresso','verde','glaciale','no','6','1888','americano','tequila','reposado','vodka','bloody','mary','mix','fresh','veggie']);
+export function findSupplementalProductMatches(index,query,{trainingOnly=false,trainingField=''}={}) {
   const terms=tokenize(query);
   const matches=new Map();
   if(!terms.length)return matches;
@@ -460,7 +460,7 @@ export function findSupplementalProductMatches(index,query,{trainingOnly=false}=
     if(!terms.every(term=>tokens.some(token=>token.startsWith(term))))continue;
     if(!terms.some(term=>term.length>=3&&tokens.some(token=>token.startsWith(term)&&!GENERIC_PRODUCT_NAME_WORDS.has(token))))continue;
     for(const row of rows){
-      if(trainingOnly&&!row.trainingLine)continue;
+      if(trainingOnly&&(!row.trainingLine||(trainingField&&row.trainingField!==trainingField)))continue;
       const known=matches.get(row.recipeId)||[];
       known.push(row);matches.set(row.recipeId,known);
     }
@@ -513,8 +513,8 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
     if(!strengthMatches&&(!navigationCounts?.strengths||!familyMatches||!categoryMatches||!dishMatches))return false;
     // Separate name results obey all current recipe filters but not the
     // original text query; never add them to the ordinary profile counts.
-    if(navigationCounts?.supplementalCandidates?.has(entry.id)&&familyMatches&&categoryMatches&&dishMatches&&strengthMatches&&sectionMatches&&
-      !tasting&&(!state.trainingOnly||!field||field==='ingredients')&&!state.pendingDish)
+    if(navigationCounts?.supplementalCandidates?.get(entry.id)?.some(row=>!state.trainingOnly||(row.trainingLine&&(!field||row.trainingField===field)))&&familyMatches&&categoryMatches&&dishMatches&&strengthMatches&&sectionMatches&&
+      !tasting&&!state.pendingDish)
       navigationCounts.supplementalEligible?.add(entry.id);
     if (ingredients) {
       if (!terms.every(term=>(entry._ingredientTokens||[]).some(token=>token.startsWith(term)))) return false;

@@ -84,19 +84,19 @@ test('supplemental ingredient notes are exact source-scoped references, not cata
   const entries=JSON.parse(readFileSync(new URL('../data/drinks.json',import.meta.url),'utf8')).entries;
   const get=id=>entries.find(e=>e.id===id);
   const all=entries.flatMap(e=>getSupplementalIngredientNotes(e));
-  assert.equal(new Set(all.map(n=>n.product.id)).size,18);
-  assert.equal(new Set(all.map(n=>n.recipeId)).size,16);
-  assert.equal(all.length,23);
-  assert.equal(all.filter(n=>n.catalogLine).length,14);
-  assert.equal(all.filter(n=>n.trainingLine).length,20);
+  assert.equal(new Set(all.map(n=>n.product.id)).size,19);
+  assert.equal(new Set(all.map(n=>n.recipeId)).size,19);
+  assert.equal(all.length,26);
+  assert.equal(all.filter(n=>n.catalogLine).length,17);
+  assert.equal(all.filter(n=>n.trainingLine).length,22);
   for(const row of all){
     assert.match(row.product.sourceUrl,/^https:\/\//);
     assert.ok(row.product.notes.length);
     assert.equal(row.product.checkedAt,'2026-12-24');
     assert.ok(!entries.some(e=>e.id===row.product.id));
     const sheet=getBuildSheet(get(row.recipeId));
-    if(row.trainingLine){assert.equal(sheet.page,row.page);assert.ok(sheet.text.ingredients.includes(row.trainingLine));}
-    else {assert.equal(row.page,null);assert.equal(row.href,null);assert.ok(row.catalogLine&&row.product.menuContext);}
+    if(row.trainingLine){assert.equal(sheet.page,row.page);assert.ok(['ingredients','build','ice','presentation'].includes(row.trainingField));assert.ok(sheet.text[row.trainingField].includes(row.trainingLine));}
+    else {assert.equal(row.page,null);assert.equal(row.trainingField,null);assert.equal(row.href,null);assert.ok(row.catalogLine&&row.product.menuContext);}
     if(row.catalogLine)assert.ok(get(row.recipeId).ingredients.includes(row.catalogLine));
   }
   const snake=getSupplementalIngredientNotes(get('snake-oil-saloon'));
@@ -136,16 +136,16 @@ test('additional ingredient notes distinguish named products from generic brand 
   assert.equal(regans.trainingLine,'3 Drops Regans Orange Bitters');
   assert.equal(rows('the-mixtress').some(n=>n.product.name.includes('Chinola')),false);
   assert.equal(rows('pimp-chalice').length,0);
-  assert.equal(rows('breakfast-old-fashioned').length,0);
+  assert.deepEqual(rows('breakfast-old-fashioned').map(row=>row.product.id),['angostura-aromatic-bitters']);
 });
 
 test('shared supplemental ingredient references index only exact present recipe/product associations',async()=>{
   const {buildSupplementalRecipeReferences}=await import('../js/build-sheets.js');
   const groups=buildSupplementalRecipeReferences(entries);
-  assert.equal(groups.size,18);
-  assert.equal([...groups.values()].reduce((n,rows)=>n+rows.length*(rows.length-1),0),12);
+  assert.equal(groups.size,19);
+  assert.equal([...groups.values()].reduce((n,rows)=>n+rows.length*(rows.length-1),0),18);
   const shared=[...groups].filter(([,rows])=>rows.length>1).map(([id,rows])=>[id,rows.length]);
-  assert.deepEqual(shared.sort(),[['caffe-borghetti',3],['corazon-reposado',2],['munyons-paw-paw',2],['tempus-fugit-cacao',2]]);
+  assert.deepEqual(shared.sort(),[['angostura-aromatic-bitters',3],['caffe-borghetti',3],['corazon-reposado',2],['munyons-paw-paw',2],['tempus-fugit-cacao',2]]);
   const subset=buildSupplementalRecipeReferences(entries.filter(e=>e.id!=='hooo-lawd'));
   assert.equal(subset.get('caffe-borghetti').length,2);
   assert.equal(subset.has('brancamenta'),false);
@@ -269,16 +269,40 @@ test('exact menu-only product notes never claim the generic original sheet confi
 test('named ingredient product practice uses one card per exact reference and source-scoped selected examples',async()=>{
   const {getProductStudyCards}=await import('../js/build-sheets.js');
   const cards=getProductStudyCards(entries);
-  assert.equal(cards.length,18);
-  assert.equal(new Set(cards.map(c=>c.id)).size,18);
+  assert.equal(cards.length,19);
+  assert.equal(new Set(cards.map(c=>c.id)).size,19);
   assert.ok(cards.every(c=>c.id.startsWith('product:')&&c.sourceUrl.startsWith('https://')&&c.answer&&c.examples.length));
   const borghetti=cards.find(c=>c.id==='product:caffe-borghetti');
   assert.equal(borghetti.examples.length,3);
   const selected=getProductStudyCards(entries.filter(e=>e.id==='endless-bloody-mary'));
   assert.deepEqual(selected.map(c=>c.id),['product:irvines-vodka','product:zing-zang-bloody-mary']);
   assert.ok(selected.every(c=>c.examples[0].lines.every(l=>l.field==='Recorded menu ingredient')));
-  assert.equal(getProductStudyCards(entries,{trainingOnly:true}).length,15);
+  assert.equal(getProductStudyCards(entries,{trainingOnly:true}).length,16);
   assert.equal(getProductStudyCards(entries.filter(e=>e.id==='endless-bloody-mary'),{trainingOnly:true}).length,0);
   const training=getProductStudyCards(entries,{trainingOnly:true}).find(c=>c.id==='product:caffe-borghetti');
   assert.ok(training.examples.every(e=>e.lines.every(l=>l.field.startsWith('Original training page'))));
+});
+
+test('Angostura aromatic bitters is a separate documented product with the exact training field or menu-only scope',async()=>{
+  const {getSupplementalIngredientNotes,buildSupplementalRecipeReferences,getProductStudyCards}=await import('../js/build-sheets.js');
+  const get=id=>entries.find(e=>e.id===id);
+  const refs=buildSupplementalRecipeReferences(entries).get('angostura-aromatic-bitters');
+  assert.ok(refs);
+  assert.deepEqual(refs.map(r=>[r.recipeId,r.page,r.trainingField,r.trainingLine,r.catalogLine]),[
+    ['breakfast-old-fashioned',22,'ingredients','2 Dashes Angostura Bitters','Angostura bitters'],
+    ['fortunate-son',15,'presentation','2 Dashes Angostura Bitters','Angostura bitters'],
+    ['blantons-private-barrel-old-fashioned',null,null,null,'Angostura bitters'],
+  ]);
+  assert.match(refs[0].product.notes,/fruit.*herb.*spice/i);
+  assert.match(refs[0].product.notes,/not.*Amaro di ANGOSTURA/i);
+  assert.match(refs[0].product.sourceUrl,/angosturabitters.com\/portfolio\/aromatic-bitters/);
+  assert.equal(getSupplementalIngredientNotes(get('amaro-di-angostura')).length,0);
+  assert.equal(getSupplementalIngredientNotes(get('blanche-devereaux-vol-3')).some(r=>r.product.id==='angostura-aromatic-bitters'),false);
+  assert.equal(getSupplementalIngredientNotes({...get('blantons-private-barrel-old-fashioned'),ingredients:['Orange bitters']}).length,0);
+  const card=getProductStudyCards(entries,{trainingOnly:true,trainingField:'presentation'}).find(c=>c.id==='product:angostura-aromatic-bitters');
+  assert.deepEqual(card.examples.map(e=>e.recipeId),['fortunate-son']);
+  assert.deepEqual(card.examples[0].lines,[{field:'Original training page 15 · Glass and garnish',line:'2 Dashes Angostura Bitters'}]);
+  const ingredientCard=getProductStudyCards(entries,{trainingOnly:true,trainingField:'ingredients'}).find(c=>c.id==='product:angostura-aromatic-bitters');
+  assert.deepEqual(ingredientCard.examples.map(e=>e.recipeId),['breakfast-old-fashioned']);
+  assert.equal(getProductStudyCards(entries,{trainingOnly:true,trainingField:'ice'}).length,0);
 });

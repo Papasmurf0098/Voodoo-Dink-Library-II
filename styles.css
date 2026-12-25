@@ -897,6 +897,7 @@ body { background-color: var(--obsidian); }
 .ingredient-note-links a:hover { border-color: var(--gold); }
 .training-product-note-jump { display: block; min-height: 44px; max-width: 100%; padding: 8px 12px; margin: 10px 0; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); background: #71449d26; overflow-wrap: anywhere; text-align: left; }
 .training-product-note-jump:hover { border-color: var(--gold); }
+.training-inline-product-note { margin: 2px 0; padding: 4px 8px; text-decoration: underline; text-underline-offset: 3px; }
 .ingredient-note-related { display: grid; gap: 7px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); min-width: 0; }
 .ingredient-note-related h4 { margin: 0; font-size: .85rem; color: var(--gold); }
 .ingredient-note-related > p.service-scope { margin: 0; }
