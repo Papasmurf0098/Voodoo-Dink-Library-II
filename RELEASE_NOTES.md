@@ -1,9 +1,14 @@
 # December 24, 2026 · cycle 103 (published)
 
-## Candidate cycles 138–139
+## Candidate cycles 140–142
+
+Five separately attributed exact spirit reviews: Campari, Amaro di ANGOSTURA, Luxardo Maraschino, Stoli Vanil and Santa Teresa 1796. Date and market sample scope preserved. Comparisons now surface additional independent tasting references when applicable, keeping regular evidence/strength rows unchanged; other side explicitly marked when no supplemental note exists. Full alternate Santa Teresa standard product name now resolves without mapping a different finish. Targeted tests and full local 470/470; deployment pending.
+
+
+## Deployed cycles 138–139
 
 - Combine the sole case-only whiskey category duplication into one eight-profile navigational facet. Both historical URL spellings resolve to the canonical category; raw category preserved, no expression reclassified.
-- Measured navigation labels and category layout honor root enlargement, with two-column maximum and capacity-aware stacking; retain ordinary font metrics and existing controls. Targeted tests passed; full local 466/466, deployment pending.
+- Measured navigation labels and category layout honor root enlargement, with two-column maximum and capacity-aware stacking; retain ordinary font metrics and existing controls. Targeted tests passed; full 466/466, Node22/24 CI and [PR #55](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/55) Pages verified, 15 exact live paths; actual 8-profile union and 200% text/one-column category layout confirmed.
 
 
 ## Deployed cycle 137

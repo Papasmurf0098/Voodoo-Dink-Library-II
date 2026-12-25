@@ -1,8 +1,13 @@
 # Voodoo Drink Library · measured development scorecard
 
-## Candidate cycles 138–139
+## Candidate cycles 140–142
 
-Actual baseline case-only tabs 6+2; candidate one facet 8, both legacy routes same selection, exact result/filtered counts and Back/focus verified synthetically. Relative text sizes preserve default measured values (family15/count12, category13/count12, breadcrumb13, stage46/summary13). Category grid uses at least 6.5rem when room permits and at most two columns. Actual live remeasure pending. No physical device or staff behavior measurement.
+Five new source-specific observations across five existing spirits, now 8 independent reference profiles. No new catalog IDs/primary taste, strength, pairing or study changes. In pair comparison, before no independent source context; candidate shows one or both exact dated reference(s) below primary taste/strength, preserves primary row order and explicit missing-evidence state, zero duplicate notes in unrelated pair. Santa Teresa full reviewed title 0→1 canonical first in ordinary/compare search, no coffee-cask mapping. Targeted checks green and full local 470/470, actual live remeasure pending.
+
+
+## Cycles 138–139
+
+Actual baseline case-only tabs 6+2; candidate one facet 8, both legacy routes same selection, exact result/filtered counts and Back/focus verified synthetically. Relative text sizes preserve default measured values (family15/count12, category13/count12, breadcrumb13, stage46/summary13). Category grid uses at least 6.5rem when room permits and at most two columns. Actual live 320×568 one category 8, family15→30/count12→24, category13→26/count12→24, title46→92, summary/crumb13→26, category104.5×2→217px×1; no measured horizontal overflow/short targets at 320/390. 466/466, 15 live assets exact. No physical device or staff behavior measurement.
 
 
 ## Next navigation baseline (actual release135)

@@ -962,3 +962,10 @@ body { background-color: var(--obsidian); }
 .tasting-reference-note h3 { margin: 0 0 .5rem; font-size: 1rem; color: var(--gold); }
 .tasting-reference-note p { margin: .45rem 0; font-size: .9375rem; }
 .tasting-reference-note .service-scope { font-size: .8125rem; }
+
+.compare-independent-tasting { border-bottom: 1px solid var(--line); padding-block: .875rem; overflow-wrap: anywhere; }
+.compare-independent-tasting h4 { color: var(--green); font-size: .875rem; margin: 0 0 .5rem; }
+.compare-independent-tasting h5 { color: var(--gold); font-size: .875rem; margin: .5rem 0; }
+.compare-independent-tasting article { min-width: 0; overflow-wrap: anywhere; }
+.compare-independent-tasting article p { font-size: .875rem; line-height: 1.5; margin: .5rem 0; }
+.compare-independent-tasting article .service-scope { font-size: .8125rem; }

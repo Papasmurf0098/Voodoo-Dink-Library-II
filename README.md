@@ -6,7 +6,7 @@ A tasting and service reference for Voodoo Bayou, Palm Beach Gardens. 360 stored
 
 ## Current release
 
-137 development rounds deployed through [PR #54](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/54); 462 automated tests, Node 22/24 CI and 14 exact live assets. Original ingredient lines open exact product references or notes directly with precise return navigation, catalog/profile text honors enlargement, and three canonical spirit profiles include dated independent tasting context. Twenty-two exact alternate names improve lookup. Actual narrow desktop browser checks passed; native iPhone and VoiceOver remain unverified. See [NEXT_SESSION.md](NEXT_SESSION.md).
+139 development rounds deployed through [PR #55](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/55); 466 automated tests, Node 22/24 CI and 15 exact live assets. The case-only American whiskey categories now form one eight-profile facet; both old URL spellings resolve. Navigation, card and profile text follow enlargement in sampled narrow desktop browser checks. Native iPhone and VoiceOver remain unverified. See [NEXT_SESSION.md](NEXT_SESSION.md).
 
 ## Find, compare and study
 

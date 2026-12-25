@@ -1053,3 +1053,12 @@ test('case-only American whiskey category labels share one eight-profile navigat
   assert.deepEqual(find(legacy.id).sourceRecord,legacy.sourceRecord);
   assert.deepEqual(normalizeCatalog({entries:[{id:'unrelated',family:'Spirit',category:'American Whiskey',name:'Synthetic'}]})[0].category,'American Whiskey');
 });
+
+test('standard Santa Teresa 1796 full independent-review name resolves without mapping the coffee-cask variant',async()=>{
+  const {searchMatchExcerpts,searchComparison}=await import('../js/catalog.js');
+  const query='Santa Teresa 1796 Triple-Aged Solera Rum';
+  assert.equal(sortCatalog(filterCatalog(entries,{...base,query}),'relevance',query)[0]?.id,'santa-teresa-1796');
+  assert.equal(searchComparison(entries,'',query)[0]?.id,'santa-teresa-1796');
+  assert.equal(searchMatchExcerpts(find('santa-teresa-1796'),query)[0].field,'Alternate name · independent review');
+  assert.equal(searchComparison(entries,'',query+' Arabica Coffee Cask Finish').some(e=>e.id==='santa-teresa-1796'),false);
+});

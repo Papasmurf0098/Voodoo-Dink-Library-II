@@ -59,3 +59,24 @@ test('additional independent tasting references are exact identity-guarded and k
   assert.equal(nonino.rows.some(row=>row.stage==='Texture'),false,'review does not establish texture');
   assert.equal(getIndependentTastingReference({id:'licor-43-original',name:'Licor 43 Original',family:'Spirit',duplicateOf:'other'}),null);
 });
+
+test('five additional exact spirit reviews distinguish dated market samples and independent source names',async()=>{
+  const {getIndependentTastingReference}=await import('../js/provenance.js');
+  const cases=[
+    ['campari','Campari','2024',/25%.*sample/i,'Difford’s Guide'],
+    ['amaro-di-angostura','Amaro di ANGOSTURA','2015',/2015 historical/i,'Difford’s Guide'],
+    ['luxardo-maraschino-originale','Luxardo Maraschino Originale','2026',/2026 sample/i,'Difford’s Guide'],
+    ['stoli-vanil','Stoli Vanil','2024',/37.5%.*sample/i,'Difford’s Guide'],
+    ['santa-teresa-1796','Santa Teresa 1796','2026',/March 25, 2026/i,'Beverage Testing Institute'],
+  ];
+  for(const [id,name,year,date,source] of cases){
+    const entry={id,name,family:'Spirit'};
+    const note=getIndependentTastingReference(entry);
+    assert.ok(note,id);assert.equal(note.sampleYear,year);
+    assert.match(note.dateLabel,date);assert.equal(note.sourceName,source);
+    assert.equal(new URL(note.sourceUrl).protocol,'https:');
+    assert.ok(note.rows.some(r=>r.stage==='Finish'));
+    assert.equal(getIndependentTastingReference({...entry,name:name+' variant'}),null);
+  }
+  assert.equal(getIndependentTastingReference({id:'appleton-estate-12-year-old-rare-casks',name:'Appleton Estate 12 Year Old Rare Casks',family:'Spirit'}),null,'older Rare Blend must not be silently mapped');
+});

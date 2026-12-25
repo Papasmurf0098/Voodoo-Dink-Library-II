@@ -1,8 +1,13 @@
 # Voodoo Drink Library II · next session
 
-## Candidate cycles 138–139 · category navigation and enlargement
+## Candidate cycles 140–142 · exact sensory sources and comparison
 
-Baseline main137, full 462/462. Case-only American whiskey (6) / American Whiskey (2) duplicate normalized as one runtime category with eight profiles, exact family/name alias only; raw category preserved as recordedCategory, catalog JSON and sourceRecord unchanged. Both old-case direct URLs and query/filters map to canonical category, count facets and Back/focus tested. Separate measured nav enlargement: equivalent relative family/category labels/counts, breadcrumb, stage and result text; category grid uses capacity minimum 6.5rem and at most two columns. Preserve default type, original horizontal family navigation and all source records. Four targeted tests green; full local 466/466; live remeasure pending.
+Five exact-expression independent review references (Campari 2024 25%; Amaro di ANGOSTURA 2015 historical; Luxardo Maraschino June2026; Stoli Vanil 2024 37.5%; Santa Teresa 1796, BTI March25 2026 standard 40%). Distinct source name/date/sample strength where relevant; no venue strength claim, no main catalog or filters/study edits. Eight independent notes now eligible. Comparison shows separate dated references only when at least one side has a review; primary rows untouched, each exact review directly linked, neutral missing-reference statement on other side. Santa Teresa standard full BTI title previously zero ordinary and comparison matches, now exact canonical first; coffee-cask variant not mapped. Targeted red→green and full 470/470; deployment pending. Release 169682c283e336c12136f3d8.
+
+
+## Deployed cycles 138–139 · category navigation and enlargement
+
+Baseline main137, full 462/462. Case-only American whiskey (6) / American Whiskey (2) duplicate normalized as one runtime category with eight profiles, exact family/name alias only; raw category preserved as recordedCategory, catalog JSON and sourceRecord unchanged. Both old-case direct URLs and query/filters map to canonical category, count facets and Back/focus tested. Separate measured nav enlargement: equivalent relative family/category labels/counts, breadcrumb, stage and result text; category grid uses capacity minimum 6.5rem and at most two columns. Preserve default type, original horizontal family navigation and all source records. Four targeted tests green; full 466/466, Node22/24 CI51722837234, [PR #55](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/55), main cc75d1f1a15f6dc6d51a71386e1cff85e4aa306a tree 802221c9e033e769f8209241f4d84a617eeaf943, Pages51723070360 success, 15 exact live paths. Actual 320×568: one American whiskey tab, 8 profiles. 100→200% family15→30/count12→24, category13→26/count12→24, title46→92, summary/breadcrumb13→26; grid104.5px×2→217px×1; no measured overflow/short targets at 320/390. Actual click opens correct profile, return focus verified synthetically (browser close transition not awaited).
 
 
 ## Current state · December 24, 23:03 ET (Dec 25 UTC)

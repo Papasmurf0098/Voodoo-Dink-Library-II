@@ -122,6 +122,8 @@ const REVIEWED_NAME_ALIASES = new Map([
   ['herradura-reposado',['Herradura Reposado','Herrandura Reposado']],
   ['herradura-anejo',['Herradura Añejo','Herrandura Añejo']],
   ['svedka-vodka',['SVEDKA Vodka','Svedke Vodko']],
+  // BTI standard 1796 rum title, not the separate Arabica Coffee Cask.
+  ['santa-teresa-1796',['Santa Teresa 1796','Santa Teresa 1796 Triple-Aged Solera Rum']],
 ]);
 function reviewedNameAliases(entry) {
   const [name,...aliases]=REVIEWED_NAME_ALIASES.get(entry.id)||[];
@@ -659,6 +661,7 @@ export function searchMatchExcerpts(entry,query,limit=2) {
       'Cuarenta Y Tres':'Alternate name · independent review',
       'Cuarenta Y Tres liqueur':'Alternate name · independent review',
       'Saint Germain':'Alternate name · independent review',
+      'Santa Teresa 1796 Triple-Aged Solera Rum':'Alternate name · independent review',
       'Fernet-Menta':'Menu / original training spelling · p24',
     })[exactAlias]||'Menu spelling';
     return [{group:'name / identity',field,line:exactAlias,contextual:false}];
