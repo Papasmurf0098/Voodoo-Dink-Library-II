@@ -1,26 +1,33 @@
 # December 24, 2026 · cycle 103 (published)
 
-## Candidate cycle 184 · concise editorial evidence
+## Candidate cycle 185 · easier-to-read and tap pairing practice evidence
+Full-width reachable citation links and scalable source text inside study; unchanged profile evidence, roles, local state and study flow.
+
+
+PR66 rounds 179–184 LIVE: main e1e7eacb565ece7b4d60c13e61f55ec81ff3362c exact tree 88d6928a2e1193af6b0497fce7ca3b4fe90165e9 runtime b95e0b60e250840ddfce10e6; full New York and UTC 544/544, CI51746551422 Node22/24 success, Pages51746892980 build/deploy/report success, 16 exact public paths. 360 stored/359 distinct,49 listed/52 stored dishes,749 active pairing suggestions,48 independent tasting references (20 Whiskey),25 original sheets/237 lines,44 verified hashes. Catalog copies byte-identical; 718 prior relationships preserved. Three stale aggregate integration fixtures verified against 31 new links (Maker’s Mark comparison additional prime-rib option, filtered dish count16→19, recovered dropdown43→50), all three green; aborted preliminary mixed candidate runs were not counted. Actual 320×568 CSS viewport with 200% root text: Fried Oyster Poboy lookup1 dish/4 choices (2 wines,1 beer,1 water), Lunch/Dinner, Study pairings4; results zero layout issues/short targets. Hanger Steak5 choices/Water1; selected S.Pellegrino evidence exactly 2 links, combined reference/guidance roles, dish-specific accessible labels, zero issues/short targets. Additional references48; Rooibos finish1 Glenlivet12; direct note finish first then texture/aroma; Back preserved query/selection, zero layout issues/short targets. **Follow-up found:** active pairing practice expanded editorial evidence has 17px-high inline links (3 visible in one tested card), although the profile evidence target is fine. No layout overflow; address practice scope and remeasure. No physical iPhone, VoiceOver, native touch, installed disconnection or restaurant bottle verification.
+
+
+## Deployed cycle 184 · concise editorial evidence
 A shared source appears once with all its evidence roles and dish-specific accessible label, whether in profile or practice.
 
 
-## Candidate cycle 183 · seven additional main dishes and tailored pairing suggestions
+## Deployed cycle 183 · seven additional main dishes and tailored pairing suggestions
 New separate profiles for Hanger Steak, Cajun Tomahawk, four Po’ Boys, and fried chicken sandwich. 31 source-qualified drink suggestions including wine, beer, nonalcoholic options and whiskey for beef dishes, retaining prior relationships, exact venue-listed preparation choices and evidence.
 
 
-## Candidate cycle 182 · lunch and dessert service coverage
+## Deployed cycle 182 · lunch and dessert service coverage
 17 existing records now reflect the currently retrieved lunch/dinner listing rather than Dinner-only, including four existing desserts. No change to original drink pairings or menu preparation facts.
 
 
-## Candidate cycle 181 · retain a compatible paused additional-reference round when sources are added
+## Deployed cycle 181 · retain a compatible paused additional-reference round when sources are added
 A compatible existing practice round can recover its current card and queued reviews after genuinely additive reference releases, with new cards appended exactly once. Unrelated filters, changed reference notes and corrupted keys do not migrate. Existing same-tab checkpoint stores only public IDs, positions and compact scope signature.
 
 
-## Candidate cycle 180 · show the chosen review stage first in a profile
+## Deployed cycle 180 · show the chosen review stage first in a profile
 Opening a tasting-stage match puts that stage first in the full source note, with all other notes and source details still visible; ordinary profile order does not change.
 
 
-## Candidate cycle 179 · agave and amaro sample observations
+## Deployed cycle 179 · agave and amaro sample observations
 Exact dated independent notes for Del Maguey Chichicapa and explicitly Clásico-only Vida, Casamigos Reposado/Añejo, Fernet-Branca. Distinct sample texture and finish, with source dates and strength separated from existing profile facts. No primary catalog edit.
 
 

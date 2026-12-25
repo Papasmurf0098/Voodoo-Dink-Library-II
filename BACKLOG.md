@@ -1,10 +1,10 @@
 # Voodoo Dink Library · improvement backlog
 
-## Next practical candidates after local rounds 179–184
-- Finish full local verification and deploy a single exact candidate after CI. Verify selected source note, practice recovery, new food coverage and shared evidence links. Main remains 178 until Pages confirms the candidate.
-- Location menu: inspect any remaining omitted brunch mains against exact venue-listed components; preserve legacy dish IDs, prior relationships and separately sourced editorial suggestions. Do not guess seasonal stock or ingredients.
-- Review genuine menu updates for new listed dishes/drinks, only from the location-linked venue reference; no stock/recipe speculation or full audit restart.
-- Assess practical service workflows and source gaps not already resolved. Add only independently useful feature or correction; e.g. cache public reference ID metadata by immutable catalog array if repeated pause validation is measurable. Preserve stage and evidence scope, study data and old direct routes.
+## Next practical candidates after live rounds 179–184
+
+- **Observed 320×568 / 200% QA defect:** pairing study expanded evidence links are inline 17px-high, unlike full profile. Candidate185 implements min44px links and relative text; after publication measure before/after in the fixture and confirm layout/recovery.
+- Dec25 venue-linked menu confirms seven omitted standalone brunch mains (Bayou Breakfast Slam, Avocado Toast, Baked Eggs Sardou, Voodoo Brunch Burger, Banana French Toast Sticks, Crawfish Benedict, Bacon Benedict). Existing four brunch records retained. Recheck exact names, components and common Benedict side choices; do not treat optional bacon as standard. Source https://voodoobayou.com/menu/. Add restaurant pairings only after separately confirming suitable drink/house recipe and general rationale; preserve existing sources. For those dishes, compare only exact venue-listed components; preserve IDs, old links and source-separated editorial suggestions. No seasonal stock/ingredient guessing.
+- Continue high-value service workflow, research gap, reliability or accessibility work without restarting full review or duplicating existing functionality.
 
 ## Next source opportunities (verified source identity; implemented in local candidate 179)
 The five direct 2025/2026 reviewer pages below identify exact present profiles or explicitly conditional standard reference. No reuse of previous source, no venue taste or proof assumption.

@@ -4,13 +4,9 @@
 
 A tasting and service reference for Voodoo Bayou, Palm Beach Gardens. 360 stored beverage records (359 distinct profiles), 49 active menu dishes, 749 editorial drink/dish suggestions, and 25 readable original training sheets containing 237 exact transcribed source lines. Menu listings and producer references are educational records, not confirmation of current stock, actual pours, recipes, vintages, or allergy status.
 
-## Development candidate
+## Current release
 
-Rounds 179–184: five additional exact agave/amaro tasting samples (48 total), 17 corrected lunch/dinner service labels, seven previously omitted location-listed dishes, 31 source-qualified editorial suggestions, stage-first profile notes, compatible paused practice recovery, and consolidated shared evidence links. Publication and full validation are tracked separately below.
-
-## Current live release
-
-178 development rounds deployed through [PR #65](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/65); 533 tests locally, UTC and New York, Node 22/24 CI, 15 exact public assets. Nine counted flavor filters distinguish primary sensory notes, including 71 documented sweet-note and 22 dry-impression profiles (not measured sugar). Forty-three scoped independent tasting references (20 Whiskey) can be browsed from Refine. Select all additional reviews, aroma, palate/texture, or finish for exact word matches, source-aware recall and comparison; narrow empty selections can widen to all review stages without dropping the filters. Primary tasting and flavor counts remain distinct. Compare can search exact dish suggestions with independent dish selection and one-tap reciprocal pairing navigation; original recipe practice preserves exact lines and return context. Native iPhone and VoiceOver remain unverified. See [NEXT_SESSION.md](NEXT_SESSION.md).
+184 development rounds deployed through [PR #66](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/66); 544 tests in New York and UTC, Node 22/24 CI, 16 exact public assets. The library covers 49 active dishes and 749 editorial suggestions. Nine counted flavor filters distinguish primary sensory notes (not measured sugar); 48 independently scoped tasting references (20 Whiskey) are browsable from Refine. Select all references, aroma, palate/texture or finish for exact word matches, relevant-stage-first profile/comparison and source-aware recall. Compatible paused tasting rounds preserve old cards and append new references. Original training sources and menu profiles remain separate. Native iPhone, VoiceOver, installed disconnect and actual venue bottle identity remain unverified. See [NEXT_SESSION.md](NEXT_SESSION.md).
 
 ## Find, compare and study
 

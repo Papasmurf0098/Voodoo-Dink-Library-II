@@ -939,6 +939,12 @@ body { background-color: var(--obsidian); }
 #compareIngredientRow .compare-menu-warning a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; overflow-wrap: anywhere; }
 .profile-scroll .source-links a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; overflow-wrap: anywhere; }
 .profile-scroll .source-links li { padding: 4px 0; }
+/* Editorial citations inside practice use the same generous touch height,
+   while their smaller reading area needs full-width wrapping at large text. */
+.study-answer .pairing-editorial-evidence .source-links a { display: flex; align-items: center; min-height: 44px; max-width: 100%; overflow-wrap: anywhere; font-size: .875rem; line-height: 1.4; }
+.study-answer .pairing-editorial-evidence .source-links li { padding: 4px 0; }
+.study-answer .pairing-editorial-evidence summary, .study-answer .pairing-editorial-evidence p { font-size: .875rem; line-height: 1.4; }
+
 
 .menu-section-browse { display:flex; flex-wrap:wrap; gap:6px; min-width:0; }
 .menu-section-browse button { min-width:0; flex:1 1 100px; padding:6px; min-height:44px; line-height:1.25; overflow-wrap:anywhere; border:1px solid var(--line); border-radius:8px; }

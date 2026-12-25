@@ -305,3 +305,11 @@ test('long tasting and training selector options cannot force the result bar bey
   const probe=readFileSync(new URL('./browser/layout-probe.mjs',import.meta.url),'utf8');
   assert.match(probe,/['"]\.training-field-control['"]/);
 });
+
+test('pairing practice evidence links use full-height wrapping targets and scaled readable source text',()=>{
+  const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+  // Live 320×568 at 200%: the same links had 17px hit heights in
+  // study while their full-profile counterparts were already 44px.
+  assert.match(css,/\.study-answer \.pairing-editorial-evidence \.source-links a\s*\{[^}]*display:\s*flex[^}]*min-height:\s*44px[^}]*max-width:\s*100%[^}]*overflow-wrap:\s*anywhere[^}]*font-size:\s*\.875rem/);
+  assert.match(css,/\.study-answer \.pairing-editorial-evidence \.source-links li\s*\{[^}]*padding:\s*4px 0/);
+});
