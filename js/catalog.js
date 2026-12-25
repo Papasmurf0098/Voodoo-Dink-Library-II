@@ -586,6 +586,7 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
   const stage = tasting&&TASTING_SEARCH_SCOPES.includes(state.tastingStage)?state.tastingStage:'';
   const countStages=tasting&&navigationCounts?.tastingStages;
   const matchesWords=tokens=>Boolean(tokens?.length)&&terms.every(term=>tokens.some(token=>token.startsWith(term)));
+  if(navigationCounts)navigationCounts.additionalReferenceCount=0;
   const field = state.trainingOnly && Object.hasOwn(TRAINING_FIELDS,state.trainingField) ? state.trainingField : '';
   const add = (map,key) => map.set(key,(map.get(key)||0)+1);
   // Unrestricted counts within the chosen search corpus let empty-state
@@ -602,7 +603,8 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
       recovery.currentProfiles++;
       if (inCorpus) recovery.current++;
     }
-    if (!inCorpus && (!countStages||(!entry._tastingTokens?.length&&!entry._tastingStageTokens?.[ADDITIONAL_TASTING_SCOPE]?.length))) return false;
+    const matchesAdditional=Boolean(navigationCounts&&matchesWords(entry._tastingStageTokens?.[ADDITIONAL_TASTING_SCOPE]));
+    if (!inCorpus && !matchesAdditional && (!countStages||(!entry._tastingTokens?.length&&!entry._tastingStageTokens?.[ADDITIONAL_TASTING_SCOPE]?.length))) return false;
     const familyMatches = state.family === 'All' || entry.family === state.family;
     const categoryMatches = state.category === 'All' || entry.category === canonicalCategory(state.family,state.category);
     if (!navigationCounts && (!familyMatches || !categoryMatches)) return false;
@@ -625,6 +627,11 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
     // Strength options predict the active selection ignoring just strength.
     // Ineligible strength still cannot enter dish or tasting-stage counts.
     if(!strengthMatches&&(!navigationCounts?.strengths||!familyMatches||!categoryMatches||!dishMatches))return false;
+    // Predict an explicit switch to independent references without applying
+    // the previous search corpus. All other selected filters remain intact.
+    if(matchesAdditional&&familyMatches&&categoryMatches&&dishMatches&&strengthMatches&&sectionMatches&&flavorMatches)
+      navigationCounts.additionalReferenceCount++;
+    if(!inCorpus&&!countStages)return false;
     // Separate name results obey all current recipe filters but not the
     // original text query; never add them to the ordinary profile counts.
     if(navigationCounts?.supplementalCandidates?.get(entry.id)?.some(row=>!state.trainingOnly||(row.trainingLine&&(!field||row.trainingField===field)))&&familyMatches&&categoryMatches&&dishMatches&&strengthMatches&&sectionMatches&&flavorMatches&&

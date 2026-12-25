@@ -1,10 +1,16 @@
 # Voodoo Dink Library · improvement backlog
 
-## Candidate 201–203 · implemented, full validation pending
+## Candidate 207 · implemented, verify
+- Existing primary tasting view leads with palate by default or intentionally selected positive stage with all other fields and evidence scope retained. Verify actual stage order and narrow layout on live build.
+
+## Candidate 204–206 · implemented, full verification pending
+- Exact count on existing Refine checkbox, explicit review corpus/stage name and placeholder, no stale count during debounce; verify actual narrow UI and current source counts rather than adding another control.
+
+## Deployed 201–203
 - First five contemporary beer reviews and safe additive recovery through five waves, larger measured direct source citation targets. Verify public wine/beer scope, narrow simulated standard and doubled text in profile, comparison, and practice.
 - Any further improvement should address an independently observed service/navigation gap or credible exact sample coverage. Avoid obsolete beer archives or broad unsupported suggestions.
 
-## Candidate 199–200 · implemented, test and publish
+## Deployed 199–200
 - Five exact independent wine samples now appear in existing additional review, stage comparison and practice; all old sources and checkpoint cards remain intact. Verify with full suite and public deployment, then review actual wine UI.
 - Next: identify further source-backed wine or beer gaps without adding mandatory menu/control, and inspect practical search and service friction. Far Niente wine identity requires exact label before new reference.
 

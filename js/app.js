@@ -430,7 +430,7 @@ function renderShell() {
             <label class="switch-row"><input id="pairingsOnly" type="checkbox" /> <span>Has pairings</span></label>
             <label class="switch-row"><input id="caveatsOnly" type="checkbox" /> <span>Has caveats</span></label>
             <label class="switch-row"><input id="trainingOnly" type="checkbox" /> <span>Search original training sheets</span></label>
-            <label class="switch-row"><input id="additionalTastingOnly" type="checkbox" /> <span>Additional tasting references</span></label>
+            <label class="switch-row"><input id="additionalTastingOnly" type="checkbox" /> <span id="additionalTastingLabel">Additional tasting references</span></label>
           </div>
           <div class="filter-group"><label class="filter-label" for="menuSelect">Menu status</label><select id="menuSelect" class="select-control"><option value="">All records</option><option value="listed">Menu listed</option><option value="not-found">Not found on menu</option></select></div>
           <div class="filter-group" id="menuSectionFilter"><label class="filter-label" for="menuSectionSelect">Cocktail menu section</label><select id="menuSectionSelect" class="select-control" aria-describedby="menuSectionScope"><option value="">Any menu section</option>${Object.entries(COCKTAIL_MENU_SECTIONS).map(([key,label])=>`<option value="${key}">${escapeHtml(label)}</option>`).join('')}</select><small id="menuSectionScope" class="menu-section-scope">Dated menu sections, not current hours or stock.</small></div>
@@ -576,6 +576,10 @@ function bindEvents() {
   const commitSearch = (event) => {
     cancelSearch();
     state.query = event.target.value;
+    // Do not advertise the previous query's prospective result count during
+    // the short interval before the new query renders.
+    const prospectiveLabel=document.querySelector('#additionalTastingLabel');
+    if(prospectiveLabel&&!additionalTastingSelected())prospectiveLabel.textContent='Additional tasting references';
     searchTimer = setTimeout(() => {
       searchTimer = null;
       state.visible = PAGE_STEP;
@@ -1329,9 +1333,14 @@ function renderLibrary() {
     if(option.textContent!==text)option.textContent=text;
   }
   elements.trainingOnly.checked=state.trainingOnly;
-  document.querySelector('#additionalTastingOnly').checked=additionalTastingSelected();
-  elements.searchInput.placeholder = state.trainingOnly ? 'Search original training sheets…' : state.ingredientsOnly ? 'Recorded ingredient words…' : state.tastingOnly ? 'Recorded tasting words…' : 'Drink, flavor, or dish…';
-  elements.searchInput.setAttribute('aria-label',state.trainingOnly ? 'Search original training sheets' : state.ingredientsOnly ? 'Search recorded ingredient references' : state.tastingOnly ? 'Search recorded tasting notes' : 'Search the drink library');
+  const additionalSelected=additionalTastingSelected();
+  document.querySelector('#additionalTastingOnly').checked=additionalSelected;
+  const additionalLabel=document.querySelector('#additionalTastingLabel');
+  const countLabel='Additional tasting references'+(!additionalSelected&&!state.pendingDish?' ('+(navigationCounts.additionalReferenceCount||0)+')':'');
+  if(additionalLabel.textContent!==countLabel)additionalLabel.textContent=countLabel;
+  const reviewStage=additionalSelected&&state.tastingStage!==ADDITIONAL_TASTING_SCOPE?state.tastingStage.slice('Additional '.length):'';
+  elements.searchInput.placeholder = state.trainingOnly ? 'Search original training sheets…' : state.ingredientsOnly ? 'Recorded ingredient words…' : additionalSelected ? (reviewStage?'Additional '+reviewStage+' words…':'Independent tasting words…') : state.tastingOnly ? 'Recorded tasting words…' : 'Drink, flavor, or dish…';
+  elements.searchInput.setAttribute('aria-label',state.trainingOnly ? 'Search original training sheets' : state.ingredientsOnly ? 'Search recorded ingredient references' : additionalSelected ? (reviewStage?'Search additional '+reviewStage+' notes':'Search additional tasting references') : state.tastingOnly ? 'Search recorded tasting notes' : 'Search the drink library');
   const ingredientControl=document.querySelector('#ingredientSearchControl');
   ingredientControl.hidden=state.trainingOnly||(!state.ingredientsOnly&&!state.tastingOnly&&!normalizeText(state.query));
   const ingredientButton=ingredientControl.querySelector('[data-action="ingredient-search"]');
@@ -3486,16 +3495,22 @@ function tastingMarkup(entry) {
   if (!aroma.length && !flavor.length && !entry.tasting?.body && !entry.tasting?.finish) return '';
   const context=tastingEvidenceContext(entry);
   const label=stage=>context?.kind==='context'?'Recorded '+stage.toLowerCase()+' context':stage;
+  const stage=state.tastingOnly&&!additionalTastingSelected()&&['Palate','Aroma','Body','Finish'].includes(state.tastingStage)&&tastingMatchLines(entry,'',state.tastingStage).length?state.tastingStage:'';
+  const noteRows={Palate:flavor.length?noteGroup(label('Palate'),flavor,'Palate'):'',Aroma:aroma.length?noteGroup(label('Aroma'),aroma,'Aroma'):''};
+  const proseRows={
+    Body:entry.tasting?.body?`<div data-primary-tasting-stage="Body"><small>${label('Body')}</small><p>${escapeHtml(entry.tasting.body)}</p></div>`:'',
+    Finish:entry.tasting?.finish?`<div data-primary-tasting-stage="Finish"><small>${label('Finish')}</small><p>${escapeHtml(entry.tasting.finish)}</p></div>`:'',
+  };
+  const noteOrder=stage==='Aroma'?['Aroma','Palate']:['Palate','Aroma'];
+  const notes=noteOrder.map(key=>noteRows[key]).join('');
+  const proseOrder=stage==='Finish'?['Finish','Body']:['Body','Finish'];
+  const prose=`<div class="tasting-prose">${proseOrder.map(key=>proseRows[key]).join('')}</div>`;
   return `
     <section class="content-section tasting-section" id="profileTasting" tabindex="-1" aria-labelledby="profileTastingTitle">
       <div class="section-heading"><span>01</span><h2 id="profileTastingTitle">Tasting profile</h2></div>
       ${tastingEvidenceScopeMarkup(context)}
-      ${aroma.length ? noteGroup(label('Aroma'), aroma) : ''}
-      ${flavor.length ? noteGroup(label('Palate'), flavor) : ''}
-      <div class="tasting-prose">
-        ${entry.tasting?.body ? `<div><small>${label('Body')}</small><p>${escapeHtml(entry.tasting.body)}</p></div>` : ''}
-        ${entry.tasting?.finish ? `<div><small>${label('Finish')}</small><p>${escapeHtml(entry.tasting.finish)}</p></div>` : ''}
-      </div>
+      ${stage?`<p class="service-scope tasting-stage-order">${escapeHtml(stage)} first; all recorded stages remain below.</p>`:''}
+      ${['Body','Finish'].includes(stage)?prose+notes:notes+prose}
       ${independentTastingMarkup(entry)}
     </section>`;
 }
@@ -3573,8 +3588,8 @@ function trainingReferenceMarkup(entry,sheet,linkProducts=false) {
     <a class="training-source-link" href="${escapeAttribute(sheet.href)}" target="_blank" rel="noopener noreferrer">Open original source PDF ↗</a>`;
 }
 
-function noteGroup(label, notes) {
-  return `<div class="note-group"><small>${label}</small><div>${notes.map((note) => `<span>${escapeHtml(note)}</span>`).join('')}</div></div>`;
+function noteGroup(label, notes, stage='') {
+  return `<div class="note-group"${stage?' data-primary-tasting-stage="'+escapeAttribute(stage)+'"':''}><small>${label}</small><div>${notes.map((note) => `<span>${escapeHtml(note)}</span>`).join('')}</div></div>`;
 }
 
 function editorialPairingEvidence(pair) {
