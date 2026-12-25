@@ -2329,6 +2329,18 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
     if(productNoteTarget?.isConnected){
       productNoteTarget.scrollIntoView?.({block:'start',behavior:'instant'});
       productNoteTarget.focus({preventScroll:true});
+      // Modal opening can defer focus in a rendering engine even when the
+      // exact note is visible and scrolled. Recover only an unclaimed focus;
+      // never move a reader who has already focused another control.
+      const canRetry=()=>state.selectedId===id&&productNoteTarget.isConnected&&!closingProfile&&!profileBackPending&&
+        elements.profileLayer.classList.contains('is-open')&&document.activeElement===document.body;
+      if(canRetry())requestAnimationFrame(()=>{
+        if(!canRetry())return;
+        productNoteTarget.focus({preventScroll:true});
+        if(canRetry())setTimeout(()=>{
+          if(canRetry())productNoteTarget.focus({preventScroll:true});
+        },300);
+      });
     } else if(pairingTarget?.isConnected){
       pairingTarget.scrollIntoView?.({block:'start',behavior:'instant'});
       pairingTarget.focus({preventScroll:true});
