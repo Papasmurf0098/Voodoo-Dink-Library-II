@@ -80,7 +80,7 @@ test('responsive fixture offers short and tall viewports and reports remaining r
   const html=readFileSync(new URL('./browser/layout.html',import.meta.url),'utf8');
   assert.match(html,/id="viewportHeight"/);
   assert.match(html,/frame\.style\.height=value\+'px'/);
-  assert.match(html,/layout-probe\.mjs\?v=7/);
+  assert.match(html,/layout-probe\.mjs\?v=8/);
   const probe=readFileSync(new URL('./browser/layout-probe.mjs',import.meta.url),'utf8');
   assert.match(probe,/viewportHeight:\s*win\.innerHeight/);
   assert.match(probe,/readerHeight/);
@@ -358,4 +358,12 @@ test('comparison share and clear have wrapping 44px targets and a scalable manua
  assert.match(css,/\.compare-output-actions\s*\{[^}]*flex-wrap:\s*wrap[^}]*max-width:\s*100%/);
  assert.match(css,/\.compare-output-actions \.text-button\s*\{[^}]*min-height:\s*44px[^}]*max-width:\s*100%[^}]*white-space:\s*normal/);
  assert.match(css,/\.share-link label\s*\{[^}]*font-size:\s*\.8125rem/);
+});
+
+test('palate exploration disclosure and choices have scalable wrapping full-size targets and probe coverage',()=>{
+ const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+ const probe=readFileSync(new URL('./browser/layout-probe.mjs',import.meta.url),'utf8');
+ assert.match(css,/\.palate-exploration > summary\s*\{[^}]*min-height:\s*44px[^}]*overflow-wrap:\s*anywhere/);
+ assert.match(css,/\.palate-exploration__choices > button\s*\{[^}]*min-height:\s*44px[^}]*flex-wrap:\s*wrap[^}]*font-size:\s*\.875rem[^}]*overflow-wrap:\s*anywhere/);
+ assert.match(probe,/'\.palate-exploration','\.palate-exploration__choices'/);
 });
