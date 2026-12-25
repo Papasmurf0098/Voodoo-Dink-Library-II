@@ -49,6 +49,121 @@ export function reviewStatusLabel(status) {
 // they do not establish the current formulation or venue pour. No generic
 // brand or other expression may inherit the notes.
 const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
+  "chivas-regal-12-year": {
+    "family": "Whiskey",
+    "name": "Chivas Regal 12 Year",
+    "sampleYear": "2026",
+    "dateLabel": "June 18, 2026 tasting · standard 12-Year blend, 40% reference sample",
+    "checkedAt": "2026-12-25",
+    "sourceName": "Beverage Testing Institute",
+    "sourceUrl": "https://www.tastings.com/Spirits-Review/Chivas-Regal-Blended-Scotch-Whisky-Aged-12-Years-Scotland-07-03-2026.aspx?Id=WS",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Fairly dry, medium body; honeyed cereal, nut shells, yeasty soda bread and chalky notes."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Soda bread with a yeast note, nuts, chalk and grain sweetness."
+      },
+      {
+        "stage": "Finish",
+        "line": "Warming, medium-long; nut-topped iced pound cake and cappuccino-style ice cream."
+      }
+    ]
+  },
+  "redbreast-15-year": {
+    "family": "Whiskey",
+    "name": "Redbreast 15 Year",
+    "sampleYear": "2026",
+    "dateLabel": "June 23, 2026 tasting · standard 15-Year single pot still, 46% reference sample",
+    "checkedAt": "2026-12-25",
+    "sourceName": "Beverage Testing Institute",
+    "sourceUrl": "https://www.tastings.com/Spirits-Review/Redbreast-15-Year-Old-Single-Pot-Still-Irish-Whiskey-Ireland-92-Proof-700-ml-07-02-2026.aspx",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Moderately sweet, medium body; maple pancakes, caramel cake, banana loaf with honey butter and a dried-meat note."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Maple over buckwheat pancakes, caramel cake, honey-buttered banana bread and savory dried meat."
+      },
+      {
+        "stage": "Finish",
+        "line": "Warming, with custard, cereal muffin, cocoa with mint and apple blossom."
+      }
+    ]
+  },
+  "jameson-caskmates-ipa-edition": {
+    "family": "Whiskey",
+    "name": "Jameson Caskmates IPA Edition",
+    "sampleYear": "2026",
+    "dateLabel": "May 29, 2026 tasting · IPA Edition, 40% reference sample, not Stout Edition",
+    "checkedAt": "2026-12-25",
+    "sourceName": "Beverage Testing Institute",
+    "sourceUrl": "https://www.tastings.com/Spirits-Review/Jameson-Caskmates-IPA-Edition-Irish-Blended-Whiskey-Ireland-700-ml-07-02-2026.aspx",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Medium-to-full body; cedar, walnut, buttery warmth and mango."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Spicy wood, apple peel, purple flowers and ginger."
+      },
+      {
+        "stage": "Finish",
+        "line": "Medium-long; cedarwood, walnuts, warm butter and mango."
+      }
+    ]
+  },
+  "monkey-shoulder": {
+    "family": "Whiskey",
+    "name": "Monkey Shoulder",
+    "sampleYear": "2025",
+    "dateLabel": "2025 IWSC judged sample · standard blended malt, 40%, 700 mL; tasting date and batch unstated",
+    "checkedAt": "2026-12-25",
+    "sourceName": "International Wine & Spirit Competition",
+    "sourceUrl": "https://iwsc.net/results/detail/164291/monkey-shoulder-blended-malt-scotch-whisky",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Bright fruit with a gentle warming quality."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Fresh pineapple, tropical fruit character and a little spice."
+      },
+      {
+        "stage": "Finish",
+        "line": "Moderate length, creamy character with a little malt."
+      }
+    ]
+  },
+  "lagavulin-16-year": {
+    "family": "Whiskey",
+    "name": "Lagavulin 16 Year",
+    "sampleYear": "2026",
+    "dateLabel": "2026 IWSC judged sample · 16-Year Islay single malt, 43%, 700 mL; tasting date and batch unstated",
+    "checkedAt": "2026-12-25",
+    "sourceName": "International Wine & Spirit Competition",
+    "sourceUrl": "https://iwsc.net/results/detail/172060/lagavulin-16-yo-single-malt-scotch-whisky",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Orange sweetness, bacon-like smoke, nut tones and spice."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Black tea and toasted oats."
+      },
+      {
+        "stage": "Finish",
+        "line": "Lingering brown sugar sweetness alongside softer peat."
+      }
+    ]
+  },
   "suntory-toki": {
     "family": "Whiskey",
     "name": "Suntory Toki",
