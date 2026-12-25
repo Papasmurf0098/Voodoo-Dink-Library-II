@@ -70,7 +70,7 @@ test('responsive fixture offers short and tall viewports and reports remaining r
   const html=readFileSync(new URL('./browser/layout.html',import.meta.url),'utf8');
   assert.match(html,/id="viewportHeight"/);
   assert.match(html,/frame\.style\.height=value\+'px'/);
-  assert.match(html,/layout-probe\.mjs\?v=2/);
+  assert.match(html,/layout-probe\.mjs\?v=3/);
   const probe=readFileSync(new URL('./browser/layout-probe.mjs',import.meta.url),'utf8');
   assert.match(probe,/viewportHeight:\s*win\.innerHeight/);
   assert.match(probe,/readerHeight/);
@@ -111,4 +111,30 @@ test('measured warning and profile evidence hyperlinks have full-height touch ta
   assert.match(css,/#compareIngredientRow \.compare-menu-warning a\s*\{[^}]*display:\s*inline-flex[^}]*min-height:\s*44px[^}]*overflow-wrap:\s*anywhere/);
   assert.match(css,/\.profile-scroll \.source-links a\s*\{[^}]*display:\s*inline-flex[^}]*min-height:\s*44px[^}]*overflow-wrap:\s*anywhere/);
   assert.match(css,/\.profile-scroll \.source-links li\s*\{[^}]*padding:\s*4px 0/);
+});
+
+test('the two measured footer links have a full-height target, and native filter glyphs do not shrink',()=>{
+  const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+  assert.match(css,/\.library-footer a\s*\{[^}]*min-height:\s*44px/);
+  assert.match(css,/\.switch-row input\[type="checkbox"\]\s*\{[^}]*flex-shrink:\s*0/);
+});
+
+test('geometry probe preserves raw short counts and distinguishes labelled and genuinely short targets',async()=>{
+  const {JSDOM}=await import('jsdom');
+  const {measureLayout}=await import('./browser/layout-probe.mjs');
+  const dom=new JSDOM('<main id="catalogDeck"><label id="large"><input id="covered" type="checkbox">Label</label><label id="small"><input id="uncovered" type="radio">Small</label><input id="hidden-label-input" type="checkbox"><label for="hidden-label-input" id="hidden-label" hidden>Hidden</label><button id="short">Short</button><button id="thin">Thin</button><button id="full">Full</button></main>');
+  try{
+    const doc=dom.window.document;
+    const rect=(width,height)=>({width,height,left:0,right:width,top:0,bottom:height});
+    for(const [id,width,height] of [['large',215,44],['covered',17,17],['small',150,30],['uncovered',17,17],['hidden-label-input',17,17],['hidden-label',215,44],['short',100,32],['thin',25,44],['full',44,44]]){
+      const el=doc.getElementById(id);
+      el.getBoundingClientRect=()=>rect(width,height);el.getClientRects=()=>[rect(width,height)];
+    }
+    const measurement=measureLayout({contentDocument:doc,contentWindow:dom.window});
+    assert.equal(measurement.shortControlCount,4);
+    assert.equal(measurement.labelCoveredControlCount,1);
+    assert.deepEqual(measurement.labelCoveredControls.map(x=>[x.control,x.labelWidth,x.labelHeight]),[['covered',215,44]]);
+    assert.deepEqual(measurement.effectiveShortTargets.map(x=>x.control),['uncovered','hidden-label-input','short','thin']);
+    assert.equal(measurement.effectiveShortTargetCount,4);
+  }finally{dom.window.close();}
 });

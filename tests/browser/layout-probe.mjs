@@ -38,15 +38,30 @@ export function measureLayout(frame){
   const boxes=CONTAINERS.flatMap(selector=>[...doc.querySelectorAll(selector)].filter(visible).slice(0,8).map(el=>read(el,selector)));
   const controls=[...doc.querySelectorAll('button,select,input,summary,a[href]')].filter(el=>visible(el)
     && !el.closest('.family-rack__tabs,.breadcrumbs,.rolodex-card:not([data-offset="0"]),.skip-link'));
-  const shortControls=controls.map(el=>{
+  const measured=controls.map(el=>{
     const rect=el.getBoundingClientRect();
-    return {control:el.id||el.dataset.action||el.className||el.tagName,height:Math.round(rect.height),width:Math.round(rect.width)};
-  }).filter(x=>x.height>0&&x.height<44&&x.width>0);
+    const info={control:el.id||el.dataset.action||el.className||el.tagName,height:Math.round(rect.height),width:Math.round(rect.width)};
+    return {el,info};
+  });
+  // Keep the historical raw height metric; separately describe effective
+  // hit targets, including width and a visibly associated native label.
+  const shortControls=measured.map(({info})=>info).filter(x=>x.height>0&&x.height<44&&x.width>0);
+  const labelCoveredControls=[],effectiveShortTargets=[];
+  for(const {el,info} of measured){
+    if(info.height<=0||info.width<=0||(info.height>=44&&info.width>=44))continue;
+    const label=el.matches('input[type="checkbox"],input[type="radio"]')
+      ? [...(el.labels||[])].filter(visible).map(label=>label.getBoundingClientRect())
+        .find(rect=>Math.round(rect.height)>=44&&Math.round(rect.width)>=44):null;
+    if(label)labelCoveredControls.push({...info,labelHeight:Math.round(label.height),labelWidth:Math.round(label.width)});
+    else effectiveShortTargets.push(info);
+  }
   const title=doc.querySelector('#profileTitle'),titleStyle=title?win.getComputedStyle(title):null;
   const titleMetrics=title&&visible(title)?{fontSize:titleStyle.fontSize,lineHeight:titleStyle.lineHeight,height:Math.round(title.getBoundingClientRect().height)}:null;
   const reader=doc.querySelector('.profile-scroll');
   const readerHeight=reader&&visible(reader)?reader.clientHeight:null;
   return {ready:true,viewport,viewportHeight:win.innerHeight,documentWidth,titleMetrics,readerHeight,documentScrollWidth:doc.documentElement.scrollWidth,
     bodyScrollWidth:doc.body.scrollWidth,containerCount:boxes.length,issues:boxes.filter(x=>x.issue),
-    shortControlCount:shortControls.length,shortControls:shortControls.slice(0,15),boxes};
+    shortControlCount:shortControls.length,shortControls:shortControls.slice(0,15),
+    labelCoveredControlCount:labelCoveredControls.length,labelCoveredControls:labelCoveredControls.slice(0,15),
+    effectiveShortTargetCount:effectiveShortTargets.length,effectiveShortTargets:effectiveShortTargets.slice(0,15),boxes};
 }

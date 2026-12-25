@@ -97,6 +97,7 @@ h1,h2,h3,p { margin-top: 0; }
 .filter-group--toggles { align-self: end; }
 .switch-row { display: flex; align-items: center; gap: 8px; min-height: 32px; font-size: 14px; cursor: pointer; }
 input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--green); }
+.switch-row input[type="checkbox"] { flex-shrink: 0; }
 .segmented-control { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
 .segmented-control button { padding: 7px 12px; font-size: 13px; }
 .segmented-control .is-active { background: #71449d; }
@@ -139,7 +140,7 @@ body[data-density="compact"] .catalog-card__preview { display: -webkit-box; -web
 .end-mark span { font: italic 27px var(--serif); color: var(--gold); }
 .end-mark small { font-size: 12px; }
 .library-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 20px; padding: 24px 0; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
-.library-footer a { display: inline-flex; align-items: center; min-height: 32px; }
+.library-footer a { display: inline-flex; align-items: center; min-height: 44px; }
 .library-footer span { align-self: center; }
 .library-footer [data-action="offline-check"],[data-action="offline-repair"] { min-height: 44px; }
 [data-action="offline-repair"][hidden] { display: none; }
@@ -869,6 +870,7 @@ body { background-color: var(--obsidian); }
 #compareIngredientRow .compare-columns > div { min-width: 0; overflow-wrap: anywhere; }
 .compare-ingredient-list { padding-left: 1.125rem; margin: 0; font-size: .875rem; color: var(--ink); line-height: 1.45; }
 .compare-ingredient-list li + li { margin-top: 4px; }
+.compare-shared-wording { font-size: .75rem; color: var(--green); font-weight: 600; overflow-wrap: anywhere; }
 #compareIngredientRow .compare-menu-warning { margin-top: 8px; font-size: .8125rem; color: var(--muted); }
 
 /* Source-build comparison is optional and keeps the two exact pages separate. */

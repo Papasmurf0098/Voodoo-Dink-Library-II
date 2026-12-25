@@ -2818,14 +2818,25 @@ function comparisonRowMarkup([label,get,id],entries) {
   return `<div class="compare-row"${id ? ` id="${id}"` : ''}><h4>${escapeHtml(label)}</h4><div class="compare-columns">${entries.map(entry=>`<p><span class="comparison-sr">${escapeHtml(entry.name)}: </span>${escapeHtml(get(entry))}</p>`).join('')}</div></div>`;
 }
 
+// Mark only literal source text shared within the same field. Never infer
+// equivalent products, quantities, recipes or absent ingredients from a list.
+function sharedComparisonWording(lists) {
+  const [left=[],right=[]]=lists;
+  const other=new Set(right);
+  return new Set(left.filter(line=>typeof line==='string' && line.trim() && !/^n\/a$/i.test(line.trim()) && other.has(line)));
+}
+function comparisonLineList(lines,shared) {
+  return `<ul class="compare-ingredient-list">${lines.map(line=>`<li><span class="compare-source-line">${escapeHtml(line)}</span>${shared.has(line)?' <span class="compare-shared-wording">Same wording</span>':''}</li>`).join('')}</ul>`;
+}
 function comparisonIngredientMarkup(entries) {
   if(!entries.some(entry=>entry.ingredients?.length))return '';
+  const shared=sharedComparisonWording(entries.map(entry=>entry.ingredients||[]));
   return `<div class="compare-row" id="compareIngredientRow"><h4>Recorded ingredients</h4>
-    <p class="comparison-hint">Recorded lists may be incomplete or describe different versions. Not allergen verification.</p>
+    <p class="comparison-hint">Recorded lists may be incomplete or describe different versions. Not allergen verification.${shared.size?' Same wording marks exact matching text in both lists, not equivalent recipes or quantities.':''}</p>
     <div class="compare-columns">${entries.map(entry=>{
       const contrast=getRecipeContrast(entry);
       const warning=contrast?.kind==='menu-warning'?`<p class="compare-menu-warning"><strong>Menu warning:</strong> ${escapeHtml(contrast.menu)} Confirm with the venue. <a href="${escapeAttribute(contrast.menuUrl)}" target="_blank" rel="noopener noreferrer">Menu ↗</a></p>`:'';
-      return `<div><span class="comparison-sr">${escapeHtml(entry.name)}: </span>${entry.ingredients?.length?`<ul class="compare-ingredient-list">${entry.ingredients.map(line=>`<li>${escapeHtml(line)}</li>`).join('')}</ul>`:'<p>No ingredient list recorded.</p>'}${warning}</div>`;
+      return `<div><span class="comparison-sr">${escapeHtml(entry.name)}: </span>${entry.ingredients?.length?comparisonLineList(entry.ingredients,shared):'<p>No ingredient list recorded.</p>'}${warning}</div>`;
     }).join('')}</div></div>`;
 }
 
@@ -2847,10 +2858,11 @@ function comparisonTrainingMarkup(entries) {
       ${contrast?`<p>${escapeHtml(contrast.menu)} ${escapeHtml(contrast.confirm)} <a href="${escapeAttribute(contrast.menuUrl)}" target="_blank" rel="noopener noreferrer">Menu ↗</a></p>`:sheet.note?`<p>${escapeHtml(sheet.note)}</p>`:''}
       <a class="training-source-link" href="${escapeAttribute(sheet.href)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escapeAttribute(entry.name)} original training PDF">Original source PDF ↗</a></div>`;
   }).join('');
+  const fields=TRAINING_REFERENCE_FIELDS.map(([key,label])=>({key,label,shared:sharedComparisonWording(sheets.map(sheet=>sheet.text[key]))}));
   return `<details id="compareTraining" class="compare-training"><summary>Compare original training builds</summary>
-    <p class="comparison-hint">These transcriptions are not confirmed current house recipes. Ingredient measures and batch pours are separate; batch preparation may not be included. Confirm current service instructions. Not allergen verification.</p>
+    <p class="comparison-hint">These transcriptions are not confirmed current house recipes. Ingredient measures and batch pours are separate; batch preparation may not be included. Confirm current service instructions. Not allergen verification.${fields.some(field=>field.shared.size)?' Same wording marks exact matching text in the same field on both pages, not equivalent recipes.':''}</p>
     <div class="compare-columns compare-build-sources">${headers}</div>
-    ${TRAINING_REFERENCE_FIELDS.map(([key,label])=>`<section class="compare-build-field" data-build-field="${key}"><h4>${label}</h4><div class="compare-columns">${entries.map((entry,i)=>`<div><span class="comparison-sr">${escapeHtml(entry.name)}: </span><ul class="compare-ingredient-list">${sheets[i].text[key].map(line=>`<li>${escapeHtml(line)}</li>`).join('')}</ul></div>`).join('')}</div></section>`).join('')}
+    ${fields.map(({key,label,shared})=>`<section class="compare-build-field" data-build-field="${key}"><h4>${label}</h4><div class="compare-columns">${entries.map((entry,i)=>`<div><span class="comparison-sr">${escapeHtml(entry.name)}: </span>${comparisonLineList(sheets[i].text[key],shared)}</div>`).join('')}</div></section>`).join('')}
     </details>`;
 }
 

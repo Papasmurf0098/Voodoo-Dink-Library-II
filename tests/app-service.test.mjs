@@ -1838,3 +1838,91 @@ test('exact product-note searches support targeted practice even without matchin
     assert.doesNotMatch(named.$('#studyAnswer').textContent,/Zing Zang/);
   }finally{named.close();}
 });
+
+test('recorded ingredient comparison labels only exact common wording, never ingredient equivalence',async()=>{
+  const catalog=JSON.parse(readFileSync(new URL('data/drinks.json',root),'utf8')).entries;
+  const ui=await mount('?drink=blanche-devereaux-vol-3');
+  try{
+    ui.click('#profileSections > summary');ui.click('[data-profile-section="profileCompare"]');
+    const field=ui.$('#compareSearch');field.value='Blanche Devereaux';field.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    ui.click('[data-compare-id="blanche-devereaux-vol-2"]');
+    const row=ui.$('#compareIngredientRow');
+    assert.match(row.textContent,/Same wording.*exact.*not.*equivalent/is);
+    const columns=row.querySelectorAll('.compare-columns > div');
+    for(const [i,id] of ['blanche-devereaux-vol-3','blanche-devereaux-vol-2'].entries()){
+      const lines=[...columns[i].querySelectorAll('li')];
+      assert.deepEqual(lines.map(li=>li.querySelector('.compare-source-line').textContent),catalog.find(e=>e.id===id).ingredients);
+      assert.deepEqual(lines.filter(li=>li.querySelector('.compare-shared-wording')).map(li=>li.querySelector('.compare-source-line').textContent),['grapefruit','cinnamon']);
+      assert.ok(lines.filter(li=>li.querySelector('.compare-shared-wording')).every(li=>li.querySelector('.compare-shared-wording').textContent==='Same wording'));
+    }
+    assert.match(columns[0].textContent,/Nut Allergy/i);
+    field.value='Casamigos Blanco';field.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    ui.click('[data-compare-id="casamigos-blanco"]');
+    assert.equal(ui.$('#compareIngredientRow .compare-shared-wording'),null);
+    assert.match(ui.$('#compareIngredientRow').textContent,/No ingredient list recorded/);
+    assert.doesNotMatch(ui.$('#compareIngredientRow').textContent,/Same wording/);
+  }finally{ui.close();}
+});
+
+test('recorded wording never merges different case, measures, punctuation or special characters',async()=>{
+  const catalog=JSON.parse(readFileSync(new URL('data/drinks.json',root),'utf8'));
+  const first=['lime','1 oz Lime','Shared <spice>','Shared <spice>','N/A'];
+  const second=['Lime','2 oz Lime','Shared <spice>','N/A'];
+  catalog.entries.find(e=>e.id==='blanche-devereaux-vol-3').ingredients=first;
+  catalog.entries.find(e=>e.id==='blanche-devereaux-vol-2').ingredients=second;
+  const ui=await mount('?drink=blanche-devereaux-vol-3',{fetch:async path=>path.includes('drinks')?new Response(JSON.stringify(catalog)):new Response(readFileSync(new URL(path,root),'utf8'))});
+  try{
+    ui.click('#profileSections > summary');ui.click('[data-profile-section="profileCompare"]');
+    const field=ui.$('#compareSearch');field.value='Blanche Devereaux';field.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    ui.click('[data-compare-id="blanche-devereaux-vol-2"]');
+    const row=ui.$('#compareIngredientRow');
+    const columns=row.querySelectorAll('.compare-columns > div');
+    for(const [i,expected] of [first,second].entries()){
+      const lines=[...columns[i].querySelectorAll('li')];
+      assert.deepEqual(lines.map(li=>li.querySelector('.compare-source-line').textContent),expected);
+      assert.deepEqual(lines.filter(li=>li.querySelector('.compare-shared-wording')).map(li=>li.querySelector('.compare-source-line').textContent),expected.filter(line=>line==='Shared <spice>'));
+      assert.equal(columns[i].querySelector('spice'),null);
+    }
+  }finally{ui.close();}
+});
+
+test('original build comparison marks literal shared wording only inside the same source field',async()=>{
+  const {getBuildSheet}=await import('../js/build-sheets.js');
+  const catalog=JSON.parse(readFileSync(new URL('data/drinks.json',root),'utf8')).entries;
+  const ui=await mount('?drink=the-big-lebowski');
+  try{
+    ui.click('#profileSections > summary');ui.click('[data-profile-section="profileCompare"]');
+    const input=ui.$('#compareSearch');input.value='Hooo Lawd';input.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    ui.click('[data-compare-id="hooo-lawd"]');
+    const training=ui.$('#compareTraining');training.open=true;
+    assert.match(training.textContent,/Same wording.*exact.*same field/is);
+    const expected={ingredients:['1 oz Whipped Cream'],build:['Stirred, Strained with Cream Layered on Top Using Bar Spoon'],ice:[],presentation:[]};
+    for(const [key,matching] of Object.entries(expected)){
+      const field=training.querySelector('[data-build-field="'+key+'"]');
+      for(const [i,id] of ['the-big-lebowski','hooo-lawd'].entries()){
+        const lines=[...field.querySelectorAll('.compare-columns > div')[i].querySelectorAll('li')];
+        assert.deepEqual(lines.map(li=>li.querySelector('.compare-source-line').textContent),getBuildSheet(catalog.find(e=>e.id===id)).text[key]);
+        assert.deepEqual(lines.filter(li=>li.querySelector('.compare-shared-wording')).map(li=>li.querySelector('.compare-source-line').textContent),matching);
+      }
+    }
+    assert.equal(ui.$('#compareIngredientRow .compare-shared-wording'),null);
+    assert.match(training.textContent,/not confirmed current house recipes.*Not allergen verification/is);
+  }finally{ui.close();}
+});
+
+test('identical training wording in different fields is never labelled as a shared line',async()=>{
+  const ui=await mount('?drink=fortunate-son');
+  try{
+    ui.click('#profileSections > summary');ui.click('[data-profile-section="profileCompare"]');
+    const input=ui.$('#compareSearch');input.value='Breakfast Old Fashioned';input.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    ui.click('[data-compare-id="breakfast-old-fashioned"]');
+    const training=ui.$('#compareTraining');training.open=true;
+    const text='2 Dashes Angostura Bitters';
+    for(const [field,column] of [['presentation',0],['ingredients',1]]){
+      const lines=[...training.querySelector('[data-build-field="'+field+'"]').querySelectorAll('.compare-columns > div')[column].querySelectorAll('li')];
+      const target=lines.find(li=>li.querySelector('.compare-source-line').textContent===text);
+      assert.ok(target,field);
+      assert.equal(target.querySelector('.compare-shared-wording'),null);
+    }
+  }finally{ui.close();}
+});
