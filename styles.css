@@ -1024,3 +1024,13 @@ body { background-color: var(--obsidian); }
 .palate-exploration__choices > button > small { color: var(--muted); font-size: .8125rem; }
 
 .palate-exploration > h4 { margin: .6rem 0 .4rem; font-size: .875rem; color: var(--gold); overflow-wrap: anywhere; }
+
+/* Service-specific evidence is deliberately separate from the regular dish. */
+.dish-service-evidence { margin-top: .6rem; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.dish-service-evidence > summary { min-height: 44px; align-content: center; color: var(--gold); cursor: pointer; font-size: .875rem; font-weight: 600; overflow-wrap: anywhere; }
+.dish-service-evidence ul { padding: 0; margin: .35rem 0; list-style: none; }
+.dish-service-evidence li { border-top: 1px solid var(--line); padding: .5rem 0; min-width: 0; overflow-wrap: anywhere; }
+.dish-service-evidence h4 { margin: 0 0 .35rem; font-size: .875rem; color: var(--gold); }
+.dish-service-evidence p, .dish-service-evidence small { font-size: .875rem; line-height: 1.45; overflow-wrap: anywhere; }
+.dish-service-evidence__scope { color: var(--muted); }
+.dish-service-evidence a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; color: var(--green); font-size: .875rem; }

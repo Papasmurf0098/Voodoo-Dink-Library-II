@@ -1,0 +1,236 @@
+{
+  "checkedAt": "2026-12-25",
+  "menuUrl": "https://voodoobayou.com/menu/",
+  "locationUrl": "https://voodoobayou.com/palmbeachgardens/",
+  "pdfUrl": "https://voodoobayou.com/wp-content/uploads/2026/10/VB-MENU-Happy-Hour-10.12.26.pdf",
+  "pdfDate": "2026-10-12",
+  "scope": "Dated listing evidence, not confirmation of actual service, price, ingredients or dietary clearance. Separate ordinary menu and special programs. Source PDF pages 1 and 2 visually checked for combined oyster marker; no assignment to individual preparations.",
+  "priorRecords": 67,
+  "activeBefore": 64,
+  "activeAfter": 65,
+  "priorPairings": 776,
+  "addedPairings": 0,
+  "newDish": {
+    "id": "thursday-prime-rib",
+    "name": "House-Smoked Angus Prime Rib",
+    "components": "12 oz house-smoked Angus prime rib; accompaniments not specified.",
+    "service": "Thursday special (Dine-in only)",
+    "menuSection": "Daily Specials",
+    "sourceUrl": "https://voodoobayou.com/menu/",
+    "checkedAt": "2026-12-25",
+    "status": "listed",
+    "addedAt": "2026-12-25",
+    "aliases": [
+      "Prime Rib Thursday",
+      "Thursday Prime Rib"
+    ],
+    "serviceEvidence": [
+      {
+        "label": "Thursday special · October 12, 2026 PDF",
+        "detail": "The dated Daily Specials PDF also identifies this distinct Thursday dine-in prime rib. Not an ordinary lunch/dinner entrée or the separate prime rib po’ boy.",
+        "sourceUrl": "https://voodoobayou.com/wp-content/uploads/2026/10/VB-MENU-Happy-Hour-10.12.26.pdf#page=2",
+        "checkedAt": "2026-12-25"
+      }
+    ]
+  },
+  "serviceEvidence": [
+    {
+      "id": "wings",
+      "service": "Lunch / Dinner",
+      "evidence": [
+        {
+          "label": "Fat Tuesday wings special",
+          "detail": "Tuesday dine-in program lists the smoked wings with a minimum order of three.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        },
+        {
+          "label": "Happy Hour wings",
+          "detail": "The bar-only Happy Hour menu lists smoked wings with a minimum order of three. Confirm actual service.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "id": "raw-oysters",
+      "service": "Lunch / Dinner",
+      "evidence": [
+        {
+          "label": "Happy Hour oysters",
+          "detail": "Oyster special listed 4–7 PM, at the bar only; minimum three oysters.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        },
+        {
+          "label": "Wednesday oyster special",
+          "detail": "Listed for dine-in only; minimum three of the same oyster option.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "id": "wood-oysters",
+      "service": "Lunch / Dinner",
+      "evidence": [
+        {
+          "label": "Happy Hour oysters",
+          "detail": "Oyster special listed 4–7 PM, at the bar only; minimum three oysters.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        },
+        {
+          "label": "Wednesday oyster special",
+          "detail": "Listed for dine-in only; minimum three of the same oyster option.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        },
+        {
+          "label": "October 12, 2026 specials PDF (pages 1 and 2)",
+          "detail": "The pork marker appears on the combined chili-butter or Rockefeller line. The source cannot assign it to either preparation separately or establish the regular recipe or dietary clearance.",
+          "sourceUrl": "https://voodoobayou.com/wp-content/uploads/2026/10/VB-MENU-Happy-Hour-10.12.26.pdf",
+          "checkedAt": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "id": "frenchmen-fried-oysters",
+      "service": "Lunch / Dinner",
+      "evidence": [
+        {
+          "label": "Happy Hour oysters",
+          "detail": "Oyster special listed 4–7 PM, at the bar only; minimum three oysters.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        },
+        {
+          "label": "Wednesday oyster special",
+          "detail": "Listed for dine-in only; minimum three of the same oyster option.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "id": "oysters-rockefeller",
+      "service": "Lunch / Dinner",
+      "evidence": [
+        {
+          "label": "Happy Hour oysters",
+          "detail": "Oyster special listed 4–7 PM, at the bar only; minimum three oysters.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        },
+        {
+          "label": "Wednesday oyster special",
+          "detail": "Listed for dine-in only; minimum three of the same oyster option.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        },
+        {
+          "label": "October 12, 2026 specials PDF (pages 1 and 2)",
+          "detail": "The pork marker appears on the combined chili-butter or Rockefeller line. The source cannot assign it to either preparation separately or establish the regular recipe or dietary clearance.",
+          "sourceUrl": "https://voodoobayou.com/wp-content/uploads/2026/10/VB-MENU-Happy-Hour-10.12.26.pdf",
+          "checkedAt": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "id": "cajun-tomahawk",
+      "service": "Lunch / Dinner",
+      "evidence": [
+        {
+          "label": "Thursday tomahawk special",
+          "detail": "The Thursday dine-in program separately lists Cajun Tomahawks. The special does not restate the cut size or accompaniments.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "id": "prime-rib-po-boy",
+      "service": "Lunch / Dinner",
+      "evidence": [
+        {
+          "label": "Fat Tuesday po’ boy special",
+          "detail": "The Tuesday dine-in program lists po’ boys as a group. Confirm the offered choice and portion.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "id": "blackened-chicken-po-boy",
+      "service": "Lunch / Dinner",
+      "evidence": [
+        {
+          "label": "Fat Tuesday po’ boy special",
+          "detail": "The Tuesday dine-in program lists po’ boys as a group. Confirm the offered choice and portion.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "id": "shrimp-po-boy",
+      "service": "Lunch / Dinner",
+      "evidence": [
+        {
+          "label": "Fat Tuesday po’ boy special",
+          "detail": "The Tuesday dine-in program lists po’ boys as a group. Confirm the offered choice and portion.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "id": "fried-oyster-po-boy",
+      "service": "Lunch / Dinner",
+      "evidence": [
+        {
+          "label": "Fat Tuesday po’ boy special",
+          "detail": "The Tuesday dine-in program lists po’ boys as a group. Confirm the offered choice and portion.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "id": "smokey-collards",
+      "service": "Lunch / Dinner",
+      "evidence": [
+        {
+          "label": "You Pick 2 lunch special",
+          "detail": "That lunch-special listing specifically names ham hock in the collards. The regular Sides listing only marks pork; its complete recipe is not specified.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "id": "red-beans-rice",
+      "service": "Lunch / Dinner",
+      "evidence": [
+        {
+          "label": "You Pick 2 lunch special",
+          "detail": "The lunch-special listing marks the red beans and rice as containing pork; it does not specify the complete recipe.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "id": "thursday-prime-rib",
+      "service": "Thursday special (Dine-in only)",
+      "evidence": [
+        {
+          "label": "Thursday special · October 12, 2026 PDF",
+          "detail": "The dated Daily Specials PDF also identifies this distinct Thursday dine-in prime rib. Not an ordinary lunch/dinner entrée or the separate prime rib po’ boy.",
+          "sourceUrl": "https://voodoobayou.com/wp-content/uploads/2026/10/VB-MENU-Happy-Hour-10.12.26.pdf#page=2",
+          "checkedAt": "2026-12-25"
+        }
+      ]
+    }
+  ]
+}
