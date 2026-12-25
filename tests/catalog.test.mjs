@@ -949,3 +949,70 @@ test('menu-only product lookups are excluded from original training scope and ge
   for(const query of ['Bloody Mary Mix','vodka','Fresh Veggie','Mary'])assert.equal(findSupplementalProductMatches(index,query).size,0,query);
   assert.equal(findSupplementalProductMatches(index,'Caffè Borghetti',{trainingOnly:true}).size,3);
 });
+
+test('reviewed exact menu and original-training spellings rank the canonical profile without merging identities',async()=>{
+  const {searchComparison}=await import('../js/catalog.js');
+  const aliases=[
+    ['Grey Whale Gin','gray-whale-gin'],['Liquor 43','licor-43-original'],
+    ['Fortunare Son','fortunate-son'],['Acqua Pana','aqua-panna'],
+    ['San Pelligrino','san-pellegrino'],['St George Terrior','st-george-terroir-gin'],
+    ['Forteleza Reposado','fortaleza-reposado'],['Forteleza Añejo','fortaleza-anejo'],
+    ['Herrandura Blanco','herradura-blanco'],['Herrandura Reposado','herradura-reposado'],
+    ['Herrandura Añejo','herradura-anejo'],['Fernet Mentha','branca-menta'],
+    ['Svedke Vodko','svedka-vodka'],
+  ];
+  for(const [query,id] of aliases){
+    const results=sortCatalog(filterCatalog(entries,{...base,query}),'relevance',query);
+    assert.equal(results[0]?.id,id,query);
+    assert.equal(searchComparison(entries,'not-a-profile',query)[0]?.id,id,query);
+    assert.ok(find(id).aliases.includes(query),query);
+  }
+  const grey=sortCatalog(filterCatalog(entries,{...base,query:'Grey Whale Gin'}),'relevance','Grey Whale Gin');
+  assert.ok(grey.some(row=>row.id==='pimp-chalice'));
+  assert.equal(entries.length,359);
+  assert.equal(normalizeCatalog({entries:[{...payload.entries.find(e=>e.id==='gray-whale-gin'),name:'Unrelated Gin'}]})[0].aliases.includes('Grey Whale Gin'),false);
+  assert.equal(filterCatalog(entries,{...base,query:'Epsolon'}).some(e=>e.id==='espolon-blanco'),false,'ambiguous menu brand does not establish an expression');
+});
+
+test('source spelling aliases do not broaden exact training fields into product or tasting search',()=>{
+  for(const [query,id] of [['Grey Whale Gin','pimp-chalice'],['Liquor 43','frozen-bourbon-milk-punch']]){
+    const result=filterCatalog(entries,{...base,query,trainingOnly:true,trainingField:'ingredients'});
+    assert.deepEqual(result.map(e=>e.id),[id],query);
+    assert.equal(filterCatalog(entries,{...base,query,trainingOnly:true,trainingField:'ice'}).length,0);
+    assert.equal(filterCatalog(entries,{...base,query,tastingOnly:true}).length,0);
+  }
+});
+
+test('exact reviewed spelling matches explain which original source supplied the navigation alias',async()=>{
+  const {searchMatchExcerpts}=await import('../js/catalog.js');
+  for(const [id,query,field] of [
+    ['gray-whale-gin','Grey Whale Gin','Original training spelling · p27'],
+    ['licor-43-original','Liquor 43','Menu / original training spelling · p16'],
+    ['fortunate-son','Fortunare Son','Menu spelling'],
+    ['fortaleza-reposado','Forteleza Reposado','Menu spelling'],
+    ['branca-menta','Fernet Mentha','Menu spelling'],
+  ]){
+    const rows=searchMatchExcerpts(find(id),query);
+    assert.deepEqual(rows[0],{group:'name / identity',field,line:query,contextual:false},query);
+  }
+  assert.ok(searchMatchExcerpts(find('gray-whale-gin'),'Gray Whale Gin').some(row=>row.field==='Name or alias'&&row.line==='Gray Whale Gin'));
+});
+
+test('explicit menu Silver names locate the reviewed blanco references without a generic or variant-wide mapping',async()=>{
+  const {searchMatchExcerpts,searchComparison}=await import('../js/catalog.js');
+  const pairs=[
+    ['Casamigos Silver','casamigos-blanco'],['Corazon Silver','corazon-tequila-blanco'],
+    ['Forteleza Silver','fortaleza-blanco'],['Siete Leguas Silver','siete-leguas-blanco'],
+    ['Stoli Elite','elit-vodka-by-stoli'],['Aqua Panna','aqua-panna'],
+  ];
+  for(const [query,id] of pairs){
+    const result=sortCatalog(filterCatalog(entries,{...base,query}),'relevance',query);
+    assert.equal(result[0]?.id,id,query);
+    assert.equal(searchComparison(entries,'no-profile',query)[0]?.id,id,query);
+    assert.equal(searchMatchExcerpts(find(id),query)[0].field,query==='Aqua Panna'?'Historical catalog spelling':'Menu spelling',query);
+  }
+  const original=payload.entries.find(e=>e.id==='fortaleza-blanco');
+  assert.deepEqual(find('fortaleza-blanco').strength,original.strength);
+  assert.deepEqual(find('fortaleza-blanco').research,original.research);
+  assert.equal(filterCatalog(entries,{...base,query:'Forteleza Still Strength'}).length,0);
+});

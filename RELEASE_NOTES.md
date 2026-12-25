@@ -1,12 +1,17 @@
 # December 24, 2026 · cycle 103 (published)
 
-## Candidate cycle 128
+## Candidate cycles 129–131
 
-Actual large-text QA showed source/filter buttons, labels and native selections retained small fixed pixel fonts even while the search field doubled. Convert measured controls to equivalent relative sizes and permit stage header wrapping, preserving default sizing and native controls. Verify actual 200% as CSS simulation, not device-wide accessibility claim. 450/450 full local checks, 44 hashes, identical catalog copies; CI/Pages and actual postdeployment control remeasurement pending.
+Nineteen exact, evidence-backed spelling aliases now locate 18 existing canonical records, including Gray Whale Gin, Licor 43, Fortunate Son and the four menu Silver tequila names. Exact result cards explain original training, menu, producer or historical catalog spelling. Existing Pimp Chalice and original Frozen Bourbon Milk Punch ingredient lines remain untouched and separately searchable; no fuzzy guess at ambiguous Epsolon or alternate strength. Broad and comparison search now share the guarded aliases; all current IDs, sensory evidence and source references unchanged. Targeted red→green and full local check 455/455; deployment pending.
+
+
+## Deployed cycle 128
+
+Actual large-text QA showed source/filter buttons, labels and native selections retained small fixed pixel fonts even while the search field doubled. Convert measured controls to equivalent relative sizes and permit stage header wrapping, preserving default sizing and native controls. Verify actual 200% as CSS simulation, not device-wide accessibility claim. 450/450 full local checks, 44 hashes, identical catalog copies; Node22/24 CI and Pages success; 13 exact live paths. Actual 320×568 after worker update/reopen confirms measured control text doubles with root size, zero measured horizontal overflow. Raw card title geometry noted in METRICS. [PR #51](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/51).
 
 ## Deployed cycle 127
 
-Gray Whale Gin's canonical profile now includes a sourced producer-product note with citrus/mint, pine, almond texture, kombu and a dry finish, plus the exact listed six botanicals. Existing independent tasting, strength, Pimp Chalice historical link, pairing and catalog entries remain unchanged. Reuses the canonical Brancamenta producer disclosure rather than creating another product or dashboard. Distinguishes source and venue label/allergen scope. Two red→green targeted regressions and existing Brancamenta tests passed; 449/449 local and Node22/24 CI; [PR #50](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/50) Pages success and 13 exact live paths. Actual mobile-width profile inspection pending.
+Gray Whale Gin's canonical profile now includes a sourced producer-product note with citrus/mint, pine, almond texture, kombu and a dry finish, plus the exact listed six botanicals. Existing independent tasting, strength, Pimp Chalice historical link, pairing and catalog entries remain unchanged. Reuses the canonical Brancamenta producer disclosure rather than creating another product or dashboard. Distinguishes source and venue label/allergen scope. Two red→green targeted regressions and existing Brancamenta tests passed; 449/449 local and Node22/24 CI; [PR #50](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/50) Pages success and 13 exact live paths. Actual browser verified producer note alongside existing independent tasting and source disclosure.
 
 ## Deployed cycles 124–126
 

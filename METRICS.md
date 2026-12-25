@@ -1,8 +1,13 @@
 # Voodoo Drink Library · measured development scorecard
 
+## Cycles 129–131
+
+Baseline 450/450. Nineteen tested source-spelling queries initially failed to rank their intended canonical profile first (most returned no result; Grey Whale Gin returned Pimp Chalice; Fernet Mentha returned Hooo Lawd; Corazon Silver returned Snake Oil Saloon). Candidate 19/19 first in both broad Best match and comparison identity lookup, no new catalog records. Exact spelling excerpt distinguishes source; historical training ingredients still find the same exact original sheets, not canonical products. Synthetic UI verified canonical Grey Whale search, open/return and original ingredient field. Full 455/455. Actual live baseline 320×568 Chrome: “Grey Whale Gin” results only Pimp Chalice; postrelease recheck pending. No real-user speed measurement.
+
+
 ## Cycle 128 baseline
 
-Actual root16→32 at width320: search field16→32 (already relative), Refine13→13, native dish/flavor/sort16→16, filter labels13→13, switch row14→14, all fixed before change. Candidate converts to matching relative value, allows stage wrapping, preserves existing labels and native select text-overflow behavior. 450/450 full local checks. Actual remeasure pending; broad catalog displayed five 34px title rectangles with existing whole-card pseudo-button area, not proof of a short actual touch target.
+Actual root16→32 at width320: search field16→32 (already relative), Refine13→13, native dish/flavor/sort16→16, filter labels13→13, switch row14→14, all fixed before change. Candidate converts to matching relative value, allows stage wrapping, preserves existing labels and native select text-overflow behavior. 450/450 full local checks. Actual 320×568 after worker update: root16→32, Refine13→26, native dish/flavor/sort16→32, filter labels13→26, switch rows14→28; native select height44→64. Zero measured horizontal overflow; five raw 34px title rectangles with existing whole-card pseudo-button area (not measured by probe). Five native checkboxes were label-covered. CSS simulation only.
 
 ## Cycle 127 candidate
 
