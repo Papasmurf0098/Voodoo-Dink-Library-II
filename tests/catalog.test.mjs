@@ -812,3 +812,51 @@ test('numeric product reference ABV ranges exclude menu-designated and unconfirm
     if(state.tastingOnly)for(const stage of ['','Palate','Aroma','Body','Finish'])assert.equal(counts.tastingStages.get(stage)||0,filterCatalog(pool,{...state,tastingStage:stage}).length,stage);
   }
 });
+
+test('supplemental name matching is separate, accent-insensitive, and does not infer generic ingredients',async()=>{
+  const {findSupplementalProductMatches}=await import('../js/catalog.js');
+  const {buildSupplementalRecipeReferences}=await import('../js/build-sheets.js');
+  const index=buildSupplementalRecipeReferences(entries);
+  const match=q=>findSupplementalProductMatches(index,q);
+  assert.deepEqual([...new Set([...match('Caffe Borghetti').values()].flat().map(r=>r.product.id))],['caffe-borghetti']);
+  assert.equal(match('Caffe Borghetti').size,3);
+  assert.equal(match('Tempus Fugit Crème de Cacao').size,2);
+  assert.equal(match('Cocchi Americano white').size,1);
+  for(const query of ['rum','gin','liqueur','white','bitters','creme de cacao','Chinola','Chartreuse','Angostura','coffee','ca',''])assert.equal(match(query).size,0,query);
+  const counts={families:new Map(),categories:new Map(),dishes:new Map(),strengths:new Map(),supplementalCandidates:match('Caffe Borghetti'),supplementalEligible:new Set()};
+  const selection={...base,query:'Caffe Borghetti'};
+  assert.equal(filterCatalog(entries,selection,{navigationCounts:counts}).length,0);
+  assert.deepEqual([...counts.supplementalEligible].sort(),['hooo-lawd','the-big-lebowski','turbo-lover-espresso-martini']);
+  counts.supplementalEligible.clear();
+  assert.equal(filterCatalog(entries,{...selection,family:'Wine'},{navigationCounts:counts}).length,0);
+  assert.equal(counts.supplementalEligible.size,0);
+  counts.supplementalEligible.clear();
+  filterCatalog(entries,{...selection,scope:'favorites',favorites:new Set(['hooo-lawd','the-big-lebowski'])},{navigationCounts:counts,members:new Set(['hooo-lawd'])});
+  assert.deepEqual([...counts.supplementalEligible],['hooo-lawd']);
+  counts.supplementalEligible.clear();
+  filterCatalog(entries,{...selection,trainingOnly:true,trainingField:'ice'},{navigationCounts:counts});
+  assert.equal(counts.supplementalEligible.size,0);
+  counts.supplementalEligible.clear();
+  filterCatalog(entries,{...selection,tastingOnly:true},{navigationCounts:counts});
+  assert.equal(counts.supplementalEligible.size,0);
+});
+
+test('product note lookup covers all exact names and counts only recipes satisfying every non-query filter',async()=>{
+  const {findSupplementalProductMatches}=await import('../js/catalog.js');
+  const {buildSupplementalRecipeReferences}=await import('../js/build-sheets.js');
+  const index=buildSupplementalRecipeReferences(entries);
+  for(const [product,rows] of index){
+    const match=findSupplementalProductMatches(index,rows[0].product.name);
+    assert.deepEqual([...match.values()].flat().filter(row=>row.product.id===product).map(row=>row.recipeId).sort(),rows.map(row=>row.recipeId).sort(),product);
+  }
+  const query='Borghetti';
+  const candidates=findSupplementalProductMatches(index,query);
+  const dish=entries.find(e=>e.id==='hooo-lawd').pairings.restaurant[0].dishId;
+  for(const extra of [{dish},{dish:'unavailable'},{flavor:'Roast'},{flavor:'Smoke'},{menu:'listed'},{menu:'not-found'},{strengthScope:'reference'},{strengthScope:'unconfirmed'},{scope:'recent',recent:['hooo-lawd']},{confidence:'Low'},{pairingsOnly:true},{caveatsOnly:true},{category:'Wine'},{pendingDish:'unknown'}]){
+    const selection={...base,...extra,query};
+    const counts={families:new Map(),categories:new Map(),dishes:new Map(),strengths:new Map(),supplementalCandidates:candidates,supplementalEligible:new Set()};
+    filterCatalog(entries,selection,{navigationCounts:counts});
+    const expected=selection.pendingDish?[]:filterCatalog(entries,{...selection,query:''}).filter(e=>candidates.has(e.id)).map(e=>e.id).sort();
+    assert.deepEqual([...counts.supplementalEligible].sort(),expected,JSON.stringify(extra));
+  }
+});

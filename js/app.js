@@ -28,6 +28,7 @@ import {
   catalogStats,
   deriveFacets,
   buildIngredientReferences,
+  findSupplementalProductMatches,
   filterCatalog,
   getCategories,
   getRelated,
@@ -113,6 +114,7 @@ state.shortcuts = preferences.shortcuts;
 let facets = null;
 let ingredientReferences={forward:new Map(),reverse:new Map(),trainingForward:new Map(),trainingReverse:new Map()};
 let supplementalRecipeReferences=new Map();
+let renderedSupplementalMarkup=null;
 let elements = {};
 let returnOrigin = null;
 let returnId = null;
@@ -460,6 +462,7 @@ function renderShell() {
         <p id="studyRecoveryNotice" class="study-recovery-note" role="status" hidden></p>
         <p id="strengthSortNote" class="strength-sort-note" role="status" hidden></p>
         <section id="studyPanel" class="study-panel" aria-labelledby="studyTitle" hidden></section>
+        <section id="supplementalProductResults" class="supplemental-product-results" aria-label="Ingredient product note results" hidden></section>
         <section id="catalogDeck" class="catalog-deck" aria-label="Drink profiles"></section>
         <div id="loadMoreWrap" class="load-more-wrap"></div>
         <footer class="library-footer"><span>Location-linked menu · item-level check dates</span><a href="RESEARCH_AUDIT.md">Menu scope</a><a href="https://voodoobayou.com/palmbeachgardens/" target="_blank" rel="noopener noreferrer">Palm Beach Gardens ↗</a><a href="ASSET_CREDITS.md">Photo credits</a><button type="button" class="text-button" data-action="offline-check" aria-describedby="offlineCheckStatus">Check offline files</button><button type="button" class="text-button" data-action="offline-repair" aria-describedby="offlineCheckStatus" hidden>Repair offline core &amp; menu</button><p id="offlineCheckStatus" role="status" hidden></p></footer>
@@ -493,6 +496,7 @@ function renderShell() {
     filterToggle: document.querySelector('#filterToggle'),
     shortcutToggle: document.querySelector('#shortcutToggle'),
     catalogDeck: document.querySelector('#catalogDeck'),
+    supplementalProductResults:document.querySelector('#supplementalProductResults'),
     loadMoreWrap: document.querySelector('#loadMoreWrap'),
     resultCount: document.querySelector('#resultCount'),
     activeFilters: document.querySelector('#activeFilters'),
@@ -525,6 +529,14 @@ function settlePendingSearch() {
 function currentLibraryControl(target,key) {
   if (!searchTimer || state.selectedId) return target;
   const id = target.dataset[key];
+  if(target.matches('.supplemental-result-link')){
+    const product=target.dataset.ingredientNoteJump;
+    renderLibrary();
+    const panel=elements.supplementalProductResults;
+    const current=[...panel.querySelectorAll('.supplemental-result-link')].find(node=>node.dataset.drinkId===id&&node.dataset.ingredientNoteJump===product);
+    if(!current||panel.hidden){focusSearchResults();return null;}
+    current.closest('details').open=true;current.focus({preventScroll:true});return current;
+  }
   const attr = key === 'drinkId' ? 'data-drink-id' : 'data-favorite-id';
   const origin = target.closest('#catalogDeck,#dishExamplesResults');
   renderLibrary();
@@ -1360,13 +1372,52 @@ function setLoadMoreMarkup(markup) {
   elements.loadMoreWrap.innerHTML = markup;
 }
 function createNavigationCounts() {
-  return {families:new Map(),categories:new Map(),dishes:new Map(),tastingStages:new Map(),strengths:new Map()};
+  return {families:new Map(),categories:new Map(),dishes:new Map(),tastingStages:new Map(),strengths:new Map(),supplementalEligible:new Set()};
 }
+// A product note is not a drink match. Show a separate, compact disclosure
+// using the same traversal's eligible recipe IDs and existing note navigation.
+function renderSupplementalResults(navigationCounts,profileCount){
+  const panel=elements.supplementalProductResults;
+  const groups=new Map();
+  for(const id of navigationCounts.supplementalEligible||[]){
+    for(const row of navigationCounts.supplementalCandidates?.get(id)||[]){
+      const rows=groups.get(row.product.id)||[];
+      rows.push(row);groups.set(row.product.id,rows);
+    }
+  }
+  const active=document.activeElement;
+  const focused=panel.contains(active)&&active.matches('.supplemental-result-link')?{id:active.dataset.drinkId,product:active.dataset.ingredientNoteJump}:null;
+  const count=[...groups.values()].reduce((sum,rows)=>sum+rows.length,0);
+  panel.dataset.hasMatches=String(Boolean(count));
+  panel.hidden=!count||Boolean(studyRound);
+  if(!count){
+    if(panel.firstChild)panel.replaceChildren();
+    renderedSupplementalMarkup=null;
+    if(focused&&!state.selectedId)elements.resultCount.focus({preventScroll:true});
+    return;
+  }
+  const markup=`<details><summary>Ingredient product notes · ${groups.size} ${groups.size===1?'product':'products'}, ${count} recipe ${count===1?'reference':'references'}</summary>
+    <p class="service-scope">Separate named product notes in this selection, not part of the drink profile count. Original training lines do not confirm current recipes or bottles.</p>
+    ${[...groups.values()].sort((a,b)=>a[0].product.name.localeCompare(b[0].product.name)).map(rows=>`<section><h3>${escapeHtml(rows[0].product.name)}</h3><div>
+      ${rows.sort((a,b)=>a.recipeName.localeCompare(b.recipeName)).map(row=>`<button type="button" class="ingredient-reference-link supplemental-result-link" data-drink-id="${escapeAttribute(row.recipeId)}" data-ingredient-note-jump="${escapeAttribute(row.product.id)}" aria-label="Open ${escapeAttribute(row.recipeName)}: ${escapeAttribute(row.product.name)} product note"><strong>${escapeHtml(row.recipeName)}</strong><small>Original training page ${row.page}: ${escapeHtml(row.trainingLine)} ↗</small></button>`).join('')}
+    </div></section>`).join('')}
+  </details>`;
+  if(renderedSupplementalMarkup!==markup||!panel.firstChild){
+    panel.innerHTML=markup;renderedSupplementalMarkup=markup;
+    const details=panel.querySelector('details');details.open=!profileCount||Boolean(focused);
+    if(focused&&!state.selectedId&&!panel.hidden){
+      const target=[...panel.querySelectorAll('.supplemental-result-link')].find(node=>node.dataset.drinkId===focused.id&&node.dataset.ingredientNoteJump===focused.product);
+      (target||elements.resultCount).focus({preventScroll:true});
+    }
+  }
+}
+
 function renderResults({ appendFrom = 0, navigationCounts = createNavigationCounts(), results = getFiltered(navigationCounts) } = {}) {
   const visible = results.slice(0, state.visible);
   const ids = visible.map(entry => entry.id);
   const searchContext = JSON.stringify([state.trainingOnly,state.trainingField,state.ingredientsOnly,state.tastingOnly,state.tastingStage,normalizeText(state.query),state.flavor]);
   elements.resultCount.textContent = `${results.length} ${results.length === 1 ? 'profile' : 'profiles'}`;
+  renderSupplementalResults(navigationCounts,results.length);
   const showStrengthNote = state.scope !== 'recent' && ['abv-asc','abv-desc'].includes(state.sort);
   const rangeActive=Object.hasOwn(REFERENCE_ABV_RANGES,state.strengthScope);
   elements.strengthSortNote.hidden = !showStrengthNote&&!rangeActive;
@@ -1654,6 +1705,7 @@ function renderStudy() {
   if (studyRound.mode==='style') { guide.hidden=true; styleStart.setAttribute('aria-expanded','true'); }
   else (studyRound.mode === 'build' ? buildButton : studyRound.mode === 'pairing' ? pairingButton : button).setAttribute('aria-expanded', 'true');
   elements.catalogDeck.hidden = true;
+  elements.supplementalProductResults.hidden=true;
   elements.loadMoreWrap.hidden = true;
   document.querySelector('#dishExamples').hidden = true;
   const { mode, cards, index, revealed } = studyRound;
@@ -1750,6 +1802,7 @@ function closeStudy({restoreFocus=false,discard=false}={}) {
   panel.hidden = true;
   panel.innerHTML = '';
   elements.catalogDeck.hidden = false;
+  elements.supplementalProductResults.hidden=elements.supplementalProductResults.dataset.hasMatches!=='true';
   elements.loadMoreWrap.hidden = false;
   const examples = document.querySelector('#dishExamples');
   examples.hidden = examples.dataset.hasExamples !== 'true';
@@ -1984,7 +2037,8 @@ function openProfile(id, trigger = document.activeElement) {
   if (!state.selectedId) {
     state.scrollY = window.scrollY;
     returnId = id;
-    returnOrigin = trigger?.matches?.('.dish-example-open') ? {kind:'example',dish:state.dish}
+    returnOrigin = trigger?.matches?.('.supplemental-result-link') ? {kind:'supplemental',product:productNoteJump}
+      : trigger?.matches?.('.dish-example-open') ? {kind:'example',dish:state.dish}
       : trigger?.matches?.('.card-open') ? {kind:'card'}
       : trigger?.dataset?.action==='study-open-profile' ? {kind:'study'}
       : trigger?.dataset?.action==='random' ? {kind:trigger.closest('.masthead')?'masthead-random':'stage-random'}
@@ -2229,6 +2283,12 @@ function closeProfile() {
 function collectionReturnTarget(origin,id) {
   const usable=node=>node?.isConnected && !node.disabled && !node.closest('[hidden],[inert],details:not([open])');
   const byId=(region,selector)=>[...region.querySelectorAll(selector)].find(node=>node.dataset.drinkId===id);
+  if(origin?.kind==='supplemental'){
+    const panel=elements.supplementalProductResults;
+    const target=[...panel.querySelectorAll('.supplemental-result-link')].find(node=>node.dataset.drinkId===id&&node.dataset.ingredientNoteJump===origin.product);
+    if(target&&!panel.hidden){target.closest('details').open=true;if(usable(target))return target;}
+    return elements.resultCount;
+  }
   if(origin?.kind==='example' && origin.dish===state.dish) {
     const details=document.querySelector('#dishExamples');
     const example=byId(details,'.dish-example-open');
@@ -2414,6 +2474,7 @@ function activeSavedGroup() {
 function getFiltered(navigationCounts = null) {
   const group = state.scope === 'favorites' ? activeSavedGroup() : null;
   const members = group ? new Set(group.ids) : null;
+  if(navigationCounts)navigationCounts.supplementalCandidates=(!state.tastingOnly&&(!state.trainingOnly||!state.trainingField||state.trainingField==='ingredients')&&!state.pendingDish)?findSupplementalProductMatches(supplementalRecipeReferences,state.query):new Map();
   const filtered = filterCatalog(state.entries, state, {navigationCounts,members});
   if (state.scope === 'recent') {
     const order = new Map(state.recent.map((id, index) => [id, index]));

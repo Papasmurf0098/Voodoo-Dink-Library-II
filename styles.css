@@ -896,3 +896,10 @@ body { background-color: var(--obsidian); }
 .ingredient-note-related { display: grid; gap: 7px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); min-width: 0; }
 .ingredient-note-related h4 { margin: 0; font-size: .85rem; color: var(--gold); }
 .ingredient-note-related > p.service-scope { margin: 0; }
+
+.supplemental-product-results { min-width: 0; margin: 12px 0; }
+.supplemental-product-results > details { border: 1px solid var(--line); border-radius: 12px; background: #71449d20; padding: 0 12px 8px; }
+.supplemental-product-results summary { min-height: 44px; padding: 10px 0; color: var(--gold); cursor: pointer; overflow-wrap: anywhere; }
+.supplemental-product-results section { min-width: 0; padding: 8px 0; }
+.supplemental-product-results h3 { margin: 0 0 6px; font-size: .94rem; color: var(--gold); }
+.supplemental-product-results section > div { display: grid; gap: 6px; }

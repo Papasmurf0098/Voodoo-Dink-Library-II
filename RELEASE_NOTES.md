@@ -1,3 +1,9 @@
+# December 24, 2026 · cycle 98 (tested candidate)
+
+Ingredient product-name search now displays distinct supplemental results, retaining original profile count and exact training source lines. All 15 names searchable and 19 recipe associations discoverable with the existing filters, not tasting or generic ingredient inference. Direct note jump and exact return, stale-query checks, no new profile records. 396/396 tests and 44 hashes; pending publication.
+
+---
+
 # December 24, 2026 · cycle 97 (tested candidate)
 
 Ten exact source crosslinks connect recipes sharing three supplemental products (Borghetti, Tempus Fugit cacao and Munyon’s Paw-Paw). Direct note-to-note navigation and exact Previous restoration, preserving original source lines and scope. No new profile records, no sensory or recipe claims. 392/392 checks and 44 release hashes, pending CI/Pages.
