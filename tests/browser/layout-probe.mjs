@@ -92,7 +92,7 @@ const CONTAINERS=[
   '.stage-header','.category-browser','.filter-drawer','.pairing-finder',
   '.result-bar','.training-field-control','.study-panel','#studyExamples .note-group','.catalog-card','.breadcrumbs ol','.profile-panel','.profile-toolbar','.profile-section-chooser','.profile-previous',
   '.profile-scroll','.profile-hero','.profile-grid','.profile-facts',
-  '.service-brief','.comparison-panel','.compare-columns','.training-build-grid',
+  '.service-brief','.palate-exploration','.palate-exploration__choices','.comparison-panel','.compare-columns','.training-build-grid',
 ];
 export function measureLayout(frame){
   const doc=frame.contentDocument,win=frame.contentWindow;
