@@ -1,5 +1,5 @@
 import { loadCatalog, loadFood } from './data.js';
-import { getBuildSheet, getRecipeContrast } from './build-sheets.js';
+import { getBuildSheet, getRecipeContrast, getSupplementalIngredientNotes } from './build-sheets.js';
 import { getStyleGuides, getStyleStudyCards, getWhiskeyLabelTerms, STYLE_GUIDES_CHECKED_AT } from './style-guides.js';
 import { pairingGuidance, pairingExamples } from './pairing-guidance.js';
 import { partitionSources, accessStatusLabel, reviewStatusLabel } from './provenance.js';
@@ -2050,6 +2050,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
       <nav class="profile-chapters" aria-label="Inside this profile">
         <button data-profile-section="profileOverview">Overview</button>
         <button data-profile-section="profileService">Service brief</button>
+        ${getSupplementalIngredientNotes(entry).length ? '<button data-profile-section="profileIngredientNotes">Ingredient product notes</button>' : ''}
         ${labelTerms.length ? '<button data-profile-section="profileLabelTerms">Label terms</button>' : ''}
         ${getBuildSheet(entry)?.text ? '<button data-profile-section="profileTraining">Training build</button>' : ''}
         ${tasting ? '<button data-profile-section="profileTasting">Tasting profile</button>' : ''}
@@ -2135,6 +2136,8 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
     if (sourceHistory) sourceHistory.open = Boolean(position.sourceHistoryOpen);
     const training = elements.profilePanel.querySelector('#profileTraining');
     if (training) training.open = Boolean(position.trainingOpen);
+    const ingredientNotes=elements.profilePanel.querySelector('#profileIngredientNotes');
+    if(ingredientNotes)ingredientNotes.open=Boolean(position.ingredientNotesOpen);
     const terms = elements.profilePanel.querySelector('#profileLabelTerms');
     if (terms) terms.open = Boolean(position.labelTermsOpen);
     elements.profilePanel.querySelector('#profileGroups').open = Boolean(position.groupsOpen);
@@ -2455,6 +2458,7 @@ function rememberProfilePosition(trigger) {
   const active=trigger?.matches ? trigger : document.activeElement;
   const position={profileScroll: scroll.scrollTop, researchOpen: research.open, sourceHistoryOpen: Boolean(elements.profilePanel.querySelector('#sourceHistory')?.open), groupsOpen: Boolean(elements.profilePanel.querySelector('#profileGroups')?.open), trainingOpen: Boolean(elements.profilePanel.querySelector('#profileTraining')?.open),
     labelTermsOpen:Boolean(elements.profilePanel.querySelector('#profileLabelTerms')?.open),
+    ingredientNotesOpen:Boolean(elements.profilePanel.querySelector('#profileIngredientNotes')?.open),
     compareOpen:Boolean(compare?.open), compareQuery:choices?.dataset.query?.slice(0,240) || '',
     compareVisible:Number(choices?.dataset.visible)||COMPARE_STEP,
     compareId:output && !output.hidden ? output.dataset.compareId || '' : '',
@@ -2826,9 +2830,10 @@ function trainingBuildMarkup(entry) {
 function trainingReferenceMarkup(entry,sheet,linkProducts=false) {
   const contrast = getRecipeContrast(entry);
   const sections = TRAINING_REFERENCE_FIELDS;
+  const productNoteCount=linkProducts?getSupplementalIngredientNotes(entry).length:0;
   return `<p>Original training page ${sheet.page}${sheet.text.kind ? ' · ' + escapeHtml(sheet.text.kind) : ''}${entry.menu?.status === 'not-found' ? ' · Historical reference' : ''}. This transcription is not a confirmed current house recipe. Ingredient measures and batch pours are separate; batch preparation may not be included. Check the original PDF and current service instructions.</p>
     ${contrast ? recipeMenuContextMarkup(contrast) : sheet.note ? `<p class="training-build-note">${escapeHtml(sheet.note)}</p>` : ''}
-    <div class="training-build-grid">${sections.map(([key,label]) => `<section data-training-field="${key}" tabindex="-1"><h3>${label}</h3><ul>${sheet.text[key].map(line=>`<li>${escapeHtml(line)}</li>`).join('')}</ul></section>`).join('')}</div>
+    <div class="training-build-grid">${sections.map(([key,label]) => `<section data-training-field="${key}" tabindex="-1"><h3>${label}</h3><ul>${sheet.text[key].map(line=>`<li>${escapeHtml(line)}</li>`).join('')}</ul>${key==='ingredients'&&productNoteCount?`<button type="button" class="training-product-note-jump" data-profile-section="profileIngredientNotes">Read ${productNoteCount} ingredient product ${productNoteCount===1?'note':'notes'}</button>`:''}</section>`).join('')}</div>
     ${linkProducts?trainingIngredientReferencesMarkup(entry):''}
     <a class="training-source-link" href="${escapeAttribute(sheet.href)}" target="_blank" rel="noopener noreferrer">Open original source PDF ↗</a>`;
 }
@@ -2992,6 +2997,26 @@ function recipeReferencesMarkup(entry) {
   return rows.length?`<section id="recipeReferences" class="recipe-references" aria-labelledby="recipeReferencesTitle"><h3 id="recipeReferencesTitle">Recorded in cocktail profiles</h3><p class="service-scope">Linked by recorded ingredient name, not a confirmed current recipe, bottle or stock. Original training and catalog references are shown separately.</p><div>${rows.join('')}</div></section>`:'';
 }
 
+// Notes about the named ingredient, not tasting claims for the cocktail.
+// This native disclosure is offline-readable and adds no catalog IDs.
+function supplementalIngredientMarkup(entry) {
+  const refs=getSupplementalIngredientNotes(entry);
+  if(!refs.length)return '';
+  return `<details id="profileIngredientNotes" tabindex="-1" class="recipe-references ingredient-product-notes">
+    <summary>Ingredient product notes · ${refs.length}</summary>
+    <p class="service-scope">Separate product references, not separate menu listings or confirmation of current bottles. The menu and original training wording are not interchangeable.</p>
+    <div>${refs.map(({product,catalogLine,page,trainingLine,href})=>`<article data-product-note="${escapeAttribute(product.id)}">
+      <h3>${escapeHtml(product.name)}</h3><small>${escapeHtml(product.kind)}</small>
+      <p>${escapeHtml(product.notes)}</p>
+      ${catalogLine?`<p class="ingredient-note-evidence">Recorded ingredient: ${escapeHtml(catalogLine)}</p>`:''}
+      <p class="ingredient-note-evidence">Original training page ${page}: ${escapeHtml(trainingLine)}</p>
+      <p class="ingredient-note-evidence"><a href="${escapeAttribute(product.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(product.sourceLabel)} ↗</a> · checked ${escapeHtml(product.checkedAt)}
+      ${product.additionalSource?` · <a href="${escapeAttribute(product.additionalSource)}" target="_blank" rel="noopener noreferrer">Product details ↗</a>`:''}
+       · <a href="${escapeAttribute(href)}" target="_blank" rel="noopener noreferrer">Original PDF ↗</a></p>
+    </article>`).join('')}</div>
+  </details>`;
+}
+
 function quickReadMarkup(entry) {
   const contrast = getRecipeContrast(entry);
   const recipe = ['Cocktail', 'Mocktail'].includes(entry.family);
@@ -3015,6 +3040,7 @@ function quickReadMarkup(entry) {
         ${entry.strength?.note ? `<div class="service-strength"><h3>Strength reference</h3><p>${escapeHtml(formatStrength(entry.strength) || 'Not published')}</p><small>${escapeHtml(entry.strength.note)}</small></div>` : ''}
       </div>
       ${profileIngredientMarkup(entry,recipe)}
+      ${supplementalIngredientMarkup(entry)}
       ${recipeReferencesMarkup(entry)}
     </section>`;
 }

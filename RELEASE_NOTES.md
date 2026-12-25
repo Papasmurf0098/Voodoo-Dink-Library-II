@@ -1,6 +1,18 @@
-# December 24, 2026 · cycle 92 (candidate)
+# December 24, 2026 · cycle 94 (tested candidate)
 
-Compact search scope switcher replaces two long stacked scope buttons with three short explicit choices (All text, Ingredients, Tasting). Visual check mark and selected border/background, aria-pressed state and accessible names including visible words; minimum 44px targets. All text clears only specialized corpus and tasting stage, not query or other collection restrictions. Existing toggle behavior, training and broad widening remain. Actual baseline 320×568 group height96 broad/205 tasting, indistinguishable pressed/unpressed background and border after hover; candidate live geometry pending. Two red-to-green regression groups and label-in-name check, no data or index changes. Complete local gate 384/384, 44 hashes.
+Direct ingredient product-note jump from the existing profile section chooser or exact original training Ingredients field; a single optional disclosure focuses without changing the profile route or closing training. No new control for unrelated recipes, no duplicated source facts. Grouped 93–94 candidate: 387/387 tests and 44 release hashes verified. Main remains unchanged pending CI/publication.
+
+---
+
+# December 24, 2026 · cycle 93 (tested candidate)
+
+Ten ingredient-only product notes (Brugal 1888, Bulleit Bourbon, Papa’s Pilar Blonde, Caffè Borghetti, Tempus Fugit cacao/menthe, Chareau, Carpano Bianco, Hoodoo, Ancho Reyes Verde) scoped to 13 exact original training lines across ten cocktail profiles. Five exact recorded ingredient lines also shown separately. Optional in-profile disclosure, no new standalone catalog entry, no new availability or actual recipe/strength claim. Verified 386/386 local tests, 44 release hashes and identical source catalogs; pending publication.
+
+---
+
+# December 24, 2026 · cycle 92 (published)
+
+Compact search scope switcher replaces two long stacked scope buttons with three short explicit choices (All text, Ingredients, Tasting). Visual check mark and selected border/background, aria-pressed state and accessible names including visible words; minimum 44px targets. All text clears only specialized corpus and tasting stage, not query or other collection restrictions. Existing toggle behavior, training and broad widening remain. Actual baseline 320×568 group height96 broad/205 tasting, indistinguishable pressed/unpressed background and border after hover; actual 320×568 Chrome broad 96→44px, tasting 205→133px, same width247; three 44px controls same row, active check/gold border and dark purple background, no measured layout issues. Two red-to-green regression groups and label-in-name check, no data or index changes. PR #32 main 36094df7, 384/384 local and Node22/24 CI51690717343, Pages51690888570 and ten live paths exact. Honey roast-chicken Palate32 → All text116, query/dish retained and stage hidden.
 
 ---
 
