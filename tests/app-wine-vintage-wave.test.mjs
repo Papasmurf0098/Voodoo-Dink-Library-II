@@ -44,3 +44,9 @@ test('the new Sonoma Coast finish remains stage-specific rather than generalizin
  assert.ok(filterCatalog(entries,{...base,tastingStage:'Additional finish'}).some(e=>e.id==='chalk-hill'));
  assert.ok(!filterCatalog(entries,{...base,tastingStage:'Additional aroma'}).some(e=>e.id==='chalk-hill'));
 });
+
+test('Caymus full body and medium-plus acidity do not imply medium body in review lookup',()=>{
+ const base={family:'Wine',category:'All',scope:'all',favorites:new Set(),recent:[],confidence:'All',dish:'',flavor:'',menu:'',tastingOnly:true,tastingStage:'Additional references'};
+ assert.ok(filterCatalog(entries,{...base,query:'full body'}).some(e=>e.id==='caymus'));
+ assert.ok(!filterCatalog(entries,{...base,query:'medium body'}).some(e=>e.id==='caymus'));
+});

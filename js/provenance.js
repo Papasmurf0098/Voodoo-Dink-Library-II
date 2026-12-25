@@ -257,7 +257,7 @@ const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
     sourceName:'Ken’s Wine Guide · tasting panel',
     sourceUrl:'https://www.kenswineguide.com/wine_review/Caymus-2023-Napa-Valley-Cabernet-Sauvignon',
     rows:[
-      {stage:'Texture / palate',line:'Full body, rounded smooth mouthfeel and integrated medium-plus acidity; concentrated black cherry and cedar, cola, licorice, toffee, clove and menthol accents.'},
+      {stage:'Texture / palate',line:'Full body, rounded smooth mouthfeel and integrated, moderately high acidity; concentrated black cherry and cedar, cola, licorice, toffee, clove and menthol accents.'},
       {stage:'Aroma',line:'Restrained black licorice and cherry cola with hints of violet, tobacco and chocolate.'},
       {stage:'Finish',line:'Fine tannins persist pleasantly.'},
     ],
