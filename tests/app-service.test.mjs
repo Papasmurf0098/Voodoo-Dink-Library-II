@@ -1144,3 +1144,34 @@ test('existing strength selector predicts reference ABV bands and excludes menu-
     assert.equal(new URL(ui.win.location.href).searchParams.get('family'),'Wine');
   }finally{ui.close();}
 });
+
+test('compact search-mode group makes broad scope explicit and preserves every remaining restriction',async()=>{
+  const ui=await mount('?q=pear&family=Whiskey&dish=roast-chicken');
+  try{
+    const group=ui.$('.search-mode-buttons');
+    assert.ok(group);
+    assert.equal(group.getAttribute('role'),'group');
+    const modes=()=>[...group.querySelectorAll('button')].map(el=>[el.dataset.action,el.getAttribute('aria-pressed')]);
+    assert.deepEqual(modes(),[['broad-search','true'],['ingredient-search','false'],['tasting-search','false']]);
+    assert.deepEqual([...group.querySelectorAll('button .search-mode-label')].map(el=>el.textContent),['All text','Ingredients','Tasting']);
+    for(const button of group.querySelectorAll('button'))assert.ok(button.getAttribute('aria-label').toLowerCase().includes(button.querySelector('.search-mode-label').textContent.toLowerCase()));
+    const broad=ui.$('#resultCount').textContent;
+    ui.click('[data-action="tasting-search"]');
+    assert.deepEqual(modes(),[['broad-search','false'],['ingredient-search','false'],['tasting-search','true']]);
+    const stage=ui.$('#tastingStageSelect');stage.value='Palate';stage.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
+    ui.click('[data-action="broad-search"]');
+    assert.deepEqual(modes(),[['broad-search','true'],['ingredient-search','false'],['tasting-search','false']]);
+    const params=new URL(ui.win.location.href).searchParams;
+    assert.equal(params.get('q'),'pear');
+    assert.equal(params.get('family'),'Whiskey');
+    assert.equal(params.get('dish'),'roast-chicken');
+    assert.equal(params.has('tasting'),false);
+    assert.equal(params.has('tastingStage'),false);
+    assert.equal(ui.$('#resultCount').textContent,broad);
+    ui.click('[data-action="ingredient-search"]');
+    assert.deepEqual(modes(),[['broad-search','false'],['ingredient-search','true'],['tasting-search','false']]);
+    ui.click('[data-action="ingredient-search"]');
+    assert.equal(ui.$('[data-action="broad-search"]').getAttribute('aria-pressed'),'true');
+    assert.equal(ui.$('#resultCount').textContent,broad);
+  }finally{ui.close();}
+});

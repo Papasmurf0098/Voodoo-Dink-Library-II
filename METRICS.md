@@ -409,7 +409,7 @@ Actual live Espresso Old Fashioned: seven recorded ingredient lines, zero direct
 
 16 exact preserved catalog-line reference rows plus 16 exact original training-page/line rows (3 exact product names, 13 name-level) produce 32 source rows and 17 unique recipe/product navigation pairs across 15 cocktails and 13 products. Fifteen catalog relationships also have a training row; Aperol Spritz remains catalog-only, Snake Oil Salesman training-only. A combined reverse card displays each source separately without claiming recipe consistency. Original sheet transcription, build, comparison and study evidence remain unchanged. Synthetic navigation confirms training-only opens the existing source disclosure and returns to the original reverse link; exact training occurrence is restored when the same product also appears in catalog ingredients. Actual Big Lebowski → SVEDKA → Previous returned original training source focus and open disclosure at scroll2991; actual Corazón Blanco training-only Snake Oil link opened page11, catalog Silver plain text intact.
 
-### Qualified numeric strength range retrieval (cycle 91, candidate)
+### Qualified numeric strength range retrieval (cycle 91, published)
 
 Deterministic counts from the 359 distinct current profiles, using only numeric product-reference evidence:
 
@@ -422,4 +422,8 @@ Deterministic counts from the 359 distinct current profiles, using only numeric 
 | Menu-designated non-alcoholic (not included in numeric ranges) | 11 |
 | Strength not established | 125 |
 
-The three ranges partition exactly 223 qualified product reference profiles; 0, 15, 40 and 100 synthetic boundaries checked; menu designations, label-dependent values and invalid numeric values do not silently enter the ranges. All 36 distinct Wine profiles are strength-unconfirmed, so a zero numeric range cannot be interpreted as no suitable wine. Prospective evidence counts and exact selected results compared in four composite scenarios across dish, taste stage, scope and query; old evidence filters and ABV sort remain intact. No verified actual venue serving or alcohol-amount claim. Actual UI verification pending.
+The three ranges partition exactly 223 qualified product reference profiles; 0, 15, 40 and 100 synthetic boundaries checked; menu designations, label-dependent values and invalid numeric values do not silently enter the ranges. All 36 distinct Wine profiles are strength-unconfirmed, so a zero numeric range cannot be interpreted as no suitable wine. Prospective evidence counts and exact selected results compared in four composite scenarios across dish, taste stage, scope and query; old evidence filters and ABV sort remain intact. No verified actual venue serving or alcohol-amount claim. Actual 320×568 desktop Chrome: full strength counts 359/223/11/125 and ranges 15/78/130; ≤15% 15 cards all Reference ABV, 215×44 select, note visible; Wine zero → explicit 36 unconfirmed Wine results. No measured horizontal overflow.
+
+### Compact search mode selector (cycle 92, candidate)
+
+Actual prior 320×568 Chrome group client width 247px, height 96px in broad mode (222×44 and 172×44 buttons in two rows) and 205px with the tasting explanation. Active and inactive button background and border identical after hover. Candidate three short choices retain 44px minimum height, one responsive grid, visible check mark and selected contrast, plus explicit return to all text without widening other filters. DOM confirms broad→tasting→Palate→all text restores the original count/query/family/dish, ingredient toggle existing behavior remains, accessible labels include the visible text. Actual after-deployment measurements pending.
