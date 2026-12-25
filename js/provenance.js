@@ -49,6 +49,53 @@ export function reviewStatusLabel(status) {
 // they do not establish the current formulation or venue pour. No generic
 // brand or other expression may inherit the notes.
 const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
+  'kim-crawford': {
+    family:'Wine', name:'Kim Crawford Sauvignon Blanc', sampleYear:'2025', dateLabel:'2024 vintage · tasted September 11, 2025 · 13.5% reference sample', checkedAt:'2026-12-25',
+    sourceName:'Beverage Testing Institute',
+    sourceUrl:'https://www.tastings.com/Wine-Review/Kim-Crawford-2024-Sauvignon-Blanc-Marlborough-New-Zealand-11-18-2025.aspx',
+    rows:[
+      {stage:'Texture / palate',line:'Supple, bright medium-to-full body; passionfruit, grapefruit, Meyer lemon and yellow pepper.'},
+      {stage:'Aroma',line:'Passionfruit, grapefruit, Meyer lemon and yellow pepper, also noted on the palate.'},
+      {stage:'Finish',line:'Smooth, medium-long close suggesting grapefruit sorbet and peach.'},
+    ],
+  },
+  'meiomi': {
+    family:'Wine', name:'Meiomi Pinot Noir', sampleYear:null, dateLabel:'2023 vintage · December 31, 2025 issue · 14.5% reference; sample date not stated', checkedAt:'2026-12-25',
+    sourceName:'Wine Enthusiast · Tonya Pitts',
+    sourceUrl:'https://www.wineenthusiast.com/buying-guide/meiomi-2023-meiomi-2023-pinot-noir-pinot-noir-california/',
+    rows:[
+      {stage:'Palate',line:'Dark cherry, loganberry, vanilla and mocha.'},
+      {stage:'Aroma',line:'Fresh raspberry and red plum with coriander and mushroom nuances.'},
+      {stage:'Finish',line:'Juicy fruit and a dry tannin impression.'},
+    ],
+  },
+  'perrier-jouet': {
+    family:'Wine', name:'Perrier-Jouet Grand Brut Champagne NV', sampleYear:null, dateLabel:'NV · October 1, 2024 issue · 12.5% reference; sample date not stated', checkedAt:'2026-12-25',
+    sourceName:'Wine Enthusiast · Roger Voss',
+    sourceUrl:'https://www.wineenthusiast.com/buying-guide/perrier-jouet-nv-grand-brut-champagne-454075/',
+    rows:[
+      {stage:'Texture / palate',line:'Lively mouthfeel and crisp acidity, with gentle white fruit and citrus flavors.'},
+    ],
+  },
+  'veuve-clicquot-yellow-label': {
+    family:'Wine', name:'Veuve Clicquot Yellow Label Brut Champagne NV', sampleYear:null, dateLabel:'NV · December 1, 2024 issue · 12.5% reference; sample date not stated', checkedAt:'2026-12-25',
+    sourceName:'Wine Enthusiast · Roger Voss',
+    sourceUrl:'https://www.wineenthusiast.com/buying-guide/veuve-clicquot-ponsardin-brut-yellow-label-champagne/',
+    rows:[
+      {stage:'Texture / palate',line:'Soft, fruit-forward palate.'},
+      {stage:'Aroma',line:'White fruit and floral notes.'},
+    ],
+  },
+  'darioush': {
+    family:'Wine', name:'Darioush Signature Cabernet Sauvignon', sampleYear:null, dateLabel:'2021 vintage · April 1, 2025 issue · 15.4% reference; sample date not stated', checkedAt:'2026-12-25',
+    sourceName:'Wine Enthusiast · Elaine Chukan Brown',
+    sourceUrl:'https://www.wineenthusiast.com/buying-guide/darioush-2021-signature-cabernet-sauvignon-cabernet-sauvignon-napa-valley/',
+    rows:[
+      {stage:'Texture / palate',line:'Robust, succulent full body; the review notes dark fruit and abundant spice across aroma and flavor.'},
+      {stage:'Finish',line:'Extended finish with a mineral impression.'},
+    ],
+  },
+
   'don-julio-1942': {
     family:'Spirit', name:'Don Julio 1942', sampleYear:null, dateLabel:'Fall 2025 competition report · sample date and proof not stated', checkedAt:'2026-12-25',
     sourceName:'NY International Spirits Competition trade panel',

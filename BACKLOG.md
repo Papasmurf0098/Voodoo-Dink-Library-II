@@ -1,5 +1,9 @@
 # Voodoo Dink Library · improvement backlog
 
+## Candidate 199–200 · implemented, test and publish
+- Five exact independent wine samples now appear in existing additional review, stage comparison and practice; all old sources and checkpoint cards remain intact. Verify with full suite and public deployment, then review actual wine UI.
+- Next: identify further source-backed wine or beer gaps without adding mandatory menu/control, and inspect practical search and service friction. Far Niente wine identity requires exact label before new reference.
+
 ## Candidate 197–198, implemented; verify and publish
 - Six point-specific aperitif and liqueur category cards and additive old Spirit All checkpoint recovery; style citation links share 44px minimum and scalable text. Check actual mobile-width style practice after release.
 - Avoid redundant category guides or training menus. Continue only with demonstrably useful service gaps or accessibility/reliability regressions.
