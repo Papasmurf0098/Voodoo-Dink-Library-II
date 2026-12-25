@@ -586,7 +586,7 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
   const stage = tasting&&TASTING_SEARCH_SCOPES.includes(state.tastingStage)?state.tastingStage:'';
   const countStages=tasting&&navigationCounts?.tastingStages;
   const matchesWords=tokens=>Boolean(tokens?.length)&&terms.every(term=>tokens.some(token=>token.startsWith(term)));
-  if(navigationCounts)navigationCounts.additionalReferenceCount=0;
+  if(navigationCounts){navigationCounts.additionalReferenceCount=0;navigationCounts.trainingReferenceCount=0;}
   const field = state.trainingOnly && Object.hasOwn(TRAINING_FIELDS,state.trainingField) ? state.trainingField : '';
   const add = (map,key) => map.set(key,(map.get(key)||0)+1);
   // Unrestricted counts within the chosen search corpus let empty-state
@@ -604,7 +604,8 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
       if (inCorpus) recovery.current++;
     }
     const matchesAdditional=Boolean(navigationCounts&&matchesWords(entry._tastingStageTokens?.[ADDITIONAL_TASTING_SCOPE]));
-    if (!inCorpus && !matchesAdditional && (!countStages||(!entry._tastingTokens?.length&&!entry._tastingStageTokens?.[ADDITIONAL_TASTING_SCOPE]?.length))) return false;
+    const matchesTraining=Boolean(navigationCounts&&entry._trainingSearch&&terms.every(term=>entry._trainingSearch.includes(term)));
+    if (!inCorpus && !matchesAdditional && !matchesTraining && (!countStages||(!entry._tastingTokens?.length&&!entry._tastingStageTokens?.[ADDITIONAL_TASTING_SCOPE]?.length))) return false;
     const familyMatches = state.family === 'All' || entry.family === state.family;
     const categoryMatches = state.category === 'All' || entry.category === canonicalCategory(state.family,state.category);
     if (!navigationCounts && (!familyMatches || !categoryMatches)) return false;
@@ -631,6 +632,8 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
     // the previous search corpus. All other selected filters remain intact.
     if(matchesAdditional&&familyMatches&&categoryMatches&&dishMatches&&strengthMatches&&sectionMatches&&flavorMatches)
       navigationCounts.additionalReferenceCount++;
+    if(matchesTraining&&familyMatches&&categoryMatches&&dishMatches&&strengthMatches&&sectionMatches&&flavorMatches)
+      navigationCounts.trainingReferenceCount++;
     if(!inCorpus&&!countStages)return false;
     // Separate name results obey all current recipe filters but not the
     // original text query; never add them to the ordinary profile counts.
@@ -946,13 +949,16 @@ export function relatedReasons(a,b) {
 }
 export function getRelated(entries, entry, limit = 6) {
   if (!entry) return [];
+  const unresolved=tastingSummary(entry).label==='Reference needs confirmation';
+  // Unknown flight contents provide no basis for automatic related picks.
+  if(unresolved&&/flight/i.test(entry.category||''))return [];
   const scored = entries
     .filter(candidate=>candidate.id!==entry.id&&candidate.family===entry.family)
     .map(candidate=>{
       const context=relatedContext(entry,candidate);
       return {candidate,context,score:5*Number(context.subtype)+5*Number(context.producer)+2*context.flavors.length+5*context.ingredientTerms.length};
     })
-    .filter(({context})=>recipeFamily(entry)?context.subtype||context.ingredientTerms.length>0||context.flavors.length>=2:context.category||context.subtype||context.producer||context.flavors.length>=2)
+    .filter(({context})=>unresolved?context.producer||context.subtype:recipeFamily(entry)?context.subtype||context.ingredientTerms.length>0||context.flavors.length>=2:context.category||context.subtype||context.producer||context.flavors.length>=2)
     .sort((a,b)=>Number(b.context.category)-Number(a.context.category)||b.score-a.score||
       b.context.overlap-a.context.overlap||
       Number(b.candidate.menu?.status==='listed')-Number(a.candidate.menu?.status==='listed')||

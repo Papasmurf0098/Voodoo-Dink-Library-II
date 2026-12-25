@@ -4,11 +4,11 @@
 
 A tasting and service reference for Voodoo Bayou, Palm Beach Gardens. 360 stored beverage records (359 distinct profiles), 56 active menu dishes, 774 editorial drink/dish suggestions, and 25 readable original training sheets containing 237 exact transcribed source lines. Menu listings and producer references are educational records, not confirmation of current stock, actual pours, recipes, vintages, or allergy status.
 
-## Candidate rounds 215–218
-Exact ordinary study count and round completion controls, more readable narrow profile titles, and lossless development-history consolidation. Final verification pending.
+## Candidate rounds 222–224
+Direct original training mode and exact prospective count, plus stable comparison scopes when candidate sets overlap. Final verification pending.
 
 ## Current release
-214 development rounds deployed through [PR #74](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/74); 599 tests in New York and UTC, Node 22/24 CI and 17 exact public assets. 56 listed dishes, 774 editorial suggestions, 73 additional tasting references including 10 wines, 25 original training sheets and 46 style questions. Eight independent primary/additional tasting-stage sessions keep their progress when changing stages, and legacy checkpoints retain exact source boundaries. Actual 320×568/200% desktop stage switch, reload and independent ending verified; physical iPhone, VoiceOver, native touch, installed disconnection and venue bottle identity remain unverified. See [NEXT_SESSION.md](NEXT_SESSION.md).
+218 rounds deployed through [PR #75](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/75); 601 tests in New York and UTC, Node22/24 CI and 17 exact public assets. 56 listed dishes, 774 editorial suggestions, 73 additional tasting references, 25 original training sheets and 46 style questions. Actual narrow desktop typography and study controls verified. No physical iPhone, VoiceOver, native touch, installed disconnection or actual venue bottle confirmation. See [NEXT_SESSION.md](NEXT_SESSION.md).
 
 ## Find, compare and study
 

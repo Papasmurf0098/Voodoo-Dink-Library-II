@@ -1382,7 +1382,7 @@ test('empty ingredient results recover to source-listed profiles and switching t
     ui.click('[data-action="toggle-filters"]');
     const checkbox=ui.$('#trainingOnly');checkbox.checked=true;checkbox.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
     assert.equal(ui.$('#resultCount').textContent,'25 profiles');
-    assert.equal(ui.$('#ingredientSearchControl').hidden,true);
+    assert.equal(ui.$('#ingredientSearchControl').hidden,false);assert.equal(ui.$('[data-action="training-mode"]').getAttribute('aria-pressed'),'true');
     assert.equal(ui.win.location.search.includes('ingredients=1'),false);
     assert.match(ui.win.location.search,/training=1/);
   }finally{ui.close();}
