@@ -6,8 +6,8 @@
 ## Candidate 212–213 · implemented, verify
 - Multiple primary-stage checkpoints plus explicit stage-specific practice controls. Next, preserve independent-review stage checkpoints across stage detours and legacy recovery if robust; full test suite and browser verification.
 
-## Candidate 210–211 · implemented, verify
-- Five additional independent wine sample notes and exact additive recall continuity through six waves. Full suite and desktop primary/secondary stage workflow verification. Avoid unsupported variant or older archival additions.
+## Deployed 210–211
+- Five additional independent wine sample notes, exact additive recall continuity through six waves, full suite and live narrow secondary-stage workflow verified. Avoid unsupported variant or older archival additions.
 
 ## Deployed 208–209
 - Primary-stage focused recall and exact source/selection identity with legacy general palate round preserved; direct aroma practice, profile return, reload and legacy palate verified on live desktop.
