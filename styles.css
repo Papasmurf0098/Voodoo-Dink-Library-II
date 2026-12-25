@@ -620,6 +620,9 @@ body { background-color: var(--obsidian); }
 .service-brief-grid h3 { font-size: .82rem; color: var(--green); margin: 0 0 4px; }
 .service-brief-grid p { font-size: .95rem; margin: 0; line-height: 1.45; }
 .service-brief-grid small { display: block; color: var(--muted); font-size: .8rem; line-height: 1.45; margin-top: 5px; }
+.service-secondary-pairing { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 10px; min-width: 0; overflow-wrap: anywhere; }
+.service-pairing-jump { min-height: 44px; max-width: 100%; text-align: start; white-space: normal; overflow-wrap: anywhere; }
+.pairing-group[data-pairing-dish]:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .service-brief .note-group span { font-size: .875rem; }
 .ingredient-reference-link, .ingredient-note-button { display: grid; gap: 3px; align-content: center; min-height: 44px; min-width: 0; max-width: 100%; overflow-wrap: anywhere; text-align: left; padding: 7px 10px; border: 1px solid var(--line); border-radius: 10px; background: #71449d26; color: var(--ink); font-size: .875rem; }
 .ingredient-reference-link strong, .ingredient-note-button strong { font-weight: 600; }
