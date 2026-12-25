@@ -1,18 +1,27 @@
 # December 24, 2026 · cycle 103 (published)
 
-## Candidate cycle 165 · study additional tasting references
+## Candidate cycle 166 · enlarged-text selection shrink
+
+PR62 rounds 161–165 deployed main 241448530846b542103086365508f91ba5d6c36a, exact tree 5f36ec4d258360f12406a75476841817611b99b2, runtime 47bd60c69b03e1a82e16223b; 511/511 local, CI 51735311172 Node22/24 success, Pages 51735510337 build/deploy/report success, 15 public paths match exact bytes. All 359 related rankings/reasons, nine flavor facets, both catalog JSONs unchanged.
+
+Actual release165, 320×568 desktop CSS viewport at 200% root text: chicory ginger nuts primary 0→1 additional Appleton, exact Jan 19 2024 43% sample finish excerpt, profile note focus top133. Appleton/Santa Teresa comparison 2 references, section y3876→133 and reciprocal focus return; zero measured issues in comparison. Practice single Appleton answer, Inspect tasting reference focus top183 and exact return to revealed card, Pause offers resume 1/1. Enlarged-text study result-bar overflow observed: result bar 247px client, 422px scroll; tasting label 422px and native select 420px client, library stage 271px client vs434px scroll. Study panel itself fit 245px. Root cause auto minimum intrinsic option width and non-shrinking flex label, not the answer. Cycle166 bounds label and select, retains 44px height and measures label explicitly.
+
+Targeted layout test red→green (25/25 layout checks); full 512/512 passed; publication pending. No native phone, VoiceOver or touch claims.
+
+
+## Deployed cycle 165 · study additional tasting references
 When Additional references is selected, existing Study selection becomes a separate source-scoped recall mode, not primary notes. Exact sourced review impressions reveal separately; inspect the original note and return to the same card; independent same-tab checkpoints, optional review and unique bounded batches.
 
-## Candidate cycle 164 · recover matching tasting sources
+## Deployed cycle 164 · recover matching tasting sources
 If a search returns zero profiles in primary or additional notes but the other corpus has exact matches, one counted action switches only that search field. No automatic broadening, no additional dashboard.
 
-## Candidate cycle 163 · additional tasting reference search
+## Deployed cycle 163 · additional tasting reference search
 One explicit choice under existing tasting lookup finds source-scoped review words without combining primary and independent notes or changing legacy flavor counts. Results link directly to the existing note; other filter choices, exact field excerpts and Back maintained.
 
-## Candidate cycle 162 · direct comparison tasting navigation
+## Deployed cycle 162 · direct comparison tasting navigation
 Compare has a single counted shortcut to its existing additional tasting evidence, with an exact return to the same control. Only present when at least one reference exists.
 
-## Candidate cycle 161 · exact additional tasting observations
+## Deployed cycle 161 · exact additional tasting observations
 Five independent exact sample references: Appleton Rare Casks 12, St. George Terroir, Teremana Blanco and Reposado, Espolòn Blanco. Source and date scope separate from venue profile; 23 additional references, no primary changes.
 
 
