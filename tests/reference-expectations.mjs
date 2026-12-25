@@ -2,6 +2,7 @@
 // Update this explicit test-only roster when a source-backed reference is added.
 // Never import the production catalog or provenance to compute expected values.
 export const REFERENCE_ROSTER = Object.freeze([
+  ["3-finger-jack","Wine","Aroma","Finish","Texture / palate"],
   ["8-years-in-the-desert","Wine","Aroma","Texture / palate"],
   ["abita-purple-haze","Beer","Aroma","Finish","Texture / palate"],
   ["abstract","Wine","Aroma","Finish","Texture / palate"],
@@ -23,6 +24,7 @@ export const REFERENCE_ROSTER = Object.freeze([
   ["casamigos-blanco","Spirit","Aroma","Finish","Texture / palate"],
   ["casamigos-mezcal-joven","Spirit","Aroma","Finish","Texture / palate"],
   ["casamigos-reposado","Spirit","Aroma","Finish","Texture / palate"],
+  ["cave-de-lugny-les-charmes","Wine","Aroma","Finish","Palate"],
   ["caymus","Wine","Aroma","Finish","Texture / palate"],
   ["chalk-hill","Wine","Aroma","Finish","Palate"],
   ["chivas-regal-12-year","Whiskey","Aroma","Finish","Texture / palate"],
@@ -48,6 +50,7 @@ export const REFERENCE_ROSTER = Object.freeze([
   ["far-niente","Wine","Aroma","Finish","Palate"],
   ["fernet-branca","Spirit","Aroma","Finish","Texture / palate"],
   ["few-straight-bourbon","Whiskey","Aroma","Finish","Texture / palate"],
+  ["fleurs-de-prairie","Wine","Aroma","Texture / palate"],
   ["fortaleza-anejo","Spirit","Aroma","Finish","Palate"],
   ["fortaleza-blanco","Spirit","Aroma","Finish","Palate"],
   ["fortaleza-reposado","Spirit","Aroma","Finish","Palate"],
@@ -72,6 +75,7 @@ export const REFERENCE_ROSTER = Object.freeze([
   ["meiomi","Wine","Aroma","Finish","Palate"],
   ["michelob-ultra","Beer","Texture / palate"],
   ["michters-us1-single-barrel-straight-rye","Whiskey","Aroma","Finish","Texture / palate"],
+  ["mise-en-place","Wine","Texture / palate"],
   ["moet-chandon","Wine","Aroma","Texture / palate"],
   ["monkey-47-schwarzwald-dry-gin","Spirit","Aroma","Finish","Texture / palate"],
   ["monkey-shoulder","Whiskey","Aroma","Finish","Palate"],
@@ -114,6 +118,7 @@ export const REFERENCE_ROSTER = Object.freeze([
   ["veuve-clicquot-rose","Wine","Aroma","Finish","Palate"],
   ["veuve-clicquot-yellow-label","Wine","Aroma","Texture / palate"],
   ["voodoo-ranger","Beer","Aroma","Palate"],
+  ["whispering-angel","Wine","Aroma","Finish","Palate"],
   ["whistlepig-10-year","Whiskey","Aroma","Finish","Texture / palate"],
   ["whistlepig-15-year-estate-oak-rye","Whiskey","Aroma","Finish","Texture / palate"],
   ["whistlepig-piggyback-6-year-rye","Whiskey","Aroma","Finish","Texture / palate"],
@@ -186,6 +191,7 @@ export const ADDITIVE_REFERENCE_WAVES=Object.freeze([
   [105,["suntory-toki","green-spot","redbreast-12-year","jameson-caskmates-stout-edition","compass-box-peat-monster"]],
   [110,["chivas-regal-12-year","redbreast-15-year","jameson-caskmates-ipa-edition","monkey-shoulder","lagavulin-16-year"]],
   [115,["fortaleza-blanco","fortaleza-reposado","fortaleza-anejo","siete-leguas-blanco","siete-leguas-anejo"]],
+  [120,["whispering-angel","3-finger-jack","mise-en-place","cave-de-lugny-les-charmes","fleurs-de-prairie"]],
 ]);
 export function referenceIdsAfterCount(count){
  const index=ADDITIVE_REFERENCE_WAVES.findIndex(([before])=>before===count);

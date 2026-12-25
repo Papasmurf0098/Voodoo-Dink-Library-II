@@ -49,6 +49,109 @@ export function reviewStatusLabel(status) {
 // they do not establish the current formulation or venue pour. No generic
 // brand or other expression may inherit the notes.
 const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
+  "whispering-angel": {
+    "family": "Wine",
+    "name": "Whispering Angel Rose",
+    "sampleYear": "2025",
+    "dateLabel": "June 12, 2026 tasting · 2025 Côtes de Provence rosé, 13% listed; venue vintage unconfirmed",
+    "checkedAt": "2026-12-25",
+    "sourceName": "Falstaff · Benjamin Herzog, Dominik Vombach, Peter Moser and panel",
+    "sourceUrl": "https://www.falstaff.com/en/wines/chateau-desclans-2025-whispering-angel-1",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Dry, savory and saline on entry, with generous fruit and fine herbal spice."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Melon, wild strawberry and peach, citrus peel, smoky spice, flint, pepper and Mediterranean herbs."
+      },
+      {
+        "stage": "Finish",
+        "line": "Long, fresh citrus and a sea-salt-like accent."
+      }
+    ]
+  },
+  "3-finger-jack": {
+    "family": "Wine",
+    "name": "Three Finger Jack East Side Ridge Cabernet Sauvignon",
+    "sampleYear": "2023",
+    "dateLabel": "April 1, 2026 issue · 2023 East Side Ridge Lodi Cabernet Sauvignon, 15% listed; tasting day and venue vintage unconfirmed",
+    "checkedAt": "2026-12-25",
+    "sourceName": "Wine Enthusiast · Tonya Pitts",
+    "sourceUrl": "https://www.wineenthusiast.com/buying-guide/three-finger-jack-2023-east-side-ridge-cabernet-sauvignon-lodi/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Rounded, juicy and spicy; mulberry, red plum, a bourbon-like dark cherry impression, coriander and tobacco."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Boysenberry, raspberry preserves, maple, vanilla cream, cardamom and sarsaparilla."
+      },
+      {
+        "stage": "Finish",
+        "line": "Long, supple, dry close."
+      }
+    ]
+  },
+  "mise-en-place": {
+    "family": "Wine",
+    "name": "Textbook 'Mise en Place' Oakville Cabernet Sauvignon",
+    "sampleYear": "2022",
+    "dateLabel": "April 1, 2026 issue · 2022 Oakville Mise en Place Cabernet Sauvignon, 13.9% listed; tasting day and venue vintage unconfirmed",
+    "checkedAt": "2026-12-25",
+    "sourceName": "Wine Enthusiast · Elaine Chukan Brown",
+    "sourceUrl": "https://www.wineenthusiast.com/buying-guide/textbook-2022-mise-en-place-cabernet-sauvignon-oakville/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Silky feel and softening tannins; brambly blackberry, plum and mocha with spice."
+      }
+    ]
+  },
+  "cave-de-lugny-les-charmes": {
+    "family": "Wine",
+    "name": "Cave de Lugny Macon-Lugny 'Les Charmes' Chardonnay",
+    "sampleYear": "2024",
+    "dateLabel": "December 1, 2026 issue · 2024 Mâcon-Lugny Les Charmes Chardonnay, 12.5% listed; tasting day and venue vintage unconfirmed",
+    "checkedAt": "2026-12-25",
+    "sourceName": "Wine Enthusiast · Anna-Christina Cabrales",
+    "sourceUrl": "https://www.wineenthusiast.com/buying-guide/cave-de-lugny-2024-les-charmes-chardonnay-chardonnay-macon-lugny/",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Firm; briefly tart green fruit, then a wet-stone mineral impression."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Field grass, sliced yellow apple, blossom from peach trees and wildflowers."
+      },
+      {
+        "stage": "Finish",
+        "line": "Wet river stone character continues through the finish."
+      }
+    ]
+  },
+  "fleurs-de-prairie": {
+    "family": "Wine",
+    "name": "Fleurs de Prairie Rose",
+    "sampleYear": "2025",
+    "dateLabel": "May 1, 2026 issue · 2025 Languedoc rosé, 12.5% listed; tasting day and venue vintage unconfirmed",
+    "checkedAt": "2026-12-25",
+    "sourceName": "Wine Enthusiast · Matt Kettmann",
+    "sourceUrl": "https://www.wineenthusiast.com/buying-guide/fleurs-de-prairie-2025-rose-languedoc/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Soft-feeling palate with a pronounced bubblegum impression."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Pronounced strawberry guava and tuberose."
+      }
+    ]
+  },
   "fortaleza-blanco": {
     "family": "Spirit",
     "name": "Fortaleza Blanco",
