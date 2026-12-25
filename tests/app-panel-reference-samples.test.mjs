@@ -31,7 +31,7 @@ test('five new exact independent references preserve chilled panel and edition s
  assert.match(byId('few-straight-bourbon').tasting.body,/not separately described/i);
  const normalized=normalizeCatalog({entries:es}),grey=normalized.find(x=>x.id==='grey-goose-vodka');
  const state={family:'All',category:'All',scope:'all',query:'',favorites:new Set(),recent:[],confidence:'All',dish:'',flavor:'',menu:'',tastingOnly:true};
- for(const [stage,count] of [['Additional references',73],['Additional aroma',63],['Additional palate / texture',73],['Additional finish',60]])assert.equal(filterCatalog(normalized,{...state,tastingStage:stage}).length,count);
+ for(const [stage,count] of [['Additional references',79],['Additional aroma',69],['Additional palate / texture',79],['Additional finish',66]])assert.equal(filterCatalog(normalized,{...state,tastingStage:stage}).length,count);
  assert.deepEqual(tastingMatchLines(grey,'','Additional finish'),[]);
  assert.ok(tastingMatchLines(grey,'melon','Additional palate / texture').length);
  assert.deepEqual(tastingMatchLines(grey,'melon','Additional aroma'),[]);
