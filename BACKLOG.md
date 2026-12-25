@@ -1,7 +1,8 @@
 # Voodoo Dink Library · improvement backlog
 
-## Next practical candidates after local rounds 179–181
-- Reconstruct candidate from local checkpoint or verified development branch; verify full check and selected source note heading/learning recovery when deployed. Main remains 178. No second upload of the same tree.
+## Next practical candidates after local rounds 179–184
+- Finish full local verification and deploy a single exact candidate after CI. Verify selected source note, practice recovery, new food coverage and shared evidence links. Main remains 178 until Pages confirms the candidate.
+- Location menu: inspect any remaining omitted brunch mains against exact venue-listed components; preserve legacy dish IDs, prior relationships and separately sourced editorial suggestions. Do not guess seasonal stock or ingredients.
 - Review genuine menu updates for new listed dishes/drinks, only from the location-linked venue reference; no stock/recipe speculation or full audit restart.
 - Assess practical service workflows and source gaps not already resolved. Add only independently useful feature or correction; e.g. cache public reference ID metadata by immutable catalog array if repeated pause validation is measurable. Preserve stage and evidence scope, study data and old direct routes.
 

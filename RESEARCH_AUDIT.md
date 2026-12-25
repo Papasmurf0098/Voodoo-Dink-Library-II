@@ -1,5 +1,9 @@
 # Current audit status · December 24, 2026 (published)
 
+## Cycle 183 · complete seven missing lunch/dinner entrée references (Dec25)
+Direct [Palm Beach Gardens location](https://voodoobayou.com/palmbeachgardens/) links the [retrieved menu](https://voodoobayou.com/menu/). Both Lunch/Dinner sections explicitly list the seven named entrees in the new [ledger](audits/pairing-expansion-2026-12-25-entrees.json). Differentiate fried oyster Po’ Boy from historical fried oysters and current Frenchmen Fried Oysters; shrimp choice recorded as blackened or fried. New relationships are individual editorial applications of the rechecked product/winery, brewery or mineral-water references; WSET wine/beer principles and general bourbon flavor matching do not prove these matches. No actual stock, recipe proportions, heat scale, ingredient declaration or compatibility test. 31 exact added pairings; earlier 718 unchanged, derived flavor-audit counts refreshed only. Menu dates are per item.
+
+
 ## Cycle 179 · four agave samples and one amaro (Dec 25)
 Same individual full BTI review pages inspected; exact label/sample scope and no assumed venue strength.
 - del-maguey-chichicapa: May 29 2026, 48%; weighty body, very long agave, white pepper, lemon-curd and butterscotch close, eucalyptus/wet clay/almond aroma. Primary body gap. https://www.tastings.com/Spirits-Review/Del-Maguey-Chichicapa-Single-Village-Blanco-Mezcal-Mexico-96-Proof-06-20-2026.aspx

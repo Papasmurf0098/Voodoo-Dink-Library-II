@@ -1,5 +1,17 @@
 # Voodoo Drink Library · measured development scorecard
 
+## Candidate cycle 184 · remove duplicate evidence actions
+12 relationships show one fewer identical link, retaining every source role and original scope. New profile/practice regression tests pass; four menu-expansion checks green.
+
+
+## Candidate cycle 183 · previously missing food menu coverage
+7 location-listed main dishes added; 42→49 listed, lunch38→45, 718→749 reviewed editorial suggestions. 31 exact new relationships, four or five per dish, wine + beer + nonalcoholic all seven; whiskey alternative for three beef dishes. All 718 prior relationships and primary/derived non-pairing fields preserved. 79 integrated tests pass. No firsthand compatibility or stock claim.
+
+
+## Candidate cycle 182 · menu service accuracy
+Current location-linked menu confirms 17 existing items appear in both lunch/dinner sections. Dish lookup lunch21→38, desserts1→5; dinner38 unchanged. Each corrected record keeps its prior date, exact components and history. No additional item yet. Seven data checks green.
+
+
 ## Candidate cycle 181 · additive reference recall recovery
 Before, adding five references to 43 changed the exact selection key and a paused revealed answer was lost. Now same-scope compatible checkpoints preserve the paused card, ten-card batch, all 33 queued originals and append five uniquely (38 remaining). Modern scoped snapshots prove scope and previously absent public IDs; a changed query or signature cannot restore/mutate the old round. Three direct tests and 11 integrated target checks pass; full current 539/539. Legacy 648 query/filter/sort combinations, 359 related rankings/reasons and nine primary flavor facets unchanged vs deployed178.
 

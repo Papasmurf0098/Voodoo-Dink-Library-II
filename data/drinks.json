@@ -29458,6 +29458,23 @@
             "reason": "Bourbon jus bridges the barrel flavors; herb butter and roasted chicken add a savory contrast.",
             "sourceUrl": "https://voodoobayou.com/menu/",
             "conditional": true
+          },
+          {
+            "dishId": "prime-rib-po-boy",
+            "name": "Prime Rib Po’ Boy",
+            "reason": "A vanilla-and-oak bourbon reference gives an aromatic contrast to the savory prime rib and creamy sauce; alcohol is not a way to soften strong horseradish.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.makersmark.com/en-us/bourbons/makers-mark",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/knowledge-centre/blog/2025/15-must-try-pairings-for-pizza-night",
+              "drinkFacts": "Standard Maker’s Mark producer reference describes an oak, vanilla and fruit profile with a soft-spice finish.",
+              "dishFacts": "Prime rib with cheese, horseradish cream sauce and au jus. Listed in both Lunch and Dinner.",
+              "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+            }
           }
         ]
       },
@@ -32034,6 +32051,40 @@
             "reason": "Bourbon jus bridges the barrel flavors; herb butter and roasted chicken add a savory contrast.",
             "sourceUrl": "https://voodoobayou.com/menu/",
             "conditional": true
+          },
+          {
+            "dishId": "hanger-steak",
+            "name": "Hanger Steak",
+            "reason": "The cited bourbon’s spice and caramel aromas can echo the bourbon jus. Alcohol can intensify chili heat; this is an aromatic idea, not a cooling pairing.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.woodfordreserve.com/whiskey/straight-bourbon-whiskey/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/knowledge-centre/blog/2025/15-must-try-pairings-for-pizza-night",
+              "drinkFacts": "Standard bourbon producer reference has cocoa, citrus, caramel and cinnamon, with a rounded palate.",
+              "dishFacts": "Hanger steak; the wood-fired section lists bourbon jus and chili butter. Listed in both Lunch and Dinner.",
+              "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+            }
+          },
+          {
+            "dishId": "cajun-tomahawk",
+            "name": "Cajun Tomahawk",
+            "reason": "The producer’s cocoa, cinnamon and caramel notes make an aromatic echo for the bourbon jus, rather than a claim about how the meat was seasoned.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.woodfordreserve.com/whiskey/straight-bourbon-whiskey/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/knowledge-centre/blog/2025/15-must-try-pairings-for-pizza-night",
+              "drinkFacts": "Standard bourbon producer reference has cocoa, citrus, caramel and cinnamon, with a rounded palate.",
+              "dishFacts": "Tomahawk steak with roasted garlic, bourbon jus and Cajun butter. Listed in both Lunch and Dinner.",
+              "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+            }
           }
         ]
       },
@@ -51868,6 +51919,40 @@
               "dishFacts": "Oysters with garlic bread, listed separately from the other preparations; topping not specified in the current Lunch/Dinner HTML.",
               "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Topping is not specified; confirm the served bottle and actual dish."
             }
+          },
+          {
+            "dishId": "fried-oyster-po-boy",
+            "name": "Fried Oyster Po’ Boy",
+            "reason": "The La Cuvée reference’s fine bubbles and delicate fruit offer a bright contrast to the fried oyster sandwich and remoulade. The producer suggests fish and a langoustine dish.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.laurent-perrier.com/en/champagnes/la-cuvee/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/",
+              "drinkFacts": "La Cuvée reference has fine persistent bubbles and fresh white-fruit character; producer suggests white meat and fish.",
+              "dishFacts": "Fried oyster filling with shredded lettuce, tomato, NOLA remoulade and Cajun waffle fries. Listed in both Lunch and Dinner.",
+              "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+            }
+          },
+          {
+            "dishId": "fried-chicken-sandwich",
+            "name": "Fried Chicken Sandwich",
+            "reason": "The producer’s fresh white-fruit character and fine bubbles can contrast with the fried chicken and brown butter; its general guidance includes white meat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.laurent-perrier.com/en/champagnes/la-cuvee/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/",
+              "drinkFacts": "La Cuvée reference has fine persistent bubbles and fresh white-fruit character; producer suggests white meat and fish.",
+              "dishFacts": "Brioche, brown butter, house pickles, Slap Ya Momma aioli and Cajun waffle fries. Listed in both Lunch and Dinner.",
+              "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+            }
           }
         ]
       },
@@ -55045,6 +55130,74 @@
               "dishFacts": "Oysters with garlic bread, listed separately from the other preparations; topping not specified in the current Lunch/Dinner HTML.",
               "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Topping is not specified; confirm the served bottle and actual dish."
             }
+          },
+          {
+            "dishId": "blackened-chicken-po-boy",
+            "name": "Blackened Chicken Po’ Boy",
+            "reason": "Dry, bright Pinot Grigio is a white-meat option with contrasting freshness beside the tomato and creamy remoulade.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.santamargheritawines.com/pinotgrigio",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/",
+              "drinkFacts": "Producer describes dry, bright Pinot Grigio and advises white meat and shellfish pairings.",
+              "dishFacts": "Blackened chicken, lettuce, tomato, NOLA remoulade and Cajun waffle fries. Listed in both Lunch and Dinner.",
+              "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+            }
+          },
+          {
+            "dishId": "shrimp-po-boy",
+            "name": "Shrimp Po’ Boy",
+            "reason": "The producer’s dry Pinot Grigio is a direct shellfish-oriented reference; consider it with either listed shrimp preparation and the tomato garnish.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.santamargheritawines.com/pinotgrigio",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/",
+              "drinkFacts": "Producer describes dry, bright Pinot Grigio and advises white meat and shellfish pairings.",
+              "dishFacts": "Choice of blackened or fried shrimp; lettuce, tomatoes, NOLA remoulade and Cajun waffle fries. Listed in both Lunch and Dinner.",
+              "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+            }
+          },
+          {
+            "dishId": "fried-oyster-po-boy",
+            "name": "Fried Oyster Po’ Boy",
+            "reason": "The dry, bright Pinot Grigio reference is specifically suggested for shellfish by the producer and offers a still-wine alternative beside the fried filling.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.santamargheritawines.com/pinotgrigio",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/",
+              "drinkFacts": "Producer describes dry, bright Pinot Grigio and advises white meat and shellfish pairings.",
+              "dishFacts": "Fried oyster filling with shredded lettuce, tomato, NOLA remoulade and Cajun waffle fries. Listed in both Lunch and Dinner.",
+              "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+            }
+          },
+          {
+            "dishId": "fried-chicken-sandwich",
+            "name": "Fried Chicken Sandwich",
+            "reason": "A dry, bright white-wine option with freshness beside the brown butter and pickles; the producer lists white meat as a suggested food.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.santamargheritawines.com/pinotgrigio",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/",
+              "drinkFacts": "Producer describes dry, bright Pinot Grigio and advises white meat and shellfish pairings.",
+              "dishFacts": "Brioche, brown butter, house pickles, Slap Ya Momma aioli and Cajun waffle fries. Listed in both Lunch and Dinner.",
+              "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+            }
           }
         ]
       },
@@ -55228,6 +55381,23 @@
             "name": "Caesar Salad",
             "reason": "Reference citrus and crushed-herb aromas offer a link to capers and leafy greens; vibrant acidity contrasts with Parmesan richness.",
             "sourceUrl": "https://voodoobayou.com/menu/"
+          },
+          {
+            "dishId": "shrimp-po-boy",
+            "name": "Shrimp Po’ Boy",
+            "reason": "The Sauvignon Blanc reference’s grapefruit and lively acidity offer a fresh contrast to shrimp and remoulade; the fried or blackened preparation can change that balance.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.kimcrawfordwines.com/products/sauvignon-blanc",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/",
+              "drinkFacts": "Producer reference has tropical fruit, grapefruit and lively acidity; suggests seafood, including oysters.",
+              "dishFacts": "Choice of blackened or fried shrimp; lettuce, tomatoes, NOLA remoulade and Cajun waffle fries. Listed in both Lunch and Dinner.",
+              "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+            }
           }
         ]
       },
@@ -56055,6 +56225,40 @@
               "drinkFacts": "French Vin de Pays Pinot Noir producer describes cherry, earth and spice with balanced acidity and fine tannin.",
               "dishFacts": "Rigatoni, smoked pork belly, poached egg, shaved Parmesan and peas",
               "scope": "Editorial suggestion based on cited product reference and menu components, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm the served product and dish."
+            }
+          },
+          {
+            "dishId": "prime-rib-po-boy",
+            "name": "Prime Rib Po’ Boy",
+            "reason": "The Seeker’s cherry, earth and fine tannins offer a gentler red-wine idea for the beef sandwich; balance it against the pungency of the horseradish.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.theseekerwines.com/pinot-noir",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/",
+              "drinkFacts": "Producer describes cherry, earth and spice with balanced acidity and fine tannins; suggests BBQ.",
+              "dishFacts": "Prime rib with cheese, horseradish cream sauce and au jus. Listed in both Lunch and Dinner.",
+              "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+            }
+          },
+          {
+            "dishId": "blackened-chicken-po-boy",
+            "name": "Blackened Chicken Po’ Boy",
+            "reason": "The cherry, earthy-spice profile and balanced acidity of the reference Pinot Noir make a lighter red-wine idea alongside blackened chicken and remoulade.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.theseekerwines.com/pinot-noir",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/",
+              "drinkFacts": "Producer describes cherry, earth and spice with balanced acidity and fine tannins; suggests BBQ.",
+              "dishFacts": "Blackened chicken, lettuce, tomato, NOLA remoulade and Cajun waffle fries. Listed in both Lunch and Dinner.",
+              "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
             }
           }
         ]
@@ -58223,6 +58427,23 @@
             "name": "Voodoo Smash Burger",
             "reason": "The 2023 reference’s dark fruit and refined structure offer an accompaniment to beef and cheddar; pickles add contrast.",
             "sourceUrl": "https://voodoobayou.com/menu/"
+          },
+          {
+            "dishId": "hanger-steak",
+            "name": "Hanger Steak",
+            "reason": "For a guest seeking structured red wine, the cited Cabernet’s dark fruit and refined tannins provide a deliberate contrast to the steak and rich jus.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://textbookvineyards.com/wines/oakville-napa-valley-mise-en-place-cabernet-sauvignon-2023/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/",
+              "drinkFacts": "2023 Oakville reference has dark fruit and cocoa, with refined tannin structure.",
+              "dishFacts": "Hanger steak; the wood-fired section lists bourbon jus and chili butter. Listed in both Lunch and Dinner.",
+              "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+            }
           }
         ]
       },
@@ -58416,6 +58637,57 @@
             "name": "Voodoo Smash Burger",
             "reason": "The 2019 reference’s fruit and fresh acidity offer contrast to beef and cheddar; no exact tannin firmness is assumed.",
             "sourceUrl": "https://voodoobayou.com/menu/"
+          },
+          {
+            "dishId": "hanger-steak",
+            "name": "Hanger Steak",
+            "reason": "The 2019 reference has bright acidity and red berry character to offer a fresher Cabernet contrast beside the beef and butter.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://silveroak.com/pages/tasting-notes/alexander-valley",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/",
+              "drinkFacts": "2019 Alexander Valley reference has red/dark berries, vanilla, clove and fresh acidity.",
+              "dishFacts": "Hanger steak; the wood-fired section lists bourbon jus and chili butter. Listed in both Lunch and Dinner.",
+              "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+            }
+          },
+          {
+            "dishId": "cajun-tomahawk",
+            "name": "Cajun Tomahawk",
+            "reason": "The lifted 2019 reference offers an alternative red wine: fresh berry acidity beside the fatty steak and garlic-rich accompaniment.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://silveroak.com/pages/tasting-notes/alexander-valley",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/",
+              "drinkFacts": "2019 Alexander Valley reference has red/dark berries, vanilla, clove and fresh acidity.",
+              "dishFacts": "Tomahawk steak with roasted garlic, bourbon jus and Cajun butter. Listed in both Lunch and Dinner.",
+              "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+            }
+          },
+          {
+            "dishId": "prime-rib-po-boy",
+            "name": "Prime Rib Po’ Boy",
+            "reason": "The 2019 Cabernet’s fresh berry acidity offers contrast to the cheese, creamy horseradish and beef jus. The amount of horseradish may change the match.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://silveroak.com/pages/tasting-notes/alexander-valley",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/",
+              "drinkFacts": "2019 Alexander Valley reference has red/dark berries, vanilla, clove and fresh acidity.",
+              "dishFacts": "Prime rib with cheese, horseradish cream sauce and au jus. Listed in both Lunch and Dinner.",
+              "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+            }
           }
         ]
       },
@@ -58810,6 +59082,23 @@
             "name": "Voodoo Smash Burger",
             "reason": "The 2022 reference’s expansive texture and dark fruit sit beside beef and cheddar, while pickles add contrast.",
             "sourceUrl": "https://voodoobayou.com/menu/"
+          },
+          {
+            "dishId": "cajun-tomahawk",
+            "name": "Cajun Tomahawk",
+            "reason": "The 2022 Cabernet reference’s dark fruit, cocoa and firm tannins can accompany the substantial steak and roasted garlic without relying on an assumed chili level.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.darioush.com/shop/product/2022-signature-cabernet-sauvignon/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/",
+              "drinkFacts": "2022 Signature Cabernet reference has dark fruit, cocoa, smoked thyme and firm, polished tannins.",
+              "dishFacts": "Tomahawk steak with roasted garlic, bourbon jus and Cajun butter. Listed in both Lunch and Dinner.",
+              "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+            }
           }
         ]
       },
@@ -62236,6 +62525,40 @@
             "name": "BBQ Shrimp",
             "reason": "Malt offers an editorial link to grilled baguette; a crisp lager is a contrasting accompaniment to garlic and NOLA BBQ sauce.",
             "sourceUrl": "https://voodoobayou.com/menu/"
+          },
+          {
+            "dishId": "shrimp-po-boy",
+            "name": "Shrimp Po’ Boy",
+            "reason": "The cited lager combines mild bitterness with a dry finish and the producer’s seafood suggestion, giving a beer option for the shrimp and fries.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.abdraught.com/assets/pdf/BEER_BRAND_PROFILES_4-16-2024_003.pdf#page=5",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/beer-and-food-pairing-basics/",
+              "drinkFacts": "2024 Stella trade sheet notes medium body, balanced malt and hops, slight bitterness and dry finish; suggests seafood and poultry.",
+              "dishFacts": "Choice of blackened or fried shrimp; lettuce, tomatoes, NOLA remoulade and Cajun waffle fries. Listed in both Lunch and Dinner.",
+              "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+            }
+          },
+          {
+            "dishId": "fried-oyster-po-boy",
+            "name": "Fried Oyster Po’ Boy",
+            "reason": "The cited lager’s modest hop bitterness and dry finish make a restrained beer option for the fried oysters and accompanying fries.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.abdraught.com/assets/pdf/BEER_BRAND_PROFILES_4-16-2024_003.pdf#page=5",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/beer-and-food-pairing-basics/",
+              "drinkFacts": "2024 Stella trade sheet notes medium body, balanced malt and hops, slight bitterness and dry finish; suggests seafood and poultry.",
+              "dishFacts": "Fried oyster filling with shredded lettuce, tomato, NOLA remoulade and Cajun waffle fries. Listed in both Lunch and Dinner.",
+              "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+            }
           }
         ]
       },
@@ -62646,6 +62969,40 @@
             "name": "Famous Cornbread",
             "reason": "Wheat malt and clove-like notes connect with cornbread and honey butter.",
             "sourceUrl": "https://voodoobayou.com/menu/"
+          },
+          {
+            "dishId": "blackened-chicken-po-boy",
+            "name": "Blackened Chicken Po’ Boy",
+            "reason": "Citrus and clove impressions in the producer’s wheat beer give an alternative aromatic contrast to the seasoned chicken and fries.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://funkybuddha.com/beer/floridian/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/beer-and-food-pairing-basics/",
+              "drinkFacts": "Brewery identifies unfiltered wheat beer with banana, citrus and clove impressions.",
+              "dishFacts": "Blackened chicken, lettuce, tomato, NOLA remoulade and Cajun waffle fries. Listed in both Lunch and Dinner.",
+              "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+            }
+          },
+          {
+            "dishId": "fried-chicken-sandwich",
+            "name": "Fried Chicken Sandwich",
+            "reason": "The producer’s wheat beer carries citrus and clove nuances that offer a different aromatic contrast alongside the brioche, pickles and aioli.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://funkybuddha.com/beer/floridian/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/beer-and-food-pairing-basics/",
+              "drinkFacts": "Brewery identifies unfiltered wheat beer with banana, citrus and clove impressions.",
+              "dishFacts": "Brioche, brown butter, house pickles, Slap Ya Momma aioli and Cajun waffle fries. Listed in both Lunch and Dinner.",
+              "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+            }
           }
         ]
       },
@@ -63216,6 +63573,57 @@
             "reason": "A balanced amber’s caramel and toffee character can contrast with the dish’s chicken, andouille and rice; hops may intensify spice. Editorial suggestion.",
             "sourceUrl": "https://voodoobayou.com/menu/",
             "conditional": true
+          },
+          {
+            "dishId": "hanger-steak",
+            "name": "Hanger Steak",
+            "reason": "The amber ale’s caramel malt impression offers a less wine-like roasted-food contrast; mild hops may still accentuate the chili butter.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://floridakeysbrewingco.com/kegs/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/beer-and-food-pairing-basics/",
+              "drinkFacts": "Brewery reference gives delicate caramel and toffee malt impressions and mild hop finish.",
+              "dishFacts": "Hanger steak; the wood-fired section lists bourbon jus and chili butter. Listed in both Lunch and Dinner.",
+              "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+            }
+          },
+          {
+            "dishId": "cajun-tomahawk",
+            "name": "Cajun Tomahawk",
+            "reason": "Caramel and toffee malt nuances can echo roasted aromas in the steak course; taste and intensity depend on the pour and seasoning.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://floridakeysbrewingco.com/kegs/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/beer-and-food-pairing-basics/",
+              "drinkFacts": "Brewery reference gives delicate caramel and toffee malt impressions and mild hop finish.",
+              "dishFacts": "Tomahawk steak with roasted garlic, bourbon jus and Cajun butter. Listed in both Lunch and Dinner.",
+              "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+            }
+          },
+          {
+            "dishId": "prime-rib-po-boy",
+            "name": "Prime Rib Po’ Boy",
+            "reason": "An amber ale’s caramel-malt aroma complements roasted beef and cheese; the bite of horseradish may affect how the beer tastes.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://floridakeysbrewingco.com/kegs/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/beer-and-food-pairing-basics/",
+              "drinkFacts": "Brewery reference gives delicate caramel and toffee malt impressions and mild hop finish.",
+              "dishFacts": "Prime rib with cheese, horseradish cream sauce and au jus. Listed in both Lunch and Dinner.",
+              "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+            }
           }
         ]
       },
@@ -66449,6 +66857,125 @@
               "drinkFacts": "Producer identifies carbonated natural mineral water with added CO₂.",
               "dishFacts": "Warm chocolate-chip cookie with butter-pecan, cookies-and-cream and coffee ice creams, brownie pieces, beignets, wafers and graham crumbs",
               "scope": "Editorial suggestion based on the cited beverage reference or menu ingredients and dish components, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm the served product and dish."
+            }
+          },
+          {
+            "dishId": "hanger-steak",
+            "name": "Hanger Steak",
+            "reason": "For a guest avoiding alcohol with this chili-butter steak, offer the listed plain sparkling water; no cooling or compatibility claim.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+              "drinkFacts": "Producer describes plain sparkling mineral water with gentle bubbles and mineral character; venue lists the brand.",
+              "dishFacts": "Hanger steak; the wood-fired section lists bourbon jus and chili butter. Listed in both Lunch and Dinner.",
+              "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+            }
+          },
+          {
+            "dishId": "cajun-tomahawk",
+            "name": "Cajun Tomahawk",
+            "reason": "A listed plain sparkling-water option for a guest who prefers no alcohol with the garlic and bourbon-jus steak.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+              "drinkFacts": "Producer describes plain sparkling mineral water with gentle bubbles and mineral character; venue lists the brand.",
+              "dishFacts": "Tomahawk steak with roasted garlic, bourbon jus and Cajun butter. Listed in both Lunch and Dinner.",
+              "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+            }
+          },
+          {
+            "dishId": "prime-rib-po-boy",
+            "name": "Prime Rib Po’ Boy",
+            "reason": "A guest who wants something nonalcoholic alongside beef and horseradish can choose the menu-listed plain sparkling water.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+              "drinkFacts": "Producer describes plain sparkling mineral water with gentle bubbles and mineral character; venue lists the brand.",
+              "dishFacts": "Prime rib with cheese, horseradish cream sauce and au jus. Listed in both Lunch and Dinner.",
+              "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+            }
+          },
+          {
+            "dishId": "blackened-chicken-po-boy",
+            "name": "Blackened Chicken Po’ Boy",
+            "reason": "For a guest avoiding alcohol with the seasoned chicken and fries, the listed plain sparkling water is a simple option.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+              "drinkFacts": "Producer describes plain sparkling mineral water with gentle bubbles and mineral character; venue lists the brand.",
+              "dishFacts": "Blackened chicken, lettuce, tomato, NOLA remoulade and Cajun waffle fries. Listed in both Lunch and Dinner.",
+              "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+            }
+          },
+          {
+            "dishId": "shrimp-po-boy",
+            "name": "Shrimp Po’ Boy",
+            "reason": "The listed plain sparkling water is an alcohol-free alternative alongside either shrimp preparation; confirm the actual serving.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+              "drinkFacts": "Producer describes plain sparkling mineral water with gentle bubbles and mineral character; venue lists the brand.",
+              "dishFacts": "Choice of blackened or fried shrimp; lettuce, tomatoes, NOLA remoulade and Cajun waffle fries. Listed in both Lunch and Dinner.",
+              "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+            }
+          },
+          {
+            "dishId": "fried-oyster-po-boy",
+            "name": "Fried Oyster Po’ Boy",
+            "reason": "For a guest who wants no alcohol alongside this fried oyster sandwich, the listed plain sparkling water is an option, not a tested match.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+              "drinkFacts": "Producer describes plain sparkling mineral water with gentle bubbles and mineral character; venue lists the brand.",
+              "dishFacts": "Fried oyster filling with shredded lettuce, tomato, NOLA remoulade and Cajun waffle fries. Listed in both Lunch and Dinner.",
+              "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+            }
+          },
+          {
+            "dishId": "fried-chicken-sandwich",
+            "name": "Fried Chicken Sandwich",
+            "reason": "For a guest preferring no alcohol with the brioche and aioli, offer the listed plain sparkling water.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+              "drinkFacts": "Producer describes plain sparkling mineral water with gentle bubbles and mineral character; venue lists the brand.",
+              "dishFacts": "Brioche, brown butter, house pickles, Slap Ya Momma aioli and Cajun waffle fries. Listed in both Lunch and Dinner.",
+              "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
             }
           }
         ]
@@ -70210,6 +70737,14 @@
       "ledger": "audits/pairing-expansion-2026-12-23.json",
       "scope": "Editorial menu-component and product-reference application; no new tasting review or venue confirmation.",
       "additionalLedger": "audits/pairing-expansion-2026-12-23-wave2.json"
+    },
+    "pairingExpansion20261225": {
+      "checkedAt": "2026-12-25",
+      "baselinePairings": 718,
+      "addedPairings": 31,
+      "activePairings": 749,
+      "ledger": "audits/pairing-expansion-2026-12-25-entrees.json",
+      "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
     }
   }
 }

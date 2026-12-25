@@ -38,8 +38,8 @@ test('every record has scoped evidence, a review date and a strength qualificati
 
 test('pairings resolve to real menu records and uncertain identities stay unpaired', () => {
   const dishes = new Map(food.dishes.map((dish) => [dish.id, dish]));
-  assert.equal(dishes.size, 45);
-  assert.equal(food.dishes.filter((dish) => dish.status === 'listed').length, 42);
+  assert.equal(dishes.size, 52);
+  assert.equal(food.dishes.filter((dish) => dish.status === 'listed').length, 49);
   let count = 0;
   for (const entry of entries) {
     assert.ok(entry.pairingReview.basis.includes('not restaurant endorsements'), entry.id);
@@ -53,7 +53,7 @@ test('pairings resolve to real menu records and uncertain identities stay unpair
       count++;
     }
   }
-  assert.equal(count, 718);
+  assert.equal(count, 749);
   assert.equal(entries.filter((entry) => !entry._hasPairings).length, 12);
 });
 
@@ -229,7 +229,7 @@ test('dish facets count each reviewed drink once and search names, menu componen
   const { searchDishes }=await import('../js/catalog.js');
   const dishes=food.dishes.filter(dish=>dish.status!=='not-found');
   const {dishCounts}=deriveFacets(entries);
-  assert.equal([...dishCounts.values()].reduce((a,b)=>a+b,0),718);
+  assert.equal([...dishCounts.values()].reduce((a,b)=>a+b,0),749);
   assert.equal(dishCounts.get('oysters-rockefeller'),2);
   assert.equal(dishCounts.get('roast-chicken'),163);
   assert.equal(dishCounts.get('eggs'),19);
@@ -509,7 +509,7 @@ test('menu lookup matches word starts and recorded aliases without incidental em
   assert.ok(ids('hush puppies').includes('cajun-crab-hushpuppies'));
   assert.ok(ids('jalapeno').includes('biscuits'));
   assert.ok(ids('brunch crab').includes('crab-benedict'));
-  assert.equal(ids('').length,42);
+  assert.equal(ids('').length,49);
 });
 
 test('generic house cocktail related references use specific recorded terms instead of alphabetical filler',()=>{

@@ -1,5 +1,17 @@
 # Voodoo Drink Library II · next session
 
+## Candidate cycle 184 · shared editorial source clarity
+The same source URL can serve menu and reference or reference and guidance; show one link with every role named, plus the exact dish in its accessible label. Twelve relationships had redundant links (5 shared venue listings, 7 shared sparkling-water references/guidance). No evidence suppressed or claimed independent. Profile and practice regression tests red→green; all four menu-expansion tests pass. Candidate only.
+
+
+## Candidate cycle 183 · cover seven previously omitted location-menu entrees
+Current location-linked Lunch/Dinner lists Hanger Steak, Cajun Tomahawk, Prime Rib, Blackened Chicken, Shrimp (fried or blackened), Fried Oyster Po’ Boys, Fried Chicken Sandwich. Seven new stable food IDs (no reuse of historical fried oyster), 31 separate source-qualified editorial suggestions (5 per two steaks/prime rib, 4 remaining); all have wine, beer, plain sparkling-water option, and three beef dishes whiskey aromatic alternatives. Hanger explicit chili butter caution. 42→49 listed, 45→52 stored dishes; lunch38→45, 718→749 pairings, 22→53 individually ledgered editorial additions. Exact old relationships, source facts, history and audit evidence retained; derived pairing/caution counts only adjusted. User-readable sources/menus, no venue stock, actual tasting or heat/allergy claim. 79 targeted tests green including exact 'poboy' four matches, new fried oyster Po’ Boy paired practice/inspection return. Candidate only.
+
+
+## Candidate cycle 182 · accurate lunch/dinner coverage for 17 existing dishes
+Dec25 direct Palm Beach Gardens location menu link and Lunch/Dinner sections rechecked. 13 regular dishes were shown Dinner-only despite both menus; now Lunch / Dinner. Four existing sweets now Dessert (Lunch / Dinner). No component, dish ID, pairing, status, global audit date or earlier history edits. 17 exact item histories and ledger; service-only lookup lunch21→38, dessert1→5; dinner38 unchanged. Data check red→green, all seven data tests passed. Baseline181 539/539.
+
+
 ## Candidate cycle 181 · preserve paused independent-review practice across additive catalog updates
 A legacy 43-reference round used to become a new 48-reference round when five notes were added. Exact old source-signature proof now preserves its 10-card batch, current revealed card, index, original 33 queued items, and appends only 5 new items (38 remaining). For future additions persist public reference catalog IDs and compact selection fingerprint in existing same-tab session only; changed filter/stage or source signature cannot migrate. Old legacy migration constrained to unfiltered scope and known 179 IDs. New-format test scoped Spirit finish same-filter upgrade and changed query rejection, corrupted prior source signature retains untouched checkpoint. No source/answer text or raw query in checkpoint, no permanent storage changes. Three additive tests and 11 integrated targeted tests passed. Full current 539/539 passed; 648 prior query/sort combinations,359 related ranks/reasons,9 flavor facets unchanged. 44 exact hashes; both catalogs/food/audit unchanged. Candidate not live; prepare further meaningful cycles before one combined PR. Legacy filtered checkpoints without metadata deliberately do not widen.
 

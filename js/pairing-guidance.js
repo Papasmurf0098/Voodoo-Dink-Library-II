@@ -9,7 +9,7 @@ const desserts = new Set(['chocolate', 'date-cake', 'elvis', 'beignets', 'holy-s
 const sweetDishes = new Set([...desserts, 'waffles']);
 const delicateDishes = new Set(['raw-oysters', 'wood-oysters', 'garden-district-ceviche', 'salmon-tartare', 'pear', 'roasted-peach-salad', 'eggs', 'crab']);
 // These dishes explicitly list chile-bearing components; this is not an exhaustive heat rating.
-const chileDishes = new Set(['gator', 'wings', 'garden-district-ceviche', 'fried-chicken', 'biscuits', 'etouffee', 'jambalaya', 'redfish', 'filet', 'ribeye', 'wood-oysters']);
+const chileDishes = new Set(['gator', 'wings', 'garden-district-ceviche', 'fried-chicken', 'biscuits', 'etouffee', 'jambalaya', 'redfish', 'filet', 'ribeye', 'hanger-steak', 'wood-oysters']);
 
 export function pairingGuidance(entry, pair, {includeReferenceNote=true} = {}) {
   const notes = [];

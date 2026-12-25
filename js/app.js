@@ -3453,14 +3453,24 @@ function noteGroup(label, notes) {
 function editorialPairingEvidence(pair) {
   const review = pair.editorialReview;
   if (!review) return '';
-  const links = [
+  const links = new Map();
+  for (const [role, rawUrl] of [
     ['Menu components',review.foodSourceUrl],
     ['Drink reference',review.drinkSourceUrl],
     ['General pairing guidance',review.principleSourceUrl],
-  ].filter(([,url])=>safeUrl(url));
+  ]) {
+    const url = safeUrl(rawUrl);
+    if (!url) continue;
+    const roles = links.get(url) || [];
+    roles.push(role);
+    links.set(url, roles);
+  }
   return `<details class="pairing-editorial-evidence"><summary>Editorial suggestion · evidence checked ${escapeHtml(review.checkedAt)}</summary>
     <p>${escapeHtml(review.scope)}</p><p><strong>Drink reference:</strong> ${escapeHtml(review.drinkFacts)}</p><p><strong>Menu components:</strong> ${escapeHtml(review.dishFacts)}</p>
-    <ul class="source-links">${links.map(([label,url])=>`<li><a href="${escapeAttribute(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${label} ↗</a></li>`).join('')}</ul></details>`;
+    <ul class="source-links">${[...links].map(([url,roles])=>{
+      const label = roles.join(' · ');
+      return `<li><a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttribute(label+' for '+pair.name+' (opens in new tab)')}">${escapeHtml(label)} ↗</a></li>`;
+    }).join('')}</ul></details>`;
 }
 
 function pairingsMarkup(entry) {

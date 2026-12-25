@@ -8,9 +8,9 @@
       "id": "cornbread",
       "name": "Famous Cornbread",
       "components": "Cornbread with honey butter",
-      "service": "Dinner",
+      "service": "Lunch / Dinner",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
+      "checkedAt": "2026-12-25",
       "status": "listed",
       "menuHistory": [
         {
@@ -20,6 +20,14 @@
           "ingredients": [],
           "components": "Honey butter and molasses",
           "service": "Dinner"
+        },
+        {
+          "replacedAt": "2026-12-25",
+          "name": "Famous Cornbread",
+          "components": "Cornbread with honey butter",
+          "service": "Dinner",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-09-07"
         }
       ],
       "note": "The refreshed menu no longer specifies molasses."
@@ -47,37 +55,77 @@
       "id": "gator",
       "name": "Shakey’s Gator Tail",
       "components": "Fried gator, onion, charred lemon and chipotle aioli",
-      "service": "Dinner",
+      "service": "Lunch / Dinner",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
-      "status": "listed"
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-25",
+          "name": "Shakey’s Gator Tail",
+          "components": "Fried gator, onion, charred lemon and chipotle aioli",
+          "service": "Dinner",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-09-07"
+        }
+      ]
     },
     {
       "id": "wings",
       "name": "Hickory Smoked Chicken Wings",
       "components": "Buffalo sauce, blue cheese and celery",
-      "service": "Dinner",
+      "service": "Lunch / Dinner",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
-      "status": "listed"
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-25",
+          "name": "Hickory Smoked Chicken Wings",
+          "components": "Buffalo sauce, blue cheese and celery",
+          "service": "Dinner",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-09-07"
+        }
+      ]
     },
     {
       "id": "eggs",
       "name": "Deviled Eggs",
       "components": "Caviar, black truffle, Dijon, lemon oil and chive",
-      "service": "Dinner",
+      "service": "Lunch / Dinner",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
-      "status": "listed"
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-25",
+          "name": "Deviled Eggs",
+          "components": "Caviar, black truffle, Dijon, lemon oil and chive",
+          "service": "Dinner",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-09-07"
+        }
+      ]
     },
     {
       "id": "tomato",
       "name": "Fried Green Tomato",
       "components": "Smoked pork belly, pimento cheese and tomato jam",
-      "service": "Dinner",
+      "service": "Lunch / Dinner",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
-      "status": "listed"
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-25",
+          "name": "Fried Green Tomato",
+          "components": "Smoked pork belly, pimento cheese and tomato jam",
+          "service": "Dinner",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-09-07"
+        }
+      ]
     },
     {
       "id": "bbq-shrimp",
@@ -161,10 +209,20 @@
       "id": "pear",
       "name": "Pear & Pecan Salad",
       "components": "Asian pear, candied pecan, black cherry, goat cheese and balsamic",
-      "service": "Dinner",
+      "service": "Lunch / Dinner",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
-      "status": "listed"
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-25",
+          "name": "Pear & Pecan Salad",
+          "components": "Asian pear, candied pecan, black cherry, goat cheese and balsamic",
+          "service": "Dinner",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-09-07"
+        }
+      ]
     },
     {
       "id": "watermelon",
@@ -190,19 +248,39 @@
       "id": "fried-chicken",
       "name": "Chicken and Biscuit",
       "components": "Fried chicken with hot honey and a buttermilk biscuit",
-      "service": "Dinner",
+      "service": "Lunch / Dinner",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
-      "status": "listed"
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-25",
+          "name": "Chicken and Biscuit",
+          "components": "Fried chicken with hot honey and a buttermilk biscuit",
+          "service": "Dinner",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-09-07"
+        }
+      ]
     },
     {
       "id": "waffles",
       "name": "Chicken and Waffles",
       "components": "Cheddar–cornbread waffle and bourbon maple syrup",
-      "service": "Dinner",
+      "service": "Lunch / Dinner",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
-      "status": "listed"
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-25",
+          "name": "Chicken and Waffles",
+          "components": "Cheddar–cornbread waffle and bourbon maple syrup",
+          "service": "Dinner",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-09-07"
+        }
+      ]
     },
     {
       "id": "grits",
@@ -267,10 +345,20 @@
       "id": "mushroom",
       "name": "Mushroom “Bolognese”",
       "components": "Mushroom pasta with herbs and Grana Padano",
-      "service": "Dinner",
+      "service": "Lunch / Dinner",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
-      "status": "listed"
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-25",
+          "name": "Mushroom “Bolognese”",
+          "components": "Mushroom pasta with herbs and Grana Padano",
+          "service": "Dinner",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-09-07"
+        }
+      ]
     },
     {
       "id": "carbonara",
@@ -335,37 +423,77 @@
       "id": "salmon",
       "name": "Creole Mustard Salmon",
       "components": "Creole mustard sauce and vegetable rice",
-      "service": "Dinner",
+      "service": "Lunch / Dinner",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
-      "status": "listed"
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-25",
+          "name": "Creole Mustard Salmon",
+          "components": "Creole mustard sauce and vegetable rice",
+          "service": "Dinner",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-09-07"
+        }
+      ]
     },
     {
       "id": "crab",
       "name": "Jumbo Lump Crab Cake",
       "components": "Creole mustard sauce, succotash and frisée",
-      "service": "Dinner",
+      "service": "Lunch / Dinner",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
-      "status": "listed"
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-25",
+          "name": "Jumbo Lump Crab Cake",
+          "components": "Creole mustard sauce, succotash and frisée",
+          "service": "Dinner",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-09-07"
+        }
+      ]
     },
     {
       "id": "filet",
       "name": "Filet",
       "components": "Wood-fired beef with bourbon jus and chili butter",
-      "service": "Dinner",
+      "service": "Lunch / Dinner",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
-      "status": "listed"
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-25",
+          "name": "Filet",
+          "components": "Wood-fired beef with bourbon jus and chili butter",
+          "service": "Dinner",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-09-07"
+        }
+      ]
     },
     {
       "id": "ribeye",
       "name": "Cajun Ribeye",
       "components": "Bone-in beef with bourbon jus and chili butter",
-      "service": "Dinner",
+      "service": "Lunch / Dinner",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
-      "status": "listed"
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-25",
+          "name": "Cajun Ribeye",
+          "components": "Bone-in beef with bourbon jus and chili butter",
+          "service": "Dinner",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-09-07"
+        }
+      ]
     },
     {
       "id": "raw-oysters",
@@ -450,37 +578,77 @@
       "id": "beignets",
       "name": "Beignets",
       "components": "Sweet fried pastry",
-      "service": "Dinner",
+      "service": "Dessert (Lunch / Dinner)",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
-      "status": "listed"
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-25",
+          "name": "Beignets",
+          "components": "Sweet fried pastry",
+          "service": "Dinner",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-09-07"
+        }
+      ]
     },
     {
       "id": "chocolate",
       "name": "Midnight Fortune",
       "components": "Chocolate, hazelnut, brownie and coffee ice cream",
-      "service": "Dinner",
+      "service": "Dessert (Lunch / Dinner)",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
-      "status": "listed"
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-25",
+          "name": "Midnight Fortune",
+          "components": "Chocolate, hazelnut, brownie and coffee ice cream",
+          "service": "Dinner",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-09-07"
+        }
+      ]
     },
     {
       "id": "date-cake",
       "name": "Date Night Spell",
       "components": "Warm date cake, pecan toffee and vanilla ice cream",
-      "service": "Dinner",
+      "service": "Dessert (Lunch / Dinner)",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
-      "status": "listed"
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-25",
+          "name": "Date Night Spell",
+          "components": "Warm date cake, pecan toffee and vanilla ice cream",
+          "service": "Dinner",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-09-07"
+        }
+      ]
     },
     {
       "id": "elvis",
       "name": "The Elvis",
       "components": "Banana bread pudding, peanut butter caramel and vanilla cream",
-      "service": "Dinner",
+      "service": "Dessert (Lunch / Dinner)",
       "sourceUrl": "https://voodoobayou.com/menu/",
-      "checkedAt": "2026-09-07",
-      "status": "listed"
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-25",
+          "name": "The Elvis",
+          "components": "Banana bread pudding, peanut butter caramel and vanilla cream",
+          "service": "Dinner",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-09-07"
+        }
+      ]
     },
     {
       "id": "steak-eggs",
@@ -653,6 +821,104 @@
       "status": "listed",
       "addedAt": "2026-12-24",
       "note": "Separate from chili-butter Wood-Fired Oysters. No current topping or allergen details established."
+    },
+    {
+      "id": "hanger-steak",
+      "name": "Hanger Steak",
+      "components": "Hanger steak; the wood-fired section lists bourbon jus and chili butter.",
+      "service": "Lunch / Dinner",
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "addedAt": "2026-12-25",
+      "aliases": []
+    },
+    {
+      "id": "cajun-tomahawk",
+      "name": "Cajun Tomahawk",
+      "components": "Tomahawk steak with roasted garlic, bourbon jus and Cajun butter.",
+      "service": "Lunch / Dinner",
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "addedAt": "2026-12-25",
+      "aliases": [
+        "Tomahawk Steak",
+        "Cajun Tomahawk Steak"
+      ]
+    },
+    {
+      "id": "prime-rib-po-boy",
+      "name": "Prime Rib Po’ Boy",
+      "components": "Prime rib with cheese, horseradish cream sauce and au jus.",
+      "service": "Lunch / Dinner",
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "addedAt": "2026-12-25",
+      "aliases": [
+        "Prime Rib Poboy",
+        "Prime Rib Po Boy"
+      ]
+    },
+    {
+      "id": "blackened-chicken-po-boy",
+      "name": "Blackened Chicken Po’ Boy",
+      "components": "Blackened chicken, lettuce, tomato, NOLA remoulade and Cajun waffle fries.",
+      "service": "Lunch / Dinner",
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "addedAt": "2026-12-25",
+      "aliases": [
+        "Blackened Chicken Poboy",
+        "Chicken Po Boy",
+        "Chicken Poboy"
+      ]
+    },
+    {
+      "id": "shrimp-po-boy",
+      "name": "Shrimp Po’ Boy",
+      "components": "Choice of blackened or fried shrimp; lettuce, tomatoes, NOLA remoulade and Cajun waffle fries.",
+      "service": "Lunch / Dinner",
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "addedAt": "2026-12-25",
+      "aliases": [
+        "Shrimp Poboy",
+        "Shrimp Po Boy",
+        "Blackened Shrimp Po Boy",
+        "Fried Shrimp Po Boy"
+      ]
+    },
+    {
+      "id": "fried-oyster-po-boy",
+      "name": "Fried Oyster Po’ Boy",
+      "components": "Fried oyster filling with shredded lettuce, tomato, NOLA remoulade and Cajun waffle fries.",
+      "service": "Lunch / Dinner",
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "addedAt": "2026-12-25",
+      "aliases": [
+        "Fried Oyster Poboy",
+        "Oyster Po Boy",
+        "Oyster Poboy"
+      ]
+    },
+    {
+      "id": "fried-chicken-sandwich",
+      "name": "Fried Chicken Sandwich",
+      "components": "Brioche, brown butter, house pickles, Slap Ya Momma aioli and Cajun waffle fries.",
+      "service": "Lunch / Dinner",
+      "sourceUrl": "https://voodoobayou.com/menu/",
+      "checkedAt": "2026-12-25",
+      "status": "listed",
+      "addedAt": "2026-12-25",
+      "aliases": [
+        "Chicken Sandwich"
+      ]
     }
   ]
 }

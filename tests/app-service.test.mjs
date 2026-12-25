@@ -875,7 +875,7 @@ test('dish finder shows prospective filtered counts and can omit zero-match dish
     assert.equal(ui.$('#dishLookupEmpty').hidden,false);
     assert.equal(ui.win.location.href,url);
     setQuery('');
-    assert.match(ui.$('#dishLookupCount').textContent,/16 dishes/);
+    assert.match(ui.$('#dishLookupCount').textContent,/19 dishes/);
     assert.equal(ui.$('#dishLookupResults').children.length,8);
     setQuery('redfish');
     const choice=ui.$('[data-action="choose-dish"][data-dish="redfish"]');

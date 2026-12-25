@@ -2,9 +2,13 @@
 
 [Open the live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · iPhone-first, static GitHub Pages · serves locally after the initial verified cache.
 
-A tasting and service reference for Voodoo Bayou, Palm Beach Gardens. 360 stored beverage records (359 distinct profiles), 42 active menu dishes, 718 editorial drink/dish suggestions, and 25 readable original training sheets containing 237 exact transcribed source lines. Menu listings and producer references are educational records, not confirmation of current stock, actual pours, recipes, vintages, or allergy status.
+A tasting and service reference for Voodoo Bayou, Palm Beach Gardens. 360 stored beverage records (359 distinct profiles), 49 active menu dishes, 749 editorial drink/dish suggestions, and 25 readable original training sheets containing 237 exact transcribed source lines. Menu listings and producer references are educational records, not confirmation of current stock, actual pours, recipes, vintages, or allergy status.
 
-## Current release
+## Development candidate
+
+Rounds 179–184: five additional exact agave/amaro tasting samples (48 total), 17 corrected lunch/dinner service labels, seven previously omitted location-listed dishes, 31 source-qualified editorial suggestions, stage-first profile notes, compatible paused practice recovery, and consolidated shared evidence links. Publication and full validation are tracked separately below.
+
+## Current live release
 
 178 development rounds deployed through [PR #65](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/65); 533 tests locally, UTC and New York, Node 22/24 CI, 15 exact public assets. Nine counted flavor filters distinguish primary sensory notes, including 71 documented sweet-note and 22 dry-impression profiles (not measured sugar). Forty-three scoped independent tasting references (20 Whiskey) can be browsed from Refine. Select all additional reviews, aroma, palate/texture, or finish for exact word matches, source-aware recall and comparison; narrow empty selections can widen to all review stages without dropping the filters. Primary tasting and flavor counts remain distinct. Compare can search exact dish suggestions with independent dish selection and one-tap reciprocal pairing navigation; original recipe practice preserves exact lines and return context. Native iPhone and VoiceOver remain unverified. See [NEXT_SESSION.md](NEXT_SESSION.md).
 

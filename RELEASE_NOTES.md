@@ -1,5 +1,17 @@
 # December 24, 2026 · cycle 103 (published)
 
+## Candidate cycle 184 · concise editorial evidence
+A shared source appears once with all its evidence roles and dish-specific accessible label, whether in profile or practice.
+
+
+## Candidate cycle 183 · seven additional main dishes and tailored pairing suggestions
+New separate profiles for Hanger Steak, Cajun Tomahawk, four Po’ Boys, and fried chicken sandwich. 31 source-qualified drink suggestions including wine, beer, nonalcoholic options and whiskey for beef dishes, retaining prior relationships, exact venue-listed preparation choices and evidence.
+
+
+## Candidate cycle 182 · lunch and dessert service coverage
+17 existing records now reflect the currently retrieved lunch/dinner listing rather than Dinner-only, including four existing desserts. No change to original drink pairings or menu preparation facts.
+
+
 ## Candidate cycle 181 · retain a compatible paused additional-reference round when sources are added
 A compatible existing practice round can recover its current card and queued reviews after genuinely additive reference releases, with new cards appended exactly once. Unrelated filters, changed reference notes and corrupted keys do not migrate. Existing same-tab checkpoint stores only public IDs, positions and compact scope signature.
 
