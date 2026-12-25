@@ -772,7 +772,7 @@ body { background-color: var(--obsidian); }
 .table-pairing summary { cursor: pointer; min-height: 44px; align-content: center; color: var(--gold); font-size: 1rem; }
 .table-pairing .select-control { width: 100%; min-width: 0; max-width: 100%; min-height: 44px; font-size: 1rem; }
 .table-pairing-note, #tablePairingCount { color: var(--muted); font-size: .875rem; line-height: 1.45; margin: 8px 0; }
-#tablePairing [data-action="table-pairing-browse-all"], #tablePairing [data-action="table-pairing-search-clear"] { min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+#tablePairing [data-action="table-pairing-browse-all"], #tablePairing [data-action="table-pairing-search-clear"], #tablePairing [data-action="table-pairing-swap"] { min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 .table-pairing-results { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: 8px; }
 .table-pairing-card { min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 10px; overflow-wrap: anywhere; }
 .table-pairing-card h3 { margin: 0 0 4px; font-size: 1rem; }
