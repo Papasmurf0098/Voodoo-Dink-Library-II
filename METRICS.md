@@ -1,8 +1,13 @@
 # Voodoo Drink Library · measured development scorecard
 
+## Cycles 132–135
+
+Actual release128 baseline 320×568 root16→32: Pimp Chalice title28→28px, preview16→16, category/family/meta/ABV12→12, search excerpt13→13, pairing14→14, ABV qualifier11→11. Candidate equivalent rem values and relative footer capacity, no normal-size font increase. Actual after pending. Baseline 17 source-mapped library references in 14 original sheets require scanning a separate list; candidate 17 directly on original lines, duplicate list removed. Baseline 21 ingredient-only original ingredient lines cannot open their particular note directly; candidate 21 exact direct links plus existing one presentation link. All 22 original-note associations now have a reciprocal field-scoped return to the exact source line. 38 newly inline source links and 22 return links, zero new products or recipe data. Exact original text including source typos preserved; user time not measured. Initial full suite 458/459 exposed grouped disclosure ordering regression; moved the existing grouped action above the exact lines, retaining its first focus/activation and all new exact links. Four targeted old/new tests passed; full recheck 459/459.
+
+
 ## Cycles 129–131
 
-Baseline 450/450. Nineteen tested source-spelling queries initially failed to rank their intended canonical profile first (most returned no result; Grey Whale Gin returned Pimp Chalice; Fernet Mentha returned Hooo Lawd; Corazon Silver returned Snake Oil Saloon). Candidate 19/19 first in both broad Best match and comparison identity lookup, no new catalog records. Exact spelling excerpt distinguishes source; historical training ingredients still find the same exact original sheets, not canonical products. Synthetic UI verified canonical Grey Whale search, open/return and original ingredient field. Full 455/455. Actual live baseline 320×568 Chrome: “Grey Whale Gin” results only Pimp Chalice; postrelease recheck pending. No real-user speed measurement.
+Baseline 450/450. Nineteen tested source-spelling queries initially failed to rank their intended canonical profile first (most returned no result; Grey Whale Gin returned Pimp Chalice; Fernet Mentha returned Hooo Lawd; Corazon Silver returned Snake Oil Saloon). Candidate 19/19 first in both broad Best match and comparison identity lookup, no new catalog records. Exact spelling excerpt distinguishes source; historical training ingredients still find the same exact original sheets, not canonical products. Synthetic UI verified canonical Grey Whale search, open/return and original ingredient field. Full 455/455. Actual live baseline 320×568 Chrome: “Grey Whale Gin” results only Pimp Chalice; after worker update/reopen, canonical Gray Whale Gin first plus Pimp Chalice; original p27 label. Fortunare Son baseline 0→1 and menu label; Liquor 43 baseline 0→1 with menu/original p16 label. No real-user speed measurement.
 
 
 ## Cycle 128 baseline

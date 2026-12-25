@@ -228,3 +228,24 @@ test('measured Refine text, native selection labels, and switch rows honor root 
   assert.match(css,/\.switch-row\s*\{[^}]*font-size:\s*\.875rem[^}]*overflow-wrap:\s*anywhere/);
   assert.match(css,/\.stage-header\s*\{[^}]*flex-wrap:\s*wrap/);
 });
+
+test('measured catalog card typography honors enlarged root text without fixed-size labels',()=>{
+  const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+  // Actual 320×568 root16→32: title28→28, preview16→16,
+  // identity/meta/ABV12→12, search excerpts13→13, pairing14→14,
+  // qualifier11→11. Preserve normal sizes while making them relative.
+  assert.match(css,/\.catalog-card h2\s*\{[^}]*font:\s*600 1\.5rem\/1\.22/);
+  assert.match(css,/\.catalog-card h2\s*\{[^}]*font-size:\s*1\.75rem/);
+  assert.match(css,/\.catalog-card__category\s*\{[^}]*font-size:\s*\.75rem/);
+  assert.match(css,/\.catalog-card__family\s*\{[^}]*font-size:\s*\.75rem/);
+  assert.match(css,/\.catalog-card__meta\s*\{[^}]*font-size:\s*\.75rem/);
+  assert.match(css,/\.catalog-card__preview\s*\{[^}]*font-size:\s*1rem/);
+  assert.match(css,/\.catalog-card__pairing\s*\{[^}]*font-size:\s*\.875rem/);
+  assert.match(css,/\.catalog-card__footer strong\s*\{[^}]*font-size:\s*\.75rem/);
+  assert.match(css,/\.micro-tags span\s*\{[^}]*font-size:\s*\.75rem/);
+  assert.match(css,/\.card-strength small\s*\{[^}]*font-size:\s*\.6875rem/);
+  assert.match(css,/\.card-training-match\s*\{[^}]*font-size:\s*\.8125rem/);
+  assert.match(css,/\.card-search-context\s*\{[^}]*font-size:\s*\.8125rem/);
+  assert.match(css,/\.catalog-card\s*\{[^}]*container-type:\s*inline-size[^}]*container-name:\s*catalog-readability/);
+  assert.match(css,/@container catalog-readability\s*\(max-width:\s*11rem\)\s*\{[\s\S]*?\.catalog-card__footer\s*\{[^}]*flex-direction:\s*column/);
+});

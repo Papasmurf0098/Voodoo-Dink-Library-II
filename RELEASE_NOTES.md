@@ -1,8 +1,15 @@
 # December 24, 2026 · cycle 103 (published)
 
-## Candidate cycles 129–131
+## Candidate cycles 132–135
 
-Nineteen exact, evidence-backed spelling aliases now locate 18 existing canonical records, including Gray Whale Gin, Licor 43, Fortunate Son and the four menu Silver tequila names. Exact result cards explain original training, menu, producer or historical catalog spelling. Existing Pimp Chalice and original Frozen Bourbon Milk Punch ingredient lines remain untouched and separately searchable; no fuzzy guess at ambiguous Epsolon or alternate strength. Broad and comparison search now share the guarded aliases; all current IDs, sensory evidence and source references unchanged. Targeted red→green and full local check 455/455; deployment pending.
+- Catalog title, preview, context, source excerpts and strength/type labels now honor root text enlargement. The footer stacks only when relative text capacity is small; compact mode shows its existing preview without a line clamp there. Normal sizes preserved, actual browser remeasure pending.
+- Move 17 verified canonical original-training ingredient references from the repeated list to their exact original line; source wording, distinct recipe and reference ID, reverse link and return-focus identity preserved.
+- Provide direct exact-note access from 21 more original ingredient lines; retain the existing original presentation link, grouped note access and general terminology. 22 original-source notes link back to their exact training field/line; no false link on menu-only references. Targeted red→green and existing normal/return checks passed; full recheck 459/459, deployment pending.
+
+
+## Deployed cycles 129–131
+
+Nineteen exact, evidence-backed spelling aliases now locate 18 existing canonical records, including Gray Whale Gin, Licor 43, Fortunate Son and the four menu Silver tequila names. Exact result cards explain original training, menu, producer or historical catalog spelling. Existing Pimp Chalice and original Frozen Bourbon Milk Punch ingredient lines remain untouched and separately searchable; no fuzzy guess at ambiguous Epsolon or alternate strength. Broad and comparison search now share the guarded aliases; all current IDs, sensory evidence and source references unchanged. Targeted red→green and full local check 455/455, Node22/24 CI and [PR #52](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/52) merged; Pages succeeded, 13 exact live paths. Actual browser confirmed the three exact example lookups after worker update/reopen.
 
 
 ## Deployed cycle 128

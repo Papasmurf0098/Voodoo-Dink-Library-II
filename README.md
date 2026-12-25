@@ -6,7 +6,7 @@ A tasting and service reference for Voodoo Bayou, Palm Beach Gardens. 360 stored
 
 ## Current release
 
-128 development rounds deployed through [PR #51](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/51); 450 automated tests, Node 22/24 CI and 13 matched live assets. Live narrow desktop Chrome confirmed dialog focus recovery for ordinary and exact product-note openings, relative text scaling and stacked enlarged comparisons. Native iPhone and VoiceOver remain unverified. See [NEXT_SESSION.md](NEXT_SESSION.md).
+131 development rounds deployed through [PR #52](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/52); 455 automated tests and Node 22/24 CI passed; 13 live assets matched. Nineteen exact menu/training spellings now locate the canonical profile, and cards explain source spelling matches. Live desktop browser verified three example queries and earlier dialog focus and text scaling. Native iPhone and VoiceOver remain unverified. See [NEXT_SESSION.md](NEXT_SESSION.md).
 
 ## Find, compare and study
 

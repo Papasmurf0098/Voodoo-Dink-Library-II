@@ -690,7 +690,13 @@ function handleClick(event) {
     const section = elements.profilePanel.querySelector('#' + sectionLink.dataset.profileSection);
     if (section && sectionLink.isConnected) {
       const noteId=sectionLink.dataset.profileNote;
-      const target=noteId?[...section.querySelectorAll('[data-product-note]')].find(node=>node.dataset.productNote===noteId):section;
+      const trainingNote=sectionLink.dataset.trainingNote;
+      const trainingField=sectionLink.dataset.trainingField;
+      // A source return uses an exact mapped product and original field;
+      // never substitute a different field or a generic menu ingredient.
+      const target=trainingNote?[...section.querySelectorAll('button[data-profile-note]')].find(node=>
+        node.dataset.profileNote===trainingNote&&node.closest('[data-training-field]')?.dataset.trainingField===trainingField)
+        :noteId?[...section.querySelectorAll('[data-product-note]')].find(node=>node.dataset.productNote===noteId):section;
       if(!target)return;
       const chooser = sectionLink.closest('#profileSections');
       if (chooser) chooser.open = false;
@@ -3055,9 +3061,24 @@ function trainingReferenceMarkup(entry,sheet,linkProducts=false) {
   const contrast = getRecipeContrast(entry);
   const sections = TRAINING_REFERENCE_FIELDS;
   const productNotes=linkProducts?getSupplementalIngredientNotes(entry).filter(row=>row.trainingLine):[];
+  // Exact original line + page mappings already exist in the canonical
+  // reference index. Render them where the reader encounters the source line,
+  // rather than requiring a second scan of a repeated list below the build.
+  const libraryRefs=new Map((linkProducts?(ingredientReferences.trainingForward.get(entry.id)||[]):[])
+    .filter(ref=>ref.page===sheet.page)
+    .flatMap(ref=>{
+      const product=state.entries.find(item=>item.id===ref.productId);
+      return product?[[ref.line,{ref,product}]]:[];
+    }));
+
   const productNoteCount=productNotes.filter(row=>row.trainingField==='ingredients').length;
   const sourceLine=(key,line)=>{
-    const note=key!=='ingredients'&&productNotes.find(row=>row.trainingField===key&&row.trainingLine===line);
+    const library=key==='ingredients'&&libraryRefs.get(line);
+    if(library){
+      const {ref,product}=library;
+      return `<button type="button" class="ingredient-reference-link training-inline-product-note training-inline-library-reference" data-drink-id="${escapeAttribute(product.id)}" data-reference-source="training" data-reference-kind="${ref.kind}" aria-label="${escapeAttribute(line)} · Open ${escapeAttribute(product.name)} original training ingredient reference">${escapeHtml(line)}</button>`;
+    }
+    const note=productNotes.find(row=>row.trainingField===key&&row.trainingLine===line);
     if(!note)return escapeHtml(line);
     return `<button type="button" class="training-product-note-jump training-inline-product-note" data-profile-section="profileIngredientNotes" data-profile-note="${escapeAttribute(note.product.id)}" aria-label="${escapeAttribute(line)} · Read ${escapeAttribute(note.product.name)} product note">${escapeHtml(line)}</button>`;
   };
@@ -3068,8 +3089,7 @@ function trainingReferenceMarkup(entry,sheet,linkProducts=false) {
   return `<p>Original training page ${sheet.page}${sheet.text.kind ? ' · ' + escapeHtml(sheet.text.kind) : ''}${entry.menu?.status === 'not-found' ? ' · Historical reference' : ''}. This transcription is not a confirmed current house recipe. Ingredient measures and batch pours are separate; batch preparation may not be included. Check the original PDF and current service instructions.</p>
     ${contrast ? recipeMenuContextMarkup(contrast) : sheet.note ? `<p class="training-build-note">${escapeHtml(sheet.note)}</p>` : ''}
     ${linkProducts?trainingTechniqueMarkup(entry):''}
-    <div class="training-build-grid">${sections.map(([key,label]) => `<section data-training-field="${key}" tabindex="-1"><h3>${label}</h3><ul>${sheet.text[key].map(line=>`<li>${sourceLine(key,line)}</li>`).join('')}</ul> ${key==='ingredients'&&noteJumpLabel?`<button type="button" class="training-product-note-jump" data-profile-section="profileIngredientNotes">Read ${noteJumpLabel}</button>`:''}${fieldTechniqueCounts[key]?`<button type="button" class="training-product-note-jump" data-profile-section="profileTrainingTerms">Read ${fieldTechniqueCounts[key]} technique ${fieldTechniqueCounts[key]===1?'term':'terms'}</button>`:''}</section>`).join('')}</div>
-    ${linkProducts?trainingIngredientReferencesMarkup(entry):''}
+    <div class="training-build-grid">${sections.map(([key,label]) => `<section data-training-field="${key}" tabindex="-1"><h3>${label}</h3>${key==='ingredients'&&(libraryRefs.size||productNoteCount)?`<p class="service-scope">Underlined ingredient lines open ${[libraryRefs.size?'separate library references':'',productNoteCount?'exact product notes':''].filter(Boolean).join(' or ')}, not confirmation of a current recipe or bottle.</p>`:''}${key==='ingredients'&&noteJumpLabel?`<button type="button" class="training-product-note-jump" data-profile-section="profileIngredientNotes">Read ${noteJumpLabel}</button>`:''}<ul>${sheet.text[key].map(line=>`<li>${sourceLine(key,line)}</li>`).join('')}</ul> ${fieldTechniqueCounts[key]?`<button type="button" class="training-product-note-jump" data-profile-section="profileTrainingTerms">Read ${fieldTechniqueCounts[key]} technique ${fieldTechniqueCounts[key]===1?'term':'terms'}</button>`:''}</section>`).join('')}</div>
     <a class="training-source-link" href="${escapeAttribute(sheet.href)}" target="_blank" rel="noopener noreferrer">Open original source PDF ↗</a>`;
 }
 
@@ -3211,16 +3231,6 @@ function profileIngredientMarkup(entry,recipe) {
       <p id="profileIngredientScope" class="service-scope">Recorded references may be incomplete or describe different versions. Not allergen verification.${references.length?' Linked names open separate library references, not a confirmation of the current recipe or bottle.':''}${notesByLine.size?' Product note buttons reveal the exact named ingredient reference in this profile.':''}</p>
     </div>`;
 }
-function trainingIngredientReferencesMarkup(entry) {
-  const refs=ingredientReferences.trainingForward.get(entry.id)||[];
-  if(!refs.length)return '';
-  const rows=refs.flatMap(ref=>{
-    const product=state.entries.find(item=>item.id===ref.productId);
-    if(!product)return [];
-    return [`<button type="button" class="ingredient-reference-link" data-drink-id="${escapeAttribute(product.id)}" data-reference-source="training" data-reference-kind="${ref.kind}" aria-label="Open ${escapeAttribute(product.name)} original training ingredient reference"><strong>${escapeHtml(ref.line)}</strong><small>${ref.kind==='exact'?'Separate library reference: ':'Name-level reference: '}${escapeHtml(product.name)} ↗</small></button>`];
-  });
-  return rows.length?`<section class="recipe-references" aria-labelledby="trainingIngredientReferencesTitle"><h3 id="trainingIngredientReferencesTitle">Product references in this original training sheet</h3><p class="service-scope">The original lines above remain unchanged. These links do not confirm a current recipe or bottle.</p><div>${rows.join('')}</div></section>`:'';
-}
 function recipeReferencesMarkup(entry) {
   const catalog=ingredientReferences.reverse.get(entry.id)||[];
   const training=ingredientReferences.trainingReverse.get(entry.id)||[];
@@ -3285,7 +3295,8 @@ function supplementalIngredientMarkup(entry) {
       <h3>${escapeHtml(product.name)}</h3><small>${escapeHtml(product.kind)}</small>
       <p>${escapeHtml(product.notes)}</p>
       ${catalogLine?`<p class="ingredient-note-evidence">Recorded ${trainingLine?'':'menu '}ingredient: ${escapeHtml(catalogLine)}</p>`:''}
-      ${trainingLine?`<p class="ingredient-note-evidence">${escapeHtml(supplementalTrainingEvidenceLabel({page,trainingField}))}: ${escapeHtml(trainingLine)}</p>`:''}
+      ${trainingLine?`<p class="ingredient-note-evidence">${escapeHtml(supplementalTrainingEvidenceLabel({page,trainingField}))}: ${escapeHtml(trainingLine)}</p>
+        <button type="button" class="training-product-note-jump" data-profile-section="profileTraining" data-training-note="${escapeAttribute(product.id)}" data-training-field="${escapeAttribute(trainingField)}" aria-label="Go to ${escapeAttribute(trainingLine)} in the original training field">Go to original training line ↑</button>`:''}
       ${product.menuContext?`<p class="ingredient-note-evidence">${escapeHtml(product.menuContext)}</p>`:''}
       <p class="ingredient-note-evidence">Source checked ${escapeHtml(product.checkedAt)}</p>
       <div class="ingredient-note-links" role="group" aria-label="Sources for ${escapeAttribute(product.name)}">
