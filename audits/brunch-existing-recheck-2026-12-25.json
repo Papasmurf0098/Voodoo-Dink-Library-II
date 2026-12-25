@@ -1,0 +1,76 @@
+{
+  "checkedAt": "2026-12-25",
+  "locationUrl": "https://voodoobayou.com/palmbeachgardens/",
+  "sourceUrl": "https://voodoobayou.com/menu/",
+  "scope": "Four existing brunch records rechecked against the location-linked listing. Crab Benedict has one side choice; steak and eggs and sausage gravy clarified. Watermelon side ingredients remain unspecified. Earlier item history retained; no actual serving or dietary guarantee; no beverage pairing changes.",
+  "updates": [
+    {
+      "id": "steak-eggs",
+      "before": {
+        "name": "Wood-Fired Steak & Eggs",
+        "components": "Blackened sirloin, eggs, potatoes and bourbon jus",
+        "service": "Brunch",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-09-07"
+      },
+      "after": {
+        "name": "Wood-Fired Steak & Eggs",
+        "components": "6 oz blackened sirloin, two eggs, breakfast potatoes and bourbon au jus.",
+        "service": "Brunch",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-25"
+      }
+    },
+    {
+      "id": "gravy",
+      "before": {
+        "name": "Biscuits & Gravy",
+        "components": "Buttermilk biscuits and smoky andouille gravy",
+        "service": "Brunch",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-09-07"
+      },
+      "after": {
+        "name": "Biscuits & Gravy",
+        "components": "Buttermilk biscuits with smoky andouille sausage gravy.",
+        "service": "Brunch",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-25"
+      }
+    },
+    {
+      "id": "crab-benedict",
+      "before": {
+        "name": "Crabcake Benedict",
+        "components": "Crab cake, fried green tomato, poached eggs and Cajun hollandaise",
+        "service": "Brunch",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-09-07"
+      },
+      "after": {
+        "name": "Crabcake Benedict",
+        "components": "Jumbo lump crab cake over fried green tomatoes, poached eggs and Cajun hollandaise; choice of one side: breakfast potatoes, cheddar grits, multigrain toast or watermelon salad.",
+        "service": "Brunch",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-25"
+      }
+    },
+    {
+      "id": "watermelon",
+      "before": {
+        "name": "Watermelon Salad",
+        "components": "Listed as a brunch side; current ingredients are not specified.",
+        "service": "Brunch",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-09-07"
+      },
+      "after": {
+        "name": "Watermelon Salad",
+        "components": "Listed as a brunch side; current ingredients are not specified.",
+        "service": "Brunch",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-25"
+      }
+    }
+  ]
+}

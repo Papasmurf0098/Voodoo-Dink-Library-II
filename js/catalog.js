@@ -497,7 +497,15 @@ const DISH_JOINED_WORDS = new Map([
   ['hushpuppies',['hushpuppies','hush','puppies']],
 ]);
 function dishTokens(text) {
-  return tokenize(text).flatMap(word=>DISH_JOINED_WORDS.get(word) || [word]);
+  const words=tokenize(text);
+  // Menu headings use Benedicts and Po' Boys while each dish is singular.
+  // Expand only these recorded group spellings, not arbitrary noun stemming.
+  return words.flatMap((word,i)=>{
+    if(word==='benedict')return ['benedict','benedicts'];
+    if(word==='boy' && words[i-1]==='po')return ['boy','boys'];
+    if(word==='poboy')return ['poboy','poboys'];
+    return DISH_JOINED_WORDS.get(word) || [word];
+  });
 }
 const matchesDishTerm = (tokens,term)=>tokens.some(token=>token.startsWith(term));
 const matchesDishTerms = (tokens,terms)=>terms.every(term=>matchesDishTerm(tokens,term));
@@ -511,10 +519,16 @@ export function dishSearchAlias(dish, query = '') {
   return (dish.aliases||[]).find(alias=>missing.some(term=>matchesDishTerm(dishTokens(alias),term))) || '';
 }
 
-export function searchDishes(dishes, query = '') {
+// A menu record can belong to lunch, dinner and dessert at the same
+// time. Use only its recorded service label, never inferred components.
+export const DISH_SERVICES = ['Brunch','Lunch','Dinner','Dessert'];
+export const dishServiceMatches = (dish,service='') => !service ||
+  (DISH_SERVICES.includes(service) && tokenize(dish.service || '').includes(normalizeText(service)));
+
+export function searchDishes(dishes, query = '', service = '') {
   const normalized = normalizeText(query);
   const terms = tokenize(query);
-  return dishes.filter(dish=>dish.status !== 'not-found').map(dish=>{
+  return dishes.filter(dish=>dish.status !== 'not-found' && dishServiceMatches(dish,service)).map(dish=>{
     const name = normalizeText(dish.name);
     const aliases=(dish.aliases||[]).map(normalizeText);
     const nameTokens=dishTokens(dish.name);

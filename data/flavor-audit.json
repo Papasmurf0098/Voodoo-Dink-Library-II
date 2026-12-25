@@ -5,7 +5,7 @@
   "counts": {
     "records": 360,
     "distinctProfiles": 359,
-    "pairings": 749,
+    "pairings": 774,
     "unpaired": 12,
     "lowConfidenceProfiles": 35,
     "evaluatedRecords": 360,
@@ -3730,8 +3730,8 @@
       "corrections": [
         "Producer confirms citrus and white blossoms aroma, vine peach and white fruits palate, persistent mousse and fruit-forward close."
       ],
-      "pairingCount": 6,
-      "pairingCautionCount": 6,
+      "pairingCount": 9,
+      "pairingCautionCount": 9,
       "openQuestions": [
         "Venue vintage, label and release unknown; reference only. No venue strength assigned."
       ]
@@ -3958,8 +3958,8 @@
       "corrections": [
         "Verified distinct nose and palate, acidity and long finish; 2024 award does not identify vintage of sensory notes."
       ],
-      "pairingCount": 3,
-      "pairingCautionCount": 4,
+      "pairingCount": 4,
+      "pairingCautionCount": 5,
       "openQuestions": [
         "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
       ]
@@ -4014,8 +4014,8 @@
       "corrections": [
         "Producer describes overall red fruit and spice and specifically cherry, earth and spice flavor, but no separate nose descriptors; avoid assigning those into both stages."
       ],
-      "pairingCount": 5,
-      "pairingCautionCount": 5,
+      "pairingCount": 6,
+      "pairingCautionCount": 6,
       "openQuestions": [
         "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
       ]
@@ -4192,8 +4192,8 @@
       "corrections": [
         "Exact 2023 producer page verifies blackcurrant, graphite and cacao, pepper nuance, tannin and long finish; not 2022 image vintage."
       ],
-      "pairingCount": 3,
-      "pairingCautionCount": 5,
+      "pairingCount": 4,
+      "pairingCautionCount": 6,
       "openQuestions": [
         "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
       ]
@@ -4528,8 +4528,8 @@
       "corrections": [
         "Current brewery keg event page specifically documents subtle caramel/toffee and mild hop finish, resolving previous lack of exact flavor-stage detail."
       ],
-      "pairingCount": 5,
-      "pairingCautionCount": 7,
+      "pairingCount": 9,
+      "pairingCautionCount": 11,
       "openQuestions": [
         "Venue keg/can and current stock not directly verified. Florida Keys Brewing Spearfish Amber, 5.4% producer reference."
       ]
@@ -4668,8 +4668,8 @@
       "corrections": [
         "Fresh menu confirms torched rosemary; syrup remains only prior supplied recipe evidence and no sensory strength or exact build asserted."
       ],
-      "pairingCount": 4,
-      "pairingCautionCount": 4,
+      "pairingCount": 7,
+      "pairingCautionCount": 7,
       "openQuestions": [
         "Prior supplied PDF ingredient-list and build measures disagree. Menu lists torched rosemary; exact syrup, sweetness and served proportions remain unresolved."
       ]
@@ -4724,8 +4724,8 @@
       "corrections": [
         "Producer confirms the reference flavor/body and no separately documented finish; product label still not inspected."
       ],
-      "pairingCount": 2,
-      "pairingCautionCount": 2,
+      "pairingCount": 4,
+      "pairingCautionCount": 4,
       "openQuestions": [
         "Venue bottle/release and served sample not inspected."
       ]
@@ -4738,8 +4738,8 @@
       "corrections": [
         "Confirms still water and reference mineral character; no numerical composition, health or package claims."
       ],
-      "pairingCount": 5,
-      "pairingCautionCount": 5,
+      "pairingCount": 10,
+      "pairingCautionCount": 10,
       "openQuestions": [
         "Venue bottle/release and served sample not inspected."
       ]
@@ -4752,8 +4752,8 @@
       "corrections": [
         "Confirmed sparkling plain mineral water reference, not citrus soda or flavored sparkling water; no bottle composition amounts."
       ],
-      "pairingCount": 14,
-      "pairingCautionCount": 14,
+      "pairingCount": 19,
+      "pairingCautionCount": 19,
       "openQuestions": [
         "Venue bottle/release and served sample not inspected."
       ]
@@ -5120,5 +5120,13 @@
     "activePairings": 749,
     "ledger": "audits/pairing-expansion-2026-12-25-entrees.json",
     "scope": "Conditional editorial suggestion based on the cited product and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and bottle; serving and personal preference matter."
+  },
+  "pairingExpansion20261225Brunch": {
+    "checkedAt": "2026-12-25",
+    "baselinePairings": 749,
+    "addedPairings": 25,
+    "activePairings": 774,
+    "ledger": "audits/pairing-expansion-2026-12-25-brunch.json",
+    "scope": "Conditional editorial suggestion based on the cited beverage reference and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and beverage; serving and personal preference matter."
   }
 }

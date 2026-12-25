@@ -1,26 +1,53 @@
 # Voodoo Drink Library · measured development scorecard
 
-## Candidate cycle 184 · remove duplicate evidence actions
+## Candidate cycle 190 · group spelling discoverability
+Benedicts 0→3, Po Boys/Poboys 0→4, specific shrimp group name 1; exact aliases and false-fragment guards preserved. 73 related tests pass.
+
+
+## Candidate cycle 189 · accuracy across prior brunch dishes
+Four rechecked prior records, three component clarifications and one confirmation only. Common Benedict side choice now consistent across all three. Item-level history retained; zero relationship or beverage changes. 71 integrated tests pass.
+
+
+## Candidate cycle 188 · zero-result dish recovery
+Previously no actionable help for a plain no-match lookup; now one action with prospective counts, preserves other constraints. Measured synthetic cases Dinner/Benedict0→3, Wine-only Crawfish0→1, invalid query0→11, multi-constraint reset0→56. 13 related tests pass.
+
+
+## Candidate cycle 187 · one-tap service scope
+Before typing a service word was required to narrow 56 dishes; now native selection (Brunch11/Lunch45/Dinner45/Dessert5), supports query+matching count. No drink filter/route mutation until dish selected. Two new and 11 combined targeted tests pass, actual phone-width after publication pending.
+
+
+## Candidate cycle 186 · brunch coverage
+7 menu-listed mains; Brunch4→11, listed49→56, 25 new editorial suggestions (749→774), all prior exact. Two sweet/spicy dishes each three alcohol-free alternatives. 360 stored/359 distinct, no changed tasting or strength facts. New tests confirm exact IDs/options and study/inspection return; broad maple match adds one explicitly incidental pairing, not sensory evidence.
+
+
+## Candidate cycle 185 · study evidence usability
+Live184 before: three visible evidence links at 17px hit height (128/106/164px widths) on 320×568, 200% CSS root text. Candidate sets min44px, wraps links, scales source text. 30 targeted tests passed; actual after measurement pending publication. Full New York candidate check 545/545, git diff check and all 44 release asset hashes clean; same catalog copies. UTC/full CI and published measurement pending combined release. Brunch expansion preflight in BACKLOG.md confirms seven omitted dishes and research boundaries.
+
+
+PR66 rounds 179–184 LIVE: main e1e7eacb565ece7b4d60c13e61f55ec81ff3362c exact tree 88d6928a2e1193af6b0497fce7ca3b4fe90165e9 runtime b95e0b60e250840ddfce10e6; full New York and UTC 544/544, CI51746551422 Node22/24 success, Pages51746892980 build/deploy/report success, 16 exact public paths. 360 stored/359 distinct,49 listed/52 stored dishes,749 active pairing suggestions,48 independent tasting references (20 Whiskey),25 original sheets/237 lines,44 verified hashes. Catalog copies byte-identical; 718 prior relationships preserved. Three stale aggregate integration fixtures verified against 31 new links (Maker’s Mark comparison additional prime-rib option, filtered dish count16→19, recovered dropdown43→50), all three green; aborted preliminary mixed candidate runs were not counted. Actual 320×568 CSS viewport with 200% root text: Fried Oyster Poboy lookup1 dish/4 choices (2 wines,1 beer,1 water), Lunch/Dinner, Study pairings4; results zero layout issues/short targets. Hanger Steak5 choices/Water1; selected S.Pellegrino evidence exactly 2 links, combined reference/guidance roles, dish-specific accessible labels, zero issues/short targets. Additional references48; Rooibos finish1 Glenlivet12; direct note finish first then texture/aroma; Back preserved query/selection, zero layout issues/short targets. **Follow-up found:** active pairing practice expanded editorial evidence has 17px-high inline links (3 visible in one tested card), although the profile evidence target is fine. No layout overflow; address practice scope and remeasure. No physical iPhone, VoiceOver, native touch, installed disconnection or restaurant bottle verification.
+
+
+## Deployed cycle 184 · remove duplicate evidence actions
 12 relationships show one fewer identical link, retaining every source role and original scope. New profile/practice regression tests pass; four menu-expansion checks green.
 
 
-## Candidate cycle 183 · previously missing food menu coverage
+## Deployed cycle 183 · previously missing food menu coverage
 7 location-listed main dishes added; 42→49 listed, lunch38→45, 718→749 reviewed editorial suggestions. 31 exact new relationships, four or five per dish, wine + beer + nonalcoholic all seven; whiskey alternative for three beef dishes. All 718 prior relationships and primary/derived non-pairing fields preserved. 79 integrated tests pass. No firsthand compatibility or stock claim.
 
 
-## Candidate cycle 182 · menu service accuracy
+## Deployed cycle 182 · menu service accuracy
 Current location-linked menu confirms 17 existing items appear in both lunch/dinner sections. Dish lookup lunch21→38, desserts1→5; dinner38 unchanged. Each corrected record keeps its prior date, exact components and history. No additional item yet. Seven data checks green.
 
 
-## Candidate cycle 181 · additive reference recall recovery
+## Deployed cycle 181 · additive reference recall recovery
 Before, adding five references to 43 changed the exact selection key and a paused revealed answer was lost. Now same-scope compatible checkpoints preserve the paused card, ten-card batch, all 33 queued originals and append five uniquely (38 remaining). Modern scoped snapshots prove scope and previously absent public IDs; a changed query or signature cannot restore/mutate the old round. Three direct tests and 11 integrated target checks pass; full current 539/539. Legacy 648 query/filter/sort combinations, 359 related rankings/reasons and nine primary flavor facets unchanged vs deployed178.
 
 
-## Candidate cycle 180 · direct reference readability
+## Deployed cycle 180 · direct reference readability
 A stage-selected profile now shows the requested field first (Glenlivet12 finish from second to first), retaining its other two exact stage rows and source scope. Direct ordinary profile unchanged; no extra tap or control. Fifteen related tests pass.
 
 
-## Candidate cycle 179 · additional agave/amaro coverage
+## Deployed cycle 179 · additional agave/amaro coverage
 Five exact reference additions, 43→48 total and 20 Whiskey unchanged. Complete recall 10/10/10/10/8; explicit body 29→34, full21→23, medium20→23. Cinnamon additional12, finish7. Separate Vida 42% sample, existing unknown primary strength retained, previous producer finish unchanged. Fourteen related tests pass. Candidate only.
 
 

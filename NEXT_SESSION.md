@@ -1,26 +1,53 @@
 # Voodoo Drink Library II · next session
 
-## Candidate cycle 184 · shared editorial source clarity
+## Candidate cycle 190 · exact menu group plural lookup
+Official menu group wording Benedicts/Po’ Boys now resolves the separate singular dish records through limited known word forms. Benedicts with Brunch3, Dinner0; Po Boys / Po’ Boys / Poboys each4; shrimp Po Boys1, no generic substring stemming or identity merging. Preserve exact recorded alias label and ham/graham, fish/crawfish guards. Direct red→green and 73 related tests passed. Candidate batch 185–190 ready for full NY/UTC and publication.
+
+
+## Candidate cycle 189 · four existing brunch records rechecked
+Same location-linked brunch menu explicitly gives one side choice for all Benedicts; existing Crab Benedict now has the same optional sides, jumbo lump and tomato scope. Steak & Eggs explicitly 6 oz blackened sirloin, two eggs, breakfast potatoes and bourbon jus; gravy specifies andouille sausage; Watermelon Salad remains side-only with no current ingredient inference. Four item-level dates with exact prior history, global date unchanged. All 774 existing pairing objects and both beverage files unchanged. Red→green one direct test; 71 integrated tests pass. Full immutable cycle186 snapshot 548/548 passed.
+
+
+## Candidate cycle 188 · counted dish lookup recovery
+A zero-result lookup previously had no helpful message unless matching-drinks was on, and no one-tap recovery. Show only productive scoped actions with measured result counts: clear dish words, show all services, include unmatched menu dishes; fallback reset only lookup if no single change helps. No actual drink query, route, selected dish, family, Saved or history mutation. Focus goes to the changed control. Dinner+Benedict 0→all services3; Wine-only Crawfish 0→include1; invalid query→clear11 brunch; multi-constraint reset56 even when drink results remain0. Red→green 2 new tests, all four service tests, and 13 integrated tests.
+
+
+## Candidate cycle 187 · counted service lookup
+With 56 listed dishes and 11 brunch options, dish lookup now has one optional native service selector; Brunch11, Lunch45, Dinner45, Dessert5. Uses recorded service tokens only, allows overlapping dessert/lunch/dinner; counts are prospective under current dish query and optional matching-drinks switch. Service changes do not alter the active drink route, selected dish, query or storage. Brunch + Benedict shows3, Wine-only matching narrows to Bacon Benedict1 with 2 existing suggested wines; selection and lookup reopen keep explicit filters. Stale dish lookup choices rechecked. Two direct red→green and 11 integrated tests pass.
+
+
+## Candidate cycle 186 · seven brunch mains and 25 sourced suggestions
+Direct location-linked brunch menu reviewed Dec25: Bayou Breakfast Slam, Avocado Toast, Baked Eggs Sardou, Voodoo Brunch Burger, Banana French Toast Sticks, Crawfish Benedict, Bacon Benedict. 49→56 listed/52→59 stored dishes, Brunch4→11, 749→774 unique active editorial relationships (all 749 prior exact), 53→78 separately ledgered. 25 food/reference/guidance records use nine existing exact beverage references. Both sweet banana sticks and spicy crawfish have three nonalcoholic alternatives, no dry-wine or heat-relief claim. Eggs/artichoke caution. Common Benedict sides are choices; optional bacon not assumed. Historical and earlier profile/food data exact; derived audit counts only; new dish IDs distinct. Search maple gains only incidental Acqua Panna pairing text (68→69; top beverage ranking unchanged), Citrus/Wine dish count19→22, recovered dropdown50→57. Cautions for future alcoholic matches with sweet/spicy dishes. New dish, ledger and study tests red→green. Candidate only; verification and publication pending.
+
+
+## Candidate cycle 185 · practice evidence targets
+Actual released 184 responsive QA at 320×568, 200% CSS root text found 17px-high inline anchors in expanded pairing-study evidence. Applied full-width flex link, minimum 44px, wrapping and relative .875rem text (including evidence paragraph and disclosure) only inside practice; compact 4px source row padding. Before regression CSS test failed; 30 browser-layout/menu-expansion tests passed after. Actual candidate dimensions still need a live deployed measurement; no physical iPhone claim. Runtime a723adcde94ecf2934df67c7, 44 assets. Full New York candidate check 545/545, git diff check and all 44 release asset hashes clean; same catalog copies. UTC/full CI and published measurement pending combined release. Brunch expansion preflight in BACKLOG.md confirms seven omitted dishes and research boundaries.
+
+
+PR66 rounds 179–184 LIVE: main e1e7eacb565ece7b4d60c13e61f55ec81ff3362c exact tree 88d6928a2e1193af6b0497fce7ca3b4fe90165e9 runtime b95e0b60e250840ddfce10e6; full New York and UTC 544/544, CI51746551422 Node22/24 success, Pages51746892980 build/deploy/report success, 16 exact public paths. 360 stored/359 distinct,49 listed/52 stored dishes,749 active pairing suggestions,48 independent tasting references (20 Whiskey),25 original sheets/237 lines,44 verified hashes. Catalog copies byte-identical; 718 prior relationships preserved. Three stale aggregate integration fixtures verified against 31 new links (Maker’s Mark comparison additional prime-rib option, filtered dish count16→19, recovered dropdown43→50), all three green; aborted preliminary mixed candidate runs were not counted. Actual 320×568 CSS viewport with 200% root text: Fried Oyster Poboy lookup1 dish/4 choices (2 wines,1 beer,1 water), Lunch/Dinner, Study pairings4; results zero layout issues/short targets. Hanger Steak5 choices/Water1; selected S.Pellegrino evidence exactly 2 links, combined reference/guidance roles, dish-specific accessible labels, zero issues/short targets. Additional references48; Rooibos finish1 Glenlivet12; direct note finish first then texture/aroma; Back preserved query/selection, zero layout issues/short targets. **Follow-up found:** active pairing practice expanded editorial evidence has 17px-high inline links (3 visible in one tested card), although the profile evidence target is fine. No layout overflow; address practice scope and remeasure. No physical iPhone, VoiceOver, native touch, installed disconnection or restaurant bottle verification.
+
+
+## Deployed cycle 184 · shared editorial source clarity
 The same source URL can serve menu and reference or reference and guidance; show one link with every role named, plus the exact dish in its accessible label. Twelve relationships had redundant links (5 shared venue listings, 7 shared sparkling-water references/guidance). No evidence suppressed or claimed independent. Profile and practice regression tests red→green; all four menu-expansion tests pass. Candidate only.
 
 
-## Candidate cycle 183 · cover seven previously omitted location-menu entrees
+## Deployed cycle 183 · cover seven previously omitted location-menu entrees
 Current location-linked Lunch/Dinner lists Hanger Steak, Cajun Tomahawk, Prime Rib, Blackened Chicken, Shrimp (fried or blackened), Fried Oyster Po’ Boys, Fried Chicken Sandwich. Seven new stable food IDs (no reuse of historical fried oyster), 31 separate source-qualified editorial suggestions (5 per two steaks/prime rib, 4 remaining); all have wine, beer, plain sparkling-water option, and three beef dishes whiskey aromatic alternatives. Hanger explicit chili butter caution. 42→49 listed, 45→52 stored dishes; lunch38→45, 718→749 pairings, 22→53 individually ledgered editorial additions. Exact old relationships, source facts, history and audit evidence retained; derived pairing/caution counts only adjusted. User-readable sources/menus, no venue stock, actual tasting or heat/allergy claim. 79 targeted tests green including exact 'poboy' four matches, new fried oyster Po’ Boy paired practice/inspection return. Candidate only.
 
 
-## Candidate cycle 182 · accurate lunch/dinner coverage for 17 existing dishes
+## Deployed cycle 182 · accurate lunch/dinner coverage for 17 existing dishes
 Dec25 direct Palm Beach Gardens location menu link and Lunch/Dinner sections rechecked. 13 regular dishes were shown Dinner-only despite both menus; now Lunch / Dinner. Four existing sweets now Dessert (Lunch / Dinner). No component, dish ID, pairing, status, global audit date or earlier history edits. 17 exact item histories and ledger; service-only lookup lunch21→38, dessert1→5; dinner38 unchanged. Data check red→green, all seven data tests passed. Baseline181 539/539.
 
 
-## Candidate cycle 181 · preserve paused independent-review practice across additive catalog updates
+## Deployed cycle 181 · preserve paused independent-review practice across additive catalog updates
 A legacy 43-reference round used to become a new 48-reference round when five notes were added. Exact old source-signature proof now preserves its 10-card batch, current revealed card, index, original 33 queued items, and appends only 5 new items (38 remaining). For future additions persist public reference catalog IDs and compact selection fingerprint in existing same-tab session only; changed filter/stage or source signature cannot migrate. Old legacy migration constrained to unfiltered scope and known 179 IDs. New-format test scoped Spirit finish same-filter upgrade and changed query rejection, corrupted prior source signature retains untouched checkpoint. No source/answer text or raw query in checkpoint, no permanent storage changes. Three additive tests and 11 integrated targeted tests passed. Full current 539/539 passed; 648 prior query/sort combinations,359 related ranks/reasons,9 flavor facets unchanged. 44 exact hashes; both catalogs/food/audit unchanged. Candidate not live; prepare further meaningful cycles before one combined PR. Legacy filtered checkpoints without metadata deliberately do not widen.
 
 
-## Candidate cycle 180 · sought review field first in full profile
+## Deployed cycle 180 · sought review field first in full profile
 Actual 178 rooibos finish search opened Glenlivet12 note at its source but texture preceded the matched finish. The selected stage now comes first in the existing full review note, with visible heading suffix; all source rows and links remain. Ordinary direct profiles retain previous texture-first order. Shared stable partition helper also supports compare; missing stages never claim priority. Fifteen related tests passed. Candidate only.
 
 
-## Candidate cycle 179 · five additional agave/amaro references
+## Deployed cycle 179 · five additional agave/amaro references
 Five exact BTI sample observations: Chichicapa, conditional Vida Clásico (not Puebla or de Muertos), Casamigos Reposado and Añejo, Fernet-Branca. Chichicapa/Fernet primary body gaps, two Casamigos contrast to producer stage and finish, Vida sample explicitly variant scoped. No primary data changes or measured sugar/ingredient claims. 43→48 reviews (Whiskey stays20), body forms29→34, full21→23, medium20→23; cinnamon12, finish7 / aroma4 / palate1. 14/14 targeted passed; full batch and publication pending.
 
 
