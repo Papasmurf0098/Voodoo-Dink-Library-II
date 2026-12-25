@@ -435,9 +435,12 @@ function renderShell() {
             <button type="button" class="text-button" data-action="search-all">Search all drinks</button>
           </div>
           <div id="ingredientSearchControl" class="search-scope-notice" hidden>
-            <button type="button" class="text-button" data-action="ingredient-search" aria-pressed="false">Search ingredient references only</button>
-            <button type="button" class="text-button" data-action="tasting-search" aria-pressed="false">Search tasting notes only</button>
-            <span id="tastingSearchNote" hidden>Matches word beginnings in recorded palate, aroma, body and finish notes. Negative clauses and unresolved identity-only references omitted. Not venue tasting or ingredient verification.</span>
+            <div class="search-mode-buttons" role="group" aria-label="Search in current selection">
+              <button type="button" class="text-button" data-action="broad-search" aria-label="All text within current selection" aria-pressed="true"><span class="search-mode-check" aria-hidden="true">✓</span><span class="search-mode-label">All text</span></button>
+              <button type="button" class="text-button" data-action="ingredient-search" aria-label="Ingredients (recorded references only)" aria-pressed="false"><span class="search-mode-check" aria-hidden="true">✓</span><span class="search-mode-label">Ingredients</span></button>
+              <button type="button" class="text-button" data-action="tasting-search" aria-label="Tasting notes only" aria-pressed="false"><span class="search-mode-check" aria-hidden="true">✓</span><span class="search-mode-label">Tasting</span></button>
+            </div>
+            <span id="tastingSearchNote" hidden>Word beginnings in recorded palate, aroma, body and finish. Omits negative clauses and unresolved identities; not verified venue taste or ingredients.</span>
             <span id="ingredientSearchNote" hidden>Recorded ingredients may be incomplete or from different recipe versions; not allergen verification.</span>
           </div>
           <label id="tastingStageControl" class="training-field-control" for="tastingStageSelect" hidden>Search tasting stage
@@ -825,6 +828,11 @@ function handleClick(event) {
       state.visible=PAGE_STEP; syncUrl(); renderLibrary();
     }
     focusSearchResults();
+  } else if(action==='broad-search'){
+    if(state.trainingOnly)return;
+    if(!state.ingredientsOnly&&!state.tastingOnly&&!searchTimer)return;
+    cancelSearch(); state.ingredientsOnly=false;state.tastingOnly=false;state.tastingStage='';state.visible=PAGE_STEP;
+    syncUrl();renderLibrary();focusSearchResults();
   } else if (action === 'ingredient-search') {
     if(state.trainingOnly)return;
     cancelSearch(); state.ingredientsOnly=!state.ingredientsOnly; state.tastingOnly=false; state.tastingStage=''; state.visible=PAGE_STEP; syncUrl(); renderLibrary(); focusSearchResults();
@@ -1132,7 +1140,8 @@ function renderLibrary() {
   elements.searchInput.setAttribute('aria-label',state.trainingOnly ? 'Search original training sheets' : state.ingredientsOnly ? 'Search recorded ingredient references' : state.tastingOnly ? 'Search recorded tasting notes' : 'Search the drink library');
   const ingredientControl=document.querySelector('#ingredientSearchControl');
   ingredientControl.hidden=state.trainingOnly||(!state.ingredientsOnly&&!state.tastingOnly&&!normalizeText(state.query));
-  const ingredientButton=ingredientControl.querySelector('button');
+  const ingredientButton=ingredientControl.querySelector('[data-action="ingredient-search"]');
+  ingredientControl.querySelector('[data-action="broad-search"]').setAttribute('aria-pressed',String(!state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly));
   ingredientButton.setAttribute('aria-pressed',String(state.ingredientsOnly));
   document.querySelector('#ingredientSearchNote').hidden=!state.ingredientsOnly;
   ingredientControl.querySelector('[data-action="tasting-search"]').setAttribute('aria-pressed',String(state.tastingOnly));

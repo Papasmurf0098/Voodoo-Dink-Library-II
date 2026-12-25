@@ -1,6 +1,12 @@
-# December 24, 2026 · cycle 91 (candidate)
+# December 24, 2026 · cycle 92 (candidate)
 
-Existing Strength evidence selector now includes counted numeric product reference ABV bands (≤15%, >15–40%, >40%) without new dashboard or actual-pour claims. Current distinct catalog 223 qualified numeric references partition 15/78/130; 11 menu designations and label/recipe/vintage-unconfirmed strengths remain separate. Predict exact evidence counts under current remaining restrictions, while keeping dish and tasting-stage counts correct; existing sorts and URL scopes unchanged. Visible range note and explicit zero-result unconfirmed-strength recovery (e.g., all 36 Wine references need label/vintage confirmation). No data or ABV changes. Three red-to-green groups, old benchmark and scope tests intact; complete local gate 382/382 and 44 release hashes; live checks pending.
+Compact search scope switcher replaces two long stacked scope buttons with three short explicit choices (All text, Ingredients, Tasting). Visual check mark and selected border/background, aria-pressed state and accessible names including visible words; minimum 44px targets. All text clears only specialized corpus and tasting stage, not query or other collection restrictions. Existing toggle behavior, training and broad widening remain. Actual baseline 320×568 group height96 broad/205 tasting, indistinguishable pressed/unpressed background and border after hover; candidate live geometry pending. Two red-to-green regression groups and label-in-name check, no data or index changes. Complete local gate 384/384, 44 hashes.
+
+---
+
+# December 24, 2026 · cycle 91 (published)
+
+Existing Strength evidence selector now includes counted numeric product reference ABV bands (≤15%, >15–40%, >40%) without new dashboard or actual-pour claims. Current distinct catalog 223 qualified numeric references partition 15/78/130; 11 menu designations and label/recipe/vintage-unconfirmed strengths remain separate. Predict exact evidence counts under current remaining restrictions, while keeping dish and tasting-stage counts correct; existing sorts and URL scopes unchanged. Visible range note and explicit zero-result unconfirmed-strength recovery (e.g., all 36 Wine references need label/vintage confirmation). No data or ABV changes. Three red-to-green groups, old benchmark and scope tests intact; PR #31 main 50ae9b48, 382/382 local and Node22/24 CI51689888700; Pages51690058714, 11 live paths exact. Actual 320×568 dropdown 215×44, exact 15/78/130 range options; 15 ≤15% results all Reference ABV; Wine 0 then one explicit recovery returns 36 Wine with unknown strength, no layout issues.
 
 ---
 

@@ -90,3 +90,11 @@ test('dish matching-only option has a flexible full-height touch label',()=>{
   assert.match(css,/\.dish-lookup\s+label\.switch-row\s*\{[^}]*display:\s*flex[^}]*min-height:\s*44px/);
   assert.match(css,/\.dish-lookup\s+\.switch-row\s+input\s*\{[^}]*flex-shrink:\s*0/);
 });
+
+test('compact search scopes have one responsive three-column group and visible non-color selected marker',()=>{
+  const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+  assert.match(css,/\.search-mode-buttons\s*\{[^}]*display:\s*grid[^}]*grid-template-columns:/);
+  assert.match(css,/\.search-mode-buttons\s+\.text-button\s*\{[^}]*min-height:\s*44px/);
+  assert.match(css,/\.search-mode-buttons\s+\.text-button\[aria-pressed="true"\]\s*\{[^}]*border-color:/);
+  assert.match(css,/\.search-mode-buttons\s+\.text-button\[aria-pressed="true"\]\s+\.search-mode-check\s*\{[^}]*display:\s*inline/);
+});

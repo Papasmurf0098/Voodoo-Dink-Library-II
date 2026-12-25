@@ -789,6 +789,12 @@ body { background-color: var(--obsidian); }
 .search-scope-notice { flex: 1 0 100%; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; color: var(--muted); font-size: 13px; }
 .search-scope-notice[hidden] { display: none; }
 .search-scope-notice .text-button { min-height: 44px; white-space: normal; }
+.search-mode-buttons { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.15fr) minmax(0,1fr); gap: 4px; width: min(100%, 340px); min-width: 0; }
+.search-mode-buttons .text-button { min-height: 44px; min-width: 0; padding: 5px 4px; font-size: .8rem; gap: 3px; justify-content: center; text-align: center; overflow-wrap: anywhere; }
+.search-mode-buttons .search-mode-check { display: none; flex-shrink: 0; }
+.search-mode-buttons .text-button[aria-pressed="true"] { border-color: var(--gold); background: #533575; color: var(--gold); font-weight: 600; }
+.search-mode-buttons .text-button[aria-pressed="true"] .search-mode-check { display: inline; }
+
 
 .profile-label-terms { margin: 14px 0; }
 .profile-label-terms .style-guide-topic { padding-top: 10px; }
