@@ -925,6 +925,15 @@ body { background-color: var(--obsidian); }
 /* A historical menu link may refer to a different dish, never a recipe alias. */
 .selected-dish .legacy-dish-note, .service-pairings .legacy-dish-note { display: block; color: var(--gold); font-size: .875rem; line-height: 1.45; margin: 6px 0; overflow-wrap: anywhere; }
 
+/* Exact menu navigation between separately recorded plates and sides. */
+.dish-menu-links { margin-top: 6px; padding-top: 4px; border-top: 1px solid var(--line); min-width: 0; overflow-wrap: anywhere; }
+.dish-menu-links summary { min-height: 44px; align-content: center; cursor: pointer; color: var(--gold); font-size: .9rem; }
+.dish-menu-links p { font-size: .875rem; line-height: 1.45; }
+.dish-menu-links a { display: inline-flex; min-height: 44px; align-items: center; color: var(--green); text-decoration: underline; font-size: .8125rem; }
+.dish-menu-link-choices { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,180px),1fr)); gap: 6px; margin-top: 4px; }
+.dish-menu-link-choices button { display: grid; gap: 4px; min-width: 0; min-height: 44px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: var(--surface); text-align: left; overflow-wrap: anywhere; }
+.dish-menu-link-choices b { color: var(--gold); }
+
 /* Dated, existing menu context remains separate from dish ingredients. */
 .dish-menu-context { margin: 8px 0 0; padding: 8px 0 0; border-top: 1px solid var(--line); min-width: 0; overflow-wrap: anywhere; }
 .dish-menu-context b { color: var(--gold); font-size: .875rem; }
