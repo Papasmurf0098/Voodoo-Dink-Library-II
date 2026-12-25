@@ -215,3 +215,16 @@ test('enlarged comparisons stack at a relative capacity threshold and reveal exi
   const source=readFileSync(new URL('../js/app.js',import.meta.url),'utf8');
   assert.match(source,/class="comparison-sr">\$\{escapeHtml\(entry\.name\)\}/);
 });
+
+test('measured Refine text, native selection labels, and switch rows honor root text enlargement',()=>{
+  const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+  // Actual 320 × 568 root16→32: Refine 13→13, selects16→16,
+  // filter labels13→13, switch rows14→14. Preserve those normal sizes.
+  assert.match(css,/\.text-button\s*\{[^}]*font-size:\s*\.875rem/);
+  assert.match(css,/\.text-button\s*\{[^}]*font-size:\s*\.8125rem/);
+  assert.match(css,/\.pairing-finder label,\.filter-label\s*\{[^}]*font-size:\s*\.8125rem[^}]*overflow-wrap:\s*anywhere/);
+  assert.match(css,/\.select-control\s*\{[^}]*font-size:\s*\.875rem/);
+  assert.match(css,/\.select-control\s*\{[^}]*font-size:\s*1rem/);
+  assert.match(css,/\.switch-row\s*\{[^}]*font-size:\s*\.875rem[^}]*overflow-wrap:\s*anywhere/);
+  assert.match(css,/\.stage-header\s*\{[^}]*flex-wrap:\s*wrap/);
+});

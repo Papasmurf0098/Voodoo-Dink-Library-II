@@ -1,8 +1,12 @@
 # December 24, 2026 · cycle 103 (published)
 
-## Candidate cycle 127
+## Candidate cycle 128
 
-Gray Whale Gin's canonical profile now includes a sourced producer-product note with citrus/mint, pine, almond texture, kombu and a dry finish, plus the exact listed six botanicals. Existing independent tasting, strength, Pimp Chalice historical link, pairing and catalog entries remain unchanged. Reuses the canonical Brancamenta producer disclosure rather than creating another product or dashboard. Distinguishes source and venue label/allergen scope. Two red→green targeted regressions and existing Brancamenta tests passed; 449/449 full local validation, 44 release hashes and unchanged catalogs; publication pending.
+Actual large-text QA showed source/filter buttons, labels and native selections retained small fixed pixel fonts even while the search field doubled. Convert measured controls to equivalent relative sizes and permit stage header wrapping, preserving default sizing and native controls. Verify actual 200% as CSS simulation, not device-wide accessibility claim. 450/450 full local checks, 44 hashes, identical catalog copies; CI/Pages and actual postdeployment control remeasurement pending.
+
+## Deployed cycle 127
+
+Gray Whale Gin's canonical profile now includes a sourced producer-product note with citrus/mint, pine, almond texture, kombu and a dry finish, plus the exact listed six botanicals. Existing independent tasting, strength, Pimp Chalice historical link, pairing and catalog entries remain unchanged. Reuses the canonical Brancamenta producer disclosure rather than creating another product or dashboard. Distinguishes source and venue label/allergen scope. Two red→green targeted regressions and existing Brancamenta tests passed; 449/449 local and Node22/24 CI; [PR #50](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/50) Pages success and 13 exact live paths. Actual mobile-width profile inspection pending.
 
 ## Deployed cycles 124–126
 

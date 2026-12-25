@@ -1,5 +1,9 @@
 # Voodoo Drink Library · measured development scorecard
 
+## Cycle 128 baseline
+
+Actual root16→32 at width320: search field16→32 (already relative), Refine13→13, native dish/flavor/sort16→16, filter labels13→13, switch row14→14, all fixed before change. Candidate converts to matching relative value, allows stage wrapping, preserves existing labels and native select text-overflow behavior. 450/450 full local checks. Actual remeasure pending; broad catalog displayed five 34px title rectangles with existing whole-card pseudo-button area, not proof of a short actual touch target.
+
 ## Cycle 127 candidate
 
 One existing canonical Gray Whale profile receives a second, explicitly attributed official producer reference and six named botanicals in its existing source disclosure; zero new catalog records, duplicate notes or ingredient-card associations. Existing independent notes preserved byte-identically in catalog. Two targeted red-to-green groups; full 449/449.
