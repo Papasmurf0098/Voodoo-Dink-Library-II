@@ -17,24 +17,50 @@
 </head>
 <body>
   <h1>Voodoo responsive QA fixture</h1>
-  <p>Desktop browser rendering at fixed CSS viewport widths and heights. Not a physical phone, touch, VoiceOver or offline test. Interact with the public library inside the frame, then measure the current layout. No personal data is collected or transmitted by this fixture.</p>
+  <p>Desktop browser rendering at fixed CSS viewport widths and heights. Not a physical phone, touch, VoiceOver or offline test. Interact with the public library inside the frame, then measure the current layout. Root text scale is a CSS simulation, not Dynamic Type or browser zoom. Optional focus trace records only fixed element kinds and modal state, never text, IDs, or private entries. No personal data is collected or transmitted by this fixture.</p>
   <div class="toolbar">
     <label for="viewportWidth">CSS viewport width</label>
     <select id="viewportWidth"><option>320</option><option selected>390</option><option>768</option></select>
     <label for="viewportHeight">CSS viewport height</label>
     <select id="viewportHeight"><option>568</option><option selected>720</option><option>844</option></select>
+    <label for="rootFontScale">Root text scale (simulation)</label>
+    <select id="rootFontScale"><option value="100" selected>100%</option><option value="125">125%</option><option value="150">150%</option><option value="200">200%</option></select>
     <label for="scenario">Starting scenario</label>
     <select id="scenario"><option value="library">Library home</option><option value="cocktails">Cocktail collection</option><option value="profile">Original training profile</option><option value="long-profile">Long-name whiskey profile</option><option value="dish">Dish-filtered results</option></select>
     <button id="measureLayout" type="button">Measure current layout</button>
+    <button id="toggleFocusTrace" type="button">Start focus trace</button>
   </div>
   <div class="fixture">
     <iframe id="libraryFrame" title="Library test viewport" src="../../"></iframe>
     <pre id="layoutResult" role="status" aria-live="polite">Ready to measure after the library opens.</pre>
   </div>
+  <pre id="focusTraceResult" role="status" aria-live="polite" hidden></pre>
   <script type="module">
-    import {VIEWPORTS,HEIGHTS,SCENARIOS,measureLayout} from './layout-probe.mjs?v=3';
+    import {VIEWPORTS,HEIGHTS,SCENARIOS,applyRootFontScale,startFocusTrace,measureLayout} from './layout-probe.mjs?v=4';
     const width=document.querySelector('#viewportWidth'),height=document.querySelector('#viewportHeight'),scenario=document.querySelector('#scenario'),
-      frame=document.querySelector('#libraryFrame'),result=document.querySelector('#layoutResult');
+      frame=document.querySelector('#libraryFrame'),result=document.querySelector('#layoutResult'),
+      scale=document.querySelector('#rootFontScale'),traceButton=document.querySelector('#toggleFocusTrace'),
+      traceResult=document.querySelector('#focusTraceResult');
+    let trace=null;
+    function stopTrace(){
+      if(!trace)return;
+      trace.stop();
+      traceResult.textContent=JSON.stringify(trace.snapshot(),null,2);
+      traceResult.hidden=false;trace=null;traceButton.textContent='Start focus trace';
+    }
+    frame.addEventListener('load',()=>{
+      stopTrace();applyRootFontScale(frame,Number(scale.value));
+    });
+    scale.addEventListener('change',()=>{
+      if(applyRootFontScale(frame,Number(scale.value)))result.textContent='Text scale changed. Measure current layout.';
+    });
+    traceButton.addEventListener('click',()=>{
+      if(trace){stopTrace();return;}
+      trace=startFocusTrace(frame);
+      if(!trace)return;
+      traceResult.hidden=false;traceResult.textContent='Tracing fixed element kinds. Interact with the library, then stop and show the trace.';
+      traceButton.textContent='Stop and show focus trace';
+    });
     width.addEventListener('change',()=>{
       const value=Number(width.value);
       if(VIEWPORTS.includes(value)){frame.style.width=value+'px';result.textContent='Width changed. Measure current layout.';}

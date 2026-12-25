@@ -1,10 +1,14 @@
 # December 24, 2026 · cycle 103 (published)
 
-## Candidate cycle 122
+## Candidate cycle 123 · diagnostic fixture
+
+Actual direct-page Chrome reproduced BODY focus on exact product-note opening **and ordinary profile opening**, so the issue is not limited to the narrow iframe or the new ingredient field. Added opt-in, bounded focus trace to the existing public QA fixture: fixed element kinds, focus/click/window events and computed modal visibility/inert state, no typed text, IDs, entry content, storage or network telemetry. Capture stops and clears timers/listeners on navigation or explicit Stop. Added test-only root-scale simulation (100/125/150/200%) with measured computed text sizes and existing responsive layout/target metrics. No app runtime change. 444/444 complete local check, 44 hashes unchanged; CI/Pages and diagnostic measurement pending.
+
+## Deployed cycle 122
 
 - Reproduced explicit product-note opening in desktop Chrome: visible and scrolled exact Fortunate Son note, but focus remained on BODY twice. Direct in-profile source-note action focused the intended article.
 - Recover deferred opening focus with one animation-frame retry, then one bounded delayed retry only while BODY still holds focus and the exact profile/target remains current, connected and open. Never replace the reader's focus on another control or a closed profile. Synthetic tests simulate first and twice-deferred focus, deliberate other focus and close-before-retry.
-- Keep current README and recovery checkpoint concise and retain exact historical originals under separate names at the root; no old record discarded. 442/442 full local checks, 44 release hashes, unchanged catalog copies and clean diff. CI/Pages and actual post-deployment focus remeasurement pending.
+- Keep current README and recovery checkpoint concise and retain exact historical originals under separate names at the root; no old record discarded. 442/442 local and Node22/24 CI; [PR #47](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/47) Pages success and 13 exact live paths. Actual focus remeasurement after worker update/reopen still showed BODY with the intended note visible and scrolled; observed issue remains open. No physical-device verification.
 
 ## Candidate cycles 119–121
 

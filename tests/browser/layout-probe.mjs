@@ -9,6 +9,76 @@ export const SCENARIOS=Object.freeze({
   'long-profile':'../../?drink=angels-envy-kentucky-straight-bourbon-finished-in-port-wine-barrels',
   dish:'../../?dish=roast-chicken',
 });
+// Test-only root text scaling. It is not iOS Dynamic Type, page zoom, or
+// a guarantee that px-based app text responds to this simulation.
+export const TEXT_SCALES=Object.freeze([100,125,150,200]);
+export function applyRootFontScale(frame,value){
+  if(!TEXT_SCALES.includes(value))return false;
+  const root=frame.contentDocument?.documentElement;
+  if(!root)return false;
+  if(value===100)root.style.removeProperty('font-size');
+  else root.style.fontSize=value+'%';
+  return true;
+}
+
+// Capture only fixed element kinds and rendered modal state, never typed
+// text, profile IDs, arbitrary element IDs/classes, or stored user data.
+function focusKind(el){
+  if(!el?.matches)return 'none';
+  if(el.matches('body'))return 'body';
+  for(const [selector,kind] of [
+    ['[data-product-note]','product-note'],
+    ['.supplemental-result-link','product-result'],
+    ['.card-open','catalog-card'],
+    ['.profile-back','profile-close'],
+    ['[data-profile-note]','product-note-link'],
+    ['.profile-panel button,.profile-panel a,.profile-panel input,.profile-panel summary','profile-control'],
+    ['#profileLayer','profile-layer'],
+    ['input,textarea,select','input'],
+    ['button,a,summary','control'],
+  ])if(el.closest(selector))return kind;
+  return 'other';
+}
+export function startFocusTrace(frame){
+  const doc=frame.contentDocument,win=frame.contentWindow;
+  if(!doc||!win)return null;
+  const started=win.performance.now(),records=[],timers=new Set(),frames=new Set();
+  let stopped=false;
+  function sample(event,target='none'){
+    if(stopped)return;
+    const layer=doc.querySelector('#profileLayer'),active=doc.activeElement;
+    const row={elapsedMs:Math.round(win.performance.now()-started),event,target,active:focusKind(active),
+      layerOpen:Boolean(layer?.classList.contains('is-open')),layerInert:Boolean(layer?.hasAttribute('inert')),
+      layerVisibility:layer?win.getComputedStyle(layer).visibility:'missing'};
+    records.push(row);
+    if(records.length>80)records.shift();
+  }
+  const focus=event=>sample(event.type,focusKind(event.target));
+  const click=event=>{
+    const kind=focusKind(event.target);
+    if(!['product-result','catalog-card','profile-close','product-note-link','profile-control'].includes(kind))return;
+    sample('click',kind);
+    const frameId=win.requestAnimationFrame(()=>{frames.delete(frameId);sample('frame',kind);});
+    frames.add(frameId);
+    for(const delay of [0,100,400]){
+      const timer=win.setTimeout(()=>{timers.delete(timer);sample('after-'+delay,kind);},delay);
+      timers.add(timer);
+    }
+  };
+  doc.addEventListener('focusin',focus,true);doc.addEventListener('focusout',focus,true);doc.addEventListener('click',click,true);
+  const windowFocus=event=>sample('window-'+event.type);
+  win.addEventListener('focus',windowFocus);win.addEventListener('blur',windowFocus);
+  sample('start');
+  return {snapshot:()=>records.map(record=>({...record})),stop(){
+    if(stopped)return;stopped=true;
+    doc.removeEventListener('focusin',focus,true);doc.removeEventListener('focusout',focus,true);doc.removeEventListener('click',click,true);
+    win.removeEventListener('focus',windowFocus);win.removeEventListener('blur',windowFocus);
+    for(const timer of timers)win.clearTimeout(timer);
+    for(const frameId of frames)win.cancelAnimationFrame(frameId);
+    timers.clear();frames.clear();
+  }};
+}
+
 export function classifyLayoutBox(box,viewportWidth,{allowHorizontalScroll=true}={}){
   // Allow a pixel for rounding of fractional CSS coordinates.
   const exceedsViewport=box.left < -1 || box.right > viewportWidth+1;
@@ -59,7 +129,14 @@ export function measureLayout(frame){
   const titleMetrics=title&&visible(title)?{fontSize:titleStyle.fontSize,lineHeight:titleStyle.lineHeight,height:Math.round(title.getBoundingClientRect().height)}:null;
   const reader=doc.querySelector('.profile-scroll');
   const readerHeight=reader&&visible(reader)?reader.clientHeight:null;
-  return {ready:true,viewport,viewportHeight:win.innerHeight,documentWidth,titleMetrics,readerHeight,documentScrollWidth:doc.documentElement.scrollWidth,
+  const readingMetrics=['.service-brief-grid p','.tasting-prose p','.compare-row p','.training-build-grid li','#studyQuestion','#studyAnswer p']
+    .flatMap(selector=>{
+      const sample=[...doc.querySelectorAll(selector)].find(visible);
+      if(!sample)return [];
+      const style=win.getComputedStyle(sample);
+      return [{selector,fontSize:style.fontSize,lineHeight:style.lineHeight}];
+    });
+  return {ready:true,viewport,viewportHeight:win.innerHeight,documentWidth,titleMetrics,readerHeight,rootFontSize:win.getComputedStyle(doc.documentElement).fontSize,readingMetrics,documentScrollWidth:doc.documentElement.scrollWidth,
     bodyScrollWidth:doc.body.scrollWidth,containerCount:boxes.length,issues:boxes.filter(x=>x.issue),
     shortControlCount:shortControls.length,shortControls:shortControls.slice(0,15),
     labelCoveredControlCount:labelCoveredControls.length,labelCoveredControls:labelCoveredControls.slice(0,15),
