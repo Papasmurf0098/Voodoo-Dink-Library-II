@@ -10,7 +10,7 @@ export const FOOD_GROUPS=Object.freeze([
   {service:'Monday–Friday special (Open–3 PM)',section:'Lunch Special',meals:[],ids:['cajun-fries-lunch-special','fried-chicken-lunch-special']},
 ]);
 export const HISTORICAL_FOOD_ROUTES=Object.freeze([['mac','corn-ribs'],['grits','voodoo-krewe-snapper'],['fried-oysters','frenchmen-fried-oysters']]);
-export const UNPAIRED_DISH_IDS=Object.freeze(['tasso-ham-mac-cheese','crawfish-cornbread-stuffing','smokey-collards','scalloped-potatoes','braised-green-beans','cajun-waffle-fries','red-beans-rice']);
+export const UNPAIRED_DISH_IDS=Object.freeze(['crawfish-cornbread-stuffing','smokey-collards','scalloped-potatoes','braised-green-beans','red-beans-rice']);
 export const EXPECTED_ACTIVE_DISH_IDS=FOOD_GROUPS.flatMap(group=>group.ids).sort();
 export const EXPECTED_ACTIVE_DISH_COUNT=EXPECTED_ACTIVE_DISH_IDS.length;
 export const EXPECTED_FOOD_RECORD_COUNT=EXPECTED_ACTIVE_DISH_COUNT+HISTORICAL_FOOD_ROUTES.length;

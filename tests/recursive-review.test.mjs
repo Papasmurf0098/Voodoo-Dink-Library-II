@@ -44,7 +44,7 @@ test('first wine batch has stronger vintage or cuvee-specific evidence and no in
     assert.ok(item.research.flavorCheck.evidenceUrls.length);
     assert.ok(!item.tasting.aroma.some(t => /unverified reference/i.test(t)));
     if(id==='opera-prima'){
-      assert.deepEqual(item.pairings.restaurant.map(p=>p.dishId),['frenchmen-fried-oysters','eggs','fried-chicken-lunch-special','cajun-fries-lunch-special','charred-broccolini-cauliflower']);
+      assert.deepEqual(item.pairings.restaurant.map(p=>p.dishId),['frenchmen-fried-oysters','eggs','fried-chicken-lunch-special','cajun-fries-lunch-special','charred-broccolini-cauliflower','cajun-waffle-fries','tasso-ham-mac-cheese']);
       assert.ok(item.pairings.restaurant.slice(2).every(p=>p.editorialReview?.checkedAt==='2026-12-25'&&p.conditional));
     }else assert.equal(item.pairings.restaurant.length, 2);
   }

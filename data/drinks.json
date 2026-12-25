@@ -52038,6 +52038,23 @@
               "dishFacts": "Lunch special lists Cajun Fries by name only; shape, seasoning and preparation not specified. Not established as the regular Cajun Waffle Fries side.",
               "scope": "Conditional editorial suggestion based on the cited beverage reference and listed special, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual preparation and beverage; personal preference matters."
             }
+          },
+          {
+            "dishId": "cajun-waffle-fries",
+            "name": "Cajun Waffle Fries",
+            "reason": "If served fried, delicate white fruit and fine bubbles provide a fresh contrast; actual fry preparation and seasoning matter.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.laurent-perrier.com/en/champagnes/la-cuvee/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-wine-with-your-favourite-takeaway-meals/",
+              "drinkFacts": "La Cuvée producer describes fine bubbles with a sustained mousse and a fresh, delicate palate with peach and other white fruit.",
+              "dishFacts": "Ordinary lunch and dinner Sides list Cajun Waffle Fries by name; preparation method, seasoning, oil and additional ingredients not specified. Separate from the named Cajun Fries lunch-special option.",
+              "scope": "Conditional editorial suggestion based on the cited beverage reference and named regular adult lunch/dinner side, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Actual preparation and intensity matter; confirm the beverage and dish. No lunch-special or kids-menu pairing is implied."
+            }
           }
         ]
       },
@@ -52290,6 +52307,40 @@
               "drinkFacts": "Producer Brut PDF p1 describes fresh bubbles, lightly sweet lychee-like flavor and a suggested pairing with cheese plates and nuts. It does not measure the cited sample’s acidity.",
               "dishFacts": "The menu lists charred broccolini and cauliflower with pecan romesco, Parmesan, pepitas and extra-virgin olive oil. Other sauce ingredients, seasoning and preparation details are not specified.",
               "scope": "Conditional editorial suggestion based on the cited beverage reference and listed side components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm the actual dish preparation and beverage; personal preference matters."
+            }
+          },
+          {
+            "dishId": "cajun-waffle-fries",
+            "name": "Cajun Waffle Fries",
+            "reason": "If served fried, fresh bubbles and lightly sweet fruit offer a fruit-led contrast; no intensity or heat level assumed.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://garciacarrionusa.com/wp-content/uploads/2024/09/Opera-Prima-SparklingSPARKLING-WINE-OPERA-PRIMA_Part2.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-wine-with-your-favourite-takeaway-meals/",
+              "drinkFacts": "Producer reference sheet p1 for Brut describes lively effervescence, slight sweetness and lychee-like taste; cheese platters are among its separate food recommendations. Acidity is not measured in that sheet.",
+              "dishFacts": "Ordinary lunch and dinner Sides list Cajun Waffle Fries by name; preparation method, seasoning, oil and additional ingredients not specified. Separate from the named Cajun Fries lunch-special option.",
+              "scope": "Conditional editorial suggestion based on the cited beverage reference and named regular adult lunch/dinner side, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Actual preparation and intensity matter; confirm the beverage and dish. No lunch-special or kids-menu pairing is implied."
+            }
+          },
+          {
+            "dishId": "tasso-ham-mac-cheese",
+            "name": "Tasso Ham Mac & Cheese",
+            "reason": "If the named cheese dish is rich, lively bubbles and lightly sweet fruit offer contrast. The producer separately suggests cheese plates; confirm the actual recipe.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://garciacarrionusa.com/wp-content/uploads/2024/09/Opera-Prima-SparklingSPARKLING-WINE-OPERA-PRIMA_Part2.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/winter-wine-and-food-matching/",
+              "drinkFacts": "Producer reference sheet p1 for Brut describes lively effervescence, slight sweetness and lychee-like taste; cheese platters are among its separate food recommendations. Acidity is not measured in that sheet.",
+              "dishFacts": "Ordinary lunch Sides list Tasso Mac & Cheese; dinner Sides specifies Tasso Ham Mac & Cheese and marks pork. Cheese variety, other ingredients, preparation and richness are not specified. Distinct from historical Stuffed Mac & Cheese.",
+              "scope": "Conditional editorial suggestion based on the cited beverage reference and named regular adult lunch/dinner side, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Actual preparation and intensity matter; confirm the beverage and dish. No lunch-special or kids-menu pairing is implied."
             }
           }
         ]
@@ -62933,6 +62984,23 @@
               "dishFacts": "The menu lists charred broccolini and cauliflower with pecan romesco, Parmesan, pepitas and extra-virgin olive oil. Other sauce ingredients, seasoning and preparation details are not specified.",
               "scope": "Conditional editorial suggestion based on the cited beverage reference and listed side components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm the actual dish preparation and beverage; personal preference matters."
             }
+          },
+          {
+            "dishId": "tasso-ham-mac-cheese",
+            "name": "Tasso Ham Mac & Cheese",
+            "reason": "If the actual cheese dish is rich, balanced malt and hops with a quick dry finish offer a lager contrast; a very intense preparation may overwhelm this reference.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.abdraught.com/assets/pdf/BEER_BRAND_PROFILES_4-16-2024_003.pdf#page=5",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/beer-and-food-pairing-basics/",
+              "drinkFacts": "2024 trade sheet p5 describes Stella Artois as international pale lager with malt/hop balance, gentle bitterness, medium body and a rapidly drying finish; lighter pasta dishes among trade suggestions, not this side.",
+              "dishFacts": "Ordinary lunch Sides list Tasso Mac & Cheese; dinner Sides specifies Tasso Ham Mac & Cheese and marks pork. Cheese variety, other ingredients, preparation and richness are not specified. Distinct from historical Stuffed Mac & Cheese.",
+              "scope": "Conditional editorial suggestion based on the cited beverage reference and named regular adult lunch/dinner side, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Actual preparation and intensity matter; confirm the beverage and dish. No lunch-special or kids-menu pairing is implied."
+            }
           }
         ]
       },
@@ -67742,6 +67810,40 @@
               "dishFacts": "The menu lists charred broccolini and cauliflower with pecan romesco, Parmesan, pepitas and extra-virgin olive oil. Other sauce ingredients, seasoning and preparation details are not specified.",
               "scope": "Conditional editorial suggestion based on the cited beverage reference and listed side components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm the actual dish preparation and beverage; personal preference matters."
             }
+          },
+          {
+            "dishId": "cajun-waffle-fries",
+            "name": "Cajun Waffle Fries",
+            "reason": "A non-alcoholic option: if the fries are fried, gentle bubbles and mineral character contrast their texture; confirm preparation.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.mdpi.com/2813-513X/3/3/12",
+              "drinkFacts": "Plain sparkling mineral water maker describes delicate effervescence and mineral balance. The cited 2025 Grassetti and Carlini article, doi:10.3390/gastronomy3030012, section 3.3, proposes sparkling water with fried or rich foods; framework rather than direct test of this dish.",
+              "dishFacts": "Ordinary lunch and dinner Sides list Cajun Waffle Fries by name; preparation method, seasoning, oil and additional ingredients not specified. Separate from the named Cajun Fries lunch-special option.",
+              "scope": "Conditional editorial suggestion based on the cited beverage reference and named regular adult lunch/dinner side, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Actual preparation and intensity matter; confirm the beverage and dish. No lunch-special or kids-menu pairing is implied."
+            }
+          },
+          {
+            "dishId": "tasso-ham-mac-cheese",
+            "name": "Tasso Ham Mac & Cheese",
+            "reason": "A non-alcoholic option: if the cheese dish is rich, gentle bubbles and mineral notes offer a texture contrast without sweetness; confirm preparation.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-25",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.mdpi.com/2813-513X/3/3/12",
+              "drinkFacts": "Plain sparkling mineral water maker describes delicate effervescence and mineral balance. The cited 2025 Grassetti and Carlini article, doi:10.3390/gastronomy3030012, section 3.3, proposes sparkling water with fried or rich foods; framework rather than direct test of this dish.",
+              "dishFacts": "Ordinary lunch Sides list Tasso Mac & Cheese; dinner Sides specifies Tasso Ham Mac & Cheese and marks pork. Cheese variety, other ingredients, preparation and richness are not specified. Distinct from historical Stuffed Mac & Cheese.",
+              "scope": "Conditional editorial suggestion based on the cited beverage reference and named regular adult lunch/dinner side, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Actual preparation and intensity matter; confirm the beverage and dish. No lunch-special or kids-menu pairing is implied."
+            }
           }
         ]
       },
@@ -71583,6 +71685,14 @@
       "activePairings": 796,
       "ledger": "audits/pairing-expansion-2026-12-25-charred-side.json",
       "scope": "Conditional editorial suggestion based on the cited beverage reference and listed side components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm the actual dish preparation and beverage; personal preference matters."
+    },
+    "pairingExpansion20261225RegularSides": {
+      "checkedAt": "2026-12-25",
+      "baselinePairings": 796,
+      "addedPairings": 6,
+      "activePairings": 802,
+      "ledger": "audits/pairing-expansion-2026-12-25-regular-sides.json",
+      "scope": "Conditional editorial suggestion based on the cited beverage reference and named regular adult lunch/dinner side, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Actual preparation and intensity matter; confirm the beverage and dish. No lunch-special or kids-menu pairing is implied."
     }
   }
 }
