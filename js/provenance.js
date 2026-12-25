@@ -49,6 +49,113 @@ export function reviewStatusLabel(status) {
 // they do not establish the current formulation or venue pour. No generic
 // brand or other expression may inherit the notes.
 const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
+  "1792-small-batch": {
+    "family": "Whiskey",
+    "name": "1792 Small Batch",
+    "sampleYear": "2026",
+    "dateLabel": "2026 IWSC judged sample · Small Batch, 46.85%, 750 mL; tasting date and batch unstated",
+    "checkedAt": "2026-12-25",
+    "sourceName": "International Wine & Spirit Competition",
+    "sourceUrl": "https://www.iwsc.net/results/detail/175364/1792-small-batch-kentucky-straight-bourbon-whiskey",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Black pepper, roasted notes, caramelized nuts and baking spice; a smooth, full body."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Dark fruit, cocoa, nutmeg and a faint rose-like floral note."
+      },
+      {
+        "stage": "Finish",
+        "line": "Short, sweet impression with oak."
+      }
+    ]
+  },
+  "colonel-eh-taylor-jr-small-batch": {
+    "family": "Whiskey",
+    "name": "Colonel E.H. Taylor, Jr. Small Batch",
+    "sampleYear": "2023",
+    "dateLabel": "2023 IWSC judged sample · E.H. Taylor Small Batch, 50%, 750 mL; tasting date and batch unstated",
+    "checkedAt": "2026-12-25",
+    "sourceName": "International Wine & Spirit Competition",
+    "sourceUrl": "https://iwsc.net/results/detail/135713/colonel-eh-taylor-small-batch-kentucky-straight-bourbon-whiskey",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Tropical fruit, caramel, nuts and herbal character, developing pronounced chile-like warmth."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Quiet spice, pineapple and grain."
+      },
+      {
+        "stage": "Finish",
+        "line": "Long, distinctly spicy finish."
+      }
+    ]
+  },
+  "colonel-eh-taylor-jr-single-barrel": {
+    "family": "Whiskey",
+    "name": "Colonel E.H. Taylor, Jr. Single Barrel",
+    "sampleYear": "2023",
+    "dateLabel": "2023 IWSC judged sample · E.H. Taylor Single Barrel, 50%, 750 mL; barrel and tasting date unstated; flavor wording not further staged",
+    "checkedAt": "2026-12-25",
+    "sourceName": "International Wine & Spirit Competition",
+    "sourceUrl": "https://iwsc.net/results/detail/135735/colonel-eh-taylor-single-barrel-kentucky-straight-bourbon-whiskey",
+    "rows": [
+      {
+        "stage": "Recorded flavor context",
+        "line": "Vanilla, citrus and toasted oak."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Restrained spice and earthy notes."
+      }
+    ]
+  },
+  "elijah-craig-toasted-barrel": {
+    "family": "Whiskey",
+    "name": "Elijah Craig Toasted Barrel",
+    "sampleYear": "2023",
+    "dateLabel": "2023 IWSC judged sample · Toasted Barrel, 47%, 750 mL; tasting date and batch unstated; length wording not a separately specified finish flavor",
+    "checkedAt": "2026-12-25",
+    "sourceName": "International Wine & Spirit Competition",
+    "sourceUrl": "https://www.iwsc.net/results/detail/134164/elijah-craig-toasted-barrel-kentucky-straight-bourbon-whiskey",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Velvety texture with butterscotch, black treacle and darker honey impressions."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Date, raisin, caramel, charred oak and vanilla."
+      },
+      {
+        "stage": "Recorded length context",
+        "line": "The review describes a very long impression."
+      }
+    ]
+  },
+  "wild-turkey-rare-breed": {
+    "family": "Whiskey",
+    "name": "Wild Turkey Rare Breed",
+    "sampleYear": "2023",
+    "dateLabel": "2023 IWSC judged sample · Rare Breed bourbon, 58.4%, 750 mL; tasting date and batch unstated; not Rare Breed rye",
+    "checkedAt": "2026-12-25",
+    "sourceName": "International Wine & Spirit Competition",
+    "sourceUrl": "https://www.iwsc.net/results/detail/135720/wild-turkey-rare-breed-kentucky-straight-bourbon-whiskey",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Stone fruit, red fruit, caramel, earthiness and dark chocolate with oak in balance."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Vanilla, caramel and dried spice."
+      }
+    ]
+  },
   "don-julio-blanco": {
     "family": "Spirit",
     "name": "Don Julio Blanco",
