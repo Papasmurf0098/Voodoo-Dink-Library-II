@@ -770,6 +770,8 @@ body { background-color: var(--obsidian); }
 .dish-example-open { min-height: 44px; color: var(--ink); text-align: left; font: inherit; }
 .dish-example p { margin: 6px 0; line-height: 1.45; }
 
+.table-pairing-jump { grid-column: 1 / -1; justify-self: start; min-width: 44px; min-height: 44px; max-width: 100%; font-size: .875rem; text-align: left; white-space: normal; overflow-wrap: anywhere; }
+.table-pairing-jump[hidden] { display: none; }
 .table-pairing { grid-column: 1 / -1; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; overflow-wrap: anywhere; }
 .table-pairing[hidden], .table-pairing [hidden] { display: none; }
 .table-pairing summary { cursor: pointer; min-height: 44px; align-content: center; color: var(--gold); font-size: 1rem; }
