@@ -25,7 +25,8 @@ test('service brief shows source-dated happy hour or brunch context only for exa
    const s=ui.$('#profileMenuSections');assert.match(s.textContent,re);
    assert.match(s.textContent,/2026-12-25.*confirm current service/is);
    assert.match(s.textContent,/2026-12-24.*not confirmation of stock/is);
-   assert.doesNotMatch(s.textContent,/\$[0-9]/);
+   if(id==='frozen-bourbon-milk-punch')assert.match(s.textContent,/\$8\.50 each.*Published price.*2026-12-26.*confirm current price/is);
+   else assert.doesNotMatch(s.textContent,/\$[0-9]/);
   }finally{ui.close();}
  }
  const ui=await mount('?drink=the-grinch');try{assert.doesNotMatch(ui.$('#profileMenuSections').textContent,/bar only|3 PM|7 PM|10 PM/);}finally{ui.close();}

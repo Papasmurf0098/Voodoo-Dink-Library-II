@@ -75,6 +75,25 @@ export function getBeverageMenuSections(entry) {
   const sections=getCocktailMenuSections(entry);
   return entry.family==='Cocktail'&&entry.id==='black-magic-lemonade'?[...sections,'bourbon-bash-monday']:sections;
 }
+// Exact published category membership, not a current price or an inferred
+// drink style. Do not apply group wording to individual bottle references.
+const HAPPY_HOUR_STANDARD_IDS=new Set(['black-magic-lemonade','frozen-hurricane','snake-oil-saloon','frozen-bourbon-milk-punch','happy-hour-margarita']);
+const HAPPY_HOUR_OLD_FASHIONED_IDS=new Set(['voodoo-smoked-old-fashioned','house-old-fashioned','fortunate-son']);
+export function getPublishedCocktailProgramRate(entry,section) {
+  if(entry?.family!=='Cocktail'||!getBeverageMenuSections(entry).includes(section))return null;
+  const r=HAPPY_HOUR_RATE_REFERENCE;
+  if(section==='happy-hour'){
+    const heading=HAPPY_HOUR_STANDARD_IDS.has(entry.id)?'Named Happy Hour cocktails':
+      HAPPY_HOUR_OLD_FASHIONED_IDS.has(entry.id)?'Named Happy Hour Old Fashioneds':'';
+    const row=r.rows.find(([label])=>label===heading);
+    if(!row)return null;
+    return {heading,rate:row[1],checkedAt:r.checkedAt,sourceUrl:r.sourceUrl,program:'Happy Hour',scope:'bar only'};
+  }
+  if(section==='bourbon-bash-monday'&&entry.id==='black-magic-lemonade'){
+    return {heading:'Bourbon Bash Mondays',rate:'$5',checkedAt:r.checkedAt,sourceUrl:r.sourceUrl,program:'Bourbon Bash Monday',scope:'dine-in only'};
+  }
+  return null;
+}
 // Program wording is an independently sourced service reference, NOT an
 // exact membership. Do not rank these ambiguous versions as special results.
 const programContext=(label,detail,checkedAt=DAILY_BEVERAGE_SPECIAL_CHECKED_AT)=>Object.freeze({label,detail,checkedAt,sourceUrl:'https://voodoobayou.com/menu/'});
