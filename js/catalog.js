@@ -95,6 +95,25 @@ export function getPublishedCocktailProgramRate(entry,section) {
   }
   return null;
 }
+// Dated official HTML regular-menu placements. Brunch and promotion
+// rates are separate contexts. Frozen heading applies only to its two
+// exact listed cocktails, never historical or similarly named versions.
+const REGULAR_COCKTAIL_PRICE_CHECKED_AT='2026-12-26';
+const REGULAR_COCKTAIL_PRICES=Object.freeze({
+  cocktails:Object.freeze({'black-magic-lemonade':'$13.99','saint-vallencourt':'$16.99',verdita:'$14.99','gris-gris-rita':'$13.99','jameoretto-sour':'$13.99','snake-oil-saloon':'$15.99','blanche-devereaux-vol-3':'$12.99','lavender-love':'$16.99','bourbon-peach-tea':'$13.99','turbo-lover-espresso-martini':'$16.99','the-mixtress':'$21.99','the-grinch':'$14.99'}),
+  'spirit-forward':Object.freeze({'voodoo-smoked-old-fashioned':'$16.99','espresso-old-fashioned':'$15.99','fortunate-son':'$15.99','blantons-private-barrel-old-fashioned':'$30.99'}),
+  frozen:Object.freeze({'frozen-bourbon-milk-punch':'$15.99','frozen-hurricane':'$15.99'}),
+  'after-dinner':Object.freeze({'frozen-bourbon-milk-punch':'$15.99','turbo-lover-espresso-martini':'$16.99','the-big-lebowski':'$13.99',grasshopper:'$13.99','hooo-lawd':'$13.99'}),
+});
+export function getPublishedRegularCocktailPrices(entry){
+  if(entry?.family!=='Cocktail')return [];
+  const sections=getBeverageMenuSections(entry);
+  return sections.flatMap(section=>{
+    const prices=Object.hasOwn(REGULAR_COCKTAIL_PRICES,section)?REGULAR_COCKTAIL_PRICES[section]:null;
+    return prices&&Object.hasOwn(prices,entry.id)?[{section,rate:prices[entry.id],checkedAt:REGULAR_COCKTAIL_PRICE_CHECKED_AT,sourceUrl:'https://voodoobayou.com/menu/'}]:[];
+  });
+}
+
 // Program wording is an independently sourced service reference, NOT an
 // exact membership. Do not rank these ambiguous versions as special results.
 const programContext=(label,detail,checkedAt=DAILY_BEVERAGE_SPECIAL_CHECKED_AT)=>Object.freeze({label,detail,checkedAt,sourceUrl:'https://voodoobayou.com/menu/'});
