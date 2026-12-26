@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 615;
+const APP_REVISION = 620;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -4595,6 +4595,36 @@ function comparisonRowMarkup([label,get,id],entries) {
   return `<div class="compare-row"${id ? ` id="${id}"` : ''}><h4${id==='comparePairingRow'?' tabindex="-1"':''}>${escapeHtml(label)}</h4>${id==='comparePairingRow'?'<button type="button" class="text-button compare-return-overview" data-action="compare-return-overview" aria-controls="compareHeading">Back to comparison top ↑</button>':''}<div class="compare-columns">${entries.map(entry=>`<p><span class="comparison-sr">${escapeHtml(entry.name)}: </span>${escapeHtml(get(entry))}</p>`).join('')}</div></div>`;
 }
 
+// Compare only exact published individual prices, retaining distinct contexts.
+function comparisonMenuPriceRows(entry){
+  const groups=new Map();
+  for(const price of getPublishedRegularCocktailPrices(entry)){
+    const key=JSON.stringify([price.rate,price.checkedAt,price.sourceUrl]);
+    if(!groups.has(key))groups.set(key,{...price,sections:[]});
+    groups.get(key).sections.push(BEVERAGE_MENU_SECTIONS[price.section]);
+  }
+  const regular=[...groups.values()].map(price=>({...price,label:price.sections.join(' · ')+' · regular'}));
+  const other=getPublishedOtherMenuPrice(entry);
+  const brunch=getPublishedBrunchCocktailPrices(entry);
+  const specials=getBeverageMenuSections(entry).map(section=>getPublishedCocktailProgramRate(entry,section)).filter(Boolean);
+  return {rows:[...regular,...(other?[{...other,label:other.heading+(other.heading==='Whiskey flights'?' · flight total':' · regular')}]:[]),
+    ...brunch.map(price=>({...price,label:price.heading+' · '+price.window})),
+    ...specials.map(price=>({...price,label:price.program+' · '+price.scope}))],brunchConflict:brunch.length>1};
+}
+function comparisonMenuPriceMarkup(entries){
+  const prices=entries.map(comparisonMenuPriceRows);
+  const all=prices.flatMap(price=>price.rows);
+  if(!all.length)return '';
+  const sources=new Map();
+  for(const row of all){
+    const url=safeUrl(row.sourceUrl);
+    if(!url)continue;
+    if(!sources.has(url))sources.set(url,new Set());
+    sources.get(url).add(row.checkedAt);
+  }
+  const sourceMarkup=[...sources].map(([url,dates])=>`Checked ${[...dates].sort().map(escapeHtml).join(' · ')}. <a class="training-source-link" href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Published drink price source (opens in new tab)">Menu source ↗</a>`).join(' ');
+  return `<section id="compareMenuPriceReference" aria-labelledby="compareMenuPriceHeading"><h4 id="compareMenuPriceHeading">Published menu price references</h4><div class="compare-columns">${prices.map(({rows,brunchConflict},index)=>`<div><span class="comparison-sr">${escapeHtml(entries[index].name)}: </span>${rows.length?rows.map(row=>`<p><strong>${escapeHtml(row.rate)}</strong> · ${escapeHtml(row.label)}</p>`).join(''):'<p>No exact published price recorded.</p>'}${brunchConflict?'<p class="comparison-hint">Different published rates; confirm current price and charging unit.</p>':''}</div>`).join('')}</div><p class="comparison-hint">${sourceMarkup} Confirm current price, portion and eligibility; not an availability or package-size guarantee.</p></section>`;
+}
 // Mark only literal source text shared within the same field. Never infer
 // equivalent products, quantities, recipes or absent ingredients from a list.
 function sharedComparisonWording(lists) {
@@ -4753,6 +4783,7 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen} = {}) {
     <div class="compare-columns compare-name-row"><div><strong>${escapeHtml(left.name)}</strong>${tastingEvidenceScopeMarkup(contexts.get(left.id))}</div><div><strong>${escapeHtml(right.name)}</strong>${tastingEvidenceScopeMarkup(contexts.get(right.id))}<button type="button" class="text-button compare-open-profile" data-action="compare-open-profile" data-profile-id="${escapeAttribute(right.id)}" aria-label="Open ${escapeAttribute(right.name)} profile">Open profile ↗</button></div></div>
     ${comparisonSharedPalateMarkup([left,right],contexts)}
     ${tastingRows.map(row=>comparisonRowMarkup(row,[left,right])).join('')}
+    ${comparisonMenuPriceMarkup([left,right])}
     ${comparisonIndependentTastingMarkup([left,right])}
     ${ingredientMarkup}
     ${trainingMarkup}

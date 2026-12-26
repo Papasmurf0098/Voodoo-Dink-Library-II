@@ -1,0 +1,5 @@
+# Compare exact menu price references
+
+**Goal:** Answer a guest-facing price comparison without leaving the existing comparison. Use the dated price references already present in the app, not new research or inferred prices.
+**Approach:** A distinct compact service section after the five tasting/strength rows and before the long recipes; render only if either profile has exact printed prices. Group identical regular cocktail rates across exact headings; preserve group, unit, separate promotion and brunch conflict context. One dated menu source per distinct source URL. Explicitly say when the other profile has no exact price, never assume zero. No change to comparison rows, route, storage or data.
+**Verification:** test actual two-drink comparison with regular vs special rates, two conflicting brunch contexts, draft vs packaged reference, missing price and no price section when both unknown; nested profile detour preserves results. Full tests and narrow browser QA, exact tree/hash deployment.

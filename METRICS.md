@@ -67,3 +67,5 @@ Candidate606–610 adds a single optional regular-price scan within exact Cockta
 
 - Verified610: CI 1,039/1,039 per zone, 44 hashes, 79 exact public paths; desktop CSS fixture 320×568/root32 Cocktails regular scan 0→12 cards, one source, Black Magic regular $13.99→special $8.50 each, profile return retained opt-in; zero measured layout issues/effective short targets.
 - Candidate615: 25 exact placements across five explicit families (13/1/2/7/2), previously each profile opened separately; one opt-in per family. Actual-user timings not measured. Targeted NY 5/5 including prior cocktail scan. Full tests pending.
+
+- Candidate620: price references available within one comparison without two separate profile detours; exact regular/HH/Bourbon Bash and conflicting bottomless contexts, grouped draft/packaged rates; NY 3/3 with missing-price and nested return guards. No user timing measured.

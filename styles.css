@@ -607,6 +607,11 @@ body { background-color: var(--obsidian); }
 .compare-row { padding: 9px 0; border-bottom: 1px solid var(--line); }
 .compare-row h4 { color: var(--green); font-size: .75rem; margin: 0 0 5px; }
 .compare-row p { color: var(--ink); font-size: .875rem; line-height: 1.45; margin: 0; min-width: 0; overflow-wrap: anywhere; }
+#compareMenuPriceReference { padding: 9px 0; border-bottom: 1px solid var(--line); min-width: 0; overflow-wrap: anywhere; }
+#compareMenuPriceHeading { color: var(--green); font-size: .875rem; margin: 0 0 7px; }
+#compareMenuPriceReference .compare-columns > div { min-width: 0; }
+#compareMenuPriceReference .compare-columns p { color: var(--ink); font-size: .875rem; line-height: 1.45; margin: 0 0 5px; overflow-wrap: anywhere; }
+#compareMenuPriceReference .training-source-link { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; white-space: normal; }
 .comparison-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 @media (max-width: 380px) {
  .comparison-panel { padding: 10px; }
