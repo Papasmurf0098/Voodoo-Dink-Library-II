@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 645;
+const APP_REVISION = 650;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -171,12 +171,14 @@ let studyRound = null;
 // backups, URLs or Recent. Store IDs/position, not answer or source text.
 const STUDY_CHECKPOINT_KEY='voodoo:study-session:v1';
 const STUDY_MODES=['tasting','reference','build','pairing','table-pairing','style','terms','products'];
+const BUILD_FIELD_CHECKPOINTS=['build-field:ingredients','build-field:build','build-field:ice','build-field:presentation'];
 const PRIMARY_STAGE_CHECKPOINTS=['tasting:Aroma','tasting:Body','tasting:Finish'];
 const REFERENCE_STAGE_SLOTS=Object.freeze({'Additional references':'reference','Additional aroma':'reference:Aroma','Additional palate / texture':'reference:PalateTexture','Additional finish':'reference:Finish'});
 const REFERENCE_STAGE_CHECKPOINTS=['reference:legacy','reference:Aroma','reference:PalateTexture','reference:Finish'];
 // Keep one bounded round per explicitly chosen non-palate stage. The original
 // general/Palate key remains in the legacy tasting slot.
 function studyCheckpointSlot(mode,key,referenceStage){
+  if(mode==='build-field'){const field=/^build-field:(ingredients|build|ice|presentation):/.exec(key||'')?.[1];return field?'build-field:'+field:'build-field:invalid';}
   if(mode==='reference')return typeof referenceStage==='string'&&Object.hasOwn(REFERENCE_STAGE_SLOTS,referenceStage)?REFERENCE_STAGE_SLOTS[referenceStage]:'reference:legacy';
   const stage=mode==='tasting'&&typeof key==='string'?/^primary:(Aroma|Body|Finish):[0-9a-f]+:/.exec(key)?.[1]:null;
   return stage?'tasting:'+stage:mode;
@@ -582,6 +584,7 @@ function renderShell() {
           <p id="sensoryScopeNotice" class="sensory-scope-notice" role="note" hidden>Sensory impressions from recorded tasting notes, not sugar content or measured sweetness.</p>
           <button class="text-button" data-action="study-start" aria-controls="studyPanel" aria-expanded="false">Study selection</button>
           <button class="text-button" data-action="study-start-build" aria-controls="studyPanel" aria-expanded="false" hidden>Study builds</button>
+          <button class="text-button" data-action="study-start-build-field" aria-controls="studyPanel" aria-expanded="false" hidden>Study training field</button>
           <button class="text-button" data-action="study-start-terms" aria-controls="studyPanel" aria-expanded="false" hidden>Study terms</button>
           <button class="text-button" data-action="study-start-products" aria-controls="studyPanel" aria-expanded="false" hidden>Study products</button>
           <button class="text-button" data-action="study-start-pairing" aria-controls="studyPanel" aria-expanded="false" hidden>Study pairings</button>
@@ -1339,6 +1342,9 @@ function handleClick(event) {
     if(searchTimer||studyRound||state.selectedId||actionTarget.hidden||actionTarget.disabled||
        actionTarget.closest('details:not([open]),[hidden]')||!validTableStudyPair())return;
     startStudy('table-pairing');
+  } else if (action === 'study-start-build-field') {
+    if(actionTarget!==document.querySelector('[data-action="study-start-build-field"]')||actionTarget.hidden||actionTarget.disabled)return;
+    startStudy('build-field');
   } else if (action === 'study-start' || action === 'study-start-build' || action === 'study-start-pairing' || action === 'study-start-style' || action === 'study-start-terms' || action==='study-start-products') {
     startStudy(action === 'study-start-build' ? 'build' : action === 'study-start-pairing' ? 'pairing' : action === 'study-start-style' ? 'style' : action==='study-start-terms'?'terms':action==='study-start-products'?'products':additionalTastingSelected()?'reference':'tasting');
   } else if (action === 'study-reveal') {
@@ -2320,7 +2326,12 @@ function referenceCheckpointMeta(){
 // identical. Keep the historical selection keys, and independently guard
 // newly saved answer sources with a compact same-tab fingerprint.
 function practiceSourceFingerprint(mode,pool){
-  if(!['build','pairing','table-pairing'].includes(mode))return undefined;
+  if(!['build','build-field','pairing','table-pairing'].includes(mode))return undefined;
+  if(mode==='build-field'){
+    const field=selectedBuildStudyField();
+    const refs=pool.map(entry=>{const sheet=getBuildSheet(entry);return [entry.id,entry.name,entry.menu?.status,sheet?.page,sheet?.title,sheet?.href,sheet?.text?.[field]];}).sort((one,two)=>one[0].localeCompare(two[0]));
+    return studyFingerprint(JSON.stringify([mode,field,refs]));
+  }
   const dish=mode==='pairing'?state.food.find(item=>item.id===state.dish):null;
   const tableDishes=mode==='table-pairing'?validTableStudyPair()||[]:null;
   const refs=pool.map(entry=>{
@@ -2343,6 +2354,7 @@ function practiceSourceFingerprint(mode,pool){
   return studyFingerprint(JSON.stringify([mode,tableDishes?[...tableDishes.map(d=>[d.id,d.name,d.service,d.checkedAt,d.components,d.serviceEvidence]),exactLunchTablePair(...tableDishes)]:dish?[dish.id,dish.name,dish.checkedAt]:null,refs],canonical));
 }
 function studySelectionKey(pool,mode) {
+  if(mode==='build-field')return 'build-field:'+selectedBuildStudyField()+':'+pool.map(entry=>entry.id).sort().join('|');
   if(mode==='reference'){
     // Invalidate a changed reference without storing source text or answers.
     const refs=pool.map(entry=>{const ref=getIndependentTastingReference(entry);return [entry.id,ref.sourceUrl,ref.dateLabel,ref.rows];}).sort((a,b)=>a[0].localeCompare(b[0]));
@@ -2358,6 +2370,10 @@ function studySelectionKey(pool,mode) {
   const primarySignature=primaryStage&&primaryStage!=='Palate'?studyFingerprint(JSON.stringify(pool.map(entry=>[entry.id,studyNotes(entry),studyEvidence(entry).map(source=>[source.url,source.accessed,source.title])]).sort((a,b)=>a[0].localeCompare(b[0])))):'';
   const scope=primarySignature?'primary:'+primaryStage+':'+primarySignature+':':mode==='style' ? JSON.stringify([state.family,state.category])+':' : mode==='pairing' ? state.dish+':' : mode==='table-pairing'?JSON.stringify((validTableStudyPair()||[]).map(d=>d.id))+':' : mode==='terms'?JSON.stringify(pool.map(card=>[card.id,card.examples.map(e=>e.recipeId).sort()]).sort())+':':mode==='products'?JSON.stringify([Boolean(state.trainingOnly),pool.map(card=>[card.id,card.examples.map(e=>e.recipeId).sort()]).sort(),...(state.trainingOnly&&state.trainingField?[state.trainingField]:[])])+':':'';
   return scope + pool.map(entry => entry.id).sort().join('|');
+}
+function selectedBuildStudyField(){return state.trainingOnly&&Object.hasOwn(TRAINING_FIELDS,state.trainingField)?state.trainingField:'';}
+function buildFieldStudyPool(results=getFiltered()){
+  const field=selectedBuildStudyField();return field?results.filter(entry=>getBuildSheet(entry)?.text?.[field]?.some(line=>typeof line==='string'&&line.trim())):[];
 }
 function buildStudyPool(results = getFiltered()) {
   // This mode tests the supplied training reference, not the active tasting
@@ -2420,6 +2436,10 @@ function readStudyCheckpoints(){
       // that exact key into its own slot without discarding old palate data.
       if(validStudyCheckpoint(snapshot))rounds.set(studyCheckpointSlot(mode,snapshot.key,snapshot.referenceStage),snapshot);
     }
+    for(const slot of BUILD_FIELD_CHECKPOINTS){
+      const snapshot=value.rounds[slot];
+      if(validStudyCheckpoint(snapshot)&&studyCheckpointSlot('build-field',snapshot.key)===slot&&typeof snapshot.sourceFingerprint==='string')rounds.set(slot,snapshot);
+    }
     for(const slot of PRIMARY_STAGE_CHECKPOINTS){
       const snapshot=value.rounds[slot];
       if(validStudyCheckpoint(snapshot)&&studyCheckpointSlot('tasting',snapshot.key)===slot)rounds.set(slot,snapshot);
@@ -2440,7 +2460,7 @@ function studyCheckpoint(round){
 function restoreStudyCheckpoint(mode,value,pool,key){
   if(!validStudyCheckpoint(value)||value.key!==key)return null;
   const sourceFingerprint=practiceSourceFingerprint(mode,pool);
-  if(mode==='table-pairing'&&value.sourceFingerprint!==sourceFingerprint)return null;
+  if(['table-pairing','build-field'].includes(mode)&&value.sourceFingerprint!==sourceFingerprint)return null;
   if(sourceFingerprint!==undefined&&value.sourceFingerprint!==undefined&&value.sourceFingerprint!==sourceFingerprint)return null;
   const byId=new Map(pool.map(entry=>[entry.id,entry]));
   const listed=[...value.cards,...value.remaining,...value.revisit];
@@ -2556,6 +2576,7 @@ const STUDY_CONTROLS = {
   tasting: ['study-start','Study selection','Resume tasting'],
   reference: ['study-start','Study additional references','Resume additional references'],
   build: ['study-start-build','Study builds','Resume builds'],
+  'build-field':['study-start-build-field','Study training field','Resume training field'],
   pairing: ['study-start-pairing','Study pairings','Resume pairings'],
   'table-pairing':['study-start-table-pairing','Study both dishes','Resume both dishes'],
   style: ['study-start-style','Practice styles','Resume styles'],
@@ -2573,7 +2594,8 @@ function refreshStudyLabels() {
     const position=matching && paused.index<paused.cards.length ? `${paused.index+1} of ${paused.cards.length}` : 'next round';
     const primaryStage=mode==='tasting'?primaryStudyStage():'';
     const referenceStage=mode==='reference'&&state.tastingStage!==ADDITIONAL_TASTING_SCOPE?state.tastingStage.toLowerCase():'';
-    const focusStage=primaryStage?primaryStage.toLowerCase():referenceStage;
+    const buildField=mode==='build-field'?selectedBuildStudyField():'';
+    const focusStage=buildField?TRAINING_FIELDS[buildField].toLowerCase():primaryStage?primaryStage.toLowerCase():referenceStage;
     const label=focusStage?(matching?`Resume ${focusStage} (${position})`:`Study ${focusStage} (${available.count})`):matching ? `${resume} (${position})` : `${start} (${available.count})`;
     if(button.textContent!==label)button.textContent=label;
   }
@@ -2596,7 +2618,7 @@ function productPracticePool(results,navigationCounts) {
 }
 function syncStudySelection(results,navigationCounts) {
   const pools={
-    tasting:additionalTastingSelected()?[]:studyPool(results),reference:referenceStudyPool(results),build:buildStudyPool(results),pairing:pairingStudyPool(results),'table-pairing':tablePairingStudyPool(results),
+    tasting:additionalTastingSelected()?[]:studyPool(results),reference:referenceStudyPool(results),build:buildStudyPool(results),'build-field':buildFieldStudyPool(results),pairing:pairingStudyPool(results),'table-pairing':tablePairingStudyPool(results),
     style:getStyleStudyCards(state.family,state.category),terms:getTermStudyCards(results),products:productPracticePool(results,navigationCounts),
   };
   availableStudySelections=Object.fromEntries(Object.entries(pools).map(([mode,pool])=>[mode,{count:pool.length,key:studySelectionKey(pool,mode)}]));
@@ -2625,7 +2647,7 @@ function syncStudySelection(results,navigationCounts) {
     }
     if(!paused)continue;
     if(paused.key===key&&!restoreStudyCheckpoint(mode,paused,pools[mode],key)){
-      if(['build','pairing','table-pairing'].includes(mode)&&(mode==='table-pairing'||paused.sourceFingerprint!==undefined)&&paused.sourceFingerprint!==practiceSourceFingerprint(mode,pools[mode])){
+      if(['build','build-field','pairing','table-pairing'].includes(mode)&&(['table-pairing','build-field'].includes(mode)||paused.sourceFingerprint!==undefined)&&paused.sourceFingerprint!==practiceSourceFingerprint(mode,pools[mode])){
         changedPracticeSources.push(mode);migratedCheckpoint=true;
       }
       pausedStudyRounds.delete(slot);
@@ -2654,6 +2676,9 @@ function syncStudySelection(results,navigationCounts) {
   pairingButton.title = 'Recall editorial pairing reasons and caveats for this dish';
   buildButton.disabled = !pools.build.length;
   buildButton.hidden = !pools.build.length || Boolean(studyRound);
+  const buildFieldButton=document.querySelector('[data-action="study-start-build-field"]');
+  buildFieldButton.disabled=!pools['build-field'].length;buildFieldButton.hidden=buildFieldButton.disabled||Boolean(studyRound);
+  buildFieldButton.title='Practice only the selected original training field; full builds remain separate';
   const termsButton=document.querySelector('[data-action="study-start-terms"]');
   const termContext=state.family!=='All'||state.category!=='All'||state.trainingOnly||state.scope!=='all'||Boolean(normalizeText(state.query)||state.dish||state.menuSection);
   termsButton.disabled=!pools.terms.length||!termContext;
@@ -2670,7 +2695,7 @@ function syncStudySelection(results,navigationCounts) {
   }
   if(changedPracticeSources.length){
     const notice=document.querySelector('#studyRecoveryNotice');
-    const label=changedPracticeSources.map(mode=>mode==='table-pairing'?'two-dish':mode).join(' and ');
+    const label=changedPracticeSources.map(mode=>mode==='table-pairing'?'two-dish':mode==='build-field'?'training field':mode).join(' and ');
     notice.textContent='Paused '+label+' practice source changed. Start a fresh round for the updated answers.'+
       (studyCheckpointUnavailable?' Browser could not clear the old checkpoint; it may reappear on reload.':'');
     notice.hidden=false;
@@ -2687,8 +2712,8 @@ function startStudy(mode = 'tasting') {
   if (searchTimer) {
     cancelSearch(); state.visible = PAGE_STEP; syncUrl(); renderLibrary();
   }
-  if(['terms','products'].includes(mode)&&document.querySelector('[data-action="study-start-'+mode+'"]').disabled){focusSearchResults();return;}
-  const pool = mode === 'style' ? getStyleStudyCards(state.family,state.category) : mode === 'build' ? buildStudyPool() : mode === 'pairing' ? pairingStudyPool() : mode==='table-pairing'?tablePairingStudyPool():mode==='terms'?getTermStudyCards(getFiltered()):mode==='products'?productPracticePool():mode==='reference'?referenceStudyPool():additionalTastingSelected()?[]:studyPool();
+  if(['terms','products','build-field'].includes(mode)&&document.querySelector('[data-action="study-start-'+mode+'"]').disabled){focusSearchResults();return;}
+  const pool = mode === 'style' ? getStyleStudyCards(state.family,state.category) : mode === 'build' ? buildStudyPool() : mode==='build-field'?buildFieldStudyPool(): mode === 'pairing' ? pairingStudyPool() : mode==='table-pairing'?tablePairingStudyPool():mode==='terms'?getTermStudyCards(getFiltered()):mode==='products'?productPracticePool():mode==='reference'?referenceStudyPool():additionalTastingSelected()?[]:studyPool();
   if (!pool.length) { elements.resultCount.focus({preventScroll:true}); return; }
   const key=studySelectionKey(pool,mode);
   // A visible Resume belongs to that exact old selection. Settling a
@@ -2698,7 +2723,7 @@ function startStudy(mode = 'tasting') {
   }
   const slot=currentStudyCheckpointSlot(mode,key);
   const paused=restoreStudyCheckpoint(mode,pausedStudyRounds.get(slot),pool,key);
-  if(requestedResume&&!paused&&['build','pairing','table-pairing'].includes(mode)){
+  if(requestedResume&&!paused&&['build','build-field','pairing','table-pairing'].includes(mode)){
     // The selected IDs can still match after a source correction. Never
     // reinterpret an explicit Resume click as consent to a new round.
     renderLibrary();elements.resultCount.focus({preventScroll:true});return;
@@ -2714,7 +2739,7 @@ function startStudy(mode = 'tasting') {
       [cards[i], cards[j]] = [cards[j], cards[i]];
     }
     studyRound = { mode, cards: cards.slice(0, STUDY_STEP), remaining:cards.slice(STUDY_STEP), key, index: 0, revealed: false, revisit: [],
-      styleGuideOpen:mode==='style' && document.querySelector('#styleGuide').open,...(['build','pairing','table-pairing'].includes(mode)?{sourceFingerprint:practiceSourceFingerprint(mode,pool)}:{}),...(mode==='reference'?referenceCheckpointMeta():{}) };
+      styleGuideOpen:mode==='style' && document.querySelector('#styleGuide').open,...(['build','build-field','pairing','table-pairing'].includes(mode)?{sourceFingerprint:practiceSourceFingerprint(mode,pool)}:{}),...(mode==='reference'?referenceCheckpointMeta():{}) };
   }
   pausedStudyRounds.delete(slot);
   refreshStudyLabels();
@@ -2781,6 +2806,7 @@ function renderStudy() {
   const pairingButton = document.querySelector('[data-action="study-start-pairing"]');
   button.hidden = true;
   buildButton.hidden = true;
+  const buildFieldButton=document.querySelector('[data-action="study-start-build-field"]');buildFieldButton.hidden=true;
   pairingButton.hidden = true;
   const tableStudyButton=document.querySelector('[data-action="study-start-table-pairing"]');tableStudyButton.hidden=true;tableStudyButton.disabled=true;
   const termsButton=document.querySelector('[data-action="study-start-terms"]');termsButton.hidden=true;
@@ -2789,7 +2815,7 @@ function renderStudy() {
   const styleStart=guide.querySelector('[data-action="study-start-style"]');
   styleStart.disabled=true;
   if (studyRound.mode==='style') { guide.hidden=true; styleStart.setAttribute('aria-expanded','true'); }
-  else (studyRound.mode === 'build' ? buildButton : studyRound.mode === 'pairing' ? pairingButton : studyRound.mode==='table-pairing'?tableStudyButton:studyRound.mode==='terms'?termsButton:studyRound.mode==='products'?productButton:button).setAttribute('aria-expanded', 'true');
+  else (studyRound.mode === 'build' ? buildButton : studyRound.mode==='build-field'?buildFieldButton:studyRound.mode === 'pairing' ? pairingButton : studyRound.mode==='table-pairing'?tableStudyButton:studyRound.mode==='terms'?termsButton:studyRound.mode==='products'?productButton:button).setAttribute('aria-expanded', 'true');
   elements.catalogDeck.hidden = true;
   elements.supplementalProductResults.hidden=true;
   document.querySelector('#menuScopeRecovery').hidden=true;
@@ -2802,7 +2828,7 @@ function renderStudy() {
   const entry = cards[index];
   const unfinished=Boolean(entry||studyRound.remaining.length||studyRound.revisit.length);
   const backLabel=mode==='style'?'Back to style guide':'Back to results';
-  const header = `<div class="study-heading"><h2 id="studyTitle">${mode === 'style' ? 'Style practice' : mode === 'build' ? 'Training builds' : mode === 'pairing' ? 'Dish pairing practice' : mode==='table-pairing'?'Two-dish pairing practice':mode==='terms'?'Ingredient & technique terms':mode==='products'?'Ingredient product practice':mode==='reference'?('Additional tasting practice'+(state.tastingStage!==ADDITIONAL_TASTING_SCOPE?' · '+escapeHtml(state.tastingStage.slice('Additional '.length)):'')):primaryStudyStage()?'Study '+primaryStudyStage().toLowerCase():'Study selection'}</h2><div class="study-return-actions"><button class="text-button" data-action="study-exit"${unfinished?' title="Keep this practice in the current tab only"':''}>${unfinished?'Pause &amp; '+(mode==='style'?'return to guide':'browse results'):backLabel}</button>${unfinished?'<button class="text-button" data-action="study-end">End practice</button>':''}</div></div>${studyCheckpointUnavailable?'<p class="study-recovery-note" role="status">Reload recovery unavailable. You can still pause while this page stays open.</p>':''}`;
+  const header = `<div class="study-heading"><h2 id="studyTitle">${mode === 'style' ? 'Style practice' : mode === 'build' ? 'Training builds' : mode==='build-field'?'Training · '+escapeHtml(TRAINING_FIELDS[selectedBuildStudyField()]||'source field'):mode === 'pairing' ? 'Dish pairing practice' : mode==='table-pairing'?'Two-dish pairing practice':mode==='terms'?'Ingredient & technique terms':mode==='products'?'Ingredient product practice':mode==='reference'?('Additional tasting practice'+(state.tastingStage!==ADDITIONAL_TASTING_SCOPE?' · '+escapeHtml(state.tastingStage.slice('Additional '.length)):'')):primaryStudyStage()?'Study '+primaryStudyStage().toLowerCase():'Study selection'}</h2><div class="study-return-actions"><button class="text-button" data-action="study-exit"${unfinished?' title="Keep this practice in the current tab only"':''}>${unfinished?'Pause &amp; '+(mode==='style'?'return to guide':'browse results'):backLabel}</button>${unfinished?'<button class="text-button" data-action="study-end">End practice</button>':''}</div></div>${studyCheckpointUnavailable?'<p class="study-recovery-note" role="status">Reload recovery unavailable. You can still pause while this page stays open.</p>':''}`;
   if (!entry) {
     const count=studyRound.revisit.length,remaining=studyRound.remaining.length;
     const reviewLabel=count>STUDY_STEP?`Review ${STUDY_STEP} of ${count} cards`:`Review ${count} card${count===1?'':'s'} again`;
@@ -2845,6 +2871,16 @@ function renderStudy() {
         <ul class="source-links">${entry.sources.map(source=>`<li><a href="${escapeAttribute(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title)} ↗</a></li>`).join('')}</ul></div>` : ''}
       ${studyActionsMarkup()}`;
     return;
+  }
+  if(mode==='build-field'){
+    const field=selectedBuildStudyField(),label=TRAINING_FIELDS[field],sheet=getBuildSheet(entry);
+    const source=sheet.href;// Exact static mapped original PDF, same as full-build answer.
+    panel.innerHTML=`${header}
+      <p id="studyProgress" role="status">${index+1} of ${cards.length} · Original training field</p>
+      <h3 id="studyQuestion" tabindex="-1">${escapeHtml(entry.name)}</h3>
+      <p>Recall only ${escapeHtml(label.toLowerCase())} from original training page ${sheet.page}${entry.menu?.status==='not-found'?' · Historical reference':''}. Not a confirmed current house recipe.</p>
+      ${revealed?`<div id="studyAnswer" tabindex="-1" class="study-answer"><h4>${escapeHtml(label)} as listed</h4><ul>${sheet.text[field].map(line=>`<li>${escapeHtml(line)}</li>`).join('')}</ul><p class="service-scope">Original training page ${sheet.page}${entry.menu?.status==='not-found'?' · Historical reference':''}; confirm current house instructions.</p>${source?`<a class="training-source-link" href="${escapeAttribute(source)}" target="_blank" rel="noopener noreferrer">Open original source PDF ↗</a>`:''}</div>`:''}
+      ${studyActionsMarkup()}`;return;
   }
   if (mode === 'build') {
     const sheet = getBuildSheet(entry);
@@ -2968,6 +3004,7 @@ function closeStudy({restoreFocus=false,discard=false}={}) {
   const pairingButton = document.querySelector('[data-action="study-start-pairing"]');
   button.hidden = false;
   buildButton.hidden = buildButton.disabled;
+  const buildFieldButton=document.querySelector('[data-action="study-start-build-field"]');buildFieldButton.hidden=buildFieldButton.disabled;buildFieldButton.setAttribute('aria-expanded','false');
   pairingButton.hidden = pairingButton.disabled;
   const termsButton=document.querySelector('[data-action="study-start-terms"]');termsButton.hidden=termsButton.disabled;termsButton.setAttribute('aria-expanded','false');
   const productButton=document.querySelector('[data-action="study-start-products"]');productButton.hidden=productButton.disabled;productButton.setAttribute('aria-expanded','false');
@@ -2987,9 +3024,9 @@ function closeStudy({restoreFocus=false,discard=false}={}) {
   }
   refreshStudyLabels();
   updateShortcutUI();
-  const origin = mode==='style' ? (sameGuide && guide.open ? styleStart : elements.resultCount) : mode === 'build' ? buildButton : mode === 'pairing' ? pairingButton : mode==='table-pairing'?tableStudyButton:mode==='terms'?termsButton:mode==='products'?productButton:button;
+  const origin = mode==='style' ? (sameGuide && guide.open ? styleStart : elements.resultCount) : mode === 'build' ? buildButton : mode==='build-field'?buildFieldButton:mode === 'pairing' ? pairingButton : mode==='table-pairing'?tableStudyButton:mode==='terms'?termsButton:mode==='products'?productButton:button;
   if (restoreFocus || hadFocus) {
-    const target=origin.disabled||(mode==='table-pairing'&&(origin.hidden||origin.closest('[hidden]'))) ? elements.resultCount : origin;
+    const target=origin.disabled||(['table-pairing','build-field'].includes(mode)&&(origin.hidden||origin.closest('[hidden]'))) ? elements.resultCount : origin;
     target.focus({preventScroll:true});
     if (mode==='style'||mode==='table-pairing') target.scrollIntoView?.({block:'nearest',behavior:'instant'});
   }
