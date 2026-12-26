@@ -3236,6 +3236,121 @@ const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
         "line": "Floral finale suggestive of rose petals, violet and honeysuckle."
       }
     ]
+  },
+  "old-forester-1870-original-batch": {
+    "name": "Old Forester 1870 Original Batch",
+    "family": "Whiskey",
+    "sampleYear": null,
+    "dateLabel": "January 6, 2015 published review · historical 90 proof, company-supplied sample; batch and tasting day unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Eric Hasman / Breaking Bourbon",
+    "sourceUrl": "https://www.breakingbourbon.com/review/old-forester-1870-original-batch-bourbon",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Fruit-led, with caramel sweetness and gentle oak; light body and thin mouthfeel."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Bright fruit and floral scents over vanilla, caramel and wood."
+      },
+      {
+        "stage": "Finish",
+        "line": "Sweetness recedes into cinnamon, nutmeg and other baking spices, with a persistent oak accent."
+      }
+    ]
+  },
+  "old-forester-1897-bottled-in-bond": {
+    "name": "Old Forester 1897 Bottled in Bond",
+    "family": "Whiskey",
+    "sampleYear": null,
+    "dateLabel": "July 4, 2015 published review · historical 100 proof, company-supplied sample; batch and tasting day unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Nick Beiter / Breaking Bourbon",
+    "sourceUrl": "https://www.breakingbourbon.com/review/old-forester-1897-bottle-in-bond-bourbon",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Dark fruit leads, with caramel, vanilla, oak and balancing spice; mouth-coating texture."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Vivid fruit fragrance with flowers, oak and a little warming alcohol."
+      },
+      {
+        "stage": "Finish",
+        "line": "Extended finish with lingering fruit-led sweetness gradually giving way to gentle spice."
+      }
+    ]
+  },
+  "mellow-corn": {
+    "name": "Mellow Corn",
+    "family": "Whiskey",
+    "sampleYear": null,
+    "dateLabel": "September 5, 2016 published review · historical 100 proof, company-supplied sample; batch and tasting day unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Jordan Moskal / Breaking Bourbon",
+    "sourceUrl": "https://www.breakingbourbon.com/review/mellow-corn-whiskey",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Corn, pronounced vanilla, dried banana, toasted wood and mixed nuts in a light-textured sip."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Fresh corn character, vanilla, sweet plantain, gentle wood and a faint alcohol scent."
+      },
+      {
+        "stage": "Finish",
+        "line": "Vanilla and corn dominate, with a trace of fruit juice and mild initial warmth; corn lingers."
+      }
+    ]
+  },
+  "russells-reserve-10-year-old-bourbon": {
+    "name": "Russell's Reserve 10 Year Old Bourbon",
+    "family": "Whiskey",
+    "sampleYear": null,
+    "dateLabel": "June 2, 2006 Buying Guide issue · historical blind review of 45% bourbon; actual tasting day and batch unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "P.P. / Wine Enthusiast",
+    "sourceUrl": "https://www.wineenthusiast.com/buying-guide/wild-turkey-russells-reserve-10-year-old-kentucky-straight-bourbon-whiskey/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Corn sweetness first, then a little butterscotch and maple; full body with an oily mid-palate."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Wood and pine-like scents with underlying dry grains and resin."
+      },
+      {
+        "stage": "Finish",
+        "line": "Dark honey and almond confection impressions."
+      }
+    ]
+  },
+  "widow-jane-10-year": {
+    "name": "Widow Jane 10 Year",
+    "family": "Whiskey",
+    "sampleYear": "2026",
+    "dateLabel": "July 22, 2026 lab tasting · 45.5% blended straight bourbon, batch unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Beverage Testing Institute",
+    "sourceUrl": "https://www.tastings.com/Spirits-Review/Widow-Jane-10-Year-Old-Blended-Straight-Bourbon-Whiskey-USA-91-Proof-08-02-2026.aspx",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Fig pastry, caramel and maple with browned butter; somewhat dry medium to full body."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Fig pastry, caramel and buttery maple fragrance."
+      },
+      {
+        "stage": "Finish",
+        "line": "Warming, fairly long close with dark walnuts, roasted pineapple, toasted honey-wheat bread and nougat."
+      }
+    ]
   }
 });
 export function getIndependentTastingReference(entry) {
