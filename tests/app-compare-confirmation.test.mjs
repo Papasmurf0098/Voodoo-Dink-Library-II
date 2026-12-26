@@ -68,3 +68,19 @@ test('strength-conflict evidence on the right preserves the menu and producer fi
   assert.equal(ui.win.location.href,route);assert.equal(JSON.stringify(ui.win.localStorage),saved);
  }finally{ui.close();}
 });
+test('long material verification can collapse from its end and return to its exact summary without moving the pair',async()=>{
+ const calls=[];const ui=await mount('?drink=the-big-lebowski&compare=snake-oil-saloon',{onScrollIntoView:id=>calls.push(id)});try{
+  await until(()=>ui.win.document.activeElement===ui.$('#compareHeading'));
+  const detail=ui.$(box),summary=ui.click(box+' > summary');
+  await until(()=>detail.open);
+  const output=ui.$('#compareOutput'),pair=output.dataset.compareId,route=ui.win.location.href;
+  const action=ui.$('[data-action="compare-confirmation-close"]');
+  assert.ok(action,'long verification has a close-and-return action at its end');
+  assert.equal(action.parentElement,detail);assert.equal(action.getAttribute('aria-controls'),'compareConfirmation');
+  ui.click('[data-action="compare-confirmation-close"]');
+  assert.equal(detail.open,false);assert.equal(ui.win.document.activeElement,summary);
+  assert.equal(ui.win.history.state.voodoo.compareConfirmationOpen,false);
+  assert.equal(output.dataset.compareId,pair);assert.equal(ui.win.location.href,route);
+  assert.equal(ui.$('#compareTraining').open,false);assert.equal(calls.at(-1),'compareConfirmationSummary');
+ }finally{ui.close();}
+});

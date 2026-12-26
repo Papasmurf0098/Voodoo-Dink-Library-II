@@ -13,9 +13,9 @@
 - 712–717 five distinct bourbon sources, including corrected Baker's CL-X separate from primary CL-D; original candidate ledger retained. [Evidence ledger](audits/independent-bourbon-712-2026-12-26.json).
 - 718–722 five regional samples (Cowboy 2024, Small Batch 2021, HoneyDew blind 2022, Horse Soldier straight and barrel strength 2019). [Ledger](audits/independent-regional-718-2026-12-26.json). No inferred finish or venue strength.
 
-## Candidate 745
+## Candidate 745–746
 
-Inline optional material confirmation immediately after the original five primary comparison rows. Each flagged drink retains its own exact latest review summary, date/status, primary source records and recipe/strength check. Ordinary comparisons receive no extra control; additional independent tasting stays separate. Same-tab checkpoint preserves disclosure and focus for exact pair, replacing the pair resets it. Full CI and Pages pending.
+Inline optional material confirmation immediately after the original five primary comparison rows. Each flagged drink retains its own exact latest review summary, date/status, primary source records and recipe/strength check. Ordinary comparisons receive no extra control; additional independent tasting stays separate. Same-tab checkpoint preserves disclosure and focus for exact pair, replacing the pair resets it. A final close-and-return action collapses long checks, returns focus to their summary and leaves the exact pair selected. Actual 744 CSS320×568/root32 Baker vs 1792 evidence row began 4,797.75px after strength; independent tasting occupied 3,636.48px. Candidate CI and Pages pending.
 
 ## Verified 740–744
 

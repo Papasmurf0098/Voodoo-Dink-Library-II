@@ -2,7 +2,7 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
-**Candidate 745:** exact material verification disclosure within a comparison after strength, scoped to qualifying profile(s); exact current source records stay attached to their own review. Same-tab paired state and focus recovery; regular profiles unchanged. Full CI/Pages pending.
+**Candidate 745–746:** exact material verification disclosure within a comparison after strength, scoped to qualifying profile(s); exact current source records stay attached to their own review. Same-tab paired state and focus recovery; long checks can close from the end and return to their exact summary. Regular profiles unchanged. Full CI/Pages pending.
 
 **Verified 744:** PR 204, 1,136 tests per CI timezone, 44 release hashes, 115 exact public files. Actual narrow desktop direct verification access on 143 qualifying profiles, one tap instead of the section chooser's two. 247 independent reviews in total; original 227 reference objects preserved.
 

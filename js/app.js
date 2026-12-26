@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 745;
+const APP_REVISION = 746;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -1576,6 +1576,16 @@ function handleClick(event) {
     target.scrollIntoView?.({block:'start',behavior:'instant'});
     target.focus({preventScroll:true});
     rememberProfilePosition();flushProfilePosition();
+  } else if (action === 'compare-confirmation-close') {
+    const output=elements.profilePanel.querySelector('#compareOutput');
+    const detail=output?.querySelector('#compareConfirmation');
+    const summary=detail?.querySelector(':scope > summary');
+    if(!state.selectedId||!elements.profileLayer.classList.contains('is-open')||output?.hidden||!detail?.open||
+       !detail.closest('#profileCompare')?.open||!summary||!actionTarget.isConnected||actionTarget!==detail.querySelector('[data-action="compare-confirmation-close"]'))return;
+    detail.open=false;
+    summary.scrollIntoView?.({block:'start',behavior:'instant'});
+    summary.focus({preventScroll:true});
+    checkpointComparisonPosition();
   } else if (action === 'compare-more') {
     expandCompareResults();
   } else if (action === 'compare-open-profile') {
@@ -5060,7 +5070,7 @@ function comparisonConfirmationMarkup(entries){
   const flagged=entries.filter(hasMaterialServiceEvidence);
   if(!flagged.length)return '';
   return `<details id="compareConfirmation" class="compare-confirmation">
-    <summary>Confirm before recommending · ${flagged.length} drink${flagged.length===1?'':'s'}</summary>
+    <summary id="compareConfirmationSummary">Confirm before recommending · ${flagged.length} drink${flagged.length===1?'':'s'}</summary>
     <p class="service-scope">Primary review evidence, not confirmation of current venue bottles, recipes or availability.</p>
     ${flagged.map(entry=>{
       const review=entry.research.flavorCheck,{current,unmatched}=partitionSources(entry.research);
@@ -5074,6 +5084,7 @@ function comparisonConfirmationMarkup(entries){
         ${unmatched.length?'<p class="source-limit">Some listed evidence URLs do not have a dated source record for this review.</p>':''}
       </article>`;
     }).join('')}
+    <button type="button" class="text-button compare-confirmation-close" data-action="compare-confirmation-close" aria-controls="compareConfirmation">Close checks &amp; return ↑</button>
   </details>`;
 }
 function showComparison(id, {restoring=false,dishChoice,trainingOpen,confirmationOpen,pairingOpen} = {}) {

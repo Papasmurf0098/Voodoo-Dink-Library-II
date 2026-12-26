@@ -2,7 +2,7 @@
 
 | Priority | Opportunity | Acceptance / guard |
 |---|---|---|
-| 1 | Practical service and study | Measure friction in existing palate, pairing, build and interruption workflows; integrate before adding controls. 690 compact long comparison, 705 direct exact separate NA option inspection and return are live. Existing price workflows complete; 711 study actions now before sources. 723 gives verified direct readable training build access; 729 confirmation source shortcut and 20 distinct added reviews verified at 744; candidate 745 adds inline material comparison checks. |
+| 1 | Practical service and study | Measure friction in existing palate, pairing, build and interruption workflows; integrate before adding controls. 690 compact long comparison, 705 direct exact separate NA option inspection and return are live. Existing price workflows complete; 711 study actions now before sources. 723 gives verified direct readable training build access; 729 confirmation source shortcut and 20 distinct added reviews verified at 744; candidate 745–746 adds inline material comparison checks and an exact close-and-return. |
 | 2 | Evidence breadth | 247 independent references; exact release/sample only, no duplicate primary notes, venue strength inference or ambiguous renamed variants. Deferred Stella, Spearfish, Singin’ in Havana pending exact source. |
 | 3 | Menu coverage | 67 listed dishes, 838 editorial relationships, 65/67 with reviewed NA suggestions. Green beans and Rockefeller preparation uncertainty remains; no guessed matches. |
 | 4 | Reliability and accessibility | Reproduce failures before fixes; protect scale/wrapping, effective 44px targets, offline cache, local data and exact return. Actual iPhone/VoiceOver unverified. |
