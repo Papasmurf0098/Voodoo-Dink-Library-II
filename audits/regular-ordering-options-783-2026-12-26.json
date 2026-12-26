@@ -1,0 +1,134 @@
+{
+  "checkedAt": "2026-12-26",
+  "location": "Palm Beach Gardens",
+  "locationUrl": "https://voodoobayou.com/palmbeachgardens/",
+  "sourceUrl": "https://voodoobayou.com/menu/",
+  "scope": "Both regular Lunch and Dinner HTML menu sections; optional add-ons and the specific omission request, not part of base dishes. No pricing, special-program inclusion, availability, dietary clearance or pairing inference.",
+  "dishes": [
+    {
+      "id": "caesar",
+      "name": "Caesar Salad",
+      "sourceSections": [
+        "Lunch Menu / Soup & Salad",
+        "Dinner Menu / Soup & Salad"
+      ],
+      "baseComponents": "Shaved Brussels sprouts, young kale, Little Gem lettuce, sourdough croutons, capers, pistachio and Parmesan",
+      "before": null,
+      "after": {
+        "scope": "Lunch / Dinner",
+        "addOns": [
+          "Chicken",
+          "Shrimp",
+          "Steak",
+          "Salmon"
+        ],
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-26"
+      }
+    },
+    {
+      "id": "pear",
+      "name": "Pear & Pecan Salad",
+      "sourceSections": [
+        "Lunch Menu / Soup & Salad",
+        "Dinner Menu / Soup & Salad"
+      ],
+      "baseComponents": "Asian pear, candied pecan, black cherry, goat cheese and balsamic",
+      "before": null,
+      "after": {
+        "scope": "Lunch / Dinner",
+        "addOns": [
+          "Chicken",
+          "Shrimp",
+          "Steak",
+          "Salmon"
+        ],
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-26"
+      }
+    },
+    {
+      "id": "roasted-peach-salad",
+      "name": "Roasted Peach Salad",
+      "sourceSections": [
+        "Lunch Menu / Soup & Salad",
+        "Dinner Menu / Soup & Salad"
+      ],
+      "baseComponents": "Roasted peach, arugula, whipped ricotta, cornbread crumble, pink peppercorn, candied pecans and lemon-thyme vinaigrette",
+      "before": null,
+      "after": {
+        "scope": "Lunch / Dinner",
+        "addOns": [
+          "Chicken",
+          "Shrimp",
+          "Steak",
+          "Salmon"
+        ],
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-26"
+      }
+    },
+    {
+      "id": "carbonara",
+      "name": "Cajun Carbonara",
+      "sourceSections": [
+        "Lunch Menu / Yard & Pond",
+        "Dinner Menu / Yard & Pond"
+      ],
+      "baseComponents": "Rigatoni, smoked pork belly, poached egg, shaved Parmesan and peas",
+      "before": null,
+      "after": {
+        "scope": "Lunch / Dinner",
+        "addOns": [
+          "Grilled chicken",
+          "Shrimp",
+          "Steak",
+          "Crab cake"
+        ],
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-26"
+      }
+    },
+    {
+      "id": "mushroom",
+      "name": "Mushroom “Bolognese”",
+      "sourceSections": [
+        "Lunch Menu / Yard & Pond",
+        "Dinner Menu / Yard & Pond"
+      ],
+      "baseComponents": "Mushroom pasta with herbs and Grana Padano",
+      "before": null,
+      "after": {
+        "scope": "Lunch / Dinner",
+        "addOns": [
+          "Grilled chicken",
+          "Shrimp",
+          "Steak"
+        ],
+        "request": "For the menu’s vegan request, ask to omit both Grana Padano and herb butter. Confirm preparation and cross-contact with the venue; not a dietary or allergen guarantee.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-26"
+      }
+    },
+    {
+      "id": "roast-chicken",
+      "name": "Brick Oven Roasted Chicken",
+      "sourceSections": [
+        "Lunch Menu / Wood-Fired",
+        "Dinner Menu / Wood-Fired"
+      ],
+      "baseComponents": "Bourbon jus, herb butter, white rice and smoky collards (menu lists pork)",
+      "before": null,
+      "after": {
+        "scope": "Lunch / Dinner",
+        "addOns": [
+          "Shrimp",
+          "Crab cake",
+          "High Life (shrimp and crab cake)"
+        ],
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-26"
+      }
+    }
+  ]
+}
