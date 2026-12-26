@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 722;
+const APP_REVISION = 723;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -868,6 +868,7 @@ function bindEvents() {
     // A native comparison disclosure intentionally opened or closed from
     // its summary should survive an immediate reload, not just a later scroll.
     const detail=event.target;
+    if(detail.isConnected&&detail===elements.profilePanel.querySelector('#profileTraining'))syncTrainingBuildJump();
     if(detail.isConnected&&detail.matches?.('#profileCompare,#compareTraining,[data-compare-pair-list]')&&detail.querySelector(':scope > summary')===document.activeElement)flushProfilePosition();
   }, true);
   window.addEventListener('online', updateConnectionStatus);
@@ -1538,6 +1539,18 @@ function handleClick(event) {
       }
     }
     if(target){target.scrollIntoView?.({block:'start',behavior:'instant'});target.focus({preventScroll:true});rememberProfilePosition();flushProfilePosition();}
+  } else if (action === 'training-build-jump' || action === 'training-build-return') {
+    const build=elements.profilePanel.querySelector('#profileTraining'),nav=build?.querySelector('#trainingFieldNavigation');
+    const jump=elements.profilePanel.querySelector('[data-action="training-build-jump"]');
+    const back=nav?.querySelector('[data-action="training-build-return"]');
+    if(!state.selectedId||!elements.profileLayer.classList.contains('is-open')||!actionTarget.isConnected||!jump||!nav||actionTarget!==(action==='training-build-jump'?jump:back))return;
+    if(action==='training-build-return'&&!build.open)return;
+    if(action==='training-build-jump')build.open=true;
+    syncTrainingBuildJump();
+    const target=action==='training-build-jump'?nav:jump;
+    target.scrollIntoView?.({block:'start',behavior:'instant'});
+    target.focus({preventScroll:true});
+    rememberProfilePosition();flushProfilePosition();
   } else if (action === 'training-field-jump' || action === 'training-field-return') {
     const build=elements.profilePanel.querySelector('#profileTraining');
     const field=actionTarget.dataset.field;
@@ -3978,6 +3991,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
   const noteTarget=productNoteTarget||studyIngredientTermTarget||ingredientNotesSection;
   if(noteTarget)noteTarget.closest('#profileIngredientNotes').open=true;
   if (trainingTarget) trainingTarget.open = true;
+  syncTrainingBuildJump();
   const targetField=reverseTraining?'ingredients':(studyTrainingSource?.field||state.trainingField);
   const fieldTarget=targetField&&[...(trainingTarget?.querySelectorAll('section[data-training-field]')||[])].find(node=>node.dataset.trainingField===targetField);
   const exactTrainingLines=studyTrainingSource&&fieldTarget?[...fieldTarget.querySelectorAll('li[data-training-technique-line]')].filter(node=>node.textContent===studyTrainingSource.line):[];
@@ -5227,6 +5241,7 @@ function buildSheetMarkup(entry) {
   if (!sheet) return '<p class="build-sheet-missing">Build sheet not supplied for this cocktail.</p>';
   return `<div class="build-sheet">
     <a class="build-sheet-link" href="${escapeAttribute(sheet.href)}" target="_blank" rel="noopener noreferrer" aria-label="View ${escapeAttribute(entry.name)} build sheet (PDF, opens in a new tab)">View build sheet <span>PDF ↗</span></a>
+    ${sheet.text?'<button type="button" class="text-button training-build-hero-jump" data-action="training-build-jump" aria-controls="profileTraining" aria-expanded="false">Read original build ↓</button>':''}
     <button type="button" class="text-button pdf-save" data-action="save-pdf" data-pdf-path="${escapeAttribute(sheet.href.replace(/^\.\//,''))}" aria-describedby="pdfSaveStatus">Save original offline</button>
     <p id="pdfSaveStatus" role="status" hidden></p>
     <p>Original training page ${sheet.page} · Full source page${entry.menu?.status === 'not-found' ? ' · Historical reference' : ''}</p>
@@ -5235,12 +5250,18 @@ function buildSheetMarkup(entry) {
   </div>`;
 }
 
+function syncTrainingBuildJump(){
+  const jump=elements.profilePanel.querySelector('[data-action="training-build-jump"]');
+  const build=elements.profilePanel.querySelector('#profileTraining');
+  if(jump&&build)jump.setAttribute('aria-expanded',String(build.open));
+}
+
 // This is an optional reading aid for the exact source page, not a new recipe.
 function trainingBuildMarkup(entry) {
   const sheet = getBuildSheet(entry);
   if (!sheet?.text) return '';
   const labels={ingredients:'Ingredients',build:'Build / batch',ice:'Ice / method',presentation:'Glass / garnish'};
-  return `<details class="training-build" id="profileTraining" tabindex="-1"><summary>Training build · readable text</summary><nav id="trainingFieldNavigation" aria-label="Jump to original training field"><p id="trainingFieldScope">Original training page ${sheet.page}${entry.menu?.status==='not-found'?' · Historical reference':''} · not a confirmed current house recipe.</p><div class="training-field-jumps">${TRAINING_REFERENCE_FIELDS.map(([key])=>`<button type="button" class="text-button" id="training-jump-${key}" data-action="training-field-jump" data-field="${key}" aria-controls="training-field-${key}">${labels[key]} ↓</button>`).join('')}</div></nav>${trainingReferenceMarkup(entry,sheet,true)}</details>`;
+  return `<details class="training-build" id="profileTraining" tabindex="-1"><summary>Training build · readable text</summary><nav id="trainingFieldNavigation" tabindex="-1" aria-label="Jump to original training field"><p id="trainingFieldScope">Original training page ${sheet.page}${entry.menu?.status==='not-found'?' · Historical reference':''} · not a confirmed current house recipe.</p><button type="button" class="text-button training-build-hero-return" data-action="training-build-return" aria-controls="profileOverview">Back to build sheet ↑</button><div class="training-field-jumps">${TRAINING_REFERENCE_FIELDS.map(([key])=>`<button type="button" class="text-button" id="training-jump-${key}" data-action="training-field-jump" data-field="${key}" aria-controls="training-field-${key}">${labels[key]} ↓</button>`).join('')}</div></nav>${trainingReferenceMarkup(entry,sheet,true)}</details>`;
 }
 
 function trainingTechniqueMarkup(entry){
