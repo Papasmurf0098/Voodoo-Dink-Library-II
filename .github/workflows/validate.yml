@@ -7,16 +7,28 @@ permissions:
   contents: read
 jobs:
   test:
+    name: test (${{ matrix.node }})
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node: ['22', '24']
+        include:
+          - node: '22'
+            timezone: America/New_York
+          - node: '24'
+            timezone: UTC
+    env:
+      TZ: ${{ matrix.timezone }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
           cache: npm
+      - name: Verify test time zone
+        run: >-
+          node -e 'const actual=Intl.DateTimeFormat().resolvedOptions().timeZone;
+          if(actual!==process.env.TZ) throw new Error("Unexpected test time zone: "+actual);
+          console.log("Verified test time zone: "+actual)'
       - run: npm ci --ignore-scripts
       - run: npm run check
       - run: git diff --check

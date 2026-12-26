@@ -1,4 +1,4 @@
-// Independent reference expectations, reviewed snapshot through round 464.
+// Independent reference expectations, reviewed snapshot through round 469.
 // Update this explicit test-only roster when a source-backed reference is added.
 // Never import the production catalog or provenance to compute expected values.
 export const REFERENCE_ROSTER = Object.freeze([
@@ -83,6 +83,10 @@ export const REFERENCE_ROSTER = Object.freeze([
   ["hakushu-12-year","Whiskey","Aroma","Finish","Recorded flavor context","Texture / palate"],
   ["heaven-hill-bottled-in-bond-7-year","Whiskey","Aroma","Finish","Texture / palate"],
   ["hendricks-gin","Spirit","Palate"],
+  ["high-west-american-prairie","Whiskey","Aroma","Finish","Recorded flavor context"],
+  ["high-west-campfire","Whiskey","Aroma","Finish","Palate"],
+  ["high-west-double-rye","Whiskey","Aroma","Finish","Palate"],
+  ["high-west-rendezvous-rye","Whiskey","Aroma","Finish","Palate"],
   ["jameson-black-barrel","Whiskey","Aroma","Finish","Texture / palate"],
   ["jameson-caskmates-ipa-edition","Whiskey","Aroma","Finish","Texture / palate"],
   ["jameson-caskmates-stout-edition","Whiskey","Aroma","Finish","Texture / palate"],
@@ -113,6 +117,7 @@ export const REFERENCE_ROSTER = Object.freeze([
   ["old-forester-1910-old-fine-whisky","Whiskey","Aroma","Finish","Palate"],
   ["old-forester-1920-prohibition-style","Whiskey","Aroma","Finish","Palate"],
   ["old-forester-house-bourbon","Whiskey","Aroma","Finish","Palate"],
+  ["old-forester-rye","Whiskey","Aroma","Finish","Palate"],
   ["opera-prima","Wine","Aroma","Finish","Texture / palate"],
   ["patron-silver","Spirit","Finish","Texture / palate"],
   ["perrier-jouet","Wine","Texture / palate"],
@@ -175,14 +180,14 @@ export const EXPECTED_QUERIES = Object.freeze([
   ["medium body","All","Additional references",["appleton-estate-12-year-old-rare-casks","aviation-american-gin","bacardi-superior-rum","beefeater-london-dry-gin","belle-meade-sour-mash-straight-bourbon-whiskey","casamigos-anejo","casamigos-mezcal-joven","casamigos-reposado","chivas-regal-12-year","empress-1908-indigo-gin","espolon-blanco","evan-williams-1783-small-batch","fernet-branca","few-straight-bourbon","funky-buddha-floridian","jameson-caskmates-ipa-edition","jim-beam-black","kim-crawford","larceny-small-batch","makers-mark-46","pikesville-straight-rye","planteray-3-stars","rabbit-hole-cavehill-bourbon","redbreast-12-year","redbreast-15-year","ron-zacapa-no-23","sagamore-spirit-double-oak-rye","sagamore-spirit-rye-whiskey","santa-margherita","santa-teresa-1796","taittinger","the-glenlivet-12-year","the-glenlivet-18-year","whistlepig-10-year","whistlepig-15-year-estate-oak-rye","widow-jane-lucky-thirteen","yellow-spot-12-year"]],
   ["light body","All","Additional references",["bacardi-superior-rum","espolon-blanco","planteray-3-stars"]],
   ["full body","Whiskey","Additional references",["1792-small-batch","belle-meade-sour-mash-straight-bourbon-whiskey","bernheim-original-wheat-whiskey","elijah-craig-small-batch","elijah-craig-straight-rye","evan-williams-black-label","evan-williams-bottled-in-bond-100-proof","few-straight-bourbon","heaven-hill-bottled-in-bond-7-year","jameson-black-barrel","jameson-caskmates-ipa-edition","jameson-caskmates-stout-edition","jim-beam-black","larceny-small-batch","makers-mark-46","michters-us1-single-barrel-straight-rye","rabbit-hole-cavehill-bourbon","redbreast-12-year","rittenhouse-rye-bottled-in-bond","sagamore-spirit-double-oak-rye","sagamore-spirit-rye-whiskey","the-glenlivet-12-year","the-glenlivet-18-year","whistlepig-10-year","whistlepig-15-year-estate-oak-rye","whistlepig-piggyback-6-year-rye","widow-jane-decadence","widow-jane-lucky-thirteen","yellow-spot-12-year"]],
-  ["smoke","All","Additional references",["auchentoshan-12-year","compass-box-peat-monster","del-maguey-tobala","lagavulin-16-year","laphroaig-10-year","makers-mark-46","redbreast-12-year","sagamore-spirit-rye-whiskey","st-george-terroir-gin"]],
-  ["smoke","All","Additional aroma",["compass-box-peat-monster","del-maguey-tobala","redbreast-12-year","st-george-terroir-gin"]],
-  ["smoke","All","Additional palate / texture",["lagavulin-16-year","laphroaig-10-year"]],
+  ["smoke","All","Additional references",["auchentoshan-12-year","compass-box-peat-monster","del-maguey-tobala","high-west-campfire","lagavulin-16-year","laphroaig-10-year","makers-mark-46","redbreast-12-year","sagamore-spirit-rye-whiskey","st-george-terroir-gin"]],
+  ["smoke","All","Additional aroma",["compass-box-peat-monster","del-maguey-tobala","high-west-campfire","redbreast-12-year","st-george-terroir-gin"]],
+  ["smoke","All","Additional palate / texture",["high-west-campfire","lagavulin-16-year","laphroaig-10-year"]],
   ["smoke","All","Additional finish",["auchentoshan-12-year","compass-box-peat-monster","laphroaig-10-year","makers-mark-46","sagamore-spirit-rye-whiskey"]],
-  ["cinnamon","All","Additional references",["amaro-di-angostura","belle-glos-clark-telephone","belle-meade-sour-mash-straight-bourbon-whiskey","captain-morgan-original-spiced-rum","casamigos-reposado","chalk-hill","don-julio-1942","don-julio-reposado","fortaleza-anejo","fortaleza-blanco","fortaleza-reposado","four-roses-small-batch","heaven-hill-bottled-in-bond-7-year","jim-beam-black","laphroaig-10-year","makers-mark","pikesville-straight-rye","planteray-original-dark","redbreast-12-year","rittenhouse-rye-bottled-in-bond","sazerac-18-year-rye","sipsmith-london-dry-gin","tapatio-reposado","the-glenlivet-18-year","thomas-h-handy-sazerac-rye","whistlepig-10-year","whistlepig-15-year-estate-oak-rye","whistlepig-piggyback-6-year-rye","widow-jane-decadence","wl-weller-antique-107"]],
-  ["cinnamon","All","Additional aroma",["belle-meade-sour-mash-straight-bourbon-whiskey","chalk-hill","don-julio-1942","don-julio-reposado","fortaleza-reposado","redbreast-12-year","tapatio-reposado","thomas-h-handy-sazerac-rye","whistlepig-15-year-estate-oak-rye","whistlepig-piggyback-6-year-rye","widow-jane-decadence"]],
-  ["cinnamon","All","Additional palate / texture",["amaro-di-angostura","belle-glos-clark-telephone","captain-morgan-original-spiced-rum","fortaleza-blanco","fortaleza-reposado","makers-mark","planteray-original-dark","redbreast-12-year","wl-weller-antique-107"]],
-  ["cinnamon","All","Additional finish",["captain-morgan-original-spiced-rum","casamigos-reposado","fortaleza-anejo","fortaleza-blanco","four-roses-small-batch","heaven-hill-bottled-in-bond-7-year","jim-beam-black","laphroaig-10-year","makers-mark","pikesville-straight-rye","rittenhouse-rye-bottled-in-bond","sazerac-18-year-rye","sipsmith-london-dry-gin","the-glenlivet-18-year","whistlepig-10-year"]],
+  ["cinnamon","All","Additional references",["amaro-di-angostura","belle-glos-clark-telephone","belle-meade-sour-mash-straight-bourbon-whiskey","captain-morgan-original-spiced-rum","casamigos-reposado","chalk-hill","don-julio-1942","don-julio-reposado","fortaleza-anejo","fortaleza-blanco","fortaleza-reposado","four-roses-small-batch","heaven-hill-bottled-in-bond-7-year","high-west-american-prairie","high-west-campfire","high-west-double-rye","high-west-rendezvous-rye","jim-beam-black","laphroaig-10-year","makers-mark","pikesville-straight-rye","planteray-original-dark","redbreast-12-year","rittenhouse-rye-bottled-in-bond","sazerac-18-year-rye","sipsmith-london-dry-gin","tapatio-reposado","the-glenlivet-18-year","thomas-h-handy-sazerac-rye","whistlepig-10-year","whistlepig-15-year-estate-oak-rye","whistlepig-piggyback-6-year-rye","widow-jane-decadence","wl-weller-antique-107"]],
+  ["cinnamon","All","Additional aroma",["belle-meade-sour-mash-straight-bourbon-whiskey","chalk-hill","don-julio-1942","don-julio-reposado","fortaleza-reposado","high-west-american-prairie","redbreast-12-year","tapatio-reposado","thomas-h-handy-sazerac-rye","whistlepig-15-year-estate-oak-rye","whistlepig-piggyback-6-year-rye","widow-jane-decadence"]],
+  ["cinnamon","All","Additional palate / texture",["amaro-di-angostura","belle-glos-clark-telephone","captain-morgan-original-spiced-rum","fortaleza-blanco","fortaleza-reposado","high-west-double-rye","makers-mark","planteray-original-dark","redbreast-12-year","wl-weller-antique-107"]],
+  ["cinnamon","All","Additional finish",["captain-morgan-original-spiced-rum","casamigos-reposado","fortaleza-anejo","fortaleza-blanco","four-roses-small-batch","heaven-hill-bottled-in-bond-7-year","high-west-campfire","high-west-rendezvous-rye","jim-beam-black","laphroaig-10-year","makers-mark","pikesville-straight-rye","rittenhouse-rye-bottled-in-bond","sazerac-18-year-rye","sipsmith-london-dry-gin","the-glenlivet-18-year","whistlepig-10-year"]],
 ]);
 export const EXPECTED_DISH_FINISH = Object.freeze([
   ["eggs",["ketel-one-vodka","laurent-perrier-brut-champagne","laurent-perrier-rose-brut","opera-prima","taittinger","titos-handmade-vodka","veuve-clicquot-rose"]],
@@ -241,6 +246,7 @@ export const ADDITIVE_REFERENCE_WAVES=Object.freeze([
   [151,["opera-prima","silver-oak","mannequin","beeker","barone-fini"]],
   [156,["auchentoshan-12-year","auchentoshan-18-year","hakushu-12-year","nikka-coffey-grain-whisky","laphroaig-10-year"]],
   [161,["aperol","grand-marnier-cordon-rouge","green-chartreuse","yellow-chartreuse","cynar-70-proof"]],
+  [166,["high-west-double-rye","high-west-rendezvous-rye","high-west-campfire","old-forester-rye","high-west-american-prairie"]],
 ]);
 export function referenceIdsAfterCount(count){
  const index=ADDITIVE_REFERENCE_WAVES.findIndex(([before])=>before===count);
