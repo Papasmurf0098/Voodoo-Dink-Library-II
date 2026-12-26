@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 500;
+const APP_REVISION = 505;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -347,6 +347,7 @@ function renderShell() {
           <h2 id="trayTitle">Good spirits.<br><em>Great stories.</em></h2>
           <p class="tray-hero__hint">Your next favorite is in here.<br>Turn the cards. Follow your taste.</p>
           <a class="tray-browse" href="#stageTitle">Enter the library ${icon('arrow-right')}</a>
+          <button type="button" id="dishLookupJump" class="text-button tray-dish-jump" data-action="dish-lookup-jump" aria-controls="dishLookup" aria-expanded="false" hidden disabled>Find a dish ↓</button>
           <div class="tray-stats"><div><strong>${stats.total}</strong><span>Drink profiles</span></div><div><strong>${stats.families}</strong><span>Collections to explore</span></div></div>
         </div>
         <section class="rolodex" aria-roledescription="carousel" aria-label="Featured drink collections">
@@ -702,6 +703,7 @@ function bindEvents() {
     updateDishOptionCounts();
     const table=document.querySelector('#tablePairing');
     document.querySelector('#tablePairingJump').disabled=true;
+    document.querySelector('#dishLookupJump').disabled=true;
     if(table.open&&!table.hidden){
       document.querySelector('#tablePairingResults').hidden=true;
       document.querySelector('#tablePairingCount').textContent='Updating shared pairing selection…';
@@ -783,6 +785,7 @@ function bindEvents() {
     }
     // Save before an actual browser reload. A history update attempted only
     // inside pagehide may be too late for the browser's next history snapshot.
+    updateDishLookupJump();
     if(!restoring)checkpointCollectionPosition();
   });
   const updateLookup = () => {
@@ -993,6 +996,15 @@ function handleClick(event) {
     if(originDish!==state.dish||!getDishMenuLinks(state.food,originDish).some(row=>row.dish.id===id))return;
     checkpointCollectionPosition();cancelSearch();state.dish=id;state.dishLegacy='';state.pendingDish='';state.visible=PAGE_STEP;state.scrollY=0;
     syncUrl({push:true,depth:0});renderAll();focusSearchResults();return;
+  }
+  if(action==='dish-lookup-jump'){
+    const lookup=document.querySelector('#dishLookup'),field=document.querySelector('#dishLookupInput');
+    if(searchTimer||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||
+       lookup.hidden||actionTarget.hidden||actionTarget.disabled||!actionTarget.isConnected||
+       actionTarget!==document.querySelector('#dishLookupJump'))return;
+    lookup.open=true;renderDishLookup();updateDishLookupJump();
+    field.focus({preventScroll:true});field.scrollIntoView?.({block:'center',behavior:'instant'});
+    checkpointCollectionPosition();return;
   }
   if(action==='table-pairing-jump'){
     const table=document.querySelector('#tablePairing'),field=document.querySelector('#tablePairingSearch');
@@ -1817,6 +1829,7 @@ function renderLibrary() {
   if(pairingReturn.querySelector('span').textContent!==returnLabel)pairingReturn.querySelector('span').textContent=returnLabel;
   const lookup = document.querySelector('#dishLookup');
   lookup.hidden = state.foodUnavailable;
+  updateDishLookupJump();
   if (lookup.open && !lookup.hidden) renderDishLookup();
   renderTablePairing(results);
   renderDishExamples(results);
@@ -2652,6 +2665,7 @@ function renderStudy() {
   elements.loadMoreWrap.hidden = true;
   document.querySelector('#dishExamples').hidden = true;
   document.querySelector('#tablePairing').hidden = true;
+  updateDishLookupJump();
   const tableJump=document.querySelector('#tablePairingJump');tableJump.hidden=true;tableJump.disabled=true;tableJump.setAttribute('aria-expanded','false');
   const { mode, cards, index, revealed } = studyRound;
   const entry = cards[index];
@@ -2817,6 +2831,7 @@ function closeStudy({restoreFocus=false,discard=false}={}) {
   const examples = document.querySelector('#dishExamples');
   examples.hidden = examples.dataset.hasExamples !== 'true';
   renderTablePairing(tablePairing?.open?getFiltered():[]);
+  updateDishLookupJump();
   const button = document.querySelector('[data-action="study-start"]');
   const buildButton = document.querySelector('[data-action="study-start-build"]');
   const pairingButton = document.querySelector('[data-action="study-start-pairing"]');
@@ -2896,6 +2911,12 @@ function dishNonalcoholicMarkup(dish) {
 function dishSuggestionCount(id) {
   const count = facets.dishCounts.get(id) || 0;
   return `${count} reviewed drink suggestion${count===1?'':'s'}`;
+}
+function updateDishLookupJump(){
+  const action=document.querySelector('#dishLookupJump'),lookup=document.querySelector('#dishLookup');
+  action.hidden=state.foodUnavailable||lookup.hidden||Boolean(state.pendingDish||studyRound);
+  action.disabled=action.hidden||Boolean(searchTimer);
+  action.setAttribute('aria-expanded',String(!action.hidden&&lookup.open));
 }
 function renderDishLookup() {
   if (state.foodUnavailable) return;
