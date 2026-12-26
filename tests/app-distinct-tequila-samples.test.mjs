@@ -27,7 +27,12 @@ test('five distinct exact tequila samples preserve subjective source, stage, dat
  const historic=getIndependentTastingReference(entries.find(e=>e.id==='don-julio-70-cristalino'));
  assert.match(historic.dateLabel,/35% historical 700 mL.*not the 40% primary reference/i);
  assert.equal(historic.sampleYear,'2024');
- assert.equal(getIndependentTastingReference(entries.find(e=>e.id==='clase-azul-tequila-plata')),null);
+ // Plata gained a separate historical sample; it must not inherit the Reposado review.
+ const plata=entries.find(e=>e.id==='clase-azul-tequila-plata'),plataRef=getIndependentTastingReference(plata);
+ assert.equal(plataRef.sourceName,'Falstaff');assert.equal(plataRef.sampleYear,'2024');
+ assert.match(plataRef.dateLabel,/October 18, 2024.*Plata blanco 40%/);
+ assert.equal(plataRef.sourceUrl,'https://www.falstaff.com/nordics/spirits/clase-azul-clase-azul-tequila-plata');
+ assert.equal(getIndependentTastingReference({...plata,name:'Clase Azul Tequila Reposado'}),null);
  // Reposado gained its own historical sample in revision710; never inherit the Blanco or Añejo review.
  const reposado=entries.find(e=>e.id==='siete-leguas-reposado');
  const separate=getIndependentTastingReference(reposado);

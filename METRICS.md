@@ -15,7 +15,7 @@
 | Regular food prices | 53/53 lunch/dinner dishes106 placements, 10/11 Brunch mains10 placements; Watermelon Salad side choice intentionally unpriced. |
 | 722 release | 1118/1118 CI each verified timezone and 44 asset hashes; 100/100 checked public files. |
 | 711 study navigation | Actual desktop CSS320×568/root32: answer to Finish distance 1200.28→852.03px (348.25px closer); exact source height unchanged. |
-| Candidate 723 build lookup | Actual 722 baseline from hero: two taps via section chooser, closed build y6476.25→133.25px at CSS320×568/root32; candidate one direct tap, reciprocal return. |
+| 723 build lookup | Actual published CSS320×568/root32: two taps via section chooser → one tap from hero; focused exact navigator y133.63px, reciprocal return y132.97px. No measured overflow or short effective targets; 1121/1121 CI each timezone and 100/100 public files. |
 | 710 release | 1102/1102 CI each actual America/New_York and UTC; 44 protected asset hashes; 91/91 exact checked published paths, actual narrow desktop Chrome source and layout checked. |
 | Privacy/offline | Local Saved storage and backup merge compatibility, no backend/telemetry. Physical iPhone/VoiceOver and installed disconnect unverified. |
 | Documentation | Exact archive of 41,644 bytes in five active docs at verified main710; all prior snapshots retained. File size is not a user-performance claim. |

@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 723;
+const APP_REVISION = 744;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -869,6 +869,7 @@ function bindEvents() {
     // its summary should survive an immediate reload, not just a later scroll.
     const detail=event.target;
     if(detail.isConnected&&detail===elements.profilePanel.querySelector('#profileTraining'))syncTrainingBuildJump();
+    if(detail.isConnected&&detail===elements.profilePanel.querySelector('#profileSources'))syncServiceEvidenceJump();
     if(detail.isConnected&&detail.matches?.('#profileCompare,#compareTraining,[data-compare-pair-list]')&&detail.querySelector(':scope > summary')===document.activeElement)flushProfilePosition();
   }, true);
   window.addEventListener('online', updateConnectionStatus);
@@ -1539,6 +1540,18 @@ function handleClick(event) {
       }
     }
     if(target){target.scrollIntoView?.({block:'start',behavior:'instant'});target.focus({preventScroll:true});rememberProfilePosition();flushProfilePosition();}
+  } else if (action === 'service-evidence-jump' || action === 'service-evidence-return') {
+    const source=elements.profilePanel.querySelector('#profileSources'),heading=source?.querySelector('#latestEvidenceTitle');
+    const jump=elements.profilePanel.querySelector('[data-action="service-evidence-jump"]');
+    const back=source?.querySelector('[data-action="service-evidence-return"]');
+    if(!state.selectedId||!elements.profileLayer.classList.contains('is-open')||!actionTarget.isConnected||!jump||!heading||actionTarget!==(action==='service-evidence-jump'?jump:back))return;
+    if(action==='service-evidence-return'&&!source.open)return;
+    if(action==='service-evidence-jump')source.open=true;
+    syncServiceEvidenceJump();
+    const target=action==='service-evidence-jump'?heading:jump;
+    target.scrollIntoView?.({block:'start',behavior:'instant'});
+    target.focus({preventScroll:true});
+    rememberProfilePosition();flushProfilePosition();
   } else if (action === 'training-build-jump' || action === 'training-build-return') {
     const build=elements.profilePanel.querySelector('#profileTraining'),nav=build?.querySelector('#trainingFieldNavigation');
     const jump=elements.profilePanel.querySelector('[data-action="training-build-jump"]');
@@ -3992,6 +4005,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
   if(noteTarget)noteTarget.closest('#profileIngredientNotes').open=true;
   if (trainingTarget) trainingTarget.open = true;
   syncTrainingBuildJump();
+  syncServiceEvidenceJump();
   const targetField=reverseTraining?'ingredients':(studyTrainingSource?.field||state.trainingField);
   const fieldTarget=targetField&&[...(trainingTarget?.querySelectorAll('section[data-training-field]')||[])].find(node=>node.dataset.trainingField===targetField);
   const exactTrainingLines=studyTrainingSource&&fieldTarget?[...fieldTarget.querySelectorAll('li[data-training-technique-line]')].filter(node=>node.textContent===studyTrainingSource.line):[];
@@ -5823,6 +5837,18 @@ function otherMenuPriceMarkup(entry) {
   const flight=price.heading==='Whiskey flights';
   return `<p class="service-scope profile-other-price">Published ${flight?'flight total':'regular beverage price'}: <strong>${escapeHtml(price.rate)}</strong> · ${escapeHtml(price.heading)}. Checked ${escapeHtml(price.checkedAt)}; confirm current price and ${flight?'eligibility; not confirmation of flight contents or portion':'portion'}. <a class="training-source-link" href="${escapeAttribute(price.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Published regular menu price source (opens in new tab)">Menu source ↗</a></p>`;
 }
+// Prioritize direct source access when the guest-facing brief needs a material
+// qualification; ordinary verified profiles keep their existing source section.
+function hasMaterialServiceEvidence(entry){
+  const review=entry.research?.flavorCheck;
+  return Boolean(review&&(getRecipeContrast(entry)||needsLabelCheck(entry)||recordedStrengthConflict(entry)||
+    /conditional|unresolved|partial/i.test(review.status||'')));
+}
+function syncServiceEvidenceJump(){
+  const jump=elements.profilePanel.querySelector('[data-action="service-evidence-jump"]');
+  const sources=elements.profilePanel.querySelector('#profileSources');
+  if(jump&&sources)jump.setAttribute('aria-expanded',String(sources.open));
+}
 function quickReadMarkup(entry) {
   const contrast = getRecipeContrast(entry);
   const recipe = ['Cocktail', 'Mocktail'].includes(entry.family);
@@ -5844,7 +5870,7 @@ function quickReadMarkup(entry) {
         ${summary.notes.length ? `<div class="service-taste"><h3>${escapeHtml(summary.label)}</h3><p>${escapeHtml(summary.text)}</p>${palateLookup?`<button type="button" class="text-button service-palate-search" data-profile-section="profilePalateSearch" aria-controls="profilePalateSearch">Find drinks by a palate note ↓</button>`:''}${additionalTasting?`<button type="button" class="text-button service-tasting-reference" data-profile-section="profileIndependentTasting" aria-controls="profileIndependentTasting">Additional tasting reference ↓</button>`:''}</div>` : ''}
         ${pairingBrief}
         <div class="service-confirm${contrast ? ' service-confirm--contrast' : ''}"><h3>Confirm before describing</h3>${contrast ? recipeContrastMarkup(contrast) : `<p>${escapeHtml(entry.research?.ambiguityStatus || 'Reference only; venue pour not inspected.')}</p>`}
-        <small>${seasonal ? 'Seasonal listing checked ' + escapeHtml(entry.menu.checkedAt || 'unknown date') + '. Confirm current availability.' : entry.menu?.status === 'listed' ? 'Menu listing is not a stock guarantee.' : 'Not found on retrieved menu; not a confirmed discontinuation.'}</small>${recipeVersionMarkup(entry)}${recordedStrengthConflict(entry)?'<small>Check the served package or keg before stating ABV.</small>':''}${labelCheckMarkup(entry)}</div>
+        <small>${seasonal ? 'Seasonal listing checked ' + escapeHtml(entry.menu.checkedAt || 'unknown date') + '. Confirm current availability.' : entry.menu?.status === 'listed' ? 'Menu listing is not a stock guarantee.' : 'Not found on retrieved menu; not a confirmed discontinuation.'}</small>${recipeVersionMarkup(entry)}${recordedStrengthConflict(entry)?'<small>Check the served package or keg before stating ABV.</small>':''}${labelCheckMarkup(entry)}${hasMaterialServiceEvidence(entry)?'<button type="button" class="text-button service-evidence-jump" data-action="service-evidence-jump" aria-controls="profileSources" aria-expanded="false">See verification details ↓</button>':''}</div>
         ${entry.strength?.note ? `<div class="service-strength"><h3>Strength reference</h3><p>${escapeHtml(formatStrength(entry.strength) || 'Not published')}</p><small>${escapeHtml(entry.strength.note)}</small></div>` : ''}
       </div>
       ${beverageMenuSectionMarkup(entry)}
@@ -5873,7 +5899,8 @@ function sourceEvidenceMarkup(entry) {
   const review = entry.research?.flavorCheck;
   const { current, unmatched } = partitionSources(entry.research);
   return `<section id="latestEvidence" class="latest-evidence" aria-labelledby="latestEvidenceTitle">
-    <h3 id="latestEvidenceTitle">Latest review sources</h3>
+    <h3 id="latestEvidenceTitle" tabindex="-1">Latest review sources</h3>
+    ${hasMaterialServiceEvidence(entry)?'<button type="button" class="text-button service-evidence-return" data-action="service-evidence-return" aria-controls="profileService">Back to confirmation ↑</button>':''}
     <p class="source-review-status">${escapeHtml(reviewStatusLabel(review?.status))} · ${escapeHtml(review?.checkedAt || 'Date not recorded')}</p>
     ${review?.summary ? `<p class="source-review-summary">${escapeHtml(review.summary)}</p>` : ''}
     ${current.length ? sourceListMarkup(current) : '<p>No matching dated source records for this review.</p>'}

@@ -3917,6 +3917,422 @@ const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
         "line": "The reviewer describes a lingering close; separate finish flavors were not supplied."
       }
     ]
+  },
+  "james-e-pepper-1776-rye-finished-in-sherry-casks": {
+    "family": "Whiskey",
+    "name": "James E. Pepper 1776 Rye Finished in Sherry Casks",
+    "sampleYear": "2018",
+    "dateLabel": "2018-04-05 review · limited PXI batch, 92 proof, PX and Oloroso sherry finish; tasting day unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Bill Straub / ModernThirst",
+    "sourceUrl": "https://modernthirst.com/2018/04/05/james-e-pepper-1776-sherry-finished-rye/",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Pepper-forward rye spice with sweetness around it; a bitter edge appears toward the end."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Dark chocolate, richly ripe fruit and spice cake, with a little oak and candied orange."
+      },
+      {
+        "stage": "Finish",
+        "line": "Long, with a brief sweeter interval and residual bitterness reminiscent of a brown paper bag."
+      }
+    ]
+  },
+  "james-e-pepper-1776-barrel-proof-rye": {
+    "family": "Whiskey",
+    "name": "James E. Pepper 1776 Barrel Proof Rye",
+    "sampleYear": "2017",
+    "dateLabel": "2017-02-08 review · Indiana-distilled 114.6 proof, minimum two years; lot and tasting day unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Bill Straub / ModernThirst",
+    "sourceUrl": "https://modernthirst.com/2017/02/08/james-e-pepper-1776-barrel-proof-rye-whiskey-review/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "A relatively thin sip with an early black-pepper bite, sweet citrus and candied peach in the middle, then light oak and rye spice."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Spearmint, sweet citrus and comparatively restrained alcohol scent."
+      },
+      {
+        "stage": "Finish",
+        "line": "Medium length; pepper continues over mint and a touch of orange peel."
+      }
+    ]
+  },
+  "james-e-pepper-1776-straight-rye": {
+    "family": "Whiskey",
+    "name": "James E. Pepper 1776 Straight Rye",
+    "sampleYear": null,
+    "dateLabel": "May 20, 2018 page update · Richard Thomas addendum on 100 proof MGP rye; tasting day, release and lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Richard Thomas / The Whiskey Reviewer (addendum only)",
+    "sourceUrl": "https://whiskeyreviewer.com/2013/11/james-e-pepper-1776-rye-whiskey-review_110413/",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Clove, pepper and allspice with a little honey sweetness and dry wood."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Dark rye bread with dill and woody aromas."
+      }
+    ]
+  },
+  "whistlepig-18-year-double-malt-rye": {
+    "family": "Whiskey",
+    "name": "WhistlePig 18 Year Double Malt Rye",
+    "sampleYear": "2019",
+    "dateLabel": "September 2019 historical tasting · 18-year Double Malt 46%; edition number and tasting day unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "WhiskyCast",
+    "sourceUrl": "https://whiskycast.com/ratings/whistlepig-18-double-malt-rye/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Thick, chewy texture; spice grows gradually, then subsides into honey, vanilla, berry cobbler and a little rye bread."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Toasted rye bread, honey, baked berry dessert and baking spice."
+      },
+      {
+        "stage": "Finish",
+        "line": "Slowly diminishing and spicy."
+      }
+    ]
+  },
+  "whistlepig-farmstock-rye": {
+    "family": "Whiskey",
+    "name": "WhistlePig FarmStock Rye",
+    "sampleYear": "2020",
+    "dateLabel": "March 1, 2020 blind review issue · Farmstock Rye Crop 003, 43%; tasting day and bottle lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Kara Newman / Wine Enthusiast Buying Guide",
+    "sourceUrl": "https://www.wineenthusiast.com/buying-guide/whistlepig-farmstock-rye-crop-003/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Coats the palate, especially after adding water; honey, coconut and white chocolate at the opening."
+      },
+      {
+        "stage": "Finish",
+        "line": "A long close with candied ginger, bright lemon acidity and white pepper."
+      }
+    ]
+  },
+  "thomas-schmitt": {
+    "family": "Wine",
+    "name": "Thomas Schmitt Riesling",
+    "sampleYear": "2016",
+    "dateLabel": "2016 Private Collection Estate Bottled Qualitätswein Mosel (off-dry, not Dry or Kabinett) · February 1, 2018 blind review issue, 10.5%; tasting day unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Anna Lee C. Iijima / Wine Enthusiast Buying Guide",
+    "sourceUrl": "https://www.wineenthusiast.com/buying-guide/thomas-schmitt-2016-private-collection-estate-bottled-qualitatswein-riesling-mosel/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Light, fruity and off-dry, with peach and pineapple balanced by lively acidity recalling lemon and lime."
+      }
+    ]
+  },
+  "sterling-vintners": {
+    "family": "Wine",
+    "name": "Sterling Vintner's Collection Merlot",
+    "sampleYear": "2018",
+    "dateLabel": "2018 Vintner’s Collection Merlot, California · December 1, 2020 blind review issue, 13.5%; tasting day unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Jim Gordon / Wine Enthusiast Buying Guide",
+    "sourceUrl": "https://www.wineenthusiast.com/buying-guide/sterling-2018-vintners-collection-merlot-california/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Full body and smooth, supple texture; ripe black fruit with subtle vanilla and milk-chocolate accents."
+      }
+    ]
+  },
+  "boneshaker": {
+    "family": "Wine",
+    "name": "Boneshaker Old Vine Zinfandel",
+    "sampleYear": "2018",
+    "dateLabel": "2018 Old Vine Zinfandel, Lodi · December 15, 2020 panel, 15%; lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Susy Atkins, Romain Bourger, Keith Kirkpatrick / Decanter panel",
+    "sourceUrl": "https://www.decanter.com/wine-reviews/x/x/x-45082/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Full body and supple structure, juicy blackcurrant, smoky black cherry and sweet spice."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Rich and faintly smoky with an herbal accent."
+      }
+    ]
+  },
+  "branca-menta": {
+    "family": "Spirit",
+    "name": "Branca Menta",
+    "sampleYear": "2025",
+    "dateLabel": "October 24, 2025 panel · Brancamenta 28%, 700 mL; lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Falstaff tasting panel",
+    "sourceUrl": "https://www.falstaff.com/en/spirits/fratelli-branca-distillery-spa-4",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Soft, balanced texture with cooling menthol and a delicate bitterness from herbal notes."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Intense fresh mint with a light spicy edge."
+      },
+      {
+        "stage": "Finish",
+        "line": "A touch of sweetness against aromatic bitterness and strong fresh mint."
+      }
+    ]
+  },
+  "clase-azul-tequila-plata": {
+    "family": "Spirit",
+    "name": "Clase Azul Tequila Plata",
+    "sampleYear": "2024",
+    "dateLabel": "October 18, 2024 tasting · Plata blanco 40%, 700 mL; lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Falstaff",
+    "sourceUrl": "https://www.falstaff.com/nordics/spirits/clase-azul-clase-azul-tequila-plata",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Fruit and cracked-pepper spice over a creamy sweet impression."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Savory cooked agave and abundant white pepper."
+      },
+      {
+        "stage": "Finish",
+        "line": "Extended, softly sweet close."
+      }
+    ]
+  },
+  "brugal-anejo": {
+    "family": "Spirit",
+    "name": "Brugal Añejo",
+    "sampleYear": "2013",
+    "dateLabel": "Sampled 08/04/2013 (date as printed) · Añejo Superior 38%, UK-listed 700 mL; review updated September 18, 2020; lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Simon Difford / Difford’s Guide",
+    "sourceUrl": "https://www.diffordsguide.com/beer-wine-spirits/1792/brugal-anejo-superior-rum",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Dry toffee and coffee with caramelized custard and peppery spice."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Scorched custard, mocha, fudge, very ripe banana and fresh-cut wood."
+      },
+      {
+        "stage": "Finish",
+        "line": "Lingering fudge and toffee, dark syrup-like molasses and drying oak."
+      }
+    ]
+  },
+  "wray-nephew-white-overproof-rum": {
+    "family": "Spirit",
+    "name": "Wray & Nephew White Overproof Rum",
+    "sampleYear": "2024",
+    "dateLabel": "2024 TAG judging · White Overproof 63%; tasting day and lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "TAG Global Spirits Awards",
+    "sourceUrl": "https://tagspiritsawards.com/result/wray-nephew-white-overproof-rum/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Full body with a substantial texture; tropical notes of crystallized ginger, lychee and apricot stone."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Powerful cane-spirit aroma with citrus and grass, accented by guava and earthy notes."
+      },
+      {
+        "stage": "Finish",
+        "line": "Long-lasting pot-still funk."
+      }
+    ]
+  },
+  "los-vecinos-del-campo-espadin": {
+    "family": "Spirit",
+    "name": "Los Vecinos del Campo Espadín",
+    "sampleYear": "2024",
+    "dateLabel": "2024 World Mezcal Awards · Espadín blanco / joven 45%; tasting day and lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "World Mezcal Awards judging panel",
+    "sourceUrl": "https://www.worldmezcalawards.com/winner-mezcal/silver-50957-world-mezcal-awards-2024",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Savory umami, fresh tomato and smoke; chewy, slightly drying texture with yogurt and tamarind notes."
+      }
+    ]
+  },
+  "luxardo-amaretto-di-saschira": {
+    "family": "Spirit",
+    "name": "Luxardo Amaretto di Saschira",
+    "sampleYear": "2017",
+    "dateLabel": "February 1, 2017 blind review issue · Amaretto di Saschira 28%, 750 mL; tasting day and lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Kara Newman / Wine Enthusiast Buying Guide",
+    "sourceUrl": "https://www.wineenthusiast.com/buying-guide/luxardo-amaretto-di-saschira/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Thick mouthfeel with deep toffee, brown sugar and almond-extract impressions."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Pronounced marzipan scent."
+      },
+      {
+        "stage": "Finish",
+        "line": "Touches of warm baking spices and charred orange peel."
+      }
+    ]
+  },
+  "pernod-absinthe-superieure": {
+    "family": "Spirit",
+    "name": "Pernod Absinthe Supérieure",
+    "sampleYear": "2015",
+    "dateLabel": "March 1, 2015 blind review issue · Absinthe Supérieure 68%, 750 mL; water-diluted observation, tasting day and lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Kara Newman / Wine Enthusiast Buying Guide",
+    "sourceUrl": "https://www.wineenthusiast.com/buying-guide/pernod-absinthe-superieure/",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Reviewer needed more dilution to soften the heat and reveal a little sweetness; fennel, black pepper and hot cinnamon with a lingering licorice sensation at the back of the palate."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Gentle fennel scent with a little juniper."
+      }
+    ]
+  },
+  "balcones-texas-pot-still-bourbon": {
+    "family": "Whiskey",
+    "name": "Balcones Texas Pot Still Bourbon",
+    "sampleYear": "2019",
+    "dateLabel": "April 2019 historical tasting · Texas Pot Still Bourbon 46%; exact day and lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "WhiskyCast",
+    "sourceUrl": "https://whiskycast.com/ratings/balcones-texas-pot-still-bourbon/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Thick, oily mouthfeel; honey and caramel soften the spice, with background tobacco and leather."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Vanilla, honey and spice with touches of leather and tobacco."
+      },
+      {
+        "stage": "Finish",
+        "line": "Gradual fading of spice alongside sweetness."
+      }
+    ]
+  },
+  "yellowstone-select": {
+    "family": "Whiskey",
+    "name": "Yellowstone Select",
+    "sampleYear": "2023",
+    "dateLabel": "September 14, 2023 tasting · standard Select Kentucky straight bourbon 46.5%, not Landmark Edition; lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Beverage Testing Institute",
+    "sourceUrl": "https://www.tastings.com/Spirits-Review/YELLOWSTONE-Select-Kentucky-Straight-Bourbon-Whiskey-USA-93-Proof-10-01-2023.aspx",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Round, lively, dry medium-to-full body; caramel, pepper, vanilla, peanut and honey-nougat impressions with jalapeño cornbread."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Roasted peanut and honeyed candy beneath caramel, vanilla, pepper and spicy cornbread."
+      },
+      {
+        "stage": "Finish",
+        "line": "Medium length: mint, vanilla cream, black pepper, cornbread and circus-peanut candy impression."
+      }
+    ]
+  },
+  "wild-turkey-longbranch": {
+    "family": "Whiskey",
+    "name": "Wild Turkey Longbranch",
+    "sampleYear": "2021",
+    "dateLabel": "July 1, 2021 blind review issue · Longbranch Bourbon 43%, 750 mL; includes dilution observation; tasting day and lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Kara Newman / Wine Enthusiast Buying Guide",
+    "sourceUrl": "https://www.wineenthusiast.com/buying-guide/longbranch-bourbon/",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Maple, vanilla and dried cherry with light cinnamon and clove; adding water brings vanilla cookie dough, allspice and ginger."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Soft maple and vanilla with a trace of dried cherry."
+      }
+    ]
+  },
+  "smooth-ambler-contradiction-bourbon": {
+    "family": "Whiskey",
+    "name": "Smooth Ambler Contradiction Bourbon",
+    "sampleYear": "2016",
+    "dateLabel": "August 2, 2016 published review · Batch 6, historical 100 proof blend of 2- and 9-year bourbon, company-provided sample; not the 46% primary reference, tasting day unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Jordan Moskal / Breaking Bourbon",
+    "sourceUrl": "https://www.breakingbourbon.com/review/smooth-ambler-contradiction",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Youthful wheated side stands out with fresh oak, corn, bubble gum, dark chocolate and a little honey and vanilla; substantial rye spice."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Green apple, dried fruit, sweet wheat, both rye and baking spices and young wood."
+      },
+      {
+        "stage": "Finish",
+        "line": "Rye spice, charred oak and a little vanilla lead into leather; long, very woody and drying."
+      }
+    ]
+  },
+  "sazerac-rye-6-year": {
+    "family": "Whiskey",
+    "name": "Sazerac Rye",
+    "sampleYear": "2020",
+    "dateLabel": "March 1, 2020 blind review issue · standard Straight Rye 45%, 750 mL, age not stated; tasting day and lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Kara Newman / Wine Enthusiast Buying Guide",
+    "sourceUrl": "https://www.wineenthusiast.com/buying-guide/sazerac-straight-rye-whiskey/",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Opens with caramel and vanilla, shifting to lemon and grapefruit rind."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Caramel and vanilla."
+      },
+      {
+        "stage": "Finish",
+        "line": "Brisk and drying, with baking spices and a little herbal character."
+      }
+    ]
   }
 });
 export function getIndependentTastingReference(entry) {
