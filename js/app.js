@@ -54,7 +54,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 789;
+const APP_REVISION = 790;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -493,6 +493,7 @@ function renderShell() {
             <button type="button" class="text-button" data-action="table-pairing-clear" hidden>Clear second dish</button>
             <div id="tablePairingResultsNavigation" class="table-pairing-results-navigation" hidden>
               <h3 id="tablePairingResultsTitle" tabindex="-1" aria-describedby="tablePairingCount">Shared drinks</h3>
+              <p id="tableReferenceScopeNote" class="table-pairing-note" hidden></p>
               <button id="tablePairingResultsBack" type="button" class="text-button table-pairing-results-action" data-action="table-pairing-results-back" aria-controls="tablePairingSelect" hidden disabled>Back to second dish ↑</button>
             </div>
             <div id="tablePairingResults" class="table-pairing-results" hidden></div>
@@ -1677,21 +1678,27 @@ function handleClick(event) {
   } else if (action === 'browse-reference-note') {
     const origin=state.entries.find(entry=>entry.id===state.selectedId);
     const details=elements.profilePanel.querySelector('#profileAdditionalExplore');
-    const note=actionTarget.dataset.note,stage=actionTarget.dataset.stage,dish=actionTarget.dataset.referenceDish||'';
+    const note=actionTarget.dataset.note,stage=actionTarget.dataset.stage,scope=actionTarget.dataset.referenceDish||'';
     const key=referenceExploreKey(origin), select=details?.querySelector('#referenceExploreScope');
-    const choice=referenceExploreChoices(origin,stage,dish).find(item=>item.note===note);
+    const choice=referenceExploreChoices(origin,stage,scope).find(item=>item.note===note);
+    const available=referenceExploreScopes(origin);
+    const [dish='',second='']=referenceExploreScopeParts(scope)||[];
     if(!origin||studyRound||searchTimer||profileBackPending||closingProfile||!details?.open||
        !key||details.dataset.referenceKey!==key||!actionTarget.isConnected||actionTarget.disabled||
-       actionTarget.closest('#profileAdditionalExplore')!==details||!choice||details.dataset.referenceDish!==dish||
-       (select&&select.value!==dish)||(dish&&referenceExploreDish(origin)?.id!==dish)||
+       actionTarget.closest('#profileAdditionalExplore')!==details||!choice||details.dataset.referenceDish!==scope||
+       (select&&select.value!==scope)||(scope&&!available.some(option=>option.id===scope))||
        actionTarget.querySelector('span')?.textContent!==note||
        actionTarget.querySelector('small')?.textContent!==choice.count+' profiles'||
-       [...details.querySelectorAll('[data-action="browse-reference-note"]')].filter(node=>node.dataset.note===note&&node.dataset.stage===stage&&(node.dataset.referenceDish||'')===dish).length!==1)return;
+       [...details.querySelectorAll('[data-action="browse-reference-note"]')].filter(node=>node.dataset.note===note&&node.dataset.stage===stage&&(node.dataset.referenceDish||'')===scope).length!==1)return;
     clearReferenceExplorePending(details);rememberProfilePosition(actionTarget);flushProfilePosition();cancelSearch();
     Object.assign(state,FILTER_DEFAULTS,{query:note,family:origin.family,dish,tastingOnly:true,tastingStage:stage,
       scope:'all',selectedId:null,visible:PAGE_STEP,pendingDish:'',savedGroup:'',scrollY:0});
-    syncUrl({push:true,depth:0,referenceExploreReturn:{id:origin.id,note,family:origin.family,stage,key,dish}});
-    renderAll();focusSearchResults();
+    if(second)tablePairing={primary:dish,second,open:true,visible:TABLE_PAIRING_STEP,query:''};
+    syncUrl({push:true,depth:0,referenceExploreReturn:{id:origin.id,note,family:origin.family,stage,key,dish,...(second?{second}:{})}});
+    renderAll();
+    const sharedTitle=second&&!document.querySelector('#tablePairingResultsNavigation').hidden&&document.querySelector('#tablePairingResultsTitle');
+    if(sharedTitle){sharedTitle.focus({preventScroll:true});sharedTitle.scrollIntoView?.({block:'start',behavior:'instant'});}
+    else focusSearchResults();
   } else if (action === 'browse-menu-section') {
     const origin=state.entries.find(entry=>entry.id===state.selectedId);
     const section=actionTarget.dataset.section;
@@ -1932,6 +1939,36 @@ function renderAll({ fromHistory = false } = {}) {
   }
 }
 
+// Keep the same return control; a shared-note detour places it next to the
+// existing shared results rather than after all of their lengthy cards.
+function refreshExplorationReturn(){
+  const button=document.querySelector('[data-action="return-pairing-profile"]');
+  if(!button)return;
+  const origin=explorationReturnEntry(),marker=history.state?.voodoo?.referenceExploreReturn;
+  const nav=document.querySelector('#tablePairingResultsNavigation'),table=document.querySelector('#tablePairing');
+  const title=document.querySelector('#tablePairingResultsTitle'),note=document.querySelector('#tableReferenceScopeNote');
+  // A malformed history could retain a valid older return alongside an
+  // invalid shared marker. Do not read its count from that unrelated origin.
+  const choice=origin&&marker?.second&&origin.id===marker.id&&referenceExploreKey(origin)===marker.key&&
+    referenceExploreReturnMatches(marker)&&referenceExploreChoices(origin,marker.stage,marker.dish+'|'+marker.second).find(option=>option.note===marker.note);
+  const shared=Boolean(choice&&!nav.hidden);
+  button.hidden=!origin||Boolean(marker?.second&&!shared);
+  const label=origin?'Return to '+origin.name:'';
+  if(button.querySelector('span').textContent!==label)button.querySelector('span').textContent=label;
+  if(shared){
+    if(button.parentElement!==nav||button.previousElementSibling!==title)title.after(button);
+    const heading=choice.count+' shared review matches';
+    const context='Both dishes · '+marker.note+' · '+marker.stage+'. Main catalog below is filtered by the first dish, not both.';
+    if(title.textContent!==heading)title.textContent=heading;
+    if(note.textContent!==context)note.textContent=context;
+    title.setAttribute('aria-describedby','tablePairingCount tableReferenceScopeNote');note.hidden=false;
+  }else{
+    if(button.previousElementSibling!==table)table.insertAdjacentElement('afterend',button);
+    if(title.textContent!=='Shared drinks')title.textContent='Shared drinks';
+    title.setAttribute('aria-describedby','tablePairingCount');note.hidden=true;
+  }
+}
+
 function explorationReturnEntry() {
   if(state.selectedId)return null;
   const snapshot=history.state?.voodoo;
@@ -1948,7 +1985,10 @@ function explorationReturnEntry() {
   const reference=snapshot?.referenceExploreReturn;
   if(referenceExploreReturnMatches(reference)){
     const entry=state.entries.find(item=>item.id===reference.id&&item.family===reference.family);
-    if(entry&&referenceExploreKey(entry)===reference.key&&(!reference.dish||referenceExploreDish(entry)?.id===reference.dish)&&referenceExploreChoices(entry,reference.stage,reference.dish||'').some(option=>option.note===reference.note))return entry;
+    const scope=reference.second?reference.dish+'|'+reference.second:reference.dish||'';
+    if(entry&&referenceExploreKey(entry)===reference.key&&(!reference.dish||referenceExploreDish(entry)?.id===reference.dish)&&
+       (!reference.second||hasExactTablePairing(entry,reference.dish,reference.second))&&
+       referenceExploreChoices(entry,reference.stage,scope).some(option=>option.note===reference.note))return entry;
   }
   const section=snapshot?.sectionReturn;
   if(section?.section===state.menuSection&&section?.id){
@@ -2095,11 +2135,6 @@ function renderLibrary() {
     const label=results.length?'View '+results.length+' matching profile'+(results.length===1?'':'s')+' ↓':'View no-match options ↓';
     if(dishResultsJump.textContent!==label)dishResultsJump.textContent=label;
   }
-  const pairingReturn=document.querySelector('[data-action="return-pairing-profile"]');
-  const origin=explorationReturnEntry();
-  pairingReturn.hidden=!origin;
-  const returnLabel=origin?'Return to '+origin.name:'';
-  if(pairingReturn.querySelector('span').textContent!==returnLabel)pairingReturn.querySelector('span').textContent=returnLabel;
   const naReturn=document.querySelector('[data-action="return-nonalcoholic-dish"]');
   const naOrigin=nonalcoholicReturnDish(),naLabel=naOrigin?'Return to '+naOrigin.name:'';
   naReturn.hidden=!naOrigin;
@@ -2110,6 +2145,7 @@ function renderLibrary() {
   updateDishLookupJump();
   if (lookup.open && !lookup.hidden) renderDishLookup();
   renderTablePairing(results);
+  refreshExplorationReturn();
   renderDishExamples(results);
   renderFamilyTabs(navigationCounts.families);
   renderCategories(navigationCounts.categories);
@@ -4696,7 +4732,10 @@ function palateReturnMatches(origin) {
   return Boolean(origin?.id&&state.scope==='all'&&state.family===origin.family&&state.tastingOnly&&state.tastingStage==='Palate'&&state.query===origin.note&&(!origin.dish||state.dish===origin.dish));
 }
 function referenceExploreReturnMatches(origin,{allowPending=false}={}){
-  const dish=origin?.dish||'';
+  const dish=origin?.dish||'',second=origin?.second||'';
+  if(second&&(!dish||second===dish||tablePairing?.primary!==dish||tablePairing.second!==second||!tablePairing.open||
+     !(allowPending&&state.foodUnavailable&&state.pendingDish===dish)&&
+     (state.foodUnavailable||![dish,second].every(id=>state.food.some(item=>item.id===id&&item.status==='listed')))))return false;
   return Boolean(history.length>=2&&origin?.id&&origin.key&&!searchTimer&&!studyRound&&
     (!state.pendingDish||(allowPending&&state.pendingDish===dish))&&(state.dish||state.pendingDish||'')===dish&&state.scope==='all'&&
     state.query===origin.note&&state.family===origin.family&&state.tastingOnly&&
@@ -4769,6 +4808,7 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
     compareFocus: incomingComparison ? (shared?'heading':'') : previous?.selectedId === state.selectedId && typeof previous.compareFocus==='string' ? previous.compareFocus : '',
   };
   history[push ? 'pushState' : 'replaceState']({ voodoo: snapshot }, '', url);
+  if(!state.selectedId&&(snapshot.referenceExploreReturn?.second||previous?.referenceExploreReturn?.second||document.querySelector('#tablePairingResultsNavigation > .pairing-return')))refreshExplorationReturn();
 }
 
 function notifyUnavailableComparison(){
@@ -5409,56 +5449,72 @@ function referenceExploreDish(entry){
   if(!entry||state.foodUnavailable||state.pendingDish||!state.dish||!entry.pairings?.restaurant?.some(pair=>pair.dishId===state.dish))return null;
   return state.food.find(dish=>dish.id===state.dish&&dish.status==='listed')||null;
 }
-function referenceExploreChoices(entry,stage,dish=''){
-  if(!entry||!REFERENCE_EXPLORE_STAGES.includes(stage))return [];
+function referenceExploreScopeParts(scope=''){
+  if(typeof scope!=='string')return null;
+  if(!scope)return [];
+  const parts=scope.split('|');
+  return parts.length<=2&&parts.every(Boolean)&&new Set(parts).size===parts.length?parts:null;
+}
+function referenceExploreScopes(entry){
+  const dish=referenceExploreDish(entry);
+  if(!dish)return [];
+  const table=history.length>=2?tableProfileSecondary(entry):null;
+  return [{id:dish.id,name:dish.name,label:'Keep dish'},
+    ...(table?[{id:dish.id+'|'+table.dish.id,name:dish.name+' and '+table.dish.name,label:'Keep both dishes'}]:[])];
+}
+function referenceExploreChoices(entry,stage,scope=''){
+  const parts=referenceExploreScopeParts(scope);
+  if(!entry||!parts||!REFERENCE_EXPLORE_STAGES.includes(stage))return [];
   let cache=referenceExploreCache.get(entry);
   if(!cache){cache=new Map();referenceExploreCache.set(entry,cache);}
-  const key=JSON.stringify([stage,dish]);
-  if(!cache.has(key))cache.set(key,referenceExplorationOptions(state.entries,entry,stage,dish));
+  const key=JSON.stringify([stage,scope]);
+  if(!cache.has(key))cache.set(key,referenceExplorationOptions(state.entries,entry,stage,...parts));
   return cache.get(key);
 }
-function referenceExploreGroups(entry,selectedStage,dish=''){
+function referenceExploreGroups(entry,selectedStage,scope=''){
   const stages=[...REFERENCE_EXPLORE_STAGES].sort((a,b)=>Number(b===selectedStage)-Number(a===selectedStage));
-  return stages.map(stage=>({stage,choices:referenceExploreChoices(entry,stage,dish)})).filter(group=>group.choices.length);
+  return stages.map(stage=>({stage,choices:referenceExploreChoices(entry,stage,scope)})).filter(group=>group.choices.length);
 }
 function referenceExploreScopeMarkup(entry,available){
-  if(!available)return '';
-  const enabled=referenceExploreGroups(entry,'',available.id).length>0;
-  return `<label class="reference-explore-scope"><span>Review search scope</span><select id="referenceExploreScope" aria-describedby="referenceExploreScopeNote"><option value="">All ${escapeHtml(entry.family)}</option><option value="${escapeAttribute(available.id)}"${enabled?'':' disabled'}>Keep dish</option></select></label>`;
+  if(!available.length)return '';
+  return `<label class="reference-explore-scope"><span>Review search scope</span><select id="referenceExploreScope" aria-describedby="referenceExploreScopeNote"><option value="">All ${escapeHtml(entry.family)}</option>${available.map(option=>`<option value="${escapeAttribute(option.id)}"${referenceExploreGroups(entry,'',option.id).length?'':' disabled'}>${escapeHtml(option.label)}</option>`).join('')}</select></label>`;
 }
-function referenceExploreScopeText(entry,available,dish=''){
-  const text=dish&&available?.id===dish
-    ? 'Search '+entry.family+' independent reviews with recorded pairing suggestions for '+available.name+' at the same stage. Other filters are cleared.'
+function referenceExploreScopeText(entry,available,scope=''){
+  const selected=available.find(option=>option.id===scope);
+  const primary=available[0],both=available[1];
+  const text=selected
+    ? 'Search '+entry.family+' independent reviews with recorded pairing suggestions for '+selected.name+' at the same stage. Other filters are cleared.'+(selected===both?' Shared results are shown first; the main catalog still uses the first dish only.':'')
     : 'Search all '+entry.family+' independent reviews at the same recorded stage, not just current filters.'+
-      (available?(referenceExploreGroups(entry,'',available.id).length?' Selected dish: '+available.name+'.':' No other matching word shortcuts with a pairing for '+available.name+'.'):'');
+      (primary?(referenceExploreGroups(entry,'',primary.id).length?' Selected dish: '+primary.name+'.':' No other matching word shortcuts with a pairing for '+primary.name+'.'):'')+
+      (both?(referenceExploreGroups(entry,'',both.id).length?' Or keep both selected dishes.':' No other exact word shortcuts for both dishes.'):'' );
   return text+' Counts include this profile. Matches are recorded words, not identical tastes or venue-bottle confirmation.';
 }
-function referenceExploreGroupsMarkup(entry,stage,dish=''){
-  const groups=referenceExploreGroups(entry,stage,dish);
-  const dishName=dish?state.food.find(d=>d.id===dish)?.name||'':'';
-  if(!groups.length)return '<p class="service-scope">No exact word shortcuts in this scope. Choose the other scope if available.</p>';
-  return groups.map(({stage,choices})=>`<h4>${escapeHtml(stage)}</h4><div class="palate-exploration__choices">${choices.map(({note,count})=>`<button type="button" data-action="browse-reference-note" data-note="${escapeAttribute(note)}" data-stage="${escapeAttribute(stage)}" data-reference-dish="${escapeAttribute(dish)}" aria-label="${escapeAttribute(note+', '+count+' profiles, '+stage.toLowerCase()+(dishName?', pairing suggestions for '+dishName:''))}"><span>${escapeHtml(note)}</span> <small>${count} profiles</small></button>`).join('')}</div>`).join('');
+function referenceExploreGroupsMarkup(entry,stage,scope=''){
+  const groups=referenceExploreGroups(entry,stage,scope);
+  const dishName=(referenceExploreScopeParts(scope)||[]).map(id=>state.food.find(d=>d.id===id)?.name||'').filter(Boolean).join(' and ');
+  if(!groups.length)return '<p class="service-scope">No exact word shortcuts in this scope. Choose another scope if available.</p>';
+  return groups.map(({stage,choices})=>`<h4>${escapeHtml(stage)}</h4><div class="palate-exploration__choices">${choices.map(({note,count})=>`<button type="button" data-action="browse-reference-note" data-note="${escapeAttribute(note)}" data-stage="${escapeAttribute(stage)}" data-reference-dish="${escapeAttribute(scope)}" aria-label="${escapeAttribute(note+', '+count+' profiles, '+stage.toLowerCase()+(dishName?', pairing suggestions for '+dishName:''))}"><span>${escapeHtml(note)}</span> <small>${count} profiles</small></button>`).join('')}</div>`).join('');
 }
 function referenceExploreMarkup(entry,selectedStage){
   if(studyRound)return '';
-  const available=referenceExploreDish(entry);
-  if(!referenceExploreGroups(entry,selectedStage).length&&(!available||!referenceExploreGroups(entry,selectedStage,available.id).length))return '';
+  const available=referenceExploreScopes(entry);
+  if(!referenceExploreGroups(entry,selectedStage).length&&!available.some(option=>referenceExploreGroups(entry,selectedStage,option.id).length))return '';
   const key=referenceExploreKey(entry);
-  return `<details id="profileAdditionalExplore" class="palate-exploration" data-reference-key="${escapeAttribute(key)}" data-reference-stage="${escapeAttribute(selectedStage||'')}" data-reference-dish="" data-reference-available-dish="${escapeAttribute(available?.id||'')}">
+  return `<details id="profileAdditionalExplore" class="palate-exploration" data-reference-key="${escapeAttribute(key)}" data-reference-stage="${escapeAttribute(selectedStage||'')}" data-reference-dish="" data-reference-available-dish="${escapeAttribute(JSON.stringify(available.map(option=>option.id)))}">
     <summary>Find drinks with matching review notes</summary>
     <div class="reference-explore-scope-control">${referenceExploreScopeMarkup(entry,available)}</div>
     <p class="service-scope" id="referenceExploreScopeNote">${escapeHtml(referenceExploreScopeText(entry,available))}</p>
     <div class="reference-explore-groups">${referenceExploreGroupsMarkup(entry,selectedStage)}</div>
   </details>`;
 }
-function setReferenceExploreDish(details,entry,dish,available=referenceExploreDish(entry)){
-  if(!details||details.dataset.referenceKey!==referenceExploreKey(entry)||dish&&(available?.id!==dish||!referenceExploreGroups(entry,'',dish).length))return false;
-  const changed=details.dataset.referenceDish!==dish, select=details.querySelector('#referenceExploreScope');
-  if(dish&&!select)return false;
-  if(select)select.value=dish;
-  details.dataset.referenceDish=dish;
-  details.querySelector('#referenceExploreScopeNote').textContent=referenceExploreScopeText(entry,available,dish);
-  if(changed)details.querySelector('.reference-explore-groups').innerHTML=referenceExploreGroupsMarkup(entry,details.dataset.referenceStage,dish);
+function setReferenceExploreDish(details,entry,scope,available=referenceExploreScopes(entry)){
+  if(!details||details.dataset.referenceKey!==referenceExploreKey(entry)||scope&&(!available.some(option=>option.id===scope)||!referenceExploreGroups(entry,'',scope).length))return false;
+  const changed=details.dataset.referenceDish!==scope, select=details.querySelector('#referenceExploreScope');
+  if(scope&&!select)return false;
+  if(select)select.value=scope;
+  details.dataset.referenceDish=scope;
+  details.querySelector('#referenceExploreScopeNote').textContent=referenceExploreScopeText(entry,available,scope);
+  if(changed)details.querySelector('.reference-explore-groups').innerHTML=referenceExploreGroupsMarkup(entry,details.dataset.referenceStage,scope);
   return true;
 }
 function clearReferenceExplorePending(details){
@@ -5468,14 +5524,15 @@ function clearReferenceExplorePending(details){
 function restoreReferenceExplorePosition(entry,position){
   const details=elements.profilePanel.querySelector('#profileAdditionalExplore');
   if(!details||details.dataset.referenceKey!==position?.referenceExploreKey)return;
-  const dish=position.referenceExploreDish||'';
-  if(dish&&state.pendingDish===dish&&state.foodUnavailable){
-    // A reload can wait for optional food. Retain the exact requested scope
-    // privately, but do not show it as confirmed until the dish resolves.
-    details.dataset.referencePendingDish=dish;
+  const scope=position.referenceExploreDish||'';
+  const [dish='',second='']=referenceExploreScopeParts(scope)||[];
+  if(dish&&state.pendingDish===dish&&state.foodUnavailable&&
+     (!second||tablePairing?.primary===dish&&tablePairing.second===second&&tablePairing.open&&returnOrigin?.kind==='table-pairing'&&returnOrigin.dish===dish&&returnOrigin.second===second)){
+    // Keep the scope private until all exact listed dishes have resolved.
+    details.dataset.referencePendingDish=scope;
     details.dataset.referencePendingNote=position.referenceExploreNote||'';
     details.dataset.referencePendingStage=position.referenceExploreStage||'';
-  }else if(dish)setReferenceExploreDish(details,entry,dish);
+  }else if(scope)setReferenceExploreDish(details,entry,scope);
   details.open=Boolean(position.referenceExploreOpen||position.referenceExploreNote);
 }
 function refreshReferenceExploreFoodContext(entry){
@@ -5483,7 +5540,7 @@ function refreshReferenceExploreFoodContext(entry){
   const source=elements.profilePanel.querySelector('#profileIndependentTasting');
   if(!source)return;
   let details=source.querySelector('#profileAdditionalExplore');
-  const available=referenceExploreDish(entry);
+  const available=referenceExploreScopes(entry);
   if(!details){
     const markup=referenceExploreMarkup(entry,selectedReviewStage());
     if(markup){source.insertAdjacentHTML('beforeend',markup);details=source.querySelector('#profileAdditionalExplore');}
@@ -5492,12 +5549,13 @@ function refreshReferenceExploreFoodContext(entry){
   if(details.dataset.referenceKey!==referenceExploreKey(entry))return;
   const pending=details.dataset.referencePendingDish||'';
   const current=details.dataset.referenceDish||'';
-  const availableId=available?.id||'';
-  if(details.dataset.referenceAvailableDish!==availableId){
+  const availableIds=available.map(option=>option.id);
+  const availableKey=JSON.stringify(availableIds);
+  if(details.dataset.referenceAvailableDish!==availableKey){
     details.querySelector('.reference-explore-scope-control').innerHTML=referenceExploreScopeMarkup(entry,available);
-    details.dataset.referenceAvailableDish=availableId;
+    details.dataset.referenceAvailableDish=availableKey;
   }
-  const target=(pending===availableId||current===availableId)?availableId:'';
+  const target=availableIds.includes(pending)?pending:availableIds.includes(current)?current:'';
   const restored=setReferenceExploreDish(details,entry,target,available);
   if(!restored)setReferenceExploreDish(details,entry,'',available);
   clearReferenceExplorePending(details);
