@@ -1,0 +1,7 @@
+# Regular main and sandwich menu prices — revisions 591–595
+
+Current exact separate Lunch/Dinner restaurant source lists 21 canonical main and sandwich dishes, 42 placements, 19 differing by daypart. Direct HTTP200 source verified separately at 07:00 and 07:11 UTC. Extend the existing regular dish price map only; preserve current 15 opening dishes exactly, no new UI or stored data. Same explicit daypart lookup, separate source notice, selected dish context, exact route, stale guards and existing special rates. No assumptions of serving size, cut, ingredients, sides, availability, actual prices or promotion eligibility.
+
+- Red test verifies all 36 exact IDs/72 placements, preserving original 15-entry ledger separately and current 21-entry ledger, exact source/status guards. First source test will fail for new missing entries.
+- Test regular Voodoo Smash Burger $15.99/$17.99 vs Happy Hour $9.99 single patty; Tomahawk $125.99/$149.99 versus Thursday $99; regular chicken-and-biscuit $19.99/$24.99 not the two-piece lunch combo; historical dishes unpriced. Exact source, no per-item group price.
+- Add only source verified map entries, increment APP_REVISION595, regenerate hashes. Run related NY/UTC and full test suite; verify exact movement of existing rows, stable count, historical/source guards. Commit safe checkpoint. Wait for verified previous release 590 then publish with updated handoff.
