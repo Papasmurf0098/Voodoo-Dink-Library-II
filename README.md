@@ -6,7 +6,7 @@ A tasting and service reference for Voodoo Bayou, Palm Beach Gardens. 360 stored
 
 ## Current release
 
-685 is verified live; 1,083 CI tests passed in each of America/New_York and UTC, and 88 exact published paths matched. 201 verified independent tasting references (candidates695/700/710 add six Van Winkle, five world whisky and five agave samples) and direct paired original-training field navigation are live. 670 added five independently scoped editorial non-alcoholic dish suggestions (65/67 listed dishes). Recent improvements make two-dish pairing and exact selected-dish pairing evidence accessible with one tap in the same workflow. See [verified handoff](NEXT_SESSION.md) and [release notes](RELEASE_NOTES.md) for actual deployment status.
+710 is verified live: 1,102 CI tests passed in each of America/New_York and UTC; all 91 checked public paths matched the tested files. 217 independent tasting references supplement the 359 distinct profiles. The individual drink review is complete. See [verified handoff](NEXT_SESSION.md) and [release notes](RELEASE_NOTES.md) for deployment evidence; physical iPhone and VoiceOver remain unverified.
 
 ## Find, compare and study
 
@@ -62,3 +62,5 @@ Core files:
 Historical navigation documents archived byte-for-byte through revision 499: [README.md](README_HISTORY_through-499.md) · [NEXT_SESSION.md](NEXT_SESSION_HISTORY_through-499.md) · [BACKLOG.md](BACKLOG_HISTORY_through-499.md) · [METRICS.md](METRICS_HISTORY_through-499.md) · [RELEASE_NOTES.md](RELEASE_NOTES_HISTORY_through-499.md). [Archive manifest](audits/docs-archive-through-499.json). Earlier archives through 383: [README.md](README_HISTORY_through-383.md) · [NEXT_SESSION.md](NEXT_SESSION_HISTORY_through-383.md) · [BACKLOG.md](BACKLOG_HISTORY_through-383.md) · [METRICS.md](METRICS_HISTORY_through-383.md) · [RELEASE_NOTES.md](RELEASE_NOTES_HISTORY_through-383.md). Earlier archive links remain available in each snapshot.
 
 Historical active documents archived byte-for-byte through 635: [README.md](README_HISTORY_through-635.md) · [NEXT_SESSION.md](NEXT_SESSION_HISTORY_through-635.md) · [BACKLOG.md](BACKLOG_HISTORY_through-635.md) · [METRICS.md](METRICS_HISTORY_through-635.md) · [RELEASE_NOTES.md](RELEASE_NOTES_HISTORY_through-635.md). [Manifest](audits/docs-archive-through-635.json).
+
+Exact active documents at verified revision 710: [README.md](README_HISTORY_through-710.md) · [NEXT_SESSION.md](NEXT_SESSION_HISTORY_through-710.md) · [BACKLOG.md](BACKLOG_HISTORY_through-710.md) · [METRICS.md](METRICS_HISTORY_through-710.md) · [RELEASE_NOTES.md](RELEASE_NOTES_HISTORY_through-710.md). [Manifest](audits/docs-archive-through-710.json).
