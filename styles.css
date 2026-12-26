@@ -832,6 +832,10 @@ body { background-color: var(--obsidian); }
 #tableReferenceScopeNote { min-width: 0; overflow-wrap: anywhere; flex-basis: 100%; }
 .table-pairing-results-action { display: inline-flex; min-height: 44px; max-width: 100%; font-size: .875rem; text-align: left; white-space: normal; overflow-wrap: anywhere; }
 #tablePairingResultsJump { margin-top: .375rem; color: var(--gold); }
+.table-drink-picker { display: grid; gap: .25rem; min-width: 0; margin: .5rem 0; }
+.table-drink-picker label { font-size: .875rem; overflow-wrap: anywhere; }
+.table-drink-picker .select-control, .table-drink-picker button { min-height: 44px; min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.table-drink-picker button { justify-self: start; }
 .table-pairing-results { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: 8px; }
 .table-pairing-card { min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 10px; overflow-wrap: anywhere; }
 .table-pairing-card h3 { margin: 0 0 4px; font-size: 1rem; }
