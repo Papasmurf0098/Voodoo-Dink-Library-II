@@ -27,6 +27,17 @@ export function pairingGuidance(entry, pair, {includeReferenceNote=true} = {}) {
   return notes;
 }
 
+// Shared display is an exact-text partition, never an inference that two
+// different cautions are equivalent. Leave nonshared notes in their source order.
+export function splitSharedPairingCautions(first, second) {
+  const firstSet = new Set(first), secondSet = new Set(second);
+  return {
+    shared: [...firstSet].filter(note => secondSet.has(note)),
+    first: first.filter(note => !secondSet.has(note)),
+    second: second.filter(note => !firstSet.has(note)),
+  };
+}
+
 export function profileGuidance(entry) {
   if (!entry.pairings?.restaurant?.length) return '';
   const notes = ['Editorial suggestions, not restaurant endorsements or tested guarantees. Sauce, serving temperature, dilution and personal preference can change the match.'];
