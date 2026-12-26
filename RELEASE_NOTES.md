@@ -2,7 +2,9 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
-**Candidate 799:** Three explicit special-rate practice scopes use exact menu-supported Happy Hour cocktails, Bourbon Bash named cocktail and selected Monday wine bottles. No inferred bottle or per-glass price. Compact price answers preserve distinct rates, conditions and source; direct clues hidden during the round. Full verification pending.
+**Candidate 800:** Practice exact regular dish prices in Find a dish under explicitly selected Lunch, Dinner or Brunch. Separate local study rounds, exact portions/source, no guessed special or add-on price; preserve local lookup and paired-drink context. Full verification pending.
+
+**Verified 799:** Three explicit special-rate practice scopes use exact menu-supported Happy Hour cocktails, Bourbon Bash named cocktail and selected Monday wine bottles. No inferred bottle or per-glass price. Compact price answers preserve distinct rates, conditions and source; direct clues hidden during the round. PR225,1283 CI each zone,121 public files exact; actual double-text Mimosa panel 551.52px shorter, no missing source terms or overflow/short effective targets.
 
 **Verified 798:** Practice exact published drink prices in ten explicit regular menu/Brunch scopes. Dated original price, placement and any stated unit/window after reveal; distinct Bottomless and Daily Special rows. Bounded same-tab rounds, source-guarded checkpoint per scope, no saved answers or current quote. No data changes. PR224, 1277 CI tests each zone, 121 exact public paths. Actual doubled-text Beer/Stella and Brunch distinct rates, source, scan/focus restored and no measured overflow/short targets.
 
