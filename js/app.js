@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 414;
+const APP_REVISION = 419;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -464,6 +464,7 @@ function renderShell() {
             <button type="button" class="text-button" data-action="table-pairing-search-clear" hidden>Clear second-dish search</button>
             <label for="tablePairingSelect">Second dish</label>
             <select id="tablePairingSelect" class="select-control" aria-describedby="tablePairingCount"><option value="">Choose a second dish</option></select>
+            <p id="tablePairingMenuContext" class="table-pairing-note" hidden></p>
             <p id="tablePairingCount" role="status" aria-atomic="true"></p>
             <button type="button" class="text-button" data-action="table-pairing-browse-all" hidden>Show shared · clear drink filters</button>
             <button type="button" class="text-button" data-action="table-pairing-swap" hidden>Swap dishes</button>
@@ -2839,9 +2840,23 @@ function hasExactTablePairing(entry,primary,secondary){
   return Boolean(primary&&secondary&&primary!==secondary&&!entry.duplicateOf&&
     [primary,secondary].every(id=>entry.pairings?.restaurant?.some(p=>p.dishId===id)));
 }
+// Menu labels document the respective retrieved menus, not which dishes
+// can actually be served together. Keep special/date scope exactly as recorded.
+function dishTableOptionLabel(dish,query){
+  const note=dishServiceContextMatch(dish,query);
+  return [dish.name,...new Set([dish.menuSection,dish.service].filter(Boolean)),...(note?['Matched special note: '+note]:[])].join(' · ');
+}
+function tableMenuContextText(primary,secondary,query=''){
+  if(!primary?.service||!secondary?.service)return '';
+  const scope=primary.service===secondary.service
+    ? `Both recorded under ${primary.service}. Confirm current service.`
+    : `${primary.name} · ${primary.service}; ${secondary.name} · ${secondary.service}. Different recorded menu service labels; confirm simultaneous service.`;
+  const note=dishServiceContextMatch(secondary,query);
+  return scope+(note?` Search matches recorded special note: ${note}. Ordinary pairing reasons may not describe its special preparation.`:'');
+}
 function renderTablePairing(results){
   const details=document.querySelector('#tablePairing'),select=document.querySelector('#tablePairingSelect'),count=document.querySelector('#tablePairingCount'),deck=document.querySelector('#tablePairingResults'),more=document.querySelector('[data-action="table-pairing-more"]');
-  const clear=document.querySelector('[data-action="table-pairing-clear"]'),program=document.querySelector('#tablePairingProgram'),recover=document.querySelector('[data-action="table-pairing-browse-all"]');
+  const clear=document.querySelector('[data-action="table-pairing-clear"]'),program=document.querySelector('#tablePairingProgram'),menuContext=document.querySelector('#tablePairingMenuContext'),recover=document.querySelector('[data-action="table-pairing-browse-all"]');
   const field=document.querySelector('#tablePairingSearch'),searchCount=document.querySelector('#tablePairingSearchCount'),searchClear=document.querySelector('[data-action="table-pairing-search-clear"]');
   const hideSearch=()=>{field.disabled=true;searchCount.hidden=true;searchClear.hidden=true;};
   const swap=document.querySelector('[data-action="table-pairing-swap"]');
@@ -2849,7 +2864,7 @@ function renderTablePairing(results){
   recover.hidden=true;delete recover.dataset.primary;delete recover.dataset.secondary;delete recover.dataset.count;
   const resetOptions=()=>{
     if(select.options.length!==1||select.querySelector('optgroup')){const option=document.createElement('option');option.value='';option.textContent='Choose a second dish';select.replaceChildren(option);}
-    delete select.dataset.tableGroups;program.hidden=true;select.setAttribute('aria-describedby','tablePairingCount');
+    delete select.dataset.tableGroups;program.hidden=true;menuContext.hidden=true;menuContext.textContent='';select.setAttribute('aria-describedby','tablePairingCount');
   };
   const primary=state.food.find(d=>d.id===state.dish&&d.status==='listed');
   const reviewedPrimary=primary&&Boolean(facets.dishCounts.get(primary.id));
@@ -2905,11 +2920,11 @@ function renderTablePairing(results){
   searchCount.hidden=false;searchClear.hidden=!query;
   const searchLabel=query.trim()
     ? `${matching.length} matching ${matching.length===1?'dish':'dishes'}${pinned?' · current choice retained':''}`
-    : `${matching.length} available dishes`;
+    : `${matching.length} recorded dishes`;
   if(searchCount.textContent!==searchLabel)searchCount.textContent=searchLabel;
   select.disabled=!matching.length&&!pinned;
   const groupKey=JSON.stringify(optionGroups.map(g=>[g.label,g.dishes.map(d=>d.id)]));
-  const optionLabels=[['','Choose a second dish'],...optionGroups.flatMap(g=>g.dishes.map(d=>[d.id,`${d.name}${d.menuSection?' · '+d.menuSection:d.service==='Brunch'?' · Brunch':''} (${pairsByDish.get(d.id)?.length||0})`]))];
+  const optionLabels=[['','Choose a second dish'],...optionGroups.flatMap(g=>g.dishes.map(d=>[d.id,`${dishTableOptionLabel(d,query)} (${pairsByDish.get(d.id)?.length||0})`]))];
   if(select.dataset.tableGroups!==groupKey){
     const option=id=>{const o=document.createElement('option');o.value=id;return o;};
     const nodes=[option('')];
@@ -2928,7 +2943,9 @@ function renderTablePairing(results){
     const text=grouping+' Confirm current service and portion; reasons for an ordinary dish may describe its regular preparation, not the special.';
     if(program.textContent!==text)program.textContent=text;
   }
-  select.setAttribute('aria-describedby',lunchContext?'tablePairingProgram tablePairingSearchCount tablePairingCount':'tablePairingSearchCount tablePairingCount');
+  const menuText=tableMenuContextText(primary,second,query);
+  menuContext.hidden=!menuText;if(menuContext.textContent!==menuText)menuContext.textContent=menuText;
+  select.setAttribute('aria-describedby',[lunchContext?'tablePairingProgram':'','tablePairingSearchCount',menuText?'tablePairingMenuContext':'','tablePairingCount'].filter(Boolean).join(' '));
   [...select.options].forEach((option,i)=>{if(option.textContent!==optionLabels[i][1])option.textContent=optionLabels[i][1];});
   select.value=tablePairing.second;
   if(second&&facets.dishCounts.get(second.id)){
@@ -4657,17 +4674,18 @@ function tableProfileSecondary(entry){
   if(!primary||!dish)return null;
   const pair=entry.pairings.restaurant.find(p=>p.dishId===dish.id);
   const lunch=exactLunchTablePair(primary,dish);
-  return {dish,pair,lunch};
+  return {primary,dish,pair,lunch};
 }
 function secondaryServicePairingMarkup(entry,summary){
   const context=tableProfileSecondary(entry);
   if(!context)return '';
-  const {dish,pair,lunch}=context;
+  const {primary,dish,pair,lunch}=context;
+  const menuText=tableMenuContextText(primary,dish,tablePairing.query||'');
   const unresolved=/unresolved/i.test(entry.research?.flavorCheck?.status||'');
   const scoped=summary.label.startsWith('Conditional reference')&&Boolean(summary.scope)&&summary.notes.length>0;
   const qualified=Boolean(entry.pairingReview?.conditional||pair.conditional);
   const reason=unresolved&&!(scoped&&qualified)?'Recorded suggestion; confirm the reference first.':(pair.reason||'No specific pairing reason documented.');
-  return `<div class="service-secondary-pairing"><h3>Second dish · ${escapeHtml(dish.name)}</h3><p>${escapeHtml(reason)}</p><small>Editorial suggestion${qualified?' · Confirm reference bottle or recipe':''}.</small>${lunch?'<small>For the ordinary dish, notes may describe its regular preparation, not the special. Confirm current service and portion.</small>':''}${dishMenuContextMarkup(dish)}${dishServiceEvidenceMarkup(dish)}<button type="button" class="text-button service-pairing-jump" data-profile-section="profilePairings" data-profile-pairing="${escapeAttribute(dish.id)}" aria-controls="profilePairings">Read pairing details for ${escapeHtml(dish.name)} ↓</button></div>`;
+  return `<div class="service-secondary-pairing"><h3>Second dish · ${escapeHtml(dish.name)}</h3><p>${escapeHtml(reason)}</p><small>Editorial suggestion${qualified?' · Confirm reference bottle or recipe':''}.</small>${menuText?`<small class="table-pairing-menu-context">${escapeHtml(menuText)}</small>`:''}${lunch?'<small>For the ordinary dish, notes may describe its regular preparation, not the special. Confirm current service and portion.</small>':''}${dishMenuContextMarkup(dish)}${dishServiceEvidenceMarkup(dish)}<button type="button" class="text-button service-pairing-jump" data-profile-section="profilePairings" data-profile-pairing="${escapeAttribute(dish.id)}" aria-controls="profilePairings">Read pairing details for ${escapeHtml(dish.name)} ↓</button></div>`;
 }
 
 function servicePairingMarkup(entry,summary) {

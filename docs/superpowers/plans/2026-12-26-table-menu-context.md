@@ -1,0 +1,23 @@
+# Two-dish menu service context Implementation Plan
+
+**Goal:** Show exact recorded service context before recommending one drink for two dishes.
+**Architecture:** Reuse active menu records and the optional existing table pairing workflow. A small helper generates source-scoped presentation strings from the two validated dish objects; same data flows to the table panel and validated same-entry profile detour. No state or route changes. The existing dishServiceContextMatch helper preserves exact special-note search provenance in the option and selected/profile context.
+**Tech:** static browser JS, jsdom regression tests, existing CSS.
+**Spec:** voodoo-415-audit.md (copy to repo as audit/design with plan).
+**Constraints:** exact existing menu service fields, counts, pairings, group order, history, storage, and prior warnings preserved. Never claim service overlap or availability, infer new hours, hide candidate dishes, or add persistent filter. No external dependencies. Bump APP_REVISION.
+
+### Task 1: visible menu labels and selected pair context
+- [ ] Test new tests/app-table-menu-context.test.mjs using mount('...?dish=voodoo-brunch-burger'), open table summary, option Hanger Steak label includes Lunch / Dinner and ends (3); no-search status “66 recorded dishes”; choose hanger-steak, selected #tablePairingMenuContext visible and includes Voodoo Brunch Burger/Brunch, Hanger Steak/Lunch / Dinner, “Different recorded menu service labels; confirm simultaneous service.” Count remains 3; same three IDs and unchanged route/local storage. Choose same service (Bayou Breakfast Slam) with common label and no different-label warning. Clear hides note. Existing search and pin remain. Verify red.
+- [ ] Implement helper dishTableOptionLabel(dish) returning existing name, distinct menuSection if defined, service if not duplicate. Use exact source strings. helper tableMenuContextText(primary,secondary) returns common or distinct recorded service text only when both valid (no claims of simultaneous stock/service; still confirm whether both served). Insert static <p id=tablePairingMenuContext class=table-pairing-note hidden> after table select before status. Reset hidden and content on collapsed/unavailable/invalid/no selection; link select's aria-describedby only when visible. Preserve all menu group/count semantics, not a new filter.
+- [ ] Run focused test; verify 3 unchanged results and actual counts for equal/unequal labels, dessert label and Thursday/lunch special (both may overlap). Commit.
+
+### Task 2: exact context follows valid profile detour
+- [ ] Test shared result opens first profile via table card and .service-secondary-pairing contains both exact service labels and same note; return .profile-back restores exact select and source context, swap order correct. Same-entry fresh mount from history and profile restores; direct public profile/ordinary nested profile never leaks second-dish context; no changed localStorage or URLs. Missing/unavailable food hides stale note. Test red.
+- [ ] Extend tableProfileSecondary(entry) return with validated primary; use helper inside secondaryServicePairingMarkup (escape text, keep lunch and dish evidence). Do not broaden guard or modify shared links.
+- [ ] Run targeted new + app-table-pairing, app-table-search, app-table-profile tests and all prior lunch source tests (locate actual file names). Test no duplicate visible note if each shares service and avoid redundant menuSection/service. Review before/after actual baseline.
+- [ ] Update docs current release header (currently stale 404), NEXT_SESSION/METRICS/BACKLOG/RELEASE_NOTES actual evidence; preserve exact data; APP_REVISION=419, regenerate hashes; run git diff --check, full sequential NY/UTC, commit recoverable bundle, exact batch tree/remote PR CI Node22/24, merge and verify Pages assets/actual desktop: brunch burger/Hanger Steak exact labels 3 shared, detour/back; 320×568/root32 layout checks, no physical iPhone claim.
+
+### Task 3: retain exact matching special-note scope
+- [x] Reproduced Wednesday search returning the correct oysters but the Hanger-style plain ordinary label lacked the exact matched note. New regression expects Oysters Rockefeller · Lunch / Dinner · Matched special note: Wednesday oyster special (1); shared result remains Santa Margherita, explicit special-preparation caveat appears only while query genuinely matches.
+- [x] Reuse dishServiceContextMatch for each option and selected/validated profile scope. Clear search removes only the note, not the second dish or result. No invented special menu availability.
+- [ ] Verify new and existing table/search/profile/special tests, both full time zones and actual published narrow browser.
