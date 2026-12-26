@@ -1,6 +1,18 @@
 # Voodoo Drink Library II · release notes
 
-## Candidate 410–414 · clear page and offline-cache edition
+## Candidate 415–419 · service-aware table pairing
+
+415: reproduced actual 409 table lookup Brunch Burger + Hanger Steak with “66 available dishes”, bare secondary option, and 3 shared suggestions without distinct menu-service context. Actual dataset has 293 cross-service-label unordered dish pairs with a reviewed shared suggestion, including 185 Brunch vs Lunch / Dinner. No inference about co-service.
+
+416: “recorded dishes” and exact option name, menu section and service scope. Selection makes clear same or differing recorded menu labels, with confirmation of simultaneous service when different. No dish or result filtering or reordered suggestions.
+
+417: same exact menu context follows valid shared profile detour and reload, swap updates correctly; original public profile/invalid history remain private and unaltered. Existing lunch-special and component-specific caveats retained.
+
+418: reuse exact special-note match when searching second dish, distinguish Wednesday oyster note from ordinary Lunch / Dinner and explicitly note the preparation difference. Selection, profile return and clear-search preserve identity and counts.
+
+419: three initial red→green and fourth source-note red→green; 35/35 targeted table, profile, search and named special tests. New case tests Brunch Burger/Hanger Steak 3, same Brunch 1, Thursday prime rib/ribeye 5, and Wednesday oysters 1. Runtime 157e3c589b53e09bc21125e7 hashes44; no catalog, food, tasting, storage or route changes. Full validation pending. Plan docs/superpowers/plans/2026-12-26-table-menu-context.md.
+
+## Verified 410–414 · clear page and offline-cache edition
 
 410: repeated real browser update-ready states demonstrated the need to identify the loaded page, not merely report that an update exists.
 
@@ -10,7 +22,7 @@
 
 413: exact counts remain visible with older or malformed optional metadata; valid different edition is explicitly qualified and mismatch repair hidden in favor of closing all tabs and reopening. Current cache repair and controller-change guards retained.
 
-414: four initial UI regressions and worker missing revision red→green; five UI cases including unavailable catalog and worker check/repair metadata. Critique reproduced hidden fatal-state repair retaining focus; now moves focus to Try again (red→green). Full validation and live check pending. No new requests, data, storage, dependency or external service. Runtime aef31fe0e688c8f932d8b9ba, hashes44. Plan docs/superpowers/plans/2026-12-26-release-identity.md.
+414: four initial UI regressions and worker missing revision red→green; five UI cases including unavailable catalog and worker check/repair metadata. Critique reproduced hidden fatal-state repair retaining focus; now moves focus to Try again (red→green). Full NY/UTC894/894 and CI51871749675 Node22/24 green, [PR136](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/136) exact tree 084cd32daae5049a240628c638364d4e45bd9c19 merged 48ce3e304e65412bb08819c41e118ad66ca5ec83. Pages51872768400 all3 green, 32 public files byte exact. Actual Chrome 320×568 root32, page revision 414 and cache revision 414 build aef31fe0; 19/19 core, food menu verified, 0/25 original PDFs verified on this browser. Footer width/scrollWidth247/247, zero measured overflow or effective short targets; old tab closed/reopened. No physical iPhone verification. No new requests, data, storage, dependency or external service. Runtime aef31fe0e688c8f932d8b9ba, hashes44. Plan docs/superpowers/plans/2026-12-26-release-identity.md.
 
 ## Verified 405–409 · comparison interruption recovery
 
