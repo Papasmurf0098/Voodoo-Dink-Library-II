@@ -28,7 +28,10 @@ test('comparison has one direct additional tasting jump and reciprocal exact foc
  }finally{ui.close();}
 });
 test('compare shows tasting jump only for an exact available reference and counts both slots separately',async()=>{
- const ui=await mount('?drink=aperol');
+ // Aperol has a verified dated independent reference as of round464.
+ // Use another genuinely unreviewed-in-this-corpus primary to retain the
+ // exact one/no-reference behavior rather than asserting stale absence.
+ const ui=await mount('?drink=pimms-no-1-cup');
  try{
   compare(ui,'Campari','campari');
   const jump=ui.$('[data-action="compare-jump-tasting"]');assert.ok(jump);

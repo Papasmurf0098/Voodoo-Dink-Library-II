@@ -1172,14 +1172,19 @@ test('comparison shows separate dated independent tasting sources without substi
     assert.match(rows[4].textContent,/Check bottle label|not established/i);
     input.value='Aperol';input.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
     ui.click('[data-compare-id="aperol"]');
-    assert.match(ui.$('#compareIndependentTasting').textContent,/Aperol.*No additional independent tasting reference in this library/is);
+    assert.match(ui.$('#compareIndependentTasting').textContent,/Aperol.*January 30, 2025.*11% reference sample/is);
+    assert.equal(ui.$('#compareIndependentTasting').querySelectorAll('a').length,2);
+    assert.ok([...ui.$('#compareIndependentTasting').querySelectorAll('a')].some(a=>a.href==='https://www.diffordsguide.com/beer-wine-spirits/70/aperol-aperitivo'));
+    input.value='Amaro Montenegro';input.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    ui.click('[data-compare-id="amaro-montenegro"]');
+    assert.match(ui.$('#compareIndependentTasting').textContent,/Amaro Montenegro.*No additional independent tasting reference in this library/is);
     assert.equal(ui.$('#compareIndependentTasting').querySelectorAll('a').length,1);
   }finally{ui.close();}
-  const none=await mount('?drink=aperol');
+  const none=await mount('?drink=pimms-no-1-cup');
   try{
     none.click('#profileSections > summary');none.click('[data-profile-section="profileCompare"]');
-    const source=none.$('#compareSearch');source.value='Cynar';source.dispatchEvent(new none.win.Event('input',{bubbles:true}));
-    none.click('[data-compare-id="cynar-70-proof"]');
+    const source=none.$('#compareSearch');source.value='Montenegro';source.dispatchEvent(new none.win.Event('input',{bubbles:true}));
+    none.click('[data-compare-id="amaro-montenegro"]');
     assert.equal(none.$('#compareIndependentTasting'),null);
   }finally{none.close();}
 });

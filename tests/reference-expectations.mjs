@@ -1,4 +1,4 @@
-// Independent reference expectations, reviewed snapshot through round 454.
+// Independent reference expectations, reviewed snapshot through round 464.
 // Update this explicit test-only roster when a source-backed reference is added.
 // Never import the production catalog or provenance to compute expected values.
 export const REFERENCE_ROSTER = Object.freeze([
@@ -10,6 +10,7 @@ export const REFERENCE_ROSTER = Object.freeze([
   ["abstract","Wine","Aroma","Finish","Texture / palate"],
   ["amaro-di-angostura","Spirit","Aroma","Finish","Texture / palate"],
   ["amaro-nonino-quintessentia","Spirit","Aroma","Finish","Palate"],
+  ["aperol","Spirit","Aroma","Finish","Palate"],
   ["appleton-estate-12-year-old-rare-casks","Spirit","Aroma","Finish","Texture / palate"],
   ["auchentoshan-12-year","Whiskey","Aroma","Finish","Palate"],
   ["auchentoshan-18-year","Whiskey","Aroma","Finish","Palate"],
@@ -42,6 +43,7 @@ export const REFERENCE_ROSTER = Object.freeze([
   ["corazon-tequila-blanco","Spirit","Aroma","Finish","Palate"],
   ["corona-light","Beer","Texture / palate"],
   ["cruzan-black-strap-rum","Spirit","Aroma","Finish","Texture / palate"],
+  ["cynar-70-proof","Spirit","Aroma","Finish","Texture / palate"],
   ["darioush","Wine","Finish","Texture / palate"],
   ["del-maguey-chichicapa","Spirit","Aroma","Finish","Texture / palate"],
   ["del-maguey-tobala","Spirit","Aroma","Finish","Texture / palate"],
@@ -74,6 +76,8 @@ export const REFERENCE_ROSTER = Object.freeze([
   ["funky-buddha-floridian","Beer","Aroma","Texture / palate"],
   ["funky-buddha-hop-gun","Beer","Aroma","Texture / palate"],
   ["goslings-black-seal-rum","Spirit","Aroma","Finish","Palate"],
+  ["grand-marnier-cordon-rouge","Spirit","Aroma","Finish","Texture / palate"],
+  ["green-chartreuse","Spirit","Aroma","Finish","Palate"],
   ["green-spot","Whiskey","Aroma","Finish","Texture / palate"],
   ["grey-goose-vodka","Spirit","Aroma","Texture / palate"],
   ["hakushu-12-year","Whiskey","Aroma","Finish","Recorded flavor context","Texture / palate"],
@@ -162,6 +166,7 @@ export const REFERENCE_ROSTER = Object.freeze([
   ["wither-hills","Wine","Aroma","Finish","Texture / palate"],
   ["wl-weller-antique-107","Whiskey","Aroma","Finish","Palate"],
   ["woodford-reserve-kentucky-straight-bourbon-whiskey","Whiskey","Aroma","Finish","Texture / palate"],
+  ["yellow-chartreuse","Spirit","Aroma","Finish","Palate"],
   ["yellow-spot-12-year","Whiskey","Aroma","Finish","Texture / palate"],
 ]);
 export const EXPECTED_QUERIES = Object.freeze([
@@ -235,6 +240,7 @@ export const ADDITIVE_REFERENCE_WAVES=Object.freeze([
   [146,["la-fin-du-monde","victory-golden-monkey","funky-buddha-hop-gun","funky-buddha-floridian","abita-andygator"]],
   [151,["opera-prima","silver-oak","mannequin","beeker","barone-fini"]],
   [156,["auchentoshan-12-year","auchentoshan-18-year","hakushu-12-year","nikka-coffey-grain-whisky","laphroaig-10-year"]],
+  [161,["aperol","grand-marnier-cordon-rouge","green-chartreuse","yellow-chartreuse","cynar-70-proof"]],
 ]);
 export function referenceIdsAfterCount(count){
  const index=ADDITIVE_REFERENCE_WAVES.findIndex(([before])=>before===count);

@@ -2431,6 +2431,121 @@ const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
         "line": "Smoke intensifies strongly, then recedes into cinnamon spice."
       }
     ]
+  },
+  "aperol": {
+    "name": "Aperol",
+    "family": "Spirit",
+    "sampleYear": null,
+    "dateLabel": "January 30, 2025 tasting · Aperol Aperitivo, 11% reference sample; batch unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Difford’s Guide",
+    "sourceUrl": "https://www.diffordsguide.com/beer-wine-spirits/70/aperol-aperitivo",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Gentle bittersweet orange zest, soft herbal bitterness, a trace of wood and salinity."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Pink grapefruit, orange peel, herbal strawberry confection and vanilla."
+      },
+      {
+        "stage": "Finish",
+        "line": "Orange and grapefruit with strawberry, ending in a lingering mild herbal bitterness."
+      }
+    ]
+  },
+  "grand-marnier-cordon-rouge": {
+    "name": "Grand Marnier Cordon Rouge",
+    "family": "Spirit",
+    "sampleYear": null,
+    "dateLabel": "November 7, 2024 tasting · Cordon Rouge, 40% reference sample; batch unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Difford’s Guide",
+    "sourceUrl": "https://www.diffordsguide.com/beer-wine-spirits/114/grand-marnier-cordon-rouge",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Silky, juicy bittersweet orange; marmalade, cognac, coffee, vanilla and a little toffee."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Orange zest, delicate spice, dried fruit, leather-like cognac and a violet nuance."
+      },
+      {
+        "stage": "Finish",
+        "line": "Long-lasting bitter-orange preserve character, with a little pepper."
+      }
+    ]
+  },
+  "green-chartreuse": {
+    "name": "Green Chartreuse",
+    "family": "Spirit",
+    "sampleYear": null,
+    "dateLabel": "June 6, 2024 tasting · Green Chartreuse, 55% reference sample; batch unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Difford’s Guide",
+    "sourceUrl": "https://www.diffordsguide.com/beer-wine-spirits/874/chartreuse-verte-green-chartreuse",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Intense herbal mint and anise, with vegetal character, lemon peel, pine and tobacco impressions."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Pronounced herbs, angelica, pine, lime, peppermint, tonka-like sweetness, anise and cocoa."
+      },
+      {
+        "stage": "Finish",
+        "line": "Mint and anise with ginger warmth and black pepper."
+      }
+    ]
+  },
+  "yellow-chartreuse": {
+    "name": "Yellow Chartreuse",
+    "family": "Spirit",
+    "sampleYear": null,
+    "dateLabel": "June 6, 2024 tasting · Yellow Chartreuse, 43% reference sample; batch unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Difford’s Guide",
+    "sourceUrl": "https://www.diffordsguide.com/beer-wine-spirits/875/chartreuse-jaune-yellow-chartreuse-liqueur",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Mellow honeyed sweetness and mint freshness, with root-like herbal notes, citrus and pine."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Mocha, dark cocoa, angelica, spruce, peppermint, anise and tarragon impressions."
+      },
+      {
+        "stage": "Finish",
+        "line": "Peppermint and spearmint, coffee-cocoa character, lime, gentian, anise and pepper spice."
+      }
+    ]
+  },
+  "cynar-70-proof": {
+    "name": "Cynar 70 Proof",
+    "family": "Spirit",
+    "sampleYear": "2024",
+    "dateLabel": "2024 IWSC judged sample · Cynar 70 Proof, 35%, 1,000 mL; tasting date and batch unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "International Wine & Spirit Competition",
+    "sourceUrl": "https://www.iwsc.net/results/detail/152207/cynar-70-proof-liqueur",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Concentrated and velvety; slight sweetness meets tangy herbal character."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Coffee and chicory impressions."
+      },
+      {
+        "stage": "Finish",
+        "line": "A pleasant, distinctly bitter close."
+      }
+    ]
   }
 });
 export function getIndependentTastingReference(entry) {
