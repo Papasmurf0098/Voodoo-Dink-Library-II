@@ -1,0 +1,15 @@
+{
+ "checkedAt":"2026-12-26",
+ "sourceUrl":"https://voodoobayou.com/menu/",
+ "scope":"Exact seven HTML named brunch cocktails across three source headings. Bottomless Brunch section states $18 per person for two drinks and two-hour limit; Daily Specials Brunch heading lists $17.99 for those two without restating unit or duration. Preserve both listings, not a current POS claim. $80 Boujie unit not stated. High Noon bucket is group wording, not an individual Black Cherry listing; no rate applied.",
+ "regular":{
+   "shakeys-cajun-bloody-mary":["Brunch cocktails","$15"],
+   "breakfast-old-fashioned":["Brunch cocktails","$16"],
+   "bellini":["Bubbles","$11"],
+   "aperol-spritz":["Bubbles","$14"],
+   "bottomless-mimosa":["Bottomless","$18 per person"],
+   "endless-bloody-mary":["Bottomless","$18 per person"],
+   "boujie-mimosa":["Bottomless","$80 (unit not restated)"]
+ },
+ "daily":{"heading":"Daily Specials · Brunch Special","price":"$17.99 (unit not restated)","ids":["bottomless-mimosa","endless-bloody-mary"],"window":"Dine-in only; Sat–Sun open–3 PM"}
+}

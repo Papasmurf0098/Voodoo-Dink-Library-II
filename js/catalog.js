@@ -114,6 +114,27 @@ export function getPublishedRegularCocktailPrices(entry){
   });
 }
 
+// The HTML shows different regular and daily-special bottomless
+// listings. Keep exact units and windows as stated, not a chosen price.
+const BRUNCH_PRICE_CHECKED_AT='2026-12-26';
+const BRUNCH_COCKTAIL_PRICES=Object.freeze({
+  'shakeys-cajun-bloody-mary':['Brunch cocktails','$15'],
+  'breakfast-old-fashioned':['Brunch cocktails','$16'],
+  bellini:['Bubbles','$11'],
+  'aperol-spritz':['Bubbles','$14'],
+  'bottomless-mimosa':['Bottomless','$18 per person'],
+  'endless-bloody-mary':['Bottomless','$18 per person'],
+  'boujie-mimosa':['Bottomless','$80 (unit not restated)'],
+});
+const BRUNCH_DAILY_PRICE_IDS=new Set(['bottomless-mimosa','endless-bloody-mary']);
+export function getPublishedBrunchCocktailPrices(entry){
+  if(entry?.family!=='Cocktail'||!getBeverageMenuSections(entry).includes('brunch')||!Object.hasOwn(BRUNCH_COCKTAIL_PRICES,entry.id))return [];
+  const [heading,rate]=BRUNCH_COCKTAIL_PRICES[entry.id];
+  const source={checkedAt:BRUNCH_PRICE_CHECKED_AT,sourceUrl:'https://voodoobayou.com/menu/'};
+  const menu={...source,heading,rate,window:'Sat–Sun open–3 PM'+(heading==='Bottomless'?'; 2-hour limit':'')};
+  return BRUNCH_DAILY_PRICE_IDS.has(entry.id)?[menu,{...source,heading:'Daily Specials · Brunch Special',rate:'$17.99 (unit not restated)',window:'Dine-in only; Sat–Sun open–3 PM'}]:[menu];
+}
+
 // Program wording is an independently sourced service reference, NOT an
 // exact membership. Do not rank these ambiguous versions as special results.
 const programContext=(label,detail,checkedAt=DAILY_BEVERAGE_SPECIAL_CHECKED_AT)=>Object.freeze({label,detail,checkedAt,sourceUrl:'https://voodoobayou.com/menu/'});
