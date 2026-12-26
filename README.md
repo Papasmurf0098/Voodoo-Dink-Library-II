@@ -2,11 +2,11 @@
 
 [Open the live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · iPhone-first, static GitHub Pages · serves locally after the initial verified cache.
 
-A tasting and service reference for Voodoo Bayou, Palm Beach Gardens. 360 stored beverage records (359 distinct profiles), 67 active menu dishes, 833 editorial drink/dish suggestions, and 25 readable original training sheets containing 237 exact transcribed source lines. Menu listings and producer references are educational records, not confirmation of current stock, actual pours, recipes, vintages, or allergy status.
+A tasting and service reference for Voodoo Bayou, Palm Beach Gardens. 360 stored beverage records (359 distinct profiles), 67 active menu dishes, 838 candidate editorial drink/dish suggestions (833 verified through 660), and 25 readable original training sheets containing 237 exact transcribed source lines. Menu listings and producer references are educational records, not confirmation of current stock, actual pours, recipes, vintages, or allergy status.
 
 ## Current release
 
-650 is verified live; 1,060 CI tests passed in each of America/New_York and UTC, and 86 exact published paths matched. Candidate660 brings 201 separate independent references (196 verified through650) and direct navigation to paired original training fields. Recent improvements make two-dish pairing and exact selected-dish pairing evidence accessible with one tap in the same workflow. See [verified handoff](NEXT_SESSION.md) and [release notes](RELEASE_NOTES.md) for actual deployment status.
+660 is verified live; 1,066 CI tests passed in each of America/New_York and UTC, and 87 exact published paths matched. 201 independent tasting references and direct paired original-training field navigation are live. Candidate670 adds five independently scoped editorial non-alcoholic dish suggestions. Recent improvements make two-dish pairing and exact selected-dish pairing evidence accessible with one tap in the same workflow. See [verified handoff](NEXT_SESSION.md) and [release notes](RELEASE_NOTES.md) for actual deployment status.
 
 ## Find, compare and study
 

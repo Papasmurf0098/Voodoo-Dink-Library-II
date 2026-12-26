@@ -5,7 +5,7 @@
   "counts": {
     "records": 360,
     "distinctProfiles": 359,
-    "pairings": 817,
+    "pairings": 838,
     "unpaired": 11,
     "lowConfidenceProfiles": 35,
     "evaluatedRecords": 360,
@@ -4654,8 +4654,8 @@
       "corrections": [
         "Fresh menu corroborates three ingredients; basil is only prior recipe expectation and exact measures remain unresolved. No direct tasting or finished ABV measured."
       ],
-      "pairingCount": 7,
-      "pairingCautionCount": 7,
+      "pairingCount": 8,
+      "pairingCautionCount": 8,
       "openQuestions": [
         "Menu lists strawberry, lemon and honey only; prior supplied PDF records basil and internal measure discrepancies. Served recipe, proportions and texture not verified."
       ]
@@ -4668,8 +4668,8 @@
       "corrections": [
         "Fresh menu confirms torched rosemary; syrup remains only prior supplied recipe evidence and no sensory strength or exact build asserted."
       ],
-      "pairingCount": 11,
-      "pairingCautionCount": 11,
+      "pairingCount": 12,
+      "pairingCautionCount": 12,
       "openQuestions": [
         "Prior supplied PDF ingredient-list and build measures disagree. Menu lists torched rosemary; exact syrup, sweetness and served proportions remain unresolved."
       ]
@@ -4724,8 +4724,8 @@
       "corrections": [
         "Producer confirms the reference flavor/body and no separately documented finish; product label still not inspected."
       ],
-      "pairingCount": 5,
-      "pairingCautionCount": 5,
+      "pairingCount": 6,
+      "pairingCautionCount": 6,
       "openQuestions": [
         "Venue bottle/release and served sample not inspected."
       ]
@@ -4738,8 +4738,8 @@
       "corrections": [
         "Confirms still water and reference mineral character; no numerical composition, health or package claims."
       ],
-      "pairingCount": 12,
-      "pairingCautionCount": 12,
+      "pairingCount": 13,
+      "pairingCautionCount": 13,
       "openQuestions": [
         "Venue bottle/release and served sample not inspected."
       ]
@@ -4752,8 +4752,8 @@
       "corrections": [
         "Confirmed sparkling plain mineral water reference, not citrus soda or flavored sparkling water; no bottle composition amounts."
       ],
-      "pairingCount": 35,
-      "pairingCautionCount": 35,
+      "pairingCount": 36,
+      "pairingCautionCount": 36,
       "openQuestions": [
         "Venue bottle/release and served sample not inspected."
       ]
@@ -5184,5 +5184,21 @@
     "activePairings": 817,
     "ledger": "audits/pairing-expansion-2026-12-25-last-sides.json",
     "scope": "Conditional editorial suggestion based on the cited beverage reference and named regular menu side, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm actual preparation, intensity and beverage. The named side is not a complete ingredient or recipe list."
+  },
+  "pairingExpansion20261226Nonalcoholic": {
+    "checkedAt": "2026-12-26",
+    "baselinePairings": 817,
+    "addedPairings": 16,
+    "activePairings": 833,
+    "ledger": "audits/pairing-expansion-2026-12-26-nonalcoholic.json",
+    "scope": "Conditional editorial suggestion using the named menu beverage or producer reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; the drink category does not establish whether food contains alcohol."
+  },
+  "pairingExpansion20261226RemainingNA": {
+    "checkedAt": "2026-12-26",
+    "baselinePairings": 833,
+    "addedPairings": 5,
+    "activePairings": 838,
+    "ledger": "audits/pairing-expansion-2026-12-26-remaining-na.json",
+    "scope": "Conditional editorial suggestion based on cited product and listed dish; this is not a tested pairing, venue endorsement, current availability confirmation or dietary guarantee. Preparation and personal preferences matter; the beverage designation does not establish whether the dish contains alcohol."
   }
 }

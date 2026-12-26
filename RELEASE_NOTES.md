@@ -2,6 +2,10 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate666–670:** five sourced conditional NA options for previously uncovered dishes; coverage 60→65/67 and total833→838. Preserve unresolved green beans and Rockefeller gaps. Stale historical aggregate corrected to current count, historical ledgers unchanged.
+
+**Verified660:** five independent whiskey references; 201 total; 1,066 tests in each CI timezone, 87 exact published files. Live exact scoped aroma search checked.
+
 **Candidate661–665:** where an active dish has no reviewed non-alcoholic match, clearly show that evidence gap and offer general menu-listed non-alcoholic drinks without a dish pairing claim. The explicit selection resets dish and drink filters; Back recovers the old route. Existing reviewed matches unchanged.
 
 **Candidate656–660:** five additional exact-scope whiskey tasting observations (two historical Old Forester, Mellow Corn, Russell’s Reserve 10, Widow Jane 10). 196→201 independent cards; historical reviews and actual sample date separate from venue bottle. No catalog changes.

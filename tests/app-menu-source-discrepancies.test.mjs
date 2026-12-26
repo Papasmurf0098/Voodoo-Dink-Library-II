@@ -26,7 +26,9 @@ test('all three Benedicts retain source-specific side choices, common options an
  assert.equal(byId.get('roasted-peach-salad').service,'Lunch / Dinner');
  assert.deepEqual(searchDishes(food,'benedict','Brunch').map(x=>x.id).sort(),ids);
  const ledger=read('audits/menu-source-discrepancies-2026-12-26.json');
- assert.equal(ledger.affected,4);assert.equal(ledger.pairingCount,EXPECTED_PAIRING_COUNT);assert.equal(ledger.sources.length,3);
+ // The immutable Dec 26 discrepancy ledger captured 833 active relationships before the later five additions.
+ assert.equal(ledger.affected,4);assert.equal(ledger.pairingCount,833);assert.equal(ledger.sources.length,3);
+ assert.equal(read('data/flavor-audit.json').counts.pairings,EXPECTED_PAIRING_COUNT);
  for(const {id,after} of ledger.records)assert.deepEqual(raw.dishes.find(d=>d.id===id),after);
 });
 test('PDF-only Hushpuppies context never establishes Happy Hour program membership or a new pairing',()=>{

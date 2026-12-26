@@ -23,7 +23,7 @@ test('sixteen previously uncovered dishes expose exactly their new sourced nonal
   assert.ok(found[0].research.flavorCheck.evidenceUrls.includes(pair.editorialReview.drinkSourceUrl));
   assert.match(pair.editorialReview.scope,/not a tested pairing/i);assert.match(pair.editorialReview.scope,/not.*dietary/i);
  }
- assert.equal(dishes.filter(d=>d.status==='listed'&&reviewed(d.id).length).length,60);
+ assert.equal(dishes.filter(d=>d.status==='listed'&&reviewed(d.id).length).length,65);
  assert.deepEqual(reviewed('braised-green-beans'),[]);
 });
 test('new reasons reflect source scope and do not claim dish alcohol status, cooling or unrecorded preparation',()=>{
