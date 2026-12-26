@@ -79,3 +79,6 @@ test('removing the first dish while a local pairing reason is focused restores v
  const ui=await mount(route);try{await choose(ui,'oysters-rockefeller');const row=table(ui,id);activate(row.querySelector(jump));assert.equal(ui.win.document.activeElement,row.querySelector(target));select(ui,'#dishSelect','');assert.equal(ui.$('#tablePairing').hidden,true);assert.equal(ui.win.document.activeElement,ui.$('#resultCount'));assert.equal(row.isConnected,false);
  }finally{ui.close();}
 });
+test('visible question label is included in each accessible name for speech input',async()=>{
+ for(const [url,id,kind] of [[route,'santa-margherita','table'],['?dish=roast-chicken&tasting=1&tastingStage=Additional+palate+%2F+texture','1792-small-batch','example']]){const ui=await mount(url);try{if(kind==='table')await choose(ui,'oysters-rockefeller');else{await until(()=>!ui.$('#dishExamples').hidden);ui.click('#dishExamples summary');}const row=kind==='table'?table(ui,id):example(ui,id);for(const button of [row.querySelector(jump),row.querySelector(back)]){const visible=button.textContent.replace(/[↓↑]/g,'').trim();assert.ok(button.getAttribute('aria-label').includes(visible),visible);} }finally{ui.close();}}
+});

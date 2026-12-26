@@ -3489,8 +3489,8 @@ function pairingReasonNavigation(entry,primary,secondary=null){
   const groupId='pairing-reasons-'+key,jumpId='pairing-reason-jump-'+key;
   const identity=`data-pairing-drink="${escapeAttribute(entry.id)}" data-pairing-primary="${escapeAttribute(primary.id)}" data-pairing-secondary="${escapeAttribute(secondary?.id||'')}"`;
   const scope=[entry.name,primary.name,secondary?.name].filter(Boolean).join(' · ');
-  const label=secondary?'Why these dishes? ↓':'Why this dish? ↓';
-  const top=`<button type="button" id="${escapeAttribute(jumpId)}" class="text-button pairing-reason-action pairing-reason-jump" data-action="pairing-reason-jump" ${identity} aria-controls="${escapeAttribute(groupId)}" aria-label="${escapeAttribute(scope+' · Read pairing reasons')}">${label}</button>`;
+  const label=secondary?'Why these dishes?':'Why this dish?';
+  const top=`<button type="button" id="${escapeAttribute(jumpId)}" class="text-button pairing-reason-action pairing-reason-jump" data-action="pairing-reason-jump" ${identity} aria-controls="${escapeAttribute(groupId)}" aria-label="${escapeAttribute(label+' · '+scope)}">${label} ↓</button>`;
   return {top,wrap:markup=>`<div class="pairing-card-reasons" id="${escapeAttribute(groupId)}" data-pairing-reason-target role="group" tabindex="-1" aria-label="${escapeAttribute(scope+' · Editorial pairing reasons')}">${markup}<button type="button" class="text-button pairing-reason-action pairing-reason-back" data-action="pairing-reason-back" ${identity} aria-controls="${escapeAttribute(jumpId)}" aria-label="${escapeAttribute(entry.name+' · Back to matched evidence')}">Back to matched evidence ↑</button></div>`};
 }
 function navigatePairingReasons(control,forward){
