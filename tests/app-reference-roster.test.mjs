@@ -13,7 +13,7 @@ test('independent reference roster matches every reviewed identity, family and r
   return reference?[[entry.id,entry.family,...new Set(reference.rows.map(r=>r.stage).sort())]]:[];
  }).sort((a,b)=>a[0].localeCompare(b[0]));
  assert.deepEqual(actual,REFERENCE_ROSTER);
- for(const family of ['All','Whiskey','Spirit','Wine','Beer'])for(const stage of ['Additional references','Additional aroma','Additional palate / texture','Additional finish']){
+ for(const family of ['All','Whiskey','Spirit','Wine','Beer','RTD'])for(const stage of ['Additional references','Additional aroma','Additional palate / texture','Additional finish']){
   assert.deepEqual(filterCatalog(entries,{...base,family,tastingStage:stage}).map(e=>e.id).sort(),expectedReferenceIds(stage,family),family+' / '+stage);
  }
 });

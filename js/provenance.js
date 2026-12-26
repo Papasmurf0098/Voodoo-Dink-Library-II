@@ -4881,6 +4881,228 @@ const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
         "line": "A little green character at the end."
       }
     ]
+  },
+  "breckenridge-bourbon-whiskey": {
+    "family": "Whiskey",
+    "name": "Breckenridge Bourbon Whiskey",
+    "sampleYear": "2026",
+    "dateLabel": "August 26, 2026 published review · blend of straight bourbons, 86 proof (43%); complimentary sample disclosed, tasting day and lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Nick Beiter / Breaking Bourbon",
+    "sourceUrl": "https://www.breakingbourbon.com/review/breckenridge-bourbon-2026",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Light mouthfeel, honeyed pear and vanilla sweetness with caramel and an astringent oak edge."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Pear and caramel with honey and warm spice."
+      },
+      {
+        "stage": "Finish",
+        "line": "Brief, with marshmallow toast, honey and baking spice."
+      }
+    ]
+  },
+  "russells-reserve-single-barrel-bourbon": {
+    "family": "Whiskey",
+    "name": "Russell's Reserve Single Barrel Bourbon",
+    "sampleYear": "2023",
+    "dateLabel": "April 28, 2023 published comparison · early 2023 standard non-private single barrel, 110 proof (55%); tasted neat after resting in a Glencairn, barrel and age unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Rare Bird 101",
+    "sourceUrl": "https://rarebird101.com/2023/04/28/russells-reserve-bourbon-comparison/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Buttery toffee, vanilla, honey and confectionery sweetness against savory citrus and charred wood."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Apple butter, caramel, oak sweetness, scorched lemon peel and herbal baking spice."
+      },
+      {
+        "stage": "Finish",
+        "line": "Moderately long; brown sugar and caramel, oak char, leather, orange zest and a trace of cola."
+      }
+    ]
+  },
+  "akashi-white-oak-blended-whisky": {
+    "family": "Whiskey",
+    "name": "Akashi White Oak Blended Whisky",
+    "sampleYear": "2018",
+    "dateLabel": "December 11, 2018 Advent calendar tasting entry · standard White Oak Akashi blended whisky, 40%; exact lot unstated, not other Akashi expressions",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Wes / ModernThirst",
+    "sourceUrl": "https://modernthirst.com/2018/12/01/japanese-whisky-advent-calendar-2018-updated-daily/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Thin texture; tart apple peel, dark caramel and pepper."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Fresh apple juice with honey, cinnamon and tropical fruit."
+      },
+      {
+        "stage": "Finish",
+        "line": "Short, with caramel and a little oak."
+      }
+    ]
+  },
+  "iron-smoke-straight-bourbon-whiskey": {
+    "family": "Whiskey",
+    "name": "Iron Smoke Straight Bourbon Whiskey",
+    "sampleYear": "2019",
+    "dateLabel": "2019 historical blind panel entry · Iron Smoke straight bourbon, 88 proof (44%), not the 80-proof reference; tasting day and lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "The Fifty Best blind tasting panel",
+    "sourceUrl": "https://thefiftybest.com/spirits_archive/best_bourbon_2019_pt_1/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Creamy, buttery impression with butterscotch, orange, tea, walnut and peppery clove."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Roasted peanut, grain, apple, tea, tobacco and smoke."
+      },
+      {
+        "stage": "Finish",
+        "line": "Maple sweetness with lavender, mint, cinnamon and smoky, drying oak."
+      }
+    ]
+  },
+  "james-e-pepper-1776-bourbon": {
+    "family": "Whiskey",
+    "name": "James E. Pepper 1776 Bourbon",
+    "sampleYear": "2018",
+    "dateLabel": "July 16, 2018 published review · straight bourbon, 100 proof (50%), purchased bottle; neat observations only, lot and tasting day unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "The Scotch Noob",
+    "sourceUrl": "https://scotchnoob.com/2018/07/16/james-e-pepper-1776-bourbon/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Medium body, hot and tannic at first; dark chocolate, cherry, walnut and resin."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Restrained scent of chocolate fudge, cherry liqueur and resinous wood polish."
+      },
+      {
+        "stage": "Finish",
+        "line": "Medium length with dusty cocoa and drying barrel tannins."
+      }
+    ]
+  },
+  "old-charter-oak-chinkapin-oak": {
+    "family": "Whiskey",
+    "name": "Old Charter Oak Chinkapin Oak",
+    "sampleYear": "2021",
+    "dateLabel": "April 9, 2021 published comparison · 2020 Chinkapin release, nine years, 93 proof (46.5%); purchased bottle, tasted in Glencairn glasses a few days after opening",
+    "sourceName": "Mark J / The Right Spirit",
+    "sourceUrl": "https://the-right-spirit.com/2021/04/09/comparison-old-charter-chinkapin-oak-eagle-rare-store-pick/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Lightly syrupy with wood spice, oak, chocolate, caramel and deep baked-cherry notes."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Reserved cherry, dark caramel, black pepper, cocoa-like and bay-leaf-like herbal notes."
+      },
+      {
+        "stage": "Finish",
+        "line": "A cooling tingle with faint woody spice, cherry and caramel."
+      }
+    ],
+    "checkedAt": "2026-12-26"
+  },
+  "widow-jane-oak-apple-wood-aged-rye": {
+    "family": "Whiskey",
+    "name": "Widow Jane Oak & Apple Wood Aged Rye",
+    "sampleYear": "2022",
+    "dateLabel": "March 1, 2022 blind Buying Guide issue · Oak & Apple Wood Aged rye, 45.5% (91 proof), 750 mL; lot and tasting day unstated; not later 93-proof Apple Wood Rye",
+    "sourceName": "Kara Newman / Wine Enthusiast",
+    "sourceUrl": "https://www.wineenthusiast.com/buying-guide/widow-jane-oak-apple-wood-aged-rye/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Brisk and drying, with chamomile, brown sugar and a soft leather note."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Maple sweetness and vanilla."
+      },
+      {
+        "stage": "Finish",
+        "line": "Lemon zest and black pepper."
+      }
+    ],
+    "checkedAt": "2026-12-26"
+  },
+  "slaughter-house-american-whiskey": {
+    "family": "Whiskey",
+    "name": "Slaughter House American Whiskey",
+    "sampleYear": "2016",
+    "dateLabel": "January 11, 2016 published tasting · 88 proof (44%), wine-barrel-finished American whiskey; tasting day and batch unstated",
+    "sourceName": "Christian / Fine Tobacco Club",
+    "sourceUrl": "https://finetobaccoclub.com/2016/01/11/whiskey-review-slaughter-house-american-whiskey/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Weighty mouthfeel; marmalade, honey, vanilla and candied fruit with warm spice."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Strong vanilla with baking spices."
+      },
+      {
+        "stage": "Finish",
+        "line": "Lingering toast and butterscotch, vanilla and spice."
+      }
+    ],
+    "checkedAt": "2026-12-26"
+  },
+  "straight-edge-bourbon": {
+    "family": "Whiskey",
+    "name": "Straight Edge Bourbon",
+    "sampleYear": "2015",
+    "dateLabel": "February 6, 2015 published launch-era tasting · 84 proof (42%) bourbon finished in Mercury Head Cabernet barrels; review with Nick Weisenborn, batch and tasting day unstated",
+    "sourceName": "Tom Fischer / BourbonBlog",
+    "sourceUrl": "https://bourbonblog.com/2015/02/06/straight-edge-bourbon-review/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Silky, balanced texture with dried fruit, campfire smoke, milk chocolate and a wine-cask character."
+      }
+    ],
+    "checkedAt": "2026-12-26"
+  },
+  "high-noon-black-cherry": {
+    "family": "RTD",
+    "name": "High Noon Black Cherry Vodka Seltzer",
+    "sampleYear": "2022",
+    "dateLabel": "September 8, 2022 published Tailgate Pack tasting · Black Cherry vodka soda, 4.5%; lot and tasting day unstated, not cranberry or another pack flavor",
+    "sourceName": "Jeff Ellingson / Best Tasting Spirits",
+    "sourceUrl": "https://www.besttastingspirits.com/review-high-noon-tailgate-pack/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Sweet dried cherry gives way to juicy tart fruit and sparkling-water foam."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Tart black cherry with a sweet-corn impression."
+      },
+      {
+        "stage": "Finish",
+        "line": "Tangy cherry candy with a faint corn-vodka character."
+      }
+    ],
+    "checkedAt": "2026-12-26"
   }
 });
 export function getIndependentTastingReference(entry) {
