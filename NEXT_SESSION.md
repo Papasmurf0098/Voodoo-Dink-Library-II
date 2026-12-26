@@ -34,7 +34,7 @@ Six distinct samples added, separate from primary producer / critic records: Geo
 
 ## Candidate 764–769
 
-Six independently dated samples: Four Roses OBSV, Booker’s Springfield 2024-01, Heaven Hill 2023 second edition straight corn whiskey, Glenlivet 14 Cognac blind review with dilution scoped, Jefferson’s Ocean Voyage 12 and Rock Hill Farms 2017 (food-altered observations excluded). [Evidence ledger](audits/independent-whiskey-764-2026-12-26.json). Candidate 259 total (128 Whiskey, 88 Spirit, 33 Wine, 10 Beer); 238 aroma, 255 palate/texture, 218 finish. Prior 253 objects and primary catalog/food unchanged. Exact stage and scope regression coverage; full verification pending.
+Six independently dated samples: Four Roses OBSV, Booker’s Springfield 2024-01, Heaven Hill 2023 second edition straight corn whiskey, Glenlivet 14 Cognac blind review with dilution scoped, Jefferson’s Ocean Voyage 12 and Rock Hill Farms 2017 (food-altered observations excluded). [Evidence ledger](audits/independent-whiskey-764-2026-12-26.json). Candidate 259 total (128 Whiskey, 88 Spirit, 33 Wine, 10 Beer); 238 aroma, 255 palate/texture, 218 finish. Prior 253 objects and primary catalog/food unchanged. Exact stage and scope regression coverage; first CI exposed an older cohort test incorrectly asserting Glenlivet 14 must never receive a separate reference. Preserve its exclusion from the 12/18 BTI panel sources and positively pin the new separate Cognac blind review, 40% sample and diluted finish. Updated test only, not production data. Full verification pending.
 
 ## Verified 745–746
 
