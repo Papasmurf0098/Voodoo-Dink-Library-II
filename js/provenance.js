@@ -4333,6 +4333,144 @@ const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
         "line": "Brisk and drying, with baking spices and a little herbal character."
       }
     ]
+  },
+  "george-t-stagg": {
+    "family": "Whiskey",
+    "name": "George T. Stagg",
+    "sampleYear": "2024",
+    "dateLabel": "November 6, 2024 published review · November 2024 release, 15 years 2 months, 136.1 proof; company-provided sample, tasting day unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Nick Beiter / Breaking Bourbon",
+    "sourceUrl": "https://www.breakingbourbon.com/review/george-t-stagg-2024",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Full-bodied, with caramel and tobacco over leather and charred oak; cherry and stone fruit, cinnamon, allspice and a nutty undertone."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Cherry cola and black raspberry with pear, cinnamon and allspice."
+      },
+      {
+        "stage": "Finish",
+        "line": "Spice and warmth linger alongside charred wood, drying cherry and baking chocolate."
+      }
+    ]
+  },
+  "stagg-formerly-stagg-jr": {
+    "family": "Whiskey",
+    "name": "Stagg (formerly Stagg Jr.)",
+    "sampleYear": "2024",
+    "dateLabel": "October 9, 2024 published review · Summer 2024 Batch 24A, 127.6 proof, no age statement; company-provided sample, tasting day unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Eric Hasman / Breaking Bourbon",
+    "sourceUrl": "https://breakingbourbon.com/review/stagg-bourbon-batch-24a",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Dense, velvety mouthfeel with tart cherry and plum; dark chocolate, molasses, leather and charred oak."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Ripe cherry and raspberry, cigar box, aged leather, cocoa and grape."
+      },
+      {
+        "stage": "Finish",
+        "line": "Long, tannic oak and prune with burnt caramel, pepper and substantial warmth."
+      }
+    ]
+  },
+  "old-fitzgerald-9-year-bottled-in-bond": {
+    "family": "Whiskey",
+    "name": "Old Fitzgerald 9 Year Bottled-in-Bond",
+    "sampleYear": "2025",
+    "dateLabel": "June 9, 2025 published review · Spring 2025 edition, May release, 9 years, 100 proof; company-provided sample, tasting day unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Eric Hasman / Breaking Bourbon",
+    "sourceUrl": "https://www.breakingbourbon.com/review/old-fitzgerald-bottled-in-bond-spring-2025-edition",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Sweet butterscotch and spiced apple pie with vanilla, caramel, honeyed roasted nut impressions and oak."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Peach and raspberry, candy corn, honeyed graham crackers and baking spice."
+      },
+      {
+        "stage": "Finish",
+        "line": "Drying, toasted wood and white pepper with cinnamon, vanilla and barrel char."
+      }
+    ]
+  },
+  "old-fitzgerald-bottled-in-bond-19-year": {
+    "family": "Whiskey",
+    "name": "Old Fitzgerald Bottled-in-Bond 19 Year",
+    "sampleYear": "2022",
+    "dateLabel": "December 2022 tasting note · Fall 2022 edition, 19 years, 50%, distilled fall 2003; exact day and sample provision unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "WhiskyCast",
+    "sourceUrl": "https://whiskycast.com/ratings/old-fitzgerald-bottled-in-bond-fall-2022-release/",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Honey and brown sugar with cinnamon, vanilla, black pepper, orchard fruit and dried flowers."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Leather, tobacco and orchard fruit with a brown sugar impression."
+      },
+      {
+        "stage": "Finish",
+        "line": "Dry, lengthy spice with a hint of baking chocolate."
+      }
+    ]
+  },
+  "tx-straight-bourbon": {
+    "family": "Whiskey",
+    "name": "TX Straight Bourbon",
+    "sampleYear": "2019",
+    "dateLabel": "June 7, 2019 published review · standard TX Texas Straight Bourbon, 90 proof, no age statement; Firestone & Robertson provided sample, tasting day and lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Jordan Moskal / Breaking Bourbon",
+    "sourceUrl": "https://www.breakingbourbon.com/review/tx-texas-straight-bourbon",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Light mouthfeel; soft pecan pie and brown butter impressions, baking spices, subtle vanilla and pepper."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Corn leads, then banana, pecan pie, maple candy, vanilla and oak."
+      },
+      {
+        "stage": "Finish",
+        "line": "Brief sweetness gives way to pepper and oak that persist for a long time."
+      }
+    ]
+  },
+  "the-sexton": {
+    "family": "Whiskey",
+    "name": "The Sexton",
+    "sampleYear": "2019",
+    "dateLabel": "March 1, 2019 blind review issue · The Sexton Single Malt Irish Whiskey, 40%, 750 mL; tasting day and lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Kara Newman / Wine Enthusiast Buying Guide",
+    "sourceUrl": "https://www.wineenthusiast.com/buying-guide/the-sexton-single-malt-irish-whiskey/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Smooth, led by oak, with a bourbon-like character."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Honey and vanilla with baked pear."
+      },
+      {
+        "stage": "Finish",
+        "line": "Honey lasts, with nutmeg, clove and a little lemon peel."
+      }
+    ]
   }
 });
 export function getIndependentTastingReference(entry) {
