@@ -1,0 +1,130 @@
+{
+  "checkedAt": "2026-12-26",
+  "source": "Five distinct firsthand Breaking Bourbon review samples; all disclosed as supplied by respective companies.",
+  "scope": "Review publication date is not tasting date. Named historical single barrels and batch releases only; no current venue bottle, lot, proof, pricing or recipe inference. Source sensory notes paraphrased. H-40 is bourbon, not H-04 rye; E.H. Taylor Batch 14 not the 100-proof Antique Collection bottling; Baker’s single barrel not discontinued small batch.",
+  "baselineTotal": 217,
+  "added": 5,
+  "total": 222,
+  "samples": [
+    {
+      "id": "blantons-gold-edition",
+      "family": "Whiskey",
+      "name": "Blanton's Gold Edition",
+      "sampleYear": "2015",
+      "dateLabel": "2015-11-12 review · UK 700 mL Barrel 118, Warehouse H, Rick 20, bottle 176; 103 proof; dump date printed 11-12-12; tasting day unstated",
+      "checkedAt": "2026-12-26",
+      "sourceName": "Jordan Moskal / Breaking Bourbon (company-provided review sample)",
+      "sourceUrl": "https://breakingbourbon.com/review/blantons-gold-edition",
+      "rows": [
+        {
+          "stage": "Palate",
+          "line": "Relatively dry, with toffee, hints of vanilla and honey, tobacco, dried fruit and pepper building toward the end."
+        },
+        {
+          "stage": "Aroma",
+          "line": "Hay and citrus with raisin-like dried fruit; slight alcohol scent."
+        },
+        {
+          "stage": "Finish",
+          "line": "Lingering spicy warmth, dry wood, leather, honey and rye character."
+        }
+      ]
+    },
+    {
+      "id": "bakers-7-year-single-barrel-bourbon",
+      "family": "Whiskey",
+      "name": "Baker's 7 Year Single Barrel Bourbon",
+      "sampleYear": "2020",
+      "dateLabel": "2020-10-20 review · 8 years 6 months, 107 proof; barreled January 2011, warehouse CL-D, serial 000185706; tasting day unstated",
+      "checkedAt": "2026-12-26",
+      "sourceName": "Jordan Moskal / Breaking Bourbon (company-provided review sample)",
+      "sourceUrl": "https://breakingbourbon.com/review/bakers-bourbon-7-year-single-barrel",
+      "rows": [
+        {
+          "stage": "Palate",
+          "line": "Caramel with a burnt edge, vanilla and green peppercorn, followed by rye spice and a little syrupy sweetness."
+        },
+        {
+          "stage": "Aroma",
+          "line": "Dominant nut aroma with baking spice, caramel and vanilla underneath."
+        },
+        {
+          "stage": "Finish",
+          "line": "Medium-length close of nuts, dry oak and a brief vanilla note; warming heat."
+        }
+      ]
+    },
+    {
+      "id": "henry-mckenna-single-barrel-bottled-in-bond-10-year",
+      "family": "Whiskey",
+      "name": "Henry McKenna Single Barrel Bottled-in-Bond 10 Year",
+      "sampleYear": "2025",
+      "dateLabel": "2025-01-24 review · barrel 16219, filled December 11, 2013; 10 years, 100 proof; tasting day unstated",
+      "checkedAt": "2026-12-26",
+      "sourceName": "Nick Beiter / Breaking Bourbon (company-provided review sample)",
+      "sourceUrl": "https://www.breakingbourbon.com/review/henry-mckenna-10-year-single-barrel-bottled-in-bond-bourbon",
+      "rows": [
+        {
+          "stage": "Palate",
+          "line": "Vanilla, caramel and oak in balance, with caramelized sugar, graham cracker and gradually rising rye spice."
+        },
+        {
+          "stage": "Aroma",
+          "line": "Caramel and vanilla over mature oak, with a touch of cinnamon; restrained intensity."
+        },
+        {
+          "stage": "Finish",
+          "line": "Rye spice gently recedes into honey, brown sugar, tobacco, leather and oak."
+        }
+      ]
+    },
+    {
+      "id": "elijah-craig-barrel-proof",
+      "family": "Whiskey",
+      "name": "Elijah Craig Barrel Proof",
+      "sampleYear": "2026",
+      "dateLabel": "2026-12-04 review · November 2026 release H-40, 124.4 proof, 12 years 8 months; tasting day unstated",
+      "checkedAt": "2026-12-26",
+      "sourceName": "Eric Hasman / Breaking Bourbon (company-provided review sample)",
+      "sourceUrl": "https://www.breakingbourbon.com/review/elijah-craig-barrel-proof-bourbon-batch-h-40",
+      "rows": [
+        {
+          "stage": "Palate",
+          "line": "Stewed apple and cinnamon with roasted caramel, nutmeg, black cherry and sweet charred oak."
+        },
+        {
+          "stage": "Aroma",
+          "line": "Prominent brown sugar, then caramel, dark fruit, barrel char, molasses and clove."
+        },
+        {
+          "stage": "Finish",
+          "line": "Dark fruit and cherry give way to cocoa, molasses and gingerbread, with pepper and a lingering dry oak edge."
+        }
+      ]
+    },
+    {
+      "id": "colonel-eh-taylor-jr-barrel-proof",
+      "family": "Whiskey",
+      "name": "Colonel E.H. Taylor, Jr. Barrel Proof",
+      "sampleYear": "2025",
+      "dateLabel": "2026-05-14 review · fall 2025 release Batch 14, 127.2 proof; exact age and tasting day unstated",
+      "checkedAt": "2026-12-26",
+      "sourceName": "Eric Hasman / Breaking Bourbon (company-provided review sample)",
+      "sourceUrl": "https://breakingbourbon.com/review/e-h-taylor-barrel-proof-bourbon-127-2-proof-batch-14",
+      "rows": [
+        {
+          "stage": "Palate",
+          "line": "Cherry and fruitcake accompanied by blackberry, cinnamon and tea-like spice."
+        },
+        {
+          "stage": "Aroma",
+          "line": "Seasoned wood and cedar, a root-beer impression, red grape, creamy vanilla, tobacco and coffee."
+        },
+        {
+          "stage": "Finish",
+          "line": "Brandy-like chocolate and stone fruit (apricot, peach), then charred oak, leather and light clove spice."
+        }
+      ]
+    }
+  ]
+}
