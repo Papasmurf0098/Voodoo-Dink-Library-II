@@ -759,7 +759,8 @@ body { background-color: var(--obsidian); }
 
 .result-bar { flex-wrap: wrap; }
 .study-answer .training-build-note { color: var(--gold); }
-.study-answer > a { display: inline-flex; min-height: 44px; align-items: center; color: var(--green); }
+.study-answer > a, .study-side-choices .training-source-link { display: inline-flex; min-height: 44px; align-items: center; color: var(--green); max-width: 100%; overflow-wrap: anywhere; }
+.study-side-choices > div { border-top: 1px solid var(--line); padding-block: .75rem; }
 
 .card-training-match { padding: 10px 0; color: var(--muted); overflow-wrap: anywhere; font-size: .8125rem; line-height: 1.45; }
 .card-training-match > strong { color: var(--gold); display: block; }
