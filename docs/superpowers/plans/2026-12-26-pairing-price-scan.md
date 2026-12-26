@@ -1,0 +1,12 @@
+# Exact published prices beside pairing suggestions
+Goal: let a server see the same recorded menu price directly beside the suggested drink for the table, instead of leaving the relevant pairing reasons and scrolling to the main catalog.
+
+Measured baseline: actual 791 CSS320×568/root32 Beer family, BBQ Shrimp + Frenchmen Fried Oysters. Stella is the only reviewed shared profile. Existing opt-in displays "$7 each · Published regular · Drafts" and dated source in main deck, but no rate in the 2,209.67px shared card.
+
+Design: one local shared price button where exact current shared entries have a selected regular scan scope. It operates the existing transient opt-in, so local and main controls stay in sync. Existing explicit menu section program rates appear with the same source qualification; Brunch conflicting printed rates and charging units stay separate. No new price data, inference, availability, service overlap, or charging-unit claim. Use one scope-specific renderer and the same source notice builder for main and pairing cards. Attached price-only DOM nodes preserve existing tasting/source disclosures and identities, even across toggles, paging, sorting and Back; strip only the ephemeral annotation while comparing identical cards. Synthetic larger dish-example and shared rosters test behavior beyond the current production subset. Do not add rates to unscoped separate NA options.
+
+- [x] Red tests for Stella current shared scope, local and main toggle, exact program vs regular, Brunch two rates, pending-query stale control.
+- [x] Implement shared exact count, local scope guard, unique rate/source descriptions, shared renderer and local dating/eligibility context. Explicit scope only, no new persistent key or URL.
+- [x] Additional tests for sorting/readable source preview recovery, direct inspection and Back, synthetic eight+ priced dish examples, 9 shared cards with append; unscoped NA unchanged.
+- [ ] Full immutable baseline and exact final checks, protected data/mirror equality and release hashes. Exact Git tree, draft CI, merge after both passing, verify Pages and published files.
+- [ ] Actual CSS320×568/root32: Stella shared card shows same $7 Drafts rate and local dated source after one local toggle, main scan state agrees, both pairing reasons/identity preserved, toggle off removes price and notice; verify no overflow or short targets and exact return. No physical iPhone claim.
