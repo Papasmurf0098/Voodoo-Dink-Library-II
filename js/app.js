@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 660;
+const APP_REVISION = 665;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -1292,6 +1292,20 @@ function handleClick(event) {
       // Commit pending words to the previous history entry, not the new filter.
       settlePendingSearch();
       Object.assign(state,FILTER_DEFAULTS,{dish:state.dish,dishLegacy:state.dishLegacy,scope:'all',savedGroup:'',pendingDish:'',menu:'listed',strengthScope:'menu-nonalcoholic',visible:PAGE_STEP});
+      const changed=location.pathname+location.search!==routeUrl(location.pathname,state);
+      syncUrl({push:changed});renderAll();focusSearchResults();
+    }
+  } else if (action === 'dish-browse-menu-nonalcoholic') {
+    const detail=document.querySelector('#selectedDish');
+    const dish=state.food.find(item=>item.id===state.dish);
+    if(!state.selectedId&&!studyRound&&!state.foodUnavailable&&!state.pendingDish&&!detail.hidden&&
+      dish?.status==='listed'&&detail.contains(actionTarget)&&
+      actionTarget===detail.querySelector('[data-action="dish-browse-menu-nonalcoholic"]')&&
+      actionTarget.dataset.dish===dish.id&&dishNonalcoholicCount(dish.id)===0&&menuNonalcoholicCount()>0){
+      // This explicitly leaves the dish; general beverages are not matches.
+      // Commit any pending search to the old history entry so Back restores it.
+      settlePendingSearch();
+      Object.assign(state,FILTER_DEFAULTS,{scope:'all',savedGroup:'',pendingDish:'',menu:'listed',strengthScope:'menu-nonalcoholic',visible:PAGE_STEP});
       const changed=location.pathname+location.search!==routeUrl(location.pathname,state);
       syncUrl({push:changed});renderAll();focusSearchResults();
     }
@@ -3083,10 +3097,17 @@ function dishNonalcoholicCount(id) {
   return state.entries.filter(entry=>!entry.duplicateOf&&entry.menu?.status==='listed'&&
     strengthScope(entry.strength)==='menu-nonalcoholic'&&entry.pairings?.restaurant?.some(pair=>pair.dishId===id)).length;
 }
+function menuNonalcoholicCount() {
+  return state.entries.filter(entry=>!entry.duplicateOf&&entry.menu?.status==='listed'&&strengthScope(entry.strength)==='menu-nonalcoholic').length;
+}
 function dishNonalcoholicMarkup(dish) {
   if(dish.status!=='listed'||state.foodUnavailable)return '';
   const count=dishNonalcoholicCount(dish.id);
-  return count?`<div class="dish-nonalcoholic-shortcut"><button type="button" class="text-button dish-nonalcoholic-action" data-action="dish-menu-nonalcoholic" data-dish="${escapeAttribute(dish.id)}" aria-describedby="dish-nonalcoholic-scope" aria-label="Non-alcoholic (${count}) · show options">Non-alcoholic (${count})</button><small id="dish-nonalcoholic-scope">Menu-listed · clears other drink filters</small></div>`:'';
+  if(!count){
+    const general=menuNonalcoholicCount();
+    return general?`<div class="dish-nonalcoholic-shortcut"><button type="button" class="text-button dish-nonalcoholic-action" data-action="dish-browse-menu-nonalcoholic" data-dish="${escapeAttribute(dish.id)}" aria-describedby="dish-nonalcoholic-gap-scope">Browse non-alcoholic (${general})</button><small id="dish-nonalcoholic-gap-scope">No reviewed non-alcoholic pairing for this dish. Browse menu-listed drinks; clears dish and drink filters.</small></div>`:'';
+  }
+  return `<div class="dish-nonalcoholic-shortcut"><button type="button" class="text-button dish-nonalcoholic-action" data-action="dish-menu-nonalcoholic" data-dish="${escapeAttribute(dish.id)}" aria-describedby="dish-nonalcoholic-scope" aria-label="Non-alcoholic (${count}) · show options">Non-alcoholic (${count})</button><small id="dish-nonalcoholic-scope">Menu-listed · clears other drink filters</small></div>`;
 }
 function dishSuggestionCount(id) {
   const count = facets.dishCounts.get(id) || 0;

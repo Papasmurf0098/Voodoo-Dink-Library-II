@@ -3,6 +3,7 @@
 | Metric | Verified result / measurement type |
 |---|---|
 | Catalog | 359 distinct / 360 stored; all individually reviewed, including 265 spirits. |
+| NA evidence-gap recovery | Candidate665 explicitly handles 7/67 listed dishes with no reviewed non-alcoholic match and permits separate general menu browse, without adding or claiming a match. |
 | Food | 67 listed /70 stored; 833 reviewed editorial relationships;60/67 with listed nonalcoholic suggestion. |
 | Independent reviews | 201 candidate (85 Whiskey/76 Spirit/30 Wine/10 Beer), stages187 aroma/199 palate-texture/173 finish;196 verified through650. |
 | Original builds | 25 exact training sheets /237 recorded lines. |
