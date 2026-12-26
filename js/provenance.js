@@ -4881,6 +4881,121 @@ const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
         "line": "A little green character at the end."
       }
     ]
+  },
+  "breckenridge-bourbon-whiskey": {
+    "family": "Whiskey",
+    "name": "Breckenridge Bourbon Whiskey",
+    "sampleYear": "2026",
+    "dateLabel": "August 26, 2026 published review · blend of straight bourbons, 86 proof (43%); complimentary sample disclosed, tasting day and lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Nick Beiter / Breaking Bourbon",
+    "sourceUrl": "https://www.breakingbourbon.com/review/breckenridge-bourbon-2026",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Light mouthfeel, honeyed pear and vanilla sweetness with caramel and an astringent oak edge."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Pear and caramel with honey and warm spice."
+      },
+      {
+        "stage": "Finish",
+        "line": "Brief, with marshmallow toast, honey and baking spice."
+      }
+    ]
+  },
+  "russells-reserve-single-barrel-bourbon": {
+    "family": "Whiskey",
+    "name": "Russell's Reserve Single Barrel Bourbon",
+    "sampleYear": "2023",
+    "dateLabel": "April 28, 2023 published comparison · early 2023 standard non-private single barrel, 110 proof (55%); tasted neat after resting in a Glencairn, barrel and age unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Rare Bird 101",
+    "sourceUrl": "https://rarebird101.com/2023/04/28/russells-reserve-bourbon-comparison/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Buttery toffee, vanilla, honey and confectionery sweetness against savory citrus and charred wood."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Apple butter, caramel, oak sweetness, scorched lemon peel and herbal baking spice."
+      },
+      {
+        "stage": "Finish",
+        "line": "Moderately long; brown sugar and caramel, oak char, leather, orange zest and a trace of cola."
+      }
+    ]
+  },
+  "akashi-white-oak-blended-whisky": {
+    "family": "Whiskey",
+    "name": "Akashi White Oak Blended Whisky",
+    "sampleYear": "2018",
+    "dateLabel": "December 11, 2018 Advent calendar tasting entry · standard White Oak Akashi blended whisky, 40%; exact lot unstated, not other Akashi expressions",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Wes / ModernThirst",
+    "sourceUrl": "https://modernthirst.com/2018/12/01/japanese-whisky-advent-calendar-2018-updated-daily/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Thin texture; tart apple peel, dark caramel and pepper."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Fresh apple juice with honey, cinnamon and tropical fruit."
+      },
+      {
+        "stage": "Finish",
+        "line": "Short, with caramel and a little oak."
+      }
+    ]
+  },
+  "iron-smoke-straight-bourbon-whiskey": {
+    "family": "Whiskey",
+    "name": "Iron Smoke Straight Bourbon Whiskey",
+    "sampleYear": "2019",
+    "dateLabel": "2019 historical blind panel entry · Iron Smoke straight bourbon, 88 proof (44%), not the 80-proof reference; tasting day and lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "The Fifty Best blind tasting panel",
+    "sourceUrl": "https://thefiftybest.com/spirits_archive/best_bourbon_2019_pt_1/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Creamy, buttery impression with butterscotch, orange, tea, walnut and peppery clove."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Roasted peanut, grain, apple, tea, tobacco and smoke."
+      },
+      {
+        "stage": "Finish",
+        "line": "Maple sweetness with lavender, mint, cinnamon and smoky, drying oak."
+      }
+    ]
+  },
+  "james-e-pepper-1776-bourbon": {
+    "family": "Whiskey",
+    "name": "James E. Pepper 1776 Bourbon",
+    "sampleYear": "2018",
+    "dateLabel": "July 16, 2018 published review · straight bourbon, 100 proof (50%), purchased bottle; neat observations only, lot and tasting day unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "The Scotch Noob",
+    "sourceUrl": "https://scotchnoob.com/2018/07/16/james-e-pepper-1776-bourbon/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Medium body, hot and tannic at first; dark chocolate, cherry, walnut and resin."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Restrained scent of chocolate fudge, cherry liqueur and resinous wood polish."
+      },
+      {
+        "stage": "Finish",
+        "line": "Medium length with dusty cocoa and drying barrel tannins."
+      }
+    ]
   }
 });
 export function getIndependentTastingReference(entry) {

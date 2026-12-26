@@ -2,7 +2,9 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
-**Candidate 802:** Practice exact published dish special rates in Happy Hour and its named subsections, Fat Tuesday, Wild Oyster Wednesday, Prime Rib Thursday and one standard You Pick 2 combination. Conditions/portion, distinct sources and separate same-tab rounds retained. Never infer per-item combo prices or current eligibility. Full verification pending.
+**Candidate 803:** Five exact independent whiskey tasting references: Breckenridge 2026, Russell’s Reserve standard non-private early 2023, Akashi White Oak blended 2018, historical Iron Smoke 2019 88 proof and purchased James E. Pepper 1776 2018 100 proof. 271→276, no venue strength changes. Testing and deployment pending.
+
+**Verified 802:** Practice exact published dish special rates in Happy Hour and its named subsections, Fat Tuesday, Wild Oyster Wednesday, Prime Rib Thursday and one standard You Pick 2 combination. Conditions/portion, distinct sources and separate same-tab rounds retained. Never infer per-item combo prices or current eligibility. PR228, 1,308 CI tests in each timezone, 122 exact public paths. Actual CSS320×568/root32 verified separate oyster, Fat Tuesday, prime rib and combination conditions; zero measured layout issues or effective short targets.
 
 **Verified 801:** Local dish search refreshes only the exact dish-price practice pool, not all drink filters or other study controls. Exact same result counts, source guards and checkpoints. Two synthetic runs showed median processing time 49.38/40.95→12.99/13.67ms with matching-only off; 38.84/38.47→15.65/13.81ms on. No claim of measured phone speed. PR227,1297 CI each zone,122 exact public paths incl benchmark script; actual narrow Raw Oysters local search and active Stella practice preserved independently, both exact resumes.
 

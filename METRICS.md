@@ -2,9 +2,10 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
+| 802 release | 1,308 tests each zone, 44 exact hashes; 122/122 public paths. 38 special dish cards; 154 dish and 75 beverage cards. Actual desktop 320×568/root32 on combo: zero measured issues/effective short targets. |
 | Catalog | 359 distinct / 360 stored; individually reviewed, including 265 spirits. |
 | Food | 67 listed /70 stored; 838 editorial pairing links; 65/67 listed with reviewed NA suggestion. |
-| Independent sources | 271 (138 Whiskey,89 Spirit,34 Wine,10 Beer); 250 aroma/267 palate-texture/229 finish; prior 265 objects unchanged. |
+| Independent sources | 271 live (138 Whiskey,89 Spirit,34 Wine,10 Beer); 250 aroma/267 palate-texture/229 finish; candidate 803 276 (143 Whiskey), 255 aroma/272 palate-texture/234 finish. Prior 271 objects unchanged. |
 | Original builds | 25 sheets, 237 exact transcribed lines. |
 | 705 separate NA table options | Simulated Chrome CSS320×568/root32 exact one-dish inspection and return retained original two dishes and open choice; 1099 CI tests each timezone, 90 exact public paths. |
 | 690 long pairing comparison | S.Pellegrino 36 names, 775 original name characters; default brief 105 characters with 3 examples and exact count, all 36 available on disclosure. Acqua Panna 13 names. 1089 tests in each zone, 88 public paths. |
