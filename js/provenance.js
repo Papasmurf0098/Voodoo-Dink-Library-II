@@ -2317,6 +2317,121 @@ const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
       }
     ]
   },
+  "auchentoshan-12-year": {
+    "name": "Auchentoshan 12 Year",
+    "family": "Whiskey",
+    "sampleYear": "2026",
+    "dateLabel": "2026 IWSC judged sample · Double Cask 12 Year, 40%, 700 mL; tasting date and batch unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "International Wine & Spirit Competition",
+    "sourceUrl": "https://iwsc.net/results/detail/171615/double-cask-12-yo-single-malt-scotch-whisky",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Sweetness offset by a suggestion of olive brine."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Incense-like scent, roasted hazelnut and Turkish delight impression."
+      },
+      {
+        "stage": "Finish",
+        "line": "Subtle wood smoke and savory nuances."
+      }
+    ]
+  },
+  "auchentoshan-18-year": {
+    "name": "Auchentoshan 18 Year",
+    "family": "Whiskey",
+    "sampleYear": "2024",
+    "dateLabel": "2024 IWSC judged sample · 18 Year, 43%, 750 mL; tasting date and batch unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "International Wine & Spirit Competition",
+    "sourceUrl": "https://www.iwsc.net/results/detail/149828/auchentoshan-18yo-single-malt-scotch-whisky",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Fruity character edged with a little bitterness."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Ginger cake and pencil-wood shavings."
+      },
+      {
+        "stage": "Finish",
+        "line": "Vanilla and tobacco with lime and orange-blossom character."
+      }
+    ]
+  },
+  "hakushu-12-year": {
+    "name": "Hakushu 12 Year",
+    "family": "Whiskey",
+    "sampleYear": "2026",
+    "dateLabel": "2026 IWSC judged sample · Hakushu 12 Year, 43%, 750 mL; tasting date and batch unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "International Wine & Spirit Competition",
+    "sourceUrl": "https://iwsc.net/results/detail/173991/hakushu-12-yo-single-malt-whisky",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Soft and rounded, with caramel wafers and lemon candy."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Buttered toast and tangy-sweet apple."
+      },
+      {
+        "stage": "Recorded flavor context",
+        "line": "Grassy oak character and layered structure; not assigned to an individual stage."
+      },
+      {
+        "stage": "Finish",
+        "line": "Clean, lingering close."
+      }
+    ]
+  },
+  "nikka-coffey-grain-whisky": {
+    "name": "Nikka Coffey Grain Whisky",
+    "family": "Whiskey",
+    "sampleYear": "2025",
+    "dateLabel": "2025 IWSC judged sample · Coffey Grain, 45%, 700 mL; tasting date and batch unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "International Wine & Spirit Competition",
+    "sourceUrl": "https://iwsc.net/results/detail/161917/coffey-grain-whisky",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Rich, smooth mouthfeel with a sweet, fresh coconut impression."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Caramelized custard and fruit sweets."
+      }
+    ]
+  },
+  "laphroaig-10-year": {
+    "name": "Laphroaig 10 Year",
+    "family": "Whiskey",
+    "sampleYear": null,
+    "dateLabel": "February 2026 review · original 10 Year, 43% reference; precise tasting date and batch unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "The Whiskey Reviewer · Richard Thomas",
+    "sourceUrl": "https://whiskeyreviewer.com/2026/02/laphroaig-10-year-old-scotch-review-020526/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Silky; honey, caramel and salt give way to drying oak, cardamom, pepper and moderate smoke."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Pear and clove, with a little ash and saline dry wood."
+      },
+      {
+        "stage": "Finish",
+        "line": "Smoke intensifies strongly, then recedes into cinnamon spice."
+      }
+    ]
+  }
 });
 export function getIndependentTastingReference(entry) {
   if(!entry||entry.duplicateOf||!Object.hasOwn(INDEPENDENT_TASTING_REFERENCES,entry.id))return null;

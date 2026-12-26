@@ -1,8 +1,14 @@
 # Voodoo Drink Library II · release notes
 
-## Candidate 445–449 · one-tap nonalcoholic pairing lookup
+## Candidate 450–454 · five exact world-whisky samples
 
-Candidate 445–449: selected dish offers an optional counted menu-listed non-alcoholic shortcut, using exact current dish and existing listed/strength filters. Explicitly clears other drink filters only on demand; result focus, exact Back history (including pending query), disclosure and Saved data retained. 60/67 listed dishes have options (max6); no new data, route or ABV claims. Focused4/4 including exact Redfish single option and mixed mocktail/still water. Runtime110b27f6d0458d05fffa22df hashes44; full NY/UTC/CI/Pages pending. [Plan](docs/superpowers/plans/2026-12-26-dish-nonalcoholic-shortcut.md).
+Candidate 450–454: five exact named world-whisky additional samples (Auchentoshan12 Double Cask, Auchentoshan18, Hakushu12, Nikka Coffey Grain and standard 43% Laphroaig10); four judged IWSC references, one independent first-hand February2026 review. All 156 previous references exact, all catalog/food/audit fields unchanged. 161 independent references: Whiskey60/Spirit61/Wine30/Beer10, aroma147/palate160/finish133. No tasting or venue proof claimed. Focused7/7 and additive checkpoint/practice29/29, including 156-reference checkpoint extending exactly once. Runtime e7ee4618dd2bd6bdb7e1f809 hashes44, complete NY/UTC/CI/Pages pending. [Ledger](audits/independent-world-whisky-2026-12-26.json). [Plan](docs/superpowers/plans/2026-12-26-world-whisky-evidence.md).
+
+449 verified live PR143 main bfe806daa8f45a25001bad26f0217d2516ab00fe tree5bf67a4ceaa213d8d9ce8af49ab3d84aa20a0e4d; final NY/UTC927/927 CI51882592322 Node22/24 green; Pages51883591076 all3 green and33 exact public files. Actual Chrome320×568/root32 Page449 Étouffée Wine1→one explicit tap gives water+mocktail (Acqua Panna and Vicki Vallencourt)2; result focus, browser Back restores Wine1. No measured overflow or effective short targets. Button width183px/height319.7px/font28px at doubled text; tall label remains a measured usability opportunity. Not a physical phone or VoiceOver.
+
+## Verified 445–449 · one-tap nonalcoholic pairing lookup
+
+Verified 445–449: selected dish offers an optional counted menu-listed non-alcoholic shortcut, using exact current dish and existing listed/strength filters. Explicitly clears other drink filters only on demand; result focus, exact Back history (including pending query), disclosure and Saved data retained. 60/67 listed dishes have options (max6); no new data, route or ABV claims. Focused4/4 including exact Redfish single option and mixed mocktail/still water. Runtime110b27f6d0458d05fffa22df hashes44; full NY/UTC/CI/Pages pending. [Plan](docs/superpowers/plans/2026-12-26-dish-nonalcoholic-shortcut.md).
 
 444 verified live PR142 main d9e2bfab18f7b99ca3438b8a9c2620bb2434d430 tree3499ec59921a41153c2b4bbf3a9bcc1ea39135c8; final NY/UTC923/923, CI51881255631 Node22/24 green; Pages51882298413 all3 green and33 exact published files including new ledger. Actual Chrome320×568/root32 Page444 Redfish Mocktail1 (Vicki Vallencourt), shared Creole Mustard Salmon1, study Reveal both exact reasons and both date-scoped evidence labels, one common caution; zero measured overflow/effective short targets. Desktop simulated viewport, not physical phone/VoiceOver.
 
