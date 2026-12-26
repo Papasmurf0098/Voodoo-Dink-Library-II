@@ -3489,6 +3489,93 @@ const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
         "line": "A dry-leaning close with walnut, oak and dark raspberry."
       }
     ]
+  },
+  "nikka-miyagikyo-single-malt": {
+    "family": "Whiskey",
+    "name": "Nikka Miyagikyo Single Malt",
+    "sampleYear": "2024",
+    "dateLabel": "2024 Singapore masterclass · updated January 30, 2025; 45%, 70cl reference; sample batch/day unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Tina Gellie / Decanter",
+    "sourceUrl": "https://www.decanter.com/wine-reviews-tastings/nikka-whisky-masterclass-dfwe-singapore-2024-543429/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Oily texture with banana-fudge richness, raisin, chocolate spice and smoked almonds."
+      }
+    ]
+  },
+  "nikka-yoichi-single-malt": {
+    "family": "Whiskey",
+    "name": "Nikka Yoichi Single Malt",
+    "sampleYear": "2024",
+    "dateLabel": "2024 Singapore masterclass · updated January 30, 2025; 45%, 70cl reference; sample batch/day unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Tina Gellie / Decanter",
+    "sourceUrl": "https://www.decanter.com/wine-reviews-tastings/nikka-whisky-masterclass-dfwe-singapore-2024-543429/",
+    "rows": [
+      {
+        "stage": "Recorded flavor context",
+        "line": "Fresh saline impression with gentle peat, ripe pear and sweet citrus; smooth, balanced smoky style."
+      }
+    ]
+  },
+  "nikka-taketsuru-pure-malt": {
+    "family": "Whiskey",
+    "name": "Nikka Taketsuru Pure Malt",
+    "sampleYear": "2024",
+    "dateLabel": "2024 Singapore masterclass · updated January 30, 2025; 43%, 70cl reference; sample batch/day unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Tina Gellie / Decanter",
+    "sourceUrl": "https://www.decanter.com/wine-reviews-tastings/nikka-whisky-masterclass-dfwe-singapore-2024-543429/",
+    "rows": [
+      {
+        "stage": "Recorded flavor context",
+        "line": "Fruit-led character and deep caramel richness with spice."
+      }
+    ]
+  },
+  "hibiki-21-year": {
+    "family": "Whiskey",
+    "name": "Hibiki 21 Year",
+    "sampleYear": null,
+    "dateLabel": "March 1, 2016 issue · historical blind Buying Guide review, 43%, 750 ml; tasting day and batch unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Kara Newman / Wine Enthusiast",
+    "sourceUrl": "https://www.wineenthusiast.com/buying-guide/hibiki-21-years-old/",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Custardy caramel and apricot impressions, with dry oak, tobacco leaf and a trace of peat smoke."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Dried apricot with a crème brûlée-like sweetness."
+      }
+    ]
+  },
+  "oban-14-year": {
+    "family": "Whiskey",
+    "name": "Oban 14 Year",
+    "sampleYear": "2014",
+    "dateLabel": "2014 IWSC judged sample · 14 Year Old; tasting date, proof and lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "International Wine & Spirit Competition",
+    "sourceUrl": "https://www.iwsc.net/results/detail/54786/oban-14-yo-single-malt-scotch-whisky",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Apricot and tangerine lead, with lemon nuance and integrated oak."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Sherry-like fruit and a thread of smoke, opening into floral scents."
+      },
+      {
+        "stage": "Finish",
+        "line": "Sherry and smoke linger."
+      }
+    ]
   }
 });
 export function getIndependentTastingReference(entry) {

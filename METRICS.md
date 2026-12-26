@@ -9,7 +9,7 @@
 | Pairing service scope | Candidate680 shows dated exact labels for 11 Brunch, 2 weekday lunch specials, 1 Thursday special, 5 dessert dish records on matching suggestions; ordinary Lunch/Dinner unchanged. Option labels and same DOM/focus recover from optional menu failure. |
 | Long drink pairing overview | Live660 S.Pellegrino had 810-character summary (35 names) and 35 full cards /11,122 text characters in simulated320×568/root32. Candidate675 retains 36 cards after candidate670 data, first three examples and exact count, direct picker/return, unit verified compact summary <250 chars. |
 | Food | 67 listed /70 stored; 838 verified editorial relationships;65/67 verified with listed nonalcoholic suggestion. |
-| Independent reviews | 201 verified (85 Whiskey/76 Spirit/30 Wine/10 Beer), stages187 aroma/199 palate-texture/173 finish. Candidate695 adds six Whiskey records (207 total; 91 Whiskey; 193 aroma/205 palate-texture/179 finish). |
+| Independent reviews | 201 verified (85 Whiskey/76 Spirit/30 Wine/10 Beer), stages187 aroma/199 palate-texture/173 finish. Candidate695 adds six Whiskey records (207 total; 91 Whiskey; 193 aroma/205 palate-texture/179 finish). Candidate700 adds five Whiskey references (212 total; 96 Whiskey; 195 aroma/208 palate-texture/180 finish), two records with flavor context only. |
 | Original builds | 25 exact training sheets /237 recorded lines. |
 | Regular food prices | 53/53 lunch/dinner dishes106 placements,10/11 Brunch mains10 placements; Watermelon Salad intentionally unpriced as side choice. |
 | Optional drink scan | 4 regular cocktail sections, 5 explicit beverage families25 prices, Brunch7 profiles9 rates. Distinct source/units, no default card price. |

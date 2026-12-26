@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate696–700:** five exact world whisky references from the 2024 Nikka masterclass, 2016 Hibiki 21 blind issue and 2014 Oban 14 judged sample. Preserve unstaged Yoichi/Taketsuru contexts instead of making up stages; 207→212 supplemental references.
+
 **Candidate691–695:** six historical Van Winkle references from a 2018 comparative tasting, exact separate release years and open-bottle contexts; no primary flavor, strength, price or menu changes. 201→207 supplemental references.
 
 **Candidate686–690:** compact long comparison pairing rosters, exact service scope in comparison, bounded per-column disclosure/reload recovery and focus during delayed menu repair. No catalog or storage changes.

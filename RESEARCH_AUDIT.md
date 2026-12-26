@@ -1,5 +1,9 @@
 # Current audit status · December 26, 2026
 
+## Candidate696–700 · five world whisky reference samples
+
+[Tina Gellie / Decanter, 2024 masterclass (updated January 30, 2025)](https://www.decanter.com/wine-reviews-tastings/nikka-whisky-masterclass-dfwe-singapore-2024-543429/) provides the standard Miyagikyo, Yoichi and Taketsuru expressions. Recorded flavor context is not reassigned as a staged palate for Yoichi or Taketsuru. [Kara Newman / Wine Enthusiast, March 1, 2016 issue](https://www.wineenthusiast.com/buying-guide/hibiki-21-years-old/) has exact Hibiki 21 blind historical aroma and palate only. [IWSC 2014 Oban 14 result](https://www.iwsc.net/results/detail/54786/oban-14-yo-single-malt-scotch-whisky) has distinct stages but no reported proof. [Exact sample ledger](audits/independent-world-696-2026-12-26.json). No current venue sample, strength or inventory assertion.
+
 ## Candidate691–695 · historical Van Winkle comparison
 
 [Eric Hasman, Breaking Bourbon, November 22, 2018](https://breakingbourbon.com/article/tasting-pappy-does-it-live-up-to-the-hype) documents six individual release years and bottle conditions in a firsthand nonblind comparison. Each exact release remains separate; the article is not a current bottle, strength or blind-test verification. Short paraphrased sensory impressions are stored only in supplemental review rows. [Exact source ledger](audits/independent-van-winkle-691-2026-12-26.json). All six original primary profiles, venue menu and source records remain unmodified.

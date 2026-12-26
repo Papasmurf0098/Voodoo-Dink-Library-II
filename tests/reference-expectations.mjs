@@ -1,4 +1,4 @@
-// Independent reference expectations, reviewed snapshot through round 695.
+// Independent reference expectations, reviewed snapshot through round 700.
 // Update this explicit test-only roster when a source-backed reference is added.
 // Never import the production catalog or provenance to compute expected values.
 export const REFERENCE_ROSTER = Object.freeze([
@@ -94,6 +94,7 @@ export const REFERENCE_ROSTER = Object.freeze([
   ["hakushu-12-year","Whiskey","Aroma","Finish","Recorded flavor context","Texture / palate"],
   ["heaven-hill-bottled-in-bond-7-year","Whiskey","Aroma","Finish","Texture / palate"],
   ["hendricks-gin","Spirit","Palate"],
+  ["hibiki-21-year","Whiskey","Aroma","Palate"],
   ["high-west-american-prairie","Whiskey","Aroma","Finish","Recorded flavor context"],
   ["high-west-campfire","Whiskey","Aroma","Finish","Palate"],
   ["high-west-double-rye","Whiskey","Aroma","Finish","Palate"],
@@ -131,6 +132,10 @@ export const REFERENCE_ROSTER = Object.freeze([
   ["monkey-47-schwarzwald-dry-gin","Spirit","Aroma","Finish","Texture / palate"],
   ["monkey-shoulder","Whiskey","Aroma","Finish","Palate"],
   ["nikka-coffey-grain-whisky","Whiskey","Aroma","Texture / palate"],
+  ["nikka-miyagikyo-single-malt","Whiskey","Texture / palate"],
+  ["nikka-taketsuru-pure-malt","Whiskey","Recorded flavor context"],
+  ["nikka-yoichi-single-malt","Whiskey","Recorded flavor context"],
+  ["oban-14-year","Whiskey","Aroma","Finish","Palate"],
   ["old-forester-1870-original-batch","Whiskey","Aroma","Finish","Texture / palate"],
   ["old-forester-1897-bottled-in-bond","Whiskey","Aroma","Finish","Texture / palate"],
   ["old-forester-1910-old-fine-whisky","Whiskey","Aroma","Finish","Palate"],
@@ -216,10 +221,10 @@ export const EXPECTED_QUERIES = Object.freeze([
   ["medium body","All","Additional references",["appleton-estate-12-year-old-rare-casks","aviation-american-gin","bacardi-superior-rum","beefeater-london-dry-gin","belle-meade-sour-mash-straight-bourbon-whiskey","casamigos-anejo","casamigos-mezcal-joven","casamigos-reposado","chivas-regal-12-year","chopin-potato-vodka","empress-1908-indigo-gin","espolon-blanco","evan-williams-1783-small-batch","fernet-branca","few-straight-bourbon","funky-buddha-floridian","jack-daniels-single-barrel-select","jameson-caskmates-ipa-edition","jim-beam-black","kim-crawford","larceny-small-batch","makers-mark-46","pikesville-straight-rye","planteray-3-stars","rabbit-hole-cavehill-bourbon","redbreast-12-year","redbreast-15-year","ron-zacapa-no-23","sagamore-spirit-double-oak-rye","sagamore-spirit-rye-whiskey","santa-margherita","santa-teresa-1796","taittinger","the-glenlivet-12-year","the-glenlivet-18-year","tullamore-dew-original","whistlepig-10-year","whistlepig-15-year-estate-oak-rye","widow-jane-10-year","widow-jane-lucky-thirteen","yellow-spot-12-year"]],
   ["light body","All","Additional references",["bacardi-superior-rum","espolon-blanco","old-forester-1870-original-batch","planteray-3-stars"]],
   ["full body","Whiskey","Additional references",["1792-small-batch","belle-meade-sour-mash-straight-bourbon-whiskey","bernheim-original-wheat-whiskey","elijah-craig-small-batch","elijah-craig-straight-rye","evan-williams-black-label","evan-williams-bottled-in-bond-100-proof","few-straight-bourbon","heaven-hill-bottled-in-bond-7-year","jameson-black-barrel","jameson-caskmates-ipa-edition","jameson-caskmates-stout-edition","jim-beam-black","larceny-small-batch","makers-mark-46","michters-us1-single-barrel-straight-rye","rabbit-hole-cavehill-bourbon","redbreast-12-year","rittenhouse-rye-bottled-in-bond","russells-reserve-10-year-old-bourbon","sagamore-spirit-double-oak-rye","sagamore-spirit-rye-whiskey","the-glenlivet-12-year","the-glenlivet-18-year","whistlepig-10-year","whistlepig-15-year-estate-oak-rye","whistlepig-piggyback-6-year-rye","widow-jane-10-year","widow-jane-decadence","widow-jane-lucky-thirteen","yellow-spot-12-year"]],
-  ["smoke","All","Additional references",["auchentoshan-12-year","compass-box-peat-monster","del-maguey-tobala","high-west-campfire","lagavulin-16-year","laphroaig-10-year","makers-mark-46","redbreast-12-year","sagamore-spirit-rye-whiskey","st-george-terroir-gin"]],
-  ["smoke","All","Additional aroma",["compass-box-peat-monster","del-maguey-tobala","high-west-campfire","redbreast-12-year","st-george-terroir-gin"]],
-  ["smoke","All","Additional palate / texture",["high-west-campfire","lagavulin-16-year","laphroaig-10-year"]],
-  ["smoke","All","Additional finish",["auchentoshan-12-year","compass-box-peat-monster","laphroaig-10-year","makers-mark-46","sagamore-spirit-rye-whiskey"]],
+  ["smoke","All","Additional references",["auchentoshan-12-year","compass-box-peat-monster","del-maguey-tobala","hibiki-21-year","high-west-campfire","lagavulin-16-year","laphroaig-10-year","makers-mark-46","nikka-miyagikyo-single-malt","oban-14-year","redbreast-12-year","sagamore-spirit-rye-whiskey","st-george-terroir-gin"]],
+  ["smoke","All","Additional aroma",["compass-box-peat-monster","del-maguey-tobala","high-west-campfire","oban-14-year","redbreast-12-year","st-george-terroir-gin"]],
+  ["smoke","All","Additional palate / texture",["hibiki-21-year","high-west-campfire","lagavulin-16-year","laphroaig-10-year","nikka-miyagikyo-single-malt"]],
+  ["smoke","All","Additional finish",["auchentoshan-12-year","compass-box-peat-monster","laphroaig-10-year","makers-mark-46","oban-14-year","sagamore-spirit-rye-whiskey"]],
   ["cinnamon","All","Additional references",["amaro-di-angostura","belle-glos-clark-telephone","belle-meade-sour-mash-straight-bourbon-whiskey","captain-morgan-original-spiced-rum","casamigos-reposado","chalk-hill","don-julio-1942","don-julio-reposado","fortaleza-anejo","fortaleza-blanco","fortaleza-reposado","four-roses-small-batch","heaven-hill-bottled-in-bond-7-year","high-west-american-prairie","high-west-campfire","high-west-double-rye","high-west-rendezvous-rye","jim-beam-black","knob-creek-rye","laphroaig-10-year","makers-mark","old-forester-1870-original-batch","pappy-van-winkle-family-reserve-15-year","pappy-van-winkle-family-reserve-20-year","pikesville-straight-rye","planteray-original-dark","redbreast-12-year","rittenhouse-rye-bottled-in-bond","sazerac-18-year-rye","sipsmith-london-dry-gin","tapatio-reposado","the-glenlivet-18-year","thomas-h-handy-sazerac-rye","van-winkle-family-reserve-rye-13-year","whistlepig-10-year","whistlepig-15-year-estate-oak-rye","whistlepig-piggyback-6-year-rye","widow-jane-decadence","wl-weller-antique-107"]],
   ["cinnamon","All","Additional aroma",["belle-meade-sour-mash-straight-bourbon-whiskey","chalk-hill","don-julio-1942","don-julio-reposado","fortaleza-reposado","high-west-american-prairie","knob-creek-rye","redbreast-12-year","tapatio-reposado","thomas-h-handy-sazerac-rye","van-winkle-family-reserve-rye-13-year","whistlepig-15-year-estate-oak-rye","whistlepig-piggyback-6-year-rye","widow-jane-decadence"]],
   ["cinnamon","All","Additional palate / texture",["amaro-di-angostura","belle-glos-clark-telephone","captain-morgan-original-spiced-rum","fortaleza-blanco","fortaleza-reposado","high-west-double-rye","knob-creek-rye","makers-mark","pappy-van-winkle-family-reserve-15-year","pappy-van-winkle-family-reserve-20-year","planteray-original-dark","redbreast-12-year","van-winkle-family-reserve-rye-13-year","wl-weller-antique-107"]],
@@ -290,6 +295,7 @@ export const ADDITIVE_REFERENCE_WAVES=Object.freeze([
   [191,["amaro-montenegro","cointreau-lunique","plymouth-sloe-gin","gray-whale-gin","st-george-botanivore"]],
   [196,["old-forester-1870-original-batch","old-forester-1897-bottled-in-bond","mellow-corn","russells-reserve-10-year-old-bourbon","widow-jane-10-year"]],
   [201,["old-rip-van-winkle-10-year","van-winkle-special-reserve-12-year-lot-b","van-winkle-family-reserve-rye-13-year","pappy-van-winkle-family-reserve-15-year","pappy-van-winkle-family-reserve-20-year","pappy-van-winkle-family-reserve-23-year"]],
+  [207,["nikka-miyagikyo-single-malt","nikka-yoichi-single-malt","nikka-taketsuru-pure-malt","hibiki-21-year","oban-14-year"]],
 ]);
 export function referenceIdsAfterCount(count){
  const index=ADDITIVE_REFERENCE_WAVES.findIndex(([before])=>before===count);
