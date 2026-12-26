@@ -1165,3 +1165,4 @@ body { background-color: var(--obsidian); }
 .compare-pairing-list { min-width: 0; overflow-wrap: anywhere; }
 .compare-pairing-list details > summary { min-height: 44px; align-content: center; cursor: pointer; color: var(--ink); font-size: .875rem; overflow-wrap: anywhere; }
 .compare-pairing-list ul { margin: .3rem 0 .6rem; padding-inline-start: 1.2rem; color: var(--ink); line-height: 1.45; font-size: .875rem; }
+.table-separate-open { min-height: 44px; max-width: 100%; text-align: left; overflow-wrap: anywhere; }

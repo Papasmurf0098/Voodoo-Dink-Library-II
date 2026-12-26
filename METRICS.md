@@ -3,6 +3,7 @@
 | Metric | Verified result / measurement type |
 |---|---|
 | Catalog | 359 distinct / 360 stored; all individually reviewed, including 265 spirits. |
+| Separate table option inspection | Candidate705 direct one-tap inspection from each already-listed separate choice, exact one-dish brief and return; no filter swapping or widening. Food repair retains exact pairing group, reciprocal focus. |
 | Compared pairing roster | Candidate690 S.Pellegrino retains all 36 recorded names (775 characters before) with three examples and exact count by default, complete list on explicit disclosure; short/selected rows unchanged. Exact Brunch/special-service labels and bounded independent disclosure recovery. |
 | In-app NA return | Verified685 one visible tap restores same prior dish/family/query in valid same-tab broad detour; direct/shared or changed scope does not show a stale return. |
 | NA evidence-gap recovery | Candidate665 explicitly handles 7/67 listed dishes with no reviewed non-alcoholic match and permits separate general menu browse, without adding or claiming a match. |
