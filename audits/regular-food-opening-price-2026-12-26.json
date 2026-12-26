@@ -1,0 +1,115 @@
+{
+  "checkedAt": "2026-12-26",
+  "sourceUrl": "https://voodoobayou.com/menu/",
+  "retrieval": "Direct HTTP200 2026-12-26 07:00:11 and 07:09:03 UTC; exact 15 names and prices separately confirmed in official Lunch and Dinner headings.",
+  "distinct": 15,
+  "placements": 30,
+  "scope": "Regular daypart not special, portions as listed. No substitution with brunch, Happy Hour, You Pick 2 or another serving size. No current price/availability assertion.",
+  "items": [
+    {
+      "id": "cornbread",
+      "name": "Famous Cornbread",
+      "Lunch": "$9.50",
+      "Dinner": "$13.50",
+      "portion": null
+    },
+    {
+      "id": "cajun-crab-hushpuppies",
+      "name": "Cajun Crab Hushpuppies",
+      "Lunch": "$12.99",
+      "Dinner": "$14.99",
+      "portion": null
+    },
+    {
+      "id": "gator",
+      "name": "Shakey’s Gator Tail",
+      "Lunch": "$16.99",
+      "Dinner": "$16.99",
+      "portion": null
+    },
+    {
+      "id": "biscuits",
+      "name": "Buttermilk Biscuits",
+      "Lunch": "$14.99",
+      "Dinner": "$14.99",
+      "portion": null
+    },
+    {
+      "id": "wings",
+      "name": "Hickory Smoked Chicken Wings",
+      "Lunch": "$14.99",
+      "Dinner": "$16.99",
+      "portion": "8 wings"
+    },
+    {
+      "id": "eggs",
+      "name": "Deviled Eggs",
+      "Lunch": "$14.99",
+      "Dinner": "$14.99",
+      "portion": null
+    },
+    {
+      "id": "tomato",
+      "name": "Fried Green Tomato",
+      "Lunch": "$16.99",
+      "Dinner": "$16.99",
+      "portion": null
+    },
+    {
+      "id": "bbq-shrimp",
+      "name": "BBQ Shrimp",
+      "Lunch": "$16.99",
+      "Dinner": "$18.99",
+      "portion": null
+    },
+    {
+      "id": "corn-ribs",
+      "name": "Corn Ribs",
+      "Lunch": "$8.99",
+      "Dinner": "$9.99",
+      "portion": null
+    },
+    {
+      "id": "garden-district-ceviche",
+      "name": "Garden District Ceviche",
+      "Lunch": "$16.99",
+      "Dinner": "$17.99",
+      "portion": null
+    },
+    {
+      "id": "salmon-tartare",
+      "name": "Salmon Tartare au Citron",
+      "Lunch": "$17.99",
+      "Dinner": "$18.99",
+      "portion": null
+    },
+    {
+      "id": "caesar",
+      "name": "Caesar Salad",
+      "Lunch": "$14.99",
+      "Dinner": "$15.99",
+      "portion": null
+    },
+    {
+      "id": "pear",
+      "name": "Pear & Pecan Salad",
+      "Lunch": "$14.99",
+      "Dinner": "$16.99",
+      "portion": null
+    },
+    {
+      "id": "roasted-peach-salad",
+      "name": "Roasted Peach Salad",
+      "Lunch": "$14.99",
+      "Dinner": "$16.99",
+      "portion": null
+    },
+    {
+      "id": "gumbo",
+      "name": "Gumbo Ya Ya",
+      "Lunch": "$11.99 small / $21.99 large",
+      "Dinner": "$12.99 small / $22.99 large",
+      "portion": "Small/Large labels as listed; not cup/bowl equivalence."
+    }
+  ]
+}

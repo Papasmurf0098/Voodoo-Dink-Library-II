@@ -819,6 +819,35 @@ export const dishServiceMatches = (dish,service='') => !service ||
   (Object.hasOwn(DISH_PROGRAMS,service)?Boolean(programDishNote(dish,service)):
     DISH_SERVICES.includes(service)&&tokenize(dish.service || '').includes(normalizeText(service)));
 
+// Explicit regular meal menu amounts. Do not conflate dayparts, specials,
+// meal combinations, or portion-specific discounts with regular listings.
+const REGULAR_DISH_PRICE_ROWS=[
+  ["cornbread","$9.50","$13.50",null],
+  ["cajun-crab-hushpuppies","$12.99","$14.99",null],
+  ["gator","$16.99","$16.99",null],
+  ["biscuits","$14.99","$14.99",null],
+  ["wings","$14.99","$16.99","8 wings"],
+  ["eggs","$14.99","$14.99",null],
+  ["tomato","$16.99","$16.99",null],
+  ["bbq-shrimp","$16.99","$18.99",null],
+  ["corn-ribs","$8.99","$9.99",null],
+  ["garden-district-ceviche","$16.99","$17.99",null],
+  ["salmon-tartare","$17.99","$18.99",null],
+  ["caesar","$14.99","$15.99",null],
+  ["pear","$14.99","$16.99",null],
+  ["roasted-peach-salad","$14.99","$16.99",null],
+  ["gumbo","$11.99 small / $21.99 large","$12.99 small / $22.99 large","Small/Large labels as listed; not cup/bowl equivalence."],
+];
+const REGULAR_DISH_PRICE_MAP=new Map(REGULAR_DISH_PRICE_ROWS.map(([id,lunch,dinner,portion])=>[id,{lunch,dinner,portion}]));
+export function getPublishedRegularDishRate(dish,service){
+  if(dish?.status!=='listed'||dish.sourceUrl!=='https://voodoobayou.com/menu/'||!['Lunch','Dinner'].includes(service)||!dishServiceMatches(dish,service))return null;
+  const row=REGULAR_DISH_PRICE_MAP.get(dish.id);
+  return row?{service,rate:row[service.toLowerCase()],portion:row.portion,checkedAt:'2026-12-26',sourceUrl:'https://voodoobayou.com/menu/',regular:true}:null;
+}
+export function getPublishedRegularDishRates(dish){
+  return ['Lunch','Dinner'].map(service=>getPublishedRegularDishRate(dish,service)).filter(Boolean);
+}
+
 // Exact current HTML Happy Hour headings and named options. Keep prices
 // separate from ordinary dish records, especially portions and Rockefeller.
 const STANDARD_HAPPY_HOUR_BITE_RATE=HAPPY_HOUR_RATE_REFERENCE.rows.find(([label])=>label==='Standard bar bites')[1];
