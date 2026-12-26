@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 484;
+const APP_REVISION = 489;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -432,6 +432,7 @@ function renderShell() {
           <div><label for="dishSelect">Pair with</label><select id="dishSelect" ${state.foodUnavailable ? 'disabled' : ''} class="select-control">${dishOptionsMarkup()}</select></div>
           <div><label for="flavorSelect">Flavor / texture notes</label><select id="flavorSelect" class="select-control"><option value="">Any profile</option>${Object.keys(FLAVOR_FILTERS).map((flavor) => `<option value="${escapeAttribute(flavor)}">${escapeHtml(flavor)}</option>`).join('')}</select></div>
           <a class="menu-link" href="https://voodoobayou.com/menu/" target="_blank" rel="noopener noreferrer">Voodoo Bayou menu ↗</a>
+          <button id="tablePairingJump" class="text-button table-pairing-jump" type="button" data-action="table-pairing-jump" aria-controls="tablePairing" aria-expanded="false" hidden disabled>Find a drink for two dishes</button>
           <details id="dishLookup" class="dish-lookup" ${state.foodUnavailable ? 'hidden' : ''}>
             <summary>Find a dish or menu special</summary>
             <label for="dishLookupInput">Search recorded dishes or special names</label>
@@ -456,10 +457,10 @@ function renderShell() {
           <div id="selectedDish" class="selected-dish" hidden></div>
           <details id="tablePairing" class="table-pairing" hidden>
             <summary>Find one drink for two dishes</summary>
-            <p class="table-pairing-note">Choose another dish to see drinks with a reviewed suggestion for both. This uses your current drink selection; it does not change the catalog below. Confirm actual bottle, recipe and service.</p>
+            <p class="table-pairing-note"><strong id="tablePairingPrimary"></strong> Choose another dish to see shared reviewed suggestions in your current drink selection. The catalog stays unchanged. Confirm actual bottle, recipe and service.</p>
             <p id="tablePairingProgram" class="table-pairing-note" hidden></p>
             <label for="tablePairingSearch">Find second dish</label>
-            <input id="tablePairingSearch" type="search" class="select-control" placeholder="Dish, ingredient or menu section" autocomplete="off" maxlength="100" aria-describedby="tablePairingSearchCount" disabled />
+            <input id="tablePairingSearch" type="search" class="select-control" placeholder="Dish, ingredient or menu section" autocomplete="off" maxlength="100" aria-describedby="tablePairingPrimary tablePairingSearchCount" disabled />
             <p id="tablePairingSearchCount" class="table-pairing-note" role="status" aria-atomic="true" hidden></p>
             <button type="button" class="text-button" data-action="table-pairing-search-clear" hidden>Clear second-dish search</button>
             <label for="tablePairingSelect">Second dish</label>
@@ -700,6 +701,7 @@ function bindEvents() {
     if(prospectiveLabel&&!additionalTastingSelected())prospectiveLabel.textContent='Additional tasting references';
     updateDishOptionCounts();
     const table=document.querySelector('#tablePairing');
+    document.querySelector('#tablePairingJump').disabled=true;
     if(table.open&&!table.hidden){
       document.querySelector('#tablePairingResults').hidden=true;
       document.querySelector('#tablePairingCount').textContent='Updating shared pairing selection…';
@@ -983,6 +985,14 @@ function handleClick(event) {
     if(originDish!==state.dish||!getDishMenuLinks(state.food,originDish).some(row=>row.dish.id===id))return;
     checkpointCollectionPosition();cancelSearch();state.dish=id;state.dishLegacy='';state.pendingDish='';state.visible=PAGE_STEP;state.scrollY=0;
     syncUrl({push:true,depth:0});renderAll();focusSearchResults();return;
+  }
+  if(action==='table-pairing-jump'){
+    const table=document.querySelector('#tablePairing'),field=document.querySelector('#tablePairingSearch');
+    if(searchTimer||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||
+       table.hidden||tablePairing?.primary!==state.dish||actionTarget.hidden||actionTarget.disabled||
+       !actionTarget.isConnected||actionTarget!==document.querySelector('#tablePairingJump'))return;
+    tablePairing.open=true;renderTablePairing(getFiltered());syncUrl();
+    field.focus({preventScroll:true});field.scrollIntoView?.({block:'center',behavior:'instant'});return;
   }
   if(action==='table-pairing-search-clear'){
     const table=document.querySelector('#tablePairing'),field=document.querySelector('#tablePairingSearch');
@@ -2634,6 +2644,7 @@ function renderStudy() {
   elements.loadMoreWrap.hidden = true;
   document.querySelector('#dishExamples').hidden = true;
   document.querySelector('#tablePairing').hidden = true;
+  const tableJump=document.querySelector('#tablePairingJump');tableJump.hidden=true;tableJump.disabled=true;tableJump.setAttribute('aria-expanded','false');
   const { mode, cards, index, revealed } = studyRound;
   const entry = cards[index];
   const unfinished=Boolean(entry||studyRound.remaining.length||studyRound.revisit.length);
@@ -3060,7 +3071,14 @@ function renderTablePairing(results){
   };
   const primary=state.food.find(d=>d.id===state.dish&&d.status==='listed');
   const reviewedPrimary=primary&&Boolean(facets.dishCounts.get(primary.id));
+  const primaryContext=document.querySelector('#tablePairingPrimary'),primaryText=reviewedPrimary?'First dish: '+primary.name+'.':'';
+  if(primaryContext.textContent!==primaryText)primaryContext.textContent=primaryText;
   details.hidden=state.foodUnavailable||!reviewedPrimary||Boolean(studyRound);
+  const jump=document.querySelector('#tablePairingJump');
+  jump.hidden=details.hidden||Boolean(state.pendingDish);
+  jump.disabled=jump.hidden||Boolean(searchTimer);
+  jump.setAttribute('aria-expanded',String(!jump.hidden&&Boolean(tablePairing?.primary===primary?.id&&tablePairing?.open)));
+
   if(!reviewedPrimary){
     if(!state.foodUnavailable)tablePairing=null;
     details.open=false;select.disabled=true;deck.hidden=true;more.hidden=true;clear.hidden=true;resetOptions();hideSearch();
