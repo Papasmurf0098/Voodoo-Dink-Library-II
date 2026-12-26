@@ -1,0 +1,54 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {root,mount,until} from './app-fixture.mjs';
+import {validateFood} from '../js/data.js';
+import * as cat from '../js/catalog.js';
+const food=validateFood(JSON.parse(readFileSync(new URL('data/food.json',root),'utf8')));
+const by=id=>food.find(d=>d.id===id);
+const rows=[
+ ['cornbread','$9.50','$13.50'],['cajun-crab-hushpuppies','$12.99','$14.99'],['gator','$16.99','$16.99'],['biscuits','$14.99','$14.99'],['wings','$14.99','$16.99','8 wings'],['eggs','$14.99','$14.99'],['tomato','$16.99','$16.99'],['bbq-shrimp','$16.99','$18.99'],['corn-ribs','$8.99','$9.99'],['garden-district-ceviche','$16.99','$17.99'],['salmon-tartare','$17.99','$18.99'],['caesar','$14.99','$15.99'],['pear','$14.99','$16.99'],['roasted-peach-salad','$14.99','$16.99'],['gumbo','$11.99 small / $21.99 large','$12.99 small / $22.99 large','Small/Large labels as listed; not cup/bowl equivalence.']
+];
+test('30 exact regular daypart rates preserve recorded dish scope, family and previous specials',()=>{
+ assert.equal(typeof cat.getPublishedRegularDishRate,'function');
+ const expected=new Map(rows.map(r=>[r[0],r]));
+ for(const dish of food){const match=expected.get(dish.id);
+  for(const [i,service] of [[1,'Lunch'],[2,'Dinner']]){
+   const rate=cat.getPublishedRegularDishRate(dish,service);
+   if(!match){assert.equal(rate,null,dish.id);continue;}
+   assert.equal(rate.rate,match[i],dish.id);assert.equal(rate.service,service);assert.equal(rate.sourceUrl,'https://voodoobayou.com/menu/');assert.equal(rate.checkedAt,'2026-12-26');assert.equal(rate.portion,match[3]||null,dish.id);
+  }
+  for(const service of ['', 'Brunch','Dessert','program:happy-hour','program:you-pick-2'])assert.equal(cat.getPublishedRegularDishRate(dish,service),null,dish.id);
+ }
+ for(const dish of [null,{}, {...by('wings'),status:'not-found'},{...by('wings'),service:'Brunch'},{...by('wings'),sourceUrl:'https://example.com'},{...by('wings'),id:'constructor'}])assert.equal(cat.getPublishedRegularDishRate(dish,'Lunch'),null);
+ const ledger=JSON.parse(readFileSync(new URL('audits/regular-food-opening-price-2026-12-26.json',root),'utf8'));assert.equal(ledger.placements,30);assert.equal(ledger.distinct,15);assert.deepEqual(ledger.items.map(x=>[x.id,x.Lunch,x.Dinner,x.portion]),rows.map(r=>[...r.slice(0,3),r[3]||null]));
+ assert.equal(cat.getPublishedDishLookupRate(by('wings'),'wings','Lunch'),null);
+ assert.match(cat.getPublishedDishLookupRate(by('wings'),'wings','program:happy-hour').rate,/1\.30/);
+});
+const choose=(ui,selector,value)=>{const n=ui.$(selector);n.value=value;n.dispatchEvent(new ui.win.Event('change',{bubbles:true}));};
+const query=(ui,value)=>{const n=ui.$('#dishLookupInput');n.value=value;n.dispatchEvent(new ui.win.Event('input',{bubbles:true}));};
+test('explicit Lunch to Dinner same dish changes regular price, ordinary lookup and Happy Hour stay independent',async()=>{
+ const ui=await mount('?family=Wine');try{
+  ui.click('#dishLookup summary');query(ui,'cornbread');
+  const rate=()=>ui.$('[data-dish="cornbread"] .dish-regular-rate');assert.equal(rate(),null);
+  choose(ui,'#dishServiceSelect','Lunch');assert.match(rate().textContent,/\$9\.50.*Lunch/i);assert.match(ui.$('#dishRegularPriceScope').textContent,/Lunch.*regular.*2026-12-26/i);assert.equal(ui.$('#dishProgramPriceScope').hidden,true);assert.equal(ui.$('.dish-program-rate'),null);
+  ui.$('[data-dish="cornbread"]').focus();choose(ui,'#dishServiceSelect','Dinner');assert.match(rate().textContent,/\$13\.50.*Dinner/i);assert.equal(ui.win.document.activeElement.dataset.dish,'cornbread');assert.doesNotMatch(rate().textContent,/\$9\.50|special/i);
+  choose(ui,'#dishServiceSelect','');assert.equal(rate(),null);assert.equal(ui.$('#dishProgramPriceScope').hidden,true);assert.equal(ui.$('#dishRegularPriceScope').hidden,true);
+  choose(ui,'#dishServiceSelect','program:happy-hour');assert.equal(rate(),null);assert.equal(ui.$('#dishRegularPriceScope').hidden,true);assert.match(ui.$('[data-dish="cornbread"] .dish-program-rate').textContent,/\$9\.99.*special/i);
+ }finally{ui.close();}
+});
+test('regular selected dish evidence preserves two dayparts, exact size, one source and special notes',async()=>{
+ const ui=await mount('?dish=wings');try{
+  const p=ui.$('#selectedDish .dish-regular-prices');assert.ok(p);assert.match(p.textContent,/Lunch.*\$14\.99.*Dinner.*\$16\.99/is);assert.match(p.textContent,/8 wings.*2026-12-26.*confirm/is);assert.equal(p.querySelectorAll('a[href="https://voodoobayou.com/menu/"]').length,1);assert.ok(ui.$('#selectedDish .dish-service-evidence'));assert.doesNotMatch(p.textContent,/\$1\.30/);
+  choose(ui,'#dishSelect','gumbo');const g=ui.$('#selectedDish .dish-regular-prices');assert.match(g.textContent,/Lunch.*\$11\.99 small.*\$21\.99 large.*Dinner.*\$12\.99 small.*\$22\.99 large/is);assert.doesNotMatch(g.textContent,/\$9\.99/);
+  choose(ui,'#dishSelect','gator');const t=ui.$('#selectedDish .dish-regular-prices');assert.match(t.textContent,/Lunch \/ Dinner.*\$16\.99/is);assert.equal((t.textContent.match(/\$16\.99/g)||[]).length,1);
+  choose(ui,'#dishSelect','fried-chicken-lunch-special');assert.equal(ui.$('#selectedDish .dish-regular-prices'),null);
+ }finally{ui.close();}
+});
+test('stale regular daypart row cannot select until rerender and ordinary direct pairing stays unchanged',async()=>{
+ const ui=await mount('?family=Wine');try{
+  ui.click('#dishLookup summary');query(ui,'cornbread');choose(ui,'#dishServiceSelect','Lunch');const row=ui.$('[data-dish="cornbread"]');assert.ok(row.querySelector('.dish-regular-rate'));
+  ui.$('#dishServiceSelect').value='Dinner';row.click();assert.equal(ui.$('#dishSelect').value,'');assert.match(ui.$('[data-dish="cornbread"] .dish-regular-rate').textContent,/\$13\.50/);assert.equal(ui.win.document.activeElement.id,'dishLookupInput');
+  ui.click('[data-dish="cornbread"]');await until(()=>ui.$('#selectedDishTitle')?.textContent==='Famous Cornbread');assert.equal(ui.$('#dishSelect').value,'cornbread');assert.equal(ui.$('#searchInput').value,'');assert.equal(ui.win.location.search,'?family=Wine&dish=cornbread');
+ }finally{ui.close();}
+});

@@ -123,7 +123,7 @@ input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--green); 
 .catalog-card h2 { font: 600 1.5rem/1.22 var(--serif); letter-spacing: -.018em; margin-bottom: 10px; overflow-wrap: anywhere; }
 .catalog-card__meta { font-size: .75rem; color: var(--muted); margin-bottom: 12px; }
 .card-program-rate { font-size: .8125rem; color: var(--muted); margin: 4px 0 8px; overflow-wrap: anywhere; }
-.card-program-rate strong, .dish-program-rate strong { color: var(--gold); font-weight: 700; }
+.card-program-rate strong, .dish-program-rate strong, .dish-regular-rate strong { color: var(--gold); font-weight: 700; }
 .program-price-scope { min-width: 0; flex: 1 1 100%; color: var(--muted); font-size: .8125rem; line-height: 1.45; overflow-wrap: anywhere; margin: 6px 0; }
 .program-price-scope a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; color: var(--green); overflow-wrap: anywhere; }
 .program-price-scope[hidden] { display: none; }
@@ -1123,3 +1123,11 @@ body { background-color: var(--obsidian); }
 .dish-service-evidence p, .dish-service-evidence small { font-size: .875rem; line-height: 1.45; overflow-wrap: anywhere; }
 .dish-service-evidence__scope { color: var(--muted); }
 .dish-service-evidence a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; color: var(--green); font-size: .875rem; }
+
+/* Explicit meal-menu prices stay compact and separate from specials. */
+.dish-regular-rate { color: var(--ink); overflow-wrap: anywhere; }
+.selected-dish .dish-regular-prices { display: grid; justify-items: start; gap: 3px; margin: 8px 0; min-width: 0; overflow-wrap: anywhere; }
+.selected-dish .dish-regular-prices p { margin: 0; font-size: .875rem; }
+.selected-dish .dish-regular-price-line { color: var(--ink); font-size: .875rem; overflow-wrap: anywhere; }
+.selected-dish .dish-regular-price-line strong { font: inherit; font-weight: 700; color: var(--gold); }
+.selected-dish .dish-regular-prices a { display: inline-flex; min-height: 44px; max-width: 100%; align-items: center; font-size: .875rem; color: var(--green); overflow-wrap: anywhere; }
