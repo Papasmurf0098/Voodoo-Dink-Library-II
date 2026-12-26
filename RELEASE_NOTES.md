@@ -1,6 +1,18 @@
 # Voodoo Drink Library II · release notes
 
-## Candidate 420–424 · shared pairing quick-read
+## Candidate 425–429 · scalable service and revision reading text
+
+425: actual live414 Chrome320×568 root16→32; nine visible operational labels remained fixed at 12 or 13px. Footer revision, Release notes and offline check status12→12; dish finder count/note and reviewed example note/flavor/type/caution13→13; no horizontal layout issues at the fixed size.
+
+426: footer text .75rem, same12px default and scales with root; constrain link, span and status width and wrapping without truncation or reducing touch height.
+
+427: dish finder/readout and example note, type, palate and caution .8125rem, same13px default. Existing controls, text and sources unchanged.
+
+428: geometry probe explicitly measures all nine visible reading sizes and table/context preview selectors, no page text captured. Fixture module query v14 avoids stale test-only probe.
+
+429: three initial test failures red→green; one existing exact v13 assertion caught changed fixture version and updated to exact v14 expected. Final42/42 focused pass. Runtime ad016e4466bc9da25dcbceeb, hashes44. Full validation and actual published sizes/wrapping pending. No data, storage or route changes. Plan docs/superpowers/plans/2026-12-26-service-text-scale.md.
+
+## Verified 420–424 · shared pairing quick-read
 
 420: actual live414 Santa Margherita shared Raw Oysters + Rockefeller card at 320×568/root32 height2306.16 CSS px. Same editorial qualification repeated twice; no primary palate or reference-strength preview; ordinary card elsewhere has the palate. All 1142 active drink/2-dish combinations had both conditional. No real-user timing claim.
 
@@ -10,7 +22,7 @@
 
 423: common editorial qualification appears once for both dishes; mixed/neither synthetic cases retain exact pair-specific scope rather than overstating it. Two original reasons, all guidance, counts, order, route and storage unchanged.
 
-424: four initial red→green; previous case-sensitive editorial label test caught capitalization in first focused run, corrected natural wording without weakening prior assertion. Final31 focused and independent Stella conflict case1 pass. Runtime 71c7729713acc88a50fc7107 hashes44. Full verification pending. Plan docs/superpowers/plans/2026-12-26-table-quick-read.md.
+424: four initial red→green; previous case-sensitive editorial label test caught capitalization in first focused run, corrected natural wording without weakening prior assertion. Final31 focused and independent Stella conflict case1 pass. Runtime 71c7729713acc88a50fc7107 hashes44. NY/UTC903/903 and CI51874336975 Node22/24 green, [PR138](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/138) exact tree 06a72ea8e63735b6df6df8c5e4ffae4335ea7bb4 merged 631a6dc1dbe758457be106d2aed4d90a0efbd57d; Pages51875427368 all3 green,32 public files exact. Actual Chrome320×568 root32 page424 Santa Margherita shared card now shows the exact primary palate and vintage/label strength before both unchanged reasons, common qualifier once vs twice. Card height2720.09px vs prior2306.16px (+414px, about18%); added directly visible information, not a smaller card. Zero measured overflow/effective short targets. Desktop simulation only. Plan docs/superpowers/plans/2026-12-26-table-quick-read.md.
 
 ## Verified 415–419 · service-aware table pairing
 

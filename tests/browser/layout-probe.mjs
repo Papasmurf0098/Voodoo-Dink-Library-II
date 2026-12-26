@@ -132,7 +132,7 @@ export function measureLayout(frame){
   const titleMetrics=title&&visible(title)?{fontSize:titleStyle.fontSize,lineHeight:titleStyle.lineHeight,height:Math.round(title.getBoundingClientRect().height)}:null;
   const reader=doc.querySelector('.profile-scroll');
   const readerHeight=reader&&visible(reader)?reader.clientHeight:null;
-  const readingMetrics=['.service-brief-grid p','.tasting-prose p','.compare-row p','.training-build-grid li','#studyQuestion','#studyAnswer p','.selected-dish > p','.dish-lookup-choice span','.dish-context-match','.table-pairing-reason p','#tablePairingCount','#tablePairingProgram','.table-pairing-type','.service-secondary-pairing > p','#tablePairingSearchCount']
+  const readingMetrics=['.service-brief-grid p','.tasting-prose p','.compare-row p','.training-build-grid li','#studyQuestion','#studyAnswer p','.selected-dish > p','.dish-lookup-choice span','.dish-context-match','.table-pairing-reason p','#tablePairingCount','#tablePairingProgram','.table-pairing-type','.service-secondary-pairing > p','#tablePairingSearchCount','#libraryRevision','.library-footer a[href="RELEASE_NOTES.md"]','#offlineCheckStatus','#dishLookupCount','.dish-lookup-note','.dish-examples-note','.dish-example-flavor','.dish-example small','.dish-example-caution','#tablePairingMenuContext','.table-pairing-flavor','.table-pairing-strength']
     .flatMap(selector=>{
       const sample=[...doc.querySelectorAll(selector)].find(visible);
       if(!sample)return [];
