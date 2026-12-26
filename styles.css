@@ -1158,3 +1158,5 @@ body { background-color: var(--obsidian); }
 .profile-pairing-navigation select { width: 100%; max-width: 100%; min-width: 0; min-height: 44px; font: inherit; }
 .profile-pairing-navigation small { overflow-wrap: anywhere; line-height: 1.4; }
 .profile-pairing-navigation button { justify-self: start; max-width: 100%; min-height: 44px; white-space: normal; overflow-wrap: anywhere; }
+
+.pairing-service-context:not([hidden]) { display: block; font-size: .8125rem; line-height: 1.4; overflow-wrap: anywhere; margin: .25rem 0; }
