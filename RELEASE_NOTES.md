@@ -2,7 +2,9 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
-**Candidate 798:** Practice exact published drink prices in ten explicit regular menu/Brunch scopes. Dated original price, placement and any stated unit/window after reveal; distinct Bottomless and Daily Special rows. Bounded same-tab rounds, source-guarded checkpoint per scope, no saved answers or current quote. No data changes. Full verification pending.
+**Candidate 799:** Three explicit special-rate practice scopes use exact menu-supported Happy Hour cocktails, Bourbon Bash named cocktail and selected Monday wine bottles. No inferred bottle or per-glass price. Compact price answers preserve distinct rates, conditions and source; direct clues hidden during the round. Full verification pending.
+
+**Verified 798:** Practice exact published drink prices in ten explicit regular menu/Brunch scopes. Dated original price, placement and any stated unit/window after reveal; distinct Bottomless and Daily Special rows. Bounded same-tab rounds, source-guarded checkpoint per scope, no saved answers or current quote. No data changes. PR224, 1277 CI tests each zone, 121 exact public paths. Actual doubled-text Beer/Stella and Brunch distinct rates, source, scan/focus restored and no measured overflow/short targets.
 
 **Verified 797:** The second-dish selector now leads directly to its exact shared result and existing actions. Price and ordering disclosures remain optional and scoped below; no duplicate controls, count/caution or selection logic changed. PR 223, 1269 CI each timezone, 121 exact public paths. Actual CSS320×568/root32 gap 720.66–3062.16px → 8px; scoped recovery and focus verified.
 
