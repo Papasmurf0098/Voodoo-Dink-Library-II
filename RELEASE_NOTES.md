@@ -2,11 +2,13 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
-**Candidate 718–722:** five separate regional whiskey references (Garrison Cowboy 2024 bottle 4142, Small Batch 2021 bottle 66323, honey-infused HoneyDew 2022 blind sample, Horse Soldier straight and barrel strength 2019). 222→227 proposed. No invented finish for HoneyDew; Horse Soldier Barrel Strength has only reported length and separate diluted palate observation. CI/Pages pending.
+**Candidate 723:** exact readable build shortcut in profile hero and reciprocal return; one tap instead of opening the section chooser. No new recipe or source content. CI/Pages pending.
 
-**Candidate 712–716:** five separately scoped bourbon reviews (Blanton’s Gold Barrel 118, Baker’s single barrel serial 000135096 (corrected 717), Henry McKenna barrel 16219, Elijah Craig H-40, E.H. Taylor Batch 14); 217→222 references. Exact named samples, not observed venue bottles; published review dates distinguished from unstated tasting day. Four Breaking Bourbon reviews disclose company-provided samples; Baker’s source provision is unstated. Revision 716 merged and CI passed; 717 corrects Baker’s duplicate primary-source URL (www alias) to a genuinely separate CL-X sample. Full record of the original candidate is preserved. Correction CI/Pages pending.
+**Verified 718–722:** five separate regional whiskey references (Garrison Cowboy 2024 bottle 4142, Small Batch 2021 bottle 66323, honey-infused HoneyDew 2022 blind sample, Horse Soldier straight and barrel strength 2019). 222→227 verified. No invented finish for HoneyDew; Horse Soldier Barrel Strength has only reported length and separate diluted palate observation. CI 1,118 each timezone; Pages 100 exact files.
 
-**Candidate 711:** in seven practice modes, answer content and relevant qualifications precede the single Next/Review/Inspect action group; optional source links remain after. Two-dish practice shows both exact reasons and cautions before the actions with separately named dish evidence afterward. No catalog, checkpoint format or source content changes. CI and deployment pending.
+**Verified 712–716:** five separately scoped bourbon reviews (Blanton’s Gold Barrel 118, Baker’s single barrel serial 000135096 (corrected 717), Henry McKenna barrel 16219, Elijah Craig H-40, E.H. Taylor Batch 14); 217→222 references. Exact named samples, not observed venue bottles; published review dates distinguished from unstated tasting day. Four Breaking Bourbon reviews disclose company-provided samples; Baker’s source provision is unstated. Revision 716 merged and CI passed; 717 corrects Baker’s duplicate primary-source URL (www alias) to a genuinely separate CL-X sample. Full record of the original candidate is preserved. Correction 717 verified: 1,115 passing each zone, 99 exact files.
+
+**Verified 711:** in seven practice modes, answer content and relevant qualifications precede the single Next/Review/Inspect action group; optional source links remain after. Two-dish practice shows both exact reasons and cautions before the actions with separately named dish evidence afterward. No catalog, checkpoint format or source content changes. Verified in 716 combined release, 1,114 each timezone, 98 exact files.
 
 | Verified revision | Improvements | CI tests / checked public paths |
 |---|---|---|

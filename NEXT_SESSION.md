@@ -2,23 +2,19 @@
 
 ## Resume immediately
 
-- Verified runtime revision **710**: [PR 194](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/194), actual main `2227ae4c82da976b2b8289af51720745fd2c4f27`, tree `bcf3db00bede0f0bf20a332b516724320c5862bb`, tested head `4089a175f6ce74e1a7b1bca5096f5452638ac7bb`.
-- [CI 51934795191](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/51934795191): actual 1102 passed / 0 failed in each America/New_York and UTC, 44 asset hashes verified. Corrected local full UTC 1102/1102. Two previous absence assertions about Siete Leguas Reposado now test the exact newly sourced historical sample without weakening other guards.
-- [Pages 51935365215](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/51935365215): deployment successful; 91/91 public paths exact. Simulated desktop Chrome CSS 320×568 with root 32px on revision 710: palate search “neem” produced exactly Herradura Blanco, specifically not Silver; no measured layout issues/effective short targets. Physical iPhone, actual touch, VoiceOver and installed disconnect are unverified.
-- 360 stored / 359 distinct beverage profiles, all reviewed individually (265 spirits); 67 listed / 70 stored dishes, 838 active editorial pairing suggestions, 65/67 listed dishes with reviewed nonalcoholic suggestions, 25 original training sheets / 237 exact lines. 217 independent references (96 Whiskey, 81 Spirit, 30 Wine, 10 Beer); 200 aroma, 213 palate/texture, 185 finish. The five latest samples are precise Herradura Blanco, Reposado and Añejo, Siete Leguas Reposado and Avión Reserva 44. All prior 201 objects and both catalog copies plus food bytes remained exact in the last five batches.
-- Explicitly separate actual deployment from a proposed change. This documentation checkpoint archives the exact prior five active docs and updates status; it is not a new runtime feature.
+- Verified runtime **722**: [PR 199](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/199), actual main `b07c9391ecf421da391dfaba23b027ef4c869fcc`, tree `e85a45ab89b47ac96916fccb5680f1294f0f52a8`, tested head `9e0c0fc330140cbf34a031400b100a883ca52843`.
+- [CI 51941043878](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/51941043878): 1,118 passed / 0 failed in each America/New_York and UTC, 44 asset hashes. [Pages 51941633559](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/51941633559): 100/100 checked public paths exact. Live desktop additional palate search opened exact 2024 Cowboy sample with non-venue scope. Physical iPhone, VoiceOver and installed disconnect unverified.
+- 360 stored/359 distinct drinks, all reviewed (265 spirits); 67 listed/70 stored dishes, 838 editorial pairing links, 65/67 with reviewed NA suggestions, 25 original build sheets/237 lines. 227 separate tasting refs (106 Whiskey, 81 Spirit, 30 Wine, 10 Beer; 210 aroma, 223 palate/texture, 193 finish). Original catalog and food bytes unchanged. URL host/path alias guard prevents duplicate primary evidence.
 
-## Candidate 718–722
+## Verified 711–722
 
-Five separately scoped regional references, [ledger](audits/independent-regional-718-2026-12-26.json); corrected 222 baseline, 227 proposed. Current venue strengths and primary records untouched. CI/Pages pending.
+- 711 actions in seven practice modes follow the answer before optional sources. Actual 716 at CSS320×568/root32, Belle Glos Finish moved 348.25px closer relative to answer, exact source retained. Two-dish reasons, shared/individual cautions and source labels are exact.
+- 712–717 five distinct bourbon sources, including corrected Baker's CL-X separate from primary CL-D; original candidate ledger retained. [Evidence ledger](audits/independent-bourbon-712-2026-12-26.json).
+- 718–722 five regional samples (Cowboy 2024, Small Batch 2021, HoneyDew blind 2022, Horse Soldier straight and barrel strength 2019). [Ledger](audits/independent-regional-718-2026-12-26.json). No inferred finish or venue strength.
 
-## Candidate 712–716
+## Candidate 723
 
-Five sourced historic/dated bourbon samples, every prior 217 independent reference object unchanged, 222 total. 717 corrects Baker’s exact duplicated primary-source URL alias to Bourbon Awareness CL-X serial 000135096; publication year and tasting day unknown. Four other samples unchanged. [Evidence ledger](audits/independent-bourbon-712-2026-12-26.json). Exact query roster additions manually pinned for cinnamon. Catalog and food unchanged; CI/Pages pending.
-
-## Candidate 711
-
-Seven existing practice modes now show recall material before the single advance group and source links afterward. Two-dish source sections are explicitly labelled, both original reasons and shared/individual cautions retained. Tests pin DOM order, exact source links and inspection return, not physical-device performance. CI and Pages pending.
+Direct readable training shortcut from existing profile hero to exact four-field navigator, return to original button; PDF URL and offline save unchanged. Actual 722 baseline in CSS320×568/root32 needed two taps via section chooser; existing collapsed build y6476.25px, opened heading y133.25px. Candidate one tap; CI/Pages pending.
 
 ## Guardrails
 
