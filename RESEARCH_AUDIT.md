@@ -1,6 +1,6 @@
 # Current audit status · December 24, 2026 (published)
 
-## Candidate 400–404 · five distinct wine sample observations (checked Dec 25, 2026)
+## Verified 400–404 · five distinct wine sample observations (checked Dec 25, 2026)
 
 [Scope-specific ledger](audits/independent-wine-2026-12-25-final-five.json). No previous source or tasting replaced; explicit dates distinguish vintage, publication, review year and sample timing. No actual venue identity/strength/stock or matching claims.
 
