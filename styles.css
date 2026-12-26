@@ -608,6 +608,8 @@ body { background-color: var(--obsidian); }
 .compare-dish-control[hidden] { display: none; }
 #compareDishSelect { min-height: 44px; width: 100%; min-width: 0; }
 .compare-row { padding: 9px 0; border-bottom: 1px solid var(--line); }
+.compare-table-dish { padding: .5rem 0; border-top: 1px solid var(--line); min-width: 0; overflow-wrap: anywhere; }
+.compare-table-dish h5 { color: var(--green); font-size: .875rem; margin: 0 0 .25rem; overflow-wrap: anywhere; }
 .compare-row h4 { color: var(--green); font-size: .75rem; margin: 0 0 5px; }
 .compare-row p { color: var(--ink); font-size: .875rem; line-height: 1.45; margin: 0; min-width: 0; overflow-wrap: anywhere; }
 #compareMenuPriceReference { padding: 9px 0; border-bottom: 1px solid var(--line); min-width: 0; overflow-wrap: anywhere; }

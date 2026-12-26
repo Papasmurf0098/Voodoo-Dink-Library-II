@@ -6,9 +6,9 @@ A tasting and service reference for Voodoo Bayou, Palm Beach Gardens. 360 stored
 
 ## Current release
 
-790 is verified live: 1,213 CI tests passed in each of America/New_York and UTC; all 121 checked public paths matched the tested files. 271 verified independent tasting references supplement the 359 distinct profiles. The individual drink review is complete. See [verified handoff](NEXT_SESSION.md) and [release notes](RELEASE_NOTES.md) for deployment evidence; physical iPhone and VoiceOver remain unverified.
+791 is verified live: 1,221 CI tests passed in each of America/New_York and UTC; all 121 checked public paths matched the tested files. 271 verified independent tasting references supplement the 359 distinct profiles. The individual drink review is complete. See [verified handoff](NEXT_SESSION.md) and [release notes](RELEASE_NOTES.md) for deployment evidence; physical iPhone and VoiceOver remain unverified.
 
-Verified 790 adds a Keep both dishes choice when an independent review is opened directly from a verified shared table result. It counts exact review terms within both dishes and opens the existing shared panel; the first-dish catalog stays separate. Candidate 791 adds a direct alphabetic picker when more than six drinks match both selected dishes. It opens the same scoped profile without expanding the list; Back preserves the exact name and both dishes. Full verification pending.
+Verified 790 adds a Keep both dishes choice when an independent review is opened directly from a verified shared table result. It counts exact review terms within both dishes and opens the existing shared panel; the first-dish catalog stays separate. Verified 791 adds a direct alphabetic picker when more than six drinks match both selected dishes. It opens the same scoped profile without expanding the list; Back preserves the exact name and both dishes. Candidate 792 extends the existing comparison scope and pairing selector to retain both dishes, with exact per-drink reasons and an explicit missing-suggestion state. Full verification pending.
 
 ## Find, compare and study
 
