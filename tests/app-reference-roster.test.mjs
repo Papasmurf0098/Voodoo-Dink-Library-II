@@ -36,3 +36,14 @@ test('historical reference waves are explicit, unique and cover the whole additi
  assert.deepEqual(referenceIdsAfterCount(115).slice(0,5),['fortaleza-blanco','fortaleza-reposado','fortaleza-anejo','siete-leguas-blanco','siete-leguas-anejo']);
  assert.throws(()=>referenceIdsAfterCount(42),/Unknown historical cohort/);
 });
+
+test('supplemental review source does not duplicate any primary source under a host alias',()=>{
+ const canonical=url=>{const parsed=new URL(url);return parsed.hostname.toLowerCase().replace(/^www\./,'')+parsed.pathname.replace(/\/$/,'');};
+ const checked=entries.flatMap(entry=>{
+  const reference=getIndependentTastingReference(entry);
+  if(!reference)return [];
+  assert.ok(!(entry.research?.sources||[]).some(source=>canonical(source.url)===canonical(reference.sourceUrl)),entry.id+' repeats primary source');
+  return [entry.id];
+ });
+ assert.deepEqual(checked.sort(),expectedReferenceIds());
+});
