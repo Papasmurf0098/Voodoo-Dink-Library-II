@@ -6,9 +6,11 @@ A tasting and service reference for Voodoo Bayou, Palm Beach Gardens. 360 stored
 
 ## Current release
 
-605 is verified live; 1,036 tests passed in each of America/New_York and UTC; home Find a dish opens existing menu search directly, and selecting a dish lands at its heading with direct scoped result access. 196 separate independent references live. Revision500 preserves development history in compact active records without changing app behavior. Recent improvements make two-dish pairing and exact selected-dish pairing evidence accessible with one tap in the same workflow. See [verified handoff](NEXT_SESSION.md) and [release notes](RELEASE_NOTES.md) for actual deployment status.
+610 is verified live; 1,039 tests passed in each of America/New_York and UTC; home Find a dish opens existing menu search directly, and selecting a dish lands at its heading with direct scoped result access. 196 separate independent references live. Revision500 preserves development history in compact active records without changing app behavior. Recent improvements make two-dish pairing and exact selected-dish pairing evidence accessible with one tap in the same workflow. See [verified handoff](NEXT_SESSION.md) and [release notes](RELEASE_NOTES.md) for actual deployment status.
 
 ## Find, compare and study
+
+- **Regular price scan:** In an exact regular cocktail section, opt in to display recorded menu rates. Ordinary cards remain uncluttered; special and conflicting Brunch prices remain separate.
 
 - **Browse / search:** Exact names and aliases lead Best match. Narrow by family, category, taste/texture, documented strength reference, menu status, cocktail menu section, dish or Saved group. Ingredient-only, tasting-only and original training search are distinct corpora. Search matches identify their context; unresolved tasting claims do not enter positive flavor matches.
 - **Service brief:** The documented palate comes first, followed by relevant pairing and source scope. The full profile retains aroma, body, finish, qualified strength, provenance and original sources. Menu-listed and historical references are distinguished, not actual stock claims.

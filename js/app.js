@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 610;
+const APP_REVISION = 615;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -194,7 +194,7 @@ let renderedFiltersMarkup = null;
 let renderedCardIds = null;
 let renderedDeckDish = null;
 let renderedDeckQuery = null;
-let regularPriceScanSection = '';
+let regularPriceScanScope = '';
 let renderedEmptyMarkup = null;
 let renderedLoadMoreMarkup = null;
 
@@ -1152,8 +1152,9 @@ function handleClick(event) {
   } else if (action === 'toggle-regular-price-scan') {
     if(searchTimer)renderLibrary();
     const toggle=document.querySelector('#regularPriceScanToggle');
-    if(actionTarget!==toggle||toggle.hidden||studyRound||toggle.dataset.section!==state.menuSection)return;
-    regularPriceScanSection=regularPriceScanSection===state.menuSection?'':state.menuSection;
+    const scope=regularPriceScanKey();
+    if(actionTarget!==toggle||toggle.hidden||studyRound||!scope||toggle.dataset.scanScope!==scope)return;
+    regularPriceScanScope=regularPriceScanScope===scope?'':scope;
     renderLibrary();
   } else if (action === 'clear-menu-section-only') {
     if (searchTimer) renderLibrary();
@@ -2157,28 +2158,34 @@ function renderMenuScopeRecovery(navigationCounts,resultCount){
 function activeExactStrengthQuery(){
   return !state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly?parseReferenceStrengthQuery(state.query):null;
 }
-// Opt-in only for one exact regular menu section; never infer a rate
-// from another section (including brunch's distinct conflicting contexts).
+// Opt-in only for an exact regular menu section, or an explicitly selected
+// noncocktail family without a menu section. Never infer rates from another scope.
 const REGULAR_PRICE_SCAN_SECTIONS=new Set(['cocktails','spirit-forward','frozen','after-dinner']);
-function scopedRegularCocktailPrice(entry,section){
-  if(!REGULAR_PRICE_SCAN_SECTIONS.has(section))return null;
-  return getPublishedRegularCocktailPrices(entry).find(price=>price.section===section)||null;
+const REGULAR_PRICE_SCAN_FAMILIES=new Set(['Beer','RTD','Mocktail','Soft Drink','Water']);
+function regularPriceScanKey(){
+  if(state.menuSection)return REGULAR_PRICE_SCAN_SECTIONS.has(state.menuSection)?'section:'+state.menuSection:'';
+  return REGULAR_PRICE_SCAN_FAMILIES.has(state.family)?'family:'+state.family:'';
+}
+function scopedRegularPrice(entry,scope){
+  if(scope.startsWith('section:'))return getPublishedRegularCocktailPrices(entry).find(price=>price.section===scope.slice(8))||null;
+  if(scope.startsWith('family:')&&entry.family===scope.slice(7))return getPublishedOtherMenuPrice(entry);
+  return null;
 }
 function renderRegularPriceScan(results,visible){
-  if(regularPriceScanSection!==state.menuSection)regularPriceScanSection='';
+  const scope=regularPriceScanKey();
+  if(regularPriceScanScope!==scope)regularPriceScanScope='';
   const toggle=document.querySelector('#regularPriceScanToggle');
-  const eligible=REGULAR_PRICE_SCAN_SECTIONS.has(state.menuSection)&&!studyRound;
-  const count=eligible?results.filter(entry=>scopedRegularCocktailPrice(entry,state.menuSection)).length:0;
-  const active=Boolean(count&&regularPriceScanSection===state.menuSection);
+  const count=scope&&!studyRound?results.filter(entry=>scopedRegularPrice(entry,scope)).length:0;
+  const active=Boolean(count&&regularPriceScanScope===scope);
   if(!count&&document.activeElement===toggle)elements.resultCount.focus({preventScroll:true});
   toggle.hidden=!count;
-  toggle.dataset.section=count?state.menuSection:'';
+  toggle.dataset.scanScope=count?scope:'';
   toggle.setAttribute('aria-pressed',String(active));
   const label=(active?'Hide':'Show')+' regular prices'+(count?' ('+count+')':'');
   if(toggle.textContent!==label)toggle.textContent=label;
-  const rate=active?visible.map(entry=>scopedRegularCocktailPrice(entry,state.menuSection)).find(Boolean):null;
-  renderProgramPriceScope('drinkRegularPriceScope',rate?{...rate,regular:true,service:BEVERAGE_MENU_SECTIONS[state.menuSection]}:null,false);
-  return active;
+  const rate=active?visible.map(entry=>scopedRegularPrice(entry,scope)).find(Boolean):null;
+  renderProgramPriceScope('drinkRegularPriceScope',rate?{...rate,regular:true,service:scope.startsWith('section:')?BEVERAGE_MENU_SECTIONS[state.menuSection]:state.family}:null,false);
+  return active?scope:'';
 }
 function renderResults({ appendFrom = 0, navigationCounts = createNavigationCounts(), results = getFiltered(navigationCounts) } = {}) {
   const visible = results.slice(0, state.visible);
@@ -3510,7 +3517,8 @@ function cardMarkup(entry, index) {
   const saved = state.favorites.has(entry.id);
   const subtitle = [entry.subtype || entry.varietal, entry.producer].filter(Boolean).join(' · ');
   const programRate=getPublishedCocktailProgramRate(entry,state.menuSection);
-  const regularRate=!studyRound&&regularPriceScanSection===state.menuSection?scopedRegularCocktailPrice(entry,state.menuSection):null;
+  const scanScope=regularPriceScanKey();
+  const regularRate=!studyRound&&scanScope&&regularPriceScanScope===scanScope?scopedRegularPrice(entry,scanScope):null;
   return `
     <article class="catalog-card" data-card-id="${escapeAttribute(entry.id)}" style="--card-order:${index % 8}">
       <div class="catalog-card__edge" aria-hidden="true"></div>
@@ -3523,7 +3531,7 @@ function cardMarkup(entry, index) {
         <h2><button class="card-open" data-drink-id="${escapeAttribute(entry.id)}" aria-label="Open ${escapeAttribute(entry.name)}"${programRate?` aria-describedby="cardRate-${escapeAttribute(entry.id)} drinkProgramPriceScope"`:regularRate?` aria-describedby="regularCardRate-${escapeAttribute(entry.id)} drinkRegularPriceScope"`:''}>${escapeHtml(entry.name)}</button></h2>
         ${subtitle ? `<p class="catalog-card__meta">${escapeHtml(subtitle)}</p>` : ''}
         ${programRate?`<p id="cardRate-${escapeAttribute(entry.id)}" class="card-program-rate"><strong>${escapeHtml(programRate.rate)}</strong> · Published ${escapeHtml(programRate.program)}</p>`:''}
-        ${regularRate?`<p id="regularCardRate-${escapeAttribute(entry.id)}" class="card-regular-rate"><strong>${escapeHtml(regularRate.rate)}</strong> · Published regular</p>`:''}
+        ${regularRate?`<p id="regularCardRate-${escapeAttribute(entry.id)}" class="card-regular-rate"><strong>${escapeHtml(regularRate.rate)}</strong> · Published regular${regularRate.heading?' · '+escapeHtml(regularRate.heading):''}</p>`:''}
         ${state.trainingOnly ? trainingCardMarkup(entry) : state.ingredientsOnly ? ingredientCardMarkup(entry) : state.tastingOnly ? tastingCardMarkup(entry) : `<p class="catalog-card__preview">${flavorPreviewMarkup(entry)}</p>${entry._previewScope?previewReferenceMarkup(entry):''}${searchContextMarkup(entry)}`}
         ${flavorCardMarkup(entry)}
         ${pairingCardMarkup(entry)}
