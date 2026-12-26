@@ -1,0 +1,129 @@
+{
+  "checkedAt": "2026-12-26",
+  "sourceUrl": "https://voodoobayou.com/menu/",
+  "retrieval": "Direct HTTP200 2026-12-26 07:00:11 and 07:13:09 UTC; separate official Lunch/Dinner headings rechecked for all 17 named oysters, sides, desserts. Raw Oysters heading and half/dozen prices confirmed together; Tasso Mac & Cheese lunch alias distinct from historical Stuffed Mac & Cheese.",
+  "distinct": 17,
+  "placements": 34,
+  "scope": "Regular named oyster, side or dessert price and explicit serving count only; not per-oyster special, combo portion or additional scoop, not current price or stock. No assumed preparation.",
+  "items": [
+    {
+      "id": "raw-oysters",
+      "name": "Raw Oysters",
+      "Lunch": "$15.99 half dozen / $24.99 dozen",
+      "Dinner": "$16.99 half dozen / $24.99 dozen",
+      "portion": "Half dozen/dozen labels as listed; not per-oyster special price."
+    },
+    {
+      "id": "wood-oysters",
+      "name": "Wood-Fired Oysters",
+      "Lunch": "$18.99",
+      "Dinner": "$18.99",
+      "portion": "5 oysters"
+    },
+    {
+      "id": "oysters-rockefeller",
+      "name": "Oysters Rockefeller",
+      "Lunch": "$17.99",
+      "Dinner": "$18.99",
+      "portion": "5 oysters"
+    },
+    {
+      "id": "frenchmen-fried-oysters",
+      "name": "Frenchmen Fried Oysters",
+      "Lunch": "$16.99",
+      "Dinner": "$16.99",
+      "portion": "5 oysters"
+    },
+    {
+      "id": "tasso-ham-mac-cheese",
+      "name": "Tasso Ham Mac & Cheese",
+      "Lunch": "$13",
+      "Dinner": "$13",
+      "portion": null
+    },
+    {
+      "id": "crawfish-cornbread-stuffing",
+      "name": "Crawfish-Cornbread Stuffing",
+      "Lunch": "$8",
+      "Dinner": "$8",
+      "portion": null
+    },
+    {
+      "id": "smokey-collards",
+      "name": "Smokey Collards",
+      "Lunch": "$9",
+      "Dinner": "$9",
+      "portion": null
+    },
+    {
+      "id": "scalloped-potatoes",
+      "name": "Scalloped Potatoes",
+      "Lunch": "$11",
+      "Dinner": "$11",
+      "portion": null
+    },
+    {
+      "id": "braised-green-beans",
+      "name": "Braised Green Beans",
+      "Lunch": "$9",
+      "Dinner": "$9",
+      "portion": null
+    },
+    {
+      "id": "cajun-waffle-fries",
+      "name": "Cajun Waffle Fries",
+      "Lunch": "$8",
+      "Dinner": "$8",
+      "portion": null
+    },
+    {
+      "id": "red-beans-rice",
+      "name": "Red Beans & Rice",
+      "Lunch": "$11",
+      "Dinner": "$11",
+      "portion": null
+    },
+    {
+      "id": "charred-broccolini-cauliflower",
+      "name": "Charred Broccolini & Cauliflower",
+      "Lunch": "$14",
+      "Dinner": "$14",
+      "portion": null
+    },
+    {
+      "id": "beignets",
+      "name": "Beignets",
+      "Lunch": "$12.99",
+      "Dinner": "$12.99",
+      "portion": null
+    },
+    {
+      "id": "chocolate",
+      "name": "Midnight Fortune",
+      "Lunch": "$14.99",
+      "Dinner": "$14.99",
+      "portion": null
+    },
+    {
+      "id": "date-cake",
+      "name": "Date Night Spell",
+      "Lunch": "$12.99",
+      "Dinner": "$12.99",
+      "portion": null
+    },
+    {
+      "id": "holy-sunday",
+      "name": "Holy Sunday",
+      "Lunch": "$15.99",
+      "Dinner": "$15.99",
+      "portion": null
+    },
+    {
+      "id": "elvis",
+      "name": "The Elvis",
+      "Lunch": "$13.99",
+      "Dinner": "$13.99",
+      "portion": null
+    }
+  ]
+}

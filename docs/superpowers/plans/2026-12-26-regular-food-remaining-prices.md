@@ -1,0 +1,7 @@
+# Regular oyster, side and dessert prices — revisions 596–600
+
+Finish exact current Lunch/Dinner food prices: 17 newly priced named dishes, 34 verified placements; total 53/106, all existing listed dishes that explicitly have both Lunch and Dinner labels. Direct HTTP200 Dec26 07:13 UTC verified both named headings, exact raw oyster half/dozen and 5-count wood-fired/Rockefeller/fried; sides and dessert names only, no scoop or guessed portion. Distinct Lunch Tasso Mac & Cheese alias mapped to canonical Tasso Ham Mac & Cheese, never historical Stuffed Mac & Cheese.
+
+- Test all 53 IDs/106 placements, separately compare each dated immutable ledger, and ensure no listed ordinary Lunch/Dinner dish missing. All other service contexts must stay unpriced in lookup. Unknown/historical/source guard remains strict. Red→green for new exact records.
+- Test raw oyster half/dozen versus Wednesday/Happy Hour per-oyster and Rockefeller standalone five-piece plate vs wood-fired HH option; regular fries vs You Pick 2 separate portion and price; selected side with zero reviewed pairing still shows accurate price; desserts identical grouping, no scoop price or inferred standalone ice cream. Keep previous source UI and routing intact.
+- Extend only existing price map and tests, increment revision600 and regenerate hashes. Full CI both zones and live exact paths; verify narrow selected and explicit daypart lookup and special scope preservation. Do not invent prices for Brunch, Thursday standalone prime rib, or lunch combo components.
