@@ -669,6 +669,9 @@ body { background-color: var(--obsidian); }
 .study-panel h4 { color: var(--green); margin: 0 0 .5rem; }
 #studyProgress { color: var(--muted); }
 .study-answer { border-top: 1px solid var(--line); margin-top: 1rem; padding: 1rem 0; }
+.study-price-rows { list-style:none; padding:0; margin:.5rem 0; }
+.study-price-rows .study-price-row + .study-price-row { margin-top:.65rem; padding-top:.5rem; border-top:1px solid var(--line); }
+.study-price-window { display:block; margin-top:.2rem; overflow-wrap:anywhere; }
 .study-actions { margin-top: 1rem; }
 .study-panel button, [data-action="study-start"], [data-action="study-start-build"], [data-action="study-start-build-field"], [data-action="study-start-pairing"] { min-height: 44px; }
 

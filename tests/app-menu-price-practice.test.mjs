@@ -27,10 +27,10 @@ test('explicit Beer scope offers exact eligible price practice, named Stella ans
   assert.match(ui.$('.card-regular-rate').textContent,/\$7 each/);
  }finally{ui.close();}
 });
-test('priced roster includes exact 13 Beer cards; unscoped/all/special/whiskey/zero do not expose an action',async()=>{
+test('priced roster includes exact 13 Beer cards; unscoped/all/whiskey/zero do not expose an action',async()=>{
  let ui=await mount('?family=Beer');try{assert.match(ui.$(start).textContent,/\(13\)/);begin(ui);assert.match(ui.$('#studyProgress').textContent,/1 of 10/);const s=rounds(ui)['price:family:Beer'];assert.equal(s.cards.length,10);assert.equal(s.remaining.length,3);assert.equal(new Set([...s.cards,...s.remaining]).size,13);}
  finally{ui.close();}
- for(const route of ['', '?family=Whiskey', '?family=Cocktail', '?family=Cocktail&menuSection=happy-hour', '?family=Beer&q=zzzxxyyzz']){
+ for(const route of ['', '?family=Whiskey', '?family=Cocktail', '?family=Beer&q=zzzxxyyzz']){
   ui=await mount(route);try{assert.equal(ui.$(start).hidden,true,route);assert.equal(ui.$(start).disabled,true,route);ui.$(start).dispatchEvent(new ui.win.MouseEvent('click',{bubbles:true}));assert.equal(ui.$(panel).hidden,true);}
   finally{ui.close();}
  }
