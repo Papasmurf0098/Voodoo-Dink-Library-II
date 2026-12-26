@@ -1947,14 +1947,16 @@ function refreshExplorationReturn(){
   const origin=explorationReturnEntry(),marker=history.state?.voodoo?.referenceExploreReturn;
   const nav=document.querySelector('#tablePairingResultsNavigation'),table=document.querySelector('#tablePairing');
   const title=document.querySelector('#tablePairingResultsTitle'),note=document.querySelector('#tableReferenceScopeNote');
-  const shared=Boolean(origin&&marker?.second&&referenceExploreReturnMatches(marker)&&!nav.hidden);
+  // A malformed history could retain a valid older return alongside an
+  // invalid shared marker. Do not read its count from that unrelated origin.
+  const choice=origin&&marker?.second&&origin.id===marker.id&&referenceExploreKey(origin)===marker.key&&
+    referenceExploreReturnMatches(marker)&&referenceExploreChoices(origin,marker.stage,marker.dish+'|'+marker.second).find(option=>option.note===marker.note);
+  const shared=Boolean(choice&&!nav.hidden);
   button.hidden=!origin||Boolean(marker?.second&&!shared);
   const label=origin?'Return to '+origin.name:'';
   if(button.querySelector('span').textContent!==label)button.querySelector('span').textContent=label;
   if(shared){
     if(button.parentElement!==nav||button.previousElementSibling!==title)title.after(button);
-    const scope=marker.dish+'|'+marker.second;
-    const choice=referenceExploreChoices(origin,marker.stage,scope).find(option=>option.note===marker.note);
     const heading=choice.count+' shared review matches';
     const context='Both dishes · '+marker.note+' · '+marker.stage+'. Main catalog below is filtered by the first dish, not both.';
     if(title.textContent!==heading)title.textContent=heading;

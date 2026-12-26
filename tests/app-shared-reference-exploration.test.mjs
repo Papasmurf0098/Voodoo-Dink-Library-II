@@ -121,3 +121,22 @@ test('a copied standalone table-source checkpoint cannot expose a two-dish short
   assert.equal(ui.$(scope).value,'');
  }finally{ui.close();}
 });
+
+test('malformed conflicting history markers never expose a shared return or interrupt collection rendering',async()=>{
+ const original=await mount(route);let from,to,source,target;
+ try{
+  await openShared(original);choose(original,scope,pair);source=original.win.location.search;
+  original.click(word);to=structuredClone(original.win.history.state);target=original.win.location.search;
+  original.click(back);await until(()=>original.win.document.activeElement.dataset.note==='apricot');
+  original.win.dispatchEvent(new original.win.Event('pagehide'));from=structuredClone(original.win.history.state);
+ }finally{original.close();}
+ to.voodoo.referenceExploreReturn.key='stale-source';
+ to.voodoo.pairingReturn={id:'black-magic-lemonade',dish:'roast-chicken'};
+ const ui=await mount(target,{configureSessionStorage(win){win.history.replaceState(from,'',source);win.history.pushState(to,'',target);}});
+ try{
+  assert.equal(ui.$('#resultCount').textContent,'6 profiles');
+  assert.deepEqual(pairIds(ui),roster);
+  assert.equal(ui.$(back).hidden,true);assert.equal(ui.$('#tableReferenceScopeNote').hidden,true);
+  assert.equal(ui.$('#tablePairingResultsTitle').textContent,'Shared drinks');
+ }finally{ui.close();}
+});
