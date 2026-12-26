@@ -4609,6 +4609,144 @@ const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
         "line": "Long drying oak and spice, with a sweet undertone."
       }
     ]
+  },
+  "high-west-bourye": {
+    "family": "Whiskey",
+    "name": "High West Bourye",
+    "sampleYear": "2016",
+    "dateLabel": "June 27, 2016 published review · January 2015 Bourye bourbon/rye blend, 92 proof, no age statement; company-provided sample, tasting day unstated; not Son of Bourye or the 2025 primary release",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Jordan Moskal / Breaking Bourbon",
+    "sourceUrl": "https://www.breakingbourbon.com/review/high-west-bourye-2015-release",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Sweet honey and vanilla with a contrasting peppery rye warmth."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Fresh grass, oak and a little evergreen."
+      },
+      {
+        "stage": "Finish",
+        "line": "Wood and leather linger; pronounced warmth through the middle drops away abruptly."
+      }
+    ]
+  },
+  "redemption-high-rye-bourbon": {
+    "family": "Whiskey",
+    "name": "Redemption High Rye Bourbon",
+    "sampleYear": "2022",
+    "dateLabel": "November 28, 2022 published review · Batch 127 High-Rye Bourbon, 46%, 750 mL; reviewer-purchased bottle, tasting day unstated; includes water-diluted observation",
+    "checkedAt": "2026-12-26",
+    "sourceName": "The Scotch Noob",
+    "sourceUrl": "https://scotchnoob.com/2022/11/28/redemption-high-rye-bourbon/",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Dry woody tannins and vanilla lead into candied cherry and gingerbread sweetness. With water, cherry pie fruit and dry oak become more evident."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Clover-like greenery and a vinegar-like edge over subdued caramel and oak-vanilla, with cherry candy, spiced gingerbread and nougat after resting."
+      },
+      {
+        "stage": "Finish",
+        "line": "Medium-long, drying with baking spice and a little charcoal-like bitterness as it fades."
+      }
+    ]
+  },
+  "milam-greene-triple-cask-straight-bourbon-whiskey": {
+    "family": "Whiskey",
+    "name": "Milam & Greene Triple Cask Straight Bourbon Whiskey",
+    "sampleYear": "2021",
+    "dateLabel": "November 26, 2021 published review · Triple Cask historical blend of straight bourbons, 94 proof; tasting day and lot unstated; editorial note does not identify whether purchased or provided",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Jacob Wirt / The Whiskey Wash",
+    "sourceUrl": "https://thewhiskeywash.com/bourbon/whiskey-review-milam-greene-triple-cask-blend-of-straight-bourbon-whiskeys/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Light, smooth mouthfeel with modest heat; spice gives way to tannins."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Bright vanilla with a floral, perfume-like character."
+      },
+      {
+        "stage": "Finish",
+        "line": "Long maple syrup sweetness fading toward gentle cinnamon spice."
+      }
+    ]
+  },
+  "hibiki-17-year": {
+    "family": "Whiskey",
+    "name": "Hibiki 17 Year",
+    "sampleYear": "2014",
+    "dateLabel": "May 2014 tasting note · Hibiki 17 Year blended Japanese whisky, 43%; exact day, lot and sample provision unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "WhiskyCast",
+    "sourceUrl": "https://whiskycast.com/ratings/hibiki-17/",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Clove, chili powder and cinnamon build gradually against honey, banana, vanilla and a little mango."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Vanilla and dried flowers, orange and passion fruit, beeswax, banana and subtle clove."
+      },
+      {
+        "stage": "Finish",
+        "line": "Long, smooth fading spice with hints of banana and coconut."
+      }
+    ]
+  },
+  "westland-garryana-american-single-malt": {
+    "family": "Whiskey",
+    "name": "Westland Garryana American Single Malt",
+    "sampleYear": "2024",
+    "dateLabel": "November 2024 tasting note · Garryana 9th edition (2024), single malt, 50%; exact day, lot and sample provision unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "WhiskyCast",
+    "sourceUrl": "https://whiskycast.com/ratings/westland-garryana-9th-edition/",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Peach pie and toasted marshmallow impressions balance clove and cinnamon bark, with a little peppermint candy."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Roasted almond, cocoa, scorched marshmallow and mild spice."
+      },
+      {
+        "stage": "Finish",
+        "line": "Long with lingering mint."
+      }
+    ]
+  },
+  "ichiros-malt-grain-world-blended-whisky": {
+    "family": "Whiskey",
+    "name": "Ichiro's Malt & Grain World Blended Whisky",
+    "sampleYear": "2018",
+    "dateLabel": "May 2018 tasting note · Ichiro’s Malt & Grain world blend, pictured white-label bottle, review reports 46.5%; separate from the catalog’s 46% primary reference; exact day, lot and sample provision unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "WhiskyCast",
+    "sourceUrl": "https://whiskycast.com/ratings/ichiros-malt-grain/",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Barley-sugar sweetness, ginger, clove and allspice with apricot, pineapple, mango and lemon zest."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Malty scent with oak, sawdust, mild spices and a little grilled pineapple."
+      },
+      {
+        "stage": "Finish",
+        "line": "Long-lasting spice with a lightly tart edge."
+      }
+    ]
   }
 });
 export function getIndependentTastingReference(entry) {
