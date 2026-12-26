@@ -441,3 +441,9 @@ test('optional independent tasting dish scope uses a compact full-width scaled n
  assert.match(css,/\.reference-explore-scope\s*\{[^}]*min-width:\s*0[^}]*font-size:\s*\.875rem[^}]*overflow-wrap:\s*anywhere/);
  assert.match(css,/\.reference-explore-scope select\s*\{[^}]*width:\s*100%[^}]*min-width:\s*0[^}]*max-width:\s*100%[^}]*min-height:\s*44px[^}]*font:\s*inherit/);
 });
+
+test('shared review return and scope text wrap within the existing navigation row',()=>{
+ const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+ assert.match(css,/\.table-pairing-results-navigation > \.pairing-return\s*\{[^}]*max-width:\s*100%[^}]*min-width:\s*0[^}]*overflow-wrap:\s*anywhere/);
+ assert.match(css,/#tableReferenceScopeNote\s*\{[^}]*min-width:\s*0[^}]*overflow-wrap:\s*anywhere/);
+});

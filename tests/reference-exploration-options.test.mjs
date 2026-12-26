@@ -70,3 +70,24 @@ test('representative paired options exactly match the same dish plus literal sta
  assert.deepEqual(referenceExplorationOptions([one,two,three],one,stage),[]);
  assert.deepEqual(referenceExplorationOptions([one,two,three],one,stage,'dish'),[{note:'pine',count:2}]);
 });
+
+test('two-dish review words are counted directly in the exact shared intersection',()=>{
+ const stage=stages[0],origin=entries.find(e=>e.id==='jim-beam-bonded');
+ const choices=referenceExplorationOptions(entries,origin,stage,'roast-chicken','cornbread');
+ assert.equal(choices.find(x=>x.note==='apricot')?.count,3);
+ for(const {note,count} of choices){
+  const matching=filterCatalog(entries,{...FILTER_DEFAULTS,family:'Whiskey',dish:'roast-chicken',query:note,tastingOnly:true,tastingStage:stage})
+   .filter(e=>e.pairings.restaurant.some(p=>p.dishId==='cornbread'));
+  assert.equal(matching.length,count);assert.ok(matching.includes(origin));
+  for(const e of matching)assert.ok(e._tastingStageTokens[stage].filter(word=>word.startsWith(note)).every(word=>word===note||word===note+'s'));
+ }
+ assert.deepEqual(referenceExplorationOptions(entries,origin,stage,'roast-chicken','roast-chicken'),[]);
+ assert.deepEqual(referenceExplorationOptions(entries,origin,stage,'roast-chicken','raw-oysters'),[]);
+ assert.deepEqual(referenceExplorationOptions(entries,origin,stage,'','cornbread'),[]);
+ const pair=(...ids)=>({restaurant:ids.map(dishId=>({dishId}))});
+ const one={id:'one',family:'Whiskey',pairings:pair('a','b'),_tastingStageTokens:{[stage]:['pine']}};
+ const two={id:'two',family:'Whiskey',pairings:pair('a','b'),_tastingStageTokens:{[stage]:['pine']}};
+ const three={id:'three',family:'Whiskey',pairings:pair('a'),_tastingStageTokens:{[stage]:['pineapple']}};
+ assert.deepEqual(referenceExplorationOptions([one,two,three],one,stage,'a'),[]);
+ assert.deepEqual(referenceExplorationOptions([one,two,three],one,stage,'a','b'),[{note:'pine',count:2}]);
+});
