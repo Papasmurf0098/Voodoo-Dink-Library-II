@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 756;
+const APP_REVISION = 757;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -1050,6 +1050,9 @@ function handleClick(event) {
        !current||actionTarget!==current||current.hidden||current.disabled||!current.isConnected||
        current.closest('[hidden],[inert]')||current.dataset.dish!==state.dish)return;
     focusSearchResults();checkpointCollectionPosition();return;
+  }
+  if(action==='pairing-reason-jump'||action==='pairing-reason-back'){
+    navigatePairingReasons(actionTarget,action==='pairing-reason-jump');return;
   }
   if(action==='table-pairing-results-jump'||action==='table-pairing-results-back'){
     const forward=action==='table-pairing-results-jump';
@@ -3442,30 +3445,34 @@ function pairingPrimaryPreviewMarkup(entry,flavorClass){
 // Restore transient disclosure state only for an identical rendered card
 // (including both dish identities, exact evidence, cautions and reasons).
 // No persistence or cross-selection guessing. A changed/removed card
-// returns summary focus to the surrounding selection control.
+// returns local card focus to the surrounding visible selection control.
 function replacePairingCards(deck,markup,fallback,keep=true){
   const focused=document.activeElement;
   const prior=new Map();
-  const key=detail=>{
-    const card=detail.closest('article').cloneNode(true);
-    card.querySelector('.pairing-primary-preview').removeAttribute('open');
-    return card.outerHTML;
+  const focusSelectors=['.pairing-primary-preview > summary','.pairing-reason-jump','[data-pairing-reason-target]','.pairing-reason-back'];
+  const focusSelector=deck.contains(focused)?focusSelectors.find(selector=>focused.matches(selector)):null;
+  const key=card=>{
+    const copy=card.cloneNode(true);
+    copy.querySelector('.pairing-primary-preview')?.removeAttribute('open');
+    return copy.outerHTML;
   };
-  const wasSummary=deck.contains(focused)&&focused.matches('.pairing-primary-preview > summary');
-  if(keep)for(const detail of deck.querySelectorAll('.pairing-primary-preview')){
-    const hadFocus=detail.querySelector('summary')===focused;
-    if(detail.open||hadFocus)prior.set(key(detail),{open:detail.open,hadFocus});
+  if(keep)for(const card of deck.children){
+    const detail=card.querySelector('.pairing-primary-preview');
+    const hadFocus=focusSelector&&card.contains(focused)?focusSelector:null;
+    if(detail?.open||hadFocus)prior.set(key(card),{open:Boolean(detail?.open),focus:hadFocus});
   }
   deck.innerHTML=markup;
   let restored=false;
-  if(prior.size)for(const detail of deck.querySelectorAll('.pairing-primary-preview')){
-    const previous=prior.get(key(detail));
+  if(prior.size)for(const card of deck.children){
+    const previous=prior.get(key(card));
     if(!previous)continue;
-    detail.open=previous.open;
-    if(previous.hadFocus){detail.querySelector('summary').focus({preventScroll:true});restored=true;}
+    const detail=card.querySelector('.pairing-primary-preview');
+    if(detail)detail.open=previous.open;
+    if(previous.focus){card.querySelector(previous.focus)?.focus({preventScroll:true});restored=true;}
   }
-  if(wasSummary&&!restored)fallback.focus({preventScroll:true});
+  if(focusSelector&&!restored)fallback.focus({preventScroll:true});
 }
+
 // The same exact source/field excerpts as the library selection. Do not
 // infer a tasting claim from a broad-text hit or substitute a primary note
 // for a separately dated sample. Ordinary unfiltered cards stay compact.
@@ -3473,6 +3480,44 @@ function pairingSelectionEvidenceMarkup(entry){
   const source=state.trainingOnly?trainingCardMarkup(entry):state.ingredientsOnly?ingredientCardMarkup(entry):state.tastingOnly?tastingCardMarkup(entry,{pairing:true}):searchContextMarkup(entry);
   const flavor=flavorCardMarkup(entry);
   return source||flavor?`<div class="pairing-selection-evidence">${source}${flavor}</div>`:'';
+}
+// A scoped source match may take several screens to read at large text.
+// Provide a local route to the existing reasons, not a duplicate summary.
+function pairingReasonNavigation(entry,primary,secondary=null){
+  if(!pairingPrimaryPreviewScope())return {top:'',wrap:markup=>markup};
+  const key=(secondary?'table':'example')+'-'+entry.id;
+  const groupId='pairing-reasons-'+key,jumpId='pairing-reason-jump-'+key;
+  const identity=`data-pairing-drink="${escapeAttribute(entry.id)}" data-pairing-primary="${escapeAttribute(primary.id)}" data-pairing-secondary="${escapeAttribute(secondary?.id||'')}"`;
+  const scope=[entry.name,primary.name,secondary?.name].filter(Boolean).join(' · ');
+  const label=secondary?'Why these dishes?':'Why this dish?';
+  const top=`<button type="button" id="${escapeAttribute(jumpId)}" class="text-button pairing-reason-action pairing-reason-jump" data-action="pairing-reason-jump" ${identity} aria-controls="${escapeAttribute(groupId)}" aria-label="${escapeAttribute(label+' · '+scope)}">${label} ↓</button>`;
+  return {top,wrap:markup=>`<div class="pairing-card-reasons" id="${escapeAttribute(groupId)}" data-pairing-reason-target role="group" tabindex="-1" aria-label="${escapeAttribute(scope+' · Editorial pairing reasons')}">${markup}<button type="button" class="text-button pairing-reason-action pairing-reason-back" data-action="pairing-reason-back" ${identity} aria-controls="${escapeAttribute(jumpId)}" aria-label="${escapeAttribute(entry.name+' · Back to matched evidence')}">Back to matched evidence ↑</button></div>`};
+}
+function navigatePairingReasons(control,forward){
+  if(searchTimer||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||
+     !pairingPrimaryPreviewScope()||!control.isConnected||control.disabled||
+     control.closest('details:not([open]),[hidden],[inert]'))return;
+  const card=control.closest('article.table-pairing-card,article.dish-example');
+  if(!card)return;
+  const shared=card.classList.contains('table-pairing-card');
+  const deck=document.querySelector(shared?'#tablePairingResults':'#dishExamplesResults');
+  const trigger=card.querySelector(shared?'.table-pairing-open':'.dish-example-open');
+  const {pairingDrink:id,pairingPrimary:primary,pairingSecondary:secondary}=control.dataset;
+  const entry=state.entries.find(item=>item.id===id);
+  if(!deck.contains(card)||deck.hidden||!trigger||trigger.dataset.drinkId!==id||
+     primary!==state.dish||!entry||!card.querySelector('.pairing-selection-evidence'))return;
+  if(shared){
+    if(!tablePairing?.open||!secondary||tablePairing.primary!==primary||tablePairing.second!==secondary||
+       trigger.dataset.tablePrimary!==primary||trigger.dataset.tableSecondary!==secondary||
+       !hasExactTablePairing(entry,primary,secondary))return;
+  }else if(secondary||renderedDishExamplesId!==primary||
+     !entry.pairings?.restaurant?.some(pair=>pair.dishId===primary))return;
+  const current=card.querySelector(forward?'.pairing-reason-jump':'.pairing-reason-back');
+  const target=card.querySelector(forward?'[data-pairing-reason-target]':'.pairing-reason-jump');
+  if(control!==current||!target||control.getAttribute('aria-controls')!==target.id||
+     target.closest('details:not([open]),[hidden],[inert]'))return;
+  target.focus({preventScroll:true});target.scrollIntoView?.({block:forward?'start':'center',behavior:'instant'});
+  checkpointCollectionPosition();
 }
 function tablePairingQuickReadMarkup(entry){
   return `<div class="table-pairing-quick-read">${pairingSelectionEvidenceMarkup(entry)}${pairingPrimaryPreviewMarkup(entry,'table-pairing-flavor')}<p class="table-pairing-strength"><strong>${escapeHtml(formatStrength(entry.strength)||'Not published')}</strong> · ${escapeHtml(selectionStrengthLabel(entry))}${strengthConflictBadge(entry)}</p></div>`;
@@ -3485,7 +3530,9 @@ function tablePairingCardMarkup(entry,first,second,primary,secondary){
   // Share only identical caution text and leave each unique note on its dish.
   const cautions=splitSharedPairingCautions(...pairs.map(pair=>pairingGuidance(entry,pair,{includeReferenceNote:false})));
   const sharedMarkup=cautions.shared.length?`<div class="table-pairing-shared-cautions"><strong>Consider for both dishes</strong>${cautions.shared.map(note=>`<p class="table-pairing-caution">${escapeHtml(note)}</p>`).join('')}</div>`:'';
-  return `<article class="table-pairing-card"><h3><button type="button" class="table-pairing-open" data-drink-id="${escapeAttribute(entry.id)}" data-table-primary="${escapeAttribute(primary.id)}" data-table-secondary="${escapeAttribute(secondary.id)}">${escapeHtml(entry.name)}</button></h3><p class="table-pairing-type">${escapeHtml([entry.family,entry.category&&entry.category!==entry.family?entry.category:entry.subtype].filter(Boolean).join(' · '))}</p>${tablePairingQuickReadMarkup(entry)}<p class="table-pairing-evidence">Editorial suggestions for both dishes${bothQualified?' · '+qualification:''}</p>${pairs.map((p,i)=>`<div class="table-pairing-reason"><strong>${escapeHtml(p.name)}</strong>${!bothQualified&&qualified(p)?`<small>${qualification}</small>`:''}<p>${escapeHtml(p.reason||'No specific pairing reason documented.')}</p>${(i===0?cautions.first:cautions.second).map(note=>`<p class="table-pairing-caution">${escapeHtml(note)}</p>`).join('')}</div>`).join('')}${sharedMarkup}</article>`;
+  const nav=pairingReasonNavigation(entry,primary,secondary);
+  const reasons=`<p class="table-pairing-evidence">Editorial suggestions for both dishes${bothQualified?' · '+qualification:''}</p>${pairs.map((p,i)=>`<div class="table-pairing-reason"><strong>${escapeHtml(p.name)}</strong>${!bothQualified&&qualified(p)?`<small>${qualification}</small>`:''}<p>${escapeHtml(p.reason||'No specific pairing reason documented.')}</p>${(i===0?cautions.first:cautions.second).map(note=>`<p class="table-pairing-caution">${escapeHtml(note)}</p>`).join('')}</div>`).join('')}${sharedMarkup}`;
+  return `<article class="table-pairing-card"><h3><button type="button" class="table-pairing-open" data-drink-id="${escapeAttribute(entry.id)}" data-table-primary="${escapeAttribute(primary.id)}" data-table-secondary="${escapeAttribute(secondary.id)}">${escapeHtml(entry.name)}</button></h3><p class="table-pairing-type">${escapeHtml([entry.family,entry.category&&entry.category!==entry.family?entry.category:entry.subtype].filter(Boolean).join(' · '))}</p>${nav.top}${tablePairingQuickReadMarkup(entry)}${nav.wrap(reasons)}</article>`;
 }
 function refreshTableStudyControl(results,show=true){
   const button=document.querySelector('[data-action="study-start-table-pairing"]');
@@ -3557,7 +3604,7 @@ function renderTablePairing(results){
     renderProgramPriceScope("tablePairingPriceScope",null,true);
     if(!state.foodUnavailable)tablePairing=null;
     details.open=false;select.disabled=true;deck.hidden=true;more.hidden=true;clear.hidden=true;resetOptions();hideSearch();
-    if(renderedTablePairingMarkup!==''){deck.innerHTML='';renderedTablePairingMarkup='';}
+    if(renderedTablePairingMarkup!==''){replacePairingCards(deck,'',details.hidden?elements.resultCount:details.querySelector('summary'),false);renderedTablePairingMarkup='';}
     return;
   }
   if(tablePairing?.primary!==primary.id)tablePairing={primary:primary.id,second:'',open:false,visible:TABLE_PAIRING_STEP,query:''};
@@ -3567,7 +3614,7 @@ function renderTablePairing(results){
   if(!details.open||details.hidden){
     renderProgramPriceScope("tablePairingPriceScope",null,true);
     resetOptions();select.disabled=true;deck.hidden=true;more.hidden=true;clear.hidden=true;hideSearch();
-    if(renderedTablePairingMarkup!==''){deck.innerHTML='';renderedTablePairingMarkup='';}
+    if(renderedTablePairingMarkup!==''){replacePairingCards(deck,'',details.hidden?elements.resultCount:details.querySelector('summary'),false);renderedTablePairingMarkup='';}
     return;
   }
   select.disabled=false;
@@ -3699,15 +3746,19 @@ function renderDishExamples(results) {
   const summary = details.querySelector('summary');
   const headline = `Browse ${picks.length} reviewed examples`;
   if (summary.textContent !== headline) summary.textContent = headline;
-  const markup = available ? picks.map(({entry,pair,style})=>`<article class="dish-example">
+  const markup = available ? picks.map(({entry,pair,style})=>{
+    const nav=pairingReasonNavigation(entry,{id:state.dish,name:pair.name});
+    const reasons=`<p>${escapeHtml(pair.reason)}</p>
+    ${pairingGuidance(entry,pair).map(caution=>`<p class="dish-example-caution">${escapeHtml(caution)}</p>`).join('')}`;
+    return `<article class="dish-example">
     <small>${escapeHtml(style)} · ${escapeHtml(entry.category)}</small>
     <h3><button class="dish-example-open" data-drink-id="${escapeAttribute(entry.id)}">${escapeHtml(entry.name)}</button></h3>
-    ${pairingSelectionEvidenceMarkup(entry)}
+    ${nav.top}${pairingSelectionEvidenceMarkup(entry)}
     ${activeExactStrengthQuery()?.valid?`<p class="dish-example-strength table-pairing-strength"><strong>${escapeHtml(formatStrength(entry.strength)||'Not published')}</strong> · ${escapeHtml(selectionStrengthLabel(entry))}${strengthConflictBadge(entry)}</p>`:''}
     ${pairingPrimaryPreviewMarkup(entry,'dish-example-flavor')}
-    <p>${escapeHtml(pair.reason)}</p>
-    ${pairingGuidance(entry,pair).map(caution=>`<p class="dish-example-caution">${escapeHtml(caution)}</p>`).join('')}
-  </article>`).join('') : '';
+    ${nav.wrap(reasons)}
+  </article>`;
+  }).join('') : '';
   if (renderedDishExamplesMarkup !== markup) { renderedDishExamplesMarkup=markup; replacePairingCards(deck,markup,details.hidden?elements.resultCount:summary,sameDish); }
   if (hadFocus && (details.hidden || (!focused.isConnected && !deck.contains(document.activeElement)))) {
     const next = !details.hidden && details.open && [...deck.querySelectorAll('[data-drink-id]')].find(el=>el.dataset.drinkId===activeId);
