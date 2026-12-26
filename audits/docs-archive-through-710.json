@@ -1,0 +1,38 @@
+{
+  "sourceCommit": "2227ae4c82da976b2b8289af51720745fd2c4f27",
+  "sourceTree": "bcf3db00bede0f0bf20a332b516724320c5862bb",
+  "archivedBytes": 41644,
+  "files": [
+    {
+      "name": "README.md",
+      "archive": "README_HISTORY_through-710.md",
+      "bytes": 10499,
+      "sha256": "cb498d9be7919257417be22994e3e1aa3e50b3440ee34e51a6a2083b1d4a62f0"
+    },
+    {
+      "name": "NEXT_SESSION.md",
+      "archive": "NEXT_SESSION_HISTORY_through-710.md",
+      "bytes": 18607,
+      "sha256": "47aaab45730974bc47d73714860589d85c7081452001efc50bd10d5ec36a5b89"
+    },
+    {
+      "name": "BACKLOG.md",
+      "archive": "BACKLOG_HISTORY_through-710.md",
+      "bytes": 2508,
+      "sha256": "1455c1dec92784054d3eb7c7a12a64a3e120af023c70becdc56349f0373c8dfd"
+    },
+    {
+      "name": "METRICS.md",
+      "archive": "METRICS_HISTORY_through-710.md",
+      "bytes": 4705,
+      "sha256": "e92acfd34766d35eedf51a7c433453ec26483cd5fb6273c39867e840294b4f75"
+    },
+    {
+      "name": "RELEASE_NOTES.md",
+      "archive": "RELEASE_NOTES_HISTORY_through-710.md",
+      "bytes": 5325,
+      "sha256": "d3abcf382396118736a91eda79dea89e7cf8885922d22eac5e72f3d1bd9d0558"
+    }
+  ],
+  "scope": "Byte-exact documentation files from verified actual main revision 710. Older archives remain unchanged. Current status is separately documented."
+}
