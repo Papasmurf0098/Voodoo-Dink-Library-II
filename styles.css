@@ -122,7 +122,8 @@ input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--green); 
 .catalog-card__family { font-size: .75rem; color: var(--muted); margin: 0 0 5px; }
 .catalog-card h2 { font: 600 1.5rem/1.22 var(--serif); letter-spacing: -.018em; margin-bottom: 10px; overflow-wrap: anywhere; }
 .catalog-card__meta { font-size: .75rem; color: var(--muted); margin-bottom: 12px; }
-.card-program-rate, .card-regular-rate { font-size: .8125rem; color: var(--muted); margin: 4px 0 8px; overflow-wrap: anywhere; }
+.card-program-rate { font-size: .8125rem; color: var(--muted); margin: 4px 0 8px; overflow-wrap: anywhere; }
+.card-regular-rate { font-size: .8125rem; color: var(--muted); margin: 4px 0 8px; overflow-wrap: anywhere; }
 .card-program-rate strong, .card-regular-rate strong, .dish-program-rate strong, .dish-regular-rate strong { color: var(--gold); font-weight: 700; }
 .program-price-scope { min-width: 0; flex: 1 1 100%; color: var(--muted); font-size: .8125rem; line-height: 1.45; overflow-wrap: anywhere; margin: 6px 0; }
 .program-price-scope a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; color: var(--green); overflow-wrap: anywhere; }
