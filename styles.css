@@ -760,6 +760,9 @@ body { background-color: var(--obsidian); }
 .dish-lookup summary { cursor: pointer; min-height: 44px; align-content: center; color: var(--gold); }
 .dish-lookup label[for="dishServiceSelect"] { margin-top: 8px; }
 #dishServiceSelect { min-height: 44px; max-width: 100%; }
+#dishDayShortcutWrap { margin-top: 5px; min-width: 0; }
+#dishDayShortcut { display: flex; min-height: 44px; max-width: 100%; text-align: left; white-space: normal; overflow-wrap: anywhere; font-size: .875rem; }
+#dishDayShortcutNote { display: block; color: var(--muted); font-size: .8125rem; line-height: 1.45; overflow-wrap: anywhere; }
 .dish-lookup label.switch-row { display: flex; min-height: 44px; margin: 4px 0; overflow-wrap: anywhere; }
 .dish-lookup .switch-row input { flex-shrink: 0; }
 .dish-lookup-note, #dishLookupCount { color: var(--muted); font-size: .8125rem; line-height: 1.45; margin: 8px 0; overflow-wrap: anywhere; }

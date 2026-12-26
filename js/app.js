@@ -26,7 +26,7 @@ import {
   searchMatchContext,
   searchMatchExcerpts,
   searchDishes, getDishMenuLinks, getPublishedDishLookupRate, getPublishedRegularDishRate, getPublishedRegularDishRates, getPublishedDishServiceRates, getPublishedLunchComboScope, YOU_PICK_TWO_PRICE_REFERENCE,
-  DISH_SERVICES,DISH_PROGRAMS,DISH_LOOKUP_SERVICES,dishLookupServiceLabel,
+  DISH_SERVICES,DISH_PROGRAMS,DISH_LOOKUP_SERVICES,dishLookupServiceLabel,getVenueDishDayShortcut,
   dishSearchAlias, dishServiceContextMatch,
   searchComparison,
   catalogStats,
@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 620;
+const APP_REVISION = 630;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -441,6 +441,7 @@ function renderShell() {
             <input id="dishLookupInput" type="search" class="select-control" placeholder="e.g. crab, sides, Wednesday" autocomplete="off" />
             <label for="dishServiceSelect">Menu service</label>
             <select id="dishServiceSelect" class="select-control"><option value="">Any service</option><optgroup label="Ordinary meal service">${DISH_SERVICES.map(service=>`<option value="${service}">${service}</option>`).join('')}</optgroup><optgroup label="Recorded menu specials">${Object.entries(DISH_PROGRAMS).map(([key,p])=>`<option value="${escapeAttribute(key)}">${escapeHtml(p.label)}</option>`).join('')}</optgroup></select>
+            <div id="dishDayShortcutWrap" hidden><button type="button" class="text-button" id="dishDayShortcut" data-action="dish-day-shortcut" aria-describedby="dishDayShortcutNote"></button><small id="dishDayShortcutNote">Venue weekday · recorded menu reference, not confirmation of current service.</small></div>
             ${happyHourRateMarkup('dishHappyHourRates')}
             <label class="switch-row"><input id="dishMatchesOnly" type="checkbox" /> <span>Only dishes with matching drinks</span></label>
             <p class="dish-lookup-note">Search dish names, ingredients or sections. Choose a recorded special to browse its listed dishes, or use Any service to search across special programs. Regular dish components may differ from a special. Selecting its match opens the dated note. Counts preserve other drink filters; not current availability or allergen verification.</p>
@@ -1219,6 +1220,20 @@ function handleClick(event) {
         }else elements.dishSelect.focus({preventScroll:true});
       }
     }
+  } else if (action === 'dish-day-shortcut') {
+    const wanted={day:actionTarget.dataset.day,service:actionTarget.dataset.service};
+    if(searchTimer)renderLibrary();
+    const field=document.querySelector('#dishLookupInput'),service=document.querySelector('#dishServiceSelect');
+    const wrap=document.querySelector('#dishDayShortcutWrap'),button=document.querySelector('#dishDayShortcut');
+    const current=getVenueDishDayShortcut(new window.Date());
+    const only=document.querySelector('#dishMatchesOnly').checked;
+    const count=current?searchDishes(state.food,'',current.service).filter(dish=>!only||selectionDishCounts.get(dish.id)>0).length:0;
+    if(state.foodUnavailable||actionTarget!==button||!document.querySelector('#dishLookup').open||wrap.hidden||field.value.trim()||service.value||!current||wanted.day!==current.day||wanted.service!==current.service||!count){
+      if(!state.foodUnavailable){renderDishLookup();(wrap.hidden?service:button).focus({preventScroll:true});}
+      return;
+    }
+    service.value=current.service;dishLookupVisible=DISH_LOOKUP_STEP;
+    renderDishLookup();service.focus({preventScroll:true});checkpointCollectionPosition();
   } else if (action === 'dish-lookup-recover') {
     if (searchTimer) renderLibrary();
     if (state.foodUnavailable || actionTarget.hidden || document.querySelector('#dishLookupEmpty').hidden) return;
@@ -1474,12 +1489,13 @@ function handleClick(event) {
     expandCompareResults();
   } else if (action === 'compare-open-profile') {
     openProfile(actionTarget.dataset.profileId,actionTarget);
-  } else if (['compare-jump-pairings','compare-return-overview','compare-jump-tasting','compare-return-tasting'].includes(action)) {
+  } else if (['compare-jump-pairings','compare-return-overview','compare-jump-tasting','compare-return-tasting','compare-jump-price','compare-return-price'].includes(action)) {
     const output=elements.profilePanel.querySelector('#compareOutput');
     const tasting=action==='compare-jump-tasting'||action==='compare-return-tasting';
-    const jump=output?.querySelector(tasting?'[data-action="compare-jump-tasting"]':'[data-action="compare-jump-pairings"]');
+    const price=action==='compare-jump-price'||action==='compare-return-price';
+    const jump=output?.querySelector(price?'[data-action="compare-jump-price"]':tasting?'[data-action="compare-jump-tasting"]':'[data-action="compare-jump-pairings"]');
     if(output&&!output.hidden&&actionTarget.isConnected&&output.contains(actionTarget)&&jump&&!jump.hidden){
-      const destination=action.startsWith('compare-jump-')?output.querySelector(tasting?'#compareIndependentTastingTitle':'#comparePairingRow h4'):jump;
+      const destination=action.startsWith('compare-jump-')?output.querySelector(price?'#compareMenuPriceHeading':tasting?'#compareIndependentTastingTitle':'#comparePairingRow h4'):jump;
       if(destination){
         destination.scrollIntoView?.({block:'start',behavior:'instant'});
         destination.focus({preventScroll:true});
@@ -3068,15 +3084,26 @@ function renderDishLookup() {
   updateHappyHourRateVisibility('dishHappyHourRates',['program:happy-hour','program:happy-hour-bar-bites','program:happy-hour-oysters','program:happy-hour-wings'].includes(service.value));
   const candidates=value=>searchDishes(state.food,field.value,value).filter(dish=>!only||selectionDishCounts.get(dish.id)>0);
   const prospective=candidates('');
+  const shortcut=document.querySelector('#dishLookup').open&&!field.value.trim()&&!service.value?getVenueDishDayShortcut(new window.Date()):null;
+  let shortcutCount=0;
   // Counts and result rows share the exact same helper, including isolated
   // program membership. Only the current local service constraint is excluded.
   let results=[];
   for(const option of service.options){
     const matches=option.value?candidates(option.value):prospective;
+    if(shortcut&&option.value===shortcut.service)shortcutCount=matches.length;
     const label=dishLookupServiceLabel(option.value)+' ('+matches.length+')';
     if(option.textContent!==label)option.textContent=label;
     if(option.value===service.value)results=matches;
   }
+  const shortcutWrap=document.querySelector('#dishDayShortcutWrap'),shortcutButton=document.querySelector('#dishDayShortcut');
+  if(!shortcutCount&&document.activeElement===shortcutButton)service.focus({preventScroll:true});
+  shortcutWrap.hidden=!shortcutCount;
+  shortcutButton.dataset.day=shortcutCount?shortcut.day:'';
+  shortcutButton.dataset.service=shortcutCount?shortcut.service:'';
+  const shortcutLabel=shortcutCount?shortcut.day+' · '+shortcut.label+' ('+shortcutCount+')':'';
+  if(shortcutButton.textContent!==shortcutLabel)shortcutButton.textContent=shortcutLabel;
+
   const deck = document.querySelector('#dishLookupResults');
   const focused=deck.contains(document.activeElement)?document.activeElement:null;
   const focusedId=focused?.dataset?.dish;
@@ -4131,6 +4158,9 @@ const COMPARISON_FOCUS_TARGETS=Object.freeze({
   'recipe-jump':'[data-action="compare-jump-recipe"]',
   'pairing-heading':'#comparePairingRow h4',
   'pairing-jump':'[data-action="compare-jump-pairings"]',
+  'price-heading':'#compareMenuPriceHeading',
+  'price-jump':'[data-action="compare-jump-price"]',
+  'price-return':'[data-action="compare-return-price"]',
   'tasting-heading':'#compareIndependentTastingTitle',
   'tasting-jump':'[data-action="compare-jump-tasting"]',
   'scope-dish':'[data-action="compare-dish-scope"]',
@@ -4623,7 +4653,7 @@ function comparisonMenuPriceMarkup(entries){
     sources.get(url).add(row.checkedAt);
   }
   const sourceMarkup=[...sources].map(([url,dates])=>`Checked ${[...dates].sort().map(escapeHtml).join(' · ')}. <a class="training-source-link" href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Published drink price source (opens in new tab)">Menu source ↗</a>`).join(' ');
-  return `<section id="compareMenuPriceReference" aria-labelledby="compareMenuPriceHeading"><h4 id="compareMenuPriceHeading">Published menu price references</h4><div class="compare-columns">${prices.map(({rows,brunchConflict},index)=>`<div><span class="comparison-sr">${escapeHtml(entries[index].name)}: </span>${rows.length?rows.map(row=>`<p><strong>${escapeHtml(row.rate)}</strong> · ${escapeHtml(row.label)}</p>`).join(''):'<p>No exact published price recorded.</p>'}${brunchConflict?'<p class="comparison-hint">Different published rates; confirm current price and charging unit.</p>':''}</div>`).join('')}</div><p class="comparison-hint">${sourceMarkup} Confirm current price, portion and eligibility; not an availability or package-size guarantee.</p></section>`;
+  return `<section id="compareMenuPriceReference" aria-labelledby="compareMenuPriceHeading"><h4 id="compareMenuPriceHeading" tabindex="-1">Published menu price references</h4><button type="button" class="text-button compare-return-overview" data-action="compare-return-price" aria-controls="compareHeading">Back to comparison top ↑</button><div class="compare-columns">${prices.map(({rows,brunchConflict},index)=>`<div><span class="comparison-sr">${escapeHtml(entries[index].name)}: </span>${rows.length?rows.map(row=>`<p><strong>${escapeHtml(row.rate)}</strong> · ${escapeHtml(row.label)}</p>`).join(''):'<p>No exact published price recorded.</p>'}${brunchConflict?'<p class="comparison-hint">Different published rates; confirm current price and charging unit.</p>':''}</div>`).join('')}</div><p class="comparison-hint">${sourceMarkup} Confirm current price, portion and eligibility; not an availability or package-size guarantee.</p></section>`;
 }
 // Mark only literal source text shared within the same field. Never infer
 // equivalent products, quantities, recipes or absent ingredients from a list.
@@ -4774,16 +4804,18 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen} = {}) {
     ['Evidence and availability', entry => [entry.research?.profileLevel, entry.research?.ambiguityStatus, entry.menu?.status === 'listed' ? (entry.menu.seasonal ? 'Seasonal listing checked ' + (entry.menu.checkedAt || 'unknown date') + '; current availability not confirmed.' : 'Menu listed; actual venue availability not confirmed.') : 'Historical reference; not found on retrieved menu.'].filter(Boolean).join(' — ')],
   ];
   const independentCount=[left,right].filter(getIndependentTastingReference).length;
+  const priceMarkup=comparisonMenuPriceMarkup([left,right]);
   const trainingMarkup=comparisonTrainingMarkup([left,right]);
   const ingredientMarkup=comparisonIngredientMarkup([left,right],Boolean(trainingMarkup));
   output.innerHTML = `<div class="compare-output-heading"><h3 id="compareHeading" tabindex="-1">Drink comparison</h3><div class="compare-output-actions"><button type="button" class="text-button" data-action="share-comparison">Share comparison</button><button class="text-button" data-action="compare-clear">Clear comparison</button></div></div>
     <button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-pairings" aria-controls="comparePairingRow" hidden>Jump to food pairing suggestions ↓</button>
+    ${priceMarkup?'<button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-price" aria-controls="compareMenuPriceReference">Jump to menu prices ↓</button>':''}
     ${independentCount?`<button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-tasting" aria-controls="compareIndependentTasting">Jump to additional tasting (${independentCount} reference${independentCount===1?'':'s'}) ↓</button>`:''}
     ${trainingMarkup||ingredientMarkup?`<button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-recipe" aria-controls="${trainingMarkup?'compareTraining':'compareIngredientRow'}">Jump to ${trainingMarkup?'original training builds':'recorded ingredients'} ↓</button>`:''}
     <div class="compare-columns compare-name-row"><div><strong>${escapeHtml(left.name)}</strong>${tastingEvidenceScopeMarkup(contexts.get(left.id))}</div><div><strong>${escapeHtml(right.name)}</strong>${tastingEvidenceScopeMarkup(contexts.get(right.id))}<button type="button" class="text-button compare-open-profile" data-action="compare-open-profile" data-profile-id="${escapeAttribute(right.id)}" aria-label="Open ${escapeAttribute(right.name)} profile">Open profile ↗</button></div></div>
     ${comparisonSharedPalateMarkup([left,right],contexts)}
     ${tastingRows.map(row=>comparisonRowMarkup(row,[left,right])).join('')}
-    ${comparisonMenuPriceMarkup([left,right])}
+    ${priceMarkup}
     ${comparisonIndependentTastingMarkup([left,right])}
     ${ingredientMarkup}
     ${trainingMarkup}

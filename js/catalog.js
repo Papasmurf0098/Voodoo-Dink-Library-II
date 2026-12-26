@@ -362,6 +362,12 @@ const REVIEWED_NAME_ALIASES = new Map([
   ['svedka-vodka',['SVEDKA Vodka','Svedke Vodko']],
   // BTI standard 1796 rum title, not the separate Arabica Coffee Cask.
   ['santa-teresa-1796',['Santa Teresa 1796','Santa Teresa 1796 Triple-Aged Solera Rum']],
+  // Exact Brunch Bottomless heading and menu names, checked 2026-12-26:
+  // https://voodoobayou.com/menu/. Navigation only; no price/portion inference.
+  ['bottomless-mimosa',['Mimosa','Bottomless Mimosa','Bottomless Mimosas']],
+  ['boujie-mimosa',['Boujie Mimosa','Boujie Bottomless']],
+  ['endless-bloody-mary',['Endless Bloody Mary','Endless Bloody Marys']],
+
 ]);
 function reviewedNameAliases(entry) {
   const [name,...aliases]=REVIEWED_NAME_ALIASES.get(entry.id)||[];
@@ -803,6 +809,17 @@ export const DISH_PROGRAMS=Object.freeze({
 });
 export const DISH_LOOKUP_SERVICES=Object.freeze([...DISH_SERVICES,...Object.keys(DISH_PROGRAMS)]);
 export const dishLookupServiceLabel=service=>Object.hasOwn(DISH_PROGRAMS,service)?DISH_PROGRAMS[service].label:service||'Any service';
+// Dated program headings, not a schedule/holiday/opening-hours assertion.
+// Calendar-day choice is in venue time, independent of device time zone.
+const VENUE_DAY_DISH_SHORTCUTS=Object.freeze({Monday:'program:you-pick-2',Tuesday:'program:fat-tuesdays',Wednesday:'program:wild-oyster-wednesday',Thursday:'program:prime-rib-thursday',Friday:'program:you-pick-2',Saturday:'Brunch',Sunday:'Brunch'});
+export function getVenueDishDayShortcut(date=new Date()){
+  try{
+    const day=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'long'}).format(date);
+    const service=VENUE_DAY_DISH_SHORTCUTS[day];
+    return service?{day,service,label:dishLookupServiceLabel(service)}:null;
+  }catch{return null;}
+}
+
 function programDishNote(dish,service,query=''){
   if(!Object.hasOwn(DISH_PROGRAMS,service))return null;
   const notes=(dish.serviceEvidence||[]).filter(note=>DISH_PROGRAMS[service].notes.includes(note.label)&&typeof note.sourceUrl==='string'&&note.sourceUrl.startsWith('https://voodoobayou.com/'));
@@ -1314,6 +1331,7 @@ export function searchMatchExcerpts(entry,query,limit=2) {
   const exactAlias=reviewedNameAliases(entry).find(alias=>normalizeText(alias)===normalizeText(query));
   if(exactAlias){
     const field=({
+      'Bottomless Mimosa':'Menu name · singular search alias',
       'Grey Whale Gin':'Original training spelling · p27',
       'Liquor 43':'Menu / original training spelling · p16',
       'Brancamenta':'Producer spelling',
