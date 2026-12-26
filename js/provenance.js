@@ -5103,6 +5103,121 @@ const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
       }
     ],
     "checkedAt": "2026-12-26"
+  },
+  "rough-rider-happy-warrior-straight-bourbon-cask-strength": {
+    "family": "Whiskey",
+    "name": "Rough Rider Happy Warrior Straight Bourbon Cask Strength",
+    "sampleYear": "2026",
+    "dateLabel": "January 13, 2026 published review · Batch 35, 114 proof (57%), brandy-rinsed Chardonnay barrel-finished bourbon; complimentary sample disclosed, tasting day unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Jordan Moskal / Breaking Bourbon",
+    "sourceUrl": "https://breakingbourbon.com/review/rough-rider-the-happy-warrior-bourbon",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Oak, rye spice and grain against a vegetal mint-pea character and stale wine."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Strongly grassy and earthy, with mushroom, snap pea and forest-floor impressions."
+      },
+      {
+        "stage": "Finish",
+        "line": "Rye warmth, mushroom and snap pea; stale oak and grassy notes linger."
+      }
+    ]
+  },
+  "rough-rider-the-big-stick-cask-strength-rye": {
+    "family": "Whiskey",
+    "name": "Rough Rider The Big Stick Cask Strength Rye",
+    "sampleYear": "2026",
+    "dateLabel": "January 2, 2026 published review · Batch 43, 121 proof (60.5%), cask-strength rye; complimentary sample disclosed, tasting day unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Jordan Moskal / Breaking Bourbon",
+    "sourceUrl": "https://www.breakingbourbon.com/review/rough-rider-the-big-stick-rye",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Pronounced rye spice and spearmint, warm baking spice, a little vanilla, grain and new oak."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Rye grain and bread with fresh oak."
+      },
+      {
+        "stage": "Finish",
+        "line": "Green peppercorn, drying oak and lingering rye spice."
+      }
+    ]
+  },
+  "amador-double-barrel-bourbon": {
+    "family": "Whiskey",
+    "name": "Amador Double Barrel Bourbon",
+    "sampleYear": "2017",
+    "dateLabel": "December 27, 2017 published review · historical Kentucky bourbon finished in Napa Valley wine barrels, 86.8 proof (43.4%); purchase or sample provision not resolved, lot and tasting day unstated; not later Classic or Wheated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Julia Smith / The Whiskey Wash",
+    "sourceUrl": "https://thewhiskeywash.com/bourbon/whiskey-review-amador-double-barrel-kentucky-bourbon-whiskey/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Cinnamon, sweet corn, vanilla and raisin, with saffron, cocoa, marigold-like floral notes and a puff of smoke."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Buttery biscuit, vanilla, cinnamon, candy, coffee and faint marigold."
+      },
+      {
+        "stage": "Finish",
+        "line": "Lingering, sharp, nearly tannic edge."
+      }
+    ]
+  },
+  "rough-rider-bourbon": {
+    "family": "Whiskey",
+    "name": "Rough Rider Bourbon",
+    "sampleYear": "2026",
+    "dateLabel": "January 20, 2026 published review · straight bourbon finished in French oak ex-brandy casks, 90 proof (45%); complimentary sample disclosed, exact batch and tasting day unstated; conditional expression comparison",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Eric Hasman / Breaking Bourbon",
+    "sourceUrl": "https://www.breakingbourbon.com/review/rough-rider-straight-bourbon-finished-in-brandy-casks",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Thin, grain-forward mouthfeel with sweet corn, vanilla, roasted marshmallow and fig."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Raw barley, damp stone, mint, corn, brown sugar and subtle oak."
+      },
+      {
+        "stage": "Finish",
+        "line": "Cinnamon, marzipan, dried apple, brown sugar, nutmeg and dates; flavors fade quickly."
+      }
+    ]
+  },
+  "patron-extra-anejo": {
+    "family": "Spirit",
+    "name": "PATRÓN Extra Añejo",
+    "sampleYear": "2023",
+    "dateLabel": "November 9, 2023 published professional tasting · standard three-year core Extra Añejo, 40%, not the 5-, 7- or 10-year releases, Gran Piedra or El Alto; method, tasting day, lot and provision unstated; almond-like sensory note, not ingredient or allergy evidence",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Zach Johnston / Uproxx",
+    "sourceUrl": "https://uproxx.com/life/every-patron-tequila-ranked-2023/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Plum and marmalade, roasted agave, cocoa and an almond-like impression over honey and vanilla."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Date, fig and prune with winter spice, vanilla, caramelized agave and banana."
+      },
+      {
+        "stage": "Finish",
+        "line": "Soft oak, sage, dark fruit, honey, caramel, vanilla and white pepper."
+      }
+    ]
   }
 });
 export function getIndependentTastingReference(entry) {
