@@ -14,7 +14,7 @@
 
 ## Candidate 740–744
 
-Five distinct American whiskeys (Balcones Texas Pot Still, standard Yellowstone Select, Longbranch with historical dilution scope, 100-proof historical Contradiction Batch 6, standard Sazerac without inferred age); [ledger](audits/independent-american-whiskey-740-2026-12-26.json), 242→247 proposed, all prior records unchanged. Combined prior 739 CI also exposed stale broad marzipan fixture: Spirit-wide query now correctly matches the Luxardo source as well as both BTI gin reviews. Preserve exact three-ID broad roster and constrain original BTI inspection workflow to Gin. Full combined CI required.
+Five distinct American whiskeys (Balcones Texas Pot Still, standard Yellowstone Select, Longbranch with historical dilution scope, 100-proof historical Contradiction Batch 6, standard Sazerac without inferred age); [ledger](audits/independent-american-whiskey-740-2026-12-26.json), 242→247 proposed, all prior records unchanged. Combined prior 739 CI also exposed stale broad marzipan fixture: Spirit-wide query now correctly matches the Luxardo source as well as both BTI gin reviews. Preserve exact three-ID broad roster and constrain original BTI inspection workflow to Gin. Full combined CI required. First 744 CI found the Balcones paraphrase “weighty” incidentally matched the word-prefix weight search without a recorded body/weight term. Restore the critic’s exact sensory character, thick/oily, and explicitly test all three body aliases remain absent while preserving the palpable texture. No test weakened.
 
 ## Candidate 735–739
 

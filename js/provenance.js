@@ -4234,7 +4234,7 @@ const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
     "rows": [
       {
         "stage": "Texture / palate",
-        "line": "Oily, weighty mouthfeel; honey and caramel soften the spice, with background tobacco and leather."
+        "line": "Thick, oily mouthfeel; honey and caramel soften the spice, with background tobacco and leather."
       },
       {
         "stage": "Aroma",

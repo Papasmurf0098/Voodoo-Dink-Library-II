@@ -26,6 +26,9 @@ test('five distinct American whiskey tastings preserve dates, exact expressions 
  assert.match(getIndependentTastingReference(get('sazerac-rye-6-year')).dateLabel,/age not stated/);
  assert.equal(tastingMatchLines(get('wild-turkey-longbranch'),'cookie dough','Additional finish').length,0);
  assert.match(getIndependentTastingReference(get('wild-turkey-longbranch')).rows[0].line,/water/i);
+ const balcones=get('balcones-texas-pot-still-bourbon');
+ assert.match(getIndependentTastingReference(balcones).rows[0].line,/Thick, oily mouthfeel/);
+ for(const term of ['body','bodied','weight'])assert.equal(tastingMatchLines(balcones,term,'Additional references').length,0,'source did not specify body or weight');
 });
 test('the historical Contradiction palate search opens the batch-specific review and keeps source context',async()=>{
  const ui=await mount('?family=Whiskey&tasting=1&tastingStage=Additional+palate+%2F+texture&q=bubble+gum');
