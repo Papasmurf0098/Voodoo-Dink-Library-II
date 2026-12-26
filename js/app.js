@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 650;
+const APP_REVISION = 655;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -1520,6 +1520,16 @@ function handleClick(event) {
         checkpointComparisonPosition();
       }
     }
+  } else if (action==='compare-build-field-jump'||action==='compare-build-field-return') {
+    const output=elements.profilePanel.querySelector('#compareOutput'),build=output?.querySelector('#compareTraining'),field=actionTarget.dataset.field;
+    if(!output||output.hidden||!build?.open||!actionTarget.isConnected||!build.contains(actionTarget)||!TRAINING_REFERENCE_FIELDS.some(([key])=>key===field))return;
+    const jump=build.querySelector('#compare-build-jump-'+field),heading=build.querySelector('#compare-build-heading-'+field);
+    const back=heading?.parentElement.querySelector('[data-action="compare-build-field-return"]');
+    if(!jump||!heading||actionTarget!==(action==='compare-build-field-jump'?jump:back))return;
+    const target=action==='compare-build-field-jump'?heading:jump;
+    target.scrollIntoView?.({block:'start',behavior:'instant'});
+    target.focus({preventScroll:true});
+    checkpointComparisonPosition();
   } else if (['compare-jump-recipe','compare-jump-recorded','compare-jump-build','compare-return-recipe'].includes(action)) {
     const output=elements.profilePanel.querySelector('#compareOutput');
     const jump=output?.querySelector('[data-action="compare-jump-recipe"]');
@@ -4213,6 +4223,11 @@ const COMPARISON_FOCUS_TARGETS=Object.freeze({
   'recipe-training':'#compareTraining > summary',
   'recipe-recorded':'#compareIngredientRow h4',
   'recipe-jump':'[data-action="compare-jump-recipe"]',
+  ...Object.fromEntries(['ingredients','build','ice','presentation'].flatMap(field=>[
+    ['recipe-field-jump-'+field,'#compare-build-jump-'+field],
+    ['recipe-field-heading-'+field,'#compare-build-heading-'+field],
+    ['recipe-field-return-'+field,'#compareTraining [data-build-field="'+field+'"] [data-action="compare-build-field-return"]']
+  ])),
   'pairing-heading':'#comparePairingRow h4',
   'pairing-jump':'[data-action="compare-jump-pairings"]',
   'price-heading':'#compareMenuPriceHeading',
@@ -4761,11 +4776,12 @@ function comparisonTrainingMarkup(entries) {
   }).join('');
   const fields=TRAINING_REFERENCE_FIELDS.map(([key,label])=>({key,label,shared:sharedComparisonWording(sheets.map(sheet=>sheet.text[key]))}));
   return `<details id="compareTraining" class="compare-training"><summary>Compare original training builds</summary>
+    <nav id="compareBuildFieldNavigation" aria-label="Jump to compared original field"><p id="compareBuildFieldScope" class="comparison-hint">Two original training pages · not confirmed current house recipes.</p><div class="training-field-jumps">${fields.map(({key})=>`<button type="button" class="text-button" id="compare-build-jump-${key}" data-action="compare-build-field-jump" data-field="${key}" aria-controls="compare-build-heading-${key}">${escapeHtml(TRAINING_FIELDS[key])} ↓</button>`).join('')}</div></nav>
     <button type="button" class="text-button compare-return-overview" data-action="compare-return-recipe" aria-controls="compareHeading">Back to comparison top ↑</button>
     ${entries.some(entry=>entry.ingredients?.length)?'<button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-recorded" aria-controls="compareIngredientRow">Recorded ingredients ↑</button>':''}
     <p class="comparison-hint">These transcriptions are not confirmed current house recipes. Ingredient measures and batch pours are separate; batch preparation may not be included. Confirm current service instructions. Not allergen verification.${fields.some(field=>field.shared.size)?' Same wording marks exact matching text in the same field on both pages, not equivalent recipes.':''}</p>
     <div class="compare-columns compare-build-sources">${headers}</div>
-    ${fields.map(({key,label,shared})=>`<section class="compare-build-field" data-build-field="${key}"><h4>${label}</h4><div class="compare-columns">${entries.map((entry,i)=>`<div><span class="comparison-sr">${escapeHtml(entry.name)}: </span>${comparisonLineList(sheets[i].text[key],shared)}</div>`).join('')}</div></section>`).join('')}
+    ${fields.map(({key,label,shared})=>`<section class="compare-build-field" data-build-field="${key}"><h4 id="compare-build-heading-${key}" tabindex="-1" aria-describedby="compareBuildFieldScope">${label}</h4><button type="button" class="text-button training-field-return" data-action="compare-build-field-return" data-field="${key}" aria-controls="compareBuildFieldNavigation">Back to fields ↑</button><div class="compare-columns">${entries.map((entry,i)=>`<div><span class="comparison-sr">${escapeHtml(entry.name)}: </span>${comparisonLineList(sheets[i].text[key],shared)}</div>`).join('')}</div></section>`).join('')}
     <button type="button" class="text-button compare-return-overview" data-action="compare-return-recipe" aria-controls="compareHeading">Back to comparison top ↑</button>
     </details>`;
 }
