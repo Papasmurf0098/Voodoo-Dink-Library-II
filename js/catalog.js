@@ -629,7 +629,8 @@ export function enrichEntry(entry, index = 0) {
     // These are literal alternative words for an explicitly stated body or
     // weight in this source stage, not a new sensory or ingredient claim.
     const bodyWords=['body','bodied','weight'];
-    return row.field==='Texture / palate'&&row.tokens.some(token=>bodyWords.includes(token))
+    const weightyMouthfeel=affirmativeTastingClauses(row.line).some(line=>/\bweighty mouthfeel\b/.test(normalizeText(line)));
+    return row.field==='Texture / palate'&&(row.tokens.some(token=>bodyWords.includes(token))||weightyMouthfeel)
       ? {...row,tokens:[...new Set([...row.tokens,...bodyWords])],bodySizes:[...new Set(affirmativeTastingClauses(row.line).flatMap(bodySizePhrases))]} : row;
   });
   return {

@@ -50,3 +50,11 @@ test('RTD family supports scoped first independent tasting result, source inspec
   ui.click('[data-action="close-profile"]');await until(()=>ui.win.document.activeElement?.dataset?.drinkId==='high-noon-black-cherry');
  }finally{ui.close();}
 });
+
+test('explicit weighty mouthfeel is a generic body synonym, not a stated body size',()=>{
+ const e=get('slaughter-house-american-whiskey');
+ for(const q of ['body','bodied','weight']){
+  const lines=tastingMatchLines(e,q,'Additional palate / texture');assert.equal(lines.length,1);assert.match(lines[0].line,/Weighty mouthfeel/);
+ }
+ for(const q of ['full body','medium body','light body'])assert.equal(tastingMatchLines(e,q,'Additional references').length,0);
+});
