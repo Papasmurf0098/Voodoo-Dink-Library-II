@@ -2,7 +2,9 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
-**Candidate 793:** exact published drink rates follow the existing selected menu section or family and explicit price scan into shared and dish-example cards. A local shared-price switch controls the same opt-in, with a dated local source notice. Exact selected program rates remain separate; Brunch retains both printed rates and units. No new catalog or price assertions. Full verification pending.
+**Candidate 794:** Explicit regular add-ons & requests search in Find a dish, including scoped exact matching choices and request (with full caution), prospective counts, direct open/focus of dated options context and recovery without changing drink filters. Ordinary dish search, specials, existing price records and data unchanged. Full verification pending.
+
+**Verified 793:** exact published drink rates follow the existing selected menu section or family and explicit price scan into shared and dish-example cards. A local shared-price switch controls the same opt-in, with a dated local source notice. Exact selected program rates remain separate; Brunch retains both printed rates and units. No new catalog or price assertions. PR 219, 1,236 CI tests each timezone, 121 verified public files; actual CSS320×568/root32 Stella price in shared card and main scope on one tap; both reasons retained, zero measured overflow or short targets.
 
 **Verified 792:** from an exact two-dish shared card or name picker, the existing comparison scope offers both dishes. Choosing a scoped alternative shows both exact reasons for each drink, with missing reviewed suggestions stated separately. Existing single-dish, library, independent stage and strength scopes remain optional; no private table choice in public comparison links. PR 218, 1,228 CI tests each timezone, 121 exact public paths; actual narrow doubled-text chicken/cornbread 92 shared alternatives, four separately labeled reasons, exact jump/return; switching to single dish yielded 162/97 and missing Bernheim Cornbread suggestion showed clearly. No observed overflow or short targets.
 

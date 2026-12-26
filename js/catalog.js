@@ -1127,6 +1127,23 @@ export function getDishMenuLinks(dishes,id){
   return result.sort((a,b)=>a.dish.name.localeCompare(b.dish.name)||a.dish.id.localeCompare(b.dish.id));
 }
 
+// Explicit regular ordering corpus: never index optional choices as base
+// ingredients or special membership. Match all words within a single option
+// (or the request sentence), not across unrelated options. Keep the full
+// request and its caveat for display, but don't search the caveat itself.
+export function dishRegularOptionMatches(dish, query = '', service = '') {
+  const row=dish?.regularOptions;
+  if(!['','Lunch','Dinner'].includes(service)||dish?.status!=='listed'||dish.service!=='Lunch / Dinner'||row?.scope!=='Lunch / Dinner'||!Array.isArray(row.addOns)||!row.addOns.length)return null;
+  const terms=tokenize(query);
+  const addOns=row.addOns.filter(option=>matchesDishTerms(dishTokens(option),terms));
+  const request=row.request&&matchesDishTerms(dishTokens(row.request.split(/\.\s+Confirm\b/i)[0]),terms)?row.request:'';
+  return addOns.length||request?{addOns,request,checkedAt:row.checkedAt}:null;
+}
+export function searchDishRegularOptions(dishes, query = '', service = '') {
+  return dishes.filter(dish=>dishRegularOptionMatches(dish,query,service))
+    .sort((a,b)=>a.name.localeCompare(b.name));
+}
+
 export function searchDishes(dishes, query = '', service = '') {
   const normalized = normalizeText(query);
   const terms = tokenize(query);
