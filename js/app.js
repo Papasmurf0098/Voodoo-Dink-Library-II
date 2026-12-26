@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 419;
+const APP_REVISION = 424;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -2854,6 +2854,24 @@ function tableMenuContextText(primary,secondary,query=''){
   const note=dishServiceContextMatch(secondary,query);
   return scope+(note?` Search matches recorded special note: ${note}. Ordinary pairing reasons may not describe its special preparation.`:'');
 }
+function tablePairingQuickReadMarkup(entry){
+  // A profile preview is not the exact matched evidence when the user has
+  // selected another corpus; retain the existing wording and scope.
+  const sourceScope=additionalTastingSelected()?'Primary profile · not the matched additional reference':
+    state.trainingOnly?'Primary profile · not the matched training line':
+    state.ingredientsOnly?'Primary profile · not the matched ingredient list':
+    state.tastingOnly?'Primary profile · not the matched tasting-note excerpt':'';
+  return `<div class="table-pairing-quick-read">${sourceScope?`<p class="table-pairing-preview-scope">${escapeHtml(sourceScope)}</p>`:''}<p class="table-pairing-flavor">${flavorPreviewMarkup(entry)}</p>${entry._previewScope?previewReferenceMarkup(entry):''}<p class="table-pairing-strength"><strong>${escapeHtml(formatStrength(entry.strength)||'Not published')}</strong> · ${escapeHtml(strengthScopeLabel(entry.strength))}${strengthConflictBadge(entry)}</p></div>`;
+}
+function tablePairingCardMarkup(entry,first,second,primary,secondary){
+  const pairs=[first,second];
+  const qualified=pair=>Boolean(entry.pairingReview?.conditional||pair.conditional);
+  const bothQualified=pairs.every(qualified);
+  const qualification='Reference-dependent; confirm bottle or recipe';
+  // State shared editorial scope once; retain per-dish qualification when
+  // not shared and every specific pairing caution regardless of scope.
+  return `<article class="table-pairing-card"><h3><button type="button" class="table-pairing-open" data-drink-id="${escapeAttribute(entry.id)}" data-table-primary="${escapeAttribute(primary.id)}" data-table-secondary="${escapeAttribute(secondary.id)}">${escapeHtml(entry.name)}</button></h3><p class="table-pairing-type">${escapeHtml([entry.family,entry.category&&entry.category!==entry.family?entry.category:entry.subtype].filter(Boolean).join(' · '))}</p>${tablePairingQuickReadMarkup(entry)}<p class="table-pairing-evidence">Editorial suggestions for both dishes${bothQualified?' · '+qualification:''}</p>${pairs.map(p=>`<div class="table-pairing-reason"><strong>${escapeHtml(p.name)}</strong>${!bothQualified&&qualified(p)?`<small>${qualification}</small>`:''}<p>${escapeHtml(p.reason||'No specific pairing reason documented.')}</p>${pairingGuidance(entry,p,{includeReferenceNote:false}).map(note=>`<p class="table-pairing-caution">${escapeHtml(note)}</p>`).join('')}</div>`).join('')}</article>`;
+}
 function renderTablePairing(results){
   const details=document.querySelector('#tablePairing'),select=document.querySelector('#tablePairingSelect'),count=document.querySelector('#tablePairingCount'),deck=document.querySelector('#tablePairingResults'),more=document.querySelector('[data-action="table-pairing-more"]');
   const clear=document.querySelector('[data-action="table-pairing-clear"]'),program=document.querySelector('#tablePairingProgram'),menuContext=document.querySelector('#tablePairingMenuContext'),recover=document.querySelector('[data-action="table-pairing-browse-all"]');
@@ -2966,7 +2984,7 @@ function renderTablePairing(results){
   if(count.textContent!==label)count.textContent=label;
   const visible=details.open&&!details.hidden?matches.slice(0,tablePairing.visible):[];
   const focused=document.activeElement,activeId=deck.contains(focused)?focused.dataset.drinkId:null;
-  const markup=visible.map(({entry,first,second:pair})=>`<article class="table-pairing-card"><h3><button type="button" class="table-pairing-open" data-drink-id="${escapeAttribute(entry.id)}" data-table-primary="${escapeAttribute(primary.id)}" data-table-secondary="${escapeAttribute(second.id)}">${escapeHtml(entry.name)}</button></h3><p class="table-pairing-type">${escapeHtml([entry.family,entry.category&&entry.category!==entry.family?entry.category:entry.subtype].filter(Boolean).join(' · '))}</p>${[first,pair].map(p=>`<div class="table-pairing-reason"><strong>${escapeHtml(p.name)}</strong><small>Editorial suggestion${entry.pairingReview?.conditional||p.conditional?' · Reference-dependent; confirm bottle or recipe':''}</small><p>${escapeHtml(p.reason||'No specific pairing reason documented.')}</p>${pairingGuidance(entry,p,{includeReferenceNote:false}).map(note=>`<p class="table-pairing-caution">${escapeHtml(note)}</p>`).join('')}</div>`).join('')}</article>`).join('');
+  const markup=visible.map(({entry,first,second:pair})=>tablePairingCardMarkup(entry,first,pair,primary,second)).join('');
   if(markup!==renderedTablePairingMarkup){deck.innerHTML=markup;renderedTablePairingMarkup=markup;}
   deck.hidden=visible.length===0;
   more.hidden=visible.length===0||visible.length>=matches.length;
