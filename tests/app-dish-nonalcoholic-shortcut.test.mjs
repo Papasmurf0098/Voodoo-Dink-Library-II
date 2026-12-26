@@ -11,7 +11,7 @@ test('selected dish offers exact listed nonalcoholic count and explicit clearing
  const ui=await mount('?dish=redfish&family=Wine&q=Kim+Crawford');
  try{
   assert.equal(ui.$('#resultCount').textContent,'1 profile');
-  const button=ui.$(action);assert.ok(button);assert.match(button.textContent,/1 menu-listed non-alcoholic option/i);assert.match(button.textContent,/clear other drink filters/i);
+  const button=ui.$(action);assert.ok(button);assert.equal(button.textContent,'Non-alcoholic (1)');assert.equal(button.getAttribute('aria-label'),'Non-alcoholic (1) · show options');const helper=ui.win.document.getElementById(button.getAttribute('aria-describedby'));assert.ok(helper);assert.match(helper.textContent,/Menu-listed.*clears other drink filters/i);
   const storage=JSON.stringify(ui.win.localStorage),url=ui.win.location.href;
   ui.click('#selectedDish .dish-menu-links summary');assert.equal(ui.$('#selectedDish .dish-menu-links').open,true);
   ui.click(action);assert.deepEqual(chosen(ui),eligible('redfish'));assert.equal(ui.$('#strengthScopeSelect').value,'menu-nonalcoholic');
@@ -26,7 +26,7 @@ test('shortcut includes both menu mocktail and explicit 0-percent drink families
  assert.ok(mixed);
  const ui=await mount('?dish='+mixed);
  try{
-  assert.ok(ui.$(action));assert.match(ui.$(action).textContent,new RegExp(eligible(mixed).length+' menu-listed non-alcoholic'));
+  assert.ok(ui.$(action));assert.equal(ui.$(action).textContent,'Non-alcoholic ('+eligible(mixed).length+')');assert.equal(ui.$(action).getAttribute('aria-label'),'Non-alcoholic ('+eligible(mixed).length+') · show options');
   const old=ui.$(action);ui.click(action);assert.deepEqual(chosen(ui),eligible(mixed));
   const select=ui.$('#dishSelect');select.value='braised-green-beans';select.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
   assert.equal(ui.$(action),null);old.dispatchEvent(new ui.win.MouseEvent('click',{bubbles:true}));assert.equal(ui.$('#dishSelect').value,'braised-green-beans');
@@ -44,4 +44,8 @@ test('a pending search is committed to the previous route before the explicit sh
 test('new control remains a scaled wrapping touch target with an explicit qualification',()=>{
  const css=readFileSync(new URL('styles.css',root),'utf8');
  assert.match(css,/\.selected-dish \.dish-nonalcoholic-action\s*\{[^}]*min-height:\s*44px[^}]*max-width:\s*100%[^}]*font-size:\s*\.875rem[^}]*white-space:\s*normal[^}]*overflow-wrap:\s*anywhere/);
+});
+
+test('compact control splits the long visual label into short action and associated scope text',async()=>{
+ const ui=await mount('?dish=etouffee&family=Wine');try{const b=ui.$(action);assert.equal(b.textContent,'Non-alcoholic (2)');assert.equal(b.textContent.length,17);const group=b.closest('.dish-nonalcoholic-shortcut');assert.ok(group);assert.equal(group.querySelectorAll('button').length,1);const described=ui.win.document.getElementById(b.getAttribute('aria-describedby'));assert.equal(described.textContent,'Menu-listed · clears other drink filters');assert.equal(group.contains(described),true);assert.equal(ui.win.document.querySelectorAll('#dish-nonalcoholic-scope').length,1);ui.click(action);assert.deepEqual(chosen(ui),eligible('etouffee'));assert.equal(ui.$(action),b);assert.equal(ui.win.document.activeElement.id,'resultCount');}finally{ui.close();}
 });
