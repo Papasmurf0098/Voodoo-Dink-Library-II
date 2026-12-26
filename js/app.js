@@ -4661,7 +4661,7 @@ function palateReturnMatches(origin) {
   return Boolean(origin?.id&&state.scope==='all'&&state.family===origin.family&&state.tastingOnly&&state.tastingStage==='Palate'&&state.query===origin.note&&(!origin.dish||state.dish===origin.dish));
 }
 function referenceExploreReturnMatches(origin){
-  return Boolean(origin?.id&&origin.key&&!searchTimer&&!studyRound&&!state.pendingDish&&state.scope==='all'&&
+  return Boolean(history.length>=2&&origin?.id&&origin.key&&!searchTimer&&!studyRound&&!state.pendingDish&&state.scope==='all'&&
     state.query===origin.note&&state.family===origin.family&&state.tastingOnly&&
     REFERENCE_EXPLORE_STAGES.includes(origin.stage)&&state.tastingStage===origin.stage&&
     Object.entries(FILTER_DEFAULTS).every(([key,value])=>['query','family','tastingOnly','tastingStage'].includes(key)||state[key]===value));

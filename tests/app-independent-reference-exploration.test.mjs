@@ -107,3 +107,22 @@ test('same-tab checkpoint restores the same stage and note after reload; changed
  try{assert.equal(changed.$(disclosure).open,false);assert.notEqual(changed.win.document.activeElement.dataset.note,'licorice');}
  finally{changed.close();}
 });
+
+test('standalone result without prior history never offers an unusable source return',async()=>{
+ const original=await mount(wineRoute);
+ let checkpoint,route;
+ try{
+  original.click(disclosure+' > summary');await until(()=>original.$(disclosure).open);
+  original.click(option(palate,'licorice'));
+  assert.equal(original.$(back).hidden,false);
+  checkpoint=structuredClone(original.win.history.state);route=original.win.location.search;
+ }finally{original.close();}
+ const stranded=await mount(route,{initialHistory:checkpoint});
+ try{
+  assert.equal(stranded.win.history.length,1);
+  assert.equal(stranded.$(back).hidden,true);
+  assert.equal(stranded.$('#resultCount').textContent,'2 profiles');
+  stranded.click('.card-open[data-drink-id="terrazas"]');
+  await until(()=>stranded.$('#profileIndependentTasting'));
+ }finally{stranded.close();}
+});
