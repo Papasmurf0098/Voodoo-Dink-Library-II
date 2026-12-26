@@ -816,6 +816,29 @@ export function getPublishedDishServiceRates(dish){
     ...['program:fat-tuesdays','program:wild-oyster-wednesday','program:prime-rib-thursday'].map(section=>getPublishedDishDailyRate(dish,section))].filter(Boolean);
 }
 
+// A complete weekday token or literal Happy Hour in Any service may
+// bring along the same exact note's rates without changing the search.
+export function getPublishedDishLookupRate(dish,query='',service=''){
+  if(dish?.status!=='listed')return null;
+  let program=service;
+  if(!program){
+    const terms=tokenize(query),phrase=' '+terms.join(' ')+' ';
+    const programs=[
+      phrase.includes(' happy hour ')&&'program:happy-hour',
+      (terms.includes('tuesday')||terms.includes('tuesdays'))&&'program:fat-tuesdays',
+      (terms.includes('wednesday')||terms.includes('wednesdays'))&&'program:wild-oyster-wednesday',
+      (terms.includes('thursday')||terms.includes('thursdays'))&&'program:prime-rib-thursday',
+    ].filter(Boolean);
+    if(programs.length!==1)return null;
+    program=programs[0];
+  }
+  if(!Object.hasOwn(DISH_PROGRAMS,program))return null;
+  const rate=getPublishedDishHappyHourRate(dish,program)||getPublishedDishDailyRate(dish,program);
+  if(!rate)return null;
+  const note=programDishNote(dish,program,query);
+  return note?.label===rate.label&&note.sourceUrl===rate.noteSourceUrl?rate:null;
+}
+
 // Dated exact menu relationship ledger: a plate mentioning a side does not
 // establish the standalone recipe or transfer any pairing/ingredient claim.
 // If a record changes, suppress that relationship until reviewed again.
