@@ -6,7 +6,7 @@ A tasting and service reference for Voodoo Bayou, Palm Beach Gardens. 360 stored
 
 ## Current release
 
-685 is verified live; 1,083 CI tests passed in each of America/New_York and UTC, and 88 exact published paths matched. 201 verified independent tasting references (candidates695/700 add six Van Winkle and five world whisky samples) and direct paired original-training field navigation are live. 670 added five independently scoped editorial non-alcoholic dish suggestions (65/67 listed dishes). Recent improvements make two-dish pairing and exact selected-dish pairing evidence accessible with one tap in the same workflow. See [verified handoff](NEXT_SESSION.md) and [release notes](RELEASE_NOTES.md) for actual deployment status.
+685 is verified live; 1,083 CI tests passed in each of America/New_York and UTC, and 88 exact published paths matched. 201 verified independent tasting references (candidates695/700/710 add six Van Winkle, five world whisky and five agave samples) and direct paired original-training field navigation are live. 670 added five independently scoped editorial non-alcoholic dish suggestions (65/67 listed dishes). Recent improvements make two-dish pairing and exact selected-dish pairing evidence accessible with one tap in the same workflow. See [verified handoff](NEXT_SESSION.md) and [release notes](RELEASE_NOTES.md) for actual deployment status.
 
 ## Find, compare and study
 

@@ -3576,6 +3576,121 @@ const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
         "line": "Sherry and smoke linger."
       }
     ]
+  },
+  "herradura-blanco": {
+    "family": "Spirit",
+    "name": "Herradura Blanco",
+    "sampleYear": "2026",
+    "dateLabel": "2026 Bartender Spirits Awards judged Blanco (not Silver); strength unstated, tasting day and lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Bartender Spirits Awards",
+    "sourceUrl": "https://bartenderspiritsawards.com/en/winner-companies/2026/banter-pr-3669.htm",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Savory herbal and vegetal character with saline, subtle char and neem-oil impressions."
+      },
+      {
+        "stage": "Aroma",
+        "line": "The same jointly reported herbal, vegetal, saline, char and neem-oil character."
+      },
+      {
+        "stage": "Finish",
+        "line": "Smooth and balanced."
+      }
+    ]
+  },
+  "herradura-reposado": {
+    "family": "Spirit",
+    "name": "Herradura Reposado",
+    "sampleYear": "2026",
+    "dateLabel": "2026 Bartender Spirits Awards judged Reposado; strength, tasting day and lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Bartender Spirits Awards",
+    "sourceUrl": "https://bartenderspiritsawards.com/en/winner-companies/2026/banter-pr-3669.htm",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Structured, with pepper and American oak impressions."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Cooked agave and faint char beneath rich caramel and vanilla."
+      },
+      {
+        "stage": "Finish",
+        "line": "Warming and somewhat dry."
+      }
+    ]
+  },
+  "herradura-anejo": {
+    "family": "Spirit",
+    "name": "Herradura Añejo",
+    "sampleYear": null,
+    "dateLabel": "May 1, 2020 page update · 40% historical Añejo reference; actual tasting day and lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Simon Difford / Difford’s Guide",
+    "sourceUrl": "https://www.diffordsguide.com/beer-wine-spirits/1120/herradura-anejo-tequila",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Vanilla-laden oak, caramel, cinnamon, banana cake and dried fruits."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Savory vegetables, banana and leather, with caramel, nuts and a briny olive nuance."
+      },
+      {
+        "stage": "Finish",
+        "line": "Fruit and vanilla persist through generous spice and a light black-pepper accent."
+      }
+    ]
+  },
+  "siete-leguas-reposado": {
+    "family": "Spirit",
+    "name": "Siete Leguas Reposado",
+    "sampleYear": "2011",
+    "dateLabel": "November 19, 2011 historical tasting · page updated June 5, 2017; 40%, lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Simon Difford / Difford’s Guide",
+    "sourceUrl": "https://www.diffordsguide.com/beer-wine-spirits/1324/7-siete-leguas-reposado",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Rounded full body with apple sweetness, mango, peach, banana and vanilla; brisk citrus, cinnamon and pepper."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Pear and peach with delicate pine, dill and agave."
+      },
+      {
+        "stage": "Finish",
+        "line": "Long agave and herbal aftertaste, lifted by salt, pepper and citrus."
+      }
+    ]
+  },
+  "tequila-avion-reserva-44": {
+    "family": "Spirit",
+    "name": "Tequila Avión Reserva 44",
+    "sampleYear": "2024",
+    "dateLabel": "2024 TAG Global Spirits Awards judged Reserva 44 Extra Añejo; 40%, tasting day and lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "TAG Global Spirits Awards",
+    "sourceUrl": "https://tagspiritsawards.com/result/avion-reserva-44-extra-anejo-100-agave-tequila/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Agave with vanilla, dried fruit and charred oak; ample, medium-to-full body."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Agave-led richness, honey, butterscotch, spice and golden raisins."
+      },
+      {
+        "stage": "Finish",
+        "line": "Extended, lingering close; specific finish flavors not separated."
+      }
+    ]
   }
 });
 export function getIndependentTastingReference(entry) {
