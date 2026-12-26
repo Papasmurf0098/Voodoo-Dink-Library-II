@@ -29,10 +29,10 @@ test('the scoped result cards show only the active published price, with no rate
  const ui=await mount('?family=Cocktail&menuSection=happy-hour');
  try{
   assert.equal(ui.$('#resultCount').textContent,'8 profiles');
-  const cards=cardRates(ui);assert.equal(cards.length,8);
-  for(const [id,t] of cards){assert.match(t,standard.includes(id)?/\$8\.50/:/\$9\.50/);assert.match(t,/Published Happy Hour.*bar only.*2026-12-26.*confirm/i);}
+  const cards=cardRates(ui);assert.equal(cards.length,8);assert.match(ui.$('#drinkProgramPriceScope').textContent,/Published Happy Hour.*bar only.*2026-12-26.*confirm/i);
+  for(const [id,t] of cards){assert.match(t,standard.includes(id)?/\$8\.50/:/\$9\.50/);assert.match(t,/Published Happy Hour/i);}
   ui.click('#filterToggle');const sel=ui.$('#menuSectionSelect');sel.value=mm;sel.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
-  const monday=cardRates(ui);assert.equal(monday.length,1);assert.equal(monday[0][0],'black-magic-lemonade');assert.match(monday[0][1],/Published Bourbon Bash Monday.*\$5.*dine-in.*2026-12-26.*confirm/i);assert.doesNotMatch(monday[0][1],/\$8\.50/);
+  const monday=cardRates(ui);assert.equal(monday.length,1);assert.equal(monday[0][0],'black-magic-lemonade');assert.match(monday[0][1],/\$5.*Published Bourbon Bash Monday/i);assert.match(ui.$('#drinkProgramPriceScope').textContent,/Published Bourbon Bash Monday.*dine-in.*2026-12-26.*confirm/i);assert.doesNotMatch(monday[0][1],/\$8\.50/);
   sel.value='cocktails';sel.dispatchEvent(new ui.win.Event('change',{bubbles:true}));assert.deepEqual(cardRates(ui),[]);
   assert.equal(ui.$('#resultCount').textContent,'12 profiles');
  }finally{ui.close();}

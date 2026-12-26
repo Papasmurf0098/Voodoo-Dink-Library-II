@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 555;
+const APP_REVISION = 560;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -444,6 +444,7 @@ function renderShell() {
             <label class="switch-row"><input id="dishMatchesOnly" type="checkbox" /> <span>Only dishes with matching drinks</span></label>
             <p class="dish-lookup-note">Search dish names, ingredients or sections. Choose a recorded special to browse its listed dishes, or use Any service to search across special programs. Regular dish components may differ from a special. Selecting its match opens the dated note. Counts preserve other drink filters; not current availability or allergen verification.</p>
             <p id="dishLookupCount" role="status"></p>
+            <p id="dishProgramPriceScope" class="program-price-scope" hidden></p>
             <div id="dishLookupResults" class="dish-lookup-results"></div>
             <div id="dishLookupEmpty" class="dish-lookup-note" hidden>
               <p id="dishLookupEmptyMessage"></p>
@@ -545,6 +546,7 @@ function renderShell() {
 
         <div class="result-bar">
           <p id="resultCount" tabindex="-1" role="status" aria-live="polite"></p>
+          <p id="drinkProgramPriceScope" class="program-price-scope" hidden></p>
           <button type="button" class="text-button" data-action="edit-search">Search selection</button>
           <div id="searchScopeNotice" class="search-scope-notice" hidden>
             <span>Search is limited by your current selection.</span>
@@ -2141,8 +2143,9 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
   const visible = results.slice(0, state.visible);
   const ids = visible.map(entry => entry.id);
   const exactStrength=activeExactStrengthQuery();
-  const searchContext = JSON.stringify([state.trainingOnly,state.trainingField,state.ingredientsOnly,state.tastingOnly,state.tastingStage,normalizeText(state.query),state.flavor,exactStrength]);
+  const searchContext = JSON.stringify([state.trainingOnly,state.trainingField,state.ingredientsOnly,state.tastingOnly,state.tastingStage,normalizeText(state.query),state.flavor,exactStrength,state.menuSection]);
   elements.resultCount.textContent = `${results.length} ${results.length === 1 ? 'profile' : 'profiles'}`;
+  renderProgramPriceScope("drinkProgramPriceScope",visible.map(entry=>getPublishedCocktailProgramRate(entry,state.menuSection)).find(Boolean),false);
   renderMenuScopeRecovery(navigationCounts,results.length);
   renderSupplementalResults(navigationCounts,results.length);
   const showStrengthNote = state.scope !== 'recent' && ['abv-asc','abv-desc'].includes(state.sort);
@@ -2981,6 +2984,20 @@ function updateHappyHourRateVisibility(id,show){
   if(!show)guide.open=false;
 }
 
+// A scoped result set has one dated source/caution, associated with
+// each price-bearing action. Keep the original detailed evidence in profiles.
+function renderProgramPriceScope(id,rate,dish) {
+  const node=document.querySelector('#'+id);
+  if(!node)return;
+  const url=rate&&safeUrl(rate.sourceUrl);
+  const markup=rate&&url?`Published ${escapeHtml(rate.program)} rates · ${escapeHtml(rate.scope)}. Checked ${escapeHtml(rate.checkedAt)}; confirm current price${dish?', portion and eligibility':' and eligibility'}. <a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated venue program price source (opens in a new tab)">Menu source ↗</a>`:'';
+  if(node.innerHTML!==markup){
+    if(node.contains(document.activeElement))(dish?document.querySelector('#dishLookupInput'):elements.resultCount)?.focus({preventScroll:true});
+    node.innerHTML=markup;
+  }
+  node.hidden=!markup;
+}
+
 function renderDishLookup() {
   if (state.foodUnavailable) return;
   const field = document.querySelector('#dishLookupInput');
@@ -3024,13 +3041,14 @@ function renderDishLookup() {
   }
   const count = document.querySelector('#dishLookupCount');
   const visible = results.slice(0,dishLookupVisible);
+  const priced=visible.map(dish=>({dish,rate:getPublishedDishHappyHourRate(dish,service.value)||getPublishedDishDailyRate(dish,service.value)}));
+  renderProgramPriceScope("dishProgramPriceScope",priced.find(row=>row.rate)?.rate,true);
   const summary = `${results.length} ${results.length===1?'dish':'dishes'} · Showing ${visible.length}`;
   if (count.textContent !== summary) count.textContent = summary;
-  const markup = visible.map(dish=>{
+  const markup = priced.map(({dish,rate})=>{
     const alias=dishSearchAlias(dish,field.value);
     const context=dishServiceContextMatch(dish,field.value,service.value);
-    const rate=getPublishedDishHappyHourRate(dish,service.value)||getPublishedDishDailyRate(dish,service.value);
-    return `<button type="button" class="dish-lookup-choice" data-action="choose-dish" data-dish="${escapeAttribute(dish.id)}" aria-pressed="${state.dish===dish.id}"><strong>${escapeHtml(dish.name)}</strong>${rate?`<small class="dish-program-rate" data-program="${escapeAttribute(rate.programId)}">Published ${escapeHtml(rate.program)}: ${escapeHtml(rate.rate)} · ${escapeHtml(rate.detail)} ${escapeHtml(rate.scope)} · checked ${escapeHtml(rate.checkedAt)}; confirm current price and portion.</small>`:''}${alias?`<small>Recorded alias: ${escapeHtml(alias)}</small>`:''}${context?`<small class="dish-context-match">Matches special service note: ${escapeHtml(context)} · ${Object.hasOwn(DISH_PROGRAMS,service.value)?'recorded dish service below':'ordinary service below'}</small>`:''}<span>${escapeHtml(dish.components)}</span><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · ${selectionDishCounts.get(dish.id)||0} in your selection · ${dishSuggestionCount(dish.id)} overall</small>${dish.note?.trim()?`<small class="dish-menu-context-marker">Menu context available</small>`:''}${dish.serviceEvidence?.length?`<small>Special service notes (${dish.serviceEvidence.length}) · select to read</small>`:''}</button>`;
+    return `<button type="button" class="dish-lookup-choice" data-action="choose-dish" data-dish="${escapeAttribute(dish.id)}" aria-pressed="${state.dish===dish.id}"${rate?' aria-describedby="dishProgramPriceScope"':''}><strong>${escapeHtml(dish.name)}</strong>${rate?`<small class="dish-program-rate" data-program="${escapeAttribute(rate.programId)}"><strong>${escapeHtml(rate.rate)}</strong> · published special · ${escapeHtml(rate.groupOnly?'Confirm offered choice.':rate.detail)}</small>`:''}${alias?`<small>Recorded alias: ${escapeHtml(alias)}</small>`:''}${context&&(!rate||field.value.trim()||context!==rate.label)?`<small class="dish-context-match">Matches special service note: ${escapeHtml(context)} · ${Object.hasOwn(DISH_PROGRAMS,service.value)?'recorded dish service below':'ordinary service below'}</small>`:''}<span${rate?' class="regular-dish-components"':''}>${rate?'Regular menu: ':''}${escapeHtml(dish.components)}</span><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · ${selectionDishCounts.get(dish.id)||0} in your selection · ${dishSuggestionCount(dish.id)} overall</small>${dish.note?.trim()?`<small class="dish-menu-context-marker">Menu context available</small>`:''}${dish.serviceEvidence?.length?`<small>Special service notes (${dish.serviceEvidence.length}) · select to read</small>`:''}</button>`;
   }).join('');
   // Avoid replacing the focused row on a redraw that changes no dish content.
   if (renderedDishLookupMarkup !== markup) {
@@ -3441,9 +3459,9 @@ function cardMarkup(entry, index) {
       </div>
       <div class="catalog-card__body">
         <p class="catalog-card__family">${escapeHtml(entry.family)}</p>
-        <h2><button class="card-open" data-drink-id="${escapeAttribute(entry.id)}" aria-label="Open ${escapeAttribute(entry.name)}">${escapeHtml(entry.name)}</button></h2>
+        <h2><button class="card-open" data-drink-id="${escapeAttribute(entry.id)}" aria-label="Open ${escapeAttribute(entry.name)}"${programRate?` aria-describedby="cardRate-${escapeAttribute(entry.id)} drinkProgramPriceScope"`:''}>${escapeHtml(entry.name)}</button></h2>
         ${subtitle ? `<p class="catalog-card__meta">${escapeHtml(subtitle)}</p>` : ''}
-        ${programRate?`<p class="card-program-rate">Published ${escapeHtml(programRate.program)}: ${escapeHtml(programRate.rate)} · ${escapeHtml(programRate.scope)} · checked ${escapeHtml(programRate.checkedAt)}; confirm current price.</p>`:''}
+        ${programRate?`<p id="cardRate-${escapeAttribute(entry.id)}" class="card-program-rate"><strong>${escapeHtml(programRate.rate)}</strong> · Published ${escapeHtml(programRate.program)}</p>`:''}
         ${state.trainingOnly ? trainingCardMarkup(entry) : state.ingredientsOnly ? ingredientCardMarkup(entry) : state.tastingOnly ? tastingCardMarkup(entry) : `<p class="catalog-card__preview">${flavorPreviewMarkup(entry)}</p>${entry._previewScope?previewReferenceMarkup(entry):''}${searchContextMarkup(entry)}`}
         ${flavorCardMarkup(entry)}
         ${pairingCardMarkup(entry)}
