@@ -6,7 +6,23 @@ import {root,mount} from './app-fixture.mjs';
 const key='voodoo:study-session:v1';
 const added=new Set(referenceIdsAfterCount(43));
 const payload=JSON.parse(readFileSync(new URL('data/drinks.json',root),'utf8'));
-const legacy={...payload,entries:payload.entries.filter(x=>!added.has(x.id))};
+// Historical stand-ins remove profiles whose additional reviews did not yet
+// exist. A redirect cannot outlive its removed canonical profile in this
+// synthetic catalog; preserve the real current catalog and its alias.
+function historicalPayload(excluded){
+ return {...payload,entries:payload.entries.filter(x=>!excluded.has(x.id)&&!excluded.has(x.duplicateOf))};
+}
+const legacy=historicalPayload(added);
+test('historical catalog fixtures retain valid redirects without changing the current Milam rye alias',()=>{
+ const id='most-likely-milam-greene-straight-rye-finished-in-port-casks';
+ assert.equal(payload.entries.find(e=>e.id===id).duplicateOf,'milam-greene-straight-rye-whiskey');
+ assert.equal(legacy.entries.some(e=>e.id===id),false);
+ for(const [count] of ADDITIVE_REFERENCE_WAVES){
+  const previous=historicalPayload(new Set(referenceIdsAfterCount(count)));
+  const canonical=new Set(previous.entries.filter(e=>!e.duplicateOf).map(e=>e.id));
+  for(const entry of previous.entries.filter(e=>e.duplicateOf))assert.ok(canonical.has(entry.duplicateOf),entry.id);
+ }
+});
 const oldFetch=async path=>new Response(path==='./data/drinks.json'?JSON.stringify(legacy):readFileSync(new URL(path,root),'utf8'));
 const start='[data-action="study-start"]', reveal='[data-action="study-reveal"]', pause='[data-action="study-exit"]';
 async function oldCheckpoint(url,{stripMeta=false}={}){
@@ -83,7 +99,7 @@ for(const [count] of ADDITIVE_REFERENCE_WAVES.slice(1)){
  test(count+'-reference checkpoint appends exact later reviews without replay or answer changes',async()=>{
   const url='?tasting=1&tastingStage=Additional+references';
   const later=new Set(referenceIdsAfterCount(count));
-  const prior={...payload,entries:payload.entries.filter(x=>!later.has(x.id))};
+  const prior=historicalPayload(later);
   const old=await mount(url,{fetch:async path=>new Response(path==='./data/drinks.json'?JSON.stringify(prior):readFileSync(new URL(path,root),'utf8'))});let saved,answer;
   const pending=count-10;
   try{

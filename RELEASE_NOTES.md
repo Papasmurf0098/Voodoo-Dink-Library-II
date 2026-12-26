@@ -2,7 +2,9 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
-**Candidate 770–775:** six separate dated samples (Bourye 2015, Redemption Batch 127, Milam Triple Cask 2021, Hibiki 17 2014, Garryana ninth edition and Ichiro’s 2018 white-label reference). 259→265 independent source references, prior primary and supplemental records preserved, no venue facts. [Sample ledger](audits/independent-whiskey-770-2026-12-26.json). Full verification pending.
+**Candidate 776–781:** six supplemental source samples (Jim Beam Bonded and Duke 2015 blind, Horse Soldier Signature 2023 neat, conditional Milam & Greene Port rye 2020, San Matías Gran Reserva Extra Añejo 2025 panel, 2010 Altos del Plata Malbec blind issue 2012); 265→271. Original profiles and prior supplemental records unchanged. [Sample ledger](audits/independent-mixed-776-2026-12-26.json). Full verification pending.
+
+**Verified 770–775:** six separate dated samples (Bourye 2015, Redemption Batch 127, Milam Triple Cask 2021, Hibiki 17 2014, Garryana ninth edition and Ichiro’s 2018 white-label reference). 259→265 independent source references, prior primary and supplemental records preserved, no venue facts. [Sample ledger](audits/independent-whiskey-770-2026-12-26.json). PR 211; 1176 tests each zone, 118 exact public paths. Desktop CSS320×568/root32 peppermint palate found Garryana ninth edition only; exact source heading and return, no overflow or short targets.
 
 **Verified 764–769:** six distinct sample reviews (standard OBSV, Springfield 2024-01, Heaven Hill 20-year straight corn whiskey, Glenlivet 14 Cognac with water condition, Ocean Voyage 12, Rock Hill Farms 2017 neat notes). 253→259 independent references, primary catalog untouched. [Sample ledger](audits/independent-whiskey-764-2026-12-26.json). PR 210, 1172 tests each zone, 117 exact public files. CSS320×568/root32 hibiscus palate found precisely Jefferson Ocean Voyage 12; heading y133.56px, full source and return exact, no observed overflow or short targets.
 

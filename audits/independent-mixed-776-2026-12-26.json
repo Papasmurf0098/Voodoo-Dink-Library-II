@@ -1,0 +1,150 @@
+{
+  "checkedAt": "2026-12-26",
+  "source": "Three Wine Enthusiast blind Buying Guide reviews; Brian Dawson neat review (first complete article in author archive; direct permalink returned HTTP 503 at recheck: https://whiskeyfortheages.com/whiskey-reviews-brians-horse-soldier-signature-small-batch-bourbon-review/); Melissa Jones Port rye review; 2025 Spirits Selection panel.",
+  "scope": "Jim Beam bonded has no separately documented finish. Duke vanilla aroma/palate and spicy finish are distinct. Horse Soldier neat sample differs from prior blind taste-off. Milam rye refers only to the Port-finished expression, not the adjacent bourbon or its water observations. San Matías competition sample labeled 36 months; no venue strength or allergen inference. Terrazas 2010 Malbec is distinct from 2012 primary and unknown venue vintage. No new catalog, venue stock or recipe facts.",
+  "baselineTotal": 265,
+  "added": 6,
+  "total": 271,
+  "samples": [
+    {
+      "id": "jim-beam-bonded",
+      "family": "Whiskey",
+      "name": "Jim Beam Bonded",
+      "sampleYear": "2015",
+      "dateLabel": "July 1, 2015 blind Buying Guide issue · four-year bonded bourbon, 50%, 750 mL; tasting day and lot unstated",
+      "checkedAt": "2026-12-26",
+      "sourceName": "Kara Newman / Wine Enthusiast",
+      "sourceUrl": "https://www.wineenthusiast.com/buying-guide/jim-beam-bonded/",
+      "rows": [
+        {
+          "stage": "Texture / palate",
+          "line": "Smooth, a little drying, with apricot and butterscotch turning toward caramel."
+        },
+        {
+          "stage": "Aroma",
+          "line": "Pronounced caramel and vanilla."
+        }
+      ]
+    },
+    {
+      "id": "duke-kentucky-straight-bourbon",
+      "family": "Whiskey",
+      "name": "Duke Kentucky Straight Bourbon",
+      "sampleYear": "2015",
+      "dateLabel": "July 1, 2015 blind Buying Guide issue · Duke Kentucky straight bourbon, 44%, 750 mL; tasting day and lot unstated",
+      "checkedAt": "2026-12-26",
+      "sourceName": "Kara Newman / Wine Enthusiast",
+      "sourceUrl": "https://www.wineenthusiast.com/buying-guide/duke-kentucky-straight-bourbon-whiskey/",
+      "rows": [
+        {
+          "stage": "Texture / palate",
+          "line": "Soft mouthfeel with a mild vanilla opening."
+        },
+        {
+          "stage": "Aroma",
+          "line": "Subtle vanilla scent."
+        },
+        {
+          "stage": "Finish",
+          "line": "Turns assertively spicy."
+        }
+      ]
+    },
+    {
+      "id": "horse-soldier-small-batch-bourbon-whiskey",
+      "family": "Whiskey",
+      "name": "Horse Soldier Small Batch Bourbon Whiskey",
+      "sampleYear": "2023",
+      "dateLabel": "September 18, 2023 tasting; published September 24 · Signature Small Batch wheated bourbon, 47.5% (95 proof), neat review, not the earlier blind taste-off; no age statement, lot or sample provision established",
+      "checkedAt": "2026-12-26",
+      "sourceName": "Brian Dawson / Whiskey for the Ages (author archive)",
+      "sourceUrl": "https://whiskeyfortheages.com/category/brians-whiskey-reviews/page/4/",
+      "rows": [
+        {
+          "stage": "Texture / palate",
+          "line": "Roasted corn, wheat, currant and prune impressions with cinnamon, ginger, black pepper, vanilla, dark caramel and pecan-like toffee; dry oak and smoky char. Becomes oily when held on the tongue."
+        },
+        {
+          "stage": "Aroma",
+          "line": "Herbal roasted grain, concentrated dark fruit, allspice and white pepper, orange cake, toffee and charred oak."
+        },
+        {
+          "stage": "Finish",
+          "line": "Long, gentle warmth; prune, sweet grain, cinnamon and ginger, chocolate-like toffee and vanilla fade toward drying oak and smoke."
+        }
+      ]
+    },
+    {
+      "id": "milam-greene-straight-rye-whiskey",
+      "family": "Whiskey",
+      "name": "Milam & Greene Straight Rye Whiskey",
+      "sampleYear": "2020",
+      "dateLabel": "February 28, 2020 published review · straight rye finished in Port casks, 94 proof, 750 mL; conditional comparison only, venue release unconfirmed; tasting day and lot unstated, purchase or provision not specified",
+      "checkedAt": "2026-12-26",
+      "sourceName": "Melissa Jones / The Whiskey Wash",
+      "sourceUrl": "https://thewhiskeywash.com/american-whiskey/whiskey-review-roundup-milam-and-greene-straight-bourbon-and-rye/",
+      "rows": [
+        {
+          "stage": "Texture / palate",
+          "line": "Buttery at first, then cinnamon warmth."
+        },
+        {
+          "stage": "Aroma",
+          "line": "Very faint pine scent."
+        },
+        {
+          "stage": "Finish",
+          "line": "Hot, peppery aftertaste."
+        }
+      ]
+    },
+    {
+      "id": "casa-san-matias-gran-reserva-extra-anejo",
+      "family": "Spirit",
+      "name": "Casa San Matías Gran Reserva Extra Añejo",
+      "sampleYear": "2025",
+      "dateLabel": "2025 Spirits Selection competition panel · San Matías Gran Reserva Extra Añejo labeled 36 months, Jalisco, 40%; exact tasting day and lot unstated",
+      "checkedAt": "2026-12-26",
+      "sourceName": "Spirits Selection tasting panel",
+      "sourceUrl": "https://results.spiritsselection.com/en/results/2025/243113-tequila-san-matias-gran-reserva-extra-anejo-36-months",
+      "rows": [
+        {
+          "stage": "Texture / palate",
+          "line": "Gentle, lightly sweet start; oak, vanilla and almond impressions with a creamy dried-fruit character."
+        },
+        {
+          "stage": "Aroma",
+          "line": "Vanilla, caramel, herbs, flowers and warm spice."
+        },
+        {
+          "stage": "Finish",
+          "line": "A brief bitter edge yields to lasting sweetness."
+        }
+      ]
+    },
+    {
+      "id": "terrazas",
+      "family": "Wine",
+      "name": "Terrazas de los Andes Altos del Plata Malbec",
+      "sampleYear": "2012",
+      "dateLabel": "August 1, 2012 blind Buying Guide issue · 2010 Altos del Plata Mendoza Malbec, 14%, 750 mL; not the 2012 primary vintage or confirmed venue bottle",
+      "checkedAt": "2026-12-26",
+      "sourceName": "Michael Schachner / Wine Enthusiast",
+      "sourceUrl": "https://www.wineenthusiast.com/buying-guide/terrazas-los-andes-2010-altos-plata-malbec-mendoza/",
+      "rows": [
+        {
+          "stage": "Texture / palate",
+          "line": "Well balanced with good body; baked berry, licorice, herbal and peppery accents."
+        },
+        {
+          "stage": "Aroma",
+          "line": "Concentrated berry and spice."
+        },
+        {
+          "stage": "Finish",
+          "line": "A little green character at the end."
+        }
+      ]
+    }
+  ]
+}

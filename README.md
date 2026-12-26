@@ -6,9 +6,9 @@ A tasting and service reference for Voodoo Bayou, Palm Beach Gardens. 360 stored
 
 ## Current release
 
-769 is verified live: 1,172 CI tests passed in each of America/New_York and UTC; all 117 checked public paths matched the tested files. 259 verified independent tasting references supplement the 359 distinct profiles. The individual drink review is complete. See [verified handoff](NEXT_SESSION.md) and [release notes](RELEASE_NOTES.md) for deployment evidence; physical iPhone and VoiceOver remain unverified.
+775 is verified live: 1,176 CI tests passed in each of America/New_York and UTC; all 118 checked public paths matched the tested files. 265 verified independent tasting references supplement the 359 distinct profiles. The individual drink review is complete. See [verified handoff](NEXT_SESSION.md) and [release notes](RELEASE_NOTES.md) for deployment evidence; physical iPhone and VoiceOver remain unverified.
 
-Candidate 770–775 adds six historical whiskey reviews, bringing the candidate supplemental roster to 265; full verification pending.
+Candidate 776–781 adds six dated whiskey, tequila and Malbec reviews, bringing the candidate supplemental roster to 271; full verification pending.
 
 ## Find, compare and study
 
