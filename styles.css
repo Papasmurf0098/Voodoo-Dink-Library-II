@@ -779,6 +779,14 @@ body { background-color: var(--obsidian); }
 .table-pairing .table-nonalcoholic-shortcut { display: grid; justify-items: start; gap: .125rem; margin: 8px 0; min-width: 0; }
 .table-pairing .table-nonalcoholic-action { display: inline-flex; min-height: 44px; max-width: 100%; font-size: .875rem; white-space: normal; text-align: left; overflow-wrap: anywhere; margin: 0; }
 .table-pairing .table-nonalcoholic-shortcut small { color: var(--muted); max-width: 100%; font-size: .8125rem; line-height: 1.4; overflow-wrap: anywhere; }
+.table-pairing .table-separate-nonalcoholic { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin: 8px 0; min-width: 0; }
+.table-pairing .table-separate-nonalcoholic summary { min-height: 44px; font-size: .875rem; overflow-wrap: anywhere; }
+.table-separate-nonalcoholic > p { color: var(--muted); font-size: .875rem; line-height: 1.45; overflow-wrap: anywhere; }
+.table-separate-nonalcoholic h3 { color: var(--gold); font-size: 1rem; margin: 8px 0; overflow-wrap: anywhere; }
+.table-separate-nonalcoholic ul { margin: 0 0 8px; padding: 0; list-style: none; }
+.table-separate-nonalcoholic li { padding: 8px 0; border-top: 1px solid var(--line); font-size: .875rem; line-height: 1.45; overflow-wrap: anywhere; }
+.table-separate-nonalcoholic li p { margin: 4px 0; }
+.table-separate-nonalcoholic li small { display: block; color: var(--muted); font-size: .8125rem; overflow-wrap: anywhere; }
 .table-pairing-results { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: 8px; }
 .table-pairing-card { min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 10px; overflow-wrap: anywhere; }
 .table-pairing-card h3 { margin: 0 0 4px; font-size: 1rem; }
