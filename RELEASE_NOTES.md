@@ -2,7 +2,9 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
-**Candidate681–685:** explicit in-app Return to dish for the broad non-alcoholic evidence-gap detour, exact prior same-tab history preserved and no return shown for unrelated/shared/modified selections.
+**Candidate686–690:** compact long comparison pairing rosters, exact service scope in comparison, bounded per-column disclosure/reload recovery and focus during delayed menu repair. No catalog or storage changes.
+
+**Verified681–685:** explicit in-app Return to dish for the broad non-alcoholic evidence-gap detour, exact prior same-tab history preserved and no return shown for unrelated/shared/modified selections.
 
 **Candidate676–680:** show dated exact nonregular menu service context for pairings and in the dish picker, with no current availability inference. Optional food recovery updates labels while preserving the active profile and picker.
 

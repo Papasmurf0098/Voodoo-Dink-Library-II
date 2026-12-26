@@ -1160,3 +1160,8 @@ body { background-color: var(--obsidian); }
 .profile-pairing-navigation button { justify-self: start; max-width: 100%; min-height: 44px; white-space: normal; overflow-wrap: anywhere; }
 
 .pairing-service-context:not([hidden]) { display: block; font-size: .8125rem; line-height: 1.4; overflow-wrap: anywhere; margin: .25rem 0; }
+
+/* Long comparison pairing rosters expose all original names on demand. */
+.compare-pairing-list { min-width: 0; overflow-wrap: anywhere; }
+.compare-pairing-list details > summary { min-height: 44px; align-content: center; cursor: pointer; color: var(--ink); font-size: .875rem; overflow-wrap: anywhere; }
+.compare-pairing-list ul { margin: .3rem 0 .6rem; padding-inline-start: 1.2rem; color: var(--ink); line-height: 1.45; font-size: .875rem; }
