@@ -19,7 +19,15 @@ test('five standard reviewed samples add sourced body or finish without assignin
   assert.ok(r.sourceUrl.endsWith(url));assert.match(r.rows.find(x=>x.stage==='Texture / palate').line,body);assert.match(r.rows.find(x=>x.stage==='Finish').line,finish);
   assert.equal(getIndependentTastingReference({...e,name:name+' Cask Strength'}),null);
  }
- assert.equal(getIndependentTastingReference(data.find(x=>x.id==='the-glenlivet-14-year-cognac-cask-selection')),null);
+ // Round 767 added its own Cognac-finished blind review, not either
+ // of the earlier age-stated BTI panel samples. Preserve that exclusion.
+ const cognac=data.find(x=>x.id==='the-glenlivet-14-year-cognac-cask-selection'),cognacRef=getIndependentTastingReference(cognac);
+ assert.equal(cognacRef.sourceName,'Kara Newman / Wine Enthusiast Buying Guide');
+ assert.equal(cognacRef.sourceUrl,'https://www.wineenthusiast.com/buying-guide/the-glenlivet-14-years-old/');
+ assert.match(cognacRef.dateLabel,/December 31, 2023.*Cognac.*14-year.*40%.*water-diluted/);
+ assert.deepEqual(cognacRef.rows.map(r=>r.stage),['Palate','Aroma','Finish']);
+ assert.match(cognacRef.rows.find(r=>r.stage==='Finish').line,/With water/);
+ assert.equal(getIndependentTastingReference({...cognac,name:'The Glenlivet 14 Year Cask Strength'}),null);
  // Round 510 added a separate age-stated rye review. It must not inherit
  // any earlier world-whisky panel observation or support another rye edition.
  const knob=data.find(x=>x.id==='knob-creek-rye'),rye=getIndependentTastingReference(knob);

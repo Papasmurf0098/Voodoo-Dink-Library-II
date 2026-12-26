@@ -2,7 +2,9 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
-**Candidate 758–763:** six independently dated whiskey samples, distinct 2024 George T. Stagg and Stagg Batch 24A, two Old Fitzgerald editions, standard TX 2019 and The Sexton blind 2019. 247→253 supplemental references, no change to primary profiles, strengths, pairings or food. See [sample ledger](audits/independent-whiskey-758-2026-12-26.json). Full verification pending.
+**Candidate 764–769:** six distinct sample reviews (standard OBSV, Springfield 2024-01, Heaven Hill 20-year straight corn whiskey, Glenlivet 14 Cognac with water condition, Ocean Voyage 12, Rock Hill Farms 2017 neat notes). 253→259 independent references, primary catalog untouched. [Sample ledger](audits/independent-whiskey-764-2026-12-26.json). Full verification pending.
+
+**Verified 758–763:** six independently dated whiskey samples, distinct 2024 George T. Stagg and Stagg Batch 24A, two Old Fitzgerald editions, standard TX 2019 and The Sexton blind 2019. 247→253 supplemental references, no change to primary profiles, strengths, pairings or food. See [sample ledger](audits/independent-whiskey-758-2026-12-26.json). PR 209; 1168 CI tests each zone, 116 public paths exact. Narrow desktop finish search prune yielded exactly Stagg Batch 24A; source heading y133.59px, exact return and no measured overflow or short targets.
 
 **Verified 747–751:** exact selected evidence in shared table and dish example results, including separately qualified source, original build, recorded ingredient, ordinary contextual match and flavor theme. Scoped profile opens land at the matching source, then return to the exact original pairing selection. Explicit numeric reference search exposes stored proof/ABV where selected, ordinary cards remain uncluttered. PR 206; 1,148 CI tests each zone, 115 exact checked public files. Actual narrow desktop matched source one tap (y133.11) vs two; card height increased 2,914.53→4,327.56px after adding the exact source.
 
