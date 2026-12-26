@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 630;
+const APP_REVISION = 635;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -2179,10 +2179,15 @@ function activeExactStrengthQuery(){
 const REGULAR_PRICE_SCAN_SECTIONS=new Set(['cocktails','spirit-forward','frozen','after-dinner']);
 const REGULAR_PRICE_SCAN_FAMILIES=new Set(['Beer','RTD','Mocktail','Soft Drink','Water']);
 function regularPriceScanKey(){
+  if(state.menuSection==='brunch')return 'section:brunch';
   if(state.menuSection)return REGULAR_PRICE_SCAN_SECTIONS.has(state.menuSection)?'section:'+state.menuSection:'';
   return REGULAR_PRICE_SCAN_FAMILIES.has(state.family)?'family:'+state.family:'';
 }
 function scopedRegularPrice(entry,scope){
+  if(scope==='section:brunch'){
+    const brunchPrices=getPublishedBrunchCocktailPrices(entry);
+    return brunchPrices.length?{...brunchPrices[0],brunchPrices}:null;
+  }
   if(scope.startsWith('section:'))return getPublishedRegularCocktailPrices(entry).find(price=>price.section===scope.slice(8))||null;
   if(scope.startsWith('family:')&&entry.family===scope.slice(7))return getPublishedOtherMenuPrice(entry);
   return null;
@@ -2197,10 +2202,13 @@ function renderRegularPriceScan(results,visible){
   toggle.hidden=!count;
   toggle.dataset.scanScope=count?scope:'';
   toggle.setAttribute('aria-pressed',String(active));
-  const label=(active?'Hide':'Show')+' regular prices'+(count?' ('+count+')':'');
+  const label=(active?'Hide':'Show')+(scope==='section:brunch'?' brunch prices':' regular prices')+(count?' ('+count+')':'');
   if(toggle.textContent!==label)toggle.textContent=label;
-  const rate=active?visible.map(entry=>scopedRegularPrice(entry,scope)).find(Boolean):null;
-  renderProgramPriceScope('drinkRegularPriceScope',rate?{...rate,regular:true,service:scope.startsWith('section:')?BEVERAGE_MENU_SECTIONS[state.menuSection]:state.family}:null,false);
+  const visibleRates=active?visible.map(entry=>scopedRegularPrice(entry,scope)).filter(Boolean):[];
+  const rate=visibleRates[0];
+  const brunchRows=scope==='section:brunch'?visibleRates.flatMap(item=>item.brunchPrices||[]):[];
+  renderProgramPriceScope('drinkRegularPriceScope',rate?{...rate,regular:true,service:scope.startsWith('section:')?BEVERAGE_MENU_SECTIONS[state.menuSection]:state.family,
+    brunchBottomless:brunchRows.some(price=>price.heading==='Bottomless'),brunchDaily:brunchRows.some(price=>price.heading==='Daily Specials · Brunch Special')}:null,false);
   return active?scope:'';
 }
 function renderResults({ appendFrom = 0, navigationCounts = createNavigationCounts(), results = getFiltered(navigationCounts) } = {}) {
@@ -3068,7 +3076,7 @@ function renderProgramPriceScope(id,rate,dish) {
   const node=document.querySelector('#'+id);
   if(!node)return;
   const url=rate&&safeUrl(rate.sourceUrl);
-  const markup=rate&&url?rate.comboOnly?comboPriceMarkup(rate):rate.regular?`Published ${escapeHtml(rate.service)} regular menu prices. Checked ${escapeHtml(rate.checkedAt)}; confirm current price and portion. <a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular menu price source (opens in new tab)">Menu source ↗</a>`:`Published ${escapeHtml(rate.program)} rates · ${escapeHtml(rate.scope)}. Checked ${escapeHtml(rate.checkedAt)}; confirm current price${dish?', portion and eligibility':' and eligibility'}. <a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated venue program price source (opens in a new tab)">Menu source ↗</a>`:'';
+  const markup=rate&&url?rate.comboOnly?comboPriceMarkup(rate):rate.brunchPrices?`Published Brunch menu: Sat–Sun open–3 PM${rate.brunchBottomless?'; 2-hour limit for Bottomless':''}.${rate.brunchDaily?' Separate Daily Special: dine-in only, Sat–Sun open–3 PM; charging unit and duration not restated.':''} Checked ${escapeHtml(rate.checkedAt)}; confirm current price, unit and eligibility. <a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated brunch price source (opens in new tab)">Menu source ↗</a>`:rate.regular?`Published ${escapeHtml(rate.service)} regular menu prices. Checked ${escapeHtml(rate.checkedAt)}; confirm current price and portion. <a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular menu price source (opens in new tab)">Menu source ↗</a>`:`Published ${escapeHtml(rate.program)} rates · ${escapeHtml(rate.scope)}. Checked ${escapeHtml(rate.checkedAt)}; confirm current price${dish?', portion and eligibility':' and eligibility'}. <a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated venue program price source (opens in a new tab)">Menu source ↗</a>`:'';
   if(node.innerHTML!==markup){
     if(node.contains(document.activeElement))(id==='tablePairingPriceScope'?document.querySelector('#tablePairingSelect'):dish?document.querySelector('#dishLookupInput'):elements.resultCount)?.focus({preventScroll:true});
     node.innerHTML=markup;
@@ -3558,7 +3566,7 @@ function cardMarkup(entry, index) {
         <h2><button class="card-open" data-drink-id="${escapeAttribute(entry.id)}" aria-label="Open ${escapeAttribute(entry.name)}"${programRate?` aria-describedby="cardRate-${escapeAttribute(entry.id)} drinkProgramPriceScope"`:regularRate?` aria-describedby="regularCardRate-${escapeAttribute(entry.id)} drinkRegularPriceScope"`:''}>${escapeHtml(entry.name)}</button></h2>
         ${subtitle ? `<p class="catalog-card__meta">${escapeHtml(subtitle)}</p>` : ''}
         ${programRate?`<p id="cardRate-${escapeAttribute(entry.id)}" class="card-program-rate"><strong>${escapeHtml(programRate.rate)}</strong> · Published ${escapeHtml(programRate.program)}</p>`:''}
-        ${regularRate?`<p id="regularCardRate-${escapeAttribute(entry.id)}" class="card-regular-rate"><strong>${escapeHtml(regularRate.rate)}</strong> · Published regular${regularRate.heading?' · '+escapeHtml(regularRate.heading):''}</p>`:''}
+        ${regularRate?`<p id="regularCardRate-${escapeAttribute(entry.id)}" class="card-regular-rate">${regularRate.brunchPrices?regularRate.brunchPrices.map(price=>`<span class="card-brunch-rate"><strong>${escapeHtml(price.rate)}</strong> · ${escapeHtml(price.heading)}</span>`).join(''):`<strong>${escapeHtml(regularRate.rate)}</strong> · Published regular${regularRate.heading?' · '+escapeHtml(regularRate.heading):''}`}</p>`:''}
         ${state.trainingOnly ? trainingCardMarkup(entry) : state.ingredientsOnly ? ingredientCardMarkup(entry) : state.tastingOnly ? tastingCardMarkup(entry) : `<p class="catalog-card__preview">${flavorPreviewMarkup(entry)}</p>${entry._previewScope?previewReferenceMarkup(entry):''}${searchContextMarkup(entry)}`}
         ${flavorCardMarkup(entry)}
         ${pairingCardMarkup(entry)}

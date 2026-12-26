@@ -7,6 +7,7 @@
 **Revision500 maintenance:** archive five previous active recovery documents byte-for-byte; compact current summaries, preserve exact history, all runtime and catalog behavior unchanged except revision marker. CI/Pages verification complete.
 
 ## Recent changes
+- Candidate631–635: optional separate Brunch reference scan covers seven profiles/nine exact rates including two differing daily listings and unknown charging unit. One scoped source note reflects visible context; no default clutter or new price claims. Final UTC10/10.
 - Candidate626–630: fix measured 3613px comparison scroll detour with direct price jump and reciprocal focus return; exact current Bottomless Mimosas, Boujie Bottomless and Endless Bloody Marys search aliases find canonical profiles. Final targeted UTC12/12.
 - Candidate621–625: one venue-weekday food shortcut within the existing finder, no automatic selection, respects other filters and exact count, rechecks midnight rollover. NY red3→green3 and final UTC6/6 with existing combo regression test.
 - Verified616–620: compare known exact drink prices in the existing comparison without opening two profiles. Regular, exact named specials, brunch rate conflict/units and other source groups remain separate; no section when both unknown, one dated source. NY red3→green3; full checks pending.

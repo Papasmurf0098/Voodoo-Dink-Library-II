@@ -1,0 +1,5 @@
+# Scoped brunch price scan
+
+**Goal:** Complete the optional menu-price browse path for all seven named brunch drinks without conflating regular brunch and conflicting daily-special prices.
+**Approach:** Use the existing single opt-in button, labelled "Show brunch prices (7)" only when explicitly in Brunch. Separate per-card source groups/units, including $18 per person and $17.99 unit not restated where both exist. Shared source note keeps the regular brunch window and two-hour limit separate from the dine-in daily special. Default cards remain unpriced, same section state preserved, no ordinary or other program leakage. No catalog, recipe, source, route or storage changes.
+**Acceptance:** exact seven canonical profiles, nine distinct printed placements, known rates and units; no inferred $80 unit, no independent High Noon bucket price. Shared source one link, old regular/special scans unchanged, explicit Brunch reset and no stale price, narrow browser. Use exact existing ledger; no new source claims.

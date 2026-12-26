@@ -35,13 +35,13 @@ test('same-profile changes between regular and special clear the opt-in without 
   ui.click('#regularPriceScanToggle');choose(ui,'#menuSectionSelect','');assert.equal(scan(ui).hidden,true);assert.equal(rates(ui).length,0);assert.equal(ui.$('.card-program-rate'),null);
  }finally{ui.close();}
 });
-test('eligible scoped scan respects empty search, resets on distinct section, and does not infer brunch offers',async()=>{
+test('eligible scoped scan respects empty search, resets on distinct section, and requires a separate brunch opt-in',async()=>{
  const ui=await mount('?family=Cocktail&menuSection=frozen');try{
   assert.match(scan(ui).textContent,/\(2\)/);ui.click('#regularPriceScanToggle');assert.equal(rates(ui).length,2);assert.ok(rates(ui).every(e=>e.textContent.includes('$15.99')));
   query(ui,'no-such-drink-585');await until(()=>ui.$('#resultCount').textContent==='0 profiles');assert.equal(scan(ui).hidden,true);assert.equal(ui.$('#drinkRegularPriceScope').hidden,true);
   query(ui,'');await until(()=>ui.$('#resultCount').textContent==='2 profiles');assert.equal(scan(ui).getAttribute('aria-pressed'),'true');assert.equal(rates(ui).length,2);
   ui.click('#filterToggle');choose(ui,'#menuSectionSelect','after-dinner');assert.equal(scan(ui).getAttribute('aria-pressed'),'false');assert.match(scan(ui).textContent,/\(5\)/);ui.click('#regularPriceScanToggle');assert.equal(rates(ui).length,5);
-  choose(ui,'#menuSectionSelect','brunch');assert.equal(scan(ui).hidden,true);assert.equal(rates(ui).length,0);assert.equal(ui.$('#drinkRegularPriceScope').hidden,true);
+  choose(ui,'#menuSectionSelect','brunch');assert.equal(scan(ui).hidden,false);assert.equal(scan(ui).getAttribute('aria-pressed'),'false');assert.equal(scan(ui).textContent,'Show brunch prices (7)');assert.equal(rates(ui).length,0);assert.equal(ui.$('#drinkRegularPriceScope').hidden,true);
   choose(ui,'#menuSectionSelect','spirit-forward');assert.match(scan(ui).textContent,/\(4\)/);assert.equal(scan(ui).getAttribute('aria-pressed'),'false');
  }finally{ui.close();}
 });
