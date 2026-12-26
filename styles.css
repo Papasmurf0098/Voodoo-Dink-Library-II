@@ -1168,3 +1168,15 @@ body { background-color: var(--obsidian); }
 .compare-pairing-list details > summary { min-height: 44px; align-content: center; cursor: pointer; color: var(--ink); font-size: .875rem; overflow-wrap: anywhere; }
 .compare-pairing-list ul { margin: .3rem 0 .6rem; padding-inline-start: 1.2rem; color: var(--ink); line-height: 1.45; font-size: .875rem; }
 .table-separate-open { min-height: 44px; max-width: 100%; text-align: left; overflow-wrap: anywhere; }
+
+/* Material checks remain source-separated and optional, with full-size text
+   and links in a reading column even at narrow doubled text. */
+.compare-confirmation { border-bottom: 1px solid var(--line); padding: 8px 0; min-width: 0; overflow-wrap: anywhere; }
+.compare-confirmation > summary { display: list-item; min-height: 44px; align-content: center; cursor: pointer; white-space: normal; color: var(--gold); }
+.compare-confirmation-entry { padding: .75rem 0; border-top: 1px solid var(--line); min-width: 0; font-size: .875rem; line-height: 1.5; }
+.compare-confirmation-entry h5 { color: var(--green); font-size: 1rem; margin: 0 0 .4rem; }
+.compare-confirmation-entry .source-links { margin-top: .5rem; }
+.compare-confirmation-entry .source-links a { font-size: .95rem; }
+.compare-confirmation-entry .source-links p { font-size: .875rem; line-height: 1.5; }
+
+.compare-confirmation-close { display: block; min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: left; }

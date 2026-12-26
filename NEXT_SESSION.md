@@ -2,9 +2,10 @@
 
 ## Resume immediately
 
-- Verified runtime **723**: [PR 200](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/200), actual main `f528c205f40a7e054f19c2428723e13a5aee61e3`, tree `0a544d2a7e776c872b32ff8229d49d898da0f301`, tested head `ca55718413bf3611428ccf0ec71bc670a71d7605`.
+- Previous verified runtime **723**: [PR 200](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/200), actual main `f528c205f40a7e054f19c2428723e13a5aee61e3`, tree `0a544d2a7e776c872b32ff8229d49d898da0f301`, tested head `ca55718413bf3611428ccf0ec71bc670a71d7605`.
 - [CI 51942354964](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/51942354964): 1,121 passed / 0 failed in each America/New_York and UTC, 44 asset hashes. [Pages 51943136353](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/51943136353): 100/100 checked public paths exact. Actual narrow desktop original-build shortcut opened the exact navigator in one tap, focused and returned to the original button; no measured overflow or short targets. Physical iPhone, VoiceOver and installed disconnect unverified.
-- 360 stored/359 distinct drinks, all reviewed (265 spirits); 67 listed/70 stored dishes, 838 editorial pairing links, 65/67 with reviewed NA suggestions, 25 original build sheets/237 lines. 227 separate tasting refs (106 Whiskey, 81 Spirit, 30 Wine, 10 Beer; 210 aroma, 223 palate/texture, 193 finish). Original catalog and food bytes unchanged. URL host/path alias guard prevents duplicate primary evidence.
+- Latest verified runtime **744**: [PR 204](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/204), main `14c68b556cfaece7251ba2aa66ce1118840a1b39`, tree `355182e0b7e168d4a227d4dc2763b1e2604100a7`, exact tested head `2b26e00af29c69b54cafc68593025173588641cf`. [CI 51944608792](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/51944608792) 1136/1136 each Node22 NY and Node24 UTC, 44 asset hashes; [Pages 51945429325](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/51945429325) all three jobs and 115 exact public paths. Actual narrow desktop Baker one-tap verification heading y133.30px and exact return y133.36px; zero measured overflow or short targets. 247 independent references; all previous 227 records unchanged. Physical iPhone, VoiceOver and installed disconnect unverified.
+- 360 stored/359 distinct drinks, all reviewed (265 spirits); 67 listed/70 stored dishes, 838 editorial pairing links, 65/67 with reviewed NA suggestions, 25 original build sheets/237 lines. 247 separate tasting refs (116 Whiskey, 88 Spirit, 33 Wine, 10 Beer; 226 aroma, 243 palate/texture, 206 finish). Original catalog and food bytes unchanged. URL host/path alias guard prevents duplicate primary evidence.
 
 ## Verified 711–722
 
@@ -12,25 +13,29 @@
 - 712–717 five distinct bourbon sources, including corrected Baker's CL-X separate from primary CL-D; original candidate ledger retained. [Evidence ledger](audits/independent-bourbon-712-2026-12-26.json).
 - 718–722 five regional samples (Cowboy 2024, Small Batch 2021, HoneyDew blind 2022, Horse Soldier straight and barrel strength 2019). [Ledger](audits/independent-regional-718-2026-12-26.json). No inferred finish or venue strength.
 
-## Candidate 740–744
+## Candidate 745–746
 
-Five distinct American whiskeys (Balcones Texas Pot Still, standard Yellowstone Select, Longbranch with historical dilution scope, 100-proof historical Contradiction Batch 6, standard Sazerac without inferred age); [ledger](audits/independent-american-whiskey-740-2026-12-26.json), 242→247 proposed, all prior records unchanged. Combined prior 739 CI also exposed stale broad marzipan fixture: Spirit-wide query now correctly matches the Luxardo source as well as both BTI gin reviews. Preserve exact three-ID broad roster and constrain original BTI inspection workflow to Gin. Full combined CI required. First 744 CI found the Balcones paraphrase “weighty” incidentally matched the word-prefix weight search without a recorded body/weight term. Restore the critic’s exact sensory character, thick/oily, and explicitly test all three body aliases remain absent while preserving the palpable texture. No test weakened.
+Inline optional material confirmation immediately after the original five primary comparison rows. Each flagged drink retains its own exact latest review summary, date/status, primary source records and recipe/strength check. Ordinary comparisons receive no extra control; additional independent tasting stays separate. Same-tab checkpoint preserves disclosure and focus for exact pair, replacing the pair resets it. A final close-and-return action collapses long checks, returns focus to their summary and leaves the exact pair selected. Actual 744 CSS320×568/root32 Baker vs 1792 evidence row began 4,797.75px after strength; independent tasting occupied 3,636.48px. Candidate CI and Pages pending.
 
-## Candidate 735–739
+## Verified 740–744
 
-Five distinct historical/judged spirits: Brugal 38% 2013, Wray 63% 2024, Los Vecinos Espadín 45% 2024, Luxardo 28% 2017, Pernod 68% 2015 dilution scope. [Ledger](audits/independent-spirit-735-2026-12-26.json). 237→242 proposed. CI found an older rye cohort exclusion incorrectly asserted no *future* separate reference for WhistlePig 18 and FarmStock after 724–728 added them; preserve identity exclusion and pin their distinct sources, scope and years instead. Same for the rum cohort and new Brugal/Wray releases. All older source records and exact cohort assertions remain. Earlier 730–734 full CI also exposed a stale Plata-null assertion and wine total 30: keep Plata separate with its exact new Falstaff URL/date and compare the exact independent reviewed wine roster rather than an obsolete count. These are test-only scope corrections, not deleted tests. Combined CI required before merging the 724–739 stack.
+Five distinct American whiskeys (Balcones Texas Pot Still, standard Yellowstone Select, Longbranch with historical dilution scope, 100-proof historical Contradiction Batch 6, standard Sazerac without inferred age); [ledger](audits/independent-american-whiskey-740-2026-12-26.json), 242→247 verified, all prior records unchanged. Combined prior 739 CI also exposed stale broad marzipan fixture: Spirit-wide query now correctly matches the Luxardo source as well as both BTI gin reviews. Preserve exact three-ID broad roster and constrain original BTI inspection workflow to Gin. Full combined CI verified at 744. First 744 CI found the Balcones paraphrase “weighty” incidentally matched the word-prefix weight search without a recorded body/weight term. Restore the critic’s exact sensory character, thick/oily, and explicitly test all three body aliases remain absent while preserving the palpable texture. No test weakened.
 
-## Candidate 730–734
+## Verified 735–739
 
-Five distinct sample references: Thomas Schmitt 2016 off-dry Qualitätswein, Sterling 2018 Merlot, Boneshaker 2018 panel, Brancamenta October 2025, Clase Azul Plata October 2024. [Ledger](audits/independent-wine-spirit-730-2026-12-26.json). 232→237 proposed; exact stage and identity guard. No verified independent source for other three remaining wines from this pass (avoid Sancerre substitution). CI/Pages pending.
+Five distinct historical/judged spirits: Brugal 38% 2013, Wray 63% 2024, Los Vecinos Espadín 45% 2024, Luxardo 28% 2017, Pernod 68% 2015 dilution scope. [Ledger](audits/independent-spirit-735-2026-12-26.json). 237→242 verified. CI found an older rye cohort exclusion incorrectly asserted no *future* separate reference for WhistlePig 18 and FarmStock after 724–728 added them; preserve identity exclusion and pin their distinct sources, scope and years instead. Same for the rum cohort and new Brugal/Wray releases. All older source records and exact cohort assertions remain. Earlier 730–734 full CI also exposed a stale Plata-null assertion and wine total 30: keep Plata separate with its exact new Falstaff URL/date and compare the exact independent reviewed wine roster rather than an obsolete count. These are test-only scope corrections, not deleted tests. Combined CI passed at 744.
 
-## Candidate 729
+## Verified 730–734
 
-Conditional/unresolved or partial source and material recipe/strength conflicts get a one-tap verification-details shortcut in the confirmation brief, exact current evidence and reciprocal return. Ordinary standard profiles remain uncluttered. Actual 722 Baker source lookup at CSS320×568/root32 required section chooser two taps; closed source y11990.11, latest source heading y298.70 after chooser. Candidate direct heading jump CI/Pages pending.
+Five distinct sample references: Thomas Schmitt 2016 off-dry Qualitätswein, Sterling 2018 Merlot, Boneshaker 2018 panel, Brancamenta October 2025, Clase Azul Plata October 2024. [Ledger](audits/independent-wine-spirit-730-2026-12-26.json). 232→237 verified; exact stage and identity guard. No verified independent source for other three remaining wines from this pass (avoid Sancerre substitution). CI/Pages verified at 744.
 
-## Candidate 724–728
+## Verified 729
 
-Five rye references: three separately scoped James E. Pepper samples, historical WhistlePig 18 and FarmStock Crop 003. [Ledger](audits/independent-rye-724-2026-12-26.json). 227→232, all prior references unchanged; no new venue claims. CI/Pages pending.
+Conditional/unresolved or partial source and material recipe/strength conflicts get a one-tap verification-details shortcut in the confirmation brief, exact current evidence and reciprocal return. Ordinary standard profiles remain uncluttered. Actual 722 Baker source lookup at CSS320×568/root32 required section chooser two taps; closed source y11990.11, latest source heading y298.70 after chooser. Candidate direct heading jump CI/Pages verified at 744.
+
+## Verified 724–728
+
+Five rye references: three separately scoped James E. Pepper samples, historical WhistlePig 18 and FarmStock Crop 003. [Ledger](audits/independent-rye-724-2026-12-26.json). 227→232, all prior references unchanged; no new venue claims. CI/Pages verified at 744.
 
 ## Merged 723
 

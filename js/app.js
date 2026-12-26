@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 744;
+const APP_REVISION = 746;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -870,7 +870,7 @@ function bindEvents() {
     const detail=event.target;
     if(detail.isConnected&&detail===elements.profilePanel.querySelector('#profileTraining'))syncTrainingBuildJump();
     if(detail.isConnected&&detail===elements.profilePanel.querySelector('#profileSources'))syncServiceEvidenceJump();
-    if(detail.isConnected&&detail.matches?.('#profileCompare,#compareTraining,[data-compare-pair-list]')&&detail.querySelector(':scope > summary')===document.activeElement)flushProfilePosition();
+    if(detail.isConnected&&detail.matches?.('#profileCompare,#compareTraining,#compareConfirmation,[data-compare-pair-list]')&&detail.querySelector(':scope > summary')===document.activeElement)flushProfilePosition();
   }, true);
   window.addEventListener('online', updateConnectionStatus);
   window.addEventListener('offline', updateConnectionStatus);
@@ -1576,6 +1576,16 @@ function handleClick(event) {
     target.scrollIntoView?.({block:'start',behavior:'instant'});
     target.focus({preventScroll:true});
     rememberProfilePosition();flushProfilePosition();
+  } else if (action === 'compare-confirmation-close') {
+    const output=elements.profilePanel.querySelector('#compareOutput');
+    const detail=output?.querySelector('#compareConfirmation');
+    const summary=detail?.querySelector(':scope > summary');
+    if(!state.selectedId||!elements.profileLayer.classList.contains('is-open')||output?.hidden||!detail?.open||
+       !detail.closest('#profileCompare')?.open||!summary||!actionTarget.isConnected||actionTarget!==detail.querySelector('[data-action="compare-confirmation-close"]'))return;
+    detail.open=false;
+    summary.scrollIntoView?.({block:'start',behavior:'instant'});
+    summary.focus({preventScroll:true});
+    checkpointComparisonPosition();
   } else if (action === 'compare-more') {
     expandCompareResults();
   } else if (action === 'compare-open-profile') {
@@ -3981,7 +3991,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
     const compare=elements.profilePanel.querySelector('#profileCompare');
     const compareSearch=elements.profilePanel.querySelector('#compareSearch');
     compare.open=Boolean(position.compareOpen);
-    if (position.compareId) showComparison(position.compareId,{restoring:true,dishChoice:position.compareDish,trainingOpen:position.compareTrainingOpen,pairingOpen:[position.comparePairingLeftOpen===true,position.comparePairingRightOpen===true]});
+    if (position.compareId) showComparison(position.compareId,{restoring:true,dishChoice:position.compareDish,trainingOpen:position.compareTrainingOpen,confirmationOpen:position.compareConfirmationOpen,pairingOpen:[position.comparePairingLeftOpen===true,position.comparePairingRightOpen===true]});
     if (typeof position.compareQuery==='string') {
       compareSearch.value=position.compareQuery.slice(0,240);
       elements.profilePanel.querySelector('#compareResults').dataset.dishScope=position.compareDishScope||'';
@@ -4374,6 +4384,7 @@ const COMPARISON_FOCUS_TARGETS=Object.freeze({
   status:'#compareStatus',
   'dish-select':'#compareDishSelect',
   'recipe-training':'#compareTraining > summary',
+  'confirmation-summary':'#compareConfirmation > summary',
   'recipe-recorded':'#compareIngredientRow h4',
   'recipe-jump':'[data-action="compare-jump-recipe"]',
   ...Object.fromEntries(['ingredients','build','ice','presentation'].flatMap(field=>[
@@ -4445,6 +4456,7 @@ function rememberProfilePosition(trigger) {
     compareLibraryScope:choices?.dataset.libraryScope||'',
     compareId:output && !output.hidden ? output.dataset.compareId || '' : '',
     compareDish:output && !output.hidden ? output.dataset.compareDish || 'library' : 'library',
+    compareConfirmationOpen:Boolean(output&&!output.hidden&&output.querySelector('#compareConfirmation')?.open),
     compareTrainingOpen:Boolean(output && !output.hidden && output.querySelector('#compareTraining')?.open),
     comparePairingLeftOpen:Boolean(output&&!output.hidden&&output.querySelector('[data-compare-pair-list="left"]')?.open),
     comparePairingRightOpen:Boolean(output&&!output.hidden&&output.querySelector('[data-compare-pair-list="right"]')?.open),
@@ -4531,6 +4543,7 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
     compareLibraryScope: incomingComparison ? '' : previous?.selectedId === state.selectedId ? previous?.compareLibraryScope || '' : '',
     compareId: incomingComparison ? shared||'' : previous?.selectedId === state.selectedId ? previous?.compareId || '' : '',
     compareDish: incomingComparison ? 'library' : previous?.selectedId === state.selectedId ? previous?.compareDish || 'library' : 'library',
+    compareConfirmationOpen:!incomingComparison&&previous?.selectedId===state.selectedId&&previous?.compareConfirmationOpen===true,
     compareTrainingOpen: incomingComparison ? false : previous?.selectedId === state.selectedId ? Boolean(previous?.compareTrainingOpen) : false,
     comparePairingLeftOpen:!incomingComparison&&previous?.selectedId===state.selectedId&&previous?.comparePairingLeftOpen===true,
     comparePairingRightOpen:!incomingComparison&&previous?.selectedId===state.selectedId&&previous?.comparePairingRightOpen===true,
@@ -5050,7 +5063,31 @@ function refreshComparisonDish(output) {
   updateCompareDishControl(output,left,right);
 }
 
-function showComparison(id, {restoring=false,dishChoice,trainingOpen,pairingOpen} = {}) {
+// Keep material verification alongside the compared reference strengths.
+// Only flagged profiles appear; each retains its own latest review and
+// primary source links without substituting the separate sample notes.
+function comparisonConfirmationMarkup(entries){
+  const flagged=entries.filter(hasMaterialServiceEvidence);
+  if(!flagged.length)return '';
+  return `<details id="compareConfirmation" class="compare-confirmation">
+    <summary id="compareConfirmationSummary">Confirm before recommending · ${flagged.length} drink${flagged.length===1?'':'s'}</summary>
+    <p class="service-scope">Primary review evidence, not confirmation of current venue bottles, recipes or availability.</p>
+    ${flagged.map(entry=>{
+      const review=entry.research.flavorCheck,{current,unmatched}=partitionSources(entry.research);
+      const contrast=getRecipeContrast(entry);
+      return `<article class="compare-confirmation-entry"><h5>${escapeHtml(entry.name)}</h5>
+        <p class="source-review-status">${escapeHtml(reviewStatusLabel(review.status))} · ${escapeHtml(review.checkedAt||'Date not recorded')}</p>
+        ${contrast?.confirm?`<p>${escapeHtml(contrast.confirm)}</p>`:''}
+        ${recordedStrengthConflict(entry)?'<p>Check the served package or keg before stating ABV.</p>':''}
+        ${review.summary?`<p>${escapeHtml(review.summary)}</p>`:''}
+        ${current.length?sourceListMarkup(current):'<p>No matching dated source records for this review.</p>'}
+        ${unmatched.length?'<p class="source-limit">Some listed evidence URLs do not have a dated source record for this review.</p>':''}
+      </article>`;
+    }).join('')}
+    <button type="button" class="text-button compare-confirmation-close" data-action="compare-confirmation-close" aria-controls="compareConfirmation">Close checks &amp; return ↑</button>
+  </details>`;
+}
+function showComparison(id, {restoring=false,dishChoice,trainingOpen,confirmationOpen,pairingOpen} = {}) {
   const left = state.entries.find(item => item.id === state.selectedId);
   const right = state.entries.find(item => item.id === id);
   const output = elements.profilePanel.querySelector('#compareOutput');
@@ -5058,6 +5095,7 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen,pairingOpen
   if(output.dataset.compareId!==id&&elements.profilePanel.querySelector('#shareLink label')?.textContent==='Comparison link')elements.profilePanel.querySelector('#shareLink').hidden=true;
   const choice=validCompareDish(dishChoice ?? output.dataset.compareDish ?? 'library');
   const pairListsOpen=pairingOpen??(output.dataset.compareId===id?comparisonPairingOpen(output):[]);
+  const checksOpen=confirmationOpen??(output.dataset.compareId===id&&Boolean(output.querySelector('#compareConfirmation')?.open));
   const buildsOpen=trainingOpen??(output.dataset.compareId===id&&Boolean(output.querySelector('#compareTraining')?.open));
   const list = values => values?.length ? values.join(' · ') : 'Not documented';
   const contexts=new Map([left,right].map(entry=>[entry.id,tastingEvidenceContext(entry)]));
@@ -5086,6 +5124,7 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen,pairingOpen
     <div class="compare-columns compare-name-row"><div><strong>${escapeHtml(left.name)}</strong>${tastingEvidenceScopeMarkup(contexts.get(left.id))}</div><div><strong>${escapeHtml(right.name)}</strong>${tastingEvidenceScopeMarkup(contexts.get(right.id))}<button type="button" class="text-button compare-open-profile" data-action="compare-open-profile" data-profile-id="${escapeAttribute(right.id)}" aria-label="Open ${escapeAttribute(right.name)} profile">Open profile ↗</button></div></div>
     ${comparisonSharedPalateMarkup([left,right],contexts)}
     ${tastingRows.map(row=>comparisonRowMarkup(row,[left,right])).join('')}
+    ${comparisonConfirmationMarkup([left,right])}
     ${priceMarkup}
     ${comparisonIndependentTastingMarkup([left,right])}
     ${ingredientMarkup}
@@ -5095,6 +5134,8 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen,pairingOpen
   output.hidden = false;
   output.dataset.compareId=id;
   output.dataset.compareDish=choice;
+  const checks=output.querySelector('#compareConfirmation');
+  if(checks)checks.open=checksOpen===true;
   const builds=output.querySelector('#compareTraining');
   if(builds)builds.open=Boolean(buildsOpen);
   restoreComparisonPairingOpen(output,pairListsOpen);

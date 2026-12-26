@@ -2,15 +2,19 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
-**Candidate 740–744:** five exact American whiskey sample reviews, 242→247 proposed; separate historical strength, preparation, and age scope. Corrected the historical two-gin practice fixture to an explicit Gin category; broader Spirit search pins all three actual marzipan matches including Luxardo. CI/Pages pending.
+**Candidate 745–746:** exact material verification disclosure within a comparison after strength, scoped to qualifying profile(s); exact current source records stay attached to their own review. Same-tab paired state and focus recovery; long checks can close from the end and return to their exact summary. Regular profiles unchanged. Full CI/Pages pending.
 
-**Candidate 735–739:** five separately scoped spirit samples; 237→242 proposed. No inferred stage, current bottle strength, recipes or allergens. Corrected older rye, rum and tequila cohort assertions to require exact new source identities rather than claiming they should never receive a reference; replaced old wine total with independent exact reviewed roster. Combined CI pending.
+**Verified 744:** PR 204, 1,136 tests per CI timezone, 44 release hashes, 115 exact public files. Actual narrow desktop direct verification access on 143 qualifying profiles, one tap instead of the section chooser's two. 247 independent reviews in total; original 227 reference objects preserved.
 
-**Candidate 730–734:** three distinct vintage wine samples and two exact dated spirit panels; 232→237. Keep wine and spirit stages unreported where absent and do not infer venue vintage or proof. CI/Pages pending.
+**Verified 740–744:** five exact American whiskey sample reviews, 242→247 verified; separate historical strength, preparation, and age scope. Corrected the historical two-gin practice fixture to an explicit Gin category; broader Spirit search pins all three actual marzipan matches including Luxardo. CI/Pages verified at 744.
 
-**Candidate 729:** material confirmation cases have a one-tap direct jump to the existing latest source review and explicit return to the confirmation button. No source text or current venue facts changed; standard verified profiles unchanged. CI/Pages pending.
+**Verified 735–739:** five separately scoped spirit samples; 237→242 verified. No inferred stage, current bottle strength, recipes or allergens. Corrected older rye, rum and tequila cohort assertions to require exact new source identities rather than claiming they should never receive a reference; replaced old wine total with independent exact reviewed roster. Combined CI passed at 744.
 
-**Candidate 724–728:** five separate historical rye reviews (PXI sherry finish, 114.6-proof barrel proof, 100-proof standard Rye Thomas addendum, historical 18-year Double Malt and Crop 003 FarmStock); 227→232 proposed. Exact water and unstated stages/lot scope retained. CI/Pages pending.
+**Verified 730–734:** three distinct vintage wine samples and two exact dated spirit panels; 232→237. Keep wine and spirit stages unreported where absent and do not infer venue vintage or proof. CI/Pages verified at 744.
+
+**Verified 729:** material confirmation cases have a one-tap direct jump to the existing latest source review and explicit return to the confirmation button. No source text or current venue facts changed; standard verified profiles unchanged. CI/Pages verified at 744.
+
+**Verified 724–728:** five separate historical rye reviews (PXI sherry finish, 114.6-proof barrel proof, 100-proof standard Rye Thomas addendum, historical 18-year Double Malt and Crop 003 FarmStock); 227→232 verified. Exact water and unstated stages/lot scope retained. CI/Pages verified at 744.
 
 **Verified 723:** exact readable build shortcut in profile hero and reciprocal return; one tap instead of opening the section chooser. No new recipe or source content. PR 200 merged after 1121 tests in both timezones; Pages 100/100 exact live assets and actual narrow desktop one-tap navigation, exact focused return, no measured overflow or small effective controls.
 
