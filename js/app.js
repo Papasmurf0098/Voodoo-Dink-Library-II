@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 746;
+const APP_REVISION = 751;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -3423,14 +3423,28 @@ function tableMenuContextText(primary,secondary,query=''){
   const note=dishServiceContextMatch(secondary,query);
   return scope+(note?` Search matches recorded special note: ${note}. Ordinary pairing reasons may not describe its special preparation.`:'');
 }
-function tablePairingQuickReadMarkup(entry){
+function pairingPrimaryPreviewScope(){
   // A profile preview is not the exact matched evidence when the user has
   // selected another corpus; retain the existing wording and scope.
-  const sourceScope=additionalTastingSelected()?'Primary profile · not the matched additional reference':
+  return additionalTastingSelected()?'Primary profile · not the matched additional reference':
     state.trainingOnly?'Primary profile · not the matched training line':
     state.ingredientsOnly?'Primary profile · not the matched ingredient list':
     state.tastingOnly?'Primary profile · not the matched tasting-note excerpt':'';
-  return `<div class="table-pairing-quick-read">${sourceScope?`<p class="table-pairing-preview-scope">${escapeHtml(sourceScope)}</p>`:''}<p class="table-pairing-flavor">${flavorPreviewMarkup(entry)}</p>${entry._previewScope?previewReferenceMarkup(entry):''}<p class="table-pairing-strength"><strong>${escapeHtml(formatStrength(entry.strength)||'Not published')}</strong> · ${escapeHtml(strengthScopeLabel(entry.strength))}${strengthConflictBadge(entry)}</p></div>`;
+}
+function pairingPrimaryScopeMarkup(){
+  const scope=pairingPrimaryPreviewScope();
+  return scope?`<p class="table-pairing-preview-scope">${escapeHtml(scope)}</p>`:'';
+}
+// The same exact source/field excerpts as the library selection. Do not
+// infer a tasting claim from a broad-text hit or substitute a primary note
+// for a separately dated sample. Ordinary unfiltered cards stay compact.
+function pairingSelectionEvidenceMarkup(entry){
+  const source=state.trainingOnly?trainingCardMarkup(entry):state.ingredientsOnly?ingredientCardMarkup(entry):state.tastingOnly?tastingCardMarkup(entry):searchContextMarkup(entry);
+  const flavor=flavorCardMarkup(entry);
+  return source||flavor?`<div class="pairing-selection-evidence">${source}${flavor}</div>`:'';
+}
+function tablePairingQuickReadMarkup(entry){
+  return `<div class="table-pairing-quick-read">${pairingSelectionEvidenceMarkup(entry)}${pairingPrimaryScopeMarkup()}<p class="table-pairing-flavor">${flavorPreviewMarkup(entry)}</p>${entry._previewScope?previewReferenceMarkup(entry):''}<p class="table-pairing-strength"><strong>${escapeHtml(formatStrength(entry.strength)||'Not published')}</strong> · ${escapeHtml(selectionStrengthLabel(entry))}${strengthConflictBadge(entry)}</p></div>`;
 }
 function tablePairingCardMarkup(entry,first,second,primary,secondary){
   const pairs=[first,second];
@@ -3648,6 +3662,8 @@ function renderDishExamples(results) {
   const markup = available ? picks.map(({entry,pair,style})=>`<article class="dish-example">
     <small>${escapeHtml(style)} · ${escapeHtml(entry.category)}</small>
     <h3><button class="dish-example-open" data-drink-id="${escapeAttribute(entry.id)}">${escapeHtml(entry.name)}</button></h3>
+    ${pairingSelectionEvidenceMarkup(entry)}${pairingPrimaryScopeMarkup()}
+    ${activeExactStrengthQuery()?.valid?`<p class="dish-example-strength table-pairing-strength"><strong>${escapeHtml(formatStrength(entry.strength)||'Not published')}</strong> · ${escapeHtml(selectionStrengthLabel(entry))}${strengthConflictBadge(entry)}</p>`:''}
     <p class="dish-example-flavor">${flavorPreviewMarkup(entry)}</p>${entry._previewScope?previewReferenceMarkup(entry):''}
     <p>${escapeHtml(pair.reason)}</p>
     ${pairingGuidance(entry,pair).map(caution=>`<p class="dish-example-caution">${escapeHtml(caution)}</p>`).join('')}
@@ -3747,10 +3763,15 @@ function previewReferenceMarkup(entry) {
 function strengthConflictBadge(entry) {
   return recordedStrengthConflict(entry)?'<span class="strength-conflict-badge">Menu differs</span>':'';
 }
+// Use the stored numeric proof only for an explicitly parsed proof lookup.
+// The same label serves the main catalog, dish examples and table results.
+function selectionStrengthLabel(entry){
+  const proofSearch=activeExactStrengthQuery()?.unit==='proof'&&strengthScope(entry.strength)==='reference'&&Number.isFinite(entry.strength?.proof);
+  return (proofSearch?entry.strength.proof+' proof · ':'')+strengthScopeLabel(entry.strength);
+}
 function cardMarkup(entry, index) {
   const strength = formatStrength(entry.strength);
-  const proofSearch=activeExactStrengthQuery()?.unit==='proof'&&strengthScope(entry.strength)==='reference'&&Number.isFinite(entry.strength?.proof);
-  const strengthLabel=(proofSearch?entry.strength.proof+' proof · ':'')+strengthScopeLabel(entry.strength);
+  const strengthLabel=selectionStrengthLabel(entry);
   const tags = cardTags(entry).slice(0, 2);
   const saved = state.favorites.has(entry.id);
   const subtitle = [entry.subtype || entry.varietal, entry.producer].filter(Boolean).join(' · ');
@@ -3790,7 +3811,7 @@ function renderDensityControl() {
 
 function openProfile(id, trigger = document.activeElement, {studyTrainingSource=null,studyIngredientSource=null,selectionJump=false} = {}) {
   if (closingProfile || profileBackPending || state.selectedId === id || !state.entries.some((entry) => entry.id === id)) return;
-  const fromSelection=selectionJump||trigger?.matches?.('.card-open');
+  const fromSelection=selectionJump||trigger?.matches?.('.card-open,.table-pairing-open,.dish-example-open');
   const ingredientJump=!state.selectedId&&state.ingredientsOnly&&fromSelection;
   const tastingJump=!state.selectedId&&state.tastingOnly&&fromSelection;
   const trainingJump=trigger?.dataset?.referenceSource==='reverse'&&trigger.dataset.trainingOnly==='true';

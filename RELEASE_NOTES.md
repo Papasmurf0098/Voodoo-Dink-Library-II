@@ -2,7 +2,9 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
-**Candidate 745–746:** exact material verification disclosure within a comparison after strength, scoped to qualifying profile(s); exact current source records stay attached to their own review. Same-tab paired state and focus recovery; long checks can close from the end and return to their exact summary. Regular profiles unchanged. Full CI/Pages pending.
+**Candidate 747–751:** exact selected evidence in shared table and dish example results, including separately qualified source, original build, recorded ingredient, ordinary contextual match and flavor theme. Scoped profile opens land at the matching source, then return to the exact original pairing selection. Explicit numeric reference search exposes stored proof/ABV where selected, ordinary cards remain uncluttered. Full CI/Pages pending.
+
+**Verified 745–746:** exact material verification disclosure within a comparison after strength, scoped to qualifying profile(s); exact current source records stay attached to their own review. Same-tab paired state and focus recovery; long checks can close from the end and return to their exact summary. Regular profiles unchanged. PR 205; 1,141 tests per zone, 115 exact public files. At actual CSS320×568/root32 material confirmation begins immediately after strength versus generic evidence 4,797.75px farther down; close focuses exact summary without changing pair.
 
 **Verified 744:** PR 204, 1,136 tests per CI timezone, 44 release hashes, 115 exact public files. Actual narrow desktop direct verification access on 143 qualifying profiles, one tap instead of the section chooser's two. 247 independent reviews in total; original 227 reference objects preserved.
 

@@ -1180,3 +1180,11 @@ body { background-color: var(--obsidian); }
 .compare-confirmation-entry .source-links p { font-size: .875rem; line-height: 1.5; }
 
 .compare-confirmation-close { display: block; min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: left; }
+
+/* Selected matching source context belongs to the pairing card, not to
+   the primary palate preview. Reuse the exact catalog excerpt layout. */
+.pairing-selection-evidence { margin: .35rem 0; border-left: 2px solid var(--line); padding-inline-start: .625rem; min-width: 0; overflow-wrap: anywhere; }
+.pairing-selection-evidence .card-training-match { padding: .25rem 0; }
+.pairing-selection-evidence .card-search-context, .pairing-selection-evidence .card-flavor-match { margin-bottom: .375rem; }
+.pairing-selection-evidence li { overflow-wrap: anywhere; }
+.dish-example-open { min-width: 44px; max-width: 100%; overflow-wrap: anywhere; }
