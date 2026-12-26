@@ -69,6 +69,18 @@
       try{const url=new URL(row.sourceUrl);return url.protocol==='https:'&&Boolean(url.hostname);}catch{return false;}
     }));
   }
+  // Regular ordering choices never participate in special-program
+  // membership, base ingredients or pairings. Older menus may omit them.
+  function checkedRegularOptions(dish) {
+    const row=dish.regularOptions;
+    if(row==null)return true;
+    if(!object(row)||dish.status!=='listed'||dish.service!=='Lunch / Dinner'||row.scope!=='Lunch / Dinner'||
+      !Array.isArray(row.addOns)||!row.addOns.length||!row.addOns.every(hasText)||
+      new Set(row.addOns).size!==row.addOns.length||
+      (row.request!=null&&!hasText(row.request))||!hasText(row.sourceUrl)||
+      !hasText(row.checkedAt)||!/^\d{4}-\d{2}-\d{2}$/.test(row.checkedAt))return false;
+    try{return new URL(row.sourceUrl).protocol==='https:';}catch{return false;}
+  }
   function checkFood(payload) {
     const dishes = payload?.dishes;
     if (!Array.isArray(dishes) || !dishes.length) throw new Error('The food menu is empty or invalid.');
@@ -76,7 +88,7 @@
     for (const dish of dishes) {
       if (!dish || !hasText(dish.id) || !hasText(dish.name) || ids.has(dish.id) ||
           !textFields(dish,['components','service','menuSection','sourceUrl','checkedAt','status','note','replacedBy','addedAt']) ||
-          !menuStatus(dish.status)||!strings(dish.aliases)||!checkedServiceEvidence(dish.serviceEvidence)) throw new Error('The food menu contains invalid dishes.');
+          !menuStatus(dish.status)||!strings(dish.aliases)||!checkedServiceEvidence(dish.serviceEvidence)||!checkedRegularOptions(dish)) throw new Error('The food menu contains invalid dishes.');
       ids.add(dish.id);
     }
     const current=new Set(dishes.filter(dish=>dish.status!=='not-found').map(dish=>dish.id));

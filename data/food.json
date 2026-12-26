@@ -280,7 +280,18 @@
           "sourceUrl": "https://voodoobayou.com/menu/",
           "checkedAt": "2026-12-25"
         }
-      ]
+      ],
+      "regularOptions": {
+        "scope": "Lunch / Dinner",
+        "addOns": [
+          "Chicken",
+          "Shrimp",
+          "Steak",
+          "Salmon"
+        ],
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-26"
+      }
     },
     {
       "id": "pear",
@@ -313,7 +324,18 @@
           "sourceUrl": "https://voodoobayou.com/menu/",
           "checkedAt": "2026-12-25"
         }
-      ]
+      ],
+      "regularOptions": {
+        "scope": "Lunch / Dinner",
+        "addOns": [
+          "Chicken",
+          "Shrimp",
+          "Steak",
+          "Salmon"
+        ],
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-26"
+      }
     },
     {
       "id": "watermelon",
@@ -457,7 +479,18 @@
           "sourceUrl": "https://voodoobayou.com/menu/",
           "checkedAt": "2026-09-07"
         }
-      ]
+      ],
+      "regularOptions": {
+        "scope": "Lunch / Dinner",
+        "addOns": [
+          "Grilled chicken",
+          "Shrimp",
+          "Steak"
+        ],
+        "request": "For the menu’s vegan request, ask to omit both Grana Padano and herb butter. Confirm preparation and cross-contact with the venue; not a dietary or allergen guarantee.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-26"
+      }
     },
     {
       "id": "carbonara",
@@ -476,7 +509,18 @@
           "sourceUrl": "https://voodoobayou.com/menu/",
           "checkedAt": "2026-09-07"
         }
-      ]
+      ],
+      "regularOptions": {
+        "scope": "Lunch / Dinner",
+        "addOns": [
+          "Grilled chicken",
+          "Shrimp",
+          "Steak",
+          "Crab cake"
+        ],
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-26"
+      }
     },
     {
       "id": "roast-chicken",
@@ -496,7 +540,17 @@
           "sourceUrl": "https://voodoobayou.com/menu/"
         }
       ],
-      "note": "Both lunch and dinner Wood-Fired sections on the menu linked from the Palm Beach Gardens location identify this side as containing pork. Confirm actual preparation with the venue; no dietary or allergen guarantee."
+      "note": "Both lunch and dinner Wood-Fired sections on the menu linked from the Palm Beach Gardens location identify this side as containing pork. Confirm actual preparation with the venue; no dietary or allergen guarantee.",
+      "regularOptions": {
+        "scope": "Lunch / Dinner",
+        "addOns": [
+          "Shrimp",
+          "Crab cake",
+          "High Life (shrimp and crab cake)"
+        ],
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-26"
+      }
     },
     {
       "id": "redfish",
@@ -973,7 +1027,18 @@
       "sourceUrl": "https://voodoobayou.com/menu/",
       "checkedAt": "2026-09-07",
       "status": "listed",
-      "addedAt": "2026-09-07"
+      "addedAt": "2026-09-07",
+      "regularOptions": {
+        "scope": "Lunch / Dinner",
+        "addOns": [
+          "Chicken",
+          "Shrimp",
+          "Steak",
+          "Salmon"
+        ],
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "checkedAt": "2026-12-26"
+      }
     },
     {
       "id": "frenchmen-fried-oysters",

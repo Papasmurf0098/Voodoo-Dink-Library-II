@@ -1133,6 +1133,11 @@ body { background-color: var(--obsidian); }
 .palate-exploration > h4 { margin: .6rem 0 .4rem; font-size: .875rem; color: var(--gold); overflow-wrap: anywhere; }
 
 /* Service-specific evidence is deliberately separate from the regular dish. */
+.dish-regular-options { margin-top: .6rem; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.dish-regular-options > summary { min-height: 44px; align-content: center; color: var(--gold); cursor: pointer; font-size: .875rem; font-weight: 600; overflow-wrap: anywhere; }
+.dish-regular-options p, .dish-regular-options small { font-size: .875rem; line-height: 1.45; overflow-wrap: anywhere; }
+.dish-regular-options__scope { color: var(--muted); }
+.dish-regular-options a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; color: var(--green); font-size: .875rem; }
 .dish-service-evidence { margin-top: .6rem; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 .dish-service-evidence > summary { min-height: 44px; align-content: center; color: var(--gold); cursor: pointer; font-size: .875rem; font-weight: 600; overflow-wrap: anywhere; }
 .dish-service-evidence ul { padding: 0; margin: .35rem 0; list-style: none; }
