@@ -1,6 +1,18 @@
 # Voodoo Drink Library II · release notes
 
-## Candidate 425–429 · scalable service and revision reading text
+## Candidate 430–434 · source-backed two-dish practice
+
+430: actual live424 Brunch Burger and Hanger Steak share3 reviewed drinks, while single Study pairings(4) asks only the primary. All3 shared source independently eligible for both dishes. Add contextual optional Study both dishes button with exact intersection and stable old practice.
+
+431: separate bounded two-dish question asks both exact rationales and qualification; Reveal shows both original recorded reasons/cautions and source details. Reuses existing practice, no new dashboard, scoring or telemetry. Profile inspection returns to exact card.
+
+432: separate same-tab ordered pair/eligible ID key and mandatory canonical source fingerprint (both exact pair/source records, dish scope, lunch status); no answers stored. Stale or malformed source checkpoints fail safe while ordinary practice remains compatible.
+
+433: preserve source status/caveat for the named lunch combo, swapped order never auto-resumes reversed pair, outdated search control guarded; blocked session storage and late optional food handled. Ending shared practice clears only its own round. Comfortable wrapping and 44px new control/source links.
+
+434: three initial red→green, targeted lunch preparation caveat red→green, CSS target red→green. Candidate focused1 39/39 and final focused2 29/29 including all10 new cases; previous modes and exact source guards pass. Runtime 048752d595f569efe93d2e75, 44 hashes; data, public routes, permanent storage and original single-dish mode preserved. Full validation pending. Plan docs/superpowers/plans/2026-12-26-table-pairing-practice.md.
+
+## Verified 425–429 · scalable service and revision reading text
 
 425: actual live414 Chrome320×568 root16→32; nine visible operational labels remained fixed at 12 or 13px. Footer revision, Release notes and offline check status12→12; dish finder count/note and reviewed example note/flavor/type/caution13→13; no horizontal layout issues at the fixed size.
 
@@ -10,7 +22,7 @@
 
 428: geometry probe explicitly measures all nine visible reading sizes and table/context preview selectors, no page text captured. Fixture module query v14 avoids stale test-only probe.
 
-429: three initial test failures red→green; one existing exact v13 assertion caught changed fixture version and updated to exact v14 expected. Final42/42 focused pass. Runtime ad016e4466bc9da25dcbceeb, hashes44. Full validation and actual published sizes/wrapping pending. No data, storage or route changes. Plan docs/superpowers/plans/2026-12-26-service-text-scale.md.
+429: three initial test failures red→green; one existing exact v13 assertion caught changed fixture version and updated to exact v14 expected. Final42/42 focused pass. Runtime ad016e4466bc9da25dcbceeb, hashes44. NY/UTC906/906, CI51875716314 Node22/24 green, [PR139](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/139) exact tree 68e4538344f2daa8a17a99f3283656c75f9ed2d7 merged cbedbb185fac6ce497f76c93f8659bc0b38ab4e9. Pages51876630460 all3 green,32 public files exact. Actual Chrome320×568 root16→32 confirmed all nine visible sizes doubled: revision/Release notes/cache status12→24px, dish lookup and example labels13→26px; zero measured overflow or effective short targets. Normal sizes unchanged. Desktop simulation, not physical iPhone/VoiceOver. No data, storage or route changes. Plan docs/superpowers/plans/2026-12-26-service-text-scale.md.
 
 ## Verified 420–424 · shared pairing quick-read
 
