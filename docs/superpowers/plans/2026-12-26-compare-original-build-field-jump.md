@@ -1,0 +1,5 @@
+# Direct fields in original recipe comparison
+
+**Measured problem:** Live640 Chrome320×568/root32 The Big Lebowski vs Turbo Lover: original comparison summary focused y133.47; ingredients y2276.09, build y3142.16, ice y3659.47, glass/garnish y3973.81 (3,840px from summary). Existing recipe jump reaches header but resolving a specific field remains a long scroll.
+**Approach:** Within the expanded two-exact-source comparison only, reuse the four short original field labels. Jump to the exact paired field heading, return to its same shortcut, checkpoint semantic focus through reload/profile detour. All source pages, original lists, matching wording, cautions and comparison mode remain intact. No extra controls in ordinary comparisons or collapsed build.
+**Acceptance:** four exact headings and two original lists unchanged; focused jump and reciprocal return, semantic token and reload; no controls when either original sheet missing; stale disconnected or mismatched actions ignored. CSS narrow fit, full CI and live.
