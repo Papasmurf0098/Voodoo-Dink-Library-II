@@ -755,6 +755,34 @@ export const dishServiceMatches = (dish,service='') => !service ||
   (Object.hasOwn(DISH_PROGRAMS,service)?Boolean(programDishNote(dish,service)):
     DISH_SERVICES.includes(service)&&tokenize(dish.service || '').includes(normalizeText(service)));
 
+// Exact current HTML Happy Hour headings and named options. Keep prices
+// separate from ordinary dish records, especially portions and Rockefeller.
+const STANDARD_HAPPY_HOUR_BITE_RATE=HAPPY_HOUR_RATE_REFERENCE.rows.find(([label])=>label==='Standard bar bites')[1];
+const DISH_HAPPY_HOUR_RATES=Object.freeze({
+  biscuits:['program:happy-hour-bar-bites',STANDARD_HAPPY_HOUR_BITE_RATE,'Portion not restated.'],
+  eggs:['program:happy-hour-bar-bites',STANDARD_HAPPY_HOUR_BITE_RATE,'Portion and toppings not restated.'],
+  cornbread:['program:happy-hour-bar-bites',STANDARD_HAPPY_HOUR_BITE_RATE,'Portion not restated.'],
+  gumbo:['program:happy-hour-bar-bites',STANDARD_HAPPY_HOUR_BITE_RATE,'Cup of Gumbo Ya Ya.'],
+  pear:['program:happy-hour-bar-bites',STANDARD_HAPPY_HOUR_BITE_RATE,'Lunch portion of Pear & Pecan Salad.'],
+  gator:['program:happy-hour-bar-bites',STANDARD_HAPPY_HOUR_BITE_RATE,'Portion not restated.'],
+  burger:['program:happy-hour-bar-bites',STANDARD_HAPPY_HOUR_BITE_RATE,'Single patty, not the regular double-patty dish.'],
+  'garden-district-ceviche':['program:happy-hour-bar-bites','$12','Separate listed rate; portion not restated.'],
+  wings:['program:happy-hour-wings','$1.30 listing','Minimum order 3 wings.'],
+  'raw-oysters':['program:happy-hour-oysters','$1.55 each','4–7 PM; minimum order 3 oysters.'],
+  'wood-oysters':['program:happy-hour-oysters','$2.30 each','4–7 PM; minimum order 3 oysters; chili butter or Rockefeller option.'],
+  'frenchmen-fried-oysters':['program:happy-hour-oysters','$2.10 each','4–7 PM; minimum order 3 oysters.'],
+  'oysters-rockefeller':['program:happy-hour-oysters','$2.30 each','4–7 PM; minimum order 3 oysters; wood-fired Rockefeller option only, not the standalone dish price.'],
+});
+export function getPublishedDishHappyHourRate(dish,section){
+  if(dish?.status!=='listed'||!Object.hasOwn(DISH_HAPPY_HOUR_RATES,dish.id))return null;
+  const [group,rate,detail]=DISH_HAPPY_HOUR_RATES[dish.id];
+  if(section!=='program:happy-hour'&&section!==group)return null;
+  const r=HAPPY_HOUR_RATE_REFERENCE;
+  const label=DISH_PROGRAMS[group].notes[0];
+  if(!dish.serviceEvidence?.some(note=>note.label===label&&note.sourceUrl===r.sourceUrl))return null;
+  return {label,rate,detail,checkedAt:r.checkedAt,sourceUrl:r.sourceUrl,window:r.window};
+}
+
 // Dated exact menu relationship ledger: a plate mentioning a side does not
 // establish the standalone recipe or transfer any pairing/ingredient claim.
 // If a record changes, suppress that relationship until reviewed again.
