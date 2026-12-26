@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 454;
+const APP_REVISION = 459;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -2842,7 +2842,7 @@ function dishNonalcoholicCount(id) {
 function dishNonalcoholicMarkup(dish) {
   if(dish.status!=='listed'||state.foodUnavailable)return '';
   const count=dishNonalcoholicCount(dish.id);
-  return count?`<button type="button" class="text-button dish-nonalcoholic-action" data-action="dish-menu-nonalcoholic" data-dish="${escapeAttribute(dish.id)}">Show ${count} menu-listed non-alcoholic option${count===1?'':'s'} · clear other drink filters</button>`:'';
+  return count?`<div class="dish-nonalcoholic-shortcut"><button type="button" class="text-button dish-nonalcoholic-action" data-action="dish-menu-nonalcoholic" data-dish="${escapeAttribute(dish.id)}" aria-describedby="dish-nonalcoholic-scope" aria-label="Non-alcoholic (${count}) · show options">Non-alcoholic (${count})</button><small id="dish-nonalcoholic-scope">Menu-listed · clears other drink filters</small></div>`:'';
 }
 function dishSuggestionCount(id) {
   const count = facets.dishCounts.get(id) || 0;
