@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 730–734:** three distinct vintage wine samples and two exact dated spirit panels; 232→237. Keep wine and spirit stages unreported where absent and do not infer venue vintage or proof. CI/Pages pending.
+
 **Candidate 729:** material confirmation cases have a one-tap direct jump to the existing latest source review and explicit return to the confirmation button. No source text or current venue facts changed; standard verified profiles unchanged. CI/Pages pending.
 
 **Candidate 724–728:** five separate historical rye reviews (PXI sherry finish, 114.6-proof barrel proof, 100-proof standard Rye Thomas addendum, historical 18-year Double Malt and Crop 003 FarmStock); 227→232 proposed. Exact water and unstated stages/lot scope retained. CI/Pages pending.

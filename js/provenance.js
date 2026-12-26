@@ -4024,6 +4024,101 @@ const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
         "line": "A long close with candied ginger, bright lemon acidity and white pepper."
       }
     ]
+  },
+  "thomas-schmitt": {
+    "family": "Wine",
+    "name": "Thomas Schmitt Riesling",
+    "sampleYear": "2016",
+    "dateLabel": "2016 Private Collection Estate Bottled Qualitätswein Mosel (off-dry, not Dry or Kabinett) · February 1, 2018 blind review issue, 10.5%; tasting day unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Anna Lee C. Iijima / Wine Enthusiast Buying Guide",
+    "sourceUrl": "https://www.wineenthusiast.com/buying-guide/thomas-schmitt-2016-private-collection-estate-bottled-qualitatswein-riesling-mosel/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Light, fruity and off-dry, with peach and pineapple balanced by lively acidity recalling lemon and lime."
+      }
+    ]
+  },
+  "sterling-vintners": {
+    "family": "Wine",
+    "name": "Sterling Vintner's Collection Merlot",
+    "sampleYear": "2018",
+    "dateLabel": "2018 Vintner’s Collection Merlot, California · December 1, 2020 blind review issue, 13.5%; tasting day unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Jim Gordon / Wine Enthusiast Buying Guide",
+    "sourceUrl": "https://www.wineenthusiast.com/buying-guide/sterling-2018-vintners-collection-merlot-california/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Full body and smooth, supple texture; ripe black fruit with subtle vanilla and milk-chocolate accents."
+      }
+    ]
+  },
+  "boneshaker": {
+    "family": "Wine",
+    "name": "Boneshaker Old Vine Zinfandel",
+    "sampleYear": "2018",
+    "dateLabel": "2018 Old Vine Zinfandel, Lodi · December 15, 2020 panel, 15%; lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Susy Atkins, Romain Bourger, Keith Kirkpatrick / Decanter panel",
+    "sourceUrl": "https://www.decanter.com/wine-reviews/x/x/x-45082/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Full body and supple structure, juicy blackcurrant, smoky black cherry and sweet spice."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Rich and faintly smoky with an herbal accent."
+      }
+    ]
+  },
+  "branca-menta": {
+    "family": "Spirit",
+    "name": "Branca Menta",
+    "sampleYear": "2025",
+    "dateLabel": "October 24, 2025 panel · Brancamenta 28%, 700 mL; lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Falstaff tasting panel",
+    "sourceUrl": "https://www.falstaff.com/en/spirits/fratelli-branca-distillery-spa-4",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Soft, balanced texture with cooling menthol and a delicate bitterness from herbal notes."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Intense fresh mint with a light spicy edge."
+      },
+      {
+        "stage": "Finish",
+        "line": "A touch of sweetness against aromatic bitterness and strong fresh mint."
+      }
+    ]
+  },
+  "clase-azul-tequila-plata": {
+    "family": "Spirit",
+    "name": "Clase Azul Tequila Plata",
+    "sampleYear": "2024",
+    "dateLabel": "October 18, 2024 tasting · Plata blanco 40%, 700 mL; lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Falstaff",
+    "sourceUrl": "https://www.falstaff.com/nordics/spirits/clase-azul-clase-azul-tequila-plata",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Fruit and cracked-pepper spice over a creamy sweet impression."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Savory cooked agave and abundant white pepper."
+      },
+      {
+        "stage": "Finish",
+        "line": "Extended, softly sweet close."
+      }
+    ]
   }
 });
 export function getIndependentTastingReference(entry) {

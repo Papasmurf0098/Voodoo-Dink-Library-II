@@ -12,6 +12,10 @@
 - 712–717 five distinct bourbon sources, including corrected Baker's CL-X separate from primary CL-D; original candidate ledger retained. [Evidence ledger](audits/independent-bourbon-712-2026-12-26.json).
 - 718–722 five regional samples (Cowboy 2024, Small Batch 2021, HoneyDew blind 2022, Horse Soldier straight and barrel strength 2019). [Ledger](audits/independent-regional-718-2026-12-26.json). No inferred finish or venue strength.
 
+## Candidate 730–734
+
+Five distinct sample references: Thomas Schmitt 2016 off-dry Qualitätswein, Sterling 2018 Merlot, Boneshaker 2018 panel, Brancamenta October 2025, Clase Azul Plata October 2024. [Ledger](audits/independent-wine-spirit-730-2026-12-26.json). 232→237 proposed; exact stage and identity guard. No verified independent source for other three remaining wines from this pass (avoid Sancerre substitution). CI/Pages pending.
+
 ## Candidate 729
 
 Conditional/unresolved or partial source and material recipe/strength conflicts get a one-tap verification-details shortcut in the confirmation brief, exact current evidence and reciprocal return. Ordinary standard profiles remain uncluttered. Actual 722 Baker source lookup at CSS320×568/root32 required section chooser two taps; closed source y11990.11, latest source heading y298.70 after chooser. Candidate direct heading jump CI/Pages pending.
