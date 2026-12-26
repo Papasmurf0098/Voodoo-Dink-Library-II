@@ -1,6 +1,18 @@
 # Voodoo Drink Library II · release notes
 
-## Candidate 415–419 · service-aware table pairing
+## Candidate 420–424 · shared pairing quick-read
+
+420: actual live414 Santa Margherita shared Raw Oysters + Rockefeller card at 320×568/root32 height2306.16 CSS px. Same editorial qualification repeated twice; no primary palate or reference-strength preview; ordinary card elsewhere has the palate. All 1142 active drink/2-dish combinations had both conditional. No real-user timing claim.
+
+421: reuse existing scoped palate preview before both reasons and distinguish primary profile from separate selected source corpus. Conditional expression, style or recipe expectation remains appropriately labeled; no invented note.
+
+422: existing scoped strength information and menu-reference discrepancy visible without opening a profile. Recipe-dependent strength remains nonnumeric; label- and vintage-dependent uncertainty retained.
+
+423: common editorial qualification appears once for both dishes; mixed/neither synthetic cases retain exact pair-specific scope rather than overstating it. Two original reasons, all guidance, counts, order, route and storage unchanged.
+
+424: four initial red→green; previous case-sensitive editorial label test caught capitalization in first focused run, corrected natural wording without weakening prior assertion. Final31 focused and independent Stella conflict case1 pass. Runtime 71c7729713acc88a50fc7107 hashes44. Full verification pending. Plan docs/superpowers/plans/2026-12-26-table-quick-read.md.
+
+## Verified 415–419 · service-aware table pairing
 
 415: reproduced actual 409 table lookup Brunch Burger + Hanger Steak with “66 available dishes”, bare secondary option, and 3 shared suggestions without distinct menu-service context. Actual dataset has 293 cross-service-label unordered dish pairs with a reviewed shared suggestion, including 185 Brunch vs Lunch / Dinner. No inference about co-service.
 
@@ -10,7 +22,7 @@
 
 418: reuse exact special-note match when searching second dish, distinguish Wednesday oyster note from ordinary Lunch / Dinner and explicitly note the preparation difference. Selection, profile return and clear-search preserve identity and counts.
 
-419: three initial red→green and fourth source-note red→green; 35/35 targeted table, profile, search and named special tests. New case tests Brunch Burger/Hanger Steak 3, same Brunch 1, Thursday prime rib/ribeye 5, and Wednesday oysters 1. Runtime 157e3c589b53e09bc21125e7 hashes44; no catalog, food, tasting, storage or route changes. Full validation pending. Plan docs/superpowers/plans/2026-12-26-table-menu-context.md.
+419: three initial red→green and fourth source-note red→green; 35/35 targeted table, profile, search and named special tests. New case tests Brunch Burger/Hanger Steak 3, same Brunch 1, Thursday prime rib/ribeye 5, and Wednesday oysters 1. Runtime 157e3c589b53e09bc21125e7 hashes44; no catalog, food, tasting, storage or route changes. NY/UTC898/898 and CI51873078536 Node22/24 green, [PR137](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/137) exact tree 8dbf77b7ababaf4fa6d7fd99103a0c2db72c4572 merged 67267c221b37cfde1fe17f3a327a86b02ac6ff87; Pages51874078603 all3 green,32 deployed files exact. Actual Chrome320×568 root32 page419, Brunch Burger vs Hanger Steak shows exact different menu scopes and3 unchanged shared profiles, Spearfish profile and Back retain scope; Wednesday raw oysters/Rockefeller search gives3 options and exact matched note separate from ordinary Lunch/Dinner,1 shared result; zero measured overflow/effective short targets in both scenarios. Simulated browser, not physical iPhone. Plan docs/superpowers/plans/2026-12-26-table-menu-context.md.
 
 ## Verified 410–414 · clear page and offline-cache edition
 
