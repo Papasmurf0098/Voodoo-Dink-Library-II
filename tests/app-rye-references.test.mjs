@@ -19,8 +19,17 @@ test('modern core rye sample references cover five exact profiles, excluding pri
   assert.ok(ref.sourceUrl.endsWith(url));assert.match(ref.rows.find(x=>x.stage==='Texture / palate').line,body);assert.match(ref.rows.find(x=>x.stage==='Finish').line,finish);
   assert.equal(getIndependentTastingReference({...e,name:name+' Private Barrel'}),null);
  }
- for(const id of ['whistlepig-12-year-private-barrel-old-world-style-rye-selection','whistlepig-18-year-double-malt-rye','whistlepig-farmstock-rye','belle-meade-single-barrel-bourbon'])
+ for(const id of ['whistlepig-12-year-private-barrel-old-world-style-rye-selection','belle-meade-single-barrel-bourbon'])
   assert.equal(getIndependentTastingReference(data.find(e=>e.id===id)),null);
+ // Later historical tastings have their own exact identities and must never inherit this modern BTI cohort.
+ for(const [id,source,year,scope] of [
+  ['whistlepig-18-year-double-malt-rye','WhiskyCast','2019',/18-year Double Malt 46%/],
+  ['whistlepig-farmstock-rye','Kara Newman / Wine Enthusiast Buying Guide','2020',/Farmstock Rye Crop 003, 43%/]
+ ]){
+  const e=data.find(e=>e.id===id),ref=getIndependentTastingReference(e);
+  assert.equal(ref.sourceName,source);assert.equal(ref.sampleYear,year);assert.match(ref.dateLabel,scope);
+  assert.equal(getIndependentTastingReference({...e,name:e.name+' Alternate Expression'}),null);
+ }
 });
 test('rye reference search and comparison remain exact, separate from standard body and venue strength',async()=>{
  const ui=await mount('?family=Whiskey&tasting=1&tastingStage=Additional+references&q=ginseng');

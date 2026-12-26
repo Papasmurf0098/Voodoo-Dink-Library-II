@@ -30,8 +30,11 @@ test('six separately sourced rum samples retain exact identity, date scope and s
  assert.equal(get('rhum-clement-canne-bleue').strength.abv,undefined);
  assert.equal(get('cruzan-black-strap-rum').tasting.body,'Full');
  assert.match(get('captain-morgan-original-spiced-rum').tasting.finish,/Not separately established/);
- assert.equal(getIndependentTastingReference(get('wray-nephew-white-overproof-rum')),null);
- assert.equal(getIndependentTastingReference(get('brugal-anejo')),null);
+ // Later independently reviewed samples remain separate from these six.
+ for(const [id,source,year,scope] of [
+  ['wray-nephew-white-overproof-rum','TAG Global Spirits Awards','2024',/White Overproof 63%/],
+  ['brugal-anejo','Simon Difford / Difford’s Guide','2013',/Añejo Superior 38%/]
+ ]){const e=get(id),r=getIndependentTastingReference(e);assert.equal(r.sourceName,source);assert.equal(r.sampleYear,year);assert.match(r.dateLabel,scope);assert.equal(getIndependentTastingReference({...e,name:e.name+' Variant'}),null);}
 });
 test('additional rum finish and aroma search use exact supported stages, not all-tasting conflation',()=>{
  const captain=get('captain-morgan-original-spiced-rum');

@@ -4119,6 +4119,109 @@ const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
         "line": "Extended, softly sweet close."
       }
     ]
+  },
+  "brugal-anejo": {
+    "family": "Spirit",
+    "name": "Brugal Añejo",
+    "sampleYear": "2013",
+    "dateLabel": "Sampled 08/04/2013 (date as printed) · Añejo Superior 38%, UK-listed 700 mL; review updated September 18, 2020; lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Simon Difford / Difford’s Guide",
+    "sourceUrl": "https://www.diffordsguide.com/beer-wine-spirits/1792/brugal-anejo-superior-rum",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Dry toffee and coffee with caramelized custard and peppery spice."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Scorched custard, mocha, fudge, very ripe banana and fresh-cut wood."
+      },
+      {
+        "stage": "Finish",
+        "line": "Lingering fudge and toffee, dark syrup-like molasses and drying oak."
+      }
+    ]
+  },
+  "wray-nephew-white-overproof-rum": {
+    "family": "Spirit",
+    "name": "Wray & Nephew White Overproof Rum",
+    "sampleYear": "2024",
+    "dateLabel": "2024 TAG judging · White Overproof 63%; tasting day and lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "TAG Global Spirits Awards",
+    "sourceUrl": "https://tagspiritsawards.com/result/wray-nephew-white-overproof-rum/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Full body with a substantial texture; tropical notes of crystallized ginger, lychee and apricot stone."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Powerful cane-spirit aroma with citrus and grass, accented by guava and earthy notes."
+      },
+      {
+        "stage": "Finish",
+        "line": "Long-lasting pot-still funk."
+      }
+    ]
+  },
+  "los-vecinos-del-campo-espadin": {
+    "family": "Spirit",
+    "name": "Los Vecinos del Campo Espadín",
+    "sampleYear": "2024",
+    "dateLabel": "2024 World Mezcal Awards · Espadín blanco / joven 45%; tasting day and lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "World Mezcal Awards judging panel",
+    "sourceUrl": "https://www.worldmezcalawards.com/winner-mezcal/silver-50957-world-mezcal-awards-2024",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Savory umami, fresh tomato and smoke; chewy, slightly drying texture with yogurt and tamarind notes."
+      }
+    ]
+  },
+  "luxardo-amaretto-di-saschira": {
+    "family": "Spirit",
+    "name": "Luxardo Amaretto di Saschira",
+    "sampleYear": "2017",
+    "dateLabel": "February 1, 2017 blind review issue · Amaretto di Saschira 28%, 750 mL; tasting day and lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Kara Newman / Wine Enthusiast Buying Guide",
+    "sourceUrl": "https://www.wineenthusiast.com/buying-guide/luxardo-amaretto-di-saschira/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Thick mouthfeel with deep toffee, brown sugar and almond-extract impressions."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Pronounced marzipan scent."
+      },
+      {
+        "stage": "Finish",
+        "line": "Touches of warm baking spices and charred orange peel."
+      }
+    ]
+  },
+  "pernod-absinthe-superieure": {
+    "family": "Spirit",
+    "name": "Pernod Absinthe Supérieure",
+    "sampleYear": "2015",
+    "dateLabel": "March 1, 2015 blind review issue · Absinthe Supérieure 68%, 750 mL; water-diluted observation, tasting day and lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Kara Newman / Wine Enthusiast Buying Guide",
+    "sourceUrl": "https://www.wineenthusiast.com/buying-guide/pernod-absinthe-superieure/",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Reviewer needed more dilution to soften the heat and reveal a little sweetness; fennel, black pepper and hot cinnamon with a lingering licorice sensation at the back of the palate."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Gentle fennel scent with a little juniper."
+      }
+    ]
   }
 });
 export function getIndependentTastingReference(entry) {

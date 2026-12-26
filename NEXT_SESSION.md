@@ -12,6 +12,10 @@
 - 712–717 five distinct bourbon sources, including corrected Baker's CL-X separate from primary CL-D; original candidate ledger retained. [Evidence ledger](audits/independent-bourbon-712-2026-12-26.json).
 - 718–722 five regional samples (Cowboy 2024, Small Batch 2021, HoneyDew blind 2022, Horse Soldier straight and barrel strength 2019). [Ledger](audits/independent-regional-718-2026-12-26.json). No inferred finish or venue strength.
 
+## Candidate 735–739
+
+Five distinct historical/judged spirits: Brugal 38% 2013, Wray 63% 2024, Los Vecinos Espadín 45% 2024, Luxardo 28% 2017, Pernod 68% 2015 dilution scope. [Ledger](audits/independent-spirit-735-2026-12-26.json). 237→242 proposed. CI found an older rye cohort exclusion incorrectly asserted no *future* separate reference for WhistlePig 18 and FarmStock after 724–728 added them; preserve identity exclusion and pin their distinct sources, scope and years instead. Same for the rum cohort and new Brugal/Wray releases. All older source records and exact cohort assertions remain. Combined CI required before merging the 724–739 stack.
+
 ## Candidate 730–734
 
 Five distinct sample references: Thomas Schmitt 2016 off-dry Qualitätswein, Sterling 2018 Merlot, Boneshaker 2018 panel, Brancamenta October 2025, Clase Azul Plata October 2024. [Ledger](audits/independent-wine-spirit-730-2026-12-26.json). 232→237 proposed; exact stage and identity guard. No verified independent source for other three remaining wines from this pass (avoid Sancerre substitution). CI/Pages pending.
@@ -24,9 +28,9 @@ Conditional/unresolved or partial source and material recipe/strength conflicts 
 
 Five rye references: three separately scoped James E. Pepper samples, historical WhistlePig 18 and FarmStock Crop 003. [Ledger](audits/independent-rye-724-2026-12-26.json). 227→232, all prior references unchanged; no new venue claims. CI/Pages pending.
 
-## Candidate 723
+## Merged 723
 
-Direct readable training shortcut from existing profile hero to exact four-field navigator, return to original button; PDF URL and offline save unchanged. Actual 722 baseline in CSS320×568/root32 needed two taps via section chooser; existing collapsed build y6476.25px, opened heading y133.25px. Candidate one tap; CI/Pages pending.
+Direct readable training shortcut from existing profile hero to exact four-field navigator, return to original button; PDF URL and offline save unchanged. Actual 722 baseline in CSS320×568/root32 needed two taps via section chooser; existing collapsed build y6476.25px, opened heading y133.25px. One tap; PR 200 merged f528c205f40a7e054f19c2428723e13a5aee61e3 after full CI 1121/1121 in each timezone; Pages workflow succeeded, exact live asset check pending.
 
 ## Guardrails
 
