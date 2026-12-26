@@ -27,7 +27,7 @@ test('ordinary Lunch Dinner Brunch scopes use exact 53/53/10 source-supported di
   }finally{ui.close();}
  }
  const ui=await mount();try{await open(ui,'');assert.equal(ui.$(start).hidden,true);
- for(const s of ['Dessert']){setService(ui,s);assert.equal(ui.$(start).hidden,true,s);}
+ setService(ui,'Dessert');assert.match(ui.$(start).textContent,/Study published dish prices \(5\)/);
  setService(ui,'Lunch');query(ui,'zzzxxyyzz');assert.equal(ui.$(start).hidden,true);query(ui,'');
  edit(ui,'#dishRegularOptionsOnly',true);assert.equal(ui.$(start).hidden,true);
  ui.$(start).dispatchEvent(new ui.win.MouseEvent('click',{bubbles:true}));assert.equal(ui.$(panel).hidden,true);

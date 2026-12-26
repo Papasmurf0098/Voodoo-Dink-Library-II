@@ -26,7 +26,7 @@ import {
   isAdditionalTastingScope,
   searchMatchContext,
   searchMatchExcerpts,
-  searchDishes, searchDishRegularOptions, dishRegularOptionMatches, getDishMenuLinks, getPublishedDishLookupRate, getPublishedRegularDishRate, getPublishedRegularDishRates, getPublishedDishServiceRates, getPublishedLunchComboScope, YOU_PICK_TWO_PRICE_REFERENCE,
+  searchDishes, searchDishRegularOptions, dishRegularOptionMatches, getDishMenuLinks, getPublishedDishLookupRate, getPublishedRegularDishRate, getPublishedDessertDishRate, getPublishedRegularDishRates, getPublishedDishServiceRates, getPublishedLunchComboScope, YOU_PICK_TWO_PRICE_REFERENCE,
   DISH_SERVICES,DISH_PROGRAMS,DISH_LOOKUP_SERVICES,dishLookupServiceLabel,getVenueDishDayShortcut,
   dishSearchAlias, dishServiceContextMatch,
   searchComparison,
@@ -54,7 +54,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 803;
+const APP_REVISION = 805;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -178,7 +178,7 @@ const REGULAR_PRICE_SCAN_FAMILIES=new Set(['Beer','RTD','Mocktail','Soft Drink',
 const SPECIAL_PRICE_STUDY_SECTIONS=new Set(['happy-hour','bourbon-bash-monday','monday-wines']);
 const PRICE_STUDY_SCOPES=[...[...SPECIAL_PRICE_STUDY_SECTIONS].map(s=>'section:'+s),'section:brunch',...[...REGULAR_PRICE_SCAN_SECTIONS].map(s=>'section:'+s),...[...REGULAR_PRICE_SCAN_FAMILIES].map(f=>'family:'+f)];
 const PRICE_STUDY_CHECKPOINTS=PRICE_STUDY_SCOPES.map(scope=>'price:'+scope);
-const DISH_PRICE_STUDY_SERVICES=['Lunch','Dinner','Brunch',...Object.keys(DISH_PROGRAMS)];
+const DISH_PRICE_STUDY_SERVICES=['Lunch','Dinner','Brunch','Dessert',...Object.keys(DISH_PROGRAMS)];
 const DISH_PRICE_STUDY_CHECKPOINTS=DISH_PRICE_STUDY_SERVICES.map(service=>'dish-price:'+service);
 const BUILD_FIELD_CHECKPOINTS=['build-field:ingredients','build-field:build','build-field:ice','build-field:presentation'];
 const PRIMARY_STAGE_CHECKPOINTS=['tasting:Aroma','tasting:Body','tasting:Finish'];
@@ -2533,9 +2533,12 @@ function dishPriceStudyService(){
 function dishPriceStudySpecial(service=dishPriceStudyService()){
   return Object.hasOwn(DISH_PROGRAMS,service);
 }
+function regularDishLookupRate(dish,service){
+  return service==='Dessert'?getPublishedDessertDishRate(dish):getPublishedRegularDishRate(dish,service);
+}
 function scopedDishPriceStudyRate(dish,service=dishPriceStudyService(),query=document.querySelector('#dishLookupInput').value){
   if(service==='program:you-pick-2')return dish.id==='combo:you-pick-2'&&dish.comboRate===YOU_PICK_TWO_PRICE_REFERENCE?dish.comboRate:null;
-  return dishPriceStudySpecial(service)?getPublishedDishLookupRate(dish,query,service):getPublishedRegularDishRate(dish,service);
+  return dishPriceStudySpecial(service)?getPublishedDishLookupRate(dish,query,service):regularDishLookupRate(dish,service);
 }
 function dishPriceStudyPool(lookupResults=null){
   const service=dishPriceStudyService();
@@ -3259,11 +3262,13 @@ function renderStudy() {
     if(!rate){closeStudy({discard:true});return;}
     const special=dishPriceStudySpecial(service),label=dishLookupServiceLabel(service);
     const description=special?(rate.comboOnly?'standard combination':rate.label):rate.service+' regular';
+    const regularStudyLabel=service==='Dessert'?'Lunch / Dinner dessert':service;
+    const regularPromptService=service==='Dessert'?rate.service:service;
     const details=special?[rate.detail,rate.window||rate.scope]:[rate.portion];
     const noteUrl=special&&rate.noteSourceUrl!==rate.sourceUrl?safeUrl(rate.noteSourceUrl):'';
-    panel.innerHTML=`${header}<p id="studyProgress" role="status">${index+1} of ${cards.length} · ${special?'Published special rate · '+escapeHtml(label):'Published regular '+escapeHtml(service)+' price'}</p>
+    panel.innerHTML=`${header}<p id="studyProgress" role="status">${index+1} of ${cards.length} · ${special?'Published special rate · '+escapeHtml(label):'Published regular '+escapeHtml(regularStudyLabel)+' price'}</p>
       <h3 id="studyQuestion" tabindex="-1">${escapeHtml(entry.name)}</h3>
-      <p>${special?'Recall the published special rate, portion and conditions for this exact program.':'Recall the published regular dish price and any stated portion for '+escapeHtml(service)+'.'}</p>
+      <p>${special?'Recall the published special rate, portion and conditions for this exact program.':'Recall the published regular dish price and any stated portion for '+escapeHtml(regularPromptService)+'.'}</p>
       ${revealed?`<div id="studyAnswer" tabindex="-1" class="study-answer"><h4>Published rates</h4>
         <ul class="study-price-rows"><li class="study-price-row"><strong>${escapeHtml(rate.rate)}</strong> · ${escapeHtml(description)}${details.filter(Boolean).map(detail=>`<span class="study-price-window">${escapeHtml(detail)}</span>`).join('')}</li></ul>
         <p class="service-scope">Source checked ${escapeHtml(rate.checkedAt)}; confirm current ${special?'price, portion and eligibility':'price and portion'}.</p>
@@ -3711,7 +3716,7 @@ function renderDishLookup({syncStudy=true}={}) {
   }
   const count = document.querySelector('#dishLookupCount');
   const visible = results.slice(0,dishLookupVisible);
-  const priced=visible.map(dish=>({dish,rate:optionsOnly?null:getPublishedDishLookupRate(dish,field.value,service.value),regularRate:optionsOnly?null:getPublishedRegularDishRate(dish,service.value)}));
+  const priced=visible.map(dish=>({dish,rate:optionsOnly?null:getPublishedDishLookupRate(dish,field.value,service.value),regularRate:optionsOnly?null:regularDishLookupRate(dish,service.value)}));
   renderProgramPriceScope("dishProgramPriceScope",optionsOnly?null:priced.find(row=>row.rate)?.rate||visible.map(dish=>getPublishedLunchComboScope(dish,field.value,service.value)).find(Boolean),true);
   renderProgramPriceScope("dishRegularPriceScope",priced.find(row=>row.regularRate)?.regularRate,true);
   const summary = `${results.length} ${results.length===1?'dish':'dishes'} · Showing ${visible.length}`;

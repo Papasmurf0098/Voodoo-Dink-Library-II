@@ -943,6 +943,15 @@ export function getPublishedRegularDishRate(dish,service){
   const row=(service==='Brunch'?REGULAR_BRUNCH_PRICE_MAP:REGULAR_DISH_PRICE_MAP).get(dish.id);
   return row?{service,rate:row[service.toLowerCase()],portion:row.portion,checkedAt:'2026-12-26',sourceUrl:'https://voodoobayou.com/menu/',regular:true}:null;
 }
+// Dessert is a browsing category, not a separate price listing. Show a
+// combined rate only when both named regular meal menus actually agree.
+export function getPublishedDessertDishRate(dish){
+  if(!dish||!dishServiceMatches(dish,'Dessert'))return null;
+  const lunch=getPublishedRegularDishRate(dish,'Lunch'),dinner=getPublishedRegularDishRate(dish,'Dinner');
+  if(!lunch||!dinner||lunch.rate!==dinner.rate||lunch.portion!==dinner.portion||
+    lunch.checkedAt!==dinner.checkedAt||lunch.sourceUrl!==dinner.sourceUrl)return null;
+  return {...lunch,service:'Lunch / Dinner'};
+}
 export function getPublishedRegularDishRates(dish){
   return ['Lunch','Dinner','Brunch'].map(service=>getPublishedRegularDishRate(dish,service)).filter(Boolean);
 }

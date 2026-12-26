@@ -2,7 +2,11 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
-**Candidate 803:** Five exact independent whiskey tasting references: Breckenridge 2026, Russell’s Reserve standard non-private early 2023, Akashi White Oak blended 2018, historical Iron Smoke 2019 88 proof and purchased James E. Pepper 1776 2018 100 proof. 271→276, no venue strength changes. Testing and deployment pending.
+**Candidate 805:** Find a dish → Dessert now exposes all five equal published Lunch/Dinner rates and one counted practice action. Only identical source-backed rates from the two meal menus qualify; no independent Dessert or per-component price is inferred. Separate exact pause and same-tab recovery, with existing clue hiding. Actual 802 baseline five dishes, zero rate rows and no study control. Full testing pending.
+
+**Candidate 804:** Four additional named whiskey samples plus one exact Black Cherry vodka seltzer sample; 276→281 (first independent RTD). Straight Edge source reports palate only; 91-proof Widow Jane is historical and not later 93-proof rye. All prior references retained. Full testing pending.
+
+**Candidate 803:** Five exact independent whiskey tasting references: Breckenridge 2026, Russell’s Reserve standard non-private early 2023, Akashi White Oak blended 2018, historical Iron Smoke 2019 88 proof and purchased James E. Pepper 1776 2018 100 proof. 271→276, no venue strength changes. Original draft CI exposed the unextended independent test roster and historical additive cohort fixture. Corrected exact expectations in combined 803–805 candidate; due for full CI before merging.
 
 **Verified 802:** Practice exact published dish special rates in Happy Hour and its named subsections, Fat Tuesday, Wild Oyster Wednesday, Prime Rib Thursday and one standard You Pick 2 combination. Conditions/portion, distinct sources and separate same-tab rounds retained. Never infer per-item combo prices or current eligibility. PR228, 1,308 CI tests in each timezone, 122 exact public paths. Actual CSS320×568/root32 verified separate oyster, Fat Tuesday, prime rib and combination conditions; zero measured layout issues or effective short targets.
 

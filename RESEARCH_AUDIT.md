@@ -738,3 +738,11 @@ The location-linked [official menu](https://voodoobayou.com/menu/) was retrieved
 ### December 26, 2026 · five supplemental independent whiskey reviews (803 candidate)
 
 The [sample ledger](audits/independent-whiskey-803-2026-12-26.json) records five fully read tasting sources, sample strength and separate sensory stages. Breckenridge's 2026 blend review discloses provision; Russell’s early 2023 non-private single barrel remains distinct from a 10-year or private selection; the 2018 calendar entry names Akashi White Oak blended whisky; 2019 Iron Smoke 88 proof is historical and not the current 80-proof reference; James E. Pepper’s 2018 purchased 100-proof bottle is scoped to neat tasting, excluding water-added finish. No source supplies current venue confirmation. No primary tasting, prices, strength, menu, pairings or recipe changes.
+
+### December 26, 2026 · supplemental independent whiskey/RTD references (804 candidate)
+
+[Five named sample ledger](audits/independent-mixed-804-2026-12-26.json): a purchased 2020 Old Charter Chinkapin bottling reviewed 2021 (only its own comparison rows), 2022 blind Widow Jane Oak & Apple Wood 91 proof (not newer 93-proof rye), 2016 Slaughter House 88 proof, 2015 Straight Edge 84 proof (palate only), 2022 Tailgate Pack High Noon Black Cherry 4.5% (not the cranberry entry). Distinct sample observations, no claims about current bottle, nutrition, allergens, recipes or prices. All existing primary records unchanged.
+
+### Candidate 805 · Dessert rate projection
+
+The existing [December 26 remaining price ledger](audits/regular-food-remaining-price-2026-12-26.json) independently records five named desserts under Lunch and Dinner, amounts equal within each dish. No new menu fetch or third service price claim; the exact existing equal amounts are exposed under Dessert as Lunch / Dinner regular prices. A missing or differing source does not qualify.
