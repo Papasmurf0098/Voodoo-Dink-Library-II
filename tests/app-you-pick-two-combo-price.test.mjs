@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {root,mount,until,pause} from './app-fixture.mjs';
+import {root,mount,until} from './app-fixture.mjs';
 import {validateFood} from '../js/data.js';
 import * as cat from '../js/catalog.js';
 const food=validateFood(JSON.parse(readFileSync(new URL('data/food.json',root),'utf8')));
@@ -43,7 +43,11 @@ test('complementary table context shows only total; incompatible and ordinary pa
   assertCombo(ui.$('#profileService .table-combo-price'));
   const beverage=ui.$('#profileService .profile-other-price');assert.match(beverage.textContent,/regular beverage price: \$6\.50.*Non-Alcoholic/is);
   assert.doesNotMatch(beverage.textContent,/\$15\.99/);assert.doesNotMatch(ui.$('#profileService .table-combo-price').textContent,/\$6\.50/);
-  ui.click('.profile-back');await pause();
+  const go=ui.win.history.go.bind(ui.win.history);
+  ui.win.history.go=depth=>setTimeout(()=>go(depth),100);
+  ui.click('.profile-back');
+  await until(()=>ui.win.location.href===origin && ui.$('#profileLayer').getAttribute('aria-hidden')==='true' && !ui.$('#profileLayer').classList.contains('is-open') && ui.$('#tablePairingSelect').value==='cajun-fries-lunch-special');
+  assertCombo(ui.$('#tablePairingPriceScope'));assert.match(ui.$('#tablePairingCount').textContent,/4 reviewed profiles/);
   choose(ui,'#tablePairingSelect','burger');assert.equal(ui.$('#tablePairingPriceScope').hidden,true);
   choose(ui,'#dishSelect','gumbo');ui.click('#tablePairing summary');assert.equal(ui.$('#tablePairingPriceScope').hidden,true);
  }finally{ui.close();}
