@@ -739,6 +739,11 @@ body { background-color: var(--obsidian); }
 .training-build summary { min-height: 44px; display: list-item; align-content: center; cursor: pointer; color: var(--gold); font-weight: 600; }
 .training-build > p { color: var(--muted); font-size: .875rem; line-height: 1.55; }
 .training-build .training-build-note { color: var(--gold); }
+#trainingFieldNavigation { margin: 7px 0 12px; min-width: 0; }
+#trainingFieldScope { color: var(--muted); font-size: .8125rem; line-height: 1.45; margin: 0 0 4px; overflow-wrap: anywhere; }
+.training-field-jumps { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.training-field-jumps .text-button, .training-field-return { min-height: 44px; max-width: 100%; white-space: normal; text-align: left; overflow-wrap: anywhere; font-size: .875rem; scroll-margin-top: 16px; }
+.training-field-return { margin-bottom: 6px; }
 .training-build-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 24px; }
 .training-build-grid h3 { font-size: .875rem; color: var(--gold); margin: 0 0 8px; }
 .training-build-grid ul { padding-inline-start: 20px; margin: 0 0 12px; line-height: 1.6; }

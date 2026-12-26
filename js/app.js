@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 640;
+const APP_REVISION = 645;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -1485,6 +1485,18 @@ function handleClick(event) {
       renderCompareResults(input.value);
       checkpointComparisonPosition();
     }
+  } else if (action === 'training-field-jump' || action === 'training-field-return') {
+    const build=elements.profilePanel.querySelector('#profileTraining');
+    const field=actionTarget.dataset.field;
+    if(!build?.open||!elements.profileLayer.classList.contains('is-open')||!actionTarget.isConnected||!build.contains(actionTarget)||!TRAINING_REFERENCE_FIELDS.some(([key])=>key===field))return;
+    const jump=build.querySelector('#training-jump-'+field);
+    const section=build.querySelector('#training-field-'+field);
+    const back=section?.querySelector('[data-action="training-field-return"]');
+    if(!jump||!section||actionTarget!==(action==='training-field-jump'?jump:back))return;
+    const target=action==='training-field-jump'?section:jump;
+    target.scrollIntoView?.({block:'start',behavior:'instant'});
+    target.focus({preventScroll:true});
+    rememberProfilePosition();flushProfilePosition();
   } else if (action === 'compare-more') {
     expandCompareResults();
   } else if (action === 'compare-open-profile') {
@@ -5003,7 +5015,8 @@ function buildSheetMarkup(entry) {
 function trainingBuildMarkup(entry) {
   const sheet = getBuildSheet(entry);
   if (!sheet?.text) return '';
-  return `<details class="training-build" id="profileTraining" tabindex="-1"><summary>Training build · readable text</summary>${trainingReferenceMarkup(entry,sheet,true)}</details>`;
+  const labels={ingredients:'Ingredients',build:'Build / batch',ice:'Ice / method',presentation:'Glass / garnish'};
+  return `<details class="training-build" id="profileTraining" tabindex="-1"><summary>Training build · readable text</summary><nav id="trainingFieldNavigation" aria-label="Jump to original training field"><p id="trainingFieldScope">Original training page ${sheet.page}${entry.menu?.status==='not-found'?' · Historical reference':''} · not a confirmed current house recipe.</p><div class="training-field-jumps">${TRAINING_REFERENCE_FIELDS.map(([key])=>`<button type="button" class="text-button" id="training-jump-${key}" data-action="training-field-jump" data-field="${key}" aria-controls="training-field-${key}">${labels[key]} ↓</button>`).join('')}</div></nav>${trainingReferenceMarkup(entry,sheet,true)}</details>`;
 }
 
 function trainingTechniqueMarkup(entry){
@@ -5054,7 +5067,7 @@ function trainingReferenceMarkup(entry,sheet,linkProducts=false) {
   return `<p>Original training page ${sheet.page}${sheet.text.kind ? ' · ' + escapeHtml(sheet.text.kind) : ''}${entry.menu?.status === 'not-found' ? ' · Historical reference' : ''}. This transcription is not a confirmed current house recipe. Ingredient measures and batch pours are separate; batch preparation may not be included. Check the original PDF and current service instructions.</p>
     ${contrast ? recipeMenuContextMarkup(contrast) : sheet.note ? `<p class="training-build-note">${escapeHtml(sheet.note)}</p>` : ''}
     ${linkProducts?trainingTechniqueMarkup(entry):''}
-    <div class="training-build-grid">${sections.map(([key,label]) => `<section data-training-field="${key}" tabindex="-1"><h3>${label}</h3>${key==='ingredients'&&(libraryRefs.size||productNoteCount)?`<p class="service-scope">Underlined ingredient lines open ${[libraryRefs.size?'separate library references':'',productNoteCount?'exact product notes':''].filter(Boolean).join(' or ')}, not confirmation of a current recipe or bottle.</p>`:''}${key==='ingredients'&&noteJumpLabel?`<button type="button" class="training-product-note-jump" data-profile-section="profileIngredientNotes">Read ${noteJumpLabel}</button>`:''}<ul>${sheet.text[key].map(line=>`<li${techniqueLines.has(key+'|'+line)?' tabindex="-1" data-training-technique-line':''}>${sourceLine(key,line)}</li>`).join('')}</ul> ${fieldTechniqueCounts[key]?`<button type="button" class="training-product-note-jump" data-profile-section="profileTrainingTerms">Read ${fieldTechniqueCounts[key]} technique ${fieldTechniqueCounts[key]===1?'term':'terms'}</button>`:''}</section>`).join('')}</div>
+    <div class="training-build-grid">${sections.map(([key,label]) => `<section data-training-field="${key}" tabindex="-1"${linkProducts?` id="training-field-${key}" aria-describedby="trainingFieldScope"`: ''}><h3>${label}</h3>${linkProducts?`<button type="button" class="text-button training-field-return" data-action="training-field-return" data-field="${key}" aria-controls="trainingFieldNavigation">Back to fields ↑</button>`:''}${key==='ingredients'&&(libraryRefs.size||productNoteCount)?`<p class="service-scope">Underlined ingredient lines open ${[libraryRefs.size?'separate library references':'',productNoteCount?'exact product notes':''].filter(Boolean).join(' or ')}, not confirmation of a current recipe or bottle.</p>`:''}${key==='ingredients'&&noteJumpLabel?`<button type="button" class="training-product-note-jump" data-profile-section="profileIngredientNotes">Read ${noteJumpLabel}</button>`:''}<ul>${sheet.text[key].map(line=>`<li${techniqueLines.has(key+'|'+line)?' tabindex="-1" data-training-technique-line':''}>${sourceLine(key,line)}</li>`).join('')}</ul> ${fieldTechniqueCounts[key]?`<button type="button" class="training-product-note-jump" data-profile-section="profileTrainingTerms">Read ${fieldTechniqueCounts[key]} technique ${fieldTechniqueCounts[key]===1?'term':'terms'}</button>`:''}</section>`).join('')}</div>
     <a class="training-source-link" href="${escapeAttribute(sheet.href)}" target="_blank" rel="noopener noreferrer">Open original source PDF ↗</a>`;
 }
 
