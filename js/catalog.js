@@ -858,6 +858,23 @@ const REGULAR_DISH_PRICE_ROWS=[
   ["prime-rib-po-boy","$22.99","$23.99",null],
   ["fried-chicken-sandwich","$15.99","$19.99",null],
   ["burger","$15.99","$17.99",null],
+  ["raw-oysters","$15.99 half dozen / $24.99 dozen","$16.99 half dozen / $24.99 dozen","Half dozen/dozen labels as listed; not per-oyster special price."],
+  ["wood-oysters","$18.99","$18.99","5 oysters"],
+  ["oysters-rockefeller","$17.99","$18.99","5 oysters"],
+  ["frenchmen-fried-oysters","$16.99","$16.99","5 oysters"],
+  ["tasso-ham-mac-cheese","$13","$13",null],
+  ["crawfish-cornbread-stuffing","$8","$8",null],
+  ["smokey-collards","$9","$9",null],
+  ["scalloped-potatoes","$11","$11",null],
+  ["braised-green-beans","$9","$9",null],
+  ["cajun-waffle-fries","$8","$8",null],
+  ["red-beans-rice","$11","$11",null],
+  ["charred-broccolini-cauliflower","$14","$14",null],
+  ["beignets","$12.99","$12.99",null],
+  ["chocolate","$14.99","$14.99",null],
+  ["date-cake","$12.99","$12.99",null],
+  ["holy-sunday","$15.99","$15.99",null],
+  ["elvis","$13.99","$13.99",null],
 ];
 const REGULAR_DISH_PRICE_MAP=new Map(REGULAR_DISH_PRICE_ROWS.map(([id,lunch,dinner,portion])=>[id,{lunch,dinner,portion}]));
 export function getPublishedRegularDishRate(dish,service){

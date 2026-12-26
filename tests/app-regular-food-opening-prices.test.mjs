@@ -32,8 +32,27 @@ const mainRows=[
   ["fried-chicken-sandwich", "$15.99", "$19.99"],
   ["burger", "$15.99", "$17.99"],
 ];
-const rows=[...openingRows,...mainRows];
-test('72 exact regular daypart rates preserve recorded dish scope, family and previous specials',()=>{
+const remainingRows=[
+  ["raw-oysters", "$15.99 half dozen / $24.99 dozen", "$16.99 half dozen / $24.99 dozen", "Half dozen/dozen labels as listed; not per-oyster special price."],
+  ["wood-oysters", "$18.99", "$18.99", "5 oysters"],
+  ["oysters-rockefeller", "$17.99", "$18.99", "5 oysters"],
+  ["frenchmen-fried-oysters", "$16.99", "$16.99", "5 oysters"],
+  ["tasso-ham-mac-cheese", "$13", "$13", null],
+  ["crawfish-cornbread-stuffing", "$8", "$8", null],
+  ["smokey-collards", "$9", "$9", null],
+  ["scalloped-potatoes", "$11", "$11", null],
+  ["braised-green-beans", "$9", "$9", null],
+  ["cajun-waffle-fries", "$8", "$8", null],
+  ["red-beans-rice", "$11", "$11", null],
+  ["charred-broccolini-cauliflower", "$14", "$14", null],
+  ["beignets", "$12.99", "$12.99", null],
+  ["chocolate", "$14.99", "$14.99", null],
+  ["date-cake", "$12.99", "$12.99", null],
+  ["holy-sunday", "$15.99", "$15.99", null],
+  ["elvis", "$13.99", "$13.99", null],
+];
+const rows=[...openingRows,...mainRows,...remainingRows];
+test('106 exact regular daypart rates preserve recorded dish scope, family and previous specials',()=>{
  assert.equal(typeof cat.getPublishedRegularDishRate,'function');
  const expected=new Map(rows.map(r=>[r[0],r]));
  for(const dish of food){const match=expected.get(dish.id);
@@ -47,6 +66,8 @@ test('72 exact regular daypart rates preserve recorded dish scope, family and pr
  for(const dish of [null,{}, {...by('wings'),status:'not-found'},{...by('wings'),service:'Brunch'},{...by('wings'),sourceUrl:'https://example.com'},{...by('wings'),id:'constructor'}])assert.equal(cat.getPublishedRegularDishRate(dish,'Lunch'),null);
  const ledger=JSON.parse(readFileSync(new URL('audits/regular-food-opening-price-2026-12-26.json',root),'utf8'));assert.equal(ledger.placements,30);assert.equal(ledger.distinct,15);assert.deepEqual(ledger.items.map(x=>[x.id,x.Lunch,x.Dinner,x.portion]),openingRows.map(r=>[...r.slice(0,3),r[3]||null]));
  const mains=JSON.parse(readFileSync(new URL('audits/regular-food-mains-price-2026-12-26.json',root),'utf8'));assert.equal(mains.distinct,21);assert.equal(mains.placements,42);assert.deepEqual(mains.items.map(x=>[x.id,x.Lunch,x.Dinner,x.portion]),mainRows.map(r=>[...r,null]));
+ const remaining=JSON.parse(readFileSync(new URL('audits/regular-food-remaining-price-2026-12-26.json',root),'utf8'));assert.equal(remaining.distinct,17);assert.equal(remaining.placements,34);assert.deepEqual(remaining.items.map(x=>[x.id,x.Lunch,x.Dinner,x.portion]),remainingRows);
+ assert.deepEqual([...expected.keys()].sort(),food.filter(d=>d.status==='listed'&&cat.dishServiceMatches(d,'Lunch')&&cat.dishServiceMatches(d,'Dinner')).map(d=>d.id).sort());
  assert.equal(cat.getPublishedDishLookupRate(by('wings'),'wings','Lunch'),null);
  assert.match(cat.getPublishedDishLookupRate(by('wings'),'wings','program:happy-hour').rate,/1\.30/);
 });
@@ -90,5 +111,22 @@ test('regular mains and sandwich daypart prices do not stand in for special port
  const selected=await mount('?dish=fried-chicken');try{
   assert.match(selected.$('#selectedDish .dish-regular-prices').textContent,/Lunch.*\$19\.99.*Dinner.*\$24\.99/is);
   choose(selected,'#dishSelect','fried-chicken-lunch-special');assert.equal(selected.$('#selectedDish .dish-regular-prices'),null);
+ }finally{selected.close();}
+});
+
+test('ordinary oyster plate sizes, sides and desserts stay separate from per-oyster and combination prices',async()=>{
+ const ui=await mount('?family=Wine');try{
+  ui.click('#dishLookup summary');query(ui,'raw oysters');choose(ui,'#dishServiceSelect','Lunch');
+  const raw=()=>ui.$('[data-dish="raw-oysters"]');assert.match(raw().querySelector('.dish-regular-rate').textContent,/\$15\.99 half dozen.*\$24\.99 dozen/i);
+  choose(ui,'#dishServiceSelect','Dinner');assert.match(raw().querySelector('.dish-regular-rate').textContent,/\$16\.99 half dozen.*\$24\.99 dozen/i);
+  choose(ui,'#dishServiceSelect','program:wild-oyster-wednesday');assert.equal(raw().querySelector('.dish-regular-rate'),null);assert.match(raw().querySelector('.dish-program-rate').textContent,/\$1\.55 each.*minimum order 3/i);
+  choose(ui,'#dishServiceSelect','Lunch');query(ui,'Rockefeller');assert.match(ui.$('[data-dish="oysters-rockefeller"] .dish-regular-rate').textContent,/\$17\.99.*5 oysters/i);
+  choose(ui,'#dishServiceSelect','program:happy-hour-oysters');assert.equal(ui.$('[data-dish="oysters-rockefeller"] .dish-regular-rate'),null);assert.match(ui.$('[data-dish="oysters-rockefeller"] .dish-program-rate').textContent,/\$2\.30 each.*not the standalone/i);
+  choose(ui,'#dishServiceSelect','Lunch');query(ui,'fries');assert.match(ui.$('[data-dish="cajun-waffle-fries"] .dish-regular-rate').textContent,/\$8.*Lunch/i);
+  choose(ui,'#dishServiceSelect','program:you-pick-2');assert.equal(ui.$('[data-dish="cajun-fries-lunch-special"] .dish-regular-rate'),null);assert.match(ui.$('#dishProgramPriceScope').textContent,/\$15\.99 standard combination/i);
+ }finally{ui.close();}
+ const selected=await mount('?dish=braised-green-beans');try{
+  assert.match(selected.$('#selectedDish .dish-regular-prices').textContent,/Lunch \/ Dinner.*\$9/is);
+  choose(selected,'#dishSelect','beignets');const p=selected.$('#selectedDish .dish-regular-prices');assert.match(p.textContent,/Lunch \/ Dinner.*\$12\.99/is);assert.equal((p.textContent.match(/\$12\.99/g)||[]).length,1);assert.doesNotMatch(p.textContent,/scoop/i);
  }finally{selected.close();}
 });
