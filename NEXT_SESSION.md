@@ -12,6 +12,10 @@
 - 712–717 five distinct bourbon sources, including corrected Baker's CL-X separate from primary CL-D; original candidate ledger retained. [Evidence ledger](audits/independent-bourbon-712-2026-12-26.json).
 - 718–722 five regional samples (Cowboy 2024, Small Batch 2021, HoneyDew blind 2022, Horse Soldier straight and barrel strength 2019). [Ledger](audits/independent-regional-718-2026-12-26.json). No inferred finish or venue strength.
 
+## Candidate 729
+
+Conditional/unresolved or partial source and material recipe/strength conflicts get a one-tap verification-details shortcut in the confirmation brief, exact current evidence and reciprocal return. Ordinary standard profiles remain uncluttered. Actual 722 Baker source lookup at CSS320×568/root32 required section chooser two taps; closed source y11990.11, latest source heading y298.70 after chooser. Candidate direct heading jump CI/Pages pending.
+
 ## Candidate 724–728
 
 Five rye references: three separately scoped James E. Pepper samples, historical WhistlePig 18 and FarmStock Crop 003. [Ledger](audits/independent-rye-724-2026-12-26.json). 227→232, all prior references unchanged; no new venue claims. CI/Pages pending.

@@ -1114,6 +1114,7 @@ body { background-color: var(--obsidian); }
 .compare-reference-scope[aria-pressed="true"], .compare-dish-scope[aria-pressed="true"], .compare-library-scope[aria-pressed="true"] { border-color: var(--green); color: var(--green); }
 .compare-reference-scope[aria-pressed="true"]::before, .compare-dish-scope[aria-pressed="true"]::before, .compare-library-scope[aria-pressed="true"]::before { content: "✓ "; }
 
+.service-evidence-jump, .service-evidence-return { display: block; min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: left; margin-top: .5rem; }
 .service-tasting-reference, .tasting-reference-return { display: block; min-height: 44px; max-width: 100%; overflow-wrap: anywhere; text-align: left; margin-top: .5rem; }
 .service-palate-search, .service-palate-return { display: block; min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: left; margin-top: .5rem; }
 
