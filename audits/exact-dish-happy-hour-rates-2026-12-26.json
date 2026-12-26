@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-12-26",
+  "sourceUrl": "https://voodoobayou.com/menu/",
+  "scope": "Exact named HTML Happy Hour entries, date and portion restrictions. Not ordinary dish prices, dietary clearance, current bar service or availability. Rockefeller rate refers to the wood-fired option only, not the standalone dish. Wings rate has no inferred each unit. No PDF-only Hushpuppies membership or price.",
+  "records": [
+    {"id":"biscuits","section":"program:happy-hour-bar-bites","rate":"$9.99"},
+    {"id":"eggs","section":"program:happy-hour-bar-bites","rate":"$9.99"},
+    {"id":"cornbread","section":"program:happy-hour-bar-bites","rate":"$9.99"},
+    {"id":"gumbo","section":"program:happy-hour-bar-bites","rate":"$9.99","portion":"cup"},
+    {"id":"pear","section":"program:happy-hour-bar-bites","rate":"$9.99","portion":"lunch"},
+    {"id":"gator","section":"program:happy-hour-bar-bites","rate":"$9.99"},
+    {"id":"burger","section":"program:happy-hour-bar-bites","rate":"$9.99","portion":"single patty"},
+    {"id":"garden-district-ceviche","section":"program:happy-hour-bar-bites","rate":"$12"},
+    {"id":"wings","section":"program:happy-hour-wings","rate":"$1.30 listing","minimum":3},
+    {"id":"raw-oysters","section":"program:happy-hour-oysters","rate":"$1.55 each","minimum":3,"window":"4–7 PM"},
+    {"id":"wood-oysters","section":"program:happy-hour-oysters","rate":"$2.30 each","minimum":3,"window":"4–7 PM","portion":"chili butter or Rockefeller option"},
+    {"id":"frenchmen-fried-oysters","section":"program:happy-hour-oysters","rate":"$2.10 each","minimum":3,"window":"4–7 PM"},
+    {"id":"oysters-rockefeller","section":"program:happy-hour-oysters","rate":"$2.30 each","minimum":3,"window":"4–7 PM","portion":"wood-fired Rockefeller option only"}
+  ]
+}
