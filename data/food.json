@@ -838,7 +838,7 @@
     {
       "id": "crab-benedict",
       "name": "Crabcake Benedict",
-      "components": "Jumbo lump crab cake over fried green tomatoes, poached eggs and Cajun hollandaise; choice of one side: breakfast potatoes, cheddar grits, multigrain toast or watermelon salad.",
+      "components": "Jumbo lump crab cake over fried green tomatoes, poached eggs and Cajun hollandaise; HTML menu choice of one side: breakfast potatoes, cheddar grits, multigrain toast or watermelon salad.",
       "service": "Brunch",
       "sourceUrl": "https://voodoobayou.com/menu/",
       "checkedAt": "2026-12-25",
@@ -851,6 +851,29 @@
           "service": "Brunch",
           "sourceUrl": "https://voodoobayou.com/menu/",
           "checkedAt": "2026-09-07"
+        },
+        {
+          "replacedAt": "2026-12-26",
+          "name": "Crabcake Benedict",
+          "components": "Jumbo lump crab cake over fried green tomatoes, poached eggs and Cajun hollandaise; choice of one side: breakfast potatoes, cheddar grits, multigrain toast or watermelon salad.",
+          "service": "Brunch",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ],
+      "note": "Side choices differ between the website and October 9 brunch PDF. Both list breakfast potatoes and multigrain toast; the other choices differ. Confirm today's choices.",
+      "serviceEvidence": [
+        {
+          "label": "Website Benedict side choices",
+          "detail": "The HTML brunch menu lists one side: breakfast potatoes, cheddar grits, multigrain toast, or watermelon salad. These are the website choices; confirm actual service.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-26"
+        },
+        {
+          "label": "October 9, 2026 PDF Benedict side choices",
+          "detail": "The dated brunch PDF lists breakfast potatoes, multigrain toast, or roasted peach salad. It does not establish the brunch salad portion or recipe. Confirm which choices are actually offered.",
+          "sourceUrl": "https://voodoobayou.com/wp-content/uploads/2026/10/VB-Brunch-10.9.26.pdf#page=2",
+          "checkedAt": "2026-12-26"
         }
       ]
     },
@@ -910,6 +933,15 @@
           "service": "Lunch / Dinner",
           "sourceUrl": "https://voodoobayou.com/menu/",
           "checkedAt": "2026-09-07"
+        }
+      ],
+      "note": "The October 12, 2026 PDF lists these as bar bites; the current HTML Happy Hour list does not. Confirm promotion eligibility and current service.",
+      "serviceEvidence": [
+        {
+          "label": "October 12, 2026 PDF bar-bite listing",
+          "detail": "The dated Happy Hour PDF includes Cajun Crab Hushpuppies among bar bites; the current HTML Happy Hour list does not name them. This is PDF-only historical context, not confirmation of eligibility, portion, price or availability.",
+          "sourceUrl": "https://voodoobayou.com/wp-content/uploads/2026/10/VB-MENU-Happy-Hour-10.12.26.pdf#page=1",
+          "checkedAt": "2026-12-26"
         }
       ]
     },
@@ -1266,20 +1298,70 @@
     {
       "id": "crawfish-benedict",
       "name": "Crawfish Benedict",
-      "components": "Crawfish tails and spicy Creole sauce over buttermilk biscuits, poached eggs and Cajun hollandaise; choice of one side: breakfast potatoes, cheddar grits, multigrain toast or watermelon salad.",
+      "components": "Crawfish tails and spicy Creole sauce over buttermilk biscuits, poached eggs and Cajun hollandaise; HTML menu choice of one side: breakfast potatoes, cheddar grits, multigrain toast or watermelon salad.",
       "service": "Brunch",
       "sourceUrl": "https://voodoobayou.com/menu/",
       "checkedAt": "2026-12-25",
-      "status": "listed"
+      "status": "listed",
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-26",
+          "name": "Crawfish Benedict",
+          "components": "Crawfish tails and spicy Creole sauce over buttermilk biscuits, poached eggs and Cajun hollandaise; choice of one side: breakfast potatoes, cheddar grits, multigrain toast or watermelon salad.",
+          "service": "Brunch",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ],
+      "note": "Side choices differ between the website and October 9 brunch PDF. Both list breakfast potatoes and multigrain toast; the other choices differ. Confirm today's choices.",
+      "serviceEvidence": [
+        {
+          "label": "Website Benedict side choices",
+          "detail": "The HTML brunch menu lists one side: breakfast potatoes, cheddar grits, multigrain toast, or watermelon salad. These are the website choices; confirm actual service.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-26"
+        },
+        {
+          "label": "October 9, 2026 PDF Benedict side choices",
+          "detail": "The dated brunch PDF lists breakfast potatoes, multigrain toast, or roasted peach salad. It does not establish the brunch salad portion or recipe. Confirm which choices are actually offered.",
+          "sourceUrl": "https://voodoobayou.com/wp-content/uploads/2026/10/VB-Brunch-10.9.26.pdf#page=2",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "id": "bacon-benedict",
       "name": "Bacon Benedict",
-      "components": "Smoked pork belly over buttermilk biscuits, poached eggs and Cajun hollandaise; choice of one side: breakfast potatoes, cheddar grits, multigrain toast or watermelon salad.",
+      "components": "Smoked pork belly over buttermilk biscuits, poached eggs and Cajun hollandaise; HTML menu choice of one side: breakfast potatoes, cheddar grits, multigrain toast or watermelon salad.",
       "service": "Brunch",
       "sourceUrl": "https://voodoobayou.com/menu/",
       "checkedAt": "2026-12-25",
-      "status": "listed"
+      "status": "listed",
+      "menuHistory": [
+        {
+          "replacedAt": "2026-12-26",
+          "name": "Bacon Benedict",
+          "components": "Smoked pork belly over buttermilk biscuits, poached eggs and Cajun hollandaise; choice of one side: breakfast potatoes, cheddar grits, multigrain toast or watermelon salad.",
+          "service": "Brunch",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-25"
+        }
+      ],
+      "note": "Side choices differ between the website and October 9 brunch PDF. Both list breakfast potatoes and multigrain toast; the other choices differ. Confirm today's choices.",
+      "serviceEvidence": [
+        {
+          "label": "Website Benedict side choices",
+          "detail": "The HTML brunch menu lists one side: breakfast potatoes, cheddar grits, multigrain toast, or watermelon salad. These are the website choices; confirm actual service.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "checkedAt": "2026-12-26"
+        },
+        {
+          "label": "October 9, 2026 PDF Benedict side choices",
+          "detail": "The dated brunch PDF lists breakfast potatoes, multigrain toast, or roasted peach salad. It does not establish the brunch salad portion or recipe. Confirm which choices are actually offered.",
+          "sourceUrl": "https://voodoobayou.com/wp-content/uploads/2026/10/VB-Brunch-10.9.26.pdf#page=2",
+          "checkedAt": "2026-12-26"
+        }
+      ]
     },
     {
       "id": "tasso-ham-mac-cheese",
