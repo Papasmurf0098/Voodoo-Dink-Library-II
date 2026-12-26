@@ -57,14 +57,14 @@ export function getCocktailMenuSections(entry) {
 
 // The location-linked wine list explicitly marks these eleven IDs. This
 // is the named bottle program, not all wines or verified stock/vintage.
-export const WINE_SPECIAL_CHECKED_AT='2026-12-25';
-const MONDAY_WINE_IDS=new Set(['beeker','meiomi','sterling-vintners','boneshaker','thomas-schmitt','fleurs-de-prairie','proverb','chalk-hill','barone-fini','opera-prima','moet-chandon']);
+export const WINE_SPECIAL_CHECKED_AT='2026-12-26';
+const MONDAY_WINE_IDS=new Set(['beeker','meiomi','sterling-vintners','boneshaker','thomas-schmitt','fleurs-de-prairie','proverb','wither-hills','barone-fini','opera-prima','moet-chandon']);
 export const DAILY_BEVERAGE_SPECIAL_CHECKED_AT='2026-12-25';
 const DAILY_BEVERAGE_RATE_CHECKED_AT='2026-12-26';
 export const BOURBON_BASH_GROUP_NOTE='Bourbon Bash Mondays: dine-in listing names all bourbons as a group; confirm bottle eligibility.';
 export const BEVERAGE_MENU_SECTIONS=Object.freeze({...COCKTAIL_MENU_SECTIONS,'monday-wines':'Monday wine special','bourbon-bash-monday':'Bourbon Bash Monday · named cocktail'});
 export const BEVERAGE_SERVICE_WINDOWS=Object.freeze({...COCKTAIL_SERVICE_WINDOWS,
-  'monday-wines':'Monday wine special: selected bottles explicitly marked in the retrieved wine list.',
+  'monday-wines':'Monday wine special: 50% off selected bottles every Monday; only the explicitly marked bottles in the retrieved wine list.',
   'bourbon-bash-monday':'Bourbon Bash Mondays: dine-in listing. Black Magic Lemonade is the exact named cocktail; all bourbons and Voodoo Old Fashioneds are group wording, not exact bottle or expression confirmation.',
 });
 export const beverageMenuSectionFamily=key=>key==='monday-wines'?'Wine':key==='bourbon-bash-monday'||Object.hasOwn(COCKTAIL_MENU_SECTIONS,key)?'Cocktail':'';
@@ -133,6 +133,29 @@ export function getPublishedBrunchCocktailPrices(entry){
   const source={checkedAt:BRUNCH_PRICE_CHECKED_AT,sourceUrl:'https://voodoobayou.com/menu/'};
   const menu={...source,heading,rate,window:'Sat–Sun open–3 PM'+(heading==='Bottomless'?'; 2-hour limit':'')};
   return BRUNCH_DAILY_PRICE_IDS.has(entry.id)?[menu,{...source,heading:'Daily Specials · Brunch Special',rate:'$17.99 (unit not restated)',window:'Dine-in only; Sat–Sun open–3 PM'}]:[menu];
+}
+
+// Exact dated regular menu placements, separate from any promotion, package
+// size, actual stock or flight contents. Each ID has one expected family.
+const OTHER_MENU_PRICE_ROWS=[
+  ['Beer','Bottles & Cans','$7 each',['bud-light','michelob-ultra','corona-light','victory-golden-monkey','abita-andygator']],
+  ['RTD','Bottles & Cans','$7 each',['high-noon-black-cherry']],
+  ['Beer','Drafts','$7 each',['stella','singin-in-havana','funky-buddha-floridian','abita-purple-haze','funky-buddha-hop-gun','spearfish-amber','la-fin-du-monde','voodoo-ranger']],
+  ['Mocktail','Mocktails','$12 each',['vicki-vallencourt','blackberry-lemonade']],
+  ['Soft Drink','Non-Alcoholic','$4.60',['iced-tea','southern-sweet-tea']],
+  ['Soft Drink','Non-Alcoholic','$6.60',['bottled-coca-cola','abita-root-beer']],
+  ['Soft Drink','Non-Alcoholic','$6.50',['red-bull','sugar-free-red-bull','red-bull-watermelon']],
+  ['Water','Non-Alcoholic','$6.50',['aqua-panna','san-pellegrino']],
+  ['Whiskey','Whiskey flights','$35',['membership-flight']],
+  ['Whiskey','Whiskey flights','$65',['private-barrel-flight']],
+  ['Whiskey','Whiskey flights','$110',['pappy-flight']],
+];
+const OTHER_MENU_PRICES=new Map(OTHER_MENU_PRICE_ROWS.flatMap(([family,heading,rate,ids])=>
+  ids.map(id=>[id,Object.freeze({family,heading,rate,checkedAt:'2026-12-26',sourceUrl:'https://voodoobayou.com/menu/'})])));
+export function getPublishedOtherMenuPrice(entry){
+  if(entry?.menu?.status!=='listed'||entry.duplicateOf)return null;
+  const price=OTHER_MENU_PRICES.get(entry.id);
+  return price&&price.family===entry.family?price:null;
 }
 
 // Program wording is an independently sourced service reference, NOT an

@@ -1,0 +1,104 @@
+{
+  "checkedAt": "2026-12-26",
+  "sourceUrl": "https://voodoobayou.com/menu/",
+  "scope": "Draft and bottle/can section amounts, named regular nonalcoholic amounts, and named whiskey flight totals. No container type beyond category, actual portion, eligibility, contents, stock or final price inference. Floridian duplicate draft listing deduplicated by canonical ID.",
+  "distinct": 28,
+  "groups": [
+    {
+      "heading": "Bottles & Cans",
+      "family": "Beer/RTD",
+      "rate": "$7 each",
+      "ids": [
+        "bud-light",
+        "michelob-ultra",
+        "corona-light",
+        "victory-golden-monkey",
+        "abita-andygator",
+        "high-noon-black-cherry"
+      ]
+    },
+    {
+      "heading": "Drafts",
+      "family": "Beer",
+      "rate": "$7 each",
+      "ids": [
+        "stella",
+        "singin-in-havana",
+        "funky-buddha-floridian",
+        "abita-purple-haze",
+        "funky-buddha-hop-gun",
+        "spearfish-amber",
+        "la-fin-du-monde",
+        "voodoo-ranger"
+      ]
+    },
+    {
+      "heading": "Mocktails",
+      "family": "Mocktail",
+      "rate": "$12 each",
+      "ids": [
+        "vicki-vallencourt",
+        "blackberry-lemonade"
+      ]
+    },
+    {
+      "heading": "Non-Alcoholic",
+      "family": "Soft Drink/Water",
+      "rate": "$4.60",
+      "ids": [
+        "iced-tea",
+        "southern-sweet-tea"
+      ]
+    },
+    {
+      "heading": "Non-Alcoholic",
+      "family": "Soft Drink/Water",
+      "rate": "$6.60",
+      "ids": [
+        "bottled-coca-cola",
+        "abita-root-beer"
+      ]
+    },
+    {
+      "heading": "Non-Alcoholic",
+      "family": "Soft Drink/Water",
+      "rate": "$6.50",
+      "ids": [
+        "aqua-panna",
+        "san-pellegrino",
+        "red-bull",
+        "sugar-free-red-bull",
+        "red-bull-watermelon"
+      ]
+    },
+    {
+      "heading": "Whiskey flights",
+      "family": "Whiskey",
+      "rate": "$35",
+      "ids": [
+        "membership-flight"
+      ]
+    },
+    {
+      "heading": "Whiskey flights",
+      "family": "Whiskey",
+      "rate": "$65",
+      "ids": [
+        "private-barrel-flight"
+      ]
+    },
+    {
+      "heading": "Whiskey flights",
+      "family": "Whiskey",
+      "rate": "$110",
+      "ids": [
+        "pappy-flight"
+      ]
+    }
+  ],
+  "retrieval": {
+    "directHttpStatus": 200,
+    "responseDate": "Sat, 26 Dec 2026 06:54:26 GMT",
+    "independentWebOpenConfirmed": true
+  }
+}

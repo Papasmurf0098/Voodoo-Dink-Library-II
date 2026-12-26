@@ -40,7 +40,10 @@ test('complementary table context shows only total; incompatible and ordinary pa
   const origin=ui.win.location.href;choose(ui,'#tablePairingSelect','cajun-fries-lunch-special');assertCombo(ui.$('#tablePairingPriceScope'));
   assert.match(ui.$('#tablePairingCount').textContent,/4 reviewed profiles/);assert.equal(ui.win.location.href,origin);
   ui.click('#tablePairingResults [data-drink-id="san-pellegrino"].table-pairing-open');await until(()=>ui.$('#profileService'));
-  assertCombo(ui.$('#profileService .table-combo-price'));ui.click('.profile-back');await pause();
+  assertCombo(ui.$('#profileService .table-combo-price'));
+  const beverage=ui.$('#profileService .profile-other-price');assert.match(beverage.textContent,/regular beverage price: \$6\.50.*Non-Alcoholic/is);
+  assert.doesNotMatch(beverage.textContent,/\$15\.99/);assert.doesNotMatch(ui.$('#profileService .table-combo-price').textContent,/\$6\.50/);
+  ui.click('.profile-back');await pause();
   choose(ui,'#tablePairingSelect','burger');assert.equal(ui.$('#tablePairingPriceScope').hidden,true);
   choose(ui,'#dishSelect','gumbo');ui.click('#tablePairing summary');assert.equal(ui.$('#tablePairingPriceScope').hidden,true);
  }finally{ui.close();}

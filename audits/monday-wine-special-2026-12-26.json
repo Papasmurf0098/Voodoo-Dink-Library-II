@@ -1,0 +1,82 @@
+{
+  "checkedAt": "2026-12-26",
+  "sourceUrl": "https://voodoobayou.com/menu/",
+  "locationUrl": "https://voodoobayou.com/palmbeachgardens/",
+  "sourceSection": "Wine List / Weekly Wine Special",
+  "retrieval": {
+    "directHttpStatus": 200,
+    "responseDate": "Sat, 26 Dec 2026 06:41:32 GMT",
+    "independentWebOpenConfirmed": true
+  },
+  "publishedOffer": "50% off selected bottles every Monday",
+  "scope": "Selected bottles explicitly marked Monday Special; not confirmation of current service, final bottle price, actual vintage, individual glass eligibility or stock. All unmarked wines excluded.",
+  "priorLedger": "audits/monday-wine-special-2026-12-25.json",
+  "change": {
+    "priorMemberCount": 11,
+    "currentMemberCount": 11,
+    "removed": [
+      "chalk-hill"
+    ],
+    "added": [
+      "wither-hills"
+    ],
+    "explanation": "Chalk Hill is listed currently without the Monday mark; Wither Hills has the explicit mark. Prior dated ledger preserved. This does not establish whether venue edited the menu or the prior extraction was incorrect."
+  },
+  "members": [
+    {
+      "id": "beeker",
+      "menuName": "Seeker",
+      "listedProgram": "Monday Special"
+    },
+    {
+      "id": "meiomi",
+      "menuName": "Meiomi",
+      "listedProgram": "Monday Special"
+    },
+    {
+      "id": "sterling-vintners",
+      "menuName": "Sterling Vintners",
+      "listedProgram": "Monday Special"
+    },
+    {
+      "id": "boneshaker",
+      "menuName": "Boneshaker",
+      "listedProgram": "Monday Special"
+    },
+    {
+      "id": "thomas-schmitt",
+      "menuName": "Thomas Schmitt",
+      "listedProgram": "Monday Special"
+    },
+    {
+      "id": "fleurs-de-prairie",
+      "menuName": "Fleurs De Prairie",
+      "listedProgram": "Monday Special"
+    },
+    {
+      "id": "proverb",
+      "menuName": "Proverb",
+      "listedProgram": "Monday Special"
+    },
+    {
+      "id": "barone-fini",
+      "menuName": "Barone Fini",
+      "listedProgram": "Monday Special"
+    },
+    {
+      "id": "wither-hills",
+      "menuName": "Wither Hills",
+      "listedProgram": "Monday Special"
+    },
+    {
+      "id": "opera-prima",
+      "menuName": "Opera Prima",
+      "listedProgram": "Monday Special"
+    },
+    {
+      "id": "moet-chandon",
+      "menuName": "Moet & Chandon",
+      "listedProgram": "Monday Special"
+    }
+  ]
+}

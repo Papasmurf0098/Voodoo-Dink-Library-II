@@ -6,7 +6,7 @@ import { partitionSources, accessStatusLabel, reviewStatusLabel, getIndependentT
 import { FILTER_DEFAULTS, readRoute, routeUrl, profileUrl, comparisonUrl, resolveDishRoute } from './route.js';
 import {
   FAMILY_ORDER,
-  BEVERAGE_MENU_SECTIONS, BEVERAGE_SERVICE_WINDOWS, HAPPY_HOUR_RATE_REFERENCE, getPublishedCocktailProgramRate, getPublishedRegularCocktailPrices, getPublishedBrunchCocktailPrices, BOURBON_BASH_GROUP_NOTE, DAILY_BEVERAGE_SPECIAL_CHECKED_AT, beverageMenuSectionFamily, beverageMenuSectionServiceCheckedAt, beverageMenuSectionCheckedAt, getBeverageMenuSections, getBeverageProgramContext,
+  BEVERAGE_MENU_SECTIONS, BEVERAGE_SERVICE_WINDOWS, HAPPY_HOUR_RATE_REFERENCE, getPublishedCocktailProgramRate, getPublishedRegularCocktailPrices, getPublishedBrunchCocktailPrices, getPublishedOtherMenuPrice, BOURBON_BASH_GROUP_NOTE, DAILY_BEVERAGE_SPECIAL_CHECKED_AT, beverageMenuSectionFamily, beverageMenuSectionServiceCheckedAt, beverageMenuSectionCheckedAt, getBeverageMenuSections, getBeverageProgramContext,
   DEFAULT_SORT,
   FLAVOR_FILTERS,
   flavorMatchNotes,
@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 580;
+const APP_REVISION = 585;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -5312,6 +5312,12 @@ function toggleLabelCheck(){
   updateFavoriteUI();
   showToast((active?'Removed from Label checks · still in Saved':'Added to Label checks')+(favoriteOk&&groupsOk?'':' · kept in this session; back up before leaving'));
 }
+function otherMenuPriceMarkup(entry) {
+  const price=getPublishedOtherMenuPrice(entry);
+  if(!price)return '';
+  const flight=price.heading==='Whiskey flights';
+  return `<p class="service-scope profile-other-price">Published ${flight?'flight total':'regular beverage price'}: <strong>${escapeHtml(price.rate)}</strong> · ${escapeHtml(price.heading)}. Checked ${escapeHtml(price.checkedAt)}; confirm current price and ${flight?'eligibility; not confirmation of flight contents or portion':'portion'}. <a class="training-source-link" href="${escapeAttribute(price.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Published regular menu price source (opens in new tab)">Menu source ↗</a></p>`;
+}
 function quickReadMarkup(entry) {
   const contrast = getRecipeContrast(entry);
   const recipe = ['Cocktail', 'Mocktail'].includes(entry.family);
@@ -5337,6 +5343,7 @@ function quickReadMarkup(entry) {
         ${entry.strength?.note ? `<div class="service-strength"><h3>Strength reference</h3><p>${escapeHtml(formatStrength(entry.strength) || 'Not published')}</p><small>${escapeHtml(entry.strength.note)}</small></div>` : ''}
       </div>
       ${beverageMenuSectionMarkup(entry)}
+      ${otherMenuPriceMarkup(entry)}
       ${profileIngredientMarkup(entry,recipe)}
       ${supplementalIngredientMarkup(entry)}
       ${recipeReferencesMarkup(entry)}
