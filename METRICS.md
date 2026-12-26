@@ -69,3 +69,7 @@ Candidate606–610 adds a single optional regular-price scan within exact Cockta
 - Candidate615: 25 exact placements across five explicit families (13/1/2/7/2), previously each profile opened separately; one opt-in per family. Actual-user timings not measured. Targeted NY 5/5 including prior cocktail scan. Full tests pending.
 
 - Candidate620: price references available within one comparison without two separate profile detours; exact regular/HH/Bourbon Bash and conflicting bottomless contexts, grouped draft/packaged rates; NY 3/3 with missing-price and nested return guards. No user timing measured.
+
+- Verified615: CI 1041 per zone, 79 exact files, narrow Beer13 opt-in, 1 source, no effective short targets/layout issues, distinct group labels, reset family scope.
+- Verified620: full local UTC and CI1044 per zone, 79 public paths; narrow price section width243 scroll243; y4065.3 vs comparison heading451.95 (3613.3px). One source, no effective short/lateral overflow; nested return and regular/special/Brunch conflict verified.
+- Candidate625: exact venue weekday matches seven-day and UTC/DST/midnight boundaries; one tap vs manual menu service selection, no real-user timing. Final targeted UTC6/6.

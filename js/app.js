@@ -26,7 +26,7 @@ import {
   searchMatchContext,
   searchMatchExcerpts,
   searchDishes, getDishMenuLinks, getPublishedDishLookupRate, getPublishedRegularDishRate, getPublishedRegularDishRates, getPublishedDishServiceRates, getPublishedLunchComboScope, YOU_PICK_TWO_PRICE_REFERENCE,
-  DISH_SERVICES,DISH_PROGRAMS,DISH_LOOKUP_SERVICES,dishLookupServiceLabel,
+  DISH_SERVICES,DISH_PROGRAMS,DISH_LOOKUP_SERVICES,dishLookupServiceLabel,getVenueDishDayShortcut,
   dishSearchAlias, dishServiceContextMatch,
   searchComparison,
   catalogStats,
@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 620;
+const APP_REVISION = 625;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -441,6 +441,7 @@ function renderShell() {
             <input id="dishLookupInput" type="search" class="select-control" placeholder="e.g. crab, sides, Wednesday" autocomplete="off" />
             <label for="dishServiceSelect">Menu service</label>
             <select id="dishServiceSelect" class="select-control"><option value="">Any service</option><optgroup label="Ordinary meal service">${DISH_SERVICES.map(service=>`<option value="${service}">${service}</option>`).join('')}</optgroup><optgroup label="Recorded menu specials">${Object.entries(DISH_PROGRAMS).map(([key,p])=>`<option value="${escapeAttribute(key)}">${escapeHtml(p.label)}</option>`).join('')}</optgroup></select>
+            <div id="dishDayShortcutWrap" hidden><button type="button" class="text-button" id="dishDayShortcut" data-action="dish-day-shortcut" aria-describedby="dishDayShortcutNote"></button><small id="dishDayShortcutNote">Venue weekday · recorded menu reference, not confirmation of current service.</small></div>
             ${happyHourRateMarkup('dishHappyHourRates')}
             <label class="switch-row"><input id="dishMatchesOnly" type="checkbox" /> <span>Only dishes with matching drinks</span></label>
             <p class="dish-lookup-note">Search dish names, ingredients or sections. Choose a recorded special to browse its listed dishes, or use Any service to search across special programs. Regular dish components may differ from a special. Selecting its match opens the dated note. Counts preserve other drink filters; not current availability or allergen verification.</p>
@@ -1219,6 +1220,20 @@ function handleClick(event) {
         }else elements.dishSelect.focus({preventScroll:true});
       }
     }
+  } else if (action === 'dish-day-shortcut') {
+    const wanted={day:actionTarget.dataset.day,service:actionTarget.dataset.service};
+    if(searchTimer)renderLibrary();
+    const field=document.querySelector('#dishLookupInput'),service=document.querySelector('#dishServiceSelect');
+    const wrap=document.querySelector('#dishDayShortcutWrap'),button=document.querySelector('#dishDayShortcut');
+    const current=getVenueDishDayShortcut(new window.Date());
+    const only=document.querySelector('#dishMatchesOnly').checked;
+    const count=current?searchDishes(state.food,'',current.service).filter(dish=>!only||selectionDishCounts.get(dish.id)>0).length:0;
+    if(state.foodUnavailable||actionTarget!==button||!document.querySelector('#dishLookup').open||wrap.hidden||field.value.trim()||service.value||!current||wanted.day!==current.day||wanted.service!==current.service||!count){
+      if(!state.foodUnavailable){renderDishLookup();(wrap.hidden?service:button).focus({preventScroll:true});}
+      return;
+    }
+    service.value=current.service;dishLookupVisible=DISH_LOOKUP_STEP;
+    renderDishLookup();service.focus({preventScroll:true});checkpointCollectionPosition();
   } else if (action === 'dish-lookup-recover') {
     if (searchTimer) renderLibrary();
     if (state.foodUnavailable || actionTarget.hidden || document.querySelector('#dishLookupEmpty').hidden) return;
@@ -3068,15 +3083,26 @@ function renderDishLookup() {
   updateHappyHourRateVisibility('dishHappyHourRates',['program:happy-hour','program:happy-hour-bar-bites','program:happy-hour-oysters','program:happy-hour-wings'].includes(service.value));
   const candidates=value=>searchDishes(state.food,field.value,value).filter(dish=>!only||selectionDishCounts.get(dish.id)>0);
   const prospective=candidates('');
+  const shortcut=document.querySelector('#dishLookup').open&&!field.value.trim()&&!service.value?getVenueDishDayShortcut(new window.Date()):null;
+  let shortcutCount=0;
   // Counts and result rows share the exact same helper, including isolated
   // program membership. Only the current local service constraint is excluded.
   let results=[];
   for(const option of service.options){
     const matches=option.value?candidates(option.value):prospective;
+    if(shortcut&&option.value===shortcut.service)shortcutCount=matches.length;
     const label=dishLookupServiceLabel(option.value)+' ('+matches.length+')';
     if(option.textContent!==label)option.textContent=label;
     if(option.value===service.value)results=matches;
   }
+  const shortcutWrap=document.querySelector('#dishDayShortcutWrap'),shortcutButton=document.querySelector('#dishDayShortcut');
+  if(!shortcutCount&&document.activeElement===shortcutButton)service.focus({preventScroll:true});
+  shortcutWrap.hidden=!shortcutCount;
+  shortcutButton.dataset.day=shortcutCount?shortcut.day:'';
+  shortcutButton.dataset.service=shortcutCount?shortcut.service:'';
+  const shortcutLabel=shortcutCount?shortcut.day+' · '+shortcut.label+' ('+shortcutCount+')':'';
+  if(shortcutButton.textContent!==shortcutLabel)shortcutButton.textContent=shortcutLabel;
+
   const deck = document.querySelector('#dishLookupResults');
   const focused=deck.contains(document.activeElement)?document.activeElement:null;
   const focusedId=focused?.dataset?.dish;
