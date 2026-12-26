@@ -22,7 +22,9 @@ test('five contemporary beer observations distinguish reformulation, exact packa
  }
  assert.match(getIndependentTastingReference(es.find(x=>x.id==='abita-purple-haze')).rows[2].line,/dry.*pucker|pucker.*dry/i);
  assert.match(getIndependentTastingReference(es.find(x=>x.id==='voodoo-ranger')).rows[1].line,/banana/i);
- const normalized=normalizeCatalog({entries:es});
+ // Preserve the original five-reference cohort checks independently of later additions.
+ const baselineIds=new Set(cases.map(([id])=>id));
+ const normalized=normalizeCatalog({entries:es.filter(e=>baselineIds.has(e.id))});
  const scope={family:'Beer',category:'All',scope:'all',query:'',favorites:new Set(),recent:[],confidence:'All',dish:'',flavor:'',menu:'',tastingOnly:true};
  for(const [stage,count] of [['Additional references',5],['Additional aroma',2],['Additional palate / texture',5],['Additional finish',2]])assert.equal(filterCatalog(normalized,{...scope,tastingStage:stage}).length,count,stage);
  assert.deepEqual(tastingMatchLines(normalized.find(e=>e.id==='voodoo-ranger'),'','Additional finish'),[]);
@@ -30,8 +32,8 @@ test('five contemporary beer observations distinguish reformulation, exact packa
 test('beer comparison and study keep sample strength distinct from conflicting venue menu and unavailable finish',async()=>{
  const ui=await mount('?family=Beer&tasting=1&tastingStage=Additional+finish');
  try{
-  assert.equal(ui.$('#resultCount').textContent,'2 profiles');
-  assert.equal(ui.$('[data-action="study-start"]').textContent,'Study additional finish (2)');
+  assert.equal(ui.$('#resultCount').textContent,'5 profiles');
+  assert.equal(ui.$('[data-action="study-start"]').textContent,'Study additional finish (5)');
   ui.click('[data-drink-id="bud-light"]');await until(()=>ui.win.document.activeElement?.id==='profileIndependentTasting');
   const ref=ui.$('#profileIndependentTasting');assert.match(ref.textContent,/sample date and ABV not stated/);assert.match(ref.textContent,/not confirmation of the current venue bottle/i);
   assert.match(ui.$('#profileService').textContent,/menu/i);
