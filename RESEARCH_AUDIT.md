@@ -1,8 +1,12 @@
-# Current audit status · December 24, 2026 (published)
+# Current audit status · December 26, 2026
 
-## Candidate 460–464 · liqueur sample observations (Dec 26, 2026)
+## Candidate 465–469 · American whiskey observations
 
-Candidate 460–464: five distinct independent samples, Aperol, Grand Marnier Cordon Rouge, Green and Yellow Chartreuse and Cynar70. Four dated Difford sample reviews and one 2024 IWSC judged Cynar70 35%/1000 mL sample. 166 independently reviewed drinks: Whiskey60/Spirit66/Wine30/Beer10; aroma152, palate165, finish138. All161 prior references and four catalog/menu/audit files exact, no venue strength or ingredient claims. Red2→green2, focused14/14, additive recovery/practice30/30 including 161-reference historical checkpoint. Runtime da869b3ab3c63474bdddd31f hashes44. Full NY/UTC and CI/Pages still pending. [Ledger](audits/independent-liqueur-2026-12-26.json). [Plan](docs/superpowers/plans/2026-12-26-liqueur-evidence.md).
+Candidate 465–469: five separate American whiskey references (2021 High West Double Rye, May2021 Rendezvous, 2023 Campfire batch22G01, Old Forester launch-period Rye, historic American Prairie Bourbon 2021 IWSC). Four first-hand reviews disclose producer-provided samples; historical American Prairie unstaged flavor context is not palate. Total171 (Whiskey65/Spirit66/Wine30/Beer10), stages157 aroma/169 palate or texture/143 finish; all166 prior objects and four catalog files exact. Red2→green2 focused7/7, additive/practice31/31 before cloud reset with same runtime4bf31fd4cc1d3115d8ffad7b reverified. Added durable CI test: preserve same two Node22/24 check names, explicit America/New_York/UTC with real runtime timezone assertion and unchanged complete npm run check. Red1→green1, YAML and Node environment checks verified. Full exact CI runs in both time zones, Pages and browser verification pending. [Ledger](audits/independent-american-whisky-2026-12-26.json); [Plan](docs/superpowers/plans/2026-12-26-american-whiskey-evidence.md).
+
+## Verified 460–464 · liqueur sample observations (Dec 26, 2026)
+
+Verified 460–464: five distinct independent samples, Aperol, Grand Marnier Cordon Rouge, Green and Yellow Chartreuse and Cynar70. Four dated Difford sample reviews and one 2024 IWSC judged Cynar70 35%/1000 mL sample. 166 independently reviewed drinks: Whiskey60/Spirit66/Wine30/Beer10; aroma152, palate165, finish138. All161 prior references and four catalog/menu/audit files exact, no venue strength or ingredient claims. Red2→green2, focused14/14, additive recovery/practice30/30 including 161-reference historical checkpoint. Runtime da869b3ab3c63474bdddd31f hashes44. Full NY/UTC and CI/Pages verified. [Ledger](audits/independent-liqueur-2026-12-26.json). [Plan](docs/superpowers/plans/2026-12-26-liqueur-evidence.md).
 
 ## Verified 400–404 · five distinct wine sample observations (checked Dec 25, 2026)
 

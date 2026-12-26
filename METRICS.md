@@ -1,6 +1,6 @@
 # Voodoo Drink Library · current verified scorecard
 
-| Metric | Verified baseline through 459 / current candidate |
+| Metric | Verified baseline through 464 / current candidate |
 |---|---|
 | Active drink coverage | 359 distinct / 360 stored; all individually reviewed |
 | Food | Verified 439: 67 active /70 stored,817 reviewed relationships,121 targeted editorial additions,495 generic-only. Verified444: 833/137/511, beverage family coverage 44→60 of 67 listed dishes. All earlier pair objects exact. |
@@ -27,3 +27,5 @@ Numbers are actual catalog/test counts, synthetic simulated tests or desktop CSS
 Historical navigation documents archived byte-for-byte through revision 383: [README.md](README_HISTORY_through-383.md) · [NEXT_SESSION.md](NEXT_SESSION_HISTORY_through-383.md) · [BACKLOG.md](BACKLOG_HISTORY_through-383.md) · [METRICS.md](METRICS_HISTORY_through-383.md) · [RELEASE_NOTES.md](RELEASE_NOTES_HISTORY_through-383.md). Earlier archive links remain available in each snapshot.
 
 459 verified live PR145 main c0f5df121f114191e6382870a35f3b3e35e1e9d1 tree e0835d8a36868da2d08240b791e4877b8a2e4e04, NY/UTC931/931, CI51885832475 Node22/24 green, Pages51886836856 all3 green and34 exact public files. Actual Chrome320×568/root32 Page459 Étouffée Wine1: button 183×102.781px (28px text), associated visible scope group215.953px (previous entire label button319.734px; 32.46% less combined height). One tap returns Acqua Panna and Vicki Vallencourt2, result focus, Back Wine1; zero measured overflow/effective short targets. Desktop simulation, not physical iPhone/VoiceOver.
+
+464 verified live PR146 main add760b6eb0d86cfe7a37b1df09560529a72aac0 tree bc83cc2f641a37f787ff4582210c789fc583352f, corrected full NY/UTC934/934, CI51887726943 Node22/24 green, Pages51889652562 all3 green and35 exact public paths. Actual Chrome320×568/root32 Page464 Spirit66 additional references, query chicory Additional aroma gives only Cynar70, exact 2024 35%/1000mL reference, focus profileIndependentTasting and aroma-first row, no measured overflow/short targets. Desktop simulation, not physical iPhone/VoiceOver. Initial NY933/934 corrected stale absence expectation for Aperol while retaining the explicit one/no-source test; fresh full suites passed after workspace reset.
