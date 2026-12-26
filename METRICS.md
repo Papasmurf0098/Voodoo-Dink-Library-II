@@ -4,7 +4,7 @@
 |---|---|
 | Catalog | 359 distinct / 360 stored; individually reviewed, including 265 spirits. |
 | Food | 67 listed /70 stored; 838 editorial pairing links; 65/67 listed with reviewed NA suggestion. |
-| Independent sources | 227 (106 Whiskey,81 Spirit,30 Wine,10 Beer); 210 aroma/223 palate-texture/193 finish; ten distinct new samples vs 710, prior 217 objects unchanged. |
+| Independent sources | 247 (116 Whiskey,88 Spirit,33 Wine,10 Beer); 226 aroma/243 palate-texture/206 finish; twenty distinct new samples vs 723, prior 227 objects unchanged. |
 | Original builds | 25 sheets, 237 exact transcribed lines. |
 | 705 separate NA table options | Simulated Chrome CSS320×568/root32 exact one-dish inspection and return retained original two dishes and open choice; 1099 CI tests each timezone, 90 exact public paths. |
 | 690 long pairing comparison | S.Pellegrino 36 names, 775 original name characters; default brief 105 characters with 3 examples and exact count, all 36 available on disclosure. Acqua Panna 13 names. 1089 tests in each zone, 88 public paths. |
@@ -15,6 +15,8 @@
 | Regular food prices | 53/53 lunch/dinner dishes106 placements, 10/11 Brunch mains10 placements; Watermelon Salad side choice intentionally unpriced. |
 | 722 release | 1118/1118 CI each verified timezone and 44 asset hashes; 100/100 checked public files. |
 | 711 study navigation | Actual desktop CSS320×568/root32: answer to Finish distance 1200.28→852.03px (348.25px closer); exact source height unchanged. |
+| 744 release | CI 1,136/1,136 per timezone, 44 release hashes, 115/115 exact public paths. Actual desktop CSS320×568/root32 Baker confirmation one tap vs prior chooser two; focused heading y133.30px, return y133.36px, no measured overflow or short effective targets. |
+| 745 candidate comparison evidence | Material checks in an optional disclosure immediately following the fifth primary row (Strength reference); no nested profile navigation needed for exact primary sources. DOM workflow simulated; full CI and live verification pending. |
 | 723 build lookup | Actual published CSS320×568/root32: two taps via section chooser → one tap from hero; focused exact navigator y133.63px, reciprocal return y132.97px. No measured overflow or short effective targets; 1121/1121 CI each timezone and 100/100 public files. |
 | 710 release | 1102/1102 CI each actual America/New_York and UTC; 44 protected asset hashes; 91/91 exact checked published paths, actual narrow desktop Chrome source and layout checked. |
 | Privacy/offline | Local Saved storage and backup merge compatibility, no backend/telemetry. Physical iPhone/VoiceOver and installed disconnect unverified. |
