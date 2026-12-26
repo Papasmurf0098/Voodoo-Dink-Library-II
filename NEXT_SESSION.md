@@ -8,6 +8,10 @@
 - 360 stored / 359 distinct beverage profiles, all reviewed individually (265 spirits); 67 listed / 70 stored dishes, 838 active editorial pairing suggestions, 65/67 listed dishes with reviewed nonalcoholic suggestions, 25 original training sheets / 237 exact lines. 217 independent references (96 Whiskey, 81 Spirit, 30 Wine, 10 Beer); 200 aroma, 213 palate/texture, 185 finish. The five latest samples are precise Herradura Blanco, Reposado and Añejo, Siete Leguas Reposado and Avión Reserva 44. All prior 201 objects and both catalog copies plus food bytes remained exact in the last five batches.
 - Explicitly separate actual deployment from a proposed change. This documentation checkpoint archives the exact prior five active docs and updates status; it is not a new runtime feature.
 
+## Candidate 718–722
+
+Five separately scoped regional references, [ledger](audits/independent-regional-718-2026-12-26.json); corrected 222 baseline, 227 proposed. Current venue strengths and primary records untouched. CI/Pages pending.
+
 ## Candidate 712–716
 
 Five sourced historic/dated bourbon samples, every prior 217 independent reference object unchanged, 222 total. 717 corrects Baker’s exact duplicated primary-source URL alias to Bourbon Awareness CL-X serial 000135096; publication year and tasting day unknown. Four other samples unchanged. [Evidence ledger](audits/independent-bourbon-712-2026-12-26.json). Exact query roster additions manually pinned for cinnamon. Catalog and food unchanged; CI/Pages pending.

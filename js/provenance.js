@@ -3806,6 +3806,117 @@ const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
         "line": "Brandy-like chocolate and stone fruit (apricot, peach), then charred oak, leather and light clove spice."
       }
     ]
+  },
+  "garrison-brothers-cowboy-bourbon": {
+    "family": "Whiskey",
+    "name": "Garrison Brothers Cowboy Bourbon",
+    "sampleYear": "2024",
+    "dateLabel": "2024-12-03 review · September 2024 release, bottle 4142 of 10,000, 140.2 proof; tasting day unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Eric Hasman / Breaking Bourbon (company-provided review sample)",
+    "sourceUrl": "https://www.breakingbourbon.com/review/garrison-brothers-cowboy-bourbon-2024",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Brandy-soaked raisins, almond-liqueur sweetness, cinnamon syrup and vanilla against persistent sharp oak."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Intense oak, cinnamon and molasses with cocoa and dark chocolate."
+      },
+      {
+        "stage": "Finish",
+        "line": "Very long, centered on leather, dark molasses, rye-like spice and drying wood."
+      }
+    ]
+  },
+  "garrison-brothers-small-batch-bourbon": {
+    "family": "Whiskey",
+    "name": "Garrison Brothers Small Batch Bourbon",
+    "sampleYear": "2021",
+    "dateLabel": "2022-06-01 review · 2021 batch, bottle 66323, 94 proof, 3 years; tasting day unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Nick Beiter / Breaking Bourbon (company-provided review sample)",
+    "sourceUrl": "https://breakingbourbon.com/review/garrison-brothers-small-batch-texas-bourbon-2021-batch",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Chewy and forceful: honey, cane sugar, dry leather, tobacco, graham cracker and peppery oak."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Tobacco, charred barrel and raw cane sugar, accented by ginger and cola."
+      },
+      {
+        "stage": "Finish",
+        "line": "Sweet brown sugar, maple and amaretto grow over leather and dry oak, with cinnamon at the end."
+      }
+    ]
+  },
+  "garrison-brothers-honeydew-bourbon": {
+    "family": "Whiskey",
+    "name": "Garrison Brothers HoneyDew Bourbon",
+    "sampleYear": "2022",
+    "dateLabel": "July 1, 2022 blind review issue · honey-infused 40% sample, described as three-year-old base; lot and tasting day unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Kara Newman / Wine Enthusiast Buying Guide",
+    "sourceUrl": "https://www.wineenthusiast.com/buying-guide/garrison-brothers-honeydew/",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Oak gives way to vanilla, honey sweetness and orange peel."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Woody beeswax character."
+      }
+    ]
+  },
+  "horse-soldier-straight-bourbon-whiskey": {
+    "family": "Whiskey",
+    "name": "Horse Soldier Straight Bourbon Whiskey",
+    "sampleYear": "2019",
+    "dateLabel": "August 20, 2019 review · historical 87 proof straight bourbon, minimum 2 years; sample lot and tasting day unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Eric Hasman / Breaking Bourbon (company-provided review sample)",
+    "sourceUrl": "https://breakingbourbon.com/tnt/horse-soldier-bourbon-whiskey",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Gentle honey and vanilla sweetness with bright lemon zest."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Soft caramel, mild spice and grain."
+      },
+      {
+        "stage": "Finish",
+        "line": "A pronounced closing touch of oak and spice."
+      }
+    ]
+  },
+  "horse-soldier-barrel-strength-bourbon-whiskey": {
+    "family": "Whiskey",
+    "name": "Horse Soldier Barrel Strength Bourbon Whiskey",
+    "sampleYear": "2019",
+    "dateLabel": "May 8, 2019 historical review · 111 proof, 8-year wheated sample; lot and tasting day unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Kenji Mizumori / The Whiskey Wash (sample acquisition not specified)",
+    "sourceUrl": "https://thewhiskeywash.com/bourbon/whiskey-review-horse-soldier-barrel-strength-bourbon/",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Rich baking spice, heat and a little molasses; with a little water, darker fruit becomes noticeable."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Alcohol-forward, with brown sugar and a trace of toasted oak."
+      },
+      {
+        "stage": "Recorded length context",
+        "line": "The reviewer describes a lingering close; separate finish flavors were not supplied."
+      }
+    ]
   }
 });
 export function getIndependentTastingReference(entry) {
