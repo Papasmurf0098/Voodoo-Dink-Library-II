@@ -34,7 +34,7 @@ test('special lookup rows expose exact amounts/portions only in active Happy Hou
   const url=ui.win.location.href,storage=JSON.stringify(ui.win.localStorage);
   ui.click('#dishLookup summary');await until(()=>ui.win.document.activeElement.id==='dishLookupInput');
   choose(ui,scope);assert.match(ui.$('#dishLookupCount').textContent,/13 dishes · Showing 8/);assert.equal(prices(ui).length,8);ui.click('[data-action="dish-lookup-more"]');assert.match(ui.$('#dishLookupCount').textContent,/13 dishes · Showing 13/);assert.equal(prices(ui).length,13);
-  for(const p of prices(ui)){const id=p.closest('[data-dish]').dataset.dish;assert.ok(p.textContent.includes(expected.get(id)[0]),id);assert.match(p.textContent,/Published Happy Hour.*2026-12-26.*confirm/i);}
+  for(const p of prices(ui)){const id=p.closest('[data-dish]').dataset.dish;assert.ok(p.textContent.includes(expected.get(id)[0]),id);assert.match(p.textContent,/published special/i);assert.match(ui.$('#dishProgramPriceScope').textContent,/Published Happy Hour.*2026-12-26.*confirm/i);}
   assert.match(ui.$('[data-dish="burger"] .dish-program-rate').textContent,/\$9\.99.*single patty/i);
   choose(ui,oysters);assert.equal(prices(ui).length,4);assert.match(ui.$('[data-dish="oysters-rockefeller"] .dish-program-rate').textContent,/wood-fired.*Rockefeller.*not.*standalone/i);
   choose(ui,'program:wild-oyster-wednesday');assert.equal(prices(ui).length,0);

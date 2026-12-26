@@ -31,7 +31,7 @@ test('weekday lookup shows distinct published amounts, never Happy Hour rates or
   for(const [scope,count] of [[tue,5],[wed,4],[thu,2]]){
    choose(ui,scope);assert.match(ui.$('#dishLookupCount').textContent,new RegExp(count+' dishes'));
    const rows=[...ui.win.document.querySelectorAll('#dishLookupResults .dish-program-rate')];assert.equal(rows.length,count);
-   for(const n of rows){const id=n.closest('[data-dish]').dataset.dish;assert.ok(n.textContent.includes(expected.get(id)[1]),id);assert.match(n.textContent,/dine-in only.*2026-12-26.*confirm/i);assert.doesNotMatch(n.textContent,/Happy Hour|bar only|4–7 PM/);}
+   for(const n of rows){const id=n.closest('[data-dish]').dataset.dish;assert.ok(n.textContent.includes(expected.get(id)[1]),id);assert.match(n.textContent,/published special/i);assert.match(ui.$('#dishProgramPriceScope').textContent,/dine-in only.*2026-12-26.*confirm/i);assert.doesNotMatch(n.textContent,/Happy Hour|bar only|4–7 PM/);}
   }
   choose(ui,'Lunch');assert.equal(ui.win.document.querySelectorAll('#dishLookupResults .dish-program-rate').length,0);assert.equal(ui.win.location.href,route);
  }finally{ui.close();}
