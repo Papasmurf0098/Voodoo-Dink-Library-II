@@ -1,0 +1,130 @@
+{
+  "checkedAt": "2026-12-26",
+  "source": "Two firsthand Men's Journal reviews (author's own tasting, not producer interview or related bottles), one identified Breaking Bourbon single barrel, one TAG exact judged result, and one independent Liquor.com panel.",
+  "scope": "Separate samples only. Explicitly exclude flavor variants, Barrel Proof, Rye, private selections, Crown Reserve/Black/Maple, and Proper Apple. Current venue bottle or strength, recipe and availability not verified. No source-derived ingredient or quality guarantees. Whiskey Wash Fine De Luxe review deferred because its own text calls it Reserve; do not attach to Deluxe. Tullamore 2025 Words of Whisky describes contrasting sample observations and is not combined with TAG.",
+  "baselineTotal": 176,
+  "added": 5,
+  "total": 181,
+  "samples": [
+    {
+      "id": "jack-daniels-old-no-7-tennessee-whiskey",
+      "name": "Jack Daniel's Old No. 7 Tennessee Whiskey",
+      "family": "Whiskey",
+      "sampleYear": null,
+      "dateLabel": "May 12, 2025 firsthand review · Old No. 7, 40%; sample day and batch unstated",
+      "checkedAt": "2026-12-26",
+      "sourceName": "Jonah Flicker / Men's Journal",
+      "sourceUrl": "https://www.mensjournal.com/drink/jack-daniels-old-no-7-review",
+      "rows": [
+        {
+          "stage": "Texture / palate",
+          "line": "Light, slightly oily texture; banana sweetness, dried fruit, toasted nuts and milk-chocolate impressions."
+        },
+        {
+          "stage": "Aroma",
+          "line": "Vanilla, maple and brown-sugar character."
+        },
+        {
+          "stage": "Finish",
+          "line": "Little perceived alcohol warmth in this sample."
+        }
+      ]
+    },
+    {
+      "id": "jack-daniels-single-barrel-select",
+      "name": "Jack Daniel's Single Barrel Select",
+      "family": "Whiskey",
+      "sampleYear": null,
+      "dateLabel": "October 24, 2025 review · 47% barrel 24-04154, barrel house 3-07, bottled May 2, 2024; producer-supplied review sample",
+      "checkedAt": "2026-12-26",
+      "sourceName": "Nick Beiter / Breaking Bourbon",
+      "sourceUrl": "https://www.breakingbourbon.com/review/jack-daniels-single-barrel-select-2025",
+      "rows": [
+        {
+          "stage": "Texture / palate",
+          "line": "Maple-like and caramelized sweetness turns to seasoned oak; fleeting banana, tobacco and graham cracker, with a warming medium body."
+        },
+        {
+          "stage": "Aroma",
+          "line": "Caramel, vanilla and banana with oak, white pepper and apricot."
+        },
+        {
+          "stage": "Finish",
+          "line": "Pepper and charred oak give way to custard-like vanilla, caramel and toasted marshmallow, then a more savory, dry close."
+        }
+      ]
+    },
+    {
+      "id": "crown-royal-deluxe",
+      "name": "Crown Royal Deluxe",
+      "family": "Whiskey",
+      "sampleYear": null,
+      "dateLabel": "January 10, 2025 article update · firsthand Fine De Luxe 40% reference; sample day and batch unstated",
+      "checkedAt": "2026-12-26",
+      "sourceName": "Jonah Flicker / Men's Journal",
+      "sourceUrl": "https://www.mensjournal.com/drink/crown-royal-canadian-whisky-review",
+      "rows": [
+        {
+          "stage": "Texture / palate",
+          "line": "Light, relatively thin mouthfeel; caramel and honey sweetness, soft vanilla and red-berry notes."
+        },
+        {
+          "stage": "Aroma",
+          "line": "Apple with brown sugar and vanilla."
+        },
+        {
+          "stage": "Finish",
+          "line": "Fades quickly with molasses and custard impressions."
+        }
+      ]
+    },
+    {
+      "id": "tullamore-dew-original",
+      "name": "Tullamore D.E.W. Original",
+      "family": "Whiskey",
+      "sampleYear": "2024",
+      "dateLabel": "2024 TAG results listing · Original Blended Irish Whiskey, 40%; sample day and batch unstated",
+      "checkedAt": "2026-12-26",
+      "sourceName": "TAG Global Spirits Awards",
+      "sourceUrl": "https://tagspiritsawards.com/result/tullamore-d-e-w-original-blended-irish-whiskey/",
+      "rows": [
+        {
+          "stage": "Texture / palate",
+          "line": "Toffee-led sweetness, maple, walnut and honey in a supple medium body."
+        },
+        {
+          "stage": "Aroma",
+          "line": "Custard-like vanilla and toffee, malt, black tea, cereal and dried fruit."
+        },
+        {
+          "stage": "Finish",
+          "line": "Crisp close."
+        }
+      ]
+    },
+    {
+      "id": "proper-no-twelve",
+      "name": "Proper No. Twelve",
+      "family": "Whiskey",
+      "sampleYear": null,
+      "dateLabel": "June 3, 2023 panel article update · original blended Irish whiskey, 40%; sample day and batch unstated",
+      "checkedAt": "2026-12-26",
+      "sourceName": "Liquor.com tasting panel",
+      "sourceUrl": "https://www.liquor.com/proper-number-twelve-irish-whiskey-review-5225018",
+      "rows": [
+        {
+          "stage": "Palate",
+          "line": "Apricot, green apple, honeyed caramel and pepper; drying."
+        },
+        {
+          "stage": "Aroma",
+          "line": "Sharp citrus candy, vanilla and grain."
+        },
+        {
+          "stage": "Finish",
+          "line": "Brief and hot, with caramel and a drying grip."
+        }
+      ]
+    }
+  ]
+}
