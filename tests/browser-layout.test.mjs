@@ -435,3 +435,9 @@ test('regular ordering option disclosure and source links use scaled wrapping 44
  const probe=readFileSync(new URL('./browser/layout-probe.mjs',import.meta.url),'utf8');
  assert.match(probe,/'\.dish-regular-options'/);
 });
+
+test('optional independent tasting dish scope uses a compact full-width scaled native selector',()=>{
+ const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+ assert.match(css,/\.reference-explore-scope\s*\{[^}]*min-width:\s*0[^}]*font-size:\s*\.875rem[^}]*overflow-wrap:\s*anywhere/);
+ assert.match(css,/\.reference-explore-scope select\s*\{[^}]*width:\s*100%[^}]*min-width:\s*0[^}]*max-width:\s*100%[^}]*min-height:\s*44px[^}]*font:\s*inherit/);
+});
