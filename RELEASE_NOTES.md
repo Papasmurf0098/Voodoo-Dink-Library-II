@@ -2,6 +2,10 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 712–716:** five separately scoped bourbon reviews (Blanton’s Gold Barrel 118, Baker’s single barrel serial 000185706, Henry McKenna barrel 16219, Elijah Craig H-40, E.H. Taylor Batch 14); 217→222 references. Exact named samples, not observed venue bottles; published review dates distinguished from unstated tasting day. All five reviews disclose company-provided samples. CI/Pages pending.
+
+**Candidate 711:** in seven practice modes, answer content and relevant qualifications precede the single Next/Review/Inspect action group; optional source links remain after. Two-dish practice shows both exact reasons and cautions before the actions with separately named dish evidence afterward. No catalog, checkpoint format or source content changes. CI and deployment pending.
+
 | Verified revision | Improvements | CI tests / checked public paths |
 |---|---|---|
 | [710](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/194) | Five precise agave tasting samples; independent reference count 217. | 1102 / 91 |

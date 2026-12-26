@@ -8,6 +8,14 @@
 - 360 stored / 359 distinct beverage profiles, all reviewed individually (265 spirits); 67 listed / 70 stored dishes, 838 active editorial pairing suggestions, 65/67 listed dishes with reviewed nonalcoholic suggestions, 25 original training sheets / 237 exact lines. 217 independent references (96 Whiskey, 81 Spirit, 30 Wine, 10 Beer); 200 aroma, 213 palate/texture, 185 finish. The five latest samples are precise Herradura Blanco, Reposado and Añejo, Siete Leguas Reposado and Avión Reserva 44. All prior 201 objects and both catalog copies plus food bytes remained exact in the last five batches.
 - Explicitly separate actual deployment from a proposed change. This documentation checkpoint archives the exact prior five active docs and updates status; it is not a new runtime feature.
 
+## Candidate 712–716
+
+Five sourced historic/dated bourbon samples, every prior 217 independent reference object unchanged, 222 proposed total. [Evidence ledger](audits/independent-bourbon-712-2026-12-26.json). Exact query roster additions manually pinned for cinnamon. Catalog and food unchanged; CI/Pages pending.
+
+## Candidate 711
+
+Seven existing practice modes now show recall material before the single advance group and source links afterward. Two-dish source sections are explicitly labelled, both original reasons and shared/individual cautions retained. Tests pin DOM order, exact source links and inspection return, not physical-device performance. CI and Pages pending.
+
 ## Guardrails
 
 Static GitHub Pages, offline/local storage and Saved backup compatibility, stable IDs and sourceRecord provenance, byte-identical `data/drinks.json` and `drinks.json`. Original menu/training content, producer reference and independent sample evidence must stay separate; none independently proves current venue stock, ABV, pour, live availability, recipe or allergy clearance. Do not invent recipes, tasting notes, serving/strength or pairings. Do not regenerate from the legacy parser. Do not repeat the completed full drink audit.
