@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 444;
+const APP_REVISION = 449;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -1148,6 +1148,17 @@ function handleClick(event) {
       state.strengthScope='unconfirmed';state.visible=PAGE_STEP;
       syncUrl();renderAll();focusSearchResults();
     }
+  } else if (action === 'dish-menu-nonalcoholic') {
+    const detail=document.querySelector('#selectedDish');
+    if(!state.selectedId&&!studyRound&&!state.foodUnavailable&&!state.pendingDish&&!detail.hidden&&
+      detail.contains(actionTarget)&&actionTarget.dataset.dish===state.dish&&dishNonalcoholicCount(state.dish)>0){
+      // Explicitly widen the drink selection; retain the exact selected dish.
+      // Commit pending words to the previous history entry, not the new filter.
+      settlePendingSearch();
+      Object.assign(state,FILTER_DEFAULTS,{dish:state.dish,dishLegacy:state.dishLegacy,scope:'all',savedGroup:'',pendingDish:'',menu:'listed',strengthScope:'menu-nonalcoholic',visible:PAGE_STEP});
+      const changed=location.pathname+location.search!==routeUrl(location.pathname,state);
+      syncUrl({push:changed});renderAll();focusSearchResults();
+    }
   } else if (action === 'browse-dish-all') {
     if (state.dish && !state.foodUnavailable) {
       cancelSearch();
@@ -1745,7 +1756,7 @@ function renderLibrary() {
   const dish = state.food.find((item) => item.id === state.dish);
   const dishDetail = document.querySelector('#selectedDish');
   dishDetail.hidden = !dish;
-  const dishDetailMarkup = dish ? `<strong>${escapeHtml(dish.name)}</strong>${legacyDishNotice(dish)}<p>${escapeHtml(dish.components)}</p><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · Menu checked ${escapeHtml(dish.checkedAt)} · ${dishSuggestionCount(dish.id)} in full library</small>${dishMenuContextMarkup(dish)}${dishServiceEvidenceMarkup(dish,{selected:true})}${dishMenuLinksMarkup(dish)}` : '';
+  const dishDetailMarkup = dish ? `<strong>${escapeHtml(dish.name)}</strong>${legacyDishNotice(dish)}<p>${escapeHtml(dish.components)}</p><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · Menu checked ${escapeHtml(dish.checkedAt)} · ${dishSuggestionCount(dish.id)} in full library</small>${dishNonalcoholicMarkup(dish)}${dishMenuContextMarkup(dish)}${dishServiceEvidenceMarkup(dish,{selected:true})}${dishMenuLinksMarkup(dish)}` : '';
   // Ordinary query/family changes must not close a source disclosure or
   // destroy its focused link while the exact selected dish is unchanged.
   if(renderedDishDetailMarkup!==dishDetailMarkup){
@@ -2823,6 +2834,15 @@ function dishServiceEvidenceMarkup(dish,{selected=false}={}) {
       return `<li><h4${selected?' tabindex="-1" aria-describedby="selected-dish-service-scope"':''}>${escapeHtml(note.label)}</h4>${note.aliases?.length?`<small>Recorded program: ${escapeHtml(note.aliases.join(" · "))}</small>`:""}<p>${escapeHtml(note.detail)}</p><small>Source checked ${escapeHtml(note.checkedAt)}</small>${url?`<a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Read source for ${escapeAttribute(note.label)} (opens in a new tab)">Read source ↗</a>`:''}</li>`;
     }).join('')}</ul>
   </details>`;
+}
+function dishNonalcoholicCount(id) {
+  return state.entries.filter(entry=>!entry.duplicateOf&&entry.menu?.status==='listed'&&
+    strengthScope(entry.strength)==='menu-nonalcoholic'&&entry.pairings?.restaurant?.some(pair=>pair.dishId===id)).length;
+}
+function dishNonalcoholicMarkup(dish) {
+  if(dish.status!=='listed'||state.foodUnavailable)return '';
+  const count=dishNonalcoholicCount(dish.id);
+  return count?`<button type="button" class="text-button dish-nonalcoholic-action" data-action="dish-menu-nonalcoholic" data-dish="${escapeAttribute(dish.id)}">Show ${count} menu-listed non-alcoholic option${count===1?'':'s'} · clear other drink filters</button>`:'';
 }
 function dishSuggestionCount(id) {
   const count = facets.dishCounts.get(id) || 0;

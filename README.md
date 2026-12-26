@@ -2,11 +2,11 @@
 
 [Open the live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · iPhone-first, static GitHub Pages · serves locally after the initial verified cache.
 
-A tasting and service reference for Voodoo Bayou, Palm Beach Gardens. 360 stored beverage records (359 distinct profiles), 67 active menu dishes, 817 editorial drink/dish suggestions, and 25 readable original training sheets containing 237 exact transcribed source lines. Menu listings and producer references are educational records, not confirmation of current stock, actual pours, recipes, vintages, or allergy status.
+A tasting and service reference for Voodoo Bayou, Palm Beach Gardens. 360 stored beverage records (359 distinct profiles), 67 active menu dishes, 833 editorial drink/dish suggestions, and 25 readable original training sheets containing 237 exact transcribed source lines. Menu listings and producer references are educational records, not confirmation of current stock, actual pours, recipes, vintages, or allergy status.
 
 ## Current release
 
-439 rounds live and verified, including 156 independent tasting references, 67 active menu dishes, 817 reviewed drink/dish relationships and 25 original training pages. 920 tests in both New York and UTC and CI; see [verified handoff](NEXT_SESSION.md). Verified 430–434 adds optional source-backed two-dish pairing practice from the existing table selection, preserving single-dish practice and independent pause/recovery. 439 reduces exact repeated two-dish cautions without hiding any distinct warning. Candidate 440–444 adds sixteen source-scoped nonalcoholic pairing suggestions to sixteen previously uncovered dishes (44→60 of 67); 833 reviewed relationships after deployment. Independent coverage: Beer 10 of 13, Wine 30 of 36.
+444 rounds live and verified, including 156 independent tasting references, 67 active menu dishes, 833 reviewed drink/dish relationships and 25 original training pages. 923 tests in both New York and UTC and CI; see [verified handoff](NEXT_SESSION.md). Verified 430–434 adds optional source-backed two-dish pairing practice from the existing table selection, preserving single-dish practice and independent pause/recovery. 439 reduces exact repeated two-dish cautions without hiding any distinct warning. Verified 440–444 adds sixteen source-scoped nonalcoholic pairing suggestions to sixteen previously uncovered dishes (44→60 of 67); 833 reviewed relationships. Candidate 445–449 adds one-tap lookup of those nonalcoholic options. Independent coverage: Beer 10 of 13, Wine 30 of 36.
 
 ## Find, compare and study
 
