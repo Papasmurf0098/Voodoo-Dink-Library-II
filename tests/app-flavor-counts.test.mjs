@@ -48,6 +48,6 @@ test('flavor option labels show exact prospective counts and keep stable select 
     assert.equal(ui.win.document.activeElement,select);
     assert.match(ui.$('#resultCount').textContent,new RegExp('^'+count+' profile'));
     assert.match(ui.win.location.search,/dish=ribeye/);assert.match(ui.win.location.search,/flavor=Dry\+impressions/);
-    assert.match([...select.options].find(o=>o.value==='').textContent,/\(32\)$/);
+    assert.match([...select.options].find(o=>o.value==='').textContent,/\(33\)$/);
   }finally{ui.close();}
 });

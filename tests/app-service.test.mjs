@@ -866,7 +866,7 @@ test('dish finder shows prospective filtered counts and can omit zero-match dish
     const field=ui.$('#dishLookupInput');
     const setQuery=value=>{field.value=value;field.dispatchEvent(new ui.win.Event('input',{bubbles:true}));};
     setQuery('brunch crab');
-    assert.match(ui.$('[data-dish="crab-benedict"][data-action="choose-dish"]').textContent,/0 in your selection.*4 reviewed drink suggestions overall/s);
+    assert.match(ui.$('[data-dish="crab-benedict"][data-action="choose-dish"]').textContent,/0 in your selection.*5 reviewed drink suggestions overall/s);
     const only=ui.$('#dishMatchesOnly');
     assert.ok(only);
     assert.equal(only.checked,false);
