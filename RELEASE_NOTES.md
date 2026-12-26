@@ -1,12 +1,24 @@
 # Voodoo Drink Library II · release notes
 
-## Candidate 395–399 · five separately reported beer samples
+## Candidate 400–404 · five additional independently reported wine reference samples
+
+400: 2026 London Wine Competition exact non-vintage Opera Prima Brut entry adds floral aroma, apple and soft bubbles, brisk dry close. Silver Oak 2022 Alexander Valley reviewed mid-2026 at release (Napa Wine Project) adds red fruit and gravelly tannin, tobacco/sage/bay finish; no other vintage/region transfer.
+
+401: Mannequin exact 2023 California wine, Owen Bargreen Sep 23 2025 individual review of palate only, pear/brioche/honeydew and smooth richness. The Seeker 2020 Vin de France Wine Enthusiast Nov 1 2022 blind review gives explicit separate nose and plum/cherry tannin palate, finish unstated. No off-source claims.
+
+402: Barone Fini exact Valdadige DOC August 28 2025 Marnie Old 12.5% reference, vintage/tasting date unprinted; Asian pear/Fuji apple and mineral palate. Venue appellation remains unconfirmed. Sterling's prior blind reviews not counted twice; Eric Louis Sancerre review not substituted for Vin de France.
+
+403: 151→156 independent reviews; Wine25→30; aroma142/palate155/finish129. All 151 existing objects identical to corrected 399 main, four data files byte-exact. Recorded egg dish Additional finish intersection adds Opera Prima only; original pairings unchanged. Existing additive 151-cohort exact recovery plus 146/legacy preserved.
+
+404: three initial red→green; 12 focused source/roster/prior wine tests and 3 cohort tests pass, 19 rebased focused tests pass including corrected beer regressions. Runtime 2a7e33836ff65d559c39235f, hashes44. Full NY/UTC, CI and Pages actual browser still pending. Ledger audits/independent-wine-2026-12-25-final-five.json. Plan docs/superpowers/plans/2026-12-25-independent-wine-evidence.md.
+
+## Verified 395–399 · five separately reported beer samples
 
 395: La Fin du Monde exact judge review (2019, updated 2025, 9% reference) adds full texture, fruit and malt with lengthy peppery/herbal bitterness. Golden Monkey panel (2015 issue, page labels 2020, 9.5% reference not 9% venue menu) adds caramelized malt/citrus and long bitterness, does not turn panel's absent dry finish into a claim.
 396: Hop Gun IPA panel (2016 issue, page says 2020, 7% reference) distinguishes light/thin texture from fruit, pine/honey/plum aroma. Floridian bottled 2016 individual reviewer (5.2%) reports bread-to-banana/citrus palate and smooth medium body; neither independently establishes a finish. Their current producer descriptions remain separate.
 397: AndyGator judge review (2015, updated 2025, 8% reference) adds malt aroma and distinct bread/graham/honey palate and clean full-textured finish. No ingredient or actual pour claims; Stella, Single in Havana and Spearfish deferred.
 398: exact stage roster, queries and historical practice cohorts 146→151; all 146 original objects unchanged; Beer5→10, aroma139, palate/texture150, finish127; five new Beer IDs only. Both drink catalog files, food and flavor audit unchanged.
-399: three red→green to reproduce missing references and stage lookup; eight focused tests pass including historical beer cohort, exact roster, DOM UI simulation, and source link; exact legacy and 146-cohort recovery 2/2. Audit ledger audits/independent-beer-2026-12-25.json; runtime e14a3aa94a119b4158c60e2a hashes44. Initial full NY exposed two failures: weight/body alias divergence from the new Golden Monkey adjective and obsolete fixed Beer prospective count. Source-faithful wording “a little heavy on the tongue” avoids treating it as an explicit body category; debounce test now expects ten exact reviews and unchanged one-result filter. Both focused regressions pass. Restart full NY/UTC, CI and Pages/browser pending. Plan docs/superpowers/plans/2026-12-25-independent-beer-evidence.md.
+399: three red→green to reproduce missing references and stage lookup; eight focused tests pass including historical beer cohort, exact roster, DOM UI simulation, and source link; exact legacy and 146-cohort recovery 2/2. Audit ledger audits/independent-beer-2026-12-25.json; runtime e14a3aa94a119b4158c60e2a hashes44. Initial full NY exposed two failures: weight/body alias divergence from the new Golden Monkey adjective and obsolete fixed Beer prospective count. Source-faithful wording “a little heavy on the tongue” avoids treating it as an explicit body category; debounce test now expects ten exact reviews and unchanged one-result filter. Both focused regressions pass. Fresh corrected NY/UTC876/876 and CI51867493587 Node22/24 green. [PR133](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/133) exact tree c9ddda8ba2e3d36d9861bf92e307c4e686af2a65 merged b3bede158d7b38426919e9a30cf600524bbe8fc6. Pages51868532473 all3 /30 exact assets; Chrome320×568 root32 Beer additional10, finish5, pepper result La Fin du Monde focused exact 2019/2025 date scope, 9% reference and finish first, zero measured overflow/effective short targets. Plan docs/superpowers/plans/2026-12-25-independent-beer-evidence.md.
 
 ## Verified 390–394 · source-aware recipe comparison navigation
 
