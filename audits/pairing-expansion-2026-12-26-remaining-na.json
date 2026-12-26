@@ -1,0 +1,119 @@
+{
+  "checkedAt": "2026-12-26",
+  "scope": "Conditional editorial suggestion based on cited product and listed dish; this is not a tested pairing, venue endorsement, current availability confirmation or dietary guarantee. Preparation and personal preferences matter; the beverage designation does not establish whether the dish contains alcohol.",
+  "foodLocationUrl": "https://voodoobayou.com/palmbeachgardens/",
+  "foodMenuUrl": "https://voodoobayou.com/menu/",
+  "baselinePairings": 833,
+  "addedPairings": 5,
+  "activePairings": 838,
+  "nonalcoholicDishCoverageBefore": 60,
+  "nonalcoholicDishCoverageAfter": 65,
+  "priorStaleAuditAggregate": 817,
+  "additions": [
+    {
+      "drinkId": "aqua-panna",
+      "before": null,
+      "pair": {
+        "dishId": "mushroom",
+        "name": "Mushroom “Bolognese”",
+        "reason": "Still mineral water leaves room for the earthy mushroom, herbs and savory Grana Padano without adding sweet or fruity flavors.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-26",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.acquapanna.com/us/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/32466920/",
+          "drinkFacts": "Producer identifies still natural spring water with balanced flavor. Low-interference contrast is an editorial application; Spence 2020 reviews perceptual pairing heuristics.",
+          "dishFacts": "Mushroom Bolognese lists pasta, Grana Padano and herbs; the menu notes an optional modification removing cheese and herb butter. No dietary inference.",
+          "scope": "Conditional editorial suggestion based on cited product and listed dish; this is not a tested pairing, venue endorsement, current availability confirmation or dietary guarantee. Preparation and personal preferences matter; the beverage designation does not establish whether the dish contains alcohol."
+        }
+      }
+    },
+    {
+      "drinkId": "san-pellegrino",
+      "before": null,
+      "pair": {
+        "dishId": "steak-eggs",
+        "name": "Wood-Fired Steak & Eggs",
+        "reason": "Gentle bubbles and a mineral, lightly acidic impression contrast savory sirloin, eggs and potatoes without sweet flavors. Bourbon au jus is listed; confirm dish suitability separately.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-26",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/32466920/",
+          "drinkFacts": "Producer describes its sparkling mineral water with carbon dioxide, acidity, gentle bubbles and mineral character. No claim that carbonation changes alcohol or heat.",
+          "dishFacts": "Wood-Fired Steak & Eggs lists blackened sirloin, two eggs, breakfast potatoes and bourbon au jus.",
+          "scope": "Conditional editorial suggestion based on cited product and listed dish; this is not a tested pairing, venue endorsement, current availability confirmation or dietary guarantee. Preparation and personal preferences matter; the beverage designation does not establish whether the dish contains alcohol."
+        }
+      }
+    },
+    {
+      "drinkId": "blackberry-lemonade",
+      "before": null,
+      "pair": {
+        "dishId": "corn-ribs",
+        "name": "Corn Ribs",
+        "reason": "Blackberry gives a fruit-led contrast to the corn, Parmesan and blackening, with rosemary adding an herbal accent. The lemon and cane vinegar aioli may make the combination quite tart.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-26",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://voodoobayou.com/menu/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/32466920/",
+          "drinkFacts": "The non-alcoholic menu lists blackberry, lemon and torched rosemary; no proportions or finished acidity measured.",
+          "dishFacts": "Corn ribs list cane vinegar aioli, Parmesan and blackening. The seasoning composition and heat level are not specified.",
+          "scope": "Conditional editorial suggestion based on cited product and listed dish; this is not a tested pairing, venue endorsement, current availability confirmation or dietary guarantee. Preparation and personal preferences matter; the beverage designation does not establish whether the dish contains alcohol."
+        }
+      }
+    },
+    {
+      "drinkId": "vicki-vallencourt",
+      "before": null,
+      "pair": {
+        "dishId": "voodoo-krewe-snapper",
+        "name": "Voodoo Krewe Snapper",
+        "reason": "Lemon and strawberry give a bright fruit contrast to savory Creole sauce and crawfish-cornbread stuffing; the honey sweetness may be stronger than the snapper itself.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-26",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://voodoobayou.com/menu/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/32466920/",
+          "drinkFacts": "The menu mocktail names strawberry, lemon and honey. No other components, measurements or claims about the finished sweetness.",
+          "dishFacts": "The listed snapper comes with Creole sauce, braised green beans and crawfish-cornbread stuffing.",
+          "scope": "Conditional editorial suggestion based on cited product and listed dish; this is not a tested pairing, venue endorsement, current availability confirmation or dietary guarantee. Preparation and personal preferences matter; the beverage designation does not establish whether the dish contains alcohol."
+        }
+      }
+    },
+    {
+      "drinkId": "abita-root-beer",
+      "before": null,
+      "pair": {
+        "dishId": "thursday-prime-rib",
+        "name": "House-Smoked Angus Prime Rib",
+        "reason": "A creamy, cane-sugar-sweet root beer provides a bold sweet contrast to the house-smoked beef. Choose it for guests who enjoy sweet sodas; the sweetness may compete with the smoke.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-26",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://abita.com/brew/root-beer/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/32466920/",
+          "drinkFacts": "Producer describes cane-sugar sweetened root beer with rich creamy character. No inferred additional flavorings or dietary claims.",
+          "dishFacts": "The Thursday special lists 12 oz house-smoked Angus prime rib; accompaniments and seasonings are not specified.",
+          "scope": "Conditional editorial suggestion based on cited product and listed dish; this is not a tested pairing, venue endorsement, current availability confirmation or dietary guarantee. Preparation and personal preferences matter; the beverage designation does not establish whether the dish contains alcohol."
+        }
+      }
+    }
+  ]
+}

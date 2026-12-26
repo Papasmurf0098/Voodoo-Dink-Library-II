@@ -4,8 +4,8 @@
 |---|---|
 | Catalog | 359 distinct / 360 stored; all individually reviewed, including 265 spirits. |
 | NA evidence-gap recovery | Candidate665 explicitly handles 7/67 listed dishes with no reviewed non-alcoholic match and permits separate general menu browse, without adding or claiming a match. |
-| Food | 67 listed /70 stored; 833 reviewed editorial relationships;60/67 with listed nonalcoholic suggestion. |
-| Independent reviews | 201 candidate (85 Whiskey/76 Spirit/30 Wine/10 Beer), stages187 aroma/199 palate-texture/173 finish;196 verified through650. |
+| Food | 67 listed /70 stored; 838 candidate editorial relationships (833 verified through660);65/67 candidate (60/67 verified) with listed nonalcoholic suggestion. |
+| Independent reviews | 201 verified (85 Whiskey/76 Spirit/30 Wine/10 Beer), stages187 aroma/199 palate-texture/173 finish. |
 | Original builds | 25 exact training sheets /237 recorded lines. |
 | Regular food prices | 53/53 lunch/dinner dishes106 placements,10/11 Brunch mains10 placements; Watermelon Salad intentionally unpriced as side choice. |
 | Optional drink scan | 4 regular cocktail sections, 5 explicit beverage families25 prices, Brunch7 profiles9 rates. Distinct source/units, no default card price. |
@@ -14,6 +14,7 @@
 | Focused training practice | Verified650 one field per explicit training corpus selection, four independent same-tab slots plus unchanged full build. Source guard, exact PDF and inspection return tested; no claim of actual learning performance. |
 | Training field navigation | Verified645 simulated320×568/root32 exact presentation y4594.52→149.52; reciprocal return y148.95. No measured overflow/effective short targets. |
 | Weekday lookup | Actual Saturday Brunch11 dishes/show8 initially, main359 unchanged. Date logic tested in NY timezone incl stale-midnight action; not current availability. |
+| 660 release | Full CI1066/1066 both timezones;87 exact published files. Actual simulated320×568/root32 search and source verified. |
 | 650 release | CI1060/1060 each NY and UTC;86 exact published paths; actual focused practice at root32,320×568, no measured layout issues. |
 | 635 release | CI1052/1052 each actual NY and UTC;44 asset hashes,80 exact published files, Chrome320×568/root32 no measured layout issues/effective short targets. Local full UTC1051/1052 due inherited 20ms Back assertion; delayed real history reproduces before wait, corrected targeted3/3. |
 | Backup/privacy | Local Saved data and archive/merge compatibility retained; no external services/telemetry. |

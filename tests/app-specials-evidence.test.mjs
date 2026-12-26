@@ -18,7 +18,7 @@ test('Thursday prime rib is a distinct sourced dine-in special, not a meal-menu 
  assert.deepEqual(searchDishes(food,'daily specials').map(e=>e.id),['thursday-prime-rib']);
  assert.deepEqual(searchDishes(food,'prime rib','Lunch').map(e=>e.id),['prime-rib-po-boy']);
  assert.deepEqual(searchDishes(food,'prime rib','Dinner').map(e=>e.id),['prime-rib-po-boy']);
- assert.deepEqual(normalizeCatalog(read('data/drinks.json')).filter(e=>e.pairings.restaurant.some(p=>p.dishId===d.id)).map(e=>e.id).sort(),['caymus','darioush','martin-ray','mise-en-place','silver-oak']);
+ assert.deepEqual(normalizeCatalog(read('data/drinks.json')).filter(e=>e.pairings.restaurant.some(p=>p.dishId===d.id)).map(e=>e.id).sort(),['abita-root-beer','caymus','darioush','martin-ray','mise-en-place','silver-oak']);
  assert.equal(d.serviceEvidence[0].sourceUrl,pdf+'#page=2');
 });
 test('dated special service evidence never changes regular oyster components or independently assigns a pork marker',()=>{
