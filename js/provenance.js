@@ -3718,23 +3718,23 @@ const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
   "bakers-7-year-single-barrel-bourbon": {
     "family": "Whiskey",
     "name": "Baker's 7 Year Single Barrel Bourbon",
-    "sampleYear": "2020",
-    "dateLabel": "2020-10-20 review · 8 years 6 months, 107 proof; barreled January 2011, warehouse CL-D, serial 000185706; tasting day unstated",
+    "sampleYear": null,
+    "dateLabel": "December 13 review (year and tasting day unstated) · 8 years 11 months, 107 proof; barreled February 2014, warehouse CL-X, floor 4 rack 52, serial 000135096",
     "checkedAt": "2026-12-26",
-    "sourceName": "Jordan Moskal / Breaking Bourbon (company-provided review sample)",
-    "sourceUrl": "https://breakingbourbon.com/review/bakers-bourbon-7-year-single-barrel",
+    "sourceName": "Harry Casazza / Bourbon Awareness",
+    "sourceUrl": "https://www.bourbonaware.com/blog-2-1/bakers-bourbon-7-year-single-barrel-reviewtasting-notes",
     "rows": [
       {
         "stage": "Palate",
-        "line": "Caramel with a burnt edge, vanilla and green peppercorn, followed by rye spice and a little syrupy sweetness."
+        "line": "A moderately thick sip with caramel, cinnamon, butterscotch and toffee; dry nuts, a trace of oak and cherry sweetness."
       },
       {
         "stage": "Aroma",
-        "line": "Dominant nut aroma with baking spice, caramel and vanilla underneath."
+        "line": "Browned butter, baking spice, cinnamon and peanut brittle, backed by oak and faint char, orange and cherry."
       },
       {
         "stage": "Finish",
-        "line": "Medium-length close of nuts, dry oak and a brief vanilla note; warming heat."
+        "line": "Warming, medium-length finish with nuts, brown sugar, cinnamon-coated pecans, aged oak and a little tobacco."
       }
     ]
   },

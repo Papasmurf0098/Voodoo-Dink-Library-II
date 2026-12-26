@@ -10,7 +10,7 @@
 
 ## Candidate 712–716
 
-Five sourced historic/dated bourbon samples, every prior 217 independent reference object unchanged, 222 proposed total. [Evidence ledger](audits/independent-bourbon-712-2026-12-26.json). Exact query roster additions manually pinned for cinnamon. Catalog and food unchanged; CI/Pages pending.
+Five sourced historic/dated bourbon samples, every prior 217 independent reference object unchanged, 222 total. 717 corrects Baker’s exact duplicated primary-source URL alias to Bourbon Awareness CL-X serial 000135096; publication year and tasting day unknown. Four other samples unchanged. [Evidence ledger](audits/independent-bourbon-712-2026-12-26.json). Exact query roster additions manually pinned for cinnamon. Catalog and food unchanged; CI/Pages pending.
 
 ## Candidate 711
 
