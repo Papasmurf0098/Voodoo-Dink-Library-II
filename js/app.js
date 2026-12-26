@@ -6,7 +6,7 @@ import { partitionSources, accessStatusLabel, reviewStatusLabel, getIndependentT
 import { FILTER_DEFAULTS, readRoute, routeUrl, profileUrl, comparisonUrl, resolveDishRoute } from './route.js';
 import {
   FAMILY_ORDER,
-  BEVERAGE_MENU_SECTIONS, BEVERAGE_SERVICE_WINDOWS, BOURBON_BASH_GROUP_NOTE, DAILY_BEVERAGE_SPECIAL_CHECKED_AT, beverageMenuSectionFamily, beverageMenuSectionServiceCheckedAt, beverageMenuSectionCheckedAt, getBeverageMenuSections, getBeverageProgramContext,
+  BEVERAGE_MENU_SECTIONS, BEVERAGE_SERVICE_WINDOWS, HAPPY_HOUR_RATE_REFERENCE, BOURBON_BASH_GROUP_NOTE, DAILY_BEVERAGE_SPECIAL_CHECKED_AT, beverageMenuSectionFamily, beverageMenuSectionServiceCheckedAt, beverageMenuSectionCheckedAt, getBeverageMenuSections, getBeverageProgramContext,
   DEFAULT_SORT,
   FLAVOR_FILTERS,
   flavorMatchNotes,
@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 535;
+const APP_REVISION = 540;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -440,6 +440,7 @@ function renderShell() {
             <input id="dishLookupInput" type="search" class="select-control" placeholder="e.g. crab, sides, Wednesday" autocomplete="off" />
             <label for="dishServiceSelect">Menu service</label>
             <select id="dishServiceSelect" class="select-control"><option value="">Any service</option><optgroup label="Ordinary meal service">${DISH_SERVICES.map(service=>`<option value="${service}">${service}</option>`).join('')}</optgroup><optgroup label="Recorded menu specials">${Object.entries(DISH_PROGRAMS).map(([key,p])=>`<option value="${escapeAttribute(key)}">${escapeHtml(p.label)}</option>`).join('')}</optgroup></select>
+            ${happyHourRateMarkup('dishHappyHourRates')}
             <label class="switch-row"><input id="dishMatchesOnly" type="checkbox" /> <span>Only dishes with matching drinks</span></label>
             <p class="dish-lookup-note">Search dish names, ingredients or sections. Choose a recorded special to browse its listed dishes, or use Any service to search across special programs. Regular dish components may differ from a special. Selecting its match opens the dated note. Counts preserve other drink filters; not current availability or allergen verification.</p>
             <p id="dishLookupCount" role="status"></p>
@@ -527,7 +528,7 @@ function renderShell() {
             <label class="switch-row"><input id="additionalTastingOnly" type="checkbox" /> <span id="additionalTastingLabel">Additional tasting references</span></label>
           </div>
           <div class="filter-group"><label class="filter-label" for="menuSelect">Menu status</label><select id="menuSelect" class="select-control"><option value="">All records</option><option value="listed">Menu listed</option><option value="not-found">Not found on menu</option></select></div>
-          <div class="filter-group" id="menuSectionFilter"><label class="filter-label" for="menuSectionSelect">Menu section or special</label><select id="menuSectionSelect" class="select-control" aria-describedby="menuSectionScope"><option value="">Any menu section</option>${Object.entries(BEVERAGE_MENU_SECTIONS).map(([key,label])=>`<option value="${key}">${escapeHtml(label)}</option>`).join('')}</select><small id="menuSectionScope" class="menu-section-scope">Dated menu sections, not current hours or stock.</small></div>
+          <div class="filter-group" id="menuSectionFilter"><label class="filter-label" for="menuSectionSelect">Menu section or special</label><select id="menuSectionSelect" class="select-control" aria-describedby="menuSectionScope"><option value="">Any menu section</option>${Object.entries(BEVERAGE_MENU_SECTIONS).map(([key,label])=>`<option value="${key}">${escapeHtml(label)}</option>`).join('')}</select><small id="menuSectionScope" class="menu-section-scope">Dated menu sections, not current hours or stock.</small>${happyHourRateMarkup('beverageHappyHourRates')}</div>
           <div class="filter-group"><label class="filter-label" for="strengthScopeSelect">Strength evidence</label><select id="strengthScopeSelect" class="select-control" aria-describedby="strengthSearchHint"><option value="">Any evidence</option><optgroup label="Evidence type">${Object.entries(STRENGTH_SCOPES).filter(([key])=>!Object.hasOwn(REFERENCE_ABV_RANGES,key)).map(([key,label]) => `<option value="${key}">${escapeHtml(label)}</option>`).join('')}</optgroup><optgroup label="Numeric product reference ranges">${Object.entries(REFERENCE_ABV_RANGES).map(([key,label])=>`<option value="${key}">${escapeHtml(label)}</option>`).join('')}</optgroup></select><small id="strengthSearchHint" class="menu-section-scope">All text search also accepts 90–100 proof or under 40% ABV.</small></div>
           <div class="filter-group filter-group--density">
             <span class="filter-label">Density</span>
@@ -1794,6 +1795,7 @@ function renderLibrary() {
   const serviceWindow=BEVERAGE_SERVICE_WINDOWS[state.menuSection];
   const serviceText=serviceWindow?serviceWindow+' Checked '+beverageMenuSectionServiceCheckedAt(state.menuSection)+'; confirm current service.':'Dated menu sections, not current hours or stock.';
   if(menuSectionScope.textContent!==serviceText)menuSectionScope.textContent=serviceText;
+  updateHappyHourRateVisibility('beverageHappyHourRates',state.menuSection==='happy-hour');
   for(const option of select.options){
     const label=option.value?BEVERAGE_MENU_SECTIONS[option.value]:'Any menu section';
     const text=label+' ('+(navigationCounts.menuSections.get(option.value)||0)+')';
@@ -2964,11 +2966,25 @@ function updateDishLookupJump(){
     resultsJump.disabled=resultsJump.hidden||Boolean(searchTimer);
   }
 }
+// Reuse one dated source chart in the two existing Happy Hour lookups.
+// Opening it does not change the drink/dish selection or route.
+function happyHourRateMarkup(id){
+  const r=HAPPY_HOUR_RATE_REFERENCE;
+  return `<details id="${id}" class="happy-hour-rate-reference" hidden><summary>Published Happy Hour prices</summary><p>${escapeHtml(r.window)}</p><dl>${r.rows.map(([label,rate])=>`<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(rate)}</dd></div>`).join('')}</dl><p>${escapeHtml(r.exceptions)}</p><p class="happy-hour-rate-scope">Source checked ${escapeHtml(r.checkedAt)}. ${escapeHtml(r.scope)} <a href="${escapeAttribute(r.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated venue Happy Hour menu (opens in a new tab)">Menu source ↗</a></p></details>`;
+}
+function updateHappyHourRateVisibility(id,show){
+  const guide=document.querySelector('#'+id);
+  if(!guide)return;
+  guide.hidden=!show;
+  if(!show)guide.open=false;
+}
+
 function renderDishLookup() {
   if (state.foodUnavailable) return;
   const field = document.querySelector('#dishLookupInput');
   const only = document.querySelector('#dishMatchesOnly').checked;
   const service = document.querySelector('#dishServiceSelect');
+  updateHappyHourRateVisibility('dishHappyHourRates',['program:happy-hour','program:happy-hour-bar-bites','program:happy-hour-oysters','program:happy-hour-wings'].includes(service.value));
   const candidates=value=>searchDishes(state.food,field.value,value).filter(dish=>!only||selectionDishCounts.get(dish.id)>0);
   const prospective=candidates('');
   // Counts and result rows share the exact same helper, including isolated

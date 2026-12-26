@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-12-26",
+  "sourceUrl": "https://voodoobayou.com/menu/",
+  "scope": "Location-linked venue HTML Happy Hour section rechecked December 26. Dated category listings only, no exact venue POS, bottle, current service, eligibility, portion, or price guarantee. The four core category prices were also visually corroborated in the October 12 PDF during an independent December 26 research pass; current HTML is direct source for all displayed values.",
+  "window": "Bar only · Mon–Fri open–7 PM · Mon–Thu 10 PM–close.",
+  "rows": [
+    ["Featured spirits (mixers listed)", "$7.50 each"],
+    ["Named Happy Hour cocktails", "$8.50 each"],
+    ["Named Happy Hour Old Fashioneds", "$9.50 each"],
+    ["Standard bar bites", "$9.99"],
+    ["Draft beers", "$5"],
+    ["House wines", "$7"],
+    ["Bourbon and whiskey group", "Half off"]
+  ],
+  "exceptions": "Garden District Ceviche is listed separately at $12. Smoked wings: $1.30 listing, minimum order 3. Oysters: raw $1.55, wood-fired $2.30, fried $2.10 each; 4–7 PM, minimum order 3.",
+  "corroboratingPdf": "https://voodoobayou.com/wp-content/uploads/2026/10/VB-MENU-Happy-Hour-10.12.26.pdf#page=1",
+  "presentation": "One shared collapsed chart in existing Happy Hour dish program and cocktail menu section, no changes to exact group membership, source recipes, filters, profiles or pairings."
+}
