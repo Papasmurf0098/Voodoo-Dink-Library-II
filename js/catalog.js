@@ -60,6 +60,7 @@ export function getCocktailMenuSections(entry) {
 export const WINE_SPECIAL_CHECKED_AT='2026-12-25';
 const MONDAY_WINE_IDS=new Set(['beeker','meiomi','sterling-vintners','boneshaker','thomas-schmitt','fleurs-de-prairie','proverb','chalk-hill','barone-fini','opera-prima','moet-chandon']);
 export const DAILY_BEVERAGE_SPECIAL_CHECKED_AT='2026-12-25';
+const DAILY_BEVERAGE_RATE_CHECKED_AT='2026-12-26';
 export const BOURBON_BASH_GROUP_NOTE='Bourbon Bash Mondays: dine-in listing names all bourbons as a group; confirm bottle eligibility.';
 export const BEVERAGE_MENU_SECTIONS=Object.freeze({...COCKTAIL_MENU_SECTIONS,'monday-wines':'Monday wine special','bourbon-bash-monday':'Bourbon Bash Monday · named cocktail'});
 export const BEVERAGE_SERVICE_WINDOWS=Object.freeze({...COCKTAIL_SERVICE_WINDOWS,
@@ -90,7 +91,7 @@ export function getPublishedCocktailProgramRate(entry,section) {
     return {heading,rate:row[1],checkedAt:r.checkedAt,sourceUrl:r.sourceUrl,program:'Happy Hour',scope:'bar only'};
   }
   if(section==='bourbon-bash-monday'&&entry.id==='black-magic-lemonade'){
-    return {heading:'Bourbon Bash Mondays',rate:'$5',checkedAt:r.checkedAt,sourceUrl:r.sourceUrl,program:'Bourbon Bash Monday',scope:'dine-in only'};
+    return {heading:'Bourbon Bash Mondays',rate:'$5',checkedAt:DAILY_BEVERAGE_RATE_CHECKED_AT,sourceUrl:'https://voodoobayou.com/menu/',program:'Bourbon Bash Monday',scope:'dine-in only'};
   }
   return null;
 }
@@ -780,7 +781,39 @@ export function getPublishedDishHappyHourRate(dish,section){
   const r=HAPPY_HOUR_RATE_REFERENCE;
   const label=DISH_PROGRAMS[group].notes[0];
   if(!dish.serviceEvidence?.some(note=>note.label===label&&note.sourceUrl===r.sourceUrl))return null;
-  return {label,rate,detail,checkedAt:r.checkedAt,sourceUrl:r.sourceUrl,window:r.window};
+  return {label,rate,detail,checkedAt:r.checkedAt,sourceUrl:r.sourceUrl,noteSourceUrl:r.sourceUrl,window:r.window,program:"Happy Hour",programId:"happy-hour",scope:"bar only"};
+}
+
+// Distinct dine-in daily programs; never transfer Happy Hour conditions.
+const DAILY_DISH_SPECIAL_RATES=Object.freeze({
+  wings:['program:fat-tuesdays','Fat Tuesday wings special','$1.30 listing','Minimum order 3 wings.'],
+  'blackened-chicken-po-boy':['program:fat-tuesdays','Fat Tuesday po’ boy special','Half off Po’ Boys (group wording)','Group listing only; confirm offered choice, portion and final price.'],
+  'fried-oyster-po-boy':['program:fat-tuesdays','Fat Tuesday po’ boy special','Half off Po’ Boys (group wording)','Group listing only; confirm offered choice, portion and final price.'],
+  'prime-rib-po-boy':['program:fat-tuesdays','Fat Tuesday po’ boy special','Half off Po’ Boys (group wording)','Group listing only; confirm offered choice, portion and final price.'],
+  'shrimp-po-boy':['program:fat-tuesdays','Fat Tuesday po’ boy special','Half off Po’ Boys (group wording)','Group listing only; confirm offered choice, portion and final price.'],
+  'raw-oysters':['program:wild-oyster-wednesday','Wednesday oyster special','$1.55 each','Minimum order 3 of the same oyster option.'],
+  'wood-oysters':['program:wild-oyster-wednesday','Wednesday oyster special','$2.30 each','Minimum order 3 of the same oyster option; chili butter or Rockefeller.'],
+  'frenchmen-fried-oysters':['program:wild-oyster-wednesday','Wednesday oyster special','$2.10 each','Minimum order 3 of the same oyster option.'],
+  'oysters-rockefeller':['program:wild-oyster-wednesday','Wednesday oyster special','$2.30 each','Minimum order 3 of the same oyster option; wood-fired Rockefeller only, not standalone dish price.'],
+  'thursday-prime-rib':['program:prime-rib-thursday','Thursday special · October 12, 2026 PDF','$25','12 oz House-Smoked Angus Prime Rib; accompaniments not restated.'],
+  'cajun-tomahawk':['program:prime-rib-thursday','Thursday tomahawk special','$99','Cut size and accompaniments not restated.'],
+});
+const DAILY_DISH_RATE_CHECKED_AT='2026-12-26';
+const PRIME_RIB_NOTE_SOURCE='https://voodoobayou.com/wp-content/uploads/2026/10/VB-MENU-Happy-Hour-10.12.26.pdf#page=2';
+export function getPublishedDishDailyRate(dish,section) {
+  if(dish?.status!=='listed'||!Object.hasOwn(DAILY_DISH_SPECIAL_RATES,dish.id))return null;
+  const [group,label,rate,detail]=DAILY_DISH_SPECIAL_RATES[dish.id];
+  if(section!==group)return null;
+  const sourceUrl='https://voodoobayou.com/menu/';
+  const noteSourceUrl=dish.id==='thursday-prime-rib'?PRIME_RIB_NOTE_SOURCE:sourceUrl;
+  if(!dish.serviceEvidence?.some(n=>n.label===label&&n.sourceUrl===noteSourceUrl))return null;
+  if(dish.id==='thursday-prime-rib'&&dish.sourceUrl!==sourceUrl)return null;
+  return {label,rate,detail,checkedAt:DAILY_DISH_RATE_CHECKED_AT,sourceUrl,noteSourceUrl,
+    program:DISH_PROGRAMS[group].label,programId:group,scope:'dine-in only',groupOnly:label==='Fat Tuesday po’ boy special'};
+}
+export function getPublishedDishServiceRates(dish){
+  return [getPublishedDishHappyHourRate(dish,'program:happy-hour'),
+    ...['program:fat-tuesdays','program:wild-oyster-wednesday','program:prime-rib-thursday'].map(section=>getPublishedDishDailyRate(dish,section))].filter(Boolean);
 }
 
 // Dated exact menu relationship ledger: a plate mentioning a side does not

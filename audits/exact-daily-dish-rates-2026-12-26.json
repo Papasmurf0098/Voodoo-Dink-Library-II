@@ -1,0 +1,18 @@
+{
+  "checkedAt":"2026-12-26",
+  "sourceUrl":"https://voodoobayou.com/menu/",
+  "scope":"Direct HTML Daily Specials section, dine-in only. No ordinary price, current availability or promotion eligibility. Half-off po’ boys is group wording only, no absolute item price. Wednesday minimum three of same oyster option; no Happy Hour time transferred. Prime rib price from HTML separate from existing PDF note. Rockefeller wood-fired option only; no standalone price.",
+  "records":[
+    {"id":"wings","section":"program:fat-tuesdays","rate":"$1.30 listing","minimum":3},
+    {"id":"blackened-chicken-po-boy","section":"program:fat-tuesdays","rate":"Half off Po’ Boys (group wording)"},
+    {"id":"fried-oyster-po-boy","section":"program:fat-tuesdays","rate":"Half off Po’ Boys (group wording)"},
+    {"id":"prime-rib-po-boy","section":"program:fat-tuesdays","rate":"Half off Po’ Boys (group wording)"},
+    {"id":"shrimp-po-boy","section":"program:fat-tuesdays","rate":"Half off Po’ Boys (group wording)"},
+    {"id":"raw-oysters","section":"program:wild-oyster-wednesday","rate":"$1.55 each"},
+    {"id":"wood-oysters","section":"program:wild-oyster-wednesday","rate":"$2.30 each"},
+    {"id":"oysters-rockefeller","section":"program:wild-oyster-wednesday","rate":"$2.30 each","condition":"wood-fired Rockefeller option"},
+    {"id":"frenchmen-fried-oysters","section":"program:wild-oyster-wednesday","rate":"$2.10 each"},
+    {"id":"thursday-prime-rib","section":"program:prime-rib-thursday","rate":"$25","portion":"12 oz","previousPdf":"https://voodoobayou.com/wp-content/uploads/2026/10/VB-MENU-Happy-Hour-10.12.26.pdf#page=2"},
+    {"id":"cajun-tomahawk","section":"program:prime-rib-thursday","rate":"$99"}
+  ]
+}
