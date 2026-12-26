@@ -1,4 +1,4 @@
-// Independent reference expectations, reviewed snapshot through round 515.
+// Independent reference expectations, reviewed snapshot through round 525.
 // Update this explicit test-only roster when a source-backed reference is added.
 // Never import the production catalog or provenance to compute expected values.
 export const REFERENCE_ROSTER = Object.freeze([
@@ -9,6 +9,7 @@ export const REFERENCE_ROSTER = Object.freeze([
   ["abita-purple-haze","Beer","Aroma","Finish","Texture / palate"],
   ["abstract","Wine","Aroma","Finish","Texture / palate"],
   ["amaro-di-angostura","Spirit","Aroma","Finish","Texture / palate"],
+  ["amaro-montenegro","Spirit","Aroma","Finish","Palate"],
   ["amaro-nonino-quintessentia","Spirit","Aroma","Finish","Palate"],
   ["angels-envy-finished-rye","Whiskey","Aroma","Finish","Palate"],
   ["angels-envy-kentucky-straight-bourbon-finished-in-port-wine-barrels","Whiskey","Aroma","Finish","Texture / palate"],
@@ -42,6 +43,7 @@ export const REFERENCE_ROSTER = Object.freeze([
   ["chivas-regal-12-year","Whiskey","Aroma","Finish","Texture / palate"],
   ["chopin-potato-vodka","Spirit","Aroma","Finish","Texture / palate"],
   ["clase-azul-tequila-reposado","Spirit","Aroma","Finish","Palate"],
+  ["cointreau-lunique","Spirit","Aroma","Finish","Texture / palate"],
   ["colonel-eh-taylor-jr-single-barrel","Whiskey","Aroma","Recorded flavor context"],
   ["colonel-eh-taylor-jr-small-batch","Whiskey","Aroma","Finish","Palate"],
   ["compass-box-peat-monster","Whiskey","Aroma","Finish","Texture / palate"],
@@ -85,6 +87,7 @@ export const REFERENCE_ROSTER = Object.freeze([
   ["funky-buddha-hop-gun","Beer","Aroma","Texture / palate"],
   ["goslings-black-seal-rum","Spirit","Aroma","Finish","Palate"],
   ["grand-marnier-cordon-rouge","Spirit","Aroma","Finish","Texture / palate"],
+  ["gray-whale-gin","Spirit","Aroma","Finish","Texture / palate"],
   ["green-chartreuse","Spirit","Aroma","Finish","Palate"],
   ["green-spot","Whiskey","Aroma","Finish","Texture / palate"],
   ["grey-goose-vodka","Spirit","Aroma","Texture / palate"],
@@ -139,6 +142,7 @@ export const REFERENCE_ROSTER = Object.freeze([
   ["planteray-original-dark","Spirit","Aroma","Finish","Palate"],
   ["planteray-stiggins-fancy-pineapple","Spirit","Aroma","Palate"],
   ["plymouth-gin","Spirit","Palate"],
+  ["plymouth-sloe-gin","Spirit","Aroma","Finish","Palate"],
   ["proper-no-twelve","Whiskey","Aroma","Finish","Palate"],
   ["rabbit-hole-cavehill-bourbon","Whiskey","Aroma","Finish","Texture / palate"],
   ["redbreast-12-year","Whiskey","Aroma","Finish","Texture / palate"],
@@ -158,6 +162,7 @@ export const REFERENCE_ROSTER = Object.freeze([
   ["silver-oak","Wine","Aroma","Finish","Texture / palate"],
   ["sipsmith-london-dry-gin","Spirit","Aroma","Finish","Texture / palate"],
   ["skyy-vodka","Spirit","Aroma","Finish","Texture / palate"],
+  ["st-george-botanivore","Spirit","Aroma","Finish","Palate"],
   ["st-george-terroir-gin","Spirit","Aroma","Finish","Palate"],
   ["stgermain-elderflower-liqueur","Spirit","Aroma","Finish","Texture / palate"],
   ["stoli-vanil","Spirit","Aroma","Finish","Texture / palate"],
@@ -271,6 +276,7 @@ export const ADDITIVE_REFERENCE_WAVES=Object.freeze([
   [176,["jack-daniels-old-no-7-tennessee-whiskey","jack-daniels-single-barrel-select","crown-royal-deluxe","tullamore-dew-original","proper-no-twelve"]],
   [181,["angels-envy-finished-rye","knob-creek-rye","woodford-reserve-rye","basil-hayden-dark-rye","redemption-rye"]],
   [186,["angels-envy-kentucky-straight-bourbon-finished-in-port-wine-barrels","four-roses-bourbon-formerly-yellow-label","wl-weller-special-reserve","knob-creek-bourbon","michters-us1-small-batch-bourbon"]],
+  [191,["amaro-montenegro","cointreau-lunique","plymouth-sloe-gin","gray-whale-gin","st-george-botanivore"]],
 ]);
 export function referenceIdsAfterCount(count){
  const index=ADDITIVE_REFERENCE_WAVES.findIndex(([before])=>before===count);
