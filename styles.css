@@ -794,6 +794,10 @@ body { background-color: var(--obsidian); }
 .table-separate-nonalcoholic li { padding: 8px 0; border-top: 1px solid var(--line); font-size: .875rem; line-height: 1.45; overflow-wrap: anywhere; }
 .table-separate-nonalcoholic li p { margin: 4px 0; }
 .table-separate-nonalcoholic li small { display: block; color: var(--muted); font-size: .8125rem; overflow-wrap: anywhere; }
+#tablePairingResultsTitle { color: var(--gold); font-size: 1rem; line-height: 1.3; margin: 0; overflow-wrap: anywhere; scroll-margin-top: 24px; }
+.table-pairing-results-navigation { display: flex; align-items: center; flex-wrap: wrap; gap: .375rem; margin: .5rem 0; }
+.table-pairing-results-action { display: inline-flex; min-height: 44px; max-width: 100%; font-size: .875rem; text-align: left; white-space: normal; overflow-wrap: anywhere; }
+#tablePairingResultsJump { margin-top: .375rem; color: var(--gold); }
 .table-pairing-results { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: 8px; }
 .table-pairing-card { min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 10px; overflow-wrap: anywhere; }
 .table-pairing-card h3 { margin: 0 0 4px; font-size: 1rem; }
