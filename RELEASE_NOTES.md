@@ -1,6 +1,18 @@
 # Voodoo Drink Library II · release notes
 
-## Candidate 405–409 · comparison interruption recovery
+## Candidate 410–414 · clear page and offline-cache edition
+
+410: repeated real browser update-ready states demonstrated the need to identify the loaded page, not merely report that an update exists.
+
+411: unobtrusive numeric page revision in the existing footer and unavailable view, with release notes link; no implication of current deployment or verified storage.
+
+412: generated controlling service worker revision from the validated app literal, alongside existing exact-byte hash identity; check and repair report that revision and fingerprint.
+
+413: exact counts remain visible with older or malformed optional metadata; valid different edition is explicitly qualified and mismatch repair hidden in favor of closing all tabs and reopening. Current cache repair and controller-change guards retained.
+
+414: four initial UI regressions and worker missing revision red→green; five UI cases including unavailable catalog and worker check/repair metadata. Critique reproduced hidden fatal-state repair retaining focus; now moves focus to Try again (red→green). Full validation and live check pending. No new requests, data, storage, dependency or external service. Runtime aef31fe0e688c8f932d8b9ba, hashes44. Plan docs/superpowers/plans/2026-12-26-release-identity.md.
+
+## Verified 405–409 · comparison interruption recovery
 
 405: reproduced a real reload problem on live399 (app runtime identical through 404): immediately after exact original recipe comparison jump, Fortunate Son/Snake Oil source summary focused and open, profile scroll3475, summary y33px; immediate browser reload closed build and reset scroll to2592, summary y1032 offscreen and focus Library. Pagehide-only debounced checkpoint is too late for this browser.
 
@@ -10,7 +22,7 @@
 
 408: intentional native comparison disclosure checkpoints before reload; visibility hidden flushes pending scroll. A fast explicit action can happen before an old landing animation frame; skip that stale focus when a newer explicit checkpoint already owns current focus. Closed sources remain closed, no extra scroll history writes.
 
-409: four initial regression failures red→green plus hidden-scroll stale-landing race reproduced 2 writes and corrected to one. Nine focused recovery tests cover exact immediate history and fresh mount, cross-link and source focus, candidate/dish/clear, missing/closed sources, and coalescing. A malformed prior token object reproduced a focus exception, now explicitly type-guarded; nine final focused tests pass, including this case. Prior broad focused180/180 including old scrolling/share/compare workflows and first eight new tests. Full validation and actual post-deploy reload pending. Runtime6ea81238bbf713011889fbef hashes44. Plan docs/superpowers/plans/2026-12-26-comparison-recovery.md; all data unchanged.
+409: four initial regression failures red→green plus hidden-scroll stale-landing race reproduced 2 writes and corrected to one. Nine focused recovery tests cover exact immediate history and fresh mount, cross-link and source focus, candidate/dish/clear, missing/closed sources, and coalescing. A malformed prior token object reproduced a focus exception, now explicitly type-guarded; nine final focused tests pass, including this case. Prior broad focused180/180 including old scrolling/share/compare workflows and first eight new tests. Full NY/UTC889/889, CI51870237918 Node22/24, [PR135](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/135) exact tree c6b950dbb4f97c0880736ec3355c3ac0dff8b2ed merged cf7140bca43dc61c18b40dbaea464541c34177c2. Pages51871236237 all3 and 31 byte-exact files. Actual Chrome old worker reproduced issue until closed and reopened; current worker shared source jump and immediate reload both open and focused same source, scroll3475→3480, summary y33→144. Runtime6ea81238bbf713011889fbef hashes44. Plan docs/superpowers/plans/2026-12-26-comparison-recovery.md; all data unchanged.
 
 ## Verified 400–404 · five additional independently reported wine reference samples
 

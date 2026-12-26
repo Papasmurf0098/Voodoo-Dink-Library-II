@@ -432,6 +432,8 @@ test('offline status verifies exact cached core, menu and PDFs without fetching 
     await work;return JSON.parse(JSON.stringify(reply));
   }
   const good=await check();
+  assert.equal(good.revision,vm.runInContext('RELEASE_REVISION',context));
+  assert.equal(good.releaseId,vm.runInContext('RELEASE_ID',context));
   assert.equal(good.ok,true);assert.equal(good.coreVerified,required.length);assert.equal(good.coreTotal,required.length);
   assert.equal(good.foodVerified,true);assert.equal(good.pdfVerified,1);assert.equal(good.pdfTotal,25);
   stored.delete(scope+'styles.css');
@@ -528,6 +530,8 @@ test('explicit offline repair restores only missing or invalid core and menu byt
   assert.equal(requests.length,0);assert.equal(writes.length,0);
   const [first,second]=await Promise.all([run('voodoo:offline-repair'),run('voodoo:offline-repair')]);
   assert.equal(first.type,'voodoo:offline-repair-status');assert.equal(first.ok,true);
+  assert.equal(first.revision,vm.runInContext('RELEASE_REVISION',context));
+  assert.equal(first.releaseId,vm.runInContext('RELEASE_ID',context));
   assert.equal(first.coreVerified,required.length);assert.equal(first.foodVerified,true);assert.equal(first.pdfVerified,1);
   assert.deepEqual(first,second);
   assert.deepEqual(requests,[js,food]);

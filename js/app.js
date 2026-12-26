@@ -52,6 +52,8 @@ import {
   patchPreferences,
 } from './storage.js';
 
+// Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
+const APP_REVISION = 414;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -241,6 +243,7 @@ async function boot() {
       <section class="fatal-state">
         <span class="fatal-state__mark">V</span>
         <h1>Library unavailable</h1>
+        <p id="libraryRevision">Page revision ${APP_REVISION}</p>
         <p>The drink library could not be loaded. Check your connection and try again.</p>
         <button class="button button--primary" onclick="location.reload()">Try again</button>
         <button type="button" class="text-button" data-action="offline-repair" aria-describedby="offlineCheckStatus" hidden>Repair offline core &amp; menu</button>
@@ -563,7 +566,7 @@ function renderShell() {
         <section id="supplementalProductResults" class="supplemental-product-results" aria-label="Ingredient product note results" hidden></section>
         <section id="catalogDeck" class="catalog-deck" aria-label="Drink profiles"></section>
         <div id="loadMoreWrap" class="load-more-wrap"></div>
-        <footer class="library-footer"><span>Location-linked menu · item-level check dates</span><a href="RESEARCH_AUDIT.md">Menu scope</a><a href="https://voodoobayou.com/palmbeachgardens/" target="_blank" rel="noopener noreferrer">Palm Beach Gardens ↗</a><a href="ASSET_CREDITS.md">Photo credits</a><button type="button" class="text-button" data-action="offline-check" aria-describedby="offlineCheckStatus">Check offline files</button><button type="button" class="text-button" data-action="offline-repair" aria-describedby="offlineCheckStatus" hidden>Repair offline core &amp; menu</button><p id="offlineCheckStatus" role="status" hidden></p></footer>
+        <footer class="library-footer"><span id="libraryRevision">Page revision ${APP_REVISION}</span><a href="RELEASE_NOTES.md">Release notes</a><span>Location-linked menu · item-level check dates</span><a href="RESEARCH_AUDIT.md">Menu scope</a><a href="https://voodoobayou.com/palmbeachgardens/" target="_blank" rel="noopener noreferrer">Palm Beach Gardens ↗</a><a href="ASSET_CREDITS.md">Photo credits</a><button type="button" class="text-button" data-action="offline-check" aria-describedby="offlineCheckStatus">Check offline files</button><button type="button" class="text-button" data-action="offline-repair" aria-describedby="offlineCheckStatus" hidden>Repair offline core &amp; menu</button><p id="offlineCheckStatus" role="status" hidden></p></footer>
       </section>
     </main>
 
@@ -5528,7 +5531,7 @@ function checkOfflineFiles({repair=false}={}) {
   if(repairButton){repairButton.disabled=true;if(!repair)repairButton.hidden=true;}
   status.textContent=repair?'Repairing only unverified library core files and menu…':'Checking saved files on this device…';
   let done=false;
-  const finish=(text,{retryRepair=false}={})=>{
+  const finish=(text,{retryRepair=false,cacheMismatch=false}={})=>{
     if(done)return;
     done=true; clearTimeout(timer);
     channel.port1.onmessage=null;
@@ -5539,8 +5542,8 @@ function checkOfflineFiles({repair=false}={}) {
     if(repairButton){
       repairButton.disabled=false;
       const wasFocused=document.activeElement===repairButton || (repair&&document.activeElement===document.body);
-      repairButton.hidden=checkButton ? !retryRepair : false;
-      if(repairButton.hidden&&wasFocused)checkButton?.focus({preventScroll:true});
+      repairButton.hidden=cacheMismatch || (checkButton ? !retryRepair : false);
+      if(repairButton.hidden&&wasFocused)(checkButton||document.querySelector('.fatal-state .button--primary'))?.focus({preventScroll:true});
     }
   };
   const changed=()=>finish('Library changed. Check again to verify the current release.');
@@ -5555,9 +5558,13 @@ function checkOfflineFiles({repair=false}={}) {
       return;
     }
     const complete=data.coreVerified===data.coreTotal && data.foodVerified;
-    const result=`${complete?'Library core and menu verified':'Offline library not fully verified'} · ${data.coreVerified}/${data.coreTotal} core cache entries · food menu ${data.foodVerified?'verified':'not verified'} · ${data.pdfVerified}/${data.pdfTotal} original PDFs verified. Current release cache at time of check; browser storage may be cleared.`;
-    const guidance=complete ? (repair?' Reload when ready to use repaired files.':'') : ' Repair checks only core and menu; a connection or free device storage may be needed.';
-    finish(result+guidance,{retryRepair:!complete});
+    const usableRevision=Number.isSafeInteger(data.revision)&&data.revision>0&&typeof data.releaseId==='string'&&/^[a-f0-9]{24}$/.test(data.releaseId);
+    const cacheMismatch=usableRevision&&data.revision!==APP_REVISION;
+    const edition=usableRevision?`Offline cache revision ${data.revision} (build ${data.releaseId.slice(0,8)})`:'Offline cache revision not reported';
+    const summary=cacheMismatch ? (complete?'verified for that edition':'not fully verified for that edition') : (complete?'Library core and menu verified':'Offline library not fully verified');
+    const result=`${edition} · ${summary} · ${data.coreVerified}/${data.coreTotal} core cache entries · food menu ${data.foodVerified?'verified':'not verified'} · ${data.pdfVerified}/${data.pdfTotal} original PDFs verified. Controlling cache at time of check; browser storage may be cleared.`;
+    const guidance=cacheMismatch ? ` This is not page revision ${APP_REVISION}. Close all library tabs and reopen, then check again.` : complete ? (repair?' Reload when ready to use repaired files.':'') : ' Repair checks only core and menu; a connection or free device storage may be needed.';
+    finish(result+guidance,{retryRepair:!complete&&!cacheMismatch,cacheMismatch});
   };
   try {controller.postMessage({type:repair?'voodoo:offline-repair':'voodoo:offline-check'},[channel.port2]);}
   catch {finish('Offline files not verified. Reopen the library and check again.',{retryRepair:repair});}

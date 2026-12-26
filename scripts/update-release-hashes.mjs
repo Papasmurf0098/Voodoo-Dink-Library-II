@@ -10,6 +10,9 @@ const start = '// BEGIN GENERATED RELEASE';
 const end = '// END GENERATED RELEASE';
 const pattern = /\/\/ BEGIN GENERATED RELEASE[\s\S]*?\/\/ END GENERATED RELEASE/;
 if (!pattern.test(source)) throw Error('Missing generated release block');
+const revisionMatch = readFileSync(new URL('js/app.js',root),'utf8').match(/^const APP_REVISION = ([1-9][0-9]*);$/m);
+const revision = revisionMatch ? Number(revisionMatch[1]) : 0;
+if (!Number.isSafeInteger(revision) || revision <= 0) throw Error('Missing or invalid literal APP_REVISION');
 const required = source.match(/const REQUIRED = (\[[^;]+\]);/);
 if (!required) throw Error('Missing required asset array');
 const paths = JSON.parse(required[1].replaceAll("'",'"'));
@@ -17,7 +20,7 @@ const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const names = [...new Set([...paths, './data/food.json', ...Object.values(COCKTAIL_BUILD_SHEETS).map(sheet=>sheet.href)].map(path => path==='./'?'index.html':path.replace(/^\.\//,'')))].sort();
 const hashes = Object.fromEntries(names.map(path=>[path,hash(readFileSync(new URL(path,root)))]));
 const release = hash(source.replace(pattern,'// generated release') + JSON.stringify(hashes));
-const block = `${start}\nconst RELEASE_ID = '${release.slice(0,24)}';\nconst RELEASE_HASHES = ${JSON.stringify(hashes,null,2)};\n${end}`;
+const block = `${start}\nconst RELEASE_ID = '${release.slice(0,24)}';\nconst RELEASE_REVISION = ${revision};\nconst RELEASE_HASHES = ${JSON.stringify(hashes,null,2)};\n${end}`;
 const output = source.replace(pattern,block);
 if (process.argv.includes('--check')) {
   if (source !== output) { console.error('Release hashes are stale. Run node scripts/update-release-hashes.mjs.'); process.exitCode=1; }
