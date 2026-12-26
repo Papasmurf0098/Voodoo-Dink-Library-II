@@ -1,0 +1,7 @@
+# Exact regular brunch dishes — revisions 601–605
+
+Direct official HTML200 07:15:28 and 07:15:39 UTC, named brunch dishes and Benedicts subheading. Add 10 exact primary listed brunch rates (of 11 listed Brunch records). Watermelon Salad is explicitly offered as a side choice, not separately priced; do not invent standalone amount. Avocado Toast $20 base, 2 pieces bacon optional +$3 separately stated; no inclusion assumption. Three Benedict choices exact source prices. Preserve all 53 Lunch/Dinner dishes and 106 exact placements unchanged. Regular brunch burger distinct from ordinary Voodoo Smash Burger and Happy Hour; no borrowing breakfast plates from lunch.
+
+- Extend exact regular helper for Brunch-only map with explicit service, source, status, canonical ID, reject historical/other daypart/missing identity. Existing lookups use separate regular price scope only for explicit Brunch. Any service ordinary query and programs remain unpriced.
+- Selected directly named brunch dish has single scoped price and one source, optional avocado add-on; preserved conflicting official side context for Benedicts. Keep brunch-only side without standalone rate and existing pairing data unchanged.
+- Unit test all 70 dishes, 63 total named regular choices, 116 daypart placements. Verify three separate lunch/dinner ledgers immutable, new brunch ledger exact. Red→green tests for Brunch query, other service and selected source, optional add-on, historic exclusion, distinct brunch/regular burger. No new UI control. Final CI both zones, exact tree and actual narrow.

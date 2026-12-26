@@ -1,0 +1,70 @@
+{
+  "checkedAt": "2026-12-26",
+  "sourceUrl": "https://voodoobayou.com/menu/",
+  "retrieval": "Direct HTTP200 07:15:28 and 07:15:39 UTC, Brunch Menu exact names and Benedicts heading.",
+  "distinct": 10,
+  "placements": 10,
+  "scope": "Published regular brunch menu amount, not an inferred side or daily special price. Avocado base and optional bacon add-on separate. Three Benedicts named choices under exact source heading. Watermelon Salad listed as a choice but standalone price not published; excluded. No guessed actual portion/eligibility/stock.",
+  "items": [
+    {
+      "id": "bayou-breakfast-slam",
+      "name": "Bayou Breakfast Slam",
+      "Brunch": "$20",
+      "portion": null
+    },
+    {
+      "id": "avocado-toast",
+      "name": "Avocado Toast",
+      "Brunch": "$20",
+      "portion": "Optional 2 bacon pieces +$3, not included in base."
+    },
+    {
+      "id": "steak-eggs",
+      "name": "Wood-Fired Steak & Eggs",
+      "Brunch": "$30",
+      "portion": null
+    },
+    {
+      "id": "eggs-sardou",
+      "name": "Baked Eggs Sardou",
+      "Brunch": "$19",
+      "portion": null
+    },
+    {
+      "id": "gravy",
+      "name": "Biscuits & Gravy",
+      "Brunch": "$16",
+      "portion": null
+    },
+    {
+      "id": "voodoo-brunch-burger",
+      "name": "Voodoo Brunch Burger",
+      "Brunch": "$19",
+      "portion": null
+    },
+    {
+      "id": "banana-french-toast-sticks",
+      "name": "Banana French Toast Sticks",
+      "Brunch": "$13",
+      "portion": null
+    },
+    {
+      "id": "crab-benedict",
+      "name": "Crabcake Benedict",
+      "Brunch": "$26",
+      "portion": null
+    },
+    {
+      "id": "crawfish-benedict",
+      "name": "Crawfish Benedict",
+      "Brunch": "$20",
+      "portion": null
+    },
+    {
+      "id": "bacon-benedict",
+      "name": "Bacon Benedict",
+      "Brunch": "$19",
+      "portion": null
+    }
+  ]
+}
