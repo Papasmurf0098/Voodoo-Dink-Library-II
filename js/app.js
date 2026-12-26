@@ -19,6 +19,7 @@ import {
   trainingMatchLines,
   ingredientMatchLines,
   tastingMatchLines,
+  referenceExplorationOptions,
   TRAINING_FIELDS,
   TASTING_SEARCH_SCOPES,
   ADDITIONAL_TASTING_SCOPE,
@@ -53,7 +54,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 781;
+const APP_REVISION = 782;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -863,6 +864,12 @@ function bindEvents() {
     if (event.target.id === 'compareSearch') { compareComposing.delete(event.target); renderCompareResults(event.target.value); rememberProfilePosition(); }
   });
   elements.profilePanel.addEventListener('scroll', rememberProfilePosition, true);
+  elements.profilePanel.addEventListener('focusin',event=>{
+    const target=event.target;
+    if(target.matches?.('#profileAdditionalExplore > summary,#profileAdditionalExplore [data-action="browse-reference-note"]')){
+      rememberProfilePosition(target);flushProfilePosition();
+    }
+  });
   elements.profilePanel.addEventListener('toggle', event => {
     rememberProfilePosition();
     // A native comparison disclosure intentionally opened or closed from
@@ -870,7 +877,7 @@ function bindEvents() {
     const detail=event.target;
     if(detail.isConnected&&detail===elements.profilePanel.querySelector('#profileTraining'))syncTrainingBuildJump();
     if(detail.isConnected&&detail===elements.profilePanel.querySelector('#profileSources'))syncServiceEvidenceJump();
-    if(detail.isConnected&&detail.matches?.('#profileCompare,#compareTraining,#compareConfirmation,[data-compare-pair-list]')&&detail.querySelector(':scope > summary')===document.activeElement)flushProfilePosition();
+    if(detail.isConnected&&detail.matches?.('#profileCompare,#compareTraining,#compareConfirmation,#profileAdditionalExplore,[data-compare-pair-list]')&&detail.querySelector(':scope > summary')===document.activeElement)flushProfilePosition();
   }, true);
   window.addEventListener('online', updateConnectionStatus);
   window.addEventListener('offline', updateConnectionStatus);
@@ -1665,6 +1672,23 @@ function handleClick(event) {
       scope:'all',selectedId:null,visible:PAGE_STEP,pendingDish:'',savedGroup:'',scrollY:0});
     syncUrl({push:true,depth:0,palateReturn:{id:origin.id,note,family:origin.family,dish}});
     renderAll();focusSearchResults();
+  } else if (action === 'browse-reference-note') {
+    const origin=state.entries.find(entry=>entry.id===state.selectedId);
+    const details=elements.profilePanel.querySelector('#profileAdditionalExplore');
+    const note=actionTarget.dataset.note,stage=actionTarget.dataset.stage;
+    const key=referenceExploreKey(origin);
+    const choice=referenceExploreChoices(origin,stage).find(item=>item.note===note);
+    if(!origin||studyRound||searchTimer||profileBackPending||closingProfile||!details?.open||
+       !key||details.dataset.referenceKey!==key||!actionTarget.isConnected||actionTarget.disabled||
+       actionTarget.closest('#profileAdditionalExplore')!==details||!choice||
+       actionTarget.querySelector('span')?.textContent!==note||
+       actionTarget.querySelector('small')?.textContent!==choice.count+' profiles'||
+       [...details.querySelectorAll('[data-action="browse-reference-note"]')].filter(node=>node.dataset.note===note&&node.dataset.stage===stage).length!==1)return;
+    rememberProfilePosition(actionTarget);flushProfilePosition();cancelSearch();
+    Object.assign(state,FILTER_DEFAULTS,{query:note,family:origin.family,tastingOnly:true,tastingStage:stage,
+      scope:'all',selectedId:null,visible:PAGE_STEP,pendingDish:'',savedGroup:'',scrollY:0});
+    syncUrl({push:true,depth:0,referenceExploreReturn:{id:origin.id,note,family:origin.family,stage,key}});
+    renderAll();focusSearchResults();
   } else if (action === 'browse-menu-section') {
     const origin=state.entries.find(entry=>entry.id===state.selectedId);
     const section=actionTarget.dataset.section;
@@ -1906,6 +1930,11 @@ function explorationReturnEntry() {
   if(palateReturnMatches(tasting)){
     const entry=state.entries.find(item=>item.id===tasting.id&&item.family===tasting.family);
     if(entry&&palateExplorationOptions(entry,tasting.dish||'').some(option=>option.note===tasting.note))return entry;
+  }
+  const reference=snapshot?.referenceExploreReturn;
+  if(referenceExploreReturnMatches(reference)){
+    const entry=state.entries.find(item=>item.id===reference.id&&item.family===reference.family);
+    if(entry&&referenceExploreKey(entry)===reference.key&&referenceExploreChoices(entry,reference.stage).some(option=>option.note===reference.note))return entry;
   }
   const section=snapshot?.sectionReturn;
   if(section?.section===state.menuSection&&section?.id){
@@ -4102,6 +4131,9 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
     if(ingredientNotes)ingredientNotes.open=Boolean(position.ingredientNotesOpen);
     const palate=elements.profilePanel.querySelector('#profilePalateSearch');
     if(palate)palate.open=Boolean(position.palateOpen||position.palateFocus);
+    const referenceExplore=elements.profilePanel.querySelector('#profileAdditionalExplore');
+    if(referenceExplore&&referenceExplore.dataset.referenceKey===position.referenceExploreKey)
+      referenceExplore.open=Boolean(position.referenceExploreOpen||position.referenceExploreNote);
     const terms = elements.profilePanel.querySelector('#profileLabelTerms');
     if (terms) terms.open = Boolean(position.labelTermsOpen);
     elements.profilePanel.querySelector('#profileGroups').open = Boolean(position.groupsOpen);
@@ -4182,7 +4214,12 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
         ? [...elements.profilePanel.querySelectorAll('[data-action="browse-menu-section"]')].find(button=>button.dataset.section===position.sectionFocus):null;
       const palateTrigger=position?.selectedId===id&&position.palateFocus
         ? [...elements.profilePanel.querySelectorAll('[data-action="browse-palate-note"]')].find(button=>button.dataset.note===position.palateFocus&&(button.dataset.palateDish||'')===(position.palateDishFocus||'')):null;
-      (restored || pairingNavTarget || referenceTrigger || relatedTrigger || pairingTrigger || sectionTrigger || labelQueueTrigger || palateTrigger || elements.profilePanel.querySelector('.profile-back'))?.focus({ preventScroll: true });
+      const explore=elements.profilePanel.querySelector('#profileAdditionalExplore');
+      const exploreTrigger=position?.selectedId===id&&explore?.open&&explore.dataset.referenceKey===position.referenceExploreKey&&position.referenceExploreNote
+        ? [...explore.querySelectorAll('[data-action="browse-reference-note"]')].find(button=>button.dataset.note===position.referenceExploreNote&&button.dataset.stage===position.referenceExploreStage):null;
+      const destination=restored || pairingNavTarget || referenceTrigger || relatedTrigger || pairingTrigger || sectionTrigger || labelQueueTrigger || palateTrigger || exploreTrigger || elements.profilePanel.querySelector('.profile-back');
+      destination?.focus({preventScroll:true});
+      if(destination===exploreTrigger&&document.activeElement===exploreTrigger){rememberProfilePosition(exploreTrigger);flushProfilePosition();}
     }
   });
   updateFavoriteUI();
@@ -4588,6 +4625,10 @@ function rememberProfilePosition(trigger) {
     palateOpen:Boolean(elements.profilePanel.querySelector('#profilePalateSearch')?.open),
     palateFocus:active?.dataset?.action==='browse-palate-note'?active.dataset.note:'',
     palateDishFocus:active?.dataset?.action==='browse-palate-note'?active.dataset.palateDish||'':'',
+    referenceExploreKey:elements.profilePanel.querySelector('#profileAdditionalExplore')?.dataset.referenceKey||'',
+    referenceExploreOpen:Boolean(elements.profilePanel.querySelector('#profileAdditionalExplore')?.open),
+    referenceExploreNote:active?.dataset?.action==='browse-reference-note'?active.dataset.note:'',
+    referenceExploreStage:active?.dataset?.action==='browse-reference-note'?active.dataset.stage:'',
     labelQueueFocus:active?.dataset?.action==='browse-label-checks',
   };
   const key=snapshot.profileKey;
@@ -4619,7 +4660,13 @@ function hydrateFromUrl({ initial = false } = {}) {
 function palateReturnMatches(origin) {
   return Boolean(origin?.id&&state.scope==='all'&&state.family===origin.family&&state.tastingOnly&&state.tastingStage==='Palate'&&state.query===origin.note&&(!origin.dish||state.dish===origin.dish));
 }
-function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionReturn, labelQueueReturn, palateReturn, nonalcoholicReturn } = {}) {
+function referenceExploreReturnMatches(origin){
+  return Boolean(origin?.id&&origin.key&&!searchTimer&&!studyRound&&!state.pendingDish&&state.scope==='all'&&
+    state.query===origin.note&&state.family===origin.family&&state.tastingOnly&&
+    REFERENCE_EXPLORE_STAGES.includes(origin.stage)&&state.tastingStage===origin.stage&&
+    Object.entries(FILTER_DEFAULTS).every(([key,value])=>['query','family','tastingOnly','tastingStage'].includes(key)||state[key]===value));
+}
+function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionReturn, labelQueueReturn, palateReturn, referenceExploreReturn, nonalcoholicReturn } = {}) {
   const url = routeUrl(location.pathname, { ...state, dish: state.pendingDish || state.dish });
   if(push)flushProfilePosition();
   else cancelProfilePositionTimer();
@@ -4644,6 +4691,7 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
 
     sectionReturn:!state.selectedId?(sectionReturn||(!push&&previous?.sectionReturn?.section===state.menuSection?previous.sectionReturn:null)):null,
     palateReturn:!state.selectedId?(palateReturn||(!push&&palateReturnMatches(previous?.palateReturn)?previous.palateReturn:null)):null,
+    referenceExploreReturn:!state.selectedId?(referenceExploreReturn||(!push&&referenceExploreReturnMatches(previous?.referenceExploreReturn)?previous.referenceExploreReturn:null)):null,
     labelQueueReturn:!state.selectedId&&state.scope==='favorites'?(labelQueueReturn||(!push&&previous?.labelQueueReturn?.group===state.savedGroup?previous.labelQueueReturn:null)):null,
     parentProfileId: parentProfileId ?? (state.selectedId && previous?.selectedId === state.selectedId ? previous.parentProfileId || '' : ''),
     profileScroll: previous?.selectedId === state.selectedId ? previous?.profileScroll || 0 : 0,
@@ -4674,6 +4722,10 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
     palateOpen:previous?.selectedId===state.selectedId?Boolean(previous?.palateOpen):false,
     palateFocus:previous?.selectedId===state.selectedId?previous?.palateFocus||'':'',
     palateDishFocus:previous?.selectedId===state.selectedId?previous?.palateDishFocus||'':'',
+    referenceExploreKey:previous?.selectedId===state.selectedId?previous?.referenceExploreKey||'':'',
+    referenceExploreOpen:previous?.selectedId===state.selectedId?Boolean(previous?.referenceExploreOpen):false,
+    referenceExploreNote:previous?.selectedId===state.selectedId?previous?.referenceExploreNote||'':'',
+    referenceExploreStage:previous?.selectedId===state.selectedId?previous?.referenceExploreStage||'':'',
     labelQueueFocus:previous?.selectedId===state.selectedId?Boolean(previous?.labelQueueFocus):false,
     compareFocus: incomingComparison ? (shared?'heading':'') : previous?.selectedId === state.selectedId && typeof previous.compareFocus==='string' ? previous.compareFocus : '',
   };
@@ -5308,6 +5360,31 @@ function prioritizeReviewStage(entry,reference,stage){
   const isSelected=row=>fields.some(field=>field.field===row.stage&&field.line===row.line);
   return {...reference,rows:[...reference.rows.filter(isSelected),...reference.rows.filter(row=>!isSelected(row))]};
 }
+const REFERENCE_EXPLORE_STAGES=['Additional palate / texture','Additional aroma','Additional finish'];
+const referenceExploreCache=new WeakMap();
+function referenceExploreKey(entry){
+  const ref=getIndependentTastingReference(entry);
+  return ref?studyFingerprint(JSON.stringify([ref.sourceUrl,ref.dateLabel,ref.rows])):'';
+}
+function referenceExploreChoices(entry,stage){
+  if(!entry||!REFERENCE_EXPLORE_STAGES.includes(stage))return [];
+  let cache=referenceExploreCache.get(entry);
+  if(!cache){cache=new Map();referenceExploreCache.set(entry,cache);}
+  if(!cache.has(stage))cache.set(stage,referenceExplorationOptions(state.entries,entry,stage));
+  return cache.get(stage);
+}
+function referenceExploreMarkup(entry,selectedStage){
+  if(studyRound)return '';
+  const stages=[...REFERENCE_EXPLORE_STAGES].sort((a,b)=>Number(b===selectedStage)-Number(a===selectedStage));
+  const groups=stages.map(stage=>({stage,choices:referenceExploreChoices(entry,stage)})).filter(group=>group.choices.length);
+  if(!groups.length)return '';
+  const key=referenceExploreKey(entry);
+  return `<details id="profileAdditionalExplore" class="palate-exploration" data-reference-key="${escapeAttribute(key)}">
+    <summary>Find drinks with matching review notes</summary>
+    <p class="service-scope">Search all ${escapeHtml(entry.family)} independent reviews at the same recorded stage, not just current filters. Counts include this profile. Matches are recorded words, not identical tastes or venue-bottle confirmation.</p>
+    ${groups.map(({stage,choices})=>`<h4>${escapeHtml(stage)}</h4><div class="palate-exploration__choices">${choices.map(({note,count})=>`<button type="button" data-action="browse-reference-note" data-note="${escapeAttribute(note)}" data-stage="${escapeAttribute(stage)}" aria-label="${escapeAttribute(note+', '+count+' profiles, '+stage.toLowerCase())}"><span>${escapeHtml(note)}</span> <small>${count} profiles</small></button>`).join('')}</div>`).join('')}
+  </details>`;
+}
 function independentTastingMarkup(entry) {
   const reference=getIndependentTastingReference(entry);
   if(!reference)return '';
@@ -5318,6 +5395,7 @@ function independentTastingMarkup(entry) {
     <h3>Additional independent tasting${stageLabel?' · '+escapeHtml(stageLabel)+' first':''}</h3>
     ${independentTastingBody(entry,prioritized)}
     <button type="button" class="text-button tasting-reference-return" data-profile-section="profileService" data-service-tasting-return aria-controls="profileService">Back to service brief ↑</button>
+    ${referenceExploreMarkup(entry,stage)}
   </aside>`;
 }
 

@@ -4,7 +4,7 @@
 |---|---|
 | Catalog | 359 distinct / 360 stored; individually reviewed, including 265 spirits. |
 | Food | 67 listed /70 stored; 838 editorial pairing links; 65/67 listed with reviewed NA suggestion. |
-| Independent sources | 265 (134 Whiskey,88 Spirit,33 Wine,10 Beer); 244 aroma/261 palate-texture/224 finish; prior 259 objects unchanged. |
+| Independent sources | 271 (138 Whiskey,89 Spirit,34 Wine,10 Beer); 250 aroma/267 palate-texture/229 finish; prior 265 objects unchanged. |
 | Original builds | 25 sheets, 237 exact transcribed lines. |
 | 705 separate NA table options | Simulated Chrome CSS320×568/root32 exact one-dish inspection and return retained original two dishes and open choice; 1099 CI tests each timezone, 90 exact public paths. |
 | 690 long pairing comparison | S.Pellegrino 36 names, 775 original name characters; default brief 105 characters with 3 examples and exact count, all 36 available on disclosure. Acqua Panna 13 names. 1089 tests in each zone, 88 public paths. |
@@ -23,7 +23,8 @@
 | 758–763 verified | Independent reviews 247→253, all older records unchanged. 1168 tests each zone, 116 exact public paths. Actual desktop CSS320×568/root32: finish query prune returned one Stagg Batch 24A; heading y133.59px, exact return and source, no overflow or effective short targets. |
 | 764–769 verified | Independent reviews 253→259, prior sources untouched. CI 1172 each zone, 117 exact live paths. CSS320×568/root32 hibiscus palate yielded exactly Ocean Voyage 12, heading y133.56px, exact active return, no measured overflow or effective short targets. |
 | 770–775 verified | Independent reviews 259→265: Whiskey 128→134, aroma 238→244, palate/texture 255→261, finish 218→224. Exact strength disagreement remains separately scoped. CI 1176 each zone, 118 public paths; desktop CSS320×568/root32 peppermint palate returned just Garryana ninth edition, focused heading y134.92px, exact source and return. No observed overflow or short targets. |
-| 776–781 candidate | 265→271 independent reviews (138 Whiskey,89 Spirit,34 Wine,10 Beer); 250 aroma/267 palate-texture/229 finish. Jim Beam has no separate finish. Full verification pending. |
+| 776–781 verified | 265→271 independent reviews (138 Whiskey,89 Spirit,34 Wine,10 Beer); 250 aroma/267 palate-texture/229 finish. Jim Beam has no separate finish. CI 1181 each zone, 119 exact public paths. Actual desktop CSS320×568/root32 Wine palate licorice returned Caymus and Terrazas, source heading y133.69px, exact active return, no measured overflow or effective short targets. |
+| 782 candidate | Actual desktop revision 781 Terrazas source: 5 manual interactions (close, Refine, enable independent corpus, choose palate stage, enter licorice), 2 results, no exact return. Candidate 2 actions (open disclosure, choose word) plus one exact return, verified in synthetic workflow. On current catalog 252/271 independent-source profiles offer 1,197 exact counted word-stage choices, maximum 11 per profile (4 per stage). Counts include origin; no ambiguous prefixes, no equal-taste claim. Full verification pending. |
 | 723 build lookup | Actual published CSS320×568/root32: two taps via section chooser → one tap from hero; focused exact navigator y133.63px, reciprocal return y132.97px. No measured overflow or short effective targets; 1121/1121 CI each timezone and 100/100 public files. |
 | 710 release | 1102/1102 CI each actual America/New_York and UTC; 44 protected asset hashes; 91/91 exact checked published paths, actual narrow desktop Chrome source and layout checked. |
 | Privacy/offline | Local Saved storage and backup merge compatibility, no backend/telemetry. Physical iPhone/VoiceOver and installed disconnect unverified. |
