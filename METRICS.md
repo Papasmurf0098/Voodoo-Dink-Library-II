@@ -3,6 +3,7 @@
 | Metric | Verified result / measurement type |
 |---|---|
 | Catalog | 359 distinct / 360 stored; all individually reviewed, including 265 spirits. |
+| In-app NA return | Candidate685 one visible tap restores same prior dish/family/query in valid same-tab broad detour; direct/shared or changed scope does not show a stale return. |
 | NA evidence-gap recovery | Candidate665 explicitly handles 7/67 listed dishes with no reviewed non-alcoholic match and permits separate general menu browse, without adding or claiming a match. |
 | Pairing service scope | Candidate680 shows dated exact labels for 11 Brunch, 2 weekday lunch specials, 1 Thursday special, 5 dessert dish records on matching suggestions; ordinary Lunch/Dinner unchanged. Option labels and same DOM/focus recover from optional menu failure. |
 | Long drink pairing overview | Live660 S.Pellegrino had 810-character summary (35 names) and 35 full cards /11,122 text characters in simulated320×568/root32. Candidate675 retains 36 cards after candidate670 data, first three examples and exact count, direct picker/return, unit verified compact summary <250 chars. |

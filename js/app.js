@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 680;
+const APP_REVISION = 685;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -498,6 +498,7 @@ function renderShell() {
             <button type="button" class="text-button" data-action="table-pairing-more" hidden>Show more shared pairings</button>
           </details>
           <button type="button" class="pairing-return" data-action="return-pairing-profile" hidden>${icon('arrow-left')} <span></span></button>
+          <button type="button" class="pairing-return" data-action="return-nonalcoholic-dish" hidden>${icon('arrow-left')} <span></span></button>
           <details id="dishExamples" class="dish-examples" hidden>
             <summary>Browse a few reviewed examples</summary>
             <p class="dish-examples-note">A few different styles from your current matching drinks, not a ranking. Nonseasonal menu-listed references only; confirm actual bottle, recipe and availability. All matching drinks, including seasonal listings, remain below.</p>
@@ -1303,11 +1304,13 @@ function handleClick(event) {
       actionTarget===detail.querySelector('[data-action="dish-browse-menu-nonalcoholic"]')&&
       actionTarget.dataset.dish===dish.id&&dishNonalcoholicCount(dish.id)===0&&menuNonalcoholicCount()>0){
       // This explicitly leaves the dish; general beverages are not matches.
-      // Commit any pending search to the old history entry so Back restores it.
+      // Commit pending words to the old history entry; keep a same-entry
+      // return affordance for Home Screen use without a browser toolbar.
       settlePendingSearch();
+      const originRoute=location.pathname+location.search;
       Object.assign(state,FILTER_DEFAULTS,{scope:'all',savedGroup:'',pendingDish:'',menu:'listed',strengthScope:'menu-nonalcoholic',visible:PAGE_STEP});
-      const changed=location.pathname+location.search!==routeUrl(location.pathname,state);
-      syncUrl({push:changed});renderAll();focusSearchResults();
+      const targetRoute=routeUrl(location.pathname,state),changed=originRoute!==targetRoute;
+      syncUrl({push:changed,nonalcoholicReturn:changed?{dish: dish.id,originRoute,targetRoute}:null});renderAll();focusSearchResults();
     }
   } else if (action === 'browse-dish-all') {
     if (state.dish && !state.foodUnavailable) {
@@ -1576,6 +1579,11 @@ function handleClick(event) {
     }
   } else if (action === 'compare-clear') {
     clearComparison();
+  } else if (action === 'return-nonalcoholic-dish') {
+    if(!profileBackPending&&!searchTimer&&!studyRound&&actionTarget===document.querySelector('[data-action="return-nonalcoholic-dish"]')&&
+       !actionTarget.hidden&&nonalcoholicReturnDish()){
+      profileBackPending=true;cancelSearch();history.back();
+    }
   } else if (action === 'return-pairing-profile') {
     if (!profileBackPending && !state.selectedId && explorationReturnEntry() && !actionTarget.hidden) {
       profileBackPending=true;
@@ -1855,6 +1863,28 @@ function explorationReturnEntry() {
   return state.entries.find(entry=>entry.id===origin.id && entry.pairings?.restaurant?.some(pair=>pair.dishId===origin.dish)) || null;
 }
 
+// This marker is per history entry and valid only for the deliberate
+// unfiltered menu non-alcoholic detour, never a shared/direct URL.
+function validNonalcoholicReturn(marker,targetRoute){
+  if(state.selectedId||state.pendingDish||state.foodUnavailable||state.scope!=='all'||state.menu!=='listed'||state.strengthScope!=='menu-nonalcoholic'||
+     Object.entries(FILTER_DEFAULTS).some(([key,value])=>key!=='menu'&&key!=='strengthScope'&&state[key]!==value)||
+     !marker||typeof marker.originRoute!=='string'||marker.originRoute.length>1200||marker.targetRoute!==targetRoute)return null;
+  const dish=state.food.find(item=>item.id===marker.dish&&item.status==='listed');
+  if(!dish||dishNonalcoholicCount(dish.id)!==0||!menuNonalcoholicCount())return null;
+  try{
+    const origin=new URL(marker.originRoute,location.origin);
+    if(origin.origin!==location.origin||origin.pathname!==location.pathname||origin.hash||
+       resolveDishRoute(origin.searchParams.get('dish'),state.food).dish!==dish.id)return null;
+  }catch{return null;}
+  return dish;
+}
+function nonalcoholicReturnDish(){
+  if(history.length<2||studyRound)return null;
+  const current=location.pathname+location.search;
+  if(routeUrl(location.pathname,state)!==current)return null;
+  return validNonalcoholicReturn(history.state?.voodoo?.nonalcoholicReturn,current);
+}
+
 function renderLibrary() {
   settlePendingSearch();
   if (state.scope !== 'favorites' || (state.savedGroup && !activeSavedGroup())) state.savedGroup = '';
@@ -1973,6 +2003,11 @@ function renderLibrary() {
   pairingReturn.hidden=!origin;
   const returnLabel=origin?'Return to '+origin.name:'';
   if(pairingReturn.querySelector('span').textContent!==returnLabel)pairingReturn.querySelector('span').textContent=returnLabel;
+  const naReturn=document.querySelector('[data-action="return-nonalcoholic-dish"]');
+  const naOrigin=nonalcoholicReturnDish(),naLabel=naOrigin?'Return to '+naOrigin.name:'';
+  naReturn.hidden=!naOrigin;
+  if(naReturn.querySelector('span').textContent!==naLabel)naReturn.querySelector('span').textContent=naLabel;
+
   const lookup = document.querySelector('#dishLookup');
   lookup.hidden = state.foodUnavailable;
   updateDishLookupJump();
@@ -4384,11 +4419,12 @@ function hydrateFromUrl({ initial = false } = {}) {
 function palateReturnMatches(origin) {
   return Boolean(origin?.id&&state.scope==='all'&&state.family===origin.family&&state.tastingOnly&&state.tastingStage==='Palate'&&state.query===origin.note&&(!origin.dish||state.dish===origin.dish));
 }
-function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionReturn, labelQueueReturn, palateReturn } = {}) {
+function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionReturn, labelQueueReturn, palateReturn, nonalcoholicReturn } = {}) {
   const url = routeUrl(location.pathname, { ...state, dish: state.pendingDish || state.dish });
   if(push)flushProfilePosition();
   else cancelProfilePositionTimer();
   const previous = currentProfilePosition();
+  const detour=nonalcoholicReturn||(!push&&previous?.nonalcoholicReturn)||null;
   // An incoming shared pair seeds a normal per-entry reading checkpoint.
   // The normal profile route remains canonical; later changes are private.
   const shared=state.selectedId&&state.sharedCompareId;
@@ -4404,6 +4440,8 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
     tablePairing:tablePairing?.primary===(state.dish||state.pendingDish)&&(tablePairing.open||tablePairing.second)?{...tablePairing}:null,
     savedGroup: state.scope === 'favorites' ? state.savedGroup : '',
     pairingReturn: !state.selectedId ? (pairingReturn || (!push && previous?.pairingReturn?.dish === (state.pendingDish || state.dish) ? previous.pairingReturn : null)) : null,
+    nonalcoholicReturn: !state.selectedId&&validNonalcoholicReturn(detour,url)?detour:null,
+
     sectionReturn:!state.selectedId?(sectionReturn||(!push&&previous?.sectionReturn?.section===state.menuSection?previous.sectionReturn:null)):null,
     palateReturn:!state.selectedId?(palateReturn||(!push&&palateReturnMatches(previous?.palateReturn)?previous.palateReturn:null)):null,
     labelQueueReturn:!state.selectedId&&state.scope==='favorites'?(labelQueueReturn||(!push&&previous?.labelQueueReturn?.group===state.savedGroup?previous.labelQueueReturn:null)):null,
