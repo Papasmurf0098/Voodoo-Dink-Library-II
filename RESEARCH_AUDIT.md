@@ -1,5 +1,9 @@
 # Current audit status · December 26, 2026
 
+## Candidate691–695 · historical Van Winkle comparison
+
+[Eric Hasman, Breaking Bourbon, November 22, 2018](https://breakingbourbon.com/article/tasting-pappy-does-it-live-up-to-the-hype) documents six individual release years and bottle conditions in a firsthand nonblind comparison. Each exact release remains separate; the article is not a current bottle, strength or blind-test verification. Short paraphrased sensory impressions are stored only in supplemental review rows. [Exact source ledger](audits/independent-van-winkle-691-2026-12-26.json). All six original primary profiles, venue menu and source records remain unmodified.
+
 ## Verified 465–469 · American whiskey observations
 
 Verified 465–469: five separate American whiskey references (2021 High West Double Rye, May2021 Rendezvous, 2023 Campfire batch22G01, Old Forester launch-period Rye, historic American Prairie Bourbon 2021 IWSC). Four first-hand reviews disclose producer-provided samples; historical American Prairie unstaged flavor context is not palate. Total171 (Whiskey65/Spirit66/Wine30/Beer10), stages157 aroma/169 palate or texture/143 finish; all166 prior objects and four catalog files exact. Red2→green2 focused7/7, additive/practice31/31 before cloud reset with same runtime4bf31fd4cc1d3115d8ffad7b reverified. Added durable CI test: preserve same two Node22/24 check names, explicit America/New_York/UTC with real runtime timezone assertion and unchanged complete npm run check. Red1→green1, YAML and Node environment checks verified. Full exact CI runs in both time zones, Pages and browser verified. [Ledger](audits/independent-american-whisky-2026-12-26.json); [Plan](docs/superpowers/plans/2026-12-26-american-whiskey-evidence.md).
