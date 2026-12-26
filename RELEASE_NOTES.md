@@ -2,7 +2,9 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
-**Candidate 747–751:** exact selected evidence in shared table and dish example results, including separately qualified source, original build, recorded ingredient, ordinary contextual match and flavor theme. Scoped profile opens land at the matching source, then return to the exact original pairing selection. Explicit numeric reference search exposes stored proof/ABV where selected, ordinary cards remain uncluttered. Full CI/Pages pending.
+**Verified 747–751:** exact selected evidence in shared table and dish example results, including separately qualified source, original build, recorded ingredient, ordinary contextual match and flavor theme. Scoped profile opens land at the matching source, then return to the exact original pairing selection. Explicit numeric reference search exposes stored proof/ABV where selected, ordinary cards remain uncluttered. PR 206; 1,148 CI tests each zone, 115 exact checked public files. Actual narrow desktop matched source one tap (y133.11) vs two; card height increased 2,914.53→4,327.56px after adding the exact source.
+
+**Candidate 752–756:** shorter specialized shared/dish recommendation reading path with exact selected evidence, full sample qualification and both unchanged reasons visible. Optional secondary primary preview, preserved expanded exact cards when loading more or reordering, note-first distinct sample context, drink-specific accessible native summary and 44px target. Ordinary browsing unchanged. Full CI/Pages and actual layout measurement pending.
 
 **Verified 745–746:** exact material verification disclosure within a comparison after strength, scoped to qualifying profile(s); exact current source records stay attached to their own review. Same-tab paired state and focus recovery; long checks can close from the end and return to their exact summary. Regular profiles unchanged. PR 205; 1,141 tests per zone, 115 exact public files. At actual CSS320×568/root32 material confirmation begins immediately after strength versus generic evidence 4,797.75px farther down; close focuses exact summary without changing pair.
 

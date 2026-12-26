@@ -1188,3 +1188,8 @@ body { background-color: var(--obsidian); }
 .pairing-selection-evidence .card-search-context, .pairing-selection-evidence .card-flavor-match { margin-bottom: .375rem; }
 .pairing-selection-evidence li { overflow-wrap: anywhere; }
 .dish-example-open { min-width: 44px; max-width: 100%; overflow-wrap: anywhere; }
+
+/* Secondary primary preview stays available without crowding matched evidence. */
+.pairing-primary-preview { margin: .25rem 0; min-width: 0; overflow-wrap: anywhere; }
+.pairing-primary-preview > summary { cursor: pointer; min-height: 44px; align-content: center; color: var(--gold); font-size: .8125rem; white-space: normal; overflow-wrap: anywhere; }
+.pairing-primary-preview[open] { border-bottom: 1px solid var(--line); padding-bottom: .25rem; }
