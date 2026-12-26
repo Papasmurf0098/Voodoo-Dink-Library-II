@@ -6,7 +6,7 @@ A tasting and service reference for Voodoo Bayou, Palm Beach Gardens. 360 stored
 
 ## Current release
 
-494 is verified live; 963 tests passed in each of America/New_York and UTC. Revision499 is in CI with five new source-scoped core whiskey reviews (181 independent references when deployed). Recent improvements make two-dish pairing and exact selected-dish pairing evidence accessible with one tap in the same workflow. See [verified handoff](NEXT_SESSION.md) and [release notes](RELEASE_NOTES.md) for actual deployment status.
+499 is verified live; 966 tests passed in each of America/New_York and UTC. Five new source-scoped core whiskey reviews bring the separate independent reference total to 181. Revision500 preserves development history in compact active records without changing app behavior. Recent improvements make two-dish pairing and exact selected-dish pairing evidence accessible with one tap in the same workflow. See [verified handoff](NEXT_SESSION.md) and [release notes](RELEASE_NOTES.md) for actual deployment status.
 
 ## Find, compare and study
 

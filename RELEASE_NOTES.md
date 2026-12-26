@@ -2,10 +2,12 @@
 
 [Open the live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
-**Verified release 494:** direct exact selected-dish detail and return from the service brief. Original reasons, caveats and source links remain. All 963 tests passed in each time zone, GitHub Pages verified.
+**Verified release 499:** five new separately scoped core whiskey tasting samples (181 total); 966 tests passed in each time zone, GitHub Pages verified.
+
+**Revision500 candidate:** archive five previous active recovery documents byte-for-byte; compact current summaries, preserve exact history, all runtime and catalog behavior unchanged except revision marker. Full CI/Pages verification pending.
 
 ## Recent changes
-- 495–499 candidate: five additional independently reviewed core whiskey samples, bringing total to 181 upon verified deployment. Exact named source scopes include Jack Daniel's Old No. 7, identified Single Barrel Select, Crown Royal Fine De Luxe, Tullamore D.E.W. Original and Proper No. Twelve. Current actual deployment details are in [NEXT_SESSION.md](NEXT_SESSION.md).
+- 495–499 verified: five additional independently reviewed core whiskey samples, bringing total to 181. Exact named source scopes include Jack Daniel's Old No. 7, identified Single Barrel Select, Crown Royal Fine De Luxe, Tullamore D.E.W. Original and Proper No. Twelve. Current actual deployment details are in [NEXT_SESSION.md](NEXT_SESSION.md).
 - 490–494: measured 4,394px large-text service-card detail detour replaced by one tap and exact return. Secondary and primary evidence navigation independent; no misleading action for missing/legacy selection.
 - 485–489: shortcut from first dish selection to existing two-dish search; measured 85% / 92.6% reduction in access distance at normal/enlarged text. Preserves exact pair, filters and query.
 - 480–484: five independent vodka samples, 176 total.
