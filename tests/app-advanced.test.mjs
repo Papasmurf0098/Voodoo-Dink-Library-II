@@ -976,7 +976,9 @@ test('build review subset contains only skipped and marked sheets once in origin
     ui.click('[data-action="study-next"]');
     const second=ui.$('#studyQuestion').textContent;
     ui.click('[data-action="study-reveal"]');
-    const secondAnswer=ui.$('#studyAnswer').textContent;
+    const recallContent=()=>{const answer=ui.$('#studyAnswer').cloneNode(true);answer.querySelector('.study-actions')?.remove();return answer.textContent;};
+    const secondAnswer=recallContent();
+    assert.equal(ui.$('[data-action="study-next"]').textContent,'Next card');
     ui.click('[data-action="study-mark"]');
     for(let i=0;i<2;i++){
       ui.click('[data-action="study-reveal"]');
@@ -993,7 +995,8 @@ test('build review subset contains only skipped and marked sheets once in origin
     assert.equal(ui.$('#studyQuestion').textContent,second);
     assert.match(ui.$('#studyProgress').textContent,/2 of 2/);
     ui.click('[data-action="study-reveal"]');
-    assert.equal(ui.$('#studyAnswer').textContent,secondAnswer);
+    assert.equal(recallContent(),secondAnswer);
+    assert.equal(ui.$('[data-action="study-next"]').textContent,'Finish');
     ui.click('[data-action="study-next"]');
     assert.equal(ui.$('[data-action="study-repeat"]'),null);
     ui.click('[data-action="study-exit"]');
