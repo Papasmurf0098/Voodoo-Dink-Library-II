@@ -1,0 +1,130 @@
+{
+  "checkedAt": "2026-12-26",
+  "source": "Four dated Breaking Bourbon first-hand reviews (producer-provided samples disclosed), one IWSC historical judged sample",
+  "scope": "Exact named release/sample context only, no current blend, venue stock, actual bottle, ingredient or strength inference. 2021 Rendezvous edition, 2023 Campfire batch, 2021 Double Rye post-2018 blend, 2019 Old Forester launch and historical American Prairie distinguished. American Prairie flavor report is unstaged, not palate.",
+  "baselineTotal": 166,
+  "added": 5,
+  "total": 171,
+  "samples": [
+    {
+      "id": "high-west-double-rye",
+      "name": "High West Double Rye",
+      "family": "Whiskey",
+      "sampleYear": null,
+      "dateLabel": "January 19, 2021 review · 46% post-2018 blend; producer-provided sample, batch unstated",
+      "checkedAt": "2026-12-26",
+      "sourceName": "Breaking Bourbon",
+      "sourceUrl": "https://www.breakingbourbon.com/review/high-west-double-rye-2021",
+      "rows": [
+        {
+          "stage": "Palate",
+          "line": "Light, subdued vanilla and oak, honey, cinnamon and gentle botanicals against stronger rye spice."
+        },
+        {
+          "stage": "Aroma",
+          "line": "Fresh dill dominates softer hay, pine, oak and a trace of rye spice."
+        },
+        {
+          "stage": "Finish",
+          "line": "Sweet rye spice yields to vanilla, oak and a simmering warmth, then drier wood; medium length."
+        }
+      ]
+    },
+    {
+      "id": "high-west-rendezvous-rye",
+      "name": "High West Rendezvous Rye",
+      "family": "Whiskey",
+      "sampleYear": null,
+      "dateLabel": "June 23, 2021 review · May 2021 release, 46%; producer-provided sample, batch unstated",
+      "checkedAt": "2026-12-26",
+      "sourceName": "Breaking Bourbon",
+      "sourceUrl": "https://www.breakingbourbon.com/review/high-west-rendezvous-rye-2021-release",
+      "rows": [
+        {
+          "stage": "Palate",
+          "line": "Mint, pine and orange alongside lighter cranberry, oak and graham-cracker impressions."
+        },
+        {
+          "stage": "Aroma",
+          "line": "Airy sage, lavender, mint and grass with subtle caramel and oak."
+        },
+        {
+          "stage": "Finish",
+          "line": "Gentle oak, cocoa and cinnamon; warmth increases late."
+        }
+      ]
+    },
+    {
+      "id": "high-west-campfire",
+      "name": "High West Campfire",
+      "family": "Whiskey",
+      "sampleYear": null,
+      "dateLabel": "February 6, 2024 review · 2023 Campfire, batch 22G01, 46%; producer-provided sample",
+      "checkedAt": "2026-12-26",
+      "sourceName": "Breaking Bourbon",
+      "sourceUrl": "https://www.breakingbourbon.com/review/high-west-campfire-2023",
+      "rows": [
+        {
+          "stage": "Palate",
+          "line": "Vanilla, light wood and corn sweetness, white pepper, leather, mild rye spice and a hint of smoke."
+        },
+        {
+          "stage": "Aroma",
+          "line": "Pronounced campfire and peat smoke, marshmallow toast, hickory and a trace of corn."
+        },
+        {
+          "stage": "Finish",
+          "line": "Soft dry oak, sweet vanilla, rye and cinnamon, leather and a lingering hint of smoky peat."
+        }
+      ]
+    },
+    {
+      "id": "old-forester-rye",
+      "name": "Old Forester Rye",
+      "family": "Whiskey",
+      "sampleYear": null,
+      "dateLabel": "February 7, 2019 launch-period review · 50%; producer-provided sample, batch unstated",
+      "checkedAt": "2026-12-26",
+      "sourceName": "Breaking Bourbon",
+      "sourceUrl": "https://www.breakingbourbon.com/review/old-forester-rye",
+      "rows": [
+        {
+          "stage": "Palate",
+          "line": "Faint banana, clove, allspice and nutmeg, rounded out by cocoa and a touch of nuttiness; relatively light for the strength."
+        },
+        {
+          "stage": "Aroma",
+          "line": "Floral notes, brown-sugar sweetness and zesty citrus."
+        },
+        {
+          "stage": "Finish",
+          "line": "Peppercorn spice transitions toward brown sugar; medium-length, sweet-leaning."
+        }
+      ]
+    },
+    {
+      "id": "high-west-american-prairie",
+      "name": "High West American Prairie Bourbon",
+      "family": "Whiskey",
+      "sampleYear": "2021",
+      "dateLabel": "2021 IWSC judged historical American Prairie Bourbon sample · 46%, 750 mL; tasting date and batch unstated",
+      "checkedAt": "2026-12-26",
+      "sourceName": "International Wine & Spirit Competition",
+      "sourceUrl": "https://iwsc.net/results/detail/115333/high-west-american-prairie-bourbon-whiskey",
+      "rows": [
+        {
+          "stage": "Recorded flavor context",
+          "line": "Nutty with sweet fruit and confection-like accents."
+        },
+        {
+          "stage": "Aroma",
+          "line": "Quiet cinnamon and baking spice."
+        },
+        {
+          "stage": "Finish",
+          "line": "An abrupt, short close."
+        }
+      ]
+    }
+  ]
+}
