@@ -3006,6 +3006,121 @@ const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
         "line": "Lingering honeyed sweetness supported by rye grain and spice."
       }
     ]
+  },
+  "angels-envy-kentucky-straight-bourbon-finished-in-port-wine-barrels": {
+    "name": "Angel's Envy Kentucky Straight Bourbon Finished in Port Wine Barrels",
+    "family": "Whiskey",
+    "sampleYear": null,
+    "dateLabel": "November 17, 2020 review · standard port-finished bourbon 43.3%, producer-supplied sample, batch unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Jordan Moskal / Breaking Bourbon",
+    "sourceUrl": "https://www.breakingbourbon.com/review/angels-envy-bourbon-port-finish",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Delicate vanilla and oak with leather undertones, green peppercorn and sweet raisin; relatively thin mouthfeel."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Soft oak and vanilla, faint berry preserve, peanut-shell and syrup impressions."
+      },
+      {
+        "stage": "Finish",
+        "line": "Brief berry preserve, oak, vanilla and rye spice recede into dry wood and a lingering mild spice."
+      }
+    ]
+  },
+  "four-roses-bourbon-formerly-yellow-label": {
+    "name": "Four Roses Bourbon (formerly Yellow Label)",
+    "family": "Whiskey",
+    "sampleYear": null,
+    "dateLabel": "September 28, 2022 review · standard 80-proof core bourbon 40%, producer-supplied sample, batch unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Nick Beiter / Breaking Bourbon",
+    "sourceUrl": "https://breakingbourbon.com/review/four-roses-bourbon",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Light spice and floral impressions with apricot and peach with a touch of caramel and oak."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Gentle dried apricot and peach, citrus blossom and lavender; faint spice and fresh oak."
+      },
+      {
+        "stage": "Finish",
+        "line": "Fruit and floral character slowly recede, leaving light brown sugar and mellow spice."
+      }
+    ]
+  },
+  "wl-weller-special-reserve": {
+    "name": "W.L. Weller Special Reserve",
+    "family": "Whiskey",
+    "sampleYear": null,
+    "dateLabel": "November 19, 2020 review · Special Reserve 45%, purchase in 2020 stated but supplied sample also disclosed; acquisition unclear, batch unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Nick Beiter / Breaking Bourbon",
+    "sourceUrl": "https://www.breakingbourbon.com/review/weller-special-reserve-2020",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Gentle, pronounced sweetness with honey, caramel, vanilla and subtle fruit; a small oak accent."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Soft vanilla, honey and caramel with faint oak and a floral accent."
+      },
+      {
+        "stage": "Finish",
+        "line": "A little warmth and stronger oak give way to returning honey and caramel; delicate ending."
+      }
+    ]
+  },
+  "knob-creek-bourbon": {
+    "name": "Knob Creek Bourbon",
+    "family": "Whiskey",
+    "sampleYear": null,
+    "dateLabel": "November 12, 2020 review · specifically 9 Year small-batch bourbon 50%, producer-supplied sample, batch unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Jordan Moskal / Breaking Bourbon",
+    "sourceUrl": "https://www.breakingbourbon.com/review/knob-creek-small-batch-9-year-bourbon",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Oak takes the lead alongside green peppercorn, mild sweet vanilla and toasted caramel; comparatively light mouthfeel."
+      },
+      {
+        "stage": "Aroma",
+        "line": "A little nuttiness, vanilla and gentle oak, caramel, faint char and fresh marshmallow."
+      },
+      {
+        "stage": "Finish",
+        "line": "Mature oak, vanilla and leather, followed by black pepper and rye spice; woody warmth persists."
+      }
+    ]
+  },
+  "michters-us1-small-batch-bourbon": {
+    "name": "Michter's US*1 Small Batch Bourbon",
+    "family": "Whiskey",
+    "sampleYear": null,
+    "dateLabel": "November 29, 2025 panel tasting · US*1 Small Batch Straight Bourbon 45.7%, 700 mL, batch unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Alexander Thürer, Roland Graf and Erhard Ruthner / Falstaff",
+    "sourceUrl": "https://www.falstaff.com/en/spirits/michters-distillery-llc-michters-us1-small-batch-straight-bourbon",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Soft opening becomes fuller mid-palate, combining honey-like sweetness, spice, oak, vanilla and caramel with a faint fruity accent."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Expressive vanilla, oak, caramel and spice, with sweetness and a trace of almond."
+      },
+      {
+        "stage": "Finish",
+        "line": "Long, balanced and full in texture."
+      }
+    ]
   }
 });
 export function getIndependentTastingReference(entry) {
