@@ -23,7 +23,12 @@ test('five separately scoped craft tequila reviews preserve actual aroma, palate
  const a=getIndependentTastingReference(entries.find(x=>x.id==='fortaleza-anejo'));
  assert.match(a.dateLabel,/Lote 59-A/);assert.match(a.dateLabel,/producer visit/i);
  assert.match(getIndependentTastingReference(entries.find(x=>x.id==='fortaleza-reposado')).dateLabel,/not Winter Blend/);
- assert.equal(getIndependentTastingReference(entries.find(x=>x.id==='siete-leguas-reposado')),null);
+ // Reposado gained its own historical sample in revision710; never inherit the Blanco or Añejo review.
+ const reposado=entries.find(x=>x.id==='siete-leguas-reposado');
+ const separate=getIndependentTastingReference(reposado);
+ assert.equal(separate.sourceUrl,'https://www.diffordsguide.com/beer-wine-spirits/1324/7-siete-leguas-reposado');
+ assert.match(separate.dateLabel,/November 19, 2011 historical tasting/);
+ assert.equal(getIndependentTastingReference({...reposado,name:'Siete Leguas Blanco'}),null);
 });
 test('Fortaleza lot-specific allspice finish opens its own independent reference',async()=>{
  const ui=await mount('?family=Spirit&category=Tequila&tasting=1&tastingStage=Additional+finish&q=allspice');

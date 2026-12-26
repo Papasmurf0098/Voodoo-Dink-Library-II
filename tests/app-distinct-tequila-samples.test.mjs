@@ -28,7 +28,12 @@ test('five distinct exact tequila samples preserve subjective source, stage, dat
  assert.match(historic.dateLabel,/35% historical 700 mL.*not the 40% primary reference/i);
  assert.equal(historic.sampleYear,'2024');
  assert.equal(getIndependentTastingReference(entries.find(e=>e.id==='clase-azul-tequila-plata')),null);
- assert.equal(getIndependentTastingReference(entries.find(e=>e.id==='siete-leguas-reposado')),null);
+ // Reposado gained its own historical sample in revision710; never inherit the Blanco or Añejo review.
+ const reposado=entries.find(e=>e.id==='siete-leguas-reposado');
+ const separate=getIndependentTastingReference(reposado);
+ assert.equal(separate.sourceUrl,'https://www.diffordsguide.com/beer-wine-spirits/1324/7-siete-leguas-reposado');
+ assert.match(separate.dateLabel,/November 19, 2011 historical tasting/);
+ assert.equal(getIndependentTastingReference({...reposado,name:'Siete Leguas Blanco'}),null);
 });
 test('distinct additional finish remains separately searchable and its exact sample opens in the profile',async()=>{
  const state={family:'Spirit',category:'Tequila',confidence:'All',scope:'all',favorites:new Set(),recent:[],dish:'',flavor:'',menu:'',query:'charred rubber',tastingOnly:true,tastingStage:'Additional finish'};

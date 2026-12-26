@@ -1,5 +1,9 @@
 # Current audit status · December 26, 2026
 
+## Candidate706–710 · exact agave sample references
+
+[2026 Bartender Spirits Awards](https://bartenderspiritsawards.com/en/winner-companies/2026/banter-pr-3669.htm) lists separate Blanco and Silver and Reposado results; only precise Blanco and Reposado notes used, no sample proof stated. [Difford Añejo](https://www.diffordsguide.com/beer-wine-spirits/1120/herradura-anejo-tequila) historical page updated May 1, 2020; [Siete Leguas Reposado](https://www.diffordsguide.com/beer-wine-spirits/1324/7-siete-leguas-reposado) sampled November 19, 2011; [2024 TAG Reserva 44](https://tagspiritsawards.com/result/avion-reserva-44-extra-anejo-100-agave-tequila/) exact judged 40% expression. [Exact ledger](audits/independent-agave-706-2026-12-26.json). No current-venue, price, award-ranking or unobserved flavor assertion.
+
 ## Candidate696–700 · five world whisky reference samples
 
 [Tina Gellie / Decanter, 2024 masterclass (updated January 30, 2025)](https://www.decanter.com/wine-reviews-tastings/nikka-whisky-masterclass-dfwe-singapore-2024-543429/) provides the standard Miyagikyo, Yoichi and Taketsuru expressions. Recorded flavor context is not reassigned as a staged palate for Yoichi or Taketsuru. [Kara Newman / Wine Enthusiast, March 1, 2016 issue](https://www.wineenthusiast.com/buying-guide/hibiki-21-years-old/) has exact Hibiki 21 blind historical aroma and palate only. [IWSC 2014 Oban 14 result](https://www.iwsc.net/results/detail/54786/oban-14-yo-single-malt-scotch-whisky) has distinct stages but no reported proof. [Exact sample ledger](audits/independent-world-696-2026-12-26.json). No current venue sample, strength or inventory assertion.
