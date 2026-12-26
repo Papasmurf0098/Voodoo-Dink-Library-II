@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 700;
+const APP_REVISION = 705;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -676,6 +676,16 @@ function settlePendingSearch() {
 // A card touched during the debounce may belong to the previous selection.
 // Only activate the same named control if it survives the latest render.
 function currentLibraryControl(target,key) {
+  if(target.matches('.table-separate-open')){
+    if(state.selectedId||studyRound)return null;
+    const {drinkId:id,tablePrimary:primary,tableSecondary:secondary,separateDish:choice}=target.dataset;
+    if(searchTimer)renderLibrary();
+    const detail=document.querySelector('#tablePairingSeparateNonalcoholic');
+    const current=validSeparateTableChoice(primary,secondary,choice,id)&&detail.open&&!detail.hidden&&
+      [...detail.querySelectorAll('.table-separate-open')].find(node=>node.dataset.drinkId===id&&node.dataset.separateDish===choice&&node.dataset.tablePrimary===primary&&node.dataset.tableSecondary===secondary);
+    if(!current){focusSearchResults();return null;}
+    current.focus({preventScroll:true});return current;
+  }
   if(target.matches('.table-pairing-open')){
     if(state.selectedId||studyRound)return null;
     const id=target.dataset.drinkId,primary=target.dataset.tablePrimary,secondary=target.dataset.tableSecondary;
@@ -913,25 +923,30 @@ function handleClick(event) {
       const noteId=sectionLink.dataset.profileNote;
       const trainingNote=sectionLink.dataset.trainingNote;
       const trainingField=sectionLink.dataset.trainingField;
-      const pairingDish=sectionLink.dataset.profilePairing,primaryReturn=sectionLink.dataset.profilePrimaryReturn;
-      const activeEntry=(pairingDish||primaryReturn)?state.entries.find(item=>item.id===state.selectedId):null;
+      const pairingDish=sectionLink.dataset.profilePairing,primaryReturn=sectionLink.dataset.profilePrimaryReturn,separateReturn=sectionLink.dataset.profileSeparateReturn;
+      const activeEntry=(pairingDish||primaryReturn||separateReturn)?state.entries.find(item=>item.id===state.selectedId):null;
       const pairingContext=pairingDish&&tableProfileSecondary(activeEntry);
       const primaryPairing=primaryServicePairing(activeEntry);
       const primaryJump=elements.profilePanel.querySelector('.service-primary-pairing-jump');
       const primaryOrigin=primaryPairing?.dishId===pairingDish&&sectionLink===primaryJump;
       const secondaryOrigin=pairingContext?.dish.id===pairingDish&&sectionLink.closest('.service-secondary-pairing');
-      const exactPairingTarget=pairingDish&&section.id==='profilePairings'&&(primaryOrigin||secondaryOrigin)
+      const separateContext=tableSeparateProfileContext(activeEntry);
+      const separateJump=elements.profilePanel.querySelector('.service-separate-pairing-jump');
+      const separateOrigin=separateContext?.dish.id===pairingDish&&sectionLink===separateJump;
+      const exactPairingTarget=pairingDish&&section.id==='profilePairings'&&(primaryOrigin||secondaryOrigin||separateOrigin)
         ? [...section.querySelectorAll('[data-pairing-dish]')].find(node=>node.dataset.pairingDish===pairingDish):null;
       const exactPrimaryReturn=primaryReturn&&section.id==='profileService'&&primaryPairing?.dishId===primaryReturn&&
         sectionLink.closest('[data-pairing-dish]')?.dataset.pairingDish===primaryReturn&&primaryJump?.dataset.profilePairing===primaryReturn
         ? primaryJump:null;
+      const exactSeparateReturn=separateReturn&&section.id==='profileService'&&separateContext?.dish.id===separateReturn&&
+        sectionLink.closest('[data-pairing-dish]')?.dataset.pairingDish===separateReturn&&separateJump?.dataset.profilePairing===separateReturn?separateJump:null;
       const techniqueLine=sectionLink.dataset.techniqueSourceLine;
       const techniqueField=sectionLink.dataset.techniqueSourceField;
       const exactTechniqueLines=techniqueLine===undefined?[]:[...section.querySelectorAll('li[data-training-technique-line]')].filter(node=>
         node.textContent===techniqueLine&&node.closest('[data-training-field]')?.dataset.trainingField===techniqueField);
       // A source return uses an exact mapped product and original field;
       // never substitute a different field or a generic menu ingredient.
-      const target=pairingDish?exactPairingTarget:primaryReturn?exactPrimaryReturn:section.id==='profilePalateSearch'?section.querySelector('summary'):
+      const target=pairingDish?exactPairingTarget:primaryReturn?exactPrimaryReturn:separateReturn?exactSeparateReturn:section.id==='profilePalateSearch'?section.querySelector('summary'):
         sectionLink.hasAttribute('data-service-palate-return')&&section.id==='profileService'?section.querySelector('.service-palate-search'):
         sectionLink.hasAttribute('data-service-tasting-return')&&section.id==='profileService'?section.querySelector('.service-tasting-reference'):techniqueLine!==undefined?(exactTechniqueLines.length===1?exactTechniqueLines[0]:null):trainingNote?[...section.querySelectorAll('button[data-profile-note]')].find(node=>
         node.dataset.profileNote===trainingNote&&node.closest('[data-training-field]')?.dataset.trainingField===trainingField)
@@ -3327,6 +3342,18 @@ function individualMenuNonalcoholic(id){
     return pair?[{entry,pair}]:[];
   }).sort((a,b)=>a.entry.name.localeCompare(b.entry.name)||a.entry.id.localeCompare(b.entry.id));
 }
+// A separate inspection is eligible only while the exact no-shared-result
+// two-dish, menu-listed nonalcoholic selection still exists.
+function validSeparateTableChoice(primary,secondary,choice,id){
+  if(state.foodUnavailable||state.pendingDish||!exactMenuNonalcoholicScope()||primary!==state.dish||primary!==tablePairing?.primary||secondary!==tablePairing?.second||!tablePairing.open||!primary||!secondary||primary===secondary||![primary,secondary].includes(choice))return null;
+  const dishes=[primary,secondary].map(key=>state.food.find(d=>d.id===key&&d.status==='listed'));
+  if(dishes.some(d=>!d)||sharedMenuNonalcoholic(primary,secondary).length)return null;
+  const groups=[individualMenuNonalcoholic(primary),individualMenuNonalcoholic(secondary)];
+  if(groups.some(rows=>!rows.length))return null;
+  const index=choice===primary?0:1;
+  const match=groups[index].find(row=>row.entry.id===id);
+  return match?{dish:dishes[index],...match}:null;
+}
 function renderSeparateNonalcoholic(primary,second,shared){
   if(!second||shared.length||!exactMenuNonalcoholicScope()){clearSeparateNonalcoholic();return;}
   const choices=[individualMenuNonalcoholic(primary.id),individualMenuNonalcoholic(second.id)];
@@ -3336,7 +3363,7 @@ function renderSeparateNonalcoholic(primary,second,shared){
   if(detail.dataset.pair!==key){detail.open=false;detail.dataset.pair=key;}
   const summary=detail.querySelector('summary'),label='Separate non-alcoholic options ('+choices.map(rows=>rows.length).join(' + ')+')';
   if(summary.textContent!==label)summary.textContent=label;
-  const markup=[primary,second].map((dish,index)=>`<section data-separate-dish="${escapeAttribute(dish.id)}" aria-labelledby="tableSeparateDish${index}"><h3 id="tableSeparateDish${index}">${escapeHtml(dish.name)} (${choices[index].length})</h3><ul>${choices[index].map(({entry,pair})=>`<li data-separate-drink="${escapeAttribute(entry.id)}"><strong>${escapeHtml(entry.name)}</strong><p>${escapeHtml(pair.reason||'No specific pairing reason documented.')}</p>${pairingGuidance(entry,pair).map(note=>`<small>${escapeHtml(note)}</small>`).join('')}</li>`).join('')}</ul></section>`).join('');
+  const markup=[primary,second].map((dish,index)=>`<section data-separate-dish="${escapeAttribute(dish.id)}" aria-labelledby="tableSeparateDish${index}"><h3 id="tableSeparateDish${index}">${escapeHtml(dish.name)} (${choices[index].length})</h3><ul>${choices[index].map(({entry,pair})=>`<li data-separate-drink="${escapeAttribute(entry.id)}"><button type="button" class="text-button table-separate-open" data-drink-id="${escapeAttribute(entry.id)}" data-separate-dish="${escapeAttribute(dish.id)}" data-table-primary="${escapeAttribute(primary.id)}" data-table-secondary="${escapeAttribute(second.id)}" aria-label="Open ${escapeAttribute(entry.name)} for ${escapeAttribute(dish.name)}"><strong>${escapeHtml(entry.name)}</strong> ↗</button><p>${escapeHtml(pair.reason||'No specific pairing reason documented.')}</p>${pairingGuidance(entry,pair).map(note=>`<small>${escapeHtml(note)}</small>`).join('')}</li>`).join('')}</ul></section>`).join('');
   if(content.innerHTML!==markup)content.innerHTML=markup;
   detail.hidden=false;
 }
@@ -3739,6 +3766,7 @@ function openProfile(id, trigger = document.activeElement, {studyTrainingSource=
     state.scrollY = window.scrollY;
     returnId = id;
     returnOrigin = trigger?.matches?.('.supplemental-result-link') ? {kind:'supplemental',product:productNoteJump}
+      : trigger?.matches?.('.table-separate-open') ? {kind:'table-separate',dish:state.dish,second:tablePairing?.second,choice:trigger.dataset.separateDish}
       : trigger?.matches?.('.table-pairing-open') ? {kind:'table-pairing',dish:state.dish,second:tablePairing?.second}
       : trigger?.matches?.('.dish-example-open') ? {kind:'example',dish:state.dish}
       : trigger?.matches?.('.card-open') ? {kind:'card'}
@@ -4041,6 +4069,15 @@ function collectionReturnTarget(origin,id) {
     const target=[...panel.querySelectorAll('.supplemental-result-link')].find(node=>node.dataset.drinkId===id&&node.dataset.ingredientNoteJump===origin.product);
     if(target&&!panel.hidden){target.closest('details').open=true;if(usable(target))return target;}
     return elements.resultCount;
+  }
+  if(origin?.kind==='table-separate'){
+    const detail=document.querySelector('#tablePairingSeparateNonalcoholic');
+    if(validSeparateTableChoice(origin.dish,origin.second,origin.choice,id)&&!detail.hidden){
+      const exact=[...detail.querySelectorAll('.table-separate-open')].find(node=>node.dataset.drinkId===id&&node.dataset.separateDish===origin.choice);
+      if(exact){detail.open=true;if(usable(exact))return exact;}
+    }
+    const table=document.querySelector('#tablePairing');const select=table?.querySelector('#tablePairingSelect');
+    return usable(select)?select:elements.resultCount;
   }
   if(origin?.kind==='table-pairing'){
     const details=document.querySelector('#tablePairing');
@@ -5369,11 +5406,23 @@ function restoreProfilePairingNavigation(position){
   const targets={picker:controls.select,jump:choice?controls.jump:null,group,return:group?.querySelector('[data-action="profile-return-pairing-picker"]'),brief:elements.profilePanel.querySelector('[data-action="profile-pairing-picker"]')};
   return typeof position?.pairingNavFocus==='string'&&Object.hasOwn(targets,position.pairingNavFocus)?targets[position.pairingNavFocus]||null:null;
 }
+function separatePairingReturnMarkup(dishId){
+  return `<button type="button" class="text-button service-pairing-jump" data-profile-section="profileService" data-profile-separate-return="${escapeAttribute(dishId)}" aria-controls="profileService">Back to separate option ↑</button>`;
+}
+function refreshSeparatePairingReturn(entry){
+  const pair=tableSeparateProfileContext(entry)?.pair;
+  for(const group of elements.profilePanel.querySelectorAll('#profilePairings [data-pairing-dish]')){
+    const old=group.querySelector('[data-profile-separate-return]');
+    if(pair?.dishId!==group.dataset.pairingDish){old?.remove();continue;}
+    if(!old){const template=document.createElement('template');template.innerHTML=separatePairingReturnMarkup(pair.dishId);group.querySelector('.pairing-explore')?.before(template.content);}
+  }
+}
 function pairingsMarkup(entry) {
   const match = selectedPairing(entry);
   const allPairs = entry.pairings?.restaurant || [];
   const pairs = match ? [match, ...allPairs.filter(pair => pair !== match)] : allPairs;
   const primary=primaryServicePairing(entry);
+  const separate=tableSeparateProfileContext(entry)?.pair;
   return `
     <section class="content-section" id="profilePairings" tabindex="-1" aria-labelledby="profilePairingsTitle">
       <div class="section-heading"><span>02</span><h2 id="profilePairingsTitle">From the kitchen</h2></div>
@@ -5387,7 +5436,7 @@ function pairingsMarkup(entry) {
           <p>${escapeHtml(pair.reason)}</p>
           ${editorialPairingEvidence(pair)}
           ${pairingGuidance(entry, pair).map((note) => `<p class="pairing-caution"><strong>Consider:</strong> ${escapeHtml(note)}</p>`).join('')}
-          ${pair===primary?`<button type="button" class="text-button service-pairing-jump service-primary-pairing-return" data-profile-section="profileService" data-profile-primary-return="${escapeAttribute(pair.dishId)}" aria-controls="profileService" aria-label="Back to ${escapeAttribute(pair.name)} service summary">Back to service summary ↑</button>`: ''}
+          ${pair===separate?separatePairingReturnMarkup(pair.dishId):pair===primary?`<button type="button" class="text-button service-pairing-jump service-primary-pairing-return" data-profile-section="profileService" data-profile-primary-return="${escapeAttribute(pair.dishId)}" aria-controls="profileService" aria-label="Back to ${escapeAttribute(pair.name)} service summary">Back to service summary ↑</button>`: ''}
           ${pairs.length>=PROFILE_PAIRING_NAV_MIN?`<button type="button" class="text-button service-pairing-jump" data-action="profile-return-pairing-picker" data-dish="${escapeAttribute(pair.dishId)}" aria-controls="profilePairingNavigation" hidden>Back to dish picker ↑</button>`:''}
           <button class="pairing-explore" ${state.foodUnavailable ? 'disabled' : ''} data-action="pair-dish" data-dish="${escapeAttribute(pair.dishId)}">Other drinks for this dish</button>
         </div>`).join('')}</div>
@@ -5480,7 +5529,24 @@ function primaryServicePairingJump(entry){
   const pair=primaryServicePairing(entry);
   return pair?`<button type="button" class="text-button service-pairing-jump service-primary-pairing-jump" data-profile-section="profilePairings" data-profile-pairing="${escapeAttribute(pair.dishId)}" aria-controls="profilePairings" aria-label="Read pairing details for ${escapeAttribute(pair.name)}">Read pairing details ↓</button>`:'';
 }
+function tableSeparateProfileContext(entry){
+  const origin=returnOrigin;
+  if(!entry||returnId!==entry.id||origin?.kind!=='table-separate'||history.state?.voodoo?.depth!==1)return null;
+  return validSeparateTableChoice(origin.dish,origin.second,origin.choice,entry.id);
+}
+function separateServicePairingMarkup(entry,summary){
+  const context=tableSeparateProfileContext(entry);
+  if(!context)return '';
+  const {dish,pair}=context;
+  const qualified=Boolean(entry.pairingReview?.conditional||pair.conditional);
+  const unresolved=/unresolved/i.test(entry.research?.flavorCheck?.status||'');
+  const scopedReference=summary.label.startsWith('Conditional reference')&&Boolean(summary.scope)&&summary.notes.length>0;
+  const reason=unresolved&&!(scopedReference&&qualified)?'Recorded suggestion; confirm the reference first.':(pair.reason||'No specific pairing reason documented.');
+  return `<div class="service-pairings"><h3>Separate option · ${escapeHtml(dish.name)}</h3>${pairingMenuServiceMarkup(dish.id)}<p>${escapeHtml(reason)}</p><small>Editorial suggestion for this dish, not a shared pairing. Confirm current recipe and service${qualified?' and reference bottle':''}.</small><button type="button" class="text-button service-pairing-jump service-separate-pairing-jump" data-profile-section="profilePairings" data-profile-pairing="${escapeAttribute(dish.id)}" aria-controls="profilePairings">Read pairing details for ${escapeHtml(dish.name)} ↓</button>${dishMenuContextMarkup(dish)}${dishServiceEvidenceMarkup(dish)}</div>`;
+}
 function servicePairingMarkup(entry,summary) {
+  const separate=separateServicePairingMarkup(entry,summary);
+  if(separate)return separate;
   const unresolved = /unresolved/i.test(entry.research?.flavorCheck?.status || '');
   const scopedReference=summary.label.startsWith('Conditional reference') && Boolean(summary.scope) && summary.notes.length>0;
   const pairs = entry.pairings?.restaurant || [];
@@ -6267,6 +6333,7 @@ function refreshProfileFoodContext(dishChanged) {
     }
   }
   refreshProfilePairingServiceLabels(entry);
+  refreshSeparatePairingReturn(entry);
   const comparison=panel.querySelector('#compareOutput');
   if (comparison && !comparison.hidden) refreshComparisonDish(comparison);
   refreshCompareCandidateScope();
