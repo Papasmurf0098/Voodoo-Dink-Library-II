@@ -879,6 +879,23 @@ export function getPublishedDishLookupRate(dish,query='',service=''){
   return note?.label===rate.label&&note.sourceUrl===rate.noteSourceUrl?rate:null;
 }
 
+// The menu publishes one standard combination price, not a price for
+// an individual soup, side, entree, paired drink or unspecified upgrade.
+export const YOU_PICK_TWO_PRICE_REFERENCE=Object.freeze({
+  program:'You Pick 2',programId:'program:you-pick-2',comboOnly:true,
+  rate:'$15.99',scope:'Mon–Fri open–3 PM',
+  detail:'Choose one soup, salad or side and one entree. Upgrades listed, not priced; not a per-item or drink price.',
+  checkedAt:'2026-12-26',sourceUrl:'https://voodoobayou.com/menu/',
+});
+export function getPublishedLunchComboScope(dish,query='',service=''){
+  if(dish?.status!=='listed')return null;
+  const ref=YOU_PICK_TWO_PRICE_REFERENCE;
+  const phrase=' '+tokenize(query).join(' ')+' ';
+  if(service!==ref.programId&&(service||!phrase.includes(' you pick 2 ')))return null;
+  const note=programDishNote(dish,ref.programId,query);
+  return note?.label==='You Pick 2 lunch special'&&note.sourceUrl===ref.sourceUrl?ref:null;
+}
+
 // Dated exact menu relationship ledger: a plate mentioning a side does not
 // establish the standalone recipe or transfer any pairing/ingredient claim.
 // If a record changes, suppress that relationship until reviewed again.

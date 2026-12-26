@@ -25,7 +25,7 @@ import {
   isAdditionalTastingScope,
   searchMatchContext,
   searchMatchExcerpts,
-  searchDishes, getDishMenuLinks, getPublishedDishLookupRate, getPublishedDishServiceRates,
+  searchDishes, getDishMenuLinks, getPublishedDishLookupRate, getPublishedDishServiceRates, getPublishedLunchComboScope, YOU_PICK_TWO_PRICE_REFERENCE,
   DISH_SERVICES,DISH_PROGRAMS,DISH_LOOKUP_SERVICES,dishLookupServiceLabel,
   dishSearchAlias, dishServiceContextMatch,
   searchComparison,
@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 575;
+const APP_REVISION = 580;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -462,6 +462,7 @@ function renderShell() {
             <summary>Find one drink for two dishes</summary>
             <p class="table-pairing-note"><strong id="tablePairingPrimary"></strong> Choose another dish to see shared reviewed suggestions in your current drink selection. The catalog stays unchanged. Confirm actual bottle, recipe and service.</p>
             <p id="tablePairingProgram" class="table-pairing-note" hidden></p>
+            <p id="tablePairingPriceScope" class="program-price-scope" hidden></p>
             <label for="tablePairingSearch">Find second dish</label>
             <input id="tablePairingSearch" type="search" class="select-control" placeholder="Dish, ingredient or menu section" autocomplete="off" maxlength="100" aria-describedby="tablePairingPrimary tablePairingSearchCount" disabled />
             <p id="tablePairingSearchCount" class="table-pairing-note" role="status" aria-atomic="true" hidden></p>
@@ -2991,13 +2992,17 @@ function updateHappyHourRateVisibility(id,show){
 
 // A scoped result set has one dated source/caution, associated with
 // each price-bearing action. Keep the original detailed evidence in profiles.
+function comboPriceMarkup(ref=YOU_PICK_TWO_PRICE_REFERENCE){
+  return `Published ${escapeHtml(ref.program)}: <strong>${escapeHtml(ref.rate)}</strong> standard combination · ${escapeHtml(ref.scope)}. ${escapeHtml(ref.detail)} Checked ${escapeHtml(ref.checkedAt)}; confirm current price and portion. <a href="${escapeAttribute(ref.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated You Pick 2 combination price source (opens in a new tab)">Menu source ↗</a>`;
+}
+
 function renderProgramPriceScope(id,rate,dish) {
   const node=document.querySelector('#'+id);
   if(!node)return;
   const url=rate&&safeUrl(rate.sourceUrl);
-  const markup=rate&&url?`Published ${escapeHtml(rate.program)} rates · ${escapeHtml(rate.scope)}. Checked ${escapeHtml(rate.checkedAt)}; confirm current price${dish?', portion and eligibility':' and eligibility'}. <a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated venue program price source (opens in a new tab)">Menu source ↗</a>`:'';
+  const markup=rate&&url?rate.comboOnly?comboPriceMarkup(rate):`Published ${escapeHtml(rate.program)} rates · ${escapeHtml(rate.scope)}. Checked ${escapeHtml(rate.checkedAt)}; confirm current price${dish?', portion and eligibility':' and eligibility'}. <a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated venue program price source (opens in a new tab)">Menu source ↗</a>`:'';
   if(node.innerHTML!==markup){
-    if(node.contains(document.activeElement))(dish?document.querySelector('#dishLookupInput'):elements.resultCount)?.focus({preventScroll:true});
+    if(node.contains(document.activeElement))(id==='tablePairingPriceScope'?document.querySelector('#tablePairingSelect'):dish?document.querySelector('#dishLookupInput'):elements.resultCount)?.focus({preventScroll:true});
     node.innerHTML=markup;
   }
   node.hidden=!markup;
@@ -3047,7 +3052,7 @@ function renderDishLookup() {
   const count = document.querySelector('#dishLookupCount');
   const visible = results.slice(0,dishLookupVisible);
   const priced=visible.map(dish=>({dish,rate:getPublishedDishLookupRate(dish,field.value,service.value)}));
-  renderProgramPriceScope("dishProgramPriceScope",priced.find(row=>row.rate)?.rate,true);
+  renderProgramPriceScope("dishProgramPriceScope",priced.find(row=>row.rate)?.rate||visible.map(dish=>getPublishedLunchComboScope(dish,field.value,service.value)).find(Boolean),true);
   const summary = `${results.length} ${results.length===1?'dish':'dishes'} · Showing ${visible.length}`;
   if (count.textContent !== summary) count.textContent = summary;
   const markup = priced.map(({dish,rate})=>{
@@ -3213,6 +3218,7 @@ function renderTablePairing(results){
   jump.setAttribute('aria-expanded',String(!jump.hidden&&Boolean(tablePairing?.primary===primary?.id&&tablePairing?.open)));
 
   if(!reviewedPrimary){
+    renderProgramPriceScope("tablePairingPriceScope",null,true);
     if(!state.foodUnavailable)tablePairing=null;
     details.open=false;select.disabled=true;deck.hidden=true;more.hidden=true;clear.hidden=true;resetOptions();hideSearch();
     if(renderedTablePairingMarkup!==''){deck.innerHTML='';renderedTablePairingMarkup='';}
@@ -3223,6 +3229,7 @@ function renderTablePairing(results){
   if(!choices.some(d=>d.id===tablePairing.second))tablePairing.second='';
   if(details.open!==tablePairing.open)details.open=tablePairing.open;
   if(!details.open||details.hidden){
+    renderProgramPriceScope("tablePairingPriceScope",null,true);
     resetOptions();select.disabled=true;deck.hidden=true;more.hidden=true;clear.hidden=true;hideSearch();
     if(renderedTablePairingMarkup!==''){deck.innerHTML='';renderedTablePairingMarkup='';}
     return;
@@ -3280,6 +3287,8 @@ function renderTablePairing(results){
   }
   const second=choices.find(d=>d.id===tablePairing.second),matches=pairsByDish.get(second?.id)||[];
   const lunchContext=Boolean(lunchChoices.length||exactLunchTablePair(primary,second));
+  const combo=(!second&&lunchChoices.length)||exactLunchTablePair(primary,second);
+  renderProgramPriceScope("tablePairingPriceScope",combo?YOU_PICK_TWO_PRICE_REFERENCE:null,true);
   program.hidden=!lunchContext;
   if(lunchContext){
     const grouping=grouped.length&&!pinned?'Recorded You Pick 2 complementary choices are grouped first.':lunchChoices.length?'Recorded You Pick 2 complementary choices are labeled when shown.':'Recorded You Pick 2 combination.';
@@ -3288,7 +3297,7 @@ function renderTablePairing(results){
   }
   const menuText=tableMenuContextText(primary,second,query);
   menuContext.hidden=!menuText;if(menuContext.textContent!==menuText)menuContext.textContent=menuText;
-  select.setAttribute('aria-describedby',[lunchContext?'tablePairingProgram':'','tablePairingSearchCount',menuText?'tablePairingMenuContext':'','tablePairingCount'].filter(Boolean).join(' '));
+  select.setAttribute('aria-describedby',[lunchContext?'tablePairingProgram':'',combo?'tablePairingPriceScope':'','tablePairingSearchCount',menuText?'tablePairingMenuContext':'','tablePairingCount'].filter(Boolean).join(' '));
   [...select.options].forEach((option,i)=>{if(option.textContent!==optionLabels[i][1])option.textContent=optionLabels[i][1];});
   select.value=tablePairing.second;
   if(second&&facets.dishCounts.get(second.id)){
@@ -5044,7 +5053,7 @@ function secondaryServicePairingMarkup(entry,summary){
   const scoped=summary.label.startsWith('Conditional reference')&&Boolean(summary.scope)&&summary.notes.length>0;
   const qualified=Boolean(entry.pairingReview?.conditional||pair.conditional);
   const reason=unresolved&&!(scoped&&qualified)?'Recorded suggestion; confirm the reference first.':(pair.reason||'No specific pairing reason documented.');
-  return `<div class="service-secondary-pairing"><h3>Second dish · ${escapeHtml(dish.name)}</h3><p>${escapeHtml(reason)}</p><small>Editorial suggestion${qualified?' · Confirm reference bottle or recipe':''}.</small>${menuText?`<small class="table-pairing-menu-context">${escapeHtml(menuText)}</small>`:''}${lunch?'<small>For the ordinary dish, notes may describe its regular preparation, not the special. Confirm current service and portion.</small>':''}${dishMenuContextMarkup(dish)}${dishServiceEvidenceMarkup(dish)}<button type="button" class="text-button service-pairing-jump" data-profile-section="profilePairings" data-profile-pairing="${escapeAttribute(dish.id)}" aria-controls="profilePairings">Read pairing details for ${escapeHtml(dish.name)} ↓</button></div>`;
+  return `<div class="service-secondary-pairing"><h3>Second dish · ${escapeHtml(dish.name)}</h3><p>${escapeHtml(reason)}</p><small>Editorial suggestion${qualified?' · Confirm reference bottle or recipe':''}.</small>${menuText?`<small class="table-pairing-menu-context">${escapeHtml(menuText)}</small>`:''}${lunch?`<small>For the ordinary dish, notes may describe its regular preparation, not the special. Confirm current service and portion.</small><p class="program-price-scope table-combo-price">${comboPriceMarkup()}</p>`:''}${dishMenuContextMarkup(dish)}${dishServiceEvidenceMarkup(dish)}<button type="button" class="text-button service-pairing-jump" data-profile-section="profilePairings" data-profile-pairing="${escapeAttribute(dish.id)}" aria-controls="profilePairings">Read pairing details for ${escapeHtml(dish.name)} ↓</button></div>`;
 }
 
 // Primary navigation is available only for the exact current listed dish.
