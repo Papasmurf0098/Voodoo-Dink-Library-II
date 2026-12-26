@@ -1,0 +1,5 @@
+# Five additional exact American whiskey tasting observations
+
+**Problem:** The four core bourbon expressions and Mellow Corn currently have no secondary independent tasting card. Add exact distinct published observations to existing profiles, including historical releases and differing texture impressions, not replacements for current primary notes.
+**Plan:** Verify name/proof, sensory stage, publication or tasting date, disclosure and URL from each firsthand reviewer; allow the date-qualified evidence only in the additional reference layer. Two 2015 Old Forester reviews, 2016 Mellow Corn, historical 2006 Russell's Reserve blind review, and July 2026 Widow Jane lab tasting. No assertions about current venue bottle, batch, strength or ingredients.
+**Acceptance:** five on-record exact identity-guarded cards, 196→201 references, correct stage and direct source, additive recovery cohort and exact search results, existing catalog copies and evidence untouched. Test independently derived stage/search expected fixture and published UI.

@@ -2,6 +2,12 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate656–660:** five additional exact-scope whiskey tasting observations (two historical Old Forester, Mellow Corn, Russell’s Reserve 10, Widow Jane 10). 196→201 independent cards; historical reviews and actual sample date separate from venue bottle. No catalog changes.
+
+**Verified636–650:** corrected inherited asynchronous history regression test and byte-preserved earlier records; four exact original training field navigation shortcuts and separate field-specific practice, full builds unchanged. 1,060 tests per CI timezone, 86 exact published files; simulated narrow large-text workflow exercised.
+
+**Candidate651–655:** direct paired original training field comparison shortcuts; CI/Pages pending.
+
 **Verified635** (2026-12-26): all 1,052 tests in each CI timezone; 80 exact published files; actual narrow desktop layout checked. Optional Brunch price scan covers seven profiles and nine exact placements, including separate $18 per person and $17.99 unit not restated for two drinks, $80 unit not restated, one scoped dated source. Default unpriced. No new source claims.
 
 **Verified625–630:** venue-weekday one-tap food menu reference (America/New_York) without automatic service or stock claims; price jump from existing comparison, exact reciprocal focus; source-specific Bottomless Mimosas, Boujie Bottomless, Endless Bloody Marys, derived singular search alias. Actual doubled-text desktop comparison price heading y4202.86→133.86 and return y133.44. 1050 tests in each CI zone, 80 exact published files.
