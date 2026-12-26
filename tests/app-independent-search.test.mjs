@@ -13,7 +13,7 @@ test('additional reference search is an explicit corpus with exact identity, not
  const refs=entries.filter(getIndependentTastingReference);
  assert.equal(refs.length,EXPECTED_REFERENCE_TOTAL);
  assert.deepEqual(filterCatalog(entries,base).map(e=>e.id),refs.map(e=>e.id));
- assert.deepEqual(filterCatalog(entries,{...base,query:'chicory'}).map(e=>e.id),['appleton-estate-12-year-old-rare-casks']);
+ assert.deepEqual(filterCatalog(entries,{...base,query:'chicory'}).map(e=>e.id).sort(),['appleton-estate-12-year-old-rare-casks','cynar-70-proof']);
  assert.deepEqual(filterCatalog(entries,{...base,query:'lemon oil'}).map(e=>e.id),['teremana-blanco']);
  assert.deepEqual(filterCatalog(entries,{...base,query:'2024'}),[]); // date and source names never become tasting tokens
  assert.deepEqual(filterCatalog(entries,{...base,query:'Drinkhacker'}),[]);
@@ -34,11 +34,11 @@ test('additional tasting search shows source stage and date, opens the actual no
  try{
   const select=ui.$('#tastingStageSelect');
   const additional=[...select.options].find(o=>o.value==='Additional references');
-  assert.ok(additional);assert.equal(additional.textContent,'Additional references (1)');
+  assert.ok(additional);assert.equal(additional.textContent,'Additional references (2)');
   const previous=ui.$('#resultCount').textContent;
   select.value='Additional references';select.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
-  assert.equal(ui.$('#resultCount').textContent,'1 profile');
-  const card=ui.$('.card-tasting-match');assert.match(card.textContent,/Additional.*Beverage Testing Institute.*January 19, 2024/is);
+  assert.equal(ui.$('#resultCount').textContent,'2 profiles');
+  const card=ui.$('[data-card-id="appleton-estate-12-year-old-rare-casks"] .card-tasting-match');assert.match(card.textContent,/Additional.*Beverage Testing Institute.*January 19, 2024/is);
   assert.match(card.textContent,/Finish:.*chicory/i);assert.match(card.textContent,/not.*venue/i);
   const trigger=ui.$('[data-drink-id="appleton-estate-12-year-old-rare-casks"]');
   assert.ok(trigger);trigger.focus();trigger.click();
