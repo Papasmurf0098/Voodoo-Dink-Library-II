@@ -6,3 +6,5 @@
 - [x] Content test red (no matching new pair), green for 16 exact new links; actual synthetic rendering Redfish + Creole Mustard Salmon, one Vicki Vallencourt shared card, exact separate source disclosures/Study both dishes. 77 focused checks; later final wording and UI 3/3 passed.
 - [x] Existing audit-derived counts only recalculated; 833 total, 137 editorial additions, 511 generic-only, 1405 unordered shared relationships. Root catalog exact; old metadata and all old pair objects exact.
 - [ ] Rebase onto exact verified main439 after merge. Full tests both zones and Node22/24 CI, Pages exact bytes and actual browser where available. Candidate only; no physical device claims.
+
+Initial full NY 916/923: seven pinned old-count assertions (Crabcake Benedict4→5, ribeye32→33 / compare31→32, eggs19→20 / compare18→19, redfish13→14, roast-chicken/cornbread shared92→93). Independently diffed exact prior and new IDs; preserved every assertion and updated only expected counts. Corrected 90/90 across the seven suites; full fresh NY and UTC pending.

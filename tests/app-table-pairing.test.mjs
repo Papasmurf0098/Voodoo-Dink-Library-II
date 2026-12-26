@@ -59,7 +59,7 @@ test('table pairing profile inspection and same-entry reload restore exact choic
 test('large intersection is bounded, progressively browsable and resets on a different primary dish',async()=>{
  const ui=await mount('?dish=roast-chicken');
  try{
-  assert.ok(ui.$('#tablePairing'));await open(ui);assert.match(option(ui,'cornbread').textContent,/\(92\)$/);choose(ui,'cornbread');assert.equal(ids(ui).length,6);assert.match(ui.$('#tablePairingCount').textContent,/92 reviewed profiles for both dishes/);
+  assert.ok(ui.$('#tablePairing'));await open(ui);assert.match(option(ui,'cornbread').textContent,/\(93\)$/);choose(ui,'cornbread');assert.equal(ids(ui).length,6);assert.match(ui.$('#tablePairingCount').textContent,/93 reviewed profiles for both dishes/);
   const first=ids(ui);ui.click('[data-action="table-pairing-more"]');assert.equal(ids(ui).length,12);assert.deepEqual(ids(ui).slice(0,6),first);assert.equal(new Set(ids(ui)).size,12);
   select(ui,'#dishSelect','raw-oysters');assert.equal(ui.$('#tablePairing').open,false);await open(ui);assert.equal(ui.$('#tablePairingSelect').value,'');assert.equal(ids(ui).length,0);
  }finally{ui.close();}

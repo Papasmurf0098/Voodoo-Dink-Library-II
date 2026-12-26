@@ -47,7 +47,7 @@ test('unpaired green beans link to whole plates but do not inherit pairings; exa
   assert.match(box(ui).textContent,/Pairings are for each exact dish.*preparation may differ/is);
   assert.match(box(ui).textContent,/Menu links checked 2026-12-25/);
   assert.match(ui.$('#selectedDish .dish-menu-context').textContent,/not on the standalone side line/);
-  const button=ui.$('[data-action="browse-menu-linked-dish"][data-dish="redfish"]');assert.match(button.textContent,/Redfish.*13 reviewed drink suggestions/s);
+  const button=ui.$('[data-action="browse-menu-linked-dish"][data-dish="redfish"]');assert.match(button.textContent,/Redfish.*14 reviewed drink suggestions/s);
   ui.click('[data-action="browse-menu-linked-dish"][data-dish="redfish"]');
   assert.equal(ui.$('#resultCount').textContent,'1 profile');assert.equal(ui.$('#dishSelect').value,'redfish');
   const p=new URL(ui.win.location.href).searchParams;assert.equal(p.get('family'),'Wine');assert.equal(p.get('q'),'Kim Crawford');

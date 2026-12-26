@@ -466,7 +466,7 @@ test('dish lookup finds menu components and exact service context, then preserve
     const result=ui.$('[data-action="choose-dish"][data-dish="crab-benedict"]');
     assert.ok(result);
     assert.match(result.textContent,/Crabcake Benedict/);
-    assert.match(result.textContent,/4 reviewed drink suggestions/);
+    assert.match(result.textContent,/5 reviewed drink suggestions/);
     assert.match(result.textContent,/poached eggs/);
     assert.equal(ui.$('#dishLookupResults').children.length,1);
     assert.match(ui.$('#dishLookup').textContent,/not.*allergen/i);
@@ -476,7 +476,7 @@ test('dish lookup finds menu components and exact service context, then preserve
     assert.equal(new URL(ui.win.location.href).searchParams.get('dish'),'crab-benedict');
     assert.equal(new URL(ui.win.location.href).searchParams.get('family'),'Wine');
     assert.equal(new URL(ui.win.location.href).searchParams.get('flavor'),'Citrus');
-    assert.match(ui.$('#selectedDish').textContent,/4 reviewed.*full library/i);
+    assert.match(ui.$('#selectedDish').textContent,/5 reviewed.*full library/i);
     assert.equal(ui.win.document.activeElement,ui.$('#dishSelect'));
   }finally{ui.close();}
 });

@@ -134,3 +134,5 @@ Candidate 435–439: actual 434 repeated identical reference caution for both di
 
 
 Historical navigation documents archived byte-for-byte through revision 383: [README.md](README_HISTORY_through-383.md) · [NEXT_SESSION.md](NEXT_SESSION_HISTORY_through-383.md) · [BACKLOG.md](BACKLOG_HISTORY_through-383.md) · [METRICS.md](METRICS_HISTORY_through-383.md) · [RELEASE_NOTES.md](RELEASE_NOTES_HISTORY_through-383.md). Earlier archive links remain available in each snapshot.
+
+Initial full NY 916/923: seven pinned old-count assertions (Crabcake Benedict4→5, ribeye32→33 / compare31→32, eggs19→20 / compare18→19, redfish13→14, roast-chicken/cornbread shared92→93). Independently diffed exact prior and new IDs; preserved every assertion and updated only expected counts. Corrected 90/90 across the seven suites; full fresh NY and UTC pending.

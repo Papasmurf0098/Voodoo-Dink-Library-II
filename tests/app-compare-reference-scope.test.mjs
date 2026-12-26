@@ -40,7 +40,7 @@ test('scope does not appear for primary tasting; explicit stage plus dish filter
   assert.match(ui.$('#compareStatus').textContent,new RegExp(eggs.length+'.*Deviled Eggs.*Additional finish','i'));
   assert.equal(ui.$('#compareResults').children.length,eggs.length);for(const id of eggs)assert.ok(ui.$(choice(id)));
   ui.click(scope);assert.equal(ui.$(dish).getAttribute('aria-pressed'),'true');
-  assert.match(ui.$('#compareStatus').textContent,/of 18 reviewed suggestions/i);
+  assert.match(ui.$('#compareStatus').textContent,/of 19 reviewed suggestions/i);
   query(ui,'grey goose');assert.ok(ui.$(choice('grey-goose-vodka')));
   assert.equal(ui.win.location.href,url);assert.equal(ui.$('#dishSelect').value,'eggs');
  }finally{ui.close();}
