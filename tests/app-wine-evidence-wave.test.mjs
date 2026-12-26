@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {getIndependentTastingReference} from '../js/provenance.js';
 import {normalizeCatalog,tastingMatchLines,filterCatalog} from '../js/catalog.js';
 import {mount,until,root} from './app-fixture.mjs';
+import {expectedReferenceIds} from './reference-expectations.mjs';
 const entries=normalizeCatalog(JSON.parse(readFileSync(new URL('data/drinks.json',root),'utf8')));
 const get=id=>entries.find(e=>e.id===id);
 const cases=[
@@ -44,7 +45,7 @@ test('stage lookup respects explicitly stated aromas, palate and finish, with mi
  assert.ok(tastingMatchLines(barone,'Asian pear','Additional palate / texture').length);
  assert.deepEqual(tastingMatchLines(barone,'','Additional finish'),[]);
  const scope={family:'Wine',category:'All',scope:'all',query:'',favorites:new Set(),recent:[],confidence:'All',dish:'',flavor:'',menu:'',tastingOnly:true};
- assert.equal(filterCatalog(entries,{...scope,tastingStage:'Additional references'}).length,30);
+ assert.deepEqual(filterCatalog(entries,{...scope,tastingStage:'Additional references'}).map(e=>e.id).sort(),expectedReferenceIds('Additional references','Wine'));
 });
 test('a separate Valdadige wine tasting card opens its precisely scoped reference without resolving current venue identity',async()=>{
  const ui=await mount('?family=Wine&tasting=1&tastingStage=Additional+palate+%2F+texture&q=Asian+pear');

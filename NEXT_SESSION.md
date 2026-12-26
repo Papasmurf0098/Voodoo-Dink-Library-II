@@ -2,8 +2,8 @@
 
 ## Resume immediately
 
-- Verified runtime **722**: [PR 199](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/199), actual main `b07c9391ecf421da391dfaba23b027ef4c869fcc`, tree `e85a45ab89b47ac96916fccb5680f1294f0f52a8`, tested head `9e0c0fc330140cbf34a031400b100a883ca52843`.
-- [CI 51941043878](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/51941043878): 1,118 passed / 0 failed in each America/New_York and UTC, 44 asset hashes. [Pages 51941633559](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/51941633559): 100/100 checked public paths exact. Live desktop additional palate search opened exact 2024 Cowboy sample with non-venue scope. Physical iPhone, VoiceOver and installed disconnect unverified.
+- Verified runtime **723**: [PR 200](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/200), actual main `f528c205f40a7e054f19c2428723e13a5aee61e3`, tree `0a544d2a7e776c872b32ff8229d49d898da0f301`, tested head `ca55718413bf3611428ccf0ec71bc670a71d7605`.
+- [CI 51942354964](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/51942354964): 1,121 passed / 0 failed in each America/New_York and UTC, 44 asset hashes. [Pages 51943136353](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/51943136353): 100/100 checked public paths exact. Actual narrow desktop original-build shortcut opened the exact navigator in one tap, focused and returned to the original button; no measured overflow or short targets. Physical iPhone, VoiceOver and installed disconnect unverified.
 - 360 stored/359 distinct drinks, all reviewed (265 spirits); 67 listed/70 stored dishes, 838 editorial pairing links, 65/67 with reviewed NA suggestions, 25 original build sheets/237 lines. 227 separate tasting refs (106 Whiskey, 81 Spirit, 30 Wine, 10 Beer; 210 aroma, 223 palate/texture, 193 finish). Original catalog and food bytes unchanged. URL host/path alias guard prevents duplicate primary evidence.
 
 ## Verified 711–722
@@ -14,7 +14,7 @@
 
 ## Candidate 735–739
 
-Five distinct historical/judged spirits: Brugal 38% 2013, Wray 63% 2024, Los Vecinos Espadín 45% 2024, Luxardo 28% 2017, Pernod 68% 2015 dilution scope. [Ledger](audits/independent-spirit-735-2026-12-26.json). 237→242 proposed. CI found an older rye cohort exclusion incorrectly asserted no *future* separate reference for WhistlePig 18 and FarmStock after 724–728 added them; preserve identity exclusion and pin their distinct sources, scope and years instead. Same for the rum cohort and new Brugal/Wray releases. All older source records and exact cohort assertions remain. Combined CI required before merging the 724–739 stack.
+Five distinct historical/judged spirits: Brugal 38% 2013, Wray 63% 2024, Los Vecinos Espadín 45% 2024, Luxardo 28% 2017, Pernod 68% 2015 dilution scope. [Ledger](audits/independent-spirit-735-2026-12-26.json). 237→242 proposed. CI found an older rye cohort exclusion incorrectly asserted no *future* separate reference for WhistlePig 18 and FarmStock after 724–728 added them; preserve identity exclusion and pin their distinct sources, scope and years instead. Same for the rum cohort and new Brugal/Wray releases. All older source records and exact cohort assertions remain. Earlier 730–734 full CI also exposed a stale Plata-null assertion and wine total 30: keep Plata separate with its exact new Falstaff URL/date and compare the exact independent reviewed wine roster rather than an obsolete count. These are test-only scope corrections, not deleted tests. Combined CI required before merging the 724–739 stack.
 
 ## Candidate 730–734
 
@@ -30,7 +30,7 @@ Five rye references: three separately scoped James E. Pepper samples, historical
 
 ## Merged 723
 
-Direct readable training shortcut from existing profile hero to exact four-field navigator, return to original button; PDF URL and offline save unchanged. Actual 722 baseline in CSS320×568/root32 needed two taps via section chooser; existing collapsed build y6476.25px, opened heading y133.25px. One tap; PR 200 merged f528c205f40a7e054f19c2428723e13a5aee61e3 after full CI 1121/1121 in each timezone; Pages workflow succeeded, exact live asset check pending.
+Direct readable training shortcut from existing profile hero to exact four-field navigator, return to original button; PDF URL and offline save unchanged. Actual 722 baseline in CSS320×568/root32 needed two taps via section chooser; existing collapsed build y6476.25px, opened heading y133.25px. One tap; PR 200 merged f528c205f40a7e054f19c2428723e13a5aee61e3 after full CI 1121/1121 in each timezone; Pages 100/100 exact live files, actual published desktop 320×568/root32 exact navigator focused y133.63px, return y132.97px; no issues.
 
 ## Guardrails
 

@@ -2,7 +2,7 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
-**Candidate 735–739:** five separately scoped spirit samples; 237→242 proposed. No inferred stage, current bottle strength, recipes or allergens. Corrected older cohort assertions to require exact new source identities rather than claiming they should never receive a reference. Combined CI pending.
+**Candidate 735–739:** five separately scoped spirit samples; 237→242 proposed. No inferred stage, current bottle strength, recipes or allergens. Corrected older rye, rum and tequila cohort assertions to require exact new source identities rather than claiming they should never receive a reference; replaced old wine total with independent exact reviewed roster. Combined CI pending.
 
 **Candidate 730–734:** three distinct vintage wine samples and two exact dated spirit panels; 232→237. Keep wine and spirit stages unreported where absent and do not infer venue vintage or proof. CI/Pages pending.
 
@@ -10,7 +10,7 @@
 
 **Candidate 724–728:** five separate historical rye reviews (PXI sherry finish, 114.6-proof barrel proof, 100-proof standard Rye Thomas addendum, historical 18-year Double Malt and Crop 003 FarmStock); 227→232 proposed. Exact water and unstated stages/lot scope retained. CI/Pages pending.
 
-**Merged 723:** exact readable build shortcut in profile hero and reciprocal return; one tap instead of opening the section chooser. No new recipe or source content. PR 200 merged after 1121 tests in both timezones; Pages workflow succeeded, exact asset check pending.
+**Verified 723:** exact readable build shortcut in profile hero and reciprocal return; one tap instead of opening the section chooser. No new recipe or source content. PR 200 merged after 1121 tests in both timezones; Pages 100/100 exact live assets and actual narrow desktop one-tap navigation, exact focused return, no measured overflow or small effective controls.
 
 **Verified 718–722:** five separate regional whiskey references (Garrison Cowboy 2024 bottle 4142, Small Batch 2021 bottle 66323, honey-infused HoneyDew 2022 blind sample, Horse Soldier straight and barrel strength 2019). 222→227 verified. No invented finish for HoneyDew; Horse Soldier Barrel Strength has only reported length and separate diluted palate observation. CI 1,118 each timezone; Pages 100 exact files.
 
