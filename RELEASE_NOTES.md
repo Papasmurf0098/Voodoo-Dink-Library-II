@@ -2,7 +2,7 @@
 
 ## Candidate 435–439 · simplify exact repeated cautions
 
-Candidate 435–439: actual 434 repeated identical reference caution for both dishes. Across 1,142 active unordered drink/dish combinations, 1,216 repeated warning strings in default study guidance; 74 combinations had a repeated specific warning in table cards. Share only exact strings once under Consider for both dishes, preserve each unique note and both recorded reasons/sources. All 1,142 combinations preserve per-dish caution sets; 4 red→green and 19 focused pass. Runtime 15fbeae420c695aa74834a2a, 44 hashes. Full tests/deployment pending. [Design](docs/superpowers/plans/2026-12-26-shared-cautions-design.md) · [Plan](docs/superpowers/plans/2026-12-26-shared-cautions.md).
+Candidate 435–439: actual 434 repeated identical reference caution for both dishes. Across 1,142 active unordered drink/dish combinations, 1,216 repeated warning strings in default study guidance; 74 combinations had a repeated specific warning in table cards. Share only exact strings once under Consider for both dishes, preserve each unique note and both recorded reasons/sources. All 1,142 combinations preserve per-dish caution sets; 4 red→green and 19 focused pass. Initial NY 919/920: existing layout guard detected combined selector. Restored standalone relative-text rule and equivalent shared rule; corrected 43/43 layout and caution regression tests. Runtime 69bc5dabda69140c1663ffd8, 44 hashes; full rerun and deployment pending. [Design](docs/superpowers/plans/2026-12-26-shared-cautions-design.md) · [Plan](docs/superpowers/plans/2026-12-26-shared-cautions.md).
 
 ## Verified 430–434 · source-backed two-dish practice
 
