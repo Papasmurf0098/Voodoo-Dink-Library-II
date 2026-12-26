@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 711:** in seven practice modes, answer content and relevant qualifications precede the single Next/Review/Inspect action group; optional source links remain after. Two-dish practice shows both exact reasons and cautions before the actions with separately named dish evidence afterward. No catalog, checkpoint format or source content changes. CI and deployment pending.
+
 | Verified revision | Improvements | CI tests / checked public paths |
 |---|---|---|
 | [710](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/194) | Five precise agave tasting samples; independent reference count 217. | 1102 / 91 |

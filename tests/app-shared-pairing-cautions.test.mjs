@@ -16,11 +16,12 @@ test('two-dish practice states the reference caution once, keeps steak-only heat
   await choose(ui,'hanger-steak');assert.match(ui.$(action).textContent,/Study both dishes \(1\)/);
   ui.click(action);ui.click('[data-action="study-reveal"]');
   const answer=ui.$('#studyAnswer'),entry=catalog.entries.find(e=>e.id==='spearfish-amber');
-  const sections=[...answer.querySelectorAll('.study-table-pair')];
+  const sections=[...answer.querySelectorAll('.study-table-reason')],evidence=[...answer.querySelectorAll('.study-table-pair-evidence')];
+  assert.equal(sections.length,2);assert.equal(evidence.length,2);
   assert.equal(count(answer,reference),1);
   const common=answer.querySelector('.study-shared-pairing-cautions');assert.ok(common);assert.match(common.textContent,/Consider for both dishes/);assert.equal(count(common,reference),1);
   assert.equal(count(common,heat),0);assert.equal(count(sections[0],heat),0);assert.equal(count(sections[1],heat),1);
-  for(const [i,reason] of reasons(entry,['voodoo-brunch-burger','hanger-steak']).entries()){assert.ok(sections[i].textContent.includes(reason));assert.ok(sections[i].querySelector('.source-links a'));}
+  for(const [i,reason] of reasons(entry,['voodoo-brunch-burger','hanger-steak']).entries()){assert.ok(sections[i].textContent.includes(reason));assert.equal(evidence[i].querySelector('h4').textContent,sections[i].querySelector('h4').textContent+' · evidence');assert.ok(evidence[i].querySelector('.source-links a'));}
   ui.click('[data-action="study-exit"]');assert.match(ui.$(action).textContent,/Resume both dishes/);ui.click(action);assert.equal(count(ui.$('#studyAnswer'),reference),1);
  }finally{ui.close();}
 });

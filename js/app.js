@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 710;
+const APP_REVISION = 711;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -2966,8 +2966,8 @@ function renderStudy() {
       <p>Recall the category distinction, not a particular drink. Guide topics follow the selected collection, not drink search filters.</p>
       ${revealed ? `<div id="studyAnswer" tabindex="-1" class="study-answer"><h4>${escapeHtml(entry.label)} · ${escapeHtml(entry.title)}</h4><p>${escapeHtml(entry.answer)}</p>
         <small class="source-meta">Guide sources checked ${entry.checkedAt||STYLE_GUIDES_CHECKED_AT} · General education, not a venue bottle claim.</small>
-        <ul class="source-links">${entry.sources.map(source=>`<li><a href="${escapeAttribute(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title)} ↗</a></li>`).join('')}</ul></div>` : ''}
-      ${studyActionsMarkup()}`;
+        ${studyActionsMarkup()}<ul class="source-links">${entry.sources.map(source=>`<li><a href="${escapeAttribute(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title)} ↗</a></li>`).join('')}</ul></div>` : ''}
+      ${revealed?'':studyActionsMarkup()}`;
     return;
   }
   if(mode==='build-field'){
@@ -2977,8 +2977,8 @@ function renderStudy() {
       <p id="studyProgress" role="status">${index+1} of ${cards.length} · Original training field</p>
       <h3 id="studyQuestion" tabindex="-1">${escapeHtml(entry.name)}</h3>
       <p>Recall only ${escapeHtml(label.toLowerCase())} from original training page ${sheet.page}${entry.menu?.status==='not-found'?' · Historical reference':''}. Not a confirmed current house recipe.</p>
-      ${revealed?`<div id="studyAnswer" tabindex="-1" class="study-answer"><h4>${escapeHtml(label)} as listed</h4><ul>${sheet.text[field].map(line=>`<li>${escapeHtml(line)}</li>`).join('')}</ul><p class="service-scope">Original training page ${sheet.page}${entry.menu?.status==='not-found'?' · Historical reference':''}; confirm current house instructions.</p>${source?`<a class="training-source-link" href="${escapeAttribute(source)}" target="_blank" rel="noopener noreferrer">Open original source PDF ↗</a>`:''}</div>`:''}
-      ${studyActionsMarkup()}`;return;
+      ${revealed?`<div id="studyAnswer" tabindex="-1" class="study-answer"><h4>${escapeHtml(label)} as listed</h4><ul>${sheet.text[field].map(line=>`<li>${escapeHtml(line)}</li>`).join('')}</ul><p class="service-scope">Original training page ${sheet.page}${entry.menu?.status==='not-found'?' · Historical reference':''}; confirm current house instructions.</p>${studyActionsMarkup()}${source?`<a class="training-source-link" href="${escapeAttribute(source)}" target="_blank" rel="noopener noreferrer">Open original source PDF ↗</a>`:''}</div>`:''}
+      ${revealed?'':studyActionsMarkup()}`;return;
   }
   if (mode === 'build') {
     const sheet = getBuildSheet(entry);
@@ -2986,8 +2986,8 @@ function renderStudy() {
       <p id="studyProgress" role="status">${index + 1} of ${cards.length} · Original training sheets</p>
       <h3 id="studyQuestion" tabindex="-1">${escapeHtml(entry.name)}</h3>
       <p>Recall the ingredients, build, ice and presentation from original training page ${sheet.page}${entry.menu?.status === 'not-found' ? ' · Historical reference' : ''}. This is practice of the supplied source, not current house instructions.</p>
-      ${revealed ? `<div id="studyAnswer" tabindex="-1" class="study-answer"><h4>Original training reference</h4>${trainingReferenceMarkup(entry,sheet)}</div>` : ''}
-      ${studyActionsMarkup()}`;
+      ${revealed ? `<div id="studyAnswer" tabindex="-1" class="study-answer"><h4>Original training reference</h4>${trainingReferenceMarkup(entry,sheet,false,studyActionsMarkup())}</div>` : ''}
+      ${revealed?'':studyActionsMarkup()}`;
     return;
   }
   if(mode==='table-pairing'){
@@ -2999,22 +2999,23 @@ function renderStudy() {
       const pairs=dishes.map(dish=>entry.pairings.restaurant.find(p=>p.dishId===dish.id));
       const {shared,first,second}=splitSharedPairingCautions(...pairs.map(pair=>pair?pairingGuidance(entry,pair):[]));
       const sharedMarkup=shared.length?`<section class="study-shared-pairing-cautions"><h4>Consider for both dishes</h4><ul>${shared.map(note=>`<li>${escapeHtml(note)}</li>`).join('')}</ul></section>`:'';
-      return dishes.map((dish,i)=>{
+      const sections=dishes.map((dish,i)=>{
         const pair=pairs[i];
-        if(!pair)return '';
+        if(!pair)return {reason:'',evidence:''};
         const cautions=i===0?first:second;
         const evidence=pair.editorialReview?editorialPairingEvidence(pair):
           `<p class="service-scope">Drink reference and recorded menu components; menu checked ${escapeHtml(dish.checkedAt)}.</p><ul class="source-links"><li><a href="${escapeAttribute(safeUrl(pair.sourceUrl))}" target="_blank" rel="noopener noreferrer">Menu reference ↗</a></li>${studyEvidence(entry).map(source=>`<li><a href="${escapeAttribute(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title||'Drink reference')} ↗</a><small class="source-meta">${escapeHtml(source.accessed)} · ${escapeHtml(accessStatusLabel(source.accessStatus))}</small></li>`).join('')}</ul>`;
-        return `<section class="study-table-pair"><h4>${escapeHtml(dish.name)}</h4><p>${escapeHtml(pair.reason)}</p>${cautions.length?`<h4>Consider</h4><ul>${cautions.map(note=>`<li>${escapeHtml(note)}</li>`).join('')}</ul>`:''}${evidence}</section>`;
-      }).join('')+sharedMarkup;
+        return {reason:`<section class="study-table-pair study-table-reason"><h4>${escapeHtml(dish.name)}</h4><p>${escapeHtml(pair.reason)}</p>${cautions.length?`<h4>Consider</h4><ul>${cautions.map(note=>`<li>${escapeHtml(note)}</li>`).join('')}</ul>`:''}</section>`,evidence:`<section class="study-table-pair study-table-pair-evidence"><h4>${escapeHtml(dish.name)} · evidence</h4>${evidence}</section>`};
+      });
+      return sections.map(row=>row.reason).join('')+sharedMarkup+'<p>Editorial suggestions, not tested compatibility or a venue endorsement. Confirm the actual service, bottle and recipe; flavor notes are not allergen guarantees.</p>'+studyActionsMarkup()+sections.map(row=>row.evidence).join('');
     };
     panel.innerHTML=`${header}
       <p id="studyProgress" role="status">${index+1} of ${cards.length} · Reviewed shared pairing suggestions</p>
       <h3 id="studyQuestion" tabindex="-1">${escapeHtml(entry.name)}</h3>
       <p>For <strong>${escapeHtml(primary.name)}</strong> and <strong>${escapeHtml(secondary.name)}</strong>, what connects this drink to each dish? What would you qualify?</p>
       <p class="service-scope">${escapeHtml(tableMenuContextText(primary,secondary)+lunchScope)}</p>
-      ${revealed?`<div id="studyAnswer" tabindex="-1" class="study-answer"><h4>Recorded reasons for both dishes</h4>${answer()}<p>Editorial suggestions, not tested compatibility or a venue endorsement. Confirm the actual service, bottle and recipe; flavor notes are not allergen guarantees.</p></div>`:''}
-      ${studyActionsMarkup()}`;
+      ${revealed?`<div id="studyAnswer" tabindex="-1" class="study-answer"><h4>Recorded reasons for both dishes</h4>${answer()}</div>`:''}
+      ${revealed?'':studyActionsMarkup()}`;
     return;
   }
   if (mode === 'pairing') {
@@ -3031,8 +3032,8 @@ function renderStudy() {
       <p>For <strong>${escapeHtml(dish.name)}</strong>, what connects this drink to the dish? What would you qualify when describing it?</p>
       ${revealed ? `<div id="studyAnswer" tabindex="-1" class="study-answer"><h4>Recorded pairing reason</h4><p>${escapeHtml(pair.reason)}</p>
         ${cautions.length ? `<h4>Consider</h4><ul>${cautions.map(note=>`<li>${escapeHtml(note)}</li>`).join('')}</ul>` : ''}
-        <p>Editorial suggestion, not tested compatibility or a venue endorsement. Flavor notes are not allergen or ingredient guarantees.</p>${evidence}</div>` : ''}
-      ${studyActionsMarkup()}`;
+        <p>Editorial suggestion, not tested compatibility or a venue endorsement. Flavor notes are not allergen or ingredient guarantees.</p>${studyActionsMarkup()}${evidence}</div>` : ''}
+      ${revealed?'':studyActionsMarkup()}`;
     return;
   }
   if(mode==='reference'){
@@ -3044,8 +3045,8 @@ function renderStudy() {
       <p id="studyProgress" role="status">${index+1} of ${cards.length} · Additional independent tasting cards</p>
       <h3 id="studyQuestion" tabindex="-1">${escapeHtml(entry.name)}</h3>
       <p>Recall the separately documented ${escapeHtml(stageLabel)} from ${escapeHtml(reference.sourceName)} · ${escapeHtml(reference.dateLabel)}.</p>
-      ${revealed?`<div id="studyAnswer" tabindex="-1" class="study-answer"><h4>Additional independent tasting${narrowSuggestion?' · '+escapeHtml(stageLabel):''}</h4>${independentTastingBody(entry,scopedReference)}</div>`:''}
-      ${studyActionsMarkup()}`;
+      ${revealed?`<div id="studyAnswer" tabindex="-1" class="study-answer"><h4>Additional independent tasting${narrowSuggestion?' · '+escapeHtml(stageLabel):''}</h4>${independentTastingBody(entry,scopedReference,true,studyActionsMarkup())}</div>`:''}
+      ${revealed?'':studyActionsMarkup()}`;
     return;
   }
   const recipe = ['Cocktail', 'Mocktail'].includes(entry.family);
@@ -3060,8 +3061,8 @@ function renderStudy() {
       <p>${escapeHtml(studyNotes(entry).join(' · '))}</p>
       <p class="service-scope">${escapeHtml(entry.research.profileLevel || 'Reference profile')}</p>
       <p>${escapeHtml(entry.research.ambiguityStatus || 'Reference only; venue pour not inspected.')}</p>
-      <ul class="source-links">${sourceMarkup}</ul></div>` : ''}
-    ${studyActionsMarkup()}`;
+      ${studyActionsMarkup()}<ul class="source-links">${sourceMarkup}</ul></div>` : ''}
+    ${revealed?'':studyActionsMarkup()}`;
 }
 function closeStudy({restoreFocus=false,discard=false}={}) {
   const panel = document.querySelector('#studyPanel');
@@ -5102,11 +5103,11 @@ function tastingEvidenceScopeMarkup(context) {
   return context?`<p class="tasting-evidence-scope"><strong>${escapeHtml(context.label)}</strong>${context.scope?' · '+escapeHtml(context.scope):''}</p>`:'';
 }
 
-function independentTastingBody(entry,reference,includeScope=true) {
+function independentTastingBody(entry,reference,includeScope=true,afterAnswer="") {
   return `<p class="service-scope">${escapeHtml(reference.sourceName)} · ${escapeHtml(reference.dateLabel)}</p>
     ${reference.rows.map(row=>`<p><strong>${escapeHtml(row.stage)}:</strong> ${escapeHtml(row.line)}</p>`).join('')}
     <p class="service-scope">${includeScope?'Reference tasting only, not confirmation of the current venue bottle. ':''}Source checked ${reference.checkedAt}.</p>
-    <a class="training-source-link" href="${escapeAttribute(reference.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttribute(reference.sourceName)} independent tasting review for ${escapeAttribute(entry.name)} (opens in new tab)">Read the tasting review ↗</a>`;
+    ${afterAnswer}<a class="training-source-link" href="${escapeAttribute(reference.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttribute(reference.sourceName)} independent tasting review for ${escapeAttribute(entry.name)} (opens in new tab)">Read the tasting review ↗</a>`;
 }
 
 // Existing catalog/compare entry points share the exact same detected stage
@@ -5257,7 +5258,7 @@ function trainingTechniqueMarkup(entry){
   </details>`;
 }
 
-function trainingReferenceMarkup(entry,sheet,linkProducts=false) {
+function trainingReferenceMarkup(entry,sheet,linkProducts=false,afterAnswer="") {
   const contrast = getRecipeContrast(entry);
   const sections = TRAINING_REFERENCE_FIELDS;
   const productNotes=linkProducts?getSupplementalIngredientNotes(entry).filter(row=>row.trainingLine):[];
@@ -5291,7 +5292,7 @@ function trainingReferenceMarkup(entry,sheet,linkProducts=false) {
     ${contrast ? recipeMenuContextMarkup(contrast) : sheet.note ? `<p class="training-build-note">${escapeHtml(sheet.note)}</p>` : ''}
     ${linkProducts?trainingTechniqueMarkup(entry):''}
     <div class="training-build-grid">${sections.map(([key,label]) => `<section data-training-field="${key}" tabindex="-1"${linkProducts?` id="training-field-${key}" aria-describedby="trainingFieldScope"`: ''}><h3>${label}</h3>${linkProducts?`<button type="button" class="text-button training-field-return" data-action="training-field-return" data-field="${key}" aria-controls="trainingFieldNavigation">Back to fields ↑</button>`:''}${key==='ingredients'&&(libraryRefs.size||productNoteCount)?`<p class="service-scope">Underlined ingredient lines open ${[libraryRefs.size?'separate library references':'',productNoteCount?'exact product notes':''].filter(Boolean).join(' or ')}, not confirmation of a current recipe or bottle.</p>`:''}${key==='ingredients'&&noteJumpLabel?`<button type="button" class="training-product-note-jump" data-profile-section="profileIngredientNotes">Read ${noteJumpLabel}</button>`:''}<ul>${sheet.text[key].map(line=>`<li${techniqueLines.has(key+'|'+line)?' tabindex="-1" data-training-technique-line':''}>${sourceLine(key,line)}</li>`).join('')}</ul> ${fieldTechniqueCounts[key]?`<button type="button" class="training-product-note-jump" data-profile-section="profileTrainingTerms">Read ${fieldTechniqueCounts[key]} technique ${fieldTechniqueCounts[key]===1?'term':'terms'}</button>`:''}</section>`).join('')}</div>
-    <a class="training-source-link" href="${escapeAttribute(sheet.href)}" target="_blank" rel="noopener noreferrer">Open original source PDF ↗</a>`;
+    ${afterAnswer}<a class="training-source-link" href="${escapeAttribute(sheet.href)}" target="_blank" rel="noopener noreferrer">Open original source PDF ↗</a>`;
 }
 
 function noteGroup(label, notes, stage='') {
