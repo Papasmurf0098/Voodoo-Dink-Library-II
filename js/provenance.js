@@ -3121,6 +3121,121 @@ const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
         "line": "Long, balanced and full in texture."
       }
     ]
+  },
+  "amaro-montenegro": {
+    "name": "Amaro Montenegro",
+    "family": "Spirit",
+    "sampleYear": null,
+    "dateLabel": "June 12, 2006 Buying Guide issue · blind review, Montenegro Amaro 23%; actual tasting day and batch unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "P.P. / Wine Enthusiast",
+    "sourceUrl": "https://www.wineenthusiast.com/buying-guide/montenegro-amaro/",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Sweet opening develops a mild herbal bitterness, with a gentler mandarin-peel sweetness mid-palate."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Orange rind, fresh coriander, red cherry, pekoe tea and a cucumber-like scent."
+      },
+      {
+        "stage": "Finish",
+        "line": "Moderate bittersweet citrus impression."
+      }
+    ]
+  },
+  "cointreau-lunique": {
+    "name": "Cointreau L’Unique",
+    "family": "Spirit",
+    "sampleYear": null,
+    "dateLabel": "October 18, 2024 tasting · Cointreau L’Unique 40%, 700 mL; batch unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Falstaff",
+    "sourceUrl": "https://www.falstaff.com/en/spirits/cointreau-cointreau-lunique-1",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Dense, balanced palate combining fruity orange and sweetness with lifted aromatic citrus."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Bright orange-peel fragrance, fresh blood orange and bitter orange impressions."
+      },
+      {
+        "stage": "Finish",
+        "line": "Pronounced, sweet citrus-zest character."
+      }
+    ]
+  },
+  "plymouth-sloe-gin": {
+    "name": "Plymouth Sloe Gin",
+    "family": "Spirit",
+    "sampleYear": null,
+    "dateLabel": "August 8, 2012 sampled · Plymouth sloe gin liqueur 26%; batch unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Simon Difford / Difford’s Guide",
+    "sourceUrl": "https://www.diffordsguide.com/beer-wine-spirits/197/plymouth-sloe-gin-liqueur",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Dry initial impression becomes smooth and sweet, with cherry preserve, raspberry, fig, clove, honey and cooked fruit; orange zest and pepper provide balance."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Ripe berry aroma, bitter cherry, raspberry preserve, fig and clove, floral citrus honey and cooked fruit."
+      },
+      {
+        "stage": "Finish",
+        "line": "Rich sweet-candy impression with tart berry preserves and almond-like sweetness."
+      }
+    ]
+  },
+  "gray-whale-gin": {
+    "name": "Gray Whale Gin",
+    "family": "Spirit",
+    "sampleYear": null,
+    "dateLabel": "August 1, 2019 Buying Guide issue · blind review, Gray Whale Gin 43%, 750 mL; actual tasting day and batch unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Kara Newman / Wine Enthusiast",
+    "sourceUrl": "https://www.wineenthusiast.com/buying-guide/gray-whale-gin/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Slightly viscous, slick texture with lemon and a faint saline accent."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Mild nose led by anise-like fragrance."
+      },
+      {
+        "stage": "Finish",
+        "line": "Brisk and cooling, with a sea-breeze impression."
+      }
+    ]
+  },
+  "st-george-botanivore": {
+    "name": "St. George Botanivore",
+    "family": "Spirit",
+    "sampleYear": null,
+    "dateLabel": "April 1, 2012 Buying Guide issue · blind review, Botanivore Gin 45%, 750 mL; actual tasting day and batch unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Kara Newman / Wine Enthusiast",
+    "sourceUrl": "https://www.wineenthusiast.com/buying-guide/st-george-botanivore-gin/",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Gentle, sweet-tasting impression."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Light citrus fragrance."
+      },
+      {
+        "stage": "Finish",
+        "line": "Floral finale suggestive of rose petals, violet and honeysuckle."
+      }
+    ]
   }
 });
 export function getIndependentTastingReference(entry) {

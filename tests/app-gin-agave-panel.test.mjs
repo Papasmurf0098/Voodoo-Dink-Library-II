@@ -27,7 +27,14 @@ test('five new exact trade and gin panel references keep stage and sample identi
  assert.match(getIndependentTastingReference(byId('plymouth-gin')).rows[0].line,/citrus peel.*mineral/i);
  assert.match(getIndependentTastingReference(byId('hendricks-gin')).rows[0].line,/orange candy/i);
  assert.match(getIndependentTastingReference(byId('the-botanist-islay-dry-gin')).rows[0].line,/astringency/i);
- assert.equal(getIndependentTastingReference(byId('plymouth-sloe-gin')),null);
+ // Round 525 adds a separately tasted sloe liqueur; do not transplant
+ // Plymouth Gin's unrelated panel observation onto that variant.
+ const sloe=byId('plymouth-sloe-gin'),sloeRef=getIndependentTastingReference(sloe);
+ assert.equal(sloeRef.sourceName,'Simon Difford / Difford’s Guide');
+ assert.equal(sloeRef.sourceUrl,'https://www.diffordsguide.com/beer-wine-spirits/197/plymouth-sloe-gin-liqueur');
+ assert.match(sloeRef.dateLabel,/sloe gin liqueur 26%/);
+ assert.notEqual(sloeRef.sourceUrl,getIndependentTastingReference(byId('plymouth-gin')).sourceUrl);
+ assert.equal(getIndependentTastingReference({...sloe,name:byId('plymouth-gin').name}),null);
  assert.equal(getIndependentTastingReference(byId('aviation-american-gin')).sourceName,'Beverage Testing Institute');
  assert.match(byId('don-julio-1942').tasting.body,/not separately established/i);
  const normalized=normalizeCatalog({entries:es});
