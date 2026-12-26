@@ -1,4 +1,4 @@
-// Independent reference expectations, reviewed snapshot through round 722.
+// Independent reference expectations, reviewed snapshot through round 728.
 // Update this explicit test-only roster when a source-backed reference is added.
 // Never import the production catalog or provenance to compute expected values.
 export const REFERENCE_ROSTER = Object.freeze([
@@ -114,6 +114,9 @@ export const REFERENCE_ROSTER = Object.freeze([
   ["horse-soldier-straight-bourbon-whiskey","Whiskey","Aroma","Finish","Palate"],
   ["jack-daniels-old-no-7-tennessee-whiskey","Whiskey","Aroma","Finish","Texture / palate"],
   ["jack-daniels-single-barrel-select","Whiskey","Aroma","Finish","Texture / palate"],
+  ["james-e-pepper-1776-barrel-proof-rye","Whiskey","Aroma","Finish","Texture / palate"],
+  ["james-e-pepper-1776-rye-finished-in-sherry-casks","Whiskey","Aroma","Finish","Palate"],
+  ["james-e-pepper-1776-straight-rye","Whiskey","Aroma","Palate"],
   ["jameson-black-barrel","Whiskey","Aroma","Finish","Texture / palate"],
   ["jameson-caskmates-ipa-edition","Whiskey","Aroma","Finish","Texture / palate"],
   ["jameson-caskmates-stout-edition","Whiskey","Aroma","Finish","Texture / palate"],
@@ -217,6 +220,8 @@ export const REFERENCE_ROSTER = Object.freeze([
   ["whispering-angel","Wine","Aroma","Finish","Palate"],
   ["whistlepig-10-year","Whiskey","Aroma","Finish","Texture / palate"],
   ["whistlepig-15-year-estate-oak-rye","Whiskey","Aroma","Finish","Texture / palate"],
+  ["whistlepig-18-year-double-malt-rye","Whiskey","Aroma","Finish","Texture / palate"],
+  ["whistlepig-farmstock-rye","Whiskey","Finish","Texture / palate"],
   ["whistlepig-piggyback-6-year-rye","Whiskey","Aroma","Finish","Texture / palate"],
   ["widow-jane-10-year","Whiskey","Aroma","Finish","Texture / palate"],
   ["widow-jane-decadence","Whiskey","Aroma","Finish","Texture / palate"],
@@ -314,6 +319,7 @@ export const ADDITIVE_REFERENCE_WAVES=Object.freeze([
   [212,["herradura-blanco","herradura-reposado","herradura-anejo","siete-leguas-reposado","tequila-avion-reserva-44"]],
   [217,["blantons-gold-edition","bakers-7-year-single-barrel-bourbon","henry-mckenna-single-barrel-bottled-in-bond-10-year","elijah-craig-barrel-proof","colonel-eh-taylor-jr-barrel-proof"]],
   [222,["garrison-brothers-cowboy-bourbon","garrison-brothers-small-batch-bourbon","garrison-brothers-honeydew-bourbon","horse-soldier-straight-bourbon-whiskey","horse-soldier-barrel-strength-bourbon-whiskey"]],
+  [227,["james-e-pepper-1776-rye-finished-in-sherry-casks","james-e-pepper-1776-barrel-proof-rye","james-e-pepper-1776-straight-rye","whistlepig-18-year-double-malt-rye","whistlepig-farmstock-rye"]],
 ]);
 export function referenceIdsAfterCount(count){
  const index=ADDITIVE_REFERENCE_WAVES.findIndex(([before])=>before===count);

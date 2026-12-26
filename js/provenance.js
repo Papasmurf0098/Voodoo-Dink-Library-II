@@ -3917,6 +3917,113 @@ const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
         "line": "The reviewer describes a lingering close; separate finish flavors were not supplied."
       }
     ]
+  },
+  "james-e-pepper-1776-rye-finished-in-sherry-casks": {
+    "family": "Whiskey",
+    "name": "James E. Pepper 1776 Rye Finished in Sherry Casks",
+    "sampleYear": "2018",
+    "dateLabel": "2018-04-05 review · limited PXI batch, 92 proof, PX and Oloroso sherry finish; tasting day unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Bill Straub / ModernThirst",
+    "sourceUrl": "https://modernthirst.com/2018/04/05/james-e-pepper-1776-sherry-finished-rye/",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Pepper-forward rye spice with sweetness around it; a bitter edge appears toward the end."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Dark chocolate, richly ripe fruit and spice cake, with a little oak and candied orange."
+      },
+      {
+        "stage": "Finish",
+        "line": "Long, with a brief sweeter interval and residual bitterness reminiscent of a brown paper bag."
+      }
+    ]
+  },
+  "james-e-pepper-1776-barrel-proof-rye": {
+    "family": "Whiskey",
+    "name": "James E. Pepper 1776 Barrel Proof Rye",
+    "sampleYear": "2017",
+    "dateLabel": "2017-02-08 review · Indiana-distilled 114.6 proof, minimum two years; lot and tasting day unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Bill Straub / ModernThirst",
+    "sourceUrl": "https://modernthirst.com/2017/02/08/james-e-pepper-1776-barrel-proof-rye-whiskey-review/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "A relatively thin sip with an early black-pepper bite, sweet citrus and candied peach in the middle, then light oak and rye spice."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Spearmint, sweet citrus and comparatively restrained alcohol scent."
+      },
+      {
+        "stage": "Finish",
+        "line": "Medium length; pepper continues over mint and a touch of orange peel."
+      }
+    ]
+  },
+  "james-e-pepper-1776-straight-rye": {
+    "family": "Whiskey",
+    "name": "James E. Pepper 1776 Straight Rye",
+    "sampleYear": null,
+    "dateLabel": "May 20, 2018 page update · Richard Thomas addendum on 100 proof MGP rye; tasting day, release and lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Richard Thomas / The Whiskey Reviewer (addendum only)",
+    "sourceUrl": "https://whiskeyreviewer.com/2013/11/james-e-pepper-1776-rye-whiskey-review_110413/",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Clove, pepper and allspice with a little honey sweetness and dry wood."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Dark rye bread with dill and woody aromas."
+      }
+    ]
+  },
+  "whistlepig-18-year-double-malt-rye": {
+    "family": "Whiskey",
+    "name": "WhistlePig 18 Year Double Malt Rye",
+    "sampleYear": "2019",
+    "dateLabel": "September 2019 historical tasting · 18-year Double Malt 46%; edition number and tasting day unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "WhiskyCast",
+    "sourceUrl": "https://whiskycast.com/ratings/whistlepig-18-double-malt-rye/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Thick, chewy texture; spice grows gradually, then subsides into honey, vanilla, berry cobbler and a little rye bread."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Toasted rye bread, honey, baked berry dessert and baking spice."
+      },
+      {
+        "stage": "Finish",
+        "line": "Slowly diminishing and spicy."
+      }
+    ]
+  },
+  "whistlepig-farmstock-rye": {
+    "family": "Whiskey",
+    "name": "WhistlePig FarmStock Rye",
+    "sampleYear": "2020",
+    "dateLabel": "March 1, 2020 blind review issue · Farmstock Rye Crop 003, 43%; tasting day and bottle lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Kara Newman / Wine Enthusiast Buying Guide",
+    "sourceUrl": "https://www.wineenthusiast.com/buying-guide/whistlepig-farmstock-rye-crop-003/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Coats the palate, especially after adding water; honey, coconut and white chocolate at the opening."
+      },
+      {
+        "stage": "Finish",
+        "line": "A long close with candied ginger, bright lemon acidity and white pepper."
+      }
+    ]
   }
 });
 export function getIndependentTastingReference(entry) {

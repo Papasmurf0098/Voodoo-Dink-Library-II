@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 724–728:** five separate historical rye reviews (PXI sherry finish, 114.6-proof barrel proof, 100-proof standard Rye Thomas addendum, historical 18-year Double Malt and Crop 003 FarmStock); 227→232 proposed. Exact water and unstated stages/lot scope retained. CI/Pages pending.
+
 **Candidate 723:** exact readable build shortcut in profile hero and reciprocal return; one tap instead of opening the section chooser. No new recipe or source content. CI/Pages pending.
 
 **Verified 718–722:** five separate regional whiskey references (Garrison Cowboy 2024 bottle 4142, Small Batch 2021 bottle 66323, honey-infused HoneyDew 2022 blind sample, Horse Soldier straight and barrel strength 2019). 222→227 verified. No invented finish for HoneyDew; Horse Soldier Barrel Strength has only reported length and separate diluted palate observation. CI 1,118 each timezone; Pages 100 exact files.
