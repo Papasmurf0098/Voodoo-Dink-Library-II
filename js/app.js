@@ -54,7 +54,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 796;
+const APP_REVISION = 797;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -482,24 +482,24 @@ function renderShell() {
             <button type="button" class="text-button" data-action="table-pairing-search-clear" hidden>Clear second-dish search</button>
             <label for="tablePairingSelect">Second dish</label>
             <select id="tablePairingSelect" class="select-control" aria-describedby="tablePairingCount"><option value="">Choose a second dish</option></select>
-            <button id="tablePairingResultsJump" type="button" class="text-button table-pairing-results-action" data-action="table-pairing-results-jump" aria-controls="tablePairingResultsNavigation" hidden disabled>Shared profiles</button>
-            <p id="tablePairingMenuContext" class="table-pairing-note" hidden></p>
-            <div id="tableSecondRegularPrices" hidden></div>
-            <div id="tableSecondRegularOptions" hidden></div>
             <p id="tablePairingCount" role="status" aria-atomic="true"></p>
+            <button id="tablePairingResultsJump" type="button" class="text-button table-pairing-results-action" data-action="table-pairing-results-jump" aria-controls="tablePairingResultsNavigation" hidden disabled>Shared profiles</button>
+            <button type="button" class="text-button" data-action="table-pairing-browse-all" hidden>Show shared · clear drink filters</button>
             <div id="tablePairingNonalcoholic" class="table-nonalcoholic-shortcut" hidden>
               <button type="button" class="text-button table-nonalcoholic-action" data-action="table-pairing-menu-nonalcoholic" aria-describedby="tableNonalcoholicScope">Non-alcoholic</button>
               <small id="tableNonalcoholicScope">Both dishes · menu-listed · clears other drink filters</small>
             </div>
+            <button type="button" class="text-button" data-action="study-start-table-pairing" aria-controls="studyPanel" aria-expanded="false" hidden disabled>Study both dishes</button>
+            <button type="button" class="text-button" data-action="table-pairing-swap" hidden>Swap dishes</button>
+            <button type="button" class="text-button" data-action="table-pairing-clear" hidden>Clear second dish</button>
             <details id="tablePairingSeparateNonalcoholic" class="table-separate-nonalcoholic" hidden>
               <summary>Separate non-alcoholic options</summary>
               <p id="tableSeparateScope">There is no reviewed menu-listed non-alcoholic suggestion for both dishes. This is an evidence gap, not a claim that a shared pairing is impossible. These are separate editorial suggestions; confirm the current recipe and service.</p>
               <div id="tableSeparateOptions"></div>
             </details>
-            <button type="button" class="text-button" data-action="study-start-table-pairing" aria-controls="studyPanel" aria-expanded="false" hidden disabled>Study both dishes</button>
-            <button type="button" class="text-button" data-action="table-pairing-browse-all" hidden>Show shared · clear drink filters</button>
-            <button type="button" class="text-button" data-action="table-pairing-swap" hidden>Swap dishes</button>
-            <button type="button" class="text-button" data-action="table-pairing-clear" hidden>Clear second dish</button>
+            <p id="tablePairingMenuContext" class="table-pairing-note" hidden></p>
+            <div id="tableSecondRegularPrices" hidden></div>
+            <div id="tableSecondRegularOptions" hidden></div>
             <div id="tablePairingResultsNavigation" class="table-pairing-results-navigation" hidden>
               <h3 id="tablePairingResultsTitle" tabindex="-1" aria-describedby="tablePairingCount">Shared drinks</h3>
               <p id="tableReferenceScopeNote" class="table-pairing-note" hidden></p>
@@ -3987,7 +3987,7 @@ function renderTablePairing(results){
   }
   const menuText=tableMenuContextText(primary,second,query);
   menuContext.hidden=!menuText;if(menuContext.textContent!==menuText)menuContext.textContent=menuText;
-  select.setAttribute('aria-describedby',[lunchContext?'tablePairingProgram':'',combo?'tablePairingPriceScope':'','tablePairingSearchCount',menuText?'tablePairingMenuContext':'','tablePairingCount'].filter(Boolean).join(' '));
+  select.setAttribute('aria-describedby',['tablePairingCount',lunchContext?'tablePairingProgram':'',combo?'tablePairingPriceScope':'','tablePairingSearchCount',menuText?'tablePairingMenuContext':''].filter(Boolean).join(' '));
   [...select.options].forEach((option,i)=>{if(option.textContent!==optionLabels[i][1])option.textContent=optionLabels[i][1];});
   select.value=tablePairing.second;
   renderTableSecondMenuContext(primary,second);
