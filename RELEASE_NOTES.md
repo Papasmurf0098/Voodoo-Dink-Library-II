@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate661–665:** where an active dish has no reviewed non-alcoholic match, clearly show that evidence gap and offer general menu-listed non-alcoholic drinks without a dish pairing claim. The explicit selection resets dish and drink filters; Back recovers the old route. Existing reviewed matches unchanged.
+
 **Candidate656–660:** five additional exact-scope whiskey tasting observations (two historical Old Forester, Mellow Corn, Russell’s Reserve 10, Widow Jane 10). 196→201 independent cards; historical reviews and actual sample date separate from venue bottle. No catalog changes.
 
 **Verified636–650:** corrected inherited asynchronous history regression test and byte-preserved earlier records; four exact original training field navigation shortcuts and separate field-specific practice, full builds unchanged. 1,060 tests per CI timezone, 86 exact published files; simulated narrow large-text workflow exercised.
