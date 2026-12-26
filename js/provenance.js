@@ -4222,6 +4222,117 @@ const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
         "line": "Gentle fennel scent with a little juniper."
       }
     ]
+  },
+  "balcones-texas-pot-still-bourbon": {
+    "family": "Whiskey",
+    "name": "Balcones Texas Pot Still Bourbon",
+    "sampleYear": "2019",
+    "dateLabel": "April 2019 historical tasting · Texas Pot Still Bourbon 46%; exact day and lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "WhiskyCast",
+    "sourceUrl": "https://whiskycast.com/ratings/balcones-texas-pot-still-bourbon/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Oily, weighty mouthfeel; honey and caramel soften the spice, with background tobacco and leather."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Vanilla, honey and spice with touches of leather and tobacco."
+      },
+      {
+        "stage": "Finish",
+        "line": "Gradual fading of spice alongside sweetness."
+      }
+    ]
+  },
+  "yellowstone-select": {
+    "family": "Whiskey",
+    "name": "Yellowstone Select",
+    "sampleYear": "2023",
+    "dateLabel": "September 14, 2023 tasting · standard Select Kentucky straight bourbon 46.5%, not Landmark Edition; lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Beverage Testing Institute",
+    "sourceUrl": "https://www.tastings.com/Spirits-Review/YELLOWSTONE-Select-Kentucky-Straight-Bourbon-Whiskey-USA-93-Proof-10-01-2023.aspx",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Round, lively, dry medium-to-full body; caramel, pepper, vanilla, peanut and honey-nougat impressions with jalapeño cornbread."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Roasted peanut and honeyed candy beneath caramel, vanilla, pepper and spicy cornbread."
+      },
+      {
+        "stage": "Finish",
+        "line": "Medium length: mint, vanilla cream, black pepper, cornbread and circus-peanut candy impression."
+      }
+    ]
+  },
+  "wild-turkey-longbranch": {
+    "family": "Whiskey",
+    "name": "Wild Turkey Longbranch",
+    "sampleYear": "2021",
+    "dateLabel": "July 1, 2021 blind review issue · Longbranch Bourbon 43%, 750 mL; includes dilution observation; tasting day and lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Kara Newman / Wine Enthusiast Buying Guide",
+    "sourceUrl": "https://www.wineenthusiast.com/buying-guide/longbranch-bourbon/",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Maple, vanilla and dried cherry with light cinnamon and clove; adding water brings vanilla cookie dough, allspice and ginger."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Soft maple and vanilla with a trace of dried cherry."
+      }
+    ]
+  },
+  "smooth-ambler-contradiction-bourbon": {
+    "family": "Whiskey",
+    "name": "Smooth Ambler Contradiction Bourbon",
+    "sampleYear": "2016",
+    "dateLabel": "August 2, 2016 published review · Batch 6, historical 100 proof blend of 2- and 9-year bourbon, company-provided sample; not the 46% primary reference, tasting day unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Jordan Moskal / Breaking Bourbon",
+    "sourceUrl": "https://www.breakingbourbon.com/review/smooth-ambler-contradiction",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Youthful wheated side stands out with fresh oak, corn, bubble gum, dark chocolate and a little honey and vanilla; substantial rye spice."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Green apple, dried fruit, sweet wheat, both rye and baking spices and young wood."
+      },
+      {
+        "stage": "Finish",
+        "line": "Rye spice, charred oak and a little vanilla lead into leather; long, very woody and drying."
+      }
+    ]
+  },
+  "sazerac-rye-6-year": {
+    "family": "Whiskey",
+    "name": "Sazerac Rye",
+    "sampleYear": "2020",
+    "dateLabel": "March 1, 2020 blind review issue · standard Straight Rye 45%, 750 mL, age not stated; tasting day and lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Kara Newman / Wine Enthusiast Buying Guide",
+    "sourceUrl": "https://www.wineenthusiast.com/buying-guide/sazerac-straight-rye-whiskey/",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Opens with caramel and vanilla, shifting to lemon and grapefruit rind."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Caramel and vanilla."
+      },
+      {
+        "stage": "Finish",
+        "line": "Brisk and drying, with baking spices and a little herbal character."
+      }
+    ]
   }
 });
 export function getIndependentTastingReference(entry) {

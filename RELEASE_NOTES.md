@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 740–744:** five exact American whiskey sample reviews, 242→247 proposed; separate historical strength, preparation, and age scope. Corrected the historical two-gin practice fixture to an explicit Gin category; broader Spirit search pins all three actual marzipan matches including Luxardo. CI/Pages pending.
+
 **Candidate 735–739:** five separately scoped spirit samples; 237→242 proposed. No inferred stage, current bottle strength, recipes or allergens. Corrected older rye, rum and tequila cohort assertions to require exact new source identities rather than claiming they should never receive a reference; replaced old wine total with independent exact reviewed roster. Combined CI pending.
 
 **Candidate 730–734:** three distinct vintage wine samples and two exact dated spirit panels; 232→237. Keep wine and spirit stages unreported where absent and do not infer venue vintage or proof. CI/Pages pending.

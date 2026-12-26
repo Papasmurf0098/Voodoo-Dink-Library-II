@@ -8,7 +8,8 @@ const inspect='[data-action="study-open-profile"]';
 const pause='[data-action="study-exit"]';
 function select(ui,value){const el=ui.$('#tastingStageSelect');el.value=value;el.dispatchEvent(new ui.win.Event('change',{bubbles:true}));}
 test('additional reference practice reveals exact scoped review notes and inspects the existing note without changing the card or history',async()=>{
- const ui=await mount('?family=Spirit&q=marzipan&tasting=1&tastingStage=Additional+references');
+ // Restrict the original BTI gin inspection fixture to Gin; the full Spirit query now also finds the distinct Luxardo review.
+ const ui=await mount('?family=Spirit&category=Gin&q=marzipan&tasting=1&tastingStage=Additional+references');
  try{
   const button=ui.$(start);assert.equal(button.textContent,'Study additional references (2)');assert.equal(button.disabled,false);
   const before=JSON.stringify(ui.win.localStorage);

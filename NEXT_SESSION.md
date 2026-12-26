@@ -12,6 +12,10 @@
 - 712–717 five distinct bourbon sources, including corrected Baker's CL-X separate from primary CL-D; original candidate ledger retained. [Evidence ledger](audits/independent-bourbon-712-2026-12-26.json).
 - 718–722 five regional samples (Cowboy 2024, Small Batch 2021, HoneyDew blind 2022, Horse Soldier straight and barrel strength 2019). [Ledger](audits/independent-regional-718-2026-12-26.json). No inferred finish or venue strength.
 
+## Candidate 740–744
+
+Five distinct American whiskeys (Balcones Texas Pot Still, standard Yellowstone Select, Longbranch with historical dilution scope, 100-proof historical Contradiction Batch 6, standard Sazerac without inferred age); [ledger](audits/independent-american-whiskey-740-2026-12-26.json), 242→247 proposed, all prior records unchanged. Combined prior 739 CI also exposed stale broad marzipan fixture: Spirit-wide query now correctly matches the Luxardo source as well as both BTI gin reviews. Preserve exact three-ID broad roster and constrain original BTI inspection workflow to Gin. Full combined CI required.
+
 ## Candidate 735–739
 
 Five distinct historical/judged spirits: Brugal 38% 2013, Wray 63% 2024, Los Vecinos Espadín 45% 2024, Luxardo 28% 2017, Pernod 68% 2015 dilution scope. [Ledger](audits/independent-spirit-735-2026-12-26.json). 237→242 proposed. CI found an older rye cohort exclusion incorrectly asserted no *future* separate reference for WhistlePig 18 and FarmStock after 724–728 added them; preserve identity exclusion and pin their distinct sources, scope and years instead. Same for the rum cohort and new Brugal/Wray releases. All older source records and exact cohort assertions remain. Earlier 730–734 full CI also exposed a stale Plata-null assertion and wine total 30: keep Plata separate with its exact new Falstaff URL/date and compare the exact independent reviewed wine roster rather than an obsolete count. These are test-only scope corrections, not deleted tests. Combined CI required before merging the 724–739 stack.
