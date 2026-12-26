@@ -19,7 +19,14 @@ test('five exact bourbon reference expressions have reviewed palate, aroma and f
   assert.equal(getIndependentTastingReference({...e,name:e.name+' Barrel Strength'}),null);
   assert.match(e.strength.note,/venue label has not been inspected/i);
  }
- assert.equal(getIndependentTastingReference(entries.find(x=>x.id==='wl-weller-special-reserve')),null);
+ // Round 515 adds a separate 90-proof Special Reserve source. The
+ // earlier Antique 107 assessment must never appear as Special Reserve.
+ const reserve=entries.find(x=>x.id==='wl-weller-special-reserve'),own=getIndependentTastingReference(reserve);
+ assert.equal(own.sourceName,'Nick Beiter / Breaking Bourbon');
+ assert.equal(own.sourceUrl,'https://www.breakingbourbon.com/review/weller-special-reserve-2020');
+ assert.match(own.dateLabel,/Special Reserve 45%/);
+ assert.notEqual(own.sourceUrl,getIndependentTastingReference(entries.find(x=>x.id==='wl-weller-antique-107')).sourceUrl);
+ assert.equal(getIndependentTastingReference({...reserve,name:'W.L. Weller Antique 107'}),null);
 });
 test('Maker’s 46 ice-wine finish leads to exact 94 proof French-oaked sample, not Maker’s Mark standard',async()=>{
  const ui=await mount('?family=Whiskey&category=Bourbon&tasting=1&tastingStage=Additional+finish&q=ice+wine');

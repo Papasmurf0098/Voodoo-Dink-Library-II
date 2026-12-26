@@ -6,7 +6,7 @@ A tasting and service reference for Voodoo Bayou, Palm Beach Gardens. 360 stored
 
 ## Current release
 
-505 is verified live; 973 tests passed in each of America/New_York and UTC; home Find a dish opens the existing native menu search directly. 181 separate independent references live; candidate510 has 186. Revision500 preserves development history in compact active records without changing app behavior. Recent improvements make two-dish pairing and exact selected-dish pairing evidence accessible with one tap in the same workflow. See [verified handoff](NEXT_SESSION.md) and [release notes](RELEASE_NOTES.md) for actual deployment status.
+510 is verified live; 976 tests passed in each of America/New_York and UTC; home Find a dish opens existing menu search directly. 186 separate independent references live; candidate515 has 191. Revision500 preserves development history in compact active records without changing app behavior. Recent improvements make two-dish pairing and exact selected-dish pairing evidence accessible with one tap in the same workflow. See [verified handoff](NEXT_SESSION.md) and [release notes](RELEASE_NOTES.md) for actual deployment status.
 
 ## Find, compare and study
 

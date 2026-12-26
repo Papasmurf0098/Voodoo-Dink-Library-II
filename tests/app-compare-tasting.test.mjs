@@ -45,6 +45,11 @@ test('compare shows tasting jump only for an exact available reference and count
   assert.match(ui.$('[data-action="compare-jump-tasting"]').textContent,/1.*tasting|tasting.*1/i);
   assert.match(ui.$('#compareIndependentTasting').textContent,/2026 IWSC.*46\.85%/s);
   compare(ui,'Knob Creek Bourbon','knob-creek-bourbon');
+  assert.match(ui.$('[data-action="compare-jump-tasting"]').textContent,/1.*tasting|tasting.*1/i);
+  assert.match(ui.$('#compareIndependentTasting').textContent,/specifically 9 Year small-batch bourbon 50%/);
+  // The new Knob Creek source must not turn a different, still ambiguous
+  // Cabernet-finished expression into a reviewed reference.
+  compare(ui,'Bardstown Bourbon Company','bardstown-bourbon-company-cabernet-finished-bourbon');
   assert.equal(ui.$('[data-action="compare-jump-tasting"]'),null);
   assert.equal(ui.$('[data-action="compare-return-tasting"]'),null);
   assert.equal(ui.$('#compareIndependentTasting'),null);
