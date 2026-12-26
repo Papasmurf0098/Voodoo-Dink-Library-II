@@ -12,6 +12,8 @@ Verified 790 adds a Keep both dishes choice when an independent review is opened
 
 ## Find, compare and study
 
+- **Candidate 807 exact name lookup:** When a complete unambiguous dish name also matches other dishes as an ingredient or side, use the optional Only [dish] action. It narrows the local lookup and either study type without changing global drink filters; Show all matching dishes restores the original search, with no default exact restriction. Program-name searches remain broad.
+
 - **Candidate 806 menu detail recall:** In Find a dish, explicitly select Lunch, Dinner, Brunch or Dessert to recall the recorded component description and menu context, separate from price practice. In regular add-ons & requests only, recall the complete separately documented ordering options and any request; no promotion, ingredient certainty or dietary guarantee inferred. One separate same-tab round per selected source scope.
 
 - **Regular price scan:** In an exact regular cocktail section or explicit Beer, RTD, Mocktail, Soft Drink or Water family, opt in to display recorded menu rates. Ordinary cards remain uncluttered; verified 793 applies the same explicit scope and source notice to pairing suggestions, and the shared-results price switch also controls the existing catalog scan. Explicit Brunch scan shows seven profiles and nine separate printed rates, including conflicting daily prices; other special prices remain scoped.
