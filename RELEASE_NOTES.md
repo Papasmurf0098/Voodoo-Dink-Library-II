@@ -2,7 +2,9 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
-**Candidate 795:** One labeled second-dish regular-ordering disclosure in the two-dish service view, including when the exact chosen dishes have no shared reviewed suggestion. Existing source and caveats remain; open state belongs only to the exact pair and no add-on changes the pairing reasons or prices. Full verification pending.
+**Candidate 796:** Separate compact exact regular menu price reference for the selected second dish, if published. Exact original meal rates, portion and date visible without swapping; add-on options, specials and group pricing remain separate. Independent open state and exact pair recovery preserve prior workflow. Full verification pending.
+
+**Verified 795:** One labeled second-dish regular-ordering disclosure in the two-dish service view, including when the exact chosen dishes have no shared reviewed suggestion. Existing source and caveats remain; open state belongs only to the exact pair and no add-on changes the pairing reasons or prices. PR 221, 1,254 CI tests each timezone, 121 exact public files. Actual narrow table no shared pair, exact High Life visible from new focused native disclosure, preserved when second dish search pins it, reset changed/absent option context. Zero measured overflow or short targets.
 
 **Verified 794:** Explicit regular add-ons & requests search in Find a dish, including scoped exact matching choices and request (with full caution), prospective counts, direct open/focus of dated options context and recovery without changing drink filters. Ordinary dish search, specials, existing price records and data unchanged. PR 220, 1,244 CI tests each timezone, 121 exact public files. Actual CSS320×568/root32 High Life ordinary 0, option1, You Pick2 zero/recovery1, exact focused options disclosure; zero observed overflow or short targets.
 
