@@ -25,7 +25,7 @@ import {
   isAdditionalTastingScope,
   searchMatchContext,
   searchMatchExcerpts,
-  searchDishes, getDishMenuLinks, getPublishedDishHappyHourRate,
+  searchDishes, getDishMenuLinks, getPublishedDishHappyHourRate, getPublishedDishDailyRate, getPublishedDishServiceRates,
   DISH_SERVICES,DISH_PROGRAMS,DISH_LOOKUP_SERVICES,dishLookupServiceLabel,
   dishSearchAlias, dishServiceContextMatch,
   searchComparison,
@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 550;
+const APP_REVISION = 555;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -2933,13 +2933,14 @@ function dishMenuContextMarkup(dish) {
 function dishServiceEvidenceMarkup(dish,{selected=false}={}) {
   const notes=dish?.serviceEvidence||[];
   if(!notes.length)return '';
-  const rate=getPublishedDishHappyHourRate(dish,'program:happy-hour');
+  const rates=getPublishedDishServiceRates(dish);
   return `<details class="dish-service-evidence">
     <summary>Special service notes (${notes.length})</summary>
     <p class="dish-service-evidence__scope"${selected?' id="selected-dish-service-scope"':''}>Dated listing context only, not confirmation of current service or dietary clearance.</p>
     <ul>${notes.map(note=>{
       const url=safeUrl(note.sourceUrl);
-      return `<li><h4${selected?' tabindex="-1" aria-describedby="selected-dish-service-scope"':''}>${escapeHtml(note.label)}</h4>${note.aliases?.length?`<small>Recorded program: ${escapeHtml(note.aliases.join(" · "))}</small>`:""}<p>${escapeHtml(note.detail)}</p>${rate&&rate.label===note.label&&rate.sourceUrl===note.sourceUrl?`<p class="dish-evidence-rate">${escapeHtml(rate.rate)} · ${escapeHtml(rate.detail)} Published Happy Hour, bar only; source checked ${escapeHtml(rate.checkedAt)}. Confirm current price and portion.</p>`:''}<small>Source checked ${escapeHtml(note.checkedAt)}</small>${url?`<a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Read source for ${escapeAttribute(note.label)} (opens in a new tab)">Read source ↗</a>`:''}</li>`;
+      const rate=rates.find(r=>r.label===note.label&&r.noteSourceUrl===note.sourceUrl);
+      return `<li><h4${selected?' tabindex="-1" aria-describedby="selected-dish-service-scope"':''}>${escapeHtml(note.label)}</h4>${note.aliases?.length?`<small>Recorded program: ${escapeHtml(note.aliases.join(" · "))}</small>`:""}<p>${escapeHtml(note.detail)}</p>${rate?`<p class="dish-evidence-rate" data-program="${escapeAttribute(rate.programId)}">${escapeHtml(rate.rate)} · ${escapeHtml(rate.detail)} Published ${escapeHtml(rate.program)}, ${escapeHtml(rate.scope)}; source checked ${escapeHtml(rate.checkedAt)}. Confirm current price and portion.${rate.sourceUrl!==rate.noteSourceUrl?` <a href="${escapeAttribute(rate.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Read the separately checked HTML price listing (opens in a new tab)">HTML price source ↗</a>`:''}</p>`:''}<small>Source checked ${escapeHtml(note.checkedAt)}</small>${url?`<a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Read source for ${escapeAttribute(note.label)} (opens in a new tab)">Read source ↗</a>`:''}</li>`;
     }).join('')}</ul>
   </details>`;
 }
@@ -3028,8 +3029,8 @@ function renderDishLookup() {
   const markup = visible.map(dish=>{
     const alias=dishSearchAlias(dish,field.value);
     const context=dishServiceContextMatch(dish,field.value,service.value);
-    const rate=getPublishedDishHappyHourRate(dish,service.value);
-    return `<button type="button" class="dish-lookup-choice" data-action="choose-dish" data-dish="${escapeAttribute(dish.id)}" aria-pressed="${state.dish===dish.id}"><strong>${escapeHtml(dish.name)}</strong>${rate?`<small class="dish-program-rate">Published Happy Hour: ${escapeHtml(rate.rate)} · ${escapeHtml(rate.detail)} Bar only · checked ${escapeHtml(rate.checkedAt)}; confirm current price and portion.</small>`:''}${alias?`<small>Recorded alias: ${escapeHtml(alias)}</small>`:''}${context?`<small class="dish-context-match">Matches special service note: ${escapeHtml(context)} · ${Object.hasOwn(DISH_PROGRAMS,service.value)?'recorded dish service below':'ordinary service below'}</small>`:''}<span>${escapeHtml(dish.components)}</span><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · ${selectionDishCounts.get(dish.id)||0} in your selection · ${dishSuggestionCount(dish.id)} overall</small>${dish.note?.trim()?`<small class="dish-menu-context-marker">Menu context available</small>`:''}${dish.serviceEvidence?.length?`<small>Special service notes (${dish.serviceEvidence.length}) · select to read</small>`:''}</button>`;
+    const rate=getPublishedDishHappyHourRate(dish,service.value)||getPublishedDishDailyRate(dish,service.value);
+    return `<button type="button" class="dish-lookup-choice" data-action="choose-dish" data-dish="${escapeAttribute(dish.id)}" aria-pressed="${state.dish===dish.id}"><strong>${escapeHtml(dish.name)}</strong>${rate?`<small class="dish-program-rate" data-program="${escapeAttribute(rate.programId)}">Published ${escapeHtml(rate.program)}: ${escapeHtml(rate.rate)} · ${escapeHtml(rate.detail)} ${escapeHtml(rate.scope)} · checked ${escapeHtml(rate.checkedAt)}; confirm current price and portion.</small>`:''}${alias?`<small>Recorded alias: ${escapeHtml(alias)}</small>`:''}${context?`<small class="dish-context-match">Matches special service note: ${escapeHtml(context)} · ${Object.hasOwn(DISH_PROGRAMS,service.value)?'recorded dish service below':'ordinary service below'}</small>`:''}<span>${escapeHtml(dish.components)}</span><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · ${selectionDishCounts.get(dish.id)||0} in your selection · ${dishSuggestionCount(dish.id)} overall</small>${dish.note?.trim()?`<small class="dish-menu-context-marker">Menu context available</small>`:''}${dish.serviceEvidence?.length?`<small>Special service notes (${dish.serviceEvidence.length}) · select to read</small>`:''}</button>`;
   }).join('');
   // Avoid replacing the focused row on a redraw that changes no dish content.
   if (renderedDishLookupMarkup !== markup) {

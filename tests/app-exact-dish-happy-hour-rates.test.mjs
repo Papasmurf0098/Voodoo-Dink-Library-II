@@ -27,7 +27,7 @@ test('only 13 exact HTML special records receive scoped rates with special porti
  for(const r of ledger.records){assert.equal(r.rate,expected.get(r.id)[0]);assert.equal(r.section,expected.get(r.id)[1]);}
 });
 const choose=(ui,value)=>{const n=ui.$('#dishServiceSelect');n.value=value;n.dispatchEvent(new ui.win.Event('change',{bubbles:true}));};
-const prices=ui=>[...ui.win.document.querySelectorAll('#dishLookupResults .dish-program-rate')];
+const prices=ui=>[...ui.win.document.querySelectorAll('#dishLookupResults .dish-program-rate[data-program="happy-hour"]')];
 test('special lookup rows expose exact amounts/portions only in active Happy Hour scopes',async()=>{
  const ui=await mount('?family=Wine');
  try{
@@ -45,7 +45,7 @@ test('selected dish and paired profile show the amount in only the exact source 
  const ui=await mount('?dish=raw-oysters');
  try{
   const ev=ui.$('#selectedDish .dish-service-evidence');ui.click('#selectedDish .dish-service-evidence summary');
-  const nodes=ev.querySelectorAll('.dish-evidence-rate');assert.equal(nodes.length,1);
+  const nodes=ev.querySelectorAll('.dish-evidence-rate[data-program="happy-hour"]');assert.equal(nodes.length,1);
   assert.equal(nodes[0].closest('li').querySelector('h4').textContent,'Happy Hour oysters');
   assert.match(nodes[0].textContent,/\$1\.55 each.*4–7 PM.*minimum.*3.*2026-12-26.*confirm/i);
   assert.ok([...ev.querySelectorAll('h4')].some(n=>/Wednesday/i.test(n.textContent)));
