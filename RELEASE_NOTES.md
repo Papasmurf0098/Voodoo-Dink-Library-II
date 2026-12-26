@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate671–675:** lengthy drink pairing overviews show three recorded examples plus count and a direct alphabetic exact dish selector; full original pairing details, reasons and source scopes remain. Jump/return checkpoint and independent optional menu behavior tested.
+
 **Candidate666–670:** five sourced conditional NA options for previously uncovered dishes; coverage 60→65/67 and total833→838. Preserve unresolved green beans and Rockefeller gaps. Stale historical aggregate corrected to current count, historical ledgers unchanged.
 
 **Verified660:** five independent whiskey references; 201 total; 1,066 tests in each CI timezone, 87 exact published files. Live exact scoped aroma search checked.
