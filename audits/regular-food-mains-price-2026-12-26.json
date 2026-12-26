@@ -1,0 +1,157 @@
+{
+  "checkedAt": "2026-12-26",
+  "sourceUrl": "https://voodoobayou.com/menu/",
+  "retrieval": "Direct HTTP200 2026-12-26 07:00:11 and 07:11:55 UTC; separate official Lunch/Dinner headings rechecked for all 21 named dishes.",
+  "distinct": 21,
+  "placements": 42,
+  "scope": "Regular named main or sandwich menu price, not a combination or special portion. No inferred serving size, cut, accompaniments, actual price or availability. Historical dishes excluded.",
+  "items": [
+    {
+      "id": "fried-chicken",
+      "name": "Chicken and Biscuit",
+      "Lunch": "$19.99",
+      "Dinner": "$24.99",
+      "portion": null
+    },
+    {
+      "id": "waffles",
+      "name": "Chicken and Waffles",
+      "Lunch": "$26.99",
+      "Dinner": "$29.99",
+      "portion": null
+    },
+    {
+      "id": "carbonara",
+      "name": "Cajun Carbonara",
+      "Lunch": "$19.99",
+      "Dinner": "$24.99",
+      "portion": null
+    },
+    {
+      "id": "voodoo-krewe-snapper",
+      "name": "Voodoo Krewe Snapper",
+      "Lunch": "$34.99",
+      "Dinner": "$34.99",
+      "portion": null
+    },
+    {
+      "id": "etouffee",
+      "name": "Shrimp & Crawfish Étouffée",
+      "Lunch": "$22.99",
+      "Dinner": "$24.99",
+      "portion": null
+    },
+    {
+      "id": "jambalaya",
+      "name": "Jambalaya",
+      "Lunch": "$24.99",
+      "Dinner": "$34.99",
+      "portion": null
+    },
+    {
+      "id": "mushroom",
+      "name": "Mushroom “Bolognese”",
+      "Lunch": "$21.99",
+      "Dinner": "$24.99",
+      "portion": null
+    },
+    {
+      "id": "roast-chicken",
+      "name": "Brick Oven Roasted Chicken",
+      "Lunch": "$19.99",
+      "Dinner": "$24.99",
+      "portion": null
+    },
+    {
+      "id": "redfish",
+      "name": "Redfish",
+      "Lunch": "$39.99",
+      "Dinner": "$44.99",
+      "portion": null
+    },
+    {
+      "id": "salmon",
+      "name": "Creole Mustard Salmon",
+      "Lunch": "$19.99",
+      "Dinner": "$29.99",
+      "portion": null
+    },
+    {
+      "id": "crab",
+      "name": "Jumbo Lump Crab Cake",
+      "Lunch": "$38.99",
+      "Dinner": "$39.99",
+      "portion": null
+    },
+    {
+      "id": "hanger-steak",
+      "name": "Hanger Steak",
+      "Lunch": "$30.99",
+      "Dinner": "$34.99",
+      "portion": null
+    },
+    {
+      "id": "ribeye",
+      "name": "Cajun Ribeye",
+      "Lunch": "$54.99",
+      "Dinner": "$64.99",
+      "portion": null
+    },
+    {
+      "id": "filet",
+      "name": "Filet",
+      "Lunch": "$49.99",
+      "Dinner": "$49.99",
+      "portion": null
+    },
+    {
+      "id": "cajun-tomahawk",
+      "name": "Cajun Tomahawk",
+      "Lunch": "$125.99",
+      "Dinner": "$149.99",
+      "portion": null
+    },
+    {
+      "id": "blackened-chicken-po-boy",
+      "name": "Blackened Chicken Po’ Boy",
+      "Lunch": "$14.99",
+      "Dinner": "$17.99",
+      "portion": null
+    },
+    {
+      "id": "shrimp-po-boy",
+      "name": "Shrimp Po’ Boy",
+      "Lunch": "$15.99",
+      "Dinner": "$19.99",
+      "portion": null
+    },
+    {
+      "id": "fried-oyster-po-boy",
+      "name": "Fried Oyster Po’ Boy",
+      "Lunch": "$14.99",
+      "Dinner": "$18.99",
+      "portion": null
+    },
+    {
+      "id": "prime-rib-po-boy",
+      "name": "Prime Rib Po’ Boy",
+      "Lunch": "$22.99",
+      "Dinner": "$23.99",
+      "portion": null
+    },
+    {
+      "id": "fried-chicken-sandwich",
+      "name": "Fried Chicken Sandwich",
+      "Lunch": "$15.99",
+      "Dinner": "$19.99",
+      "portion": null
+    },
+    {
+      "id": "burger",
+      "name": "Voodoo Smash Burger",
+      "Lunch": "$15.99",
+      "Dinner": "$17.99",
+      "portion": null
+    }
+  ]
+}
