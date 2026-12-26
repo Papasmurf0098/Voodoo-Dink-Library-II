@@ -2,7 +2,9 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
-**Candidate 801:** Local dish search refreshes only the exact dish-price practice pool, not all drink filters or other study controls. Exact same result counts, source guards and checkpoints. Two synthetic runs showed median processing time 49.38/40.95→12.99/13.67ms with matching-only off; 38.84/38.47→15.65/13.81ms on. No claim of measured phone speed. Full verification pending.
+**Candidate 802:** Practice exact published dish special rates in Happy Hour and its named subsections, Fat Tuesday, Wild Oyster Wednesday, Prime Rib Thursday and one standard You Pick 2 combination. Conditions/portion, distinct sources and separate same-tab rounds retained. Never infer per-item combo prices or current eligibility. Full verification pending.
+
+**Verified 801:** Local dish search refreshes only the exact dish-price practice pool, not all drink filters or other study controls. Exact same result counts, source guards and checkpoints. Two synthetic runs showed median processing time 49.38/40.95→12.99/13.67ms with matching-only off; 38.84/38.47→15.65/13.81ms on. No claim of measured phone speed. PR227,1297 CI each zone,122 exact public paths incl benchmark script; actual narrow Raw Oysters local search and active Stella practice preserved independently, both exact resumes.
 
 **Verified 800:** Practice exact regular dish prices in Find a dish under explicitly selected Lunch, Dinner or Brunch. Separate local study rounds, exact portions/source, no guessed special or add-on price; preserve local lookup and paired-drink context. PR226,1293 CI each zone,121 exact public paths. Actual narrow Lunch/Dinner raw oyster and Brunch avocado exact separate rates; reciprocal focus and no observed overflow/short targets.
 
