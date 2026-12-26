@@ -22,7 +22,15 @@ test('five additional separate international whisky references preserve exact ob
  const ipa=getIndependentTastingReference(entries.find(x=>x.id==='jameson-caskmates-ipa-edition'));
  const stout=getIndependentTastingReference(entries.find(x=>x.id==='jameson-caskmates-stout-edition'));
  assert.notEqual(ipa.sourceUrl,stout.sourceUrl);assert.match(ipa.dateLabel,/not Stout/);assert.match(stout.dateLabel,/not IPA/);
- assert.equal(getIndependentTastingReference(entries.find(x=>x.id==='laphroaig-10-year')),null);
+ // A later separately researched exact 43% core release now has a reference.
+ // Retain strict expression isolation rather than treating every Islay note as interchangeable.
+ const laphroaig=entries.find(x=>x.id==='laphroaig-10-year'),laphroaigRef=getIndependentTastingReference(laphroaig);
+ assert.equal(laphroaigRef.sourceName,'The Whiskey Reviewer · Richard Thomas');
+ assert.equal(laphroaigRef.sourceUrl,'https://whiskeyreviewer.com/2026/02/laphroaig-10-year-old-scotch-review-020526/');
+ assert.match(laphroaigRef.dateLabel,/February 2026.*original 10 Year.*43%/);
+ assert.equal(getIndependentTastingReference({...laphroaig,name:laphroaig.name+' Cask Strength'}),null);
+ assert.equal(getIndependentTastingReference({...laphroaig,name:laphroaig.name+' Sherry Oak Finish'}),null);
+ assert.notEqual(laphroaigRef.sourceUrl,getIndependentTastingReference(entries.find(x=>x.id==='lagavulin-16-year')).sourceUrl);
 });
 test('selected Lagavulin aroma opens exact separate review without substituting primary evidence',async()=>{
  const ui=await mount('?family=Whiskey&tasting=1&tastingStage=Additional+aroma&q=toasted+oats');
