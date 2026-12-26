@@ -1,0 +1,130 @@
+{
+  "checkedAt": "2026-12-26",
+  "source": "Two exact IWSC judged samples, one BTI dated tasting, one Distiller expert review of 2021 refresh, one dated first-hand Forbes contributor tasting",
+  "scope": "Separate exact observations only. Belvedere Organic not Belvedere 10, Chopin Potato not Family Reserve or Rye/Wheat and retains label-required venue strength, SKYY 2021 refresh only with unknown review day, elit author’s notes not quoted BTI panel, historical Wheatley standard 41% not CLIX. No actual venue bottle/ingredients/certification/stock claim.",
+  "baselineTotal": 171,
+  "added": 5,
+  "total": 176,
+  "samples": [
+    {
+      "id": "belvedere-organic-vodka",
+      "name": "Belvedere Organic Vodka",
+      "family": "Spirit",
+      "sampleYear": "2025",
+      "dateLabel": "2025 IWSC judged sample · Belvedere Organic Vodka, 40%, 700 mL; tasting date and batch unstated",
+      "checkedAt": "2026-12-26",
+      "sourceName": "International Wine & Spirit Competition",
+      "sourceUrl": "https://iwsc.net/results/detail/163841/organic-vodka",
+      "rows": [
+        {
+          "stage": "Palate",
+          "line": "Fruit impressions with caramel and pepper, rounded by rich maple-like sweetness."
+        },
+        {
+          "stage": "Aroma",
+          "line": "Vanilla with delicate floral notes."
+        },
+        {
+          "stage": "Finish",
+          "line": "Crisp, refreshing mineral character."
+        }
+      ]
+    },
+    {
+      "id": "chopin-potato-vodka",
+      "name": "Chopin Potato Vodka",
+      "family": "Spirit",
+      "sampleYear": null,
+      "dateLabel": "February 26, 2025 tasting · Chopin Potato Vodka, 40% reference sample; batch unstated",
+      "checkedAt": "2026-12-26",
+      "sourceName": "Beverage Testing Institute",
+      "sourceUrl": "https://www.tastings.com/Spirits-Review/Chopin-Potato-Vodka-Poland-03-01-2025.aspx",
+      "rows": [
+        {
+          "stage": "Texture / palate",
+          "line": "Savoury sourdough toast, mushroom, herbed browned butter and lily-like floral notes; a satiny, dry-fruity medium body."
+        },
+        {
+          "stage": "Aroma",
+          "line": "Dark toasted sourdough, savoury mushrooms, brown butter with herbs and lily."
+        },
+        {
+          "stage": "Finish",
+          "line": "Very long and warming, with salted roast nuts, peppered potato-chip and mineral impressions."
+        }
+      ]
+    },
+    {
+      "id": "skyy-vodka",
+      "name": "SKYY Vodka",
+      "family": "Spirit",
+      "sampleYear": null,
+      "dateLabel": "Distiller expert review · 2021 refresh, 40% reference; exact review date and batch unstated",
+      "checkedAt": "2026-12-26",
+      "sourceName": "Stephanie Moreno / Distiller",
+      "sourceUrl": "https://distiller.com/spirits/skyy-vodka-new-formula",
+      "rows": [
+        {
+          "stage": "Texture / palate",
+          "line": "Gentle grain sweetness and a soft, less oily mouthfeel than the prior formulation in this reviewer’s comparison."
+        },
+        {
+          "stage": "Aroma",
+          "line": "Mellow cereal sweetness, lightly salted cracker and lemon peel."
+        },
+        {
+          "stage": "Finish",
+          "line": "Bittersweet close with a mild alcohol warmth."
+        }
+      ]
+    },
+    {
+      "id": "elit-vodka-by-stoli",
+      "name": "elit Vodka by Stoli",
+      "family": "Spirit",
+      "sampleYear": null,
+      "dateLabel": "March 28, 2026 review · author’s own tasting notes, elit Vodka 40%, 750 mL listed; tasting date and batch unstated",
+      "checkedAt": "2026-12-26",
+      "sourceName": "Joseph V. Micallef / Forbes",
+      "sourceUrl": "https://www.forbes.com/sites/joemicallef/2026/03/28/the-worlds-best-vodka-according-to-the-beverage-testing-institute/",
+      "rows": [
+        {
+          "stage": "Texture / palate",
+          "line": "Dense, silky softness with sweet grain, faint anise, mild pepper and a chalk-like mineral nuance."
+        },
+        {
+          "stage": "Aroma",
+          "line": "Subtle cereal, white pepper, mineral-water and cream impressions."
+        },
+        {
+          "stage": "Finish",
+          "line": "Long, clean and drying, with gentle pepper, grain and chalky minerality."
+        }
+      ]
+    },
+    {
+      "id": "wheatley-vodka",
+      "name": "Wheatley Vodka",
+      "family": "Spirit",
+      "sampleYear": "2017",
+      "dateLabel": "2017 IWSC judged historical Wheatley Vodka sample · 41%; tasting date, batch and volume unstated",
+      "checkedAt": "2026-12-26",
+      "sourceName": "International Wine & Spirit Competition",
+      "sourceUrl": "https://iwsc.net/results/detail/81698/wheatley-vodka",
+      "rows": [
+        {
+          "stage": "Texture / palate",
+          "line": "Rounded, airy mouthfeel, mildly sweet, with fleeting caramel custard impressions."
+        },
+        {
+          "stage": "Aroma",
+          "line": "Subtle confectionery, buttered popcorn, brûléed custard and chocolate wafer."
+        },
+        {
+          "stage": "Finish",
+          "line": "Clean, crisp ending with a textured cereal character."
+        }
+      ]
+    }
+  ]
+}
