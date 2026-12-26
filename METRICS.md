@@ -2,6 +2,7 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
+| 809 candidate | 140→151 source-scoped detail/choice cards; eleven special combination choices, separate single combo rate; three Benedict answers with two separately labeled side lists. 234 scoped price cards unchanged. Focused UTC6/6, no on-device results yet. |
 | 806 release | CI1331/1331 each zone and 44 asset hashes; 124/124 public paths. Actual CSS320×568/root32 Mushroom option answer no measured overflow or short effective targets. |
 | 805 draft follow-up | UTC CI1321/1321 on interim candidate; review found Dessert row guard rejected its combined source. Actual synthetic RED→GREEN selection regression, final combined 803–806 only. |
 | 807 exact-name scope | Synthetic actual catalog lookup: Watermelon Salad 4→1 and Beignets 2→1, one explicit optional action; broad matching unchanged by default. Both detail and price roster exact. Final synthetic repeat baseline806→807 p50 17.76→16.97ms off and 17.43→15.44ms on; p90 22.69→20.62, 21.46→18.07. All 42 price count/label trace points unchanged. Prior exploratory timings variable; no phone latency claim. Full deployment pending. |
@@ -11,7 +12,7 @@
 | 802 release | 1,308 tests each zone, 44 exact hashes; 122/122 public paths. 38 special dish cards; 154 dish and 75 beverage cards. Actual desktop 320×568/root32 on combo: zero measured issues/effective short targets. |
 | Catalog | 359 distinct / 360 stored; individually reviewed, including 265 spirits. |
 | Food | 67 listed /70 stored; 838 editorial pairing links; 65/67 listed with reviewed NA suggestion. |
-| Independent sources | 271 live (138 Whiskey,89 Spirit,34 Wine,10 Beer); 250 aroma/267 palate-texture/229 finish; candidate 803 276 (143 Whiskey), 255 aroma/272 palate-texture/234 finish. Candidate 804: 281 (147 Whiskey,89 Spirit,34 Wine,10 Beer,1 RTD), 259 aroma/277 palate-texture/238 finish. Prior 276 objects unchanged. |
+| Independent sources | 271 live (138 Whiskey,89 Spirit,34 Wine,10 Beer); 250 aroma/267 palate-texture/229 finish; candidate 803 276 (143 Whiskey), 255 aroma/272 palate-texture/234 finish. Candidate 804: 281 (147 Whiskey,89 Spirit,34 Wine,10 Beer,1 RTD), 259 aroma/277 palate-texture/238 finish. Candidate 808 adds 5 (286:151 Whiskey,90 Spirit,34 Wine,10 Beer,1 RTD), 264 aroma/282 palate-texture/243 finish; all prior 281 objects unchanged. |
 | Original builds | 25 sheets, 237 exact transcribed lines. |
 | 705 separate NA table options | Simulated Chrome CSS320×568/root32 exact one-dish inspection and return retained original two dishes and open choice; 1099 CI tests each timezone, 90 exact public paths. |
 | 690 long pairing comparison | S.Pellegrino 36 names, 775 original name characters; default brief 105 characters with 3 examples and exact count, all 36 available on disclosure. Acqua Panna 13 names. 1089 tests in each zone, 88 public paths. |

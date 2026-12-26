@@ -54,7 +54,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 807;
+const APP_REVISION = 809;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -184,7 +184,7 @@ const PRICE_STUDY_CHECKPOINTS=PRICE_STUDY_SCOPES.map(scope=>'price:'+scope);
 const DISH_PRICE_STUDY_SERVICES=['Lunch','Dinner','Brunch','Dessert',...Object.keys(DISH_PROGRAMS)];
 const DISH_PRICE_STUDY_CHECKPOINTS=DISH_PRICE_STUDY_SERVICES.map(service=>'dish-price:'+service);
 const DISH_DETAIL_STUDY_SERVICES=['Lunch','Dinner','Brunch','Dessert'];
-const DISH_DETAIL_STUDY_SCOPES=[...DISH_DETAIL_STUDY_SERVICES.map(s=>'menu:'+s),'options:All','options:Lunch','options:Dinner'];
+const DISH_DETAIL_STUDY_SCOPES=[...DISH_DETAIL_STUDY_SERVICES.map(s=>'menu:'+s),'program:you-pick-2','options:All','options:Lunch','options:Dinner'];
 const DISH_DETAIL_STUDY_CHECKPOINTS=DISH_DETAIL_STUDY_SCOPES.map(scope=>'dish-details:'+scope);
 const localDishStudyMode=mode=>mode==='dish-price'||mode==='dish-details';
 const BUILD_FIELD_CHECKPOINTS=['build-field:ingredients','build-field:build','build-field:ice','build-field:presentation'];
@@ -2583,7 +2583,7 @@ function dishDetailStudyScope(){
   if(!lookup?.open||lookup.hidden||state.foodUnavailable||state.pendingDish)return '';
   if(document.querySelector('#dishRegularOptionsOnly').checked)
     return ['', 'Lunch','Dinner'].includes(service)?'options:'+(service||'All'):'';
-  return DISH_DETAIL_STUDY_SERVICES.includes(service)?'menu:'+service:'';
+  return service==='program:you-pick-2'?service:DISH_DETAIL_STUDY_SERVICES.includes(service)?'menu:'+service:'';
 }
 function dishDetailEvidence(dish,scope=dishDetailStudyScope()){
   if(!scope||dish?.status!=='listed'||dish.sourceUrl!=='https://voodoobayou.com/menu/')return null;
@@ -2592,9 +2592,20 @@ function dishDetailEvidence(dish,scope=dishDetailStudyScope()){
     if(!dishRegularOptionMatches(dish,'',scope==='options:All'?'':scope.slice(8))||row.sourceUrl!=='https://voodoobayou.com/menu/'||!row.checkedAt)return null;
     return {kind:'options',service:row.scope,addOns:row.addOns,request:row.request||'',sourceUrl:row.sourceUrl,checkedAt:row.checkedAt};
   }
+  if(scope==='program:you-pick-2'){
+    const notes=(dish.serviceEvidence||[]).filter(note=>note.label==='You Pick 2 lunch special'&&note.sourceUrl==='https://voodoobayou.com/menu/'&&note.detail?.trim()&&note.checkedAt?.trim());
+    if(notes.length!==1||!dishServiceMatches(dish,scope))return null;
+    const note=notes[0];
+    return {kind:'combination',service:note.label,detail:note.detail,sourceUrl:note.sourceUrl,checkedAt:note.checkedAt};
+  }
   const service=scope.slice(5);
   if(!DISH_DETAIL_STUDY_SERVICES.includes(service)||!dishServiceMatches(dish,service)||!dish.components?.trim()||!dish.checkedAt?.trim())return null;
-  return {kind:'menu',service:dish.service,components:dish.components,context:dish.note||'',sourceUrl:dish.sourceUrl,checkedAt:dish.checkedAt};
+  const sideChoices=service==='Brunch'?(dish.serviceEvidence||[]).filter(note=>{
+    return note.detail?.trim()&&note.checkedAt?.trim()&&(
+      note.label==='Website Benedict side choices'&&note.sourceUrl==='https://voodoobayou.com/menu/'||
+      note.label==='October 9, 2026 PDF Benedict side choices'&&note.sourceUrl==='https://voodoobayou.com/wp-content/uploads/2026/10/VB-Brunch-10.9.26.pdf#page=2');
+  }).map(({label,detail,sourceUrl,checkedAt})=>({label,detail,sourceUrl,checkedAt})):[];
+  return {kind:'menu',service:dish.service,components:dish.components,context:dish.note||'',sourceUrl:dish.sourceUrl,checkedAt:dish.checkedAt,...(sideChoices.length?{sideChoices}:{})};
 }
 function dishDetailStudyPool(lookupResults=null){
   const scope=dishDetailStudyScope();
@@ -3034,7 +3045,8 @@ function refreshStudyLabels(onlyMode=null) {
     const special=mode==='price'&&specialPriceStudyScope();
     const dishSpecial=mode==='dish-price'&&dishPriceStudySpecial();
     const dishOptions=mode==='dish-details'&&dishDetailStudyScope().startsWith('options:');
-    const label=dishOptions?(matching?`Resume recorded ordering options (${position})`:`Study recorded ordering options (${available.count})`):dishSpecial?(matching?`Resume published dish special rates (${position})`:`Study published dish special rates (${available.count})`):special?(matching?`Resume published special rates (${position})`:`Study published special rates (${available.count})`):focusStage?(matching?`Resume ${focusStage} (${position})`:`Study ${focusStage} (${available.count})`):matching ? `${resume} (${position})` : `${start} (${available.count})`;
+    const dishCombo=mode==='dish-details'&&dishDetailStudyScope()==='program:you-pick-2';
+    const label=dishCombo?(matching?`Resume recorded combination choices (${position})`:`Study recorded combination choices (${available.count})`):dishOptions?(matching?`Resume recorded ordering options (${position})`:`Study recorded ordering options (${available.count})`):dishSpecial?(matching?`Resume published dish special rates (${position})`:`Study published dish special rates (${available.count})`):special?(matching?`Resume published special rates (${position})`:`Study published special rates (${available.count})`):focusStage?(matching?`Resume ${focusStage} (${position})`:`Study ${focusStage} (${available.count})`):matching ? `${resume} (${position})` : `${start} (${available.count})`;
     if(button.textContent!==label)button.textContent=label;
   }
 }
@@ -3304,7 +3316,7 @@ function renderStudy() {
   const entry = cards[index];
   const unfinished=Boolean(entry||studyRound.remaining.length||studyRound.revisit.length);
   const backLabel=mode==='style'?'Back to style guide':'Back to results';
-  const header = `<div class="study-heading"><h2 id="studyTitle">${mode === 'style' ? 'Style practice' : mode === 'build' ? 'Training builds' : mode==='build-field'?'Training · '+escapeHtml(TRAINING_FIELDS[selectedBuildStudyField()]||'source field'):mode === 'pairing' ? 'Dish pairing practice' : mode==='table-pairing'?'Two-dish pairing practice':mode==='terms'?'Ingredient & technique terms':mode==='products'?'Ingredient product practice':mode==='price'?'Published menu price practice':mode==='dish-price'?'Published dish price practice':mode==='dish-details'?(dishDetailStudyScope().startsWith('options:')?'Recorded ordering option practice':'Recorded dish detail practice'):mode==='reference'?('Additional tasting practice'+(state.tastingStage!==ADDITIONAL_TASTING_SCOPE?' · '+escapeHtml(state.tastingStage.slice('Additional '.length)):'')):primaryStudyStage()?'Study '+primaryStudyStage().toLowerCase():'Study selection'}</h2><div class="study-return-actions"><button class="text-button" data-action="study-exit"${unfinished?' title="Keep this practice in the current tab only"':''}>${unfinished?'Pause &amp; '+(mode==='style'?'return to guide':'browse results'):backLabel}</button>${unfinished?'<button class="text-button" data-action="study-end">End practice</button>':''}</div></div>${studyCheckpointUnavailable?'<p class="study-recovery-note" role="status">Reload recovery unavailable. You can still pause while this page stays open.</p>':''}`;
+  const header = `<div class="study-heading"><h2 id="studyTitle">${mode === 'style' ? 'Style practice' : mode === 'build' ? 'Training builds' : mode==='build-field'?'Training · '+escapeHtml(TRAINING_FIELDS[selectedBuildStudyField()]||'source field'):mode === 'pairing' ? 'Dish pairing practice' : mode==='table-pairing'?'Two-dish pairing practice':mode==='terms'?'Ingredient & technique terms':mode==='products'?'Ingredient product practice':mode==='price'?'Published menu price practice':mode==='dish-price'?'Published dish price practice':mode==='dish-details'?(dishDetailStudyScope().startsWith('options:')?'Recorded ordering option practice':dishDetailStudyScope()==='program:you-pick-2'?'Recorded combination choice practice':'Recorded dish detail practice'):mode==='reference'?('Additional tasting practice'+(state.tastingStage!==ADDITIONAL_TASTING_SCOPE?' · '+escapeHtml(state.tastingStage.slice('Additional '.length)):'')):primaryStudyStage()?'Study '+primaryStudyStage().toLowerCase():'Study selection'}</h2><div class="study-return-actions"><button class="text-button" data-action="study-exit"${unfinished?' title="Keep this practice in the current tab only"':''}>${unfinished?'Pause &amp; '+(mode==='style'?'return to guide':'browse results'):backLabel}</button>${unfinished?'<button class="text-button" data-action="study-end">End practice</button>':''}</div></div>${studyCheckpointUnavailable?'<p class="study-recovery-note" role="status">Reload recovery unavailable. You can still pause while this page stays open.</p>':''}`;
   if (!entry) {
     const count=studyRound.revisit.length,remaining=studyRound.remaining.length;
     const reviewLabel=count>STUDY_STEP?`Review ${STUDY_STEP} of ${count} cards`:`Review ${count} card${count===1?'':'s'} again`;
@@ -3320,13 +3332,24 @@ function renderStudy() {
     const scope=dishDetailStudyScope(),evidence=dishDetailEvidence(entry,scope);
     if(!evidence){closeStudy({discard:true});return;}
     const options=evidence.kind==='options';
+    if(evidence.kind==='combination'){
+      panel.innerHTML=`${header}<p id="studyProgress" role="status">${index+1} of ${cards.length} · Recorded You Pick 2 choice</p>
+        <h3 id="studyQuestion" tabindex="-1">${escapeHtml(entry.name)}</h3>
+        <p>Recall this named combination choice, its stated group or portion, and any exact limitation.</p>
+        ${revealed?`<div id="studyAnswer" tabindex="-1" class="study-answer"><h4>Recorded combination choice</h4><p>${escapeHtml(evidence.detail)}</p>
+          <p class="service-scope">This is the recorded lunch-special choice, not the regular menu recipe. No per-item or upgrade price is established here. Confirm current choices and preparation; not an allergen statement.</p>
+          <p class="service-scope">Source checked ${escapeHtml(evidence.checkedAt)}.</p>
+          ${studyActionsMarkup()}<a class="training-source-link" href="${escapeAttribute(evidence.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated combination choice source (opens in new tab)">Menu source ↗</a></div>`:studyActionsMarkup()}`;
+      return;
+    }
+    const sideMarkup=evidence.sideChoices?.length?`<section class="study-side-choices"><h4>Separate recorded side-choice sources</h4>${evidence.sideChoices.map(note=>`<div><p><b>${escapeHtml(note.label)}</b></p><p>${escapeHtml(note.detail)}</p><small>Source checked ${escapeHtml(note.checkedAt)}</small> <a class="training-source-link" href="${escapeAttribute(note.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Read ${escapeAttribute(note.label)} (opens in new tab)">Source ↗</a></div>`).join('')}</section>`:'';
     panel.innerHTML=`${header}<p id="studyProgress" role="status">${index+1} of ${cards.length} · ${options?'Recorded regular ordering options':'Recorded menu details'} · ${escapeHtml(evidence.service)}</p>
       <h3 id="studyQuestion" tabindex="-1">${escapeHtml(entry.name)}</h3>
       <p>${options?'Recall the separately listed options and any specific menu request.':'Recall the recorded menu components, not a complete recipe.'}</p>
       ${revealed?`<div id="studyAnswer" tabindex="-1" class="study-answer"><h4>${options?'Regular Lunch / Dinner options':'Recorded menu components'}</h4>
         ${options?`<ul class="study-price-rows">${evidence.addOns.map(addOn=>`<li class="study-price-row">${escapeHtml(addOn)}</li>`).join('')}</ul>${evidence.request?`<p>${escapeHtml(evidence.request)}</p>`:''}<p class="service-scope">Separate from the base dish; not confirmed for specials. Add-on prices not stated here; confirm current options and charges.</p>`:`<p>${escapeHtml(evidence.components)}</p>${evidence.context?`<p><b>Menu context:</b> ${escapeHtml(evidence.context)}</p>`:''}<p class="service-scope">${escapeHtml(evidence.service)} · Recorded menu description, not a complete recipe or allergen statement. Confirm current ingredients and preparation.</p>`}
         <p class="service-scope">Source checked ${escapeHtml(evidence.checkedAt)}.</p>
-        ${studyActionsMarkup()}<a class="training-source-link" href="${escapeAttribute(evidence.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated menu detail source (opens in new tab)">Menu source ↗</a></div>`:studyActionsMarkup()}`;
+        ${studyActionsMarkup()}<a class="training-source-link" href="${escapeAttribute(evidence.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated menu detail source (opens in new tab)">Menu source ↗</a>${sideMarkup}</div>`:studyActionsMarkup()}`;
     return;
   }
   if(mode==='dish-price'){
