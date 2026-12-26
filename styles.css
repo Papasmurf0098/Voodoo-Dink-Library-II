@@ -1027,7 +1027,7 @@ body { background-color: var(--obsidian); }
 .menu-section-scope { font-size:.8rem; color:var(--muted); overflow-wrap:anywhere; }
 .service-menu-sections { display:grid; min-width:0; gap:4px; }
 .service-menu-sections > p { margin:2px 0; }
-.profile-regular-price strong, .profile-brunch-price strong { color:var(--gold); }
+.profile-regular-price strong, .profile-brunch-price strong, .profile-other-price strong { color:var(--gold); }
 .menu-section-evidence { display:flex; flex-wrap:wrap; gap:2px 8px; align-items:center; }
 .menu-section-evidence > p { flex:1 1 125px; margin:2px 0; }
 .menu-section-evidence > a { display:inline-flex; align-items:center; min-height:44px; max-width:100%; overflow-wrap:anywhere; }
