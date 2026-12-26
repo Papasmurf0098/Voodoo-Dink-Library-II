@@ -2,7 +2,9 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
-**Candidate 797:** The second-dish selector now leads directly to its exact shared result and existing actions. Price and ordering disclosures remain optional and scoped below; no duplicate controls, count/caution or selection logic changed. Full verification pending.
+**Candidate 798:** Practice exact published drink prices in ten explicit regular menu/Brunch scopes. Dated original price, placement and any stated unit/window after reveal; distinct Bottomless and Daily Special rows. Bounded same-tab rounds, source-guarded checkpoint per scope, no saved answers or current quote. No data changes. Full verification pending.
+
+**Verified 797:** The second-dish selector now leads directly to its exact shared result and existing actions. Price and ordering disclosures remain optional and scoped below; no duplicate controls, count/caution or selection logic changed. PR 223, 1269 CI each timezone, 121 exact public paths. Actual CSS320×568/root32 gap 720.66–3062.16px → 8px; scoped recovery and focus verified.
 
 **Verified 796:** Separate compact exact regular menu price reference for the selected second dish, if published. Exact original meal rates, portion and date visible without swapping; add-on options, specials and group pricing remain separate. Independent open state and exact pair recovery preserve prior workflow. PR 222, 1,263 CI tests each timezone, 121 exact public files. Actual CSS320×568/root32 roast chicken $19.99/$24.99, independent option disclosure, exact oyster half/dozen, no special rate, zero measured overflow or short effective targets.
 
