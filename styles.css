@@ -1125,6 +1125,8 @@ body { background-color: var(--obsidian); }
 
 /* Optional palate search keeps the original tasting chips non-interactive. */
 .palate-exploration > summary { min-height: 44px; align-content: center; cursor: pointer; color: var(--gold); overflow-wrap: anywhere; font-weight: 600; }
+.reference-explore-scope { display: grid; gap: .35rem; min-width: 0; margin-block: .45rem; font-size: .875rem; overflow-wrap: anywhere; }
+.reference-explore-scope select { width: 100%; min-width: 0; max-width: 100%; min-height: 44px; font: inherit; }
 .palate-exploration__choices { display: grid; grid-template-columns: minmax(0,1fr); gap: 6px; }
 .palate-exploration__choices > button { min-height: 44px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .4rem; text-align: left; border: 1px solid var(--glass-line); border-radius: 8px; padding: .45rem .6rem; font-size: .875rem; overflow-wrap: anywhere; min-width: 0; }
 .palate-exploration__choices > button > span, .palate-exploration__choices > button > small { min-width: 0; overflow-wrap: anywhere; }

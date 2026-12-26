@@ -43,3 +43,30 @@ test('synthetic prefix ambiguity, different families and aliases do not become t
  assert.deepEqual(referenceExplorationOptions([origin,unrelated],origin,stage),[]);
  assert.deepEqual(referenceExplorationOptions([origin,{...peer,duplicateOf:'one'}],origin,stage),[]);
 });
+
+test('representative paired options exactly match the same dish plus literal stage search, with independently computed scope',()=>{
+ let offered=0;
+ for(const [id,dish] of [
+  ['jim-beam-bonded','roast-chicken'],['jim-beam-bonded','cornbread'],
+  ['terrazas','ribeye'],['balcones-texas-pot-still-bourbon','chocolate'],['makers-mark','prime-rib-po-boy']
+ ]){
+  const origin=entries.find(e=>e.id===id);assert.ok(origin);
+  for(const stage of stages)for(const {note,count} of referenceExplorationOptions(entries,origin,stage,dish)){
+   offered++;const matched=filterCatalog(entries,{...FILTER_DEFAULTS,scope:'all',family:origin.family,dish,query:note,tastingOnly:true,tastingStage:stage});
+   assert.equal(count,matched.length);assert.ok(count>1&&matched.includes(origin));
+   for(const e of matched){
+    assert.ok(e.pairings.restaurant.some(p=>p.dishId===dish));
+    assert.ok(e._tastingStageTokens[stage].filter(word=>word.startsWith(note)).every(word=>word===note||word===note+'s'));
+   }
+  }
+ }
+ assert.ok(offered>0);
+ const origin=entries.find(e=>e.id==='jim-beam-bonded');
+ assert.deepEqual(referenceExplorationOptions(entries,origin,stages[0],'raw-oysters'),[]);
+ const pair=id=>({restaurant:[{dishId:id}]});
+ const stage=stages[0],one={id:'one',family:'Whiskey',pairings:pair('dish'),_tastingStageTokens:{[stage]:['pine']}};
+ const two={id:'two',family:'Whiskey',pairings:pair('dish'),_tastingStageTokens:{[stage]:['pine']}};
+ const three={id:'three',family:'Whiskey',pairings:pair('elsewhere'),_tastingStageTokens:{[stage]:['pineapple']}};
+ assert.deepEqual(referenceExplorationOptions([one,two,three],one,stage),[]);
+ assert.deepEqual(referenceExplorationOptions([one,two,three],one,stage,'dish'),[{note:'pine',count:2}]);
+});

@@ -542,11 +542,11 @@ const REFERENCE_EXPLORATION_WORDS=new Set([
   'pine','pineapple','plum','prune','raisin','raspberry','smoke','smoky','spice','strawberry','tobacco','toffee',
   'vanilla','violet','walnut','wheat','wood','oily','creamy','silky','velvety'
 ]);
-export function referenceExplorationOptions(entries,origin,stage){
-  if(!origin||!Object.hasOwn(ADDITIONAL_STAGE_FIELDS,stage))return [];
+export function referenceExplorationOptions(entries,origin,stage,dish=''){
+  if(!origin||!Object.hasOwn(ADDITIONAL_STAGE_FIELDS,stage)||dish&&!origin.pairings?.restaurant?.some(pair=>pair.dishId===dish))return [];
   const tokens=origin._tastingStageTokens?.[stage]||[];
   const words=[...new Set(tokens.filter(token=>REFERENCE_EXPLORATION_WORDS.has(token)))];
-  const peers=entries.filter(entry=>entry.family===origin.family&&!entry.duplicateOf);
+  const peers=entries.filter(entry=>entry.family===origin.family&&!entry.duplicateOf&&(!dish||entry.pairings?.restaurant?.some(pair=>pair.dishId===dish)));
   return words.flatMap(note=>{
     const matches=peers.flatMap(entry=>{
       const prefixes=(entry._tastingStageTokens?.[stage]||[]).filter(token=>token.startsWith(note));
