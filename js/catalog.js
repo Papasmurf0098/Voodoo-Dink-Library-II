@@ -877,13 +877,27 @@ const REGULAR_DISH_PRICE_ROWS=[
   ["elvis","$13.99","$13.99",null],
 ];
 const REGULAR_DISH_PRICE_MAP=new Map(REGULAR_DISH_PRICE_ROWS.map(([id,lunch,dinner,portion])=>[id,{lunch,dinner,portion}]));
+// Brunch is its own explicit source section; included side choices do
+// not receive a hypothetical standalone menu price.
+const REGULAR_BRUNCH_PRICE_MAP=new Map([
+  ["bayou-breakfast-slam","$20",null],
+  ["avocado-toast","$20","Optional 2 bacon pieces +$3, not included in base."],
+  ["steak-eggs","$30",null],
+  ["eggs-sardou","$19",null],
+  ["gravy","$16",null],
+  ["voodoo-brunch-burger","$19",null],
+  ["banana-french-toast-sticks","$13",null],
+  ["crab-benedict","$26",null],
+  ["crawfish-benedict","$20",null],
+  ["bacon-benedict","$19",null],
+].map(([id,brunch,portion])=>[id,{brunch,portion}]));
 export function getPublishedRegularDishRate(dish,service){
-  if(dish?.status!=='listed'||dish.sourceUrl!=='https://voodoobayou.com/menu/'||!['Lunch','Dinner'].includes(service)||!dishServiceMatches(dish,service))return null;
-  const row=REGULAR_DISH_PRICE_MAP.get(dish.id);
+  if(dish?.status!=='listed'||dish.sourceUrl!=='https://voodoobayou.com/menu/'||!['Lunch','Dinner','Brunch'].includes(service)||!dishServiceMatches(dish,service))return null;
+  const row=(service==='Brunch'?REGULAR_BRUNCH_PRICE_MAP:REGULAR_DISH_PRICE_MAP).get(dish.id);
   return row?{service,rate:row[service.toLowerCase()],portion:row.portion,checkedAt:'2026-12-26',sourceUrl:'https://voodoobayou.com/menu/',regular:true}:null;
 }
 export function getPublishedRegularDishRates(dish){
-  return ['Lunch','Dinner'].map(service=>getPublishedRegularDishRate(dish,service)).filter(Boolean);
+  return ['Lunch','Dinner','Brunch'].map(service=>getPublishedRegularDishRate(dish,service)).filter(Boolean);
 }
 
 // Exact current HTML Happy Hour headings and named options. Keep prices
