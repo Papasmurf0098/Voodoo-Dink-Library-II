@@ -1,0 +1,2 @@
+# Five exact world whisky reference samples
+Goal: improve practical contrast between Nikka core single malts/blend, aged Hibiki and Oban without assigning unstaged flavors to aroma/finish. Source direct 2024 Decanter Singapore masterclass (updated Jan30 2025), dated 2016 Wine Enthusiast blind issue and 2014 IWSC panel; no current venue sample or strength claims. Exact ID/name/family guard; primary catalog unchanged. Test stage-specific searches, roster/additive checkpoint, sample source and scope, and compare Yoichi/Miyagikyo where only one has staged texture.
