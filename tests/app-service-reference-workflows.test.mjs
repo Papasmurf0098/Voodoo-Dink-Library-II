@@ -1109,7 +1109,16 @@ test('dated supplementary tastings remain visibly separate from the existing cat
       assert.equal(ui.$('#profileIngredientNotes [data-independent-tasting]'),null);
     }finally{ui.close();}
   }
-  const unrelated=await mount('?drink=gray-whale-gin');
+  // Round525 adds an exact Gray Whale blind sample, not the producer note
+  // or another gin. Preserve the missing-evidence case on unresolved Ghost.
+  const gray=await mount('?drink=gray-whale-gin');
+  try{
+    const review=gray.$('#profileTasting [data-independent-tasting]');assert.ok(review);
+    assert.match(review.textContent,/August 1, 2019.*43%/is);
+    assert.equal(review.querySelector('a').href,'https://www.wineenthusiast.com/buying-guide/gray-whale-gin/');
+    assert.equal(gray.$('#profileIngredientNotes [data-independent-tasting]'),null);
+  }finally{gray.close();}
+  const unrelated=await mount('?drink=ghost-blanco-tequila');
   try{assert.equal(unrelated.$('[data-independent-tasting]'),null);}finally{unrelated.close();}
 });
 
@@ -1177,14 +1186,19 @@ test('comparison shows separate dated independent tasting sources without substi
     assert.ok([...ui.$('#compareIndependentTasting').querySelectorAll('a')].some(a=>a.href==='https://www.diffordsguide.com/beer-wine-spirits/70/aperol-aperitivo'));
     input.value='Amaro Montenegro';input.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
     ui.click('[data-compare-id="amaro-montenegro"]');
-    assert.match(ui.$('#compareIndependentTasting').textContent,/Amaro Montenegro.*No additional independent tasting reference in this library/is);
+    assert.match(ui.$('#compareIndependentTasting').textContent,/Amaro Montenegro.*June 12, 2006.*23%/is);
+    assert.equal(ui.$('#compareIndependentTasting').querySelectorAll('a').length,2);
+    assert.ok([...ui.$('#compareIndependentTasting').querySelectorAll('a')].some(a=>a.href==='https://www.wineenthusiast.com/buying-guide/montenegro-amaro/'));
+    input.value='Pimm';input.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    ui.click('[data-compare-id="pimms-no-1-cup"]');
+    assert.match(ui.$('#compareIndependentTasting').textContent,/Pimm.*No additional independent tasting reference in this library/is);
     assert.equal(ui.$('#compareIndependentTasting').querySelectorAll('a').length,1);
   }finally{ui.close();}
   const none=await mount('?drink=pimms-no-1-cup');
   try{
     none.click('#profileSections > summary');none.click('[data-profile-section="profileCompare"]');
-    const source=none.$('#compareSearch');source.value='Montenegro';source.dispatchEvent(new none.win.Event('input',{bubbles:true}));
-    none.click('[data-compare-id="amaro-montenegro"]');
+    const source=none.$('#compareSearch');source.value='Ghost';source.dispatchEvent(new none.win.Event('input',{bubbles:true}));
+    none.click('[data-compare-id="ghost-blanco-tequila"]');
     assert.equal(none.$('#compareIndependentTasting'),null);
   }finally{none.close();}
 });
