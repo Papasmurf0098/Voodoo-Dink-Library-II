@@ -7,6 +7,26 @@ import { getIndependentTastingReference } from './provenance.js';
 // happy hour combines both named cocktail headings. No timing/price or stock
 // inference, and no generic brand or bucket-to-single-product mapping.
 export const COCKTAIL_MENU_SECTIONS_CHECKED_AT='2026-12-24';
+// Dated program-level listing, separate from exact product/menu membership.
+// Keep amounts and exceptions in their own reference, never infer a bottle,
+// current price, actual service, portion, or promotion eligibility.
+export const HAPPY_HOUR_RATE_REFERENCE=Object.freeze({
+  checkedAt:'2026-12-26',
+  sourceUrl:'https://voodoobayou.com/menu/',
+  window:'Bar only · Mon–Fri open–7 PM · Mon–Thu 10 PM–close.',
+  scope:'Published category rates, not confirmed current service. Confirm current prices, eligibility and actual portion.',
+  rows:Object.freeze([
+    Object.freeze(['Featured spirits (mixers listed)','$7.50 each']),
+    Object.freeze(['Named Happy Hour cocktails','$8.50 each']),
+    Object.freeze(['Named Happy Hour Old Fashioneds','$9.50 each']),
+    Object.freeze(['Standard bar bites','$9.99']),
+    Object.freeze(['Draft beers','$5']),
+    Object.freeze(['House wines','$7']),
+    Object.freeze(['Bourbon and whiskey group','Half off']),
+  ]),
+  exceptions:'Garden District Ceviche is listed separately at $12. Smoked wings: $1.30 listing, minimum order 3. Oysters: raw $1.55, wood-fired $2.30, fried $2.10 each; 4–7 PM, minimum order 3.',
+});
+
 // The venue's explicit section-window wording was rechecked separately. This
 // is not a current opening/stock assertion or an inferred time for other menus.
 export const COCKTAIL_SERVICE_WINDOWS_CHECKED_AT='2026-12-25';

@@ -775,6 +775,14 @@ body { background-color: var(--obsidian); }
 .dish-example-open { min-height: 44px; color: var(--ink); text-align: left; font: inherit; }
 .dish-example p { margin: 6px 0; line-height: 1.45; }
 
+.happy-hour-rate-reference { margin: .5rem 0; border: 1px solid var(--line); border-radius: 10px; padding: .375rem .625rem; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.happy-hour-rate-reference[hidden] { display: none; }
+.happy-hour-rate-reference summary { cursor: pointer; align-content: center; min-height: 44px; font-size: .875rem; color: var(--gold); overflow-wrap: anywhere; }
+.happy-hour-rate-reference p { font-size: .8125rem; color: var(--muted); line-height: 1.45; margin: .375rem 0; overflow-wrap: anywhere; }
+.happy-hour-rate-reference dl { margin: .375rem 0; }
+.happy-hour-rate-reference dl > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .125rem .5rem; padding: .25rem 0; border-top: 1px solid var(--line); }
+.happy-hour-rate-reference dt { font-size: .875rem; min-width: 0; flex: 1 1 7.5rem; overflow-wrap: anywhere; }
+.happy-hour-rate-reference dd { font-size: .875rem; min-width: 0; font-weight: 650; margin: 0; color: var(--gold); overflow-wrap: anywhere; }
 .table-pairing-jump { grid-column: 1 / -1; justify-self: start; min-width: 44px; min-height: 44px; max-width: 100%; font-size: .875rem; text-align: left; white-space: normal; overflow-wrap: anywhere; }
 .table-pairing-jump[hidden] { display: none; }
 .table-pairing { grid-column: 1 / -1; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; overflow-wrap: anywhere; }
