@@ -18,3 +18,5 @@ Use distinct mode dish-details, exact per-scope slot separate from dish-price. d
 
 ## Local verification
 Initial missing mode RED5 → GREEN5; expanded source recovery RED→GREEN after allowing valid-shaped missing fingerprint to reach strict source validation. Isolated UTC 8/8, additional partial Brunch record test 1/1; affected NY37/37. Synthetic benchmark traces unchanged; p50 observed 15.99–17.00ms off and 16.22–16.78ms on (805 prior 14.16–16.73 and 14.31–14.55ms). These are local JSDOM processing, not phone latency. Exact new source scopes preserve all data. Full CI and live desktop verification pending.
+
+Follow-up review: candidate 805 Dessert row rendered combined source but activation guard checked single-daypart helper, causing legitimate exact row to be rejected. New test reproduced missing URL selection for Midnight Fortune and passed after guard reused the renderer’s scoped lookup helper. Merge only final combined candidate.

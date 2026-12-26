@@ -2,7 +2,7 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
-**Candidate 806:** One local menu detail/ordering-options practice control inside Find a dish. 53 Lunch, 53 Dinner, 11 Brunch, 5 Dessert scoped cards; 6 exact regular ordering option records in Any/Lunch/Dinner, 18 scoped cards. No new food or source facts. Answers retain actual documented descriptions or clear missing-information caveats, exact source/date, complete optional additions and omission request separately, no allergen or pricing inference. Existing price and drink rounds remain independent. Full testing/deployment pending.
+**Candidate 806:** One local menu detail/ordering-options practice control inside Find a dish. 53 Lunch, 53 Dinner, 11 Brunch, 5 Dessert scoped cards; 6 exact regular ordering option records in Any/Lunch/Dinner, 18 scoped cards. No new food or source facts. Answers retain actual documented descriptions or clear missing-information caveats, exact source/date, complete optional additions and omission request separately, no allergen or pricing inference. Existing price and drink rounds remain independent. Follow-up review also corrected the Dessert row activation guard to use the same combined source helper as displayed price; exact row selection regression passed. Full combined testing/deployment pending.
 
 **Candidate 805:** Find a dish → Dessert now exposes all five equal published Lunch/Dinner rates and one counted practice action. Only identical source-backed rates from the two meal menus qualify; no independent Dessert or per-component price is inferred. Separate exact pause and same-tab recovery, with existing clue hiding. Actual 802 baseline five dishes, zero rate rows and no study control. Full testing pending.
 

@@ -68,3 +68,13 @@ test('Dessert revealed round survives same-tab reload without merging the separa
   assert.match(ui.$(answer).textContent,/Lunch regular/);assert.doesNotMatch(ui.$(answer).textContent,/Lunch \/ Dinner regular/);
  }finally{ui.close();}
 });
+test('a shown Dessert combined-rate dish row selects that exact dish and does not reject its valid source scope',async()=>{
+ const ui=await mount();try{
+  await open(ui,'Dessert','Midnight Fortune');
+  const row=ui.$('#dishLookupResults [data-dish="chocolate"]');assert.ok(row);
+  assert.equal(row.querySelector('.dish-regular-rate').dataset.service,'Lunch / Dinner');
+  row.click();assert.equal(new URL(ui.win.location.href).searchParams.get('dish'),'chocolate');
+  assert.equal(ui.$('#dishLookup').open,false);assert.match(ui.$('#selectedDishTitle').textContent,/Midnight Fortune/);
+  assert.match(ui.$('#selectedDish').textContent,/\$14\.99/);
+ }finally{ui.close();}
+});

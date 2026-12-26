@@ -2,6 +2,7 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
+| 805 draft follow-up | UTC CI1321/1321 on interim candidate; review found Dessert row guard rejected its combined source. Actual synthetic RED→GREEN selection regression, final combined 803–806 only. |
 | 806 dish details | Candidate 122 ordinary scoped cards + 18 option scope cards, 140 total. 64 distinct ordinary dishes; six reviewed options; no new data. Synthetic repeat local Wine/Lunch query p50 off 16.73/14.16→15.99/17.00ms; matching-only on 14.31/14.55→16.22/16.78ms. All 42 exact prior price count/label trace points identical in each run; observed small additional local processing cost, not measured phone latency. |
 | 803 original draft CI | Node24 1,251 pass/60 fail: outdated exact reference-roster and historical-addition fixture; Node22 canceled by matrix fail-fast. No merge; combined 803–805 corrects explicit expectations while preserving old objects. Local duplicate superseded. |
 | 805 Dessert lookup | Actual 802 CSS320×568/root32: 5 dishes, zero price rows, no study action. Candidate adds five combined regular Lunch/Dinner references without new prices; 159 dish scoped cards/75 beverage, 234 total. |

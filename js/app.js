@@ -1293,7 +1293,7 @@ function handleClick(event) {
     if (!state.foodUnavailable && dish) {
       const rate=optionsOnly?null:getPublishedDishLookupRate(dish,lookupField.value,lookupService);
       const renderedProgram=actionTarget.querySelector('.dish-program-rate')?.dataset.program||'';
-      const regularRate=optionsOnly?null:getPublishedRegularDishRate(dish,lookupService);
+      const regularRate=optionsOnly?null:regularDishLookupRate(dish,lookupService);
       const renderedRegular=actionTarget.querySelector('.dish-regular-rate')?.dataset.service||'';
       if(renderedProgram!==(rate?.programId||'')||renderedRegular!==(regularRate?.service||'')){
         renderDishLookup();lookupField.focus({preventScroll:true});return;
