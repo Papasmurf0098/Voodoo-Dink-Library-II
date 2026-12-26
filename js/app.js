@@ -6,7 +6,7 @@ import { partitionSources, accessStatusLabel, reviewStatusLabel, getIndependentT
 import { FILTER_DEFAULTS, readRoute, routeUrl, profileUrl, comparisonUrl, resolveDishRoute } from './route.js';
 import {
   FAMILY_ORDER,
-  BEVERAGE_MENU_SECTIONS, BEVERAGE_SERVICE_WINDOWS, HAPPY_HOUR_RATE_REFERENCE, getPublishedCocktailProgramRate, getPublishedRegularCocktailPrices, BOURBON_BASH_GROUP_NOTE, DAILY_BEVERAGE_SPECIAL_CHECKED_AT, beverageMenuSectionFamily, beverageMenuSectionServiceCheckedAt, beverageMenuSectionCheckedAt, getBeverageMenuSections, getBeverageProgramContext,
+  BEVERAGE_MENU_SECTIONS, BEVERAGE_SERVICE_WINDOWS, HAPPY_HOUR_RATE_REFERENCE, getPublishedCocktailProgramRate, getPublishedRegularCocktailPrices, getPublishedBrunchCocktailPrices, BOURBON_BASH_GROUP_NOTE, DAILY_BEVERAGE_SPECIAL_CHECKED_AT, beverageMenuSectionFamily, beverageMenuSectionServiceCheckedAt, beverageMenuSectionCheckedAt, getBeverageMenuSections, getBeverageProgramContext,
   DEFAULT_SORT,
   FLAVOR_FILTERS,
   flavorMatchNotes,
@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 570;
+const APP_REVISION = 575;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -5218,6 +5218,13 @@ function regularMenuPricesMarkup(entry,prices) {
   return [...groups.values()].map(price=>`<div class="service-scope profile-regular-price">Published menu price: <strong>${escapeHtml(price.rate)}</strong>${studyRound?' · ':''}${menuSectionNamesMarkup(price.sections,entry)}${studyRound?'.':''} Checked ${escapeHtml(price.checkedAt)}; confirm current price and availability.</div>`).join('');
 }
 
+function brunchMenuPricesMarkup(entry){
+  const prices=getPublishedBrunchCocktailPrices(entry);
+  if(!prices.length)return '';
+  return prices.map(price=>`<p class="service-scope profile-brunch-price">Published brunch price: <strong>${escapeHtml(price.rate)}</strong> · ${escapeHtml(price.heading)} · ${escapeHtml(price.window)}. Checked ${escapeHtml(price.checkedAt)}; confirm current price and eligibility.</p>`).join('')+
+    (prices.length>1?'<p class="service-scope brunch-price-discrepancy">Different published rates; confirm current price and charging unit.</p>':'');
+}
+
 function beverageMenuSectionMarkup(entry) {
   const sections=getBeverageMenuSections(entry),context=getBeverageProgramContext(entry);
   if(!sections.length&&!context.length)return '';
@@ -5227,6 +5234,7 @@ function beverageMenuSectionMarkup(entry) {
   return `<div id="profileMenuSections" class="service-menu-sections">
     ${sections.length?`<p class="service-scope"><strong>${studyRound?'Menu sections':'Browse menu sections'}:</strong>${studyRound&&!regularPrices.length?' '+menuSectionNamesMarkup(sections,entry):''}</p>`:''}
     ${regularMenuPricesMarkup(entry,regularPrices)}
+    ${brunchMenuPricesMarkup(entry)}
     ${studyRound?(regularPrices.length&&otherSections.length?`<p class="service-scope">${menuSectionNamesMarkup(otherSections,entry)}</p>`: ''):menuSectionNamesMarkup(otherSections,entry)}
     ${sections.filter(id=>BEVERAGE_SERVICE_WINDOWS[id]).map(id=>{
       const rate=getPublishedCocktailProgramRate(entry,id);
