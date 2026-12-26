@@ -54,7 +54,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 794;
+const APP_REVISION = 795;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -85,6 +85,8 @@ function exactLunchTablePair(primary,secondary){
 }
 let tablePairing=null;
 let renderedTablePairingMarkup=null;
+let renderedTableRegularOptionsKey=null;
+let renderedTableRegularOptionsState=null;
 const ROLODEX = [
   { family: 'Cocktail', label: 'Cocktails', image: 'citrus-cocktail.jpg', note: 'A little ritual. A little magic.' },
   { family: 'Whiskey', label: 'Whiskey', image: 'whiskey-rocks.jpg', note: 'Oak, warmth & a story in every pour.' },
@@ -483,6 +485,7 @@ function renderShell() {
             <select id="tablePairingSelect" class="select-control" aria-describedby="tablePairingCount"><option value="">Choose a second dish</option></select>
             <button id="tablePairingResultsJump" type="button" class="text-button table-pairing-results-action" data-action="table-pairing-results-jump" aria-controls="tablePairingResultsNavigation" hidden disabled>Shared profiles</button>
             <p id="tablePairingMenuContext" class="table-pairing-note" hidden></p>
+            <div id="tableSecondRegularOptions" hidden></div>
             <p id="tablePairingCount" role="status" aria-atomic="true"></p>
             <div id="tablePairingNonalcoholic" class="table-nonalcoholic-shortcut" hidden>
               <button type="button" class="text-button table-nonalcoholic-action" data-action="table-pairing-menu-nonalcoholic" aria-describedby="tableNonalcoholicScope">Non-alcoholic</button>
@@ -1136,7 +1139,7 @@ function handleClick(event) {
   }
   if(action==='table-pairing-clear'){
     if(state.selectedId||studyRound||!tablePairing?.second||actionTarget.hidden||actionTarget.closest('details:not([open]),[hidden]'))return;
-    tablePairing.second='';tablePairing.visible=TABLE_PAIRING_STEP;
+    tablePairing.second='';tablePairing.visible=TABLE_PAIRING_STEP;delete tablePairing.regularOptionsOpen;
     if(searchTimer)renderLibrary();else renderTablePairing(getFiltered());
     syncUrl();document.querySelector('#tablePairingSelect').focus({preventScroll:true});return;
   }
@@ -1782,7 +1785,8 @@ function handleChange(event) {
     if(!tablePairing||details.hidden||!details.open||state.selectedId||studyRound||event.target.disabled)return;
     const second=event.target.value;
     if(second&&(second===state.dish||!state.food.some(d=>d.id===second&&d.status==='listed')))return;
-    tablePairing={primary:state.dish,second,open:true,visible:TABLE_PAIRING_STEP,query:tablePairing.query||''};
+    tablePairing={primary:state.dish,second,open:true,visible:TABLE_PAIRING_STEP,query:tablePairing.query||'',
+      ...(second&&tablePairing.second===second&&tablePairing.regularOptionsOpen===second?{regularOptionsOpen:second}:{})};
     if(searchTimer)renderLibrary();else renderTablePairing(getFiltered());
     syncUrl();return;
   }
@@ -3099,6 +3103,7 @@ function renderStudy() {
   elements.loadMoreWrap.hidden = true;
   document.querySelector('#dishExamples').hidden = true;
   document.querySelector('#tablePairing').hidden = true;
+  renderTableSecondRegularOptions(null,null);
   updateDishLookupJump();
   const tableJump=document.querySelector('#tablePairingJump');tableJump.hidden=true;tableJump.disabled=true;tableJump.setAttribute('aria-expanded','false');
   const { mode, cards, index, revealed } = studyRound;
@@ -3327,16 +3332,16 @@ function dishMenuLinksMarkup(dish){
   return `<details class="dish-menu-links"><summary>${label} (${rows.length})</summary><p>Menu links only. Pairings are for each exact dish; preparation may differ. Confirm dietary needs with the venue.</p><small>Menu links checked ${escapeHtml(rows[0].checkedAt)}</small> <a href="${escapeAttribute(rows[0].sourceUrl)}" target="_blank" rel="noopener noreferrer">Menu source ↗</a><div class="dish-menu-link-choices">${rows.map(row=>`<button type="button" data-action="browse-menu-linked-dish" data-origin-dish="${escapeAttribute(dish.id)}" data-dish="${escapeAttribute(row.dish.id)}"><b>${escapeHtml(row.dish.name)}</b><small>${dishSuggestionCount(row.dish.id)} in full library</small></button>`).join('')}</div></details>`;
 }
 
-function dishRegularOptionsMarkup(dish){
+function dishRegularOptionsMarkup(dish,{table=false}={}){
   const row=dish?.regularOptions;
   if(dish?.status!=='listed'||dish.service!=='Lunch / Dinner'||row?.scope!=='Lunch / Dinner'||!row.addOns?.length)return '';
   const url=safeUrl(row.sourceUrl);
   if(!url)return '';
   return `<details class="dish-regular-options">
-    <summary>Regular Lunch &amp; Dinner options</summary>
+    <summary>${table?`Second dish · ${escapeHtml(dish.name)} · `: ''}Regular Lunch &amp; Dinner options</summary>
     <p><b>Add-ons:</b> ${escapeHtml(row.addOns.join(' · '))}</p>
     ${row.request?`<p>${escapeHtml(row.request)}</p>`:''}
-    <p class="dish-regular-options__scope">Separate from the base dish; not confirmed for specials. Add-on prices not stated here; confirm current options and charges.</p>
+    <p class="dish-regular-options__scope">Separate from the base dish; not confirmed for specials. Add-on prices not stated here; confirm current options and charges.${table?' Shared pairing suggestions are not recalculated for add-ons or requests.':''}</p>
     <small>Source checked ${escapeHtml(row.checkedAt)}</small> <a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Read regular menu options source for ${escapeAttribute(dish.name)} (opens in a new tab)">Menu source ↗</a>
   </details>`;
 }
@@ -3829,6 +3834,47 @@ function validTableDrinkPicker(field,id,{allowEmpty=false}={}){
   return current.length>TABLE_PAIRING_STEP&&(!id?allowEmpty:current.some(entry=>entry.id===id)&&[...field.options].some(option=>option.value===id&&!option.disabled));
 }
 
+// Menu ordering context is independent of the filtered shared drinks.
+// Only the exact selected second dish gets one local disclosure, even for
+// a known pair with no reviewed shared suggestion. Its open state is
+// private to the existing ordered-pair history checkpoint.
+function renderTableSecondRegularOptions(primary,second){
+  const group=document.querySelector('#tableSecondRegularOptions');
+  const table=document.querySelector('#tablePairing'),select=document.querySelector('#tablePairingSelect');
+  const markup=primary&&second?dishRegularOptionsMarkup(second,{table:true}):'';
+  const key=markup?JSON.stringify([primary.id,second.id,markup]):'';
+  const hadFocus=group.contains(document.activeElement);
+  const changed=key!==renderedTableRegularOptionsKey;
+  const restored=renderedTableRegularOptionsState!==tablePairing;
+  renderedTableRegularOptionsState=tablePairing;
+  if(changed){
+    renderedTableRegularOptionsKey=key;group.innerHTML=markup;
+    if(hadFocus){
+      const target=!table.hidden&&table.open&&!select.disabled?select:!table.hidden?table.querySelector('summary'):elements.resultCount;
+      target?.focus({preventScroll:true});
+    }
+    const box=group.querySelector('.dish-regular-options');
+    if(box)box.addEventListener('toggle',()=>{
+      // Detached/stale disclosures must not change the active pair or route.
+      if(!box.isConnected||group.firstElementChild!==box||group.hidden||table.hidden||!table.open||
+         state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||
+         tablePairing?.primary!==primary.id||state.dish!==primary.id||tablePairing.second!==second.id)return;
+      const wanted=box.open?second.id:'';
+      if((tablePairing.regularOptionsOpen||'')===wanted)return;
+      if(wanted)tablePairing.regularOptionsOpen=wanted;else delete tablePairing.regularOptionsOpen;
+      if(!searchTimer)syncUrl();
+    });
+  }
+  group.hidden=!markup;
+  if(primary&&second&&!markup&&tablePairing?.regularOptionsOpen===second.id)delete tablePairing.regularOptionsOpen;
+  const box=group.querySelector('.dish-regular-options');
+  // A native toggle event may not have fired yet. Never undo an
+  // in-flight user toggle during an unrelated same-pair redraw.
+  if(box&&(changed||restored)){
+    const open=tablePairing?.regularOptionsOpen===second.id;
+    if(box.open!==open)box.open=open;
+  }
+}
 function renderTablePairing(results){
   const details=document.querySelector('#tablePairing'),select=document.querySelector('#tablePairingSelect'),count=document.querySelector('#tablePairingCount'),deck=document.querySelector('#tablePairingResults'),more=document.querySelector('[data-action="table-pairing-more"]');
   const clear=document.querySelector('[data-action="table-pairing-clear"]'),program=document.querySelector('#tablePairingProgram'),menuContext=document.querySelector('#tablePairingMenuContext'),recover=document.querySelector('[data-action="table-pairing-browse-all"]');
@@ -3841,6 +3887,7 @@ function renderTablePairing(results){
   nonalcoholicGroup.hidden=true;delete nonalcoholic.dataset.primary;delete nonalcoholic.dataset.secondary;delete nonalcoholic.dataset.count;
   const resetOptions=()=>{
     if(select.options.length!==1||select.querySelector('optgroup')){const option=document.createElement('option');option.value='';option.textContent='Choose a second dish';select.replaceChildren(option);}
+    renderTableSecondRegularOptions(null,null);
     delete select.dataset.tableGroups;program.hidden=true;menuContext.hidden=true;menuContext.textContent='';select.setAttribute('aria-describedby','tablePairingCount');clearSeparateNonalcoholic();refreshTableStudyControl([],false);updateTableResultsNavigation();renderTableDrinkPicker([],true);renderTablePriceToggle([]);refreshPairingPriceRows(deck,[],'tableDrink');
   };
   const primary=state.food.find(d=>d.id===state.dish&&d.status==='listed');
@@ -3862,7 +3909,7 @@ function renderTablePairing(results){
   }
   if(tablePairing?.primary!==primary.id)tablePairing={primary:primary.id,second:'',open:false,visible:TABLE_PAIRING_STEP,query:''};
   const choices=state.food.filter(d=>d.status==='listed'&&d.id!==primary.id);
-  if(!choices.some(d=>d.id===tablePairing.second)){tablePairing.second='';tablePairing.drink='';}
+  if(!choices.some(d=>d.id===tablePairing.second)){tablePairing.second='';tablePairing.drink='';delete tablePairing.regularOptionsOpen;}
   if(details.open!==tablePairing.open)details.open=tablePairing.open;
   if(!details.open||details.hidden){
     renderProgramPriceScope("tablePairingPriceScope",null,true);
@@ -3936,6 +3983,7 @@ function renderTablePairing(results){
   select.setAttribute('aria-describedby',[lunchContext?'tablePairingProgram':'',combo?'tablePairingPriceScope':'','tablePairingSearchCount',menuText?'tablePairingMenuContext':'','tablePairingCount'].filter(Boolean).join(' '));
   [...select.options].forEach((option,i)=>{if(option.textContent!==optionLabels[i][1])option.textContent=optionLabels[i][1];});
   select.value=tablePairing.second;
+  renderTableSecondRegularOptions(primary,second);
   if(second&&facets.dishCounts.get(second.id)){
     swap.hidden=false;swap.dataset.primary=primary.id;swap.dataset.secondary=second.id;
     const swapLabel='Swap dishes · show '+second.name+' pairings';
@@ -4889,7 +4937,7 @@ function hydrateFromUrl({ initial = false } = {}) {
   returnId = snapshot?.returnId || null;
   returnOrigin = snapshot?.returnOrigin || null;
   const table=snapshot?.tablePairing;
-  tablePairing=table&&typeof table.primary==='string'&&typeof table.second==='string'&&table.primary===(state.dish||state.pendingDish)&&table.second!==table.primary?{primary:table.primary,second:table.second,open:table.open===true,visible:Math.min(360,Math.max(TABLE_PAIRING_STEP,Math.floor(Number(table.visible)||TABLE_PAIRING_STEP))),query:typeof table.query==='string'?table.query.slice(0,100):'',drink:typeof table.drink==='string'?table.drink.slice(0,200):''}:null;
+  tablePairing=table&&typeof table.primary==='string'&&typeof table.second==='string'&&table.primary===(state.dish||state.pendingDish)&&table.second!==table.primary?{primary:table.primary,second:table.second,open:table.open===true,visible:Math.min(360,Math.max(TABLE_PAIRING_STEP,Math.floor(Number(table.visible)||TABLE_PAIRING_STEP))),query:typeof table.query==='string'?table.query.slice(0,100):'',drink:typeof table.drink==='string'?table.drink.slice(0,200):'',...(table.second&&table.regularOptionsOpen===table.second?{regularOptionsOpen:table.second}:{})}:null;
 }
 
 function palateReturnMatches(origin) {
