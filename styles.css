@@ -1193,3 +1193,8 @@ body { background-color: var(--obsidian); }
 .pairing-primary-preview { margin: .25rem 0; min-width: 0; overflow-wrap: anywhere; }
 .pairing-primary-preview > summary { cursor: pointer; min-height: 44px; align-content: center; color: var(--gold); font-size: .8125rem; white-space: normal; overflow-wrap: anywhere; }
 .pairing-primary-preview[open] { border-bottom: 1px solid var(--line); padding-bottom: .25rem; }
+
+/* Scoped local jumps leave the existing matching source and editorial reasons intact. */
+.pairing-reason-action { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; font-size: .875rem; text-align: left; white-space: normal; overflow-wrap: anywhere; color: var(--gold); }
+[data-pairing-reason-target] { scroll-margin-top: 24px; min-width: 0; overflow-wrap: anywhere; }
+[data-pairing-reason-target]:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
