@@ -1,0 +1,38 @@
+{
+  "sourceCommit": "3cc6bb31b188c288e5eae7b7859303a944d9e67e",
+  "sourceTree": "778ef7b37429af25572ad2c309e047451b13f2e7",
+  "archivedBytes": 125917,
+  "files": [
+    {
+      "name": "README.md",
+      "archive": "README_HISTORY_through-635.md",
+      "bytes": 8657,
+      "sha256": "08f456583c165e493c105b37beb8be64c1dad713d663f59dacb71282ea66b4ae"
+    },
+    {
+      "name": "NEXT_SESSION.md",
+      "archive": "NEXT_SESSION_HISTORY_through-635.md",
+      "bytes": 42491,
+      "sha256": "24bad281088c55696e630ce4e80d92d3cbe1731c7c79bab5f2de6de83eb8e79b"
+    },
+    {
+      "name": "BACKLOG.md",
+      "archive": "BACKLOG_HISTORY_through-635.md",
+      "bytes": 3800,
+      "sha256": "46bd3e942baa82090096398f59614ca0552503d5741362ee701bbca2f8947748"
+    },
+    {
+      "name": "METRICS.md",
+      "archive": "METRICS_HISTORY_through-635.md",
+      "bytes": 36614,
+      "sha256": "28221363e80cd48d5d30d14a023eea3eed5d166f819f0258a590be233cae27c8"
+    },
+    {
+      "name": "RELEASE_NOTES.md",
+      "archive": "RELEASE_NOTES_HISTORY_through-635.md",
+      "bytes": 34355,
+      "sha256": "3483e063af448807b77a122694a252a6c5fd27a70ff7fceab56051b3294b0ac2"
+    }
+  ],
+  "scope": "Byte-exact five active documentation files at verified revision635 actual main. Active handoff adds actual CI, Pages, browser and local timing-failure evidence; old snapshot and earlier archives remain unchanged."
+}
