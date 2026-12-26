@@ -66142,6 +66142,57 @@
               "dishFacts": "Shrimp and crawfish with spicy Creole sauce, trinity vegetables and white rice; optional andouille",
               "scope": "Editorial suggestion based on the cited beverage reference or menu ingredients and dish components, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm the served product and dish."
             }
+          },
+          {
+            "dishId": "eggs",
+            "name": "Deviled Eggs",
+            "reason": "Lemon in the mocktail echoes the lemon oil on the eggs; strawberry and honey give a sweet-fruit contrast to Dijon. The caviar and truffle can be delicate; taste preference matters.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-26",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/32466920/",
+              "drinkFacts": "The nonalcoholic menu describes strawberry, lemon and honey for this mocktail. No other ingredients or proportions asserted. Spence 2020 reviews perceptual similarity and contrast as pairing heuristics, not direct testing of this dish.",
+              "dishFacts": "Deviled eggs are listed with caviar, black truffle, Dijon, lemon oil and chives.",
+              "scope": "Conditional editorial suggestion using the named menu beverage or producer reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; the drink category does not establish whether food contains alcohol."
+            }
+          },
+          {
+            "dishId": "redfish",
+            "name": "Redfish",
+            "reason": "Lemon links with the charred lemon on the fish, while strawberry and honey offer a fruity contrast to the chili butter.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-26",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/32466920/",
+              "drinkFacts": "The nonalcoholic menu describes strawberry, lemon and honey for this mocktail. No other ingredients or proportions asserted. Spence 2020 reviews perceptual similarity and contrast as pairing heuristics, not direct testing of this dish.",
+              "dishFacts": "Redfish is listed on the half shell with chili butter, charred lemon, rice and green beans.",
+              "scope": "Conditional editorial suggestion using the named menu beverage or producer reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; the drink category does not establish whether food contains alcohol. No claim that this drink reduces chile heat."
+            }
+          },
+          {
+            "dishId": "salmon",
+            "name": "Creole Mustard Salmon",
+            "reason": "Lemon and honey give a bright, sweet-fruit counterpoint to the mustard sauce and salmon. The sauce and mocktail intensity may change the balance.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-26",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/32466920/",
+              "drinkFacts": "The nonalcoholic menu describes strawberry, lemon and honey for this mocktail. No other ingredients or proportions asserted. Spence 2020 reviews perceptual similarity and contrast as pairing heuristics, not direct testing of this dish.",
+              "dishFacts": "Salmon comes with Creole mustard sauce and vegetable rice.",
+              "scope": "Conditional editorial suggestion using the named menu beverage or producer reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; the drink category does not establish whether food contains alcohol."
+            }
           }
         ]
       },
@@ -66432,6 +66483,74 @@
               "drinkFacts": "Venue mocktail listing names blackberries, lemon and torched rosemary; fruit/tart/herbal impressions are ingredient expectations only.",
               "dishFacts": "Crawfish tails and spicy Creole sauce over buttermilk biscuits, poached eggs and Cajun hollandaise; choice of one side: breakfast potatoes, cheddar grits, multigrain toast or watermelon salad. Listed in Brunch.",
               "scope": "Conditional editorial suggestion based on the cited beverage reference and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and beverage; serving and personal preference matter."
+            }
+          },
+          {
+            "dishId": "tomato",
+            "name": "Fried Green Tomato",
+            "reason": "Blackberry gives a fruit-led contrast to tomato jam, while lemon can contrast the rich cheese and pork belly.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-26",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/32466920/",
+              "drinkFacts": "The menu mocktail identifies blackberry, lemon and torched rosemary; no proportions, finished sweetness or acidity measured. Spence 2020 reviews similarity and contrast as pairing heuristics.",
+              "dishFacts": "Fried green tomato is served with smoked pork belly, pimento cheese and tomato jam.",
+              "scope": "Conditional editorial suggestion using the named menu beverage or producer reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; the drink category does not establish whether food contains alcohol."
+            }
+          },
+          {
+            "dishId": "chocolate",
+            "name": "Midnight Fortune",
+            "reason": "Blackberry and chocolate are a fruit-led contrast; lemon may provide an alternate bright note between rich mousse and brownie bites. Preference matters.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-26",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/32466920/",
+              "drinkFacts": "The menu mocktail identifies blackberry, lemon and torched rosemary; no proportions, finished sweetness or acidity measured. Spence 2020 reviews similarity and contrast as pairing heuristics.",
+              "dishFacts": "Midnight Fortune lists chocolate-hazelnut bar, brownie, dark mousse and coffee ice cream.",
+              "scope": "Conditional editorial suggestion using the named menu beverage or producer reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; the drink category does not establish whether food contains alcohol."
+            }
+          },
+          {
+            "dishId": "beignets",
+            "name": "Beignets",
+            "reason": "Tart lemon and berry character contrast the sweet fried pastry. A bright fruit option instead of another rich dessert flavor.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-26",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/32466920/",
+              "drinkFacts": "The menu mocktail identifies blackberry, lemon and torched rosemary; no proportions, finished sweetness or acidity measured. Spence 2020 reviews similarity and contrast as pairing heuristics.",
+              "dishFacts": "The menu describes beignets as sweet pastry; no additional topping inferred.",
+              "scope": "Conditional editorial suggestion using the named menu beverage or producer reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; the drink category does not establish whether food contains alcohol."
+            }
+          },
+          {
+            "dishId": "cornbread",
+            "name": "Famous Cornbread",
+            "reason": "Tart lemon and blackberry contrast the sweet honey butter served with cornbread; rosemary adds an herbal note on the drink side.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-26",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/32466920/",
+              "drinkFacts": "The menu mocktail identifies blackberry, lemon and torched rosemary; no proportions, finished sweetness or acidity measured. Spence 2020 reviews similarity and contrast as pairing heuristics.",
+              "dishFacts": "Famous Cornbread is listed with honey butter.",
+              "scope": "Conditional editorial suggestion using the named menu beverage or producer reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; the drink category does not establish whether food contains alcohol."
             }
           }
         ]
@@ -67169,6 +67288,23 @@
               "dishFacts": "Fried banana bread pudding sticks with a cinnamon-sugar coating and maple syrup. Listed in Brunch.",
               "scope": "Conditional editorial suggestion based on the cited beverage reference and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and beverage; serving and personal preference matter."
             }
+          },
+          {
+            "dishId": "date-cake",
+            "name": "Date Night Spell",
+            "reason": "Rich cane-sugar root beer can echo the dessert’s vanilla ice cream and toffee richness. This is a sweet-on-sweet choice and may feel too sweet.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-26",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://abita.com/brew/root-beer/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/32466920/",
+              "drinkFacts": "Producer describes cane-sugar sweetened soda with rich creamy character and suggests it in a float with ice cream. No new sensory or dietary claims; Spence reviews general similarity and contrast.",
+              "dishFacts": "Date Night Spell lists warm date cake, pecan toffee sauce and vanilla ice cream; no float is offered or implied.",
+              "scope": "Conditional editorial suggestion using the named menu beverage or producer reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; the drink category does not establish whether food contains alcohol."
+            }
           }
         ]
       },
@@ -67470,6 +67606,40 @@
               "drinkFacts": "Producer confirms natural spring water; the menu lists the still-water brand. No new sensory test or specific mineral content asserted.",
               "dishFacts": "Smoked pork belly over buttermilk biscuits, poached eggs and Cajun hollandaise; choice of one side: breakfast potatoes, cheddar grits, multigrain toast or watermelon salad. Listed in Brunch.",
               "scope": "Conditional editorial suggestion based on the cited beverage reference and listed dish components, not a tested pairing, venue endorsement, current stock confirmation or dietary guarantee. Confirm actual dish and beverage; serving and personal preference matter. No new sensory test."
+            }
+          },
+          {
+            "dishId": "garden-district-ceviche",
+            "name": "Garden District Ceviche",
+            "reason": "Still water leaves the citrus-tomato broth and jalapeño prominent without adding carbonation or a sweet fruit note.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-26",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.acquapanna.com/us/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/32466920/",
+              "drinkFacts": "US producer identifies still spring water with balanced mineral character. No new sensory or actual venue bottle claims. General pairing rationale is an editorial low-interference contrast, not a measured effect.",
+              "dishFacts": "Garden District Ceviche lists fresh catch, citrus-tomato water, tomatoes, corn, red onion, jalapeño and shallot.",
+              "scope": "Conditional editorial suggestion using the named menu beverage or producer reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; the drink category does not establish whether food contains alcohol. No claim that this drink reduces chile heat."
+            }
+          },
+          {
+            "dishId": "wood-oysters",
+            "name": "Wood-Fired Oysters",
+            "reason": "Still water avoids competing sweet or fruit aromas alongside the oysters, chili butter and garlic bread.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-26",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.acquapanna.com/us/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/32466920/",
+              "drinkFacts": "US producer identifies still spring water with balanced mineral character. No new sensory or actual venue bottle claims. General pairing rationale is an editorial low-interference contrast, not a measured effect.",
+              "dishFacts": "Wood-fired oysters list chili butter and garlic bread.",
+              "scope": "Conditional editorial suggestion using the named menu beverage or producer reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; the drink category does not establish whether food contains alcohol."
             }
           }
         ]
@@ -68098,6 +68268,108 @@
               "drinkFacts": "Plain sparkling mineral water producer describes gentle bubbles and mineral balance. Grassetti and Carlini, Gastronomy 2025 doi:10.3390/gastronomy3030012 section 3.3, propose effervescence with rich foods; conceptual framework, not a direct test of this dish.",
               "dishFacts": "Crawfish-Cornbread Stuffing is named as a standalone lunch and dinner side; additional ingredients, seasoning, richness and preparation not specified. No recipe inferred from the Snapper plate.",
               "scope": "Conditional editorial suggestion based on the cited beverage reference and named regular menu side, not a tested pairing, venue endorsement, stock confirmation or dietary guarantee. Confirm actual preparation, intensity and beverage. The named side is not a complete ingredient or recipe list."
+            }
+          },
+          {
+            "dishId": "carbonara",
+            "name": "Cajun Carbonara",
+            "reason": "Gentle bubbles and mineral character offer a texture contrast between bites of smoked pork belly, egg and Parmesan.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-26",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.mdpi.com/2813-513X/3/3/12",
+              "drinkFacts": "Producer reference for plain sparkling natural mineral water describes gentle effervescence, minerals and acidity from added carbon dioxide. Grassetti and Carlini 2025 section 3.3 proposes effervescent water for rich or fried food; no direct test here.",
+              "dishFacts": "Carbonara lists rigatoni, smoked pork belly, poached egg, Parmesan and peas.",
+              "scope": "Conditional editorial suggestion using the named menu beverage or producer reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; the drink category does not establish whether food contains alcohol."
+            }
+          },
+          {
+            "dishId": "frenchmen-fried-oysters",
+            "name": "Frenchmen Fried Oysters",
+            "reason": "Bubbles offer a contrasting texture beside fried oysters, while the water avoids adding another sweet fruit flavor to the honeydew accompaniment.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-26",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.mdpi.com/2813-513X/3/3/12",
+              "drinkFacts": "Producer reference for plain sparkling natural mineral water describes gentle effervescence, minerals and acidity from added carbon dioxide. Grassetti and Carlini 2025 section 3.3 proposes effervescent water for rich or fried food; no direct test here.",
+              "dishFacts": "Frenchmen Fried Oysters list compressed honeydew, white balsamic vinegar and green goddess.",
+              "scope": "Conditional editorial suggestion using the named menu beverage or producer reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; the drink category does not establish whether food contains alcohol."
+            }
+          },
+          {
+            "dishId": "cajun-crab-hushpuppies",
+            "name": "Cajun Crab Hushpuppies",
+            "reason": "Gentle effervescence offers a texture contrast to crispy batter and remoulade without adding fruit sweetness.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-26",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.mdpi.com/2813-513X/3/3/12",
+              "drinkFacts": "Producer reference for plain sparkling natural mineral water describes gentle effervescence, minerals and acidity from added carbon dioxide. Grassetti and Carlini 2025 section 3.3 proposes effervescent water for rich or fried food; no direct test here.",
+              "dishFacts": "Crab hushpuppies list crab, Cajun seasoning, remoulade and crispy beer batter. The pairing does not establish food alcohol content.",
+              "scope": "Conditional editorial suggestion using the named menu beverage or producer reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; the drink category does not establish whether food contains alcohol."
+            }
+          },
+          {
+            "dishId": "gravy",
+            "name": "Biscuits & Gravy",
+            "reason": "Mineral character and bubbles provide a different mouthfeel between bites of biscuits and rich, smoky sausage gravy.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-26",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.mdpi.com/2813-513X/3/3/12",
+              "drinkFacts": "Producer reference for plain sparkling natural mineral water describes gentle effervescence, minerals and acidity from added carbon dioxide. Grassetti and Carlini 2025 section 3.3 proposes effervescent water for rich or fried food; no direct test here.",
+              "dishFacts": "Brunch biscuits and gravy lists buttermilk biscuits with smoky andouille gravy.",
+              "scope": "Conditional editorial suggestion using the named menu beverage or producer reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; the drink category does not establish whether food contains alcohol."
+            }
+          },
+          {
+            "dishId": "crab-benedict",
+            "name": "Crabcake Benedict",
+            "reason": "Bubbles and mineral character contrast the fried green tomato and rich hollandaise; the chosen side may change the balance.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-26",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.mdpi.com/2813-513X/3/3/12",
+              "drinkFacts": "Producer reference for plain sparkling natural mineral water describes gentle effervescence, minerals and acidity from added carbon dioxide. Grassetti and Carlini 2025 section 3.3 proposes effervescent water for rich or fried food; no direct test here.",
+              "dishFacts": "Brunch crab cake Benedict uses fried green tomato, poached egg and Cajun hollandaise; a side is chosen separately.",
+              "scope": "Conditional editorial suggestion using the named menu beverage or producer reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; the drink category does not establish whether food contains alcohol."
+            }
+          },
+          {
+            "dishId": "ribeye",
+            "name": "Cajun Ribeye",
+            "reason": "Bubbles and mineral character offer a contrasting texture beside ribeye and buttery sauce, without introducing another sweet or fruit note.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-26",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.mdpi.com/2813-513X/3/3/12",
+              "drinkFacts": "Producer reference for plain sparkling natural mineral water describes gentle effervescence, minerals and acidity from added carbon dioxide. Grassetti and Carlini 2025 section 3.3 proposes effervescent water for rich or fried food; no direct test here.",
+              "dishFacts": "Cajun Ribeye is bone-in beef under Wood-Fired; menu states steaks come with bourbon jus and chili butter. The pairing does not establish food alcohol content.",
+              "scope": "Conditional editorial suggestion using the named menu beverage or producer reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; the drink category does not establish whether food contains alcohol. No claim that this drink reduces chile heat."
             }
           }
         ]

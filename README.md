@@ -6,7 +6,7 @@ A tasting and service reference for Voodoo Bayou, Palm Beach Gardens. 360 stored
 
 ## Current release
 
-434 rounds live and verified, including 156 independent tasting references, 67 active menu dishes, 817 reviewed drink/dish relationships and 25 original training pages. 916 tests in both New York and UTC and CI; see [verified handoff](NEXT_SESSION.md). Verified 430–434 adds optional source-backed two-dish pairing practice from the existing table selection, preserving single-dish practice and independent pause/recovery. Candidate 435–439 reduces exact repeated two-dish cautions without hiding any distinct warning. Independent coverage: Beer 10 of 13, Wine 30 of 36.
+439 rounds live and verified, including 156 independent tasting references, 67 active menu dishes, 817 reviewed drink/dish relationships and 25 original training pages. 920 tests in both New York and UTC and CI; see [verified handoff](NEXT_SESSION.md). Verified 430–434 adds optional source-backed two-dish pairing practice from the existing table selection, preserving single-dish practice and independent pause/recovery. 439 reduces exact repeated two-dish cautions without hiding any distinct warning. Candidate 440–444 adds sixteen source-scoped nonalcoholic pairing suggestions to sixteen previously uncovered dishes (44→60 of 67); 833 reviewed relationships after deployment. Independent coverage: Beer 10 of 13, Wine 30 of 36.
 
 ## Find, compare and study
 

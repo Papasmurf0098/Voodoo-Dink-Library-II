@@ -235,7 +235,7 @@ test('dish facets count each reviewed drink once and search names, menu componen
   assert.equal([...dishCounts.values()].reduce((a,b)=>a+b,0),EXPECTED_PAIRING_COUNT);
   assert.equal(dishCounts.get('oysters-rockefeller'),2);
   assert.equal(dishCounts.get('roast-chicken'),163);
-  assert.equal(dishCounts.get('eggs'),19);
+  assert.equal(dishCounts.get('eggs'),20);
   assert.equal(dishCounts.get('gumbo'),3);
   assert.equal(searchDishes(dishes,'raw oysters')[0].id,'raw-oysters');
   assert.deepEqual(searchDishes(dishes,'brunch crab').map(d=>d.id),['crab-benedict']);

@@ -1,5 +1,11 @@
 # Voodoo Drink Library II · release notes
 
+## Candidate 440–444 · sixteen nonalcoholic service options
+
+Candidate 440–444: location-linked menu and exact producer sources reviewed; 16 new conditional nonalcoholic relationships cover 16 formerly uncovered dishes (44→60 of 67). 833 total,137 editorial,511 generic-only. All 817 prior relationships and all other drink fields exact, derived flavor audit counts only; no new tasting or actual venue status claims. 1405 active shared combinations, updated strict count. 77 focused pass; final data+UI3/3. Runtime8362166b668b6a265ebb34f6 hashes44. Full NY/UTC and CI/Pages pending. [Ledger](audits/pairing-expansion-2026-12-26-nonalcoholic.json). [Design](docs/superpowers/plans/2026-12-26-nonalcoholic-coverage-design.md).
+
+439 verified live PR141 main 5a6c8d0f0b3a29c81ee9df68c02634291cae00db, exact tree dac4e4d1559bef177ab8c23947bceacc184071d2. Initial NY919/920 corrected standalone relative CSS; final NY/UTC920/920, CI51879468747 Node22/24 green. Pages51880432620 all three green and 32 exact published files. Browser unavailable this wake; no new desktop layout or physical device proof.
+
 ## Candidate 435–439 · simplify exact repeated cautions
 
 Candidate 435–439: actual 434 repeated identical reference caution for both dishes. Across 1,142 active unordered drink/dish combinations, 1,216 repeated warning strings in default study guidance; 74 combinations had a repeated specific warning in table cards. Share only exact strings once under Consider for both dishes, preserve each unique note and both recorded reasons/sources. All 1,142 combinations preserve per-dish caution sets; 4 red→green and 19 focused pass. Initial NY 919/920: existing layout guard detected combined selector. Restored standalone relative-text rule and equivalent shared rule; corrected 43/43 layout and caution regression tests. Runtime 69bc5dabda69140c1663ffd8, 44 hashes; full rerun and deployment pending. [Design](docs/superpowers/plans/2026-12-26-shared-cautions-design.md) · [Plan](docs/superpowers/plans/2026-12-26-shared-cautions.md).

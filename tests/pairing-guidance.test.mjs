@@ -124,6 +124,7 @@ test('added dish suggestions preserve the exact original audit relationships and
   const wave12=read('../audits/pairing-expansion-2026-12-25-red-beans.json');
   const wave13=read('../audits/pairing-expansion-2026-12-25-last-sides.json');
   assert.equal(createHash('sha256').update(readFileSync(new URL('../audits/pairing-expansion-2026-12-23.json',import.meta.url))).digest('hex'),'9ed782555ae6a168fa63c95b8068db75586f18c3ec9b53a8f3ad1c888cd6b234');
+  const wave14=read('../audits/pairing-expansion-2026-12-26-nonalcoholic.json');
   const newPairs=entries.flatMap(entry=>entry.pairings.restaurant.filter(pair=>pair.editorialReview).map(pair=>({drinkId:entry.id,pair})));
   assert.equal(expansion.baselinePairings,696);
   assert.equal(expansion.addedPairings,10);
@@ -147,9 +148,10 @@ test('added dish suggestions preserve the exact original audit relationships and
   assert.equal(wave11.baselinePairings,802);assert.equal(wave11.addedPairings,8);assert.equal(wave11.activePairings,810);
   assert.equal(wave12.baselinePairings,810);assert.equal(wave12.addedPairings,3);assert.equal(wave12.activePairings,813);
   assert.equal(wave13.baselinePairings,813);assert.equal(wave13.addedPairings,4);assert.equal(wave13.activePairings,817);
+  assert.equal(wave14.baselinePairings,817);assert.equal(wave14.addedPairings,16);assert.equal(wave14.activePairings,833);
   assert.equal(newPairs.length,EXPECTED_EDITORIAL_PAIRING_COUNT);
   for(const entry of entries) assert.deepEqual(entry.pairings.restaurant.filter(pair=>!pair.editorialReview),baseline.get(entry.id),entry.id);
-  assert.deepEqual(new Set([...expansion.additions,...wave2.additions,...wave3.additions,...wave4.additions,...wave5.additions,...wave6.additions,...wave7.additions,...wave8.additions,...wave9.additions,...wave10.additions,...wave11.additions,...wave12.additions,...wave13.additions].map(row=>row.drinkId+'|'+row.pair.dishId)),new Set(newPairs.map(row=>row.drinkId+'|'+row.pair.dishId)));
+  assert.deepEqual(new Set([...expansion.additions,...wave2.additions,...wave3.additions,...wave4.additions,...wave5.additions,...wave6.additions,...wave7.additions,...wave8.additions,...wave9.additions,...wave10.additions,...wave11.additions,...wave12.additions,...wave13.additions,...wave14.additions].map(row=>row.drinkId+'|'+row.pair.dishId)),new Set(newPairs.map(row=>row.drinkId+'|'+row.pair.dishId)));
   for(const row of wave7.additions){
     const entry=get(row.drinkId),pair=entry.pairings.restaurant.find(p=>p.dishId===row.pair.dishId);
     assert.deepEqual(pair,row.pair);assert.equal(row.before,null);assert.equal(pair.conditional,true);
@@ -192,7 +194,7 @@ test('added dish suggestions preserve the exact original audit relationships and
     else assert.doesNotMatch(entry.research.flavorCheck.status,/unresolved|partial/i);
   }
   for(const dish of ['bbq-shrimp','caesar','cajun-crab-hushpuppies','salmon-tartare','carbonara','biscuits','gumbo','etouffee','jambalaya','holy-sunday']){
-    assert.equal(entries.filter(e=>!e.duplicateOf&&e.pairings.restaurant.some(p=>p.dishId===dish)).length,3,dish);
+    assert.equal(entries.filter(e=>!e.duplicateOf&&e.pairings.restaurant.some(p=>p.dishId===dish)).length,['cajun-crab-hushpuppies','carbonara'].includes(dish)?4:3,dish);
   }
 });
 

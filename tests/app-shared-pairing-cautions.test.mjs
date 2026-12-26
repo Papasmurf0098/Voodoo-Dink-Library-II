@@ -49,5 +49,5 @@ test('all real active drink/dish pairs retain the exact caution set for each sou
  const food=JSON.parse(readFileSync(new URL('data/food.json',root),'utf8'));
  const active=new Set(food.dishes.filter(d=>!d.replacedBy).map(d=>d.id));
  let n=0;for(const e of catalog.entries.filter(x=>!x.duplicateOf)){const pairs=e.pairings.restaurant.filter(p=>active.has(p.dishId));for(let i=0;i<pairs.length;i++)for(let j=i+1;j<pairs.length;j++){const a=pairingGuidance(e,pairs[i]),b=pairingGuidance(e,pairs[j]),r=splitSharedPairingCautions(a,b);assert.deepEqual(new Set([...r.shared,...r.first]),new Set(a));assert.deepEqual(new Set([...r.shared,...r.second]),new Set(b));n++;}}
- assert.equal(n,1142);
+ assert.equal(n,1405);
 });
