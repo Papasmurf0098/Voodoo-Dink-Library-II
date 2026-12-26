@@ -1160,11 +1160,13 @@ body { background-color: var(--obsidian); }
 
 /* Explicit meal-menu prices stay compact and separate from specials. */
 .dish-regular-rate { color: var(--ink); overflow-wrap: anywhere; }
-.selected-dish .dish-regular-prices { display: grid; justify-items: start; gap: 3px; margin: 8px 0; min-width: 0; overflow-wrap: anywhere; }
-.selected-dish .dish-regular-prices p { margin: 0; font-size: .875rem; }
-.selected-dish .dish-regular-price-line { color: var(--ink); font-size: .875rem; overflow-wrap: anywhere; }
-.selected-dish .dish-regular-price-line strong { font: inherit; font-weight: 700; color: var(--gold); }
-.selected-dish .dish-regular-prices a { display: inline-flex; min-height: 44px; max-width: 100%; align-items: center; font-size: .875rem; color: var(--green); overflow-wrap: anywhere; }
+.selected-dish .dish-regular-prices, .table-second-regular-prices .dish-regular-prices { display: grid; justify-items: start; gap: 3px; margin: 8px 0; min-width: 0; overflow-wrap: anywhere; }
+.selected-dish .dish-regular-prices p, .table-second-regular-prices .dish-regular-prices p { margin: 0; font-size: .875rem; }
+.selected-dish .dish-regular-price-line, .table-second-regular-prices .dish-regular-price-line { color: var(--ink); font-size: .875rem; overflow-wrap: anywhere; }
+.selected-dish .dish-regular-price-line strong, .table-second-regular-prices .dish-regular-price-line strong { font: inherit; font-weight: 700; color: var(--gold); }
+.selected-dish .dish-regular-prices a, .table-second-regular-prices .dish-regular-prices a { display: inline-flex; min-height: 44px; max-width: 100%; align-items: center; font-size: .875rem; color: var(--green); overflow-wrap: anywhere; }
+
+.table-pairing .table-second-regular-prices > summary { min-height: 44px; font-size: .875rem; overflow-wrap: anywhere; }
 
 .regular-price-scan-toggle { min-height:44px; max-width:100%; white-space:normal; overflow-wrap:anywhere; }
 .regular-price-scan-toggle[hidden] { display:none; }
