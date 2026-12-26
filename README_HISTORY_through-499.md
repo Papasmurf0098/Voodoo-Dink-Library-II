@@ -1,0 +1,62 @@
+# Voodoo Drink Library II
+
+[Open the live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · iPhone-first, static GitHub Pages · serves locally after the initial verified cache.
+
+A tasting and service reference for Voodoo Bayou, Palm Beach Gardens. 360 stored beverage records (359 distinct profiles), 67 active menu dishes, 833 editorial drink/dish suggestions, and 25 readable original training sheets containing 237 exact transcribed source lines. Menu listings and producer references are educational records, not confirmation of current stock, actual pours, recipes, vintages, or allergy status.
+
+## Current release
+
+Verified 480–484: five independent exact vodka reviews (Belvedere Organic 2025 IWSC, Chopin Potato 2025 BTI, SKYY 2021 refresh reviewed by Stephanie Moreno, elit 2026 firsthand Micallef, historical Wheatley 2017 IWSC). 176 separate reviews (65 Whiskey/71 Spirit/30 Wine/10 Beer), stage coverage 162 aroma/174 palate or texture/148 finish. Prior 171 reviews and four catalog files byte/expression-identical; no primary flavor, strength, recipe or venue claims changed. Exact additive and practice fixture guards; focused17/17 and additive/practice32/32, release hashes44, runtime b5be5dace84789b72c0e5f3b. Full exact NY/UTC CI, Pages and narrow browser verification complete. [Ledger](audits/independent-vodka-2026-12-26.json) · [Plan](docs/superpowers/plans/2026-12-26-vodka-evidence.md).
+
+494 rounds live and verified, including 176 independent tasting references, 67 active menu dishes, 833 reviewed drink/dish relationships and 25 original training pages. 963 tests verified in CI in both New York and UTC; see [verified handoff](NEXT_SESSION.md). Verified 430–434 adds optional source-backed two-dish pairing practice from the existing table selection, preserving single-dish practice and independent pause/recovery. 439 reduces exact repeated two-dish cautions without hiding any distinct warning. Verified 440–444 adds sixteen source-scoped nonalcoholic pairing suggestions to sixteen previously uncovered dishes (44→60 of 67); 833 reviewed relationships. Verified 445–449 adds one-tap lookup of those nonalcoholic options. Verified 450–454 adds five independent world-whisky references (156→161). Verified 455–459 makes the nonalcoholic action 32% shorter including visible scope at doubled text. Verified 460–464 adds five exact liqueur reviews (161→166). Verified 465–469 adds five exact American whiskey reviews (166→171) and explicit timezone CI verification. Verified 470–474 adds an exact in-table nonalcoholic shortcut for both dishes. Candidate 475–479 adds a separate exact nonalcoholic option disclosure when no shared reviewed option exists. Independent coverage: Beer 10 of 13, Wine 30 of 36.
+
+## Find, compare and study
+
+- **Browse / search:** Exact names and aliases lead Best match. Narrow by family, category, taste/texture, documented strength reference, menu status, cocktail menu section, dish or Saved group. Ingredient-only, tasting-only and original training search are distinct corpora. Search matches identify their context; unresolved tasting claims do not enter positive flavor matches.
+- **Service brief:** The documented palate comes first, followed by relevant pairing and source scope. The full profile retains aroma, body, finish, qualified strength, provenance and original sources. Menu-listed and historical references are distinguished, not actual stock claims.
+- **Compare:** Open the in-profile comparison, select a related drink or search by name, producer, alias or category. Palate, aroma, body, finish and strength appear before the longer recipe comparison. For two exact original pages, jump directly to the training comparison; otherwise jump only to recorded ingredients if present. Explicit links move between these distinct sources and back to the comparison top. Exact identical wording is marked only within the same source field; quantities, differing versions, warnings and full original lines remain intact. Compare a particular dish without altering the library filter, and use Previous/Return to restore the exact reading context.
+- **Recipe / ingredient references:** Original training pages remain separate from current menu descriptions. Named product and technique notes link to their precise documented sources, including exact source-scoped product and technique associations. Exact original fields constrain product search and practice; the Angostura aromatic bitters note is separate from Amaro di ANGOSTURA and from generic orange bitters.
+- **Find a dish:** Search recorded menu names, components and service with a counted service selector and one-tap scoped recovery; choose a dish to see its editorial pairing reasons, scoped evidence and reviewed examples without inventing tested matches. For two dishes, find shared suggestions, search the second dish, inspect both reasons, or swap the main dish without losing the pair. Where source-eligible, Study both dishes starts a separate bounded practice round for the same selection. The full catalog is always accessible.
+- **Study:** Practice bounded rounds of ten eligible cards for tasting, original builds, pairings, category/style, ingredient/technique terms or named products. Pause, resume, mark for review or finish without scores, streaks, timers or persistent study analytics. Additional independent tasting references can be searched and practiced by exact stage.
+
+## Data, privacy and offline use
+
+The app has no server-side user accounts, API key, runtime packages, telemetry or paid service. Saved profiles, groups, recent history and preferences remain on the current browser/device. Back up Saved to download saved IDs and group memberships; Restore merges without clearing existing saves and retains unavailable references for a later release. Links share only the selected public profile, not private groups or history. Unreadable/blocked storage is reported rather than silently cleared. Preserve the existing `nightcap:v2:*` keys and backup compatibility.
+
+The service worker checks release-pinned exact assets before caching or replacing them. The optional food menu can fail or load later without blocking drink lookup. Original PDFs can be saved individually; Check offline files reports locally verified availability, the controlling cache revision and repair options. The footer page revision identifies the loaded runtime, not necessarily the latest deployment. If the cache edition differs, close all library tabs and reopen before checking again. If an update is ready, close all library tabs/windows and reopen. For each meaningful runtime release, increment the literal APP_REVISION in js/app.js to the planned revision number before regenerating release hashes; the worker revision is generated from that same value. Browser storage can be cleared or evicted; a physical iPhone, native touch/VoiceOver and installed disconnect behavior have not been verified.
+
+## Development
+
+Serve the repository root over HTTP (not `file://`):
+
+```sh
+python -m http.server 4173
+```
+
+Use Node.js 22.22.2+, 24.15.0+ or 26+ for tests:
+
+```sh
+npm ci --ignore-scripts
+node scripts/update-release-hashes.mjs # after changing protected assets or sw.js
+npm run check
+git diff --check
+cmp data/drinks.json drinks.json
+```
+
+No application build step. GitHub Actions validates Node 22 and 24 on PRs and pushes. Verify the exact tested branch/tree, merge only after passing CI, and independently confirm Pages deployment and live assets. The [responsive QA fixture](tests/browser/layout.html) measures desktop rendering at CSS widths 320, 390 and 768 and heights 568, 720 and 844; it distinguishes raw small native controls from effective label-covered targets. Measurements are not physical-device or actual user behavior.
+
+Core files:
+
+- `data/drinks.json` and identical compatibility copy `drinks.json`: active catalog, archived source-record values and source claims.
+- `data/food.json`: named dishes and menu evidence; `audits/`: audit and reviewed pairing ledgers.
+- `js/catalog.js`, `js/app.js`, `js/route.js`, `js/data.js`, `js/storage.js`: search, interaction, route, validation and local storage.
+- `js/build-sheets.js`, `assets/build-sheets/`: exact original field transcriptions and evidence-linked notes.
+- `styles.css`, `sw.js`, `tests/`: responsive UI, offline release, regression tests.
+
+**Do not regenerate the active catalog from the legacy DOCX parser.** The input documents and prior values are preserved as provenance; the reviewed catalog is authoritative. Maintain stable IDs/links and exact synchronized catalog copies. Never fabricate tasting details or use a producer reference as venue-bottle verification.
+
+## Development records
+
+[Next session](NEXT_SESSION.md) · [Release notes](RELEASE_NOTES.md) · [Research audit](RESEARCH_AUDIT.md) · [Metrics](METRICS.md) · [Backlog](BACKLOG.md) · [Architecture](architecture.md) · [Original README history](README_HISTORY_2026-12-24.md) · [Archived checkpoints 1–121](CHECKPOINT_HISTORY_001-121.md).
+
+Historical navigation documents archived byte-for-byte through revision 383: [README.md](README_HISTORY_through-383.md) · [NEXT_SESSION.md](NEXT_SESSION_HISTORY_through-383.md) · [BACKLOG.md](BACKLOG_HISTORY_through-383.md) · [METRICS.md](METRICS_HISTORY_through-383.md) · [RELEASE_NOTES.md](RELEASE_NOTES_HISTORY_through-383.md). Earlier archive links remain available in each snapshot.

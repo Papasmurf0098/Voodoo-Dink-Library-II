@@ -1,0 +1,38 @@
+{
+  "sourceCommit": "a11c6fe7a484ed18e302d73402800b378f5ca817",
+  "sourceTree": "3575a674084077ef87ba0f00f0790a0d6e8f7a1a",
+  "archivedBytes": 107320,
+  "files": [
+    {
+      "name": "README.md",
+      "archive": "README_HISTORY_through-499.md",
+      "bytes": 9467,
+      "sha256": "9ed82d2d4c712534ff2aa3c0337aabfa8b10c9ed6a22d01270b6bb7e8cf54b41"
+    },
+    {
+      "name": "NEXT_SESSION.md",
+      "archive": "NEXT_SESSION_HISTORY_through-499.md",
+      "bytes": 25915,
+      "sha256": "fd94a5cfc2072120ad69722e62d4ea5789405ca10cf4b3e91aa1c2c094b53ec1"
+    },
+    {
+      "name": "BACKLOG.md",
+      "archive": "BACKLOG_HISTORY_through-499.md",
+      "bytes": 3681,
+      "sha256": "4494ce51b7bda38c8c52a5749b6e64dab2ad46b36865c4b3da07cbf3fe6d4ffa"
+    },
+    {
+      "name": "METRICS.md",
+      "archive": "METRICS_HISTORY_through-499.md",
+      "bytes": 21208,
+      "sha256": "867c1721af202b4e81a7d354b67246dd84996c0a5195a7cbaaedee0b834dbf12"
+    },
+    {
+      "name": "RELEASE_NOTES.md",
+      "archive": "RELEASE_NOTES_HISTORY_through-499.md",
+      "bytes": 47049,
+      "sha256": "5267442389e37f84b5b0697001873d90e70924aeeab98831a41d1179cd89f68e"
+    }
+  ],
+  "scope": "Byte-exact snapshot of five active documents at revision499 tested branch head; later deployment verification belongs in active recovery handoff. All older archives remain unchanged."
+}
