@@ -810,7 +810,13 @@ function bindEvents() {
     if (event.target.id === 'compareSearch') { compareComposing.delete(event.target); renderCompareResults(event.target.value); rememberProfilePosition(); }
   });
   elements.profilePanel.addEventListener('scroll', rememberProfilePosition, true);
-  elements.profilePanel.addEventListener('toggle', rememberProfilePosition, true);
+  elements.profilePanel.addEventListener('toggle', event => {
+    rememberProfilePosition();
+    // A native comparison disclosure intentionally opened or closed from
+    // its summary should survive an immediate reload, not just a later scroll.
+    const detail=event.target;
+    if(detail.isConnected&&detail.matches?.('#profileCompare,#compareTraining')&&detail.querySelector(':scope > summary')===document.activeElement)flushProfilePosition();
+  }, true);
   window.addEventListener('online', updateConnectionStatus);
   window.addEventListener('offline', updateConnectionStatus);
   window.addEventListener('storage', syncDeviceStorage);
@@ -819,7 +825,10 @@ function bindEvents() {
     checkpointCollectionPosition();
   });
   document.addEventListener('visibilitychange',()=>{
-    if(document.visibilityState==='hidden') checkpointCollectionPosition();
+    if(document.visibilityState==='hidden'){
+      flushProfilePosition();
+      checkpointCollectionPosition();
+    }
   });
   window.addEventListener('popstate', () => {
     cancelProfilePositionTimer();
@@ -1280,7 +1289,7 @@ function handleClick(event) {
       compare.open=true;
       showComparison(target.id,{trainingOpen:true});
       compare.querySelector('#compareTraining > summary')?.focus();
-      rememberProfilePosition();
+      checkpointComparisonPosition();
     }
   } else if (action === 'compare-choice') {
     if (actionTarget.isConnected) showComparison(actionTarget.dataset.compareId);
@@ -1292,7 +1301,7 @@ function handleClick(event) {
       input.value=query;
       renderCompareResults(query);
       elements.profilePanel.querySelector('#compareStatus')?.focus({preventScroll:true});
-      rememberProfilePosition();
+      checkpointComparisonPosition();
     }
   } else if (action === 'compare-dish-scope') {
     const results=elements.profilePanel.querySelector('#compareResults');
@@ -1302,7 +1311,7 @@ function handleClick(event) {
     if(results&&input&&actionTarget.isConnected&&!actionTarget.hidden&&!compareComposing.has(input)&&context?.dish&&context.entries.length){
       results.dataset.dishScope=results.dataset.dishScope===context.dish.id?'':context.dish.id;
       renderCompareResults(input.value);
-      rememberProfilePosition();
+      checkpointComparisonPosition();
     }
   } else if (action === 'compare-library-scope') {
     const results=elements.profilePanel.querySelector('#compareResults');
@@ -1311,7 +1320,7 @@ function handleClick(event) {
       results.dataset.libraryScope=results.dataset.libraryScope==='1'?'':'1';
       renderCompareResults(input.value);
       if(actionTarget.hidden)input.focus({preventScroll:true});
-      rememberProfilePosition();
+      checkpointComparisonPosition();
     }
   } else if (action === 'compare-reference-scope') {
     const results=elements.profilePanel.querySelector('#compareResults');
@@ -1320,7 +1329,7 @@ function handleClick(event) {
     if(results&&input&&stage&&actionTarget.isConnected&&!actionTarget.hidden&&!compareComposing.has(input)){
       results.dataset.referenceScope=results.dataset.referenceScope===stage?'':stage;
       renderCompareResults(input.value);
-      rememberProfilePosition();
+      checkpointComparisonPosition();
     }
   } else if (action === 'compare-more') {
     expandCompareResults();
@@ -1335,7 +1344,7 @@ function handleClick(event) {
       if(destination){
         destination.scrollIntoView?.({block:'start',behavior:'instant'});
         destination.focus({preventScroll:true});
-        rememberProfilePosition();
+        checkpointComparisonPosition();
       }
     }
   } else if (['compare-jump-recipe','compare-jump-recorded','compare-jump-build','compare-return-recipe'].includes(action)) {
@@ -1350,7 +1359,7 @@ function handleClick(event) {
         if(wantsBuild)build.open=true;
         destination.scrollIntoView?.({block:'start',behavior:'instant'});
         destination.focus({preventScroll:true});
-        rememberProfilePosition();
+        checkpointComparisonPosition();
       }
     }
   } else if (action === 'compare-clear') {
@@ -1427,7 +1436,7 @@ function handleChange(event) {
         output.dataset.compareDish=choice;
         refreshComparisonDish(output);
         refreshCompareCandidateScope({followChoice:true});
-        rememberProfilePosition();
+        checkpointComparisonPosition();
       }
     }
     return;
@@ -3330,6 +3339,13 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
   const exactTrainingTarget=exactTrainingLines.length===1?exactTrainingLines[0]:exactReverseLines.length===1?exactReverseLines[0]:null;
   requestAnimationFrame(() => {
     if (state.selectedId !== id) return;
+    // A fast explicit comparison action can happen before the first
+    // animation frame. Never let the older landing target steal its focus
+    // (or silently replace its freshly checkpointed reading position).
+    const latest=currentProfilePosition();
+    if(position?.profileKey&&latest?.profileKey===position.profileKey&&
+       (latest.compareId!==position.compareId||latest.compareFocus!==position.compareFocus)&&
+       latest.compareFocus&&comparisonFocusToken(document.activeElement,elements.profilePanel.querySelector('#profileCompare'))===latest.compareFocus)return;
     if(sharedComparisonHeading){
       const heading=elements.profilePanel.querySelector('#compareHeading');
       if(heading)focusProfileSource(heading,id,true);
@@ -3347,8 +3363,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
       const destination = exactTrainingTarget || fieldTarget || trainingTarget;
       focusProfileSource(destination,id,Boolean(studyTrainingSource||reverseTraining));
     } else {
-      const restored = position?.selectedId===id && position.compareOpen && position.compareFocus==='open'
-        ? elements.profilePanel.querySelector('[data-action="compare-open-profile"]') : null;
+      const restored=position?.selectedId===id&&position.compareOpen?restoreComparisonFocusTarget(position):null;
       const referenceTrigger=position?.selectedId===id&&position.referenceFocus
         ? [...elements.profilePanel.querySelectorAll('.ingredient-reference-link')].find(button=>button.dataset.referenceSource+'|'+button.dataset.drinkId===position.referenceFocus):null;
       const relatedTrigger = position?.selectedId===id && position.relatedFocus
@@ -3661,6 +3676,53 @@ function flushProfilePosition() {
   // session's bounded in-memory snapshot remains available on Back/Forward.
   try {history.replaceState({voodoo:{...snapshot,...position}},'');}catch{}
 }
+// Compare focus is a bounded semantic token, never a saved DOM selector,
+// arbitrary text or a reference to an earlier rendered node.
+const COMPARISON_FOCUS_TARGETS=Object.freeze({
+  open:'[data-action="compare-open-profile"]',
+  'overview-heading':'#compareHeading',
+  search:'#compareSearch',
+  status:'#compareStatus',
+  'dish-select':'#compareDishSelect',
+  'recipe-training':'#compareTraining > summary',
+  'recipe-recorded':'#compareIngredientRow h4',
+  'recipe-jump':'[data-action="compare-jump-recipe"]',
+  'pairing-heading':'#comparePairingRow h4',
+  'pairing-jump':'[data-action="compare-jump-pairings"]',
+  'tasting-heading':'#compareIndependentTastingTitle',
+  'tasting-jump':'[data-action="compare-jump-tasting"]',
+  'scope-dish':'[data-action="compare-dish-scope"]',
+  'scope-library':'[data-action="compare-library-scope"]',
+  'scope-reference':'[data-action="compare-reference-scope"]',
+});
+function usableComparisonFocus(node,compare){
+  if(!compare?.open||!node?.isConnected||!compare.contains(node)||node.closest('[hidden],[inert],[aria-hidden="true"],:disabled'))return false;
+  for(let parent=node.parentElement;parent&&parent!==compare;parent=parent.parentElement){
+    if(parent.matches('details:not([open])')&&!parent.querySelector(':scope > summary')?.contains(node))return false;
+  }
+  return true;
+}
+function comparisonFocusToken(active,compare){
+  if(!usableComparisonFocus(active,compare))return '';
+  return Object.entries(COMPARISON_FOCUS_TARGETS).find(([,selector])=>active.matches(selector))?.[0]||'';
+}
+function restoreComparisonFocusTarget(position){
+  if(typeof position.compareFocus!=='string'||!Object.hasOwn(COMPARISON_FOCUS_TARGETS,position.compareFocus))return null;
+  const compare=elements.profilePanel.querySelector('#profileCompare');
+  if(!compare?.open)return null;
+  const output=compare.querySelector('#compareOutput');
+  const target=compare.querySelector(COMPARISON_FOCUS_TARGETS[position.compareFocus]);
+  const matchesOutput=!output?.contains(target)||(!output.hidden&&output.dataset.compareId===position.compareId);
+  if(matchesOutput&&usableComparisonFocus(target,compare))return target;
+  const heading=compare.querySelector('#compareHeading');
+  if(usableComparisonFocus(heading,compare)&&output.dataset.compareId===position.compareId)return heading;
+  const search=compare.querySelector('#compareSearch');
+  return usableComparisonFocus(search,compare)?search:null;
+}
+function checkpointComparisonPosition(){
+  rememberProfilePosition();
+  flushProfilePosition();
+}
 function rememberProfilePosition(trigger) {
   const snapshot=history.state?.voodoo;
   if (!state.selectedId || snapshot?.selectedId !== state.selectedId || !snapshot.profileKey) return;
@@ -3683,7 +3745,7 @@ function rememberProfilePosition(trigger) {
     compareId:output && !output.hidden ? output.dataset.compareId || '' : '',
     compareDish:output && !output.hidden ? output.dataset.compareDish || 'library' : 'library',
     compareTrainingOpen:Boolean(output && !output.hidden && output.querySelector('#compareTraining')?.open),
-    compareFocus:active?.dataset?.action==='compare-open-profile' ? 'open' : '',
+    compareFocus:comparisonFocusToken(active,compare),
     relatedFocus:active?.matches?.('.related-card') ? active.dataset.drinkId : '',
     referenceFocus:active?.matches?.('.ingredient-reference-link') ? active.dataset.referenceSource+'|'+active.dataset.drinkId : '',
     pairingFocus:active?.dataset?.action==='pair-dish' ? active.dataset.dish : '',
@@ -3769,7 +3831,7 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
     palateFocus:previous?.selectedId===state.selectedId?previous?.palateFocus||'':'',
     palateDishFocus:previous?.selectedId===state.selectedId?previous?.palateDishFocus||'':'',
     labelQueueFocus:previous?.selectedId===state.selectedId?Boolean(previous?.labelQueueFocus):false,
-    compareFocus: incomingComparison ? (shared?'heading':'') : previous?.selectedId === state.selectedId ? previous?.compareFocus || '' : '',
+    compareFocus: incomingComparison ? (shared?'heading':'') : previous?.selectedId === state.selectedId && typeof previous.compareFocus==='string' ? previous.compareFocus : '',
   };
   history[push ? 'pushState' : 'replaceState']({ voodoo: snapshot }, '', url);
 }
@@ -4073,7 +4135,7 @@ function expandCompareResults() {
   const previous=Number(results.dataset.visible)||0;
   renderCompareResults(input.value,{visible:previous+COMPARE_STEP,append:true});
   results.children[previous]?.focus();
-  rememberProfilePosition();
+  checkpointComparisonPosition();
 }
 
 
@@ -4263,7 +4325,7 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen} = {}) {
   if (!restoring) {
     refreshCompareCandidateScope({followChoice:true});
     output.querySelector('#compareHeading').focus();
-    rememberProfilePosition();
+    checkpointComparisonPosition();
   }
 }
 
@@ -4277,7 +4339,7 @@ function clearComparison() {
   delete output.dataset.compareDish;
   refreshCompareCandidateScope({followChoice:true});
   elements.profilePanel.querySelector('#compareSearch')?.focus();
-  rememberProfilePosition();
+  checkpointComparisonPosition();
 }
 
 function tastingEvidenceContext(entry) {

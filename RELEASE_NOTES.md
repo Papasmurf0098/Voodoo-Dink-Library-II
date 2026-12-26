@@ -1,6 +1,18 @@
 # Voodoo Drink Library II · release notes
 
-## Candidate 400–404 · five additional independently reported wine reference samples
+## Candidate 405–409 · comparison interruption recovery
+
+405: reproduced a real reload problem on live399 (app runtime identical through 404): immediately after exact original recipe comparison jump, Fortunate Son/Snake Oil source summary focused and open, profile scroll3475, summary y33px; immediate browser reload closed build and reset scroll to2592, summary y1032 offscreen and focus Library. Pagehide-only debounced checkpoint is too late for this browser.
+
+406: explicit comparison source jumps (original/recorded, pairing/additional tasting), selection/clear, local comparison dish, explicit scope and pagination, and direct recipe-version actions write the existing entry checkpoint synchronously while ordinary typing/scroll remain coalesced. No permanent storage, public route, compare data or catalog changes.
+
+407: known, bounded semantic focus targets distinguish recipe summary, recorded heading, comparison top jump, pairing/tasting headings and controls, selected dish and compare search. Restore only in the real open comparison; missing or stale controls fall back to valid heading/search. Preserves the previous exact opened-profile focus and incoming shared comparison route.
+
+408: intentional native comparison disclosure checkpoints before reload; visibility hidden flushes pending scroll. A fast explicit action can happen before an old landing animation frame; skip that stale focus when a newer explicit checkpoint already owns current focus. Closed sources remain closed, no extra scroll history writes.
+
+409: four initial regression failures red→green plus hidden-scroll stale-landing race reproduced 2 writes and corrected to one. Nine focused recovery tests cover exact immediate history and fresh mount, cross-link and source focus, candidate/dish/clear, missing/closed sources, and coalescing. A malformed prior token object reproduced a focus exception, now explicitly type-guarded; nine final focused tests pass, including this case. Prior broad focused180/180 including old scrolling/share/compare workflows and first eight new tests. Full validation and actual post-deploy reload pending. Runtime6ea81238bbf713011889fbef hashes44. Plan docs/superpowers/plans/2026-12-26-comparison-recovery.md; all data unchanged.
+
+## Verified 400–404 · five additional independently reported wine reference samples
 
 400: 2026 London Wine Competition exact non-vintage Opera Prima Brut entry adds floral aroma, apple and soft bubbles, brisk dry close. Silver Oak 2022 Alexander Valley reviewed mid-2026 at release (Napa Wine Project) adds red fruit and gravelly tannin, tobacco/sage/bay finish; no other vintage/region transfer.
 
@@ -10,7 +22,7 @@
 
 403: 151→156 independent reviews; Wine25→30; aroma142/palate155/finish129. All 151 existing objects identical to corrected 399 main, four data files byte-exact. Recorded egg dish Additional finish intersection adds Opera Prima only; original pairings unchanged. Existing additive 151-cohort exact recovery plus 146/legacy preserved.
 
-404: three initial red→green; 12 focused source/roster/prior wine tests and 3 cohort tests pass, 19 rebased focused tests pass including corrected beer regressions. Runtime 2a7e33836ff65d559c39235f, hashes44. Full NY/UTC, CI and Pages actual browser still pending. Ledger audits/independent-wine-2026-12-25-final-five.json. Plan docs/superpowers/plans/2026-12-25-independent-wine-evidence.md.
+404: three initial red→green; 12 focused source/roster/prior wine tests and 3 cohort tests pass, 19 rebased focused tests pass including corrected beer regressions. Runtime 2a7e33836ff65d559c39235f, hashes44. Fresh NY/UTC880/880, CI51868903927 Node22/24 green. [PR134](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/134) exact tree6357feab6b18d9fbef830cfaa5ddb3ade0bc1b35 merged 1d241add556db233dea55ec8cefe0302d683816a. Pages51869593757 all3 and 31 exact deployed assets. Chrome320×568 root32 Wine30, palate30/aroma24/finish19. Asian pear lookup Barone Fini opened exact dated Valdadige-only palate and venue ambiguity, zero measured overflow/effective short targets. Ledger audits/independent-wine-2026-12-25-final-five.json. Plan docs/superpowers/plans/2026-12-25-independent-wine-evidence.md.
 
 ## Verified 395–399 · five separately reported beer samples
 
