@@ -4,7 +4,7 @@
 |---|---|
 | Catalog | 359 distinct / 360 stored; individually reviewed, including 265 spirits. |
 | Food | 67 listed /70 stored; 838 editorial pairing links; 65/67 listed with reviewed NA suggestion. |
-| Independent sources | 253 (122 Whiskey,88 Spirit,33 Wine,10 Beer); 232 aroma/249 palate-texture/212 finish; prior 247 objects unchanged. |
+| Independent sources | 259 (128 Whiskey,88 Spirit,33 Wine,10 Beer); 238 aroma/255 palate-texture/218 finish; prior 253 objects unchanged. |
 | Original builds | 25 sheets, 237 exact transcribed lines. |
 | 705 separate NA table options | Simulated Chrome CSS320×568/root32 exact one-dish inspection and return retained original two dishes and open choice; 1099 CI tests each timezone, 90 exact public paths. |
 | 690 long pairing comparison | S.Pellegrino 36 names, 775 original name characters; default brief 105 characters with 3 examples and exact count, all 36 available on disclosure. Acqua Panna 13 names. 1089 tests in each zone, 88 public paths. |
@@ -21,7 +21,8 @@
 | 752–756 verified | Specialized source matches retain exact notes, full qualifiers, reference strength and both reasons; secondary primary preview optional. Append and sort keep unchanged open disclosure; new scope resets. Scoped native summary names and 44px relative targets. Actual CSS320×568/root32 Santa Margherita card 4,327.56→3,928.625px (398.935px shorter), first reason 2,454.84px and second 3,287.72px from card top; source one-tap y133.11 and exact return. 1,156 CI each zone,115 exact public paths; no measured overflow or effective short targets. |
 | 757 verified | Actual desktop CSS320×568/root32 first oyster reason 2454.84px below card top before; one tap now first reason y369.594px, group y24.406px, return y232.719px. Card 3928.625→4226.97px. Single dish group y23.609, return y232.266. No measured overflow or short targets. 1164 tests each zone, 115 public paths. |
 | 758–763 verified | Independent reviews 247→253, all older records unchanged. 1168 tests each zone, 116 exact public paths. Actual desktop CSS320×568/root32: finish query prune returned one Stagg Batch 24A; heading y133.59px, exact return and source, no overflow or effective short targets. |
-| 764–769 candidate | Independent reviews 253→259: Whiskey 122→128, aroma 232→238, palate/texture 249→255, finish 212→218. No catalog or pairing changes. Verification pending. |
+| 764–769 verified | Independent reviews 253→259, prior sources untouched. CI 1172 each zone, 117 exact live paths. CSS320×568/root32 hibiscus palate yielded exactly Ocean Voyage 12, heading y133.56px, exact active return, no measured overflow or effective short targets. |
+| 770–775 candidate | Independent reviews 259→265: Whiskey 128→134, aroma 238→244, palate/texture 255→261, finish 218→224. Exact strength disagreement remains separately scoped. Verification pending. |
 | 723 build lookup | Actual published CSS320×568/root32: two taps via section chooser → one tap from hero; focused exact navigator y133.63px, reciprocal return y132.97px. No measured overflow or short effective targets; 1121/1121 CI each timezone and 100/100 public files. |
 | 710 release | 1102/1102 CI each actual America/New_York and UTC; 44 protected asset hashes; 91/91 exact checked published paths, actual narrow desktop Chrome source and layout checked. |
 | Privacy/offline | Local Saved storage and backup merge compatibility, no backend/telemetry. Physical iPhone/VoiceOver and installed disconnect unverified. |
