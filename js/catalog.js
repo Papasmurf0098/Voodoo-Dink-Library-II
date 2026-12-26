@@ -362,6 +362,12 @@ const REVIEWED_NAME_ALIASES = new Map([
   ['svedka-vodka',['SVEDKA Vodka','Svedke Vodko']],
   // BTI standard 1796 rum title, not the separate Arabica Coffee Cask.
   ['santa-teresa-1796',['Santa Teresa 1796','Santa Teresa 1796 Triple-Aged Solera Rum']],
+  // Exact Brunch Bottomless heading and menu names, checked 2026-12-26:
+  // https://voodoobayou.com/menu/. Navigation only; no price/portion inference.
+  ['bottomless-mimosa',['Mimosa','Bottomless Mimosa','Bottomless Mimosas']],
+  ['boujie-mimosa',['Boujie Mimosa','Boujie Bottomless']],
+  ['endless-bloody-mary',['Endless Bloody Mary','Endless Bloody Marys']],
+
 ]);
 function reviewedNameAliases(entry) {
   const [name,...aliases]=REVIEWED_NAME_ALIASES.get(entry.id)||[];
@@ -1325,6 +1331,7 @@ export function searchMatchExcerpts(entry,query,limit=2) {
   const exactAlias=reviewedNameAliases(entry).find(alias=>normalizeText(alias)===normalizeText(query));
   if(exactAlias){
     const field=({
+      'Bottomless Mimosa':'Menu name · singular search alias',
       'Grey Whale Gin':'Original training spelling · p27',
       'Liquor 43':'Menu / original training spelling · p16',
       'Brancamenta':'Producer spelling',

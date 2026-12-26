@@ -1,0 +1,5 @@
+# Direct comparison price access and exact brunch aliases
+
+**Goal:** Fix two measured live620 frictions: the price section sits 3613px below comparison overview at 320×568/200% and a search for Bottomless Mimosa returns zero.
+**Approach:** Add one conditional price jump beside existing comparison jumps, focus the exact price heading and return to the same shortcut using current comparison checkpoint rules. No jump if neither side has a price; stale actions must not open another comparison. Preserve palate/strength order and all content. Reuse reviewed ID/name-guarded aliases for three exact Dec26 venue source headings (Bottomless Mimosas, Boujie Bottomless, Endless Bloody Marys); also singular search variants where supported. Keep canonical profiles/IDs, underlying data and source contexts unchanged. Do not map generic bottomless to one item.
+**Tests:** exact alias queries only correct canonical identity, existing plain names and other results remain; join alias provenance to exact source ledger. Jump and back focus, price absent case, no route/storage writes, nested comparison context preserved; full suite and narrow browser.

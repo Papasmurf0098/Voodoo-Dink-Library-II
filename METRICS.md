@@ -73,3 +73,5 @@ Candidate606–610 adds a single optional regular-price scan within exact Cockta
 - Verified615: CI 1041 per zone, 79 exact files, narrow Beer13 opt-in, 1 source, no effective short targets/layout issues, distinct group labels, reset family scope.
 - Verified620: full local UTC and CI1044 per zone, 79 public paths; narrow price section width243 scroll243; y4065.3 vs comparison heading451.95 (3613.3px). One source, no effective short/lateral overflow; nested return and regular/special/Brunch conflict verified.
 - Candidate625: exact venue weekday matches seven-day and UTC/DST/midnight boundaries; one tap vs manual menu service selection, no real-user timing. Final targeted UTC6/6.
+
+- Candidate630: one direct comparison price jump and reciprocal focus instead of measured 3613px overview-to-section gap; documents actual narrow fixture distance, not user time. Exact Bottomless Mimosa previously zero results, new targeted exact ID first; three published plural/alternate headings mapped to existing IDs, singular variant scoped. Final targeted UTC12/12.

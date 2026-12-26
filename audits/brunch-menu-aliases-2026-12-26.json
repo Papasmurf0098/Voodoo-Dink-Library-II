@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-12-26",
+  "sourceUrl": "https://voodoobayou.com/menu/",
+  "sourceHeading": "Bottomless",
+  "scope": "Exact named source menu references only. Canonical profile identities preserved; no new price, recipe, charging unit or service claim.",
+  "aliases": [
+    {"id": "bottomless-mimosa", "canonicalName": "Mimosa", "publishedName": "Bottomless Mimosas", "searchAliases": ["Bottomless Mimosa", "Bottomless Mimosas"]},
+    {"id": "boujie-mimosa", "canonicalName": "Boujie Mimosa", "publishedName": "Boujie Bottomless", "searchAliases": ["Boujie Bottomless"]},
+    {"id": "endless-bloody-mary", "canonicalName": "Endless Bloody Mary", "publishedName": "Endless Bloody Marys", "searchAliases": ["Endless Bloody Marys"]}
+  ]
+}

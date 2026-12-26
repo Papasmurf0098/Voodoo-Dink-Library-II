@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 625;
+const APP_REVISION = 630;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -1489,12 +1489,13 @@ function handleClick(event) {
     expandCompareResults();
   } else if (action === 'compare-open-profile') {
     openProfile(actionTarget.dataset.profileId,actionTarget);
-  } else if (['compare-jump-pairings','compare-return-overview','compare-jump-tasting','compare-return-tasting'].includes(action)) {
+  } else if (['compare-jump-pairings','compare-return-overview','compare-jump-tasting','compare-return-tasting','compare-jump-price','compare-return-price'].includes(action)) {
     const output=elements.profilePanel.querySelector('#compareOutput');
     const tasting=action==='compare-jump-tasting'||action==='compare-return-tasting';
-    const jump=output?.querySelector(tasting?'[data-action="compare-jump-tasting"]':'[data-action="compare-jump-pairings"]');
+    const price=action==='compare-jump-price'||action==='compare-return-price';
+    const jump=output?.querySelector(price?'[data-action="compare-jump-price"]':tasting?'[data-action="compare-jump-tasting"]':'[data-action="compare-jump-pairings"]');
     if(output&&!output.hidden&&actionTarget.isConnected&&output.contains(actionTarget)&&jump&&!jump.hidden){
-      const destination=action.startsWith('compare-jump-')?output.querySelector(tasting?'#compareIndependentTastingTitle':'#comparePairingRow h4'):jump;
+      const destination=action.startsWith('compare-jump-')?output.querySelector(price?'#compareMenuPriceHeading':tasting?'#compareIndependentTastingTitle':'#comparePairingRow h4'):jump;
       if(destination){
         destination.scrollIntoView?.({block:'start',behavior:'instant'});
         destination.focus({preventScroll:true});
@@ -4157,6 +4158,9 @@ const COMPARISON_FOCUS_TARGETS=Object.freeze({
   'recipe-jump':'[data-action="compare-jump-recipe"]',
   'pairing-heading':'#comparePairingRow h4',
   'pairing-jump':'[data-action="compare-jump-pairings"]',
+  'price-heading':'#compareMenuPriceHeading',
+  'price-jump':'[data-action="compare-jump-price"]',
+  'price-return':'[data-action="compare-return-price"]',
   'tasting-heading':'#compareIndependentTastingTitle',
   'tasting-jump':'[data-action="compare-jump-tasting"]',
   'scope-dish':'[data-action="compare-dish-scope"]',
@@ -4649,7 +4653,7 @@ function comparisonMenuPriceMarkup(entries){
     sources.get(url).add(row.checkedAt);
   }
   const sourceMarkup=[...sources].map(([url,dates])=>`Checked ${[...dates].sort().map(escapeHtml).join(' · ')}. <a class="training-source-link" href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Published drink price source (opens in new tab)">Menu source ↗</a>`).join(' ');
-  return `<section id="compareMenuPriceReference" aria-labelledby="compareMenuPriceHeading"><h4 id="compareMenuPriceHeading">Published menu price references</h4><div class="compare-columns">${prices.map(({rows,brunchConflict},index)=>`<div><span class="comparison-sr">${escapeHtml(entries[index].name)}: </span>${rows.length?rows.map(row=>`<p><strong>${escapeHtml(row.rate)}</strong> · ${escapeHtml(row.label)}</p>`).join(''):'<p>No exact published price recorded.</p>'}${brunchConflict?'<p class="comparison-hint">Different published rates; confirm current price and charging unit.</p>':''}</div>`).join('')}</div><p class="comparison-hint">${sourceMarkup} Confirm current price, portion and eligibility; not an availability or package-size guarantee.</p></section>`;
+  return `<section id="compareMenuPriceReference" aria-labelledby="compareMenuPriceHeading"><h4 id="compareMenuPriceHeading" tabindex="-1">Published menu price references</h4><button type="button" class="text-button compare-return-overview" data-action="compare-return-price" aria-controls="compareHeading">Back to comparison top ↑</button><div class="compare-columns">${prices.map(({rows,brunchConflict},index)=>`<div><span class="comparison-sr">${escapeHtml(entries[index].name)}: </span>${rows.length?rows.map(row=>`<p><strong>${escapeHtml(row.rate)}</strong> · ${escapeHtml(row.label)}</p>`).join(''):'<p>No exact published price recorded.</p>'}${brunchConflict?'<p class="comparison-hint">Different published rates; confirm current price and charging unit.</p>':''}</div>`).join('')}</div><p class="comparison-hint">${sourceMarkup} Confirm current price, portion and eligibility; not an availability or package-size guarantee.</p></section>`;
 }
 // Mark only literal source text shared within the same field. Never infer
 // equivalent products, quantities, recipes or absent ingredients from a list.
@@ -4800,16 +4804,18 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen} = {}) {
     ['Evidence and availability', entry => [entry.research?.profileLevel, entry.research?.ambiguityStatus, entry.menu?.status === 'listed' ? (entry.menu.seasonal ? 'Seasonal listing checked ' + (entry.menu.checkedAt || 'unknown date') + '; current availability not confirmed.' : 'Menu listed; actual venue availability not confirmed.') : 'Historical reference; not found on retrieved menu.'].filter(Boolean).join(' — ')],
   ];
   const independentCount=[left,right].filter(getIndependentTastingReference).length;
+  const priceMarkup=comparisonMenuPriceMarkup([left,right]);
   const trainingMarkup=comparisonTrainingMarkup([left,right]);
   const ingredientMarkup=comparisonIngredientMarkup([left,right],Boolean(trainingMarkup));
   output.innerHTML = `<div class="compare-output-heading"><h3 id="compareHeading" tabindex="-1">Drink comparison</h3><div class="compare-output-actions"><button type="button" class="text-button" data-action="share-comparison">Share comparison</button><button class="text-button" data-action="compare-clear">Clear comparison</button></div></div>
     <button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-pairings" aria-controls="comparePairingRow" hidden>Jump to food pairing suggestions ↓</button>
+    ${priceMarkup?'<button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-price" aria-controls="compareMenuPriceReference">Jump to menu prices ↓</button>':''}
     ${independentCount?`<button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-tasting" aria-controls="compareIndependentTasting">Jump to additional tasting (${independentCount} reference${independentCount===1?'':'s'}) ↓</button>`:''}
     ${trainingMarkup||ingredientMarkup?`<button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-recipe" aria-controls="${trainingMarkup?'compareTraining':'compareIngredientRow'}">Jump to ${trainingMarkup?'original training builds':'recorded ingredients'} ↓</button>`:''}
     <div class="compare-columns compare-name-row"><div><strong>${escapeHtml(left.name)}</strong>${tastingEvidenceScopeMarkup(contexts.get(left.id))}</div><div><strong>${escapeHtml(right.name)}</strong>${tastingEvidenceScopeMarkup(contexts.get(right.id))}<button type="button" class="text-button compare-open-profile" data-action="compare-open-profile" data-profile-id="${escapeAttribute(right.id)}" aria-label="Open ${escapeAttribute(right.name)} profile">Open profile ↗</button></div></div>
     ${comparisonSharedPalateMarkup([left,right],contexts)}
     ${tastingRows.map(row=>comparisonRowMarkup(row,[left,right])).join('')}
-    ${comparisonMenuPriceMarkup([left,right])}
+    ${priceMarkup}
     ${comparisonIndependentTastingMarkup([left,right])}
     ${ingredientMarkup}
     ${trainingMarkup}
