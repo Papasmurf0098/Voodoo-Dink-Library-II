@@ -530,6 +530,34 @@ export function tastingMatchLines(entry,query,stage='') {
     .map(({field,line})=>({field,line}));
 }
 
+// Strict single-word shortcuts into the existing independent tasting search.
+// The ordinary search intentionally accepts word prefixes. Offer a shortcut
+// only when EVERY matching stage has a literal word (or simple plural), so
+// a "pine" shortcut cannot claim pineapple, or a "mint" shortcut minty.
+const REFERENCE_EXPLORATION_WORDS=new Set([
+  'almond','apple','apricot','banana','berry','blackberry','blueberry','butterscotch','caramel','cassis','cherry',
+  'chocolate','cinnamon','citrus','clove','cocoa','coconut','coffee','cranberry','currant','fig','floral','ginger',
+  'grape','grapefruit','grass','hazelnut','herbal','honey','leather','lemon','licorice','lime','mango','marshmallow',
+  'melon','mint','molasses','nutmeg','oak','olive','orange','peach','pear','pecan','pepper','peppermint','peppery',
+  'pine','pineapple','plum','prune','raisin','raspberry','smoke','smoky','spice','strawberry','tobacco','toffee',
+  'vanilla','violet','walnut','wheat','wood','oily','creamy','silky','velvety'
+]);
+export function referenceExplorationOptions(entries,origin,stage){
+  if(!origin||!Object.hasOwn(ADDITIONAL_STAGE_FIELDS,stage))return [];
+  const tokens=origin._tastingStageTokens?.[stage]||[];
+  const words=[...new Set(tokens.filter(token=>REFERENCE_EXPLORATION_WORDS.has(token)))];
+  const peers=entries.filter(entry=>entry.family===origin.family&&!entry.duplicateOf);
+  return words.flatMap(note=>{
+    const matches=peers.flatMap(entry=>{
+      const prefixes=(entry._tastingStageTokens?.[stage]||[]).filter(token=>token.startsWith(note));
+      return prefixes.length?[{id:entry.id,prefixes}]:[];
+    });
+    if(matches.length<2||!matches.some(match=>match.id===origin.id)||
+       matches.some(match=>match.prefixes.some(token=>token!==note&&token!==note+'s')))return [];
+    return [{note,count:matches.length}];
+  }).sort((a,b)=>a.count-b.count||a.note.localeCompare(b.note)).slice(0,4);
+}
+
 export function enrichEntry(entry, index = 0) {
   const tastingTerms = [
     ...(entry.tasting?.aroma || []),
