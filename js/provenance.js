@@ -2891,6 +2891,121 @@ const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
         "line": "Brief and hot, with caramel and a drying grip."
       }
     ]
+  },
+  "angels-envy-finished-rye": {
+    "name": "Angel's Envy Finished Rye",
+    "family": "Whiskey",
+    "sampleYear": null,
+    "dateLabel": "August 16, 2024 review · rum-cask finished rye 50%, batch21R bottle1334; producer-supplied sample",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Nick Beiter / Breaking Bourbon",
+    "sourceUrl": "https://breakingbourbon.com/review/angels-envy-finished-rye",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Dense dessert-like sweetness of maple and molasses, gingerbread, toasted marshmallow and vanilla; light oak, graham cracker and late rye-pepper spice."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Maple sugar, ginger biscuit and sweet pastry, faint rye and white pepper behind them."
+      },
+      {
+        "stage": "Finish",
+        "line": "An initial rye-spice rise yields to toasted brown sugar with a savory tobacco nuance."
+      }
+    ]
+  },
+  "knob-creek-rye": {
+    "name": "Knob Creek Rye",
+    "family": "Whiskey",
+    "sampleYear": null,
+    "dateLabel": "July 19, 2023 review · specifically 7 Year Rye 50%, batch unstated; publication discloses purchased or supplied sample without specifying which",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Scott Bernard Nelson / The Whiskey Wash",
+    "sourceUrl": "https://thewhiskeywash.com/american-whiskey/whiskey-review-knob-creek-7-year-rye/",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Sweet vanilla, cinnamon-seasoned apple and buttery brown-sugar cookie impressions, with subdued rye spice."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Very ripe banana, cinnamon-crumble coffee cake and almonds."
+      },
+      {
+        "stage": "Finish",
+        "line": "Gentle honey-like sweetness falls away fairly quickly."
+      }
+    ]
+  },
+  "woodford-reserve-rye": {
+    "name": "Woodford Reserve Rye",
+    "family": "Whiskey",
+    "sampleYear": null,
+    "dateLabel": "March 1, 2022 Buying Guide issue · standard rye, blind review, 45.2%, 750 mL; tasting day and batch unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Kara Newman / Wine Enthusiast",
+    "sourceUrl": "https://www.wineenthusiast.com/buying-guide/woodford-reserve-rye/",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Rather lean in flavor, with roasted coffee, bitter cocoa, charred wood and clove."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Prominent vanilla fragrance."
+      },
+      {
+        "stage": "Finish",
+        "line": "Long and drying."
+      }
+    ]
+  },
+  "basil-hayden-dark-rye": {
+    "name": "Basil Hayden Dark Rye",
+    "family": "Whiskey",
+    "sampleYear": null,
+    "dateLabel": "September 22, 2021 review · 2021 Dark Rye 40%, port-containing rye blend; producer-supplied sample, batch unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Nick Beiter / Breaking Bourbon",
+    "sourceUrl": "https://www.breakingbourbon.com/review/basil-hayden-dark-rye",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Maraschino cherry, currants and plum lead; a dry leathery undertone with faint caramel, oak and rye spice."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Strawberry preserve and dark cherry against seasoned oak, with gentle rye spice."
+      },
+      {
+        "stage": "Finish",
+        "line": "Dark fruit lingers but grows increasingly dry and savory."
+      }
+    ]
+  },
+  "redemption-rye": {
+    "name": "Redemption Rye",
+    "family": "Whiskey",
+    "sampleYear": null,
+    "dateLabel": "August 29, 2024 firsthand review · standard 46%, batch271, historical pre-2026 refresh; sample day unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Brad / Secret Whiskey Society",
+    "sourceUrl": "https://secretwhiskeysociety.com/redemption-rye-review/",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Honey-forward sweetness with rye grain, vanilla and soft oak; citrus, apple, peach, mint and floral notes."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Honey and vanilla, earthy bread-like rye, light fruit, florals and subtle oak."
+      },
+      {
+        "stage": "Finish",
+        "line": "Lingering honeyed sweetness supported by rye grain and spice."
+      }
+    ]
   }
 });
 export function getIndependentTastingReference(entry) {

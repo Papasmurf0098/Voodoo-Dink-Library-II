@@ -19,7 +19,15 @@ test('five standard reviewed samples add sourced body or finish without assignin
   assert.ok(r.sourceUrl.endsWith(url));assert.match(r.rows.find(x=>x.stage==='Texture / palate').line,body);assert.match(r.rows.find(x=>x.stage==='Finish').line,finish);
   assert.equal(getIndependentTastingReference({...e,name:name+' Cask Strength'}),null);
  }
- for(const id of ['the-glenlivet-14-year-cognac-cask-selection','knob-creek-rye'])assert.equal(getIndependentTastingReference(data.find(x=>x.id===id)),null);
+ assert.equal(getIndependentTastingReference(data.find(x=>x.id==='the-glenlivet-14-year-cognac-cask-selection')),null);
+ // Round 510 added a separate age-stated rye review. It must not inherit
+ // any earlier world-whisky panel observation or support another rye edition.
+ const knob=data.find(x=>x.id==='knob-creek-rye'),rye=getIndependentTastingReference(knob);
+ assert.equal(rye.sourceName,'Scott Bernard Nelson / The Whiskey Wash');
+ assert.equal(rye.sourceUrl,'https://thewhiskeywash.com/american-whiskey/whiskey-review-knob-creek-7-year-rye/');
+ assert.match(rye.dateLabel,/specifically 7 Year Rye 50%/);
+ assert.equal(getIndependentTastingReference({...knob,name:'Knob Creek Rye NAS'}),null);
+ assert.equal(getIndependentTastingReference({...knob,name:'Knob Creek Single Barrel Rye'}),null);
  const stout=getIndependentTastingReference(data.find(x=>x.id==='jameson-caskmates-stout-edition'));assert.match(stout.dateLabel,/Stout Edition, 40% reference sample, not IPA Edition/);
 });
 test('the Glenlivet reference stages are searchable and comparable without blending age or sample proof',async()=>{
