@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 474;
+const APP_REVISION = 479;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -470,6 +470,11 @@ function renderShell() {
               <button type="button" class="text-button table-nonalcoholic-action" data-action="table-pairing-menu-nonalcoholic" aria-describedby="tableNonalcoholicScope">Non-alcoholic</button>
               <small id="tableNonalcoholicScope">Both dishes · menu-listed · clears other drink filters</small>
             </div>
+            <details id="tablePairingSeparateNonalcoholic" class="table-separate-nonalcoholic" hidden>
+              <summary>Separate non-alcoholic options</summary>
+              <p id="tableSeparateScope">There is no reviewed menu-listed non-alcoholic suggestion for both dishes. This is an evidence gap, not a claim that a shared pairing is impossible. These are separate editorial suggestions; confirm the current recipe and service.</p>
+              <div id="tableSeparateOptions"></div>
+            </details>
             <button type="button" class="text-button" data-action="study-start-table-pairing" aria-controls="studyPanel" aria-expanded="false" hidden disabled>Study both dishes</button>
             <button type="button" class="text-button" data-action="table-pairing-browse-all" hidden>Show shared · clear drink filters</button>
             <button type="button" class="text-button" data-action="table-pairing-swap" hidden>Swap dishes</button>
@@ -706,6 +711,7 @@ function bindEvents() {
       document.querySelector('[data-action="table-pairing-more"]').hidden=true;
       document.querySelector('[data-action="table-pairing-browse-all"]').hidden=true;
       document.querySelector('#tablePairingNonalcoholic').hidden=true;
+      clearSeparateNonalcoholic();
       document.querySelector('[data-action="table-pairing-swap"]').hidden=true;
     }
     for(const recovery of elements.catalogDeck.querySelectorAll('[data-action="clear-dish-only"],[data-action="clear-menu-section-only"]')){
@@ -2941,6 +2947,39 @@ function hasExactTablePairing(entry,primary,secondary){
 function sharedMenuNonalcoholic(primary,secondary){
   return state.entries.filter(entry=>hasExactTablePairing(entry,primary,secondary)&&entry.menu?.status==='listed'&&strengthScope(entry.strength)==='menu-nonalcoholic');
 }
+function clearSeparateNonalcoholic(){
+  const detail=document.querySelector('#tablePairingSeparateNonalcoholic'),content=document.querySelector('#tableSeparateOptions');
+  if(detail.contains(document.activeElement)){
+    const table=document.querySelector('#tablePairing'),select=document.querySelector('#tablePairingSelect');
+    (table.hidden?elements.resultCount:table.open&&!select.disabled?select:table.querySelector('summary')).focus({preventScroll:true});
+  }
+  detail.hidden=true;detail.open=false;delete detail.dataset.pair;
+  if(content.innerHTML)content.replaceChildren();
+}
+function exactMenuNonalcoholicScope(){
+  return state.scope==='all'&&state.menu==='listed'&&state.strengthScope==='menu-nonalcoholic'&&
+    Object.entries(FILTER_DEFAULTS).every(([key,value])=>['dish','dishLegacy','menu','strengthScope'].includes(key)||state[key]===value);
+}
+function individualMenuNonalcoholic(id){
+  return state.entries.flatMap(entry=>{
+    if(entry.duplicateOf||entry.menu?.status!=='listed'||strengthScope(entry.strength)!=='menu-nonalcoholic')return [];
+    const pair=entry.pairings?.restaurant?.find(p=>p.dishId===id);
+    return pair?[{entry,pair}]:[];
+  }).sort((a,b)=>a.entry.name.localeCompare(b.entry.name)||a.entry.id.localeCompare(b.entry.id));
+}
+function renderSeparateNonalcoholic(primary,second,shared){
+  if(!second||shared.length||!exactMenuNonalcoholicScope()){clearSeparateNonalcoholic();return;}
+  const choices=[individualMenuNonalcoholic(primary.id),individualMenuNonalcoholic(second.id)];
+  if(choices.some(rows=>!rows.length)){clearSeparateNonalcoholic();return;}
+  const detail=document.querySelector('#tablePairingSeparateNonalcoholic'),content=document.querySelector('#tableSeparateOptions');
+  const key=JSON.stringify([primary.id,second.id]);
+  if(detail.dataset.pair!==key){detail.open=false;detail.dataset.pair=key;}
+  const summary=detail.querySelector('summary'),label='Separate non-alcoholic options ('+choices.map(rows=>rows.length).join(' + ')+')';
+  if(summary.textContent!==label)summary.textContent=label;
+  const markup=[primary,second].map((dish,index)=>`<section data-separate-dish="${escapeAttribute(dish.id)}" aria-labelledby="tableSeparateDish${index}"><h3 id="tableSeparateDish${index}">${escapeHtml(dish.name)} (${choices[index].length})</h3><ul>${choices[index].map(({entry,pair})=>`<li data-separate-drink="${escapeAttribute(entry.id)}"><strong>${escapeHtml(entry.name)}</strong><p>${escapeHtml(pair.reason||'No specific pairing reason documented.')}</p>${pairingGuidance(entry,pair).map(note=>`<small>${escapeHtml(note)}</small>`).join('')}</li>`).join('')}</ul></section>`).join('');
+  if(content.innerHTML!==markup)content.innerHTML=markup;
+  detail.hidden=false;
+}
 function exactSharedSelection(current,target){
   if(current.length!==target.length)return false;
   const ids=new Set(target.map(entry=>entry.id));
@@ -3017,7 +3056,7 @@ function renderTablePairing(results){
   nonalcoholicGroup.hidden=true;delete nonalcoholic.dataset.primary;delete nonalcoholic.dataset.secondary;delete nonalcoholic.dataset.count;
   const resetOptions=()=>{
     if(select.options.length!==1||select.querySelector('optgroup')){const option=document.createElement('option');option.value='';option.textContent='Choose a second dish';select.replaceChildren(option);}
-    delete select.dataset.tableGroups;program.hidden=true;menuContext.hidden=true;menuContext.textContent='';select.setAttribute('aria-describedby','tablePairingCount');refreshTableStudyControl([],false);
+    delete select.dataset.tableGroups;program.hidden=true;menuContext.hidden=true;menuContext.textContent='';select.setAttribute('aria-describedby','tablePairingCount');clearSeparateNonalcoholic();refreshTableStudyControl([],false);
   };
   const primary=state.food.find(d=>d.id===state.dish&&d.status==='listed');
   const reviewedPrimary=primary&&Boolean(facets.dishCounts.get(primary.id));
@@ -3119,13 +3158,14 @@ function renderTablePairing(results){
   if(count.textContent!==label)count.textContent=label;
   if(second){
     const available=sharedMenuNonalcoholic(primary.id,second.id);
+    renderSeparateNonalcoholic(primary,second,available);
     if(available.length&&!exactSharedSelection(matches.map(row=>row.entry),available)){
       nonalcoholicGroup.hidden=false;nonalcoholic.dataset.primary=primary.id;nonalcoholic.dataset.secondary=second.id;nonalcoholic.dataset.count=String(available.length);
       const label='Non-alcoholic ('+available.length+')';
       if(nonalcoholic.textContent!==label)nonalcoholic.textContent=label;
       nonalcoholic.setAttribute('aria-label',label+' · shared options');
     }
-  }
+  }else clearSeparateNonalcoholic();
   refreshTableStudyControl(matches.map(row=>row.entry));
   const visible=details.open&&!details.hidden?matches.slice(0,tablePairing.visible):[];
   const focused=document.activeElement,activeId=deck.contains(focused)?focused.dataset.drinkId:null;
