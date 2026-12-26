@@ -4471,6 +4471,144 @@ const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
         "line": "Honey lasts, with nutmeg, clove and a little lemon peel."
       }
     ]
+  },
+  "four-roses-single-barrel": {
+    "family": "Whiskey",
+    "name": "Four Roses Single Barrel",
+    "sampleYear": "2025",
+    "dateLabel": "March 3, 2025 published review · standard OBSV single barrel, 100 proof, no age statement; company-provided sample, barrel number and tasting day unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Jordan Moskal / Breaking Bourbon",
+    "sourceUrl": "https://www.breakingbourbon.com/review/four-roses-single-barrel-2025-obsv",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Golden raisin and sweet vanilla, with white peppercorn, mild baking spice and a touch of oak."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Light scent of dried apple, vanilla, fresh oak, cork and a little grain."
+      },
+      {
+        "stage": "Finish",
+        "line": "Mellow oak and powdered vanilla with gentle rye spice."
+      }
+    ]
+  },
+  "bookers-bourbon": {
+    "family": "Whiskey",
+    "name": "Booker's Bourbon",
+    "sampleYear": "2024",
+    "dateLabel": "May 1, 2024 published review · Springfield Batch 2024-01, April release, 124.5 proof, 7 years 7 months 8 days; company-provided sample, tasting day unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Nick Beiter / Breaking Bourbon",
+    "sourceUrl": "https://breakingbourbon.com/review/bookers-bourbon-2024-01-springfield-batch",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Intense cinnamon and baking spice, with caramel and brown sugar underneath, savory leather and seasoned oak."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Cinnamon leads, softened by vanilla and brown sugar with a little aged wood and leather."
+      },
+      {
+        "stage": "Finish",
+        "line": "Long, increasingly warm cinnamon spice as sweetness fades."
+      }
+    ]
+  },
+  "heaven-hill-heritage-collection-20-year-bourbon": {
+    "family": "Whiskey",
+    "name": "Heaven Hill Heritage Collection 20 Year Corn Whiskey",
+    "sampleYear": "2023",
+    "dateLabel": "March 20, 2023 published review · March 2023 second edition Kentucky straight corn whiskey, 20 years, 115 proof; company-provided sample, tasting day unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Nick Beiter / Breaking Bourbon",
+    "sourceUrl": "https://www.breakingbourbon.com/review/heaven-hill-heritage-collection-2nd-edition-kentucky-straight-corn-whiskey",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Rich creamy mouthfeel; mature, funky oak with impressions of buttered cornbread, candy corn and banana cream pie."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Unusual oak character, orange marmalade, creamed corn and drying leather."
+      },
+      {
+        "stage": "Finish",
+        "line": "Moderate length with gentle warmth, baking spice, custard-like vanilla and mature oak."
+      }
+    ]
+  },
+  "the-glenlivet-14-year-cognac-cask-selection": {
+    "family": "Whiskey",
+    "name": "The Glenlivet 14 Year Cognac Cask Selection",
+    "sampleYear": "2023",
+    "dateLabel": "December 31, 2023 blind review issue · Cognac cask-finished Glenlivet 14-year, 40%, 750 mL; includes water-diluted observations, tasting day and lot unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Kara Newman / Wine Enthusiast Buying Guide",
+    "sourceUrl": "https://www.wineenthusiast.com/buying-guide/the-glenlivet-14-years-old/",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Ripe pear leads with vanilla and soft baking spice; a trace of tobacco smoke as the sip ends."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Gentle smoke mingles with vanilla."
+      },
+      {
+        "stage": "Finish",
+        "line": "With water, increased smoke carries into toasted oak."
+      }
+    ]
+  },
+  "jeffersons-ocean-aged-at-sea": {
+    "family": "Whiskey",
+    "name": "Jefferson's Ocean Aged at Sea",
+    "sampleYear": "2018",
+    "dateLabel": "March 6, 2018 published review · Voyage 12 straight bourbon, 90 proof, no age statement, mashbill unstated; sample supplied by Pete, tasting day unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Eric Hasman / Breaking Bourbon",
+    "sourceUrl": "https://www.breakingbourbon.com/tnt/jeffersons-ocean-aged-at-sea-voyage-12",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "A subtle brine-like impression, hibiscus and malt character."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Assertive butterscotch with softer floral and bubblegum scents."
+      },
+      {
+        "stage": "Finish",
+        "line": "Oak takes over, leaving a slightly dry aftertaste."
+      }
+    ]
+  },
+  "rock-hill-farms-single-barrel-bourbon": {
+    "family": "Whiskey",
+    "name": "Rock Hill Farms Single Barrel Bourbon",
+    "sampleYear": "2017",
+    "dateLabel": "November 8, 2017 published review · single barrel, 100 proof, no age statement; barrel and sample provision unstated; food-altered observations excluded",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Michael R. Veach / Bourbon Veach",
+    "sourceUrl": "https://bourbonveach.com/2017/11/08/tasting-notes-rock-hill-farms/",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Caramel and fruit impressions of cherry and date, with nutmeg, cinnamon and oak."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Cherry and vanilla with a little oak, background baking spice and caramel or honey."
+      },
+      {
+        "stage": "Finish",
+        "line": "Long drying oak and spice, with a sweet undertone."
+      }
+    ]
   }
 });
 export function getIndependentTastingReference(entry) {
