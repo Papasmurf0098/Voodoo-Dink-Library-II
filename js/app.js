@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 515;
+const APP_REVISION = 520;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -704,6 +704,8 @@ function bindEvents() {
     const table=document.querySelector('#tablePairing');
     document.querySelector('#tablePairingJump').disabled=true;
     document.querySelector('#dishLookupJump').disabled=true;
+    const dishResultsJump=document.querySelector('#selectedDish [data-action="dish-results-jump"]');
+    if(dishResultsJump){dishResultsJump.disabled=true;dishResultsJump.textContent='Updating drink matches…';}
     if(table.open&&!table.hidden){
       document.querySelector('#tablePairingResults').hidden=true;
       document.querySelector('#tablePairingCount').textContent='Updating shared pairing selection…';
@@ -1006,6 +1008,13 @@ function handleClick(event) {
     field.focus({preventScroll:true});field.scrollIntoView?.({block:'center',behavior:'instant'});
     checkpointCollectionPosition();return;
   }
+  if(action==='dish-results-jump'){
+    const current=document.querySelector('#selectedDish [data-action="dish-results-jump"]');
+    if(searchTimer||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||
+       !current||actionTarget!==current||current.hidden||current.disabled||!current.isConnected||
+       current.closest('[hidden],[inert]')||current.dataset.dish!==state.dish)return;
+    focusSearchResults();checkpointCollectionPosition();return;
+  }
   if(action==='table-pairing-jump'){
     const table=document.querySelector('#tablePairing'),field=document.querySelector('#tablePairingSearch');
     if(searchTimer||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||
@@ -1159,7 +1168,14 @@ function handleClick(event) {
         evidence.open=true;
         heading.focus({preventScroll:true});
         heading.scrollIntoView?.({block:'nearest',behavior:'instant'});
-      }else elements.dishSelect.focus({preventScroll:true});
+      }else{
+        const title=document.querySelector('#selectedDishTitle');
+        if(title){
+          title.focus({preventScroll:true});
+          title.scrollIntoView?.({block:'start',behavior:'instant'});
+          checkpointCollectionPosition();
+        }else elements.dishSelect.focus({preventScroll:true});
+      }
     }
   } else if (action === 'dish-lookup-recover') {
     if (searchTimer) renderLibrary();
@@ -1816,11 +1832,16 @@ function renderLibrary() {
   const dish = state.food.find((item) => item.id === state.dish);
   const dishDetail = document.querySelector('#selectedDish');
   dishDetail.hidden = !dish;
-  const dishDetailMarkup = dish ? `<strong>${escapeHtml(dish.name)}</strong>${legacyDishNotice(dish)}<p>${escapeHtml(dish.components)}</p><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · Menu checked ${escapeHtml(dish.checkedAt)} · ${dishSuggestionCount(dish.id)} in full library</small>${dishNonalcoholicMarkup(dish)}${dishMenuContextMarkup(dish)}${dishServiceEvidenceMarkup(dish,{selected:true})}${dishMenuLinksMarkup(dish)}` : '';
+  const dishDetailMarkup = dish ? `<h2 id="selectedDishTitle" tabindex="-1">${escapeHtml(dish.name)}</h2><button type="button" class="text-button dish-results-jump" data-action="dish-results-jump" data-dish="${escapeAttribute(dish.id)}"></button>${legacyDishNotice(dish)}<p>${escapeHtml(dish.components)}</p><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · Menu checked ${escapeHtml(dish.checkedAt)} · ${dishSuggestionCount(dish.id)} in full library</small>${dishNonalcoholicMarkup(dish)}${dishMenuContextMarkup(dish)}${dishServiceEvidenceMarkup(dish,{selected:true})}${dishMenuLinksMarkup(dish)}` : '';
   // Ordinary query/family changes must not close a source disclosure or
   // destroy its focused link while the exact selected dish is unchanged.
   if(renderedDishDetailMarkup!==dishDetailMarkup){
     renderedDishDetailMarkup=dishDetailMarkup;dishDetail.innerHTML=dishDetailMarkup;
+  }
+  const dishResultsJump=dishDetail.querySelector('[data-action="dish-results-jump"]');
+  if(dishResultsJump){
+    const label=results.length?'View '+results.length+' matching profile'+(results.length===1?'':'s')+' ↓':'View no-match options ↓';
+    if(dishResultsJump.textContent!==label)dishResultsJump.textContent=label;
   }
   const pairingReturn=document.querySelector('[data-action="return-pairing-profile"]');
   const origin=explorationReturnEntry();
@@ -2917,6 +2938,11 @@ function updateDishLookupJump(){
   action.hidden=state.foodUnavailable||lookup.hidden||Boolean(state.pendingDish||studyRound);
   action.disabled=action.hidden||Boolean(searchTimer);
   action.setAttribute('aria-expanded',String(!action.hidden&&lookup.open));
+  const resultsJump=document.querySelector('#selectedDish [data-action="dish-results-jump"]');
+  if(resultsJump){
+    resultsJump.hidden=Boolean(state.foodUnavailable||state.pendingDish||studyRound);
+    resultsJump.disabled=resultsJump.hidden||Boolean(searchTimer);
+  }
 }
 function renderDishLookup() {
   if (state.foodUnavailable) return;
