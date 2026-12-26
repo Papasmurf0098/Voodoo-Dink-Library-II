@@ -25,7 +25,7 @@ import {
   isAdditionalTastingScope,
   searchMatchContext,
   searchMatchExcerpts,
-  searchDishes, getDishMenuLinks, getPublishedDishHappyHourRate, getPublishedDishDailyRate, getPublishedDishServiceRates,
+  searchDishes, getDishMenuLinks, getPublishedDishLookupRate, getPublishedDishServiceRates,
   DISH_SERVICES,DISH_PROGRAMS,DISH_LOOKUP_SERVICES,dishLookupServiceLabel,
   dishSearchAlias, dishServiceContextMatch,
   searchComparison,
@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 560;
+const APP_REVISION = 565;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -1179,7 +1179,12 @@ function handleClick(event) {
     }
     const dish=state.food.find(dish=>dish.id===id);
     if (!state.foodUnavailable && dish) {
-      const context=dishServiceContextMatch(dish,lookupField.value,lookupService);
+      const rate=getPublishedDishLookupRate(dish,lookupField.value,lookupService);
+      const renderedProgram=actionTarget.querySelector('.dish-program-rate')?.dataset.program||'';
+      if(renderedProgram!==(rate?.programId||'')){
+        renderDishLookup();lookupField.focus({preventScroll:true});return;
+      }
+      const context=rate?.label||dishServiceContextMatch(dish,lookupField.value,lookupService);
       cancelSearch(); state.dish = id; state.pendingDish = ''; state.dishLegacy=''; state.visible = PAGE_STEP;
       document.querySelector('#dishLookup').open = false;
       syncUrl(); renderAll();
@@ -3041,13 +3046,13 @@ function renderDishLookup() {
   }
   const count = document.querySelector('#dishLookupCount');
   const visible = results.slice(0,dishLookupVisible);
-  const priced=visible.map(dish=>({dish,rate:getPublishedDishHappyHourRate(dish,service.value)||getPublishedDishDailyRate(dish,service.value)}));
+  const priced=visible.map(dish=>({dish,rate:getPublishedDishLookupRate(dish,field.value,service.value)}));
   renderProgramPriceScope("dishProgramPriceScope",priced.find(row=>row.rate)?.rate,true);
   const summary = `${results.length} ${results.length===1?'dish':'dishes'} · Showing ${visible.length}`;
   if (count.textContent !== summary) count.textContent = summary;
   const markup = priced.map(({dish,rate})=>{
     const alias=dishSearchAlias(dish,field.value);
-    const context=dishServiceContextMatch(dish,field.value,service.value);
+    const context=rate?.label||dishServiceContextMatch(dish,field.value,service.value);
     return `<button type="button" class="dish-lookup-choice" data-action="choose-dish" data-dish="${escapeAttribute(dish.id)}" aria-pressed="${state.dish===dish.id}"${rate?' aria-describedby="dishProgramPriceScope"':''}><strong>${escapeHtml(dish.name)}</strong>${rate?`<small class="dish-program-rate" data-program="${escapeAttribute(rate.programId)}"><strong>${escapeHtml(rate.rate)}</strong> · published special · ${escapeHtml(rate.groupOnly?'Confirm offered choice.':rate.detail)}</small>`:''}${alias?`<small>Recorded alias: ${escapeHtml(alias)}</small>`:''}${context&&(!rate||field.value.trim()||context!==rate.label)?`<small class="dish-context-match">Matches special service note: ${escapeHtml(context)} · ${Object.hasOwn(DISH_PROGRAMS,service.value)?'recorded dish service below':'ordinary service below'}</small>`:''}<span${rate?' class="regular-dish-components"':''}>${rate?'Regular menu: ':''}${escapeHtml(dish.components)}</span><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · ${selectionDishCounts.get(dish.id)||0} in your selection · ${dishSuggestionCount(dish.id)} overall</small>${dish.note?.trim()?`<small class="dish-menu-context-marker">Menu context available</small>`:''}${dish.serviceEvidence?.length?`<small>Special service notes (${dish.serviceEvidence.length}) · select to read</small>`:''}</button>`;
   }).join('');
   // Avoid replacing the focused row on a redraw that changes no dish content.
