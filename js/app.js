@@ -54,7 +54,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 800;
+const APP_REVISION = 801;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -2530,11 +2530,12 @@ function dishPriceStudyService(){
   const lookup=document.querySelector('#dishLookup'),service=document.querySelector('#dishServiceSelect')?.value||'';
   return lookup?.open&&!lookup.hidden&&!state.foodUnavailable&&!state.pendingDish&&!document.querySelector('#dishRegularOptionsOnly').checked&&DISH_PRICE_STUDY_SERVICES.includes(service)?service:'';
 }
-function dishPriceStudyPool(){
+function dishPriceStudyPool(lookupResults=null){
   const service=dishPriceStudyService();
   if(!service)return [];
   const query=document.querySelector('#dishLookupInput').value,only=document.querySelector('#dishMatchesOnly').checked;
-  return searchDishes(state.food,query,service).filter(dish=>(!only||selectionDishCounts.get(dish.id)>0)&&getPublishedRegularDishRate(dish,service));
+  const dishes=lookupResults??searchDishes(state.food,query,service);
+  return dishes.filter(dish=>(!only||selectionDishCounts.get(dish.id)>0)&&getPublishedRegularDishRate(dish,service));
 }
 function priceStudyScopeLabel(scope){
   return scope.startsWith('section:')?BEVERAGE_MENU_SECTIONS[scope.slice(8)]:scope.slice(7);
@@ -2944,8 +2945,9 @@ const STUDY_CONTROLS = {
   price: ['study-start-price','Study published prices','Resume published prices'],
   'dish-price':['study-start-dish-price','Study published dish prices','Resume published dish prices'],
 };
-function refreshStudyLabels() {
+function refreshStudyLabels(onlyMode=null) {
   for (const [mode,[action,start,resume]] of Object.entries(STUDY_CONTROLS)) {
+    if(onlyMode&&mode!==onlyMode)continue;
     if((mode==='tasting'&&additionalTastingSelected())||(mode==='reference'&&!additionalTastingSelected()))continue;
     const button=document.querySelector(`[data-action="${action}"]`);
     const available=availableStudySelections[mode];
@@ -2978,17 +2980,14 @@ function productPracticePool(results,navigationCounts) {
   }
   return getProductStudyCards(state.entries.filter(entry=>selection.has(entry.id)),{trainingOnly:state.trainingOnly,trainingField:state.trainingField,referenceSelection:selection});
 }
-function syncStudySelection(results,navigationCounts) {
-  const pools={
-    tasting:additionalTastingSelected()?[]:studyPool(results),reference:referenceStudyPool(results),build:buildStudyPool(results),'build-field':buildFieldStudyPool(results),pairing:pairingStudyPool(results),'table-pairing':tablePairingStudyPool(results),
-    style:getStyleStudyCards(state.family,state.category),terms:getTermStudyCards(results),products:productPracticePool(results,navigationCounts),price:publishedPriceStudyPool(results),'dish-price':dishPriceStudyPool(),
-  };
-  availableStudySelections=Object.fromEntries(Object.entries(pools).map(([mode,pool])=>[mode,{count:pool.length,key:studySelectionKey(pool,mode)}]));
+function updateStudyCheckpointSelections(pools,{replace=false}={}){
+  const selections=Object.fromEntries(Object.entries(pools).map(([mode,pool])=>[mode,{count:pool.length,key:studySelectionKey(pool,mode)}]));
+  if(replace)availableStudySelections=selections;else Object.assign(availableStudySelections,selections);
   // Restore only if every queued ID still belongs to this exact eligible
   // source set. A different selection may simply be a temporary detour.
   let migratedCheckpoint=false;
   const changedPracticeSources=[];
-  for(const [mode,{key}] of Object.entries(availableStudySelections)){
+  for(const [mode,{key}] of Object.entries(selections)){
     const slot=currentStudyCheckpointSlot(mode,key);
     if(mode==='reference'&&!additionalTastingSelected()||mode==='price'&&!priceStudyScopeKey()||mode==='dish-price'&&!dishPriceStudyService())continue;
     let paused=pausedStudyRounds.get(slot);
@@ -3029,6 +3028,37 @@ function syncStudySelection(results,navigationCounts) {
     }
   }
   if(migratedCheckpoint)saveStudyCheckpoints();
+  return changedPracticeSources;
+}
+function updateDishPriceStudyButton(pool){
+  const dishPriceButton=document.querySelector('[data-action="study-start-dish-price"]');
+  const disabled=!pool.length,hidden=disabled||Boolean(studyRound);
+  if(dishPriceButton.disabled!==disabled)dishPriceButton.disabled=disabled;
+  if(dishPriceButton.hidden!==hidden)dishPriceButton.hidden=hidden;
+}
+function reconcileActiveStudySelection(pools,changedPracticeSources){
+  if(!studyRound||!Object.hasOwn(pools,studyRound.mode))return;
+  if(studyRound && studyRound.key!==availableStudySelections[studyRound.mode].key)closeStudy();
+  else if(studyRound?.sourceFingerprint!==undefined&&studyRound.sourceFingerprint!==practiceSourceFingerprint(studyRound.mode,pools[studyRound.mode])){
+    changedPracticeSources.push(studyRound.mode);
+    closeStudy({discard:true});
+  }
+}
+function showChangedStudySources(changedPracticeSources){
+  if(changedPracticeSources.length){
+    const notice=document.querySelector('#studyRecoveryNotice');
+    const label=changedPracticeSources.map(mode=>mode==='table-pairing'?'two-dish':mode==='build-field'?'training field':mode==='dish-price'?'dish price':mode).join(' and ');
+    notice.textContent='Paused '+label+' practice source changed. Start a fresh round for the updated answers.'+
+      (studyCheckpointUnavailable?' Browser could not clear the old checkpoint; it may reappear on reload.':'');
+    notice.hidden=false;
+  }
+}
+function syncStudySelection(results,navigationCounts) {
+  const pools={
+    tasting:additionalTastingSelected()?[]:studyPool(results),reference:referenceStudyPool(results),build:buildStudyPool(results),'build-field':buildFieldStudyPool(results),pairing:pairingStudyPool(results),'table-pairing':tablePairingStudyPool(results),
+    style:getStyleStudyCards(state.family,state.category),terms:getTermStudyCards(results),products:productPracticePool(results,navigationCounts),price:publishedPriceStudyPool(results),'dish-price':dishPriceStudyPool(),
+  };
+  const changedPracticeSources=updateStudyCheckpointSelections(pools,{replace:true});
   const button = document.querySelector('[data-action="study-start"]');
   const buildButton = document.querySelector('[data-action="study-start-build"]');
   const pairingButton = document.querySelector('[data-action="study-start-pairing"]');
@@ -3053,20 +3083,9 @@ function syncStudySelection(results,navigationCounts) {
   const priceButton=document.querySelector('[data-action="study-start-price"]');
   priceButton.disabled=!pools.price.length;priceButton.hidden=priceButton.disabled||Boolean(studyRound);
   priceButton.title='Recall dated published menu price references within this exact selection';
-  const dishPriceButton=document.querySelector('[data-action="study-start-dish-price"]');
-  dishPriceButton.disabled=!pools['dish-price'].length;dishPriceButton.hidden=dishPriceButton.disabled||Boolean(studyRound);
-  if(studyRound && studyRound.key!==availableStudySelections[studyRound.mode].key)closeStudy();
-  else if(studyRound?.sourceFingerprint!==undefined&&studyRound.sourceFingerprint!==practiceSourceFingerprint(studyRound.mode,pools[studyRound.mode])){
-    changedPracticeSources.push(studyRound.mode);
-    closeStudy({discard:true});
-  }
-  if(changedPracticeSources.length){
-    const notice=document.querySelector('#studyRecoveryNotice');
-    const label=changedPracticeSources.map(mode=>mode==='table-pairing'?'two-dish':mode==='build-field'?'training field':mode==='dish-price'?'dish price':mode).join(' and ');
-    notice.textContent='Paused '+label+' practice source changed. Start a fresh round for the updated answers.'+
-      (studyCheckpointUnavailable?' Browser could not clear the old checkpoint; it may reappear on reload.':'');
-    notice.hidden=false;
-  }
+  updateDishPriceStudyButton(pools['dish-price']);
+  reconcileActiveStudySelection(pools,changedPracticeSources);
+  showChangedStudySources(changedPracticeSources);
   refreshStudyLabels();
   button.title = additionalTastingSelected()?'Practice separately sourced independent tasting references':pools.tasting.length ? 'Practice up to ten drinks from these results' : 'No source-backed tasting cards in these results';
   buildButton.title = 'Practice up to ten exact original training sheets from these results';
@@ -3592,11 +3611,17 @@ function hideDishPricePracticeClues(){
 }
 // Local lookup controls do not alter the shareable drink selection. Refresh
 // the existing practice manager only when the lookup has (or had) a price pool.
-function syncDishPriceFromLookup(){
+function syncDishPriceFromLookup(lookupResults=null){
   if(!dishPriceStudyService()&&!availableStudySelections['dish-price']?.count&&studyRound?.mode!=='dish-price')return;
   if(searchTimer){renderLibrary();return;}
-  const counts=createNavigationCounts(),results=getFiltered(counts);
-  syncStudySelection(results,counts);
+  // The rendered dish rows already reflect the local query and the last
+  // committed drink counts. Leave all unrelated beverage pools untouched.
+  const pool=dishPriceStudyPool(lookupResults),pools={'dish-price':pool};
+  const changed=updateStudyCheckpointSelections(pools);
+  updateDishPriceStudyButton(pool);
+  reconcileActiveStudySelection(pools,changed);
+  showChangedStudySources(changed);
+  refreshStudyLabels('dish-price');
 }
 function renderDishLookup({syncStudy=true}={}) {
   if (state.foodUnavailable) return;
@@ -3693,7 +3718,7 @@ function renderDishLookup({syncStudy=true}={}) {
   const more = document.querySelector('[data-action="dish-lookup-more"]');
   more.hidden = visible.length>=results.length;
   more.textContent = `Show ${Math.min(DISH_LOOKUP_STEP,results.length-visible.length)} more dishes`;
-  if(syncStudy)syncDishPriceFromLookup();
+  if(syncStudy)syncDishPriceFromLookup(results);
   if(studyRound?.mode==='dish-price')hideDishPricePracticeClues();
   else {deck.hidden=false;count.hidden=false;}
 }

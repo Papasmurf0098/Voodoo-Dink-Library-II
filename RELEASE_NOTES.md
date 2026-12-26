@@ -2,7 +2,9 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
-**Candidate 800:** Practice exact regular dish prices in Find a dish under explicitly selected Lunch, Dinner or Brunch. Separate local study rounds, exact portions/source, no guessed special or add-on price; preserve local lookup and paired-drink context. Full verification pending.
+**Candidate 801:** Local dish search refreshes only the exact dish-price practice pool, not all drink filters or other study controls. Exact same result counts, source guards and checkpoints. Two synthetic runs showed median processing time 49.38/40.95→12.99/13.67ms with matching-only off; 38.84/38.47→15.65/13.81ms on. No claim of measured phone speed. Full verification pending.
+
+**Verified 800:** Practice exact regular dish prices in Find a dish under explicitly selected Lunch, Dinner or Brunch. Separate local study rounds, exact portions/source, no guessed special or add-on price; preserve local lookup and paired-drink context. PR226,1293 CI each zone,121 exact public paths. Actual narrow Lunch/Dinner raw oyster and Brunch avocado exact separate rates; reciprocal focus and no observed overflow/short targets.
 
 **Verified 799:** Three explicit special-rate practice scopes use exact menu-supported Happy Hour cocktails, Bourbon Bash named cocktail and selected Monday wine bottles. No inferred bottle or per-glass price. Compact price answers preserve distinct rates, conditions and source; direct clues hidden during the round. PR225,1283 CI each zone,121 public files exact; actual double-text Mimosa panel 551.52px shorter, no missing source terms or overflow/short effective targets.
 

@@ -1,0 +1,13 @@
+# 801 · Isolate local dish-price selection refresh
+
+**Problem:** 800 added 116 scoped dish-price recall cards, but typing in the ordinary Lunch lookup now reruns the entire drink filter/count and all study pools even though no beverage selection changed. Measured synthetic Node/JSDOM input-event dispatch with Wine selected, Lunch, 21 fixed queries repeated four times after one warmup, 84 samples per matching-only state: 799 median 10.14ms (all)/10.09ms (matching-only), 800 median 49.38ms/38.84ms. This is synthetic CPU/DOM time, not iPhone latency or real-life effect.
+
+**Design:** keep full global refresh behavior identical. Extract common checkpoint reconciliation and source-change notice from the existing study selection manager; support refreshing a single mode without replacing all available selections. Local dish query uses the already-computed eligible lookup rows, exact same scope/price check and matching-drinks constraint; no second search/filter traversal. Only update the dish-price pool/button/label, validate its current source fingerprint and pause/discard that mode when necessary. Unrelated beverage labels/checkpoints/active rounds must not be touched; if a global drink query is pending, retain normal full render settlement. Explicit pause and source invalidation still restore real UI/focus using existing handlers. No data, routes, price source, availability, backup, or checkpoint schema changes.
+
+**Acceptance:**
+- [ ] Red/green MutationObserver regression: local query edits never mutate other beverage study controls, even with an unrelated paused or active round; exact local price count updates and selection/answer state unchanged.
+- [ ] All 800 dish price regressions, underlying local lookup and existing beverage prices pass; exact eligible lookup results and source-guarded snapshots unchanged, search pending guard works.
+- [ ] Same standardized synthetic workload run before/after, compare p50/p90 and exact count traces; aim recover most of the added CPU cost, no timing assertion in CI. Record methodology and no physical-device claim.
+- [ ] Full local check and actual CI both zones, exact staged tree/44 hashes, no data change, Pages3 jobs and 121 byte matches, actual narrow lookup/source/focus verified.
+
+**Measured candidate (not device performance):** initial 800 49.38/38.84ms p50 → 801 12.99/15.65ms; repeat 800 40.95/38.47 → 801 13.67/13.81ms. All 42 first-pass query/count/control-label trace points identical in each comparison. p90 unfiltered90.54/97.17 → 19.97/19.11ms; matching-only43.80/48.52 → 22.76/22.57ms. Benchmark source scripts/bench-dish-lookup.mjs. Before RED 17/18 unrelated mutations; green zero. Existing focused33/33 before final two guard tests.
