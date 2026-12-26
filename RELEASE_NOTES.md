@@ -1,6 +1,10 @@
 # Voodoo Drink Library II · release notes
 
-## Candidate 430–434 · source-backed two-dish practice
+## Candidate 435–439 · simplify exact repeated cautions
+
+Candidate 435–439: actual 434 repeated identical reference caution for both dishes. Across 1,142 active unordered drink/dish combinations, 1,216 repeated warning strings in default study guidance; 74 combinations had a repeated specific warning in table cards. Share only exact strings once under Consider for both dishes, preserve each unique note and both recorded reasons/sources. All 1,142 combinations preserve per-dish caution sets; 4 red→green and 19 focused pass. Runtime 15fbeae420c695aa74834a2a, 44 hashes. Full tests/deployment pending. [Design](docs/superpowers/plans/2026-12-26-shared-cautions-design.md) · [Plan](docs/superpowers/plans/2026-12-26-shared-cautions.md).
+
+## Verified 430–434 · source-backed two-dish practice
 
 430: actual live424 Brunch Burger and Hanger Steak share3 reviewed drinks, while single Study pairings(4) asks only the primary. All3 shared source independently eligible for both dishes. Add contextual optional Study both dishes button with exact intersection and stable old practice.
 
@@ -10,7 +14,7 @@
 
 433: preserve source status/caveat for the named lunch combo, swapped order never auto-resumes reversed pair, outdated search control guarded; blocked session storage and late optional food handled. Ending shared practice clears only its own round. Comfortable wrapping and 44px new control/source links.
 
-434: three initial red→green, targeted lunch preparation caveat red→green, CSS target red→green. Candidate focused1 39/39 and final focused2 29/29 including all10 new cases; previous modes and exact source guards pass. Runtime 048752d595f569efe93d2e75, 44 hashes; data, public routes, permanent storage and original single-dish mode preserved. Full validation pending. Plan docs/superpowers/plans/2026-12-26-table-pairing-practice.md.
+434: three initial red→green, targeted lunch preparation caveat red→green, CSS target red→green. Candidate focused1 39/39 and final focused2 29/29 including all10 new cases; previous modes and exact source guards pass. Runtime 048752d595f569efe93d2e75, 44 hashes; data, public routes, permanent storage and original single-dish mode preserved. 434 verified live: PR140 main 23df236bf0ae8cf570a1b76d4dd15ecc93e8fe68, tree 08ae0b1d84ac4a6e5a7c772a5e089284f19c9427, NY/UTC916/916, CI51877259848 Node22/24, Pages51878291302 all3 plus 32 exact deployed assets. Actual Chrome320×568 root32 completed all three shared Brunch Burger/Hanger Steak practice cards, exact reasons and sources, profile detour and pause/resume, no measured overflow or effective short targets. Plan docs/superpowers/plans/2026-12-26-table-pairing-practice.md.
 
 ## Verified 425–429 · scalable service and revision reading text
 

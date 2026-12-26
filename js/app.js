@@ -1,7 +1,7 @@
 import { loadCatalog, loadFood } from './data.js';
 import { getBuildSheet, getRecipeContrast, getSupplementalIngredientNotes, buildSupplementalRecipeReferences, getIngredientTermNotes, getTrainingTechniqueNotes, getTermStudyCards, getProductStudyCards, getConsolidatedProductNote, supplementalTrainingEvidenceLabel } from './build-sheets.js';
 import { getStyleGuides, getStyleStudyCards, getWhiskeyLabelTerms, STYLE_GUIDES_CHECKED_AT } from './style-guides.js';
-import { pairingGuidance, pairingExamples } from './pairing-guidance.js';
+import { pairingGuidance, pairingExamples, splitSharedPairingCautions } from './pairing-guidance.js';
 import { partitionSources, accessStatusLabel, reviewStatusLabel, getIndependentTastingReference } from './provenance.js';
 import { FILTER_DEFAULTS, readRoute, routeUrl, profileUrl, comparisonUrl, resolveDishRoute } from './route.js';
 import {
@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 434;
+const APP_REVISION = 439;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -2656,14 +2656,19 @@ function renderStudy() {
     if(!dishes){closeStudy();return;}
     const [primary,secondary]=dishes;
     const lunchScope=exactLunchTablePair(primary,secondary)?' For the ordinary dish, notes may describe its regular preparation, not the special. Confirm current service and portion.':'';
-    const answer=()=>dishes.map(dish=>{
-      const pair=entry.pairings.restaurant.find(p=>p.dishId===dish.id);
-      if(!pair)return '';
-      const cautions=pairingGuidance(entry,pair);
-      const evidence=pair.editorialReview?editorialPairingEvidence(pair):
-        `<p class="service-scope">Drink reference and recorded menu components; menu checked ${escapeHtml(dish.checkedAt)}.</p><ul class="source-links"><li><a href="${escapeAttribute(safeUrl(pair.sourceUrl))}" target="_blank" rel="noopener noreferrer">Menu reference ↗</a></li>${studyEvidence(entry).map(source=>`<li><a href="${escapeAttribute(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title||'Drink reference')} ↗</a><small class="source-meta">${escapeHtml(source.accessed)} · ${escapeHtml(accessStatusLabel(source.accessStatus))}</small></li>`).join('')}</ul>`;
-      return `<section class="study-table-pair"><h4>${escapeHtml(dish.name)}</h4><p>${escapeHtml(pair.reason)}</p>${cautions.length?`<h4>Consider</h4><ul>${cautions.map(note=>`<li>${escapeHtml(note)}</li>`).join('')}</ul>`:''}${evidence}</section>`;
-    }).join('');
+    const answer=()=>{
+      const pairs=dishes.map(dish=>entry.pairings.restaurant.find(p=>p.dishId===dish.id));
+      const {shared,first,second}=splitSharedPairingCautions(...pairs.map(pair=>pair?pairingGuidance(entry,pair):[]));
+      const sharedMarkup=shared.length?`<section class="study-shared-pairing-cautions"><h4>Consider for both dishes</h4><ul>${shared.map(note=>`<li>${escapeHtml(note)}</li>`).join('')}</ul></section>`:'';
+      return dishes.map((dish,i)=>{
+        const pair=pairs[i];
+        if(!pair)return '';
+        const cautions=i===0?first:second;
+        const evidence=pair.editorialReview?editorialPairingEvidence(pair):
+          `<p class="service-scope">Drink reference and recorded menu components; menu checked ${escapeHtml(dish.checkedAt)}.</p><ul class="source-links"><li><a href="${escapeAttribute(safeUrl(pair.sourceUrl))}" target="_blank" rel="noopener noreferrer">Menu reference ↗</a></li>${studyEvidence(entry).map(source=>`<li><a href="${escapeAttribute(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title||'Drink reference')} ↗</a><small class="source-meta">${escapeHtml(source.accessed)} · ${escapeHtml(accessStatusLabel(source.accessStatus))}</small></li>`).join('')}</ul>`;
+        return `<section class="study-table-pair"><h4>${escapeHtml(dish.name)}</h4><p>${escapeHtml(pair.reason)}</p>${cautions.length?`<h4>Consider</h4><ul>${cautions.map(note=>`<li>${escapeHtml(note)}</li>`).join('')}</ul>`:''}${evidence}</section>`;
+      }).join('')+sharedMarkup;
+    };
     panel.innerHTML=`${header}
       <p id="studyProgress" role="status">${index+1} of ${cards.length} · Reviewed shared pairing suggestions</p>
       <h3 id="studyQuestion" tabindex="-1">${escapeHtml(entry.name)}</h3>
@@ -2917,9 +2922,10 @@ function tablePairingCardMarkup(entry,first,second,primary,secondary){
   const qualified=pair=>Boolean(entry.pairingReview?.conditional||pair.conditional);
   const bothQualified=pairs.every(qualified);
   const qualification='Reference-dependent; confirm bottle or recipe';
-  // State shared editorial scope once; retain per-dish qualification when
-  // not shared and every specific pairing caution regardless of scope.
-  return `<article class="table-pairing-card"><h3><button type="button" class="table-pairing-open" data-drink-id="${escapeAttribute(entry.id)}" data-table-primary="${escapeAttribute(primary.id)}" data-table-secondary="${escapeAttribute(secondary.id)}">${escapeHtml(entry.name)}</button></h3><p class="table-pairing-type">${escapeHtml([entry.family,entry.category&&entry.category!==entry.family?entry.category:entry.subtype].filter(Boolean).join(' · '))}</p>${tablePairingQuickReadMarkup(entry)}<p class="table-pairing-evidence">Editorial suggestions for both dishes${bothQualified?' · '+qualification:''}</p>${pairs.map(p=>`<div class="table-pairing-reason"><strong>${escapeHtml(p.name)}</strong>${!bothQualified&&qualified(p)?`<small>${qualification}</small>`:''}<p>${escapeHtml(p.reason||'No specific pairing reason documented.')}</p>${pairingGuidance(entry,p,{includeReferenceNote:false}).map(note=>`<p class="table-pairing-caution">${escapeHtml(note)}</p>`).join('')}</div>`).join('')}</article>`;
+  // Share only identical caution text and leave each unique note on its dish.
+  const cautions=splitSharedPairingCautions(...pairs.map(pair=>pairingGuidance(entry,pair,{includeReferenceNote:false})));
+  const sharedMarkup=cautions.shared.length?`<div class="table-pairing-shared-cautions"><strong>Consider for both dishes</strong>${cautions.shared.map(note=>`<p class="table-pairing-caution">${escapeHtml(note)}</p>`).join('')}</div>`:'';
+  return `<article class="table-pairing-card"><h3><button type="button" class="table-pairing-open" data-drink-id="${escapeAttribute(entry.id)}" data-table-primary="${escapeAttribute(primary.id)}" data-table-secondary="${escapeAttribute(secondary.id)}">${escapeHtml(entry.name)}</button></h3><p class="table-pairing-type">${escapeHtml([entry.family,entry.category&&entry.category!==entry.family?entry.category:entry.subtype].filter(Boolean).join(' · '))}</p>${tablePairingQuickReadMarkup(entry)}<p class="table-pairing-evidence">Editorial suggestions for both dishes${bothQualified?' · '+qualification:''}</p>${pairs.map((p,i)=>`<div class="table-pairing-reason"><strong>${escapeHtml(p.name)}</strong>${!bothQualified&&qualified(p)?`<small>${qualification}</small>`:''}<p>${escapeHtml(p.reason||'No specific pairing reason documented.')}</p>${(i===0?cautions.first:cautions.second).map(note=>`<p class="table-pairing-caution">${escapeHtml(note)}</p>`).join('')}</div>`).join('')}${sharedMarkup}</article>`;
 }
 function refreshTableStudyControl(results,show=true){
   const button=document.querySelector('[data-action="study-start-table-pairing"]');
