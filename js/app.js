@@ -54,7 +54,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 801;
+const APP_REVISION = 802;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -178,7 +178,7 @@ const REGULAR_PRICE_SCAN_FAMILIES=new Set(['Beer','RTD','Mocktail','Soft Drink',
 const SPECIAL_PRICE_STUDY_SECTIONS=new Set(['happy-hour','bourbon-bash-monday','monday-wines']);
 const PRICE_STUDY_SCOPES=[...[...SPECIAL_PRICE_STUDY_SECTIONS].map(s=>'section:'+s),'section:brunch',...[...REGULAR_PRICE_SCAN_SECTIONS].map(s=>'section:'+s),...[...REGULAR_PRICE_SCAN_FAMILIES].map(f=>'family:'+f)];
 const PRICE_STUDY_CHECKPOINTS=PRICE_STUDY_SCOPES.map(scope=>'price:'+scope);
-const DISH_PRICE_STUDY_SERVICES=['Lunch','Dinner','Brunch'];
+const DISH_PRICE_STUDY_SERVICES=['Lunch','Dinner','Brunch',...Object.keys(DISH_PROGRAMS)];
 const DISH_PRICE_STUDY_CHECKPOINTS=DISH_PRICE_STUDY_SERVICES.map(service=>'dish-price:'+service);
 const BUILD_FIELD_CHECKPOINTS=['build-field:ingredients','build-field:build','build-field:ice','build-field:presentation'];
 const PRIMARY_STAGE_CHECKPOINTS=['tasting:Aroma','tasting:Body','tasting:Finish'];
@@ -2530,12 +2530,25 @@ function dishPriceStudyService(){
   const lookup=document.querySelector('#dishLookup'),service=document.querySelector('#dishServiceSelect')?.value||'';
   return lookup?.open&&!lookup.hidden&&!state.foodUnavailable&&!state.pendingDish&&!document.querySelector('#dishRegularOptionsOnly').checked&&DISH_PRICE_STUDY_SERVICES.includes(service)?service:'';
 }
+function dishPriceStudySpecial(service=dishPriceStudyService()){
+  return Object.hasOwn(DISH_PROGRAMS,service);
+}
+function scopedDishPriceStudyRate(dish,service=dishPriceStudyService(),query=document.querySelector('#dishLookupInput').value){
+  if(service==='program:you-pick-2')return dish.id==='combo:you-pick-2'&&dish.comboRate===YOU_PICK_TWO_PRICE_REFERENCE?dish.comboRate:null;
+  return dishPriceStudySpecial(service)?getPublishedDishLookupRate(dish,query,service):getPublishedRegularDishRate(dish,service);
+}
 function dishPriceStudyPool(lookupResults=null){
   const service=dishPriceStudyService();
   if(!service)return [];
   const query=document.querySelector('#dishLookupInput').value,only=document.querySelector('#dishMatchesOnly').checked;
-  const dishes=lookupResults??searchDishes(state.food,query,service);
-  return dishes.filter(dish=>(!only||selectionDishCounts.get(dish.id)>0)&&getPublishedRegularDishRate(dish,service));
+  const dishes=(lookupResults??searchDishes(state.food,query,service)).filter(dish=>!only||selectionDishCounts.get(dish.id)>0);
+  // The combination is one program-level answer even if multiple exact
+  // dishes are eligible. Never price an individual component as a combo.
+  if(service==='program:you-pick-2'){
+    const combo=dishes.map(dish=>getPublishedLunchComboScope(dish,query,service)).find(Boolean);
+    return combo?[{id:'combo:you-pick-2',name:'You Pick 2 standard combination',comboRate:combo}]:[];
+  }
+  return dishes.filter(dish=>scopedDishPriceStudyRate(dish,service,query));
 }
 function priceStudyScopeLabel(scope){
   return scope.startsWith('section:')?BEVERAGE_MENU_SECTIONS[scope.slice(8)]:scope.slice(7);
@@ -2669,7 +2682,7 @@ function referenceCheckpointMeta(){
 function practiceSourceFingerprint(mode,pool){
   if(mode==='dish-price'){
     const service=dishPriceStudyService();
-    return studyFingerprint(JSON.stringify([mode,service,pool.map(dish=>[dish.id,dish.name,getPublishedRegularDishRate(dish,service)]).sort((a,b)=>a[0].localeCompare(b[0]))]));
+    return studyFingerprint(JSON.stringify([mode,service,pool.map(dish=>[dish.id,dish.name,scopedDishPriceStudyRate(dish,service)]).sort((a,b)=>a[0].localeCompare(b[0]))]));
   }
   if(mode==='price'){
     const scope=priceStudyScopeKey();
@@ -2960,7 +2973,8 @@ function refreshStudyLabels(onlyMode=null) {
     const buildField=mode==='build-field'?selectedBuildStudyField():'';
     const focusStage=buildField?TRAINING_FIELDS[buildField].toLowerCase():primaryStage?primaryStage.toLowerCase():referenceStage;
     const special=mode==='price'&&specialPriceStudyScope();
-    const label=special?(matching?`Resume published special rates (${position})`:`Study published special rates (${available.count})`):focusStage?(matching?`Resume ${focusStage} (${position})`:`Study ${focusStage} (${available.count})`):matching ? `${resume} (${position})` : `${start} (${available.count})`;
+    const dishSpecial=mode==='dish-price'&&dishPriceStudySpecial();
+    const label=dishSpecial?(matching?`Resume published dish special rates (${position})`:`Study published dish special rates (${available.count})`):special?(matching?`Resume published special rates (${position})`:`Study published special rates (${available.count})`):focusStage?(matching?`Resume ${focusStage} (${position})`:`Study ${focusStage} (${available.count})`):matching ? `${resume} (${position})` : `${start} (${available.count})`;
     if(button.textContent!==label)button.textContent=label;
   }
 }
@@ -3241,15 +3255,19 @@ function renderStudy() {
     return;
   }
   if(mode==='dish-price'){
-    const service=dishPriceStudyService(),rate=service&&getPublishedRegularDishRate(entry,service);
+    const service=dishPriceStudyService(),rate=service&&scopedDishPriceStudyRate(entry,service);
     if(!rate){closeStudy({discard:true});return;}
-    panel.innerHTML=`${header}<p id="studyProgress" role="status">${index+1} of ${cards.length} · Published regular ${escapeHtml(service)} price</p>
+    const special=dishPriceStudySpecial(service),label=dishLookupServiceLabel(service);
+    const description=special?(rate.comboOnly?'standard combination':rate.label):rate.service+' regular';
+    const details=special?[rate.detail,rate.window||rate.scope]:[rate.portion];
+    const noteUrl=special&&rate.noteSourceUrl!==rate.sourceUrl?safeUrl(rate.noteSourceUrl):'';
+    panel.innerHTML=`${header}<p id="studyProgress" role="status">${index+1} of ${cards.length} · ${special?'Published special rate · '+escapeHtml(label):'Published regular '+escapeHtml(service)+' price'}</p>
       <h3 id="studyQuestion" tabindex="-1">${escapeHtml(entry.name)}</h3>
-      <p>Recall the published regular dish price and any stated portion for ${escapeHtml(service)}.</p>
+      <p>${special?'Recall the published special rate, portion and conditions for this exact program.':'Recall the published regular dish price and any stated portion for '+escapeHtml(service)+'.'}</p>
       ${revealed?`<div id="studyAnswer" tabindex="-1" class="study-answer"><h4>Published rates</h4>
-        <ul class="study-price-rows"><li class="study-price-row"><strong>${escapeHtml(rate.rate)}</strong> · ${escapeHtml(rate.service)} regular${rate.portion?`<span class="study-price-window">${escapeHtml(rate.portion)}</span>`:''}</li></ul>
-        <p class="service-scope">Source checked ${escapeHtml(rate.checkedAt)}; confirm current price and portion.</p>
-        ${studyActionsMarkup()}<a class="training-source-link" href="${escapeAttribute(safeUrl(rate.sourceUrl))}" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular dish menu prices (opens in new tab)">Menu source ↗</a></div>`:studyActionsMarkup()}`;
+        <ul class="study-price-rows"><li class="study-price-row"><strong>${escapeHtml(rate.rate)}</strong> · ${escapeHtml(description)}${details.filter(Boolean).map(detail=>`<span class="study-price-window">${escapeHtml(detail)}</span>`).join('')}</li></ul>
+        <p class="service-scope">Source checked ${escapeHtml(rate.checkedAt)}; confirm current ${special?'price, portion and eligibility':'price and portion'}.</p>
+        ${studyActionsMarkup()}<a class="training-source-link" href="${escapeAttribute(safeUrl(rate.sourceUrl))}" target="_blank" rel="noopener noreferrer" aria-label="Read dated ${special?'special':'regular dish'} menu prices (opens in new tab)">Menu source ↗</a>${noteUrl?` <a class="training-source-link" href="${escapeAttribute(noteUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Read separate recorded special service note (opens in new tab)">Service note source ↗</a>`:''}</div>`:studyActionsMarkup()}`;
     return;
   }
   if(mode==='price'){
@@ -3606,7 +3624,7 @@ function renderProgramPriceScope(id,rate,dish) {
 }
 
 function hideDishPricePracticeClues(){
-  for(const id of ['dishLookupResults','dishLookupCount','dishRegularPriceScope','dishProgramPriceScope','dishLookupEmpty','selectedDish'])document.querySelector('#'+id).hidden=true;
+  for(const id of ['dishLookupResults','dishLookupCount','dishRegularPriceScope','dishProgramPriceScope','dishLookupEmpty','dishHappyHourRates','selectedDish'])document.querySelector('#'+id).hidden=true;
   document.querySelector('[data-action="dish-lookup-more"]').hidden=true;
 }
 // Local lookup controls do not alter the shareable drink selection. Refresh

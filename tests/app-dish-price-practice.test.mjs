@@ -13,7 +13,7 @@ const query=(ui,q)=>edit(ui,'#dishLookupInput',q,'input');
 const setService=(ui,s)=>edit(ui,'#dishServiceSelect',s);
 const open=async(ui,service,word='')=>{if(!ui.$('#dishLookup').open){ui.click('#dishLookup summary');await until(()=>ui.$('#dishLookup').open&&ui.$('#dishLookupCount').textContent.includes('dish'));}if(word)query(ui,word);setService(ui,service);};
 const snap=ui=>({sessionStorage:{[key]:ui.win.sessionStorage.getItem(key)},initialHistory:structuredClone(ui.win.history.state)});
-test('ordinary Lunch Dinner Brunch scopes use exact 53/53/10 source-supported dishes, not unscoped or special',async()=>{
+test('ordinary Lunch Dinner Brunch scopes use exact 53/53/10 source-supported dishes, not unscoped or unsupported meal service',async()=>{
  for(const [service,count] of [['Lunch',53],['Dinner',53],['Brunch',10]]){
   const ui=await mount();try{
    assert.ok(ui.$(start));assert.equal(ui.$(start).hidden,true);
@@ -27,7 +27,7 @@ test('ordinary Lunch Dinner Brunch scopes use exact 53/53/10 source-supported di
   }finally{ui.close();}
  }
  const ui=await mount();try{await open(ui,'');assert.equal(ui.$(start).hidden,true);
- for(const s of ['program:happy-hour','program:you-pick-2','Dessert']){setService(ui,s);assert.equal(ui.$(start).hidden,true,s);}
+ for(const s of ['Dessert']){setService(ui,s);assert.equal(ui.$(start).hidden,true,s);}
  setService(ui,'Lunch');query(ui,'zzzxxyyzz');assert.equal(ui.$(start).hidden,true);query(ui,'');
  edit(ui,'#dishRegularOptionsOnly',true);assert.equal(ui.$(start).hidden,true);
  ui.$(start).dispatchEvent(new ui.win.MouseEvent('click',{bubbles:true}));assert.equal(ui.$(panel).hidden,true);
