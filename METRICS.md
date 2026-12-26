@@ -2,6 +2,7 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
+| 810 candidate | Explicit combo lookup visible rows 8→11, six side/five entree roles, one less expansion to see all. Synthetic baseline reproduced incorrect ordinary wings recipe and missing exact cut choices; corrected source-only note and actual cut list. Seven final focused tests UTC, earlier affected NY39 and UTC54. Food/price/pairing scopes unchanged; no phone outcome claim. |
 | 809 candidate | 140→151 source-scoped detail/choice cards; eleven special combination choices, separate single combo rate; three Benedict answers with two separately labeled side lists. 234 scoped price cards unchanged. Final focused UTC6/6, affected NY43/43. Actual rev806 desktop 11 choices, one combination price action, zero choice detail actions; Benedict answer had one list + general source conflict. Synthetic p50 off 31.85→17.49/16.99→30.61ms and on23.58→28.01/16.84→19.85; exact 42 prior price traces same both repeats. Variable timing, no speed claim or on-device results. |
 | 806 release | CI1331/1331 each zone and 44 asset hashes; 124/124 public paths. Actual CSS320×568/root32 Mushroom option answer no measured overflow or short effective targets. |
 | 805 draft follow-up | UTC CI1321/1321 on interim candidate; review found Dessert row guard rejected its combined source. Actual synthetic RED→GREEN selection regression, final combined 803–806 only. |

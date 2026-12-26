@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 810:** You Pick 2 lookup now displays the actually recorded combination choices, not ordinary wings/sandwich accompaniments. Explicit blank program shows all eleven grouped records (six soup/salad/side, five entrées), distinct combo rate and sourced two-piece chicken cut choices. Typed program aliases use scoped evidence without enabling implicit practice/price; stale combo row activation rejected before route changes. Existing data unchanged. Final 7/7 focused UTC, prior affected NY39 and UTC54 green; final affected verification and full CI pending.
+
 **Candidate 809:** Exact You Pick 2 choice-detail practice adds 11 source-scoped choices beside one separate combination rate; regular recipe details, prices and current availability are not inferred. Three Brunch Benedicts retain separately sourced website and dated PDF side choices in existing detail answers. Exact-name selection applies to both practice types; no new food facts. Final focused 6/6 UTC and affected43/43 NY passed; exact recall prompt and nested 44px source targets refined. Full CI/deployment pending.
 
 **Candidate 808:** Five independent dated tasting observations: Rough Rider Happy Warrior Batch 35, Big Stick rye Batch 43 and straight brandy-cask bourbon 2026; historical Amador Double Barrel 86.8-proof 2017; standard PATRÓN Extra Añejo 2023. 281→286, exact scope and stages retained, 281 prior objects byte-identical in meaning. No venue/bottle/price/cocktail changes or ingredient/allergen assertions. Full testing/deployment pending.

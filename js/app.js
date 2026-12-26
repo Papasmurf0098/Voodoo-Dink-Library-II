@@ -54,7 +54,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 809;
+const APP_REVISION = 810;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -80,6 +80,23 @@ const TABLE_LUNCH_CHOICES=Object.freeze({
 });
 function exactLunchNote(dish){
   return dish?.serviceEvidence?.some(n=>n.label==='You Pick 2 lunch special'&&n.sourceUrl==='https://voodoobayou.com/menu/');
+}
+// Reuse the exact audited complementary-choice ids from the table workflow.
+// The ordinary dish components never establish the special's recipe or group.
+function exactLunchChoiceEvidence(dish){
+  if(dish?.status!=='listed'||dish.sourceUrl!==YOU_PICK_TWO_PRICE_REFERENCE.sourceUrl)return null;
+  const notes=(dish.serviceEvidence||[]).filter(note=>note.label==='You Pick 2 lunch special'&&note.sourceUrl===YOU_PICK_TWO_PRICE_REFERENCE.sourceUrl&&note.detail?.trim()&&note.checkedAt?.trim());
+  if(notes.length!==1||!dishServiceMatches(dish,'program:you-pick-2'))return null;
+  const note=notes[0];
+  const group=note.checkedAt==='2026-12-25'?(TABLE_LUNCH_CHOICES['fried-chicken-lunch-special'].ids.includes(dish.id)?'side':TABLE_LUNCH_CHOICES['cajun-fries-lunch-special'].ids.includes(dish.id)?'entree':''):'';
+  // Only the two distinct, special-only records have components scoped to
+  // this same menu entry. Never copy ordinary sandwich, wings or salad data.
+  const specialComponents=Object.hasOwn(TABLE_LUNCH_CHOICES,dish.id)&&dish.menuSection==='Lunch Special'&&dish.checkedAt===note.checkedAt&&dish.components?.trim()?dish.components:'';
+  return {kind:'combination',service:note.label,detail:note.detail,sourceUrl:note.sourceUrl,checkedAt:note.checkedAt,...(group?{group}:{}),...(specialComponents?{specialComponents}:{})};
+}
+const lunchChoiceLabel=group=>group==='side'?'Soup, salad or side choice':group==='entree'?'Entree choice':'Recorded combination choice';
+function lunchComboLookupContext(dish,query,service,context,comboScope){
+  return service==='program:you-pick-2'||Boolean(comboScope)||(!service&&(context==='You Pick 2 lunch special'||normalizeText(query)==='lunch special'&&exactLunchNote(dish)));
 }
 function exactLunchTablePair(primary,secondary){
   if(!exactLunchNote(primary)||!exactLunchNote(secondary))return false;
@@ -1300,10 +1317,12 @@ function handleClick(event) {
       const renderedProgram=actionTarget.querySelector('.dish-program-rate')?.dataset.program||'';
       const regularRate=optionsOnly?null:regularDishLookupRate(dish,lookupService);
       const renderedRegular=actionTarget.querySelector('.dish-regular-rate')?.dataset.service||'';
-      if(renderedProgram!==(rate?.programId||'')||renderedRegular!==(regularRate?.service||'')){
+      const context=optionsOnly?'':rate?.label||dishServiceContextMatch(dish,lookupField.value,lookupService);
+      const comboContext=!optionsOnly&&lunchComboLookupContext(dish,lookupField.value,lookupService,context,getPublishedLunchComboScope(dish,lookupField.value,lookupService));
+      if(renderedProgram!==(rate?.programId||'')||renderedRegular!==(regularRate?.service||'')||comboContext!==(actionTarget.dataset.comboContext==='true')){
         renderDishLookup();lookupField.focus({preventScroll:true});return;
       }
-      const context=optionsOnly?'':rate?.label||dishServiceContextMatch(dish,lookupField.value,lookupService);
+      const landingContext=comboContext&&exactLunchChoiceEvidence(dish)?'You Pick 2 lunch special':context;
       cancelSearch(); state.dish = id; state.pendingDish = ''; state.dishLegacy=''; state.visible = PAGE_STEP;
       document.querySelector('#dishLookup').open = false;
       syncUrl(); renderAll();
@@ -1313,8 +1332,8 @@ function handleClick(event) {
       }
       // A contextual search identifies an exact note, not the regular
       // preparation. Reuse the disclosure and land on that heading only.
-      const evidence=context&&document.querySelector('#selectedDish .dish-service-evidence');
-      const heading=evidence&&[...evidence.querySelectorAll('h4')].find(node=>node.textContent===context);
+      const evidence=landingContext&&document.querySelector('#selectedDish .dish-service-evidence');
+      const heading=evidence&&[...evidence.querySelectorAll('h4')].find(node=>node.textContent===landingContext);
       if(heading){
         evidence.open=true;
         heading.focus({preventScroll:true});
@@ -2592,12 +2611,7 @@ function dishDetailEvidence(dish,scope=dishDetailStudyScope()){
     if(!dishRegularOptionMatches(dish,'',scope==='options:All'?'':scope.slice(8))||row.sourceUrl!=='https://voodoobayou.com/menu/'||!row.checkedAt)return null;
     return {kind:'options',service:row.scope,addOns:row.addOns,request:row.request||'',sourceUrl:row.sourceUrl,checkedAt:row.checkedAt};
   }
-  if(scope==='program:you-pick-2'){
-    const notes=(dish.serviceEvidence||[]).filter(note=>note.label==='You Pick 2 lunch special'&&note.sourceUrl==='https://voodoobayou.com/menu/'&&note.detail?.trim()&&note.checkedAt?.trim());
-    if(notes.length!==1||!dishServiceMatches(dish,scope))return null;
-    const note=notes[0];
-    return {kind:'combination',service:note.label,detail:note.detail,sourceUrl:note.sourceUrl,checkedAt:note.checkedAt};
-  }
+  if(scope==='program:you-pick-2')return exactLunchChoiceEvidence(dish);
   const service=scope.slice(5);
   if(!DISH_DETAIL_STUDY_SERVICES.includes(service)||!dishServiceMatches(dish,service)||!dish.components?.trim()||!dish.checkedAt?.trim())return null;
   const sideChoices=service==='Brunch'?(dish.serviceEvidence||[]).filter(note=>{
@@ -3336,7 +3350,7 @@ function renderStudy() {
       panel.innerHTML=`${header}<p id="studyProgress" role="status">${index+1} of ${cards.length} · Recorded You Pick 2 choice</p>
         <h3 id="studyQuestion" tabindex="-1">${escapeHtml(entry.name)}</h3>
         <p>Recall this named combination choice, its stated group or portion, and any exact limitation.</p>
-        ${revealed?`<div id="studyAnswer" tabindex="-1" class="study-answer"><h4>Recorded combination choice</h4><p>${escapeHtml(evidence.detail)}</p>
+        ${revealed?`<div id="studyAnswer" tabindex="-1" class="study-answer"><h4>${escapeHtml(lunchChoiceLabel(evidence.group))}</h4><p>${escapeHtml(evidence.detail)}</p>${evidence.specialComponents?`<p>${escapeHtml(evidence.specialComponents)}</p>`:''}
           <p class="service-scope">This is the recorded lunch-special choice, not the regular menu recipe. No per-item or upgrade price is established here. Confirm current choices and preparation; not an allergen statement.</p>
           <p class="service-scope">Source checked ${escapeHtml(evidence.checkedAt)}.</p>
           ${studyActionsMarkup()}<a class="training-source-link" href="${escapeAttribute(evidence.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated combination choice source (opens in new tab)">Menu source ↗</a></div>`:studyActionsMarkup()}`;
@@ -3861,19 +3875,27 @@ function renderDishLookup({syncStudy=true}={}) {
     }
   }
   const count = document.querySelector('#dishLookupCount');
-  const visible = results.slice(0,dishLookupVisible);
-  const priced=visible.map(dish=>({dish,rate:optionsOnly?null:getPublishedDishLookupRate(dish,field.value,service.value),regularRate:optionsOnly?null:regularDishLookupRate(dish,service.value)}));
-  renderProgramPriceScope("dishProgramPriceScope",optionsOnly?null:priced.find(row=>row.rate)?.rate||visible.map(dish=>getPublishedLunchComboScope(dish,field.value,service.value)).find(Boolean),true);
+  const explicitCombo=!optionsOnly&&service.value==='program:you-pick-2';
+  const comboEvidence=explicitCombo?new Map(results.map(d=>[d.id,exactLunchChoiceEvidence(d)])):null;
+  const knownCombo=comboEvidence&&results.length<=11&&results.every(d=>comboEvidence.get(d.id)?.group);
+  const visible=knownCombo?(field.value.trim()?results:[...results].sort((a,b)=>Number(comboEvidence.get(a.id).group==='entree')-Number(comboEvidence.get(b.id).group==='entree'))):results.slice(0,dishLookupVisible);
+  const priced=visible.map(dish=>({dish,rate:optionsOnly?null:getPublishedDishLookupRate(dish,field.value,service.value),regularRate:optionsOnly?null:regularDishLookupRate(dish,service.value),comboScope:optionsOnly?null:getPublishedLunchComboScope(dish,field.value,service.value)}));
+  renderProgramPriceScope("dishProgramPriceScope",optionsOnly?null:priced.find(row=>row.rate)?.rate||priced.find(row=>row.comboScope)?.comboScope,true);
   renderProgramPriceScope("dishRegularPriceScope",priced.find(row=>row.regularRate)?.regularRate,true);
   const summary = `${results.length} ${results.length===1?'dish':'dishes'} · Showing ${visible.length}`;
   if (count.textContent !== summary) count.textContent = summary;
-  const markup = priced.map(({dish,rate,regularRate})=>{
+  const markup = priced.map(({dish,rate,regularRate,comboScope})=>{
     if(optionsOnly){
       const match=dishRegularOptionMatches(dish,field.value,service.value);
       return `<button type="button" class="dish-lookup-choice" data-action="choose-dish" data-dish="${escapeAttribute(dish.id)}" data-regular-options="true" aria-pressed="${state.dish===dish.id}" aria-describedby="dishRegularOptionsScope"><strong>${escapeHtml(dish.name)}</strong>${match.addOns.length?`<small class="dish-context-match">Regular add-on${match.addOns.length===1?'':'s'}: ${escapeHtml(match.addOns.join(' · '))}</small>`:''}${match.request?`<small class="dish-context-match">Recorded request: ${escapeHtml(match.request)}</small>`:''}<small>Regular Lunch / Dinner · Source checked ${escapeHtml(match.checkedAt)} · ${selectionDishCounts.get(dish.id)||0} in your selection · ${dishSuggestionCount(dish.id)} overall</small><small>Open recorded options &amp; source</small></button>`;
     }
-    const alias=dishSearchAlias(dish,field.value);
     const context=rate?.label||dishServiceContextMatch(dish,field.value,service.value);
+    if(lunchComboLookupContext(dish,field.value,service.value,context,comboScope)){
+      const evidence=comboEvidence?comboEvidence.get(dish.id):exactLunchChoiceEvidence(dish);
+      const detail=comboScope?evidence?.detail.replace(/^Listed Monday–Friday from open–3 PM; choose one soup, salad or side and one entree\. /,''):evidence?.detail;
+      return `<button type="button" class="dish-lookup-choice" data-action="choose-dish" data-dish="${escapeAttribute(dish.id)}" data-combo-context="true"${evidence?.group?` data-combo-group="${escapeAttribute(evidence.group)}"`:''} aria-pressed="${state.dish===dish.id}"${comboScope?' aria-describedby="dishProgramPriceScope"':''}><strong>${escapeHtml(dish.name)}</strong>${evidence?`<small class="dish-context-match">${escapeHtml(lunchChoiceLabel(evidence.group))}</small><span>${escapeHtml(detail)}</span>${evidence.specialComponents?`<span>${escapeHtml(evidence.specialComponents)}</span>`:''}<small>Recorded You Pick 2 · Source checked ${escapeHtml(evidence.checkedAt)} · ${selectionDishCounts.get(dish.id)||0} in your selection · ${dishSuggestionCount(dish.id)} overall</small>`:'<small>Exact combination choice details unavailable; do not assume the regular dish.</small>'}<small>Select to read the special note &amp; pairing suggestions</small></button>`;
+    }
+    const alias=dishSearchAlias(dish,field.value);
     return `<button type="button" class="dish-lookup-choice" data-action="choose-dish" data-dish="${escapeAttribute(dish.id)}" aria-pressed="${state.dish===dish.id}"${rate?' aria-describedby="dishProgramPriceScope"':regularRate?' aria-describedby="dishRegularPriceScope"':''}><strong>${escapeHtml(dish.name)}</strong>${rate?`<small class="dish-program-rate" data-program="${escapeAttribute(rate.programId)}"><strong>${escapeHtml(rate.rate)}</strong> · published special · ${escapeHtml(rate.groupOnly?'Confirm offered choice.':rate.detail)}</small>`:''}${regularRate?`<small class="dish-regular-rate" data-service="${escapeAttribute(regularRate.service)}"><strong>${escapeHtml(regularRate.rate)}</strong> · ${escapeHtml(regularRate.service)} regular${regularRate.portion&&!/ small| half dozen/i.test(regularRate.rate)?' · '+escapeHtml(regularRate.portion):''}</small>`:''}${alias?`<small>Recorded alias: ${escapeHtml(alias)}</small>`:''}${context&&(!rate||field.value.trim()||context!==rate.label)?`<small class="dish-context-match">Matches special service note: ${escapeHtml(context)} · ${Object.hasOwn(DISH_PROGRAMS,service.value)?'recorded dish service below':'ordinary service below'}</small>`:''}<span${rate?' class="regular-dish-components"':''}>${rate?'Regular menu: ':''}${escapeHtml(dish.components)}</span><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · ${selectionDishCounts.get(dish.id)||0} in your selection · ${dishSuggestionCount(dish.id)} overall</small>${dish.note?.trim()?`<small class="dish-menu-context-marker">Menu context available</small>`:''}${dish.regularOptions?`<small class="dish-menu-context-marker">Regular menu options available · select to read</small>`:''}${dish.serviceEvidence?.length?`<small>Special service notes (${dish.serviceEvidence.length}) · select to read</small>`:''}</button>`;
   }).join('');
   // Avoid replacing the focused row on a redraw that changes no dish content.
