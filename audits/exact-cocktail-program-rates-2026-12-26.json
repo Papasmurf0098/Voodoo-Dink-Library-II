@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-12-26",
+  "sourceUrl": "https://voodoobayou.com/menu/",
+  "scope": "Direct location-linked HTML menu recheck. Price headings only, not style, current eligibility, current service, recipe or bottle assertions. Fortunate Son appears with a spelling error in the Old Fashioneds rate heading; identity matches the existing exact menu membership, not a classification of the drink. The $6 Voodoo Old Fashioneds and $6 Hurricanes daily program group wording is not mapped to individual versions.",
+  "groups": [
+    {"section":"happy-hour","heading":"Happy Hour Cocktails","rate":"$8.50 each","ids":["black-magic-lemonade","frozen-hurricane","snake-oil-saloon","frozen-bourbon-milk-punch","happy-hour-margarita"]},
+    {"section":"happy-hour","heading":"Happy Hour Old Fashioneds","rate":"$9.50 each","ids":["voodoo-smoked-old-fashioned","house-old-fashioned","fortunate-son"]},
+    {"section":"bourbon-bash-monday","heading":"Bourbon Bash Mondays","rate":"$5","ids":["black-magic-lemonade"]}
+  ],
+  "display": "Exact section cards only; direct service briefs show separately dated program prices alongside existing service-window notes and source link. No catalog, pairing, service membership, recipe, route or storage edits."
+}

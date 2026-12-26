@@ -6,7 +6,7 @@ import { partitionSources, accessStatusLabel, reviewStatusLabel, getIndependentT
 import { FILTER_DEFAULTS, readRoute, routeUrl, profileUrl, comparisonUrl, resolveDishRoute } from './route.js';
 import {
   FAMILY_ORDER,
-  BEVERAGE_MENU_SECTIONS, BEVERAGE_SERVICE_WINDOWS, HAPPY_HOUR_RATE_REFERENCE, BOURBON_BASH_GROUP_NOTE, DAILY_BEVERAGE_SPECIAL_CHECKED_AT, beverageMenuSectionFamily, beverageMenuSectionServiceCheckedAt, beverageMenuSectionCheckedAt, getBeverageMenuSections, getBeverageProgramContext,
+  BEVERAGE_MENU_SECTIONS, BEVERAGE_SERVICE_WINDOWS, HAPPY_HOUR_RATE_REFERENCE, getPublishedCocktailProgramRate, BOURBON_BASH_GROUP_NOTE, DAILY_BEVERAGE_SPECIAL_CHECKED_AT, beverageMenuSectionFamily, beverageMenuSectionServiceCheckedAt, beverageMenuSectionCheckedAt, getBeverageMenuSections, getBeverageProgramContext,
   DEFAULT_SORT,
   FLAVOR_FILTERS,
   flavorMatchNotes,
@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 540;
+const APP_REVISION = 545;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -3428,6 +3428,7 @@ function cardMarkup(entry, index) {
   const tags = cardTags(entry).slice(0, 2);
   const saved = state.favorites.has(entry.id);
   const subtitle = [entry.subtype || entry.varietal, entry.producer].filter(Boolean).join(' · ');
+  const programRate=getPublishedCocktailProgramRate(entry,state.menuSection);
   return `
     <article class="catalog-card" data-card-id="${escapeAttribute(entry.id)}" style="--card-order:${index % 8}">
       <div class="catalog-card__edge" aria-hidden="true"></div>
@@ -3439,6 +3440,7 @@ function cardMarkup(entry, index) {
         <p class="catalog-card__family">${escapeHtml(entry.family)}</p>
         <h2><button class="card-open" data-drink-id="${escapeAttribute(entry.id)}" aria-label="Open ${escapeAttribute(entry.name)}">${escapeHtml(entry.name)}</button></h2>
         ${subtitle ? `<p class="catalog-card__meta">${escapeHtml(subtitle)}</p>` : ''}
+        ${programRate?`<p class="card-program-rate">Published ${escapeHtml(programRate.program)}: ${escapeHtml(programRate.rate)} · ${escapeHtml(programRate.scope)} · checked ${escapeHtml(programRate.checkedAt)}; confirm current price.</p>`:''}
         ${state.trainingOnly ? trainingCardMarkup(entry) : state.ingredientsOnly ? ingredientCardMarkup(entry) : state.tastingOnly ? tastingCardMarkup(entry) : `<p class="catalog-card__preview">${flavorPreviewMarkup(entry)}</p>${entry._previewScope?previewReferenceMarkup(entry):''}${searchContextMarkup(entry)}`}
         ${flavorCardMarkup(entry)}
         ${pairingCardMarkup(entry)}
@@ -5182,7 +5184,10 @@ function beverageMenuSectionMarkup(entry) {
   return `<div id="profileMenuSections" class="service-menu-sections">
     ${sections.length?`<p class="service-scope"><strong>${studyRound?'Menu sections':'Browse menu sections'}:</strong>${studyRound?' '+sections.map(id=>escapeHtml(BEVERAGE_MENU_SECTIONS[id])).join(' · '):''}</p>
     ${studyRound?'':`<div class="menu-section-browse" aria-label="Browse documented ${entry.family==='Wine'?'wine specials':'cocktail menu sections'}">${sections.map(id=>`<button type="button" class="text-button menu-section-link" data-action="browse-menu-section" data-section="${id}" aria-label="Browse ${escapeAttribute(BEVERAGE_MENU_SECTIONS[id])} menu section">${escapeHtml(BEVERAGE_MENU_SECTIONS[id])} ↗</button>`).join('')}</div>`}`:''}
-    ${sections.filter(id=>BEVERAGE_SERVICE_WINDOWS[id]).map(id=>`<p class="service-scope">${escapeHtml(BEVERAGE_SERVICE_WINDOWS[id])} Checked ${beverageMenuSectionServiceCheckedAt(id)}; confirm current service.</p>`).join('')}
+    ${sections.filter(id=>BEVERAGE_SERVICE_WINDOWS[id]).map(id=>{
+      const rate=getPublishedCocktailProgramRate(entry,id);
+      return `<p class="service-scope">${escapeHtml(BEVERAGE_SERVICE_WINDOWS[id])} Checked ${beverageMenuSectionServiceCheckedAt(id)}; confirm current service.${rate?` <span class="profile-program-rate">${escapeHtml(rate.rate)} · Published price listed under ${escapeHtml(rate.heading)} (checked ${escapeHtml(rate.checkedAt)}); confirm current price and eligibility.</span>`:''}</p>`;
+    }).join('')}
     ${context.map(note=>`<p class="service-scope"><strong>${escapeHtml(note.label)}:</strong> ${escapeHtml(note.detail)} Checked ${escapeHtml(note.checkedAt)}.</p>`).join('')}
     <div class="menu-section-evidence"><p class="service-scope">Checked ${dates.map(escapeHtml).join(' · ')}; not confirmation of stock or current service.</p>
       <a class="training-source-link" href="https://voodoobayou.com/menu/" target="_blank" rel="noopener noreferrer" aria-label="Venue menu section reference (opens in new tab)">Venue menu ↗</a>
