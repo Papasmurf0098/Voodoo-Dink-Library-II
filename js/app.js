@@ -53,7 +53,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 751;
+const APP_REVISION = 756;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -3431,20 +3431,51 @@ function pairingPrimaryPreviewScope(){
     state.ingredientsOnly?'Primary profile · not the matched ingredient list':
     state.tastingOnly?'Primary profile · not the matched tasting-note excerpt':'';
 }
-function pairingPrimaryScopeMarkup(){
+// When the selection already shows its exact corpus evidence, the primary
+// palate is secondary context. Keep its full wording available, without
+// putting that second long tasting block in front of the pairing reasons.
+function pairingPrimaryPreviewMarkup(entry,flavorClass){
   const scope=pairingPrimaryPreviewScope();
-  return scope?`<p class="table-pairing-preview-scope">${escapeHtml(scope)}</p>`:'';
+  const preview=`<p class="${flavorClass}">${flavorPreviewMarkup(entry)}</p>${entry._previewScope?previewReferenceMarkup(entry):''}`;
+  return scope?`<details class="pairing-primary-preview"><summary class="table-pairing-preview-scope" aria-label="${escapeAttribute(entry.name+' · '+scope)}">${escapeHtml(scope)}</summary>${preview}</details>`:preview;
+}
+// Restore transient disclosure state only for an identical rendered card
+// (including both dish identities, exact evidence, cautions and reasons).
+// No persistence or cross-selection guessing. A changed/removed card
+// returns summary focus to the surrounding selection control.
+function replacePairingCards(deck,markup,fallback,keep=true){
+  const focused=document.activeElement;
+  const prior=new Map();
+  const key=detail=>{
+    const card=detail.closest('article').cloneNode(true);
+    card.querySelector('.pairing-primary-preview').removeAttribute('open');
+    return card.outerHTML;
+  };
+  const wasSummary=deck.contains(focused)&&focused.matches('.pairing-primary-preview > summary');
+  if(keep)for(const detail of deck.querySelectorAll('.pairing-primary-preview')){
+    const hadFocus=detail.querySelector('summary')===focused;
+    if(detail.open||hadFocus)prior.set(key(detail),{open:detail.open,hadFocus});
+  }
+  deck.innerHTML=markup;
+  let restored=false;
+  if(prior.size)for(const detail of deck.querySelectorAll('.pairing-primary-preview')){
+    const previous=prior.get(key(detail));
+    if(!previous)continue;
+    detail.open=previous.open;
+    if(previous.hadFocus){detail.querySelector('summary').focus({preventScroll:true});restored=true;}
+  }
+  if(wasSummary&&!restored)fallback.focus({preventScroll:true});
 }
 // The same exact source/field excerpts as the library selection. Do not
 // infer a tasting claim from a broad-text hit or substitute a primary note
 // for a separately dated sample. Ordinary unfiltered cards stay compact.
 function pairingSelectionEvidenceMarkup(entry){
-  const source=state.trainingOnly?trainingCardMarkup(entry):state.ingredientsOnly?ingredientCardMarkup(entry):state.tastingOnly?tastingCardMarkup(entry):searchContextMarkup(entry);
+  const source=state.trainingOnly?trainingCardMarkup(entry):state.ingredientsOnly?ingredientCardMarkup(entry):state.tastingOnly?tastingCardMarkup(entry,{pairing:true}):searchContextMarkup(entry);
   const flavor=flavorCardMarkup(entry);
   return source||flavor?`<div class="pairing-selection-evidence">${source}${flavor}</div>`:'';
 }
 function tablePairingQuickReadMarkup(entry){
-  return `<div class="table-pairing-quick-read">${pairingSelectionEvidenceMarkup(entry)}${pairingPrimaryScopeMarkup()}<p class="table-pairing-flavor">${flavorPreviewMarkup(entry)}</p>${entry._previewScope?previewReferenceMarkup(entry):''}<p class="table-pairing-strength"><strong>${escapeHtml(formatStrength(entry.strength)||'Not published')}</strong> · ${escapeHtml(selectionStrengthLabel(entry))}${strengthConflictBadge(entry)}</p></div>`;
+  return `<div class="table-pairing-quick-read">${pairingSelectionEvidenceMarkup(entry)}${pairingPrimaryPreviewMarkup(entry,'table-pairing-flavor')}<p class="table-pairing-strength"><strong>${escapeHtml(formatStrength(entry.strength)||'Not published')}</strong> · ${escapeHtml(selectionStrengthLabel(entry))}${strengthConflictBadge(entry)}</p></div>`;
 }
 function tablePairingCardMarkup(entry,first,second,primary,secondary){
   const pairs=[first,second];
@@ -3635,7 +3666,15 @@ function renderTablePairing(results){
   const visible=details.open&&!details.hidden?matches.slice(0,tablePairing.visible):[];
   const focused=document.activeElement,activeId=deck.contains(focused)?focused.dataset.drinkId:null;
   const markup=visible.map(({entry,first,second:pair})=>tablePairingCardMarkup(entry,first,pair,primary,second)).join('');
-  if(markup!==renderedTablePairingMarkup){deck.innerHTML=markup;renderedTablePairingMarkup=markup;}
+  if(markup!==renderedTablePairingMarkup){
+    // Only append when every previously rendered card is byte-for-byte the
+    // same. Preserve native disclosures and focus on progressive expansion;
+    // changed dishes/criteria still replace the old selection.
+    if(renderedTablePairingMarkup&&markup.startsWith(renderedTablePairingMarkup)){
+      deck.insertAdjacentHTML('beforeend',markup.slice(renderedTablePairingMarkup.length));
+    }else replacePairingCards(deck,markup,select);
+    renderedTablePairingMarkup=markup;
+  }
   deck.hidden=visible.length===0;
   updateTableResultsNavigation(primary.id,second?.id,visible.length?matches.length:0);
   more.hidden=visible.length===0||visible.length>=matches.length;
@@ -3654,7 +3693,8 @@ function renderDishExamples(results) {
   const available = picks.length>=3;
   details.dataset.hasExamples = String(available);
   details.hidden = !available || Boolean(studyRound);
-  if (renderedDishExamplesId !== state.dish || !available) details.open = false;
+  const sameDish=renderedDishExamplesId===state.dish;
+  if (!sameDish || !available) details.open = false;
   renderedDishExamplesId = state.dish;
   const summary = details.querySelector('summary');
   const headline = `Browse ${picks.length} reviewed examples`;
@@ -3662,14 +3702,14 @@ function renderDishExamples(results) {
   const markup = available ? picks.map(({entry,pair,style})=>`<article class="dish-example">
     <small>${escapeHtml(style)} · ${escapeHtml(entry.category)}</small>
     <h3><button class="dish-example-open" data-drink-id="${escapeAttribute(entry.id)}">${escapeHtml(entry.name)}</button></h3>
-    ${pairingSelectionEvidenceMarkup(entry)}${pairingPrimaryScopeMarkup()}
+    ${pairingSelectionEvidenceMarkup(entry)}
     ${activeExactStrengthQuery()?.valid?`<p class="dish-example-strength table-pairing-strength"><strong>${escapeHtml(formatStrength(entry.strength)||'Not published')}</strong> · ${escapeHtml(selectionStrengthLabel(entry))}${strengthConflictBadge(entry)}</p>`:''}
-    <p class="dish-example-flavor">${flavorPreviewMarkup(entry)}</p>${entry._previewScope?previewReferenceMarkup(entry):''}
+    ${pairingPrimaryPreviewMarkup(entry,'dish-example-flavor')}
     <p>${escapeHtml(pair.reason)}</p>
     ${pairingGuidance(entry,pair).map(caution=>`<p class="dish-example-caution">${escapeHtml(caution)}</p>`).join('')}
   </article>`).join('') : '';
-  if (renderedDishExamplesMarkup !== markup) { renderedDishExamplesMarkup=markup; deck.innerHTML=markup; }
-  if (hadFocus && (!focused.isConnected || details.hidden)) {
+  if (renderedDishExamplesMarkup !== markup) { renderedDishExamplesMarkup=markup; replacePairingCards(deck,markup,details.hidden?elements.resultCount:summary,sameDish); }
+  if (hadFocus && (details.hidden || (!focused.isConnected && !deck.contains(document.activeElement)))) {
     const next = !details.hidden && details.open && [...deck.querySelectorAll('[data-drink-id]')].find(el=>el.dataset.drinkId===activeId);
     (next || (!details.hidden ? summary : elements.resultCount)).focus({preventScroll:true});
   }
@@ -3713,14 +3753,19 @@ function ingredientCardMarkup(entry) {
   </div>`;
 }
 
-function tastingCardMarkup(entry) {
+function tastingCardMarkup(entry,{pairing=false}={}) {
   const rows=tastingMatchLines(entry,state.query,state.tastingStage);
   const visible=rows.slice(0,4);
   const context=tastingEvidenceContext(entry);
   const additional=additionalTastingSelected()?getIndependentTastingReference(entry):null;
+  // During service, read the matched palate first, but explicitly warn
+  // before it that this separate sample is not the venue's bottle.
+  const brief=Boolean(pairing&&additional);
+  const sample=additional?escapeHtml(additional.sourceName+' · '+additional.dateLabel):'';
   return `<div class="card-training-match card-tasting-match"><strong>${additional?'Additional tasting reference':normalizeText(state.query)?'Matching tasting notes':'Recorded tasting notes'}</strong>
-    <small>${additional?escapeHtml(additional.sourceName+' · '+additional.dateLabel+' · Not confirmation of venue taste.'):escapeHtml(context?.label||'Reference tasting')+(context?.scope?' · '+escapeHtml(context.scope):'')}</small>
+    ${brief?'<small class="pairing-match-caution">Not confirmation of venue taste.</small>':`<small>${additional?sample+' · Not confirmation of venue taste.':escapeHtml(context?.label||'Reference tasting')+(context?.scope?' · '+escapeHtml(context.scope):'')}</small>`}
     <ul>${visible.map(({field,line})=>`<li><b>${escapeHtml(field)}:</b> ${escapeHtml(line)}</li>`).join('')}</ul>
+    ${brief?`<small class="pairing-match-sample">${sample}</small>`:''}
     ${rows.length>visible.length?`<small>${rows.length-visible.length} more matching notes; open profile for the full tasting.</small>`:''}
   </div>`;
 }
