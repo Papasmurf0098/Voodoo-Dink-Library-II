@@ -26,8 +26,15 @@ test('five new exact independent references preserve chilled panel and edition s
  assert.match(getIndependentTastingReference(byId('patron-silver')).rows[0].line,/velvety/i);
  assert.match(getIndependentTastingReference(byId('svedka-vodka')).rows[0].line,/full body/i);
  assert.match(getIndependentTastingReference(byId('ketel-one-vodka')).rows[1].line,/long.*harsh/i);
- assert.equal(getIndependentTastingReference(byId('elit-vodka-by-stoli')),null,'Stoli panel not applied to elit');
- assert.equal(getIndependentTastingReference(byId('belvedere-organic-vodka')),null,'unspecified Belvedere panel not applied to Organic');
+ // These now have separately identified exact reviews, never the ambiguous Bon Appétit panel.
+ const elit=byId('elit-vodka-by-stoli'),belvedere=byId('belvedere-organic-vodka');
+ const elitReference=getIndependentTastingReference(elit),belvedereReference=getIndependentTastingReference(belvedere);
+ assert.equal(elitReference.sourceName,'Joseph V. Micallef / Forbes','Stoli panel not applied to elit');
+ assert.match(elitReference.dateLabel,/March 28, 2026.*author.s own/);
+ assert.equal(getIndependentTastingReference({...elit,name:'Stolichnaya Premium Vodka'}),null);
+ assert.equal(belvedereReference.sourceUrl,'https://iwsc.net/results/detail/163841/organic-vodka','unspecified Belvedere panel not applied to Organic');
+ assert.match(belvedereReference.dateLabel,/2025 IWSC.*Belvedere Organic Vodka/);
+ assert.equal(getIndependentTastingReference({...belvedere,name:'Belvedere 10 Organic Vodka'}),null);
  assert.match(byId('patron-silver').tasting.body,/not separately established/i);
  assert.match(byId('few-straight-bourbon').tasting.body,/not separately described/i);
  const normalized=normalizeCatalog({entries:es}),grey=normalized.find(x=>x.id==='grey-goose-vodka');

@@ -14,7 +14,8 @@ test('additional reference search is an explicit corpus with exact identity, not
  assert.equal(refs.length,EXPECTED_REFERENCE_TOTAL);
  assert.deepEqual(filterCatalog(entries,base).map(e=>e.id),refs.map(e=>e.id));
  assert.deepEqual(filterCatalog(entries,{...base,query:'chicory'}).map(e=>e.id).sort(),['appleton-estate-12-year-old-rare-casks','cynar-70-proof']);
- assert.deepEqual(filterCatalog(entries,{...base,query:'lemon oil'}).map(e=>e.id),['teremana-blanco']);
+ assert.deepEqual(filterCatalog(entries,{...base,query:'lemon oil'}).map(e=>e.id).sort(),['skyy-vodka','teremana-blanco']);
+ assert.match(tastingMatchLines(entries.find(e=>e.id==='skyy-vodka'),'lemon oil','Additional aroma')[0].line,/lemon peel/i);
  assert.deepEqual(filterCatalog(entries,{...base,query:'2024'}),[]); // date and source names never become tasting tokens
  assert.deepEqual(filterCatalog(entries,{...base,query:'Drinkhacker'}),[]);
  const rows=tastingMatchLines(refs.find(e=>e.id==='appleton-estate-12-year-old-rare-casks'),'chicory','Additional references');

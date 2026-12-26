@@ -38,7 +38,13 @@ test('scope does not appear for primary tasting; explicit stage plus dish filter
   ui.click(dish);assert.equal(ui.$(scope).getAttribute('aria-pressed'),'true');assert.equal(ui.$(dish).getAttribute('aria-pressed'),'true');
   const eggs=expectedDishFinishIds('eggs','ketel-one-vodka');assert.ok(ui.$(scope).textContent.includes('Additional finish ('+eggs.length+')'));
   assert.match(ui.$('#compareStatus').textContent,new RegExp(eggs.length+'.*Deviled Eggs.*Additional finish','i'));
-  assert.equal(ui.$('#compareResults').children.length,eggs.length);for(const id of eggs)assert.ok(ui.$(choice(id)));
+  // The expanded exact corpus now exceeds one bounded comparison page.
+  const initial=[...ui.$('#compareResults').querySelectorAll('[data-compare-id]')].map(e=>e.dataset.compareId);
+  assert.equal(initial.length,8);assert.ok(initial.every(id=>eggs.includes(id)));
+  ui.click('[data-action="compare-more"]');
+  assert.equal(ui.$('#compareResults').children.length,eggs.length);
+  for(const id of eggs)assert.ok(ui.$(choice(id)));
+  assert.deepEqual([...ui.$('#compareResults').querySelectorAll('[data-compare-id]')].slice(0,8).map(e=>e.dataset.compareId),initial);
   ui.click(scope);assert.equal(ui.$(dish).getAttribute('aria-pressed'),'true');
   assert.match(ui.$('#compareStatus').textContent,/of 19 reviewed suggestions/i);
   query(ui,'grey goose');assert.ok(ui.$(choice('grey-goose-vodka')));
