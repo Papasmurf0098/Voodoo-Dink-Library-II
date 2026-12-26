@@ -1151,3 +1151,10 @@ body { background-color: var(--obsidian); }
 
 .regular-price-scan-toggle { min-height:44px; max-width:100%; white-space:normal; overflow-wrap:anywhere; }
 .regular-price-scan-toggle[hidden] { display:none; }
+
+/* Bounded dish lookup within existing long profile pairing lists. */
+.profile-pairing-navigation { display: grid; gap: .375rem; min-width: 0; margin: .75rem 0; align-items: start; }
+.profile-pairing-navigation label { font-weight: 600; overflow-wrap: anywhere; }
+.profile-pairing-navigation select { width: 100%; max-width: 100%; min-width: 0; min-height: 44px; font: inherit; }
+.profile-pairing-navigation small { overflow-wrap: anywhere; line-height: 1.4; }
+.profile-pairing-navigation button { justify-self: start; max-width: 100%; min-height: 44px; white-space: normal; overflow-wrap: anywhere; }
