@@ -3351,6 +3351,144 @@ const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
         "line": "Warming, fairly long close with dark walnuts, roasted pineapple, toasted honey-wheat bread and nougat."
       }
     ]
+  },
+  "old-rip-van-winkle-10-year": {
+    "family": "Whiskey",
+    "name": "Old Rip Van Winkle 10 Year",
+    "sampleYear": null,
+    "dateLabel": "November 22, 2018 published comparison · 2018 release; bottle sealed before sampling; tasting day and proof unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Eric Hasman / Breaking Bourbon",
+    "sourceUrl": "https://breakingbourbon.com/article/tasting-pappy-does-it-live-up-to-the-hype",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Nutmeg and tobacco edge against scorched caramel."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Soft caramel and butterscotch with gingerbread spice."
+      },
+      {
+        "stage": "Finish",
+        "line": "Very dry, oak-heavy and hot."
+      }
+    ]
+  },
+  "van-winkle-special-reserve-12-year-lot-b": {
+    "family": "Whiskey",
+    "name": "Van Winkle Special Reserve 12 Year Lot B",
+    "sampleYear": null,
+    "dateLabel": "November 22, 2018 published comparison · 2013 release; open bottle, under one-third full; tasting day and proof unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Eric Hasman / Breaking Bourbon",
+    "sourceUrl": "https://breakingbourbon.com/article/tasting-pappy-does-it-live-up-to-the-hype",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Sweet apricot-led fruit, cherry, peach and subdued oak."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Apple and stone fruit with vanilla and restrained wood."
+      },
+      {
+        "stage": "Finish",
+        "line": "Cherries linger with oak."
+      }
+    ]
+  },
+  "van-winkle-family-reserve-rye-13-year": {
+    "family": "Whiskey",
+    "name": "Van Winkle Family Reserve Rye 13 Year",
+    "sampleYear": null,
+    "dateLabel": "November 22, 2018 published comparison · 2014 release; open bottle, over two-thirds full; tasting day and proof unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Eric Hasman / Breaking Bourbon",
+    "sourceUrl": "https://breakingbourbon.com/article/tasting-pappy-does-it-live-up-to-the-hype",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Gentle black pepper and cinnamon balanced by caramel and vanilla."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Caramel sweetness, vanilla, fresh wood and cinnamon."
+      },
+      {
+        "stage": "Finish",
+        "line": "Buttery toffee, wood, gentle spice and fruit nuance."
+      }
+    ]
+  },
+  "pappy-van-winkle-family-reserve-15-year": {
+    "family": "Whiskey",
+    "name": "Pappy Van Winkle Family Reserve 15 Year",
+    "sampleYear": null,
+    "dateLabel": "November 22, 2018 published comparison · 2014 release; open bottle, over two-thirds full; tasting day and proof unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Eric Hasman / Breaking Bourbon",
+    "sourceUrl": "https://breakingbourbon.com/article/tasting-pappy-does-it-live-up-to-the-hype",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Cherry sweetness meets leather, cinnamon and vanilla; buttery, oily texture after several sips."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Cedar with blueberry, cherry, a honey nuance and restrained oak."
+      },
+      {
+        "stage": "Finish",
+        "line": "Wood and caramel linger, alongside cloves and wheat."
+      }
+    ]
+  },
+  "pappy-van-winkle-family-reserve-20-year": {
+    "family": "Whiskey",
+    "name": "Pappy Van Winkle Family Reserve 20 Year",
+    "sampleYear": null,
+    "dateLabel": "November 22, 2018 published comparison · 2016 release; open bottle, just over half full; tasting day and proof unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Eric Hasman / Breaking Bourbon",
+    "sourceUrl": "https://breakingbourbon.com/article/tasting-pappy-does-it-live-up-to-the-hype",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Fruit-punch-like cherry, cinnamon warmth and buttery texture."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Maple, raisins, cherry and vanilla over oak."
+      },
+      {
+        "stage": "Finish",
+        "line": "Some dryness, with vanilla, spice and oak."
+      }
+    ]
+  },
+  "pappy-van-winkle-family-reserve-23-year": {
+    "family": "Whiskey",
+    "name": "Pappy Van Winkle Family Reserve 23 Year",
+    "sampleYear": null,
+    "dateLabel": "November 22, 2018 published comparison · 2016 release; open bottle, half full; tasting day and proof unstated",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Eric Hasman / Breaking Bourbon",
+    "sourceUrl": "https://breakingbourbon.com/article/tasting-pappy-does-it-live-up-to-the-hype",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Candy corn sweetness alongside cherry, vanilla and prominent oak."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Sweet almond and cherry over caramel and gentler wood."
+      },
+      {
+        "stage": "Finish",
+        "line": "A dry-leaning close with walnut, oak and dark raspberry."
+      }
+    ]
   }
 });
 export function getIndependentTastingReference(entry) {

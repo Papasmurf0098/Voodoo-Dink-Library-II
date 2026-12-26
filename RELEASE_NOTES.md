@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate691–695:** six historical Van Winkle references from a 2018 comparative tasting, exact separate release years and open-bottle contexts; no primary flavor, strength, price or menu changes. 201→207 supplemental references.
+
 **Candidate686–690:** compact long comparison pairing rosters, exact service scope in comparison, bounded per-column disclosure/reload recovery and focus during delayed menu repair. No catalog or storage changes.
 
 **Verified681–685:** explicit in-app Return to dish for the broad non-alcoholic evidence-gap detour, exact prior same-tab history preserved and no return shown for unrelated/shared/modified selections.
