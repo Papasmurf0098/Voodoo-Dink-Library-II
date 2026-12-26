@@ -92,7 +92,8 @@ test('ordinary dish selection keeps the disclosure collapsed, and stale program 
   field.value='oysters-rockefeller';field.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
   ui.click('#dishLookupResults [data-dish="oysters-rockefeller"]');
   assert.equal(ui.$('#selectedDish .dish-service-evidence').open,false);
-  assert.equal(ui.win.document.activeElement,ui.$('#dishSelect'));
+  assert.equal(ui.win.document.activeElement,ui.$('#selectedDishTitle'));
+    assert.equal(ui.$('#selectedDishTitle').textContent,'Oysters Rockefeller');
  }finally{ui.close();}
 });
 test('finder advertises named special lookup before opening it and explains its scope',async()=>{

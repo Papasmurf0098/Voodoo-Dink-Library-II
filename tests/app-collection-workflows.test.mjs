@@ -477,7 +477,8 @@ test('dish lookup finds menu components and exact service context, then preserve
     assert.equal(new URL(ui.win.location.href).searchParams.get('family'),'Wine');
     assert.equal(new URL(ui.win.location.href).searchParams.get('flavor'),'Citrus');
     assert.match(ui.$('#selectedDish').textContent,/5 reviewed.*full library/i);
-    assert.equal(ui.win.document.activeElement,ui.$('#dishSelect'));
+    assert.equal(ui.win.document.activeElement,ui.$('#selectedDishTitle'));
+    assert.equal(ui.$('#selectedDishTitle').textContent,'Crabcake Benedict');
   }finally{ui.close();}
 });
 
