@@ -656,7 +656,7 @@ body { background-color: var(--obsidian); }
 @media (max-width: 540px) { .service-brief-grid { grid-template-columns: minmax(0,1fr); gap: 8px; } }
 
 /* Optional practice replaces, rather than duplicates, the result deck. */
-.study-panel[hidden], #catalogDeck[hidden], #loadMoreWrap[hidden], [data-action="study-start"][hidden], [data-action="study-start-build"][hidden], [data-action="study-start-pairing"][hidden] { display: none; }
+.study-panel[hidden], #catalogDeck[hidden], #loadMoreWrap[hidden], [data-action="study-start"][hidden], [data-action="study-start-build"][hidden], [data-action="study-start-build-field"][hidden], [data-action="study-start-pairing"][hidden] { display: none; }
 .study-panel { min-width: 0; overflow-wrap: anywhere; padding: clamp(14px, 3vw, 22px); border: 1px solid var(--glass-line); border-radius: 18px; background: var(--surface); margin-bottom: 17px; }
 .study-heading, .study-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .study-heading { justify-content: space-between; }
@@ -667,7 +667,7 @@ body { background-color: var(--obsidian); }
 #studyProgress { color: var(--muted); }
 .study-answer { border-top: 1px solid var(--line); margin-top: 1rem; padding: 1rem 0; }
 .study-actions { margin-top: 1rem; }
-.study-panel button, [data-action="study-start"], [data-action="study-start-build"], [data-action="study-start-pairing"] { min-height: 44px; }
+.study-panel button, [data-action="study-start"], [data-action="study-start-build"], [data-action="study-start-build-field"], [data-action="study-start-pairing"] { min-height: 44px; }
 
 /* Dish-focused results replace generic pairing previews with the exact match. */
 .catalog-card__pairing--selected { border-top: 1px solid var(--line); padding-top: 12px; margin: 12px 0 16px; overflow-wrap: anywhere; }
