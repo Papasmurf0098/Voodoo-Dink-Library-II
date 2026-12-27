@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1181;
+const APP_REVISION = 1182;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -9389,7 +9389,7 @@ function oneSidedComparisonChoice(query,intent,delimiters,join){
   if(matches.length!==1)return null;
   const {anchor,words,anchorFirst}=matches[0];
   if(filterCatalog([anchor],{...state,query:''}).length!==1)return null;
-  return {words,historical:false,eligible:entry=>entry.id!==anchor.id,label:'recorded '+intent.kind+' comparison · '+anchor.name+' is fixed.',
+  return {words,historical:false,eligible:entry=>entry.id!==anchor.id,label:intent.compactScope?intent.compactScope+' · '+anchor.name+' fixed.':'recorded '+intent.kind+' comparison · '+anchor.name+' is fixed.',
     question:name=>intent.prefix+(anchorFirst?anchor.name+join+name:name+join+anchor.name)+(intent.suffix||'')+'?'};
 }
 function numericComparisonChoiceIntent(query){
@@ -9483,7 +9483,7 @@ function namedDishComparisonIntent(query){
   if(state.foodUnavailable||normalizeText(query).startsWith('study '))return null;
   const parts=namedDishPairingParts(query);if(parts.length!==1)return null;
   const {pair,dish}=parts[0];
-  return {words:pair,kind:'pairing with '+dish.name,prefix:'Compare pairings for ',suffix:' with '+dish.name};
+  return {words:pair,kind:'pairing with '+dish.name,compactScope:'editorial pairing: '+dish.name,prefix:'Compare pairings for ',suffix:' with '+dish.name};
 }
 function dishComparisonChoiceIntent(query){
   const choice=oneSidedComparisonChoice(query,namedDishComparisonIntent(query),/ (?:and|vs|versus) /g,' and ');
@@ -9509,7 +9509,7 @@ function isOriginalComparison(unit){return unit==='build-compare'||Boolean(origi
 function namedComponentComparisonIntent(query){
   const text=normalizeText(query),match=/^do (?:both )?(.+) list (.+)$/.exec(text);
   if(!match||!positiveReferenceTerms(match[2]))return null;
-  return {words:match[1],componentWords:match[2],kind:'wording “'+match[2]+'”; not allergen verification',prefix:'Do ',suffix:' list '+match[2]};
+  return {words:match[1],componentWords:match[2],kind:'wording “'+match[2]+'”; not allergen verification',compactScope:'recorded wording “'+match[2]+'”; not allergen verification',prefix:'Do ',suffix:' list '+match[2]};
 }
 function exactNamedComponentComparison(query){
   const intent=namedComponentComparisonIntent(query);
@@ -10127,7 +10127,7 @@ function twoPartialComparisonOptions(query){
   if(!matches.length||matches.length>8)return null;
   const question=name=>intent.prefix+name+(numeric?' or ':' and ')+right+(intent.suffix||'')+'?';
   const entries=filterCatalog(matches,{...state,query:''}).filter(entry=>availabilityNameChoices(question(entry.name)).length>0).sort((a,b)=>a.name.localeCompare(b.name));
-  return entries.length?{entries,question,label:'Choose the first exact name · '+intent.kind+' comparison · then choose the second; no comparison yet.'}:null;
+  return entries.length?{entries,question,label:'Choose the first exact name · '+(intent.compactScope||intent.kind+' comparison')+' · then choose the second; no comparison yet.'}:null;
 }
 function renderComparisonFirstNameChoices(){
   const group=document.querySelector('#comparisonFirstNameChoices'),list=document.querySelector('#comparisonFirstNameButtons'),options=twoPartialComparisonOptions(state.query),active=group.contains(document.activeElement);

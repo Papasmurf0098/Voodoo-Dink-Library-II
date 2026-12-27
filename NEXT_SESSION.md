@@ -74,17 +74,19 @@ Main 0ec962274db03360d3d19f6c4d2ce58d5befe7b4; 2,291/zone,442 paths; scope QA ar
 ## Verified 1166 (PR300)
 Main 3b223a666778f379eedc8f11abe0d98b3d7b25e7; 2,314/zone,448 paths. [Exact archive and QA](NEXT_SESSION_HISTORY_through-1166.md).
 
+## Candidate 1182 — compact exact wording and dish scope labels; preserve accessibility names and evidence.
+
 ## Candidate 1181 — two general Compare guide examples and four fixed v29 public QA routes.
 
-## Candidate 1180 — explicit general short-name Compare reuses guarded one/two choices, waits for roster and keeps scoped differences.
+## Candidate 1180 — general short-name Compare with guarded choices.
 
-## Candidate 1179 — ordinary Compare exposes scoped price and reference point differences; no stale named-query rank.
+## Candidate 1179 — ordinary Compare scoped differences.
 
 ## Candidate 1178 — diff guide, fixture v28; old indices unchanged.
 
-## Candidate 1177 — exact reference-only proof/ABV point differences, scope in source row, no serving inference.
+## Candidate 1177 — reference-only proof/ABV differences.
 
-## Candidate 1176 — exact price difference in matched regular placements only, spoken more/less and mixed scopes.
+## Candidate 1176 — same-placement regular price differences.
 
 ## Candidate 1175 — archive verified 1166 with measured QA. [Manifest](audits/docs-archive-through-1166.json).
 
