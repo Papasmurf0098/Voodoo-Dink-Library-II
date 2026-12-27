@@ -1,0 +1,13 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {mount,until,root} from './app-fixture.mjs';import {readFileSync} from 'node:fs';import {normalizeCatalog} from '../js/catalog.js';import {getIndependentTastingReference} from '../js/provenance.js';
+const entries=normalizeCatalog(JSON.parse(readFileSync(new URL('data/drinks.json',root),'utf8')));
+function submit(u,q){const f=u.$('#searchInput');f.value=q;f.dispatchEvent(new u.win.Event('input',{bubbles:true}));u.$('#librarySearch').dispatchEvent(new u.win.Event('submit',{bubbles:true,cancelable:true}));return u.$('#drinkQuestionJump');}
+test('named independent preview keeps exact dated sample scope and requested note without repeating source publisher; full review retains citation and other rows',async()=>{
+ const u=await mount();try{let b=submit(u,'Compare independent finish of Monkey Shoulder and The Glenlivet 12 Year');
+ assert.match(b.textContent,/not confirmed venue bottles/i);let old='Independent finish comparison · separate samples, not confirmed venue bottles';
+ for(const id of ['monkey-shoulder','the-glenlivet-12-year']){const e=entries.find(e=>e.id===id),ref=getIndependentTastingReference(e),note=ref.rows.find(x=>x.stage==='Finish');assert.ok(b.textContent.includes(ref.dateLabel));assert.ok(b.textContent.includes(note.line));assert.ok(!b.textContent.includes(ref.sourceName));old+=' · '+e.name+' · '+ref.sourceName+' · '+ref.dateLabel+' · '+note.stage+': '+note.line;}
+ old+=' · read full independent review references';assert.ok(b.textContent.length<old.length-40);b.click();await until(()=>u.win.document.activeElement.id==='compareIndependentTastingTitle');const ref=u.$('#compareIndependentTasting');assert.equal(ref.querySelectorAll('a[href]').length,2);for(const id of ['monkey-shoulder','the-glenlivet-12-year']){const e=entries.find(e=>e.id===id),r=getIndependentTastingReference(e);assert.ok(ref.textContent.includes(r.sourceName));assert.ok(ref.textContent.includes(r.dateLabel));for(const row of r.rows)assert.ok(ref.textContent.includes(row.line));}
+ }finally{u.close();}
+});
+test('explicit absent review remains distinct; generic independent preview keeps sample and first two exact review notes',async()=>{
+ const u=await mount();try{const b=submit(u,'Compare independent tasting notes for Monkey Shoulder and Black Magic Lemonade');assert.match(b.textContent,/no additional independent tasting reference/i);const r=getIndependentTastingReference(entries.find(e=>e.id==='monkey-shoulder'));assert.ok(b.textContent.includes(r.dateLabel));for(const row of r.rows.slice(0,2))assert.ok(b.textContent.includes(row.line));assert.doesNotMatch(b.textContent,/blackberry · tart lemon/);}finally{u.close();}
+});

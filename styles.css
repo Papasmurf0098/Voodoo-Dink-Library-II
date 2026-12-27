@@ -1318,3 +1318,7 @@ body { background-color: var(--obsidian); }
 #compareComponentReference h5 { color: var(--green); font-size: .875rem; margin: 0 0 5px; overflow-wrap: anywhere; }
 #compareComponentReference .compare-columns > div { min-width: 0; overflow-wrap: anywhere; }
 #compareComponentReference .compare-ingredient-list { margin-bottom: 8px; }
+
+.search-question-subtopic { margin-block: .875rem; min-width: 0; max-width: 100%; }
+.search-question-subtopic h4 { font-size: .875rem; color: var(--green); margin: 0 0 6px; overflow-wrap: anywhere; scroll-margin-top: 16px; }
+.search-question-subtopic-nav { border-bottom: 1px solid var(--line); padding-bottom: 8px; }
