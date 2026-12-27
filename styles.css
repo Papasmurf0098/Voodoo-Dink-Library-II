@@ -1314,3 +1314,7 @@ body { background-color: var(--obsidian); }
   .library-stage { padding-inline: 8px; }
   .direct-answer { padding-inline: 7px; }
 }
+
+#compareComponentReference h5 { color: var(--green); font-size: .875rem; margin: 0 0 5px; overflow-wrap: anywhere; }
+#compareComponentReference .compare-columns > div { min-width: 0; overflow-wrap: anywhere; }
+#compareComponentReference .compare-ingredient-list { margin-bottom: 8px; }

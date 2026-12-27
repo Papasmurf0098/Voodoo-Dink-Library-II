@@ -4,15 +4,15 @@
 
 ## Current release
 
-Verified revision 1076: [PR284](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/284), 2,031 tests per zone, 350 exact paths. Chrome verified adjacent original source return and rapid close/reload. No physical phone/disconnect test.
+Verified revision 1082: [PR285](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/285), 2,042 tests per zone, 356 exact paths. Chrome verified named dish comparison and compact tasting preview; no physical phone/disconnect test.
 
 ## Quick guide
 
 - **Search:** names, prices, flavors, proof and exact questions (“How much does Gumbo Ya Ya cost?”, “Which cocktails contain lemon and orgeat?”). Small results preview names; zero two-group results offer separate counted groups and Back. Exact quoted words, separate primary/independent tasting and training. Jump to example topics; explicitly clear/restore one or two conflicting public filters. No allergen clearance.
 - **Refine:** family/category, dish, flavor, strength evidence, menu status/section, corpus (all, recorded ingredients, training, primary/independent tasting). Seven dated program/weekday shortcuts accept exact spoken cost questions; no eligibility/service proof. Regular prices keep units, promotions separate; named multiple-placement questions show uniquely shared placement amounts without an overall ranking.
-- **Profiles:** documented palate/expectation, pairings, strength/caveats; full stages/sources. Direct original-field comparison (ingredients, build/batch, ice/method or glass/garnish), direct price and reciprocal recorded/original ingredient jumps (next to a unique exact source match); modal source jumps protect fixed toolbar; original disclosure changes checkpoint before rapid reload. Saved label-check: blank checklist, not stock/proof.
+- **Profiles:** documented palate/expectation, pairings, strength/caveats; full stages/sources. Direct original-field comparison (ingredients, build/batch, ice/method or glass/garnish), direct price and reciprocal recorded/original ingredient jumps (next to a unique exact source match); modal source jumps protect fixed toolbar; original disclosure and individual field focus checkpoint before rapid reload. Saved label-check: blank checklist, not stock/proof.
 - **Food:** recorded components, service, regular rates/portions and dated specials. Named component examples lead with wording-only scope, distinguish notes/originals, highlight exact source lines and land on named dish wording; no absence/allergen inference. Kids/sides/ordering/allergen guides: sources only. One/two dishes offer shared/separate pairings and reasons. “Which beers under $8 pair with Frenchmen Fried Oysters?” keeps exact regular placements; clear/restore budget explicitly. Tiny results preview exact names/rates.
-- **Compare:** exact natural difference/compare-to questions; direct primary palate/aroma/body/finish and separately scoped independent review comparison, compact two-note tasting previews and recorded ingredient and named dish pairing previews (stored selected reference survives missing optional menu), identity, palate, strength, recipe/price placements, exact original-build comparisons with one-click separate available source when a page is missing. Highlighted outcomes keep qualifiers. Higher/lower ABV/proof lands on source; general comparison keeps overview. Cheaper/more expensive compares same regular placements only; no different units, venue bottle or serving-size claim.
+- **Compare:** exact natural difference/compare-to questions; direct primary palate/aroma/body/finish and separately scoped independent review comparison, compact two-note tasting previews and recorded ingredient and exact two-drink wording lookup, and named dish pairing previews (stored selected reference survives missing optional menu), identity, palate, strength, recipe/price placements, exact original-build comparisons with one-click separate available source when a page is missing. Highlighted outcomes keep qualifiers. Higher/lower ABV/proof lands on source; general comparison keeps overview. Cheaper/more expensive compares same regular placements only; no different units, venue bottle or serving-size claim.
 - **Study:** optional ten-card source-specific tasting, builds, ingredients, techniques, styles, food, price/strength. Pause/resume; no streaks/timers or silent checkpoint migration.
 - **Original training:** exact build lines/PDFs with measures, garnish, ice/method; historical/current recipes separate.
 - **Detailed workflows:** [Verified 999 guide and history](README_HISTORY_through-999.md), [research evidence](RESEARCH_AUDIT.md), [release notes](RELEASE_NOTES.md).
@@ -52,7 +52,6 @@ Core files:
 - `styles.css`, `sw.js`, `tests/`: responsive UI, offline release, regression tests.
 
 **Do not regenerate the active catalog from the legacy DOCX parser.** The input documents and prior values are preserved as provenance; the reviewed catalog is authoritative. Maintain stable IDs/links and exact synchronized catalog copies. Never fabricate tasting details or use a producer reference as venue-bottle verification.
-
 
 ## Development records
 
@@ -128,3 +127,5 @@ Archive 1041: [README](README_HISTORY_through-1041.md) · [NEXT_SESSION](NEXT_SE
 [Recovery](NEXT_SESSION_HISTORY_through-1071.md) · [Backlog](BACKLOG_HISTORY_through-1071.md) · [Metrics](METRICS_HISTORY_through-1071.md) · [Release](RELEASE_NOTES_HISTORY_through-1071.md).
 
 Verified 1076 archives: [README.md](README_HISTORY_through-1076.md) · [NEXT_SESSION.md](NEXT_SESSION_HISTORY_through-1076.md) · [BACKLOG.md](BACKLOG_HISTORY_through-1076.md) · [METRICS.md](METRICS_HISTORY_through-1076.md) · [RELEASE_NOTES.md](RELEASE_NOTES_HISTORY_through-1076.md) · [Manifest](audits/docs-archive-through-1076.json).
+
+Verified 1082 archives: [README.md](README_HISTORY_through-1082.md) · [NEXT_SESSION.md](NEXT_SESSION_HISTORY_through-1082.md) · [BACKLOG.md](BACKLOG_HISTORY_through-1082.md) · [METRICS.md](METRICS_HISTORY_through-1082.md) · [RELEASE_NOTES.md](RELEASE_NOTES_HISTORY_through-1082.md) · [Manifest](audits/docs-archive-through-1082.json).
