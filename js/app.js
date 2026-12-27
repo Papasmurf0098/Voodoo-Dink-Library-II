@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 858;
+const APP_REVISION = 859;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -1681,6 +1681,15 @@ function handleClick(event) {
       input.value=query;
       renderCompareResults(query);
       elements.profilePanel.querySelector('#compareStatus')?.focus({preventScroll:true});
+      checkpointComparisonPosition();
+    }
+  } else if (action === 'compare-source-scope') {
+    const results=elements.profilePanel.querySelector('#compareResults');
+    const input=elements.profilePanel.querySelector('#compareSearch');
+    if(results&&input&&actionTarget.isConnected&&!actionTarget.hidden&&!compareComposing.has(input)&&parseReferenceStrengthQuery(input.value)?.valid){
+      results.dataset.sourceScope=results.dataset.sourceScope==='1'?'':'1';
+      renderCompareResults(input.value);
+      if(actionTarget.hidden)input.focus({preventScroll:true});
       checkpointComparisonPosition();
     }
   } else if (action === 'compare-dish-scope') {
@@ -5052,6 +5061,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
       elements.profilePanel.querySelector('#compareResults').dataset.dishScope=position.compareDishScope||'';
       elements.profilePanel.querySelector('#compareResults').dataset.referenceScope=position.compareReferenceScope||'';
       elements.profilePanel.querySelector('#compareResults').dataset.libraryScope=position.compareLibraryScope==='1'?'1':'';
+      elements.profilePanel.querySelector('#compareResults').dataset.sourceScope=position.compareSourceScope==='1'?'1':'';
       renderCompareResults(compareSearch.value,{visible:position.compareVisible});
     }
     elements.profilePanel.querySelector('.profile-scroll').scrollTop = position.profileScroll || 0;
@@ -5472,6 +5482,7 @@ const COMPARISON_FOCUS_TARGETS=Object.freeze({
   open:'[data-action="compare-open-profile"]',
   'overview-heading':'#compareHeading',
   search:'#compareSearch',
+  'source-scope':'[data-action="compare-source-scope"]',
   status:'#compareStatus',
   'dish-select':'#compareDishSelect',
   'recipe-training':'#compareTraining > summary',
@@ -5545,6 +5556,7 @@ function rememberProfilePosition(trigger) {
     compareDishScope:choices?.dataset.dishScope||'',
     compareReferenceScope:choices?.dataset.referenceScope||'',
     compareLibraryScope:choices?.dataset.libraryScope||'',
+    compareSourceScope:choices?.dataset.sourceScope||'',
     compareId:output && !output.hidden ? output.dataset.compareId || '' : '',
     compareDish:output && !output.hidden ? output.dataset.compareDish || 'library' : 'library',
     compareConfirmationOpen:Boolean(output&&!output.hidden&&output.querySelector('#compareConfirmation')?.open),
@@ -5655,6 +5667,7 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
     compareDishScope: incomingComparison ? '' : previous?.selectedId === state.selectedId ? previous?.compareDishScope || '' : '',
     compareReferenceScope: incomingComparison ? '' : previous?.selectedId === state.selectedId ? previous?.compareReferenceScope || '' : '',
     compareLibraryScope: incomingComparison ? '' : previous?.selectedId === state.selectedId ? previous?.compareLibraryScope || '' : '',
+    compareSourceScope: incomingComparison ? '' : previous?.selectedId === state.selectedId ? previous?.compareSourceScope || '' : '',
     compareId: incomingComparison ? shared||'' : previous?.selectedId === state.selectedId ? previous?.compareId || '' : '',
     compareDish: incomingComparison ? 'library' : previous?.selectedId === state.selectedId ? previous?.compareDish || 'library' : 'library',
     compareConfirmationOpen:!incomingComparison&&previous?.selectedId===state.selectedId&&previous?.compareConfirmationOpen===true,
@@ -5923,11 +5936,11 @@ function comparisonSameStrengthLabel(query,count){
   const parsed=parseReferenceStrengthQuery(query);
   return `Same ${parsed?.value}${parsed?.unit==='proof'?' proof':'% ABV'} reference (${count})`;
 }
-function syncCompareSameStrengthControl(origin,pool,query){
+function syncCompareSameStrengthControl(origin,pool,query,sourceScoped=false){
   const button=elements.profilePanel.querySelector('[data-action="compare-same-strength"]');
   if(!button)return;
   const matchingQuery=comparisonSameStrengthQuery(origin), a=parseReferenceStrengthQuery(matchingQuery), b=parseReferenceStrengthQuery(query);
-  const count=matchingQuery?searchComparison(pool,origin.id,matchingQuery).length:0;
+  const count=matchingQuery?searchComparison(pool,origin.id,matchingQuery).filter(entry=>!sourceScoped||sourceMatchedStrength(entry)).length:0;
   button.hidden=!count||Boolean(a&&b&&!b.range&&!b.cutoff&&a.unit===b.unit&&a.value===b.value);
   if(matchingQuery){
     const label=comparisonSameStrengthLabel(matchingQuery,count);
@@ -5949,6 +5962,7 @@ function compareMarkup(entry, related) {
     <button type="button" class="text-button compare-reference-scope" data-action="compare-reference-scope" aria-pressed="false" aria-controls="compareResults"${stage&&referenceCandidates.length?'':' hidden'}>${escapeHtml(stage?stage+' ('+referenceCandidates.length+')':'Additional references')}</button>
     <button type="button" class="text-button compare-library-scope" data-action="compare-library-scope" aria-pressed="false" aria-controls="compareResults"${libraryCandidates.length?'':' hidden'}>Library matches (${libraryCandidates.length})</button>
     <button type="button" class="text-button compare-same-strength" data-action="compare-same-strength" aria-controls="compareResults"${sameCount?'':' hidden'}>${sameStrength?escapeHtml(comparisonSameStrengthLabel(sameStrength,sameCount)):'Same reference strength'}</button>
+    <button type="button" class="text-button compare-source-scope" data-action="compare-source-scope" aria-pressed="false" aria-controls="compareResults" hidden>Matching numeric source</button>
     <p id="compareStatus" role="status" aria-live="polite" tabindex="-1" class="comparison-hint">${related.length ? 'Related references to compare' : escapeHtml(emptyRelatedComparisonMessage(entry))}</p>
     <div id="compareResults" class="compare-results" data-origin-id="${escapeAttribute(entry.id)}" data-library-key="${escapeAttribute(comparisonLibraryKey(libraryCandidates))}" data-query="" data-visible="${Math.min(related.length,6)}">${compareChoices(related.filter(item => item.id !== entry.id).slice(0, 6),entry)}</div>
     <button type="button" class="text-button compare-more" data-action="compare-more" hidden>Show more matches</button>
@@ -5963,12 +5977,20 @@ function renderCompareResults(query,{visible=COMPARE_STEP,append=false,librarySe
   const more = elements.profilePanel.querySelector('[data-action="compare-more"]');
   if (!origin || !results || !status || !more) return;
   const normalized = normalizeText(query);
+  const exactStrength=parseReferenceStrengthQuery(query);
+  const sourceButton=elements.profilePanel.querySelector('[data-action="compare-source-scope"]');
+  if(!exactStrength?.valid)results.dataset.sourceScope='';
+  const sourceScoped=exactStrength?.valid&&results.dataset.sourceScope==='1';
+  if(sourceButton){
+    sourceButton.setAttribute('aria-pressed',String(Boolean(sourceScoped)));
+    if(!exactStrength?.valid){sourceButton.hidden=true;if(document.activeElement===sourceButton)elements.profilePanel.querySelector('#compareSearch')?.focus({preventScroll:true});}
+  }
   const context=comparisonDishCandidateContext(origin);
   const library=syncCompareLibraryScopeControl(results,origin,context,librarySelection);
   const scoped=syncCompareDishScopeControl(results,context,library);
   const reference=syncCompareReferenceScopeControl(results,origin,context,scoped,library);
   const previous=Number(results.dataset.visible)||0;
-  const same=results.dataset.query===query&&results.dataset.renderedDishScope===results.dataset.dishScope&&results.dataset.renderedReferenceScope===results.dataset.referenceScope&&results.dataset.renderedLibraryScope===results.dataset.libraryScope;
+  const same=results.dataset.query===query&&results.dataset.renderedDishScope===results.dataset.dishScope&&results.dataset.renderedReferenceScope===results.dataset.referenceScope&&results.dataset.renderedLibraryScope===results.dataset.libraryScope&&results.dataset.renderedSourceScope===results.dataset.sourceScope;
   results.dataset.query=query;
   results.dataset.renderedDishScope=scoped?results.dataset.dishScope:'';
   const pendingKey=pendingSharedComparisonKey(origin);
@@ -5977,13 +5999,14 @@ function renderCompareResults(query,{visible=COMPARE_STEP,append=false,librarySe
     // the optional menu is unavailable. The existing comparison stays readable.
     results.replaceChildren();results.dataset.visible=String(Math.max(COMPARE_STEP,Math.min(state.entries.length,Math.trunc(Number(visible))||COMPARE_STEP)));
     status.textContent='Both-dish matches unavailable until the food menu is restored.';
-    more.hidden=true;syncCompareSameStrengthControl(origin,[],query);return;
+    more.hidden=true;if(sourceButton)sourceButton.hidden=true;syncCompareSameStrengthControl(origin,[],query);return;
   }
   results.dataset.renderedReferenceScope=results.dataset.referenceScope;
   results.dataset.renderedLibraryScope=results.dataset.libraryScope;
+  results.dataset.renderedSourceScope=results.dataset.sourceScope;
   const originalPool=reference.active?reference.entries:scoped?context.entries:state.entries;
   const pool=library.active?originalPool.filter(entry=>library.entries.some(item=>item.id===entry.id)):originalPool;
-  syncCompareSameStrengthControl(origin,pool,query);
+  syncCompareSameStrengthControl(origin,pool,query,sourceScoped);
   if (!normalized&&!scoped&&!reference.active&&!library.active) {
     const related = getRelated(state.entries, origin, 6);
     results.innerHTML = compareChoices(related,origin);
@@ -5992,8 +6015,14 @@ function renderCompareResults(query,{visible=COMPARE_STEP,append=false,librarySe
     more.hidden=true;
     return;
   }
-  const exactStrength=parseReferenceStrengthQuery(query);
-  const matches=normalized?searchComparison(pool,origin.id,query):[...pool].sort((a,b)=>a.name.localeCompare(b.name));
+  const allMatches=normalized?searchComparison(pool,origin.id,query):[...pool].sort((a,b)=>a.name.localeCompare(b.name));
+  const sourceMatches=exactStrength?.valid?allMatches.filter(sourceMatchedStrength):[];
+  if(sourceButton&&exactStrength?.valid){
+    sourceButton.hidden=!sourceScoped&&(!sourceMatches.length||sourceMatches.length===allMatches.length);
+    sourceButton.textContent='Matching numeric source ('+sourceMatches.length+')';
+    if(sourceButton.hidden&&document.activeElement===sourceButton)elements.profilePanel.querySelector('#compareSearch')?.focus({preventScroll:true});
+  }
+  const matches=sourceScoped?sourceMatches:allMatches;
   const count=Math.min(matches.length,Math.max(COMPARE_STEP,Math.trunc(Number(visible))||COMPARE_STEP));
   if (append && same && previous===results.children.length && previous<count) {
     results.insertAdjacentHTML('beforeend',compareChoices(matches.slice(previous,count),null,exactStrength));
@@ -6011,9 +6040,9 @@ function renderCompareResults(query,{visible=COMPARE_STEP,append=false,librarySe
     ? matches.length?`${count} of ${matches.length} reviewed suggestions for ${context.dish.name}`:`No matching drink for ${context.dish.name}. Turn off Dish matches to search all drinks.`
     : matches.length ? `${count} of ${matches.length} matches` : 'No matching drink. Try another name, producer or category.';
   if(exactStrength)status.textContent+=exactStrength.valid?` · ${exactStrength.range||exactStrength.cutoff?'':'Exact '}${formatReferenceStrengthQuery(exactStrength)}${exactStrength.range?' inclusive range of product references':exactStrength.cutoff?' '+(exactStrength.inclusive?'inclusive':'exclusive')+' cutoff of product references':' product reference'}; not venue pours.`:' · Invalid strength or range; check the reference bounds.';
-  if(exactStrength?.valid&&matches.length){
-    const matched=matches.filter(sourceMatchedStrength).length;
-    status.textContent+=` ${matched} of ${matches.length} have matching numeric source.`;
+  if(exactStrength?.valid&&(allMatches.length||sourceScoped)){
+    status.textContent+=` ${sourceMatches.length} of ${allMatches.length} have matching numeric source.`;
+    if(sourceScoped)status.textContent+=' Sourced matches only; turn off Matching numeric source to see all numeric references.';
   }
   more.hidden=count>=matches.length;
   more.textContent=`Show ${Math.min(COMPARE_STEP,matches.length-count)} more matches`;

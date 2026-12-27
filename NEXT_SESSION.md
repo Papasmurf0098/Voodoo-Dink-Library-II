@@ -208,3 +208,7 @@ Current US producer evidence Glenlivet12/14 Cognac/18 each40, Compass Box Peat M
 ## Candidate 858 — named agave and archived bourbon strengths
 
 Fortaleza Reposado/Añejo both40/80, Casamigos Mezcal Joven40 and Del Maguey Tobalá45 ABV-only, 1792 Small Batch exact label46.85/93.7 both from 2019 booklet p4 visually inspected downloaded PDF. 141/188 match,47 recorded-only. RED2→GREEN8 targeted; final86/86 both America/New_York and UTC. Worker4f70e051c7acaad7329199b1/44. Parent857 remote e2010a6634e9b7093238d3512ec50181be1889e5 tree13744ed3673dfd2bd18303d66b41cd2c2f8f3e1d,84/84 both.
+
+## Candidate 859 — comparison matching numeric source scope
+
+Optional one-tap mixed numeric compare filter; combines existing source-matched eligibility and dish/library/reference restrictions; no ordinary-name control, no auto-widening zero-sourced query, no saved or opened comparison changes; private same-tab checkpoint and pagination. RED3→GREEN3 (corrected 84-proof no-source fixture), fourth composition/invalid/CSS test passed; initial broad186/186 both zones; subsequent same-strength shortcut count assertion RED→GREEN7 targeted UTC, final broad recheck in progress. Worker2ef38cd2066fdb97abb43b21/44. Parent final858 PR247 head03b29032a4d45d111d94d9916f7d98acf479921b treec3687f99a9a93dfabbcc75ddf646e76b9e523bc5.

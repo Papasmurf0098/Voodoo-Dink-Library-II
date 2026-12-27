@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 859:** Exact strength comparison searches with mixed source evidence can now be narrowed to eligible matching numeric sources in one tap. The toggle preserves dish, library and additional-reference scopes, pagination and the already-open comparison. It stays explicit when a later numeric query has zero sourced matches and clears on ordinary or invalid searches.
+
 **Candidate 858:** Five named product sources: standard Fortaleza Reposado/Añejo, Casamigos Mezcal Joven, Del Maguey Tobalá and a visually verified 2019 producer booklet photo of 1792 Small Batch at 46.85% / 93.7 proof. 136→141/188 matched. Historic bottle photo scoped to depicted release, not actual venue bottle.
 
 **Candidate 857:** Five named Scotch ABV references: current US Glenlivet 12, 14 Cognac Cask, 18; Compass Box The Peat Monster; and Diageo US Lagavulin 16. 131→136/188 matching sources, proof remains recorded. Exact age/cask and release distinctions preserved.

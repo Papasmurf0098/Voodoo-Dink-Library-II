@@ -2,6 +2,7 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
+| 859 candidate | Mixed explicit numeric comparison search offers an optional matching-source scope. Exact 90-proof query narrows candidate list while preserving current comparison; no available source means zero instead of silently widening. Same-tab history retains explicit numeric scope; ordinary name search clears. 44px CSS target; same-strength shortcut follows source scope. Initial186/186 each zone, final recheck pending; physical measurement pending. |
 | 858 candidate | Five named matching product references including visually verified archived Small Batch 1792 label;136→141/188 source matched,47 recorded-only. Exact 93.7 proof card/table now matched, same-ID ordinary lookup clears cue, alternate unsupported bourbon remains recorded-only; final86/86 both zones. |
 | 857 candidate | Five exact named Scotch ABV-only references,131→136/188 matched;52 recorded-only. Glenlivet 12/14 same numeric comparison preserves distinct source links and proof remains recorded; final84/84 both timezones. |
 | 856 candidate | Twelve nonconflicting label-check numeric references now surface a conditional reference link and direct profile jump, without adding any study card or source-matched count. Exact numeric lookup and ordinary-name clearing tested; source matched remains131/188. Final82/82 both zones. |
