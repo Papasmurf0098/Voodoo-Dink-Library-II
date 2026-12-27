@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1129;
+const APP_REVISION = 1130;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -7883,8 +7883,8 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen,confirmatio
   const trainingMarkup=comparisonTrainingMarkup([left,right]);
   const ingredientMarkup=comparisonIngredientMarkup([left,right],Boolean(trainingMarkup));
   const tastingQuestion=exactNamedDrinkComparison(state.query);
-  const directTasting=tastingQuestion&&tastingQuestion.entry.id===left.id&&tastingQuestion.second.id===right.id?primaryCompareStage(tastingQuestion.unit):'';
-  const directIndependent=tastingQuestion&&tastingQuestion.entry.id===left.id&&tastingQuestion.second.id===right.id?independentCompareStage(tastingQuestion.unit):'';
+  const directTasting=exactComparisonPairMatches(tastingQuestion,left.id,right.id)?primaryCompareStage(tastingQuestion.unit):'';
+  const directIndependent=exactComparisonPairMatches(tastingQuestion,left.id,right.id)?independentCompareStage(tastingQuestion.unit):'';
   const prepareStudy=!studyRound&&!searchTimer&&!searchComposing?comparisonStudyProspect(left,right,state,comparisonDishId(choice),locallyChosenComparisonDish(choice)):null;
   const studyMarkup=comparisonStudyButtonMarkup(prepareStudy);
   output.innerHTML = `<div class="compare-output-heading"><h3 id="compareHeading" tabindex="-1">Drink comparison</h3><div class="compare-output-actions"><button type="button" class="text-button" data-action="share-comparison">Share comparison</button><button class="text-button" data-action="compare-clear">Clear comparison</button></div></div>

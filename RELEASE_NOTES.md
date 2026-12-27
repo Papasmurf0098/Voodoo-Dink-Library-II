@@ -46,6 +46,8 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1122:** 2,167 tests per zone,399 paths; dated historical lookup, guide jumps, five responsive scenes. [PR293](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/293) · [Exact archive](RELEASE_NOTES_HISTORY_through-1122.md).
 
+**Candidate 1130:** Preserve requested tasting-stage evidence in reversed exact comparisons.
+
 **Candidate 1129:** Natural still-listed, on-menu and carry questions retain exact dated menu scope.
 
 **Candidate 1128:** Preserve the exact source when the same named comparison is displayed in reversed order.
@@ -59,16 +61,6 @@ Immutable archive manifests are indexed in [README](README.md).
 **Candidate 1124:** Prepare exact independent tasting, original field and sourced numeric practice from comparison.
 
 **Candidate 1123:** Prepare eligible primary study from comparison; exact return.
-
-**Candidate 1122:** Fixed responsive QA scenarios and CI corrections.
-
-**Candidate 1121:** Clearer availability status/source labels.
-
-**Candidate 1120:** Answer exact historical availability separately from current stock.
-
-**Candidate 1119:** Five working two-drink Study guide examples.
-
-**Candidate 1118:** After explicit filter recovery, eligible named Study focuses practice without revealing answers.
 
 **1113–1117:** [Exact archived candidate notes](RELEASE_NOTES_HISTORY_through-1117.md).
 

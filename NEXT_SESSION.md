@@ -63,6 +63,8 @@ Verified 1092: [full recovery](NEXT_SESSION_HISTORY_through-1092.md).
 ## Verified 1122 (PR293)
 Main 7cafc82dda0377b188ad101b10a730d422dacc0c; 2,167/2,167 both zones, all 399 published paths. Chrome historical Plymouth Gin availability exact date/scope, immediate reload and Back; filter recovery and guide focus hidden-answer practice; five 320×568/root32 fixture scenarios, no measured overflow or short effective targets. [Exact archive](NEXT_SESSION_HISTORY_through-1122.md).
 
+## Candidate 1130 — reversed exact pair retains requested primary/independent stage and evidence order.
+
 ## Candidate 1129 — exact spoken “still listed/on the menu/carry” availability; dated evidence, no stock inference.
 
 ## Candidate 1128 — reverse columns without silently changing explicit study source; exact recovery preserved. Archived verified 1122.
@@ -77,15 +79,7 @@ Main 7cafc82dda0377b188ad101b10a730d422dacc0c; 2,167/2,167 both zones, all 399 p
 
 ## Candidate 1123 — comparison prepares primary study, exact return and dormant dish recovery.
 
-## Candidate 1122 — public QA scenarios; preserve CI fixes.
-
-## Candidate 1121 — consistent status pill and dated accessible menu links.
-
-## Candidate 1120 — six historical availability: dated menu non-match, not stock/discontinuation.
-
-## Candidate 1119 — five exact Study guide examples.
-
-## Candidate 1118 — study recovery focuses eligible practice; otherwise exact reference.
+Candidate 1122 · Candidate 1121 · Candidate 1120 · Candidate 1119 · Candidate 1118 · [Exact archive](NEXT_SESSION_HISTORY_through-1122.md).
 
 **Published 1113–1117** · Candidate 1117 · Candidate 1116 · Candidate 1115 · Candidate 1114 · Candidate 1113
 
