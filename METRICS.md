@@ -89,3 +89,5 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 1158: 2,291 tests/zone, 442 paths. Simulated narrow proof and delayed name choice focus evidence in archive. [Archive](METRICS_HISTORY_through-1158.md).
 
 1166: 2,314 tests/zone,448 paths; four simulated workflows, exact keyboard/focus/geometry evidence in archive. [Archive](METRICS_HISTORY_through-1166.md).
+
+1175: 2,342/zone,454 exact paths; live 320×568/root32 wording first scope347px/choice97px all visible; second scope391px/choice97px visible, Return49/97px initial. Peach food/drink 2/2 fully visible & center hit, scope217px; pairing Weller second 1/2 fully visible, 2/2 center hit, h97; no measured overflow/short targets. Both dish/drink Returns; Wine and $8 Beer shared counts0 as evidence gaps. Six simulated workflows, cache update ready then closed own QA tabs, 1175 confirmed. [Archive](METRICS_HISTORY_through-1175.md).

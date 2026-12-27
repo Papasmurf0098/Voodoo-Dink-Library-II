@@ -58,6 +58,10 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1166:** 2,314 tests per zone, 448 paths; four simulated responsive service workflows and exact Return. [PR300](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/300).
 
+**Verified 1175:** 2,342 tests per zone, 454 paths; six simulated responsive wording, identity, and pairing flows. [PR301](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/301) · [Exact archive](RELEASE_NOTES_HISTORY_through-1175.md).
+
+**Candidate 1183:** Preserve exact verified development and deployment evidence.
+
 **Candidate 1182:** Shorter comparative wording/pairing scope while preserving term, fixed drink, and source limits.
 
 **Candidate 1181:** Discover general short-name comparisons and test manual scoped differences in public fixture.
@@ -72,23 +76,7 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Candidate 1176:** Show recorded price differences for matched placements, never unlike units or an overall mixed-price rank.
 
-**Candidate 1175:** Preserve exact verified publication and QA records.
-
-**Candidate 1174:** Change first dish/Change dish makes the intermediate return clearer; two examples and QA scenarios.
-
-**Candidate 1173:** Choose two exact dishes for shared pairing suggestions, keeping the original category or budget.
-
-**Candidate 1172:** Existing guide and responsive QA now include four more exact short-name service flows.
-
-**Candidate 1171:** A short dish and drink name can resolve in two explicit steps; no pairing guessed.
-
-**Candidate 1170:** Resolve two short drink names for one exact dish without ranking suggestions.
-
-**Candidate 1169:** Identify exact drinks or menu dishes from short names without guessing the domain.
-
-**Candidate 1168:** Choose exact drinks for recorded ingredient wording comparisons; no allergen inference.
-
-**Candidate 1167:** Slow menu choice gets focus only when the original result count is still focused.
+Verified Candidate 1175, Candidate 1174, Candidate 1173, Candidate 1172, Candidate 1171, Candidate 1170, Candidate 1169, Candidate 1168, Candidate 1167 · [full release](RELEASE_NOTES_HISTORY_through-1175.md).
 
 Verified Candidate 1166, Candidate 1165, Candidate 1164, Candidate 1163, Candidate 1162, Candidate 1161, Candidate 1160, Candidate 1159 · [full release](RELEASE_NOTES_HISTORY_through-1166.md).
 

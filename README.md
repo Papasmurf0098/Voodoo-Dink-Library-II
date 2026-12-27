@@ -4,7 +4,7 @@
 
 ## Current release
 
-Verified revision 1166: [PR300](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/300), 2,314 tests per zone, 448 exact paths. Four simulated 320×568/root32 workflows, two exact name Returns and keyboard reachability. Actual device/disconnect unverified.
+Verified revision 1175: [PR301](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/301), 2,342 tests per zone, 454 exact paths. Six simulated 320×568/root32 service flows; physical device/disconnect unverified.
 
 ## Quick guide
 
@@ -153,3 +153,5 @@ Future archives: run `python scripts/archive-verified-docs.py SOURCE_REV TARGET_
 **1158**: [Guide](README_HISTORY_through-1158.md); [Handoff](NEXT_SESSION_HISTORY_through-1158.md); [Backlog](BACKLOG_HISTORY_through-1158.md); [Metrics](METRICS_HISTORY_through-1158.md); [Notes](RELEASE_NOTES_HISTORY_through-1158.md). [Manifest](audits/docs-archive-through-1158.json).
 
 **1166**: [Guide](README_HISTORY_through-1166.md); [Handoff](NEXT_SESSION_HISTORY_through-1166.md); [Backlog](BACKLOG_HISTORY_through-1166.md); [Metrics](METRICS_HISTORY_through-1166.md); [Notes](RELEASE_NOTES_HISTORY_through-1166.md). [Manifest](audits/docs-archive-through-1166.json).
+
+**1175**: [Guide](README_HISTORY_through-1175.md); [Handoff](NEXT_SESSION_HISTORY_through-1175.md); [Backlog](BACKLOG_HISTORY_through-1175.md); [Metrics](METRICS_HISTORY_through-1175.md); [Notes](RELEASE_NOTES_HISTORY_through-1175.md). [Manifest](audits/docs-archive-through-1175.json).

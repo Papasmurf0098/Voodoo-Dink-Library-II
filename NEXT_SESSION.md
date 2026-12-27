@@ -74,6 +74,11 @@ Main 0ec962274db03360d3d19f6c4d2ce58d5befe7b4; 2,291/zone,442 paths; scope QA ar
 ## Verified 1166 (PR300)
 Main 3b223a666778f379eedc8f11abe0d98b3d7b25e7; 2,314/zone,448 paths. [Exact archive and QA](NEXT_SESSION_HISTORY_through-1166.md).
 
+## Verified 1175 (PR301)
+Main 5c16b0d3efc62970db29c1db7539843d1377716d; 2,342 tests/zone,454 paths. Six simulated narrow workflows; close/reopen old QA tabs to activate updated cache, exact revision verified. [Exact archive](NEXT_SESSION_HISTORY_through-1175.md).
+
+## Candidate 1183 — archive verified 1175 and measured QA. [Manifest](audits/docs-archive-through-1175.json).
+
 ## Candidate 1182 — compact exact wording and dish scope labels; preserve accessibility names and evidence.
 
 ## Candidate 1181 — two general Compare guide examples and four fixed v29 public QA routes.
@@ -88,23 +93,7 @@ Main 3b223a666778f379eedc8f11abe0d98b3d7b25e7; 2,314/zone,448 paths. [Exact arch
 
 ## Candidate 1176 — same-placement regular price differences.
 
-## Candidate 1175 — archive verified 1166 with measured QA. [Manifest](audits/docs-archive-through-1166.json).
-
-## Candidate 1174 — stage-specific dish Return labels, two table pairing examples and public fixture v27.
-
-## Candidate 1173 — two short dish names resolve sequentially, retain drink scope/budget, distinguish shared evidence.
-
-## Candidate 1172 — four new guide examples and public fixture v26 for identity, wording and pairings.
-
-## Candidate 1171 — partial dish and drink: choose listed food then exact drink; guard both domains and Return.
-
-## Candidate 1170 — exact dish with two partial drink names, both explicitly chosen; editorial scopes and Return.
-
-## Candidate 1169 — partial identity chooses catalog or explicit food/drink domain, exact dish detail preserved.
-
-## Candidate 1168 — one/two partial drink wording names, exact phrase, domain guards and no allergen inference.
-
-## Candidate 1167 — fresh pending menu choice focuses on arrival only if result count, route, scroll unchanged.
+Candidate 1175, Candidate 1174, Candidate 1173, Candidate 1172, Candidate 1171, Candidate 1170, Candidate 1169, Candidate 1168, Candidate 1167 · [verified recovery](NEXT_SESSION_HISTORY_through-1175.md). [Manifest](audits/docs-archive-through-1166.json).
 
 Candidate 1166, Candidate 1165, Candidate 1164, Candidate 1163, Candidate 1162, Candidate 1161, Candidate 1160, Candidate 1159 · [verified recovery](NEXT_SESSION_HISTORY_through-1166.md). [Manifest](audits/docs-archive-through-1158.json).
 
