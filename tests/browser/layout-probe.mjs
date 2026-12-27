@@ -92,7 +92,7 @@ export function classifyLayoutBox(box,viewportWidth,{allowHorizontalScroll=true}
 const CONTAINERS=[
   '.masthead','.command-search','.tray-hero','.rolodex__controls','.library-stage',
   '.stage-header','.category-browser','.filter-drawer','.pairing-finder','.selected-dish','.dish-service-evidence','.dish-lookup-choice','.dish-regular-options','.table-pairing','.table-pairing-card',
-  '.result-bar','.training-field-control','.study-panel','#studyExamples .note-group','.catalog-card','.breadcrumbs ol','.profile-panel','.profile-toolbar','.profile-section-chooser','.profile-previous',
+  '.result-bar','.label-checklist-export','#labelChecklistFallback','.training-field-control','.study-panel','#studyExamples .note-group','.catalog-card','.breadcrumbs ol','.profile-panel','.profile-toolbar','.profile-section-chooser','.profile-previous',
   '.profile-scroll','.profile-hero','.profile-grid','.profile-facts',
   '.service-brief','.service-secondary-pairing','.palate-exploration','.palate-exploration__choices','.comparison-panel','.compare-columns','.training-build-grid',
 ];
@@ -109,7 +109,7 @@ export function measureLayout(frame){
       clientWidth:box.clientWidth,scrollWidth:box.scrollWidth,overflowX:box.overflowX,...classifyLayoutBox(box,documentWidth,{allowHorizontalScroll:false})};
   };
   const boxes=CONTAINERS.flatMap(selector=>[...doc.querySelectorAll(selector)].filter(visible).slice(0,8).map(el=>read(el,selector)));
-  const controls=[...doc.querySelectorAll('button,select,input,summary,a[href]')].filter(el=>visible(el)
+  const controls=[...doc.querySelectorAll('button,select,input,textarea,summary,a[href]')].filter(el=>visible(el)
     && !el.closest('.family-rack__tabs,.breadcrumbs,.rolodex-card:not([data-offset="0"]),.skip-link'));
   const measured=controls.map(el=>{
     const rect=el.getBoundingClientRect();

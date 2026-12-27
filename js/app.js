@@ -54,7 +54,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 828;
+const APP_REVISION = 831;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -468,6 +468,7 @@ function renderShell() {
           </label>
           <div id="labelChecklistExport" class="label-checklist-export" hidden>
             <button type="button" class="text-button service-label-check" data-action="copy-label-checklist" aria-controls="labelChecklistFallback" disabled>Copy label checklist</button>
+            <button type="button" class="text-button service-label-check" data-action="show-label-checklist" aria-controls="labelChecklistFallback" aria-expanded="false" disabled>Show text</button>
             <small class="label-checklist-scope">All available profiles in Label checks, not just matching search results.</small>
             <div id="labelChecklistFallback" hidden>
               <label for="labelChecklistText">Label checklist text · select to copy</label>
@@ -1264,7 +1265,7 @@ function handleClick(event) {
   } else if (action === 'remove-filter') {
     const key = actionTarget.dataset.filter;
     if (key === 'savedGroup') {
-      state.savedGroup = ''; state.visible = PAGE_STEP; cancelSearch(); syncUrl(); renderAll();
+      state.savedGroup = ''; state.visible = PAGE_STEP; cancelSearch(); syncUrl({clearLabelCandidateReturn:true}); renderAll();
       elements.resultCount.focus({ preventScroll: true });
     } else if (Object.hasOwn(FILTER_DEFAULTS, key)) {
       if (key === 'dish') {state.pendingDish='';state.dishLegacy='';}
@@ -1515,10 +1516,11 @@ function handleClick(event) {
     elements.resultCount.focus({preventScroll:true});
   } else if (action === 'copy-label-checklist') {
     copyLabelChecklist(actionTarget);
+  } else if (action === 'show-label-checklist') {
+    const request=prepareLabelChecklist(actionTarget,'show-label-checklist');
+    if(request)showLabelChecklistText(request.text,'show-label-checklist');
   } else if (action === 'hide-label-checklist') {
-    if(actionTarget.isConnected&&actionTarget.closest('#labelChecklistFallback')){
-      clearLabelChecklistFallback();document.querySelector('[data-action="copy-label-checklist"]').focus({preventScroll:true});
-    }
+    if(actionTarget.isConnected&&!actionTarget.closest('[hidden],[inert]')&&actionTarget.closest('#labelChecklistFallback'))clearLabelChecklistFallback();
   } else if (action === 'label-check-queue') {
     if(actionTarget.isConnected)toggleLabelCheck();
   } else if (action === 'label-check-card') {
@@ -1954,7 +1956,7 @@ function handleChange(event) {
   }
   if (event.target.id === 'savedGroupSelect') {
     state.savedGroup = event.target.value;
-    state.visible = PAGE_STEP; cancelSearch(); syncUrl(); renderLibrary();
+    state.visible = PAGE_STEP; cancelSearch(); syncUrl({clearLabelCandidateReturn:state.savedGroup!==groupKey(LABEL_CHECK_GROUP)}); renderLibrary();
     return;
   }
   if (event.target === elements.shortcutToggle) {
@@ -5150,7 +5152,7 @@ function setScope(scope) {
 function clearFilters() {
   cancelSearch();
   Object.assign(state, FILTER_DEFAULTS, { visible: PAGE_STEP, pendingDish: '', savedGroup: '' });
-  syncUrl();
+  syncUrl({clearLabelCandidateReturn:true});
   renderAll();
 }
 
@@ -5214,13 +5216,14 @@ function toggleFavorite(id) {
 
 function updateFavoriteUI() {
   if (!elements.favoriteCount) return;
-  elements.favoriteCount.textContent = state.favorites.size;
-  elements.savedChipCount.textContent = state.favorites.size;
+  const count=String(state.favorites.size);
+  if(elements.favoriteCount.textContent!==count)elements.favoriteCount.textContent=count;
+  if(elements.savedChipCount.textContent!==count)elements.savedChipCount.textContent=count;
   document.querySelectorAll('[data-favorite-id]').forEach((button) => {
-    const saved = state.favorites.has(button.dataset.favoriteId);
-    button.classList.toggle('is-saved', saved);
-    button.setAttribute('aria-pressed', String(saved));
-    button.title = saved ? 'Remove from saved' : 'Save profile';
+    const saved=state.favorites.has(button.dataset.favoriteId),pressed=String(saved),title=saved?'Remove from saved':'Save profile';
+    button.classList.toggle('is-saved',saved);
+    if(button.getAttribute('aria-pressed')!==pressed)button.setAttribute('aria-pressed',pressed);
+    if(button.title!==title)button.title=title;
   });
   renderProfileGroups();
 }
@@ -5234,7 +5237,14 @@ function openRandomProfile() {
 }
 
 function activeSavedGroup() {
-  return state.groups.find(group=>groupKey(group.name) === state.savedGroup);
+  const group=state.groups.find(group=>groupKey(group.name)===state.savedGroup);
+  if(group)return group;
+  // Only the intentional private, exact label-candidate detour may retain a
+  // virtual empty group. It is never added to state.groups or storage.
+  if(state.savedGroup===groupKey(LABEL_CHECK_GROUP)&&validLabelCandidateReturn(history.state?.voodoo?.labelCandidateReturn,location.pathname+location.search)){
+    return {name:LABEL_CHECK_GROUP,ids:[],virtual:true};
+  }
+  return undefined;
 }
 function getFiltered(navigationCounts = null) {
   const group = state.scope === 'favorites' ? activeSavedGroup() : null;
@@ -5420,6 +5430,7 @@ function hydrateFromUrl({ initial = false } = {}) {
   state.pendingDish = state.foodUnavailable ? new URLSearchParams(location.search).get('dish') || '' : '';
   const snapshot = history.state?.voodoo;
   state.savedGroup = state.scope === 'favorites' && state.groups.some(group=>groupKey(group.name)===snapshot?.savedGroup) ? snapshot.savedGroup : '';
+  if(!state.savedGroup&&snapshot?.savedGroup===groupKey(LABEL_CHECK_GROUP)&&validLabelCandidateReturn(snapshot.labelCandidateReturn,location.pathname+location.search))state.savedGroup=snapshot.savedGroup;
   state.visible = Math.max(PAGE_STEP, Math.min(state.entries.length, Number(snapshot?.visible) || PAGE_STEP));
   state.scrollY = Math.max(0, Number(snapshot?.scrollY) || 0);
   returnId = snapshot?.returnId || null;
@@ -5442,7 +5453,7 @@ function referenceExploreReturnMatches(origin,{allowPending=false}={}){
     REFERENCE_EXPLORE_STAGES.includes(origin.stage)&&state.tastingStage===origin.stage&&
     Object.entries(FILTER_DEFAULTS).every(([key,value])=>['query','family','tastingOnly','tastingStage','dish'].includes(key)||state[key]===value));
 }
-function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionReturn, labelQueueReturn, labelCandidateReturn, palateReturn, referenceExploreReturn, nonalcoholicReturn } = {}) {
+function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionReturn, labelQueueReturn, labelCandidateReturn, clearLabelCandidateReturn=false, palateReturn, referenceExploreReturn, nonalcoholicReturn } = {}) {
   const url = routeUrl(location.pathname, { ...state, dish: state.pendingDish || state.dish });
   if(push)flushProfilePosition();
   else cancelProfilePositionTimer();
@@ -5468,7 +5479,7 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
     sectionReturn:!state.selectedId?(sectionReturn||(!push&&previous?.sectionReturn?.section===state.menuSection?previous.sectionReturn:null)):null,
     palateReturn:!state.selectedId?(palateReturn||(!push&&palateReturnMatches(previous?.palateReturn)?previous.palateReturn:null)):null,
     referenceExploreReturn:!state.selectedId?(referenceExploreReturn||(!push&&referenceExploreReturnMatches(previous?.referenceExploreReturn,{allowPending:true})?previous.referenceExploreReturn:null)):null,
-    labelCandidateReturn:validLabelCandidateReturn(labelCandidateReturn||(!push&&previous?.labelCandidateReturn),url),
+    labelCandidateReturn:clearLabelCandidateReturn?null:validLabelCandidateReturn(labelCandidateReturn||(!push&&previous?.labelCandidateReturn),url),
     labelQueueReturn:!state.selectedId&&state.scope==='favorites'?(labelQueueReturn||(!push&&previous?.labelQueueReturn?.group===state.savedGroup?previous.labelQueueReturn:null)):null,
     parentProfileId: parentProfileId ?? (state.selectedId && previous?.selectedId === state.selectedId ? previous.parentProfileId || '' : ''),
     profileScroll: previous?.selectedId === state.selectedId ? previous?.profileScroll || 0 : 0,
@@ -6978,7 +6989,8 @@ function refreshLabelCandidateActions(){
   const showBack=!studyRound&&history.length>=2&&Boolean(validLabelCandidateReturn(history.state?.voodoo?.labelCandidateReturn,location.pathname+location.search));
   for(const [button,show] of [[jump,showJump],[back,showBack]]){
     if(!show&&document.activeElement===button&&!state.selectedId)elements.resultCount.focus({preventScroll:true});
-    button.hidden=!show;button.disabled=!show;
+    if(button.hidden===show)button.hidden=!show;
+    if(button.disabled===show)button.disabled=!show;
   }
   const label='Review Label checks'+(count?' ('+count+')':'');
   if(jump.textContent!==label)jump.textContent=label;
@@ -6997,21 +7009,24 @@ function cardLabelCheckMarkup(entry){
 }
 function updateLabelCheckUI(){
   refreshLabelCandidateActions();
+  const queued=new Set(state.groups.find(group=>groupKey(group.name)===groupKey(LABEL_CHECK_GROUP))?.ids||[]);
+  const queuedAndSaved=id=>state.favorites.has(id)&&queued.has(id);
   for(const button of elements.catalogDeck?.querySelectorAll('[data-label-check-id]')||[]){
     const entry=state.entries.find(item=>item.id===button.dataset.labelCheckId);
     if(!entry)continue;
-    const active=hasLabelCheck(entry.id),label=active?'Remove from Label checks':'Save to Label checks';
-    button.setAttribute('aria-pressed',String(active));button.setAttribute('aria-label',label+' · '+entry.name);
+    const active=queuedAndSaved(entry.id),label=active?'Remove from Label checks':'Save to Label checks',pressed=String(active),accessible=label+' · '+entry.name;
+    if(button.getAttribute('aria-pressed')!==pressed)button.setAttribute('aria-pressed',pressed);
+    if(button.getAttribute('aria-label')!==accessible)button.setAttribute('aria-label',accessible);
     if(button.textContent!==label)button.textContent=label;
   }
   const button=elements.profilePanel?.querySelector('[data-action="label-check-queue"]');
   if(!button)return;
-  const active=hasLabelCheck(state.selectedId);
-  button.setAttribute('aria-pressed',String(active));
+  const active=queuedAndSaved(state.selectedId),pressed=String(active);
+  if(button.getAttribute('aria-pressed')!==pressed)button.setAttribute('aria-pressed',pressed);
   const label=active?'Remove from Label checks':'Save to Label checks';
   if(button.textContent!==label)button.textContent=label;
   const review=elements.profilePanel.querySelector('[data-action="browse-label-checks"]');
-  if(review){const count=labelCheckQueueCount();const hide=!count||Boolean(studyRound);if(hide&&document.activeElement===review)button.focus({preventScroll:true});review.hidden=hide;const text='Review Label checks ('+count+') ↗';if(review.textContent!==text)review.textContent=text;}
+  if(review){const count=labelCheckQueueCount();const hide=!count||Boolean(studyRound);if(hide&&document.activeElement===review)button.focus({preventScroll:true});if(review.hidden!==hide)review.hidden=hide;const text='Review Label checks ('+count+') ↗';if(review.textContent!==text)review.textContent=text;}
 }
 function toggleLabelCheck(id=state.selectedId){
   const entry=state.entries.find(item=>item.id===id);
@@ -7157,6 +7172,9 @@ function cardTags(entry) {
 }
 
 function emptyState(counts,strengthCounts=new Map(),tastingCounts=new Map(),dishCounts=new Map(),sectionCounts=new Map()) {
+  if(state.savedGroup===groupKey(LABEL_CHECK_GROUP)&&!labelCheckQueueCount()&&validLabelCandidateReturn(history.state?.voodoo?.labelCandidateReturn,location.pathname+location.search)){
+    return `<div class="empty-state"><span>${icon('bookmark')}</span><h2>No available label checks</h2><p>Return to label candidates to add another bottle or keg reference. Other Saved and unavailable references remain unchanged.</p><button class="button" data-action="remove-filter" data-filter="savedGroup">Show all saved</button></div>`;
+  }
   const selectedDish=state.food.find(dish=>dish.id===state.dish);
   if(selectedDish && !(facets.dishCounts.get(selectedDish.id)||0)){
     const withoutDishCount=!state.pendingDish&&!state.foodUnavailable?dishCounts.get('')||0:0;
@@ -7285,22 +7303,25 @@ function labelChecklistMembers(){
   return state.entries.filter(e=>!e.duplicateOf&&wanted.has(e.id)&&state.favorites.has(e.id))
     .sort((a,b)=>FAMILY_ORDER.indexOf(a.family)-FAMILY_ORDER.indexOf(b.family)||a.name.localeCompare(b.name)||a.id.localeCompare(b.id));
 }
-let labelChecklistKey='',labelChecklistAttempt=0;
+let labelChecklistKey='',labelChecklistAttempt=0,labelChecklistOrigin='copy-label-checklist';
 function clearLabelChecklistFallback(){
   labelChecklistAttempt++;
   const fallback=document.querySelector('#labelChecklistFallback'),field=document.querySelector('#labelChecklistText');
   if(!fallback||!field)return;
   const focused=fallback.contains(document.activeElement);
   fallback.hidden=true;field.value='';
+  const show=document.querySelector('[data-action="show-label-checklist"]');
+  show?.setAttribute('aria-expanded','false');
   if(focused){
-    const button=document.querySelector('[data-action="copy-label-checklist"]');
+    const button=document.querySelector('[data-action="'+labelChecklistOrigin+'"]');
     (button&&!button.disabled&&!button.closest('[hidden]')?button:elements.resultCount)?.focus({preventScroll:true});
   }
+  labelChecklistOrigin='copy-label-checklist';
 }
 function renderLabelChecklistExport(){
   const wrap=document.querySelector('#labelChecklistExport'),button=wrap.querySelector('[data-action="copy-label-checklist"]');
   const members=studyRound||state.selectedId?[]:labelChecklistMembers(),key=members.map(e=>e.id).join('|');
-  wrap.hidden=!members.length;button.disabled=!members.length;
+  wrap.hidden=!members.length;button.disabled=!members.length;wrap.querySelector('[data-action="show-label-checklist"]').disabled=!members.length;
   const label='Copy label checklist'+(members.length?' ('+members.length+')':'');
   if(button.textContent!==label)button.textContent=label;
   if(key!==labelChecklistKey){labelChecklistKey=key;clearLabelChecklistFallback();}
@@ -7322,22 +7343,32 @@ function formatLabelChecklist(members){
     return (i+1)+'. '+clean(e.name)+'\nCheck: '+reason+reference+'\nProfile reference: '+profileUrl(location.href,e.id)+'\nObserved label / vintage / batch: \nObserved ABV / proof: \nPackage / date: ';
   })].join('\n\n');
 }
-async function copyLabelChecklist(actionTarget){
-  const button=document.querySelector('[data-action="copy-label-checklist"]');
+function prepareLabelChecklist(actionTarget,action){
+  const button=document.querySelector('[data-action="'+action+'"]');
   if(actionTarget!==button||!button.isConnected||button.disabled||button.closest('[hidden],[inert]')||state.selectedId||studyRound||state.scope!=='favorites'||state.savedGroup!==groupKey(LABEL_CHECK_GROUP))return;
   refreshFavoritesFromStorage();refreshGroupsFromStorage();
   const members=renderLabelChecklistExport(),key=labelChecklistKey;
   if(!members.length)return;
   clearLabelChecklistFallback();
-  const attempt=labelChecklistAttempt;
-  const text=formatLabelChecklist(members);
+  return {attempt:labelChecklistAttempt,key,text:formatLabelChecklist(members)};
+}
+function showLabelChecklistText(text,origin){
+  const fallback=document.querySelector('#labelChecklistFallback'),field=document.querySelector('#labelChecklistText');
+  labelChecklistOrigin=origin;
+  field.value=text;fallback.hidden=false;
+  document.querySelector('[data-action="show-label-checklist"]').setAttribute('aria-expanded','true');
+  field.focus();field.select();
+}
+async function copyLabelChecklist(actionTarget){
+  const request=prepareLabelChecklist(actionTarget,'copy-label-checklist');
+  if(!request)return;
+  const {attempt,key,text}=request;
   try{
     await navigator.clipboard.writeText(text);
     if(attempt===labelChecklistAttempt&&key===labelChecklistKey&&state.scope==='favorites'&&state.savedGroup===groupKey(LABEL_CHECK_GROUP))showToast('Label checklist copied');
   }catch{
     if(attempt!==labelChecklistAttempt||key!==labelChecklistKey||state.scope!=='favorites'||state.savedGroup!==groupKey(LABEL_CHECK_GROUP)||state.selectedId||studyRound)return;
-    const fallback=document.querySelector('#labelChecklistFallback'),field=document.querySelector('#labelChecklistText');
-    field.value=text;fallback.hidden=false;field.focus();field.select();showToast('Select and copy the label checklist');
+    showLabelChecklistText(text,'copy-label-checklist');showToast('Select and copy the label checklist');
   }
 }
 function renderSavedGroupSelect() {
@@ -7346,6 +7377,8 @@ function renderSavedGroupSelect() {
   const available = state.groups.map(group=>({...group,count:group.ids.filter(id=>state.favorites.has(id)).length}))
     .filter(group=>group.count || groupKey(group.name)===state.savedGroup)
     .sort((a,b)=>a.name.localeCompare(b.name));
+  const group=activeSavedGroup();
+  if(group?.virtual){available.push({...group,count:0});available.sort((a,b)=>a.name.localeCompare(b.name));}
   control.hidden = state.scope !== 'favorites' || !available.length;
   setGroupMarkup(select, '<option value="">All saved</option>' + available.map(group=>`<option value="${escapeAttribute(groupKey(group.name))}">${escapeHtml(group.name)} (${group.count})</option>`).join(''));
   select.value = state.savedGroup;
