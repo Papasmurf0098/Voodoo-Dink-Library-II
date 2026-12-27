@@ -226,3 +226,7 @@ Existing main All text search accepts same explicit currency query as dish looku
 ## Candidate 862 — regular price comparison candidates
 
 Same currency/threshold parser in existing comparison search. Exact published regular menu placement and unit shown before open, promotions excluded; library scope preserves exact menu section, ordinary name clears price cue without losing comparison; numeric source scope not applied to price queries. RED3→GREEN3 after corrected source fixture (exact Brunch origin). Parent861 remote22b22edb73093b14d7334292372eca29405c95fe tree970a580a3f9955cad0ceca0a30e3207bb1142e26. Broad340/341 both zones caught missing 90–100 proof placeholder; restored exact example with price, targeted10/10 UTC; final CI mandatory, worker7d0a1fcc8e72d06809c4210e/44, no actual venue prices or source changes.
+
+## Candidate 863 — second-dish regular price lookup
+
+Existing private second dish query accepts same regular base price parser; exact matching service/portion amounts in native option labels, group identical amounts across service only, original shared counts and current outside-search pin preserved. Full regular rates after selection, no inferred combined price. RED3→GREEN3 UTC, final125/125 both timezones. Worker8ed007875358f0d451a2707a/44. Based exact corrected final862 PR248 e85087cc60606d19ec1fb5d1be9b586231d4a799 tree8bfc65d941367c45b0aaac8aa3317c6b99654a63; CI52053698002 in progress.

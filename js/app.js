@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 862;
+const APP_REVISION = 863;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -534,7 +534,7 @@ function renderShell() {
             <p id="tablePairingProgram" class="table-pairing-note" hidden></p>
             <p id="tablePairingPriceScope" class="program-price-scope" hidden></p>
             <label for="tablePairingSearch">Find second dish</label>
-            <input id="tablePairingSearch" type="search" class="select-control" placeholder="Dish, ingredient or menu section" autocomplete="off" maxlength="100" aria-describedby="tablePairingPrimary tablePairingSearchCount" disabled />
+            <input id="tablePairingSearch" type="search" class="select-control" placeholder="Dish, ingredient or under $20" autocomplete="off" maxlength="100" aria-describedby="tablePairingPrimary tablePairingSearchCount" disabled />
             <p id="tablePairingSearchCount" class="table-pairing-note" role="status" aria-atomic="true" hidden></p>
             <button type="button" class="text-button" data-action="table-pairing-search-clear" hidden>Clear second-dish search</button>
             <label for="tablePairingSelect">Second dish</label>
@@ -4573,7 +4573,8 @@ function renderTablePairing(results){
   // Both the exact menu roster and retained evidence are required. Other
   // ordinary dish choices remain available; no filtering or new route state.
   const lunchChoices=lunch?choices.filter(d=>{const group=exactLunchChoiceEvidence(d)?.group;return lunch.ids.includes(d.id)&&group&&group!==primaryLunchGroup;}):[];
-  const matching=query.trim()?searchDishes(choices,query):choices;
+  const priceQuery=parseRegularDishPriceQuery(query);
+  const matching=query.trim()?searchDishLookup(choices,query):choices;
   const pinned=choices.find(d=>d.id===tablePairing.second&&!matching.some(row=>row.id===d.id));
   const groupedIds=new Set(lunchChoices.map(d=>d.id));
   const grouped=matching.filter(d=>groupedIds.has(d.id));
@@ -4585,12 +4586,24 @@ function renderTablePairing(results){
   ];
   searchCount.hidden=false;searchClear.hidden=!query;
   const searchLabel=query.trim()
-    ? `${matching.length} matching ${matching.length===1?'dish':'dishes'}${pinned?' · current choice retained':''}`
+    ? `${matching.length} matching ${matching.length===1?'dish':'dishes'}${pinned?' · current choice retained':''}${priceQuery?' · Published regular price matches; special or combination prices are separate. Check full portion rates and current prices.':''}`
     : `${matching.length} recorded dishes`;
   if(searchCount.textContent!==searchLabel)searchCount.textContent=searchLabel;
   select.disabled=!matching.length&&!pinned;
   const groupKey=JSON.stringify(optionGroups.map(g=>[g.label,g.dishes.map(d=>d.id)]));
-  const optionLabels=[['','Choose a second dish'],...optionGroups.flatMap(g=>g.dishes.map(d=>[d.id,`${dishTableOptionLabel(d,query)} (${pairsByDish.get(d.id)?.length||0})`]))];
+  // Match only dated base regular prices. Compact native-option labels
+  // retain the actual matched portions, grouped only when rates agree.
+  const optionPriceLabel=dish=>{
+    if(!priceQuery)return dishTableOptionLabel(dish,query);
+    const groups=new Map();
+    for(const rate of matchingRegularDishPriceRates(dish,priceQuery)){
+      const key=rate.matchedParts.join(' / ');
+      if(!groups.has(key))groups.set(key,[]);
+      groups.get(key).push(rate.service);
+    }
+    return dish.name+[...groups].map(([amount,services])=>' · '+services.join(' / ')+' regular '+amount).join('');
+  };
+  const optionLabels=[['','Choose a second dish'],...optionGroups.flatMap(g=>g.dishes.map(d=>[d.id,`${optionPriceLabel(d)} (${pairsByDish.get(d.id)?.length||0})`]))];
   if(select.dataset.tableGroups!==groupKey){
     const option=id=>{const o=document.createElement('option');o.value=id;return o;};
     const nodes=[option('')];

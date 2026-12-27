@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 863:** Find the second dish in a shared pairing by typing a regular price or budget into its existing search. Native options emphasize the exact meal/portion amount matching the search, with the existing shared-drink count. Full regular rates stay separate from combination and special prices at selection; current choice is retained if it falls outside a new search.
+
 **Candidate 862:** Use the same explicit currency and budget searches inside Compare. Matching candidates display their named regular menu price placement and printed unit before opening; an enabled library section remains exact, and promotional or unknown amounts are excluded. Name search clears price cues without changing the current comparison.
 
 **Candidate 861:** Type an exact dollar amount, under $15 or at most $15 in the main drink search to find dated exact regular menu prices. Results and dish-pairing cards show the precise matching menu placement, with its printed unit. Existing filters and section counts remain accurate; promotions, unknown amounts and inferred per-serving prices are excluded. Ordinary name/flavor search remains unchanged.
