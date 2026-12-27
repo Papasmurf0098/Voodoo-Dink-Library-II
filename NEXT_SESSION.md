@@ -33,6 +33,10 @@ Earlier verification: [1024 recovery archive](NEXT_SESSION_HISTORY_through-1024.
 
 ## Resume the current batch
 
+## Candidate 1033 — tiny ingredient/tasting result previews.
+
+One or two exact names (joined length ≤90) shown before detour; larger/empty/blocked remain count-only; recipe expectation labelled, source/allergen/venue caveats retained. Existing filter-preservation wording retained. RED3→GREEN3.
+
 ## Candidate 1032 — exact tasting-stage word conjunction.
 
 Both positive groups match one profile in requested stage/corpus; Bourbon vanilla/caramel primary11 vs independent13; no co-occurrence honest zero. Shared parser with ingredient questions; exact Back. RED3→GREEN3.
