@@ -15,6 +15,10 @@ Verified live 954: [PR262](https://github.com/Papasmurf0098/Voodoo-Dink-Library-
 
 ## Resume the current batch
 
+## Candidate 960 — direct exact named dish pairing questions
+
+“What pairs with Raw Oysters?” offers a counted explicit reviewed-pairing action, not automatic dish or family inference. Wine + Gumbo prior selection → Raw Oysters3, exact previous question and dish restored by in-app Back. Zero actual matching pairings stays zero; partial names, products, allergy or special-preparation questions, private/corpus scopes excluded. Same-tab pending food restoration preserves inactive return marker until exact validation; shared routes, stale/tampered counts, pending input and late menu focus guarded. RED missing features→GREEN6/6; final related and archive guards 16/16 each zone. No data or current stock claims.
+
 ## Candidate 959 — preserve exact verified 954 development archive
 
 Five source documents from actual published main954, 44759 bytes, prior recovery links and candidate headings retained, unchanged <50k active memory guard. No catalog or runtime behavior change.

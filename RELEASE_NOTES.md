@@ -16,6 +16,8 @@
 
 **Verified revision 954 ([PR262](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/262)):** 1,714 tests passed in each CI zone; 201 exact published paths. Actual simulated 320px/200% source and pairing workflows had no measured overflow or undersized controls.
 
+**Candidate 960:** Exact named dish pairing questions offer a counted direct selection, preserving drink filters and restoring the previous question and dish.
+
 **Candidate 959:** Archive actual verified 954 development documentation without losing recovery history.
 
 **Candidate 958:** Weekday group charts link the distinct Happy Hour bar-only source, preserving separate terms and exact return.
