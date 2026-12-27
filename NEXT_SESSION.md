@@ -63,13 +63,15 @@ Verified [1127](NEXT_SESSION_HISTORY_through-1127.md): 2,189 tests/zone; 405 pat
 Verified [1133 (PR295)](NEXT_SESSION_HISTORY_through-1133.md): 2,212 tests/zone; 411 paths; reversed source recovery.
 
 ## Verified 1138 (PR296)
-Main 224954e3f5ad80df0694690a17e4d9394438c23b; 2,232 per zone, 417 paths; five source actions fully visible and hit-tested. [Exact archive](NEXT_SESSION_HISTORY_through-1138.md).
+Main 224954e3f5ad80df0694690a17e4d9394438c23b; 2,232/zone, 417 paths; QA archived. [Exact archive](NEXT_SESSION_HISTORY_through-1138.md).
 
 ## Verified 1146 (PR297)
 Main 353df16a840f5bcaed8b037f5ef8632f9ebd0640; 2,258 tests each zone, 424 exact paths; QA archived. [Exact archive](NEXT_SESSION_HISTORY_through-1146.md).
 
 ## Verified 1158 (PR299)
 Main 0ec962274db03360d3d19f6c4d2ce58d5befe7b4; 2,291 tests/zone, 442 exact paths. At 320×568/root32 proof scope y−185…−11→12…186; all seven choices visible/hit-tested. Watermelon focused result count on delayed menu arrival; inspect guarded focus recovery next cycle. [Exact archive](NEXT_SESSION_HISTORY_through-1158.md).
+
+## Candidate 1168 — one/two partial drink wording names, exact phrase, domain guards and no allergen inference.
 
 ## Candidate 1167 — fresh pending menu choice focuses on arrival only if result count, route, scroll unchanged.
 

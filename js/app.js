@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1167;
+const APP_REVISION = 1168;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -9372,13 +9372,18 @@ function numericComparisonChoiceIntent(query){
 function sourceComparisonChoiceIntent(query){
   return oneSidedComparisonChoice(query,namedSourceComparisonIntent(query),/ (?:and|with|to|vs|versus) /g,' and ');
 }
+function componentComparisonChoiceIntent(query){
+  if(state.foodUnavailable)return null;
+  const intent=namedComponentComparisonIntent(query),choice=oneSidedComparisonChoice(query,intent,/ and /g,' and ');
+  return choice&&!possibleListedDishName(choice.words)?choice:null;
+}
 // Preserve the existing precise question grammar and unit. Choices never
 // substitute another question type or imply an answer.
 function possibleListedDishName(words){
   return state.foodUnavailable||dishProgramNames.has(words)||state.food.some(dish=>dish.status==='listed'&&[dish.name,...(dish.aliases||[])].some(name=>(' '+normalizeText(name)+' ').includes(' '+words+' ')));
 }
 function namedDrinkChoiceIntent(query){
-  const comparison=numericComparisonChoiceIntent(query)||sourceComparisonChoiceIntent(query)||dishComparisonChoiceIntent(query);if(comparison)return comparison;
+  const comparison=numericComparisonChoiceIntent(query)||sourceComparisonChoiceIntent(query)||componentComparisonChoiceIntent(query)||dishComparisonChoiceIntent(query);if(comparison)return comparison;
   const pairing=singlePairingChoiceIntent(query);if(pairing)return pairing;
   const availability=namedAvailabilityQuestionSubject(query);
   if(availability)return {words:availability,historical:true,label:'no stock answer is established.',question:name=>'Is '+name+(explicitLimitedAvailabilityQuestion(query)?' limited?':' available?')};
@@ -9455,10 +9460,15 @@ function originalCompareField(unit){
   const fields={'build-compare-ingredients':'ingredients','build-compare-build':'build','build-compare-ice':'ice','build-compare-presentation':'presentation'};return Object.hasOwn(fields,unit)?fields[unit]:'';
 }
 function isOriginalComparison(unit){return unit==='build-compare'||Boolean(originalCompareField(unit));}
+function namedComponentComparisonIntent(query){
+  const text=normalizeText(query),match=/^do (?:both )?(.+) list (.+)$/.exec(text);
+  if(!match||!positiveReferenceTerms(match[2]))return null;
+  return {words:match[1],componentWords:match[2],kind:'wording “'+match[2]+'”; not allergen verification',prefix:'Do ',suffix:' list '+match[2]};
+}
 function exactNamedComponentComparison(query){
-  const text=normalizeText(query),intent=/^do (?:both )?(.+) list (.+)$/.exec(text);
-  if(!intent||!positiveReferenceTerms(intent[2]))return null;
-  const words=intent[1],componentWords=intent[2],pairs=new Map();
+  const intent=namedComponentComparisonIntent(query);
+  if(!intent)return null;
+  const {words,componentWords}=intent,pairs=new Map();
   for(const split of words.matchAll(/ and /g)){
     const entry=exactListedDrinkName(words.slice(0,split.index)),second=exactListedDrinkName(words.slice(split.index+split[0].length));
     if(entry&&second&&entry.id!==second.id)pairs.set(entry.id+'|'+second.id,{entry,second,mode:'compare',unit:'component-compare',componentWords});
@@ -10045,17 +10055,17 @@ function availabilityNameChoices(query=state.query){
 // chooser must still offer a distinct exact second identity.
 function twoPartialComparisonOptions(query){
   if(!programReferenceChooserAllowed())return null;
-  const numeric=namedNumericComparisonIntent(query),intent=numeric||namedSourceComparisonIntent(query);
-  if(!intent||exactNamedDrinkComparison(query))return null;
-  const splits=[...intent.words.matchAll(numeric?/ (?:or|vs|versus) /g:/ (?:and|with|to|vs|versus) /g)];
+  const numeric=namedNumericComparisonIntent(query),component=namedComponentComparisonIntent(query),intent=numeric||namedSourceComparisonIntent(query)||component;
+  if(!intent||exactNamedDrinkComparison(query)||component&&state.foodUnavailable)return null;
+  const splits=[...intent.words.matchAll(numeric?/ (?:or|vs|versus) /g:component?/ and /g:/ (?:and|with|to|vs|versus) /g)];
   if(splits.length!==1)return null;
   const split=splits[0],left=intent.words.slice(0,split.index),right=intent.words.slice(split.index+split[0].length);
   const valid=words=>words.length>=3&&words.length<=80&&!exactListedDrinkName(words)&&!state.entries.some(entry=>[entry.family,entry.category].some(value=>normalizeText(value)===words));
-  if(left===right||!valid(left)||!valid(right))return null;
+  if(left===right||!valid(left)||!valid(right)||component&&(possibleListedDishName(left)||possibleListedDishName(right)))return null;
   const matches=state.entries.filter(entry=>!entry.duplicateOf&&entry.menu?.status==='listed'&&
     [entry.name,...(entry.aliases||[])].some(name=>(' '+normalizeText(name)+' ').includes(' '+left+' '))&&exactListedDrinkName(normalizeText(entry.name))?.id===entry.id);
   if(!matches.length||matches.length>8)return null;
-  const question=name=>intent.prefix+name+(numeric?' or ':' and ')+right+'?';
+  const question=name=>intent.prefix+name+(numeric?' or ':' and ')+right+(intent.suffix||'')+'?';
   const entries=filterCatalog(matches,{...state,query:''}).filter(entry=>availabilityNameChoices(question(entry.name)).length>0).sort((a,b)=>a.name.localeCompare(b.name));
   return entries.length?{entries,question,label:'Choose the first exact name · '+intent.kind+' comparison · then choose the second; no comparison yet.'}:null;
 }
@@ -10522,7 +10532,7 @@ function renderPartialFoodProgramRecovery(current=null){
   }else button.removeAttribute('aria-label');
 }
 function foodProgramQueryUnavailable(){
-  return programReferenceChooserAllowed()&&state.foodUnavailable&&Boolean(exactFoodProgramQuery(state.query)||exactFoodBudgetQuery(state.query)||isVenueDayFoodQuery(state.query)||isVenueDayChoiceQuery(state.query)||pairingQuestionSubject(state.query)||namedDrinkDishQuestionIntent(state.query)||namedDishPairingParts(state.query,true).length||(dishDetailQuestionSubject(state.query)||namedPriceQuestionSubject(state.query)||namedComponentQuestionIntent(state.query))&&!exactDrinkQuestion());
+  return programReferenceChooserAllowed()&&state.foodUnavailable&&Boolean(exactFoodProgramQuery(state.query)||exactFoodBudgetQuery(state.query)||isVenueDayFoodQuery(state.query)||isVenueDayChoiceQuery(state.query)||pairingQuestionSubject(state.query)||namedDrinkDishQuestionIntent(state.query)||namedDishPairingParts(state.query,true).length||(dishDetailQuestionSubject(state.query)||namedPriceQuestionSubject(state.query)||namedComponentQuestionIntent(state.query)||namedComponentComparisonIntent(state.query))&&!exactDrinkQuestion());
 }
 function renderFoodProgramQueryStatus(){
   const notice=document.querySelector('#foodProgramQueryStatus'),button=document.querySelector('#foodProgramQueryRetry'),show=foodProgramQueryUnavailable();
@@ -11301,7 +11311,7 @@ async function completeFoodLoad(task,{initial=false,queryRetryRoute='',initialCh
       // A slow optional roster must not leave a fresh unresolved question at
       // “0 profiles” once its exact chooser arrives. Never move a user who
       // has focused, scrolled, edited, or restored a different history entry.
-      const choice=document.querySelector('#menuPriceNameChoices:not([hidden]) button:not([disabled]),#availabilityNameChoices:not([hidden]) button:not([disabled])');
+      const choice=document.querySelector('#comparisonFirstNameChoices:not([hidden]) button:not([disabled]),#menuPriceNameChoices:not([hidden]) button:not([disabled]),#availabilityNameChoices:not([hidden]) button:not([disabled])');
       if(choice)focusAvailabilityNameChoice(choice);
     }
     if (!initial && !undoAction) showToast('Food menu restored');

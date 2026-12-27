@@ -56,6 +56,8 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1158:** 2,291 tests per zone; 442 exact paths; proof scope and mixed choices visible at doubled text. [PR299](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/299).
 
+**Candidate 1168:** Choose exact drinks for recorded ingredient wording comparisons; no allergen inference.
+
 **Candidate 1167:** Slow menu choice gets focus only when the original result count is still focused.
 
 **Candidate 1166:** Preserve exact verified publication and QA records.

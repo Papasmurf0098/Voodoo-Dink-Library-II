@@ -24,9 +24,9 @@ Earlier: [916 snapshot](METRICS_HISTORY_through-916.md).
 | Verified1117 | 2,153 tests/zone,399 paths; retry archived. |
 | Verified1122 | 2,167 tests/zone,399 paths; QA archived. |
 | Verified1127 | 2,189 tests/zone,405 paths; QA archived. |
-| Verified1146 | 2,258 per zone, 424 exact paths. Seven choices center hit/visible in five simulated scenes; full measurements and Back focus archived. |
-| Verified1138 | 2,232 tests per zone and 417 exact paths; Five source actions fully visible and center hit; exact geometry archived. |
-| Verified1133 | 2,212 tests/zone; 411 exact paths; exact reversed price and independent stages, shared original marks/reload/return. |
+| Verified1146 | 2,258/zone,424 paths; seven visible/hit-tested; QA archived. |
+| Verified1138 | 2,232/zone,417 exact paths; QA archived. |
+| Verified1133 | 2,212/zone,411 paths; QA archived. |
 | Physical device | Desktop CSS viewport and text simulation only; physical iPhone/VoiceOver/install-disconnect unverified. |
 
 Exact 981–1005 layout, word-match and benchmark details are retained in [1018 metrics archive](METRICS_HISTORY_through-1018.md). Earlier measurements: [992 archive](METRICS_HISTORY_through-992.md). [976 snapshot](METRICS_HISTORY_through-976.md).
