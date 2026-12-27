@@ -1,6 +1,6 @@
 # Voodoo Drink Library II · verified recovery handoff
 
-## Resume immediately — verified revision 1012 (exact archives through 813, 899, 916, 929, 939, 947, 954, 959, 965, 971, 976, 981, 987, 992, 999, 1006 and 1012)
+## Resume immediately — verified revision 1018 (exact archives through 813, 899, 916, 929, 939, 947, 954, 959, 965, 971, 976, 981, 987, 992, 999, 1006, 1012 and 1018)
 
 899 `5bd319828fd53d46ef3260225dbf658bd9587586`
 916 `a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0`
@@ -23,11 +23,17 @@
 
 1012 `ccf3f79307c065475ca2782a24e5606914c42805`
 
-Verified live 1012 · [PR272](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/272) tree d2c88982a929f63363a756a3c613739df1b57ab9 exact tested merge f8ebb70cc20f45e02e81122998709505ac189715. [CI52099867173](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52099867173) NY22/UTC24 1875/1875 each, 44 hashes, zero fails/cancels/skips/todos. [Pages52101626766](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52101626766) all three jobs successful, 284/284 exact public paths. Actual Chrome1012 normal update from1006; CSS320×568/root32 recorded proof80 and ABV40 with alternate43/86, direct strength source and exact service focus return, comparison40/45 plus exact question return. Offline controlling cache 19/19 core and menu; optional explicit 25-PDF pack (up to14MB), 0→25/25 aggregate then independent recheck25/25 and hidden controls. Eight measured views zero overflow; one comparison measurement three short targets, repeat zero. Not physical iPhone, VoiceOver or actual disconnection. User report delivered 11:31UTC.
+1018 `ffd31706f645f86cc9dc8ec93da8fac041f20c93`
 
-Earlier verification: [1012 recovery archive](NEXT_SESSION_HISTORY_through-1012.md), [1006 archive](NEXT_SESSION_HISTORY_through-1006.md), [999 archive](NEXT_SESSION_HISTORY_through-999.md).
+Verified live 1018 · [PR273](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/273) tree 3d2d633a188ba2c6295c44f1110c33a0fdee9242 exact tested merge 9cf355660686be07931b77a3600aeb753d8529e0. [CI52102231579](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52102231579) NY22/UTC24 1890/1890 each, correct zones,44 hashes, zero fails/cancels/skips/todos. [Pages52103613412](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52103613412) build161110056756 deploy161110302979 report161110302942 all success; 290/290 exact published paths. Actual Chrome normal1012→1018 cache19/19 core/menu and 25/25 previously saved PDFs survived. CSS320×568/root32 six measured views zero overflow/short targets; zero-match answer 472→437px; explicit ABV comparison lands strength heading and Back/jump exact. Aperol proof22 recorded/ABV11 sourced; Bernheim ABV45 recorded/proof90 sourced, service focus. Rapid close/new search focus retained. Synthetic composition and deferred races separately verified; not physical iPhone/VoiceOver/disconnection. User report11:48UTC.
+
+Earlier verification: [1018 recovery archive](NEXT_SESSION_HISTORY_through-1018.md), [1012 archive](NEXT_SESSION_HISTORY_through-1012.md), [1006 archive](NEXT_SESSION_HISTORY_through-1006.md).
 
 ## Resume the current batch
+
+## Candidate 1024 — exact archive of verified 1018.
+
+Five exact published files, 49452 bytes. Preserve immutable source docs, candidate headings and archive links; update current guide and scorecard. Unchanged <50k guard; 59/59 related and archive tests per zone.
 
 ## Candidate 1023 — shared price-only zero-result recovery.
 
@@ -49,29 +55,16 @@ Conditional numeric references (Baker, Russell, FEW) now retain exact label-chec
 
 Rank stored proof only, never derive from ABV; missing/equal and partial-source scope explicit. Exact strength row focus/Back and unit guard shared with ABV. RED2→GREEN2; final16/16 each NY/UTC.
 
-## Candidate 1018 — exact archive of verified 1012.
+## Published candidates 1013–1018 (archived)
 
-Five exact published files, 48265 bytes. Preserve immutable source docs, candidate headings and archive links; update current guide and scorecard. Unchanged <50k guard; 53/53 related and archive tests per zone.
+- Candidate 1018 — exact archive of verified 1012.
+- Candidate 1017 — show partial numeric evidence in direct answers.
+- Candidate 1016 — land explicit ABV comparisons on strength evidence.
+- Candidate 1015 — compact exact tasting answers in unfiltered searches.
+- Candidate 1014 — deferred Back/close focus respects newer interaction.
+- Candidate 1013 — protect exact question actions during text composition.
 
-## Candidate 1017 — show partial numeric evidence in direct answers.
-
-Aperol proof (ABV-only source), Bernheim ABV (proof-only source) and named ABV ranking now show which stored number is sourced; existing alternate/conflict guards retained. RED2→GREEN2; final17/17 each NY/UTC.
-
-## Candidate 1016 — land explicit ABV comparisons on strength evidence.
-
-Stored reference row gets exact focus, bounded reload token, comparison-top return and optional jump for ordinary comparisons; overview untouched for generic compare; values and caveat before return control. RED3→GREEN3; final 24/24 each NY/UTC.
-
-## Candidate 1015 — compact exact tasting answers in unfiltered searches.
-
-Remove 21 redundant characters only when no other tasting restrictions exist; keep actual filter scope and all evidence caveats. Preserve established ingredient-action copy (broader test caught the incompatible change). Bourbon zero-match copy 216→195 characters; RED1→GREEN2; final 26/26 each NY/UTC. 1014 broader NY77/77.
-
-## Candidate 1014 — deferred Back/close focus respects newer interaction.
-
-Three reproducible races (tasting return, ingredient return, profile close) stole focus from a newly edited search before URL debounce. Shared frame guard preserves new focus/scroll, pending text and route while retaining normal exact returns. RED3→GREEN3; 20/20 related tests each NY/UTC; 1013 broader NY111/111.
-
-## Candidate 1013 — protect exact question actions during text composition.
-
-IME composition hides stale question actions, examples and exact returns without overwriting the committed route or moving focus. Shared prospect guard blocks stale navigation until commit; tests cover proof, tasting and edited reference return. RED3→GREEN3; 17/17 related tests each NY/UTC.
+[1018 recovery archive](NEXT_SESSION_HISTORY_through-1018.md).
 
 ## Published candidates 1007–1012 (archived)
 
@@ -299,3 +292,5 @@ Archive 999: [Through 999](NEXT_SESSION_HISTORY_through-999.md). [Manifest](audi
 Archive 1006: [Through 1006](NEXT_SESSION_HISTORY_through-1006.md). [Manifest](audits/docs-archive-through-1006.json).
 
 Archive 1012: [Through 1012](NEXT_SESSION_HISTORY_through-1012.md). [Manifest](audits/docs-archive-through-1012.json).
+
+Archive 1018: [Through 1018](NEXT_SESSION_HISTORY_through-1018.md). [Manifest](audits/docs-archive-through-1018.json).

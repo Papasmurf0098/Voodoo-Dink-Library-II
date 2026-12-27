@@ -22,7 +22,11 @@
 
 **Verified 1006:** 1,860 tests per zone; 278 public paths. [PR271](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/271) · [1012 archive](RELEASE_NOTES_HISTORY_through-1012.md).
 
-**Verified revision 1012:** 1,875 tests per zone, 284 exact public paths. Live Chrome optional original-sheet pack: 0→25/25 verified, independently rechecked. Exact proof, ABV comparison and strength-source return. [PR272](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/272).
+**Verified 1012:** 1,875 tests per zone; 284 public paths, 25/25 saved originals. [PR272](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/272) · [1018 archive](RELEASE_NOTES_HISTORY_through-1018.md).
+
+**Verified revision 1018:** 1,890 tests per zone, 290 exact public paths. Live update retains all 25 originals; direct ABV comparison and precise single-number evidence. Zero-match answer 472→437px on doubled-text phone simulation. [PR273](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/273).
+
+**Candidate 1024:** Archive verified 1018 documents and update current practical guide.
 
 **Candidate 1023:** Clear only a restrictive table price budget and restore it exactly without losing the dish pair.
 
@@ -34,17 +38,7 @@
 
 **Candidate 1019:** Compare higher recorded proof directly without deriving unstored proof.
 
-**Candidate 1018:** Archive verified 1012 documents and update current practical guide.
-
-**Candidate 1017:** Named strength previews identify when a source explicitly confirms only proof or ABV.
-
-**Candidate 1016:** Named ABV comparisons open the strength reference directly; all comparisons have a strength jump and exact return.
-
-**Candidate 1015:** Tasting answers omit a redundant filter qualifier only when no extra filter is active.
-
-**Candidate 1014:** Returning from a profile or exact reference no longer steals a newer search or control focus during the deferred landing frame.
-
-**Candidate 1013:** Exact answer actions wait for committed text composition, including the previous question return.
+**Published candidates 1013–1018:** exact details in [1018 release archive](RELEASE_NOTES_HISTORY_through-1018.md).
 
 **Published candidates 1007–1012:** exact details in [1012 release archive](RELEASE_NOTES_HISTORY_through-1012.md).
 
@@ -103,3 +97,5 @@ Archive 999: [Through 999](RELEASE_NOTES_HISTORY_through-999.md). [Manifest](aud
 Archive 1006: [Through 1006](RELEASE_NOTES_HISTORY_through-1006.md). [Manifest](audits/docs-archive-through-1006.json).
 
 Archive 1012: [Through 1012](RELEASE_NOTES_HISTORY_through-1012.md). [Manifest](audits/docs-archive-through-1012.json).
+
+Archive 1018: [Through 1018](RELEASE_NOTES_HISTORY_through-1018.md). [Manifest](audits/docs-archive-through-1018.json).

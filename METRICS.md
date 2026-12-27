@@ -13,7 +13,7 @@ Earlier detailed metrics through 916 are archived in [exact verified snapshot](M
 | Current supplemental samples | 301 (161 Whiskey,91 Spirit,35 Wine,13 Beer,1 RTD), 277 aroma,296 palate/texture,255 finish. |
 | Physical device | Desktop CSS viewport and text simulation only; physical iPhone/VoiceOver/install-disconnect unverified. |
 
-Earlier measurements: [992 archive](METRICS_HISTORY_through-992.md). [976 snapshot](METRICS_HISTORY_through-976.md).
+Exact 981–1005 layout, word-match and benchmark details are retained in [1018 metrics archive](METRICS_HISTORY_through-1018.md). Earlier measurements: [992 archive](METRICS_HISTORY_through-992.md). [976 snapshot](METRICS_HISTORY_through-976.md).
 
 Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Through 635](METRICS_HISTORY_through-635.md) · [Through 710](METRICS_HISTORY_through-710.md) · [Through 813](METRICS_HISTORY_through-813.md) · [Through 899](METRICS_HISTORY_through-899.md). [Latest archive manifest](audits/docs-archive-through-899.json).
 
@@ -46,19 +46,14 @@ Archive 976: [Through 976](METRICS_HISTORY_through-976.md). [Manifest](audits/do
 
 Archive 981: [Through 981](METRICS_HISTORY_through-981.md). [Manifest](audits/docs-archive-through-981.json).
 
-- Verified981 desktop CSS320×568/root32: Mimosa answer button419px, Bud Light258px, unknown Meiomi177px; zero horizontal issues or undersized targets. Prioritize shorter hierarchy without reducing type or omitting material facts.
 
-- Verified992 desktop CSS320×568/root32 matched prior answer heights: Mimosa419→332, Gumbo540→472, Black Magic ingredients540→402, Blanche620→472, Meiomi palate298→227, Black Magic expected palate379→297 CSS px. Button width247→263; unchanged 26px type; 40.3→35.1px line height. Exact label text and qualifiers retained, no measured issues or effective short targets in six views. No physical-device or real-user latency claim.
 
 Archive 987: [Through 987](METRICS_HISTORY_through-987.md). [Manifest](audits/docs-archive-through-987.json).
 
-- Candidate 998 synthetic exact source query blood: catalog word-prefix 3→exact 1; original Ingredients 2→1. Voodoo Child remains; unrelated Bloody Mary word-prefix matches removed only from explicit exact question. Ordinary unquoted search unchanged.
 
 Archive 992: [Through 992](METRICS_HISTORY_through-992.md). [Manifest](audits/docs-archive-through-992.json).
 
-- Candidate 1005 synthetic 240 render simulations ×4 prospect reads: 960→240 full membership scans, equal total memberships. 58.42→11.98ms single Node run; not measured app latency.
 
-- Verified999 actual desktop CSS320×568/root32: exact ingredient questions recorded orgeat2/training orgeat2; blood both exact1, ordinary catalog prefix3 with unrelated Bloody Mary words. Four question & four result views zero issues/short targets, buttons262px recorded/297px training. Controlling cache verified core19/19 and food, PDFs0/25 optional. Not actual disconnect, app latency, or physical-device verification.
 
 Archive 999: [Through 999](METRICS_HISTORY_through-999.md). [Manifest](audits/docs-archive-through-999.json).
 
@@ -69,3 +64,7 @@ Archive 1006: [Through 1006](METRICS_HISTORY_through-1006.md). [Manifest](audits
 1012 actual publication: 284/284 exact paths, 1875 tests each timezone. CSS320×568/root32 actual proof80/40 ABV with separate alternate43/86, source/back focus and comparison40/45 with exact returns. Offline pack complete 0→25/25 PDFs, core19/19/menu verified, separate recheck25/25; no automatic pack fetch. Eight measurements zero overflow; first comparison three short targets, repeat zero. Synthetic desktop not physical device or actual disconnection.
 
 Archive 1012: [Through 1012](METRICS_HISTORY_through-1012.md). [Manifest](audits/docs-archive-through-1012.json).
+
+1018 actual live CSS320×568/root32 six measured layouts zero overflow/short targets. Zero-match Bourbon pine 472→437 CSS px (−35, ~7.4%), caveats unchanged. Direct compare40/45 strength heading/back/jump, Aperol proof22 recorded/ABV11 sourced, Bernheim ABV45 recorded/proof90 sourced; rapid close/retype input retained. Controller1018 core19/19/menu and PDF25/25 survived normal update1012→1018. 290/290 exact public paths, 1890 tests per zone. Synthetic desktop, not physical device or actual disconnected behavior.
+
+Archive 1018: [Through 1018](METRICS_HISTORY_through-1018.md). [Manifest](audits/docs-archive-through-1018.json).
