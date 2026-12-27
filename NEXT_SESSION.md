@@ -10,13 +10,13 @@ Actual 916 desktop browser 06:27 UTC: cached906 update ready, closed our tempora
 
 Follow-up actual desktop 906 fixture at 06:24 UTC: opened cached899 with update ready, closed only our temporary tab and reopened at exact906. Daily Drink Specials chart shows six exact source rows with group scope; simulated CSS320×568/root32px measured zero overflow and zero effective short targets. No physical phone, VoiceOver or installed-disconnect verification.
 
-Verified live revision 906 through [PR255](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/255), actual main `1c43976a74f9d8856d8286ca56f884dfd5daac32`, tree `5265afc7bd8573783603fbd088ec639478e0cc11`, tested head `742e6da68b74991b04d6bc70d423cbae9aa89447`, exact tested merge `429bd62f40c6510779b2c16ebed76fbd2219b9e0`. [CI52065216537](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52065216537) NY22 and UTC24 each 1,590/1,590, zero skipped, 44 release hashes. [Pages52065921933](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52065921933) all three jobs successful on exact main; 134/135 exact files on first read, README HTTP 503 resolved on one retry with exact SHA-256, total 135/135. Live cloud browser timed out during navigation; no actual 906 mobile-layout or physical iPhone claim. Main post-merge Validate52065922991 pending when checked. User informed 06:02 UTC. Later desktop 906 follow-up recorded above.
-
-Verified live revision 899 through [PR254](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/254), actual main `5bd319828fd53d46ef3260225dbf658bd9587586`, tree `4d86cfb37140266ed0771b47e183da2968232fcf`, tested head `596561a59572fab7783c9a8a41185d4af2d7209e`, exact tested merge `8e54bf153ce09afe2db37a44a273c8d0b8cb4f3b`. [CI52063639182](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52063639182) NY22 and UTC24 each 1,575/1,575, zero skipped, 44 release hashes; local exact UTC24 additionally 1,575/1,575. [Pages52064607729](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52064607729) all three jobs successful, 135/135 exact public files. Actual desktop fixture prior892 showed update ready; closing own temporary tab and reopening activated899. CSS320×568/root32px: two official allergen PDF links with dates and exact preparation caveat; Kids Menu 4 ordering cards and 13 choices; Sides answer concealed then revealed all five choices and linked source. Both measured zero overflow/effective short targets; Saved0 after ending synthetic round. No physical iPhone, VoiceOver or installed-disconnect verification. User informed 05:47 UTC.
-
-Follow-up actual 892 desktop fixture, 05:42 UTC: reopened exact revision892, Kids Menu 13 listed choices and accurate rule, Brunch five standalone rates, both CSS320×568/root32 zero measured issues/effective short targets, Saved0. The earlier cached observation remains recorded.
+Earlier exact verified 906 and 899 details are preserved in [916 recovery archive](NEXT_SESSION_HISTORY_through-916.md); the newer 906 actual desktop test above is retained separately.
 
 ## Resume the current batch
+
+## Candidate 924 — compact recovery documentation after confirmed budget failure
+
+Existing unchanged archive-899 test on exact draft922 failed total active five docs 56,894 bytes (limit <50,000); entire 923 active docs 58,215. Archive five exact files from actual verified main916 (43,204 bytes, pinned tree/SHA-256) and preserve all previous archive links; consolidate older candidate records into exact archive plus index, keep current verified release and all recent 917–923 detail. Active docs compacted to 35,533 bytes before final test record. All five archive suites, new exact916 hash test, worker and layout checks75/75 in both zones. No existing assertion removed or weakened, no user data or runtime feature change (revision/cache marker only).
 
 ## Candidate 923 — venue weekday beverage program shortcut
 
@@ -46,73 +46,27 @@ Happy Hour beverage chart now links to the exact 13 recorded Happy Hour food dis
 
 One collapsed "Published beverage programs" control makes the existing exact search reference routes discoverable without remembering their phrase. Seven choices show their actual source row counts, not product matches. Selecting alone changes nothing; Open replaces only search words with a history entry, preserves other filters, focuses the chart and closes Refine. Back restores original query. Hidden in Saved/Recent, training/tasting/ingredient-only, pending dish and active practice; delayed search disables the stale action, pause restores it. Native summary, select, wrapped button static 44px minimum rules. RED2 feature and RED1 CSS guards; broad61/61 each zone; additional practice guard1/1 each. Actual geometry unverified. 916 exact replacement CI52067413394 started after draft update; older local 912 full interrupted as superseded after deterministic NY CI failure and isolated repro.
 
-## Candidate 916 — repair CI-detected selector collision without changing test
+## Earlier candidates, exact detail archived through verified 916
 
-[CI52066327306](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52066327306) on draft 912: Node22/New York 1602/1603, failure at app-service.test.mjs:195 (empty selected service-scope text); Node24/UTC cancelled by matrix. Exact isolated failure reproduced on 912 and 915. The new hidden Happy Hour window from 909 used the profile service-scope class and appeared earlier in the DOM; separate its class while sharing the exact same style declaration. The unchanged original test passes locally Node24.24.0 New York isolated and UTC broad53/53, including three exact conditional wine profiles. Broader New York run in progress. No test is removed, skipped or weakened, no source data or user-facing text changes. Full fresh CI is required on the expanded 916 candidate, do not merge 912.
+[Exact 916 recovery record](NEXT_SESSION_HISTORY_through-916.md) preserves all prior candidate details, including the original source, tests, baseline, correction and chronology. Condensed index retained:
 
-## Candidate 915 — profile → exact published group reference → original profile
-
-Eleven existing conditional group-rate profiles now link directly to the appropriate canonical beverage program chart (Old Fashioneds → Monday, Frozen Hurricane → Tuesday, six featured spirit references → Happy Hour, High Noon Black Cherry → Brunch bucket). No inferred exact membership or price. One explicit action opens the reference heading; the existing Return control restores the original profile, query, focus and history. A changed route removes the return; practice hides it and an explicit pause restores it. RED2→GREEN2; self-criticism reproduced visible Return during practice and missing restore after pause, corrected. Affected16/16 in both time zones. No physical browser geometry claim.
-
-## Candidate 914 — compact source-only search recovery
-
-Explicit source/group or named-section intent with no matching drink profiles now shows a compact zero-results note and one action to clear only the service query, keeping family, dish and other filters. Existing ordinary empty result and no-reviewed-pairing recovery remain unchanged. Pending dish recovery never advertises an unusable clear-only action. RED3→GREEN3; affected13/13 in both zones.
-
-## Candidate 913 — precise program labels in recall, checkpoint compatibility
-
-Group-price recall prompts include the exact menu-program heading (e.g. Hurricanes · Fat Tuesdays), so the user can distinguish the named promotions without seeing the rate or version caveat early. Existing 912 card IDs and source fingerprint remain identical for this presentation-only addition; actual changed rate/source/scope still invalidate. Three RED assertions including old-fingerprint regression, repaired12/12 each zone.
-
-## Candidate 912 — source-scoped group rate practice
-
-Explicit beverage program queries now reuse existing price practice with separate stable group/package card identities and exact scope/source fingerprints. Six Happy Hour beverage rows, six Daily Specials rows or exact named subprograms; actual product price practice remains separate. Group answers hide the chart and related section action, show dated group wording and no exact product/serving inference; private same-tab pause/resume stores no answer text. RED2→GREEN2; broad21/21 each zone and five explicit search behavior checks5/5 each.
-
-## Candidate 911 — explicit search answer focus
-
-Submitting source-only beverage queries with zero actual drink results now focuses the visible program heading; exact named section with zero actual cards focuses its counted shortcut. Genuine drink results retain primary result focus, typing remains non-disruptive. RED2→GREEN2; exact focus2/2 both zones, broader UTC returned 84 passes and a file-level app-advanced.test.mjs failure after 99 seconds, no individual failing assertion; explicit focus2/2 both and affected search behavior5/5 each on 912. NY broad 104/104 passed; isolated UTC app-advanced rerun94/94 with no failure, earlier file-level failure not reproduced. Exact full CI still required.
-
-## Candidate 910 — connect published program chart to exact related roster
-
-Happy Hour chart offers counted existing eight named cocktail section (other restrictions preserved); Bourbon Bash chart offers only one exact named cocktail. Explicit contextual action; no inferred section for Hurricanes, monthly flight, High Noon bucket or ambiguous Brunch special, family mismatch hides. Back restores source query/chart. RED2→GREEN2; affected16/16 each zone.
-
-## Candidate 909 — exact Happy Hour beverage chart from search
-
-Explicit Happy Hour/menu/prices/drinks queries surface the six beverage rows from the existing dated chart, exact bar-only window once, group scopes rather than product prices, source/date unchanged (2026-12-26). Food deals stay in existing dish lookup; group names and actual bottle eligibility unconfirmed. Switching to a daily program clears the shared window and updates source date. RED2→GREEN2; affected16/16 both zones.
-
-## Candidate 908 — exact named menu-section query shortcut
-
-Explicit global queries for Happy Hour cocktails, After-dinner drinks, Brunch cocktails, Monday wines, Frozen cocktails and Spirit Forward cocktails now offer one counted action opening the existing section, clearing only its exact intent phrase and retaining other filters, including compatible selected dish. Actual drink matches never replaced automatically; incompatible selection or pending query hides action; Back restores original route. RED3→GREEN3; affected22/22 each zone.
-
-## Candidate 907 — exact verified 899 archive and compact active recovery
-
-Archived 168,258 exact source bytes from actual main 899 (5bd319828fd53d46ef3260225dbf658bd9587586), pinned source tree and SHA-256 for each of five documents. Active documentation 179,469 → 29,734 bytes before this record; current 900–906 candidates and latest verified browser/CI evidence retained. RED2→GREEN2; five archive suites10/10 in both zones. No app/runtime performance claim.
-
-## Candidate 906 — service context from the same program reference
-
-Bourbon collection stage summary now uses the exact dated group half-off wording without adding bottle membership; Fat Tuesday food lookup shows separate group Hurricane $6 source context in its actual special scope, hides it while practicing or reviewing Kids/allergen references. Global exact program panel source date/link now reads canonical rows. No pairings or product price matches added. RED2→GREEN2; affected24/24 each zone and archive2/2 UTC.
-
-## Candidate 905 — direct daily beverage program lookup
-
-Exact all-text queries such as daily drink specials, Bourbon Bash drinks, Fat Tuesday drinks, Brunch drink special, monthly whiskey flights, and High Noon buckets show sourced group/program wording directly above ordinary drink results. Six Daily Specials rows with exact amounts/unit limitations and separate bucket. Never regular price matches or asserted stock, flight contents, pairing or exact product eligibility. Source rechecked official HTML 2026-12-27. Private Saved/Recent and narrow corpora excluded; pending search hides stale panel. RED3→GREEN3; affected23/23 each zone.
-
-## Candidate 904 — separate High Noon Brunch bucket reference
-
-Official location-linked Brunch Cocktails HTML, checked 2026-12-27: High Noon bucket of five $20, explicitly not bottomless, flavors not specified. The existing Black Cherry profile displays this brand/package group reference separately from the $7 each Bottles & Cans listing; no exact Brunch membership, flavor, product or unit price inference. RED2→GREEN2; affected12/12 each zone.
-
-## Candidate 903 — group rates on ten ambiguous service profiles
-
-Official location-linked HTML Daily Specials rechecked 2026-12-27: Voodoo Old Fashioneds $6 Monday, Hurricanes $6 Tuesday, both dine-in; exact expression/version not specified. Three Old Fashioned and one Frozen Hurricane profile show separately sourced group price wording. Six existing featured-spirit brand-only profiles share the already verified Happy Hour $7.50 group rate (2026-12-26, mixers listed). No exact product price, ABV, membership, regular price match or special practice added. Existing context dates preserved. RED2→GREEN2; UTC19+2/21 and NY21/21.
-
-## Candidate 902 — explicit additional scoop practice
-
-Exact ice cream flavor/additional scoop requests in compatible meal scope now offer two ordering cards (charge and listed flavors), with source-linked caveats and distinct stable same-tab checkpoint. Bare ice cream and blank Dessert keep real dish detail/price practice. Answers and price panel hidden during the round, no answer payload stored, pause and reload restore exact revealed question. RED2→GREEN2; affected21/21 each zone.
-
-## Candidate 901 — dated additional dessert scoop and five flavors
-
-Official location-linked HTML Lunch and Dinner Desserts sections (checked 2026-12-27, [menu](https://voodoobayou.com/menu/)) both state $3 per additional scoop and five flavors. Separate reference in Dessert browse and explicit ice cream requests; regular dessert cards and actual drink matches retained, no standalone or Kids price, no service or allergy assurance; $3 regular price query never includes the reference. Source only HTML; PDF link could not be independently opened, no claim. RED2→GREEN2; affected16/16 in both zones.
-
-## Candidate 900 — direct answer focus across ordering detours
-
-Named references opened from global search and second-dish budget now land on the actual answer heading, including after the native disclosure toggle; ordinary manual opening still focuses the query. Existing table, route, private query retained. Direct buttons share one focus helper; existing old field-focus assertion replaced with the precise answer-focus assertion, all selection/scope guards retained. RED2→GREEN2; affected18/18 in both zones.
+- Candidate 916: CI regression fixed with distinct hidden chart window class and identical CSS, original wine assertion unmodified; prior draft 912 NY1602/1603, UTC cancelled; exact 916 full CI and local pass above.
+- Candidate 915: 11 ambiguous group-context profiles open one of four exact charts and return to origin/focus; practice guard.
+- Candidate 914: compact source-only empty state, only clears query; pending guard.
+- Candidate 913: actual program labels in group recall; prior 912 source fingerprint stable.
+- Candidate 912: separate stable group-rate practice.
+- Candidate 911: Enter focuses actual source-only answer.
+- Candidate 910: exact 8 HH/1 Bourbon Bash named roster links.
+- Candidate 909: six source HH beverage rates and shared bar-only window.
+- Candidate 908: counted named menu section exact intents preserve filters.
+- Candidate 907: exact five-doc archive of actual 899 main, 168,258 bytes.
+- Candidate 906: source-qualified group context in Bourbon/Fat Tuesday workflow.
+- Candidate 905: six daily beverage program rows and exact global lookup.
+- Candidate 904: separate High Noon five/$20 bucket and $7 single; no flavor membership.
+- Candidate 903: ten conditional group rates, not exact product eligibility.
+- Candidate 902: two additional scoop ordering recall cards.
+- Candidate 901: separate $3 additional scoop and five listed flavors.
+- Candidate 900: direct ordering answer heading focus.
 
 ## Stable baseline and next priorities
 
@@ -122,3 +76,5 @@ Named references opened from global search and second-dish budget now land on th
 - Continue practical service workflows and focused usability/reliability assessment; no redundant features or invented evidence. Check latest PR and both CI jobs, verify actual Pages bytes, and report only meaningful verified results.
 
 Exact historical snapshots: [Through 499](NEXT_SESSION_HISTORY_through-499.md) · [Through 635](NEXT_SESSION_HISTORY_through-635.md) · [Through 710](NEXT_SESSION_HISTORY_through-710.md) · [Through 813](NEXT_SESSION_HISTORY_through-813.md) · [Through 899](NEXT_SESSION_HISTORY_through-899.md). [Latest archive manifest](audits/docs-archive-through-899.json).
+
+Exact verified documentation through 916: [Through 916](NEXT_SESSION_HISTORY_through-916.md). [Archive manifest](audits/docs-archive-through-916.json).
