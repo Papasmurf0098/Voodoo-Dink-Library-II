@@ -32,6 +32,9 @@ export const SCENARIOS=Object.freeze({
   'choice-pairing-single':'../../?q=Does+Meiomi+go+with+Raw+Oysters%3F',
   'choice-pairing-compare':'../../?q=Compare+pairings+for+Monkey+Shoulder+and+Weller+with+Brick+Oven+Roasted+Chicken',
   'choice-price-ambiguous':'../../?q=How+much+is+Cajun%3F',
+  'choice-mixed-price':'../../?q=How+much+is+Watermelon%3F',
+  'choice-mixed-wording':'../../?q=Does+Peach+list+lemon%3F',
+  'choice-food-detail':'../../?q=What+is+in+Carbonara%3F',
 });
 // Test-only root text scaling. It is not iOS Dynamic Type, page zoom, or
 // a guarantee that px-based app text responds to this simulation.
@@ -55,6 +58,7 @@ function focusKind(el){
     ['.supplemental-result-link','product-result'],
     ['.card-open','catalog-card'],
     ['[data-action="choose-availability-name"]','name-choice'],
+    ['[data-action="choose-menu-price-name"]','menu-name-choice'],
     ['#drinkQuestionJump','direct-answer'],
     ['#foodProgramQueryRetry','menu-retry'],
     ['.profile-back','profile-close'],
@@ -83,7 +87,7 @@ export function startFocusTrace(frame){
   const focus=event=>sample(event.type,focusKind(event.target));
   const click=event=>{
     const kind=focusKind(event.target);
-    if(!['product-result','catalog-card','profile-close','product-note-link','profile-control','name-choice','direct-answer','menu-retry'].includes(kind))return;
+    if(!['product-result','catalog-card','profile-close','product-note-link','profile-control','name-choice','menu-name-choice','direct-answer','menu-retry'].includes(kind))return;
     sample('click',kind);
     const frameId=win.requestAnimationFrame(()=>{frames.delete(frameId);sample('frame',kind);});
     frames.add(frameId);
@@ -118,7 +122,7 @@ const CONTAINERS=[
   '.stage-header','.category-browser','.filter-drawer','.pairing-finder','.selected-dish','.dish-service-evidence','.dish-lookup-choice','.dish-regular-options','.table-pairing','.table-pairing-card',
   '.result-bar','.label-checklist-export','#labelChecklistFallback','.training-field-control','.study-panel','#studyExamples .note-group','.catalog-card','.breadcrumbs ol','.profile-panel','.profile-toolbar','.profile-section-chooser','.profile-previous',
   '.profile-scroll','.profile-hero','.profile-grid','.profile-facts',
-  '.service-brief','.service-brief-heading','.service-menu-status','#profileMenuAvailability','#compareMenuEvidence','#drinkAvailabilityLookupScope','#drinkQuestionJump','#availabilityNameChoices','#availabilityNameChoiceButtons','#searchQuestionHelp','.search-question-subtopic','.service-secondary-pairing','.palate-exploration','.palate-exploration__choices','.comparison-panel','.compare-columns','.training-build-grid',
+  '.service-brief','.service-brief-heading','.service-menu-status','#profileMenuAvailability','#compareMenuEvidence','#drinkAvailabilityLookupScope','#drinkQuestionJump','#availabilityNameChoices','#availabilityNameChoiceButtons','#menuPriceNameChoices','#menuPriceNameChoiceButtons','#searchQuestionHelp','.search-question-subtopic','.service-secondary-pairing','.palate-exploration','.palate-exploration__choices','.comparison-panel','.compare-columns','.training-build-grid',
 ];
 // A valid horizontal measurement does not prove the fixed modal toolbar
 // is reachable: programmatic scrollIntoView can scroll an overflow:hidden
@@ -176,8 +180,10 @@ function measureComparisonStudyAccess(doc,win,visible){
 }
 // Name-choice metrics reveal no names, query, catalog IDs or text. Count
 // only visible enabled choices and sample their actual viewport hit targets.
-function measureNameChoiceAccess(doc,win,visible){
-  const choices=[...doc.querySelectorAll('#availabilityNameChoices button[data-action="choose-availability-name"]')].filter(el=>!el.disabled&&visible(el));
+const NAME_CHOICE_BUTTONS='#availabilityNameChoices button[data-action="choose-availability-name"]';
+const MENU_CHOICE_BUTTONS='#menuPriceNameChoices button[data-action="choose-menu-price-name"]';
+function measureNameChoiceAccess(doc,win,visible,selector=NAME_CHOICE_BUTTONS){
+  const choices=[...doc.querySelectorAll(selector)].filter(el=>!el.disabled&&visible(el));
   const metrics=choices.map(el=>{
     const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
     const fullyVisible=r.width>0&&r.height>0&&r.left>=-1&&r.right<=win.innerWidth+1&&r.top>=-1&&r.bottom<=win.innerHeight+1;
@@ -192,13 +198,13 @@ function measureNameChoiceAccess(doc,win,visible){
 }
 // The title can be rendered yet entirely above the viewport. Report only
 // its fixed geometric bounds and how many enabled choices describe it.
-function measureNameChoiceScope(doc,win,visible){
-  const title=doc.querySelector('#availabilityNameChoiceTitle');
+function measureNameChoiceScope(doc,win,visible,selector=NAME_CHOICE_BUTTONS,titleId='availabilityNameChoiceTitle'){
+  const title=doc.querySelector('#'+titleId);
   if(!title||!visible(title))return null;
-  const rect=title.getBoundingClientRect(),choices=[...doc.querySelectorAll('#availabilityNameChoices button[data-action="choose-availability-name"]')].filter(el=>!el.disabled&&visible(el));
+  const rect=title.getBoundingClientRect(),choices=[...doc.querySelectorAll(selector)].filter(el=>!el.disabled&&visible(el));
   const fullyVisible=rect.height>0&&rect.width>0&&rect.left>=-1&&rect.right<=win.innerWidth+1&&rect.top>=-1&&rect.bottom<=win.innerHeight+1;
   return {top:Math.round(rect.top),bottom:Math.round(rect.bottom),height:Math.round(rect.height),visibleHeight:Math.round(Math.max(0,Math.min(rect.bottom,win.innerHeight)-Math.max(rect.top,0))),fullyVisible,
-    choiceCount:choices.length,describedChoiceCount:choices.filter(el=>(el.getAttribute('aria-describedby')||'').split(/\s+/).includes('availabilityNameChoiceTitle')).length};
+    choiceCount:choices.length,describedChoiceCount:choices.filter(el=>(el.getAttribute('aria-describedby')||'').split(/\s+/).includes(titleId)).length};
 }
 export function measureLayout(frame){
   const doc=frame.contentDocument,win=frame.contentWindow;
@@ -253,7 +259,7 @@ export function measureLayout(frame){
   const titleMetrics=title&&visible(title)?{fontSize:titleStyle.fontSize,lineHeight:titleStyle.lineHeight,height:Math.round(title.getBoundingClientRect().height)}:null;
   const reader=doc.querySelector('.profile-scroll');
   const readerHeight=reader&&visible(reader)?reader.clientHeight:null;
-  const readingMetrics=['.service-brief-grid p','.tasting-prose p','.compare-row p','.training-build-grid li','#studyQuestion','#studyAnswer p','.selected-dish > p','.dish-lookup-choice span','.dish-context-match','.table-pairing-reason p','#tablePairingCount','#tablePairingProgram','.table-pairing-type','.service-secondary-pairing > p','#tablePairingSearchCount','#libraryRevision','.library-footer a[href="RELEASE_NOTES.md"]','#offlineCheckStatus','#offlinePdfPackStatus','#dishLookupCount','.dish-lookup-note','.dish-examples-note','.dish-example-flavor','.dish-example small','.dish-example-caution','#tablePairingMenuContext','.table-pairing-flavor','.table-pairing-strength','.service-menu-status','#profileMenuAvailability','#compareMenuEvidence p','#drinkAvailabilityLookupScope','#drinkQuestionJump','#availabilityNameChoices p','.search-question-subtopic p']
+  const readingMetrics=['.service-brief-grid p','.tasting-prose p','.compare-row p','.training-build-grid li','#studyQuestion','#studyAnswer p','.selected-dish > p','.dish-lookup-choice span','.dish-context-match','.table-pairing-reason p','#tablePairingCount','#tablePairingProgram','.table-pairing-type','.service-secondary-pairing > p','#tablePairingSearchCount','#libraryRevision','.library-footer a[href="RELEASE_NOTES.md"]','#offlineCheckStatus','#offlinePdfPackStatus','#dishLookupCount','.dish-lookup-note','.dish-examples-note','.dish-example-flavor','.dish-example small','.dish-example-caution','#tablePairingMenuContext','.table-pairing-flavor','.table-pairing-strength','.service-menu-status','#profileMenuAvailability','#compareMenuEvidence p','#drinkAvailabilityLookupScope','#drinkQuestionJump','#availabilityNameChoices p','#menuPriceNameChoices p','.search-question-subtopic p']
     .flatMap(selector=>{
       const sample=[...doc.querySelectorAll(selector)].find(visible);
       if(!sample)return [];
@@ -268,7 +274,7 @@ export function measureLayout(frame){
   };
   const studyExampleMetrics=exampleGroup?{...dimensions(exampleGroup),gridColumns:win.getComputedStyle(exampleGroup).gridTemplateColumns,
     children:[...exampleGroup.children].filter(visible).map(child=>({kind:child.tagName,...dimensions(child)}))}:null;
-  return {ready:true,viewport,viewportHeight:win.innerHeight,documentWidth,titleMetrics,readerHeight,profileChromeMetrics:measureProfileChrome(doc,win),comparisonStudyAccess:measureComparisonStudyAccess(doc,win,visible),nameChoiceAccess:measureNameChoiceAccess(doc,win,visible),nameChoiceScope:measureNameChoiceScope(doc,win,visible),rootFontSize:win.getComputedStyle(doc.documentElement).fontSize,readingMetrics,studyExampleMetrics,documentScrollWidth:doc.documentElement.scrollWidth,
+  return {ready:true,viewport,viewportHeight:win.innerHeight,documentWidth,titleMetrics,readerHeight,profileChromeMetrics:measureProfileChrome(doc,win),comparisonStudyAccess:measureComparisonStudyAccess(doc,win,visible),nameChoiceAccess:measureNameChoiceAccess(doc,win,visible),nameChoiceScope:measureNameChoiceScope(doc,win,visible),menuChoiceAccess:measureNameChoiceAccess(doc,win,visible,MENU_CHOICE_BUTTONS),menuChoiceScope:measureNameChoiceScope(doc,win,visible,MENU_CHOICE_BUTTONS,'menuPriceNameChoiceTitle'),rootFontSize:win.getComputedStyle(doc.documentElement).fontSize,readingMetrics,studyExampleMetrics,documentScrollWidth:doc.documentElement.scrollWidth,
     bodyScrollWidth:doc.body.scrollWidth,containerCount:boxes.length,issues:boxes.filter(x=>x.issue),
     shortControlCount:shortControls.length,shortControls:shortControls.slice(0,15),
     labelCoveredControlCount:labelCoveredControls.length,labelCoveredControls:labelCoveredControls.slice(0,15),
