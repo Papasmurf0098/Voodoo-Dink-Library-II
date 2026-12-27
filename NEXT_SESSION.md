@@ -1,6 +1,6 @@
 # Voodoo Drink Library II · verified recovery handoff
 
-## Resume immediately — verified revision 1046 (exact archives through 813, 899, 916, 929, 939, 947, 954, 959, 965, 971, 976, 981, 987, 992, 999, 1006, 1012, 1018, 1024, 1030, 1035, 1041 and 1046)
+## Resume immediately — verified revision 1051 (exact archives through 813, 899, 916, 929, 939, 947, 954, 959, 965, 971, 976, 981, 987, 992, 999, 1006, 1012, 1018, 1024, 1030, 1035, 1041, 1046 and 1051)
 
 899 `5bd319828fd53d46ef3260225dbf658bd9587586`
 916 `a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0`
@@ -35,53 +35,65 @@
 
 1046 `5e010ee54542c5b821afb89ef27c0b083210f8e5`
 
-Verified live 1046 · [PR278](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/278) tree58e7bb5efd0dd3459649b467b1c878ccd958cd48, exact merge b2af90ee2f14723cab3a8062b9b04c51730c4e82. [CI52114896922](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52114896922) NY22/UTC24 1970/1970 each (local NY same),44 hashes, zero fail/cancel/skip/todo. [Pages52116451951](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52116451951) all3 successful,320/320 public paths. Actual Chrome 1041 two actions→1046 one to clear exact Wine/Red wine pair while retaining Listed; exact Compare focused; explicit prior URL restored. Single-filter return also verified route/focus. Normal close/reopen update. Prior1041 cache19/19 +25 PDFs verified, not recounted on1046. Desktop only; no physical phone/VoiceOver/disconnect. User report13:37 UTC.
+1051 `5f438a3db58d35ce6b77b19ede317d481b60f29a`
 
-Earlier: [1046 archive](NEXT_SESSION_HISTORY_through-1046.md), [1041 archive](NEXT_SESSION_HISTORY_through-1041.md), [1035 archive](NEXT_SESSION_HISTORY_through-1035.md).
+Verified live 1051 · [PR279](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/279) tree3965752723193d49a512de9f54455590325e2e67, merge ba8fa74c4b3097e1c60401d3065412e5820611de. [CI52117338134](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52117338134) 1980/1980 each NY22/UTC24 (local NY same),44 hashes, zero fail/cancel/skip/todo. [Pages52119260141](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52119260141) all3 success,326/326 paths. Chrome1046 spoken Stella price query0 results→1051 $7 each/Drafts; contracted ABV40, lower ABV40 vs45, higher price Bellini11/Aperol14 same Bubbles scope, exact source panel and settled return (first rapid close no-op, cause unproven). Gumbo lunch/dinner small/large rates, four Happy Hour oysters same route. Normal update close/reopen. Desktop only, no new cache counts or physical device/VoiceOver/disconnect. User report14:02UTC.
+
+Earlier: [1051 archive](NEXT_SESSION_HISTORY_through-1051.md), [1046 archive](NEXT_SESSION_HISTORY_through-1046.md), [1041 archive](NEXT_SESSION_HISTORY_through-1041.md).
 
 ## Resume the current batch
 
+## Candidate 1061 — component scope before findings.
+
+Live1056 root32 component858px, caution below fold. Lead wording-only/no allergen verification, trim repeat, full source/absence/recipe caution retained. RED1→GREEN1.
+
+## Candidate 1060 — guard every profile source jump.
+
+Shared manual source/return focus, outer scroll guard, inner reader intact, initial retry protected. RED2→GREEN2; 39 broad tests.
+
+## Candidate 1059 — measure fixed profile chrome.
+
+Fixture v18 detects modal scroll/close reachability, separate from horizontal overflow; geometry only. RED1→GREEN1.
+
+## Candidate 1058 — keep modal toolbar in viewport.
+
+Live1051 price source panel116/reader3025, toolbar top−83/close−70. Clip shell; reset scroll fallback, preserve reader. Remeasure live. RED2→GREEN2.
+
+## Candidate 1057 — exact archive of verified 1051.
+
+Five exact published docs, current handoff.
+
 ## Candidate 1056 — discoverable source-specific component outcomes.
 
-Emphasize scoped recorded/original findings (including unknown), not unqualified ingredient names. Two examples plus explicit wording-only caution; exact existing action/filters unchanged. RED2→GREEN2.
+Scope-specific emphasis, two examples, wording-only caution; filters/action unchanged. RED2→GREEN2.
 
 ## Candidate 1055 — separate drink component references.
 
-Exact drink checks separate recorded notes/original lines, preserve conflicts and no absence/allergen clearance. Training-only hit opens original ingredients; filter recovery intact. RED3→GREEN3.
+Separate drink notes/original lines, training-only opens original, conflicts/no absence/allergen clearance. RED3→GREEN3.
 
 ## Candidate 1054 — exact recorded dish component check.
 
-Exact dish phrase mention, not inclusion/absence; optional wording/date/scope, no recipe/allergen clearance. Filters/detail retained, term updates, wait for menu. RED3→GREEN3.
+Dish wording mention only, retain optional/date/scope; no absence/allergen clearance, exact filters/detail/menu wait. RED3→GREEN3.
 
 ## Candidate 1053 — example-topic jump.
 
-Actual Chrome1046 320×568/root32: guide4125px, Drink heading1701px down. Topic jumps focus/scroll without query/filter change; close returns summary. RED3→GREEN3, original guard retained. Recheck live.
+Chrome1046 320×568/root32 guide4125px, Drink heading1701px; topic jump/focus, close summary, filters unchanged. RED3→GREEN3.
 
 ## Candidate 1052 — rectangular direct-answer card and outcome emphasis.
 
-Chrome1046 320×568/root32 ABV answer542.4×263px, pill border crossed text corners; zero overflow/effective undersize. Rectangular12px and explicit outcome emphasis; text/type/targets retained. RED2→GREEN2; remeasure.
+Chrome1046 narrow/root32 ABV542×263, pill crossed text; zero overflow/undersize. Rectangular12px, outcome emphasis, unchanged type/targets. RED2→GREEN2.
 
-## Candidate 1051 — directional exact comparisons.
+## Published 1047–1051
 
-Lower ABV/proof, higher regular price; exact direction and unknown/equal/unit safeguards; source rank retained, ambiguous stronger rejected. RED2→GREEN2.
+- Candidate 1051 — directional exact comparisons.
+- Candidate 1050 — exact archive of verified 1046.
+- Candidate 1049 — spoken source programs.
+- Candidate 1048 — natural price and strength questions.
+- Candidate 1047 — named pairing return while menu loads.
 
-## Candidate 1050 — exact archive of verified 1046.
+[1051 recovery archive](NEXT_SESSION_HISTORY_through-1051.md).
 
-Five exact published docs; current handoff.
-
-## Candidate 1049 — spoken source programs.
-
-Spoken program scope opens existing rows/study/roster; no inferred rate or eligibility. RED2→GREEN2.
-
-## Candidate 1048 — natural price and strength questions.
-
-Exact spoken cost/contracted price/ABV/proof use existing scoped answers. Reject partial/special/served-strength/allergy qualifiers. RED2→GREEN2; 17 checks.
-
-## Candidate 1047 — named pairing return while menu loads.
-
-Named pairing keeps dormant marker without dish filter; validate drink/scope, then roster; unknown dish rejected. RED1→GREEN2.
-
-## Published candidates 1042–1046 (archived)
+## Published 1042–1046
 
 - Candidate 1046 — single-filter return.
 - Candidate 1045 — dormant dish-filter return.
@@ -91,7 +103,7 @@ Named pairing keeps dormant marker without dish filter; validate drink/scope, th
 
 [1046 recovery archive](NEXT_SESSION_HISTORY_through-1046.md).
 
-## Published candidates 1036–1041 (archived)
+## Published 1036–1041
 
 - Candidate 1041 — exact archive of verified 1035.
 - Candidate 1040 — exact menu-section guard for price shortcut.
@@ -102,7 +114,7 @@ Named pairing keeps dormant marker without dish filter; validate drink/scope, th
 
 [1041 recovery archive](NEXT_SESSION_HISTORY_through-1041.md).
 
-## Published candidates 1031–1035 (archived)
+## Published 1031–1035
 
 - Candidate 1035 — compact tiny budget answer.
 - Candidate 1034 — exact archive of verified 1030.
@@ -112,7 +124,7 @@ Named pairing keeps dormant marker without dish filter; validate drink/scope, th
 
 [1035 recovery archive](NEXT_SESSION_HISTORY_through-1035.md).
 
-## Published candidates 1025–1030 (archived)
+## Published 1025–1030
 
 - Candidate 1030 — direct small budget pairing shortlist.
 - Candidate 1029 — exact archive of verified 1024.
@@ -123,7 +135,7 @@ Named pairing keeps dormant marker without dish filter; validate drink/scope, th
 
 [1030 recovery archive](NEXT_SESSION_HISTORY_through-1030.md).
 
-## Published candidates 1019–1024 (archived)
+## Published 1019–1024
 
 - Candidate 1024 — exact archive of verified 1018.
 - Candidate 1023 — shared price-only zero-result recovery.
@@ -134,7 +146,7 @@ Named pairing keeps dormant marker without dish filter; validate drink/scope, th
 
 [1024 recovery archive](NEXT_SESSION_HISTORY_through-1024.md).
 
-## Published candidates 1013–1018 (archived)
+## Published 1013–1018
 
 - Candidate 1018 — exact archive of verified 1012.
 - Candidate 1017 — show partial numeric evidence in direct answers.
@@ -145,7 +157,7 @@ Named pairing keeps dormant marker without dish filter; validate drink/scope, th
 
 [1018 recovery archive](NEXT_SESSION_HISTORY_through-1018.md).
 
-## Published candidates 1007–1012 (archived)
+## Published 1007–1012
 
 - Candidate 1012 — exact archive of verified 1006.
 - Candidate 1011 — verify optional PDF pack as a complete current cache.
@@ -156,7 +168,7 @@ Named pairing keeps dormant marker without dish filter; validate drink/scope, th
 
 [1012 recovery archive](NEXT_SESSION_HISTORY_through-1012.md).
 
-## Published candidates 1000–1006 (archived)
+## Published 1000–1006
 
 - Candidate 1006 — exact archive of verified 999.
 - Candidate 1005 — bounded exact source-question prospect count cache.
@@ -168,7 +180,7 @@ Named pairing keeps dormant marker without dish filter; validate drink/scope, th
 
 [1006 recovery archive](NEXT_SESSION_HISTORY_through-1006.md).
 
-## Published candidates 993–999 (archived)
+## Published 993–999
 
 - Candidate 999 — archive verified 992 and durable archive tooling.
 - Candidate 998 — exact ingredient words in explicit questions.
@@ -180,7 +192,7 @@ Named pairing keeps dormant marker without dish filter; validate drink/scope, th
 
 [999 recovery archive](NEXT_SESSION_HISTORY_through-999.md).
 
-## Published candidates 988–992 (archived)
+## Published 988–992
 
 - Candidate 992 — preserve exact verified 987 development archive
 - Candidate 991 — exact category-qualified pairing questions.
@@ -190,7 +202,7 @@ Named pairing keeps dormant marker without dish filter; validate drink/scope, th
 
 [992 recovery archive](NEXT_SESSION_HISTORY_through-992.md).
 
-## Published candidates 982–987 (archived)
+## Published 982–987
 
 - Candidate 987 — preserve exact verified 981 development archive
 - Candidate 986 — exact sourced general style question, existing guide.
@@ -201,7 +213,7 @@ Named pairing keeps dormant marker without dish filter; validate drink/scope, th
 
 [987 archive](NEXT_SESSION_HISTORY_through-987.md).
 
-## Published candidates 977–981 (archived)
+## Published 977–981
 
 - Candidate 981 — exact verified 976 development archive
 - Candidate 980 — scoped price and ABV previews, no numeric inference.
@@ -211,7 +223,7 @@ Named pairing keeps dormant marker without dish filter; validate drink/scope, th
 
 [981 archive](NEXT_SESSION_HISTORY_through-981.md).
 
-## Published candidates 972–976 (archived)
+## Published 972–976
 
 - Candidate 976 — archive exact verified 971 development history
 - Candidate 975 — indexed exact listed beverage names, ambiguity unchanged
@@ -221,7 +233,7 @@ Named pairing keeps dormant marker without dish filter; validate drink/scope, th
 
 [976 archive](NEXT_SESSION_HISTORY_through-976.md).
 
-## Published candidates 966–971 (archived)
+## Published 966–971
 
 - Candidate 971 — preserve exact verified 965 development archive
 - Candidate 970 — optional discoverable examples of supported exact questions
@@ -232,7 +244,7 @@ Named pairing keeps dormant marker without dish filter; validate drink/scope, th
 
 [971 archive](NEXT_SESSION_HISTORY_through-971.md).
 
-## Published candidates 960–965 (archived)
+## Published 960–965
 
 - Candidate 965 — preserve exact verified 959 development archive
 - Candidate 964 — no irrelevant food-loading notice for known drink answers
@@ -243,7 +255,7 @@ Named pairing keeps dormant marker without dish filter; validate drink/scope, th
 
 [965 archive](NEXT_SESSION_HISTORY_through-965.md).
 
-## Published candidates 955–959 (archived)
+## Published 955–959
 
 - Candidate 959 — preserve exact verified 954 development archive
 - Candidate 958 — independent weekday promotional references link without merging price scopes
@@ -253,7 +265,7 @@ Named pairing keeps dormant marker without dish filter; validate drink/scope, th
 
 [959 archive](NEXT_SESSION_HISTORY_through-959.md).
 
-## Published candidates 948–954 (archived)
+## Published 948–954
 
 - Candidate 954 — preserve exact verified 947 development archive
 - Candidate 953 — stale weekday source labels refresh on resume
@@ -265,7 +277,7 @@ Named pairing keeps dormant marker without dish filter; validate drink/scope, th
 
 [954 archive](NEXT_SESSION_HISTORY_through-954.md).
 
-## Published candidates 940–947 (archived)
+## Published 940–947
 
 - Candidate 947 — compact exact verified development-memory archive
 - Candidate 946 — food-budget-to-pairing handoff retains exact dish price evidence
@@ -278,7 +290,7 @@ Named pairing keeps dormant marker without dish filter; validate drink/scope, th
 
 [947 archive](NEXT_SESSION_HISTORY_through-947.md).
 
-## Published candidates 930–939 (archived)
+## Published 930–939
 
 - Candidate 939 — distinguish counted menu dishes from reviewed drink pairings
 - Candidate 938 — count additional reviewed pairings when food words leave real drink results
@@ -293,7 +305,7 @@ Named pairing keeps dormant marker without dish filter; validate drink/scope, th
 
 [939 archive](NEXT_SESSION_HISTORY_through-939.md).
 
-## Published candidates 917–929 (archived)
+## Published 917–929
 
 - Candidate 929 — direct named menu roster opens its exact separate program chart
 - Candidate 928 — return from exact named roster to source query in app
@@ -342,44 +354,46 @@ Named pairing keeps dormant marker without dish filter; validate drink/scope, th
 
 Exact historical snapshots: [Through 499](NEXT_SESSION_HISTORY_through-499.md) · [Through 635](NEXT_SESSION_HISTORY_through-635.md) · [Through 710](NEXT_SESSION_HISTORY_through-710.md) · [Through 813](NEXT_SESSION_HISTORY_through-813.md) · [Through 899](NEXT_SESSION_HISTORY_through-899.md). [Latest archive manifest](audits/docs-archive-through-899.json).
 
-[Archive 916](NEXT_SESSION_HISTORY_through-916.md). [Archive manifest](audits/docs-archive-through-916.json).
+[v916](NEXT_SESSION_HISTORY_through-916.md). [Archive manifest](audits/docs-archive-through-916.json).
 
-[Archive 929](NEXT_SESSION_HISTORY_through-929.md). [Manifest](audits/docs-archive-through-929.json).
+[v929](NEXT_SESSION_HISTORY_through-929.md). [Manifest](audits/docs-archive-through-929.json).
 
-[Archive 939](NEXT_SESSION_HISTORY_through-939.md). [Manifest](audits/docs-archive-through-939.json).
+[v939](NEXT_SESSION_HISTORY_through-939.md). [Manifest](audits/docs-archive-through-939.json).
 
-[Archive 947](NEXT_SESSION_HISTORY_through-947.md). [Manifest](audits/docs-archive-through-947.json).
+[v947](NEXT_SESSION_HISTORY_through-947.md). [Manifest](audits/docs-archive-through-947.json).
 
-[Archive 954](NEXT_SESSION_HISTORY_through-954.md). [Manifest](audits/docs-archive-through-954.json).
+[v954](NEXT_SESSION_HISTORY_through-954.md). [Manifest](audits/docs-archive-through-954.json).
 
-[Archive 959](NEXT_SESSION_HISTORY_through-959.md). [Manifest](audits/docs-archive-through-959.json).
+[v959](NEXT_SESSION_HISTORY_through-959.md). [Manifest](audits/docs-archive-through-959.json).
 
-[Archive 965](NEXT_SESSION_HISTORY_through-965.md). [Manifest](audits/docs-archive-through-965.json).
+[v965](NEXT_SESSION_HISTORY_through-965.md). [Manifest](audits/docs-archive-through-965.json).
 
-[Archive 971](NEXT_SESSION_HISTORY_through-971.md). [Manifest](audits/docs-archive-through-971.json).
+[v971](NEXT_SESSION_HISTORY_through-971.md). [Manifest](audits/docs-archive-through-971.json).
 
-[Archive 976](NEXT_SESSION_HISTORY_through-976.md). [Manifest](audits/docs-archive-through-976.json).
+[v976](NEXT_SESSION_HISTORY_through-976.md). [Manifest](audits/docs-archive-through-976.json).
 
-[Archive 981](NEXT_SESSION_HISTORY_through-981.md). [Manifest](audits/docs-archive-through-981.json).
+[v981](NEXT_SESSION_HISTORY_through-981.md). [Manifest](audits/docs-archive-through-981.json).
 
-[Archive 987](NEXT_SESSION_HISTORY_through-987.md). [Manifest](audits/docs-archive-through-987.json).
+[v987](NEXT_SESSION_HISTORY_through-987.md). [Manifest](audits/docs-archive-through-987.json).
 
-[Archive 992](NEXT_SESSION_HISTORY_through-992.md). [Manifest](audits/docs-archive-through-992.json).
+[v992](NEXT_SESSION_HISTORY_through-992.md). [Manifest](audits/docs-archive-through-992.json).
 
-[Archive 999](NEXT_SESSION_HISTORY_through-999.md). [Manifest](audits/docs-archive-through-999.json).
+[v999](NEXT_SESSION_HISTORY_through-999.md). [Manifest](audits/docs-archive-through-999.json).
 
-[Archive 1006](NEXT_SESSION_HISTORY_through-1006.md). [Manifest](audits/docs-archive-through-1006.json).
+[v1006](NEXT_SESSION_HISTORY_through-1006.md). [Manifest](audits/docs-archive-through-1006.json).
 
-[Archive 1012](NEXT_SESSION_HISTORY_through-1012.md). [Manifest](audits/docs-archive-through-1012.json).
+[v1012](NEXT_SESSION_HISTORY_through-1012.md). [Manifest](audits/docs-archive-through-1012.json).
 
-[Archive 1018](NEXT_SESSION_HISTORY_through-1018.md). [Manifest](audits/docs-archive-through-1018.json).
+[v1018](NEXT_SESSION_HISTORY_through-1018.md). [Manifest](audits/docs-archive-through-1018.json).
 
-[Archive 1024](NEXT_SESSION_HISTORY_through-1024.md). [Manifest](audits/docs-archive-through-1024.json).
+[v1024](NEXT_SESSION_HISTORY_through-1024.md). [Manifest](audits/docs-archive-through-1024.json).
 
-[Archive 1030](NEXT_SESSION_HISTORY_through-1030.md). [Manifest](audits/docs-archive-through-1030.json).
+[v1030](NEXT_SESSION_HISTORY_through-1030.md). [Manifest](audits/docs-archive-through-1030.json).
 
-[Archive 1035](NEXT_SESSION_HISTORY_through-1035.md). [Manifest](audits/docs-archive-through-1035.json).
+[v1035](NEXT_SESSION_HISTORY_through-1035.md). [Manifest](audits/docs-archive-through-1035.json).
 
 [Archive 1041](NEXT_SESSION_HISTORY_through-1041.md). [Manifest](audits/docs-archive-through-1041.json).
 
 [Archive 1046](NEXT_SESSION_HISTORY_through-1046.md). [Manifest](audits/docs-archive-through-1046.json).
+
+[Archive 1051](NEXT_SESSION_HISTORY_through-1051.md). [Manifest](audits/docs-archive-through-1051.json).

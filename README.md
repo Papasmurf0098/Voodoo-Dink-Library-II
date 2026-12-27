@@ -4,14 +4,14 @@
 
 ## Current release
 
-Verified revision 1046: [PR278](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/278), 1,970 tests per zone, 320 exact files. Two-filter recovery cuts two actions to one and restores prior selection; desktop simulation, no physical phone/disconnect test.
+Verified revision 1051: [PR279](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/279), 1,980 tests per zone, 326 exact files. Spoken service queries and directional comparisons verified in desktop Chrome; no physical phone/disconnect test.
 
 ## Quick guide
 
 - **Search:** names, prices, flavors, proof and exact questions (“How much does Gumbo Ya Ya cost?”, “Which cocktails contain lemon and orgeat?”). Small results preview names; zero two-group results offer separate counted groups and Back. Exact quoted words, separate primary/independent tasting and training. Jump to example topics; explicitly clear/restore one or two conflicting public filters. No allergen clearance.
 - **Refine:** family/category, dish, flavor, strength evidence, menu status/section, corpus (all, recorded ingredients, training, primary/independent tasting). Seven dated program/weekday shortcuts accept exact spoken cost questions; no eligibility/service proof. Regular prices keep units, promotions separate.
-- **Profiles:** service brief: documented palate/expectation, pairings, strength and caveats; full stages and conditional sources remain. Priced profiles link directly to recorded menu price. Saved label-check group: blank inspection checklist, not stock/proof confirmation.
-- **Food:** recorded components, service, regular rates/portions and dated specials. Named component examples highlight menu wording or distinct drink notes/original training; no absence/allergen inference. Kids/sides/ordering/allergen guides: sources only. One/two dishes offer shared/separate pairings and reasons. “Which beers under $8 pair with Frenchmen Fried Oysters?” keeps exact regular placements; clear/restore budget explicitly. Tiny results preview exact names/rates.
+- **Profiles:** documented palate/expectation, pairings, strength/caveats; full stages/sources. Direct price jump; modal source jumps protect fixed toolbar. Saved label-check: blank checklist, not stock/proof.
+- **Food:** recorded components, service, regular rates/portions and dated specials. Named component examples lead with wording-only scope, distinguish notes/originals; no absence/allergen inference. Kids/sides/ordering/allergen guides: sources only. One/two dishes offer shared/separate pairings and reasons. “Which beers under $8 pair with Frenchmen Fried Oysters?” keeps exact regular placements; clear/restore budget explicitly. Tiny results preview exact names/rates.
 - **Compare:** identity, palate, strength, recipe/price placements, training/evidence. Highlighted outcomes keep qualifiers. Higher/lower ABV/proof lands on source; general comparison keeps overview. Cheaper/more expensive compares same regular placements only; no different units, venue bottle or serving-size claim.
 - **Study:** optional ten-card source-specific tasting, builds, ingredients, techniques, styles, food, price/strength. Pause/resume; no streaks/timers or silent checkpoint migration.
 - **Original training:** exact build lines/PDFs with measures, garnish, ice/method; historical/current recipes separate.
@@ -19,7 +19,7 @@ Verified revision 1046: [PR278](https://github.com/Papasmurf0098/Voodoo-Dink-Lib
 
 ## Data, privacy and offline use
 
-No accounts, keys, runtime packages, telemetry or fees. Saved data stays on-device; Restore merges, retains unavailable IDs. Shared links public only. Blocked/unreadable storage never erased. Preserve `nightcap:v2:*` and backups.
+No accounts/keys/packages/telemetry/fees. Saved on-device; Restore merges unavailable IDs; shared links public. Blocked/unreadable storage never erased. Preserve `nightcap:v2:*` and backups.
 
 Pinned bytes verified; optional menu loads later. Check offline files for cache/repair. Verified core/menu enables manual 25-PDF pack (14 MB maximum, stop/retry/readback) or individual saves. Close tabs and reopen on update/mismatch. Bump APP_REVISION then regenerate hashes. Storage evictable; physical phone/touch/VoiceOver/disconnection unverified.
 
@@ -41,7 +41,7 @@ git diff --check
 cmp data/drinks.json drinks.json
 ```
 
-No build step. CI checks Node22/America/New_York and Node24/UTC on PR/push, asserts zones. Verify exact tested tree, merge after CI, independently confirm Pages and live bytes. [Responsive QA fixture](tests/browser/layout.html): desktop CSS widths320/390/768 and heights568/720/844, label-covered effective targets. Not physical-device/user behavior.
+No build step. CI checks Node22/America/New_York and Node24/UTC on PR/push, asserts zones. Verify exact tested tree, merge after CI, independently confirm Pages and live bytes. [Responsive QA fixture](tests/browser/layout.html): desktop CSS widths320/390/768 and heights568/720/844, label-covered effective targets, fixed modal chrome bounds/hit checks. Not physical-device/user behavior.
 
 Core files:
 
@@ -110,4 +110,7 @@ Archive 1035: [README](README_HISTORY_through-1035.md) · [NEXT_SESSION](NEXT_SE
 Archive 1041: [README](README_HISTORY_through-1041.md) · [NEXT_SESSION](NEXT_SESSION_HISTORY_through-1041.md) · [BACKLOG](BACKLOG_HISTORY_through-1041.md) · [METRICS](METRICS_HISTORY_through-1041.md) · [RELEASE_NOTES](RELEASE_NOTES_HISTORY_through-1041.md). [Manifest](audits/docs-archive-through-1041.json).
 
 [Archive 1046](README_HISTORY_through-1046.md). [Manifest](audits/docs-archive-through-1046.json).
-[Recovery archive](NEXT_SESSION_HISTORY_through-1046.md) · [Backlog archive](BACKLOG_HISTORY_through-1046.md) · [Metrics archive](METRICS_HISTORY_through-1046.md) · [Release archive](RELEASE_NOTES_HISTORY_through-1046.md).
+[Recovery](NEXT_SESSION_HISTORY_through-1046.md) · [Backlog](BACKLOG_HISTORY_through-1046.md) · [Metrics](METRICS_HISTORY_through-1046.md) · [Release](RELEASE_NOTES_HISTORY_through-1046.md).
+
+[Archive 1051](README_HISTORY_through-1051.md). [Manifest](audits/docs-archive-through-1051.json).
+[Recovery](NEXT_SESSION_HISTORY_through-1051.md) · [Backlog](BACKLOG_HISTORY_through-1051.md) · [Metrics](METRICS_HISTORY_through-1051.md) · [Release](RELEASE_NOTES_HISTORY_through-1051.md).
