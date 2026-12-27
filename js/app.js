@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1063;
+const APP_REVISION = 1064;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -5920,12 +5920,21 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
   // lines, not unrelated recipe terms or inferred ingredients. Keep recorded
   // notes grouped with their qualification; only a unique training line can
   // replace the original ingredient field landing.
-  const componentQuery=!fromHistory&&['recorded','training'].includes(drinkQuestion)?namedComponentQuestionIntent(state.query):null;
-  const componentSources=componentQuery&&exactListedDrinkName(componentQuery.dishWords)?.id===id?drinkComponentReferences(entry,componentQuery.words):null;
+  const restoredComponentMode=(fromHistory||!drinkQuestion)&&snapshot?.selectedId===id&&snapshot.depth===1&&returnId===id&&
+    returnOrigin?.kind==='drink-question'&&state.scope==='all'&&!state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly
+    ?returnOrigin.mode:'';
+  const explicitComponentMode=!fromHistory&&['recorded','training'].includes(drinkQuestion)?drinkQuestion:'';
+  const componentMode=explicitComponentMode||restoredComponentMode;
+  const componentQuery=['recorded','training'].includes(componentMode)?namedComponentQuestionIntent(state.query):null;
+  const candidateSources=componentQuery&&exactListedDrinkName(componentQuery.dishWords)?.id===id?drinkComponentReferences(entry,componentQuery.words):null;
+  const candidateMode=candidateSources&&(candidateSources.recorded.length||candidateSources.training.length)
+    ?(candidateSources.trainingMatches.length&&!candidateSources.recordedMatches.length||!candidateSources.recorded.length?'training':'recorded'):'';
+  const componentSources=candidateMode===componentMode?candidateSources:null;
   const ingredientSection=(ingredientJump||reverseCatalog)&&!fromHistory?elements.profilePanel.querySelector('#profileIngredients'):null;
-  if(componentSources&&drinkQuestion==='recorded'&&ingredientSection){
+  const markedIngredientSection=componentSources&&componentMode==='recorded'?elements.profilePanel.querySelector('#profileIngredients'):null;
+  if(markedIngredientSection){
     const matches=new Set(componentSources.recordedMatches);
-    for(const node of ingredientSection.querySelectorAll('.note-group > div > span,.note-group > div > button')){
+    for(const node of markedIngredientSection.querySelectorAll('.note-group > div > span,.note-group > div > button')){
       const line=node.querySelector('strong')?.textContent??node.textContent;
       if(matches.has(line))node.dataset.componentSourceHit='true';
     }
@@ -5946,10 +5955,10 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
   const fieldTarget=targetField&&[...(trainingTarget?.querySelectorAll('section[data-training-field]')||[])].find(node=>node.dataset.trainingField===targetField);
   const exactTrainingLines=studyTrainingSource&&fieldTarget?[...fieldTarget.querySelectorAll('li[data-training-technique-line]')].filter(node=>node.textContent===studyTrainingSource.line):[];
   const exactReverseLines=reverseTraining&&fieldTarget?[...fieldTarget.querySelectorAll('button[data-reference-source="training"]')].filter(node=>node.dataset.drinkId===reverseTraining.productId&&node.textContent===reverseTraining.line):[];
-  const componentTrainingLines=componentSources&&drinkQuestion==='training'&&fieldTarget&&!componentSources.recordedMatches.length
-    ? [...fieldTarget.querySelectorAll('li')].filter(node=>componentSources.trainingMatches.includes(node.textContent)):[];
+  const markedTrainingField=componentSources&&componentMode==='training'&&!componentSources.recordedMatches.length?elements.profilePanel.querySelector('#training-field-ingredients'):null;
+  const componentTrainingLines=markedTrainingField?[...markedTrainingField.querySelectorAll('li')].filter(node=>componentSources.trainingMatches.includes(node.textContent)):[];
   for(const line of componentTrainingLines)line.dataset.componentSourceHit='true';
-  const componentTrainingTarget=componentTrainingLines.length===1&&componentSources.trainingMatches.length===1?componentTrainingLines[0]:null;
+  const componentTrainingTarget=explicitComponentMode==='training'&&componentTrainingLines.length===1&&componentSources.trainingMatches.length===1?componentTrainingLines[0]:null;
   if(componentTrainingTarget){componentTrainingTarget.tabIndex=-1;componentTrainingTarget.setAttribute('aria-describedby','trainingFieldScope');}
   const exactTrainingTarget=exactTrainingLines.length===1?exactTrainingLines[0]:exactReverseLines.length===1?exactReverseLines[0]:componentTrainingTarget;
   requestAnimationFrame(() => {
