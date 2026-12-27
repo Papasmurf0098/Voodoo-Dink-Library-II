@@ -31,6 +31,10 @@ Earlier verification: [1018 recovery archive](NEXT_SESSION_HISTORY_through-1018.
 
 ## Resume the current batch
 
+## Candidate 1026 — keep exact regular-price scope in comparison.
+
+Rank/caveat follows original ordered pair into source row, no stale summary after new second, explicit no-price row even if both unknown; exact reload focus preserved. Generic comparison stays unchanged. RED2→GREEN2; final31/31 each NY/UTC.
+
 ## Candidate 1025 — named regular-price comparison.
 
 Exact “Which is cheaper” compares only one same source/date/heading/window/printed unit; otherwise display scopes and no comparable rank. Bellini $11 vs Aperol $14 same Bubbles placement; no inferred portion. Direct price-source focus/Back and example. RED2→GREEN4; final27/27 each NY/UTC.

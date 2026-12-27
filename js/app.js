@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1025;
+const APP_REVISION = 1026;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -6968,7 +6968,13 @@ function comparisonMenuPriceRows(entry){
 function comparisonMenuPriceMarkup(entries){
   const prices=entries.map(comparisonMenuPriceRows);
   const all=prices.flatMap(price=>price.rows);
-  if(!all.length)return '';
+  // Carry the exact named regular-price question into its source row
+  // only for the original ordered pair. The normal comparison retains
+  // all its menu placements and no stale rank when the second changes.
+  const question=exactNamedDrinkComparison(state.query);
+  const comparison=question?.unit==='price-compare'&&question.entry.id===entries[0].id&&question.second.id===entries[1].id?exactPriceComparisonContext(entries[0],entries[1]):null;
+  if(!all.length&&!comparison)return '';
+  const scope= comparison?[comparison.rank,comparison.scope,state.menuSection?'Current menu section only':'Regular price scope only','Separate displayed placements and promotions are not part of this ranking.'].filter(Boolean).join(' · '):'';
   const sources=new Map();
   for(const row of all){
     const url=safeUrl(row.sourceUrl);
@@ -6977,7 +6983,7 @@ function comparisonMenuPriceMarkup(entries){
     sources.get(url).add(row.checkedAt);
   }
   const sourceMarkup=[...sources].map(([url,dates])=>`Checked ${[...dates].sort().map(escapeHtml).join(' · ')}. <a class="training-source-link" href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Published drink price source (opens in new tab)">Menu source ↗</a>`).join(' ');
-  return `<section id="compareMenuPriceReference" aria-labelledby="compareMenuPriceHeading"><h4 id="compareMenuPriceHeading" tabindex="-1">Published menu price references</h4><div class="compare-columns">${prices.map(({rows,brunchConflict},index)=>`<div><span class="comparison-sr">${escapeHtml(entries[index].name)}: </span>${rows.length?rows.map(row=>`<p><strong>${escapeHtml(row.rate)}</strong> · ${escapeHtml(row.label)}</p>`).join(''):'<p>No exact published price recorded.</p>'}${brunchConflict?'<p class="comparison-hint">Different published rates; confirm current price and charging unit.</p>':''}</div>`).join('')}</div><p class="comparison-hint">${sourceMarkup} Confirm current price, portion and eligibility; not an availability or package-size guarantee.</p><button type="button" class="text-button compare-return-overview" data-action="compare-return-price" aria-controls="compareHeading">Back to comparison top ↑</button></section>`;
+  return `<section id="compareMenuPriceReference" aria-labelledby="compareMenuPriceHeading"><h4 id="compareMenuPriceHeading" tabindex="-1">Published menu price references</h4><div class="compare-columns">${prices.map(({rows,brunchConflict},index)=>`<div><span class="comparison-sr">${escapeHtml(entries[index].name)}: </span>${rows.length?rows.map(row=>`<p><strong>${escapeHtml(row.rate)}</strong> · ${escapeHtml(row.label)}</p>`).join(''):'<p>No exact published price recorded.</p>'}${brunchConflict?'<p class="comparison-hint">Different published rates; confirm current price and charging unit.</p>':''}</div>`).join('')}</div>${scope?`<p id="compareRegularPriceQuestion" class="comparison-hint" role="note">${escapeHtml(scope)}</p>`:''}<p class="comparison-hint">${sourceMarkup} Confirm current price, portion and eligibility; not an availability or package-size guarantee.</p><button type="button" class="text-button compare-return-overview" data-action="compare-return-price" aria-controls="compareHeading">Back to comparison top ↑</button></section>`;
 }
 // Mark only literal source text shared within the same field. Never infer
 // equivalent products, quantities, recipes or absent ingredients from a list.
@@ -8525,7 +8531,7 @@ function comparableRegularRate(rate){
   return {cents:Number(amount[1])*100+Number((amount[2]||'').padEnd(2,'0')),unit,
     key:JSON.stringify([rate.sourceUrl,rate.checkedAt,rate.family||'',rate.section||'',rate.heading,rate.window||'',unit])};
 }
-function exactPriceComparisonLabel(entry,second){
+function exactPriceComparisonContext(entry,second){
   const rows=[entry,second].map(item=>{
     const rates=getPublishedRegularDrinkPriceRates(item,state.menuSection);
     const rate=rates.length===1?rates[0]:null;
@@ -8536,6 +8542,10 @@ function exactPriceComparisonLabel(entry,second){
   const [left,right]=rows,known=left.comparable&&right.comparable&&left.comparable.key===right.comparable.key;
   const rank=known?left.comparable.cents===right.comparable.cents?'equal recorded amount':(left.comparable.cents<right.comparable.cents?left.item.name:right.item.name)+' lower recorded amount':'no comparable regular price ranking (different or missing placements/units)';
   const scope=known?'same published placement · '+(left.comparable.unit||'unit not separately stated')+' · checked '+left.rate.checkedAt:'';
+  return {rows,rank,scope};
+}
+function exactPriceComparisonLabel(entry,second){
+  const {rows,rank,scope}=exactPriceComparisonContext(entry,second);
   return ['Recorded regular price comparison',...rows.map(row=>row.item.name+' · '+row.displayed),rank,scope,'confirm current price, unit and service · open comparison'].filter(Boolean).join(' · ');
 }
 function exactNumericComparisonLabel(entry,second,unit){
