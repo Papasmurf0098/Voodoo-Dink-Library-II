@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 843:** Eight exact named producer strengths, including Eagle Rare 10, Weller Antique and Special Reserve, E.H. Taylor Small Batch and Single Barrel, Chinkapin Oak, Blanton’s Gold and Wheatley. Explicit matching ABV/proof, scope limited to named reference. Source-backed practice rises70→78/188;110 catalog-only. No baseline or tasting changes.
+
 **Candidate 842:** Five exact beer ABV references (Floridian5.2%, Hop Gun7%, AndyGator8%, La Fin du Monde9%, Michelob ULTRA4.2%). Beer evidence and study answers never infer unrecorded proof; fixed separate evidence display for absent proof. 70/188 source-matched (Beer7/9), 118 recorded-only. No catalog, venue or historical tasting changes.
 
 **Candidate 841:** Ten exact agave product-strength checks: Casamigos Blanco/Reposado/Añejo, Don Julio Blanco/Reposado/70/1942, PATRÓN Silver/Extra Añejo, Espolòn Blanco. Exact 40% reference limited to named expression and retrieved page, no universal brand or market claim (international Don Julio 70 lists 38–40%). Nine ABV-only, Espolòn U.S. footer 40%/80 proof. Source-matched coverage 55→65/188; 123 recorded-only. 840 additive recovery keeps old exact sourced round. Also restored verified archive-through-813 heading to fix single documentation regression in 839 CI, preserving archive test. Final affected28/28 per timezone; synthetic full 65-card roster all unique in seven rounds,68 source links, exact recorded ABV and venue caveat on every card.

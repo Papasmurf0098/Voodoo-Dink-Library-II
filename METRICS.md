@@ -2,6 +2,7 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
+| 843 candidate | Eight direct producer strength references; 70→78/188 eligible source-matched,110 catalog-only. Same exact names and numeric guards; final26/26 each timezone. |
 | 842 candidate | 5 beer references, 65→70 exact sourced practice cards of188, Beer2→7 of9; source evidence proof absent stays absent. Synthetic additive and legacy checkpoint guards retained; final24/24 per timezone. |
 | 841 candidate | Ten named exact agave strength sources increase 55→65/188; recorded-only 133→123. Nine ABV-only, one ABV and proof; no brand-wide or venue claim. Synthetic legacy 55 recovered with added exact cards. Corrected single archive test failure without changing the test; final28/28 both zones. Full synthetic traversal65 unique in7 rounds,68 eligible links, all correct recorded answers and caveats; unchanged route/localStorage. |
 | 840 candidate | Synthetic source-only eligible Beer2→3 after newly matching source: previous exact revealed answer and two original cards restored, one newly sourced card appended. Changed old source and added new source refuses migration. Legacy 55 broad exact subset recovers, filtered legacy rejected. RED2→GREEN3 UTC, broader112/112 per timezone. No raw query/answer persisted. |

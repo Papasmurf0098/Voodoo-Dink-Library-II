@@ -119,3 +119,7 @@ Ten retrieved exact producer pages: Casamigos Blanco, Reposado and Añejo U.S. 7
 ## Candidate 842 — five exact beer strength references
 
 Funky Buddha Floridian original 5.2%, Hop Gun IPA 7%, Abita AndyGator 8%, Unibroue La Fin du Monde Canadian tripel 9%, Michelob ULTRA named 4.2% on dated Anheuser-Busch draught product sheet. No recorded proof in exact beer entries, do not infer proof; separate evidence section now conditionally renders numeric proof only when present, so no “undefined proof.” 70/188 source-matched,118 recorded-only (Beer7/9), no canonical changes. Modern additive fixture uses synthetic Single in Havana, preserves legacy historical55. RED2→GREEN8 UTC; final affected24/24 each timezone including archive and source guards. Worker4f847403f0338d62dae11d3a 44. 841 draft PR242 CI pending; separate checkpoint after tests.
+
+## Candidate 843 — eight exact distillery strength references
+
+Eagle Rare 10 45/90, Weller Antique107 53.5/107, Weller Special Reserve45/90, E.H. Taylor Small Batch and Single Barrel50/100 each, Old Charter Chinkapin Oak46.5/93, Blanton's Gold51.5/103, Wheatley41/82; named producer pages retrieved Dec27, no venue or catalog inference. Both figures directly supported. 78/188 source-matched; 110 catalog-only. Source roster and modern/legacy additive fixtures updated without weakening checks. Focused10 UTC pass; final affected26/26 each timezone; release worker9229990b8959a2334404036a/44. Pending 841 PR242 CI; separate checkpoint next.
