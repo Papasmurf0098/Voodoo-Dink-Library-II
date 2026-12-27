@@ -5718,13 +5718,19 @@ export function getProductStrengthReference(entry){
 }
 
 
-// Separately scoped market evidence; never a matching recorded reference or
+// Separately scoped market or review-sample evidence; never a matching recorded reference or
 // a confirmed venue bottling. Require the exact previously recorded identity.
-const ALTERNATE_MARKET_STRENGTH_REFERENCES=Object.freeze({
-  'monkey-shoulder':Object.freeze({name:'Monkey Shoulder',family:'Whiskey',recordedAbv:40,recordedProof:80,abv:43,proof:86,url:'https://www.abc.virginia.gov/products/scotch/monkey-shoulder-scotch',title:'Virginia ABC Monkey Shoulder Scotch product listing',type:'State control authority alternate-market reference',supports:'Virginia ABC lists 43% ABV and 86 proof, differing from this catalog’s 40% ABV and 80 proof reference. Check the actual served bottle; neither listing confirms the venue strength.',accessed:'2026-12-27',accessStatus:'retrieved'})
+const ALTERNATE_STRENGTH_REFERENCES=Object.freeze({
+  'monkey-shoulder':Object.freeze({kind:'market',name:'Monkey Shoulder',family:'Whiskey',recordedAbv:40,recordedProof:80,abv:43,proof:86,url:'https://www.abc.virginia.gov/products/scotch/monkey-shoulder-scotch',title:'Virginia ABC Monkey Shoulder Scotch product listing',type:'State control authority alternate-market reference',supports:'Virginia ABC lists 43% ABV and 86 proof, differing from this catalog’s 40% ABV and 80 proof reference. Check the actual served bottle; neither listing confirms the venue strength.',accessed:'2026-12-27',accessStatus:'retrieved'}),
+ "ichiros-malt-grain-world-blended-whisky":Object.freeze({"kind":"sample","name":"Ichiro's Malt & Grain World Blended Whisky","family":"Whiskey","recordedAbv":46,"recordedProof":92,"abv":46.5,"url":"https://whiskycast.com/ratings/ichiros-malt-grain/","title":"WhiskyCast May 2018 Ichiro’s Malt & Grain reviewed sample","type":"Dated independent alternate-sample strength reference","supports":"The May 2018 review explicitly states 46.5% ABV for the reviewed Malt & Grain world blend, differing from the recorded 46% ABV / 92 proof reference. The review does not explicitly state proof. Check the actual served bottle; neither reference confirms venue strength.","accessed":"2026-12-27","accessStatus":"retrieved"}),
+ "james-e-pepper-1776-rye-finished-in-sherry-casks":Object.freeze({"kind":"sample","name":"James E. Pepper 1776 Rye Finished in Sherry Casks","family":"Whiskey","recordedAbv":50,"recordedProof":100,"abv":46,"proof":92,"url":"https://modernthirst.com/2018/04/05/james-e-pepper-1776-sherry-finished-rye/","title":"ModernThirst April 5, 2018 James E. Pepper 1776 PXI review","type":"Dated independent alternate-sample strength reference","supports":"The April 5, 2018 PXI batch review explicitly states 92 proof / 46% ABV and names Pedro Ximenez and Oloroso finishing casks. This specific reviewed batch differs from the recorded 50% ABV / 100 proof. Check actual served bottle and batch; neither reference confirms venue strength.","accessed":"2026-12-27","accessStatus":"retrieved"})
 });
-export function getAlternateMarketStrengthReference(entry){
-  if(!entry||entry.duplicateOf||entry.menu?.status!=='listed'||!Object.hasOwn(ALTERNATE_MARKET_STRENGTH_REFERENCES,entry.id))return null;
-  const ref=ALTERNATE_MARKET_STRENGTH_REFERENCES[entry.id];
+export function getAlternateStrengthReference(entry){
+  if(!entry||entry.duplicateOf||entry.menu?.status!=='listed'||!Object.hasOwn(ALTERNATE_STRENGTH_REFERENCES,entry.id))return null;
+  const ref=ALTERNATE_STRENGTH_REFERENCES[entry.id];
   return entry.name===ref.name&&entry.family===ref.family&&entry.strength?.abv===ref.recordedAbv&&entry.strength?.proof===ref.recordedProof&&['reference-bottling','menu-and-secondary-reference'].includes(entry.strength?.confirmation)?ref:null;
+}
+
+export function getAlternateMarketStrengthReference(entry){
+  const ref=getAlternateStrengthReference(entry);return ref?.kind==='market'?ref:null;
 }

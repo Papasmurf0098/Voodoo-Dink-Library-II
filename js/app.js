@@ -2,7 +2,7 @@ import { loadCatalog, loadFood } from './data.js';
 import { getBuildSheet, getRecipeContrast, getSupplementalIngredientNotes, buildSupplementalRecipeReferences, getIngredientTermNotes, getTrainingTechniqueNotes, getTermStudyCards, getProductStudyCards, getConsolidatedProductNote, supplementalTrainingEvidenceLabel } from './build-sheets.js';
 import { getStyleGuides, getStyleStudyCards, getWhiskeyLabelTerms, STYLE_GUIDES_CHECKED_AT } from './style-guides.js';
 import { pairingGuidance, pairingExamples, splitSharedPairingCautions } from './pairing-guidance.js';
-import { partitionSources, accessStatusLabel, reviewStatusLabel, getIndependentTastingReference, getProductStrengthReference, getAlternateMarketStrengthReference } from './provenance.js';
+import { partitionSources, accessStatusLabel, reviewStatusLabel, getIndependentTastingReference, getProductStrengthReference, getAlternateStrengthReference } from './provenance.js';
 import { FILTER_DEFAULTS, readRoute, routeUrl, profileUrl, comparisonUrl, resolveDishRoute } from './route.js';
 import {
   FAMILY_ORDER,
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 879;
+const APP_REVISION = 880;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -4872,10 +4872,13 @@ function conditionalStrengthSources(entry){
   const evidence=referenceStrengthEvidence(entry);
   return evidence.conflicting?[]:evidence.matching;
 }
+function alternateStrengthNumbers(ref,separator=' · '){
+  return ref.abv+'% ABV'+(Number.isFinite(ref.proof)?separator+ref.proof+' proof':'');
+}
 function productStrengthEvidenceInfo(entry){
   if(strengthScope(entry.strength)!=='reference')return null;
-  const alternate=getAlternateMarketStrengthReference(entry);
-  if(alternate)return {status:'label-check',label:`Alternate market lists ${alternate.abv}% ABV · ${alternate.proof} proof · check label`,source:alternate};
+  const alternate=getAlternateStrengthReference(entry);
+  if(alternate)return {status:'label-check',label:`${alternate.kind==='sample'?'Reviewed sample lists':'Alternate market lists'} ${alternateStrengthNumbers(alternate)} · check label`,source:alternate};
   const evidence=referenceStrengthEvidence(entry);
   if(recordedStrengthConflict(entry)||evidence.conflicting)return {status:'conflict',label:'Strength sources differ · check label'};
   if(needsLabelCheck(entry)){
@@ -5066,7 +5069,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
           <div class="profile-badges">${profileBadges(entry).map((badge) => `<span>${escapeHtml(badge)}</span>`).join('')}</div>
         </div>
         <div class="profile-hero__strength">
-          <strong>${escapeHtml(strength || 'Not published')}</strong><small>${escapeHtml(strengthScopeLabel(entry.strength))}</small>${strengthConflictBadge(entry)}${sourceMatchedStrength(entry)||conditionalStrengthSources(entry).length||getAlternateMarketStrengthReference(entry)?'<button type="button" class="text-button strength-source-jump" data-action="profile-strength-source-jump" aria-controls="profileSources" aria-expanded="false">'+(sourceMatchedStrength(entry)?'Strength source':'Reference source')+' ↓</button>':''}
+          <strong>${escapeHtml(strength || 'Not published')}</strong><small>${escapeHtml(strengthScopeLabel(entry.strength))}</small>${strengthConflictBadge(entry)}${sourceMatchedStrength(entry)||conditionalStrengthSources(entry).length||getAlternateStrengthReference(entry)?'<button type="button" class="text-button strength-source-jump" data-action="profile-strength-source-jump" aria-controls="profileSources" aria-expanded="false">'+(sourceMatchedStrength(entry)?'Strength source':'Reference source')+' ↓</button>':''}
         </div>
       </section>
 
@@ -7505,8 +7508,8 @@ function sourceEvidenceMarkup(entry) {
   </section>`;
 }
 function productStrengthEvidenceMarkup(entry){
-  const alternate=getAlternateMarketStrengthReference(entry);
-  if(alternate)return `<section id="profileProductStrengthEvidence" class="latest-evidence" aria-labelledby="profileProductStrengthEvidenceTitle"><h3 id="profileProductStrengthEvidenceTitle" tabindex="-1">Alternate-market strength reference</h3><button type="button" class="text-button strength-source-return" data-action="profile-strength-source-return" aria-controls="profileOverview">Back to strength ↑</button><p>Recorded reference: ${alternate.recordedAbv}% ABV · ${alternate.recordedProof} proof. Another market listing: ${alternate.abv}% ABV · ${alternate.proof} proof. Check the actual served bottle; not verified venue strength or serving size.</p>${sourceListMarkup([alternate])}</section>`;
+  const alternate=getAlternateStrengthReference(entry);
+  if(alternate)return `<section id="profileProductStrengthEvidence" class="latest-evidence" aria-labelledby="profileProductStrengthEvidenceTitle"><h3 id="profileProductStrengthEvidenceTitle" tabindex="-1">${alternate.kind==='sample'?'Alternate reviewed-sample strength reference':'Alternate-market strength reference'}</h3><button type="button" class="text-button strength-source-return" data-action="profile-strength-source-return" aria-controls="profileOverview">Back to strength ↑</button><p>Recorded reference: ${alternate.recordedAbv}% ABV · ${alternate.recordedProof} proof. ${alternate.kind==='sample'?'Reviewed sample':'Another market listing'}: ${escapeHtml(alternateStrengthNumbers(alternate))}. Check the actual served bottle; not verified venue strength or serving size.</p>${sourceListMarkup([alternate])}</section>`;
   const ref=getProductStrengthReference(entry),matched=sourceMatchedStrength(entry),conditional=conditionalStrengthSources(entry);
   if(!ref&&!matched&&!conditional.length)return '';
   const evidence=matched?referenceStrengthEvidence(entry).matching:conditional;
@@ -7731,12 +7734,12 @@ function formatLabelChecklist(members){
     const reason=conflict?'Menu reference '+conflict.menuAbv+'% ABV; product reference '+conflict.referenceAbv+'% ABV. Verify served package or keg.':
       needsLabelCheck(e)?clean(e.research?.ambiguityStatus)||clean(e.strength?.note)||'Confirm exact expression, release or vintage and label strength.':
       'Manually saved for checking; verify current label or listing if needed.';
-    const strength=e.strength,alternate=getAlternateMarketStrengthReference(e);
+    const strength=e.strength,alternate=getAlternateStrengthReference(e);
     // Only the existing numeric product reference qualifies. Never turn a
     // menu designation, unresolved identity or ingredient into a measured pour.
     const reference=!conflict&&strengthScope(strength)==='reference'
       ? '\nRecorded product reference: '+strength.abv+'% ABV'+(Number.isFinite(strength.proof)&&strength.proof>=0&&strength.proof<=200?'; '+strength.proof+' proof':'')+'.' : '';
-    const alternateNote=alternate?'\nAlternate market listing: '+alternate.abv+'% ABV; '+alternate.proof+' proof. Verify the served label.\nAlternate source: '+alternate.url:'';
+    const alternateNote=alternate?'\n'+(alternate.kind==='sample'?'Reviewed sample':'Alternate market listing')+': '+alternateStrengthNumbers(alternate,'; ')+'. Verify the served label.\nAlternate source: '+alternate.url:'';
     return (i+1)+'. '+clean(e.name)+'\nCheck: '+reason+reference+alternateNote+'\nProfile reference: '+profileUrl(location.href,e.id)+'\nObserved label / vintage / batch: \nObserved ABV / proof: \nPackage / date: ';
   })].join('\n\n');
 }

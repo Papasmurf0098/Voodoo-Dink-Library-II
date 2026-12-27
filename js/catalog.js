@@ -1,6 +1,6 @@
 import './data-schema.js';
 import { getBuildSheet } from './build-sheets.js';
-import { getIndependentTastingReference, getProductStrengthReference, getAlternateMarketStrengthReference, partitionSources } from './provenance.js';
+import { getIndependentTastingReference, getProductStrengthReference, getAlternateStrengthReference, partitionSources } from './provenance.js';
 
 // Exact named cocktail placements on the retrieved venue menu. The brunch
 // entries combine its Brunch Cocktails, Bottomless and Bubbles subsections;
@@ -306,7 +306,7 @@ export function recordedStrengthConflict(entry) {
 // research-needed filter, not a stock or venue-strength confirmation.
 export function needsLabelCheck(entry){
   return Boolean(entry&&!entry.duplicateOf&&entry.menu?.status==='listed'&&['Whiskey','Spirit','Wine','Beer','RTD'].includes(entry.family)&&
-    !/flight/i.test(entry.category||'')&&(strengthScope(entry.strength)==='unconfirmed'||recordedStrengthConflict(entry)||getAlternateMarketStrengthReference(entry)||
+    !/flight/i.test(entry.category||'')&&(strengthScope(entry.strength)==='unconfirmed'||recordedStrengthConflict(entry)||getAlternateStrengthReference(entry)||
     /unresolved|conditional/i.test(entry.research?.flavorCheck?.status||'')));
 }
 // One source/eligibility contract for browse filters, facet counts and recall.
