@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 996;
+const APP_REVISION = 997;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -8422,7 +8422,11 @@ function renderIngredientQuestion(){
   if((!target||target.blocked)&&button===document.activeElement||!marker&&back===document.activeElement)elements.resultCount.focus({preventScroll:true});
   back.hidden=!marker;back.disabled=!marker;
   button.hidden=!target;button.disabled=!target||target.blocked;button.dataset.words=target?.words||'';button.dataset.family=target?.family||'';button.dataset.corpus=target?.corpus||'';button.dataset.count=target?String(target.count):'';
-  if(target)button.textContent=target.blocked?'Cocktail ingredient reference search is outside current family/category filters · change filters first':target.count+(target.corpus==='training'?' original training ingredient word match':' recorded ingredient word match')+(target.count===1?'':'es')+' for '+target.words+(target.family&&state.family==='All'?' · select Cocktail family':'')+' · keep other filters · not allergen verification';
+  if(target){
+    const count=target.count+(target.corpus==='training'?' original training ingredient word match':' recorded ingredient word match')+(target.count===1?'':'es');
+    const label=target.blocked?'Cocktail ingredient reference search is outside current family/category filters · change filters first':count+' for '+target.words+(target.family&&state.family==='All'?' · select Cocktail family':'')+' · keep other filters · not allergen verification';
+    renderDirectAnswer(button,label,!target.blocked,[count]);
+  }
 }
 function renderDrinkQuestion(){
   const button=document.querySelector('#drinkQuestionJump'),notice=document.querySelector('#drinkQuestionFilterNotice'),clear=document.querySelector('#drinkQuestionFilterRecovery'),{target,excluded,recovery}=classifyDrinkQuestion();
@@ -8505,8 +8509,9 @@ function renderPairingQuestion(){
   if(target){
     const prior=state.dish&&state.dish!==target.dish.id?state.food.find(row=>row.id===state.dish):null;
     const scope=target.category||target.family,changes=[target.family&&state.family==='All'?target.family+' family':'',target.category&&state.category==='All'?target.category+' category':''].filter(Boolean);
-    const label=target.scopeBlocked?'Requested '+scope+' is outside current family/category filters · change filters first':target.blocked?'No shared reviewed pairings · '+target.dish.name+' has no reviewed suggestions':('Show '+target.count+(target.second?' shared':'')+' reviewed '+(scope?scope+' ':'')+'pairing'+(target.count===1?'':'s')+' for '+target.dish.name+(target.second?' and '+target.second.name:'')+(prior?' · replace '+prior.name:'')+(changes.length?' · select '+changes.join(' and ')+' · keep other drink filters':' · keep drink filters'));
-    if(button.textContent!==label)button.textContent=label;
+    const count=target.count+(target.second?' shared':'')+' reviewed '+(scope?scope+' ':'')+'pairing'+(target.count===1?'':'s');
+    const label=target.scopeBlocked?'Requested '+scope+' is outside current family/category filters · change filters first':target.blocked?'No shared reviewed pairings · '+target.dish.name+' has no reviewed suggestions':('Show '+count+' for '+target.dish.name+(target.second?' and '+target.second.name:'')+(prior?' · replace '+prior.name:'')+(changes.length?' · select '+changes.join(' and ')+' · keep other drink filters':' · keep drink filters'));
+    renderDirectAnswer(button,label,!target.blocked,[count]);
   }
 }
 function menuSectionQueryProspect(){

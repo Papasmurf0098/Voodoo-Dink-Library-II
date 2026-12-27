@@ -21,6 +21,10 @@ Earlier 981,976,971,965,959 verification: [987 recovery archive](NEXT_SESSION_HI
 
 ## Resume the current batch
 
+## Candidate 997 — compact counted service answers.
+
+Apply existing 44px wrap-safe direct layout and emphasize the full count phrase (not arbitrary digits) for pairing and both ingredient corpora; preserves all text and one native action, blocked answers unaccented. RED1→GREEN2;19/19 both zones.
+
 ## Candidate 996 — explicit original-build ingredient questions.
 
 Separate training Ingredients-only field, not catalog ingredients or other build fields; scoped counts and exact return; examples for both corpora. RED2→GREEN2;25/25 both zones including prior question/recovery suites.
