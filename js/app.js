@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 938;
+const APP_REVISION = 939;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -4248,7 +4248,7 @@ function dishServiceEvidenceMarkup(dish,{selected=false}={}) {
     <ul>${notes.map((note,index)=>{
       const url=safeUrl(note.sourceUrl),program=selected?selectedDishProgramTarget(dish,note):null;
       const rate=rates.find(r=>r.label===note.label&&r.noteSourceUrl===note.sourceUrl);
-      return `<li><h4${selected?' tabindex="-1" aria-describedby="selected-dish-service-scope"':''}>${escapeHtml(note.label)}</h4>${note.aliases?.length?`<small>Recorded program: ${escapeHtml(note.aliases.join(" · "))}</small>`:""}<p>${escapeHtml(note.detail)}</p>${rate?`<p class="dish-evidence-rate" data-program="${escapeAttribute(rate.programId)}">${escapeHtml(rate.rate)} · ${escapeHtml(rate.detail)} Published ${escapeHtml(rate.program)}, ${escapeHtml(rate.scope)}; source checked ${escapeHtml(rate.checkedAt)}. Confirm current price and portion.${rate.sourceUrl!==rate.noteSourceUrl?` <a href="${escapeAttribute(rate.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Read the separately checked HTML price listing (opens in a new tab)">HTML price source ↗</a>`:''}</p>`:''}<small>Source checked ${escapeHtml(note.checkedAt)}</small>${url?`<a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Read source for ${escapeAttribute(note.label)} (opens in a new tab)">Read source ↗</a>`:''}${program?`<button type="button" class="text-button dish-kids-jump" data-action="dish-note-food-program" data-dish="${escapeAttribute(dish.id)}" data-note-index="${index}" data-note-label="${escapeAttribute(note.label)}" data-service="${escapeAttribute(program.service)}" data-count="${program.count}" hidden disabled>Browse ${escapeHtml(DISH_PROGRAMS[program.service].label)} (${program.count})</button>`:''}</li>`;
+      return `<li><h4${selected?' tabindex="-1" aria-describedby="selected-dish-service-scope"':''}>${escapeHtml(note.label)}</h4>${note.aliases?.length?`<small>Recorded program: ${escapeHtml(note.aliases.join(" · "))}</small>`:""}<p>${escapeHtml(note.detail)}</p>${rate?`<p class="dish-evidence-rate" data-program="${escapeAttribute(rate.programId)}">${escapeHtml(rate.rate)} · ${escapeHtml(rate.detail)} Published ${escapeHtml(rate.program)}, ${escapeHtml(rate.scope)}; source checked ${escapeHtml(rate.checkedAt)}. Confirm current price and portion.${rate.sourceUrl!==rate.noteSourceUrl?` <a href="${escapeAttribute(rate.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Read the separately checked HTML price listing (opens in a new tab)">HTML price source ↗</a>`:''}</p>`:''}<small>Source checked ${escapeHtml(note.checkedAt)}</small>${url?`<a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Read source for ${escapeAttribute(note.label)} (opens in a new tab)">Read source ↗</a>`:''}${program?`<button type="button" class="text-button dish-kids-jump" data-action="dish-note-food-program" data-dish="${escapeAttribute(dish.id)}" data-note-index="${index}" data-note-label="${escapeAttribute(note.label)}" data-service="${escapeAttribute(program.service)}" data-count="${program.count}" hidden disabled>Browse ${escapeHtml(DISH_PROGRAMS[program.service].label)} (${program.count} menu dish${program.count===1?'':'es'})</button>`:''}</li>`;
     }).join('')}</ul>
   </details>`;
 }
@@ -8093,7 +8093,13 @@ function refreshSelectedDishProgramActions(forceHidden=false){
     button.hidden=!allowed;button.disabled=!allowed;
     if(allowed){
       const label=DISH_PROGRAMS[button.dataset.service]?.label;
-      if(label){const text=compatibleLocalFoodProgram(button.dataset.service)?'Return to '+label+' lookup ↑':'Browse '+label+' ('+button.dataset.count+')';if(button.textContent!==text)button.textContent=text;}
+      if(label){
+        const returning=compatibleLocalFoodProgram(button.dataset.service),count=Number(button.dataset.count),dish=state.food.find(row=>row.id===state.dish);
+        const text=returning?'Return to '+label+' lookup ↑':'Browse '+label+' ('+count+' menu dish'+(count===1?'':'es')+')';
+        const accessible=text+'; keeps '+dish?.name+' selected and drink filters unchanged';
+        if(button.textContent!==text)button.textContent=text;
+        if(button.getAttribute('aria-label')!==accessible)button.setAttribute('aria-label',accessible);
+      }
     }
   }
 }
@@ -8142,7 +8148,11 @@ function renderPartialFoodProgramRecovery(current=null){
   const button=document.querySelector('#foodProgramPairingRecovery'),target=partialFoodProgramPairingRecovery(current);
   if(!target&&button===document.activeElement)elements.resultCount.focus({preventScroll:true});
   button.hidden=!target;button.disabled=!target;button.dataset.count=target?String(target.count):'';button.dataset.current=target?String(target.current):'';button.dataset.dish=target?.dish.id||'';
-  if(target){const text='Show '+target.count+' reviewed pairings · clear food search only';if(button.textContent!==text)button.textContent=text;}
+  if(target){
+    const text='Show '+target.count+' reviewed pairings · clear food search only',label=text+'; keeps '+target.dish.name+' selected and drink filters unchanged';
+    if(button.textContent!==text)button.textContent=text;
+    if(button.getAttribute('aria-label')!==label)button.setAttribute('aria-label',label);
+  }else button.removeAttribute('aria-label');
 }
 function foodProgramQueryUnavailable(){
   return programReferenceChooserAllowed()&&state.foodUnavailable&&Boolean(exactFoodProgramQuery(state.query));

@@ -6,7 +6,7 @@ const button=(ui,scope)=>ui.$('#selectedDish [data-action="dish-note-food-progra
 test('selected dish’s exact published special notes open their separately counted menu scope without changing drink filters or selected dish',async()=>{
  const ui=await mount('?family=Wine&dish=raw-oysters');try{
   const detail=ui.$('#selectedDish .dish-service-evidence');assert.ok(detail);ui.click('#selectedDish .dish-service-evidence summary');
-  const hh=button(ui,'program:happy-hour-oysters'),wed=button(ui,'program:wild-oyster-wednesday');assert.ok(hh);assert.ok(wed);assert.match(hh.textContent,/Happy Hour oysters.*\(4\)/);assert.match(wed.textContent,/Wild Oyster Wednesdays.*\(4\)/);
+  const hh=button(ui,'program:happy-hour-oysters'),wed=button(ui,'program:wild-oyster-wednesday');assert.ok(hh);assert.ok(wed);assert.match(hh.textContent,/Happy Hour oysters.*\(4 menu dishes\)/);assert.match(wed.textContent,/Wild Oyster Wednesdays.*\(4 menu dishes\)/);
   const route=ui.win.location.href,count=ui.$('#resultCount').textContent;
   ui.click('#selectedDish [data-service="program:happy-hour-oysters"][data-action="dish-note-food-program"]');await until(()=>ui.$('#dishLookup').open);
   assert.equal(ui.$('#dishServiceSelect').value,'program:happy-hour-oysters');assert.match(ui.$('#dishLookupCount').textContent,/4 dishes/);assert.equal(ui.$('#dishSelect').value,'raw-oysters');assert.equal(ui.win.location.href,route);assert.equal(ui.$('#resultCount').textContent,count);assert.equal(ui.win.document.activeElement.id,'dishServiceSelect');assert.equal(detail.open,true);

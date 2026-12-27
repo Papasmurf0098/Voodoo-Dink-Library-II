@@ -11,6 +11,10 @@ Earlier verified 924, 916 and 906 full evidence is preserved in the exact [929 r
 
 ## Resume the current batch
 
+## Candidate 939 — distinguish counted menu dishes from reviewed drink pairings
+
+Selected note Browse action names the counted unit (e.g. 4 menu dishes, versus 3 Wine profiles for Raw Oysters). Accessible label retains the exact visible name and states that the selected dish and drink filters stay unchanged. Return label updates accordingly; partial pairing recovery accessible label names its retained dish and no other filter changes. No new controls, content or storage. RED2→GREEN2, related11/11 per zone, archive and exact release hashes retained. No assistive-device behavior claim.
+
 ## Candidate 938 — count additional reviewed pairings when food words leave real drink results
 
 For an exact selected dish in an exact food program, a positive drink search result with strictly larger clear-food-only prospective count offers one explicit action. Actual catalog fixture You Pick 2 + Fried Oyster Po’ Boy + Wine 1→2, You Pick 2 + Wings all families 3→12, all other filters unchanged; existing zero-results and global food menu shortcuts unchanged. Tampered counts, pending search, private collection, active study and absent selected dish rejected; pause restores. Measured synthetic catalog counts, no recommendation or new data. RED2→GREEN2, related12/12 both zones, final guard/archives17/17 both.
