@@ -15,7 +15,7 @@ import {
   STRENGTH_SCOPES,
   REFERENCE_ABV_RANGES,
   hasNumericStrength,
-  strengthScope, strengthScopeLabel, recordedStrengthConflict, parseReferenceStrengthQuery, formatReferenceStrengthQuery,
+  strengthScope, strengthScopeLabel, recordedStrengthConflict, needsLabelCheck, parseReferenceStrengthQuery, formatReferenceStrengthQuery,
   trainingMatchLines,
   ingredientMatchLines,
   tastingMatchLines,
@@ -54,7 +54,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 821;
+const APP_REVISION = 823;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -601,7 +601,7 @@ function renderShell() {
           </div>
           <div class="filter-group"><label class="filter-label" for="menuSelect">Menu status</label><select id="menuSelect" class="select-control"><option value="">All records</option><option value="listed">Menu listed</option><option value="not-found">Not found on menu</option></select></div>
           <div class="filter-group" id="menuSectionFilter"><label class="filter-label" for="menuSectionSelect">Menu section or special</label><select id="menuSectionSelect" class="select-control" aria-describedby="menuSectionScope"><option value="">Any menu section</option>${Object.entries(BEVERAGE_MENU_SECTIONS).map(([key,label])=>`<option value="${key}">${escapeHtml(label)}</option>`).join('')}</select><small id="menuSectionScope" class="menu-section-scope">Dated menu sections, not current hours or stock.</small>${happyHourRateMarkup('beverageHappyHourRates')}</div>
-          <div class="filter-group"><label class="filter-label" for="strengthScopeSelect">Strength evidence</label><select id="strengthScopeSelect" class="select-control" aria-describedby="strengthSearchHint"><option value="">Any evidence</option><optgroup label="Evidence type">${Object.entries(STRENGTH_SCOPES).filter(([key])=>!Object.hasOwn(REFERENCE_ABV_RANGES,key)).map(([key,label]) => `<option value="${key}">${escapeHtml(label)}</option>`).join('')}</optgroup><optgroup label="Numeric product reference ranges">${Object.entries(REFERENCE_ABV_RANGES).map(([key,label])=>`<option value="${key}">${escapeHtml(label)}</option>`).join('')}</optgroup></select><small id="strengthSearchHint" class="menu-section-scope">All text search also accepts 90–100 proof or under 40% ABV.</small></div>
+          <div class="filter-group"><label class="filter-label" for="strengthScopeSelect">Strength / label evidence</label><select id="strengthScopeSelect" class="select-control" aria-describedby="strengthSearchHint"><option value="">Any evidence</option><optgroup label="Evidence type">${Object.entries(STRENGTH_SCOPES).filter(([key])=>!Object.hasOwn(REFERENCE_ABV_RANGES,key)).map(([key,label]) => `<option value="${key}">${escapeHtml(label)}</option>`).join('')}</optgroup><optgroup label="Numeric product reference ranges">${Object.entries(REFERENCE_ABV_RANGES).map(([key,label])=>`<option value="${key}">${escapeHtml(label)}</option>`).join('')}</optgroup></select><small id="strengthSearchHint" class="menu-section-scope">All text search also accepts 90–100 proof or under 40% ABV.</small></div>
           <div class="filter-group filter-group--density">
             <span class="filter-label">Density</span>
             <div class="segmented-control">
@@ -2678,7 +2678,7 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
   const ids = visible.map(entry => entry.id);
   const exactStrength=activeExactStrengthQuery();
   const regularPriceScan=renderRegularPriceScan(results,visible);
-  const searchContext = JSON.stringify([state.trainingOnly,state.trainingField,state.ingredientsOnly,state.tastingOnly,state.tastingStage,normalizeText(state.query),state.flavor,exactStrength,state.menuSection,regularPriceScan]);
+  const searchContext = JSON.stringify([state.trainingOnly,state.trainingField,state.ingredientsOnly,state.tastingOnly,state.tastingStage,normalizeText(state.query),state.flavor,exactStrength,state.menuSection,regularPriceScan,state.strengthScope==='label-check-needed']);
   elements.resultCount.textContent = `${results.length} ${results.length === 1 ? 'profile' : 'profiles'}`;
   renderProgramPriceScope("drinkProgramPriceScope",visible.map(entry=>getPublishedCocktailProgramRate(entry,state.menuSection)).find(Boolean),false);
   renderMenuScopeRecovery(navigationCounts,results.length);
@@ -2686,13 +2686,15 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
   const showStrengthNote = state.scope !== 'recent' && ['abv-asc','abv-desc'].includes(state.sort);
   const rangeActive=Object.hasOwn(REFERENCE_ABV_RANGES,state.strengthScope);
   const conflictActive=state.strengthScope==='menu-strength-conflict';
-  elements.strengthSortNote.hidden = !showStrengthNote&&!rangeActive&&!conflictActive&&!exactStrength;
+  const labelCheckActive=state.strengthScope==='label-check-needed';
+  elements.strengthSortNote.hidden = !showStrengthNote&&!rangeActive&&!conflictActive&&!labelCheckActive&&!exactStrength;
   const numeric = showStrengthNote ? results.filter(entry => hasNumericStrength(entry.strength)).length : 0;
   const note = [
     exactStrength?exactStrength.valid?`${formatReferenceStrengthQuery(exactStrength)}${exactStrength.range?' (inclusive range)':exactStrength.cutoff?' ('+(exactStrength.inclusive?'inclusive':'exclusive')+' cutoff)':''}: matching recorded numeric product references only, not measured venue pours or alcohol per serving.${exactStrength.unit==='abv'&&(exactStrength.range?exactStrength.min===0:exactStrength.value===0)?' Menu-designated non-alcoholic is a separate strength-evidence filter.':''}`:'Invalid reference strength or range (use ordered bounds within 0–100% ABV or 0–200 proof).':'',
     showStrengthNote?`${numeric} with numeric ABV · ${results.length - numeric} without (shown last). Figures are recorded references, not measured venue pours or alcohol amounts per serving.`:'',
     rangeActive?'Only numeric product references in this range; menu-designated non-alcoholic and unknown label/recipe strengths are excluded. Not actual venue pours or alcohol per serving.':'',
-    conflictActive?'Recorded menu and product ABV disagree for these references. Figures are not verified venue strengths; check the served package or keg.':''
+    conflictActive?'Recorded menu and product ABV disagree for these references. Figures are not verified venue strengths; check the served package or keg.':'',
+    labelCheckActive?'Listed profiles with unresolved bottle, vintage, strength or menu ABV evidence. A numeric reference may still need checking. Browsing does not save anything or confirm stock; save individual profiles to your private Label checks list.':''
   ].filter(Boolean).join(' ');
   if (elements.strengthSortNote.textContent !== note) elements.strengthSortNote.textContent = note;
   if (!results.length) {
@@ -4593,6 +4595,10 @@ function cardMarkup(entry, index) {
   const saved = state.favorites.has(entry.id);
   const subtitle = [entry.subtype || entry.varietal, entry.producer].filter(Boolean).join(' · ');
   const refs=selectionPriceRefs(entry),{programRate,regularRate,priceRecheck}=refs;
+  const labelCue=state.strengthScope==='label-check-needed'&&strengthScope(entry.strength)==='reference'&&!recordedStrengthConflict(entry)&&needsLabelCheck(entry);
+  const labelCueId='cardLabelCheck-'+entry.id;
+  const descriptions=programRate?['cardRate-'+entry.id,'drinkProgramPriceScope']:regularRate?['regularCardRate-'+entry.id,'drinkRegularPriceScope']:priceRecheck?['regularCardRate-'+entry.id+'-recheck']:[];
+  if(labelCue)descriptions.push(labelCueId);
   return `
     <article class="catalog-card" data-card-id="${escapeAttribute(entry.id)}" style="--card-order:${index % 8}">
       <div class="catalog-card__edge" aria-hidden="true"></div>
@@ -4602,9 +4608,10 @@ function cardMarkup(entry, index) {
       </div>
       <div class="catalog-card__body">
         <p class="catalog-card__family">${escapeHtml(entry.family)}</p>
-        <h2><button class="card-open" data-drink-id="${escapeAttribute(entry.id)}" aria-label="Open ${escapeAttribute(entry.name)}"${programRate?` aria-describedby="cardRate-${escapeAttribute(entry.id)} drinkProgramPriceScope"`:regularRate?` aria-describedby="regularCardRate-${escapeAttribute(entry.id)} drinkRegularPriceScope"`:priceRecheck?` aria-describedby="regularCardRate-${escapeAttribute(entry.id)}-recheck"`:''}>${escapeHtml(entry.name)}</button></h2>
+        <h2><button class="card-open" data-drink-id="${escapeAttribute(entry.id)}" aria-label="Open ${escapeAttribute(entry.name)}"${descriptions.length?` aria-describedby="${escapeAttribute(descriptions.join(' '))}"`:''}>${escapeHtml(entry.name)}</button></h2>
         ${subtitle ? `<p class="catalog-card__meta">${escapeHtml(subtitle)}</p>` : ''}
         ${selectionPriceMarkup(refs,'cardRate-'+entry.id,'regularCardRate-'+entry.id)}
+        ${labelCue?`<p id="${escapeAttribute(labelCueId)}" class="card-label-check-note card-regular-rate">Check exact expression or release</p>`:''}
         ${state.trainingOnly ? trainingCardMarkup(entry) : state.ingredientsOnly ? ingredientCardMarkup(entry) : state.tastingOnly ? tastingCardMarkup(entry) : `<p class="catalog-card__preview">${flavorPreviewMarkup(entry)}</p>${entry._previewScope?previewReferenceMarkup(entry):''}${searchContextMarkup(entry)}`}
         ${flavorCardMarkup(entry)}
         ${pairingCardMarkup(entry)}
@@ -6889,11 +6896,6 @@ function beverageMenuSectionMarkup(entry) {
 // A private Saved group is a to-check list only. It cannot change the
 // audited catalog, resolve an expression, or substantiate a venue bottle.
 const LABEL_CHECK_GROUP='Label checks';
-function needsLabelCheck(entry){
-  return Boolean(entry&&entry.menu?.status==='listed'&&['Whiskey','Spirit','Wine','Beer','RTD'].includes(entry.family)&&
-    !/flight/i.test(entry.category||'')&&(strengthScope(entry.strength)==='unconfirmed'||recordedStrengthConflict(entry)||
-    /unresolved|conditional/i.test(entry.research?.flavorCheck?.status||'')));
-}
 function hasLabelCheck(id){
   return state.favorites.has(id)&&state.groups.some(group=>groupKey(group.name)===groupKey(LABEL_CHECK_GROUP)&&group.ids.includes(id));
 }

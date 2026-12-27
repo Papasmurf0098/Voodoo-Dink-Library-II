@@ -28,6 +28,10 @@ Dated regular food and beverage price references now require the exact menu sour
 
 When an audited exact price is withheld, the explicit menu card or regular dish scan now says “Price needs recheck” and service brief explains why; never shows stale amount or adds practice. Price cue is linked to the card’s accessible description. No marker on never-priced profiles, unchanged source, or an independently approved special scope. All actual 359 distinct beverage and 70 food records show no new warning; 759 scoped calls and regular rate comparisons pass. Synthetic RED2→GREEN, six final focused UTC; affected NY58/58 and UTC58/58. Full CI and deployment pending.
 
+## Candidate 822–823
+
+Existing Strength / label evidence selector now has “Needs bottle / keg label check” (118 exact eligible profiles: 61 Whiskey,17 Spirit,36 Wine,4 Beer;30 numeric product references). Shared predicate with the existing explicit private Label checks queue, prospective counts preserve other filters and route; no automatic save, no stock or venue confirmation. 288 legacy filter states exact IDs and old facet maps unchanged. 823 adds an accessible card cue only for 26 numeric, non-conflict references in the explicit label-check scope, since unknown-strength and ABV-conflict badges already explain the others. Same-ID query toggle correctly rerenders and removes cue. Combined new test4/4 UTC. Full affected tests, CI and deploy pending.
+
 ## Guardrails and next steps
 
 Static GitHub Pages only, no paid service, no backend, preserve offline/local storage and Saved backup, exact stable IDs and byte-identical drink data copies. Prior producer and training sources, independent sample notes and venue context remain separate; none independently establishes actual current stock, proof, serving, recipes, allergy clearance or tested pairing. Do not regenerate catalog from legacy DOCX parser. Do not re-audit the entire completed catalog. Never leave substantial changes only in temp storage. Batch safe recoverable commits, CI, Pages, and public byte verification; avoid repeated permission requests.
