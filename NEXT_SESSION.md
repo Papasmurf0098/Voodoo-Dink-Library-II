@@ -23,6 +23,10 @@ Earlier verification: [992 archive](NEXT_SESSION_HISTORY_through-992.md), [987 a
 
 ## Resume the current batch
 
+## Candidate 1001 — in-app exact tasting question return and discoverability.
+
+Canonical prior query, words, family/category/stage and all filters checked; Back restores exact question/focus, changing stage invalidates, pending optional food marker revalidated, no history entry means hidden. Example submits only question. RED3→GREEN4;17/17 both zones.
+
 ## Candidate 1000 — precise primary tasting-stage questions.
 
 "Which bourbons have vanilla on the palate?" → 31 recorded word matches; explicit Whiskey/Bourbon/Palate only; exact primary quotation, existing scope preserved, ingredient-based expectation shown. Whiskey palate pine 3 prefix→2 exact (removes pineapple-only Kavalan), ordinary unquoted unchanged. RED3→GREEN4;83/83 each zone. Browser Back verified; in-app exact return next.
