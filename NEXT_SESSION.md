@@ -35,6 +35,10 @@ Earlier verification: [1030 recovery archive](NEXT_SESSION_HISTORY_through-1030.
 
 ## Resume the current batch
 
+## Candidate 1039 — reciprocal price shortcut navigation.
+
+After jumping to existing exact recorded price evidence, a single return restores focus to ordinary price shortcut. Named/budget study/unknown contexts never show dangling return. RED2→GREEN2.
+
 ## Candidate 1038 — profile price quick look.
 
 Normal priced profile shows single recorded rate with unit/heading/window or count-only multiple placements near overview, one tap to existing source. Unknown/active exact price lookup/study omit; no ranking across multiple. RED3→GREEN3.

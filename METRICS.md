@@ -4,9 +4,7 @@ Earlier detailed metrics through 916 are archived in [exact verified snapshot](M
 
 | Metric | Verified result / measurement type |
 |---|---|
-| Verified revision 939 | 1,676 tests per zone; 189 paths. [Exact archive](METRICS_HISTORY_through-939.md). |
-| Verified revision 954 | 1,714 tests per zone; 201 paths. [Exact archive](METRICS_HISTORY_through-954.md). |
-| Verified revision 965 | 1,745 tests per zone; 213 paths. [Exact archive](METRICS_HISTORY_through-965.md). |
+| Verified 939–965 | 1,676→1,745 tests per zone;189→213 paths. Earlier exact archives below. |
 | Catalog | 359 distinct / 360 stored; complete individual review, including265 spirits. |
 | Food | 67 listed / 70 stored; 838 editorial pairing suggestions; 65/67 with reviewed nonalcoholic suggestions. |
 | Original training | 25 sheets, 237 exact lines. |

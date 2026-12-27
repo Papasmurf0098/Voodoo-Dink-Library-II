@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1038;
+const APP_REVISION = 1039;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -8061,6 +8061,7 @@ function beverageMenuSectionMarkup(entry) {
     ${sections.length?`<p class="service-scope"><strong>${studyRound?'Menu sections':'Browse menu sections'}:</strong>${studyRound&&!regularPrices.length?' '+menuSectionNamesMarkup(sections,entry):''}</p>`:''}
     ${regularMenuPricesMarkup(entry,regularPrices)}
     ${brunchMenuPricesMarkup(entry)}
+    ${entry.family==='Cocktail'?profilePriceReturnMarkup(entry):''}
     ${studyRound?(regularPrices.length&&otherSections.length?`<p class="service-scope">${menuSectionNamesMarkup(otherSections,entry)}</p>`: ''):menuSectionNamesMarkup(otherSections,entry)}
     ${sections.filter(id=>BEVERAGE_SERVICE_WINDOWS[id]).map(id=>{
       const rate=getPublishedCocktailProgramRate(entry,id);
@@ -8190,9 +8191,14 @@ function toggleLabelCheck(id=state.selectedId){
 // A normal profile can answer a simple price question without making the
 // user scroll through the service brief. Multiple placements remain separate;
 // the explicit budget/named-price lookup is already the better direct answer.
+function ordinaryProfilePriceRates(entry){
+  return studyRound||activeRegularDrinkPriceQuery()||profilePriceLookupMarkup(entry)?[]:getPublishedRegularDrinkPriceRates(entry);
+}
+function profilePriceReturnMarkup(entry){
+  return ordinaryProfilePriceRates(entry).length?'<button type="button" class="text-button profile-price-return" data-profile-section="profilePriceShortcut" aria-controls="profilePriceShortcut">Back to price shortcut ↑</button>':'';
+}
 function profileRegularPriceShortcutMarkup(entry){
-  if(studyRound||activeRegularDrinkPriceQuery())return '';
-  const rates=getPublishedRegularDrinkPriceRates(entry);
+  const rates=ordinaryProfilePriceRates(entry);
   if(!rates.length)return '';
   const target=entry.family==='Cocktail'?'profileMenuSections':'profileRegularMenuPrice';
   const rate=rates.length===1?rates[0]:null,scope=rate?comparableRegularRate(rate):null;
@@ -8222,7 +8228,7 @@ function otherMenuPriceMarkup(entry) {
   const price=getPublishedOtherMenuPrice(entry);
   if(!price)return '';
   const flight=price.heading==='Whiskey flights';
-  return `<p id="profileRegularMenuPrice" class="service-scope profile-other-price" tabindex="-1">Published ${flight?'flight total':'regular beverage price'}: <strong>${escapeHtml(price.rate)}</strong> · ${escapeHtml(price.heading)}. Checked ${escapeHtml(price.checkedAt)}; confirm current price and ${flight?'eligibility; not confirmation of flight contents or portion':'portion'}. <a class="training-source-link" href="${escapeAttribute(price.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Published regular menu price source (opens in new tab)">Menu source ↗</a></p>`;
+  return `<p id="profileRegularMenuPrice" class="service-scope profile-other-price" tabindex="-1">Published ${flight?'flight total':'regular beverage price'}: <strong>${escapeHtml(price.rate)}</strong> · ${escapeHtml(price.heading)}. Checked ${escapeHtml(price.checkedAt)}; confirm current price and ${flight?'eligibility; not confirmation of flight contents or portion':'portion'}. <a class="training-source-link" href="${escapeAttribute(price.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Published regular menu price source (opens in new tab)">Menu source ↗</a></p>${profilePriceReturnMarkup(entry)}`;
 }
 // Prioritize direct source access when the guest-facing brief needs a material
 // qualification; ordinary verified profiles keep their existing source section.
