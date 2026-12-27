@@ -2,6 +2,7 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
+| 871 candidate | Five matching named references, four state control authority both fields and one dated independent ABV-only;152→157/188 matching,31 recorded-only. Exact Oban/Laphroaig compare retains two distinct sources. Synthetic historic and additive checkpoints retain exact counts, final109/109 both zones. |
 | 870 candidate | Synthetic $18 Brunch bottomless matching answer and direct source before facts; daily $17.99 still in full service notes only. Exact price return preserved; ordinary, invalid, out-of-scope and copied profile link guards. No new data, no physical geometry claim. Final190/190 both zones. |
 | 869 candidate | Synthetic 15-second watchdog and immediate module-error path provide one retry; normal/late loaded app and ordinary fatal recovery untouched, synthetic Saved data unchanged. Optional font stylesheet nonmatching until loaded. RED3 + one safety baseline pass → GREEN4, final192/192 both zones. No actual performance gain claimed; deployed862 browser load stalled, cause unverified. |
 | 868 candidate | Explicit inclusive cents range across four existing search surfaces, no new controls. Synthetic between $11.99 and $12 matches Gumbo Lunch small only (full price context retained); two exact regular Brunch $18 candidates and no $17.99 promotional candidate. Reversed range zero and clear guidance with pinned choice/compare intact. Final153/153 both zones. |
