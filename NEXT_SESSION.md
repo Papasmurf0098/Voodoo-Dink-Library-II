@@ -13,6 +13,10 @@ Earlier verified 934 and 929 full evidence preserved in exact [939 recovery arch
 
 ## Resume the current batch
 
+## Candidate 950 — generic today specials offers both recorded source choices
+
+Exact generic wording opens neither automatically; separate counted beverage/food actions retain the query and filters. Both date labels refresh before a stale midnight action, exact original query and focus restored after chart or food detour. Explicit food/drink intent stays separate; no availability or mixed list claim. RED1→GREEN; related17/17 each zone, including archive guards.
+
 ## Candidate 949 — explicit today food question opens recorded venue weekday menu
 
 Exact today food/dish wording stays separate from beverages and generic specials. Result action explicitly says recorded venue weekday, confirm current service; weekend Brunch menu includes distinct standalone brunch references rather than claiming they are specials. Midnight stale click refreshes to new weekday before any action; Monday exact You Pick 2 eleven dishes, selection/query/filters unchanged, same exact lookup focus return. Optional food pending notice and no late focus steal, private guard. RED missing export→GREEN, related15/15 both, final guards+archive19/19 each zone. No data or live service claim.

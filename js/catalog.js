@@ -1032,6 +1032,13 @@ export const dishLookupServiceLabel=service=>Object.hasOwn(DISH_PROGRAMS,service
 // Dated program headings, not a schedule/holiday/opening-hours assertion.
 // Calendar-day choice is in venue time, independent of device time zone.
 const VENUE_DAY_DISH_SHORTCUTS=Object.freeze({Monday:'program:you-pick-2',Tuesday:'program:fat-tuesdays',Wednesday:'program:wild-oyster-wednesday',Thursday:'program:prime-rib-thursday',Friday:'program:you-pick-2',Saturday:'Brunch',Sunday:'Brunch'});
+// Ambiguous exact wording offers both independent source routes, never a
+// merged special list or a claim of current service.
+export function isVenueDayChoiceQuery(query){
+  const words=normalizeText(query),subject=exactProgramQuestionSubject(words);
+  const aliases=['todays specials','today specials'];
+  return aliases.includes(words)||aliases.includes(subject);
+}
 export function isVenueDayFoodQuery(query){
   const words=normalizeText(query),subject=exactProgramQuestionSubject(words);
   const aliases=['todays food specials','today food specials','todays dish specials','today dish specials','todays food special','todays dish special'];
