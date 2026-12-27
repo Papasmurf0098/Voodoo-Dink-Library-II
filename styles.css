@@ -847,6 +847,8 @@ body { background-color: var(--obsidian); }
 .table-separate-nonalcoholic ul { margin: 0 0 8px; padding: 0; list-style: none; }
 .table-separate-nonalcoholic li { padding: 8px 0; border-top: 1px solid var(--line); font-size: .875rem; line-height: 1.45; overflow-wrap: anywhere; }
 .table-separate-nonalcoholic li p { margin: 4px 0; }
+.table-separate-reason { min-width: 0; margin: 4px 0; }
+.table-separate-reason > summary { min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; color: var(--gold); }
 .table-separate-nonalcoholic li small { display: block; color: var(--muted); font-size: .8125rem; overflow-wrap: anywhere; }
 .table-separate-navigation, .table-separate-more { min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: left; font-size: .875rem; }
 .table-separate-search:not([hidden]) { display: grid; gap: .25rem; min-width: 0; margin: .5rem 0; }
