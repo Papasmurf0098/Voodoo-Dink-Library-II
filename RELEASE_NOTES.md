@@ -20,9 +20,9 @@
 
 **Verified 965:** 1,745; 213 paths. [PR264](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/264) · [Detailed handoff](NEXT_SESSION.md)
 
-**Verified revision 971 ([PR265](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/265)):** 1,761 tests per zone, 219 exact deployed paths; five desktop narrow-text views with zero measured layout issues or undersized targets. [CI](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52083790014) · [Pages](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52084922982) · [Detailed handoff](NEXT_SESSION.md).
+**Verified 971:** 1,761 tests per zone; 219 exact public paths. [PR265](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/265) · [987 archive](RELEASE_NOTES_HISTORY_through-987.md).
 
-**Verified revision 976 ([PR266](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/266)):** 1,776 tests per zone, 225 exact deployed paths. Four desktop 320×568/root32 views had zero measured layout issues or undersized targets. [CI](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52085450461) · [Pages](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52086678735) · [Detailed handoff](NEXT_SESSION.md).
+**Verified 976:** 1,776 tests per zone; 225 exact public paths. [PR266](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/266) · [987 archive](RELEASE_NOTES_HISTORY_through-987.md).
 
 **Published candidates 966–976:** exact prior details in [976 release archive](RELEASE_NOTES_HISTORY_through-976.md).
 
@@ -30,17 +30,19 @@
 
 **Published candidates 977–981:** exact prior details in [981 release archive](RELEASE_NOTES_HISTORY_through-981.md).
 
-**Candidate 987:** Archive verified 981 documents.
+**Verified revision 987 ([PR #268](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/268)):** 1,807 tests per zone, 237 exact public paths; six 320px/200% answer views with zero measured layout issues or short targets. [CI](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52089051279) · [Pages](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52090306456) · [Handoff](NEXT_SESSION.md).
 
-**Candidate 986:** Exact general style question using existing sourced guide, plus exact-row membership guard.
+**Published candidates 982–987:** exact prior details in [987 release archive](RELEASE_NOTES_HISTORY_through-987.md).
 
-**Candidate 985:** Complete brief scoped palate/ingredient previews and recipe warning.
+**Candidate 992:** Archive verified 987 documents.
 
-**Candidate 984:** Exact concise editorial pairing rationale and evidence gap.
+**Candidate 991:** Exact category-qualified pairing question; explicit scope with exact Back.
 
-**Candidate 983:** Family-qualified exact dish and shared table pairing questions.
+**Candidate 990:** Exact source-only result status, no redundant empty result card.
 
-**Candidate 982:** Exact separate meal/portion price and brief menu components.
+**Candidate 989:** Reclaim narrow viewport text width.
+
+**Candidate 988:** Compact direct answer and emphasize exact values.
 
 **Published candidates 960–965:** Full exact details in [965 release archive](RELEASE_NOTES_HISTORY_through-965.md).
 
@@ -81,3 +83,5 @@ Exact verified documentation through 971: [Through 971](RELEASE_NOTES_HISTORY_th
 Exact verified documentation through 976: [Through 976](RELEASE_NOTES_HISTORY_through-976.md). [Manifest](audits/docs-archive-through-976.json).
 
 Exact verified documentation through 981: [Through 981](RELEASE_NOTES_HISTORY_through-981.md). [Manifest](audits/docs-archive-through-981.json).
+
+Exact verified documentation through 987: [Through 987](RELEASE_NOTES_HISTORY_through-987.md). [Manifest](audits/docs-archive-through-987.json).

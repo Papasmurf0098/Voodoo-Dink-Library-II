@@ -1,43 +1,52 @@
 # Voodoo Drink Library II · verified recovery handoff
 
-## Resume immediately — verified revision 981 (exact archives through 813, 899, 916, 929, 939, 947, 954, 959, 965, 971, 976 and 981)
+## Resume immediately — verified revision 987 (exact archives through 813, 899, 916, 929, 939, 947, 954, 959, 965, 971, 976, 981 and 987)
 
-Archive 899 main `5bd319828fd53d46ef3260225dbf658bd9587586`; tree: [899 manifest](audits/docs-archive-through-899.json).
-Archive 916 main `a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0`; tree: [916 manifest](audits/docs-archive-through-916.json).
-Archive 929 main `6e756cbd97764b0c09c44cf71f44eeaba70b6e84`; tree: [929 manifest](audits/docs-archive-through-929.json).
-Archive 939 main `c23a198a8538e90dc7d5a25437f79b6c1ac436cc`; tree: [939 manifest](audits/docs-archive-through-939.json).
-Archive 947 main `4145fdf6de21cb8a5678d8e24342bd16dd49d999`; tree: [947 manifest](audits/docs-archive-through-947.json).
-Archive 954 main `da7d5a062bb84d61919970f8802afa27d7961ab9`; tree: [954 manifest](audits/docs-archive-through-954.json).
-Archive 959 main `50a4e79e2ad8151655147f780edb374763847d16`; tree: [959 manifest](audits/docs-archive-through-959.json).
-Archive 965 main `5c2d9a763e3854dffb98490326733d0e3c1da13a`; tree: [965 manifest](audits/docs-archive-through-965.json).
-Archive 971 main `49c5f4f0cb2bf4772f54ee4175e311525e2b2fae`; tree: [971 manifest](audits/docs-archive-through-971.json).
-Archive 976 main `ba5d769799f95dc68a65436a6d07cdca6cbbe5f1`; tree: [976 manifest](audits/docs-archive-through-976.json).
-Archive 981 main `99e46e88dc069b9dd6053dd585ff02afc14282fc`; tree: [981 manifest](audits/docs-archive-through-981.json).
+899 `5bd319828fd53d46ef3260225dbf658bd9587586` [manifest](audits/docs-archive-through-899.json).
+916 `a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0` [manifest](audits/docs-archive-through-916.json).
+929 `6e756cbd97764b0c09c44cf71f44eeaba70b6e84` [manifest](audits/docs-archive-through-929.json).
+939 `c23a198a8538e90dc7d5a25437f79b6c1ac436cc` [manifest](audits/docs-archive-through-939.json).
+947 `4145fdf6de21cb8a5678d8e24342bd16dd49d999` [manifest](audits/docs-archive-through-947.json).
+954 `da7d5a062bb84d61919970f8802afa27d7961ab9` [manifest](audits/docs-archive-through-954.json).
+959 `50a4e79e2ad8151655147f780edb374763847d16` [manifest](audits/docs-archive-through-959.json).
+965 `5c2d9a763e3854dffb98490326733d0e3c1da13a` [manifest](audits/docs-archive-through-965.json).
+971 `49c5f4f0cb2bf4772f54ee4175e311525e2b2fae` [manifest](audits/docs-archive-through-971.json).
+976 `ba5d769799f95dc68a65436a6d07cdca6cbbe5f1` [manifest](audits/docs-archive-through-976.json).
+981 `99e46e88dc069b9dd6053dd585ff02afc14282fc` [manifest](audits/docs-archive-through-981.json).
+987 `0eebf927132f95bb57e85b12d65847bffcbaa191` [manifest](audits/docs-archive-through-987.json).
 
-Verified live 981: [PR267](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/267), main `99e46e88dc069b9dd6053dd585ff02afc14282fc`, tree `c40dfc8f1b1707c1b5066a9088570bcddffc2aad`, exact merge `d80259a111c641efd42c1a24dfd2c5c67ac5ee14`. [CI52087068893](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52087068893) NY22/UTC24 1,791/1,791 each, zero fail/cancel/skip,44 hashes. [Pages52088643705](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52088643705) all3 jobs,231/231 exact bytes. Actual Chrome CSS320×568/root32 exact981: Wine + cross-family Meiomi/Black Magic comparison explains excluded Black Magic only; Clear family Wine only preserves exact query, focuses answer. Monkey Shoulder origin focus Speyside-focused blend, Scotland and exact return. Mimosa $18/person, Brunch Bottomless Sat–Sun open–3 PM/2h and checked date; Bud Light4.2% reference, menu differs, check served bottle/keg; Meiomi vintage/label needed no numeric. Five measured views zero issues/effective short targets. Material UI opportunity: actual answer button heights Mimosa419px, Bud Light258px, unknown Meiomi177px at root32; prioritize concise accessible layout, keep all material qualifiers/source available. No physical device claim. User informed09:35 UTC.
+Verified live 987: [PR #268](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/268); exact merge tree, CI 52089051279 both 1,807/1,807 and 44 hashes, Pages 52090306456 three successful jobs, 237/237 exact published paths. Public Chrome exact revision 987 after normal update close/reopen; Wine + Raw Oysters 3 results and explicit restore prior question/All; Gumbo prices lunch/dinner and Small/Large distinction, Black Magic ingredients and expectation palate, Blanche Nut Allergy, Meiomi reference palate, Bourbon style guide exact and focused, query/filter unchanged. Six measured views 320×568 simulated 200% root (32px), zero layout issues/short targets. Baseline buttons Gumbo 540px, Black Magic ingredients 540px, Blanche 620px, Meiomi palate 298px, Black Magic expected palate 379px, style 177px. Physical iPhone/VoiceOver not measured. User report accepted 09:50 UTC.
 
-Earlier 976,971,965,959 verification: [981 recovery archive](NEXT_SESSION_HISTORY_through-981.md), [976 recovery archive](NEXT_SESSION_HISTORY_through-976.md), [971 recovery archive](NEXT_SESSION_HISTORY_through-971.md), [965 archive](NEXT_SESSION_HISTORY_through-965.md), [959 archive](NEXT_SESSION_HISTORY_through-959.md).
+Earlier 981,976,971,965,959 verification: [987 recovery archive](NEXT_SESSION_HISTORY_through-987.md), [981 recovery archive](NEXT_SESSION_HISTORY_through-981.md), [976 archive](NEXT_SESSION_HISTORY_through-976.md), [971 archive](NEXT_SESSION_HISTORY_through-971.md), [965 archive](NEXT_SESSION_HISTORY_through-965.md), [959 archive](NEXT_SESSION_HISTORY_through-959.md).
 
 ## Resume the current batch
 
-## Candidate 987 — preserve exact verified 981 development archive
+## Candidate 992 — preserve exact verified 987 development archive
 
-Five published source files, 48314 bytes. Preserve exact archive links and historic candidate headings; unchanged <50k guard. Final31/31 each zone.
-## Candidate 986 — exact sourced general style question, existing guide.
+Five published source files, 48574 bytes. Preserve exact archive links and historic candidate headings; unchanged <50k guard.
+## Candidate 991 — exact category-qualified pairing questions.
 
-Explicit guide action, unchanged drink/dish filters, no product inference or unrelated style practice. Category/same-guide comparison only. RED2→GREEN2. Exact-row membership regression 2,520 cases equivalent; final16/16 each zone.
-## Candidate 985 — exact brief palate and ingredient answers.
+Bourbon/White wine etc exact catalog category, explicit narrowing only; preserve other filters, shared table and exact Back. Separate category action identity; no partial or guessed category. RED3→GREEN4; final24/24 each zone.
+## Candidate 990 — source-only exact results no longer look like failed searches.
 
-Retain conditional sample/style/recipe scope with existing notes and complete short ingredient lists; recipe contrasts and exact nut warning lead instead of a guessed build. RED2→GREEN2; final17/17 each zone.
-## Candidate 984 — concise scoped pairing rationale and immediate evidence gap.
+Exact drink/menu references and general guide labeled distinctly only when no ordinary cards; remove redundant empty card. Genuine counts, special menus, excluded names and unknown queries unchanged; stale ready status clears immediately. RED2→GREEN3; final21/21 each zone.
+## Candidate 989 — smallest viewport uses more text width.
 
-Complete short reviewed reason only when no extra material considerations; partial/unresolved/seasonal or cautioned stays behind source. Negative evidence gap not unsuitable. RED3→GREEN3; final17/17 each zone.
-## Candidate 983 — exact family-qualified dish and table pairing questions.
+At ≤360px shell/panel/button side gutters reclaim 20px of expected internal answer width (229→249 CSS px in 320px stress view), no font reduction, clipping or fixed height. Actual after pending; RED1→GREEN1; final51/51 each zone.
+## Candidate 988 — compact direct-answer leading and exact numeric emphasis.
 
-Wine/cocktail/beer etc explicit family narrows All only when chosen, preserves remaining restrictions and exact Back; incompatible family/category blocks without widening. Two-dish shared count, pending-food and marker validation. RED3→GREEN4; final18/18 each zone.
-## Candidate 982 — exact dish price and brief component previews.
+981 live 320/root32 Mimosa419px (247px wide, 26px type, 40.3px line height), normal117px. Single native action preserves every label word; readable 1.35 leading, unchanged type/44px target, no fixed height. Actual after pending; RED3→GREEN3; final15/15 each zone.
 
-Separate lunch/dinner and printed portion/date, no inferred special. Complete short menu description only (≤100 chars); long stays explicit, no partial recipe/allergen claim. RED2→GREEN2; final12/12 each zone.
+## Published candidates 982–987 (exact prior detail archived)
+
+- Candidate 987 — preserve exact verified 981 development archive
+- Candidate 986 — exact sourced general style question, existing guide.
+- Candidate 985 — exact brief palate and ingredient answers.
+- Candidate 984 — concise scoped pairing rationale and immediate evidence gap.
+- Candidate 983 — exact family-qualified dish and table pairing questions.
+- Candidate 982 — exact dish price and brief component previews.
+
+Exact detail: [987 recovery archive](NEXT_SESSION_HISTORY_through-987.md).
 
 ## Published candidates 977–981 (exact prior detail archived)
 
@@ -199,3 +208,5 @@ Exact verified documentation through 971: [Through 971](NEXT_SESSION_HISTORY_thr
 Exact verified documentation through 976: [Through 976](NEXT_SESSION_HISTORY_through-976.md). [Manifest](audits/docs-archive-through-976.json).
 
 Exact verified documentation through 981: [Through 981](NEXT_SESSION_HISTORY_through-981.md). [Manifest](audits/docs-archive-through-981.json).
+
+Exact verified documentation through 987: [Through 987](NEXT_SESSION_HISTORY_through-987.md). [Manifest](audits/docs-archive-through-987.json).
