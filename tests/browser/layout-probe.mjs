@@ -11,6 +11,11 @@ export const SCENARIOS=Object.freeze({
   comparison:'../../?drink=lagavulin-16-year&compare=laphroaig-10-year',
   'palate-dish':'../../?drink=makers-mark-46&dish=roast-chicken&family=Whiskey',
   'special-oysters':'../../?dish=oysters-rockefeller&family=Wine',
+  'availability-roster':'../../?q=Menu+availability+qualifiers',
+  'availability-profile':'../../?drink=wl-weller-special-reserve',
+  'availability-comparison':'../../?drink=eagle-rare-10-year&compare=wl-weller-special-reserve',
+  'historical-availability':'../../?q=Is+Plymouth+Gin+available%3F',
+  'named-study':'../../?q=Study+prices+of+Bellini+and+Aperol+Spritz',
 });
 // Test-only root text scaling. It is not iOS Dynamic Type, page zoom, or
 // a guarantee that px-based app text responds to this simulation.
@@ -94,7 +99,7 @@ const CONTAINERS=[
   '.stage-header','.category-browser','.filter-drawer','.pairing-finder','.selected-dish','.dish-service-evidence','.dish-lookup-choice','.dish-regular-options','.table-pairing','.table-pairing-card',
   '.result-bar','.label-checklist-export','#labelChecklistFallback','.training-field-control','.study-panel','#studyExamples .note-group','.catalog-card','.breadcrumbs ol','.profile-panel','.profile-toolbar','.profile-section-chooser','.profile-previous',
   '.profile-scroll','.profile-hero','.profile-grid','.profile-facts',
-  '.service-brief','.service-secondary-pairing','.palate-exploration','.palate-exploration__choices','.comparison-panel','.compare-columns','.training-build-grid',
+  '.service-brief','.service-brief-heading','.service-menu-status','#profileMenuAvailability','#compareMenuEvidence','#drinkAvailabilityLookupScope','#drinkQuestionJump','#searchQuestionHelp','.search-question-subtopic','.service-secondary-pairing','.palate-exploration','.palate-exploration__choices','.comparison-panel','.compare-columns','.training-build-grid',
 ];
 // A valid horizontal measurement does not prove the fixed modal toolbar
 // is reachable: programmatic scrollIntoView can scroll an overflow:hidden
@@ -172,7 +177,7 @@ export function measureLayout(frame){
   const titleMetrics=title&&visible(title)?{fontSize:titleStyle.fontSize,lineHeight:titleStyle.lineHeight,height:Math.round(title.getBoundingClientRect().height)}:null;
   const reader=doc.querySelector('.profile-scroll');
   const readerHeight=reader&&visible(reader)?reader.clientHeight:null;
-  const readingMetrics=['.service-brief-grid p','.tasting-prose p','.compare-row p','.training-build-grid li','#studyQuestion','#studyAnswer p','.selected-dish > p','.dish-lookup-choice span','.dish-context-match','.table-pairing-reason p','#tablePairingCount','#tablePairingProgram','.table-pairing-type','.service-secondary-pairing > p','#tablePairingSearchCount','#libraryRevision','.library-footer a[href="RELEASE_NOTES.md"]','#offlineCheckStatus','#offlinePdfPackStatus','#dishLookupCount','.dish-lookup-note','.dish-examples-note','.dish-example-flavor','.dish-example small','.dish-example-caution','#tablePairingMenuContext','.table-pairing-flavor','.table-pairing-strength']
+  const readingMetrics=['.service-brief-grid p','.tasting-prose p','.compare-row p','.training-build-grid li','#studyQuestion','#studyAnswer p','.selected-dish > p','.dish-lookup-choice span','.dish-context-match','.table-pairing-reason p','#tablePairingCount','#tablePairingProgram','.table-pairing-type','.service-secondary-pairing > p','#tablePairingSearchCount','#libraryRevision','.library-footer a[href="RELEASE_NOTES.md"]','#offlineCheckStatus','#offlinePdfPackStatus','#dishLookupCount','.dish-lookup-note','.dish-examples-note','.dish-example-flavor','.dish-example small','.dish-example-caution','#tablePairingMenuContext','.table-pairing-flavor','.table-pairing-strength','.service-menu-status','#profileMenuAvailability','#compareMenuEvidence p','#drinkAvailabilityLookupScope','#drinkQuestionJump','.search-question-subtopic p']
     .flatMap(selector=>{
       const sample=[...doc.querySelectorAll(selector)].find(visible);
       if(!sample)return [];
