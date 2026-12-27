@@ -1,5 +1,9 @@
 # Voodoo Drink Library II · verified recovery handoff
 
+## Candidate 876 — six exact named strength sources
+
+170/187 matching,17 recorded-only. Five state authority references plus one named producer listing. Proper No. Twelve exact normalized identity guard; no venue changes. Avión aging text not used; Sailor Jerry matched named state-market source is distinct from generic footer. Further high-value service improvements should retain price scope, focus, private checkpoints and existing data.
+
 ## Candidate 875 — second dish private price context
 
 Exact active price query updates chosen second dish summary and body. Same-pair query redraw preserves a just-opened disclosure; pinned outside search has no match. Same-tab query restores, copied route does not. Next: finish exact strength coverage without confusing producer-market and venue claims.

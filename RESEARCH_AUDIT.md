@@ -1059,3 +1059,17 @@ All seven retrieved individual Virginia ABC product pages explicitly state ABV a
 | Herradura Añejo | [Virginia ABC Herradura Añejo Tequila](https://www.abc.virginia.gov/products/tequila/herradura-anejo-tequila) — 40% ABV / 80 proof |
 | Herradura Reposado | [Virginia ABC Herradura Reposado Tequila](https://www.abc.virginia.gov/products/tequila/herradura-reposado-tequila?productSize=0) — 40% ABV / 80 proof |
 | Teremana Blanco | [Virginia ABC Teremana Blanco Tequila](https://www.abc.virginia.gov/products/tequila/teremana-blanco-tequila?productSize=2) — 40% ABV / 80 proof |
+
+
+## Cycle 876 — six exact product-strength checks, 2026-12-27
+
+All sources opened; five named state control authority listings and the producer’s named HoneyDew entry explicitly state both fields. Product-market references only: no venue bottle, recipe, serving, or current stock assertion.
+
+- [Virginia ABC Clase Azul Tequila Reposado](https://www.abc.virginia.gov/products/tequila/clase-azul-tequila-reposado): 40% ABV / 80 proof, exact listed product only.
+- [Virginia ABC Clase Azul Plata Tequila](https://www.abc.virginia.gov/products/tequila/clase-azul-plata-tequila?productSize=0): 40% ABV / 80 proof, exact listed product only.
+- [Virginia ABC Avión Reserva 44 Tequila](https://www.abc.virginia.gov/products/tequila/avion-reserva-44-tequila): 40% ABV / 80 proof, exact listed product only.
+- [Virginia ABC Proper No. Twelve Irish Whiskey](https://www.abc.virginia.gov/products/virginia-spirits/proper-no-twelve-irish-whiskey?productSize=0): 40% ABV / 80 proof, exact listed product only.
+- [Virginia ABC Sailor Jerry Spiced Rum](https://www.abc.virginia.gov/products/rum/sailor-jerry-spiced-rum?productSize=2): 46% ABV / 92 proof, exact listed product only.
+- [Garrison Brothers permanent collection, named HoneyDew entry](https://www.garrisonbros.com/collection/permanent-collection/): 40% ABV / 80 proof, exact listed product only.
+
+Avión’s [producer page](https://tequilaavion.com/reserva-44/) confirms Reserva 44 identity; state listing aging text is not relied upon. Sailor Jerry 46% / 92 proof is explicitly identified by the named Virginia listing; generic footer wording was not treated as a matching named product field. Herradura Blanco remains unsupported: no Silver substitution.

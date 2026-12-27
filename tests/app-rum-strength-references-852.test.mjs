@@ -6,7 +6,7 @@ test('seven named rum strengths distinguish direct numeric evidence from recorde
  }
  assert.match(getProductStrengthReference(entries.find(x=>x.id==='goslings-black-seal-rum')).supports,/750 mL.*40%.*80 proof/i);
  assert.match(getProductStrengthReference(entries.find(x=>x.id==='the-real-mccoy-5-year-aged-rum')).supports,/80 proof.*ABV.*recorded/i);
- assert.equal(getProductStrengthReference(entries.find(x=>x.id==='sailor-jerry-spiced-rum')),null);
+ assert.match(getProductStrengthReference(entries.find(x=>x.id==='sailor-jerry-spiced-rum')).url,/abc\.virginia\.gov/);assert.equal(getProductStrengthReference(entries.find(x=>x.id==='herradura-blanco')),null);
 });
 test('comparison distinguishes proof-only 5-year rum from explicitly matching Black Seal bottle label',async()=>{
  const ui=await mount('?drink=the-real-mccoy-5-year-aged-rum&compare=goslings-black-seal-rum');
