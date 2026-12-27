@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {mount} from './app-fixture.mjs';import {SCENARIOS} from './browser/layout-probe.mjs';
+const examples=[
+ ['choice-two-wording','Do both Black Magic and Turbo Lover list rosemary syrup?','#comparisonFirstNameChoices'],
+ ['choice-identity-mixed','What is Peach?','#menuPriceNameChoices'],
+ ['choice-two-pairing','Compare pairings for Monkey and Weller with Brick Oven Roasted Chicken','#comparisonFirstNameChoices'],
+ ['choice-dish-drink','Does Meiomi go with oysters?','#menuPriceNameChoices']
+];
+test('four new public fixture scenarios expose the same exact initial question as the service examples',()=>{const html=readFileSync(new URL('./browser/layout.html',import.meta.url),'utf8');for(const [key,q] of examples){assert.ok(SCENARIOS[key],key);assert.equal(new URL(SCENARIOS[key],'https://example.test/library/tests/browser/layout.html').searchParams.get('q'),q);assert.ok(html.includes('value="'+key+'"'));}assert.doesNotMatch(html,/localStorage|sessionStorage|postMessage/);});
+test('new service examples append to the existing guide and focus the explicit initial choice, not an answer or profile',async()=>{
+ const u=await mount('?menu=listed');try{const help=u.$('#searchQuestionHelp');for(const [,query,group] of examples){u.click('#searchQuestionHelp summary');const nav=[...help.querySelectorAll('[data-action="search-question-subtopic"]')].find(b=>b.textContent==='Short names & dishes');nav.click();const section=u.$('#searchQuestionSubtopic7Title').parentElement;assert.match(section.textContent,/dish first.*drink/i);const b=[...section.querySelectorAll('[data-action="search-question-example"]')].find(b=>b.textContent===query);assert.ok(b,query);assert.ok(Number(b.dataset.example)>=46);b.click();assert.equal(help.open,false);assert.equal(u.$('#searchInput').value,query);assert.equal(u.$(group).hidden,false);assert.equal(u.win.document.activeElement,u.$(group+' button'));assert.equal(u.$('#drinkQuestionJump').hidden,true);assert.equal(u.$('#profileLayer').classList.contains('is-open'),false);assert.equal(new URL(u.win.location.href).searchParams.get('menu'),'listed');}}finally{u.close();}
+});

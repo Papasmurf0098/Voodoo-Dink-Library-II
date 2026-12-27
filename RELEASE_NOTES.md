@@ -52,25 +52,31 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1138:** 2,232 tests per zone; 417 paths; five source-adjacent study actions visible at 320×568/root32, exact proof return. [PR296](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/296) · [Exact archive](RELEASE_NOTES_HISTORY_through-1138.md).
 
-**Verified 1146:** 2,258 tests per zone; 424 exact paths. Five partial-name workflows and Back verified at 320×568/root32. [PR297](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/297); [Exact archive](RELEASE_NOTES_HISTORY_through-1146.md).
+**Verified 1146:** 2,258/zone, 424 exact paths; five scenes archived. [PR297](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/297); [Exact archive](RELEASE_NOTES_HISTORY_through-1146.md).
 
 **Verified 1158:** 2,291 tests per zone; 442 exact paths; proof scope and mixed choices visible at doubled text. [PR299](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/299).
 
-**Candidate 1166:** Preserve exact verified publication and QA records.
+**Verified 1166:** 2,314 tests per zone, 448 paths; four simulated responsive service workflows and exact Return. [PR300](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/300).
 
-**Candidate 1165:** Preserve selected name focus in history when reloading the original question and returning.
+**Candidate 1175:** Preserve exact verified publication and QA records.
 
-**Candidate 1164:** Search examples explain exact name choices and in-app Return; four new examples.
+**Candidate 1174:** Change first dish/Change dish makes the intermediate return clearer; two examples and QA scenarios.
 
-**Candidate 1163:** Responsive first-name choices and public QA for two names, dish choices and Return.
+**Candidate 1173:** Choose two exact dishes for shared pairing suggestions, keeping the original category or budget.
 
-**Candidate 1162:** Choose a named dish while retaining the requested drink category or regular-price budget.
+**Candidate 1172:** Existing guide and responsive QA now include four more exact short-name service flows.
 
-**Candidate 1161:** Choose the exact dish for a named drink or two-drink pairing question without guessing.
+**Candidate 1171:** A short dish and drink name can resolve in two explicit steps; no pairing guessed.
 
-**Candidate 1160:** Resolve two short comparison names explicitly, first then second; no inferred comparison.
+**Candidate 1170:** Resolve two short drink names for one exact dish without ranking suggestions.
 
-**Candidate 1159:** Choose another name directly from the resolved answer, keeping the original question, filters and exact choice focus.
+**Candidate 1169:** Identify exact drinks or menu dishes from short names without guessing the domain.
+
+**Candidate 1168:** Choose exact drinks for recorded ingredient wording comparisons; no allergen inference.
+
+**Candidate 1167:** Slow menu choice gets focus only when the original result count is still focused.
+
+Verified Candidate 1166, Candidate 1165, Candidate 1164, Candidate 1163, Candidate 1162, Candidate 1161, Candidate 1160, Candidate 1159 · [full release](RELEASE_NOTES_HISTORY_through-1166.md).
 
 Verified Candidate 1158, Candidate 1157, Candidate 1156, Candidate 1155, Candidate 1154, Candidate 1153 · [full release](RELEASE_NOTES_HISTORY_through-1158.md).
 
