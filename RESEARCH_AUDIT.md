@@ -1090,3 +1090,15 @@ Nine previously identified exact reviews were opened and their numeric fields ve
 - [Wine Enthusiast July 1, 2015 Jim Beam Bonded blind review](https://www.wineenthusiast.com/buying-guide/jim-beam-bonded/): 2015-07-01 Buying Guide issue states 50% alcohol and identifies the product as 100 proof in the review; four-year bonded sample only. This is the exact reviewed expression or sample, not a verified venue bottle, serving size, current stock, or other release.
 
 Akashi corroborated by the named [Shin Group listing](https://shingroupcorp.com/products/white-oak-akashi-blended-whisky/). The 2018 [Ichiro review](https://whiskycast.com/ratings/ichiros-malt-grain/) states 46.5%, unlike the recorded 46%; [James E. Pepper PXI review](https://modernthirst.com/2018/04/05/james-e-pepper-1776-sherry-finished-rye/) states 46% / 92 proof, unlike recorded 50% / 100 proof. Neither is a matching reference. Assess as distinct alternate sample contexts, not generalize to venue bottle.
+
+
+## Cycle 881 — four final exact numeric source checks, 2026-12-27
+
+All four pages opened and their named ABV fields explicitly checked. No current venue bottle, package, stock, pour or generic variant claim.
+
+- [The Fat Rum Pirate Cruzan Black Strap review](https://thefatrumpirate.com/cruzan-black-strap-rum-2): Named Black Strap review retrieved December 27, 2026 explicitly lists 40% ABV; publication and tasting dates not stated. Proof remains recorded. Exact reviewed reference, not a verified venue bottle, serving size, stock or other Cruzan expression.
+- [The Tequila Report December 23, 2025 Siete Leguas Blanco review](https://www.tequilareport.com/p/siete-leguas-blanco-tequila-review): 2025-12-23 review explicitly lists 40% ABV for the standard Blanco, not Blanco 47 or another expression. Proof remains recorded. Exact reviewed reference, not a verified venue bottle, serving size or stock.
+- [The Tequila Report June 17, 2026 Tapatio Reposado review](https://www.tequilareport.com/p/tapatio-reposado-tequila-review): 2026-06-17 review explicitly lists 40% ABV for standard Reposado. Proof remains recorded. Exact reviewed reference, not a verified venue bottle, serving size, stock or other expression.
+- [New Belgium Voodoo Ranger Juicy Haze exact brewer product page](https://www.newbelgium.com/beer/voodoo-ranger-juicy-haze-ipa): Named Juicy Haze brewer page explicitly lists 7.5% ABV, not original IPA, Juice Force or a generic hazy IPA. No proof is recorded. Product listing, not a verified venue package, serving or stock.
+
+Herradura Blanco and Singin in Havana retain recorded-only status: no Silver substitution, no assumption that a differently named brewery product confirms the venue entry.
