@@ -52,6 +52,10 @@ Verified 1082 · PR285 main911a9b5e3c1e014ba3b678629cce365c357346ee tree4a40a1da
 
 Verified 1087 · PR286 main9f7b15340067dccbcf12ac7cbbe2eed29dd9031e tree6afa5ff1ce4948e08ac6e442f65b0138cae9db2b. CI52131075758 exact merge d0aa57fd8bb3b8ccc922879e18d66f7ee41501e6, 2056/2056 each zone,44 hashes; local NY same. Pages52132375748 all3 success,362 paths. Chrome selected primary/independent stage, exact original fields and separate missing-source action after stable focus, shared regular prices verified. 320/root32 independent preview1033.7×263, first article758/first note1201 vs reader136–567 (1092 candidate). [Full recovery](NEXT_SESSION_HISTORY_through-1087.md).
 
+## Candidate 1100 — bounded exact named-pair resolution cache.
+
+Repeated comparisons, source rendering and stage-practice lookup share one exact query/immutable drink and optional food roster tuple; both null and success cached, filters rechecked independently. Synthetic 400 identical lookups calculate once, not a device benchmark.
+
 ## Candidate 1099 — paired component source jump.
 
 Existing original-ingredient action from named wording; complete separate original and recorded lists retain exact matched-line emphasis, reciprocal scoped wording focus, same-entry reload, no stale marks on changed pair.

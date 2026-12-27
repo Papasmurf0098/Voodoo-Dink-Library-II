@@ -32,6 +32,8 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1087:** 2,056 tests per zone,362 paths; selected primary/independent stages, exact original fields and shared prices verified. [PR286](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/286) · [1087 archive](RELEASE_NOTES_HISTORY_through-1087.md).
 
+**Candidate 1100:** Bounded comparison identity cache avoids repeated resolution while checking actual filter membership and food recovery.
+
 **Candidate 1099:** Jump from paired wording to exact complete original ingredient lists with matches marked; return to the scoped answer.
 
 **Candidate 1098:** Practice an exact named pair of independent samples in the requested stage, with isolated recovery.
