@@ -23,6 +23,10 @@ Earlier verification: [992 archive](NEXT_SESSION_HISTORY_through-992.md), [987 a
 
 ## Resume the current batch
 
+## Candidate 1004 — transparent scoped word-evidence gaps.
+
+Known corpus word with zero requested scope/stage now shows exact count0, explicit no-recorded-match (not evidence of absence) before and after selection. Bourbon pine0 and Wine orgeat0 retain scope; unknown/negative/allergy wording still excluded. RED2→GREEN2;41/41 both.
+
 ## Candidate 1003 — explicit independent tasting-stage questions.
 
 "Which whiskeys have pine in additional palate notes?" → one literal separate review vs two primary results. Source and stage never conflated; exact return, source scope and sample qualification retained; discoverable example. RED2→GREEN2;17/17 both zones.

@@ -36,6 +36,8 @@
 
 **Published candidates 982–987:** exact prior details in [987 release archive](RELEASE_NOTES_HISTORY_through-987.md).
 
+**Candidate 1004:** Explain zero recorded source matches without implying a drink lacks a taste or ingredient.
+
 **Candidate 1003:** Independent tasting questions explicitly choose the reviewed stage and source, not primary palate.
 
 **Candidate 1002:** Exact quoted words also work in independent tasting sources without inferred texture aliases.

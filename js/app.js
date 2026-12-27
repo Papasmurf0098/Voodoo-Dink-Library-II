@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1003;
+const APP_REVISION = 1004;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -2748,7 +2748,7 @@ function renderLibrary() {
   ingredientButton.setAttribute('aria-pressed',String(state.ingredientsOnly));
   const ingredientNote=document.querySelector('#ingredientSearchNote'),exactIngredient=(state.ingredientsOnly||state.trainingOnly&&state.trainingField==='ingredients')&&isQuotedWordQuery(state.query);
   ingredientNote.hidden=!state.ingredientsOnly&&!exactIngredient;
-  const ingredientScope=(exactIngredient?'Exact words in '+(state.trainingOnly?'original training Ingredients':'recorded ingredients')+' (quoted search). Remove quotes for word-start search. ':'')+'Recorded ingredients may be incomplete or from different recipe versions; not allergen verification.';
+  const ingredientScope=(exactIngredient&&!results.length?'No recorded match in this selection is not evidence of absence. ':'')+(exactIngredient?'Exact words in '+(state.trainingOnly?'original training Ingredients':'recorded ingredients')+' (quoted search). Remove quotes for word-start search. ':'')+'Recorded ingredients may be incomplete or from different recipe versions; not allergen verification.';
   if(ingredientNote.textContent!==ingredientScope)ingredientNote.textContent=ingredientScope;
   ingredientControl.querySelector('[data-action="tasting-search"]').setAttribute('aria-pressed',String(state.tastingOnly));
   ingredientControl.querySelector('[data-action="training-mode"]').setAttribute('aria-pressed',String(state.trainingOnly));
@@ -2759,7 +2759,7 @@ function renderLibrary() {
 
   const tastingSearchNote=document.querySelector('#tastingSearchNote');
   tastingSearchNote.hidden=!state.tastingOnly;
-  const tastingScopeCopy=additionalTastingSelected()?(isQuotedWordQuery(state.query)?'Exact words in separate review notes (quoted search). Remove quotes for word-start and body-range matching. Not verified venue taste or ingredients.':'Separate review word matches. Body, bodied and weight are equivalent when explicitly stated; size phrases match recorded body ranges, not finish length. Not verified venue taste or ingredients.'):(isQuotedWordQuery(state.query)?'Exact words in primary recorded tasting stages (quoted search). Remove quotes for word-start search. Omits negative clauses and unresolved identities; not verified venue taste or ingredients.':'Word beginnings in primary tasting stages, or choose Additional references for separate review notes. Omits negative clauses and unresolved identities; not verified venue taste or ingredients.');
+  const tastingScopeCopy=(state.tastingOnly&&isQuotedWordQuery(state.query)&&!results.length?'No recorded match in this selection is not evidence of absence. ':'')+(additionalTastingSelected()?(isQuotedWordQuery(state.query)?'Exact words in separate review notes (quoted search). Remove quotes for word-start and body-range matching. Not verified venue taste or ingredients.':'Separate review word matches. Body, bodied and weight are equivalent when explicitly stated; size phrases match recorded body ranges, not finish length. Not verified venue taste or ingredients.'):(isQuotedWordQuery(state.query)?'Exact words in primary recorded tasting stages (quoted search). Remove quotes for word-start search. Omits negative clauses and unresolved identities; not verified venue taste or ingredients.':'Word beginnings in primary tasting stages, or choose Additional references for separate review notes. Omits negative clauses and unresolved identities; not verified venue taste or ingredients.'));
   if(tastingSearchNote.textContent!==tastingScopeCopy)tastingSearchNote.textContent=tastingScopeCopy;
   document.querySelector('#tastingStageControl').hidden=!state.tastingOnly;
   const tastingSelect=document.querySelector('#tastingStageSelect');
@@ -8420,7 +8420,10 @@ function tastingQuestionIntent(query){
     if(Object.hasOwn(PAIRING_QUESTION_FAMILIES,match[1]))family=PAIRING_QUESTION_FAMILIES[match[1]];
     else {const exact=exactPairingQuestionCategory(match[1])||(match[1].endsWith('s')?exactPairingQuestionCategory(match[1].slice(0,-1)):null);if(!exact)return null;({family,category}=exact);}
   }
-  if(!state.entries.some(entry=>(!family||entry.family===family)&&(!category||entry.category===category)&&terms.every(term=>(independent?entry._tastingLiteralReviewTokens?.[stage]:entry._tastingStageTokens?.[stage])?.includes(term))))return null;
+  // Recognize a word only from the specified source corpus; a known word
+  // may have zero exact matches in the requested stage/category. That is
+  // an evidence gap, not a claim that the drink lacks the characteristic.
+  if(!state.entries.some(entry=>terms.every(term=>(independent?entry._tastingLiteralReviewTokens?.[ADDITIONAL_TASTING_SCOPE]:entry._tastingTokens)?.includes(term))))return null;
   return {words,family,category,stage};
 }
 function tastingQuestionProspect(){
@@ -8457,7 +8460,7 @@ function renderTastingQuestion(){
   button.hidden=!target;button.disabled=!target||target.blocked;button.dataset.words=target?.words||'';button.dataset.family=target?.family||'';button.dataset.tastingCategory=target?.category||'';button.dataset.stage=target?.stage||'';button.dataset.count=target?String(target.count):'';
   if(target){
     const count=target.count+(isAdditionalTastingScope(target.stage)?' exact independent '+target.stage.slice('Additional '.length):' exact recorded '+target.stage)+' word match'+(target.count===1?'':'es'),scope=target.category||target.family,changes=[target.family&&state.family==='All'?target.family+' family':'',target.category&&state.category==='All'?target.category+' category':''].filter(Boolean);
-    const label=target.blocked?'Requested '+scope+' is outside current family/category filters · change filters first':count+' for '+target.words+(changes.length?' · select '+changes.join(' and '):'')+' · keep other filters · not verified venue taste or ingredients';
+    const label=target.blocked?'Requested '+scope+' is outside current family/category filters · change filters first':count+' for '+target.words+(changes.length?' · select '+changes.join(' and '):'')+' · keep other filters'+(!target.count?' · no recorded match in this selection; not evidence of absence':'')+' · not verified venue taste or ingredients';
     renderDirectAnswer(button,label,!target.blocked,[count]);
   }
 }
@@ -8467,7 +8470,7 @@ function ingredientQuestionIntent(query){
   const words=match[2],terms=positiveReferenceTerms(words);
   if(!terms)return null;
   const corpus=match[1]==='original cocktail builds'?'training':'recorded',family=match[1]==='drinks'?'':'Cocktail';
-  const hasRecordedWords=state.entries.some(entry=>(!family||entry.family===family)&&terms.every(term=>(corpus==='training'?entry._trainingFieldTokens?.ingredients:entry._ingredientTokens)?.includes(term)));
+  const hasRecordedWords=state.entries.some(entry=>terms.every(term=>(corpus==='training'?entry._trainingFieldTokens?.ingredients:entry._ingredientTokens)?.includes(term)));
   return hasRecordedWords?{words,family,corpus}:null;
 }
 function ingredientQuestionProspect(){
@@ -8504,7 +8507,7 @@ function renderIngredientQuestion(){
   button.hidden=!target;button.disabled=!target||target.blocked;button.dataset.words=target?.words||'';button.dataset.family=target?.family||'';button.dataset.corpus=target?.corpus||'';button.dataset.count=target?String(target.count):'';
   if(target){
     const count=target.count+(target.corpus==='training'?' exact original training ingredient word match':' exact recorded ingredient word match')+(target.count===1?'':'es');
-    const label=target.blocked?'Cocktail ingredient reference search is outside current family/category filters · change filters first':count+' for '+target.words+(target.family&&state.family==='All'?' · select Cocktail family':'')+' · keep other filters · not allergen verification';
+    const label=target.blocked?'Cocktail ingredient reference search is outside current family/category filters · change filters first':count+' for '+target.words+(target.family&&state.family==='All'?' · select Cocktail family':'')+' · keep other filters'+(!target.count?' · no recorded match in this selection; not evidence of absence':'')+' · not allergen verification';
     renderDirectAnswer(button,label,!target.blocked,[count]);
   }
 }
