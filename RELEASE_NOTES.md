@@ -50,21 +50,23 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1133:** 2,212 tests per zone;411 paths, reversed exact evidence and reload. [PR295](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/295) · [Exact archive](RELEASE_NOTES_HISTORY_through-1133.md).
 
-**Verified 1138:** 2,232/zone,417 paths; QA archived. [PR296](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/296) · [Exact archive](RELEASE_NOTES_HISTORY_through-1138.md).
+**Verified 1138:** 2,232/zone,417 paths. [PR296](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/296) · [Exact archive](RELEASE_NOTES_HISTORY_through-1138.md).
 
-**Verified 1146:** 2,258/zone, 424 exact paths; five scenes archived. [PR297](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/297); [Exact archive](RELEASE_NOTES_HISTORY_through-1146.md).
+**Verified 1146:** 2,258/zone,424 paths. [PR297](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/297); [Exact archive](RELEASE_NOTES_HISTORY_through-1146.md).
 
-**Verified 1158:** 2,291/zone,442 paths; mixed-choice QA archived. [PR299](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/299).
+**Verified 1158:** [Archive](RELEASE_NOTES_HISTORY_through-1158.md). [PR299](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/299).
 
-**Verified 1166:** 2,314 tests per zone, 448 paths; four simulated responsive service workflows and exact Return. [PR300](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/300).
+**Verified 1166:** [Archive](RELEASE_NOTES_HISTORY_through-1166.md). [PR300](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/300).
 
 **Verified 1175:** 2,342 tests per zone, 454 paths; six simulated responsive wording, identity, and pairing flows. [PR301](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/301) · [Exact archive](RELEASE_NOTES_HISTORY_through-1175.md).
 
-**Candidate 1191:** Return from price source to exact table-budget cue.
+**Candidate 1192:** v31 search/more/budget QA.
 
-**Candidate 1190:** Separate name search without changing global scope.
+**Candidate 1191:** Exact budget-source Return.
 
-**Candidate 1189:** Separate pagination and recovery.
+**Candidate 1190:** Local separate name search.
+
+**Candidate 1189:** Separate pagination.
 
 **Candidate 1188:** Scoped budget-to-source cue.
 
@@ -72,7 +74,7 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Candidate 1186:** Focus separate options.
 
-**Candidate 1185:** Scoped separate menu-listed choices and budget rates.
+**Candidate 1185:** Scoped separate choices.
 
 **Candidate 1184:** Manual price scope.
 

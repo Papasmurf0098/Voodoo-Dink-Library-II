@@ -77,13 +77,15 @@ Verified [1133 (PR295)](NEXT_SESSION_HISTORY_through-1133.md): 2,212 tests/zone;
 ## Verified 1175 (PR301)
 Main 5c16b0d3efc62970db29c1db7539843d1377716d; 2,342/zone,454 paths. [Exact archive](NEXT_SESSION_HISTORY_through-1175.md).
 
+## Candidate 1192 — v31 layout QA.
+
 ## Candidate 1191 — exact budget-source reciprocal Return.
 
-## Candidate 1190 — scoped separate name search and recovery.
+## Candidate 1190 — scoped name search.
 
-## Candidate 1189 — six-option pagination.
+## Candidate 1189 — pagination.
 
-## Candidate 1188 — budget cue + 1183 test fix.
+## Candidate 1188 — budget cue/test fix.
 
 ## Candidate 1187 — v30 table QA.
 
@@ -99,15 +101,15 @@ Main 5c16b0d3efc62970db29c1db7539843d1377716d; 2,342/zone,454 paths. [Exact arch
 
 ## Candidate 1181 — guide/v29 QA.
 
-## Candidate 1180 — guarded Compare choices.
+## Candidate 1180 — Compare choices.
 
 ## Candidate 1179 — ordinary Compare differences.
 
-## Candidate 1178 — diff guide, fixture v28; old indices unchanged.
+## Candidate 1178 — diff guide/v28.
 
-## Candidate 1177 — reference-only proof/ABV differences.
+## Candidate 1177 — reference differences.
 
-## Candidate 1176 — same-placement regular price differences.
+## Candidate 1176 — regular price deltas.
 
 Candidate 1175, Candidate 1174, Candidate 1173, Candidate 1172, Candidate 1171, Candidate 1170, Candidate 1169, Candidate 1168, Candidate 1167 · [verified recovery](NEXT_SESSION_HISTORY_through-1175.md). [Manifest](audits/docs-archive-through-1166.json).
 
