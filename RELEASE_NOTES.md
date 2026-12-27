@@ -38,6 +38,8 @@
 
 **Verified revision 1006:** 1,860 tests per zone, 278 exact public paths, eight simulated doubled-text views without measured layout or target issues. Explicit primary and independent tasting-stage questions with exact return and literal-word scope.
 
+**Candidate 1014:** Returning from a profile or exact reference no longer steals a newer search or control focus during the deferred landing frame.
+
 **Candidate 1013:** Exact answer actions wait for committed text composition, including the previous question return.
 
 **Candidate 1012:** Archive verified 1006 documents and update current practical guide.

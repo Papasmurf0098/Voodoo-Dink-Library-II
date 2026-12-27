@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1013;
+const APP_REVISION = 1014;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -1165,22 +1165,22 @@ function bindEvents() {
     if(state.missingCompare)notifyUnavailableComparison();
     if (wasOpen && !state.selectedId) hideProfile();
     if(tastingBack?.originRoute===location.pathname+location.search&&!state.selectedId){
-      requestAnimationFrame(()=>{if(state.selectedId||tastingBack.originRoute!==location.pathname+location.search)return;const button=document.querySelector('#tastingQuestionJump');const target=!button.hidden&&!button.disabled?button:elements.resultCount;target.focus({preventScroll:true});target.scrollIntoView?.({block:'start',behavior:'instant'});});
+      scheduleCollectionReturnFocus(tastingBack.originRoute,()=>{const button=document.querySelector('#tastingQuestionJump');const target=!button.hidden&&!button.disabled?button:elements.resultCount;target.focus({preventScroll:true});target.scrollIntoView?.({block:'start',behavior:'instant'});});
     }
     if(ingredientBack?.originRoute===location.pathname+location.search&&!state.selectedId){
-      requestAnimationFrame(()=>{if(state.selectedId||ingredientBack.originRoute!==location.pathname+location.search)return;const button=document.querySelector('#ingredientQuestionJump');const target=!button.hidden&&!button.disabled?button:elements.resultCount;target.focus({preventScroll:true});target.scrollIntoView?.({block:'start',behavior:'instant'});});
+      scheduleCollectionReturnFocus(ingredientBack.originRoute,()=>{const button=document.querySelector('#ingredientQuestionJump');const target=!button.hidden&&!button.disabled?button:elements.resultCount;target.focus({preventScroll:true});target.scrollIntoView?.({block:'start',behavior:'instant'});});
     }
     if(pairingBack?.originRoute===location.pathname+location.search&&!state.selectedId){
-      requestAnimationFrame(()=>{if(state.selectedId||pairingBack.originRoute!==location.pathname+location.search)return;const button=document.querySelector('#pairingQuestionJump');const target=!button.hidden&&!button.disabled?button:elements.resultCount;target.focus({preventScroll:true});target.scrollIntoView?.({block:'start',behavior:'instant'});});
+      scheduleCollectionReturnFocus(pairingBack.originRoute,()=>{const button=document.querySelector('#pairingQuestionJump');const target=!button.hidden&&!button.disabled?button:elements.resultCount;target.focus({preventScroll:true});target.scrollIntoView?.({block:'start',behavior:'instant'});});
     }
     if(sectionBack?.originRoute===location.pathname+location.search&&!state.selectedId){
-      requestAnimationFrame(()=>{if(state.selectedId||sectionBack.originRoute!==location.pathname+location.search)return;const chart=document.querySelector('#dailyDrinkReference'),jump=document.querySelector('#menuSectionQueryJump');const target=!chart.hidden?document.querySelector('#dailyDrinkReferenceTitle'):!jump.hidden&&!jump.disabled?jump:elements.resultCount;target.focus({preventScroll:true});target.scrollIntoView?.({block:'start',behavior:'instant'});});
+      scheduleCollectionReturnFocus(sectionBack.originRoute,()=>{const chart=document.querySelector('#dailyDrinkReference'),jump=document.querySelector('#menuSectionQueryJump');const target=!chart.hidden?document.querySelector('#dailyDrinkReferenceTitle'):!jump.hidden&&!jump.disabled?jump:elements.resultCount;target.focus({preventScroll:true});target.scrollIntoView?.({block:'start',behavior:'instant'});});
     }
     if(programBack?.originRoute===location.pathname+location.search&&!state.selectedId){
-      requestAnimationFrame(()=>{if(state.selectedId||programBack.originRoute!==location.pathname+location.search)return;window.scrollTo({top:state.scrollY,behavior:'auto'});const sectionButton=document.querySelector('#sectionProgramReferenceOpen'),dayButton=document.querySelector('#venueDayQueryJump');const related=document.querySelector('#relatedBeverageProgram');const target=programBack.kind==='related-beverage'&&!related.hidden&&!related.disabled?related:programBack.kind==='day-query'&&!dayButton.hidden&&!dayButton.disabled?dayButton:programBack.kind==='food'&&document.querySelector('#dishLookup').open&&!document.querySelector('#dishLookup').hidden?document.querySelector('#dishServiceSelect'):programBack.kind==='section'&&!sectionButton.hidden&&!sectionButton.disabled?sectionButton:elements.filterToggle;target.focus({preventScroll:true});});
+      scheduleCollectionReturnFocus(programBack.originRoute,()=>{window.scrollTo({top:state.scrollY,behavior:'auto'});const sectionButton=document.querySelector('#sectionProgramReferenceOpen'),dayButton=document.querySelector('#venueDayQueryJump');const related=document.querySelector('#relatedBeverageProgram');const target=programBack.kind==='related-beverage'&&!related.hidden&&!related.disabled?related:programBack.kind==='day-query'&&!dayButton.hidden&&!dayButton.disabled?dayButton:programBack.kind==='food'&&document.querySelector('#dishLookup').open&&!document.querySelector('#dishLookup').hidden?document.querySelector('#dishServiceSelect'):programBack.kind==='section'&&!sectionButton.hidden&&!sectionButton.disabled?sectionButton:elements.filterToggle;target.focus({preventScroll:true});});
     }
     if(labelReturnRoute===location.pathname+location.search&&!state.selectedId&&state.strengthScope==='label-check-needed'){
-      requestAnimationFrame(()=>{if(state.selectedId||labelReturnRoute!==location.pathname+location.search)return;window.scrollTo({top:state.scrollY,behavior:'auto'});const button=document.querySelector('[data-action="review-label-candidates-queue"]');(button&&!button.hidden&&!button.disabled?button:elements.resultCount).focus({preventScroll:true});});
+      scheduleCollectionReturnFocus(labelReturnRoute,()=>{window.scrollTo({top:state.scrollY,behavior:'auto'});const button=document.querySelector('[data-action="review-label-candidates-queue"]');(button&&!button.hidden&&!button.disabled?button:elements.resultCount).focus({preventScroll:true});});
     }
   });
 }
@@ -5956,6 +5956,19 @@ function collectionReturnTarget(origin,id) {
   return usable(card)?card:origin?.kind==='study'?elements.resultCount:elements.searchInput;
 }
 
+// The deferred return is useful only while it is still the latest
+// interaction. A newly focused search or other control must retain focus;
+// pending text has not yet updated the URL, so a route check alone is
+// insufficient. Normal Back still restores its precise original target.
+function scheduleCollectionReturnFocus(route,restore){
+  const initialFocus=document.activeElement;
+  requestAnimationFrame(()=>{
+    const currentFocus=document.activeElement;
+    if(state.selectedId||searchTimer||searchComposing||route!==location.pathname+location.search||
+       currentFocus===elements.searchInput||(currentFocus!==initialFocus&&currentFocus!==document.body))return;
+    restore();
+  });
+}
 function hideProfile({ restoreScroll = true } = {}) {
   elements.profileLayer?.classList.remove('is-open');
   elements.profileLayer?.setAttribute('aria-hidden', 'true');
@@ -5967,8 +5980,7 @@ function hideProfile({ restoreScroll = true } = {}) {
   document.body.classList.remove('profile-open');
   document.title = 'Voodoo · Drink Library II';
   document.body.dataset.family = state.family;
-  if (restoreScroll) requestAnimationFrame(() => {
-    if(state.selectedId)return;
+  if (restoreScroll) scheduleCollectionReturnFocus(location.pathname+location.search,() => {
     const target=collectionReturnTarget(returnOrigin,returnId);
     window.scrollTo({ top: state.scrollY, behavior: 'auto' });
     target?.focus({ preventScroll: true });

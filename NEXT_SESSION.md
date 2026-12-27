@@ -27,6 +27,10 @@ Earlier verification: [1006 recovery archive](NEXT_SESSION_HISTORY_through-1006.
 
 ## Resume the current batch
 
+## Candidate 1014 — deferred Back/close focus respects newer interaction.
+
+Three reproducible races (tasting return, ingredient return, profile close) stole focus from a newly edited search before URL debounce. Shared frame guard preserves new focus/scroll, pending text and route while retaining normal exact returns. RED3→GREEN3; 20/20 related tests each NY/UTC; 1013 broader NY111/111.
+
 ## Candidate 1013 — protect exact question actions during text composition.
 
 IME composition hides stale question actions, examples and exact returns without overwriting the committed route or moving focus. Shared prospect guard blocks stale navigation until commit; tests cover proof, tasting and edited reference return. RED3→GREEN3; 17/17 related tests each NY/UTC.
