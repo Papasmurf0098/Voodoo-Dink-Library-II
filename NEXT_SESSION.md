@@ -48,6 +48,10 @@ Direct review of the private queue from the explicit bottle-label candidate coll
 
 Live regression: 189×96.59px Stella card action center hit .card-open overlay; no bookmark or queue mutation. Position new independent action above existing overlay (like existing bookmark), preserve full-card profile open. Fixture additionally samples only in-viewport independent action centers and records fixed kind + obstruction class without IDs/text; offscreen not claimed tested. Static CSS and mocked DOM RED2→GREEN; UTC all44 layout tests pass. Physical pointer verification required after deployment (save/remove plus restore synthetic bookmark, actual hit count).
 
+## Candidate 828
+
+Checklist text independently useful after paste: exact product reference ABV and recorded proof only where strengthScope is reference, no duplicate conflict line, no manufactured strength for unresolved/menu designation; existing canonical profileUrl strips query/group/filters and supplies public exact name source reference. Original observed fields blank and private copy remains explicit. Synthetic four-member RED→GREEN, focused4/4 UTC; affected24/24 both time zones. No catalog, storage schema or automatic sharing. Full CI/publish pending.
+
 ## Guardrails and next steps
 
 Static GitHub Pages only, no paid service, no backend, preserve offline/local storage and Saved backup, exact stable IDs and byte-identical drink data copies. Prior producer and training sources, independent sample notes and venue context remain separate; none independently establishes actual current stock, proof, serving, recipes, allergy clearance or tested pairing. Do not regenerate catalog from legacy DOCX parser. Do not re-audit the entire completed catalog. Never leave substantial changes only in temp storage. Batch safe recoverable commits, CI, Pages, and public byte verification; avoid repeated permission requests.

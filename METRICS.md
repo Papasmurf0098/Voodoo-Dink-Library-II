@@ -2,6 +2,7 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
+| 828 candidate | Synthetic four-member copy: one exact public profile link per member; historical Jefferson 45.1%/90.2 proof, Stella 5.2% menu/5.0% product, unresolved Bardstown and menu-designated root beer do not acquire numeric values. RED→GREEN focused4/4 UTC, affected24/24 each zone; no venue proof or clipboard/device outcome claim. |
 | 827 candidate | Live 824 Stella action 189×96.59px, center intercepted by full-card open; Saved stayed 0. New CSS guard and fixture center-hit probe (in viewport only; fixed kind, no identity) RED2→GREEN; 44 layout tests UTC; corrected actual pointer verification pending. |
 | 826 candidate | One action from label candidate list to all available private queue members rather than opening Saved then selecting group (synthetic 2→1); return test restores exact prior query and 502px synthetic scroll/focus; empty and changed-group handling, practice control hiding. Affected100/100 both zones before/around final practice guard, final focused8/8 both; archives8/8 per zone. No physical device/touch timing claim. |
 | 825 candidate | One explicit clipboard action for all available profiles in private Label checks (rather than manually opening and copying each); synthetic two-member example with one search match; three focused tests covering all-member selection, storage unchanged, fallback clearing and delayed rejection after scope transition. Affected85/85 each timezone. No actual clipboard/device measurement. |

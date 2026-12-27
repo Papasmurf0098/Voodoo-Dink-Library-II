@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 828:** Copied label-check rows now include the existing numeric product ABV and explicitly recorded proof where eligible, not inferred strength or verified venue bottle. Exact two-value beer conflicts retain a single source-specific line; unresolved and menu designations do not acquire a numeric reference. Each row has a canonical public profile link without private group/query/history. Blank observed fields remain blank. RED→GREEN, focused four UTC tests.
+
 **Candidate 827:** Corrects actual deployed 824 pointer overlap: at CSS320×568/root32, Stella Label checks action measured 189×96.59px but click hit the full-card profile overlay. Raise the independent action like the bookmark; fixture now checks in-viewport action centers and flags interception without IDs or text. RED2→GREEN; all44 layout tests UTC. Corrected physical-pointer browser fixture retest pending (not a physical iPhone).
 
 **Candidate 826:** From the explicit label-candidate filter, one optional action opens all available members of the private Label checks group, with an explicit return to the prior exact query/family/filter and scroll/focus. Empty queue retains the intentional return; unrelated group changes, pending search and active practice cannot activate stale routes. Copy and navigation controls hide during practice and restore when browsing. No automatic sharing or data migration.

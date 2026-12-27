@@ -54,7 +54,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 827;
+const APP_REVISION = 828;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -7314,7 +7314,12 @@ function formatLabelChecklist(members){
     const reason=conflict?'Menu reference '+conflict.menuAbv+'% ABV; product reference '+conflict.referenceAbv+'% ABV. Verify served package or keg.':
       needsLabelCheck(e)?clean(e.research?.ambiguityStatus)||clean(e.strength?.note)||'Confirm exact expression, release or vintage and label strength.':
       'Manually saved for checking; verify current label or listing if needed.';
-    return (i+1)+'. '+clean(e.name)+'\nCheck: '+reason+'\nObserved label / vintage / batch: \nObserved ABV / proof: \nPackage / date: ';
+    const strength=e.strength;
+    // Only the existing numeric product reference qualifies. Never turn a
+    // menu designation, unresolved identity or ingredient into a measured pour.
+    const reference=!conflict&&strengthScope(strength)==='reference'
+      ? '\nRecorded product reference: '+strength.abv+'% ABV'+(Number.isFinite(strength.proof)&&strength.proof>=0&&strength.proof<=200?'; '+strength.proof+' proof':'')+'.' : '';
+    return (i+1)+'. '+clean(e.name)+'\nCheck: '+reason+reference+'\nProfile reference: '+profileUrl(location.href,e.id)+'\nObserved label / vintage / batch: \nObserved ABV / proof: \nPackage / date: ';
   })].join('\n\n');
 }
 async function copyLabelChecklist(actionTarget){
