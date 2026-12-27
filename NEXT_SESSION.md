@@ -39,6 +39,10 @@ Earlier verification: [1041 recovery archive](NEXT_SESSION_HISTORY_through-1041.
 
 ## Resume the current batch
 
+## Candidate 1044 — exact two-filter recovery.
+
+Only unique minimal two necessary public filters explicitly named, all other selections retained; no action for single/private/three or ambiguous cases. Exact answer not auto-open; history Back restores filters and focus, including profile detour. Forged/stale guards. RED3→GREEN4.
+
 ## Candidate 1043 — exact archive of verified 1041.
 
 Five published source files, 49909 exact bytes. Preserve immutable docs, prior headings and links; current recovery and measured scorecard.

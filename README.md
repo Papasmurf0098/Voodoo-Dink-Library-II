@@ -19,7 +19,7 @@ Verified revision 1041: [PR277](https://github.com/Papasmurf0098/Voodoo-Dink-Lib
 
 ## Data, privacy and offline use
 
-No server accounts, API keys, runtime packages, telemetry or paid services. Saves, groups, recent history and preferences stay on-device. Back up Saved IDs/groups; Restore merges without clearing saves and retains unavailable references. Shared links contain only the public profile. Blocked/unreadable storage is reported, never silently cleared. Preserve `nightcap:v2:*` keys and backup compatibility.
+No accounts, API keys, runtime packages, telemetry or paid services. Saves/groups/history/preferences stay on-device. Backup Saved IDs/groups; Restore merges and retains unavailable references. Shared links contain only public profiles. Unreadable/blocked storage is reported, never erased. Preserve `nightcap:v2:*` keys and backup compatibility.
 
 Worker verifies pinned bytes; optional food loads later. Check offline files reports cache/repair; after core/menu verifies, save 25 PDFs (up to 14 MB) with stop/retry and readback, or save individually. No automatic pack. Close library tabs/windows and reopen on update ready/cache mismatch. Increment APP_REVISION then regenerate hashes. Storage can be evicted; physical phone/touch/VoiceOver/disconnection unverified.
 

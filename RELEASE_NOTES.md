@@ -12,6 +12,8 @@
 
 **Verified 1041:** 1,957 tests per zone;314 exact public paths,25 cached originals retained; exact single-group recovery and scoped profile prices. [PR277](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/277).
 
+**Candidate 1044:** Explicitly clear only two uniquely necessary public filters, with exact restoration after answering.
+
 **Candidate 1043:** Preserve five exact verified 1041 development documents and current recovery guidance.
 
 **Candidate 1042:** Prevent deferred history focus from overriding a later same-route edit or pointer press; ordinary Back unchanged.
