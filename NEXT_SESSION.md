@@ -39,13 +39,17 @@ Earlier verification: [1041 recovery archive](NEXT_SESSION_HISTORY_through-1041.
 
 ## Resume the current batch
 
+## Candidate 1047 — named pairing return while menu loads.
+
+Exact drink/dish question retains dormant marker even without a dish filter; validate known drink and scope, require actual dish before activation. Unknown dish rejected on recovery. RED1→GREEN2.
+
 ## Candidate 1046 — single-filter return.
 
-One-filter recovery now uses the same strictly validated explicit history return as two, preserving unrelated selections and focus after answer detour. Invalid cardinality/key/private or stale route rejected, dormant dish revalidated. RED2→GREEN3.
+Single-filter recovery shares strict two-filter history return; preserve selections/focus after answer detour, reject forged/private/stale, revalidate dormant dish. RED2→GREEN3.
 
 ## Candidate 1045 — preserve dormant dish-filter return.
 
-Optional food loading no longer discards a valid recovery origin with a cleared dish; syntactically exact marker stays inactive until canonical dish validation, invalid keys or invented dish rejected. RED→GREEN5 targeted.
+Keep cleared-dish origin dormant until canonical menu validation; reject bad keys/invented dish. RED→GREEN5.
 
 ## Candidate 1044 — exact two-filter recovery.
 

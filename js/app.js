@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1046;
+const APP_REVISION = 1047;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -8561,6 +8561,8 @@ function validDrinkMultiRecoveryReturn(marker,targetRoute,{allowPending=false}={
     if(origin.origin!==location.origin||origin.pathname!==location.pathname||origin.hash||origin.pathname+origin.search!==marker.originRoute)return null;
     const original=readRoute(origin.search,state.entries,state.food,DEFAULT_SORT);
     const rawDish=origin.searchParams.get('dish')||'',dormant=Boolean(state.foodUnavailable&&rawDish&&!original.dish);
+    const pendingPairing=state.foodUnavailable&&drinkDishQuestionSubject(state.query);
+    if(pendingPairing&&!allowPending)return null;
     if(dormant){
       // Keep only a syntactically exact dormant marker while the separate
       // menu roster is absent, including a dish cleared on the origin route.
@@ -8574,7 +8576,10 @@ function validDrinkMultiRecoveryReturn(marker,targetRoute,{allowPending=false}={
       if(!marker.keys.every(key=>Object.hasOwn(labels,key)&&original[key]!==FILTER_DEFAULTS[key])||marker.keys.includes('family')&&original.category!=='All'&&!marker.keys.includes('category'))return null;
       return routeUrl(location.pathname,clearedDrinkScope(original,marker.keys))===targetRoute?marker:null;
     }
-    const answer=exactDrinkQuestion();if(!answer)return null;
+    // A named pairing question needs the optional dish roster even without
+    // an active dish filter. Validate its known drink and exact filter scope
+    // now, but keep the marker inactive until the dish itself resolves.
+    const answer=pendingPairing||exactDrinkQuestion();if(!answer)return null;
     const entries=[answer.entry,answer.second].filter(Boolean);
     const {recovery,multiRecovery}=exactDrinkRecoveries(entries,{...state,...original,query:''});
     const keys=recovery?[recovery.key]:multiRecovery?.keys;

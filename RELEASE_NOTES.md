@@ -12,6 +12,8 @@
 
 **Verified 1041:** 1,957 tests per zone;314 exact public paths,25 cached originals retained; exact single-group recovery and scoped profile prices. [PR277](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/277).
 
+**Candidate 1047:** Retain named pairing return until optional menu resolves; reject unknown dish.
+
 **Candidate 1046:** Restore prior single-filter selection after opening exact answer.
 
 **Candidate 1045:** Keep valid dish-filter return dormant while food loads; reject invalid origins.
