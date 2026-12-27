@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1034;
+const APP_REVISION = 1035;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -8841,8 +8841,14 @@ function renderPairingQuestion(){
     const scope=target.category||target.family,changes=[target.family&&state.family==='All'?target.family+' family':'',target.category&&state.category==='All'?target.category+' category':''].filter(Boolean);
     const count=target.count+(target.second?' shared':'')+' reviewed '+(scope?scope+' ':'')+'pairing'+(target.count===1?'':'s');
     const quotes=target.shortlist.map(({name,rate,unit})=>name+' · '+rate.rate+(unit?'':' (unit not stated)')+' · '+(rate.section==='brunch'?'Brunch · ':'')+rate.heading+(rate.window?' · '+rate.window:''));
-    const priced=target.budget?' '+target.budget+' · recorded regular price placements; confirm unit/current price'+(!target.count?' · no recorded budget match; not evidence of no available pairing':quotes.length?' · '+quotes.join('; '):''):'';
-    const label=target.scopeBlocked?'Requested '+scope+' is outside current family/category filters · change filters first':target.blocked?'No shared reviewed pairings · '+target.dish.name+' has no reviewed suggestions':('Show '+count+' for '+target.dish.name+(target.second?' and '+target.second.name:'')+priced+(prior?' · replace '+prior.name:'')+(changes.length?' · select '+changes.join(' and ')+' · keep other drink filters':' · keep drink filters'));
+    const priced=target.budget?' '+target.budget+' · '+(quotes.length?'recorded regular prices':'recorded regular price placements')+'; confirm unit/current price'+(!target.count?' · no recorded budget match; not evidence of no available pairing':quotes.length?' · '+quotes.join('; '):''):'';
+    // A short price preview may already fill the screen at large text.
+    // Retain explicit filter preservation whenever it carries information;
+    // named selections and prior-dish replacement remain visible.
+    const replaced=new Set(['query','dish','dishLegacy',...(target.family?['family']:[]),...(target.category?['category']:[])]);
+    const otherFilters=Object.entries(FILTER_DEFAULTS).some(([key,value])=>!replaced.has(key)&&state[key]!==value);
+    const keep=!quotes.length||otherFilters?(changes.length?' · keep other drink filters':' · keep drink filters'):'';
+    const label=target.scopeBlocked?'Requested '+scope+' is outside current family/category filters · change filters first':target.blocked?'No shared reviewed pairings · '+target.dish.name+' has no reviewed suggestions':('Show '+count+' for '+target.dish.name+(target.second?' and '+target.second.name:'')+priced+(prior?' · replace '+prior.name:'')+(changes.length?' · select '+changes.join(' and '):'')+keep);
     renderDirectAnswer(button,label,!target.blocked,[count,...target.shortlist.map(({rate})=>rate.rate)]);
   }
 }

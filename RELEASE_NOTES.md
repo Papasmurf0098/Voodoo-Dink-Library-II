@@ -2,19 +2,7 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
-**Verified releases 916–965:** 1,612→1,745 tests per zone, 141→213 public paths. Exact individual PR links and outcomes in [1012 release archive](RELEASE_NOTES_HISTORY_through-1012.md).
-
-**Verified 971:** 1,761 tests per zone; 219 exact public paths. [PR265](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/265) · [987 archive](RELEASE_NOTES_HISTORY_through-987.md).
-
-**Verified 976:** 1,776 tests per zone; 225 exact public paths. [PR266](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/266) · [987 archive](RELEASE_NOTES_HISTORY_through-987.md).
-
-**Published candidates 966–976:** exact prior details in [976 release archive](RELEASE_NOTES_HISTORY_through-976.md).
-
-**Verified 981:** 1,791 tests per zone, 231 paths. [PR267](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/267) · [992 archive](RELEASE_NOTES_HISTORY_through-992.md).
-
-**Published candidates 977–981:** exact prior details in [981 release archive](RELEASE_NOTES_HISTORY_through-981.md).
-
-**Verified 987:** 1,807 tests per zone, 237 paths. [PR268](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/268) · [992 archive](RELEASE_NOTES_HISTORY_through-992.md).
+**Verified releases 916–987:** exact PR links, tests and deployed path counts in [1012 archive](RELEASE_NOTES_HISTORY_through-1012.md) and [992 archive](RELEASE_NOTES_HISTORY_through-992.md).
 
 **Verified 992:** 1,822 tests per zone; 266 public paths. [PR269](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/269) · [999 archive](RELEASE_NOTES_HISTORY_through-999.md).
 
@@ -29,6 +17,8 @@
 **Verified 1024:** 1,909 tests per zone; 296 exact public paths, cache retained 25 originals; proof and price-budget pairing workflows verified. [PR274](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/274).
 
 **Verified 1030:** 1,926 tests per zone; 302 exact public paths, fresh cache 25 originals verified; price comparison and direct budget pairings. [PR275](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/275).
+
+**Candidate 1035:** Compact small budget pairing answers while retaining active filter and source scope.
 
 **Candidate 1034:** Preserve five exact verified 1030 documents and current recovery guidance.
 

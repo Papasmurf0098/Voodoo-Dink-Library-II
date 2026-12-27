@@ -35,6 +35,10 @@ Earlier verification: [1030 recovery archive](NEXT_SESSION_HISTORY_through-1030.
 
 ## Resume the current batch
 
+## Candidate 1035 — compact tiny budget answer.
+
+Observed 507px at root32. Omit redundant filter message only for a preview with no active other filter; shorter regular-price wording, names/units/heading and changes retained. Baseline256 characters, new219 (text estimate only, browser pending). RED1→GREEN2.
+
 ## Candidate 1034 — exact archive of verified 1030.
 
 Five published source files, 49558 exact bytes. Preserve immutable docs, prior candidate headings, archive links and update measured recovery scorecard.
