@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1066;
+const APP_REVISION = 1071;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -63,7 +63,7 @@ const PROGRAM_REFERENCE_CHOICES=Object.freeze({
 const SEARCH_QUESTION_GROUPS=Object.freeze([
   {label:'Menu and dishes',questions:["What are today's specials?","What's in Crabcake Benedict?",'How much is Gumbo Ya Ya?','Is shrimp listed in Gumbo Ya Ya?']},
   {label:'Pairing questions',questions:['What pairs with Raw Oysters?','What wine pairs with Raw Oysters?','Which beers under $8 pair with Frenchmen Fried Oysters?','What pairs with Gumbo Ya Ya and Jambalaya under $15?','What pairs with Raw Oysters and Gumbo Ya Ya?','Does Santa Margherita Pinot Grigio pair with Raw Oysters?']},
-  {label:'Drink references',questions:["What's in Black Magic Lemonade?",'Does Black Magic Lemonade list rosemary syrup?','Original training build for Black Magic Lemonade','Which cocktails contain orgeat?','Which cocktails contain lemon and orgeat?','Which original cocktail builds use orgeat?','Which bourbons have vanilla on the palate?','Which bourbons have vanilla and caramel on the palate?','Which whiskeys have pine in additional palate notes?','What does Meiomi Pinot Noir taste like?','How strong is Monkey Shoulder?','What proof is Monkey Shoulder?',"Which has higher ABV: Monkey Shoulder or Maker's Mark?","Which has higher proof: Monkey Shoulder or Maker's Mark?",'Where is Monkey Shoulder from?','Price of Bourbon Peach Tea','Which is cheaper: Bellini or Aperol Spritz?','Compare Monkey Shoulder and The Glenlivet 12 Year']}
+  {label:'Drink references',questions:["What's in Black Magic Lemonade?",'Does Black Magic Lemonade list rosemary syrup?','Original training build for Black Magic Lemonade','Which cocktails contain orgeat?','Which cocktails contain lemon and orgeat?','Which original cocktail builds use orgeat?','Which bourbons have vanilla on the palate?','Which bourbons have vanilla and caramel on the palate?','Which whiskeys have pine in additional palate notes?','What does Meiomi Pinot Noir taste like?','How strong is Monkey Shoulder?','What proof is Monkey Shoulder?',"Which has higher ABV: Monkey Shoulder or Maker's Mark?","Which has higher proof: Monkey Shoulder or Maker's Mark?",'Where is Monkey Shoulder from?','Price of Bourbon Peach Tea','Which is cheaper: Bellini or Aperol Spritz?',"What's the difference between Monkey Shoulder and The Glenlivet 12 Year?",'Compare tasting notes for Monkey Shoulder and Black Magic Lemonade','Compare original training builds for The Big Lebowski and Turbo Lover Espresso Martini']}
 ]);
 const SEARCH_QUESTION_EXAMPLES=Object.freeze(SEARCH_QUESTION_GROUPS.flatMap(group=>group.questions));
 const app = document.querySelector('#app');
@@ -1608,7 +1608,15 @@ function handleClick(event) {
     if(target?.kind==='day-food'&&actionTarget===button&&button.dataset.kind==='day-food'&&button.dataset.day!==target.day){renderFoodProgramQueryJump();renderVenueDayQuery();renderMenuSectionQueryJump();return;}
     if(!target||actionTarget!==button||button.hidden||button.disabled||button.closest('[hidden],[inert]')||button.dataset.service!==target.service||button.dataset.kind!==target.kind||button.dataset.words!==target.words||button.dataset.day!==(target.day||'')||button.dataset.count!==String(target.count)||button.dataset.standalone!==String(target.standalone)||button.dataset.reuse!==String(target.reuse)||button.dataset.exactId!==(target.exactId||'')||lookup.hidden)return;
     selectedDishNoteOrigin=null;openExactLocalFoodProgram(target.service,target.reuse,target.words,target.exactId||'');renderSelectedDishNoteReturn();
-    if(target.kind==='dish-price'){const panel=document.querySelector('#dishNamedPriceReference');if(!panel.hidden){panel.focus({preventScroll:true});panel.scrollIntoView?.({block:'start',behavior:'instant'});checkpointCollectionPosition();}}return;
+    if(target.kind==='dish-price'){const panel=document.querySelector('#dishNamedPriceReference');if(!panel.hidden){panel.focus({preventScroll:true});panel.scrollIntoView?.({block:'start',behavior:'instant'});checkpointCollectionPosition();}}
+    if(target.kind==='dish-detail'&&target.componentWords){
+      // Focus but do not select the exact recorded dish; the drink filter
+      // and existing menu-source program remain unchanged.
+      if(target.reuse)renderDishLookup();
+      const row=[...lookup.querySelectorAll('.dish-lookup-choice[data-dish]')].find(node=>node.dataset.dish===target.exactId);
+      if(row&&!row.closest('[hidden],[inert]')&&!row.disabled){row.focus({preventScroll:true});row.scrollIntoView?.({block:'start',behavior:'instant'});checkpointCollectionPosition();}
+    }
+    return;
   }
   if(action==='open-section-program-reference'){
     const target=sectionProgramReferenceProspect(),button=document.querySelector('#sectionProgramReferenceOpen');
@@ -4849,7 +4857,11 @@ function renderDishLookup({syncStudy=true}={}) {
 
   const summary = allergenScope?'Official allergen guides · source links only':kidsScope?'Kids Menu reference · 13 listed choices':`${results.length} ${results.length===1?'dish':'dishes'} · Showing ${visible.length}`+(standalone.length?' · '+standalone.length+' standalone brunch '+(standalone.length===1?'reference':'references'):'')+(scoopScope?' · additional ice cream scoop reference':'');
   if (count.textContent !== summary) count.textContent = summary;
+  const namedSource=namedComponentQuestionIntent(state.query)?foodProgramQueryProspect():null;
   const markup = priced.map(({dish,rate,regularRate,comboScope,priceMatches})=>{
+    const componentWords=namedSource?.reuse&&namedSource.kind==='dish-detail'&&namedSource.exactId===dish.id?namedSource.componentWords:'';
+    const componentHit=componentWords&&exactComponentMention(dish.components,componentWords);
+    const componentScope=componentWords?'<small class="dish-context-match">Menu wording only · not allergen verification'+(componentHit?' · matching description':' · no exact mention; not evidence of absence')+'</small>':'';
     if(optionsOnly){
       const match=dishRegularOptionMatches(dish,field.value,service.value);
       return `<button type="button" class="dish-lookup-choice" data-action="choose-dish" data-dish="${escapeAttribute(dish.id)}" data-regular-options="true" aria-pressed="${state.dish===dish.id}" aria-describedby="dishRegularOptionsScope"><strong>${escapeHtml(dish.name)}</strong>${match.addOns.length?`<small class="dish-context-match">Regular add-on${match.addOns.length===1?'':'s'}: ${escapeHtml(match.addOns.join(' · '))}</small>`:''}${match.request?`<small class="dish-context-match">Recorded request: ${escapeHtml(match.request)}</small>`:''}<small>Regular Lunch / Dinner · Source checked ${escapeHtml(match.checkedAt)} · ${selectionDishCounts.get(dish.id)||0} in your selection · ${dishSuggestionCount(dish.id)} overall</small><small>Open recorded options &amp; source</small></button>`;
@@ -4866,7 +4878,7 @@ function renderDishLookup({syncStudy=true}={}) {
       const value=ref.rate.split(' / ').map(part=>ref.matchedParts.includes(part)?'<strong>'+escapeHtml(part)+'</strong>':escapeHtml(part)).join(' / ');
       return `<small class="dish-price-match${regularRate?' dish-regular-rate':''}"${regularRate?' data-service="'+escapeAttribute(ref.service)+'"':''}>${escapeHtml(ref.service)} regular · ${value}${ref.portion&&!/ small| half dozen/i.test(ref.rate)?' · '+escapeHtml(ref.portion):''}</small>`;
     }).join('');
-    return `<button type="button" class="dish-lookup-choice" data-action="choose-dish" data-dish="${escapeAttribute(dish.id)}" aria-pressed="${state.dish===dish.id}"${priceQuery?' aria-describedby="dishPriceLookupScope"':rate?' aria-describedby="dishProgramPriceScope"':regularRate?' aria-describedby="dishRegularPriceScope"':''}><strong>${escapeHtml(dish.name)}</strong>${rate?`<small class="dish-program-rate" data-program="${escapeAttribute(rate.programId)}"><strong>${escapeHtml(rate.rate)}</strong> · published special · ${escapeHtml(rate.groupOnly?'Confirm offered choice, portion and final price.':rate.detail)}</small>`:specialDescriptionsScope?'<small>Special price not verified for this note · select to read source</small>':''}${priceQuery?priceMatchMarkup:regularRate?`<small class="dish-regular-rate" data-service="${escapeAttribute(regularRate.service)}"><strong>${escapeHtml(regularRate.rate)}</strong> · ${escapeHtml(regularRate.service)} regular${regularRate.portion&&!/ small| half dozen/i.test(regularRate.rate)?' · '+escapeHtml(regularRate.portion):''}</small>`:regularDishPriceNeedsRecheck(dish,service.value)&&service.value?'<small class="dish-price-recheck">Price needs recheck</small>':''}${alias?`<small>Recorded alias: ${escapeHtml(alias)}</small>`:''}${context&&(!rate||field.value.trim()||context!==rate.label)?`<small class="dish-context-match">Matches special service note: ${escapeHtml(context)} · ${Object.hasOwn(DISH_PROGRAMS,service.value)?'recorded dish service below':'ordinary service below'}</small>`:''}<span${regularDescription?` class="regular-dish-components"${specialDescriptionsScope&&!descriptionsShown?' hidden':''}`:''}>${scopedSpecial?(regularDescription?'Regular menu: ':'Recorded special: '):''}${escapeHtml(dish.components)}</span><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · ${selectionDishCounts.get(dish.id)||0} in your selection · ${dishSuggestionCount(dish.id)} overall</small>${dish.note?.trim()?`<small class="dish-menu-context-marker">Menu context available</small>`:''}${dish.regularOptions?`<small class="dish-menu-context-marker">Regular menu options available · select to read</small>`:''}${dish.serviceEvidence?.length?`<small>Special service notes (${dish.serviceEvidence.length}) · select to read</small>`:''}</button>`;
+    return `<button type="button" class="dish-lookup-choice" data-action="choose-dish" data-dish="${escapeAttribute(dish.id)}" aria-pressed="${state.dish===dish.id}"${priceQuery?' aria-describedby="dishPriceLookupScope"':rate?' aria-describedby="dishProgramPriceScope"':regularRate?' aria-describedby="dishRegularPriceScope"':''}><strong>${escapeHtml(dish.name)}</strong>${rate?`<small class="dish-program-rate" data-program="${escapeAttribute(rate.programId)}"><strong>${escapeHtml(rate.rate)}</strong> · published special · ${escapeHtml(rate.groupOnly?'Confirm offered choice, portion and final price.':rate.detail)}</small>`:specialDescriptionsScope?'<small>Special price not verified for this note · select to read source</small>':''}${priceQuery?priceMatchMarkup:regularRate?`<small class="dish-regular-rate" data-service="${escapeAttribute(regularRate.service)}"><strong>${escapeHtml(regularRate.rate)}</strong> · ${escapeHtml(regularRate.service)} regular${regularRate.portion&&!/ small| half dozen/i.test(regularRate.rate)?' · '+escapeHtml(regularRate.portion):''}</small>`:regularDishPriceNeedsRecheck(dish,service.value)&&service.value?'<small class="dish-price-recheck">Price needs recheck</small>':''}${alias?`<small>Recorded alias: ${escapeHtml(alias)}</small>`:''}${context&&(!rate||field.value.trim()||context!==rate.label)?`<small class="dish-context-match">Matches special service note: ${escapeHtml(context)} · ${Object.hasOwn(DISH_PROGRAMS,service.value)?'recorded dish service below':'ordinary service below'}</small>`:''}${componentScope}<span${componentHit?' data-component-source-hit="true"':''}${regularDescription?` class="regular-dish-components"${specialDescriptionsScope&&!descriptionsShown?' hidden':''}`:''}>${scopedSpecial?(regularDescription?'Regular menu: ':'Recorded special: '):''}${escapeHtml(dish.components)}</span><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · ${selectionDishCounts.get(dish.id)||0} in your selection · ${dishSuggestionCount(dish.id)} overall</small>${dish.note?.trim()?`<small class="dish-menu-context-marker">Menu context available</small>`:''}${dish.regularOptions?`<small class="dish-menu-context-marker">Regular menu options available · select to read</small>`:''}${dish.serviceEvidence?.length?`<small>Special service notes (${dish.serviceEvidence.length}) · select to read</small>`:''}</button>`;
   }).join('');
   // Avoid replacing the focused row on a redraw that changes no dish content.
   if (renderedDishLookupMarkup !== markup) {
@@ -5926,6 +5938,9 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
   }
   const priceQuestionTarget=!fromHistory&&drinkQuestion==='price'?elements.profilePanel.querySelector('#profilePriceLookup'):null;
   const priceCompareTarget=!fromHistory&&drinkQuestion==='compare'&&drinkQuestionUnit==='price-compare'?elements.profilePanel.querySelector('#compareMenuPriceHeading'):null;
+  const buildCompareTarget=!fromHistory&&drinkQuestion==='compare'&&drinkQuestionUnit==='build-compare'?elements.profilePanel.querySelector('#compareBuildFieldScope'):null;
+  if(buildCompareTarget)buildCompareTarget.closest('#compareTraining').open=true;
+  const tastingCompareTarget=!fromHistory&&drinkQuestion==='compare'&&drinkQuestionUnit==='tasting-compare'?elements.profilePanel.querySelector('#compareTastingStart'):null;
   const strengthCompareTarget=!fromHistory&&drinkQuestion==='compare'&&['abv-compare','proof-compare'].includes(drinkQuestionUnit)
     ?elements.profilePanel.querySelector('#compareStrengthHeading'):null;
   const strengthQuestionTarget=!fromHistory&&drinkQuestion==='strength'?(elements.profilePanel.querySelector('#profileServiceStrength')||elements.profilePanel.querySelector('#profileOverview')):null;
@@ -5997,8 +6012,8 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
        (latest.pairingNavFocus!==position.pairingNavFocus||latest.pairingNavActive!==position.pairingNavActive||latest.pairingNavChoice!==position.pairingNavChoice)&&
        latest.pairingNavFocus&&profilePairingNavFocusToken(document.activeElement,profilePairingNavControls())===latest.pairingNavFocus)return;
 
-    if(strengthCompareTarget?.isConnected||priceCompareTarget?.isConnected){
-      focusProfileSource(strengthCompareTarget||priceCompareTarget,id,true);
+    if(strengthCompareTarget?.isConnected||priceCompareTarget?.isConnected||tastingCompareTarget?.isConnected||buildCompareTarget?.isConnected){
+      focusProfileSource(strengthCompareTarget||priceCompareTarget||tastingCompareTarget||buildCompareTarget,id,true);
       checkpointComparisonPosition();
     } else if(sharedComparisonHeading){
       const heading=elements.profilePanel.querySelector('#compareHeading');
@@ -6401,6 +6416,7 @@ const COMPARISON_FOCUS_TARGETS=Object.freeze({
   open:'[data-action="compare-open-profile"]',
   'overview-heading':'#compareHeading',
   'strength-heading':'#compareStrengthHeading',
+  'primary-tasting-heading':'#compareTastingStart',
   'strength-jump':'[data-action="compare-jump-strength"]',
   'strength-return':'[data-action="compare-return-strength"]',
   search:'#compareSearch',
@@ -6408,6 +6424,7 @@ const COMPARISON_FOCUS_TARGETS=Object.freeze({
   status:'#compareStatus',
   'dish-select':'#compareDishSelect',
   'recipe-training':'#compareTraining > summary',
+  'recipe-field-scope':'#compareBuildFieldScope',
   'confirmation-summary':'#compareConfirmation > summary',
   'recipe-recorded':'#compareIngredientRow h4',
   'recipe-jump':'[data-action="compare-jump-recipe"]',
@@ -7158,7 +7175,7 @@ function comparisonTrainingMarkup(entries) {
   }).join('');
   const fields=TRAINING_REFERENCE_FIELDS.map(([key,label])=>({key,label,shared:sharedComparisonWording(sheets.map(sheet=>sheet.text[key]))}));
   return `<details id="compareTraining" class="compare-training"><summary>Compare original training builds</summary>
-    <nav id="compareBuildFieldNavigation" aria-label="Jump to compared original field"><p id="compareBuildFieldScope" class="comparison-hint">Two original training pages · not confirmed current house recipes.</p><div class="training-field-jumps">${fields.map(({key})=>`<button type="button" class="text-button" id="compare-build-jump-${key}" data-action="compare-build-field-jump" data-field="${key}" aria-controls="compare-build-heading-${key}">${escapeHtml(TRAINING_FIELDS[key])} ↓</button>`).join('')}</div></nav>
+    <nav id="compareBuildFieldNavigation" aria-label="Jump to compared original field"><p id="compareBuildFieldScope" tabindex="-1" class="comparison-hint">Two original training pages · not confirmed current house recipes.</p><div class="training-field-jumps">${fields.map(({key})=>`<button type="button" class="text-button" id="compare-build-jump-${key}" data-action="compare-build-field-jump" data-field="${key}" aria-controls="compare-build-heading-${key}">${escapeHtml(TRAINING_FIELDS[key])} ↓</button>`).join('')}</div></nav>
     <button type="button" class="text-button compare-return-overview" data-action="compare-return-recipe" aria-controls="compareHeading">Back to comparison top ↑</button>
     ${entries.some(entry=>entry.ingredients?.length)?'<button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-recorded" aria-controls="compareIngredientRow">Recorded ingredients ↑</button>':''}
     <p class="comparison-hint">These transcriptions are not confirmed current house recipes. Ingredient measures and batch pours are separate; batch preparation may not be included. Confirm current service instructions. Not allergen verification.${fields.some(field=>field.shared.size)?' Same wording marks exact matching text in the same field on both pages, not equivalent recipes.':''}</p>
@@ -7323,12 +7340,15 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen,confirmatio
   const priceMarkup=comparisonMenuPriceMarkup([left,right]);
   const trainingMarkup=comparisonTrainingMarkup([left,right]);
   const ingredientMarkup=comparisonIngredientMarkup([left,right],Boolean(trainingMarkup));
+  const tastingQuestion=exactNamedDrinkComparison(state.query);
+  const directTasting=tastingQuestion?.unit==='tasting-compare'&&tastingQuestion.entry.id===left.id&&tastingQuestion.second.id===right.id;
   output.innerHTML = `<div class="compare-output-heading"><h3 id="compareHeading" tabindex="-1">Drink comparison</h3><div class="compare-output-actions"><button type="button" class="text-button" data-action="share-comparison">Share comparison</button><button class="text-button" data-action="compare-clear">Clear comparison</button></div></div>
     <button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-strength" aria-controls="compareStrengthReference">Jump to strength references ↓</button>
     <button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-pairings" aria-controls="comparePairingRow" hidden>Jump to food pairing suggestions ↓</button>
     ${priceMarkup?'<button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-price" aria-controls="compareMenuPriceReference">Jump to menu prices ↓</button>':''}
     ${independentCount?`<button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-tasting" aria-controls="compareIndependentTasting">Jump to additional tasting (${independentCount} reference${independentCount===1?'':'s'}) ↓</button>`:''}
     ${trainingMarkup||ingredientMarkup?`<button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-recipe" aria-controls="${trainingMarkup?'compareTraining':'compareIngredientRow'}">Jump to ${trainingMarkup?'original training builds':'recorded ingredients'} ↓</button>`:''}
+    ${directTasting?'<h4 id="compareTastingStart" tabindex="-1">Primary tasting references</h4><p class="comparison-hint">Separate documented references or labeled expectations, not verified venue taste or a ranking.</p>':''}
     <div class="compare-columns compare-name-row"><div><strong>${escapeHtml(left.name)}</strong>${tastingEvidenceScopeMarkup(contexts.get(left.id))}</div><div><strong>${escapeHtml(right.name)}</strong>${tastingEvidenceScopeMarkup(contexts.get(right.id))}<button type="button" class="text-button compare-open-profile" data-action="compare-open-profile" data-profile-id="${escapeAttribute(right.id)}" aria-label="Open ${escapeAttribute(right.name)} profile">Open profile ↗</button></div></div>
     ${comparisonSharedPalateMarkup([left,right],contexts)}
     ${tastingRows.map(row=>comparisonRowMarkup(row,[left,right])).join('')}
@@ -8547,12 +8567,14 @@ function exactListedDrinkName(name){
   return resolveExactListedDrink(state.entries,name);
 }
 function exactNamedDrinkComparison(query){
-  const text=normalizeText(query),numeric=/^which has (?:the )?(higher|lower) (abv|proof) (.+)$/.exec(text),cost=/^which (is cheaper|is more expensive|has (?:the )?(?:higher|lower) regular price) (.+)$/.exec(text),explicit=text.startsWith('compare '),words=numeric?numeric[3]:cost?cost[2]:explicit?text.slice(8):text;
-  const delimiters=numeric||cost?/ (?:or|vs|versus) /g:explicit?/ (?:and|with|vs|versus) /g:/ (?:vs|versus) /g;
+  const text=normalizeText(query),numeric=/^which has (?:the )?(higher|lower) (abv|proof) (.+)$/.exec(text),cost=/^which (is cheaper|is more expensive|has (?:the )?(?:higher|lower) regular price) (.+)$/.exec(text);
+  const spoken=/^(?:(?:what is|whats) the difference between (.+)|how do (.+) compare)$/.exec(text),tasting=/^compare (?:the )?tasting notes (?:for|of) (.+)$/.exec(text),build=/^compare original (?:training )?builds (?:for|of) (.+)$/.exec(text);
+  const explicit=text.startsWith('compare ')||Boolean(spoken),words=numeric?numeric[3]:cost?cost[2]:tasting?tasting[1]:build?build[1]:spoken?(spoken[1]||spoken[2]):explicit?text.slice(8):text;
+  const delimiters=numeric||cost?/ (?:or|vs|versus) /g:explicit?/ (?:and|with|to|vs|versus) /g:/ (?:vs|versus) /g;
   const pairs=new Map();
   for(const match of words.matchAll(delimiters)){
     const left=exactListedDrinkName(words.slice(0,match.index)),right=exactListedDrinkName(words.slice(match.index+match[0].length));
-    if(left&&right&&left.id!==right.id)pairs.set(left.id+'|'+right.id,{entry:left,second:right,mode:'compare',...(numeric?{unit:numeric[2]+'-compare',direction:numeric[1]}:cost?{unit:'price-compare',direction:/higher|more expensive/.test(cost[1])?'higher':'lower'}:{})});
+    if(left&&right&&left.id!==right.id)pairs.set(left.id+'|'+right.id,{entry:left,second:right,mode:'compare',...(numeric?{unit:numeric[2]+'-compare',direction:numeric[1]}:cost?{unit:'price-compare',direction:/higher|more expensive/.test(cost[1])?'higher':'lower'}:tasting?{unit:'tasting-compare'}:build?{unit:'build-compare'}:{})});
   }
   return pairs.size===1?[...pairs.values()][0]:null;
 }
@@ -8721,6 +8743,17 @@ function exactTastingQuestionLabel(entry){
   // expression/vintage scope solely to fit an at-a-glance line.
   if(!summary.text||summary.text.length+summary.scope.length>160||(conditional||style)&&!summary.scope)return prefix+' · read scoped reference';
   return [prefix,summary.text,summary.scope,qualifier].filter(Boolean).join(' · ');
+}
+function exactBuildComparisonAnswer(left,right){
+  const rows=[left,right].map(entry=>{
+    const sheet=getBuildSheet(entry);
+    return {available:Boolean(sheet?.text),label:entry.name+' · '+(sheet?.text?'original training page '+sheet.page+(entry.menu?.status==='not-found'?' · historical reference':'')+(recipeQuestionScope(entry)?' · '+recipeQuestionScope(entry):''):'no exact original training page')};
+  });
+  return {label:['Original training only · not confirmed current house recipes',...rows.map(row=>row.label),
+    rows.every(row=>row.available)?'open original comparison':'No two-source original comparison · open separate recorded references'].join(' · ')};
+}
+function exactTastingComparisonAnswer(left,right){
+  return {label:['Separate tasting references · not verified venue taste',exactTastingQuestionLabel(left),exactTastingQuestionLabel(right),'open primary tasting comparison'].join(' · ')};
 }
 function exactPriceQuestionLabel(entry){
   const rates=getPublishedRegularDrinkPriceRates(entry,state.menuSection);
@@ -9025,10 +9058,10 @@ function renderDrinkQuestion(){
   button.hidden=!target;button.disabled=!target;button.dataset.drink=target?.entry.id||'';button.dataset.mode=target?.mode||'';button.dataset.unit=target?.unit||'';button.dataset.second=target?.second?.id||'';button.dataset.dish=target?.dish?.id||'';button.dataset.componentWords=target?.componentWords||'';
   if(target){
     const facts={identity:'Recorded identity',origin:'Recorded origin',producer:'Recorded producer'};
-    const comparison=target.mode==='compare'?(target.unit==='price-compare'?exactPriceComparisonAnswer(target.entry,target.second,target.direction):['abv-compare','proof-compare'].includes(target.unit)?exactNumericComparisonAnswer(target.entry,target.second,target.unit,target.direction):null):null;
+    const comparison=target.mode==='compare'?(target.unit==='build-compare'?exactBuildComparisonAnswer(target.entry,target.second):target.unit==='tasting-compare'?exactTastingComparisonAnswer(target.entry,target.second):target.unit==='price-compare'?exactPriceComparisonAnswer(target.entry,target.second,target.direction):['abv-compare','proof-compare'].includes(target.unit)?exactNumericComparisonAnswer(target.entry,target.second,target.unit,target.direction):null):null;
     const component=target.componentWords?exactDrinkComponentQuestionAnswer(target.entry,target.componentWords):null;
     const label=component?component.label:target.mode==='price'?exactPriceQuestionLabel(target.entry):target.mode==='strength'?exactStrengthQuestionLabel(target.entry,target.unit):target.mode==='tasting'?exactTastingQuestionLabel(target.entry):target.mode==='recorded'?exactIngredientQuestionLabel(target.entry):Object.hasOwn(facts,target.mode)?facts[target.mode]+' · '+target.entry.name+' · read profile reference':target.mode==='pairing-check'?exactPairingCheckLabel(target):target.mode==='compare'?(comparison?.label||'Compare '+target.entry.name+' and '+target.second.name+' · keep drink filters'):'Original training build · '+target.entry.name+' · confirm current recipe';
-    const compact=Boolean(target.componentWords)||['abv-compare','proof-compare','price-compare'].includes(target.unit)||['price','strength','tasting','recorded','pairing-check'].includes(target.mode);
+    const compact=Boolean(target.componentWords)||['abv-compare','proof-compare','price-compare','tasting-compare','build-compare'].includes(target.unit)||['price','strength','tasting','recorded','pairing-check'].includes(target.mode);
     const rates=target.mode==='price'?getPublishedRegularDrinkPriceRates(target.entry,state.menuSection):[];
     const values=target.unit==='price-compare'?[target.entry,target.second].flatMap(item=>{const rates=getPublishedRegularDrinkPriceRates(item,state.menuSection);return rates.length===1?[rates[0].rate]:[]}):target.unit==='proof-compare'?[target.entry,target.second].filter(item=>strengthScopeLabel(item.strength)==='Reference ABV'&&Number.isFinite(item.strength?.proof)).map(item=>item.strength.proof+' proof'):target.unit==='abv-compare'?[target.entry,target.second].filter(item=>strengthScopeLabel(item.strength)==='Reference ABV'&&Number.isFinite(item.strength?.abv)).map(item=>formatStrength(item.strength)):rates.length===1?[rates[0].rate]:target.mode==='strength'&&strengthScopeLabel(target.entry.strength)==='Reference ABV'&&Number.isFinite(target.entry.strength?.abv)?[formatStrength(target.entry.strength),...(target.unit==='proof'&&Number.isFinite(target.entry.strength.proof)?[target.entry.strength.proof+' proof']:[])]:[];
     renderDirectAnswer(button,label,compact,values,component?.outcomes||comparison?.outcome||'');

@@ -22,6 +22,16 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1061:** 2,001 tests per zone, 332 published paths; actual toolbar visible at desk and 320×568/200% CSS text. [PR281](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/281).
 
+**Candidate 1071:** Named original build comparison opens exact training sources with explicit missing-source recovery.
+
+**Candidate 1070:** Compare tasting notes for exact pair, with separate scoped previews and direct primary tasting landing.
+
+**Candidate 1069:** Spoken difference, how-compare and compare-to questions open the same exact comparison.
+
+**Candidate 1068:** Exact verified 1061 documentation archive and compact historical candidate index.
+
+**Candidate 1067:** Named dish ingredient wording jumps directly to the exact source row without selecting a dish.
+
 **Candidate 1066:** Direct reciprocal navigation between recorded ingredients and exact original training ingredient field; source labels and wording unchanged.
 
 **Candidate 1065:** Direct recorded ingredient list in existing section chooser.
@@ -155,3 +165,5 @@ Exact historical snapshots: [Through 499](RELEASE_NOTES_HISTORY_through-499.md) 
 [Archive 1051](RELEASE_NOTES_HISTORY_through-1051.md). [Manifest](audits/docs-archive-through-1051.json).
 
 [Archive 1056](RELEASE_NOTES_HISTORY_through-1056.md). [Manifest](audits/docs-archive-through-1056.json).
+
+[Archive 1061](RELEASE_NOTES_HISTORY_through-1061.md).
