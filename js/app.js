@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1134;
+const APP_REVISION = 1135;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -7818,13 +7818,13 @@ function refreshComparisonDish(output) {
 function comparisonStudyButtonMarkup(choice){
   return choice?`<button type="button" class="text-button compare-study-prepare compare-pairing-jump" data-action="compare-study-prepare" data-query="${escapeAttribute(choice.query)}" data-right="${escapeAttribute(choice.right)}" data-dish="${escapeAttribute(choice.dish||'')}">Prepare ${escapeHtml(choice.label)} study (2)</button>`:'';
 }
-// A direct named numeric question lands far below the comparison overview.
+// A direct named source question can land far below the comparison overview.
 // Keep one prepare action immediately after its exact source heading instead
 // of asking the reader to scroll several screens back to the overview.
 function positionComparisonStudyShortcut(output,slot,choice,left,right){
   const question=exactNamedDrinkComparison(state.query);
   const unit=choice&&exactComparisonPairMatches(question,left.id,right.id)?question.unit:'';
-  const heading=['abv-compare','proof-compare'].includes(unit)?'#compareStrengthHeading':unit==='price-compare'?'#compareMenuPriceHeading':'';
+  const heading=['abv-compare','proof-compare'].includes(unit)?'#compareStrengthHeading':unit==='price-compare'?'#compareMenuPriceHeading':primaryCompareStage(unit)?'#compareTastingStart':independentCompareStage(unit)?'#compareIndependentTastingTitle':'';
   const anchor=(heading&&output.querySelector(heading))||output.querySelector('.compare-output-heading');
   if(anchor&&anchor.nextElementSibling!==slot)anchor.after(slot);
 }

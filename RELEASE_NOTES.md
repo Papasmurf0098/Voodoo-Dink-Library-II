@@ -48,6 +48,8 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1127:** 2,189 tests per zone,405 exact paths; comparison study, proof reload, shared-dish and one-tap return. [PR294](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/294) · [Exact archive](RELEASE_NOTES_HISTORY_through-1127.md).
 
+**Candidate 1135:** Keep the single requested tasting-stage study action adjacent to that source.
+
 **Candidate 1134:** Keep the single eligible proof/ABV or shared-price Study action adjacent to the direct evidence heading.
 
 **Candidate 1133:** Exact shared original source inspection persists its marks and return after reload.
@@ -106,24 +108,10 @@ Candidate 925 · Candidate 926 · Candidate 927 · Candidate 928 · Candidate 92
 [v939](RELEASE_NOTES_HISTORY_through-939.md).
 [v947](RELEASE_NOTES_HISTORY_through-947.md).
 [v954](RELEASE_NOTES_HISTORY_through-954.md).
-[v959](RELEASE_NOTES_HISTORY_through-959.md).
-[v965](RELEASE_NOTES_HISTORY_through-965.md).
 [v971](RELEASE_NOTES_HISTORY_through-971.md).
 [v976](RELEASE_NOTES_HISTORY_through-976.md).
-[v981](RELEASE_NOTES_HISTORY_through-981.md).
 [v987](RELEASE_NOTES_HISTORY_through-987.md).
-[v992](RELEASE_NOTES_HISTORY_through-992.md).
-[v999](RELEASE_NOTES_HISTORY_through-999.md).
-[v1006](RELEASE_NOTES_HISTORY_through-1006.md).
-[v1012](RELEASE_NOTES_HISTORY_through-1012.md).
-[v1018](RELEASE_NOTES_HISTORY_through-1018.md).
-[v1024](RELEASE_NOTES_HISTORY_through-1024.md).
-[v1030](RELEASE_NOTES_HISTORY_through-1030.md).
-[v1035](RELEASE_NOTES_HISTORY_through-1035.md).
-[Archive 1041](RELEASE_NOTES_HISTORY_through-1041.md).
-[Archive 1046](RELEASE_NOTES_HISTORY_through-1046.md).
 [Archive 1051](RELEASE_NOTES_HISTORY_through-1051.md). [Manifest](audits/docs-archive-through-1051.json).
 [Archive 1056](RELEASE_NOTES_HISTORY_through-1056.md). [Manifest](audits/docs-archive-through-1056.json).
 [Archive 1061](RELEASE_NOTES_HISTORY_through-1061.md).
 [Archive 1066](RELEASE_NOTES_HISTORY_through-1066.md).
-[Archive 1071](RELEASE_NOTES_HISTORY_through-1071.md).

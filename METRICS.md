@@ -30,29 +30,21 @@ Exact 981–1005 layout, word-match and benchmark details are retained in [1018 
 
 Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Through 635](METRICS_HISTORY_through-635.md) · [Through 710](METRICS_HISTORY_through-710.md) · [Through 813](METRICS_HISTORY_through-813.md) · [Through 899](METRICS_HISTORY_through-899.md).
 [1012 metrics](METRICS_HISTORY_through-1012.md), [929 metrics](METRICS_HISTORY_through-929.md).
-[v916](METRICS_HISTORY_through-916.md).
-[v929](METRICS_HISTORY_through-929.md).
 [v939](METRICS_HISTORY_through-939.md).
 [v947](METRICS_HISTORY_through-947.md).
 [v954](METRICS_HISTORY_through-954.md).
 [v959](METRICS_HISTORY_through-959.md).
 [v965](METRICS_HISTORY_through-965.md).
 [v971](METRICS_HISTORY_through-971.md).
-[v976](METRICS_HISTORY_through-976.md).
 [v981](METRICS_HISTORY_through-981.md).
 [v987](METRICS_HISTORY_through-987.md).
-[v992](METRICS_HISTORY_through-992.md).
 [v999](METRICS_HISTORY_through-999.md).
 
 1006: 278 exact paths,1860 tests/zone; details in archive.
 [v1006](METRICS_HISTORY_through-1006.md).
 
 1012: 284 paths,1875 tests/zone; cache25/25. Details archived.
-[v1012](METRICS_HISTORY_through-1012.md).
-
 1018: 290 paths,1890 tests/zone; zero-match472→437px, full measures archived.
-[v1018](METRICS_HISTORY_through-1018.md).
-
 1024: 296 paths/1909 tests; narrow checks/cache details archived.
 [v1024](METRICS_HISTORY_through-1024.md).
 
@@ -66,8 +58,6 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 [Archive 1041](METRICS_HISTORY_through-1041.md).
 
 1046: 1970 each/320 paths; exact filter comparison two actions→one, reversible. Details in1051 archive.
-[Archive 1046](METRICS_HISTORY_through-1046.md).
-
 1051: 1980 each/326 paths; exact natural service queries, details archived.
 [Archive 1051](METRICS_HISTORY_through-1051.md). [Manifest](audits/docs-archive-through-1051.json).
 
