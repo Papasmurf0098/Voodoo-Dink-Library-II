@@ -20,6 +20,10 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1056:** 1993 tests per zone,326 paths; rectangular answers, topic jumps and distinct ingredient references. [PR280](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/280).
 
+**Verified 1061:** 2,001 tests per zone, 332 published paths; actual toolbar visible at desk and 320×568/200% CSS text. [PR281](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/281).
+
+**Candidate 1066:** Direct reciprocal navigation between recorded ingredients and exact original training ingredient field; source labels and wording unchanged.
+
 **Candidate 1065:** Direct recorded ingredient list in existing section chooser.
 
 **Candidate 1064:** Recover validated component source markers on same-entry reload without reopening or refocusing.

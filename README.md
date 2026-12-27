@@ -4,13 +4,13 @@
 
 ## Current release
 
-Verified revision 1056: [PR280](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/280), 1,993 tests per zone, 326 exact files. Rectangular answer cards, topic jumps and scoped component checks verified in desktop Chrome; no physical phone/disconnect test.
+Verified revision 1061: [PR281](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/281), 2,001 tests per zone, 332 exact paths. Desktop Chrome confirms fixed toolbar and original source qualification at 320×568 / doubled text; no physical phone/disconnect test.
 
 ## Quick guide
 
 - **Search:** names, prices, flavors, proof and exact questions (“How much does Gumbo Ya Ya cost?”, “Which cocktails contain lemon and orgeat?”). Small results preview names; zero two-group results offer separate counted groups and Back. Exact quoted words, separate primary/independent tasting and training. Jump to example topics; explicitly clear/restore one or two conflicting public filters. No allergen clearance.
 - **Refine:** family/category, dish, flavor, strength evidence, menu status/section, corpus (all, recorded ingredients, training, primary/independent tasting). Seven dated program/weekday shortcuts accept exact spoken cost questions; no eligibility/service proof. Regular prices keep units, promotions separate.
-- **Profiles:** documented palate/expectation, pairings, strength/caveats; full stages/sources. Direct price and recorded ingredient jumps; modal source jumps protect fixed toolbar. Saved label-check: blank checklist, not stock/proof.
+- **Profiles:** documented palate/expectation, pairings, strength/caveats; full stages/sources. Direct price and reciprocal recorded/original ingredient jumps; modal source jumps protect fixed toolbar. Saved label-check: blank checklist, not stock/proof.
 - **Food:** recorded components, service, regular rates/portions and dated specials. Named component examples lead with wording-only scope, distinguish notes/originals, highlight exact source lines; no absence/allergen inference. Kids/sides/ordering/allergen guides: sources only. One/two dishes offer shared/separate pairings and reasons. “Which beers under $8 pair with Frenchmen Fried Oysters?” keeps exact regular placements; clear/restore budget explicitly. Tiny results preview exact names/rates.
 - **Compare:** identity, palate, strength, recipe/price placements, training/evidence. Highlighted outcomes keep qualifiers. Higher/lower ABV/proof lands on source; general comparison keeps overview. Cheaper/more expensive compares same regular placements only; no different units, venue bottle or serving-size claim.
 - **Study:** optional ten-card source-specific tasting, builds, ingredients, techniques, styles, food, price/strength. Pause/resume; no streaks/timers or silent checkpoint migration.
