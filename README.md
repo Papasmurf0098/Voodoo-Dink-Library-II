@@ -4,7 +4,7 @@
 
 ## Current release
 
-Verified revision 916 ([PR256](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/256)): both CI zones and local UTC each 1,612/1,612; Pages all three jobs passed, 141/141 exact files. Actual desktop 320×568/root32 chart and recall measured no overflow or short effective targets. Group-card phantom Inspect action identified and fixed in candidate922. Full commit, CI, source and browser evidence: [Recovery handoff](NEXT_SESSION.md). Physical iPhone/VoiceOver/installed-disconnect unverified.
+Verified revision 924 ([PR257](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/257)): CI NY22 and UTC24 each 1,632/1,632; Pages all three jobs passed, 183/183 exact public files. Actual desktop320×568/root32 verified program chooser, weekday, food round trip, group recall with no dead profile button, and named drink profile return. [Recovery handoff](NEXT_SESSION.md) contains exact evidence. Physical iPhone/VoiceOver/installed-disconnect unverified.
 
 ## Quick guide
 

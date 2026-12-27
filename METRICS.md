@@ -4,6 +4,7 @@ Earlier detailed metrics through 916 are archived in [exact verified snapshot](M
 
 | Metric | Verified result / measurement type |
 |---|---|
+| Verified revision 924 | 1,632/1,632 each CI zone, 183/183 exact published files, Pages all3. Actual 320×568 root32 desktop chooser/food/group recall zero measured overflow/effective short targets; real named price card opened and returned. |
 | Catalog | 359 distinct / 360 stored; complete individual review, including265 spirits. |
 | Food | 67 listed / 70 stored; 838 editorial pairing suggestions; 65/67 with reviewed nonalcoholic suggestions. |
 | Original training | 25 sheets, 237 exact lines. |
