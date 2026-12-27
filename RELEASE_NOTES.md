@@ -2,23 +2,7 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
-**Verified 916:** 1,612; 141 paths. [Release PR](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/256)
-
-**Verified 924:** 1,632; 183 paths. [PR257](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/257)
-
-**Verified 929:** 1,648; 183 paths. [PR258](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/258)
-
-**Verified 934:** 1,663; 183 paths. [PR259](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/259)
-
-**Verified 939:** 1,676; 189 paths. [PR260](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/260)
-
-**Verified 947:** 1,695; 195 paths. [PR261](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/261)
-
-**Verified 954:** 1,714; 201 paths. [PR262](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/262)
-
-**Verified 959:** 1,726; 207 paths. [PR263](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/263) · [Detailed handoff](NEXT_SESSION.md)
-
-**Verified 965:** 1,745; 213 paths. [PR264](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/264) · [Detailed handoff](NEXT_SESSION.md)
+**Verified releases 916–965:** 1,612→1,745 tests per zone, 141→213 public paths. Exact individual PR links and outcomes in [1012 release archive](RELEASE_NOTES_HISTORY_through-1012.md).
 
 **Verified 971:** 1,761 tests per zone; 219 exact public paths. [PR265](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/265) · [987 archive](RELEASE_NOTES_HISTORY_through-987.md).
 
@@ -39,6 +23,8 @@
 **Verified 1006:** 1,860 tests per zone; 278 public paths. [PR271](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/271) · [1012 archive](RELEASE_NOTES_HISTORY_through-1012.md).
 
 **Verified revision 1012:** 1,875 tests per zone, 284 exact public paths. Live Chrome optional original-sheet pack: 0→25/25 verified, independently rechecked. Exact proof, ABV comparison and strength-source return. [PR272](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/272).
+
+**Candidate 1020:** Show label-check status next to conditional reference numbers; make higher-proof comparisons discoverable.
 
 **Candidate 1019:** Compare higher recorded proof directly without deriving unstored proof.
 

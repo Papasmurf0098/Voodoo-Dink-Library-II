@@ -29,6 +29,10 @@ Earlier verification: [1012 recovery archive](NEXT_SESSION_HISTORY_through-1012.
 
 ## Resume the current batch
 
+## Candidate 1020 — label-check warnings in glanceable strength answers.
+
+Conditional numeric references (Baker, Russell, FEW) now retain exact label-check/source status in direct proof/ABV answers; higher-proof example uses existing collapsed guide, no auto-open. RED3→GREEN3; final49/49 both zones.
+
 ## Candidate 1019 — named higher-proof comparisons.
 
 Rank stored proof only, never derive from ABV; missing/equal and partial-source scope explicit. Exact strength row focus/Back and unit guard shared with ABV. RED2→GREEN2; final16/16 each NY/UTC.
