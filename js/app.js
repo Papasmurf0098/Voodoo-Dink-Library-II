@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1030;
+const APP_REVISION = 1035;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -63,7 +63,7 @@ const PROGRAM_REFERENCE_CHOICES=Object.freeze({
 const SEARCH_QUESTION_GROUPS=Object.freeze([
   {label:'Menu and dishes',questions:["What are today's specials?","What's in Crabcake Benedict?",'How much is Gumbo Ya Ya?']},
   {label:'Pairing questions',questions:['What pairs with Raw Oysters?','What wine pairs with Raw Oysters?','Which beers under $8 pair with Frenchmen Fried Oysters?','What pairs with Gumbo Ya Ya and Jambalaya under $15?','What pairs with Raw Oysters and Gumbo Ya Ya?','Does Santa Margherita Pinot Grigio pair with Raw Oysters?']},
-  {label:'Drink references',questions:["What's in Black Magic Lemonade?",'Original training build for Black Magic Lemonade','Which cocktails contain orgeat?','Which original cocktail builds use orgeat?','Which bourbons have vanilla on the palate?','Which whiskeys have pine in additional palate notes?','What does Meiomi Pinot Noir taste like?','How strong is Monkey Shoulder?','What proof is Monkey Shoulder?',"Which has higher ABV: Monkey Shoulder or Maker's Mark?","Which has higher proof: Monkey Shoulder or Maker's Mark?",'Where is Monkey Shoulder from?','Price of Bourbon Peach Tea','Which is cheaper: Bellini or Aperol Spritz?','Compare Monkey Shoulder and The Glenlivet 12 Year']}
+  {label:'Drink references',questions:["What's in Black Magic Lemonade?",'Original training build for Black Magic Lemonade','Which cocktails contain orgeat?','Which cocktails contain lemon and orgeat?','Which original cocktail builds use orgeat?','Which bourbons have vanilla on the palate?','Which bourbons have vanilla and caramel on the palate?','Which whiskeys have pine in additional palate notes?','What does Meiomi Pinot Noir taste like?','How strong is Monkey Shoulder?','What proof is Monkey Shoulder?',"Which has higher ABV: Monkey Shoulder or Maker's Mark?","Which has higher proof: Monkey Shoulder or Maker's Mark?",'Where is Monkey Shoulder from?','Price of Bourbon Peach Tea','Which is cheaper: Bellini or Aperol Spritz?','Compare Monkey Shoulder and The Glenlivet 12 Year']}
 ]);
 const SEARCH_QUESTION_EXAMPLES=Object.freeze(SEARCH_QUESTION_GROUPS.flatMap(group=>group.questions));
 const app = document.querySelector('#app');
@@ -8615,11 +8615,19 @@ function positiveReferenceTerms(words){
   const terms=words.split(' ');
   return words.length<=64&&terms.length<=5&&terms.every(term=>/^[a-z0-9]+$/.test(term))&&!terms.some(term=>/^(?:no|not|without|free|exclude|excluding|avoid|and|or|allerg.*|safe|unsafe|dietary|intoleran.*)$/.test(term))?terms:null;
 }
+// Keep the same positive-word and length rules in both source queries.
+function positiveReferenceGroups(request){
+  const groups=request.split(' and ');
+  if(groups.length>2||groups.some(group=>!group))return null;
+  const sets=groups.map(positiveReferenceTerms),terms=sets.every(Boolean)?sets.flat():null;
+  if(!terms||terms.length>5||request.length>64||groups.length===2&&groups[0]===groups[1])return null;
+  return {sets,words:terms.join(' '),request:groups.length===2?request:''};
+}
 function tastingQuestionIntent(query){
   const text=normalizeText(query),independent=/^(?:what|which) (.+?) have (.+) in (?:the )?(?:additional|independent) (palate|nose|aroma|finish) (?:notes|references)$/.exec(text);
   const match=independent||/^(?:what|which) (.+?) have (.+) (?:on|in) the (palate|nose|aroma|finish)$/.exec(text);
   if(!match)return null;
-  const words=match[2],terms=positiveReferenceTerms(words);
+  const terms=positiveReferenceGroups(match[2]);
   if(!terms)return null;
   const stage=independent?(match[3]==='palate'?'Additional palate / texture':match[3]==='finish'?'Additional finish':'Additional aroma'):(match[3]==='palate'?'Palate':match[3]==='finish'?'Finish':'Aroma');
   let family='',category='';
@@ -8630,20 +8638,25 @@ function tastingQuestionIntent(query){
   // Recognize a word only from the specified source corpus; a known word
   // may have zero exact matches in the requested stage/category. That is
   // an evidence gap, not a claim that the drink lacks the characteristic.
-  if(!state.entries.some(entry=>terms.every(term=>(independent?entry._tastingLiteralReviewTokens?.[ADDITIONAL_TASTING_SCOPE]:entry._tastingTokens)?.includes(term))))return null;
-  return {words,family,category,stage};
+  if(!terms.sets.every(set=>state.entries.some(entry=>set.every(term=>(independent?entry._tastingLiteralReviewTokens?.[ADDITIONAL_TASTING_SCOPE]:entry._tastingTokens)?.includes(term)))))return null;
+  return {words:terms.words,request:terms.request,family,category,stage};
 }
 const readWordReferenceProspect=createScopedReferenceProspectCache();
 function tastingQuestionProspect(){
   if(!programReferenceChooserAllowed())return null;
   return readWordReferenceProspect(state.entries,routeUrl(location.pathname,state),'tasting',computeTastingQuestionProspect);
 }
+// Names for a tiny, reasonably short result set save a tap without
+// converting a reference search into a recipe or sensory guarantee.
+function smallReferenceShortlist(matches){
+  return matches.length>0&&matches.length<=2&&matches.map(entry=>entry.name).join(' · ').length<=90?matches:[];
+}
 function computeTastingQuestionProspect(){
   const target=tastingQuestionIntent(state.query);if(!target)return null;
   const {words,family,category,stage}=target;
   const blocked=Boolean(family&&state.family!=='All'&&state.family!==family||category&&state.category!=='All'&&state.category!==category||family&&!category&&state.family==='All'&&state.category!=='All');
-  const count=blocked?0:filterCatalog(state.entries,{...state,query:'"'+words+'"',family:family||state.family,category:category||state.category,tastingOnly:true,tastingStage:stage}).length;
-  return {...target,count,blocked};
+  const matches=blocked?[]:filterCatalog(state.entries,{...state,query:'"'+words+'"',family:family||state.family,category:category||state.category,tastingOnly:true,tastingStage:stage});
+  return {...target,count:matches.length,blocked,shortlist:smallReferenceShortlist(matches)};
 }
 function validTastingQuestionReturn(marker,targetRoute){
   if(!marker||typeof marker.originRoute!=='string'||marker.originRoute.length>4000||marker.targetRoute!==targetRoute||state.selectedId||state.scope!=='all'||!state.tastingOnly||state.trainingOnly||state.ingredientsOnly||state.tastingStage!==marker.stage||'"'+marker.words+'"'!==state.query)return null;
@@ -8678,18 +8691,21 @@ function renderTastingQuestion(){
   button.hidden=!target;button.disabled=!target||target.blocked;button.dataset.words=target?.words||'';button.dataset.family=target?.family||'';button.dataset.tastingCategory=target?.category||'';button.dataset.stage=target?.stage||'';button.dataset.count=target?String(target.count):'';
   if(target){
     const count=target.count+(isAdditionalTastingScope(target.stage)?' exact independent '+target.stage.slice('Additional '.length):' exact recorded '+target.stage)+' word match'+(target.count===1?'':'es'),scope=target.category||target.family,changes=[target.family&&state.family==='All'?target.family+' family':'',target.category&&state.category==='All'?target.category+' category':''].filter(Boolean);
-    const label=target.blocked?'Requested '+scope+' is outside current family/category filters · change filters first':count+' for '+target.words+(changes.length?' · select '+changes.join(' and '):'')+wordQuestionFilterNote(target)+(!target.count?' · no recorded match in this selection; not evidence of absence':'')+' · not verified venue taste or ingredients';
+    const label=target.blocked?'Requested '+scope+' is outside current family/category filters · change filters first':count+' for '+(target.request?'both '+target.request:target.words)+(changes.length?' · select '+changes.join(' and '):'')+wordQuestionFilterNote(target)+(target.shortlist.length?' · '+target.shortlist.map(entry=>entry.name+(!isAdditionalTastingScope(target.stage)&&tastingSummary(entry).label.startsWith('Expected ')?' (recipe expectation)':'')).join('; '):'')+(!target.count?' · no recorded match in this selection; not evidence of absence':'')+' · not verified venue taste or ingredients';
     renderDirectAnswer(button,label,!target.blocked,[count]);
   }
 }
 function ingredientQuestionIntent(query){
   const match=/^(?:what|which) (drinks|cocktails|original cocktail builds) (?:contain|use|are made with) (.+)$/.exec(normalizeText(query));
   if(!match)return null;
-  const words=match[2],terms=positiveReferenceTerms(words);
+  const terms=positiveReferenceGroups(match[2]);
   if(!terms)return null;
   const corpus=match[1]==='original cocktail builds'?'training':'recorded',family=match[1]==='drinks'?'':'Cocktail';
-  const hasRecordedWords=state.entries.some(entry=>terms.every(term=>(corpus==='training'?entry._trainingFieldTokens?.ingredients:entry._ingredientTokens)?.includes(term)));
-  return hasRecordedWords?{words,family,corpus}:null;
+  // A conjunction explicitly asks for both known word sets in one source
+  // record, not inferred ingredient identities, alternatives or allergens.
+  // If each group is known separately but never together, preserve zero.
+  const known=terms.sets.every(set=>state.entries.some(entry=>set.every(term=>(corpus==='training'?entry._trainingFieldTokens?.ingredients:entry._ingredientTokens)?.includes(term))));
+  return known?{words:terms.words,family,corpus,request:terms.request}:null;
 }
 function ingredientQuestionProspect(){
   if(!programReferenceChooserAllowed())return null;
@@ -8699,8 +8715,8 @@ function computeIngredientQuestionProspect(){
   const intent=ingredientQuestionIntent(state.query);if(!intent)return null;
   const {words,family,corpus}=intent;
   const blocked=Boolean(family&&(state.family!=='All'&&state.family!==family||state.family==='All'&&state.category!=='All'));
-  const count=blocked?0:filterCatalog(state.entries,{...state,query:'"'+words+'"',ingredientsOnly:corpus==='recorded',trainingOnly:corpus==='training',trainingField:corpus==='training'?'ingredients':'',family:family||state.family}).length;
-  return {words,family,corpus,count,blocked};
+  const matches=blocked?[]:filterCatalog(state.entries,{...state,query:'"'+words+'"',ingredientsOnly:corpus==='recorded',trainingOnly:corpus==='training',trainingField:corpus==='training'?'ingredients':'',family:family||state.family});
+  return {...intent,count:matches.length,blocked,shortlist:smallReferenceShortlist(matches)};
 }
 function validIngredientQuestionReturn(marker,targetRoute){
   if(!marker||typeof marker.originRoute!=='string'||marker.originRoute.length>4000||marker.targetRoute!==targetRoute||state.selectedId||state.scope!=='all'||state.tastingOnly||'"'+marker.words+'"'!==state.query)return null;
@@ -8728,7 +8744,7 @@ function renderIngredientQuestion(){
   button.hidden=!target;button.disabled=!target||target.blocked;button.dataset.words=target?.words||'';button.dataset.family=target?.family||'';button.dataset.corpus=target?.corpus||'';button.dataset.count=target?String(target.count):'';
   if(target){
     const count=target.count+(target.corpus==='training'?' exact original training ingredient word match':' exact recorded ingredient word match')+(target.count===1?'':'es');
-    const label=target.blocked?'Cocktail ingredient reference search is outside current family/category filters · change filters first':count+' for '+target.words+(target.family&&state.family==='All'?' · select Cocktail family':'')+' · keep other filters'+(!target.count?' · no recorded match in this selection; not evidence of absence':'')+' · not allergen verification';
+    const label=target.blocked?'Cocktail ingredient reference search is outside current family/category filters · change filters first':count+' for '+(target.request?'both '+target.request:target.words)+(target.family&&state.family==='All'?' · select Cocktail family':'')+' · keep other filters'+(target.shortlist.length?' · '+target.shortlist.map(entry=>entry.name).join('; '):'')+(!target.count?' · no recorded match in this selection; not evidence of absence':'')+' · not allergen verification';
     renderDirectAnswer(button,label,!target.blocked,[count]);
   }
 }
@@ -8825,8 +8841,14 @@ function renderPairingQuestion(){
     const scope=target.category||target.family,changes=[target.family&&state.family==='All'?target.family+' family':'',target.category&&state.category==='All'?target.category+' category':''].filter(Boolean);
     const count=target.count+(target.second?' shared':'')+' reviewed '+(scope?scope+' ':'')+'pairing'+(target.count===1?'':'s');
     const quotes=target.shortlist.map(({name,rate,unit})=>name+' · '+rate.rate+(unit?'':' (unit not stated)')+' · '+(rate.section==='brunch'?'Brunch · ':'')+rate.heading+(rate.window?' · '+rate.window:''));
-    const priced=target.budget?' '+target.budget+' · recorded regular price placements; confirm unit/current price'+(!target.count?' · no recorded budget match; not evidence of no available pairing':quotes.length?' · '+quotes.join('; '):''):'';
-    const label=target.scopeBlocked?'Requested '+scope+' is outside current family/category filters · change filters first':target.blocked?'No shared reviewed pairings · '+target.dish.name+' has no reviewed suggestions':('Show '+count+' for '+target.dish.name+(target.second?' and '+target.second.name:'')+priced+(prior?' · replace '+prior.name:'')+(changes.length?' · select '+changes.join(' and ')+' · keep other drink filters':' · keep drink filters'));
+    const priced=target.budget?' '+target.budget+' · '+(quotes.length?'recorded regular prices':'recorded regular price placements')+'; confirm unit/current price'+(!target.count?' · no recorded budget match; not evidence of no available pairing':quotes.length?' · '+quotes.join('; '):''):'';
+    // A short price preview may already fill the screen at large text.
+    // Retain explicit filter preservation whenever it carries information;
+    // named selections and prior-dish replacement remain visible.
+    const replaced=new Set(['query','dish','dishLegacy',...(target.family?['family']:[]),...(target.category?['category']:[])]);
+    const otherFilters=Object.entries(FILTER_DEFAULTS).some(([key,value])=>!replaced.has(key)&&state[key]!==value);
+    const keep=!quotes.length||otherFilters?(changes.length?' · keep other drink filters':' · keep drink filters'):'';
+    const label=target.scopeBlocked?'Requested '+scope+' is outside current family/category filters · change filters first':target.blocked?'No shared reviewed pairings · '+target.dish.name+' has no reviewed suggestions':('Show '+count+' for '+target.dish.name+(target.second?' and '+target.second.name:'')+priced+(prior?' · replace '+prior.name:'')+(changes.length?' · select '+changes.join(' and '):'')+keep);
     renderDirectAnswer(button,label,!target.blocked,[count,...target.shortlist.map(({rate})=>rate.rate)]);
   }
 }

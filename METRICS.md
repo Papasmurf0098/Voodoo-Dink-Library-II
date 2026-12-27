@@ -65,10 +65,14 @@ Archive 1006: [Through 1006](METRICS_HISTORY_through-1006.md). [Manifest](audits
 
 Archive 1012: [Through 1012](METRICS_HISTORY_through-1012.md). [Manifest](audits/docs-archive-through-1012.json).
 
-1018 actual live CSS320×568/root32 six measured layouts zero overflow/short targets. Zero-match Bourbon pine 472→437 CSS px (−35, ~7.4%), caveats unchanged. Direct compare40/45 strength heading/back/jump, Aperol proof22 recorded/ABV11 sourced, Bernheim ABV45 recorded/proof90 sourced; rapid close/retype input retained. Controller1018 core19/19/menu and PDF25/25 survived normal update1012→1018. 290/290 exact public paths, 1890 tests per zone. Synthetic desktop, not physical device or actual disconnected behavior.
+1018: 290/290 paths,1890 tests each zone; six narrow enlarged-text layouts zero issues/short targets, zero-match answer472→437 CSS px. Core19/19 and25/25 saved originals survived update. Exact strength checks and synthetic limitations in archive.
 
 Archive 1018: [Through 1018](METRICS_HISTORY_through-1018.md). [Manifest](audits/docs-archive-through-1018.json).
 
-1024 actual Chrome CSS320×568/root32 eight measured views zero overflow/short targets; higher proof 80/90 and label-conditional 107/53.5; single budget under8 two exact $7 records, shared at most7 one, strict under7 zero, clear-only recovery one and restore zero. Exact return. 296/296 public paths,1909 tests each zone. Controller1024 core19/19/menu and PDF25/25 survived normal update. Desktop simulation, no physical device/VoiceOver/disconnection.
+1024: 296/296 paths,1909 tests per zone; eight narrow enlarged-text checks zero issues/short targets; proof scope and exact budget pairings, clear/restore, 25/25 cached originals retained. Full measures in archive.
 
 Archive 1024: [Through 1024](METRICS_HISTORY_through-1024.md). [Manifest](audits/docs-archive-through-1024.json).
+
+1030 actual Chrome CSS320×568/root32 eight measured views zero overflow/short targets. Exact named price11/14, distinct beer headings no ranking, shared Gumbo/Jambalaya $12, two oyster Beer matches both $7 at 507 CSS px answer height. Budget compare matches7 vs no match12. Core19/19/menu, fresh pack0→25/25 and recheck; no upgrade-retention claim. 302 exact public paths,1926 tests each zone. Desktop simulation, not physical/VoiceOver/disconnected.
+
+Archive 1030: [Through 1030](METRICS_HISTORY_through-1030.md). [Manifest](audits/docs-archive-through-1030.json).
