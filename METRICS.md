@@ -11,13 +11,7 @@ Earlier: [916 snapshot](METRICS_HISTORY_through-916.md).
 | Food | 67 listed / 70 stored; 838 editorial pairing suggestions; 65/67 with reviewed nonalcoholic suggestions. |
 | Original training | 25 sheets, 237 exact lines. |
 | Current supplemental samples | 301; breakdown in exact archive. |
-| Verified1076 | 2,031 tests/zone, 350 paths. |
-| Verified1082 | 2,042 tests/zone,356 paths. |
-| Verified1087 | 2,056 tests/zone,362 paths. |
-| Verified1092 | 2,071 tests/zone,368 paths. |
-| Verified1097 | 2,083 tests/zone,374 paths. |
-| Verified1102 | 2,096 tests/zone,380 exact paths. |
-| Verified1107 | 2,110 tests per zone,386 exact public paths; details archived. |
+| Verified 1076–1107 | 2,031→2,110 tests/zone; 350→386 exact paths. Individual checkpoints archived. |
 | Candidate 1114/1115 | 25/8/33 roster; QA archived. |
 | Candidate 1113 | Five synthetic cases; QA archived. |
 | Verified1112 | 2,137 tests/zone,393 paths; retry archived. |

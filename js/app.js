@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1169;
+const APP_REVISION = 1170;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -9443,11 +9443,14 @@ function exactNamedDishPairingComparison(query,menuPending=false){
   }
   return matches.size===1?[...matches.values()][0]:null;
 }
-function dishComparisonChoiceIntent(query){
+function namedDishComparisonIntent(query){
   if(state.foodUnavailable||normalizeText(query).startsWith('study '))return null;
   const parts=namedDishPairingParts(query);if(parts.length!==1)return null;
   const {pair,dish}=parts[0];
-  const choice=oneSidedComparisonChoice(query,{words:pair,kind:'pairing with '+dish.name,prefix:'Compare pairings for ',suffix:' with '+dish.name},/ (?:and|vs|versus) /g,' and ');
+  return {words:pair,kind:'pairing with '+dish.name,prefix:'Compare pairings for ',suffix:' with '+dish.name};
+}
+function dishComparisonChoiceIntent(query){
+  const choice=oneSidedComparisonChoice(query,namedDishComparisonIntent(query),/ (?:and|vs|versus) /g,' and ');
   return choice&&!possibleListedDishName(choice.words)?choice:null;
 }
 function singlePairingChoiceIntent(query){
@@ -10062,13 +10065,13 @@ function availabilityNameChoices(query=state.query){
 // chooser must still offer a distinct exact second identity.
 function twoPartialComparisonOptions(query){
   if(!programReferenceChooserAllowed())return null;
-  const numeric=namedNumericComparisonIntent(query),component=namedComponentComparisonIntent(query),intent=numeric||namedSourceComparisonIntent(query)||component;
+  const numeric=namedNumericComparisonIntent(query),component=namedComponentComparisonIntent(query),pairing=namedDishComparisonIntent(query),intent=numeric||namedSourceComparisonIntent(query)||component||pairing;
   if(!intent||exactNamedDrinkComparison(query)||component&&state.foodUnavailable)return null;
-  const splits=[...intent.words.matchAll(numeric?/ (?:or|vs|versus) /g:component?/ and /g:/ (?:and|with|to|vs|versus) /g)];
+  const splits=[...intent.words.matchAll(numeric?/ (?:or|vs|versus) /g:component?/ and /g:pairing?/ (?:and|vs|versus) /g:/ (?:and|with|to|vs|versus) /g)];
   if(splits.length!==1)return null;
   const split=splits[0],left=intent.words.slice(0,split.index),right=intent.words.slice(split.index+split[0].length);
   const valid=words=>words.length>=3&&words.length<=80&&!exactListedDrinkName(words)&&!state.entries.some(entry=>[entry.family,entry.category].some(value=>normalizeText(value)===words));
-  if(left===right||!valid(left)||!valid(right)||component&&(possibleListedDishName(left)||possibleListedDishName(right)))return null;
+  if(left===right||!valid(left)||!valid(right)||(component||pairing)&&(possibleListedDishName(left)||possibleListedDishName(right)))return null;
   const matches=state.entries.filter(entry=>!entry.duplicateOf&&entry.menu?.status==='listed'&&
     [entry.name,...(entry.aliases||[])].some(name=>(' '+normalizeText(name)+' ').includes(' '+left+' '))&&exactListedDrinkName(normalizeText(entry.name))?.id===entry.id);
   if(!matches.length||matches.length>8)return null;
