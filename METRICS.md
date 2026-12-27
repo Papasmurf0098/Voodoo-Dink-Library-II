@@ -3,6 +3,7 @@
 | Metric | Verified result / measurement type |
 |---|---|
 | 885 verified release | 1,547/1,547 each NY22 and UTC24, 44 release hashes, 135/135 exact public files, Pages all 3 jobs successful. Live narrow fixture 320×568 root32, no overflow/effective short target, Saved0. No physical phone claim. |
+| 896 candidate | Stable named standalone practice IDs; lookup and practice share exact source metadata and published window; RED2→GREEN2; affected10/10 each zone. |
 | 895 candidate | Explicit Brunch word-prefix searches and source-listed weekend window; actual drink result preserved. Initial broad10/11 each due real Wine match, repaired3/3 each with exact RTD zero-match and Wine positive control. |
 | 894 candidate | Exact Kids Menu query matches/group first with all 13 listed choices retained; unknown item explicit, no adult conflation; final8/8 each zone. |
 | 893 candidate | Four Kids Menu and five Brunch price cards from same exact menu reference; independent private recovery with no stored answer content; practice hides ordering context. RED2→GREEN2; broad33/33 and final affected12/12 each zone. |

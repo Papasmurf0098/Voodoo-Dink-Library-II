@@ -27,7 +27,7 @@ import {
   isAdditionalTastingScope,
   searchMatchContext,
   searchMatchExcerpts,
-  searchDishes, prepareDishSearch, searchDishLookup, searchBrunchStandaloneOrdering, KIDS_MENU_REFERENCE, kidsMenuQueryMatch, getMenuOrderingStudyCards, parseRegularDishPriceQuery, matchingRegularDishPriceRates, matchingRegularDrinkPriceRates, searchDishRegularOptions, dishRegularOptionMatches, getDishMenuLinks, getPublishedDishLookupRate, getPublishedRegularDishRate, getPublishedDessertDishRate, getPublishedRegularDishRates, regularDishPriceNeedsRecheck, getPublishedDishServiceRates, getPublishedLunchComboScope, YOU_PICK_TWO_PRICE_REFERENCE,
+  searchDishes, prepareDishSearch, searchDishLookup, searchBrunchStandaloneOrdering, KIDS_MENU_REFERENCE, BRUNCH_ORDERING_REFERENCE, kidsMenuQueryMatch, getMenuOrderingStudyCards, parseRegularDishPriceQuery, matchingRegularDishPriceRates, matchingRegularDrinkPriceRates, searchDishRegularOptions, dishRegularOptionMatches, getDishMenuLinks, getPublishedDishLookupRate, getPublishedRegularDishRate, getPublishedDessertDishRate, getPublishedRegularDishRates, regularDishPriceNeedsRecheck, getPublishedDishServiceRates, getPublishedLunchComboScope, YOU_PICK_TWO_PRICE_REFERENCE,
   DISH_SERVICES,DISH_PROGRAMS,DISH_LOOKUP_SERVICES,dishServiceMatches,dishLookupServiceLabel,getVenueDishDayShortcut,
   dishSearchAlias, dishServiceContextMatch,
   searchComparison,
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 895;
+const APP_REVISION = 896;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -522,14 +522,14 @@ function renderShell() {
               <p id="dishKidsMatch" class="dish-kids-match-note" role="status" hidden></p>
               <div id="dishKidsGroups"></div>
               <p class="dish-lookup-note">Prices, specific soft drink choices and meal hours are not stated. Dessert is not stated as included. Confirm current availability and preparation; not allergen verification. Separate from regular dishes and drink pairings.</p>
-              <a class="text-button dish-kids-jump" href="https://voodoobayou.com/menu/" target="_blank" rel="noopener noreferrer">Official menu ↗ · checked Dec 27, 2026</a>
+              <a class="text-button dish-kids-jump" href="${escapeAttribute(KIDS_MENU_REFERENCE.sourceUrl)}" target="_blank" rel="noopener noreferrer">Official menu ↗ · checked ${escapeHtml(KIDS_MENU_REFERENCE.checkedAt)}</a>
             </section>
             <section id="dishBrunchStandalone" class="dish-kids-reference" aria-labelledby="dishBrunchStandaloneTitle" hidden>
               <h3 id="dishBrunchStandaloneTitle" tabindex="-1">Brunch · Odds N’ Ends</h3>
-              <p class="dish-lookup-note">Published Brunch service: Saturday–Sunday, open–3 PM; not confirmation of current service.</p>
+              <p class="dish-lookup-note">Published Brunch service: ${escapeHtml(BRUNCH_ORDERING_REFERENCE.serviceWindow)}; not confirmation of current service.</p>
               <ul id="dishBrunchStandaloneRows"></ul>
               <p class="dish-lookup-note">Standalone menu prices, not included side choices or add-on charges. Separate ordering reference, not pairing records. Confirm actual price, portion and availability.</p>
-              <a class="text-button dish-kids-jump" href="https://voodoobayou.com/menu/" target="_blank" rel="noopener noreferrer">Official menu ↗ · checked Dec 27, 2026</a>
+              <a class="text-button dish-kids-jump" href="${escapeAttribute(BRUNCH_ORDERING_REFERENCE.sourceUrl)}" target="_blank" rel="noopener noreferrer">Official menu ↗ · checked ${escapeHtml(BRUNCH_ORDERING_REFERENCE.checkedAt)}</a>
             </section>
             <label class="switch-row" for="dishRegularOptionsOnly"><input id="dishRegularOptionsOnly" type="checkbox" aria-describedby="dishRegularOptionsScope" /> <span id="dishRegularOptionsLabel">Regular add-ons &amp; requests only</span></label>
             <label for="dishServiceSelect">Menu service</label>

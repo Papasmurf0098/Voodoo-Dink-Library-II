@@ -1106,23 +1106,23 @@ export function kidsMenuQueryMatch(query){
   return {specific:true,items:groups.flatMap(group=>group.items),groupIds:groups.map(group=>group.id)};
 }
 export function getMenuOrderingStudyCards(kind){
-  const source={sourceUrl:'https://voodoobayou.com/menu/',checkedAt:'2026-12-27'};
   if(kind==='kids')return [
     {id:'ordering:kids:rule',name:'Kids Menu · age and included choices',answer:[KIDS_MENU_REFERENCE.age,KIDS_MENU_REFERENCE.rule]},
     ...KIDS_MENU_REFERENCE.groups.map(group=>({id:'ordering:kids:'+group.id,name:'Kids Menu · '+group.label,answer:[...group.items]}))
-  ].map(row=>({...row,...source,kind:'kids'}));
-  if(kind==='brunch')return BRUNCH_STANDALONE_ORDERING.map((row,index)=>({id:'ordering:brunch:'+index,name:row.name,answer:[row.rate],...source,kind:'brunch'}));
+  ].map(row=>({...row,sourceUrl:KIDS_MENU_REFERENCE.sourceUrl,checkedAt:KIDS_MENU_REFERENCE.checkedAt,kind:'kids'}));
+  if(kind==='brunch')return BRUNCH_STANDALONE_ORDERING.map(row=>({id:'ordering:brunch:'+row.id,name:row.name,answer:[row.rate],sourceUrl:BRUNCH_ORDERING_REFERENCE.sourceUrl,checkedAt:BRUNCH_ORDERING_REFERENCE.checkedAt,kind:'brunch'}));
   return [];
 }
 
 // Standalone ordering prices printed in Brunch · Odds N’ Ends. These are
 // intentionally not dish pairing records or prices for included substitutions.
+export const BRUNCH_ORDERING_REFERENCE=Object.freeze({sourceUrl:'https://voodoobayou.com/menu/',checkedAt:'2026-12-27',serviceWindow:'Saturday–Sunday, open–3 PM'});
 const BRUNCH_STANDALONE_ORDERING=Object.freeze([
-  Object.freeze({name:'Cheddar Waffle',rate:'$10'}),
-  Object.freeze({name:'Multi-grain Toast',rate:'$6'}),
-  Object.freeze({name:'Bacon',rate:'$8'}),
-  Object.freeze({name:'Sausage',rate:'$9'}),
-  Object.freeze({name:'Breakfast Potatoes',rate:'$9'}),
+  Object.freeze({id:'cheddar-waffle',name:'Cheddar Waffle',rate:'$10'}),
+  Object.freeze({id:'multi-grain-toast',name:'Multi-grain Toast',rate:'$6'}),
+  Object.freeze({id:'bacon',name:'Bacon',rate:'$8'}),
+  Object.freeze({id:'sausage',name:'Sausage',rate:'$9'}),
+  Object.freeze({id:'breakfast-potatoes',name:'Breakfast Potatoes',rate:'$9'}),
 ]);
 export function searchBrunchStandaloneOrdering(query='',service=''){
   if(service&&service!=='Brunch')return [];
