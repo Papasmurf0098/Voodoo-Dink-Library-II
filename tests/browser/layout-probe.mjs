@@ -39,6 +39,10 @@ export const SCENARIOS=Object.freeze({
   'choice-two-tasting':'../../?q=Compare+independent+finish+of+Monkey+and+Glenlivet',
   'choice-pairing-dish':'../../?q=Does+Meiomi+Pinot+Noir+go+with+oysters%3F',
   'choice-budget-dish':'../../?q=Which+beers+under+%248+pair+with+oysters%3F',
+  'choice-two-wording':'../../?q=Do+both+Black+Magic+and+Turbo+Lover+list+rosemary+syrup%3F',
+  'choice-identity-mixed':'../../?q=What+is+Peach%3F',
+  'choice-two-pairing':'../../?q=Compare+pairings+for+Monkey+and+Weller+with+Brick+Oven+Roasted+Chicken',
+  'choice-dish-drink':'../../?q=Does+Meiomi+go+with+oysters%3F',
 });
 // Test-only root text scaling. It is not iOS Dynamic Type, page zoom, or
 // a guarantee that px-based app text responds to this simulation.

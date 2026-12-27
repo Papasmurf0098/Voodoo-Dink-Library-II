@@ -13,10 +13,8 @@ Earlier: [916 snapshot](METRICS_HISTORY_through-916.md).
 | Current supplemental samples | 301; breakdown in exact archive. |
 | Verified 1076–1107 | 2,031→2,110 tests/zone; 350→386 exact paths. Individual checkpoints archived. |
 | Verified 1112–1127 | 2,137→2,189 tests/zone; 393→405 paths. Source roster and QA archived. |
-| Verified1146 | 2,258/zone,424 paths; seven visible/hit-tested; QA archived. |
-| Verified1138 | 2,232/zone,417 exact paths; QA archived. |
-| Verified1133 | 2,212/zone,411 paths; QA archived. |
-| Physical device | Desktop CSS viewport and text simulation only; physical iPhone/VoiceOver/install-disconnect unverified. |
+| Verified 1133–1146 | 2,212→2,258 tests/zone,411→424 paths; exact QA archived. |
+| Physical device | Simulated viewport/text scale; actual iPhone/VoiceOver/offline unverified. |
 
 Exact 981–1005 layout, word-match and benchmark details are retained in [1018 metrics archive](METRICS_HISTORY_through-1018.md). Earlier measurements: [992 archive](METRICS_HISTORY_through-992.md). [976 snapshot](METRICS_HISTORY_through-976.md).
 
