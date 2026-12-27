@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 954;
+const APP_REVISION = 955;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -1320,16 +1320,17 @@ function handleClick(event) {
   }
   if(action==='open-exact-menu-section'){
     const button=document.querySelector('#menuSectionQueryJump'),target=menuSectionQueryProspect();
-    if(actionTarget!==button||button.hidden||button.disabled||!target||button.dataset.section!==target.section||button.dataset.count!==String(target.count))return;
+    if(actionTarget===button&&button.dataset.day&&button.dataset.day!==target?.day){renderMenuSectionQueryJump();renderVenueDayQuery();renderFoodProgramQueryJump();return;}
+    if(actionTarget!==button||button.hidden||button.disabled||!target||button.dataset.section!==target.section||button.dataset.count!==String(target.count)||button.dataset.day!==(target.day||''))return;
     checkpointCollectionPosition();cancelSearch();
     const originRoute=location.pathname+location.search;state.query='';state.menuSection=target.section;state.visible=PAGE_STEP;state.scrollY=0;
     const targetRoute=routeUrl(location.pathname,state);
-    syncUrl({push:true,depth:0,sectionQueryReturn:{originRoute,targetRoute,section:target.section}});renderAll();focusSearchResults();return;
+    syncUrl({push:true,depth:0,sectionQueryReturn:{originRoute,targetRoute,section:target.section,...(target.day?{day:target.day}:{})}});renderAll();focusSearchResults();return;
   }
   if(action==='open-venue-day-query'){
     const target=venueDayQueryProspect(),button=document.querySelector('#venueDayQueryJump');
     if(!target||actionTarget!==button||button.hidden||button.disabled||button.closest('[hidden],[inert]'))return;
-    if(button.dataset.day!==target.day||button.dataset.query!==target.query||button.dataset.count!==String(target.count)){renderVenueDayQuery();renderFoodProgramQueryJump();return;}
+    if(button.dataset.day!==target.day||button.dataset.query!==target.query||button.dataset.count!==String(target.count)){renderVenueDayQuery();renderFoodProgramQueryJump();renderMenuSectionQueryJump();return;}
     checkpointCollectionPosition();const originRoute=location.pathname+location.search;state.query=target.query;state.visible=PAGE_STEP;
     const targetRoute=routeUrl(location.pathname,state);syncUrl({push:true,depth:0,programSearchReturn:{originRoute,targetRoute,kind:'day-query'}});
     renderAll();const title=document.querySelector('#dailyDrinkReferenceTitle');title.focus({preventScroll:true});title.scrollIntoView?.({block:'start',behavior:'instant'});return;
@@ -1348,7 +1349,7 @@ function handleClick(event) {
   }
   if(action==='return-food-program-query'){
     const target=foodProgramQueryProspect(),button=document.querySelector('#foodProgramQueryReturn'),jump=document.querySelector('#foodProgramQueryJump');
-    if(target?.kind==='day-food'&&actionTarget===button&&button.dataset.kind==='day-food'&&button.dataset.day!==target.day){renderFoodProgramQueryJump();renderVenueDayQuery();return;}
+    if(target?.kind==='day-food'&&actionTarget===button&&button.dataset.kind==='day-food'&&button.dataset.day!==target.day){renderFoodProgramQueryJump();renderVenueDayQuery();renderMenuSectionQueryJump();return;}
     if(!target?.reuse||actionTarget!==button||button.hidden||button.disabled||button.closest('[hidden],[inert],details:not([open])')||button.dataset.service!==target.service||button.dataset.kind!==target.kind||button.dataset.words!==target.words||button.dataset.day!==(target.day||'')||jump.hidden||jump.disabled||jump.dataset.service!==target.service||jump.dataset.kind!==target.kind||jump.dataset.words!==target.words||jump.dataset.day!==(target.day||''))return;
     jump.focus({preventScroll:true});jump.scrollIntoView?.({block:'nearest',behavior:'instant'});checkpointCollectionPosition();return;
   }
@@ -1369,7 +1370,7 @@ function handleClick(event) {
   }
   if(action==='open-exact-food-program'){
     const target=foodProgramQueryProspect(),button=document.querySelector('#foodProgramQueryJump'),lookup=document.querySelector('#dishLookup');
-    if(target?.kind==='day-food'&&actionTarget===button&&button.dataset.kind==='day-food'&&button.dataset.day!==target.day){renderFoodProgramQueryJump();renderVenueDayQuery();return;}
+    if(target?.kind==='day-food'&&actionTarget===button&&button.dataset.kind==='day-food'&&button.dataset.day!==target.day){renderFoodProgramQueryJump();renderVenueDayQuery();renderMenuSectionQueryJump();return;}
     if(!target||actionTarget!==button||button.hidden||button.disabled||button.closest('[hidden],[inert]')||button.dataset.service!==target.service||button.dataset.kind!==target.kind||button.dataset.words!==target.words||button.dataset.day!==(target.day||'')||button.dataset.count!==String(target.count)||button.dataset.standalone!==String(target.standalone)||button.dataset.reuse!==String(target.reuse)||lookup.hidden)return;
     selectedDishNoteOrigin=null;openExactLocalFoodProgram(target.service,target.reuse,target.words);renderSelectedDishNoteReturn();return;
   }
@@ -2848,7 +2849,7 @@ function renderActiveFilters() {
 function focusSubmittedSearch(){
   const chart=document.querySelector('#dailyDrinkReference'),jump=document.querySelector('#menuSectionQueryJump'),food=document.querySelector('#foodProgramQueryJump'),day=document.querySelector('#venueDayQueryJump');
   if(renderedCardIds?.length===0){
-    const target=!chart.hidden?document.querySelector('#dailyDrinkReferenceTitle'):!jump.hidden&&!jump.disabled?jump:!day.hidden&&!day.disabled?day:!food.hidden&&!food.disabled?food:null;
+    const target=!chart.hidden?document.querySelector('#dailyDrinkReferenceTitle'):!day.hidden&&!day.disabled?day:!jump.hidden&&!jump.disabled?jump:!food.hidden&&!food.disabled?food:null;
     if(target){target.focus({preventScroll:true});target.scrollIntoView?.({block:'start',behavior:'instant'});return;}
   }
   focusSearchResults();
@@ -7994,10 +7995,14 @@ function tableOrderingReference(query,matchedCount){
 }
 function menuSectionQueryProspect(){
   if(searchTimer||studyRound||state.selectedId||state.pendingDish||state.scope!=='all'||state.trainingOnly||state.ingredientsOnly||state.tastingOnly)return null;
-  const section=exactMenuSectionQuery(state.query)||relatedDrinkProgramSection(state.query);
+  const normal=exactMenuSectionQuery(state.query)||relatedDrinkProgramSection(state.query);
+  const day=!normal&&(isVenueDayBeverageQuery(state.query)||isVenueDayChoiceQuery(state.query))&&getVenueDishDayShortcut(new window.Date())?.day==='Monday'?'Monday':'';
+  // The named Monday bottle roster is independent of Bourbon Bash group
+  // rates; never imply a bottle discount from the group chart.
+  const section=normal||(day?'monday-wines':'');
   if(!section)return null;
   const count=filterCatalog(state.entries,{...state,query:'',menuSection:section}).length;
-  return count?{section,count}:null;
+  return count?{section,count,day}:null;
 }
 // Section browsing changes only query and menu section. Restore the exact
 // prior entry if the roster still has all of its original drink filters.
@@ -8009,7 +8014,8 @@ function validSectionQueryReturn(marker,targetRoute){
     const origin=new URL(marker.originRoute,location.origin);
     if(origin.origin!==location.origin||origin.pathname!==location.pathname||origin.hash||origin.pathname+origin.search!==marker.originRoute)return null;
     const query=origin.searchParams.get('q')||'',menuSection=origin.searchParams.get('menuSection')||'';
-    if((exactMenuSectionQuery(query)||relatedDrinkProgramSection(query))!==marker.section||
+    const dayWine=marker.day==='Monday'&&marker.section==='monday-wines'&&(isVenueDayBeverageQuery(query)||isVenueDayChoiceQuery(query));
+    if((!dayWine&&(exactMenuSectionQuery(query)||relatedDrinkProgramSection(query))!==marker.section)||
        (menuSection&&!Object.hasOwn(BEVERAGE_MENU_SECTIONS,menuSection))||
        routeUrl(location.pathname,{...state,dish:state.pendingDish||state.dish,query,menuSection})!==marker.originRoute)return null;
     return {...marker,program:!!getDailyDrinkSpecialRows(query).length};
@@ -8049,8 +8055,8 @@ function renderMenuSectionQueryJump(){
   const button=document.querySelector('#menuSectionQueryJump'),target=menuSectionQueryProspect();
   if(!target&&button===document.activeElement)elements.resultCount.focus({preventScroll:true});
   button.hidden=!target;button.disabled=!target;
-  button.dataset.section=target?.section||'';button.dataset.count=target?String(target.count):'';
-  if(target)button.textContent='Browse '+BEVERAGE_MENU_SECTIONS[target.section]+' ('+target.count+')';
+  button.dataset.section=target?.section||'';button.dataset.count=target?String(target.count):'';button.dataset.day=target?.day||'';
+  if(target)button.textContent=target.day?'Recorded '+BEVERAGE_MENU_SECTIONS[target.section]+' ('+target.count+' profile'+(target.count===1?'':'s')+' in this selection) · confirm current service':'Browse '+BEVERAGE_MENU_SECTIONS[target.section]+' ('+target.count+')';
   renderSectionQueryReturn();renderSectionProgramReference();
 }
 function programReferenceChooserAllowed(){
@@ -8069,7 +8075,7 @@ function refreshVenueDayOnResume(){
     // The zero-result pairing count and source date share the same render.
     renderLibrary();return;
   }
-  if(stale('venueDayQueryJump')||stale('programReferenceDay'))renderProgramReferenceChooser();
+  if(stale('venueDayQueryJump')||stale('programReferenceDay')||stale('menuSectionQueryJump')){renderProgramReferenceChooser();renderMenuSectionQueryJump();}
   if(foodStale)renderProgramFoodNavigation();
   if(stale('dishDayShortcut')&&document.querySelector('#dishLookup').open&&!state.foodUnavailable)renderDishLookup({syncStudy:false});
 }

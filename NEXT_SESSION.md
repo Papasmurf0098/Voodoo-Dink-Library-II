@@ -12,6 +12,10 @@ Verified live revision 947 via [PR261](https://github.com/Papasmurf0098/Voodoo-D
 
 ## Resume the current batch
 
+## Candidate 955 — Monday weekday drink lookup also shows exact named wine roster
+
+Monday sourced Bourbon Bash group does not cover the independently documented wine bottle offer. Today drink or generic weekday questions now offer a separate counted exact Monday wine-section roster (Wine11 profiles) with source boundary, exact prior question return and no inferred current eligibility. No offer for food-only, private or incompatible filters. Stale Monday control refreshes instead of navigating; Sunday→Monday resume reveals it. Focus starts at first beverage choice. RED2→GREEN2; related15/15 UTC, final cross-scope and archive guards 18/18 each zone. No data change.
+
 ## Candidate 954 — preserve exact verified 947 development archive
 
 Five source documents from actual published main947, 43969 bytes, all previous recovery links and candidate headings retained, unchanged <50k active memory guard. No catalog or runtime behavior change.

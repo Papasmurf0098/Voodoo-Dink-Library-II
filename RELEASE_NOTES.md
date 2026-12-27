@@ -14,6 +14,8 @@
 
 **Verified revision 947 ([PR261](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/261)):** Exact CI 1,695/1,695 each zone, Pages all3 success, 195/195 exact public files; browser unavailable for visual check.
 
+**Candidate 955:** Recorded Monday drink lookup adds the separate source-listed wine bottle roster, retaining exact filter counts and original-question return.
+
 **Candidate 954:** Archive actual verified 947 development documentation without losing recovery history.
 
 **Candidate 953:** On returning to a suspended tab after venue midnight, dated source choices and pairing counts refresh without changing user selection or opening a reference.
