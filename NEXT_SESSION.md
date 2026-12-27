@@ -1,8 +1,8 @@
-# Voodoo Drink Library II · verified recovery handoff
+# Voodoo · recovery handoff
 
-Commit anchors below, in release order; manifests in [README](README.md).
+Verified commit anchors; [archive index](README.md).
 
-## Resume immediately — verified revision 1092 (exact archives from 813)
+## Verified revision 1102 (archives from 813)
 5bd319828fd53d46ef3260225dbf658bd9587586
 a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0
 6e756cbd97764b0c09c44cf71f44eeaba70b6e84
@@ -34,6 +34,7 @@ ffd31706f645f86cc9dc8ec93da8fac041f20c93
 911a9b5e3c1e014ba3b678629cce365c357346ee
 9f7b15340067dccbcf12ac7cbbe2eed29dd9031e
 677df01768e7ca90c8e33ec6f03b668581bc8bf8
+a17d8939de3f2f86baf4f19217e3a79a14e74395
 
 Verified 1056: 1,993 per zone, 326 paths; [full recovery](NEXT_SESSION_HISTORY_through-1056.md).
 
@@ -53,7 +54,7 @@ Verified 1082: [full recovery](NEXT_SESSION_HISTORY_through-1082.md).
 
 Verified 1087: [full recovery](NEXT_SESSION_HISTORY_through-1087.md).
 
-Verified 1092 · PR287 main677df01768e7ca90c8e33ec6f03b668581bc8bf8 tree4ab5d7b5fc2047408170f99ff6a31a0d2aa97b4a. CI52133288844 exact merge95d6dc1e0d518e0fbf2f3573da59d2b10fbb3733, 2071/2071 each zone,44 hashes; local NY same. Pages52135541854 all3 success,368 exact paths. Chrome paired exact wording, spoken pairing, exact original field reload and quick close verified. 320/root32 first independent article758→502 and note1201→827; reader136–567, toolbar hit and no measured width/target issues. Preview1033.7 unchanged;1097 candidate. [Full recovery](NEXT_SESSION_HISTORY_through-1092.md).
+Verified 1092: [full recovery](NEXT_SESSION_HISTORY_through-1092.md).
 
 ## Verified 1097 (PR288)
 
@@ -62,6 +63,10 @@ Main c8c4735e7451b1456055a5d0f51912e637176c75; CI 2083/2083 each zone,44 hashes;
 ## Verified 1102 (PR289)
 
 Main a17d8939de3f2f86baf4f19217e3a79a14e74395; CI 2096 per zone,44 hashes; Pages 380 paths (one transient 503 retried exactly). Chrome exact independent finish recovery, paired original marks and reciprocal source jumps. Rapid nested source reload before focus lost marks and open state; 1105 fixes this.
+
+## Candidate 1107 — archive verified 1102 and make the active guide current.
+
+Five exact verified main documents + manifest; keep every historic link/anchor and current candidates. The active guide now describes 1102 and named study modes.
 
 ## Candidate 1106 — named dish pairing practice.
 
@@ -79,45 +84,11 @@ An explicitly inspected named primary, independent or original-field card restor
 
 The selected primary stage leads inside the revealed card’s own inspected profile; other stages and evidence stay intact; Back restores the exact revealed card and focus.
 
-## Candidate 1102 — immutable verified1092 archive.
+## Published 1093–1102
 
-Five exact records, manifest and concise historical reference index.
+Candidate 1102 · Candidate 1101 · Candidate 1100 · Candidate 1099 · Candidate 1098 · Candidate 1097 · Candidate 1096 · Candidate 1095 · Candidate 1094 · Candidate 1093
 
-## Candidate 1101 — one available paired original.
-
-Exact separate field, marked source lines, reload and in-place return; stale pair clears marks.
-
-## Candidate 1100 — bounded exact named-pair resolution cache.
-
-Repeated comparisons, source rendering and stage-practice lookup share one exact query/immutable drink and optional food roster tuple; both null and success cached, filters rechecked independently. Synthetic 400 identical lookups calculate once, not a device benchmark.
-
-## Candidate 1099 — paired component source jump.
-
-Existing original-ingredient action from named wording; complete separate original and recorded lists retain exact matched-line emphasis, reciprocal scoped wording focus, same-entry reload, no stale marks on changed pair.
-
-## Candidate 1098 — named independent tasting practice.
-
-Two eligible exact independent samples in selected stage; source context and signature, four separate named pause slots, no missing stage/sample widening, exact full sample inspection and return.
-
-## Candidate 1097 — compact independent pair preview.
-
-Exact sample qualifier and requested note retained; publisher attribution appears with full cited reference, not repeated in mobile search preview. Actual1087 baseline1033.7×263; remeasure.
-
-## Candidate 1096 — named original-field practice.
-
-Two exact original source field cards, no whole-build substitution, distinct named field checkpoint slots/source fingerprints; inspect requested field and return to revealed practice.
-
-## Candidate 1095 — immutable verified1087 archive.
-
-Five exact records, source manifest and compacted historical anchors.
-
-## Candidate 1094 — named primary stage practice.
-
-Exactly two eligible named drinks; selected stage, source fingerprint and four isolated stage slots.
-
-## Candidate 1093 — drink-question guide subtopics.
-
-23 drink examples grouped by ingredients/recipes, notes, strength/origin, prices and comparison; direct bounded jumps and all existing examples/indices unchanged.
+Full exact notes in [1102 recovery archive](NEXT_SESSION_HISTORY_through-1102.md).
 
 [Exact verified history](NEXT_SESSION_HISTORY_through-1082.md).
 

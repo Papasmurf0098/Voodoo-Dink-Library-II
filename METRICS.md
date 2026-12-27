@@ -110,3 +110,5 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 [Archive 1087](METRICS_HISTORY_through-1087.md).
 
 [Archive 1092](METRICS_HISTORY_through-1092.md).
+
+[Verified 1102 archive](METRICS_HISTORY_through-1102.md).

@@ -38,6 +38,8 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1102:** 2,096 tests per zone,380 exact published paths; independent named practice and precise source wording jumps. [PR289](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/289).
 
+**Candidate 1107:** Exact verified1102 archive and a current, concise guide.
+
 **Candidate 1106:** Exact named two-drink dish comparisons support reviewed pairing recall and direct inspection of the requested dish; broader pairing rounds remain separate.
 
 **Candidate 1105:** An explicitly opened separate original ingredient field is saved immediately, retaining exact marks after rapid reload.
@@ -46,25 +48,7 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Candidate 1103:** Revealed named tasting cards inspect the requested stage first while preserving all recorded notes.
 
-**Candidate 1102:** Exact verified1092 archive and concise historical references.
-
-**Candidate 1101:** One available original in a paired wording query opens its marked field directly.
-
-**Candidate 1100:** Bounded comparison identity cache avoids repeated resolution while checking actual filter membership and food recovery.
-
-**Candidate 1099:** Jump from paired wording to exact complete original ingredient lists with matches marked; return to the scoped answer.
-
-**Candidate 1098:** Practice an exact named pair of independent samples in the requested stage, with isolated recovery.
-
-**Candidate 1097:** Independent comparison preview keeps exact sample scope and notes, with complete citation in the opened reference.
-
-**Candidate 1096:** Practice the exact original field of a named pair and inspect its source.
-
-**Candidate 1095:** Exact verified1087 archive.
-
-**Candidate 1094:** Practice the selected primary tasting stage of an exact named pair.
-
-**Candidate 1093:** Drink-question examples have five scoped subtopic shortcuts.
+**Published candidates 1093–1102:** [exact release record](RELEASE_NOTES_HISTORY_through-1102.md).
 
 **Published candidates 1042–1071:** Exact chronological descriptions and results remain in the [1071 release archive](RELEASE_NOTES_HISTORY_through-1071.md).
 
