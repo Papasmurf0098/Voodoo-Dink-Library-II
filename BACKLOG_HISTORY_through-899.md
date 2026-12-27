@@ -1,0 +1,14 @@
+# Prioritized opportunities
+
+| Priority | Work | Acceptance / guard |
+|---|---|---|
+| 1 | Practical restaurant-service friction | Reproduce a real task, reduce taps/clutter, retain exact scope and evidence; use existing menu/price/detail/pairing workflows rather than adding redundant dashboards. |
+| 1 | Alternate-market strength variance | Candidate 872 treats Monkey Shoulder Virginia ABC 43% vs recorded 40% as separate market references, offers label-check and prevents unqualified recall. No venue claim. Review other variants only with exact source evidence. |
+| 2 | Evidence breadth | Search only for materially distinct exact sample or expression sources; 301 supplemental references supplement the audited main catalog. Remaining ambiguous private barrels/flights, unresolved bottle variants and uncaptured reviews must not inherit invented claims. Proverb remains without a distinct dated source. Verified 819 adds Éric Louis 2023 Vin de France merchant notes and four exact conditional whiskey samples; remaining ambiguous labels still require inspection. |
+| 3 | Food/menu coverage | 67 listed dishes, 838 reviewed suggestions, 65/67 with reviewed nonalcoholic suggestions. Braised Green Beans and Rockefeller are unresolved until preparation evidence supports useful recommendations. Do not fabricate allergens or stock. |
+| 4 | Reliability and accessibility | Preserve local saved/backup, stable IDs, exact practice checkpoints, source guards, optional food/load/cache recovery and effective 44px targets; physical iPhone/VoiceOver/installed-disconnect unverified. |
+| 5 | Maintainability | Keep current recovery concise and immutable historical records discoverable; verify actual tested tree and deployed files. No feature count for its own sake. |
+
+[Current handoff](NEXT_SESSION.md) · [Research](RESEARCH_AUDIT.md) · [Metrics](METRICS.md) · [Release notes](RELEASE_NOTES.md).
+
+Exact historical snapshots: [Through 499](BACKLOG_HISTORY_through-499.md) · [Through 635](BACKLOG_HISTORY_through-635.md) · [Through 710](BACKLOG_HISTORY_through-710.md) · [Through 813](BACKLOG_HISTORY_through-813.md). [Latest archive manifest](audits/docs-archive-through-813.json).

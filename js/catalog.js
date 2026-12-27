@@ -64,18 +64,18 @@ const DAILY_BEVERAGE_RATE_CHECKED_AT='2026-12-26';
 // Independent published group wording. These rows are never exact
 // product prices or menu-section membership; a named product must retain its
 // own separately audited identity and price evidence.
-const dailyGroupRate=(label,rate,scope)=>Object.freeze({label,rate,scope,checkedAt:'2026-12-27',sourceUrl:'https://voodoobayou.com/menu/'});
+const dailyGroupRate=(label,rate,scope,programLabel)=>Object.freeze({label,rate,scope,programLabel,checkedAt:'2026-12-27',sourceUrl:'https://voodoobayou.com/menu/'});
 export const DAILY_DRINK_GROUP_RATES=Object.freeze({
-  bourbons:dailyGroupRate('All bourbons','Half off','Bourbon Bash Mondays; dine-in only. Confirm bottle eligibility.'),
-  oldFashioneds:dailyGroupRate('Voodoo Old Fashioneds','$6','Bourbon Bash Mondays; dine-in only. Exact expression not specified.'),
-  hurricanes:dailyGroupRate('Hurricanes','$6','Fat Tuesdays; dine-in only. Frozen version not specified.'),
-  blackMagic:dailyGroupRate('Black Magic Lemonades','$5','Bourbon Bash Mondays; dine-in only.'),
-  brunch:dailyGroupRate('Bottomless Mimosas or Endless Bloody Marys','$17.99 (unit not restated)','Daily Specials · Brunch Special; dine-in only, Sat–Sun open–3 PM. Regular Brunch Bottomless separately lists $18 per person and a 2-hour limit. Confirm the current price, unit and terms.'),
-  flights:dailyGroupRate('Monthly whiskey flight features','$35','Daily Specials · Whiskey Flights; dine-in listing. Flight contents, serving measures and specific weekday not specified.'),
+  bourbons:dailyGroupRate('All bourbons','Half off','Bourbon Bash Mondays; dine-in only. Confirm bottle eligibility.','Bourbon Bash Mondays'),
+  oldFashioneds:dailyGroupRate('Voodoo Old Fashioneds','$6','Bourbon Bash Mondays; dine-in only. Exact expression not specified.','Bourbon Bash Mondays'),
+  hurricanes:dailyGroupRate('Hurricanes','$6','Fat Tuesdays; dine-in only. Frozen version not specified.','Fat Tuesdays'),
+  blackMagic:dailyGroupRate('Black Magic Lemonades','$5','Bourbon Bash Mondays; dine-in only.','Bourbon Bash Mondays'),
+  brunch:dailyGroupRate('Bottomless Mimosas or Endless Bloody Marys','$17.99 (unit not restated)','Daily Specials · Brunch Special; dine-in only, Sat–Sun open–3 PM. Regular Brunch Bottomless separately lists $18 per person and a 2-hour limit. Confirm the current price, unit and terms.','Daily Specials · Brunch Special'),
+  flights:dailyGroupRate('Monthly whiskey flight features','$35','Daily Specials · Whiskey Flights; dine-in listing. Flight contents, serving measures and specific weekday not specified.','Daily Specials · Whiskey Flights'),
 
 });
 export const BRUNCH_BUCKET_REFERENCE=Object.freeze({
-  label:'High Noon buckets (5)',rate:'$20',scope:'Brunch Cocktails; Sat–Sun open–3 PM. Not bottomless. Included flavors not specified.',
+  label:'High Noon buckets (5)',rate:'$20',programLabel:'Brunch Cocktails',scope:'Brunch Cocktails; Sat–Sun open–3 PM. Not bottomless. Included flavors not specified.',
   checkedAt:'2026-12-27',sourceUrl:'https://voodoobayou.com/menu/'
 });
 // Exact intent aliases only. A named drink, general whiskey flight query,
@@ -87,13 +87,45 @@ const DAILY_DRINK_QUERY_GROUPS=Object.freeze({
   'brunch drink special':'brunch','brunch drink specials':'brunch','brunch daily drink special':'brunch',
   'monthly whiskey flight':'flights','monthly whiskey flights':'flights','whiskey flight special':'flights',
   'high noon bucket':'bucket','high noon buckets':'bucket','brunch high noon bucket':'bucket',
+  'happy hour':'happy-hour','happy hour menu':'happy-hour','happy hour prices':'happy-hour','happy hour drinks':'happy-hour','happy hour beverage prices':'happy-hour',
 });
+// Reuse the existing audited Happy Hour chart; no new evidence date or
+// exact wine, draft, spirit expression or cocktail membership is inferred.
+const happyHourBeverageScope=Object.freeze({
+  'Featured spirits (mixers listed)':'Old Forester, Svedka Vodka, Planteray Rum and Corazon Tequila named; mixers listed; exact expressions and strength not specified.',
+  'Named Happy Hour cocktails':'Named regular Happy Hour cocktail group, not all cocktails.',
+  'Named Happy Hour Old Fashioneds':'Separate named Old Fashioned group, not every Old Fashioned.',
+  'Draft beers':'Draft category, not bottled or canned beer.',
+  'House wines':'House wine category; exact wines not specified in the group wording.',
+  'Bourbon and whiskey group':'Group discount; confirm bottle eligibility.'
+});
+const HAPPY_HOUR_BEVERAGE_ROWS=Object.freeze(HAPPY_HOUR_RATE_REFERENCE.rows.filter(([label])=>Object.hasOwn(happyHourBeverageScope,label)).map(([label,rate])=>Object.freeze({
+  label,rate,programLabel:'Happy Hour',scope:happyHourBeverageScope[label],checkedAt:HAPPY_HOUR_RATE_REFERENCE.checkedAt,
+  sourceUrl:HAPPY_HOUR_RATE_REFERENCE.sourceUrl,window:HAPPY_HOUR_RATE_REFERENCE.window
+})));
+// Only programs with an exact existing drink-section roster get a related
+// browse action. Group price wording alone never invents eligibility.
+export function relatedDrinkProgramSection(query){
+  const text=normalizeText(query),group=Object.hasOwn(DAILY_DRINK_QUERY_GROUPS,text)?DAILY_DRINK_QUERY_GROUPS[text]:'';
+  return group==='happy-hour'?'happy-hour':group==='monday'?'bourbon-bash-monday':'';
+}
+export const DRINK_PROGRAM_STUDY_SCOPES=Object.freeze(['all','monday','tuesday','brunch','flights','bucket','happy-hour']);
+export function drinkProgramStudyScope(query){
+  const text=normalizeText(query);
+  return Object.hasOwn(DAILY_DRINK_QUERY_GROUPS,text)?DAILY_DRINK_QUERY_GROUPS[text]:'';
+}
+export function getDrinkProgramStudyCards(query){
+  const group=drinkProgramStudyScope(query);
+  return group?getDailyDrinkSpecialRows(query).map(row=>({
+    id:'group-price:'+group+':'+normalizeText(row.label).replace(/ /g,'-'),name:row.label,groupRate:row
+  })):[];
+}
 export function getDailyDrinkSpecialRows(query){
   const text=normalizeText(query),group=Object.hasOwn(DAILY_DRINK_QUERY_GROUPS,text)?DAILY_DRINK_QUERY_GROUPS[text]:'';
   const r=DAILY_DRINK_GROUP_RATES,monday=[r.bourbons,r.oldFashioneds,r.blackMagic];
   return group==='all'?[...monday,r.hurricanes,r.brunch,r.flights]:
     group==='monday'?monday:group==='tuesday'?[r.hurricanes]:group==='brunch'?[r.brunch]:
-    group==='flights'?[r.flights]:group==='bucket'?[BRUNCH_BUCKET_REFERENCE]:[];
+    group==='flights'?[r.flights]:group==='bucket'?[BRUNCH_BUCKET_REFERENCE]:group==='happy-hour'?[...HAPPY_HOUR_BEVERAGE_ROWS]:[];
 }
 const FEATURED_GROUP_RATE=Object.freeze({
   label:'Featured spirits',rate:HAPPY_HOUR_RATE_REFERENCE.rows[0][1],
@@ -106,6 +138,17 @@ export const BEVERAGE_SERVICE_WINDOWS=Object.freeze({...COCKTAIL_SERVICE_WINDOWS
   'monday-wines':'Monday wine special: 50% off selected bottles every Monday; only the explicitly marked bottles in the retrieved wine list.',
   'bourbon-bash-monday':'Bourbon Bash Mondays: dine-in listing. Black Magic Lemonade is the exact named cocktail; all bourbons and Voodoo Old Fashioneds are group wording, not exact bottle or expression confirmation.',
 });
+const EXACT_MENU_SECTION_QUERIES=Object.freeze({
+  'happy hour cocktails':'happy-hour','happy hour drink specials':'happy-hour',
+  'after dinner drinks':'after-dinner','after dinner cocktails':'after-dinner',
+  'brunch cocktails':'brunch','brunch cocktails and bubbles':'brunch',
+  'monday wine special':'monday-wines','monday wines':'monday-wines',
+  'frozen cocktails':'frozen','spirit forward cocktails':'spirit-forward','spirit forward menu':'spirit-forward',
+});
+export function exactMenuSectionQuery(query){
+  const key=normalizeText(query);
+  return Object.hasOwn(EXACT_MENU_SECTION_QUERIES,key)?EXACT_MENU_SECTION_QUERIES[key]:'';
+}
 export const beverageMenuSectionFamily=key=>key==='monday-wines'?'Wine':key==='bourbon-bash-monday'||Object.hasOwn(COCKTAIL_MENU_SECTIONS,key)?'Cocktail':'';
 export const beverageMenuSectionServiceCheckedAt=key=>key==='monday-wines'?WINE_SPECIAL_CHECKED_AT:key==='bourbon-bash-monday'?DAILY_BEVERAGE_SPECIAL_CHECKED_AT:COCKTAIL_SERVICE_WINDOWS_CHECKED_AT;
 export const beverageMenuSectionCheckedAt=key=>key==='monday-wines'?WINE_SPECIAL_CHECKED_AT:key==='bourbon-bash-monday'?DAILY_BEVERAGE_SPECIAL_CHECKED_AT:COCKTAIL_MENU_SECTIONS_CHECKED_AT;
@@ -226,9 +269,9 @@ export function beverageMenuPriceNeedsRecheck(entry,scope=''){
 
 // Program wording is an independently sourced service reference, NOT an
 // exact membership. Do not rank these ambiguous versions as special results.
-const programContext=(label,detail,checkedAt=DAILY_BEVERAGE_SPECIAL_CHECKED_AT,groupRate=null)=>Object.freeze({label,detail,checkedAt,sourceUrl:'https://voodoobayou.com/menu/',...(groupRate?{groupRate}:{})});
-const oldFashionedContext=programContext('Bourbon Bash Mondays · wording only','The dine-in program lists Voodoo Old Fashioneds but does not identify the exact expression. The classic, smoked and private-barrel versions remain separate; confirm the actual offered version.',DAILY_BEVERAGE_SPECIAL_CHECKED_AT,DAILY_DRINK_GROUP_RATES.oldFashioneds);
-const hurricaneContext=programContext('Fat Tuesdays · wording only','The dine-in program lists Hurricanes but does not specify the frozen version. Frozen Hurricane is separately named in the frozen and Happy Hour sections; confirm the actual offered version.',DAILY_BEVERAGE_SPECIAL_CHECKED_AT,DAILY_DRINK_GROUP_RATES.hurricanes);
+const programContext=(label,detail,checkedAt=DAILY_BEVERAGE_SPECIAL_CHECKED_AT,groupRate=null,programQuery='')=>Object.freeze({label,detail,checkedAt,sourceUrl:'https://voodoobayou.com/menu/',...(groupRate?{groupRate,programQuery}:{})});
+const oldFashionedContext=programContext('Bourbon Bash Mondays · wording only','The dine-in program lists Voodoo Old Fashioneds but does not identify the exact expression. The classic, smoked and private-barrel versions remain separate; confirm the actual offered version.',DAILY_BEVERAGE_SPECIAL_CHECKED_AT,DAILY_DRINK_GROUP_RATES.oldFashioneds,'bourbon bash drinks');
+const hurricaneContext=programContext('Fat Tuesdays · wording only','The dine-in program lists Hurricanes but does not specify the frozen version. Frozen Hurricane is separately named in the frozen and Happy Hour sections; confirm the actual offered version.',DAILY_BEVERAGE_SPECIAL_CHECKED_AT,DAILY_DRINK_GROUP_RATES.hurricanes,'fat tuesday drinks');
 const BEVERAGE_PROGRAM_CONTEXT=Object.freeze({
   'voodoo-smoked-old-fashioned':oldFashionedContext,
   'house-old-fashioned':oldFashionedContext,
@@ -240,7 +283,7 @@ const BEVERAGE_PROGRAM_CONTEXT=Object.freeze({
 // context only; no filter membership or measured strength is inferred.
 export const FEATURED_SPIRIT_BRANDS_CHECKED_AT='2026-12-25';
 const FEATURED_BRANDS_GROUP='The Happy Hour bar only listing names Old Forester, Svedka Vodka, Planteray Rum and Corazon Tequila, with mixers listed. The menu does not identify an exact expression or strength. Confirm the served bottle.';
-const featuredBrandContext=detail=>programContext('Happy Hour featured spirits · brand wording only',FEATURED_BRANDS_GROUP+' '+detail,FEATURED_SPIRIT_BRANDS_CHECKED_AT,FEATURED_GROUP_RATE);
+const featuredBrandContext=detail=>programContext('Happy Hour featured spirits · brand wording only',FEATURED_BRANDS_GROUP+' '+detail,FEATURED_SPIRIT_BRANDS_CHECKED_AT,FEATURED_GROUP_RATE,'happy hour menu');
 const planterayContext=featuredBrandContext('Planteray Rum is named generically; 3 Stars, Original Dark and pineapple expressions are separate references, not confirmed featured pours.');
 const FEATURED_SPIRIT_CONTEXT=Object.freeze({
   'old-forester-house-bourbon':featuredBrandContext('Old Forester is a brand line, not confirmation of the house bourbon release or proof.'),
@@ -250,7 +293,7 @@ const FEATURED_SPIRIT_CONTEXT=Object.freeze({
   'planteray-stiggins-fancy-pineapple':planterayContext,
   'corazon-tequila-blanco':featuredBrandContext('Corazon Tequila is named generically; it does not establish the blanco expression.'),
 });
-const highNoonBucketContext=programContext('Brunch bucket · brand wording only','The Brunch menu names a High Noon spiked-seltzer bucket of five; it does not identify Black Cherry or any other included flavors. The single-product Bottles & Cans listing remains separate.',BRUNCH_BUCKET_REFERENCE.checkedAt,BRUNCH_BUCKET_REFERENCE);
+const highNoonBucketContext=programContext('Brunch bucket · brand wording only','The Brunch menu names a High Noon spiked-seltzer bucket of five; it does not identify Black Cherry or any other included flavors. The single-product Bottles & Cans listing remains separate.',BRUNCH_BUCKET_REFERENCE.checkedAt,BRUNCH_BUCKET_REFERENCE,'high noon buckets');
 export function getBeverageProgramContext(entry){
   if(entry?.menu?.status!=='listed'||entry.duplicateOf)return [];
   if(entry.id==='high-noon-black-cherry')return entry.family==='RTD'?[highNoonBucketContext]:[];
