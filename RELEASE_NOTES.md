@@ -2,11 +2,15 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
-**Candidate 819:** Five new source-bounded observations (301 total): 2014 Jefferson Very Old batch176, named K&L Ancient Cask 8yr staff review, conditional Kosher Wheat 2020 and photographed Straight Rye, 2023 Éric Louis Vin de France merchant sheet. All 296 earlier references and primary catalog unchanged. No venue-release or strength claim. [Source ledger](audits/independent-conditional-819-2026-12-27.json).
+**Candidate 821:** Previously audited but withheld price has a concise recheck cue in the relevant explicit card/dish scan and service brief. Accessible card description names cue; no old amount or new menu, no changed display for actual unchanged records, and no misleading warning on never-priced profiles. Synthetic RED2→GREEN; final focused UTC6/6.
 
-**Candidate 818:** Explicit special lookup with no verified rate retains the exact dated note and distinguishes ordinary components with the same one-tap restore. No inferred price, portion or ingredient transfers. Synthetic changed-source burger regression.
+**Candidate 820:** A changed, missing, malformed or later listing date or different source cannot attach a stale regular food or beverage price. Independently dated dish specials remain distinct. All 2,215 existing exact price helper calls matched the previous release; four synthetic regression cases, affected56/56 both zones.
 
-**Candidate 817:** Exact dated source note (Dec25) is distinct from rate audit (Dec26). Changed, duplicate, missing, blank or undated notes suppress only their old special rate; previously reviewed regular and separate program rates remain. Combo price requires audited choice ID and exact note rather than any same-URL record. Three direct RED→GREEN tests and 33 affected New York tests.
+**Verified 819:** Five new source-bounded observations (301 total): 2014 Jefferson Very Old batch176, named K&L Ancient Cask 8yr staff review, conditional Kosher Wheat 2020 and photographed Straight Rye, 2023 Éric Louis Vin de France merchant sheet. All 296 earlier references and primary catalog unchanged. No venue-release or strength claim. Corrected affected160/160 UTC; [PR235](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/235) live: 1,381 tests per timezone and 135 exact published paths. [Source ledger](audits/independent-conditional-819-2026-12-27.json).
+
+**Verified 818:** Explicit special lookup with no verified rate retains the exact dated note and distinguishes ordinary components with the same one-tap restore. No inferred price, portion or ingredient transfers. Synthetic changed-source burger regression.
+
+**Verified 817:** Exact dated source note (Dec25) is distinct from rate audit (Dec26). Changed, duplicate, missing, blank or undated notes suppress only their old special rate; previously reviewed regular and separate program rates remain. Combo price requires audited choice ID and exact note rather than any same-URL record. Three direct RED→GREEN tests and 33 affected New York tests.
 
 **Verified 816:** Exact complementary choice table grouping and combo price now use the same dated group guard as the dish lookup. Changed or missing role evidence removes only the special grouping and rate, leaving ordinary reviewed pairing suggestions and choices. UTC14/14 and NY24/24 focused/affected. Combined [PR234](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/234) live; 1,373 tests each time zone, 134 exact deployed paths. Actual narrow fixture unchanged 11 choices, four shared suggestions for chicken and fries, burger hides combo rate.
 

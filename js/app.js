@@ -6,7 +6,7 @@ import { partitionSources, accessStatusLabel, reviewStatusLabel, getIndependentT
 import { FILTER_DEFAULTS, readRoute, routeUrl, profileUrl, comparisonUrl, resolveDishRoute } from './route.js';
 import {
   FAMILY_ORDER,
-  BEVERAGE_MENU_SECTIONS, BEVERAGE_SERVICE_WINDOWS, HAPPY_HOUR_RATE_REFERENCE, getPublishedCocktailProgramRate, getPublishedRegularCocktailPrices, getPublishedBrunchCocktailPrices, getPublishedOtherMenuPrice, BOURBON_BASH_GROUP_NOTE, DAILY_BEVERAGE_SPECIAL_CHECKED_AT, beverageMenuSectionFamily, beverageMenuSectionServiceCheckedAt, beverageMenuSectionCheckedAt, getBeverageMenuSections, getBeverageProgramContext,
+  BEVERAGE_MENU_SECTIONS, BEVERAGE_SERVICE_WINDOWS, HAPPY_HOUR_RATE_REFERENCE, getPublishedCocktailProgramRate, getPublishedRegularCocktailPrices, getPublishedBrunchCocktailPrices, getPublishedOtherMenuPrice, beverageMenuPriceNeedsRecheck, BOURBON_BASH_GROUP_NOTE, DAILY_BEVERAGE_SPECIAL_CHECKED_AT, beverageMenuSectionFamily, beverageMenuSectionServiceCheckedAt, beverageMenuSectionCheckedAt, getBeverageMenuSections, getBeverageProgramContext,
   DEFAULT_SORT,
   FLAVOR_FILTERS,
   flavorMatchNotes,
@@ -26,7 +26,7 @@ import {
   isAdditionalTastingScope,
   searchMatchContext,
   searchMatchExcerpts,
-  searchDishes, prepareDishSearch, searchDishRegularOptions, dishRegularOptionMatches, getDishMenuLinks, getPublishedDishLookupRate, getPublishedRegularDishRate, getPublishedDessertDishRate, getPublishedRegularDishRates, getPublishedDishServiceRates, getPublishedLunchComboScope, YOU_PICK_TWO_PRICE_REFERENCE,
+  searchDishes, prepareDishSearch, searchDishRegularOptions, dishRegularOptionMatches, getDishMenuLinks, getPublishedDishLookupRate, getPublishedRegularDishRate, getPublishedDessertDishRate, getPublishedRegularDishRates, regularDishPriceNeedsRecheck, getPublishedDishServiceRates, getPublishedLunchComboScope, YOU_PICK_TWO_PRICE_REFERENCE,
   DISH_SERVICES,DISH_PROGRAMS,DISH_LOOKUP_SERVICES,dishServiceMatches,dishLookupServiceLabel,getVenueDishDayShortcut,
   dishSearchAlias, dishServiceContextMatch,
   searchComparison,
@@ -54,7 +54,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 819;
+const APP_REVISION = 821;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -2651,10 +2651,11 @@ function regularPriceScopeReference(rates,scope){
 function selectionPriceRefs(entry){
   const scope=regularPriceScanKey();
   return {programRate:getPublishedCocktailProgramRate(entry,state.menuSection),
-    regularRate:!studyRound&&scope&&regularPriceScanScope===scope?scopedRegularPrice(entry,scope):null};
+    regularRate:!studyRound&&scope&&regularPriceScanScope===scope?scopedRegularPrice(entry,scope):null,
+    priceRecheck:!studyRound&&Boolean((state.menuSection&&beverageMenuPriceNeedsRecheck(entry,'section:'+state.menuSection))||(scope&&regularPriceScanScope===scope&&beverageMenuPriceNeedsRecheck(entry,scope)))};
 }
-function selectionPriceMarkup({programRate,regularRate},programId,regularId){
-  return `${programRate?`<p id="${escapeAttribute(programId)}" class="card-program-rate"><strong>${escapeHtml(programRate.rate)}</strong> · Published ${escapeHtml(programRate.program)}</p>`:''}${regularRate?`<p id="${escapeAttribute(regularId)}" class="card-regular-rate">${regularRate.brunchPrices?regularRate.brunchPrices.map(price=>`<span class="card-brunch-rate"><strong>${escapeHtml(price.rate)}</strong> · ${escapeHtml(price.heading)}</span>`).join(''):`<strong>${escapeHtml(regularRate.rate)}</strong> · Published regular${regularRate.heading?' · '+escapeHtml(regularRate.heading):''}`}</p>`:''}`;
+function selectionPriceMarkup({programRate,regularRate,priceRecheck},programId,regularId){
+  return `${priceRecheck?`<p id="${escapeAttribute(regularId)}-recheck" class="card-price-recheck card-regular-rate">Price needs recheck</p>`:''}${programRate?`<p id="${escapeAttribute(programId)}" class="card-program-rate"><strong>${escapeHtml(programRate.rate)}</strong> · Published ${escapeHtml(programRate.program)}</p>`:''}${regularRate?`<p id="${escapeAttribute(regularId)}" class="card-regular-rate">${regularRate.brunchPrices?regularRate.brunchPrices.map(price=>`<span class="card-brunch-rate"><strong>${escapeHtml(price.rate)}</strong> · ${escapeHtml(price.heading)}</span>`).join(''):`<strong>${escapeHtml(regularRate.rate)}</strong> · Published regular${regularRate.heading?' · '+escapeHtml(regularRate.heading):''}`}</p>`:''}`;
 }
 function renderRegularPriceScan(results,visible){
   const scope=regularPriceScanKey();
@@ -3727,7 +3728,7 @@ function updateHappyHourRateVisibility(id,show){
 // each price-bearing action. Keep the original detailed evidence in profiles.
 function regularDishPricesMarkup(dish,{table=false}={}){
   const rates=getPublishedRegularDishRates(dish);
-  if(!rates.length)return '';
+  if(!rates.length)return !table&&regularDishPriceNeedsRecheck(dish)?'<p class="dish-price-recheck service-scope">Regular menu price needs recheck; confirm current amount and portion.</p>':'';
   const same=rates.length===2&&rates[0].rate===rates[1].rate&&rates[0].portion===rates[1].portion;
   const groups=same?[{...rates[0],service:'Lunch / Dinner'}]:rates;
   const rows=groups.map(rate=>`<span class="dish-regular-price-line">${escapeHtml(rate.service)} <strong>${escapeHtml(rate.rate)}</strong></span>`).join('');
@@ -3927,7 +3928,7 @@ function renderDishLookup({syncStudy=true}={}) {
     }
     const alias=dishSearchAlias(dish,field.value);
     const scopedSpecial=Boolean(rate||specialDescriptionsScope),regularDescription=scopedSpecial&&hasRegularDescription(dish);
-    return `<button type="button" class="dish-lookup-choice" data-action="choose-dish" data-dish="${escapeAttribute(dish.id)}" aria-pressed="${state.dish===dish.id}"${rate?' aria-describedby="dishProgramPriceScope"':regularRate?' aria-describedby="dishRegularPriceScope"':''}><strong>${escapeHtml(dish.name)}</strong>${rate?`<small class="dish-program-rate" data-program="${escapeAttribute(rate.programId)}"><strong>${escapeHtml(rate.rate)}</strong> · published special · ${escapeHtml(rate.groupOnly?'Confirm offered choice, portion and final price.':rate.detail)}</small>`:specialDescriptionsScope?'<small>Special price not verified for this note · select to read source</small>':''}${regularRate?`<small class="dish-regular-rate" data-service="${escapeAttribute(regularRate.service)}"><strong>${escapeHtml(regularRate.rate)}</strong> · ${escapeHtml(regularRate.service)} regular${regularRate.portion&&!/ small| half dozen/i.test(regularRate.rate)?' · '+escapeHtml(regularRate.portion):''}</small>`:''}${alias?`<small>Recorded alias: ${escapeHtml(alias)}</small>`:''}${context&&(!rate||field.value.trim()||context!==rate.label)?`<small class="dish-context-match">Matches special service note: ${escapeHtml(context)} · ${Object.hasOwn(DISH_PROGRAMS,service.value)?'recorded dish service below':'ordinary service below'}</small>`:''}<span${regularDescription?` class="regular-dish-components"${specialDescriptionsScope&&!descriptionsShown?' hidden':''}`:''}>${scopedSpecial?(regularDescription?'Regular menu: ':'Recorded special: '):''}${escapeHtml(dish.components)}</span><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · ${selectionDishCounts.get(dish.id)||0} in your selection · ${dishSuggestionCount(dish.id)} overall</small>${dish.note?.trim()?`<small class="dish-menu-context-marker">Menu context available</small>`:''}${dish.regularOptions?`<small class="dish-menu-context-marker">Regular menu options available · select to read</small>`:''}${dish.serviceEvidence?.length?`<small>Special service notes (${dish.serviceEvidence.length}) · select to read</small>`:''}</button>`;
+    return `<button type="button" class="dish-lookup-choice" data-action="choose-dish" data-dish="${escapeAttribute(dish.id)}" aria-pressed="${state.dish===dish.id}"${rate?' aria-describedby="dishProgramPriceScope"':regularRate?' aria-describedby="dishRegularPriceScope"':''}><strong>${escapeHtml(dish.name)}</strong>${rate?`<small class="dish-program-rate" data-program="${escapeAttribute(rate.programId)}"><strong>${escapeHtml(rate.rate)}</strong> · published special · ${escapeHtml(rate.groupOnly?'Confirm offered choice, portion and final price.':rate.detail)}</small>`:specialDescriptionsScope?'<small>Special price not verified for this note · select to read source</small>':''}${regularRate?`<small class="dish-regular-rate" data-service="${escapeAttribute(regularRate.service)}"><strong>${escapeHtml(regularRate.rate)}</strong> · ${escapeHtml(regularRate.service)} regular${regularRate.portion&&!/ small| half dozen/i.test(regularRate.rate)?' · '+escapeHtml(regularRate.portion):''}</small>`:regularDishPriceNeedsRecheck(dish,service.value)&&service.value?'<small class="dish-price-recheck">Price needs recheck</small>':''}${alias?`<small>Recorded alias: ${escapeHtml(alias)}</small>`:''}${context&&(!rate||field.value.trim()||context!==rate.label)?`<small class="dish-context-match">Matches special service note: ${escapeHtml(context)} · ${Object.hasOwn(DISH_PROGRAMS,service.value)?'recorded dish service below':'ordinary service below'}</small>`:''}<span${regularDescription?` class="regular-dish-components"${specialDescriptionsScope&&!descriptionsShown?' hidden':''}`:''}>${scopedSpecial?(regularDescription?'Regular menu: ':'Recorded special: '):''}${escapeHtml(dish.components)}</span><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · ${selectionDishCounts.get(dish.id)||0} in your selection · ${dishSuggestionCount(dish.id)} overall</small>${dish.note?.trim()?`<small class="dish-menu-context-marker">Menu context available</small>`:''}${dish.regularOptions?`<small class="dish-menu-context-marker">Regular menu options available · select to read</small>`:''}${dish.serviceEvidence?.length?`<small>Special service notes (${dish.serviceEvidence.length}) · select to read</small>`:''}</button>`;
   }).join('');
   // Avoid replacing the focused row on a redraw that changes no dish content.
   if (renderedDishLookupMarkup !== markup) {
@@ -4140,7 +4141,7 @@ function refreshPairingPriceRows(deck,entries,prefix){
     if(!trigger)continue;
     const entry=selected.get(trigger.dataset.drinkId);
     const refs=entry?selectionPriceRefs(entry):{programRate:null,regularRate:null};
-    const {programRate,regularRate}=refs,programId=prefix+'ProgramRate-'+trigger.dataset.drinkId,regularId=prefix+'RegularRate-'+trigger.dataset.drinkId;
+    const {programRate,regularRate,priceRecheck}=refs,programId=prefix+'ProgramRate-'+trigger.dataset.drinkId,regularId=prefix+'RegularRate-'+trigger.dataset.drinkId;
     const programScope=prefix+'ProgramPriceScope',regularScope=prefix+'RegularPriceScope';
     const markup=selectionPriceMarkup(refs,programId,regularId);
     const existing=card.querySelector('[data-pairing-price-ref]');
@@ -4148,7 +4149,7 @@ function refreshPairingPriceRows(deck,entries,prefix){
       let slot=existing;
       if(!slot){slot=document.createElement('div');slot.dataset.pairingPriceRef='';(card.querySelector('.table-pairing-type')||trigger.closest('h3')).after(slot);}
       if(slot.innerHTML!==markup)slot.innerHTML=markup;
-      trigger.setAttribute('aria-describedby',[...(programRate?[programId,programScope]:[]),...(regularRate?[regularId,regularScope]:[])].join(' '));
+      trigger.setAttribute('aria-describedby',[...(programRate?[programId,programScope]:[]),...(regularRate?[regularId,regularScope]:[]),...(priceRecheck?[regularId+'-recheck']:[])].join(' '));
       if(programRate)programs.push(programRate);
       if(regularRate)regulars.push(regularRate);
     }else if(existing){existing.remove();trigger.removeAttribute('aria-describedby');}
@@ -4591,7 +4592,7 @@ function cardMarkup(entry, index) {
   const tags = cardTags(entry).slice(0, 2);
   const saved = state.favorites.has(entry.id);
   const subtitle = [entry.subtype || entry.varietal, entry.producer].filter(Boolean).join(' · ');
-  const refs=selectionPriceRefs(entry),{programRate,regularRate}=refs;
+  const refs=selectionPriceRefs(entry),{programRate,regularRate,priceRecheck}=refs;
   return `
     <article class="catalog-card" data-card-id="${escapeAttribute(entry.id)}" style="--card-order:${index % 8}">
       <div class="catalog-card__edge" aria-hidden="true"></div>
@@ -4601,7 +4602,7 @@ function cardMarkup(entry, index) {
       </div>
       <div class="catalog-card__body">
         <p class="catalog-card__family">${escapeHtml(entry.family)}</p>
-        <h2><button class="card-open" data-drink-id="${escapeAttribute(entry.id)}" aria-label="Open ${escapeAttribute(entry.name)}"${programRate?` aria-describedby="cardRate-${escapeAttribute(entry.id)} drinkProgramPriceScope"`:regularRate?` aria-describedby="regularCardRate-${escapeAttribute(entry.id)} drinkRegularPriceScope"`:''}>${escapeHtml(entry.name)}</button></h2>
+        <h2><button class="card-open" data-drink-id="${escapeAttribute(entry.id)}" aria-label="Open ${escapeAttribute(entry.name)}"${programRate?` aria-describedby="cardRate-${escapeAttribute(entry.id)} drinkProgramPriceScope"`:regularRate?` aria-describedby="regularCardRate-${escapeAttribute(entry.id)} drinkRegularPriceScope"`:priceRecheck?` aria-describedby="regularCardRate-${escapeAttribute(entry.id)}-recheck"`:''}>${escapeHtml(entry.name)}</button></h2>
         ${subtitle ? `<p class="catalog-card__meta">${escapeHtml(subtitle)}</p>` : ''}
         ${selectionPriceMarkup(refs,'cardRate-'+entry.id,'regularCardRate-'+entry.id)}
         ${state.trainingOnly ? trainingCardMarkup(entry) : state.ingredientsOnly ? ingredientCardMarkup(entry) : state.tastingOnly ? tastingCardMarkup(entry) : `<p class="catalog-card__preview">${flavorPreviewMarkup(entry)}</p>${entry._previewScope?previewReferenceMarkup(entry):''}${searchContextMarkup(entry)}`}
@@ -6985,6 +6986,7 @@ function quickReadMarkup(entry) {
       </div>
       ${beverageMenuSectionMarkup(entry)}
       ${otherMenuPriceMarkup(entry)}
+      ${beverageMenuPriceNeedsRecheck(entry)?'<p class="service-scope profile-price-recheck">Price needs recheck; confirm the current menu amount and eligibility.</p>':''}
       ${profileIngredientMarkup(entry,recipe)}
       ${supplementalIngredientMarkup(entry)}
       ${recipeReferencesMarkup(entry)}

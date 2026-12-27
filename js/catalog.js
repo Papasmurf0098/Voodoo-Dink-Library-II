@@ -76,6 +76,17 @@ export function getBeverageMenuSections(entry) {
   const sections=getCocktailMenuSections(entry);
   return entry.family==='Cocktail'&&entry.id==='black-magic-lemonade'?[...sections,'bourbon-bash-monday']:sections;
 }
+// Price audits are independent of an earlier menu listing check. A newer
+// listing or different source may supersede that audit; hold the old price
+// until the exact item is rechecked. Require an actual ISO calendar date.
+function compatibleMenuPriceEvidence(listing,priceCheckedAt,sourceUrl='https://voodoobayou.com/menu/'){
+  const day=listing?.checkedAt;
+  if(listing?.sourceUrl!==sourceUrl||typeof day!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(day)||day>priceCheckedAt)return false;
+  const year=Number(day.slice(0,4)),month=Number(day.slice(5,7)),date=Number(day.slice(8,10));
+  if(month<1||month>12||date<1)return false;
+  const max=month===2?(year%4===0&&(year%100!==0||year%400===0)?29:28):[4,6,9,11].includes(month)?30:31;
+  return date<=max;
+}
 // Exact published category membership, not a current price or an inferred
 // drink style. Do not apply group wording to individual bottle references.
 const HAPPY_HOUR_STANDARD_IDS=new Set(['black-magic-lemonade','frozen-hurricane','snake-oil-saloon','frozen-bourbon-milk-punch','happy-hour-margarita']);
@@ -84,13 +95,14 @@ export function getPublishedCocktailProgramRate(entry,section) {
   if(entry?.family!=='Cocktail'||!getBeverageMenuSections(entry).includes(section))return null;
   const r=HAPPY_HOUR_RATE_REFERENCE;
   if(section==='happy-hour'){
+    if(!compatibleMenuPriceEvidence(entry.menu,r.checkedAt,r.sourceUrl))return null;
     const heading=HAPPY_HOUR_STANDARD_IDS.has(entry.id)?'Named Happy Hour cocktails':
       HAPPY_HOUR_OLD_FASHIONED_IDS.has(entry.id)?'Named Happy Hour Old Fashioneds':'';
     const row=r.rows.find(([label])=>label===heading);
     if(!row)return null;
     return {heading,rate:row[1],checkedAt:r.checkedAt,sourceUrl:r.sourceUrl,program:'Happy Hour',scope:'bar only'};
   }
-  if(section==='bourbon-bash-monday'&&entry.id==='black-magic-lemonade'){
+  if(section==='bourbon-bash-monday'&&entry.id==='black-magic-lemonade'&&compatibleMenuPriceEvidence(entry.menu,DAILY_BEVERAGE_RATE_CHECKED_AT)){
     return {heading:'Bourbon Bash Mondays',rate:'$5',checkedAt:DAILY_BEVERAGE_RATE_CHECKED_AT,sourceUrl:'https://voodoobayou.com/menu/',program:'Bourbon Bash Monday',scope:'dine-in only'};
   }
   return null;
@@ -106,7 +118,7 @@ const REGULAR_COCKTAIL_PRICES=Object.freeze({
   'after-dinner':Object.freeze({'frozen-bourbon-milk-punch':'$15.99','turbo-lover-espresso-martini':'$16.99','the-big-lebowski':'$13.99',grasshopper:'$13.99','hooo-lawd':'$13.99'}),
 });
 export function getPublishedRegularCocktailPrices(entry){
-  if(entry?.family!=='Cocktail')return [];
+  if(entry?.family!=='Cocktail'||!compatibleMenuPriceEvidence(entry.menu,REGULAR_COCKTAIL_PRICE_CHECKED_AT))return [];
   const sections=getBeverageMenuSections(entry);
   return sections.flatMap(section=>{
     const prices=Object.hasOwn(REGULAR_COCKTAIL_PRICES,section)?REGULAR_COCKTAIL_PRICES[section]:null;
@@ -128,7 +140,7 @@ const BRUNCH_COCKTAIL_PRICES=Object.freeze({
 });
 const BRUNCH_DAILY_PRICE_IDS=new Set(['bottomless-mimosa','endless-bloody-mary']);
 export function getPublishedBrunchCocktailPrices(entry){
-  if(entry?.family!=='Cocktail'||!getBeverageMenuSections(entry).includes('brunch')||!Object.hasOwn(BRUNCH_COCKTAIL_PRICES,entry.id))return [];
+  if(entry?.family!=='Cocktail'||!getBeverageMenuSections(entry).includes('brunch')||!Object.hasOwn(BRUNCH_COCKTAIL_PRICES,entry.id)||!compatibleMenuPriceEvidence(entry.menu,BRUNCH_PRICE_CHECKED_AT))return [];
   const [heading,rate]=BRUNCH_COCKTAIL_PRICES[entry.id];
   const source={checkedAt:BRUNCH_PRICE_CHECKED_AT,sourceUrl:'https://voodoobayou.com/menu/'};
   const menu={...source,heading,rate,window:'Sat–Sun open–3 PM'+(heading==='Bottomless'?'; 2-hour limit':'')};
@@ -155,7 +167,22 @@ const OTHER_MENU_PRICES=new Map(OTHER_MENU_PRICE_ROWS.flatMap(([family,heading,r
 export function getPublishedOtherMenuPrice(entry){
   if(entry?.menu?.status!=='listed'||entry.duplicateOf)return null;
   const price=OTHER_MENU_PRICES.get(entry.id);
-  return price&&price.family===entry.family?price:null;
+  return price&&price.family===entry.family&&compatibleMenuPriceEvidence(entry.menu,price.checkedAt,price.sourceUrl)?price:null;
+}
+
+// Boolean evidence-recheck cue only; never exposes a withheld amount.
+export function beverageMenuPriceNeedsRecheck(entry,scope=''){
+  if(entry?.menu?.status!=='listed'||entry.duplicateOf)return false;
+  const other=OTHER_MENU_PRICES.get(entry.id);
+  if(other&&other.family===entry.family&&(!scope||scope==='family:'+entry.family)&&!compatibleMenuPriceEvidence(entry.menu,other.checkedAt,other.sourceUrl))return true;
+  if(entry.family!=='Cocktail')return false;
+  return getBeverageMenuSections(entry).some(section=>{
+    if(scope&&scope!=='section:'+section)return false;
+    if(Object.hasOwn(REGULAR_COCKTAIL_PRICES,section)&&Object.hasOwn(REGULAR_COCKTAIL_PRICES[section],entry.id))return !compatibleMenuPriceEvidence(entry.menu,REGULAR_COCKTAIL_PRICE_CHECKED_AT);
+    if(section==='brunch'&&Object.hasOwn(BRUNCH_COCKTAIL_PRICES,entry.id))return !compatibleMenuPriceEvidence(entry.menu,BRUNCH_PRICE_CHECKED_AT);
+    if(section==='happy-hour'&&(HAPPY_HOUR_STANDARD_IDS.has(entry.id)||HAPPY_HOUR_OLD_FASHIONED_IDS.has(entry.id)))return !compatibleMenuPriceEvidence(entry.menu,HAPPY_HOUR_RATE_REFERENCE.checkedAt,HAPPY_HOUR_RATE_REFERENCE.sourceUrl);
+    return section==='bourbon-bash-monday'&&entry.id==='black-magic-lemonade'&&!compatibleMenuPriceEvidence(entry.menu,DAILY_BEVERAGE_RATE_CHECKED_AT);
+  });
 }
 
 // Program wording is an independently sourced service reference, NOT an
@@ -939,9 +966,21 @@ const REGULAR_BRUNCH_PRICE_MAP=new Map([
   ["crawfish-benedict","$20",null],
   ["bacon-benedict","$19",null],
 ].map(([id,brunch,portion])=>[id,{brunch,portion}]));
+function recordedRegularDishRow(dish,service){
+  if(dish?.status!=='listed'||!['Lunch','Dinner','Brunch'].includes(service)||!dishServiceMatches(dish,service))return null;
+  return (service==='Brunch'?REGULAR_BRUNCH_PRICE_MAP:REGULAR_DISH_PRICE_MAP).get(dish.id)||null;
+}
+export function regularDishPriceNeedsRecheck(dish,service=''){
+  if(!dish||compatibleMenuPriceEvidence(dish,'2026-12-26'))return false;
+  if(service==='Dessert'){
+    const row=recordedRegularDishRow(dish,'Lunch');
+    return Boolean(row&&recordedRegularDishRow(dish,'Dinner')&&row.lunch===row.dinner&&dishServiceMatches(dish,'Dessert'));
+  }
+  return (service?[service]:['Lunch','Dinner','Brunch']).some(meal=>recordedRegularDishRow(dish,meal));
+}
 export function getPublishedRegularDishRate(dish,service){
-  if(dish?.status!=='listed'||dish.sourceUrl!=='https://voodoobayou.com/menu/'||!['Lunch','Dinner','Brunch'].includes(service)||!dishServiceMatches(dish,service))return null;
-  const row=(service==='Brunch'?REGULAR_BRUNCH_PRICE_MAP:REGULAR_DISH_PRICE_MAP).get(dish.id);
+  const row=recordedRegularDishRow(dish,service);
+  if(!row||!compatibleMenuPriceEvidence(dish,'2026-12-26'))return null;
   return row?{service,rate:row[service.toLowerCase()],portion:row.portion,checkedAt:'2026-12-26',sourceUrl:'https://voodoobayou.com/menu/',regular:true}:null;
 }
 // Dessert is a browsing category, not a separate price listing. Show a
