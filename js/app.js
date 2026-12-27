@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 981;
+const APP_REVISION = 982;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -8548,6 +8548,22 @@ function renderFoodProgramQueryStatus(){
     const message=notice.querySelector('span');if(message.textContent!==text)message.textContent=text;
   }
 }
+function exactDishPriceQuestionLabel(dish){
+  const rates=getPublishedRegularDishRates(dish),prefix=(rates.length?'Recorded regular prices':'No recorded regular price')+' · '+dish.name;
+  if(!rates.length)return prefix+' · confirm current service';
+  if(rates.length>2)return prefix+' · '+rates.length+' separate recorded rates · confirm current service';
+  const dates=[...new Set(rates.map(row=>row.checkedAt))],portions=[...new Set(rates.map(row=>row.portion))];
+  const rows=rates.map(row=>[row.service+' '+row.rate,portions.length>1?row.portion:'',dates.length>1&&row.checkedAt?'checked '+row.checkedAt:''].filter(Boolean).join(' · '));
+  return [prefix,...rows,portions.length===1?portions[0]:'',dates.length===1&&dates[0]?'checked '+dates[0]:'','confirm current service'].filter(Boolean).join(' · ');
+}
+function exactDishDetailQuestionLabel(dish){
+  const prefix='Recorded '+dish.name+' menu detail (1 dish)';
+  // Never truncate a description into a misleading component list. Longer
+  // descriptions stay behind the explicit exact-detail action.
+  const components=dish.components?.trim();
+  if(!components||components.length>100)return prefix+' · read full description · confirm preparation';
+  return [prefix,components,dish.service,dish.checkedAt?'checked '+dish.checkedAt:'','confirm preparation; not a complete recipe or allergen statement'].filter(Boolean).join(' · ');
+}
 function renderFoodProgramQueryJump(){
   renderFoodProgramQueryStatus();
   const button=document.querySelector('#foodProgramQueryJump'),back=document.querySelector('#foodProgramQueryReturn'),target=foodProgramQueryProspect();
@@ -8558,8 +8574,9 @@ function renderFoodProgramQueryJump(){
   if(target){
     const count=target.count+' dish'+(target.count===1?'':'es'),standalone=target.standalone?' · '+target.standalone+' standalone brunch reference'+(target.standalone===1?'':'s'):'';
     const label=dishLookupServiceLabel(target.service);
-    const text=target.kind==='dish-price'?(target.reuse?'Return to recorded '+target.words+' price ↑':(getPublishedRegularDishRates(state.food.find(d=>d.id===target.exactId)).length?'Recorded regular prices':'No recorded regular price')+' · '+target.words+' · confirm current service'):
-      target.kind==='dish-detail'?(target.reuse?'Return to recorded '+target.words+' detail ↑':'Recorded '+target.words+' menu detail (1 dish) · confirm preparation'):
+    const exactDish=target.exactId?state.food.find(d=>d.id===target.exactId):null;
+    const text=target.kind==='dish-price'?(target.reuse?'Return to recorded '+target.words+' price ↑':exactDishPriceQuestionLabel(exactDish)):
+      target.kind==='dish-detail'?(target.reuse?'Return to recorded '+target.words+' detail ↑':exactDishDetailQuestionLabel(exactDish)):
       target.kind==='budget'?(target.reuse?'Return to regular food price lookup ↑':'Open regular food price search ('+count+standalone+')'):
       target.kind==='day-food'?(target.reuse?'Return to recorded '+target.day+' · '+label+' lookup ↑':'Recorded '+target.day+' · '+label+' menu ('+count+standalone+') · confirm current service'):
       (target.reuse?'Return to '+label+' food lookup ↑':'Browse '+label+' food menu ('+count+')');
