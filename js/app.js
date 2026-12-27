@@ -1501,7 +1501,7 @@ function handleClick(event) {
     if(actionTarget.isConnected)toggleLabelCheck();
   } else if (action === 'label-check-card') {
     const id=actionTarget.dataset.labelCheckId,card=actionTarget.closest('[data-card-id]');
-    if(searchTimer||studyRound||state.selectedId||state.strengthScope!=='label-check-needed'||!actionTarget.isConnected||
+    if(searchTimer||studyRound||state.selectedId||state.strengthScope!=='label-check-needed'||!actionTarget.isConnected||actionTarget.hidden||actionTarget.disabled||actionTarget.closest('[hidden],[inert],details:not([open])')||!renderedCardIds?.includes(id)||
        !elements.catalogDeck.contains(actionTarget)||card?.dataset.cardId!==id||actionTarget!==card.querySelector('[data-label-check-id]')||
        !getFiltered().some(entry=>entry.id===id&&needsLabelCheck(entry)))return;
     const focused=document.activeElement===actionTarget;

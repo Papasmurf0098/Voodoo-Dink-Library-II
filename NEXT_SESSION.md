@@ -34,7 +34,7 @@ Existing Strength / label evidence selector now has “Needs bottle / keg label 
 
 ## Candidate 824
 
-Direct Save/Remove to Label checks on the explicit 118-candidate list, using same private queue and storage preflight/merge logic as service brief. From already-filtered collection, open→save→close (3 actions) becomes one explicit card action; simulated workflow, no actual speed claim. Card stays in library, removing queue membership retains Saved and other groups. Stale click/pending search and capacity rejection protected; cross-tab membership updates exact controls; removing active group row focuses result count. Three new focused UTC tests pass; final broader storage/filter tests pending. No data/storage schema changes.
+Direct Save/Remove to Label checks on the explicit 118-candidate list, using same private queue and storage preflight/merge logic as service brief. From already-filtered collection, open→save→close (3 actions) becomes one explicit card action; simulated workflow, no actual speed claim. Card stays in library, removing queue membership retains Saved and other groups. Hidden/disabled/inert or nonrendered controls, stale click/pending search and capacity rejection protected; cross-tab membership updates exact controls; removing active group row focuses result count. Three new focused UTC tests pass; broader final NY108/108; final corrected hidden-action guard3/3 UTC; final broader UTC pending. No data/storage schema changes.
 
 ## Guardrails and next steps
 

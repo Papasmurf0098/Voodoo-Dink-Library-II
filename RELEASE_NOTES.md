@@ -2,7 +2,7 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
-**Candidate 824:** While reviewing the explicit Label checks filter, save/remove any one candidate directly on its card rather than opening and closing each profile (three actions to one). Reuses private saved-group recovery and preflight; no bulk save, no venue confirmation, removal keeps bookmark/other groups. Stale, capacity, cross-tab and disappearing-row focus tests3/3.
+**Candidate 824:** While reviewing the explicit Label checks filter, save/remove any one candidate directly on its card rather than opening and closing each profile (three actions to one). Reuses private saved-group recovery and preflight; no bulk save, no venue confirmation, removal keeps bookmark/other groups. Stale/hidden/disabled/inert/nonrendered control, capacity, cross-tab and disappearing-row focus tests3/3; broader NY108/108.
 
 **Candidate 823:** Numeric reference cards that still need expression/release confirmation now explain that only in the active Label check filter. Existing conflict and unknown-strength badges remain uncluttered; accessible cue disappears when clearing the filter even when the result IDs are identical.
 

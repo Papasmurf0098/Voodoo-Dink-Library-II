@@ -14,7 +14,7 @@ test('exact filtered list can add/remove one label check directly without openin
 });
 test('pending search or changed scope rejects stale card action and capacity preflight leaves bookmark untouched',async()=>{
  const ui=await mount(url);try{
-  const stale=ui.$(button);assert.ok(stale);const search=ui.$('#searchInput');search.value='Bud Light';search.dispatchEvent(new ui.win.Event('input',{bubbles:true}));stale.click();assert.equal(favoriteSet(ui).length,0);assert.equal(groupSet(ui).length,0);
+  const stale=ui.$(button);assert.ok(stale);stale.hidden=true;stale.click();assert.equal(groupSet(ui).length,0);assert.equal(favoriteSet(ui).length,0);stale.hidden=false;const search=ui.$('#searchInput');search.value='Bud Light';search.dispatchEvent(new ui.win.Event('input',{bubbles:true}));stale.click();assert.equal(favoriteSet(ui).length,0);assert.equal(groupSet(ui).length,0);
   await until(()=>ui.$('#resultCount').textContent==='1 profile');assert.equal(ui.$(button),null);stale.click();assert.equal(groupSet(ui).length,0);
  }finally{ui.close();}
  const full=Array.from({length:24},(_,i)=>({name:'Group '+i,ids:['bud-light']})),blocked=await mount(url,{storage:{[fav]:['bud-light'],[groups]:full}});try{
