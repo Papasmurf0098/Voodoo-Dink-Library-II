@@ -15,6 +15,10 @@ Verified live 954: [PR262](https://github.com/Papasmurf0098/Voodoo-Dink-Library-
 
 ## Resume the current batch
 
+## Candidate 962 — exact named drink ingredient or original build questions
+
+“What's in Black Magic Lemonade?” opens exact recorded ingredient references, distinct from “Original training build for Black Magic Lemonade” which lands on preserved original ingredient lines. No confirmed current recipe or allergen claim; unique listed identity and active filters required, unsupported/ambiguous/private scopes excluded. Back returns to exact question and action focus, stale mode rejected. RED→GREEN3/3; final cross-scope and archive guards 15/15 each zone. No data changes.
+
 ## Candidate 961 — exact named dish component questions open the recorded local detail
 
 “What's in Crabcake Benedict?” opens just the exact recorded dish detail and price context without changing the selected pairing dish, original query or filters. “What comes with Watermelon Salad?” explicitly narrows four component matches to one; can broaden locally then reopen exact detail. No redundant expand button when only one match; partial names, drink, allergy and special-preparation wording excluded. RED1→GREEN1; final related and archive guards 16/16 each zone. No data or recipe claim.
