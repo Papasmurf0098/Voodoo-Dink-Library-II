@@ -6,6 +6,7 @@
 | 892 browser follow-up | Actual CSS320×568 root32 reopened exact892, Kids13 and Brunch5; zero measured issues/effective short targets, Saved0. |
 | 892 verified release | 1,560/1,560 each NY22 and UTC24, 44 release hashes, Pages all3 successful, 135/135 exact public files. Desktop fixture retained cached prior revision; no live892 layout or physical-device verification. |
 | 885 verified release | 1,547/1,547 each NY22 and UTC24, 44 release hashes, 135/135 exact public files, Pages all 3 jobs successful. Live narrow fixture 320×568 root32, no overflow/effective short target, Saved0. No physical phone claim. |
+| 912 candidate | Explicit program group-price study roster uses stable source-scoped synthetic card IDs and a separate price checkpoint; six Happy Hour categories, six Daily Specials group entries, scoped subprograms; old exact product sessions preserved. RED2→GREEN2;21/21 each zone. |
 | 911 candidate | Explicit submit with zero genuine profiles lands at the source answer or counted action; actual drink focus retained. RED2→GREEN2; exact2/2 each zone. |
 | 910 candidate | Optional related exact cocktail roster from chart: eight Happy Hour or one Bourbon Bash named profile; no inferred section for unresolved programs, source query restored by Back. RED2→GREEN2;16/16 each zone. |
 | 909 candidate | Six exact Happy Hour beverage category rates, one canonical bar-only window, no unrelated food or product-price inference; existing dated chart reused. RED2→GREEN2; affected16/16 each zone. |

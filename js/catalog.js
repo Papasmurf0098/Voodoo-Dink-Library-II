@@ -109,6 +109,17 @@ export function relatedDrinkProgramSection(query){
   const text=normalizeText(query),group=Object.hasOwn(DAILY_DRINK_QUERY_GROUPS,text)?DAILY_DRINK_QUERY_GROUPS[text]:'';
   return group==='happy-hour'?'happy-hour':group==='monday'?'bourbon-bash-monday':'';
 }
+export const DRINK_PROGRAM_STUDY_SCOPES=Object.freeze(['all','monday','tuesday','brunch','flights','bucket','happy-hour']);
+export function drinkProgramStudyScope(query){
+  const text=normalizeText(query);
+  return Object.hasOwn(DAILY_DRINK_QUERY_GROUPS,text)?DAILY_DRINK_QUERY_GROUPS[text]:'';
+}
+export function getDrinkProgramStudyCards(query){
+  const group=drinkProgramStudyScope(query);
+  return group?getDailyDrinkSpecialRows(query).map(row=>({
+    id:'group-price:'+group+':'+normalizeText(row.label).replace(/ /g,'-'),name:row.label,groupRate:row
+  })):[];
+}
 export function getDailyDrinkSpecialRows(query){
   const text=normalizeText(query),group=Object.hasOwn(DAILY_DRINK_QUERY_GROUPS,text)?DAILY_DRINK_QUERY_GROUPS[text]:'';
   const r=DAILY_DRINK_GROUP_RATES,monday=[r.bourbons,r.oldFashioneds,r.blackMagic];
