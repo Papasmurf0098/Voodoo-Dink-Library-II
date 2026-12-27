@@ -69,11 +69,32 @@ export const DAILY_DRINK_GROUP_RATES=Object.freeze({
   bourbons:dailyGroupRate('All bourbons','Half off','Bourbon Bash Mondays; dine-in only. Confirm bottle eligibility.'),
   oldFashioneds:dailyGroupRate('Voodoo Old Fashioneds','$6','Bourbon Bash Mondays; dine-in only. Exact expression not specified.'),
   hurricanes:dailyGroupRate('Hurricanes','$6','Fat Tuesdays; dine-in only. Frozen version not specified.'),
+  blackMagic:dailyGroupRate('Black Magic Lemonades','$5','Bourbon Bash Mondays; dine-in only.'),
+  brunch:dailyGroupRate('Bottomless Mimosas or Endless Bloody Marys','$17.99 (unit not restated)','Daily Specials · Brunch Special; dine-in only, Sat–Sun open–3 PM. Regular Brunch Bottomless separately lists $18 per person and a 2-hour limit. Confirm the current price, unit and terms.'),
+  flights:dailyGroupRate('Monthly whiskey flight features','$35','Daily Specials · Whiskey Flights; dine-in listing. Flight contents, serving measures and specific weekday not specified.'),
+
 });
 export const BRUNCH_BUCKET_REFERENCE=Object.freeze({
   label:'High Noon buckets (5)',rate:'$20',scope:'Brunch Cocktails; Sat–Sun open–3 PM. Not bottomless. Included flavors not specified.',
   checkedAt:'2026-12-27',sourceUrl:'https://voodoobayou.com/menu/'
 });
+// Exact intent aliases only. A named drink, general whiskey flight query,
+// and ordinary currency search must never silently become a program lookup.
+const DAILY_DRINK_QUERY_GROUPS=Object.freeze({
+  'daily drink specials':'all','daily beverage specials':'all','daily cocktail specials':'all','drink specials':'all',
+  'bourbon bash':'monday','bourbon bash monday':'monday','bourbon bash mondays':'monday','bourbon bash drinks':'monday','monday drink specials':'monday',
+  'fat tuesday drinks':'tuesday','fat tuesdays drinks':'tuesday','fat tuesday cocktails':'tuesday','tuesday drink specials':'tuesday',
+  'brunch drink special':'brunch','brunch drink specials':'brunch','brunch daily drink special':'brunch',
+  'monthly whiskey flight':'flights','monthly whiskey flights':'flights','whiskey flight special':'flights',
+  'high noon bucket':'bucket','high noon buckets':'bucket','brunch high noon bucket':'bucket',
+});
+export function getDailyDrinkSpecialRows(query){
+  const text=normalizeText(query),group=Object.hasOwn(DAILY_DRINK_QUERY_GROUPS,text)?DAILY_DRINK_QUERY_GROUPS[text]:'';
+  const r=DAILY_DRINK_GROUP_RATES,monday=[r.bourbons,r.oldFashioneds,r.blackMagic];
+  return group==='all'?[...monday,r.hurricanes,r.brunch,r.flights]:
+    group==='monday'?monday:group==='tuesday'?[r.hurricanes]:group==='brunch'?[r.brunch]:
+    group==='flights'?[r.flights]:group==='bucket'?[BRUNCH_BUCKET_REFERENCE]:[];
+}
 const FEATURED_GROUP_RATE=Object.freeze({
   label:'Featured spirits',rate:HAPPY_HOUR_RATE_REFERENCE.rows[0][1],
   checkedAt:HAPPY_HOUR_RATE_REFERENCE.checkedAt,sourceUrl:HAPPY_HOUR_RATE_REFERENCE.sourceUrl,

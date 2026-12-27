@@ -6,6 +6,8 @@
 
 **Verified 885 (rounds 870–885):** Both full CI suites 1,547/1,547, deployed and all 135 public files exactly verified; actual desktop narrow and doubled-text fixture passed. 184/184 eligible matching published numeric references, 122 label-check cases; exact prices and private recovery, no venue bottle confirmation. [Release PR](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/252).
 
+**Candidate 905:** Search daily drink specials, Fat Tuesday drinks, Bourbon Bash drinks, Brunch drink special, monthly whiskey flights or High Noon buckets for the separate exact menu program reference without changing actual drink results or asserting a product price.
+
 **Candidate 904:** High Noon shows the separately listed five-item Brunch bucket, its $20 group rate and not-bottomless qualification, without treating Black Cherry as a confirmed included flavor or changing the regular single listing.
 
 **Candidate 903:** Ten ambiguous promotion profiles now show the independently dated group rate beside the existing expression caveat, without asserting exact bottle, cocktail version or product price.

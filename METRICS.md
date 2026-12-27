@@ -4,6 +4,7 @@
 |---|---|
 | 892 verified release | 1,560/1,560 each NY22 and UTC24, 44 release hashes, Pages all3 successful, 135/135 exact public files. Desktop fixture retained cached prior revision; no live892 layout or physical-device verification. |
 | 885 verified release | 1,547/1,547 each NY22 and UTC24, 44 release hashes, 135/135 exact public files, Pages all 3 jobs successful. Live narrow fixture 320×568 root32, no overflow/effective short target, Saved0. No physical phone claim. |
+| 905 candidate | Explicit service query surfaces six source-scoped daily beverage rates or one named bucket, without extra tap, preserving regular drink result corpus and hiding stale panel during debounce. RED3→GREEN3; 23/23 each zone. |
 | 904 candidate | One exact brand/package group reference: High Noon bucket five/$20, not bottomless; $7 exact Black Cherry single price retained and no Brunch membership. RED2→GREEN2; 12/12 each zone. |
 | 903 candidate | Ten group-context profile references: three Old Fashioned, one Hurricane, six featured spirit brand references; exact group prices and dates only, no new membership or regular price hits. RED2→GREEN2, UTC19+2/21 and NY21/21. |
 | 902 candidate | Two separately scoped additional dessert scoop ordering recall cards with stable IDs and source fingerprint; ordinary Dessert base study retained, notes hidden, no stored answer. RED2→GREEN2; affected21/21 each zone. |
