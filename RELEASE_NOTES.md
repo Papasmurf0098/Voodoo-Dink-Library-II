@@ -10,6 +10,8 @@
 
 **Verified 1030:** 1,926 tests per zone; 302 exact public paths, fresh cache 25 originals verified; price comparison and direct budget pairings. [PR275](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/275).
 
+**Candidate 1038:** One-tap ordinary profile price preview keeps units and distinct placements; no redundant active price lookup.
+
 **Candidate 1037:** Add direct recorded-menu-price navigation in existing profile section chooser when a regular rate exists.
 
 **Candidate 1036:** Explicit counted single-group recovery from a zero exact ingredient/tasting conjunction, with exact Back.

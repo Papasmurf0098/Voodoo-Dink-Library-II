@@ -35,6 +35,10 @@ Earlier verification: [1030 recovery archive](NEXT_SESSION_HISTORY_through-1030.
 
 ## Resume the current batch
 
+## Candidate 1038 — profile price quick look.
+
+Normal priced profile shows single recorded rate with unit/heading/window or count-only multiple placements near overview, one tap to existing source. Unknown/active exact price lookup/study omit; no ranking across multiple. RED3→GREEN3.
+
 ## Candidate 1037 — recorded price in profile section chooser.
 
 Priced cocktails, brunch and noncocktails jump/focus on existing exact menu price evidence; no duplicate data or inferred promotion-only price. Unpriced profiles have no new jump. RED2→GREEN3.

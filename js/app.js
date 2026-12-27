@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1037;
+const APP_REVISION = 1038;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -5759,7 +5759,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
         </div>
       </section>
 
-      ${profilePriceLookupMarkup(entry)}
+      ${profilePriceLookupMarkup(entry)||profileRegularPriceShortcutMarkup(entry)}
       <section class="profile-facts">
         ${factMarkup('Producer', entry.producer,'profileProducerFact')}
         ${factMarkup('Origin', entry.origin?.display,'profileOriginFact')}
@@ -8187,6 +8187,18 @@ function toggleLabelCheck(id=state.selectedId){
 }
 // Keep the price answer near the title only when an explicit current
 // library price query matches this exact named regular menu placement.
+// A normal profile can answer a simple price question without making the
+// user scroll through the service brief. Multiple placements remain separate;
+// the explicit budget/named-price lookup is already the better direct answer.
+function profileRegularPriceShortcutMarkup(entry){
+  if(studyRound||activeRegularDrinkPriceQuery())return '';
+  const rates=getPublishedRegularDrinkPriceRates(entry);
+  if(!rates.length)return '';
+  const target=entry.family==='Cocktail'?'profileMenuSections':'profileRegularMenuPrice';
+  const rate=rates.length===1?rates[0]:null,scope=rate?comparableRegularRate(rate):null;
+  const markup=scope?escapeHtml(rate.heading==='Whiskey flights'?'Recorded flight total':'Recorded regular menu price')+' · <strong>'+escapeHtml(rate.rate)+'</strong>'+escapeHtml((scope.unit?'':' (unit not stated)')+' · '+(rate.section==='brunch'?'Brunch · ':'')+rate.heading+(rate.window?' · '+rate.window:'')+' · confirm current price/unit/service ↓'):escapeHtml(rates.length+' recorded regular menu placement'+(rates.length===1?'':'s')+' · read separate price reference'+(rates.length===1?'':'s')+' ↓');
+  return `<button type="button" id="profilePriceShortcut" class="text-button direct-answer profile-price-lookup" data-profile-section="${target}" aria-controls="${target}">${markup}</button>`;
+}
 function profilePriceLookupMarkup(entry){
   const query=activeRegularDrinkPriceQuery();
   const named=!state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly&&state.scope==='all'&&exactListedDrinkName(namedPriceQuestionSubject(state.query))?.id===entry.id;
