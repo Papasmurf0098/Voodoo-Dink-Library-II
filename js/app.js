@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1210;
+const APP_REVISION = 1211;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -667,6 +667,7 @@ function renderShell() {
                 <p id="tableSeparateSearchCount" class="table-pairing-note" role="status" aria-atomic="true"></p>
                 <button type="button" class="text-button table-separate-more" data-action="table-separate-search-clear" hidden disabled>Clear name search</button>
               </div>
+              <p id="tableSeparateRegularPriceScope" class="program-price-scope" hidden></p>
               <div id="tableSeparateOptions"></div>
             </details>
             <button id="tablePairingResultsJump" type="button" class="text-button table-pairing-results-action" data-action="table-pairing-results-jump" aria-controls="tablePairingResultsNavigation" hidden disabled>Shared profiles</button>
@@ -1972,8 +1973,9 @@ function handleClick(event) {
        state.foodUnavailable||state.pendingDish||!scope||toggle.dataset.scanScope!==scope||
        toggle.closest('[hidden],[inert],details:not([open])')||tablePairing?.primary!==state.dish||!tablePairing.second||!tablePairing.open||
        toggle.dataset.pair!==tablePairing.primary+'|'+tablePairing.second)return;
-    const current=getFiltered().filter(entry=>hasExactTablePairing(entry,tablePairing.primary,tablePairing.second));
-    if(!current.some(entry=>scopedRegularPrice(entry,scope)))return;
+    const current=getFiltered().filter(entry=>hasExactTablePairing(entry,tablePairing.primary,tablePairing.second)).map(entry=>({entry}));
+    const scan=tableRegularPriceProspect(current,scope);
+    if(!scan.count||toggle.dataset.scanKind!==scan.kind||toggle.dataset.scanPreview!==scan.previewKey)return;
     regularPriceScanScope=regularPriceScanScope===scope?'':scope;
     renderLibrary();
   } else if (action === 'toggle-regular-price-scan') {
@@ -5410,6 +5412,7 @@ function clearSeparateTableOptions(){
   search.hidden=true;field.disabled=true;field.value='';clear.hidden=true;clear.disabled=true;
   document.querySelector('#tableSeparateSearchCount').textContent='';
   renderedSeparateOptionsMarkup='';
+  renderProgramPriceScope('tableSeparateRegularPriceScope',null,false);
   if(content.innerHTML)content.replaceChildren();
 }
 function exactMenuNonalcoholicScope(){
@@ -5522,7 +5525,7 @@ function updateSeparateTableNameSearch(value){
   if(!prospect?.canSearch)return false;
   const query=value.slice(0,80);
   if(query!==prospect.query){tablePairing.separateSearch={key:prospect.key,query};delete tablePairing.separatePreview;}
-  renderSeparateTableOptions(...prospect.dishes,false);syncUrl();return true;
+  renderSeparateTableOptions(...prospect.dishes,false);renderTablePriceToggle([]);syncUrl();return true;
 }
 function separateTableGuidance(entry,pair,selection){
   if(selection.legacy)return pairingGuidance(entry,pair);
@@ -5576,7 +5579,16 @@ function renderSeparateTableOptions(primary,second,hasShared){
     (state.menuSection?' Menu section: '+BEVERAGE_MENU_SECTIONS[state.menuSection]+'.':'')+
     (groups.some(rows=>rows.length>SEPARATE_TABLE_PREVIEW)?' More alphabetically; filters stay. Swap dishes to browse the full selection.':'');
   if(scope.textContent!==text)scope.textContent=text;
-  const priceMarkup=entry=>separateTableRegularLabels(entry,selection,{includeDate:true}).map(label=>'<small class="table-separate-price">'+escapeHtml(label)+'</small>').join('');
+  const scanScope=regularPriceScanKey(),scanActive=!selection.budget&&scanScope&&regularPriceScanScope===scanScope&&!studyRound;
+  const scanRates=scanActive?shown.flatMap(rows=>rows.map(({entry})=>scopedRegularPrice(entry,scanScope)).filter(Boolean)):[];
+  renderProgramPriceScope('tableSeparateRegularPriceScope',regularPriceScopeReference(scanRates,scanScope),false);
+  const priceMarkup=entry=>{
+    if(selection.budget)return separateTableRegularLabels(entry,selection,{includeDate:true}).map(label=>'<small class="table-separate-price">'+escapeHtml(label)+'</small>').join('');
+    if(!scanActive)return '';
+    const rate=scopedRegularPrice(entry,scanScope);
+    if(!rate)return '';
+    return (rate.brunchPrices||[rate]).map(row=>'<small class="table-separate-price table-separate-scan-price">'+escapeHtml(row.rate+' · '+(row.heading||BEVERAGE_MENU_SECTIONS[row.section]||scanScope.slice(7))+(rate.brunchPrices?'':' regular'))+'</small>').join('');
+  };
   const moreMarkup=(dish,index)=>{
     const count=shown[index].length,total=filtered[index].length;
     return count<total?'<button type="button" class="text-button table-separate-more" data-action="table-separate-more" data-dish="'+escapeAttribute(dish.id)+'" data-shown="'+count+'" data-total="'+total+'" data-scope-key="'+escapeAttribute(previewKey)+'" aria-controls="tableSeparateOptions">Show '+Math.min(SEPARATE_TABLE_PREVIEW,total-count)+' more · '+escapeHtml(dish.name)+'</button>':'';
@@ -5729,18 +5741,32 @@ function navigatePairingReasons(control,forward){
 }
 // Keep the shared price switch and global switch in the same transient scope.
 // Only expose this switch for exact reviewed shared matches with priced records.
+function tableRegularPriceProspect(matches,scope){
+  const empty={kind:'shared',previewKey:'',count:0};
+  if(!scope||studyRound||searchTimer||searchComposing||activeRegularDrinkPriceQuery()||!tablePairing?.second||!tablePairing.open||state.foodUnavailable||state.pendingDish)return empty;
+  if(matches.length)return {...empty,count:matches.filter(({entry})=>scopedRegularPrice(entry,scope)).length};
+  const separate=document.querySelector('#tablePairingSeparateNonalcoholic');
+  if(separate.hidden)return empty;
+  const prospect=separateTableProspect(tablePairing.primary,tablePairing.second);
+  if(!prospect||prospect.selection.budget)return empty;
+  return {kind:'separate',previewKey:prospect.previewKey,count:prospect.filtered.flat().filter(({entry})=>scopedRegularPrice(entry,scope)).length};
+}
 function renderTablePriceToggle(matches){
   const button=document.querySelector('#tableRegularPriceToggle'),scope=regularPriceScanKey();
-  const count=scope&&!studyRound&&!activeRegularDrinkPriceQuery()?matches.filter(({entry})=>scopedRegularPrice(entry,scope)).length:0;
-  const available=Boolean(count&&tablePairing?.second&&tablePairing.open&&!state.foodUnavailable&&!state.pendingDish);
-  if(!available&&document.activeElement===button)elements.resultCount.focus({preventScroll:true});
+  const scan=tableRegularPriceProspect(matches,scope),available=Boolean(scan.count),hadFocus=document.activeElement===button;
+  if(!available&&hadFocus)elements.resultCount.focus({preventScroll:true});
+  const anchor=document.querySelector(scan.kind==='separate'?'#tablePairingSeparateNonalcoholic':'#tableDrinkProgramPriceScope');
+  if(button.nextElementSibling!==anchor)anchor.before(button);
   button.hidden=!available;button.disabled=!available;
   button.dataset.scanScope=available?scope:'';
   button.dataset.pair=available?tablePairing.primary+'|'+tablePairing.second:'';
+  button.dataset.scanKind=scan.kind;button.dataset.scanPreview=scan.previewKey;
+  button.setAttribute('aria-controls',scan.kind==='separate'?'tableSeparateOptions':'tablePairingResults');
   const active=available&&regularPriceScanScope===scope;
   button.setAttribute('aria-pressed',String(active));
-  const label=(active?'Hide':'Show')+(scope==='section:brunch'?' brunch prices':' regular prices')+(available?' ('+count+' shared)':'');
+  const label=(active?'Hide':'Show')+(scope==='section:brunch'?' brunch prices':' regular prices')+(available?' ('+scan.count+' '+scan.kind+')':'');
   if(button.textContent!==label)button.textContent=label;
+  if(available&&hadFocus&&document.activeElement!==button)button.focus({preventScroll:true});
 }
 // Decorate existing card nodes rather than rebuilding them when the user
 // changes price visibility. Scope notices describe just the rendered rates.
