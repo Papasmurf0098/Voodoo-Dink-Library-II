@@ -5988,7 +5988,7 @@ function compareMarkup(entry, related) {
     <summary>Compare with another drink ${icon('chevron-down')}</summary>
     <p class="comparison-hint">Compare the documented tasting and strength references, not measured venue pours.</p>
     <label for="compareSearch">Find by name, producer, price or reference strength</label>
-    <input type="search" class="select-control comparison-search" id="compareSearch" maxlength="240" placeholder="Name, under $15, or 90 proof" autocomplete="off" />
+    <input type="search" class="select-control comparison-search" id="compareSearch" maxlength="240" placeholder="Name, under $15, or 90–100 proof" autocomplete="off" />
     <button type="button" class="text-button compare-dish-scope" data-action="compare-dish-scope" aria-pressed="false" aria-controls="compareResults"${context.dish&&context.entries.length?'':' hidden'}>${escapeHtml(comparisonDishScopeLabel(context.dish,context.entries.length))}</button>
     <button type="button" class="text-button compare-reference-scope" data-action="compare-reference-scope" aria-pressed="false" aria-controls="compareResults"${stage&&referenceCandidates.length?'':' hidden'}>${escapeHtml(stage?stage+' ('+referenceCandidates.length+')':'Additional references')}</button>
     <button type="button" class="text-button compare-library-scope" data-action="compare-library-scope" aria-pressed="false" aria-controls="compareResults"${libraryCandidates.length?'':' hidden'}>Library matches (${libraryCandidates.length})</button>
