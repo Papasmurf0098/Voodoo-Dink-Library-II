@@ -64,6 +64,10 @@ Main c8c4735e7451b1456055a5d0f51912e637176c75; CI 2083/2083 each zone,44 hashes;
 
 Main a17d8939de3f2f86baf4f19217e3a79a14e74395; CI 2096 per zone,44 hashes; Pages 380 paths (one transient 503 retried exactly). Chrome exact independent finish recovery, paired original marks and reciprocal source jumps. Rapid nested source reload before focus lost marks and open state; 1105 fixes this.
 
+## Candidate 1109 — explicit named Study searches hide answers.
+
+Study finish / independent stage / original field / pairings / prices of two exact drinks resolves the same bounded named selection as comparison, focuses its existing study action on submit and hides answers until the user explicitly starts and reveals. Ineligible and filtered pairs never start automatically; Compare previews remain unchanged.
+
 ## Candidate 1108 — named shared regular price practice.
 
 Two exact listed drinks, one uniquely comparable printed placement only; preserve all filters and separate broad/program price rounds. Shared placement and unit qualification, exact rates and dated source; inspect same source, reload and return to the identical card. No mixed unit, fuzzy, absent or multi-shared inference.

@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1108;
+const APP_REVISION = 1109;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -802,7 +802,7 @@ function renderShell() {
           <details id="searchQuestionHelp" class="search-question-help" hidden>
             <summary class="text-button">Search question examples</summary>
             <nav class="search-question-topic-nav" aria-label="Jump to question examples">${SEARCH_QUESTION_GROUPS.map((group,index)=>`<button type="button" class="text-button" data-action="search-question-group" data-group="${index}" aria-controls="searchQuestionGroup${index}Title">${escapeHtml(group.label)}</button>`).join('')}</nav>
-            <p>Examples use exact names and keep filters. Component checks show recorded wording, not allergen verification. Choose whether to open the reference.</p>
+            <p>Examples use exact names and keep filters. Component checks show recorded wording, not allergen verification. For two named drinks, replace Compare with Study for supported stages, fields or pairings; use Study prices of X and Y for one shared regular placement. Study wording hides answers until Reveal.</p>
             ${SEARCH_QUESTION_GROUPS.map((group,index)=>`<section class="search-question-group" aria-label="${escapeAttribute(group.label)}"><h3 id="searchQuestionGroup${index}Title" tabindex="-1">${escapeHtml(group.label)}</h3>${searchQuestionGroupContent(group,index)}</section>`).join('')}
             <button type="button" class="text-button search-question-close" data-action="search-question-close">Close examples ↑</button>
           </details>
@@ -3197,6 +3197,11 @@ function renderActiveFilters() {
 // Explicit submission can land on a source-only answer or a counted section
 // action. Typing and ordinary result navigation retain the existing focus.
 function focusSubmittedSearch(){
+  const practice=namedPracticeMode(exactNamedDrinkComparison(state.query));
+  const practiceButton=practice&&availableStudySelections[practice]?.count===2?document.querySelector('[data-action="'+STUDY_CONTROLS[practice][0]+'"]'):null;
+  if(practiceButton&&!practiceButton.hidden&&!practiceButton.disabled&&!studyRound&&!state.selectedId){
+    practiceButton.focus({preventScroll:true});practiceButton.scrollIntoView?.({block:'start',behavior:'instant'});return;
+  }
   const chart=document.querySelector('#dailyDrinkReference'),jump=document.querySelector('#menuSectionQueryJump'),food=document.querySelector('#foodProgramQueryJump'),day=document.querySelector('#venueDayQueryJump'),pair=document.querySelector('#pairingQuestionJump'),recipe=document.querySelector('#drinkQuestionJump'),recovery=document.querySelector('#drinkQuestionFilterRecovery'),multi=document.querySelector('#drinkQuestionMultiRecovery'),style=document.querySelector('#styleQuestionJump'),ingredient=document.querySelector('#ingredientQuestionJump'),tasting=document.querySelector('#tastingQuestionJump');
   if(renderedCardIds?.length===0){
     const target=!chart.hidden?document.querySelector('#dailyDrinkReferenceTitle'):!day.hidden&&!day.disabled?day:!jump.hidden&&!jump.disabled?jump:!recipe.hidden&&!recipe.disabled?recipe:!pair.hidden&&!pair.disabled?pair:!food.hidden&&!food.disabled?food:!recovery.hidden&&!recovery.disabled?recovery:!multi.hidden&&!multi.disabled?multi:!style.hidden&&!style.disabled?style:!ingredient.hidden&&!ingredient.disabled?ingredient:!tasting.hidden&&!tasting.disabled?tasting:null;
@@ -8916,7 +8921,7 @@ function exactListedDrinkName(name){
   return resolveExactListedDrink(state.entries,name);
 }
 function exactNamedDishPairingComparison(query,menuPending=false){
-  const text=normalizeText(query),explicit=/^compare pairings for (.+)$/.exec(text),spoken=/^(?:how do |do (?:both )?)(.+)$/.exec(text);
+  const text=normalizeText(query).replace(/^study pairings for /,'compare pairings for '),explicit=/^compare pairings for (.+)$/.exec(text),spoken=/^(?:how do |do (?:both )?)(.+)$/.exec(text);
   const words=explicit?.[1]||spoken?.[1];if(!words)return null;
   const matches=new Map();
   // Parse every possible delimiter, accepting only a single full named
@@ -8957,7 +8962,34 @@ const readExactNamedPair=createExactPairProspectCache();
 function exactNamedDrinkComparison(query){
   return readExactNamedPair(state.entries,state.food,state.foodUnavailable,query,()=>computeExactNamedDrinkComparison(query));
 }
+function namedPracticeMode(pair){
+  if(!pair?.practice)return '';
+  if(primaryCompareStage(pair.unit))return 'tasting';
+  if(independentCompareStage(pair.unit))return 'reference';
+  if(originalCompareField(pair.unit))return 'build-field';
+  if(pair.unit==='pairing-compare')return 'pairing';
+  if(pair.unit==='price-compare')return 'price';
+  return '';
+}
 function computeExactNamedDrinkComparison(query){
+  const studyText=normalizeText(query);
+  if(studyText.startsWith('study ')){
+    // Explicit study wording reuses the exact comparison identity grammar.
+    // Only supported two-card corpora are admitted; do not widen fuzzy
+    // input or reinterpret a general query as an automatic practice round.
+    const prices=/^study (?:the )?(?:regular )?prices (?:of|for) (.+)$/.exec(studyText);
+    if(prices){
+      const pairs=new Map(),words=prices[1];
+      for(const split of words.matchAll(/ (?:and|or|vs|versus) /g)){
+        const entry=exactListedDrinkName(words.slice(0,split.index)),second=exactListedDrinkName(words.slice(split.index+split[0].length));
+        if(entry&&second&&entry.id!==second.id)pairs.set(entry.id+'|'+second.id,{entry,second,mode:'compare',unit:'price-compare',direction:'lower',practice:true});
+      }
+      return pairs.size===1?[...pairs.values()][0]:null;
+    }
+    const pair=computeExactNamedDrinkComparison('compare '+studyText.slice(6));
+    const marked=pair&&{...pair,practice:true};
+    return namedPracticeMode(marked)?marked:null;
+  }
   const namedDish=exactNamedDishPairingComparison(query);if(namedDish)return namedDish;
   if(/^do /.test(normalizeText(query)))return exactNamedComponentComparison(query);
   const text=normalizeText(query),numeric=/^which has (?:the )?(higher|lower) (abv|proof) (.+)$/.exec(text),cost=/^which (is cheaper|is more expensive|has (?:the )?(?:higher|lower) regular price) (.+)$/.exec(text);
@@ -9499,6 +9531,11 @@ function renderDrinkQuestion(){
   if(notice.textContent!==message)notice.textContent=message;notice.hidden=!message;
   if(!target&&button===document.activeElement)elements.resultCount.focus({preventScroll:true});
   button.hidden=!target;button.disabled=!target;button.dataset.drink=target?.entry.id||'';button.dataset.mode=target?.mode||'';button.dataset.unit=target?.unit||'';button.dataset.second=target?.second?.id||'';button.dataset.dish=target?.dish?.id||'';button.dataset.componentWords=target?.componentWords||'';
+  if(target?.practice){
+    const mode=namedPracticeMode(target),ready=mode&&namedStudyInspectionPool(mode).length===2;
+    const label=(ready?'Answers hidden until you choose to study and reveal.':'No eligible two-card round in this scope.')+' · '+target.entry.name+' and '+target.second.name+' · Open references instead';
+    renderDirectAnswer(button,label,true);return;
+  }
   if(target){
     const facts={identity:'Recorded identity',origin:'Recorded origin',producer:'Recorded producer'};
     const comparison=target.mode==='compare'?(target.unit==='pairing-compare'?exactDishPairingComparisonAnswer(target.entry,target.second,target.dish):target.unit==='ingredient-compare'?exactRecordedIngredientComparisonAnswer(target.entry,target.second):target.unit==='component-compare'?exactComponentComparisonAnswer(target.entry,target.second,target.componentWords):isOriginalComparison(target.unit)?exactBuildComparisonAnswer(target.entry,target.second,originalCompareField(target.unit)):target.unit==='tasting-compare'?exactTastingComparisonAnswer(target.entry,target.second):primaryCompareStage(target.unit)?exactTastingStageComparisonAnswer(target.entry,target.second,primaryCompareStage(target.unit)):independentCompareStage(target.unit)?exactIndependentComparisonAnswer(target.entry,target.second,independentCompareStage(target.unit)):target.unit==='price-compare'?exactPriceComparisonAnswer(target.entry,target.second,target.direction):['abv-compare','proof-compare'].includes(target.unit)?exactNumericComparisonAnswer(target.entry,target.second,target.unit,target.direction):null):null;
