@@ -39,7 +39,7 @@ import {
   getCategories,
   getRelated,
   relatedReasons,
-  normalizeText,
+  normalizeText, resolveExactListedDrink,
   sortCatalog,
 } from './catalog.js';
 import {
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 974;
+const APP_REVISION = 975;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -8123,9 +8123,7 @@ function namedPriceQuestionSubject(query){
   return /^(?:how much is|(?:what is the )?price of) (.+)$/.exec(normalizeText(query))?.[1]||/^what does (.+) cost$/.exec(normalizeText(query))?.[1]||'';
 }
 function exactListedDrinkName(name){
-  if(!name)return null;
-  const matches=state.entries.filter(entry=>!entry.duplicateOf&&entry.menu?.status==='listed'&&[entry.name,...(entry.aliases||[])].some(value=>normalizeText(value)===name));
-  return matches.length===1?matches[0]:null;
+  return resolveExactListedDrink(state.entries,name);
 }
 function exactNamedDrinkComparison(query){
   const text=normalizeText(query),explicit=text.startsWith('compare '),words=explicit?text.slice(8):text;

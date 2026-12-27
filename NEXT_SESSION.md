@@ -16,6 +16,7 @@ Verified live 965: [PR264](https://github.com/Papasmurf0098/Voodoo-Dink-Library-
 Earlier 959,954,947 and 939 actual verification is retained in the [965 recovery archive](NEXT_SESSION_HISTORY_through-965.md) and earlier exact [959 archive](NEXT_SESSION_HISTORY_through-959.md).
 
 ## Resume the current batch
+## Candidate 975 — cached exact identity lookup, ambiguity unchanged.
 
 ## Candidate 974 — grouped examples include exact table and drink/dish questions
 
