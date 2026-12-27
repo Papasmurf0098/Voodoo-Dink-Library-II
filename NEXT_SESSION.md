@@ -64,6 +64,10 @@ Main c8c4735e7451b1456055a5d0f51912e637176c75; CI 2083/2083 each zone,44 hashes;
 
 Main a17d8939de3f2f86baf4f19217e3a79a14e74395; CI 2096 per zone,44 hashes; Pages 380 paths (one transient 503 retried exactly). Chrome exact independent finish recovery, paired original marks and reciprocal source jumps. Rapid nested source reload before focus lost marks and open state; 1105 fixes this.
 
+## Candidate 1108 — named shared regular price practice.
+
+Two exact listed drinks, one uniquely comparable printed placement only; preserve all filters and separate broad/program price rounds. Shared placement and unit qualification, exact rates and dated source; inspect same source, reload and return to the identical card. No mixed unit, fuzzy, absent or multi-shared inference.
+
 ## Candidate 1107 — archive verified 1102 and make the active guide current.
 
 Five exact verified main documents + manifest; keep every historic link/anchor and current candidates. The active guide now describes 1102 and named study modes.

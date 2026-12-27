@@ -38,6 +38,8 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1102:** 2,096 tests per zone,380 exact published paths; independent named practice and precise source wording jumps. [PR289](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/289).
 
+**Candidate 1108:** Practice two exact published prices for one shared regular menu placement, with printed unit qualification and direct source inspection.
+
 **Candidate 1107:** Exact verified1102 archive and a current, concise guide.
 
 **Candidate 1106:** Exact named two-drink dish comparisons support reviewed pairing recall and direct inspection of the requested dish; broader pairing rounds remain separate.
