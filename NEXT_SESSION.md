@@ -68,6 +68,8 @@ Main 224954e3f5ad80df0694690a17e4d9394438c23b; 2,232 per zone, 417 paths; five s
 ## Verified 1146 (PR297)
 Main 353df16a840f5bcaed8b037f5ef8632f9ebd0640; 2,258/2,258 dual CI/local NY, 424 exact paths. Five partial-name QA scenes 320×568/root32, seven choices center hit, zero issues; exact Weller and Black Magic Back focus. [Exact archive](NEXT_SESSION_HISTORY_through-1146.md).
 
+## Candidate 1162 — partial dish in scoped recommendation; preserve exact family/category, raw budget, and two-step return.
+
 ## Candidate 1161 — exact drink(s) plus a short listed dish offer explicit food-only choice; editorial scope retained.
 
 ## Candidate 1160 — two unresolved comparison names require sequential exact choices; retain direction, stage and filters.

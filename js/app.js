@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1161;
+const APP_REVISION = 1162;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -10085,6 +10085,18 @@ function menuItemNameIntent(query){
     words:pair.dishWords,foodOnly:true,label:'Choose an exact dish · '+pair.entry.name+' and '+pair.second.name+' · separate editorial pairings, not a ranking.',
     question:name=>'Compare pairings for '+pair.entry.name+' and '+pair.second.name+' with '+name+'?'
   };
+  // An explicit recommendation request can retain a family/category or an
+  // exact raw price condition while the diner names only part of one dish.
+  const pairing=pairingQuestionIntent(query);
+  if(pairing&&!resolveNamedPairingQuestion(query)){
+    const {words,family,category,budget=''}=pairing,blocked=Boolean(family&&state.family!=='All'&&state.family!==family||
+      category&&state.category!=='All'&&state.category!==category||family&&!category&&state.family==='All'&&state.category!=='All');
+    if(!blocked){
+      const scope=category||family||'drinks';
+      return {words,foodOnly:true,label:'Choose an exact dish · '+scope+(budget?' '+budget:'')+' · reviewed editorial pairings only.',
+        question:name=>(budget?'Which '+scope+' '+budget+' pair with ':family||category?'Which '+scope+' pair with ':'What drinks pair with ')+name+'?'};
+    }
+  }
   const price=namedPriceQuestionSubject(query);
   if(price)return {words:price,label:'Choose an exact menu item · food and drink prices stay separate; confirm current price.',question:name=>'How much is '+name+'?'};
   const mention=namedComponentQuestionIntent(query);

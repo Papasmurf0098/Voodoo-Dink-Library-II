@@ -1,0 +1,14 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {mount,until} from './app-fixture.mjs';
+const route=(q,scope='')=>'?q='+encodeURIComponent(q)+scope,group='#menuPriceNameChoices',answer='#pairingQuestionJump',back='#nameChoiceReturn',buttons=u=>[...u.$(group).querySelectorAll('button')];
+test('partial dish in a regular beverage-budget question keeps exact price condition and family through explicit choice and return',async()=>{
+ const u=await mount(route('Which beers under $8 pair with oysters?','&family=Beer'));
+ try{const origin=u.win.location.href;assert.equal(u.$(group).hidden,false);assert.match(u.$(group).textContent,/exact dish.*Beer.*under \$8/i);assert.equal(u.$(answer).hidden,true);
+ const b=buttons(u).find(b=>b.textContent==='Food · Frenchmen Fried Oysters');assert.ok(b);b.click();assert.equal(u.$(answer).hidden,false);assert.equal(u.$(answer).dataset.dish,'frenchmen-fried-oysters');assert.equal(u.$(answer).dataset.family,'Beer');assert.equal(u.$(answer).dataset.budget,'under $8');assert.match(u.$(answer).textContent,/2 reviewed Beer pairings.*under \$8.*Stella Artois.*\$7 each.*Michelob ULTRA.*\$7 each/i);assert.equal(u.$('#dishSelect').value,'');assert.equal(u.$(back).hidden,false);
+ u.click(answer);assert.equal(u.$('#dishSelect').value,'frenchmen-fried-oysters');assert.equal(u.$('#searchInput').value,'under $8');u.click('#pairingQuestionReturn');await until(()=>u.$(back).hidden===false);u.click(back);await until(()=>u.win.location.href===origin);await until(()=>u.win.document.activeElement.textContent==='Food · Frenchmen Fried Oysters');}finally{u.close();}
+});
+test('partial dish in generic and exact-category pairing searches retains context and never selects a drink',async()=>{
+ for(const [q,f,c] of [['What pairs with roasted chicken?','',''],['Which Rye whiskey pair with roasted chicken?','Whiskey','Rye whiskey']]){const u=await mount(route(q));try{assert.equal(u.$(group).hidden,false);assert.deepEqual(buttons(u).map(b=>b.textContent),['Food · Brick Oven Roasted Chicken']);buttons(u)[0].click();assert.equal(u.$(answer).dataset.dish,'roast-chicken');assert.equal(u.$(answer).dataset.family,f);assert.equal(u.$(answer).dataset.pairingCategory,c);assert.equal(u.$('#profileLayer').classList.contains('is-open'),false);}finally{u.close();}}
+});
+test('not guessed: two exact dishes, malformed budget, mismatched scope, unclear category, private or non-matching partial dish',async()=>{
+ for(const [q,s] of [['What pairs with Raw Oysters and Chicken and Waffles?',''],['Which beers under $x pair with oysters?',''],['Which beers under $8 pair with oysters?','&family=Wine'],['Which rare beverages pair with oysters?',''],['What pairs with roasted chicken?','&scope=favorites'],['What pairs with oysters and invented dish?','']]){const u=await mount(route(q,s));try{assert.equal(u.$(group).hidden,true,q);}finally{u.close();}}
+});
