@@ -38,6 +38,8 @@
 
 **Published candidates 982–987:** exact prior details in [987 release archive](RELEASE_NOTES_HISTORY_through-987.md).
 
+**Candidate 1011:** Recheck all optional original PDFs in the controlling cache after saving; report eviction, edition changes, and separate core status.
+
 **Candidate 1010:** Optional one-action original PDF pack after current offline check, with size disclosure and stop/retry.
 
 **Candidate 1009:** Service strength brief shows stored proof and jumps directly to exact source with origin-safe return.

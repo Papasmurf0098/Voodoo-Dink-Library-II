@@ -25,6 +25,10 @@ Earlier verification: [999 recovery archive](NEXT_SESSION_HISTORY_through-999.md
 
 ## Resume the current batch
 
+## Candidate 1011 — verify optional PDF pack as a complete current cache.
+
+Final no-fetch aggregate check after 25 per-file readbacks catches silent eviction (24/25), stale release ID, canceled final check and degraded core/menu; no stale completeness claim. Retry partial packs, repair core separately. RED2→GREEN3 additional cases;32/32 both zones.
+
 ## Candidate 1010 — optional complete original-sheet offline pack.
 
 Current verified core/menu cache check reveals explicit up to14 MB action only if originals missing. Existing worker path guard/byte validation/readback reused sequentially for 25 originals, no install prefetch; stop on failure/cancel/controller change. Pack controls/status wrap and 44px target. Actual PDFs13,528,093 bytes. RED2→GREEN3;29/29 both including cache tests. Aggregate completion recheck next.

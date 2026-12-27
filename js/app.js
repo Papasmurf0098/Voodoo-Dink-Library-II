@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1010;
+const APP_REVISION = 1011;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -9703,37 +9703,54 @@ function invalidateOfflineOriginalPack(){
   const status=document.querySelector('#offlinePdfPackStatus');
   if(!offlineOriginalPack&&status&&!status.hidden)status.textContent='Library changed. Check again to verify the current release.';
 }
-function requestOfflineOriginal(controller,path,operation){
+function requestOfflinePackMessage(controller,message,operation){
   return new Promise(resolve=>{
-    if(operation.stopped||navigator.serviceWorker?.controller!==controller){resolve(false);return;}
-    let channel;try{channel=new window.MessageChannel();}catch{resolve(false);return;}
+    if(operation.stopped||navigator.serviceWorker?.controller!==controller){resolve(null);return;}
+    let channel;try{channel=new window.MessageChannel();}catch{resolve(null);return;}
     let done=false;
     const finish=ok=>{if(done)return;done=true;clearTimeout(timer);channel.port1.onmessage=null;channel.port1.close();if(operation.cancelCurrent===cancel)operation.cancelCurrent=null;resolve(ok);};
-    const cancel=()=>finish(false);operation.cancelCurrent=cancel;
+    const cancel=()=>finish(null);operation.cancelCurrent=cancel;
     const timer=setTimeout(cancel,15000);
-    channel.port1.onmessage=({data})=>finish(navigator.serviceWorker?.controller===controller&&!operation.stopped&&data?.type==='voodoo:pdf-status'&&data.path===path&&data.ok===true);
-    try{controller.postMessage({type:'voodoo:save-pdf',path},[channel.port2]);}catch{finish(false);}
+    channel.port1.onmessage=({data})=>finish(navigator.serviceWorker?.controller===controller&&!operation.stopped?data:null);
+    try{controller.postMessage(message,[channel.port2]);}catch{finish(null);}
   });
 }
 async function saveOfflineOriginalPack(button){
   const pack=document.querySelector('[data-action="offline-pdf-pack"]'),stop=document.querySelector('[data-action="offline-pdf-cancel"]'),status=document.querySelector('#offlinePdfPackStatus');
   const check=document.querySelector('[data-action="offline-check"]'),repair=document.querySelector('[data-action="offline-repair"]'),controller=navigator.serviceWorker?.controller;
   if(button!==pack||!status||!stop||!check||pack.hidden||pack.disabled||offlineOriginalPack||cancelOfflineCheck||!offlineOriginalGate||offlineOriginalGate.controller!==controller||typeof window.MessageChannel!=='function'||!OFFLINE_ORIGINAL_PATHS.length)return;
-  const operation={controller,stopped:'',cancelCurrent:null,verified:0};offlineOriginalPack=operation;
+  const operation={controller,releaseId:offlineOriginalGate.releaseId,stopped:'',cancelCurrent:null,verified:0};offlineOriginalPack=operation;
   const wasFocused=document.activeElement===pack;pack.disabled=true;stop.hidden=false;check.disabled=true;if(repair)repair.disabled=true;status.hidden=false;
   if(wasFocused)stop.focus({preventScroll:true});
+  const priorStatus=document.querySelector('#offlineCheckStatus');if(priorStatus)priorStatus.hidden=true;
   for(const path of OFFLINE_ORIGINAL_PATHS){
     if(operation.stopped||navigator.serviceWorker?.controller!==controller)break;
     status.textContent='Checking and saving originals · '+operation.verified+'/'+OFFLINE_ORIGINAL_PATHS.length+' verified in this pass…';
-    if(!await requestOfflineOriginal(controller,path,operation))break;
+    const response=await requestOfflinePackMessage(controller,{type:'voodoo:save-pdf',path},operation);
+    if(response?.type!=='voodoo:pdf-status'||response.path!==path||response.ok!==true)break;
     if(operation.stopped||navigator.serviceWorker?.controller!==controller)break;
     operation.verified++;
   }
+  const total=OFFLINE_ORIGINAL_PATHS.length,count=operation.verified+'/'+total;
+  let aggregate=null,aggregateValid=false,coreComplete=false;
+  if(!operation.stopped&&navigator.serviceWorker?.controller===controller&&operation.verified===total){
+    status.textContent='Rechecking all saved originals in the controlling cache…';
+    aggregate=await requestOfflinePackMessage(controller,{type:'voodoo:offline-check'},operation);
+    aggregateValid=Boolean(aggregate?.type==='voodoo:offline-status'&&aggregate.ok===true&&aggregate.revision===APP_REVISION&&aggregate.releaseId===operation.releaseId&&aggregate.pdfTotal===total&&Number.isInteger(aggregate.pdfVerified)&&aggregate.pdfVerified>=0&&aggregate.pdfVerified<=total&&Number.isInteger(aggregate.coreTotal)&&aggregate.coreTotal>0&&Number.isInteger(aggregate.coreVerified)&&aggregate.coreVerified>=0&&aggregate.coreVerified<=aggregate.coreTotal&&typeof aggregate.foodVerified==='boolean');
+    coreComplete=aggregateValid&&aggregate.coreVerified===aggregate.coreTotal&&aggregate.foodVerified;
+  }
   if(navigator.serviceWorker?.controller!==controller)operation.stopped='Library changed.';
-  const count=operation.verified+'/'+OFFLINE_ORIGINAL_PATHS.length,complete=!operation.stopped&&operation.verified===OFFLINE_ORIGINAL_PATHS.length;
-  if(complete){status.textContent=count+' originals verified and saved during this pass. Browser storage may be cleared.';offlineOriginalGate=null;}
-  else if(operation.stopped)status.textContent=operation.stopped+' '+count+' originals verified in this pass. A pending original may finish; check again to verify.';
-  else status.textContent='Saving stopped. '+count+' originals verified in this pass. The next original was not verified; check your connection or storage and try again.';
+  if(operation.stopped)status.textContent=operation.stopped+' '+count+' originals verified individually in this pass. A pending original may finish; check again to verify.';
+  else if(aggregateValid){
+    const verified=aggregate.pdfVerified+'/'+total;
+    status.textContent=verified+' original PDFs verified in the controlling cache. '+(coreComplete?(aggregate.pdfVerified===total?'Browser storage may be cleared.':'Some originals are not verified after saving; check storage or retry.'):'Core or menu is not fully verified; check and repair offline files.');
+    if(priorStatus){priorStatus.hidden=false;priorStatus.textContent=`Offline cache revision ${APP_REVISION} (build ${aggregate.releaseId.slice(0,8)}) · ${coreComplete?'Library core and menu verified':'Offline library not fully verified'} · ${aggregate.coreVerified}/${aggregate.coreTotal} core cache entries · food menu ${aggregate.foodVerified?'verified':'not verified'} · ${verified} original PDFs verified. Controlling cache at time of check; browser storage may be cleared.`;}
+    if(!coreComplete||aggregate.pdfVerified===total)offlineOriginalGate=null;
+    if(repair)repair.hidden=coreComplete;
+  }else if(operation.verified===total){
+    status.textContent=count+' originals verified individually; final controlling cache check not verified. Check offline files again before relying on the pack.';
+    offlineOriginalGate=null;
+  }else status.textContent='Saving stopped. '+count+' originals verified in this pass. The next original was not verified; check your connection or storage and try again.';
   if(operation.stopped==='Library changed.')offlineOriginalGate=null;
   offlineOriginalPack=null;
   pack.disabled=false;pack.hidden=!offlineOriginalGate;check.disabled=false;if(repair)repair.disabled=false;
@@ -9796,7 +9813,7 @@ function checkOfflineFiles({repair=false}={}) {
     const result=`${edition} · ${summary} · ${data.coreVerified}/${data.coreTotal} core cache entries · food menu ${data.foodVerified?'verified':'not verified'} · ${data.pdfVerified}/${data.pdfTotal} original PDFs verified. Controlling cache at time of check; browser storage may be cleared.`;
     const guidance=cacheMismatch ? ` This is not page revision ${APP_REVISION}. Close all library tabs and reopen, then check again.` : complete ? (repair?' Reload when ready to use repaired files.':'') : ' Repair checks only core and menu; a connection or free device storage may be needed.';
     finish(result+guidance,{retryRepair:!complete&&!cacheMismatch,cacheMismatch});
-    if(complete&&usableRevision&&!cacheMismatch&&data.pdfTotal===OFFLINE_ORIGINAL_PATHS.length&&data.pdfVerified<data.pdfTotal)setOfflineOriginalGate({controller});
+    if(complete&&usableRevision&&!cacheMismatch&&data.pdfTotal===OFFLINE_ORIGINAL_PATHS.length&&data.pdfVerified<data.pdfTotal)setOfflineOriginalGate({controller,releaseId:data.releaseId});
   };
   try {controller.postMessage({type:repair?'voodoo:offline-repair':'voodoo:offline-check'},[channel.port2]);}
   catch {finish('Offline files not verified. Reopen the library and check again.',{retryRepair:repair});}
