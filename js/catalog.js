@@ -1234,10 +1234,12 @@ function regularPricePartMatches(part,query){
 }
 // Matching published drink placements retain the printed unit and source
 // heading. Exclude promotions, including the separate brunch daily special.
-export function matchingRegularDrinkPriceRates(entry,query,section=''){
-  if(!query)return [];
+export function getPublishedRegularDrinkPriceRates(entry,section=''){
   const rows=entry.family==='Cocktail'?[...getPublishedRegularCocktailPrices(entry).map(rate=>({...rate,heading:BEVERAGE_MENU_SECTIONS[rate.section]})),...getPublishedBrunchCocktailPrices(entry).filter(rate=>rate.heading!=='Daily Specials · Brunch Special').map(rate=>({...rate,section:'brunch'}))]:[getPublishedOtherMenuPrice(entry)].filter(Boolean);
-  return rows.filter(rate=>(!section||rate.section===section)&&regularPricePartMatches(rate.rate,query));
+  return rows.filter(rate=>!section||rate.section===section);
+}
+export function matchingRegularDrinkPriceRates(entry,query,section=''){
+  return query?getPublishedRegularDrinkPriceRates(entry,section).filter(rate=>regularPricePartMatches(rate.rate,query)):[];
 }
 export function matchingRegularDishPriceRates(dish,query,service=''){
   if(!query||!['','Lunch','Dinner','Brunch','Dessert'].includes(service))return [];

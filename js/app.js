@@ -27,7 +27,7 @@ import {
   isAdditionalTastingScope,
   searchMatchContext,
   searchMatchExcerpts,
-  searchDishes, prepareDishSearch, searchDishLookup, searchBrunchStandaloneOrdering, KIDS_MENU_REFERENCE, DESSERT_SCOOP_REFERENCE, isDessertScoopQuery, ALLERGEN_GUIDE_LINKS, BRUNCH_ORDERING_REFERENCE, kidsMenuQueryMatch, getMenuOrderingStudyCards, parseRegularDishPriceQuery, parseRegularDrinkPriceQuery, matchingRegularDishPriceRates, matchingRegularDrinkPriceRates, searchDishRegularOptions, dishRegularOptionMatches, getDishMenuLinks, getPublishedDishLookupRate, getPublishedRegularDishRate, getPublishedDessertDishRate, getPublishedRegularDishRates, regularDishPriceNeedsRecheck, getPublishedDishServiceRates, getPublishedLunchComboScope, YOU_PICK_TWO_PRICE_REFERENCE,
+  searchDishes, prepareDishSearch, searchDishLookup, searchBrunchStandaloneOrdering, KIDS_MENU_REFERENCE, DESSERT_SCOOP_REFERENCE, isDessertScoopQuery, ALLERGEN_GUIDE_LINKS, BRUNCH_ORDERING_REFERENCE, kidsMenuQueryMatch, getMenuOrderingStudyCards, parseRegularDishPriceQuery, parseRegularDrinkPriceQuery, matchingRegularDishPriceRates, matchingRegularDrinkPriceRates, getPublishedRegularDrinkPriceRates, searchDishRegularOptions, dishRegularOptionMatches, getDishMenuLinks, getPublishedDishLookupRate, getPublishedRegularDishRate, getPublishedDessertDishRate, getPublishedRegularDishRates, regularDishPriceNeedsRecheck, getPublishedDishServiceRates, getPublishedLunchComboScope, YOU_PICK_TWO_PRICE_REFERENCE,
   DISH_SERVICES,DISH_PROGRAMS,DISH_LOOKUP_SERVICES,dishServiceMatches,dishLookupServiceLabel,exactFoodProgramQuery,exactFoodBudgetQuery,getVenueDishDayShortcut,getVenueBeverageDayShortcut,isVenueDayBeverageQuery,isVenueDayFoodQuery,isVenueDayChoiceQuery,
   dishSearchAlias, dishServiceContextMatch,
   searchComparison,
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 966;
+const APP_REVISION = 967;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -5627,6 +5627,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
     }
     elements.profilePanel.querySelector('.profile-scroll').scrollTop = position.profileScroll || 0;
   }
+  const priceQuestionTarget=!fromHistory&&drinkQuestion==='price'?elements.profilePanel.querySelector('#profilePriceLookup'):null;
   const strengthQuestionTarget=!fromHistory&&drinkQuestion==='strength'?(elements.profilePanel.querySelector('#profileServiceStrength')||elements.profilePanel.querySelector('#profileOverview')):null;
   const studyInspection=!fromHistory&&studyRound?.revealed&&studyRound.cards[studyRound.index]?.id===id;
   const trainingTarget = !fromHistory&&(trainingJump||studyTrainingSource||state.trainingOnly||(studyInspection&&studyRound.mode==='build')) ? elements.profilePanel.querySelector('#profileTraining') : null;
@@ -5670,6 +5671,8 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
     if(sharedComparisonHeading){
       const heading=elements.profilePanel.querySelector('#compareHeading');
       if(heading)focusProfileSource(heading,id,true);
+    } else if(priceQuestionTarget?.isConnected){
+      focusProfileSource(priceQuestionTarget,id,true);
     } else if(strengthQuestionTarget?.isConnected){
       focusProfileSource(strengthQuestionTarget,id,true);
     } else if(noteTarget?.isConnected){
@@ -7894,18 +7897,19 @@ function toggleLabelCheck(id=state.selectedId){
 // library price query matches this exact named regular menu placement.
 function profilePriceLookupMarkup(entry){
   const query=activeRegularDrinkPriceQuery();
-  if(!query||studyRound)return '';
-  const rates=matchingRegularDrinkPriceRates(entry,query,state.menuSection);
-  if(!rates.length)return '';
+  const named=!state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly&&state.scope==='all'&&exactListedDrinkName(namedDrinkPriceSubject(state.query))?.id===entry.id;
+  if((!query&&!named)||studyRound)return '';
+  const rates=named?getPublishedRegularDrinkPriceRates(entry,state.menuSection):matchingRegularDrinkPriceRates(entry,query,state.menuSection);
+  if(!rates.length)return named?'<aside id="profilePriceLookup" tabindex="-1" class="profile-price-lookup" aria-label="Recorded regular price"><h2>No recorded regular price'+(state.menuSection?' in this menu section':'')+'</h2><p>Confirm the current price, unit and service. A separate promotion does not establish a regular rate.</p></aside>':'';
   const groups=new Map();
   for(const rate of rates){
     const key=JSON.stringify([rate.sourceUrl,rate.checkedAt]);
     if(!groups.has(key))groups.set(key,{...rate,rates:[]});
     groups.get(key).rates.push(rate);
   }
-  return `<aside id="profilePriceLookup" class="profile-price-lookup" aria-label="Matching published regular price">
-    <h2>Matching published regular price</h2>
-    ${[...groups.values()].map(group=>`<div>${group.rates.map(rate=>`<p><strong>${escapeHtml(rate.rate)}</strong> · ${escapeHtml(rate.section==='brunch'?'Brunch · '+rate.heading:rate.heading)}</p>`).join('')}
+  return `<aside id="profilePriceLookup" tabindex="-1" class="profile-price-lookup" aria-label="${named?'Recorded regular price':'Matching published regular price'}">
+    <h2>${named?'Recorded regular price':'Matching published regular price'}</h2>
+    ${[...groups.values()].map(group=>`<div>${group.rates.map(rate=>`<p><strong>${escapeHtml(rate.rate)}</strong> · ${escapeHtml(rate.section==='brunch'?'Brunch · '+rate.heading:rate.heading)}${rate.window?' · '+escapeHtml(rate.window):''}</p>`).join('')}
     <small>Checked ${escapeHtml(group.checkedAt)} · Confirm current price, unit and service.</small>
     ${safeUrl(group.sourceUrl)?` <a class="text-button" href="${escapeAttribute(safeUrl(group.sourceUrl))}" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular menu price source (opens in a new tab)">Menu source ↗</a>`:''}</div>`).join('')}
   </aside>`;
@@ -8066,17 +8070,25 @@ function dishDetailQuestionSubject(query){
 function pairingQuestionSubject(query){
   return /^(?:what pairs with|what goes with|(?:drink )?pairings for|what drinks pair with) (.+)$/.exec(normalizeText(query))?.[1]||'';
 }
+function namedDrinkPriceSubject(query){
+  return /^(?:how much is|(?:what is the )?price of) (.+)$/.exec(normalizeText(query))?.[1]||/^what does (.+) cost$/.exec(normalizeText(query))?.[1]||'';
+}
+function exactListedDrinkName(name){
+  if(!name)return null;
+  const matches=state.entries.filter(entry=>!entry.duplicateOf&&entry.menu?.status==='listed'&&[entry.name,...(entry.aliases||[])].some(value=>normalizeText(value)===name));
+  return matches.length===1?matches[0]:null;
+}
 function drinkQuestionProspect(){
   if(!programReferenceChooserAllowed())return null;
   const build=/^original (?:training )?build for (.+)$/.exec(normalizeText(state.query))?.[1]||'';
   const taste=/^(?:what does (.+) taste like|tasting notes for (.+))$/.exec(normalizeText(state.query));
   const strength=/^(?:how strong is|(?:what is the )?abv of) (.+)$/.exec(normalizeText(state.query))?.[1]||'';
-  const name=build||taste?.[1]||taste?.[2]||strength||dishDetailQuestionSubject(state.query);
-  if(!name)return null;
-  const matches=state.entries.filter(entry=>!entry.duplicateOf&&entry.menu?.status==='listed'&&[entry.name,...(entry.aliases||[])].some(value=>normalizeText(value)===name));
-  if(matches.length!==1)return null;
-  const entry=matches[0],mode=build?'training':taste?'tasting':strength?'strength':'recorded';
-  if(mode==='training'?!getBuildSheet(entry)?.text?.ingredients?.length:mode==='tasting'?!tastingSummary(entry).notes.length:mode==='strength'?!formatStrength(entry.strength)&&!entry.strength?.note:!entry.ingredients?.length)return null;
+  const price=namedDrinkPriceSubject(state.query);
+  const name=build||taste?.[1]||taste?.[2]||strength||price||dishDetailQuestionSubject(state.query);
+  const entry=exactListedDrinkName(name);
+  if(!entry)return null;
+  const mode=build?'training':taste?'tasting':strength?'strength':price?'price':'recorded';
+  if(mode==='training'?!getBuildSheet(entry)?.text?.ingredients?.length:mode==='tasting'?!tastingSummary(entry).notes.length:mode==='strength'?!formatStrength(entry.strength)&&!entry.strength?.note:mode==='recorded'?!entry.ingredients?.length:false)return null;
   if(!filterCatalog(state.entries,{...state,query:''}).some(item=>item.id===entry.id))return null;
   return {entry,mode};
 }
@@ -8085,7 +8097,7 @@ function renderDrinkQuestion(){
   if(!target&&button===document.activeElement)elements.resultCount.focus({preventScroll:true});
   button.hidden=!target;button.disabled=!target;button.dataset.drink=target?.entry.id||'';button.dataset.mode=target?.mode||'';
   if(target){
-    const label=(target.mode==='training'?'Original training build':target.mode==='tasting'?tastingSummary(target.entry).label:target.mode==='strength'?strengthScopeLabel(target.entry.strength):'Recorded ingredients')+' · '+target.entry.name+(['tasting','strength'].includes(target.mode)?' · read scoped reference':' · confirm current recipe');
+    const label=(target.mode==='training'?'Original training build':target.mode==='tasting'?tastingSummary(target.entry).label:target.mode==='strength'?strengthScopeLabel(target.entry.strength):target.mode==='price'?(getPublishedRegularDrinkPriceRates(target.entry,state.menuSection).length?'Recorded regular price':'No recorded regular price'):'Recorded ingredients')+' · '+target.entry.name+(['tasting','strength'].includes(target.mode)?' · read scoped reference':target.mode==='price'?' · confirm current price':' · confirm current recipe');
     if(button.textContent!==label)button.textContent=label;
   }
 }

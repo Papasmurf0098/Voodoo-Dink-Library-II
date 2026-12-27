@@ -16,6 +16,10 @@ Earlier actual 954,947,939 evidence retained in [959 recovery archive](NEXT_SESS
 
 ## Resume the current batch
 
+## Candidate 967 — exact named regular drink price questions
+
+Exact named regular price reference isolates printed unit and date; Bourbon Peach Tea $13.99, High Noon $7 each, Mimosa $18 per person and two-hour Brunch scope (no group $17.99 or bucket). Meiomi has no recorded regular price; no inferred promotion. Active filters, exact return and focus retained. RED2→GREEN2, final related and archive guards 19/19 each zone. No data change.
+
 ## Candidate 966 — exact named strength question
 
 “How strong is Monkey Shoulder?” opens the stored 40% reference and bottle caveat, while cocktail and vintage-dependent wine show the existing unknown-strength scope without calculation. Exact query return and source focus; RED2→GREEN2, final related and archive guards 10/10 each zone. No data or venue/serving claim.
