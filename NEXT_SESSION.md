@@ -35,6 +35,10 @@ Earlier verification: [1030 recovery archive](NEXT_SESSION_HISTORY_through-1030.
 
 ## Resume the current batch
 
+## Candidate 1036 — exact zero-conjunction alternatives.
+
+If both known groups have zero joint matches, independently count them in the same source/stage/category and filters. Open one positive group explicitly, mark not-both, exact Back and restored choice focus. Stale/forged/widened guards including nonzero original. RED3→GREEN5. Earlier1033 full NY 1936/1936,44 hashes.
+
 ## Candidate 1035 — compact tiny budget answer.
 
 Observed 507px at root32. Omit redundant filter message only for a preview with no active other filter; shorter regular-price wording, names/units/heading and changes retained. Baseline256 characters, new219 (text estimate only, browser pending). RED1→GREEN2.

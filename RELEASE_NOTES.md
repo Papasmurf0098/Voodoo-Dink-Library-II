@@ -18,6 +18,8 @@
 
 **Verified 1030:** 1,926 tests per zone; 302 exact public paths, fresh cache 25 originals verified; price comparison and direct budget pairings. [PR275](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/275).
 
+**Candidate 1036:** Explicit counted single-group recovery from a zero exact ingredient/tasting conjunction, with exact Back.
+
 **Candidate 1035:** Compact small budget pairing answers while retaining active filter and source scope.
 
 **Candidate 1034:** Preserve five exact verified 1030 documents and current recovery guidance.
