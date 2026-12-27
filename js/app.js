@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1143;
+const APP_REVISION = 1144;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -9261,6 +9261,7 @@ function namedStrengthQuestionIntent(query){
   const words=proof||/^(?:how strong is|(?:(?:what is|whats) the )?abv of) (.+)$/.exec(text)?.[1]||'';
   return words?{words,unit:proof?'proof':''}:null;
 }
+function namedOriginalBuildQuestionSubject(query){return /^original (?:training )?build for (.+)$/.exec(normalizeText(query))?.[1]||'';}
 function namedTastingQuestionSubject(query){
   const match=/^(?:what does (.+) taste like|tasting notes for (.+))$/.exec(normalizeText(query));return match?.[1]||match?.[2]||'';
 }
@@ -9275,6 +9276,15 @@ function namedDrinkChoiceIntent(query){
   if(strength)return {words:strength.words,historical:false,eligible:entry=>Boolean(formatStrength(entry.strength)||entry.strength?.note),label:'recorded reference strength only.',question:name=>(strength.unit?'What proof is ':'How strong is ')+name+'?'};
   const price=namedPriceQuestionSubject(query);
   if(price&&!exactListedDishName(price))return {words:price,historical:false,label:'recorded price only; confirm current price.',question:name=>'How much is '+name+'?'};
+  const build=namedOriginalBuildQuestionSubject(query);
+  if(build)return {words:build,historical:false,eligible:entry=>Boolean(getBuildSheet(entry)?.text?.ingredients?.length),label:'original training only; confirm current recipe.',question:name=>'Original build for '+name};
+  const component=namedComponentQuestionIntent(query);
+  // A food/drink wording question must not guess its domain. Wait for the
+  // optional dish roster and reject any complete or partial listed dish name.
+  if(component&&!state.foodUnavailable&&!dishProgramNames.has(component.dishWords)&&!state.food.some(dish=>dish.status==='listed'&&[dish.name,...(dish.aliases||[])].some(name=>(' '+normalizeText(name)+' ').includes(' '+component.dishWords+' '))))return {
+    words:component.dishWords,historical:false,eligible:entry=>Boolean(entry.ingredients?.length||getBuildSheet(entry)?.text?.ingredients?.length),
+    label:'recorded wording only; not allergen verification.',question:name=>'Does '+name+' list '+component.words+'?'
+  };
   const tasting=namedTastingQuestionSubject(query);
   if(tasting)return {words:tasting,historical:false,eligible:entry=>tastingSummary(entry).notes.length>0,label:'scoped tasting reference or recipe expectation.',question:name=>'Tasting notes for '+name};
   const origin=namedOriginQuestionSubject(query);
@@ -9403,7 +9413,7 @@ function exactDrinkQuestion(){
   }
   const pair=exactNamedDrinkComparison(state.query);
   if(pair)return pair;
-  const build=/^original (?:training )?build for (.+)$/.exec(normalizeText(state.query))?.[1]||'';
+  const build=namedOriginalBuildQuestionSubject(state.query);
   const taste=namedTastingQuestionSubject(state.query);
   const strengthIntent=namedStrengthQuestionIntent(state.query),proof=strengthIntent?.unit==='proof',strength=strengthIntent?.words||'';
   const price=namedPriceQuestionSubject(state.query),availability=namedAvailabilityQuestionSubject(state.query);

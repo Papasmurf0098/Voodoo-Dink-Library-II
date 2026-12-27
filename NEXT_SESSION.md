@@ -63,6 +63,8 @@ Verified [1127 (PR294)](NEXT_SESSION_HISTORY_through-1127.md): 2,189 tests/zone;
 ## Verified 1133 (PR295)
 Main 5ef2befbc6e8d1d2a10dda295c4ff9286f081354; 2,212 tests/zone, 411 exact paths; Chrome historical wording, reversed proof/price/stage and original component reload/return. [Exact archive](NEXT_SESSION_HISTORY_through-1133.md).
 
+## Candidate 1144 — precise original build and component name choices, with exact wording and optional dish-roster guard.
+
 ## Candidate 1143 — partial tasting, producer and origin questions explicitly select a listed source, preserving original scope and Back.
 
 ## Candidate 1142 — explicit exact-name recovery for recorded price, ABV and proof; no historical numeric answer.
