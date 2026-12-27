@@ -1046,6 +1046,11 @@ const VENUE_DAY_BEVERAGE_QUERY=Object.freeze({
   Monday:'bourbon bash drinks',Tuesday:'fat tuesday drinks',Wednesday:'happy hour menu',
   Thursday:'happy hour menu',Friday:'happy hour menu',Saturday:'brunch drink special',Sunday:'brunch drink special'
 });
+export function isVenueDayBeverageQuery(query){
+  const words=normalizeText(query),subject=exactProgramQuestionSubject(words);
+  const aliases=['todays drink specials','today drink specials','todays beverage specials','today beverage specials','todays drink special','todays beverage special'];
+  return aliases.includes(words)||aliases.includes(subject);
+}
 export function getVenueBeverageDayShortcut(date=new Date()){
   const day=getVenueDishDayShortcut(date)?.day;
   const query=day&&VENUE_DAY_BEVERAGE_QUERY[day],count=query?getDailyDrinkSpecialRows(query).length:0;

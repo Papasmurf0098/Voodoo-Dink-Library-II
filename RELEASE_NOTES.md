@@ -12,6 +12,8 @@
 
 **Verified revision 939 ([PR260](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/260)):** CI both zones and exact local UTC 1,676/1,676, Pages all3, 189/189 exact files. Actual 320×568/root32 selected note and 1→2 food-query pairing recovery verified.
 
+**Candidate 948:** Exact today-beverage questions offer the recorded venue-weekday program as an explicit source action, revalidating midnight and retaining an exact original-question return. Not confirmation of current service.
+
 **Candidate 947:** Preserve exact verified main 939 documentation and compact active recovery memory ahead of the unchanged budget.
 
 **Candidate 946:** Choosing a real food-budget match can reveal counted reviewed drink pairings by clearing only the food budget words, while retaining the selected dish’s actual price evidence and all drink filters.

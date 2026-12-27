@@ -13,6 +13,10 @@ Earlier verified 934 and 929 full evidence preserved in exact [939 recovery arch
 
 ## Resume the current batch
 
+## Candidate 948 — explicit today beverage question opens recorded venue weekday program
+
+Exact today beverage wording (“What are today’s drink specials?”) offers counted canonical recorded weekday program action without automatically inferring current service. Fixed New York venue date and explicit Sunday→Monday midnight stale-click refresh before opening; exact canonical chart then in-app return to original question/action and filters. Bare today specials, food, generic timing, private and pending queries excluded. No dynamic study fingerprint or current availability claim. RED missing export→GREEN, related9/9 both and final guards+archive19/19 both zones.
+
 ## Candidate 947 — compact exact verified development-memory archive
 
 Active five docs reached 49,108 bytes before adding current verified939 status. Archive five exact files from actual verified main939 (43173 bytes), preserve detailed new candidates 940–946, latest verification, all previous links and required candidate labels. Keep existing less-than-50,000 byte guard; all prior and new exact archive tests 16/16 per zone, each archived file independently git-show/cmp verified. Earlier verified934 and929 details retained in exact939 archive rather than duplicate active paragraphs. No runtime behavior or catalog change.
