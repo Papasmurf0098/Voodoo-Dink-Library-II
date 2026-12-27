@@ -96,3 +96,7 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 1056: 1993 each/326 paths. Actual 320×568/root32 ABV card542.4×263 unchanged, rectangular border encloses text, outcome highlighted. Guide Drink jump229px vs old heading1701px; one tap focuses heading at15.8px. Two source findings in first screen, component858px caution below fold (1061). Zero effective short/overflow. Desktop only.
 
 [Archive 1056](METRICS_HISTORY_through-1056.md). [Manifest](audits/docs-archive-through-1056.json).
+
+[Archive 1061](METRICS_HISTORY_through-1061.md).
+
+1061: 2,001 per zone / 332 exact paths. Actual Chrome outer panel scroll116→0, reader3025 unchanged; narrow 320×568/root32 toolbar visible and close hit, reader12633; no measured layout/target issues. Desktop simulation only.
