@@ -4,7 +4,7 @@
 
 ## Current release
 
-Verified revision 1117: [PR292](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/292), 2,153 tests per zone, 399 exact paths. Chrome verified exact menu questions, rosters, comparison evidence and source focus reload. No physical-device/disconnect test.
+Verified revision 1122: [PR293](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/293), 2,167 tests per zone, 399 exact paths. Chrome verified historical menu question recovery, two-drink study guide and five simulated 320×568/200% layouts. No physical-device/disconnect test.
 
 ## Quick guide
 
@@ -107,22 +107,16 @@ Future archives: run `python scripts/archive-verified-docs.py SOURCE_REV TARGET_
 **1035**: [Guide](README_HISTORY_through-1035.md) · [Handoff](NEXT_SESSION_HISTORY_through-1035.md) · [Backlog](BACKLOG_HISTORY_through-1035.md) · [Metrics](METRICS_HISTORY_through-1035.md) · [Notes](RELEASE_NOTES_HISTORY_through-1035.md). [Manifest](audits/docs-archive-through-1035.json).
 
 **1041**: [Guide](README_HISTORY_through-1041.md) · [Handoff](NEXT_SESSION_HISTORY_through-1041.md) · [Backlog](BACKLOG_HISTORY_through-1041.md) · [Metrics](METRICS_HISTORY_through-1041.md) · [Notes](RELEASE_NOTES_HISTORY_through-1041.md). [Manifest](audits/docs-archive-through-1041.json).
-
 [Archive 1046](README_HISTORY_through-1046.md). [Manifest](audits/docs-archive-through-1046.json).
 [Recovery](NEXT_SESSION_HISTORY_through-1046.md) · [Backlog](BACKLOG_HISTORY_through-1046.md) · [Metrics](METRICS_HISTORY_through-1046.md) · [Release](RELEASE_NOTES_HISTORY_through-1046.md).
-
 [Archive 1051](README_HISTORY_through-1051.md). [Manifest](audits/docs-archive-through-1051.json).
 [Recovery](NEXT_SESSION_HISTORY_through-1051.md) · [Backlog](BACKLOG_HISTORY_through-1051.md) · [Metrics](METRICS_HISTORY_through-1051.md) · [Release](RELEASE_NOTES_HISTORY_through-1051.md).
-
 [Archive 1056](README_HISTORY_through-1056.md). [Manifest](audits/docs-archive-through-1056.json).
 [Recovery](NEXT_SESSION_HISTORY_through-1056.md) · [Backlog](BACKLOG_HISTORY_through-1056.md) · [Metrics](METRICS_HISTORY_through-1056.md) · [Release](RELEASE_NOTES_HISTORY_through-1056.md).
-
 [Archive 1061](README_HISTORY_through-1061.md). [Manifest](audits/docs-archive-through-1061.json).
 [Recovery](NEXT_SESSION_HISTORY_through-1061.md) · [Backlog](BACKLOG_HISTORY_through-1061.md) · [Metrics](METRICS_HISTORY_through-1061.md) · [Release](RELEASE_NOTES_HISTORY_through-1061.md).
-
 [Archive 1066](README_HISTORY_through-1066.md). [Manifest](audits/docs-archive-through-1066.json).
 [Recovery](NEXT_SESSION_HISTORY_through-1066.md) · [Backlog](BACKLOG_HISTORY_through-1066.md) · [Metrics](METRICS_HISTORY_through-1066.md) · [Release](RELEASE_NOTES_HISTORY_through-1066.md).
-
 [Archive 1071](README_HISTORY_through-1071.md). [Manifest](audits/docs-archive-through-1071.json).
 [Recovery](NEXT_SESSION_HISTORY_through-1071.md) · [Backlog](BACKLOG_HISTORY_through-1071.md) · [Metrics](METRICS_HISTORY_through-1071.md) · [Release](RELEASE_NOTES_HISTORY_through-1071.md).
 
@@ -141,3 +135,5 @@ Future archives: run `python scripts/archive-verified-docs.py SOURCE_REV TARGET_
 **1112**: [Guide](README_HISTORY_through-1112.md) · [Handoff](NEXT_SESSION_HISTORY_through-1112.md) · [Backlog](BACKLOG_HISTORY_through-1112.md) · [Metrics](METRICS_HISTORY_through-1112.md) · [Notes](RELEASE_NOTES_HISTORY_through-1112.md). [Manifest](audits/docs-archive-through-1112.json).
 
 **1117**: [Guide](README_HISTORY_through-1117.md) · [Handoff](NEXT_SESSION_HISTORY_through-1117.md) · [Backlog](BACKLOG_HISTORY_through-1117.md) · [Metrics](METRICS_HISTORY_through-1117.md) · [Notes](RELEASE_NOTES_HISTORY_through-1117.md). [Manifest](audits/docs-archive-through-1117.json).
+
+**1122**: [Guide](README_HISTORY_through-1122.md) · [Handoff](NEXT_SESSION_HISTORY_through-1122.md) · [Backlog](BACKLOG_HISTORY_through-1122.md) · [Metrics](METRICS_HISTORY_through-1122.md) · [Notes](RELEASE_NOTES_HISTORY_through-1122.md). [Manifest](audits/docs-archive-through-1122.json).

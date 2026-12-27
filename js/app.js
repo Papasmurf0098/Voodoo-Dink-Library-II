@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1127;
+const APP_REVISION = 1128;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -3636,11 +3636,16 @@ function studyPool(results = null) {
   const eligible=resolveStudyRoster(named?.entries,results,getFiltered).filter(entry=>primaryStudyEligible(entry));
   return named&&eligible.length!==2?[]:eligible;
 }
+// A displayed comparison may reverse the same two exact identities. Preserve
+// the named source selection, while generating the new route in display order.
+function exactComparisonPairMatches(pair,left,right){
+  return Boolean(left&&right&&left!==right&&((pair?.entry?.id===left&&pair?.second?.id===right)||(pair?.entry?.id===right&&pair?.second?.id===left)));
+}
 // Prepare precisely the comparison's supported source, without mutating
 // scope or opening practice. A generic comparison defaults to palate.
 function comparisonStudyProspect(left,right,scope=state,displayedDish='',localDish=false){
   if(!left||!right||left.id===right.id||scope.scope!=='all'||scope.pendingDish||scope.trainingOnly||scope.ingredientsOnly||scope.tastingOnly)return null;
-  const prior=exactNamedDrinkComparison(scope.query),same=prior?.entry?.id===left.id&&prior?.second?.id===right.id;
+  const prior=exactNamedDrinkComparison(scope.query),same=exactComparisonPairMatches(prior,left.id,right.id);
   if(same&&prior.practice)return null; // The existing Library return already reaches that prepared round.
   const entries=[left,right];
   if(filterCatalog(entries,{...scope,query:''}).length!==2)return null;
@@ -3691,8 +3696,8 @@ function comparisonStudyReturnMatches(marker,targetRoute,{allowPending=false}={}
     const left=state.entries.find(entry=>entry.id===marker.left),right=state.entries.find(entry=>entry.id===marker.right);
     if(pendingPairing){
       const sourcePair=exactNamedDishPairingComparison(prior.query,true),targetPair=exactNamedDishPairingComparison(marker.query,true);
-      const priorPair=exactNamedDrinkComparison(prior.query),sameSource=sourcePair?.entry?.id===marker.left&&sourcePair?.second?.id===marker.right;
-      const genericLocal=marker.localDish===true&&!sourcePair&&(!priorPair||priorPair.entry.id!==marker.left||priorPair.second.id!==marker.right||!priorPair.unit);
+      const priorPair=exactNamedDrinkComparison(prior.query),sameSource=exactComparisonPairMatches(sourcePair,marker.left,marker.right);
+      const genericLocal=marker.localDish===true&&!sourcePair&&(!exactComparisonPairMatches(priorPair,marker.left,marker.right)||!priorPair.unit);
       const sourceValid=sameSource&&(sourcePair.dishWords===targetPair?.dishWords||marker.localDish===true)||genericLocal;
       if(!left||!right||left.id===right.id||prior.scope!=='all'||prior.trainingOnly||prior.ingredientsOnly||prior.tastingOnly||!/^[a-z0-9-]{1,120}$/.test(marker.dish)||
         !sourceValid||!targetPair||targetPair.entry.id!==left.id||targetPair.second.id!==right.id||
