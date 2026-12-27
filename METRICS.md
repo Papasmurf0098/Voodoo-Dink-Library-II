@@ -2,8 +2,9 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
-| 819 candidate | 296→301 source-bounded references; 161 Whiskey,91 Spirit,35 Wine,13 Beer,1 RTD; 277 aroma,296 palate/texture,255 finish. Prior296 objects and catalog unchanged. Focused6/6 each zone; initial broad155/160 flagged five old expectations/roster ordering, corrected six query intersections reflect explicit Eric Louis medium body and cinnamon stages; corrected targeted21/21 UTC. |
-| 817–818 candidate | 24 non-combination special rate notes protected by exact dated scope, 11 choice combo guard; changed-source burger keeps menu note, ordinary description hidden until requested. RED→GREEN3+1, UTC34/34 affected, NY33/33 earlier and4/4 final. |
+| 820–821 candidate | Exact prior or same-day listing date/source retains Dec26 audited prices; changed/invalid evidence suppresses obsolete price and practice, not the item or independent dish special note. 2,215 existing rate calls exact; 759 current scoped notice checks, zero new warnings. Final affected58/58 each zone, no measured phone speed or layout claim. |
+| 819 verified | 296→301 source-bounded references; 161 Whiskey,91 Spirit,35 Wine,13 Beer,1 RTD; 277 aroma,296 palate/texture,255 finish. Prior296 objects and catalog unchanged. Focused6/6 each zone; initial broad155/160 flagged five old expectations/roster ordering, corrected six query intersections reflect explicit Eric Louis medium body and cinnamon stages; corrected targeted21/21 UTC and final affected160/160 UTC. CI1381 per zone, 135 public paths. |
+| 817–818 verified | 24 non-combination special rate notes protected by exact dated scope, 11 choice combo guard; changed-source burger keeps menu note, ordinary description hidden until requested. RED→GREEN3+1, UTC34/34 affected, NY33/33 earlier and4/4 final. |
 | 816 verified | Changed dated combo role suppresses stale complementary table group and combo price while keeping ordinary reviewed suggestions. Synthetic RED→GREEN; UTC14 and NY24 pass. No source or pairing data changes. CI1373 per zone/134 public paths; actual same 11 exact choices, 4 shared suggestions for chicken/fries, ordinary burger no combo rate; no measured overflow/short targets. |
 | 815 verified | Raw synthetic 210 measured query sets,13 service scopes: p50 4.964→1.685ms (repeat4.474→1.629), p90 11.056→4.103/9.941→3.532; exact ordered IDs all traces. Idle JSDOM local-input p50 off22.58→16.27/24.31→26.99 and on27.66→14.27/25.57→16.84; exact42 existing price trace points unchanged; mixed timings, no phone outcome claim. |
 | 813 verified | 291→296 independent reviews (157 Whiskey,91 Spirit,34 Wine,13 Beer,1 RTD), 272 aroma/291 palate-texture/250 finish. Prior291 unchanged. Stella exact light-to-medium body and Gator additional finish only explicit new query intersections. Focused11/11 each zone, first broad166/168 due two stale fixtures corrected and targeted retests6/6 and1/1, corrected broader suite168/168 UTC. CI 1368 each zone, 127 exact paths. |
@@ -16,7 +17,7 @@
 | Food | 67 listed / 70 stored; 838 editorial pairing suggestions; 65/67 with reviewed nonalcoholic suggestions. |
 | Original training | 25 sheets, 237 exact lines. |
 | Current practice | 234 price scopes, 151 detail/choice scopes. |
-| Current independent samples | 296 (157 Whiskey,91 Spirit,34 Wine,13 Beer,1 RTD), 272 aroma,291 palate/texture,250 finish. |
+| Current supplemental samples | 301 (161 Whiskey,91 Spirit,35 Wine,13 Beer,1 RTD), 277 aroma,296 palate/texture,255 finish. |
 | Physical device | Desktop CSS viewport and text simulation only; physical iPhone/VoiceOver/install-disconnect unverified. |
 
 Older measured results remain in exact archives; active handoff contains latest tested/deployed state.
