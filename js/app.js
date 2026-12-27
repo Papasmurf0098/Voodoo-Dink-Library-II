@@ -7763,8 +7763,8 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen,confirmatio
     ${comparisonSharedPalateMarkup([left,right],contexts)}
     ${tastingRows.map(row=>directTasting===row[0]?directPrimaryTastingMarkup([left,right],row[1],contexts,row[0]):comparisonRowMarkup(row,[left,right])).join('')}
     ${comparisonStrengthMarkup([left,right],strength)}
-    ${menuQualifier?serviceMarkup:''}
     ${comparisonConfirmationMarkup([left,right])}
+    ${menuQualifier?serviceMarkup:''}
     ${priceMarkup}
     ${comparisonIndependentTastingMarkup([left,right],directIndependent)}
     ${ingredientMarkup}
