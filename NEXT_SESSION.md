@@ -39,6 +39,10 @@ Earlier verification: [1041 recovery archive](NEXT_SESSION_HISTORY_through-1041.
 
 ## Resume the current batch
 
+## Candidate 1049 — spoken source programs.
+
+Exact spoken food/beverage groups/sections open existing rows, study or rosters; no inferred price/eligibility. RED2→GREEN2.
+
 ## Candidate 1048 — natural price and strength questions.
 
 Exact spoken cost/contracted price/ABV/proof use existing scoped answers. Reject partial/special/served-strength/allergy qualifiers. RED2→GREEN2; 17 checks.

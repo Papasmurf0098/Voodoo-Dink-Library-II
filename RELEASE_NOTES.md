@@ -12,9 +12,11 @@
 
 **Verified 1041:** 1,957 tests per zone;314 exact public paths,25 cached originals retained; exact single-group recovery and scoped profile prices. [PR277](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/277).
 
-**Candidate 1048:** Recognize common spoken price and contracted ABV/proof questions without widening evidence scope.
+**Candidate 1049:** Exact spoken group price questions open existing scoped program references.
 
-**Candidate 1047:** Retain named pairing return until optional menu resolves; reject unknown dish.
+**Candidate 1048:** Spoken price and contracted ABV/proof; unchanged evidence scope.
+
+**Candidate 1047:** Dormant pairing return validates menu dish.
 
 **Candidate 1046:** Restore prior single-filter selection after opening exact answer.
 
