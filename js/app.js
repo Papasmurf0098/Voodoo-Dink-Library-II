@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1057;
+const APP_REVISION = 1058;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -5723,6 +5723,9 @@ function openProfile(id, trigger = document.activeElement, {studyTrainingSource=
 function focusProfileSource(target,id,retry=false){
   target.scrollIntoView?.({block:'start',behavior:'instant'});
   target.focus({preventScroll:true});
+  // The modal shell must not scroll: only its inner reader may move.
+  // Fallback for engines that treat overflow:hidden as a scroll container.
+  if(elements.profilePanel.scrollTop)elements.profilePanel.scrollTop=0;
   const canRetry=()=>retry&&state.selectedId===id&&target.isConnected&&!closingProfile&&!profileBackPending&&
     elements.profileLayer.classList.contains('is-open')&&document.activeElement===document.body;
   if(canRetry())requestAnimationFrame(()=>{

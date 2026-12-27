@@ -43,17 +43,21 @@ Earlier: [1051 archive](NEXT_SESSION_HISTORY_through-1051.md), [1046 archive](NE
 
 ## Resume the current batch
 
+## Candidate 1058 — keep modal toolbar in viewport.
+
+Live1051 price source panel116/reader3025, toolbar top−83/close−70. Clip shell; reset scroll fallback, preserve reader. Remeasure live. RED2→GREEN2.
+
 ## Candidate 1057 — exact archive of verified 1051.
 
 Five exact published docs, current handoff.
 
 ## Candidate 1056 — discoverable source-specific component outcomes.
 
-Emphasize scoped recorded/original findings (including unknown), not unqualified ingredient names. Two examples plus explicit wording-only caution; exact existing action/filters unchanged. RED2→GREEN2.
+Scope-specific emphasis, two examples, wording-only caution; filters/action unchanged. RED2→GREEN2.
 
 ## Candidate 1055 — separate drink component references.
 
-Exact drink checks separate recorded notes/original lines, preserve conflicts and no absence/allergen clearance. Training-only hit opens original ingredients; filter recovery intact. RED3→GREEN3.
+Separate drink notes/original lines, training-only opens original, conflicts/no absence/allergen clearance. RED3→GREEN3.
 
 ## Candidate 1054 — exact recorded dish component check.
 
