@@ -41,17 +41,21 @@ Earlier verification: [1046 exact recovery archive](NEXT_SESSION_HISTORY_through
 
 ## Resume the current batch
 
+## Candidate 1054 — exact recorded dish component check.
+
+Exact named dish component asks whether recorded menu wording mentions a whole phrase, not inclusion/absence. Optional wording, dates/scope, no recipe/allergen clearance. Preserve filters/detail; repeat term on open dish updates; wait for menu. RED3→GREEN3.
+
 ## Candidate 1053 — example-topic jump.
 
-Actual Chrome1046 CSS320×568/root32 guide height4125px; Drink references heading1701px below top (three screens). Three topic jumps immediately after summary focus/scroll target without changing query/filters; bottom close returns summary. Rounded rectangle long example actions. RED3→GREEN3, prior example guards retain exact button selectors. Recheck live.
+Actual Chrome1046 320×568/root32: guide4125px, Drink heading1701px down. Topic jumps focus/scroll without query/filter change; close returns summary. RED3→GREEN3, original guard retained. Recheck live.
 
 ## Candidate 1052 — rectangular direct-answer card and outcome emphasis.
 
-Actual Chrome1046 CSS320×568/root32 ABV answer542.4×263px, rounded pill border crossed text corners; no horizontal overflow/effective short targets. Rectangular12px card, unchanged wrapping/type/target; highlight exact rank/equal/no-ranking as well as existing numeric values, same complete accessible action. RED2→GREEN2; remeasure live after release.
+Chrome1046 320×568/root32 ABV answer542.4×263px, pill border crossed text corners; zero overflow/effective undersize. Rectangular12px and explicit outcome emphasis; text/type/targets retained. RED2→GREEN2; remeasure.
 
 ## Candidate 1051 — directional exact comparisons.
 
-Lower ABV/proof and higher regular price/more expensive ask the same scoped numeric comparison in requested direction; preserve unknown/equal/unit safeguards and original price rank in source panel. Ambiguous stronger still rejected. RED2→GREEN2.
+Lower ABV/proof, higher regular price; exact direction and unknown/equal/unit safeguards; source rank retained, ambiguous stronger rejected. RED2→GREEN2.
 
 ## Candidate 1050 — exact archive of verified 1046.
 
