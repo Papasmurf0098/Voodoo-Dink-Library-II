@@ -47,6 +47,8 @@ a17d8939de3f2f86baf4f19217e3a79a14e74395
 ## Verified 1183 (PR302)
 Main 02914ac421c8b3685f17133a24cdde5cbd43f278; 2,366/zone,460 paths; exact comparison QA. [Exact archive](NEXT_SESSION_HISTORY_through-1183.md).
 
+## Candidate 1195 — jump between large separate dish groups.
+
 ## Candidate 1194 — separate discovery guide + verified 1183 archive. [Manifest](audits/docs-archive-through-1183.json).
 
 ## Candidate 1193 — scoped palate preview.
