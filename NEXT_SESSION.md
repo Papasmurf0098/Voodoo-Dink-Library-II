@@ -11,6 +11,10 @@ Earlier verified 924, 916 and 906 full evidence is preserved in the exact [929 r
 
 ## Resume the current batch
 
+## Candidate 937 — return from local food lookup to its exact originating dish note
+
+Explicit same-page note detour enables one focus-only Back to dish · special-note action. Reopens exact selected source disclosure if closed; preserves lookup local words, service, current dish, global route and history length. No new storage or URL marker; altered route/query, changed/closed local scope invalidate rather than resurrect. Practice hides and pause restores when unchanged; existing typed global-search return takes priority and no duplicate control. RED2→GREEN2, related7/7 both, final note and archive17/17 per zone. No catalog change.
+
 ## Candidate 936 — return to exact food program directly from selected dish note
 
 Existing selected-dish Special service notes get a counted contextual Browse action only for exact supported venue note labels. Happy Hour subgroup chosen over broad parent; Raw Oysters shows separate 4 HH oyster and 4 Wednesday dish records. Opening exact local source preserves global route, current dish, filter and result count; same open compatible local scope becomes Return action and preserves local words. Different scope explicitly resets local-only filters. Pending search, active study, private selection, hidden and tampered actions rejected. Source links and no venue eligibility claim unchanged. RED2→GREEN2, related8/8 both, dish/service/layout67/67 both, final guard + archives17/17 per zone. CSS 44px wrapping target, actual desktop unverified. No catalog data change.

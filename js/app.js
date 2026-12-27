@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 936;
+const APP_REVISION = 937;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -68,6 +68,7 @@ const compareComposing = new WeakSet();
 const DISH_LOOKUP_STEP = 8;
 let dishLookupVisible = DISH_LOOKUP_STEP;
 let dishLookupExactId = '';
+let selectedDishNoteOrigin=null;
 // Local selection evidence: no budget or matched amount enters a shareable URL.
 let selectedDishPriceContext = null;
 // Only the validated same-tab history entry retains a private budget.
@@ -566,6 +567,7 @@ function renderShell() {
             <p id="dishRegularOptionsScope" class="dish-lookup-note" hidden>Recorded regular Lunch/Dinner add-ons or requests, separate from base dishes. Not confirmed for specials; add-on prices not stated here. Confirm current options, charges and preparation; not dietary or allergen clearance.</p>
             <p id="dishPriceLookupScope" class="dish-lookup-note" hidden></p>
             <p id="dishLookupCount" role="status"></p>
+            <button type="button" id="foodProgramNoteReturn" class="text-button dish-kids-jump" data-action="return-selected-dish-program-note" hidden disabled></button>
             <button type="button" id="foodProgramQueryReturn" class="text-button dish-kids-jump" data-action="return-food-program-query" hidden disabled>Back to exact food search ↑</button>
             <button type="button" id="programFoodReferenceBack" class="text-button dish-kids-jump" data-action="return-beverage-program-reference" hidden disabled>Back to beverage program reference ↑</button>
             <button type="button" id="dishExactMatchToggle" class="text-button regular-price-scan-toggle" data-action="dish-exact-toggle" aria-pressed="false" aria-controls="dishLookupResults" hidden disabled></button>
@@ -900,8 +902,8 @@ function bindEvents() {
     document.querySelector('#dailyDrinkReference').hidden=true;
     document.querySelector('#programReferenceOpen').disabled=true;
     document.querySelector('#programReferenceDay').disabled=true;
-    for(const id of ['programFoodReferenceOpen','programFoodReferenceBack','programSearchReturn','menuSectionQueryReturn','sectionProgramReferenceOpen','foodProgramQueryJump','foodProgramQueryReturn']){const button=document.querySelector('#'+id);button.hidden=true;button.disabled=true;}
-    refreshSelectedDishProgramActions(true);
+    for(const id of ['programFoodReferenceOpen','programFoodReferenceBack','programSearchReturn','menuSectionQueryReturn','sectionProgramReferenceOpen','foodProgramQueryJump','foodProgramQueryReturn','foodProgramNoteReturn']){const button=document.querySelector('#'+id);button.hidden=true;button.disabled=true;}
+    selectedDishNoteOrigin=null;refreshSelectedDishProgramActions(true);
     document.querySelector('#foodProgramQueryStatus').hidden=true;document.querySelector('#foodProgramQueryRetry').hidden=true;document.querySelector('#foodProgramQueryRetry').disabled=true;
     document.querySelector('#menuSectionQueryJump').hidden=true;document.querySelector('#menuSectionQueryJump').disabled=true;
     // Do not advertise the previous query's prospective result count during
@@ -1332,18 +1334,25 @@ function handleClick(event) {
     if(!target?.reuse||actionTarget!==button||button.hidden||button.disabled||button.closest('[hidden],[inert],details:not([open])')||button.dataset.service!==target.service||jump.hidden||jump.disabled||jump.dataset.service!==target.service)return;
     jump.focus({preventScroll:true});jump.scrollIntoView?.({block:'nearest',behavior:'instant'});checkpointCollectionPosition();return;
   }
+  if(action==='return-selected-dish-program-note'){
+    const target=selectedDishNoteReturnProspect(),button=document.querySelector('#foodProgramNoteReturn');
+    if(!target||actionTarget!==button||button.hidden||button.disabled||button.closest('[hidden],[inert],details:not([open])')||button.dataset.noteIndex!==String(target.index)||button.dataset.service!==target.service)return;
+    const detail=target.control.closest('.dish-service-evidence');detail.open=true;
+    target.control.focus({preventScroll:true});target.control.scrollIntoView?.({block:'nearest',behavior:'instant'});checkpointCollectionPosition();return;
+  }
   if(action==='dish-note-food-program'){
     const dish=state.food.find(row=>row.id===state.dish),index=Number(actionTarget.dataset.noteIndex),note=dish?.serviceEvidence?.[index];
     const target=selectedDishProgramTarget(dish,note),detail=document.querySelector('#selectedDish');
     if(!programReferenceChooserAllowed()||state.foodUnavailable||!target||!Number.isInteger(index)||!detail.contains(actionTarget)||actionTarget.hidden||actionTarget.disabled||actionTarget.closest('[hidden],[inert],details:not([open])')||
       actionTarget.dataset.dish!==dish.id||actionTarget.dataset.service!==target.service||actionTarget.dataset.count!==String(target.count)||actionTarget.dataset.noteLabel!==note.label)return;
     const lookup=document.querySelector('#dishLookup');if(lookup.hidden)return;
-    openExactLocalFoodProgram(target.service,compatibleLocalFoodProgram(target.service));return;
+    selectedDishNoteOrigin={route:location.pathname+location.search,dish:dish.id,index,label:note.label,service:target.service,count:target.count};
+    openExactLocalFoodProgram(target.service,compatibleLocalFoodProgram(target.service));renderSelectedDishNoteReturn();return;
   }
   if(action==='open-exact-food-program'){
     const target=foodProgramQueryProspect(),button=document.querySelector('#foodProgramQueryJump'),lookup=document.querySelector('#dishLookup');
     if(!target||actionTarget!==button||button.hidden||button.disabled||button.closest('[hidden],[inert]')||button.dataset.service!==target.service||button.dataset.count!==String(target.count)||button.dataset.reuse!==String(target.reuse)||lookup.hidden)return;
-    openExactLocalFoodProgram(target.service,target.reuse);return;
+    selectedDishNoteOrigin=null;openExactLocalFoodProgram(target.service,target.reuse);renderSelectedDishNoteReturn();return;
   }
   if(action==='open-section-program-reference'){
     const target=sectionProgramReferenceProspect(),button=document.querySelector('#sectionProgramReferenceOpen');
@@ -3808,7 +3817,7 @@ function visibleStudyExamples(card){
   return studyRound?.revealed&&studyRound.examplesExpanded?card.examples:card.examples.slice(0,3);
 }
 function renderStudy() {
-  refreshSelectedDishProgramActions();
+  refreshSelectedDishProgramActions();renderSelectedDishNoteReturn();
   document.querySelector('.dish-ordering-shortcuts').hidden=true;
   refreshLabelCandidateActions();renderLabelChecklistExport();
   saveStudyCheckpoints();
@@ -8136,8 +8145,30 @@ function renderFoodProgramQueryJump(){
   button.hidden=!target;button.disabled=!target;button.dataset.service=target?.service||'';button.dataset.count=target?String(target.count):'';button.dataset.reuse=target?String(target.reuse):'false';
   if(target)button.textContent=target.reuse?'Return to '+DISH_PROGRAMS[target.service].label+' food lookup ↑':'Browse '+DISH_PROGRAMS[target.service].label+' food menu ('+target.count+' dish'+(target.count===1?'':'es')+')';
 }
+// Only an explicit same-page visit from one exact source note establishes
+// a return. No new URL, history state, or persistence is created.
+function selectedDishNoteReturnProspect(){
+  const origin=selectedDishNoteOrigin;
+  if(!origin)return null;
+  if(origin.route!==location.pathname+location.search||origin.dish!==state.dish||!compatibleLocalFoodProgram(origin.service)){
+    selectedDishNoteOrigin=null;return null;
+  }
+  if(!programReferenceChooserAllowed()||state.foodUnavailable)return null;
+  const dish=state.food.find(row=>row.id===origin.dish),note=dish?.serviceEvidence?.[origin.index],target=selectedDishProgramTarget(dish,note);
+  if(!target||target.service!==origin.service||target.count!==origin.count||note.label!==origin.label){selectedDishNoteOrigin=null;return null;}
+  // The existing global search return has priority for an exact typed scope.
+  if(foodProgramQueryProspect()?.reuse)return null;
+  const control=[...document.querySelectorAll('#selectedDish [data-action="dish-note-food-program"]')].find(b=>b.dataset.dish===origin.dish&&b.dataset.noteIndex===String(origin.index)&&b.dataset.noteLabel===origin.label&&b.dataset.service===origin.service&&b.dataset.count===String(origin.count));
+  return control&&!control.hidden&&!control.disabled?{...origin,control,name:dish.name}:null;
+}
+function renderSelectedDishNoteReturn(){
+  const button=document.querySelector('#foodProgramNoteReturn'),target=selectedDishNoteReturnProspect();
+  if(!target&&button===document.activeElement)document.querySelector('#dishServiceSelect').focus({preventScroll:true});
+  button.hidden=!target;button.disabled=!target;button.dataset.noteIndex=target?String(target.index):'';button.dataset.service=target?.service||'';
+  if(target){const text='Back to '+target.name+' · '+target.label+' ↑';if(button.textContent!==text)button.textContent=text;}
+}
 function renderProgramFoodNavigation(){
-  refreshSelectedDishProgramActions();renderFoodProgramQueryJump();
+  refreshSelectedDishProgramActions();renderFoodProgramQueryJump();renderSelectedDishNoteReturn();
   const target=programFoodProspect(),reverse=foodProgramBeverageProspect(),open=document.querySelector('#programFoodReferenceOpen'),back=document.querySelector('#programFoodReferenceBack');
   if(!target&&open===document.activeElement)elements.resultCount.focus({preventScroll:true});
   if(!reverse&&back===document.activeElement)document.querySelector('#dishServiceSelect').focus({preventScroll:true});

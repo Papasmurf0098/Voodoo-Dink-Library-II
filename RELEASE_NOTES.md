@@ -8,6 +8,8 @@
 
 **Verified revision 929 ([PR258](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/258)):** CI both zones 1,648/1,648, exact local UTC also passed; Pages all3 jobs, 183/183 exact files. Actual 320×568 root32 chart/roster and return to original words verified.
 
+**Candidate 937:** One context-checked return from local food lookup to the exact originating selected-dish note, preserving local words and drink filters; existing typed-search return takes priority.
+
 **Candidate 936:** Exact selected-dish special notes open their separately counted source menu without changing the pairing dish, drink search or filters. Same local lookup can be resumed rather than reset.
 
 **Candidate 935:** Preserve exact verified 929 main documentation and compact the active recovery memory before it reaches the fixed 50 kB limit.
