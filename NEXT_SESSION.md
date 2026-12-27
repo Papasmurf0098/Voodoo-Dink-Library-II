@@ -33,6 +33,10 @@ Earlier verification: [1024 recovery archive](NEXT_SESSION_HISTORY_through-1024.
 
 ## Resume the current batch
 
+## Candidate 1030 — direct small budget pairing shortlist.
+
+One or two exact reviewed matches expose names and single dated regular placements with original units or unit-not-stated, headings/windows, no guessing. Multi-placement and larger/zero/blocked results remain count-only; opening/Back unchanged. RED2→GREEN4.
+
 ## Candidate 1029 — exact archive of verified 1024.
 
 Five published source files, 48227 exact bytes. Preserve immutable docs, prior candidate headings and archive links; current guide and measured scorecard updated.

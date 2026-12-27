@@ -57,11 +57,11 @@ Archive 992: [Through 992](METRICS_HISTORY_through-992.md). [Manifest](audits/do
 
 Archive 999: [Through 999](METRICS_HISTORY_through-999.md). [Manifest](audits/docs-archive-through-999.json).
 
-1006 actual live Chrome CSS320×568/root32: bourbon vanilla 31, whiskey pine primary 2 vs manual 3, independent pine 1, bourbon pine 0 (explicit absence caveat); returned exact four questions. Eight measured layouts zero issues/short targets; buttons 332/297/332/472 CSS px. 278/278 exact public paths, 1,860 tests per zone. Simulated not physical or disconnected.
+1006: 278/278 paths, 1,860 tests per zone; four exact taste searches and returns, eight narrow enlarged-text views zero layout/target issues. Exact measures in archive.
 
 Archive 1006: [Through 1006](METRICS_HISTORY_through-1006.md). [Manifest](audits/docs-archive-through-1006.json).
 
-1012 actual publication: 284/284 exact paths, 1875 tests each timezone. CSS320×568/root32 actual proof80/40 ABV with separate alternate43/86, source/back focus and comparison40/45 with exact returns. Offline pack complete 0→25/25 PDFs, core19/19/menu verified, separate recheck25/25; no automatic pack fetch. Eight measurements zero overflow; first comparison three short targets, repeat zero. Synthetic desktop not physical device or actual disconnection.
+1012: 284/284 paths, 1875 tests per zone; strength/alternate and exact return checks. PDF pack 0→25/25 independently rechecked, core19/19/menu. Full simulated layout observations in archive.
 
 Archive 1012: [Through 1012](METRICS_HISTORY_through-1012.md). [Manifest](audits/docs-archive-through-1012.json).
 

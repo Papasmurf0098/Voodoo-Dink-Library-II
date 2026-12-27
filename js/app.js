@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1029;
+const APP_REVISION = 1030;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -8773,9 +8773,19 @@ function pairingQuestionProspect(){
     category&&state.category!=='All'&&state.category!==category||
     family&&!category&&state.family==='All'&&state.category!=='All');
   const available=scopeBlocked?[]:filterCatalog(state.entries,{...state,family:family||state.family,category:category||state.category,query:budget,dish:dish.id,dishLegacy:''});
-  const count=second?available.filter(entry=>hasExactTablePairing(entry,dish.id,second.id)).length:available.length;
+  const matches=second?available.filter(entry=>hasExactTablePairing(entry,dish.id,second.id)):available;
+  const count=matches.length;
   const blocked=scopeBlocked||Boolean(second&&!facets.dishCounts.get(dish.id));
-  return {dish,second,family,category,budget,count,blocked,scopeBlocked};
+  // A small fully scoped shortlist saves a detour during service. Do not
+  // choose between multiple regular placements or infer an unstated unit.
+  const price=parseRegularDrinkPriceQuery(budget);
+  const quotes=!blocked&&price&&count>0&&count<=2?matches.map(entry=>{
+    const all=getPublishedRegularDrinkPriceRates(entry,state.menuSection),rates=matchingRegularDrinkPriceRates(entry,price,state.menuSection);
+    const scope=all.length===1&&rates.length===1?comparableRegularRate(rates[0]):null;
+    return scope?{name:entry.name,rate:rates[0],unit:scope.unit}:null;
+  }):[];
+  const shortlist=quotes.every(Boolean)?quotes:[];
+  return {dish,second,family,category,budget,count,blocked,scopeBlocked,shortlist};
 }
 function validPairingQuestionReturn(marker,targetRoute){
   if(!marker||typeof marker.originRoute!=='string'||marker.originRoute.length>4000||marker.targetRoute!==targetRoute||state.selectedId||state.scope!=='all'||state.trainingOnly||state.ingredientsOnly||state.tastingOnly||marker.budget!==undefined&&typeof marker.budget!=='string'||state.query!==(marker.budget||'')||(state.dish||state.pendingDish)!==marker.dish)return null;
@@ -8814,9 +8824,10 @@ function renderPairingQuestion(){
     const prior=state.dish&&state.dish!==target.dish.id?state.food.find(row=>row.id===state.dish):null;
     const scope=target.category||target.family,changes=[target.family&&state.family==='All'?target.family+' family':'',target.category&&state.category==='All'?target.category+' category':''].filter(Boolean);
     const count=target.count+(target.second?' shared':'')+' reviewed '+(scope?scope+' ':'')+'pairing'+(target.count===1?'':'s');
-    const priced=target.budget?' '+target.budget+' · recorded regular price placements; confirm unit/current price'+(!target.count?' · no recorded budget match; not evidence of no available pairing':''):'';
+    const quotes=target.shortlist.map(({name,rate,unit})=>name+' · '+rate.rate+(unit?'':' (unit not stated)')+' · '+(rate.section==='brunch'?'Brunch · ':'')+rate.heading+(rate.window?' · '+rate.window:''));
+    const priced=target.budget?' '+target.budget+' · recorded regular price placements; confirm unit/current price'+(!target.count?' · no recorded budget match; not evidence of no available pairing':quotes.length?' · '+quotes.join('; '):''):'';
     const label=target.scopeBlocked?'Requested '+scope+' is outside current family/category filters · change filters first':target.blocked?'No shared reviewed pairings · '+target.dish.name+' has no reviewed suggestions':('Show '+count+' for '+target.dish.name+(target.second?' and '+target.second.name:'')+priced+(prior?' · replace '+prior.name:'')+(changes.length?' · select '+changes.join(' and ')+' · keep other drink filters':' · keep drink filters'));
-    renderDirectAnswer(button,label,!target.blocked,[count]);
+    renderDirectAnswer(button,label,!target.blocked,[count,...target.shortlist.map(({rate})=>rate.rate)]);
   }
 }
 function menuSectionQueryProspect(){
