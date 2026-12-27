@@ -4,7 +4,7 @@
 
 ## Current release
 
-Verified revision 1061: [PR281](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/281), 2,001 tests per zone, 332 exact paths. Desktop Chrome confirms fixed toolbar and original source qualification at 320×568 / doubled text; no physical phone/disconnect test.
+Verified revision 1066: [PR282](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/282), 2,011 tests per zone, 338 exact paths. Desktop Chrome verified exact source line and reciprocal switches at 320×568 / doubled text; immediate reload limitation tracked, no physical phone/disconnect test.
 
 ## Quick guide
 
@@ -120,3 +120,6 @@ Archive 1041: [README](README_HISTORY_through-1041.md) · [NEXT_SESSION](NEXT_SE
 
 [Archive 1061](README_HISTORY_through-1061.md). [Manifest](audits/docs-archive-through-1061.json).
 [Recovery](NEXT_SESSION_HISTORY_through-1061.md) · [Backlog](BACKLOG_HISTORY_through-1061.md) · [Metrics](METRICS_HISTORY_through-1061.md) · [Release](RELEASE_NOTES_HISTORY_through-1061.md).
+
+[Archive 1066](README_HISTORY_through-1066.md). [Manifest](audits/docs-archive-through-1066.json).
+[Recovery](NEXT_SESSION_HISTORY_through-1066.md) · [Backlog](BACKLOG_HISTORY_through-1066.md) · [Metrics](METRICS_HISTORY_through-1066.md) · [Release](RELEASE_NOTES_HISTORY_through-1066.md).

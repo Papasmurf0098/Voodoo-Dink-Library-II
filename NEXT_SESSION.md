@@ -2,7 +2,7 @@
 
 Immutable archive manifests are indexed in [README](README.md).
 
-## Resume immediately — verified revision 1061 (exact archives through 813, 899, 916, 929, 939, 947, 954, 959, 965, 971, 976, 981, 987, 992, 999, 1006, 1012, 1018, 1024, 1030, 1035, 1041, 1046, 1051, 1056 and 1061)
+## Resume immediately — verified revision 1066 (exact archives from 813)
 
 899 `5bd319828fd53d46ef3260225dbf658bd9587586`
 916 `a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0`
@@ -41,14 +41,21 @@ Immutable archive manifests are indexed in [README](README.md).
 
 1056 `628bc6c184f6218ba7ac88de4202bfff4dd27612`
 1061 `1306364ff8a79738aaf77f1c493d2d8dc10e61a9`
+1066 `78dc266af7c8d7a64218a1a570885abaea863841`
 
-Verified live1056 · [PR280](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/280) tree7f8d7469fca559ca15537da1134bf8c607253464, merge29f3ec600643a82fd6f502ae74d8ffce7d68c677. [CI52119321598](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52119321598) 1993/1993 NY22/UTC24 (local NY same),44 hashes zero fail/cancel/skip/todo. [Pages52120674983](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52120674983) all3 success,326/326 paths. Actual Chrome320×568/root32 ABV rectangular card542.4×263 unchanged, rank highlighted, zero overflow/undersize. Guide Drink jump229px from top vs old heading1701px; one tap heading focus top15.8. Rosemary syrup two source findings distinct, original0.75oz, no actual recipe/allergen claim; caution below first screen in858px card (1061 pending). Avocado optional bacon, Gumbo shellfish no exact mention not evidence of absence, shrimp listed. Normal close/reopen. Desktop simulation, no physical device/VoiceOver/disconnect or fresh cache count. User report14:13UTC.
+Verified 1056: 1,993 per zone, 326 paths; [full recovery](NEXT_SESSION_HISTORY_through-1056.md).
 
 Earlier: [1056 archive](NEXT_SESSION_HISTORY_through-1056.md), [1051 archive](NEXT_SESSION_HISTORY_through-1051.md), [1046 archive](NEXT_SESSION_HISTORY_through-1046.md).
 
 ## Resume the current batch
 
-Verified live1061 · PR281 main 1306364ff8a79738aaf77f1c493d2d8dc10e61a9 tree7dd54d6139a9adc254f52f114e7a4fc166eaea1d. CI52121564171 2,001/2,001 per zone, local NY same; Pages52122866883 all3 success; 332/332 exact paths. Chrome desktop panel scroll116→0, reader3025px unchanged; close restored focus/query. At 320×568/root32 panel scroll0, reader12633, toolbar11–76, close21–65, center hit true, no measured issues/undersize; close works. Rosemary source warning displayed first, original 0.75oz and separate recorded absence unchanged. No physical phone/VoiceOver/disconnect. Report Dec27 14:31UTC.
+Verified 1061: 2,001 per zone, 332 paths; [full recovery](NEXT_SESSION_HISTORY_through-1061.md).
+
+Verified 1066 · PR282 main 78dc266af7c8d7a64218a1a570885abaea863841 tree31f803ef489ac2f18205b442a375f90126d4103b. CI52123510220 exact merge a6f3dca9b8979a120e1c94e97a6b425197036328, 2011/2011 NY22/UTC24,44 hashes; local NY same. Pages52125389444 all3 success,338/338 paths. Chrome exact rosemary source 0.75oz focused, outer0 reader2337; reciprocal recorded/original focus and route verified, marker on reload. 320×568/root32 reader10670 then9545, toolbar11–76 and close21–65 visible/hit, no measured overflow/undersize. Rapid close/reload reopened once; settled reload stayed closed. Exact match line136.8–290.4, return control−458 to−312 (1074/1075 candidates). No physical phone/VoiceOver/disconnect. Report Dec27 14:53UTC.
+
+## Candidate 1076 — archive exact verified 1066.
+
+Five byte-identical docs with source manifest and regression checks; current handoff updated.
 
 ## Candidate 1075 — put recorded-return beside exact marked original line.
 
@@ -454,3 +461,5 @@ Exact historical snapshots: [Through 499](NEXT_SESSION_HISTORY_through-499.md) �
 [Archive 1056](NEXT_SESSION_HISTORY_through-1056.md). [Manifest](audits/docs-archive-through-1056.json).
 
 [Archive 1061](NEXT_SESSION_HISTORY_through-1061.md).
+
+[Archive 1066](NEXT_SESSION_HISTORY_through-1066.md).

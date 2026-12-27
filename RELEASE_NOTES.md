@@ -22,6 +22,10 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1061:** 2,001 tests per zone, 332 published paths; actual toolbar visible at desk and 320×568/200% CSS text. [PR281](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/281).
 
+**Verified 1066:** 2,011 tests per zone; 338 paths, exact original source landing and reciprocal recorded/original navigation verified. [PR282](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/282).
+
+**Candidate 1076:** Exact verified1066 documentation archive and current recovery.
+
 **Candidate 1075:** Existing recorded-note return sits beside a unique highlighted original ingredient line, preserving source order.
 
 **Candidate 1074:** Original source disclosure and reciprocal jumps checkpoint immediately; rapid-reload regression tests.
@@ -175,3 +179,5 @@ Exact historical snapshots: [Through 499](RELEASE_NOTES_HISTORY_through-499.md) 
 [Archive 1056](RELEASE_NOTES_HISTORY_through-1056.md). [Manifest](audits/docs-archive-through-1056.json).
 
 [Archive 1061](RELEASE_NOTES_HISTORY_through-1061.md).
+
+[Archive 1066](RELEASE_NOTES_HISTORY_through-1066.md).
