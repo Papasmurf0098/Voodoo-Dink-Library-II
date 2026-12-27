@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 869:** If opening takes longer than 15 seconds or the main app module fails, the original startup screen offers a retry that preserves saved data. Optional remote typography loads without intentionally blocking screen rendering; system fallback remains, and normal app-level recovery is unchanged. This addresses a reproducible missing recovery path; the exact cause of the earlier cloud-browser stall remains unverified.
+
 **Candidate 868:** Search between two dollar values (for example, between $10 and $15) in any regular menu price lookup. Both endpoints count, exact printed units and portions remain distinct, invalid reversed bounds explain how to correct, and specials are not silently included.
 
 **Candidate 867:** Five matching ABV-only references: Crown Royal Fine De Luxe, Empress 1908 Indigo Gin and all three separately named Don Fulano core tequilas. Distinguish producer declaration from dated independently judged samples; proof remains catalog-recorded. 147→152 of 188 eligible numeric reference cards.
@@ -14,13 +16,13 @@
 
 **Candidate 863:** Find the second dish in a shared pairing by typing a regular price or budget into its existing search. Native options emphasize the exact meal/portion amount matching the search, with the existing shared-drink count. Full regular rates stay separate from combination and special prices at selection; current choice is retained if it falls outside a new search.
 
-**Candidate 862:** Use the same explicit currency and budget searches inside Compare. Matching candidates display their named regular menu price placement and printed unit before opening; an enabled library section remains exact, and promotional or unknown amounts are excluded. Name search clears price cues without changing the current comparison.
+**Verified 862:** Use the same explicit currency and budget searches inside Compare. Matching candidates display their named regular menu price placement and printed unit before opening; an enabled library section remains exact, and promotional or unknown amounts are excluded. Name search clears price cues without changing the current comparison.
 
-**Candidate 861:** Type an exact dollar amount, under $15 or at most $15 in the main drink search to find dated exact regular menu prices. Results and dish-pairing cards show the precise matching menu placement, with its printed unit. Existing filters and section counts remain accurate; promotions, unknown amounts and inferred per-serving prices are excluded. Ordinary name/flavor search remains unchanged.
+**Verified 861:** Type an exact dollar amount, under $15 or at most $15 in the main drink search to find dated exact regular menu prices. Results and dish-pairing cards show the precise matching menu placement, with its printed unit. Existing filters and section counts remain accurate; promotions, unknown amounts and inferred per-serving prices are excluded. Ordinary name/flavor search remains unchanged.
 
-**Candidate 860:** Find regular dishes by typing an exact currency amount such as $19.99, or budget wording such as under $20 or at most $20 in the existing dish lookup. Results retain exact meal service and all recorded portion prices, emphasizing only matching amounts. Specials, combinations, and add-ons are explicitly separate; no current-price guarantee.
+**Verified 860:** Find regular dishes by typing an exact currency amount such as $19.99, or budget wording such as under $20 or at most $20 in the existing dish lookup. Results retain exact meal service and all recorded portion prices, emphasizing only matching amounts. Specials, combinations, and add-ons are explicitly separate; no current-price guarantee.
 
-**Candidate 859:** Exact strength comparison searches with mixed source evidence can now be narrowed to eligible matching numeric sources in one tap. The toggle preserves dish, library and additional-reference scopes, pagination and the already-open comparison. It stays explicit when a later numeric query has zero sourced matches and clears on ordinary or invalid searches.
+**Verified 859:** Exact strength comparison searches with mixed source evidence can now be narrowed to eligible matching numeric sources in one tap. The toggle preserves dish, library and additional-reference scopes, pagination and the already-open comparison. It stays explicit when a later numeric query has zero sourced matches and clears on ordinary or invalid searches.
 
 **Verified 858:** Five named product sources: standard Fortaleza Reposado/Añejo, Casamigos Mezcal Joven, Del Maguey Tobalá and a visually verified 2019 producer booklet photo of 1792 Small Batch at 46.85% / 93.7 proof. 136→141/188 matched. Historic bottle photo scoped to depicted release, not actual venue bottle.
 
