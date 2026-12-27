@@ -1132,7 +1132,13 @@ export function searchBrunchStandaloneOrdering(query='',service=''){
   if((service==='Brunch'&&!normalized)||['brunch sides','brunch side','odds n ends','odds and ends','brunch odds n ends','brunch odds and ends'].includes(normalized))return [...BRUNCH_STANDALONE_ORDERING];
   const term=explicit?normalized.slice(7):normalized;
   if(!explicit&&service!=='Brunch'&&!['cheddar waffle','multi grain toast','multigrain toast','breakfast potatoes'].includes(term))return [];
-  return BRUNCH_STANDALONE_ORDERING.filter(row=>normalizeText(row.name)===term||(row.name==='Multi-grain Toast'&&term==='multigrain toast'));
+  const tokens=term.split(' ').filter(Boolean);
+  if(!tokens.length)return [];
+  return BRUNCH_STANDALONE_ORDERING.filter(row=>{
+    const aliases=[normalizeText(row.name),...(row.name==='Multi-grain Toast'?['multigrain toast']:[])];
+    if(!explicit&&service!=='Brunch')return aliases.includes(term);
+    return aliases.some(alias=>tokens.every(token=>alias.split(' ').some(word=>word.startsWith(token))));
+  });
 }
 
 export function searchDishLookup(dishes,query='',service=''){
