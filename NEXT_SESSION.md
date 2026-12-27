@@ -65,6 +65,8 @@ Verified [1133 (PR295)](NEXT_SESSION_HISTORY_through-1133.md): 2,212 tests/zone;
 ## Verified 1138 (PR296)
 Main 224954e3f5ad80df0694690a17e4d9394438c23b, exact tree; 2,232/2,232 both CI zones and local NY, 417 exact paths. Five fully visible/hit-tested actions at CSS 320×568/root32; proof y−2012→194, hidden-answer reveal and exact focus return. [Exact archive](NEXT_SESSION_HISTORY_through-1138.md).
 
+## Candidate 1151 — partial single or one-sided drink pairing for an exact dish; optional roster retry and explicit evidence gaps.
+
 ## Candidate 1150 — one partial drink in a scoped tasting, independent review, original field or recorded-list comparison; exact anchor and scope retained.
 
 ## Candidate 1149 — partial price questions cannot guess drink vs food; wait for optional menu then explicit choice.

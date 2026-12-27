@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1150;
+const APP_REVISION = 1151;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -9303,7 +9303,7 @@ function oneSidedComparisonChoice(query,intent,delimiters,join){
   const {anchor,words,anchorFirst}=matches[0];
   if(filterCatalog([anchor],{...state,query:''}).length!==1)return null;
   return {words,historical:false,eligible:entry=>entry.id!==anchor.id,label:'recorded '+intent.kind+' comparison · '+anchor.name+' is fixed.',
-    question:name=>intent.prefix+(anchorFirst?anchor.name+join+name:name+join+anchor.name)+'?'};
+    question:name=>intent.prefix+(anchorFirst?anchor.name+join+name:name+join+anchor.name)+(intent.suffix||'')+'?'};
 }
 function numericComparisonChoiceIntent(query){
   return oneSidedComparisonChoice(query,namedNumericComparisonIntent(query),/ (?:or|vs|versus) /g,' or ');
@@ -9317,7 +9317,8 @@ function possibleListedDishName(words){
   return state.foodUnavailable||dishProgramNames.has(words)||state.food.some(dish=>dish.status==='listed'&&[dish.name,...(dish.aliases||[])].some(name=>(' '+normalizeText(name)+' ').includes(' '+words+' ')));
 }
 function namedDrinkChoiceIntent(query){
-  const comparison=numericComparisonChoiceIntent(query)||sourceComparisonChoiceIntent(query);if(comparison)return comparison;
+  const comparison=numericComparisonChoiceIntent(query)||sourceComparisonChoiceIntent(query)||dishComparisonChoiceIntent(query);if(comparison)return comparison;
+  const pairing=singlePairingChoiceIntent(query);if(pairing)return pairing;
   const availability=namedAvailabilityQuestionSubject(query);
   if(availability)return {words:availability,historical:true,label:'no stock answer is established.',question:name=>'Is '+name+(explicitLimitedAvailabilityQuestion(query)?' limited?':' available?')};
   const strength=namedStrengthQuestionIntent(query);
@@ -9344,22 +9345,41 @@ function namedDrinkChoiceIntent(query){
 function exactListedDrinkName(name){
   return resolveExactListedDrink(state.entries,name);
 }
-function exactNamedDishPairingComparison(query,menuPending=false){
+function namedDishPairingParts(query,menuPending=false){
   const text=normalizeText(query).replace(/^study pairings for /,'compare pairings for '),explicit=/^compare pairings for (.+)$/.exec(text),spoken=/^(?:how do |do (?:both )?)(.+)$/.exec(text);
-  const words=explicit?.[1]||spoken?.[1];if(!words)return null;
-  const matches=new Map();
-  // Parse every possible delimiter, accepting only a single full named
-  // dish and unique distinct drink pair. No inferred ranking or fuzzy names.
+  const words=explicit?.[1]||spoken?.[1];if(!words)return [];
+  const parts=[];
   for(const boundary of words.matchAll(explicit?/ with /g:/ (?:pair|go) with /g)){
     const dishWords=words.slice(boundary.index+boundary[0].length),dish=exactListedDishName(dishWords);
     if(!dish&&!(menuPending&&dishWords.length>0&&dishWords.length<=120))continue;
-    const pair=words.slice(0,boundary.index);
+    parts.push({pair:words.slice(0,boundary.index),dish,dishWords});
+  }
+  return parts;
+}
+function exactNamedDishPairingComparison(query,menuPending=false){
+  const matches=new Map();
+  // Parse every possible delimiter, accepting only a single full named
+  // dish and unique distinct drink pair. No inferred ranking or fuzzy names.
+  for(const {pair,dish,dishWords} of namedDishPairingParts(query,menuPending)){
     for(const split of pair.matchAll(/ (?:and|vs|versus) /g)){
       const entry=exactListedDrinkName(pair.slice(0,split.index)),second=exactListedDrinkName(pair.slice(split.index+split[0].length));
       if(entry&&second&&entry.id!==second.id)matches.set(entry.id+'|'+second.id+'|'+(dish?.id||dishWords),{entry,second,dish,mode:'compare',unit:'pairing-compare',...(menuPending?{dishWords}:{})});
     }
   }
   return matches.size===1?[...matches.values()][0]:null;
+}
+function dishComparisonChoiceIntent(query){
+  if(state.foodUnavailable||normalizeText(query).startsWith('study '))return null;
+  const parts=namedDishPairingParts(query);if(parts.length!==1)return null;
+  const {pair,dish}=parts[0];
+  const choice=oneSidedComparisonChoice(query,{words:pair,kind:'pairing with '+dish.name,prefix:'Compare pairings for ',suffix:' with '+dish.name},/ (?:and|vs|versus) /g,' and ');
+  return choice&&!possibleListedDishName(choice.words)?choice:null;
+}
+function singlePairingChoiceIntent(query){
+  if(state.foodUnavailable)return null;
+  const intent=namedDrinkDishQuestionIntent(query),dish=intent&&exactListedDishName(intent.dishWords);
+  if(!dish||exactListedDrinkName(intent.drinkWords)||possibleListedDishName(intent.drinkWords))return null;
+  return {words:intent.drinkWords,historical:false,label:'recorded pairing with '+dish.name+'; missing suggestion is an evidence gap.',question:name=>'Does '+name+' pair with '+dish.name+'?'};
 }
 function primaryCompareStage(unit){
   const stages={'tasting-compare':'Palate','tasting-compare-palate':'Palate','tasting-compare-aroma':'Aroma','tasting-compare-body':'Body','tasting-compare-finish':'Finish'};return Object.hasOwn(stages,unit)?stages[unit]:'';
@@ -9428,10 +9448,13 @@ function computeExactNamedDrinkComparison(query){
   }
   return pairs.size===1?[...pairs.values()][0]:null;
 }
-function drinkDishQuestionSubject(query){
+function namedDrinkDishQuestionIntent(query){
   const text=normalizeText(query),match=/^does (.+) (?:pair|go) with (.+)$/.exec(text);
-  if(!match)return null;
-  const entry=exactListedDrinkName(match[1]);return entry?{entry,words:match[2]}:null;
+  return match?{drinkWords:match[1],dishWords:match[2]}:null;
+}
+function drinkDishQuestionSubject(query){
+  const intent=namedDrinkDishQuestionIntent(query),entry=intent&&exactListedDrinkName(intent.drinkWords);
+  return entry?{entry,words:intent.dishWords}:null;
 }
 function exactDrinkDishPairingCheck(query){
   const named=drinkDishQuestionSubject(query),dish=named&&exactListedDishName(named.words);
@@ -10312,7 +10335,7 @@ function renderPartialFoodProgramRecovery(current=null){
   }else button.removeAttribute('aria-label');
 }
 function foodProgramQueryUnavailable(){
-  return programReferenceChooserAllowed()&&state.foodUnavailable&&Boolean(exactFoodProgramQuery(state.query)||exactFoodBudgetQuery(state.query)||isVenueDayFoodQuery(state.query)||isVenueDayChoiceQuery(state.query)||pairingQuestionSubject(state.query)||drinkDishQuestionSubject(state.query)||exactNamedDishPairingComparison(state.query,true)||(dishDetailQuestionSubject(state.query)||namedPriceQuestionSubject(state.query)||namedComponentQuestionIntent(state.query))&&!exactDrinkQuestion());
+  return programReferenceChooserAllowed()&&state.foodUnavailable&&Boolean(exactFoodProgramQuery(state.query)||exactFoodBudgetQuery(state.query)||isVenueDayFoodQuery(state.query)||isVenueDayChoiceQuery(state.query)||pairingQuestionSubject(state.query)||namedDrinkDishQuestionIntent(state.query)||namedDishPairingParts(state.query,true).length||(dishDetailQuestionSubject(state.query)||namedPriceQuestionSubject(state.query)||namedComponentQuestionIntent(state.query))&&!exactDrinkQuestion());
 }
 function renderFoodProgramQueryStatus(){
   const notice=document.querySelector('#foodProgramQueryStatus'),button=document.querySelector('#foodProgramQueryRetry'),show=foodProgramQueryUnavailable();

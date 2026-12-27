@@ -52,6 +52,8 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1138:** 2,232 tests per zone; 417 paths; five source-adjacent study actions visible at 320×568/root32, exact proof return. [PR296](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/296) · [Exact archive](RELEASE_NOTES_HISTORY_through-1138.md).
 
+**Candidate 1151:** Resolve a partial drink name against an exact dish, keeping the pairing source and library filters separate.
+
 **Candidate 1150:** Resolve one short name in a scoped reference comparison without changing the requested source or exact counterpart.
 
 **Candidate 1149:** Partial price questions wait for the food roster and avoid cross-domain guesses.
