@@ -1,6 +1,6 @@
 # Voodoo Drink Library II · verified recovery handoff
 
-## Resume immediately — verified revision 976 (exact archives through 813, 899, 916, 929, 939, 947, 954, 959, 965, 971 and 976)
+## Resume immediately — verified revision 981 (exact archives through 813, 899, 916, 929, 939, 947, 954, 959, 965, 971, 976 and 981)
 
 Archive 899 main `5bd319828fd53d46ef3260225dbf658bd9587586`; tree: [899 manifest](audits/docs-archive-through-899.json).
 Archive 916 main `a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0`; tree: [916 manifest](audits/docs-archive-through-916.json).
@@ -12,12 +12,17 @@ Archive 959 main `50a4e79e2ad8151655147f780edb374763847d16`; tree: [959 manifest
 Archive 965 main `5c2d9a763e3854dffb98490326733d0e3c1da13a`; tree: [965 manifest](audits/docs-archive-through-965.json).
 Archive 971 main `49c5f4f0cb2bf4772f54ee4175e311525e2b2fae`; tree: [971 manifest](audits/docs-archive-through-971.json).
 Archive 976 main `ba5d769799f95dc68a65436a6d07cdca6cbbe5f1`; tree: [976 manifest](audits/docs-archive-through-976.json).
+Archive 981 main `99e46e88dc069b9dd6053dd585ff02afc14282fc`; tree: [981 manifest](audits/docs-archive-through-981.json).
 
-Verified live 976: [PR266](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/266), main `ba5d769799f95dc68a65436a6d07cdca6cbbe5f1`, exact tree `c54cc241ce971c04de41a5529053bc5e92775c0e`, merge `5683fa9518544a8e62219f50fcfe8dce5e2874ce`. [CI52085450461](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52085450461) NY22/UTC24 1,776/1,776 each, zero fail/cancel/skip, 44 hashes. [Pages52086678735](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52086678735) all3 success, 225/225 exact published paths. Actual Chrome CSS320×568/root32: three labeled groups collapsed by default; Wine/Crabcake Benedict→Raw Oysters+Gumbo exact shared1 Santa Margherita and Back original selection/question/focus; exact Santa Margherita/oyster reason retained Gumbo; Meiomi/oysters evidence gap not unsuitable, exact focus return. Four measured views zero layout issues/effective short targets. Cached971 update ready/exact976 after reopening own tab. No physical-device claim. User informed09:17 UTC.
+Verified live 981: [PR267](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/267), main `99e46e88dc069b9dd6053dd585ff02afc14282fc`, tree `c40dfc8f1b1707c1b5066a9088570bcddffc2aad`, exact merge `d80259a111c641efd42c1a24dfd2c5c67ac5ee14`. [CI52087068893](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52087068893) NY22/UTC24 1,791/1,791 each, zero fail/cancel/skip,44 hashes. [Pages52088643705](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52088643705) all3 jobs,231/231 exact bytes. Actual Chrome CSS320×568/root32 exact981: Wine + cross-family Meiomi/Black Magic comparison explains excluded Black Magic only; Clear family Wine only preserves exact query, focuses answer. Monkey Shoulder origin focus Speyside-focused blend, Scotland and exact return. Mimosa $18/person, Brunch Bottomless Sat–Sun open–3 PM/2h and checked date; Bud Light4.2% reference, menu differs, check served bottle/keg; Meiomi vintage/label needed no numeric. Five measured views zero issues/effective short targets. Material UI opportunity: actual answer button heights Mimosa419px, Bud Light258px, unknown Meiomi177px at root32; prioritize concise accessible layout, keep all material qualifiers/source available. No physical device claim. User informed09:35 UTC.
 
-Earlier 971,965,959 verification: [976 recovery archive](NEXT_SESSION_HISTORY_through-976.md), [971 recovery archive](NEXT_SESSION_HISTORY_through-971.md), [965 recovery archive](NEXT_SESSION_HISTORY_through-965.md), [959 archive](NEXT_SESSION_HISTORY_through-959.md).
+Earlier 976,971,965,959 verification: [981 recovery archive](NEXT_SESSION_HISTORY_through-981.md), [976 recovery archive](NEXT_SESSION_HISTORY_through-976.md), [971 recovery archive](NEXT_SESSION_HISTORY_through-971.md), [965 archive](NEXT_SESSION_HISTORY_through-965.md), [959 archive](NEXT_SESSION_HISTORY_through-959.md).
 
 ## Resume the current batch
+
+## Candidate 987 — preserve exact verified 981 development archive
+
+Five published source files, 48314 bytes. Preserve exact archive links and historic candidate headings; unchanged <50k guard. Final31/31 each zone.
 ## Candidate 986 — exact sourced general style question, existing guide.
 
 Explicit guide action, unchanged drink/dish filters, no product inference or unrelated style practice. Category/same-guide comparison only. RED2→GREEN2. Exact-row membership regression 2,520 cases equivalent; final16/16 each zone.
@@ -34,21 +39,16 @@ Wine/cocktail/beer etc explicit family narrows All only when chosen, preserves r
 
 Separate lunch/dinner and printed portion/date, no inferred special. Complete short menu description only (≤100 chars); long stays explicit, no partial recipe/allergen claim. RED2→GREEN2; final12/12 each zone.
 
-## Candidate 981 — exact verified 976 development archive
+## Published candidates 977–981 (exact prior detail archived)
 
-Five exact published source documents, 48838 bytes; immutable past snapshots, previous headers/links, unchanged <50k guard. Final31/31 each zone.
-## Candidate 980 — scoped price and ABV previews, no numeric inference.
+- Candidate 981 — exact verified 976 development archive
+- Candidate 980 — scoped price and ABV previews, no numeric inference.
+- Candidate 979 — exact identity, origin and producer questions.
+- Candidate 978 — one sufficient exact-question filter recovery.
+- Candidate 977 — exact question explains excluded named drinks without widening filters.
 
-Single regular price exact printed unit, source heading/window and date; multiple placements counted rather than conflated. Known numeric reference ABV only; explicit menu/source conflict, alternate reference, bottle/keg check. Recipe/vintage unknowns no number. Final14/14 both zones.
-## Candidate 979 — exact identity, origin and producer questions.
+Exact detail: [981 recovery archive](NEXT_SESSION_HISTORY_through-981.md).
 
-Open existing overview or exact stored fact with previous query and filters retained; no new facts or venue inference. Origin example; RED2→GREEN4, final18/18 each zone.
-## Candidate 978 — one sufficient exact-question filter recovery.
-
-Explicitly remove only the uniquely sufficient restriction, preserve question and other restrictions, focus answer without opening. No shortcut if two filters need changing. Stale action denied; ordinary typing keeps focus. Evaluate only one/two exact rows, not whole catalog. RED3→GREEN3; final16/16 each zone.
-## Candidate 977 — exact question explains excluded named drinks without widening filters.
-
-Recognized whole names outside current filters show only the excluded identities and prompt explicit filter change. No new source, private-scope inference, stale notice, or irrelevant food outage; matching answers retain prior explicit action. RED3 → GREEN3; final15/15 each zone.
 ## Published candidates 972–976 (exact prior detail archived)
 
 - Candidate 976 — archive exact verified 971 development history
@@ -197,3 +197,5 @@ Exact verified documentation through 965: [Through 965](NEXT_SESSION_HISTORY_thr
 Exact verified documentation through 971: [Through 971](NEXT_SESSION_HISTORY_through-971.md). [Manifest](audits/docs-archive-through-971.json).
 
 Exact verified documentation through 976: [Through 976](NEXT_SESSION_HISTORY_through-976.md). [Manifest](audits/docs-archive-through-976.json).
+
+Exact verified documentation through 981: [Through 981](NEXT_SESSION_HISTORY_through-981.md). [Manifest](audits/docs-archive-through-981.json).

@@ -13,7 +13,7 @@ Earlier detailed metrics through 916 are archived in [exact verified snapshot](M
 | Current supplemental samples | 301 (161 Whiskey,91 Spirit,35 Wine,13 Beer,1 RTD), 277 aroma,296 palate/texture,255 finish. |
 | Physical device | Desktop CSS viewport and text simulation only; physical iPhone/VoiceOver/install-disconnect unverified. |
 
-Older measured results, including candidates 917–924, remain in the exact archives. [976 metrics snapshot](METRICS_HISTORY_through-976.md).
+Older measured results, including candidates 917–981, remain in the exact archives. [976 metrics snapshot](METRICS_HISTORY_through-976.md).
 
 Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Through 635](METRICS_HISTORY_through-635.md) · [Through 710](METRICS_HISTORY_through-710.md) · [Through 813](METRICS_HISTORY_through-813.md) · [Through 899](METRICS_HISTORY_through-899.md). [Latest archive manifest](audits/docs-archive-through-899.json).
 
@@ -47,3 +47,10 @@ Exact verified documentation through 971: [Through 971](METRICS_HISTORY_through-
 - Candidate 980 exact price/ABV known single scope now visible before opening source; no measured real-user latency.
 
 Exact verified documentation through 976: [Through 976](METRICS_HISTORY_through-976.md). [Manifest](audits/docs-archive-through-976.json).
+
+- Candidate 982: Gumbo two exact meal/portion prices at lookup before source open, no merged service value. Candidate 983 synthetic Wine+Raw Oysters count3 from All, explicit selection and exact return. No measured guest or physical-device behavior.
+- Candidate 986 exact-row membership: 2,520 sampled filter states equal full-roster membership, both zones; 1,944-case synthetic benchmark 138.55ms full vs 9.42ms named rows, single Node run. Candidate985 cross-question 65/65 each zone. No measured UI latency.
+
+Exact verified documentation through 981: [Through 981](METRICS_HISTORY_through-981.md). [Manifest](audits/docs-archive-through-981.json).
+
+- Verified981 desktop CSS320×568/root32: Mimosa answer button419px, Bud Light258px, unknown Meiomi177px; zero horizontal issues or undersized targets. Prioritize shorter hierarchy without reducing type or omitting material facts.

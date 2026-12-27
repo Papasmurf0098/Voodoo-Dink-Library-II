@@ -84,3 +84,5 @@ Exact verified documentation through 965: [README.md](README_HISTORY_through-965
 Exact verified documentation through 971: [README.md](README_HISTORY_through-971.md) · [NEXT_SESSION.md](NEXT_SESSION_HISTORY_through-971.md) · [BACKLOG.md](BACKLOG_HISTORY_through-971.md) · [METRICS.md](METRICS_HISTORY_through-971.md) · [RELEASE_NOTES.md](RELEASE_NOTES_HISTORY_through-971.md). [Manifest](audits/docs-archive-through-971.json).
 
 Exact verified documentation through 976: [README.md](README_HISTORY_through-976.md) · [NEXT_SESSION.md](NEXT_SESSION_HISTORY_through-976.md) · [BACKLOG.md](BACKLOG_HISTORY_through-976.md) · [METRICS.md](METRICS_HISTORY_through-976.md) · [RELEASE_NOTES.md](RELEASE_NOTES_HISTORY_through-976.md). [Manifest](audits/docs-archive-through-976.json).
+
+Exact verified documentation through 981: [README.md](README_HISTORY_through-981.md) · [NEXT_SESSION.md](NEXT_SESSION_HISTORY_through-981.md) · [BACKLOG.md](BACKLOG_HISTORY_through-981.md) · [METRICS.md](METRICS_HISTORY_through-981.md) · [RELEASE_NOTES.md](RELEASE_NOTES_HISTORY_through-981.md). [Manifest](audits/docs-archive-through-981.json).
