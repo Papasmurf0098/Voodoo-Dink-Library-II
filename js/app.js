@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1168;
+const APP_REVISION = 1169;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -1637,7 +1637,7 @@ function handleClick(event) {
     checkpointCollectionPosition();
     const origin=location.pathname+location.search,snapshot=history.state?.voodoo;
     if(snapshot&&!snapshot.selectedId)try{history.replaceState({...history.state,voodoo:{...snapshot,menuPriceChoiceFocus:{route:origin,id:entry.id,kind:entry.kind}}},'');}catch{}
-    cancelSearch();state.query=intent.question(entry.name);state.visible=PAGE_STEP;state.scrollY=0;
+    cancelSearch();state.query=intent.question(entry.name,entry.kind);state.visible=PAGE_STEP;state.scrollY=0;
     syncUrl({push:true,depth:0,nameChoiceReturn:{originRoute:origin,targetRoute:routeUrl(location.pathname,state),kind:entry.kind,id:entry.id}});renderAll();focusSubmittedSearch();return;
   }
   if(action==='return-name-choice'){
@@ -9330,6 +9330,11 @@ function namedTastingQuestionSubject(query){
 }
 function namedOriginQuestionSubject(query){return /^where is (.+) from$/.exec(normalizeText(query))?.[1]||'';}
 function namedProducerQuestionSubject(query){return /^who makes (.+)$/.exec(normalizeText(query))?.[1]||'';}
+function namedIdentityQuestionIntent(query){
+  const text=normalizeText(query),explicit=/^what kind of drink is (.+)$/.exec(text),generic=/^what is (.+)$/.exec(text);
+  const words=explicit?.[1]||generic?.[1]||'';
+  return words?{words,drinkOnly:Boolean(explicit)}:null;
+}
 function namedNumericComparisonIntent(query){
   const text=normalizeText(query),numeric=/^which has (?:the )?(higher|lower) (abv|proof) (.+)$/.exec(text),cost=/^which (is cheaper|is more expensive|has (?:the )?(?:higher|lower) regular price) (.+)$/.exec(text);
   if(numeric)return {words:numeric[3],unit:numeric[2]+'-compare',direction:numeric[1],kind:numeric[2],prefix:'Which has '+numeric[1]+' '+numeric[2]+' '};
@@ -9408,6 +9413,8 @@ function namedDrinkChoiceIntent(query){
   if(origin)return {words:origin,historical:false,eligible:entry=>Boolean(entry.origin?.display),label:'recorded origin reference.',question:name=>'Where is '+name+' from?'};
   const producer=namedProducerQuestionSubject(query);
   if(producer)return {words:producer,historical:false,eligible:entry=>Boolean(entry.producer),label:'recorded producer reference.',question:name=>'Who makes '+name+'?'};
+  const identity=namedIdentityQuestionIntent(query);
+  if(identity&&(identity.drinkOnly||!possibleListedDishName(identity.words)))return {words:identity.words,historical:false,label:'recorded identity reference.',question:name=>'What kind of drink is '+name+'?'};
   return null;
 }
 function exactListedDrinkName(name){
@@ -9562,7 +9569,7 @@ function exactDrinkQuestion(){
   const price=namedPriceQuestionSubject(state.query),availability=namedAvailabilityQuestionSubject(state.query);
   const detail=dishDetailQuestionSubject(state.query),text=normalizeText(state.query);
   const origin=namedOriginQuestionSubject(state.query),producer=namedProducerQuestionSubject(state.query);
-  const identity=/^what (?:is|kind of drink is) (.+)$/.exec(text)?.[1]||'';
+  const identity=namedIdentityQuestionIntent(state.query)?.words||'';
   const name=build||taste||strength||price||availability||detail||origin||producer||identity;
   const entry=availability?resolveExactAvailabilityDrink(state.entries,name):exactListedDrinkName(name);
   if(!entry)return null;
@@ -10120,6 +10127,8 @@ function menuItemNameIntent(query){
   if(mention)return {words:mention.dishWords,label:'Choose an exact menu item · recorded wording only; not allergen verification.',eligible:entry=>Boolean(entry.ingredients?.length||getBuildSheet(entry)?.text?.ingredients?.length),question:name=>'Does '+name+' list '+mention.words+'?'};
   const detail=dishDetailQuestionSubject(query);
   if(detail){const prefix=/^what comes with /i.test(normalizeText(query))?'What comes with ':'What is in ';return {words:detail,label:'Choose an exact menu item · recorded details only; not allergen verification.',eligible:entry=>Boolean(entry.ingredients?.length),question:name=>prefix+name+'?'};}
+  const identity=namedIdentityQuestionIntent(query);
+  if(identity&&!identity.drinkOnly)return {words:identity.words,label:'Choose an exact menu item · food description or drink identity; no guessing.',question:(name,kind)=>kind==='food'?'What is in '+name+'?':'What kind of drink is '+name+'?'};
   return null;
 }
 function menuPriceNameChoices(query=state.query){
@@ -10169,7 +10178,7 @@ function validNameChoiceReturn(marker,targetRoute,{allowPending=false}={}){
     }
     const catalog=marker.kind==='catalog',intent=catalog?namedDrinkChoiceIntent(query):menuItemNameIntent(query);
     const entry=(catalog?availabilityNameChoices(query):menuPriceNameChoices(query)).find(row=>row.id===marker.id&&(catalog||row.kind===marker.kind));
-    return intent&&entry&&intent.question(entry.name)===state.query?marker:null;
+    return intent&&entry&&intent.question(entry.name,entry.kind)===state.query?marker:null;
   }catch{return null;}
 }
 function availableNameChoiceReturn(){
@@ -10487,7 +10496,9 @@ function foodProgramQueryProspect(){
     return count||standalone?{kind:'day-food',day:day.day,service:day.service,words:'',count,standalone,reuse:compatibleLocalFoodProgram(day.service)}:null;
   }
   const pricedDish=exactListedDishName(namedPriceQuestionSubject(state.query));
-  const mention=namedComponentQuestionIntent(state.query),detail=pricedDish||exactListedDishName(mention?.dishWords||dishDetailQuestionSubject(state.query));
+  const mention=namedComponentQuestionIntent(state.query),identity=namedIdentityQuestionIntent(state.query);
+  const genericDish=identity&&!identity.drinkOnly&&!exactListedDrinkName(identity.words)?exactListedDishName(identity.words):null;
+  const detail=pricedDish||exactListedDishName(mention?.dishWords||dishDetailQuestionSubject(state.query))||genericDish;
   if(detail){
     const field=document.querySelector('#dishLookupInput'),serviceField=document.querySelector('#dishServiceSelect');
     const exactLocal=dishLookupExactId===detail.id||(!dishLookupExactId&&searchDishLookup(state.food,field.value,'').length===1);
@@ -10532,7 +10543,7 @@ function renderPartialFoodProgramRecovery(current=null){
   }else button.removeAttribute('aria-label');
 }
 function foodProgramQueryUnavailable(){
-  return programReferenceChooserAllowed()&&state.foodUnavailable&&Boolean(exactFoodProgramQuery(state.query)||exactFoodBudgetQuery(state.query)||isVenueDayFoodQuery(state.query)||isVenueDayChoiceQuery(state.query)||pairingQuestionSubject(state.query)||namedDrinkDishQuestionIntent(state.query)||namedDishPairingParts(state.query,true).length||(dishDetailQuestionSubject(state.query)||namedPriceQuestionSubject(state.query)||namedComponentQuestionIntent(state.query)||namedComponentComparisonIntent(state.query))&&!exactDrinkQuestion());
+  return programReferenceChooserAllowed()&&state.foodUnavailable&&Boolean(exactFoodProgramQuery(state.query)||exactFoodBudgetQuery(state.query)||isVenueDayFoodQuery(state.query)||isVenueDayChoiceQuery(state.query)||pairingQuestionSubject(state.query)||namedDrinkDishQuestionIntent(state.query)||namedDishPairingParts(state.query,true).length||(dishDetailQuestionSubject(state.query)||namedPriceQuestionSubject(state.query)||namedComponentQuestionIntent(state.query)||namedComponentComparisonIntent(state.query)||namedIdentityQuestionIntent(state.query)&&!namedIdentityQuestionIntent(state.query).drinkOnly)&&!exactDrinkQuestion());
 }
 function renderFoodProgramQueryStatus(){
   const notice=document.querySelector('#foodProgramQueryStatus'),button=document.querySelector('#foodProgramQueryRetry'),show=foodProgramQueryUnavailable();

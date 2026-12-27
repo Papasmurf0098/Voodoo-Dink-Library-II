@@ -18,8 +18,8 @@ Earlier: [916 snapshot](METRICS_HISTORY_through-916.md).
 | Verified1097 | 2,083 tests/zone,374 paths. |
 | Verified1102 | 2,096 tests/zone,380 exact paths. |
 | Verified1107 | 2,110 tests per zone,386 exact public paths; details archived. |
-| Candidate 1114/1115 | 25/8/33 roster; note/link reload focus (synthetic). |
-| Candidate 1113 | Five synthetic cases: 0 profile opens, 1 tap to source, Back restores focus. |
+| Candidate 1114/1115 | 25/8/33 roster; QA archived. |
+| Candidate 1113 | Five synthetic cases; QA archived. |
 | Verified1112 | 2,137 tests/zone,393 paths; retry archived. |
 | Verified1117 | 2,153 tests/zone,399 paths; retry archived. |
 | Verified1122 | 2,167 tests/zone,399 paths; QA archived. |
