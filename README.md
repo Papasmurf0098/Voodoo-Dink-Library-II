@@ -4,7 +4,7 @@
 
 ## Current release
 
-Verified revision 1076: [PR284](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/284), 2,031 tests per zone, 350 exact paths. Chrome verified adjacent original source return and rapid close/reload. No physical phone/disconnect test.
+Verified revision 1082: [PR285](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/285), 2,042 tests per zone, 356 exact paths. Chrome verified named dish comparison and compact tasting preview; no physical phone/disconnect test.
 
 ## Quick guide
 
@@ -52,7 +52,6 @@ Core files:
 - `styles.css`, `sw.js`, `tests/`: responsive UI, offline release, regression tests.
 
 **Do not regenerate the active catalog from the legacy DOCX parser.** The input documents and prior values are preserved as provenance; the reviewed catalog is authoritative. Maintain stable IDs/links and exact synchronized catalog copies. Never fabricate tasting details or use a producer reference as venue-bottle verification.
-
 
 ## Development records
 
@@ -128,3 +127,5 @@ Archive 1041: [README](README_HISTORY_through-1041.md) · [NEXT_SESSION](NEXT_SE
 [Recovery](NEXT_SESSION_HISTORY_through-1071.md) · [Backlog](BACKLOG_HISTORY_through-1071.md) · [Metrics](METRICS_HISTORY_through-1071.md) · [Release](RELEASE_NOTES_HISTORY_through-1071.md).
 
 Verified 1076 archives: [README.md](README_HISTORY_through-1076.md) · [NEXT_SESSION.md](NEXT_SESSION_HISTORY_through-1076.md) · [BACKLOG.md](BACKLOG_HISTORY_through-1076.md) · [METRICS.md](METRICS_HISTORY_through-1076.md) · [RELEASE_NOTES.md](RELEASE_NOTES_HISTORY_through-1076.md) · [Manifest](audits/docs-archive-through-1076.json).
+
+Verified 1082 archives: [README.md](README_HISTORY_through-1082.md) · [NEXT_SESSION.md](NEXT_SESSION_HISTORY_through-1082.md) · [BACKLOG.md](BACKLOG_HISTORY_through-1082.md) · [METRICS.md](METRICS_HISTORY_through-1082.md) · [RELEASE_NOTES.md](RELEASE_NOTES_HISTORY_through-1082.md) · [Manifest](audits/docs-archive-through-1082.json).

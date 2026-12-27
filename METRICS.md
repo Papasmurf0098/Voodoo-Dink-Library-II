@@ -12,21 +12,18 @@ Earlier: [916 snapshot](METRICS_HISTORY_through-916.md).
 | Original training | 25 sheets, 237 exact lines. |
 | Current supplemental samples | 301 (161 Whiskey,91 Spirit,35 Wine,13 Beer,1 RTD), 277 aroma,296 palate/texture,255 finish. |
 | Verified1076 | 2,031 tests per zone, 350 public paths. Chrome 320×568/root32 adjacent return302–448 (prior−458 to−312), reader136–567, outer0; immediate close/reload stays closed. |
+| Verified1082 | 2,042 tests per zone,356 paths. At320×568/root32 preview717.875→577.5px, first name569→418. Reader136–567, outer0, no measured overflow/short target. |
 | Physical device | Desktop CSS viewport and text simulation only; physical iPhone/VoiceOver/install-disconnect unverified. |
 
 Exact 981–1005 layout, word-match and benchmark details are retained in [1018 metrics archive](METRICS_HISTORY_through-1018.md). Earlier measurements: [992 archive](METRICS_HISTORY_through-992.md). [976 snapshot](METRICS_HISTORY_through-976.md).
 
 Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Through 635](METRICS_HISTORY_through-635.md) · [Through 710](METRICS_HISTORY_through-710.md) · [Through 813](METRICS_HISTORY_through-813.md) · [Through 899](METRICS_HISTORY_through-899.md).
 
-
-
 [1012 metrics](METRICS_HISTORY_through-1012.md), [929 metrics](METRICS_HISTORY_through-929.md).
 
 [v916](METRICS_HISTORY_through-916.md).
 
-
 [v929](METRICS_HISTORY_through-929.md).
-
 
 [v939](METRICS_HISTORY_through-939.md).
 
@@ -38,23 +35,15 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 
 [v965](METRICS_HISTORY_through-965.md).
 
-
 [v971](METRICS_HISTORY_through-971.md).
-
 
 [v976](METRICS_HISTORY_through-976.md).
 
-
 [v981](METRICS_HISTORY_through-981.md).
-
-
 
 [v987](METRICS_HISTORY_through-987.md).
 
-
 [v992](METRICS_HISTORY_through-992.md).
-
-
 
 [v999](METRICS_HISTORY_through-999.md).
 
@@ -111,3 +100,5 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 1071: 2020 per zone,344 exact paths. Actual 320×568/root32 direct tasting answer717.9×263; reader header136–236, scope ends560, names569. No measured width/target issue. Candidates1080/1081 to improve; desktop simulation.
 
 [Archive 1076](METRICS_HISTORY_through-1076.md).
+
+[Archive 1082](METRICS_HISTORY_through-1082.md).

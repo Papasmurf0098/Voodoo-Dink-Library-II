@@ -28,6 +28,10 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1076:** 2,031 tests per zone;350 paths. Adjacent source return, rapid close/reload and exact gap navigation verified. [PR284](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/284) · [1076 archive](RELEASE_NOTES_HISTORY_through-1076.md).
 
+**Verified 1082:** 2,042 tests per zone,356 paths; compact comparison and named selected dish verified in Chrome. [PR285](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/285) · [1082 archive](RELEASE_NOTES_HISTORY_through-1082.md).
+
+**Candidate 1091:** Exact verified1082 archive.
+
 **Candidate 1090:** Natural two-drink pairing questions use exact scoped comparison.
 
 **Candidate 1089:** Compare exact ingredient wording in two named drinks, with separate recorded/original lines and explicit source gaps.
@@ -43,18 +47,6 @@ Immutable archive manifests are indexed in [README](README.md).
 **Candidate 1084:** Direct named independent review comparison, optionally stage-specific, retains separate sample context and source gaps.
 
 **Candidate 1083:** Named exact primary stage comparison previews and lands directly on aroma, palate, body or finish.
-
-**Candidate 1082:** Archive exact verified1071 documents and current QA.
-
-**Candidate 1081:** Compact two-note named comparison preview with emphasized names and unchanged source scope/full notes.
-
-**Candidate 1080:** Direct named tasting comparison lands on the actual palate rows with each name and source scope, not a screen of introduction.
-
-**Candidate 1079:** Missing menu on same-entry named comparison preserves the exact stored selected-dish reasons, not unrelated pairings.
-
-**Candidate 1078:** Named pairing comparison retries missing optional dish source without treating it as zero recommendations.
-
-**Candidate 1077:** Named two-drink pairing question compares the separate reviewed reasons for one exact dish without changing library filters.
 
 **Published candidates 1042–1071:** Exact chronological descriptions and results remain in the [1071 release archive](RELEASE_NOTES_HISTORY_through-1071.md).
 

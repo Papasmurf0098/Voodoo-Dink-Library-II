@@ -2,35 +2,36 @@
 
 Immutable archive manifests are indexed in [README](README.md).
 
-## Resume immediately — verified revision 1076 (exact archives from 813)
-899 `5bd319828fd53d46ef3260225dbf658bd9587586`
-916 `a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0`
-929 `6e756cbd97764b0c09c44cf71f44eeaba70b6e84`
-939 `c23a198a8538e90dc7d5a25437f79b6c1ac436cc`
-947 `4145fdf6de21cb8a5678d8e24342bd16dd49d999`
-954 `da7d5a062bb84d61919970f8802afa27d7961ab9`
-959 `50a4e79e2ad8151655147f780edb374763847d16`
-965 `5c2d9a763e3854dffb98490326733d0e3c1da13a`
-971 `49c5f4f0cb2bf4772f54ee4175e311525e2b2fae`
-976 `ba5d769799f95dc68a65436a6d07cdca6cbbe5f1`
-981 `99e46e88dc069b9dd6053dd585ff02afc14282fc`
-987 `0eebf927132f95bb57e85b12d65847bffcbaa191`
-992 `dcc0aac58a239a8df983ef25b41fcfd9af68d910`
-999 `480eaa9ca1d3ce8de7f4518fb07451639a290633`
-1006 `e8f64e29b69acf7a74859484e3195950e1351fc0`
-1012 `ccf3f79307c065475ca2782a24e5606914c42805`
-1018 `ffd31706f645f86cc9dc8ec93da8fac041f20c93`
-1024 `249a76f53f6793e5e00f87c663617c6c5c5acc6b`
-1030 `73fbc9a46facdca07a0b43fd2bb7d9a376b4852b`
-1035 `4015fa093c480c9d37d1ed1ee8eaaeb578ad8468`
-1041 `5f6da8550fd3899f763469291f3581dccfea8ecf`
-1046 `5e010ee54542c5b821afb89ef27c0b083210f8e5`
-1051 `5f438a3db58d35ce6b77b19ede317d481b60f29a`
-1056 `628bc6c184f6218ba7ac88de4202bfff4dd27612`
-1061 `1306364ff8a79738aaf77f1c493d2d8dc10e61a9`
-1066 `78dc266af7c8d7a64218a1a570885abaea863841`
-1071 `5e701ddd013f4166679ae4147bf8a2784057725c`
-1076 `88d2c4029337a8268ab63a1d71fb66bf418eeeab`
+## Resume immediately — verified revision 1082 (exact archives from 813)
+899 5bd319828fd53d46ef3260225dbf658bd9587586
+916 a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0
+929 6e756cbd97764b0c09c44cf71f44eeaba70b6e84
+939 c23a198a8538e90dc7d5a25437f79b6c1ac436cc
+947 4145fdf6de21cb8a5678d8e24342bd16dd49d999
+954 da7d5a062bb84d61919970f8802afa27d7961ab9
+959 50a4e79e2ad8151655147f780edb374763847d16
+965 5c2d9a763e3854dffb98490326733d0e3c1da13a
+971 49c5f4f0cb2bf4772f54ee4175e311525e2b2fae
+976 ba5d769799f95dc68a65436a6d07cdca6cbbe5f1
+981 99e46e88dc069b9dd6053dd585ff02afc14282fc
+987 0eebf927132f95bb57e85b12d65847bffcbaa191
+992 dcc0aac58a239a8df983ef25b41fcfd9af68d910
+999 480eaa9ca1d3ce8de7f4518fb07451639a290633
+1006 e8f64e29b69acf7a74859484e3195950e1351fc0
+1012 ccf3f79307c065475ca2782a24e5606914c42805
+1018 ffd31706f645f86cc9dc8ec93da8fac041f20c93
+1024 249a76f53f6793e5e00f87c663617c6c5c5acc6b
+1030 73fbc9a46facdca07a0b43fd2bb7d9a376b4852b
+1035 4015fa093c480c9d37d1ed1ee8eaaeb578ad8468
+1041 5f6da8550fd3899f763469291f3581dccfea8ecf
+1046 5e010ee54542c5b821afb89ef27c0b083210f8e5
+1051 5f438a3db58d35ce6b77b19ede317d481b60f29a
+1056 628bc6c184f6218ba7ac88de4202bfff4dd27612
+1061 1306364ff8a79738aaf77f1c493d2d8dc10e61a9
+1066 78dc266af7c8d7a64218a1a570885abaea863841
+1071 5e701ddd013f4166679ae4147bf8a2784057725c
+1076 88d2c4029337a8268ab63a1d71fb66bf418eeeab
+1082 911a9b5e3c1e014ba3b678629cce365c357346ee
 
 Verified 1056: 1,993 per zone, 326 paths; [full recovery](NEXT_SESSION_HISTORY_through-1056.md).
 
@@ -45,6 +46,12 @@ Verified 1066: 2,011 tests per zone, 338 paths; [full recovery](NEXT_SESSION_HIS
 Verified 1071 · PR283 main5e701ddd013f4166679ae4147bf8a2784057725c tree8b5801c440da437645437e306e5e0eb0f4fc514f. CI52125440324 exact merge924f27ce7c82e5d959d10d8e826e3dc3b6c562be 2020/2020 each zone,44 hashes, local NY same. Pages52127360873 all3 success,344/344 paths. Chrome Gumbo wording focused/marked without selecting dish; spoken difference opens heading; separate tasting source focus; original exact pages23/13 and Bellini no original explicit. Narrow320/root32: tasting answer717.9×263, direct heading136–236, warning ends560, names569 below fold; toolbar hit true and no measured width/target issue. Candidates1080/1081 remeasure after later release. No actual phone/VoiceOver/installed disconnect. User report15:09UTC.
 
 Verified 1076 · PR284 main88d2c4029337a8268ab63a1d71fb66bf418eeeab treee8a3b3f2cfe6c03b6fedba1ec01e47dc3fdf11ba. CI52127423398 2031/2031 in both zones, 44 hashes; local NY same. Pages52129392040 all3 success,350 exact paths. Chrome immediate close/reload stays closed, mark retained; narrow 320/root32 adjacent recorded return302–448 in reader136–567 (old−458 to−312), outer0, no measured overflow/short target. Exact named gap and recorded comparison verified. [Full recovery](NEXT_SESSION_HISTORY_through-1076.md).
+
+Verified 1082 · PR285 main911a9b5e3c1e014ba3b678629cce365c357346ee tree4a40a1daa039b39643178e7289b6af7036657e2a. CI52129448080 exact mergef31e084dfe02804a9b02a94b64eebc372aaeef74 2042/2042 each zone,44 hashes; local NY same. Pages52130945599 all3 success,356/356 exact paths. Chrome 320/root32 tasting preview717.875→577.5×263, first named cell569→418 in reader136–567, direct heading active. No measured width/short control issues. Exact local roast-chicken comparison preserved library scope and reasons. [Full recovery](NEXT_SESSION_HISTORY_through-1082.md).
+
+## Candidate 1091 — immutable verified1082 archive.
+
+Five exact documents and manifest, active recovery compaction.
 
 ## Candidate 1090 — spoken exact paired dish lookup.
 
@@ -80,27 +87,27 @@ Compare aroma/palate/body/finish of two exact drinks; only chosen stage affirmat
 
 ## Candidate 1082 — archive verified 1071 docs.
 
-Five exact files plus manifest and active recovery, with older details retained in immutable archives.
+[Exact verified history](NEXT_SESSION_HISTORY_through-1082.md).
 
 ## Candidate 1081 — compact named tasting preview.
 
-Live1071 320/root32 comparison answer 717.9×263. Two exact notes per drink, no repeated bottle qualifier, names emphasized, conditional sample/recipe scope and full notes available in next tap; single drink preview unchanged. Actual remeasure. RED1→GREEN4.
+[Exact verified history](NEXT_SESSION_HISTORY_through-1082.md).
 
 ## Candidate 1080 — land on actual primary tasting row.
 
-Live1071 320×568/root32 heading136–236, scope ends560, names start569 (below fold). Move exact direct tasting focus to first palate row; names and full unchanged source notes/qualifications in its cells, concise scope, other rows/overview retained. RED1→GREEN4 incl prior direct tests. Actual remeasure.
+[Exact verified history](NEXT_SESSION_HISTORY_through-1082.md).
 
 ## Candidate 1079 — pending selected dish retains separate stored pairing reasons.
 
-On exact named comparison reload with missing menu, former fallback displayed all unrelated dish names. Keep only chosen stored dish ID references with explicit menu unavailable, no verified service or incompatibility claim; preserve user-selected local dish and focus on recovery. RED1→GREEN2.
+[Exact verified history](NEXT_SESSION_HISTORY_through-1082.md).
 
 ## Candidate 1078 — optional dish source retry for named pair comparison.
 
-Recognize unique exact known drink pair when food menu pending/unavailable, never claim dish identity before data. Existing loading/failure/retry notice, retry resumes exact answer without filter change. RED1→GREEN1.
+[Exact verified history](NEXT_SESSION_HISTORY_through-1082.md).
 
 ## Candidate 1077 — named two-drink / exact-dish comparison.
 
-Ask Compare pairings for X and Y with a full listed dish; unique pair/dish only, separate editorial reasons and gaps, no ranking. One action selects dish locally in comparison and lands on exact reasons while the library filter remains unchanged. Missing suggestion is not incompatibility. RED2→GREEN2.
+[Exact verified history](NEXT_SESSION_HISTORY_through-1082.md).
 
 ## Candidate 1076 — archive exact verified 1066.
 
@@ -124,63 +131,35 @@ Ask Compare pairings for X and Y with a full listed dish; unique pair/dish only,
 
 ## Candidate 1071 — explicit original build comparison.
 
-See verified archive for exact implementation details.
-
 ## Candidate 1070 — direct named tasting comparison.
-
-See verified archive for exact implementation details.
 
 ## Candidate 1069 — spoken exact comparison.
 
-See verified archive for exact implementation details.
-
 ## Candidate 1068 — archive exact verified 1061.
-
-See verified archive for exact implementation details.
 
 ## Candidate 1067 — named dish component source.
 
-See verified archive for exact implementation details.
-
 ## Candidate 1066 — reciprocal ingredient source navigation.
-
-See verified archive for exact implementation details.
 
 ## Candidate 1065 — recorded ingredient section shortcut.
 
-See verified archive for exact implementation details.
-
 ## Candidate 1064 — restore exact component markers.
-
-See verified archive for exact implementation details.
 
 ## Candidate 1063 — mark exact component source lines.
 
-See verified archive for exact implementation details.
-
 ## Candidate 1062 — archive exact verified 1056.
-
-See verified archive for exact implementation details.
 
 ## Candidate 1061 — component scope before findings.
 
-See verified archive for exact implementation details.
-
 ## Candidate 1060 — guard every profile source jump.
-
-See verified archive for exact implementation details.
 
 ## Candidate 1059 — measure fixed profile chrome.
 
-See verified archive for exact implementation details.
-
 ## Candidate 1058 — keep modal toolbar in viewport.
-
-See verified archive for exact implementation details.
 
 ## Candidate 1057 — exact archive of verified 1051.
 
-See verified archive for exact implementation details.## Published 1052–1056
+## Published 1052–1056
 
 - Candidate 1056 — source-specific component outcomes/examples.
 - Candidate 1055 — separate drink component references.
