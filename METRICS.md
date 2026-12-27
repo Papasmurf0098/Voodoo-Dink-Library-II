@@ -2,7 +2,10 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
-| 852 candidate | Seven rum strengths,106→113/188 matched,75 recorded-only. Five ABV-only, one proof-only, one both via named bottle photo; source-specific comparison regression; final23/23 both timezones. |
+| 855 candidate | Nine independently named bourbon references (five proof-only, four both fields);123→131/188 source matched,57 recorded-only. Same proof Four Roses/Russell comparison retains exact source scopes; label-check single barrel remains ineligible. Final76/76 each zone. |
+| 854 candidate | Ten exact named vodka/liqueur ABV-only references,113→123/188 source matched,65 recorded-only. Final affected25/25 both zones. Orange liqueur comparison verifies two distinct matching links and recorded proof caveat. |
+| 853 candidate | Exact numeric comparison candidate cues and full-scope counts. Synthetic Abita comparison 1/2 source matched, 100-proof chicken scope 8/18; 8→16 pagination retains count and status; ordinary lookup clears cues. Physical layout unverified; broad134/134 both zones. |
+| 852 verified live | Seven rum strengths,106→113/188 matched,75 recorded-only. Five ABV-only, one proof-only, one both via named bottle photo; source-specific comparison regression; final23/23 both timezones; entire CI1,465 each,135/135 exact public paths, actual narrow layout zero measured overflow/effective short targets. |
 | 851 candidate | Seven independent exact gin references, four ABV-only/three both,99→106/188 source matched,82 recorded only. Exact scope and comparison regression; final affected23/23 each timezone. |
 | 850 candidate | Numeric source status on existing catalog/table/dish surfaces, none in ordinary lookup; synthetic same-ID scope transition validates no stale card label, exact proof and ABV scope, no duplicated menu conflict. Shared with comparison; broad197/197 each zone, physical layout unverified. |
 | 849 candidate | Six exact Irish product evidence references, 93→99/188 matched,89 recorded-only. Four ABV-only, two explicit ABV/proof. Synthetic Redbreast 12/15 comparison checks each separate source; final21/21 per timezone. |

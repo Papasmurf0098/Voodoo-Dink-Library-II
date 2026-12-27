@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 852;
+const APP_REVISION = 855;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -5719,8 +5719,18 @@ function relatedReasonMarkup(origin,entry) {
   return reasons.length?`<span class="related-reason">${escapeHtml(reasons.join(" · "))}</span>`:'';
 }
 
+// In an explicit numeric comparison lookup, expose the same exact
+// reference status before opening a second profile. Ordinary related/name
+// choices remain unchanged and no scope or ordering is altered.
+function comparisonLookupEvidenceMarkup(entry,query){
+  if(!query?.valid)return '';
+  const info=productStrengthEvidenceInfo(entry);
+  if(!info)return '';
+  const label=recordedStrengthConflict(entry)?'Menu differs · check label':info.label;
+  return `<span class="compare-lookup-evidence" data-compare-lookup-evidence="${info.status}">${escapeHtml(label)}</span>`;
+}
 function compareChoices(entries,origin=null,exactStrength=null) {
-  return entries.map((entry) => `<button type="button" class="compare-option" data-action="compare-choice" data-compare-id="${escapeAttribute(entry.id)}"><strong>${escapeHtml(entry.name)}</strong><span>${escapeHtml(entry.category)}${entry.menu?.status === 'not-found' ? ' · Historical reference' : ''}</span>${entry.producer? `<span>Reference producer: ${escapeHtml(entry.producer)}</span>`:''}${exactStrength?`<span>${escapeHtml(formatStrength(entry.strength))}${exactStrength.unit==='proof'?' · '+escapeHtml(String(entry.strength.proof))+' proof':''} · Numeric product reference</span>`:''}${origin?relatedReasonMarkup(origin,entry):''}</button>`).join('');
+  return entries.map((entry) => `<button type="button" class="compare-option" data-action="compare-choice" data-compare-id="${escapeAttribute(entry.id)}"><strong>${escapeHtml(entry.name)}</strong><span>${escapeHtml(entry.category)}${entry.menu?.status === 'not-found' ? ' · Historical reference' : ''}</span>${entry.producer? `<span>Reference producer: ${escapeHtml(entry.producer)}</span>`:''}${exactStrength?`<span>${escapeHtml(formatStrength(entry.strength))}${exactStrength.unit==='proof'?' · '+escapeHtml(String(entry.strength.proof))+' proof':''} · Numeric product reference</span>`:''}${comparisonLookupEvidenceMarkup(entry,exactStrength)}${origin?relatedReasonMarkup(origin,entry):''}</button>`).join('');
 }
 
 function currentComparisonDishChoice(){
@@ -5990,6 +6000,10 @@ function renderCompareResults(query,{visible=COMPARE_STEP,append=false,librarySe
     ? matches.length?`${count} of ${matches.length} reviewed suggestions for ${context.dish.name}`:`No matching drink for ${context.dish.name}. Turn off Dish matches to search all drinks.`
     : matches.length ? `${count} of ${matches.length} matches` : 'No matching drink. Try another name, producer or category.';
   if(exactStrength)status.textContent+=exactStrength.valid?` · ${exactStrength.range||exactStrength.cutoff?'':'Exact '}${formatReferenceStrengthQuery(exactStrength)}${exactStrength.range?' inclusive range of product references':exactStrength.cutoff?' '+(exactStrength.inclusive?'inclusive':'exclusive')+' cutoff of product references':' product reference'}; not venue pours.`:' · Invalid strength or range; check the reference bounds.';
+  if(exactStrength?.valid&&matches.length){
+    const matched=matches.filter(sourceMatchedStrength).length;
+    status.textContent+=` ${matched} of ${matches.length} have matching numeric source.`;
+  }
   more.hidden=count>=matches.length;
   more.textContent=`Show ${Math.min(COMPARE_STEP,matches.length-count)} more matches`;
 }
