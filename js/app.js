@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1196;
+const APP_REVISION = 1197;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -8875,7 +8875,8 @@ function refreshSeparateBudgetReturn(entry){
   button.type='button';button.id='separateTableBudgetReturn';button.className='text-button profile-price-return';
   button.dataset.profileSection='profileService';button.dataset.profileSeparateBudgetReturn='';
   button.setAttribute('aria-controls','separateTableBudgetMatch');button.textContent='Back to table budget ↑';
-  price.append(button);
+  const firstSource=price.querySelector("div > small");
+  if(firstSource)firstSource.before(button);else price.append(button);
 }
 function separateServicePairingMarkup(entry,summary){
   const context=tableSeparateProfileContext(entry);
