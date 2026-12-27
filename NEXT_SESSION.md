@@ -59,6 +59,14 @@ Verified 1092 · PR287 main677df01768e7ca90c8e33ec6f03b668581bc8bf8 tree4ab5d7b5
 
 Main c8c4735e7451b1456055a5d0f51912e637176c75; CI 2083/2083 each zone,44 hashes; Pages 374 exact paths. Chrome named primary finish practice reload and stage isolation, original field inspect/return, five guide jumps. 320×568/root32 preview 1033.7→928.4px, exact dates/notes and cited full reference. Physical phone unverified.
 
+## Verified 1102 (PR289)
+
+Main a17d8939de3f2f86baf4f19217e3a79a14e74395; CI 2096 per zone,44 hashes; Pages 380 paths (one transient 503 retried exactly). Chrome exact independent finish recovery, paired original marks and reciprocal source jumps. Rapid nested source reload before focus lost marks and open state; 1105 fixes this.
+
+## Candidate 1105 — checkpoint the nested original immediately.
+
+Record the explicit field and open disclosure synchronously, before deferred landing. Exact nested source scope survives rapid reload, no change to recipe text or evidence.
+
 ## Candidate 1104 — same-tab named inspection reload.
 
 An explicitly inspected named primary, independent or original-field card restores its exact revealed round on same-entry reload. Require matched source key, mode, revealed ID and history entry; plain links, changed checkpoints and forged/no-back markers never start a round. Back restores answer and inspection focus. No private task data or source text added to history.

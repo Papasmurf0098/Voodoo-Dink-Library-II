@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1104;
+const APP_REVISION = 1105;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -2383,7 +2383,7 @@ function handleClick(event) {
     const requested=originalCompareField(question?.unit)||'ingredients';
     if(source.id===left.id){
       const training=elements.profilePanel.querySelector('#profileTraining'),field=training?.querySelector('#training-field-'+requested);
-      if(!field)return;training.open=true;if(pairedComponent)markSingleComponentTraining(source,question,training,true);syncTrainingBuildJump();focusProfileReadingTarget(field);rememberProfilePosition();flushProfilePosition();
+      if(!field)return;training.open=true;if(pairedComponent)markSingleComponentTraining(source,question,training,true);syncTrainingBuildJump();focusProfileReadingTarget(field);rememberProfilePosition(field);flushProfilePosition();
     }else openProfile(source.id,actionTarget,{drinkQuestion:'training',drinkQuestionUnit:pairedComponent?'component-compare':'build-compare-'+requested});
   } else if (action === 'compare-open-profile') {
     openProfile(actionTarget.dataset.profileId,actionTarget);
@@ -6160,6 +6160,16 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
   const componentTrainingTarget=explicitComponentMode==='training'&&componentTrainingLines.length===1&&componentSources.trainingMatches.length===1?componentTrainingLines[0]:null;
   if(componentTrainingTarget){componentTrainingTarget.tabIndex=-1;componentTrainingTarget.setAttribute('aria-describedby','trainingFieldScope');}
   const exactTrainingTarget=exactTrainingLines.length===1?exactTrainingLines[0]:exactReverseLines.length===1?exactReverseLines[0]:componentTrainingTarget;
+  // The separate-original control is an explicit navigation action.
+  // Checkpoint its opened field now, not only after deferred focus. A fast
+  // reload can otherwise retain the nested profile but lose the exact source
+  // scope. The existing deferred focus guard still respects newer actions.
+  if(!fromHistory&&drinkQuestion==='training'&&drinkQuestionUnit==='component-compare'&&
+     singleGap?.available.length===1&&singleGap.available[0].id===id&&fieldTarget){
+    focusProfileReadingTarget(fieldTarget);
+    rememberProfilePosition(fieldTarget);
+    flushProfilePosition();
+  }
   requestAnimationFrame(() => {
     if (state.selectedId !== id) return;
     // A native review scope or note can be focused before the initial
