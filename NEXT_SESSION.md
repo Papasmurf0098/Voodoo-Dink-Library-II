@@ -13,7 +13,7 @@ Earlier verified 924, 916 and 906 full evidence is preserved in the exact [929 r
 
 ## Candidate 935 — compact development memory ahead of the fixed budget
 
-The active five docs reached 47,512 bytes in candidate934. Archive the exact actual verified main929 five documents (41271 bytes), retain latest verified929 evidence and detailed unmerged 930–934 records, earlier archive links and all candidate labels required by unchanged guards. No runtime behavior/data change.
+The active five docs reached 47,512 bytes in candidate934. Archive the exact actual verified main929 five documents (41271 bytes), retain latest verified929 evidence and detailed unmerged 930–934 records, earlier archive links and all candidate labels required by unchanged guards. Active five 36,525 bytes before this record, retaining original <50 kB threshold (no new tighter perpetual limit). All prior and new archive tests 14/14 per zone, exact original bytes independently compared. No runtime behavior/data change.
 
 ## Candidate 934 — counted pairing recovery after opening a food special
 
