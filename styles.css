@@ -1174,6 +1174,7 @@ body { background-color: var(--obsidian); }
 .dish-service-evidence p, .dish-service-evidence small { font-size: .875rem; line-height: 1.45; overflow-wrap: anywhere; }
 .dish-service-evidence__scope { color: var(--muted); }
 .dish-service-evidence a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; color: var(--green); font-size: .875rem; }
+.dish-service-evidence [data-action="dish-note-food-program"] { display: flex; width: fit-content; min-height: 44px; max-width: 100%; margin-top: .25rem; white-space: normal; overflow-wrap: anywhere; text-align: left; }
 
 /* Explicit meal-menu prices stay compact and separate from specials. */
 .dish-regular-rate { color: var(--ink); overflow-wrap: anywhere; }
