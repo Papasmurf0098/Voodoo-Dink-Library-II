@@ -30,6 +30,10 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1082:** 2,042 tests per zone,356 paths; compact comparison and named selected dish verified in Chrome. [PR285](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/285) · [1082 archive](RELEASE_NOTES_HISTORY_through-1082.md).
 
+**Verified 1087:** 2,056 tests per zone,362 paths; selected primary/independent stages, exact original fields and shared prices verified. [PR286](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/286) · [1087 archive](RELEASE_NOTES_HISTORY_through-1087.md).
+
+**Candidate 1095:** Exact verified1087 archive.
+
 **Candidate 1094:** Practice the selected primary tasting stage of an exact named pair.
 
 **Candidate 1093:** Drink-question examples have five scoped subtopic shortcuts.
@@ -43,16 +47,6 @@ Immutable archive manifests are indexed in [README](README.md).
 **Candidate 1089:** Compare exact ingredient wording in two named drinks, with separate recorded/original lines and explicit source gaps.
 
 **Candidate 1088:** Individual original training field focus survives same-entry reload; closed or stale focus cannot reopen a source.
-
-**Candidate 1087:** Exact verified 1076 archive and active handoff compaction.
-
-**Candidate 1086:** Exact shared regular menu amounts are visible even when multiple placements prevent overall ranking. Promotions and different units remain separate.
-
-**Candidate 1085:** Compare a specific original training field directly; source pages, separate recipe scope and missing-source action preserved.
-
-**Candidate 1084:** Direct named independent review comparison, optionally stage-specific, retains separate sample context and source gaps.
-
-**Candidate 1083:** Named exact primary stage comparison previews and lands directly on aroma, palate, body or finish.
 
 **Published candidates 1042–1071:** Exact chronological descriptions and results remain in the [1071 release archive](RELEASE_NOTES_HISTORY_through-1071.md).
 
