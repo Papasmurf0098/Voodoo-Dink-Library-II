@@ -4,7 +4,7 @@ const cases=[['buffalo-trace-bourbon',45,90,'buffalotracedistillery.com'],['make
 test('five independent strength checks require exact identity and numbers without rewriting older tasting sources',()=>{
  assert.equal(typeof provenance.getProductStrengthReference,'function');
  for(const [id,abv,proof,host] of cases){const entry=rows.find(e=>e.id===id),ref=provenance.getProductStrengthReference(entry);assert.ok(ref,id);assert.equal(ref.abv,abv);assert.equal(ref.proof,proof);assert.equal(ref.accessed,'2026-12-27');assert.ok(ref.url.includes(host));assert.equal(entry.research.flavorCheck.checkedAt,'2026-12-23');assert.notEqual(ref.accessed,entry.research.flavorCheck.checkedAt);for(const change of [{name:entry.name+' Cask Strength'},{family:'Wine'},{strength:{...entry.strength,abv:abv+1}},{strength:{...entry.strength,proof:proof+2}},{duplicateOf:'another'}])assert.equal(provenance.getProductStrengthReference({...entry,...change}),null);}
- assert.equal(provenance.getProductStrengthReference(rows.find(e=>e.id==='1792-small-batch')),null);
+ assert.equal(provenance.getProductStrengthReference(rows.find(e=>e.id==='belle-meade-sour-mash-straight-bourbon-whiskey')),null);
 });
 test('exact producer strength source is discoverable separately in profile and study without claiming a venue pour',async()=>{
  const ui=await mount('?strength=reference&q=Old+Forester+1910+Old+Fine+Whisky');try{

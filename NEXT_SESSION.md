@@ -202,3 +202,7 @@ Twelve existing label-check numeric records have retrieved nonconflicting numeri
 ## Candidate 857 — five named Scotch strengths
 
 Current US producer evidence Glenlivet12/14 Cognac/18 each40, Compass Box Peat Monster46, Diageo US Lagavulin16 43 (all ABV-only). 136/188 match,52 recorded-only. RED2→GREEN2, broad84/84 both timezones. Worker25693b635ae00c587b010d73/44. Parent856 remote b34d5d0a116fa76fc030e6f80d51f643f99ad435 treec7e135f8fc03ed9c7672131dab022f22b30642be; final82/82 both zones. Canonical data unchanged.
+
+## Candidate 858 — named agave and archived bourbon strengths
+
+Fortaleza Reposado/Añejo both40/80, Casamigos Mezcal Joven40 and Del Maguey Tobalá45 ABV-only, 1792 Small Batch exact label46.85/93.7 both from 2019 booklet p4 visually inspected downloaded PDF. 141/188 match,47 recorded-only. RED2→GREEN8 targeted; final86/86 both America/New_York and UTC. Worker4f70e051c7acaad7329199b1/44. Parent857 remote e2010a6634e9b7093238d3512ec50181be1889e5 tree13744ed3673dfd2bd18303d66b41cd2c2f8f3e1d,84/84 both.
