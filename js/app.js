@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 933;
+const APP_REVISION = 934;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -1547,6 +1547,8 @@ function handleClick(event) {
     programSearchBack=marker;profileBackPending=true;history.back();
   } else if (action === 'clear-service-query-only') {
     if(searchTimer||studyRound||state.selectedId||state.pendingDish||actionTarget!==elements.catalogDeck.querySelector('[data-action="clear-service-query-only"]')||actionTarget.hidden||(!dailyDrinkReferenceRows().length&&!menuSectionQueryProspect()&&!foodProgramQueryProspect()&&!foodProgramQueryUnavailable()))return;
+    const recovery=foodProgramPairingRecovery();
+    if((recovery?String(recovery.count):undefined)!==actionTarget.dataset.count)return;
     state.query='';state.visible=PAGE_STEP;syncUrl();renderAll();focusSearchResults();
   } else if (action === 'clear-price-query-only') {
     if(searchTimer||studyRound||state.selectedId||!activeRegularDrinkPriceQuery()||
@@ -8066,6 +8068,16 @@ function foodProgramQueryProspect(){
     !document.querySelector('#dishRegularOptionsOnly').checked&&!orderingReferenceKind(words)&&!parseRegularDishPriceQuery(words);
   return {service,count,reuse};
 }
+// A selected food source remains explicit; only clear its search words,
+// never the dish or any other drink filter. Only count already-reviewed
+// pairings under the exact remaining selection.
+function foodProgramPairingRecovery(){
+  if(!programReferenceChooserAllowed()||state.foodUnavailable||!state.dish)return null;
+  const service=exactFoodProgramQuery(state.query),dish=state.food.find(row=>row.id===state.dish);
+  if(!service||!dish||!dishServiceMatches(dish,service))return null;
+  const count=filterCatalog(state.entries,{...state,query:''}).length;
+  return count?{count,dish}:null;
+}
 function foodProgramQueryUnavailable(){
   return programReferenceChooserAllowed()&&state.foodUnavailable&&Boolean(exactFoodProgramQuery(state.query));
 }
@@ -8178,6 +8190,8 @@ function emptyState(counts,strengthCounts=new Map(),tastingCounts=new Map(),dish
   </div>`;
   }
   if(!state.pendingDish&&(dailyDrinkReferenceRows().length||menuSectionQueryProspect()||foodProgramQueryProspect()||foodProgramQueryUnavailable())){
+    const recovery=foodProgramPairingRecovery();
+    if(recovery)return `<div class="empty-state service-query-empty"><p>No drink profiles match both the food search and your selection. Clear only the food search to see reviewed pairings for ${escapeHtml(recovery.dish.name)}; all other filters stay unchanged.</p><button type="button" class="text-button" data-action="clear-service-query-only" data-count="${recovery.count}">Show ${recovery.count} matching drink${recovery.count===1?'':'s'}</button></div>`;
     return `<div class="empty-state service-query-empty"><p>No individual drink profiles match these words. Your other filters are unchanged.</p><button type="button" class="text-button" data-action="clear-service-query-only">Clear service search only</button></div>`;
   }
   const isEmptyCollection = state.scope === 'favorites' ? state.favorites.size === 0 : state.scope === 'recent' ? state.recent.length === 0 : false;

@@ -17,6 +17,10 @@ Earlier exact verified 906 and 899 details are preserved in [916 recovery archiv
 
 ## Resume the current batch
 
+## Candidate 934 — counted pairing recovery after opening a food special
+
+Exact selected dish within typed food-program scope and zero beverage matches offers counted clear-food-words-only action. Fixture Happy Hour oysters → Raw Oysters + Wine: 0 profiles under food phrase, 3 exact reviewed Wine pairings after clearing only phrase. User chooses action; same dish, family, other filter, and source note retained. Unrelated dish/zero prospective count retain original recovery. Tampered count rejected, no data change. RED1→GREEN1; related9/9 both zones.
+
 ## Candidate 933 — natural exact alias recognition and interrupted reload verification
 
 Recognize spelled-out You Pick Two, explicit Happy Hour food menu, Fat Tuesday(s) food specials, plural Prime Rib Thursdays; no fuzzy or ambiguous beverage inference. Exact typed text and filters preserved. Added same-tab optional menu late-load and double reload with failed food checkpoint tests; canonical actual URL used for the repeat reload (noncanonical fixture was not an actual reload). Existing checkpoint passes unchanged, no false bug claim. Alias RED1→GREEN1; 16/16 related tests each zone. No physical dictation claim.
