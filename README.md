@@ -117,3 +117,6 @@ Archive 1041: [README](README_HISTORY_through-1041.md) · [NEXT_SESSION](NEXT_SE
 
 [Archive 1056](README_HISTORY_through-1056.md). [Manifest](audits/docs-archive-through-1056.json).
 [Recovery](NEXT_SESSION_HISTORY_through-1056.md) · [Backlog](BACKLOG_HISTORY_through-1056.md) · [Metrics](METRICS_HISTORY_through-1056.md) · [Release](RELEASE_NOTES_HISTORY_through-1056.md).
+
+[Archive 1061](README_HISTORY_through-1061.md). [Manifest](audits/docs-archive-through-1061.json).
+[Recovery](NEXT_SESSION_HISTORY_through-1061.md) · [Backlog](BACKLOG_HISTORY_through-1061.md) · [Metrics](METRICS_HISTORY_through-1061.md) · [Release](RELEASE_NOTES_HISTORY_through-1061.md).
