@@ -87,13 +87,28 @@ const DAILY_DRINK_QUERY_GROUPS=Object.freeze({
   'brunch drink special':'brunch','brunch drink specials':'brunch','brunch daily drink special':'brunch',
   'monthly whiskey flight':'flights','monthly whiskey flights':'flights','whiskey flight special':'flights',
   'high noon bucket':'bucket','high noon buckets':'bucket','brunch high noon bucket':'bucket',
+  'happy hour':'happy-hour','happy hour menu':'happy-hour','happy hour prices':'happy-hour','happy hour drinks':'happy-hour','happy hour beverage prices':'happy-hour',
 });
+// Reuse the existing audited Happy Hour chart; no new evidence date or
+// exact wine, draft, spirit expression or cocktail membership is inferred.
+const happyHourBeverageScope=Object.freeze({
+  'Featured spirits (mixers listed)':'Old Forester, Svedka Vodka, Planteray Rum and Corazon Tequila named; mixers listed; exact expressions and strength not specified.',
+  'Named Happy Hour cocktails':'Named regular Happy Hour cocktail group, not all cocktails.',
+  'Named Happy Hour Old Fashioneds':'Separate named Old Fashioned group, not every Old Fashioned.',
+  'Draft beers':'Draft category, not bottled or canned beer.',
+  'House wines':'House wine category; exact wines not specified in the group wording.',
+  'Bourbon and whiskey group':'Group discount; confirm bottle eligibility.'
+});
+const HAPPY_HOUR_BEVERAGE_ROWS=Object.freeze(HAPPY_HOUR_RATE_REFERENCE.rows.filter(([label])=>Object.hasOwn(happyHourBeverageScope,label)).map(([label,rate])=>Object.freeze({
+  label,rate,scope:happyHourBeverageScope[label],checkedAt:HAPPY_HOUR_RATE_REFERENCE.checkedAt,
+  sourceUrl:HAPPY_HOUR_RATE_REFERENCE.sourceUrl,window:HAPPY_HOUR_RATE_REFERENCE.window
+})));
 export function getDailyDrinkSpecialRows(query){
   const text=normalizeText(query),group=Object.hasOwn(DAILY_DRINK_QUERY_GROUPS,text)?DAILY_DRINK_QUERY_GROUPS[text]:'';
   const r=DAILY_DRINK_GROUP_RATES,monday=[r.bourbons,r.oldFashioneds,r.blackMagic];
   return group==='all'?[...monday,r.hurricanes,r.brunch,r.flights]:
     group==='monday'?monday:group==='tuesday'?[r.hurricanes]:group==='brunch'?[r.brunch]:
-    group==='flights'?[r.flights]:group==='bucket'?[BRUNCH_BUCKET_REFERENCE]:[];
+    group==='flights'?[r.flights]:group==='bucket'?[BRUNCH_BUCKET_REFERENCE]:group==='happy-hour'?[...HAPPY_HOUR_BEVERAGE_ROWS]:[];
 }
 const FEATURED_GROUP_RATE=Object.freeze({
   label:'Featured spirits',rate:HAPPY_HOUR_RATE_REFERENCE.rows[0][1],

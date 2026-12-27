@@ -8,6 +8,10 @@ Follow-up actual 892 desktop fixture, 05:42 UTC: reopened exact revision892, Kid
 
 ## Resume the current batch
 
+## Candidate 909 — exact Happy Hour beverage chart from search
+
+Explicit Happy Hour/menu/prices/drinks queries surface the six beverage rows from the existing dated chart, exact bar-only window once, group scopes rather than product prices, source/date unchanged (2026-12-26). Food deals stay in existing dish lookup; group names and actual bottle eligibility unconfirmed. Switching to a daily program clears the shared window and updates source date. RED2→GREEN2; affected16/16 both zones.
+
 ## Candidate 908 — exact named menu-section query shortcut
 
 Explicit global queries for Happy Hour cocktails, After-dinner drinks, Brunch cocktails, Monday wines, Frozen cocktails and Spirit Forward cocktails now offer one counted action opening the existing section, clearing only its exact intent phrase and retaining other filters, including compatible selected dish. Actual drink matches never replaced automatically; incompatible selection or pending query hides action; Back restores original route. RED3→GREEN3; affected22/22 each zone.

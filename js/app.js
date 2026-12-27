@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 908;
+const APP_REVISION = 909;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -683,6 +683,7 @@ function renderShell() {
           <p id="resultCount" tabindex="-1" role="status" aria-live="polite"></p>
           <section id="dailyDrinkReference" class="dish-kids-reference daily-drink-reference" aria-labelledby="dailyDrinkReferenceTitle" hidden>
             <h3 id="dailyDrinkReferenceTitle">Published beverage program reference</h3>
+            <p id="dailyDrinkReferenceWindow" class="service-scope" hidden></p>
             <ul id="dailyDrinkReferenceRows"></ul>
             <p class="dish-lookup-note">Separate menu program wording, not an exact product price or drink pairing. Confirm current service, terms and eligibility.</p>
             <a class="text-button dish-kids-jump" href="https://voodoobayou.com/menu/" target="_blank" rel="noopener noreferrer">Official menu ↗ · checked 2026-12-27</a>
@@ -7766,6 +7767,8 @@ function renderDailyDrinkReference(){
   const rows=dailyDrinkReferenceRows(),panel=document.querySelector('#dailyDrinkReference'),list=document.querySelector('#dailyDrinkReferenceRows'),source=panel.querySelector('a');
   if(!rows.length&&panel.contains(document.activeElement))elements.resultCount.focus({preventScroll:true});
   panel.hidden=!rows.length;
+  const windowNote=document.querySelector('#dailyDrinkReferenceWindow'),sharedWindow=rows[0]?.window&&rows.every(row=>row.window===rows[0].window)?rows[0].window:'';
+  windowNote.hidden=!sharedWindow;if(windowNote.textContent!==sharedWindow)windowNote.textContent=sharedWindow;
   if(rows.length){source.href=rows[0].sourceUrl;source.textContent='Official menu ↗ · checked '+[...new Set(rows.map(row=>row.checkedAt))].join(' · ');}
   const markup=rows.map(row=>`<li><strong>${escapeHtml(row.label)} · ${escapeHtml(row.rate)}</strong><small>${escapeHtml(row.scope)}</small></li>`).join('');
   if(list.innerHTML!==markup)list.innerHTML=markup;

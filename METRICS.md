@@ -6,6 +6,7 @@
 | 892 browser follow-up | Actual CSS320×568 root32 reopened exact892, Kids13 and Brunch5; zero measured issues/effective short targets, Saved0. |
 | 892 verified release | 1,560/1,560 each NY22 and UTC24, 44 release hashes, Pages all3 successful, 135/135 exact public files. Desktop fixture retained cached prior revision; no live892 layout or physical-device verification. |
 | 885 verified release | 1,547/1,547 each NY22 and UTC24, 44 release hashes, 135/135 exact public files, Pages all 3 jobs successful. Live narrow fixture 320×568 root32, no overflow/effective short target, Saved0. No physical phone claim. |
+| 909 candidate | Six exact Happy Hour beverage category rates, one canonical bar-only window, no unrelated food or product-price inference; existing dated chart reused. RED2→GREEN2; affected16/16 each zone. |
 | 908 candidate | Exact named menu-section query shortcut: 8 Happy Hour cocktails unscoped, 1 with roast chicken, no false alternate if incompatible, stale action blocked and Back restores source route. RED3→GREEN3,22/22 each zone. |
 | 907 candidate | Five exact 899 source documents: 168,258 bytes preserved; active docs 179,469 → 29,734 bytes before record; archive suites10/10 each zone, no application performance claim. |
 | 906 candidate | Actual group-rate wording at point of service in Bourbon collection and Fat Tuesday food scope, no added product price/membership; source link/date derived from canonical metadata and hidden during practice. RED2→GREEN2; affected24/24 each zone. |

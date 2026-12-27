@@ -8,6 +8,8 @@
 
 **Verified 885 (rounds 870–885):** Both full CI suites 1,547/1,547, deployed and all 135 public files exactly verified; actual desktop narrow and doubled-text fixture passed. 184/184 eligible matching published numeric references, 122 label-check cases; exact prices and private recovery, no venue bottle confirmation. [Release PR](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/252).
 
+**Candidate 909:** Explicit Happy Hour search answers the six beverage categories and exact bar-only window directly, using the existing dated chart rather than inventing product-level rates.
+
 **Candidate 908:** Exact named menu-section searches offer a counted shortcut into the existing section, with other filters retained and Back returning to the original query.
 
 **Candidate 907:** Archived exact verified 899 development documentation and condensed active recovery, preserving current candidates and every older archive link.
