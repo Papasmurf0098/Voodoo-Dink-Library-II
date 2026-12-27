@@ -1269,3 +1269,12 @@ body { background-color: var(--obsidian); }
 
 .dish-kids-match-note, .kids-menu-match { color: var(--gold); overflow-wrap: anywhere; }
 .dish-kids-match-note { font-weight: 700; margin: 6px 0; }
+
+/* Source-only program discovery is a disclosure, not an extra product filter. */
+#programReferenceChooser { min-width: 0; }
+#programReferenceChooser > summary { display: list-item; min-height: 44px; align-content: center; color: var(--gold); cursor: pointer; font-weight: 600; overflow-wrap: anywhere; }
+#programReferenceSelect { min-height: 44px; }
+#programReferenceHint { display: block; margin: 6px 0; overflow-wrap: anywhere; }
+#programReferenceOpen { min-height: 44px; max-width: 100%; width: 100%; padding-inline: 10px; overflow-wrap: anywhere; font-size: .875rem; }
+#programReferenceDay { min-height: 44px; max-width: 100%; overflow-wrap: anywhere; text-align: left; }
+#programReferenceDayNote { display: block; margin: 6px 0 10px; overflow-wrap: anywhere; }

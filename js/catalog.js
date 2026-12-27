@@ -1010,6 +1010,18 @@ export function getVenueDishDayShortcut(date=new Date()){
   }catch{return null;}
 }
 
+// One useful dated beverage program by venue weekday. These are headings
+// already in the source chart, never a claim of current hours or stock.
+const VENUE_DAY_BEVERAGE_QUERY=Object.freeze({
+  Monday:'bourbon bash drinks',Tuesday:'fat tuesday drinks',Wednesday:'happy hour menu',
+  Thursday:'happy hour menu',Friday:'happy hour menu',Saturday:'brunch drink special',Sunday:'brunch drink special'
+});
+export function getVenueBeverageDayShortcut(date=new Date()){
+  const day=getVenueDishDayShortcut(date)?.day;
+  const query=day&&VENUE_DAY_BEVERAGE_QUERY[day],count=query?getDailyDrinkSpecialRows(query).length:0;
+  return count?{day,query,count}:null;
+}
+
 function programDishNote(dish,service,query='',prepared=null){
   if(!Object.hasOwn(DISH_PROGRAMS,service))return null;
   const notes=(dish.serviceEvidence||[]).filter(note=>DISH_PROGRAMS[service].notes.includes(note.label)&&typeof note.sourceUrl==='string'&&note.sourceUrl.startsWith('https://voodoobayou.com/'));
