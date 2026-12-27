@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1052;
+const APP_REVISION = 1053;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -780,8 +780,10 @@ function renderShell() {
           <button type="button" class="text-button" data-action="edit-search">Search selection</button>
           <details id="searchQuestionHelp" class="search-question-help" hidden>
             <summary class="text-button">Search question examples</summary>
-            <p>Use exact recorded names. Examples search within your current filters; you choose whether to open the reference.</p>
-            ${SEARCH_QUESTION_GROUPS.map(group=>`<section class="search-question-group" aria-label="${escapeAttribute(group.label)}"><h3>${escapeHtml(group.label)}</h3><div class="search-question-examples">${group.questions.map(example=>`<button type="button" class="text-button" data-action="search-question-example" data-example="${SEARCH_QUESTION_EXAMPLES.indexOf(example)}">${escapeHtml(example)}</button>`).join('')}</div></section>`).join('')}
+            <nav class="search-question-topic-nav" aria-label="Jump to question examples">${SEARCH_QUESTION_GROUPS.map((group,index)=>`<button type="button" class="text-button" data-action="search-question-group" data-group="${index}" aria-controls="searchQuestionGroup${index}Title">${escapeHtml(group.label)}</button>`).join('')}</nav>
+            <p>Examples use exact names and keep filters. Choose whether to open the reference.</p>
+            ${SEARCH_QUESTION_GROUPS.map((group,index)=>`<section class="search-question-group" aria-label="${escapeAttribute(group.label)}"><h3 id="searchQuestionGroup${index}Title" tabindex="-1">${escapeHtml(group.label)}</h3><div class="search-question-examples">${group.questions.map(example=>`<button type="button" class="text-button" data-action="search-question-example" data-example="${SEARCH_QUESTION_EXAMPLES.indexOf(example)}">${escapeHtml(example)}</button>`).join('')}</div></section>`).join('')}
+            <button type="button" class="text-button search-question-close" data-action="search-question-close">Close examples ↑</button>
           </details>
           <div id="searchScopeNotice" class="search-scope-notice" hidden>
             <span>Search is limited by your current selection.</span>
@@ -1427,6 +1429,19 @@ function handleClick(event) {
     const originRoute=location.pathname+location.search;state.query='';state.menuSection=target.section;state.visible=PAGE_STEP;state.scrollY=0;
     const targetRoute=routeUrl(location.pathname,state);
     syncUrl({push:true,depth:0,sectionQueryReturn:{originRoute,targetRoute,section:target.section,...(target.day?{day:target.day}:{})}});renderAll();focusSearchResults();return;
+  }
+  if(action==='search-question-group'||action==='search-question-close'){
+    const help=document.querySelector('#searchQuestionHelp');
+    if(!programReferenceChooserAllowed()||!help.open||help.hidden||!help.contains(actionTarget)||!actionTarget.isConnected||actionTarget.hidden||actionTarget.disabled||actionTarget.closest('[hidden],[inert]'))return;
+    if(action==='search-question-close'){
+      if(actionTarget!==help.querySelector('[data-action="search-question-close"]'))return;
+      help.open=false;
+      const summary=help.querySelector('summary');summary.focus({preventScroll:true});summary.scrollIntoView?.({block:'start',behavior:'instant'});checkpointCollectionPosition();return;
+    }
+    const index=Number(actionTarget.dataset.group),group=SEARCH_QUESTION_GROUPS[index];
+    const button=help.querySelectorAll('[data-action="search-question-group"]')[index];
+    if(!Number.isInteger(index)||String(index)!==actionTarget.dataset.group||!group||actionTarget!==button||button.textContent!==group.label)return;
+    const heading=help.querySelector('#searchQuestionGroup'+index+'Title');heading.focus({preventScroll:true});heading.scrollIntoView?.({block:'start',behavior:'instant'});checkpointCollectionPosition();return;
   }
   if(action==='search-question-example'){
     const help=document.querySelector('#searchQuestionHelp'),index=Number(actionTarget.dataset.example),words=SEARCH_QUESTION_EXAMPLES[index];

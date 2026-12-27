@@ -41,6 +41,10 @@ Earlier verification: [1046 exact recovery archive](NEXT_SESSION_HISTORY_through
 
 ## Resume the current batch
 
+## Candidate 1053 — example-topic jump.
+
+Actual Chrome1046 CSS320×568/root32 guide height4125px; Drink references heading1701px below top (three screens). Three topic jumps immediately after summary focus/scroll target without changing query/filters; bottom close returns summary. Rounded rectangle long example actions. RED3→GREEN3, prior example guards retain exact button selectors. Recheck live.
+
 ## Candidate 1052 — rectangular direct-answer card and outcome emphasis.
 
 Actual Chrome1046 CSS320×568/root32 ABV answer542.4×263px, rounded pill border crossed text corners; no horizontal overflow/effective short targets. Rectangular12px card, unchanged wrapping/type/target; highlight exact rank/equal/no-ranking as well as existing numeric values, same complete accessible action. RED2→GREEN2; remeasure live after release.

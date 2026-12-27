@@ -1296,9 +1296,12 @@ body { background-color: var(--obsidian); }
 .search-question-help summary, .search-question-help button { min-height: 44px; max-width: 100%; overflow-wrap: anywhere; text-align: left; }
 .search-question-help summary { display: list-item; width: fit-content; cursor: pointer; }
 .search-question-help p { color: var(--muted); margin: 8px 0; font-size: .875rem; overflow-wrap: anywhere; }
+.search-question-topic-nav { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; margin-block: 8px; }
+.search-question-topic-nav button, .search-question-examples button, .search-question-close { border-radius: 12px; }
+.search-question-close { margin-top: 10px; }
 .search-question-examples { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
 .search-question-group { margin-top: 10px; min-width: 0; max-width: 100%; }
-.search-question-group h3 { font-size: .875rem; margin: 0 0 6px; overflow-wrap: anywhere; color: var(--gold); }
+.search-question-group h3 { font-size: .875rem; margin: 0 0 6px; overflow-wrap: anywhere; color: var(--gold); scroll-margin-top: 16px; }
 
 /* Smallest phone-width layout: reclaim decorative side gutters for readable
    answer lines; keep a stable page grid at rest and a comfortable target. */
