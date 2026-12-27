@@ -754,3 +754,7 @@ The existing [December 26 remaining price ledger](audits/regular-food-remaining-
 ## Candidate 811 · five distinct conditional dated whisky samples
 
 [Source ledger](audits/independent-conditional-811-2026-12-26.json). All earlier references unchanged; no venue strength or identity claim.
+
+## Candidate 813 · five additional exact mixed product observations
+
+[Source ledger](audits/independent-mixed-813-2026-12-27.json): Stella 2022 review, Single in Havana 2025 review, Spearfish 2018 contextual review (no assigned stages), exact Belle Meade 2026 barrel/bottle, and Pimm’s 2011 product notes before mixed-drink recipes. Reviewer articles and exact samples are scoped; not current venue bottle or ABV confirmation. Prior291 unchanged.

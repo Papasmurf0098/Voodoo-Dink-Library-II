@@ -1191,14 +1191,19 @@ test('comparison shows separate dated independent tasting sources without substi
     assert.ok([...ui.$('#compareIndependentTasting').querySelectorAll('a')].some(a=>a.href==='https://www.wineenthusiast.com/buying-guide/montenegro-amaro/'));
     input.value='Pimm';input.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
     ui.click('[data-compare-id="pimms-no-1-cup"]');
-    assert.match(ui.$('#compareIndependentTasting').textContent,/Pimm.*No additional independent tasting reference in this library/is);
+    assert.match(ui.$('#compareIndependentTasting').textContent,/Pimm.*August 15, 2011.*25%/is);
+    assert.equal(ui.$('#compareIndependentTasting').querySelectorAll('a').length,2);
+    assert.ok([...ui.$('#compareIndependentTasting').querySelectorAll('a')].some(a=>a.href==='https://www.houstonpress.com/restaurants/build-a-bar-pimms-no-1-6436624/'));
+    input.value='Ghost';input.dispatchEvent(new ui.win.Event('input',{bubbles:true}));
+    ui.click('[data-compare-id="ghost-blanco-tequila"]');
+    assert.match(ui.$('#compareIndependentTasting').textContent,/Ghost.*No additional independent tasting reference in this library/is);
     assert.equal(ui.$('#compareIndependentTasting').querySelectorAll('a').length,1);
   }finally{ui.close();}
-  const none=await mount('?drink=pimms-no-1-cup');
+  const none=await mount('?drink=the-macallan-12-year');
   try{
     none.click('#profileSections > summary');none.click('[data-profile-section="profileCompare"]');
-    const source=none.$('#compareSearch');source.value='Ghost';source.dispatchEvent(new none.win.Event('input',{bubbles:true}));
-    none.click('[data-compare-id="ghost-blanco-tequila"]');
+    const source=none.$('#compareSearch');source.value='Buffalo Trace straight rye whiskey';source.dispatchEvent(new none.win.Event('input',{bubbles:true}));
+    none.click('[data-compare-id="buffalo-trace-straight-rye-whiskey"]');
     assert.equal(none.$('#compareIndependentTasting'),null);
   }finally{none.close();}
 });
