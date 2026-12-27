@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1139;
+const APP_REVISION = 1140;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -783,6 +783,7 @@ function renderShell() {
           <button type="button" id="ingredientQuestionReturn" class="text-button dish-kids-jump" data-action="return-ingredient-question" hidden disabled>Restore previous ingredient question ↑</button>
           <button type="button" id="drinkQuestionJump" class="text-button dish-kids-jump" data-action="open-drink-question" hidden disabled></button>
           <p id="drinkQuestionFilterNotice" class="search-scope-notice" role="status" hidden></p>
+          <section id="availabilityNameChoices" aria-labelledby="availabilityNameChoiceTitle" class="search-scope-notice" hidden><p id="availabilityNameChoiceTitle">Choose an exact catalog name · no stock answer is established.</p><div id="availabilityNameChoiceButtons"></div></section>
           <button type="button" id="drinkQuestionFilterRecovery" class="text-button dish-kids-jump" data-action="recover-exact-drink-question" hidden disabled></button>
           <button type="button" id="drinkQuestionMultiRecovery" class="text-button dish-kids-jump" data-action="recover-exact-drink-multi" hidden disabled></button>
           <button type="button" id="drinkQuestionMultiReturn" class="text-button dish-kids-jump" data-action="return-exact-drink-multi" hidden disabled>Restore prior filters ↑</button>
@@ -991,6 +992,7 @@ function hidePendingSearchReferenceActions(){
     for(const button of group.querySelectorAll('button')){button.hidden=true;button.disabled=true;}
   }
   document.querySelector('#drinkQuestionFilterNotice').hidden=true;
+  const choices=document.querySelector('#availabilityNameChoices');choices.hidden=true;for(const button of choices.querySelectorAll('button'))button.disabled=true;
   document.querySelector('#foodProgramQueryStatus').hidden=true;
   document.querySelector('#tablePriceRecoveryScope').hidden=true;
   for(const action of ['table-pairing-clear-price','table-pairing-restore-price']){const button=document.querySelector('[data-action="'+action+'"]');button.hidden=true;button.disabled=true;}
@@ -1577,6 +1579,14 @@ function handleClick(event) {
     const marker=availableIngredientQuestionReturn(),button=document.querySelector('#ingredientQuestionReturn');
     if(!marker||actionTarget!==button||button.hidden||button.disabled||button.closest('[hidden],[inert]')||profileBackPending||closingProfile)return;
     ingredientQuestionBack=marker;profileBackPending=true;history.back();return;
+  }
+  if(action==='choose-availability-name'){
+    const group=document.querySelector('#availabilityNameChoices'),entries=availabilityNameChoices();
+    const entry=entries.find(item=>item.id===actionTarget.dataset.drink);
+    if(!entry||group.hidden||actionTarget.disabled||!actionTarget.isConnected||!group.contains(actionTarget)||actionTarget.closest('[hidden],[inert]')||actionTarget.textContent.trim()!==entry.name||actionTarget.dataset.route!==routeUrl(location.pathname,state))return;
+    const next='Is '+entry.name+(explicitLimitedAvailabilityQuestion(state.query)?' limited?':' available?');
+    checkpointCollectionPosition();cancelSearch();state.query=next;state.visible=PAGE_STEP;state.scrollY=0;
+    syncUrl({push:true,depth:0});renderAll();focusSubmittedSearch();return;
   }
   if(action==='open-drink-question'){
     const target=drinkQuestionProspect(),button=document.querySelector('#drinkQuestionJump');
@@ -3237,7 +3247,8 @@ function focusSubmittedSearch(){
   if(focusNamedStudyAction())return;
   const chart=document.querySelector('#dailyDrinkReference'),jump=document.querySelector('#menuSectionQueryJump'),food=document.querySelector('#foodProgramQueryJump'),day=document.querySelector('#venueDayQueryJump'),pair=document.querySelector('#pairingQuestionJump'),recipe=document.querySelector('#drinkQuestionJump'),recovery=document.querySelector('#drinkQuestionFilterRecovery'),multi=document.querySelector('#drinkQuestionMultiRecovery'),style=document.querySelector('#styleQuestionJump'),ingredient=document.querySelector('#ingredientQuestionJump'),tasting=document.querySelector('#tastingQuestionJump');
   if(renderedCardIds?.length===0){
-    const target=!chart.hidden?document.querySelector('#dailyDrinkReferenceTitle'):!day.hidden&&!day.disabled?day:!jump.hidden&&!jump.disabled?jump:!recipe.hidden&&!recipe.disabled?recipe:!pair.hidden&&!pair.disabled?pair:!food.hidden&&!food.disabled?food:!recovery.hidden&&!recovery.disabled?recovery:!multi.hidden&&!multi.disabled?multi:!style.hidden&&!style.disabled?style:!ingredient.hidden&&!ingredient.disabled?ingredient:!tasting.hidden&&!tasting.disabled?tasting:null;
+    const availabilityChoice=document.querySelector('#availabilityNameChoices:not([hidden]) button:not([disabled])');
+    const target=!chart.hidden?document.querySelector('#dailyDrinkReferenceTitle'):!day.hidden&&!day.disabled?day:!jump.hidden&&!jump.disabled?jump:!recipe.hidden&&!recipe.disabled?recipe:!pair.hidden&&!pair.disabled?pair:!food.hidden&&!food.disabled?food:!recovery.hidden&&!recovery.disabled?recovery:!multi.hidden&&!multi.disabled?multi:!style.hidden&&!style.disabled?style:!ingredient.hidden&&!ingredient.disabled?ingredient:!tasting.hidden&&!tasting.disabled?tasting:availabilityChoice;
     if(target){target.focus({preventScroll:true});target.scrollIntoView?.({block:'start',behavior:'instant'});return;}
   }
   focusSearchResults();
@@ -9822,7 +9833,28 @@ function renderIngredientQuestion(){
     renderDirectAnswer(button,label,!target.blocked,[count]);
   }
 }
+// A named availability question is never answered from a partial match.
+// Offer a short explicit choice of actual public catalog identities only;
+// broad categories, fuzzy wording and excluded/private scopes stay silent.
+function availabilityNameChoices(){
+  if(!programReferenceChooserAllowed())return [];
+  const words=namedAvailabilityQuestionSubject(state.query);
+  if(!words||words.length<3||words.length>80||resolveExactAvailabilityDrink(state.entries,words))return [];
+  const matches=state.entries.filter(entry=>!entry.duplicateOf&&['listed','not-found'].includes(entry.menu?.status)&&
+    [entry.name,...(entry.aliases||[])].some(name=>(' '+normalizeText(name)+' ').includes(' '+words+' '))&&resolveExactAvailabilityDrink(state.entries,normalizeText(entry.name))?.id===entry.id);
+  if(!matches.length||matches.length>8)return [];
+  return filterCatalog(matches,{...state,query:''}).sort((a,b)=>a.name.localeCompare(b.name));
+}
+function renderAvailabilityNameChoices(){
+  const group=document.querySelector('#availabilityNameChoices'),list=document.querySelector('#availabilityNameChoiceButtons'),entries=availabilityNameChoices();
+  const active=group.contains(document.activeElement);
+  const route=routeUrl(location.pathname,state);
+  const markup=entries.map(entry=>'<button type="button" class="text-button dish-kids-jump" data-action="choose-availability-name" data-drink="'+escapeAttribute(entry.id)+'" data-route="'+escapeAttribute(route)+'">'+escapeHtml(entry.name)+'</button>').join('');
+  if(list.dataset.markup!==markup||list.querySelector('button[disabled]')){if(active)elements.resultCount.focus({preventScroll:true});list.dataset.markup=markup;list.innerHTML=markup;}
+  group.hidden=!entries.length;
+}
 function renderDrinkQuestion(){
+  renderAvailabilityNameChoices();
   const button=document.querySelector('#drinkQuestionJump'),notice=document.querySelector('#drinkQuestionFilterNotice'),clear=document.querySelector('#drinkQuestionFilterRecovery'),multi=document.querySelector('#drinkQuestionMultiRecovery'),back=document.querySelector('#drinkQuestionMultiReturn'),{target,excluded,recovery,multiRecovery,practice}=classifyDrinkQuestion(),marker=availableDrinkMultiRecoveryReturn();
   if(!multiRecovery&&multi===document.activeElement||!marker&&back===document.activeElement)elements.resultCount.focus({preventScroll:true});
   multi.hidden=!multiRecovery;multi.disabled=!multiRecovery;multi.dataset.filters=multiRecovery?.keys.join('|')||'';multi.dataset.route=multiRecovery?routeUrl(location.pathname,state):'';

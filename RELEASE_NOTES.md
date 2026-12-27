@@ -50,6 +50,8 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1133:** 2,212 tests per zone;411 paths, reversed exact evidence and reload. [PR295](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/295) · [Exact archive](RELEASE_NOTES_HISTORY_through-1133.md).
 
+**Candidate 1140:** Choose the exact drink when a partial availability name matches a short, filtered catalog roster.
+
 **Candidate 1139:** Index all immutable manifests by verified commit/tree and digest; preserve every legacy archive check.
 
 **Candidate 1138:** Extend responsive QA with five direct source scenarios and exact comparison-study action reachability.

@@ -70,6 +70,8 @@ Verified 1092: [full recovery](NEXT_SESSION_HISTORY_through-1092.md).
 ## Verified 1133 (PR295)
 Main 5ef2befbc6e8d1d2a10dda295c4ff9286f081354; 2,212 tests/zone, 411 exact paths; Chrome historical wording, reversed proof/price/stage and original component reload/return. [Exact archive](NEXT_SESSION_HISTORY_through-1133.md).
 
+## Candidate 1140 — exact-shaped partial menu questions offer bounded explicit catalog identities, no implied stock.
+
 ## Candidate 1139 — complete digest-backed archive index with prior tests unchanged; future source references no longer depend on fixed header length.
 
 ## Candidate 1138 — fixed direct source QA scenes and privacy-safe action reachability, count and center-hit geometry.
