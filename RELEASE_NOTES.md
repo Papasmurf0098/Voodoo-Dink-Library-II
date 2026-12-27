@@ -2,9 +2,25 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Verified 899 (rounds 893–899):** Ordering cards, named queries, official dated allergen guides and cleaner source-only references. Both CI suites 1,575/1,575 and local UTC24 identical; 135 public paths exact. Actual desktop CSS320×568/root32 shows update-ready and reopens exact899, source panels and ordering practice no measured overflow or short effective target. [Release PR](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/254).
+
 **Verified 892 (rounds 886–892):** Kids Menu 13 exact listed choices, 5 standalone Brunch side prices, both selected dishes’ separate regular prices, direct ordering reference detours. Both CI suites 1,560/1,560; Pages all three jobs successful and 135 public paths byte-identical. Desktop fixture retained cached prior revision; no updated-layout claim. [Release PR](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/253).
 
 **Verified 885 (rounds 870–885):** Both full CI suites 1,547/1,547, deployed and all 135 public files exactly verified; actual desktop narrow and doubled-text fixture passed. 184/184 eligible matching published numeric references, 122 label-check cases; exact prices and private recovery, no venue bottle confirmation. [Release PR](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/252).
+
+**Candidate 906:** The Bourbon collection and Fat Tuesday food lookup show the separate source-confirmed group promotion context at the point of service without claiming product eligibility or giving away practice answers.
+
+**Candidate 905:** Search daily drink specials, Fat Tuesday drinks, Bourbon Bash drinks, Brunch drink special, monthly whiskey flights or High Noon buckets for the separate exact menu program reference without changing actual drink results or asserting a product price.
+
+**Candidate 904:** High Noon shows the separately listed five-item Brunch bucket, its $20 group rate and not-bottomless qualification, without treating Black Cherry as a confirmed included flavor or changing the regular single listing.
+
+**Candidate 903:** Ten ambiguous promotion profiles now show the independently dated group rate beside the existing expression caveat, without asserting exact bottle, cocktail version or product price.
+
+**Candidate 902:** Two exact dessert scoop ordering practice cards share the existing source reference, without changing ordinary Dessert price/detail practice. Separate same-tab pause/resume.
+
+**Candidate 901:** Dessert browse and explicit ice cream questions show the separate additional scoop rate and five printed flavors from the Lunch/Dinner menu; never a standalone, Kids Menu, or inferred pairing price.
+
+**Candidate 900:** Ordering reference detours focus the actual answer instead of reopening the phone keyboard; manual dish search continues to focus the field. The table and public route are unchanged.
 
 **Candidate 899:** Kids Menu and official allergen guide views no longer display unrelated Happy Hour rates or ordinary dish-search instructions; returning to the existing special lookup restores the original scope.
 

@@ -1,12 +1,44 @@
 # Voodoo Drink Library II · verified recovery handoff
 
-## Resume immediately — verified revision 892 (after exact archive through 813)
+## Resume immediately — verified revision 899 (after exact archive through 813)
+
+Verified live revision 899 through [PR254](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/254), actual main `5bd319828fd53d46ef3260225dbf658bd9587586`, tree `4d86cfb37140266ed0771b47e183da2968232fcf`, tested head `596561a59572fab7783c9a8a41185d4af2d7209e`, exact tested merge `8e54bf153ce09afe2db37a44a273c8d0b8cb4f3b`. [CI52063639182](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52063639182) NY22 and UTC24 each 1,575/1,575, zero skipped, 44 release hashes; local exact UTC24 additionally 1,575/1,575. [Pages52064607729](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52064607729) all three jobs successful, 135/135 exact public files. Actual desktop fixture prior892 showed update ready; closing own temporary tab and reopening activated899. CSS320×568/root32px: two official allergen PDF links with dates and exact preparation caveat; Kids Menu 4 ordering cards and 13 choices; Sides answer concealed then revealed all five choices and linked source. Both measured zero overflow/effective short targets; Saved0 after ending synthetic round. No physical iPhone, VoiceOver or installed-disconnect verification. User informed 05:47 UTC.
+
+Follow-up actual 892 desktop fixture, 05:42 UTC: reopened exact revision892, Kids Menu 13 listed choices and accurate rule, Brunch five standalone rates, both CSS320×568/root32 zero measured issues/effective short targets, Saved0. The earlier cached observation remains recorded.
 
 Verified live revision 892 through [PR253](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/253), actual main `74648f2e957564e4d0cf2676cce1e560bb8be59f`, tree `ce7148f0a153753c434d5952fd0ff37b01e2a4e2`, tested head `801a0f92f6bcc3090443fc557d49f94c41842aba`, exact tested merge `8c0cd7fc792046743a339c7342d26dcbbb013c60`. [CI52062323746](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52062323746) NY22 and UTC24 each 1,560/1,560, zero skipped, 44 release hashes. [Pages52063381805](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52063381805) all three jobs successful, 135/135 exact public files. Actual cloud desktop fixture opened cached revision 885 twice; no revision892 layout or physical device verification claimed. Prior main885 post-merge CI successful. Main892 post-merge Validate52063382897 pending when observed. User notified 05:35 UTC.
 
 Verified live revision 885 through [PR252](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/252), actual main `3cc62e508d4992c88216a3974b515f0013d90277`, tree `82a4145bca4ba465e2a9220748a3522cdcc9130c`, tested head `bd08c0d883be27439e5e4526fd328bd240f22935`, exact tested merge `d692a06229c8d9dd46e96e58e0ec32ae9776dacf`. [CI52060890641](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52060890641) NY22 and UTC24 each 1,547/1,547, zero skipped, 44 release hashes. [Pages52061808269](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52061808269) all three jobs successful, 135/135 exact public files. Actual desktop browser responsive fixture revision885, viewport320×568, root32px, compact `$7-7` 14 profiles (13 Beer + RTD), Herradura Blanco recorded40/80 vs exact producer label46%, no inferred alternate proof, zero measured overflow/short effective targets with Saved 0. No physical iPhone, VoiceOver or offline claim. Main post-merge Validate52061809830 running when checked. User notified 05:21 UTC.
 
 Verified live revision 869 through [PR249](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/249), actual main `d60142c4da12f8b84ee3c791f253d1aeb0503993`, tree `824d5ce93ac2d203b2cca71d1502ab31ade39d56`, tested head `e78d5f812732d25c56ebc332934e7d5ce0d292e8`, exact tested merge `9efaa43f1f1aab5591bf18b0ba884216818f0bdf`. [CI52056265494](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52056265494) NY22/UTC24 each1,514 pass0 skipped0,44 hashes. [Pages52057092208](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52057092208) all3 successful,135/135 exact public paths. Actual desktop fixture CSS320×568 root32px, initial cached862 resolved on close/reopen: revision869, between $7 and $7 14 profiles/Stella regular $7 each; reversed range zero and counted Clear price only recovers359, source hidden; Gumbo Lunch small $11.99 in range with full $21.99 large retained; second-dish $15.99 range six choices including raw oysters Lunch half dozen (1); comparison $13.99 range seven choices, direct dated source link and zero measured overflow/effective short targets. Saved0 after closing. Earlier 862 cloud browser stalled; 869 opened normally, cause not established. No physical iPhone, VoiceOver or installed-offline verification. Local UTC full run finished 1,508 pass, one file-level failure in app-reference-additive-recovery without individual assertion; exact isolated UTC rerun54/54, no repro. Both exact GitHub CI jobs passed1,514; no claim local full pass.
+
+## Candidate 906 — service context from the same program reference
+
+Bourbon collection stage summary now uses the exact dated group half-off wording without adding bottle membership; Fat Tuesday food lookup shows separate group Hurricane $6 source context in its actual special scope, hides it while practicing or reviewing Kids/allergen references. Global exact program panel source date/link now reads canonical rows. No pairings or product price matches added. RED2→GREEN2; affected24/24 each zone and archive2/2 UTC.
+
+## Candidate 905 — direct daily beverage program lookup
+
+Exact all-text queries such as daily drink specials, Bourbon Bash drinks, Fat Tuesday drinks, Brunch drink special, monthly whiskey flights, and High Noon buckets show sourced group/program wording directly above ordinary drink results. Six Daily Specials rows with exact amounts/unit limitations and separate bucket. Never regular price matches or asserted stock, flight contents, pairing or exact product eligibility. Source rechecked official HTML 2026-12-27. Private Saved/Recent and narrow corpora excluded; pending search hides stale panel. RED3→GREEN3; affected23/23 each zone.
+
+## Candidate 904 — separate High Noon Brunch bucket reference
+
+Official location-linked Brunch Cocktails HTML, checked 2026-12-27: High Noon bucket of five $20, explicitly not bottomless, flavors not specified. The existing Black Cherry profile displays this brand/package group reference separately from the $7 each Bottles & Cans listing; no exact Brunch membership, flavor, product or unit price inference. RED2→GREEN2; affected12/12 each zone.
+
+## Candidate 903 — group rates on ten ambiguous service profiles
+
+Official location-linked HTML Daily Specials rechecked 2026-12-27: Voodoo Old Fashioneds $6 Monday, Hurricanes $6 Tuesday, both dine-in; exact expression/version not specified. Three Old Fashioned and one Frozen Hurricane profile show separately sourced group price wording. Six existing featured-spirit brand-only profiles share the already verified Happy Hour $7.50 group rate (2026-12-26, mixers listed). No exact product price, ABV, membership, regular price match or special practice added. Existing context dates preserved. RED2→GREEN2; UTC19+2/21 and NY21/21.
+
+## Candidate 902 — explicit additional scoop practice
+
+Exact ice cream flavor/additional scoop requests in compatible meal scope now offer two ordering cards (charge and listed flavors), with source-linked caveats and distinct stable same-tab checkpoint. Bare ice cream and blank Dessert keep real dish detail/price practice. Answers and price panel hidden during the round, no answer payload stored, pause and reload restore exact revealed question. RED2→GREEN2; affected21/21 each zone.
+
+## Candidate 901 — dated additional dessert scoop and five flavors
+
+Official location-linked HTML Lunch and Dinner Desserts sections (checked 2026-12-27, [menu](https://voodoobayou.com/menu/)) both state $3 per additional scoop and five flavors. Separate reference in Dessert browse and explicit ice cream requests; regular dessert cards and actual drink matches retained, no standalone or Kids price, no service or allergy assurance; $3 regular price query never includes the reference. Source only HTML; PDF link could not be independently opened, no claim. RED2→GREEN2; affected16/16 in both zones.
+
+## Candidate 900 — direct answer focus across ordering detours
+
+Named references opened from global search and second-dish budget now land on the actual answer heading, including after the native disclosure toggle; ordinary manual opening still focuses the query. Existing table, route, private query retained. Direct buttons share one focus helper; existing old field-focus assertion replaced with the precise answer-focus assertion, all selection/scope guards retained. RED2→GREEN2; affected18/18 in both zones.
 
 ## Candidate 899 — isolate ordering references from unrelated special rates
 
