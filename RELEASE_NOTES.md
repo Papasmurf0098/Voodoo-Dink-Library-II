@@ -36,19 +36,23 @@
 
 **Verified 999:** 1,841 tests per zone; 272 public paths. [PR270](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/270) · [1006 archive](RELEASE_NOTES_HISTORY_through-1006.md).
 
-**Verified revision 1006:** 1,860 tests per zone, 278 exact public paths, eight simulated doubled-text views without measured layout or target issues. Explicit primary and independent tasting-stage questions with exact return and literal-word scope.
+**Verified 1006:** 1,860 tests per zone; 278 public paths. [PR271](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/271) · [1012 archive](RELEASE_NOTES_HISTORY_through-1012.md).
 
-**Candidate 1012:** Archive verified 1006 documents and update current practical guide.
+**Verified revision 1012:** 1,875 tests per zone, 284 exact public paths. Live Chrome optional original-sheet pack: 0→25/25 verified, independently rechecked. Exact proof, ABV comparison and strength-source return. [PR272](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/272).
 
-**Candidate 1011:** Recheck all optional original PDFs in the controlling cache after saving; report eviction, edition changes, and separate core status.
+**Candidate 1018:** Archive verified 1012 documents and update current practical guide.
 
-**Candidate 1010:** Optional one-action original PDF pack after current offline check, with size disclosure and stop/retry.
+**Candidate 1017:** Named strength previews identify when a source explicitly confirms only proof or ABV.
 
-**Candidate 1009:** Service strength brief shows stored proof and jumps directly to exact source with origin-safe return.
+**Candidate 1016:** Named ABV comparisons open the strength reference directly; all comparisons have a strength jump and exact return.
 
-**Candidate 1008:** Named higher-ABV question compares recorded references, never actual bottle or total serving alcohol.
+**Candidate 1015:** Tasting answers omit a redundant filter qualifier only when no extra filter is active.
 
-**Candidate 1007:** Named proof questions display only stored scoped proof, never calculated cocktail or unknown-bottle strength.
+**Candidate 1014:** Returning from a profile or exact reference no longer steals a newer search or control focus during the deferred landing frame.
+
+**Candidate 1013:** Exact answer actions wait for committed text composition, including the previous question return.
+
+**Published candidates 1007–1012:** exact details in [1012 release archive](RELEASE_NOTES_HISTORY_through-1012.md).
 
 **Published candidates 1000–1006:** exact details in [1006 release archive](RELEASE_NOTES_HISTORY_through-1006.md).
 
@@ -103,3 +107,5 @@ Archive 992: [Through 992](RELEASE_NOTES_HISTORY_through-992.md). [Manifest](aud
 Archive 999: [Through 999](RELEASE_NOTES_HISTORY_through-999.md). [Manifest](audits/docs-archive-through-999.json).
 
 Archive 1006: [Through 1006](RELEASE_NOTES_HISTORY_through-1006.md). [Manifest](audits/docs-archive-through-1006.json).
+
+Archive 1012: [Through 1012](RELEASE_NOTES_HISTORY_through-1012.md). [Manifest](audits/docs-archive-through-1012.json).
