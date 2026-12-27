@@ -37,9 +37,13 @@
 
 Verified live 1046 · [PR278](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/278) tree58e7bb5efd0dd3459649b467b1c878ccd958cd48, exact merge b2af90ee2f14723cab3a8062b9b04c51730c4e82. [CI52114896922](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52114896922) NY22/UTC24 1970/1970 each (local NY same),44 hashes, zero fail/cancel/skip/todo. [Pages52116451951](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52116451951) all3 successful,320/320 public paths. Actual Chrome 1041 two actions→1046 one to clear exact Wine/Red wine pair while retaining Listed; exact Compare focused; explicit prior URL restored. Single-filter return also verified route/focus. Normal close/reopen update. Prior1041 cache19/19 +25 PDFs verified, not recounted on1046. Desktop only; no physical phone/VoiceOver/disconnect. User report13:37 UTC.
 
-Earlier verification: [1046 exact recovery archive](NEXT_SESSION_HISTORY_through-1046.md), [1041 archive](NEXT_SESSION_HISTORY_through-1041.md), [1035 archive](NEXT_SESSION_HISTORY_through-1035.md).
+Earlier: [1046 archive](NEXT_SESSION_HISTORY_through-1046.md), [1041 archive](NEXT_SESSION_HISTORY_through-1041.md), [1035 archive](NEXT_SESSION_HISTORY_through-1035.md).
 
 ## Resume the current batch
+
+## Candidate 1055 — separate drink component references.
+
+Exact named drink checks show matching recorded ingredient notes and separate original training lines; preserve menu/training differences, no mention ≠ absence, no recipe/allergen clearance. Training-only match opens original ingredients; other opens recorded notes. Exact filter recovery preserved. RED3→GREEN3.
 
 ## Candidate 1054 — exact recorded dish component check.
 
@@ -59,11 +63,11 @@ Lower ABV/proof, higher regular price; exact direction and unknown/equal/unit sa
 
 ## Candidate 1050 — exact archive of verified 1046.
 
-Five published documents preserved byte-for-byte, active handoff updated.
+Five exact published docs; current handoff.
 
 ## Candidate 1049 — spoken source programs.
 
-Exact spoken food/beverage groups/sections open existing rows, study or rosters; no inferred price/eligibility. RED2→GREEN2.
+Spoken program scope opens existing rows/study/roster; no inferred rate or eligibility. RED2→GREEN2.
 
 ## Candidate 1048 — natural price and strength questions.
 
