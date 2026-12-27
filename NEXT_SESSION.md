@@ -12,13 +12,17 @@ Follow-up actual 892 desktop fixture, 05:42 UTC: reopened exact revision892, Kid
 
 ## Resume the current batch
 
+## Candidate 913 — precise program labels in recall, checkpoint compatibility
+
+Group-price recall prompts include the exact menu-program heading (e.g. Hurricanes · Fat Tuesdays), so the user can distinguish the named promotions without seeing the rate or version caveat early. Existing 912 card IDs and source fingerprint remain identical for this presentation-only addition; actual changed rate/source/scope still invalidate. Three RED assertions including old-fingerprint regression, repaired12/12 each zone.
+
 ## Candidate 912 — source-scoped group rate practice
 
 Explicit beverage program queries now reuse existing price practice with separate stable group/package card identities and exact scope/source fingerprints. Six Happy Hour beverage rows, six Daily Specials rows or exact named subprograms; actual product price practice remains separate. Group answers hide the chart and related section action, show dated group wording and no exact product/serving inference; private same-tab pause/resume stores no answer text. RED2→GREEN2; broad21/21 each zone and five explicit search behavior checks5/5 each.
 
 ## Candidate 911 — explicit search answer focus
 
-Submitting source-only beverage queries with zero actual drink results now focuses the visible program heading; exact named section with zero actual cards focuses its counted shortcut. Genuine drink results retain primary result focus, typing remains non-disruptive. RED2→GREEN2; exact focus2/2 both zones, broader UTC returned 84 passes and a file-level app-advanced.test.mjs failure after 99 seconds, no individual failing assertion; explicit focus2/2 both and affected search behavior5/5 each on 912. NY broad 104/104 passed. Exact full CI required; isolated UTC broad rerun in progress.
+Submitting source-only beverage queries with zero actual drink results now focuses the visible program heading; exact named section with zero actual cards focuses its counted shortcut. Genuine drink results retain primary result focus, typing remains non-disruptive. RED2→GREEN2; exact focus2/2 both zones, broader UTC returned 84 passes and a file-level app-advanced.test.mjs failure after 99 seconds, no individual failing assertion; explicit focus2/2 both and affected search behavior5/5 each on 912. NY broad 104/104 passed; isolated UTC app-advanced rerun94/94 with no failure, earlier file-level failure not reproduced. Exact full CI still required.
 
 ## Candidate 910 — connect published program chart to exact related roster
 

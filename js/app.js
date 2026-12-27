@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 912;
+const APP_REVISION = 913;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -3043,7 +3043,13 @@ function practiceSourceFingerprint(mode,pool){
   }
   if(mode==='price'){
     const scope=priceStudyScopeKey();
-    const refs=pool.map(entry=>[entry.id,entry.name,scopedPriceStudyRate(entry,scope)]).sort((a,b)=>a[0].localeCompare(b[0]));
+    const refs=pool.map(entry=>{
+      const rate=scopedPriceStudyRate(entry,scope);
+      // Program heading is already stated in the source scope. Adding it
+      // to the question is presentation only, not an answer/source change.
+      if(scope.startsWith('program:')&&rate){const {programLabel,...sourceRate}=rate;return [entry.id,entry.name,sourceRate];}
+      return [entry.id,entry.name,rate];
+    }).sort((a,b)=>a[0].localeCompare(b[0]));
     return studyFingerprint(JSON.stringify([mode,scope,refs]));
   }
   if(!['build','build-field','pairing','table-pairing'].includes(mode))return undefined;
@@ -3752,7 +3758,7 @@ function renderStudy() {
     const sources=new Map(rows.map(row=>[row.sourceUrl+'|'+row.checkedAt,row]));
     panel.innerHTML=`${header}
       <p id="studyProgress" role="status">${index+1} of ${cards.length} · Published price reference · ${escapeHtml(label)}</p>
-      <h3 id="studyQuestion" tabindex="-1">${escapeHtml(entry.name)}</h3>
+      <h3 id="studyQuestion" tabindex="-1">${escapeHtml(entry.name+(program&&rate.programLabel?' · '+rate.programLabel:''))}</h3>
       <p>${program?'Recall the published group or package rate and scope, not a live product price.':specialPriceStudyScope(scope)?'Recall the published special rate and conditions, not a live quote.':'Recall the published price and its placement or unit, not a live quote.'}</p>
       ${revealed?`<div id="studyAnswer" tabindex="-1" class="study-answer"><h4>Published rates</h4>
         <ul class="study-price-rows">${rows.map(row=>`<li class="study-price-row"><strong>${escapeHtml(row.rate)}</strong> · ${escapeHtml(row.heading||label)}${row.window?`<span class="study-price-window">${escapeHtml(row.window)}${row.heading==='Daily Specials · Brunch Special'?'; duration not restated.':''}</span>`:''}</li>`).join('')}</ul>

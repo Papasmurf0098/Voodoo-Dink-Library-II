@@ -64,18 +64,18 @@ const DAILY_BEVERAGE_RATE_CHECKED_AT='2026-12-26';
 // Independent published group wording. These rows are never exact
 // product prices or menu-section membership; a named product must retain its
 // own separately audited identity and price evidence.
-const dailyGroupRate=(label,rate,scope)=>Object.freeze({label,rate,scope,checkedAt:'2026-12-27',sourceUrl:'https://voodoobayou.com/menu/'});
+const dailyGroupRate=(label,rate,scope,programLabel)=>Object.freeze({label,rate,scope,programLabel,checkedAt:'2026-12-27',sourceUrl:'https://voodoobayou.com/menu/'});
 export const DAILY_DRINK_GROUP_RATES=Object.freeze({
-  bourbons:dailyGroupRate('All bourbons','Half off','Bourbon Bash Mondays; dine-in only. Confirm bottle eligibility.'),
-  oldFashioneds:dailyGroupRate('Voodoo Old Fashioneds','$6','Bourbon Bash Mondays; dine-in only. Exact expression not specified.'),
-  hurricanes:dailyGroupRate('Hurricanes','$6','Fat Tuesdays; dine-in only. Frozen version not specified.'),
-  blackMagic:dailyGroupRate('Black Magic Lemonades','$5','Bourbon Bash Mondays; dine-in only.'),
-  brunch:dailyGroupRate('Bottomless Mimosas or Endless Bloody Marys','$17.99 (unit not restated)','Daily Specials · Brunch Special; dine-in only, Sat–Sun open–3 PM. Regular Brunch Bottomless separately lists $18 per person and a 2-hour limit. Confirm the current price, unit and terms.'),
-  flights:dailyGroupRate('Monthly whiskey flight features','$35','Daily Specials · Whiskey Flights; dine-in listing. Flight contents, serving measures and specific weekday not specified.'),
+  bourbons:dailyGroupRate('All bourbons','Half off','Bourbon Bash Mondays; dine-in only. Confirm bottle eligibility.','Bourbon Bash Mondays'),
+  oldFashioneds:dailyGroupRate('Voodoo Old Fashioneds','$6','Bourbon Bash Mondays; dine-in only. Exact expression not specified.','Bourbon Bash Mondays'),
+  hurricanes:dailyGroupRate('Hurricanes','$6','Fat Tuesdays; dine-in only. Frozen version not specified.','Fat Tuesdays'),
+  blackMagic:dailyGroupRate('Black Magic Lemonades','$5','Bourbon Bash Mondays; dine-in only.','Bourbon Bash Mondays'),
+  brunch:dailyGroupRate('Bottomless Mimosas or Endless Bloody Marys','$17.99 (unit not restated)','Daily Specials · Brunch Special; dine-in only, Sat–Sun open–3 PM. Regular Brunch Bottomless separately lists $18 per person and a 2-hour limit. Confirm the current price, unit and terms.','Daily Specials · Brunch Special'),
+  flights:dailyGroupRate('Monthly whiskey flight features','$35','Daily Specials · Whiskey Flights; dine-in listing. Flight contents, serving measures and specific weekday not specified.','Daily Specials · Whiskey Flights'),
 
 });
 export const BRUNCH_BUCKET_REFERENCE=Object.freeze({
-  label:'High Noon buckets (5)',rate:'$20',scope:'Brunch Cocktails; Sat–Sun open–3 PM. Not bottomless. Included flavors not specified.',
+  label:'High Noon buckets (5)',rate:'$20',programLabel:'Brunch Cocktails',scope:'Brunch Cocktails; Sat–Sun open–3 PM. Not bottomless. Included flavors not specified.',
   checkedAt:'2026-12-27',sourceUrl:'https://voodoobayou.com/menu/'
 });
 // Exact intent aliases only. A named drink, general whiskey flight query,
@@ -100,7 +100,7 @@ const happyHourBeverageScope=Object.freeze({
   'Bourbon and whiskey group':'Group discount; confirm bottle eligibility.'
 });
 const HAPPY_HOUR_BEVERAGE_ROWS=Object.freeze(HAPPY_HOUR_RATE_REFERENCE.rows.filter(([label])=>Object.hasOwn(happyHourBeverageScope,label)).map(([label,rate])=>Object.freeze({
-  label,rate,scope:happyHourBeverageScope[label],checkedAt:HAPPY_HOUR_RATE_REFERENCE.checkedAt,
+  label,rate,programLabel:'Happy Hour',scope:happyHourBeverageScope[label],checkedAt:HAPPY_HOUR_RATE_REFERENCE.checkedAt,
   sourceUrl:HAPPY_HOUR_RATE_REFERENCE.sourceUrl,window:HAPPY_HOUR_RATE_REFERENCE.window
 })));
 // Only programs with an exact existing drink-section roster get a related
