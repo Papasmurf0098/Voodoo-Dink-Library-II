@@ -1,6 +1,6 @@
 # Voodoo Drink Library II · verified recovery handoff
 
-## Resume immediately — verified revision 1046 (exact archives through 813, 899, 916, 929, 939, 947, 954, 959, 965, 971, 976, 981, 987, 992, 999, 1006, 1012, 1018, 1024, 1030, 1035 1041 and 1046)
+## Resume immediately — verified revision 1046 (exact archives through 813, 899, 916, 929, 939, 947, 954, 959, 965, 971, 976, 981, 987, 992, 999, 1006, 1012, 1018, 1024, 1030, 1035, 1041 and 1046)
 
 899 `5bd319828fd53d46ef3260225dbf658bd9587586`
 916 `a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0`
@@ -40,6 +40,10 @@ Verified live 1046 · [PR278](https://github.com/Papasmurf0098/Voodoo-Dink-Libra
 Earlier verification: [1046 exact recovery archive](NEXT_SESSION_HISTORY_through-1046.md), [1041 archive](NEXT_SESSION_HISTORY_through-1041.md), [1035 archive](NEXT_SESSION_HISTORY_through-1035.md).
 
 ## Resume the current batch
+
+## Candidate 1051 — directional exact comparisons.
+
+Lower ABV/proof and higher regular price/more expensive ask the same scoped numeric comparison in requested direction; preserve unknown/equal/unit safeguards and original price rank in source panel. Ambiguous stronger still rejected. RED2→GREEN2.
 
 ## Candidate 1050 — exact archive of verified 1046.
 

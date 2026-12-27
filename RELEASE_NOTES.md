@@ -14,6 +14,8 @@
 
 **Verified 1046:** 1,970 tests per zone;320 exact public paths. Two-filter recovery two actions→one, reversible single/two filter selection. [PR278](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/278).
 
+**Candidate 1051:** Exact lower ABV/proof and higher regular price comparisons retain direction and evidence scope.
+
 **Candidate 1050:** Immutable archive of verified 1046 documents.
 
 **Candidate 1049:** Exact spoken group price questions open existing scoped program references.

@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1050;
+const APP_REVISION = 1051;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -7027,7 +7027,7 @@ function comparisonMenuPriceMarkup(entries){
   // only for the original ordered pair. The normal comparison retains
   // all its menu placements and no stale rank when the second changes.
   const question=exactNamedDrinkComparison(state.query);
-  const comparison=question?.unit==='price-compare'&&question.entry.id===entries[0].id&&question.second.id===entries[1].id?exactPriceComparisonContext(entries[0],entries[1]):null;
+  const comparison=question?.unit==='price-compare'&&question.entry.id===entries[0].id&&question.second.id===entries[1].id?exactPriceComparisonContext(entries[0],entries[1],question.direction):null;
   const budget=activeRegularDrinkPriceQuery();
   if(!all.length&&!comparison&&!budget)return '';
   const budgetScope=budget?'Library price search: '+state.query+'. Matching recorded regular prices only; other rates are separate.'+(budget.valid===false?' Invalid price range.':''):'';
@@ -8476,12 +8476,12 @@ function exactListedDrinkName(name){
   return resolveExactListedDrink(state.entries,name);
 }
 function exactNamedDrinkComparison(query){
-  const text=normalizeText(query),numeric=/^which has (?:the )?higher (abv|proof) (.+)$/.exec(text),cost=/^which (?:is cheaper|has (?:the )?lower regular price) (.+)$/.exec(text),explicit=text.startsWith('compare '),words=numeric?numeric[2]:cost?cost[1]:explicit?text.slice(8):text;
+  const text=normalizeText(query),numeric=/^which has (?:the )?(higher|lower) (abv|proof) (.+)$/.exec(text),cost=/^which (is cheaper|is more expensive|has (?:the )?(?:higher|lower) regular price) (.+)$/.exec(text),explicit=text.startsWith('compare '),words=numeric?numeric[3]:cost?cost[2]:explicit?text.slice(8):text;
   const delimiters=numeric||cost?/ (?:or|vs|versus) /g:explicit?/ (?:and|with|vs|versus) /g:/ (?:vs|versus) /g;
   const pairs=new Map();
   for(const match of words.matchAll(delimiters)){
     const left=exactListedDrinkName(words.slice(0,match.index)),right=exactListedDrinkName(words.slice(match.index+match[0].length));
-    if(left&&right&&left.id!==right.id)pairs.set(left.id+'|'+right.id,{entry:left,second:right,mode:'compare',...(numeric?{unit:numeric[1]+'-compare'}:cost?{unit:'price-compare'}:{})});
+    if(left&&right&&left.id!==right.id)pairs.set(left.id+'|'+right.id,{entry:left,second:right,mode:'compare',...(numeric?{unit:numeric[2]+'-compare',direction:numeric[1]}:cost?{unit:'price-compare',direction:/higher|more expensive/.test(cost[1])?'higher':'lower'}:{})});
   }
   return pairs.size===1?[...pairs.values()][0]:null;
 }
@@ -8670,7 +8670,7 @@ function comparableRegularRate(rate){
   return {cents:Number(amount[1])*100+Number((amount[2]||'').padEnd(2,'0')),unit,
     key:JSON.stringify([rate.sourceUrl,rate.checkedAt,rate.family||'',rate.section||'',rate.heading,rate.window||'',unit])};
 }
-function exactPriceComparisonContext(entry,second){
+function exactPriceComparisonContext(entry,second,direction='lower'){
   const rows=[entry,second].map(item=>{
     const rates=getPublishedRegularDrinkPriceRates(item,state.menuSection);
     const rate=rates.length===1?rates[0]:null;
@@ -8679,15 +8679,15 @@ function exactPriceComparisonContext(entry,second){
     return {item,rates,rate,displayed,comparable:rate?comparableRegularRate(rate):null};
   });
   const [left,right]=rows,known=left.comparable&&right.comparable&&left.comparable.key===right.comparable.key;
-  const rank=known?left.comparable.cents===right.comparable.cents?'equal recorded amount':(left.comparable.cents<right.comparable.cents?left.item.name:right.item.name)+' lower recorded amount':'no comparable regular price ranking (different or missing placements/units)';
+  const rank=known?left.comparable.cents===right.comparable.cents?'equal recorded amount':((direction==='higher'?left.comparable.cents>right.comparable.cents:left.comparable.cents<right.comparable.cents)?left.item.name:right.item.name)+' '+direction+' recorded amount':'no comparable regular price ranking (different or missing placements/units)';
   const scope=known?'same published placement · '+(left.comparable.unit||'unit not separately stated')+' · checked '+left.rate.checkedAt:'';
   return {rows,rank,scope};
 }
-function exactPriceComparisonLabel(entry,second){
-  const {rows,rank,scope}=exactPriceComparisonContext(entry,second);
+function exactPriceComparisonLabel(entry,second,direction){
+  const {rows,rank,scope}=exactPriceComparisonContext(entry,second,direction);
   return ['Recorded regular price comparison',...rows.map(row=>row.item.name+' · '+row.displayed),rank,scope,'confirm current price, unit and service · open comparison'].filter(Boolean).join(' · ');
 }
-function exactNumericComparisonLabel(entry,second,unit){
+function exactNumericComparisonLabel(entry,second,unit,direction='higher'){
   const proof=unit==='proof-compare',number=proof?'proof':'abv',label=proof?'proof':'ABV';
   const rows=[entry,second].map(item=>{
     const scope=strengthScopeLabel(item.strength),reference=scope==='Reference ABV',known=reference&&Number.isFinite(item.strength?.[number]);
@@ -8696,7 +8696,7 @@ function exactNumericComparisonLabel(entry,second,unit){
     return {item,known,displayed,qualification};
   });
   const both=rows.every(row=>row.known),left=entry.strength?.[number],right=second.strength?.[number];
-  const rank=!both?'no numeric ranking':left===right?'equal recorded '+label:(left>right?entry.name:second.name)+' higher recorded '+label;
+  const rank=!both?'no numeric ranking':left===right?'equal recorded '+label:((direction==='lower'?left<right:left>right)?entry.name:second.name)+' '+direction+' recorded '+label;
   return ['Recorded '+label+' comparison',...rows.map(row=>row.item.name+' · '+row.displayed),rank,...rows.filter(row=>row.qualification).map(row=>row.item.name+': '+row.qualification),'not confirmed venue bottles or serving size · open comparison'].join(' · ');
 }
 function exactStrengthQuestionLabel(entry,unit=''){
@@ -8925,7 +8925,7 @@ function renderDrinkQuestion(){
   button.hidden=!target;button.disabled=!target;button.dataset.drink=target?.entry.id||'';button.dataset.mode=target?.mode||'';button.dataset.unit=target?.unit||'';button.dataset.second=target?.second?.id||'';button.dataset.dish=target?.dish?.id||'';
   if(target){
     const facts={identity:'Recorded identity',origin:'Recorded origin',producer:'Recorded producer'};
-    const label=target.mode==='price'?exactPriceQuestionLabel(target.entry):target.mode==='strength'?exactStrengthQuestionLabel(target.entry,target.unit):target.mode==='tasting'?exactTastingQuestionLabel(target.entry):target.mode==='recorded'?exactIngredientQuestionLabel(target.entry):Object.hasOwn(facts,target.mode)?facts[target.mode]+' · '+target.entry.name+' · read profile reference':target.mode==='pairing-check'?exactPairingCheckLabel(target):target.mode==='compare'?(target.unit==='price-compare'?exactPriceComparisonLabel(target.entry,target.second):['abv-compare','proof-compare'].includes(target.unit)?exactNumericComparisonLabel(target.entry,target.second,target.unit):'Compare '+target.entry.name+' and '+target.second.name+' · keep drink filters'):'Original training build · '+target.entry.name+' · confirm current recipe';
+    const label=target.mode==='price'?exactPriceQuestionLabel(target.entry):target.mode==='strength'?exactStrengthQuestionLabel(target.entry,target.unit):target.mode==='tasting'?exactTastingQuestionLabel(target.entry):target.mode==='recorded'?exactIngredientQuestionLabel(target.entry):Object.hasOwn(facts,target.mode)?facts[target.mode]+' · '+target.entry.name+' · read profile reference':target.mode==='pairing-check'?exactPairingCheckLabel(target):target.mode==='compare'?(target.unit==='price-compare'?exactPriceComparisonLabel(target.entry,target.second,target.direction):['abv-compare','proof-compare'].includes(target.unit)?exactNumericComparisonLabel(target.entry,target.second,target.unit,target.direction):'Compare '+target.entry.name+' and '+target.second.name+' · keep drink filters'):'Original training build · '+target.entry.name+' · confirm current recipe';
     const compact=['abv-compare','proof-compare','price-compare'].includes(target.unit)||['price','strength','tasting','recorded','pairing-check'].includes(target.mode);
     const rates=target.mode==='price'?getPublishedRegularDrinkPriceRates(target.entry,state.menuSection):[];
     const values=target.unit==='price-compare'?[target.entry,target.second].flatMap(item=>{const rates=getPublishedRegularDrinkPriceRates(item,state.menuSection);return rates.length===1?[rates[0].rate]:[]}):target.unit==='proof-compare'?[target.entry,target.second].filter(item=>strengthScopeLabel(item.strength)==='Reference ABV'&&Number.isFinite(item.strength?.proof)).map(item=>item.strength.proof+' proof'):target.unit==='abv-compare'?[target.entry,target.second].filter(item=>strengthScopeLabel(item.strength)==='Reference ABV'&&Number.isFinite(item.strength?.abv)).map(item=>formatStrength(item.strength)):rates.length===1?[rates[0].rate]:target.mode==='strength'&&strengthScopeLabel(target.entry.strength)==='Reference ABV'&&Number.isFinite(target.entry.strength?.abv)?[formatStrength(target.entry.strength),...(target.unit==='proof'&&Number.isFinite(target.entry.strength.proof)?[target.entry.strength.proof+' proof']:[])]:[];
