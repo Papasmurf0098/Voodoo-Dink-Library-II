@@ -74,6 +74,8 @@ Main 5da45119699f83127e6798d5da334e5b63bcab66; CI 2110/2110 each zone,44 hashes;
 
 Main 2b88e1264f0bc96de97ea83b5778941250561aa6; CI 2,137/2,137 per zone, 44 hashes. Pages 393/393 exact paths (one transient 503 retried). In Chrome, named price, explicit ABV and proof practice reveal only matched source/placement and reload/Back returns same answer/focus. Eagle Rare limited, Weller Special Reserve while supplies last, unmarked Monkey Shoulder and Pappy Flight remain distinct; comparison no stock inference. [Verification archive](NEXT_SESSION_HISTORY_through-1112.md).
 
+## Candidate 1118 — explicit single/two-filter study recovery lands on eligible practice, otherwise exact reference; no auto-start.
+
 ## Candidate 1117 — exact limited question distinguishes an unassigned marker from actual stock. Archive verified 1112.
 
 ## Candidate 1116 — marked comparisons move one evidence row after strength; exact source link.

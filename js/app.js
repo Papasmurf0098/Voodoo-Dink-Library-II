@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1117;
+const APP_REVISION = 1118;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -1521,7 +1521,7 @@ function handleClick(event) {
     checkpointCollectionPosition();cancelSearch();const originRoute=location.pathname+location.search;
     Object.assign(state,clearedDrinkScope(state,multiRecovery.keys));state.visible=PAGE_STEP;state.scrollY=0;
     const targetRoute=routeUrl(location.pathname,state);syncUrl({push:true,depth:0,drinkMultiRecoveryReturn:{originRoute,targetRoute,keys:multiRecovery.keys}});
-    renderAll();const answer=document.querySelector('#drinkQuestionJump');if(!answer.hidden&&!answer.disabled){answer.focus({preventScroll:true});answer.scrollIntoView?.({block:'start',behavior:'instant'});}else focusSearchResults();return;
+    renderAll();focusRecoveredDrinkQuestion();return;
   }
   if(action==='return-exact-drink-multi'){
     const marker=availableDrinkMultiRecoveryReturn(),button=document.querySelector('#drinkQuestionMultiReturn');
@@ -1535,8 +1535,7 @@ function handleClick(event) {
     Object.assign(state,clearedDrinkScope(state,keys));state.visible=PAGE_STEP;state.scrollY=0;
     const targetRoute=routeUrl(location.pathname,state);
     syncUrl({push:true,depth:0,drinkMultiRecoveryReturn:{originRoute,targetRoute,keys}});renderAll();
-    const answer=document.querySelector('#drinkQuestionJump');
-    if(!answer.hidden&&!answer.disabled){answer.focus({preventScroll:true});answer.scrollIntoView?.({block:'start',behavior:'instant'});}else focusSearchResults();
+    focusRecoveredDrinkQuestion();
     return;
   }
   if(action==='open-word-alternative'){
@@ -3200,12 +3199,21 @@ function renderActiveFilters() {
 
 // Explicit submission can land on a source-only answer or a counted section
 // action. Typing and ordinary result navigation retain the existing focus.
-function focusSubmittedSearch(){
+function focusNamedStudyAction(){
   const practice=namedPracticeMode(exactNamedDrinkComparison(state.query));
   const practiceButton=practice&&availableStudySelections[practice]?.count===2?document.querySelector('[data-action="'+STUDY_CONTROLS[practice][0]+'"]'):null;
   if(practiceButton&&!practiceButton.hidden&&!practiceButton.disabled&&!studyRound&&!state.selectedId){
-    practiceButton.focus({preventScroll:true});practiceButton.scrollIntoView?.({block:'start',behavior:'instant'});return;
+    practiceButton.focus({preventScroll:true});practiceButton.scrollIntoView?.({block:'start',behavior:'instant'});return true;
   }
+  return false;
+}
+function focusRecoveredDrinkQuestion(){
+  if(focusNamedStudyAction())return;
+  const answer=document.querySelector('#drinkQuestionJump');
+  if(!answer.hidden&&!answer.disabled){answer.focus({preventScroll:true});answer.scrollIntoView?.({block:'start',behavior:'instant'});}else focusSearchResults();
+}
+function focusSubmittedSearch(){
+  if(focusNamedStudyAction())return;
   const chart=document.querySelector('#dailyDrinkReference'),jump=document.querySelector('#menuSectionQueryJump'),food=document.querySelector('#foodProgramQueryJump'),day=document.querySelector('#venueDayQueryJump'),pair=document.querySelector('#pairingQuestionJump'),recipe=document.querySelector('#drinkQuestionJump'),recovery=document.querySelector('#drinkQuestionFilterRecovery'),multi=document.querySelector('#drinkQuestionMultiRecovery'),style=document.querySelector('#styleQuestionJump'),ingredient=document.querySelector('#ingredientQuestionJump'),tasting=document.querySelector('#tastingQuestionJump');
   if(renderedCardIds?.length===0){
     const target=!chart.hidden?document.querySelector('#dailyDrinkReferenceTitle'):!day.hidden&&!day.disabled?day:!jump.hidden&&!jump.disabled?jump:!recipe.hidden&&!recipe.disabled?recipe:!pair.hidden&&!pair.disabled?pair:!food.hidden&&!food.disabled?food:!recovery.hidden&&!recovery.disabled?recovery:!multi.hidden&&!multi.disabled?multi:!style.hidden&&!style.disabled?style:!ingredient.hidden&&!ingredient.disabled?ingredient:!tasting.hidden&&!tasting.disabled?tasting:null;
@@ -9195,7 +9203,7 @@ function classifyDrinkQuestion(){
   const ids=new Set(filterCatalog(entries,scope).map(row=>row.id));
   const excluded=entries.filter(entry=>!ids.has(entry.id));
   if(!excluded.length)return {target:answer,excluded,recovery:null,multiRecovery:null};
-  return {target:null,excluded,...exactDrinkRecoveries(entries,scope)};
+  return {target:null,excluded,practice:answer.practice===true,...exactDrinkRecoveries(entries,scope)};
 }
 function validDrinkMultiRecoveryReturn(marker,targetRoute,{allowPending=false}={}){
   if(!marker||marker.targetRoute!==targetRoute||typeof marker.originRoute!=='string'||marker.originRoute.length>4000||
@@ -9626,15 +9634,16 @@ function renderIngredientQuestion(){
   }
 }
 function renderDrinkQuestion(){
-  const button=document.querySelector('#drinkQuestionJump'),notice=document.querySelector('#drinkQuestionFilterNotice'),clear=document.querySelector('#drinkQuestionFilterRecovery'),multi=document.querySelector('#drinkQuestionMultiRecovery'),back=document.querySelector('#drinkQuestionMultiReturn'),{target,excluded,recovery,multiRecovery}=classifyDrinkQuestion(),marker=availableDrinkMultiRecoveryReturn();
+  const button=document.querySelector('#drinkQuestionJump'),notice=document.querySelector('#drinkQuestionFilterNotice'),clear=document.querySelector('#drinkQuestionFilterRecovery'),multi=document.querySelector('#drinkQuestionMultiRecovery'),back=document.querySelector('#drinkQuestionMultiReturn'),{target,excluded,recovery,multiRecovery,practice}=classifyDrinkQuestion(),marker=availableDrinkMultiRecoveryReturn();
   if(!multiRecovery&&multi===document.activeElement||!marker&&back===document.activeElement)elements.resultCount.focus({preventScroll:true});
   multi.hidden=!multiRecovery;multi.disabled=!multiRecovery;multi.dataset.filters=multiRecovery?.keys.join('|')||'';multi.dataset.route=multiRecovery?routeUrl(location.pathname,state):'';
-  const multiLabel=multiRecovery?'Clear '+multiRecovery.label+' only · show exact answer':'';
+  const recoveryAction=practice?'show study options':'show exact answer';
+  const multiLabel=multiRecovery?'Clear '+multiRecovery.label+' only · '+recoveryAction:'';
   if(multi.textContent!==multiLabel)multi.textContent=multiLabel;
   back.hidden=!marker;back.disabled=!marker;
   if(!recovery&&clear===document.activeElement)elements.resultCount.focus({preventScroll:true});
   clear.hidden=!recovery;clear.disabled=!recovery;clear.dataset.filter=recovery?.key||'';clear.dataset.route=recovery?routeUrl(location.pathname,state):'';
-  const recoveryLabel=recovery?'Clear '+recovery.label+' only · show exact answer':'';
+  const recoveryLabel=recovery?'Clear '+recovery.label+' only · '+recoveryAction:'';
   if(clear.textContent!==recoveryLabel)clear.textContent=recoveryLabel;
   const message=excluded.length?excluded.map(entry=>entry.name).join(' and ')+' '+(excluded.length===1?'is':'are')+' outside your current drink filters. '+(multiRecovery?'Use the two-filter shortcut below or Refine.':'Remove a filter or use Refine to open the exact answer.')+' Your selection has not changed.':'';
   if(notice.textContent!==message)notice.textContent=message;notice.hidden=!message;
