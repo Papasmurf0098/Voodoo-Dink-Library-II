@@ -1031,3 +1031,45 @@ Excluded: Plymouth original 41.2% and Sloe 26% are exact producer references but
 ## Cycle 869 — startup resilience design rationale
 
 Revision 862 deployed bytes and CI verified, but the cloud browser displayed the opening screen, document interactive with no app revision/results, and screenshot protocol timeout; one reload still stalled. Exact network/browser root cause was not established. The shell previously had no independently scheduled recovery if the main module failed before boot; optional remote font CSS was loaded as screen-blocking stylesheet. [MDN CSS performance guidance](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Performance/CSS) and [MDN web performance practices](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Performance/Best_practices) describe deferring nonessential CSS with nonmatching media then applying after load. Preserve core CSS, optional fonts, and existing fallback fonts; tests simulate timer, load and error rather than claim browser/device latency or established cause.
+
+## Cycle 871 — five exact named Scotch and Irish strength references (2026-12-27)
+
+One dated judged sample (ABV only), four dated retrieved state-control-authority product listings (explicit ABV and proof). Market/listing or described judged sample only; not venue bottle, serving, purchase or availability confirmation.
+
+| Profile | Retrieved numeric evidence |
+|---|---|
+| Chivas Regal 12 Year | [Beverage Testing Institute Chivas Regal 12 Year, June 18, 2026](https://www.tastings.com/Spirits-Review/Chivas-Regal-Blended-Scotch-Whisky-Aged-12-Years-Scotland-07-03-2026.aspx?Id=WS) — The independently judged 12-year blended Scotch sample tasted June 18, 2026 reports 40% alcohol, not an age-18, age-16 or XV release. Proof remains the recorded catalog reference. |
+| The Sexton | [Virginia ABC named The Sexton Irish Whiskey product specification](https://www.abc.virginia.gov/products/irish-whiskey/the-sexton-irish-whiskey?productSize=0) — The Virginia ABC listing identifies the named Irish single malt and explicitly reports 40% alcohol by volume and 80 proof for the listed product, not a confirmation of the venue bottle or stock. |
+| Tullamore D.E.W. Original | [Virginia ABC named Tullamore D.E.W. original blend specification](https://www.abc.virginia.gov/products/irish-whiskey/tullamore-dew-irish-whiskey?productSize=4) — The listing explicitly identifies the original blend and reports 40% alcohol by volume and 80 proof, not the age-12 or honey expression. Scope is the listed reference, not a verified venue bottle. |
+| Oban 14 Year | [Virginia ABC Oban 14 Year named product specification](https://www.abc.virginia.gov/products/scotch/oban-14-year-scotch) — The named 14 Year Scotch listing explicitly reports 43% alcohol by volume and 86 proof, not another age or special edition. Scope is the listed product, not a verified venue bottle. |
+| Laphroaig 10 Year | [Virginia ABC original Laphroaig 10 Year product specification](https://www.abc.virginia.gov/products/scotch/laphroaig-single-malt-scotch?productSize=0) — The named original 10 Year Old single malt description and image caption explicitly identify the expression; the listing reports 43% alcohol by volume and 86 proof, not the separate cask-strength or sherry-cask variants. Scope is the listed product, not a verified venue bottle. |
+
+**Requires bottle-label check before memorizing venue strength:** [Virginia ABC Monkey Shoulder listing](https://www.abc.virginia.gov/products/scotch/monkey-shoulder-scotch) states 43% / 86 proof, while the catalog records 40% / 80 proof. No venue ABV change or positive match inferred; IWSC 2026 40% judged sample indexed but direct retrieval returned 403, so not elevated as retrieved evidence. Review a scoped market-variance cue and strength-practice guard next. IWSC pages for Siete Leguas and Teremana similarly blocked direct retrieval; do not invent access or use snippets as current product facts.
+
+## Cycle 873 — seven exact state-market product listings (2026-12-27)
+
+All seven retrieved individual Virginia ABC product pages explicitly state ABV and proof. Exact naming and market-listing scope only; no venue-bottle or stock inference. Herradura Silver not substituted for the distinct recorded Blanco.
+
+| Profile | Retrieved source |
+|---|---|
+| Angel's Envy Kentucky Straight Bourbon Finished in Port Wine Barrels | [Virginia ABC Angel's Envy Port Barrel Bourbon](https://www.abc.virginia.gov/products/bourbon/angels-envy-port-barrel-bourbon) — 43.3% ABV / 86.6 proof |
+| Angel's Envy Finished Rye | [Virginia ABC Angel's Envy rum-cask finished rye](https://www.abc.virginia.gov/products/rye/angels-envy-rye-whiskey?productSize=0) — 50% ABV / 100 proof |
+| Yellow Spot 12 Year | [Virginia ABC Yellow Spot 12 Year Irish Whiskey](https://www.abc.virginia.gov/products/irish-whiskey/yellow-spot-irish-whiskey?productSize=0) — 46% ABV / 92 proof |
+| Teremana Reposado | [Virginia ABC Teremana Reposado Tequila](https://www.abc.virginia.gov/products/tequila/teremana-reposado-tequila) — 40% ABV / 80 proof |
+| Herradura Añejo | [Virginia ABC Herradura Añejo Tequila](https://www.abc.virginia.gov/products/tequila/herradura-anejo-tequila) — 40% ABV / 80 proof |
+| Herradura Reposado | [Virginia ABC Herradura Reposado Tequila](https://www.abc.virginia.gov/products/tequila/herradura-reposado-tequila?productSize=0) — 40% ABV / 80 proof |
+| Teremana Blanco | [Virginia ABC Teremana Blanco Tequila](https://www.abc.virginia.gov/products/tequila/teremana-blanco-tequila?productSize=2) — 40% ABV / 80 proof |
+
+
+## Cycle 876 — six exact product-strength checks, 2026-12-27
+
+All sources opened; five named state control authority listings and the producer’s named HoneyDew entry explicitly state both fields. Product-market references only: no venue bottle, recipe, serving, or current stock assertion.
+
+- [Virginia ABC Clase Azul Tequila Reposado](https://www.abc.virginia.gov/products/tequila/clase-azul-tequila-reposado): 40% ABV / 80 proof, exact listed product only.
+- [Virginia ABC Clase Azul Plata Tequila](https://www.abc.virginia.gov/products/tequila/clase-azul-plata-tequila?productSize=0): 40% ABV / 80 proof, exact listed product only.
+- [Virginia ABC Avión Reserva 44 Tequila](https://www.abc.virginia.gov/products/tequila/avion-reserva-44-tequila): 40% ABV / 80 proof, exact listed product only.
+- [Virginia ABC Proper No. Twelve Irish Whiskey](https://www.abc.virginia.gov/products/virginia-spirits/proper-no-twelve-irish-whiskey?productSize=0): 40% ABV / 80 proof, exact listed product only.
+- [Virginia ABC Sailor Jerry Spiced Rum](https://www.abc.virginia.gov/products/rum/sailor-jerry-spiced-rum?productSize=2): 46% ABV / 92 proof, exact listed product only.
+- [Garrison Brothers permanent collection, named HoneyDew entry](https://www.garrisonbros.com/collection/permanent-collection/): 40% ABV / 80 proof, exact listed product only.
+
+Avión’s [producer page](https://tequilaavion.com/reserva-44/) confirms Reserva 44 identity; state listing aging text is not relied upon. Sailor Jerry 46% / 92 proof is explicitly identified by the named Virginia listing; generic footer wording was not treated as a matching named product field. Herradura Blanco remains unsupported: no Silver substitution.
