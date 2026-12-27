@@ -921,3 +921,20 @@ All match the unchanged catalog numbers. Four ABV-only, three both ABV/proof exp
 | gray-whale-gin | [Gray Whale Gin product and FAQ](https://graywhalespirits.com/pages/gin) — 43% ABV/86 proof | Named gin only. |
 
 Empress 1908 lacks a retrieved exact producer numeric field; no new source inferred. Matching eligible roster 99→106 of 188, 82 recorded only; legacy checkpoint remains exact.
+
+
+### Revision 852 — seven separately retrieved named rum strengths (checked 2026-12-27)
+
+Unchanged reference numbers, five ABV-only, one proof-only, one both ABV/proof from named producer bottle photograph. No venue, serving, tasting, recipe or nutrition claim.
+
+| Catalog ID | Exact named source | Scope |
+|---|---|---|
+| appleton-estate-12-year-old-rare-casks | [Appleton U.S. 12 Rare Casks](https://www.appletonestate.com/en-us/rums/12-year-old/) — 43% ABV | Named product field, not another age. |
+| captain-morgan-original-spiced-rum | [Captain Morgan U.S. Original Spiced](https://www.captainmorgan.com/en-us/products/captain-morgan-original-spiced-rum) — 35% ABV | Named declaration, not the nearby 100 Proof recipe or Silver. |
+| diplomatico-reserva-exclusiva | [Reserva Exclusiva](https://www.rondiplomatico.com/product/reserva-exclusiva/) — 40% ABV | Named standard expression, not brand-wide range. |
+| goslings-black-seal-rum | [Producer's Black Seal bottle photograph](https://goslings.com/wp-content/uploads/2023/07/Black-Seal-Rum_v2.webp) — 40% ABV/80 proof | Visually verified named 750 mL label, not generic website footer or 151-proof version. |
+| wray-nephew-white-overproof-rum | [Campari U.S. product declaration](https://www.camparigroup.info/usa/wray-nephew/white-overproof-rum/) — 63% ABV | Exact White Overproof product; independent proof not declared. |
+| santa-teresa-1796 | [Santa Teresa 1796 product FAQ](https://www.santateresarum.com/faq/) — 40% ABV | Product-specific FAQ, not denomination minimum. |
+| the-real-mccoy-5-year-aged-rum | [Real McCoy 5 Year Aged product](https://therealmccoyrum.com/products/5-year-aged-premium-rum) — 80 proof | Named product serving-facts heading specifies proof only; recorded ABV unchanged. |
+
+Sailor Jerry named site footer reads 40% ABV whereas catalog reflects 46% U.S. reference; not enough evidence of exact venue bottle, no new matching claim. Cruzan Black Strap has only broad brand footer 21–75.5% on retrieved page, not exact product strength. No unsupported claims added. Strength source roster106→113/188;75 recorded-only.

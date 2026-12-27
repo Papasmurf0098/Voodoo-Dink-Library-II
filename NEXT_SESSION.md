@@ -169,3 +169,8 @@ Seven remaining explicitly matching gin strength sources: [St. George 2026 sheet
 ## Candidate 851 — seven exact named gin strength references
 
 Implemented the seven directly retrieved references above: 4 ABV-only, 3 both ABV/proof. Final bottling rather than Aviation intermediate heart cut; exact Sipsmith US bottle and standard Botanist expression; no new Empress claim. Source roster106/188,82 recorded only, original 223 numeric query roster unchanged. RED2→GREEN focused; final affected23/23 each timezone. Worker b60658f6ab67f35e4b410721/44, cmp/diff. Parent 850 remote 780b3e7ec9ae4c8fd7d45cb78af734ca39b3cff7 tree b0d627977f45825718661a4c3c85c051434fc55b; exact fetched. Prior 850 affected197/197 across both time zones; PR244 848 awaiting NY CI, UTC1455/1455 actual and local full NY1455/1455.
+
+
+## Candidate 852 — seven exact rum product-strength references
+
+Five ABV-only Appleton12 43, Captain Morgan Original35, Diplomático40, Wray & Nephew63, Santa Teresa1796 40; Real McCoy5 80 proof-only; Goslings Black Seal 750 mL named producer bottle image visibly 40/80 both. No catalog/venue change; Sailor Jerry current footer40 vs recorded46 and Cruzan broad brand footer not used. 113/188 matched,75 recorded-only. RED2→GREEN11 UTC, final23/23 each timezone; worker72c427bac564f7dac79031c4/44, cmp/diff. Parent remote851 3ccc79dfa1023215688c34bef30e7b68b73196f3 tree531b4df4d3077e3156f24ea78e490fe6543665cc, exact clone. 851 final23/23 both. PR244 now merged exact main86979f571da83c7e80a0677757d28c786dff895e, both CI1455/1455, Pages verification pending.
