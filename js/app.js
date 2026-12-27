@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1061;
+const APP_REVISION = 1066;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -1238,6 +1238,22 @@ function handleClick(event) {
     syncUrl({ push: true, depth: 0 }); renderAll();
     elements.stageTitle.focus({ preventScroll: true });
     elements.stageTitle.scrollIntoView?.({ block: 'start', behavior: 'instant' });
+    return;
+  }
+  const sourceSwitch = event.target.closest('[data-ingredient-source-switch]');
+  if (sourceSwitch) {
+    const entry=state.entries.find(item=>item.id===state.selectedId);
+    const recorded=elements.profilePanel.querySelector('#profileIngredients');
+    const build=elements.profilePanel.querySelector('#profileTraining');
+    const original=build?.querySelector('#training-field-ingredients');
+    const toOriginal=sourceSwitch.dataset.ingredientSourceSwitch==='original';
+    const toRecorded=sourceSwitch.dataset.ingredientSourceSwitch==='recorded';
+    if(!entry?.ingredients?.length||!getBuildSheet(entry)?.text?.ingredients?.length||
+       !recorded||!original||!elements.profileLayer.classList.contains('is-open')||!sourceSwitch.isConnected||
+       !(toOriginal||toRecorded)||sourceSwitch!==(toOriginal?recorded.querySelector('[data-ingredient-source-switch="original"]'):
+       original.querySelector('[data-ingredient-source-switch="recorded"]'))||(toRecorded&&!build.open))return;
+    if(toOriginal){build.open=true;syncTrainingBuildJump();}
+    focusProfileReadingTarget(toOriginal?original:recorded);
     return;
   }
   const sectionLink = event.target.closest('[data-profile-section]');
@@ -5785,6 +5801,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
         <button data-profile-section="profileOverview">Overview</button>
         <button data-profile-section="profileService">Service brief</button>
         ${!studyRound&&getPublishedRegularDrinkPriceRates(entry).length?'<button data-profile-section="'+(entry.family==='Cocktail'?'profileMenuSections':'profileRegularMenuPrice')+'">'+(state.menuSection?'All recorded menu prices':'Recorded menu prices')+'</button>':''}
+        ${entry.ingredients?.length ? '<button data-profile-section="profileIngredients">Recorded ingredients</button>' : ''}
         ${getSupplementalIngredientNotes(entry).length ? '<button data-profile-section="profileIngredientNotes">Ingredient product notes</button>' : getIngredientTermNotes(entry).length ? '<button data-profile-section="profileIngredientNotes">Ingredient terms</button>' : getConsolidatedProductNote(entry)?'<button data-profile-section="profileIngredientNotes">Producer product reference</button>':''}
         ${labelTerms.length ? '<button data-profile-section="profileLabelTerms">Label terms</button>' : ''}
         ${getBuildSheet(entry)?.text ? '<button data-profile-section="profileTraining">Training build</button>' : ''}
@@ -5916,7 +5933,29 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
   const factQuestionTarget=!fromHistory&&factQuestionSelector?elements.profilePanel.querySelector(factQuestionSelector):null;
   const studyInspection=!fromHistory&&studyRound?.revealed&&studyRound.cards[studyRound.index]?.id===id;
   const trainingTarget = !fromHistory&&(trainingJump||studyTrainingSource||state.trainingOnly||(studyInspection&&studyRound.mode==='build')) ? elements.profilePanel.querySelector('#profileTraining') : null;
+  // An explicit named component question can point out its exact source
+  // lines, not unrelated recipe terms or inferred ingredients. Keep recorded
+  // notes grouped with their qualification; only a unique training line can
+  // replace the original ingredient field landing.
+  const restoredComponentMode=(fromHistory||!drinkQuestion)&&snapshot?.selectedId===id&&snapshot.depth===1&&returnId===id&&
+    returnOrigin?.kind==='drink-question'&&state.scope==='all'&&!state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly
+    ?returnOrigin.mode:'';
+  const explicitComponentMode=!fromHistory&&['recorded','training'].includes(drinkQuestion)?drinkQuestion:'';
+  const componentMode=explicitComponentMode||restoredComponentMode;
+  const componentQuery=['recorded','training'].includes(componentMode)?namedComponentQuestionIntent(state.query):null;
+  const candidateSources=componentQuery&&exactListedDrinkName(componentQuery.dishWords)?.id===id?drinkComponentReferences(entry,componentQuery.words):null;
+  const candidateMode=candidateSources&&(candidateSources.recorded.length||candidateSources.training.length)
+    ?(candidateSources.trainingMatches.length&&!candidateSources.recordedMatches.length||!candidateSources.recorded.length?'training':'recorded'):'';
+  const componentSources=candidateMode===componentMode?candidateSources:null;
   const ingredientSection=(ingredientJump||reverseCatalog)&&!fromHistory?elements.profilePanel.querySelector('#profileIngredients'):null;
+  const markedIngredientSection=componentSources&&componentMode==='recorded'?elements.profilePanel.querySelector('#profileIngredients'):null;
+  if(markedIngredientSection){
+    const matches=new Set(componentSources.recordedMatches);
+    for(const node of markedIngredientSection.querySelectorAll('.note-group > div > span,.note-group > div > button')){
+      const line=node.querySelector('strong')?.textContent??node.textContent;
+      if(matches.has(line))node.dataset.componentSourceHit='true';
+    }
+  }
   const exactRecordedLines=reverseCatalog&&ingredientSection?[...ingredientSection.querySelectorAll('button[data-reference-source="catalog"]')].filter(node=>node.dataset.drinkId===reverseCatalog.productId&&node.querySelector('strong')?.textContent===reverseCatalog.line):[];
   const ingredientTarget=exactRecordedLines.length===1?exactRecordedLines[0]:ingredientSection;
   const tastingTarget=!fromHistory&&(tastingJump||studyInspection&&(studyRound.mode==='reference'||studyRound.mode==='tasting'&&primaryStudyStage()))?elements.profilePanel.querySelector(additionalTastingSelected()?'#profileIndependentTasting':'#profileTasting'):null;
@@ -5933,7 +5972,12 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
   const fieldTarget=targetField&&[...(trainingTarget?.querySelectorAll('section[data-training-field]')||[])].find(node=>node.dataset.trainingField===targetField);
   const exactTrainingLines=studyTrainingSource&&fieldTarget?[...fieldTarget.querySelectorAll('li[data-training-technique-line]')].filter(node=>node.textContent===studyTrainingSource.line):[];
   const exactReverseLines=reverseTraining&&fieldTarget?[...fieldTarget.querySelectorAll('button[data-reference-source="training"]')].filter(node=>node.dataset.drinkId===reverseTraining.productId&&node.textContent===reverseTraining.line):[];
-  const exactTrainingTarget=exactTrainingLines.length===1?exactTrainingLines[0]:exactReverseLines.length===1?exactReverseLines[0]:null;
+  const markedTrainingField=componentSources&&componentMode==='training'&&!componentSources.recordedMatches.length?elements.profilePanel.querySelector('#training-field-ingredients'):null;
+  const componentTrainingLines=markedTrainingField?[...markedTrainingField.querySelectorAll('li')].filter(node=>componentSources.trainingMatches.includes(node.textContent)):[];
+  for(const line of componentTrainingLines)line.dataset.componentSourceHit='true';
+  const componentTrainingTarget=explicitComponentMode==='training'&&componentTrainingLines.length===1&&componentSources.trainingMatches.length===1?componentTrainingLines[0]:null;
+  if(componentTrainingTarget){componentTrainingTarget.tabIndex=-1;componentTrainingTarget.setAttribute('aria-describedby','trainingFieldScope');}
+  const exactTrainingTarget=exactTrainingLines.length===1?exactTrainingLines[0]:exactReverseLines.length===1?exactReverseLines[0]:componentTrainingTarget;
   requestAnimationFrame(() => {
     if (state.selectedId !== id) return;
     // A native review scope or note can be focused before the initial
@@ -7655,7 +7699,7 @@ function trainingReferenceMarkup(entry,sheet,linkProducts=false,afterAnswer="") 
   return `<p>Original training page ${sheet.page}${sheet.text.kind ? ' · ' + escapeHtml(sheet.text.kind) : ''}${entry.menu?.status === 'not-found' ? ' · Historical reference' : ''}. This transcription is not a confirmed current house recipe. Ingredient measures and batch pours are separate; batch preparation may not be included. Check the original PDF and current service instructions.</p>
     ${contrast ? recipeMenuContextMarkup(contrast) : sheet.note ? `<p class="training-build-note">${escapeHtml(sheet.note)}</p>` : ''}
     ${linkProducts?trainingTechniqueMarkup(entry):''}
-    <div class="training-build-grid">${sections.map(([key,label]) => `<section data-training-field="${key}" tabindex="-1"${linkProducts?` id="training-field-${key}" aria-describedby="trainingFieldScope"`: ''}><h3>${label}</h3>${linkProducts?`<button type="button" class="text-button training-field-return" data-action="training-field-return" data-field="${key}" aria-controls="trainingFieldNavigation">Back to fields ↑</button>`:''}${key==='ingredients'&&(libraryRefs.size||productNoteCount)?`<p class="service-scope">Underlined ingredient lines open ${[libraryRefs.size?'separate library references':'',productNoteCount?'exact product notes':''].filter(Boolean).join(' or ')}, not confirmation of a current recipe or bottle.</p>`:''}${key==='ingredients'&&noteJumpLabel?`<button type="button" class="training-product-note-jump" data-profile-section="profileIngredientNotes">Read ${noteJumpLabel}</button>`:''}<ul>${sheet.text[key].map(line=>`<li${techniqueLines.has(key+'|'+line)?' tabindex="-1" data-training-technique-line':''}>${sourceLine(key,line)}</li>`).join('')}</ul> ${fieldTechniqueCounts[key]?`<button type="button" class="training-product-note-jump" data-profile-section="profileTrainingTerms">Read ${fieldTechniqueCounts[key]} technique ${fieldTechniqueCounts[key]===1?'term':'terms'}</button>`:''}</section>`).join('')}</div>
+    <div class="training-build-grid">${sections.map(([key,label]) => `<section data-training-field="${key}" tabindex="-1"${linkProducts?` id="training-field-${key}" aria-describedby="trainingFieldScope"`: ''}><h3>${label}</h3>${linkProducts?`<button type="button" class="text-button training-field-return" data-action="training-field-return" data-field="${key}" aria-controls="trainingFieldNavigation">Back to fields ↑</button>`:''}${key==='ingredients'&&(libraryRefs.size||productNoteCount)?`<p class="service-scope">Underlined ingredient lines open ${[libraryRefs.size?'separate library references':'',productNoteCount?'exact product notes':''].filter(Boolean).join(' or ')}, not confirmation of a current recipe or bottle.</p>`:''}${linkProducts&&key==='ingredients'&&entry.ingredients?.length&&sheet.text.ingredients?.length?'<button type="button" class="text-button training-field-return" data-ingredient-source-switch="recorded" aria-controls="profileIngredients">Recorded ingredient notes ↑</button>':''}${key==='ingredients'&&noteJumpLabel?`<button type="button" class="training-product-note-jump" data-profile-section="profileIngredientNotes">Read ${noteJumpLabel}</button>`:''}<ul>${sheet.text[key].map(line=>`<li${techniqueLines.has(key+'|'+line)?' tabindex="-1" data-training-technique-line':''}>${sourceLine(key,line)}</li>`).join('')}</ul> ${fieldTechniqueCounts[key]?`<button type="button" class="training-product-note-jump" data-profile-section="profileTrainingTerms">Read ${fieldTechniqueCounts[key]} technique ${fieldTechniqueCounts[key]===1?'term':'terms'}</button>`:''}</section>`).join('')}</div>
     ${afterAnswer}<a class="training-source-link" href="${escapeAttribute(sheet.href)}" target="_blank" rel="noopener noreferrer">Open original source PDF ↗</a>`;
 }
 
@@ -7982,6 +8026,7 @@ function profileIngredientMarkup(entry,recipe) {
   return `<div id="profileIngredients" tabindex="-1" role="group" aria-label="Recorded ingredients" aria-describedby="profileIngredientScope">
       ${ingredients}
       <p id="profileIngredientScope" class="service-scope">Recorded references may be incomplete or describe different versions. Not allergen verification.${references.length?' Linked names open separate library references, not a confirmation of the current recipe or bottle.':''}${notesByLine.size?' Product note buttons reveal the exact named ingredient reference in this profile.':''}</p>
+      ${getBuildSheet(entry)?.text?.ingredients?.length?'<button type="button" class="text-button training-field-return" data-ingredient-source-switch="original" aria-controls="profileTraining">Open original ingredient lines ↓</button>':''}
     </div>`;
 }
 function recipeReferencesMarkup(entry) {
