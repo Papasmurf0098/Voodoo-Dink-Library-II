@@ -31,3 +31,5 @@
 Older measured results remain in the exact archives.
 
 Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Through 635](METRICS_HISTORY_through-635.md) · [Through 710](METRICS_HISTORY_through-710.md) · [Through 813](METRICS_HISTORY_through-813.md) · [Through 899](METRICS_HISTORY_through-899.md). [Latest archive manifest](audits/docs-archive-through-899.json).
+
+- Candidate 915: 11 existing contextual profiles point to 4 exact program reference routes; synthetic DOM one action to the chart, one return to original profile/context. Self-criticism red/green: return not visible during practice, restored after pause. 16/16 affected tests each zone. No measured actual device geometry.

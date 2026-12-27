@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 914;
+const APP_REVISION = 915;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -2017,6 +2017,17 @@ function handleClick(event) {
     const sharedTitle=second&&!document.querySelector('#tablePairingResultsNavigation').hidden&&document.querySelector('#tablePairingResultsTitle');
     if(sharedTitle){sharedTitle.focus({preventScroll:true});sharedTitle.scrollIntoView?.({block:'start',behavior:'instant'});}
     else focusSearchResults();
+  } else if (action === 'browse-beverage-program') {
+    const origin=state.entries.find(entry=>entry.id===state.selectedId),query=actionTarget.dataset.programQuery;
+    if(!origin||studyRound||searchTimer||profileBackPending||closingProfile||!actionTarget.isConnected||actionTarget.disabled||
+       actionTarget.closest('#profileMenuSections')!==elements.profilePanel.querySelector('#profileMenuSections')||
+       !getBeverageProgramContext(origin).some(note=>note.programQuery===query&&note.groupRate)||!getDailyDrinkSpecialRows(query).length)return;
+    rememberProfilePosition(actionTarget);flushProfilePosition();cancelSearch();
+    Object.assign(state,FILTER_DEFAULTS,{query,scope:'all',selectedId:null,visible:PAGE_STEP,pendingDish:'',savedGroup:'',scrollY:0});
+    syncUrl({push:true,depth:0,programReturn:{id:origin.id,query}});
+    renderAll();
+    const heading=document.querySelector('#dailyDrinkReferenceTitle');
+    heading.focus({preventScroll:true});heading.scrollIntoView?.({block:'start',behavior:'instant'});
   } else if (action === 'browse-menu-section') {
     const origin=state.entries.find(entry=>entry.id===state.selectedId);
     const section=actionTarget.dataset.section;
@@ -2294,6 +2305,12 @@ function refreshExplorationReturn(){
   }
 }
 
+// Only the explicitly opened public program route may offer its origin.
+function programReturnMatches(marker){
+  return Boolean(marker?.id&&marker.query===state.query&&!state.selectedId&&!state.pendingDish&&state.scope==='all'&&
+    Object.entries(FILTER_DEFAULTS).every(([key,value])=>key==='query'||state[key]===value)&&
+    getDailyDrinkSpecialRows(marker.query).length&&getBeverageProgramContext(state.entries.find(entry=>entry.id===marker.id)).some(note=>note.programQuery===marker.query));
+}
 function explorationReturnEntry() {
   if(state.selectedId)return null;
   const snapshot=history.state?.voodoo;
@@ -2315,6 +2332,8 @@ function explorationReturnEntry() {
        (!reference.second||hasExactTablePairing(entry,reference.dish,reference.second))&&
        referenceExploreChoices(entry,reference.stage,scope).some(option=>option.note===reference.note))return entry;
   }
+  const program=snapshot?.programReturn;
+  if(programReturnMatches(program))return !studyRound?state.entries.find(entry=>entry.id===program.id)||null:null;
   const section=snapshot?.sectionReturn;
   if(section?.section===state.menuSection&&section?.id){
     const entry=state.entries.find(item=>item.id===section.id);
@@ -3684,6 +3703,7 @@ function renderStudy() {
   renderTableSecondMenuContext(null,null);
   updateDishLookupJump();
   const tableJump=document.querySelector('#tablePairingJump');tableJump.hidden=true;tableJump.disabled=true;tableJump.setAttribute('aria-expanded','false');
+  if(programReturnMatches(history.state?.voodoo?.programReturn))refreshExplorationReturn();
   const { mode, cards, index, revealed } = studyRound;
   const entry = cards[index];
   const unfinished=Boolean(entry||studyRound.remaining.length||studyRound.revisit.length);
@@ -3997,6 +4017,7 @@ function closeStudy({restoreFocus=false,discard=false}={}) {
     guide.hidden=!stylePool.length;
     if (sameGuide) guide.open=previous.styleGuideOpen;
   }
+  if(programReturnMatches(history.state?.voodoo?.programReturn))refreshExplorationReturn();
   refreshStudyLabels();
   updateShortcutUI();
   const origin = mode==='style' ? (sameGuide && guide.open ? styleStart : elements.resultCount) : mode === 'build' ? buildButton : mode==='build-field'?buildFieldButton:mode === 'pairing' ? pairingButton : mode==='table-pairing'?tableStudyButton:mode==='terms'?termsButton:mode==='products'?productButton:mode==='price'?priceButton:mode==='strength'?strengthButton:mode==='strength-source'?sourcedStrengthButton:mode==='dish-price'?dishPriceButton:mode==='dish-details'?dishDetailsButton:button;
@@ -5426,6 +5447,8 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
       const pairingTrigger=position?.selectedId===id && position.pairingFocus
         ? [...elements.profilePanel.querySelectorAll('.pairing-explore:not(:disabled)')].find(button=>button.dataset.dish===position.pairingFocus) : null;
       const labelQueueTrigger=position?.selectedId===id&&position.labelQueueFocus?elements.profilePanel.querySelector('[data-action="browse-label-checks"]:not([hidden])')||elements.profilePanel.querySelector('[data-action="label-check-queue"]'):null;
+      const programTrigger=position?.selectedId===id&&position.programFocus
+        ? [...elements.profilePanel.querySelectorAll('[data-action="browse-beverage-program"]')].find(button=>button.dataset.programQuery===position.programFocus):null;
       const sectionTrigger=position?.selectedId===id&&position.sectionFocus
         ? [...elements.profilePanel.querySelectorAll('[data-action="browse-menu-section"]')].find(button=>button.dataset.section===position.sectionFocus):null;
       const palateTrigger=position?.selectedId===id&&position.palateFocus
@@ -5435,7 +5458,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
       const exploreTrigger=exactExplore&&position.referenceExploreNote
         ? [...explore.querySelectorAll('[data-action="browse-reference-note"]')].find(button=>button.dataset.note===position.referenceExploreNote&&button.dataset.stage===position.referenceExploreStage&&(button.dataset.referenceDish||'')===explore.dataset.referenceDish):null;
       const exploreScope=exactExplore&&position.referenceExploreScopeFocus?explore.querySelector('#referenceExploreScope'):null;
-      const destination=restored || pairingNavTarget || referenceTrigger || relatedTrigger || pairingTrigger || sectionTrigger || labelQueueTrigger || palateTrigger || exploreTrigger || exploreScope || elements.profilePanel.querySelector('.profile-back');
+      const destination=restored || pairingNavTarget || referenceTrigger || relatedTrigger || pairingTrigger || sectionTrigger || programTrigger || labelQueueTrigger || palateTrigger || exploreTrigger || exploreScope || elements.profilePanel.querySelector('.profile-back');
       destination?.focus({preventScroll:true});
       if(destination===exploreTrigger&&document.activeElement===exploreTrigger){rememberProfilePosition(exploreTrigger);flushProfilePosition();}
     }
@@ -5868,6 +5891,7 @@ function rememberProfilePosition(trigger) {
     pairingNavActive:pairingNav?.target(pairingNav.nav.dataset.activeDish)?.dataset.pairingDish||'',
     pairingNavFocus:profilePairingNavFocusToken(active,pairingNav),
     sectionFocus:active?.dataset?.action==='browse-menu-section' ? active.dataset.section : '',
+    programFocus:active?.dataset?.action==='browse-beverage-program'?active.dataset.programQuery:'',
     palateOpen:Boolean(elements.profilePanel.querySelector('#profilePalateSearch')?.open),
     palateFocus:active?.dataset?.action==='browse-palate-note'?active.dataset.note:'',
     palateDishFocus:active?.dataset?.action==='browse-palate-note'?active.dataset.palateDish||'':'',
@@ -5922,7 +5946,7 @@ function referenceExploreReturnMatches(origin,{allowPending=false}={}){
     REFERENCE_EXPLORE_STAGES.includes(origin.stage)&&state.tastingStage===origin.stage&&
     Object.entries(FILTER_DEFAULTS).every(([key,value])=>['query','family','tastingOnly','tastingStage','dish'].includes(key)||state[key]===value));
 }
-function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionReturn, labelQueueReturn, labelCandidateReturn, clearLabelCandidateReturn=false, palateReturn, referenceExploreReturn, nonalcoholicReturn } = {}) {
+function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionReturn, programReturn, labelQueueReturn, labelCandidateReturn, clearLabelCandidateReturn=false, palateReturn, referenceExploreReturn, nonalcoholicReturn } = {}) {
   const url = routeUrl(location.pathname, { ...state, dish: state.pendingDish || state.dish });
   if(push)flushProfilePosition();
   else cancelProfilePositionTimer();
@@ -5946,6 +5970,7 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
     pairingReturn: !state.selectedId ? (pairingReturn || (!push && previous?.pairingReturn?.dish === (state.pendingDish || state.dish) ? previous.pairingReturn : null)) : null,
     nonalcoholicReturn: !state.selectedId&&validNonalcoholicReturn(detour,url)?detour:null,
 
+    programReturn:!state.selectedId&&programReturnMatches(programReturn||(!push&&previous?.programReturn))?(programReturn||previous.programReturn):null,
     sectionReturn:!state.selectedId?(sectionReturn||(!push&&previous?.sectionReturn?.section===state.menuSection?previous.sectionReturn:null)):null,
     palateReturn:!state.selectedId?(palateReturn||(!push&&palateReturnMatches(previous?.palateReturn)?previous.palateReturn:null)):null,
     referenceExploreReturn:!state.selectedId?(referenceExploreReturn||(!push&&referenceExploreReturnMatches(previous?.referenceExploreReturn,{allowPending:true})?previous.referenceExploreReturn:null)):null,
@@ -5980,6 +6005,7 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
     pairingNavActive:previous?.selectedId===state.selectedId?previous?.pairingNavActive||'':'',
     pairingNavFocus:previous?.selectedId===state.selectedId?previous?.pairingNavFocus||'':'',
     sectionFocus:previous?.selectedId===state.selectedId?previous?.sectionFocus||'':'',
+    programFocus:previous?.selectedId===state.selectedId?previous?.programFocus||'':'',
     palateOpen:previous?.selectedId===state.selectedId?Boolean(previous?.palateOpen):false,
     palateFocus:previous?.selectedId===state.selectedId?previous?.palateFocus||'':'',
     palateDishFocus:previous?.selectedId===state.selectedId?previous?.palateDishFocus||'':'',
@@ -7490,6 +7516,7 @@ function beverageMenuSectionMarkup(entry) {
       return `<p class="service-scope">${escapeHtml(BEVERAGE_SERVICE_WINDOWS[id])} Checked ${beverageMenuSectionServiceCheckedAt(id)}; confirm current service.${rate?` <span class="profile-program-rate">${escapeHtml(rate.rate)} · Published price listed under ${escapeHtml(rate.heading)} (checked ${escapeHtml(rate.checkedAt)}); confirm current price and eligibility.</span>`:''}</p>`;
     }).join('')}
     ${context.map(note=>`<p class="service-scope"><strong>${escapeHtml(note.label)}:</strong> ${escapeHtml(note.detail)} Checked ${escapeHtml(note.checkedAt)}.${note.groupRate?` <span class="profile-group-rate">Published group listing: <strong>${escapeHtml(note.groupRate.label)} · ${escapeHtml(note.groupRate.rate)}</strong>. ${escapeHtml(note.groupRate.scope)} Not a price for this exact expression (checked ${escapeHtml(note.groupRate.checkedAt)}); confirm current service and eligibility.</span>`:''}</p>`).join('')}
+    ${studyRound?'':context.filter(note=>note.programQuery&&getDailyDrinkSpecialRows(note.programQuery).length).map(note=>`<button type="button" class="training-product-note-jump" data-action="browse-beverage-program" data-program-query="${escapeAttribute(note.programQuery)}">Open ${escapeHtml(note.label.split(' · ')[0])} program reference ↗</button>`).join('')}
     <div class="menu-section-evidence"><p class="service-scope">Checked ${dates.map(escapeHtml).join(' · ')}; not confirmation of stock or current service.</p>
       <a class="training-source-link" href="https://voodoobayou.com/menu/" target="_blank" rel="noopener noreferrer" aria-label="Venue menu section reference (opens in new tab)">Venue menu ↗</a>
     </div>

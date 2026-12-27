@@ -269,9 +269,9 @@ export function beverageMenuPriceNeedsRecheck(entry,scope=''){
 
 // Program wording is an independently sourced service reference, NOT an
 // exact membership. Do not rank these ambiguous versions as special results.
-const programContext=(label,detail,checkedAt=DAILY_BEVERAGE_SPECIAL_CHECKED_AT,groupRate=null)=>Object.freeze({label,detail,checkedAt,sourceUrl:'https://voodoobayou.com/menu/',...(groupRate?{groupRate}:{})});
-const oldFashionedContext=programContext('Bourbon Bash Mondays · wording only','The dine-in program lists Voodoo Old Fashioneds but does not identify the exact expression. The classic, smoked and private-barrel versions remain separate; confirm the actual offered version.',DAILY_BEVERAGE_SPECIAL_CHECKED_AT,DAILY_DRINK_GROUP_RATES.oldFashioneds);
-const hurricaneContext=programContext('Fat Tuesdays · wording only','The dine-in program lists Hurricanes but does not specify the frozen version. Frozen Hurricane is separately named in the frozen and Happy Hour sections; confirm the actual offered version.',DAILY_BEVERAGE_SPECIAL_CHECKED_AT,DAILY_DRINK_GROUP_RATES.hurricanes);
+const programContext=(label,detail,checkedAt=DAILY_BEVERAGE_SPECIAL_CHECKED_AT,groupRate=null,programQuery='')=>Object.freeze({label,detail,checkedAt,sourceUrl:'https://voodoobayou.com/menu/',...(groupRate?{groupRate,programQuery}:{})});
+const oldFashionedContext=programContext('Bourbon Bash Mondays · wording only','The dine-in program lists Voodoo Old Fashioneds but does not identify the exact expression. The classic, smoked and private-barrel versions remain separate; confirm the actual offered version.',DAILY_BEVERAGE_SPECIAL_CHECKED_AT,DAILY_DRINK_GROUP_RATES.oldFashioneds,'bourbon bash drinks');
+const hurricaneContext=programContext('Fat Tuesdays · wording only','The dine-in program lists Hurricanes but does not specify the frozen version. Frozen Hurricane is separately named in the frozen and Happy Hour sections; confirm the actual offered version.',DAILY_BEVERAGE_SPECIAL_CHECKED_AT,DAILY_DRINK_GROUP_RATES.hurricanes,'fat tuesday drinks');
 const BEVERAGE_PROGRAM_CONTEXT=Object.freeze({
   'voodoo-smoked-old-fashioned':oldFashionedContext,
   'house-old-fashioned':oldFashionedContext,
@@ -283,7 +283,7 @@ const BEVERAGE_PROGRAM_CONTEXT=Object.freeze({
 // context only; no filter membership or measured strength is inferred.
 export const FEATURED_SPIRIT_BRANDS_CHECKED_AT='2026-12-25';
 const FEATURED_BRANDS_GROUP='The Happy Hour bar only listing names Old Forester, Svedka Vodka, Planteray Rum and Corazon Tequila, with mixers listed. The menu does not identify an exact expression or strength. Confirm the served bottle.';
-const featuredBrandContext=detail=>programContext('Happy Hour featured spirits · brand wording only',FEATURED_BRANDS_GROUP+' '+detail,FEATURED_SPIRIT_BRANDS_CHECKED_AT,FEATURED_GROUP_RATE);
+const featuredBrandContext=detail=>programContext('Happy Hour featured spirits · brand wording only',FEATURED_BRANDS_GROUP+' '+detail,FEATURED_SPIRIT_BRANDS_CHECKED_AT,FEATURED_GROUP_RATE,'happy hour menu');
 const planterayContext=featuredBrandContext('Planteray Rum is named generically; 3 Stars, Original Dark and pineapple expressions are separate references, not confirmed featured pours.');
 const FEATURED_SPIRIT_CONTEXT=Object.freeze({
   'old-forester-house-bourbon':featuredBrandContext('Old Forester is a brand line, not confirmation of the house bourbon release or proof.'),
@@ -293,7 +293,7 @@ const FEATURED_SPIRIT_CONTEXT=Object.freeze({
   'planteray-stiggins-fancy-pineapple':planterayContext,
   'corazon-tequila-blanco':featuredBrandContext('Corazon Tequila is named generically; it does not establish the blanco expression.'),
 });
-const highNoonBucketContext=programContext('Brunch bucket · brand wording only','The Brunch menu names a High Noon spiked-seltzer bucket of five; it does not identify Black Cherry or any other included flavors. The single-product Bottles & Cans listing remains separate.',BRUNCH_BUCKET_REFERENCE.checkedAt,BRUNCH_BUCKET_REFERENCE);
+const highNoonBucketContext=programContext('Brunch bucket · brand wording only','The Brunch menu names a High Noon spiked-seltzer bucket of five; it does not identify Black Cherry or any other included flavors. The single-product Bottles & Cans listing remains separate.',BRUNCH_BUCKET_REFERENCE.checkedAt,BRUNCH_BUCKET_REFERENCE,'high noon buckets');
 export function getBeverageProgramContext(entry){
   if(entry?.menu?.status!=='listed'||entry.duplicateOf)return [];
   if(entry.id==='high-noon-black-cherry')return entry.family==='RTD'?[highNoonBucketContext]:[];

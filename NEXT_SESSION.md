@@ -12,6 +12,10 @@ Follow-up actual 892 desktop fixture, 05:42 UTC: reopened exact revision892, Kid
 
 ## Resume the current batch
 
+## Candidate 915 — profile → exact published group reference → original profile
+
+Eleven existing conditional group-rate profiles now link directly to the appropriate canonical beverage program chart (Old Fashioneds → Monday, Frozen Hurricane → Tuesday, six featured spirit references → Happy Hour, High Noon Black Cherry → Brunch bucket). No inferred exact membership or price. One explicit action opens the reference heading; the existing Return control restores the original profile, query, focus and history. A changed route removes the return; practice hides it and an explicit pause restores it. RED2→GREEN2; self-criticism reproduced visible Return during practice and missing restore after pause, corrected. Affected16/16 in both time zones. No physical browser geometry claim.
+
 ## Candidate 914 — compact source-only search recovery
 
 Explicit source/group or named-section intent with no matching drink profiles now shows a compact zero-results note and one action to clear only the service query, keeping family, dish and other filters. Existing ordinary empty result and no-reviewed-pairing recovery remain unchanged. Pending dish recovery never advertises an unusable clear-only action. RED3→GREEN3; affected13/13 in both zones.
