@@ -242,3 +242,7 @@ PR248 corrected head e85087c failed NY CI52053698002 at the synthetic benchmark 
 ## Candidate 865 — exact price-only empty recovery
 
 Price searches that match no published regular rate explain that unknown amounts and specials are excluded, not that a drink is unavailable. Counted Clear price search only preserves selected family, dish, Saved group, private membership and ordinary filters. A stale action is hidden during query debounce; ordinary training fallback remains available only for ordinary queries. RED2→GREEN2; added private group test; final35/35 in both zones including worker and benchmark. Worker822285c4cf0180fb5db4f0ae/44. No data changes. Full release CI pending.
+
+## Candidate 866 — direct matching comparison price source
+
+Compare price candidates expose the exact dated regular menu source in a single stable link outside the live status; no source link on empty, ordinary, pending shared menu or special-only query. Equivalent redraw retains focus; invalidated link returns focus to search. Same-tab semantic price-source focus checkpoint restores exact private query and link; copied public route has no private query. RED2→GREEN2 plus focus RED→GREEN3, final92/92 both timezones including benchmark and worker; worker cb2d6e93d6d899e5aa115620/44. No canonical data changes. Full CI pending.

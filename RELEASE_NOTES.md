@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 866:** Compare price searches give you a direct dated menu-source link alongside matching candidates, without opening each profile. The link remains focused through equivalent redraws and same-tab reloads; if the source becomes unavailable or search turns ordinary, it hides and returns focus safely. No claim about current prices or available stock.
+
 **Candidate 865:** A zero-match regular price search now offers a counted one-tap recovery that clears only the price query, preserving the dish, family, menu selection and private Saved group. Unknown prices and specials are not treated as unavailable drinks. Ordinary search and training remain unchanged.
 
 **Candidate 864:** Six named whiskey numeric source checks: Breckenridge Bourbon, Widow Jane 10, Redemption Rye, Sagamore Double Oak Rye, Smooth Ambler Contradiction and Milam & Greene Triple Cask. 141→147/188 source matched; five both fields, one proof-only. No actual venue bottle confirmation.

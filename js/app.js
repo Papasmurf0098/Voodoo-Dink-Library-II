@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 865;
+const APP_REVISION = 866;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -965,7 +965,7 @@ function bindEvents() {
     const target=event.target;
     if(target.matches?.('#profileAdditionalExplore [data-action="browse-reference-note"]')&&!target.dataset.referenceDish)
       clearReferenceExplorePending(target.closest('#profileAdditionalExplore'));
-    if(target.matches?.('#profileAdditionalExplore > summary,#profileAdditionalExplore [data-action="browse-reference-note"],#referenceExploreScope')){
+    if(target.matches?.('#profileAdditionalExplore > summary,#profileAdditionalExplore [data-action="browse-reference-note"],#referenceExploreScope,#comparePriceSource')){
       rememberProfilePosition(target);flushProfilePosition();
     }
   });
@@ -5548,6 +5548,7 @@ const COMPARISON_FOCUS_TARGETS=Object.freeze({
   'pair-list-left':'#comparePairingRow [data-compare-pair-list="left"] > summary',
   'pair-list-right':'#comparePairingRow [data-compare-pair-list="right"] > summary',
   'pairing-jump':'[data-action="compare-jump-pairings"]',
+  'price-source':'#comparePriceSource',
   'price-heading':'#compareMenuPriceHeading',
   'price-jump':'[data-action="compare-jump-price"]',
   'price-return':'[data-action="compare-return-price"]',
@@ -6013,12 +6014,28 @@ function compareMarkup(entry, related) {
     <button type="button" class="text-button compare-same-strength" data-action="compare-same-strength" aria-controls="compareResults"${sameCount?'':' hidden'}>${sameStrength?escapeHtml(comparisonSameStrengthLabel(sameStrength,sameCount)):'Same reference strength'}</button>
     <button type="button" class="text-button compare-source-scope" data-action="compare-source-scope" aria-pressed="false" aria-controls="compareResults" hidden>Matching numeric source</button>
     <p id="compareStatus" role="status" aria-live="polite" tabindex="-1" class="comparison-hint">${related.length ? 'Related references to compare' : escapeHtml(emptyRelatedComparisonMessage(entry))}</p>
+    <a id="comparePriceSource" class="text-button compare-price-source" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular drink menu price source (opens in a new tab)" hidden>Menu source ↗</a>
     <div id="compareResults" class="compare-results" data-origin-id="${escapeAttribute(entry.id)}" data-library-key="${escapeAttribute(comparisonLibraryKey(libraryCandidates))}" data-query="" data-visible="${Math.min(related.length,6)}">${compareChoices(related.filter(item => item.id !== entry.id).slice(0, 6),entry)}</div>
     <button type="button" class="text-button compare-more" data-action="compare-more" hidden>Show more matches</button>
     <section id="compareOutput" aria-labelledby="compareHeading" hidden></section>
   </details>`;
 }
 
+// Keep a stable link outside the live status so equivalent queries retain
+// focus. Only a currently matching, dated regular rate can expose it.
+function syncComparePriceSource(rate=null){
+  const link=elements.profilePanel.querySelector('#comparePriceSource');
+  if(!link)return;
+  const url=rate?.checkedAt&&safeUrl(rate.sourceUrl);
+  if(!url){
+    if(document.activeElement===link)elements.profilePanel.querySelector('#compareSearch')?.focus({preventScroll:true});
+    link.hidden=true;
+    link.removeAttribute('href');
+  }else{
+    if(link.getAttribute('href')!==url)link.setAttribute('href',url);
+    link.hidden=false;
+  }
+}
 function renderCompareResults(query,{visible=COMPARE_STEP,append=false,librarySelection}={}) {
   const origin = state.entries.find(item => item.id === state.selectedId);
   const results = elements.profilePanel.querySelector('#compareResults');
@@ -6047,7 +6064,7 @@ function renderCompareResults(query,{visible=COMPARE_STEP,append=false,librarySe
     // Do not silently broaden a previously chosen exact shared search while
     // the optional menu is unavailable. The existing comparison stays readable.
     results.replaceChildren();results.dataset.visible=String(Math.max(COMPARE_STEP,Math.min(state.entries.length,Math.trunc(Number(visible))||COMPARE_STEP)));
-    status.textContent='Both-dish matches unavailable until the food menu is restored.';
+    status.textContent='Both-dish matches unavailable until the food menu is restored.';syncComparePriceSource();
     more.hidden=true;if(sourceButton)sourceButton.hidden=true;syncCompareSameStrengthControl(origin,[],query);return;
   }
   results.dataset.renderedReferenceScope=results.dataset.referenceScope;
@@ -6060,7 +6077,7 @@ function renderCompareResults(query,{visible=COMPARE_STEP,append=false,librarySe
     const related = getRelated(state.entries, origin, 6);
     results.innerHTML = compareChoices(related,origin);
     results.dataset.visible=String(related.length);
-    status.textContent = related.length ? 'Related references to compare' : emptyRelatedComparisonMessage(origin);
+    status.textContent = related.length ? 'Related references to compare' : emptyRelatedComparisonMessage(origin);syncComparePriceSource();
     more.hidden=true;
     return;
   }
@@ -6094,9 +6111,10 @@ function renderCompareResults(query,{visible=COMPARE_STEP,append=false,librarySe
     status.textContent+=` ${sourceMatches.length} of ${allMatches.length} have matching numeric source.`;
     if(sourceScoped)status.textContent+=' Sourced matches only; turn off Matching numeric source to see all numeric references.';
   }
+  const firstRate=priceQuery&&matches.length?matchingRegularDrinkPriceRates(matches[0],priceQuery,priceSection)[0]:null;
+  syncComparePriceSource(firstRate);
   if(priceQuery){
-    const firstRate=matches.length?matchingRegularDrinkPriceRates(matches[0],priceQuery,priceSection)[0]:null;
-    status.textContent+=' · Published regular price lookup; printed units remain distinct, special rates are excluded. Confirm current price and service.'+(firstRate?' Checked '+firstRate.checkedAt+'.':'');
+    status.textContent+=' · Published regular price lookup; printed units remain distinct, special rates are excluded. Confirm current price and service.'+(firstRate?' Checked '+firstRate.checkedAt+'.':' No published regular price matches this selection.');
   }
   more.hidden=count>=matches.length;
   more.textContent=`Show ${Math.min(COMPARE_STEP,matches.length-count)} more matches`;
