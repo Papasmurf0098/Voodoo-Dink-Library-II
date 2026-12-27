@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 844:** New Strength / label evidence → Matching numeric source browse filter. Browse the same 78 exact source-backed references as practice, including seven Beer profiles; exact proof/ABV query intersection, shareable scope, prospective counts and profile return. No extra source-only start control when the selection is already entirely backed. Same shared predicate for practice and browsing; excludes label-dependent and conflicting references, not actual pours. Final affected109/109 each zone.
+
 **Candidate 843:** Eight exact named producer strengths, including Eagle Rare 10, Weller Antique and Special Reserve, E.H. Taylor Small Batch and Single Barrel, Chinkapin Oak, Blanton’s Gold and Wheatley. Explicit matching ABV/proof, scope limited to named reference. Source-backed practice rises70→78/188;110 catalog-only. No baseline or tasting changes.
 
 **Candidate 842:** Five exact beer ABV references (Floridian5.2%, Hop Gun7%, AndyGator8%, La Fin du Monde9%, Michelob ULTRA4.2%). Beer evidence and study answers never infer unrecorded proof; fixed separate evidence display for absent proof. 70/188 source-matched (Beer7/9), 118 recorded-only. No catalog, venue or historical tasting changes.

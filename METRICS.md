@@ -2,6 +2,7 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
+| 844 candidate | New matched-source facet78 (Beer7), unchanged numeric reference223, exact107 proof intersection3; same source/eligibility contract and prospective counts, no Saved mutation, ordinary practice already entirely source-matched. Final109/109 per zone. |
 | 843 candidate | Eight direct producer strength references; 70→78/188 eligible source-matched,110 catalog-only. Same exact names and numeric guards; final26/26 each timezone. |
 | 842 candidate | 5 beer references, 65→70 exact sourced practice cards of188, Beer2→7 of9; source evidence proof absent stays absent. Synthetic additive and legacy checkpoint guards retained; final24/24 per timezone. |
 | 841 candidate | Ten named exact agave strength sources increase 55→65/188; recorded-only 133→123. Nine ABV-only, one ABV and proof; no brand-wide or venue claim. Synthetic legacy 55 recovered with added exact cards. Corrected single archive test failure without changing the test; final28/28 both zones. Full synthetic traversal65 unique in7 rounds,68 eligible links, all correct recorded answers and caveats; unchanged route/localStorage. |
