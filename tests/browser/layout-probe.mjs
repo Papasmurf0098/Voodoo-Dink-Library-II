@@ -54,6 +54,8 @@ export const SCENARIOS=Object.freeze({
   'table-separate-wine':'../../?q=Which+wines+pair+with+Raw+Oysters+and+Brick+Oven+Roasted+Chicken%3F',
   'table-separate-budget':'../../?q=Which+beers+under+%248+pair+with+Brick+Oven+Roasted+Chicken+and+Frenchmen+Fried+Oysters%3F',
   'table-separate-large':'../../?family=Whiskey&menu=listed&dish=pear',
+  'table-separate-scan-beer':'../../?family=Beer&dish=roast-chicken',
+  'table-separate-scan-brunch':'../../?family=Cocktail&menuSection=brunch&dish=waffles',
 });
 // Test-only root text scaling. It is not iOS Dynamic Type, page zoom, or
 // a guarantee that px-based app text responds to this simulation.
@@ -91,6 +93,7 @@ function focusKind(el){
     ['#tableSeparateDish0','table-separate-first-heading'],
     ['#tableSeparateDish1','table-separate-second-heading'],
     ['#tableSeparateOptions .table-separate-reason > summary','table-separate-reason'],
+    ['#tableRegularPriceToggle[aria-controls="tableSeparateOptions"]','table-separate-price-scan'],
     ['#separateTableBudgetMatch','separate-budget-cue'],
     ['#separateTableBudgetReturn','separate-budget-return'],
     ['#drinkQuestionJump','direct-answer'],
@@ -121,7 +124,7 @@ export function startFocusTrace(frame){
   const focus=event=>sample(event.type,focusKind(event.target));
   const click=event=>{
     const kind=focusKind(event.target);
-    if(!['product-result','catalog-card','profile-close','product-note-link','profile-control','name-choice','menu-name-choice','comparison-first-choice','name-choice-return','food-answer','pairing-answer','table-separate-summary','table-separate-option','table-separate-search','table-separate-more','table-separate-second-jump','table-separate-first-return','table-separate-reason','separate-budget-cue','separate-budget-return','direct-answer','menu-retry'].includes(kind))return;
+    if(!['product-result','catalog-card','profile-close','product-note-link','profile-control','name-choice','menu-name-choice','comparison-first-choice','name-choice-return','food-answer','pairing-answer','table-separate-summary','table-separate-option','table-separate-search','table-separate-more','table-separate-second-jump','table-separate-first-return','table-separate-reason','table-separate-price-scan','separate-budget-cue','separate-budget-return','direct-answer','menu-retry'].includes(kind))return;
     sample('click',kind);
     const frameId=win.requestAnimationFrame(()=>{frames.delete(frameId);sample('frame',kind);});
     frames.add(frameId);
@@ -153,7 +156,7 @@ export function classifyLayoutBox(box,viewportWidth,{allowHorizontalScroll=true}
 }
 const CONTAINERS=[
   '.masthead','.command-search','.tray-hero','.rolodex__controls','.library-stage',
-  '.stage-header','.category-browser','.filter-drawer','.pairing-finder','.selected-dish','.dish-service-evidence','.dish-lookup-choice','.dish-regular-options','.table-pairing','.table-pairing-card','#tablePairingSeparateNonalcoholic','#tableSeparateOptions','#tableSeparateOptions section','#tableSeparateSearchControls','#tableSeparateSecondJump','#tableSeparateFirstReturn','#separateTableBudgetMatch','#separateTableBudgetReturn',
+  '.stage-header','.category-browser','.filter-drawer','.pairing-finder','.selected-dish','.dish-service-evidence','.dish-lookup-choice','.dish-regular-options','.table-pairing','.table-pairing-card','#tablePairingSeparateNonalcoholic','#tableSeparateOptions','#tableSeparateOptions section','#tableSeparateSearchControls','#tableSeparateRegularPriceScope','#tableRegularPriceToggle[aria-controls="tableSeparateOptions"]','#tableSeparateSecondJump','#tableSeparateFirstReturn','#separateTableBudgetMatch','#separateTableBudgetReturn',
   '.result-bar','.label-checklist-export','#labelChecklistFallback','.training-field-control','.study-panel','#studyExamples .note-group','.catalog-card','.breadcrumbs ol','.profile-panel','.profile-toolbar','.profile-section-chooser','.profile-previous',
   '.profile-scroll','.profile-hero','.profile-grid','.profile-facts',
   '.service-brief','.service-brief-heading','.service-menu-status','#profileMenuAvailability','#compareMenuEvidence','#drinkAvailabilityLookupScope','#drinkQuestionJump','#availabilityNameChoices','#availabilityNameChoiceButtons','#menuPriceNameChoices','#menuPriceNameChoiceButtons','#searchQuestionHelp','.search-question-subtopic','.service-secondary-pairing','.palate-exploration','.palate-exploration__choices','.comparison-panel','.compare-columns','#compareManualStrengthDifference','#compareManualPriceDifference','#compareSharedPricePlacements','.training-build-grid',
@@ -323,9 +326,13 @@ export function measureLayout(frame){
   const separateTableHeadingGap=dishHeadings.every(el=>el&&visible(el))?Math.round(dishHeadings[1].getBoundingClientRect().top-dishHeadings[0].getBoundingClientRect().top):null;
   const separateTableReasonAccess=measureNameChoiceAccess(doc,win,visible,'#tableSeparateOptions .table-separate-reason > summary');
   const separateTableReasonsOpen=[...doc.querySelectorAll('#tableSeparateOptions .table-separate-reason[open]')].filter(el=>{const summary=el.querySelector('summary');return summary&&visible(summary);}).length;
+  const separateTableScanAccess=measureNameChoiceAccess(doc,win,visible,'#tableRegularPriceToggle[aria-controls="tableSeparateOptions"]');
+  const separateTableScanPriceCount=[...doc.querySelectorAll('#tableSeparateOptions .table-separate-scan-price')].filter(visible).length;
+  const separateTableScanRecheckCount=[...doc.querySelectorAll('#tableSeparateOptions .table-separate-price-recheck')].filter(visible).length;
+  const separateTableScanScope=measureNameChoiceScope(doc,win,visible,'#tableSeparateOptions .table-separate-open[aria-describedby~="tableSeparateRegularPriceScope"]','tableSeparateRegularPriceScope');
   const separateBudgetCueAccess=measureNameChoiceAccess(doc,win,visible,'#separateTableBudgetMatch',{clipReader:true});
   const separateBudgetReturnAccess=measureNameChoiceAccess(doc,win,visible,'#separateTableBudgetReturn',{clipReader:true});
-  return {ready:true,separateTableSummaryAccess,separateTableOptionsAccess,separateTableCountScope,separateTableSearchAccess,separateTableMoreAccess,separateTableJumpAccess,separateTableReturnAccess,separateTableHeadingGap,separateTableReasonAccess,separateTableReasonsOpen,separateBudgetCueAccess,separateBudgetReturnAccess,viewport,viewportHeight:win.innerHeight,documentWidth,titleMetrics,readerHeight,profileChromeMetrics:measureProfileChrome(doc,win),comparisonStudyAccess:measureComparisonStudyAccess(doc,win,visible),nameChoiceAccess:measureNameChoiceAccess(doc,win,visible),nameChoiceScope:measureNameChoiceScope(doc,win,visible),menuChoiceAccess:measureNameChoiceAccess(doc,win,visible,MENU_CHOICE_BUTTONS),menuChoiceScope:measureNameChoiceScope(doc,win,visible,MENU_CHOICE_BUTTONS,'menuPriceNameChoiceTitle'),firstComparisonChoiceAccess:measureNameChoiceAccess(doc,win,visible,FIRST_COMPARISON_CHOICE_BUTTONS),firstComparisonChoiceScope:measureNameChoiceScope(doc,win,visible,FIRST_COMPARISON_CHOICE_BUTTONS,'comparisonFirstNameTitle'),nameChoiceReturnAccess:measureNameChoiceAccess(doc,win,visible,'#nameChoiceReturn'),rootFontSize:win.getComputedStyle(doc.documentElement).fontSize,readingMetrics,studyExampleMetrics,documentScrollWidth:doc.documentElement.scrollWidth,
+  return {ready:true,separateTableSummaryAccess,separateTableOptionsAccess,separateTableCountScope,separateTableSearchAccess,separateTableMoreAccess,separateTableJumpAccess,separateTableReturnAccess,separateTableHeadingGap,separateTableReasonAccess,separateTableReasonsOpen,separateTableScanAccess,separateTableScanPriceCount,separateTableScanRecheckCount,separateTableScanScope,separateBudgetCueAccess,separateBudgetReturnAccess,viewport,viewportHeight:win.innerHeight,documentWidth,titleMetrics,readerHeight,profileChromeMetrics:measureProfileChrome(doc,win),comparisonStudyAccess:measureComparisonStudyAccess(doc,win,visible),nameChoiceAccess:measureNameChoiceAccess(doc,win,visible),nameChoiceScope:measureNameChoiceScope(doc,win,visible),menuChoiceAccess:measureNameChoiceAccess(doc,win,visible,MENU_CHOICE_BUTTONS),menuChoiceScope:measureNameChoiceScope(doc,win,visible,MENU_CHOICE_BUTTONS,'menuPriceNameChoiceTitle'),firstComparisonChoiceAccess:measureNameChoiceAccess(doc,win,visible,FIRST_COMPARISON_CHOICE_BUTTONS),firstComparisonChoiceScope:measureNameChoiceScope(doc,win,visible,FIRST_COMPARISON_CHOICE_BUTTONS,'comparisonFirstNameTitle'),nameChoiceReturnAccess:measureNameChoiceAccess(doc,win,visible,'#nameChoiceReturn'),rootFontSize:win.getComputedStyle(doc.documentElement).fontSize,readingMetrics,studyExampleMetrics,documentScrollWidth:doc.documentElement.scrollWidth,
     bodyScrollWidth:doc.body.scrollWidth,containerCount:boxes.length,issues:boxes.filter(x=>x.issue),
     shortControlCount:shortControls.length,shortControls:shortControls.slice(0,15),
     labelCoveredControlCount:labelCoveredControls.length,labelCoveredControls:labelCoveredControls.slice(0,15),
