@@ -35,3 +35,5 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 - Candidate 915: 11 existing contextual profiles point to 4 exact program reference routes; synthetic DOM one action to the chart, one return to original profile/context. Self-criticism red/green: return not visible during practice, restored after pause. 16/16 affected tests each zone. No measured actual device geometry.
 
 - Candidate 916: draft 912 full CI New York 1602/1603, UTC cancelled; unchanged conditional wine test RED on 912 and 915, GREEN on 916 in both zones. Source chart window is now a separate class with the exact same CSS properties. Full new CI required.
+
+- Candidate 917: seven existing source intents visible in one collapsed Refine control; 6/6/3/1/1/1/1 source rows, no product count conflation. Native disclosure, select and action 44px minimum authored CSS; broad61/61 plus practice guard1/1 in each zone. Actual browser geometry pending.

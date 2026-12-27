@@ -12,6 +12,10 @@ Follow-up actual 892 desktop fixture, 05:42 UTC: reopened exact revision892, Kid
 
 ## Resume the current batch
 
+## Candidate 917 — discover all seven beverage programs in Refine
+
+One collapsed "Published beverage programs" control makes the existing exact search reference routes discoverable without remembering their phrase. Seven choices show their actual source row counts, not product matches. Selecting alone changes nothing; Open replaces only search words with a history entry, preserves other filters, focuses the chart and closes Refine. Back restores original query. Hidden in Saved/Recent, training/tasting/ingredient-only, pending dish and active practice; delayed search disables the stale action, pause restores it. Native summary, select, wrapped button static 44px minimum rules. RED2 feature and RED1 CSS guards; broad61/61 each zone; additional practice guard1/1 each. Actual geometry unverified. 916 exact replacement CI52067413394 started after draft update; older local 912 full interrupted as superseded after deterministic NY CI failure and isolated repro.
+
 ## Candidate 916 — repair CI-detected selector collision without changing test
 
 [CI52066327306](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52066327306) on draft 912: Node22/New York 1602/1603, failure at app-service.test.mjs:195 (empty selected service-scope text); Node24/UTC cancelled by matrix. Exact isolated failure reproduced on 912 and 915. The new hidden Happy Hour window from 909 used the profile service-scope class and appeared earlier in the DOM; separate its class while sharing the exact same style declaration. The unchanged original test passes locally Node24.24.0 New York isolated and UTC broad53/53, including three exact conditional wine profiles. Broader New York run in progress. No test is removed, skipped or weakened, no source data or user-facing text changes. Full fresh CI is required on the expanded 916 candidate, do not merge 912.

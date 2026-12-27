@@ -10,6 +10,8 @@
 
 **Verified 885 (rounds 870–885):** Both full CI suites 1,547/1,547, deployed and all 135 public files exactly verified; actual desktop narrow and doubled-text fixture passed. 184/184 eligible matching published numeric references, 122 label-check cases; exact prices and private recovery, no venue bottle confirmation. [Release PR](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/252).
 
+**Candidate 917:** Refine now offers a collapsed, counted list of seven exact published beverage program charts; explicit Open preserves drink filters and Back restores the original query. No product eligibility inference.
+
 **Candidate 916:** Correct a CI-detected collision between the hidden global program window and the profile service-scope selector, preserving identical styles and the unchanged test.
 
 **Candidate 915:** One explicit action connects the already scoped ambiguous group rate to its published program chart and existing recall mode; no exact eligibility or regular price inferred. Original profile, filter and focus recovery; return hidden during practice.

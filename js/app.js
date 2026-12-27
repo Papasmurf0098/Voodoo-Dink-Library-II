@@ -55,7 +55,11 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 916;
+const APP_REVISION = 917;
+const PROGRAM_REFERENCE_CHOICES=Object.freeze({
+  'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
+  'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
+});
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -665,6 +669,13 @@ function renderShell() {
           </div>
           <div class="filter-group"><label class="filter-label" for="menuSelect">Menu status</label><select id="menuSelect" class="select-control"><option value="">All records</option><option value="listed">Menu listed</option><option value="not-found">Not found on menu</option></select></div>
           <div class="filter-group" id="menuSectionFilter"><label class="filter-label" for="menuSectionSelect">Menu section or special</label><select id="menuSectionSelect" class="select-control" aria-describedby="menuSectionScope"><option value="">Any menu section</option>${Object.entries(BEVERAGE_MENU_SECTIONS).map(([key,label])=>`<option value="${key}">${escapeHtml(label)}</option>`).join('')}</select><small id="menuSectionScope" class="menu-section-scope">Dated menu sections, not current hours or stock.</small>${happyHourRateMarkup('beverageHappyHourRates')}</div>
+          <details id="programReferenceChooser" class="filter-group" hidden>
+            <summary class="filter-label">Published beverage programs</summary>
+            <label class="filter-label" for="programReferenceSelect">Program reference</label>
+            <select id="programReferenceSelect" class="select-control" aria-describedby="programReferenceHint"><option value="">Choose a program…</option>${Object.entries(PROGRAM_REFERENCE_CHOICES).map(([query,label])=>{const count=getDailyDrinkSpecialRows(query).length;return `<option value="${escapeAttribute(query)}">${escapeHtml(label)} · ${count} source row${count===1?'':'s'}</option>`;}).join('')}</select>
+            <small id="programReferenceHint" class="menu-section-scope">Opens a separate published group reference, not a product filter. Replaces search words; other filters stay. Back restores your search.</small>
+            <button id="programReferenceOpen" class="button" type="button" data-action="open-beverage-program-reference" disabled>Open program reference</button>
+          </details>
           <div class="filter-group"><label class="filter-label" for="strengthScopeSelect">Strength / label evidence</label><select id="strengthScopeSelect" class="select-control" aria-describedby="strengthSearchHint"><option value="">Any evidence</option><optgroup label="Evidence type">${Object.entries(STRENGTH_SCOPES).filter(([key])=>!Object.hasOwn(REFERENCE_ABV_RANGES,key)).map(([key,label]) => `<option value="${key}">${escapeHtml(label)}</option>`).join('')}</optgroup><optgroup label="Numeric product reference ranges">${Object.entries(REFERENCE_ABV_RANGES).map(([key,label])=>`<option value="${key}">${escapeHtml(label)}</option>`).join('')}</optgroup></select><small id="strengthSearchHint" class="menu-section-scope">All text search also accepts 90–100 proof, under 40% ABV, or under $15 / between $10 and $15 for published regular prices.</small></div>
           <div class="filter-group filter-group--density">
             <span class="filter-label">Density</span>
@@ -869,6 +880,7 @@ function bindEvents() {
     state.query = event.target.value;
     document.querySelector('#orderingReferenceAlternative').hidden=true;
     document.querySelector('#dailyDrinkReference').hidden=true;
+    document.querySelector('#programReferenceOpen').disabled=true;
     document.querySelector('#menuSectionQueryJump').hidden=true;document.querySelector('#menuSectionQueryJump').disabled=true;
     // Do not advertise the previous query's prospective result count during
     // the short interval before the new query renders.
@@ -1406,6 +1418,16 @@ function handleClick(event) {
     if(actionTarget!==toggle||toggle.hidden||studyRound||!scope||toggle.dataset.scanScope!==scope)return;
     regularPriceScanScope=regularPriceScanScope===scope?'':scope;
     renderLibrary();
+  } else if (action === 'open-beverage-program-reference') {
+    const chooser=document.querySelector('#programReferenceChooser'),field=document.querySelector('#programReferenceSelect'),query=field.value;
+    if(!programReferenceChooserAllowed()||actionTarget!==document.querySelector('#programReferenceOpen')||actionTarget.disabled||
+       !chooser.open||chooser.hidden||actionTarget.closest('[hidden],[inert]')||
+       !Object.hasOwn(PROGRAM_REFERENCE_CHOICES,query)||!getDailyDrinkSpecialRows(query).length)return;
+    checkpointCollectionPosition();
+    if(query!==state.query){state.query=query;state.visible=PAGE_STEP;syncUrl({push:true,depth:0});}
+    setFilterDrawer(false);field.value='';chooser.open=false;renderAll();
+    const title=document.querySelector('#dailyDrinkReferenceTitle');
+    title.focus({preventScroll:true});title.scrollIntoView?.({block:'start',behavior:'instant'});
   } else if (action === 'clear-service-query-only') {
     if(searchTimer||studyRound||state.selectedId||state.pendingDish||actionTarget!==elements.catalogDeck.querySelector('[data-action="clear-service-query-only"]')||actionTarget.hidden||(!dailyDrinkReferenceRows().length&&!menuSectionQueryProspect()))return;
     state.query='';state.visible=PAGE_STEP;syncUrl();renderAll();focusSearchResults();
@@ -2055,6 +2077,9 @@ function handleClick(event) {
 }
 
 function handleChange(event) {
+  if(event.target.id==='programReferenceSelect'){
+    renderProgramReferenceChooser();return;
+  }
   if (event.target.id === 'backupInput') { restoreSaved(event.target); return; }
   if(event.target.id==='tableDrinkSelect'){
     const field=event.target;
@@ -2940,7 +2965,7 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
   elements.resultCount.textContent = `${results.length} ${results.length === 1 ? 'profile' : 'profiles'}`;
   renderProgramPriceScope("drinkProgramPriceScope",exactPrice?null:visible.map(entry=>getPublishedCocktailProgramRate(entry,state.menuSection)).find(Boolean),false);
   renderMenuScopeRecovery(navigationCounts,results.length);
-  renderDailyDrinkReference();renderMenuSectionQueryJump();
+  renderDailyDrinkReference();renderMenuSectionQueryJump();renderProgramReferenceChooser();
   const orderingAlternative=document.querySelector('#orderingReferenceAlternative'),orderingButton=orderingAlternative.querySelector('button');
   const ordering=results.length?orderingReferenceForGlobalQuery():'';
   if(!ordering&&orderingAlternative.contains(document.activeElement))elements.resultCount.focus({preventScroll:true});
@@ -3695,7 +3720,7 @@ function renderStudy() {
   elements.supplementalProductResults.hidden=true;
   document.querySelector('#menuScopeRecovery').hidden=true;
   document.querySelector('#orderingReferenceAlternative').hidden=true;
-    document.querySelector('#dailyDrinkReference').hidden=true;
+    document.querySelector('#dailyDrinkReference').hidden=true;renderProgramReferenceChooser();
     document.querySelector('#menuSectionQueryJump').hidden=true;document.querySelector('#menuSectionQueryJump').disabled=true;
   elements.loadMoreWrap.hidden = true;
   document.querySelector('#dishExamples').hidden = true;
@@ -3965,7 +3990,7 @@ function closeStudy({restoreFocus=false,discard=false}={}) {
   const menuRecovery=document.querySelector('#menuScopeRecovery');
   menuRecovery.hidden=menuRecovery.dataset.hasAlternative!=='true';
   const orderingAlternative=document.querySelector('#orderingReferenceAlternative');orderingAlternative.hidden=orderingAlternative.dataset.hasAlternative!=='true';
-  renderDailyDrinkReference();renderMenuSectionQueryJump();
+  renderDailyDrinkReference();renderMenuSectionQueryJump();renderProgramReferenceChooser();
   elements.loadMoreWrap.hidden = false;
   const examples = document.querySelector('#dishExamples');
   examples.hidden = examples.dataset.hasExamples !== 'true';
@@ -7815,6 +7840,16 @@ function renderMenuSectionQueryJump(){
   button.hidden=!target;button.disabled=!target;
   button.dataset.section=target?.section||'';button.dataset.count=target?String(target.count):'';
   if(target)button.textContent='Browse '+BEVERAGE_MENU_SECTIONS[target.section]+' ('+target.count+')';
+}
+function programReferenceChooserAllowed(){
+  return !studyRound&&!searchTimer&&!state.selectedId&&!state.pendingDish&&state.scope==='all'&&!state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly;
+}
+function renderProgramReferenceChooser(){
+  const chooser=document.querySelector('#programReferenceChooser'),field=document.querySelector('#programReferenceSelect'),button=document.querySelector('#programReferenceOpen');
+  const allowed=programReferenceChooserAllowed();
+  if(!allowed&&chooser.contains(document.activeElement))elements.filterToggle.focus({preventScroll:true});
+  chooser.hidden=!allowed;field.disabled=!allowed;
+  button.disabled=!allowed||!Object.hasOwn(PROGRAM_REFERENCE_CHOICES,field.value)||!getDailyDrinkSpecialRows(field.value).length;
 }
 function dailyDrinkReferenceRows(){
   return !studyRound&&!searchTimer&&state.scope==='all'&&!state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly?getDailyDrinkSpecialRows(state.query):[];
