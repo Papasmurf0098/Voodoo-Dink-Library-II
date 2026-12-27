@@ -32,6 +32,10 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1087:** 2,056 tests per zone,362 paths; selected primary/independent stages, exact original fields and shared prices verified. [PR286](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/286) · [1087 archive](RELEASE_NOTES_HISTORY_through-1087.md).
 
+**Verified 1092:** 2,071 tests per zone,368 exact paths; paired wording, spoken pairings, exact source reload and independent reading order verified. [PR287](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/287) · [1092 archive](RELEASE_NOTES_HISTORY_through-1092.md).
+
+**Candidate 1102:** Exact verified1092 archive and concise historical references.
+
 **Candidate 1101:** One available original in a paired wording query opens its marked field directly.
 
 **Candidate 1100:** Bounded comparison identity cache avoids repeated resolution while checking actual filter membership and food recovery.
@@ -49,16 +53,6 @@ Immutable archive manifests are indexed in [README](README.md).
 **Candidate 1094:** Practice the selected primary tasting stage of an exact named pair.
 
 **Candidate 1093:** Drink-question examples have five scoped subtopic shortcuts.
-
-**Candidate 1092:** Direct independent comparison puts scoped sample content before navigation while retaining every review fact and source link.
-
-**Candidate 1091:** Exact verified1082 archive.
-
-**Candidate 1090:** Natural two-drink pairing questions use exact scoped comparison.
-
-**Candidate 1089:** Compare exact ingredient wording in two named drinks, with separate recorded/original lines and explicit source gaps.
-
-**Candidate 1088:** Individual original training field focus survives same-entry reload; closed or stale focus cannot reopen a source.
 
 **Published candidates 1042–1071:** Exact chronological descriptions and results remain in the [1071 release archive](RELEASE_NOTES_HISTORY_through-1071.md).
 
@@ -92,15 +86,7 @@ Exact historical snapshots: [Through 499](RELEASE_NOTES_HISTORY_through-499.md) 
 
 [v916](RELEASE_NOTES_HISTORY_through-916.md).
 
-- Candidate 925: canonical named source chart heading and row count, alias-safe.
-
-- Candidate 926: in-app return to previous drink search for explicit program detours; no shared URL marker or automatic navigation.
-
-- Candidate 927: equivalent program chooser action focuses the existing chart without duplicate navigation.
-
-- Candidate 928: exact section roster returns to the prior source chart or menu search within standalone app.
-
-- Candidate 929: exact Happy Hour and Bourbon Bash named rosters link their separate counted group-price chart; restore search retains the roster.
+Candidate 925 · Candidate 926 · Candidate 927 · Candidate 928 · Candidate 929
 
 [v929](RELEASE_NOTES_HISTORY_through-929.md).
 

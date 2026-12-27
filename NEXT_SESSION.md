@@ -2,7 +2,7 @@
 
 Commit anchors below, in release order; manifests in [README](README.md).
 
-## Resume immediately — verified revision 1087 (exact archives from 813)
+## Resume immediately — verified revision 1092 (exact archives from 813)
 5bd319828fd53d46ef3260225dbf658bd9587586
 a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0
 6e756cbd97764b0c09c44cf71f44eeaba70b6e84
@@ -33,6 +33,7 @@ ffd31706f645f86cc9dc8ec93da8fac041f20c93
 88d2c4029337a8268ab63a1d71fb66bf418eeeab
 911a9b5e3c1e014ba3b678629cce365c357346ee
 9f7b15340067dccbcf12ac7cbbe2eed29dd9031e
+677df01768e7ca90c8e33ec6f03b668581bc8bf8
 
 Verified 1056: 1,993 per zone, 326 paths; [full recovery](NEXT_SESSION_HISTORY_through-1056.md).
 
@@ -44,13 +45,19 @@ Verified 1061: 2,001 per zone, 332 paths; [full recovery](NEXT_SESSION_HISTORY_t
 
 Verified 1066: 2,011 tests per zone, 338 paths; [full recovery](NEXT_SESSION_HISTORY_through-1066.md).
 
-Verified 1071 · PR283 main5e701ddd013f4166679ae4147bf8a2784057725c tree8b5801c440da437645437e306e5e0eb0f4fc514f. CI52125440324 exact merge924f27ce7c82e5d959d10d8e826e3dc3b6c562be 2020/2020 each zone,44 hashes, local NY same. Pages52127360873 all3 success,344/344 paths. Chrome Gumbo wording focused/marked without selecting dish; spoken difference opens heading; separate tasting source focus; original exact pages23/13 and Bellini no original explicit. Narrow320/root32: tasting answer717.9×263, direct heading136–236, warning ends560, names569 below fold; toolbar hit true and no measured width/target issue. Candidates1080/1081 remeasure after later release. No actual phone/VoiceOver/installed disconnect. User report15:09UTC.
+Verified 1071: [full recovery](NEXT_SESSION_HISTORY_through-1071.md).
 
-Verified 1076 · PR284 main88d2c4029337a8268ab63a1d71fb66bf418eeeab treee8a3b3f2cfe6c03b6fedba1ec01e47dc3fdf11ba. CI52127423398 2031/2031 in both zones, 44 hashes; local NY same. Pages52129392040 all3 success,350 exact paths. Chrome immediate close/reload stays closed, mark retained; narrow 320/root32 adjacent recorded return302–448 in reader136–567 (old−458 to−312), outer0, no measured overflow/short target. Exact named gap and recorded comparison verified. [Full recovery](NEXT_SESSION_HISTORY_through-1076.md).
+Verified 1076: [full recovery](NEXT_SESSION_HISTORY_through-1076.md).
 
-Verified 1082 · PR285 main911a9b5e3c1e014ba3b678629cce365c357346ee tree4a40a1daa039b39643178e7289b6af7036657e2a. CI52129448080 exact mergef31e084dfe02804a9b02a94b64eebc372aaeef74 2042/2042 each zone,44 hashes; local NY same. Pages52130945599 all3 success,356/356 exact paths. Chrome 320/root32 tasting preview717.875→577.5×263, first named cell569→418 in reader136–567, direct heading active. No measured width/short control issues. Exact local roast-chicken comparison preserved library scope and reasons. [Full recovery](NEXT_SESSION_HISTORY_through-1082.md).
+Verified 1082: [full recovery](NEXT_SESSION_HISTORY_through-1082.md).
 
-Verified 1087 · PR286 main9f7b15340067dccbcf12ac7cbbe2eed29dd9031e tree6afa5ff1ce4948e08ac6e442f65b0138cae9db2b. CI52131075758 exact merge d0aa57fd8bb3b8ccc922879e18d66f7ee41501e6, 2056/2056 each zone,44 hashes; local NY same. Pages52132375748 all3 success,362 paths. Chrome selected primary/independent stage, exact original fields and separate missing-source action after stable focus, shared regular prices verified. 320/root32 independent preview1033.7×263, first article758/first note1201 vs reader136–567 (1092 candidate). [Full recovery](NEXT_SESSION_HISTORY_through-1087.md).
+Verified 1087: [full recovery](NEXT_SESSION_HISTORY_through-1087.md).
+
+Verified 1092 · PR287 main677df01768e7ca90c8e33ec6f03b668581bc8bf8 tree4ab5d7b5fc2047408170f99ff6a31a0d2aa97b4a. CI52133288844 exact merge95d6dc1e0d518e0fbf2f3573da59d2b10fbb3733, 2071/2071 each zone,44 hashes; local NY same. Pages52135541854 all3 success,368 exact paths. Chrome paired exact wording, spoken pairing, exact original field reload and quick close verified. 320/root32 first independent article758→502 and note1201→827; reader136–567, toolbar hit and no measured width/target issues. Preview1033.7 unchanged;1097 candidate. [Full recovery](NEXT_SESSION_HISTORY_through-1092.md).
+
+## Candidate 1102 — immutable verified1092 archive.
+
+Five exact records, manifest and concise historical reference index.
 
 ## Candidate 1101 — one available paired original.
 
@@ -87,26 +94,6 @@ Exactly two eligible named drinks; selected stage, source fingerprint and four i
 ## Candidate 1093 — drink-question guide subtopics.
 
 23 drink examples grouped by ingredients/recipes, notes, strength/origin, prices and comparison; direct bounded jumps and all existing examples/indices unchanged.
-
-## Candidate 1092 — direct independent sample reading order.
-
-Actual1087 320×568/root32: answer1033.7×263; direct reader136–567, heading136–267, first article758, first note1201 (below fold). Concise stage heading, scope joined, sample date/context before requested note, source name/check/link retained after notes, original return after both articles. Ordinary layout unchanged. RED1→GREEN1; actual remeasure.
-
-## Candidate 1091 — immutable verified1082 archive.
-
-Five exact documents and manifest, active recovery compaction.
-
-## Candidate 1090 — spoken exact paired dish lookup.
-
-Do/how do two named drinks pair/go with a named dish; existing scoped comparison and pending-menu retry.
-
-## Candidate 1089 — exact two-drink ingredient wording lookup.
-
-“Do X and Y list [positive exact words]?” compares separate recorded notes and original ingredient lines, actual source pages, missing source vs missing mention, and exact matches; not absence, recipe or allergen clearance. Direct focus within existing comparison and reversible filters, no fuzzy identities or negative/multi-term claims. RED3→GREEN3.
-
-## Candidate 1088 — exact individual training focus recovery.
-
-Same-entry reload restores an explicit original field or field navigator using bounded focus tokens, not an arbitrary selector. Disclosure stays closed if closed; deliberate later focus clears the previous token. Named missing-source detour retains requested separate original field. RED3→GREEN after correcting fixture target to actual Library button.
 
 [Exact verified history](NEXT_SESSION_HISTORY_through-1082.md).
 
@@ -266,46 +253,6 @@ Exact historical snapshots: [Through 499](NEXT_SESSION_HISTORY_through-499.md) �
 
 [v916](NEXT_SESSION_HISTORY_through-916.md).
 
-[v929](NEXT_SESSION_HISTORY_through-929.md).
-
-[v939](NEXT_SESSION_HISTORY_through-939.md).
-
-[v947](NEXT_SESSION_HISTORY_through-947.md).
-
-[v954](NEXT_SESSION_HISTORY_through-954.md).
-
-[v959](NEXT_SESSION_HISTORY_through-959.md).
-
-[v965](NEXT_SESSION_HISTORY_through-965.md).
-
-[v971](NEXT_SESSION_HISTORY_through-971.md).
-
-[v976](NEXT_SESSION_HISTORY_through-976.md).
-
-[v981](NEXT_SESSION_HISTORY_through-981.md).
-
-[v987](NEXT_SESSION_HISTORY_through-987.md).
-
-[v992](NEXT_SESSION_HISTORY_through-992.md).
-
-[v999](NEXT_SESSION_HISTORY_through-999.md).
-
-[v1006](NEXT_SESSION_HISTORY_through-1006.md).
-
-[v1012](NEXT_SESSION_HISTORY_through-1012.md).
-
-[v1018](NEXT_SESSION_HISTORY_through-1018.md).
-
-[v1024](NEXT_SESSION_HISTORY_through-1024.md).
-
-[v1030](NEXT_SESSION_HISTORY_through-1030.md).
-
-[v1035](NEXT_SESSION_HISTORY_through-1035.md).
-
-[Archive 1041](NEXT_SESSION_HISTORY_through-1041.md).
-
-[Archive 1046](NEXT_SESSION_HISTORY_through-1046.md).
-
 [Archive 1051](NEXT_SESSION_HISTORY_through-1051.md). [Manifest](audits/docs-archive-through-1051.json).
 
 [Archive 1056](NEXT_SESSION_HISTORY_through-1056.md). [Manifest](audits/docs-archive-through-1056.json).
@@ -315,3 +262,5 @@ Exact historical snapshots: [Through 499](NEXT_SESSION_HISTORY_through-499.md) �
 [Archive 1066](NEXT_SESSION_HISTORY_through-1066.md).
 
 [Archive 1071](NEXT_SESSION_HISTORY_through-1071.md).
+
+Archived Candidate 1088 · Candidate 1089 · Candidate 1090 · Candidate 1091 · Candidate 1092 · [1092 recovery archive](NEXT_SESSION_HISTORY_through-1092.md).
