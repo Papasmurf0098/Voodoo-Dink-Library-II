@@ -1256,6 +1256,12 @@ body { background-color: var(--obsidian); }
 .profile-price-lookup a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 
 .dish-kids-jump { min-height: 44px; max-width: 100%; overflow-wrap: anywhere; text-align: left; }
+/* Direct lookup answers use the existing type size and natural wrapping.
+   A compact leading tightens long labels without clipping text or reducing the
+   target, and user text-spacing styles may freely override it. */
+.direct-answer { display: block; min-height: 44px; max-width: 100%; overflow-wrap: anywhere; text-align: left; line-height: 1.35; }
+.direct-answer-copy { display: block; min-width: 0; overflow-wrap: anywhere; }
+.direct-answer-value { color: var(--gold); font-weight: 700; }
 .dish-kids-reference { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 10px 12px; margin-block: 8px; overflow-wrap: anywhere; }
 .daily-drink-reference { flex: 1 0 100%; min-width: 0; box-sizing: border-box; }
 .daily-drink-reference li { padding-block: 4px; }

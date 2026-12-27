@@ -19,6 +19,9 @@ Verified live 981: [PR267](https://github.com/Papasmurf0098/Voodoo-Dink-Library-
 Earlier 976,971,965,959 verification: [981 recovery archive](NEXT_SESSION_HISTORY_through-981.md), [976 recovery archive](NEXT_SESSION_HISTORY_through-976.md), [971 recovery archive](NEXT_SESSION_HISTORY_through-971.md), [965 archive](NEXT_SESSION_HISTORY_through-965.md), [959 archive](NEXT_SESSION_HISTORY_through-959.md).
 
 ## Resume the current batch
+## Candidate 988 — compact direct-answer leading and exact numeric emphasis.
+
+981 live 320/root32 Mimosa419px (247px wide, 26px type, 40.3px line height), normal117px. Single native action preserves every label word; readable 1.35 leading, unchanged type/44px target, no fixed height. Actual after pending; RED3→GREEN3; final15/15 each zone.
 
 ## Candidate 987 — preserve exact verified 981 development archive
 

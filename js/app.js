@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 987;
+const APP_REVISION = 988;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -8293,6 +8293,31 @@ function exactStrengthQuestionLabel(entry){
   }
   return prefix+' · read scoped reference';
 }
+// Keep the entire answer in a single native action, including every
+// qualifier. Emphasize only values already displayed by the exact answer.
+function renderDirectAnswer(button,label,compact,values=[]){
+  const selected=[...new Set(values.filter(value=>typeof value==='string'&&value&&label.includes(value)))].sort((a,b)=>b.length-a.length);
+  const signature=JSON.stringify([label,selected]);
+  if(!compact){
+    button.classList.remove('direct-answer');
+    delete button.dataset.answerLayout;
+    if(button.textContent!==label||button.firstElementChild)button.textContent=label;
+    return;
+  }
+  button.classList.add('direct-answer');
+  if(button.dataset.answerLayout===signature&&button.firstElementChild?.classList.contains('direct-answer-copy'))return;
+  button.dataset.answerLayout=signature;
+  const copy=document.createElement('span');copy.className='direct-answer-copy';
+  let offset=0;
+  while(offset<label.length){
+    let next=-1,match='';
+    for(const value of selected){const i=label.indexOf(value,offset);if(i>=0&&(next<0||i<next)){next=i;match=value;}}
+    if(next<0){copy.append(document.createTextNode(label.slice(offset)));break;}
+    if(next>offset)copy.append(document.createTextNode(label.slice(offset,next)));
+    const emphasis=document.createElement('strong');emphasis.className='direct-answer-value';emphasis.textContent=match;copy.append(emphasis);offset=next+match.length;
+  }
+  button.replaceChildren(copy);
+}
 function renderDrinkQuestion(){
   const button=document.querySelector('#drinkQuestionJump'),notice=document.querySelector('#drinkQuestionFilterNotice'),clear=document.querySelector('#drinkQuestionFilterRecovery'),{target,excluded,recovery}=classifyDrinkQuestion();
   if(!recovery&&clear===document.activeElement)elements.resultCount.focus({preventScroll:true});
@@ -8306,8 +8331,11 @@ function renderDrinkQuestion(){
   if(target){
     const facts={identity:'Recorded identity',origin:'Recorded origin',producer:'Recorded producer'};
     const label=target.mode==='price'?exactPriceQuestionLabel(target.entry):target.mode==='strength'?exactStrengthQuestionLabel(target.entry):target.mode==='tasting'?exactTastingQuestionLabel(target.entry):target.mode==='recorded'?exactIngredientQuestionLabel(target.entry):Object.hasOwn(facts,target.mode)?facts[target.mode]+' · '+target.entry.name+' · read profile reference':target.mode==='pairing-check'?exactPairingCheckLabel(target):target.mode==='compare'?'Compare '+target.entry.name+' and '+target.second.name+' · keep drink filters':'Original training build · '+target.entry.name+' · confirm current recipe';
-    if(button.textContent!==label)button.textContent=label;
-  }
+    const compact=['price','strength','tasting','recorded','pairing-check'].includes(target.mode);
+    const rates=target.mode==='price'?getPublishedRegularDrinkPriceRates(target.entry,state.menuSection):[];
+    const values=rates.length===1?[rates[0].rate]:target.mode==='strength'&&strengthScopeLabel(target.entry.strength)==='Reference ABV'&&Number.isFinite(target.entry.strength?.abv)?[formatStrength(target.entry.strength)]:[];
+    renderDirectAnswer(button,label,compact,values);
+  }else renderDirectAnswer(button,'',false);
 }
 function resolveNamedPairingQuestion(query){
   const intent=pairingQuestionIntent(query);if(!intent)return null;
@@ -8647,8 +8675,10 @@ function renderFoodProgramQueryJump(){
       target.kind==='budget'?(target.reuse?'Return to regular food price lookup ↑':'Open regular food price search ('+count+standalone+')'):
       target.kind==='day-food'?(target.reuse?'Return to recorded '+target.day+' · '+label+' lookup ↑':'Recorded '+target.day+' · '+label+' menu ('+count+standalone+') · confirm current service'):
       (target.reuse?'Return to '+label+' food lookup ↑':'Browse '+label+' food menu ('+count+')');
-    if(button.textContent!==text)button.textContent=text;
-  }
+    const compact=!target.reuse&&['dish-price','dish-detail'].includes(target.kind);
+    const rates=compact&&target.kind==='dish-price'?getPublishedRegularDishRates(exactDish):[];
+    renderDirectAnswer(button,text,compact,rates.length<=2?rates.map(row=>row.rate):[]);
+  }else renderDirectAnswer(button,'',false);
 }
 // Only an explicit same-page visit from one exact source note establishes
 // a return. No new URL, history state, or persistence is created.
