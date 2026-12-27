@@ -58,11 +58,12 @@ Verified 1092: [full recovery](NEXT_SESSION_HISTORY_through-1092.md).
 
 Verified [1117](NEXT_SESSION_HISTORY_through-1117.md) · [1122](NEXT_SESSION_HISTORY_through-1122.md).
 
-## Verified 1127 (PR294)
-2,189 tests per zone, 405 exact paths; Chrome proof reveal/reload/return, manually selected shared dish and generic one-sided fallback verified. Direct proof study retrieval issue documented in metrics; prompting 1134. [Exact archive](NEXT_SESSION_HISTORY_through-1127.md).
+Verified [1127 (PR294)](NEXT_SESSION_HISTORY_through-1127.md): 2,189 tests/zone; 405 paths; proof and shared-dish recovery; direct action issue prompted 1134.
 
 ## Verified 1133 (PR295)
 Main 5ef2befbc6e8d1d2a10dda295c4ff9286f081354; 2,212 tests/zone, 411 exact paths; Chrome historical wording, reversed proof/price/stage and original component reload/return. [Exact archive](NEXT_SESSION_HISTORY_through-1133.md).
+
+## Candidate 1143 — partial tasting, producer and origin questions explicitly select a listed source, preserving original scope and Back.
 
 ## Candidate 1142 — explicit exact-name recovery for recorded price, ABV and proof; no historical numeric answer.
 
@@ -92,17 +93,17 @@ Candidate 1122 · Candidate 1121 · Candidate 1120 · Candidate 1119 · Candidat
 
 **Published 1108–1112** · Candidate 1112 · Candidate 1111 · Candidate 1110 · Candidate 1109 · Candidate 1108
 
-[Exact 1112 recovery archive](NEXT_SESSION_HISTORY_through-1112.md); [menu source ledger](audits/whiskey-menu-availability-2026-12-27.json). 33 exact dated qualifiers, seven unresolved. Named price, ABV/proof study, no unit conversions, hidden answers, lazy roster.
+[1112 source ledger](audits/whiskey-menu-availability-2026-12-27.json): 33 dated qualifiers, seven unresolved. Exact history linked above.
 
 **Published 1103–1107** · Candidate 1107 · Candidate 1106 · Candidate 1105 · Candidate 1104 · Candidate 1103
 
-Full exact notes in [1107 recovery archive](NEXT_SESSION_HISTORY_through-1107.md).
+Exact 1107 archive linked above.
 
 **Published 1093–1102** · Candidate 1102 · Candidate 1101 · Candidate 1100 · Candidate 1099 · Candidate 1098 · Candidate 1097 · Candidate 1096 · Candidate 1095 · Candidate 1094 · Candidate 1093
 
-Full exact notes in [1102 recovery archive](NEXT_SESSION_HISTORY_through-1102.md).
+Exact 1102 archive linked above.
 
-[Exact verified history](NEXT_SESSION_HISTORY_through-1082.md).
+Exact 1082 archive linked above.
 
 ## Published candidate index — exact records in [1087 archive](NEXT_SESSION_HISTORY_through-1087.md) and earlier linked archives.
 Candidate 1087 · Candidate 1086 · Candidate 1085 · Candidate 1084 · Candidate 1083 · Candidate 1082 · Candidate 1081 · Candidate 1080 · Candidate 1079 · Candidate 1078 · Candidate 1077 · Candidate 1076 · Candidate 1075 · Candidate 1074 · Candidate 1073 · Candidate 1072 · Candidate 1071 · Candidate 1070 · Candidate 1069 · Candidate 1068 · Candidate 1067 · Candidate 1066 · Candidate 1065 · Candidate 1064 · Candidate 1063 · Candidate 1062 · Candidate 1061 · Candidate 1060 · Candidate 1059 · Candidate 1058 · Candidate 1057
@@ -181,7 +182,7 @@ Candidate 916 · Candidate 915 · Candidate 914 · Candidate 913 · Candidate 91
 
 - Full review coverage remains 359 distinct / 360 stored beverage profiles including all 265 spirits; 67 listed / 70 stored dishes and 838 editorial pairing suggestions, 65 listed dishes with reviewed non-alcoholic suggestions. Supplemental 301 exact source references. These counts are carried forward from the unchanged catalog.
 - Preserve canonical IDs, source dates, exact original training and duplicate synchronization, local saved data, source provenance and GitHub Pages offline behavior. No venue bottle claims, invented rates, allergens or flight contents.
-- Historical verified 813 (`b6d3ec124cc991adae1304fdae677902e1fe982b`) recorded 296 independent samples; its exact archive and all preceding archive links remain intact. The subsequent history through verified source 899 is preserved in the latest exact archive.
+- Verified 813 (`b6d3ec124cc991adae1304fdae677902e1fe982b`): 296 independent samples; exact archived history retained through 899 and later.
 - Continue practical service workflows and focused usability/reliability assessment; no redundant features or invented evidence. Check latest PR and both CI jobs, verify actual Pages bytes, and report only meaningful verified results.
 
 Exact historical snapshots: [Through 499](NEXT_SESSION_HISTORY_through-499.md) · [Through 635](NEXT_SESSION_HISTORY_through-635.md) · [Through 710](NEXT_SESSION_HISTORY_through-710.md) · [Through 813](NEXT_SESSION_HISTORY_through-813.md) · [Through 899](NEXT_SESSION_HISTORY_through-899.md).

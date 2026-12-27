@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1142;
+const APP_REVISION = 1143;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -9261,15 +9261,26 @@ function namedStrengthQuestionIntent(query){
   const words=proof||/^(?:how strong is|(?:(?:what is|whats) the )?abv of) (.+)$/.exec(text)?.[1]||'';
   return words?{words,unit:proof?'proof':''}:null;
 }
+function namedTastingQuestionSubject(query){
+  const match=/^(?:what does (.+) taste like|tasting notes for (.+))$/.exec(normalizeText(query));return match?.[1]||match?.[2]||'';
+}
+function namedOriginQuestionSubject(query){return /^where is (.+) from$/.exec(normalizeText(query))?.[1]||'';}
+function namedProducerQuestionSubject(query){return /^who makes (.+)$/.exec(normalizeText(query))?.[1]||'';}
 // Preserve the existing precise question grammar and unit. Choices never
 // substitute another question type or imply an answer.
 function namedDrinkChoiceIntent(query){
   const availability=namedAvailabilityQuestionSubject(query);
   if(availability)return {words:availability,historical:true,label:'no stock answer is established.',question:name=>'Is '+name+(explicitLimitedAvailabilityQuestion(query)?' limited?':' available?')};
   const strength=namedStrengthQuestionIntent(query);
-  if(strength)return {words:strength.words,historical:false,needsStrength:true,label:'recorded reference strength only.',question:name=>(strength.unit?'What proof is ':'How strong is ')+name+'?'};
+  if(strength)return {words:strength.words,historical:false,eligible:entry=>Boolean(formatStrength(entry.strength)||entry.strength?.note),label:'recorded reference strength only.',question:name=>(strength.unit?'What proof is ':'How strong is ')+name+'?'};
   const price=namedPriceQuestionSubject(query);
   if(price&&!exactListedDishName(price))return {words:price,historical:false,label:'recorded price only; confirm current price.',question:name=>'How much is '+name+'?'};
+  const tasting=namedTastingQuestionSubject(query);
+  if(tasting)return {words:tasting,historical:false,eligible:entry=>tastingSummary(entry).notes.length>0,label:'scoped tasting reference or recipe expectation.',question:name=>'Tasting notes for '+name};
+  const origin=namedOriginQuestionSubject(query);
+  if(origin)return {words:origin,historical:false,eligible:entry=>Boolean(entry.origin?.display),label:'recorded origin reference.',question:name=>'Where is '+name+' from?'};
+  const producer=namedProducerQuestionSubject(query);
+  if(producer)return {words:producer,historical:false,eligible:entry=>Boolean(entry.producer),label:'recorded producer reference.',question:name=>'Who makes '+name+'?'};
   return null;
 }
 function exactListedDrinkName(name){
@@ -9393,14 +9404,13 @@ function exactDrinkQuestion(){
   const pair=exactNamedDrinkComparison(state.query);
   if(pair)return pair;
   const build=/^original (?:training )?build for (.+)$/.exec(normalizeText(state.query))?.[1]||'';
-  const taste=/^(?:what does (.+) taste like|tasting notes for (.+))$/.exec(normalizeText(state.query));
+  const taste=namedTastingQuestionSubject(state.query);
   const strengthIntent=namedStrengthQuestionIntent(state.query),proof=strengthIntent?.unit==='proof',strength=strengthIntent?.words||'';
   const price=namedPriceQuestionSubject(state.query),availability=namedAvailabilityQuestionSubject(state.query);
   const detail=dishDetailQuestionSubject(state.query),text=normalizeText(state.query);
-  const origin=/^where is (.+) from$/.exec(text)?.[1]||'';
-  const producer=/^who makes (.+)$/.exec(text)?.[1]||'';
+  const origin=namedOriginQuestionSubject(state.query),producer=namedProducerQuestionSubject(state.query);
   const identity=/^what (?:is|kind of drink is) (.+)$/.exec(text)?.[1]||'';
-  const name=build||taste?.[1]||taste?.[2]||strength||price||availability||detail||origin||producer||identity;
+  const name=build||taste||strength||price||availability||detail||origin||producer||identity;
   const entry=availability?resolveExactAvailabilityDrink(state.entries,name):exactListedDrinkName(name);
   if(!entry)return null;
   const mode=build?'training':taste?'tasting':strength?'strength':price?'price':availability?'availability':detail?'recorded':origin?'origin':producer?'producer':'identity';
@@ -9881,8 +9891,8 @@ function availabilityNameChoices(){
   const resolve=intent.historical?resolveExactAvailabilityDrink:resolveExactListedDrink;
   if(resolve(state.entries,words)||state.entries.some(entry=>[entry.family,entry.category].some(value=>normalizeText(value)===words)))return [];
   const matches=state.entries.filter(entry=>!entry.duplicateOf&&(entry.menu?.status==='listed'||intent.historical&&entry.menu?.status==='not-found')&&
-    (!intent.needsStrength||formatStrength(entry.strength)||entry.strength?.note)&&
-    [entry.name,...(entry.aliases||[])].some(name=>(' '+normalizeText(name)+' ').includes(' '+words+' '))&&resolve(state.entries,normalizeText(entry.name))?.id===entry.id);
+    [entry.name,...(entry.aliases||[])].some(name=>(' '+normalizeText(name)+' ').includes(' '+words+' '))&&resolve(state.entries,normalizeText(entry.name))?.id===entry.id&&
+    (!intent.eligible||intent.eligible(entry)));
   if(!matches.length||matches.length>8)return [];
   return filterCatalog(matches,{...state,query:''}).sort((a,b)=>a.name.localeCompare(b.name));
 }
