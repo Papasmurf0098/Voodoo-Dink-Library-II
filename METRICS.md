@@ -92,6 +92,5 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 
 1175: 2,342/zone,454 paths; six simulated flows; exact geometry in 1183 archive. [Archive](METRICS_HISTORY_through-1175.md).
 
-1192 synthetic: Whiskey 21+123; initial12, Four Ros 1+2; 10 local input operations 5–14ms jsdom (not phone).
-
-1183: 2,366/zone,460 paths (459 exact + one transient503 retry exact). Live 320×568/root32: wording second scope391→347px, Return49→93/97; pairing347→260px, choices1/2→2/2 visible, both center-hit h97; Return now75/97 visible. Zero measured overflow/short targets. Six flows: $3 scoped regular, 17 proof points, manual8.5 ABV points/17 proof, manual $3, general one/two short names incl two Returns. Physical device unverified. [Archive](METRICS_HISTORY_through-1183.md).
+1183: 2,366/zone,460 paths; [Archive](METRICS_HISTORY_through-1183.md).
+1194: 2,395/zone,466 paths. Live320×568/root32: Wine 3+5, 4,359px between dish headings, 130px summary center-hit; beer 1+2 $7 each, exact source/Return; Whiskey21+123, initial6+6, more6+12, Four Ros1+2, exact Return/clear. Clear field partially clipped38/70px; source Return97px below viewport on jump. No short targets/overflow. Physical device unverified. [Archive](METRICS_HISTORY_through-1194.md).

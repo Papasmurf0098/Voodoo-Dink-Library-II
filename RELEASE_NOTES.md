@@ -62,27 +62,9 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1183:** 2,366 tests per zone, 460 exact paths; scope labels shorter at doubled text and six live comparison flows. [PR302](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/302) · [Exact archive](RELEASE_NOTES_HISTORY_through-1183.md).
 
-**Candidate 1194:** Explain scoped separate options in existing guide; archive verified history.
-
-**Candidate 1193:** Separate options show scoped palate/vintage references.
-
-**Candidate 1192:** v31 search/more/budget QA.
-
-**Candidate 1191:** Budget-source Return.
-
-**Candidate 1190:** Local separate name search.
-
-**Candidate 1189:** Separate pagination.
-
-**Candidate 1188:** Scoped budget-to-source cue.
-
-**Candidate 1187:** Separate-option layout QA.
-
-**Candidate 1186:** Focus separate options.
-
-**Candidate 1185:** Scoped separate choices.
-
-**Candidate 1184:** Manual price scope.
+**Verified 1194:** 2,395/zone,466 exact paths. [PR303](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/303) · [Archive](RELEASE_NOTES_HISTORY_through-1194.md).
+**Candidate 1195–1196:** Reciprocal jumps for large and three-card separate groups; Clear centers search.
+Candidate 1194, Candidate 1193, Candidate 1192, Candidate 1191, Candidate 1190, Candidate 1189, Candidate 1188, Candidate 1187, Candidate 1186, Candidate 1185, Candidate 1184 · exact archive above.
 
 Verified Candidate 1183, Candidate 1182, Candidate 1181, Candidate 1180, Candidate 1179, Candidate 1178, Candidate 1177, Candidate 1176 · [full release](RELEASE_NOTES_HISTORY_through-1183.md).
 
