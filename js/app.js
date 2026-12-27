@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 926;
+const APP_REVISION = 927;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -1482,7 +1482,9 @@ function handleClick(event) {
     }else if(actionTarget!==document.querySelector('#programReferenceOpen'))return;
     if(!Object.hasOwn(PROGRAM_REFERENCE_CHOICES,query)||!getDailyDrinkSpecialRows(query).length)return;
     checkpointCollectionPosition();
-    if(query!==state.query){
+    // Equivalent aliases already show the exact same source rows. Focus the
+    // existing chart without rewriting the search or making a redundant Back.
+    if(drinkProgramStudyScope(query)!==drinkProgramStudyScope(state.query)){
       const originRoute=location.pathname+location.search;state.query=query;state.visible=PAGE_STEP;
       const targetRoute=routeUrl(location.pathname,state);
       syncUrl({push:true,depth:0,programSearchReturn:{originRoute,targetRoute,kind:'chooser'}});

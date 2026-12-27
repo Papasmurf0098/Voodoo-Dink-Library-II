@@ -14,6 +14,10 @@ Earlier exact verified 906 and 899 details are preserved in [916 recovery archiv
 
 ## Resume the current batch
 
+## Candidate 927 — exact equivalent program opens focus only
+
+Selecting the canonical chooser option when an equivalent alias already displays the same chart no longer rewrites the query or creates redundant history. Existing marker retained if present; different program still pushes and restores the previous words. RED1→GREEN1; affected14/14 each zone.
+
 ## Candidate 926 — in-app return to prior drink search
 
 Source program chooser, venue-day and food-first chart detours now offer Restore previous drink search without relying on browser chrome. Exact query-only local history marker; checks same-origin canonical route, original filters and current target. Hidden on direct URL, filter/word changes, pending search and active study; pause restores. Food-origin retains local menu words/subgroup and focuses service; chooser-origin focuses Refine. RED3→GREEN3 plus two scope tests; affected20/20 both zones.

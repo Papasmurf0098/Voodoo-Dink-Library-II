@@ -29,3 +29,5 @@ Exact verified documentation through 916: [Through 916](RELEASE_NOTES_HISTORY_th
 - Candidate 925: canonical named source chart heading and row count, alias-safe.
 
 - Candidate 926: in-app return to previous drink search for explicit program detours; no shared URL marker or automatic navigation.
+
+- Candidate 927: equivalent program chooser action focuses the existing chart without duplicate navigation.
