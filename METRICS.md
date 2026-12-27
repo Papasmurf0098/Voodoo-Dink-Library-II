@@ -93,4 +93,5 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 1175: 2,342/zone,454 paths; six simulated flows; exact geometry in 1183 archive. [Archive](METRICS_HISTORY_through-1175.md).
 
 1183: 2,366/zone,460 paths; [Archive](METRICS_HISTORY_through-1183.md).
-1194: 2,395/zone,466 paths. Live320×568/root32: Wine 3+5, 4,359px between dish headings, 130px summary center-hit; beer 1+2 $7 each, exact source/Return; Whiskey21+123, initial6+6, more6+12, Four Ros1+2, exact Return/clear. Clear field partially clipped38/70px; source Return97px below viewport on jump. No short targets/overflow. Physical device unverified. [Archive](METRICS_HISTORY_through-1194.md).
+1194: 2,395/zone,466 paths; [Archive](METRICS_HISTORY_through-1194.md).
+1200: 2,406/zone,472 paths. 320×568/root32: Wine3+5 gap4360px, exact heading jumps/Return center-hit 103px; jump190px. Beer $7 exact source Return0→97/97px, center-hit; cue217px. Whiskey21+123,6+12 then Four Ros1+2, exact profile Return, Clear38/70→70/70px. No measured overflow/short targets. Physical phone unverified. [Archive](METRICS_HISTORY_through-1200.md).
