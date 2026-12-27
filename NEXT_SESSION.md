@@ -11,6 +11,10 @@ Earlier verified 924, 916 and 906 full evidence is preserved in the exact [929 r
 
 ## Resume the current batch
 
+## Candidate 938 — count additional reviewed pairings when food words leave real drink results
+
+For an exact selected dish in an exact food program, a positive drink search result with strictly larger clear-food-only prospective count offers one explicit action. Actual catalog fixture You Pick 2 + Fried Oyster Po’ Boy + Wine 1→2, You Pick 2 + Wings all families 3→12, all other filters unchanged; existing zero-results and global food menu shortcuts unchanged. Tampered counts, pending search, private collection, active study and absent selected dish rejected; pause restores. Measured synthetic catalog counts, no recommendation or new data. RED2→GREEN2, related12/12 both zones, final guard/archives17/17 both.
+
 ## Candidate 937 — return from local food lookup to its exact originating dish note
 
 Explicit same-page note detour enables one focus-only Back to dish · special-note action. Reopens exact selected source disclosure if closed; preserves lookup local words, service, current dish, global route and history length. No new storage or URL marker; altered route/query, changed/closed local scope invalidate rather than resurrect. Practice hides and pause restores when unchanged; existing typed global-search return takes priority and no duplicate control. RED2→GREEN2, related7/7 both, final note and archive17/17 per zone. No catalog change.

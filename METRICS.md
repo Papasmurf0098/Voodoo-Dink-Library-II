@@ -41,3 +41,5 @@ Exact verified documentation through 916: [Through 916](METRICS_HISTORY_through-
 - Candidate 934 synthetic exact Raw Oysters + Wine fixture: 0 drink profiles with Happy Hour oysters words; clear-food-only action advertises and yields exactly 3 reviewed pairings, preserving selected dish and family. Not a real-world outcome.
 
 Exact verified documentation through 929: [Through 929](METRICS_HISTORY_through-929.md). [Manifest](audits/docs-archive-through-929.json).
+
+- Candidate 938 synthetic catalog fixtures: exact You Pick 2 + Fried Oyster Po’ Boy + Wine 1→2 reviewed profiles; exact You Pick 2 + Wings all families 3→12 with only food phrase cleared. No data or real-world behavior claim.
