@@ -10,7 +10,7 @@ Verified revision 1051: [PR279](https://github.com/Papasmurf0098/Voodoo-Dink-Lib
 
 - **Search:** names, prices, flavors, proof and exact questions (“How much does Gumbo Ya Ya cost?”, “Which cocktails contain lemon and orgeat?”). Small results preview names; zero two-group results offer separate counted groups and Back. Exact quoted words, separate primary/independent tasting and training. Jump to example topics; explicitly clear/restore one or two conflicting public filters. No allergen clearance.
 - **Refine:** family/category, dish, flavor, strength evidence, menu status/section, corpus (all, recorded ingredients, training, primary/independent tasting). Seven dated program/weekday shortcuts accept exact spoken cost questions; no eligibility/service proof. Regular prices keep units, promotions separate.
-- **Profiles:** documented palate/expectation, pairings, strength/caveats; full stages/sources. Direct price jump. Saved label-check: blank checklist, not stock/proof confirmation.
+- **Profiles:** documented palate/expectation, pairings, strength/caveats; full stages/sources. Direct price jump. Saved label-check: blank checklist, not stock/proof.
 - **Food:** recorded components, service, regular rates/portions and dated specials. Named component examples highlight menu wording or distinct drink notes/original training; no absence/allergen inference. Kids/sides/ordering/allergen guides: sources only. One/two dishes offer shared/separate pairings and reasons. “Which beers under $8 pair with Frenchmen Fried Oysters?” keeps exact regular placements; clear/restore budget explicitly. Tiny results preview exact names/rates.
 - **Compare:** identity, palate, strength, recipe/price placements, training/evidence. Highlighted outcomes keep qualifiers. Higher/lower ABV/proof lands on source; general comparison keeps overview. Cheaper/more expensive compares same regular placements only; no different units, venue bottle or serving-size claim.
 - **Study:** optional ten-card source-specific tasting, builds, ingredients, techniques, styles, food, price/strength. Pause/resume; no streaks/timers or silent checkpoint migration.
@@ -19,7 +19,7 @@ Verified revision 1051: [PR279](https://github.com/Papasmurf0098/Voodoo-Dink-Lib
 
 ## Data, privacy and offline use
 
-No accounts, keys, runtime packages, telemetry or fees. Saved data stays on-device; Restore merges, retains unavailable IDs. Shared links public only. Blocked/unreadable storage never erased. Preserve `nightcap:v2:*` and backups.
+No accounts/keys/packages/telemetry/fees. Saved on-device; Restore merges unavailable IDs; shared links public. Blocked/unreadable storage never erased. Preserve `nightcap:v2:*` and backups.
 
 Pinned bytes verified; optional menu loads later. Check offline files for cache/repair. Verified core/menu enables manual 25-PDF pack (14 MB maximum, stop/retry/readback) or individual saves. Close tabs and reopen on update/mismatch. Bump APP_REVISION then regenerate hashes. Storage evictable; physical phone/touch/VoiceOver/disconnection unverified.
 
@@ -41,7 +41,7 @@ git diff --check
 cmp data/drinks.json drinks.json
 ```
 
-No build step. CI checks Node22/America/New_York and Node24/UTC on PR/push, asserts zones. Verify exact tested tree, merge after CI, independently confirm Pages and live bytes. [Responsive QA fixture](tests/browser/layout.html): desktop CSS widths320/390/768 and heights568/720/844, label-covered effective targets. Not physical-device/user behavior.
+No build step. CI checks Node22/America/New_York and Node24/UTC on PR/push, asserts zones. Verify exact tested tree, merge after CI, independently confirm Pages and live bytes. [Responsive QA fixture](tests/browser/layout.html): desktop CSS widths320/390/768 and heights568/720/844, label-covered effective targets, fixed modal chrome bounds/hit checks. Not physical-device/user behavior.
 
 Core files:
 

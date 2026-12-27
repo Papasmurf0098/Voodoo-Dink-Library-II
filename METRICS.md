@@ -1,6 +1,6 @@
 # Voodoo Drink Library · verified scorecard
 
-Earlier metrics: [exact verified snapshot](METRICS_HISTORY_through-916.md).
+Earlier: [916 snapshot](METRICS_HISTORY_through-916.md).
 
 | Metric | Verified result / measurement type |
 |---|---|
@@ -17,7 +17,7 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 
 
 
-Earlier layout details: [1012 metrics archive](METRICS_HISTORY_through-1012.md), [929 metrics archive](METRICS_HISTORY_through-929.md).
+[1012 metrics](METRICS_HISTORY_through-1012.md), [929 metrics](METRICS_HISTORY_through-929.md).
 
 [Archive 916](METRICS_HISTORY_through-916.md). [Archive manifest](audits/docs-archive-through-916.json).
 

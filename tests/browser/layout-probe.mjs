@@ -96,6 +96,29 @@ const CONTAINERS=[
   '.profile-scroll','.profile-hero','.profile-grid','.profile-facts',
   '.service-brief','.service-secondary-pairing','.palate-exploration','.palate-exploration__choices','.comparison-panel','.compare-columns','.training-build-grid',
 ];
+// A valid horizontal measurement does not prove the fixed modal toolbar
+// is reachable: programmatic scrollIntoView can scroll an overflow:hidden
+// ancestor vertically. Measure only fixed chrome geometry and hit status.
+function measureProfileChrome(doc,win){
+  const layer=doc.querySelector('#profileLayer.is-open');
+  if(!layer)return null;
+  const panel=layer.querySelector('.profile-panel'),toolbar=layer.querySelector('.profile-toolbar'),
+    close=toolbar?.querySelector('[data-action="close-profile"]'),reader=layer.querySelector('.profile-scroll');
+  if(!panel||!toolbar||!close||!reader)return {issue:true,missingChrome:true};
+  const p=panel.getBoundingClientRect(),t=toolbar.getBoundingClientRect(),c=close.getBoundingClientRect();
+  const inside=(r,outer)=>r.width>0&&r.height>0&&r.left>=Math.max(0,outer.left)-1&&r.right<=Math.min(win.innerWidth,outer.right)+1&&
+    r.top>=Math.max(0,outer.top)-1&&r.bottom<=Math.min(win.innerHeight,outer.bottom)+1;
+  const toolbarFullyVisible=inside(t,p),closeFullyVisible=inside(c,t);
+  let closeCenterHit=null;
+  if(closeFullyVisible&&typeof doc.elementFromPoint==='function'){
+    const hit=doc.elementFromPoint(c.left+c.width/2,c.top+c.height/2);
+    closeCenterHit=hit===close||close.contains(hit);
+  }
+  return {outerScrollTop:Math.round(panel.scrollTop),readerScrollTop:Math.round(reader.scrollTop),
+    panelTop:Math.round(p.top),panelBottom:Math.round(p.bottom),toolbarTop:Math.round(t.top),toolbarBottom:Math.round(t.bottom),
+    closeTop:Math.round(c.top),closeBottom:Math.round(c.bottom),toolbarFullyVisible,closeFullyVisible,closeCenterHit,
+    issue:Math.abs(panel.scrollTop)>1||!toolbarFullyVisible||!closeFullyVisible||closeCenterHit===false};
+}
 export function measureLayout(frame){
   const doc=frame.contentDocument,win=frame.contentWindow;
   if(!doc?.querySelector('#catalogDeck')||!win)return {ready:false};
@@ -164,7 +187,7 @@ export function measureLayout(frame){
   };
   const studyExampleMetrics=exampleGroup?{...dimensions(exampleGroup),gridColumns:win.getComputedStyle(exampleGroup).gridTemplateColumns,
     children:[...exampleGroup.children].filter(visible).map(child=>({kind:child.tagName,...dimensions(child)}))}:null;
-  return {ready:true,viewport,viewportHeight:win.innerHeight,documentWidth,titleMetrics,readerHeight,rootFontSize:win.getComputedStyle(doc.documentElement).fontSize,readingMetrics,studyExampleMetrics,documentScrollWidth:doc.documentElement.scrollWidth,
+  return {ready:true,viewport,viewportHeight:win.innerHeight,documentWidth,titleMetrics,readerHeight,profileChromeMetrics:measureProfileChrome(doc,win),rootFontSize:win.getComputedStyle(doc.documentElement).fontSize,readingMetrics,studyExampleMetrics,documentScrollWidth:doc.documentElement.scrollWidth,
     bodyScrollWidth:doc.body.scrollWidth,containerCount:boxes.length,issues:boxes.filter(x=>x.issue),
     shortControlCount:shortControls.length,shortControls:shortControls.slice(0,15),
     labelCoveredControlCount:labelCoveredControls.length,labelCoveredControls:labelCoveredControls.slice(0,15),

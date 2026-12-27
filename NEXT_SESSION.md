@@ -43,6 +43,10 @@ Earlier: [1051 archive](NEXT_SESSION_HISTORY_through-1051.md), [1046 archive](NE
 
 ## Resume the current batch
 
+## Candidate 1059 — measure fixed profile chrome.
+
+Fixture v18 measures modal/reader scroll, toolbar/close bounds and hit; vertical defect apart from horizontal overflow. Geometry only. RED1→GREEN1.
+
 ## Candidate 1058 — keep modal toolbar in viewport.
 
 Live1051 price source panel116/reader3025, toolbar top−83/close−70. Clip shell; reset scroll fallback, preserve reader. Remeasure live. RED2→GREEN2.
@@ -61,15 +65,15 @@ Separate drink notes/original lines, training-only opens original, conflicts/no 
 
 ## Candidate 1054 — exact recorded dish component check.
 
-Exact dish phrase mention, not inclusion/absence; optional wording/date/scope, no recipe/allergen clearance. Filters/detail retained, term updates, wait for menu. RED3→GREEN3.
+Dish wording mention only, retain optional/date/scope; no absence/allergen clearance, exact filters/detail/menu wait. RED3→GREEN3.
 
 ## Candidate 1053 — example-topic jump.
 
-Actual Chrome1046 320×568/root32: guide4125px, Drink heading1701px down. Topic jumps focus/scroll without query/filter change; close returns summary. RED3→GREEN3, original guard retained. Recheck live.
+Chrome1046 320×568/root32 guide4125px, Drink heading1701px; topic jump/focus, close summary, filters unchanged. RED3→GREEN3.
 
 ## Candidate 1052 — rectangular direct-answer card and outcome emphasis.
 
-Chrome1046 320×568/root32 ABV answer542.4×263px, pill border crossed text corners; zero overflow/effective undersize. Rectangular12px and explicit outcome emphasis; text/type/targets retained. RED2→GREEN2; remeasure.
+Chrome1046 narrow/root32 ABV542×263, pill crossed text; zero overflow/undersize. Rectangular12px, outcome emphasis, unchanged type/targets. RED2→GREEN2.
 
 ## Published 1047–1051
 
