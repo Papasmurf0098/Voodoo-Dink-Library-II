@@ -2,6 +2,10 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 818:** Explicit special lookup with no verified rate retains the exact dated note and distinguishes ordinary components with the same one-tap restore. No inferred price, portion or ingredient transfers. Synthetic changed-source burger regression.
+
+**Candidate 817:** Exact dated source note (Dec25) is distinct from rate audit (Dec26). Changed, duplicate, missing, blank or undated notes suppress only their old special rate; previously reviewed regular and separate program rates remain. Combo price requires audited choice ID and exact note rather than any same-URL record. Three direct RED→GREEN tests and 33 affected New York tests.
+
 **Candidate 816:** Exact complementary choice table grouping and combo price now use the same dated group guard as the dish lookup. Changed or missing role evidence removes only the special grouping and rate, leaving ordinary reviewed pairing suggestions and choices. UTC14/14 and NY24/24 focused/affected.
 
 **Candidate 815:** Reuse one ephemeral normalized query for prospective dish-service counts rather than 13 independent repeated normalizations. Exact ordered IDs across 700+ actual/synthetic query-service intersections and all 42 price traces retained. Pure synthetic catalog median4.964→1.685ms (repeat4.474→1.629), mixed local-input timings; no measured phone speed claim.

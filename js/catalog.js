@@ -959,6 +959,15 @@ export function getPublishedRegularDishRates(dish){
 
 // Exact current HTML Happy Hour headings and named options. Keep prices
 // separate from ordinary dish records, especially portions and Rockefeller.
+// The service-note audit (Dec 25) and the rate audit (Dec 26) are
+// separate. A changed or ambiguous note must be reviewed again before
+// reusing an old rate, even when the page URL is unchanged.
+const DISH_PRICE_NOTE_CHECKED_AT='2026-12-25';
+function auditedDishPriceNote(dish,label,sourceUrl){
+  const notes=(dish?.serviceEvidence||[]).filter(note=>note.label===label);
+  const note=notes.length===1?notes[0]:null;
+  return note?.sourceUrl===sourceUrl&&note.checkedAt===DISH_PRICE_NOTE_CHECKED_AT&&note.detail?.trim()?note:null;
+}
 const STANDARD_HAPPY_HOUR_BITE_RATE=HAPPY_HOUR_RATE_REFERENCE.rows.find(([label])=>label==='Standard bar bites')[1];
 const DISH_HAPPY_HOUR_RATES=Object.freeze({
   biscuits:['program:happy-hour-bar-bites',STANDARD_HAPPY_HOUR_BITE_RATE,'Portion not restated.'],
@@ -981,7 +990,7 @@ export function getPublishedDishHappyHourRate(dish,section){
   if(section!=='program:happy-hour'&&section!==group)return null;
   const r=HAPPY_HOUR_RATE_REFERENCE;
   const label=DISH_PROGRAMS[group].notes[0];
-  if(!dish.serviceEvidence?.some(note=>note.label===label&&note.sourceUrl===r.sourceUrl))return null;
+  if(!auditedDishPriceNote(dish,label,r.sourceUrl))return null;
   return {label,rate,detail,checkedAt:r.checkedAt,sourceUrl:r.sourceUrl,noteSourceUrl:r.sourceUrl,window:r.window,program:"Happy Hour",programId:"happy-hour",scope:"bar only"};
 }
 
@@ -1007,7 +1016,7 @@ export function getPublishedDishDailyRate(dish,section) {
   if(section!==group)return null;
   const sourceUrl='https://voodoobayou.com/menu/';
   const noteSourceUrl=dish.id==='thursday-prime-rib'?PRIME_RIB_NOTE_SOURCE:sourceUrl;
-  if(!dish.serviceEvidence?.some(n=>n.label===label&&n.sourceUrl===noteSourceUrl))return null;
+  if(!auditedDishPriceNote(dish,label,noteSourceUrl))return null;
   if(dish.id==='thursday-prime-rib'&&dish.sourceUrl!==sourceUrl)return null;
   return {label,rate,detail,checkedAt:DAILY_DISH_RATE_CHECKED_AT,sourceUrl,noteSourceUrl,
     program:DISH_PROGRAMS[group].label,programId:group,scope:'dine-in only',groupOnly:label==='Fat Tuesday po’ boy special'};
@@ -1037,7 +1046,7 @@ export function getPublishedDishLookupRate(dish,query='',service=''){
   const rate=getPublishedDishHappyHourRate(dish,program)||getPublishedDishDailyRate(dish,program);
   if(!rate)return null;
   const note=programDishNote(dish,program,query);
-  return note?.label===rate.label&&note.sourceUrl===rate.noteSourceUrl?rate:null;
+  return note&&note===auditedDishPriceNote(dish,rate.label,rate.noteSourceUrl)?rate:null;
 }
 
 // The menu publishes one standard combination price, not a price for
@@ -1048,13 +1057,16 @@ export const YOU_PICK_TWO_PRICE_REFERENCE=Object.freeze({
   detail:'Choose one soup, salad or side and one entree. Upgrades listed, not priced; not a per-item or drink price.',
   checkedAt:'2026-12-26',sourceUrl:'https://voodoobayou.com/menu/',
 });
+// Exact roster in audits/you-pick-2-2026-12-25.json. A newly named
+// choice requires a new price/choice audit before inheriting this rate.
+const LUNCH_COMBO_RATE_IDS=new Set(['caesar','cajun-fries-lunch-special','gumbo','pear','red-beans-rice','smokey-collards','blackened-chicken-po-boy','fried-chicken-lunch-special','fried-oyster-po-boy','shrimp-po-boy','wings']);
 export function getPublishedLunchComboScope(dish,query='',service=''){
-  if(dish?.status!=='listed')return null;
+  if(dish?.status!=='listed'||dish.sourceUrl!==YOU_PICK_TWO_PRICE_REFERENCE.sourceUrl||!LUNCH_COMBO_RATE_IDS.has(dish.id))return null;
   const ref=YOU_PICK_TWO_PRICE_REFERENCE;
   const phrase=' '+tokenize(query).join(' ')+' ';
   if(service!==ref.programId&&(service||!phrase.includes(' you pick 2 ')))return null;
   const note=programDishNote(dish,ref.programId,query);
-  return note?.label==='You Pick 2 lunch special'&&note.sourceUrl===ref.sourceUrl?ref:null;
+  return note&&note===auditedDishPriceNote(dish,'You Pick 2 lunch special',ref.sourceUrl)?ref:null;
 }
 
 // Dated exact menu relationship ledger: a plate mentioning a side does not
