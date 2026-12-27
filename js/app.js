@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1164;
+const APP_REVISION = 1165;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -7140,6 +7140,11 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
     pairingReturn: !state.selectedId ? (pairingReturn || (!push && previous?.pairingReturn?.dish === (state.pendingDish || state.dish) ? previous.pairingReturn : null)) : null,
     nonalcoholicReturn: !state.selectedId&&validNonalcoholicReturn(detour,url)?detour:null,
 
+    // Choice focus belongs to the exact original collection entry. Keep it
+    // through a same-entry reload, never copy it onto a new or edited route.
+    comparisonFirstNameFocus:!push?validChoiceFocusCheckpoint(previous?.comparisonFirstNameFocus,url,'first'):null,
+    availabilityChoiceFocus:!push?validChoiceFocusCheckpoint(previous?.availabilityChoiceFocus,url,'catalog'):null,
+    menuPriceChoiceFocus:!push?validChoiceFocusCheckpoint(previous?.menuPriceChoiceFocus,url,'menu'):null,
     nameChoiceReturn:validNameChoiceReturn(nameChoiceReturn||(!push&&previous?.nameChoiceReturn),url,{allowPending:true}),
     sectionQueryReturn:validSectionQueryReturn(sectionQueryReturn||(!push&&previous?.sectionQueryReturn),url),
     pairingQuestionReturn:validPairingQuestionReturn(pairingQuestionReturn||(!push&&previous?.pairingQuestionReturn),url),
@@ -10131,6 +10136,13 @@ function renderMenuPriceNameChoices(){
 // The return is local history, never a query parameter or shared link. Recheck
 // both exact routes, selected identity, domain and unchanged filters. A
 // temporarily unavailable food roster may retain the marker but not expose it.
+function validChoiceFocusCheckpoint(marker,route,kind){
+  if(!marker||marker.route!==route||location.pathname+location.search!==route||state.selectedId||state.scope!=='all'||state.trainingOnly||state.ingredientsOnly||state.tastingOnly)return null;
+  const id=kind==='catalog'?marker.drink:marker.id;
+  if(typeof id!=='string'||!id||id.length>120||kind==='menu'&&!['food','drink'].includes(marker.kind))return null;
+  // Popstate still revalidates the exact visible identity before focusing it.
+  return kind==='catalog'?{route,drink:id}:kind==='menu'?{route,id,kind:marker.kind}:{route,id};
+}
 function validNameChoiceReturn(marker,targetRoute,{allowPending=false}={}){
   if(!marker||marker.targetRoute!==targetRoute||typeof marker.originRoute!=='string'||marker.originRoute.length>4000||
      !['comparison-first','catalog','food','drink'].includes(marker.kind)||typeof marker.id!=='string'||marker.id.length>120||

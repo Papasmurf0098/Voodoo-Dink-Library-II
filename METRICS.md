@@ -10,7 +10,7 @@ Earlier: [916 snapshot](METRICS_HISTORY_through-916.md).
 | Catalog | 359 distinct / 360 stored; complete individual review, including265 spirits. |
 | Food | 67 listed / 70 stored; 838 editorial pairing suggestions; 65/67 with reviewed nonalcoholic suggestions. |
 | Original training | 25 sheets, 237 exact lines. |
-| Current supplemental samples | 301 (161 Whiskey,91 Spirit,35 Wine,13 Beer,1 RTD), 277 aroma,296 palate/texture,255 finish. |
+| Current supplemental samples | 301; breakdown in exact archive. |
 | Verified1076 | 2,031 tests per zone, 350 public paths; details archived. |
 | Verified1082 | 2,042 tests per zone,356 paths; details archived. |
 | Verified1087 | 2,056 tests per zone,362 paths; details archived. |

@@ -54,6 +54,8 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1146:** 2,258 tests per zone; 424 exact paths. Five partial-name workflows and Back verified at 320×568/root32. [PR297](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/297); [Exact archive](RELEASE_NOTES_HISTORY_through-1146.md).
 
+**Candidate 1165:** Preserve selected name focus in history when reloading the original question and returning.
+
 **Candidate 1164:** Search examples explain exact name choices and in-app Return; four new examples.
 
 **Candidate 1163:** Responsive first-name choices and public QA for two names, dish choices and Return.
@@ -82,15 +84,7 @@ Verified Candidate 1152, Candidate 1151, Candidate 1150, Candidate 1149, Candida
 
 Candidate 1146, Candidate 1145, Candidate 1144, Candidate 1143, Candidate 1142, Candidate 1141, Candidate 1140, Candidate 1139 · [archive](RELEASE_NOTES_HISTORY_through-1146.md).
 
-**Candidate 1138:** Five source-study QA scenes.
-
-**Candidate 1137:** Study beside the selected pairing.
-
-**Candidate 1136:** Original-field recall access.
-
-**Candidate 1135:** Source-adjacent tasting recall.
-
-**Candidate 1134:** Numeric recall at evidence heading.
+Candidate 1138, Candidate 1137, Candidate 1136, Candidate 1135, Candidate 1134 · [archive](RELEASE_NOTES_HISTORY_through-1138.md).
 
 **1113–1117:** [Exact archived candidate notes](RELEASE_NOTES_HISTORY_through-1117.md).
 

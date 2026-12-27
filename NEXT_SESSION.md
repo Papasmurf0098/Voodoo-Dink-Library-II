@@ -66,7 +66,9 @@ Verified [1133 (PR295)](NEXT_SESSION_HISTORY_through-1133.md): 2,212 tests/zone;
 Main 224954e3f5ad80df0694690a17e4d9394438c23b; 2,232 per zone, 417 paths; five source actions fully visible and hit-tested. [Exact archive](NEXT_SESSION_HISTORY_through-1138.md).
 
 ## Verified 1146 (PR297)
-Main 353df16a840f5bcaed8b037f5ef8632f9ebd0640; 2,258/2,258 dual CI/local NY, 424 exact paths. Five partial-name QA scenes 320×568/root32, seven choices center hit, zero issues; exact Weller and Black Magic Back focus. [Exact archive](NEXT_SESSION_HISTORY_through-1146.md).
+Main 353df16a840f5bcaed8b037f5ef8632f9ebd0640; 2,258 tests each zone, 424 exact paths; QA archived. [Exact archive](NEXT_SESSION_HISTORY_through-1146.md).
+
+## Candidate 1165 — retain exact original choice focus through reload then Forward/Return, optional menu retry.
 
 ## Candidate 1164 — four appended discoverable short-name/dish examples; old 42 indices retained.
 
@@ -96,15 +98,7 @@ Candidate 1152, Candidate 1151, Candidate 1150, Candidate 1149, Candidate 1148, 
 
 Candidate 1146, Candidate 1145, Candidate 1144, Candidate 1143, Candidate 1142, Candidate 1141, Candidate 1140, Candidate 1139 · [archive](NEXT_SESSION_HISTORY_through-1146.md).
 
-## Candidate 1138 — Fixed source QA and reading order.
-
-## Candidate 1137 — Selected-dish practice.
-
-## Candidate 1136 — Original-field practice.
-
-## Candidate 1135 — Tasting-stage practice.
-
-## Candidate 1134 — Numeric source-adjacent practice.
+Candidate 1138, Candidate 1137, Candidate 1136, Candidate 1135, Candidate 1134 · [archive](NEXT_SESSION_HISTORY_through-1138.md).
 
 Candidate 1133, Candidate 1132, Candidate 1131, Candidate 1130, Candidate 1129, Candidate 1128 · [Exact archive](NEXT_SESSION_HISTORY_through-1133.md).
 
