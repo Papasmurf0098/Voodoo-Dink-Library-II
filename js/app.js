@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1087;
+const APP_REVISION = 1088;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -1147,7 +1147,7 @@ function bindEvents() {
     const target=event.target;
     if(target.matches?.('#profileAdditionalExplore [data-action="browse-reference-note"]')&&!target.dataset.referenceDish)
       clearReferenceExplorePending(target.closest('#profileAdditionalExplore'));
-    if(target.matches?.('#profileAdditionalExplore > summary,#profileAdditionalExplore [data-action="browse-reference-note"],#referenceExploreScope,#comparePriceSource')){
+    if(target.matches?.('#profileAdditionalExplore > summary,#profileAdditionalExplore [data-action="browse-reference-note"],#referenceExploreScope,#comparePriceSource')||trainingFocusToken(target)||currentProfilePosition()?.trainingFocus){
       rememberProfilePosition(target);flushProfilePosition();
     }
   });
@@ -6054,6 +6054,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
     if(position?.profileKey&&latest?.profileKey===position.profileKey&&
        (latest.pairingNavFocus!==position.pairingNavFocus||latest.pairingNavActive!==position.pairingNavActive||latest.pairingNavChoice!==position.pairingNavChoice)&&
        latest.pairingNavFocus&&profilePairingNavFocusToken(document.activeElement,profilePairingNavControls())===latest.pairingNavFocus)return;
+    if(position?.profileKey&&latest?.profileKey===position.profileKey&&latest.trainingFocus!==position.trainingFocus&&latest.trainingFocus&&trainingFocusToken(document.activeElement)===latest.trainingFocus)return;
 
     if(strengthCompareTarget?.isConnected||priceCompareTarget?.isConnected||tastingCompareTarget?.isConnected||buildCompareTarget?.isConnected||ingredientCompareTarget?.isConnected||pairingCompareTarget?.isConnected||independentCompareTarget?.isConnected){
       focusProfileSource(strengthCompareTarget||priceCompareTarget||tastingCompareTarget||buildCompareTarget||ingredientCompareTarget||pairingCompareTarget||independentCompareTarget,id,true);
@@ -6080,6 +6081,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
     } else if (trainingTarget?.isConnected) {
       const destination = exactTrainingTarget || fieldTarget || trainingTarget;
       focusProfileSource(destination,id,Boolean(studyTrainingSource||reverseTraining||drinkQuestion));
+      if(trainingFocusToken(destination)&&document.activeElement===destination){rememberProfilePosition(destination);flushProfilePosition();}
     } else {
       const restored=position?.selectedId===id&&position.compareOpen?restoreComparisonFocusTarget(position):null;
       const referenceTrigger=position?.selectedId===id&&position.referenceFocus
@@ -6100,7 +6102,8 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
       const exploreTrigger=exactExplore&&position.referenceExploreNote
         ? [...explore.querySelectorAll('[data-action="browse-reference-note"]')].find(button=>button.dataset.note===position.referenceExploreNote&&button.dataset.stage===position.referenceExploreStage&&(button.dataset.referenceDish||'')===explore.dataset.referenceDish):null;
       const exploreScope=exactExplore&&position.referenceExploreScopeFocus?explore.querySelector('#referenceExploreScope'):null;
-      const destination=restored || pairingNavTarget || referenceTrigger || relatedTrigger || pairingTrigger || sectionTrigger || programTrigger || labelQueueTrigger || palateTrigger || exploreTrigger || exploreScope || elements.profilePanel.querySelector('.profile-back');
+      const trainingRestored=position?.selectedId===id?restoreTrainingFocusTarget(position):null;
+      const destination=restored || trainingRestored || pairingNavTarget || referenceTrigger || relatedTrigger || pairingTrigger || sectionTrigger || programTrigger || labelQueueTrigger || palateTrigger || exploreTrigger || exploreScope || elements.profilePanel.querySelector('.profile-back');
       destination?.focus({preventScroll:true});
       if(destination===exploreTrigger&&document.activeElement===exploreTrigger){rememberProfilePosition(exploreTrigger);flushProfilePosition();}
     }
@@ -6517,6 +6520,36 @@ function restoreComparisonFocusTarget(position){
   const search=compare.querySelector('#compareSearch');
   return usableComparisonFocus(search,compare)?search:null;
 }
+// Keep the exact individual original field reachable across a same-entry
+// reload or nested Back. Only semantic, bounded field/control tokens are
+// recorded. A saved token cannot reopen a source or target arbitrary DOM.
+const TRAINING_FOCUS_TARGETS=Object.freeze({
+  summary:'#profileTraining > summary',
+  navigation:'#trainingFieldNavigation',
+  'overview-jump':'[data-action="training-build-jump"]',
+  ...Object.fromEntries(Object.keys(TRAINING_FIELDS).flatMap(field=>[
+    ['field-'+field,'#training-field-'+field],
+    ['jump-'+field,'#training-jump-'+field],
+    ['return-'+field,'#training-field-'+field+' [data-action="training-field-return"]']
+  ]))
+});
+function usableTrainingFocus(node){
+  if(!node?.isConnected||!elements.profilePanel.contains(node)||node.closest('[hidden],[inert],[aria-hidden="true"],:disabled'))return false;
+  for(let parent=node.parentElement;parent&&parent!==elements.profilePanel;parent=parent.parentElement){
+    if(parent.matches('details:not([open])')&&!parent.querySelector(':scope > summary')?.contains(node))return false;
+  }
+  return true;
+}
+function trainingFocusToken(node){
+  if(!usableTrainingFocus(node))return '';
+  return Object.entries(TRAINING_FOCUS_TARGETS).find(([,selector])=>node.matches(selector))?.[0]||'';
+}
+function restoreTrainingFocusTarget(position){
+  const token=position.trainingFocus;
+  if(typeof token!=='string'||!Object.hasOwn(TRAINING_FOCUS_TARGETS,token))return null;
+  const node=elements.profilePanel.querySelector(TRAINING_FOCUS_TARGETS[token]);
+  return usableTrainingFocus(node)?node:null;
+}
 function checkpointComparisonPosition(){
   rememberProfilePosition();
   flushProfilePosition();
@@ -6533,6 +6566,7 @@ function rememberProfilePosition(trigger) {
   const active=trigger?.matches ? trigger : document.activeElement;
   const pairingNav=profilePairingNavControls();
   const position={profileScroll: scroll.scrollTop, researchOpen: research.open, strengthServiceReturn:Boolean(research.open&&research.dataset.strengthOrigin==='service'&&elements.profilePanel.querySelector('[data-action="service-strength-source-jump"]')), sourceHistoryOpen: Boolean(elements.profilePanel.querySelector('#sourceHistory')?.open), groupsOpen: Boolean(elements.profilePanel.querySelector('#profileGroups')?.open), trainingOpen: Boolean(elements.profilePanel.querySelector('#profileTraining')?.open),
+    trainingFocus:trainingFocusToken(active),
     labelTermsOpen:Boolean(elements.profilePanel.querySelector('#profileLabelTerms')?.open),
     trainingTermsOpen:Boolean(elements.profilePanel.querySelector('#profileTrainingTerms')?.open),
     ingredientNotesOpen:Boolean(elements.profilePanel.querySelector('#profileIngredientNotes')?.open),
@@ -6659,6 +6693,7 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
     sourceHistoryOpen: previous?.selectedId === state.selectedId ? Boolean(previous?.sourceHistoryOpen) : false,
     groupsOpen: previous?.selectedId === state.selectedId ? Boolean(previous?.groupsOpen) : false,
     trainingOpen: previous?.selectedId === state.selectedId ? Boolean(previous?.trainingOpen) : false,
+    trainingFocus: previous?.selectedId === state.selectedId&&typeof previous?.trainingFocus==='string' ? previous.trainingFocus : '',
     labelTermsOpen: previous?.selectedId === state.selectedId ? Boolean(previous?.labelTermsOpen) : false,
     compareOpen: incomingComparison ? Boolean(shared) : previous?.selectedId === state.selectedId ? Boolean(previous?.compareOpen) : false,
     compareQuery: incomingComparison ? '' : previous?.selectedId === state.selectedId ? previous?.compareQuery || '' : '',
