@@ -4,7 +4,8 @@ const by=id=>food.find(d=>d.id===id);
 const ids=rows=>rows.map(d=>d.id);
 test('explicit currency expressions only search verified base regular daypart rates, not add-ons, specials or inferred portions',()=>{
  for(const [q,kind,cents]of [['$19.99','exact',1999],['under $20','under',2000],['at most $20','at-most',2000],['$13','exact',1300]])assert.deepEqual(parseRegularDishPriceQuery(q),{kind,cents});
- for(const q of ['You Pick 2','20','crab $20','$20–$30','$20.999'])assert.equal(parseRegularDishPriceQuery(q),null);
+ assert.deepEqual(parseRegularDishPriceQuery('$20–$30'),{kind:'range',minCents:2000,maxCents:3000,valid:true});
+ for(const q of ['You Pick 2','20','crab $20','20–30','$20.999'])assert.equal(parseRegularDishPriceQuery(q),null);
  assert.deepEqual(matchingRegularDishPriceRates(by('raw-oysters'),parseRegularDishPriceQuery('$15.99')).map(x=>[x.service,x.rate]),[['Lunch','$15.99 half dozen / $24.99 dozen']]);
  assert.deepEqual(matchingRegularDishPriceRates(by('gumbo'),parseRegularDishPriceQuery('under $12')).map(x=>[x.service,x.rate]),[['Lunch','$11.99 small / $21.99 large']]);
  assert.deepEqual(matchingRegularDishPriceRates(by('avocado-toast'),parseRegularDishPriceQuery('$3')),[]);

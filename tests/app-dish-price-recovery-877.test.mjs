@@ -1,0 +1,16 @@
+import test from 'node:test';import assert from 'node:assert/strict';import{mount,until,root}from'./app-fixture.mjs';import{readFileSync}from'node:fs';
+const cue='#selectedDish .dish-selected-price-match';
+async function choose(ui){ui.click('#dishLookupJump');await until(()=>ui.$('#dishLookup').open);const input=ui.$('#dishLookupInput');input.value='under $12';input.dispatchEvent(new ui.win.Event('input',{bubbles:true}));ui.click('#dishLookupResults [data-dish="gumbo"]');assert.match(ui.$(cue).textContent,/Lunch.*\$11.99 small/);}
+test('selected dish exact price context survives same-tab recovery and ordinary re-selection clears it',async()=>{
+ let ui=await mount(),history,route;try{await choose(ui);history=structuredClone(ui.win.history.state);route=new URL(ui.win.location.href).search;assert.deepEqual(history.voodoo.selectedDishPriceContext,{id:'gumbo',queryText:'under $12',service:''});assert.equal(new URL(ui.win.location.href).searchParams.has('dishPrice'),false);}finally{ui.close();}
+ ui=await mount(route,{initialHistory:history});try{assert.match(ui.$(cue).textContent,/Lunch.*\$11.99 small/);assert.deepEqual([...ui.$(cue).querySelectorAll('strong')].map(n=>n.textContent),['$11.99 small']);ui.click('#dishLookupJump');await until(()=>ui.$('#dishLookup').open);const input=ui.$('#dishLookupInput');input.value='gumbo';input.dispatchEvent(new ui.win.Event('input',{bubbles:true}));ui.click('#dishLookupResults [data-dish="gumbo"]');assert.equal(ui.$(cue),null);assert.equal(ui.win.history.state.voodoo.selectedDishPriceContext,null);}finally{ui.close();}
+ ui=await mount(route);try{assert.equal(ui.$(cue),null);}finally{ui.close();}
+});
+test('invalid, mismatched and stale selected price checkpoints cannot introduce a match',async()=>{
+ for(const record of [{id:'roast-chicken',queryText:'under $12',service:''},{id:'gumbo',queryText:'between $21 and $12',service:''},{id:'gumbo',queryText:'under $12',service:'program:happy-hour'},{id:'gumbo',queryText:'$99',service:''}]){
+  const ui=await mount('?dish=gumbo',{initialHistory:{voodoo:{selectedDishPriceContext:record}}});try{assert.equal(ui.$(cue),null);assert.equal(ui.win.history.state.voodoo.selectedDishPriceContext,null);assert.match(ui.$('#selectedDish .dish-regular-prices').textContent,/\$11.99 small.*\$21.99 large/);}finally{ui.close();}
+ }
+});
+test('pending optional food does not invent price evidence and restores exact context after retry',async()=>{
+ let offline=true;const snapshot={voodoo:{selectedDishPriceContext:{id:'gumbo',queryText:'under $12',service:''}}};const ui=await mount('?dish=gumbo',{initialHistory:snapshot,fetch:async path=>path.endsWith('food.json')&&offline?new Response('offline',{status:503}):new Response(readFileSync(new URL(path,root),'utf8'))});try{await until(()=>ui.$('[data-action="retry-food"]').disabled===false&&!ui.$('#foodStatus').hidden);assert.equal(ui.$(cue),null);assert.deepEqual(ui.win.history.state.voodoo.selectedDishPriceContext,snapshot.voodoo.selectedDishPriceContext);offline=false;ui.click('[data-action="retry-food"]');await until(()=>ui.$(cue));assert.match(ui.$(cue).textContent,/Lunch.*\$11.99 small/);assert.deepEqual([...ui.$(cue).querySelectorAll('strong')].map(n=>n.textContent),['$11.99 small']);}finally{ui.close();}
+});

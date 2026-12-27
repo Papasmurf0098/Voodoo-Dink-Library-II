@@ -1,6 +1,61 @@
 # Voodoo Drink Library II · verified recovery handoff
 
-## Resume immediately — verified revision 862 (after exact archive through 813)
+## Resume immediately — verified revision 869 (after exact archive through 813)
+
+Verified live revision 869 through [PR249](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/249), actual main `d60142c4da12f8b84ee3c791f253d1aeb0503993`, tree `824d5ce93ac2d203b2cca71d1502ab31ade39d56`, tested head `e78d5f812732d25c56ebc332934e7d5ce0d292e8`, exact tested merge `9efaa43f1f1aab5591bf18b0ba884216818f0bdf`. [CI52056265494](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52056265494) NY22/UTC24 each1,514 pass0 skipped0,44 hashes. [Pages52057092208](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52057092208) all3 successful,135/135 exact public paths. Actual desktop fixture CSS320×568 root32px, initial cached862 resolved on close/reopen: revision869, between $7 and $7 14 profiles/Stella regular $7 each; reversed range zero and counted Clear price only recovers359, source hidden; Gumbo Lunch small $11.99 in range with full $21.99 large retained; second-dish $15.99 range six choices including raw oysters Lunch half dozen (1); comparison $13.99 range seven choices, direct dated source link and zero measured overflow/effective short targets. Saved0 after closing. Earlier 862 cloud browser stalled; 869 opened normally, cause not established. No physical iPhone, VoiceOver or installed-offline verification. Local UTC full run finished 1,508 pass, one file-level failure in app-reference-additive-recovery without individual assertion; exact isolated UTC rerun54/54, no repro. Both exact GitHub CI jobs passed1,514; no claim local full pass.
+
+## Candidate 885 — preserve source-scope regression after exact source audit
+
+PR251 NY full 1,542/1,543: the historical zero-result 84-proof fixture became sourced when Straight Edge was verified in 879; UTC cancelled. Reproduced on 884. A synthetic exact-name mask retains identical ID, proof, dish pairing and ordinary candidate, explicitly verifies actual sourced vs fixture unsourced, and exercises the original zero-result/never-auto-widens assertions. No production strength or filter logic changed.
+
+## Candidate 884 — compact price-query syntax
+
+Currency-first hyphen/en dash/em dash range, optional second currency sign, existing between syntax unchanged. Exact cents, no bare number/proof/name hijack. Old negative test moved to unprefixed range; actual Beer fixture13 (14 includes RTD). RED2→GREEN2 and repaired16/16 each zone. Candidate882 PR251 full CI underway; 883 and 884 are next release checkpoint.
+
+## Candidate 883 — full current eligible source coverage
+
+184/184 matching eligible cards; 122 label-check references remain separately guarded. Raw and normalized catalog identity exactly Single in Havana although legacy ID is singin-in-havana. Brewer keg 4.5% explicit plus four-pack corroboration; no actual venue packaging or serving claim. Earlier mixed-roster and additive history tests use synthetic exact identity masking to preserve coverage. RED2→GREEN2 and affected22/22 each zone. Candidate 882 is currently being tested in draft PR251; 883 is a separate next checkpoint.
+
+## Candidate 882 — exact producer bottle label, unresolved venue strength
+
+122 label-check references,184 eligible numeric cards,183 matched; one recorded-only Singin in Havana, whose exact producer/venue naming still differs. Exact pictured Herradura Blanco Original label visibly 46% ABV at 700 mL; recorded 40% / 80 proof unchanged. No proof inferred for alternate bottle and no venue claim. Final affected15/15 both zones including archive checks. Candidate full CI required before deployment.
+
+## Candidate 881 — near-complete exact numeric sources
+
+183/185 eligible matched; Herradura Blanco and Singin in Havana remain recorded-only at this checkpoint. New Belgium exact Juicy Haze ABV and three named independent ABV fields. Prior draft PR250’s full UTC CI passed 1,528/1,529; only active handoff archive anchor failed after candidate notes moved it below first 500 characters. The anchor and actual latest verified release are back at the top; archive tests2/2. NY matrix job cancelled on failure; no deployment from PR250.
+
+## Candidate 880 — reviewed sample variance
+
+121 label checks,185 eligible numeric references,179 matched. Ichiro 46.5% historical reviewed sample (proof unstated), James E. Pepper PXI batch 46% / 92 proof. Separate from market listings and venue confirmation; exact identity guard, displayed numbers and blank private label observation fields tested.
+
+## Candidate 879 — reviewed whiskey numeric evidence
+
+Nine named dated reviews opened and numeric fields checked: 179/187 eligible references matched, eight recorded-only. Proof-only Rock Hill Farms/Straight Edge, both Jim Beam Bonded, others ABV-only; no catalog edits. Two distinct nonmatching reviewed samples (Ichiro and Pepper PXI) need the separate label-check scope rather than a matching reference. Broad83/83 each zone.
+
+## Candidate 878 — combined Dessert price matches
+
+Exact equivalent Lunch/Dinner daypart, portion, source and checked date required to group. Dessert projection or both matched parts may combine, but Lunch-only remains separate. RED2→GREEN2; affected30/30 each zone. Next: complete remaining exact strength reference evidence, preserve distinctions.
+
+## Candidate 877 — same-tab selected dish price recovery
+
+Bounded exact ID, query text and ordinary service saved only in local history state. Reparse and revalidate against loaded food; if food unavailable, hold private pending context without showing evidence and validate after retry. Mismatched, invalid and stale records excluded. Next: group combined Dessert and equal regular-daypart matches without losing precision.
+
+## Candidate 876 — six exact named strength sources
+
+170/187 matching,17 recorded-only. Five state authority references plus one named producer listing. Proper No. Twelve exact normalized identity guard; no venue changes. Avión aging text not used; Sailor Jerry matched named state-market source is distinct from generic footer. Further high-value service improvements should retain price scope, focus, private checkpoints and existing data.
+
+## Candidate 875 — second dish private price context
+
+Exact active price query updates chosen second dish summary and body. Same-pair query redraw preserves a just-opened disclosure; pinned outside search has no match. Same-tab query restores, copied route does not. Next: finish exact strength coverage without confusing producer-market and venue claims.
+
+## Candidate 874 — selected dish price match
+
+Private in-page match marker validated against exact selected dish, daypart and portions. Ordinary re-selection or a different dish clears it; full regular prices and source remain visible. Direct/shared route does not inherit marker. Next: equivalent second-dish price detail with active private search scope.
+
+## Candidate 873 — seven exact numeric source references
+
+Verified source pages and guard tests; old unsupported examples replaced by still-unsupported Herradura Blanco after the new evidence intentionally changed Angel’s Envy and Yellow Spot. 164/187 matching,23 recorded-only,119 label-check candidates. No canonical menu or data change. Continue practical price-selection UX from this checkpoint.
+
 
 Verified deployed revision 862 through [PR248](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/248), actual main `1451b0e5c3b9a678908b272a3828e84f3ae932f8`, tree `9002dc9cfd9114d34aef36b91edb1d7551b6e355`, tested head `2cc89838d513e46b591130276f3a2a96853473e5`, exact tested merge `aba3a6dc0e956cacb3537ff822766a360d78c58b`. [CI52054544099](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52054544099) NY22/UTC24 each 1,493 pass0 skipped0,44 release hashes. [Pages52055554883](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52055554883) all3 success,135/135 exact public paths. Live browser showed Opening the library… with document interactive, no app revision/result rendered, screenshot protocol timeout and one reload still stalled; browser-specific root cause unverified. No physical-device or successful 862 browser interaction claim. User advised of limitation at 04:19 UTC. 859–862 deliver exact regular price lookup and numeric comparison source scope.
 
@@ -260,3 +315,19 @@ Existing drink, dish, comparison and second-dish search accept explicit between 
 ## Candidate 869 — startup watchdog and nonblocking optional typography
 
 Live862 browser stalled despite verified deploy. Root cause not established; reproduced missing pre-module recovery in shell test. Inline startup watchdog shows an accessible status and retry at 15s if boot shell remains, immediate app-module error, no overwrite after actual app success/normal fatal screen, no focus steal or storage mutation; optional remote font stylesheet initially uses nonmatching media, switches to all on load, local core style and fallback fonts intact. RED3 + existing safety pass→GREEN4; final192/192 each zone, including worker, core app/data, layout and benchmark. Worker f58cd78eddeb898a8fc6b39b/44. No physical device or actual network delay improvement claim.
+
+## Candidate 870 — matched regular-price answer on the profile overview
+
+Explicit current regular price query carries its exact matching placement, printed unit, date and source to a compact profile answer before facts. It does not replace full service prices, leak into shared profile-only links, ordinary name search, special-only/invalid queries, wrong menu section, unmatched detours or study. Synthetic bottomless mimosa exact Brunch $18 per person remains distinct from $17.99 daily promotion; same-name ordinary search removes cue. RED2→GREEN2 after correcting only regex whitespace expectation. Worker28e5cec8f1ff17570b41a07b/44. Final190/190 per timezone (price, profile, service, worker, performance). Based exact final869 PR249 head e78d5f812732d25c56ebc332934e7d5ce0d292e8; never supersede its CI.
+
+## Candidate 871 — five exact Scotch/Irish numeric product references
+
+Chivas Regal12 BTI June18 2026 judged sample40% ABV only; Virginia ABC exact current retrieved named The Sexton and Tullamore Original40/80, Oban14 and Laphroaig original10 43/86 both fields. State listing source distinct from producer and independently judged sample; no venue claim. 152→157/188 matched,31 recorded-only; RED2→GREEN2, exact historical 55/additive fixture expectations retained, final109/109 both zones. Worker4fc0e099be714ba9f23afd92/44. New material finding: Virginia ABC Monkey Shoulder43/86 differs from recorded40/80; no venue conclusion or unqualified match. Next implement scoped market-variance label-check and reference-strength study guard, preserving recorded number and source (plus review Sailor Jerry regional strength conflict). IWSC direct retrieval 403, do not retry or claim retrieved.
+
+## Next high-value recovery
+
+870–871 durable source and profile-price candidates tested but not on main. Reparent exact candidate tree onto actual verified869 main (above) after next improvement batch. Priority is the alternate-market numeric listing for Monkey Shoulder: [Virginia ABC](https://www.abc.virginia.gov/products/scotch/monkey-shoulder-scotch) reports 43%/86, current catalog 40%/80 remains an unconfirmed reference. Introduce an exact identity + recorded-number guarded alternate-market reference and label-check/practice exclusion, show both scopes visibly, never treat a Virginia reference as the venue bottle nor as the existing venue-menu beer conflicts. Recheck exact historic and current fixture counts. Sailor Jerry has a possible regional strength discrepancy; verify exact expression evidence separately before using. No new canonical menu/bottle claims.
+
+## Candidate 872 — alternate-market strength check
+
+Monkey Shoulder retains recorded 40% / 80 proof, separately retrieved Virginia ABC Scotch listing 43% / 86 proof, exact ID/name/family/recorded-value guarded; label check 118→119, eligible numeric recall 188→187, source matched157 unchanged; alternate listing never treated as verified venue or matching evidence. Direct profile source and return, comparison distinct number and source, numeric candidate cue and existing private label-check checklist include separate values and blank observation fields. RED2→GREEN2 plus checklist RED→GREEN3; affected strength/label/worker suite145/145 per zone before checklist enhancement, exact changed checklist and worker 24/24 per zone after. Worker76f419d2451c155439b2cd66/44. No canonical catalog/food changes.
