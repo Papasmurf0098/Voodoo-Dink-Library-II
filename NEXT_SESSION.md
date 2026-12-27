@@ -12,6 +12,10 @@ Follow-up actual 892 desktop fixture, 05:42 UTC: reopened exact revision892, Kid
 
 ## Resume the current batch
 
+## Candidate 918 — connect exact beverage chart to separate food menu
+
+Happy Hour beverage chart now links to the exact 13 recorded Happy Hour food dishes, Fat Tuesday to 5. Explicit action opens all dishes in the existing local lookup (clears only its local search/matching-only state), focuses menu service without the keyboard, never selects a dish or changes drink query/family/filter/URL. A reverse focus link lands on the beverage chart, preserving the local food scope. Other daily groups, package, brunch and flight charts have no inferred food link; pending optional food/stale search/active study guard. Existing 44px wrapping reference controls reused. RED2→GREEN2; affected21/21 + active-recall guard1/1 per zone. No menu data or pairing modifications.
+
 ## Candidate 917 — discover all seven beverage programs in Refine
 
 One collapsed "Published beverage programs" control makes the existing exact search reference routes discoverable without remembering their phrase. Seven choices show their actual source row counts, not product matches. Selecting alone changes nothing; Open replaces only search words with a history entry, preserves other filters, focuses the chart and closes Refine. Back restores original query. Hidden in Saved/Recent, training/tasting/ingredient-only, pending dish and active practice; delayed search disables the stale action, pause restores it. Native summary, select, wrapped button static 44px minimum rules. RED2 feature and RED1 CSS guards; broad61/61 each zone; additional practice guard1/1 each. Actual geometry unverified. 916 exact replacement CI52067413394 started after draft update; older local 912 full interrupted as superseded after deterministic NY CI failure and isolated repro.

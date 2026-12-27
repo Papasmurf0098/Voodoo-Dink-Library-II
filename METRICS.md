@@ -37,3 +37,5 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 - Candidate 916: draft 912 full CI New York 1602/1603, UTC cancelled; unchanged conditional wine test RED on 912 and 915, GREEN on 916 in both zones. Source chart window is now a separate class with the exact same CSS properties. Full new CI required.
 
 - Candidate 917: seven existing source intents visible in one collapsed Refine control; 6/6/3/1/1/1/1 source rows, no product count conflation. Native disclosure, select and action 44px minimum authored CSS; broad61/61 plus practice guard1/1 in each zone. Actual browser geometry pending.
+
+- Candidate 918: exact chart → 13 Happy Hour or 5 Fat Tuesday listed food dishes in one synthetic DOM action; reverse one action. No new food records or pairings. 21/21 plus active recall guard1/1 both zones; actual mobile geometry pending.
