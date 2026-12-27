@@ -41,13 +41,17 @@ Earlier: [1046 archive](NEXT_SESSION_HISTORY_through-1046.md), [1041 archive](NE
 
 ## Resume the current batch
 
+## Candidate 1056 — discoverable source-specific component outcomes.
+
+Emphasize scoped recorded/original findings (including unknown), not unqualified ingredient names. Two examples plus explicit wording-only caution; exact existing action/filters unchanged. RED2→GREEN2.
+
 ## Candidate 1055 — separate drink component references.
 
-Exact named drink checks show matching recorded ingredient notes and separate original training lines; preserve menu/training differences, no mention ≠ absence, no recipe/allergen clearance. Training-only match opens original ingredients; other opens recorded notes. Exact filter recovery preserved. RED3→GREEN3.
+Exact drink checks separate recorded notes/original lines, preserve conflicts and no absence/allergen clearance. Training-only hit opens original ingredients; filter recovery intact. RED3→GREEN3.
 
 ## Candidate 1054 — exact recorded dish component check.
 
-Exact named dish component asks whether recorded menu wording mentions a whole phrase, not inclusion/absence. Optional wording, dates/scope, no recipe/allergen clearance. Preserve filters/detail; repeat term on open dish updates; wait for menu. RED3→GREEN3.
+Exact dish phrase mention, not inclusion/absence; optional wording/date/scope, no recipe/allergen clearance. Filters/detail retained, term updates, wait for menu. RED3→GREEN3.
 
 ## Candidate 1053 — example-topic jump.
 

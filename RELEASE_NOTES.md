@@ -14,6 +14,8 @@
 
 **Verified 1046:** 1,970 tests per zone;320 exact public paths. Two-filter recovery two actions→one, reversible single/two filter selection. [PR278](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/278).
 
+**Candidate 1056:** Highlight source-specific component findings; add two explicit example questions.
+
 **Candidate 1055:** Named drink component reference distinguishes recorded notes and original training lines.
 
 **Candidate 1054:** Exact dish menu wording mention checks; not recipe or allergen verification.
