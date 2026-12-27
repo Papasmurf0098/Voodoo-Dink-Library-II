@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 861:** Type an exact dollar amount, under $15 or at most $15 in the main drink search to find dated exact regular menu prices. Results and dish-pairing cards show the precise matching menu placement, with its printed unit. Existing filters and section counts remain accurate; promotions, unknown amounts and inferred per-serving prices are excluded. Ordinary name/flavor search remains unchanged.
+
 **Candidate 860:** Find regular dishes by typing an exact currency amount such as $19.99, or budget wording such as under $20 or at most $20 in the existing dish lookup. Results retain exact meal service and all recorded portion prices, emphasizing only matching amounts. Specials, combinations, and add-ons are explicitly separate; no current-price guarantee.
 
 **Candidate 859:** Exact strength comparison searches with mixed source evidence can now be narrowed to eligible matching numeric sources in one tap. The toggle preserves dish, library and additional-reference scopes, pagination and the already-open comparison. It stays explicit when a later numeric query has zero sourced matches and clears on ordinary or invalid searches.

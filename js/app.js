@@ -27,7 +27,7 @@ import {
   isAdditionalTastingScope,
   searchMatchContext,
   searchMatchExcerpts,
-  searchDishes, prepareDishSearch, searchDishLookup, parseRegularDishPriceQuery, matchingRegularDishPriceRates, searchDishRegularOptions, dishRegularOptionMatches, getDishMenuLinks, getPublishedDishLookupRate, getPublishedRegularDishRate, getPublishedDessertDishRate, getPublishedRegularDishRates, regularDishPriceNeedsRecheck, getPublishedDishServiceRates, getPublishedLunchComboScope, YOU_PICK_TWO_PRICE_REFERENCE,
+  searchDishes, prepareDishSearch, searchDishLookup, parseRegularDishPriceQuery, matchingRegularDishPriceRates, matchingRegularDrinkPriceRates, searchDishRegularOptions, dishRegularOptionMatches, getDishMenuLinks, getPublishedDishLookupRate, getPublishedRegularDishRate, getPublishedDessertDishRate, getPublishedRegularDishRates, regularDishPriceNeedsRecheck, getPublishedDishServiceRates, getPublishedLunchComboScope, YOU_PICK_TWO_PRICE_REFERENCE,
   DISH_SERVICES,DISH_PROGRAMS,DISH_LOOKUP_SERVICES,dishServiceMatches,dishLookupServiceLabel,getVenueDishDayShortcut,
   dishSearchAlias, dishServiceContextMatch,
   searchComparison,
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 860;
+const APP_REVISION = 861;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -373,7 +373,7 @@ function renderShell() {
 
       <form class="command-search" id="librarySearch" role="search" aria-label="Drink library search">
         <button type="submit" class="command-search__icon" aria-label="Show search results">${icon('search')}</button>
-        <input id="searchInput" type="search" enterkeyhint="search" placeholder="Drink, flavor, or dish…" autocomplete="off" />
+        <input id="searchInput" type="search" enterkeyhint="search" placeholder="Drink, flavor, price, dish…" autocomplete="off" />
         <kbd ${state.shortcuts ? '' : 'hidden'}>/</kbd>
       </form>
 
@@ -615,7 +615,7 @@ function renderShell() {
           </div>
           <div class="filter-group"><label class="filter-label" for="menuSelect">Menu status</label><select id="menuSelect" class="select-control"><option value="">All records</option><option value="listed">Menu listed</option><option value="not-found">Not found on menu</option></select></div>
           <div class="filter-group" id="menuSectionFilter"><label class="filter-label" for="menuSectionSelect">Menu section or special</label><select id="menuSectionSelect" class="select-control" aria-describedby="menuSectionScope"><option value="">Any menu section</option>${Object.entries(BEVERAGE_MENU_SECTIONS).map(([key,label])=>`<option value="${key}">${escapeHtml(label)}</option>`).join('')}</select><small id="menuSectionScope" class="menu-section-scope">Dated menu sections, not current hours or stock.</small>${happyHourRateMarkup('beverageHappyHourRates')}</div>
-          <div class="filter-group"><label class="filter-label" for="strengthScopeSelect">Strength / label evidence</label><select id="strengthScopeSelect" class="select-control" aria-describedby="strengthSearchHint"><option value="">Any evidence</option><optgroup label="Evidence type">${Object.entries(STRENGTH_SCOPES).filter(([key])=>!Object.hasOwn(REFERENCE_ABV_RANGES,key)).map(([key,label]) => `<option value="${key}">${escapeHtml(label)}</option>`).join('')}</optgroup><optgroup label="Numeric product reference ranges">${Object.entries(REFERENCE_ABV_RANGES).map(([key,label])=>`<option value="${key}">${escapeHtml(label)}</option>`).join('')}</optgroup></select><small id="strengthSearchHint" class="menu-section-scope">All text search also accepts 90–100 proof or under 40% ABV.</small></div>
+          <div class="filter-group"><label class="filter-label" for="strengthScopeSelect">Strength / label evidence</label><select id="strengthScopeSelect" class="select-control" aria-describedby="strengthSearchHint"><option value="">Any evidence</option><optgroup label="Evidence type">${Object.entries(STRENGTH_SCOPES).filter(([key])=>!Object.hasOwn(REFERENCE_ABV_RANGES,key)).map(([key,label]) => `<option value="${key}">${escapeHtml(label)}</option>`).join('')}</optgroup><optgroup label="Numeric product reference ranges">${Object.entries(REFERENCE_ABV_RANGES).map(([key,label])=>`<option value="${key}">${escapeHtml(label)}</option>`).join('')}</optgroup></select><small id="strengthSearchHint" class="menu-section-scope">All text search also accepts 90–100 proof, under 40% ABV, or under $15 for published regular prices.</small></div>
           <div class="filter-group filter-group--density">
             <span class="filter-label">Density</span>
             <div class="segmented-control">
@@ -676,6 +676,7 @@ function renderShell() {
 
         <p id="studyRecoveryNotice" class="study-recovery-note" role="status" hidden></p>
         <p id="strengthSortNote" class="strength-sort-note" role="status" hidden></p>
+        <p id="drinkPriceLookupScope" class="program-price-scope" role="note" hidden></p>
         <section id="studyPanel" class="study-panel" aria-labelledby="studyTitle" hidden></section>
         <section id="supplementalProductResults" class="supplemental-product-results" aria-label="Ingredient product note results" hidden></section>
         <section id="catalogDeck" class="catalog-deck" aria-label="Drink profiles"></section>
@@ -2293,7 +2294,7 @@ function renderLibrary() {
   const countLabel='Additional tasting references'+(!additionalSelected&&!state.pendingDish?' ('+(navigationCounts.additionalReferenceCount||0)+')':'');
   if(additionalLabel.textContent!==countLabel)additionalLabel.textContent=countLabel;
   const reviewStage=additionalSelected&&state.tastingStage!==ADDITIONAL_TASTING_SCOPE?state.tastingStage.slice('Additional '.length):'';
-  elements.searchInput.placeholder = state.trainingOnly ? 'Search original training sheets…' : state.ingredientsOnly ? 'Recorded ingredient words…' : additionalSelected ? (reviewStage?'Additional '+reviewStage+' words…':'Independent tasting words…') : state.tastingOnly ? 'Recorded tasting words…' : 'Drink, flavor, or dish…';
+  elements.searchInput.placeholder = state.trainingOnly ? 'Search original training sheets…' : state.ingredientsOnly ? 'Recorded ingredient words…' : additionalSelected ? (reviewStage?'Additional '+reviewStage+' words…':'Independent tasting words…') : state.tastingOnly ? 'Recorded tasting words…' : 'Drink, flavor, price, dish…';
   elements.searchInput.setAttribute('aria-label',state.trainingOnly ? 'Search original training sheets' : state.ingredientsOnly ? 'Search recorded ingredient references' : additionalSelected ? (reviewStage?'Search additional '+reviewStage+' notes':'Search additional tasting references') : state.tastingOnly ? 'Search recorded tasting notes' : 'Search the drink library');
   if(state.trainingOnly||state.ingredientsOnly||state.tastingOnly)elements.searchInput.removeAttribute('aria-describedby');
   else elements.searchInput.setAttribute('aria-describedby','strengthSearchHint');
@@ -2623,6 +2624,9 @@ function renderMenuScopeRecovery(navigationCounts,resultCount){
 function activeExactStrengthQuery(){
   return !state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly?parseReferenceStrengthQuery(state.query):null;
 }
+function activeRegularDrinkPriceQuery(){
+  return !state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly?parseRegularDishPriceQuery(state.query):null;
+}
 // Opt-in only for an exact regular menu section, or an explicitly selected
 // noncocktail family without a menu section. Never infer rates from another scope.
 function regularPriceScanKey(){
@@ -2642,6 +2646,7 @@ function scopedRegularPrice(entry,scope){
 // Study the same already-published exact price corpus as the scan. Do not
 // broaden an unscoped family, a special program or an unresolved dish.
 function priceStudyScopeKey(){
+  if(activeRegularDrinkPriceQuery())return '';
   return SPECIAL_PRICE_STUDY_SECTIONS.has(state.menuSection)?'section:'+state.menuSection:regularPriceScanKey();
 }
 function specialPriceStudyScope(scope=priceStudyScopeKey()){
@@ -2729,19 +2734,21 @@ function regularPriceScopeReference(rates,scope){
     brunchBottomless:brunchRows.some(price=>price.heading==='Bottomless'),brunchDaily:brunchRows.some(price=>price.heading==='Daily Specials · Brunch Special')};
 }
 function selectionPriceRefs(entry){
-  const scope=regularPriceScanKey();
+  const scope=regularPriceScanKey(),priceQuery=activeRegularDrinkPriceQuery();
+  if(priceQuery)return {programRate:null,regularRate:null,priceRecheck:false,lookupRates:studyRound?[]:matchingRegularDrinkPriceRates(entry,priceQuery,state.menuSection)};
   return {programRate:getPublishedCocktailProgramRate(entry,state.menuSection),
     regularRate:!studyRound&&scope&&regularPriceScanScope===scope?scopedRegularPrice(entry,scope):null,
     priceRecheck:!studyRound&&Boolean((state.menuSection&&beverageMenuPriceNeedsRecheck(entry,'section:'+state.menuSection))||(scope&&regularPriceScanScope===scope&&beverageMenuPriceNeedsRecheck(entry,scope)))};
 }
-function selectionPriceMarkup({programRate,regularRate,priceRecheck},programId,regularId){
+function selectionPriceMarkup({programRate,regularRate,priceRecheck,lookupRates=[]},programId,regularId){
+  if(lookupRates.length)return `<p id="${escapeAttribute(regularId)}" class="card-regular-rate drink-price-match">${lookupRates.map(rate=>`<span class="card-brunch-rate"><strong>${escapeHtml(rate.rate)}</strong> · ${escapeHtml(rate.section==='brunch'?'Brunch · '+rate.heading:rate.heading)} regular</span>`).join('')}</p>`;
   return `${priceRecheck?`<p id="${escapeAttribute(regularId)}-recheck" class="card-price-recheck card-regular-rate">Price needs recheck</p>`:''}${programRate?`<p id="${escapeAttribute(programId)}" class="card-program-rate"><strong>${escapeHtml(programRate.rate)}</strong> · Published ${escapeHtml(programRate.program)}</p>`:''}${regularRate?`<p id="${escapeAttribute(regularId)}" class="card-regular-rate">${regularRate.brunchPrices?regularRate.brunchPrices.map(price=>`<span class="card-brunch-rate"><strong>${escapeHtml(price.rate)}</strong> · ${escapeHtml(price.heading)}</span>`).join(''):`<strong>${escapeHtml(regularRate.rate)}</strong> · Published regular${regularRate.heading?' · '+escapeHtml(regularRate.heading):''}`}</p>`:''}`;
 }
 function renderRegularPriceScan(results,visible){
   const scope=regularPriceScanKey();
   if(regularPriceScanScope!==scope)regularPriceScanScope='';
   const toggle=document.querySelector('#regularPriceScanToggle');
-  const count=scope&&!studyRound?results.filter(entry=>scopedRegularPrice(entry,scope)).length:0;
+  const count=scope&&!studyRound&&!activeRegularDrinkPriceQuery()?results.filter(entry=>scopedRegularPrice(entry,scope)).length:0;
   const active=Boolean(count&&regularPriceScanScope===scope);
   if(!count&&document.activeElement===toggle)elements.resultCount.focus({preventScroll:true});
   toggle.hidden=!count;
@@ -2756,11 +2763,17 @@ function renderRegularPriceScan(results,visible){
 function renderResults({ appendFrom = 0, navigationCounts = createNavigationCounts(), results = getFiltered(navigationCounts) } = {}) {
   const visible = results.slice(0, state.visible);
   const ids = visible.map(entry => entry.id);
-  const exactStrength=activeExactStrengthQuery();
+  const exactStrength=activeExactStrengthQuery(),exactPrice=activeRegularDrinkPriceQuery();
+  const priceNote=document.querySelector('#drinkPriceLookupScope');
+  const matchedSource=exactPrice?visible.flatMap(entry=>matchingRegularDrinkPriceRates(entry,exactPrice,state.menuSection))[0]:null;
+  const priceLink=matchedSource&&safeUrl(matchedSource.sourceUrl);
+  const noteMarkup=exactPrice?'Published regular drink price search. Each match has at least one listed amount in the selected menu context. Printed price units remain distinct, not a common per-person or per-drink budget; special rates and unknown prices are separate. Confirm current price, unit and service.'+(priceLink?` Checked ${escapeHtml(matchedSource.checkedAt)}. <a href="${escapeAttribute(priceLink)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular drink menu price source (opens in a new tab)">Menu source ↗</a>`:''):'';
+  if(priceNote.innerHTML!==noteMarkup){if(priceNote.contains(document.activeElement))elements.resultCount.focus({preventScroll:true});priceNote.innerHTML=noteMarkup;}
+  priceNote.hidden=!exactPrice||Boolean(studyRound);
   const regularPriceScan=renderRegularPriceScan(results,visible);
-  const searchContext = JSON.stringify([state.trainingOnly,state.trainingField,state.ingredientsOnly,state.tastingOnly,state.tastingStage,normalizeText(state.query),state.flavor,exactStrength,state.menuSection,regularPriceScan,state.strengthScope==='label-check-needed',numericStrengthEvidenceActive()]);
+  const searchContext = JSON.stringify([state.trainingOnly,state.trainingField,state.ingredientsOnly,state.tastingOnly,state.tastingStage,normalizeText(state.query),state.flavor,exactStrength,exactPrice,state.menuSection,regularPriceScan,state.strengthScope==='label-check-needed',numericStrengthEvidenceActive()]);
   elements.resultCount.textContent = `${results.length} ${results.length === 1 ? 'profile' : 'profiles'}`;
-  renderProgramPriceScope("drinkProgramPriceScope",visible.map(entry=>getPublishedCocktailProgramRate(entry,state.menuSection)).find(Boolean),false);
+  renderProgramPriceScope("drinkProgramPriceScope",exactPrice?null:visible.map(entry=>getPublishedCocktailProgramRate(entry,state.menuSection)).find(Boolean),false);
   renderMenuScopeRecovery(navigationCounts,results.length);
   renderSupplementalResults(navigationCounts,results.length);
   const showStrengthNote = state.scope !== 'recent' && ['abv-asc','abv-desc'].includes(state.sort);
@@ -3497,6 +3510,7 @@ function renderStudy() {
   if (studyRound.mode==='style') { guide.hidden=true; styleStart.setAttribute('aria-expanded','true'); }
   else (studyRound.mode === 'build' ? buildButton : studyRound.mode==='build-field'?buildFieldButton:studyRound.mode === 'pairing' ? pairingButton : studyRound.mode==='table-pairing'?tableStudyButton:studyRound.mode==='terms'?termsButton:studyRound.mode==='products'?productButton:studyRound.mode==='price'?priceButton:studyRound.mode==='strength'?strengthButton:studyRound.mode==='strength-source'?sourcedStrengthButton:studyRound.mode==='dish-price'?dishPriceButton:studyRound.mode==='dish-details'?dishDetailsButton:button).setAttribute('aria-expanded', 'true');
   elements.catalogDeck.hidden = true;
+  document.querySelector('#drinkPriceLookupScope').hidden=true;
   elements.supplementalProductResults.hidden=true;
   document.querySelector('#menuScopeRecovery').hidden=true;
   elements.loadMoreWrap.hidden = true;
@@ -4321,7 +4335,7 @@ function navigatePairingReasons(control,forward){
 // Only expose this switch for exact reviewed shared matches with priced records.
 function renderTablePriceToggle(matches){
   const button=document.querySelector('#tableRegularPriceToggle'),scope=regularPriceScanKey();
-  const count=scope&&!studyRound?matches.filter(({entry})=>scopedRegularPrice(entry,scope)).length:0;
+  const count=scope&&!studyRound&&!activeRegularDrinkPriceQuery()?matches.filter(({entry})=>scopedRegularPrice(entry,scope)).length:0;
   const available=Boolean(count&&tablePairing?.second&&tablePairing.open&&!state.foodUnavailable&&!state.pendingDish);
   if(!available&&document.activeElement===button)elements.resultCount.focus({preventScroll:true});
   button.hidden=!available;button.disabled=!available;
@@ -4342,7 +4356,7 @@ function refreshPairingPriceRows(deck,entries,prefix){
     if(!trigger)continue;
     const entry=selected.get(trigger.dataset.drinkId);
     const refs=entry?selectionPriceRefs(entry):{programRate:null,regularRate:null};
-    const {programRate,regularRate,priceRecheck}=refs,programId=prefix+'ProgramRate-'+trigger.dataset.drinkId,regularId=prefix+'RegularRate-'+trigger.dataset.drinkId;
+    const {programRate,regularRate,priceRecheck,lookupRates}=refs,programId=prefix+'ProgramRate-'+trigger.dataset.drinkId,regularId=prefix+'RegularRate-'+trigger.dataset.drinkId;
     const programScope=prefix+'ProgramPriceScope',regularScope=prefix+'RegularPriceScope';
     const markup=selectionPriceMarkup(refs,programId,regularId);
     const existing=card.querySelector('[data-pairing-price-ref]');
@@ -4350,7 +4364,7 @@ function refreshPairingPriceRows(deck,entries,prefix){
       let slot=existing;
       if(!slot){slot=document.createElement('div');slot.dataset.pairingPriceRef='';(card.querySelector('.table-pairing-type')||trigger.closest('h3')).after(slot);}
       if(slot.innerHTML!==markup)slot.innerHTML=markup;
-      trigger.setAttribute('aria-describedby',[...(programRate?[programId,programScope]:[]),...(regularRate?[regularId,regularScope]:[]),...(priceRecheck?[regularId+'-recheck']:[])].join(' '));
+      trigger.setAttribute('aria-describedby',[...(programRate?[programId,programScope]:[]),...(regularRate?[regularId,regularScope]:[]),...(priceRecheck?[regularId+'-recheck']:[]),...(lookupRates?.length?[regularId,'drinkPriceLookupScope']:[])].join(' '));
       if(programRate)programs.push(programRate);
       if(regularRate)regulars.push(regularRate);
     }else if(existing){existing.remove();trigger.removeAttribute('aria-describedby');}
@@ -4744,7 +4758,7 @@ function tastingCardMarkup(entry,{pairing=false}={}) {
 }
 
 function searchContextMarkup(entry) {
-  if (!normalizeText(state.query)||activeExactStrengthQuery()) return '';
+  if (!normalizeText(state.query)||activeExactStrengthQuery()||activeRegularDrinkPriceQuery()) return '';
   const {labels,direct,partialWord} = searchMatchContext(entry,state.query);
   if (!labels.length) return '';
   // Identity already visible on the card need not be repeated, but hidden
@@ -4829,10 +4843,10 @@ function cardMarkup(entry, index) {
   const tags = cardTags(entry).slice(0, 2);
   const saved = state.favorites.has(entry.id);
   const subtitle = [entry.subtype || entry.varietal, entry.producer].filter(Boolean).join(' · ');
-  const refs=selectionPriceRefs(entry),{programRate,regularRate,priceRecheck}=refs;
+  const refs=selectionPriceRefs(entry),{programRate,regularRate,priceRecheck,lookupRates}=refs;
   const labelCue=state.strengthScope==='label-check-needed'&&strengthScope(entry.strength)==='reference'&&!recordedStrengthConflict(entry)&&needsLabelCheck(entry);
   const labelCueId='cardLabelCheck-'+entry.id;
-  const descriptions=programRate?['cardRate-'+entry.id,'drinkProgramPriceScope']:regularRate?['regularCardRate-'+entry.id,'drinkRegularPriceScope']:priceRecheck?['regularCardRate-'+entry.id+'-recheck']:[];
+  const descriptions=lookupRates?.length?['regularCardRate-'+entry.id,'drinkPriceLookupScope']:programRate?['cardRate-'+entry.id,'drinkProgramPriceScope']:regularRate?['regularCardRate-'+entry.id,'drinkRegularPriceScope']:priceRecheck?['regularCardRate-'+entry.id+'-recheck']:[];
   if(labelCue)descriptions.push(labelCueId);
   return `
     <article class="catalog-card" data-card-id="${escapeAttribute(entry.id)}" style="--card-order:${index % 8}">
@@ -5434,13 +5448,13 @@ function activeSavedGroup() {
 function getFiltered(navigationCounts = null) {
   const group = state.scope === 'favorites' ? activeSavedGroup() : null;
   const members = group ? new Set(group.ids) : null;
-  if(navigationCounts)navigationCounts.supplementalCandidates=(!state.tastingOnly&&!state.pendingDish&&!activeExactStrengthQuery())?findSupplementalProductMatches(supplementalRecipeReferences,state.query,{trainingOnly:state.trainingOnly,trainingField:state.trainingField}):new Map();
+  if(navigationCounts)navigationCounts.supplementalCandidates=(!state.tastingOnly&&!state.pendingDish&&!activeExactStrengthQuery()&&!activeRegularDrinkPriceQuery())?findSupplementalProductMatches(supplementalRecipeReferences,state.query,{trainingOnly:state.trainingOnly,trainingField:state.trainingField}):new Map();
   const filtered = filterCatalog(state.entries, state, {navigationCounts,members});
   if (state.scope === 'recent') {
     const order = new Map(state.recent.map((id, index) => [id, index]));
     return filtered.sort((a, b) => (order.get(a.id) ?? 99) - (order.get(b.id) ?? 99));
   }
-  return sortCatalog(filtered, state.sort, state.query, {trainingOnly:state.trainingOnly,tastingOnly:state.tastingOnly,tastingStage:state.tastingStage});
+  return sortCatalog(filtered, state.sort, activeRegularDrinkPriceQuery()?'':state.query, {trainingOnly:state.trainingOnly,tastingOnly:state.tastingOnly,tastingStage:state.tastingStage});
 }
 
 // Save only at meaningful checkpoints, not on every scroll event. The

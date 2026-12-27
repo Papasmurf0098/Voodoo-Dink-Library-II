@@ -2,6 +2,7 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
+| 861 candidate | Main drink lookup exact currency / under / at-most regular published prices, all existing filter intersections and exact menu section placements. $7 returns 14 beer/RTD profiles; selected brunch $11 Bellini only, $17.99 daily promo excluded. Shared two-dish Stella $7 each clears same-ID ordinary query. |
 | 860 candidate | Existing dish search accepts exact currency / under / at-most regular cash price. Synthetic $19.99 Any service shows exact daypart; Dinner 2 and Lunch 4, no specials; under $12 Gumbo only Lunch small matches while full listed portion rates remain visible. Focus retained on stable source link. No new data or source claims; final333/333 both zones. |
 | 859 candidate | Mixed explicit numeric comparison search offers an optional matching-source scope. Exact 90-proof query narrows candidate list while preserving current comparison; no available source means zero instead of silently widening. Same-tab history retains explicit numeric scope; ordinary name search clears. 44px CSS target; same-strength shortcut follows source scope. Final186/186 both zones; physical measurement pending. |
 | 858 candidate | Five named matching product references including visually verified archived Small Batch 1792 label;136→141/188 source matched,47 recorded-only. Exact 93.7 proof card/table now matched, same-ID ordinary lookup clears cue, alternate unsupported bourbon remains recorded-only; final86/86 both zones. |
