@@ -75,7 +75,9 @@ Main 0ec962274db03360d3d19f6c4d2ce58d5befe7b4; 2,291/zone,442 paths; scope QA ar
 Main 3b223a666778f379eedc8f11abe0d98b3d7b25e7; 2,314/zone,448 paths. [Exact archive and QA](NEXT_SESSION_HISTORY_through-1166.md).
 
 ## Verified 1175 (PR301)
-Main 5c16b0d3efc62970db29c1db7539843d1377716d; 2,342 tests/zone,454 paths. Six simulated narrow workflows; close/reopen old QA tabs to activate updated cache, exact revision verified. [Exact archive](NEXT_SESSION_HISTORY_through-1175.md).
+Main 5c16b0d3efc62970db29c1db7539843d1377716d; 2,342/zone,454 paths. [Exact archive](NEXT_SESSION_HISTORY_through-1175.md).
+
+## Candidate 1184 — manual exact price delta names placement, date, window and current section.
 
 ## Candidate 1183 — archive verified 1175 and measured QA. [Manifest](audits/docs-archive-through-1175.json).
 

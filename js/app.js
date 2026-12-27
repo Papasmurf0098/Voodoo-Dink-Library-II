@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1183;
+const APP_REVISION = 1184;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -7687,7 +7687,9 @@ function comparisonMenuPriceMarkup(entries){
   const comparison=question?.unit==='price-compare'&&exactComparisonPairMatches(question,entries[0].id,entries[1].id)?exactPriceComparisonContext(entries[0],entries[1],question.direction):null;
   const general=!question||!question.unit&&exactComparisonPairMatches(question,entries[0].id,entries[1].id);
   const manual=general?exactPriceComparisonContext(entries[0],entries[1]):null;
-  const manualDifference=manual?.difference?'<p id="compareManualPriceDifference" class="comparison-hint">'+escapeHtml([manual.scope,manual.difference].join(' · '))+'</p>':'';
+  const manualRate=manual?.difference?manual.rows[0].rate:null;
+  const manualPlacement=manualRate?[manualRate.section==='brunch'?'Brunch':'',manualRate.heading,manualRate.window].filter(Boolean).join(' · '):'';
+  const manualDifference=manualRate?'<p id="compareManualPriceDifference" class="comparison-hint">'+escapeHtml(['same published placement',manualPlacement,manual.rows[0].comparable.unit||'unit not separately stated','checked '+manualRate.checkedAt,manual.difference,state.menuSection?'Current menu section only':''].filter(Boolean).join(' · '))+'</p>':'';
   const budget=activeRegularDrinkPriceQuery();
   if(!all.length&&!comparison&&!budget)return '';
   const budgetScope=budget?'Library price search: '+state.query+'. Matching recorded regular prices only; other rates are separate.'+(budget.valid===false?' Invalid price range.':''):'';

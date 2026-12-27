@@ -60,11 +60,13 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1175:** 2,342 tests per zone, 454 paths; six simulated responsive wording, identity, and pairing flows. [PR301](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/301) · [Exact archive](RELEASE_NOTES_HISTORY_through-1175.md).
 
+**Candidate 1184:** Manual price differences name the exact comparable placement and current menu section.
+
 **Candidate 1183:** Preserve exact verified development and deployment evidence.
 
-**Candidate 1182:** Shorter comparative wording/pairing scope while preserving term, fixed drink, and source limits.
+**Candidate 1182:** Shorter exact comparison choice scope.
 
-**Candidate 1181:** Discover general short-name comparisons and test manual scoped differences in public fixture.
+**Candidate 1181:** General Compare guide and QA routes.
 
 **Candidate 1180:** General spoken Compare can resolve one or two short names explicitly; no food-domain guessing.
 
