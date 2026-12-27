@@ -54,7 +54,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 831;
+const APP_REVISION = 832;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -5241,7 +5241,7 @@ function activeSavedGroup() {
   if(group)return group;
   // Only the intentional private, exact label-candidate detour may retain a
   // virtual empty group. It is never added to state.groups or storage.
-  if(state.savedGroup===groupKey(LABEL_CHECK_GROUP)&&validLabelCandidateReturn(history.state?.voodoo?.labelCandidateReturn,location.pathname+location.search)){
+  if(labelQueueReviewAllowed()){
     return {name:LABEL_CHECK_GROUP,ids:[],virtual:true};
   }
   return undefined;
@@ -5430,7 +5430,8 @@ function hydrateFromUrl({ initial = false } = {}) {
   state.pendingDish = state.foodUnavailable ? new URLSearchParams(location.search).get('dish') || '' : '';
   const snapshot = history.state?.voodoo;
   state.savedGroup = state.scope === 'favorites' && state.groups.some(group=>groupKey(group.name)===snapshot?.savedGroup) ? snapshot.savedGroup : '';
-  if(!state.savedGroup&&snapshot?.savedGroup===groupKey(LABEL_CHECK_GROUP)&&validLabelCandidateReturn(snapshot.labelCandidateReturn,location.pathname+location.search))state.savedGroup=snapshot.savedGroup;
+  if(!state.savedGroup&&state.scope==='favorites'&&snapshot?.savedGroup===groupKey(LABEL_CHECK_GROUP)&&
+    (snapshot.labelQueueReview===true||validLabelCandidateReturn(snapshot.labelCandidateReturn,location.pathname+location.search)))state.savedGroup=snapshot.savedGroup;
   state.visible = Math.max(PAGE_STEP, Math.min(state.entries.length, Number(snapshot?.visible) || PAGE_STEP));
   state.scrollY = Math.max(0, Number(snapshot?.scrollY) || 0);
   returnId = snapshot?.returnId || null;
@@ -5480,6 +5481,8 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
     palateReturn:!state.selectedId?(palateReturn||(!push&&palateReturnMatches(previous?.palateReturn)?previous.palateReturn:null)):null,
     referenceExploreReturn:!state.selectedId?(referenceExploreReturn||(!push&&referenceExploreReturnMatches(previous?.referenceExploreReturn,{allowPending:true})?previous.referenceExploreReturn:null)):null,
     labelCandidateReturn:clearLabelCandidateReturn?null:validLabelCandidateReturn(labelCandidateReturn||(!push&&previous?.labelCandidateReturn),url),
+    labelQueueReview:Boolean(!state.selectedId&&state.scope==='favorites'&&state.savedGroup===groupKey(LABEL_CHECK_GROUP)&&!clearLabelCandidateReturn&&
+      (labelCandidateReturn||previous?.labelQueueReview===true||previous?.savedGroup===state.savedGroup&&previous?.labelCandidateReturn?.group===state.savedGroup&&previous.labelCandidateReturn.targetRoute===location.pathname+location.search)),
     labelQueueReturn:!state.selectedId&&state.scope==='favorites'?(labelQueueReturn||(!push&&previous?.labelQueueReturn?.group===state.savedGroup?previous.labelQueueReturn:null)):null,
     parentProfileId: parentProfileId ?? (state.selectedId && previous?.selectedId === state.selectedId ? previous.parentProfileId || '' : ''),
     profileScroll: previous?.selectedId === state.selectedId ? previous?.profileScroll || 0 : 0,
@@ -6978,6 +6981,13 @@ function validLabelCandidateReturn(marker,targetRoute){
      url.searchParams.get('strength')!=='label-check-needed'||url.searchParams.has('drink')||url.pathname+url.search!==marker.originRoute)return null;}catch{return null;}
   return marker;
 }
+// The group may stay deliberately selected after filter changes invalidate
+// the narrower Return marker. Keep that separate, local history permission.
+function labelQueueReviewAllowed(){
+  const snapshot=history.state?.voodoo;
+  return state.scope==='favorites'&&state.savedGroup===groupKey(LABEL_CHECK_GROUP)&&
+    (snapshot?.labelQueueReview===true||Boolean(validLabelCandidateReturn(snapshot?.labelCandidateReturn,location.pathname+location.search)));
+}
 function usableLabelQueueAction(button){
   return button?.isConnected&&!button.disabled&&!button.closest('[hidden],[inert]')&&!state.selectedId&&!studyRound&&!searchTimer&&!profileBackPending&&!closingProfile;
 }
@@ -7172,8 +7182,11 @@ function cardTags(entry) {
 }
 
 function emptyState(counts,strengthCounts=new Map(),tastingCounts=new Map(),dishCounts=new Map(),sectionCounts=new Map()) {
-  if(state.savedGroup===groupKey(LABEL_CHECK_GROUP)&&!labelCheckQueueCount()&&validLabelCandidateReturn(history.state?.voodoo?.labelCandidateReturn,location.pathname+location.search)){
-    return `<div class="empty-state"><span>${icon('bookmark')}</span><h2>No available label checks</h2><p>Return to label candidates to add another bottle or keg reference. Other Saved and unavailable references remain unchanged.</p><button class="button" data-action="remove-filter" data-filter="savedGroup">Show all saved</button></div>`;
+  if(!labelCheckQueueCount()&&labelQueueReviewAllowed()){
+    const exactReturn=history.length>=2&&validLabelCandidateReturn(history.state?.voodoo?.labelCandidateReturn,location.pathname+location.search);
+    const hint=exactReturn?'Return to label candidates to add another bottle or keg reference. ':'Browse label candidates to add another bottle or keg reference. ';
+    const recovery=normalizeText(state.query)?'Search all saved':Object.entries(FILTER_DEFAULTS).some(([key,value])=>state[key]!==value)?'Show matching saved':'Show all saved';
+    return `<div class="empty-state"><span>${icon('bookmark')}</span><h2>No available label checks</h2><p>${hint}Other Saved and unavailable references remain unchanged.</p><button class="button" data-action="remove-filter" data-filter="savedGroup">${recovery}</button></div>`;
   }
   const selectedDish=state.food.find(dish=>dish.id===state.dish);
   if(selectedDish && !(facets.dishCounts.get(selectedDish.id)||0)){
