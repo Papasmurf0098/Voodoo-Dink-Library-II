@@ -266,6 +266,7 @@ export const STRENGTH_SCOPES = Object.freeze({
   'menu-nonalcoholic': 'Menu-designated non-alcoholic',
   unconfirmed: 'Strength not established',
   'menu-strength-conflict':'Menu / product ABV differs',
+  'label-check-needed':'Needs bottle / keg label check',
   ...REFERENCE_ABV_RANGES,
 });
 
@@ -299,6 +300,14 @@ export function recordedStrengthConflict(entry) {
   return {menuAbv,referenceAbv};
 }
 
+// Shared with the explicit private Label checks queue. A reference ABV
+// can still require an expression, vintage or package check; this is a
+// research-needed filter, not a stock or venue-strength confirmation.
+export function needsLabelCheck(entry){
+  return Boolean(entry&&!entry.duplicateOf&&entry.menu?.status==='listed'&&['Whiskey','Spirit','Wine','Beer','RTD'].includes(entry.family)&&
+    !/flight/i.test(entry.category||'')&&(strengthScope(entry.strength)==='unconfirmed'||recordedStrengthConflict(entry)||
+    /unresolved|conditional/i.test(entry.research?.flavorCheck?.status||'')));
+}
 // Bands use only numeric product-reference evidence, not the numeric
 // zero of a menu designation or a recipe/vintage/label-dependent estimate.
 export function strengthRange(strength) {
@@ -1339,7 +1348,8 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
     const sectionMatches=!state.menuSection||sectionKeys.includes(state.menuSection);
     if(!sectionMatches&&(!navigationCounts?.menuSections||!familyMatches||!categoryMatches||!dishMatches))return false;
     const strengthConflict=Boolean((state.strengthScope==='menu-strength-conflict'||navigationCounts?.strengths)&&recordedStrengthConflict(entry));
-    const strengthMatches=state.strengthScope==='menu-strength-conflict'?strengthConflict:matchesStrengthScope(entry.strength,state.strengthScope);
+    const labelCheck=Boolean((state.strengthScope==='label-check-needed'||navigationCounts?.strengths)&&needsLabelCheck(entry));
+    const strengthMatches=state.strengthScope==='menu-strength-conflict'?strengthConflict:state.strengthScope==='label-check-needed'?labelCheck:matchesStrengthScope(entry.strength,state.strengthScope);
     // Strength options predict the active selection ignoring just strength.
     // Ineligible strength still cannot enter dish or tasting-stage counts.
     if(!strengthMatches&&(!navigationCounts?.strengths||!familyMatches||!categoryMatches||!dishMatches))return false;
@@ -1389,6 +1399,7 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
       add(navigationCounts.strengths,'');
       add(navigationCounts.strengths,strengthScope(entry.strength));
       if(strengthConflict)add(navigationCounts.strengths,'menu-strength-conflict');
+      if(labelCheck)add(navigationCounts.strengths,'label-check-needed');
       const range=strengthRange(entry.strength);
       if(range)add(navigationCounts.strengths,range);
     }
