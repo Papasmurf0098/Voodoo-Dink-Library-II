@@ -84,10 +84,14 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 
 [Archive 1146](METRICS_HISTORY_through-1146.md).
 
-1152: 2,276/zone,436 paths; five simulated phone comparisons. [Archive](METRICS_HISTORY_through-1152.md).
+1152: 2,276/zone,436 paths. [Archive](METRICS_HISTORY_through-1152.md).
 
-1158: 2,291 tests/zone, 442 paths. Simulated narrow proof and delayed name choice focus evidence in archive. [Archive](METRICS_HISTORY_through-1158.md).
+1158: 2,291/zone,442 paths. [Archive](METRICS_HISTORY_through-1158.md).
 
-1166: 2,314 tests/zone,448 paths; four simulated workflows, exact keyboard/focus/geometry evidence in archive. [Archive](METRICS_HISTORY_through-1166.md).
+1166: 2,314/zone,448 paths; four simulated flows. [Archive](METRICS_HISTORY_through-1166.md).
 
-1175: 2,342/zone,454 exact paths; live 320×568/root32 wording first scope347px/choice97px all visible; second scope391px/choice97px visible, Return49/97px initial. Peach food/drink 2/2 fully visible & center hit, scope217px; pairing Weller second 1/2 fully visible, 2/2 center hit, h97; no measured overflow/short targets. Both dish/drink Returns; Wine and $8 Beer shared counts0 as evidence gaps. Six simulated workflows, cache update ready then closed own QA tabs, 1175 confirmed. [Archive](METRICS_HISTORY_through-1175.md).
+1175: 2,342/zone,454 paths; six simulated flows; exact geometry in 1183 archive. [Archive](METRICS_HISTORY_through-1175.md).
+
+1192 synthetic: Whiskey 21+123; initial12, Four Ros 1+2; 10 local input operations 5–14ms jsdom (not phone).
+
+1183: 2,366/zone,460 paths (459 exact + one transient503 retry exact). Live 320×568/root32: wording second scope391→347px, Return49→93/97; pairing347→260px, choices1/2→2/2 visible, both center-hit h97; Return now75/97 visible. Zero measured overflow/short targets. Six flows: $3 scoped regular, 17 proof points, manual8.5 ABV points/17 proof, manual $3, general one/two short names incl two Returns. Physical device unverified. [Archive](METRICS_HISTORY_through-1183.md).

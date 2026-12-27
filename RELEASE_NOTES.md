@@ -50,31 +50,41 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1133:** 2,212 tests per zone;411 paths, reversed exact evidence and reload. [PR295](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/295) · [Exact archive](RELEASE_NOTES_HISTORY_through-1133.md).
 
-**Verified 1138:** 2,232/zone,417 paths; QA archived. [PR296](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/296) · [Exact archive](RELEASE_NOTES_HISTORY_through-1138.md).
+**Verified 1138:** 2,232/zone,417 paths. [PR296](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/296) · [Exact archive](RELEASE_NOTES_HISTORY_through-1138.md).
 
-**Verified 1146:** 2,258/zone, 424 exact paths; five scenes archived. [PR297](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/297); [Exact archive](RELEASE_NOTES_HISTORY_through-1146.md).
+**Verified 1146:** 2,258/zone,424 paths. [PR297](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/297); [Exact archive](RELEASE_NOTES_HISTORY_through-1146.md).
 
-**Verified 1158:** 2,291/zone,442 paths; mixed-choice QA archived. [PR299](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/299).
+**Verified 1158:** [Archive](RELEASE_NOTES_HISTORY_through-1158.md). [PR299](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/299).
 
-**Verified 1166:** 2,314 tests per zone, 448 paths; four simulated responsive service workflows and exact Return. [PR300](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/300).
+**Verified 1166:** [Archive](RELEASE_NOTES_HISTORY_through-1166.md). [PR300](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/300).
 
 **Verified 1175:** 2,342 tests per zone, 454 paths; six simulated responsive wording, identity, and pairing flows. [PR301](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/301) · [Exact archive](RELEASE_NOTES_HISTORY_through-1175.md).
 
-**Candidate 1183:** Preserve exact verified development and deployment evidence.
+**Verified 1183:** 2,366 tests per zone, 460 exact paths; scope labels shorter at doubled text and six live comparison flows. [PR302](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/302) · [Exact archive](RELEASE_NOTES_HISTORY_through-1183.md).
 
-**Candidate 1182:** Shorter comparative wording/pairing scope while preserving term, fixed drink, and source limits.
+**Candidate 1194:** Explain scoped separate options in existing guide; archive verified history.
 
-**Candidate 1181:** Discover general short-name comparisons and test manual scoped differences in public fixture.
+**Candidate 1193:** Separate options show scoped palate/vintage references.
 
-**Candidate 1180:** General spoken Compare can resolve one or two short names explicitly; no food-domain guessing.
+**Candidate 1192:** v31 search/more/budget QA.
 
-**Candidate 1179:** Ordinary Compare shows comparable regular price and reference proof/ABV point differences without a named question.
+**Candidate 1191:** Budget-source Return.
 
-**Candidate 1178:** Discover price and proof difference questions through existing examples and public QA.
+**Candidate 1190:** Local separate name search.
 
-**Candidate 1177:** Show exact recorded proof or ABV percentage-point differences, never equivalent serving strength.
+**Candidate 1189:** Separate pagination.
 
-**Candidate 1176:** Show recorded price differences for matched placements, never unlike units or an overall mixed-price rank.
+**Candidate 1188:** Scoped budget-to-source cue.
+
+**Candidate 1187:** Separate-option layout QA.
+
+**Candidate 1186:** Focus separate options.
+
+**Candidate 1185:** Scoped separate choices.
+
+**Candidate 1184:** Manual price scope.
+
+Verified Candidate 1183, Candidate 1182, Candidate 1181, Candidate 1180, Candidate 1179, Candidate 1178, Candidate 1177, Candidate 1176 · [full release](RELEASE_NOTES_HISTORY_through-1183.md).
 
 Verified Candidate 1175, Candidate 1174, Candidate 1173, Candidate 1172, Candidate 1171, Candidate 1170, Candidate 1169, Candidate 1168, Candidate 1167 · [full release](RELEASE_NOTES_HISTORY_through-1175.md).
 
