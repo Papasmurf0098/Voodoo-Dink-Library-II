@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 860:** Find regular dishes by typing an exact currency amount such as $19.99, or budget wording such as under $20 or at most $20 in the existing dish lookup. Results retain exact meal service and all recorded portion prices, emphasizing only matching amounts. Specials, combinations, and add-ons are explicitly separate; no current-price guarantee.
+
 **Candidate 859:** Exact strength comparison searches with mixed source evidence can now be narrowed to eligible matching numeric sources in one tap. The toggle preserves dish, library and additional-reference scopes, pagination and the already-open comparison. It stays explicit when a later numeric query has zero sourced matches and clears on ordinary or invalid searches.
 
 **Candidate 858:** Five named product sources: standard Fortaleza Reposado/Añejo, Casamigos Mezcal Joven, Del Maguey Tobalá and a visually verified 2019 producer booklet photo of 1792 Small Batch at 46.85% / 93.7 proof. 136→141/188 matched. Historic bottle photo scoped to depicted release, not actual venue bottle.
