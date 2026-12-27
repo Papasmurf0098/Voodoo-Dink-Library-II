@@ -1,12 +1,10 @@
 # Voodoo Drink Library · verified scorecard
 
-Earlier detailed metrics through 916 are archived in [exact verified snapshot](METRICS_HISTORY_through-916.md).
+Earlier metrics: [exact verified snapshot](METRICS_HISTORY_through-916.md).
 
 | Metric | Verified result / measurement type |
 |---|---|
-| Verified revision 939 | 1,676 tests per zone; 189 paths. [Exact archive](METRICS_HISTORY_through-939.md). |
-| Verified revision 954 | 1,714 tests per zone; 201 paths. [Exact archive](METRICS_HISTORY_through-954.md). |
-| Verified revision 965 | 1,745 tests per zone; 213 paths. [Exact archive](METRICS_HISTORY_through-965.md). |
+| Verified 939–965 | 1,676→1,745 tests per zone;189→213 paths. Earlier exact archives below. |
 | Catalog | 359 distinct / 360 stored; complete individual review, including265 spirits. |
 | Food | 67 listed / 70 stored; 838 editorial pairing suggestions; 65/67 with reviewed nonalcoholic suggestions. |
 | Original training | 25 sheets, 237 exact lines. |
@@ -19,7 +17,7 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 
 
 
-Detailed earlier 934/938/975/978/980/982/983/985/986 synthetic metrics are preserved in the [1012 metrics archive](METRICS_HISTORY_through-1012.md). Earlier exact verification for 916 and 906 is retained in [through-929 metrics archive](METRICS_HISTORY_through-929.md).
+Earlier layout details: [1012 metrics archive](METRICS_HISTORY_through-1012.md), [929 metrics archive](METRICS_HISTORY_through-929.md).
 
 Archive 916: [Through 916](METRICS_HISTORY_through-916.md). [Archive manifest](audits/docs-archive-through-916.json).
 
@@ -73,6 +71,10 @@ Archive 1018: [Through 1018](METRICS_HISTORY_through-1018.md). [Manifest](audits
 
 Archive 1024: [Through 1024](METRICS_HISTORY_through-1024.md). [Manifest](audits/docs-archive-through-1024.json).
 
-1030 actual Chrome CSS320×568/root32 eight measured views zero overflow/short targets. Exact named price11/14, distinct beer headings no ranking, shared Gumbo/Jambalaya $12, two oyster Beer matches both $7 at 507 CSS px answer height. Budget compare matches7 vs no match12. Core19/19/menu, fresh pack0→25/25 and recheck; no upgrade-retention claim. 302 exact public paths,1926 tests each zone. Desktop simulation, not physical/VoiceOver/disconnected.
+1030: 302/302 paths,1926 tests per zone; eight narrow doubled-text measures zero issues/short targets. Price comparison, exact pairings and new pack25/25; details in1035 archive.
 
 Archive 1030: [Through 1030](METRICS_HISTORY_through-1030.md). [Manifest](audits/docs-archive-through-1030.json).
+
+1035 actual Chrome CSS320×568/root32 nine measurements zero issues/short targets; two-price answer507.31→472.22 CSS px (−35.09,6.9%), original price scope retained, text256→219. Exact ingredient and primary/independent counts and Back checked (one rapid click needed settled retry). Core19/19/menu and25/25 originals retained normal1030→1035;308 exact public paths,1940 tests each zone. Not physical/VoiceOver/disconnect.
+
+Archive 1035: [Through 1035](METRICS_HISTORY_through-1035.md). [Manifest](audits/docs-archive-through-1035.json).
