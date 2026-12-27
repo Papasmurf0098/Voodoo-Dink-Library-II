@@ -49,3 +49,5 @@ Exact verified documentation through 939: [Through 939](METRICS_HISTORY_through-
 Exact verified documentation through 947: [Through 947](METRICS_HISTORY_through-947.md). [Manifest](audits/docs-archive-through-947.json).
 
 Exact verified documentation through 954: [Through 954](METRICS_HISTORY_through-954.md). [Manifest](audits/docs-archive-through-954.json).
+
+Exact verified documentation through 959: [Through 959](METRICS_HISTORY_through-959.md). [Manifest](audits/docs-archive-through-959.json).

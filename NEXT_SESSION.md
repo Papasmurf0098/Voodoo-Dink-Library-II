@@ -1,6 +1,6 @@
 # Voodoo Drink Library II · verified recovery handoff
 
-## Resume immediately — verified revision 954 (after exact archives through 813, 899, 916, 929, 939, 947 and 954)
+## Resume immediately — verified revision 959 (after exact archives through 813, 899, 916, 929, 939, 947, 954 and 959)
 
 Archive source 899: actual main `5bd319828fd53d46ef3260225dbf658bd9587586`; source tree preserved in [899 manifest](audits/docs-archive-through-899.json).
 Archive source 916: actual main `a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0`; source tree preserved in [916 manifest](audits/docs-archive-through-916.json).
@@ -8,32 +8,47 @@ Archive source 929: actual main `6e756cbd97764b0c09c44cf71f44eeaba70b6e84`; sour
 Archive source 939: actual main `c23a198a8538e90dc7d5a25437f79b6c1ac436cc`; source tree preserved in [939 manifest](audits/docs-archive-through-939.json).
 Archive source 947: actual main `4145fdf6de21cb8a5678d8e24342bd16dd49d999`; source tree preserved in [947 manifest](audits/docs-archive-through-947.json).
 Archive source 954: actual main `da7d5a062bb84d61919970f8802afa27d7961ab9`; source tree preserved in [954 manifest](audits/docs-archive-through-954.json).
+Archive source 959: actual main `50a4e79e2ad8151655147f780edb374763847d16`; source tree preserved in [959 manifest](audits/docs-archive-through-959.json).
 
-Earlier verified 947 and 939 exact deployment details are retained in the [954 recovery archive](NEXT_SESSION_HISTORY_through-954.md) and [947 recovery archive](NEXT_SESSION_HISTORY_through-947.md).
+Verified live 959: [PR263](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/263), main `50a4e79e2ad8151655147f780edb374763847d16`, tested merge `4b528ae93170f494162896f796a98ca6b3b5732e`, CI52080041126 NY22/UTC24 1,726/1,726 each, local exact UTC also 1,726/1,726, zero fails/skips, 44 hashes. Pages52081920246 all3 success, 207/207 exact files. Actual simulated 320×568/root32 distinct Sunday brunch and High Noon bucket source scopes; two exact returns with restored focus; generic dish selection Crabcake Benedict 0→5 with selected dish retained, zero measured layout issues/effective short controls in three states. No physical-device claim. User informed 08:34 UTC.
 
-Verified live 954: [PR262](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/262) actual main `da7d5a062bb84d61919970f8802afa27d7961ab9`, exact tree `46541a815d056ff1e72d06a07e24f6e5907350bc`, tested merge `93e05dbec76e8c37b2bb2a83e50fb289a99cec83`. [CI52076902409](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52076902409) NY22/UTC24 each 1,714/1,714, zero skips/fails, 44 hashes. [Pages52079334224](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52079334224) all3 success, 201/201 exact public bytes. Actual simulated CSS320×568/root32: Sunday generic distinct beverage 1 source row and food 11 dishes plus 5 standalone refs; chart exact return and button focus, food counts; explicit today food Crabcake Benedict 0→5, dish retained. Four measured states zero layout issues/effective short controls. No physical-device claim. User informed 08:11 UTC.
+Earlier actual 954,947,939 evidence retained in [959 recovery archive](NEXT_SESSION_HISTORY_through-959.md), [954 archive](NEXT_SESSION_HISTORY_through-954.md) and [947 archive](NEXT_SESSION_HISTORY_through-947.md).
 
 ## Resume the current batch
 
-## Candidate 959 — preserve exact verified 954 development archive
+## Candidate 965 — preserve exact verified 959 development archive
 
-Five source documents from actual published main954, 44759 bytes, prior recovery links and candidate headings retained, unchanged <50k active memory guard. No catalog or runtime behavior change.
+Five source documents from actual published main959, 47151 bytes, prior recovery links and candidate headings retained, unchanged <50k active memory guard. No catalog or runtime behavior change.
 
-## Candidate 958 — independent weekday promotional references link without merging price scopes
+## Candidate 964 — no irrelevant food-loading notice for known drink answers
 
-Recorded Bourbon Bash and Fat Tuesday group charts now offer the separately recorded Happy Hour bar-only source, retaining its own windows, distinct terms and six rows. Exact source/query return and focus, no reverse weekday inference from Happy Hour or product eligibility claim. Generalizes the existing brunch source-control; no second control. RED1→GREEN1, related10/10 UTC; final related and archive guards 15/15 each zone. No data changes.
+Known drink ingredient question opens exact documented source despite optional food loading; no unrelated retry/status or focus steal. Unknown exact dish question retains honest pending status. RED1→GREEN1, final cross-scope11/11 each zone.
 
-## Candidate 957 — resolve generic weekday ambiguity only after recorded dish choice
+## Candidate 963 — exact tasting question
 
-Generic weekday wording alone still offers both recorded sources, not inferred food. After explicitly choosing a compatible local weekday dish, counted food-only recovery becomes available; Sunday Crabcake Benedict + Cocktail 0→4. Validated same-entry reload context, no shared URL or stale day marker; selection and filter preserved, stale midnight invalidates before clearing. RED2→GREEN2 on actual compatible family; test correction verified Wine has zero reviewed matches. Final cross-scope and archive guards 14/14 each zone. No data changes.
+Named drink taste questions land on scoped existing tasting profile; Meiomi reference vs Black Magic expected palate, exact Back, no unsupported fallback. RED2→GREEN2; final17/17 both zones.
 
-## Candidate 956 — link independent brunch beverage source references
+## Candidate 962 — exact named drink ingredient or original build questions
 
-The existing Brunch Special chart now links to the separate recorded High Noon bucket (5) $20 source, with distinct terms; direct bucket source links back to bottomless $17.99 wording (unit not restated). Nested exact query return preserves prior source and original today question, focus, filters; reciprocal link suppressed on an explicit return detour. No current availability, named flavor or per-drink inference. RED2→GREEN2, related10/10 UTC; final related and archive guards 15/15 each zone. No data change.
+“What's in Black Magic Lemonade?” opens exact recorded ingredient references, distinct from “Original training build for Black Magic Lemonade” which lands on preserved original ingredient lines. No confirmed current recipe or allergen claim; unique listed identity and active filters required, unsupported/ambiguous/private scopes excluded. Back returns to exact question and action focus, stale mode rejected. RED→GREEN3/3; final cross-scope and archive guards 15/15 each zone. No data changes.
 
-## Candidate 955 — Monday weekday drink lookup also shows exact named wine roster
+## Candidate 961 — exact named dish component questions open the recorded local detail
 
-Monday sourced Bourbon Bash group does not cover the independently documented wine bottle offer. Today drink or generic weekday questions now offer a separate counted exact Monday wine-section roster (Wine11 profiles) with source boundary, exact prior question return and no inferred current eligibility. No offer for food-only, private or incompatible filters. Stale Monday control refreshes instead of navigating; Sunday→Monday resume reveals it. Focus starts at first beverage choice. RED2→GREEN2; related15/15 UTC, final cross-scope and archive guards 18/18 each zone. No data change.
+“What's in Crabcake Benedict?” opens just the exact recorded dish detail and price context without changing the selected pairing dish, original query or filters. “What comes with Watermelon Salad?” explicitly narrows four component matches to one; can broaden locally then reopen exact detail. No redundant expand button when only one match; partial names, drink, allergy and special-preparation wording excluded. RED1→GREEN1; final related and archive guards 16/16 each zone. No data or recipe claim.
+
+## Candidate 960 — direct exact named dish pairing questions
+
+“What pairs with Raw Oysters?” offers a counted explicit reviewed-pairing action, not automatic dish or family inference. Wine + Gumbo prior selection → Raw Oysters3, exact previous question and dish restored by in-app Back. Zero actual matching pairings stays zero; partial names, products, allergy or special-preparation questions, private/corpus scopes excluded. Same-tab pending food restoration preserves inactive return marker until exact validation; shared routes, stale/tampered counts, pending input and late menu focus guarded. RED missing features→GREEN6/6; final related and archive guards 16/16 each zone. No data or current stock claims.
+
+## Published candidates 955–959 (exact prior detail archived)
+
+- Candidate 959 — preserve exact verified 954 development archive
+- Candidate 958 — independent weekday promotional references link without merging price scopes
+- Candidate 957 — resolve generic weekday ambiguity only after recorded dish choice
+- Candidate 956 — link independent brunch beverage source references
+- Candidate 955 — Monday weekday drink lookup also shows exact named wine roster
+
+Exact detail: [959 recovery archive](NEXT_SESSION_HISTORY_through-959.md).
 
 ## Published candidates 948–954 (exact prior detail archived)
 
@@ -133,3 +148,5 @@ Exact verified documentation through 939: [Through 939](NEXT_SESSION_HISTORY_thr
 Exact verified documentation through 947: [Through 947](NEXT_SESSION_HISTORY_through-947.md). [Manifest](audits/docs-archive-through-947.json).
 
 Exact verified documentation through 954: [Through 954](NEXT_SESSION_HISTORY_through-954.md). [Manifest](audits/docs-archive-through-954.json).
+
+Exact verified documentation through 959: [Through 959](NEXT_SESSION_HISTORY_through-959.md). [Manifest](audits/docs-archive-through-959.json).
