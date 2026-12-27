@@ -101,3 +101,7 @@ Three producer checks (Jack Daniel's No7/Single Barrel Select, Grey Goose) and t
 ## Candidate 838 — six exact liqueur strength references
 
 Separate producer evidence retrieved Dec27: Aperol11%, St‑Germain20%/40 proof, Licor43 Original31%, Green Chartreuse55%, Yellow Chartreuse43%, Amaro Nonino Quintessentia35%. ABV-only clarifier now supports producer references too, exact product not mixed cocktail; unchanged catalog/proof and prior tasting dates. 55/188 explicit matching support, 133 recorded-only. Indexed Cointreau/Grand Marnier not advanced without retrieval. RED2→GREEN17/17 UTC and18/18 NY, candidate worker37f388d940b2d33c22f1da99 44 hashes; candidate only, await 835 verified main before batch 836–838.
+
+## Candidate 839 — source-matched strength recall
+
+New optional source-only practice button only for mixed explicit strength scopes (55/188 across numeric roster, Beer2/9). Exact positive recorded/supplemental evidence, no catalogue query/filter/URL change, no duplicate control for entirely backed/zero-backed roster (unless exact source-only pause needs recovery). Separate per-band strength-source checkpoint keys and source fingerprints. Same-tab pause/resume, Inspect/Return, changed same-ID source guard and pending stale action. Preserves original strength recall and other modes. No catalog/prices/pairings/storage schema changes. Worker b3fc7f541693f340df428dcb,44 hashes. Final affected21/21 each UTC and NY; publish group 836–839 after verified 835.

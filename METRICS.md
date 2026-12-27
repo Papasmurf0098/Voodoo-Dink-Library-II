@@ -2,6 +2,7 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
+| 839 candidate | Mixed reference roster exposes 55 explicitly sourced cards vs 188 general eligible cards (223 visible profiles unchanged); 2/9 Beer. One extra action only in mixed scoped roster, no action when all/no cards sourced. Answer source link required; isolated source and general checkpoints, no URL or local data change. Three focused tests including changed same-ID source and pending search; final affected21/21 each timezone. |
 | 838 candidate | Numeric source support 49→55 of 188 cards, recorded-only 139→133. Six exact producer liqueurs; explicit ABV-only scope, product not mixed cocktail. Cointreau and Grand Marnier not advanced from indexed evidence. RED2→GREEN17/17 UTC and18/18 NY. |
 | 837 candidate | Six exact strength references bring matching evidence 43→49 / 188 cards, recorded-only 145→139. Three producer and three U.S. distributor technical sheets; ABV-only explicit on rum references, no proof inferred or venue confirmation. RED2→GREEN15/15 UTC and16/16 NY. |
 | 836 candidate | Exact source-support recall coverage 38→43 of 188; five verified producer bottling/reference numbers agree with unchanged catalog, recorded-only 150→145. Two RED→GREEN tests; 13 affected UTC and 14 NY. Direct link and checked date in profile source section and answer, no venue claim. |
