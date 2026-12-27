@@ -68,6 +68,8 @@ Main 224954e3f5ad80df0694690a17e4d9394438c23b; 2,232 per zone, 417 paths; five s
 ## Verified 1146 (PR297)
 Main 353df16a840f5bcaed8b037f5ef8632f9ebd0640; 2,258/2,258 dual CI/local NY, 424 exact paths. Five partial-name QA scenes 320×568/root32, seven choices center hit, zero issues; exact Weller and Black Magic Back focus. [Exact archive](NEXT_SESSION_HISTORY_through-1146.md).
 
+## Candidate 1155 — mixed food/drink partial price choices explicitly label domains; no automatic answer, current public filters and Back retained.
+
 ## Candidate 1154 — choice-scope geometry and description coverage; six public comparison/pairing/ambiguity QA scenes.
 
 ## Candidate 1153 — retain visible choice scope when it fits; exact choice focus remains, with accessible scope description. 1146 proof heading y−185…−11 at 320×568/root32.
@@ -84,31 +86,31 @@ Main 353df16a840f5bcaed8b037f5ef8632f9ebd0640; 2,258/2,258 dual CI/local NY, 424
 
 ## Candidate 1147 — immutable verified 1138 archive and measured responsive baseline.
 
-## Candidate 1146 — five public name-choice QA scenes, fixed-kind focus trace, enabled choice visibility and center-hit geometry.
+## Candidate 1146 — Five fixed public QA name-choice scenes.
 
-## Candidate 1145 — suppress deferred source focus during requested close; explicit menu retry focuses the validated name, not newer queries.
+## Candidate 1145 — Close/retry focus guards.
 
-## Candidate 1144 — precise original build and component name choices, with exact wording and optional dish-roster guard.
+## Candidate 1144 — Original build and ingredient wording.
 
-## Candidate 1143 — partial tasting, producer and origin questions explicitly select a listed source, preserving original scope and Back.
+## Candidate 1143 — Tasting/producer/origin recovery.
 
-## Candidate 1142 — explicit exact-name recovery for recorded price, ABV and proof; no historical numeric answer.
+## Candidate 1142 — Partial price, ABV and proof recovery.
 
-## Candidate 1141 — browser Back restores the exact chosen availability name focus, with scoped validation.
+## Candidate 1141 — Exact choice Back focus.
 
-## Candidate 1140 — exact-shaped partial menu questions offer bounded explicit catalog identities, no implied stock.
+## Candidate 1140 — Bounded explicit availability name choice.
 
-## Candidate 1139 — complete digest-backed archive index with prior tests unchanged; future source references no longer depend on fixed header length.
+## Candidate 1139 — Complete archive digest index.
 
-## Candidate 1138 — fixed source QA; preserve price/independent reading order with preceding action and guarded scroll.
+## Candidate 1138 — Fixed source QA and reading order.
 
-## Candidate 1137 — shared dish practice moves to selected pairing heading and survives row replacement/menu recovery.
+## Candidate 1137 — Selected-dish practice.
 
-## Candidate 1136 — exact original field study follows open source and returns to overview when disclosure closes.
+## Candidate 1136 — Original-field practice.
 
-## Candidate 1135 — exact primary and independent stage study action follows its source heading without duplicate controls.
+## Candidate 1135 — Tasting-stage practice.
 
-## Candidate 1134 — place the single numeric study action beside the exact direct answer heading.
+## Candidate 1134 — Numeric source-adjacent practice.
 
 Candidate 1133, Candidate 1132, Candidate 1131, Candidate 1130, Candidate 1129, Candidate 1128 · [Exact archive](NEXT_SESSION_HISTORY_through-1133.md).
 
