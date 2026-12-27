@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1121;
+const APP_REVISION = 1122;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -7772,8 +7772,8 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen,confirmatio
     ${comparisonSharedPalateMarkup([left,right],contexts)}
     ${tastingRows.map(row=>directTasting===row[0]?directPrimaryTastingMarkup([left,right],row[1],contexts,row[0]):comparisonRowMarkup(row,[left,right])).join('')}
     ${comparisonStrengthMarkup([left,right],strength)}
-    ${menuQualifier?serviceMarkup:''}
     ${comparisonConfirmationMarkup([left,right])}
+    ${menuQualifier?serviceMarkup:''}
     ${priceMarkup}
     ${comparisonIndependentTastingMarkup([left,right],directIndependent)}
     ${ingredientMarkup}
