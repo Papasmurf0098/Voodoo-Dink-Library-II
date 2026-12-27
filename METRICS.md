@@ -84,7 +84,7 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 
 [Archive 1146](METRICS_HISTORY_through-1146.md).
 
-1152: 2,276 tests per zone; 436 exact paths; five live simulated phone comparisons verified (proof, independent finish, original glass/garnish, evidence gap, editorial pairing). [Archive](METRICS_HISTORY_through-1152.md).
+1152: 2,276/zone,436 paths; five simulated phone comparisons. [Archive](METRICS_HISTORY_through-1152.md).
 
 1158: 2,291 tests/zone, 442 paths. Simulated narrow proof and delayed name choice focus evidence in archive. [Archive](METRICS_HISTORY_through-1158.md).
 

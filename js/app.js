@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1180;
+const APP_REVISION = 1181;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -68,7 +68,7 @@ const DRINK_QUESTION_SUBTOPICS=Object.freeze([
   ['Compare drinks',["What's the difference between Monkey Shoulder and The Glenlivet 12 Year?",'Compare tasting notes for Monkey Shoulder and Black Magic Lemonade','Compare original training builds for The Big Lebowski and Turbo Lover Espresso Martini','Compare independent finish of Monkey Shoulder and The Glenlivet 12 Year',"How do Monkey Shoulder and Maker's Mark pair with Brick Oven Roasted Chicken?"]],
   ['Menu availability',['Is Eagle Rare 10 Year limited?','Is W.L. Weller Special Reserve in stock?','Which whiskeys have limited availability?','Menu while supplies last']],
   ['Two-drink study',['Study finish of Monkey Shoulder and The Glenlivet 12 Year','Study original glass and garnish for The Big Lebowski and Turbo Lover Espresso Martini',"Study pairings for Monkey Shoulder and Maker's Mark with Brick Oven Roasted Chicken",'Study prices of Bellini and Aperol Spritz','Study proof of Bernheim Original Wheat Whiskey and Mellow Corn']],
-  ['Short names & dishes',['Which has higher proof Weller or Bernheim?','How much is Watermelon?','Does Meiomi Pinot Noir go with oysters?','Which beers under $8 pair with oysters?','Do both Black Magic and Turbo Lover list rosemary syrup?','What is Peach?','Compare pairings for Monkey and Weller with Brick Oven Roasted Chicken','Does Meiomi go with oysters?','Which wines pair with oysters and roasted chicken?','Which beers under $8 pair with roasted chicken and Frenchmen Fried Oysters?','How much more is Turbo Lover than Black Magic Lemonade?','What is the proof difference between Weller and Bernheim Original Wheat Whiskey?']]
+  ['Short names & dishes',['Which has higher proof Weller or Bernheim?','How much is Watermelon?','Does Meiomi Pinot Noir go with oysters?','Which beers under $8 pair with oysters?','Do both Black Magic and Turbo Lover list rosemary syrup?','What is Peach?','Compare pairings for Monkey and Weller with Brick Oven Roasted Chicken','Does Meiomi go with oysters?','Which wines pair with oysters and roasted chicken?','Which beers under $8 pair with roasted chicken and Frenchmen Fried Oysters?','How much more is Turbo Lover than Black Magic Lemonade?','What is the proof difference between Weller and Bernheim Original Wheat Whiskey?',"What's the difference between Monkey Shoulder and Glenlivet?",'Compare Black Magic and Turbo Lover']]
 ]);
 const SEARCH_QUESTION_GROUPS=Object.freeze([
   {label:'Menu and dishes',questions:["What are today's specials?","What's in Crabcake Benedict?",'How much is Gumbo Ya Ya?','Is shrimp listed in Gumbo Ya Ya?']},
