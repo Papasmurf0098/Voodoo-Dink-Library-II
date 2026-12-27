@@ -1,8 +1,42 @@
 # Voodoo Drink Library II · verified recovery handoff
 
-## Resume immediately — verified revision 869 (after exact archive through 813)
+## Resume immediately — verified revision 885 (after exact archive through 813)
+
+Verified live revision 885 through [PR252](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/252), actual main `3cc62e508d4992c88216a3974b515f0013d90277`, tree `82a4145bca4ba465e2a9220748a3522cdcc9130c`, tested head `bd08c0d883be27439e5e4526fd328bd240f22935`, exact tested merge `d692a06229c8d9dd46e96e58e0ec32ae9776dacf`. [CI52060890641](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52060890641) NY22 and UTC24 each 1,547/1,547, zero skipped, 44 release hashes. [Pages52061808269](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52061808269) all three jobs successful, 135/135 exact public files. Actual desktop browser responsive fixture revision885, viewport320×568, root32px, compact `$7-7` 14 profiles (13 Beer + RTD), Herradura Blanco recorded40/80 vs exact producer label46%, no inferred alternate proof, zero measured overflow/short effective targets with Saved 0. No physical iPhone, VoiceOver or offline claim. Main post-merge Validate52061809830 running when checked. User notified 05:21 UTC.
 
 Verified live revision 869 through [PR249](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/249), actual main `d60142c4da12f8b84ee3c791f253d1aeb0503993`, tree `824d5ce93ac2d203b2cca71d1502ab31ade39d56`, tested head `e78d5f812732d25c56ebc332934e7d5ce0d292e8`, exact tested merge `9efaa43f1f1aab5591bf18b0ba884216818f0bdf`. [CI52056265494](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52056265494) NY22/UTC24 each1,514 pass0 skipped0,44 hashes. [Pages52057092208](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52057092208) all3 successful,135/135 exact public paths. Actual desktop fixture CSS320×568 root32px, initial cached862 resolved on close/reopen: revision869, between $7 and $7 14 profiles/Stella regular $7 each; reversed range zero and counted Clear price only recovers359, source hidden; Gumbo Lunch small $11.99 in range with full $21.99 large retained; second-dish $15.99 range six choices including raw oysters Lunch half dozen (1); comparison $13.99 range seven choices, direct dated source link and zero measured overflow/effective short targets. Saved0 after closing. Earlier 862 cloud browser stalled; 869 opened normally, cause not established. No physical iPhone, VoiceOver or installed-offline verification. Local UTC full run finished 1,508 pass, one file-level failure in app-reference-additive-recovery without individual assertion; exact isolated UTC rerun54/54, no repro. Both exact GitHub CI jobs passed1,514; no claim local full pass.
+
+## Candidate 892 testing recovery
+
+Local 891 full UTC found an outdated generic .dish-lookup-note selector (the new hidden Kids note precedes the ordinary special note). Reproduced on 892; test now targets visible #dishOrdinaryLookupNote and preserves original explicit scope assertions. 8/8 each zone.
+
+## Candidate 892 — standalone-only table budget detour
+
+If a second-dish exact budget has zero ordinary menu matches but verified standalone Brunch side matches, offer counted reference action without selecting/creating a paired dish. Explicit query $6 shows Multi-grain Toast $6; existing second pair retained. Invalid and ordinary matching ranges never get a misleading action. Verified fixture $9 actually has two ordinary matches, so corrected test to exact $6 zero. RED1→GREEN1; affected15/15 each zone.
+
+## Candidate 891 — ordering shortcuts focus the actual answer
+
+Kids Menu and Brunch sides are direct navigation actions, not misleading expanded toggles. Each action focuses the actual reference heading; repeated activation still has a usable focus destination and never changes selected dish. Both reference headings keyboard-focusable, hidden panels never focused. RED1→GREEN1; affected10/10 each zone.
+
+## Candidate 890 — paired-table ordering reference detour
+
+Explicit Kids Menu or Brunch sides query in second-dish search offers a direct action opening the existing dish finder instead of pretending references are pairing records. Current first/second dish, private table query, filters and URL preserved. Hidden during pending filter and closed panel; action validates exact live query. RED2→GREEN2; broad19/20 caught native toggle async test timing, repaired both zones2/2.
+
+## Candidate 889 — direct menu reference from global empty drink search
+
+Explicit kids/standalone brunch queries that have no drink results receive one contextual action opening the exact existing dish-finder reference. Keeps drink query, selected adult dish, family, URL and local menu scope separately; no unrelated or invalid price shortcut. RED2→GREEN2; affected10/10 each zone.
+
+## Candidate 888 — one disclosure for both selected dishes’ regular prices
+
+Existing second-dish price disclosure now also shows the separately named primary dish rates and source (or explicit no verified regular price). Secondary search highlighting never leaks into primary values; no table total or combination inference. Swap, clear, study, same-tab and no-shared pairing behavior preserved. RED2→GREEN2; affected19/19 each zone.
+
+## Candidate 887 — separate brunch standalone side price reference
+
+Official Brunch Odds N’ Ends verified 2026-12-27: Cheddar Waffle $10, Multi-grain Toast $6, Bacon $8, Sausage $9, Breakfast Potatoes $9. Explicit button, exact Brunch text and compatible regular currency search surface the separate ordering reference; not pairing IDs or included side/substitution/add-on prices. Source link, adult dish preserved. RED2→GREEN2; affected14/14 each zone.
+
+## Candidate 886 — grouped Kids Menu ordering lookup
+
+Official location-linked menu checked 2026-12-27: ages 12 and under, choice of one side and soft drink; 6 entrées, 5 sides, 2 desserts separately listed. One explicit visible button or kids query shows the separate source-linked reference. No pairing IDs, prices, specific soft drink choices, service hours, included dessert or allergen assertions. Adult dish and URL preserved; same-tab restore. RED2→GREEN2; affected20/20 each zone.
 
 ## Candidate 885 — preserve source-scope regression after exact source audit
 
