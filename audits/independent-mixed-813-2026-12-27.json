@@ -1,0 +1,116 @@
+{
+  "checkedAt": "2026-12-27",
+  "baselineTotal": 291,
+  "total": 296,
+  "scope": "Independent product-specific observations; no venue strength, bottle, keg, recipe, ingredient, allergen, stock or missing-stage inference. The primary and earlier supplementary references are unchanged.",
+  "samples": [
+    {
+      "id": "stella",
+      "family": "Beer",
+      "name": "Stella Artois",
+      "sampleYear": "2022",
+      "dateLabel": "February 10, 2022 review, 5% pale lager; package, batch and tasting date unstated; not confirmation of venue draft or other market strengths",
+      "checkedAt": "2026-12-27",
+      "sourceName": "Zach Mack / Liquor.com",
+      "sourceUrl": "https://www.liquor.com/stella-artois-review-5218669",
+      "rows": [
+        {
+          "stage": "Texture / palate",
+          "line": "Light to medium body, fizzy texture, sweet grain and grass."
+        },
+        {
+          "stage": "Aroma",
+          "line": "Grain, light hops, corn and canned-tomato impressions."
+        },
+        {
+          "stage": "Finish",
+          "line": "Crisp bite, lingering green hops and sweetness."
+        }
+      ]
+    },
+    {
+      "id": "singin-in-havana",
+      "family": "Beer",
+      "name": "Single in Havana",
+      "sampleYear": "2025",
+      "dateLabel": "May 27, 2025 first-person Single in Havana review, 4.5% blonde ale; can pictured, sample package and tasting date unstated",
+      "checkedAt": "2026-12-27",
+      "sourceName": "Maurice Malone / DenimBMC",
+      "sourceUrl": "https://denimbmc.com/barrel-of-monks-single-in-havana-review/",
+      "rows": [
+        {
+          "stage": "Palate",
+          "line": "Mild, delicate guava flavor with a restrained fruit impression."
+        },
+        {
+          "stage": "Aroma",
+          "line": "Faint guava and citrus."
+        },
+        {
+          "stage": "Finish",
+          "line": "Crisp, clean impression."
+        }
+      ]
+    },
+    {
+      "id": "spearfish-amber",
+      "family": "Beer",
+      "name": "Spearfish Amber",
+      "sampleYear": "2018",
+      "dateLabel": "March 8, 2018 post-rename Spearfish Amber first-person review, 5.4%; package and tasting date unstated, not current venue or tap strength",
+      "checkedAt": "2026-12-27",
+      "sourceName": "Dave / Florida Beer Blog",
+      "sourceUrl": "https://floridabeerblog.wordpress.com/2018/03/08/brew-review-spearfish-amber-by-florida-keys-brewing-co-keysbrewing/",
+      "rows": [
+        {
+          "stage": "Recorded flavor context",
+          "line": "Smooth overall impression with earthy hop character balancing caramel malt; distinct stages are unstated."
+        }
+      ]
+    },
+    {
+      "id": "belle-meade-single-barrel-bourbon",
+      "family": "Whiskey",
+      "name": "Belle Meade Single Barrel Bourbon",
+      "sampleYear": "2026",
+      "dateLabel": "October 12, 2026 published purchased ten-year cask-strength sample · barrel 547185, bottle 43, 121.74 proof; not historical barrel 2067, other picks or venue barrel",
+      "checkedAt": "2026-12-27",
+      "sourceName": "Mark Pringle / The People’s Bourbon Review",
+      "sourceUrl": "https://www.peoplesbourbonreview.com/reviews/belle-meade-10-year-cask-strength-single-barrel-bourbon-whiskey-of-the-year",
+      "rows": [
+        {
+          "stage": "Palate",
+          "line": "Cherry cola, caramel, light molasses, pronounced baking spice and a candy-like sweetness; drier oak develops beyond the midpoint."
+        },
+        {
+          "stage": "Recorded flavor context",
+          "line": "The reviewer describes the nose as broadly similar to the palate, without separately enumerating the aromas."
+        }
+      ]
+    },
+    {
+      "id": "pimms-no-1-cup",
+      "family": "Spirit",
+      "name": "Pimm’s No. 1 Cup",
+      "sampleYear": "2011",
+      "dateLabel": "August 15, 2011 article, updated January 2019 · 25% original No. 1 product observations, tasting conditions and day unstated; not a mixed Pimm’s Cup cocktail",
+      "checkedAt": "2026-12-27",
+      "sourceName": "Nicholas L. Hall / Houston Press",
+      "sourceUrl": "https://www.houstonpress.com/restaurants/build-a-bar-pimms-no-1-6436624/",
+      "rows": [
+        {
+          "stage": "Palate",
+          "line": "Clean alcohol impression with gentle citrus and spice."
+        },
+        {
+          "stage": "Aroma",
+          "line": "Alcohol, understated spice and citrus."
+        },
+        {
+          "stage": "Recorded flavor context",
+          "line": "Overall light in character."
+        }
+      ]
+    }
+  ]
+}

@@ -37,7 +37,7 @@ test('searching for full body surfaces the exact original weight wording on a wh
 });
 
 test('explicit body-size queries never read lightly tannic or medium finish as an unrelated body size',()=>{
- const light=['bacardi-superior-rum','espolon-blanco','old-forester-1870-original-batch','planteray-3-stars'].sort();
+ const light=['bacardi-superior-rum','espolon-blanco','old-forester-1870-original-batch','planteray-3-stars','stella'].sort();
  const exact=ids('light body').sort();
  assert.deepEqual(exact,light);
  assert.deepEqual(ids('light bodied').sort(),light);
@@ -50,16 +50,16 @@ test('explicit body-size queries never read lightly tannic or medium finish as a
   const e=entries.find(x=>x.id===id);
   const match=tastingMatchLines(e,'light body','Additional references');
   assert.ok(match.length);
-  const expectedWording=id==='old-forester-1870-original-batch'?/light body and thin mouthfeel/i:/light-to-medium/i;
+  const expectedWording=id==='old-forester-1870-original-batch'?/light body and thin mouthfeel/i:id==='stella'?/light to medium body/i:/light-to-medium/i;
   assert.ok(match.every(r=>r.field==='Texture / palate'&&expectedWording.test(r.line)));
  }
  assert.deepEqual(ids('light body vanilla').sort(),light.filter(id=>['bacardi-superior-rum','old-forester-1870-original-batch','planteray-3-stars'].includes(id)));
  const nav={families:new Map(),categories:new Map(),dishes:new Map(),tastingStages:new Map(),strengths:new Map(),flavors:new Map()};
  const state={...s,query:'light body'};
  const results=filterCatalog(entries,state,{navigationCounts:nav});
- assert.equal(results.length,4);assert.equal(nav.additionalReferenceCount,4);
- assert.equal(nav.tastingStages.get('Additional references'),4);
- assert.equal(nav.tastingStages.get('Additional palate / texture'),4);
+ assert.equal(results.length,5);assert.equal(nav.additionalReferenceCount,5);
+ assert.equal(nav.tastingStages.get('Additional references'),5);
+ assert.equal(nav.tastingStages.get('Additional palate / texture'),5);
  assert.equal(nav.tastingStages.get('Additional finish')||0,0);
  assert.equal(nav.tastingStages.get('Additional aroma')||0,0);
 });

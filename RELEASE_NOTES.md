@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 813:** Five independent exact sample observations fill prior named gaps: 2022 Stella Artois 5%, 2025 Single in Havana 4.5%, post-rename Spearfish Amber 2018 5.4%, Belle Meade 2026 barrel547185 bottle43 121.74 proof and 2011 Pimm’s No.1 25% product observations. 291→296, all earlier objects identical. No venue-strength inference, no staging of unassigned flavors; exact body-range search separately scoped. Focused 11/11 UTC; full CI pending.
+
 **Candidate 812:** In explicit non-combination menu-special scans, regular dish descriptions remain available but are hidden by default, avoiding conflicting portion/ingredient impressions. One scoped toggle restores them; ordinary and typed queries unchanged, same-source special price and practice intact. General Happy Hour bar hours visible beside narrower row conditions; distinct special-only prime rib no longer labeled regular menu. Fat Tuesday group caveat explicitly includes choice, portion and final price. Actual 809 narrow doubled-text burger baseline row 1629.92px, regular description322.38px. Final focused UTC4/4 green; full CI and actual post-deploy layout pending.
 
 **Candidate 811:** Five distinct independent whiskey observations scoped to actual sources: 2026 Solist ex-Bourbon cask-strength sample, 2013 reduced-strength Ex-Bourbon Oak reviewed 2019, historical 2021 Westland American Oak blind sample, 2019 118.9-proof Summer Rye, 2018 historical Jefferson’s Very Old Reserve. 286→291, all previous records retained; recorded cocoa/vanilla context not misassigned to a specific stage. No venue proof, recipe or identity changes. Focused UTC11/11 and NY11/11; affected corpus164/164 UTC. Full CI/deployment pending.

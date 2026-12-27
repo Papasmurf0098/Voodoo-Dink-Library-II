@@ -2,6 +2,7 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
+| 813 candidate | 291→296 independent reviews (157 Whiskey,91 Spirit,34 Wine,13 Beer,1 RTD), 272 aroma/291 palate-texture/250 finish. Prior291 unchanged. Stella exact light-to-medium body and Gator additional finish only explicit new query intersections. Focused11/11 UTC, broad/full/live pending. |
 | 812 candidate | Actual live 809 desktop CSS320×568/root32 Voodoo Smash Burger row1629.92px, separately labeled regular description322.38px. Default special-only scan, one optional scope toggle restores regular text and rate conditions remain. Final focused UTC4/4; actual post-deploy metric pending. |
 | 811 candidate | Independent reviews286→291, 156 Whiskey,90 Spirit,34 Wine,10 Beer,1 RTD; 269 aroma,287 palate/texture,248 finish. All286 original objects exactly unchanged. Focused11/11 UTC and NY, broad affected164/164 UTC; live verification pending. |
 | 810 candidate | Explicit combo lookup visible rows 8→11, six side/five entree roles, one less expansion to see all. Synthetic baseline reproduced incorrect ordinary wings recipe and missing exact cut choices; corrected source-only note and actual cut list. Seven final focused tests UTC, final NY30, earlier affected NY39 and UTC54. Food/price/pairing scopes unchanged; no phone outcome claim. |
