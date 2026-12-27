@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 890;
+const APP_REVISION = 891;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -514,10 +514,10 @@ function renderShell() {
             <summary>Find a dish or menu special</summary>
             <label for="dishLookupInput">Search recorded dishes or special names</label>
             <input id="dishLookupInput" type="search" class="select-control" placeholder="e.g. crab, Wednesday, under $20" autocomplete="off" />
-            <div class="dish-ordering-shortcuts"><button type="button" class="text-button dish-kids-jump" data-action="dish-kids-menu" aria-controls="dishKidsMenu" aria-expanded="false">Kids Menu</button>
-            <button type="button" class="text-button dish-kids-jump" data-action="dish-brunch-standalone" aria-controls="dishBrunchStandalone" aria-expanded="false">Brunch sides</button></div>
+            <div class="dish-ordering-shortcuts"><button type="button" class="text-button dish-kids-jump" data-action="dish-kids-menu" aria-controls="dishKidsMenu">Kids Menu</button>
+            <button type="button" class="text-button dish-kids-jump" data-action="dish-brunch-standalone" aria-controls="dishBrunchStandalone">Brunch sides</button></div>
             <section id="dishKidsMenu" class="dish-kids-reference" aria-labelledby="dishKidsMenuTitle" hidden>
-              <h3 id="dishKidsMenuTitle">Kids Menu · Kids 12 &amp; Under</h3>
+              <h3 id="dishKidsMenuTitle" tabindex="-1">Kids Menu · Kids 12 &amp; Under</h3>
               <p>Served with choice of one side and soft drink.</p>
               <h4>Entrées</h4><ul><li>Grilled Cheese</li><li>Fried Chicken strips</li><li>Mac &amp; Cheese</li><li>Pasta with Butter</li><li>Peanut Butter &amp; Grape Jelly</li><li>Grilled Chicken Breast</li></ul>
               <h4>Sides</h4><ul><li>Cajun waffle fries</li><li>Celery &amp; Carrots</li><li>Side Salad</li><li>Sliced Apples</li><li>Seasonal Veggies</li></ul>
@@ -526,7 +526,7 @@ function renderShell() {
               <a class="text-button dish-kids-jump" href="https://voodoobayou.com/menu/" target="_blank" rel="noopener noreferrer">Official menu ↗ · checked Dec 27, 2026</a>
             </section>
             <section id="dishBrunchStandalone" class="dish-kids-reference" aria-labelledby="dishBrunchStandaloneTitle" hidden>
-              <h3 id="dishBrunchStandaloneTitle">Brunch · Odds N’ Ends</h3>
+              <h3 id="dishBrunchStandaloneTitle" tabindex="-1">Brunch · Odds N’ Ends</h3>
               <ul id="dishBrunchStandaloneRows"></ul>
               <p class="dish-lookup-note">Standalone menu prices, not included side choices or add-on charges. Separate ordering reference, not pairing records. Confirm actual price, portion and availability.</p>
               <a class="text-button dish-kids-jump" href="https://voodoobayou.com/menu/" target="_blank" rel="noopener noreferrer">Official menu ↗ · checked Dec 27, 2026</a>
@@ -1176,7 +1176,9 @@ function handleClick(event) {
     const field=document.querySelector('#dishLookupInput');
     document.querySelector('#dishRegularOptionsOnly').checked=false;
     if(action==='dish-brunch-standalone')document.querySelector('#dishServiceSelect').value='Brunch';
-    field.value=action==='dish-kids-menu'?'Kids Menu':'Brunch sides';field.dispatchEvent(new window.Event('input',{bubbles:true}));field.focus({preventScroll:true});
+    field.value=action==='dish-kids-menu'?'Kids Menu':'Brunch sides';field.dispatchEvent(new window.Event('input',{bubbles:true}));
+    const heading=document.querySelector(action==='dish-kids-menu'?'#dishKidsMenuTitle':'#dishBrunchStandaloneTitle');
+    if(!heading.closest('[hidden]')){heading.focus({preventScroll:true});heading.scrollIntoView?.({block:'nearest',behavior:'instant'});}else field.focus({preventScroll:true});
     return;
   }
   if(action==='browse-menu-linked-dish'){
@@ -4034,8 +4036,6 @@ function renderProgramPriceScope(id,rate,dish) {
 function hideDishPricePracticeClues(){
   for(const id of ['dishLookupResults','dishLookupCount','dishExactMatchToggle','dishSpecialDescriptionsToggle','dishRegularPriceScope','dishProgramPriceScope','dishPriceLookupScope','dishLookupEmpty','dishHappyHourRates','dishKidsMenu','dishBrunchStandalone','selectedDish'])document.querySelector('#'+id).hidden=true;
   document.querySelector('#dishSpecialDescriptionsToggle').disabled=true;
-  document.querySelector('[data-action="dish-kids-menu"]').setAttribute('aria-expanded','false');
-  document.querySelector('[data-action="dish-brunch-standalone"]').setAttribute('aria-expanded','false');
   document.querySelector('[data-action="dish-lookup-more"]').hidden=true;
 }
 // Local lookup controls do not alter the shareable drink selection. Refresh
@@ -4094,15 +4094,13 @@ function renderDishLookup({syncStudy=true}={}) {
   const service = document.querySelector('#dishServiceSelect');
   const optionsOnly=document.querySelector('#dishRegularOptionsOnly').checked;
   const kidsScope=!optionsOnly&&isKidsMenuQuery(field.value);
-  const kids=document.querySelector('#dishKidsMenu'),kidsJump=document.querySelector('[data-action="dish-kids-menu"]');
+  const kids=document.querySelector('#dishKidsMenu');
   if(!kidsScope&&kids.contains(document.activeElement))field.focus({preventScroll:true});
   kids.hidden=!kidsScope||localDishStudyMode(studyRound?.mode);
-  kidsJump.setAttribute('aria-expanded',String(!kids.hidden));
   const standalone=optionsOnly||kidsScope?[]:searchBrunchStandaloneOrdering(field.value,service.value);
   const standalonePanel=document.querySelector('#dishBrunchStandalone'),standaloneRows=document.querySelector('#dishBrunchStandaloneRows');
   if(!standalone.length&&standalonePanel.contains(document.activeElement))field.focus({preventScroll:true});
   standalonePanel.hidden=!standalone.length||localDishStudyMode(studyRound?.mode);
-  document.querySelector('[data-action="dish-brunch-standalone"]').setAttribute('aria-expanded',String(!standalonePanel.hidden));
   const standaloneMarkup=standalone.map(row=>`<li>${escapeHtml(row.name)} · ${escapeHtml(row.rate)}</li>`).join('');
   if(standaloneRows.innerHTML!==standaloneMarkup)standaloneRows.innerHTML=standaloneMarkup;
   const priceQuery=!optionsOnly&&parseRegularDishPriceQuery(field.value);

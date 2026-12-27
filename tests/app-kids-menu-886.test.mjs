@@ -7,7 +7,7 @@ const lookupIds=ui=>[...ui.$('#dishLookupResults').querySelectorAll('[data-dish]
 test('Kids Menu is a grouped reference, not adult dishes, pairing records or inferred prices',async()=>{
  const ui=await mount('?family=Wine&dish=raw-oysters');try{
  const href=ui.win.location.href;ui.click('#dishLookup summary');await until(()=>ui.win.document.activeElement.id==='dishLookupInput');
- ui.click('[data-action="dish-kids-menu"]');const panel=ui.$('#dishKidsMenu');assert.equal(panel.hidden,false);assert.match(ui.$('#dishLookupCount').textContent,/Kids Menu reference · 13 listed choices/);assert.equal(ui.$('[data-action="dish-kids-menu"]').getAttribute('aria-expanded'),'true');
+ ui.click('[data-action="dish-kids-menu"]');const panel=ui.$('#dishKidsMenu');assert.equal(panel.hidden,false);assert.match(ui.$('#dishLookupCount').textContent,/Kids Menu reference · 13 listed choices/);assert.equal(ui.$('[data-action="dish-kids-menu"]').getAttribute('aria-controls'),'dishKidsMenu');assert.equal(ui.win.document.activeElement.id,'dishKidsMenuTitle');
  assert.equal(panel.querySelectorAll('li').length,13);assert.match(panel.textContent,/Kids 12 & Under/i);assert.match(panel.textContent,/one side and soft drink/i);
  assert.match(panel.textContent,/Mac & Cheese/);assert.match(panel.textContent,/Seasonal Veggies/);assert.match(panel.textContent,/Ice Cream Scoop/);
  assert.match(panel.textContent,/Prices.*not stated/is);assert.match(panel.textContent,/Dessert.*not stated as included/is);
