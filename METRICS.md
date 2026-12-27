@@ -24,6 +24,8 @@ Earlier: [916 snapshot](METRICS_HISTORY_through-916.md).
 | Verified1117 | 2,153 tests per zone; 399 paths exact, one 503 retry; Details archived. |
 | Verified1122 | 2,167 tests/zone; 399 exact paths. Five 320×568/root32 scenes: zero measured overflow and effective targets under 44px; profile and comparison toolbar fully visible. |
 | Verified1127 | 2,189 tests/zone, 405 exact paths. 320×568/root32 generic prepare/return: 96.6px high, center hit, zero issues/short targets; direct proof prepare top −2,011.6px before 1134. |
+| Verified1146 | 2,258 per zone, 424 exact paths. Chrome 320×568/root32: seven choices fully visible/center hit across five scenes; 56–97px high, 263px wide; zero measured overflow or short targets. Exact Weller and Black Magic Back focus. |
+| Verified1138 | 2,232 tests per zone and 417 exact paths; Chrome simulated 320×568/root32: proof action y−2012→194, 97px visible; price 97px, independent/original/pairing each 137px visible; all five center hit true, zero overflow/effective short targets. |
 | Verified1133 | 2,212 tests/zone; 411 exact paths; exact reversed price and independent stages, shared original marks/reload/return. |
 | Physical device | Desktop CSS viewport and text simulation only; physical iPhone/VoiceOver/install-disconnect unverified. |
 
@@ -62,17 +64,17 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 1051: 1980 each/326 paths; exact natural service queries, details archived.
 [Archive 1051](METRICS_HISTORY_through-1051.md). [Manifest](audits/docs-archive-through-1051.json).
 
-1056: 1993 each/326 paths. Actual 320×568/root32 ABV card542.4×263 unchanged, rectangular border encloses text, outcome highlighted. Guide Drink jump229px vs old heading1701px; one tap focuses heading at15.8px. Two source findings in first screen, component858px caution below fold (1061). Zero effective short/overflow. Desktop only.
+1056: 1,993/zone,326 paths; ABV and guide geometry archived.
 [Archive 1056](METRICS_HISTORY_through-1056.md). [Manifest](audits/docs-archive-through-1056.json).
 [Archive 1061](METRICS_HISTORY_through-1061.md).
 
-1061: 2,001 per zone / 332 exact paths. Actual Chrome outer panel scroll116→0, reader3025 unchanged; narrow 320×568/root32 toolbar visible and close hit, reader12633; no measured layout/target issues. Desktop simulation only.
+1061: 2,001/zone,332 paths; fixed reader and modal focus archived.
 [Archive 1066](METRICS_HISTORY_through-1066.md).
 
-1066: 2,011 each /338 exact paths. Chrome 320×568/root32 marker top136.8, return control top−458; reciprocal source field focus and fixed toolbar hit true, no measured overflow/undersize. Rapid close/reload reopened; settled closure retained (1074/1075 pending live).
+1066: 2,011/zone,338 paths; source marker, return and disclosure checks archived.
 [Archive 1071](METRICS_HISTORY_through-1071.md).
 
-1071: 2020 per zone,344 exact paths. Actual 320×568/root32 direct tasting answer717.9×263; reader header136–236, scope ends560, names569. No measured width/target issue. Candidates1080/1081 to improve; desktop simulation.
+1071: 2,020/zone,344 paths; direct tasting geometry archived.
 [Archive 1076](METRICS_HISTORY_through-1076.md).
 [Archive 1082](METRICS_HISTORY_through-1082.md).
 [Archive 1087](METRICS_HISTORY_through-1087.md).
@@ -90,3 +92,7 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 [Archive 1127](METRICS_HISTORY_through-1127.md).
 
 [Archive 1133](METRICS_HISTORY_through-1133.md).
+
+[Archive 1138](METRICS_HISTORY_through-1138.md).
+
+[Archive 1146](METRICS_HISTORY_through-1146.md).

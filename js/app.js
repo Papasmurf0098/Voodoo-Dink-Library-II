@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1146;
+const APP_REVISION = 1152;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -9269,21 +9269,68 @@ function namedTastingQuestionSubject(query){
 }
 function namedOriginQuestionSubject(query){return /^where is (.+) from$/.exec(normalizeText(query))?.[1]||'';}
 function namedProducerQuestionSubject(query){return /^who makes (.+)$/.exec(normalizeText(query))?.[1]||'';}
+function namedNumericComparisonIntent(query){
+  const text=normalizeText(query),numeric=/^which has (?:the )?(higher|lower) (abv|proof) (.+)$/.exec(text),cost=/^which (is cheaper|is more expensive|has (?:the )?(?:higher|lower) regular price) (.+)$/.exec(text);
+  if(numeric)return {words:numeric[3],unit:numeric[2]+'-compare',direction:numeric[1],kind:numeric[2],prefix:'Which has '+numeric[1]+' '+numeric[2]+' '};
+  if(cost){const higher=/higher|more expensive/.test(cost[1]);return {words:cost[2],unit:'price-compare',direction:higher?'higher':'lower',kind:'price',prefix:higher?'Which is more expensive ':'Which is cheaper '};}
+  return null;
+}
+function namedSourceComparisonIntent(query){
+  const text=normalizeText(query),tasting=/^compare (?:the )?tasting notes (?:for|of) (.+)$/.exec(text),
+    build=/^compare original (?:training )?builds (?:for|of) (.+)$/.exec(text),
+    field=/^compare original (?:training )?(ingredients|ingredient lines|build method|batch pour|ice and method|ice|glass and garnish|presentation) (?:for|of) (.+)$/.exec(text),
+    ingredients=/^compare (?:recorded )?ingredients (?:for|of) (.+)$/.exec(text),
+    stage=/^compare (?:the )?(palate|aroma|body|finish) (?:for|of) (.+)$/.exec(text),
+    independent=/^compare independent (tasting notes|palate|aroma|finish) (?:for|of) (.+)$/.exec(text);
+  const fields={'ingredients':'ingredients','ingredient lines':'ingredients','build method':'build','batch pour':'build','ice and method':'ice','ice':'ice','glass and garnish':'presentation','presentation':'presentation'};
+  if(tasting)return {words:tasting[1],unit:'tasting-compare',kind:'tasting notes',prefix:'Compare tasting notes for '};
+  if(build)return {words:build[1],unit:'build-compare',kind:'original training builds',prefix:'Compare original builds for '};
+  if(field)return {words:field[2],unit:'build-compare-'+fields[field[1]],kind:'original '+field[1],prefix:'Compare original '+field[1]+' for '};
+  if(ingredients)return {words:ingredients[1],unit:'ingredient-compare',kind:'recorded ingredients',prefix:'Compare recorded ingredients for '};
+  if(stage)return {words:stage[2],unit:'tasting-compare-'+stage[1],kind:stage[1],prefix:'Compare '+stage[1]+' of '};
+  if(independent)return {words:independent[2],unit:'independent-compare'+(independent[1]==='tasting notes'?'':'-'+independent[1]),kind:'independent '+independent[1],prefix:'Compare independent '+independent[1]+' of '};
+  return null;
+}
+function oneSidedComparisonChoice(query,intent,delimiters,join){
+  if(!intent||exactNamedDrinkComparison(query))return null;
+  const matches=[];
+  for(const split of intent.words.matchAll(delimiters)){
+    const leftWords=intent.words.slice(0,split.index),rightWords=intent.words.slice(split.index+split[0].length),left=exactListedDrinkName(leftWords),right=exactListedDrinkName(rightWords);
+    if(Boolean(left)===Boolean(right))continue;
+    matches.push({anchor:left||right,words:left?rightWords:leftWords,anchorFirst:Boolean(left)});
+  }
+  if(matches.length!==1)return null;
+  const {anchor,words,anchorFirst}=matches[0];
+  if(filterCatalog([anchor],{...state,query:''}).length!==1)return null;
+  return {words,historical:false,eligible:entry=>entry.id!==anchor.id,label:'recorded '+intent.kind+' comparison · '+anchor.name+' is fixed.',
+    question:name=>intent.prefix+(anchorFirst?anchor.name+join+name:name+join+anchor.name)+(intent.suffix||'')+'?'};
+}
+function numericComparisonChoiceIntent(query){
+  return oneSidedComparisonChoice(query,namedNumericComparisonIntent(query),/ (?:or|vs|versus) /g,' or ');
+}
+function sourceComparisonChoiceIntent(query){
+  return oneSidedComparisonChoice(query,namedSourceComparisonIntent(query),/ (?:and|with|to|vs|versus) /g,' and ');
+}
 // Preserve the existing precise question grammar and unit. Choices never
 // substitute another question type or imply an answer.
+function possibleListedDishName(words){
+  return state.foodUnavailable||dishProgramNames.has(words)||state.food.some(dish=>dish.status==='listed'&&[dish.name,...(dish.aliases||[])].some(name=>(' '+normalizeText(name)+' ').includes(' '+words+' ')));
+}
 function namedDrinkChoiceIntent(query){
+  const comparison=numericComparisonChoiceIntent(query)||sourceComparisonChoiceIntent(query)||dishComparisonChoiceIntent(query);if(comparison)return comparison;
+  const pairing=singlePairingChoiceIntent(query);if(pairing)return pairing;
   const availability=namedAvailabilityQuestionSubject(query);
   if(availability)return {words:availability,historical:true,label:'no stock answer is established.',question:name=>'Is '+name+(explicitLimitedAvailabilityQuestion(query)?' limited?':' available?')};
   const strength=namedStrengthQuestionIntent(query);
   if(strength)return {words:strength.words,historical:false,eligible:entry=>Boolean(formatStrength(entry.strength)||entry.strength?.note),label:'recorded reference strength only.',question:name=>(strength.unit?'What proof is ':'How strong is ')+name+'?'};
   const price=namedPriceQuestionSubject(query);
-  if(price&&!exactListedDishName(price))return {words:price,historical:false,label:'recorded price only; confirm current price.',question:name=>'How much is '+name+'?'};
+  if(price&&!possibleListedDishName(price))return {words:price,historical:false,label:'recorded price only; confirm current price.',question:name=>'How much is '+name+'?'};
   const build=namedOriginalBuildQuestionSubject(query);
   if(build)return {words:build,historical:false,eligible:entry=>Boolean(getBuildSheet(entry)?.text?.ingredients?.length),label:'original training only; confirm current recipe.',question:name=>'Original build for '+name};
   const component=namedComponentQuestionIntent(query);
   // A food/drink wording question must not guess its domain. Wait for the
   // optional dish roster and reject any complete or partial listed dish name.
-  if(component&&!state.foodUnavailable&&!dishProgramNames.has(component.dishWords)&&!state.food.some(dish=>dish.status==='listed'&&[dish.name,...(dish.aliases||[])].some(name=>(' '+normalizeText(name)+' ').includes(' '+component.dishWords+' '))))return {
+  if(component&&!possibleListedDishName(component.dishWords))return {
     words:component.dishWords,historical:false,eligible:entry=>Boolean(entry.ingredients?.length||getBuildSheet(entry)?.text?.ingredients?.length),
     label:'recorded wording only; not allergen verification.',question:name=>'Does '+name+' list '+component.words+'?'
   };
@@ -9298,22 +9345,41 @@ function namedDrinkChoiceIntent(query){
 function exactListedDrinkName(name){
   return resolveExactListedDrink(state.entries,name);
 }
-function exactNamedDishPairingComparison(query,menuPending=false){
+function namedDishPairingParts(query,menuPending=false){
   const text=normalizeText(query).replace(/^study pairings for /,'compare pairings for '),explicit=/^compare pairings for (.+)$/.exec(text),spoken=/^(?:how do |do (?:both )?)(.+)$/.exec(text);
-  const words=explicit?.[1]||spoken?.[1];if(!words)return null;
-  const matches=new Map();
-  // Parse every possible delimiter, accepting only a single full named
-  // dish and unique distinct drink pair. No inferred ranking or fuzzy names.
+  const words=explicit?.[1]||spoken?.[1];if(!words)return [];
+  const parts=[];
   for(const boundary of words.matchAll(explicit?/ with /g:/ (?:pair|go) with /g)){
     const dishWords=words.slice(boundary.index+boundary[0].length),dish=exactListedDishName(dishWords);
     if(!dish&&!(menuPending&&dishWords.length>0&&dishWords.length<=120))continue;
-    const pair=words.slice(0,boundary.index);
+    parts.push({pair:words.slice(0,boundary.index),dish,dishWords});
+  }
+  return parts;
+}
+function exactNamedDishPairingComparison(query,menuPending=false){
+  const matches=new Map();
+  // Parse every possible delimiter, accepting only a single full named
+  // dish and unique distinct drink pair. No inferred ranking or fuzzy names.
+  for(const {pair,dish,dishWords} of namedDishPairingParts(query,menuPending)){
     for(const split of pair.matchAll(/ (?:and|vs|versus) /g)){
       const entry=exactListedDrinkName(pair.slice(0,split.index)),second=exactListedDrinkName(pair.slice(split.index+split[0].length));
       if(entry&&second&&entry.id!==second.id)matches.set(entry.id+'|'+second.id+'|'+(dish?.id||dishWords),{entry,second,dish,mode:'compare',unit:'pairing-compare',...(menuPending?{dishWords}:{})});
     }
   }
   return matches.size===1?[...matches.values()][0]:null;
+}
+function dishComparisonChoiceIntent(query){
+  if(state.foodUnavailable||normalizeText(query).startsWith('study '))return null;
+  const parts=namedDishPairingParts(query);if(parts.length!==1)return null;
+  const {pair,dish}=parts[0];
+  const choice=oneSidedComparisonChoice(query,{words:pair,kind:'pairing with '+dish.name,prefix:'Compare pairings for ',suffix:' with '+dish.name},/ (?:and|vs|versus) /g,' and ');
+  return choice&&!possibleListedDishName(choice.words)?choice:null;
+}
+function singlePairingChoiceIntent(query){
+  if(state.foodUnavailable)return null;
+  const intent=namedDrinkDishQuestionIntent(query),dish=intent&&exactListedDishName(intent.dishWords);
+  if(!dish||exactListedDrinkName(intent.drinkWords)||possibleListedDishName(intent.drinkWords))return null;
+  return {words:intent.drinkWords,historical:false,label:'recorded pairing with '+dish.name+'; missing suggestion is an evidence gap.',question:name=>'Does '+name+' pair with '+dish.name+'?'};
 }
 function primaryCompareStage(unit){
   const stages={'tasting-compare':'Palate','tasting-compare-palate':'Palate','tasting-compare-aroma':'Aroma','tasting-compare-body':'Body','tasting-compare-finish':'Finish'};return Object.hasOwn(stages,unit)?stages[unit]:'';
@@ -9371,22 +9437,24 @@ function computeExactNamedDrinkComparison(query){
   }
   const namedDish=exactNamedDishPairingComparison(query);if(namedDish)return namedDish;
   if(/^do /.test(normalizeText(query)))return exactNamedComponentComparison(query);
-  const text=normalizeText(query),numeric=/^which has (?:the )?(higher|lower) (abv|proof) (.+)$/.exec(text),cost=/^which (is cheaper|is more expensive|has (?:the )?(?:higher|lower) regular price) (.+)$/.exec(text);
-  const spoken=/^(?:(?:what is|whats) the difference between (.+)|how do (.+) compare)$/.exec(text),tasting=/^compare (?:the )?tasting notes (?:for|of) (.+)$/.exec(text),build=/^compare original (?:training )?builds (?:for|of) (.+)$/.exec(text),buildField=/^compare original (?:training )?(ingredients|ingredient lines|build method|batch pour|ice and method|ice|glass and garnish|presentation) (?:for|of) (.+)$/.exec(text),ingredients=/^compare (?:recorded )?ingredients (?:for|of) (.+)$/.exec(text),stage=/^compare (?:the )?(palate|aroma|body|finish) (?:for|of) (.+)$/.exec(text),independent=/^compare independent (tasting notes|palate|aroma|finish) (?:for|of) (.+)$/.exec(text);
-  const explicit=text.startsWith('compare ')||Boolean(spoken),words=numeric?numeric[3]:cost?cost[2]:tasting?tasting[1]:build?build[1]:buildField?buildField[2]:ingredients?ingredients[1]:stage?stage[2]:independent?independent[2]:spoken?(spoken[1]||spoken[2]):explicit?text.slice(8):text;
-  const delimiters=numeric||cost?/ (?:or|vs|versus) /g:explicit?/ (?:and|with|to|vs|versus) /g:/ (?:vs|versus) /g;
-  const fields={'ingredients':'ingredients','ingredient lines':'ingredients','build method':'build','batch pour':'build','ice and method':'ice','ice':'ice','glass and garnish':'presentation','presentation':'presentation'};
+  const text=normalizeText(query),numeric=namedNumericComparisonIntent(query),source=namedSourceComparisonIntent(query);
+  const spoken=/^(?:(?:what is|whats) the difference between (.+)|how do (.+) compare)$/.exec(text);
+  const explicit=text.startsWith('compare ')||Boolean(spoken),words=numeric?numeric.words:source?source.words:spoken?(spoken[1]||spoken[2]):explicit?text.slice(8):text;
+  const delimiters=numeric?/ (?:or|vs|versus) /g:explicit?/ (?:and|with|to|vs|versus) /g:/ (?:vs|versus) /g;
   const pairs=new Map();
   for(const match of words.matchAll(delimiters)){
     const left=exactListedDrinkName(words.slice(0,match.index)),right=exactListedDrinkName(words.slice(match.index+match[0].length));
-    if(left&&right&&left.id!==right.id)pairs.set(left.id+'|'+right.id,{entry:left,second:right,mode:'compare',...(numeric?{unit:numeric[2]+'-compare',direction:numeric[1]}:cost?{unit:'price-compare',direction:/higher|more expensive/.test(cost[1])?'higher':'lower'}:tasting?{unit:'tasting-compare'}:build?{unit:'build-compare'}:buildField?{unit:'build-compare-'+fields[buildField[1]]}:ingredients?{unit:'ingredient-compare'}:stage?{unit:'tasting-compare-'+stage[1]}:independent?{unit:'independent-compare'+(independent[1]==='tasting notes'?'':'-'+independent[1])}:{})});
+    if(left&&right&&left.id!==right.id)pairs.set(left.id+'|'+right.id,{entry:left,second:right,mode:'compare',...(numeric?{unit:numeric.unit,direction:numeric.direction}:source?{unit:source.unit}:{})});
   }
   return pairs.size===1?[...pairs.values()][0]:null;
 }
-function drinkDishQuestionSubject(query){
+function namedDrinkDishQuestionIntent(query){
   const text=normalizeText(query),match=/^does (.+) (?:pair|go) with (.+)$/.exec(text);
-  if(!match)return null;
-  const entry=exactListedDrinkName(match[1]);return entry?{entry,words:match[2]}:null;
+  return match?{drinkWords:match[1],dishWords:match[2]}:null;
+}
+function drinkDishQuestionSubject(query){
+  const intent=namedDrinkDishQuestionIntent(query),entry=intent&&exactListedDrinkName(intent.drinkWords);
+  return entry?{entry,words:intent.dishWords}:null;
 }
 function exactDrinkDishPairingCheck(query){
   const named=drinkDishQuestionSubject(query),dish=named&&exactListedDishName(named.words);
@@ -10267,7 +10335,7 @@ function renderPartialFoodProgramRecovery(current=null){
   }else button.removeAttribute('aria-label');
 }
 function foodProgramQueryUnavailable(){
-  return programReferenceChooserAllowed()&&state.foodUnavailable&&Boolean(exactFoodProgramQuery(state.query)||exactFoodBudgetQuery(state.query)||isVenueDayFoodQuery(state.query)||isVenueDayChoiceQuery(state.query)||pairingQuestionSubject(state.query)||drinkDishQuestionSubject(state.query)||exactNamedDishPairingComparison(state.query,true)||(dishDetailQuestionSubject(state.query)||namedPriceQuestionSubject(state.query)||namedComponentQuestionIntent(state.query))&&!exactDrinkQuestion());
+  return programReferenceChooserAllowed()&&state.foodUnavailable&&Boolean(exactFoodProgramQuery(state.query)||exactFoodBudgetQuery(state.query)||isVenueDayFoodQuery(state.query)||isVenueDayChoiceQuery(state.query)||pairingQuestionSubject(state.query)||namedDrinkDishQuestionIntent(state.query)||namedDishPairingParts(state.query,true).length||(dishDetailQuestionSubject(state.query)||namedPriceQuestionSubject(state.query)||namedComponentQuestionIntent(state.query))&&!exactDrinkQuestion());
 }
 function renderFoodProgramQueryStatus(){
   const notice=document.querySelector('#foodProgramQueryStatus'),button=document.querySelector('#foodProgramQueryRetry'),show=foodProgramQueryUnavailable();

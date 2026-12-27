@@ -1,0 +1,37 @@
+{
+  "sourceCommit": "353df16a840f5bcaed8b037f5ef8632f9ebd0640",
+  "sourceTree": "6e657ee1d8ef51f1b18a3f02f42e77d0f957d07d",
+  "archivedBytes": 48345,
+  "files": [
+    {
+      "name": "README.md",
+      "archive": "README_HISTORY_through-1146.md",
+      "bytes": 18422,
+      "sha256": "3a3ae0f42583965fa6a30b3791371456094e270bf56421c2eca4b5fba02407e3"
+    },
+    {
+      "name": "NEXT_SESSION.md",
+      "archive": "NEXT_SESSION_HISTORY_through-1146.md",
+      "bytes": 12001,
+      "sha256": "66e631d37acbcaaf58a6242d29f7a7cf70353d74a341e6e285679ac4ebb924b2"
+    },
+    {
+      "name": "BACKLOG.md",
+      "archive": "BACKLOG_HISTORY_through-1146.md",
+      "bytes": 3943,
+      "sha256": "d1a20c34b724cf7f85949f4f0993ad6697b5cc4b473d9879f53fea394d0b3a46"
+    },
+    {
+      "name": "METRICS.md",
+      "archive": "METRICS_HISTORY_through-1146.md",
+      "bytes": 6136,
+      "sha256": "b7fc407cf607df0db4d65575d64d677d244e1070dee9921ac32ca5aa4a8d2405"
+    },
+    {
+      "name": "RELEASE_NOTES.md",
+      "archive": "RELEASE_NOTES_HISTORY_through-1146.md",
+      "bytes": 7843,
+      "sha256": "b4eb9ef418d2b506622fc5c714702565bfaa7c283aabe3ab523312d6c3048f82"
+    }
+  ]
+}
