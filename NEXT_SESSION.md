@@ -27,6 +27,10 @@ Earlier verification: [1006 recovery archive](NEXT_SESSION_HISTORY_through-1006.
 
 ## Resume the current batch
 
+## Candidate 1015 — compact exact tasting answers in unfiltered searches.
+
+Remove 21 redundant characters only when no other tasting restrictions exist; keep actual filter scope and all evidence caveats. Preserve established ingredient-action copy (broader test caught the incompatible change). Bourbon zero-match copy 216→195 characters; RED1→GREEN2; final 26/26 each NY/UTC. 1014 broader NY77/77.
+
 ## Candidate 1014 — deferred Back/close focus respects newer interaction.
 
 Three reproducible races (tasting return, ingredient return, profile close) stole focus from a newly edited search before URL debounce. Shared frame guard preserves new focus/scroll, pending text and route while retaining normal exact returns. RED3→GREEN3; 20/20 related tests each NY/UTC; 1013 broader NY111/111.
