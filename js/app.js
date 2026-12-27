@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1078;
+const APP_REVISION = 1079;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -7109,6 +7109,17 @@ function comparisonRowMarkup([label,get,id,dishId],entries) {
 // Reuse the exact existing per-dish reason/guidance logic twice, retaining
 // one pairing jump and one return. Names stay visible on stacked screens.
 function comparisonPairingMarkup(choice,entries){
+  // For an already chosen named comparison, the drinks' exact saved
+  // pairing references survive loss of the optional menu. Do not replace
+  // the selected-dish answer with unrelated dish names or invent service.
+  const pending=state.foodUnavailable&&choice!=='library'&&choice!=='all'&&!String(choice).startsWith('table:')
+    ?exactNamedDishPairingComparison(state.query,true):null;
+  if(pending?.entry.id===entries[0].id&&pending.second.id===entries[1].id){
+    const pair=entry=>entry.pairings?.restaurant?.find(row=>row.dishId===choice),names=[...new Set(entries.map(entry=>pair(entry)?.name).filter(Boolean))];
+    const label='Stored pairing reference'+(names.length===1?' · '+names[0]:' · selected dish')+' · menu source unavailable';
+    const get=entry=>{const match=pair(entry);return match?[match.reason||'No specific pairing reason documented.',...pairingGuidance(entry,match),'Confirm current dish and preparation.'].join(' '):'No reviewed suggestion for the selected stored dish. Missing evidence is not incompatibility.';};
+    return comparisonRowMarkup([label,get,'comparePairingRow',choice],entries);
+  }
   const shared=sharedComparisonContext(entries[0]);
   if(!shared||choice!==shared.id)return comparisonRowMarkup(comparisonPairingRow(comparisonDishId(choice)),entries);
   const groups=[shared.primary,shared.second].map(dish=>{
