@@ -24,6 +24,8 @@
 
 **Verified revision 1012:** 1,875 tests per zone, 284 exact public paths. Live Chrome optional original-sheet pack: 0→25/25 verified, independently rechecked. Exact proof, ABV comparison and strength-source return. [PR272](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/272).
 
+**Candidate 1023:** Clear only a restrictive table price budget and restore it exactly without losing the dish pair.
+
 **Candidate 1022:** Ask a shared two-dish drink pairing question with the same exact recorded regular-price budget.
 
 **Candidate 1021:** Ask one exact dish pairing question with a regular drink-price budget, retaining source rate and unit.

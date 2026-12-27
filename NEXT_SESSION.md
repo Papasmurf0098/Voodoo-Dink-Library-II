@@ -29,6 +29,10 @@ Earlier verification: [1012 recovery archive](NEXT_SESSION_HISTORY_through-1012.
 
 ## Resume the current batch
 
+## Candidate 1023 — shared price-only zero-result recovery.
+
+Show counted shared options by clearing only price; preserve both dishes, family/menu/Saved filters. Explicit in-app restore exact budget and original question, guarded on changed route/IME, optional food loading and reload. RED3→GREEN5; explicit removed-price caution; final56/56 each NY/UTC after active-doc size correction.
+
 ## Candidate 1022 — shared two-dish regular-price budget.
 
 Extend the same exact route to two listed dishes; Stella is the shared $7 Beer match for Frenchmen oysters + BBQ shrimp, strict under $7 zero. Previous table context/reload preserved; reject partial, duplicate, third dish and tampered amount. RED3→GREEN7; final50/50 each NY/UTC.

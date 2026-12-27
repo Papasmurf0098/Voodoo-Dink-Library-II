@@ -19,7 +19,7 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 
 
 
-Detailed earlier 934/938/975/978/980 synthetic metrics are preserved in the [1012 metrics archive](METRICS_HISTORY_through-1012.md). Earlier exact verification for 916 and 906 is retained in [through-929 metrics archive](METRICS_HISTORY_through-929.md).
+Detailed earlier 934/938/975/978/980/982/983/985/986 synthetic metrics are preserved in the [1012 metrics archive](METRICS_HISTORY_through-1012.md). Earlier exact verification for 916 and 906 is retained in [through-929 metrics archive](METRICS_HISTORY_through-929.md).
 
 Archive 916: [Through 916](METRICS_HISTORY_through-916.md). [Archive manifest](audits/docs-archive-through-916.json).
 
@@ -43,8 +43,6 @@ Archive 971: [Through 971](METRICS_HISTORY_through-971.md). [Manifest](audits/do
 
 Archive 976: [Through 976](METRICS_HISTORY_through-976.md). [Manifest](audits/docs-archive-through-976.json).
 
-- Candidate 982: Gumbo two exact meal/portion prices at lookup before source open, no merged service value. Candidate 983 synthetic Wine+Raw Oysters count3 from All, explicit selection and exact return. No measured guest or physical-device behavior.
-- Candidate 986 exact-row membership: 2,520 sampled filter states equal full-roster membership, both zones; 1,944-case synthetic benchmark 138.55ms full vs 9.42ms named rows, single Node run. Candidate985 cross-question 65/65 each zone. No measured UI latency.
 
 Archive 981: [Through 981](METRICS_HISTORY_through-981.md). [Manifest](audits/docs-archive-through-981.json).
 
