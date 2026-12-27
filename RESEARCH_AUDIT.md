@@ -1,5 +1,34 @@
 # Current audit status · December 27, 2026
 
+## Candidate843 · eight exact named distillery strength references
+
+Retrieved Dec 27 2026. The named producer profile specifies both variables; each matches existing catalog. Not verification of venue bottle, actual serving, another barrel or variant; existing flavor review dates untouched.
+
+| Exact catalog ID | Producer evidence (ABV / proof) |
+|---|---|
+| eagle-rare-10-year | [Eagle Rare Aged 10 Years](https://www.buffalotracedistillery.com/our-brands/eagle-rare/eagle-rare-10/) 45% / 90. |
+| wl-weller-antique-107 | [Weller Antique 107](https://www.buffalotracedistillery.com/our-brands/w-l-weller/w-l-weller-antique-107/) 53.5% / 107. |
+| wl-weller-special-reserve | [Weller Special Reserve](https://www.buffalotracedistillery.com/our-brands/w-l-weller/w-l-weller-special-reserve/) 45% / 90. |
+| colonel-eh-taylor-jr-small-batch | [E.H. Taylor Jr. Small Batch](https://www.buffalotracedistillery.com/our-brands/e-h-taylor-jr/e-h-taylor-jr-small-batch/) 50% / 100. |
+| colonel-eh-taylor-jr-single-barrel | [E.H. Taylor Jr. Single Barrel](https://www.buffalotracedistillery.com/our-brands/e-h-taylor-jr/e-h-taylor-jr-single-barrel/) 50% / 100. |
+| old-charter-oak-chinkapin-oak | [Old Charter Chinkapin Oak](https://www.buffalotracedistillery.com/our-brands/old-charter-oak/old-charter-chinkapin-oak/) 46.5% / 93. |
+| blantons-gold-edition | [Gold Edition producer profile](https://www.buffalotracedistillery.com/our-brands/blantons-single-barrel/blantons-gold-edition/) 51.5% / 103, expressly Gold not standard. |
+| wheatley-vodka | [Producer FAQ/footer](https://www.wheatleyvodka.com/) 41% / 82, explicit clean numeric text avoids typographical duplicated percent sign on distillery page. |
+
+## Candidate842 · five exact beer product strengths
+
+Retrieved Dec 27, 2026. Exact named product reference matches existing ABV; no proof recorded or inferred. No physical package, keg, serving or venue availability confirmation.
+
+| Exact catalog ID | Retrieved source and scope |
+|---|---|
+| funky-buddha-floridian | [Classic Floridian producer page](https://funkybuddha.com/beer/floridian/) ABV5.2%, distinct from flavored Floridian variants. |
+| funky-buddha-hop-gun | [Hop Gun IPA producer page](https://funkybuddha.com/beer/hop-gun-ipa/) ABV7%. |
+| abita-andygator | [AndyGator producer page](https://abita.com/brew/andygator/) ABV8%, not another Gator expression. |
+| la-fin-du-monde | [Unibroue Canadian classic tripel](https://www.unibroue.com/en-ca/beers/classics/la-fin-du-monde) 9% alc./vol. |
+| michelob-ultra | [Anheuser-Busch draught product sheet, named Michelob ULTRA](https://www.abdraught.com/assets/pdf/BEER_BRAND_PROFILES_4-16-2024_003.pdf#page=3), 4.2% ABV, separate from adjacent brands. |
+
+The separate evidence heading and study retain ABV only, not synthetic proof. The previously audited venue conflicts remain distinct.
+
 ## Candidate841 · ten exact agave product-strength checks
 
 Retrieved Dec 27, 2026; all match already-recorded product reference40% ABV. Nine provide ABV only; Espolòn U.S. page includes 80 proof. No actual venue bottle, package, pour or market-wide strength inferred. Product strength support is separately dated; prior flavor review dates unchanged.
