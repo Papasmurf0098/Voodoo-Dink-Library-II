@@ -1,0 +1,38 @@
+{
+  "sourceCommit": "b6d3ec124cc991adae1304fdae677902e1fe982b",
+  "sourceTree": "8de8467ce08c248893ceb7a627895f6d82060c39",
+  "archivedBytes": 134991,
+  "files": [
+    {
+      "name": "README.md",
+      "archive": "README_HISTORY_through-813.md",
+      "bytes": 17340,
+      "sha256": "47bb20483af0ce5a59da4957e1a0b9c652c011a48a2386ea1ffdc3797dd6181b"
+    },
+    {
+      "name": "NEXT_SESSION.md",
+      "archive": "NEXT_SESSION_HISTORY_through-813.md",
+      "bytes": 64481,
+      "sha256": "f22b2666714657807066c87dcd19f6f4c438cee4be69770959a0c5db353af2ac"
+    },
+    {
+      "name": "BACKLOG.md",
+      "archive": "BACKLOG_HISTORY_through-813.md",
+      "bytes": 5473,
+      "sha256": "85d47e7ad8c85aecd9088ce4e911075471d5bf7026e6671add896e2e36503f99"
+    },
+    {
+      "name": "METRICS.md",
+      "archive": "METRICS_HISTORY_through-813.md",
+      "bytes": 20139,
+      "sha256": "bfbbc29cce23f7e8995aab9ce1934fcbd2a3f0c30664ac659e72f90a2a23f188"
+    },
+    {
+      "name": "RELEASE_NOTES.md",
+      "archive": "RELEASE_NOTES_HISTORY_through-813.md",
+      "bytes": 27558,
+      "sha256": "0d817a3d52acea252154b0054a3b88042e604a4c02bdae2d0cd050ab3c1b7313"
+    }
+  ],
+  "scope": "Byte-exact active documentation from actual verified main revision 813. Older snapshots remain immutable; current status is recorded separately."
+}

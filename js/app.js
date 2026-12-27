@@ -26,7 +26,7 @@ import {
   isAdditionalTastingScope,
   searchMatchContext,
   searchMatchExcerpts,
-  searchDishes, searchDishRegularOptions, dishRegularOptionMatches, getDishMenuLinks, getPublishedDishLookupRate, getPublishedRegularDishRate, getPublishedDessertDishRate, getPublishedRegularDishRates, getPublishedDishServiceRates, getPublishedLunchComboScope, YOU_PICK_TWO_PRICE_REFERENCE,
+  searchDishes, prepareDishSearch, searchDishRegularOptions, dishRegularOptionMatches, getDishMenuLinks, getPublishedDishLookupRate, getPublishedRegularDishRate, getPublishedDessertDishRate, getPublishedRegularDishRates, getPublishedDishServiceRates, getPublishedLunchComboScope, YOU_PICK_TWO_PRICE_REFERENCE,
   DISH_SERVICES,DISH_PROGRAMS,DISH_LOOKUP_SERVICES,dishServiceMatches,dishLookupServiceLabel,getVenueDishDayShortcut,
   dishSearchAlias, dishServiceContextMatch,
   searchComparison,
@@ -54,7 +54,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 813;
+const APP_REVISION = 816;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -100,7 +100,9 @@ function lunchComboLookupContext(dish,query,service,context,comboScope){
   return service==='program:you-pick-2'||Boolean(comboScope)||(!service&&(context==='You Pick 2 lunch special'||normalizeText(query)==='lunch special'&&exactLunchNote(dish)));
 }
 function exactLunchTablePair(primary,secondary){
-  if(!exactLunchNote(primary)||!exactLunchNote(secondary))return false;
+  if(!Object.hasOwn(TABLE_LUNCH_CHOICES,primary?.id)&&!Object.hasOwn(TABLE_LUNCH_CHOICES,secondary?.id))return false;
+  const firstGroup=exactLunchChoiceEvidence(primary)?.group,secondGroup=exactLunchChoiceEvidence(secondary)?.group;
+  if(!firstGroup||!secondGroup||firstGroup===secondGroup)return false;
   return [[primary,secondary],[secondary,primary]].some(([one,other])=>
     Object.hasOwn(TABLE_LUNCH_CHOICES,one.id)&&TABLE_LUNCH_CHOICES[one.id].ids.includes(other.id));
 }
@@ -3823,7 +3825,8 @@ function renderDishLookup({syncStudy=true}={}) {
   const exact=validateExactDishLookup();
   // Validate once for this synchronous render, then share the same exact ID
   // across all prospective service counts without rerunning name resolution.
-  const broadCandidates=value=>lookupSearch(state.food,field.value,value).filter(matchesSelection);
+  const prepared=optionsOnly?null:prepareDishSearch(state.food,field.value);
+  const broadCandidates=value=>(prepared?prepared.search(value):lookupSearch(state.food,field.value,value)).filter(matchesSelection);
   const narrow=rows=>dishLookupExactId?rows.filter(dish=>dish.id===dishLookupExactId):rows;
   const prospectiveBroad=broadCandidates(''),prospective=narrow(prospectiveBroad);
   const shortcut=!optionsOnly&&document.querySelector('#dishLookup').open&&!field.value.trim()&&!service.value?getVenueDishDayShortcut(new window.Date()):null;
@@ -4348,10 +4351,11 @@ function renderTablePairing(results){
       pairsByDish.get(pair.dishId).push({entry,first,second:pair});
     }
   }
-  const lunch=Object.hasOwn(TABLE_LUNCH_CHOICES,primary.id)&&exactLunchNote(primary)?TABLE_LUNCH_CHOICES[primary.id]:null;
+  const primaryLunchGroup=Object.hasOwn(TABLE_LUNCH_CHOICES,primary.id)?exactLunchChoiceEvidence(primary)?.group:null;
+  const lunch=primaryLunchGroup?TABLE_LUNCH_CHOICES[primary.id]:null;
   // Both the exact menu roster and retained evidence are required. Other
   // ordinary dish choices remain available; no filtering or new route state.
-  const lunchChoices=lunch?choices.filter(d=>lunch.ids.includes(d.id)&&exactLunchNote(d)):[];
+  const lunchChoices=lunch?choices.filter(d=>{const group=exactLunchChoiceEvidence(d)?.group;return lunch.ids.includes(d.id)&&group&&group!==primaryLunchGroup;}):[];
   const matching=query.trim()?searchDishes(choices,query):choices;
   const pinned=choices.find(d=>d.id===tablePairing.second&&!matching.some(row=>row.id===d.id));
   const groupedIds=new Set(lunchChoices.map(d=>d.id));
