@@ -2,7 +2,7 @@
 
 | Priority | Work | Acceptance / guard |
 |---|---|---|
-| 1 | Direct-answer layout | Verified992 at CSS320/root32: matched answers 13–26% shorter; verified1006 four exact tasting questions/result views and returns, no measured layout/target issues. Candidate1015 keeps actual filter scope without redundant copy. Keep accessible type, source scope and exact controls. |
+| 1 | Direct-answer layout | Verified992 at CSS320/root32: matched answers 13–26% shorter; verified1006 four exact tasting questions/result views and returns, no measured layout/target issues. Verified1018 zero-match copy437px vs472px, six measured views 0 overflow/short targets; exact scope unchanged. Keep accessible type, source scope and exact controls. |
 | 1 | Practical restaurant-service friction | Reproduce a real task, reduce taps/clutter, retain exact scope and evidence; use existing menu/price/detail/pairing workflows rather than adding redundant dashboards. |
 | 1 | Alternate-market strength variance | Candidate 872 treats Monkey Shoulder Virginia ABC 43% vs recorded 40% as separate market references, offers label-check and prevents unqualified recall. No venue claim. Review other variants only with exact source evidence. |
 | 2 | Evidence breadth | Search only for materially distinct exact sample or expression sources; 301 supplemental references supplement the audited main catalog. Remaining ambiguous private barrels/flights, unresolved bottle variants and uncaptured reviews must not inherit invented claims. Proverb remains without a distinct dated independent source (Dec27 recheck found generic merchant/producer-like language and undated customer/aggregator notes; withheld). Verified 819 adds Éric Louis 2023 Vin de France merchant notes and four exact conditional whiskey samples; remaining ambiguous labels still require inspection. |
@@ -43,3 +43,5 @@ Archive 999: [Through 999](BACKLOG_HISTORY_through-999.md). [Manifest](audits/do
 Archive 1006: [Through 1006](BACKLOG_HISTORY_through-1006.md). [Manifest](audits/docs-archive-through-1006.json).
 
 Archive 1012: [Through 1012](BACKLOG_HISTORY_through-1012.md). [Manifest](audits/docs-archive-through-1012.json).
+
+Archive 1018: [Through 1018](BACKLOG_HISTORY_through-1018.md). [Manifest](audits/docs-archive-through-1018.json).
