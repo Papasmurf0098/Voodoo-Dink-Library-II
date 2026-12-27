@@ -37,7 +37,7 @@ a17d8939de3f2f86baf4f19217e3a79a14e74395
 7cafc82dda0377b188ad101b10a730d422dacc0c
 16430f7d451809c36976b7e96fe5c2443203f915
 
-[Archive index](README.md).
+[Archive links](README.md) · [Verified source provenance index](audits/docs-archive-index.json). All original commit anchors above remain intact; later verified releases are indexed by exact manifest digest.
 Verified 1056: 1,993 per zone, 326 paths; [full recovery](NEXT_SESSION_HISTORY_through-1056.md).
 
 Earlier: [1056 archive](NEXT_SESSION_HISTORY_through-1056.md), [1051 archive](NEXT_SESSION_HISTORY_through-1051.md), [1046 archive](NEXT_SESSION_HISTORY_through-1046.md).
@@ -67,6 +67,11 @@ Verified 1092: [full recovery](NEXT_SESSION_HISTORY_through-1092.md).
 ## Verified 1127 (PR294)
 2,189 tests per zone, 405 exact paths; Chrome proof reveal/reload/return, manually selected shared dish and generic one-sided fallback verified. At 320×568/root32, generic comparison prepare and active return were both 96.6px high and hit-tested; direct proof study action was 2,011.6px above viewport, prompting 1134. [Exact archive](NEXT_SESSION_HISTORY_through-1127.md).
 
+## Verified 1133 (PR295)
+Main 5ef2befbc6e8d1d2a10dda295c4ff9286f081354; 2,212 tests/zone, 411 exact paths; Chrome historical wording, reversed proof/price/stage and original component reload/return. [Exact archive](NEXT_SESSION_HISTORY_through-1133.md).
+
+## Candidate 1139 — complete digest-backed archive index with prior tests unchanged; future source references no longer depend on fixed header length.
+
 ## Candidate 1138 — fixed direct source QA scenes and privacy-safe action reachability, count and center-hit geometry.
 
 ## Candidate 1137 — shared dish practice moves to selected pairing heading and survives row replacement/menu recovery.
@@ -77,17 +82,7 @@ Verified 1092: [full recovery](NEXT_SESSION_HISTORY_through-1092.md).
 
 ## Candidate 1134 — place the single numeric study action beside the exact direct answer heading.
 
-## Candidate 1133 — explicit shared comparison single original marks recover after reload; stale token rejected.
-
-## Candidate 1132 — reversed exact component/original comparison retains wording, marks, missing page and return.
-
-## Candidate 1131 — reversed exact price comparison preserves requested rank, same-placement amounts and explicit gaps.
-
-## Candidate 1130 — reversed exact pair retains requested primary/independent stage and evidence order.
-
-## Candidate 1129 — exact spoken “still listed/on the menu/carry” availability; dated evidence, no stock inference.
-
-## Candidate 1128 — reverse columns without silently changing explicit study source; exact recovery preserved. Archived verified 1122.
+Candidate 1133 · Candidate 1132 · Candidate 1131 · Candidate 1130 · Candidate 1129 · Candidate 1128 · [Exact archive](NEXT_SESSION_HISTORY_through-1133.md).
 
 Candidate 1127 · Candidate 1126 · Candidate 1125 · Candidate 1124 · Candidate 1123 · [Exact archive](NEXT_SESSION_HISTORY_through-1127.md).
 

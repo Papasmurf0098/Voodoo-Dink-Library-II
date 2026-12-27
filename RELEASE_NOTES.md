@@ -48,6 +48,10 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1127:** 2,189 tests per zone,405 exact paths; comparison study, proof reload, shared-dish and one-tap return. [PR294](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/294) · [Exact archive](RELEASE_NOTES_HISTORY_through-1127.md).
 
+**Verified 1133:** 2,212 tests per zone;411 paths, reversed exact evidence and reload. [PR295](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/295) · [Exact archive](RELEASE_NOTES_HISTORY_through-1133.md).
+
+**Candidate 1139:** Index all immutable manifests by verified commit/tree and digest; preserve every legacy archive check.
+
 **Candidate 1138:** Extend responsive QA with five direct source scenarios and exact comparison-study action reachability.
 
 **Candidate 1137:** Place shared dish study beside the actual selected pairing; one action survives menu and dish changes.
@@ -57,18 +61,6 @@ Immutable archive manifests are indexed in [README](README.md).
 **Candidate 1135:** Keep the single requested tasting-stage study action adjacent to that source.
 
 **Candidate 1134:** Keep the single eligible proof/ABV or shared-price Study action adjacent to the direct evidence heading.
-
-**Candidate 1133:** Exact shared original source inspection persists its marks and return after reload.
-
-**Candidate 1132:** Exact component wording, source marks and original gap survive reversed comparisons.
-
-**Candidate 1131:** Preserve exact same-placement price scope and missing-price answers when order reverses.
-
-**Candidate 1130:** Preserve requested tasting-stage evidence in reversed exact comparisons.
-
-**Candidate 1129:** Natural still-listed, on-menu and carry questions retain exact dated menu scope.
-
-**Candidate 1128:** Preserve the exact source when the same named comparison is displayed in reversed order.
 
 **1113–1117:** [Exact archived candidate notes](RELEASE_NOTES_HISTORY_through-1117.md).
 
