@@ -54,7 +54,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 828;
+const APP_REVISION = 829;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -468,6 +468,7 @@ function renderShell() {
           </label>
           <div id="labelChecklistExport" class="label-checklist-export" hidden>
             <button type="button" class="text-button service-label-check" data-action="copy-label-checklist" aria-controls="labelChecklistFallback" disabled>Copy label checklist</button>
+            <button type="button" class="text-button service-label-check" data-action="show-label-checklist" aria-controls="labelChecklistFallback" aria-expanded="false" disabled>Show text</button>
             <small class="label-checklist-scope">All available profiles in Label checks, not just matching search results.</small>
             <div id="labelChecklistFallback" hidden>
               <label for="labelChecklistText">Label checklist text · select to copy</label>
@@ -1515,10 +1516,11 @@ function handleClick(event) {
     elements.resultCount.focus({preventScroll:true});
   } else if (action === 'copy-label-checklist') {
     copyLabelChecklist(actionTarget);
+  } else if (action === 'show-label-checklist') {
+    const request=prepareLabelChecklist(actionTarget,'show-label-checklist');
+    if(request)showLabelChecklistText(request.text,'show-label-checklist');
   } else if (action === 'hide-label-checklist') {
-    if(actionTarget.isConnected&&actionTarget.closest('#labelChecklistFallback')){
-      clearLabelChecklistFallback();document.querySelector('[data-action="copy-label-checklist"]').focus({preventScroll:true});
-    }
+    if(actionTarget.isConnected&&!actionTarget.closest('[hidden],[inert]')&&actionTarget.closest('#labelChecklistFallback'))clearLabelChecklistFallback();
   } else if (action === 'label-check-queue') {
     if(actionTarget.isConnected)toggleLabelCheck();
   } else if (action === 'label-check-card') {
@@ -7285,22 +7287,25 @@ function labelChecklistMembers(){
   return state.entries.filter(e=>!e.duplicateOf&&wanted.has(e.id)&&state.favorites.has(e.id))
     .sort((a,b)=>FAMILY_ORDER.indexOf(a.family)-FAMILY_ORDER.indexOf(b.family)||a.name.localeCompare(b.name)||a.id.localeCompare(b.id));
 }
-let labelChecklistKey='',labelChecklistAttempt=0;
+let labelChecklistKey='',labelChecklistAttempt=0,labelChecklistOrigin='copy-label-checklist';
 function clearLabelChecklistFallback(){
   labelChecklistAttempt++;
   const fallback=document.querySelector('#labelChecklistFallback'),field=document.querySelector('#labelChecklistText');
   if(!fallback||!field)return;
   const focused=fallback.contains(document.activeElement);
   fallback.hidden=true;field.value='';
+  const show=document.querySelector('[data-action="show-label-checklist"]');
+  show?.setAttribute('aria-expanded','false');
   if(focused){
-    const button=document.querySelector('[data-action="copy-label-checklist"]');
+    const button=document.querySelector('[data-action="'+labelChecklistOrigin+'"]');
     (button&&!button.disabled&&!button.closest('[hidden]')?button:elements.resultCount)?.focus({preventScroll:true});
   }
+  labelChecklistOrigin='copy-label-checklist';
 }
 function renderLabelChecklistExport(){
   const wrap=document.querySelector('#labelChecklistExport'),button=wrap.querySelector('[data-action="copy-label-checklist"]');
   const members=studyRound||state.selectedId?[]:labelChecklistMembers(),key=members.map(e=>e.id).join('|');
-  wrap.hidden=!members.length;button.disabled=!members.length;
+  wrap.hidden=!members.length;button.disabled=!members.length;wrap.querySelector('[data-action="show-label-checklist"]').disabled=!members.length;
   const label='Copy label checklist'+(members.length?' ('+members.length+')':'');
   if(button.textContent!==label)button.textContent=label;
   if(key!==labelChecklistKey){labelChecklistKey=key;clearLabelChecklistFallback();}
@@ -7322,22 +7327,32 @@ function formatLabelChecklist(members){
     return (i+1)+'. '+clean(e.name)+'\nCheck: '+reason+reference+'\nProfile reference: '+profileUrl(location.href,e.id)+'\nObserved label / vintage / batch: \nObserved ABV / proof: \nPackage / date: ';
   })].join('\n\n');
 }
-async function copyLabelChecklist(actionTarget){
-  const button=document.querySelector('[data-action="copy-label-checklist"]');
+function prepareLabelChecklist(actionTarget,action){
+  const button=document.querySelector('[data-action="'+action+'"]');
   if(actionTarget!==button||!button.isConnected||button.disabled||button.closest('[hidden],[inert]')||state.selectedId||studyRound||state.scope!=='favorites'||state.savedGroup!==groupKey(LABEL_CHECK_GROUP))return;
   refreshFavoritesFromStorage();refreshGroupsFromStorage();
   const members=renderLabelChecklistExport(),key=labelChecklistKey;
   if(!members.length)return;
   clearLabelChecklistFallback();
-  const attempt=labelChecklistAttempt;
-  const text=formatLabelChecklist(members);
+  return {attempt:labelChecklistAttempt,key,text:formatLabelChecklist(members)};
+}
+function showLabelChecklistText(text,origin){
+  const fallback=document.querySelector('#labelChecklistFallback'),field=document.querySelector('#labelChecklistText');
+  labelChecklistOrigin=origin;
+  field.value=text;fallback.hidden=false;
+  document.querySelector('[data-action="show-label-checklist"]').setAttribute('aria-expanded','true');
+  field.focus();field.select();
+}
+async function copyLabelChecklist(actionTarget){
+  const request=prepareLabelChecklist(actionTarget,'copy-label-checklist');
+  if(!request)return;
+  const {attempt,key,text}=request;
   try{
     await navigator.clipboard.writeText(text);
     if(attempt===labelChecklistAttempt&&key===labelChecklistKey&&state.scope==='favorites'&&state.savedGroup===groupKey(LABEL_CHECK_GROUP))showToast('Label checklist copied');
   }catch{
     if(attempt!==labelChecklistAttempt||key!==labelChecklistKey||state.scope!=='favorites'||state.savedGroup!==groupKey(LABEL_CHECK_GROUP)||state.selectedId||studyRound)return;
-    const fallback=document.querySelector('#labelChecklistFallback'),field=document.querySelector('#labelChecklistText');
-    field.value=text;fallback.hidden=false;field.focus();field.select();showToast('Select and copy the label checklist');
+    showLabelChecklistText(text,'copy-label-checklist');showToast('Select and copy the label checklist');
   }
 }
 function renderSavedGroupSelect() {
