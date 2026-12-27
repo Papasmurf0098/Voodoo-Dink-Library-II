@@ -2,6 +2,7 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
+| 835 candidate | 3 mismatched-sample reference cards removed from recall, all original profiles retained; 188 cards (107 Whiskey,71 Spirit,9 Beer,1 RTD; bands11/73/104), 38 explicitly matching source support, 150 recorded-only with caveat. RED3→GREEN7/7 including prior four tests. No catalog data changes or venue strength inference. |
 | 834 candidate | Exact eligible product-reference strength cards191/223 numeric references (108 Whiskey,73 Spirit,9 Beer,1 RTD), ABV bands11/75/105; uncertain/conflicting labels excluded. No prior strength practice mode; source fingerprints and pause per explicit band. Four focused UTC tests RED→GREEN; no physical/venue proof claim. |
 | 833 candidate | Synthetic profile-origin queue after last membership removed: 2 unrelated Saved profiles→0 available label checks; exact origin profile restored and old history recovered. RED2→GREEN16/16 UTC with prior checks; affected57/57 both. No storage mutation. |
 | 832 verified | Synthetic empty queue search Lagavulin: unintended outer Saved scope→0 profiles in still-selected private queue; Return remains invalid after filter edit. Cross-tab repopulation honors query, explicit Search all saved shows matching saved profile. Same-entry recovery retains permit without reviving Return. RED→GREEN final focused11 UTC, final affected63/63 per zone. |

@@ -54,7 +54,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 834;
+const APP_REVISION = 835;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -2835,9 +2835,28 @@ function referenceCheckpointMeta(){
 function referenceStrengthStudyScope(){
   return STRENGTH_STUDY_SCOPES.includes(state.strengthScope)&&!state.pendingDish&&!state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly&&!activeExactStrengthQuery()?state.strengthScope:'';
 }
+// Only explicit strength quantities in the recorded support field count:
+// a mashbill percentage, generic 'proof may vary', or a venue menu is not
+// a matching product-strength citation. Conflicting reviewed sample numbers
+// remain in their original profile evidence, not memorization cards.
+const referenceStrengthEvidenceCache=new WeakMap();
+function referenceStrengthEvidence(entry){
+  if(referenceStrengthEvidenceCache.has(entry))return referenceStrengthEvidenceCache.get(entry);
+  const matching=[];let conflicting=false;
+  for(const source of studyEvidence(entry)){
+    if(/venue|menu/i.test(source.type||''))continue;
+    const support=source.supports||'', abv=[...support.matchAll(/(\d+(?:\.\d+)?)\s*%\s*(?:ABV|reference(?: strength)?|product|award sample|blend|straight bourbon)\b/gi)].map(m=>Number(m[1]));
+    const proof=[...support.matchAll(/(\d+(?:\.\d+)?)\s*-?\s*proof\b/gi)].map(m=>Number(m[1]));
+    if(!abv.length&&!proof.length)continue;
+    const differs=abv.some(n=>n!==entry.strength.abv)||proof.some(n=>Math.abs(n/2-entry.strength.abv)>1e-9||Number.isFinite(entry.strength.proof)&&n!==entry.strength.proof);
+    if(differs)conflicting=true;else matching.push(source);
+  }
+  const evidence={matching,conflicting};referenceStrengthEvidenceCache.set(entry,evidence);return evidence;
+}
 function referenceStrengthStudyEligible(entry){
   return Boolean(entry&&!entry.duplicateOf&&entry.menu?.status==='listed'&&strengthScope(entry.strength)==='reference'&&
-    !needsLabelCheck(entry)&&!recordedStrengthConflict(entry)&&['High','Medium'].includes(entry.research?.confidence)&&studyEvidence(entry).length);
+    !needsLabelCheck(entry)&&!recordedStrengthConflict(entry)&&['High','Medium'].includes(entry.research?.confidence)&&studyEvidence(entry).length&&
+    !referenceStrengthEvidence(entry).conflicting);
 }
 function referenceStrengthStudyPool(results=getFiltered()){
   return referenceStrengthStudyScope()?results.filter(referenceStrengthStudyEligible):[];
@@ -3505,7 +3524,7 @@ function renderStudy() {
   if(mode==='strength'){
     if(!referenceStrengthStudyScope()||!referenceStrengthStudyEligible(entry)){closeStudy({discard:true});return;}
     const strength=entry.strength,proof=Number.isFinite(strength.proof)&&strength.proof>=0&&strength.proof<=200?strength.proof+' proof':'';
-    const sources=studyEvidence(entry).filter(source=>!/venue|menu/i.test(source.type||'')&&/(?:\b(?:abv|proof|strength)\b|\d+(?:\.\d+)?\s*%)/i.test(source.supports||'')).slice(0,2);
+    const sources=referenceStrengthEvidence(entry).matching.slice(0,2);
     panel.innerHTML=`${header}
       <p id="studyProgress" role="status">${index+1} of ${cards.length} · Product reference · ${escapeHtml(STRENGTH_SCOPES[referenceStrengthStudyScope()])}</p>
       <h3 id="studyQuestion" tabindex="-1">${escapeHtml(entry.name)}</h3>
@@ -3515,6 +3534,7 @@ function renderStudy() {
         ${entry.research?.profileLevel?`<p class="service-scope">${escapeHtml(entry.research.profileLevel)}</p>`:''}
         ${strength.note?`<p class="service-scope">${escapeHtml(strength.note)}</p>`:''}
         <p class="service-scope">Product reference, not verified venue strength or serving size. Confirm the served bottle or package before quoting.</p>
+        ${sources.length?'':'<p class="service-scope">The recorded source does not explicitly confirm this number; use it as a catalog reference only until checked.</p>'}
         ${studyActionsMarkup()}${sources.map(source=>`<a class="training-source-link" href="${escapeAttribute(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer" aria-label="Read strength-related reference: ${escapeAttribute(source.title)} (opens in new tab)">Reference source · ${escapeHtml(source.title)} ↗</a>`).join('')}</div>`:studyActionsMarkup()}`;
     return;
   }

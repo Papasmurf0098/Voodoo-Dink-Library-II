@@ -21,7 +21,7 @@ test('reference strength checkpoint is invalidated by changed exact ABV with sam
  const ui=await mount(route);try{
   assert.match(ui.$(button).textContent,/\(1\)/);ui.click(button);ui.click('[data-action="study-reveal"]');assert.match(ui.$('#studyAnswer').textContent,/4\.2% ABV/);ui.click('[data-action="study-exit"]');snapshot=ui.win.sessionStorage.getItem(key);hist=structuredClone(ui.win.history.state);
  }finally{ui.close();}
- const modified=structuredClone(payload);const target=modified.entries.find(e=>e.id==='abita-purple-haze');target.strength.abv=4.3;target.strength.abvDisplay='4.3% ABV';
+ const modified=structuredClone(payload);const target=modified.entries.find(e=>e.id==='abita-purple-haze');target.strength.abv=4.3;target.strength.abvDisplay='4.3% ABV';target.research.sources.find(s=>s.url==='https://abita.com/brew/purple-haze/'&&s.accessStatus==='retrieved').supports='Synthetic 4.3% reference';
  const next=await mount(route,{sessionStorage:{[key]:snapshot},initialHistory:hist,fetch:async path=>new Response(path==='./data/drinks.json'||path.endsWith('/drinks.json')?JSON.stringify(modified):readFileSync(new URL(path,root),'utf8'))});try{
   assert.match(next.$(button).textContent,/Study reference strengths \(1\)/);assert.doesNotMatch(next.$(button).textContent,/Resume/);next.click(button);assert.equal(next.$('#studyAnswer'),null);next.click('[data-action="study-reveal"]');assert.match(next.$('#studyAnswer').textContent,/4\.3% ABV/);
  }finally{next.close();}
