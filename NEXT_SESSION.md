@@ -17,6 +17,10 @@ Earlier exact verified 906 and 899 details are preserved in [916 recovery archiv
 
 ## Resume the current batch
 
+## Candidate 930 — exact typed food program shortcuts
+
+Global search recognizes eight exact published food scopes (Happy Hour food 13, bar bites 8, oysters 4, wings 1, You Pick 2 lunch 11, Wild Oyster Wednesday 4, Fat Tuesday food 5, Prime Rib Thursday 2); ambiguous beverage/general wording is not inferred. Counted action opens local exact source lookup without changing global query, dish or drink filters; existing compatible local words preserved on return. Zero matching drink profiles focus the separate food action only on submission; the genuine Wine You Pick 2 query retains all four normal results and result-count focus. Pending food and typed changed query cannot trigger stale actions; no menu data altered. RED3→GREEN3, related 13/13 each timezone and final 4/4 each.
+
 ## Candidate 929 — direct named menu roster opens its exact separate program chart
 
 Only Happy Hour and Monday Bourbon Bash named sections offer a counted published group-rate shortcut; retains search filters and the exact selected section, restores original query via in-app return. No other section, private/narrow scope or already displayed chart inferred; existing program-origin return takes precedence. Active study/pending search guards. Return marker also validates exact section-to-program mapping and known food chart. RED3→GREEN3; related20/20, final guard12/12 each zone.

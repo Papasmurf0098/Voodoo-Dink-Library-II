@@ -6,6 +6,8 @@
 
 **Verified revision 924 ([PR257](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/257)):** CI 1,632/1,632 each zone, Pages all3, expanded 183/183 exact published files, actual narrow chooser/food/recall verified.
 
+**Candidate 930:** Exact typed food special searches offer eight separately counted source-menu shortcuts while preserving ordinary drink results, prior filters and selected pairing dish. Zero-result explicit submit focuses the actual food shortcut, not an empty list.
+
 **Candidate 924:** Compacted active five development documents below the unchanged 50 kB guard; preserved exact verified 916 main files and all archive links.
 
 **Candidate 923:** One optional venue-weekday shortcut in the existing Refine program chooser; revalidates stale midnight and preserves filter/back state. Recorded menu reference, not current service confirmation.
