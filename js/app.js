@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 888;
+const APP_REVISION = 889;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -1185,6 +1185,14 @@ function handleClick(event) {
     if(originDish!==state.dish||!getDishMenuLinks(state.food,originDish).some(row=>row.dish.id===id))return;
     checkpointCollectionPosition();cancelSearch();selectedDishPriceContext=null;state.dish=id;state.dishLegacy='';state.pendingDish='';state.visible=PAGE_STEP;state.scrollY=0;
     syncUrl({push:true,depth:0});renderAll();focusSearchResults();return;
+  }
+  if(action==='open-menu-ordering-reference'){
+    const kind=orderingReferenceForGlobalQuery(),lookup=document.querySelector('#dishLookup'),field=document.querySelector('#dishLookupInput');
+    if(!kind||kind!==actionTarget.dataset.reference||searchTimer||state.selectedId||studyRound||lookup.hidden||!actionTarget.isConnected||!elements.catalogDeck.contains(actionTarget))return;
+    document.querySelector('#dishRegularOptionsOnly').checked=false;
+    if(kind==='brunch')document.querySelector('#dishServiceSelect').value='Brunch';
+    field.value=state.query;dishLookupVisible=DISH_LOOKUP_STEP;lookup.open=true;renderDishLookup();updateDishLookupJump();
+    field.focus({preventScroll:true});field.scrollIntoView?.({block:'center',behavior:'instant'});checkpointCollectionPosition();return;
   }
   if(action==='dish-lookup-jump'){
     const lookup=document.querySelector('#dishLookup'),field=document.querySelector('#dishLookupInput');
@@ -7601,7 +7609,14 @@ function cardTags(entry) {
   return tags;
 }
 
+function orderingReferenceForGlobalQuery(){
+  if(state.foodUnavailable||state.pendingDish||state.scope!=='all'||state.trainingOnly||state.ingredientsOnly||state.tastingOnly)return '';
+  if(isKidsMenuQuery(state.query))return 'kids';
+  return !parseRegularDishPriceQuery(state.query)&&searchBrunchStandaloneOrdering(state.query,'').length?'brunch':'';
+}
 function emptyState(counts,strengthCounts=new Map(),tastingCounts=new Map(),dishCounts=new Map(),sectionCounts=new Map()) {
+  const ordering=orderingReferenceForGlobalQuery();
+  const orderingShortcut=ordering?`<button class="button" data-action="open-menu-ordering-reference" data-reference="${ordering}">Open ${ordering==='kids'?'Kids Menu':'Brunch sides'} reference</button>`:'';
   if(!labelCheckQueueCount()&&labelQueueReviewAllowed()){
     const exactReturn=history.length>=2&&validLabelCandidateReturn(history.state?.voodoo?.labelCandidateReturn,location.pathname+location.search);
     const profileReturn=history.length>=2&&validProfileLabelQueueReview(history.state?.voodoo?.labelQueueReturn);
@@ -7615,6 +7630,7 @@ function emptyState(counts,strengthCounts=new Map(),tastingCounts=new Map(),dish
     return `<div class="empty-state">
     <span>${icon('search')}</span><h2>No reviewed pairings for ${escapeHtml(selectedDish.name)}</h2>
     <p>This dish is listed in the menu, but the library has no reviewed drink suggestions for it yet.</p>
+    ${orderingShortcut}
     ${withoutDishCount?`<button class="button" data-action="clear-dish-only">Clear dish only (${withoutDishCount})</button>`:'<button class="button" data-action="remove-filter" data-filter="dish">Clear dish filter</button>'}
   </div>`;
   }
@@ -7689,6 +7705,7 @@ function emptyState(counts,strengthCounts=new Map(),tastingCounts=new Map(),dish
   return `<div class="empty-state">
     <span>${icon(state.scope === 'favorites' ? 'bookmark' : 'search')}</span>
     <h2>${copy[0]}</h2><p>${copy[1]}</p>
+    ${orderingShortcut}
     ${alternateCount?`<button class="button" data-action="switch-tasting-corpus" data-tasting-scope="${escapeAttribute(alternative)}">${alternateLabel}</button>`:''}
     ${withoutPriceCount?`<button class="button" data-action="clear-price-query-only">Clear price search only (${withoutPriceCount})</button>`:''}
     ${withoutSectionCount?`<button class="${alternateCount||withoutPriceCount?'text-button':'button'}" data-action="clear-menu-section-only">Clear menu section only (${withoutSectionCount})</button>`:''}

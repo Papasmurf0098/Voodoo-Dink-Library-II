@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 889:** When a clearly named Kids Menu or Brunch sides query has no drink results, a direct contextual link opens the existing ordering reference without clearing the drink selection.
+
 **Candidate 888:** One existing table-pairing price disclosure now shows both selected dishes’ individually scoped regular prices, with no inferred total; second-dish budget highlighting remains separate.
 
 **Candidate 887:** Brunch sides shortcut and exact standalone price reference (five verified Brunch Odds N’ Ends), also surfaced for compatible budget queries. Separate from regular pairing records, substitutions and add-ons.

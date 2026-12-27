@@ -2,6 +2,7 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
+| 889 candidate | One-action recovery for explicit ordering reference queries in the global empty state; retains actual drink filters and route. RED2→GREEN2; affected10/10 each zone. |
 | 888 candidate | Both selected dishes’ separate regular rates in one disclosure, no extra control or total; no unverified special price, independent source links and second-dish highlight. RED2→GREEN2; affected19/19 each zone. |
 | 887 candidate | Five exact standalone brunch prices, dedicated shortcut and compatible inclusive currency search; no new pairing IDs or included-price claims. RED2→GREEN2; affected14/14 each zone. |
 | 886 candidate | One-click Kids Menu and explicit kids query; 13 exact source-listed choices, no new pairing records; adult dish and history preserved. RED2 → GREEN2; affected20/20 each zone. |
