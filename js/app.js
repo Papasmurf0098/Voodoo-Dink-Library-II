@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 968;
+const APP_REVISION = 969;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -1352,8 +1352,8 @@ function handleClick(event) {
   }
   if(action==='open-drink-question'){
     const target=drinkQuestionProspect(),button=document.querySelector('#drinkQuestionJump');
-    if(!target||actionTarget!==button||button.hidden||button.disabled||button.closest('[hidden],[inert]')||button.dataset.drink!==target.entry.id||button.dataset.mode!==target.mode)return;
-    openProfile(target.entry.id,button,{drinkQuestion:target.mode});return;
+    if(!target||actionTarget!==button||button.hidden||button.disabled||button.closest('[hidden],[inert]')||button.dataset.drink!==target.entry.id||button.dataset.mode!==target.mode||button.dataset.second!==(target.second?.id||''))return;
+    openProfile(target.entry.id,button,{drinkQuestion:target.mode,drinkCompareId:target.second?.id||''});return;
   }
   if(action==='open-pairing-question'){
     const target=pairingQuestionProspect(),button=document.querySelector('#pairingQuestionJump');
@@ -5410,7 +5410,7 @@ function renderDensityControl() {
   });
 }
 
-function openProfile(id, trigger = document.activeElement, {studyTrainingSource=null,studyIngredientSource=null,selectionJump=false,drinkQuestion=''} = {}) {
+function openProfile(id, trigger = document.activeElement, {studyTrainingSource=null,studyIngredientSource=null,selectionJump=false,drinkQuestion='',drinkCompareId=''} = {}) {
   if (closingProfile || profileBackPending || state.selectedId === id || !state.entries.some((entry) => entry.id === id)) return;
   const fromSelection=selectionJump||trigger?.matches?.('.card-open,.table-pairing-open,.dish-example-open');
   const ingredientJump=drinkQuestion==='recorded'||!state.selectedId&&state.ingredientsOnly&&fromSelection;
@@ -5424,7 +5424,7 @@ function openProfile(id, trigger = document.activeElement, {studyTrainingSource=
   if (!state.selectedId) {
     state.scrollY = window.scrollY;
     returnId = id;
-    returnOrigin = drinkQuestion ? {kind:'drink-question',mode:drinkQuestion}
+    returnOrigin = drinkQuestion ? {kind:'drink-question',mode:drinkQuestion,...(drinkQuestion==='compare'?{second:drinkCompareId}:{})}
       : trigger?.matches?.('.supplemental-result-link') ? {kind:'supplemental',product:productNoteJump}
       : trigger?.matches?.('.table-separate-open') ? {kind:'table-separate',dish:state.dish,second:tablePairing?.second,choice:trigger.dataset.separateDish}
       : trigger?.id==='tableDrinkOpen' ? {kind:'table-pairing',dish:state.dish,second:tablePairing?.second,picker:true}
@@ -5448,6 +5448,7 @@ function openProfile(id, trigger = document.activeElement, {studyTrainingSource=
   const parentProfileId = state.selectedId || '';
   const depth = parentProfileId ? currentDepth + 1 : 1;
   state.selectedId = id;
+  if(drinkQuestion==='compare'&&drinkCompareId&&drinkCompareId!==id)state.sharedCompareId=drinkCompareId;
   syncUrl({ push: true, depth, parentProfileId });
   renderProfile(id,{ingredientJump,tastingJump,trainingJump,reverseTraining,reverseCatalog,productNoteJump,studyTrainingSource,studyIngredientSource,drinkQuestion});
 }
@@ -5752,7 +5753,7 @@ function collectionReturnTarget(origin,id) {
   const byId=(region,selector)=>[...region.querySelectorAll(selector)].find(node=>node.dataset.drinkId===id);
   if(origin?.kind==='drink-question'){
     const target=drinkQuestionProspect(),button=document.querySelector('#drinkQuestionJump');
-    return target?.entry.id===id&&target.mode===origin.mode&&usable(button)?button:elements.resultCount;
+    return target?.entry.id===id&&target.mode===origin.mode&&(target.mode!=='compare'||target.second?.id===origin.second)&&usable(button)?button:elements.resultCount;
   }
   if(origin?.kind==='supplemental'){
     const panel=elements.supplementalProductResults;
@@ -8080,8 +8081,20 @@ function exactListedDrinkName(name){
   const matches=state.entries.filter(entry=>!entry.duplicateOf&&entry.menu?.status==='listed'&&[entry.name,...(entry.aliases||[])].some(value=>normalizeText(value)===name));
   return matches.length===1?matches[0]:null;
 }
+function exactNamedDrinkComparison(query){
+  const text=normalizeText(query),explicit=text.startsWith('compare '),words=explicit?text.slice(8):text;
+  const delimiters=explicit?/ (?:and|with|vs|versus) /g:/ (?:vs|versus) /g;
+  const pairs=new Map();
+  for(const match of words.matchAll(delimiters)){
+    const left=exactListedDrinkName(words.slice(0,match.index)),right=exactListedDrinkName(words.slice(match.index+match[0].length));
+    if(left&&right&&left.id!==right.id)pairs.set(left.id+'|'+right.id,{entry:left,second:right,mode:'compare'});
+  }
+  return pairs.size===1?[...pairs.values()][0]:null;
+}
 function drinkQuestionProspect(){
   if(!programReferenceChooserAllowed())return null;
+  const pair=exactNamedDrinkComparison(state.query);
+  if(pair){const ids=new Set(filterCatalog(state.entries,{...state,query:''}).map(row=>row.id));return ids.has(pair.entry.id)&&ids.has(pair.second.id)?pair:null;}
   const build=/^original (?:training )?build for (.+)$/.exec(normalizeText(state.query))?.[1]||'';
   const taste=/^(?:what does (.+) taste like|tasting notes for (.+))$/.exec(normalizeText(state.query));
   const strength=/^(?:how strong is|(?:what is the )?abv of) (.+)$/.exec(normalizeText(state.query))?.[1]||'';
@@ -8097,9 +8110,9 @@ function drinkQuestionProspect(){
 function renderDrinkQuestion(){
   const button=document.querySelector('#drinkQuestionJump'),target=drinkQuestionProspect();
   if(!target&&button===document.activeElement)elements.resultCount.focus({preventScroll:true});
-  button.hidden=!target;button.disabled=!target;button.dataset.drink=target?.entry.id||'';button.dataset.mode=target?.mode||'';
+  button.hidden=!target;button.disabled=!target;button.dataset.drink=target?.entry.id||'';button.dataset.mode=target?.mode||'';button.dataset.second=target?.second?.id||'';
   if(target){
-    const label=(target.mode==='training'?'Original training build':target.mode==='tasting'?tastingSummary(target.entry).label:target.mode==='strength'?strengthScopeLabel(target.entry.strength):target.mode==='price'?(getPublishedRegularDrinkPriceRates(target.entry,state.menuSection).length?'Recorded regular price':'No recorded regular price'):'Recorded ingredients')+' · '+target.entry.name+(['tasting','strength'].includes(target.mode)?' · read scoped reference':target.mode==='price'?' · confirm current price':' · confirm current recipe');
+    const label=target.mode==='compare'?'Compare '+target.entry.name+' and '+target.second.name+' · keep drink filters':(target.mode==='training'?'Original training build':target.mode==='tasting'?tastingSummary(target.entry).label:target.mode==='strength'?strengthScopeLabel(target.entry.strength):target.mode==='price'?(getPublishedRegularDrinkPriceRates(target.entry,state.menuSection).length?'Recorded regular price':'No recorded regular price'):'Recorded ingredients')+' · '+target.entry.name+(['tasting','strength'].includes(target.mode)?' · read scoped reference':target.mode==='price'?' · confirm current price':' · confirm current recipe');
     if(button.textContent!==label)button.textContent=label;
   }
 }

@@ -16,6 +16,10 @@ Earlier actual 954,947,939 evidence retained in [959 recovery archive](NEXT_SESS
 
 ## Resume the current batch
 
+## Candidate 969 — exact named drink comparison question
+
+Two distinct exact listed product names with bounded compare/versus wording open the existing comparison, in order, only within current filters. No guessed product or broadened filter; exact query return/focus, tampered pair guarded, normal per-entry comparison recovery and public-only sharing retained. RED2→GREEN2, final comparison and archive guards 33/33 each zone. No data change.
+
 ## Candidate 968 — exact named dish price question retains all regular meal and portion scopes
 
 Gumbo Ya Ya exact question opens separate local source Lunch $11.99 small/$21.99 large, Dinner $12.99 small/$22.99 large with source and portion qualification, no pairing selection change. Cajun Fries (You Pick 2) has no recorded regular rate; no combo pricing inferred. Local edits hide stale price source; exact previous question focus return. RED2→GREEN2; final related and archive guards 16/16 each zone. No data changes.
