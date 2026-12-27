@@ -1288,3 +1288,5 @@ body { background-color: var(--obsidian); }
 .search-question-help summary { display: list-item; width: fit-content; cursor: pointer; }
 .search-question-help p { color: var(--muted); margin: 8px 0; font-size: .875rem; overflow-wrap: anywhere; }
 .search-question-examples { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.search-question-group { margin-top: 10px; min-width: 0; max-width: 100%; }
+.search-question-group h3 { font-size: .875rem; margin: 0 0 6px; overflow-wrap: anywhere; color: var(--gold); }

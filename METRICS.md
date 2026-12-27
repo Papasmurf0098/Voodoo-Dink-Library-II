@@ -54,3 +54,7 @@ Exact verified documentation through 954: [Through 954](METRICS_HISTORY_through-
 Exact verified documentation through 959: [Through 959](METRICS_HISTORY_through-959.md). [Manifest](audits/docs-archive-through-959.json).
 
 Exact verified documentation through 965: [Through 965](METRICS_HISTORY_through-965.md). [Manifest](audits/docs-archive-through-965.json).
+
+- Candidate 975: equivalent result identities for all catalog names/aliases; 3,600 synthetic lookups 15,597ms scanning vs 17.9ms indexed, one busy Node run. No measured UI latency claim.
+
+Exact verified documentation through 971: [Through 971](METRICS_HISTORY_through-971.md). [Manifest](audits/docs-archive-through-971.json).
