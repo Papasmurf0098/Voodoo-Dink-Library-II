@@ -25,6 +25,10 @@ Earlier verification: [999 recovery archive](NEXT_SESSION_HISTORY_through-999.md
 
 ## Resume the current batch
 
+## Candidate 1007 — named proof lookup, no calculated proof or serving inference.
+
+"What proof is Monkey Shoulder?" shows stored80 proof and40% ABV, alternate-market caveat and exact strength focus/return. Bud Light4.2% reference but no recorded proof; cocktail and unknown wine no assigned proof. Unit guard prevents stale actions; example. RED2→GREEN2;20/20 both zones.
+
 ## Candidate 1006 — exact archive of verified 999.
 
 Five exact published files, 49938 bytes; durable script reproduced immutable hashes and manifest. All candidate headings/archive links retained; README current release corrected from965→999 and guide condensed (full exact archive retained); active ~46.7k, unchanged <50k guard.40/40 both zones.
