@@ -1265,7 +1265,7 @@ body { background-color: var(--obsidian); }
 .direct-answer-copy { display: block; min-width: 0; overflow-wrap: anywhere; }
 .direct-answer-value { color: var(--gold); font-weight: 700; }
 .direct-answer-outcome { color: var(--gold); font-weight: 700; }
-.profile-scroll [data-component-source-hit="true"] { box-shadow: inset 3px 0 0 var(--gold); border-radius: 6px; font-weight: 700; background: #674d272f; }
+.profile-scroll [data-component-source-hit="true"], .dish-lookup-choice [data-component-source-hit="true"] { box-shadow: inset 3px 0 0 var(--gold); border-radius: 6px; font-weight: 700; background: #674d272f; }
 .dish-kids-reference { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 10px 12px; margin-block: 8px; overflow-wrap: anywhere; }
 .daily-drink-reference { flex: 1 0 100%; min-width: 0; box-sizing: border-box; }
 .daily-drink-reference li { padding-block: 4px; }

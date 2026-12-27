@@ -49,6 +49,10 @@ Earlier: [1056 archive](NEXT_SESSION_HISTORY_through-1056.md), [1051 archive](NE
 
 Verified live1061 · PR281 main 1306364ff8a79738aaf77f1c493d2d8dc10e61a9 tree7dd54d6139a9adc254f52f114e7a4fc166eaea1d. CI52121564171 2,001/2,001 per zone, local NY same; Pages52122866883 all3 success; 332/332 exact paths. Chrome desktop panel scroll116→0, reader3025px unchanged; close restored focus/query. At 320×568/root32 panel scroll0, reader12633, toolbar11–76, close21–65, center hit true, no measured issues/undersize; close works. Rosemary source warning displayed first, original 0.75oz and separate recorded absence unchanged. No physical phone/VoiceOver/disconnect. Report Dec27 14:31UTC.
 
+## Candidate 1067 — named dish component source.
+
+One answer click focuses exact dish wording row rather than service selector; preserve unselected dish and drink route. Highlight matching recorded description, no-mark absence caveat and first scope label. RED1→GREEN1.
+
 ## Candidate 1066 — reciprocal ingredient source navigation.
 
 When both lists exist, one click directly moves between recorded ingredient notes and exact original ingredient field; opens only required disclosure and keeps wording, caution, route/storage. Absent with no counterpart, no control in training practice. RED1→GREEN2.
