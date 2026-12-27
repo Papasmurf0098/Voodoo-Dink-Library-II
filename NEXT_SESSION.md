@@ -17,6 +17,10 @@ Earlier 959,954,947 and 939 actual verification is retained in the [965 recovery
 
 ## Resume the current batch
 
+## Candidate 974 — grouped examples include exact table and drink/dish questions
+
+Three labeled groups, collapsed by default. Exact examples submit only the question, no source or profile auto-open. RED1→GREEN1; final16/16 each zone.
+
 ## Candidate 973 — exact named drink/dish relationship question
 
 Does Santa Margherita Pinot Grigio pair with Raw Oysters? Opens exact reviewed reason, retains Gumbo selection and original query. Meiomi + oysters has no reviewed relationship; explicit evidence gap not unsuitable. Private/partial/allergy/incompatible phrases excluded; pending food and same-entry negative note restored only after validation, focus kept. RED2→GREEN2; final profile and table guards 31/31 each zone. No data changes.

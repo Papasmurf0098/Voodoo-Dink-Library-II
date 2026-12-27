@@ -20,6 +20,8 @@
 
 **Verified revision 965 ([PR264](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/264)):** 1,745/1,745 both CI zones, 213 exact public files; real desktop narrow simulation validated named question workflows. [Detailed handoff](NEXT_SESSION.md).
 
+**Candidate 974:** Group search examples for faster recognition.
+
 **Candidate 973:** Named drink/dish questions open the exact reviewed pairing or an honest evidence gap, not a guessed recommendation.
 
 **Candidate 972:** Exact two-dish questions open the reviewed shared-pairing table, keeping original selection recoverable.

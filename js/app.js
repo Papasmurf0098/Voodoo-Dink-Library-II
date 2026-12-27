@@ -55,23 +55,17 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 973;
+const APP_REVISION = 974;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
 });
-const SEARCH_QUESTION_EXAMPLES=Object.freeze([
-  "What are today's specials?",
-  'What pairs with Raw Oysters?',
-  "What's in Crabcake Benedict?",
-  "What's in Black Magic Lemonade?",
-  'Original training build for Black Magic Lemonade',
-  'What does Meiomi Pinot Noir taste like?',
-  'How strong is Monkey Shoulder?',
-  'How much is Gumbo Ya Ya?',
-  'Price of Bourbon Peach Tea',
-  'Compare Monkey Shoulder and The Glenlivet 12 Year'
+const SEARCH_QUESTION_GROUPS=Object.freeze([
+  {label:'Menu and dishes',questions:["What are today's specials?","What's in Crabcake Benedict?",'How much is Gumbo Ya Ya?']},
+  {label:'Pairing questions',questions:['What pairs with Raw Oysters?','What pairs with Raw Oysters and Gumbo Ya Ya?','Does Santa Margherita Pinot Grigio pair with Raw Oysters?']},
+  {label:'Drink references',questions:["What's in Black Magic Lemonade?",'Original training build for Black Magic Lemonade','What does Meiomi Pinot Noir taste like?','How strong is Monkey Shoulder?','Price of Bourbon Peach Tea','Compare Monkey Shoulder and The Glenlivet 12 Year']}
 ]);
+const SEARCH_QUESTION_EXAMPLES=Object.freeze(SEARCH_QUESTION_GROUPS.flatMap(group=>group.questions));
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -766,7 +760,7 @@ function renderShell() {
           <details id="searchQuestionHelp" class="search-question-help" hidden>
             <summary class="text-button">Search question examples</summary>
             <p>Use exact recorded names. Examples search within your current filters; you choose whether to open the reference.</p>
-            <div class="search-question-examples">${SEARCH_QUESTION_EXAMPLES.map((example,index)=>`<button type="button" class="text-button" data-action="search-question-example" data-example="${index}">${escapeHtml(example)}</button>`).join('')}</div>
+            ${SEARCH_QUESTION_GROUPS.map(group=>`<section class="search-question-group" aria-label="${escapeAttribute(group.label)}"><h3>${escapeHtml(group.label)}</h3><div class="search-question-examples">${group.questions.map(example=>`<button type="button" class="text-button" data-action="search-question-example" data-example="${SEARCH_QUESTION_EXAMPLES.indexOf(example)}">${escapeHtml(example)}</button>`).join('')}</div></section>`).join('')}
           </details>
           <div id="searchScopeNotice" class="search-scope-notice" hidden>
             <span>Search is limited by your current selection.</span>
