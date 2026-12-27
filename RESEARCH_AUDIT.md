@@ -1013,3 +1013,17 @@ Three both fields, two ABV-only. 136→141/188 matching roster,47 recorded-only.
 | Milam & Greene Triple Cask | [Named Triple Cask Bourbon](https://milamandgreenewhiskey.com/pages/triple-cask-bourbon) — 47% ABV,94 proof | Named standard blend, not cask strength or single barrel. |
 
 Five explicit ABV/proof and one proof-only. Matching roster141→147/188,41 recorded-only. No canonical flavor, recipe, food, menu, bottle or serving claims changed.
+
+## Cycle 867 — five exact numeric strength references (2026-12-27)
+
+All ABV only; proof remains recorded. No venue bottle or actual pour checked.
+
+| Profile | Retrieved reference scope |
+|---|---|
+| Crown Royal Deluxe | [Crown Royal US Fine De Luxe product declaration](https://www.crownroyal.com/canadian-whisky/crown-royal-deluxe) — The US named Fine De Luxe blended Canadian whisky page explicitly states 40% alcohol by volume, not a flavored or master-series expression. Proof remains the recorded catalog reference. |
+| Empress 1908 Indigo Gin | [Beverage Testing Institute Empress 1908 Indigo Gin, March 18, 2024](https://www.tastings.com/Spirits-Review/Empress-1908-Indigo-Gin-Canada-85-Proof-04-01-2024.aspx) — The independently judged Canadian Indigo Gin sample tasted March 18, 2024 reports 42.5% alcohol. This is a dated sample, not another Empress expression or a venue bottle. Proof remains the recorded catalog reference. |
+| Don Fulano Blanco | [Beverage Testing Institute Don Fulano Blanco, March 25, 2026](https://www.tastings.com/Spirits-Review/Don-Fulano-Blanco-Tequila-Mexico-06-17-2026.aspx) — The independently judged Don Fulano Blanco sample tasted March 25, 2026 reports 40% alcohol. This is the separately named dated sample and not a different age or Fuerte expression. Proof remains the recorded catalog reference. |
+| Don Fulano Reposado | [Beverage Testing Institute Don Fulano Reposado, May 28, 2026](https://www.tastings.com/Spirits-Review/Don-Fulano-Reposado-Tequila-Mexico-06-17-2026.aspx) — The independently judged Don Fulano Reposado sample tasted May 28, 2026 reports 40% alcohol. This is the separately named dated sample and not a different age or Fuerte expression. Proof remains the recorded catalog reference. |
+| Don Fulano Añejo | [Beverage Testing Institute Don Fulano Añejo, May 18, 2026](https://www.tastings.com/Spirits-Review/Don-Fulano-Anejo-Tequila-Mexico-06-17-2026.aspx) — The independently judged Don Fulano Añejo sample tasted May 18, 2026 reports 40% alcohol. This is the separately named dated sample and not a different age or Fuerte expression. Proof remains the recorded catalog reference. |
+
+Excluded: Plymouth original 41.2% and Sloe 26% are exact producer references but both catalog entries are historical, not currently listed; no practice upgrade. Sailor Jerry US landing page says 40% while the recorded 46% and some state product references show 92 proof; neither made an unqualified match. Herradura and Teremana general product-footers do not establish exact individual bottlings.

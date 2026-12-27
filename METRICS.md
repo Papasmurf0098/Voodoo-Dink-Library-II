@@ -2,6 +2,7 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
+| 867 candidate | Five ABV-only exact references, one producer declaration and four dated independently judged samples, source-matched147→152/188,36 recorded-only. Comparison preserves separate Blanco/Reposado sample links. Historic 55 and current additive checkpoint still asserted exactly; final107/107 each zone. |
 | 866 candidate | One source link instead of opening a matching candidate profile and locating its recorded price. Synthetic $13.99 six candidates, source dated Dec26; exact Brunch $18 two, $17.99 promotion zero and no source link. Focus checkpoint and same-tab restore/private public-link guard tested; final92/92 both zones. |
 | 865 candidate | Synthetic unmatched beer price search retains fried-oysters pairing and returns its exact counted profiles with one tap; a private Saved group returns its sole member, unchanged membership. Stale debounce action rejected; ordinary training fallback remains. Final35/35 both zones; physical layout pending. |
 | 864 candidate | Six exact named whiskey strength checks, five explicit both-field and one proof-only;141→147/188 eligible matching source,41 recorded-only. Redemption and Smooth Ambler same92 proof comparison preserves distinct numeric source scope; final86/86 both zones. |

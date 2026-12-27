@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 867:** Five matching ABV-only references: Crown Royal Fine De Luxe, Empress 1908 Indigo Gin and all three separately named Don Fulano core tequilas. Distinguish producer declaration from dated independently judged samples; proof remains catalog-recorded. 147→152 of 188 eligible numeric reference cards.
+
 **Candidate 866:** Compare price searches give you a direct dated menu-source link alongside matching candidates, without opening each profile. The link remains focused through equivalent redraws and same-tab reloads; if the source becomes unavailable or search turns ordinary, it hides and returns focus safely. No claim about current prices or available stock.
 
 **Candidate 865:** A zero-match regular price search now offers a counted one-tap recovery that clears only the price query, preserving the dish, family, menu selection and private Saved group. Unknown prices and specials are not treated as unavailable drinks. Ordinary search and training remain unchanged.

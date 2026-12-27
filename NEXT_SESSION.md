@@ -246,3 +246,7 @@ Price searches that match no published regular rate explain that unknown amounts
 ## Candidate 866 — direct matching comparison price source
 
 Compare price candidates expose the exact dated regular menu source in a single stable link outside the live status; no source link on empty, ordinary, pending shared menu or special-only query. Equivalent redraw retains focus; invalidated link returns focus to search. Same-tab semantic price-source focus checkpoint restores exact private query and link; copied public route has no private query. RED2→GREEN2 plus focus RED→GREEN3, final92/92 both timezones including benchmark and worker; worker cb2d6e93d6d899e5aa115620/44. No canonical data changes. Full CI pending.
+
+## Candidate 867 — five named independent/producer numeric strength references
+
+Crown Royal Fine De Luxe US producer 40% ABV; four independent judged samples (Empress Indigo 42.5% March 18 2024; Don Fulano Blanco, Reposado, Añejo 40% respectively March 25, May 28, May 18 2026). All ABV-only, proof remains recorded. 147→152/188 matching,36 recorded-only, no venue bottle claim. RED2→GREEN2; initial broad UTC 101/107 due prior exact roster counts and 839 historical fixture masking only earlier additions. Updated those exact expectations (152 current,153 additive,142 remaining, still 55 historical by masking all five exact new ids); final107/107 both zones. Worker ddd644d17538e66e5e394e58/44. No canonical data changes. Full CI pending.
