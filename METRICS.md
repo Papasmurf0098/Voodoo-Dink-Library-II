@@ -104,3 +104,7 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 [Archive 1066](METRICS_HISTORY_through-1066.md).
 
 1066: 2,011 each /338 exact paths. Chrome 320×568/root32 marker top136.8, return control top−458; reciprocal source field focus and fixed toolbar hit true, no measured overflow/undersize. Rapid close/reload reopened; settled closure retained (1074/1075 pending live).
+
+[Archive 1071](METRICS_HISTORY_through-1071.md).
+
+1071: 2020 per zone,344 exact paths. Actual 320×568/root32 direct tasting answer717.9×263; reader header136–236, scope ends560, names569. No measured width/target issue. Candidates1080/1081 to improve; desktop simulation.

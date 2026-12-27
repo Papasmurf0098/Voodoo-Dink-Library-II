@@ -4,7 +4,7 @@
 
 ## Current release
 
-Verified revision 1066: [PR282](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/282), 2,011 tests per zone, 338 exact paths. Desktop Chrome verified exact source line and reciprocal switches at 320×568 / doubled text; immediate reload limitation tracked, no physical phone/disconnect test.
+Verified revision 1071: [PR283](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/283), 2,020 tests per zone,344 exact paths. Chrome verified exact dish source, natural tasting/build comparisons; narrow tasting landing improvement tracked; no physical phone/disconnect test.
 
 ## Quick guide
 
@@ -123,3 +123,6 @@ Archive 1041: [README](README_HISTORY_through-1041.md) · [NEXT_SESSION](NEXT_SE
 
 [Archive 1066](README_HISTORY_through-1066.md). [Manifest](audits/docs-archive-through-1066.json).
 [Recovery](NEXT_SESSION_HISTORY_through-1066.md) · [Backlog](BACKLOG_HISTORY_through-1066.md) · [Metrics](METRICS_HISTORY_through-1066.md) · [Release](RELEASE_NOTES_HISTORY_through-1066.md).
+
+[Archive 1071](README_HISTORY_through-1071.md). [Manifest](audits/docs-archive-through-1071.json).
+[Recovery](NEXT_SESSION_HISTORY_through-1071.md) · [Backlog](BACKLOG_HISTORY_through-1071.md) · [Metrics](METRICS_HISTORY_through-1071.md) · [Release](RELEASE_NOTES_HISTORY_through-1071.md).

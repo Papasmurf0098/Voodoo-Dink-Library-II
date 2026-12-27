@@ -2,8 +2,7 @@
 
 Immutable archive manifests are indexed in [README](README.md).
 
-## Resume immediately — verified revision 1066 (exact archives from 813)
-
+## Resume immediately — verified revision 1071 (exact archives from 813)
 899 `5bd319828fd53d46ef3260225dbf658bd9587586`
 916 `a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0`
 929 `6e756cbd97764b0c09c44cf71f44eeaba70b6e84`
@@ -16,32 +15,21 @@ Immutable archive manifests are indexed in [README](README.md).
 976 `ba5d769799f95dc68a65436a6d07cdca6cbbe5f1`
 981 `99e46e88dc069b9dd6053dd585ff02afc14282fc`
 987 `0eebf927132f95bb57e85b12d65847bffcbaa191`
-
 992 `dcc0aac58a239a8df983ef25b41fcfd9af68d910`
-
 999 `480eaa9ca1d3ce8de7f4518fb07451639a290633`
-
 1006 `e8f64e29b69acf7a74859484e3195950e1351fc0`
-
 1012 `ccf3f79307c065475ca2782a24e5606914c42805`
-
 1018 `ffd31706f645f86cc9dc8ec93da8fac041f20c93`
-
 1024 `249a76f53f6793e5e00f87c663617c6c5c5acc6b`
-
 1030 `73fbc9a46facdca07a0b43fd2bb7d9a376b4852b`
-
 1035 `4015fa093c480c9d37d1ed1ee8eaaeb578ad8468`
-
 1041 `5f6da8550fd3899f763469291f3581dccfea8ecf`
-
 1046 `5e010ee54542c5b821afb89ef27c0b083210f8e5`
-
 1051 `5f438a3db58d35ce6b77b19ede317d481b60f29a`
-
 1056 `628bc6c184f6218ba7ac88de4202bfff4dd27612`
 1061 `1306364ff8a79738aaf77f1c493d2d8dc10e61a9`
 1066 `78dc266af7c8d7a64218a1a570885abaea863841`
+1071 `5e701ddd013f4166679ae4147bf8a2784057725c`
 
 Verified 1056: 1,993 per zone, 326 paths; [full recovery](NEXT_SESSION_HISTORY_through-1056.md).
 
@@ -51,7 +39,13 @@ Earlier: [1056 archive](NEXT_SESSION_HISTORY_through-1056.md), [1051 archive](NE
 
 Verified 1061: 2,001 per zone, 332 paths; [full recovery](NEXT_SESSION_HISTORY_through-1061.md).
 
-Verified 1066 · PR282 main 78dc266af7c8d7a64218a1a570885abaea863841 tree31f803ef489ac2f18205b442a375f90126d4103b. CI52123510220 exact merge a6f3dca9b8979a120e1c94e97a6b425197036328, 2011/2011 NY22/UTC24,44 hashes; local NY same. Pages52125389444 all3 success,338/338 paths. Chrome exact rosemary source 0.75oz focused, outer0 reader2337; reciprocal recorded/original focus and route verified, marker on reload. 320×568/root32 reader10670 then9545, toolbar11–76 and close21–65 visible/hit, no measured overflow/undersize. Rapid close/reload reopened once; settled reload stayed closed. Exact match line136.8–290.4, return control−458 to−312 (1074/1075 candidates). No physical phone/VoiceOver/disconnect. Report Dec27 14:53UTC.
+Verified 1066: 2,011 tests per zone, 338 paths; [full recovery](NEXT_SESSION_HISTORY_through-1066.md).
+
+Verified 1071 · PR283 main5e701ddd013f4166679ae4147bf8a2784057725c tree8b5801c440da437645437e306e5e0eb0f4fc514f. CI52125440324 exact merge924f27ce7c82e5d959d10d8e826e3dc3b6c562be 2020/2020 each zone,44 hashes, local NY same. Pages52127360873 all3 success,344/344 paths. Chrome Gumbo wording focused/marked without selecting dish; spoken difference opens heading; separate tasting source focus; original exact pages23/13 and Bellini no original explicit. Narrow320/root32: tasting answer717.9×263, direct heading136–236, warning ends560, names569 below fold; toolbar hit true and no measured width/target issue. Candidates1080/1081 remeasure after later release. No actual phone/VoiceOver/installed disconnect. User report15:09UTC.
+
+## Candidate 1082 — archive verified 1071 docs.
+
+Five exact files plus manifest and active recovery, with older details retained in immutable archives.
 
 ## Candidate 1081 — compact named tasting preview.
 
@@ -95,65 +89,63 @@ Keep exact evidence gap visible after opening named compare. If exactly one orig
 
 ## Candidate 1071 — explicit original build comparison.
 
-Named original training pair preview uses exact pages/recipe distinctions and one click opens original scope with unchanged four source fields. Missing page shows evidence gap and ordinary comparison, no inferred build. Reload retains exact scope; user-closed disclosure remains closed. RED2→GREEN3.
+See verified archive for exact implementation details.
 
 ## Candidate 1070 — direct named tasting comparison.
 
-Exact pair previews reuse the two labeled source notes/expectations and qualifications, never rank. Open directly before primary tasting names/scopes and original rows; comparison scope/focus guard, earlier controls and ordinary compare unchanged. RED2→GREEN2.
+See verified archive for exact implementation details.
 
 ## Candidate 1069 — spoken exact comparison.
 
-Natural difference / how-compare / compare-to wording resolves one uniquely named pair; existing filters, direction-specific numeric semantics, and exact return unchanged. No vague stronger ranking or approximate names. RED1→GREEN1.
+See verified archive for exact implementation details.
 
 ## Candidate 1068 — archive exact verified 1061.
 
-Five byte-for-byte verified source docs, manifest and regression checks; earlier candidate labels and links retained, detailed chronology in immutable snapshots.
+See verified archive for exact implementation details.
 
 ## Candidate 1067 — named dish component source.
 
-One answer click focuses exact dish wording row rather than service selector; preserve unselected dish and drink route. Highlight matching recorded description, no-mark absence caveat and first scope label. RED1→GREEN1.
+See verified archive for exact implementation details.
 
 ## Candidate 1066 — reciprocal ingredient source navigation.
 
-When both lists exist, one click directly moves between recorded ingredient notes and exact original ingredient field; opens only required disclosure and keeps wording, caution, route/storage. Absent with no counterpart, no control in training practice. RED1→GREEN2.
+See verified archive for exact implementation details.
 
 ## Candidate 1065 — recorded ingredient section shortcut.
 
-Existing profile section chooser offers direct recorded ingredients only when list exists; keeps route and source qualifications, no training disclosure opened. From original line, choose recorded list without hunting. RED2→GREEN2.
+See verified archive for exact implementation details.
 
 ## Candidate 1064 — restore exact component markers.
 
-Same-entry history/boot validates public exact query, returned drink and source mode; mark matching original/recorded lines, preserve closed disclosure and reading/focus state. Forged ID/mode/direct link no marker. RED2→GREEN2.
+See verified archive for exact implementation details.
 
 ## Candidate 1063 — mark exact component source lines.
 
-Explicit named component profile highlights exact recorded or original lines without altering wording; only unique training-only match receives line focus with original field scope. Multiple hits retain field focus, recorded group qualification retained, ordinary ingredient lookup unchanged. RED2→GREEN2.
+See verified archive for exact implementation details.
 
 ## Candidate 1062 — archive exact verified 1056.
 
-Five exact docs, current recovery.
+See verified archive for exact implementation details.
 
 ## Candidate 1061 — component scope before findings.
 
-Live1056 root32 component858px, caution below fold. Lead wording-only/no allergen verification, trim repeat, full source/absence/recipe caution retained. RED1→GREEN1.
+See verified archive for exact implementation details.
 
 ## Candidate 1060 — guard every profile source jump.
 
-Shared manual source/return focus, outer scroll guard, inner reader intact, initial retry protected. RED2→GREEN2; 39 broad tests.
+See verified archive for exact implementation details.
 
 ## Candidate 1059 — measure fixed profile chrome.
 
-Fixture v18 detects modal scroll/close reachability, separate from horizontal overflow; geometry only. RED1→GREEN1.
+See verified archive for exact implementation details.
 
 ## Candidate 1058 — keep modal toolbar in viewport.
 
-Live1051 price source panel116/reader3025, toolbar top−83/close−70. Clip shell; reset scroll fallback, preserve reader. Remeasure live. RED2→GREEN2.
+See verified archive for exact implementation details.
 
 ## Candidate 1057 — exact archive of verified 1051.
 
-Five exact published docs, current handoff.
-
-## Published 1052–1056
+See verified archive for exact implementation details.## Published 1052–1056
 
 - Candidate 1056 — source-specific component outcomes/examples.
 - Candidate 1055 — separate drink component references.
@@ -483,3 +475,5 @@ Exact historical snapshots: [Through 499](NEXT_SESSION_HISTORY_through-499.md) �
 [Archive 1061](NEXT_SESSION_HISTORY_through-1061.md).
 
 [Archive 1066](NEXT_SESSION_HISTORY_through-1066.md).
+
+[Archive 1071](NEXT_SESSION_HISTORY_through-1071.md).

@@ -24,6 +24,10 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1066:** 2,011 tests per zone; 338 paths, exact original source landing and reciprocal recorded/original navigation verified. [PR282](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/282).
 
+**Verified 1071:** 2,020 tests per zone;344 paths; spoken comparison and source navigation verified. [PR283](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/283).
+
+**Candidate 1082:** Archive exact verified1071 documents and current QA.
+
 **Candidate 1081:** Compact two-note named comparison preview with emphasized names and unchanged source scope/full notes.
 
 **Candidate 1080:** Direct named tasting comparison lands on the actual palate rows with each name and source scope, not a screen of introduction.
@@ -44,65 +48,7 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Candidate 1072:** Exact original comparison gaps show available single-source jump or two-source absence in the comparison itself.
 
-**Candidate 1071:** Named original build comparison opens exact training sources with explicit missing-source recovery.
-
-**Candidate 1070:** Compare tasting notes for exact pair, with separate scoped previews and direct primary tasting landing.
-
-**Candidate 1069:** Spoken difference, how-compare and compare-to questions open the same exact comparison.
-
-**Candidate 1068:** Exact verified 1061 documentation archive and compact historical candidate index.
-
-**Candidate 1067:** Named dish ingredient wording jumps directly to the exact source row without selecting a dish.
-
-**Candidate 1066:** Direct reciprocal navigation between recorded ingredients and exact original training ingredient field; source labels and wording unchanged.
-
-**Candidate 1065:** Direct recorded ingredient list in existing section chooser.
-
-**Candidate 1064:** Recover validated component source markers on same-entry reload without reopening or refocusing.
-
-**Candidate 1063:** Exact component source matches highlighted; unique training-only match opens its exact line.
-
-**Candidate 1062:** Exact archive of verified 1056.
-
-**Candidate 1061:** Lead component answers with wording-only/no allergen verification.
-
-**Candidate 1060:** Protect shell on manual reference jumps/returns/scroll.
-
-**Candidate 1059:** QA flags unreachable modal chrome.
-
-**Candidate 1058:** Prevent source navigation hiding toolbar.
-
-**Candidate 1057:** Exact archive of verified 1051.
-
-**Candidate 1056:** Highlight source-specific component findings; add two explicit example questions.
-
-**Candidate 1055:** Named drink component reference distinguishes recorded notes and original training lines.
-
-**Candidate 1054:** Exact dish menu wording mention checks; not recipe or allergen verification.
-
-**Candidate 1053:** Jump to any example topic without scrolling past preceding groups; close from the bottom.
-
-**Candidate 1052:** Rectangular long-answer cards; emphasize explicit numeric comparison outcome without hiding scope.
-
-**Candidate 1051:** Exact lower ABV/proof and higher regular price comparisons retain direction and evidence scope.
-
-**Candidate 1050:** Immutable archive of verified 1046 documents.
-
-**Candidate 1049:** Exact spoken group price questions open existing scoped program references.
-
-**Candidate 1048:** Spoken price and contracted ABV/proof; unchanged evidence scope.
-
-**Candidate 1047:** Dormant pairing return validates menu dish.
-
-**Candidate 1046:** Restore prior single-filter selection after opening exact answer.
-
-**Candidate 1045:** Keep valid dish-filter return dormant while food loads; reject invalid origins.
-
-**Candidate 1044:** Clear only a unique necessary public filter pair; exact return.
-
-**Candidate 1043:** Archive five verified 1041 documents.
-
-**Candidate 1042:** Prevent stale history focus after later interaction.
+**Published candidates 1042–1071:** Exact chronological descriptions and results remain in the [1071 release archive](RELEASE_NOTES_HISTORY_through-1071.md).
 
 **Published candidates 1036–1041:** exact details in [1041 release archive](RELEASE_NOTES_HISTORY_through-1041.md).
 
@@ -191,3 +137,5 @@ Exact historical snapshots: [Through 499](RELEASE_NOTES_HISTORY_through-499.md) 
 [Archive 1061](RELEASE_NOTES_HISTORY_through-1061.md).
 
 [Archive 1066](RELEASE_NOTES_HISTORY_through-1066.md).
+
+[Archive 1071](RELEASE_NOTES_HISTORY_through-1071.md).
