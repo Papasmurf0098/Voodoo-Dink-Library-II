@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 848;
+const APP_REVISION = 852;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -2747,7 +2747,7 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
   const ids = visible.map(entry => entry.id);
   const exactStrength=activeExactStrengthQuery();
   const regularPriceScan=renderRegularPriceScan(results,visible);
-  const searchContext = JSON.stringify([state.trainingOnly,state.trainingField,state.ingredientsOnly,state.tastingOnly,state.tastingStage,normalizeText(state.query),state.flavor,exactStrength,state.menuSection,regularPriceScan,state.strengthScope==='label-check-needed']);
+  const searchContext = JSON.stringify([state.trainingOnly,state.trainingField,state.ingredientsOnly,state.tastingOnly,state.tastingStage,normalizeText(state.query),state.flavor,exactStrength,state.menuSection,regularPriceScan,state.strengthScope==='label-check-needed',numericStrengthEvidenceActive()]);
   elements.resultCount.textContent = `${results.length} ${results.length === 1 ? 'profile' : 'profiles'}`;
   renderProgramPriceScope("drinkProgramPriceScope",visible.map(entry=>getPublishedCocktailProgramRate(entry,state.menuSection)).find(Boolean),false);
   renderMenuScopeRecovery(navigationCounts,results.length);
@@ -2757,12 +2757,13 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
   const conflictActive=state.strengthScope==='menu-strength-conflict';
   const sourceMatchedActive=state.strengthScope==='reference-source-matched';
   const labelCheckActive=state.strengthScope==='label-check-needed';
-  elements.strengthSortNote.hidden = !showStrengthNote&&!rangeActive&&!conflictActive&&!labelCheckActive&&!sourceMatchedActive&&!exactStrength;
+  elements.strengthSortNote.hidden = !showStrengthNote&&!rangeActive&&!conflictActive&&!labelCheckActive&&!sourceMatchedActive&&!exactStrength&&state.strengthScope!=='reference';
   const numeric = showStrengthNote ? results.filter(entry => hasNumericStrength(entry.strength)).length : 0;
   const note = [
     exactStrength?exactStrength.valid?`${formatReferenceStrengthQuery(exactStrength)}${exactStrength.range?' (inclusive range)':exactStrength.cutoff?' ('+(exactStrength.inclusive?'inclusive':'exclusive')+' cutoff)':''}: matching recorded numeric product references only, not measured venue pours or alcohol per serving.${exactStrength.unit==='abv'&&(exactStrength.range?exactStrength.min===0:exactStrength.value===0)?' Menu-designated non-alcoholic is a separate strength-evidence filter.':''}`:'Invalid reference strength or range (use ordered bounds within 0–100% ABV or 0–200 proof).':'',
     showStrengthNote?`${numeric} with numeric ABV · ${results.length - numeric} without (shown last). Figures are recorded references, not measured venue pours or alcohol amounts per serving.`:'',
     rangeActive?'Only numeric product references in this range; menu-designated non-alcoholic and unknown label/recipe strengths are excluded. Not actual venue pours or alcohol per serving.':'',
+    state.strengthScope==='reference'?'Numeric product references; source cues reflect explicit retrieved evidence, not verified venue strength or serving size.':'',
     sourceMatchedActive?'Numeric product references with retrieved exact matching strength evidence; label-dependent and conflicting samples excluded. Not verified venue pours or alcohol per serving.':'',
     conflictActive?'Recorded menu and product ABV disagree for these references. Figures are not verified venue strengths; check the served package or keg.':'',
     labelCheckActive?'Listed profiles with unresolved bottle, vintage, strength or menu ABV evidence. A numeric reference may still need checking. Browsing does not save anything or confirm stock; save individual profiles to your private Label checks list.':''
@@ -4332,7 +4333,7 @@ function refreshPairingPriceRows(deck,entries,prefix){
   renderProgramPriceScope(prefix+'RegularPriceScope',regularPriceScopeReference(regulars,regularPriceScanKey()),false);
 }
 function tablePairingQuickReadMarkup(entry){
-  return `<div class="table-pairing-quick-read">${pairingSelectionEvidenceMarkup(entry)}${pairingPrimaryPreviewMarkup(entry,'table-pairing-flavor')}<p class="table-pairing-strength"><strong>${escapeHtml(formatStrength(entry.strength)||'Not published')}</strong> · ${escapeHtml(selectionStrengthLabel(entry))}${strengthConflictBadge(entry)}</p></div>`;
+  return `<div class="table-pairing-quick-read">${pairingSelectionEvidenceMarkup(entry)}${pairingPrimaryPreviewMarkup(entry,'table-pairing-flavor')}<p class="table-pairing-strength"><strong>${escapeHtml(formatStrength(entry.strength)||'Not published')}</strong> · ${escapeHtml(selectionStrengthLabel(entry))}${strengthConflictBadge(entry)}${selectionStrengthEvidenceMarkup(entry)}</p></div>`;
 }
 function tablePairingCardMarkup(entry,first,second,primary,secondary){
   const pairs=[first,second];
@@ -4648,7 +4649,7 @@ function renderDishExamples(results) {
     <small>${escapeHtml(style)} · ${escapeHtml(entry.category)}</small>
     <h3><button class="dish-example-open" data-drink-id="${escapeAttribute(entry.id)}">${escapeHtml(entry.name)}</button></h3>
     ${nav.top}${pairingSelectionEvidenceMarkup(entry)}
-    ${activeExactStrengthQuery()?.valid?`<p class="dish-example-strength table-pairing-strength"><strong>${escapeHtml(formatStrength(entry.strength)||'Not published')}</strong> · ${escapeHtml(selectionStrengthLabel(entry))}${strengthConflictBadge(entry)}</p>`:''}
+    ${numericStrengthEvidenceActive()?`<p class="dish-example-strength table-pairing-strength"><strong>${escapeHtml(formatStrength(entry.strength)||'Not published')}</strong> · ${escapeHtml(selectionStrengthLabel(entry))}${strengthConflictBadge(entry)}${selectionStrengthEvidenceMarkup(entry)}</p>`:''}
     ${pairingPrimaryPreviewMarkup(entry,'dish-example-flavor')}
     ${nav.wrap(reasons)}
   </article>`;
@@ -4754,6 +4755,31 @@ function previewReferenceMarkup(entry) {
 function strengthConflictBadge(entry) {
   return recordedStrengthConflict(entry)?'<span class="strength-conflict-badge">Menu differs</span>':'';
 }
+// Numeric lookup, reference scopes and explicit ABV sorting are the only
+// contexts that need a row-level source cue. Ordinary palate-first browsing
+// keeps the same compact reference label and card geometry.
+function numericStrengthEvidenceActive(){
+  return Boolean(activeExactStrengthQuery()?.valid || ['reference','reference-source-matched'].includes(state.strengthScope) ||
+    Object.hasOwn(REFERENCE_ABV_RANGES,state.strengthScope) ||
+    state.scope!=='recent'&&['abv-asc','abv-desc'].includes(state.sort));
+}
+function productStrengthEvidenceInfo(entry){
+  if(strengthScope(entry.strength)!=='reference')return null;
+  const evidence=referenceStrengthEvidence(entry);
+  if(recordedStrengthConflict(entry)||evidence.conflicting)return {status:'conflict',label:'Strength sources differ · check label'};
+  if(needsLabelCheck(entry))return {status:'label-check',label:'Label check needed'};
+  if(!sourceMatchedStrength(entry))return {status:'recorded-only',label:'Recorded reference · no confirmed numeric match'};
+  const source=evidence.matching[0];
+  const label=source.numericScope==='proof-only'?'Proof explicitly sourced · ABV recorded':
+    source.numericScope==='abv-only'?(Number.isFinite(entry.strength.proof)?'ABV explicitly sourced · proof recorded':'ABV explicitly sourced'):'Matching numeric source';
+  return {status:'matched',label,source};
+}
+function selectionStrengthEvidenceMarkup(entry){
+  if(!numericStrengthEvidenceActive()||recordedStrengthConflict(entry))return '';
+  const info=productStrengthEvidenceInfo(entry);
+  if(!info)return '';
+  return `<span class="selection-strength-evidence" data-selection-strength-evidence="${info.status}">${escapeHtml(info.label)}</span>`;
+}
 // Use the stored numeric proof only for an explicitly parsed proof lookup.
 // The same label serves the main catalog, dish examples and table results.
 function selectionStrengthLabel(entry){
@@ -4791,7 +4817,7 @@ function cardMarkup(entry, index) {
       </div>
       <footer class="catalog-card__footer">
         <div class="micro-tags">${tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join('')}</div>
-        <div class="card-strength"><strong>${escapeHtml(strength || 'Not published')}</strong><small>${escapeHtml(strengthLabel)}</small>${strengthConflictBadge(entry)}</div>
+        <div class="card-strength"><strong>${escapeHtml(strength || 'Not published')}</strong><small>${escapeHtml(strengthLabel)}</small>${strengthConflictBadge(entry)}${selectionStrengthEvidenceMarkup(entry)}</div>
       </footer>
     </article>`;
 }
@@ -6208,19 +6234,8 @@ function comparisonStrengthMarkup(entries,strength){
   const cells=entries.map(entry=>{
     const value=`<p><span class="comparison-sr">${escapeHtml(entry.name)}: </span>${escapeHtml(strength(entry))}</p>`;
     if(strengthScope(entry.strength)!=='reference')return `<div>${value}</div>`;
-    const evidence=referenceStrengthEvidence(entry);
-    let status='recorded-only',label='Recorded reference · no confirmed numeric match',link='';
-    if(recordedStrengthConflict(entry)||evidence.conflicting){
-      status='conflict';label='Strength sources differ · check label';
-    }else if(needsLabelCheck(entry)){
-      status='label-check';label='Label check needed';
-    }else if(sourceMatchedStrength(entry)){
-      status='matched';
-      const source=evidence.matching[0];
-      label=source.numericScope==='proof-only'?'Proof explicitly sourced · ABV recorded':
-        source.numericScope==='abv-only'?(Number.isFinite(entry.strength.proof)?'ABV explicitly sourced · proof recorded':'ABV explicitly sourced'):'Matching numeric source';
-      link=`<a class="training-source-link" href="${escapeAttribute(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer" aria-label="Read matching strength source for ${escapeAttribute(entry.name)} (opens in new tab)">Strength source ↗</a>`;
-    }
+    const {status,label,source}=productStrengthEvidenceInfo(entry);
+    const link=source?`<a class="training-source-link" href="${escapeAttribute(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer" aria-label="Read matching strength source for ${escapeAttribute(entry.name)} (opens in new tab)">Strength source ↗</a>`:'';
     return `<div data-strength-evidence="${status}">${value}<p class="compare-strength-status">${escapeHtml(label)}</p>${link}</div>`;
   }).join('');
   return `<div class="compare-row" id="compareStrengthReference"><h4>Strength reference</h4><div class="compare-columns">${cells}</div>${numeric?'<p class="compare-strength-caveat">Product references, not verified venue strength or serving size.</p>':''}</div>`;
