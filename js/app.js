@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1095;
+const APP_REVISION = 1096;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -255,14 +255,14 @@ const DISH_DETAIL_STUDY_SERVICES=['Lunch','Dinner','Brunch','Dessert'];
 const DISH_DETAIL_STUDY_SCOPES=[...DISH_DETAIL_STUDY_SERVICES.map(s=>'menu:'+s),'program:you-pick-2','options:All','options:Lunch','options:Dinner','ordering:kids','ordering:brunch','ordering:dessert'];
 const DISH_DETAIL_STUDY_CHECKPOINTS=DISH_DETAIL_STUDY_SCOPES.map(scope=>'dish-details:'+scope);
 const localDishStudyMode=mode=>mode==='dish-price'||mode==='dish-details';
-const BUILD_FIELD_CHECKPOINTS=['build-field:ingredients','build-field:build','build-field:ice','build-field:presentation'];
+const BUILD_FIELD_CHECKPOINTS=['build-field:ingredients','build-field:build','build-field:ice','build-field:presentation',...Object.keys(TRAINING_FIELDS).map(field=>'build-field:named:'+field)];
 const PRIMARY_STAGE_CHECKPOINTS=['tasting:Aroma','tasting:Body','tasting:Finish',...['Palate','Aroma','Body','Finish'].map(stage=>'tasting:named:'+stage)];
 const REFERENCE_STAGE_SLOTS=Object.freeze({'Additional references':'reference','Additional aroma':'reference:Aroma','Additional palate / texture':'reference:PalateTexture','Additional finish':'reference:Finish'});
 const REFERENCE_STAGE_CHECKPOINTS=['reference:legacy','reference:Aroma','reference:PalateTexture','reference:Finish'];
 // Keep one bounded round per explicitly chosen non-palate stage. The original
 // general/Palate key remains in the legacy tasting slot.
 function studyCheckpointSlot(mode,key,referenceStage){
-  if(mode==='build-field'){const field=/^build-field:(ingredients|build|ice|presentation):/.exec(key||'')?.[1];return field?'build-field:'+field:'build-field:invalid';}
+  if(mode==='build-field'){const field=/^build-field:(named:)?(ingredients|build|ice|presentation):/.exec(key||'');return field?'build-field:'+(field[1]||'')+field[2]:'build-field:invalid';}
   if(mode==='dish-price'){const service=DISH_PRICE_STUDY_SERVICES.find(s=>typeof key==='string'&&key.startsWith('dish-price:'+s+':'));return service?'dish-price:'+service:'dish-price:invalid';}
   if(mode==='dish-details'){const scope=DISH_DETAIL_STUDY_SCOPES.find(s=>typeof key==='string'&&key.startsWith('dish-details:'+s+':'));return scope?'dish-details:'+scope:'dish-details:invalid';}
   if(mode==='price'){const scope=PRICE_STUDY_SCOPES.find(s=>typeof key==='string'&&key.startsWith('price:'+s+':'));return scope?'price:'+scope:'price:invalid';}
@@ -3629,7 +3629,7 @@ function studySelectionKey(pool,mode) {
   if(mode==='dish-price')return 'dish-price:'+dishPriceStudyService()+':'+pool.map(dish=>dish.id).sort().join('|');
   if(mode==='price')return 'price:'+priceStudyScopeKey()+':'+pool.map(entry=>entry.id).sort().join('|');
   if(referenceStrengthStudyMode(mode))return mode+':'+referenceStrengthStudyScope()+':'+pool.map(entry=>entry.id).sort().join('|');
-  if(mode==='build-field')return 'build-field:'+selectedBuildStudyField()+':'+pool.map(entry=>entry.id).sort().join('|');
+  if(mode==='build-field')return 'build-field:'+(pool.length===2&&namedOriginalFieldStudyPair()?'named:':'')+selectedBuildStudyField()+':'+pool.map(entry=>entry.id).sort().join('|');
   if(mode==='reference'){
     // Invalidate a changed reference without storing source text or answers.
     const refs=pool.map(entry=>{const ref=getIndependentTastingReference(entry);return [entry.id,ref.sourceUrl,ref.dateLabel,ref.rows];}).sort((a,b)=>a[0].localeCompare(b[0]));
@@ -3648,9 +3648,18 @@ function studySelectionKey(pool,mode) {
   const scope=primarySignature?'primary:'+primaryStage+':'+primarySignature+':':mode==='style' ? JSON.stringify([state.family,state.category])+':' : mode==='pairing' ? state.dish+':' : mode==='table-pairing'?JSON.stringify((validTableStudyPair()||[]).map(d=>d.id))+':' : mode==='terms'?JSON.stringify(pool.map(card=>[card.id,card.examples.map(e=>e.recipeId).sort()]).sort())+':':mode==='products'?JSON.stringify([Boolean(state.trainingOnly),pool.map(card=>[card.id,card.examples.map(e=>e.recipeId).sort()]).sort(),...(state.trainingOnly&&state.trainingField?[state.trainingField]:[])])+':':'';
   return scope + pool.map(entry => entry.id).sort().join('|');
 }
-function selectedBuildStudyField(){return state.trainingOnly&&Object.hasOwn(TRAINING_FIELDS,state.trainingField)?state.trainingField:'';}
+function namedOriginalFieldStudyPair(){
+  if(state.scope!=='all'||state.pendingDish||state.trainingOnly||state.ingredientsOnly||state.tastingOnly||searchTimer||searchComposing)return null;
+  const pair=exactNamedDrinkComparison(state.query),field=originalCompareField(pair?.unit);
+  if(!field||!pair?.entry||!pair.second)return null;
+  const entries=[pair.entry,pair.second];
+  return filterCatalog(entries,{...state,query:''}).length===2?{field,entries}:null;
+}
+function selectedBuildStudyField(){return state.trainingOnly&&Object.hasOwn(TRAINING_FIELDS,state.trainingField)?state.trainingField:namedOriginalFieldStudyPair()?.field||'';}
 function buildFieldStudyPool(results=getFiltered()){
-  const field=selectedBuildStudyField();return field?results.filter(entry=>getBuildSheet(entry)?.text?.[field]?.some(line=>typeof line==='string'&&line.trim())):[];
+  const named=namedOriginalFieldStudyPair(),field=selectedBuildStudyField();
+  const eligible=field?(named?.entries||results).filter(entry=>getBuildSheet(entry)?.text?.[field]?.some(line=>typeof line==='string'&&line.trim())):[];
+  return named&&eligible.length!==2?[]:eligible;
 }
 function buildStudyPool(results = getFiltered()) {
   // This mode tests the supplied training reference, not the active tasting
@@ -3941,7 +3950,8 @@ function refreshStudyLabels(onlyMode=null) {
     const dishCombo=mode==='dish-details'&&dishDetailStudyScope()==='program:you-pick-2';
     const orderingLabel=mode==='dish-details'&&dishDetailStudyScope().startsWith('ordering:')?orderingStudyLabel(dishDetailStudyScope()):'';
     const named=mode==='tasting'&&available.count===2?namedPrimaryStudyPair():null;
-    const label=named?(matching?`Resume named pair · ${named.stage.toLowerCase()} (${position})`:`Study named pair · ${named.stage.toLowerCase()} (${available.count})`):orderingLabel?(matching?`Resume ${orderingLabel} (${position})`:`Study ${orderingLabel} (${available.count})`):dishCombo?(matching?`Resume recorded combination choices (${position})`:`Study recorded combination choices (${available.count})`):dishOptions?(matching?`Resume recorded ordering options (${position})`:`Study recorded ordering options (${available.count})`):dishSpecial?(matching?`Resume published dish special rates (${position})`:`Study published dish special rates (${available.count})`):programPrice?(matching?`Resume program group rates (${position})`:`Study program group rates (${available.count})`):special?(matching?`Resume published special rates (${position})`:`Study published special rates (${available.count})`):focusStage?(matching?`Resume ${focusStage} (${position})`:`Study ${focusStage} (${available.count})`):matching ? `${resume} (${position})` : `${start} (${available.count})`;
+    const namedBuild=mode==='build-field'&&available.count===2?namedOriginalFieldStudyPair():null;
+    const label=namedBuild?(matching?`Resume named builds · ${focusStage} (${position})`:`Study named builds · ${focusStage} (${available.count})`):named?(matching?`Resume named pair · ${named.stage.toLowerCase()} (${position})`:`Study named pair · ${named.stage.toLowerCase()} (${available.count})`):orderingLabel?(matching?`Resume ${orderingLabel} (${position})`:`Study ${orderingLabel} (${available.count})`):dishCombo?(matching?`Resume recorded combination choices (${position})`:`Study recorded combination choices (${available.count})`):dishOptions?(matching?`Resume recorded ordering options (${position})`:`Study recorded ordering options (${available.count})`):dishSpecial?(matching?`Resume published dish special rates (${position})`:`Study published dish special rates (${available.count})`):programPrice?(matching?`Resume program group rates (${position})`:`Study program group rates (${available.count})`):special?(matching?`Resume published special rates (${position})`:`Study published special rates (${available.count})`):focusStage?(matching?`Resume ${focusStage} (${position})`:`Study ${focusStage} (${available.count})`):matching ? `${resume} (${position})` : `${start} (${available.count})`;
     if(button.textContent!==label)button.textContent=label;
   }
 }
@@ -4062,7 +4072,7 @@ function syncStudySelection(results,navigationCounts) {
   buildButton.hidden = !pools.build.length || Boolean(studyRound);
   const buildFieldButton=document.querySelector('[data-action="study-start-build-field"]');
   buildFieldButton.disabled=!pools['build-field'].length;buildFieldButton.hidden=buildFieldButton.disabled||Boolean(studyRound);
-  buildFieldButton.title='Practice only the selected original training field; full builds remain separate';
+  buildFieldButton.title=namedOriginalFieldStudyPair()&&pools['build-field'].length===2?'Practice only the requested field from the two exact original sources':'Practice only the selected original training field; full builds remain separate';
   const termsButton=document.querySelector('[data-action="study-start-terms"]');
   const termContext=state.family!=='All'||state.category!=='All'||state.trainingOnly||state.scope!=='all'||Boolean(normalizeText(state.query)||state.dish||state.menuSection);
   termsButton.disabled=!pools.terms.length||!termContext;
@@ -6013,7 +6023,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
   const factQuestionSelector={identity:'#profileOverview',origin:'#profileOriginFact',producer:'#profileProducerFact'}[drinkQuestion];
   const factQuestionTarget=!fromHistory&&factQuestionSelector?elements.profilePanel.querySelector(factQuestionSelector):null;
   const studyInspection=!fromHistory&&studyRound?.revealed&&studyRound.cards[studyRound.index]?.id===id;
-  const trainingTarget = !fromHistory&&(trainingJump||studyTrainingSource||state.trainingOnly||(studyInspection&&studyRound.mode==='build')) ? elements.profilePanel.querySelector('#profileTraining') : null;
+  const trainingTarget = !fromHistory&&(trainingJump||studyTrainingSource||state.trainingOnly||(studyInspection&&['build','build-field'].includes(studyRound.mode))) ? elements.profilePanel.querySelector('#profileTraining') : null;
   // An explicit named component question can point out its exact source
   // lines, not unrelated recipe terms or inferred ingredients. Keep recorded
   // notes grouped with their qualification; only a unique training line can
@@ -6049,7 +6059,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
   if (trainingTarget) trainingTarget.open = true;
   syncTrainingBuildJump();
   syncServiceEvidenceJump();
-  const targetField=drinkQuestion==='training'?(originalCompareField(drinkQuestionUnit)||'ingredients'):reverseTraining?'ingredients':(studyTrainingSource?.field||state.trainingField);
+  const targetField=drinkQuestion==='training'?(originalCompareField(drinkQuestionUnit)||'ingredients'):reverseTraining?'ingredients':(studyTrainingSource?.field||(studyInspection&&studyRound.mode==='build-field'?selectedBuildStudyField():state.trainingField));
   const fieldTarget=targetField&&[...(trainingTarget?.querySelectorAll('section[data-training-field]')||[])].find(node=>node.dataset.trainingField===targetField);
   const exactTrainingLines=studyTrainingSource&&fieldTarget?[...fieldTarget.querySelectorAll('li[data-training-technique-line]')].filter(node=>node.textContent===studyTrainingSource.line):[];
   const exactReverseLines=reverseTraining&&fieldTarget?[...fieldTarget.querySelectorAll('button[data-reference-source="training"]')].filter(node=>node.dataset.drinkId===reverseTraining.productId&&node.textContent===reverseTraining.line):[];

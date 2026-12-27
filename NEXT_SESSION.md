@@ -52,6 +52,10 @@ Verified 1082 · PR285 main911a9b5e3c1e014ba3b678629cce365c357346ee tree4a40a1da
 
 Verified 1087 · PR286 main9f7b15340067dccbcf12ac7cbbe2eed29dd9031e tree6afa5ff1ce4948e08ac6e442f65b0138cae9db2b. CI52131075758 exact merge d0aa57fd8bb3b8ccc922879e18d66f7ee41501e6, 2056/2056 each zone,44 hashes; local NY same. Pages52132375748 all3 success,362 paths. Chrome selected primary/independent stage, exact original fields and separate missing-source action after stable focus, shared regular prices verified. 320/root32 independent preview1033.7×263, first article758/first note1201 vs reader136–567 (1092 candidate). [Full recovery](NEXT_SESSION_HISTORY_through-1087.md).
 
+## Candidate 1096 — named original-field practice.
+
+Two exact original source field cards, no whole-build substitution, distinct named field checkpoint slots/source fingerprints; inspect requested field and return to revealed practice.
+
 ## Candidate 1095 — immutable verified1087 archive.
 
 Five exact records, source manifest and compacted historical anchors.
