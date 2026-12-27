@@ -13,6 +13,10 @@ Earlier verified 934 and 929 full evidence preserved in exact [939 recovery arch
 
 ## Resume the current batch
 
+## Candidate 953 — stale weekday source labels refresh on resume
+
+After a phone tab sleeps across venue midnight, visibility return or persisted pageshow refreshes stale dated controls, paired counts and local shortcut without opening a menu, changing route/filter/query or interrupting study/profile/pending input. RED3→GREEN3; final related and archive guards 19/19 each zone.
+
 ## Candidate 952 — generic weekday search focus follows source-choice order
 
 Explicit submission previously focused/scrolled to the second source (food), potentially hiding the beverage choice above it on a short phone. Focus and scroll now follow actual displayed order, without opening either source or changing explicit food/drink-only behavior. RED1→GREEN1, final related and archive guards 15/15 each zone.

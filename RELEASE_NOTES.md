@@ -12,6 +12,8 @@
 
 **Verified revision 939 ([PR260](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/260)):** CI both zones and exact local UTC 1,676/1,676, Pages all3, 189/189 exact files. Actual 320×568/root32 selected note and 1→2 food-query pairing recovery verified.
 
+**Candidate 953:** On returning to a suspended tab after venue midnight, dated source choices and pairing counts refresh without changing user selection or opening a reference.
+
 **Candidate 952:** Generic weekday result focus follows both displayed source choices in order, rather than scrolling past the first.
 
 **Candidate 951:** Counted pairing recovery from explicit today-food searches retains the selected dish and filters; recorded weekday source is revalidated before clearing.

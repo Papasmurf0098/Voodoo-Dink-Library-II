@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 952;
+const APP_REVISION = 953;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -1090,8 +1090,9 @@ function bindEvents() {
     if(document.visibilityState==='hidden'){
       flushProfilePosition();
       checkpointCollectionPosition();
-    }
+    }else if(document.visibilityState==='visible')refreshVenueDayOnResume();
   });
+  window.addEventListener('pageshow',event=>{if(event.persisted)refreshVenueDayOnResume();});
   window.addEventListener('popstate', () => {
     cancelProfilePositionTimer();
     cancelSearch();
@@ -8054,6 +8055,23 @@ function renderMenuSectionQueryJump(){
 }
 function programReferenceChooserAllowed(){
   return !studyRound&&!searchTimer&&!state.selectedId&&!state.pendingDish&&state.scope==='all'&&!state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly;
+}
+// A suspended phone tab can outlive venue midnight. Refresh only dated
+// controls with stale labels; never initiate a search, open a menu, or
+// touch a live study/profile or an unsubmitted search on resume.
+function refreshVenueDayOnResume(){
+  if(searchTimer||studyRound||state.selectedId||state.pendingDish)return;
+  const current=getVenueDishDayShortcut(new window.Date());
+  if(!current)return;
+  const stale=id=>{const day=document.querySelector('#'+id)?.dataset.day;return Boolean(day&&day!==current.day);};
+  const foodStale=stale('foodProgramQueryJump')||stale('foodProgramPairingRecovery');
+  if(foodStale&&isVenueDayFoodQuery(state.query)){
+    // The zero-result pairing count and source date share the same render.
+    renderLibrary();return;
+  }
+  if(stale('venueDayQueryJump')||stale('programReferenceDay'))renderProgramReferenceChooser();
+  if(foodStale)renderProgramFoodNavigation();
+  if(stale('dishDayShortcut')&&document.querySelector('#dishLookup').open&&!state.foodUnavailable)renderDishLookup({syncStudy:false});
 }
 function venueDayQueryProspect(){
   return programReferenceChooserAllowed()&&(isVenueDayBeverageQuery(state.query)||isVenueDayChoiceQuery(state.query))?getVenueBeverageDayShortcut(new window.Date()):null;
