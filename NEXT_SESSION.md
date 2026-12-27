@@ -77,9 +77,11 @@ Verified [1133 (PR295)](NEXT_SESSION_HISTORY_through-1133.md): 2,212 tests/zone;
 ## Verified 1175 (PR301)
 Main 5c16b0d3efc62970db29c1db7539843d1377716d; 2,342/zone,454 paths. [Exact archive](NEXT_SESSION_HISTORY_through-1175.md).
 
+## Candidate 1193 — scoped palate preview.
+
 ## Candidate 1192 — v31 layout QA.
 
-## Candidate 1191 — exact budget-source reciprocal Return.
+## Candidate 1191 — reciprocal budget Return.
 
 ## Candidate 1190 — scoped name search.
 

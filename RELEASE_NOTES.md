@@ -60,9 +60,11 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1175:** 2,342 tests per zone, 454 paths; six simulated responsive wording, identity, and pairing flows. [PR301](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/301) · [Exact archive](RELEASE_NOTES_HISTORY_through-1175.md).
 
+**Candidate 1193:** Separate options show scoped palate/vintage references.
+
 **Candidate 1192:** v31 search/more/budget QA.
 
-**Candidate 1191:** Exact budget-source Return.
+**Candidate 1191:** Budget-source Return.
 
 **Candidate 1190:** Local separate name search.
 
