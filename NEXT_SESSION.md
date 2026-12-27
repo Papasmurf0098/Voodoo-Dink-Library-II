@@ -22,7 +22,11 @@ Five bounded third-party references (four whiskey, one wine) add separately scop
 
 ## Candidate 820
 
-Dated regular food and beverage price references now require the exact menu source and a real ISO listing date no later than their independently checked Dec26 price audit. Invalid/newer/different-source listing withholds only stale price and price-practice eligibility; existing catalog and independently audited special dish notes remain. 2,215 pure existing rate function calls compared exactly (268 nonempty), unchanged. Four synthetic RED→GREEN cases, affected NY56/56; final four UTC; final broader UTC pending. No data changes, no performance claim.
+Dated regular food and beverage price references now require the exact menu source and a real ISO listing date no later than their independently checked Dec26 price audit. Invalid/newer/different-source listing withholds only stale price and price-practice eligibility; existing catalog and independently audited special dish notes remain. 2,215 pure existing rate function calls compared exactly (268 nonempty), unchanged. Four synthetic RED→GREEN cases, affected NY56/56; final four UTC; final broader UTC56/56. No data changes, no performance claim.
+
+## Candidate 821
+
+When an audited exact price is withheld, the explicit menu card or regular dish scan now says “Price needs recheck” and service brief explains why; never shows stale amount or adds practice. Price cue is linked to the card’s accessible description. No marker on never-priced profiles, unchanged source, or an independently approved special scope. All actual 359 distinct beverage and 70 food records show no new warning; 759 scoped calls and regular rate comparisons pass. Synthetic RED2→GREEN, six final focused UTC. Full CI and deployment pending.
 
 ## Guardrails and next steps
 

@@ -2,7 +2,9 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
-**Candidate 820:** A changed, missing, malformed or later listing date or different source cannot attach a stale regular food or beverage price. Independently dated dish specials remain distinct. All 2,215 existing exact price helper calls matched the previous release; four synthetic regression cases, affected NY56/56.
+**Candidate 821:** Previously audited but withheld price has a concise recheck cue in the relevant explicit card/dish scan and service brief. Accessible card description names cue; no old amount or new menu, no changed display for actual unchanged records, and no misleading warning on never-priced profiles. Synthetic RED2→GREEN; final focused UTC6/6.
+
+**Candidate 820:** A changed, missing, malformed or later listing date or different source cannot attach a stale regular food or beverage price. Independently dated dish specials remain distinct. All 2,215 existing exact price helper calls matched the previous release; four synthetic regression cases, affected56/56 both zones.
 
 **Candidate 819:** Five new source-bounded observations (301 total): 2014 Jefferson Very Old batch176, named K&L Ancient Cask 8yr staff review, conditional Kosher Wheat 2020 and photographed Straight Rye, 2023 Éric Louis Vin de France merchant sheet. All 296 earlier references and primary catalog unchanged. No venue-release or strength claim. [Source ledger](audits/independent-conditional-819-2026-12-27.json).
 

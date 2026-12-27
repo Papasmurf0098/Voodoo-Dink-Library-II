@@ -170,6 +170,21 @@ export function getPublishedOtherMenuPrice(entry){
   return price&&price.family===entry.family&&compatibleMenuPriceEvidence(entry.menu,price.checkedAt,price.sourceUrl)?price:null;
 }
 
+// Boolean evidence-recheck cue only; never exposes a withheld amount.
+export function beverageMenuPriceNeedsRecheck(entry,scope=''){
+  if(entry?.menu?.status!=='listed'||entry.duplicateOf)return false;
+  const other=OTHER_MENU_PRICES.get(entry.id);
+  if(other&&other.family===entry.family&&(!scope||scope==='family:'+entry.family)&&!compatibleMenuPriceEvidence(entry.menu,other.checkedAt,other.sourceUrl))return true;
+  if(entry.family!=='Cocktail')return false;
+  return getBeverageMenuSections(entry).some(section=>{
+    if(scope&&scope!=='section:'+section)return false;
+    if(Object.hasOwn(REGULAR_COCKTAIL_PRICES,section)&&Object.hasOwn(REGULAR_COCKTAIL_PRICES[section],entry.id))return !compatibleMenuPriceEvidence(entry.menu,REGULAR_COCKTAIL_PRICE_CHECKED_AT);
+    if(section==='brunch'&&Object.hasOwn(BRUNCH_COCKTAIL_PRICES,entry.id))return !compatibleMenuPriceEvidence(entry.menu,BRUNCH_PRICE_CHECKED_AT);
+    if(section==='happy-hour'&&(HAPPY_HOUR_STANDARD_IDS.has(entry.id)||HAPPY_HOUR_OLD_FASHIONED_IDS.has(entry.id)))return !compatibleMenuPriceEvidence(entry.menu,HAPPY_HOUR_RATE_REFERENCE.checkedAt,HAPPY_HOUR_RATE_REFERENCE.sourceUrl);
+    return section==='bourbon-bash-monday'&&entry.id==='black-magic-lemonade'&&!compatibleMenuPriceEvidence(entry.menu,DAILY_BEVERAGE_RATE_CHECKED_AT);
+  });
+}
+
 // Program wording is an independently sourced service reference, NOT an
 // exact membership. Do not rank these ambiguous versions as special results.
 const programContext=(label,detail,checkedAt=DAILY_BEVERAGE_SPECIAL_CHECKED_AT)=>Object.freeze({label,detail,checkedAt,sourceUrl:'https://voodoobayou.com/menu/'});
@@ -951,9 +966,21 @@ const REGULAR_BRUNCH_PRICE_MAP=new Map([
   ["crawfish-benedict","$20",null],
   ["bacon-benedict","$19",null],
 ].map(([id,brunch,portion])=>[id,{brunch,portion}]));
+function recordedRegularDishRow(dish,service){
+  if(dish?.status!=='listed'||!['Lunch','Dinner','Brunch'].includes(service)||!dishServiceMatches(dish,service))return null;
+  return (service==='Brunch'?REGULAR_BRUNCH_PRICE_MAP:REGULAR_DISH_PRICE_MAP).get(dish.id)||null;
+}
+export function regularDishPriceNeedsRecheck(dish,service=''){
+  if(!dish||compatibleMenuPriceEvidence(dish,'2026-12-26'))return false;
+  if(service==='Dessert'){
+    const row=recordedRegularDishRow(dish,'Lunch');
+    return Boolean(row&&recordedRegularDishRow(dish,'Dinner')&&row.lunch===row.dinner&&dishServiceMatches(dish,'Dessert'));
+  }
+  return (service?[service]:['Lunch','Dinner','Brunch']).some(meal=>recordedRegularDishRow(dish,meal));
+}
 export function getPublishedRegularDishRate(dish,service){
-  if(dish?.status!=='listed'||!['Lunch','Dinner','Brunch'].includes(service)||!dishServiceMatches(dish,service)||!compatibleMenuPriceEvidence(dish,'2026-12-26'))return null;
-  const row=(service==='Brunch'?REGULAR_BRUNCH_PRICE_MAP:REGULAR_DISH_PRICE_MAP).get(dish.id);
+  const row=recordedRegularDishRow(dish,service);
+  if(!row||!compatibleMenuPriceEvidence(dish,'2026-12-26'))return null;
   return row?{service,rate:row[service.toLowerCase()],portion:row.portion,checkedAt:'2026-12-26',sourceUrl:'https://voodoobayou.com/menu/',regular:true}:null;
 }
 // Dessert is a browsing category, not a separate price listing. Show a
