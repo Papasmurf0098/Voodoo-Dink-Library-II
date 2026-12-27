@@ -1048,7 +1048,7 @@ export function getPublishedRegularDishRates(dish){
 // searched; add-on charges, per-item specials and combinations are excluded.
 export function parseRegularDishPriceQuery(query){
   const text=String(query||'').trim();
-  const range=text.match(/^between\s+\$([0-9]{1,4})(?:\.([0-9]{1,2}))?\s+and\s+\$([0-9]{1,4})(?:\.([0-9]{1,2}))?$/i);
+  const range=text.match(/^between\s+\$([0-9]{1,4})(?:\.([0-9]{1,2}))?\s+and\s+\$([0-9]{1,4})(?:\.([0-9]{1,2}))?$/i)||text.match(/^\$([0-9]{1,4})(?:\.([0-9]{1,2}))?\s*[-–—]\s*\$?([0-9]{1,4})(?:\.([0-9]{1,2}))?$/);
   if(range){
     const minCents=Number(range[1])*100+Number((range[2]||'').padEnd(2,'0'));
     const maxCents=Number(range[3])*100+Number((range[4]||'').padEnd(2,'0'));

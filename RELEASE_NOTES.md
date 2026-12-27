@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 884:** A currency-first compact range such as $7–15 or $11.99-$12 now works anywhere the existing regular-price search is supported. Both endpoints are inclusive; reversed ranges still give exact recovery guidance, and ordinary age/strength/name searches remain ordinary.
+
 **Candidate 883:** The canonical Single in Havana name (rather than its legacy identifier) exactly matches the Barrel of Monks brewery’s named keg and four-pack listing. The keg listing explicitly states 4.5% ABV; venue package and serving remain unconfirmed. All 184 currently eligible numeric reference cards now have matching evidence, eliminating a redundant separate sourced-practice start when all eligible cards match. Mixed-source history and recovery still tested with synthetic older-source fixtures.
 
 **Candidate 882:** Herradura’s actual pictured Blanco Original 700 mL producer label explicitly shows 46% ABV, unlike the recorded 40% / 80 proof. It now goes to Label checks and is excluded from numeric recall; no proof is inferred for the photographed bottle. 183/184 eligible cards have matching numeric support, with only Singin in Havana remaining recorded-only.

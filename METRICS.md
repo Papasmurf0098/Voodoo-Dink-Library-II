@@ -2,6 +2,7 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
+| 884 candidate | Typing `$7-15` (5 characters) instead of `between $7 and $15` (18) retains inclusive exact cents across price searches. 13 Beer profiles at $7 after Beer filter, not 14 including RTD. Negative proof/name/bare number tests preserved. RED2→GREEN2; affected16/16 both zones. |
 | 883 candidate | Exact canonical Single in Havana brewery keg 4.5% explicit. 183→184/184 eligible matching,122 label checks unchanged. Actual eligible Beer reference round9, redundant source-only start hidden; explicit synthetic mixed roster retains 8/9 and exact history recovery. RED2→GREEN2, affected22/22 and broad145/145 each zone. |
 | 882 candidate | Exact producer Blanco Original 700 mL image visibly 46% ABV, unlike recorded40/80. 121→122 label checks,185→184 numeric eligible;183 matched, one recorded-only. No alternate proof inferred. RED2→GREEN2; affected15/15 both zones, archive checks included. |
 | 881 candidate | Four named explicit ABV sources. 179→183/185 matching,2 recorded-only. Eight source-matched Beer profiles rather than seven; exact current and historical synthetic roster counts retained. RED2→GREEN2; broad101/102 each zone found stale synthetic Beer count; corrected9, repaired3/3 UTC and 5/5 NY including archive. Draft876 CI 1,528/1,529 UTC, one archive handoff order assertion, NY cancelled; corrected verified lead ordering. |

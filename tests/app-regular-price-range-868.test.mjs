@@ -5,7 +5,8 @@ const p=cat.parseRegularDishPriceQuery,ids=x=>x.map(e=>e.id).sort();
 test('explicit inclusive between-price syntax uses exact cents, keeps existing unsupported and prose syntax ordinary',()=>{
  assert.deepEqual(p('between $11.99 and $12.0'),{kind:'range',minCents:1199,maxCents:1200,valid:true});
  assert.deepEqual(p('between $15 and $10'),{kind:'range',minCents:1500,maxCents:1000,valid:false});
- for(const q of ['$20–$30','between 10 and 20','between $5 and $6 some food','between $11.999 and $12'])assert.equal(p(q),null);
+ assert.deepEqual(p('$20–$30'),p('between $20 and $30'));
+ for(const q of ['20–30','between 10 and 20','between $5 and $6 some food','between $11.999 and $12'])assert.equal(p(q),null);
  const gumbo=food.find(d=>d.id==='gumbo');assert.deepEqual(cat.matchingRegularDishPriceRates(gumbo,p('between $11.99 and $12')).map(x=>[x.service,x.matchedParts]),[['Lunch',['$11.99 small']]]);
  assert.deepEqual(cat.matchingRegularDishPriceRates(gumbo,p('between $12 and $11.99')),[]);
  assert.deepEqual(ids(cat.searchComparison(entries,'black-magic-lemonade','between $13.99 and $13.99')),ids(cat.searchComparison(entries,'black-magic-lemonade','$13.99')));
