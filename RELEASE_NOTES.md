@@ -4,23 +4,25 @@
 
 **Verified releases 916–987:** exact PR links, tests and deployed path counts in [1012 archive](RELEASE_NOTES_HISTORY_through-1012.md) and [992 archive](RELEASE_NOTES_HISTORY_through-992.md).
 
-**Verified 992–1018:** 1,822→1,890 tests per zone, 266→290 public paths. Exact PRs and browser observations in [1024 release archive](RELEASE_NOTES_HISTORY_through-1024.md).
+**992–1018:** [1024 archive](RELEASE_NOTES_HISTORY_through-1024.md).
 
-**Verified 1024–1030:** 1,909→1,926 tests per zone,296→302 exact paths; detailed proof/price/budget and cache outcomes in [1035 release archive](RELEASE_NOTES_HISTORY_through-1035.md).
+**1024–1030:** [1035 archive](RELEASE_NOTES_HISTORY_through-1035.md).
 
-**Verified 1035:** 1,940 tests per zone; 308 exact public paths,25 cached originals retained; exact ingredient and stage combinations; budget answer507→472px. [PR276](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/276).
+**Verified 1035:** [Archived details](RELEASE_NOTES_HISTORY_through-1041.md).
 
-**Candidate 1041:** Preserve five exact verified 1035 documents and current recovery guidance.
+**Verified 1041:** 1,957 tests per zone;314 exact public paths,25 cached originals retained; exact single-group recovery and scoped profile prices. [PR277](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/277).
 
-**Candidate 1040:** Scope the quick price preview to an explicitly selected menu section, never substitute a regular price for a promotion.
+**Candidate 1046:** Restore prior single-filter selection after opening exact answer.
 
-**Candidate 1039:** Reciprocal price navigation restores the exact ordinary profile price shortcut.
+**Candidate 1045:** Keep valid dish-filter return dormant while food loads; reject invalid origins.
 
-**Candidate 1038:** One-tap ordinary profile price preview keeps units and distinct placements; no redundant active price lookup.
+**Candidate 1044:** Explicitly clear only two uniquely necessary public filters, with exact restoration after answering.
 
-**Candidate 1037:** Add direct recorded-menu-price navigation in existing profile section chooser when a regular rate exists.
+**Candidate 1043:** Preserve five exact verified 1041 development documents and current recovery guidance.
 
-**Candidate 1036:** Explicit counted single-group recovery from a zero exact ingredient/tasting conjunction, with exact Back.
+**Candidate 1042:** Prevent deferred history focus from overriding a later same-route edit or pointer press; ordinary Back unchanged.
+
+**Published candidates 1036–1041:** exact details in [1041 release archive](RELEASE_NOTES_HISTORY_through-1041.md).
 
 **Published candidates 1031–1035:** exact details in [1035 release archive](RELEASE_NOTES_HISTORY_through-1035.md).
 
@@ -95,3 +97,5 @@ Archive 1024: [Through 1024](RELEASE_NOTES_HISTORY_through-1024.md). [Manifest](
 Archive 1030: [Through 1030](RELEASE_NOTES_HISTORY_through-1030.md). [Manifest](audits/docs-archive-through-1030.json).
 
 Archive 1035: [Through 1035](RELEASE_NOTES_HISTORY_through-1035.md). [Manifest](audits/docs-archive-through-1035.json).
+
+Archive 1041: [Through 1041](RELEASE_NOTES_HISTORY_through-1041.md). [Manifest](audits/docs-archive-through-1041.json).
