@@ -2,11 +2,17 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
-**Candidate 855:** Nine named bourbon product strength references including Wild Turkey Rare Breed, two Russell’s Reserve expressions, Four Roses Small Batch, Michter’s US★1, Rabbit Hole Cavehill, Old Forester 1870, Garrison Brothers Small Batch, and Yellowstone Select. 123→131/188; five proof-only and four explicit both fields. No venue strength or recipe changes.
+**Candidate 858:** Five named product sources: standard Fortaleza Reposado/Añejo, Casamigos Mezcal Joven, Del Maguey Tobalá and a visually verified 2019 producer booklet photo of 1792 Small Batch at 46.85% / 93.7 proof. 136→141/188 matched. Historic bottle photo scoped to depicted release, not actual venue bottle.
 
-**Candidate 854:** Ten separately named vodka and liqueur ABV checks including Belvedere, Ketel One, SKYY, Amaro di ANGOSTURA, Montenegro, Cointreau L’Unique, Fernet-Branca, Cordon Rouge, Luxardo and Pimm’s. 113→123/188 matching sources; explicitly ABV-only, including historical named Angostura launch and Cointreau label. Existing catalog, tasting and venue data unchanged.
+**Candidate 857:** Five named Scotch ABV references: current US Glenlivet 12, 14 Cognac Cask, 18; Compass Box The Peat Monster; and Diageo US Lagavulin 16. 131→136/188 matching sources, proof remains recorded. Exact age/cask and release distinctions preserved.
 
-**Candidate 853:** Exact numeric comparison search now shows each candidate’s matching, recorded-only, conflicted or label-check evidence before opening the second profile; result status counts source matches across the full current comparison selection, including pages not yet shown. Existing scope, order, related-name lookup and comparison unchanged.
+**Candidate 856:** A check-required bottle can still have useful numeric reference evidence. Twelve existing nonconflicting recorded references now show the exact conditional source in a strength-focused profile jump and comparison, without changing label-check status, study eligibility, or numeric matching counts. Explicit numeric catalog or comparison lookup shows the cue; ordinary browsing stays uncluttered.
+
+**Verified 855:** Nine named bourbon product strength references including Wild Turkey Rare Breed, two Russell’s Reserve expressions, Four Roses Small Batch, Michter’s US★1, Rabbit Hole Cavehill, Old Forester 1870, Garrison Brothers Small Batch, and Yellowstone Select. 123→131/188; five proof-only and four explicit both fields. No venue strength or recipe changes.
+
+**Verified 854:** Ten separately named vodka and liqueur ABV checks including Belvedere, Ketel One, SKYY, Amaro di ANGOSTURA, Montenegro, Cointreau L’Unique, Fernet-Branca, Cordon Rouge, Luxardo and Pimm’s. 113→123/188 matching sources; explicitly ABV-only, including historical named Angostura launch and Cointreau label. Existing catalog, tasting and venue data unchanged.
+
+**Verified 853:** Exact numeric comparison search now shows each candidate’s matching, recorded-only, conflicted or label-check evidence before opening the second profile; result status counts source matches across the full current comparison selection, including pages not yet shown. Existing scope, order, related-name lookup and comparison unchanged.
 
 **Verified 852:** Seven named rum strength references, Appleton12, Captain Morgan Original, Diplomático Reserva Exclusiva, Goslings Black Seal, Wray & Nephew, Santa Teresa1796 and Real McCoy5. Five ABV-only, one proof-only, one both via exact producer bottle photograph. 106→113/188 source matched; unchanged catalog.
 

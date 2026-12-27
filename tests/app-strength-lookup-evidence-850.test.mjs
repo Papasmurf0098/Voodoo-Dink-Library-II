@@ -14,7 +14,7 @@ test('exact proof lookup and table pairing expose the same evidence without alte
   ui.click('#tablePairing summary');await until(()=>ui.$('#tablePairingSelect').options.length>1);
   const sel=ui.$('#tablePairingSelect');sel.value='waffles';sel.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
   const id='1792-small-batch',row=()=>ui.$('.table-pairing-open[data-drink-id="'+id+'"]').closest('.table-pairing-card');
-  assert.equal(badge(card(ui,id))?.dataset.selectionStrengthEvidence,'recorded-only');
+  assert.equal(badge(card(ui,id))?.dataset.selectionStrengthEvidence,'matched');
   assert.equal(badge(row())?.textContent,badge(card(ui,id))?.textContent);
   assert.match(row().querySelector('.table-pairing-strength').textContent,/46\.85% ABV.*93\.7 proof.*Reference ABV/);
   const input=ui.$('#searchInput');input.value='1792 Small Batch';input.dispatchEvent(new ui.win.Event('input',{bubbles:true}));await until(()=>new URL(ui.win.location.href).searchParams.get('q')==='1792 Small Batch');assert.equal(badge(row()),null);assert.equal(badge(card(ui,id)),null);assert.equal(sel.value,'waffles');
@@ -25,7 +25,8 @@ test('explicit source cues retain ABV-only and proof-only boundaries and avoid a
  ['?q=100+proof','mellow-corn','Proof explicitly sourced · ABV recorded'],
  ['?q=82.4+proof','planteray-3-stars','ABV explicitly sourced · proof recorded'],
  ['?q=44%25+ABV','slaughter-house-american-whiskey','Strength sources differ · check label'],
- ['?q=107+proof','bakers-7-year-single-barrel-bourbon','Label check needed']]){
+ ['?q=107+proof','bakers-7-year-single-barrel-bourbon','Label check needed · reference source available'],
+ ['?q=93+proof','few-straight-bourbon','Label check needed']]){
   const ui=await mount(route);try{assert.equal(badge(card(ui,id))?.textContent,expected,route);}finally{ui.close();}
  }
  const ui=await mount('?q=4.2%25+ABV');try{assert.equal(badge(card(ui,'bud-light')),null);assert.match(card(ui,'bud-light').textContent,/Menu differs/);assert.match(badge(card(ui,'abita-purple-haze'))?.textContent,/Matching numeric source|ABV explicitly sourced/);}
