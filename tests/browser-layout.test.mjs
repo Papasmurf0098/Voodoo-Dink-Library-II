@@ -80,7 +80,7 @@ test('responsive fixture offers short and tall viewports and reports remaining r
   const html=readFileSync(new URL('./browser/layout.html',import.meta.url),'utf8');
   assert.match(html,/id="viewportHeight"/);
   assert.match(html,/frame\.style\.height=value\+'px'/);
-  assert.match(html,/layout-probe\.mjs\?v=15/);
+  assert.match(html,/layout-probe\.mjs\?v=16/);
   const probe=readFileSync(new URL('./browser/layout-probe.mjs',import.meta.url),'utf8');
   assert.match(probe,/viewportHeight:\s*win\.innerHeight/);
   assert.match(probe,/readerHeight/);
@@ -446,4 +446,25 @@ test('shared review return and scope text wrap within the existing navigation ro
  const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
  assert.match(css,/\.table-pairing-results-navigation > \.pairing-return\s*\{[^}]*max-width:\s*100%[^}]*min-width:\s*0[^}]*overflow-wrap:\s*anywhere/);
  assert.match(css,/#tableReferenceScopeNote\s*\{[^}]*min-width:\s*0[^}]*overflow-wrap:\s*anywhere/);
+});
+
+test('independent card Label checks action sits above the full-card profile open overlay',()=>{
+  const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+  assert.match(css,/\.card-open::after\s*\{[^}]*position:\s*absolute[^}]*inset:\s*0/);
+  assert.match(css,/\.card-label-check\s*\{[^}]*position:\s*relative[^}]*z-index:\s*[1-9]/);
+});
+test('geometry probe detects actual center interception for visible independent card controls without IDs, and ignores offscreen centers',async()=>{
+  const {JSDOM}=await import('jsdom');const {measureLayout}=await import('./browser/layout-probe.mjs');
+  const dom=new JSDOM('<main id="catalogDeck"><article class="catalog-card"><button class="card-open">OPEN NAME</button><button class="card-label-check" data-label-check-id="PRIVATE-ID">QUEUE NAME</button><button class="card-save" data-favorite-id="PRIVATE-OTHER">BOOKMARK</button><button class="card-label-check">OFFSCREEN NAME</button></article></main>');
+  try{
+    const doc=dom.window.document,win=dom.window,els=[...doc.querySelectorAll('button')];
+    Object.defineProperty(win,'innerWidth',{value:320});Object.defineProperty(win,'innerHeight',{value:568});
+    for(let i=0;i<els.length;i++){const y=[0,100,200,700][i],r={x:30,y,left:30,top:y,width:100,height:50,right:130,bottom:y+50};els[i].getBoundingClientRect=()=>r;els[i].getClientRects=()=>[r];}
+    doc.elementFromPoint=(x,y)=>y<150?els[0]:els[2];
+    const first=measureLayout({contentDocument:doc,contentWindow:win});
+    assert.equal(first.cardActionHitSampleCount,2);assert.equal(first.blockedCardActionCount,1);assert.deepEqual(first.blockedCardActions,[{kind:'label-check',blockedBy:'profile-open'}]);
+    assert.doesNotMatch(JSON.stringify(first.blockedCardActions),/PRIVATE|NAME|BOOKMARK/);
+    doc.elementFromPoint=(x,y)=>y<150?els[1]:els[2];
+    const fixed=measureLayout({contentDocument:doc,contentWindow:win});assert.equal(fixed.cardActionHitSampleCount,2);assert.equal(fixed.blockedCardActionCount,0);
+  }finally{dom.window.close();}
 });
