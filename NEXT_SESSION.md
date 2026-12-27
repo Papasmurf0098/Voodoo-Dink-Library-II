@@ -63,6 +63,8 @@ Verified [1127 (PR294)](NEXT_SESSION_HISTORY_through-1127.md): 2,189 tests/zone;
 ## Verified 1133 (PR295)
 Main 5ef2befbc6e8d1d2a10dda295c4ff9286f081354; 2,212 tests/zone, 411 exact paths; Chrome historical wording, reversed proof/price/stage and original component reload/return. [Exact archive](NEXT_SESSION_HISTORY_through-1133.md).
 
+## Candidate 1146 — five public name-choice QA scenes, fixed-kind focus trace, enabled choice visibility and center-hit geometry.
+
 ## Candidate 1145 — suppress deferred source focus during requested close; explicit menu retry focuses the validated name, not newer queries.
 
 ## Candidate 1144 — precise original build and component name choices, with exact wording and optional dish-roster guard.
@@ -93,87 +95,77 @@ Candidate 1127 · Candidate 1126 · Candidate 1125 · Candidate 1124 · Candidat
 
 Candidate 1122 · Candidate 1121 · Candidate 1120 · Candidate 1119 · Candidate 1118 · [Exact archive](NEXT_SESSION_HISTORY_through-1122.md).
 
-**Published 1113–1117** · Candidate 1117 · Candidate 1116 · Candidate 1115 · Candidate 1114 · Candidate 1113
+Candidate 1117 · Candidate 1116 · Candidate 1115 · Candidate 1114 · Candidate 1113
 
-**Published 1108–1112** · Candidate 1112 · Candidate 1111 · Candidate 1110 · Candidate 1109 · Candidate 1108
+Candidate 1112 · Candidate 1111 · Candidate 1110 · Candidate 1109 · Candidate 1108
 
 [1112 source ledger](audits/whiskey-menu-availability-2026-12-27.json): 33 dated qualifiers, seven unresolved. Exact history linked above.
 
-**Published 1103–1107** · Candidate 1107 · Candidate 1106 · Candidate 1105 · Candidate 1104 · Candidate 1103
+Candidate 1107 · Candidate 1106 · Candidate 1105 · Candidate 1104 · Candidate 1103
 
-Exact 1107 archive linked above.
-
-**Published 1093–1102** · Candidate 1102 · Candidate 1101 · Candidate 1100 · Candidate 1099 · Candidate 1098 · Candidate 1097 · Candidate 1096 · Candidate 1095 · Candidate 1094 · Candidate 1093
-
-Exact 1102 archive linked above.
-
-Exact 1082 archive linked above.
+Candidate 1102 · Candidate 1101 · Candidate 1100 · Candidate 1099 · Candidate 1098 · Candidate 1097 · Candidate 1096 · Candidate 1095 · Candidate 1094 · Candidate 1093
 
 ## Published candidate index — exact records in [1087 archive](NEXT_SESSION_HISTORY_through-1087.md) and earlier linked archives.
 Candidate 1087 · Candidate 1086 · Candidate 1085 · Candidate 1084 · Candidate 1083 · Candidate 1082 · Candidate 1081 · Candidate 1080 · Candidate 1079 · Candidate 1078 · Candidate 1077 · Candidate 1076 · Candidate 1075 · Candidate 1074 · Candidate 1073 · Candidate 1072 · Candidate 1071 · Candidate 1070 · Candidate 1069 · Candidate 1068 · Candidate 1067 · Candidate 1066 · Candidate 1065 · Candidate 1064 · Candidate 1063 · Candidate 1062 · Candidate 1061 · Candidate 1060 · Candidate 1059 · Candidate 1058 · Candidate 1057
 
-**Published 1052–1056** · Candidate 1056 · Candidate 1055 · Candidate 1054 · Candidate 1053 · Candidate 1052
-**Published 1047–1051** · - Candidate 1051 — directional exact comparisons.
-- Candidate 1050 — exact archive of verified 1046.
-- Candidate 1049 — spoken source programs.
-- Candidate 1048 — natural price and strength questions.
-- Candidate 1047 — named pairing return while menu loads.
-**Published 1042–1046** · Candidate 1046 · Candidate 1045 · Candidate 1044 · Candidate 1043 · Candidate 1042
-**Published 1036–1041** · Candidate 1041 · Candidate 1040 · Candidate 1039 · Candidate 1038 · Candidate 1037 · Candidate 1036
+Candidate 1056 · Candidate 1055 · Candidate 1054 · Candidate 1053 · Candidate 1052
+Candidate 1051 · Candidate 1050 · Candidate 1049 · Candidate 1048 · Candidate 1047
+Candidate 1046 · Candidate 1045 · Candidate 1044 · Candidate 1043 · Candidate 1042
+Candidate 1041 · Candidate 1040 · Candidate 1039 · Candidate 1038 · Candidate 1037 · Candidate 1036
 [1041 recovery archive](NEXT_SESSION_HISTORY_through-1041.md).
 
-**Published 1031–1035** · Candidate 1035 · Candidate 1034 · Candidate 1033 · Candidate 1032 · Candidate 1031
+Candidate 1035 · Candidate 1034 · Candidate 1033 · Candidate 1032 · Candidate 1031
 [1035 recovery archive](NEXT_SESSION_HISTORY_through-1035.md).
 
-**Published 1025–1030** · Candidate 1030 · Candidate 1029 · Candidate 1028 · Candidate 1027 · Candidate 1026 · Candidate 1025
+Candidate 1030 · Candidate 1029 · Candidate 1028 · Candidate 1027 · Candidate 1026 · Candidate 1025
 [1030 recovery archive](NEXT_SESSION_HISTORY_through-1030.md).
 
-**Published 1019–1024** · Candidate 1024 · Candidate 1023 · Candidate 1022 · Candidate 1021 · Candidate 1020 · Candidate 1019
+Candidate 1024 · Candidate 1023 · Candidate 1022 · Candidate 1021 · Candidate 1020 · Candidate 1019
 [1024 recovery archive](NEXT_SESSION_HISTORY_through-1024.md).
 
-**Published 1013–1018** · Candidate 1018 · Candidate 1017 · Candidate 1016 · Candidate 1015 · Candidate 1014 · Candidate 1013
+Candidate 1018 · Candidate 1017 · Candidate 1016 · Candidate 1015 · Candidate 1014 · Candidate 1013
 [1018 recovery archive](NEXT_SESSION_HISTORY_through-1018.md).
 
-**Published 1007–1012** · Candidate 1012 · Candidate 1011 · Candidate 1010 · Candidate 1009 · Candidate 1008 · Candidate 1007
+Candidate 1012 · Candidate 1011 · Candidate 1010 · Candidate 1009 · Candidate 1008 · Candidate 1007
 [1012 recovery archive](NEXT_SESSION_HISTORY_through-1012.md).
 
-**Published 1000–1006** · Candidate 1006 · Candidate 1005 · Candidate 1004 · Candidate 1003 · Candidate 1002 · Candidate 1001 · Candidate 1000
+Candidate 1006 · Candidate 1005 · Candidate 1004 · Candidate 1003 · Candidate 1002 · Candidate 1001 · Candidate 1000
 [1006 recovery archive](NEXT_SESSION_HISTORY_through-1006.md).
 
-**Published 993–999** · Candidate 999 · Candidate 998 · Candidate 997 · Candidate 996 · Candidate 995 · Candidate 994 · Candidate 993
+Candidate 999 · Candidate 998 · Candidate 997 · Candidate 996 · Candidate 995 · Candidate 994 · Candidate 993
 [999 recovery archive](NEXT_SESSION_HISTORY_through-999.md).
 
-**Published 988–992** · Candidate 992 · Candidate 991 · Candidate 990 · Candidate 989 · Candidate 988
+Candidate 992 · Candidate 991 · Candidate 990 · Candidate 989 · Candidate 988
 [992 recovery archive](NEXT_SESSION_HISTORY_through-992.md).
 
-**Published 982–987** · Candidate 987 · Candidate 986 · Candidate 985 · Candidate 984 · Candidate 983 · Candidate 982
+Candidate 987 · Candidate 986 · Candidate 985 · Candidate 984 · Candidate 983 · Candidate 982
 [987 archive](NEXT_SESSION_HISTORY_through-987.md).
 
-**Published 977–981** · Candidate 981 · Candidate 980 · Candidate 979 · Candidate 978 · Candidate 977
+Candidate 981 · Candidate 980 · Candidate 979 · Candidate 978 · Candidate 977
 [981 archive](NEXT_SESSION_HISTORY_through-981.md).
 
-**Published 972–976** · Candidate 976 · Candidate 975 · Candidate 974 · Candidate 973 · Candidate 972
+Candidate 976 · Candidate 975 · Candidate 974 · Candidate 973 · Candidate 972
 [976 archive](NEXT_SESSION_HISTORY_through-976.md).
 
-**Published 966–971** · Candidate 971 · Candidate 970 · Candidate 969 · Candidate 968 · Candidate 967 · Candidate 966
+Candidate 971 · Candidate 970 · Candidate 969 · Candidate 968 · Candidate 967 · Candidate 966
 [971 archive](NEXT_SESSION_HISTORY_through-971.md).
 
-**Published 960–965** · Candidate 965 · Candidate 964 · Candidate 963 · Candidate 962 · Candidate 961 · Candidate 960
+Candidate 965 · Candidate 964 · Candidate 963 · Candidate 962 · Candidate 961 · Candidate 960
 [965 archive](NEXT_SESSION_HISTORY_through-965.md).
 
-**Published 955–959** · Candidate 959 · Candidate 958 · Candidate 957 · Candidate 956 · Candidate 955
+Candidate 959 · Candidate 958 · Candidate 957 · Candidate 956 · Candidate 955
 [959 archive](NEXT_SESSION_HISTORY_through-959.md).
 
-**Published 948–954** · Candidate 954 · Candidate 953 · Candidate 952 · Candidate 951 · Candidate 950 · Candidate 949 · Candidate 948
+Candidate 954 · Candidate 953 · Candidate 952 · Candidate 951 · Candidate 950 · Candidate 949 · Candidate 948
 [954 archive](NEXT_SESSION_HISTORY_through-954.md).
 
-**Published 940–947** · Candidate 947 · Candidate 946 · Candidate 945 · Candidate 944 · Candidate 943 · Candidate 942 · Candidate 941 · Candidate 940
+Candidate 947 · Candidate 946 · Candidate 945 · Candidate 944 · Candidate 943 · Candidate 942 · Candidate 941 · Candidate 940
 [947 archive](NEXT_SESSION_HISTORY_through-947.md).
 
-**Published 930–939** · Candidate 939 · Candidate 938 · Candidate 937 · Candidate 936 · Candidate 935 · Candidate 934 · Candidate 933 · Candidate 932 · Candidate 931 · Candidate 930
+Candidate 939 · Candidate 938 · Candidate 937 · Candidate 936 · Candidate 935 · Candidate 934 · Candidate 933 · Candidate 932 · Candidate 931 · Candidate 930
 [939 archive](NEXT_SESSION_HISTORY_through-939.md).
 
-**Published 917–929** · Candidate 929 · Candidate 928 · Candidate 927 · Candidate 926 · Candidate 925 · Candidate 924 · Candidate 923 · Candidate 922 · Candidate 921 · Candidate 920 · Candidate 919 · Candidate 918 · Candidate 917
+Candidate 929 · Candidate 928 · Candidate 927 · Candidate 926 · Candidate 925 · Candidate 924 · Candidate 923 · Candidate 922 · Candidate 921 · Candidate 920 · Candidate 919 · Candidate 918 · Candidate 917
 [929 archive](NEXT_SESSION_HISTORY_through-929.md).
 
 ## Earlier candidates · [exact 916 recovery record](NEXT_SESSION_HISTORY_through-916.md)
