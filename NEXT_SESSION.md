@@ -14,6 +14,10 @@ Earlier exact verified 906 and 899 details are preserved in [916 recovery archiv
 
 ## Resume the current batch
 
+## Candidate 925 — clear program heading and source-row count
+
+Every exact program alias focuses its canonical named published reference and exact source-row count, separate from filtered individual profiles. Changing or clearing query resets identity; same-tab history, source data and recall fingerprints unchanged. RED2→GREEN2, affected12/12 each zone.
+
 ## Candidate 924 — compact recovery documentation after confirmed budget failure
 
 Existing unchanged archive-899 test on exact draft922 failed total active five docs 56,894 bytes (limit <50,000); entire 923 active docs 58,215. Archive five exact files from actual verified main916 (43,204 bytes, pinned tree/SHA-256) and preserve all previous archive links; consolidate older candidate records into exact archive plus index, keep current verified release and all recent 917–923 detail. Active docs compacted to 35,533 bytes before final test record. All five archive suites, new exact916 hash test, worker and layout checks75/75 in both zones. No existing assertion removed or weakened, no user data or runtime feature change (revision/cache marker only).

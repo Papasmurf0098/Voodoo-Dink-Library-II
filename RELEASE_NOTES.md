@@ -25,3 +25,5 @@ Earlier release notes and full verified history are preserved at exact source.
 Exact historical snapshots: [Through 499](RELEASE_NOTES_HISTORY_through-499.md) · [Through 635](RELEASE_NOTES_HISTORY_through-635.md) · [Through 710](RELEASE_NOTES_HISTORY_through-710.md) · [Through 813](RELEASE_NOTES_HISTORY_through-813.md) · [Through 899](RELEASE_NOTES_HISTORY_through-899.md). [Latest archive manifest](audits/docs-archive-through-899.json).
 
 Exact verified documentation through 916: [Through 916](RELEASE_NOTES_HISTORY_through-916.md). [Archive manifest](audits/docs-archive-through-916.json).
+
+- Candidate 925: canonical named source chart heading and row count, alias-safe.

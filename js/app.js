@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 924;
+const APP_REVISION = 925;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -7961,6 +7961,13 @@ function renderDailyDrinkReference(){
   const rows=dailyDrinkReferenceRows(),panel=document.querySelector('#dailyDrinkReference'),list=document.querySelector('#dailyDrinkReferenceRows'),source=panel.querySelector('a');
   if(!rows.length&&panel.contains(document.activeElement))elements.resultCount.focus({preventScroll:true});
   panel.hidden=!rows.length;
+  // Name the canonical published program rather than echoing arbitrary search
+  // words. The source-row count is separate from the filtered product count.
+  const group=rows.length?drinkProgramStudyScope(state.query):'';
+  const label=group&&Object.entries(PROGRAM_REFERENCE_CHOICES).find(([query])=>drinkProgramStudyScope(query)===group)?.[1];
+  const title=document.querySelector('#dailyDrinkReferenceTitle');
+  const heading=label?`${label} · published reference (${rows.length} source row${rows.length===1?'':'s'})`:'Published beverage program reference';
+  if(title.textContent!==heading)title.textContent=heading;
   const windowNote=document.querySelector('#dailyDrinkReferenceWindow'),sharedWindow=rows[0]?.window&&rows.every(row=>row.window===rows[0].window)?rows[0].window:'';
   windowNote.hidden=!sharedWindow;if(windowNote.textContent!==sharedWindow)windowNote.textContent=sharedWindow;
   if(rows.length){source.href=rows[0].sourceUrl;source.textContent='Official menu ↗ · checked '+[...new Set(rows.map(row=>row.checkedAt))].join(' · ');}
