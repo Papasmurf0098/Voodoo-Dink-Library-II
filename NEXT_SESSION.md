@@ -97,3 +97,7 @@ Five separately dated producer references (Buffalo Trace, Maker’s Mark, Tito�
 ## Candidate 837 — six distinct exact strength references
 
 Three producer checks (Jack Daniel's No7/Single Barrel Select, Grey Goose) and three U.S. 750mL distributor-hosted technical sheets (Planteray Three Stars, Original Dark, Stiggins’ Fancy Pineapple, exact page1 ABV only) retrieved Dec27. 49/188 explicit source support, 139 recorded-only. Exact identity/number/checked date, explicit ABV-only scope in practice and profile, no change raw catalog/old flavor dates. RED2→GREEN15/15 UTC and16/16 NY including existing tests. Worker fe6f95394e64296e058d14e4, 44 hashes. Candidate only, await 835 verified main before publication group 836–837.
+
+## Candidate 838 — six exact liqueur strength references
+
+Separate producer evidence retrieved Dec27: Aperol11%, St‑Germain20%/40 proof, Licor43 Original31%, Green Chartreuse55%, Yellow Chartreuse43%, Amaro Nonino Quintessentia35%. ABV-only clarifier now supports producer references too, exact product not mixed cocktail; unchanged catalog/proof and prior tasting dates. 55/188 explicit matching support, 133 recorded-only. Indexed Cointreau/Grand Marnier not advanced without retrieval. RED2→GREEN17/17 UTC and18/18 NY, candidate worker37f388d940b2d33c22f1da99 44 hashes; candidate only, await 835 verified main before batch 836–838.

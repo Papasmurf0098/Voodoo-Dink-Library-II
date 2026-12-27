@@ -1,5 +1,20 @@
 # Current audit status · December 27, 2026
 
+## Candidate838 · six separate producer liqueur strength references
+
+Retrieved Dec 27, 2026. These are exact producer product references, not measured venue products or mixed-cocktail strengths. All six match existing numeric catalog values; no changes to prior tasting notes, flavor review dates, stock or portion.
+
+| Exact catalog ID | Explicit source strength | Producer evidence |
+|---|---|---|
+| aperol | 11% ABV | [U.S. product FAQ](https://www.aperol.com/en-us/faq/about-aperol/), explicitly Aperol itself, not the mixed spritz. |
+| stgermain-elderflower-liqueur | 20% ABV / 40 proof | [U.S. elderflower liqueur FAQ](https://www.stgermainliqueur.com/us/en/faq/). |
+| licor-43-original | 31% ABV | [Original-specific producer FAQ](https://licor43.com/faqs/), not variants. |
+| green-chartreuse | 55% ABV | [Traditional Green producer page](https://www.chartreuse.fr/en/produit/green-chartreuse/). |
+| yellow-chartreuse | 43% ABV | [Traditional Yellow producer page](https://www.chartreuse.fr/en/produit/yellow-chartreuse/), not Green or special cuvées. |
+| amaro-nonino-quintessentia | 35% ABV | [Standard named product Alcohol Content field](https://www.grappanonino.it/en/amaro-and-liqueurs/amaro-nonino-quintessentia/), not separate Riserva. |
+
+The five ABV-only sources do not separately print a proof value in the retrieved field; the unchanged catalog proof is labeled as such. Cointreau and Grand Marnier search excerpts showed a likely matching strength, but full page retrieval failed; no new exact evidence attached. No venue verification.
+
 ## Candidate837 · exact U.S. whiskey, vodka and rum references
 
 Six further product-strength source checks retrieved Dec 27, 2026. Original catalog and prior sensory history preserved. No proof, strength or physical package measurement inferred.
