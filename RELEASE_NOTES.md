@@ -12,17 +12,19 @@
 
 **Verified 1041:** 1,957 tests per zone;314 exact public paths,25 cached originals retained; exact single-group recovery and scoped profile prices. [PR277](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/277).
 
+**Candidate 1048:** Recognize common spoken price and contracted ABV/proof questions without widening evidence scope.
+
 **Candidate 1047:** Retain named pairing return until optional menu resolves; reject unknown dish.
 
 **Candidate 1046:** Restore prior single-filter selection after opening exact answer.
 
 **Candidate 1045:** Keep valid dish-filter return dormant while food loads; reject invalid origins.
 
-**Candidate 1044:** Explicitly clear only two uniquely necessary public filters, with exact restoration after answering.
+**Candidate 1044:** Clear only a unique necessary public filter pair; exact return.
 
-**Candidate 1043:** Preserve five exact verified 1041 development documents and current recovery guidance.
+**Candidate 1043:** Archive five verified 1041 documents.
 
-**Candidate 1042:** Prevent deferred history focus from overriding a later same-route edit or pointer press; ordinary Back unchanged.
+**Candidate 1042:** Prevent stale history focus after later interaction.
 
 **Published candidates 1036–1041:** exact details in [1041 release archive](RELEASE_NOTES_HISTORY_through-1041.md).
 

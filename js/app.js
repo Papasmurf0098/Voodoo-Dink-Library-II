@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1047;
+const APP_REVISION = 1048;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -8470,7 +8470,7 @@ function pairingQuestionIntent(query){
 }
 function pairingQuestionSubject(query){return pairingQuestionIntent(query)?.words||'';}
 function namedPriceQuestionSubject(query){
-  return /^(?:how much is|(?:what is the )?price of) (.+)$/.exec(normalizeText(query))?.[1]||/^what does (.+) cost$/.exec(normalizeText(query))?.[1]||'';
+  return /^(?:how much is|(?:(?:what is|whats) the )?price of) (.+)$/.exec(normalizeText(query))?.[1]||/^(?:what does|how much does) (.+) cost$/.exec(normalizeText(query))?.[1]||'';
 }
 function exactListedDrinkName(name){
   return resolveExactListedDrink(state.entries,name);
@@ -8503,8 +8503,8 @@ function exactDrinkQuestion(){
   if(pair)return pair;
   const build=/^original (?:training )?build for (.+)$/.exec(normalizeText(state.query))?.[1]||'';
   const taste=/^(?:what does (.+) taste like|tasting notes for (.+))$/.exec(normalizeText(state.query));
-  const proof=/^(?:what proof is|(?:what is the )?proof of) (.+)$/.exec(normalizeText(state.query))?.[1]||'';
-  const strength=proof||/^(?:how strong is|(?:what is the )?abv of) (.+)$/.exec(normalizeText(state.query))?.[1]||'';
+  const proof=/^(?:what proof is|(?:(?:what is|whats) the )?proof of) (.+)$/.exec(normalizeText(state.query))?.[1]||'';
+  const strength=proof||/^(?:how strong is|(?:(?:what is|whats) the )?abv of) (.+)$/.exec(normalizeText(state.query))?.[1]||'';
   const price=namedPriceQuestionSubject(state.query);
   const detail=dishDetailQuestionSubject(state.query),text=normalizeText(state.query);
   const origin=/^where is (.+) from$/.exec(text)?.[1]||'';

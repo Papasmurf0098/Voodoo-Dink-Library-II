@@ -39,9 +39,13 @@ Earlier verification: [1041 recovery archive](NEXT_SESSION_HISTORY_through-1041.
 
 ## Resume the current batch
 
+## Candidate 1048 — natural price and strength questions.
+
+Exact spoken cost/contracted price/ABV/proof use existing scoped answers. Reject partial/special/served-strength/allergy qualifiers. RED2→GREEN2; 17 checks.
+
 ## Candidate 1047 — named pairing return while menu loads.
 
-Exact drink/dish question retains dormant marker even without a dish filter; validate known drink and scope, require actual dish before activation. Unknown dish rejected on recovery. RED1→GREEN2.
+Named pairing keeps dormant marker without dish filter; validate drink/scope, then roster; unknown dish rejected. RED1→GREEN2.
 
 ## Candidate 1046 — single-filter return.
 
@@ -57,11 +61,11 @@ Unique minimal two public filters; preserve others. No private/three/ambiguous s
 
 ## Candidate 1043 — exact archive of verified 1041.
 
-Five published source files, 49909 exact bytes. Preserve immutable docs, prior headings and links; current recovery and measured scorecard.
+Five exact published files,49909 bytes; preserve current recovery/history.
 
 ## Candidate 1042 — invalidate stale return frames on new interaction.
 
-Live1035 iframe no-op on input→window blur, settled retry worked; direct rapid3/3, cause unproven. Separate synthetic same-route edit/commit/blur stole focus; later interaction invalidates deferred restore. RED1→GREEN3; Back retained.
+Live1035 iframe no-op on blur; settled retry/direct rapid3/3, cause unproven. Synthetic same-route edit/commit/blur stole focus; later interactions invalidate restore. RED1→GREEN3; Back retained.
 
 ## Published candidates 1036–1041 (archived)
 
