@@ -598,6 +598,7 @@ body { background-color: var(--obsidian); }
 .compare-option strong { font-size: .875rem; }
 .compare-option span { font-size: .75rem; color: var(--muted); }
 .compare-option .compare-lookup-evidence { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.compare-option .compare-price-match { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 .compare-output-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 14px; }
 .compare-output-heading h3 { color: var(--gold); font: 600 1.3125rem var(--serif); margin: 0; }
 .compare-output-actions { display: flex; flex-wrap: wrap; gap: 8px; max-width: 100%; }
@@ -1128,9 +1129,9 @@ body { background-color: var(--obsidian); }
 .compare-pairing-jump { margin: .5rem 0; }
 .compare-return-overview { margin-bottom: .5rem; }
 
-.compare-reference-scope, .compare-dish-scope, .compare-library-scope, .compare-same-strength { min-height: 44px; margin: .35rem 0; max-width: 100%; overflow-wrap: anywhere; text-align: left; }
-.compare-reference-scope[aria-pressed="true"], .compare-dish-scope[aria-pressed="true"], .compare-library-scope[aria-pressed="true"] { border-color: var(--green); color: var(--green); }
-.compare-reference-scope[aria-pressed="true"]::before, .compare-dish-scope[aria-pressed="true"]::before, .compare-library-scope[aria-pressed="true"]::before { content: "✓ "; }
+.compare-reference-scope, .compare-dish-scope, .compare-library-scope, .compare-same-strength, .compare-source-scope { min-height: 44px; margin: .35rem 0; max-width: 100%; overflow-wrap: anywhere; text-align: left; }
+.compare-reference-scope[aria-pressed="true"], .compare-dish-scope[aria-pressed="true"], .compare-library-scope[aria-pressed="true"], .compare-source-scope[aria-pressed="true"] { border-color: var(--green); color: var(--green); }
+.compare-reference-scope[aria-pressed="true"]::before, .compare-dish-scope[aria-pressed="true"]::before, .compare-library-scope[aria-pressed="true"]::before, .compare-source-scope[aria-pressed="true"]::before { content: "✓ "; }
 
 .service-evidence-jump, .service-evidence-return { display: block; min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: left; margin-top: .5rem; }
 .service-tasting-reference, .tasting-reference-return { display: block; min-height: 44px; max-width: 100%; overflow-wrap: anywhere; text-align: left; margin-top: .5rem; }

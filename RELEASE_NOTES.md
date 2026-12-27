@@ -2,11 +2,19 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
-**Candidate 858:** Five named product sources: standard Fortaleza Reposado/Añejo, Casamigos Mezcal Joven, Del Maguey Tobalá and a visually verified 2019 producer booklet photo of 1792 Small Batch at 46.85% / 93.7 proof. 136→141/188 matched. Historic bottle photo scoped to depicted release, not actual venue bottle.
+**Candidate 862:** Use the same explicit currency and budget searches inside Compare. Matching candidates display their named regular menu price placement and printed unit before opening; an enabled library section remains exact, and promotional or unknown amounts are excluded. Name search clears price cues without changing the current comparison.
 
-**Candidate 857:** Five named Scotch ABV references: current US Glenlivet 12, 14 Cognac Cask, 18; Compass Box The Peat Monster; and Diageo US Lagavulin 16. 131→136/188 matching sources, proof remains recorded. Exact age/cask and release distinctions preserved.
+**Candidate 861:** Type an exact dollar amount, under $15 or at most $15 in the main drink search to find dated exact regular menu prices. Results and dish-pairing cards show the precise matching menu placement, with its printed unit. Existing filters and section counts remain accurate; promotions, unknown amounts and inferred per-serving prices are excluded. Ordinary name/flavor search remains unchanged.
 
-**Candidate 856:** A check-required bottle can still have useful numeric reference evidence. Twelve existing nonconflicting recorded references now show the exact conditional source in a strength-focused profile jump and comparison, without changing label-check status, study eligibility, or numeric matching counts. Explicit numeric catalog or comparison lookup shows the cue; ordinary browsing stays uncluttered.
+**Candidate 860:** Find regular dishes by typing an exact currency amount such as $19.99, or budget wording such as under $20 or at most $20 in the existing dish lookup. Results retain exact meal service and all recorded portion prices, emphasizing only matching amounts. Specials, combinations, and add-ons are explicitly separate; no current-price guarantee.
+
+**Candidate 859:** Exact strength comparison searches with mixed source evidence can now be narrowed to eligible matching numeric sources in one tap. The toggle preserves dish, library and additional-reference scopes, pagination and the already-open comparison. It stays explicit when a later numeric query has zero sourced matches and clears on ordinary or invalid searches.
+
+**Verified 858:** Five named product sources: standard Fortaleza Reposado/Añejo, Casamigos Mezcal Joven, Del Maguey Tobalá and a visually verified 2019 producer booklet photo of 1792 Small Batch at 46.85% / 93.7 proof. 136→141/188 matched. Historic bottle photo scoped to depicted release, not actual venue bottle.
+
+**Verified 857:** Five named Scotch ABV references: current US Glenlivet 12, 14 Cognac Cask, 18; Compass Box The Peat Monster; and Diageo US Lagavulin 16. 131→136/188 matching sources, proof remains recorded. Exact age/cask and release distinctions preserved.
+
+**Verified 856:** A check-required bottle can still have useful numeric reference evidence. Twelve existing nonconflicting recorded references now show the exact conditional source in a strength-focused profile jump and comparison, without changing label-check status, study eligibility, or numeric matching counts. Explicit numeric catalog or comparison lookup shows the cue; ordinary browsing stays uncluttered.
 
 **Verified 855:** Nine named bourbon product strength references including Wild Turkey Rare Breed, two Russell’s Reserve expressions, Four Roses Small Batch, Michter’s US★1, Rabbit Hole Cavehill, Old Forester 1870, Garrison Brothers Small Batch, and Yellowstone Select. 123→131/188; five proof-only and four explicit both fields. No venue strength or recipe changes.
 
