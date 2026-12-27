@@ -14,3 +14,5 @@
 Exact historical snapshots: [Through 499](BACKLOG_HISTORY_through-499.md) · [Through 635](BACKLOG_HISTORY_through-635.md) · [Through 710](BACKLOG_HISTORY_through-710.md) · [Through 813](BACKLOG_HISTORY_through-813.md) · [Through 899](BACKLOG_HISTORY_through-899.md). [Latest archive manifest](audits/docs-archive-through-899.json).
 
 Exact verified documentation through 916: [Through 916](BACKLOG_HISTORY_through-916.md). [Archive manifest](audits/docs-archive-through-916.json).
+
+Exact verified documentation through 929: [Through 929](BACKLOG_HISTORY_through-929.md). [Manifest](audits/docs-archive-through-929.json).

@@ -8,6 +8,18 @@
 
 **Verified revision 929 ([PR258](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/258)):** CI both zones 1,648/1,648, exact local UTC also passed; Pages all3 jobs, 183/183 exact files. Actual 320×568 root32 chart/roster and return to original words verified.
 
+**Verified revision 934 ([PR259](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/259)):** CI both zones 1,663/1,663; Pages all3, 183/183 exact files. Actual 320×568 root32 food shortcuts, scoped return, natural alias, and Raw Oysters 0→3 pairing recovery verified.
+
+**Candidate 939:** Counted source actions explicitly name menu dishes, not drink pairings; accessible names clarify the retained dish and unchanged filters.
+
+**Candidate 938:** Positive food-special search matches can now offer the exact number of reviewed pairings available by clearing only the food words, keeping the current dish and all drink filters.
+
+**Candidate 937:** One context-checked return from local food lookup to the exact originating selected-dish note, preserving local words and drink filters; existing typed-search return takes priority.
+
+**Candidate 936:** Exact selected-dish special notes open their separately counted source menu without changing the pairing dish, drink search or filters. Same local lookup can be resumed rather than reset.
+
+**Candidate 935:** Preserve exact verified 929 main documentation and compact the active recovery memory before it reaches the fixed 50 kB limit.
+
 **Candidate 934:** After choosing a food-special dish, a zero-match beverage search can show the exact count of reviewed pairings reachable by clearing only the food words, keeping dish and all other filters.
 
 **Candidate 933:** Recognizes explicit spoken-number and food-menu wording variants; tested repeated reload with temporarily unavailable optional menu retains exact food lookup context. Actual dictation not verified.
@@ -49,3 +61,5 @@ Exact verified documentation through 916: [Through 916](RELEASE_NOTES_HISTORY_th
 - Candidate 928: exact section roster returns to the prior source chart or menu search within standalone app.
 
 - Candidate 929: exact Happy Hour and Bourbon Bash named rosters link their separate counted group-price chart; restore search retains the roster.
+
+Exact verified documentation through 929: [Through 929](RELEASE_NOTES_HISTORY_through-929.md). [Manifest](audits/docs-archive-through-929.json).
