@@ -54,7 +54,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 832;
+const APP_REVISION = 833;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -5431,7 +5431,7 @@ function hydrateFromUrl({ initial = false } = {}) {
   const snapshot = history.state?.voodoo;
   state.savedGroup = state.scope === 'favorites' && state.groups.some(group=>groupKey(group.name)===snapshot?.savedGroup) ? snapshot.savedGroup : '';
   if(!state.savedGroup&&state.scope==='favorites'&&snapshot?.savedGroup===groupKey(LABEL_CHECK_GROUP)&&
-    (snapshot.labelQueueReview===true||validLabelCandidateReturn(snapshot.labelCandidateReturn,location.pathname+location.search)))state.savedGroup=snapshot.savedGroup;
+    (snapshot.labelQueueReview===true||validLabelCandidateReturn(snapshot.labelCandidateReturn,location.pathname+location.search)||validProfileLabelQueueReview(snapshot.labelQueueReturn)))state.savedGroup=snapshot.savedGroup;
   state.visible = Math.max(PAGE_STEP, Math.min(state.entries.length, Number(snapshot?.visible) || PAGE_STEP));
   state.scrollY = Math.max(0, Number(snapshot?.scrollY) || 0);
   returnId = snapshot?.returnId || null;
@@ -5482,7 +5482,7 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
     referenceExploreReturn:!state.selectedId?(referenceExploreReturn||(!push&&referenceExploreReturnMatches(previous?.referenceExploreReturn,{allowPending:true})?previous.referenceExploreReturn:null)):null,
     labelCandidateReturn:clearLabelCandidateReturn?null:validLabelCandidateReturn(labelCandidateReturn||(!push&&previous?.labelCandidateReturn),url),
     labelQueueReview:Boolean(!state.selectedId&&state.scope==='favorites'&&state.savedGroup===groupKey(LABEL_CHECK_GROUP)&&!clearLabelCandidateReturn&&
-      (labelCandidateReturn||previous?.labelQueueReview===true||previous?.savedGroup===state.savedGroup&&previous?.labelCandidateReturn?.group===state.savedGroup&&previous.labelCandidateReturn.targetRoute===location.pathname+location.search)),
+      (labelCandidateReturn||validProfileLabelQueueReview(labelQueueReturn)||previous?.labelQueueReview===true||validProfileLabelQueueReview(previous?.labelQueueReturn)||previous?.savedGroup===state.savedGroup&&previous?.labelCandidateReturn?.group===state.savedGroup&&previous.labelCandidateReturn.targetRoute===location.pathname+location.search)),
     labelQueueReturn:!state.selectedId&&state.scope==='favorites'?(labelQueueReturn||(!push&&previous?.labelQueueReturn?.group===state.savedGroup?previous.labelQueueReturn:null)):null,
     parentProfileId: parentProfileId ?? (state.selectedId && previous?.selectedId === state.selectedId ? previous.parentProfileId || '' : ''),
     profileScroll: previous?.selectedId === state.selectedId ? previous?.profileScroll || 0 : 0,
@@ -6981,12 +6981,19 @@ function validLabelCandidateReturn(marker,targetRoute){
      url.searchParams.get('strength')!=='label-check-needed'||url.searchParams.has('drink')||url.pathname+url.search!==marker.originRoute)return null;}catch{return null;}
   return marker;
 }
+// Same exact private review can be launched from a service-brief profile.
+function validProfileLabelQueueReview(marker){
+  const key=groupKey(LABEL_CHECK_GROUP);
+  return Boolean(marker?.group===key&&!state.selectedId&&state.scope==='favorites'&&
+    (state.savedGroup===key||!state.savedGroup&&!state.groups.some(g=>groupKey(g.name)===key))&&
+    state.entries.some(entry=>entry.id===marker.id&&needsLabelCheck(entry)));
+}
 // The group may stay deliberately selected after filter changes invalidate
 // the narrower Return marker. Keep that separate, local history permission.
 function labelQueueReviewAllowed(){
   const snapshot=history.state?.voodoo;
   return state.scope==='favorites'&&state.savedGroup===groupKey(LABEL_CHECK_GROUP)&&
-    (snapshot?.labelQueueReview===true||Boolean(validLabelCandidateReturn(snapshot?.labelCandidateReturn,location.pathname+location.search)));
+    (snapshot?.labelQueueReview===true||Boolean(validLabelCandidateReturn(snapshot?.labelCandidateReturn,location.pathname+location.search))||validProfileLabelQueueReview(snapshot?.labelQueueReturn));
 }
 function usableLabelQueueAction(button){
   return button?.isConnected&&!button.disabled&&!button.closest('[hidden],[inert]')&&!state.selectedId&&!studyRound&&!searchTimer&&!profileBackPending&&!closingProfile;
@@ -7184,7 +7191,8 @@ function cardTags(entry) {
 function emptyState(counts,strengthCounts=new Map(),tastingCounts=new Map(),dishCounts=new Map(),sectionCounts=new Map()) {
   if(!labelCheckQueueCount()&&labelQueueReviewAllowed()){
     const exactReturn=history.length>=2&&validLabelCandidateReturn(history.state?.voodoo?.labelCandidateReturn,location.pathname+location.search);
-    const hint=exactReturn?'Return to label candidates to add another bottle or keg reference. ':'Browse label candidates to add another bottle or keg reference. ';
+    const profileReturn=history.length>=2&&validProfileLabelQueueReview(history.state?.voodoo?.labelQueueReturn);
+    const hint=exactReturn?'Return to label candidates to add another bottle or keg reference. ':profileReturn?'Return to the drink profile, or browse label candidates to add another bottle or keg reference. ':'Browse label candidates to add another bottle or keg reference. ';
     const recovery=normalizeText(state.query)?'Search all saved':Object.entries(FILTER_DEFAULTS).some(([key,value])=>state[key]!==value)?'Show matching saved':'Show all saved';
     return `<div class="empty-state"><span>${icon('bookmark')}</span><h2>No available label checks</h2><p>${hint}Other Saved and unavailable references remain unchanged.</p><button class="button" data-action="remove-filter" data-filter="savedGroup">${recovery}</button></div>`;
   }

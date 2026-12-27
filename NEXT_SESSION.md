@@ -68,6 +68,10 @@ Synthetic actual unrelated group synchronization on four visible beer cards prev
 
 Synthetic 831 residual issue: after exact label queue becomes empty, typing a query invalidates the Return marker and silently widens to unrelated Saved. Separate transient local history review permission preserves virtual empty Label checks scope through user filter/search edits while still selected, without re-enabling stale Return. Exact intentional All saved/group change/filter clear relinquishes permission; direct Saved stays ordinary. Cross-tab restoration, changed-filter same-entry recovery and truthful recovery label (Search all saved/Show matching saved/Show all saved) tested. RED→GREEN final focused11/11 UTC, affected54/54 both before additional family navigation test; final family test3/3 UTC; final affected63/63 both timezones. No persistent group or storage change. Full CI/deploy pending.
 
+## Candidate 833
+
+Profile service-brief Review Label checks used older exact profile-return marker; last group membership removal still exposed 2 unrelated Saved profiles. Same private review permit now granted only for valid profile-origin marker, virtual empty selected scope and exact profile Return, old same-entry marker recovery, explicit Show all saved clears permit. Correct old return test waits visibly open profile/actual route. Synthetic RED2→GREEN with existing unmodified profile return tests, affected16/16 UTC. No actual catalog/storage/schema change. Full CI/deployment pending.
+
 ## Guardrails and next steps
 
 Static GitHub Pages only, no paid service, no backend, preserve offline/local storage and Saved backup, exact stable IDs and byte-identical drink data copies. Prior producer and training sources, independent sample notes and venue context remain separate; none independently establishes actual current stock, proof, serving, recipes, allergy clearance or tested pairing. Do not regenerate catalog from legacy DOCX parser. Do not re-audit the entire completed catalog. Never leave substantial changes only in temp storage. Batch safe recoverable commits, CI, Pages, and public byte verification; avoid repeated permission requests.
