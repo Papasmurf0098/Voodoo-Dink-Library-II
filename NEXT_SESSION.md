@@ -63,6 +63,10 @@ Main c8c4735e7451b1456055a5d0f51912e637176c75; CI 2083/2083 each zone,44 hashes;
 
 Main a17d8939de3f2f86baf4f19217e3a79a14e74395; CI 2096 per zone,44 hashes; Pages 380 paths (one transient 503 retried exactly). Chrome exact independent finish recovery, paired original marks and reciprocal source jumps. Rapid nested source reload before focus lost marks and open state; 1105 fixes this.
 
+## Candidate 1106 — named dish pairing practice.
+
+Two exact named beverages with reviewed reasons for the requested listed dish become two recall cards; library dish/filters remain intact. Separate same-tab named checkpoint keyed dish/IDs/source fingerprint; no gap or fuzzy expansion. Inspect exact dish, reload, and return to the answer.
+
 ## Candidate 1105 — checkpoint the nested original immediately.
 
 Record the explicit field and open disclosure synchronously, before deferred landing. Exact nested source scope survives rapid reload, no change to recipe text or evidence.
