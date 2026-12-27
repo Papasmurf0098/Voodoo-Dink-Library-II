@@ -230,3 +230,7 @@ Same currency/threshold parser in existing comparison search. Exact published re
 ## Candidate 863 — second-dish regular price lookup
 
 Existing private second dish query accepts same regular base price parser; exact matching service/portion amounts in native option labels, group identical amounts across service only, original shared counts and current outside-search pin preserved. Full regular rates after selection, no inferred combined price. RED3→GREEN3 UTC, final125/125 both timezones. Worker8ed007875358f0d451a2707a/44. Based exact corrected final862 PR248 e85087cc60606d19ec1fb5d1be9b586231d4a799 tree8bfc65d941367c45b0aaac8aa3317c6b99654a63; CI52053698002 in progress.
+
+## Candidate 864 — six named whiskey product strengths
+
+Exact sources: Breckenridge43/86, Widow Jane10 45.5/91, Redemption Rye46/92, Sagamore Double Oak48.3/96.6, Milam & Greene Triple Cask47/94 (both); Smooth Ambler Contradiction92 proof-only. 147/188 matching,41 recorded-only; RED2→GREEN2 UTC, final86/86 both timezones. Worker292d1d01438120785c739391/44. Parent863 fb7518bcd474d870dc28a67a6e024b6da246d7d3 tree5699181343f9e21e95726514e231b6eac5b95ce2,125/125 both zones. PR248 corrected CI still pending. No canonical changes.

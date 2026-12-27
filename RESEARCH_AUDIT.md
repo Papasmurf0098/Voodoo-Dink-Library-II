@@ -1000,3 +1000,16 @@ All ABV only; proof remains recorded. 131→136/188 matches,52 recorded-only. Pa
 | 1792 Small Batch | [2019 producer cocktail booklet, p4](https://1792bourbon.com/Cocktails-Crafted-With-1792-Bourbon.pdf#page=4) — 46.85% ABV, 93.7 proof | Actual PDF downloaded; page 4 rendered at 260 dpi and visually read exact label. Historical depicted named bottle, not other releases. |
 
 Three both fields, two ABV-only. 136→141/188 matching roster,47 recorded-only. No canonical recipe, product or venue data changed.
+
+### Revision 864 — six named whiskey strengths (retrieved 2026-12-27)
+
+| Exact catalog identity | Retrieved producer declaration | Scope |
+|---|---|---|
+| Breckenridge Bourbon | [Named standard bourbon page](https://breckenridgedistillery.com/spirits/breckenridge-bourbon/) — 43% Alc/Vol, 86 proof | Standard named product; not reserve blend or limited collaborations. |
+| Widow Jane 10 Year | [Signature 10 Year Bourbon](https://widowjane.com/whiskey/10-year-bourbon/) — 91 proof, 45.5% Alc/Vol | Named 10yo blend; not single barrel, Decadence or other age. |
+| Redemption Rye | [Named core rye](https://www.redemptionwhiskey.com/whiskeys/rye/) — 46% ABV, 92 proof | Core expression only, not age-stated or barrel proof. |
+| Sagamore Double Oak Rye | [Named Double Oak Rye](https://sagamorewhiskey.com/spirits/double-oak-rye-whiskey/) — 96.6 proof,48.3% ABV | Double Oak distinct from signature rye and cask strength. |
+| Smooth Ambler Contradiction Bourbon | [Named Contradiction Bourbon](https://smoothambler.com/contradiction-bourbon-whiskey/) — 92 proof | Described bottling only, not earlier batch or rye; ABV remains recorded. |
+| Milam & Greene Triple Cask | [Named Triple Cask Bourbon](https://milamandgreenewhiskey.com/pages/triple-cask-bourbon) — 47% ABV,94 proof | Named standard blend, not cask strength or single barrel. |
+
+Five explicit ABV/proof and one proof-only. Matching roster141→147/188,41 recorded-only. No canonical flavor, recipe, food, menu, bottle or serving claims changed.
