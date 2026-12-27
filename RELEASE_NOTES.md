@@ -24,6 +24,8 @@
 
 **Verified revision 1012:** 1,875 tests per zone, 284 exact public paths. Live Chrome optional original-sheet pack: 0→25/25 verified, independently rechecked. Exact proof, ABV comparison and strength-source return. [PR272](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/272).
 
+**Candidate 1021:** Ask one exact dish pairing question with a regular drink-price budget, retaining source rate and unit.
+
 **Candidate 1020:** Show label-check status next to conditional reference numbers; make higher-proof comparisons discoverable.
 
 **Candidate 1019:** Compare higher recorded proof directly without deriving unstored proof.
