@@ -2,6 +2,7 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
+| 855 candidate | Nine independently named bourbon references (five proof-only, four both fields);123→131/188 source matched,57 recorded-only. Same proof Four Roses/Russell comparison retains exact source scopes; label-check single barrel remains ineligible. Final76/76 each zone. |
 | 854 candidate | Ten exact named vodka/liqueur ABV-only references,113→123/188 source matched,65 recorded-only. Final affected25/25 both zones. Orange liqueur comparison verifies two distinct matching links and recorded proof caveat. |
 | 853 candidate | Exact numeric comparison candidate cues and full-scope counts. Synthetic Abita comparison 1/2 source matched, 100-proof chicken scope 8/18; 8→16 pagination retains count and status; ordinary lookup clears cues. Physical layout unverified; broad134/134 both zones. |
 | 852 candidate | Seven rum strengths,106→113/188 matched,75 recorded-only. Five ABV-only, one proof-only, one both via named bottle photo; source-specific comparison regression; final23/23 both timezones. |

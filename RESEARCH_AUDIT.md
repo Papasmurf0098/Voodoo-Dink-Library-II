@@ -958,3 +958,21 @@ Each confirms the already recorded ABV, not source-printed proof or venue/servin
 | pimms-no-1-cup | [Diageo The Bar U.S. named 750 mL product](https://www.thebar.com/en-us/products/pimms-no1-cup-750-ml) — 25% ABV | Named No.1 liqueur not prepared cocktail. |
 
 Matching source roster113→123/188;65 recorded-only. Cointreau direct product page was inaccessible; only the independently retrieved producer press-kit label supports the scoped claim. The retrieved new source for Angostura is the named producer's 2014 press release, not the inconsistent modern product-page dash wording.
+
+### Revision 855 — nine named bourbon strength sources (retrieved 2026-12-27)
+
+| Catalog identity | Direct source, explicit numeric statement | Scope |
+|---|---|---|
+| Wild Turkey Rare Breed | [Producer US product page](https://www.wildturkeybourbon.com/en-us/products/rare-breed/) — 116.8 barrel proof | Described bourbon release only; not every batch or Rare Breed Rye. |
+| Russell's Reserve 10 Year Old | [Producer product page](https://www.russellsreserve.com/en-us/our-products/10-year-old-bourbon/) — 90 proof | Named 10-year bourbon. |
+| Russell's Reserve Single Barrel | [Producer product page](https://www.russellsreserve.com/en-us/our-products/single-barrel-bourbon/) — 110 proof | Named bourbon, not private selection or rye. |
+| Four Roses Small Batch | [Named producer shop declaration](https://checkout.fourrosesbourbon.com/products/four-roses-small-batch-bourbon) — 90 proof, 45% ABV | Not Select or single-barrel expression. |
+| Michter's US★1 Small Batch Bourbon | [Producer bottling specification](https://michters.com/kentucky-straight-bourbon/) — 91.4 proof, 45.7% ABV | Named US★1 Kentucky Straight Bourbon, small-batch production. |
+| Rabbit Hole Cavehill | [Producer product declaration](https://www.rabbitholedistillery.com/collections/all-products/products/cavehill-kentucky-straight-bourbon-whiskey) — 95 proof, 47.5% ABV | Named Cavehill bourbon only. |
+| Old Forester 1870 Original Batch | [Distillery George’s Bar menu](https://www.oldforester.com/georges-bar-menu/) — 90 proof | Specifically listed 1870 Original Batch, not year or adjacent expressions. |
+| Garrison Brothers Small Batch | [Flagship product page](https://www.garrisonbros.com/our-babies/small-batch/) — 94 proof | Not HoneyDew or Single Barrel. |
+| Yellowstone Select | [Producer product page](https://yellowstonebourbon.com/select-bourbon/) — 93 proof, 46.5% ABV | Named Select, not limited edition. |
+
+Five proof-only, four explicit proof and ABV. Matching roster123→131/188;57 recorded-only. Angel’s Envy pages did not expose the advertised numeric text in retrieved page content; HoneyDew exact numeric statement was not reliably exposed. Left both unchanged. No new actual venue or serving verification.
+
+Russell’s single-barrel product reference is documented but excluded from source-matched recall under the existing label-check guard; other eight add eligible matches.

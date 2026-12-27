@@ -4,7 +4,7 @@ test('six exact producer liqueur checks preserve the bottle scope and ABV-only d
  for(const [id,abv,proof,unit] of [['aperol',11,22,'abv-only'],['stgermain-elderflower-liqueur',20,40,'abv-and-proof'],['licor-43-original',31,62,'abv-only'],['green-chartreuse',55,110,'abv-only'],['yellow-chartreuse',43,86,'abv-only'],['amaro-nonino-quintessentia',35,70,'abv-only']]){
   const e=rows.find(e=>e.id===id),r=getProductStrengthReference(e);assert.ok(r,id);assert.equal(r.abv,abv);assert.equal(r.proof,proof);assert.equal(r.numericScope,unit);assert.match(r.type,/producer/);assert.equal(r.accessed,'2026-12-27');assert.equal(getProductStrengthReference({...e,name:e.name+' special edition'}),null);
  }
- assert.equal(getProductStrengthReference(rows.find(e=>e.id==='grand-marnier-cordon-rouge')),null);
+ assert.equal(getProductStrengthReference(rows.find(e=>e.id==='pernod-absinthe-superieure')),null);
 });
 test('Aperol recall displays producer ABV-only evidence, not mixed Aperol Spritz strength or inferred source proof',async()=>{
  const ui=await mount('?strength=reference&q=Aperol');try{

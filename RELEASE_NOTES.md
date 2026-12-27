@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 855:** Nine named bourbon product strength references including Wild Turkey Rare Breed, two Russell’s Reserve expressions, Four Roses Small Batch, Michter’s US★1, Rabbit Hole Cavehill, Old Forester 1870, Garrison Brothers Small Batch, and Yellowstone Select. 123→131/188; five proof-only and four explicit both fields. No venue strength or recipe changes.
+
 **Candidate 854:** Ten separately named vodka and liqueur ABV checks including Belvedere, Ketel One, SKYY, Amaro di ANGOSTURA, Montenegro, Cointreau L’Unique, Fernet-Branca, Cordon Rouge, Luxardo and Pimm’s. 113→123/188 matching sources; explicitly ABV-only, including historical named Angostura launch and Cointreau label. Existing catalog, tasting and venue data unchanged.
 
 **Candidate 853:** Exact numeric comparison search now shows each candidate’s matching, recorded-only, conflicted or label-check evidence before opening the second profile; result status counts source matches across the full current comparison selection, including pages not yet shown. Existing scope, order, related-name lookup and comparison unchanged.
