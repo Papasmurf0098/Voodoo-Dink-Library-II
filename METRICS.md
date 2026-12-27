@@ -2,6 +2,7 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
+| 845 candidate | One direct action to exact strength source, one exact return. Positive synthetic old-source Abita and separate Weller; negative on conflict, unresolved and recorded-only. 44px declared target, physical test unverified. |
 | 844 candidate | New matched-source facet78 (Beer7), unchanged numeric reference223, exact107 proof intersection3; same source/eligibility contract and prospective counts, no Saved mutation, ordinary practice already entirely source-matched. Final109/109 per zone. |
 | 843 candidate | Eight direct producer strength references; 70→78/188 eligible source-matched,110 catalog-only. Same exact names and numeric guards; final26/26 each timezone. |
 | 842 candidate | 5 beer references, 65→70 exact sourced practice cards of188, Beer2→7 of9; source evidence proof absent stays absent. Synthetic additive and legacy checkpoint guards retained; final24/24 per timezone. |
