@@ -38,7 +38,11 @@ Direct Save/Remove to Label checks on the explicit 118-candidate list, using sam
 
 ## Candidate 825
 
-Optional explicit clipboard checklist in the private Saved Label checks group. Includes only saved available canonical members, independent of query, grouped and ordered by family/name, with exact recorded source caveats and blank observed label/ABV/package/date fields, no storage metadata or automatic sharing. Clipboard rejection selects readonly manual-copy text; group/membership change clears and invalidates asynchronous results. RED→GREEN three focused UTC tests, including leave/reenter race. No storage schema or data edits. Full CI/deployment pending.
+Optional explicit clipboard checklist in the private Saved Label checks group. Includes only saved available canonical members, independent of query, grouped and ordered by family/name, with exact recorded source caveats and blank observed label/ABV/package/date fields, no storage metadata or automatic sharing. Clipboard rejection selects readonly manual-copy text; group/membership change clears and invalidates asynchronous results. RED→GREEN three focused UTC tests, including leave/reenter race. No storage schema or data edits. Affected85/85 in both zones. Full CI/deployment pending.
+
+## Candidate 826
+
+Direct review of the private queue from the explicit bottle-label candidate collection; exact count, one intentional action, checkpoint original collection and restore exact route, scroll and focus with explicit return. Return is validated private history, never shared group in URL. Empty queue can still return, unrelated group/filter invalidates marker; pending search and practice cannot activate stale action. Both copy and navigation controls hide during study and recover on return. Five synthetic direct cases including reproduced copy visibility defect (RED then fixed). Full CI/deployment pending.
 
 ## Guardrails and next steps
 

@@ -2,7 +2,9 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
-**Candidate 825:** In the private Saved → Label checks group, explicitly copy a plain-text bottle/keg inspection checklist for all available group members (not merely the search results). Includes source/identity caveats or exact menu/product ABV differences and blank observed label, proof and package/date fields. No automatic sharing or storage change. Clipboard rejection opens a selected read-only text fallback; changing group or membership cancels stale text and delayed fallback. Three focused synthetic tests pass.
+**Candidate 826:** From the explicit label-candidate filter, one optional action opens all available members of the private Label checks group, with an explicit return to the prior exact query/family/filter and scroll/focus. Empty queue retains the intentional return; unrelated group changes, pending search and active practice cannot activate stale routes. Copy and navigation controls hide during practice and restore when browsing. No automatic sharing or data migration.
+
+**Candidate 825:** In the private Saved → Label checks group, explicitly copy a plain-text bottle/keg inspection checklist for all available group members (not merely the search results). Includes source/identity caveats or exact menu/product ABV differences and blank observed label, proof and package/date fields. No automatic sharing or storage change. Clipboard rejection opens a selected read-only text fallback; changing group or membership cancels stale text and delayed fallback. Three focused synthetic tests pass; affected85/85 in UTC and New York.
 
 **Candidate 824:** While reviewing the explicit Label checks filter, save/remove any one candidate directly on its card rather than opening and closing each profile (three actions to one). Reuses private saved-group recovery and preflight; no bulk save, no venue confirmation, removal keeps bookmark/other groups. Stale/hidden/disabled/inert/nonrendered control, capacity, cross-tab and disappearing-row focus tests3/3; broader affected108/108 each timezone before/around final guard, final guarded focused7/7 NY and3/3 UTC.
 

@@ -54,7 +54,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 825;
+const APP_REVISION = 826;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -171,6 +171,7 @@ let returnOrigin = null;
 let returnId = null;
 let closingProfile = false;
 let profileBackPending = false;
+let labelCandidateBackRoute = null;
 // Reading position changes frequently; retaining it locally avoids flooding
 // the browser's session-history API on scroll, input and disclosure changes.
 const profilePositions=new Map();
@@ -626,6 +627,8 @@ function renderShell() {
 
         <div class="result-bar">
           <p id="resultCount" tabindex="-1" role="status" aria-live="polite"></p>
+          <button type="button" class="text-button service-label-check" data-action="review-label-candidates-queue" hidden disabled>Review Label checks</button>
+          <button type="button" class="text-button service-label-check" data-action="return-label-candidates" hidden disabled>Return to label candidates</button>
           <p id="drinkProgramPriceScope" class="program-price-scope" hidden></p>
           <button type="button" id="regularPriceScanToggle" class="text-button regular-price-scan-toggle" data-action="toggle-regular-price-scan" aria-pressed="false" hidden>Show regular prices</button>
           <p id="drinkRegularPriceScope" class="program-price-scope" hidden></p>
@@ -986,12 +989,16 @@ function bindEvents() {
     const closing = closingProfile;
     closingProfile = false;
     profileBackPending = false;
+    const labelReturnRoute=labelCandidateBackRoute;labelCandidateBackRoute=null;
     hydrateFromUrl();
     // A nested direct-link profile closes to the root collection, not back out of the site.
     if (closing && state.selectedId) { state.selectedId = null; syncUrl({depth:0}); }
     renderAll({ fromHistory: true });
     if(state.missingCompare)notifyUnavailableComparison();
     if (wasOpen && !state.selectedId) hideProfile();
+    if(labelReturnRoute===location.pathname+location.search&&!state.selectedId&&state.strengthScope==='label-check-needed'){
+      requestAnimationFrame(()=>{if(state.selectedId||labelReturnRoute!==location.pathname+location.search)return;window.scrollTo({top:state.scrollY,behavior:'auto'});const button=document.querySelector('[data-action="review-label-candidates-queue"]');(button&&!button.hidden&&!button.disabled?button:elements.resultCount).focus({preventScroll:true});});
+    }
   });
 }
 
@@ -1808,6 +1815,21 @@ function handleClick(event) {
       cancelSearch();
       history.back();
     }
+  } else if (action === 'review-label-candidates-queue') {
+    if(actionTarget!==document.querySelector('[data-action="review-label-candidates-queue"]')||!usableLabelQueueAction(actionTarget)||state.strengthScope!=='label-check-needed')return;
+    refreshFavoritesFromStorage();refreshGroupsFromStorage();
+    if(!labelCheckQueueCount()){refreshLabelCandidateActions();return;}
+    const originRoute=location.pathname+location.search,key=groupKey(LABEL_CHECK_GROUP);
+    if(routeUrl(location.pathname,state)!==originRoute)return;
+    checkpointCollectionPosition();cancelSearch();
+    Object.assign(state,FILTER_DEFAULTS,{scope:'favorites',sort:DEFAULT_SORT,selectedId:null,visible:PAGE_STEP,pendingDish:'',savedGroup:key,scrollY:0});
+    const targetRoute=routeUrl(location.pathname,state);
+    syncUrl({push:true,depth:0,labelCandidateReturn:{originRoute,targetRoute,group:key}});
+    renderAll();focusSearchResults();
+  } else if (action === 'return-label-candidates') {
+    const marker=validLabelCandidateReturn(history.state?.voodoo?.labelCandidateReturn,location.pathname+location.search);
+    if(history.length<2||!marker||actionTarget!==document.querySelector('[data-action="return-label-candidates"]')||!usableLabelQueueAction(actionTarget))return;
+    labelCandidateBackRoute=marker.originRoute;profileBackPending=true;history.back();
   } else if (action === 'browse-label-checks') {
     const origin=state.entries.find(entry=>entry.id===state.selectedId);
     const key=groupKey(LABEL_CHECK_GROUP);
@@ -3325,6 +3347,7 @@ function visibleStudyExamples(card){
   return studyRound?.revealed&&studyRound.examplesExpanded?card.examples:card.examples.slice(0,3);
 }
 function renderStudy() {
+  refreshLabelCandidateActions();renderLabelChecklistExport();
   saveStudyCheckpoints();
   const notice=document.querySelector('#studyRecoveryNotice');
   notice.hidden=true;notice.textContent='';
@@ -3580,6 +3603,7 @@ function closeStudy({restoreFocus=false,discard=false}={}) {
     else pausedStudyRounds.delete(slot);
   }
   studyRound = null;
+  refreshLabelCandidateActions();renderLabelChecklistExport();
   if(previous){
     saveStudyCheckpoints();
     const notice=document.querySelector('#studyRecoveryNotice');
@@ -5418,7 +5442,7 @@ function referenceExploreReturnMatches(origin,{allowPending=false}={}){
     REFERENCE_EXPLORE_STAGES.includes(origin.stage)&&state.tastingStage===origin.stage&&
     Object.entries(FILTER_DEFAULTS).every(([key,value])=>['query','family','tastingOnly','tastingStage','dish'].includes(key)||state[key]===value));
 }
-function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionReturn, labelQueueReturn, palateReturn, referenceExploreReturn, nonalcoholicReturn } = {}) {
+function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionReturn, labelQueueReturn, labelCandidateReturn, palateReturn, referenceExploreReturn, nonalcoholicReturn } = {}) {
   const url = routeUrl(location.pathname, { ...state, dish: state.pendingDish || state.dish });
   if(push)flushProfilePosition();
   else cancelProfilePositionTimer();
@@ -5444,6 +5468,7 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
     sectionReturn:!state.selectedId?(sectionReturn||(!push&&previous?.sectionReturn?.section===state.menuSection?previous.sectionReturn:null)):null,
     palateReturn:!state.selectedId?(palateReturn||(!push&&palateReturnMatches(previous?.palateReturn)?previous.palateReturn:null)):null,
     referenceExploreReturn:!state.selectedId?(referenceExploreReturn||(!push&&referenceExploreReturnMatches(previous?.referenceExploreReturn,{allowPending:true})?previous.referenceExploreReturn:null)):null,
+    labelCandidateReturn:validLabelCandidateReturn(labelCandidateReturn||(!push&&previous?.labelCandidateReturn),url),
     labelQueueReturn:!state.selectedId&&state.scope==='favorites'?(labelQueueReturn||(!push&&previous?.labelQueueReturn?.group===state.savedGroup?previous.labelQueueReturn:null)):null,
     parentProfileId: parentProfileId ?? (state.selectedId && previous?.selectedId === state.selectedId ? previous.parentProfileId || '' : ''),
     profileScroll: previous?.selectedId === state.selectedId ? previous?.profileScroll || 0 : 0,
@@ -6930,6 +6955,34 @@ function labelCheckQueueCount(){
   return state.groups.find(group=>groupKey(group.name)===groupKey(LABEL_CHECK_GROUP))?.ids.filter(id=>state.favorites.has(id)).length||0;
 }
 
+// This return marker is local history, never a private group in a URL. It
+// survives an empty queue but not a deliberate unrelated selection.
+function validLabelCandidateReturn(marker,targetRoute){
+  const key=groupKey(LABEL_CHECK_GROUP);
+  if(!marker||marker.group!==key||marker.targetRoute!==targetRoute||history.length<1||state.selectedId||state.scope!=='favorites'||state.pendingDish||
+    state.sort!==DEFAULT_SORT||Object.entries(FILTER_DEFAULTS).some(([k,v])=>state[k]!==v)||
+    !(state.savedGroup===key||!state.savedGroup&&!state.groups.some(g=>groupKey(g.name)===key))||
+    typeof marker.originRoute!=='string'||marker.originRoute.length>1200)return null;
+  try{const url=new URL(marker.originRoute,location.origin);if(url.origin!==location.origin||url.pathname!==location.pathname||url.hash||
+     url.searchParams.get('strength')!=='label-check-needed'||url.searchParams.has('drink')||url.pathname+url.search!==marker.originRoute)return null;}catch{return null;}
+  return marker;
+}
+function usableLabelQueueAction(button){
+  return button?.isConnected&&!button.disabled&&!button.closest('[hidden],[inert]')&&!state.selectedId&&!studyRound&&!searchTimer&&!profileBackPending&&!closingProfile;
+}
+function refreshLabelCandidateActions(){
+  const jump=document.querySelector('[data-action="review-label-candidates-queue"]'),back=document.querySelector('[data-action="return-label-candidates"]');
+  if(!jump||!back)return;
+  const count=labelCheckQueueCount();
+  const showJump=!studyRound&&!state.selectedId&&state.strengthScope==='label-check-needed'&&count>0;
+  const showBack=!studyRound&&history.length>=2&&Boolean(validLabelCandidateReturn(history.state?.voodoo?.labelCandidateReturn,location.pathname+location.search));
+  for(const [button,show] of [[jump,showJump],[back,showBack]]){
+    if(!show&&document.activeElement===button&&!state.selectedId)elements.resultCount.focus({preventScroll:true});
+    button.hidden=!show;button.disabled=!show;
+  }
+  const label='Review Label checks'+(count?' ('+count+')':'');
+  if(jump.textContent!==label)jump.textContent=label;
+}
 function labelCheckMarkup(entry){
   if(!needsLabelCheck(entry))return '';
   const active=hasLabelCheck(entry.id);
@@ -6943,6 +6996,7 @@ function cardLabelCheckMarkup(entry){
   return `<button type="button" class="text-button service-label-check card-label-check" data-action="label-check-card" data-label-check-id="${escapeAttribute(entry.id)}" aria-pressed="${active}" aria-label="${escapeAttribute(label+' · '+entry.name)}">${label}</button>`;
 }
 function updateLabelCheckUI(){
+  refreshLabelCandidateActions();
   for(const button of elements.catalogDeck?.querySelectorAll('[data-label-check-id]')||[]){
     const entry=state.entries.find(item=>item.id===button.dataset.labelCheckId);
     if(!entry)continue;
@@ -7245,7 +7299,7 @@ function clearLabelChecklistFallback(){
 }
 function renderLabelChecklistExport(){
   const wrap=document.querySelector('#labelChecklistExport'),button=wrap.querySelector('[data-action="copy-label-checklist"]');
-  const members=labelChecklistMembers(),key=members.map(e=>e.id).join('|');
+  const members=studyRound||state.selectedId?[]:labelChecklistMembers(),key=members.map(e=>e.id).join('|');
   wrap.hidden=!members.length;button.disabled=!members.length;
   const label='Copy label checklist'+(members.length?' ('+members.length+')':'');
   if(button.textContent!==label)button.textContent=label;
