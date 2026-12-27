@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1098;
+const APP_REVISION = 1099;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -2413,6 +2413,10 @@ function handleClick(event) {
     const target=action==='compare-build-field-jump'?heading:jump;
     focusProfileReadingTarget(target);
     checkpointComparisonPosition();
+  } else if(action==='compare-component-return'){
+    const compare=elements.profilePanel.querySelector('#profileCompare'),output=compare?.querySelector('#compareOutput'),build=output?.querySelector('#compareTraining'),target=output?.querySelector('#compareComponentHeading');
+    if(!output||output.hidden||!build?.open||!usableComparisonFocus(actionTarget,compare)||actionTarget!==build.querySelector('[data-action="compare-component-return"]')||!usableComparisonFocus(target,compare))return;
+    focusProfileReadingTarget(target);checkpointComparisonPosition();
   } else if (['compare-jump-recipe','compare-jump-recorded','compare-jump-build','compare-return-recipe'].includes(action)) {
     const output=elements.profilePanel.querySelector('#compareOutput');
     const jump=output?.querySelector('[data-action="compare-jump-recipe"]');
@@ -2420,7 +2424,8 @@ function handleClick(event) {
       const build=output.querySelector('#compareTraining');
       const recorded=output.querySelector('#compareIngredientRow h4');
       const wantsBuild=action==='compare-jump-build'||action==='compare-jump-recipe'&&Boolean(build);
-      const destination=action==='compare-return-recipe'?jump:wantsBuild?build?.querySelector('summary'):recorded;
+      const componentJump=action==='compare-jump-build'&&actionTarget===output.querySelector('#compareComponentReference [data-action="compare-jump-build"]');
+      const destination=action==='compare-return-recipe'?jump:wantsBuild?build?.querySelector(componentJump?'#compare-build-heading-ingredients':'summary'):recorded;
       if(destination){
         if(wantsBuild)build.open=true;
         focusProfileReadingTarget(destination);
@@ -6539,6 +6544,8 @@ const COMPARISON_FOCUS_TARGETS=Object.freeze({
   'confirmation-summary':'#compareConfirmation > summary',
   'recipe-recorded':'#compareIngredientRow h4',
   'component-compare-heading':'#compareComponentHeading',
+  'component-original-jump':'#compareComponentReference [data-action="compare-jump-build"]',
+  'component-original-return':'#compareTraining [data-action="compare-component-return"]',
   'recipe-jump':'[data-action="compare-jump-recipe"]',
   ...Object.fromEntries(['ingredients','build','ice','presentation'].flatMap(field=>[
     ['recipe-field-jump-'+field,'#compare-build-jump-'+field],
@@ -7298,8 +7305,8 @@ function sharedComparisonWording(lists) {
   const other=new Set(right);
   return new Set(left.filter(line=>typeof line==='string' && line.trim() && !/^n\/a$/i.test(line.trim()) && other.has(line)));
 }
-function comparisonLineList(lines,shared) {
-  return `<ul class="compare-ingredient-list">${lines.map(line=>`<li><span class="compare-source-line">${escapeHtml(line)}</span>${shared.has(line)?' <span class="compare-shared-wording">Same wording</span>':''}</li>`).join('')}</ul>`;
+function comparisonLineList(lines,shared,componentWords='') {
+  return `<ul class="compare-ingredient-list">${lines.map(line=>`<li><span class="compare-source-line"${componentWords&&exactComponentMention(line,componentWords)?' data-component-source-hit="true"':''}>${escapeHtml(line)}</span>${shared.has(line)?' <span class="compare-shared-wording">Same wording</span>':''}</li>`).join('')}</ul>`;
 }
 function comparisonSharedPalateMarkup(entries,contexts) {
   if(entries.some(entry=>contexts.get(entry.id)||tastingSummary(entry).label!=='Reference palate'))return '';
@@ -7314,28 +7321,29 @@ function componentComparisonRows(entry,words){
   return [componentComparisonSource(recorded,recordedMatches,'Recorded notes','No recorded ingredient list available',words),
     componentComparisonSource(training,trainingMatches,'Original training lines','No original training ingredient list available',words)];
 }
-function componentComparisonMarkup(entries,words){
+function componentComparisonMarkup(entries,words,hasTraining){
   const cells=entries.map(entry=>{
     const sheet=getBuildSheet(entry),contrast=recipeQuestionScope(entry);
     const sources=componentComparisonRows(entry,words).map(({label,matches},i)=>'<p><strong>'+escapeHtml(label)+'</strong></p>'+(matches.length?comparisonLineList(matches,new Set()):'')+(i===1&&sheet?.text?'<p><a class="training-source-link" href="'+escapeAttribute(sheet.href)+'" target="_blank" rel="noopener noreferrer">Original training page '+sheet.page+' PDF ↗</a></p>':'')).join('');
     return '<div><p><strong>'+escapeHtml(entry.name)+'</strong></p>'+sources+(contrast?'<p class="comparison-hint">'+escapeHtml(contrast)+'</p>':'')+'</div>';
   }).join('');
-  return '<section id="compareComponentReference" aria-labelledby="compareComponentHeading"><h5 id="compareComponentHeading" tabindex="-1" aria-describedby="compareComponentScope">Exact wording · '+escapeHtml(words)+'</h5><p id="compareComponentScope" class="comparison-hint">Recorded and original references are separate; not allergen verification. Missing mentions are not evidence of absence. Confirm current recipe.</p><div class="compare-columns">'+cells+'</div></section>';
+  return '<section id="compareComponentReference" aria-labelledby="compareComponentHeading"><h5 id="compareComponentHeading" tabindex="-1" aria-describedby="compareComponentScope">Exact wording · '+escapeHtml(words)+'</h5><p id="compareComponentScope" class="comparison-hint">Recorded and original references are separate; not allergen verification. Missing mentions are not evidence of absence. Confirm current recipe.</p><div class="compare-columns">'+cells+'</div>'+(hasTraining?'<button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-build" aria-controls="compare-build-heading-ingredients">Open full original ingredient lines ↓</button>':'')+'</section>';
 }
 function comparisonIngredientMarkup(entries,hasTraining) {
   const question=exactNamedDrinkComparison(state.query),explicit=['ingredient-compare','component-compare'].includes(question?.unit)&&question.entry.id===entries[0].id&&question.second.id===entries[1].id;
-  const component=explicit&&question.unit==='component-compare'?componentComparisonMarkup(entries,question.componentWords):'';
+  const componentWords=explicit&&question.unit==='component-compare'?question.componentWords:'';
+  const component=componentWords?componentComparisonMarkup(entries,componentWords,hasTraining):'';
   if(!entries.some(entry=>entry.ingredients?.length)&&!explicit)return '';
   const shared=sharedComparisonWording(entries.map(entry=>entry.ingredients||[]));
   return `<div class="compare-row" id="compareIngredientRow"><h4 id="compareRecordedIngredientsHeading" tabindex="-1" aria-describedby="compareRecordedIngredientScope">Recorded ingredients</h4>
     ${component}
     <button type="button" class="text-button compare-return-overview" data-action="compare-return-recipe" aria-controls="compareHeading">Back to comparison top ↑</button>
-    ${hasTraining?'<button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-build" aria-controls="compareTraining">Original training builds ↓</button>':''}
+    ${hasTraining&&!componentWords?'<button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-build" aria-controls="compareTraining">Original training builds ↓</button>':''}
     <p id="compareRecordedIngredientScope" class="comparison-hint">Recorded lists may be incomplete or describe different versions. Not allergen verification.${shared.size?' Same wording marks exact matching text in both lists, not equivalent recipes or quantities.':''}</p>
     <div class="compare-columns">${entries.map(entry=>{
       const contrast=getRecipeContrast(entry);
       const warning=contrast?.kind==='menu-warning'?`<p class="compare-menu-warning"><strong>Menu warning:</strong> ${escapeHtml(contrast.menu)} Confirm with the venue. <a href="${escapeAttribute(contrast.menuUrl)}" target="_blank" rel="noopener noreferrer">Menu ↗</a></p>`:'';
-      return `<div><span class="comparison-sr">${escapeHtml(entry.name)}: </span>${entry.ingredients?.length?comparisonLineList(entry.ingredients,shared):'<p>No ingredient list recorded. Not evidence of absence.</p>'}${warning}</div>`;
+      return `<div><span class="comparison-sr">${escapeHtml(entry.name)}: </span>${entry.ingredients?.length?comparisonLineList(entry.ingredients,shared,componentWords):'<p>No ingredient list recorded. Not evidence of absence.</p>'}${warning}</div>`;
     }).join('')}</div></div>`;
 }
 
@@ -7360,6 +7368,7 @@ function buildComparisonGapMarkup(entries){
 function comparisonTrainingMarkup(entries) {
   const sheets=entries.map(getBuildSheet);
   if(!sheets.every(sheet=>sheet?.text))return '';
+  const question=exactNamedDrinkComparison(state.query),componentWords=question?.unit==='component-compare'&&question.entry.id===entries[0].id&&question.second.id===entries[1].id?question.componentWords:'';
   const headers=entries.map((entry,i)=>{
     const sheet=sheets[i];
     const contrast=getRecipeContrast(entry);
@@ -7375,7 +7384,7 @@ function comparisonTrainingMarkup(entries) {
     ${entries.some(entry=>entry.ingredients?.length)?'<button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-recorded" aria-controls="compareIngredientRow">Recorded ingredients ↑</button>':''}
     <p class="comparison-hint">These transcriptions are not confirmed current house recipes. Ingredient measures and batch pours are separate; batch preparation may not be included. Confirm current service instructions. Not allergen verification.${fields.some(field=>field.shared.size)?' Same wording marks exact matching text in the same field on both pages, not equivalent recipes.':''}</p>
     <div class="compare-columns compare-build-sources">${headers}</div>
-    ${fields.map(({key,label,shared})=>`<section class="compare-build-field" data-build-field="${key}"><h4 id="compare-build-heading-${key}" tabindex="-1" aria-describedby="compareBuildFieldScope">${label}</h4><button type="button" class="text-button training-field-return" data-action="compare-build-field-return" data-field="${key}" aria-controls="compareBuildFieldNavigation">Back to fields ↑</button><div class="compare-columns">${entries.map((entry,i)=>`<div><span class="comparison-sr">${escapeHtml(entry.name)}: </span>${comparisonLineList(sheets[i].text[key],shared)}</div>`).join('')}</div></section>`).join('')}
+    ${fields.map(({key,label,shared})=>`<section class="compare-build-field" data-build-field="${key}"><h4 id="compare-build-heading-${key}" tabindex="-1" aria-describedby="compareBuildFieldScope">${label}</h4><button type="button" class="text-button training-field-return" data-action="compare-build-field-return" data-field="${key}" aria-controls="compareBuildFieldNavigation">Back to fields ↑</button><div class="compare-columns">${entries.map((entry,i)=>`<div><span class="comparison-sr">${escapeHtml(entry.name)}: </span>${comparisonLineList(sheets[i].text[key],shared,key==='ingredients'?componentWords:'')}</div>`).join('')}</div>${key==='ingredients'&&componentWords?'<button type="button" class="text-button compare-return-overview" data-action="compare-component-return" aria-controls="compareComponentHeading">Back to exact wording ↑</button>':''}</section>`).join('')}
     <button type="button" class="text-button compare-return-overview" data-action="compare-return-recipe" aria-controls="compareHeading">Back to comparison top ↑</button>
     </details>`;
 }
