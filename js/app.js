@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1173;
+const APP_REVISION = 1174;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -68,7 +68,7 @@ const DRINK_QUESTION_SUBTOPICS=Object.freeze([
   ['Compare drinks',["What's the difference between Monkey Shoulder and The Glenlivet 12 Year?",'Compare tasting notes for Monkey Shoulder and Black Magic Lemonade','Compare original training builds for The Big Lebowski and Turbo Lover Espresso Martini','Compare independent finish of Monkey Shoulder and The Glenlivet 12 Year',"How do Monkey Shoulder and Maker's Mark pair with Brick Oven Roasted Chicken?"]],
   ['Menu availability',['Is Eagle Rare 10 Year limited?','Is W.L. Weller Special Reserve in stock?','Which whiskeys have limited availability?','Menu while supplies last']],
   ['Two-drink study',['Study finish of Monkey Shoulder and The Glenlivet 12 Year','Study original glass and garnish for The Big Lebowski and Turbo Lover Espresso Martini',"Study pairings for Monkey Shoulder and Maker's Mark with Brick Oven Roasted Chicken",'Study prices of Bellini and Aperol Spritz','Study proof of Bernheim Original Wheat Whiskey and Mellow Corn']],
-  ['Short names & dishes',['Which has higher proof Weller or Bernheim?','How much is Watermelon?','Does Meiomi Pinot Noir go with oysters?','Which beers under $8 pair with oysters?','Do both Black Magic and Turbo Lover list rosemary syrup?','What is Peach?','Compare pairings for Monkey and Weller with Brick Oven Roasted Chicken','Does Meiomi go with oysters?']]
+  ['Short names & dishes',['Which has higher proof Weller or Bernheim?','How much is Watermelon?','Does Meiomi Pinot Noir go with oysters?','Which beers under $8 pair with oysters?','Do both Black Magic and Turbo Lover list rosemary syrup?','What is Peach?','Compare pairings for Monkey and Weller with Brick Oven Roasted Chicken','Does Meiomi go with oysters?','Which wines pair with oysters and roasted chicken?','Which beers under $8 pair with roasted chicken and Frenchmen Fried Oysters?']]
 ]);
 const SEARCH_QUESTION_GROUPS=Object.freeze([
   {label:'Menu and dishes',questions:["What are today's specials?","What's in Crabcake Benedict?",'How much is Gumbo Ya Ya?','Is shrimp listed in Gumbo Ya Ya?']},
@@ -84,7 +84,7 @@ function searchQuestionExamplesMarkup(questions){
 function searchQuestionGroupContent(group,index){
   if(index!==2)return searchQuestionExamplesMarkup(group.questions);
   return '<nav class="search-question-topic-nav search-question-subtopic-nav" aria-label="Jump to drink question type">'+DRINK_QUESTION_SUBTOPICS.map(([label],i)=>`<button type="button" class="text-button" data-action="search-question-subtopic" data-subtopic="${i}" aria-controls="searchQuestionSubtopic${i}Title">${escapeHtml(label)}</button>`).join('')+'</nav>'+
-    DRINK_QUESTION_SUBTOPICS.map(([label,questions],i)=>`<section class="search-question-subtopic" aria-labelledby="searchQuestionSubtopic${i}Title"><h4 id="searchQuestionSubtopic${i}Title" tabindex="-1">${escapeHtml(label)}</h4>${label==='Two-drink study'?'<p>Choose a supported tasting stage, original field, reviewed dish, one shared regular price placement, or explicitly sourced ABV / proof. Start the two-card round only when ready; answers stay hidden until Reveal.</p>':label==='Short names & dishes'?'<p>Choose each exact name before the answer. Some pairings choose the dish first, then the drink. Use Choose another name to return. Drink prices and food prices stay separate; pairing suggestions are editorial; wording is not allergen verification.</p>':''}${searchQuestionExamplesMarkup(questions)}</section>`).join('');
+    DRINK_QUESTION_SUBTOPICS.map(([label,questions],i)=>`<section class="search-question-subtopic" aria-labelledby="searchQuestionSubtopic${i}Title"><h4 id="searchQuestionSubtopic${i}Title" tabindex="-1">${escapeHtml(label)}</h4>${label==='Two-drink study'?'<p>Choose a supported tasting stage, original field, reviewed dish, one shared regular price placement, or explicitly sourced ABV / proof. Start the two-card round only when ready; answers stay hidden until Reveal.</p>':label==='Short names & dishes'?'<p>Choose each exact name before the answer. Some pairings choose the dish first, then the drink. Choose two dishes to see shared reviewed pairings. Use Choose another name or the stage return to change a name. Drink prices and food prices stay separate; pairing suggestions are editorial; wording is not allergen verification.</p>':''}${searchQuestionExamplesMarkup(questions)}</section>`).join('');
 }
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
@@ -10230,7 +10230,10 @@ function availableNameChoiceReturn(){
 function renderNameChoiceReturn(){
   const button=document.querySelector('#nameChoiceReturn'),marker=availableNameChoiceReturn();
   if(!marker&&button===document.activeElement)elements.resultCount.focus({preventScroll:true});
-  button.hidden=!marker;button.disabled=!marker;button.textContent=marker?.kind==='comparison-first'?'Change first name ↑':'Choose another name ↑';
+  button.hidden=!marker;button.disabled=!marker;
+  const firstDish=marker?.kind==='food'&&!document.querySelector('#menuPriceNameChoices').hidden;
+  const dishThenDrink=marker?.kind==='food'&&!document.querySelector('#availabilityNameChoices').hidden;
+  button.textContent=marker?.kind==='comparison-first'?'Change first name ↑':firstDish?'Change first dish ↑':dishThenDrink?'Change dish ↑':'Choose another name ↑';
 }
 function renderDrinkQuestion(){
   renderComparisonFirstNameChoices();renderAvailabilityNameChoices();renderMenuPriceNameChoices();renderNameChoiceReturn();

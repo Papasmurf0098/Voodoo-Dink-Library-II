@@ -56,6 +56,8 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1158:** 2,291 tests per zone; 442 exact paths; proof scope and mixed choices visible at doubled text. [PR299](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/299).
 
+**Candidate 1174:** Change first dish/Change dish makes the intermediate return clearer; two examples and QA scenarios.
+
 **Candidate 1173:** Choose two exact dishes for shared pairing suggestions, keeping the original category or budget.
 
 **Candidate 1172:** Existing guide and responsive QA now include four more exact short-name service flows.
