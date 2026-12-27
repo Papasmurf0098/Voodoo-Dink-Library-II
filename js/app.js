@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1200;
+const APP_REVISION = 1201;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -5525,10 +5525,10 @@ function renderSeparateTableOptions(primary,second,hasShared){
   const searchLabel=query?matchCount+' matching of '+fullCount+' separate options · name only.':fullCount+' separate options · names only; library filters stay active.';
   if(searchCount.textContent!==searchLabel)searchCount.textContent=searchLabel;
   const text=selection.legacy?'There is no reviewed menu-listed non-alcoholic suggestion for both dishes. This is an evidence gap, not a claim that a shared pairing is impossible. These are separate editorial suggestions; confirm the current recipe and service.':
-    'No shared reviewed '+selection.label+' pairing in this selection. This is an evidence gap, not a claim that a shared pairing is impossible. Separate editorial menu-listed suggestions; confirm current recipe and service.'+
-    (selection.budget?' Price: '+state.query+' · recorded regular placements only; confirm price and unit.':'')+
+    'No shared reviewed '+selection.label+' pairing in this selection. Evidence gap, not proof none works. Separate editorial menu-listed options; confirm recipe and service.'+
+    (selection.budget?' '+state.query+' · recorded regular placements only; confirm price and unit.':'')+
     (state.menuSection?' Menu section: '+BEVERAGE_MENU_SECTIONS[state.menuSection]+'.':'')+
-    (groups.some(rows=>rows.length>SEPARATE_TABLE_PREVIEW)?' Show more alphabetically without changing filters; Swap dishes to browse the full library selection.':'');
+    (groups.some(rows=>rows.length>SEPARATE_TABLE_PREVIEW)?' More alphabetically; filters stay. Swap dishes to browse the full selection.':'');
   if(scope.textContent!==text)scope.textContent=text;
   const priceMarkup=entry=>separateTableRegularLabels(entry,selection,{includeDate:true}).map(label=>'<small class="table-separate-price">'+escapeHtml(label)+'</small>').join('');
   const moreMarkup=(dish,index)=>{
