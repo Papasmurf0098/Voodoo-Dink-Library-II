@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 971;
+const APP_REVISION = 972;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -1381,10 +1381,14 @@ function handleClick(event) {
   }
   if(action==='open-pairing-question'){
     const target=pairingQuestionProspect(),button=document.querySelector('#pairingQuestionJump');
-    if(!target||actionTarget!==button||button.hidden||button.disabled||button.closest('[hidden],[inert]')||button.dataset.dish!==target.dish.id||button.dataset.count!==String(target.count))return;
+    if(!target||actionTarget!==button||button.hidden||button.disabled||button.closest('[hidden],[inert]')||button.dataset.dish!==target.dish.id||button.dataset.second!==(target.second?.id||'')||button.dataset.count!==String(target.count)||target.blocked)return;
     checkpointCollectionPosition();cancelSearch();const originRoute=location.pathname+location.search;
     selectedDishPriceContext=null;selectedGenericDayFoodContext=null;state.query='';state.dish=target.dish.id;state.dishLegacy='';state.pendingDish='';state.visible=PAGE_STEP;state.scrollY=0;
-    const targetRoute=routeUrl(location.pathname,state);syncUrl({push:true,depth:0,pairingQuestionReturn:{originRoute,targetRoute,dish:target.dish.id}});renderAll();focusSearchResults();return;
+    if(target.second)tablePairing={primary:target.dish.id,second:target.second.id,open:true,visible:TABLE_PAIRING_STEP,query:''};
+    const targetRoute=routeUrl(location.pathname,state);syncUrl({push:true,depth:0,pairingQuestionReturn:{originRoute,targetRoute,dish:target.dish.id,...(target.second?{second:target.second.id}:{})}});renderAll();
+    if(target.second&&!document.querySelector('#tablePairing').hidden){
+      const result=document.querySelector(target.count?'#tablePairingResultsTitle':'#tablePairingSelect');result.focus({preventScroll:true});result.scrollIntoView?.({block:'start',behavior:'instant'});checkpointCollectionPosition();
+    }else focusSearchResults();return;
   }
   if(action==='return-pairing-question'){
     const marker=availablePairingQuestionReturn(),button=document.querySelector('#pairingQuestionReturn');
@@ -8145,12 +8149,25 @@ function renderDrinkQuestion(){
     if(button.textContent!==label)button.textContent=label;
   }
 }
+function resolveNamedPairingQuestion(query){
+  const words=pairingQuestionSubject(query),one=exactListedDishName(words);
+  if(one)return {dish:one,second:null};
+  const pairs=new Map();
+  for(const match of words.matchAll(/ and /g)){
+    const dish=exactListedDishName(words.slice(0,match.index)),second=exactListedDishName(words.slice(match.index+match[0].length));
+    if(dish&&second&&dish.id!==second.id)pairs.set(dish.id+'|'+second.id,{dish,second});
+  }
+  return pairs.size===1?[...pairs.values()][0]:null;
+}
 function pairingQuestionProspect(){
   if(!programReferenceChooserAllowed()||state.foodUnavailable)return null;
-  const dish=exactListedDishName(pairingQuestionSubject(state.query));
-  if(!dish)return null;
-  const count=filterCatalog(state.entries,{...state,query:'',dish:dish.id,dishLegacy:''}).length;
-  return {dish,count};
+  const pair=resolveNamedPairingQuestion(state.query);
+  if(!pair)return null;
+  const {dish,second}=pair;
+  const available=filterCatalog(state.entries,{...state,query:'',dish:dish.id,dishLegacy:''});
+  const count=second?available.filter(entry=>hasExactTablePairing(entry,dish.id,second.id)).length:available.length;
+  const blocked=Boolean(second&&!facets.dishCounts.get(dish.id));
+  return {dish,second,count,blocked};
 }
 function validPairingQuestionReturn(marker,targetRoute){
   if(!marker||typeof marker.originRoute!=='string'||marker.originRoute.length>4000||marker.targetRoute!==targetRoute||state.selectedId||state.scope!=='all'||state.trainingOnly||state.ingredientsOnly||state.tastingOnly||state.query!==''||(state.dish||state.pendingDish)!==marker.dish)return null;
@@ -8164,7 +8181,8 @@ function validPairingQuestionReturn(marker,targetRoute){
       if(state.pendingDish!==marker.dish||!pairingQuestionSubject(query)||routeUrl(location.pathname,{...state,dish:origin.searchParams.get('dish')||'',dishLegacy:'',query})!==marker.originRoute)return null;
     }else{
       const oldDish=resolveDishRoute(origin.searchParams.get('dish'),state.food);
-      if(exactListedDishName(pairingQuestionSubject(query))?.id!==marker.dish||routeUrl(location.pathname,{...state,...oldDish,query})!==marker.originRoute)return null;
+      const pair=resolveNamedPairingQuestion(query);
+      if(pair?.dish.id!==marker.dish||(pair?.second?.id||'')!==(marker.second||'')||routeUrl(location.pathname,{...state,...oldDish,query})!==marker.originRoute)return null;
     }
   }catch{return null;}
   return marker;
@@ -8177,11 +8195,11 @@ function availablePairingQuestionReturn(){
 function renderPairingQuestion(){
   const button=document.querySelector('#pairingQuestionJump'),back=document.querySelector('#pairingQuestionReturn'),target=pairingQuestionProspect(),marker=availablePairingQuestionReturn();
   if((!target&&button===document.activeElement)||(!marker&&back===document.activeElement))elements.resultCount.focus({preventScroll:true});
-  button.hidden=!target;button.disabled=!target;button.dataset.dish=target?.dish.id||'';button.dataset.count=target?String(target.count):'';
+  button.hidden=!target;button.disabled=!target||target.blocked;button.dataset.dish=target?.dish.id||'';button.dataset.second=target?.second?.id||'';button.dataset.count=target?String(target.count):'';
   back.hidden=!marker;back.disabled=!marker;
   if(target){
     const prior=state.dish&&state.dish!==target.dish.id?state.food.find(row=>row.id===state.dish):null;
-    const label='Show '+target.count+' reviewed pairing'+(target.count===1?'':'s')+' for '+target.dish.name+(prior?' · replace '+prior.name:'')+' · keep drink filters';
+    const label=target.blocked?'No shared reviewed pairings · '+target.dish.name+' has no reviewed suggestions':('Show '+target.count+(target.second?' shared':'')+' reviewed pairing'+(target.count===1?'':'s')+' for '+target.dish.name+(target.second?' and '+target.second.name:'')+(prior?' · replace '+prior.name:'')+' · keep drink filters');
     if(button.textContent!==label)button.textContent=label;
   }
 }
@@ -8579,7 +8597,8 @@ function emptyState(counts,strengthCounts=new Map(),tastingCounts=new Map(),dish
     return `<div class="empty-state"><span>${icon('bookmark')}</span><h2>No available label checks</h2><p>${hint}Other Saved and unavailable references remain unchanged.</p><button class="button" data-action="remove-filter" data-filter="savedGroup">${recovery}</button></div>`;
   }
   if(drinkQuestionProspect())return '<div class="empty-state service-query-empty"><p>The question names a recorded profile reference. Open its scoped source above; drink filters stay unchanged.</p></div>';
-  if(pairingQuestionProspect())return '<div class="empty-state service-query-empty"><p>The question names an exact listed dish. Use the reviewed-pairing action above; your selection stays unchanged until you choose it.</p></div>';
+  const questionPair=pairingQuestionProspect();
+  if(questionPair)return questionPair.blocked?'<div class="empty-state service-query-empty"><p>No reviewed suggestions are documented for the first named dish; shared pairing cannot be established. This is an evidence gap, not an unsuitable pairing.</p></div>':'<div class="empty-state service-query-empty"><p>The question names exact listed '+(questionPair.second?'dishes':'dish')+'. Use the reviewed-pairing action above; your selection stays unchanged until you choose it.</p></div>';
   const selectedDish=state.food.find(dish=>dish.id===state.dish);
   if(selectedDish && !(facets.dishCounts.get(selectedDish.id)||0)){
     const withoutDishCount=!state.pendingDish&&!state.foodUnavailable?dishCounts.get('')||0:0;

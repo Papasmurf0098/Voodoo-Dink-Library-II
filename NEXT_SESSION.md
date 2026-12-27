@@ -17,6 +17,10 @@ Earlier 959,954,947 and 939 actual verification is retained in the [965 recovery
 
 ## Resume the current batch
 
+## Candidate 972 — exact two-dish pairing question opens the existing shared table
+
+Exact two distinct dishes only. Raw Oysters + Gumbo Ya Ya in Wine → one shared reviewed Santa Margherita profile, zero stays zero, first dish without evidence gives honest gap. Explicit selection and exact Back retain old primary/second, query and filters; no shared URL second or inference. RED2→GREEN2, final table and archive guards 33/33 each zone. No data change.
+
 ## Candidate 971 — preserve exact verified 965 development archive
 
 Five source documents from actual published main965, 46310 bytes, prior recovery links and candidate headings retained, unchanged <50k active memory guard. No catalog or runtime behavior change.

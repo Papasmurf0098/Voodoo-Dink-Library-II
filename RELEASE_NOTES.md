@@ -20,6 +20,8 @@
 
 **Verified revision 965 ([PR264](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/264)):** 1,745/1,745 both CI zones, 213 exact public files; real desktop narrow simulation validated named question workflows. [Detailed handoff](NEXT_SESSION.md).
 
+**Candidate 972:** Exact two-dish questions open the reviewed shared-pairing table, keeping original selection recoverable.
+
 **Candidate 971:** Archive actual verified 965 documentation and retain recovery history.
 
 **Candidate 970:** One collapsed example guide makes exact questions discoverable without opening a profile or changing filters.
