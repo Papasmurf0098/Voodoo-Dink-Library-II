@@ -2,6 +2,7 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
+| 849 candidate | Six exact Irish product evidence references, 93→99/188 matched,89 recorded-only. Four ABV-only, two explicit ABV/proof. Synthetic Redbreast 12/15 comparison checks each separate source; final21/21 per timezone. |
 | 848 candidate | Seven individually retrieved exact ABV-only Japanese product references; 86→93/188 matched,95 recorded-only. Prior catalog/food untouched; final19/19 each timezone. |
 | 847 candidate | Four synthetic comparison pairs verify matched, recorded-only, conflict, label-check and nonnumeric cases; proof displayed only when recorded; direct source link replaces profile detour. CSS target44px, physical test unverified; affected78/78 per timezone. |
 | 846 candidate | Eight named product proof checks: seven proof-only with explicit unchanged catalog ABV, one both; 78→86/188 source-backed,102 catalog-only. Exact new source scope in study and profile; final31/31 each zone. |

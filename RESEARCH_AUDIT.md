@@ -888,3 +888,19 @@ These source-number checks are separate from the earlier flavor review and do no
 | suntory-toki | [Suntory U.S. launch release](https://www.suntoryglobalspirits.com/news/house-suntory-whisky-announces-introduction-suntory-whisky-toki) — 43% ABV | 2016 U.S. standard 750 mL reference, not Toki Black. |
 
 All seven numbers exactly match existing catalog; no canonical data, tasting notes, pairing, venue label or source history changes. Source-matched strength roster 86→93 of 188; 95 recorded-only. Hibiki 17 remains unsupported in this batch.
+
+
+### Revision 849 — six separately identified Irish whisky strength references (checked 2026-12-27)
+
+The exact named product strengths match the existing catalog. No new nutrition, tasting, portion, venue or bottle claim. Proof is independently printed only for Redbreast 12 and 15; the other four proof values are retained catalog context.
+
+| Catalog ID | Exact named source | Scope |
+|---|---|---|
+| jameson-black-barrel | [Jameson regional /uk-ua product information](https://www.jamesonwhiskey.com/uk-ua/nutritional-information/) — 40% ABV | The separate Black Barrel heading; standard, not cask strength. |
+| jameson-caskmates-ipa-edition | [Jameson regional /uk-ua product information](https://www.jamesonwhiskey.com/uk-ua/nutritional-information/) — 40% ABV | The named IPA Edition heading; no beer claim. |
+| jameson-caskmates-stout-edition | [Jameson regional /uk-ua product information](https://www.jamesonwhiskey.com/uk-ua/nutritional-information/) — 40% ABV | The named Stout Edition heading, not IPA. |
+| redbreast-12-year | [Redbreast U.S. standard 12 year](https://www.redbreastwhiskey.com/en-us/whiskey-collections/redbreast-12-year-old/) — 40% ABV and 80 proof | Named standard 12, excludes separately listed cask strength. |
+| redbreast-15-year | [Redbreast U.S. 15 year](https://www.redbreastwhiskey.com/en-us/whiskey-collections/redbreast-15-year-old/) — 46% ABV and 92 proof | Named 15, not another age. |
+| green-spot | [Pernod Ricard Austria 2025 catalog, printed p27](https://www.pernod-ricard.com/sites/default/files/2026-01/PRA_Produktbroschuere-2025_205x290_DNA9068_v11.pdf#page=14) — 40% ABV | Standard 70 cL listed Green Spot product; no Yellow Spot or wine-cask claim. |
+
+No source added for Tullamore D.E.W. from search excerpt because direct product page retrieval failed; no Yellow Spot strength source verified this batch.

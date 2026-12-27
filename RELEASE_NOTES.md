@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 849:** Six named Irish strength references: standard Jameson Black Barrel, IPA and Stout (40% each, regional product-information rows); U.S. Redbreast 12 and 15 (40%/80 and 46%/92); standard Green Spot (40%, 2025 Austria brochure). Four are ABV-only, two both proof/ABV. 93→99/188 source-matched and89 recorded-only. Comparison now opens exact Redbreast source links for each side; existing catalog unchanged.
+
 **Candidate 848:** Seven named Japanese whisky strength sources: Coffey Grain, Yoichi, Miyagikyo, Taketsuru, Hakushu 12, Hibiki 21 and standard Toki. ABV-only scope, including 2023 award/2016 launch/explicit named market fields; recorded proof remains unchanged. 86→93/188 source-backed,95 recorded-only. No venue or tasting claims added.
 
 **Candidate 847:** Comparison strength row retains exact recorded ABV and now includes recorded proof when present. Each numeric reference distinguishes matching source, recorded-only, differing evidence or a needed label check; an eligible matched side has one explicitly scoped source link (proof-only or ABV-only when applicable). No inferred proof, no venue or serving claim, no new panel; existing comparisons and source disclosures retained.
