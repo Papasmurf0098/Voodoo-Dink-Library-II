@@ -10,8 +10,8 @@ test('collapsed search examples are discoverable, explicit selection submits onl
  }finally{ui.close();}
 });
 test('examples are absent from private and constrained corpora and cannot be activated when closed or stale',async()=>{
- for(const route of ['?scope=favorites','?training=1','?ingredients=1','?tasting=1']){const ui=await mount(route);try{const help=ui.$('#searchQuestionHelp');assert.equal(help.hidden,true);help.querySelector('button').click();assert.equal(ui.$('#searchInput').value,'');}finally{ui.close();}}
- const ui=await mount();try{const help=ui.$('#searchQuestionHelp'),b=help.querySelector('button');b.click();assert.equal(ui.$('#searchInput').value,'');ui.click('#searchQuestionHelp summary');b.dataset.example='999';b.click();assert.equal(ui.$('#searchInput').value,'');}finally{ui.close();}
+ for(const route of ['?scope=favorites','?training=1','?ingredients=1','?tasting=1']){const ui=await mount(route);try{const help=ui.$('#searchQuestionHelp');assert.equal(help.hidden,true);help.querySelector('[data-action="search-question-example"]').click();assert.equal(ui.$('#searchInput').value,'');}finally{ui.close();}}
+ const ui=await mount();try{const help=ui.$('#searchQuestionHelp'),b=help.querySelector('[data-action="search-question-example"]');b.click();assert.equal(ui.$('#searchInput').value,'');ui.click('#searchQuestionHelp summary');b.dataset.example='999';b.click();assert.equal(ui.$('#searchInput').value,'');}finally{ui.close();}
 });
 test('example disclosure uses wrap-safe 44px minimum controls in authored CSS',()=>{
  const css=readFileSync(new URL('styles.css',root),'utf8');assert.match(css,/\.search-question-help[^{}]*\{[^}]*max-width:\s*100%/);assert.match(css,/\.search-question-help (?:summary|button)[^{}]*\{[^}]*min-height:\s*44px[^}]*overflow-wrap:\s*anywhere/);
