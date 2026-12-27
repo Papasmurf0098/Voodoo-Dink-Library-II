@@ -18,17 +18,21 @@
 
 **Verified revision 959 ([PR263](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/263)):** 1,726/1,726 both CI zones and local UTC, 207 exact files; actual narrow-source and pairing checks passed. [Detailed handoff](NEXT_SESSION.md).
 
-**Candidate 965:** Archive actual verified 959 development documentation without losing recovery history.
+**Verified revision 965 ([PR264](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/264)):** 1,745/1,745 both CI zones, 213 exact public files; real desktop narrow simulation validated named question workflows. [Detailed handoff](NEXT_SESSION.md).
 
-**Candidate 964:** Known drinks no longer show unrelated food-loading notices.
+**Candidate 971:** Archive actual verified 965 documentation and retain recovery history.
 
-**Candidate 963:** Exact tasting questions open the scoped reference or expectation.
+**Candidate 970:** One collapsed example guide makes exact questions discoverable without opening a profile or changing filters.
 
-**Candidate 962:** Exact named drink ingredient and original training build questions land on the separate documented sources, preserving the previous search.
+**Candidate 969:** Exact named comparisons open the existing side-by-side profile reference with original search and filters retained.
 
-**Candidate 961:** Exact dish component questions open recorded local menu details without changing the active drink or pairing selection.
+**Candidate 968:** Exact dish price questions display all recorded regular service and portion rates without changing the selected pairing dish.
 
-**Candidate 960:** Exact named dish pairing questions offer a counted direct selection, preserving drink filters and restoring the previous question and dish.
+**Candidate 967:** Exact named drink prices show only verified regular placements and units, or an explicit unknown.
+
+**Candidate 966:** Exact named strength questions present existing reference and recipe/vintage qualifiers, never inferred ABV.
+
+**Published candidates 960–965:** Full exact details in [965 release archive](RELEASE_NOTES_HISTORY_through-965.md).
 
 **Published candidates 940–959:** Full exact notes are preserved in the [959 release archive](RELEASE_NOTES_HISTORY_through-959.md).
 
@@ -93,3 +97,5 @@ Exact verified documentation through 947: [Through 947](RELEASE_NOTES_HISTORY_th
 Exact verified documentation through 954: [Through 954](RELEASE_NOTES_HISTORY_through-954.md). [Manifest](audits/docs-archive-through-954.json).
 
 Exact verified documentation through 959: [Through 959](RELEASE_NOTES_HISTORY_through-959.md). [Manifest](audits/docs-archive-through-959.json).
+
+Exact verified documentation through 965: [Through 965](RELEASE_NOTES_HISTORY_through-965.md). [Manifest](audits/docs-archive-through-965.json).

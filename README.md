@@ -4,7 +4,7 @@
 
 ## Current release
 
-Verified revision 939 ([PR260](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/260)): CI NY22 and UTC24 each 1,676/1,676, exact local UTC also passed; Pages all three jobs passed, 189/189 exact public paths. Actual desktop320×568/root32 selected dish note→exact menu→same note and positive food-query pairing expansion 1→2, zero measured layout issues/effective short targets. [Recovery handoff](NEXT_SESSION.md). Physical iPhone/VoiceOver/installed-disconnect unverified.
+Verified revision 965 ([PR264](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/264)): 1,745 tests passed in each CI zone; 213 exact published files; desktop CSS320×568/root32 five named source/pairing views had no measured issues or undersized controls. [Recovery handoff](NEXT_SESSION.md). Physical iPhone/VoiceOver/installed-disconnect unverified.
 
 ## Quick guide
 
@@ -78,3 +78,5 @@ Exact verified documentation through 947: [README.md](README_HISTORY_through-947
 Exact verified documentation through 954: [README.md](README_HISTORY_through-954.md) · [NEXT_SESSION.md](NEXT_SESSION_HISTORY_through-954.md) · [BACKLOG.md](BACKLOG_HISTORY_through-954.md) · [METRICS.md](METRICS_HISTORY_through-954.md) · [RELEASE_NOTES.md](RELEASE_NOTES_HISTORY_through-954.md). [Manifest](audits/docs-archive-through-954.json).
 
 Exact verified documentation through 959: [README.md](README_HISTORY_through-959.md) · [NEXT_SESSION.md](NEXT_SESSION_HISTORY_through-959.md) · [BACKLOG.md](BACKLOG_HISTORY_through-959.md) · [METRICS.md](METRICS_HISTORY_through-959.md) · [RELEASE_NOTES.md](RELEASE_NOTES_HISTORY_through-959.md). [Manifest](audits/docs-archive-through-959.json).
+
+Exact verified documentation through 965: [README.md](README_HISTORY_through-965.md) · [NEXT_SESSION.md](NEXT_SESSION_HISTORY_through-965.md) · [BACKLOG.md](BACKLOG_HISTORY_through-965.md) · [METRICS.md](METRICS_HISTORY_through-965.md) · [RELEASE_NOTES.md](RELEASE_NOTES_HISTORY_through-965.md). [Manifest](audits/docs-archive-through-965.json).
