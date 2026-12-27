@@ -613,6 +613,9 @@ body { background-color: var(--obsidian); }
 .compare-table-dish h5 { color: var(--green); font-size: .875rem; margin: 0 0 .25rem; overflow-wrap: anywhere; }
 .compare-row h4 { color: var(--green); font-size: .75rem; margin: 0 0 5px; }
 .compare-row p { color: var(--ink); font-size: .875rem; line-height: 1.45; margin: 0; min-width: 0; overflow-wrap: anywhere; }
+#compareStrengthReference .compare-columns > div { min-width: 0; }
+#compareStrengthReference .compare-strength-status, #compareStrengthReference .compare-strength-caveat { color: var(--muted); margin-top: .35rem; font-size: .8rem; }
+#compareStrengthReference .training-source-link { max-width: 100%; white-space: normal; overflow-wrap: anywhere; min-height: 44px; }
 #compareMenuPriceReference { padding: 9px 0; border-bottom: 1px solid var(--line); min-width: 0; overflow-wrap: anywhere; }
 #compareMenuPriceHeading { color: var(--green); font-size: .875rem; margin: 0 0 7px; }
 #compareMenuPriceReference .compare-columns > div { min-width: 0; }

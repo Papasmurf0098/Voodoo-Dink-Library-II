@@ -2,7 +2,8 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
-| 846 candidate | Eight named product proof checks: seven proof-only with explicit unchanged catalog ABV, one both; 78→86/188 source-backed,102 catalog-only. Exact new source scope in study and profile. |
+| 847 candidate | Four synthetic comparison pairs verify matched, recorded-only, conflict, label-check and nonnumeric cases; proof displayed only when recorded; direct source link replaces profile detour. CSS target44px, physical test unverified; affected78/78 per timezone. |
+| 846 candidate | Eight named product proof checks: seven proof-only with explicit unchanged catalog ABV, one both; 78→86/188 source-backed,102 catalog-only. Exact new source scope in study and profile; final31/31 each zone. |
 | 845 candidate | One direct action to exact strength source, one exact return. Positive synthetic old-source Abita and separate Weller; negative on conflict, unresolved and recorded-only. 44px declared target, physical test unverified; broad123/123 each zone. |
 | 844 candidate | New matched-source facet78 (Beer7), unchanged numeric reference223, exact107 proof intersection3; same source/eligibility contract and prospective counts, no Saved mutation, ordinary practice already entirely source-matched. Final109/109 per zone. |
 | 843 candidate | Eight direct producer strength references; 70→78/188 eligible source-matched,110 catalog-only. Same exact names and numeric guards; final26/26 each timezone. |

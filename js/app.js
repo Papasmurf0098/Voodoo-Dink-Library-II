@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 846;
+const APP_REVISION = 847;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -6200,6 +6200,32 @@ function refreshComparisonDish(output) {
   updateCompareDishControl(output,left,right);
 }
 
+// Preserve the exact existing strength display. Only numeric product
+// references receive an evidence status; recipe/vintage/other scopes retain
+// their original text. A linked source is never presented as venue evidence.
+function comparisonStrengthMarkup(entries,strength){
+  const numeric=entries.some(entry=>strengthScope(entry.strength)==='reference');
+  const cells=entries.map(entry=>{
+    const value=`<p><span class="comparison-sr">${escapeHtml(entry.name)}: </span>${escapeHtml(strength(entry))}</p>`;
+    if(strengthScope(entry.strength)!=='reference')return `<div>${value}</div>`;
+    const evidence=referenceStrengthEvidence(entry);
+    let status='recorded-only',label='Recorded reference · no confirmed numeric match',link='';
+    if(recordedStrengthConflict(entry)||evidence.conflicting){
+      status='conflict';label='Strength sources differ · check label';
+    }else if(needsLabelCheck(entry)){
+      status='label-check';label='Label check needed';
+    }else if(sourceMatchedStrength(entry)){
+      status='matched';
+      const source=evidence.matching[0];
+      label=source.numericScope==='proof-only'?'Proof explicitly sourced · ABV recorded':
+        source.numericScope==='abv-only'?(Number.isFinite(entry.strength.proof)?'ABV explicitly sourced · proof recorded':'ABV explicitly sourced'):'Matching numeric source';
+      link=`<a class="training-source-link" href="${escapeAttribute(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer" aria-label="Read matching strength source for ${escapeAttribute(entry.name)} (opens in new tab)">Strength source ↗</a>`;
+    }
+    return `<div data-strength-evidence="${status}">${value}<p class="compare-strength-status">${escapeHtml(label)}</p>${link}</div>`;
+  }).join('');
+  return `<div class="compare-row" id="compareStrengthReference"><h4>Strength reference</h4><div class="compare-columns">${cells}</div>${numeric?'<p class="compare-strength-caveat">Product references, not verified venue strength or serving size.</p>':''}</div>`;
+}
+
 // Keep material verification alongside the compared reference strengths.
 // Only flagged profiles appear; each retains its own latest review and
 // primary source links without substituting the separate sample notes.
@@ -6240,13 +6266,12 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen,confirmatio
   const list = values => values?.length ? values.join(' · ') : 'Not documented';
   const contexts=new Map([left,right].map(entry=>[entry.id,tastingEvidenceContext(entry)]));
   const sensory=(entry,value)=>contexts.get(entry.id)?.kind==='context' && value!=='Not documented'?'Recorded context only: '+value:value;
-  const strength = entry => [formatStrength(entry.strength) || 'Not published', entry.strength?.note].filter(Boolean).join(' — ');
+  const strength = entry => [[formatStrength(entry.strength) || 'Not published',strengthScope(entry.strength)==='reference'&&Number.isFinite(entry.strength.proof)?entry.strength.proofDisplay||entry.strength.proof+' proof':''].filter(Boolean).join(' · '), entry.strength?.note].filter(Boolean).join(' — ');
   const tastingRows = [
     ['Palate', entry => sensory(entry,list(entry.tasting?.flavor))],
     ['Aroma', entry => sensory(entry,list(entry.tasting?.aroma))],
     ['Body', entry => sensory(entry,entry.tasting?.body || 'Not documented')],
     ['Finish', entry => sensory(entry,entry.tasting?.finish || 'Not documented')],
-    ['Strength reference', strength],
   ];
   const serviceRows = [
     ['Evidence and availability', entry => [entry.research?.profileLevel, entry.research?.ambiguityStatus, entry.menu?.status === 'listed' ? (entry.menu.seasonal ? 'Seasonal listing checked ' + (entry.menu.checkedAt || 'unknown date') + '; current availability not confirmed.' : 'Menu listed; actual venue availability not confirmed.') : 'Historical reference; not found on retrieved menu.'].filter(Boolean).join(' — ')],
@@ -6263,6 +6288,7 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen,confirmatio
     <div class="compare-columns compare-name-row"><div><strong>${escapeHtml(left.name)}</strong>${tastingEvidenceScopeMarkup(contexts.get(left.id))}</div><div><strong>${escapeHtml(right.name)}</strong>${tastingEvidenceScopeMarkup(contexts.get(right.id))}<button type="button" class="text-button compare-open-profile" data-action="compare-open-profile" data-profile-id="${escapeAttribute(right.id)}" aria-label="Open ${escapeAttribute(right.name)} profile">Open profile ↗</button></div></div>
     ${comparisonSharedPalateMarkup([left,right],contexts)}
     ${tastingRows.map(row=>comparisonRowMarkup(row,[left,right])).join('')}
+    ${comparisonStrengthMarkup([left,right],strength)}
     ${comparisonConfirmationMarkup([left,right])}
     ${priceMarkup}
     ${comparisonIndependentTastingMarkup([left,right])}
