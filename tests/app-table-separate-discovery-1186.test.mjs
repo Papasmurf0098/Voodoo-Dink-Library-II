@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {mount,until} from './app-fixture.mjs';
+const panel='#tablePairingSeparateNonalcoholic',summary=panel+' summary',route=q=>'?q='+encodeURIComponent(q);
+test('explicit zero-shared result lands on the collapsed scoped alternatives immediately after count, before clearing filters',async()=>{
+ const u=await mount(route('Which beers under $8 pair with Brick Oven Roasted Chicken and Frenchmen Fried Oysters?'));try{u.click('#pairingQuestionJump');await until(()=>u.$('#tablePairing').open);const s=u.$(summary);assert.equal(u.win.document.activeElement,s);assert.equal(u.$(panel).open,false);assert.equal(u.$(panel).previousElementSibling.id,'tablePairingCount');assert.ok(s.getAttribute('aria-describedby').split(' ').includes('tablePairingCount'));assert.equal(u.$('#tablePairingResults').hidden,true);assert.match(s.textContent,/Separate Beer options \(1 \+ 2\)/);assert.match(u.$('#searchInput').value,/under \$8/);s.click();assert.equal(u.$(panel).open,true);assert.equal(u.$('#tableSeparateOptions').querySelectorAll('[data-separate-drink]').length,3);}finally{u.close();}
+});
+test('named shared result and complete evidence gap with no separate options retain their existing focus targets',async()=>{
+ for(const [q,expected] of [['Which wines pair with Raw Oysters and Jumbo Lump Crab Cake?','tablePairingResultsTitle'],['Which beers pair with Raw Oysters and Oysters Rockefeller?','tablePairingSelect']]){const u=await mount(route(q));try{u.click('#pairingQuestionJump');await until(()=>u.$('#tablePairing').open);assert.equal(u.win.document.activeElement.id,expected);assert.equal(u.$(panel).hidden,true);}finally{u.close();}}
+});

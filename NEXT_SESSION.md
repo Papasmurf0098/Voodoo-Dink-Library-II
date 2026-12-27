@@ -40,58 +40,36 @@ a17d8939de3f2f86baf4f19217e3a79a14e74395
 [Archive links](README.md) · [Verified source provenance index](audits/docs-archive-index.json). Legacy anchors remain; later releases use manifest digests.
 [1056 archive](NEXT_SESSION_HISTORY_through-1056.md), [1051 archive](NEXT_SESSION_HISTORY_through-1051.md), [1046 archive](NEXT_SESSION_HISTORY_through-1046.md).
 
-## Resume the current batch
-Verified 1061: 2,001 per zone, 332 paths; [full recovery](NEXT_SESSION_HISTORY_through-1061.md).
-Verified 1066: 2,011 tests per zone, 338 paths; [full recovery](NEXT_SESSION_HISTORY_through-1066.md).
-Verified 1071: [full recovery](NEXT_SESSION_HISTORY_through-1071.md).
-Verified 1076: [full recovery](NEXT_SESSION_HISTORY_through-1076.md).
-Verified 1082: [full recovery](NEXT_SESSION_HISTORY_through-1082.md).
-Verified 1087: [full recovery](NEXT_SESSION_HISTORY_through-1087.md).
-Verified 1092: [full recovery](NEXT_SESSION_HISTORY_through-1092.md).
+## Verified recovery through 1175
+[1061](NEXT_SESSION_HISTORY_through-1061.md) · [1066](NEXT_SESSION_HISTORY_through-1066.md) · [1071](NEXT_SESSION_HISTORY_through-1071.md) · [1076](NEXT_SESSION_HISTORY_through-1076.md) · [1082](NEXT_SESSION_HISTORY_through-1082.md) · [1087](NEXT_SESSION_HISTORY_through-1087.md) · [1092](NEXT_SESSION_HISTORY_through-1092.md) · [1097](NEXT_SESSION_HISTORY_through-1097.md) · [1102](NEXT_SESSION_HISTORY_through-1102.md) · [1107](NEXT_SESSION_HISTORY_through-1107.md) · [1112](NEXT_SESSION_HISTORY_through-1112.md) · [1117](NEXT_SESSION_HISTORY_through-1117.md) · [1122](NEXT_SESSION_HISTORY_through-1122.md) · [1127](NEXT_SESSION_HISTORY_through-1127.md) · [1133](NEXT_SESSION_HISTORY_through-1133.md) · [1138](NEXT_SESSION_HISTORY_through-1138.md) · [1146](NEXT_SESSION_HISTORY_through-1146.md) · [1158](NEXT_SESSION_HISTORY_through-1158.md) · [1166](NEXT_SESSION_HISTORY_through-1166.md) · [1175](NEXT_SESSION_HISTORY_through-1175.md)
+224954e3f5ad80df0694690a17e4d9394438c23b 353df16a840f5bcaed8b037f5ef8632f9ebd0640 0ec962274db03360d3d19f6c4d2ce58d5befe7b4 3b223a666778f379eedc8f11abe0d98b3d7b25e7 5c16b0d3efc62970db29c1db7539843d1377716d
 
-## Earlier verified releases
+## Verified 1183 (PR302)
+Main 02914ac421c8b3685f17133a24cdde5cbd43f278; 2,366/zone,460 paths; exact comparison QA. [Exact archive](NEXT_SESSION_HISTORY_through-1183.md).
 
-- 1097: 2,083 per zone, 374 paths; [recovery](NEXT_SESSION_HISTORY_through-1097.md).
-- 1102: 2,096 per zone, 380 paths; [recovery](NEXT_SESSION_HISTORY_through-1102.md).
-- 1107: 2,110 per zone, 386 paths; [recovery](NEXT_SESSION_HISTORY_through-1107.md).
-- 1112: 2,137 per zone, 393 paths; [recovery](NEXT_SESSION_HISTORY_through-1112.md).
+## Candidate 1194 — separate discovery guide + verified 1183 archive. [Manifest](audits/docs-archive-through-1183.json).
 
-Verified [1117](NEXT_SESSION_HISTORY_through-1117.md) · [1122](NEXT_SESSION_HISTORY_through-1122.md).
+## Candidate 1193 — scoped palate preview.
 
-Verified [1127](NEXT_SESSION_HISTORY_through-1127.md): 2,189 tests/zone; 405 paths.
+## Candidate 1192 — v31 layout QA.
 
-Verified [1133 (PR295)](NEXT_SESSION_HISTORY_through-1133.md): 2,212 tests/zone; 411 paths; reversed source recovery.
+## Candidate 1191 — reciprocal budget Return.
 
-## Verified 1138 (PR296)
-224954e3f5ad80df0694690a17e4d9394438c23b; 2,232/zone,417 paths. [Exact archive](NEXT_SESSION_HISTORY_through-1138.md).
+## Candidate 1190 — scoped name search.
 
-## Verified 1146 (PR297)
-353df16a840f5bcaed8b037f5ef8632f9ebd0640; 2,258/zone,424 paths. [Exact archive](NEXT_SESSION_HISTORY_through-1146.md).
+## Candidate 1189 — pagination.
 
-## Verified 1158 (PR299)
-Main 0ec962274db03360d3d19f6c4d2ce58d5befe7b4; 2,291/zone,442 paths; scope QA archived. [Exact archive](NEXT_SESSION_HISTORY_through-1158.md).
+## Candidate 1188 — budget cue/test fix.
 
-## Verified 1166 (PR300)
-Main 3b223a666778f379eedc8f11abe0d98b3d7b25e7; 2,314/zone,448 paths. [Exact archive and QA](NEXT_SESSION_HISTORY_through-1166.md).
+## Candidate 1187 — v30 table QA.
 
-## Verified 1175 (PR301)
-Main 5c16b0d3efc62970db29c1db7539843d1377716d; 2,342 tests/zone,454 paths. Six simulated narrow workflows; close/reopen old QA tabs to activate updated cache, exact revision verified. [Exact archive](NEXT_SESSION_HISTORY_through-1175.md).
+## Candidate 1186 — focus separate result.
 
-## Candidate 1183 — archive verified 1175 and measured QA. [Manifest](audits/docs-archive-through-1175.json).
+## Candidate 1185 — separate scoped previews.
 
-## Candidate 1182 — compact exact wording and dish scope labels; preserve accessibility names and evidence.
+## Candidate 1184 — exact price scope.
 
-## Candidate 1181 — two general Compare guide examples and four fixed v29 public QA routes.
-
-## Candidate 1180 — general short-name Compare with guarded choices.
-
-## Candidate 1179 — ordinary Compare scoped differences.
-
-## Candidate 1178 — diff guide, fixture v28; old indices unchanged.
-
-## Candidate 1177 — reference-only proof/ABV differences.
-
-## Candidate 1176 — same-placement regular price differences.
+Candidate 1183, Candidate 1182, Candidate 1181, Candidate 1180, Candidate 1179, Candidate 1178, Candidate 1177, Candidate 1176 · [verified recovery](NEXT_SESSION_HISTORY_through-1183.md). [Manifest](audits/docs-archive-through-1175.json).
 
 Candidate 1175, Candidate 1174, Candidate 1173, Candidate 1172, Candidate 1171, Candidate 1170, Candidate 1169, Candidate 1168, Candidate 1167 · [verified recovery](NEXT_SESSION_HISTORY_through-1175.md). [Manifest](audits/docs-archive-through-1166.json).
 
