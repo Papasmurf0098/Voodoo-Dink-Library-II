@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1205;
+const APP_REVISION = 1206;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -5562,11 +5562,16 @@ function renderSeparateTableOptions(primary,second,hasShared){
     const focused=document.activeElement,hadFocus=content.contains(focused),oldRow=hadFocus?focused.closest('[data-separate-drink]'):null;
     const oldDish=oldRow?.closest('section[data-separate-dish]')?.dataset.separateDish;
     const oldId=oldRow?.dataset.separateDrink,wasReason=Boolean(focused?.closest('.table-separate-reason'));
+    const fixedFocus=hadFocus&&['tableSeparateDish0','tableSeparateDish1','tableSeparateSecondJump','tableSeparateFirstReturn'].includes(focused.id)?focused.id:'';
+    const moreDish=hadFocus&&focused.matches('[data-action="table-separate-more"]')?focused.dataset.dish:'';
+
     renderedSeparateOptionsMarkup=markup;content.innerHTML=markup;
     for(const node of content.querySelectorAll('details.table-separate-reason'))node.open=openedReasons.has(node.dataset.reasonKey);
     if(hadFocus){
       const row=samePreview&&[...content.querySelectorAll('li[data-separate-drink]')].find(node=>node.dataset.separateDrink===oldId&&node.closest('section[data-separate-dish]')?.dataset.separateDish===oldDish);
-      const target=row?(wasReason?row.querySelector('details summary')||row.querySelector('button'):row.querySelector('button')):summary;
+      const exactFixed=samePreview&&fixedFocus?content.querySelector('#'+fixedFocus):null;
+      const exactMore=samePreview&&moreDish?[...content.querySelectorAll('[data-action="table-separate-more"]')].find(node=>node.dataset.dish===moreDish):null;
+      const target=row?(wasReason?row.querySelector('details summary')||row.querySelector('button'):row.querySelector('button')):exactFixed||exactMore||summary;
       target?.focus({preventScroll:true});
     }
   }
