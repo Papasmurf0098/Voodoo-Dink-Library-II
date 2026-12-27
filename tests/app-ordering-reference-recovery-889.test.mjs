@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mount,until} from './app-fixture.mjs';
-const jump='[data-action="open-menu-ordering-reference"]';
+const jump='.empty-state [data-action="open-menu-ordering-reference"]';
 test('a global kids query with no matching drinks offers a direct reference without clearing the drink selection',async()=>{
  const ui=await mount('?family=Wine&dish=raw-oysters&q=kids%20mac');try{
  assert.match(ui.$(jump).textContent,/Kids Menu/);const url=ui.win.location.href;

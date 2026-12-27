@@ -20,7 +20,7 @@ test('Kids Menu is a grouped reference, not adult dishes, pairing records or inf
 });
 test('Kids reference restores in the same-tab lookup and never populates a real dish pairing or price study',async()=>{
  let ui=await mount('?dish=raw-oysters');let saved;
- try{ui.click('#dishLookup summary');q(ui,'Kids Menu');assert.equal(ui.$('#dishKidsMenu').hidden,false);assert.equal(ui.$('#dishPriceStudyStart').hidden,true);assert.equal(ui.$('#dishDetailsStudyStart').hidden,true);saved=structuredClone(ui.win.history.state);}finally{ui.close();}
+ try{ui.click('#dishLookup summary');q(ui,'Kids Menu');assert.equal(ui.$('#dishKidsMenu').hidden,false);assert.equal(ui.$('#dishPriceStudyStart').hidden,true);assert.equal(ui.$('#dishDetailsStudyStart').hidden,false);assert.match(ui.$('#dishDetailsStudyStart').textContent,/Study Kids Menu ordering/);saved=structuredClone(ui.win.history.state);}finally{ui.close();}
  ui=await mount('?dish=raw-oysters',{initialHistory:saved});try{assert.equal(ui.$('#dishLookup').open,true);assert.equal(ui.$('#dishKidsMenu').hidden,false);assert.equal(ui.$('#dishSelect').value,'raw-oysters');q(ui,'$15.99');assert.equal(ui.$('#dishKidsMenu').hidden,true);}finally{ui.close();}
  const food=JSON.parse(readFileSync(new URL('data/food.json',root)));assert.ok(!JSON.stringify(food).includes('"Kids Menu"'));
 });

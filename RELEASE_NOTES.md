@@ -2,7 +2,23 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Verified 892 (rounds 886–892):** Kids Menu 13 exact listed choices, 5 standalone Brunch side prices, both selected dishes’ separate regular prices, direct ordering reference detours. Both CI suites 1,560/1,560; Pages all three jobs successful and 135 public paths byte-identical. Desktop fixture retained cached prior revision; no updated-layout claim. [Release PR](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/253).
+
 **Verified 885 (rounds 870–885):** Both full CI suites 1,547/1,547, deployed and all 135 public files exactly verified; actual desktop narrow and doubled-text fixture passed. 184/184 eligible matching published numeric references, 122 label-check cases; exact prices and private recovery, no venue bottle confirmation. [Release PR](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/252).
+
+**Candidate 899:** Kids Menu and official allergen guide views no longer display unrelated Happy Hour rates or ordinary dish-search instructions; returning to the existing special lookup restores the original scope.
+
+**Candidate 898:** One-action official Lunch/Dinner and Brunch allergen guide PDF references, including printed dates and clear shared-preparation/current-kitchen confirmation warning. No allergen classification or safe-dish filter is added.
+
+**Candidate 897:** Explicit ordering searches with actual drink matches also offer an unobtrusive separate menu-reference action, without replacing legitimate drink results.
+
+**Candidate 896:** Ordering reference and practice use the same exact source date/link and stable named Brunch-side card IDs, preventing mismatched source context or reordered cards from masquerading as different answers.
+
+**Candidate 895:** Explicit Brunch side searches accept short words such as “brunch toast” or “potatoes” within Brunch, retain exact prices and show the dated published weekend service window. A real drink match is never replaced by a reference shortcut.
+
+**Candidate 894:** Kids mac, kids sides, or kids chicken now put the matching exact listed choices/group first, retaining the full grouped menu. Unknown named items show no exact match rather than inferring an adult equivalent.
+
+**Candidate 893:** Study the four source-listed Kids Menu ordering groups/rule or five standalone Brunch prices from the existing dish-detail practice workflow. Separate private pause/resume, ordinary Brunch study remains intact.
 
 **Candidate 892:** If a second-dish budget only matches standalone Brunch sides, the menu reference is one tap away without changing the selected pair. Ordinary matching dishes and invalid ranges are not diverted.
 
