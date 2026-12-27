@@ -4,6 +4,8 @@
 
 **Verified 885 (rounds 870–885):** Both full CI suites 1,547/1,547, deployed and all 135 public files exactly verified; actual desktop narrow and doubled-text fixture passed. 184/184 eligible matching published numeric references, 122 label-check cases; exact prices and private recovery, no venue bottle confirmation. [Release PR](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/252).
 
+**Candidate 899:** Kids Menu and official allergen guide views no longer display unrelated Happy Hour rates or ordinary dish-search instructions; returning to the existing special lookup restores the original scope.
+
 **Candidate 898:** One-action official Lunch/Dinner and Brunch allergen guide PDF references, including printed dates and clear shared-preparation/current-kitchen confirmation warning. No allergen classification or safe-dish filter is added.
 
 **Candidate 897:** Explicit ordering searches with actual drink matches also offer an unobtrusive separate menu-reference action, without replacing legitimate drink results.

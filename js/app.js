@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 898;
+const APP_REVISION = 899;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -4175,11 +4175,11 @@ function renderDishLookup({syncStudy=true}={}) {
   const placeholder=optionsOnly?'e.g. High Life, shrimp, herb butter':'e.g. crab, Wednesday, under $20';
   if(field.placeholder!==placeholder)field.placeholder=placeholder;
   document.querySelector('#dishRegularOptionsScope').hidden=!optionsOnly;
-  document.querySelector('#dishOrdinaryLookupNote').hidden=Boolean(optionsOnly||priceQuery);
+  document.querySelector('#dishOrdinaryLookupNote').hidden=Boolean(optionsOnly||priceQuery||kidsScope||allergenScope);
   const priceLookupScope=document.querySelector('#dishPriceLookupScope');
   if(!priceQuery&&priceLookupScope.contains(document.activeElement))field.focus({preventScroll:true});
   priceLookupScope.hidden=!priceQuery;
-  updateHappyHourRateVisibility('dishHappyHourRates',!optionsOnly&&['program:happy-hour','program:happy-hour-bar-bites','program:happy-hour-oysters','program:happy-hour-wings'].includes(service.value));
+  updateHappyHourRateVisibility('dishHappyHourRates',!optionsOnly&&!kidsScope&&!allergenScope&&['program:happy-hour','program:happy-hour-bar-bites','program:happy-hour-oysters','program:happy-hour-wings'].includes(service.value));
   const exact=kidsScope||allergenScope?(dishLookupExactId='',null):validateExactDishLookup();
   // Validate once for this synchronous render, then share the same exact ID
   // across all prospective service counts without rerunning name resolution.
