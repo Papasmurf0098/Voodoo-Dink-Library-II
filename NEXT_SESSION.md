@@ -14,6 +14,10 @@ Earlier verified 924, 916 and 906 full evidence is preserved in the exact [929 r
 
 ## Resume the current batch
 
+## Candidate 943 — natural exact regular budget lookup wording
+
+Bounded context-neutral lookup phrases (“Show me $7”, “What can I get under $12?”) and exact less-than/below/up-to/no-more-than operators reuse existing explicit currency grammar. Strict vs inclusive bounds unchanged; retain explicit dollar symbol, no ambiguous product words, totals, tips, units or present-day claim. Actual Beer $7 Stella draft and local Gumbo < $12 portion show same exact source, independent global/local state retained. Related drink/food/compare/table price tests15/15 each zone, RED2→GREEN2. No data change.
+
 ## Candidate 942 — bounded exact named beverage menu questions
 
 The same fixed question prefix resolves exact named menu sections separately from food scopes and beverage group charts: “What are the Happy Hour cocktails?” offers exact eight named profiles, then the independent six-row group chart, exact roster return, then original question return. Other exact sections remain scoped, no bare/generic/timing/availability inference. RED2→GREEN2, related11/11 both zones. No data or source changes.

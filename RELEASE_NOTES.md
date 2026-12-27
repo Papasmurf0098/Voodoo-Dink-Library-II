@@ -10,6 +10,8 @@
 
 **Verified revision 934 ([PR259](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/259)):** CI both zones 1,663/1,663; Pages all3, 183/183 exact files. Actual 320×568 root32 food shortcuts, scoped return, natural alias, and Raw Oysters 0→3 pairing recovery verified.
 
+**Candidate 943:** Bounded natural regular budget queries and exact inclusive/exclusive synonyms reuse the existing published price lookup on each surface, preserving price units and dayparts.
+
 **Candidate 942:** Bounded exact named-menu questions open only the matching roster, preserving original wording and distinct published group chart navigation.
 
 **Candidate 941:** Bounded exact beverage-program questions open the same published chart, named roster and group recall; ambiguous bare Happy Hour questions remain unclassified.

@@ -1174,17 +1174,22 @@ export function getPublishedRegularDishRates(dish){
 // number in a program name. Only actual base regular-menu rate amounts are
 // searched; add-on charges, per-item specials and combinations are excluded.
 export function parseRegularDishPriceQuery(query){
-  const text=String(query||'').trim();
+  const raw=String(query||'').trim().replace(/\?$/,'').trim();
+  // A few context-neutral lookup prefixes keep the entire remaining
+  // expression currency-only. No dish/product words, totals or promotions.
+  const wrapped=raw.match(/^(?:show(?: me)?|what (?:can|could) i get(?: for)?)\s+(.+)$/i);
+  const text=wrapped?wrapped[1].trim():raw;
   const range=text.match(/^between\s+\$([0-9]{1,4})(?:\.([0-9]{1,2}))?\s+and\s+\$([0-9]{1,4})(?:\.([0-9]{1,2}))?$/i)||text.match(/^\$([0-9]{1,4})(?:\.([0-9]{1,2}))?\s*[-–—]\s*\$?([0-9]{1,4})(?:\.([0-9]{1,2}))?$/);
   if(range){
     const minCents=Number(range[1])*100+Number((range[2]||'').padEnd(2,'0'));
     const maxCents=Number(range[3])*100+Number((range[4]||'').padEnd(2,'0'));
     return {kind:'range',minCents,maxCents,valid:minCents<=maxCents};
   }
-  const match=text.match(/^(?:(under|at most)\s+)?\$([0-9]{1,4})(?:\.([0-9]{1,2}))?$/i);
+  const match=text.match(/^(?:(under|less than|below|at most|up to|no more than)\s+)?\$([0-9]{1,4})(?:\.([0-9]{1,2}))?$/i);
   if(!match)return null;
   const cents=Number(match[2])*100+Number((match[3]||'').padEnd(2,'0'));
-  return {kind:match[1]?.toLowerCase()==='under'?'under':match[1]?'at-most':'exact',cents};
+  const operator=match[1]?.toLowerCase();
+  return {kind:['under','less than','below'].includes(operator)?'under':operator?'at-most':'exact',cents};
 }
 function regularPricePartMatches(part,query){
   const match=String(part).match(/^\$([0-9]+)(?:\.([0-9]{1,2}))?(?=\s|$)/);
