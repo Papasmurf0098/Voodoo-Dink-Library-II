@@ -72,7 +72,9 @@ Verified [1133 (PR295)](NEXT_SESSION_HISTORY_through-1133.md): 2,212 tests/zone;
 Main 0ec962274db03360d3d19f6c4d2ce58d5befe7b4; 2,291/zone,442 paths; scope QA archived. [Exact archive](NEXT_SESSION_HISTORY_through-1158.md).
 
 ## Verified 1166 (PR300)
-Main 3b223a666778f379eedc8f11abe0d98b3d7b25e7; 2,314 tests/zone, 448 paths. 320×568/root32 first/second scope and Return fully visible and center-hit; four oyster choices reachable by Tab, exact two returns. Budget $8 yielded two verified $7 regular placements; independent finish and evidence-gap references checked. [Exact archive](NEXT_SESSION_HISTORY_through-1166.md).
+Main 3b223a666778f379eedc8f11abe0d98b3d7b25e7; 2,314/zone,448 paths. [Exact archive and QA](NEXT_SESSION_HISTORY_through-1166.md).
+
+## Candidate 1179 — ordinary Compare exposes scoped price and reference point differences; no stale named-query rank.
 
 ## Candidate 1178 — two difference-question guide examples, fixture v28; preserve exact prior indices.
 

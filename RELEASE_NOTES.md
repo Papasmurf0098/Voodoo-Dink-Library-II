@@ -58,6 +58,8 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1166:** 2,314 tests per zone, 448 paths; four simulated responsive service workflows and exact Return. [PR300](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/300).
 
+**Candidate 1179:** Ordinary Compare shows comparable regular price and reference proof/ABV point differences without a named question.
+
 **Candidate 1178:** Discover price and proof difference questions through existing examples and public QA.
 
 **Candidate 1177:** Show exact recorded proof or ABV percentage-point differences, never equivalent serving strength.
