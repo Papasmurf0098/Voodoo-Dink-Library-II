@@ -1,4 +1,4 @@
-# Recovery
+# Recovery 813+
 5bd319828fd53d46ef3260225dbf658bd9587586
 a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0
 6e756cbd97764b0c09c44cf71f44eeaba70b6e84
@@ -38,8 +38,6 @@ a17d8939de3f2f86baf4f19217e3a79a14e74395
 16430f7d451809c36976b7e96fe5c2443203f915
 
 [Archive links](README.md) · [Verified source provenance index](audits/docs-archive-index.json). All original commit anchors above remain intact; later verified releases are indexed by exact manifest digest.
-Verified 1056: 1,993 per zone, 326 paths; [full recovery](NEXT_SESSION_HISTORY_through-1056.md).
-
 Earlier: [1056 archive](NEXT_SESSION_HISTORY_through-1056.md), [1051 archive](NEXT_SESSION_HISTORY_through-1051.md), [1046 archive](NEXT_SESSION_HISTORY_through-1046.md).
 
 ## Resume the current batch
@@ -58,11 +56,7 @@ Verified 1092: [full recovery](NEXT_SESSION_HISTORY_through-1092.md).
 - 1107: 2,110 per zone, 386 paths; [recovery](NEXT_SESSION_HISTORY_through-1107.md).
 - 1112: 2,137 per zone, 393 paths; [recovery](NEXT_SESSION_HISTORY_through-1112.md).
 
-## Verified 1117 (PR292)
-2,153 tests/zone, 399 paths; [Exact recovery archive](NEXT_SESSION_HISTORY_through-1117.md).
-
-## Verified 1122 (PR293)
-2,167 tests per zone, 399 paths; full responsive and source notes archived. [Exact archive](NEXT_SESSION_HISTORY_through-1122.md).
+Verified [1117](NEXT_SESSION_HISTORY_through-1117.md) · [1122](NEXT_SESSION_HISTORY_through-1122.md).
 
 ## Verified 1127 (PR294)
 2,189 tests per zone, 405 exact paths; Chrome proof reveal/reload/return, manually selected shared dish and generic one-sided fallback verified. Direct proof study retrieval issue documented in metrics; prompting 1134. [Exact archive](NEXT_SESSION_HISTORY_through-1127.md).
@@ -70,13 +64,15 @@ Verified 1092: [full recovery](NEXT_SESSION_HISTORY_through-1092.md).
 ## Verified 1133 (PR295)
 Main 5ef2befbc6e8d1d2a10dda295c4ff9286f081354; 2,212 tests/zone, 411 exact paths; Chrome historical wording, reversed proof/price/stage and original component reload/return. [Exact archive](NEXT_SESSION_HISTORY_through-1133.md).
 
+## Candidate 1142 — explicit exact-name recovery for recorded price, ABV and proof; no historical numeric answer.
+
 ## Candidate 1141 — browser Back restores the exact chosen availability name focus, with scoped validation.
 
 ## Candidate 1140 — exact-shaped partial menu questions offer bounded explicit catalog identities, no implied stock.
 
 ## Candidate 1139 — complete digest-backed archive index with prior tests unchanged; future source references no longer depend on fixed header length.
 
-## Candidate 1138 — fixed direct source QA scenes and privacy-safe action reachability, count and center-hit geometry.
+## Candidate 1138 — fixed source QA; preserve price/independent reading order with preceding action and guarded scroll.
 
 ## Candidate 1137 — shared dish practice moves to selected pairing heading and survives row replacement/menu recovery.
 
