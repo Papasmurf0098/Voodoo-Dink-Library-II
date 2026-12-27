@@ -24,8 +24,8 @@ Earlier: [916 snapshot](METRICS_HISTORY_through-916.md).
 | Verified1117 | 2,153 tests per zone; 399 paths exact, one 503 retry; Details archived. |
 | Verified1122 | 2,167 tests/zone; 399 exact paths. Five simulated narrow scenes: zero overflow/short targets; see exact archive. |
 | Verified1127 | 2,189 tests/zone, 405 exact paths. 96.6px prepare/return, center hit; exact narrow baseline archived. |
-| Verified1146 | 2,258 per zone, 424 exact paths. Chrome 320×568/root32: seven choices fully visible/center hit across five scenes; 56–97px high, 263px wide; zero measured overflow or short targets. Exact Weller and Black Magic Back focus. |
-| Verified1138 | 2,232 tests per zone and 417 exact paths; Chrome simulated 320×568/root32: proof action y−2012→194, 97px visible; price 97px, independent/original/pairing each 137px visible; all five center hit true, zero overflow/effective short targets. |
+| Verified1146 | 2,258 per zone, 424 exact paths. Seven choices center hit/visible in five simulated scenes; full measurements and Back focus archived. |
+| Verified1138 | 2,232 tests per zone and 417 exact paths; Five source actions fully visible and center hit; exact geometry archived. |
 | Verified1133 | 2,212 tests/zone; 411 exact paths; exact reversed price and independent stages, shared original marks/reload/return. |
 | Physical device | Desktop CSS viewport and text simulation only; physical iPhone/VoiceOver/install-disconnect unverified. |
 
