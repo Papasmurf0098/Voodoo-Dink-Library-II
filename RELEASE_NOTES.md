@@ -54,6 +54,10 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1146:** 2,258 tests per zone; 424 exact paths. Five partial-name workflows and Back verified at 320×568/root32. [PR297](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/297); [Exact archive](RELEASE_NOTES_HISTORY_through-1146.md).
 
+**Verified 1158:** 2,291 tests per zone; 442 exact paths; proof scope and mixed choices visible at doubled text. [PR299](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/299).
+
+**Candidate 1166:** Preserve exact verified publication and QA records.
+
 **Candidate 1165:** Preserve selected name focus in history when reloading the original question and returning.
 
 **Candidate 1164:** Search examples explain exact name choices and in-app Return; four new examples.
@@ -68,17 +72,7 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Candidate 1159:** Choose another name directly from the resolved answer, keeping the original question, filters and exact choice focus.
 
-**Candidate 1158:** Preserve exact verified 1152 documentation and publication evidence.
-
-**Candidate 1157:** Check mixed food/drink choice reachability and scope in public responsive QA.
-
-**Candidate 1156:** Extend specific food/drink name recovery to recorded ingredient wording and menu details, not allergen verification.
-
-**Candidate 1155:** Choose an exact food or drink when a short price question overlaps both domains.
-
-**Candidate 1154:** Measure scope heading visibility and verify six comparison, pairing and ambiguity scenes.
-
-**Candidate 1153:** Keep the scope heading visible when it fits with the selected name, preserving exact focus.
+Verified Candidate 1158, Candidate 1157, Candidate 1156, Candidate 1155, Candidate 1154, Candidate 1153 · [full release](RELEASE_NOTES_HISTORY_through-1158.md).
 
 Verified Candidate 1152, Candidate 1151, Candidate 1150, Candidate 1149, Candidate 1148, Candidate 1147: [full release](RELEASE_NOTES_HISTORY_through-1152.md).
 

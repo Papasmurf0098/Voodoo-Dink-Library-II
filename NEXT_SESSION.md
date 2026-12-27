@@ -68,6 +68,11 @@ Main 224954e3f5ad80df0694690a17e4d9394438c23b; 2,232 per zone, 417 paths; five s
 ## Verified 1146 (PR297)
 Main 353df16a840f5bcaed8b037f5ef8632f9ebd0640; 2,258 tests each zone, 424 exact paths; QA archived. [Exact archive](NEXT_SESSION_HISTORY_through-1146.md).
 
+## Verified 1158 (PR299)
+Main 0ec962274db03360d3d19f6c4d2ce58d5befe7b4; 2,291 tests/zone, 442 exact paths. At 320×568/root32 proof scope y−185…−11→12…186; all seven choices visible/hit-tested. Watermelon focused result count on delayed menu arrival; inspect guarded focus recovery next cycle. [Exact archive](NEXT_SESSION_HISTORY_through-1158.md).
+
+## Candidate 1166 — archive verified 1158 and its measured scope. [Manifest](audits/docs-archive-through-1158.json).
+
 ## Candidate 1165 — retain exact original choice focus through reload then Forward/Return, optional menu retry.
 
 ## Candidate 1164 — four appended discoverable short-name/dish examples; old 42 indices retained.
@@ -82,17 +87,7 @@ Main 353df16a840f5bcaed8b037f5ef8632f9ebd0640; 2,258 tests each zone, 424 exact 
 
 ## Candidate 1159 — in-app return from resolved partial name, exact local route/domain/identity and Back focus; no browser chrome needed.
 
-## Candidate 1158 — archive verified 1152, 436 exact paths and five browser scenes. [Manifest](audits/docs-archive-through-1152.json).
-
-## Candidate 1157 — three public mixed-name QA scenes plus separate choice/scope geometry and fixed focus trace.
-
-## Candidate 1156 — same explicit menu chooser for recorded ingredient wording and menu details; domain and requested wording retained.
-
-## Candidate 1155 — mixed food/drink partial price choices explicitly label domains; no automatic answer, current public filters and Back retained.
-
-## Candidate 1154 — choice-scope geometry and description coverage; six public comparison/pairing/ambiguity QA scenes.
-
-## Candidate 1153 — retain visible choice scope when it fits; exact choice focus remains, with accessible scope description. 1146 proof heading y−185…−11 at 320×568/root32.
+Candidate 1158, Candidate 1157, Candidate 1156, Candidate 1155, Candidate 1154, Candidate 1153 · [verified recovery](NEXT_SESSION_HISTORY_through-1158.md). [Manifest](audits/docs-archive-through-1152.json).
 
 Candidate 1152, Candidate 1151, Candidate 1150, Candidate 1149, Candidate 1148, Candidate 1147: [verified recovery](NEXT_SESSION_HISTORY_through-1152.md).
 

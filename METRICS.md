@@ -11,12 +11,12 @@ Earlier: [916 snapshot](METRICS_HISTORY_through-916.md).
 | Food | 67 listed / 70 stored; 838 editorial pairing suggestions; 65/67 with reviewed nonalcoholic suggestions. |
 | Original training | 25 sheets, 237 exact lines. |
 | Current supplemental samples | 301; breakdown in exact archive. |
-| Verified1076 | 2,031 tests per zone, 350 public paths; details archived. |
-| Verified1082 | 2,042 tests per zone,356 paths; details archived. |
-| Verified1087 | 2,056 tests per zone,362 paths; details archived. |
-| Verified1092 | 2,071 tests per zone,368 paths; details archived. |
-| Verified1097 | 2,083 tests per zone,374 paths; details archived. |
-| Verified1102 | 2,096 tests per zone,380 byte-matched public paths; details archived. |
+| Verified1076 | 2,031 tests/zone, 350 paths. |
+| Verified1082 | 2,042 tests/zone,356 paths. |
+| Verified1087 | 2,056 tests/zone,362 paths. |
+| Verified1092 | 2,071 tests/zone,368 paths. |
+| Verified1097 | 2,083 tests/zone,374 paths. |
+| Verified1102 | 2,096 tests/zone,380 exact paths. |
 | Verified1107 | 2,110 tests per zone,386 exact public paths; details archived. |
 | Candidate 1114/1115 | 25/8/33 roster; note/link reload focus (synthetic). |
 | Candidate 1113 | Five synthetic cases: 0 profile opens, 1 tap to source, Back restores focus. |
@@ -98,3 +98,5 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 [Archive 1146](METRICS_HISTORY_through-1146.md).
 
 1152: 2,276 tests per zone; 436 exact paths; five live simulated phone comparisons verified (proof, independent finish, original glass/garnish, evidence gap, editorial pairing). [Archive](METRICS_HISTORY_through-1152.md).
+
+1158: 2,291 tests per zone; 442 exact paths; 320×568/root32 proof title y−185…−11→12…186, 7/7 visible and center hit, h97px, zero short targets/overflow. Mixed Watermelon result-count focus on delayed roster; Carbonara Back restored. [Archive](METRICS_HISTORY_through-1158.md).
