@@ -4,16 +4,16 @@
 
 ## Current release
 
-Verified revision 1166: [PR300](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/300), 2,314 tests per zone, 448 exact paths. Four simulated 320×568/root32 workflows, two exact name Returns and keyboard reachability. Actual device/disconnect unverified.
+Verified revision 1175: [PR301](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/301), 2,342 tests per zone, 454 exact paths. Six simulated 320×568/root32 service flows; physical device/disconnect unverified.
 
 ## Quick guide
 
-- **Search:** names, prices, flavors, proof and exact questions (“How much does Gumbo Ya Ya cost?”, “Which cocktails contain lemon and orgeat?”). Small results preview names; zero combined results offer separate counts and Back. Exact quoted words, separate primary/independent tasting and training. Short names: choose exact drinks/dishes without guessing; two names require two choices. Choose another name returns with filters. Search examples cover this. Clear/restore conflicting filters explicitly; no allergen clearance. “Is Eagle Rare 10 Year limited?” and “Is Plymouth Gin still listed?” give dated menu evidence, not stock.
+- **Search:** names, prices, flavors, proof and exact questions. Small results preview names; zero matches offer counts and Back. Exact quotes, primary/independent taste and training. Short names: choose exact drinks/dishes without guessing; two names require two choices. Choose another name returns with filters. Search examples cover this. Clear/restore conflicting filters explicitly; no allergen clearance. Availability questions give dated menu evidence, not stock.
 - **Refine:** family/category, dish, flavor, strength evidence, menu status/section, corpus (all, recorded ingredients, training, primary/independent tasting). Seven dated program/weekday shortcuts answer recorded cost only. Regular prices retain units and separate promotions; compare shared placements without ranking.
 - **Profiles:** documented palate/expectation, pairings, strength/caveats; full stages/sources. Direct original fields, prices and exact reciprocal ingredient jumps; fixed toolbar and disclosure/field focus survive reload. Saved label-check: blank checklist, not stock/proof.
-- **Food:** recorded components, service, regular rates/portions and dated specials. Named components highlight exact wording and source; no absence/allergen inference. Kids/sides/ordering/allergen guides: sources only. Choose one/two exact dishes for shared/separate pairings. “Which beers under $8 pair with Frenchmen Fried Oysters?” keeps regular placements; clear/restore budget explicitly.
+- **Food:** recorded components, service, regular rates/portions and dated specials. Named components highlight exact wording and source; no absence/allergen inference. Kids/sides/ordering/allergen guides: sources only. Choose one/two exact dishes for shared/separate pairings. Scoped budget questions keep regular placements; clear/restore budget explicitly.
 - **Compare:** exact identity, tasting stages, independent samples, scoped strength, recipes, ingredients, regular prices and dish pairing. Numeric/price comparisons retain source and unit, never infer actual venue strength, stock or portion. Exact original fields and pairing scopes remain separate.
-- **Study:** source-specific ten-card or exact named two-drink practice. Study questions hide answers; inspecting a revealed card and reloading returns to that answer. Pause/resume; no streaks, timers or silent migration.
+- **Study:** source-specific ten-card or exact named two-drink practice. Answers hidden until reveal; inspect and reload resumes the card. Pause/resume without streaks or timers.
 - **Original training:** exact build lines/PDFs with measures, garnish, ice/method; historical/current recipes separate.
 - **Detailed workflows:** [Verified 999 guide and history](README_HISTORY_through-999.md), [research evidence](RESEARCH_AUDIT.md), [release notes](RELEASE_NOTES.md).
 
@@ -153,3 +153,5 @@ Future archives: run `python scripts/archive-verified-docs.py SOURCE_REV TARGET_
 **1158**: [Guide](README_HISTORY_through-1158.md); [Handoff](NEXT_SESSION_HISTORY_through-1158.md); [Backlog](BACKLOG_HISTORY_through-1158.md); [Metrics](METRICS_HISTORY_through-1158.md); [Notes](RELEASE_NOTES_HISTORY_through-1158.md). [Manifest](audits/docs-archive-through-1158.json).
 
 **1166**: [Guide](README_HISTORY_through-1166.md); [Handoff](NEXT_SESSION_HISTORY_through-1166.md); [Backlog](BACKLOG_HISTORY_through-1166.md); [Metrics](METRICS_HISTORY_through-1166.md); [Notes](RELEASE_NOTES_HISTORY_through-1166.md). [Manifest](audits/docs-archive-through-1166.json).
+
+**1175**: [Guide](README_HISTORY_through-1175.md); [Handoff](NEXT_SESSION_HISTORY_through-1175.md); [Backlog](BACKLOG_HISTORY_through-1175.md); [Metrics](METRICS_HISTORY_through-1175.md); [Notes](RELEASE_NOTES_HISTORY_through-1175.md). [Manifest](audits/docs-archive-through-1175.json).

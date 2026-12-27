@@ -45,6 +45,12 @@ export const SCENARIOS=Object.freeze({
   'choice-dish-drink':'../../?q=Does+Meiomi+go+with+oysters%3F',
   'choice-two-dishes':'../../?q=Which+wines+pair+with+oysters+and+roasted+chicken%3F',
   'choice-budget-two-dishes':'../../?q=Which+beers+under+%248+pair+with+roasted+chicken+and+Frenchmen+Fried+Oysters%3F',
+  'choice-price-difference':'../../?q=How+much+more+is+Turbo+Lover+than+Black+Magic+Lemonade%3F&menuSection=cocktails',
+  'choice-proof-difference':'../../?q=What+is+the+proof+difference+between+Weller+and+Bernheim+Original+Wheat+Whiskey%3F',
+  'choice-general-one':'../../?q=What%27s+the+difference+between+Monkey+Shoulder+and+Glenlivet%3F',
+  'choice-general-two':'../../?q=Compare+Black+Magic+and+Turbo+Lover',
+  'manual-strength-difference':'../../?drink=wl-weller-antique-107&compare=bernheim-original-wheat-whiskey',
+  'manual-price-difference':'../../?drink=bellini&compare=aperol-spritz',
 });
 // Test-only root text scaling. It is not iOS Dynamic Type, page zoom, or
 // a guarantee that px-based app text responds to this simulation.
@@ -136,7 +142,7 @@ const CONTAINERS=[
   '.stage-header','.category-browser','.filter-drawer','.pairing-finder','.selected-dish','.dish-service-evidence','.dish-lookup-choice','.dish-regular-options','.table-pairing','.table-pairing-card',
   '.result-bar','.label-checklist-export','#labelChecklistFallback','.training-field-control','.study-panel','#studyExamples .note-group','.catalog-card','.breadcrumbs ol','.profile-panel','.profile-toolbar','.profile-section-chooser','.profile-previous',
   '.profile-scroll','.profile-hero','.profile-grid','.profile-facts',
-  '.service-brief','.service-brief-heading','.service-menu-status','#profileMenuAvailability','#compareMenuEvidence','#drinkAvailabilityLookupScope','#drinkQuestionJump','#availabilityNameChoices','#availabilityNameChoiceButtons','#menuPriceNameChoices','#menuPriceNameChoiceButtons','#searchQuestionHelp','.search-question-subtopic','.service-secondary-pairing','.palate-exploration','.palate-exploration__choices','.comparison-panel','.compare-columns','.training-build-grid',
+  '.service-brief','.service-brief-heading','.service-menu-status','#profileMenuAvailability','#compareMenuEvidence','#drinkAvailabilityLookupScope','#drinkQuestionJump','#availabilityNameChoices','#availabilityNameChoiceButtons','#menuPriceNameChoices','#menuPriceNameChoiceButtons','#searchQuestionHelp','.search-question-subtopic','.service-secondary-pairing','.palate-exploration','.palate-exploration__choices','.comparison-panel','.compare-columns','#compareManualStrengthDifference','#compareManualPriceDifference','#compareSharedPricePlacements','.training-build-grid',
 ];
 // A valid horizontal measurement does not prove the fixed modal toolbar
 // is reachable: programmatic scrollIntoView can scroll an overflow:hidden
@@ -274,7 +280,7 @@ export function measureLayout(frame){
   const titleMetrics=title&&visible(title)?{fontSize:titleStyle.fontSize,lineHeight:titleStyle.lineHeight,height:Math.round(title.getBoundingClientRect().height)}:null;
   const reader=doc.querySelector('.profile-scroll');
   const readerHeight=reader&&visible(reader)?reader.clientHeight:null;
-  const readingMetrics=['.service-brief-grid p','.tasting-prose p','.compare-row p','.training-build-grid li','#studyQuestion','#studyAnswer p','.selected-dish > p','.dish-lookup-choice span','.dish-context-match','.table-pairing-reason p','#tablePairingCount','#tablePairingProgram','.table-pairing-type','.service-secondary-pairing > p','#tablePairingSearchCount','#libraryRevision','.library-footer a[href="RELEASE_NOTES.md"]','#offlineCheckStatus','#offlinePdfPackStatus','#dishLookupCount','.dish-lookup-note','.dish-examples-note','.dish-example-flavor','.dish-example small','.dish-example-caution','#tablePairingMenuContext','.table-pairing-flavor','.table-pairing-strength','.service-menu-status','#profileMenuAvailability','#compareMenuEvidence p','#drinkAvailabilityLookupScope','#drinkQuestionJump','#availabilityNameChoices p','#menuPriceNameChoices p','#comparisonFirstNameChoices p','.search-question-subtopic p']
+  const readingMetrics=['.service-brief-grid p','.tasting-prose p','.compare-row p','#compareManualPriceDifference','#compareSharedPricePlacements p','.training-build-grid li','#studyQuestion','#studyAnswer p','.selected-dish > p','.dish-lookup-choice span','.dish-context-match','.table-pairing-reason p','#tablePairingCount','#tablePairingProgram','.table-pairing-type','.service-secondary-pairing > p','#tablePairingSearchCount','#libraryRevision','.library-footer a[href="RELEASE_NOTES.md"]','#offlineCheckStatus','#offlinePdfPackStatus','#dishLookupCount','.dish-lookup-note','.dish-examples-note','.dish-example-flavor','.dish-example small','.dish-example-caution','#tablePairingMenuContext','.table-pairing-flavor','.table-pairing-strength','.service-menu-status','#profileMenuAvailability','#compareMenuEvidence p','#drinkAvailabilityLookupScope','#drinkQuestionJump','#availabilityNameChoices p','#menuPriceNameChoices p','#comparisonFirstNameChoices p','.search-question-subtopic p']
     .flatMap(selector=>{
       const sample=[...doc.querySelectorAll(selector)].find(visible);
       if(!sample)return [];

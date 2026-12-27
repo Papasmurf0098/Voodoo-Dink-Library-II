@@ -2,21 +2,21 @@
 
 Immutable archive manifests are indexed in [README](README.md).
 
-Earlier: [916 snapshot](METRICS_HISTORY_through-916.md).
+[916 snapshot](METRICS_HISTORY_through-916.md).
 
 | Metric | Verified result / measurement type |
 |---|---|
-| Verified 939–965 | 1,676→1,745 tests per zone;189→213 paths. Earlier exact archives below. |
-| Catalog | 359 distinct / 360 stored; complete individual review, including265 spirits. |
+| Verified 939–965 | 1,676→1,745 tests/zone;189→213 paths. |
+| Catalog | 359 distinct/360 stored; all265 spirits reviewed. |
 | Food | 67 listed / 70 stored; 838 editorial pairing suggestions; 65/67 with reviewed nonalcoholic suggestions. |
 | Original training | 25 sheets, 237 exact lines. |
-| Current supplemental samples | 301; breakdown in exact archive. |
-| Verified 1076–1107 | 2,031→2,110 tests/zone; 350→386 exact paths. Individual checkpoints archived. |
-| Verified 1112–1127 | 2,137→2,189 tests/zone; 393→405 paths. Source roster and QA archived. |
+| Current supplemental samples | 301; exact archive. |
+| Verified 1076–1107 | 2,031→2,110 tests/zone; 350→386 exact paths. Exact archives. |
+| Verified 1112–1127 | 2,137→2,189 tests/zone; 393→405 paths. QA archived. |
 | Verified 1133–1146 | 2,212→2,258 tests/zone,411→424 paths; exact QA archived. |
 | Physical device | Simulated viewport/text scale; actual iPhone/VoiceOver/offline unverified. |
 
-Exact 981–1005 layout, word-match and benchmark details are retained in [1018 metrics archive](METRICS_HISTORY_through-1018.md). Earlier measurements: [992 archive](METRICS_HISTORY_through-992.md). [976 snapshot](METRICS_HISTORY_through-976.md).
+981–1005 layout and benchmark details: [1018 metrics archive](METRICS_HISTORY_through-1018.md). Earlier measurements: [992 archive](METRICS_HISTORY_through-992.md). [976 snapshot](METRICS_HISTORY_through-976.md).
 
 Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Through 635](METRICS_HISTORY_through-635.md) · [Through 710](METRICS_HISTORY_through-710.md) · [Through 813](METRICS_HISTORY_through-813.md) · [Through 899](METRICS_HISTORY_through-899.md).
 [1012 metrics](METRICS_HISTORY_through-1012.md), [929 metrics](METRICS_HISTORY_through-929.md).
@@ -84,8 +84,10 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 
 [Archive 1146](METRICS_HISTORY_through-1146.md).
 
-1152: 2,276 tests per zone; 436 exact paths; five live simulated phone comparisons verified (proof, independent finish, original glass/garnish, evidence gap, editorial pairing). [Archive](METRICS_HISTORY_through-1152.md).
+1152: 2,276/zone,436 paths; five simulated phone comparisons. [Archive](METRICS_HISTORY_through-1152.md).
 
-1158: 2,291 tests per zone; 442 exact paths; 320×568/root32 proof title y−185…−11→12…186, 7/7 visible and center hit, h97px, zero short targets/overflow. Mixed Watermelon result-count focus on delayed roster; Carbonara Back restored. [Archive](METRICS_HISTORY_through-1158.md).
+1158: 2,291 tests/zone, 442 paths. Simulated narrow proof and delayed name choice focus evidence in archive. [Archive](METRICS_HISTORY_through-1158.md).
 
-1166: 2,314 tests/zone,448 paths. Live 320×568/root32: first 2/2 and second 1/1 visible, center hit, h97px/w263; scope y12–229/273; Return y388–485 fully visible. Oyster menu 3/4 initial, 4/4 after Tab, h97; last y446–542 center hit, zero short controls. Four exact workflows; no actual device claim. [Archive](METRICS_HISTORY_through-1166.md).
+1166: 2,314 tests/zone,448 paths; four simulated workflows, exact keyboard/focus/geometry evidence in archive. [Archive](METRICS_HISTORY_through-1166.md).
+
+1175: 2,342/zone,454 exact paths; live 320×568/root32 wording first scope347px/choice97px all visible; second scope391px/choice97px visible, Return49/97px initial. Peach food/drink 2/2 fully visible & center hit, scope217px; pairing Weller second 1/2 fully visible, 2/2 center hit, h97; no measured overflow/short targets. Both dish/drink Returns; Wine and $8 Beer shared counts0 as evidence gaps. Six simulated workflows, cache update ready then closed own QA tabs, 1175 confirmed. [Archive](METRICS_HISTORY_through-1175.md).
