@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1128;
+const APP_REVISION = 1129;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -9162,11 +9162,11 @@ function pairingQuestionIntent(query){
 }
 function pairingQuestionSubject(query){return pairingQuestionIntent(query)?.words||'';}
 function explicitLimitedAvailabilityQuestion(query){
-  return /^is (.+) limited(?: availability)?$/.test(normalizeText(query));
+  return /^is (.+?) (?:still )?limited(?: availability)?$/.test(normalizeText(query));
 }
 function namedAvailabilityQuestionSubject(query){
   const text=normalizeText(query);
-  return /^is (.+) (?:in stock|available|limited|limited availability)$/.exec(text)?.[1]||/^do we have (.+)$/.exec(text)?.[1]||'';
+  return /^is (.+?) (?:still )?(?:in stock|available|limited|limited availability|listed|on (?:the )?menu)$/.exec(text)?.[1]||/^do we (?:still )?(?:have|carry) (.+)$/.exec(text)?.[1]||'';
 }
 function namedPriceQuestionSubject(query){
   return /^(?:how much is|(?:(?:what is|whats) the )?price of) (.+)$/.exec(normalizeText(query))?.[1]||/^(?:what does|how much does) (.+) cost$/.exec(normalizeText(query))?.[1]||'';
