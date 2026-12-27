@@ -36,6 +36,8 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1097:** 2,083 tests per zone,374 exact public paths; named stage practice, original field inspection and guide jumps. [PR288](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/288).
 
+**Candidate 1104:** Named tasting and original field inspections restore the exact revealed practice card after same-tab reload rather than requiring a separate Resume tap.
+
 **Candidate 1103:** Revealed named tasting cards inspect the requested stage first while preserving all recorded notes.
 
 **Candidate 1102:** Exact verified1092 archive and concise historical references.

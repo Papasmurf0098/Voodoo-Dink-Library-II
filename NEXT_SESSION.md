@@ -59,6 +59,10 @@ Verified 1092 · PR287 main677df01768e7ca90c8e33ec6f03b668581bc8bf8 tree4ab5d7b5
 
 Main c8c4735e7451b1456055a5d0f51912e637176c75; CI 2083/2083 each zone,44 hashes; Pages 374 exact paths. Chrome named primary finish practice reload and stage isolation, original field inspect/return, five guide jumps. 320×568/root32 preview 1033.7→928.4px, exact dates/notes and cited full reference. Physical phone unverified.
 
+## Candidate 1104 — same-tab named inspection reload.
+
+An explicitly inspected named primary, independent or original-field card restores its exact revealed round on same-entry reload. Require matched source key, mode, revealed ID and history entry; plain links, changed checkpoints and forged/no-back markers never start a round. Back restores answer and inspection focus. No private task data or source text added to history.
+
 ## Candidate 1103 — named primary card inspection.
 
 The selected primary stage leads inside the revealed card’s own inspected profile; other stages and evidence stay intact; Back restores the exact revealed card and focus.

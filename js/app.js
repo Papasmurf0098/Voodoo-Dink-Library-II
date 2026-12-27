@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1103;
+const APP_REVISION = 1104;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -2768,6 +2768,7 @@ function renderAll({ fromHistory = false } = {}) {
   updateFavoriteUI();
 
   if (state.selectedId) {
+    restoreNamedStudyInspection();
     renderProfile(state.selectedId, { fromHistory });
   } else {
     hideProfile({ restoreScroll: false });
@@ -4124,6 +4125,43 @@ function syncStudySelection(results,navigationCounts) {
   refreshStudyLabels();
   button.title = referencePracticeSelected()?'Practice separately sourced independent tasting references':namedPrimaryStudyPair()&&pools.tasting.length===2?'Practice only the two named, source-backed tasting references':pools.tasting.length ? 'Practice up to ten drinks from these results' : 'No source-backed tasting cards in these results';
   buildButton.title = 'Practice up to ten exact original training sheets from these results';
+}
+// A named round inspection is an explicit detour, not a new practice
+// request. After a same-tab reload, recover only the exact revealed card
+// from the matching named selection and its existing validated checkpoint.
+// Plain shared profile links, unrelated history and changed sources remain
+// ordinary profile reads; never create a fresh round during reload.
+function namedStudyInspectionPool(mode){
+  if(mode==='tasting'&&namedPrimaryStudyPair())return studyPool();
+  if(mode==='reference'&&namedIndependentStudyPair())return referenceStudyPool();
+  if(mode==='build-field'&&namedOriginalFieldStudyPair())return buildFieldStudyPool();
+  return [];
+}
+function namedStudyReturnOrigin(id){
+  const origin={kind:'study'},round=studyRound;
+  if(round?.revealed&&round.cards[round.index]?.id===id){
+    const pool=namedStudyInspectionPool(round.mode);
+    if(pool.length===2&&studySelectionKey(pool,round.mode)===round.key){
+      origin.namedMode=round.mode;origin.namedKey=round.key;
+    }
+  }
+  return origin;
+}
+function restoreNamedStudyInspection(){
+  const snapshot=history.state?.voodoo,origin=returnOrigin,id=state.selectedId;
+  if(studyRound||!id||history.length<2||snapshot?.depth!==1||snapshot.selectedId!==id||returnId!==id||
+     !snapshot.profileKey||origin?.kind!=='study'||!origin.namedMode||!origin.namedKey)return;
+  const mode=origin.namedMode,pool=namedStudyInspectionPool(mode);
+  if(pool.length!==2)return;
+  const key=studySelectionKey(pool,mode);
+  if(key!==origin.namedKey)return;
+  const slot=currentStudyCheckpointSlot(mode,key),round=restoreStudyCheckpoint(mode,pausedStudyRounds.get(slot),pool,key);
+  if(!round?.revealed||round.cards[round.index]?.id!==id)return;
+  studyRound=round;
+  pausedStudyRounds.delete(slot);
+  refreshStudyLabels();
+  updateShortcutUI();
+  renderStudy();
 }
 function startStudy(mode = 'tasting') {
   if (studyRound) return;
@@ -5819,7 +5857,7 @@ function openProfile(id, trigger = document.activeElement, {studyTrainingSource=
       : trigger?.matches?.('.card-open') ? {kind:'card'}
       : studyTrainingSource ? {kind:'study-training-line',...studyTrainingSource}
       : studyIngredientSource ? {kind:'study-ingredient-note',...studyIngredientSource}
-      : trigger?.dataset?.action==='study-open-profile' ? {kind:'study'}
+      : trigger?.dataset?.action==='study-open-profile' ? namedStudyReturnOrigin(id)
       : trigger?.dataset?.action==='random' ? {kind:trigger.closest('.masthead')?'masthead-random':'stage-random'}
       : null;
     // Keep the complete collection position on the entry beneath the dialog.
