@@ -106,13 +106,18 @@ const HAPPY_HOUR_BEVERAGE_ROWS=Object.freeze(HAPPY_HOUR_RATE_REFERENCE.rows.filt
 // Only programs with an exact existing drink-section roster get a related
 // browse action. Group price wording alone never invents eligibility.
 export function relatedDrinkProgramSection(query){
-  const text=normalizeText(query),group=Object.hasOwn(DAILY_DRINK_QUERY_GROUPS,text)?DAILY_DRINK_QUERY_GROUPS[text]:'';
+  const group=drinkProgramStudyScope(query);
   return group==='happy-hour'?'happy-hour':group==='monday'?'bourbon-bash-monday':'';
 }
 export const DRINK_PROGRAM_STUDY_SCOPES=Object.freeze(['all','monday','tuesday','brunch','flights','bucket','happy-hour']);
 export function drinkProgramStudyScope(query){
   const text=normalizeText(query);
-  return Object.hasOwn(DAILY_DRINK_QUERY_GROUPS,text)?DAILY_DRINK_QUERY_GROUPS[text]:'';
+  if(Object.hasOwn(DAILY_DRINK_QUERY_GROUPS,text))return DAILY_DRINK_QUERY_GROUPS[text];
+  const subject=exactProgramQuestionSubject(text);
+  // Preserve direct legacy aliases, but questions about bare Happy Hour,
+  // its menu or generic prices need explicit beverage wording.
+  if(['happy hour','happy hour menu','happy hour prices'].includes(subject))return '';
+  return Object.hasOwn(DAILY_DRINK_QUERY_GROUPS,subject)?DAILY_DRINK_QUERY_GROUPS[subject]:'';
 }
 export function getDrinkProgramStudyCards(query){
   const group=drinkProgramStudyScope(query);
@@ -121,7 +126,7 @@ export function getDrinkProgramStudyCards(query){
   })):[];
 }
 export function getDailyDrinkSpecialRows(query){
-  const text=normalizeText(query),group=Object.hasOwn(DAILY_DRINK_QUERY_GROUPS,text)?DAILY_DRINK_QUERY_GROUPS[text]:'';
+  const group=drinkProgramStudyScope(query);
   const r=DAILY_DRINK_GROUP_RATES,monday=[r.bourbons,r.oldFashioneds,r.blackMagic];
   return group==='all'?[...monday,r.hurricanes,r.brunch,r.flights]:
     group==='monday'?monday:group==='tuesday'?[r.hurricanes]:group==='brunch'?[r.brunch]:
@@ -147,7 +152,9 @@ const EXACT_MENU_SECTION_QUERIES=Object.freeze({
 });
 export function exactMenuSectionQuery(query){
   const key=normalizeText(query);
-  return Object.hasOwn(EXACT_MENU_SECTION_QUERIES,key)?EXACT_MENU_SECTION_QUERIES[key]:'';
+  if(Object.hasOwn(EXACT_MENU_SECTION_QUERIES,key))return EXACT_MENU_SECTION_QUERIES[key];
+  const subject=exactProgramQuestionSubject(key);
+  return Object.hasOwn(EXACT_MENU_SECTION_QUERIES,subject)?EXACT_MENU_SECTION_QUERIES[subject]:'';
 }
 export const beverageMenuSectionFamily=key=>key==='monday-wines'?'Wine':key==='bourbon-bash-monday'||Object.hasOwn(COCKTAIL_MENU_SECTIONS,key)?'Cocktail':'';
 export const beverageMenuSectionServiceCheckedAt=key=>key==='monday-wines'?WINE_SPECIAL_CHECKED_AT:key==='bourbon-bash-monday'?DAILY_BEVERAGE_SPECIAL_CHECKED_AT:COCKTAIL_SERVICE_WINDOWS_CHECKED_AT;
@@ -1007,9 +1014,18 @@ const GLOBAL_FOOD_PROGRAM_QUERIES=Object.freeze({
   'fat tuesday food':'program:fat-tuesdays','fat tuesdays food':'program:fat-tuesdays','fat tuesday food specials':'program:fat-tuesdays','fat tuesdays food specials':'program:fat-tuesdays',
   'prime rib thursday':'program:prime-rib-thursday','prime rib thursdays':'program:prime-rib-thursday'
 });
+// Strip only a fixed question/lookup prefix. The entire remaining subject
+// must be a known exact recorded program alias; no fuzzy, date, price,
+// allergy, or other inferred request is accepted.
+function exactProgramQuestionSubject(text){
+  const match=/^(?:whats|what (?:is|are)|how much (?:is|are)|show(?: me)?|prices? (?:of|for)) (?:the )?(.+)$/.exec(text);
+  return match?.[1]||'';
+}
 export function exactFoodProgramQuery(query){
   const text=normalizeText(query);
-  return Object.hasOwn(GLOBAL_FOOD_PROGRAM_QUERIES,text)?GLOBAL_FOOD_PROGRAM_QUERIES[text]:'';
+  if(Object.hasOwn(GLOBAL_FOOD_PROGRAM_QUERIES,text))return GLOBAL_FOOD_PROGRAM_QUERIES[text];
+  const subject=exactProgramQuestionSubject(text);
+  return Object.hasOwn(GLOBAL_FOOD_PROGRAM_QUERIES,subject)?GLOBAL_FOOD_PROGRAM_QUERIES[subject]:'';
 }
 export const DISH_LOOKUP_SERVICES=Object.freeze([...DISH_SERVICES,...Object.keys(DISH_PROGRAMS)]);
 export const dishLookupServiceLabel=service=>Object.hasOwn(DISH_PROGRAMS,service)?DISH_PROGRAMS[service].label:service||'Any service';
@@ -1158,17 +1174,39 @@ export function getPublishedRegularDishRates(dish){
 // number in a program name. Only actual base regular-menu rate amounts are
 // searched; add-on charges, per-item specials and combinations are excluded.
 export function parseRegularDishPriceQuery(query){
-  const text=String(query||'').trim();
+  const raw=String(query||'').trim().replace(/\?$/,'').trim();
+  // A few context-neutral lookup prefixes keep the entire remaining
+  // expression currency-only. No dish/product words, totals or promotions.
+  const wrapped=raw.match(/^(?:show(?: me)?|what (?:can|could) i get(?: for)?)\s+(.+)$/i);
+  const text=wrapped?wrapped[1].trim():raw;
   const range=text.match(/^between\s+\$([0-9]{1,4})(?:\.([0-9]{1,2}))?\s+and\s+\$([0-9]{1,4})(?:\.([0-9]{1,2}))?$/i)||text.match(/^\$([0-9]{1,4})(?:\.([0-9]{1,2}))?\s*[-–—]\s*\$?([0-9]{1,4})(?:\.([0-9]{1,2}))?$/);
   if(range){
     const minCents=Number(range[1])*100+Number((range[2]||'').padEnd(2,'0'));
     const maxCents=Number(range[3])*100+Number((range[4]||'').padEnd(2,'0'));
     return {kind:'range',minCents,maxCents,valid:minCents<=maxCents};
   }
-  const match=text.match(/^(?:(under|at most)\s+)?\$([0-9]{1,4})(?:\.([0-9]{1,2}))?$/i);
+  const match=text.match(/^(?:(under|less than|below|at most|up to|no more than)\s+)?\$([0-9]{1,4})(?:\.([0-9]{1,2}))?$/i);
   if(!match)return null;
   const cents=Number(match[2])*100+Number((match[3]||'').padEnd(2,'0'));
-  return {kind:match[1]?.toLowerCase()==='under'?'under':match[1]?'at-most':'exact',cents};
+  const operator=match[1]?.toLowerCase();
+  return {kind:['under','less than','below'].includes(operator)?'under':operator?'at-most':'exact',cents};
+}
+// Explicit food-only global budget intent. Keep its amount separate from
+// ordinary beverage search; the local food price lookup consumes that amount.
+export function exactFoodBudgetQuery(query){
+  const raw=String(query||'').trim().replace(/\?$/,'').trim();
+  const match=/^(?:(?:show(?: me)?|what|which)\s+)?(?:the\s+)?(?:food|dishes|menu dishes)(?:\s+(?:is|are))?\s+(.+)$/i.exec(raw);
+  if(!match)return null;
+  const words=match[1].trim(),price=parseRegularDishPriceQuery(words);
+  return price&&price.valid!==false?{words,price}:null;
+}
+// Drink surfaces can also name the drink corpus explicitly. Food lookup
+// deliberately continues to call the context-neutral price parser.
+export function parseRegularDrinkPriceQuery(query){
+  const direct=parseRegularDishPriceQuery(query);if(direct)return direct;
+  const raw=String(query||'').trim().replace(/\?$/,'').trim();
+  const match=/^(?:(?:show(?: me)?|what|which)\s+)?(?:the\s+)?(?:drinks|beverages)(?:\s+are)?\s+(.+)$/i.exec(raw);
+  return match?parseRegularDishPriceQuery(match[1]):null;
 }
 function regularPricePartMatches(part,query){
   const match=String(part).match(/^\$([0-9]+)(?:\.([0-9]{1,2}))?(?=\s|$)/);
@@ -1577,7 +1615,7 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
   const stage = tasting&&TASTING_SEARCH_SCOPES.includes(state.tastingStage)?state.tastingStage:'';
   const countStages=tasting&&navigationCounts?.tastingStages;
   const exactStrength=!state.trainingOnly&&!ingredients&&!tasting?parseReferenceStrengthQuery(state.query):null;
-  const exactPrice=!state.trainingOnly&&!ingredients&&!tasting?parseRegularDishPriceQuery(state.query):null;
+  const exactPrice=!state.trainingOnly&&!ingredients&&!tasting?parseRegularDrinkPriceQuery(state.query):null;
   const matchesWords=tokens=>Boolean(tokens?.length)&&terms.every(term=>tokens.some(token=>token.startsWith(term)));
   const sizes=bodySizeQuery(terms);
   const matchesStage=(entry,stage)=>matchesWords(stage?entry._tastingStageTokens?.[stage]:entry._tastingTokens)&&hasReviewBodySize(entry,stage,sizes);
@@ -1901,7 +1939,7 @@ export function searchComparison(entries,originId,query,{priceSection=''}={}) {
   if (!normalized) return [];
   const exactStrength=parseReferenceStrengthQuery(query);
   if(exactStrength)return entries.filter(entry=>entry.id!==originId&&referenceStrengthMatches(entry.strength,exactStrength)).sort((a,b)=>a.name.localeCompare(b.name));
-  const priceQuery=parseRegularDishPriceQuery(query);
+  const priceQuery=parseRegularDrinkPriceQuery(query);
   if(priceQuery)return entries.filter(entry=>entry.id!==originId&&matchingRegularDrinkPriceRates(entry,priceQuery,priceSection).length).sort((a,b)=>a.name.localeCompare(b.name));
   const terms=normalized.split(/\s+/);
   const allTerms=value=>terms.every(term=>value.includes(term));
