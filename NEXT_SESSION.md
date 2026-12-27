@@ -69,13 +69,15 @@ Verified [1133 (PR295)](NEXT_SESSION_HISTORY_through-1133.md): 2,212 tests/zone;
 353df16a840f5bcaed8b037f5ef8632f9ebd0640; 2,258/zone,424 paths. [Exact archive](NEXT_SESSION_HISTORY_through-1146.md).
 
 ## Verified 1158 (PR299)
-Main 0ec962274db03360d3d19f6c4d2ce58d5befe7b4; 2,291/zone,442 paths; scope QA archived. [Exact archive](NEXT_SESSION_HISTORY_through-1158.md).
+0ec962274db03360d3d19f6c4d2ce58d5befe7b4; [Exact archive](NEXT_SESSION_HISTORY_through-1158.md).
 
 ## Verified 1166 (PR300)
-Main 3b223a666778f379eedc8f11abe0d98b3d7b25e7; 2,314/zone,448 paths. [Exact archive and QA](NEXT_SESSION_HISTORY_through-1166.md).
+3b223a666778f379eedc8f11abe0d98b3d7b25e7; [Exact archive and QA](NEXT_SESSION_HISTORY_through-1166.md).
 
 ## Verified 1175 (PR301)
 Main 5c16b0d3efc62970db29c1db7539843d1377716d; 2,342/zone,454 paths. [Exact archive](NEXT_SESSION_HISTORY_through-1175.md).
+
+## Candidate 1190 — scoped separate name search and recovery.
 
 ## Candidate 1189 — independent six-option pagination and recovery.
 
@@ -93,11 +95,11 @@ Main 5c16b0d3efc62970db29c1db7539843d1377716d; 2,342/zone,454 paths. [Exact arch
 
 ## Candidate 1182 — compact exact choice scope labels.
 
-## Candidate 1181 — general Compare guide and v29 QA.
+## Candidate 1181 — guide/v29 QA.
 
-## Candidate 1180 — general short-name Compare with guarded choices.
+## Candidate 1180 — guarded Compare choices.
 
-## Candidate 1179 — ordinary Compare scoped differences.
+## Candidate 1179 — ordinary Compare differences.
 
 ## Candidate 1178 — diff guide, fixture v28; old indices unchanged.
 

@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1189;
+const APP_REVISION = 1190;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -661,6 +661,12 @@ function renderShell() {
             <details id="tablePairingSeparateNonalcoholic" class="table-separate-nonalcoholic" hidden>
               <summary aria-describedby="tablePairingCount">Separate non-alcoholic options</summary>
               <p id="tableSeparateScope">There is no reviewed menu-listed non-alcoholic suggestion for both dishes. This is an evidence gap, not a claim that a shared pairing is impossible. These are separate editorial suggestions; confirm the current recipe and service.</p>
+              <div id="tableSeparateSearchControls" class="table-separate-search" hidden>
+                <label for="tableSeparateSearch">Find a separate drink by name</label>
+                <input id="tableSeparateSearch" type="search" class="select-control" maxlength="80" autocomplete="off" placeholder="Drink name" aria-describedby="tableSeparateSearchCount" disabled />
+                <p id="tableSeparateSearchCount" class="table-pairing-note" role="status" aria-atomic="true"></p>
+                <button type="button" class="text-button table-separate-more" data-action="table-separate-search-clear" hidden disabled>Clear name search</button>
+              </div>
               <div id="tableSeparateOptions"></div>
             </details>
             <button id="tablePairingResultsJump" type="button" class="text-button table-pairing-results-action" data-action="table-pairing-results-jump" aria-controls="tablePairingResultsNavigation" hidden disabled>Shared profiles</button>
@@ -1115,6 +1121,13 @@ function bindEvents() {
   };
   tableSearch.addEventListener('input',commitTableSearch);
   tableSearch.addEventListener('compositionend',commitTableSearch);
+  const separateSearch=document.querySelector('#tableSeparateSearch');
+  const commitSeparateSearch=event=>{
+    if(event.isComposing||separateSearch.disabled||searchTimer||searchComposing||state.selectedId||studyRound)return;
+    updateSeparateTableNameSearch(separateSearch.value);
+  };
+  separateSearch.addEventListener('input',commitSeparateSearch);
+  separateSearch.addEventListener('compositionend',commitSeparateSearch);
   const lookup = document.querySelector('#dishLookup');
   const dishLookupInput = document.querySelector('#dishLookupInput');
   lookup.addEventListener('toggle',()=>{
@@ -1796,18 +1809,24 @@ function handleClick(event) {
     if(searchTimer||searchComposing||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||!tablePairing?.open||
       detail.hidden||!detail.open||!actionTarget.isConnected||!detail.contains(actionTarget)||actionTarget.disabled||actionTarget.closest('[hidden],[inert]'))return;
     const prospect=separateTableProspect(tablePairing.primary,tablePairing.second);
-    if(!prospect||prospect.selection.legacy||actionTarget.dataset.scopeKey!==prospect.key)return;
+    if(!prospect||prospect.selection.legacy||actionTarget.dataset.scopeKey!==prospect.previewKey)return;
     const index=prospect.dishes.findIndex(dish=>dish.id===actionTarget.dataset.dish);
     if(index<0)return;
-    const count=prospect.shown[index].length,total=prospect.groups[index].length;
+    const count=prospect.shown[index].length,total=prospect.filtered[index].length;
     if(count>=total||actionTarget.dataset.shown!==String(count)||actionTarget.dataset.total!==String(total))return;
-    const nextId=prospect.groups[index][count].entry.id;
+    const nextId=prospect.filtered[index][count].entry.id;
     const counts=prospect.shown.map(rows=>Math.max(SEPARATE_TABLE_PREVIEW,rows.length));
     counts[index]=Math.min(total,count+SEPARATE_TABLE_PREVIEW);
-    tablePairing.separatePreview={key:prospect.key,counts};
+    tablePairing.separatePreview={key:prospect.previewKey,counts};
     renderSeparateTableOptions(...prospect.dishes,false);syncUrl();
     const next=[...detail.querySelectorAll('.table-separate-open')].find(node=>node.dataset.separateDish===prospect.dishes[index].id&&node.dataset.drinkId===nextId);
     if(next){next.focus({preventScroll:true});next.scrollIntoView?.({block:'center',behavior:'instant'});checkpointCollectionPosition();}
+    return;
+  }
+  if(action==='table-separate-search-clear'){
+    const field=document.querySelector('#tableSeparateSearch'),button=document.querySelector('#tableSeparateSearchControls button');
+    if(actionTarget!==button||button.hidden||button.disabled||!actionTarget.isConnected)return;
+    if(updateSeparateTableNameSearch(''))field.focus({preventScroll:true});
     return;
   }
   if(action==='table-pairing-search-clear'){
@@ -1834,7 +1853,7 @@ function handleClick(event) {
   }
   if(action==='table-pairing-clear'){
     if(state.selectedId||studyRound||!tablePairing?.second||actionTarget.hidden||actionTarget.closest('details:not([open]),[hidden]'))return;
-    tablePairing.second='';tablePairing.visible=TABLE_PAIRING_STEP;delete tablePairing.regularOptionsOpen;delete tablePairing.regularPricesOpen;delete tablePairing.separatePreview;
+    tablePairing.second='';tablePairing.visible=TABLE_PAIRING_STEP;delete tablePairing.regularOptionsOpen;delete tablePairing.regularPricesOpen;delete tablePairing.separatePreview;delete tablePairing.separateSearch;
     if(searchTimer)renderLibrary();else renderTablePairing(getFiltered());
     syncUrl();document.querySelector('#tablePairingSelect').focus({preventScroll:true});return;
   }
@@ -5360,6 +5379,9 @@ function clearSeparateTableOptions(){
     (table.hidden?elements.resultCount:table.open&&!select.disabled?select:table.querySelector('summary')).focus({preventScroll:true});
   }
   detail.hidden=true;detail.open=false;delete detail.dataset.pair;
+  const field=document.querySelector('#tableSeparateSearch'),search=document.querySelector('#tableSeparateSearchControls'),clear=search.querySelector('button');
+  search.hidden=true;field.disabled=true;field.value='';clear.hidden=true;clear.disabled=true;
+  document.querySelector('#tableSeparateSearchCount').textContent='';
   if(content.innerHTML)content.replaceChildren();
 }
 function exactMenuNonalcoholicScope(){
@@ -5379,6 +5401,9 @@ function individualMenuNonalcoholic(id){
 const SEPARATE_TABLE_PREVIEW=6;
 function validSeparatePreviewCheckpoint(value){
   return value&&typeof value.key==='string'&&value.key.length<=1000&&Array.isArray(value.counts)&&value.counts.length===2&&value.counts.every(count=>Number.isInteger(count)&&count>=SEPARATE_TABLE_PREVIEW&&count<=360)?{key:value.key,counts:[...value.counts]}:null;
+}
+function validSeparateNameSearchCheckpoint(value){
+  return value&&typeof value.key==='string'&&value.key.length<=1000&&typeof value.query==='string'&&value.query.length<=80?{key:value.key,query:value.query}:null;
 }
 function separateTableSelection(){
   if(exactMenuNonalcoholicScope())return {legacy:true,label:'non-alcoholic',key:'na'};
@@ -5414,10 +5439,18 @@ function separateTableProspect(primary,secondary){
     if(groups.every(rows=>!rows.length))return null;
   }
   const key=JSON.stringify([primary,secondary,selection.key]);
+  const canSearch=!selection.legacy&&groups.some(rows=>rows.length>SEPARATE_TABLE_PREVIEW);
+  const search=validSeparateNameSearchCheckpoint(tablePairing?.separateSearch);
+  const query=canSearch&&search?.key===key?search.query:'';
+  const words=normalizeText(query).split(/\s+/).filter(Boolean);
+  const filtered=words.length?groups.map(rows=>rows.filter(({entry})=>[entry.name,...(entry.aliases||[])].some(name=>{
+    const tokens=normalizeText(name).split(/\s+/);return words.every(word=>tokens.some(token=>token.startsWith(word)));
+  }))):groups;
+  const previewKey=JSON.stringify([key,query]);
   const preview=validSeparatePreviewCheckpoint(tablePairing?.separatePreview);
-  const counts=preview?.key===key?preview.counts:[SEPARATE_TABLE_PREVIEW,SEPARATE_TABLE_PREVIEW];
-  const shown=selection.legacy?groups:groups.map((rows,index)=>rows.slice(0,counts[index]));
-  return {selection,dishes,groups,shown,key};
+  const counts=preview?.key===previewKey?preview.counts:[SEPARATE_TABLE_PREVIEW,SEPARATE_TABLE_PREVIEW];
+  const shown=selection.legacy?groups:filtered.map((rows,index)=>rows.slice(0,counts[index]));
+  return {selection,dishes,groups,filtered,shown,key,previewKey,canSearch,query};
 }
 // A separate inspection is eligible only for a current explicit option.
 // This also revalidates history, reload and Back without changing either dish.
@@ -5439,15 +5472,33 @@ function separateTableRegularLabels(entry,selection,{includeDate=false}={}){
   if(!selection?.budget)return [];
   return matchingRegularDrinkPriceRates(entry,selection.budget,state.menuSection).map(rate=>[rate.rate,(rate.section==='brunch'?'Brunch · ':'')+rate.heading+' regular',rate.window,includeDate?'checked '+rate.checkedAt:''].filter(Boolean).join(' · '));
 }
+function updateSeparateTableNameSearch(value){
+  const detail=document.querySelector('#tablePairingSeparateNonalcoholic'),field=document.querySelector('#tableSeparateSearch');
+  if(searchTimer||searchComposing||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||!tablePairing?.open||
+    detail.hidden||!detail.open||field.disabled)return false;
+  const prospect=separateTableProspect(tablePairing.primary,tablePairing.second);
+  if(!prospect?.canSearch)return false;
+  const query=value.slice(0,80);
+  if(query!==prospect.query){tablePairing.separateSearch={key:prospect.key,query};delete tablePairing.separatePreview;}
+  renderSeparateTableOptions(...prospect.dishes,false);syncUrl();return true;
+}
 function renderSeparateTableOptions(primary,second,hasShared){
   const prospect=!hasShared&&second&&separateTableProspect(primary.id,second.id);
-  if(!prospect){if(tablePairing&&!state.foodUnavailable&&!state.pendingDish)delete tablePairing.separatePreview;clearSeparateTableOptions();return;}
-  const {selection,dishes,groups,shown,key}=prospect;
+  if(!prospect){if(tablePairing&&!state.foodUnavailable&&!state.pendingDish){delete tablePairing.separatePreview;delete tablePairing.separateSearch;}clearSeparateTableOptions();return;}
+  const {selection,dishes,groups,filtered,shown,key,previewKey,canSearch,query}=prospect;
   const detail=document.querySelector('#tablePairingSeparateNonalcoholic'),content=document.querySelector('#tableSeparateOptions'),scope=document.querySelector('#tableSeparateScope');
-  if(tablePairing?.separatePreview&&tablePairing.separatePreview.key!==key)delete tablePairing.separatePreview;
+  if(tablePairing?.separatePreview&&tablePairing.separatePreview.key!==previewKey)delete tablePairing.separatePreview;
+  if(tablePairing?.separateSearch&&tablePairing.separateSearch.key!==key)delete tablePairing.separateSearch;
   if(detail.dataset.pair!==key){detail.open=false;detail.dataset.pair=key;}
   const summary=detail.querySelector('summary'),label='Separate '+selection.label+' options ('+groups.map(rows=>rows.length).join(' + ')+')';
   if(summary.textContent!==label)summary.textContent=label;
+  const search=document.querySelector('#tableSeparateSearchControls'),field=document.querySelector('#tableSeparateSearch'),clear=search.querySelector('button'),searchCount=document.querySelector('#tableSeparateSearchCount');
+  if(!canSearch&&search.contains(document.activeElement))summary.focus({preventScroll:true});
+  search.hidden=!canSearch;field.disabled=!canSearch;clear.hidden=!canSearch||!query;clear.disabled=clear.hidden;
+  if(field.value!==query)field.value=query;
+  const matchCount=filtered.reduce((sum,rows)=>sum+rows.length,0),fullCount=groups.reduce((sum,rows)=>sum+rows.length,0);
+  const searchLabel=query?matchCount+' matching of '+fullCount+' separate options · name only.':fullCount+' separate options · names only; library filters stay active.';
+  if(searchCount.textContent!==searchLabel)searchCount.textContent=searchLabel;
   const text=selection.legacy?'There is no reviewed menu-listed non-alcoholic suggestion for both dishes. This is an evidence gap, not a claim that a shared pairing is impossible. These are separate editorial suggestions; confirm the current recipe and service.':
     'No shared reviewed '+selection.label+' pairing in this selection. This is an evidence gap, not a claim that a shared pairing is impossible. Separate editorial menu-listed suggestions; confirm current recipe and service.'+
     (selection.budget?' Price: '+state.query+' · recorded regular placements only; confirm price and unit.':'')+
@@ -5456,10 +5507,10 @@ function renderSeparateTableOptions(primary,second,hasShared){
   if(scope.textContent!==text)scope.textContent=text;
   const priceMarkup=entry=>separateTableRegularLabels(entry,selection,{includeDate:true}).map(label=>'<small class="table-separate-price">'+escapeHtml(label)+'</small>').join('');
   const moreMarkup=(dish,index)=>{
-    const count=shown[index].length,total=groups[index].length;
-    return count<total?'<button type="button" class="text-button table-separate-more" data-action="table-separate-more" data-dish="'+escapeAttribute(dish.id)+'" data-shown="'+count+'" data-total="'+total+'" data-scope-key="'+escapeAttribute(key)+'" aria-controls="tableSeparateOptions">Show '+Math.min(SEPARATE_TABLE_PREVIEW,total-count)+' more · '+escapeHtml(dish.name)+'</button>':'';
+    const count=shown[index].length,total=filtered[index].length;
+    return count<total?'<button type="button" class="text-button table-separate-more" data-action="table-separate-more" data-dish="'+escapeAttribute(dish.id)+'" data-shown="'+count+'" data-total="'+total+'" data-scope-key="'+escapeAttribute(previewKey)+'" aria-controls="tableSeparateOptions">Show '+Math.min(SEPARATE_TABLE_PREVIEW,total-count)+' more · '+escapeHtml(dish.name)+'</button>':'';
   };
-  const markup=dishes.map((dish,index)=>`<section data-separate-dish="${escapeAttribute(dish.id)}" aria-labelledby="tableSeparateDish${index}"><h3 id="tableSeparateDish${index}">${escapeHtml(dish.name)} (${groups[index].length})</h3>${shown[index].length<groups[index].length?'<p>First '+shown[index].length+' alphabetically; not a ranking.</p>':''}${!groups[index].length?'<p>No reviewed menu-listed suggestion in this selection.</p>':''}<ul>${shown[index].map(({entry,pair})=>`<li data-separate-drink="${escapeAttribute(entry.id)}"><button type="button" class="text-button table-separate-open" data-drink-id="${escapeAttribute(entry.id)}" data-separate-dish="${escapeAttribute(dish.id)}" data-table-primary="${escapeAttribute(primary.id)}" data-table-secondary="${escapeAttribute(second.id)}" aria-label="Open ${escapeAttribute(entry.name)} for ${escapeAttribute(dish.name)}"><strong>${escapeHtml(entry.name)}</strong> ↗</button>${priceMarkup(entry)}<p>${escapeHtml(pair.reason||'No specific pairing reason documented.')}</p>${pairingGuidance(entry,pair).map(note=>`<small>${escapeHtml(note)}</small>`).join('')}</li>`).join('')}</ul>${moreMarkup(dish,index)}</section>`).join('');
+  const markup=dishes.map((dish,index)=>`<section data-separate-dish="${escapeAttribute(dish.id)}" aria-labelledby="tableSeparateDish${index}"><h3 id="tableSeparateDish${index}">${escapeHtml(dish.name)} (${query?filtered[index].length+' of '+groups[index].length+' matching':groups[index].length})</h3>${shown[index].length<filtered[index].length?'<p>First '+shown[index].length+' alphabetically; not a ranking.</p>':''}${!groups[index].length?'<p>No reviewed menu-listed suggestion in this selection.</p>':!filtered[index].length?'<p>No separate option matches this name search.</p>':''}<ul>${shown[index].map(({entry,pair})=>`<li data-separate-drink="${escapeAttribute(entry.id)}"><button type="button" class="text-button table-separate-open" data-drink-id="${escapeAttribute(entry.id)}" data-separate-dish="${escapeAttribute(dish.id)}" data-table-primary="${escapeAttribute(primary.id)}" data-table-secondary="${escapeAttribute(second.id)}" aria-label="Open ${escapeAttribute(entry.name)} for ${escapeAttribute(dish.name)}"><strong>${escapeHtml(entry.name)}</strong> ↗</button>${priceMarkup(entry)}<p>${escapeHtml(pair.reason||'No specific pairing reason documented.')}</p>${pairingGuidance(entry,pair).map(note=>`<small>${escapeHtml(note)}</small>`).join('')}</li>`).join('')}</ul>${moreMarkup(dish,index)}</section>`).join('');
   if(content.innerHTML!==markup)content.innerHTML=markup;
   detail.hidden=false;
 }
@@ -5844,7 +5895,7 @@ function renderTablePairing(results){
   }
   if(tablePairing?.primary!==primary.id)tablePairing={primary:primary.id,second:'',open:false,visible:TABLE_PAIRING_STEP,query:''};
   const choices=state.food.filter(d=>d.status==='listed'&&d.id!==primary.id);
-  if(!choices.some(d=>d.id===tablePairing.second)){tablePairing.second='';tablePairing.drink='';delete tablePairing.regularOptionsOpen;delete tablePairing.regularPricesOpen;delete tablePairing.separatePreview;}
+  if(!choices.some(d=>d.id===tablePairing.second)){tablePairing.second='';tablePairing.drink='';delete tablePairing.regularOptionsOpen;delete tablePairing.regularPricesOpen;delete tablePairing.separatePreview;delete tablePairing.separateSearch;}
   if(details.open!==tablePairing.open)details.open=tablePairing.open;
   if(!details.open||details.hidden){
     renderProgramPriceScope("tablePairingPriceScope",null,true);
@@ -7186,7 +7237,7 @@ function hydrateFromUrl({ initial = false } = {}) {
   returnId = snapshot?.returnId || null;
   returnOrigin = snapshot?.returnOrigin || null;
   const table=snapshot?.tablePairing;
-  tablePairing=table&&typeof table.primary==='string'&&typeof table.second==='string'&&table.primary===(state.dish||state.pendingDish)&&table.second!==table.primary?{primary:table.primary,second:table.second,open:table.open===true,visible:Math.min(360,Math.max(TABLE_PAIRING_STEP,Math.floor(Number(table.visible)||TABLE_PAIRING_STEP))),query:typeof table.query==='string'?table.query.slice(0,100):'',drink:typeof table.drink==='string'?table.drink.slice(0,200):'',...(table.second&&table.regularOptionsOpen===table.second?{regularOptionsOpen:table.second}:{}),...(table.second&&table.regularPricesOpen===table.second?{regularPricesOpen:table.second}:{}),...(table.second&&validSeparatePreviewCheckpoint(table.separatePreview)?{separatePreview:validSeparatePreviewCheckpoint(table.separatePreview)}:{})}:null;
+  tablePairing=table&&typeof table.primary==='string'&&typeof table.second==='string'&&table.primary===(state.dish||state.pendingDish)&&table.second!==table.primary?{primary:table.primary,second:table.second,open:table.open===true,visible:Math.min(360,Math.max(TABLE_PAIRING_STEP,Math.floor(Number(table.visible)||TABLE_PAIRING_STEP))),query:typeof table.query==='string'?table.query.slice(0,100):'',drink:typeof table.drink==='string'?table.drink.slice(0,200):'',...(table.second&&table.regularOptionsOpen===table.second?{regularOptionsOpen:table.second}:{}),...(table.second&&table.regularPricesOpen===table.second?{regularPricesOpen:table.second}:{}),...(table.second&&validSeparatePreviewCheckpoint(table.separatePreview)?{separatePreview:validSeparatePreviewCheckpoint(table.separatePreview)}:{}),...(table.second&&validSeparateNameSearchCheckpoint(table.separateSearch)?{separateSearch:validSeparateNameSearchCheckpoint(table.separateSearch)}:{})}:null;
 }
 
 function palateReturnMatches(origin) {
