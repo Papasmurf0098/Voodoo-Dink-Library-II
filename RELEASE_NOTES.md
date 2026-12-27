@@ -34,6 +34,8 @@
 
 **Published candidates 982–987:** exact prior details in [987 release archive](RELEASE_NOTES_HISTORY_through-987.md).
 
+**Candidate 996:** Original cocktail build questions search only recorded training ingredient lines; two source-specific examples.
+
 **Candidate 995:** Restore exact previous ingredient question without browser controls.
 
 **Candidate 994:** Positive ingredient questions open recorded word matches with explicit selection and scope.

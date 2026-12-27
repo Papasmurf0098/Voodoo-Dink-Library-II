@@ -21,6 +21,10 @@ Earlier 981,976,971,965,959 verification: [987 recovery archive](NEXT_SESSION_HI
 
 ## Resume the current batch
 
+## Candidate 996 — explicit original-build ingredient questions.
+
+Separate training Ingredients-only field, not catalog ingredients or other build fields; scoped counts and exact return; examples for both corpora. RED2→GREEN2;25/25 both zones including prior question/recovery suites.
+
 ## Candidate 995 — in-app exact return for ingredient question detour.
 
 History marker validates canonical prior question, words, family and all existing filters; inactive pending food, valid marker retained, tampered marker discarded. Back restores prior context/focus, edited query invalidates; direct URL has no Return. RED2→GREEN3;15/15 both zones.
