@@ -468,7 +468,7 @@ function renderShell() {
           </label>
           <div id="labelChecklistExport" class="label-checklist-export" hidden>
             <button type="button" class="text-button service-label-check" data-action="copy-label-checklist" aria-controls="labelChecklistFallback" disabled>Copy label checklist</button>
-            <small class="service-scope">All available profiles in Label checks, not just matching search results.</small>
+            <small class="label-checklist-scope">All available profiles in Label checks, not just matching search results.</small>
             <div id="labelChecklistFallback" hidden>
               <label for="labelChecklistText">Label checklist text · select to copy</label>
               <textarea id="labelChecklistText" rows="6" readonly></textarea>

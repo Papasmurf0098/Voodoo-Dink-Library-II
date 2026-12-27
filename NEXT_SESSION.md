@@ -50,7 +50,7 @@ Live regression: 189×96.59px Stella card action center hit .card-open overlay; 
 
 ## Candidate 828
 
-Checklist text independently useful after paste: exact product reference ABV and recorded proof only where strengthScope is reference, no duplicate conflict line, no manufactured strength for unresolved/menu designation; existing canonical profileUrl strips query/group/filters and supplies public exact name source reference. Original observed fields blank and private copy remains explicit. Synthetic four-member RED→GREEN, focused4/4 UTC; affected24/24 both time zones. No catalog, storage schema or automatic sharing. Full CI/publish pending.
+Checklist text independently useful after paste: exact product reference ABV and recorded proof only where strengthScope is reference, no duplicate conflict line, no manufactured strength for unresolved/menu designation; existing canonical profileUrl strips query/group/filters and supplies public exact name source reference. Original observed fields blank and private copy remains explicit. Synthetic four-member RED→GREEN, focused4/4 UTC; affected24/24 both time zones. No catalog, storage schema or automatic sharing. PR238 initial 827 CI UTC 1,403/1,404 and NY cancelled: hidden checklist helper reused .service-scope, causing the existing exact conditional wine service-brief fixture to read checklist text instead. Reproduced locally, renamed helper to .label-checklist-scope with identical CSS, existing unmodified test GREEN. Candidate 828 includes correction; full CI/publish pending.
 
 ## Guardrails and next steps
 
