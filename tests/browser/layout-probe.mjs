@@ -45,6 +45,8 @@ export const SCENARIOS=Object.freeze({
   'choice-dish-drink':'../../?q=Does+Meiomi+go+with+oysters%3F',
   'choice-two-dishes':'../../?q=Which+wines+pair+with+oysters+and+roasted+chicken%3F',
   'choice-budget-two-dishes':'../../?q=Which+beers+under+%248+pair+with+roasted+chicken+and+Frenchmen+Fried+Oysters%3F',
+  'choice-price-difference':'../../?q=How+much+more+is+Turbo+Lover+than+Black+Magic+Lemonade%3F&menuSection=cocktails',
+  'choice-proof-difference':'../../?q=What+is+the+proof+difference+between+Weller+and+Bernheim+Original+Wheat+Whiskey%3F',
 });
 // Test-only root text scaling. It is not iOS Dynamic Type, page zoom, or
 // a guarantee that px-based app text responds to this simulation.

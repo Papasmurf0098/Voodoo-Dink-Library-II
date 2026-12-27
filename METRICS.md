@@ -16,7 +16,7 @@ Immutable archive manifests are indexed in [README](README.md).
 | Verified 1133–1146 | 2,212→2,258 tests/zone,411→424 paths; exact QA archived. |
 | Physical device | Simulated viewport/text scale; actual iPhone/VoiceOver/offline unverified. |
 
-Exact 981–1005 layout, word-match and benchmark details are retained in [1018 metrics archive](METRICS_HISTORY_through-1018.md). Earlier measurements: [992 archive](METRICS_HISTORY_through-992.md). [976 snapshot](METRICS_HISTORY_through-976.md).
+981–1005 layout and benchmark details: [1018 metrics archive](METRICS_HISTORY_through-1018.md). Earlier measurements: [992 archive](METRICS_HISTORY_through-992.md). [976 snapshot](METRICS_HISTORY_through-976.md).
 
 Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Through 635](METRICS_HISTORY_through-635.md) · [Through 710](METRICS_HISTORY_through-710.md) · [Through 813](METRICS_HISTORY_through-813.md) · [Through 899](METRICS_HISTORY_through-899.md).
 [1012 metrics](METRICS_HISTORY_through-1012.md), [929 metrics](METRICS_HISTORY_through-929.md).
@@ -88,4 +88,4 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 
 1158: 2,291 tests per zone; 442 exact paths; 320×568/root32 proof title y−185…−11→12…186, 7/7 visible and center hit, h97px, zero short targets/overflow. Mixed Watermelon result-count focus on delayed roster; Carbonara Back restored. [Archive](METRICS_HISTORY_through-1158.md).
 
-1166: 2,314 tests/zone,448 paths. Live 320×568/root32: first 2/2 and second 1/1 visible, center hit, h97px/w263; scope y12–229/273; Return y388–485 fully visible. Oyster menu 3/4 initial, 4/4 after Tab, h97; last y446–542 center hit, zero short controls. Four exact workflows; no actual device claim. [Archive](METRICS_HISTORY_through-1166.md).
+1166: 2,314 tests/zone,448 paths. Live 320×568/root32: first 2/2 and second 1/1 visible, center hit, h97px/w263; scope y12–229/273; Return y388–485 fully visible. Oyster menu 3/4 initial, 4/4 after Tab, h97; last y446–542 center hit, zero short controls. Four simulated workflows. [Archive](METRICS_HISTORY_through-1166.md).
