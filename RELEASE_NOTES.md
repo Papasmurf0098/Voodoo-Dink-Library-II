@@ -38,6 +38,8 @@
 
 **Verified revision 1006:** 1,860 tests per zone, 278 exact public paths, eight simulated doubled-text views without measured layout or target issues. Explicit primary and independent tasting-stage questions with exact return and literal-word scope.
 
+**Candidate 1017:** Named strength previews identify when a source explicitly confirms only proof or ABV.
+
 **Candidate 1016:** Named ABV comparisons open the strength reference directly; all comparisons have a strength jump and exact return.
 
 **Candidate 1015:** Tasting answers omit a redundant filter qualifier only when no extra filter is active.

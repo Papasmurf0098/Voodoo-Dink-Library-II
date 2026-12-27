@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1016;
+const APP_REVISION = 1017;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -8417,10 +8417,23 @@ function exactPairingCheckLabel({entry,dish,pair}){
     return [prefix,'editorial suggestion',qualifier,unresolved?'confirmation needed':'',entry.menu?.seasonal?'confirm current seasonal service':'','read rationale and considerations'].filter(Boolean).join(' · ');
   return [prefix,reason,'editorial suggestion',qualifier,'confirm current preparation'].filter(Boolean).join(' · ');
 }
+// A matched source may explicitly state only one of the two stored
+// numbers. Keep that distinction in the glanceable answers as well as
+// the full profile, without weakening alternate/conflict qualifications.
+function numericQuestionQualification(entry,includesProof=false){
+  const info=productStrengthEvidenceInfo(entry);
+  if(recordedStrengthConflict(entry))return 'menu differs';
+  if(info?.status==='conflict')return 'strength sources differ';
+  if(getAlternateStrengthReference(entry))return 'alternate reference in profile';
+  if(info?.status==='recorded-only')return 'numeric source not confirmed';
+  if(info?.status==='matched'&&(info.source?.numericScope==='proof-only'||
+    includesProof&&Number.isFinite(entry.strength?.proof)&&info.source?.numericScope==='abv-only'))return info.label;
+  return '';
+}
 function exactAbvComparisonLabel(entry,second){
   const rows=[entry,second].map(item=>{
     const scope=strengthScopeLabel(item.strength),known=scope==='Reference ABV'&&Number.isFinite(item.strength?.abv);
-    const qualification=known?(recordedStrengthConflict(item)?'menu differs':productStrengthEvidenceInfo(item)?.status==='conflict'?'strength sources differ':getAlternateStrengthReference(item)?'alternate reference in profile':productStrengthEvidenceInfo(item)?.status==='recorded-only'?'numeric source not confirmed':''):'';
+    const qualification=known?numericQuestionQualification(item):'';
     return {item,known,scope,qualification};
   });
   const both=rows.every(row=>row.known),left=entry.strength?.abv,right=second.strength?.abv;
@@ -8432,8 +8445,7 @@ function exactStrengthQuestionLabel(entry,unit=''){
   // Numeric previews are limited to recorded reference bottlings. An
   // alternate market/sample is a separate source, not a replacement value.
   if(label==='Reference ABV'&&Number.isFinite(entry.strength?.abv)){
-    const info=productStrengthEvidenceInfo(entry),menuDiffers=recordedStrengthConflict(entry);
-    const qualification=menuDiffers?'menu differs':info?.status==='conflict'?'strength sources differ':getAlternateStrengthReference(entry)?'alternate reference in profile':info?.status==='recorded-only'?'numeric source not confirmed':'';
+    const qualification=numericQuestionQualification(entry,unit==='proof');
     const check=entry.family==='Beer'?'check served bottle or keg':'check bottle';
     return [prefix,unit==='proof'&&knownProof?entry.strength.proof+' proof':'',formatStrength(entry.strength),qualification,check+' · read scoped reference'].filter(Boolean).join(' · ');
   }

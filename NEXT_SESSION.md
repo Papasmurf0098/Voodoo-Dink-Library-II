@@ -27,6 +27,10 @@ Earlier verification: [1006 recovery archive](NEXT_SESSION_HISTORY_through-1006.
 
 ## Resume the current batch
 
+## Candidate 1017 — show partial numeric evidence in direct answers.
+
+Aperol proof (ABV-only source), Bernheim ABV (proof-only source) and named ABV ranking now show which stored number is sourced; existing alternate/conflict guards retained. RED2→GREEN2; final17/17 each NY/UTC.
+
 ## Candidate 1016 — land explicit ABV comparisons on strength evidence.
 
 Stored reference row gets exact focus, bounded reload token, comparison-top return and optional jump for ordinary comparisons; overview untouched for generic compare; values and caveat before return control. RED3→GREEN3; final 24/24 each NY/UTC.
