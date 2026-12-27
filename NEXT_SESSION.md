@@ -234,3 +234,7 @@ Existing private second dish query accepts same regular base price parser; exact
 ## Candidate 864 — six named whiskey product strengths
 
 Exact sources: Breckenridge43/86, Widow Jane10 45.5/91, Redemption Rye46/92, Sagamore Double Oak48.3/96.6, Milam & Greene Triple Cask47/94 (both); Smooth Ambler Contradiction92 proof-only. 147/188 matching,41 recorded-only; RED2→GREEN2 UTC, final86/86 both timezones. Worker292d1d01438120785c739391/44. Parent863 fb7518bcd474d870dc28a67a6e024b6da246d7d3 tree5699181343f9e21e95726514e231b6eac5b95ce2,125/125 both zones. PR248 corrected CI still pending. No canonical changes.
+
+## Benchmark instrumentation repair carried forward
+
+PR248 corrected head e85087c failed NY CI52053698002 at the synthetic benchmark because the instrumented return-expression matcher did not recognize the new price-aware sort query. This was reproduced locally (SyntaxError) and repaired in the benchmark harness, not by bypassing or weakening its existing filter-call/study partition assertions. The same exact fix is included in this checkpoint. A previously missing 90–100 proof placeholder was separately restored in corrected 862. Preserve both fixes when rebasing onto verified main. The full local 863 UTC run was started before the benchmark repair; if its only failure is this same instrumentation defect, rerun the exact new benchmark and full CI rather than report it passing.
