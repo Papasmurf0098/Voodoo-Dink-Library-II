@@ -16,7 +16,7 @@ test('named original-build comparison exposes exact pages, opens both original s
 test('a missing original source is shown as an evidence gap, not a measured recipe; comparison does not open unbacked build fields',async()=>{
  const u=await mount();try{
   const b=submit(u,'Compare original builds for The Big Lebowski and Bellini');assert.equal(b.hidden,false);assert.match(b.textContent,/Bellini · no exact original training page/i);assert.match(b.textContent,/No two-source original comparison/i);
-  b.click();await until(()=>u.win.document.activeElement.id==='compareHeading');assert.equal(u.$('#compareTraining'),null);assert.ok(u.$('#compareIngredientRow'));
+  b.click();await until(()=>u.win.document.activeElement.id==='compareBuildGapTitle');assert.equal(u.$('#compareTraining'),null);assert.match(u.$('#compareBuildGap').textContent,/Bellini · no exact original training page/);assert.ok(u.$('#compareIngredientRow'));
  }finally{u.close();}
 });
 test('same-entry original comparison retains exact scope focus and respects a user-closed training disclosure',async()=>{
