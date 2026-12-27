@@ -68,6 +68,8 @@ Main 224954e3f5ad80df0694690a17e4d9394438c23b; 2,232 per zone, 417 paths; five s
 ## Verified 1146 (PR297)
 Main 353df16a840f5bcaed8b037f5ef8632f9ebd0640; 2,258/2,258 dual CI/local NY, 424 exact paths. Five partial-name QA scenes 320×568/root32, seven choices center hit, zero issues; exact Weller and Black Magic Back focus. [Exact archive](NEXT_SESSION_HISTORY_through-1146.md).
 
+## Candidate 1158 — archive verified 1152, 436 exact paths and five browser scenes. [Manifest](audits/docs-archive-through-1152.json).
+
 ## Candidate 1157 — three public mixed-name QA scenes plus separate choice/scope geometry and fixed focus trace.
 
 ## Candidate 1156 — same explicit menu chooser for recorded ingredient wording and menu details; domain and requested wording retained.
@@ -78,17 +80,7 @@ Main 353df16a840f5bcaed8b037f5ef8632f9ebd0640; 2,258/2,258 dual CI/local NY, 424
 
 ## Candidate 1153 — retain visible choice scope when it fits; exact choice focus remains, with accessible scope description. 1146 proof heading y−185…−11 at 320×568/root32.
 
-## Candidate 1152 — archive verified 1146 and name-choice QA.
-
-## Candidate 1151 — partial single or one-sided drink pairing for an exact dish; optional roster retry and explicit evidence gaps.
-
-## Candidate 1150 — one partial drink in a scoped tasting, independent review, original field or recorded-list comparison; exact anchor and scope retained.
-
-## Candidate 1149 — partial price questions cannot guess drink vs food; wait for optional menu then explicit choice.
-
-## Candidate 1148 — one unresolved name in exact numeric comparison offers compatible choices, retaining other identity, order and direction.
-
-## Candidate 1147 — immutable verified 1138 archive and measured responsive baseline.
+Candidate 1152, Candidate 1151, Candidate 1150, Candidate 1149, Candidate 1148, Candidate 1147: [verified recovery](NEXT_SESSION_HISTORY_through-1152.md).
 
 ## Candidate 1146 — Five fixed public QA name-choice scenes.
 

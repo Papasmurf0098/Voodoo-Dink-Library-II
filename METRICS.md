@@ -96,3 +96,5 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 [Archive 1138](METRICS_HISTORY_through-1138.md).
 
 [Archive 1146](METRICS_HISTORY_through-1146.md).
+
+1152: 2,276 tests per zone; 436 exact paths; five live simulated phone comparisons verified (proof, independent finish, original glass/garnish, evidence gap, editorial pairing). [Archive](METRICS_HISTORY_through-1152.md).

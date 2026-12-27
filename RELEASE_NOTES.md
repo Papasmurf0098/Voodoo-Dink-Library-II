@@ -54,6 +54,8 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1146:** 2,258 tests per zone; 424 exact paths. Five partial-name workflows and Back verified at 320×568/root32. [PR297](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/297); [Exact archive](RELEASE_NOTES_HISTORY_through-1146.md).
 
+**Candidate 1158:** Preserve exact verified 1152 documentation and publication evidence.
+
 **Candidate 1157:** Check mixed food/drink choice reachability and scope in public responsive QA.
 
 **Candidate 1156:** Extend specific food/drink name recovery to recorded ingredient wording and menu details, not allergen verification.
@@ -64,17 +66,7 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Candidate 1153:** Keep the scope heading visible when it fits with the selected name, preserving exact focus.
 
-**Candidate 1152:** Archive verified 1146 and name-choice QA.
-
-**Candidate 1151:** Resolve a partial drink name against an exact dish, keeping the pairing source and library filters separate.
-
-**Candidate 1150:** Resolve one short name in a scoped reference comparison without changing the requested source or exact counterpart.
-
-**Candidate 1149:** Partial price questions wait for the food roster and avoid cross-domain guesses.
-
-**Candidate 1148:** Resolve one short name in a numeric comparison without changing the exact counterpart, direction or unit.
-
-**Candidate 1147:** Archive verified 1138 and its measured source navigation.
+Verified Candidate 1152, Candidate 1151, Candidate 1150, Candidate 1149, Candidate 1148, Candidate 1147: [full release](RELEASE_NOTES_HISTORY_through-1152.md).
 
 **Candidate 1146:** Privacy-safe name-choice geometry and focus trace.
 
