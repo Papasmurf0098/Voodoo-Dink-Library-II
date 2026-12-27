@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1002;
+const APP_REVISION = 1003;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -63,7 +63,7 @@ const PROGRAM_REFERENCE_CHOICES=Object.freeze({
 const SEARCH_QUESTION_GROUPS=Object.freeze([
   {label:'Menu and dishes',questions:["What are today's specials?","What's in Crabcake Benedict?",'How much is Gumbo Ya Ya?']},
   {label:'Pairing questions',questions:['What pairs with Raw Oysters?','What wine pairs with Raw Oysters?','What pairs with Raw Oysters and Gumbo Ya Ya?','Does Santa Margherita Pinot Grigio pair with Raw Oysters?']},
-  {label:'Drink references',questions:["What's in Black Magic Lemonade?",'Original training build for Black Magic Lemonade','Which cocktails contain orgeat?','Which original cocktail builds use orgeat?','Which bourbons have vanilla on the palate?','What does Meiomi Pinot Noir taste like?','How strong is Monkey Shoulder?','Where is Monkey Shoulder from?','Price of Bourbon Peach Tea','Compare Monkey Shoulder and The Glenlivet 12 Year']}
+  {label:'Drink references',questions:["What's in Black Magic Lemonade?",'Original training build for Black Magic Lemonade','Which cocktails contain orgeat?','Which original cocktail builds use orgeat?','Which bourbons have vanilla on the palate?','Which whiskeys have pine in additional palate notes?','What does Meiomi Pinot Noir taste like?','How strong is Monkey Shoulder?','Where is Monkey Shoulder from?','Price of Bourbon Peach Tea','Compare Monkey Shoulder and The Glenlivet 12 Year']}
 ]);
 const SEARCH_QUESTION_EXAMPLES=Object.freeze(SEARCH_QUESTION_GROUPS.flatMap(group=>group.questions));
 const app = document.querySelector('#app');
@@ -2941,7 +2941,7 @@ function sourceOnlyReferenceLabel(){
   const food=foodProgramQueryProspect();
   if(food?.kind==='dish-price'||food?.kind==='dish-detail')return 'Exact menu reference';
   if(styleQuestionProspect())return 'General style guide';
-  const tasting=tastingQuestionProspect();if(tasting&&!tasting.blocked)return 'Tasting reference search';
+  const tasting=tastingQuestionProspect();if(tasting&&!tasting.blocked)return isAdditionalTastingScope(tasting.stage)?'Independent tasting reference search':'Tasting reference search';
   const ingredient=ingredientQuestionProspect();if(ingredient&&!ingredient.blocked)return ingredient.corpus==='training'?'Original training ingredient search':'Ingredient reference search';
   return '';
 }
@@ -8409,17 +8409,18 @@ function positiveReferenceTerms(words){
   return words.length<=64&&terms.length<=5&&terms.every(term=>/^[a-z0-9]+$/.test(term))&&!terms.some(term=>/^(?:no|not|without|free|exclude|excluding|avoid|and|or|allerg.*|safe|unsafe|dietary|intoleran.*)$/.test(term))?terms:null;
 }
 function tastingQuestionIntent(query){
-  const match=/^(?:what|which) (.+?) have (.+) (?:on|in) the (palate|nose|aroma|finish)$/.exec(normalizeText(query));
+  const text=normalizeText(query),independent=/^(?:what|which) (.+?) have (.+) in (?:the )?(?:additional|independent) (palate|nose|aroma|finish) (?:notes|references)$/.exec(text);
+  const match=independent||/^(?:what|which) (.+?) have (.+) (?:on|in) the (palate|nose|aroma|finish)$/.exec(text);
   if(!match)return null;
   const words=match[2],terms=positiveReferenceTerms(words);
   if(!terms)return null;
-  const stage=match[3]==='palate'?'Palate':match[3]==='finish'?'Finish':'Aroma';
+  const stage=independent?(match[3]==='palate'?'Additional palate / texture':match[3]==='finish'?'Additional finish':'Additional aroma'):(match[3]==='palate'?'Palate':match[3]==='finish'?'Finish':'Aroma');
   let family='',category='';
   if(match[1]!=='drinks'){
     if(Object.hasOwn(PAIRING_QUESTION_FAMILIES,match[1]))family=PAIRING_QUESTION_FAMILIES[match[1]];
     else {const exact=exactPairingQuestionCategory(match[1])||(match[1].endsWith('s')?exactPairingQuestionCategory(match[1].slice(0,-1)):null);if(!exact)return null;({family,category}=exact);}
   }
-  if(!state.entries.some(entry=>(!family||entry.family===family)&&(!category||entry.category===category)&&terms.every(term=>entry._tastingStageTokens?.[stage]?.includes(term))))return null;
+  if(!state.entries.some(entry=>(!family||entry.family===family)&&(!category||entry.category===category)&&terms.every(term=>(independent?entry._tastingLiteralReviewTokens?.[stage]:entry._tastingStageTokens?.[stage])?.includes(term))))return null;
   return {words,family,category,stage};
 }
 function tastingQuestionProspect(){
@@ -8455,7 +8456,7 @@ function renderTastingQuestion(){
   back.hidden=!marker;back.disabled=!marker;
   button.hidden=!target;button.disabled=!target||target.blocked;button.dataset.words=target?.words||'';button.dataset.family=target?.family||'';button.dataset.tastingCategory=target?.category||'';button.dataset.stage=target?.stage||'';button.dataset.count=target?String(target.count):'';
   if(target){
-    const count=target.count+' exact recorded '+target.stage+' word match'+(target.count===1?'':'es'),scope=target.category||target.family,changes=[target.family&&state.family==='All'?target.family+' family':'',target.category&&state.category==='All'?target.category+' category':''].filter(Boolean);
+    const count=target.count+(isAdditionalTastingScope(target.stage)?' exact independent '+target.stage.slice('Additional '.length):' exact recorded '+target.stage)+' word match'+(target.count===1?'':'es'),scope=target.category||target.family,changes=[target.family&&state.family==='All'?target.family+' family':'',target.category&&state.category==='All'?target.category+' category':''].filter(Boolean);
     const label=target.blocked?'Requested '+scope+' is outside current family/category filters · change filters first':count+' for '+target.words+(changes.length?' · select '+changes.join(' and '):'')+' · keep other filters · not verified venue taste or ingredients';
     renderDirectAnswer(button,label,!target.blocked,[count]);
   }
