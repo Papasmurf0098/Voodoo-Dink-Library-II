@@ -2,6 +2,7 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
+| 837 candidate | Six exact strength references bring matching evidence 43→49 / 188 cards, recorded-only 145→139. Three producer and three U.S. distributor technical sheets; ABV-only explicit on rum references, no proof inferred or venue confirmation. RED2→GREEN15/15 UTC and16/16 NY. |
 | 836 candidate | Exact source-support recall coverage 38→43 of 188; five verified producer bottling/reference numbers agree with unchanged catalog, recorded-only 150→145. Two RED→GREEN tests; 13 affected UTC and 14 NY. Direct link and checked date in profile source section and answer, no venue claim. |
 | 835 candidate | 3 mismatched-sample reference cards removed from recall, all original profiles retained; 188 cards (107 Whiskey,71 Spirit,9 Beer,1 RTD; bands11/73/104), 38 explicitly matching source support, 150 recorded-only with caveat. RED3→GREEN7/7 including prior four tests. No catalog data changes or venue strength inference. |
 | 834 candidate | Exact eligible product-reference strength cards191/223 numeric references (108 Whiskey,73 Spirit,9 Beer,1 RTD), ABV bands11/75/105; uncertain/conflicting labels excluded. No prior strength practice mode; source fingerprints and pause per explicit band. Four focused UTC tests RED→GREEN; no physical/venue proof claim. |

@@ -1,5 +1,20 @@
 # Current audit status · December 27, 2026
 
+## Candidate837 · exact U.S. whiskey, vodka and rum references
+
+Six further product-strength source checks retrieved Dec 27, 2026. Original catalog and prior sensory history preserved. No proof, strength or physical package measurement inferred.
+
+| Exact catalog ID | Explicit source number | Retrieved evidence |
+|---|---|---|
+| jack-daniels-old-no-7-tennessee-whiskey | 80 proof | [Producer 2015 press fact sheet](https://pressroom.jackdaniels.com/wp-content/uploads/2015/01/Old-No.7-Fact-Sheet.pdf#page=1); [current producer press room](https://pressroom.jackdaniels.com/products/) separately repeats 80 proof. |
+| jack-daniels-single-barrel-select | 94 proof | [Producer press room](https://pressroom.jackdaniels.com/products/), Single Barrel Tennessee Whiskey vs separate Rye and variable Barrel Proof; [producer fact sheet](https://pressroom.jackdaniels.com/wp-content/uploads/2015/01/Single-Barrel-Fact-Sheet.pdf#page=1) agrees. |
+| grey-goose-vodka | 40% ABV, 80 proof | [Producer original vodka FAQ](https://www.greygoose.com/faqs/what-is-the-alcohol-content-of-grey-goose-vodka.html). |
+| planteray-3-stars | 41.2% ABV | [U.S. 750mL distributor-hosted branded technical product sheet, page 1](https://www.pacificedgesales.com/wp-content/uploads/formidable/6/Planteray_Rum_3stars_product_sheet_750ml_US_tbv-1.pdf#page=1), comma decimal normalized. |
+| planteray-original-dark | 40% ABV | [U.S. 750mL distributor-hosted branded technical product sheet, page 1](https://www.pacificedgesales.com/wp-content/uploads/formidable/6/Planteray_Rum_OriginalDark_product_sheet_750ml_US.pdf#page=1). |
+| planteray-stiggins-fancy-pineapple | 40% ABV | [U.S. 750mL distributor-hosted branded technical product sheet, page 1](https://www.pacificedgesales.com/wp-content/uploads/formidable/6/Planteray_Rum_Stiggins_product_sheet_750ml_US.pdf#page=1). |
+
+All six agree with already-recorded catalog numbers. The three rum sheets provide ABV rather than a separately printed proof value; user-facing source scope says so. Producer site visible pages provided identities but no retrieved numeric ABV, so the distributor-hosted sheets are accurately attributed rather than called direct producer-site proof. No venue bottle confirmation.
+
 ## Candidate836 · separate exact product-strength checks
 
 Producer pages retrieved Dec 27, 2026, supporting only exact named bottle/product reference. Numeric data, old flavor reviews, menu stock and serving portions are unchanged. The numeric source-support record is separate from prior sensory source records.
