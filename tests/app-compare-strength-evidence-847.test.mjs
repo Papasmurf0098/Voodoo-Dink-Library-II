@@ -8,13 +8,13 @@ async function comparison(left,right,fn){
  finally{ui.close();}
 }
 test('comparison keeps the original numbers and separately exposes exact source scope without a venue claim',async()=>{
- await comparison('evan-williams-1783-small-batch','belle-meade-sour-mash-straight-bourbon-whiskey',ui=>{
+ await comparison('evan-williams-1783-small-batch','herradura-blanco',ui=>{
   const cells=[...ui.$(row).querySelectorAll('[data-strength-evidence]')];
   assert.deepEqual(cells.map(c=>c.dataset.strengthEvidence),['matched','recorded-only']);
   assert.match(cells[0].textContent,/45\.0% ABV.*90\.0 proof/s);
   assert.match(cells[0].textContent,/Proof explicitly sourced.*ABV recorded/s);
   const link=cells[0].querySelector('a');assert.match(link.href,/evanwilliams\.com/);assert.match(link.getAttribute('aria-label'),/Evan Williams 1783/);
-  assert.equal(cells[1].querySelector('a'),null);assert.match(cells[1].textContent,/45\.2% ABV.*90\.4 proof/s);
+  assert.equal(cells[1].querySelector('a'),null);assert.match(cells[1].textContent,/40\.0% ABV.*80\.0 proof/s);
   assert.match(ui.$(row).textContent,/not verified venue strength or serving size/);
   assert.equal(ui.$('#profileSources').open,false);
  });

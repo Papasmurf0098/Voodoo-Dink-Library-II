@@ -1,5 +1,9 @@
 # Voodoo Drink Library II · verified recovery handoff
 
+## Candidate 879 — reviewed whiskey numeric evidence
+
+Nine named dated reviews opened and numeric fields checked: 179/187 eligible references matched, eight recorded-only. Proof-only Rock Hill Farms/Straight Edge, both Jim Beam Bonded, others ABV-only; no catalog edits. Two distinct nonmatching reviewed samples (Ichiro and Pepper PXI) need the separate label-check scope rather than a matching reference. Broad83/83 each zone.
+
 ## Candidate 878 — combined Dessert price matches
 
 Exact equivalent Lunch/Dinner daypart, portion, source and checked date required to group. Dessert projection or both matched parts may combine, but Lunch-only remains separate. RED2→GREEN2; affected30/30 each zone. Next: complete remaining exact strength reference evidence, preserve distinctions.
