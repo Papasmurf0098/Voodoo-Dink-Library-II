@@ -60,6 +60,10 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1175:** 2,342 tests per zone, 454 paths; six simulated responsive wording, identity, and pairing flows. [PR301](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/301) · [Exact archive](RELEASE_NOTES_HISTORY_through-1175.md).
 
+**Verified 1183:** 2,366 tests per zone, 460 exact paths; scope labels shorter at doubled text and six live comparison flows. [PR302](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/302) · [Exact archive](RELEASE_NOTES_HISTORY_through-1183.md).
+
+**Candidate 1194:** Explain scoped separate options in existing guide; archive verified history.
+
 **Candidate 1193:** Separate options show scoped palate/vintage references.
 
 **Candidate 1192:** v31 search/more/budget QA.
@@ -80,21 +84,7 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Candidate 1184:** Manual price scope.
 
-**Candidate 1183:** Preserve exact verified development and deployment evidence.
-
-**Candidate 1182:** Shorter exact comparison choice scope.
-
-**Candidate 1181:** General Compare guide and QA routes.
-
-**Candidate 1180:** Explicit general comparison name choices.
-
-**Candidate 1179:** Ordinary Compare scoped price and strength differences.
-
-**Candidate 1178:** Difference-question guide and QA.
-
-**Candidate 1177:** Reference-only strength point differences.
-
-**Candidate 1176:** Show recorded price differences for matched placements, never unlike units or an overall mixed-price rank.
+Verified Candidate 1183, Candidate 1182, Candidate 1181, Candidate 1180, Candidate 1179, Candidate 1178, Candidate 1177, Candidate 1176 · [full release](RELEASE_NOTES_HISTORY_through-1183.md).
 
 Verified Candidate 1175, Candidate 1174, Candidate 1173, Candidate 1172, Candidate 1171, Candidate 1170, Candidate 1169, Candidate 1168, Candidate 1167 · [full release](RELEASE_NOTES_HISTORY_through-1175.md).
 
