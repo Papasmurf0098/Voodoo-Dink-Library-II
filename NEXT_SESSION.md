@@ -17,6 +17,10 @@ Earlier 959,954,947 and 939 actual verification is retained in the [965 recovery
 
 ## Resume the current batch
 
+## Candidate 973 — exact named drink/dish relationship question
+
+Does Santa Margherita Pinot Grigio pair with Raw Oysters? Opens exact reviewed reason, retains Gumbo selection and original query. Meiomi + oysters has no reviewed relationship; explicit evidence gap not unsuitable. Private/partial/allergy/incompatible phrases excluded; pending food and same-entry negative note restored only after validation, focus kept. RED2→GREEN2; final profile and table guards 31/31 each zone. No data changes.
+
 ## Candidate 972 — exact two-dish pairing question opens the existing shared table
 
 Exact two distinct dishes only. Raw Oysters + Gumbo Ya Ya in Wine → one shared reviewed Santa Margherita profile, zero stays zero, first dish without evidence gives honest gap. Explicit selection and exact Back retain old primary/second, query and filters; no shared URL second or inference. RED2→GREEN2, final table and archive guards 33/33 each zone. No data change.
