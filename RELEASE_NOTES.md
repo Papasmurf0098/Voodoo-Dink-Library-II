@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 868:** Search between two dollar values (for example, between $10 and $15) in any regular menu price lookup. Both endpoints count, exact printed units and portions remain distinct, invalid reversed bounds explain how to correct, and specials are not silently included.
+
 **Candidate 867:** Five matching ABV-only references: Crown Royal Fine De Luxe, Empress 1908 Indigo Gin and all three separately named Don Fulano core tequilas. Distinguish producer declaration from dated independently judged samples; proof remains catalog-recorded. 147→152 of 188 eligible numeric reference cards.
 
 **Candidate 866:** Compare price searches give you a direct dated menu-source link alongside matching candidates, without opening each profile. The link remains focused through equivalent redraws and same-tab reloads; if the source becomes unavailable or search turns ordinary, it hides and returns focus safely. No claim about current prices or available stock.

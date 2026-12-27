@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 867;
+const APP_REVISION = 868;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -615,7 +615,7 @@ function renderShell() {
           </div>
           <div class="filter-group"><label class="filter-label" for="menuSelect">Menu status</label><select id="menuSelect" class="select-control"><option value="">All records</option><option value="listed">Menu listed</option><option value="not-found">Not found on menu</option></select></div>
           <div class="filter-group" id="menuSectionFilter"><label class="filter-label" for="menuSectionSelect">Menu section or special</label><select id="menuSectionSelect" class="select-control" aria-describedby="menuSectionScope"><option value="">Any menu section</option>${Object.entries(BEVERAGE_MENU_SECTIONS).map(([key,label])=>`<option value="${key}">${escapeHtml(label)}</option>`).join('')}</select><small id="menuSectionScope" class="menu-section-scope">Dated menu sections, not current hours or stock.</small>${happyHourRateMarkup('beverageHappyHourRates')}</div>
-          <div class="filter-group"><label class="filter-label" for="strengthScopeSelect">Strength / label evidence</label><select id="strengthScopeSelect" class="select-control" aria-describedby="strengthSearchHint"><option value="">Any evidence</option><optgroup label="Evidence type">${Object.entries(STRENGTH_SCOPES).filter(([key])=>!Object.hasOwn(REFERENCE_ABV_RANGES,key)).map(([key,label]) => `<option value="${key}">${escapeHtml(label)}</option>`).join('')}</optgroup><optgroup label="Numeric product reference ranges">${Object.entries(REFERENCE_ABV_RANGES).map(([key,label])=>`<option value="${key}">${escapeHtml(label)}</option>`).join('')}</optgroup></select><small id="strengthSearchHint" class="menu-section-scope">All text search also accepts 90–100 proof, under 40% ABV, or under $15 for published regular prices.</small></div>
+          <div class="filter-group"><label class="filter-label" for="strengthScopeSelect">Strength / label evidence</label><select id="strengthScopeSelect" class="select-control" aria-describedby="strengthSearchHint"><option value="">Any evidence</option><optgroup label="Evidence type">${Object.entries(STRENGTH_SCOPES).filter(([key])=>!Object.hasOwn(REFERENCE_ABV_RANGES,key)).map(([key,label]) => `<option value="${key}">${escapeHtml(label)}</option>`).join('')}</optgroup><optgroup label="Numeric product reference ranges">${Object.entries(REFERENCE_ABV_RANGES).map(([key,label])=>`<option value="${key}">${escapeHtml(label)}</option>`).join('')}</optgroup></select><small id="strengthSearchHint" class="menu-section-scope">All text search also accepts 90–100 proof, under 40% ABV, or under $15 / between $10 and $15 for published regular prices.</small></div>
           <div class="filter-group filter-group--density">
             <span class="filter-label">Density</span>
             <div class="segmented-control">
@@ -2629,6 +2629,10 @@ function renderMenuScopeRecovery(navigationCounts,resultCount){
 function activeExactStrengthQuery(){
   return !state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly?parseReferenceStrengthQuery(state.query):null;
 }
+function regularPriceRangeNote(query){
+  if(query?.kind!=='range')return '';
+  return query.valid?' Inclusive range: both endpoints count.':' Invalid price range: enter the lower amount first.';
+}
 function activeRegularDrinkPriceQuery(){
   return !state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly?parseRegularDishPriceQuery(state.query):null;
 }
@@ -2772,7 +2776,7 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
   const priceNote=document.querySelector('#drinkPriceLookupScope');
   const matchedSource=exactPrice?visible.flatMap(entry=>matchingRegularDrinkPriceRates(entry,exactPrice,state.menuSection))[0]:null;
   const priceLink=matchedSource&&safeUrl(matchedSource.sourceUrl);
-  const noteMarkup=exactPrice?'Published regular drink price search. Each match has at least one listed amount in the selected menu context. Printed price units remain distinct, not a common per-person or per-drink budget; special rates and unknown prices are separate. Confirm current price, unit and service.'+(priceLink?` Checked ${escapeHtml(matchedSource.checkedAt)}. <a href="${escapeAttribute(priceLink)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular drink menu price source (opens in a new tab)">Menu source ↗</a>`:''):'';
+  const noteMarkup=exactPrice?'Published regular drink price search. Each match has at least one listed amount in the selected menu context. Printed price units remain distinct, not a common per-person or per-drink budget; special rates and unknown prices are separate. Confirm current price, unit and service.'+regularPriceRangeNote(exactPrice)+(priceLink?` Checked ${escapeHtml(matchedSource.checkedAt)}. <a href="${escapeAttribute(priceLink)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular drink menu price source (opens in a new tab)">Menu source ↗</a>`:''):'';
   if(priceNote.innerHTML!==noteMarkup){if(priceNote.contains(document.activeElement))elements.resultCount.focus({preventScroll:true});priceNote.innerHTML=noteMarkup;}
   priceNote.hidden=!exactPrice||Boolean(studyRound);
   const regularPriceScan=renderRegularPriceScan(results,visible);
@@ -4079,7 +4083,7 @@ function renderDishLookup({syncStudy=true}={}) {
   empty.hidden=results.length>0;
   if(!empty.hidden){
     const recorded=lookupSearch(state.food,field.value,service.value).filter(dish=>!dishLookupExactId||dish.id===dishLookupExactId);
-    const message=priceQuery&&Object.hasOwn(DISH_PROGRAMS,service.value)?'Regular price lookup does not search special rates. Show all services or choose an ordinary meal service.':dishLookupExactId?'The selected exact dish has no matches with this service and drink selection. Change service or show all matching dishes.':only&&recorded.length
+    const message=priceQuery?.kind==='range'&&!priceQuery.valid?regularPriceRangeNote(priceQuery).trim():priceQuery&&Object.hasOwn(DISH_PROGRAMS,service.value)?'Regular price lookup does not search special rates. Show all services or choose an ordinary meal service.':dishLookupExactId?'The selected exact dish has no matches with this service and drink selection. Change service or show all matching dishes.':only&&recorded.length
       ? 'No dishes match these drink filters and dish search. Turn off “Only dishes with matching drinks” to see matching menu dishes.'
       : optionsOnly?'No recorded regular add-ons or requests match these words and service. These choices are documented only for regular Lunch/Dinner.'
       : 'No recorded dishes match these words and service. Try changing only the dish lookup.';
@@ -4108,7 +4112,7 @@ function renderDishLookup({syncStudy=true}={}) {
   renderProgramPriceScope("dishRegularPriceScope",priceQuery?null:priced.find(row=>row.regularRate)?.regularRate,true);
   const priceSource=priceQuery?priced.find(row=>row.priceMatches.length)?.priceMatches[0]:null;
   const priceSourceUrl=priceSource&&safeUrl(priceSource.sourceUrl);
-  const priceScopeMarkup=priceQuery?'Published regular menu price search. A dish matches if at least one listed base price or portion matches. Matching parts are emphasized; other portions are shown for context. Specials, combinations and add-ons are separate. Confirm current prices and portions.'+(priceSourceUrl?` Checked ${escapeHtml(priceSource.checkedAt)}. <a href="${escapeAttribute(priceSourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular menu price source (opens in a new tab)">Menu source ↗</a>`:''):'';
+  const priceScopeMarkup=priceQuery?'Published regular menu price search. A dish matches if at least one listed base price or portion matches. Matching parts are emphasized; other portions are shown for context. Specials, combinations and add-ons are separate. Confirm current prices and portions.'+regularPriceRangeNote(priceQuery)+(priceSourceUrl?` Checked ${escapeHtml(priceSource.checkedAt)}. <a href="${escapeAttribute(priceSourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular menu price source (opens in a new tab)">Menu source ↗</a>`:''):'';
   if(priceLookupScope.innerHTML!==priceScopeMarkup){
     if(priceLookupScope.contains(document.activeElement))field.focus({preventScroll:true});
     priceLookupScope.innerHTML=priceScopeMarkup;
@@ -4591,7 +4595,7 @@ function renderTablePairing(results){
   ];
   searchCount.hidden=false;searchClear.hidden=!query;
   const searchLabel=query.trim()
-    ? `${matching.length} matching ${matching.length===1?'dish':'dishes'}${pinned?' · current choice retained':''}${priceQuery?' · Published regular price matches; special or combination prices are separate. Check full portion rates and current prices.':''}`
+    ? `${matching.length} matching ${matching.length===1?'dish':'dishes'}${pinned?' · current choice retained':''}${priceQuery?' · Published regular price matches; special or combination prices are separate. Check full portion rates and current prices.'+regularPriceRangeNote(priceQuery):''}`
     : `${matching.length} recorded dishes`;
   if(searchCount.textContent!==searchLabel)searchCount.textContent=searchLabel;
   select.disabled=!matching.length&&!pinned;
@@ -6114,7 +6118,7 @@ function renderCompareResults(query,{visible=COMPARE_STEP,append=false,librarySe
   const firstRate=priceQuery&&matches.length?matchingRegularDrinkPriceRates(matches[0],priceQuery,priceSection)[0]:null;
   syncComparePriceSource(firstRate);
   if(priceQuery){
-    status.textContent+=' · Published regular price lookup; printed units remain distinct, special rates are excluded. Confirm current price and service.'+(firstRate?' Checked '+firstRate.checkedAt+'.':' No published regular price matches this selection.');
+    status.textContent+=' · Published regular price lookup; printed units remain distinct, special rates are excluded. Confirm current price and service.'+regularPriceRangeNote(priceQuery)+(firstRate?' Checked '+firstRate.checkedAt+'.':' No published regular price matches this selection.');
   }
   more.hidden=count>=matches.length;
   more.textContent=`Show ${Math.min(COMPARE_STEP,matches.length-count)} more matches`;
@@ -7567,7 +7571,7 @@ function emptyState(counts,strengthCounts=new Map(),tastingCounts=new Map(),dish
   const withoutPriceCount=priceQuery&&!isEmptyCollection&&!state.pendingDish
     ? filterCatalog(state.entries,{...state,query:''},{members:group?new Set(group.ids):null}).length:0;
   if(priceQuery&&!isEmptyCollection){
-    copy=['No matching published regular prices','No exact regular menu price fits this search and selection. Unknown prices and specials are separate; this does not mean the drink is unavailable.'];
+    copy=priceQuery.kind==='range'&&!priceQuery.valid?['Invalid price range',regularPriceRangeNote(priceQuery).trim()]:['No matching published regular prices','No exact regular menu price fits this search and selection. Unknown prices and specials are separate; this does not mean the drink is unavailable.'];
   }
 
   return `<div class="empty-state">

@@ -2,6 +2,7 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
+| 868 candidate | Explicit inclusive cents range across four existing search surfaces, no new controls. Synthetic between $11.99 and $12 matches Gumbo Lunch small only (full price context retained); two exact regular Brunch $18 candidates and no $17.99 promotional candidate. Reversed range zero and clear guidance with pinned choice/compare intact. Final153/153 both zones. |
 | 867 candidate | Five ABV-only exact references, one producer declaration and four dated independently judged samples, source-matched147→152/188,36 recorded-only. Comparison preserves separate Blanco/Reposado sample links. Historic 55 and current additive checkpoint still asserted exactly; final107/107 each zone. |
 | 866 candidate | One source link instead of opening a matching candidate profile and locating its recorded price. Synthetic $13.99 six candidates, source dated Dec26; exact Brunch $18 two, $17.99 promotion zero and no source link. Focus checkpoint and same-tab restore/private public-link guard tested; final92/92 both zones. |
 | 865 candidate | Synthetic unmatched beer price search retains fried-oysters pairing and returns its exact counted profiles with one tap; a private Saved group returns its sole member, unchanged membership. Stale debounce action rejected; ordinary training fallback remains. Final35/35 both zones; physical layout pending. |

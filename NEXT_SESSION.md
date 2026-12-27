@@ -250,3 +250,7 @@ Compare price candidates expose the exact dated regular menu source in a single 
 ## Candidate 867 — five named independent/producer numeric strength references
 
 Crown Royal Fine De Luxe US producer 40% ABV; four independent judged samples (Empress Indigo 42.5% March 18 2024; Don Fulano Blanco, Reposado, Añejo 40% respectively March 25, May 28, May 18 2026). All ABV-only, proof remains recorded. 147→152/188 matching,36 recorded-only, no venue bottle claim. RED2→GREEN2; initial broad UTC 101/107 due prior exact roster counts and 839 historical fixture masking only earlier additions. Updated those exact expectations (152 current,153 additive,142 remaining, still 55 historical by masking all five exact new ids); final107/107 both zones. Worker ddd644d17538e66e5e394e58/44. No canonical data changes. Full CI pending.
+
+## Candidate 868 — inclusive explicit price ranges
+
+Existing drink, dish, comparison and second-dish search accept explicit between $10 and $15 (both endpoints included, integer cents). Reversed explicit range shows invalid lower-first guidance with zero matches/no source link; ordinary text/dashed cue and special exclusions unchanged. Exact Gumbo Lunch $11.99 small matching range retains full $21.99 large context, $17.99–18 Brunch comparison named $18 regular entries only. RED4→GREEN4; final153/153 each zone including existing price, range, worker and performance guards. Worker b2c5e2e0ddebbed2127fad2a/44. No canonical data changes.
