@@ -26,6 +26,8 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1071:** 2,020 tests per zone;344 paths; spoken comparison and source navigation verified. [PR283](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/283).
 
+**Candidate 1086:** Exact shared regular menu amounts are visible even when multiple placements prevent overall ranking. Promotions and different units remain separate.
+
 **Candidate 1085:** Compare a specific original training field directly; source pages, separate recipe scope and missing-source action preserved.
 
 **Candidate 1084:** Direct named independent review comparison, optionally stage-specific, retains separate sample context and source gaps.

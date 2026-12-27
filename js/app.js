@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1085;
+const APP_REVISION = 1086;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -7181,6 +7181,7 @@ function comparisonMenuPriceMarkup(entries){
     return '<p class="comparison-hint" data-compare-price-match="'+escapeAttribute(entry.id)+'">'+escapeHtml(text)+'</p>';
   };
   const scope= comparison?[comparison.rank,comparison.scope,state.menuSection?'Current menu section only':'Regular price scope only','Separate displayed placements and promotions are not part of this ranking.'].filter(Boolean).join(' · '):'';
+  const shared= comparison?.shared.length?'<section id="compareSharedPricePlacements" aria-label="Exact shared regular price placements"><p class="comparison-hint"><strong>Same placement amounts only</strong> · not an overall ranking.</p>'+comparison.shared.map(pair=>'<p>'+escapeHtml(sharedRegularPriceLabel(pair,entries))+'</p>').join('')+'</section>':'';
   const sources=new Map();
   for(const row of all){
     const url=safeUrl(row.sourceUrl);
@@ -7189,7 +7190,7 @@ function comparisonMenuPriceMarkup(entries){
     sources.get(url).add(row.checkedAt);
   }
   const sourceMarkup=[...sources].map(([url,dates])=>`Checked ${[...dates].sort().map(escapeHtml).join(' · ')}. <a class="training-source-link" href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Published drink price source (opens in new tab)">Menu source ↗</a>`).join(' ');
-  return `<section id="compareMenuPriceReference" aria-labelledby="compareMenuPriceHeading"><h4 id="compareMenuPriceHeading" tabindex="-1">Published menu price references</h4>${budget?`<p id="comparePriceBudget" role="note" class="comparison-hint">${escapeHtml(budgetScope)}</p>`:''}<div class="compare-columns">${prices.map(({rows,brunchConflict},index)=>`<div><span class="comparison-sr">${escapeHtml(entries[index].name)}: </span>${budgetMatch(entries[index])}${rows.length?rows.map(row=>`<p><strong>${escapeHtml(row.rate)}</strong> · ${escapeHtml(row.label)}</p>`).join(''):'<p>No exact published price recorded.</p>'}${brunchConflict?'<p class="comparison-hint">Different published rates; confirm current price and charging unit.</p>':''}</div>`).join('')}</div>${scope?`<p id="compareRegularPriceQuestion" class="comparison-hint" role="note">${escapeHtml(scope)}</p>`:''}<p class="comparison-hint">${sourceMarkup} Confirm current price, portion and eligibility; not an availability or package-size guarantee.</p><button type="button" class="text-button compare-return-overview" data-action="compare-return-price" aria-controls="compareHeading">Back to comparison top ↑</button></section>`;
+  return `<section id="compareMenuPriceReference" aria-labelledby="compareMenuPriceHeading"><h4 id="compareMenuPriceHeading" tabindex="-1">Published menu price references</h4>${budget?`<p id="comparePriceBudget" role="note" class="comparison-hint">${escapeHtml(budgetScope)}</p>`:''}${shared}<div class="compare-columns">${prices.map(({rows,brunchConflict},index)=>`<div><span class="comparison-sr">${escapeHtml(entries[index].name)}: </span>${budgetMatch(entries[index])}${rows.length?rows.map(row=>`<p><strong>${escapeHtml(row.rate)}</strong> · ${escapeHtml(row.label)}</p>`).join(''):'<p>No exact published price recorded.</p>'}${brunchConflict?'<p class="comparison-hint">Different published rates; confirm current price and charging unit.</p>':''}</div>`).join('')}</div>${scope?`<p id="compareRegularPriceQuestion" class="comparison-hint" role="note">${escapeHtml(scope)}</p>`:''}<p class="comparison-hint">${sourceMarkup} Confirm current price, portion and eligibility; not an availability or package-size guarantee.</p><button type="button" class="text-button compare-return-overview" data-action="compare-return-price" aria-controls="compareHeading">Back to comparison top ↑</button></section>`;
 }
 // Mark only literal source text shared within the same field. Never infer
 // equivalent products, quantities, recipes or absent ingredients from a list.
@@ -8948,11 +8949,27 @@ function exactPriceComparisonContext(entry,second,direction='lower'){
   const [left,right]=rows,known=left.comparable&&right.comparable&&left.comparable.key===right.comparable.key;
   const rank=known?left.comparable.cents===right.comparable.cents?'equal recorded amount':((direction==='higher'?left.comparable.cents>right.comparable.cents:left.comparable.cents<right.comparable.cents)?left.item.name:right.item.name)+' '+direction+' recorded amount':'no comparable regular price ranking (different or missing placements/units)';
   const scope=known?'same published placement · '+(left.comparable.unit||'unit not separately stated')+' · checked '+left.rate.checkedAt:'';
-  return {rows,rank,scope};
+  // A multi-placement question has no overall rank. Surface only exact
+  // uniquely matched source/heading/window/date/unit pairs, never select
+  // a single price implicitly or compare across placements.
+  const perPlacement=rows.map(({rates})=>{
+    const groups=new Map();
+    for(const rate of rates){const comparable=comparableRegularRate(rate);if(!comparable)continue;const list=groups.get(comparable.key)||[];list.push({rate,comparable});groups.set(comparable.key,list);}
+    return groups;
+  });
+  const shared=known?[]:[...perPlacement[0]].flatMap(([key,options])=>{
+    const other=perPlacement[1].get(key);
+    return options.length===1&&other?.length===1?[{left:options[0],right:other[0]}]:[];
+  });
+  return {rows,rank,scope,shared};
+}
+function sharedRegularPriceLabel(pair,entries){
+  const {left,right}=pair,{rate,comparable}=left;
+  return ['Shared placement only: '+(rate.section==='brunch'?'Brunch · ':'')+rate.heading,rate.window,entries[0].name+' '+rate.rate,entries[1].name+' '+right.rate.rate,comparable.unit||'unit not separately stated','checked '+rate.checkedAt].filter(Boolean).join(' · ');
 }
 function exactPriceComparisonAnswer(entry,second,direction){
-  const {rows,rank,scope}=exactPriceComparisonContext(entry,second,direction);
-  return {label:['Recorded regular price comparison',...rows.map(row=>row.item.name+' · '+row.displayed),rank,scope,'confirm current price, unit and service · open comparison'].filter(Boolean).join(' · '),outcome:rank};
+  const {rows,rank,scope,shared}=exactPriceComparisonContext(entry,second,direction);
+  return {label:['Recorded regular price comparison',...rows.map(row=>row.item.name+' · '+row.displayed),rank,scope,...shared.slice(0,1).map(pair=>sharedRegularPriceLabel(pair,[entry,second])),shared.length>1?'Read '+shared.length+' separate shared placements':'','confirm current price, unit and service · open comparison'].filter(Boolean).join(' · '),outcome:rank};
 }
 function exactNumericComparisonAnswer(entry,second,unit,direction='higher'){
   const proof=unit==='proof-compare',number=proof?'proof':'abv',label=proof?'proof':'ABV';
