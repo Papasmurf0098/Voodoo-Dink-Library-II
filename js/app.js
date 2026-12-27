@@ -27,7 +27,7 @@ import {
   isAdditionalTastingScope,
   searchMatchContext,
   searchMatchExcerpts,
-  searchDishes, prepareDishSearch, searchDishLookup, searchBrunchStandaloneOrdering, KIDS_MENU_REFERENCE, ALLERGEN_GUIDE_LINKS, BRUNCH_ORDERING_REFERENCE, kidsMenuQueryMatch, getMenuOrderingStudyCards, parseRegularDishPriceQuery, matchingRegularDishPriceRates, matchingRegularDrinkPriceRates, searchDishRegularOptions, dishRegularOptionMatches, getDishMenuLinks, getPublishedDishLookupRate, getPublishedRegularDishRate, getPublishedDessertDishRate, getPublishedRegularDishRates, regularDishPriceNeedsRecheck, getPublishedDishServiceRates, getPublishedLunchComboScope, YOU_PICK_TWO_PRICE_REFERENCE,
+  searchDishes, prepareDishSearch, searchDishLookup, searchBrunchStandaloneOrdering, KIDS_MENU_REFERENCE, DESSERT_SCOOP_REFERENCE, isDessertScoopQuery, ALLERGEN_GUIDE_LINKS, BRUNCH_ORDERING_REFERENCE, kidsMenuQueryMatch, getMenuOrderingStudyCards, parseRegularDishPriceQuery, matchingRegularDishPriceRates, matchingRegularDrinkPriceRates, searchDishRegularOptions, dishRegularOptionMatches, getDishMenuLinks, getPublishedDishLookupRate, getPublishedRegularDishRate, getPublishedDessertDishRate, getPublishedRegularDishRates, regularDishPriceNeedsRecheck, getPublishedDishServiceRates, getPublishedLunchComboScope, YOU_PICK_TWO_PRICE_REFERENCE,
   DISH_SERVICES,DISH_PROGRAMS,DISH_LOOKUP_SERVICES,dishServiceMatches,dishLookupServiceLabel,getVenueDishDayShortcut,
   dishSearchAlias, dishServiceContextMatch,
   searchComparison,
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 900;
+const APP_REVISION = 901;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -532,6 +532,13 @@ function renderShell() {
               <ul id="dishBrunchStandaloneRows"></ul>
               <p class="dish-lookup-note">Standalone menu prices, not included side choices or add-on charges. Separate ordering reference, not pairing records. Confirm actual price, portion and availability.</p>
               <a class="text-button dish-kids-jump" href="${escapeAttribute(BRUNCH_ORDERING_REFERENCE.sourceUrl)}" target="_blank" rel="noopener noreferrer">Official menu ↗ · checked ${escapeHtml(BRUNCH_ORDERING_REFERENCE.checkedAt)}</a>
+            </section>
+            <section id="dishDessertScoopReference" class="dish-kids-reference" aria-labelledby="dishDessertScoopTitle" hidden>
+              <h3 id="dishDessertScoopTitle" tabindex="-1">Additional ice cream scoop</h3>
+              <p><strong>${escapeHtml(DESSERT_SCOOP_REFERENCE.rate)}</strong> · listed in the Lunch and Dinner dessert sections.</p>
+              <ul>${DESSERT_SCOOP_REFERENCE.flavors.map(flavor=>`<li>${escapeHtml(flavor)}</li>`).join('')}</ul>
+              <p class="dish-lookup-note">This is not a standalone dessert price, a Kids Menu charge, or an allergen determination. Confirm current options and pricing.</p>
+              <a class="text-button dish-kids-jump" href="${escapeAttribute(DESSERT_SCOOP_REFERENCE.sourceUrl)}" target="_blank" rel="noopener noreferrer">Official menu ↗ · checked ${escapeHtml(DESSERT_SCOOP_REFERENCE.checkedAt)}</a>
             </section>
             <section id="dishAllergenGuides" class="dish-kids-reference" aria-labelledby="dishAllergenGuidesTitle" hidden>
               <h3 id="dishAllergenGuidesTitle" tabindex="-1">Official allergen guides</h3>
@@ -1206,6 +1213,7 @@ function handleClick(event) {
     if(!kind||kind!==actionTarget.dataset.reference||String(count)!==actionTarget.dataset.count||searchTimer||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||table.hidden||!table.open||actionTarget.hidden||!actionTarget.isConnected||actionTarget!==table.querySelector('[data-action="table-ordering-reference"]')||tablePairing?.primary!==state.dish||lookup.hidden)return;
     document.querySelector('#dishRegularOptionsOnly').checked=false;
     if(kind==='brunch')document.querySelector('#dishServiceSelect').value='Brunch';
+    else if(kind==='dessert')document.querySelector('#dishServiceSelect').value='Dessert';
     field.value=tablePairing.query;dishLookupVisible=DISH_LOOKUP_STEP;if(!lookup.open)openingOrderingDetour=true;lookup.open=true;renderDishLookup();updateDishLookupJump();
     focusOrderingReference(kind);checkpointCollectionPosition();return;
   }
@@ -1216,6 +1224,7 @@ function handleClick(event) {
     if(!kind||kind!==actionTarget.dataset.reference||searchTimer||state.selectedId||studyRound||lookup.hidden||!actionTarget.isConnected||(!fromResults&&!fromAlternative))return;
     document.querySelector('#dishRegularOptionsOnly').checked=false;
     if(kind==='brunch')document.querySelector('#dishServiceSelect').value='Brunch';
+    else if(kind==='dessert')document.querySelector('#dishServiceSelect').value='Dessert';
     field.value=state.query;dishLookupVisible=DISH_LOOKUP_STEP;if(!lookup.open)openingOrderingDetour=true;lookup.open=true;renderDishLookup();updateDishLookupJump();
     focusOrderingReference(kind);checkpointCollectionPosition();return;
   }
@@ -4079,7 +4088,7 @@ function renderProgramPriceScope(id,rate,dish) {
 }
 
 function hideDishPricePracticeClues(){
-  for(const id of ['dishLookupResults','dishLookupCount','dishExactMatchToggle','dishSpecialDescriptionsToggle','dishRegularPriceScope','dishProgramPriceScope','dishPriceLookupScope','dishLookupEmpty','dishHappyHourRates','dishKidsMenu','dishBrunchStandalone','dishAllergenGuides','selectedDish'])document.querySelector('#'+id).hidden=true;
+  for(const id of ['dishLookupResults','dishLookupCount','dishExactMatchToggle','dishSpecialDescriptionsToggle','dishRegularPriceScope','dishProgramPriceScope','dishPriceLookupScope','dishLookupEmpty','dishHappyHourRates','dishKidsMenu','dishBrunchStandalone','dishDessertScoopReference','dishAllergenGuides','selectedDish'])document.querySelector('#'+id).hidden=true;
   document.querySelector('#dishSpecialDescriptionsToggle').disabled=true;
   document.querySelector('[data-action="dish-lookup-more"]').hidden=true;
 }
@@ -4141,6 +4150,12 @@ function renderDishLookup({syncStudy=true}={}) {
   const optionsOnly=document.querySelector('#dishRegularOptionsOnly').checked;
   const kidsScope=!optionsOnly&&isKidsMenuQuery(field.value);
   const allergenScope=!optionsOnly&&isAllergenReferenceQuery(field.value);
+  const scoopScope=!optionsOnly&&['','Lunch','Dinner','Dessert'].includes(service.value)&&
+    (isDessertScoopQuery(field.value)||(service.value==='Dessert'&&!field.value.trim()));
+  const scoopPanel=document.querySelector('#dishDessertScoopReference');
+  if(!scoopScope&&scoopPanel.contains(document.activeElement))field.focus({preventScroll:true});
+  scoopPanel.hidden=!scoopScope||localDishStudyMode(studyRound?.mode);
+
   const allergenPanel=document.querySelector('#dishAllergenGuides');
   if(!allergenScope&&allergenPanel.contains(document.activeElement))field.focus({preventScroll:true});
   allergenPanel.hidden=!allergenScope||localDishStudyMode(studyRound?.mode);
@@ -4224,7 +4239,7 @@ function renderDishLookup({syncStudy=true}={}) {
   const focused=deck.contains(document.activeElement)?document.activeElement:null;
   const focusedId=focused?.dataset?.dish;
   const empty=document.querySelector('#dishLookupEmpty');
-  empty.hidden=kidsScope||allergenScope||standalone.length>0||results.length>0;
+  empty.hidden=kidsScope||allergenScope||scoopScope||standalone.length>0||results.length>0;
   if(!empty.hidden){
     const recorded=lookupSearch(state.food,field.value,service.value).filter(dish=>!dishLookupExactId||dish.id===dishLookupExactId);
     const message=priceQuery?.kind==='range'&&!priceQuery.valid?regularPriceRangeNote(priceQuery).trim():priceQuery&&Object.hasOwn(DISH_PROGRAMS,service.value)?'Regular price lookup does not search special rates. Show all services or choose an ordinary meal service.':dishLookupExactId?'The selected exact dish has no matches with this service and drink selection. Change service or show all matching dishes.':only&&recorded.length
@@ -4277,7 +4292,7 @@ function renderDishLookup({syncStudy=true}={}) {
   const descriptionLabel=(descriptionsShown?'Hide':'Show')+' regular dish descriptions';
   if(descriptionButton.textContent!==descriptionLabel)descriptionButton.textContent=descriptionLabel;
 
-  const summary = allergenScope?'Official allergen guides · source links only':kidsScope?'Kids Menu reference · 13 listed choices':`${results.length} ${results.length===1?'dish':'dishes'} · Showing ${visible.length}`+(standalone.length?' · '+standalone.length+' standalone brunch '+(standalone.length===1?'reference':'references'):'');
+  const summary = allergenScope?'Official allergen guides · source links only':kidsScope?'Kids Menu reference · 13 listed choices':`${results.length} ${results.length===1?'dish':'dishes'} · Showing ${visible.length}`+(standalone.length?' · '+standalone.length+' standalone brunch '+(standalone.length===1?'reference':'references'):'')+(scoopScope?' · additional ice cream scoop reference':'');
   if (count.textContent !== summary) count.textContent = summary;
   const markup = priced.map(({dish,rate,regularRate,comboScope,priceMatches})=>{
     if(optionsOnly){
@@ -7685,14 +7700,15 @@ function cardTags(entry) {
 // Direct reference detours land on the named answer, without bringing up the
 // touch keyboard. The native disclosure toggle must not steal that focus.
 function focusOrderingReference(kind){
-  const heading=document.querySelector(kind==='kids'?'#dishKidsMenuTitle':kind==='allergen'?'#dishAllergenGuidesTitle':'#dishBrunchStandaloneTitle');
+  const heading=document.querySelector(kind==='kids'?'#dishKidsMenuTitle':kind==='allergen'?'#dishAllergenGuidesTitle':kind==='dessert'?'#dishDessertScoopTitle':'#dishBrunchStandaloneTitle');
   const target=heading&&!heading.closest('[hidden]')?heading:document.querySelector('#dishLookupInput');
   target.focus({preventScroll:true});target.scrollIntoView?.({block:'nearest',behavior:'instant'});
 }
-function orderingReferenceLabel(kind){return kind==='kids'?'Kids Menu':kind==='allergen'?'official allergen guides':'Brunch sides';}
+function orderingReferenceLabel(kind){return kind==='kids'?'Kids Menu':kind==='allergen'?'official allergen guides':kind==='dessert'?'dessert ice cream':'Brunch sides';}
 function orderingReferenceKind(query){
   if(isAllergenReferenceQuery(query))return 'allergen';
   if(isKidsMenuQuery(query))return 'kids';
+  if(isDessertScoopQuery(query))return 'dessert';
   return !parseRegularDishPriceQuery(query)&&searchBrunchStandaloneOrdering(query,'').length?'brunch':'';
 }
 function tableOrderingReference(query,matchedCount){

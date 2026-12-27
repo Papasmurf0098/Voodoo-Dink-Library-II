@@ -1081,6 +1081,17 @@ export function matchingRegularDishPriceRates(dish,query,service=''){
     return matchedParts.length?[{...rate,matchedParts}]:[];
   });
 }
+// The location-linked HTML Lunch and Dinner Desserts sections agree on
+// the additional-scoop charge and five flavors. This is not a dish price,
+// standalone order, or Kids Menu charge; don't infer other service terms.
+export const DESSERT_SCOOP_REFERENCE=Object.freeze({
+  rate:'$3 per additional scoop',flavors:Object.freeze(['Cookies & Cream','Coffee','Butter Pecan','Vanilla','Chocolate']),
+  sourceUrl:'https://voodoobayou.com/menu/',checkedAt:'2026-12-27'
+});
+export function isDessertScoopQuery(value){
+  return /^(?:dessert )?(?:(?:additional |extra )?ice cream(?: scoops?| flavors?| flavours?| options?)?|(?:additional|extra) scoops?)$/.test(normalizeText(value));
+}
+
 // Official location-linked ordering reference, independent of dish IDs.
 // Source links only. Do not interpret or normalize the PDF allergen matrix.
 export const ALLERGEN_GUIDE_LINKS=Object.freeze([
