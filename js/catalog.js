@@ -1043,6 +1043,42 @@ export function getPublishedRegularDishRates(dish){
   return ['Lunch','Dinner','Brunch'].map(service=>getPublishedRegularDishRate(dish,service)).filter(Boolean);
 }
 
+// Explicit currency-only shortcuts. Never reinterpret a dish name or the
+// number in a program name. Only actual base regular-menu rate amounts are
+// searched; add-on charges, per-item specials and combinations are excluded.
+export function parseRegularDishPriceQuery(query){
+  const match=String(query||'').trim().match(/^(?:(under|at most)\s+)?\$([0-9]{1,4})(?:\.([0-9]{1,2}))?$/i);
+  if(!match)return null;
+  const cents=Number(match[2])*100+Number((match[3]||'').padEnd(2,'0'));
+  return {kind:match[1]?.toLowerCase()==='under'?'under':match[1]?'at-most':'exact',cents};
+}
+function regularPricePartMatches(part,query){
+  const match=String(part).match(/^\$([0-9]+)(?:\.([0-9]{1,2}))?(?=\s|$)/);
+  if(!match||!query)return false;
+  const cents=Number(match[1])*100+Number((match[2]||'').padEnd(2,'0'));
+  return query.kind==='under'?cents<query.cents:query.kind==='at-most'?cents<=query.cents:cents===query.cents;
+}
+// Matching published drink placements retain the printed unit and source
+// heading. Exclude promotions, including the separate brunch daily special.
+export function matchingRegularDrinkPriceRates(entry,query,section=''){
+  if(!query)return [];
+  const rows=entry.family==='Cocktail'?[...getPublishedRegularCocktailPrices(entry).map(rate=>({...rate,heading:BEVERAGE_MENU_SECTIONS[rate.section]})),...getPublishedBrunchCocktailPrices(entry).filter(rate=>rate.heading!=='Daily Specials · Brunch Special').map(rate=>({...rate,section:'brunch'}))]:[getPublishedOtherMenuPrice(entry)].filter(Boolean);
+  return rows.filter(rate=>(!section||rate.section===section)&&regularPricePartMatches(rate.rate,query));
+}
+export function matchingRegularDishPriceRates(dish,query,service=''){
+  if(!query||!['','Lunch','Dinner','Brunch','Dessert'].includes(service))return [];
+  const rates=service==='Dessert'?[getPublishedDessertDishRate(dish)]:service?[getPublishedRegularDishRate(dish,service)]:getPublishedRegularDishRates(dish);
+  return rates.filter(Boolean).flatMap(rate=>{
+    const parts=rate.rate.split(' / '),matchedParts=parts.filter(part=>regularPricePartMatches(part,query));
+    return matchedParts.length?[{...rate,matchedParts}]:[];
+  });
+}
+export function searchDishLookup(dishes,query='',service=''){
+  const price=parseRegularDishPriceQuery(query);
+  return price?dishes.filter(dish=>matchingRegularDishPriceRates(dish,price,service).length).sort((a,b)=>a.name.localeCompare(b.name)):searchDishes(dishes,query,service);
+}
+
+
 // Exact current HTML Happy Hour headings and named options. Keep prices
 // separate from ordinary dish records, especially portions and Rockefeller.
 // The service-note audit (Dec 25) and the rate audit (Dec 26) are
@@ -1342,6 +1378,7 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
   const stage = tasting&&TASTING_SEARCH_SCOPES.includes(state.tastingStage)?state.tastingStage:'';
   const countStages=tasting&&navigationCounts?.tastingStages;
   const exactStrength=!state.trainingOnly&&!ingredients&&!tasting?parseReferenceStrengthQuery(state.query):null;
+  const exactPrice=!state.trainingOnly&&!ingredients&&!tasting?parseRegularDishPriceQuery(state.query):null;
   const matchesWords=tokens=>Boolean(tokens?.length)&&terms.every(term=>tokens.some(token=>token.startsWith(term)));
   const sizes=bodySizeQuery(terms);
   const matchesStage=(entry,stage)=>matchesWords(stage?entry._tastingStageTokens?.[stage]:entry._tastingTokens)&&hasReviewBodySize(entry,stage,sizes);
@@ -1362,8 +1399,8 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
       recovery.currentProfiles++;
       if (inCorpus) recovery.current++;
     }
-    const matchesAdditional=Boolean(navigationCounts&&matchesStage(entry,ADDITIONAL_TASTING_SCOPE));
-    const matchesTraining=Boolean(navigationCounts&&entry._trainingSearch&&terms.every(term=>entry._trainingSearch.includes(term)));
+    const matchesAdditional=Boolean(!exactPrice&&navigationCounts&&matchesStage(entry,ADDITIONAL_TASTING_SCOPE));
+    const matchesTraining=Boolean(!exactPrice&&navigationCounts&&entry._trainingSearch&&terms.every(term=>entry._trainingSearch.includes(term)));
     if (!inCorpus && !matchesAdditional && !matchesTraining && (!countStages||(!entry._tastingTokens?.length&&!entry._tastingStageTokens?.[ADDITIONAL_TASTING_SCOPE]?.length))) return false;
     const familyMatches = state.family === 'All' || entry.family === state.family;
     const categoryMatches = state.category === 'All' || entry.category === canonicalCategory(state.family,state.category);
@@ -1382,7 +1419,9 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
     const menuMatches=!state.menu||entry.menu?.status===state.menu;
     // Predict only alternatives that satisfy every other filter.
     if(!menuMatches&&(!navigationCounts?.menuStatuses||!familyMatches||!categoryMatches||!dishMatches||!flavorMatches))return false;
-    const sectionKeys=(state.menuSection||navigationCounts?.menuSections)?getBeverageMenuSections(entry):[];
+    const priceMatches=exactPrice?matchingRegularDrinkPriceRates(entry,exactPrice):null;
+    if(exactPrice&&!priceMatches.length)return false;
+    const sectionKeys=(state.menuSection||navigationCounts?.menuSections)?(exactPrice?[...new Set(priceMatches.map(rate=>rate.section).filter(Boolean))]:getBeverageMenuSections(entry)):[];
     const sectionMatches=!state.menuSection||sectionKeys.includes(state.menuSection);
     if(!sectionMatches&&(!navigationCounts?.menuSections||!familyMatches||!categoryMatches||!dishMatches))return false;
     const strengthConflict=Boolean((state.strengthScope==='menu-strength-conflict'||navigationCounts?.strengths)&&recordedStrengthConflict(entry));
@@ -1420,6 +1459,9 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
       if (!terms.every(term=>(entry._trainingFieldTokens?.[field] || []).some(token=>token.startsWith(term)))) return false;
     } else if(exactStrength) {
       if(!referenceStrengthMatches(entry.strength,exactStrength))return false;
+    } else if(exactPrice) {
+      // Price-match placement membership was checked above; do not also
+      // match its numeric text against tasting or identity words.
     } else {
       const search = state.trainingOnly ? entry._trainingSearch : entry._search;
       if (terms.length && !terms.every((term) => search.includes(term))) return false;
@@ -1655,11 +1697,13 @@ export function sortCatalog(entries, sort, query = "", {trainingOnly = false,tas
 // Comparison is an identity lookup, not the broad library's sensory or
 // pairing search. Keep old name/alias/ID matches and allow documented
 // identity fields to work together; exact name and alias win.
-export function searchComparison(entries,originId,query) {
+export function searchComparison(entries,originId,query,{priceSection=''}={}) {
   const normalized=normalizeText(query);
   if (!normalized) return [];
   const exactStrength=parseReferenceStrengthQuery(query);
   if(exactStrength)return entries.filter(entry=>entry.id!==originId&&referenceStrengthMatches(entry.strength,exactStrength)).sort((a,b)=>a.name.localeCompare(b.name));
+  const priceQuery=parseRegularDishPriceQuery(query);
+  if(priceQuery)return entries.filter(entry=>entry.id!==originId&&matchingRegularDrinkPriceRates(entry,priceQuery,priceSection).length).sort((a,b)=>a.name.localeCompare(b.name));
   const terms=normalized.split(/\s+/);
   const allTerms=value=>terms.every(term=>value.includes(term));
   return entries.filter(entry=>entry.id!==originId).map(entry=>{
