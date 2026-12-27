@@ -1019,8 +1019,9 @@ const GLOBAL_FOOD_PROGRAM_QUERIES=Object.freeze({
 // must be a known exact recorded program alias; no fuzzy, date, price,
 // allergy, or other inferred request is accepted.
 function exactProgramQuestionSubject(text){
-  const match=/^(?:whats|what (?:is|are)|how much (?:is|are)|show(?: me)?|prices? (?:of|for)) (?:the )?(.+)$/.exec(text);
-  return match?.[1]||'';
+  const cost=/^(?:what|how much) (?:do|does) (?:the )?(.+) cost$/.exec(text);
+  const match=/^(?:(?:whats|what is) (?:the )?price of|whats|what (?:is|are)|how much (?:is|are)|show(?: me)?|prices? (?:of|for)) (?:the )?(.+)$/.exec(text);
+  return cost?.[1]||match?.[1]||'';
 }
 export function exactFoodProgramQuery(query){
   const text=normalizeText(query);

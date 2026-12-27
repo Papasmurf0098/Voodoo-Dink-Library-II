@@ -67,18 +67,22 @@ Archive 1012: [Through 1012](METRICS_HISTORY_through-1012.md). [Manifest](audits
 
 Archive 1018: [Through 1018](METRICS_HISTORY_through-1018.md). [Manifest](audits/docs-archive-through-1018.json).
 
-1024: 296/296 paths,1909 tests per zone; eight narrow enlarged-text checks zero issues/short targets; proof scope and exact budget pairings, clear/restore, 25/25 cached originals retained. Full measures in archive.
+1024: 296 paths/1909 tests; narrow checks/cache details archived.
 
 Archive 1024: [Through 1024](METRICS_HISTORY_through-1024.md). [Manifest](audits/docs-archive-through-1024.json).
 
-1030: 302/302 paths,1926 tests per zone; eight narrow doubled-text measures zero issues/short targets. Price comparison, exact pairings and new pack25/25; details in1035 archive.
+1030: 302 paths/1926 tests; narrow checks/cache details archived.
 
 Archive 1030: [Through 1030](METRICS_HISTORY_through-1030.md). [Manifest](audits/docs-archive-through-1030.json).
 
-1035: 308 exact paths,1940 tests each; answer507.31→472.22px, nine narrow measures zero issues/short targets; cache25/25 retained. Detailed scope/rapid retry observation in1041 archive.
+1035: 308 paths/1940 tests; budget answer507→472px; checks/cache archived.
 
 Archive 1035: [Through 1035](METRICS_HISTORY_through-1035.md). [Manifest](audits/docs-archive-through-1035.json).
 
-1041 actual Chrome normal1035→1041 cache core19/19/menu and25/25 PDFs retained. CSS320×568/root32 seven settled measures zero overflow/short targets; transient prior-page measure A34px after first-click no-op. Separate zero query groups recorded2/4, original2/2, Bourbon31, independent1/54; precise Back/choice focus. Quicklook Stella7, Turbo2→16.99 when selected Cocktails, Happy Hour no unrelated regular, Bellini11 unit unstated. 314 exact paths,1957 tests each; desktop not physical/VoiceOver/disconnect.
+1041 exact browser/cache measurements: [through 1046 archive](METRICS_HISTORY_through-1046.md).
 
 Archive 1041: [Through 1041](METRICS_HISTORY_through-1041.md). [Manifest](audits/docs-archive-through-1041.json).
+
+1046: 1,970 tests each,320/320 paths. Actual Chrome two necessary filters: two actions→one, Listed retained, exact Compare + restore prior URL; single-filter return restores URL/focus. Normal close/reopen updated. No fresh cache recount/physical device.
+
+Archive 1046: [Through 1046](METRICS_HISTORY_through-1046.md). [Manifest](audits/docs-archive-through-1046.json).
