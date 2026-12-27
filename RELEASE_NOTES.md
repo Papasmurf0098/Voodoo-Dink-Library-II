@@ -48,6 +48,8 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1127:** 2,189 tests per zone,405 exact paths; comparison study, proof reload, shared-dish and one-tap return. [PR294](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/294) · [Exact archive](RELEASE_NOTES_HISTORY_through-1127.md).
 
+**Candidate 1137:** Place shared dish study beside the actual selected pairing; one action survives menu and dish changes.
+
 **Candidate 1136:** Keep original-field recall accessible when the comparison disclosure opens or closes.
 
 **Candidate 1135:** Keep the single requested tasting-stage study action adjacent to that source.

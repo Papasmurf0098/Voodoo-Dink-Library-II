@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1136;
+const APP_REVISION = 1137;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -7804,10 +7804,20 @@ function refreshComparisonDish(output) {
   restoreComparisonPairingOpen(next,comparisonPairingOpen(row));
   const back=next.querySelector('[data-action="compare-return-overview"]');
   if(back)back.hidden=Boolean(row.querySelector('[data-action="compare-return-overview"]')?.hidden);
-  if(!row.isEqualNode(next)){
+  // The contextual study action is not part of the pairing evidence.
+  // Compare the source rows without it, retaining the real action if a
+  // selected dish or optional menu recovery requires replacing the row.
+  const slot=row.querySelector('#compareStudyPrepareSlot');
+  const evidenceRow=slot?row.cloneNode(true):row;
+  if(slot)evidenceRow.querySelector('#compareStudyPrepareSlot')?.remove();
+  if(!evidenceRow.isEqualNode(next)){
     const active=document.activeElement;const side=active?.closest('[data-compare-pair-list]')?.dataset.comparePairList;
     const heading=active===row.querySelector('h4');
     const returning=active===row.querySelector('[data-action="compare-return-overview"]');
+    if(slot){
+      if(slot.contains(active))output.querySelector('#compareDishSelect')?.focus({preventScroll:true});
+      output.querySelector('.compare-output-heading')?.after(slot);
+    }
     row.replaceWith(next);
     if(side==='left'||side==='right') (next.querySelector('[data-compare-pair-list="'+side+'"] > summary')||next.querySelector('h4')).focus({preventScroll:true});
     else if(heading||returning) (returning&&back&&!back.hidden?back:next.querySelector('h4')).focus({preventScroll:true});
@@ -7826,7 +7836,7 @@ function positionComparisonStudyShortcut(output,slot,choice,left,right){
   const question=exactNamedDrinkComparison(state.query);
   const unit=choice&&exactComparisonPairMatches(question,left.id,right.id)?question.unit:'';
   const original=originalCompareField(unit);
-  const heading=['abv-compare','proof-compare'].includes(unit)?'#compareStrengthHeading':unit==='price-compare'?'#compareMenuPriceHeading':primaryCompareStage(unit)?'#compareTastingStart':independentCompareStage(unit)?'#compareIndependentTastingTitle':
+  const heading=choice?.dish?'#comparePairingRow h4':['abv-compare','proof-compare'].includes(unit)?'#compareStrengthHeading':unit==='price-compare'?'#compareMenuPriceHeading':primaryCompareStage(unit)?'#compareTastingStart':independentCompareStage(unit)?'#compareIndependentTastingTitle':
     original&&output.querySelector('#compareTraining')?.open?'#compare-build-heading-'+original:'';
   const anchor=(heading&&output.querySelector(heading))||output.querySelector('.compare-output-heading');
   if(anchor&&anchor.nextElementSibling!==slot)anchor.after(slot);
@@ -7842,9 +7852,11 @@ function refreshComparisonStudyShortcut(output,left,right){
   const slot=output.querySelector('#compareStudyPrepareSlot');if(!slot)return;
   const choice=!studyRound&&!searchTimer&&!searchComposing?comparisonStudyProspect(left,right,state,comparisonDishId(output.dataset.compareDish),locallyChosenComparisonDish(output.dataset.compareDish)):null;
   const button=slot.querySelector('[data-action="compare-study-prepare"]');
+  const same=!choice&&!button||choice&&button?.dataset.query===choice.query&&button.dataset.right===choice.right&&button.dataset.dish===(choice.dish||'');
+  const focused=slot.contains(document.activeElement);
+  if(focused&&!same)output.querySelector('#compareDishSelect')?.focus({preventScroll:true});
   positionComparisonStudyShortcut(output,slot,choice,left,right);
-  if(!choice&&!button||choice&&button?.dataset.query===choice.query&&button.dataset.right===choice.right&&button.dataset.dish===(choice.dish||''))return;
-  if(slot.contains(document.activeElement))output.querySelector('#compareDishSelect')?.focus({preventScroll:true});
+  if(same){if(focused&&button&&document.activeElement!==button)button.focus({preventScroll:true});return;}
   slot.innerHTML=comparisonStudyButtonMarkup(choice);slot.hidden=!choice;
 }
 
