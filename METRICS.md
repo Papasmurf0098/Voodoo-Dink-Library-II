@@ -43,3 +43,5 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 - Candidate 919: five recorded food program scopes link to two existing beverage charts (six or one source rows), one explicit action, preserves query context via Back. Resynchronizing actual optional food and debounce readiness fixes test isolation; 20/20 affected each zone; no user or device measured behavior.
 
 - Candidate 920: repeat chart↔food navigation now requires one focus action without re-entering subgroup, text or matching preference; no additional control. Related22/22 in both zones; simulated DOM, not measured physical device.
+
+- Candidate 921: fresh source-only chart/section link reaches correct focus without an extra action; ordinary search, explicit anchor, restore kept. Related15/15 each zone; no geometry claim.

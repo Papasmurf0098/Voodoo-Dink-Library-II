@@ -10,6 +10,8 @@
 
 **Verified 885 (rounds 870–885):** Both full CI suites 1,547/1,547, deployed and all 135 public files exactly verified; actual desktop narrow and doubled-text fixture passed. 184/184 eligible matching published numeric references, 122 label-check cases; exact prices and private recovery, no venue bottle confirmation. [Release PR](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/252).
 
+**Candidate 921:** Fresh direct source-only query links now focus the actual answer, consistent with Enter, while ordinary results, anchors and saved same-tab history remain unchanged.
+
 **Candidate 920:** The chart returns to an already open compatible food lookup without discarding its exact subgroup, words or matching preference. Explicit Browse all returns when that lookup closes or changes scope.
 
 **Candidate 919:** Starting from Fat Tuesday or any of four Happy Hour food scopes can open the corresponding separate beverage program chart and preserve food lookup and other drink filters. Same program uses a focus-only return.

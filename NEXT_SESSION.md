@@ -12,6 +12,10 @@ Follow-up actual 892 desktop fixture, 05:42 UTC: reopened exact revision892, Kid
 
 ## Resume the current batch
 
+## Candidate 921 — fresh direct reference URLs focus the actual answer
+
+Fresh public URL with an exact source-only query now behaves like Enter submission: chart heading or counted section action receives focus when no drink profile matches. Normal drink matches and explicit #resultCount anchor keep the existing result focus. Valid same-tab history restore keeps its saved scroll and never jumps again. RED1→GREEN1, affected15/15 both zones. No content, share route or geometry changes.
+
 ## Candidate 920 — round-trip food lookup retains exact local selection
 
 If the chart already has an open compatible food lookup (including exact Happy Hour subgroups), the existing Browse-all action becomes a focus-only Return to the current lookup. Subgroup, local words, matching-only preference and global route are unchanged. Closing the lookup or choosing incompatible service restores the original explicit Browse-all action/count, which opens all documented program dishes. Guard revalidates the local service before acting; no extra control, menu/price/pairing data changes or geometry claim. RED2→GREEN2; related22/22 each zone.

@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 920;
+const APP_REVISION = 921;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -317,8 +317,12 @@ async function boot() {
 // of an existing history entry or after the optional food menu resolves.
 function focusInitialLanding(initial) {
   if (!initial || state.selectedId) return;
-  if (initial.hash === '#resultCount' || (!initial.hash && initial.search && normalizeText(state.query))) {
+  if (initial.hash === '#resultCount') {
     focusSearchResults();
+    return;
+  }
+  if(!initial.hash&&initial.search&&normalizeText(state.query)){
+    focusSubmittedSearch();
     return;
   }
   const filtered=initial.search && (state.pendingDish || state.missingDrink ||
