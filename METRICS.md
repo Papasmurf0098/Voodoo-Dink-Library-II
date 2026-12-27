@@ -4,6 +4,7 @@ Earlier detailed metrics through 916 are archived in [exact verified snapshot](M
 
 | Metric | Verified result / measurement type |
 |---|---|
+| Verified revision 929 | 1,648/1,648 both CI jobs and local UTC; 183/183 exact public paths; actual CSS320×568/root32 chart and roster zero measured issues/effective short targets. Nine Cabernet profiles restored after chart/8 named cocktails round trip. |
 | Verified revision 924 | 1,632/1,632 each CI zone, 183/183 exact published files, Pages all3. Actual 320×568 root32 desktop chooser/food/group recall zero measured overflow/effective short targets; real named price card opened and returned. |
 | Catalog | 359 distinct / 360 stored; complete individual review, including265 spirits. |
 | Food | 67 listed / 70 stored; 838 editorial pairing suggestions; 65/67 with reviewed nonalcoholic suggestions. |
@@ -40,3 +41,5 @@ Follow-up actual desktop 906 fixture at 06:24 UTC: opened cached899 with update 
 Exact verified documentation through 916: [Through 916](METRICS_HISTORY_through-916.md). [Archive manifest](audits/docs-archive-through-916.json).
 
 - Candidate 924: five exact verified916 main docs 43,204 bytes archived; active five from 58,215 to 35,533 before final record, all prior links intact. 75/75 archive, worker and layout tests each zone, no runtime performance claim.
+
+- Candidate 934 synthetic exact Raw Oysters + Wine fixture: 0 drink profiles with Happy Hour oysters words; clear-food-only action advertises and yields exactly 3 reviewed pairings, preserving selected dish and family. Not a real-world outcome.

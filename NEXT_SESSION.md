@@ -1,9 +1,11 @@
 # Voodoo Drink Library II · verified recovery handoff
 
-## Resume immediately — verified revision 924 (after exact archive through 813, 899 and 916)
+## Resume immediately — verified revision 929 (after exact archive through 813, 899 and 916)
 
 Archive source 899: actual main `5bd319828fd53d46ef3260225dbf658bd9587586`; source tree preserved in [899 manifest](audits/docs-archive-through-899.json).
 Archive source 916: actual main `a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0`; source tree preserved in [916 manifest](audits/docs-archive-through-916.json).
+
+Verified live revision 929 via [PR258](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/258), actual main `6e756cbd97764b0c09c44cf71f44eeaba70b6e84`, tree `5713dfb96afd5c17c8dd9c7666206762421290ad`, tested head `11c32a8536ce5c2d59e334e934ca6b09b08dc0c6`, exact merge `c5a2f2ef2b715880b5e04c5a0616c4bc31564ab5`. [CI52071006836](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52071006836) NY22 and UTC24 each 1,648/1,648 zero skipped, 44 hashes; local exact UTC full 1,648/1,648. [Pages52072223154](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52072223154) all3 jobs successful, 183/183 exact public bytes. Browser exact929 after cached924 close/reopen at CSS320×568/root32: Cabernet 9 profiles → chooser Happy Hour chart 6 source rows → 8 named cocktail roster → chart → original Cabernet 9. Direct Happy Hour cocktails search → roster group-rate source chart → same 8 named profiles → original typed words. Chart/roster zero overflow and effective short targets; Saved0. No physical iPhone, VoiceOver or installed-disconnect claim. User notified 07:03 UTC.
 
 Verified live revision 924 via [PR257](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/257), actual main `ae283c3615d5bf8125f19de5ad478f77f10636c1`, tree `98824e00e74166ccb9a2adad31beab62dfca38c7`, exact tested head `6c7a57b92e284c8fbd4326163b23dfb797dda18e`, merge `0acecf18000b2a3951f1497298420be0d8dd6cfc`. [CI52069510032](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52069510032) UTC24 + NY22 each 1,632/1,632, zero skipped, 44 hashes. [Pages52070373775](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52070373775) all three jobs passed; expanded verification 183/183 exact paths (all root Markdown, top-level audit JSON, release hash manifest assets, root compatibility data, worker, browser fixture). Local full 924 was interrupted by cloud reprovision; full exact CI authoritative. Actual desktop fixture 06:44 UTC page924 CSS320×568/root32px: seven chooser rows, Sunday Brunch shortcut with service caveat; Happy Hour six source rows, bar-only window, 13 dish lookup, oysters subgroup4 retained across chart round trip; group recall source visible, dead Inspect absent, named Beer $ practice Bud Light opened exact profile and returned same revealed card; Saved0. Tested chooser, food and group practice zero measured overflow/effective short controls. No physical iPhone, VoiceOver or installed disconnect claim. User reported 06:44 UTC.
 
@@ -16,6 +18,26 @@ Follow-up actual desktop 906 fixture at 06:24 UTC: opened cached899 with update 
 Earlier exact verified 906 and 899 details are preserved in [916 recovery archive](NEXT_SESSION_HISTORY_through-916.md); the newer 906 actual desktop test above is retained separately.
 
 ## Resume the current batch
+
+## Candidate 934 — counted pairing recovery after opening a food special
+
+Exact selected dish within typed food-program scope and zero beverage matches offers counted clear-food-words-only action. Fixture Happy Hour oysters → Raw Oysters + Wine: 0 profiles under food phrase, 3 exact reviewed Wine pairings after clearing only phrase. User chooses action; same dish, family, other filter, and source note retained. Unrelated dish/zero prospective count retain original recovery. Tampered count rejected, no data change. RED1→GREEN1; related9/9 both zones.
+
+## Candidate 933 — natural exact alias recognition and interrupted reload verification
+
+Recognize spelled-out You Pick Two, explicit Happy Hour food menu, Fat Tuesday(s) food specials, plural Prime Rib Thursdays; no fuzzy or ambiguous beverage inference. Exact typed text and filters preserved. Added same-tab optional menu late-load and double reload with failed food checkpoint tests; canonical actual URL used for the repeat reload (noncanonical fixture was not an actual reload). Existing checkpoint passes unchanged, no false bug claim. Alias RED1→GREEN1; 16/16 related tests each zone. No physical dictation claim.
+
+## Candidate 932 — exact food searches stay actionable when optional menu is unavailable
+
+Pending and failed menu loads are explicitly separate from ordinary drink results. No fabricated count, source or stock. Failed exact source search provides contextual Retry food menu; successful explicit retry restores action focus only if same route and user has not moved; failed retry restores its own focus. Private collections and changed query reject stale notice/retry, ordinary data unaffected. RED2→GREEN2, related8/8 per zone, final4/4 including retry failure and private guard per zone.
+
+## Candidate 931 — return from exact food lookup to global food search
+
+Focus-only return in the same exact compatible local lookup, preserving global route, selected dish, local words, and independent beverage chart action. No history or filters changed; changed local scope, closed lookup and pending global query hide and reject stale return. RED2→GREEN2, related 8/8 both zones, final closure guard 2/2 both.
+
+## Candidate 930 — exact typed food program shortcuts
+
+Global search recognizes eight exact published food scopes (Happy Hour food 13, bar bites 8, oysters 4, wings 1, You Pick 2 lunch 11, Wild Oyster Wednesday 4, Fat Tuesday food 5, Prime Rib Thursday 2); ambiguous beverage/general wording is not inferred. Counted action opens local exact source lookup without changing global query, dish or drink filters; existing compatible local words preserved on return. Zero matching drink profiles focus the separate food action only on submission; the genuine Wine You Pick 2 query retains all four normal results and result-count focus. Pending food and typed changed query cannot trigger stale actions; no menu data altered. RED3→GREEN3, related 13/13 each timezone and final 4/4 each.
 
 ## Candidate 929 — direct named menu roster opens its exact separate program chart
 
