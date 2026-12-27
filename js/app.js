@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 873;
+const APP_REVISION = 874;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -64,6 +64,8 @@ const compareComposing = new WeakSet();
 const DISH_LOOKUP_STEP = 8;
 let dishLookupVisible = DISH_LOOKUP_STEP;
 let dishLookupExactId = '';
+// Local selection evidence: no budget or matched amount enters a shareable URL.
+let selectedDishPriceContext = null;
 const exactDishNameIndexes=new WeakMap();
 const dishProgramNames=new Set(Object.values(DISH_PROGRAMS).flatMap(program=>[program.label,...program.notes]).map(normalizeText));
 let restoringDishLookupToggle=false;
@@ -1142,7 +1144,7 @@ function handleClick(event) {
        !document.querySelector('#selectedDish .dish-menu-links')?.contains(actionTarget))return;
     const {originDish,dish:id}=actionTarget.dataset;
     if(originDish!==state.dish||!getDishMenuLinks(state.food,originDish).some(row=>row.dish.id===id))return;
-    checkpointCollectionPosition();cancelSearch();state.dish=id;state.dishLegacy='';state.pendingDish='';state.visible=PAGE_STEP;state.scrollY=0;
+    checkpointCollectionPosition();cancelSearch();selectedDishPriceContext=null;state.dish=id;state.dishLegacy='';state.pendingDish='';state.visible=PAGE_STEP;state.scrollY=0;
     syncUrl({push:true,depth:0});renderAll();focusSearchResults();return;
   }
   if(action==='dish-lookup-jump'){
@@ -1359,6 +1361,7 @@ function handleClick(event) {
         renderDishLookup();lookupField.focus({preventScroll:true});return;
       }
       const landingContext=comboContext&&exactLunchChoiceEvidence(dish)?'You Pick 2 lunch special':context;
+      selectedDishPriceContext=priceQuery&&matchingRegularDishPriceRates(dish,priceQuery,lookupService).length?{id,query:priceQuery,service:lookupService}:null;
       cancelSearch(); state.dish = id; state.pendingDish = ''; state.dishLegacy=''; state.visible = PAGE_STEP;
       document.querySelector('#dishLookup').open = false;
       syncUrl(); renderAll();
@@ -1930,7 +1933,7 @@ function handleClick(event) {
     rememberProfilePosition(actionTarget);
     flushProfilePosition();
     if(studyRound)closeStudy();
-    state.dish = dishId; state.dishLegacy='';
+    selectedDishPriceContext=null;state.dish = dishId; state.dishLegacy='';
     state.family = 'All'; state.category = 'All'; state.scope = 'all'; state.query = ''; state.flavor = ''; state.menu = ''; state.menuSection = ''; state.strengthScope = ''; state.trainingOnly = false; state.trainingField = ''; state.ingredientsOnly=false; state.tastingOnly=false; state.tastingStage=''; state.confidence = 'All'; state.pairingsOnly = false; state.caveatsOnly = false;
     state.selectedId = null; state.visible = PAGE_STEP; state.scrollY = 0; state.pendingDish = '';
     syncUrl({ push: true, depth: 0, pairingReturn:{id:origin.id,dish:dishId} }); renderAll();
@@ -2003,7 +2006,7 @@ function handleChange(event) {
     return;
   }
   if (event.target === elements.dishSelect) {
-    state.dish = event.target.value; state.pendingDish = ''; state.dishLegacy='';
+    selectedDishPriceContext=null;state.dish = event.target.value; state.pendingDish = ''; state.dishLegacy='';
   } else if (event.target === elements.flavorSelect) {
     state.flavor = event.target.value;
   } else if (event.target === elements.menuSelect) {
@@ -2245,6 +2248,7 @@ function nonalcoholicReturnDish(){
 
 function renderLibrary() {
   settlePendingSearch();
+  if(selectedDishPriceContext?.id!==state.dish)selectedDishPriceContext=null;
   if (state.scope !== 'favorites' || (state.savedGroup && !activeSavedGroup())) state.savedGroup = '';
   const navigationCounts = createNavigationCounts();
   const results = getFiltered(navigationCounts);
@@ -3938,9 +3942,15 @@ function updateHappyHourRateVisibility(id,show){
 function regularDishPricesMarkup(dish,{table=false}={}){
   const rates=getPublishedRegularDishRates(dish);
   if(!rates.length)return !table&&regularDishPriceNeedsRecheck(dish)?'<p class="dish-price-recheck service-scope">Regular menu price needs recheck; confirm current amount and portion.</p>':'';
-  const same=rates.length===2&&rates[0].rate===rates[1].rate&&rates[0].portion===rates[1].portion;
+  const context=!table&&selectedDishPriceContext?.id===dish.id?selectedDishPriceContext:null;
+  const matches=context?matchingRegularDishPriceRates(dish,context.query,context.service):[];
+  const same=!matches.length&&rates.length===2&&rates[0].rate===rates[1].rate&&rates[0].portion===rates[1].portion;
   const groups=same?[{...rates[0],service:'Lunch / Dinner'}]:rates;
-  const rows=groups.map(rate=>`<span class="dish-regular-price-line">${escapeHtml(rate.service)} <strong>${escapeHtml(rate.rate)}</strong></span>`).join('');
+  const rows=groups.map(rate=>{
+    const matched=matches.find(ref=>ref.service===rate.service&&ref.rate===rate.rate&&ref.portion===rate.portion);
+    const value=matched?rate.rate.split(' / ').map(part=>matched.matchedParts.includes(part)?'<strong>'+escapeHtml(part)+'</strong>':escapeHtml(part)).join(' / '):'<strong>'+escapeHtml(rate.rate)+'</strong>';
+    return `<span class="dish-regular-price-line${matched?' dish-selected-price-match':''}">${matched?'Matched price · ':''}${escapeHtml(rate.service)} ${value}</span>`;
+  }).join('');
   const portions=[...new Set(rates.map(rate=>rate.portion).filter(Boolean))];
   return `<div class="dish-regular-prices"><p>Published regular menu prices${table?' · '+escapeHtml(dish.name):''}</p>${rows}<small>${portions.length?escapeHtml(portions.join(' · '))+' · ':''}Checked ${escapeHtml(rates[0].checkedAt)}; confirm current price and portion.</small> <a href="${escapeAttribute(rates[0].sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Published regular dish price source${table?' for '+escapeAttribute(dish.name):''} (opens in new tab)">Menu source ↗</a></div>`;
 }
@@ -5381,7 +5391,7 @@ function clearFilters() {
 }
 
 function resetState() {
-  cancelSearch();
+  cancelSearch();selectedDishPriceContext=null;
   Object.assign(state, {
     query: '', family: 'All', category: 'All', confidence: 'All',
     pairingsOnly: false, caveatsOnly: false, scope: 'all', visible: PAGE_STEP, selectedId: null,

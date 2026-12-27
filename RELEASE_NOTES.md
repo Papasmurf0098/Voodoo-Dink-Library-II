@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 874:** A dish chosen from price lookup now labels exactly the matching daypart and emphasizes only the qualifying portion, while retaining full published regular prices and the dated source. Budget details stay on this page only; ordinary choices and shared links do not inherit the marker.
+
 **Candidate 873:** Seven exact state control authority listings now explicitly support the recorded numbers for Angel’s Envy port-finished bourbon and rum-cask finished rye, Yellow Spot 12, Teremana Blanco and Reposado, Herradura Añejo and Reposado. Matching numeric sources increase from 157 to 164 of 187 eligible reference cards. Herradura Blanco remains recorded-only rather than substituting Silver. Actual venue bottles remain unconfirmed.
 
 **Candidate 872:** Monkey Shoulder now separates its recorded 40% ABV / 80 proof reference from a Virginia ABC listing at 43% / 86 proof. It can enter Label checks, but the uncertain number is excluded from numeric recall. Profile, compare and optional private checklist retain both references and the inspection source without claiming venue bottle strength.

@@ -1,5 +1,9 @@
 # Voodoo Drink Library II · verified recovery handoff
 
+## Candidate 874 — selected dish price match
+
+Private in-page match marker validated against exact selected dish, daypart and portions. Ordinary re-selection or a different dish clears it; full regular prices and source remain visible. Direct/shared route does not inherit marker. Next: equivalent second-dish price detail with active private search scope.
+
 ## Candidate 873 — seven exact numeric source references
 
 Verified source pages and guard tests; old unsupported examples replaced by still-unsupported Herradura Blanco after the new evidence intentionally changed Angel’s Envy and Yellow Spot. 164/187 matching,23 recorded-only,119 label-check candidates. No canonical menu or data change. Continue practical price-selection UX from this checkpoint.
