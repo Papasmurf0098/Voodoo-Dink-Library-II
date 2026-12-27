@@ -46,6 +46,18 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1122:** 2,167 tests per zone,399 paths; dated historical lookup, guide jumps, five responsive scenes. [PR293](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/293) · [Exact archive](RELEASE_NOTES_HISTORY_through-1122.md).
 
+**Verified 1127:** 2,189 tests per zone,405 exact paths; comparison study, proof reload, shared-dish and one-tap return. [PR294](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/294) · [Exact archive](RELEASE_NOTES_HISTORY_through-1127.md).
+
+**Candidate 1138:** Extend responsive QA with five direct source scenarios and exact comparison-study action reachability.
+
+**Candidate 1137:** Place shared dish study beside the actual selected pairing; one action survives menu and dish changes.
+
+**Candidate 1136:** Keep original-field recall accessible when the comparison disclosure opens or closes.
+
+**Candidate 1135:** Keep the single requested tasting-stage study action adjacent to that source.
+
+**Candidate 1134:** Keep the single eligible proof/ABV or shared-price Study action adjacent to the direct evidence heading.
+
 **Candidate 1133:** Exact shared original source inspection persists its marks and return after reload.
 
 **Candidate 1132:** Exact component wording, source marks and original gap survive reversed comparisons.
@@ -57,16 +69,6 @@ Immutable archive manifests are indexed in [README](README.md).
 **Candidate 1129:** Natural still-listed, on-menu and carry questions retain exact dated menu scope.
 
 **Candidate 1128:** Preserve the exact source when the same named comparison is displayed in reversed order.
-
-**Candidate 1127:** Prepare the currently selected shared reviewed dish; stale or one-sided pairing is not practiced.
-
-**Candidate 1126:** Explicit pause/return shortcut preserves exact comparison and study checkpoint.
-
-**Candidate 1125:** Prepare exact shared price and reviewed dish pairing from comparison, no stale dish recall.
-
-**Candidate 1124:** Prepare exact independent tasting, original field and sourced numeric practice from comparison.
-
-**Candidate 1123:** Prepare eligible primary study from comparison; exact return.
 
 **1113–1117:** [Exact archived candidate notes](RELEASE_NOTES_HISTORY_through-1117.md).
 
@@ -112,24 +114,10 @@ Candidate 925 · Candidate 926 · Candidate 927 · Candidate 928 · Candidate 92
 [v939](RELEASE_NOTES_HISTORY_through-939.md).
 [v947](RELEASE_NOTES_HISTORY_through-947.md).
 [v954](RELEASE_NOTES_HISTORY_through-954.md).
-[v959](RELEASE_NOTES_HISTORY_through-959.md).
-[v965](RELEASE_NOTES_HISTORY_through-965.md).
 [v971](RELEASE_NOTES_HISTORY_through-971.md).
 [v976](RELEASE_NOTES_HISTORY_through-976.md).
-[v981](RELEASE_NOTES_HISTORY_through-981.md).
 [v987](RELEASE_NOTES_HISTORY_through-987.md).
-[v992](RELEASE_NOTES_HISTORY_through-992.md).
-[v999](RELEASE_NOTES_HISTORY_through-999.md).
-[v1006](RELEASE_NOTES_HISTORY_through-1006.md).
-[v1012](RELEASE_NOTES_HISTORY_through-1012.md).
-[v1018](RELEASE_NOTES_HISTORY_through-1018.md).
-[v1024](RELEASE_NOTES_HISTORY_through-1024.md).
-[v1030](RELEASE_NOTES_HISTORY_through-1030.md).
-[v1035](RELEASE_NOTES_HISTORY_through-1035.md).
-[Archive 1041](RELEASE_NOTES_HISTORY_through-1041.md).
-[Archive 1046](RELEASE_NOTES_HISTORY_through-1046.md).
 [Archive 1051](RELEASE_NOTES_HISTORY_through-1051.md). [Manifest](audits/docs-archive-through-1051.json).
 [Archive 1056](RELEASE_NOTES_HISTORY_through-1056.md). [Manifest](audits/docs-archive-through-1056.json).
 [Archive 1061](RELEASE_NOTES_HISTORY_through-1061.md).
 [Archive 1066](RELEASE_NOTES_HISTORY_through-1066.md).
-[Archive 1071](RELEASE_NOTES_HISTORY_through-1071.md).
