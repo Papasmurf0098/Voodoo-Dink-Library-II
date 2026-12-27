@@ -103,6 +103,12 @@ const HAPPY_HOUR_BEVERAGE_ROWS=Object.freeze(HAPPY_HOUR_RATE_REFERENCE.rows.filt
   label,rate,scope:happyHourBeverageScope[label],checkedAt:HAPPY_HOUR_RATE_REFERENCE.checkedAt,
   sourceUrl:HAPPY_HOUR_RATE_REFERENCE.sourceUrl,window:HAPPY_HOUR_RATE_REFERENCE.window
 })));
+// Only programs with an exact existing drink-section roster get a related
+// browse action. Group price wording alone never invents eligibility.
+export function relatedDrinkProgramSection(query){
+  const text=normalizeText(query),group=Object.hasOwn(DAILY_DRINK_QUERY_GROUPS,text)?DAILY_DRINK_QUERY_GROUPS[text]:'';
+  return group==='happy-hour'?'happy-hour':group==='monday'?'bourbon-bash-monday':'';
+}
 export function getDailyDrinkSpecialRows(query){
   const text=normalizeText(query),group=Object.hasOwn(DAILY_DRINK_QUERY_GROUPS,text)?DAILY_DRINK_QUERY_GROUPS[text]:'';
   const r=DAILY_DRINK_GROUP_RATES,monday=[r.bourbons,r.oldFashioneds,r.blackMagic];

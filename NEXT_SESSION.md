@@ -8,6 +8,10 @@ Follow-up actual 892 desktop fixture, 05:42 UTC: reopened exact revision892, Kid
 
 ## Resume the current batch
 
+## Candidate 910 — connect published program chart to exact related roster
+
+Happy Hour chart offers counted existing eight named cocktail section (other restrictions preserved); Bourbon Bash chart offers only one exact named cocktail. Explicit contextual action; no inferred section for Hurricanes, monthly flight, High Noon bucket or ambiguous Brunch special, family mismatch hides. Back restores source query/chart. RED2→GREEN2; affected16/16 each zone.
+
 ## Candidate 909 — exact Happy Hour beverage chart from search
 
 Explicit Happy Hour/menu/prices/drinks queries surface the six beverage rows from the existing dated chart, exact bar-only window once, group scopes rather than product prices, source/date unchanged (2026-12-26). Food deals stay in existing dish lookup; group names and actual bottle eligibility unconfirmed. Switching to a daily program clears the shared window and updates source date. RED2→GREEN2; affected16/16 both zones.
