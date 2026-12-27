@@ -39,7 +39,7 @@ import {
   getCategories,
   getRelated,
   relatedReasons,
-  normalizeText, resolveExactListedDrink,
+  normalizeText, resolveExactListedDrink, parseMenuAvailabilityQuery,
   sortCatalog,
 } from './catalog.js';
 import {
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1113;
+const APP_REVISION = 1114;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -66,7 +66,7 @@ const DRINK_QUESTION_SUBTOPICS=Object.freeze([
   ['Strength & origin',['How strong is Monkey Shoulder?','What proof is Monkey Shoulder?',"Which has higher ABV: Monkey Shoulder or Maker's Mark?","Which has higher proof: Monkey Shoulder or Maker's Mark?",'Where is Monkey Shoulder from?']],
   ['Prices',['Price of Bourbon Peach Tea','Which is cheaper: Bellini or Aperol Spritz?']],
   ['Compare drinks',["What's the difference between Monkey Shoulder and The Glenlivet 12 Year?",'Compare tasting notes for Monkey Shoulder and Black Magic Lemonade','Compare original training builds for The Big Lebowski and Turbo Lover Espresso Martini','Compare independent finish of Monkey Shoulder and The Glenlivet 12 Year',"How do Monkey Shoulder and Maker's Mark pair with Brick Oven Roasted Chicken?"]],
-  ['Menu availability',['Is Eagle Rare 10 Year limited?','Is W.L. Weller Special Reserve in stock?']]
+  ['Menu availability',['Is Eagle Rare 10 Year limited?','Is W.L. Weller Special Reserve in stock?','Which whiskeys have limited availability?','Menu while supplies last']]
 ]);
 const SEARCH_QUESTION_GROUPS=Object.freeze([
   {label:'Menu and dishes',questions:["What are today's specials?","What's in Crabcake Benedict?",'How much is Gumbo Ya Ya?','Is shrimp listed in Gumbo Ya Ya?']},
@@ -845,6 +845,7 @@ function renderShell() {
         <p id="studyRecoveryNotice" class="study-recovery-note" role="status" hidden></p>
         <p id="strengthSortNote" class="strength-sort-note" role="status" hidden></p>
         <p id="drinkPriceLookupScope" class="program-price-scope" role="note" hidden></p>
+        <p id="drinkAvailabilityLookupScope" class="program-price-scope" role="note" hidden></p>
         <section id="studyPanel" class="study-panel" aria-labelledby="studyTitle" hidden></section>
         <section id="supplementalProductResults" class="supplemental-product-results" aria-label="Ingredient product note results" hidden></section>
         <section id="catalogDeck" class="catalog-deck" aria-label="Drink profiles"></section>
@@ -975,6 +976,7 @@ function currentLibraryControl(target,key) {
 // input method is composing new text. Preserve the committed result deck,
 // URL and focus; only hide/disable query-dependent shortcuts.
 function hidePendingSearchReferenceActions(){
+  document.querySelector('#drinkAvailabilityLookupScope').hidden=true;
   document.querySelector('#orderingReferenceAlternative').hidden=true;
   document.querySelector('#dailyDrinkReference').hidden=true;
   document.querySelector('#programReferenceOpen').disabled=true;
@@ -3294,6 +3296,9 @@ function renderMenuScopeRecovery(navigationCounts,resultCount){
   if(button.textContent!==label)button.textContent=label;
   button.dataset.menuStatus=alt;
 }
+function activeMenuAvailabilityQuery(){
+  return !state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly?parseMenuAvailabilityQuery(state.query):null;
+}
 function activeExactStrengthQuery(){
   return !state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly?parseReferenceStrengthQuery(state.query):null;
 }
@@ -3485,13 +3490,18 @@ function renderRegularPriceScan(results,visible){
 function renderResults({ appendFrom = 0, navigationCounts = createNavigationCounts(), results = getFiltered(navigationCounts) } = {}) {
   const visible = results.slice(0, state.visible);
   const ids = visible.map(entry => entry.id);
-  const exactStrength=activeExactStrengthQuery(),exactPrice=activeRegularDrinkPriceQuery();
+  const exactStrength=activeExactStrengthQuery(),exactPrice=activeRegularDrinkPriceQuery(),exactAvailability=activeMenuAvailabilityQuery();
   const priceNote=document.querySelector('#drinkPriceLookupScope');
   const matchedSource=exactPrice?visible.flatMap(entry=>matchingRegularDrinkPriceRates(entry,exactPrice,state.menuSection))[0]:null;
   const priceLink=matchedSource&&safeUrl(matchedSource.sourceUrl);
   const noteMarkup=exactPrice?'Published regular drink price search. Each match has at least one listed amount in the selected menu context. Printed price units remain distinct, not a common per-person or per-drink budget; special rates and unknown prices are separate. Confirm current price, unit and service.'+regularPriceRangeNote(exactPrice)+(priceLink?` Checked ${escapeHtml(matchedSource.checkedAt)}. <a href="${escapeAttribute(priceLink)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular drink menu price source (opens in a new tab)">Menu source ↗</a>`:''):'';
   if(priceNote.innerHTML!==noteMarkup){if(priceNote.contains(document.activeElement))elements.resultCount.focus({preventScroll:true});priceNote.innerHTML=noteMarkup;}
   priceNote.hidden=!exactPrice||Boolean(studyRound);
+  const availabilityNote=document.querySelector('#drinkAvailabilityLookupScope');
+  const availabilitySource=exactAvailability?getWhiskeyMenuAvailabilityQualifier(results[0]||state.entries.find(entry=>{const row=getWhiskeyMenuAvailabilityQualifier(entry);return row&&(exactAvailability==='all'||row.kind===exactAvailability); })):null;
+  const availabilityMarkup=exactAvailability?`${results.length} ${results.length===1?'profile':'profiles'} with ${exactAvailability==='limited'?'dated limited availability markers':exactAvailability==='supplies-last'?'dated while-supplies-last section wording':'dated limited or while-supplies-last menu wording'} in this selection. Menu evidence, not current stock; missing markers do not establish availability.${availabilitySource?` Checked ${escapeHtml(availabilitySource.checkedAt)}. <a href="${escapeAttribute(availabilitySource.sourceUrl)}" target="_blank" rel="noopener noreferrer">Menu source ↗</a>`:''}`:'';
+  if(availabilityNote.innerHTML!==availabilityMarkup){if(availabilityNote.contains(document.activeElement))elements.resultCount.focus({preventScroll:true});availabilityNote.innerHTML=availabilityMarkup;}
+  availabilityNote.hidden=!exactAvailability||Boolean(studyRound)||Boolean(searchTimer)||searchComposing;
   const regularPriceScan=renderRegularPriceScan(results,visible);
   const searchContext = JSON.stringify([state.trainingOnly,state.trainingField,state.ingredientsOnly,state.tastingOnly,state.tastingStage,normalizeText(state.query),(state.ingredientsOnly||state.trainingOnly&&state.trainingField==='ingredients'||state.tastingOnly)&&isQuotedWordQuery(state.query),state.flavor,exactStrength,exactPrice,state.menuSection,regularPriceScan,state.strengthScope==='label-check-needed',numericStrengthEvidenceActive()]);
   const reference=results.length?'':sourceOnlyReferenceLabel();
@@ -4379,6 +4389,7 @@ function renderStudy() {
   else (studyRound.mode === 'build' ? buildButton : studyRound.mode==='build-field'?buildFieldButton:studyRound.mode === 'pairing' ? pairingButton : studyRound.mode==='table-pairing'?tableStudyButton:studyRound.mode==='terms'?termsButton:studyRound.mode==='products'?productButton:studyRound.mode==='price'?priceButton:studyRound.mode==='strength'?strengthButton:studyRound.mode==='strength-source'?sourcedStrengthButton:studyRound.mode==='dish-price'?dishPriceButton:studyRound.mode==='dish-details'?dishDetailsButton:button).setAttribute('aria-expanded', 'true');
   elements.catalogDeck.hidden = true;
   document.querySelector('#drinkPriceLookupScope').hidden=true;
+  document.querySelector('#drinkAvailabilityLookupScope').hidden=true;
   elements.supplementalProductResults.hidden=true;
   document.querySelector('#menuScopeRecovery').hidden=true;
   document.querySelector('#orderingReferenceAlternative').hidden=true;
@@ -5791,7 +5802,7 @@ function tastingCardMarkup(entry,{pairing=false}={}) {
 }
 
 function searchContextMarkup(entry) {
-  if (!normalizeText(state.query)||activeExactStrengthQuery()||activeRegularDrinkPriceQuery()) return '';
+  if (!normalizeText(state.query)||activeExactStrengthQuery()||activeRegularDrinkPriceQuery()||activeMenuAvailabilityQuery()) return '';
   const {labels,direct,partialWord} = searchMatchContext(entry,state.query);
   if (!labels.length) return '';
   // Identity already visible on the card need not be repeated, but hidden
@@ -6620,13 +6631,13 @@ function activeSavedGroup() {
 function getFiltered(navigationCounts = null) {
   const group = state.scope === 'favorites' ? activeSavedGroup() : null;
   const members = group ? new Set(group.ids) : null;
-  if(navigationCounts)navigationCounts.supplementalCandidates=(!state.tastingOnly&&!state.pendingDish&&!activeExactStrengthQuery()&&!activeRegularDrinkPriceQuery()&&!((state.ingredientsOnly||state.trainingOnly&&state.trainingField==='ingredients')&&isQuotedWordQuery(state.query)))?findSupplementalProductMatches(supplementalRecipeReferences,state.query,{trainingOnly:state.trainingOnly,trainingField:state.trainingField}):new Map();
+  if(navigationCounts)navigationCounts.supplementalCandidates=(!state.tastingOnly&&!state.pendingDish&&!activeExactStrengthQuery()&&!activeRegularDrinkPriceQuery()&&!activeMenuAvailabilityQuery()&&!((state.ingredientsOnly||state.trainingOnly&&state.trainingField==='ingredients')&&isQuotedWordQuery(state.query)))?findSupplementalProductMatches(supplementalRecipeReferences,state.query,{trainingOnly:state.trainingOnly,trainingField:state.trainingField}):new Map();
   const filtered = filterCatalog(state.entries, state, {navigationCounts,members});
   if (state.scope === 'recent') {
     const order = new Map(state.recent.map((id, index) => [id, index]));
     return filtered.sort((a, b) => (order.get(a.id) ?? 99) - (order.get(b.id) ?? 99));
   }
-  return sortCatalog(filtered, state.sort, activeRegularDrinkPriceQuery()?'':state.query, {trainingOnly:state.trainingOnly,tastingOnly:state.tastingOnly,tastingStage:state.tastingStage});
+  return sortCatalog(filtered, state.sort, activeRegularDrinkPriceQuery()||activeMenuAvailabilityQuery()?'':state.query, {trainingOnly:state.trainingOnly,tastingOnly:state.tastingOnly,tastingStage:state.tastingStage});
 }
 
 // Save only at meaningful checkpoints, not on every scroll event. The

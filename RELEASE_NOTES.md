@@ -40,6 +40,8 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1107:** 2,110 tests per zone,386 exact public paths; all named inspection reloads and rapid original field fix verified in Chrome. [PR290](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/290).
 
+**Candidate 1114:** Browse 25 limited and eight supplies-last menu rows.
+
 **Candidate 1113:** Exact named availability questions show dated menu evidence; one tap opens source, Back restores answer. No fuzzy/historical or stock inference.
 
 **Candidate 1112:** Existing service and comparison evidence now distinguishes 25 dated limited-menu listings and eight section-qualified Pappy’s Stash bottles from unmarked products; no in-stock inference. Seven uncertain rows remain unassigned.

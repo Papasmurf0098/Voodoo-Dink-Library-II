@@ -18,6 +18,7 @@ Earlier: [916 snapshot](METRICS_HISTORY_through-916.md).
 | Verified1097 | 2,083 tests per zone,374 paths. Chrome320×568/root32 independent preview1033.7→928.4px (263px wide), exact sample date/notes and full source links retained. |
 | Verified1102 | 2,096 tests per zone,380 byte-matched public paths (one transient HTTP 503 retried). Chrome sample scope and ingredient marks verified; nested immediate reload issue identified for 1105. |
 | Verified1107 | 2,110 tests per zone,386 exact public paths. Actual Chrome four named practice inspection/reload/Back workflows; rapid nested original retains exact field/mark. |
+| Candidate 1114 | Synthetic 25/8/33 exact roster. |
 | Candidate 1113 | Five synthetic cases: 0 profile opens for dated status, 1 tap to source, Back restores focus. |
 | Physical device | Desktop CSS viewport and text simulation only; physical iPhone/VoiceOver/install-disconnect unverified. |
 
