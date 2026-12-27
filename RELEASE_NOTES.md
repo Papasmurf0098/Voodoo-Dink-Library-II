@@ -52,6 +52,10 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1138:** 2,232 tests per zone; 417 paths; five source-adjacent study actions visible at 320×568/root32, exact proof return. [PR296](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/296) · [Exact archive](RELEASE_NOTES_HISTORY_through-1138.md).
 
+**Verified 1146:** 2,258 tests per zone; 424 exact paths. Five partial-name workflows and Back verified at 320×568/root32. [PR297](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/297); [Exact archive](RELEASE_NOTES_HISTORY_through-1146.md).
+
+**Candidate 1152:** Archive verified 1146 and name-choice QA.
+
 **Candidate 1151:** Resolve a partial drink name against an exact dish, keeping the pairing source and library filters separate.
 
 **Candidate 1150:** Resolve one short name in a scoped reference comparison without changing the requested source or exact counterpart.
@@ -62,31 +66,31 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Candidate 1147:** Archive verified 1138 and its measured source navigation.
 
-**Candidate 1146:** Measure name-choice reachability and trace source/retry navigation without recording names or queries.
+**Candidate 1146:** Privacy-safe name-choice geometry and focus trace.
 
-**Candidate 1145:** Closing wins over delayed source focus; a recovered menu question focuses the exact identity choice.
+**Candidate 1145:** Close and retry focus guards.
 
-**Candidate 1144:** Short recipe names can resolve to an exact original build or ingredient wording; no food/drink guessing.
+**Candidate 1144:** Exact recipe and wording choice.
 
-**Candidate 1143:** Disambiguate a partial tasting, origin or producer question before opening a source.
+**Candidate 1143:** Tasting/origin/producer name choice.
 
-**Candidate 1142:** Select a precise listed identity before interpreting partial price or strength questions; proof stays proof.
+**Candidate 1142:** Exact numeric name choice; proof stays proof.
 
-**Candidate 1141:** Return focus to the selected name when revisiting an ambiguous availability question.
+**Candidate 1141:** Exact choice Back focus.
 
-**Candidate 1140:** Choose the exact drink when a partial availability name matches a short, filtered catalog roster.
+**Candidate 1140:** Explicit filtered availability-name choice.
 
 **Candidate 1139:** Complete digest-backed archive index; legacy checks preserved.
 
-**Candidate 1138:** Extend responsive QA with five direct source scenarios and exact comparison-study action reachability.
+**Candidate 1138:** Five source-study QA scenes.
 
-**Candidate 1137:** Place shared dish study beside the actual selected pairing; one action survives menu and dish changes.
+**Candidate 1137:** Study beside the selected pairing.
 
-**Candidate 1136:** Keep original-field recall accessible when the comparison disclosure opens or closes.
+**Candidate 1136:** Original-field recall access.
 
-**Candidate 1135:** Keep the single requested tasting-stage study action adjacent to that source.
+**Candidate 1135:** Source-adjacent tasting recall.
 
-**Candidate 1134:** Keep the single eligible proof/ABV or shared-price Study action adjacent to the direct evidence heading.
+**Candidate 1134:** Numeric recall at evidence heading.
 
 **1113–1117:** [Exact archived candidate notes](RELEASE_NOTES_HISTORY_through-1117.md).
 

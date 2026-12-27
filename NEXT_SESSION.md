@@ -65,6 +65,11 @@ Verified [1133 (PR295)](NEXT_SESSION_HISTORY_through-1133.md): 2,212 tests/zone;
 ## Verified 1138 (PR296)
 Main 224954e3f5ad80df0694690a17e4d9394438c23b, exact tree; 2,232/2,232 both CI zones and local NY, 417 exact paths. Five fully visible/hit-tested actions at CSS 320×568/root32; proof y−2012→194, hidden-answer reveal and exact focus return. [Exact archive](NEXT_SESSION_HISTORY_through-1138.md).
 
+## Verified 1146 (PR297)
+Main 353df16a840f5bcaed8b037f5ef8632f9ebd0640; 2,258/2,258 dual CI/local NY, 424 exact paths. Five partial-name QA scenes 320×568/root32, seven choices center hit, zero issues; exact Weller and Black Magic Back focus. [Exact archive](NEXT_SESSION_HISTORY_through-1146.md).
+
+## Candidate 1152 — archive verified 1146 and name-choice QA.
+
 ## Candidate 1151 — partial single or one-sided drink pairing for an exact dish; optional roster retry and explicit evidence gaps.
 
 ## Candidate 1150 — one partial drink in a scoped tasting, independent review, original field or recorded-list comparison; exact anchor and scope retained.
