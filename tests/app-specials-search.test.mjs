@@ -101,8 +101,9 @@ test('finder advertises named special lookup before opening it and explains its 
  try{
   assert.match(ui.$('#dishLookup summary').textContent,/special/i);
   ui.click('#dishLookup summary');
-  assert.match(ui.$('.dish-lookup-note').textContent,/Any service.*special/i);
-  assert.match(ui.$('.dish-lookup-note').textContent,/not.*availability/i);
+  const note=ui.$('#dishOrdinaryLookupNote');assert.equal(note.hidden,false);
+  assert.match(note.textContent,/Any service.*special/i);
+  assert.match(note.textContent,/not.*availability/i);
  }finally{ui.close();}
 });
 
