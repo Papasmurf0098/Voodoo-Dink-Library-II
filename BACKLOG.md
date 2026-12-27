@@ -10,7 +10,7 @@ Immutable archive manifests are indexed in [README](README.md).
 | 2 | Evidence breadth | 301 supplemental references. Add only materially distinct exact samples. Unresolved private barrels/flights and variants require source/label evidence; Proverb independent dated reference withheld after Dec27 search. |
 | 3 | Food/menu coverage | 67 listed dishes, 838 reviewed suggestions, 65/67 with reviewed nonalcoholic suggestions. Braised Green Beans and Rockefeller are unresolved until preparation evidence supports useful recommendations. Do not fabricate allergens or stock. |
 | 4 | Reliability and accessibility | Preserve local saved/backup, stable IDs, exact practice checkpoints, source guards, optional food/load/cache recovery and effective 44px targets; explicit PDF pack only with size disclosure, sequential/aggregate readback, no automatic fetch; physical iPhone/VoiceOver/installed-disconnect unverified. |
-| 5 | Maintainability | Keep concise recovery and immutable history; verify tested tree and deployed bytes. No feature-count churn. |
+| 5 | Maintainability | Keep concise recovery and immutable history; validate complete provenance index, exact tested tree and deployed bytes. No feature-count churn. |
 
 [Current handoff](NEXT_SESSION.md) · [Research](RESEARCH_AUDIT.md) · [Metrics](METRICS.md) · [Release notes](RELEASE_NOTES.md).
 
@@ -56,3 +56,5 @@ Exact historical snapshots: [Through 499](BACKLOG_HISTORY_through-499.md) · [Th
 [Archive 1122](BACKLOG_HISTORY_through-1122.md).
 
 [Archive 1127](BACKLOG_HISTORY_through-1127.md).
+
+[Archive 1133](BACKLOG_HISTORY_through-1133.md).

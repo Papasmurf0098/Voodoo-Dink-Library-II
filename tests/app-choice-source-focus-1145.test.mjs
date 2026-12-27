@@ -1,0 +1,15 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {mount,until,pause,root} from './app-fixture.mjs';import {readFileSync} from 'node:fs';
+const route=q=>'?q='+encodeURIComponent(q),choice='#availabilityNameChoices:not([hidden]) button:not([disabled])';
+test('delayed source landing cannot steal focus after close has already been requested',async()=>{
+ const u=await mount(route('Original build for Turbo Lover Espresso Martini'));const go=u.win.history.go.bind(u.win.history),raf=globalThis.requestAnimationFrame,pending=[];let delta;
+ try{globalThis.requestAnimationFrame=fn=>{pending.push(fn);return pending.length;};u.win.history.go=d=>{delta=d;};u.click('#drinkQuestionJump');assert.equal(u.$('#profileTraining').open,true);u.click('#profilePanel [data-action="close-profile"]');assert.equal(delta,-1);const closing=u.win.document.activeElement;assert.equal(closing.dataset.action,'close-profile');
+ for(const fn of pending.splice(0))fn(0);assert.equal(u.win.document.activeElement,closing);assert.equal(u.$('#profileLayer').classList.contains('is-open'),true);
+ globalThis.requestAnimationFrame=raf;u.win.history.go=go;go(delta);await until(()=>!u.$('#profileLayer').classList.contains('is-open')&&u.win.document.activeElement.id==='drinkQuestionJump');
+ }finally{globalThis.requestAnimationFrame=raf;u.win.history.go=go;u.close();}
+});
+test('explicit menu retry focuses the newly validated exact name instead of leaving the question at an empty result count',async()=>{
+ let calls=0;const food=()=>new Response(readFileSync(new URL('data/food.json',root),'utf8'));const u=await mount(route('Does Black Magic list rosemary syrup?'),{fetch:async p=>p.endsWith('food.json')?(++calls===1?new Response('unavailable',{status:503}):food()):new Response(readFileSync(new URL(p,root),'utf8'))});try{await until(()=>!u.$('#foodProgramQueryRetry').hidden);const origin=u.win.location.href;assert.equal(u.$(choice),null);u.click('#foodProgramQueryRetry');await until(()=>u.$(choice));assert.equal(u.win.location.href,origin);assert.equal(u.win.document.activeElement,u.$(choice));assert.equal(u.$(choice).textContent.trim(),'Black Magic Lemonade');assert.equal(u.$('#drinkQuestionJump').hidden,true);}finally{u.close();}
+});
+test('a pending food retry never steals focus from a newer typed question',async()=>{
+ let calls=0,release;const next=new Promise(r=>release=r);const food=()=>new Response(readFileSync(new URL('data/food.json',root),'utf8'));const u=await mount(route('Does Black Magic list rosemary syrup?'),{fetch:async p=>p.endsWith('food.json')?(++calls===1?new Response('unavailable',{status:503}):next):new Response(readFileSync(new URL(p,root),'utf8'))});try{await until(()=>!u.$('#foodProgramQueryRetry').hidden);u.click('#foodProgramQueryRetry');const f=u.$('#searchInput');f.focus();f.value='Bellini';f.dispatchEvent(new u.win.Event('input',{bubbles:true}));release(food());await until(()=>u.$('#dishSelect').disabled===false);await pause(180);assert.equal(u.win.document.activeElement,f);assert.equal(u.$(choice),null);assert.equal(f.value,'Bellini');}finally{release(food());u.close();}
+});

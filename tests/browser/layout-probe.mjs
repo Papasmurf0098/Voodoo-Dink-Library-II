@@ -21,6 +21,11 @@ export const SCENARIOS=Object.freeze({
   'study-tasting-source':'../../?q=Compare+independent+finish+of+Monkey+Shoulder+and+The+Glenlivet+12+Year',
   'study-original-source':'../../?q=Compare+original+glass+and+garnish+for+The+Big+Lebowski+and+Turbo+Lover+Espresso+Martini',
   'study-pairing-source':'../../?q=How+do+Monkey+Shoulder+and+Maker%27s+Mark+pair+with+Brick+Oven+Roasted+Chicken%3F',
+  'choice-availability':'../../?q=Is+Weller+limited%3F',
+  'choice-proof':'../../?q=What+proof+is+Weller%3F',
+  'choice-tasting':'../../?q=What+does+Meiomi+taste+like%3F',
+  'choice-original':'../../?q=Original+build+for+Turbo+Lover%3F',
+  'choice-component':'../../?q=Does+Black+Magic+list+rosemary+syrup%3F',
 });
 // Test-only root text scaling. It is not iOS Dynamic Type, page zoom, or
 // a guarantee that px-based app text responds to this simulation.
@@ -43,6 +48,9 @@ function focusKind(el){
     ['[data-product-note]','product-note'],
     ['.supplemental-result-link','product-result'],
     ['.card-open','catalog-card'],
+    ['[data-action="choose-availability-name"]','name-choice'],
+    ['#drinkQuestionJump','direct-answer'],
+    ['#foodProgramQueryRetry','menu-retry'],
     ['.profile-back','profile-close'],
     ['[data-profile-note]','product-note-link'],
     ['.profile-panel button,.profile-panel a,.profile-panel input,.profile-panel summary','profile-control'],
@@ -69,7 +77,7 @@ export function startFocusTrace(frame){
   const focus=event=>sample(event.type,focusKind(event.target));
   const click=event=>{
     const kind=focusKind(event.target);
-    if(!['product-result','catalog-card','profile-close','product-note-link','profile-control'].includes(kind))return;
+    if(!['product-result','catalog-card','profile-close','product-note-link','profile-control','name-choice','direct-answer','menu-retry'].includes(kind))return;
     sample('click',kind);
     const frameId=win.requestAnimationFrame(()=>{frames.delete(frameId);sample('frame',kind);});
     frames.add(frameId);
@@ -104,7 +112,7 @@ const CONTAINERS=[
   '.stage-header','.category-browser','.filter-drawer','.pairing-finder','.selected-dish','.dish-service-evidence','.dish-lookup-choice','.dish-regular-options','.table-pairing','.table-pairing-card',
   '.result-bar','.label-checklist-export','#labelChecklistFallback','.training-field-control','.study-panel','#studyExamples .note-group','.catalog-card','.breadcrumbs ol','.profile-panel','.profile-toolbar','.profile-section-chooser','.profile-previous',
   '.profile-scroll','.profile-hero','.profile-grid','.profile-facts',
-  '.service-brief','.service-brief-heading','.service-menu-status','#profileMenuAvailability','#compareMenuEvidence','#drinkAvailabilityLookupScope','#drinkQuestionJump','#searchQuestionHelp','.search-question-subtopic','.service-secondary-pairing','.palate-exploration','.palate-exploration__choices','.comparison-panel','.compare-columns','.training-build-grid',
+  '.service-brief','.service-brief-heading','.service-menu-status','#profileMenuAvailability','#compareMenuEvidence','#drinkAvailabilityLookupScope','#drinkQuestionJump','#availabilityNameChoices','#availabilityNameChoiceButtons','#searchQuestionHelp','.search-question-subtopic','.service-secondary-pairing','.palate-exploration','.palate-exploration__choices','.comparison-panel','.compare-columns','.training-build-grid',
 ];
 // A valid horizontal measurement does not prove the fixed modal toolbar
 // is reachable: programmatic scrollIntoView can scroll an overflow:hidden
@@ -160,6 +168,22 @@ function measureComparisonStudyAccess(doc,win,visible){
   };
   return {prepareCount:prepare.length,prepare:metric(prepare[0]),returnCount:returning.length,return:metric(returning[0])};
 }
+// Name-choice metrics reveal no names, query, catalog IDs or text. Count
+// only visible enabled choices and sample their actual viewport hit targets.
+function measureNameChoiceAccess(doc,win,visible){
+  const choices=[...doc.querySelectorAll('#availabilityNameChoices button[data-action="choose-availability-name"]')].filter(el=>!el.disabled&&visible(el));
+  const metrics=choices.map(el=>{
+    const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+    const fullyVisible=r.width>0&&r.height>0&&r.left>=-1&&r.right<=win.innerWidth+1&&r.top>=-1&&r.bottom<=win.innerHeight+1;
+    const visibleHeight=Math.max(0,Math.min(r.bottom,win.innerHeight)-Math.max(r.top,0));
+    let centerHit=null;
+    if(r.width>0&&r.height>0&&x>=0&&x<win.innerWidth&&y>=0&&y<win.innerHeight&&typeof doc.elementFromPoint==='function'){
+      const hit=doc.elementFromPoint(x,y);centerHit=hit===el||el.contains(hit);
+    }
+    return {width:Math.round(r.width),height:Math.round(r.height),top:Math.round(r.top),bottom:Math.round(r.bottom),visibleHeight:Math.round(visibleHeight),fullyVisible,centerHit};
+  });
+  return {count:metrics.length,fullyVisibleCount:metrics.filter(row=>row.fullyVisible).length,centerHitCount:metrics.filter(row=>row.centerHit===true).length,shortCount:metrics.filter(row=>row.width<44||row.height<44).length,first:metrics[0]||null,last:metrics.at(-1)||null};
+}
 export function measureLayout(frame){
   const doc=frame.contentDocument,win=frame.contentWindow;
   if(!doc?.querySelector('#catalogDeck')||!win)return {ready:false};
@@ -213,7 +237,7 @@ export function measureLayout(frame){
   const titleMetrics=title&&visible(title)?{fontSize:titleStyle.fontSize,lineHeight:titleStyle.lineHeight,height:Math.round(title.getBoundingClientRect().height)}:null;
   const reader=doc.querySelector('.profile-scroll');
   const readerHeight=reader&&visible(reader)?reader.clientHeight:null;
-  const readingMetrics=['.service-brief-grid p','.tasting-prose p','.compare-row p','.training-build-grid li','#studyQuestion','#studyAnswer p','.selected-dish > p','.dish-lookup-choice span','.dish-context-match','.table-pairing-reason p','#tablePairingCount','#tablePairingProgram','.table-pairing-type','.service-secondary-pairing > p','#tablePairingSearchCount','#libraryRevision','.library-footer a[href="RELEASE_NOTES.md"]','#offlineCheckStatus','#offlinePdfPackStatus','#dishLookupCount','.dish-lookup-note','.dish-examples-note','.dish-example-flavor','.dish-example small','.dish-example-caution','#tablePairingMenuContext','.table-pairing-flavor','.table-pairing-strength','.service-menu-status','#profileMenuAvailability','#compareMenuEvidence p','#drinkAvailabilityLookupScope','#drinkQuestionJump','.search-question-subtopic p']
+  const readingMetrics=['.service-brief-grid p','.tasting-prose p','.compare-row p','.training-build-grid li','#studyQuestion','#studyAnswer p','.selected-dish > p','.dish-lookup-choice span','.dish-context-match','.table-pairing-reason p','#tablePairingCount','#tablePairingProgram','.table-pairing-type','.service-secondary-pairing > p','#tablePairingSearchCount','#libraryRevision','.library-footer a[href="RELEASE_NOTES.md"]','#offlineCheckStatus','#offlinePdfPackStatus','#dishLookupCount','.dish-lookup-note','.dish-examples-note','.dish-example-flavor','.dish-example small','.dish-example-caution','#tablePairingMenuContext','.table-pairing-flavor','.table-pairing-strength','.service-menu-status','#profileMenuAvailability','#compareMenuEvidence p','#drinkAvailabilityLookupScope','#drinkQuestionJump','#availabilityNameChoices p','.search-question-subtopic p']
     .flatMap(selector=>{
       const sample=[...doc.querySelectorAll(selector)].find(visible);
       if(!sample)return [];
@@ -228,7 +252,7 @@ export function measureLayout(frame){
   };
   const studyExampleMetrics=exampleGroup?{...dimensions(exampleGroup),gridColumns:win.getComputedStyle(exampleGroup).gridTemplateColumns,
     children:[...exampleGroup.children].filter(visible).map(child=>({kind:child.tagName,...dimensions(child)}))}:null;
-  return {ready:true,viewport,viewportHeight:win.innerHeight,documentWidth,titleMetrics,readerHeight,profileChromeMetrics:measureProfileChrome(doc,win),comparisonStudyAccess:measureComparisonStudyAccess(doc,win,visible),rootFontSize:win.getComputedStyle(doc.documentElement).fontSize,readingMetrics,studyExampleMetrics,documentScrollWidth:doc.documentElement.scrollWidth,
+  return {ready:true,viewport,viewportHeight:win.innerHeight,documentWidth,titleMetrics,readerHeight,profileChromeMetrics:measureProfileChrome(doc,win),comparisonStudyAccess:measureComparisonStudyAccess(doc,win,visible),nameChoiceAccess:measureNameChoiceAccess(doc,win,visible),rootFontSize:win.getComputedStyle(doc.documentElement).fontSize,readingMetrics,studyExampleMetrics,documentScrollWidth:doc.documentElement.scrollWidth,
     bodyScrollWidth:doc.body.scrollWidth,containerCount:boxes.length,issues:boxes.filter(x=>x.issue),
     shortControlCount:shortControls.length,shortControls:shortControls.slice(0,15),
     labelCoveredControlCount:labelCoveredControls.length,labelCoveredControls:labelCoveredControls.slice(0,15),

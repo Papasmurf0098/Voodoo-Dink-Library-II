@@ -4,7 +4,7 @@
 
 ## Current release
 
-Verified revision 1127: [PR294](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/294), 2,189 tests per zone, 405 exact paths. Chrome verified exact comparison practice, revealed proof reload, shared dish choice and one-tap return. No physical-device/disconnect test.
+Verified revision 1133: [PR295](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/295), 2,212 tests per zone, 411 exact paths. Chrome verified exact dated questions, reversed comparison scope, original marks reload and return. No physical-device/disconnect test.
 
 ## Quick guide
 
@@ -54,6 +54,8 @@ Core files:
 **Do not regenerate the active catalog from the legacy DOCX parser.** The input documents and prior values are preserved as provenance; the reviewed catalog is authoritative. Maintain stable IDs/links and exact synchronized catalog copies. Never fabricate tasting details or use a producer reference as venue-bottle verification.
 
 ## Development records
+
+[Complete verified archive provenance index](audits/docs-archive-index.json).
 
 [Next session](NEXT_SESSION.md) · [Release notes](RELEASE_NOTES.md) · [Research audit](RESEARCH_AUDIT.md) · [Metrics](METRICS.md) · [Backlog](BACKLOG.md) · [Architecture](architecture.md) · [Original README history](README_HISTORY_2026-12-24.md) · [Archives through 121](CHECKPOINT_HISTORY_001-121.md).
 
@@ -139,3 +141,5 @@ Future archives: run `python scripts/archive-verified-docs.py SOURCE_REV TARGET_
 **1122**: [Guide](README_HISTORY_through-1122.md) · [Handoff](NEXT_SESSION_HISTORY_through-1122.md) · [Backlog](BACKLOG_HISTORY_through-1122.md) · [Metrics](METRICS_HISTORY_through-1122.md) · [Notes](RELEASE_NOTES_HISTORY_through-1122.md). [Manifest](audits/docs-archive-through-1122.json).
 
 **1127**: [Guide](README_HISTORY_through-1127.md) · [Handoff](NEXT_SESSION_HISTORY_through-1127.md) · [Backlog](BACKLOG_HISTORY_through-1127.md) · [Metrics](METRICS_HISTORY_through-1127.md) · [Notes](RELEASE_NOTES_HISTORY_through-1127.md). [Manifest](audits/docs-archive-through-1127.json).
+
+**1133**: [Guide](README_HISTORY_through-1133.md) · [Handoff](NEXT_SESSION_HISTORY_through-1133.md) · [Backlog](BACKLOG_HISTORY_through-1133.md) · [Metrics](METRICS_HISTORY_through-1133.md) · [Notes](RELEASE_NOTES_HISTORY_through-1133.md). [Manifest](audits/docs-archive-through-1133.json).

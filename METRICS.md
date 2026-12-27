@@ -20,10 +20,11 @@ Earlier: [916 snapshot](METRICS_HISTORY_through-916.md).
 | Verified1107 | 2,110 tests per zone,386 exact public paths; details archived. |
 | Candidate 1114/1115 | 25/8/33 roster; note/link reload focus (synthetic). |
 | Candidate 1113 | Five synthetic cases: 0 profile opens, 1 tap to source, Back restores focus. |
-| Verified1112 | 2,137 tests per zone; 393 exact paths, one transient 503 retried. Archived Chrome source/reload/roster details. |
-| Verified1117 | 2,153 tests per zone; 399 paths exact, one 503 retry; Archived Chrome source/roster details. |
+| Verified1112 | 2,137 tests per zone; 393 exact paths, one transient 503 retried. Details archived. |
+| Verified1117 | 2,153 tests per zone; 399 paths exact, one 503 retry; Details archived. |
 | Verified1122 | 2,167 tests/zone; 399 exact paths. Five 320×568/root32 scenes: zero measured overflow and effective targets under 44px; profile and comparison toolbar fully visible. |
 | Verified1127 | 2,189 tests/zone, 405 exact paths. 320×568/root32 generic prepare/return: 96.6px high, center hit, zero issues/short targets; direct proof prepare top −2,011.6px before 1134. |
+| Verified1133 | 2,212 tests/zone; 411 exact paths; exact reversed price and independent stages, shared original marks/reload/return. |
 | Physical device | Desktop CSS viewport and text simulation only; physical iPhone/VoiceOver/install-disconnect unverified. |
 
 Exact 981–1005 layout, word-match and benchmark details are retained in [1018 metrics archive](METRICS_HISTORY_through-1018.md). Earlier measurements: [992 archive](METRICS_HISTORY_through-992.md). [976 snapshot](METRICS_HISTORY_through-976.md).
@@ -87,3 +88,5 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 [Archive 1122](METRICS_HISTORY_through-1122.md).
 
 [Archive 1127](METRICS_HISTORY_through-1127.md).
+
+[Archive 1133](METRICS_HISTORY_through-1133.md).
