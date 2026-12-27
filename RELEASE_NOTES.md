@@ -2,23 +2,35 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
-**Verified 916 (rounds 907–916):** Exact CI NY22 and UTC24 each 1,612/1,612; original 912 regression repaired without modifying the assertion. Exact Pages all three jobs successful; 141/141 files. Actual narrow desktop chart and reveal have zero measured overflow/effective short targets, no physical-device claim. [Release PR](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/256).
+**Verified 916:** 1,612; 141 paths. [Release PR](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/256)
 
-**Verified revision 924 ([PR257](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/257)):** CI 1,632/1,632 each zone, Pages all3, expanded 183/183 exact published files, actual narrow chooser/food/recall verified.
+**Verified 924:** 1,632; 183 paths. [PR257](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/257)
 
-**Verified revision 929 ([PR258](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/258)):** CI both zones 1,648/1,648, exact local UTC also passed; Pages all3 jobs, 183/183 exact files. Actual 320×568 root32 chart/roster and return to original words verified.
+**Verified 929:** 1,648; 183 paths. [PR258](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/258)
 
-**Verified revision 934 ([PR259](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/259)):** CI both zones 1,663/1,663; Pages all3, 183/183 exact files. Actual 320×568 root32 food shortcuts, scoped return, natural alias, and Raw Oysters 0→3 pairing recovery verified.
+**Verified 934:** 1,663; 183 paths. [PR259](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/259)
 
-**Verified revision 939 ([PR260](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/260)):** CI both zones and exact local UTC 1,676/1,676, Pages all3, 189/189 exact files. Actual 320×568/root32 selected note and 1→2 food-query pairing recovery verified.
+**Verified 939:** 1,676; 189 paths. [PR260](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/260)
 
-**Verified revision 947 ([PR261](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/261)):** Exact CI 1,695/1,695 each zone, Pages all3 success, 195/195 exact public files; browser unavailable for visual check.
+**Verified 947:** 1,695; 195 paths. [PR261](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/261)
 
-**Verified revision 954 ([PR262](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/262)):** 1,714 tests passed in each CI zone; 201 exact published paths. Actual simulated 320px/200% source and pairing workflows had no measured overflow or undersized controls.
+**Verified 954:** 1,714; 201 paths. [PR262](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/262)
 
-**Verified revision 959 ([PR263](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/263)):** 1,726/1,726 both CI zones and local UTC, 207 exact files; actual narrow-source and pairing checks passed. [Detailed handoff](NEXT_SESSION.md).
+**Verified 959:** 1,726; 207 paths. [PR263](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/263) · [Detailed handoff](NEXT_SESSION.md)
 
-**Verified revision 965 ([PR264](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/264)):** 1,745/1,745 both CI zones, 213 exact public files; real desktop narrow simulation validated named question workflows. [Detailed handoff](NEXT_SESSION.md).
+**Verified 965:** 1,745; 213 paths. [PR264](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/264) · [Detailed handoff](NEXT_SESSION.md)
+
+**Verified revision 971 ([PR265](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/265)):** 1,761 tests per zone, 219 exact deployed paths; five desktop narrow-text views with zero measured layout issues or undersized targets. [CI](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52083790014) · [Pages](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52084922982) · [Detailed handoff](NEXT_SESSION.md).
+
+**Candidate 976:** Archive exact 971 verified development documents.
+
+**Candidate 975:** Index exact listed names without changing matches.
+
+**Candidate 974:** Group search examples for faster recognition.
+
+**Candidate 973:** Named drink/dish questions open the exact reviewed pairing or an honest evidence gap, not a guessed recommendation.
+
+**Candidate 972:** Exact two-dish questions open the reviewed shared-pairing table, keeping original selection recoverable.
 
 **Candidate 971:** Archive actual verified 965 documentation and retain recovery history.
 
@@ -99,3 +111,5 @@ Exact verified documentation through 954: [Through 954](RELEASE_NOTES_HISTORY_th
 Exact verified documentation through 959: [Through 959](RELEASE_NOTES_HISTORY_through-959.md). [Manifest](audits/docs-archive-through-959.json).
 
 Exact verified documentation through 965: [Through 965](RELEASE_NOTES_HISTORY_through-965.md). [Manifest](audits/docs-archive-through-965.json).
+
+Exact verified documentation through 971: [Through 971](RELEASE_NOTES_HISTORY_through-971.md). [Manifest](audits/docs-archive-through-971.json).

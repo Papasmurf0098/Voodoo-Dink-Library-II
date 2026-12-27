@@ -2067,6 +2067,27 @@ function tokenize(value = '') {
   return normalizeText(value).trim().split(/\s+/).filter(Boolean);
 }
 
+// Exact source lookup shares one index per immutable loaded catalog. Keep
+// duplicate and historical rows out, and mark collisions explicitly instead
+// of choosing the first matching expression. Menu display wording is not
+// an additional exact alias.
+const exactListedDrinkIndexes=new WeakMap();
+export function resolveExactListedDrink(entries,normalizedName){
+  if(!normalizedName)return null;
+  let index=exactListedDrinkIndexes.get(entries);
+  if(!index){
+    index=new Map();
+    for(const entry of entries){
+      if(entry.duplicateOf||entry.menu?.status!=='listed')continue;
+      for(const name of new Set([entry.name,...(entry.aliases||[])].map(normalizeText).filter(Boolean))){
+        if(!index.has(name))index.set(name,entry);
+        else index.set(name,null);
+      }
+    }
+    exactListedDrinkIndexes.set(entries,index);
+  }
+  return index.get(normalizedName)||null;
+}
 export function normalizeText(value = '') {
   return String(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
     .replace(/[’‘'`]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
