@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 830:** If the last label-check membership disappears during the intentional review, the queue stays explicitly empty instead of silently showing unrelated Saved drinks. Cross-tab restoration restores the exact group; Return and Show all saved remain explicit choices. No synthetic group is persisted; unavailable references are preserved and direct Saved unchanged. Final focused11/11 each timezone.
+
 **Candidate 829:** An explicit Show text action in the private Label checks group makes the same plain-text checklist available even when clipboard reporting and actual paste differ. No clipboard access for this action; selectable readonly preview, correct return focus and stale membership/async guards. Fixture includes preview and textarea geometry; RED→GREEN, 56 affected tests pass each timezone.
 
 **Verified 828:** Copied label-check rows now include the existing numeric product ABV and explicitly recorded proof where eligible, not inferred strength or verified venue bottle. Exact two-value beer conflicts retain a single source-specific line; unresolved and menu designations do not acquire a numeric reference. Each row has a canonical public profile link without private group/query/history. Blank observed fields remain blank. RED→GREEN, focused four UTC tests. Initial 827 full CI exposed one shared-class collision: a hidden checklist helper was read as a service-brief qualification. Dedicated helper class retains the same appearance and existing exact service-brief test now passes unchanged.

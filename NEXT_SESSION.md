@@ -56,6 +56,10 @@ Checklist text independently useful after paste: exact product reference ABV and
 
 Always-available explicit Show text in nonempty selected private Label checks group, independent of clipboard API success. Reveals identical read-only selected text with disclosure state, focus restoration to opening trigger, guard against delayed clipboard rejection and changed membership/group; no automatic copy/share/storage. Browser fixture v17 measures exact preview/fallback and textarea geometry. RED2+1→GREEN, affected56/56 both timezones. Actual narrow preview pending.
 
+## Candidate 830
+
+Actual synthetic baseline: removing the last label-check membership during intentional candidate-to-queue detour displayed 2 unrelated Saved profiles. New virtual empty group valid only for exact private history marker, 0 available profiles and clear recovery, no persistent group/schema writes. Cross-tab restoration repopulates exact queue, explicit All saved/group remove/clear filters abandons marker, direct Saved links unchanged. Same-entry recovery retains empty scope; unavailable references preserved in original raw storage. RED2→GREEN, exact final title guard and unavailable membership tests; final focused11/11 each timezone. Broader verification and full CI pending.
+
 ## Guardrails and next steps
 
 Static GitHub Pages only, no paid service, no backend, preserve offline/local storage and Saved backup, exact stable IDs and byte-identical drink data copies. Prior producer and training sources, independent sample notes and venue context remain separate; none independently establishes actual current stock, proof, serving, recipes, allergy clearance or tested pairing. Do not regenerate catalog from legacy DOCX parser. Do not re-audit the entire completed catalog. Never leave substantial changes only in temp storage. Batch safe recoverable commits, CI, Pages, and public byte verification; avoid repeated permission requests.
