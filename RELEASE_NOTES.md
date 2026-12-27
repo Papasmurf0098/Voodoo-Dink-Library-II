@@ -18,6 +18,8 @@
 
 **Verified revision 959 ([PR263](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/263)):** 1,726/1,726 both CI zones and local UTC, 207 exact files; actual narrow-source and pairing checks passed. [Detailed handoff](NEXT_SESSION.md).
 
+**Candidate 968:** Exact dish price questions display all recorded regular service and portion rates without changing the selected pairing dish.
+
 **Candidate 967:** Exact named drink prices show only verified regular placements and units, or an explicit unknown.
 
 **Candidate 966:** Exact named strength questions present existing reference and recipe/vintage qualifiers, never inferred ABV.

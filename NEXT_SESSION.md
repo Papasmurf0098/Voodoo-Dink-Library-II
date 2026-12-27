@@ -16,6 +16,10 @@ Earlier actual 954,947,939 evidence retained in [959 recovery archive](NEXT_SESS
 
 ## Resume the current batch
 
+## Candidate 968 — exact named dish price question retains all regular meal and portion scopes
+
+Gumbo Ya Ya exact question opens separate local source Lunch $11.99 small/$21.99 large, Dinner $12.99 small/$22.99 large with source and portion qualification, no pairing selection change. Cajun Fries (You Pick 2) has no recorded regular rate; no combo pricing inferred. Local edits hide stale price source; exact previous question focus return. RED2→GREEN2; final related and archive guards 16/16 each zone. No data changes.
+
 ## Candidate 967 — exact named regular drink price questions
 
 Exact named regular price reference isolates printed unit and date; Bourbon Peach Tea $13.99, High Noon $7 each, Mimosa $18 per person and two-hour Brunch scope (no group $17.99 or bucket). Meiomi has no recorded regular price; no inferred promotion. Active filters, exact return and focus retained. RED2→GREEN2, final related and archive guards 19/19 each zone. No data change.
