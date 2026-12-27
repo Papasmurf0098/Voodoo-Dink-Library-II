@@ -4,7 +4,7 @@
 
 ## Current release
 
-Verified revision 1006: [PR271](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/271), 1,860 tests per zone, 278 exact published files; eight CSS320×568 doubled-text layouts verified. Exact tasting-stage questions and return. Not physical phone testing.
+Verified revision 1012: [PR272](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/272), 1,875 tests per zone, 284 exact public files. Live cloud browser saved and reverified all 25 original PDFs; not physical phone or disconnected testing.
 
 ## Quick guide
 
@@ -96,3 +96,5 @@ Future archives: run `python scripts/archive-verified-docs.py SOURCE_REV TARGET_
 Archive 999: [README](README_HISTORY_through-999.md) · [NEXT_SESSION](NEXT_SESSION_HISTORY_through-999.md) · [BACKLOG](BACKLOG_HISTORY_through-999.md) · [METRICS](METRICS_HISTORY_through-999.md) · [RELEASE_NOTES](RELEASE_NOTES_HISTORY_through-999.md). [Manifest](audits/docs-archive-through-999.json).
 
 Archive 1006: [README](README_HISTORY_through-1006.md) · [NEXT_SESSION](NEXT_SESSION_HISTORY_through-1006.md) · [BACKLOG](BACKLOG_HISTORY_through-1006.md) · [METRICS](METRICS_HISTORY_through-1006.md) · [RELEASE_NOTES](RELEASE_NOTES_HISTORY_through-1006.md). [Manifest](audits/docs-archive-through-1006.json).
+
+Archive 1012: [README](README_HISTORY_through-1012.md) · [NEXT_SESSION](NEXT_SESSION_HISTORY_through-1012.md) · [BACKLOG](BACKLOG_HISTORY_through-1012.md) · [METRICS](METRICS_HISTORY_through-1012.md) · [RELEASE_NOTES](RELEASE_NOTES_HISTORY_through-1012.md). [Manifest](audits/docs-archive-through-1012.json).

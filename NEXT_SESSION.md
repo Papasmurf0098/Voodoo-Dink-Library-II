@@ -1,6 +1,6 @@
 # Voodoo Drink Library II · verified recovery handoff
 
-## Resume immediately — verified revision 1006 (exact archives through 813, 899, 916, 929, 939, 947, 954, 959, 965, 971, 976, 981, 987, 992, 999 and 1006)
+## Resume immediately — verified revision 1012 (exact archives through 813, 899, 916, 929, 939, 947, 954, 959, 965, 971, 976, 981, 987, 992, 999, 1006 and 1012)
 
 899 `5bd319828fd53d46ef3260225dbf658bd9587586`
 916 `a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0`
@@ -21,11 +21,17 @@
 
 1006 `e8f64e29b69acf7a74859484e3195950e1351fc0`
 
-Verified live 1006 · [PR271](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/271) tree 81f728588f7520fc4c38bf91607c176af6a059f7 exact tested merge 9b19afbaaa78b2c084e22ab2d09ff7966dfd4d2d. [CI52095376427](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52095376427) NY Node22 and UTC Node24 1,860/1,860 each, 44 release hashes, zero fails, cancels, skips or todos; [Pages52097070957](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52097070957) all three jobs passed; 278/278 exact published paths. Chrome CSS320×568/root32 eight before/after measurements zero issues/effective undersized targets. 31 exact Bourbon vanilla palate, 2 exact Whiskey pine palate (manual 3 including pineapple), 1 independent pine palate/texture, 0 Bourbon pine with explicit gap, all exact question returns; editing quote removes Back. Not physical iPhone, VoiceOver or disconnected test.
+1012 `ccf3f79307c065475ca2782a24e5606914c42805`
 
-Earlier verification: [1006 recovery archive](NEXT_SESSION_HISTORY_through-1006.md), [999 archive](NEXT_SESSION_HISTORY_through-999.md), [992 archive](NEXT_SESSION_HISTORY_through-992.md).
+Verified live 1012 · [PR272](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/272) tree d2c88982a929f63363a756a3c613739df1b57ab9 exact tested merge f8ebb70cc20f45e02e81122998709505ac189715. [CI52099867173](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52099867173) NY22/UTC24 1875/1875 each, 44 hashes, zero fails/cancels/skips/todos. [Pages52101626766](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52101626766) all three jobs successful, 284/284 exact public paths. Actual Chrome1012 normal update from1006; CSS320×568/root32 recorded proof80 and ABV40 with alternate43/86, direct strength source and exact service focus return, comparison40/45 plus exact question return. Offline controlling cache 19/19 core and menu; optional explicit 25-PDF pack (up to14MB), 0→25/25 aggregate then independent recheck25/25 and hidden controls. Eight measured views zero overflow; one comparison measurement three short targets, repeat zero. Not physical iPhone, VoiceOver or actual disconnection. User report delivered 11:31UTC.
+
+Earlier verification: [1012 recovery archive](NEXT_SESSION_HISTORY_through-1012.md), [1006 archive](NEXT_SESSION_HISTORY_through-1006.md), [999 archive](NEXT_SESSION_HISTORY_through-999.md).
 
 ## Resume the current batch
+
+## Candidate 1018 — exact archive of verified 1012.
+
+Five exact published files, 48265 bytes. Preserve immutable source docs, candidate headings and archive links; update current guide and scorecard. Unchanged <50k guard; 53/53 related and archive tests per zone.
 
 ## Candidate 1017 — show partial numeric evidence in direct answers.
 
@@ -47,29 +53,16 @@ Three reproducible races (tasting return, ingredient return, profile close) stol
 
 IME composition hides stale question actions, examples and exact returns without overwriting the committed route or moving focus. Shared prospect guard blocks stale navigation until commit; tests cover proof, tasting and edited reference return. RED3→GREEN3; 17/17 related tests each NY/UTC.
 
-## Candidate 1012 — exact archive of verified 1006.
+## Published candidates 1007–1012 (archived)
 
-Five exact published files, 46861 bytes. Preserve immutable source docs, candidate headings and archive links; update current guide and scorecard. Unchanged <50k guard; 47/47 targeted tests per zone, including exact archives, proof source and optional PDF pack. Prior 1011 broader NY143/143.
+- Candidate 1012 — exact archive of verified 1006.
+- Candidate 1011 — verify optional PDF pack as a complete current cache.
+- Candidate 1010 — optional complete original-sheet offline pack.
+- Candidate 1009 — service-brief proof and direct strength evidence.
+- Candidate 1008 — named higher-ABV questions compare recorded concentration only.
+- Candidate 1007 — named proof lookup, no calculated proof or serving inference.
 
-## Candidate 1011 — verify optional PDF pack as a complete current cache.
-
-Final no-fetch aggregate check after 25 per-file readbacks catches silent eviction (24/25), stale release ID, canceled final check and degraded core/menu; no stale completeness claim. Retry partial packs, repair core separately. RED2→GREEN3 additional cases;32/32 both zones.
-
-## Candidate 1010 — optional complete original-sheet offline pack.
-
-Current verified core/menu cache check reveals explicit up to14 MB action only if originals missing. Existing worker path guard/byte validation/readback reused sequentially for 25 originals, no install prefetch; stop on failure/cancel/controller change. Pack controls/status wrap and 44px target. Actual PDFs13,528,093 bytes. RED2→GREEN3;29/29 both including cache tests. Aggregate completion recheck next.
-
-## Candidate 1009 — service-brief proof and direct strength evidence.
-
-Named proof focus now includes stored 80 proof with 40% ABV and alternate-label caution. Direct service source jumps to exact numeric evidence and Back restores service control, including same-tab reload; hero origin unchanged. Proof-only matched Bernheim keeps ABV recorded caveat; no derived beer/recipe/vintage proof. RED3→GREEN3;21/21 both zones.
-
-## Candidate 1008 — named higher-ABV questions compare recorded concentration only.
-
-Monkey Shoulder40% vs Maker’s Mark45% immediate reference comparison, alternate/source/venue scope explicit, exact comparison opens and Back returns. Equal recorded values labeled; missing cocktail/vintage numeric source never ranked; ambiguous "stronger" unsupported. RED2→GREEN2;20/20 both.
-
-## Candidate 1007 — named proof lookup, no calculated proof or serving inference.
-
-"What proof is Monkey Shoulder?" shows stored80 proof and40% ABV, alternate-market caveat and exact strength focus/return. Bud Light4.2% reference but no recorded proof; cocktail and unknown wine no assigned proof. Unit guard prevents stale actions; example. RED2→GREEN2;20/20 both zones.
+[1012 recovery archive](NEXT_SESSION_HISTORY_through-1012.md).
 
 ## Published candidates 1000–1006 (archived)
 
@@ -284,3 +277,5 @@ Archive 992: [Through 992](NEXT_SESSION_HISTORY_through-992.md). [Manifest](audi
 Archive 999: [Through 999](NEXT_SESSION_HISTORY_through-999.md). [Manifest](audits/docs-archive-through-999.json).
 
 Archive 1006: [Through 1006](NEXT_SESSION_HISTORY_through-1006.md). [Manifest](audits/docs-archive-through-1006.json).
+
+Archive 1012: [Through 1012](NEXT_SESSION_HISTORY_through-1012.md). [Manifest](audits/docs-archive-through-1012.json).
