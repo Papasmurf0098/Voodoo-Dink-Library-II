@@ -1,5 +1,9 @@
 # Current audit status · December 27, 2026
 
+## Candidate 1112 · whiskey listing availability qualifiers
+
+[The location page](https://voodoobayou.com/palmbeachgardens/) links to the [official HTML menu](https://voodoobayou.com/menu/), checked Dec 27. The whiskey-list dagger denotes limited availability; the eight Pappy’s Stash names are separately qualified as while supplies last. 25 precisely mapped dagger records plus eight section-qualified catalog records now carry a dated menu-only reference in [the audit ledger](audits/whiskey-menu-availability-2026-12-27.json). Seven uncertain mappings were withheld. This is not a bottle or live-stock check, serving/price confirmation or promotion inference; an unmarked profile is not evidence of availability. Original catalog, strength, flavor, recipe, prices and pairing data are unchanged.
+
 ## Candidate846 · eight Heaven Hill-family strength references, seven proof-only
 
 Retrieved Dec 27 2026. Named product-specific proof fields are direct evidence; corresponding existing catalog ABV stays unchanged, not represented as separately printed source measurement. Black Label named direct 86-proof and matching 43% footer both available. No venue bottle, release beyond exact expression, or new catalog values.
