@@ -64,6 +64,14 @@ Main c8c4735e7451b1456055a5d0f51912e637176c75; CI 2083/2083 each zone,44 hashes;
 
 Main a17d8939de3f2f86baf4f19217e3a79a14e74395; CI 2096 per zone,44 hashes; Pages 380 paths (one transient 503 retried exactly). Chrome exact independent finish recovery, paired original marks and reciprocal source jumps. Rapid nested source reload before focus lost marks and open state; 1105 fixes this.
 
+## Verified 1107 (PR290)
+
+Main 5da45119699f83127e6798d5da334e5b63bcab66; CI 2110/2110 each zone,44 hashes; Pages 386 exact files. Chrome named primary, independent, original glass/garnish and reviewed roast-chicken pairing inspect/reload/Back all preserve revealed name, answer and focus; global dish stays empty. Immediate nested Bellini/Black Magic source reload retains open exact ingredients field, 0.75 oz Rosemary Syrup mark and field focus.
+
+## Candidate 1110 — lazy practice roster.
+
+Five study pool entry points no longer eagerly scan the whole ordinary collection when the exact named pair or prepared roster already suffices. Explicit empty roster stays empty; ordinary fallback still resolves once. Synthetic callback check: 400 named and 400 empty calls invoke zero broad reads; not a device timing benchmark.
+
 ## Candidate 1109 — explicit named Study searches hide answers.
 
 Study finish / independent stage / original field / pairings / prices of two exact drinks resolves the same bounded named selection as comparison, focuses its existing study action on submit and hides answers until the user explicitly starts and reveals. Ineligible and filtered pairs never start automatically; Compare previews remain unchanged.

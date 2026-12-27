@@ -1652,6 +1652,12 @@ export function createExactPairProspectCache(){
     prior={drinks,food,foodUnavailable,query};value=next;return value;
   };
 }
+// The former eager default argument resolved the broad result list even
+// when the caller already had two exact candidates. Keep the ordinary
+// fallback lazy, including explicit empty lists.
+export function resolveStudyRoster(exact,prepared,readSelection){
+  return exact??prepared??readSelection();
+}
 export function isQuotedWordQuery(query){return /^"[^"]+"$/.test(String(query||'').trim())&&Boolean(normalizeText(query));}
 export function filterCatalog(entries, state, {navigationCounts=null,members=null} = {}) {
   const terms = tokenize(state.query);

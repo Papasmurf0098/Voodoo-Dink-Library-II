@@ -18,7 +18,7 @@ import {
   strengthScope, strengthScopeLabel, recordedStrengthConflict, needsLabelCheck, parseReferenceStrengthQuery, formatReferenceStrengthQuery,
   studyEvidence, referenceStrengthEvidence, referenceStrengthStudyEligible, sourceMatchedStrength,
   trainingMatchLines,
-  ingredientMatchLines, isQuotedWordQuery, createScopedReferenceProspectCache, createExactPairProspectCache,
+  ingredientMatchLines, isQuotedWordQuery, createScopedReferenceProspectCache, createExactPairProspectCache, resolveStudyRoster,
   tastingMatchLines,
   referenceExplorationOptions,
   TRAINING_FIELDS,
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1109;
+const APP_REVISION = 1110;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -3363,12 +3363,12 @@ function scopedPriceStudyRate(entry,scope){
   const rate=getPublishedCocktailProgramRate(entry,section);
   return rate?{...rate,window:section==='happy-hour'?HAPPY_HOUR_RATE_REFERENCE.window:'Monday · '+rate.scope}:null;
 }
-function publishedPriceStudyPool(results=getFiltered()){
+function publishedPriceStudyPool(results=null){
   const scope=priceStudyScopeKey();
   if(!scope||state.pendingDish)return [];
   if(scope.startsWith('named:regular:'))return namedPriceStudyPair()?.entries||[];
   if(scope.startsWith('program:'))return getDrinkProgramStudyCards(state.query);
-  return results.filter(entry=>entry.menu?.status==='listed'&&!entry.duplicateOf&&scopedPriceStudyRate(entry,scope));
+  return resolveStudyRoster(null,results,getFiltered).filter(entry=>entry.menu?.status==='listed'&&!entry.duplicateOf&&scopedPriceStudyRate(entry,scope));
 }
 function dishPriceStudyService(){
   const lookup=document.querySelector('#dishLookup'),service=document.querySelector('#dishServiceSelect')?.value||'';
@@ -3579,14 +3579,14 @@ function namedIndependentStudyPair(){
 function referencePracticeSelected(){return additionalTastingSelected()||Boolean(namedIndependentStudyPair());}
 function referencePracticeStage(){return namedIndependentStudyPair()?.stage||state.tastingStage;}
 function referencePracticeCheckpointStage(){const named=namedIndependentStudyPair();return named?'Named '+named.stage:state.tastingStage;}
-function referenceStudyPool(results=getFiltered()){
+function referenceStudyPool(results=null){
   const named=namedIndependentStudyPair();
   if(named){const eligible=named.entries.filter(entry=>getIndependentTastingReference(entry)&&(named.stage===ADDITIONAL_TASTING_SCOPE||tastingMatchLines(entry,'',named.stage).length));return eligible.length===2?eligible:[];}
-  return additionalTastingSelected()?results.filter(getIndependentTastingReference):[];
+  return additionalTastingSelected()?resolveStudyRoster(null,results,getFiltered).filter(getIndependentTastingReference):[];
 }
-function studyPool(results = getFiltered()) {
+function studyPool(results = null) {
   const named=namedPrimaryStudyPair();
-  const eligible=(named?.entries||results).filter(entry => {
+  const eligible=resolveStudyRoster(named?.entries,results,getFiltered).filter(entry => {
     const review = entry.research?.flavorCheck;
     return ['High', 'Medium'].includes(entry.research?.confidence)
       && review?.status && !/unresolved|partial/i.test(review.status)
@@ -3715,9 +3715,9 @@ function namedOriginalFieldStudyPair(){
   return filterCatalog(entries,{...state,query:''}).length===2?{field,entries}:null;
 }
 function selectedBuildStudyField(){return state.trainingOnly&&Object.hasOwn(TRAINING_FIELDS,state.trainingField)?state.trainingField:namedOriginalFieldStudyPair()?.field||'';}
-function buildFieldStudyPool(results=getFiltered()){
+function buildFieldStudyPool(results=null){
   const named=namedOriginalFieldStudyPair(),field=selectedBuildStudyField();
-  const eligible=field?(named?.entries||results).filter(entry=>getBuildSheet(entry)?.text?.[field]?.some(line=>typeof line==='string'&&line.trim())):[];
+  const eligible=field?resolveStudyRoster(named?.entries,results,getFiltered).filter(entry=>getBuildSheet(entry)?.text?.[field]?.some(line=>typeof line==='string'&&line.trim())):[];
   return named&&eligible.length!==2?[]:eligible;
 }
 function buildStudyPool(results = getFiltered()) {
@@ -3747,7 +3747,7 @@ function namedPairingStudyPair(){
   return filterCatalog(entries,{...state,query:''}).length===2?{dish:pair.dish,entries}:null;
 }
 function pairingPracticeDish(){return namedPairingStudyPair()?.dish||state.food.find(item=>item.id===state.dish&&item.status==='listed');}
-function pairingStudyPool(results = getFiltered()) {
+function pairingStudyPool(results = null) {
   const named=namedPairingStudyPair(),dish=pairingPracticeDish();
   if(!dish||state.foodUnavailable)return [];
   if(exactNamedDrinkComparison(state.query)?.unit==='pairing-compare'){
@@ -3755,7 +3755,7 @@ function pairingStudyPool(results = getFiltered()) {
     const eligible=named.entries.filter(entry=>isPairingStudyEligible(entry,dish));
     return eligible.length===2?eligible:[];
   }
-  return results.filter(entry=>isPairingStudyEligible(entry,dish));
+  return resolveStudyRoster(null,results,getFiltered).filter(entry=>isPairingStudyEligible(entry,dish));
 }
 function validTableStudyPair(){
   if(state.foodUnavailable||!tablePairing?.open||tablePairing.primary!==state.dish||
