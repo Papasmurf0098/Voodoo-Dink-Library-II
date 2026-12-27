@@ -27,3 +27,5 @@ Exact historical snapshots: [Through 499](RELEASE_NOTES_HISTORY_through-499.md) 
 Exact verified documentation through 916: [Through 916](RELEASE_NOTES_HISTORY_through-916.md). [Archive manifest](audits/docs-archive-through-916.json).
 
 - Candidate 925: canonical named source chart heading and row count, alias-safe.
+
+- Candidate 926: in-app return to previous drink search for explicit program detours; no shared URL marker or automatic navigation.
