@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1039;
+const APP_REVISION = 1040;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -5734,7 +5734,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
       <nav class="profile-chapters" aria-label="Inside this profile">
         <button data-profile-section="profileOverview">Overview</button>
         <button data-profile-section="profileService">Service brief</button>
-        ${!studyRound&&getPublishedRegularDrinkPriceRates(entry).length?'<button data-profile-section="'+(entry.family==='Cocktail'?'profileMenuSections':'profileRegularMenuPrice')+'">Recorded menu prices</button>':''}
+        ${!studyRound&&getPublishedRegularDrinkPriceRates(entry).length?'<button data-profile-section="'+(entry.family==='Cocktail'?'profileMenuSections':'profileRegularMenuPrice')+'">'+(state.menuSection?'All recorded menu prices':'Recorded menu prices')+'</button>':''}
         ${getSupplementalIngredientNotes(entry).length ? '<button data-profile-section="profileIngredientNotes">Ingredient product notes</button>' : getIngredientTermNotes(entry).length ? '<button data-profile-section="profileIngredientNotes">Ingredient terms</button>' : getConsolidatedProductNote(entry)?'<button data-profile-section="profileIngredientNotes">Producer product reference</button>':''}
         ${labelTerms.length ? '<button data-profile-section="profileLabelTerms">Label terms</button>' : ''}
         ${getBuildSheet(entry)?.text ? '<button data-profile-section="profileTraining">Training build</button>' : ''}
@@ -8192,7 +8192,7 @@ function toggleLabelCheck(id=state.selectedId){
 // user scroll through the service brief. Multiple placements remain separate;
 // the explicit budget/named-price lookup is already the better direct answer.
 function ordinaryProfilePriceRates(entry){
-  return studyRound||activeRegularDrinkPriceQuery()||profilePriceLookupMarkup(entry)?[]:getPublishedRegularDrinkPriceRates(entry);
+  return studyRound||activeRegularDrinkPriceQuery()||profilePriceLookupMarkup(entry)?[]:getPublishedRegularDrinkPriceRates(entry,state.menuSection);
 }
 function profilePriceReturnMarkup(entry){
   return ordinaryProfilePriceRates(entry).length?'<button type="button" class="text-button profile-price-return" data-profile-section="profilePriceShortcut" aria-controls="profilePriceShortcut">Back to price shortcut ↑</button>':'';
@@ -8202,7 +8202,7 @@ function profileRegularPriceShortcutMarkup(entry){
   if(!rates.length)return '';
   const target=entry.family==='Cocktail'?'profileMenuSections':'profileRegularMenuPrice';
   const rate=rates.length===1?rates[0]:null,scope=rate?comparableRegularRate(rate):null;
-  const markup=scope?escapeHtml(rate.heading==='Whiskey flights'?'Recorded flight total':'Recorded regular menu price')+' · <strong>'+escapeHtml(rate.rate)+'</strong>'+escapeHtml((scope.unit?'':' (unit not stated)')+' · '+(rate.section==='brunch'?'Brunch · ':'')+rate.heading+(rate.window?' · '+rate.window:'')+' · confirm current price/unit/service ↓'):escapeHtml(rates.length+' recorded regular menu placement'+(rates.length===1?'':'s')+' · read separate price reference'+(rates.length===1?'':'s')+' ↓');
+  const markup=scope?escapeHtml(rate.heading==='Whiskey flights'?'Recorded flight total':'Recorded regular menu price')+' · <strong>'+escapeHtml(rate.rate)+'</strong>'+escapeHtml((scope.unit?'':' (unit not stated)')+' · '+(rate.section==='brunch'?'Brunch · ':'')+rate.heading+(rate.window?' · '+rate.window:'')+(state.menuSection?' · selected menu section':'')+' · confirm current price/unit/service ↓'):escapeHtml(rates.length+' recorded regular menu placement'+(rates.length===1?'':'s')+(state.menuSection?' in selected menu section':'')+' · read separate price reference'+(rates.length===1?'':'s')+' ↓');
   return `<button type="button" id="profilePriceShortcut" class="text-button direct-answer profile-price-lookup" data-profile-section="${target}" aria-controls="${target}">${markup}</button>`;
 }
 function profilePriceLookupMarkup(entry){

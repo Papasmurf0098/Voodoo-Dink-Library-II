@@ -10,6 +10,8 @@
 
 **Verified 1030:** 1,926 tests per zone; 302 exact public paths, fresh cache 25 originals verified; price comparison and direct budget pairings. [PR275](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/275).
 
+**Candidate 1040:** Scope the quick price preview to an explicitly selected menu section, never substitute a regular price for a promotion.
+
 **Candidate 1039:** Reciprocal price navigation restores the exact ordinary profile price shortcut.
 
 **Candidate 1038:** One-tap ordinary profile price preview keeps units and distinct placements; no redundant active price lookup.

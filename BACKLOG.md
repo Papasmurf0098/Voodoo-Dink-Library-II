@@ -3,7 +3,7 @@
 | Priority | Work | Acceptance / guard |
 |---|---|---|
 | 1 | Direct-answer layout | Verified 992/1006/1018 narrow enlarged-text checks improved answer height while retaining complete scope and controls. Exact results in archived metrics. 1030 two-name budget answer measured 507 CSS px at 320×568/root32; next refine redundant wording without hiding prices, headings, scope or actions. |
-| 1 | Practical restaurant-service friction | Reproduce a real task, reduce taps/clutter, retain exact scope and evidence; use existing menu/price/detail/pairing workflows rather than adding redundant dashboards. |
+| 1 | Practical restaurant-service friction | Reduce taps/clutter on real service tasks; retain exact scope/evidence, integrate existing workflows rather than adding dashboards. |
 | 1 | Alternate-market strength variance | Candidate 872 treats Monkey Shoulder Virginia ABC 43% vs recorded 40% as separate market references, offers label-check and prevents unqualified recall. No venue claim. Review other variants only with exact source evidence. |
 | 2 | Evidence breadth | 301 supplemental references. Add only materially distinct exact samples. Unresolved private barrels/flights and variants require source/label evidence; Proverb independent dated reference withheld after Dec27 search. |
 | 3 | Food/menu coverage | 67 listed dishes, 838 reviewed suggestions, 65/67 with reviewed nonalcoholic suggestions. Braised Green Beans and Rockefeller are unresolved until preparation evidence supports useful recommendations. Do not fabricate allergens or stock. |

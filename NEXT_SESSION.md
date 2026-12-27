@@ -35,6 +35,10 @@ Earlier verification: [1030 recovery archive](NEXT_SESSION_HISTORY_through-1030.
 
 ## Resume the current batch
 
+## Candidate 1040 — exact menu-section guard for price shortcut.
+
+Selected regular section can resolve multi-placement rate; special-only never previews unrelated regular prices. Full separate menu price chooser remains explicitly “All recorded menu prices”; exact return preserved. RED2→GREEN2.
+
 ## Candidate 1039 — reciprocal price shortcut navigation.
 
 After jumping to existing exact recorded price evidence, a single return restores focus to ordinary price shortcut. Named/budget study/unknown contexts never show dangling return. RED2→GREEN2.

@@ -1,6 +1,6 @@
 # Voodoo Drink Library · verified scorecard
 
-Earlier detailed metrics through 916 are archived in [exact verified snapshot](METRICS_HISTORY_through-916.md).
+Earlier metrics: [exact verified snapshot](METRICS_HISTORY_through-916.md).
 
 | Metric | Verified result / measurement type |
 |---|---|
@@ -17,7 +17,7 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 
 
 
-Detailed earlier 934/938/975/978/980/982/983/985/986 synthetic metrics are preserved in the [1012 metrics archive](METRICS_HISTORY_through-1012.md). Earlier exact verification for 916 and 906 is retained in [through-929 metrics archive](METRICS_HISTORY_through-929.md).
+Earlier layout details: [1012 metrics archive](METRICS_HISTORY_through-1012.md), [929 metrics archive](METRICS_HISTORY_through-929.md).
 
 Archive 916: [Through 916](METRICS_HISTORY_through-916.md). [Archive manifest](audits/docs-archive-through-916.json).
 
