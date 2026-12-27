@@ -10,6 +10,8 @@
 
 **Verified revision 934 ([PR259](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/259)):** CI both zones 1,663/1,663; Pages all3, 183/183 exact files. Actual 320×568 root32 food shortcuts, scoped return, natural alias, and Raw Oysters 0→3 pairing recovery verified.
 
+**Candidate 946:** Choosing a real food-budget match can reveal counted reviewed drink pairings by clearing only the food budget words, while retaining the selected dish’s actual price evidence and all drink filters.
+
 **Candidate 945:** Explicit drink-budget questions are recognized only in drink search/comparison, keeping food-price lookups separate and preserving exact regular price sources.
 
 **Candidate 944:** Explicit global food-budget questions open the counted regular-menu food price lookup independently of beverage results and pairing selection, keeping standalone brunch ordering references separate.

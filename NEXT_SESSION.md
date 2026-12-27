@@ -14,6 +14,10 @@ Earlier verified 924, 916 and 906 full evidence is preserved in the exact [929 r
 
 ## Resume the current batch
 
+## Candidate 946 — food-budget-to-pairing handoff retains exact dish price evidence
+
+For explicit food-budget query and selected dish with a matching recorded regular price, counted clear-food-budget-only recovery now reveals current filtered reviewed drink pairings, explicitly not limited by the food budget. Fixture under $12 → Gumbo Lunch $11.99 small → Wine 0→1 reviewed drink, exact selected price checkpoint and other filters unchanged. Unrelated/zero-match dish does not imply count. Existing special and partial recoveries unchanged. RED1→GREEN1, related10/10 both zones. No data/price change.
+
 ## Candidate 945 — explicit drink-budget questions only on drink surfaces
 
 Global drink search and comparison now recognize exact “What drinks are under $8?”, “Show me drinks $7”, “Which beverages are up to $15?” using the same regular-rate bounds and unit/source restrictions. Food lookup deliberately uses the context-neutral parser and never misinterprets explicit drink words as food prices; explicit food budget still separate local source action. Actual Stella $7 draft and Bourbon Peach Tea $13.99 comparison source retained; selected comparison unchanged when typing food question. No price/product/family/availability inference. RED missing export→GREEN, related15/15 both zones. No data changes.

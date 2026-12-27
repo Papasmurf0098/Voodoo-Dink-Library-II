@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 945;
+const APP_REVISION = 946;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -8139,10 +8139,10 @@ function foodProgramQueryProspect(){
 // pairings under the exact remaining selection.
 function foodProgramPairingRecovery(){
   if(!programReferenceChooserAllowed()||state.foodUnavailable||!state.dish)return null;
-  const service=exactFoodProgramQuery(state.query),dish=state.food.find(row=>row.id===state.dish);
-  if(!service||!dish||!dishServiceMatches(dish,service))return null;
+  const service=exactFoodProgramQuery(state.query),budget=exactFoodBudgetQuery(state.query),dish=state.food.find(row=>row.id===state.dish);
+  if(!dish||!(service?dishServiceMatches(dish,service):budget&&matchingRegularDishPriceRates(dish,budget.price,'').length))return null;
   const count=filterCatalog(state.entries,{...state,query:''}).length;
-  return count?{count,dish}:null;
+  return count?{count,dish,kind:service?'program':'budget'}:null;
 }
 // A genuine drink match can coexist with an exact food-source query. Offer
 // a clear-only alternative only if that exact selection has more reviewed
@@ -8157,7 +8157,7 @@ function renderPartialFoodProgramRecovery(current=null){
   if(!target&&button===document.activeElement)elements.resultCount.focus({preventScroll:true});
   button.hidden=!target;button.disabled=!target;button.dataset.count=target?String(target.count):'';button.dataset.current=target?String(target.current):'';button.dataset.dish=target?.dish.id||'';
   if(target){
-    const text='Show '+target.count+' reviewed pairings · clear food search only',label=text+'; keeps '+target.dish.name+' selected and drink filters unchanged';
+    const text='Show '+target.count+' reviewed pairings · clear '+(target.kind==='budget'?'food budget':'food search')+' only',label=text+'; keeps '+target.dish.name+' selected and drink filters unchanged'+(target.kind==='budget'?'; drink prices are not limited by the food budget':'');
     if(button.textContent!==text)button.textContent=text;
     if(button.getAttribute('aria-label')!==label)button.setAttribute('aria-label',label);
   }else button.removeAttribute('aria-label');
@@ -8301,7 +8301,7 @@ function emptyState(counts,strengthCounts=new Map(),tastingCounts=new Map(),dish
   }
   if(!state.pendingDish&&(dailyDrinkReferenceRows().length||menuSectionQueryProspect()||foodProgramQueryProspect()||foodProgramQueryUnavailable())){
     const recovery=foodProgramPairingRecovery();
-    if(recovery)return `<div class="empty-state service-query-empty"><p>No drink profiles match both the food search and your selection. Clear only the food search to see reviewed pairings for ${escapeHtml(recovery.dish.name)}; all other filters stay unchanged.</p><button type="button" class="text-button" data-action="clear-service-query-only" data-count="${recovery.count}">Show ${recovery.count} matching drink${recovery.count===1?'':'s'}</button></div>`;
+    if(recovery)return `<div class="empty-state service-query-empty"><p>${recovery.kind==='budget'?'No drink profiles match the food budget words. Clear only the food budget search to see reviewed pairings for '+escapeHtml(recovery.dish.name)+'; drink prices are not limited by the food budget. All other filters stay unchanged.':'No drink profiles match both the food search and your selection. Clear only the food search to see reviewed pairings for '+escapeHtml(recovery.dish.name)+'; all other filters stay unchanged.'}</p><button type="button" class="text-button" data-action="clear-service-query-only" data-count="${recovery.count}">Show ${recovery.count} matching drink${recovery.count===1?'':'s'}</button></div>`;
     return `<div class="empty-state service-query-empty"><p>No individual drink profiles match these words. Your other filters are unchanged.</p><button type="button" class="text-button" data-action="clear-service-query-only">Clear service search only</button></div>`;
   }
   const isEmptyCollection = state.scope === 'favorites' ? state.favorites.size === 0 : state.scope === 'recent' ? state.recent.length === 0 : false;
