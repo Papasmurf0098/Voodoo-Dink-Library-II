@@ -50,6 +50,10 @@ Earlier: [1056 archive](NEXT_SESSION_HISTORY_through-1056.md), [1051 archive](NE
 
 Verified live1061 · PR281 main 1306364ff8a79738aaf77f1c493d2d8dc10e61a9 tree7dd54d6139a9adc254f52f114e7a4fc166eaea1d. CI52121564171 2,001/2,001 per zone, local NY same; Pages52122866883 all3 success; 332/332 exact paths. Chrome desktop panel scroll116→0, reader3025px unchanged; close restored focus/query. At 320×568/root32 panel scroll0, reader12633, toolbar11–76, close21–65, center hit true, no measured issues/undersize; close works. Rosemary source warning displayed first, original 0.75oz and separate recorded absence unchanged. No physical phone/VoiceOver/disconnect. Report Dec27 14:31UTC.
 
+## Candidate 1073 — explicit separate recorded ingredient comparison.
+
+Exact named pair displays recipe scope before preview, direct named recorded lists with source qualification/no allergen clearance; missing list is explicit evidence gap, never an inferred ingredient or original recipe. Existing original build remains closed. RED2→GREEN3.
+
 ## Candidate 1072 — missing original build navigation.
 
 Keep exact evidence gap visible after opening named compare. If exactly one original exists, one tap opens its own ingredient source (left in place / right nested Back exact action), not a fabricated pair. Two missing no action; ordinary comparison unaffected. RED2→GREEN5 including prior revised landing assertion (retains all original absence checks).
