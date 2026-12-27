@@ -4,15 +4,15 @@
 
 ## Current release
 
-Verified revision 1012: [PR272](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/272), 1,875 tests per zone, 284 exact public files. Live cloud browser saved and reverified all 25 original PDFs; not physical phone or disconnected testing.
+Verified revision 1018: [PR273](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/273), 1,890 tests per zone, 290 exact files; all 25 cached originals survived update. Six doubled-text narrow-screen checks, no physical phone or disconnect test.
 
 ## Quick guide
 
 - **Search:** drink name, flavor, price, strength or exact question: “Which cocktails contain orgeat?”, “Which original cocktail builds use orgeat?”, “Which bourbons have vanilla on the palate?” or “How much is Gumbo Ya Ya?”. Open counted source results explicitly; return to the exact previous question. Quotes match recorded words; remove for word starts. Primary and independent tasting stages remain separate. Actions wait for committed text composition. No allergen clearance.
 - **Refine:** family, category, dish, flavor, strength evidence, menu status/section or corpus (all, recorded ingredients, original training, primary/independent tasting). Seven venue programs and weekday shortcuts have dated scopes, not verified eligibility/service. Regular price ranges/budgets retain original serving units, separate from promotions.
 - **Profiles:** service brief leads with documented palate or expectation, pairings, strength and caveats. Full aroma/body/finish and conditional sources remain. Saved label-check group can prepare a blank inspection checklist, not confirm stock/proof.
-- **Food:** named components, service, regular price/portion or dated special. Kids/sides/ordering/allergen guides are source references only. One/two dishes show shared/separate reviewed suggestions and reasons; exact returns retain context.
-- **Compare:** identity, palate, strength, recipe/price placements, original training and evidence. Named higher-ABV questions land on the strength references; general comparisons retain overview with an optional strength jump. Stored reference numbers never establish venue bottles or serving size.
+- **Food:** named components, service, regular price/portion or dated special. Kids/sides/ordering/allergen guides are source references only. One/two dishes show shared/separate reviewed suggestions and reasons. Ask “Which beers under $8 pair with Frenchmen Fried Oysters?” for recorded regular placement matches, or name two dishes for shared options; clear only a restrictive budget and restore it explicitly. Exact returns retain context.
+- **Compare:** identity, palate, strength, recipe/price placements, original training and evidence. Named higher-ABV or higher-proof questions land on the strength references; general comparisons retain overview with an optional strength jump. Stored reference numbers never establish venue bottles or serving size.
 - **Study:** optional ten-card source-specific rounds for tasting, original builds, ingredients, techniques, styles, food, price and eligible strength. Pause/resume without streaks/timers; changed evidence cannot silently migrate a checkpoint.
 - **Original training:** exact build lines/PDFs with measures, garnish, ice, method. Historical and current recipes remain separate; no inferred ingredients.
 - **Detailed workflows:** [Exact verified 999 guide and prior feature history](README_HISTORY_through-999.md), [research evidence](RESEARCH_AUDIT.md), [release notes](RELEASE_NOTES.md).
@@ -98,3 +98,5 @@ Archive 999: [README](README_HISTORY_through-999.md) · [NEXT_SESSION](NEXT_SESS
 Archive 1006: [README](README_HISTORY_through-1006.md) · [NEXT_SESSION](NEXT_SESSION_HISTORY_through-1006.md) · [BACKLOG](BACKLOG_HISTORY_through-1006.md) · [METRICS](METRICS_HISTORY_through-1006.md) · [RELEASE_NOTES](RELEASE_NOTES_HISTORY_through-1006.md). [Manifest](audits/docs-archive-through-1006.json).
 
 Archive 1012: [README](README_HISTORY_through-1012.md) · [NEXT_SESSION](NEXT_SESSION_HISTORY_through-1012.md) · [BACKLOG](BACKLOG_HISTORY_through-1012.md) · [METRICS](METRICS_HISTORY_through-1012.md) · [RELEASE_NOTES](RELEASE_NOTES_HISTORY_through-1012.md). [Manifest](audits/docs-archive-through-1012.json).
+
+Archive 1018: [README](README_HISTORY_through-1018.md) · [NEXT_SESSION](NEXT_SESSION_HISTORY_through-1018.md) · [BACKLOG](BACKLOG_HISTORY_through-1018.md) · [METRICS](METRICS_HISTORY_through-1018.md) · [RELEASE_NOTES](RELEASE_NOTES_HISTORY_through-1018.md). [Manifest](audits/docs-archive-through-1018.json).
