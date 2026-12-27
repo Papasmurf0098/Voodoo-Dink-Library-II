@@ -11,6 +11,10 @@ Earlier verified 924, 916 and 906 full evidence is preserved in the exact [929 r
 
 ## Resume the current batch
 
+## Candidate 936 — return to exact food program directly from selected dish note
+
+Existing selected-dish Special service notes get a counted contextual Browse action only for exact supported venue note labels. Happy Hour subgroup chosen over broad parent; Raw Oysters shows separate 4 HH oyster and 4 Wednesday dish records. Opening exact local source preserves global route, current dish, filter and result count; same open compatible local scope becomes Return action and preserves local words. Different scope explicitly resets local-only filters. Pending search, active study, private selection, hidden and tampered actions rejected. Source links and no venue eligibility claim unchanged. RED2→GREEN2, related8/8 both, dish/service/layout67/67 both, final guard + archives17/17 per zone. CSS 44px wrapping target, actual desktop unverified. No catalog data change.
+
 ## Candidate 935 — compact development memory ahead of the fixed budget
 
 The active five docs reached 47,512 bytes in candidate934. Archive the exact actual verified main929 five documents (41271 bytes), retain latest verified929 evidence and detailed unmerged 930–934 records, earlier archive links and all candidate labels required by unchanged guards. Active five 36,525 bytes before this record, retaining original <50 kB threshold (no new tighter perpetual limit). All prior and new archive tests 14/14 per zone, exact original bytes independently compared. No runtime behavior/data change.
