@@ -15,6 +15,8 @@ Verified live 954: [PR262](https://github.com/Papasmurf0098/Voodoo-Dink-Library-
 
 ## Resume the current batch
 
+## Candidate 964 — no irrelevant food-loading notice for known drink answers.
+
 ## Candidate 963 — exact tasting question
 
 Named drink taste questions land on scoped existing tasting profile; Meiomi reference vs Black Magic expected palate, exact Back, no unsupported fallback. RED2→GREEN2; final17/17 both zones.
