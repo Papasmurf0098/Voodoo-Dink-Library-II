@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1030;
+const APP_REVISION = 1031;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -63,7 +63,7 @@ const PROGRAM_REFERENCE_CHOICES=Object.freeze({
 const SEARCH_QUESTION_GROUPS=Object.freeze([
   {label:'Menu and dishes',questions:["What are today's specials?","What's in Crabcake Benedict?",'How much is Gumbo Ya Ya?']},
   {label:'Pairing questions',questions:['What pairs with Raw Oysters?','What wine pairs with Raw Oysters?','Which beers under $8 pair with Frenchmen Fried Oysters?','What pairs with Gumbo Ya Ya and Jambalaya under $15?','What pairs with Raw Oysters and Gumbo Ya Ya?','Does Santa Margherita Pinot Grigio pair with Raw Oysters?']},
-  {label:'Drink references',questions:["What's in Black Magic Lemonade?",'Original training build for Black Magic Lemonade','Which cocktails contain orgeat?','Which original cocktail builds use orgeat?','Which bourbons have vanilla on the palate?','Which whiskeys have pine in additional palate notes?','What does Meiomi Pinot Noir taste like?','How strong is Monkey Shoulder?','What proof is Monkey Shoulder?',"Which has higher ABV: Monkey Shoulder or Maker's Mark?","Which has higher proof: Monkey Shoulder or Maker's Mark?",'Where is Monkey Shoulder from?','Price of Bourbon Peach Tea','Which is cheaper: Bellini or Aperol Spritz?','Compare Monkey Shoulder and The Glenlivet 12 Year']}
+  {label:'Drink references',questions:["What's in Black Magic Lemonade?",'Original training build for Black Magic Lemonade','Which cocktails contain orgeat?','Which cocktails contain lemon and orgeat?','Which original cocktail builds use orgeat?','Which bourbons have vanilla on the palate?','Which whiskeys have pine in additional palate notes?','What does Meiomi Pinot Noir taste like?','How strong is Monkey Shoulder?','What proof is Monkey Shoulder?',"Which has higher ABV: Monkey Shoulder or Maker's Mark?","Which has higher proof: Monkey Shoulder or Maker's Mark?",'Where is Monkey Shoulder from?','Price of Bourbon Peach Tea','Which is cheaper: Bellini or Aperol Spritz?','Compare Monkey Shoulder and The Glenlivet 12 Year']}
 ]);
 const SEARCH_QUESTION_EXAMPLES=Object.freeze(SEARCH_QUESTION_GROUPS.flatMap(group=>group.questions));
 const app = document.querySelector('#app');
@@ -8685,11 +8685,16 @@ function renderTastingQuestion(){
 function ingredientQuestionIntent(query){
   const match=/^(?:what|which) (drinks|cocktails|original cocktail builds) (?:contain|use|are made with) (.+)$/.exec(normalizeText(query));
   if(!match)return null;
-  const words=match[2],terms=positiveReferenceTerms(words);
-  if(!terms)return null;
+  const request=match[2],groups=request.split(' and ');
+  if(groups.length>2||groups.some(group=>!group))return null;
+  const sets=groups.map(positiveReferenceTerms),terms=sets.every(Boolean)?sets.flat():null;
+  if(!terms||terms.length>5||request.length>64||groups.length===2&&groups[0]===groups[1])return null;
   const corpus=match[1]==='original cocktail builds'?'training':'recorded',family=match[1]==='drinks'?'':'Cocktail';
-  const hasRecordedWords=state.entries.some(entry=>terms.every(term=>(corpus==='training'?entry._trainingFieldTokens?.ingredients:entry._ingredientTokens)?.includes(term)));
-  return hasRecordedWords?{words,family,corpus}:null;
+  // A conjunction explicitly asks for both known word sets in one source
+  // record, not inferred ingredient identities, alternatives or allergens.
+  // If each group is known separately but never together, preserve zero.
+  const known=sets.every(set=>state.entries.some(entry=>set.every(term=>(corpus==='training'?entry._trainingFieldTokens?.ingredients:entry._ingredientTokens)?.includes(term))));
+  return known?{words:terms.join(' '),family,corpus,request:groups.length===2?request:''}:null;
 }
 function ingredientQuestionProspect(){
   if(!programReferenceChooserAllowed())return null;
@@ -8700,7 +8705,7 @@ function computeIngredientQuestionProspect(){
   const {words,family,corpus}=intent;
   const blocked=Boolean(family&&(state.family!=='All'&&state.family!==family||state.family==='All'&&state.category!=='All'));
   const count=blocked?0:filterCatalog(state.entries,{...state,query:'"'+words+'"',ingredientsOnly:corpus==='recorded',trainingOnly:corpus==='training',trainingField:corpus==='training'?'ingredients':'',family:family||state.family}).length;
-  return {words,family,corpus,count,blocked};
+  return {...intent,count,blocked};
 }
 function validIngredientQuestionReturn(marker,targetRoute){
   if(!marker||typeof marker.originRoute!=='string'||marker.originRoute.length>4000||marker.targetRoute!==targetRoute||state.selectedId||state.scope!=='all'||state.tastingOnly||'"'+marker.words+'"'!==state.query)return null;
@@ -8728,7 +8733,7 @@ function renderIngredientQuestion(){
   button.hidden=!target;button.disabled=!target||target.blocked;button.dataset.words=target?.words||'';button.dataset.family=target?.family||'';button.dataset.corpus=target?.corpus||'';button.dataset.count=target?String(target.count):'';
   if(target){
     const count=target.count+(target.corpus==='training'?' exact original training ingredient word match':' exact recorded ingredient word match')+(target.count===1?'':'es');
-    const label=target.blocked?'Cocktail ingredient reference search is outside current family/category filters · change filters first':count+' for '+target.words+(target.family&&state.family==='All'?' · select Cocktail family':'')+' · keep other filters'+(!target.count?' · no recorded match in this selection; not evidence of absence':'')+' · not allergen verification';
+    const label=target.blocked?'Cocktail ingredient reference search is outside current family/category filters · change filters first':count+' for '+(target.request?'both '+target.request:target.words)+(target.family&&state.family==='All'?' · select Cocktail family':'')+' · keep other filters'+(!target.count?' · no recorded match in this selection; not evidence of absence':'')+' · not allergen verification';
     renderDirectAnswer(button,label,!target.blocked,[count]);
   }
 }

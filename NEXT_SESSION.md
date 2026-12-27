@@ -33,6 +33,10 @@ Earlier verification: [1024 recovery archive](NEXT_SESSION_HISTORY_through-1024.
 
 ## Resume the current batch
 
+## Candidate 1031 — exact affirmative two-term ingredient conjunction.
+
+Recognize two known positive word groups, require every word in same recorded recipe or original Ingredients corpus; separately known but absent pair gives zero. Exact Back, no allergy/negative/OR or third group. RED3→GREEN3.
+
 ## Candidate 1030 — direct small budget pairing shortlist.
 
 One or two exact reviewed matches expose names and single dated regular placements with original units or unit-not-stated, headings/windows, no guessing. Multi-placement and larger/zero/blocked results remain count-only; opening/Back unchanged. RED2→GREEN4.
