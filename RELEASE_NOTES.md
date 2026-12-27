@@ -60,6 +60,8 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1175:** 2,342 tests per zone, 454 paths; six simulated responsive wording, identity, and pairing flows. [PR301](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/301) · [Exact archive](RELEASE_NOTES_HISTORY_through-1175.md).
 
+**Candidate 1186:** No shared result lands on separate suggestions before the clear-filter controls.
+
 **Candidate 1185:** When no shared scoped pairing is recorded, see separate menu-listed suggestions per dish and exact budget matches; larger lists preview six alphabetically.
 
 **Candidate 1184:** Manual price differences name the exact comparable placement and current menu section.

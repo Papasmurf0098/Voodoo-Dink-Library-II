@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1185;
+const APP_REVISION = 1186;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -658,6 +658,11 @@ function renderShell() {
             <label for="tablePairingSelect">Second dish</label>
             <select id="tablePairingSelect" class="select-control" aria-describedby="tablePairingCount"><option value="">Choose a second dish</option></select>
             <p id="tablePairingCount" role="status" aria-atomic="true"></p>
+            <details id="tablePairingSeparateNonalcoholic" class="table-separate-nonalcoholic" hidden>
+              <summary aria-describedby="tablePairingCount">Separate non-alcoholic options</summary>
+              <p id="tableSeparateScope">There is no reviewed menu-listed non-alcoholic suggestion for both dishes. This is an evidence gap, not a claim that a shared pairing is impossible. These are separate editorial suggestions; confirm the current recipe and service.</p>
+              <div id="tableSeparateOptions"></div>
+            </details>
             <button id="tablePairingResultsJump" type="button" class="text-button table-pairing-results-action" data-action="table-pairing-results-jump" aria-controls="tablePairingResultsNavigation" hidden disabled>Shared profiles</button>
             <button type="button" class="text-button" data-action="table-pairing-clear-price" aria-controls="tablePairingResults" hidden disabled>Show shared · clear price only</button>
             <button type="button" class="text-button" data-action="table-pairing-restore-price" aria-controls="tablePairingResults" aria-describedby="tablePriceRecoveryScope" hidden disabled>Restore price search ↑</button>
@@ -670,11 +675,7 @@ function renderShell() {
             <button type="button" class="text-button" data-action="study-start-table-pairing" aria-controls="studyPanel" aria-expanded="false" hidden disabled>Study both dishes</button>
             <button type="button" class="text-button" data-action="table-pairing-swap" hidden>Swap dishes</button>
             <button type="button" class="text-button" data-action="table-pairing-clear" hidden>Clear second dish</button>
-            <details id="tablePairingSeparateNonalcoholic" class="table-separate-nonalcoholic" hidden>
-              <summary>Separate non-alcoholic options</summary>
-              <p id="tableSeparateScope">There is no reviewed menu-listed non-alcoholic suggestion for both dishes. This is an evidence gap, not a claim that a shared pairing is impossible. These are separate editorial suggestions; confirm the current recipe and service.</p>
-              <div id="tableSeparateOptions"></div>
-            </details>
+
             <p id="tablePairingMenuContext" class="table-pairing-note" hidden></p>
             <div id="tableSecondRegularPrices" hidden></div>
             <div id="tableSecondRegularOptions" hidden></div>
@@ -1658,7 +1659,9 @@ function handleClick(event) {
     if(target.second)tablePairing={primary:target.dish.id,second:target.second.id,open:true,visible:TABLE_PAIRING_STEP,query:''};
     const targetRoute=routeUrl(location.pathname,state);syncUrl({push:true,depth:0,pairingQuestionReturn:{originRoute,targetRoute,dish:target.dish.id,...(target.budget?{budget:target.budget}:{}),...(target.second?{second:target.second.id}:{}),...(target.family?{family:target.family}:{}),...(target.category?{category:target.category}:{})}});renderAll();
     if(target.second&&!document.querySelector('#tablePairing').hidden){
-      const result=document.querySelector(target.count?'#tablePairingResultsTitle':'#tablePairingSelect');result.focus({preventScroll:true});result.scrollIntoView?.({block:'start',behavior:'instant'});checkpointCollectionPosition();
+      const separate=document.querySelector('#tablePairingSeparateNonalcoholic');
+      const fallback=!target.count&&!separate.hidden?separate.querySelector('summary'):null;
+      const result=fallback||document.querySelector(target.count?'#tablePairingResultsTitle':'#tablePairingSelect');result.focus({preventScroll:true});result.scrollIntoView?.({block:fallback?'center':'start',behavior:'instant'});checkpointCollectionPosition();
     }else focusSearchResults();return;
   }
   if(action==='return-pairing-question'){
