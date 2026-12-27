@@ -1,0 +1,5 @@
+# Additive source-matched round recovery (840)
+
+Future evidence additions must not make an unfinished source-only round disappear during routine updates. Do not soften exact source fingerprint invalidation. Extend the existing same-tab checkpoint with hashed selection context and global exact source-eligible catalog IDs. If a newer catalog adds matching evidence, require identical context, old selected IDs and old exact source fingerprint reconstructed from the unchanged subset; append only newly sourced eligible IDs. If old source support changes, an ID is removed, or selection changes, never migrate.
+
+839 legacy snapshots lack context. Recover only the broad All/all unfiltered explicit strength scope against the immutable tested 839 roster of 55 canonical IDs, including the exact band in the key. Never generalize to filtered legacy rounds. Preserve existing general strength and all unrelated modes. Tests: modern Beer 2→3 synthetic evidence addition with same revealed card; changed prior evidence with new addition rejects migration; legacy broad 55→56 safe; no new data fields outside existing session snapshot, no stored raw query or answer.

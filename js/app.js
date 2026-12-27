@@ -54,7 +54,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 839;
+const APP_REVISION = 840;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -2866,6 +2866,15 @@ function referenceStrengthStudyEligible(entry){
 function referenceStrengthStudyPool(results=getFiltered(),sourceOnly=false){
   return referenceStrengthStudyScope()?results.filter(entry=>referenceStrengthStudyEligible(entry)&&(!sourceOnly||referenceStrengthEvidence(entry).matching.length)):[];
 }
+// Store only a fingerprint of the exact current selection and public eligible
+// reference IDs. No raw search, group name, study answers or scores.
+const strengthSourceCatalogCache=new WeakMap();
+function strengthSourceCheckpointMeta(){
+  const context=[state.family,state.category,state.confidence,state.pairingsOnly,state.caveatsOnly,state.dish,state.flavor,state.menu,state.menuSection,state.strengthScope,state.scope,state.savedGroup,state.tastingStage,normalizeText(state.query)];
+  let catalogIds=strengthSourceCatalogCache.get(state.entries);
+  if(!catalogIds){catalogIds=state.entries.filter(entry=>referenceStrengthStudyEligible(entry)&&referenceStrengthEvidence(entry).matching.length).map(entry=>entry.id).sort();strengthSourceCatalogCache.set(state.entries,catalogIds);}
+  return {strengthSourceContext:studyFingerprint(JSON.stringify(context)),strengthSourceCatalogIds:catalogIds};
+}
 function practiceSourceFingerprint(mode,pool){
   if(referenceStrengthStudyMode(mode)){
     const refs=pool.map(entry=>[entry.id,entry.name,entry.menu?.status,entry.strength,entry.research?.profileLevel,entry.research?.ambiguityStatus,
@@ -3031,7 +3040,7 @@ function studyCheckpoint(round){
   if(!round || !(round.index<round.cards.length||round.remaining.length||round.revisit.length))return null;
   const ids=items=>items.map(item=>item.id);
   return {key:round.key,cards:ids(round.cards),remaining:ids(round.remaining),revisit:ids(round.revisit),
-    index:round.index,revealed:round.revealed,styleGuideOpen:Boolean(round.styleGuideOpen),...(round.sourceFingerprint!==undefined?{sourceFingerprint:round.sourceFingerprint}:{}),...(round.mode==='terms'?{termVersion:2}:{}),...(round.mode==='reference'?{referenceStage:round.referenceStage,referenceContext:round.referenceContext,referenceCatalogIds:round.referenceCatalogIds}:{}),...(round.revealed&&round.examplesExpanded&&['terms','products'].includes(round.mode)?{examplesExpanded:true}:{})};
+    index:round.index,revealed:round.revealed,styleGuideOpen:Boolean(round.styleGuideOpen),...(round.sourceFingerprint!==undefined?{sourceFingerprint:round.sourceFingerprint}:{}),...(round.mode==='terms'?{termVersion:2}:{}),...(round.mode==='reference'?{referenceStage:round.referenceStage,referenceContext:round.referenceContext,referenceCatalogIds:round.referenceCatalogIds}:{}),...(round.mode==='strength-source'?{strengthSourceContext:round.strengthSourceContext,strengthSourceCatalogIds:round.strengthSourceCatalogIds}:{}),...(round.revealed&&round.examplesExpanded&&['terms','products'].includes(round.mode)?{examplesExpanded:true}:{})};
 }
 function restoreStudyCheckpoint(mode,value,pool,key){
   if(!validStudyCheckpoint(value)||value.key!==key)return null;
@@ -3046,7 +3055,7 @@ function restoreStudyCheckpoint(mode,value,pool,key){
   if(value.remaining.some(id=>reserved.has(id))||value.revisit.some(id=>upcoming.has(id)))return null;
   const entries=ids=>ids.map(id=>byId.get(id));
   return {mode,key,cards:entries(value.cards),remaining:entries(value.remaining),revisit:entries(value.revisit),
-    index:value.index,revealed:value.revealed,styleGuideOpen:value.styleGuideOpen,...(sourceFingerprint!==undefined?{sourceFingerprint}:{}),...(mode==='reference'?referenceCheckpointMeta():{}),examplesExpanded:value.examplesExpanded===true&&value.revealed&&['terms','products'].includes(mode)&&Boolean(byId.get(value.cards[value.index])?.examples?.length>3)};
+    index:value.index,revealed:value.revealed,styleGuideOpen:value.styleGuideOpen,...(sourceFingerprint!==undefined?{sourceFingerprint}:{}),...(mode==='reference'?referenceCheckpointMeta():{}),...(mode==='strength-source'?strengthSourceCheckpointMeta():{}),examplesExpanded:value.examplesExpanded===true&&value.revealed&&['terms','products'].includes(mode)&&Boolean(byId.get(value.cards[value.index])?.examples?.length>3)};
 }
 // Cycle 143 added four vocabulary cards without changing any existing
 // example IDs. Upgrade only a legacy term checkpoint whose complete old
@@ -3133,6 +3142,46 @@ function migrateAdditiveReferenceCheckpoint(value,pool,key){
   if(!restoreStudyCheckpoint('reference',value,oldPool,oldKey))return null;
   const next={...value,...current,key,remaining:[...value.remaining,...newCards.map(card=>card.id)]};
   return restoreStudyCheckpoint('reference',next,pool,key)?next:null;
+}
+
+// 839 source-only snapshots have no selection hash, so only the exact
+// original all-family unfiltered corpus (or its explicit ABV band) can
+// migrate. Later snapshots identify the old global source-eligible roster;
+// adding a bookmark/filter match is not evidence newly becoming available.
+const LEGACY_STRENGTH_SOURCE_IDS_839=Object.freeze([
+  "abita-purple-haze","amaro-nonino-quintessentia","aperol","balcones-texas-pot-still-bourbon",
+  "basil-hayden","basil-hayden-dark-rye","buffalo-trace-bourbon","bulleit-95-rye",
+  "cynar-70-proof","elijah-craig-straight-rye","elit-vodka-by-stoli","fortaleza-blanco",
+  "green-chartreuse","grey-goose-vodka","high-noon-black-cherry","high-west-campfire",
+  "high-west-double-rye","high-west-rendezvous-rye","horse-soldier-small-batch-bourbon-whiskey","horse-soldier-straight-bourbon-whiskey",
+  "iron-smoke-straight-bourbon-whiskey","jack-daniels-old-no-7-tennessee-whiskey","jack-daniels-single-barrel-select","james-e-pepper-1776-straight-rye",
+  "larceny-small-batch","licor-43-original","los-vecinos-del-campo-espadin","makers-mark",
+  "makers-mark-46","old-forester-1897-bottled-in-bond","old-forester-1910-old-fine-whisky","old-forester-1920-prohibition-style",
+  "old-forester-rye","old-rip-van-winkle-10-year","pappy-van-winkle-family-reserve-15-year","pappy-van-winkle-family-reserve-20-year",
+  "pappy-van-winkle-family-reserve-23-year","pernod-absinthe-superieure","pikesville-straight-rye","planteray-3-stars",
+  "planteray-original-dark","planteray-stiggins-fancy-pineapple","redemption-high-rye-bourbon","rittenhouse-rye-bottled-in-bond",
+  "spearfish-amber","stgermain-elderflower-liqueur","titos-handmade-vodka","tx-straight-bourbon",
+  "van-winkle-family-reserve-rye-13-year","van-winkle-special-reserve-12-year-lot-b","whistlepig-10-year","whistlepig-piggyback-6-year-rye",
+  "woodford-reserve-kentucky-straight-bourbon-whiskey","woodford-reserve-rye","yellow-chartreuse"
+]);
+function migrateAdditiveStrengthSourceCheckpoint(value,pool,key){
+  if(!validStudyCheckpoint(value)||value.key===key||!referenceStrengthStudyScope()||!pool.length)return null;
+  const current=strengthSourceCheckpointMeta();
+  let oldIds;
+  if(value.strengthSourceContext!==undefined||value.strengthSourceCatalogIds!==undefined){
+    oldIds=value.strengthSourceCatalogIds;
+    if(value.strengthSourceContext!==current.strengthSourceContext||!Array.isArray(oldIds)||oldIds.length>2048||
+      !oldIds.every(id=>typeof id==='string'&&id.length>0&&id.length<=240)||new Set(oldIds).size!==oldIds.length)return null;
+  }else{
+    if(state.family!=='All'||state.category!=='All'||state.scope!=='all'||state.savedGroup||normalizeText(state.query)||state.dish||state.flavor||state.menu||state.menuSection||state.confidence!=='All'||state.pairingsOnly||state.caveatsOnly)return null;
+    oldIds=LEGACY_STRENGTH_SOURCE_IDS_839;
+  }
+  const previous=new Set(oldIds),now=new Set(current.strengthSourceCatalogIds);
+  if(oldIds.some(id=>!now.has(id)))return null;
+  const oldPool=pool.filter(card=>previous.has(card.id)),newCards=pool.filter(card=>!previous.has(card.id));
+  if(!oldPool.length||!newCards.length||!restoreStudyCheckpoint('strength-source',value,oldPool,studySelectionKey(oldPool,'strength-source')))return null;
+  const next={...value,...current,key,remaining:[...value.remaining,...newCards.map(card=>card.id)],sourceFingerprint:practiceSourceFingerprint('strength-source',pool)};
+  return restoreStudyCheckpoint('strength-source',next,pool,key)?next:null;
 }
 
 function saveStudyCheckpoints(){
@@ -3247,6 +3296,9 @@ function updateStudyCheckpointSelections(pools,{replace=false}={}){
     }else if(mode==='reference'){
       const migrated=migrateAdditiveReferenceCheckpoint(paused,pools[mode],key);
       if(migrated){pausedStudyRounds.set(slot,migrated);migratedCheckpoint=true;}
+    }else if(mode==='strength-source'){
+      const migrated=migrateAdditiveStrengthSourceCheckpoint(paused,pools[mode],key);
+      if(migrated){pausedStudyRounds.set(slot,migrated);migratedCheckpoint=true;}
     }
   }
   if(migratedCheckpoint)saveStudyCheckpoints();
@@ -3360,7 +3412,7 @@ function startStudy(mode = 'tasting') {
       [cards[i], cards[j]] = [cards[j], cards[i]];
     }
     studyRound = { mode, cards: cards.slice(0, STUDY_STEP), remaining:cards.slice(STUDY_STEP), key, index: 0, revealed: false, revisit: [],
-      styleGuideOpen:mode==='style' && document.querySelector('#styleGuide').open,...(['build','build-field','pairing','table-pairing','price','strength','strength-source','dish-price','dish-details'].includes(mode)?{sourceFingerprint:practiceSourceFingerprint(mode,pool)}:{}),...(mode==='reference'?referenceCheckpointMeta():{}) };
+      styleGuideOpen:mode==='style' && document.querySelector('#styleGuide').open,...(['build','build-field','pairing','table-pairing','price','strength','strength-source','dish-price','dish-details'].includes(mode)?{sourceFingerprint:practiceSourceFingerprint(mode,pool)}:{}),...(mode==='reference'?referenceCheckpointMeta():{}),...(mode==='strength-source'?strengthSourceCheckpointMeta():{}) };
   }
   pausedStudyRounds.delete(slot);
   refreshStudyLabels();

@@ -2,6 +2,7 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
+| 840 candidate | Synthetic source-only eligible Beer2→3 after newly matching source: previous exact revealed answer and two original cards restored, one newly sourced card appended. Changed old source and added new source refuses migration. Legacy 55 broad exact subset recovers, filtered legacy rejected. RED2→GREEN3 UTC. No raw query/answer persisted. |
 | 839 candidate | Mixed reference roster exposes 55 explicitly sourced cards vs 188 general eligible cards (223 visible profiles unchanged); 2/9 Beer. One extra action only in mixed scoped roster, no action when all/no cards sourced. Answer source link required; isolated source and general checkpoints, no URL or local data change. Three focused tests including changed same-ID source and pending search; final affected21/21 each timezone. Synthetic full 55-card traversal: 55 unique, 6 rounds, 58 eligible source links, all correct recorded ABV answers and venue caveats, unchanged route/localStorage. |
 | 838 candidate | Numeric source support 49→55 of 188 cards, recorded-only 139→133. Six exact producer liqueurs; explicit ABV-only scope, product not mixed cocktail. Cointreau and Grand Marnier not advanced from indexed evidence. RED2→GREEN17/17 UTC and18/18 NY. |
 | 837 candidate | Six exact strength references bring matching evidence 43→49 / 188 cards, recorded-only 145→139. Three producer and three U.S. distributor technical sheets; ABV-only explicit on rum references, no proof inferred or venue confirmation. RED2→GREEN15/15 UTC and16/16 NY. |
