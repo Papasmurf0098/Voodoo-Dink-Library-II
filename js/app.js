@@ -54,7 +54,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 823;
+const APP_REVISION = 824;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -1499,6 +1499,17 @@ function handleClick(event) {
     elements.resultCount.focus({preventScroll:true});
   } else if (action === 'label-check-queue') {
     if(actionTarget.isConnected)toggleLabelCheck();
+  } else if (action === 'label-check-card') {
+    const id=actionTarget.dataset.labelCheckId,card=actionTarget.closest('[data-card-id]');
+    if(searchTimer||studyRound||state.selectedId||state.strengthScope!=='label-check-needed'||!actionTarget.isConnected||
+       !elements.catalogDeck.contains(actionTarget)||card?.dataset.cardId!==id||actionTarget!==card.querySelector('[data-label-check-id]')||
+       !getFiltered().some(entry=>entry.id===id&&needsLabelCheck(entry)))return;
+    const focused=document.activeElement===actionTarget;
+    toggleLabelCheck(id);
+    if(focused&&!actionTarget.isConnected){
+      const replacement=[...elements.catalogDeck.querySelectorAll('[data-label-check-id]')].find(node=>node.dataset.labelCheckId===id);
+      (replacement||elements.resultCount).focus({preventScroll:true});
+    }
   } else if (action === 'add-group') {
     event.preventDefault(); addCurrentGroup();
   } else if (action === 'remove-group') {
@@ -4615,6 +4626,7 @@ function cardMarkup(entry, index) {
         ${state.trainingOnly ? trainingCardMarkup(entry) : state.ingredientsOnly ? ingredientCardMarkup(entry) : state.tastingOnly ? tastingCardMarkup(entry) : `<p class="catalog-card__preview">${flavorPreviewMarkup(entry)}</p>${entry._previewScope?previewReferenceMarkup(entry):''}${searchContextMarkup(entry)}`}
         ${flavorCardMarkup(entry)}
         ${pairingCardMarkup(entry)}
+        ${cardLabelCheckMarkup(entry)}
       </div>
       <footer class="catalog-card__footer">
         <div class="micro-tags">${tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join('')}</div>
@@ -6909,7 +6921,20 @@ function labelCheckMarkup(entry){
   const count=labelCheckQueueCount();
   return `<button type="button" class="text-button service-label-check" data-action="label-check-queue" aria-pressed="${active}">${active?'Remove from Label checks':'Save to Label checks'}</button><button type="button" class="text-button service-label-check" data-action="browse-label-checks"${count&&!studyRound?'':' hidden'}>Review Label checks (${count}) ↗</button><small class="service-scope">Private Saved group, not a verified bottle${recordedStrengthConflict(entry)?' or keg':''}.</small>`;
 }
+function cardLabelCheckMarkup(entry){
+  if(state.strengthScope!=='label-check-needed'||!needsLabelCheck(entry))return '';
+  const active=hasLabelCheck(entry.id);
+  const label=active?'Remove from Label checks':'Save to Label checks';
+  return `<button type="button" class="text-button service-label-check card-label-check" data-action="label-check-card" data-label-check-id="${escapeAttribute(entry.id)}" aria-pressed="${active}" aria-label="${escapeAttribute(label+' · '+entry.name)}">${label}</button>`;
+}
 function updateLabelCheckUI(){
+  for(const button of elements.catalogDeck?.querySelectorAll('[data-label-check-id]')||[]){
+    const entry=state.entries.find(item=>item.id===button.dataset.labelCheckId);
+    if(!entry)continue;
+    const active=hasLabelCheck(entry.id),label=active?'Remove from Label checks':'Save to Label checks';
+    button.setAttribute('aria-pressed',String(active));button.setAttribute('aria-label',label+' · '+entry.name);
+    if(button.textContent!==label)button.textContent=label;
+  }
   const button=elements.profilePanel?.querySelector('[data-action="label-check-queue"]');
   if(!button)return;
   const active=hasLabelCheck(state.selectedId);
@@ -6919,8 +6944,8 @@ function updateLabelCheckUI(){
   const review=elements.profilePanel.querySelector('[data-action="browse-label-checks"]');
   if(review){const count=labelCheckQueueCount();const hide=!count||Boolean(studyRound);if(hide&&document.activeElement===review)button.focus({preventScroll:true});review.hidden=hide;const text='Review Label checks ('+count+') ↗';if(review.textContent!==text)review.textContent=text;}
 }
-function toggleLabelCheck(){
-  const id=state.selectedId,entry=state.entries.find(item=>item.id===id);
+function toggleLabelCheck(id=state.selectedId){
+  const entry=state.entries.find(item=>item.id===id);
   if(!needsLabelCheck(entry))return;
   refreshFavoritesFromStorage();
   refreshGroupsFromStorage();

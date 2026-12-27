@@ -30,7 +30,11 @@ When an audited exact price is withheld, the explicit menu card or regular dish 
 
 ## Candidate 822–823
 
-Existing Strength / label evidence selector now has “Needs bottle / keg label check” (118 exact eligible profiles: 61 Whiskey,17 Spirit,36 Wine,4 Beer;30 numeric product references). Shared predicate with the existing explicit private Label checks queue, prospective counts preserve other filters and route; no automatic save, no stock or venue confirmation. 288 legacy filter states exact IDs and old facet maps unchanged. 823 adds an accessible card cue only for 26 numeric, non-conflict references in the explicit label-check scope, since unknown-strength and ABV-conflict badges already explain the others. Same-ID query toggle correctly rerenders and removes cue. Combined new test4/4 UTC. Full affected tests, CI and deploy pending.
+Existing Strength / label evidence selector now has “Needs bottle / keg label check” (118 exact eligible profiles: 61 Whiskey,17 Spirit,36 Wine,4 Beer;30 numeric product references). Shared predicate with the existing explicit private Label checks queue, prospective counts preserve other filters and route; no automatic save, no stock or venue confirmation. 288 legacy filter states exact IDs and old facet maps unchanged. 823 adds an accessible card cue only for 26 numeric, non-conflict references in the explicit label-check scope, since unknown-strength and ABV-conflict badges already explain the others. Same-ID query toggle correctly rerenders and removes cue. Combined new test4/4 UTC; affected UTC215/215 and final NY100/100. Full CI and deploy pending.
+
+## Candidate 824
+
+Direct Save/Remove to Label checks on the explicit 118-candidate list, using same private queue and storage preflight/merge logic as service brief. From already-filtered collection, open→save→close (3 actions) becomes one explicit card action; simulated workflow, no actual speed claim. Card stays in library, removing queue membership retains Saved and other groups. Stale click/pending search and capacity rejection protected; cross-tab membership updates exact controls; removing active group row focuses result count. Three new focused UTC tests pass; final broader storage/filter tests pending. No data/storage schema changes.
 
 ## Guardrails and next steps
 
