@@ -49,6 +49,10 @@ Verified 1076 · PR284 main88d2c4029337a8268ab63a1d71fb66bf418eeeab treee8a3b3f2
 
 Verified 1082 · PR285 main911a9b5e3c1e014ba3b678629cce365c357346ee tree4a40a1daa039b39643178e7289b6af7036657e2a. CI52129448080 exact mergef31e084dfe02804a9b02a94b64eebc372aaeef74 2042/2042 each zone,44 hashes; local NY same. Pages52130945599 all3 success,356/356 exact paths. Chrome 320/root32 tasting preview717.875→577.5×263, first named cell569→418 in reader136–567, direct heading active. No measured width/short control issues. Exact local roast-chicken comparison preserved library scope and reasons. [Full recovery](NEXT_SESSION_HISTORY_through-1082.md).
 
+## Candidate 1092 — direct independent sample reading order.
+
+Actual1087 320×568/root32: answer1033.7×263; direct reader136–567, heading136–267, first article758, first note1201 (below fold). Concise stage heading, scope joined, sample date/context before requested note, source name/check/link retained after notes, original return after both articles. Ordinary layout unchanged. RED1→GREEN1; actual remeasure.
+
 ## Candidate 1091 — immutable verified1082 archive.
 
 Five exact documents and manifest, active recovery compaction.

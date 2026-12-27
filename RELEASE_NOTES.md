@@ -30,6 +30,8 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1082:** 2,042 tests per zone,356 paths; compact comparison and named selected dish verified in Chrome. [PR285](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/285) · [1082 archive](RELEASE_NOTES_HISTORY_through-1082.md).
 
+**Candidate 1092:** Direct independent comparison puts scoped sample content before navigation while retaining every review fact and source link.
+
 **Candidate 1091:** Exact verified1082 archive.
 
 **Candidate 1090:** Natural two-drink pairing questions use exact scoped comparison.

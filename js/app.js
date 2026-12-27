@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1091;
+const APP_REVISION = 1092;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -7535,10 +7535,10 @@ function tastingEvidenceScopeMarkup(context) {
   return context?`<p class="tasting-evidence-scope"><strong>${escapeHtml(context.label)}</strong>${context.scope?' · '+escapeHtml(context.scope):''}</p>`:'';
 }
 
-function independentTastingBody(entry,reference,includeScope=true,afterAnswer="") {
-  return `<p class="service-scope">${escapeHtml(reference.sourceName)} · ${escapeHtml(reference.dateLabel)}</p>
+function independentTastingBody(entry,reference,includeScope=true,afterAnswer="",directCompare=false) {
+  return `<p class="service-scope">${directCompare?"":escapeHtml(reference.sourceName)+" · "}${escapeHtml(reference.dateLabel)}</p>
     ${reference.rows.map(row=>`<p><strong>${escapeHtml(row.stage)}:</strong> ${escapeHtml(row.line)}</p>`).join('')}
-    <p class="service-scope">${includeScope?'Reference tasting only, not confirmation of the current venue bottle. ':''}Source checked ${reference.checkedAt}.</p>
+    <p class="service-scope">${includeScope?'Reference tasting only, not confirmation of the current venue bottle. ':''}${directCompare?escapeHtml(reference.sourceName)+" · ":""}Source checked ${reference.checkedAt}.</p>
     ${afterAnswer}<a class="training-source-link" href="${escapeAttribute(reference.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttribute(reference.sourceName)} independent tasting review for ${escapeAttribute(entry.name)} (opens in new tab)">Read the tasting review ↗</a>`;
 }
 
@@ -7699,12 +7699,16 @@ function comparisonIndependentTastingMarkup(entries,directStage='') {
   const requestedStage=stage?stage.slice('Additional '.length):'';
   const stageLabel=prioritized.some((ref,i)=>ref!==refs[i])?requestedStage:'';
   const allRecorded=refs.every((ref,i)=>!ref||prioritized[i]!==ref);
+  const back='<button type="button" class="text-button compare-return-overview" data-action="compare-return-tasting" aria-controls="compareHeading">Back to comparison top ↑</button>';
+  const first=stageLabel?stageLabel[0].toUpperCase()+stageLabel.slice(1):"";
+  const title=directStage?(requestedStage?"Independent "+requestedStage:"Independent tastings"):"Additional independent tastings";
   return `<section id="compareIndependentTasting" class="compare-independent-tasting" aria-labelledby="compareIndependentTastingTitle">
-    <h4 id="compareIndependentTastingTitle" tabindex="-1">Additional independent tastings</h4>
-    <button type="button" class="text-button compare-return-overview" data-action="compare-return-tasting" aria-controls="compareHeading">Back to comparison top ↑</button>
-    <p class="service-scope">Separate sample references, not confirmation of current venue bottles.</p>
-    ${stageLabel?`<p class="service-scope">${escapeHtml(stageLabel[0].toUpperCase()+stageLabel.slice(1))} shown first${allRecorded?'':' where recorded'}; all recorded review notes follow.</p>`: ''}
-    <div class="compare-columns">${entries.map((entry,i)=>`<article><h5>${escapeHtml(entry.name)}</h5>${refs[i]&&requestedStage&&prioritized[i]===refs[i]?`<p class="service-scope">${escapeHtml(requestedStage[0].toUpperCase()+requestedStage.slice(1))} not separately recorded in this review.</p>`:''}${prioritized[i]?independentTastingBody(entry,prioritized[i],false):'<p class="service-scope">No additional independent tasting reference in this library.</p>'}</article>`).join('')}</div>
+    <h4 id="compareIndependentTastingTitle" tabindex="-1">${escapeHtml(title)}</h4>
+    ${directStage?"":back}
+    <p class="service-scope">Separate sample references, not confirmation of current venue bottles.${directStage&&first?" "+escapeHtml(first)+" shown first"+(allRecorded?"":" where recorded")+".":""}</p>
+    ${!directStage&&first?`<p class="service-scope">${escapeHtml(first)} shown first${allRecorded?'':' where recorded'}; all recorded review notes follow.</p>`: ''}
+    <div class="compare-columns">${entries.map((entry,i)=>`<article><h5>${escapeHtml(entry.name)}</h5>${refs[i]&&requestedStage&&prioritized[i]===refs[i]?`<p class="service-scope">${escapeHtml(requestedStage[0].toUpperCase()+requestedStage.slice(1))} not separately recorded in this review.</p>`:''}${prioritized[i]?independentTastingBody(entry,prioritized[i],false,"",Boolean(directStage)):'<p class="service-scope">No additional independent tasting reference in this library.</p>'}</article>`).join('')}</div>
+    ${directStage?back:""}
   </section>`;
 }
 
