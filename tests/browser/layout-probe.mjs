@@ -128,6 +128,23 @@ export function measureLayout(frame){
     if(label)labelCoveredControls.push({...info,labelHeight:Math.round(label.height),labelWidth:Math.round(label.width)});
     else effectiveShortTargets.push(info);
   }
+  // A box can be 44px tall but covered by another control. Sample only
+  // centers inside the current visible viewport; do not scroll or record
+  // catalog IDs, names, selectors from arbitrary elements or text.
+  let cardActionHitSampleCount=0;
+  const blockedCardActions=[];
+  if(typeof doc.elementFromPoint==='function'){
+    for(const el of doc.querySelectorAll('.catalog-card .card-save,.catalog-card .card-label-check')){
+      if(!visible(el)||el.disabled)continue;
+      const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+      if(r.width<=0||r.height<=0||x<0||x>=viewport||y<0||y>=win.innerHeight)continue;
+      const hit=doc.elementFromPoint(x,y);
+      cardActionHitSampleCount++;
+      if(hit===el||el.contains(hit))continue;
+      blockedCardActions.push({kind:el.matches('.card-label-check')?'label-check':'bookmark',
+        blockedBy:hit?.closest('.card-open')?'profile-open':hit?'other':'none'});
+    }
+  }
   const title=doc.querySelector('#profileTitle'),titleStyle=title?win.getComputedStyle(title):null;
   const titleMetrics=title&&visible(title)?{fontSize:titleStyle.fontSize,lineHeight:titleStyle.lineHeight,height:Math.round(title.getBoundingClientRect().height)}:null;
   const reader=doc.querySelector('.profile-scroll');
@@ -151,5 +168,6 @@ export function measureLayout(frame){
     bodyScrollWidth:doc.body.scrollWidth,containerCount:boxes.length,issues:boxes.filter(x=>x.issue),
     shortControlCount:shortControls.length,shortControls:shortControls.slice(0,15),
     labelCoveredControlCount:labelCoveredControls.length,labelCoveredControls:labelCoveredControls.slice(0,15),
-    effectiveShortTargetCount:effectiveShortTargets.length,effectiveShortTargets:effectiveShortTargets.slice(0,15),boxes};
+    effectiveShortTargetCount:effectiveShortTargets.length,effectiveShortTargets:effectiveShortTargets.slice(0,15),
+    cardActionHitSampleCount,blockedCardActionCount:blockedCardActions.length,blockedCardActions:blockedCardActions.slice(0,15),boxes};
 }

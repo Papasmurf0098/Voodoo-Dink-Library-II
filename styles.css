@@ -341,6 +341,7 @@ body[data-density="compact"] .catalog-card__preview { display: -webkit-box; -web
 .card-open:focus-visible { outline: none; }
 .catalog-card:has(.card-open:focus-visible) { outline: 2px solid var(--green); outline-offset: 5px; }
 .card-save { position: relative; z-index: 1; flex-shrink: 0; }
+.card-label-check { position: relative; z-index: 1; }
 
 button:disabled { cursor: default; opacity: .45; }
 .active-filter { max-width: 100%; min-height: 44px; text-align: left; }
@@ -637,7 +638,7 @@ body { background-color: var(--obsidian); }
 .service-brief-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 12px; }
 .service-brief-heading h2 { font: 600 1.35rem var(--serif); color: var(--gold); margin: 0; }
 .service-menu-status { font-size: .8rem; color: var(--green); padding: 4px 9px; border: 1px solid var(--line); border-radius: 99px; }
-.service-scope, .study-recovery-note { font-size: .85rem; color: var(--muted); margin: 6px 0 10px; overflow-wrap: anywhere; }
+.service-scope, .study-recovery-note, .label-checklist-scope { font-size: .85rem; color: var(--muted); margin: 6px 0 10px; overflow-wrap: anywhere; }
 .service-brief-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px 18px; }
 .service-brief-grid > div { border-top: 1px solid var(--line); padding-top: 9px; min-width: 0; overflow-wrap: anywhere; }
 .service-brief-grid h3 { font-size: .82rem; color: var(--green); margin: 0 0 4px; }
@@ -1219,3 +1220,11 @@ body { background-color: var(--obsidian); }
 .pairing-reason-action { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; font-size: .875rem; text-align: left; white-space: normal; overflow-wrap: anywhere; color: var(--gold); }
 [data-pairing-reason-target] { scroll-margin-top: 24px; min-width: 0; overflow-wrap: anywhere; }
 [data-pairing-reason-target]:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* Label-check copy is an optional local text action in its exact Saved group. */
+.label-checklist-export[hidden], #labelChecklistFallback[hidden] { display: none; }
+.label-checklist-export { flex: 1 1 100%; min-width: 0; max-width: 100%; }
+.label-checklist-export small, #labelChecklistFallback label { display: block; overflow-wrap: anywhere; }
+#labelChecklistText { display: block; width: 100%; max-width:100%; min-height: 100px; box-sizing: border-box; background: var(--surface-raised); color: var(--ink); font: inherit; padding: .5rem; margin-top: .35rem; border: 1px solid var(--line); border-radius: 7px; }
+
+#labelChecklistText:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
