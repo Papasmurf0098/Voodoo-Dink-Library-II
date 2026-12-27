@@ -54,45 +54,31 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1146:** 2,258 tests per zone; 424 exact paths. Five partial-name workflows and Back verified at 320×568/root32. [PR297](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/297); [Exact archive](RELEASE_NOTES_HISTORY_through-1146.md).
 
-**Candidate 1158:** Preserve exact verified 1152 documentation and publication evidence.
+**Verified 1158:** 2,291 tests per zone; 442 exact paths; proof scope and mixed choices visible at doubled text. [PR299](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/299).
 
-**Candidate 1157:** Check mixed food/drink choice reachability and scope in public responsive QA.
+**Candidate 1166:** Preserve exact verified publication and QA records.
 
-**Candidate 1156:** Extend specific food/drink name recovery to recorded ingredient wording and menu details, not allergen verification.
+**Candidate 1165:** Preserve selected name focus in history when reloading the original question and returning.
 
-**Candidate 1155:** Choose an exact food or drink when a short price question overlaps both domains.
+**Candidate 1164:** Search examples explain exact name choices and in-app Return; four new examples.
 
-**Candidate 1154:** Measure scope heading visibility and verify six comparison, pairing and ambiguity scenes.
+**Candidate 1163:** Responsive first-name choices and public QA for two names, dish choices and Return.
 
-**Candidate 1153:** Keep the scope heading visible when it fits with the selected name, preserving exact focus.
+**Candidate 1162:** Choose a named dish while retaining the requested drink category or regular-price budget.
+
+**Candidate 1161:** Choose the exact dish for a named drink or two-drink pairing question without guessing.
+
+**Candidate 1160:** Resolve two short comparison names explicitly, first then second; no inferred comparison.
+
+**Candidate 1159:** Choose another name directly from the resolved answer, keeping the original question, filters and exact choice focus.
+
+Verified Candidate 1158, Candidate 1157, Candidate 1156, Candidate 1155, Candidate 1154, Candidate 1153 · [full release](RELEASE_NOTES_HISTORY_through-1158.md).
 
 Verified Candidate 1152, Candidate 1151, Candidate 1150, Candidate 1149, Candidate 1148, Candidate 1147: [full release](RELEASE_NOTES_HISTORY_through-1152.md).
 
-**Candidate 1146:** Privacy-safe name-choice geometry and focus trace.
+Candidate 1146, Candidate 1145, Candidate 1144, Candidate 1143, Candidate 1142, Candidate 1141, Candidate 1140, Candidate 1139 · [archive](RELEASE_NOTES_HISTORY_through-1146.md).
 
-**Candidate 1145:** Close and retry focus guards.
-
-**Candidate 1144:** Exact recipe and wording choice.
-
-**Candidate 1143:** Tasting/origin/producer name choice.
-
-**Candidate 1142:** Exact numeric name choice; proof stays proof.
-
-**Candidate 1141:** Exact choice Back focus.
-
-**Candidate 1140:** Explicit filtered availability-name choice.
-
-**Candidate 1139:** Complete digest-backed archive index; legacy checks preserved.
-
-**Candidate 1138:** Five source-study QA scenes.
-
-**Candidate 1137:** Study beside the selected pairing.
-
-**Candidate 1136:** Original-field recall access.
-
-**Candidate 1135:** Source-adjacent tasting recall.
-
-**Candidate 1134:** Numeric recall at evidence heading.
+Candidate 1138, Candidate 1137, Candidate 1136, Candidate 1135, Candidate 1134 · [archive](RELEASE_NOTES_HISTORY_through-1138.md).
 
 **1113–1117:** [Exact archived candidate notes](RELEASE_NOTES_HISTORY_through-1117.md).
 

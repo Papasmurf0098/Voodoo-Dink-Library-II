@@ -66,47 +66,34 @@ Verified [1133 (PR295)](NEXT_SESSION_HISTORY_through-1133.md): 2,212 tests/zone;
 Main 224954e3f5ad80df0694690a17e4d9394438c23b; 2,232 per zone, 417 paths; five source actions fully visible and hit-tested. [Exact archive](NEXT_SESSION_HISTORY_through-1138.md).
 
 ## Verified 1146 (PR297)
-Main 353df16a840f5bcaed8b037f5ef8632f9ebd0640; 2,258/2,258 dual CI/local NY, 424 exact paths. Five partial-name QA scenes 320×568/root32, seven choices center hit, zero issues; exact Weller and Black Magic Back focus. [Exact archive](NEXT_SESSION_HISTORY_through-1146.md).
+Main 353df16a840f5bcaed8b037f5ef8632f9ebd0640; 2,258 tests each zone, 424 exact paths; QA archived. [Exact archive](NEXT_SESSION_HISTORY_through-1146.md).
 
-## Candidate 1158 — archive verified 1152, 436 exact paths and five browser scenes. [Manifest](audits/docs-archive-through-1152.json).
+## Verified 1158 (PR299)
+Main 0ec962274db03360d3d19f6c4d2ce58d5befe7b4; 2,291 tests/zone, 442 exact paths. At 320×568/root32 proof scope y−185…−11→12…186; all seven choices visible/hit-tested. Watermelon focused result count on delayed menu arrival; inspect guarded focus recovery next cycle. [Exact archive](NEXT_SESSION_HISTORY_through-1158.md).
 
-## Candidate 1157 — three public mixed-name QA scenes plus separate choice/scope geometry and fixed focus trace.
+## Candidate 1166 — archive verified 1158 and its measured scope. [Manifest](audits/docs-archive-through-1158.json).
 
-## Candidate 1156 — same explicit menu chooser for recorded ingredient wording and menu details; domain and requested wording retained.
+## Candidate 1165 — retain exact original choice focus through reload then Forward/Return, optional menu retry.
 
-## Candidate 1155 — mixed food/drink partial price choices explicitly label domains; no automatic answer, current public filters and Back retained.
+## Candidate 1164 — four appended discoverable short-name/dish examples; old 42 indices retained.
 
-## Candidate 1154 — choice-scope geometry and description coverage; six public comparison/pairing/ambiguity QA scenes.
+## Candidate 1163 — full-height first names and fixture v25 measure sequential choices, return and dish/budget.
 
-## Candidate 1153 — retain visible choice scope when it fits; exact choice focus remains, with accessible scope description. 1146 proof heading y−185…−11 at 320×568/root32.
+## Candidate 1162 — partial dish in scoped recommendation; preserve exact family/category, raw budget, and two-step return.
+
+## Candidate 1161 — exact drink(s) plus a short listed dish offer explicit food-only choice; editorial scope retained.
+
+## Candidate 1160 — two unresolved comparison names require sequential exact choices; retain direction, stage and filters.
+
+## Candidate 1159 — in-app return from resolved partial name, exact local route/domain/identity and Back focus; no browser chrome needed.
+
+Candidate 1158, Candidate 1157, Candidate 1156, Candidate 1155, Candidate 1154, Candidate 1153 · [verified recovery](NEXT_SESSION_HISTORY_through-1158.md). [Manifest](audits/docs-archive-through-1152.json).
 
 Candidate 1152, Candidate 1151, Candidate 1150, Candidate 1149, Candidate 1148, Candidate 1147: [verified recovery](NEXT_SESSION_HISTORY_through-1152.md).
 
-## Candidate 1146 — Five fixed public QA name-choice scenes.
+Candidate 1146, Candidate 1145, Candidate 1144, Candidate 1143, Candidate 1142, Candidate 1141, Candidate 1140, Candidate 1139 · [archive](NEXT_SESSION_HISTORY_through-1146.md).
 
-## Candidate 1145 — Close/retry focus guards.
-
-## Candidate 1144 — Original build and ingredient wording.
-
-## Candidate 1143 — Tasting/producer/origin recovery.
-
-## Candidate 1142 — Partial price, ABV and proof recovery.
-
-## Candidate 1141 — Exact choice Back focus.
-
-## Candidate 1140 — Bounded explicit availability name choice.
-
-## Candidate 1139 — Complete archive digest index.
-
-## Candidate 1138 — Fixed source QA and reading order.
-
-## Candidate 1137 — Selected-dish practice.
-
-## Candidate 1136 — Original-field practice.
-
-## Candidate 1135 — Tasting-stage practice.
-
-## Candidate 1134 — Numeric source-adjacent practice.
+Candidate 1138, Candidate 1137, Candidate 1136, Candidate 1135, Candidate 1134 · [archive](NEXT_SESSION_HISTORY_through-1138.md).
 
 Candidate 1133, Candidate 1132, Candidate 1131, Candidate 1130, Candidate 1129, Candidate 1128 · [Exact archive](NEXT_SESSION_HISTORY_through-1133.md).
 

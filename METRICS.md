@@ -10,22 +10,22 @@ Earlier: [916 snapshot](METRICS_HISTORY_through-916.md).
 | Catalog | 359 distinct / 360 stored; complete individual review, including265 spirits. |
 | Food | 67 listed / 70 stored; 838 editorial pairing suggestions; 65/67 with reviewed nonalcoholic suggestions. |
 | Original training | 25 sheets, 237 exact lines. |
-| Current supplemental samples | 301 (161 Whiskey,91 Spirit,35 Wine,13 Beer,1 RTD), 277 aroma,296 palate/texture,255 finish. |
-| Verified1076 | 2,031 tests per zone, 350 public paths; details archived. |
-| Verified1082 | 2,042 tests per zone,356 paths; details archived. |
-| Verified1087 | 2,056 tests per zone,362 paths; details archived. |
-| Verified1092 | 2,071 tests per zone,368 paths; details archived. |
-| Verified1097 | 2,083 tests per zone,374 paths; details archived. |
-| Verified1102 | 2,096 tests per zone,380 byte-matched public paths; details archived. |
+| Current supplemental samples | 301; breakdown in exact archive. |
+| Verified1076 | 2,031 tests/zone, 350 paths. |
+| Verified1082 | 2,042 tests/zone,356 paths. |
+| Verified1087 | 2,056 tests/zone,362 paths. |
+| Verified1092 | 2,071 tests/zone,368 paths. |
+| Verified1097 | 2,083 tests/zone,374 paths. |
+| Verified1102 | 2,096 tests/zone,380 exact paths. |
 | Verified1107 | 2,110 tests per zone,386 exact public paths; details archived. |
 | Candidate 1114/1115 | 25/8/33 roster; note/link reload focus (synthetic). |
 | Candidate 1113 | Five synthetic cases: 0 profile opens, 1 tap to source, Back restores focus. |
 | Verified1112 | 2,137 tests per zone; 393 exact paths, one transient 503 retried. Details archived. |
 | Verified1117 | 2,153 tests per zone; 399 paths exact, one 503 retry; Details archived. |
-| Verified1122 | 2,167 tests/zone; 399 exact paths. Five 320×568/root32 scenes: zero measured overflow and effective targets under 44px; profile and comparison toolbar fully visible. |
-| Verified1127 | 2,189 tests/zone, 405 exact paths. 320×568/root32 generic prepare/return: 96.6px high, center hit, zero issues/short targets; direct proof prepare top −2,011.6px before 1134. |
-| Verified1146 | 2,258 per zone, 424 exact paths. Chrome 320×568/root32: seven choices fully visible/center hit across five scenes; 56–97px high, 263px wide; zero measured overflow or short targets. Exact Weller and Black Magic Back focus. |
-| Verified1138 | 2,232 tests per zone and 417 exact paths; Chrome simulated 320×568/root32: proof action y−2012→194, 97px visible; price 97px, independent/original/pairing each 137px visible; all five center hit true, zero overflow/effective short targets. |
+| Verified1122 | 2,167 tests/zone; 399 exact paths. Five simulated narrow scenes: zero overflow/short targets; see exact archive. |
+| Verified1127 | 2,189 tests/zone, 405 exact paths. 96.6px prepare/return, center hit; exact narrow baseline archived. |
+| Verified1146 | 2,258 per zone, 424 exact paths. Seven choices center hit/visible in five simulated scenes; full measurements and Back focus archived. |
+| Verified1138 | 2,232 tests per zone and 417 exact paths; Five source actions fully visible and center hit; exact geometry archived. |
 | Verified1133 | 2,212 tests/zone; 411 exact paths; exact reversed price and independent stages, shared original marks/reload/return. |
 | Physical device | Desktop CSS viewport and text simulation only; physical iPhone/VoiceOver/install-disconnect unverified. |
 
@@ -98,3 +98,5 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 [Archive 1146](METRICS_HISTORY_through-1146.md).
 
 1152: 2,276 tests per zone; 436 exact paths; five live simulated phone comparisons verified (proof, independent finish, original glass/garnish, evidence gap, editorial pairing). [Archive](METRICS_HISTORY_through-1152.md).
+
+1158: 2,291 tests per zone; 442 exact paths; 320×568/root32 proof title y−185…−11→12…186, 7/7 visible and center hit, h97px, zero short targets/overflow. Mixed Watermelon result-count focus on delayed roster; Carbonara Back restored. [Archive](METRICS_HISTORY_through-1158.md).
