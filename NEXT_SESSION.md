@@ -1,4 +1,4 @@
-# Recovery · verified 1122 (archives from 813)
+# Recovery
 5bd319828fd53d46ef3260225dbf658bd9587586
 a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0
 6e756cbd97764b0c09c44cf71f44eeaba70b6e84
@@ -35,6 +35,7 @@ a17d8939de3f2f86baf4f19217e3a79a14e74395
 2b88e1264f0bc96de97ea83b5778941250561aa6
 1ed043b70e9fafd757309c982d395969a30253be
 7cafc82dda0377b188ad101b10a730d422dacc0c
+16430f7d451809c36976b7e96fe5c2443203f915
 
 [Archive index](README.md).
 Verified 1056: 1,993 per zone, 326 paths; [full recovery](NEXT_SESSION_HISTORY_through-1056.md).
@@ -61,7 +62,12 @@ Verified 1092: [full recovery](NEXT_SESSION_HISTORY_through-1092.md).
 2,153 tests/zone, 399 paths; [Exact recovery archive](NEXT_SESSION_HISTORY_through-1117.md).
 
 ## Verified 1122 (PR293)
-Main 7cafc82dda0377b188ad101b10a730d422dacc0c; 2,167/2,167 both zones, all 399 published paths. Chrome historical Plymouth Gin availability exact date/scope, immediate reload and Back; filter recovery and guide focus hidden-answer practice; five 320×568/root32 fixture scenarios, no measured overflow or short effective targets. [Exact archive](NEXT_SESSION_HISTORY_through-1122.md).
+2,167 tests per zone, 399 paths; full responsive and source notes archived. [Exact archive](NEXT_SESSION_HISTORY_through-1122.md).
+
+## Verified 1127 (PR294)
+2,189 tests per zone, 405 exact paths; Chrome proof reveal/reload/return, manually selected shared dish and generic one-sided fallback verified. At 320×568/root32, generic comparison prepare and active return were both 96.6px high and hit-tested; direct proof study action was 2,011.6px above viewport, prompting 1134. [Exact archive](NEXT_SESSION_HISTORY_through-1127.md).
+
+## Candidate 1134 — place the single numeric study action beside the exact direct answer heading.
 
 ## Candidate 1133 — explicit shared comparison single original marks recover after reload; stale token rejected.
 
@@ -75,15 +81,7 @@ Main 7cafc82dda0377b188ad101b10a730d422dacc0c; 2,167/2,167 both zones, all 399 p
 
 ## Candidate 1128 — reverse columns without silently changing explicit study source; exact recovery preserved. Archived verified 1122.
 
-## Candidate 1127 — explicitly selected shared pairing follows the displayed dish, including changed inherited dish; no one-sided recall.
-
-## Candidate 1126 — one-tap pause/return to the exact prepared comparison; retain checkpoint.
-
-## Candidate 1125 — prepare uniquely shared price or displayed reviewed dish study; stale dish action removed, dormant menu return.
-
-## Candidate 1124 — source-specific independent, original-field and numeric study detours.
-
-## Candidate 1123 — comparison prepares primary study, exact return and dormant dish recovery.
+Candidate 1127 · Candidate 1126 · Candidate 1125 · Candidate 1124 · Candidate 1123 · [Exact archive](NEXT_SESSION_HISTORY_through-1127.md).
 
 Candidate 1122 · Candidate 1121 · Candidate 1120 · Candidate 1119 · Candidate 1118 · [Exact archive](NEXT_SESSION_HISTORY_through-1122.md).
 

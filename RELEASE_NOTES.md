@@ -46,6 +46,10 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1122:** 2,167 tests per zone,399 paths; dated historical lookup, guide jumps, five responsive scenes. [PR293](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/293) · [Exact archive](RELEASE_NOTES_HISTORY_through-1122.md).
 
+**Verified 1127:** 2,189 tests per zone,405 exact paths; comparison study, proof reload, shared-dish and one-tap return. [PR294](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/294) · [Exact archive](RELEASE_NOTES_HISTORY_through-1127.md).
+
+**Candidate 1134:** Keep the single eligible proof/ABV or shared-price Study action adjacent to the direct evidence heading.
+
 **Candidate 1133:** Exact shared original source inspection persists its marks and return after reload.
 
 **Candidate 1132:** Exact component wording, source marks and original gap survive reversed comparisons.
@@ -57,16 +61,6 @@ Immutable archive manifests are indexed in [README](README.md).
 **Candidate 1129:** Natural still-listed, on-menu and carry questions retain exact dated menu scope.
 
 **Candidate 1128:** Preserve the exact source when the same named comparison is displayed in reversed order.
-
-**Candidate 1127:** Prepare the currently selected shared reviewed dish; stale or one-sided pairing is not practiced.
-
-**Candidate 1126:** Explicit pause/return shortcut preserves exact comparison and study checkpoint.
-
-**Candidate 1125:** Prepare exact shared price and reviewed dish pairing from comparison, no stale dish recall.
-
-**Candidate 1124:** Prepare exact independent tasting, original field and sourced numeric practice from comparison.
-
-**Candidate 1123:** Prepare eligible primary study from comparison; exact return.
 
 **1113–1117:** [Exact archived candidate notes](RELEASE_NOTES_HISTORY_through-1117.md).
 
