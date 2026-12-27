@@ -238,3 +238,7 @@ Exact sources: Breckenridge43/86, Widow Jane10 45.5/91, Redemption Rye46/92, Sag
 ## Benchmark instrumentation repair carried forward
 
 PR248 corrected head e85087c failed NY CI52053698002 at the synthetic benchmark because the instrumented return-expression matcher did not recognize the new price-aware sort query. This was reproduced locally (SyntaxError) and repaired in the benchmark harness, not by bypassing or weakening its existing filter-call/study partition assertions. The same exact fix is included in this checkpoint. A previously missing 90–100 proof placeholder was separately restored in corrected 862. Preserve both fixes when rebasing onto verified main. The full local 863 UTC run was started before the benchmark repair; if its only failure is this same instrumentation defect, rerun the exact new benchmark and full CI rather than report it passing.
+
+## Candidate 865 — exact price-only empty recovery
+
+Price searches that match no published regular rate explain that unknown amounts and specials are excluded, not that a drink is unavailable. Counted Clear price search only preserves selected family, dish, Saved group, private membership and ordinary filters. A stale action is hidden during query debounce; ordinary training fallback remains available only for ordinary queries. RED2→GREEN2; added private group test; final35/35 in both zones including worker and benchmark. Worker822285c4cf0180fb5db4f0ae/44. No data changes. Full release CI pending.

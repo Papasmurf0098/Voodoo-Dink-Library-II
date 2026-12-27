@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 864;
+const APP_REVISION = 865;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -846,7 +846,7 @@ function bindEvents() {
       document.querySelector('[data-action="table-pairing-swap"]').hidden=true;
     }
     refreshPairingPriceRows(document.querySelector('#dishExamplesResults'),[],'dishExample');
-    for(const recovery of elements.catalogDeck.querySelectorAll('[data-action="clear-dish-only"],[data-action="clear-menu-section-only"]')){
+    for(const recovery of elements.catalogDeck.querySelectorAll('[data-action="clear-dish-only"],[data-action="clear-menu-section-only"],[data-action="clear-price-query-only"]')){
       recovery.hidden=true;renderedEmptyMarkup=null;
     }
     for(const option of elements.menuSelect.options)option.textContent=MENU_STATUS_LABELS[option.value];
@@ -1306,6 +1306,11 @@ function handleClick(event) {
     if(actionTarget!==toggle||toggle.hidden||studyRound||!scope||toggle.dataset.scanScope!==scope)return;
     regularPriceScanScope=regularPriceScanScope===scope?'':scope;
     renderLibrary();
+  } else if (action === 'clear-price-query-only') {
+    if(searchTimer||studyRound||state.selectedId||!activeRegularDrinkPriceQuery()||
+       actionTarget!==elements.catalogDeck.querySelector('[data-action="clear-price-query-only"]')||actionTarget.hidden)return;
+    state.query='';state.visible=PAGE_STEP;
+    syncUrl();renderAll();focusSearchResults();
   } else if (action === 'clear-menu-section-only') {
     if (searchTimer) renderLibrary();
     if (actionTarget!==elements.catalogDeck.querySelector('[data-action="clear-menu-section-only"]')||actionTarget.hidden||!state.menuSection||state.pendingDish) return;
@@ -7540,16 +7545,24 @@ function emptyState(counts,strengthCounts=new Map(),tastingCounts=new Map(),dish
   const withoutDishCount=state.dish&&!state.pendingDish&&!state.foodUnavailable?dishCounts.get('')||0:0;
   const withoutSectionCount=state.menuSection&&!state.pendingDish?sectionCounts.get('')||0:0;
   const overallPairingCount=state.dish?facets.dishCounts.get(state.dish)||0:0;
+  const priceQuery=activeRegularDrinkPriceQuery();
+  const withoutPriceCount=priceQuery&&!isEmptyCollection&&!state.pendingDish
+    ? filterCatalog(state.entries,{...state,query:''},{members:group?new Set(group.ids):null}).length:0;
+  if(priceQuery&&!isEmptyCollection){
+    copy=['No matching published regular prices','No exact regular menu price fits this search and selection. Unknown prices and specials are separate; this does not mean the drink is unavailable.'];
+  }
+
   return `<div class="empty-state">
     <span>${icon(state.scope === 'favorites' ? 'bookmark' : 'search')}</span>
     <h2>${copy[0]}</h2><p>${copy[1]}</p>
     ${alternateCount?`<button class="button" data-action="switch-tasting-corpus" data-tasting-scope="${escapeAttribute(alternative)}">${alternateLabel}</button>`:''}
-    ${withoutSectionCount?`<button class="${alternateCount?'text-button':'button'}" data-action="clear-menu-section-only">Clear menu section only (${withoutSectionCount})</button>`:''}
-    ${withoutDishCount?`<button class="${alternateCount||withoutSectionCount?'text-button':'button'}" data-action="clear-dish-only">Clear dish only (${withoutDishCount})</button>`:''}
-    <button class="${alternateCount||withoutDishCount||withoutSectionCount?'text-button':'button'}" data-action="${action}"${recovery?` data-recovery="${recovery}"`:''}>${label}</button>
+    ${withoutPriceCount?`<button class="button" data-action="clear-price-query-only">Clear price search only (${withoutPriceCount})</button>`:''}
+    ${withoutSectionCount?`<button class="${alternateCount||withoutPriceCount?'text-button':'button'}" data-action="clear-menu-section-only">Clear menu section only (${withoutSectionCount})</button>`:''}
+    ${withoutDishCount?`<button class="${alternateCount||withoutSectionCount||withoutPriceCount?'text-button':'button'}" data-action="clear-dish-only">Clear dish only (${withoutDishCount})</button>`:''}
+    <button class="${alternateCount||withoutDishCount||withoutSectionCount||withoutPriceCount?'text-button':'button'}" data-action="${action}"${recovery?` data-recovery="${recovery}"`:''}>${label}</button>
     ${overallPairingCount ? `<button class="text-button" data-action="browse-dish-all">Browse all reviewed drinks for this dish (${overallPairingCount})</button>` : ''}
     ${Object.hasOwn(REFERENCE_ABV_RANGES,state.strengthScope)&&(strengthCounts.get('unconfirmed')||0)>0?`<button class="text-button" data-action="show-unconfirmed-strength">Show ${strengthCounts.get('unconfirmed')} matching profiles with unconfirmed strength</button>`:''}
-    ${!isEmptyCollection && state.query && !training ? '<button class="text-button" data-action="training-search">Search original training sheets instead</button>' : ''}
+    ${!isEmptyCollection && state.query && !training && !priceQuery ? '<button class="text-button" data-action="training-search">Search original training sheets instead</button>' : ''}
   </div>`;
 }
 

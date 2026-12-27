@@ -775,6 +775,7 @@ body { background-color: var(--obsidian); }
 .card-training-match ul { margin: 8px 0 0; padding-inline-start: 17px; }
 .card-training-match li + li { margin-top: 5px; }
 .card-training-match b { color: var(--green); }
+.empty-state [data-action="clear-price-query-only"] { min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 .empty-state [data-action="training-search"] { display: block; min-height: 44px; margin: 8px auto 0; }
 
 .dish-lookup { grid-column: 1 / -1; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }

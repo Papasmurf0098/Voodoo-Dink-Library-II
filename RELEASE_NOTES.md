@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 865:** A zero-match regular price search now offers a counted one-tap recovery that clears only the price query, preserving the dish, family, menu selection and private Saved group. Unknown prices and specials are not treated as unavailable drinks. Ordinary search and training remain unchanged.
+
 **Candidate 864:** Six named whiskey numeric source checks: Breckenridge Bourbon, Widow Jane 10, Redemption Rye, Sagamore Double Oak Rye, Smooth Ambler Contradiction and Milam & Greene Triple Cask. 141→147/188 source matched; five both fields, one proof-only. No actual venue bottle confirmation.
 
 **Candidate 863:** Find the second dish in a shared pairing by typing a regular price or budget into its existing search. Native options emphasize the exact meal/portion amount matching the search, with the existing shared-drink count. Full regular rates stay separate from combination and special prices at selection; current choice is retained if it falls outside a new search.
