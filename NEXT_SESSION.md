@@ -18,6 +18,9 @@ Verified live 976: [PR266](https://github.com/Papasmurf0098/Voodoo-Dink-Library-
 Earlier 971,965,959 verification: [976 recovery archive](NEXT_SESSION_HISTORY_through-976.md), [971 recovery archive](NEXT_SESSION_HISTORY_through-971.md), [965 recovery archive](NEXT_SESSION_HISTORY_through-965.md), [959 archive](NEXT_SESSION_HISTORY_through-959.md).
 
 ## Resume the current batch
+## Candidate 983 — exact family-qualified dish and table pairing questions.
+
+Wine/cocktail/beer etc explicit family narrows All only when chosen, preserves remaining restrictions and exact Back; incompatible family/category blocks without widening. Two-dish shared count, pending-food and marker validation. RED3→GREEN4; final18/18 each zone.
 ## Candidate 982 — exact dish price and brief component previews.
 
 Separate lunch/dinner and printed portion/date, no inferred special. Complete short menu description only (≤100 chars); long stays explicit, no partial recipe/allergen claim. RED2→GREEN2; final12/12 each zone.
