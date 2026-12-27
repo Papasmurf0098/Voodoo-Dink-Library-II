@@ -10,6 +10,8 @@
 
 **Verified 885 (rounds 870–885):** Both full CI suites 1,547/1,547, deployed and all 135 public files exactly verified; actual desktop narrow and doubled-text fixture passed. 184/184 eligible matching published numeric references, 122 label-check cases; exact prices and private recovery, no venue bottle confirmation. [Release PR](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/252).
 
+**Candidate 919:** Starting from Fat Tuesday or any of four Happy Hour food scopes can open the corresponding separate beverage program chart and preserve food lookup and other drink filters. Same program uses a focus-only return.
+
 **Candidate 918:** Happy Hour and Fat Tuesday published beverage charts open separate exact food menus (13 and 5 dishes), with fast return and no drink filter or selected dish changes. No inferred pairing.
 
 **Candidate 917:** Refine now offers a collapsed, counted list of seven exact published beverage program charts; explicit Open preserves drink filters and Back restores the original query. No product eligibility inference.

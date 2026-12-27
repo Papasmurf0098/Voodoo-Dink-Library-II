@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 918;
+const APP_REVISION = 919;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -1267,10 +1267,14 @@ function handleClick(event) {
     service.focus({preventScroll:true});service.scrollIntoView?.({block:'nearest',behavior:'instant'});
     checkpointCollectionPosition();return;
   }
-  if(action==='return-beverage-program-reference'){
-    const target=programFoodProspect(),button=document.querySelector('#programFoodReferenceBack');
+  if(action==='return-beverage-program-reference'||action==='open-beverage-program-from-food'){
+    const target=foodProgramBeverageProspect(),button=document.querySelector('#programFoodReferenceBack');
     if(!target||actionTarget!==button||button.hidden||button.disabled||button.closest('[hidden],[inert],details:not([open])')||
-       document.querySelector('#dishServiceSelect').value!==target.service)return;
+       button.dataset.query!==target.query||button.dataset.count!==String(target.count)||
+       (action==='return-beverage-program-reference')!==target.sameProgram)return;
+    if(!target.sameProgram){
+      checkpointCollectionPosition();state.query=target.query;state.visible=PAGE_STEP;syncUrl({push:true,depth:0});renderAll();
+    }
     const title=document.querySelector('#dailyDrinkReferenceTitle');
     title.focus({preventScroll:true});title.scrollIntoView?.({block:'start',behavior:'instant'});checkpointCollectionPosition();return;
   }
@@ -7885,14 +7889,31 @@ function programFoodProspect(){
   const count=searchDishes(state.food,'',service).length;
   return count?{service,count,label:DISH_PROGRAMS[service].label}:null;
 }
+// Starting in the food lookup uses the same source-only chart. The three
+// Happy Hour food subgroups share the recorded parent beverage program;
+// their actual dish counts, choices, and local search stay distinct.
+function foodProgramBeverageProspect(){
+  const lookup=document.querySelector('#dishLookup'),service=document.querySelector('#dishServiceSelect').value,words=document.querySelector('#dishLookupInput').value;
+  if(!programReferenceChooserAllowed()||state.foodUnavailable||lookup.hidden||!lookup.open||
+     document.querySelector('#dishRegularOptionsOnly').checked||orderingReferenceKind(words)||parseRegularDishPriceQuery(words))return null;
+  const query=['program:happy-hour','program:happy-hour-bar-bites','program:happy-hour-oysters','program:happy-hour-wings'].includes(service)?'happy hour menu':
+    service==='program:fat-tuesdays'?'fat tuesday drinks':'';
+  if(!query||!searchDishes(state.food,'',service).length)return null;
+  const count=getDailyDrinkSpecialRows(query).length;
+  return count?{query,count,sameProgram:drinkProgramStudyScope(state.query)===drinkProgramStudyScope(query)}:null;
+}
 function renderProgramFoodNavigation(){
-  const target=programFoodProspect(),open=document.querySelector('#programFoodReferenceOpen'),back=document.querySelector('#programFoodReferenceBack');
-  const hasBack=Boolean(target&&document.querySelector('#dishLookup').open&&document.querySelector('#dishServiceSelect').value===target.service);
+  const target=programFoodProspect(),reverse=foodProgramBeverageProspect(),open=document.querySelector('#programFoodReferenceOpen'),back=document.querySelector('#programFoodReferenceBack');
   if(!target&&open===document.activeElement)elements.resultCount.focus({preventScroll:true});
-  if(!hasBack&&back===document.activeElement)document.querySelector('#dishServiceSelect').focus({preventScroll:true});
+  if(!reverse&&back===document.activeElement)document.querySelector('#dishServiceSelect').focus({preventScroll:true});
   open.hidden=!target;open.disabled=!target;open.dataset.service=target?.service||'';open.dataset.count=target?String(target.count):'';
   if(target)open.textContent='Browse all '+target.label+' food dishes ('+target.count+')';
-  back.hidden=!hasBack;back.disabled=!hasBack;
+  back.hidden=!reverse;back.disabled=!reverse;back.dataset.query=reverse?.query||'';back.dataset.count=reverse?String(reverse.count):'';
+  if(reverse){
+    back.dataset.action=reverse.sameProgram?'return-beverage-program-reference':'open-beverage-program-from-food';
+    back.textContent=reverse.sameProgram?'Back to beverage program reference ↑':
+      'Open '+PROGRAM_REFERENCE_CHOICES[reverse.query]+' beverage reference ('+reverse.count+' source row'+(reverse.count===1?'':'s')+')';
+  }
 }
 function dailyDrinkReferenceRows(){
   return !studyRound&&!searchTimer&&state.scope==='all'&&!state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly?getDailyDrinkSpecialRows(state.query):[];

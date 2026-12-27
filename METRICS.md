@@ -39,3 +39,5 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 - Candidate 917: seven existing source intents visible in one collapsed Refine control; 6/6/3/1/1/1/1 source rows, no product count conflation. Native disclosure, select and action 44px minimum authored CSS; broad61/61 plus practice guard1/1 in each zone. Actual browser geometry pending.
 
 - Candidate 918: exact chart → 13 Happy Hour or 5 Fat Tuesday listed food dishes in one synthetic DOM action; reverse one action. No new food records or pairings. 21/21 plus active recall guard1/1 both zones; actual mobile geometry pending.
+
+- Candidate 919: five recorded food program scopes link to two existing beverage charts (six or one source rows), one explicit action, preserves query context via Back. Resynchronizing actual optional food and debounce readiness fixes test isolation; 20/20 affected each zone; no user or device measured behavior.
