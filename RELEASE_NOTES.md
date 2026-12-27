@@ -10,7 +10,11 @@
 
 **Verified 1035:** [Archived details](RELEASE_NOTES_HISTORY_through-1041.md).
 
-**Verified 1041:** 1,957 tests per zone;314 exact public paths,25 cached originals retained; exact single-group recovery and scoped profile prices. [PR277](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/277).
+**Verified 1041:** [Archived details](RELEASE_NOTES_HISTORY_through-1046.md).
+
+**Verified 1046:** 1,970 tests per zone;320 exact public paths. Two-filter recovery two actions→one, reversible single/two filter selection. [PR278](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/278).
+
+**Candidate 1050:** Immutable archive of verified 1046 documents.
 
 **Candidate 1049:** Exact spoken group price questions open existing scoped program references.
 
@@ -105,3 +109,5 @@ Archive 1030: [Through 1030](RELEASE_NOTES_HISTORY_through-1030.md). [Manifest](
 Archive 1035: [Through 1035](RELEASE_NOTES_HISTORY_through-1035.md). [Manifest](audits/docs-archive-through-1035.json).
 
 Archive 1041: [Through 1041](RELEASE_NOTES_HISTORY_through-1041.md). [Manifest](audits/docs-archive-through-1041.json).
+
+Archive 1046: [Through 1046](RELEASE_NOTES_HISTORY_through-1046.md). [Manifest](audits/docs-archive-through-1046.json).

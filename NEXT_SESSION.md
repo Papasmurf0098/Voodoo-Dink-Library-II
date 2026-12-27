@@ -1,6 +1,6 @@
 # Voodoo Drink Library II · verified recovery handoff
 
-## Resume immediately — verified revision 1041 (exact archives through 813, 899, 916, 929, 939, 947, 954, 959, 965, 971, 976, 981, 987, 992, 999, 1006, 1012, 1018, 1024, 1030, 1035 and 1041)
+## Resume immediately — verified revision 1046 (exact archives through 813, 899, 916, 929, 939, 947, 954, 959, 965, 971, 976, 981, 987, 992, 999, 1006, 1012, 1018, 1024, 1030, 1035 1041 and 1046)
 
 899 `5bd319828fd53d46ef3260225dbf658bd9587586`
 916 `a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0`
@@ -33,11 +33,17 @@
 
 1041 `5f6da8550fd3899f763469291f3581dccfea8ecf`
 
-Verified live 1041 · [PR277](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/277) tree edbdff6bd1e1913673f4d23f7313ef2d1c59a1b8 exact merge e8d05cdf283d6a17c44b126e4b88aced18f82391. [CI52111959729](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52111959729) NY22/UTC24 1957/1957 each,44 hashes zero fail/cancel/skip/todo. [Pages52113146080](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52113146080) all3 successful;314/314 exact paths. Normal Chrome1035→1041 update retained core19/19/menu and25/25 PDFs. CSS320×568/root32 observed seven settled views zero overflow/short targets; one transient prior-page measure found A34px after click no-op, settled profile clean. Ingredient zero orgeat2/espresso4, original2/2, single-group exact focus return; Bourbon vanilla31 only, independent pine1/vanilla54. Stella$7 each/Drafts quicklook/focus source and reciprocal, Turbo count2 then exact Cocktails16.99/unit unstated, Black Magic Happy Hour no regular shortcut, all price chooser, Bellini11/Bubbles/window. Some rapid iframe first actions needed stable retry; direct app previous3/3; guard1042 separate synthetic confirmed, not yet live. User report13:10UTC. Desktop simulation, no physical device/VoiceOver/disconnect.
+1046 `5e010ee54542c5b821afb89ef27c0b083210f8e5`
 
-Earlier verification: [1041 recovery archive](NEXT_SESSION_HISTORY_through-1041.md), [1035 archive](NEXT_SESSION_HISTORY_through-1035.md), [1030 archive](NEXT_SESSION_HISTORY_through-1030.md).
+Verified live 1046 · [PR278](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/278) tree58e7bb5efd0dd3459649b467b1c878ccd958cd48, exact merge b2af90ee2f14723cab3a8062b9b04c51730c4e82. [CI52114896922](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52114896922) NY22/UTC24 1970/1970 each (local NY same),44 hashes, zero fail/cancel/skip/todo. [Pages52116451951](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52116451951) all3 successful,320/320 public paths. Actual Chrome 1041 two actions→1046 one to clear exact Wine/Red wine pair while retaining Listed; exact Compare focused; explicit prior URL restored. Single-filter return also verified route/focus. Normal close/reopen update. Prior1041 cache19/19 +25 PDFs verified, not recounted on1046. Desktop only; no physical phone/VoiceOver/disconnect. User report13:37 UTC.
+
+Earlier verification: [1046 exact recovery archive](NEXT_SESSION_HISTORY_through-1046.md), [1041 archive](NEXT_SESSION_HISTORY_through-1041.md), [1035 archive](NEXT_SESSION_HISTORY_through-1035.md).
 
 ## Resume the current batch
+
+## Candidate 1050 — exact archive of verified 1046.
+
+Five published documents preserved byte-for-byte, active handoff updated.
 
 ## Candidate 1049 — spoken source programs.
 
@@ -51,25 +57,15 @@ Exact spoken cost/contracted price/ABV/proof use existing scoped answers. Reject
 
 Named pairing keeps dormant marker without dish filter; validate drink/scope, then roster; unknown dish rejected. RED1→GREEN2.
 
-## Candidate 1046 — single-filter return.
+## Published candidates 1042–1046 (archived)
 
-Single-filter recovery shares strict two-filter history return; preserve selections/focus after answer detour, reject forged/private/stale, revalidate dormant dish. RED2→GREEN3.
+- Candidate 1046 — single-filter return.
+- Candidate 1045 — dormant dish-filter return.
+- Candidate 1044 — exact two-filter recovery.
+- Candidate 1043 — exact archive of verified 1041.
+- Candidate 1042 — stale deferred focus invalidation.
 
-## Candidate 1045 — preserve dormant dish-filter return.
-
-Keep cleared-dish origin dormant until canonical menu validation; reject bad keys/invented dish. RED→GREEN5.
-
-## Candidate 1044 — exact two-filter recovery.
-
-Unique minimal two public filters; preserve others. No private/three/ambiguous shortcut or auto-open; Back restores filters/focus after detour. Forged/stale guards. RED3→GREEN4.
-
-## Candidate 1043 — exact archive of verified 1041.
-
-Five exact published files,49909 bytes; preserve current recovery/history.
-
-## Candidate 1042 — invalidate stale return frames on new interaction.
-
-Live1035 iframe no-op on blur; settled retry/direct rapid3/3, cause unproven. Synthetic same-route edit/commit/blur stole focus; later interactions invalidate restore. RED1→GREEN3; Back retained.
+[1046 recovery archive](NEXT_SESSION_HISTORY_through-1046.md).
 
 ## Published candidates 1036–1041 (archived)
 
@@ -361,3 +357,5 @@ Archive 1030: [Through 1030](NEXT_SESSION_HISTORY_through-1030.md). [Manifest](a
 Archive 1035: [Through 1035](NEXT_SESSION_HISTORY_through-1035.md). [Manifest](audits/docs-archive-through-1035.json).
 
 Archive 1041: [Through 1041](NEXT_SESSION_HISTORY_through-1041.md). [Manifest](audits/docs-archive-through-1041.json).
+
+Archive 1046: [Through 1046](NEXT_SESSION_HISTORY_through-1046.md). [Manifest](audits/docs-archive-through-1046.json).
