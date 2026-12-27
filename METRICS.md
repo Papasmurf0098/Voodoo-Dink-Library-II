@@ -2,6 +2,7 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
+| 848 candidate | Seven individually retrieved exact ABV-only Japanese product references; 86→93/188 matched,95 recorded-only. Prior catalog/food untouched; final19/19 each timezone. |
 | 847 candidate | Four synthetic comparison pairs verify matched, recorded-only, conflict, label-check and nonnumeric cases; proof displayed only when recorded; direct source link replaces profile detour. CSS target44px, physical test unverified; affected78/78 per timezone. |
 | 846 candidate | Eight named product proof checks: seven proof-only with explicit unchanged catalog ABV, one both; 78→86/188 source-backed,102 catalog-only. Exact new source scope in study and profile; final31/31 each zone. |
 | 845 candidate | One direct action to exact strength source, one exact return. Positive synthetic old-source Abita and separate Weller; negative on conflict, unresolved and recorded-only. 44px declared target, physical test unverified; broad123/123 each zone. |

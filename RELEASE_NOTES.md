@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 848:** Seven named Japanese whisky strength sources: Coffey Grain, Yoichi, Miyagikyo, Taketsuru, Hakushu 12, Hibiki 21 and standard Toki. ABV-only scope, including 2023 award/2016 launch/explicit named market fields; recorded proof remains unchanged. 86→93/188 source-backed,95 recorded-only. No venue or tasting claims added.
+
 **Candidate 847:** Comparison strength row retains exact recorded ABV and now includes recorded proof when present. Each numeric reference distinguishes matching source, recorded-only, differing evidence or a needed label check; an eligible matched side has one explicitly scoped source link (proof-only or ABV-only when applicable). No inferred proof, no venue or serving claim, no new panel; existing comparisons and source disclosures retained.
 
 **Candidate 846:** Eight exact Heaven Hill-family strength checks: seven named proof-only product fields (Bernheim, Mellow Corn, Heaven Hill 7-year BIB, Elijah Craig Small Batch/Toasted, Evan Williams1783/BIB), plus Black Label's 86 proof and 43% footer. Study and source evidence distinguish proof-only support from the unchanged catalog ABV. 86/188 exact matching,102 catalog-only. No venue/baseline/tasting claim changed.
