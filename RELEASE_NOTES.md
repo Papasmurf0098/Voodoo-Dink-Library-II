@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 832:** Searching an empty private Label checks review no longer silently broadens to unrelated Saved drinks when the exact Return marker is invalidated. Separate local review permission preserves selected scope, with clear recovery wording, cross-tab restoration and same-entry recovery. Explicit All saved, other group or clearing filters abandons review. RED→GREEN final focused11/11 UTC.
+
 **Candidate 831:** An unrelated Saved-group synchronization no longer rewrites all label-check or bookmark accessibility attributes and Saved counts. Exact affected card still updates instantly; unchanged nodes remain stable. Synthetic four-beer test measured 16 redundant label and 16 redundant bookmark attribute writes before, zero after; actual single label membership two ARIA changes and actual saved bookmark three attributes/one count change. No phone speed or assistive technology claim.
 
 **Candidate 830:** If the last label-check membership disappears during the intentional review, the queue stays explicitly empty instead of silently showing unrelated Saved drinks. Cross-tab restoration restores the exact group; Return and Show all saved remain explicit choices. No synthetic group is persisted; unavailable references are preserved and direct Saved unchanged. Final focused11/11 each timezone.

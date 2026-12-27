@@ -2,6 +2,7 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
+| 832 candidate | Synthetic empty queue search Lagavulin: unintended outer Saved scope→0 profiles in still-selected private queue; Return remains invalid after filter edit. Cross-tab repopulation honors query, explicit Search all saved shows matching saved profile. Same-entry recovery retains permit without reviving Return. RED→GREEN final focused11 UTC. |
 | 831 candidate | Synthetic four-beer DOM mutation records from unrelated Saved-group sync: label ARIA 16→0; bookmark aria/title 16→0. Actual single label membership 2 changed attrs; actual saved 3 attrs and one count write, exact nodes unchanged. No wall-time/phone/AT claim. RED2→GREEN, final focused9/9 each timezone. |
 | 830 candidate | Synthetic intentional queue with last membership removed: previous 2 unrelated Saved profiles→0 available label checks. Correct selection, explicit All saved, cross-tab restoration, same-entry recovery and unknown saved membership retention. RED→GREEN; final focused11/11 both zones; broader affected207/207 each before/around final refinement. No storage-schema changes. |
 | 829 candidate | Explicit manual text 0 clipboard API calls; same exact two-profile text, selected readonly, opening control focus restored, stale race guard. New narrow fixture coverage for actual preview and textarea. RED3→GREEN, 56/56 each timezone; live preview pending. |
