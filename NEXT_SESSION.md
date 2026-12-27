@@ -31,6 +31,10 @@ Earlier verification: [1018 recovery archive](NEXT_SESSION_HISTORY_through-1018.
 
 ## Resume the current batch
 
+## Candidate 1028 — dish-first budget phrasing.
+
+Spoken “What pairs with [dish or exact pair] under $X?” reuses existing exact price/dish grammar, counts, Back and source scope. No reinterpretation of food price or ambiguous/invalid queries; shared example. RED2→GREEN3; final37/37 both zones after doc size correction.
+
 ## Candidate 1027 — comparison retains library budget evidence.
 
 Mark each compared item’s actual matching regular placements/units separately from all other rates; missing matches explicit even with no price rows, exact menu section preserved. Ordinary search unchanged. RED2→GREEN2; final31/31 each NY/UTC.

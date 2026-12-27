@@ -26,6 +26,8 @@
 
 **Verified revision 1018:** 1,890 tests per zone, 290 exact public paths. Live update retains all 25 originals; direct ABV comparison and precise single-number evidence. Zero-match answer 472→437px on doubled-text phone simulation. [PR273](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/273).
 
+**Candidate 1028:** Recognize a budget after one or two exact dish names as well as before them.
+
 **Candidate 1027:** Comparison price rows identify which drinks match the active library budget without conflating other rates.
 
 **Candidate 1026:** Exact regular-price question retains its ranking caveat in the comparison, including honest missing-price rows.
