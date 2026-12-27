@@ -1,6 +1,8 @@
 # Voodoo Drink Library II · verified recovery handoff
 
-## Resume immediately — verified revision 1051 (exact archives through 813, 899, 916, 929, 939, 947, 954, 959, 965, 971, 976, 981, 987, 992, 999, 1006, 1012, 1018, 1024, 1030, 1035, 1041, 1046 and 1051)
+Immutable archive manifests are indexed in [README](README.md).
+
+## Resume immediately — verified revision 1056 (exact archives through 813, 899, 916, 929, 939, 947, 954, 959, 965, 971, 976, 981, 987, 992, 999, 1006, 1012, 1018, 1024, 1030, 1035, 1041, 1046, 1051 and 1056)
 
 899 `5bd319828fd53d46ef3260225dbf658bd9587586`
 916 `a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0`
@@ -37,11 +39,35 @@
 
 1051 `5f438a3db58d35ce6b77b19ede317d481b60f29a`
 
-Verified live 1051 · [PR279](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/279) tree3965752723193d49a512de9f54455590325e2e67, merge ba8fa74c4b3097e1c60401d3065412e5820611de. [CI52117338134](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52117338134) 1980/1980 each NY22/UTC24 (local NY same),44 hashes, zero fail/cancel/skip/todo. [Pages52119260141](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52119260141) all3 success,326/326 paths. Chrome1046 spoken Stella price query0 results→1051 $7 each/Drafts; contracted ABV40, lower ABV40 vs45, higher price Bellini11/Aperol14 same Bubbles scope, exact source panel and settled return (first rapid close no-op, cause unproven). Gumbo lunch/dinner small/large rates, four Happy Hour oysters same route. Normal update close/reopen. Desktop only, no new cache counts or physical device/VoiceOver/disconnect. User report14:02UTC.
+1056 `628bc6c184f6218ba7ac88de4202bfff4dd27612`
 
-Earlier: [1051 archive](NEXT_SESSION_HISTORY_through-1051.md), [1046 archive](NEXT_SESSION_HISTORY_through-1046.md), [1041 archive](NEXT_SESSION_HISTORY_through-1041.md).
+Verified live1056 · [PR280](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/280) tree7f8d7469fca559ca15537da1134bf8c607253464, merge29f3ec600643a82fd6f502ae74d8ffce7d68c677. [CI52119321598](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52119321598) 1993/1993 NY22/UTC24 (local NY same),44 hashes zero fail/cancel/skip/todo. [Pages52120674983](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52120674983) all3 success,326/326 paths. Actual Chrome320×568/root32 ABV rectangular card542.4×263 unchanged, rank highlighted, zero overflow/undersize. Guide Drink jump229px from top vs old heading1701px; one tap heading focus top15.8. Rosemary syrup two source findings distinct, original0.75oz, no actual recipe/allergen claim; caution below first screen in858px card (1061 pending). Avocado optional bacon, Gumbo shellfish no exact mention not evidence of absence, shrimp listed. Normal close/reopen. Desktop simulation, no physical device/VoiceOver/disconnect or fresh cache count. User report14:13UTC.
+
+Earlier: [1056 archive](NEXT_SESSION_HISTORY_through-1056.md), [1051 archive](NEXT_SESSION_HISTORY_through-1051.md), [1046 archive](NEXT_SESSION_HISTORY_through-1046.md).
 
 ## Resume the current batch
+
+Verified live1061 · PR281 main 1306364ff8a79738aaf77f1c493d2d8dc10e61a9 tree7dd54d6139a9adc254f52f114e7a4fc166eaea1d. CI52121564171 2,001/2,001 per zone, local NY same; Pages52122866883 all3 success; 332/332 exact paths. Chrome desktop panel scroll116→0, reader3025px unchanged; close restored focus/query. At 320×568/root32 panel scroll0, reader12633, toolbar11–76, close21–65, center hit true, no measured issues/undersize; close works. Rosemary source warning displayed first, original 0.75oz and separate recorded absence unchanged. No physical phone/VoiceOver/disconnect. Report Dec27 14:31UTC.
+
+## Candidate 1066 — reciprocal ingredient source navigation.
+
+When both lists exist, one click directly moves between recorded ingredient notes and exact original ingredient field; opens only required disclosure and keeps wording, caution, route/storage. Absent with no counterpart, no control in training practice. RED1→GREEN2.
+
+## Candidate 1065 — recorded ingredient section shortcut.
+
+Existing profile section chooser offers direct recorded ingredients only when list exists; keeps route and source qualifications, no training disclosure opened. From original line, choose recorded list without hunting. RED2→GREEN2.
+
+## Candidate 1064 — restore exact component markers.
+
+Same-entry history/boot validates public exact query, returned drink and source mode; mark matching original/recorded lines, preserve closed disclosure and reading/focus state. Forged ID/mode/direct link no marker. RED2→GREEN2.
+
+## Candidate 1063 — mark exact component source lines.
+
+Explicit named component profile highlights exact recorded or original lines without altering wording; only unique training-only match receives line focus with original field scope. Multiple hits retain field focus, recorded group qualification retained, ordinary ingredient lookup unchanged. RED2→GREEN2.
+
+## Candidate 1062 — archive exact verified 1056.
+
+Five exact docs, current recovery.
 
 ## Candidate 1061 — component scope before findings.
 
@@ -63,25 +89,15 @@ Live1051 price source panel116/reader3025, toolbar top−83/close−70. Clip she
 
 Five exact published docs, current handoff.
 
-## Candidate 1056 — discoverable source-specific component outcomes.
+## Published 1052–1056
 
-Scope-specific emphasis, two examples, wording-only caution; filters/action unchanged. RED2→GREEN2.
+- Candidate 1056 — source-specific component outcomes/examples.
+- Candidate 1055 — separate drink component references.
+- Candidate 1054 — exact dish component wording.
+- Candidate 1053 — example-topic jump.
+- Candidate 1052 — rectangular answer card/outcome emphasis.
 
-## Candidate 1055 — separate drink component references.
-
-Separate drink notes/original lines, training-only opens original, conflicts/no absence/allergen clearance. RED3→GREEN3.
-
-## Candidate 1054 — exact recorded dish component check.
-
-Dish wording mention only, retain optional/date/scope; no absence/allergen clearance, exact filters/detail/menu wait. RED3→GREEN3.
-
-## Candidate 1053 — example-topic jump.
-
-Chrome1046 320×568/root32 guide4125px, Drink heading1701px; topic jump/focus, close summary, filters unchanged. RED3→GREEN3.
-
-## Candidate 1052 — rectangular direct-answer card and outcome emphasis.
-
-Chrome1046 narrow/root32 ABV542×263, pill crossed text; zero overflow/undersize. Rectangular12px, outcome emphasis, unchanged type/targets. RED2→GREEN2.
+[1056 recovery archive](NEXT_SESSION_HISTORY_through-1056.md).
 
 ## Published 1047–1051
 
@@ -352,48 +368,50 @@ Chrome1046 narrow/root32 ABV542×263, pill crossed text; zero overflow/undersize
 - Historical verified 813 (`b6d3ec124cc991adae1304fdae677902e1fe982b`) recorded 296 independent samples; its exact archive and all preceding archive links remain intact. The subsequent history through verified source 899 is preserved in the latest exact archive.
 - Continue practical service workflows and focused usability/reliability assessment; no redundant features or invented evidence. Check latest PR and both CI jobs, verify actual Pages bytes, and report only meaningful verified results.
 
-Exact historical snapshots: [Through 499](NEXT_SESSION_HISTORY_through-499.md) · [Through 635](NEXT_SESSION_HISTORY_through-635.md) · [Through 710](NEXT_SESSION_HISTORY_through-710.md) · [Through 813](NEXT_SESSION_HISTORY_through-813.md) · [Through 899](NEXT_SESSION_HISTORY_through-899.md). [Latest archive manifest](audits/docs-archive-through-899.json).
+Exact historical snapshots: [Through 499](NEXT_SESSION_HISTORY_through-499.md) · [Through 635](NEXT_SESSION_HISTORY_through-635.md) · [Through 710](NEXT_SESSION_HISTORY_through-710.md) · [Through 813](NEXT_SESSION_HISTORY_through-813.md) · [Through 899](NEXT_SESSION_HISTORY_through-899.md).
 
-[v916](NEXT_SESSION_HISTORY_through-916.md). [Archive manifest](audits/docs-archive-through-916.json).
+[v916](NEXT_SESSION_HISTORY_through-916.md).
 
-[v929](NEXT_SESSION_HISTORY_through-929.md). [Manifest](audits/docs-archive-through-929.json).
+[v929](NEXT_SESSION_HISTORY_through-929.md).
 
-[v939](NEXT_SESSION_HISTORY_through-939.md). [Manifest](audits/docs-archive-through-939.json).
+[v939](NEXT_SESSION_HISTORY_through-939.md).
 
-[v947](NEXT_SESSION_HISTORY_through-947.md). [Manifest](audits/docs-archive-through-947.json).
+[v947](NEXT_SESSION_HISTORY_through-947.md).
 
-[v954](NEXT_SESSION_HISTORY_through-954.md). [Manifest](audits/docs-archive-through-954.json).
+[v954](NEXT_SESSION_HISTORY_through-954.md).
 
-[v959](NEXT_SESSION_HISTORY_through-959.md). [Manifest](audits/docs-archive-through-959.json).
+[v959](NEXT_SESSION_HISTORY_through-959.md).
 
-[v965](NEXT_SESSION_HISTORY_through-965.md). [Manifest](audits/docs-archive-through-965.json).
+[v965](NEXT_SESSION_HISTORY_through-965.md).
 
-[v971](NEXT_SESSION_HISTORY_through-971.md). [Manifest](audits/docs-archive-through-971.json).
+[v971](NEXT_SESSION_HISTORY_through-971.md).
 
-[v976](NEXT_SESSION_HISTORY_through-976.md). [Manifest](audits/docs-archive-through-976.json).
+[v976](NEXT_SESSION_HISTORY_through-976.md).
 
-[v981](NEXT_SESSION_HISTORY_through-981.md). [Manifest](audits/docs-archive-through-981.json).
+[v981](NEXT_SESSION_HISTORY_through-981.md).
 
-[v987](NEXT_SESSION_HISTORY_through-987.md). [Manifest](audits/docs-archive-through-987.json).
+[v987](NEXT_SESSION_HISTORY_through-987.md).
 
-[v992](NEXT_SESSION_HISTORY_through-992.md). [Manifest](audits/docs-archive-through-992.json).
+[v992](NEXT_SESSION_HISTORY_through-992.md).
 
-[v999](NEXT_SESSION_HISTORY_through-999.md). [Manifest](audits/docs-archive-through-999.json).
+[v999](NEXT_SESSION_HISTORY_through-999.md).
 
-[v1006](NEXT_SESSION_HISTORY_through-1006.md). [Manifest](audits/docs-archive-through-1006.json).
+[v1006](NEXT_SESSION_HISTORY_through-1006.md).
 
-[v1012](NEXT_SESSION_HISTORY_through-1012.md). [Manifest](audits/docs-archive-through-1012.json).
+[v1012](NEXT_SESSION_HISTORY_through-1012.md).
 
-[v1018](NEXT_SESSION_HISTORY_through-1018.md). [Manifest](audits/docs-archive-through-1018.json).
+[v1018](NEXT_SESSION_HISTORY_through-1018.md).
 
-[v1024](NEXT_SESSION_HISTORY_through-1024.md). [Manifest](audits/docs-archive-through-1024.json).
+[v1024](NEXT_SESSION_HISTORY_through-1024.md).
 
-[v1030](NEXT_SESSION_HISTORY_through-1030.md). [Manifest](audits/docs-archive-through-1030.json).
+[v1030](NEXT_SESSION_HISTORY_through-1030.md).
 
-[v1035](NEXT_SESSION_HISTORY_through-1035.md). [Manifest](audits/docs-archive-through-1035.json).
+[v1035](NEXT_SESSION_HISTORY_through-1035.md).
 
-[Archive 1041](NEXT_SESSION_HISTORY_through-1041.md). [Manifest](audits/docs-archive-through-1041.json).
+[Archive 1041](NEXT_SESSION_HISTORY_through-1041.md).
 
-[Archive 1046](NEXT_SESSION_HISTORY_through-1046.md). [Manifest](audits/docs-archive-through-1046.json).
+[Archive 1046](NEXT_SESSION_HISTORY_through-1046.md).
 
 [Archive 1051](NEXT_SESSION_HISTORY_through-1051.md). [Manifest](audits/docs-archive-through-1051.json).
+
+[Archive 1056](NEXT_SESSION_HISTORY_through-1056.md). [Manifest](audits/docs-archive-through-1056.json).
