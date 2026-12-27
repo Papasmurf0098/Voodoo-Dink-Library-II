@@ -2,6 +2,7 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
+| 882 candidate | Exact producer Blanco Original 700 mL image visibly 46% ABV, unlike recorded40/80. 121→122 label checks,185→184 numeric eligible;183 matched, one recorded-only. No alternate proof inferred. RED2→GREEN2; affected15/15 both zones, archive checks included. |
 | 881 candidate | Four named explicit ABV sources. 179→183/185 matching,2 recorded-only. Eight source-matched Beer profiles rather than seven; exact current and historical synthetic roster counts retained. RED2→GREEN2; broad101/102 each zone found stale synthetic Beer count; corrected9, repaired3/3 UTC and 5/5 NY including archive. Draft876 CI 1,528/1,529 UTC, one archive handoff order assertion, NY cancelled; corrected verified lead ordering. |
 | 880 candidate | Two conflicting reviewed samples retain explicit source scope; 119→121 label checks; 187→185 eligible; 179 matching,6 recorded-only. Ichiro alternate proof absent; Pepper PXI both fields distinct. RED3→GREEN3; original broad suite136/137 each zone found stale expected reference/Whiskey counts; corrected exact 33/64 counts, repaired2/2 both zones; archive recovery2/2 UTC. |
 | 879 candidate | Nine named exact review strength references. 170→179/187 matched, eight recorded-only. Proof-only vs ABV-only vs both preserved, exact Rock Hill Farms/Jim Beam comparison. RED2→GREEN2; broad83/83 each zone. |

@@ -1102,3 +1102,8 @@ All four pages opened and their named ABV fields explicitly checked. No current 
 - [New Belgium Voodoo Ranger Juicy Haze exact brewer product page](https://www.newbelgium.com/beer/voodoo-ranger-juicy-haze-ipa): Named Juicy Haze brewer page explicitly lists 7.5% ABV, not original IPA, Juice Force or a generic hazy IPA. No proof is recorded. Product listing, not a verified venue package, serving or stock.
 
 Herradura Blanco and Singin in Havana retain recorded-only status: no Silver substitution, no assumption that a differently named brewery product confirms the venue entry.
+
+
+## Cycle 882 — exact Herradura Blanco producer bottle label, 2026-12-27
+
+Opened [named official Blanco page](https://www.herradura.com/blog/product/blanco/) and visually inspected its [exact 700 mL Blanco Original bottle photograph](https://www.herradura.com/wp-content/uploads/2024/08/Product-Blanco.png): **46% Alc. Vol.** is visible on the lower front label. This is not Silver or a generic brand-page footer, and proof is not explicitly visible. Recorded 40% / 80 proof remains unchanged, but the product enters Label checks and numeric recall excludes the ambiguous reference. No venue bottle, market, serving size, or proof is inferred.

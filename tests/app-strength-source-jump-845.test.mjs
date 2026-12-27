@@ -7,7 +7,7 @@ test('direct and previously reviewed numeric matches open exact strength evidenc
  }
 });
 test('no matching source shortcut on menu conflicts, unresolved label, or recorded-only numeric refs',async()=>{
- for(const id of ['stella','singin-in-havana','herradura-blanco','bookers-bourbon']){
+ for(const id of ['stella','singin-in-havana','bookers-bourbon']){
  const ui=await mount('?drink='+id);try{await until(()=>ui.$('#profileLayer').getAttribute('aria-hidden')==='false');assert.equal(ui.$(jump),null,id);assert.ok(ui.$('#latestEvidence'));}finally{ui.close();}
  }
 });

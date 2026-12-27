@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 882:** Herradura’s actual pictured Blanco Original 700 mL producer label explicitly shows 46% ABV, unlike the recorded 40% / 80 proof. It now goes to Label checks and is excluded from numeric recall; no proof is inferred for the photographed bottle. 183/184 eligible cards have matching numeric support, with only Singin in Havana remaining recorded-only.
+
 **Candidate 881:** Exact named ABV fields from the Juicy Haze brewer page and three independent product reviews extend support for Cruzan Black Strap, Siete Leguas Blanco and Tapatio Reposado. 183/185 eligible reference cards now have matching numeric support. No beer proof invented; Herradura Blanco and Singin in Havana remain separate pending exact evidence.
 
 **Candidate 880:** Two conflicting reviewed samples now remain plainly distinct from the recorded product strength. Ichiro’s 2018 reference states 46.5% ABV (no proof explicitly stated); James E. Pepper PXI states 46% / 92 proof. Both enter label checks, leave numeric recall, and preserve the original recorded numbers and exact review links. No venue assertion.
