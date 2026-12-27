@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1001;
+const APP_REVISION = 1002;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -2759,7 +2759,7 @@ function renderLibrary() {
 
   const tastingSearchNote=document.querySelector('#tastingSearchNote');
   tastingSearchNote.hidden=!state.tastingOnly;
-  const tastingScopeCopy=additionalTastingSelected()?'Separate review word matches. Body, bodied and weight are equivalent when explicitly stated; size phrases match recorded body ranges, not finish length. Not verified venue taste or ingredients.':(isQuotedWordQuery(state.query)?'Exact words in primary recorded tasting stages (quoted search). Remove quotes for word-start search. Omits negative clauses and unresolved identities; not verified venue taste or ingredients.':'Word beginnings in primary tasting stages, or choose Additional references for separate review notes. Omits negative clauses and unresolved identities; not verified venue taste or ingredients.');
+  const tastingScopeCopy=additionalTastingSelected()?(isQuotedWordQuery(state.query)?'Exact words in separate review notes (quoted search). Remove quotes for word-start and body-range matching. Not verified venue taste or ingredients.':'Separate review word matches. Body, bodied and weight are equivalent when explicitly stated; size phrases match recorded body ranges, not finish length. Not verified venue taste or ingredients.'):(isQuotedWordQuery(state.query)?'Exact words in primary recorded tasting stages (quoted search). Remove quotes for word-start search. Omits negative clauses and unresolved identities; not verified venue taste or ingredients.':'Word beginnings in primary tasting stages, or choose Additional references for separate review notes. Omits negative clauses and unresolved identities; not verified venue taste or ingredients.');
   if(tastingSearchNote.textContent!==tastingScopeCopy)tastingSearchNote.textContent=tastingScopeCopy;
   document.querySelector('#tastingStageControl').hidden=!state.tastingOnly;
   const tastingSelect=document.querySelector('#tastingStageSelect');
@@ -3274,7 +3274,7 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
   if(priceNote.innerHTML!==noteMarkup){if(priceNote.contains(document.activeElement))elements.resultCount.focus({preventScroll:true});priceNote.innerHTML=noteMarkup;}
   priceNote.hidden=!exactPrice||Boolean(studyRound);
   const regularPriceScan=renderRegularPriceScan(results,visible);
-  const searchContext = JSON.stringify([state.trainingOnly,state.trainingField,state.ingredientsOnly,state.tastingOnly,state.tastingStage,normalizeText(state.query),(state.ingredientsOnly||state.trainingOnly&&state.trainingField==='ingredients'||state.tastingOnly&&!additionalTastingSelected())&&isQuotedWordQuery(state.query),state.flavor,exactStrength,exactPrice,state.menuSection,regularPriceScan,state.strengthScope==='label-check-needed',numericStrengthEvidenceActive()]);
+  const searchContext = JSON.stringify([state.trainingOnly,state.trainingField,state.ingredientsOnly,state.tastingOnly,state.tastingStage,normalizeText(state.query),(state.ingredientsOnly||state.trainingOnly&&state.trainingField==='ingredients'||state.tastingOnly)&&isQuotedWordQuery(state.query),state.flavor,exactStrength,exactPrice,state.menuSection,regularPriceScan,state.strengthScope==='label-check-needed',numericStrengthEvidenceActive()]);
   const reference=results.length?'':sourceOnlyReferenceLabel();
   elements.resultCount.dataset.sourceOnlyReference=String(Boolean(reference));
   elements.resultCount.textContent = reference||`${results.length} ${results.length === 1 ? 'profile' : 'profiles'}`;renderPartialFoodProgramRecovery(results.length);

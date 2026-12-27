@@ -685,14 +685,14 @@ function hasReviewBodySize(entry,stage,sizes){
 }
 export function tastingMatchLines(entry,query,stage='') {
   const terms=tokenize(query);
-  const additional=isAdditionalTastingScope(stage),exact=!additional&&isQuotedWordQuery(query);
+  const additional=isAdditionalTastingScope(stage),exact=isQuotedWordQuery(query);
   const rows=additional?entry._additionalTastingRows||[]:entry._tastingRows||[];
   const reviewFields=ADDITIONAL_STAGE_FIELDS[stage];
-  const sizes=additional?bodySizeQuery(terms):[];
+  const sizes=additional&&!exact?bodySizeQuery(terms):[];
   if(sizes.length&&!hasReviewBodySize(entry,stage,sizes))return [];
   const otherTerms=sizes.length?terms.filter(term=>!['body','bodied','weight','to',...sizes].includes(term)):terms;
   return rows.filter(row=>(additional?(!reviewFields||reviewFields.includes(row.field)):!TASTING_STAGES.includes(stage)||row.field===stage)&&
-    (sizes.length?(sizes.every(size=>row.bodySizes?.includes(size))||otherTerms.some(term=>row.tokens.some(token=>token.startsWith(term)))):(!terms.length||terms.some(term=>row.tokens.some(token=>exact?token===term:token.startsWith(term))))))
+    (sizes.length?(sizes.every(size=>row.bodySizes?.includes(size))||otherTerms.some(term=>row.tokens.some(token=>token.startsWith(term)))):(!terms.length||terms.some(term=>(exact?(row.literalTokens||row.tokens):row.tokens).some(token=>exact?token===term:token.startsWith(term))))))
     .map(({field,line})=>({field,line}));
 }
 
@@ -797,7 +797,7 @@ export function enrichEntry(entry, index = 0) {
     const bodyWords=['body','bodied','weight'];
     const weightyMouthfeel=affirmativeTastingClauses(row.line).some(line=>/\bweighty mouthfeel\b/.test(normalizeText(line)));
     return row.field==='Texture / palate'&&(row.tokens.some(token=>bodyWords.includes(token))||weightyMouthfeel)
-      ? {...row,tokens:[...new Set([...row.tokens,...bodyWords])],bodySizes:[...new Set(affirmativeTastingClauses(row.line).flatMap(bodySizePhrases))]} : row;
+      ? {...row,literalTokens:row.tokens,tokens:[...new Set([...row.tokens,...bodyWords])],bodySizes:[...new Set(affirmativeTastingClauses(row.line).flatMap(bodySizePhrases))]} : row;
   });
   return {
     ...entry,
@@ -811,6 +811,7 @@ export function enrichEntry(entry, index = 0) {
     _additionalTastingRows:additionalRows,
     _tastingTokens:tastingRows.flatMap(row=>row.tokens),
     _tastingStageTokens:{...Object.fromEntries(TASTING_STAGES.map(stage=>[stage,tastingRows.filter(row=>row.field===stage).flatMap(row=>row.tokens)])),[ADDITIONAL_TASTING_SCOPE]:additionalRows.flatMap(row=>row.tokens),...Object.fromEntries(Object.entries(ADDITIONAL_STAGE_FIELDS).map(([scope,fields])=>[scope,additionalRows.filter(row=>fields.includes(row.field)).flatMap(row=>row.tokens)]))},
+    _tastingLiteralReviewTokens:{[ADDITIONAL_TASTING_SCOPE]:additionalRows.flatMap(row=>row.literalTokens||row.tokens),...Object.fromEntries(Object.entries(ADDITIONAL_STAGE_FIELDS).map(([scope,fields])=>[scope,additionalRows.filter(row=>fields.includes(row.field)).flatMap(row=>row.literalTokens||row.tokens)]))},
     _trainingSearch: trainingSearch,
     _trainingLines: trainingLines,
     _trainingFieldTokens: trainingFieldTokens,
@@ -1631,16 +1632,16 @@ export function isQuotedWordQuery(query){return /^"[^"]+"$/.test(String(query||'
 export function filterCatalog(entries, state, {navigationCounts=null,members=null} = {}) {
   const terms = tokenize(state.query);
   const ingredients = !state.trainingOnly && state.ingredientsOnly;
-  const exactIngredientWords=isQuotedWordQuery(state.query);
-  const ingredientWordMatches=(token,term)=>exactIngredientWords?token===term:token.startsWith(term);
+  const exactWords=isQuotedWordQuery(state.query);
+  const ingredientWordMatches=(token,term)=>exactWords?token===term:token.startsWith(term);
   const tasting = !state.trainingOnly && !ingredients && state.tastingOnly;
   const stage = tasting&&TASTING_SEARCH_SCOPES.includes(state.tastingStage)?state.tastingStage:'';
   const countStages=tasting&&navigationCounts?.tastingStages;
   const exactStrength=!state.trainingOnly&&!ingredients&&!tasting?parseReferenceStrengthQuery(state.query):null;
   const exactPrice=!state.trainingOnly&&!ingredients&&!tasting?parseRegularDrinkPriceQuery(state.query):null;
-  const matchesWords=(tokens,scope='')=>Boolean(tokens?.length)&&terms.every(term=>tokens.some(token=>tasting&&exactIngredientWords&&!isAdditionalTastingScope(scope)?token===term:token.startsWith(term)));
-  const sizes=bodySizeQuery(terms);
-  const matchesStage=(entry,stage)=>matchesWords(stage?entry._tastingStageTokens?.[stage]:entry._tastingTokens,stage)&&hasReviewBodySize(entry,stage,sizes);
+  const matchesWords=tokens=>Boolean(tokens?.length)&&terms.every(term=>tokens.some(token=>exactWords?token===term:token.startsWith(term)));
+  const sizes=exactWords?[]:bodySizeQuery(terms);
+  const matchesStage=(entry,stage)=>matchesWords(stage?(exactWords&&isAdditionalTastingScope(stage)?entry._tastingLiteralReviewTokens?.[stage]||entry._tastingStageTokens?.[stage]:entry._tastingStageTokens?.[stage]):entry._tastingTokens)&&hasReviewBodySize(entry,stage,sizes);
   if(navigationCounts){navigationCounts.additionalReferenceCount=0;navigationCounts.trainingReferenceCount=0;}
   const field = state.trainingOnly && Object.hasOwn(TRAINING_FIELDS,state.trainingField) ? state.trainingField : '';
   const add = (map,key) => map.set(key,(map.get(key)||0)+1);

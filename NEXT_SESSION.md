@@ -23,6 +23,10 @@ Earlier verification: [992 archive](NEXT_SESSION_HISTORY_through-992.md), [987 a
 
 ## Resume the current batch
 
+## Candidate 1002 — quote consistency across independent tasting stages.
+
+Separate literal affirmative source tokens from body/bodied/weight aliases; quoted search exact across primary/additional stages, unquoted body-range equivalence unchanged. Independent Whiskey palate pine 4→1, no pineapple matches; full weight no longer inherits quoted full body. Prospective counts match resulting corpus. RED2 across stages/aliases→GREEN3;90/90 both.
+
 ## Candidate 1001 — in-app exact tasting question return and discoverability.
 
 Canonical prior query, words, family/category/stage and all filters checked; Back restores exact question/focus, changing stage invalidates, pending optional food marker revalidated, no history entry means hidden. Example submits only question. RED3→GREEN4;17/17 both zones.
