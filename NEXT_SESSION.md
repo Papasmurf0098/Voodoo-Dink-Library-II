@@ -47,6 +47,10 @@ Earlier: [1056 archive](NEXT_SESSION_HISTORY_through-1056.md), [1051 archive](NE
 
 ## Resume the current batch
 
+## Candidate 1065 — recorded ingredient section shortcut.
+
+Existing profile section chooser offers direct recorded ingredients only when list exists; keeps route and source qualifications, no training disclosure opened. From original line, choose recorded list without hunting. RED2→GREEN2.
+
 ## Candidate 1064 — restore exact component markers.
 
 Same-entry history/boot validates public exact query, returned drink and source mode; mark matching original/recorded lines, preserve closed disclosure and reading/focus state. Forged ID/mode/direct link no marker. RED2→GREEN2.
