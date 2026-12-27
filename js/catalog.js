@@ -1,6 +1,6 @@
 import './data-schema.js';
 import { getBuildSheet } from './build-sheets.js';
-import { getIndependentTastingReference } from './provenance.js';
+import { getIndependentTastingReference, getProductStrengthReference, partitionSources } from './provenance.js';
 
 // Exact named cocktail placements on the retrieved venue menu. The brunch
 // entries combine its Brunch Cocktails, Bottomless and Bubbles subsections;
@@ -263,6 +263,7 @@ export const REFERENCE_ABV_RANGES=Object.freeze({
 });
 export const STRENGTH_SCOPES = Object.freeze({
   reference: 'Numeric product reference',
+  'reference-source-matched':'Matching numeric source',
   'menu-nonalcoholic': 'Menu-designated non-alcoholic',
   unconfirmed: 'Strength not established',
   'menu-strength-conflict':'Menu / product ABV differs',
@@ -308,6 +309,43 @@ export function needsLabelCheck(entry){
     !/flight/i.test(entry.category||'')&&(strengthScope(entry.strength)==='unconfirmed'||recordedStrengthConflict(entry)||
     /unresolved|conditional/i.test(entry.research?.flavorCheck?.status||'')));
 }
+// One source/eligibility contract for browse filters, facet counts and recall.
+const studyEvidenceCache = new WeakMap();
+function validResearchUrl(value){try {return ['https:','http:'].includes(new URL(value).protocol);}catch{return false;}}
+export function studyEvidence(entry) {
+  if (studyEvidenceCache.has(entry)) return studyEvidenceCache.get(entry);
+  const { current, unmatched } = partitionSources(entry.research);
+  if (unmatched.length) { studyEvidenceCache.set(entry, []); return []; }
+  const unique = new Map();
+  for (const source of current) if (source.accessStatus === 'retrieved' && validResearchUrl(source.url) && !unique.has(source.url)) unique.set(source.url, source);
+  const evidence = [...unique.values()];
+  studyEvidenceCache.set(entry, evidence);
+  return evidence;
+}
+const referenceStrengthEvidenceCache=new WeakMap();
+export function referenceStrengthEvidence(entry){
+  if(referenceStrengthEvidenceCache.has(entry))return referenceStrengthEvidenceCache.get(entry);
+  const matching=[];let conflicting=false;
+  for(const source of studyEvidence(entry)){
+    if(/venue|menu/i.test(source.type||''))continue;
+    const support=source.supports||'', abv=[...support.matchAll(/(\d+(?:\.\d+)?)\s*%\s*(?:ABV|reference(?: strength)?|product|award sample|blend|straight bourbon)\b/gi)].map(m=>Number(m[1]));
+    const proof=[...support.matchAll(/(\d+(?:\.\d+)?)\s*-?\s*proof\b/gi)].map(m=>Number(m[1]));
+    if(!abv.length&&!proof.length)continue;
+    const differs=abv.some(n=>n!==entry.strength.abv)||proof.some(n=>Math.abs(n/2-entry.strength.abv)>1e-9||Number.isFinite(entry.strength.proof)&&n!==entry.strength.proof);
+    if(differs)conflicting=true;else matching.push(source);
+  }
+  const separate=getProductStrengthReference(entry);if(separate&&!matching.some(source=>source.url===separate.url))matching.unshift(separate);
+  const evidence={matching,conflicting};referenceStrengthEvidenceCache.set(entry,evidence);return evidence;
+}
+export function referenceStrengthStudyEligible(entry){
+  return Boolean(entry&&!entry.duplicateOf&&entry.menu?.status==='listed'&&strengthScope(entry.strength)==='reference'&&
+    !needsLabelCheck(entry)&&!recordedStrengthConflict(entry)&&['High','Medium'].includes(entry.research?.confidence)&&studyEvidence(entry).length&&
+    !referenceStrengthEvidence(entry).conflicting);
+}
+export function sourceMatchedStrength(entry){
+  return referenceStrengthStudyEligible(entry)&&referenceStrengthEvidence(entry).matching.length>0;
+}
+
 // Bands use only numeric product-reference evidence, not the numeric
 // zero of a menu designation or a recipe/vintage/label-dependent estimate.
 export function strengthRange(strength) {
@@ -1349,7 +1387,8 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
     if(!sectionMatches&&(!navigationCounts?.menuSections||!familyMatches||!categoryMatches||!dishMatches))return false;
     const strengthConflict=Boolean((state.strengthScope==='menu-strength-conflict'||navigationCounts?.strengths)&&recordedStrengthConflict(entry));
     const labelCheck=Boolean((state.strengthScope==='label-check-needed'||navigationCounts?.strengths)&&needsLabelCheck(entry));
-    const strengthMatches=state.strengthScope==='menu-strength-conflict'?strengthConflict:state.strengthScope==='label-check-needed'?labelCheck:matchesStrengthScope(entry.strength,state.strengthScope);
+    const sourceMatched=Boolean((state.strengthScope==='reference-source-matched'||navigationCounts?.strengths)&&sourceMatchedStrength(entry));
+    const strengthMatches=state.strengthScope==='reference-source-matched'?sourceMatched:state.strengthScope==='menu-strength-conflict'?strengthConflict:state.strengthScope==='label-check-needed'?labelCheck:matchesStrengthScope(entry.strength,state.strengthScope);
     // Strength options predict the active selection ignoring just strength.
     // Ineligible strength still cannot enter dish or tasting-stage counts.
     if(!strengthMatches&&(!navigationCounts?.strengths||!familyMatches||!categoryMatches||!dishMatches))return false;
@@ -1400,6 +1439,7 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
       add(navigationCounts.strengths,strengthScope(entry.strength));
       if(strengthConflict)add(navigationCounts.strengths,'menu-strength-conflict');
       if(labelCheck)add(navigationCounts.strengths,'label-check-needed');
+      if(sourceMatched)add(navigationCounts.strengths,'reference-source-matched');
       const range=strengthRange(entry.strength);
       if(range)add(navigationCounts.strengths,range);
     }
