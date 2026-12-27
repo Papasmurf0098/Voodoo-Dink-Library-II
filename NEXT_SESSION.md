@@ -2,7 +2,7 @@
 
 Immutable archive manifests are indexed in [README](README.md).
 
-## Resume immediately — verified revision 1071 (exact archives from 813)
+## Resume immediately — verified revision 1076 (exact archives from 813)
 899 `5bd319828fd53d46ef3260225dbf658bd9587586`
 916 `a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0`
 929 `6e756cbd97764b0c09c44cf71f44eeaba70b6e84`
@@ -30,6 +30,7 @@ Immutable archive manifests are indexed in [README](README.md).
 1061 `1306364ff8a79738aaf77f1c493d2d8dc10e61a9`
 1066 `78dc266af7c8d7a64218a1a570885abaea863841`
 1071 `5e701ddd013f4166679ae4147bf8a2784057725c`
+1076 `88d2c4029337a8268ab63a1d71fb66bf418eeeab`
 
 Verified 1056: 1,993 per zone, 326 paths; [full recovery](NEXT_SESSION_HISTORY_through-1056.md).
 
@@ -42,6 +43,12 @@ Verified 1061: 2,001 per zone, 332 paths; [full recovery](NEXT_SESSION_HISTORY_t
 Verified 1066: 2,011 tests per zone, 338 paths; [full recovery](NEXT_SESSION_HISTORY_through-1066.md).
 
 Verified 1071 · PR283 main5e701ddd013f4166679ae4147bf8a2784057725c tree8b5801c440da437645437e306e5e0eb0f4fc514f. CI52125440324 exact merge924f27ce7c82e5d959d10d8e826e3dc3b6c562be 2020/2020 each zone,44 hashes, local NY same. Pages52127360873 all3 success,344/344 paths. Chrome Gumbo wording focused/marked without selecting dish; spoken difference opens heading; separate tasting source focus; original exact pages23/13 and Bellini no original explicit. Narrow320/root32: tasting answer717.9×263, direct heading136–236, warning ends560, names569 below fold; toolbar hit true and no measured width/target issue. Candidates1080/1081 remeasure after later release. No actual phone/VoiceOver/installed disconnect. User report15:09UTC.
+
+Verified 1076 · PR284 main88d2c4029337a8268ab63a1d71fb66bf418eeeab treee8a3b3f2cfe6c03b6fedba1ec01e47dc3fdf11ba. CI52127423398 2031/2031 in both zones, 44 hashes; local NY same. Pages52129392040 all3 success,350 exact paths. Chrome immediate close/reload stays closed, mark retained; narrow 320/root32 adjacent recorded return302–448 in reader136–567 (old−458 to−312), outer0, no measured overflow/short target. Exact named gap and recorded comparison verified. [Full recovery](NEXT_SESSION_HISTORY_through-1076.md).
+
+## Candidate 1087 — immutable verified 1076 archive.
+
+Five exact source documents, manifest, verified QA and active recovery compaction.
 
 ## Candidate 1086 — shared exact regular price placement.
 
@@ -85,23 +92,23 @@ Ask Compare pairings for X and Y with a full listed dish; unique pair/dish only,
 
 ## Candidate 1076 — archive exact verified 1066.
 
-Five byte-identical docs with source manifest and regression checks; current handoff updated.
+[Exact verified history](NEXT_SESSION_HISTORY_through-1076.md).
 
 ## Candidate 1075 — put recorded-return beside exact marked original line.
 
-Actual live1066 320×568/root32 reader136–567, exact rosemary line136.8–290.4, recorded return top−458/bottom−312 (far above screen). Move existing control after unique matched line between source-list segments; no altered source LI text/order/count, no duplicate control, ordinary list unchanged, restored same-entry marker uses same layout. RED1→GREEN2. Actual layout reverify.
+[Exact verified history](NEXT_SESSION_HISTORY_through-1076.md).
 
 ## Candidate 1074 — checkpoint original disclosure before reload.
 
-Actual verified1066 Chrome immediate click-close/reload once reopened the training disclosure; settled closure/reload correctly stayed closed and retained exact marker. Root cause queued toggle plus stale 400ms snapshot. Two exact, visible original-source summary click activations checkpoint synchronously (native keyboard-generated click remains supported); other content/interactive descendants native. Reciprocal source jump checkpoints immediately. RED2→GREEN2 at exact prior tree; actual rapid reload to reverify after release.
+[Exact verified history](NEXT_SESSION_HISTORY_through-1076.md).
 
 ## Candidate 1073 — explicit separate recorded ingredient comparison.
 
-Exact named pair displays recipe scope before preview, direct named recorded lists with source qualification/no allergen clearance; missing list is explicit evidence gap, never an inferred ingredient or original recipe. Existing original build remains closed. RED2→GREEN3.
+[Exact verified history](NEXT_SESSION_HISTORY_through-1076.md).
 
 ## Candidate 1072 — missing original build navigation.
 
-Keep exact evidence gap visible after opening named compare. If exactly one original exists, one tap opens its own ingredient source (left in place / right nested Back exact action), not a fabricated pair. Two missing no action; ordinary comparison unaffected. RED2→GREEN5 including prior revised landing assertion (retains all original absence checks).
+[Exact verified history](NEXT_SESSION_HISTORY_through-1076.md).
 
 ## Candidate 1071 — explicit original build comparison.
 
