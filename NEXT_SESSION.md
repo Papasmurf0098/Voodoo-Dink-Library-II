@@ -198,3 +198,7 @@ Exact producer/distillery evidence: five proof-only (Wild Turkey Rare Breed116.8
 ## Candidate 856 — conditional numeric reference access without weakening label checks
 
 Twelve existing label-check numeric records have retrieved nonconflicting numeric reference evidence, but had no direct strength jump or comparison link. Added shared conditional source path and explicit label-check cue with exact source scope; profile jump/return, comparison link, count guard (131/188 unchanged), numeric-only catalog and candidate lookup, ordinary name clear, conflicting/unresolved remain no link. RED3→GREEN7, four new targeted pass, broad82 initially one stale Baker cue assertion corrected with additional FEW label-only negative, recheck82/82 each NY/UTC. Worker00a954dcfa281d2622560d97/44; no new data, strength, recipe or source claim. Parent final855 PR246 draft 3e99d93ccbf4c69ff77b3dab8ce71a5f8b55e01b tree9fcb0d87a208e54fdfd5c8bfb34f857b9ac978d8.
+
+## Candidate 857 — five named Scotch strengths
+
+Current US producer evidence Glenlivet12/14 Cognac/18 each40, Compass Box Peat Monster46, Diageo US Lagavulin16 43 (all ABV-only). 136/188 match,52 recorded-only. RED2→GREEN2, broad84/84 both timezones. Worker25693b635ae00c587b010d73/44. Parent856 remote b34d5d0a116fa76fc030e6f80d51f643f99ad435 treec7e135f8fc03ed9c7672131dab022f22b30642be; final82/82 both zones. Canonical data unchanged.

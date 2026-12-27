@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 857:** Five named Scotch ABV references: current US Glenlivet 12, 14 Cognac Cask, 18; Compass Box The Peat Monster; and Diageo US Lagavulin 16. 131→136/188 matching sources, proof remains recorded. Exact age/cask and release distinctions preserved.
+
 **Candidate 856:** A check-required bottle can still have useful numeric reference evidence. Twelve existing nonconflicting recorded references now show the exact conditional source in a strength-focused profile jump and comparison, without changing label-check status, study eligibility, or numeric matching counts. Explicit numeric catalog or comparison lookup shows the cue; ordinary browsing stays uncluttered.
 
 **Candidate 855:** Nine named bourbon product strength references including Wild Turkey Rare Breed, two Russell’s Reserve expressions, Four Roses Small Batch, Michter’s US★1, Rabbit Hole Cavehill, Old Forester 1870, Garrison Brothers Small Batch, and Yellowstone Select. 123→131/188; five proof-only and four explicit both fields. No venue strength or recipe changes.

@@ -976,3 +976,15 @@ Matching source roster113→123/188;65 recorded-only. Cointreau direct product p
 Five proof-only, four explicit proof and ABV. Matching roster123→131/188;57 recorded-only. Angel’s Envy pages did not expose the advertised numeric text in retrieved page content; HoneyDew exact numeric statement was not reliably exposed. Left both unchanged. No new actual venue or serving verification.
 
 Russell’s single-barrel product reference is documented but excluded from source-matched recall under the existing label-check guard; other eight add eligible matches.
+
+### Revision 857 — five named Scotch strengths (retrieved 2026-12-27)
+
+| Catalog identity | Exact retrieved producer source | Scope |
+|---|---|---|
+| Glenlivet 12 Year | [US double-oak named product](https://www.theglenlivet.com/en-us/whisky/12-year-old/) — 40% ABV | Not rum cask travel exclusive or another age. |
+| Glenlivet 14 Cognac Cask | [US 14 Year Old named product](https://www.theglenlivet.com/en-us/whisky/14-year-old-single-malt-scotch/) — 40% ABV | Product explicitly describes partial ex-cognac finish; distinct from separately named Cask Master's release. |
+| Glenlivet 18 | [US 18 Year Old named product](https://www.theglenlivet.com/en-us/whisky/18-year-old-single-malt-scotch/) — 40% ABV | Current US described bottling, not older or other-market strengths. |
+| Compass Box Peat Monster | [US core blend named product](https://www.compassboxwhisky.com/en-us/products/the-peat-monster) — 46% ABV | Exact named blend, not special edition. |
+| Lagavulin 16 | [Diageo US 750 mL named product](https://www.malts.com/en-us/products/lagavulin-16-year-old-single-malt-scotch-whisky-750ml) — 43% Alc/Vol | US named 16 Year Old only, not 8 or Distillers Edition. |
+
+All ABV only; proof remains recorded. 131→136/188 matches,52 recorded-only. Pages for Chivas, Auchentoshan, Oban, Laphroaig and Monkey Shoulder did not provide reliable exact matching numeric declarations in the retrieved text; no change. A related-product card on Spot's official page stated an inconsistent 40% for Yellow Spot, so no new strength evidence or change without a more definitive exact source. Tullamore shop snippet not independently retrievable, left unchanged. No venue strength claims.

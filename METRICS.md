@@ -2,6 +2,7 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
+| 857 candidate | Five exact named Scotch ABV-only references,131→136/188 matched;52 recorded-only. Glenlivet 12/14 same numeric comparison preserves distinct source links and proof remains recorded; final84/84 both timezones. |
 | 856 candidate | Twelve nonconflicting label-check numeric references now surface a conditional reference link and direct profile jump, without adding any study card or source-matched count. Exact numeric lookup and ordinary-name clearing tested; source matched remains131/188. Final82/82 both zones. |
 | 855 candidate | Nine independently named bourbon references (five proof-only, four both fields);123→131/188 source matched,57 recorded-only. Same proof Four Roses/Russell comparison retains exact source scopes; label-check single barrel remains ineligible. Final76/76 each zone. |
 | 854 candidate | Ten exact named vodka/liqueur ABV-only references,113→123/188 source matched,65 recorded-only. Final affected25/25 both zones. Orange liqueur comparison verifies two distinct matching links and recorded proof caveat. |
