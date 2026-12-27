@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 983;
+const APP_REVISION = 984;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -8228,6 +8228,20 @@ function exactPriceQuestionLabel(entry){
   const row=rates[0],heading=row.section==='brunch'?'Brunch · '+row.heading:row.heading;
   return [prefix,row.rate,heading,row.window,row.checkedAt?'checked '+row.checkedAt:'','confirm current price'].filter(Boolean).join(' · ');
 }
+// A concise complete reason can answer a table question without opening
+// the profile. Keep material cautions attached to the full source; do not
+// truncate an editorial reason or promote unresolved/seasonal references.
+function exactPairingCheckLabel({entry,dish,pair}){
+  const prefix=(pair?'Reviewed pairing':'No reviewed pairing recorded')+' · '+entry.name+' and '+dish.name;
+  if(!pair)return prefix+' · evidence gap, not unsuitable';
+  const reason=pair.reason?.trim(),qualified=Boolean(entry.pairingReview?.conditional||pair.conditional);
+  const review=entry.research?.flavorCheck?.status||'',unresolved=!review||/unresolved|partial|inherited/i.test(review);
+  const cautions=pairingGuidance(entry,pair,{includeReferenceNote:false});
+  const qualifier=qualified?'confirm reference bottle or recipe':'';
+  if(!reason||reason.length>140||unresolved||entry.menu?.seasonal||cautions.length)
+    return [prefix,'editorial suggestion',qualifier,unresolved?'confirmation needed':'',entry.menu?.seasonal?'confirm current seasonal service':'','read rationale and considerations'].filter(Boolean).join(' · ');
+  return [prefix,reason,'editorial suggestion',qualifier,'confirm current preparation'].filter(Boolean).join(' · ');
+}
 function exactStrengthQuestionLabel(entry){
   const label=strengthScopeLabel(entry.strength),prefix=label+' · '+entry.name;
   // Numeric previews are limited to recorded reference bottlings. An
@@ -8252,7 +8266,7 @@ function renderDrinkQuestion(){
   button.hidden=!target;button.disabled=!target;button.dataset.drink=target?.entry.id||'';button.dataset.mode=target?.mode||'';button.dataset.second=target?.second?.id||'';button.dataset.dish=target?.dish?.id||'';
   if(target){
     const facts={identity:'Recorded identity',origin:'Recorded origin',producer:'Recorded producer'};
-    const label=target.mode==='price'?exactPriceQuestionLabel(target.entry):target.mode==='strength'?exactStrengthQuestionLabel(target.entry):Object.hasOwn(facts,target.mode)?facts[target.mode]+' · '+target.entry.name+' · read profile reference':target.mode==='pairing-check'?(target.pair?'Reviewed pairing':'No reviewed pairing recorded')+' · '+target.entry.name+' and '+target.dish.name:target.mode==='compare'?'Compare '+target.entry.name+' and '+target.second.name+' · keep drink filters':(target.mode==='training'?'Original training build':target.mode==='tasting'?tastingSummary(target.entry).label:'Recorded ingredients')+' · '+target.entry.name+(target.mode==='tasting'?' · read scoped reference':' · confirm current recipe');
+    const label=target.mode==='price'?exactPriceQuestionLabel(target.entry):target.mode==='strength'?exactStrengthQuestionLabel(target.entry):Object.hasOwn(facts,target.mode)?facts[target.mode]+' · '+target.entry.name+' · read profile reference':target.mode==='pairing-check'?exactPairingCheckLabel(target):target.mode==='compare'?'Compare '+target.entry.name+' and '+target.second.name+' · keep drink filters':(target.mode==='training'?'Original training build':target.mode==='tasting'?tastingSummary(target.entry).label:'Recorded ingredients')+' · '+target.entry.name+(target.mode==='tasting'?' · read scoped reference':' · confirm current recipe');
     if(button.textContent!==label)button.textContent=label;
   }
 }
