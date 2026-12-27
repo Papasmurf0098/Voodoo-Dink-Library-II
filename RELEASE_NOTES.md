@@ -32,23 +32,27 @@
 
 **Verified 987:** 1,807 tests per zone, 237 paths. [PR268](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/268) · [992 archive](RELEASE_NOTES_HISTORY_through-992.md).
 
-**Verified revision 992 ([PR269](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/269)):** 1,822 tests per zone, 266 exact public paths (expanded scope), six desktop 320px/200% views no measured issues or short targets. Matched answer heights 13–26% shorter at unchanged 26px type. [CI](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52090736373) · [Pages](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52092618153) · [Handoff](NEXT_SESSION.md).
+**Verified 992:** 1,822 tests per zone; 266 public paths. [PR269](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/269) · [999 archive](RELEASE_NOTES_HISTORY_through-999.md).
+
+**Verified revision 999 ([PR270](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/270)):** 1,841 tests per zone, 272 exact public paths; eight desktop 320px/200% views no measured issues or short targets. Controlling cache verified19/19 core and food; 0/25 optional PDFs cached. [CI](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52093073895) · [Pages](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52094749765) · [Handoff](NEXT_SESSION.md).
 
 **Published candidates 982–987:** exact prior details in [987 release archive](RELEASE_NOTES_HISTORY_through-987.md).
 
-**Candidate 999:** Archive verified 992 documents; reusable verified-docs archive tooling.
+**Candidate 1006:** Archive verified999 documentation, correct stale release heading and condense guide with full exact history retained.
 
-**Candidate 998:** Exact quoted ingredient word questions remove unrelated word-prefix results while ordinary search remains unchanged.
+**Candidate 1005:** Reuse exact prospective source counts during the same render without preserving search history.
 
-**Candidate 997:** Compact counted pairing and ingredient actions without shortening scope warnings.
+**Candidate 1004:** Explain zero recorded source matches without implying a drink lacks a taste or ingredient.
 
-**Candidate 996:** Original cocktail build questions search only recorded training ingredient lines; two source-specific examples.
+**Candidate 1003:** Independent tasting questions explicitly choose the reviewed stage and source, not primary palate.
 
-**Candidate 995:** Restore exact previous ingredient question without browser controls.
+**Candidate 1002:** Exact quoted words also work in independent tasting sources without inferred texture aliases.
 
-**Candidate 994:** Positive ingredient questions open recorded word matches with explicit selection and scope.
+**Candidate 1001:** Restore the exact stage-qualified question within standalone app; discoverable example.
 
-**Candidate 993:** Accidental scope metadata and invalid selector values no longer change the collection.
+**Candidate 1000:** Exact primary-stage tasting questions scope to category and recorded words, not inferred venue taste.
+
+**Published candidates 993–999:** exact details in [999 release archive](RELEASE_NOTES_HISTORY_through-999.md).
 
 **Published candidates 988–992:** exact details in [992 release archive](RELEASE_NOTES_HISTORY_through-992.md).
 
@@ -95,3 +99,5 @@ Archive 981: [Through 981](RELEASE_NOTES_HISTORY_through-981.md). [Manifest](aud
 Archive 987: [Through 987](RELEASE_NOTES_HISTORY_through-987.md). [Manifest](audits/docs-archive-through-987.json).
 
 Archive 992: [Through 992](RELEASE_NOTES_HISTORY_through-992.md). [Manifest](audits/docs-archive-through-992.json).
+
+Archive 999: [Through 999](RELEASE_NOTES_HISTORY_through-999.md). [Manifest](audits/docs-archive-through-999.json).
