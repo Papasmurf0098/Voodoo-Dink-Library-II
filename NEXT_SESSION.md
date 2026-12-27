@@ -47,6 +47,10 @@ Earlier: [1056 archive](NEXT_SESSION_HISTORY_through-1056.md), [1051 archive](NE
 
 ## Resume the current batch
 
+## Candidate 1063 — mark exact component source lines.
+
+Explicit named component profile highlights exact recorded or original lines without altering wording; only unique training-only match receives line focus with original field scope. Multiple hits retain field focus, recorded group qualification retained, ordinary ingredient lookup unchanged. RED2→GREEN2.
+
 ## Candidate 1062 — archive exact verified 1056.
 
 Five exact docs, current recovery.

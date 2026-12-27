@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1062;
+const APP_REVISION = 1063;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -5916,7 +5916,20 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
   const factQuestionTarget=!fromHistory&&factQuestionSelector?elements.profilePanel.querySelector(factQuestionSelector):null;
   const studyInspection=!fromHistory&&studyRound?.revealed&&studyRound.cards[studyRound.index]?.id===id;
   const trainingTarget = !fromHistory&&(trainingJump||studyTrainingSource||state.trainingOnly||(studyInspection&&studyRound.mode==='build')) ? elements.profilePanel.querySelector('#profileTraining') : null;
+  // An explicit named component question can point out its exact source
+  // lines, not unrelated recipe terms or inferred ingredients. Keep recorded
+  // notes grouped with their qualification; only a unique training line can
+  // replace the original ingredient field landing.
+  const componentQuery=!fromHistory&&['recorded','training'].includes(drinkQuestion)?namedComponentQuestionIntent(state.query):null;
+  const componentSources=componentQuery&&exactListedDrinkName(componentQuery.dishWords)?.id===id?drinkComponentReferences(entry,componentQuery.words):null;
   const ingredientSection=(ingredientJump||reverseCatalog)&&!fromHistory?elements.profilePanel.querySelector('#profileIngredients'):null;
+  if(componentSources&&drinkQuestion==='recorded'&&ingredientSection){
+    const matches=new Set(componentSources.recordedMatches);
+    for(const node of ingredientSection.querySelectorAll('.note-group > div > span,.note-group > div > button')){
+      const line=node.querySelector('strong')?.textContent??node.textContent;
+      if(matches.has(line))node.dataset.componentSourceHit='true';
+    }
+  }
   const exactRecordedLines=reverseCatalog&&ingredientSection?[...ingredientSection.querySelectorAll('button[data-reference-source="catalog"]')].filter(node=>node.dataset.drinkId===reverseCatalog.productId&&node.querySelector('strong')?.textContent===reverseCatalog.line):[];
   const ingredientTarget=exactRecordedLines.length===1?exactRecordedLines[0]:ingredientSection;
   const tastingTarget=!fromHistory&&(tastingJump||studyInspection&&(studyRound.mode==='reference'||studyRound.mode==='tasting'&&primaryStudyStage()))?elements.profilePanel.querySelector(additionalTastingSelected()?'#profileIndependentTasting':'#profileTasting'):null;
@@ -5933,7 +5946,12 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
   const fieldTarget=targetField&&[...(trainingTarget?.querySelectorAll('section[data-training-field]')||[])].find(node=>node.dataset.trainingField===targetField);
   const exactTrainingLines=studyTrainingSource&&fieldTarget?[...fieldTarget.querySelectorAll('li[data-training-technique-line]')].filter(node=>node.textContent===studyTrainingSource.line):[];
   const exactReverseLines=reverseTraining&&fieldTarget?[...fieldTarget.querySelectorAll('button[data-reference-source="training"]')].filter(node=>node.dataset.drinkId===reverseTraining.productId&&node.textContent===reverseTraining.line):[];
-  const exactTrainingTarget=exactTrainingLines.length===1?exactTrainingLines[0]:exactReverseLines.length===1?exactReverseLines[0]:null;
+  const componentTrainingLines=componentSources&&drinkQuestion==='training'&&fieldTarget&&!componentSources.recordedMatches.length
+    ? [...fieldTarget.querySelectorAll('li')].filter(node=>componentSources.trainingMatches.includes(node.textContent)):[];
+  for(const line of componentTrainingLines)line.dataset.componentSourceHit='true';
+  const componentTrainingTarget=componentTrainingLines.length===1&&componentSources.trainingMatches.length===1?componentTrainingLines[0]:null;
+  if(componentTrainingTarget){componentTrainingTarget.tabIndex=-1;componentTrainingTarget.setAttribute('aria-describedby','trainingFieldScope');}
+  const exactTrainingTarget=exactTrainingLines.length===1?exactTrainingLines[0]:exactReverseLines.length===1?exactReverseLines[0]:componentTrainingTarget;
   requestAnimationFrame(() => {
     if (state.selectedId !== id) return;
     // A native review scope or note can be focused before the initial

@@ -20,6 +20,8 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1056:** 1993 tests per zone,326 paths; rectangular answers, topic jumps and distinct ingredient references. [PR280](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/280).
 
+**Candidate 1063:** Exact component source matches highlighted; unique training-only match opens its exact line.
+
 **Candidate 1062:** Exact archive of verified 1056.
 
 **Candidate 1061:** Lead component answers with wording-only/no allergen verification.
