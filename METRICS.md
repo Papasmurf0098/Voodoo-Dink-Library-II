@@ -57,14 +57,18 @@ Archive 992: [Through 992](METRICS_HISTORY_through-992.md). [Manifest](audits/do
 
 Archive 999: [Through 999](METRICS_HISTORY_through-999.md). [Manifest](audits/docs-archive-through-999.json).
 
-1006 actual live Chrome CSS320×568/root32: bourbon vanilla 31, whiskey pine primary 2 vs manual 3, independent pine 1, bourbon pine 0 (explicit absence caveat); returned exact four questions. Eight measured layouts zero issues/short targets; buttons 332/297/332/472 CSS px. 278/278 exact public paths, 1,860 tests per zone. Simulated not physical or disconnected.
+1006: 278/278 paths, 1,860 tests per zone; four exact taste searches and returns, eight narrow enlarged-text views zero layout/target issues. Exact measures in archive.
 
 Archive 1006: [Through 1006](METRICS_HISTORY_through-1006.md). [Manifest](audits/docs-archive-through-1006.json).
 
-1012 actual publication: 284/284 exact paths, 1875 tests each timezone. CSS320×568/root32 actual proof80/40 ABV with separate alternate43/86, source/back focus and comparison40/45 with exact returns. Offline pack complete 0→25/25 PDFs, core19/19/menu verified, separate recheck25/25; no automatic pack fetch. Eight measurements zero overflow; first comparison three short targets, repeat zero. Synthetic desktop not physical device or actual disconnection.
+1012: 284/284 paths, 1875 tests per zone; strength/alternate and exact return checks. PDF pack 0→25/25 independently rechecked, core19/19/menu. Full simulated layout observations in archive.
 
 Archive 1012: [Through 1012](METRICS_HISTORY_through-1012.md). [Manifest](audits/docs-archive-through-1012.json).
 
 1018 actual live CSS320×568/root32 six measured layouts zero overflow/short targets. Zero-match Bourbon pine 472→437 CSS px (−35, ~7.4%), caveats unchanged. Direct compare40/45 strength heading/back/jump, Aperol proof22 recorded/ABV11 sourced, Bernheim ABV45 recorded/proof90 sourced; rapid close/retype input retained. Controller1018 core19/19/menu and PDF25/25 survived normal update1012→1018. 290/290 exact public paths, 1890 tests per zone. Synthetic desktop, not physical device or actual disconnected behavior.
 
 Archive 1018: [Through 1018](METRICS_HISTORY_through-1018.md). [Manifest](audits/docs-archive-through-1018.json).
+
+1024 actual Chrome CSS320×568/root32 eight measured views zero overflow/short targets; higher proof 80/90 and label-conditional 107/53.5; single budget under8 two exact $7 records, shared at most7 one, strict under7 zero, clear-only recovery one and restore zero. Exact return. 296/296 public paths,1909 tests each zone. Controller1024 core19/19/menu and PDF25/25 survived normal update. Desktop simulation, no physical device/VoiceOver/disconnection.
+
+Archive 1024: [Through 1024](METRICS_HISTORY_through-1024.md). [Manifest](audits/docs-archive-through-1024.json).

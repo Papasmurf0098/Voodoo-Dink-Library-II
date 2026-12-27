@@ -1,6 +1,6 @@
 # Voodoo Drink Library II · verified recovery handoff
 
-## Resume immediately — verified revision 1018 (exact archives through 813, 899, 916, 929, 939, 947, 954, 959, 965, 971, 976, 981, 987, 992, 999, 1006, 1012 and 1018)
+## Resume immediately — verified revision 1024 (exact archives through 813, 899, 916, 929, 939, 947, 954, 959, 965, 971, 976, 981, 987, 992, 999, 1006, 1012, 1018 and 1024)
 
 899 `5bd319828fd53d46ef3260225dbf658bd9587586`
 916 `a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0`
@@ -25,35 +25,48 @@
 
 1018 `ffd31706f645f86cc9dc8ec93da8fac041f20c93`
 
-Verified live 1018 · [PR273](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/273) tree 3d2d633a188ba2c6295c44f1110c33a0fdee9242 exact tested merge 9cf355660686be07931b77a3600aeb753d8529e0. [CI52102231579](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52102231579) NY22/UTC24 1890/1890 each, correct zones,44 hashes, zero fails/cancels/skips/todos. [Pages52103613412](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52103613412) build161110056756 deploy161110302979 report161110302942 all success; 290/290 exact published paths. Actual Chrome normal1012→1018 cache19/19 core/menu and 25/25 previously saved PDFs survived. CSS320×568/root32 six measured views zero overflow/short targets; zero-match answer 472→437px; explicit ABV comparison lands strength heading and Back/jump exact. Aperol proof22 recorded/ABV11 sourced; Bernheim ABV45 recorded/proof90 sourced, service focus. Rapid close/new search focus retained. Synthetic composition and deferred races separately verified; not physical iPhone/VoiceOver/disconnection. User report11:48UTC.
+1024 `249a76f53f6793e5e00f87c663617c6c5c5acc6b`
 
-Earlier verification: [1018 recovery archive](NEXT_SESSION_HISTORY_through-1018.md), [1012 archive](NEXT_SESSION_HISTORY_through-1012.md), [1006 archive](NEXT_SESSION_HISTORY_through-1006.md).
+Verified live 1024 · [PR274](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/274) tree ef6167e6ca2dd010e169469d7d8cf2b6b42bd806 (exact tested merge b606fb6afe9f9946b0014ea400929aef2b2f8417). [CI52104664772](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52104664772) NY22/UTC24 1909/1909 each,44 hashes, zero fail/cancel/skip/todo. [Pages52105831392](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52105831392) all3 jobs success; 296/296 exact paths. Actual Chrome normal1018→1024 retained core19/19/menu and PDF25/25. Eight CSS320×568/root32 checks zero overflow/short targets; proof80/90 exact strength focus, Baker107/53.5 conditional label check. Frenchmen oysters Beer under8 two recorded $7, combined BBQ Shrimp inclusive7 shared Stella, strict under7 zero; price-only clear/restore and exact Back confirmed. Synthetic desktop, no physical device/VoiceOver/disconnection. User report12:10UTC.
+
+Earlier verification: [1024 recovery archive](NEXT_SESSION_HISTORY_through-1024.md), [1018 archive](NEXT_SESSION_HISTORY_through-1018.md), [1012 archive](NEXT_SESSION_HISTORY_through-1012.md).
 
 ## Resume the current batch
 
-## Candidate 1024 — exact archive of verified 1018.
+## Candidate 1030 — direct small budget pairing shortlist.
 
-Five exact published files, 49452 bytes. Preserve immutable source docs, candidate headings and archive links; update current guide and scorecard. Unchanged <50k guard; 59/59 related and archive tests per zone.
+One or two exact reviewed matches expose names and single dated regular placements with original units or unit-not-stated, headings/windows, no guessing. Multi-placement and larger/zero/blocked results remain count-only; opening/Back unchanged. RED2→GREEN4.
 
-## Candidate 1023 — shared price-only zero-result recovery.
+## Candidate 1029 — exact archive of verified 1024.
 
-Show counted shared options by clearing only price; preserve both dishes, family/menu/Saved filters. Explicit in-app restore exact budget and original question, guarded on changed route/IME, optional food loading and reload. RED3→GREEN5; explicit removed-price caution; final56/56 each NY/UTC after active-doc size correction.
+Five published source files, 48227 exact bytes. Preserve immutable docs, prior candidate headings and archive links; current guide and measured scorecard updated.
 
-## Candidate 1022 — shared two-dish regular-price budget.
+## Candidate 1028 — dish-first budget phrasing.
 
-Extend the same exact route to two listed dishes; Stella is the shared $7 Beer match for Frenchmen oysters + BBQ shrimp, strict under $7 zero. Previous table context/reload preserved; reject partial, duplicate, third dish and tampered amount. RED3→GREEN7; final50/50 each NY/UTC.
+Spoken “What pairs with [dish or exact pair] under $X?” reuses existing exact price/dish grammar, counts, Back and source scope. No reinterpretation of food price or ambiguous/invalid queries; shared example. RED2→GREEN3; final37/37 both zones after doc size correction.
 
-## Candidate 1021 — budget-qualified dish pairing questions.
+## Candidate 1027 — comparison retains library budget evidence.
 
-One exact dish + drink scope + parsed regular price (strict/inclusive/range) opens existing intersection with units, zero evidence gap and exact guarded Back. Frenchmen oysters/Beer under $8 gives Stella/Michelob; $7 strict zero. RED4→GREEN4; final47/47 each NY/UTC. 1017 full NY 1888/1888.
+Mark each compared item’s actual matching regular placements/units separately from all other rates; missing matches explicit even with no price rows, exact menu section preserved. Ordinary search unchanged. RED2→GREEN2; final31/31 each NY/UTC.
 
-## Candidate 1020 — label-check warnings in glanceable strength answers.
+## Candidate 1026 — keep exact regular-price scope in comparison.
 
-Conditional numeric references (Baker, Russell, FEW) now retain exact label-check/source status in direct proof/ABV answers; higher-proof example uses existing collapsed guide, no auto-open. RED3→GREEN3; final49/49 both zones.
+Rank/caveat follows original ordered pair into source row, no stale summary after new second, explicit no-price row even if both unknown; exact reload focus preserved. Generic comparison stays unchanged. RED2→GREEN2; final31/31 each NY/UTC.
 
-## Candidate 1019 — named higher-proof comparisons.
+## Candidate 1025 — named regular-price comparison.
 
-Rank stored proof only, never derive from ABV; missing/equal and partial-source scope explicit. Exact strength row focus/Back and unit guard shared with ABV. RED2→GREEN2; final16/16 each NY/UTC.
+Exact “Which is cheaper” compares only one same source/date/heading/window/printed unit; otherwise display scopes and no comparable rank. Bellini $11 vs Aperol $14 same Bubbles placement; no inferred portion. Direct price-source focus/Back and example. RED2→GREEN4; final27/27 each NY/UTC.
+
+## Published candidates 1019–1024 (archived)
+
+- Candidate 1024 — exact archive of verified 1018.
+- Candidate 1023 — shared price-only zero-result recovery.
+- Candidate 1022 — shared two-dish regular-price budget.
+- Candidate 1021 — budget-qualified dish pairing questions.
+- Candidate 1020 — label-check warnings in glanceable strength answers.
+- Candidate 1019 — named higher-proof comparisons.
+
+[1024 recovery archive](NEXT_SESSION_HISTORY_through-1024.md).
 
 ## Published candidates 1013–1018 (archived)
 
@@ -294,3 +307,5 @@ Archive 1006: [Through 1006](NEXT_SESSION_HISTORY_through-1006.md). [Manifest](a
 Archive 1012: [Through 1012](NEXT_SESSION_HISTORY_through-1012.md). [Manifest](audits/docs-archive-through-1012.json).
 
 Archive 1018: [Through 1018](NEXT_SESSION_HISTORY_through-1018.md). [Manifest](audits/docs-archive-through-1018.json).
+
+Archive 1024: [Through 1024](NEXT_SESSION_HISTORY_through-1024.md). [Manifest](audits/docs-archive-through-1024.json).
