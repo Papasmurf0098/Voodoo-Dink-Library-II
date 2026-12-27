@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1172;
+const APP_REVISION = 1173;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -10099,6 +10099,34 @@ function renderAvailabilityNameChoices(){
 // The same explicitly typed menu choice handles price, component wording
 // and recorded menu details. Each selected name preserves the requested
 // source; component mentions never establish allergens or preparation.
+// A table recommendation may name two dishes imprecisely. Only one
+// unambiguous conjunction split is allowed. Every offered dish must have a
+// distinct exact counterpart; if both are partial their candidate sets
+// must not overlap. A whole-name fragment keeps the single-dish workflow.
+function twoDishPairingNameIntent(words,question){
+  const lookup=part=>{
+    if(part.length<3||part.length>80||dishProgramNames.has(part)||exactListedDrinkName(part))return null;
+    const exact=exactListedDishName(part);
+    if(exact)return {exact,rows:[exact]};
+    const rows=state.food.filter(dish=>dish.status==='listed'&&[dish.name,...(dish.aliases||[])].some(name=>(' '+normalizeText(name)+' ').includes(' '+part+' '))&&
+      exactListedDishName(normalizeText(dish.name))?.id===dish.id&&!exactListedDrinkName(normalizeText(dish.name)));
+    return rows.length&&rows.length<=8?{exact:null,rows}:null;
+  };
+  if(lookup(words))return null;
+  const choices=[];
+  for(const split of words.matchAll(/ and /g)){
+    const left=words.slice(0,split.index),right=words.slice(split.index+split[0].length),l=lookup(left),r=lookup(right);
+    if(!l||!r||l.exact&&r.exact||!l.exact&&!r.exact&&l.rows.some(a=>r.rows.some(b=>a.id===b.id)))continue;
+    const chooseLeft=!l.exact,known=chooseLeft?r:l,subject=chooseLeft?l:r;
+    const eligible=dish=>subject.rows.some(a=>a.id===dish.id)&&known.rows.some(b=>b.id!==dish.id);
+    if(!subject.rows.some(eligible))continue;
+    const fixed=known.exact?.name,other=fixed||(chooseLeft?right:left);
+    choices.push({words:chooseLeft?left:right,foodOnly:true,eligibleFood:eligible,
+      label:fixed?'Choose an exact dish · '+fixed+' is fixed; shared pairing suggestions after both choices.':'Choose the first exact dish · then choose the second; no shared pairing yet.',
+      question:name=>question(chooseLeft?name+' and '+other:other+' and '+name)});
+  }
+  return choices.length===1?choices[0]:null;
+}
 function menuItemNameIntent(query){
   // In an explicit named pairing, the unknown subject can be a dish. Keep
   // exact drink identities and current drink filters fixed; choose a listed
@@ -10127,9 +10155,9 @@ function menuItemNameIntent(query){
     const {words,family,category,budget=''}=pairing,blocked=Boolean(family&&state.family!=='All'&&state.family!==family||
       category&&state.category!=='All'&&state.category!==category||family&&!category&&state.family==='All'&&state.category!=='All');
     if(!blocked){
-      const scope=category||family||'drinks';
-      return {words,foodOnly:true,label:'Choose an exact dish · '+scope+(budget?' '+budget:'')+' · reviewed editorial pairings only.',
-        question:name=>(budget?'Which '+scope+' '+budget+' pair with ':family||category?'Which '+scope+' pair with ':'What drinks pair with ')+name+'?'};
+      const scope=category||family||'drinks',question=name=>(budget?'Which '+scope+' '+budget+' pair with ':family||category?'Which '+scope+' pair with ':'What drinks pair with ')+name+'?';
+      const two=twoDishPairingNameIntent(words,question);if(two)return two;
+      return {words,foodOnly:true,label:'Choose an exact dish · '+scope+(budget?' '+budget:'')+' · reviewed editorial pairings only.',question};
     }
   }
   const price=namedPriceQuestionSubject(query);
