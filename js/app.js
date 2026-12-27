@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1166;
+const APP_REVISION = 1167;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -332,7 +332,7 @@ async function boot() {
     if(state.foodLoading)void completeFoodLoad(foodTask.then(result=>{
       if(result.status==='rejected')throw result.reason;
       return result.value;
-    }),{initial:true});
+    }),{initial:true,initialChoiceLanding:initialLanding?.search&&!initialLanding.hash&&state.query&&foodProgramQueryUnavailable()&&document.activeElement===elements.resultCount?{route:location.pathname+location.search,scrollY:window.scrollY}:null});
   } catch (error) {
     console.error(error);
     app.innerHTML = `
@@ -357,7 +357,8 @@ async function boot() {
 // A fresh link to a selected collection should not land on the tall
 // marketing hero. Query links behave like submitting the search form;
 // collection links show the selected filters. Never jump during hydration
-// of an existing history entry or after the optional food menu resolves.
+// of existing history. A fresh query awaiting exact name choices may focus
+// them only if the original focused result count and scroll have not moved.
 function focusInitialLanding(initial) {
   if (!initial || state.selectedId) return;
   if (initial.hash === '#resultCount') {
@@ -11259,7 +11260,7 @@ async function retryFood(options={}) {
   return completeFoodLoad(loadFood(),options);
 }
 
-async function completeFoodLoad(task,{initial=false,queryRetryRoute=''}={}) {
+async function completeFoodLoad(task,{initial=false,queryRetryRoute='',initialChoiceLanding=null}={}) {
   state.foodLoading = true;
   const button = document.querySelector('[data-action="retry-food"]');
   const status=document.querySelector('#foodStatus');
@@ -11295,6 +11296,13 @@ async function completeFoodLoad(task,{initial=false,queryRetryRoute=''}={}) {
         const choice=document.querySelector('#comparisonFirstNameChoices:not([hidden]) button:not([disabled]),#availabilityNameChoices:not([hidden]) button:not([disabled]),#menuPriceNameChoices:not([hidden]) button:not([disabled])');
         if(choice)focusAvailabilityNameChoice(choice);
       }
+    }else if(initialChoiceLanding?.route===location.pathname+location.search&&!state.selectedId&&!studyRound&&!searchTimer&&!searchComposing&&
+      document.activeElement===elements.resultCount&&Math.abs(window.scrollY-initialChoiceLanding.scrollY)<=2){
+      // A slow optional roster must not leave a fresh unresolved question at
+      // “0 profiles” once its exact chooser arrives. Never move a user who
+      // has focused, scrolled, edited, or restored a different history entry.
+      const choice=document.querySelector('#menuPriceNameChoices:not([hidden]) button:not([disabled]),#availabilityNameChoices:not([hidden]) button:not([disabled])');
+      if(choice)focusAvailabilityNameChoice(choice);
     }
     if (!initial && !undoAction) showToast('Food menu restored');
   } catch {

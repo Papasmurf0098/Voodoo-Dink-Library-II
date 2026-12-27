@@ -20,10 +20,10 @@ Earlier: [916 snapshot](METRICS_HISTORY_through-916.md).
 | Verified1107 | 2,110 tests per zone,386 exact public paths; details archived. |
 | Candidate 1114/1115 | 25/8/33 roster; note/link reload focus (synthetic). |
 | Candidate 1113 | Five synthetic cases: 0 profile opens, 1 tap to source, Back restores focus. |
-| Verified1112 | 2,137 tests per zone; 393 exact paths, one transient 503 retried. Details archived. |
-| Verified1117 | 2,153 tests per zone; 399 paths exact, one 503 retry; Details archived. |
-| Verified1122 | 2,167 tests/zone; 399 exact paths. Five simulated narrow scenes: zero overflow/short targets; see exact archive. |
-| Verified1127 | 2,189 tests/zone, 405 exact paths. 96.6px prepare/return, center hit; exact narrow baseline archived. |
+| Verified1112 | 2,137 tests/zone,393 paths; retry archived. |
+| Verified1117 | 2,153 tests/zone,399 paths; retry archived. |
+| Verified1122 | 2,167 tests/zone,399 paths; QA archived. |
+| Verified1127 | 2,189 tests/zone,405 paths; QA archived. |
 | Verified1146 | 2,258 per zone, 424 exact paths. Seven choices center hit/visible in five simulated scenes; full measurements and Back focus archived. |
 | Verified1138 | 2,232 tests per zone and 417 exact paths; Five source actions fully visible and center hit; exact geometry archived. |
 | Verified1133 | 2,212 tests/zone; 411 exact paths; exact reversed price and independent stages, shared original marks/reload/return. |
