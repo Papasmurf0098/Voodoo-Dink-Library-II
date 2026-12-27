@@ -12,6 +12,10 @@ Verified live revision 947 via [PR261](https://github.com/Papasmurf0098/Voodoo-D
 
 ## Resume the current batch
 
+## Candidate 956 — link independent brunch beverage source references
+
+The existing Brunch Special chart now links to the separate recorded High Noon bucket (5) $20 source, with distinct terms; direct bucket source links back to bottomless $17.99 wording (unit not restated). Nested exact query return preserves prior source and original today question, focus, filters; reciprocal link suppressed on an explicit return detour. No current availability, named flavor or per-drink inference. RED2→GREEN2, related10/10 UTC; final related and archive guards 15/15 each zone. No data change.
+
 ## Candidate 955 — Monday weekday drink lookup also shows exact named wine roster
 
 Monday sourced Bourbon Bash group does not cover the independently documented wine bottle offer. Today drink or generic weekday questions now offer a separate counted exact Monday wine-section roster (Wine11 profiles) with source boundary, exact prior question return and no inferred current eligibility. No offer for food-only, private or incompatible filters. Stale Monday control refreshes instead of navigating; Sunday→Monday resume reveals it. Focus starts at first beverage choice. RED2→GREEN2; related15/15 UTC, final cross-scope and archive guards 18/18 each zone. No data change.
