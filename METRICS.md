@@ -68,3 +68,7 @@ Archive 992: [Through 992](METRICS_HISTORY_through-992.md). [Manifest](audits/do
 - Verified999 actual desktop CSS320×568/root32: exact ingredient questions recorded orgeat2/training orgeat2; blood both exact1, ordinary catalog prefix3 with unrelated Bloody Mary words. Four question & four result views zero issues/short targets, buttons262px recorded/297px training. Controlling cache verified core19/19 and food, PDFs0/25 optional. Not actual disconnect, app latency, or physical-device verification.
 
 Archive 999: [Through 999](METRICS_HISTORY_through-999.md). [Manifest](audits/docs-archive-through-999.json).
+
+1006 actual live Chrome CSS320×568/root32: bourbon vanilla 31, whiskey pine primary 2 vs manual 3, independent pine 1, bourbon pine 0 (explicit absence caveat); returned exact four questions. Eight measured layouts zero issues/short targets; buttons 332/297/332/472 CSS px. 278/278 exact public paths, 1,860 tests per zone. Simulated not physical or disconnected.
+
+Archive 1006: [Through 1006](METRICS_HISTORY_through-1006.md). [Manifest](audits/docs-archive-through-1006.json).

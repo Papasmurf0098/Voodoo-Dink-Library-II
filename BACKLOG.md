@@ -2,12 +2,12 @@
 
 | Priority | Work | Acceptance / guard |
 |---|---|---|
-| 1 | Direct-answer layout | Actual981 Mimosa button419px at 320×568/root32; make value/scope scannable with less vertical space, preserve all critical qualifiers, accessible type and source action. |
+| 1 | Direct-answer layout | Verified992 at CSS320/root32: matched answers 13–26% shorter with unchanged type; verified999 narrow ingredient questions/result views and explicit returns. Keep accessible type, source scope and exact controls. |
 | 1 | Practical restaurant-service friction | Reproduce a real task, reduce taps/clutter, retain exact scope and evidence; use existing menu/price/detail/pairing workflows rather than adding redundant dashboards. |
 | 1 | Alternate-market strength variance | Candidate 872 treats Monkey Shoulder Virginia ABC 43% vs recorded 40% as separate market references, offers label-check and prevents unqualified recall. No venue claim. Review other variants only with exact source evidence. |
 | 2 | Evidence breadth | Search only for materially distinct exact sample or expression sources; 301 supplemental references supplement the audited main catalog. Remaining ambiguous private barrels/flights, unresolved bottle variants and uncaptured reviews must not inherit invented claims. Proverb remains without a distinct dated independent source (Dec27 recheck found generic merchant/producer-like language and undated customer/aggregator notes; withheld). Verified 819 adds Éric Louis 2023 Vin de France merchant notes and four exact conditional whiskey samples; remaining ambiguous labels still require inspection. |
 | 3 | Food/menu coverage | 67 listed dishes, 838 reviewed suggestions, 65/67 with reviewed nonalcoholic suggestions. Braised Green Beans and Rockefeller are unresolved until preparation evidence supports useful recommendations. Do not fabricate allergens or stock. |
-| 4 | Reliability and accessibility | Preserve local saved/backup, stable IDs, exact practice checkpoints, source guards, optional food/load/cache recovery and effective 44px targets; physical iPhone/VoiceOver/installed-disconnect unverified. |
+| 4 | Reliability and accessibility | Preserve local saved/backup, stable IDs, exact practice checkpoints, source guards, optional food/load/cache recovery and effective 44px targets; explicit PDF pack only with size disclosure, sequential/aggregate readback, no automatic fetch; physical iPhone/VoiceOver/installed-disconnect unverified. |
 | 5 | Maintainability | Keep current recovery concise and immutable historical records discoverable; verify actual tested tree and deployed files. No feature count for its own sake. |
 
 [Current handoff](NEXT_SESSION.md) · [Research](RESEARCH_AUDIT.md) · [Metrics](METRICS.md) · [Release notes](RELEASE_NOTES.md).
@@ -39,3 +39,5 @@ Archive 987: [Through 987](BACKLOG_HISTORY_through-987.md). [Manifest](audits/do
 Archive 992: [Through 992](BACKLOG_HISTORY_through-992.md). [Manifest](audits/docs-archive-through-992.json).
 
 Archive 999: [Through 999](BACKLOG_HISTORY_through-999.md). [Manifest](audits/docs-archive-through-999.json).
+
+Archive 1006: [Through 1006](BACKLOG_HISTORY_through-1006.md). [Manifest](audits/docs-archive-through-1006.json).

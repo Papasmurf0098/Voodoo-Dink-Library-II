@@ -1,6 +1,6 @@
 # Voodoo Drink Library II · verified recovery handoff
 
-## Resume immediately — verified revision 999 (exact archives through 813, 899, 916, 929, 939, 947, 954, 959, 965, 971, 976, 981, 987, 992 and 999)
+## Resume immediately — verified revision 1006 (exact archives through 813, 899, 916, 929, 939, 947, 954, 959, 965, 971, 976, 981, 987, 992, 999 and 1006)
 
 899 `5bd319828fd53d46ef3260225dbf658bd9587586`
 916 `a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0`
@@ -19,11 +19,17 @@
 
 999 `480eaa9ca1d3ce8de7f4518fb07451639a290633`
 
-Verified live 999: [PR270](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/270) exact main tree639f9e695ae8db9e21538a34d7b285df0d223779, parent992. [CI52093073895](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52093073895), NY22 job161076169202 UTC24 job161076168957 each1,841/1,841, zero fail/cancel/skip/todo,44 release hashes, exact tested merge4c66d44cb2d37861f0a5e498ffc083a584987f55. [Pages52094749765](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52094749765) all3 success build161081592292 deploy161081790577 report161081790659, 272/272 exact relevant public files. Public Chrome normal 992→999 cache update, CSS320×568 root32: recorded orgeat2, original training Ingredients orgeat2, exact blood1 Voodoo Child in both, exact in-app return all four, quote removal ordinary cocktail blood3 with two Bloody Mary word-prefix matches, return invalidated. Four questions and four result layouts/no measured issues/undersized targets; recorded question heights262px, original training297px. Actual offline check revision999 build35f3192d: core19/19, food menu verified, optional PDFs0/25 cached; controlling cache check only, physical/iPhone disconnected behavior unverified. User report10:29 UTC.
+1006 `e8f64e29b69acf7a74859484e3195950e1351fc0`
 
-Earlier verification: [999 recovery archive](NEXT_SESSION_HISTORY_through-999.md), [992 archive](NEXT_SESSION_HISTORY_through-992.md), [987 archive](NEXT_SESSION_HISTORY_through-987.md).
+Verified live 1006 · [PR271](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/271) tree 81f728588f7520fc4c38bf91607c176af6a059f7 exact tested merge 9b19afbaaa78b2c084e22ab2d09ff7966dfd4d2d. [CI52095376427](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52095376427) NY Node22 and UTC Node24 1,860/1,860 each, 44 release hashes, zero fails, cancels, skips or todos; [Pages52097070957](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52097070957) all three jobs passed; 278/278 exact published paths. Chrome CSS320×568/root32 eight before/after measurements zero issues/effective undersized targets. 31 exact Bourbon vanilla palate, 2 exact Whiskey pine palate (manual 3 including pineapple), 1 independent pine palate/texture, 0 Bourbon pine with explicit gap, all exact question returns; editing quote removes Back. Not physical iPhone, VoiceOver or disconnected test.
+
+Earlier verification: [1006 recovery archive](NEXT_SESSION_HISTORY_through-1006.md), [999 archive](NEXT_SESSION_HISTORY_through-999.md), [992 archive](NEXT_SESSION_HISTORY_through-992.md).
 
 ## Resume the current batch
+
+## Candidate 1012 — exact archive of verified 1006.
+
+Five exact published files, 46861 bytes. Preserve immutable source docs, candidate headings and archive links; update current guide and scorecard. Unchanged <50k guard; 47/47 targeted tests per zone, including exact archives, proof source and optional PDF pack. Prior 1011 broader NY143/143.
 
 ## Candidate 1011 — verify optional PDF pack as a complete current cache.
 
@@ -45,33 +51,17 @@ Monkey Shoulder40% vs Maker’s Mark45% immediate reference comparison, alternat
 
 "What proof is Monkey Shoulder?" shows stored80 proof and40% ABV, alternate-market caveat and exact strength focus/return. Bud Light4.2% reference but no recorded proof; cocktail and unknown wine no assigned proof. Unit guard prevents stale actions; example. RED2→GREEN2;20/20 both zones.
 
-## Candidate 1006 — exact archive of verified 999.
+## Published candidates 1000–1006 (archived)
 
-Five exact published files, 49938 bytes; durable script reproduced immutable hashes and manifest. All candidate headings/archive links retained; README current release corrected from965→999 and guide condensed (full exact archive retained); active ~46.7k, unchanged <50k guard.40/40 both zones.
+- Candidate 1006 — exact archive of verified 999.
+- Candidate 1005 — bounded exact source-question prospect count cache.
+- Candidate 1004 — transparent scoped word-evidence gaps.
+- Candidate 1003 — explicit independent tasting-stage questions.
+- Candidate 1002 — quote consistency across independent tasting stages.
+- Candidate 1001 — in-app exact tasting question return and discoverability.
+- Candidate 1000 — precise primary tasting-stage questions.
 
-## Candidate 1005 — bounded exact source-question prospect count cache.
-
-Latest immutable roster and full public filter route only; no query history/persistence. Cache null and source kind; filter/route change invalidates. Synthetic 240 renders ×4 checks: 960→240 scans, equal memberships; 58.42→11.98ms single Node run, not UI latency. RED1→GREEN2;29/29 both. 1004 broader workflows195/195 NY.
-
-## Candidate 1004 — transparent scoped word-evidence gaps.
-
-Known corpus word with zero requested scope/stage now shows exact count0, explicit no-recorded-match (not evidence of absence) before and after selection. Bourbon pine0 and Wine orgeat0 retain scope; unknown/negative/allergy wording still excluded. RED2→GREEN2;41/41 both.
-
-## Candidate 1003 — explicit independent tasting-stage questions.
-
-"Which whiskeys have pine in additional palate notes?" → one literal separate review vs two primary results. Source and stage never conflated; exact return, source scope and sample qualification retained; discoverable example. RED2→GREEN2;17/17 both zones.
-
-## Candidate 1002 — quote consistency across independent tasting stages.
-
-Separate literal affirmative source tokens from body/bodied/weight aliases; quoted search exact across primary/additional stages, unquoted body-range equivalence unchanged. Independent Whiskey palate pine 4→1, no pineapple matches; full weight no longer inherits quoted full body. Prospective counts match resulting corpus. RED2 across stages/aliases→GREEN3;90/90 both.
-
-## Candidate 1001 — in-app exact tasting question return and discoverability.
-
-Canonical prior query, words, family/category/stage and all filters checked; Back restores exact question/focus, changing stage invalidates, pending optional food marker revalidated, no history entry means hidden. Example submits only question. RED3→GREEN4;17/17 both zones.
-
-## Candidate 1000 — precise primary tasting-stage questions.
-
-"Which bourbons have vanilla on the palate?" → 31 recorded word matches; explicit Whiskey/Bourbon/Palate only; exact primary quotation, existing scope preserved, ingredient-based expectation shown. Whiskey palate pine 3 prefix→2 exact (removes pineapple-only Kavalan), ordinary unquoted unchanged. RED3→GREEN4;83/83 each zone. Browser Back verified; in-app exact return next.
+[1006 recovery archive](NEXT_SESSION_HISTORY_through-1006.md).
 
 ## Published candidates 993–999 (archived)
 
@@ -272,3 +262,5 @@ Archive 987: [Through 987](NEXT_SESSION_HISTORY_through-987.md). [Manifest](audi
 Archive 992: [Through 992](NEXT_SESSION_HISTORY_through-992.md). [Manifest](audits/docs-archive-through-992.json).
 
 Archive 999: [Through 999](NEXT_SESSION_HISTORY_through-999.md). [Manifest](audits/docs-archive-through-999.json).
+
+Archive 1006: [Through 1006](NEXT_SESSION_HISTORY_through-1006.md). [Manifest](audits/docs-archive-through-1006.json).

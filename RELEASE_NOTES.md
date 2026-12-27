@@ -34,9 +34,11 @@
 
 **Verified 992:** 1,822 tests per zone; 266 public paths. [PR269](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/269) · [999 archive](RELEASE_NOTES_HISTORY_through-999.md).
 
-**Verified revision 999 ([PR270](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/270)):** 1,841 tests per zone, 272 exact public paths; eight desktop 320px/200% views no measured issues or short targets. Controlling cache verified19/19 core and food; 0/25 optional PDFs cached. [CI](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52093073895) · [Pages](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52094749765) · [Handoff](NEXT_SESSION.md).
+**Verified 999:** 1,841 tests per zone; 272 public paths. [PR270](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/270) · [1006 archive](RELEASE_NOTES_HISTORY_through-1006.md).
 
-**Published candidates 982–987:** exact prior details in [987 release archive](RELEASE_NOTES_HISTORY_through-987.md).
+**Verified revision 1006:** 1,860 tests per zone, 278 exact public paths, eight simulated doubled-text views without measured layout or target issues. Explicit primary and independent tasting-stage questions with exact return and literal-word scope.
+
+**Candidate 1012:** Archive verified 1006 documents and update current practical guide.
 
 **Candidate 1011:** Recheck all optional original PDFs in the controlling cache after saving; report eviction, edition changes, and separate core status.
 
@@ -48,19 +50,7 @@
 
 **Candidate 1007:** Named proof questions display only stored scoped proof, never calculated cocktail or unknown-bottle strength.
 
-**Candidate 1006:** Archive verified999 documentation, correct stale release heading and condense guide with full exact history retained.
-
-**Candidate 1005:** Reuse exact prospective source counts during the same render without preserving search history.
-
-**Candidate 1004:** Explain zero recorded source matches without implying a drink lacks a taste or ingredient.
-
-**Candidate 1003:** Independent tasting questions explicitly choose the reviewed stage and source, not primary palate.
-
-**Candidate 1002:** Exact quoted words also work in independent tasting sources without inferred texture aliases.
-
-**Candidate 1001:** Restore the exact stage-qualified question within standalone app; discoverable example.
-
-**Candidate 1000:** Exact primary-stage tasting questions scope to category and recorded words, not inferred venue taste.
+**Published candidates 1000–1006:** exact details in [1006 release archive](RELEASE_NOTES_HISTORY_through-1006.md).
 
 **Published candidates 993–999:** exact details in [999 release archive](RELEASE_NOTES_HISTORY_through-999.md).
 
@@ -111,3 +101,5 @@ Archive 987: [Through 987](RELEASE_NOTES_HISTORY_through-987.md). [Manifest](aud
 Archive 992: [Through 992](RELEASE_NOTES_HISTORY_through-992.md). [Manifest](audits/docs-archive-through-992.json).
 
 Archive 999: [Through 999](RELEASE_NOTES_HISTORY_through-999.md). [Manifest](audits/docs-archive-through-999.json).
+
+Archive 1006: [Through 1006](RELEASE_NOTES_HISTORY_through-1006.md). [Manifest](audits/docs-archive-through-1006.json).
