@@ -63,6 +63,8 @@ Verified [1127 (PR294)](NEXT_SESSION_HISTORY_through-1127.md): 2,189 tests/zone;
 ## Verified 1133 (PR295)
 Main 5ef2befbc6e8d1d2a10dda295c4ff9286f081354; 2,212 tests/zone, 411 exact paths; Chrome historical wording, reversed proof/price/stage and original component reload/return. [Exact archive](NEXT_SESSION_HISTORY_through-1133.md).
 
+## Candidate 1145 — suppress deferred source focus during requested close; explicit menu retry focuses the validated name, not newer queries.
+
 ## Candidate 1144 — precise original build and component name choices, with exact wording and optional dish-roster guard.
 
 ## Candidate 1143 — partial tasting, producer and origin questions explicitly select a listed source, preserving original scope and Back.
@@ -174,18 +176,16 @@ Candidate 1087 · Candidate 1086 · Candidate 1085 · Candidate 1084 · Candidat
 **Published 917–929** · Candidate 929 · Candidate 928 · Candidate 927 · Candidate 926 · Candidate 925 · Candidate 924 · Candidate 923 · Candidate 922 · Candidate 921 · Candidate 920 · Candidate 919 · Candidate 918 · Candidate 917
 [929 archive](NEXT_SESSION_HISTORY_through-929.md).
 
-## Earlier candidates, exact detail archived through verified 916
-
-[Exact 916 recovery record](NEXT_SESSION_HISTORY_through-916.md) preserves all prior candidate details, including the original source, tests, baseline, correction and chronology. Condensed index retained:
+## Earlier candidates · [exact 916 recovery record](NEXT_SESSION_HISTORY_through-916.md)
 
 Candidate 916 · Candidate 915 · Candidate 914 · Candidate 913 · Candidate 912 · Candidate 911 · Candidate 910 · Candidate 909 · Candidate 908 · Candidate 907 · Candidate 906 · Candidate 905 · Candidate 904 · Candidate 903 · Candidate 902 · Candidate 901 · Candidate 900
 
 ## Stable baseline and next priorities
 
-- Full review coverage remains 359 distinct / 360 stored beverage profiles including all 265 spirits; 67 listed / 70 stored dishes and 838 editorial pairing suggestions, 65 listed dishes with reviewed non-alcoholic suggestions. Supplemental 301 exact source references. These counts are carried forward from the unchanged catalog.
+- Unchanged catalog: 359 distinct/360 stored beverages, all 265 spirits; 67 listed/70 stored dishes, 838 editorial pairings; 65 dishes with nonalcoholic suggestions; 301 supplemental exact references.
 - Preserve canonical IDs, source dates, exact original training and duplicate synchronization, local saved data, source provenance and GitHub Pages offline behavior. No venue bottle claims, invented rates, allergens or flight contents.
 - Verified 813 (`b6d3ec124cc991adae1304fdae677902e1fe982b`): 296 independent samples; exact archived history retained through 899 and later.
-- Continue practical service workflows and focused usability/reliability assessment; no redundant features or invented evidence. Check latest PR and both CI jobs, verify actual Pages bytes, and report only meaningful verified results.
+- Continue practical service and reliability work; check both CI jobs, verified Pages bytes and meaningful results.
 
 Exact historical snapshots: [Through 499](NEXT_SESSION_HISTORY_through-499.md) · [Through 635](NEXT_SESSION_HISTORY_through-635.md) · [Through 710](NEXT_SESSION_HISTORY_through-710.md) · [Through 813](NEXT_SESSION_HISTORY_through-813.md) · [Through 899](NEXT_SESSION_HISTORY_through-899.md).
 [Archive 1051](NEXT_SESSION_HISTORY_through-1051.md). [Manifest](audits/docs-archive-through-1051.json).

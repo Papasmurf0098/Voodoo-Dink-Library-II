@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1144;
+const APP_REVISION = 1145;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -6424,7 +6424,9 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
     flushProfilePosition();
   }
   requestAnimationFrame(() => {
-    if (state.selectedId !== id) return;
+    // The close/back action takes priority even before browser traversal
+    // updates selectedId. Do not focus a source in a departing dialog.
+    if (state.selectedId !== id || closingProfile || profileBackPending || !elements.profileLayer.classList.contains('is-open')) return;
     // A native review scope or note can be focused before the initial
     // animation frame. Never replace an explicit focus in this new panel
     // with an older default landing target, including during food recovery.
@@ -11033,7 +11035,12 @@ async function completeFoodLoad(task,{initial=false,queryRetryRoute=''}={}) {
     if (state.selectedId) refreshProfileFoodContext(previousDish!==state.dish);
     else if (restoreFocus) elements.dishSelect.focus({preventScroll:true});
     else if(stillWaitingForQuery()){
-      const jump=document.querySelector('#foodProgramQueryJump'),pair=document.querySelector('#pairingQuestionJump'),drink=document.querySelector('#drinkQuestionJump');if(!jump.hidden&&!jump.disabled)jump.focus({preventScroll:true});else if(!pair.hidden&&!pair.disabled)pair.focus({preventScroll:true});else if(!drink.hidden&&!drink.disabled)drink.focus({preventScroll:true});
+      const jump=document.querySelector('#foodProgramQueryJump'),pair=document.querySelector('#pairingQuestionJump'),drink=document.querySelector('#drinkQuestionJump');
+      if(!jump.hidden&&!jump.disabled)jump.focus({preventScroll:true});else if(!pair.hidden&&!pair.disabled)pair.focus({preventScroll:true});else if(!drink.hidden&&!drink.disabled)drink.focus({preventScroll:true});
+      else {
+        const choice=document.querySelector('#availabilityNameChoices:not([hidden]) button:not([disabled])');
+        if(choice){choice.focus({preventScroll:true});choice.scrollIntoView?.({block:'start',behavior:'instant'});}
+      }
     }
     if (!initial && !undoAction) showToast('Food menu restored');
   } catch {

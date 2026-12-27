@@ -50,6 +50,8 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1133:** 2,212 tests per zone;411 paths, reversed exact evidence and reload. [PR295](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/295) · [Exact archive](RELEASE_NOTES_HISTORY_through-1133.md).
 
+**Candidate 1145:** Closing wins over delayed source focus; a recovered menu question focuses the exact identity choice.
+
 **Candidate 1144:** Short recipe names can resolve to an exact original build or ingredient wording; no food/drink guessing.
 
 **Candidate 1143:** Disambiguate a partial tasting, origin or producer question before opening a source.
