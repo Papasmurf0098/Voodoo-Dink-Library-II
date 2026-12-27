@@ -12,6 +12,8 @@
 
 **Verified 885 (rounds 870–885):** Both full CI suites 1,547/1,547, deployed and all 135 public files exactly verified; actual desktop narrow and doubled-text fixture passed. 184/184 eligible matching published numeric references, 122 label-check cases; exact prices and private recovery, no venue bottle confirmation. [Release PR](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/252).
 
+**Candidate 923:** One optional venue-weekday shortcut in the existing Refine program chooser; revalidates stale midnight and preserves filter/back state. Recorded menu reference, not current service confirmation.
+
 **Candidate 922:** Remove a live-observed enabled but meaningless Inspect full profile button from synthetic program group-rate cards; exact named product cards retain inspection and source return.
 
 **Candidate 921:** Fresh direct source-only query links now focus the actual answer, consistent with Enter, while ordinary results, anchors and saved same-tab history remain unchanged.

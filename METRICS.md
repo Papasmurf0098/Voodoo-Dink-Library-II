@@ -53,3 +53,5 @@ Actual 916 desktop browser 06:27 UTC: cached906 update ready, closed our tempora
 Follow-up actual desktop 906 fixture at 06:24 UTC: opened cached899 with update ready, closed only our temporary tab and reopened at exact906. Daily Drink Specials chart shows six exact source rows with group scope; simulated CSS320×568/root32px measured zero overflow and zero effective short targets. No physical phone, VoiceOver or installed-disconnect verification.
 
 - Candidate 922: one dead action removed from revealed synthetic group-rate cards, legitimate product inspection and menu source retained; function/handler validate canonical ID. Browser observation on 916 and RED test reproduce the defect; affected22/22 each zone.
+
+- Candidate 923: one explicit date-aware choice reduces exact-program lookup after opening Refine; seven New York weekday mappings plus midnight/DST. UTC15+1, NY16/16. No measured real-user effect or live service assertion.

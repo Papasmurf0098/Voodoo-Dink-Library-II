@@ -18,6 +18,10 @@ Follow-up actual 892 desktop fixture, 05:42 UTC: reopened exact revision892, Kid
 
 ## Resume the current batch
 
+## Candidate 923 — venue weekday beverage program shortcut
+
+Within the existing collapsed source-program chooser, one optional recorded weekday action opens Monday Bourbon Bash, Tuesday Fat Tuesday, Wednesday–Friday Happy Hour or weekend Brunch Special. Exact program charts retain original source wording/rate/date; this is not confirmation of hours, holidays, current stock or eligibility. Venue-day computed America/New_York independent of device, no automatic filter or program selection; stale midnight action refreshes and requires new click. Hidden for already open same program, private/narrow corpus/pending search/active study; retains other drink filters, Back restores original words. RED2→GREEN2; UTC15+1 and NY16/16, DST and midnight cases tested. No actual layout claim.
+
 ## Candidate 922 — eliminate dead synthetic-card profile action
 
 Actual public916 test: group-only card "Named Happy Hour Old Fashioneds · Happy Hour" displayed an enabled Inspect full profile button; clicking left profile closed and practice unchanged because the synthetic group ID is not a real drink. Reproduced RED in 921; 922 uses one actual canonical-profile guard for UI and handler, explicitly excludes program price cards. Group cards retain Reveal, Next/review and exact linked menu source; real named price cards still inspect the exact profile and return to revealed answer. No changed question, answer, fingerprint or source data. RED1→GREEN1; real named control retained, affected22/22 per zone. Exact fresh CI required.

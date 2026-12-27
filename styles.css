@@ -1276,3 +1276,5 @@ body { background-color: var(--obsidian); }
 #programReferenceSelect { min-height: 44px; }
 #programReferenceHint { display: block; margin: 6px 0; overflow-wrap: anywhere; }
 #programReferenceOpen { min-height: 44px; max-width: 100%; width: 100%; padding-inline: 10px; overflow-wrap: anywhere; font-size: .875rem; }
+#programReferenceDay { min-height: 44px; max-width: 100%; overflow-wrap: anywhere; text-align: left; }
+#programReferenceDayNote { display: block; margin: 6px 0 10px; overflow-wrap: anywhere; }
