@@ -6,6 +6,8 @@
 
 **Verified 885 (rounds 870–885):** Both full CI suites 1,547/1,547, deployed and all 135 public files exactly verified; actual desktop narrow and doubled-text fixture passed. 184/184 eligible matching published numeric references, 122 label-check cases; exact prices and private recovery, no venue bottle confirmation. [Release PR](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/252).
 
+**Candidate 902:** Two exact dessert scoop ordering practice cards share the existing source reference, without changing ordinary Dessert price/detail practice. Separate same-tab pause/resume.
+
 **Candidate 901:** Dessert browse and explicit ice cream questions show the separate additional scoop rate and five printed flavors from the Lunch/Dinner menu; never a standalone, Kids Menu, or inferred pairing price.
 
 **Candidate 900:** Ordering reference detours focus the actual answer instead of reopening the phone keyboard; manual dish search continues to focus the field. The table and public route are unchanged.

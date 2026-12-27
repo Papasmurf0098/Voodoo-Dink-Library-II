@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 901;
+const APP_REVISION = 902;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -213,7 +213,7 @@ const referenceStrengthStudyMode=mode=>mode==='strength'||mode==='strength-sourc
 const DISH_PRICE_STUDY_SERVICES=['Lunch','Dinner','Brunch','Dessert',...Object.keys(DISH_PROGRAMS)];
 const DISH_PRICE_STUDY_CHECKPOINTS=DISH_PRICE_STUDY_SERVICES.map(service=>'dish-price:'+service);
 const DISH_DETAIL_STUDY_SERVICES=['Lunch','Dinner','Brunch','Dessert'];
-const DISH_DETAIL_STUDY_SCOPES=[...DISH_DETAIL_STUDY_SERVICES.map(s=>'menu:'+s),'program:you-pick-2','options:All','options:Lunch','options:Dinner','ordering:kids','ordering:brunch'];
+const DISH_DETAIL_STUDY_SCOPES=[...DISH_DETAIL_STUDY_SERVICES.map(s=>'menu:'+s),'program:you-pick-2','options:All','options:Lunch','options:Dinner','ordering:kids','ordering:brunch','ordering:dessert'];
 const DISH_DETAIL_STUDY_CHECKPOINTS=DISH_DETAIL_STUDY_SCOPES.map(scope=>'dish-details:'+scope);
 const localDishStudyMode=mode=>mode==='dish-price'||mode==='dish-details';
 const BUILD_FIELD_CHECKPOINTS=['build-field:ingredients','build-field:build','build-field:ice','build-field:presentation'];
@@ -2795,11 +2795,13 @@ function dishDetailStudyScope(){
   const optionsOnly=document.querySelector('#dishRegularOptionsOnly').checked;
   if(!optionsOnly&&isAllergenReferenceQuery(query))return '';
   if(!optionsOnly&&isKidsMenuQuery(query))return 'ordering:kids';
+  if(!optionsOnly&&['','Lunch','Dinner','Dessert'].includes(service)&&isDessertScoopQuery(query)&&!['ice cream','dessert ice cream'].includes(query))return 'ordering:dessert';
   if(!optionsOnly&&(!service||service==='Brunch')&&['brunch sides','brunch side','odds n ends','odds and ends','brunch odds n ends','brunch odds and ends'].includes(query))return 'ordering:brunch';
   if(document.querySelector('#dishRegularOptionsOnly').checked)
     return ['', 'Lunch','Dinner'].includes(service)?'options:'+(service||'All'):'';
   return service==='program:you-pick-2'?service:DISH_DETAIL_STUDY_SERVICES.includes(service)?'menu:'+service:'';
 }
+function orderingStudyLabel(scope){return scope==='ordering:kids'?'Kids Menu ordering':scope==='ordering:dessert'?'dessert scoop ordering':'Brunch side prices';}
 function dishDetailEvidence(dish,scope=dishDetailStudyScope()){
   if(scope.startsWith('ordering:')){
     const card=getMenuOrderingStudyCards(scope.slice(9)).find(row=>row.id===dish?.id&&row.name===dish?.name);
@@ -3346,7 +3348,7 @@ function refreshStudyLabels(onlyMode=null) {
     const dishSpecial=mode==='dish-price'&&dishPriceStudySpecial();
     const dishOptions=mode==='dish-details'&&dishDetailStudyScope().startsWith('options:');
     const dishCombo=mode==='dish-details'&&dishDetailStudyScope()==='program:you-pick-2';
-    const orderingLabel=mode==='dish-details'&&dishDetailStudyScope().startsWith('ordering:')?(dishDetailStudyScope()==='ordering:kids'?'Kids Menu ordering':'Brunch side prices'):'';
+    const orderingLabel=mode==='dish-details'&&dishDetailStudyScope().startsWith('ordering:')?orderingStudyLabel(dishDetailStudyScope()):'';
     const label=orderingLabel?(matching?`Resume ${orderingLabel} (${position})`:`Study ${orderingLabel} (${available.count})`):dishCombo?(matching?`Resume recorded combination choices (${position})`:`Study recorded combination choices (${available.count})`):dishOptions?(matching?`Resume recorded ordering options (${position})`:`Study recorded ordering options (${available.count})`):dishSpecial?(matching?`Resume published dish special rates (${position})`:`Study published dish special rates (${available.count})`):special?(matching?`Resume published special rates (${position})`:`Study published special rates (${available.count})`):focusStage?(matching?`Resume ${focusStage} (${position})`:`Study ${focusStage} (${available.count})`):matching ? `${resume} (${position})` : `${start} (${available.count})`;
     if(button.textContent!==label)button.textContent=label;
   }
@@ -3653,12 +3655,12 @@ function renderStudy() {
     const scope=dishDetailStudyScope(),evidence=dishDetailEvidence(entry,scope);
     if(!evidence){closeStudy({discard:true});return;}
     if(evidence.kind==='ordering'){
-      const kids=scope==='ordering:kids',label=kids?'Kids Menu ordering':'Brunch side prices';
+      const kids=scope==='ordering:kids',dessert=scope==='ordering:dessert',label=orderingStudyLabel(scope);
       panel.innerHTML=`${header}<p id="studyProgress" role="status">${index+1} of ${cards.length} · ${label}</p>
         <h3 id="studyQuestion" tabindex="-1">${escapeHtml(entry.name)}</h3>
-        <p>${kids?'Recall the exact published ordering choices.':'Recall the published standalone Brunch side price.'}</p>
+        <p>${kids?'Recall the exact published ordering choices.':dessert?'Recall the published additional scoop charge or listed flavors.':'Recall the published standalone Brunch side price.'}</p>
         ${revealed?`<div id="studyAnswer" tabindex="-1" class="study-answer"><ul class="study-price-rows">${evidence.answer.map(answer=>`<li class="study-price-row">${escapeHtml(answer)}</li>`).join('')}</ul>
-        <p class="service-scope">${kids?'Kids Menu only. Prices, drink choices and meal hours not stated; dessert is not stated as included.':'Standalone menu price, not an included side, substitution or add-on charge.'} Confirm current availability and preparation; not an allergen statement.</p>
+        <p class="service-scope">${kids?'Kids Menu only. Prices, drink choices and meal hours not stated; dessert is not stated as included.':dessert?'Lunch and Dinner dessert sections only. This is not a standalone dessert price or Kids Menu charge.':'Standalone menu price, not an included side, substitution or add-on charge.'} Confirm current availability and preparation; not an allergen statement.</p>
         <p class="service-scope">Source checked ${escapeHtml(evidence.checkedAt)}.</p>${studyActionsMarkup()}<a class="training-source-link" href="${escapeAttribute(evidence.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated ordering source (opens in new tab)">Menu source ↗</a></div>`:studyActionsMarkup()}`;
       panel.querySelector('#studyTitle').textContent=label+' practice';
       return;

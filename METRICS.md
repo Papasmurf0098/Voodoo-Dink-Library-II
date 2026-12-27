@@ -4,6 +4,7 @@
 |---|---|
 | 892 verified release | 1,560/1,560 each NY22 and UTC24, 44 release hashes, Pages all3 successful, 135/135 exact public files. Desktop fixture retained cached prior revision; no live892 layout or physical-device verification. |
 | 885 verified release | 1,547/1,547 each NY22 and UTC24, 44 release hashes, 135/135 exact public files, Pages all 3 jobs successful. Live narrow fixture 320×568 root32, no overflow/effective short target, Saved0. No physical phone claim. |
+| 902 candidate | Two separately scoped additional dessert scoop ordering recall cards with stable IDs and source fingerprint; ordinary Dessert base study retained, notes hidden, no stored answer. RED2→GREEN2; affected21/21 each zone. |
 | 901 candidate | Five exact printed ice cream flavors and one additional-scoop rate, scope separate; ordinary Dessert base prices and search preserved. RED2→GREEN2; 16/16 each zone. |
 | 900 candidate | Contextual Kids, Brunch, and allergen answer headings focus directly after native toggle, avoiding search field focus; ordinary open remains unchanged. RED2→GREEN2; affected18/18 each zone. |
 | 899 candidate | Exact Kids and allergen reference no longer displays unrelated Happy Hour chart/ordinary lookup instructions, while prior special scope and selection remain intact. RED1→GREEN1; broad20/20 each zone. |

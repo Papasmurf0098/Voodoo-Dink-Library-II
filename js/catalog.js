@@ -1126,6 +1126,10 @@ export function getMenuOrderingStudyCards(kind){
     {id:'ordering:kids:rule',name:'Kids Menu · age and included choices',answer:[KIDS_MENU_REFERENCE.age,KIDS_MENU_REFERENCE.rule]},
     ...KIDS_MENU_REFERENCE.groups.map(group=>({id:'ordering:kids:'+group.id,name:'Kids Menu · '+group.label,answer:[...group.items]}))
   ].map(row=>({...row,sourceUrl:KIDS_MENU_REFERENCE.sourceUrl,checkedAt:KIDS_MENU_REFERENCE.checkedAt,kind:'kids'}));
+  if(kind==='dessert')return [
+    {id:'ordering:dessert:scoop-rate',name:'Additional ice cream scoop · charge',answer:[DESSERT_SCOOP_REFERENCE.rate]},
+    {id:'ordering:dessert:scoop-flavors',name:'Additional ice cream scoop · listed flavors',answer:[...DESSERT_SCOOP_REFERENCE.flavors]}
+  ].map(row=>({...row,sourceUrl:DESSERT_SCOOP_REFERENCE.sourceUrl,checkedAt:DESSERT_SCOOP_REFERENCE.checkedAt,kind:'dessert'}));
   if(kind==='brunch')return BRUNCH_STANDALONE_ORDERING.map(row=>({id:'ordering:brunch:'+row.id,name:row.name,answer:[row.rate],sourceUrl:BRUNCH_ORDERING_REFERENCE.sourceUrl,checkedAt:BRUNCH_ORDERING_REFERENCE.checkedAt,kind:'brunch'}));
   return [];
 }
