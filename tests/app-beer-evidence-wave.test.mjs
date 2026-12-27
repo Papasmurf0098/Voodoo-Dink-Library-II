@@ -43,7 +43,7 @@ test('explicit stage notes distinguish thin vs full texture, aroma vs finish, an
  assert.ok(tastingMatchLines(gold,'bitterness','Additional finish').length);
  assert.deepEqual(tastingMatchLines(gold,'dry','Additional finish'),[]);
  const scope={family:'Beer',category:'All',scope:'all',query:'',favorites:new Set(),recent:[],confidence:'All',dish:'',flavor:'',menu:'',tastingOnly:true};
- for(const [stage,count] of [['Additional references',10],['Additional aroma',7],['Additional palate / texture',10],['Additional finish',5]])assert.equal(filterCatalog(entries,{...scope,tastingStage:stage}).length,count,stage);
+ for(const [stage,count] of [['Additional references',13],['Additional aroma',9],['Additional palate / texture',12],['Additional finish',7]])assert.equal(filterCatalog(entries,{...scope,tastingStage:stage}).length,count,stage);
 });
 test('beer-specific finish lookup opens the exact judge source without conflating historical reference and current venue bottle',async()=>{
  const ui=await mount('?family=Beer&tasting=1&tastingStage=Additional+finish&q=pepper');

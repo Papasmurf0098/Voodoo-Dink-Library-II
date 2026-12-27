@@ -57,7 +57,7 @@ test('service brief offers an exact dated additional tasting shortcut without su
     assert.equal(ui.win.location.href,route);assert.equal(ui.$('#profileTitle').textContent,'Campari');
     assert.equal(ui.win.document.querySelectorAll('#profileIndependentTasting').length,1);
   }finally{ui.close();}
-  const none=await mount('?drink=pimms-no-1-cup');
+  const none=await mount('?drink=ghost-blanco-tequila');
   try{
     assert.equal(none.$('#profileService [data-profile-section="profileIndependentTasting"]'),null);
     assert.equal(none.$('#profileIndependentTasting'),null);

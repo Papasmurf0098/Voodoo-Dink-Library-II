@@ -31,7 +31,7 @@ test('compare shows tasting jump only for an exact available reference and count
  // Aperol has a verified dated independent reference as of round464.
  // Use another genuinely unreviewed-in-this-corpus primary to retain the
  // exact one/no-reference behavior rather than asserting stale absence.
- const ui=await mount('?drink=pimms-no-1-cup');
+ const ui=await mount('?drink=ghost-blanco-tequila');
  try{
   compare(ui,'Campari','campari');
   const jump=ui.$('[data-action="compare-jump-tasting"]');assert.ok(jump);

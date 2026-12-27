@@ -19,8 +19,12 @@ test('modern core rye sample references cover five exact profiles, excluding pri
   assert.ok(ref.sourceUrl.endsWith(url));assert.match(ref.rows.find(x=>x.stage==='Texture / palate').line,body);assert.match(ref.rows.find(x=>x.stage==='Finish').line,finish);
   assert.equal(getIndependentTastingReference({...e,name:name+' Private Barrel'}),null);
  }
- for(const id of ['whistlepig-12-year-private-barrel-old-world-style-rye-selection','belle-meade-single-barrel-bourbon'])
+ for(const id of ['whistlepig-12-year-private-barrel-old-world-style-rye-selection'])
   assert.equal(getIndependentTastingReference(data.find(e=>e.id===id)),null);
+ // Belle Meade single barrel has its own 2026 independent reference, not the BTI core expression.
+ const belle=getIndependentTastingReference(data.find(e=>e.id==='belle-meade-single-barrel-bourbon'));
+ assert.equal(belle.sourceName,'Mark Pringle / The People’s Bourbon Review');
+ assert.match(belle.dateLabel,/barrel 547185.*bottle 43.*121.74 proof/);
  // Later historical tastings have their own exact identities and must never inherit this modern BTI cohort.
  for(const [id,source,year,scope] of [
   ['whistlepig-18-year-double-malt-rye','WhiskyCast','2019',/18-year Double Malt 46%/],
