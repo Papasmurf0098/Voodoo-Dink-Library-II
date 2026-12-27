@@ -1279,3 +1279,12 @@ body { background-color: var(--obsidian); }
 #programReferenceOpen { min-height: 44px; max-width: 100%; width: 100%; padding-inline: 10px; overflow-wrap: anywhere; font-size: .875rem; }
 #programReferenceDay { min-height: 44px; max-width: 100%; overflow-wrap: anywhere; text-align: left; }
 #programReferenceDayNote { display: block; margin: 6px 0 10px; overflow-wrap: anywhere; }
+
+/* One optional, non-sticky question guide. Closed by default; no extra
+   source panels until the user submits an example. */
+.search-question-help { min-width: 0; max-width: 100%; }
+.search-question-help[open] { flex-basis: 100%; }
+.search-question-help summary, .search-question-help button { min-height: 44px; max-width: 100%; overflow-wrap: anywhere; text-align: left; }
+.search-question-help summary { display: list-item; width: fit-content; cursor: pointer; }
+.search-question-help p { color: var(--muted); margin: 8px 0; font-size: .875rem; overflow-wrap: anywhere; }
+.search-question-examples { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
