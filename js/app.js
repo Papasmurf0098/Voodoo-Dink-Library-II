@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1036;
+const APP_REVISION = 1037;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -5734,6 +5734,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
       <nav class="profile-chapters" aria-label="Inside this profile">
         <button data-profile-section="profileOverview">Overview</button>
         <button data-profile-section="profileService">Service brief</button>
+        ${!studyRound&&getPublishedRegularDrinkPriceRates(entry).length?'<button data-profile-section="'+(entry.family==='Cocktail'?'profileMenuSections':'profileRegularMenuPrice')+'">Recorded menu prices</button>':''}
         ${getSupplementalIngredientNotes(entry).length ? '<button data-profile-section="profileIngredientNotes">Ingredient product notes</button>' : getIngredientTermNotes(entry).length ? '<button data-profile-section="profileIngredientNotes">Ingredient terms</button>' : getConsolidatedProductNote(entry)?'<button data-profile-section="profileIngredientNotes">Producer product reference</button>':''}
         ${labelTerms.length ? '<button data-profile-section="profileLabelTerms">Label terms</button>' : ''}
         ${getBuildSheet(entry)?.text ? '<button data-profile-section="profileTraining">Training build</button>' : ''}
@@ -8056,7 +8057,7 @@ function beverageMenuSectionMarkup(entry) {
   const dates=[...new Set([...sections.map(beverageMenuSectionCheckedAt),...context.map(note=>note.checkedAt)])];
   const regularPrices=getPublishedRegularCocktailPrices(entry);
   const otherSections=sections.filter(id=>!regularPrices.some(price=>price.section===id));
-  return `<div id="profileMenuSections" class="service-menu-sections">
+  return `<div id="profileMenuSections" class="service-menu-sections" tabindex="-1">
     ${sections.length?`<p class="service-scope"><strong>${studyRound?'Menu sections':'Browse menu sections'}:</strong>${studyRound&&!regularPrices.length?' '+menuSectionNamesMarkup(sections,entry):''}</p>`:''}
     ${regularMenuPricesMarkup(entry,regularPrices)}
     ${brunchMenuPricesMarkup(entry)}
@@ -8209,7 +8210,7 @@ function otherMenuPriceMarkup(entry) {
   const price=getPublishedOtherMenuPrice(entry);
   if(!price)return '';
   const flight=price.heading==='Whiskey flights';
-  return `<p class="service-scope profile-other-price">Published ${flight?'flight total':'regular beverage price'}: <strong>${escapeHtml(price.rate)}</strong> · ${escapeHtml(price.heading)}. Checked ${escapeHtml(price.checkedAt)}; confirm current price and ${flight?'eligibility; not confirmation of flight contents or portion':'portion'}. <a class="training-source-link" href="${escapeAttribute(price.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Published regular menu price source (opens in new tab)">Menu source ↗</a></p>`;
+  return `<p id="profileRegularMenuPrice" class="service-scope profile-other-price" tabindex="-1">Published ${flight?'flight total':'regular beverage price'}: <strong>${escapeHtml(price.rate)}</strong> · ${escapeHtml(price.heading)}. Checked ${escapeHtml(price.checkedAt)}; confirm current price and ${flight?'eligibility; not confirmation of flight contents or portion':'portion'}. <a class="training-source-link" href="${escapeAttribute(price.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Published regular menu price source (opens in new tab)">Menu source ↗</a></p>`;
 }
 // Prioritize direct source access when the guest-facing brief needs a material
 // qualification; ordinary verified profiles keep their existing source section.

@@ -4,19 +4,13 @@
 
 **Verified releases 916–987:** exact PR links, tests and deployed path counts in [1012 archive](RELEASE_NOTES_HISTORY_through-1012.md) and [992 archive](RELEASE_NOTES_HISTORY_through-992.md).
 
-**Verified 992:** 1,822 tests per zone; 266 public paths. [PR269](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/269) · [999 archive](RELEASE_NOTES_HISTORY_through-999.md).
-
-**Verified 999:** 1,841 tests per zone; 272 public paths. [PR270](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/270) · [1006 archive](RELEASE_NOTES_HISTORY_through-1006.md).
-
-**Verified 1006:** 1,860 tests per zone; 278 public paths. [PR271](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/271) · [1012 archive](RELEASE_NOTES_HISTORY_through-1012.md).
-
-**Verified 1012:** 1,875 tests per zone; 284 public paths, 25/25 saved originals. [PR272](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/272) · [1018 archive](RELEASE_NOTES_HISTORY_through-1018.md).
-
-**Verified revision 1018:** 1,890 tests per zone, 290 exact public paths. Live update retains all 25 originals; direct ABV comparison and precise single-number evidence. Zero-match answer 472→437px on doubled-text phone simulation. [PR273](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/273).
+**Verified 992–1018:** 1,822→1,890 tests per zone, 266→290 public paths. Exact PRs and browser observations in [1024 release archive](RELEASE_NOTES_HISTORY_through-1024.md).
 
 **Verified 1024:** 1,909 tests per zone; 296 exact public paths, cache retained 25 originals; proof and price-budget pairing workflows verified. [PR274](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/274).
 
 **Verified 1030:** 1,926 tests per zone; 302 exact public paths, fresh cache 25 originals verified; price comparison and direct budget pairings. [PR275](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/275).
+
+**Candidate 1037:** Add direct recorded-menu-price navigation in existing profile section chooser when a regular rate exists.
 
 **Candidate 1036:** Explicit counted single-group recovery from a zero exact ingredient/tasting conjunction, with exact Back.
 
