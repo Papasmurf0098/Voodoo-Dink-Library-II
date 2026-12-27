@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1074;
+const APP_REVISION = 1075;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -6014,6 +6014,19 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
   const markedTrainingField=componentSources&&componentMode==='training'&&!componentSources.recordedMatches.length?elements.profilePanel.querySelector('#training-field-ingredients'):null;
   const componentTrainingLines=markedTrainingField?[...markedTrainingField.querySelectorAll('li')].filter(node=>componentSources.trainingMatches.includes(node.textContent)):[];
   for(const line of componentTrainingLines)line.dataset.componentSourceHit='true';
+  // The reciprocal source control used to sit several screens above a
+  // unique exact landing at enlarged mobile text. Move the existing
+  // control next to that line without putting action text inside a source
+  // list item, duplicating controls, or changing any original line order.
+  if(componentTrainingLines.length===1&&componentSources.trainingMatches.length===1){
+    const line=componentTrainingLines[0],list=line.parentElement,switchBack=markedTrainingField.querySelector('[data-ingredient-source-switch="recorded"]');
+    if(switchBack&&list?.tagName==='UL'&&list.parentElement===markedTrainingField){
+      const tail=list.cloneNode(false);
+      while(line.nextElementSibling)tail.append(line.nextElementSibling);
+      list.after(switchBack);switchBack.classList.add('component-source-return');
+      if(tail.childElementCount){tail.setAttribute('aria-label','Remaining original ingredient lines');switchBack.after(tail);}
+    }
+  }
   const componentTrainingTarget=explicitComponentMode==='training'&&componentTrainingLines.length===1&&componentSources.trainingMatches.length===1?componentTrainingLines[0]:null;
   if(componentTrainingTarget){componentTrainingTarget.tabIndex=-1;componentTrainingTarget.setAttribute('aria-describedby','trainingFieldScope');}
   const exactTrainingTarget=exactTrainingLines.length===1?exactTrainingLines[0]:exactReverseLines.length===1?exactReverseLines[0]:componentTrainingTarget;
