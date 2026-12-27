@@ -4,11 +4,11 @@
 
 ## Current release
 
-Verified revision 1024: [PR274](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/274), 1,909 tests per zone, 296 exact files; all 25 cached originals survived update. Eight doubled-text narrow-screen checks, no physical phone or disconnect test.
+Verified revision 1030: [PR275](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/275), 1,926 tests per zone, 302 exact files; fresh browser cached all 25 originals. Eight doubled-text narrow-screen checks, no physical phone or disconnect test.
 
 ## Quick guide
 
-- **Search:** drink name, flavor, price, strength or exact question: “Which cocktails contain orgeat?”, “Which original cocktail builds use orgeat?”, “Which bourbons have vanilla on the palate?” or “How much is Gumbo Ya Ya?”. Open counted source results explicitly; return to the exact previous question. Quotes match recorded words; remove for word starts. Primary and independent tasting stages remain separate. Actions wait for committed text composition. No allergen clearance.
+- **Search:** drink name, flavor, price, strength or exact question: “Which cocktails contain lemon and orgeat?”, “Which original cocktail builds use orgeat?”, “Which bourbons have vanilla on the palate?” or “How much is Gumbo Ya Ya?”. Open counted source results explicitly; very small matches can preview exact names, and Back restores the previous question. Quotes match recorded words; remove for word starts. Primary and independent tasting stages remain separate. Actions wait for committed text composition. No allergen clearance.
 - **Refine:** family, category, dish, flavor, strength evidence, menu status/section or corpus (all, recorded ingredients, original training, primary/independent tasting). Seven venue programs and weekday shortcuts have dated scopes, not verified eligibility/service. Regular price ranges/budgets retain original serving units, separate from promotions.
 - **Profiles:** service brief leads with documented palate or expectation, pairings, strength and caveats. Full aroma/body/finish and conditional sources remain. Saved label-check group can prepare a blank inspection checklist, not confirm stock/proof.
 - **Food:** named components, service, regular price/portion or dated special. Kids/sides/ordering/allergen guides are source references only. One/two dishes show shared/separate reviewed suggestions and reasons. Ask “Which beers under $8 pair with Frenchmen Fried Oysters?” for recorded regular placement matches, or name two dishes for shared options; clear only a restrictive budget and restore it explicitly. One or two singly priced matches show exact names and recorded rates before opening. Exact returns retain context.
@@ -102,3 +102,5 @@ Archive 1012: [README](README_HISTORY_through-1012.md) · [NEXT_SESSION](NEXT_SE
 Archive 1018: [README](README_HISTORY_through-1018.md) · [NEXT_SESSION](NEXT_SESSION_HISTORY_through-1018.md) · [BACKLOG](BACKLOG_HISTORY_through-1018.md) · [METRICS](METRICS_HISTORY_through-1018.md) · [RELEASE_NOTES](RELEASE_NOTES_HISTORY_through-1018.md). [Manifest](audits/docs-archive-through-1018.json).
 
 Archive 1024: [README](README_HISTORY_through-1024.md) · [NEXT_SESSION](NEXT_SESSION_HISTORY_through-1024.md) · [BACKLOG](BACKLOG_HISTORY_through-1024.md) · [METRICS](METRICS_HISTORY_through-1024.md) · [RELEASE_NOTES](RELEASE_NOTES_HISTORY_through-1024.md). [Manifest](audits/docs-archive-through-1024.json).
+
+Archive 1030: [README](README_HISTORY_through-1030.md) · [NEXT_SESSION](NEXT_SESSION_HISTORY_through-1030.md) · [BACKLOG](BACKLOG_HISTORY_through-1030.md) · [METRICS](METRICS_HISTORY_through-1030.md) · [RELEASE_NOTES](RELEASE_NOTES_HISTORY_through-1030.md). [Manifest](audits/docs-archive-through-1030.json).
