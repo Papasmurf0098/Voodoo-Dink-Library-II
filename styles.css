@@ -1296,3 +1296,11 @@ body { background-color: var(--obsidian); }
 .search-question-examples { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
 .search-question-group { margin-top: 10px; min-width: 0; max-width: 100%; }
 .search-question-group h3 { font-size: .875rem; margin: 0 0 6px; overflow-wrap: anywhere; color: var(--gold); }
+
+/* Smallest phone-width layout: reclaim decorative side gutters for readable
+   answer lines; keep a stable page grid at rest and a comfortable target. */
+@media (max-width: 360px) {
+  .app-shell { padding-inline: 12px; }
+  .library-stage { padding-inline: 8px; }
+  .direct-answer { padding-inline: 7px; }
+}
