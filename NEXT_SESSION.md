@@ -14,6 +14,10 @@ Earlier verified 924, 916 and 906 full evidence is preserved in the exact [929 r
 
 ## Resume the current batch
 
+## Candidate 944 — explicit global food budget opens exact regular food price lookup
+
+Explicit food/dishes/menu-dishes subject plus existing currency-only expression, e.g. “What dishes are under $12?” offers separate local food-price action. Actual catalog under $12 has 9 pairing dishes and 5 distinct standalone brunch ordering references; label counts both separately. No beverage-price inference, preserved global query/family/dish/results; local Any service exact bounded amount only, focus-only return; zero-source price opens honest zero scope, incompatible/stale/tampered action rejected. Optional food unavailability uses existing contextual guarded retry and restores action only when waiting. No promotions, combos, per-person total, tax or tips inferred; invalid bounds rejected. RED missing export→GREEN, related15/15 both, final guard/archive18/18 per zone, no data changes.
+
 ## Candidate 943 — natural exact regular budget lookup wording
 
 Bounded context-neutral lookup phrases (“Show me $7”, “What can I get under $12?”) and exact less-than/below/up-to/no-more-than operators reuse existing explicit currency grammar. Strict vs inclusive bounds unchanged; retain explicit dollar symbol, no ambiguous product words, totals, tips, units or present-day claim. Actual Beer $7 Stella draft and local Gumbo < $12 portion show same exact source, independent global/local state retained. Related drink/food/compare/table price tests15/15 each zone, RED2→GREEN2. No data change.
