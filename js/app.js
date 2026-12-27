@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1073;
+const APP_REVISION = 1074;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -1224,6 +1224,19 @@ function bindEvents() {
 
 function handleClick(event) {
   noteCollectionInteraction();
+  // Native details' toggle event is queued, so a rapid reload can snapshot
+  // the old disclosure state. Handle the two known original-source summary
+  // activations synchronously; native keyboard activation still emits click.
+  // Do not intercept nested interactive descendants or other details.
+  const sourceSummary=event.target.closest('summary'),sourceDetails=sourceSummary?.parentElement;
+  if(state.selectedId&&!closingProfile&&!profileBackPending&&!event.defaultPrevented&&event.button<=0&&
+     !event.metaKey&&!event.ctrlKey&&!event.altKey&&!event.shiftKey&&sourceDetails?.matches('#profileTraining,#compareTraining')&&
+     sourceSummary===sourceDetails.querySelector(':scope > summary')&&elements.profilePanel.contains(sourceDetails)&&
+     !sourceSummary.closest('[hidden],[inert]')&&!sourceDetails.parentElement.closest('details:not([open])')&&!event.target.closest('a,button,input,select,textarea,label,[role="button"]')){
+    event.preventDefault();sourceDetails.open=!sourceDetails.open;
+    if(sourceDetails.id==='profileTraining')syncTrainingBuildJump();
+    rememberProfilePosition(sourceSummary);flushProfilePosition();return;
+  }
   const spinTarget = event.target.closest('[data-spin]');
   if (spinTarget) { spinRolodex(Number(spinTarget.dataset.spin)); return; }
   if (suppressCardClick && event.target.closest('.rolodex-card')) { event.preventDefault(); return; }
@@ -1253,7 +1266,7 @@ function handleClick(event) {
        !(toOriginal||toRecorded)||sourceSwitch!==(toOriginal?recorded.querySelector('[data-ingredient-source-switch="original"]'):
        original.querySelector('[data-ingredient-source-switch="recorded"]'))||(toRecorded&&!build.open))return;
     if(toOriginal){build.open=true;syncTrainingBuildJump();}
-    focusProfileReadingTarget(toOriginal?original:recorded);
+    focusProfileReadingTarget(toOriginal?original:recorded);rememberProfilePosition();flushProfilePosition();
     return;
   }
   const sectionLink = event.target.closest('[data-profile-section]');
