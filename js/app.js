@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1071;
+const APP_REVISION = 1072;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -2337,6 +2337,15 @@ function handleClick(event) {
     checkpointComparisonPosition();
   } else if (action === 'compare-more') {
     expandCompareResults();
+  } else if(action==='compare-open-single-build'){
+    const compare=elements.profilePanel.querySelector('#profileCompare'),output=compare?.querySelector('#compareOutput');
+    const left=state.entries.find(entry=>entry.id===state.selectedId),right=state.entries.find(entry=>entry.id===output?.dataset.compareId);
+    const gap=left&&right?exactBuildGap([left,right]):null,source=gap?.available.length===1?gap.available[0]:null;
+    if(!source||output.hidden||!usableComparisonFocus(actionTarget,compare)||actionTarget!==output.querySelector('#compareBuildGap [data-action="compare-open-single-build"]')||source.id!==actionTarget.dataset.profileId)return;
+    if(source.id===left.id){
+      const training=elements.profilePanel.querySelector('#profileTraining'),field=training?.querySelector('#training-field-ingredients');
+      if(!field)return;training.open=true;syncTrainingBuildJump();focusProfileReadingTarget(field);rememberProfilePosition();flushProfilePosition();
+    }else openProfile(source.id,actionTarget,{drinkQuestion:'training'});
   } else if (action === 'compare-open-profile') {
     openProfile(actionTarget.dataset.profileId,actionTarget);
   } else if(action==='compare-jump-strength'||action==='compare-return-strength'){
@@ -5938,8 +5947,9 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
   }
   const priceQuestionTarget=!fromHistory&&drinkQuestion==='price'?elements.profilePanel.querySelector('#profilePriceLookup'):null;
   const priceCompareTarget=!fromHistory&&drinkQuestion==='compare'&&drinkQuestionUnit==='price-compare'?elements.profilePanel.querySelector('#compareMenuPriceHeading'):null;
-  const buildCompareTarget=!fromHistory&&drinkQuestion==='compare'&&drinkQuestionUnit==='build-compare'?elements.profilePanel.querySelector('#compareBuildFieldScope'):null;
-  if(buildCompareTarget)buildCompareTarget.closest('#compareTraining').open=true;
+  const buildCompareTarget=!fromHistory&&drinkQuestion==='compare'&&drinkQuestionUnit==='build-compare'?elements.profilePanel.querySelector('#compareBuildFieldScope')||elements.profilePanel.querySelector('#compareBuildGapTitle'):null;
+  const comparedBuild=buildCompareTarget?.closest('#compareTraining');
+  if(comparedBuild)comparedBuild.open=true;
   const tastingCompareTarget=!fromHistory&&drinkQuestion==='compare'&&drinkQuestionUnit==='tasting-compare'?elements.profilePanel.querySelector('#compareTastingStart'):null;
   const strengthCompareTarget=!fromHistory&&drinkQuestion==='compare'&&['abv-compare','proof-compare'].includes(drinkQuestionUnit)
     ?elements.profilePanel.querySelector('#compareStrengthHeading'):null;
@@ -6425,6 +6435,8 @@ const COMPARISON_FOCUS_TARGETS=Object.freeze({
   'dish-select':'#compareDishSelect',
   'recipe-training':'#compareTraining > summary',
   'recipe-field-scope':'#compareBuildFieldScope',
+  'recipe-gap-heading':'#compareBuildGapTitle',
+  'recipe-gap-open':'#compareBuildGap [data-action="compare-open-single-build"]',
   'confirmation-summary':'#compareConfirmation > summary',
   'recipe-recorded':'#compareIngredientRow h4',
   'recipe-jump':'[data-action="compare-jump-recipe"]',
@@ -7162,6 +7174,17 @@ const TRAINING_REFERENCE_FIELDS = [
   ['ice', 'Ice / method as listed'],
   ['presentation', 'Glass and garnish as listed'],
 ];
+function exactBuildGap(entries){
+  const question=exactNamedDrinkComparison(state.query);
+  if(question?.unit!=='build-compare'||question.entry.id!==entries[0]?.id||question.second.id!==entries[1]?.id)return null;
+  const available=entries.filter(entry=>getBuildSheet(entry)?.text),missing=entries.filter(entry=>!getBuildSheet(entry)?.text);
+  return missing.length?{available,missing}:null;
+}
+function buildComparisonGapMarkup(entries){
+  const gap=exactBuildGap(entries);if(!gap)return '';
+  const available=gap.available[0];
+  return `<section id="compareBuildGap" aria-labelledby="compareBuildGapTitle" class="compare-row"><h4 id="compareBuildGapTitle" tabindex="-1">Original comparison unavailable</h4><p class="comparison-hint">No two-source original comparison. Separate original training references are not confirmed current house recipes.</p><p>${gap.missing.map(entry=>escapeHtml(entry.name)+' · no exact original training page').join(' · ')}</p>${available?`<button type="button" class="text-button training-product-note-jump" data-action="compare-open-single-build" data-profile-id="${escapeAttribute(available.id)}">Open separate original for ${escapeHtml(available.name)} ↓</button>`:''}</section>`;
+}
 function comparisonTrainingMarkup(entries) {
   const sheets=entries.map(getBuildSheet);
   if(!sheets.every(sheet=>sheet?.text))return '';
@@ -7343,6 +7366,7 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen,confirmatio
   const tastingQuestion=exactNamedDrinkComparison(state.query);
   const directTasting=tastingQuestion?.unit==='tasting-compare'&&tastingQuestion.entry.id===left.id&&tastingQuestion.second.id===right.id;
   output.innerHTML = `<div class="compare-output-heading"><h3 id="compareHeading" tabindex="-1">Drink comparison</h3><div class="compare-output-actions"><button type="button" class="text-button" data-action="share-comparison">Share comparison</button><button class="text-button" data-action="compare-clear">Clear comparison</button></div></div>
+    ${buildComparisonGapMarkup([left,right])}
     <button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-strength" aria-controls="compareStrengthReference">Jump to strength references ↓</button>
     <button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-pairings" aria-controls="comparePairingRow" hidden>Jump to food pairing suggestions ↓</button>
     ${priceMarkup?'<button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-price" aria-controls="compareMenuPriceReference">Jump to menu prices ↓</button>':''}

@@ -22,6 +22,8 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1061:** 2,001 tests per zone, 332 published paths; actual toolbar visible at desk and 320×568/200% CSS text. [PR281](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/281).
 
+**Candidate 1072:** Exact original comparison gaps show available single-source jump or two-source absence in the comparison itself.
+
 **Candidate 1071:** Named original build comparison opens exact training sources with explicit missing-source recovery.
 
 **Candidate 1070:** Compare tasting notes for exact pair, with separate scoped previews and direct primary tasting landing.
