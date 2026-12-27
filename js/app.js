@@ -1,6 +1,6 @@
 import { loadCatalog, loadFood } from './data.js';
 import { getBuildSheet, getRecipeContrast, getSupplementalIngredientNotes, buildSupplementalRecipeReferences, getIngredientTermNotes, getTrainingTechniqueNotes, getTermStudyCards, getProductStudyCards, getConsolidatedProductNote, supplementalTrainingEvidenceLabel } from './build-sheets.js';
-import { getStyleGuides, getStyleStudyCards, getWhiskeyLabelTerms, STYLE_GUIDES_CHECKED_AT } from './style-guides.js';
+import { getStyleGuides, getStyleStudyCards, exactStyleGuideQuestion, getWhiskeyLabelTerms, STYLE_GUIDES_CHECKED_AT } from './style-guides.js';
 import { pairingGuidance, pairingExamples, splitSharedPairingCautions } from './pairing-guidance.js';
 import { partitionSources, accessStatusLabel, reviewStatusLabel, getIndependentTastingReference, getProductStrengthReference, getAlternateStrengthReference } from './provenance.js';
 import { FILTER_DEFAULTS, readRoute, routeUrl, profileUrl, comparisonUrl, resolveDishRoute } from './route.js';
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 985;
+const APP_REVISION = 986;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -502,7 +502,7 @@ function renderShell() {
           <div id="categoryTabs" class="category-tabs"></div>
         </nav>
         <details id="styleGuide" class="style-guide" hidden>
-          <summary>Style guide ${icon('chevron-down')}</summary>
+          <summary><span id="styleGuideSummary">Style guide</span> ${icon('chevron-down')}</summary>
           <button class="text-button style-study-start" data-action="study-start-style" aria-controls="studyPanel" aria-expanded="false">Practice styles</button>
           <div id="styleGuideTopics"></div>
         </details>
@@ -744,6 +744,7 @@ function renderShell() {
           <button type="button" id="drinkQuestionJump" class="text-button dish-kids-jump" data-action="open-drink-question" hidden disabled></button>
           <p id="drinkQuestionFilterNotice" class="search-scope-notice" role="status" hidden></p>
           <button type="button" id="drinkQuestionFilterRecovery" class="text-button dish-kids-jump" data-action="recover-exact-drink-question" hidden disabled></button>
+          <button type="button" id="styleQuestionJump" class="text-button dish-kids-jump" data-action="open-style-question" hidden disabled></button>
           <button type="button" id="pairingQuestionJump" class="text-button dish-kids-jump" data-action="open-pairing-question" hidden disabled></button>
           <button type="button" id="pairingQuestionReturn" class="text-button dish-kids-jump" data-action="return-pairing-question" hidden disabled>Restore previous pairing search ↑</button>
           <button type="button" id="foodProgramQueryJump" class="text-button dish-kids-jump" data-action="open-exact-food-program" hidden disabled></button>
@@ -941,6 +942,8 @@ function bindEvents() {
     selectedDishNoteOrigin=null;refreshSelectedDishProgramActions(true);
     document.querySelector('#drinkQuestionFilterNotice').hidden=true;document.querySelector('#drinkQuestionFilterNotice').textContent='';
     document.querySelector('#drinkQuestionFilterRecovery').hidden=true;document.querySelector('#drinkQuestionFilterRecovery').disabled=true;
+    const styleQuestion=document.querySelector('#styleQuestionJump');styleQuestion.hidden=true;styleQuestion.disabled=true;
+    const guide=document.querySelector('#styleGuide');if(guide.dataset.questionGuide){guide.open=false;guide.hidden=true;}
     document.querySelector('#foodProgramQueryStatus').hidden=true;document.querySelector('#foodProgramQueryRetry').hidden=true;document.querySelector('#foodProgramQueryRetry').disabled=true;
     document.querySelector('#menuSectionQueryJump').hidden=true;document.querySelector('#menuSectionQueryJump').disabled=true;
     // Do not advertise the previous query's prospective result count during
@@ -1371,6 +1374,11 @@ function handleClick(event) {
     if(!programReferenceChooserAllowed()||!help.open||help.hidden||!help.contains(actionTarget)||!actionTarget.isConnected||actionTarget.disabled||!Number.isInteger(index)||!words||actionTarget.textContent!==words)return;
     help.open=false;elements.searchInput.value=words;
     document.querySelector('#librarySearch').dispatchEvent(new window.Event('submit',{bubbles:true,cancelable:true}));return;
+  }
+  if(action==='open-style-question'){
+    const guide=styleQuestionProspect(),button=document.querySelector('#styleQuestionJump'),details=document.querySelector('#styleGuide');
+    if(!guide||actionTarget!==button||button.hidden||button.disabled||button.closest('[hidden],[inert]')||button.dataset.guide!==guide.id||button.dataset.query!==state.query||details.hidden||details.dataset.questionGuide!==guide.id)return;
+    details.open=true;const heading=document.querySelector('#styleGuideQuestionTitle');heading?.focus({preventScroll:true});heading?.scrollIntoView?.({block:'start',behavior:'instant'});checkpointCollectionPosition();return;
   }
   if(action==='recover-exact-drink-question'){
     const button=document.querySelector('#drinkQuestionFilterRecovery'),{recovery}=classifyDrinkQuestion();
@@ -1937,6 +1945,7 @@ function handleClick(event) {
     if(actionTarget!==document.querySelector('[data-action="study-start-build-field"]')||actionTarget.hidden||actionTarget.disabled)return;
     startStudy('build-field');
   } else if (action === 'study-start' || action === 'study-start-build' || action === 'study-start-pairing' || action === 'study-start-style' || action === 'study-start-terms' || action==='study-start-products') {
+    if(action==='study-start-style'&&(styleQuestionProspect()||actionTarget.hidden||actionTarget.disabled||actionTarget.closest('[hidden],[inert]')))return;
     startStudy(action === 'study-start-build' ? 'build' : action === 'study-start-pairing' ? 'pairing' : action === 'study-start-style' ? 'style' : action==='study-start-terms'?'terms':action==='study-start-products'?'products':additionalTastingSelected()?'reference':'tasting');
   } else if (action === 'study-reveal') {
     if (currentStudyAction(actionTarget) && studyRound.cards[studyRound.index]) {
@@ -2852,21 +2861,29 @@ function renderCategories(counts) {
   }
 }
 
+function styleQuestionProspect(){
+  return programReferenceChooserAllowed()&&!exactDrinkQuestion()?exactStyleGuideQuestion(state.query):null;
+}
 function renderStyleGuide() {
-  const details=document.querySelector('#styleGuide');
-  const guides=getStyleGuides(state.family,state.category);
-  const key=JSON.stringify([state.family,state.category]);
+  const details=document.querySelector('#styleGuide'),button=document.querySelector('#styleQuestionJump'),question=styleQuestionProspect();
+  const guides=question?[question]:getStyleGuides(state.family,state.category);
+  const key=JSON.stringify([state.family,state.category,question?.id||'']);
+  button.hidden=!question;button.disabled=!question;button.dataset.guide=question?.id||'';button.dataset.query=question?state.query:'';
+  const label=question?'General style guide · '+question.title+' · keep drink filters':'';
+  if(button.textContent!==label)button.textContent=label;
+  details.hidden=!guides.length;details.dataset.questionGuide=question?.id||'';
+  const styleStart=details.querySelector('[data-action="study-start-style"]');styleStart.hidden=Boolean(question);
+  const heading=document.querySelector('#styleGuideSummary');const title=question?'General style guide · '+question.title:'Style guide';
+  if(heading.textContent!==title)heading.textContent=title;
   if (details.dataset.selection===key) return;
   details.dataset.selection=key;
   details.open=false;
-  details.hidden=!guides.length;
-  const styleStart=details.querySelector('[data-action="study-start-style"]');
   const count=getStyleStudyCards(state.family,state.category).length;
   styleStart.textContent=`Practice styles (${count})`;
-  styleStart.disabled=!count || Boolean(studyRound);
+  styleStart.disabled=Boolean(question)||!count||Boolean(studyRound);
   const content=document.querySelector('#styleGuideTopics');
   content.innerHTML=guides.length ? `<p class="style-guide-scope">General category education, not confirmation of any venue bottle or product compliance. For specific flavor and strength references, open an individual profile.</p>
-    ${guides.map(guide=>`<section class="style-guide-topic"><h3>${escapeHtml(guide.title)}</h3>
+    ${guides.map(guide=>`<section class="style-guide-topic"><h3${question?' id="styleGuideQuestionTitle" tabindex="-1"':''}>${escapeHtml(guide.title)}</h3>
       <dl>${guide.points.map(([label,description])=>`<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(description)}</dd></div>`).join('')}</dl>
       <p class="style-guide-sources">Sources checked ${guide.checkedAt||STYLE_GUIDES_CHECKED_AT}:${guide.sources.map(source=>` <a href="${escapeAttribute(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title)} ↗</a>`).join('')}</p>
     </section>`).join('')}` : '';
@@ -2934,9 +2951,9 @@ function renderActiveFilters() {
 // Explicit submission can land on a source-only answer or a counted section
 // action. Typing and ordinary result navigation retain the existing focus.
 function focusSubmittedSearch(){
-  const chart=document.querySelector('#dailyDrinkReference'),jump=document.querySelector('#menuSectionQueryJump'),food=document.querySelector('#foodProgramQueryJump'),day=document.querySelector('#venueDayQueryJump'),pair=document.querySelector('#pairingQuestionJump'),recipe=document.querySelector('#drinkQuestionJump'),recovery=document.querySelector('#drinkQuestionFilterRecovery');
+  const chart=document.querySelector('#dailyDrinkReference'),jump=document.querySelector('#menuSectionQueryJump'),food=document.querySelector('#foodProgramQueryJump'),day=document.querySelector('#venueDayQueryJump'),pair=document.querySelector('#pairingQuestionJump'),recipe=document.querySelector('#drinkQuestionJump'),recovery=document.querySelector('#drinkQuestionFilterRecovery'),style=document.querySelector('#styleQuestionJump');
   if(renderedCardIds?.length===0){
-    const target=!chart.hidden?document.querySelector('#dailyDrinkReferenceTitle'):!day.hidden&&!day.disabled?day:!jump.hidden&&!jump.disabled?jump:!recipe.hidden&&!recipe.disabled?recipe:!pair.hidden&&!pair.disabled?pair:!food.hidden&&!food.disabled?food:!recovery.hidden&&!recovery.disabled?recovery:null;
+    const target=!chart.hidden?document.querySelector('#dailyDrinkReferenceTitle'):!day.hidden&&!day.disabled?day:!jump.hidden&&!jump.disabled?jump:!recipe.hidden&&!recipe.disabled?recipe:!pair.hidden&&!pair.disabled?pair:!food.hidden&&!food.disabled?food:!recovery.hidden&&!recovery.disabled?recovery:!style.hidden&&!style.disabled?style:null;
     if(target){target.focus({preventScroll:true});target.scrollIntoView?.({block:'start',behavior:'instant'});return;}
   }
   focusSearchResults();
@@ -8765,6 +8782,7 @@ function emptyState(counts,strengthCounts=new Map(),tastingCounts=new Map(),dish
     return `<div class="empty-state"><span>${icon('bookmark')}</span><h2>No available label checks</h2><p>${hint}Other Saved and unavailable references remain unchanged.</p><button class="button" data-action="remove-filter" data-filter="savedGroup">${recovery}</button></div>`;
   }
   if(drinkQuestionProspect())return '<div class="empty-state service-query-empty"><p>The question names a recorded profile reference. Open its scoped source above; drink filters stay unchanged.</p></div>';
+  if(styleQuestionProspect())return '<div class="empty-state service-query-empty"><p>This question names a general category guide, not a particular menu drink. Open its sourced explanation above; drink filters stay unchanged.</p></div>';
   const questionPair=pairingQuestionProspect();
   if(questionPair)return questionPair.scopeBlocked?'<div class="empty-state service-query-empty"><p>The requested drink family is outside your selected family or category. Change the filter explicitly to see the scoped pairing question; no selection was changed.</p></div>':questionPair.blocked?'<div class="empty-state service-query-empty"><p>No reviewed suggestions are documented for the first named dish; shared pairing cannot be established. This is an evidence gap, not an unsuitable pairing.</p></div>':'<div class="empty-state service-query-empty"><p>The question names exact listed '+(questionPair.second?'dishes':'dish')+'. Use the reviewed-pairing action above; your selection stays unchanged until you choose it.</p></div>';
   const selectedDish=state.food.find(dish=>dish.id===state.dish);

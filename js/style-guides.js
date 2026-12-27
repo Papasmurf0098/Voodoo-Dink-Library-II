@@ -1,3 +1,5 @@
+import { normalizeText } from './catalog.js';
+
 // General style education. Never used to infer a particular bottle's identity,
 // tasting notes, ABV, stock, or compliance from its library category.
 const US_WHISKY = {title:'U.S. 27 CFR § 5.143 · 2025 edition',url:'https://www.govinfo.gov/content/pkg/CFR-2025-title27-vol1/xhtml/CFR-2025-title27-vol1-sec5-143.html'};
@@ -146,6 +148,21 @@ export const STYLE_GUIDES_CHECKED_AT='2026-12-23';
 export function getStyleGuides(family,category='All'){
   return guides.filter(guide=>guide.family===family &&
     (category==='All' || guide.categories.includes(category)));
+}
+
+// Exact education requests use the existing authored general guide. Do not
+// infer a product or a guide from a partial category or cross-guide pair.
+export function exactStyleGuideQuestion(query){
+  const text=normalizeText(query),aliases={rye:'rye whiskey',scotch:'scotch whisky',rose:'rose wine'};
+  const byCategory=word=>{
+    const name=word.replace(/^(?:a|an|the) /,'');
+    const category=Object.hasOwn(aliases,name)?aliases[name]:name;
+    const found=guides.filter(guide=>guide.categories.some(value=>normalizeText(value)===category));
+    return found.length===1?found[0]:null;
+  };
+  const comparison=/^(?:what is the difference between|difference between|compare) (.+) (?:and|with|vs|versus) (.+)$/.exec(text)||/^(.+) (?:vs|versus) (.+)$/.exec(text);
+  if(comparison){const left=byCategory(comparison[1]),right=byCategory(comparison[2]);return left&&right&&left.id===right.id?left:null;}
+  const named=/^what is (.+)$/.exec(text)?.[1];return named?byCategory(named):null;
 }
 
 // Authored recall prompts correspond one-to-one with the guide points above.

@@ -18,6 +18,9 @@ Verified live 976: [PR266](https://github.com/Papasmurf0098/Voodoo-Dink-Library-
 Earlier 971,965,959 verification: [976 recovery archive](NEXT_SESSION_HISTORY_through-976.md), [971 recovery archive](NEXT_SESSION_HISTORY_through-971.md), [965 recovery archive](NEXT_SESSION_HISTORY_through-965.md), [959 archive](NEXT_SESSION_HISTORY_through-959.md).
 
 ## Resume the current batch
+## Candidate 986 — exact sourced general style question, existing guide.
+
+Explicit guide action, unchanged drink/dish filters, no product inference or unrelated style practice. Category/same-guide comparison only. RED2→GREEN2. Exact-row membership regression 2,520 cases equivalent; final16/16 each zone.
 ## Candidate 985 — exact brief palate and ingredient answers.
 
 Retain conditional sample/style/recipe scope with existing notes and complete short ingredient lists; recipe contrasts and exact nut warning lead instead of a guessed build. RED2→GREEN2; final17/17 each zone.
