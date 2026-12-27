@@ -77,13 +77,15 @@ Main 3b223a666778f379eedc8f11abe0d98b3d7b25e7; 2,314/zone,448 paths. [Exact arch
 ## Verified 1175 (PR301)
 Main 5c16b0d3efc62970db29c1db7539843d1377716d; 2,342/zone,454 paths. [Exact archive](NEXT_SESSION_HISTORY_through-1175.md).
 
+## Candidate 1185 — no shared scoped pairing: separate menu-listed previews, exact regular price evidence, bounded 6/dish, safe inspection/Return.
+
 ## Candidate 1184 — manual exact price delta names placement, date, window and current section.
 
 ## Candidate 1183 — archive verified 1175 and measured QA. [Manifest](audits/docs-archive-through-1175.json).
 
-## Candidate 1182 — compact exact wording and dish scope labels; preserve accessibility names and evidence.
+## Candidate 1182 — compact exact choice scope labels.
 
-## Candidate 1181 — two general Compare guide examples and four fixed v29 public QA routes.
+## Candidate 1181 — general Compare guide and v29 QA.
 
 ## Candidate 1180 — general short-name Compare with guarded choices.
 

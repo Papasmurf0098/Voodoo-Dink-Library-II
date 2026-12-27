@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1184;
+const APP_REVISION = 1185;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -1051,7 +1051,7 @@ function bindEvents() {
       document.querySelector('[data-action="table-pairing-more"]').hidden=true;
       document.querySelector('[data-action="table-pairing-browse-all"]').hidden=true;
       document.querySelector('#tablePairingNonalcoholic').hidden=true;
-      clearSeparateNonalcoholic();
+      clearSeparateTableOptions();
       document.querySelector('[data-action="table-pairing-swap"]').hidden=true;
     }
     refreshPairingPriceRows(document.querySelector('#dishExamplesResults'),[],'dishExample');
@@ -5331,7 +5331,7 @@ function hasExactTablePairing(entry,primary,secondary){
 function sharedMenuNonalcoholic(primary,secondary){
   return state.entries.filter(entry=>hasExactTablePairing(entry,primary,secondary)&&entry.menu?.status==='listed'&&strengthScope(entry.strength)==='menu-nonalcoholic');
 }
-function clearSeparateNonalcoholic(){
+function clearSeparateTableOptions(){
   const detail=document.querySelector('#tablePairingSeparateNonalcoholic'),content=document.querySelector('#tableSeparateOptions');
   if(detail.contains(document.activeElement)){
     const table=document.querySelector('#tablePairing'),select=document.querySelector('#tablePairingSelect');
@@ -5351,28 +5351,71 @@ function individualMenuNonalcoholic(id){
     return pair?[{entry,pair}]:[];
   }).sort((a,b)=>a.entry.name.localeCompare(b.entry.name)||a.entry.id.localeCompare(b.entry.id));
 }
-// A separate inspection is eligible only while the exact no-shared-result
-// two-dish, menu-listed nonalcoholic selection still exists.
-function validSeparateTableChoice(primary,secondary,choice,id){
-  if(state.foodUnavailable||state.pendingDish||!exactMenuNonalcoholicScope()||primary!==state.dish||primary!==tablePairing?.primary||secondary!==tablePairing?.second||!tablePairing.open||!primary||!secondary||primary===secondary||![primary,secondary].includes(choice))return null;
-  const dishes=[primary,secondary].map(key=>state.food.find(d=>d.id===key&&d.status==='listed'));
-  if(dishes.some(d=>!d)||sharedMenuNonalcoholic(primary,secondary).length)return null;
-  const groups=[individualMenuNonalcoholic(primary),individualMenuNonalcoholic(secondary)];
-  if(groups.some(rows=>!rows.length))return null;
-  const index=choice===primary?0:1;
-  const match=groups[index].find(row=>row.entry.id===id);
-  return match?{dish:dishes[index],...match}:null;
+// Reuse the separate-option disclosure for an explicit public family,
+// category or valid regular-price scope. Never widen arbitrary text,
+// private selections, other evidence filters, or historical-only results.
+const SEPARATE_TABLE_PREVIEW=6;
+function separateTableSelection(){
+  if(exactMenuNonalcoholicScope())return {legacy:true,label:'non-alcoholic',key:'na'};
+  if(state.scope!=='all'||state.menu==='not-found')return null;
+  const budget=activeRegularDrinkPriceQuery();
+  if(state.query.trim()&&(!budget||budget.valid===false))return null;
+  if(state.family==='All'&&state.category==='All'&&!budget)return null;
+  if(!Object.entries(FILTER_DEFAULTS).every(([key,value])=>['dish','dishLegacy','query','family','category','menu','menuSection'].includes(key)||state[key]===value))return null;
+  const label=state.category!=='All'?state.category:state.family!=='All'?state.family:'budget-matching drink';
+  return {label,budget,key:JSON.stringify([state.family,state.category,state.query,state.menu,state.menuSection])};
 }
-function renderSeparateNonalcoholic(primary,second,shared){
-  if(!second||shared.length||!exactMenuNonalcoholicScope()){clearSeparateNonalcoholic();return;}
-  const choices=[individualMenuNonalcoholic(primary.id),individualMenuNonalcoholic(second.id)];
-  if(choices.some(rows=>!rows.length)){clearSeparateNonalcoholic();return;}
-  const detail=document.querySelector('#tablePairingSeparateNonalcoholic'),content=document.querySelector('#tableSeparateOptions');
-  const key=JSON.stringify([primary.id,second.id]);
+// Compute the exact shared test and single-dish groups from the same
+// scope. General options use only menu-listed records and bounded
+// alphabetical previews, not a recommendation rank.
+function separateTableProspect(primary,secondary){
+  if(state.foodUnavailable||state.pendingDish||!primary||!secondary||primary===secondary)return null;
+  const selection=separateTableSelection();
+  if(!selection)return null;
+  const dishes=[primary,secondary].map(key=>state.food.find(d=>d.id===key&&d.status==='listed'));
+  if(dishes.some(d=>!d))return null;
+  let groups;
+  if(selection.legacy){
+    if(sharedMenuNonalcoholic(primary,secondary).length)return null;
+    groups=[individualMenuNonalcoholic(primary),individualMenuNonalcoholic(secondary)];
+    if(groups.some(rows=>!rows.length))return null;
+  }else{
+    const entries=filterCatalog(state.entries,{...state,dish:'',dishLegacy:''}).filter(entry=>!entry.duplicateOf);
+    if(entries.some(entry=>hasExactTablePairing(entry,primary,secondary)))return null;
+    groups=dishes.map(dish=>entries.flatMap(entry=>{
+      const pair=entry.menu?.status==='listed'&&entry.pairings?.restaurant?.find(p=>p.dishId===dish.id);
+      return pair?[{entry,pair}]:[];
+    }).sort((a,b)=>a.entry.name.localeCompare(b.entry.name)||a.entry.id.localeCompare(b.entry.id)));
+    if(groups.every(rows=>!rows.length))return null;
+  }
+  const shown=selection.legacy?groups:groups.map(rows=>rows.slice(0,SEPARATE_TABLE_PREVIEW));
+  return {selection,dishes,groups,shown};
+}
+// A separate inspection is eligible only for a current explicit option.
+// This also revalidates history, reload and Back without changing either dish.
+function validSeparateTableChoice(primary,secondary,choice,id){
+  if(primary!==state.dish||primary!==tablePairing?.primary||secondary!==tablePairing?.second||!tablePairing?.open||![primary,secondary].includes(choice))return null;
+  const prospect=separateTableProspect(primary,secondary);if(!prospect)return null;
+  const index=choice===primary?0:1,match=prospect.shown[index].find(row=>row.entry.id===id);
+  return match?{dish:prospect.dishes[index],...match}:null;
+}
+function renderSeparateTableOptions(primary,second,hasShared){
+  const prospect=!hasShared&&second&&separateTableProspect(primary.id,second.id);
+  if(!prospect){clearSeparateTableOptions();return;}
+  const {selection,dishes,groups,shown}=prospect;
+  const detail=document.querySelector('#tablePairingSeparateNonalcoholic'),content=document.querySelector('#tableSeparateOptions'),scope=document.querySelector('#tableSeparateScope');
+  const key=JSON.stringify([primary.id,second.id,selection.key]);
   if(detail.dataset.pair!==key){detail.open=false;detail.dataset.pair=key;}
-  const summary=detail.querySelector('summary'),label='Separate non-alcoholic options ('+choices.map(rows=>rows.length).join(' + ')+')';
+  const summary=detail.querySelector('summary'),label='Separate '+selection.label+' options ('+groups.map(rows=>rows.length).join(' + ')+')';
   if(summary.textContent!==label)summary.textContent=label;
-  const markup=[primary,second].map((dish,index)=>`<section data-separate-dish="${escapeAttribute(dish.id)}" aria-labelledby="tableSeparateDish${index}"><h3 id="tableSeparateDish${index}">${escapeHtml(dish.name)} (${choices[index].length})</h3><ul>${choices[index].map(({entry,pair})=>`<li data-separate-drink="${escapeAttribute(entry.id)}"><button type="button" class="text-button table-separate-open" data-drink-id="${escapeAttribute(entry.id)}" data-separate-dish="${escapeAttribute(dish.id)}" data-table-primary="${escapeAttribute(primary.id)}" data-table-secondary="${escapeAttribute(second.id)}" aria-label="Open ${escapeAttribute(entry.name)} for ${escapeAttribute(dish.name)}"><strong>${escapeHtml(entry.name)}</strong> ↗</button><p>${escapeHtml(pair.reason||'No specific pairing reason documented.')}</p>${pairingGuidance(entry,pair).map(note=>`<small>${escapeHtml(note)}</small>`).join('')}</li>`).join('')}</ul></section>`).join('');
+  const text=selection.legacy?'There is no reviewed menu-listed non-alcoholic suggestion for both dishes. This is an evidence gap, not a claim that a shared pairing is impossible. These are separate editorial suggestions; confirm the current recipe and service.':
+    'No shared reviewed '+selection.label+' pairing in this selection. This is an evidence gap, not a claim that a shared pairing is impossible. Separate editorial menu-listed suggestions; confirm current recipe and service.'+
+    (selection.budget?' Price: '+state.query+' · recorded regular placements only; confirm price and unit.':'')+
+    (state.menuSection?' Menu section: '+BEVERAGE_MENU_SECTIONS[state.menuSection]+'.':'')+
+    (groups.some(rows=>rows.length>SEPARATE_TABLE_PREVIEW)?' See the first dish in the library; Swap dishes to browse all options for the other.':'');
+  if(scope.textContent!==text)scope.textContent=text;
+  const priceMarkup=entry=>selection.budget?matchingRegularDrinkPriceRates(entry,selection.budget,state.menuSection).map(rate=>'<small class="table-separate-price">'+escapeHtml([rate.rate,(rate.section==='brunch'?'Brunch · ':'')+rate.heading+' regular',rate.window,'checked '+rate.checkedAt].filter(Boolean).join(' · '))+'</small>').join(''):'';
+  const markup=dishes.map((dish,index)=>`<section data-separate-dish="${escapeAttribute(dish.id)}" aria-labelledby="tableSeparateDish${index}"><h3 id="tableSeparateDish${index}">${escapeHtml(dish.name)} (${groups[index].length})</h3>${shown[index].length<groups[index].length?'<p>First '+SEPARATE_TABLE_PREVIEW+' alphabetically; not a ranking.</p>':''}${!groups[index].length?'<p>No reviewed menu-listed suggestion in this selection.</p>':''}<ul>${shown[index].map(({entry,pair})=>`<li data-separate-drink="${escapeAttribute(entry.id)}"><button type="button" class="text-button table-separate-open" data-drink-id="${escapeAttribute(entry.id)}" data-separate-dish="${escapeAttribute(dish.id)}" data-table-primary="${escapeAttribute(primary.id)}" data-table-secondary="${escapeAttribute(second.id)}" aria-label="Open ${escapeAttribute(entry.name)} for ${escapeAttribute(dish.name)}"><strong>${escapeHtml(entry.name)}</strong> ↗</button>${priceMarkup(entry)}<p>${escapeHtml(pair.reason||'No specific pairing reason documented.')}</p>${pairingGuidance(entry,pair).map(note=>`<small>${escapeHtml(note)}</small>`).join('')}</li>`).join('')}</ul></section>`).join('');
   if(content.innerHTML!==markup)content.innerHTML=markup;
   detail.hidden=false;
 }
@@ -5736,7 +5779,7 @@ function renderTablePairing(results){
   const resetOptions=()=>{
     if(select.options.length!==1||select.querySelector('optgroup')){const option=document.createElement('option');option.value='';option.textContent='Choose a second dish';select.replaceChildren(option);}
     renderTableSecondMenuContext(null,null);
-    delete select.dataset.tableGroups;program.hidden=true;menuContext.hidden=true;menuContext.textContent='';select.setAttribute('aria-describedby','tablePairingCount');clearSeparateNonalcoholic();refreshTableStudyControl([],false);updateTableResultsNavigation();renderTableDrinkPicker([],true);renderTablePriceToggle([]);refreshPairingPriceRows(deck,[],'tableDrink');
+    delete select.dataset.tableGroups;program.hidden=true;menuContext.hidden=true;menuContext.textContent='';select.setAttribute('aria-describedby','tablePairingCount');clearSeparateTableOptions();refreshTableStudyControl([],false);updateTableResultsNavigation();renderTableDrinkPicker([],true);renderTablePriceToggle([]);refreshPairingPriceRows(deck,[],'tableDrink');
   };
   const primary=state.food.find(d=>d.id===state.dish&&d.status==='listed');
   const reviewedPrimary=primary&&Boolean(facets.dishCounts.get(primary.id));
@@ -5875,14 +5918,14 @@ function renderTablePairing(results){
     restorePrice.hidden=!priceReturn;restorePrice.disabled=!priceReturn;
     recoveryScope.hidden=!priceReturn;if(priceReturn){const text='Price search '+priceReturn.budget+' cleared. Shared options may exceed it or have an unverified price.';if(recoveryScope.textContent!==text)recoveryScope.textContent=text;}
     const available=sharedMenuNonalcoholic(primary.id,second.id);
-    renderSeparateNonalcoholic(primary,second,available);
+    renderSeparateTableOptions(primary,second,matches.length>0);
     if(available.length&&!exactSharedSelection(matches.map(row=>row.entry),available)){
       nonalcoholicGroup.hidden=false;nonalcoholic.dataset.primary=primary.id;nonalcoholic.dataset.secondary=second.id;nonalcoholic.dataset.count=String(available.length);
       const label='Non-alcoholic ('+available.length+')';
       if(nonalcoholic.textContent!==label)nonalcoholic.textContent=label;
       nonalcoholic.setAttribute('aria-label',label+' · shared options');
     }
-  }else clearSeparateNonalcoholic();
+  }else clearSeparateTableOptions();
   refreshTableStudyControl(matches.map(row=>row.entry));
   const visible=details.open&&!details.hidden?matches.slice(0,tablePairing.visible):[];
   const focused=document.activeElement,activeId=deck.contains(focused)?focused.dataset.drinkId:null;

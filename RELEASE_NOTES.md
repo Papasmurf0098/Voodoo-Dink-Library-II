@@ -60,6 +60,8 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1175:** 2,342 tests per zone, 454 paths; six simulated responsive wording, identity, and pairing flows. [PR301](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/301) · [Exact archive](RELEASE_NOTES_HISTORY_through-1175.md).
 
+**Candidate 1185:** When no shared scoped pairing is recorded, see separate menu-listed suggestions per dish and exact budget matches; larger lists preview six alphabetically.
+
 **Candidate 1184:** Manual price differences name the exact comparable placement and current menu section.
 
 **Candidate 1183:** Preserve exact verified development and deployment evidence.
@@ -68,13 +70,13 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Candidate 1181:** General Compare guide and QA routes.
 
-**Candidate 1180:** General spoken Compare can resolve one or two short names explicitly; no food-domain guessing.
+**Candidate 1180:** Explicit general comparison name choices.
 
-**Candidate 1179:** Ordinary Compare shows comparable regular price and reference proof/ABV point differences without a named question.
+**Candidate 1179:** Ordinary Compare scoped price and strength differences.
 
-**Candidate 1178:** Discover price and proof difference questions through existing examples and public QA.
+**Candidate 1178:** Difference-question guide and QA.
 
-**Candidate 1177:** Show exact recorded proof or ABV percentage-point differences, never equivalent serving strength.
+**Candidate 1177:** Reference-only strength point differences.
 
 **Candidate 1176:** Show recorded price differences for matched placements, never unlike units or an overall mixed-price rank.
 
