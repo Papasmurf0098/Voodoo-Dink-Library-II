@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1089;
+const APP_REVISION = 1090;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -63,7 +63,7 @@ const PROGRAM_REFERENCE_CHOICES=Object.freeze({
 const SEARCH_QUESTION_GROUPS=Object.freeze([
   {label:'Menu and dishes',questions:["What are today's specials?","What's in Crabcake Benedict?",'How much is Gumbo Ya Ya?','Is shrimp listed in Gumbo Ya Ya?']},
   {label:'Pairing questions',questions:['What pairs with Raw Oysters?','What wine pairs with Raw Oysters?','Which beers under $8 pair with Frenchmen Fried Oysters?','What pairs with Gumbo Ya Ya and Jambalaya under $15?','What pairs with Raw Oysters and Gumbo Ya Ya?','Does Santa Margherita Pinot Grigio pair with Raw Oysters?']},
-  {label:'Drink references',questions:["What's in Black Magic Lemonade?",'Does Black Magic Lemonade list rosemary syrup?','Do Black Magic Lemonade and The Big Lebowski list rosemary syrup?','Original training build for Black Magic Lemonade','Which cocktails contain orgeat?','Which cocktails contain lemon and orgeat?','Which original cocktail builds use orgeat?','Which bourbons have vanilla on the palate?','Which bourbons have vanilla and caramel on the palate?','Which whiskeys have pine in additional palate notes?','What does Meiomi Pinot Noir taste like?','How strong is Monkey Shoulder?','What proof is Monkey Shoulder?',"Which has higher ABV: Monkey Shoulder or Maker's Mark?","Which has higher proof: Monkey Shoulder or Maker's Mark?",'Where is Monkey Shoulder from?','Price of Bourbon Peach Tea','Which is cheaper: Bellini or Aperol Spritz?',"What's the difference between Monkey Shoulder and The Glenlivet 12 Year?",'Compare tasting notes for Monkey Shoulder and Black Magic Lemonade','Compare original training builds for The Big Lebowski and Turbo Lover Espresso Martini','Compare independent finish of Monkey Shoulder and The Glenlivet 12 Year']}
+  {label:'Drink references',questions:["What's in Black Magic Lemonade?",'Does Black Magic Lemonade list rosemary syrup?','Do Black Magic Lemonade and The Big Lebowski list rosemary syrup?','Original training build for Black Magic Lemonade','Which cocktails contain orgeat?','Which cocktails contain lemon and orgeat?','Which original cocktail builds use orgeat?','Which bourbons have vanilla on the palate?','Which bourbons have vanilla and caramel on the palate?','Which whiskeys have pine in additional palate notes?','What does Meiomi Pinot Noir taste like?','How strong is Monkey Shoulder?','What proof is Monkey Shoulder?',"Which has higher ABV: Monkey Shoulder or Maker's Mark?","Which has higher proof: Monkey Shoulder or Maker's Mark?",'Where is Monkey Shoulder from?','Price of Bourbon Peach Tea','Which is cheaper: Bellini or Aperol Spritz?',"What's the difference between Monkey Shoulder and The Glenlivet 12 Year?",'Compare tasting notes for Monkey Shoulder and Black Magic Lemonade','Compare original training builds for The Big Lebowski and Turbo Lover Espresso Martini','Compare independent finish of Monkey Shoulder and The Glenlivet 12 Year',"How do Monkey Shoulder and Maker's Mark pair with Brick Oven Roasted Chicken?"]}
 ]);
 const SEARCH_QUESTION_EXAMPLES=Object.freeze(SEARCH_QUESTION_GROUPS.flatMap(group=>group.questions));
 const app = document.querySelector('#app');
@@ -8700,12 +8700,12 @@ function exactListedDrinkName(name){
   return resolveExactListedDrink(state.entries,name);
 }
 function exactNamedDishPairingComparison(query,menuPending=false){
-  const words=/^compare pairings for (.+)$/.exec(normalizeText(query))?.[1];
-  if(!words)return null;
+  const text=normalizeText(query),explicit=/^compare pairings for (.+)$/.exec(text),spoken=/^(?:how do |do (?:both )?)(.+)$/.exec(text);
+  const words=explicit?.[1]||spoken?.[1];if(!words)return null;
   const matches=new Map();
   // Parse every possible delimiter, accepting only a single full named
   // dish and unique distinct drink pair. No inferred ranking or fuzzy names.
-  for(const boundary of words.matchAll(/ with /g)){
+  for(const boundary of words.matchAll(explicit?/ with /g:/ (?:pair|go) with /g)){
     const dishWords=words.slice(boundary.index+boundary[0].length),dish=exactListedDishName(dishWords);
     if(!dish&&!(menuPending&&dishWords.length>0&&dishWords.length<=120))continue;
     const pair=words.slice(0,boundary.index);
@@ -8738,8 +8738,8 @@ function exactNamedComponentComparison(query){
   return pairs.size===1?[...pairs.values()][0]:null;
 }
 function exactNamedDrinkComparison(query){
+  const namedDish=exactNamedDishPairingComparison(query);if(namedDish)return namedDish;
   if(/^do /.test(normalizeText(query)))return exactNamedComponentComparison(query);
-  if(/^compare pairings for /.test(normalizeText(query)))return exactNamedDishPairingComparison(query);
   const text=normalizeText(query),numeric=/^which has (?:the )?(higher|lower) (abv|proof) (.+)$/.exec(text),cost=/^which (is cheaper|is more expensive|has (?:the )?(?:higher|lower) regular price) (.+)$/.exec(text);
   const spoken=/^(?:(?:what is|whats) the difference between (.+)|how do (.+) compare)$/.exec(text),tasting=/^compare (?:the )?tasting notes (?:for|of) (.+)$/.exec(text),build=/^compare original (?:training )?builds (?:for|of) (.+)$/.exec(text),buildField=/^compare original (?:training )?(ingredients|ingredient lines|build method|batch pour|ice and method|ice|glass and garnish|presentation) (?:for|of) (.+)$/.exec(text),ingredients=/^compare (?:recorded )?ingredients (?:for|of) (.+)$/.exec(text),stage=/^compare (?:the )?(palate|aroma|body|finish) (?:for|of) (.+)$/.exec(text),independent=/^compare independent (tasting notes|palate|aroma|finish) (?:for|of) (.+)$/.exec(text);
   const explicit=text.startsWith('compare ')||Boolean(spoken),words=numeric?numeric[3]:cost?cost[2]:tasting?tasting[1]:build?build[1]:buildField?buildField[2]:ingredients?ingredients[1]:stage?stage[2]:independent?independent[2]:spoken?(spoken[1]||spoken[2]):explicit?text.slice(8):text;

@@ -46,6 +46,10 @@ Verified 1071 · PR283 main5e701ddd013f4166679ae4147bf8a2784057725c tree8b5801c4
 
 Verified 1076 · PR284 main88d2c4029337a8268ab63a1d71fb66bf418eeeab treee8a3b3f2cfe6c03b6fedba1ec01e47dc3fdf11ba. CI52127423398 2031/2031 in both zones, 44 hashes; local NY same. Pages52129392040 all3 success,350 exact paths. Chrome immediate close/reload stays closed, mark retained; narrow 320/root32 adjacent recorded return302–448 in reader136–567 (old−458 to−312), outer0, no measured overflow/short target. Exact named gap and recorded comparison verified. [Full recovery](NEXT_SESSION_HISTORY_through-1076.md).
 
+## Candidate 1090 — spoken exact paired dish lookup.
+
+Do/how do two named drinks pair/go with a named dish; existing scoped comparison and pending-menu retry.
+
 ## Candidate 1089 — exact two-drink ingredient wording lookup.
 
 “Do X and Y list [positive exact words]?” compares separate recorded notes and original ingredient lines, actual source pages, missing source vs missing mention, and exact matches; not absence, recipe or allergen clearance. Direct focus within existing comparison and reversible filters, no fuzzy identities or negative/multi-term claims. RED3→GREEN3.
