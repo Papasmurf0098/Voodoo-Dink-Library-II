@@ -4,6 +4,8 @@
 
 **Verified 885 (rounds 870–885):** Both full CI suites 1,547/1,547, deployed and all 135 public files exactly verified; actual desktop narrow and doubled-text fixture passed. 184/184 eligible matching published numeric references, 122 label-check cases; exact prices and private recovery, no venue bottle confirmation. [Release PR](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/252).
 
+**Candidate 893:** Study the four source-listed Kids Menu ordering groups/rule or five standalone Brunch prices from the existing dish-detail practice workflow. Separate private pause/resume, ordinary Brunch study remains intact.
+
 **Candidate 892:** If a second-dish budget only matches standalone Brunch sides, the menu reference is one tap away without changing the selected pair. Ordinary matching dishes and invalid ranges are not diverted.
 
 **Candidate 891:** Kids Menu and Brunch sides shortcuts now focus the actual answer heading, rather than behaving like nonfunctional disclosure toggles. The current dish remains selected.

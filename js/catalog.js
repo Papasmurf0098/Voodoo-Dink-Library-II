@@ -1081,6 +1081,26 @@ export function matchingRegularDishPriceRates(dish,query,service=''){
     return matchedParts.length?[{...rate,matchedParts}]:[];
   });
 }
+// Official location-linked ordering reference, independent of dish IDs.
+export const KIDS_MENU_REFERENCE=Object.freeze({
+  age:'Kids 12 & Under',rule:'Choice of one side and soft drink',
+  groups:Object.freeze([
+    Object.freeze({id:'entrees',label:'Entrées',items:Object.freeze(['Grilled Cheese','Fried Chicken strips','Mac & Cheese','Pasta with Butter','Peanut Butter & Grape Jelly','Grilled Chicken Breast'])}),
+    Object.freeze({id:'sides',label:'Sides',items:Object.freeze(['Cajun waffle fries','Celery & Carrots','Side Salad','Sliced Apples','Seasonal Veggies'])}),
+    Object.freeze({id:'desserts',label:'Desserts',items:Object.freeze(['Beignet','Ice Cream Scoop'])})
+  ]),
+  sourceUrl:'https://voodoobayou.com/menu/',checkedAt:'2026-12-27'
+});
+export function getMenuOrderingStudyCards(kind){
+  const source={sourceUrl:'https://voodoobayou.com/menu/',checkedAt:'2026-12-27'};
+  if(kind==='kids')return [
+    {id:'ordering:kids:rule',name:'Kids Menu · age and included choices',answer:[KIDS_MENU_REFERENCE.age,KIDS_MENU_REFERENCE.rule]},
+    ...KIDS_MENU_REFERENCE.groups.map(group=>({id:'ordering:kids:'+group.id,name:'Kids Menu · '+group.label,answer:[...group.items]}))
+  ].map(row=>({...row,...source,kind:'kids'}));
+  if(kind==='brunch')return BRUNCH_STANDALONE_ORDERING.map((row,index)=>({id:'ordering:brunch:'+index,name:row.name,answer:[row.rate],...source,kind:'brunch'}));
+  return [];
+}
+
 // Standalone ordering prices printed in Brunch · Odds N’ Ends. These are
 // intentionally not dish pairing records or prices for included substitutions.
 const BRUNCH_STANDALONE_ORDERING=Object.freeze([

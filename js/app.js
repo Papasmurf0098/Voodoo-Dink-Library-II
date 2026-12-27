@@ -27,7 +27,7 @@ import {
   isAdditionalTastingScope,
   searchMatchContext,
   searchMatchExcerpts,
-  searchDishes, prepareDishSearch, searchDishLookup, searchBrunchStandaloneOrdering, parseRegularDishPriceQuery, matchingRegularDishPriceRates, matchingRegularDrinkPriceRates, searchDishRegularOptions, dishRegularOptionMatches, getDishMenuLinks, getPublishedDishLookupRate, getPublishedRegularDishRate, getPublishedDessertDishRate, getPublishedRegularDishRates, regularDishPriceNeedsRecheck, getPublishedDishServiceRates, getPublishedLunchComboScope, YOU_PICK_TWO_PRICE_REFERENCE,
+  searchDishes, prepareDishSearch, searchDishLookup, searchBrunchStandaloneOrdering, KIDS_MENU_REFERENCE, getMenuOrderingStudyCards, parseRegularDishPriceQuery, matchingRegularDishPriceRates, matchingRegularDrinkPriceRates, searchDishRegularOptions, dishRegularOptionMatches, getDishMenuLinks, getPublishedDishLookupRate, getPublishedRegularDishRate, getPublishedDessertDishRate, getPublishedRegularDishRates, regularDishPriceNeedsRecheck, getPublishedDishServiceRates, getPublishedLunchComboScope, YOU_PICK_TWO_PRICE_REFERENCE,
   DISH_SERVICES,DISH_PROGRAMS,DISH_LOOKUP_SERVICES,dishServiceMatches,dishLookupServiceLabel,getVenueDishDayShortcut,
   dishSearchAlias, dishServiceContextMatch,
   searchComparison,
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 892;
+const APP_REVISION = 893;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -212,7 +212,7 @@ const referenceStrengthStudyMode=mode=>mode==='strength'||mode==='strength-sourc
 const DISH_PRICE_STUDY_SERVICES=['Lunch','Dinner','Brunch','Dessert',...Object.keys(DISH_PROGRAMS)];
 const DISH_PRICE_STUDY_CHECKPOINTS=DISH_PRICE_STUDY_SERVICES.map(service=>'dish-price:'+service);
 const DISH_DETAIL_STUDY_SERVICES=['Lunch','Dinner','Brunch','Dessert'];
-const DISH_DETAIL_STUDY_SCOPES=[...DISH_DETAIL_STUDY_SERVICES.map(s=>'menu:'+s),'program:you-pick-2','options:All','options:Lunch','options:Dinner'];
+const DISH_DETAIL_STUDY_SCOPES=[...DISH_DETAIL_STUDY_SERVICES.map(s=>'menu:'+s),'program:you-pick-2','options:All','options:Lunch','options:Dinner','ordering:kids','ordering:brunch'];
 const DISH_DETAIL_STUDY_CHECKPOINTS=DISH_DETAIL_STUDY_SCOPES.map(scope=>'dish-details:'+scope);
 const localDishStudyMode=mode=>mode==='dish-price'||mode==='dish-details';
 const BUILD_FIELD_CHECKPOINTS=['build-field:ingredients','build-field:build','build-field:ice','build-field:presentation'];
@@ -517,11 +517,9 @@ function renderShell() {
             <div class="dish-ordering-shortcuts"><button type="button" class="text-button dish-kids-jump" data-action="dish-kids-menu" aria-controls="dishKidsMenu">Kids Menu</button>
             <button type="button" class="text-button dish-kids-jump" data-action="dish-brunch-standalone" aria-controls="dishBrunchStandalone">Brunch sides</button></div>
             <section id="dishKidsMenu" class="dish-kids-reference" aria-labelledby="dishKidsMenuTitle" hidden>
-              <h3 id="dishKidsMenuTitle" tabindex="-1">Kids Menu · Kids 12 &amp; Under</h3>
-              <p>Served with choice of one side and soft drink.</p>
-              <h4>Entrées</h4><ul><li>Grilled Cheese</li><li>Fried Chicken strips</li><li>Mac &amp; Cheese</li><li>Pasta with Butter</li><li>Peanut Butter &amp; Grape Jelly</li><li>Grilled Chicken Breast</li></ul>
-              <h4>Sides</h4><ul><li>Cajun waffle fries</li><li>Celery &amp; Carrots</li><li>Side Salad</li><li>Sliced Apples</li><li>Seasonal Veggies</li></ul>
-              <h4>Desserts</h4><ul><li>Beignet</li><li>Ice Cream Scoop</li></ul>
+              <h3 id="dishKidsMenuTitle" tabindex="-1">Kids Menu · ${escapeHtml(KIDS_MENU_REFERENCE.age)}</h3>
+              <p>Served with ${escapeHtml(KIDS_MENU_REFERENCE.rule.toLowerCase())}.</p>
+              ${KIDS_MENU_REFERENCE.groups.map(group=>`<h4>${escapeHtml(group.label)}</h4><ul>${group.items.map(item=>`<li>${escapeHtml(item)}</li>`).join('')}</ul>`).join('')}
               <p class="dish-lookup-note">Prices, specific soft drink choices and meal hours are not stated. Dessert is not stated as included. Confirm current availability and preparation; not allergen verification. Separate from regular dishes and drink pairings.</p>
               <a class="text-button dish-kids-jump" href="https://voodoobayou.com/menu/" target="_blank" rel="noopener noreferrer">Official menu ↗ · checked Dec 27, 2026</a>
             </section>
@@ -2770,12 +2768,20 @@ function dishPriceStudyPool(lookupResults=null){
 }
 function dishDetailStudyScope(){
   const lookup=document.querySelector('#dishLookup'),service=document.querySelector('#dishServiceSelect')?.value||'';
-  if(!lookup?.open||lookup.hidden||state.foodUnavailable||state.pendingDish||isKidsMenuQuery(document.querySelector('#dishLookupInput').value))return '';
+  if(!lookup?.open||lookup.hidden||state.foodUnavailable||state.pendingDish)return '';
+  const query=normalizeText(document.querySelector('#dishLookupInput').value);
+  const optionsOnly=document.querySelector('#dishRegularOptionsOnly').checked;
+  if(!optionsOnly&&isKidsMenuQuery(query))return 'ordering:kids';
+  if(!optionsOnly&&(!service||service==='Brunch')&&['brunch sides','brunch side','odds n ends','odds and ends','brunch odds n ends','brunch odds and ends'].includes(query))return 'ordering:brunch';
   if(document.querySelector('#dishRegularOptionsOnly').checked)
     return ['', 'Lunch','Dinner'].includes(service)?'options:'+(service||'All'):'';
   return service==='program:you-pick-2'?service:DISH_DETAIL_STUDY_SERVICES.includes(service)?'menu:'+service:'';
 }
 function dishDetailEvidence(dish,scope=dishDetailStudyScope()){
+  if(scope.startsWith('ordering:')){
+    const card=getMenuOrderingStudyCards(scope.slice(9)).find(row=>row.id===dish?.id&&row.name===dish?.name);
+    return card?{...card,kind:'ordering'}:null;
+  }
   if(!scope||dish?.status!=='listed'||dish.sourceUrl!=='https://voodoobayou.com/menu/')return null;
   if(scope.startsWith('options:')){
     const row=dish.regularOptions;
@@ -2795,6 +2801,7 @@ function dishDetailEvidence(dish,scope=dishDetailStudyScope()){
 function dishDetailStudyPool(lookupResults=null){
   const scope=dishDetailStudyScope();
   if(!scope)return [];
+  if(scope.startsWith('ordering:'))return getMenuOrderingStudyCards(scope.slice(9));
   const service=document.querySelector('#dishServiceSelect').value;
   return (lookupResults??localDishLookupCandidates(service)).filter(dish=>dishDetailEvidence(dish,scope));
 }
@@ -3309,7 +3316,8 @@ function refreshStudyLabels(onlyMode=null) {
     const dishSpecial=mode==='dish-price'&&dishPriceStudySpecial();
     const dishOptions=mode==='dish-details'&&dishDetailStudyScope().startsWith('options:');
     const dishCombo=mode==='dish-details'&&dishDetailStudyScope()==='program:you-pick-2';
-    const label=dishCombo?(matching?`Resume recorded combination choices (${position})`:`Study recorded combination choices (${available.count})`):dishOptions?(matching?`Resume recorded ordering options (${position})`:`Study recorded ordering options (${available.count})`):dishSpecial?(matching?`Resume published dish special rates (${position})`:`Study published dish special rates (${available.count})`):special?(matching?`Resume published special rates (${position})`:`Study published special rates (${available.count})`):focusStage?(matching?`Resume ${focusStage} (${position})`:`Study ${focusStage} (${available.count})`):matching ? `${resume} (${position})` : `${start} (${available.count})`;
+    const orderingLabel=mode==='dish-details'&&dishDetailStudyScope().startsWith('ordering:')?(dishDetailStudyScope()==='ordering:kids'?'Kids Menu ordering':'Brunch side prices'):'';
+    const label=orderingLabel?(matching?`Resume ${orderingLabel} (${position})`:`Study ${orderingLabel} (${available.count})`):dishCombo?(matching?`Resume recorded combination choices (${position})`:`Study recorded combination choices (${available.count})`):dishOptions?(matching?`Resume recorded ordering options (${position})`:`Study recorded ordering options (${available.count})`):dishSpecial?(matching?`Resume published dish special rates (${position})`:`Study published dish special rates (${available.count})`):special?(matching?`Resume published special rates (${position})`:`Study published special rates (${available.count})`):focusStage?(matching?`Resume ${focusStage} (${position})`:`Study ${focusStage} (${available.count})`):matching ? `${resume} (${position})` : `${start} (${available.count})`;
     if(button.textContent!==label)button.textContent=label;
   }
 }
@@ -3547,6 +3555,7 @@ function visibleStudyExamples(card){
   return studyRound?.revealed&&studyRound.examplesExpanded?card.examples:card.examples.slice(0,3);
 }
 function renderStudy() {
+  document.querySelector('.dish-ordering-shortcuts').hidden=true;
   refreshLabelCandidateActions();renderLabelChecklistExport();
   saveStudyCheckpoints();
   const notice=document.querySelector('#studyRecoveryNotice');
@@ -3612,6 +3621,17 @@ function renderStudy() {
   if(mode==='dish-details'){
     const scope=dishDetailStudyScope(),evidence=dishDetailEvidence(entry,scope);
     if(!evidence){closeStudy({discard:true});return;}
+    if(evidence.kind==='ordering'){
+      const kids=scope==='ordering:kids',label=kids?'Kids Menu ordering':'Brunch side prices';
+      panel.innerHTML=`${header}<p id="studyProgress" role="status">${index+1} of ${cards.length} · ${label}</p>
+        <h3 id="studyQuestion" tabindex="-1">${escapeHtml(entry.name)}</h3>
+        <p>${kids?'Recall the exact published ordering choices.':'Recall the published standalone Brunch side price.'}</p>
+        ${revealed?`<div id="studyAnswer" tabindex="-1" class="study-answer"><ul class="study-price-rows">${evidence.answer.map(answer=>`<li class="study-price-row">${escapeHtml(answer)}</li>`).join('')}</ul>
+        <p class="service-scope">${kids?'Kids Menu only. Prices, drink choices and meal hours not stated; dessert is not stated as included.':'Standalone menu price, not an included side, substitution or add-on charge.'} Confirm current availability and preparation; not an allergen statement.</p>
+        <p class="service-scope">Source checked ${escapeHtml(evidence.checkedAt)}.</p>${studyActionsMarkup()}<a class="training-source-link" href="${escapeAttribute(evidence.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated ordering source (opens in new tab)">Menu source ↗</a></div>`:studyActionsMarkup()}`;
+      panel.querySelector('#studyTitle').textContent=label+' practice';
+      return;
+    }
     const options=evidence.kind==='options';
     if(evidence.kind==='combination'){
       panel.innerHTML=`${header}<p id="studyProgress" role="status">${index+1} of ${cards.length} · Recorded You Pick 2 choice</p>
@@ -3823,6 +3843,7 @@ function closeStudy({restoreFocus=false,discard=false}={}) {
     else pausedStudyRounds.delete(slot);
   }
   studyRound = null;
+  document.querySelector('.dish-ordering-shortcuts').hidden=false;
   refreshLabelCandidateActions();renderLabelChecklistExport();
   if(previous){
     saveStudyCheckpoints();
