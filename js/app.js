@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1140;
+const APP_REVISION = 1141;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -1218,12 +1218,20 @@ function bindEvents() {
     const ingredientBack=ingredientQuestionBack;ingredientQuestionBack=null;
     const tastingBack=tastingQuestionBack;tastingQuestionBack=null;
     const drinkMultiBack=drinkMultiRecoveryBack;drinkMultiRecoveryBack=null;
+    const availabilityFocus=history.state?.voodoo?.availabilityChoiceFocus;
     hydrateFromUrl();
     // A nested direct-link profile closes to the root collection, not back out of the site.
     if (closing && state.selectedId) { state.selectedId = null; syncUrl({depth:0}); }
     renderAll({ fromHistory: true });
     if(state.missingCompare)notifyUnavailableComparison();
     if (wasOpen && !state.selectedId) hideProfile();
+    if(availabilityFocus?.route===location.pathname+location.search&&!state.selectedId&&availabilityNameChoices().some(entry=>entry.id===availabilityFocus.drink)){
+      scheduleCollectionReturnFocus(availabilityFocus.route,()=>{
+        if(!availabilityNameChoices().some(entry=>entry.id===availabilityFocus.drink))return;
+        const button=[...document.querySelectorAll('#availabilityNameChoices:not([hidden]) button:not([disabled])')].find(node=>node.dataset.drink===availabilityFocus.drink&&node.dataset.route===availabilityFocus.route);
+        if(button){button.focus({preventScroll:true});button.scrollIntoView?.({block:'start',behavior:'instant'});}
+      });
+    }
     if(tastingBack?.originRoute===location.pathname+location.search&&!state.selectedId){
       scheduleCollectionReturnFocus(tastingBack.originRoute,()=>{const button=tastingBack.alternative?[...document.querySelectorAll('#tastingWordAlternatives button')].find(node=>node.dataset.words===tastingBack.words&&!node.hidden&&!node.disabled)||document.querySelector('#tastingQuestionJump'):document.querySelector('#tastingQuestionJump');const target=!button.hidden&&!button.disabled?button:elements.resultCount;target.focus({preventScroll:true});target.scrollIntoView?.({block:'start',behavior:'instant'});});
     }
@@ -1585,7 +1593,10 @@ function handleClick(event) {
     const entry=entries.find(item=>item.id===actionTarget.dataset.drink);
     if(!entry||group.hidden||actionTarget.disabled||!actionTarget.isConnected||!group.contains(actionTarget)||actionTarget.closest('[hidden],[inert]')||actionTarget.textContent.trim()!==entry.name||actionTarget.dataset.route!==routeUrl(location.pathname,state))return;
     const next='Is '+entry.name+(explicitLimitedAvailabilityQuestion(state.query)?' limited?':' available?');
-    checkpointCollectionPosition();cancelSearch();state.query=next;state.visible=PAGE_STEP;state.scrollY=0;
+    checkpointCollectionPosition();
+    const origin=location.pathname+location.search,snapshot=history.state?.voodoo;
+    if(snapshot&&!snapshot.selectedId)try{history.replaceState({...history.state,voodoo:{...snapshot,availabilityChoiceFocus:{route:origin,drink:entry.id}}},'');}catch{}
+    cancelSearch();state.query=next;state.visible=PAGE_STEP;state.scrollY=0;
     syncUrl({push:true,depth:0});renderAll();focusSubmittedSearch();return;
   }
   if(action==='open-drink-question'){

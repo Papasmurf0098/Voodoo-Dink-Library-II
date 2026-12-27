@@ -65,10 +65,12 @@ Verified 1092: [full recovery](NEXT_SESSION_HISTORY_through-1092.md).
 2,167 tests per zone, 399 paths; full responsive and source notes archived. [Exact archive](NEXT_SESSION_HISTORY_through-1122.md).
 
 ## Verified 1127 (PR294)
-2,189 tests per zone, 405 exact paths; Chrome proof reveal/reload/return, manually selected shared dish and generic one-sided fallback verified. At 320×568/root32, generic comparison prepare and active return were both 96.6px high and hit-tested; direct proof study action was 2,011.6px above viewport, prompting 1134. [Exact archive](NEXT_SESSION_HISTORY_through-1127.md).
+2,189 tests per zone, 405 exact paths; Chrome proof reveal/reload/return, manually selected shared dish and generic one-sided fallback verified. Direct proof study retrieval issue documented in metrics; prompting 1134. [Exact archive](NEXT_SESSION_HISTORY_through-1127.md).
 
 ## Verified 1133 (PR295)
 Main 5ef2befbc6e8d1d2a10dda295c4ff9286f081354; 2,212 tests/zone, 411 exact paths; Chrome historical wording, reversed proof/price/stage and original component reload/return. [Exact archive](NEXT_SESSION_HISTORY_through-1133.md).
+
+## Candidate 1141 — browser Back restores the exact chosen availability name focus, with scoped validation.
 
 ## Candidate 1140 — exact-shaped partial menu questions offer bounded explicit catalog identities, no implied stock.
 

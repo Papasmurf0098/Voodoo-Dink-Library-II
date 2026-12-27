@@ -1,0 +1,9 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {mount,until} from './app-fixture.mjs';
+const route='?q='+encodeURIComponent('Is Weller limited?')+'&family=Whiskey',group='#availabilityNameChoices',choice='[data-action="choose-availability-name"][data-drink="wl-weller-special-reserve"]';
+test('choosing a precise menu identity restores that exact choice focus on browser Back without reopening a drink',async()=>{
+ const u=await mount(route);try{const origin=u.win.location.href;u.click(choice);await until(()=>u.win.document.activeElement.id==='drinkQuestionJump');assert.equal(u.$('#profileLayer').classList.contains('is-open'),false);u.win.history.back();await until(()=>u.win.location.href===origin);await until(()=>u.win.document.activeElement===u.$(choice));assert.equal(u.$(group).hidden,false);assert.equal(u.$('#profileLayer').classList.contains('is-open'),false);}finally{u.close();}
+});
+test('forged choice focus with an unrelated or excluded ID cannot create visible or focused option',async()=>{
+ const u=await mount(route);let target,snapshot,initialBackEntry;try{const origin=u.win.location.search;u.click(choice);target=u.win.location.search;snapshot=structuredClone(u.win.history.state);u.win.history.back();await until(()=>u.win.location.search===origin);const back=structuredClone(u.win.history.state);back.voodoo.availabilityChoiceFocus={route:u.win.location.pathname+u.win.location.search,drink:'monkey-shoulder'};initialBackEntry={route:origin,state:back};}finally{u.close();}
+ const v=await mount(target,{initialHistory:snapshot,initialBackEntry});try{v.win.history.back();await until(()=>v.win.location.search===initialBackEntry.route);assert.equal(v.$('[data-action="choose-availability-name"][data-drink="monkey-shoulder"]'),null);assert.notEqual(v.win.document.activeElement?.dataset.drink,'monkey-shoulder');assert.equal(v.$('#profileLayer').classList.contains('is-open'),false);}finally{v.close();}
+});
