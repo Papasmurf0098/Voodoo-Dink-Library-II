@@ -65,7 +65,7 @@ Archive 1006: [Through 1006](METRICS_HISTORY_through-1006.md). [Manifest](audits
 
 Archive 1012: [Through 1012](METRICS_HISTORY_through-1012.md). [Manifest](audits/docs-archive-through-1012.json).
 
-1018 actual live CSS320×568/root32 six measured layouts zero overflow/short targets. Zero-match Bourbon pine 472→437 CSS px (−35, ~7.4%), caveats unchanged. Direct compare40/45 strength heading/back/jump, Aperol proof22 recorded/ABV11 sourced, Bernheim ABV45 recorded/proof90 sourced; rapid close/retype input retained. Controller1018 core19/19/menu and PDF25/25 survived normal update1012→1018. 290/290 exact public paths, 1890 tests per zone. Synthetic desktop, not physical device or actual disconnected behavior.
+1018: 290/290 paths,1890 tests each zone; six narrow enlarged-text layouts zero issues/short targets, zero-match answer472→437 CSS px. Core19/19 and25/25 saved originals survived update. Exact strength checks and synthetic limitations in archive.
 
 Archive 1018: [Through 1018](METRICS_HISTORY_through-1018.md). [Manifest](audits/docs-archive-through-1018.json).
 

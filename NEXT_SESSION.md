@@ -33,6 +33,10 @@ Earlier verification: [1024 recovery archive](NEXT_SESSION_HISTORY_through-1024.
 
 ## Resume the current batch
 
+## Candidate 1032 — exact tasting-stage word conjunction.
+
+Both positive groups match one profile in requested stage/corpus; Bourbon vanilla/caramel primary11 vs independent13; no co-occurrence honest zero. Shared parser with ingredient questions; exact Back. RED3→GREEN3.
+
 ## Candidate 1031 — exact affirmative two-term ingredient conjunction.
 
 Recognize two known positive word groups, require every word in same recorded recipe or original Ingredients corpus; separately known but absent pair gives zero. Exact Back, no allergy/negative/OR or third group. RED3→GREEN3.

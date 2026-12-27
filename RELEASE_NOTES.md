@@ -28,6 +28,8 @@
 
 **Verified 1024:** 1,909 tests per zone; 296 exact public paths, cache retained 25 originals; proof and price-budget pairing workflows verified. [PR274](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/274).
 
+**Candidate 1032:** Ask for two recorded flavor word groups within the same tasting stage and corpus.
+
 **Candidate 1031:** Ask for two known recorded ingredient word groups in the same source.
 
 **Candidate 1030:** Show names and recorded price placements for up to two exact, singly priced reviewed pairing results.
