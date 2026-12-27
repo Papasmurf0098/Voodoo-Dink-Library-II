@@ -23,6 +23,10 @@ Earlier verification: [992 archive](NEXT_SESSION_HISTORY_through-992.md), [987 a
 
 ## Resume the current batch
 
+## Candidate 1000 — precise primary tasting-stage questions.
+
+"Which bourbons have vanilla on the palate?" → 31 recorded word matches; explicit Whiskey/Bourbon/Palate only; exact primary quotation, existing scope preserved, ingredient-based expectation shown. Whiskey palate pine 3 prefix→2 exact (removes pineapple-only Kavalan), ordinary unquoted unchanged. RED3→GREEN4;83/83 each zone. Browser Back verified; in-app exact return next.
+
 ## Candidate 999 — archive verified 992 and durable archive tooling.
 
 Five exact published files, 49,616 bytes; immutable hashes/manifest, reusable archive and public-byte scripts check source/target revision. Preserve all links/headings and unchanged <50k size guard.

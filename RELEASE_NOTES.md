@@ -36,6 +36,8 @@
 
 **Published candidates 982–987:** exact prior details in [987 release archive](RELEASE_NOTES_HISTORY_through-987.md).
 
+**Candidate 1000:** Exact primary-stage tasting questions scope to category and recorded words, not inferred venue taste.
+
 **Candidate 999:** Archive verified 992 documents; reusable verified-docs archive tooling.
 
 **Candidate 998:** Exact quoted ingredient word questions remove unrelated word-prefix results while ordinary search remains unchanged.
