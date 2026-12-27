@@ -37,8 +37,8 @@ a17d8939de3f2f86baf4f19217e3a79a14e74395
 7cafc82dda0377b188ad101b10a730d422dacc0c
 16430f7d451809c36976b7e96fe5c2443203f915
 
-[Archive links](README.md) · [Verified source provenance index](audits/docs-archive-index.json). All original commit anchors above remain intact; later verified releases are indexed by exact manifest digest.
-Earlier: [1056 archive](NEXT_SESSION_HISTORY_through-1056.md), [1051 archive](NEXT_SESSION_HISTORY_through-1051.md), [1046 archive](NEXT_SESSION_HISTORY_through-1046.md).
+[Archive links](README.md) · [Verified source provenance index](audits/docs-archive-index.json). Legacy anchors remain; later releases use manifest digests.
+[1056 archive](NEXT_SESSION_HISTORY_through-1056.md), [1051 archive](NEXT_SESSION_HISTORY_through-1051.md), [1046 archive](NEXT_SESSION_HISTORY_through-1046.md).
 
 ## Resume the current batch
 Verified 1061: 2,001 per zone, 332 paths; [full recovery](NEXT_SESSION_HISTORY_through-1061.md).
@@ -58,12 +58,14 @@ Verified 1092: [full recovery](NEXT_SESSION_HISTORY_through-1092.md).
 
 Verified [1117](NEXT_SESSION_HISTORY_through-1117.md) · [1122](NEXT_SESSION_HISTORY_through-1122.md).
 
-Verified [1127 (PR294)](NEXT_SESSION_HISTORY_through-1127.md): 2,189 tests/zone; 405 paths; proof and shared-dish recovery; direct action issue prompted 1134.
+Verified [1127](NEXT_SESSION_HISTORY_through-1127.md): 2,189 tests/zone; 405 paths.
 
 Verified [1133 (PR295)](NEXT_SESSION_HISTORY_through-1133.md): 2,212 tests/zone; 411 paths; reversed source recovery.
 
 ## Verified 1138 (PR296)
 Main 224954e3f5ad80df0694690a17e4d9394438c23b, exact tree; 2,232/2,232 both CI zones and local NY, 417 exact paths. Five fully visible/hit-tested actions at CSS 320×568/root32; proof y−2012→194, hidden-answer reveal and exact focus return. [Exact archive](NEXT_SESSION_HISTORY_through-1138.md).
+
+## Candidate 1149 — partial price questions cannot guess drink vs food; wait for optional menu then explicit choice.
 
 ## Candidate 1148 — one unresolved name in exact numeric comparison offers compatible choices, retaining other identity, order and direction.
 
@@ -181,7 +183,7 @@ Candidate 916 · Candidate 915 · Candidate 914 · Candidate 913 · Candidate 91
 ## Stable baseline and next priorities
 
 - Unchanged catalog: 359 distinct/360 stored beverages, all 265 spirits; 67 listed/70 stored dishes, 838 editorial pairings; 65 dishes with nonalcoholic suggestions; 301 supplemental exact references.
-- Preserve canonical IDs, source dates, exact original training and duplicate synchronization, local saved data, source provenance and GitHub Pages offline behavior. No venue bottle claims, invented rates, allergens or flight contents.
+- Preserve IDs, dates, exact training, duplicate sync, local data, provenance and offline Pages. No venue bottle, rate, allergen or flight inference.
 - Verified 813 (`b6d3ec124cc991adae1304fdae677902e1fe982b`): 296 independent samples; exact archived history retained through 899 and later.
 - Continue practical service and reliability work; check both CI jobs, verified Pages bytes and meaningful results.
 

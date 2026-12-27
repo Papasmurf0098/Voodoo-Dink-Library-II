@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1148;
+const APP_REVISION = 1149;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -9292,6 +9292,9 @@ function numericComparisonChoiceIntent(query){
 }
 // Preserve the existing precise question grammar and unit. Choices never
 // substitute another question type or imply an answer.
+function possibleListedDishName(words){
+  return state.foodUnavailable||dishProgramNames.has(words)||state.food.some(dish=>dish.status==='listed'&&[dish.name,...(dish.aliases||[])].some(name=>(' '+normalizeText(name)+' ').includes(' '+words+' ')));
+}
 function namedDrinkChoiceIntent(query){
   const comparison=numericComparisonChoiceIntent(query);if(comparison)return comparison;
   const availability=namedAvailabilityQuestionSubject(query);
@@ -9299,13 +9302,13 @@ function namedDrinkChoiceIntent(query){
   const strength=namedStrengthQuestionIntent(query);
   if(strength)return {words:strength.words,historical:false,eligible:entry=>Boolean(formatStrength(entry.strength)||entry.strength?.note),label:'recorded reference strength only.',question:name=>(strength.unit?'What proof is ':'How strong is ')+name+'?'};
   const price=namedPriceQuestionSubject(query);
-  if(price&&!exactListedDishName(price))return {words:price,historical:false,label:'recorded price only; confirm current price.',question:name=>'How much is '+name+'?'};
+  if(price&&!possibleListedDishName(price))return {words:price,historical:false,label:'recorded price only; confirm current price.',question:name=>'How much is '+name+'?'};
   const build=namedOriginalBuildQuestionSubject(query);
   if(build)return {words:build,historical:false,eligible:entry=>Boolean(getBuildSheet(entry)?.text?.ingredients?.length),label:'original training only; confirm current recipe.',question:name=>'Original build for '+name};
   const component=namedComponentQuestionIntent(query);
   // A food/drink wording question must not guess its domain. Wait for the
   // optional dish roster and reject any complete or partial listed dish name.
-  if(component&&!state.foodUnavailable&&!dishProgramNames.has(component.dishWords)&&!state.food.some(dish=>dish.status==='listed'&&[dish.name,...(dish.aliases||[])].some(name=>(' '+normalizeText(name)+' ').includes(' '+component.dishWords+' '))))return {
+  if(component&&!possibleListedDishName(component.dishWords))return {
     words:component.dishWords,historical:false,eligible:entry=>Boolean(entry.ingredients?.length||getBuildSheet(entry)?.text?.ingredients?.length),
     label:'recorded wording only; not allergen verification.',question:name=>'Does '+name+' list '+component.words+'?'
   };
