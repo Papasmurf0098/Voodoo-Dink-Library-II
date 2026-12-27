@@ -63,6 +63,8 @@ Verified 1092: [full recovery](NEXT_SESSION_HISTORY_through-1092.md).
 ## Verified 1122 (PR293)
 Main 7cafc82dda0377b188ad101b10a730d422dacc0c; 2,167/2,167 both zones, all 399 published paths. Chrome historical Plymouth Gin availability exact date/scope, immediate reload and Back; filter recovery and guide focus hidden-answer practice; five 320×568/root32 fixture scenarios, no measured overflow or short effective targets. [Exact archive](NEXT_SESSION_HISTORY_through-1122.md).
 
+## Candidate 1133 — explicit shared comparison single original marks recover after reload; stale token rejected.
+
 ## Candidate 1132 — reversed exact component/original comparison retains wording, marks, missing page and return.
 
 ## Candidate 1131 — reversed exact price comparison preserves requested rank, same-placement amounts and explicit gaps.

@@ -46,6 +46,8 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1122:** 2,167 tests per zone,399 paths; dated historical lookup, guide jumps, five responsive scenes. [PR293](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/293) · [Exact archive](RELEASE_NOTES_HISTORY_through-1122.md).
 
+**Candidate 1133:** Exact shared original source inspection persists its marks and return after reload.
+
 **Candidate 1132:** Exact component wording, source marks and original gap survive reversed comparisons.
 
 **Candidate 1131:** Preserve exact same-placement price scope and missing-price answers when order reverses.

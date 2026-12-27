@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1132;
+const APP_REVISION = 1133;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -6350,7 +6350,12 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
     const explicit=drinkQuestion==='training'&&drinkQuestionUnit==='component-compare';
     const resumed=position?.selectedId===id&&position.trainingOpen&&returnOrigin?.kind==='drink-question'&&returnOrigin.mode==='compare'&&returnId===pairedQuestion.entry.id&&returnOrigin.second===pairedQuestion.second.id&&
       (id===pairedQuestion.entry.id&&position.compareId===pairedQuestion.second.id||id===pairedQuestion.second.id&&snapshot?.parentProfileId===pairedQuestion.entry.id);
-    if(explicit||resumed)markSingleComponentTraining(entry,pairedQuestion,training,id===pairedQuestion.entry.id&&position?.compareId===pairedQuestion.second.id);
+    const savedSource=position?.trainingOpen&&position?.selectedId===id&&position.singleComponentToken;
+    const inPlaceToken=componentInspectionToken(entry,pairedQuestion,true,snapshot);
+    const nestedToken=componentInspectionToken(entry,pairedQuestion,false,snapshot);
+    const exactInPlace=Boolean(savedSource&&inPlaceToken&&savedSource===inPlaceToken&&position.compareOpen&&exactComparisonPairMatches(pairedQuestion,id,position.compareId));
+    const exactNested=Boolean(savedSource&&nestedToken&&savedSource===nestedToken&&snapshot?.parentProfileId&&snapshot.depth>0);
+    if(explicit||resumed||exactInPlace||exactNested)markSingleComponentTraining(entry,pairedQuestion,training,exactInPlace||id===pairedQuestion.entry.id&&position?.compareId===pairedQuestion.second.id);
   }
   syncTrainingBuildJump();
   syncServiceEvidenceJump();
@@ -6942,6 +6947,7 @@ function rememberProfilePosition(trigger) {
   const pairingNav=profilePairingNavControls();
   const position={profileScroll: scroll.scrollTop, researchOpen: research.open, strengthServiceReturn:Boolean(research.open&&research.dataset.strengthOrigin==='service'&&elements.profilePanel.querySelector('[data-action="service-strength-source-jump"]')), sourceHistoryOpen: Boolean(elements.profilePanel.querySelector('#sourceHistory')?.open), groupsOpen: Boolean(elements.profilePanel.querySelector('#profileGroups')?.open), trainingOpen: Boolean(elements.profilePanel.querySelector('#profileTraining')?.open),
     trainingFocus:trainingFocusToken(active),
+    singleComponentToken:elements.profilePanel.querySelector('#profileTraining[open]')?.dataset.singleComponentToken||'',
     menuAvailabilityFocus:menuAvailabilityFocusToken(active),
     labelTermsOpen:Boolean(elements.profilePanel.querySelector('#profileLabelTerms')?.open),
     trainingTermsOpen:Boolean(elements.profilePanel.querySelector('#profileTrainingTerms')?.open),
@@ -7071,6 +7077,7 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
     groupsOpen: previous?.selectedId === state.selectedId ? Boolean(previous?.groupsOpen) : false,
     trainingOpen: previous?.selectedId === state.selectedId ? Boolean(previous?.trainingOpen) : false,
     trainingFocus: previous?.selectedId === state.selectedId&&typeof previous?.trainingFocus==='string' ? previous.trainingFocus : '',
+    singleComponentToken: !push&&!incomingComparison&&previous?.selectedId===state.selectedId&&typeof previous?.singleComponentToken==='string'&&previous.singleComponentToken.length<=1000?previous.singleComponentToken:'',
     menuAvailabilityFocus:!push&&previous?.selectedId===state.selectedId&&['note','source'].includes(previous?.menuAvailabilityFocus)?previous.menuAvailabilityFocus:'',
     labelTermsOpen: previous?.selectedId === state.selectedId ? Boolean(previous?.labelTermsOpen) : false,
     compareOpen: incomingComparison ? Boolean(shared) : previous?.selectedId === state.selectedId ? Boolean(previous?.compareOpen) : false,
@@ -7628,7 +7635,16 @@ function componentComparisonRows(entry,words){
   return [componentComparisonSource(recorded,recordedMatches,'Recorded notes','No recorded ingredient list available',words),
     componentComparisonSource(training,trainingMatches,'Original training lines','No original training ingredient list available',words)];
 }
+// Exact same-entry token stores only the deliberately opened comparison
+// source context; ordinary training expansion or a fresh shared link cannot
+// create it. Recompute against the current named pair and current profile.
+function componentInspectionToken(entry,question,inPlace,snapshot=history.state?.voodoo){
+  const other=inPlace?elements.profilePanel.querySelector('#compareOutput')?.dataset.compareId:snapshot?.parentProfileId;
+  if(!entry||snapshot?.selectedId!==entry.id||!snapshot.profileKey||!exactComparisonPairMatches(question,entry.id,other))return '';
+  return JSON.stringify([snapshot.profileKey,entry.id,other,question.componentWords,inPlace?'in-place':'nested',state.query]);
+}
 function clearSingleComponentTraining(training){
+  if(training)delete training.dataset.singleComponentToken;
   for(const node of training?.querySelectorAll('[data-single-component-hit]')||[]){delete node.dataset.singleComponentHit;delete node.dataset.componentSourceHit;}
   training?.querySelector('[data-action="profile-component-return"]')?.remove();
 }
@@ -7638,6 +7654,7 @@ function markSingleComponentTraining(entry,question,training,returnInPlace=false
   const matches=new Set(drinkComponentReferences(entry,question.componentWords).trainingMatches);
   const field=training.querySelector('#training-field-ingredients');
   if(!field)return;
+  const token=componentInspectionToken(entry,question,returnInPlace);if(token)training.dataset.singleComponentToken=token;
   for(const node of field.querySelectorAll('li'))if(matches.has(node.textContent)){node.dataset.componentSourceHit='true';node.dataset.singleComponentHit='true';}
   if(returnInPlace)field.insertAdjacentHTML('beforeend','<button type="button" class="text-button training-field-return" data-action="profile-component-return" aria-controls="compareComponentHeading">Back to paired wording ↑</button>');
 }
