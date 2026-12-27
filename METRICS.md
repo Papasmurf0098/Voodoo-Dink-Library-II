@@ -2,6 +2,7 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
+| 877 candidate | Same-tab exact selected-dish match recovers on reload or menu retry rather than requiring repeat lookup. Synthetic invalid ID, range, special service, unmatched amount and fresh public route restore no marker; current exact portion remains after valid recovery. RED2→GREEN3; broad89/89 each zone. |
 | 876 candidate | Six exact ABV/proof references: 164→170/187 matching,17 recorded-only. Separate Clase Azul links and source scope guards. RED2→GREEN2 after correcting normalized Proper No. Twelve identity; broad79/79 each zone; no venue data changes. |
 | 875 candidate | One fewer disclosure tap to read exact matching second dish price; synthetic Gumbo Lunch $11.99 small shown, $21.99 large remains in full rates; changing to unmatched $20 clears cue but preserves selected dish and open disclosure. Same-tab versus public route tested. RED2→GREEN2; final59/59 each zone. |
 | 874 candidate | Match is carried into selected dish without re-reading the search result. Synthetic under $12 Gumbo highlights only Lunch $11.99 small; full $21.99 large and Dinner remain. Explicit Lunch roast chicken matches $19.99, other rates remain; no query in shared route. RED2→GREEN2, broad194/194 each zone. |

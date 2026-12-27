@@ -1,5 +1,9 @@
 # Voodoo Drink Library II · verified recovery handoff
 
+## Candidate 877 — same-tab selected dish price recovery
+
+Bounded exact ID, query text and ordinary service saved only in local history state. Reparse and revalidate against loaded food; if food unavailable, hold private pending context without showing evidence and validate after retry. Mismatched, invalid and stale records excluded. Next: group combined Dessert and equal regular-daypart matches without losing precision.
+
 ## Candidate 876 — six exact named strength sources
 
 170/187 matching,17 recorded-only. Five state authority references plus one named producer listing. Proper No. Twelve exact normalized identity guard; no venue changes. Avión aging text not used; Sailor Jerry matched named state-market source is distinct from generic footer. Further high-value service improvements should retain price scope, focus, private checkpoints and existing data.

@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 876;
+const APP_REVISION = 877;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -66,6 +66,7 @@ let dishLookupVisible = DISH_LOOKUP_STEP;
 let dishLookupExactId = '';
 // Local selection evidence: no budget or matched amount enters a shareable URL.
 let selectedDishPriceContext = null;
+// Only the validated same-tab history entry retains a private budget.
 const exactDishNameIndexes=new WeakMap();
 const dishProgramNames=new Set(Object.values(DISH_PROGRAMS).flatMap(program=>[program.label,...program.notes]).map(normalizeText));
 let restoringDishLookupToggle=false;
@@ -336,6 +337,19 @@ function restoreInitialCollection(snapshot) {
 
 // A dish lookup is a local exploration, not a shareable library filter.
 // Retain only the visible same-tab exploration in the existing history entry.
+function restoredSelectedDishPriceContext(saved){
+  if(!saved||typeof saved.id!=='string'||saved.id!==(state.dish||state.pendingDish)||typeof saved.queryText!=='string'||saved.queryText.length>100||!['',...DISH_SERVICES].includes(saved.service))return null;
+  const query=parseRegularDishPriceQuery(saved.queryText);
+  if(!query||query.valid===false)return null;
+  const dish=state.food.find(row=>row.id===saved.id);
+  if(dish&&!matchingRegularDishPriceRates(dish,query,saved.service).length)return null;
+  if(!dish&&!(state.foodUnavailable&&state.pendingDish===saved.id))return null;
+  return {id:saved.id,queryText:saved.queryText,query,service:saved.service};
+}
+function selectedDishPriceCheckpoint(){
+  const context=restoredSelectedDishPriceContext(selectedDishPriceContext);
+  return context?{id:context.id,queryText:context.queryText,service:context.service}:null;
+}
 function dishLookupCheckpoint(){
   const lookup=document.querySelector('#dishLookup');
   if(!lookup?.open||lookup.hidden||state.foodUnavailable)return null;
@@ -1361,7 +1375,7 @@ function handleClick(event) {
         renderDishLookup();lookupField.focus({preventScroll:true});return;
       }
       const landingContext=comboContext&&exactLunchChoiceEvidence(dish)?'You Pick 2 lunch special':context;
-      selectedDishPriceContext=priceQuery&&matchingRegularDishPriceRates(dish,priceQuery,lookupService).length?{id,query:priceQuery,service:lookupService}:null;
+      selectedDishPriceContext=priceQuery&&matchingRegularDishPriceRates(dish,priceQuery,lookupService).length?{id,queryText:lookupField.value.trim(),query:priceQuery,service:lookupService}:null;
       cancelSearch(); state.dish = id; state.pendingDish = ''; state.dishLegacy=''; state.visible = PAGE_STEP;
       document.querySelector('#dishLookup').open = false;
       syncUrl(); renderAll();
@@ -2248,7 +2262,7 @@ function nonalcoholicReturnDish(){
 
 function renderLibrary() {
   settlePendingSearch();
-  if(selectedDishPriceContext?.id!==state.dish)selectedDishPriceContext=null;
+  if(selectedDishPriceContext?.id!==(state.dish||state.pendingDish))selectedDishPriceContext=null;
   if (state.scope !== 'favorites' || (state.savedGroup && !activeSavedGroup())) state.savedGroup = '';
   const navigationCounts = createNavigationCounts();
   const results = getFiltered(navigationCounts);
@@ -5678,6 +5692,7 @@ function hydrateFromUrl({ initial = false } = {}) {
   Object.assign(state, readRoute(location.search, state.entries, state.food, initial && !location.search ? preferences.sort : DEFAULT_SORT));
   state.pendingDish = state.foodUnavailable ? new URLSearchParams(location.search).get('dish') || '' : '';
   const snapshot = history.state?.voodoo;
+  selectedDishPriceContext=restoredSelectedDishPriceContext(snapshot?.selectedDishPriceContext);
   state.savedGroup = state.scope === 'favorites' && state.groups.some(group=>groupKey(group.name)===snapshot?.savedGroup) ? snapshot.savedGroup : '';
   if(!state.savedGroup&&state.scope==='favorites'&&snapshot?.savedGroup===groupKey(LABEL_CHECK_GROUP)&&
     (snapshot.labelQueueReview===true||validLabelCandidateReturn(snapshot.labelCandidateReturn,location.pathname+location.search)||validProfileLabelQueueReview(snapshot.labelQueueReturn)))state.savedGroup=snapshot.savedGroup;
@@ -5721,6 +5736,7 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
     visible: state.visible, scrollY: state.scrollY, returnId, returnOrigin, selectedId: state.selectedId,
     collectionCheckpoint:Boolean(!state.selectedId && !push && previous?.collectionCheckpoint===true && location.pathname+location.search===url),
     dishLookup:!state.selectedId&&!push&&previous?.dishLookup?.route===url?previous.dishLookup:null,
+    selectedDishPriceContext:selectedDishPriceCheckpoint(),
     tablePairing:tablePairing?.primary===(state.dish||state.pendingDish)&&(tablePairing.open||tablePairing.second)?{...tablePairing}:null,
     savedGroup: state.scope === 'favorites' ? state.savedGroup : '',
     pairingReturn: !state.selectedId ? (pairingReturn || (!push && previous?.pairingReturn?.dish === (state.pendingDish || state.dish) ? previous.pairingReturn : null)) : null,
@@ -8102,7 +8118,7 @@ async function completeFoodLoad(task,{initial=false}={}) {
     status.hidden = true;
     if (state.pendingDish) {
       Object.assign(state,resolveDishRoute(state.pendingDish,state.food));
-      state.pendingDish = ''; syncUrl();
+      state.pendingDish = ''; selectedDishPriceContext=restoredSelectedDishPriceContext(selectedDishPriceContext); syncUrl();
     }
     elements.dishSelect.value=state.dish;
     renderLibrary();

@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 877:** The selected dish’s exact private budget match now survives same-tab reload and optional food-menu recovery after reconfirming current evidence. Ordinary re-selection, mismatched/invalid checkpoints and public links clear it; no private budget is encoded in the shared address.
+
 **Candidate 876:** Six exact numeric references now explicitly support matching strength fields: Clase Azul Plata and Reposado; Avión Reserva 44; Proper No. Twelve; Sailor Jerry Spiced Rum; and Garrison Brothers HoneyDew. The state-market and producer evidence remains separate from venue-bottle confirmation. 164→170 of 187 eligible reference cards have matching numeric support.
 
 **Candidate 875:** Second-dish budget lookup shows the qualifying regular daypart and portion directly in the full-price disclosure heading, then highlights exact matching parts after opening it. Outside-search pinned dishes keep their full normal rates without a stale match. Same-tab private search recovery and open-disclosure state remain intact; no price is added to shared URLs.
