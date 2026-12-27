@@ -3,10 +3,10 @@ const all='[data-action="study-start-strength"]',sourced='[data-action="study-st
 const payload=JSON.parse(readFileSync(new URL('data/drinks.json',root),'utf8'));
 test('only mixed explicit reference rosters offer source-matched recall without narrowing library results',async()=>{
  const ui=await mount('?strength=reference');try{
-  assert.equal(ui.$('#resultCount').textContent,'223 profiles');assert.match(ui.$(all).textContent,/\(188\)/);assert.equal(ui.$(sourced)?.hidden,false);assert.match(ui.$(sourced).textContent,/Study sourced strengths \(65\)/);
+  assert.equal(ui.$('#resultCount').textContent,'223 profiles');assert.match(ui.$(all).textContent,/\(188\)/);assert.equal(ui.$(sourced)?.hidden,false);assert.match(ui.$(sourced).textContent,/Study sourced strengths \(70\)/);
   const before=JSON.stringify(ui.win.localStorage),route=ui.win.location.href;ui.click(sourced);assert.equal(ui.$(all).hidden,true);assert.match(ui.$('#studyTitle').textContent,/source-matched/i);assert.match(ui.$('#studyProgress').textContent,/1 of 10/);ui.click('[data-action="study-reveal"]');assert.ok(ui.$('#studyAnswer .training-source-link'));assert.doesNotMatch(ui.$('#studyAnswer').textContent,/catalog reference only until checked/);assert.equal(ui.win.location.href,route);assert.equal(JSON.stringify(ui.win.localStorage),before);
   ui.click('[data-action="study-exit"]');assert.match(ui.$(sourced).textContent,/Resume sourced strengths \(1 of 10\)/);assert.equal(ui.win.document.activeElement,ui.$(sourced));
-  const snapshot=JSON.parse(ui.win.sessionStorage.getItem(storage));assert.equal(snapshot.rounds['strength-source:reference'].cards.length,10);assert.equal(snapshot.rounds['strength-source:reference'].remaining.length,55);
+  const snapshot=JSON.parse(ui.win.sessionStorage.getItem(storage));assert.equal(snapshot.rounds['strength-source:reference'].cards.length,10);assert.equal(snapshot.rounds['strength-source:reference'].remaining.length,60);
  }finally{ui.close();}
  for(const route of ['?family=Beer','?strength=label-check-needed','?strength=reference&q=Abita+Purple+Haze','?strength=reference&q=Angel%27s+Envy+Kentucky+Straight+Bourbon+Finished+in+Port+Wine+Barrels','?strength=reference&q=45%25+ABV']){const next=await mount(route);try{assert.equal(next.$(sourced).hidden,true,route);}finally{next.close();}}
 });
@@ -14,7 +14,7 @@ test('sourced and all reference checkpoint slots remain independent across detou
  let snapshot,history,question;
  const route='?family=Beer&strength=reference';
  const ui=await mount(route);try{
-  assert.match(ui.$(all).textContent,/\(9\)/);assert.match(ui.$(sourced).textContent,/\(2\)/);
+  assert.match(ui.$(all).textContent,/\(9\)/);assert.match(ui.$(sourced).textContent,/\(7\)/);
   ui.click(sourced);ui.click('[data-action="study-reveal"]');question=ui.$('#studyQuestion').textContent;ui.click('[data-action="study-exit"]');ui.click(all);ui.click('[data-action="study-exit"]');
   snapshot=ui.win.sessionStorage.getItem(storage);history=structuredClone(ui.win.history.state);const rounds=JSON.parse(snapshot).rounds;assert.ok(rounds['strength-source:reference']);assert.ok(rounds['strength:reference']);
  }finally{ui.close();}
@@ -29,7 +29,7 @@ test('a changed source description invalidates the exact source-only checkpoint 
  const ui=await mount(route);try{ui.click(sourced);ui.click('[data-action="study-reveal"]');ui.click('[data-action="study-exit"]');snapshot=ui.win.sessionStorage.getItem(storage);history=structuredClone(ui.win.history.state);}finally{ui.close();}
  const modified=structuredClone(payload);modified.entries.find(e=>e.id==='abita-purple-haze').research.sources.find(s=>s.accessStatus==='retrieved'&&s.url.includes('abita.com')).supports='Synthetic revised support for 4.2% reference';
  const next=await mount(route,{sessionStorage:{[storage]:snapshot},initialHistory:history,fetch:async path=>new Response(path==='./data/drinks.json'||path.endsWith('/drinks.json')?JSON.stringify(modified):readFileSync(new URL(path,root),'utf8'))});try{
-  assert.match(next.$(sourced).textContent,/Study sourced strengths \(2\)/);assert.doesNotMatch(next.$(sourced).textContent,/Resume/);
+  assert.match(next.$(sourced).textContent,/Study sourced strengths \(7\)/);assert.doesNotMatch(next.$(sourced).textContent,/Resume/);
   const stale=next.$(sourced),input=next.$('#searchInput');input.value='unmatched profile';input.dispatchEvent(new next.win.Event('input',{bubbles:true}));stale.click();assert.equal(next.$('#studyPanel').hidden,true);await until(()=>next.$('#resultCount').textContent==='0 profiles');assert.equal(next.$(sourced).hidden,true);
  }finally{next.close();}
 });

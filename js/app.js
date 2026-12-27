@@ -54,7 +54,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 841;
+const APP_REVISION = 842;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -7292,7 +7292,7 @@ function sourceEvidenceMarkup(entry) {
 function productStrengthEvidenceMarkup(entry){
   const ref=getProductStrengthReference(entry);
   if(!ref)return '';
-  return `<section id="profileProductStrengthEvidence" class="latest-evidence" aria-labelledby="profileProductStrengthEvidenceTitle"><h3 id="profileProductStrengthEvidenceTitle">Separate product-strength reference</h3><p>Checked ${escapeHtml(ref.accessed)} · ${escapeHtml(ref.abv+'% ABV · '+ref.proof+' proof')}. Product reference only, not venue bottle or serving confirmation.</p>${sourceListMarkup([ref])}</section>`;
+  return `<section id="profileProductStrengthEvidence" class="latest-evidence" aria-labelledby="profileProductStrengthEvidenceTitle"><h3 id="profileProductStrengthEvidenceTitle">Separate product-strength reference</h3><p>Checked ${escapeHtml(ref.accessed)} · ${escapeHtml(ref.abv+'% ABV'+(Number.isFinite(ref.proof)?' · '+ref.proof+' proof':''))}. Product reference only, not venue bottle or serving confirmation.</p>${sourceListMarkup([ref])}</section>`;
 }
 function sourceHistoryMarkup(entry) {
   const { historical } = partitionSources(entry.research);

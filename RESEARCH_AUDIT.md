@@ -1,5 +1,19 @@
 # Current audit status · December 27, 2026
 
+## Candidate842 · five exact beer product strengths
+
+Retrieved Dec 27, 2026. Exact named product reference matches existing ABV; no proof recorded or inferred. No physical package, keg, serving or venue availability confirmation.
+
+| Exact catalog ID | Retrieved source and scope |
+|---|---|
+| funky-buddha-floridian | [Classic Floridian producer page](https://funkybuddha.com/beer/floridian/) ABV5.2%, distinct from flavored Floridian variants. |
+| funky-buddha-hop-gun | [Hop Gun IPA producer page](https://funkybuddha.com/beer/hop-gun-ipa/) ABV7%. |
+| abita-andygator | [AndyGator producer page](https://abita.com/brew/andygator/) ABV8%, not another Gator expression. |
+| la-fin-du-monde | [Unibroue Canadian classic tripel](https://www.unibroue.com/en-ca/beers/classics/la-fin-du-monde) 9% alc./vol. |
+| michelob-ultra | [Anheuser-Busch draught product sheet, named Michelob ULTRA](https://www.abdraught.com/assets/pdf/BEER_BRAND_PROFILES_4-16-2024_003.pdf#page=3), 4.2% ABV, separate from adjacent brands. |
+
+The separate evidence heading and study retain ABV only, not synthetic proof. The previously audited venue conflicts remain distinct.
+
 ## Candidate841 · ten exact agave product-strength checks
 
 Retrieved Dec 27, 2026; all match already-recorded product reference40% ABV. Nine provide ABV only; Espolòn U.S. page includes 80 proof. No actual venue bottle, package, pour or market-wide strength inferred. Product strength support is separately dated; prior flavor review dates unchanged.
