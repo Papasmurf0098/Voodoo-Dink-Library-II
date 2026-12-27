@@ -1,27 +1,27 @@
 # Voodoo Drink Library II
 
-[Open the library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · iPhone-first static catalog and restaurant-service study tool. The app is useful without a backend or paid services.
+[Open the library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · iPhone-first offline restaurant-service catalog and study tool.
 
 ## Current release
 
-Verified revision 1035: [PR276](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/276), 1,940 tests per zone, 308 exact files; all 25 cached originals survived update. Nine doubled-text narrow-screen checks, no physical phone or disconnect test.
+Verified revision 1041: [PR277](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/277), 1,957 tests per zone, 314 exact files; all 25 cached originals survived update. Narrow doubled-text browser checks; no physical phone or disconnect test.
 
 ## Quick guide
 
-- **Search:** drink name, flavor, price, strength or exact question: “Which cocktails contain lemon and orgeat?”, “Which original cocktail builds use orgeat?”, “Which bourbons have vanilla on the palate?” or “How much is Gumbo Ya Ya?”. Open counted source results explicitly; very small matches can preview exact names. A zero two-group query can offer independently counted single-group searches in the same source; Back restores the exact original question. Quotes match recorded words; remove for word starts. Primary and independent tasting stages remain separate. Actions wait for committed text composition. No allergen clearance.
+- **Search:** names, price, flavor, proof or exact questions such as “Which cocktails contain lemon and orgeat?” and “Which bourbons have vanilla on the palate?”. Small exact results preview names. Zero two-group results offer separate counted single-group searches; Back restores the question. Quoted words match exactly; primary/independent tastes and training ingredients stay separate. One or two uniquely conflicting public filters can be cleared and restored explicitly. No allergen clearance.
 - **Refine:** family, category, dish, flavor, strength evidence, menu status/section or corpus (all, recorded ingredients, original training, primary/independent tasting). Seven venue programs and weekday shortcuts have dated scopes, not verified eligibility/service. Regular price ranges/budgets retain original serving units, separate from promotions.
 - **Profiles:** service brief leads with documented palate or expectation, pairings, strength and caveats. Full aroma/body/finish and conditional sources remain. Priced profiles offer direct recorded-menu-price navigation in Jump to section. Saved label-check group can prepare a blank inspection checklist, not confirm stock/proof.
 - **Food:** named components, service, regular price/portion or dated special. Kids/sides/ordering/allergen guides are source references only. One/two dishes show shared/separate reviewed suggestions and reasons. Ask “Which beers under $8 pair with Frenchmen Fried Oysters?” for recorded regular placement matches, or name two dishes for shared options; clear only a restrictive budget and restore it explicitly. One or two singly priced matches show exact names and recorded rates before opening. Exact returns retain context.
 - **Compare:** identity, palate, strength, recipe/price placements, original training and evidence. Named higher-ABV or higher-proof questions land on the strength references; general comparisons retain overview with an optional strength jump. Ask “Which is cheaper: Bellini or Aperol Spritz?” for matching regular menu placements; different units or multiple placements are never ranked. References establish neither venue bottles nor serving size.
 - **Study:** optional ten-card source-specific rounds for tasting, original builds, ingredients, techniques, styles, food, price and eligible strength. Pause/resume without streaks/timers; changed evidence cannot silently migrate a checkpoint.
 - **Original training:** exact build lines/PDFs with measures, garnish, ice, method. Historical and current recipes remain separate; no inferred ingredients.
-- **Detailed workflows:** [Exact verified 999 guide and prior feature history](README_HISTORY_through-999.md), [research evidence](RESEARCH_AUDIT.md), [release notes](RELEASE_NOTES.md).
+- **Detailed workflows:** [Verified 999 guide and history](README_HISTORY_through-999.md), [research evidence](RESEARCH_AUDIT.md), [release notes](RELEASE_NOTES.md).
 
 ## Data, privacy and offline use
 
-No server accounts, API keys, runtime packages, telemetry or paid services. Saves, groups, recent history and preferences stay on-device. Back up Saved IDs/groups; Restore merges without clearing saves and retains unavailable references. Shared links contain only the public profile. Blocked/unreadable storage is reported, never silently cleared. Preserve `nightcap:v2:*` keys and backup compatibility.
+No accounts, keys, runtime packages, telemetry or fees. Saved data stays on-device; Restore merges, retains unavailable IDs. Shared links public only. Blocked/unreadable storage never erased. Preserve `nightcap:v2:*` and backups.
 
-Worker verifies pinned bytes; optional food loads later. Check offline files reports cache/repair; after core/menu verifies, save 25 PDFs (up to 14 MB) with stop/retry and readback, or save individually. No automatic pack. Close library tabs/windows and reopen on update ready/cache mismatch. Increment APP_REVISION then regenerate hashes. Storage can be evicted; physical phone/touch/VoiceOver/disconnection unverified.
+Pinned bytes verified; optional menu loads later. Check offline files for cache/repair. Verified core/menu enables manual 25-PDF pack (14 MB maximum, stop/retry/readback) or individual saves. Close tabs and reopen on update/mismatch. Bump APP_REVISION then regenerate hashes. Storage evictable; physical phone/touch/VoiceOver/disconnection unverified.
 
 ## Development
 
@@ -106,3 +106,5 @@ Archive 1024: [README](README_HISTORY_through-1024.md) · [NEXT_SESSION](NEXT_SE
 Archive 1030: [README](README_HISTORY_through-1030.md) · [NEXT_SESSION](NEXT_SESSION_HISTORY_through-1030.md) · [BACKLOG](BACKLOG_HISTORY_through-1030.md) · [METRICS](METRICS_HISTORY_through-1030.md) · [RELEASE_NOTES](RELEASE_NOTES_HISTORY_through-1030.md). [Manifest](audits/docs-archive-through-1030.json).
 
 Archive 1035: [README](README_HISTORY_through-1035.md) · [NEXT_SESSION](NEXT_SESSION_HISTORY_through-1035.md) · [BACKLOG](BACKLOG_HISTORY_through-1035.md) · [METRICS](METRICS_HISTORY_through-1035.md) · [RELEASE_NOTES](RELEASE_NOTES_HISTORY_through-1035.md). [Manifest](audits/docs-archive-through-1035.json).
+
+Archive 1041: [README](README_HISTORY_through-1041.md) · [NEXT_SESSION](NEXT_SESSION_HISTORY_through-1041.md) · [BACKLOG](BACKLOG_HISTORY_through-1041.md) · [METRICS](METRICS_HISTORY_through-1041.md) · [RELEASE_NOTES](RELEASE_NOTES_HISTORY_through-1041.md). [Manifest](audits/docs-archive-through-1041.json).

@@ -1,6 +1,6 @@
 # Voodoo Drink Library II · verified recovery handoff
 
-## Resume immediately — verified revision 1035 (exact archives through 813, 899, 916, 929, 939, 947, 954, 959, 965, 971, 976, 981, 987, 992, 999, 1006, 1012, 1018, 1024, 1030 and 1035)
+## Resume immediately — verified revision 1041 (exact archives through 813, 899, 916, 929, 939, 947, 954, 959, 965, 971, 976, 981, 987, 992, 999, 1006, 1012, 1018, 1024, 1030, 1035 and 1041)
 
 899 `5bd319828fd53d46ef3260225dbf658bd9587586`
 916 `a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0`
@@ -31,35 +31,44 @@
 
 1035 `4015fa093c480c9d37d1ed1ee8eaaeb578ad8468`
 
-Verified live 1035 · [PR276](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/276) tree 10ea41bc5cb9b531496fc07ba24b33923e18e2cf exact tested merge b154f9773f868a2d5d569d13f426e7eccff13a5f. [CI52109654162](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52109654162) NY22/UTC24 1940/1940 each,44 hashes, zero fail/cancel/skip/todo; [Pages52111485824](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52111485824) all3 success,308/308 exact paths. Chrome normal1030→1035 update retained core19/19/menu and25/25 PDFs. CSS320×568/root32 nine measured views zero issues/short targets; oyster two-price answer507.31→472.22px (−35.09,6.9%), text256→219; exact rates/headings unchanged. Ingredient lemon+orgeat Fortunate Son, zero orgeat+espresso explicit gap, original Ingredients separate. Bourbon vanilla+caramel primary11/independent13, raspberry0. Independent pine High West Rendezvous Rye vs primary Akashi/Michter; blackberry cocktail labelled recipe expectation. One rapid prior-Back/new-query click did not open until settled retry; investigate reproduction, later exact Back/commit succeeded. Desktop simulation, no physical device/VoiceOver/disconnect. User report12:56UTC.
+1041 `5f6da8550fd3899f763469291f3581dccfea8ecf`
 
-Earlier verification: [1035 recovery archive](NEXT_SESSION_HISTORY_through-1035.md), [1030 archive](NEXT_SESSION_HISTORY_through-1030.md), [1024 archive](NEXT_SESSION_HISTORY_through-1024.md).
+Verified live 1041 · [PR277](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/277) tree edbdff6bd1e1913673f4d23f7313ef2d1c59a1b8 exact merge e8d05cdf283d6a17c44b126e4b88aced18f82391. [CI52111959729](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52111959729) NY22/UTC24 1957/1957 each,44 hashes zero fail/cancel/skip/todo. [Pages52113146080](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52113146080) all3 successful;314/314 exact paths. Normal Chrome1035→1041 update retained core19/19/menu and25/25 PDFs. CSS320×568/root32 observed seven settled views zero overflow/short targets; one transient prior-page measure found A34px after click no-op, settled profile clean. Ingredient zero orgeat2/espresso4, original2/2, single-group exact focus return; Bourbon vanilla31 only, independent pine1/vanilla54. Stella$7 each/Drafts quicklook/focus source and reciprocal, Turbo count2 then exact Cocktails16.99/unit unstated, Black Magic Happy Hour no regular shortcut, all price chooser, Bellini11/Bubbles/window. Some rapid iframe first actions needed stable retry; direct app previous3/3; guard1042 separate synthetic confirmed, not yet live. User report13:10UTC. Desktop simulation, no physical device/VoiceOver/disconnect.
+
+Earlier verification: [1041 recovery archive](NEXT_SESSION_HISTORY_through-1041.md), [1035 archive](NEXT_SESSION_HISTORY_through-1035.md), [1030 archive](NEXT_SESSION_HISTORY_through-1030.md).
 
 ## Resume the current batch
 
-## Candidate 1041 — exact archive of verified 1035.
+## Candidate 1046 — single-filter return.
 
-Five published source files, 49314 exact bytes. Preserve immutable docs, prior candidate headings and archive links; update recovery and scorecard. Earlier exact1036 full NY 1945/1945,44 hashes. Catalog/source/assets unchanged through1040.
+One-filter recovery now uses the same strictly validated explicit history return as two, preserving unrelated selections and focus after answer detour. Invalid cardinality/key/private or stale route rejected, dormant dish revalidated. RED2→GREEN3.
 
-## Candidate 1040 — exact menu-section guard for price shortcut.
+## Candidate 1045 — preserve dormant dish-filter return.
 
-Selected regular section can resolve multi-placement rate; special-only never previews unrelated regular prices. Full separate menu price chooser remains explicitly “All recorded menu prices”; exact return preserved. RED2→GREEN2.
+Optional food loading no longer discards a valid recovery origin with a cleared dish; syntactically exact marker stays inactive until canonical dish validation, invalid keys or invented dish rejected. RED→GREEN5 targeted.
 
-## Candidate 1039 — reciprocal price shortcut navigation.
+## Candidate 1044 — exact two-filter recovery.
 
-After jumping to existing exact recorded price evidence, a single return restores focus to ordinary price shortcut. Named/budget study/unknown contexts never show dangling return. RED2→GREEN2.
+Unique minimal two public filters; preserve others. No private/three/ambiguous shortcut or auto-open; Back restores filters/focus after detour. Forged/stale guards. RED3→GREEN4.
 
-## Candidate 1038 — profile price quick look.
+## Candidate 1043 — exact archive of verified 1041.
 
-Normal priced profile shows single recorded rate with unit/heading/window or count-only multiple placements near overview, one tap to existing source. Unknown/active exact price lookup/study omit; no ranking across multiple. RED3→GREEN3.
+Five published source files, 49909 exact bytes. Preserve immutable docs, prior headings and links; current recovery and measured scorecard.
 
-## Candidate 1037 — recorded price in profile section chooser.
+## Candidate 1042 — invalidate stale return frames on new interaction.
 
-Priced cocktails, brunch and noncocktails jump/focus on existing exact menu price evidence; no duplicate data or inferred promotion-only price. Unpriced profiles have no new jump. RED2→GREEN3.
+Live1035 iframe no-op on input→window blur, settled retry worked; direct rapid3/3, cause unproven. Separate synthetic same-route edit/commit/blur stole focus; later interaction invalidates deferred restore. RED1→GREEN3; Back retained.
 
-## Candidate 1036 — exact zero-conjunction alternatives.
+## Published candidates 1036–1041 (archived)
 
-If both known groups have zero joint matches, independently count them in the same source/stage/category and filters. Open one positive group explicitly, mark not-both, exact Back and restored choice focus. Stale/forged/widened guards including nonzero original. RED3→GREEN5. Earlier1033 full NY 1936/1936,44 hashes.
+- Candidate 1041 — exact archive of verified 1035.
+- Candidate 1040 — exact menu-section guard for price shortcut.
+- Candidate 1039 — reciprocal price shortcut navigation.
+- Candidate 1038 — profile price quick look.
+- Candidate 1037 — recorded price in profile section chooser.
+- Candidate 1036 — exact zero-conjunction alternatives.
+
+[1041 recovery archive](NEXT_SESSION_HISTORY_through-1041.md).
 
 ## Published candidates 1031–1035 (archived)
 
@@ -338,3 +347,5 @@ Archive 1024: [Through 1024](NEXT_SESSION_HISTORY_through-1024.md). [Manifest](a
 Archive 1030: [Through 1030](NEXT_SESSION_HISTORY_through-1030.md). [Manifest](audits/docs-archive-through-1030.json).
 
 Archive 1035: [Through 1035](NEXT_SESSION_HISTORY_through-1035.md). [Manifest](audits/docs-archive-through-1035.json).
+
+Archive 1041: [Through 1041](NEXT_SESSION_HISTORY_through-1041.md). [Manifest](audits/docs-archive-through-1041.json).
