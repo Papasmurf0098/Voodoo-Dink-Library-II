@@ -15,6 +15,10 @@ Verified live 954: [PR262](https://github.com/Papasmurf0098/Voodoo-Dink-Library-
 
 ## Resume the current batch
 
+## Candidate 963 — exact tasting question
+
+Named drink taste questions land on scoped existing tasting profile; Meiomi reference vs Black Magic expected palate, exact Back, no unsupported fallback. RED2→GREEN2; final17/17 both zones.
+
 ## Candidate 962 — exact named drink ingredient or original build questions
 
 “What's in Black Magic Lemonade?” opens exact recorded ingredient references, distinct from “Original training build for Black Magic Lemonade” which lands on preserved original ingredient lines. No confirmed current recipe or allergen claim; unique listed identity and active filters required, unsupported/ambiguous/private scopes excluded. Back returns to exact question and action focus, stale mode rejected. RED→GREEN3/3; final cross-scope and archive guards 15/15 each zone. No data changes.

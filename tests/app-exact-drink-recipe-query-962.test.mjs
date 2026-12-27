@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mount,until} from './app-fixture.mjs';
-const jump='#recipeQuestionJump';
+const jump='#drinkQuestionJump';
 function submit(ui,words){const f=ui.$('#searchInput');f.value=words;f.dispatchEvent(new ui.win.Event('input',{bubbles:true}));ui.$('#librarySearch').dispatchEvent(new ui.win.Event('submit',{bubbles:true,cancelable:true}));}
 test('exact named drink ingredient question opens recorded ingredient source, not an inferred current recipe',async()=>{
  const ui=await mount('?family=Cocktail');try{
-  const words="What's in Black Magic Lemonade?";submit(ui,words);const route=ui.win.location.href;assert.equal(ui.$(jump).hidden,false);assert.match(ui.$(jump).textContent,/Recorded ingredients.*Black Magic Lemonade/i);assert.equal(ui.win.document.activeElement.id,'recipeQuestionJump');
+  const words="What's in Black Magic Lemonade?";submit(ui,words);const route=ui.win.location.href;assert.equal(ui.$(jump).hidden,false);assert.match(ui.$(jump).textContent,/Recorded ingredients.*Black Magic Lemonade/i);assert.equal(ui.win.document.activeElement.id,'drinkQuestionJump');
   ui.click(jump);await until(()=>ui.win.document.activeElement.id==='profileIngredients');assert.equal(ui.$('#profileTitle').textContent,'Black Magic Lemonade');assert.match(ui.$('#profileIngredients').textContent,/Benchmark Bourbon.*blackberries.*lemon.*torched rosemary/i);assert.match(ui.$('#profileIngredientScope').textContent,/incomplete.*different versions.*Not allergen verification/i);assert.ok(ui.$('#profileTraining'));
-  ui.click('[data-action="close-profile"]');await until(()=>ui.win.location.href===route);await until(()=>ui.win.document.activeElement.id==='recipeQuestionJump');assert.equal(ui.$('#searchInput').value,words);
+  ui.click('[data-action="close-profile"]');await until(()=>ui.win.location.href===route);await until(()=>ui.win.document.activeElement.id==='drinkQuestionJump');assert.equal(ui.$('#searchInput').value,words);
  }finally{ui.close();}
 });
 test('explicit original build question opens original training ingredients as separate source',async()=>{

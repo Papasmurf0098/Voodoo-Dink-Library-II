@@ -16,6 +16,8 @@
 
 **Verified revision 954 ([PR262](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/262)):** 1,714 tests passed in each CI zone; 201 exact published paths. Actual simulated 320px/200% source and pairing workflows had no measured overflow or undersized controls.
 
+**Candidate 963:** Exact tasting questions open the scoped reference or expectation.
+
 **Candidate 962:** Exact named drink ingredient and original training build questions land on the separate documented sources, preserving the previous search.
 
 **Candidate 961:** Exact dish component questions open recorded local menu details without changing the active drink or pairing selection.
