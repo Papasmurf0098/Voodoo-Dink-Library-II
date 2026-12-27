@@ -1,4 +1,4 @@
-# Recovery
+# Recovery 813+
 5bd319828fd53d46ef3260225dbf658bd9587586
 a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0
 6e756cbd97764b0c09c44cf71f44eeaba70b6e84
@@ -67,7 +67,7 @@ Verified 1092: [full recovery](NEXT_SESSION_HISTORY_through-1092.md).
 ## Verified 1127 (PR294)
 2,189 tests per zone, 405 exact paths; Chrome proof reveal/reload/return, manually selected shared dish and generic one-sided fallback verified. At 320×568/root32, generic comparison prepare and active return were both 96.6px high and hit-tested; direct proof study action was 2,011.6px above viewport, prompting 1134. [Exact archive](NEXT_SESSION_HISTORY_through-1127.md).
 
-## Candidate 1138 — fixed direct source QA scenes and privacy-safe action reachability, count and center-hit geometry.
+## Candidate 1138 — fixed direct source QA and action geometry; prepublish correction preserves established price/independent reading order with preceding action and guarded scroll.
 
 ## Candidate 1137 — shared dish practice moves to selected pairing heading and survives row replacement/menu recovery.
 

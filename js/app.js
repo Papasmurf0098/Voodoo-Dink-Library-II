@@ -6099,6 +6099,13 @@ function resetProfileShellScroll(){
 }
 function focusProfileReadingTarget(target){
   target.scrollIntoView?.({block:'start',behavior:'instant'});
+  // Price and independent tasting keep their existing source reading order.
+  // Their preceding study control should remain visible on an exact jump.
+  const preceding=target.previousElementSibling,reader=target.closest('.profile-scroll');
+  if(preceding?.id==='compareStudyPrepareSlot'&&!preceding.hidden&&reader){
+    const rect=preceding.getBoundingClientRect(),area=reader.getBoundingClientRect();
+    if(rect.height>0&&rect.top<area.top)preceding.scrollIntoView?.({block:'start',behavior:'instant'});
+  }
   target.focus({preventScroll:true});
   resetProfileShellScroll();
 }
@@ -7830,7 +7837,7 @@ function comparisonStudyButtonMarkup(choice){
   return choice?`<button type="button" class="text-button compare-study-prepare compare-pairing-jump" data-action="compare-study-prepare" data-query="${escapeAttribute(choice.query)}" data-right="${escapeAttribute(choice.right)}" data-dish="${escapeAttribute(choice.dish||'')}">Prepare ${escapeHtml(choice.label)} study (2)</button>`:'';
 }
 // A direct named source question can land far below the comparison overview.
-// Keep one prepare action immediately after its exact source heading instead
+// Keep one prepare action beside its exact source heading instead
 // of asking the reader to scroll several screens back to the overview.
 function positionComparisonStudyShortcut(output,slot,choice,left,right){
   const question=exactNamedDrinkComparison(state.query);
@@ -7839,7 +7846,11 @@ function positionComparisonStudyShortcut(output,slot,choice,left,right){
   const heading=choice?.dish?'#comparePairingRow h4':['abv-compare','proof-compare'].includes(unit)?'#compareStrengthHeading':unit==='price-compare'?'#compareMenuPriceHeading':primaryCompareStage(unit)?'#compareTastingStart':independentCompareStage(unit)?'#compareIndependentTastingTitle':
     original&&output.querySelector('#compareTraining')?.open?'#compare-build-heading-'+original:'';
   const anchor=(heading&&output.querySelector(heading))||output.querySelector('.compare-output-heading');
-  if(anchor&&anchor.nextElementSibling!==slot)anchor.after(slot);
+  // Preserve the established uninterrupted price and sample reading order.
+  // The single action precedes these headings; other sections keep it after.
+  if(anchor?.matches('#compareMenuPriceHeading,#compareIndependentTastingTitle')){
+    if(anchor.previousElementSibling!==slot)anchor.before(slot);
+  }else if(anchor&&anchor.nextElementSibling!==slot)anchor.after(slot);
 }
 function refreshCurrentComparisonStudyShortcut(){
   if(!originalCompareField(exactNamedDrinkComparison(state.query)?.unit))return;
