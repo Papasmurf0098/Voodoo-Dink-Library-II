@@ -80,7 +80,7 @@ test('responsive fixture offers short and tall viewports and reports remaining r
   const html=readFileSync(new URL('./browser/layout.html',import.meta.url),'utf8');
   assert.match(html,/id="viewportHeight"/);
   assert.match(html,/frame\.style\.height=value\+'px'/);
-  assert.match(html,/layout-probe\.mjs\?v=16/);
+  assert.match(html,/layout-probe\.mjs\?v=17/);
   const probe=readFileSync(new URL('./browser/layout-probe.mjs',import.meta.url),'utf8');
   assert.match(probe,/viewportHeight:\s*win\.innerHeight/);
   assert.match(probe,/readerHeight/);
@@ -467,4 +467,21 @@ test('geometry probe detects actual center interception for visible independent 
     doc.elementFromPoint=(x,y)=>y<150?els[1]:els[2];
     const fixed=measureLayout({contentDocument:doc,contentWindow:win});assert.equal(fixed.cardActionHitSampleCount,2);assert.equal(fixed.blockedCardActionCount,0);
   }finally{dom.window.close();}
+});
+
+test('manual checklist preview and its readonly textarea are included in narrow geometry checks',async()=>{
+ const {JSDOM}=await import('jsdom');const {measureLayout}=await import('./browser/layout-probe.mjs');
+ const dom=new JSDOM('<main id="catalogDeck"><div class="label-checklist-export"><div id="labelChecklistFallback"><textarea id="labelChecklistText" readonly>synthetic</textarea></div></div></main>');
+ try{
+   const doc=dom.window.document;
+   for(const el of doc.querySelectorAll('.label-checklist-export,#labelChecklistFallback,#labelChecklistText')){const r={left:0,right:30,top:0,bottom:50,width:30,height:50};el.getBoundingClientRect=()=>r;el.getClientRects=()=>[r];}
+   const result=measureLayout({contentDocument:doc,contentWindow:dom.window});
+   assert.ok(result.boxes.some(b=>b.selector==='.label-checklist-export'));
+   assert.ok(result.boxes.some(b=>b.selector==='#labelChecklistFallback'));
+   assert.ok(result.effectiveShortTargets.some(b=>b.control==='labelChecklistText'&&b.width===30));
+   doc.querySelector('#labelChecklistFallback').hidden=true;
+   const hidden=measureLayout({contentDocument:doc,contentWindow:dom.window});
+   assert.ok(!hidden.boxes.some(b=>b.selector==='#labelChecklistFallback'));
+   assert.ok(!hidden.effectiveShortTargets.some(b=>b.control==='labelChecklistText'));
+ }finally{dom.window.close();}
 });
