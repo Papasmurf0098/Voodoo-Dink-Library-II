@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 979;
+const APP_REVISION = 980;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -8211,6 +8211,29 @@ function renderSearchQuestionHelp(){
   if(!show&&help.contains(document.activeElement))elements.resultCount.focus({preventScroll:true});
   help.hidden=!show;if(!show)help.open=false;
 }
+// Give a complete, dated single-rate answer at a glance rather than
+// requiring the source panel for every routine lookup. Multiple placements
+// deliberately remain separate; never collapse unlike units or windows.
+function exactPriceQuestionLabel(entry){
+  const rates=getPublishedRegularDrinkPriceRates(entry,state.menuSection);
+  const prefix=(rates.length?'Recorded regular price':'No recorded regular price')+' · '+entry.name;
+  if(!rates.length)return prefix+' · confirm current price';
+  if(rates.length!==1)return prefix+' · '+rates.length+' recorded placements · read separate rates · confirm current price';
+  const row=rates[0],heading=row.section==='brunch'?'Brunch · '+row.heading:row.heading;
+  return [prefix,row.rate,heading,row.window,row.checkedAt?'checked '+row.checkedAt:'','confirm current price'].filter(Boolean).join(' · ');
+}
+function exactStrengthQuestionLabel(entry){
+  const label=strengthScopeLabel(entry.strength),prefix=label+' · '+entry.name;
+  // Numeric previews are limited to recorded reference bottlings. An
+  // alternate market/sample is a separate source, not a replacement value.
+  if(label==='Reference ABV'&&Number.isFinite(entry.strength?.abv)){
+    const info=productStrengthEvidenceInfo(entry),menuDiffers=recordedStrengthConflict(entry);
+    const qualification=menuDiffers?'menu differs':info?.status==='conflict'?'strength sources differ':getAlternateStrengthReference(entry)?'alternate reference in profile':info?.status==='recorded-only'?'numeric source not confirmed':'';
+    const check=entry.family==='Beer'?'check served bottle or keg':'check bottle';
+    return [prefix,formatStrength(entry.strength),qualification,check+' · read scoped reference'].filter(Boolean).join(' · ');
+  }
+  return prefix+' · read scoped reference';
+}
 function renderDrinkQuestion(){
   const button=document.querySelector('#drinkQuestionJump'),notice=document.querySelector('#drinkQuestionFilterNotice'),clear=document.querySelector('#drinkQuestionFilterRecovery'),{target,excluded,recovery}=classifyDrinkQuestion();
   if(!recovery&&clear===document.activeElement)elements.resultCount.focus({preventScroll:true});
@@ -8223,7 +8246,7 @@ function renderDrinkQuestion(){
   button.hidden=!target;button.disabled=!target;button.dataset.drink=target?.entry.id||'';button.dataset.mode=target?.mode||'';button.dataset.second=target?.second?.id||'';button.dataset.dish=target?.dish?.id||'';
   if(target){
     const facts={identity:'Recorded identity',origin:'Recorded origin',producer:'Recorded producer'};
-    const label=Object.hasOwn(facts,target.mode)?facts[target.mode]+' · '+target.entry.name+' · read profile reference':target.mode==='pairing-check'?(target.pair?'Reviewed pairing':'No reviewed pairing recorded')+' · '+target.entry.name+' and '+target.dish.name:target.mode==='compare'?'Compare '+target.entry.name+' and '+target.second.name+' · keep drink filters':(target.mode==='training'?'Original training build':target.mode==='tasting'?tastingSummary(target.entry).label:target.mode==='strength'?strengthScopeLabel(target.entry.strength):target.mode==='price'?(getPublishedRegularDrinkPriceRates(target.entry,state.menuSection).length?'Recorded regular price':'No recorded regular price'):'Recorded ingredients')+' · '+target.entry.name+(['tasting','strength'].includes(target.mode)?' · read scoped reference':target.mode==='price'?' · confirm current price':' · confirm current recipe');
+    const label=target.mode==='price'?exactPriceQuestionLabel(target.entry):target.mode==='strength'?exactStrengthQuestionLabel(target.entry):Object.hasOwn(facts,target.mode)?facts[target.mode]+' · '+target.entry.name+' · read profile reference':target.mode==='pairing-check'?(target.pair?'Reviewed pairing':'No reviewed pairing recorded')+' · '+target.entry.name+' and '+target.dish.name:target.mode==='compare'?'Compare '+target.entry.name+' and '+target.second.name+' · keep drink filters':(target.mode==='training'?'Original training build':target.mode==='tasting'?tastingSummary(target.entry).label:'Recorded ingredients')+' · '+target.entry.name+(target.mode==='tasting'?' · read scoped reference':' · confirm current recipe');
     if(button.textContent!==label)button.textContent=label;
   }
 }

@@ -17,6 +17,7 @@ Verified live 971: [PR265](https://github.com/Papasmurf0098/Voodoo-Dink-Library-
 Earlier 965,959,954 and 947 verification: [971 recovery archive](NEXT_SESSION_HISTORY_through-971.md), [965 recovery archive](NEXT_SESSION_HISTORY_through-965.md), [959 archive](NEXT_SESSION_HISTORY_through-959.md).
 
 ## Resume the current batch
+## Candidate 980 — scoped price and ABV previews, no numeric inference. RED3→GREEN3; final14/14 each zone.
 ## Candidate 979 — exact identity, origin and producer questions.
 
 Open existing overview or exact stored fact with previous query and filters retained; no new facts or venue inference. Origin example; RED2→GREEN4, final18/18 each zone.
