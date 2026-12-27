@@ -11,6 +11,7 @@ Earlier: [916 snapshot](METRICS_HISTORY_through-916.md).
 | Food | 67 listed / 70 stored; 838 editorial pairing suggestions; 65/67 with reviewed nonalcoholic suggestions. |
 | Original training | 25 sheets, 237 exact lines. |
 | Current supplemental samples | 301 (161 Whiskey,91 Spirit,35 Wine,13 Beer,1 RTD), 277 aroma,296 palate/texture,255 finish. |
+| Verified1076 | 2,031 tests per zone, 350 public paths. Chrome 320×568/root32 adjacent return302–448 (prior−458 to−312), reader136–567, outer0; immediate close/reload stays closed. |
 | Physical device | Desktop CSS viewport and text simulation only; physical iPhone/VoiceOver/install-disconnect unverified. |
 
 Exact 981–1005 layout, word-match and benchmark details are retained in [1018 metrics archive](METRICS_HISTORY_through-1018.md). Earlier measurements: [992 archive](METRICS_HISTORY_through-992.md). [976 snapshot](METRICS_HISTORY_through-976.md).
@@ -108,3 +109,5 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 [Archive 1071](METRICS_HISTORY_through-1071.md).
 
 1071: 2020 per zone,344 exact paths. Actual 320×568/root32 direct tasting answer717.9×263; reader header136–236, scope ends560, names569. No measured width/target issue. Candidates1080/1081 to improve; desktop simulation.
+
+[Archive 1076](METRICS_HISTORY_through-1076.md).
