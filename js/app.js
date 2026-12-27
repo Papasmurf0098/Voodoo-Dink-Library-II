@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1187;
+const APP_REVISION = 1188;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -5400,7 +5400,19 @@ function validSeparateTableChoice(primary,secondary,choice,id){
   if(primary!==state.dish||primary!==tablePairing?.primary||secondary!==tablePairing?.second||!tablePairing?.open||![primary,secondary].includes(choice))return null;
   const prospect=separateTableProspect(primary,secondary);if(!prospect)return null;
   const index=choice===primary?0:1,match=prospect.shown[index].find(row=>row.entry.id===id);
-  return match?{dish:prospect.dishes[index],...match}:null;
+  return match?{dish:prospect.dishes[index],selection:prospect.selection,...match}:null;
+}
+function validatedSeparateOriginChoice(origin,id){
+  if(origin?.kind!=='table-separate')return null;
+  const context=validSeparateTableChoice(origin.dish,origin.second,origin.choice,id);
+  // Old published non-alcoholic checkpoints had no scope key. Preserve
+  // those only in their exact legacy scope, never borrow their identity for
+  // a different family, price or menu section.
+  return context&&(origin.scopeKey===context.selection.key||context.selection.legacy&&origin.scopeKey===undefined)?context:null;
+}
+function separateTableRegularLabels(entry,selection,{includeDate=false}={}){
+  if(!selection?.budget)return [];
+  return matchingRegularDrinkPriceRates(entry,selection.budget,state.menuSection).map(rate=>[rate.rate,(rate.section==='brunch'?'Brunch · ':'')+rate.heading+' regular',rate.window,includeDate?'checked '+rate.checkedAt:''].filter(Boolean).join(' · '));
 }
 function renderSeparateTableOptions(primary,second,hasShared){
   const prospect=!hasShared&&second&&separateTableProspect(primary.id,second.id);
@@ -5417,7 +5429,7 @@ function renderSeparateTableOptions(primary,second,hasShared){
     (state.menuSection?' Menu section: '+BEVERAGE_MENU_SECTIONS[state.menuSection]+'.':'')+
     (groups.some(rows=>rows.length>SEPARATE_TABLE_PREVIEW)?' See the first dish in the library; Swap dishes to browse all options for the other.':'');
   if(scope.textContent!==text)scope.textContent=text;
-  const priceMarkup=entry=>selection.budget?matchingRegularDrinkPriceRates(entry,selection.budget,state.menuSection).map(rate=>'<small class="table-separate-price">'+escapeHtml([rate.rate,(rate.section==='brunch'?'Brunch · ':'')+rate.heading+' regular',rate.window,'checked '+rate.checkedAt].filter(Boolean).join(' · '))+'</small>').join(''):'';
+  const priceMarkup=entry=>separateTableRegularLabels(entry,selection,{includeDate:true}).map(label=>'<small class="table-separate-price">'+escapeHtml(label)+'</small>').join('');
   const markup=dishes.map((dish,index)=>`<section data-separate-dish="${escapeAttribute(dish.id)}" aria-labelledby="tableSeparateDish${index}"><h3 id="tableSeparateDish${index}">${escapeHtml(dish.name)} (${groups[index].length})</h3>${shown[index].length<groups[index].length?'<p>First '+SEPARATE_TABLE_PREVIEW+' alphabetically; not a ranking.</p>':''}${!groups[index].length?'<p>No reviewed menu-listed suggestion in this selection.</p>':''}<ul>${shown[index].map(({entry,pair})=>`<li data-separate-drink="${escapeAttribute(entry.id)}"><button type="button" class="text-button table-separate-open" data-drink-id="${escapeAttribute(entry.id)}" data-separate-dish="${escapeAttribute(dish.id)}" data-table-primary="${escapeAttribute(primary.id)}" data-table-secondary="${escapeAttribute(second.id)}" aria-label="Open ${escapeAttribute(entry.name)} for ${escapeAttribute(dish.name)}"><strong>${escapeHtml(entry.name)}</strong> ↗</button>${priceMarkup(entry)}<p>${escapeHtml(pair.reason||'No specific pairing reason documented.')}</p>${pairingGuidance(entry,pair).map(note=>`<small>${escapeHtml(note)}</small>`).join('')}</li>`).join('')}</ul></section>`).join('');
   if(content.innerHTML!==markup)content.innerHTML=markup;
   detail.hidden=false;
@@ -6187,7 +6199,7 @@ function openProfile(id, trigger = document.activeElement, {studyTrainingSource=
     returnId = id;
     returnOrigin = drinkQuestion ? {kind:'drink-question',mode:drinkQuestion,...(drinkQuestion==='compare'?{second:drinkCompareId}:drinkQuestion==='pairing-check'?{dish:drinkPairingDishId}:{})}
       : trigger?.matches?.('.supplemental-result-link') ? {kind:'supplemental',product:productNoteJump}
-      : trigger?.matches?.('.table-separate-open') ? {kind:'table-separate',dish:state.dish,second:tablePairing?.second,choice:trigger.dataset.separateDish}
+      : trigger?.matches?.('.table-separate-open') ? {kind:'table-separate',dish:state.dish,second:tablePairing?.second,choice:trigger.dataset.separateDish,scopeKey:separateTableSelection()?.key}
       : trigger?.id==='tableDrinkOpen' ? {kind:'table-pairing',dish:state.dish,second:tablePairing?.second,picker:true}
       : trigger?.matches?.('.table-pairing-open') ? {kind:'table-pairing',dish:state.dish,second:tablePairing?.second}
       : trigger?.matches?.('.dish-example-open') ? {kind:'example',dish:state.dish}
@@ -6646,7 +6658,7 @@ function collectionReturnTarget(origin,id) {
   }
   if(origin?.kind==='table-separate'){
     const detail=document.querySelector('#tablePairingSeparateNonalcoholic');
-    if(validSeparateTableChoice(origin.dish,origin.second,origin.choice,id)&&!detail.hidden){
+    if(validatedSeparateOriginChoice(origin,id)&&!detail.hidden){
       const exact=[...detail.querySelectorAll('.table-separate-open')].find(node=>node.dataset.drinkId===id&&node.dataset.separateDish===origin.choice);
       if(exact){detail.open=true;if(usable(exact))return exact;}
     }
@@ -8739,17 +8751,19 @@ function primaryServicePairingJump(entry){
 function tableSeparateProfileContext(entry){
   const origin=returnOrigin;
   if(!entry||returnId!==entry.id||origin?.kind!=='table-separate'||history.state?.voodoo?.depth!==1)return null;
-  return validSeparateTableChoice(origin.dish,origin.second,origin.choice,entry.id);
+  return validatedSeparateOriginChoice(origin,entry.id);
 }
 function separateServicePairingMarkup(entry,summary){
   const context=tableSeparateProfileContext(entry);
   if(!context)return '';
-  const {dish,pair}=context;
+  const {dish,pair,selection}=context;
+  const matchingPrices=separateTableRegularLabels(entry,selection);
+  const budgetCue=matchingPrices.length?'<button type="button" id="separateTableBudgetMatch" class="text-button service-pairing-jump" data-profile-section="profilePriceLookup" aria-controls="profilePriceLookup">'+escapeHtml('Table budget '+state.query+' · '+matchingPrices.join(' · ')+' · confirm price and unit ↑')+'</button>':'';
   const qualified=Boolean(entry.pairingReview?.conditional||pair.conditional);
   const unresolved=/unresolved/i.test(entry.research?.flavorCheck?.status||'');
   const scopedReference=summary.label.startsWith('Conditional reference')&&Boolean(summary.scope)&&summary.notes.length>0;
   const reason=unresolved&&!(scopedReference&&qualified)?'Recorded suggestion; confirm the reference first.':(pair.reason||'No specific pairing reason documented.');
-  return `<div class="service-pairings"><h3>Separate option · ${escapeHtml(dish.name)}</h3>${pairingMenuServiceMarkup(dish.id)}<p>${escapeHtml(reason)}</p><small>Editorial suggestion for this dish, not a shared pairing. Confirm current recipe and service${qualified?' and reference bottle':''}.</small><button type="button" class="text-button service-pairing-jump service-separate-pairing-jump" data-profile-section="profilePairings" data-profile-pairing="${escapeAttribute(dish.id)}" aria-controls="profilePairings">Read pairing details for ${escapeHtml(dish.name)} ↓</button>${dishMenuContextMarkup(dish)}${dishServiceEvidenceMarkup(dish)}</div>`;
+  return `<div class="service-pairings"><h3>Separate option · ${escapeHtml(dish.name)}</h3>${pairingMenuServiceMarkup(dish.id)}<p>${escapeHtml(reason)}</p><small>Editorial suggestion for this dish, not a shared pairing. Confirm current recipe and service${qualified?' and reference bottle':''}.</small>${budgetCue}<button type="button" class="text-button service-pairing-jump service-separate-pairing-jump" data-profile-section="profilePairings" data-profile-pairing="${escapeAttribute(dish.id)}" aria-controls="profilePairings">Read pairing details for ${escapeHtml(dish.name)} ↓</button>${dishMenuContextMarkup(dish)}${dishServiceEvidenceMarkup(dish)}</div>`;
 }
 function servicePairingMarkup(entry,summary) {
   const separate=separateServicePairingMarkup(entry,summary);

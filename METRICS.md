@@ -86,7 +86,7 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 
 1152: 2,276/zone,436 paths. [Archive](METRICS_HISTORY_through-1152.md).
 
-1158: 2,291/zone,442 paths; geometry archived. [Archive](METRICS_HISTORY_through-1158.md).
+1158: 2,291/zone,442 paths. [Archive](METRICS_HISTORY_through-1158.md).
 
 1166: 2,314/zone,448 paths; four simulated flows. [Archive](METRICS_HISTORY_through-1166.md).
 
