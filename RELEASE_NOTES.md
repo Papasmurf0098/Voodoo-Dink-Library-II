@@ -40,6 +40,8 @@
 
 **Verified revision 1012:** 1,875 tests per zone, 284 exact public paths. Live Chrome optional original-sheet pack: 0→25/25 verified, independently rechecked. Exact proof, ABV comparison and strength-source return. [PR272](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/272).
 
+**Candidate 1019:** Compare higher recorded proof directly without deriving unstored proof.
+
 **Candidate 1018:** Archive verified 1012 documents and update current practical guide.
 
 **Candidate 1017:** Named strength previews identify when a source explicitly confirms only proof or ABV.

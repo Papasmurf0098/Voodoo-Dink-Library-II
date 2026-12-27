@@ -29,6 +29,10 @@ Earlier verification: [1012 recovery archive](NEXT_SESSION_HISTORY_through-1012.
 
 ## Resume the current batch
 
+## Candidate 1019 — named higher-proof comparisons.
+
+Rank stored proof only, never derive from ABV; missing/equal and partial-source scope explicit. Exact strength row focus/Back and unit guard shared with ABV. RED2→GREEN2; final16/16 each NY/UTC.
+
 ## Candidate 1018 — exact archive of verified 1012.
 
 Five exact published files, 48265 bytes. Preserve immutable source docs, candidate headings and archive links; update current guide and scorecard. Unchanged <50k guard; 53/53 related and archive tests per zone.
