@@ -23,6 +23,10 @@ Earlier verification: [992 archive](NEXT_SESSION_HISTORY_through-992.md), [987 a
 
 ## Resume the current batch
 
+## Candidate 1005 — bounded exact source-question prospect count cache.
+
+Latest immutable roster and full public filter route only; no query history/persistence. Cache null and source kind; filter/route change invalidates. Synthetic 240 renders ×4 checks: 960→240 scans, equal memberships; 58.42→11.98ms single Node run, not UI latency. RED1→GREEN2;29/29 both. 1004 broader workflows195/195 NY.
+
 ## Candidate 1004 — transparent scoped word-evidence gaps.
 
 Known corpus word with zero requested scope/stage now shows exact count0, explicit no-recorded-match (not evidence of absence) before and after selection. Bourbon pine0 and Wine orgeat0 retain scope; unknown/negative/allergy wording still excluded. RED2→GREEN2;41/41 both.

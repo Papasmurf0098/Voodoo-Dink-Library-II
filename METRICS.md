@@ -62,3 +62,5 @@ Archive 987: [Through 987](METRICS_HISTORY_through-987.md). [Manifest](audits/do
 - Candidate 998 synthetic exact source query blood: catalog word-prefix 3→exact 1; original Ingredients 2→1. Voodoo Child remains; unrelated Bloody Mary word-prefix matches removed only from explicit exact question. Ordinary unquoted search unchanged.
 
 Archive 992: [Through 992](METRICS_HISTORY_through-992.md). [Manifest](audits/docs-archive-through-992.json).
+
+- Candidate 1005 synthetic 240 render simulations ×4 prospect reads: 960→240 full membership scans, equal total memberships. 58.42→11.98ms single Node run; not measured app latency.

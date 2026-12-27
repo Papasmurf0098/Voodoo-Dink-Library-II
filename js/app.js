@@ -18,7 +18,7 @@ import {
   strengthScope, strengthScopeLabel, recordedStrengthConflict, needsLabelCheck, parseReferenceStrengthQuery, formatReferenceStrengthQuery,
   studyEvidence, referenceStrengthEvidence, referenceStrengthStudyEligible, sourceMatchedStrength,
   trainingMatchLines,
-  ingredientMatchLines, isQuotedWordQuery,
+  ingredientMatchLines, isQuotedWordQuery, createScopedReferenceProspectCache,
   tastingMatchLines,
   referenceExplorationOptions,
   TRAINING_FIELDS,
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1004;
+const APP_REVISION = 1005;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -8426,8 +8426,12 @@ function tastingQuestionIntent(query){
   if(!state.entries.some(entry=>terms.every(term=>(independent?entry._tastingLiteralReviewTokens?.[ADDITIONAL_TASTING_SCOPE]:entry._tastingTokens)?.includes(term))))return null;
   return {words,family,category,stage};
 }
+const readWordReferenceProspect=createScopedReferenceProspectCache();
 function tastingQuestionProspect(){
   if(!programReferenceChooserAllowed())return null;
+  return readWordReferenceProspect(state.entries,routeUrl(location.pathname,state),'tasting',computeTastingQuestionProspect);
+}
+function computeTastingQuestionProspect(){
   const target=tastingQuestionIntent(state.query);if(!target)return null;
   const {words,family,category,stage}=target;
   const blocked=Boolean(family&&state.family!=='All'&&state.family!==family||category&&state.category!=='All'&&state.category!==category||family&&!category&&state.family==='All'&&state.category!=='All');
@@ -8475,6 +8479,9 @@ function ingredientQuestionIntent(query){
 }
 function ingredientQuestionProspect(){
   if(!programReferenceChooserAllowed())return null;
+  return readWordReferenceProspect(state.entries,routeUrl(location.pathname,state),'ingredient',computeIngredientQuestionProspect);
+}
+function computeIngredientQuestionProspect(){
   const intent=ingredientQuestionIntent(state.query);if(!intent)return null;
   const {words,family,corpus}=intent;
   const blocked=Boolean(family&&(state.family!=='All'&&state.family!==family||state.family==='All'&&state.category!=='All'));

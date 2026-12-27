@@ -1628,6 +1628,18 @@ export function findSupplementalProductMatches(index,query,{trainingOnly=false,t
   return matches;
 }
 
+// Several render surfaces ask for the same prospective word-search count.
+// Keep only the latest immutable roster and exact public filter route; no
+// query history or persistent cache. Null results are also memoized.
+export function createScopedReferenceProspectCache(){
+  let roster=null,scope=null;
+  const values=new Map();
+  return (entries,key,kind,compute)=>{
+    if(entries!==roster||key!==scope){roster=entries;scope=key;values.clear();}
+    if(!values.has(kind))values.set(kind,compute());
+    return values.get(kind);
+  };
+}
 export function isQuotedWordQuery(query){return /^"[^"]+"$/.test(String(query||'').trim())&&Boolean(normalizeText(query));}
 export function filterCatalog(entries, state, {navigationCounts=null,members=null} = {}) {
   const terms = tokenize(state.query);
