@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 890:** Named Kids Menu and Brunch sides searches in the second-dish chooser can open the exact separate ordering reference, without losing the selected pair.
+
 **Candidate 889:** When a clearly named Kids Menu or Brunch sides query has no drink results, a direct contextual link opens the existing ordering reference without clearing the drink selection.
 
 **Candidate 888:** One existing table-pairing price disclosure now shows both selected dishes’ individually scoped regular prices, with no inferred total; second-dish budget highlighting remains separate.

@@ -2,6 +2,7 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
+| 890 candidate | One-action named ordering detour from second-dish search; pair and private query preserved; stale/pending controls disabled. RED2→GREEN2; broad19/20 each (native toggle assertion waited only on immediate open flag); repaired2/2 each. |
 | 889 candidate | One-action recovery for explicit ordering reference queries in the global empty state; retains actual drink filters and route. RED2→GREEN2; affected10/10 each zone. |
 | 888 candidate | Both selected dishes’ separate regular rates in one disclosure, no extra control or total; no unverified special price, independent source links and second-dish highlight. RED2→GREEN2; affected19/19 each zone. |
 | 887 candidate | Five exact standalone brunch prices, dedicated shortcut and compatible inclusive currency search; no new pairing IDs or included-price claims. RED2→GREEN2; affected14/14 each zone. |

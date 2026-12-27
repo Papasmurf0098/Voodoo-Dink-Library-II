@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 889;
+const APP_REVISION = 890;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -570,6 +570,7 @@ function renderShell() {
             <input id="tablePairingSearch" type="search" class="select-control" placeholder="Dish, ingredient or under $20" autocomplete="off" maxlength="100" aria-describedby="tablePairingPrimary tablePairingSearchCount" disabled />
             <p id="tablePairingSearchCount" class="table-pairing-note" role="status" aria-atomic="true" hidden></p>
             <button type="button" class="text-button" data-action="table-pairing-search-clear" hidden>Clear second-dish search</button>
+            <button type="button" class="text-button dish-kids-jump" data-action="table-ordering-reference" hidden>Open ordering reference</button>
             <label for="tablePairingSelect">Second dish</label>
             <select id="tablePairingSelect" class="select-control" aria-describedby="tablePairingCount"><option value="">Choose a second dish</option></select>
             <p id="tablePairingCount" role="status" aria-atomic="true"></p>
@@ -872,6 +873,7 @@ function bindEvents() {
       document.querySelector('#tablePairingSearch').disabled=true;
       document.querySelector('#tablePairingSearchCount').hidden=true;
       document.querySelector('[data-action="table-pairing-search-clear"]').hidden=true;
+      document.querySelector('[data-action="table-ordering-reference"]').hidden=true;
       document.querySelector('[data-action="table-pairing-more"]').hidden=true;
       document.querySelector('[data-action="table-pairing-browse-all"]').hidden=true;
       document.querySelector('#tablePairingNonalcoholic').hidden=true;
@@ -1185,6 +1187,15 @@ function handleClick(event) {
     if(originDish!==state.dish||!getDishMenuLinks(state.food,originDish).some(row=>row.dish.id===id))return;
     checkpointCollectionPosition();cancelSearch();selectedDishPriceContext=null;state.dish=id;state.dishLegacy='';state.pendingDish='';state.visible=PAGE_STEP;state.scrollY=0;
     syncUrl({push:true,depth:0});renderAll();focusSearchResults();return;
+  }
+  if(action==='table-ordering-reference'){
+    const table=document.querySelector('#tablePairing'),lookup=document.querySelector('#dishLookup'),field=document.querySelector('#dishLookupInput');
+    const kind=orderingReferenceKind(tablePairing?.query||'');
+    if(!kind||kind!==actionTarget.dataset.reference||searchTimer||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||table.hidden||!table.open||actionTarget.hidden||!actionTarget.isConnected||actionTarget!==table.querySelector('[data-action="table-ordering-reference"]')||tablePairing?.primary!==state.dish||lookup.hidden)return;
+    document.querySelector('#dishRegularOptionsOnly').checked=false;
+    if(kind==='brunch')document.querySelector('#dishServiceSelect').value='Brunch';
+    field.value=tablePairing.query;dishLookupVisible=DISH_LOOKUP_STEP;lookup.open=true;renderDishLookup();updateDishLookupJump();
+    field.focus({preventScroll:true});field.scrollIntoView?.({block:'center',behavior:'instant'});checkpointCollectionPosition();return;
   }
   if(action==='open-menu-ordering-reference'){
     const kind=orderingReferenceForGlobalQuery(),lookup=document.querySelector('#dishLookup'),field=document.querySelector('#dishLookupInput');
@@ -4610,7 +4621,8 @@ function renderTablePairing(results){
   const details=document.querySelector('#tablePairing'),select=document.querySelector('#tablePairingSelect'),count=document.querySelector('#tablePairingCount'),deck=document.querySelector('#tablePairingResults'),more=document.querySelector('[data-action="table-pairing-more"]');
   const clear=document.querySelector('[data-action="table-pairing-clear"]'),program=document.querySelector('#tablePairingProgram'),menuContext=document.querySelector('#tablePairingMenuContext'),recover=document.querySelector('[data-action="table-pairing-browse-all"]');
   const field=document.querySelector('#tablePairingSearch'),searchCount=document.querySelector('#tablePairingSearchCount'),searchClear=document.querySelector('[data-action="table-pairing-search-clear"]');
-  const hideSearch=()=>{field.disabled=true;searchCount.hidden=true;searchClear.hidden=true;};
+  const orderingJump=details.querySelector('[data-action="table-ordering-reference"]');
+  const hideSearch=()=>{field.disabled=true;searchCount.hidden=true;searchClear.hidden=true;orderingJump.hidden=true;delete orderingJump.dataset.reference;};
   const swap=document.querySelector('[data-action="table-pairing-swap"]');
   swap.hidden=true;delete swap.dataset.primary;delete swap.dataset.secondary;
   recover.hidden=true;delete recover.dataset.primary;delete recover.dataset.secondary;delete recover.dataset.count;
@@ -4651,6 +4663,10 @@ function renderTablePairing(results){
   select.disabled=false;
   field.disabled=false;
   const query=tablePairing.query||'';
+  const ordering=orderingReferenceKind(query);
+  if(!ordering&&orderingJump===document.activeElement)field.focus({preventScroll:true});
+  orderingJump.hidden=!ordering;orderingJump.dataset.reference=ordering;
+  if(ordering)orderingJump.textContent='Open '+(ordering==='kids'?'Kids Menu':'Brunch sides')+' reference';
   if(field.value!==query)field.value=query;
   clear.hidden=!tablePairing.second;
   const pairsByDish=new Map();
@@ -7609,10 +7625,13 @@ function cardTags(entry) {
   return tags;
 }
 
+function orderingReferenceKind(query){
+  if(isKidsMenuQuery(query))return 'kids';
+  return !parseRegularDishPriceQuery(query)&&searchBrunchStandaloneOrdering(query,'').length?'brunch':'';
+}
 function orderingReferenceForGlobalQuery(){
   if(state.foodUnavailable||state.pendingDish||state.scope!=='all'||state.trainingOnly||state.ingredientsOnly||state.tastingOnly)return '';
-  if(isKidsMenuQuery(state.query))return 'kids';
-  return !parseRegularDishPriceQuery(state.query)&&searchBrunchStandaloneOrdering(state.query,'').length?'brunch':'';
+  return orderingReferenceKind(state.query);
 }
 function emptyState(counts,strengthCounts=new Map(),tastingCounts=new Map(),dishCounts=new Map(),sectionCounts=new Map()) {
   const ordering=orderingReferenceForGlobalQuery();
