@@ -39,7 +39,7 @@ import {
   getCategories,
   getRelated,
   relatedReasons,
-  normalizeText, resolveExactListedDrink, parseMenuAvailabilityQuery,
+  normalizeText, resolveExactListedDrink, resolveExactAvailabilityDrink, parseMenuAvailabilityQuery,
   sortCatalog,
 } from './catalog.js';
 import {
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1119;
+const APP_REVISION = 1120;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -6809,7 +6809,7 @@ function menuAvailabilityFocusToken(target){
   const snapshot=history.state?.voodoo,id=state.selectedId;
   if(!id||!snapshot?.profileKey||snapshot.selectedId!==id||snapshot.depth!==1||returnId!==id||
      returnOrigin?.kind!=='drink-question'||returnOrigin.mode!=='availability'||state.scope!=='all'||state.trainingOnly||state.ingredientsOnly||state.tastingOnly||state.pendingDish)return '';
-  const entry=exactListedDrinkName(namedAvailabilityQuestionSubject(state.query));
+  const entry=resolveExactAvailabilityDrink(state.entries,namedAvailabilityQuestionSubject(state.query));
   if(entry?.id!==id||!filterCatalog([entry],{...state,query:''}).length)return '';
   const note=elements.profilePanel.querySelector('#profileMenuAvailability');
   if(!note)return '';
@@ -8801,6 +8801,7 @@ function comparisonMenuAvailability(entry){
   return entry.menu?.status==='listed'?(entry.menu.seasonal?'Seasonal listing checked '+(entry.menu.checkedAt||'unknown date')+'; current availability not confirmed.':'Menu listed; actual venue availability not confirmed.'):'Historical reference; not found on retrieved menu.';
 }
 function exactAvailabilityQuestionLabel(entry){
+  if(entry.menu?.status==='not-found')return ['Not found on retrieved menu',entry.name,entry.menu.checkedAt?'checked '+entry.menu.checkedAt:'check date not recorded','not confirmed discontinuation; actual stock or service not confirmed'].join(' · ');
   const qualifier=getWhiskeyMenuAvailabilityQualifier(entry);
   const label=qualifier?(qualifier.kind==='limited'?'Menu lists limited availability':'Menu lists Pappy’s Stash while supplies last'):entry.menu?.seasonal?'Seasonal menu listing':'Menu listed';
   const checked=qualifier?.checkedAt||entry.menu?.checkedAt;
@@ -8815,8 +8816,9 @@ function whiskeyAvailabilityMarkup(entry){
 }
 function profileMenuAvailabilityMarkup(entry,seasonal){
   const marked=whiskeyAvailabilityMarkup(entry);if(marked)return marked;
-  if(exactListedDrinkName(namedAvailabilityQuestionSubject(state.query))?.id===entry.id){
+  if(resolveExactAvailabilityDrink(state.entries,namedAvailabilityQuestionSubject(state.query))?.id===entry.id){
     const source=safeUrl(entry.menu?.sourceUrl),date=entry.menu?.checkedAt;
+    if(entry.menu?.status==='not-found')return `<small id="profileMenuAvailability" tabindex="-1">Not found on retrieved menu${date?' · checked '+escapeHtml(date):' · check date not recorded'}. Historical reference; not confirmed discontinuation. Confirm current stock or service.${source?` <a class="training-source-link" href="${escapeAttribute(source)}" target="_blank" rel="noopener noreferrer">Menu source ↗</a>`:''}</small>`;
     const gap=explicitLimitedAvailabilityQuestion(state.query);
     return `<small id="profileMenuAvailability" tabindex="-1">${gap?'No exact limited-availability marker recorded for this profile. ':''}${seasonal?'Seasonal menu listing':gap?'Menu listing':'Menu listed'}${date?' · checked '+escapeHtml(date):' · check date not recorded'}. Confirm current stock and service; not a stock guarantee.${source?` <a class="training-source-link" href="${escapeAttribute(source)}" target="_blank" rel="noopener noreferrer">Menu source ↗</a>`:''}</small>`;
   }
@@ -9164,7 +9166,7 @@ function exactDrinkQuestion(){
   const producer=/^who makes (.+)$/.exec(text)?.[1]||'';
   const identity=/^what (?:is|kind of drink is) (.+)$/.exec(text)?.[1]||'';
   const name=build||taste?.[1]||taste?.[2]||strength||price||availability||detail||origin||producer||identity;
-  const entry=exactListedDrinkName(name);
+  const entry=availability?resolveExactAvailabilityDrink(state.entries,name):exactListedDrinkName(name);
   if(!entry)return null;
   const mode=build?'training':taste?'tasting':strength?'strength':price?'price':availability?'availability':detail?'recorded':origin?'origin':producer?'producer':'identity';
   if(mode==='origin'&&!entry.origin?.display||mode==='producer'&&!entry.producer)return null;
