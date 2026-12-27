@@ -8,6 +8,10 @@ Follow-up actual 892 desktop fixture, 05:42 UTC: reopened exact revision892, Kid
 
 ## Resume the current batch
 
+## Candidate 911 — explicit search answer focus
+
+Submitting source-only beverage queries with zero actual drink results now focuses the visible program heading; exact named section with zero actual cards focuses its counted shortcut. Genuine drink results retain primary result focus, typing remains non-disruptive. RED2→GREEN2; exact focus2/2 both zones, broader regression runs in progress at checkpoint.
+
 ## Candidate 910 — connect published program chart to exact related roster
 
 Happy Hour chart offers counted existing eight named cocktail section (other restrictions preserved); Bourbon Bash chart offers only one exact named cocktail. Explicit contextual action; no inferred section for Hurricanes, monthly flight, High Noon bucket or ambiguous Brunch special, family mismatch hides. Back restores source query/chart. RED2→GREEN2; affected16/16 each zone.

@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 910;
+const APP_REVISION = 911;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -682,7 +682,7 @@ function renderShell() {
         <div class="result-bar">
           <p id="resultCount" tabindex="-1" role="status" aria-live="polite"></p>
           <section id="dailyDrinkReference" class="dish-kids-reference daily-drink-reference" aria-labelledby="dailyDrinkReferenceTitle" hidden>
-            <h3 id="dailyDrinkReferenceTitle">Published beverage program reference</h3>
+            <h3 id="dailyDrinkReferenceTitle" tabindex="-1">Published beverage program reference</h3>
             <p id="dailyDrinkReferenceWindow" class="service-scope" hidden></p>
             <ul id="dailyDrinkReferenceRows"></ul>
             <p class="dish-lookup-note">Separate menu program wording, not an exact product price or drink pairing. Confirm current service, terms and eligibility.</p>
@@ -945,7 +945,7 @@ function bindEvents() {
     if (studyRound) closeStudy();
     syncUrl();
     renderLibrary();
-    focusSearchResults();
+    focusSubmittedSearch();
   });
 
   const table=document.querySelector('#tablePairing');
@@ -2645,6 +2645,16 @@ function renderActiveFilters() {
   elements.activeFilters.innerHTML = markup;
 }
 
+// Explicit submission can land on a source-only answer or a counted section
+// action. Typing and ordinary result navigation retain the existing focus.
+function focusSubmittedSearch(){
+  const chart=document.querySelector('#dailyDrinkReference'),jump=document.querySelector('#menuSectionQueryJump');
+  if(renderedCardIds?.length===0){
+    const target=!chart.hidden?document.querySelector('#dailyDrinkReferenceTitle'):!jump.hidden&&!jump.disabled?jump:null;
+    if(target){target.focus({preventScroll:true});target.scrollIntoView?.({block:'start',behavior:'instant'});return;}
+  }
+  focusSearchResults();
+}
 function focusSearchResults() {
   elements.resultCount.focus({preventScroll:true});
   elements.resultCount.scrollIntoView?.({block:'start',behavior:'instant'});
