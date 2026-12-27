@@ -2,7 +2,7 @@ import { loadCatalog, loadFood } from './data.js';
 import { getBuildSheet, getRecipeContrast, getSupplementalIngredientNotes, buildSupplementalRecipeReferences, getIngredientTermNotes, getTrainingTechniqueNotes, getTermStudyCards, getProductStudyCards, getConsolidatedProductNote, supplementalTrainingEvidenceLabel } from './build-sheets.js';
 import { getStyleGuides, getStyleStudyCards, getWhiskeyLabelTerms, STYLE_GUIDES_CHECKED_AT } from './style-guides.js';
 import { pairingGuidance, pairingExamples, splitSharedPairingCautions } from './pairing-guidance.js';
-import { partitionSources, accessStatusLabel, reviewStatusLabel, getIndependentTastingReference } from './provenance.js';
+import { partitionSources, accessStatusLabel, reviewStatusLabel, getIndependentTastingReference, getProductStrengthReference } from './provenance.js';
 import { FILTER_DEFAULTS, readRoute, routeUrl, profileUrl, comparisonUrl, resolveDishRoute } from './route.js';
 import {
   FAMILY_ORDER,
@@ -54,7 +54,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 835;
+const APP_REVISION = 836;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -2851,6 +2851,7 @@ function referenceStrengthEvidence(entry){
     const differs=abv.some(n=>n!==entry.strength.abv)||proof.some(n=>Math.abs(n/2-entry.strength.abv)>1e-9||Number.isFinite(entry.strength.proof)&&n!==entry.strength.proof);
     if(differs)conflicting=true;else matching.push(source);
   }
+  const separate=getProductStrengthReference(entry);if(separate&&!matching.some(source=>source.url===separate.url))matching.unshift(separate);
   const evidence={matching,conflicting};referenceStrengthEvidenceCache.set(entry,evidence);return evidence;
 }
 function referenceStrengthStudyEligible(entry){
@@ -2864,7 +2865,7 @@ function referenceStrengthStudyPool(results=getFiltered()){
 function practiceSourceFingerprint(mode,pool){
   if(mode==='strength'){
     const refs=pool.map(entry=>[entry.id,entry.name,entry.menu?.status,entry.strength,entry.research?.profileLevel,entry.research?.ambiguityStatus,
-      studyEvidence(entry).map(source=>[source.url,source.title,source.accessed,source.supports])]).sort((a,b)=>a[0].localeCompare(b[0]));
+      studyEvidence(entry).map(source=>[source.url,source.title,source.accessed,source.supports]),getProductStrengthReference(entry)]).sort((a,b)=>a[0].localeCompare(b[0]));
     return studyFingerprint(JSON.stringify([mode,referenceStrengthStudyScope(),refs]));
   }
   if(mode==='dish-details'){const scope=dishDetailStudyScope();return studyFingerprint(JSON.stringify([mode,scope,pool.map(dish=>[dish.id,dish.name,dishDetailEvidence(dish,scope)]).sort((a,b)=>a[0].localeCompare(b[0]))]));}
@@ -3535,7 +3536,7 @@ function renderStudy() {
         ${strength.note?`<p class="service-scope">${escapeHtml(strength.note)}</p>`:''}
         <p class="service-scope">Product reference, not verified venue strength or serving size. Confirm the served bottle or package before quoting.</p>
         ${sources.length?'':'<p class="service-scope">The recorded source does not explicitly confirm this number; use it as a catalog reference only until checked.</p>'}
-        ${studyActionsMarkup()}${sources.map(source=>`<a class="training-source-link" href="${escapeAttribute(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer" aria-label="Read strength-related reference: ${escapeAttribute(source.title)} (opens in new tab)">Reference source · ${escapeHtml(source.title)} ↗</a>`).join('')}</div>`:studyActionsMarkup()}`;
+        ${studyActionsMarkup()}${sources.map(source=>`<a class="training-source-link" href="${escapeAttribute(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer" aria-label="Read strength-related reference: ${escapeAttribute(source.title)} (opens in new tab)">Reference source · ${escapeHtml(source.title)}${source.type==='producer product-strength reference'?' · checked '+escapeHtml(source.accessed):''} ↗</a>`).join('')}</div>`:studyActionsMarkup()}`;
     return;
   }
   if(['terms','products'].includes(mode)){
@@ -4918,6 +4919,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
             <div class="research-panel__body">
               <div class="research-status">${researchBadgeMarkup(entry)}</div>
               ${sourceEvidenceMarkup(entry)}
+              ${productStrengthEvidenceMarkup(entry)}
               ${sourceFields.map(([label, value]) => `<div class="research-row"><small>${escapeHtml(label)}</small><p>${escapeHtml(value)}</p></div>`).join('')}
               ${sourceHistoryMarkup(entry)}
             </div>
@@ -7218,6 +7220,11 @@ function sourceEvidenceMarkup(entry) {
     ${current.length ? sourceListMarkup(current) : '<p>No matching dated source records for this review.</p>'}
     ${unmatched.length ? '<p class="source-limit">Some listed evidence URLs do not have a dated source record for this review. Earlier records remain below.</p>' : ''}
   </section>`;
+}
+function productStrengthEvidenceMarkup(entry){
+  const ref=getProductStrengthReference(entry);
+  if(!ref)return '';
+  return `<section id="profileProductStrengthEvidence" class="latest-evidence" aria-labelledby="profileProductStrengthEvidenceTitle"><h3 id="profileProductStrengthEvidenceTitle">Separate product-strength reference</h3><p>Checked ${escapeHtml(ref.accessed)} · ${escapeHtml(ref.abv+'% ABV · '+ref.proof+' proof')}. Product reference only, not venue bottle or serving confirmation.</p>${sourceListMarkup([ref])}</section>`;
 }
 function sourceHistoryMarkup(entry) {
   const { historical } = partitionSources(entry.research);

@@ -1,4 +1,18 @@
-# Current audit status · December 26, 2026
+# Current audit status · December 27, 2026
+
+## Candidate836 · separate exact product-strength checks
+
+Producer pages retrieved Dec 27, 2026, supporting only exact named bottle/product reference. Numeric data, old flavor reviews, menu stock and serving portions are unchanged. The numeric source-support record is separate from prior sensory source records.
+
+| Exact catalog ID | Product strength cited | Retrieved producer evidence and scope |
+|---|---|---|
+| buffalo-trace-bourbon | 45% ABV, 90 proof | [Flagship Kentucky straight bourbon](https://www.buffalotracedistillery.com/our-brands/bourbon/buffalo-trace-bourbon/), product profile. |
+| makers-mark | 45% ABV, 90 proof | [US standard Maker's Mark](https://www.makersmark.com/en-us/bourbons/makers-mark), Proof field and standard product footer. Not 46 or cask strength. |
+| titos-handmade-vodka | 40% ABV, 80 proof | [Official product FAQ](https://www.titosvodka.com/contact-faqs), explicit product strength. |
+| old-forester-1910-old-fine-whisky | 93 proof, matches recorded 46.5% ABV | [1910 product page](https://www.oldforester.com/products/old-forester-1910-old-fine-whisky/), finished bottling rather than the distinct 100-proof second-barrel entry measurement. |
+| old-forester-1897-bottled-in-bond | 100 proof, matches recorded 50% ABV | [1897 product page](https://www.oldforester.com/products/old-forester-1897-bottled-in-bond-whisky/), explicitly describes strength at bottling. |
+
+Old Forester 1870 direct producer page describes selection and variable barrel-entry proof but did not disclose final product proof in retrieved content. No additional numeric evidence attached. The 835 strength-card exclusions remain (different scoped reviewed values for Slaughter House, Siete Leguas Reposado and Añejo). No venue bottle physical verification.
 
 ## Candidate706–710 · exact agave sample references
 

@@ -5562,3 +5562,20 @@ export function getIndependentTastingReference(entry) {
   const reference=INDEPENDENT_TASTING_REFERENCES[entry.id];
   return entry.family===(reference.family||'Spirit')&&entry.name===reference.name?{sourceName:'Difford’s Guide',checkedAt:'2026-12-24',...reference}:null;
 }
+
+// Separately dated direct product-strength checks. These are not tasting
+// re-reviews, measured venue pours, or new numeric catalog values.
+const PRODUCT_STRENGTH_REFERENCES=Object.freeze({
+ 'buffalo-trace-bourbon':Object.freeze({name:'Buffalo Trace Bourbon',family:'Whiskey',abv:45,proof:90,url:'https://www.buffalotracedistillery.com/our-brands/bourbon/buffalo-trace-bourbon/',title:'Buffalo Trace flagship bourbon product page',supports:'Producer profile lists 90 proof (45% ABV) for the standard flagship bourbon.'}),
+ 'makers-mark':Object.freeze({name:"Maker's Mark",family:'Whiskey',abv:45,proof:90,url:'https://www.makersmark.com/en-us/bourbons/makers-mark',title:"Maker’s Mark standard Kentucky straight bourbon",supports:'U.S. product profile identifies 90 proof; product footer specifies 45% ABV.'}),
+ 'titos-handmade-vodka':Object.freeze({name:"Tito's Handmade Vodka",family:'Spirit',abv:40,proof:80,url:'https://www.titosvodka.com/contact-faqs',title:"Tito’s official product FAQ",supports:'Product FAQ specifies 40% ABV and 80 proof for Tito’s Handmade Vodka.'}),
+ 'old-forester-1910-old-fine-whisky':Object.freeze({name:'Old Forester 1910 Old Fine Whisky',family:'Whiskey',abv:46.5,proof:93,url:'https://www.oldforester.com/products/old-forester-1910-old-fine-whisky/',title:'Old Forester 1910 producer product page',supports:'Final bottled expression is listed at 93 proof; second-barrel entry is a separate production measurement, not bottled strength.'}),
+ 'old-forester-1897-bottled-in-bond':Object.freeze({name:'Old Forester 1897 Bottled in Bond',family:'Whiskey',abv:50,proof:100,url:'https://www.oldforester.com/products/old-forester-1897-bottled-in-bond-whisky/',title:'Old Forester 1897 producer product page',supports:'Producer identifies this Bottled in Bond expression and specifies 100 proof at bottling.'})
+});
+export function getProductStrengthReference(entry){
+ if(!entry||entry.duplicateOf||entry.menu?.status!=='listed'||!Object.hasOwn(PRODUCT_STRENGTH_REFERENCES,entry.id))return null;
+ const ref=PRODUCT_STRENGTH_REFERENCES[entry.id];
+ if(entry.name!==ref.name||entry.family!==ref.family||entry.strength?.abv!==ref.abv||entry.strength?.proof!==ref.proof||
+ !['reference-bottling','menu-and-secondary-reference'].includes(entry.strength?.confirmation))return null;
+ return {...ref,accessed:'2026-12-27',type:'producer product-strength reference',accessStatus:'retrieved'};
+}
