@@ -4,14 +4,14 @@
 
 ## Current release
 
-Verified revision 1194: [PR303](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/303), 2,395 tests per zone, 466 exact paths. Three simulated table workflows; actual device/disconnect unverified.
+Verified revision 1200: [PR304](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/304), 2,406 tests per zone, 472 exact paths. Three live simulated workflows; actual device/disconnect unverified.
 
 ## Quick guide
 
 - **Search:** names, prices, flavors, proof and exact questions. Small results preview names; zero matches offer counts and Back. Exact quotes, primary/independent taste and training. Short names: choose exact drinks/dishes without guessing; two names require two choices. Choose another name returns with filters. Search examples cover this. Clear/restore conflicting filters explicitly; no allergen clearance. Availability questions give dated menu evidence, not stock.
 - **Refine:** family/category, dish, flavor, strength evidence, menu status/section, corpus (all, recorded ingredients, training, primary/independent tasting). Seven dated program/weekday shortcuts answer recorded cost only. Regular prices retain units and separate promotions; compare shared placements without ranking.
 - **Profiles:** documented palate/expectation, pairings, strength/caveats; full stages/sources. Direct original fields, prices and exact reciprocal ingredient jumps; fixed toolbar and disclosure/field focus survive reload. Saved label-check: blank checklist, not stock/proof.
-- **Food:** recorded components, service, regular rates/portions and dated specials. Named components highlight exact wording and source; no absence/allergen inference. Kids/sides/ordering/allergen guides: sources only. Choose one/two exact dishes. No shared match? When available, separate menu-listed options keep family/budget; local name search for large lists; jump between dish groups when shown. Budget: recorded regular placements; clear/restore explicitly.
+- **Food:** recorded components, service, regular rates/portions and dated specials. Named components highlight exact wording and source; no absence/allergen inference. Kids/sides/ordering/allergen guides: sources only. Choose one/two exact dishes. No shared match? When available, separate menu-listed options keep family/budget; local name search for large lists; jump between dish groups when shown. Compact cards: reasons on demand, prices/palate/cautions visible. Budget: recorded regular placements; clear/restore explicitly.
 - **Compare:** exact identity, tasting stages, independent samples, scoped strength, recipes, ingredients, regular prices and dish pairing. Numeric/price comparisons retain source and unit, never infer actual venue strength, stock or portion. Exact original fields and pairing scopes remain separate.
 - **Study:** source-specific ten-card or exact named two-drink practice. Answers hidden until reveal; inspect and reload resumes the card. Pause/resume without streaks or timers.
 - **Original training:** exact build lines/PDFs with measures, garnish, ice/method; historical/current recipes separate.
@@ -159,3 +159,5 @@ Future archives: run `python scripts/archive-verified-docs.py SOURCE_REV TARGET_
 **1183**: [Guide](README_HISTORY_through-1183.md); [Handoff](NEXT_SESSION_HISTORY_through-1183.md); [Backlog](BACKLOG_HISTORY_through-1183.md); [Metrics](METRICS_HISTORY_through-1183.md); [Notes](RELEASE_NOTES_HISTORY_through-1183.md). [Manifest](audits/docs-archive-through-1183.json).
 
 **1194**: [Guide](README_HISTORY_through-1194.md); [Handoff](NEXT_SESSION_HISTORY_through-1194.md); [Backlog](BACKLOG_HISTORY_through-1194.md); [Metrics](METRICS_HISTORY_through-1194.md); [Notes](RELEASE_NOTES_HISTORY_through-1194.md). [Manifest](audits/docs-archive-through-1194.json).
+
+**1200**: [Guide](README_HISTORY_through-1200.md); [Handoff](NEXT_SESSION_HISTORY_through-1200.md); [Backlog](BACKLOG_HISTORY_through-1200.md); [Metrics](METRICS_HISTORY_through-1200.md); [Notes](RELEASE_NOTES_HISTORY_through-1200.md). [Manifest](audits/docs-archive-through-1200.json).
