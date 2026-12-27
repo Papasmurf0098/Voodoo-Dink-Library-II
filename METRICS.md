@@ -83,6 +83,10 @@ Earlier layout details: [1012 metrics archive](METRICS_HISTORY_through-1012.md),
 
 [Archive 1041](METRICS_HISTORY_through-1041.md). [Manifest](audits/docs-archive-through-1041.json).
 
-1046: 1,970 tests each,320/320 paths. Actual Chrome two necessary filters: two actions→one, Listed retained, exact Compare + restore prior URL; single-filter return restores URL/focus. Normal close/reopen updated. No fresh cache recount/physical device.
+1046: 1970 each/320 paths; exact filter comparison two actions→one, reversible. Details in1051 archive.
 
 [Archive 1046](METRICS_HISTORY_through-1046.md). [Manifest](audits/docs-archive-through-1046.json).
+
+1051: 1980 each/326 paths. Actual Chrome spoken Stella query1046 zero→1051 exact $7 each/Drafts. Contracted ABV/price, directional ranking, four-dish Happy Hour lookup verified; rapid close needed settled retry. No fresh cache/device check.
+
+[Archive 1051](METRICS_HISTORY_through-1051.md). [Manifest](audits/docs-archive-through-1051.json).

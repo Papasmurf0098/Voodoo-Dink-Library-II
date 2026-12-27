@@ -4,7 +4,7 @@
 
 ## Current release
 
-Verified revision 1046: [PR278](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/278), 1,970 tests per zone, 320 exact files. Two-filter recovery cuts two actions to one and restores prior selection; desktop simulation, no physical phone/disconnect test.
+Verified revision 1051: [PR279](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/279), 1,980 tests per zone, 326 exact files. Spoken service queries and directional comparisons verified in desktop Chrome; no physical phone/disconnect test.
 
 ## Quick guide
 
@@ -110,4 +110,7 @@ Archive 1035: [README](README_HISTORY_through-1035.md) · [NEXT_SESSION](NEXT_SE
 Archive 1041: [README](README_HISTORY_through-1041.md) · [NEXT_SESSION](NEXT_SESSION_HISTORY_through-1041.md) · [BACKLOG](BACKLOG_HISTORY_through-1041.md) · [METRICS](METRICS_HISTORY_through-1041.md) · [RELEASE_NOTES](RELEASE_NOTES_HISTORY_through-1041.md). [Manifest](audits/docs-archive-through-1041.json).
 
 [Archive 1046](README_HISTORY_through-1046.md). [Manifest](audits/docs-archive-through-1046.json).
-[Recovery archive](NEXT_SESSION_HISTORY_through-1046.md) · [Backlog archive](BACKLOG_HISTORY_through-1046.md) · [Metrics archive](METRICS_HISTORY_through-1046.md) · [Release archive](RELEASE_NOTES_HISTORY_through-1046.md).
+[Recovery](NEXT_SESSION_HISTORY_through-1046.md) · [Backlog](BACKLOG_HISTORY_through-1046.md) · [Metrics](METRICS_HISTORY_through-1046.md) · [Release](RELEASE_NOTES_HISTORY_through-1046.md).
+
+[Archive 1051](README_HISTORY_through-1051.md). [Manifest](audits/docs-archive-through-1051.json).
+[Recovery](NEXT_SESSION_HISTORY_through-1051.md) · [Backlog](BACKLOG_HISTORY_through-1051.md) · [Metrics](METRICS_HISTORY_through-1051.md) · [Release](RELEASE_NOTES_HISTORY_through-1051.md).

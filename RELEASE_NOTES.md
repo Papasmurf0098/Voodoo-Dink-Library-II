@@ -12,7 +12,11 @@
 
 **Verified 1041:** [Archived details](RELEASE_NOTES_HISTORY_through-1046.md).
 
-**Verified 1046:** 1,970 tests per zone;320 exact public paths. Two-filter recovery two actions→one, reversible single/two filter selection. [PR278](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/278).
+**Verified 1046:** [Archived details](RELEASE_NOTES_HISTORY_through-1051.md).
+
+**Verified 1051:** 1980 tests per zone,326 exact paths; spoken service queries and directional comparisons. [PR279](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/279).
+
+**Candidate 1057:** Exact archive of verified 1051.
 
 **Candidate 1056:** Highlight source-specific component findings; add two explicit example questions.
 
@@ -123,3 +127,5 @@ Exact historical snapshots: [Through 499](RELEASE_NOTES_HISTORY_through-499.md) 
 [Archive 1041](RELEASE_NOTES_HISTORY_through-1041.md). [Manifest](audits/docs-archive-through-1041.json).
 
 [Archive 1046](RELEASE_NOTES_HISTORY_through-1046.md). [Manifest](audits/docs-archive-through-1046.json).
+
+[Archive 1051](RELEASE_NOTES_HISTORY_through-1051.md). [Manifest](audits/docs-archive-through-1051.json).
