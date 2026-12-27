@@ -41,6 +41,10 @@ Earlier verification: [1046 exact recovery archive](NEXT_SESSION_HISTORY_through
 
 ## Resume the current batch
 
+## Candidate 1052 — rectangular direct-answer card and outcome emphasis.
+
+Actual Chrome1046 CSS320×568/root32 ABV answer542.4×263px, rounded pill border crossed text corners; no horizontal overflow/effective short targets. Rectangular12px card, unchanged wrapping/type/target; highlight exact rank/equal/no-ranking as well as existing numeric values, same complete accessible action. RED2→GREEN2; remeasure live after release.
+
 ## Candidate 1051 — directional exact comparisons.
 
 Lower ABV/proof and higher regular price/more expensive ask the same scoped numeric comparison in requested direction; preserve unknown/equal/unit safeguards and original price rank in source panel. Ambiguous stronger still rejected. RED2→GREEN2.
@@ -322,44 +326,44 @@ Named pairing keeps dormant marker without dish filter; validate drink/scope, th
 
 Exact historical snapshots: [Through 499](NEXT_SESSION_HISTORY_through-499.md) · [Through 635](NEXT_SESSION_HISTORY_through-635.md) · [Through 710](NEXT_SESSION_HISTORY_through-710.md) · [Through 813](NEXT_SESSION_HISTORY_through-813.md) · [Through 899](NEXT_SESSION_HISTORY_through-899.md). [Latest archive manifest](audits/docs-archive-through-899.json).
 
-Archive 916: [Through 916](NEXT_SESSION_HISTORY_through-916.md). [Archive manifest](audits/docs-archive-through-916.json).
+[Archive 916](NEXT_SESSION_HISTORY_through-916.md). [Archive manifest](audits/docs-archive-through-916.json).
 
-Archive 929: [Through 929](NEXT_SESSION_HISTORY_through-929.md). [Manifest](audits/docs-archive-through-929.json).
+[Archive 929](NEXT_SESSION_HISTORY_through-929.md). [Manifest](audits/docs-archive-through-929.json).
 
-Archive 939: [Through 939](NEXT_SESSION_HISTORY_through-939.md). [Manifest](audits/docs-archive-through-939.json).
+[Archive 939](NEXT_SESSION_HISTORY_through-939.md). [Manifest](audits/docs-archive-through-939.json).
 
-Archive 947: [Through 947](NEXT_SESSION_HISTORY_through-947.md). [Manifest](audits/docs-archive-through-947.json).
+[Archive 947](NEXT_SESSION_HISTORY_through-947.md). [Manifest](audits/docs-archive-through-947.json).
 
-Archive 954: [Through 954](NEXT_SESSION_HISTORY_through-954.md). [Manifest](audits/docs-archive-through-954.json).
+[Archive 954](NEXT_SESSION_HISTORY_through-954.md). [Manifest](audits/docs-archive-through-954.json).
 
-Archive 959: [Through 959](NEXT_SESSION_HISTORY_through-959.md). [Manifest](audits/docs-archive-through-959.json).
+[Archive 959](NEXT_SESSION_HISTORY_through-959.md). [Manifest](audits/docs-archive-through-959.json).
 
-Archive 965: [Through 965](NEXT_SESSION_HISTORY_through-965.md). [Manifest](audits/docs-archive-through-965.json).
+[Archive 965](NEXT_SESSION_HISTORY_through-965.md). [Manifest](audits/docs-archive-through-965.json).
 
-Archive 971: [Through 971](NEXT_SESSION_HISTORY_through-971.md). [Manifest](audits/docs-archive-through-971.json).
+[Archive 971](NEXT_SESSION_HISTORY_through-971.md). [Manifest](audits/docs-archive-through-971.json).
 
-Archive 976: [Through 976](NEXT_SESSION_HISTORY_through-976.md). [Manifest](audits/docs-archive-through-976.json).
+[Archive 976](NEXT_SESSION_HISTORY_through-976.md). [Manifest](audits/docs-archive-through-976.json).
 
-Archive 981: [Through 981](NEXT_SESSION_HISTORY_through-981.md). [Manifest](audits/docs-archive-through-981.json).
+[Archive 981](NEXT_SESSION_HISTORY_through-981.md). [Manifest](audits/docs-archive-through-981.json).
 
-Archive 987: [Through 987](NEXT_SESSION_HISTORY_through-987.md). [Manifest](audits/docs-archive-through-987.json).
+[Archive 987](NEXT_SESSION_HISTORY_through-987.md). [Manifest](audits/docs-archive-through-987.json).
 
-Archive 992: [Through 992](NEXT_SESSION_HISTORY_through-992.md). [Manifest](audits/docs-archive-through-992.json).
+[Archive 992](NEXT_SESSION_HISTORY_through-992.md). [Manifest](audits/docs-archive-through-992.json).
 
-Archive 999: [Through 999](NEXT_SESSION_HISTORY_through-999.md). [Manifest](audits/docs-archive-through-999.json).
+[Archive 999](NEXT_SESSION_HISTORY_through-999.md). [Manifest](audits/docs-archive-through-999.json).
 
-Archive 1006: [Through 1006](NEXT_SESSION_HISTORY_through-1006.md). [Manifest](audits/docs-archive-through-1006.json).
+[Archive 1006](NEXT_SESSION_HISTORY_through-1006.md). [Manifest](audits/docs-archive-through-1006.json).
 
-Archive 1012: [Through 1012](NEXT_SESSION_HISTORY_through-1012.md). [Manifest](audits/docs-archive-through-1012.json).
+[Archive 1012](NEXT_SESSION_HISTORY_through-1012.md). [Manifest](audits/docs-archive-through-1012.json).
 
-Archive 1018: [Through 1018](NEXT_SESSION_HISTORY_through-1018.md). [Manifest](audits/docs-archive-through-1018.json).
+[Archive 1018](NEXT_SESSION_HISTORY_through-1018.md). [Manifest](audits/docs-archive-through-1018.json).
 
-Archive 1024: [Through 1024](NEXT_SESSION_HISTORY_through-1024.md). [Manifest](audits/docs-archive-through-1024.json).
+[Archive 1024](NEXT_SESSION_HISTORY_through-1024.md). [Manifest](audits/docs-archive-through-1024.json).
 
-Archive 1030: [Through 1030](NEXT_SESSION_HISTORY_through-1030.md). [Manifest](audits/docs-archive-through-1030.json).
+[Archive 1030](NEXT_SESSION_HISTORY_through-1030.md). [Manifest](audits/docs-archive-through-1030.json).
 
-Archive 1035: [Through 1035](NEXT_SESSION_HISTORY_through-1035.md). [Manifest](audits/docs-archive-through-1035.json).
+[Archive 1035](NEXT_SESSION_HISTORY_through-1035.md). [Manifest](audits/docs-archive-through-1035.json).
 
-Archive 1041: [Through 1041](NEXT_SESSION_HISTORY_through-1041.md). [Manifest](audits/docs-archive-through-1041.json).
+[Archive 1041](NEXT_SESSION_HISTORY_through-1041.md). [Manifest](audits/docs-archive-through-1041.json).
 
-Archive 1046: [Through 1046](NEXT_SESSION_HISTORY_through-1046.md). [Manifest](audits/docs-archive-through-1046.json).
+[Archive 1046](NEXT_SESSION_HISTORY_through-1046.md). [Manifest](audits/docs-archive-through-1046.json).
