@@ -75,6 +75,10 @@ Archive 1024: [Through 1024](METRICS_HISTORY_through-1024.md). [Manifest](audits
 
 Archive 1030: [Through 1030](METRICS_HISTORY_through-1030.md). [Manifest](audits/docs-archive-through-1030.json).
 
-1035 actual Chrome CSS320×568/root32 nine measurements zero issues/short targets; two-price answer507.31→472.22 CSS px (−35.09,6.9%), original price scope retained, text256→219. Exact ingredient and primary/independent counts and Back checked (one rapid click needed settled retry). Core19/19/menu and25/25 originals retained normal1030→1035;308 exact public paths,1940 tests each zone. Not physical/VoiceOver/disconnect.
+1035: 308 exact paths,1940 tests each; answer507.31→472.22px, nine narrow measures zero issues/short targets; cache25/25 retained. Detailed scope/rapid retry observation in1041 archive.
 
 Archive 1035: [Through 1035](METRICS_HISTORY_through-1035.md). [Manifest](audits/docs-archive-through-1035.json).
+
+1041 actual Chrome normal1035→1041 cache core19/19/menu and25/25 PDFs retained. CSS320×568/root32 seven settled measures zero overflow/short targets; transient prior-page measure A34px after first-click no-op. Separate zero query groups recorded2/4, original2/2, Bourbon31, independent1/54; precise Back/choice focus. Quicklook Stella7, Turbo2→16.99 when selected Cocktails, Happy Hour no unrelated regular, Bellini11 unit unstated. 314 exact paths,1957 tests each; desktop not physical/VoiceOver/disconnect.
+
+Archive 1041: [Through 1041](METRICS_HISTORY_through-1041.md). [Manifest](audits/docs-archive-through-1041.json).

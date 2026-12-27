@@ -10,19 +10,13 @@
 
 **Verified 1035:** 1,940 tests per zone; 308 exact public paths,25 cached originals retained; exact ingredient and stage combinations; budget answer507→472px. [PR276](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/276).
 
+**Verified 1041:** 1,957 tests per zone;314 exact public paths,25 cached originals retained; exact single-group recovery and scoped profile prices. [PR277](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/277).
+
+**Candidate 1043:** Preserve five exact verified 1041 development documents and current recovery guidance.
+
 **Candidate 1042:** Prevent deferred history focus from overriding a later same-route edit or pointer press; ordinary Back unchanged.
 
-**Candidate 1041:** Preserve five exact verified 1035 documents and current recovery guidance.
-
-**Candidate 1040:** Scope the quick price preview to an explicitly selected menu section, never substitute a regular price for a promotion.
-
-**Candidate 1039:** Reciprocal price navigation restores the exact ordinary profile price shortcut.
-
-**Candidate 1038:** One-tap ordinary profile price preview keeps units and distinct placements; no redundant active price lookup.
-
-**Candidate 1037:** Add direct recorded-menu-price navigation in existing profile section chooser when a regular rate exists.
-
-**Candidate 1036:** Explicit counted single-group recovery from a zero exact ingredient/tasting conjunction, with exact Back.
+**Published candidates 1036–1041:** exact details in [1041 release archive](RELEASE_NOTES_HISTORY_through-1041.md).
 
 **Published candidates 1031–1035:** exact details in [1035 release archive](RELEASE_NOTES_HISTORY_through-1035.md).
 
@@ -97,3 +91,5 @@ Archive 1024: [Through 1024](RELEASE_NOTES_HISTORY_through-1024.md). [Manifest](
 Archive 1030: [Through 1030](RELEASE_NOTES_HISTORY_through-1030.md). [Manifest](audits/docs-archive-through-1030.json).
 
 Archive 1035: [Through 1035](RELEASE_NOTES_HISTORY_through-1035.md). [Manifest](audits/docs-archive-through-1035.json).
+
+Archive 1041: [Through 1041](RELEASE_NOTES_HISTORY_through-1041.md). [Manifest](audits/docs-archive-through-1041.json).

@@ -51,3 +51,5 @@ Archive 1024: [Through 1024](BACKLOG_HISTORY_through-1024.md). [Manifest](audits
 Archive 1030: [Through 1030](BACKLOG_HISTORY_through-1030.md). [Manifest](audits/docs-archive-through-1030.json).
 
 Archive 1035: [Through 1035](BACKLOG_HISTORY_through-1035.md). [Manifest](audits/docs-archive-through-1035.json).
+
+Archive 1041: [Through 1041](BACKLOG_HISTORY_through-1041.md). [Manifest](audits/docs-archive-through-1041.json).
