@@ -1000,3 +1000,34 @@ All ABV only; proof remains recorded. 131→136/188 matches,52 recorded-only. Pa
 | 1792 Small Batch | [2019 producer cocktail booklet, p4](https://1792bourbon.com/Cocktails-Crafted-With-1792-Bourbon.pdf#page=4) — 46.85% ABV, 93.7 proof | Actual PDF downloaded; page 4 rendered at 260 dpi and visually read exact label. Historical depicted named bottle, not other releases. |
 
 Three both fields, two ABV-only. 136→141/188 matching roster,47 recorded-only. No canonical recipe, product or venue data changed.
+
+### Revision 864 — six named whiskey strengths (retrieved 2026-12-27)
+
+| Exact catalog identity | Retrieved producer declaration | Scope |
+|---|---|---|
+| Breckenridge Bourbon | [Named standard bourbon page](https://breckenridgedistillery.com/spirits/breckenridge-bourbon/) — 43% Alc/Vol, 86 proof | Standard named product; not reserve blend or limited collaborations. |
+| Widow Jane 10 Year | [Signature 10 Year Bourbon](https://widowjane.com/whiskey/10-year-bourbon/) — 91 proof, 45.5% Alc/Vol | Named 10yo blend; not single barrel, Decadence or other age. |
+| Redemption Rye | [Named core rye](https://www.redemptionwhiskey.com/whiskeys/rye/) — 46% ABV, 92 proof | Core expression only, not age-stated or barrel proof. |
+| Sagamore Double Oak Rye | [Named Double Oak Rye](https://sagamorewhiskey.com/spirits/double-oak-rye-whiskey/) — 96.6 proof,48.3% ABV | Double Oak distinct from signature rye and cask strength. |
+| Smooth Ambler Contradiction Bourbon | [Named Contradiction Bourbon](https://smoothambler.com/contradiction-bourbon-whiskey/) — 92 proof | Described bottling only, not earlier batch or rye; ABV remains recorded. |
+| Milam & Greene Triple Cask | [Named Triple Cask Bourbon](https://milamandgreenewhiskey.com/pages/triple-cask-bourbon) — 47% ABV,94 proof | Named standard blend, not cask strength or single barrel. |
+
+Five explicit ABV/proof and one proof-only. Matching roster141→147/188,41 recorded-only. No canonical flavor, recipe, food, menu, bottle or serving claims changed.
+
+## Cycle 867 — five exact numeric strength references (2026-12-27)
+
+All ABV only; proof remains recorded. No venue bottle or actual pour checked.
+
+| Profile | Retrieved reference scope |
+|---|---|
+| Crown Royal Deluxe | [Crown Royal US Fine De Luxe product declaration](https://www.crownroyal.com/canadian-whisky/crown-royal-deluxe) — The US named Fine De Luxe blended Canadian whisky page explicitly states 40% alcohol by volume, not a flavored or master-series expression. Proof remains the recorded catalog reference. |
+| Empress 1908 Indigo Gin | [Beverage Testing Institute Empress 1908 Indigo Gin, March 18, 2024](https://www.tastings.com/Spirits-Review/Empress-1908-Indigo-Gin-Canada-85-Proof-04-01-2024.aspx) — The independently judged Canadian Indigo Gin sample tasted March 18, 2024 reports 42.5% alcohol. This is a dated sample, not another Empress expression or a venue bottle. Proof remains the recorded catalog reference. |
+| Don Fulano Blanco | [Beverage Testing Institute Don Fulano Blanco, March 25, 2026](https://www.tastings.com/Spirits-Review/Don-Fulano-Blanco-Tequila-Mexico-06-17-2026.aspx) — The independently judged Don Fulano Blanco sample tasted March 25, 2026 reports 40% alcohol. This is the separately named dated sample and not a different age or Fuerte expression. Proof remains the recorded catalog reference. |
+| Don Fulano Reposado | [Beverage Testing Institute Don Fulano Reposado, May 28, 2026](https://www.tastings.com/Spirits-Review/Don-Fulano-Reposado-Tequila-Mexico-06-17-2026.aspx) — The independently judged Don Fulano Reposado sample tasted May 28, 2026 reports 40% alcohol. This is the separately named dated sample and not a different age or Fuerte expression. Proof remains the recorded catalog reference. |
+| Don Fulano Añejo | [Beverage Testing Institute Don Fulano Añejo, May 18, 2026](https://www.tastings.com/Spirits-Review/Don-Fulano-Anejo-Tequila-Mexico-06-17-2026.aspx) — The independently judged Don Fulano Añejo sample tasted May 18, 2026 reports 40% alcohol. This is the separately named dated sample and not a different age or Fuerte expression. Proof remains the recorded catalog reference. |
+
+Excluded: Plymouth original 41.2% and Sloe 26% are exact producer references but both catalog entries are historical, not currently listed; no practice upgrade. Sailor Jerry US landing page says 40% while the recorded 46% and some state product references show 92 proof; neither made an unqualified match. Herradura and Teremana general product-footers do not establish exact individual bottlings.
+
+## Cycle 869 — startup resilience design rationale
+
+Revision 862 deployed bytes and CI verified, but the cloud browser displayed the opening screen, document interactive with no app revision/results, and screenshot protocol timeout; one reload still stalled. Exact network/browser root cause was not established. The shell previously had no independently scheduled recovery if the main module failed before boot; optional remote font CSS was loaded as screen-blocking stylesheet. [MDN CSS performance guidance](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Performance/CSS) and [MDN web performance practices](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Performance/Best_practices) describe deferring nonessential CSS with nonmatching media then applying after load. Preserve core CSS, optional fonts, and existing fallback fonts; tests simulate timer, load and error rather than claim browser/device latency or established cause.

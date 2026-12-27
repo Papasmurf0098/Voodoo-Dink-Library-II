@@ -1,0 +1,12 @@
+import test from 'node:test';import assert from 'node:assert/strict';import{mount,until,root}from'./app-fixture.mjs';import{readFileSync}from'node:fs';import{getProductStrengthReference}from'../js/provenance.js';
+const entries=JSON.parse(readFileSync(new URL('data/drinks.json',root))).entries;
+test('six exact named whiskey strengths distinguish explicit producer proof-only and both-field declarations',()=>{
+ for(const [id,abv,proof,scope,source] of [['breckenridge-bourbon-whiskey',43,86,'abv-and-proof','breckenridgedistillery.com/spirits/breckenridge-bourbon'],['widow-jane-10-year',45.5,91,'abv-and-proof','widowjane.com/whiskey/10-year-bourbon'],['redemption-rye',46,92,'abv-and-proof','redemptionwhiskey.com/whiskeys/rye'],['sagamore-spirit-double-oak-rye',48.3,96.6,'abv-and-proof','sagamorewhiskey.com/spirits/double-oak-rye-whiskey'],['smooth-ambler-contradiction-bourbon',46,92,'proof-only','smoothambler.com/contradiction-bourbon-whiskey'],['milam-greene-triple-cask-straight-bourbon-whiskey',47,94,'abv-and-proof','milamandgreenewhiskey.com/pages/triple-cask-bourbon']]){
+ const e=entries.find(x=>x.id===id),r=getProductStrengthReference(e);assert.ok(r,id);assert.equal(r.abv,abv);assert.equal(r.proof,proof);assert.equal(r.numericScope,scope);assert.ok(r.url.includes(source));assert.equal(getProductStrengthReference({...e,name:e.name+' other release'}),null);
+ }
+ assert.match(getProductStrengthReference(entries.find(x=>x.id==='smooth-ambler-contradiction-bourbon')).supports,/ABV remains the recorded/i);
+});
+test('same proof rye and bourbon retain two named sources and scope without venue strength claim',async()=>{
+ const ui=await mount('?drink=redemption-rye&compare=smooth-ambler-contradiction-bourbon');try{await until(()=>ui.$('#compareOutput:not([hidden])'));const cells=[...ui.$('#compareStrengthReference').querySelectorAll('[data-strength-evidence]')];assert.deepEqual(cells.map(x=>x.dataset.strengthEvidence),['matched','matched']);assert.match(cells[0].textContent,/46.0% ABV.*92.0 proof.*Matching numeric source/s);assert.match(cells[1].textContent,/46.0% ABV.*92.0 proof.*Proof explicitly sourced · ABV recorded/s);assert.match(cells[0].querySelector('a').href,/redemptionwhiskey/);assert.match(cells[1].querySelector('a').href,/smoothambler/);assert.match(ui.$('#compareStrengthReference').textContent,/not verified venue strength or serving size/);}
+ finally{ui.close();}
+});
