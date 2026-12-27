@@ -16,7 +16,7 @@ import {
   REFERENCE_ABV_RANGES,
   hasNumericStrength,
   strengthScope, strengthScopeLabel, recordedStrengthConflict, needsLabelCheck, parseReferenceStrengthQuery, formatReferenceStrengthQuery,
-  studyEvidence, referenceStrengthEvidence, referenceStrengthStudyEligible,
+  studyEvidence, referenceStrengthEvidence, referenceStrengthStudyEligible, sourceMatchedStrength,
   trainingMatchLines,
   ingredientMatchLines,
   tastingMatchLines,
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 844;
+const APP_REVISION = 848;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -1726,6 +1726,15 @@ function handleClick(event) {
       }
     }
     if(target){target.scrollIntoView?.({block:'start',behavior:'instant'});target.focus({preventScroll:true});rememberProfilePosition();flushProfilePosition();}
+  } else if(action==='profile-strength-source-jump'||action==='profile-strength-source-return'){
+    const source=elements.profilePanel.querySelector('#profileSources'),heading=source?.querySelector('#profileProductStrengthEvidenceTitle');
+    const jump=elements.profilePanel.querySelector('[data-action="profile-strength-source-jump"]'),back=source?.querySelector('[data-action="profile-strength-source-return"]');
+    if(!state.selectedId||!elements.profileLayer.classList.contains('is-open')||!actionTarget.isConnected||!jump||!heading||actionTarget!==(action==='profile-strength-source-jump'?jump:back))return;
+    if(action==='profile-strength-source-return'&&!source.open)return;
+    if(action==='profile-strength-source-jump')source.open=true;
+    syncServiceEvidenceJump();
+    const target=action==='profile-strength-source-jump'?heading:jump;
+    target.scrollIntoView?.({block:'start',behavior:'instant'});target.focus({preventScroll:true});rememberProfilePosition();flushProfilePosition();
   } else if (action === 'service-evidence-jump' || action === 'service-evidence-return') {
     const source=elements.profilePanel.querySelector('#profileSources'),heading=source?.querySelector('#latestEvidenceTitle');
     const jump=elements.profilePanel.querySelector('[data-action="service-evidence-jump"]');
@@ -3573,7 +3582,7 @@ function renderStudy() {
         ${strength.note?`<p class="service-scope">${escapeHtml(strength.note)}</p>`:''}
         <p class="service-scope">Product reference, not verified venue strength or serving size. Confirm the served bottle or package before quoting.</p>
         ${sources.length?'':'<p class="service-scope">The recorded source does not explicitly confirm this number; use it as a catalog reference only until checked.</p>'}
-        ${studyActionsMarkup()}${sources.map(source=>`<a class="training-source-link" href="${escapeAttribute(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer" aria-label="Read strength-related reference: ${escapeAttribute(source.title)} (opens in new tab)">Reference source · ${escapeHtml(source.title)}${source.separateStrengthReference?' · checked '+escapeHtml(source.accessed):''} ↗</a>${source.separateStrengthReference&&source.numericScope==='abv-only'?'<p class="service-scope">'+escapeHtml(source.supports)+'</p>':''}`).join('')}</div>`:studyActionsMarkup()}`;
+        ${studyActionsMarkup()}${sources.map(source=>`<a class="training-source-link" href="${escapeAttribute(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer" aria-label="Read strength-related reference: ${escapeAttribute(source.title)} (opens in new tab)">Reference source · ${escapeHtml(source.title)}${source.separateStrengthReference?' · checked '+escapeHtml(source.accessed):''} ↗</a>${source.separateStrengthReference&&['abv-only','proof-only'].includes(source.numericScope)?'<p class="service-scope">'+escapeHtml(source.supports)+'</p>':''}`).join('')}</div>`:studyActionsMarkup()}`;
     return;
   }
   if(['terms','products'].includes(mode)){
@@ -4917,7 +4926,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
           <div class="profile-badges">${profileBadges(entry).map((badge) => `<span>${escapeHtml(badge)}</span>`).join('')}</div>
         </div>
         <div class="profile-hero__strength">
-          <strong>${escapeHtml(strength || 'Not published')}</strong><small>${escapeHtml(strengthScopeLabel(entry.strength))}</small>${strengthConflictBadge(entry)}
+          <strong>${escapeHtml(strength || 'Not published')}</strong><small>${escapeHtml(strengthScopeLabel(entry.strength))}</small>${strengthConflictBadge(entry)}${sourceMatchedStrength(entry)?'<button type="button" class="text-button strength-source-jump" data-action="profile-strength-source-jump" aria-controls="profileSources" aria-expanded="false">Strength source ↓</button>':''}
         </div>
       </section>
 
@@ -6191,6 +6200,32 @@ function refreshComparisonDish(output) {
   updateCompareDishControl(output,left,right);
 }
 
+// Preserve the exact existing strength display. Only numeric product
+// references receive an evidence status; recipe/vintage/other scopes retain
+// their original text. A linked source is never presented as venue evidence.
+function comparisonStrengthMarkup(entries,strength){
+  const numeric=entries.some(entry=>strengthScope(entry.strength)==='reference');
+  const cells=entries.map(entry=>{
+    const value=`<p><span class="comparison-sr">${escapeHtml(entry.name)}: </span>${escapeHtml(strength(entry))}</p>`;
+    if(strengthScope(entry.strength)!=='reference')return `<div>${value}</div>`;
+    const evidence=referenceStrengthEvidence(entry);
+    let status='recorded-only',label='Recorded reference · no confirmed numeric match',link='';
+    if(recordedStrengthConflict(entry)||evidence.conflicting){
+      status='conflict';label='Strength sources differ · check label';
+    }else if(needsLabelCheck(entry)){
+      status='label-check';label='Label check needed';
+    }else if(sourceMatchedStrength(entry)){
+      status='matched';
+      const source=evidence.matching[0];
+      label=source.numericScope==='proof-only'?'Proof explicitly sourced · ABV recorded':
+        source.numericScope==='abv-only'?(Number.isFinite(entry.strength.proof)?'ABV explicitly sourced · proof recorded':'ABV explicitly sourced'):'Matching numeric source';
+      link=`<a class="training-source-link" href="${escapeAttribute(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer" aria-label="Read matching strength source for ${escapeAttribute(entry.name)} (opens in new tab)">Strength source ↗</a>`;
+    }
+    return `<div data-strength-evidence="${status}">${value}<p class="compare-strength-status">${escapeHtml(label)}</p>${link}</div>`;
+  }).join('');
+  return `<div class="compare-row" id="compareStrengthReference"><h4>Strength reference</h4><div class="compare-columns">${cells}</div>${numeric?'<p class="compare-strength-caveat">Product references, not verified venue strength or serving size.</p>':''}</div>`;
+}
+
 // Keep material verification alongside the compared reference strengths.
 // Only flagged profiles appear; each retains its own latest review and
 // primary source links without substituting the separate sample notes.
@@ -6231,13 +6266,12 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen,confirmatio
   const list = values => values?.length ? values.join(' · ') : 'Not documented';
   const contexts=new Map([left,right].map(entry=>[entry.id,tastingEvidenceContext(entry)]));
   const sensory=(entry,value)=>contexts.get(entry.id)?.kind==='context' && value!=='Not documented'?'Recorded context only: '+value:value;
-  const strength = entry => [formatStrength(entry.strength) || 'Not published', entry.strength?.note].filter(Boolean).join(' — ');
+  const strength = entry => [[formatStrength(entry.strength) || 'Not published',strengthScope(entry.strength)==='reference'&&Number.isFinite(entry.strength.proof)?entry.strength.proofDisplay||entry.strength.proof+' proof':''].filter(Boolean).join(' · '), entry.strength?.note].filter(Boolean).join(' — ');
   const tastingRows = [
     ['Palate', entry => sensory(entry,list(entry.tasting?.flavor))],
     ['Aroma', entry => sensory(entry,list(entry.tasting?.aroma))],
     ['Body', entry => sensory(entry,entry.tasting?.body || 'Not documented')],
     ['Finish', entry => sensory(entry,entry.tasting?.finish || 'Not documented')],
-    ['Strength reference', strength],
   ];
   const serviceRows = [
     ['Evidence and availability', entry => [entry.research?.profileLevel, entry.research?.ambiguityStatus, entry.menu?.status === 'listed' ? (entry.menu.seasonal ? 'Seasonal listing checked ' + (entry.menu.checkedAt || 'unknown date') + '; current availability not confirmed.' : 'Menu listed; actual venue availability not confirmed.') : 'Historical reference; not found on retrieved menu.'].filter(Boolean).join(' — ')],
@@ -6254,6 +6288,7 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen,confirmatio
     <div class="compare-columns compare-name-row"><div><strong>${escapeHtml(left.name)}</strong>${tastingEvidenceScopeMarkup(contexts.get(left.id))}</div><div><strong>${escapeHtml(right.name)}</strong>${tastingEvidenceScopeMarkup(contexts.get(right.id))}<button type="button" class="text-button compare-open-profile" data-action="compare-open-profile" data-profile-id="${escapeAttribute(right.id)}" aria-label="Open ${escapeAttribute(right.name)} profile">Open profile ↗</button></div></div>
     ${comparisonSharedPalateMarkup([left,right],contexts)}
     ${tastingRows.map(row=>comparisonRowMarkup(row,[left,right])).join('')}
+    ${comparisonStrengthMarkup([left,right],strength)}
     ${comparisonConfirmationMarkup([left,right])}
     ${priceMarkup}
     ${comparisonIndependentTastingMarkup([left,right])}
@@ -7199,6 +7234,7 @@ function syncServiceEvidenceJump(){
   const jump=elements.profilePanel.querySelector('[data-action="service-evidence-jump"]');
   const sources=elements.profilePanel.querySelector('#profileSources');
   if(jump&&sources)jump.setAttribute('aria-expanded',String(sources.open));
+  const strengthJump=elements.profilePanel.querySelector('[data-action="profile-strength-source-jump"]');if(strengthJump&&sources)strengthJump.setAttribute('aria-expanded',String(sources.open));
 }
 function quickReadMarkup(entry) {
   const contrast = getRecipeContrast(entry);
@@ -7260,9 +7296,12 @@ function sourceEvidenceMarkup(entry) {
   </section>`;
 }
 function productStrengthEvidenceMarkup(entry){
-  const ref=getProductStrengthReference(entry);
-  if(!ref)return '';
-  return `<section id="profileProductStrengthEvidence" class="latest-evidence" aria-labelledby="profileProductStrengthEvidenceTitle"><h3 id="profileProductStrengthEvidenceTitle">Separate product-strength reference</h3><p>Checked ${escapeHtml(ref.accessed)} · ${escapeHtml(ref.abv+'% ABV'+(Number.isFinite(ref.proof)?' · '+ref.proof+' proof':''))}. Product reference only, not venue bottle or serving confirmation.</p>${sourceListMarkup([ref])}</section>`;
+  const ref=getProductStrengthReference(entry),matched=sourceMatchedStrength(entry);
+  if(!ref&&!matched)return '';
+  const evidence=matched?referenceStrengthEvidence(entry).matching:[];
+  const sources=ref?[ref,...evidence.filter(source=>source.url!==ref.url)]:evidence;
+  const numeric=ref||entry.strength;
+  return `<section id="profileProductStrengthEvidence" class="latest-evidence" aria-labelledby="profileProductStrengthEvidenceTitle"><h3 id="profileProductStrengthEvidenceTitle" tabindex="-1">${ref?'Separate product-strength reference':'Matching product-strength evidence'}</h3>${matched?'<button type="button" class="text-button strength-source-return" data-action="profile-strength-source-return" aria-controls="profileOverview">Back to strength ↑</button>':''}<p>${ref?'Checked '+escapeHtml(ref.accessed)+' · ':'Recorded reference · '}${escapeHtml(numeric.abv+'% ABV'+(Number.isFinite(numeric.proof)?' · '+numeric.proof+' proof':''))}. Product reference only, not venue bottle or serving confirmation.</p>${sourceListMarkup(sources)}</section>`;
 }
 function sourceHistoryMarkup(entry) {
   const { historical } = partitionSources(entry.research);

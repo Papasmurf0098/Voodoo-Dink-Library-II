@@ -613,6 +613,9 @@ body { background-color: var(--obsidian); }
 .compare-table-dish h5 { color: var(--green); font-size: .875rem; margin: 0 0 .25rem; overflow-wrap: anywhere; }
 .compare-row h4 { color: var(--green); font-size: .75rem; margin: 0 0 5px; }
 .compare-row p { color: var(--ink); font-size: .875rem; line-height: 1.45; margin: 0; min-width: 0; overflow-wrap: anywhere; }
+#compareStrengthReference .compare-columns > div { min-width: 0; }
+#compareStrengthReference .compare-strength-status, #compareStrengthReference .compare-strength-caveat { color: var(--muted); margin-top: .35rem; font-size: .8rem; }
+#compareStrengthReference .training-source-link { max-width: 100%; white-space: normal; overflow-wrap: anywhere; min-height: 44px; }
 #compareMenuPriceReference { padding: 9px 0; border-bottom: 1px solid var(--line); min-width: 0; overflow-wrap: anywhere; }
 #compareMenuPriceHeading { color: var(--green); font-size: .875rem; margin: 0 0 7px; }
 #compareMenuPriceReference .compare-columns > div { min-width: 0; }
@@ -1228,3 +1231,8 @@ body { background-color: var(--obsidian); }
 #labelChecklistText { display: block; width: 100%; max-width:100%; min-height: 100px; box-sizing: border-box; background: var(--surface-raised); color: var(--ink); font: inherit; padding: .5rem; margin-top: .35rem; border: 1px solid var(--line); border-radius: 7px; }
 
 #labelChecklistText:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+
+/* Explicit numeric source jump; wraps within the compact strength block. */
+.strength-source-jump, .strength-source-return { display: block; min-height: 44px; max-width: 100%; min-width: 0; white-space: normal; overflow-wrap: anywhere; text-align: left; margin-top: .35rem; font-size: .8125rem; }
+.profile-hero__strength .strength-source-jump { margin-left: auto; }
+@media (max-width: 640px) { .profile-hero__strength .strength-source-jump { margin-left: 0; } }

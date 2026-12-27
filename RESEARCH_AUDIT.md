@@ -1,5 +1,22 @@
 # Current audit status · December 27, 2026
 
+## Candidate846 · eight Heaven Hill-family strength references, seven proof-only
+
+Retrieved Dec 27 2026. Named product-specific proof fields are direct evidence; corresponding existing catalog ABV stays unchanged, not represented as separately printed source measurement. Black Label named direct 86-proof and matching 43% footer both available. No venue bottle, release beyond exact expression, or new catalog values.
+
+| Exact catalog ID | Retrieved source and exact scope |
+|---|---|
+| bernheim-original-wheat-whiskey | [Bernheim Original seven-year producer page](https://heavenhilldistillery.com/bernheim-straight-wheat-whiskey.php) 90 proof only. |
+| mellow-corn | [Mellow Corn](https://heavenhilldistillery.com/mellow-corn.php) 100 proof only. |
+| heaven-hill-bottled-in-bond-7-year | [Heaven Hill seven-year BIB](https://heavenhilldistillery.com/hh-bottled-in-bond.php) 100 proof only. |
+| elijah-craig-small-batch | [Named Small Batch product proof field](https://elijahcraig.com/small-batch) 94 proof; do not use shared footer as other expressions. |
+| elijah-craig-toasted-barrel | [Named Toasted Barrel field](https://elijahcraig.com/toasted-barrel) 94 proof only. |
+| evan-williams-1783-small-batch | [1783 product-specific field](https://evanwilliams.com/ew_bourbon?cta=ew-1783) 90 proof; general 43% brand footer is not this expression's value. |
+| evan-williams-bottled-in-bond-100-proof | [White-label BIB product section](https://www.evanwilliams.com/family-of-bourbons?bottle=bottledinbond) 100 proof; not Black Label or 1783. |
+| evan-williams-black-label | [Named Black Label product page](https://evanwilliams.com/ew-blacklabel?page=black-label) 86 proof and 43% matching footer; not special EWBE label. |
+
+Separate proof-only disclosure in study and accuracy sources avoids overstating source measurement. All historical tasting dates and catalog values remain unchanged.
+
 ## Candidate843 · eight exact named distillery strength references
 
 Retrieved Dec 27 2026. The named producer profile specifies both variables; each matches existing catalog. Not verification of venue bottle, actual serving, another barrel or variant; existing flavor review dates untouched.
@@ -854,3 +871,20 @@ The existing [December 26 remaining price ledger](audits/regular-food-remaining-
 ### December 27, 2026 · five previously uncovered exact reference samples (819 candidate)
 
 [Sample ledger](audits/independent-conditional-819-2026-12-27.json) includes exact dates, sources, scoped stages and limitations. The pictured Kosher Straight Rye label is distinct from the article’s misquoted Rye Recipe Bourbon blurb; its own first-person tasting is used. Named retailer staff review (86.8 proof 8-year Ancient Cask) and 2023 Vin de France merchant sheet are explicitly attributed, not anonymous independent blind panels. No venue strength, vintage, recipe, ingredients or stock conclusion. Prior 296 samples and primary records remain byte-identical.
+
+
+### Revision 848 — seven individually scoped Japanese whisky strength references (checked 2026-12-27)
+
+These source-number checks are separate from the earlier flavor review and do not establish venue bottles. Listed proof is unchanged recorded context, not an independently printed proof number. Source links intentionally retain the specific product/release scope.
+
+| Catalog ID | Named source and exact documented strength | Scope |
+|---|---|---|
+| nikka-coffey-grain-whisky | [Nikka Coffey Grain](https://www.nikka.com/en/brands/coffey-grain-malt/) — 45% ABV | Named Grain heading, 700 mL and U.S. 750 mL; not Coffey Malt. |
+| nikka-yoichi-single-malt | [Nikka standard Yoichi Single Malt](https://www.nikka.com/en/brands/yoichi_miyagikyo/products/) — 45% ABV | Separate standard product field, not 10-year. |
+| nikka-miyagikyo-single-malt | [Nikka standard Miyagikyo Single Malt](https://www.nikka.com/en/brands/yoichi_miyagikyo/products/) — 45% ABV | Separate standard product field, not 10-year. |
+| nikka-taketsuru-pure-malt | [Nikka 2023 Taketsuru Pure Malt award profile](https://www.nikka.com/en/story/awards/wwa/2023/) — 43% alcohol | Named standard award reference, 700 mL/U.S. 750 mL; excludes aged releases. |
+| hakushu-12-year | [Suntory Japanese lineup](https://www.suntory.co.jp/whisky/hakushu//lineup/?ke=hd) — 43% alcohol | Named 12-year 700 mL Japan-market section, not adjacent age statements. |
+| hibiki-21-year | [House of Suntory Hibiki 21](https://house.suntory.com/hibiki-whisky/hibiki-21-years-old) — 43% ABV | Named 70 cL global expression, not 17-year or Harmony. |
+| suntory-toki | [Suntory U.S. launch release](https://www.suntoryglobalspirits.com/news/house-suntory-whisky-announces-introduction-suntory-whisky-toki) — 43% ABV | 2016 U.S. standard 750 mL reference, not Toki Black. |
+
+All seven numbers exactly match existing catalog; no canonical data, tasting notes, pairing, venue label or source history changes. Source-matched strength roster 86→93 of 188; 95 recorded-only. Hibiki 17 remains unsupported in this batch.
