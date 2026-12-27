@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1126;
+const APP_REVISION = 1127;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -2452,14 +2452,14 @@ function handleClick(event) {
   } else if (action === 'compare-study-prepare') {
     const output=elements.profilePanel.querySelector('#compareOutput'),button=output?.querySelector('[data-action="compare-study-prepare"]');
     const left=state.entries.find(entry=>entry.id===state.selectedId),right=state.entries.find(entry=>entry.id===output?.dataset.compareId);
-    const choice=comparisonStudyProspect(left,right,state,comparisonDishId(output?.dataset.compareDish));
+    const choice=comparisonStudyProspect(left,right,state,comparisonDishId(output?.dataset.compareDish),locallyChosenComparisonDish(output?.dataset.compareDish));
     if(!choice||studyRound||searchTimer||searchComposing||profileBackPending||closingProfile||!elements.profileLayer.classList.contains('is-open')||!output||output.hidden||actionTarget!==button||!button.isConnected||button.disabled||button.closest('[hidden],[inert],details:not([open])')||button.dataset.query!==choice.query||button.dataset.right!==choice.right||button.dataset.dish!==(choice.dish||''))return;
     const originRoute=location.pathname+location.search;
     if(routeUrl(location.pathname,state)!==originRoute)return;
     rememberProfilePosition(actionTarget);flushProfilePosition();cancelSearch();
     Object.assign(state,{query:choice.query,selectedId:null,sharedCompareId:null,visible:PAGE_STEP,scrollY:0});
     const targetRoute=routeUrl(location.pathname,state);
-    syncUrl({push:true,depth:0,comparisonStudyReturn:{originRoute,targetRoute,query:choice.query,left:choice.left,right:choice.right,...(choice.dish?{dish:choice.dish}:{})}});
+    syncUrl({push:true,depth:0,comparisonStudyReturn:{originRoute,targetRoute,query:choice.query,left:choice.left,right:choice.right,...(choice.dish?{dish:choice.dish,localDish:Boolean(choice.localDish)}:{})}});
     renderAll();focusSubmittedSearch();
   } else if (action === 'compare-clear') {
     clearComparison();
@@ -3638,12 +3638,17 @@ function studyPool(results = null) {
 }
 // Prepare precisely the comparison's supported source, without mutating
 // scope or opening practice. A generic comparison defaults to palate.
-function comparisonStudyProspect(left,right,scope=state,displayedDish=''){
+function comparisonStudyProspect(left,right,scope=state,displayedDish='',localDish=false){
   if(!left||!right||left.id===right.id||scope.scope!=='all'||scope.pendingDish||scope.trainingOnly||scope.ingredientsOnly||scope.tastingOnly)return null;
   const prior=exactNamedDrinkComparison(scope.query),same=prior?.entry?.id===left.id&&prior?.second?.id===right.id;
   if(same&&prior.practice)return null; // The existing Library return already reaches that prepared round.
-  const unit=same&&prior.unit?prior.unit:'tasting-compare-palate',entries=[left,right];
+  const entries=[left,right];
   if(filterCatalog(entries,{...scope,query:''}).length!==2)return null;
+  const currentDish=!state.foodUnavailable&&displayedDish?state.food.find(row=>row.id===displayedDish&&row.status==='listed'):null;
+  const explicitUnit=same&&prior.unit?prior.unit:'';
+  // A locally selected single dish can make a generic comparison more
+  // useful. Explicitly requested non-pairing source modes stay unchanged.
+  const unit=explicitUnit||(localDish&&currentDish&&entries.every(entry=>isPairingStudyEligible(entry,currentDish))?'pairing-compare':'tasting-compare-palate');
   const stage=primaryCompareStage(unit),independent=independentCompareStage(unit),field=originalCompareField(unit);
   let label='',prefix='',suffix='',eligible=false,expected='',dish='';
   if(stage){
@@ -3659,13 +3664,13 @@ function comparisonStudyProspect(left,right,scope=state,displayedDish=''){
     label='reference '+word;prefix='Study '+word+' of ';eligible=entries.every(entry=>explicitStrengthUnitEvidence(entry,numeric).length);expected=unit;
   }else if(unit==='price-compare'){
     label='shared price';prefix='Study prices of ';eligible=Boolean(sharedRegularStudyPair(entries,prior.direction,scope.menuSection));expected=unit;
-  }else if(unit==='pairing-compare'&&!state.foodUnavailable&&prior.dish?.status==='listed'&&displayedDish===prior.dish.id){
-    dish=prior.dish.id;label='reviewed dish pairing';prefix='Study pairings for ';suffix=' with '+prior.dish.name;
-    eligible=entries.every(entry=>isPairingStudyEligible(entry,prior.dish));expected=unit;
+  }else if(unit==='pairing-compare'&&currentDish){
+    dish=currentDish.id;label='reviewed dish pairing';prefix='Study pairings for ';suffix=' with '+currentDish.name;
+    eligible=entries.every(entry=>isPairingStudyEligible(entry,currentDish));expected=unit;
   }
   if(!eligible)return null;
   const query=prefix+left.name+' and '+right.name+suffix,pair=exactNamedDrinkComparison(query);
-  return pair?.practice&&pair.entry.id===left.id&&pair.second.id===right.id&&pair.unit===expected&&(!dish||pair.dish?.id===dish)?{query,label,left:left.id,right:right.id,...(dish?{dish}:{})}:null;
+  return pair?.practice&&pair.entry.id===left.id&&pair.second.id===right.id&&pair.unit===expected&&(!dish||pair.dish?.id===dish)?{query,label,left:left.id,right:right.id,...(dish?{dish,localDish:Boolean(localDish||prior?.dish&&prior.dish.id!==dish)}:{})}:null;
 }
 function comparisonStudyReturnMatches(marker,targetRoute,{allowPending=false}={}){
   if(!marker||typeof marker.originRoute!=='string'||marker.originRoute.length>4000||marker.targetRoute!==targetRoute||state.selectedId||state.query!==marker.query)return null;
@@ -3686,14 +3691,17 @@ function comparisonStudyReturnMatches(marker,targetRoute,{allowPending=false}={}
     const left=state.entries.find(entry=>entry.id===marker.left),right=state.entries.find(entry=>entry.id===marker.right);
     if(pendingPairing){
       const sourcePair=exactNamedDishPairingComparison(prior.query,true),targetPair=exactNamedDishPairingComparison(marker.query,true);
+      const priorPair=exactNamedDrinkComparison(prior.query),sameSource=sourcePair?.entry?.id===marker.left&&sourcePair?.second?.id===marker.right;
+      const genericLocal=marker.localDish===true&&!sourcePair&&(!priorPair||priorPair.entry.id!==marker.left||priorPair.second.id!==marker.right||!priorPair.unit);
+      const sourceValid=sameSource&&(sourcePair.dishWords===targetPair?.dishWords||marker.localDish===true)||genericLocal;
       if(!left||!right||left.id===right.id||prior.scope!=='all'||prior.trainingOnly||prior.ingredientsOnly||prior.tastingOnly||!/^[a-z0-9-]{1,120}$/.test(marker.dish)||
-        !sourcePair||!targetPair||sourcePair.entry.id!==left.id||sourcePair.second.id!==right.id||targetPair.entry.id!==left.id||targetPair.second.id!==right.id||
-        sourcePair.dishWords!==targetPair.dishWords||!normalizeText(marker.query).startsWith('study pairings for ')||normalizeText(prior.query).startsWith('study ')||
+        !sourceValid||!targetPair||targetPair.entry.id!==left.id||targetPair.second.id!==right.id||
+        !normalizeText(marker.query).startsWith('study pairings for ')||normalizeText(prior.query).startsWith('study ')||
         routeUrl(location.pathname,{...prior,query:marker.query,selectedId:null})!==targetRoute)return null;
       return marker; // Dormant: no return or study is available until the exact menu validates again.
     }
-    const choice=comparisonStudyProspect(left,right,pending?{...prior,dish:''}:prior,marker.dish||'');
-    if(!choice||choice.query!==state.query||(choice.dish||'')!==(marker.dish||'')||routeUrl(location.pathname,{...prior,query:choice.query,selectedId:null})!==targetRoute)return null;
+    const choice=comparisonStudyProspect(left,right,pending?{...prior,dish:''}:prior,marker.dish||'',marker.localDish===true);
+    if(!choice||choice.query!==state.query||(choice.dish||'')!==(marker.dish||'')||Boolean(choice.localDish)!==Boolean(marker.localDish)||routeUrl(location.pathname,{...prior,query:choice.query,selectedId:null})!==targetRoute)return null;
     return marker;
   }catch{return null;}
 }
@@ -7707,6 +7715,7 @@ function validCompareDish(choice) {
       (state.foodUnavailable || state.food.some(dish=>dish.id===choice && dish.status==='listed'))) return choice;
   return 'library';
 }
+function locallyChosenComparisonDish(choice){return Boolean(choice&&choice!=='library'&&choice!=='before-comparison'&&choice!=='all'&&!String(choice).startsWith('table:'));}
 function comparisonDishId(choice) {
   return choice==='library'||choice==='before-comparison'?state.dish:choice==='all'||String(choice).startsWith('table:')?'':choice;
 }
@@ -7789,7 +7798,7 @@ function comparisonStudyButtonMarkup(choice){
 }
 function refreshComparisonStudyShortcut(output,left,right){
   const slot=output.querySelector('#compareStudyPrepareSlot');if(!slot)return;
-  const choice=!studyRound&&!searchTimer&&!searchComposing?comparisonStudyProspect(left,right,state,comparisonDishId(output.dataset.compareDish)):null;
+  const choice=!studyRound&&!searchTimer&&!searchComposing?comparisonStudyProspect(left,right,state,comparisonDishId(output.dataset.compareDish),locallyChosenComparisonDish(output.dataset.compareDish)):null;
   const button=slot.querySelector('[data-action="compare-study-prepare"]');
   if(!choice&&!button||choice&&button?.dataset.query===choice.query&&button.dataset.right===choice.right&&button.dataset.dish===(choice.dish||''))return;
   if(slot.contains(document.activeElement))output.querySelector('#compareDishSelect')?.focus({preventScroll:true});
@@ -7871,7 +7880,7 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen,confirmatio
   const tastingQuestion=exactNamedDrinkComparison(state.query);
   const directTasting=tastingQuestion&&tastingQuestion.entry.id===left.id&&tastingQuestion.second.id===right.id?primaryCompareStage(tastingQuestion.unit):'';
   const directIndependent=tastingQuestion&&tastingQuestion.entry.id===left.id&&tastingQuestion.second.id===right.id?independentCompareStage(tastingQuestion.unit):'';
-  const prepareStudy=!studyRound&&!searchTimer&&!searchComposing?comparisonStudyProspect(left,right,state,comparisonDishId(choice)):null;
+  const prepareStudy=!studyRound&&!searchTimer&&!searchComposing?comparisonStudyProspect(left,right,state,comparisonDishId(choice),locallyChosenComparisonDish(choice)):null;
   const studyMarkup=comparisonStudyButtonMarkup(prepareStudy);
   output.innerHTML = `<div class="compare-output-heading"><h3 id="compareHeading" tabindex="-1">Drink comparison</h3><div class="compare-output-actions"><button type="button" class="text-button" data-action="share-comparison">Share comparison</button><button class="text-button" data-action="compare-clear">Clear comparison</button></div></div>
     <div id="compareStudyPrepareSlot"${studyMarkup?'':' hidden'}>${studyMarkup}</div>

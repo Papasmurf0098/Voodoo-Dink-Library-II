@@ -44,6 +44,8 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1117:** 2,153 tests per zone,399 exact public paths; dated availability lookup, roster counts, corrected comparison order and source recovery verified. [PR292](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/292) · [Exact archive](RELEASE_NOTES_HISTORY_through-1117.md).
 
+**Candidate 1127:** Prepare the currently selected shared reviewed dish; stale or one-sided pairing is not practiced.
+
 **Candidate 1126:** Explicit pause/return shortcut preserves exact comparison and study checkpoint.
 
 **Candidate 1125:** Prepare exact shared price and reviewed dish pairing from comparison, no stale dish recall.
