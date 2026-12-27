@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {mount,until} from './app-fixture.mjs';
+const jump='#ingredientQuestionJump',back='#ingredientQuestionReturn';
+function submit(u,q){const input=u.$('#searchInput');input.value=q;input.dispatchEvent(new u.win.Event('input',{bubbles:true}));u.$('#librarySearch').dispatchEvent(new u.win.Event('submit',{bubbles:true,cancelable:true}));}
+test('original-build ingredient question opens only original Ingredients field and returns exactly, not catalog ingredients',async()=>{
+ const u=await mount('?menu=listed');try{const q='Which original cocktail builds use orgeat?';submit(u,q);const b=u.$(jump),origin=u.win.location.href;assert.equal(b.hidden,false);assert.match(b.textContent,/original training ingredient word matches.*orgeat.*not allergen verification/i);assert.equal(u.$('#resultCount').textContent,'Original training ingredient search');const count=Number(b.dataset.count);assert.ok(count>0);u.click(jump);const route=new URL(u.win.location.href);assert.equal(route.searchParams.get('training'),'1');assert.equal(route.searchParams.get('trainingField'),'ingredients');assert.equal(route.searchParams.has('ingredients'),false);assert.equal(route.searchParams.get('menu'),'listed');assert.equal(route.searchParams.get('family'),'Cocktail');assert.equal(route.searchParams.get('q'),'"orgeat"');assert.equal(u.$('#resultCount').textContent,count+' profile'+(count===1?'':'s'));assert.match(u.$('#catalogDeck').textContent,/Original training page/);assert.match(u.$('#catalogDeck').textContent,/Orgeat/);u.click(back);await until(()=>u.win.location.href===origin);assert.equal(u.$('#searchInput').value,q);
+ }finally{u.close();}
+});
+test('example list uses original source explicitly and choosing it never auto-opens a search mode',async()=>{
+ const u=await mount();try{u.click('#searchQuestionHelp summary');const e=[...u.$('#searchQuestionHelp').querySelectorAll('button')].find(x=>x.textContent==='Which original cocktail builds use orgeat?');assert.ok(e);e.click();assert.equal(u.$(jump).hidden,false);assert.equal(new URL(u.win.location.href).searchParams.has('training'),false);assert.equal(u.win.document.activeElement.id,jump.slice(1));
+ }finally{u.close();}
+});
