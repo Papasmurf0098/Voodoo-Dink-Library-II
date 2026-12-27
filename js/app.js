@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1179;
+const APP_REVISION = 1180;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -7685,7 +7685,8 @@ function comparisonMenuPriceMarkup(entries){
   // all its menu placements and no stale rank when the second changes.
   const question=exactNamedDrinkComparison(state.query);
   const comparison=question?.unit==='price-compare'&&exactComparisonPairMatches(question,entries[0].id,entries[1].id)?exactPriceComparisonContext(entries[0],entries[1],question.direction):null;
-  const manual=!question?exactPriceComparisonContext(entries[0],entries[1]):null;
+  const general=!question||!question.unit&&exactComparisonPairMatches(question,entries[0].id,entries[1].id);
+  const manual=general?exactPriceComparisonContext(entries[0],entries[1]):null;
   const manualDifference=manual?.difference?'<p id="compareManualPriceDifference" class="comparison-hint">'+escapeHtml([manual.scope,manual.difference].join(' · '))+'</p>':'';
   const budget=activeRegularDrinkPriceQuery();
   if(!all.length&&!comparison&&!budget)return '';
@@ -7973,7 +7974,8 @@ function comparisonStrengthMarkup(entries,strength){
     return `<div data-strength-evidence="${status}">${value}<p class="compare-strength-status">${escapeHtml(label)}</p>${link}</div>`;
   }).join('');
   const question=exactNamedDrinkComparison(state.query),difference=question&&!question.practice&&['abv-compare','proof-compare'].includes(question.unit)&&exactComparisonPairMatches(question,entries[0].id,entries[1].id)?exactNumericComparisonAnswer(entries[0],entries[1],question.unit,question.direction).difference:'';
-  const manualDifferences=!question?['abv-compare','proof-compare'].map(unit=>exactNumericComparisonAnswer(entries[0],entries[1],unit).difference).filter(Boolean):[];
+  const general=!question||!question.unit&&exactComparisonPairMatches(question,entries[0].id,entries[1].id);
+  const manualDifferences=general?['abv-compare','proof-compare'].map(unit=>exactNumericComparisonAnswer(entries[0],entries[1],unit).difference).filter(Boolean):[];
   const manualDifference=manualDifferences.length?'<p id="compareManualStrengthDifference" class="comparison-hint">'+escapeHtml(manualDifferences.join(' · '))+'</p>':'';
   return `<div class="compare-row" id="compareStrengthReference"><h4 id="compareStrengthHeading" tabindex="-1">Strength reference</h4><div class="compare-columns">${cells}</div>${difference?'<p id="compareStrengthDifference" class="comparison-hint">'+escapeHtml(difference)+'</p>':''}${manualDifference}${numeric?'<p class="compare-strength-caveat">Product references, not verified venue strength or serving size.</p>':''}<button type="button" class="text-button compare-return-overview" data-action="compare-return-strength" aria-controls="compareHeading">Back to comparison top ↑</button></div>`;
 }
@@ -9396,6 +9398,21 @@ function numericComparisonChoiceIntent(query){
 function sourceComparisonChoiceIntent(query){
   return oneSidedComparisonChoice(query,namedSourceComparisonIntent(query),/ (?:and|with|to|vs|versus) /g,' and ');
 }
+// General spoken Compare has no field or numeric rank. Offer short
+// identities only for an explicit unambiguous drink-only request; wait for
+// an exact food roster before excluding overlapping menu names.
+function namedGeneralComparisonIntent(query,{allowPending=false}={}){
+  if(state.foodUnavailable&&!allowPending||namedNumericComparisonIntent(query)||namedSourceComparisonIntent(query)||namedDishComparisonIntent(query)||namedComponentComparisonIntent(query))return null;
+  const text=normalizeText(query),explicit=/^compare (.+)$/.exec(text),spoken=/^(?:(?:what is|whats) the difference between (.+)|how do (.+) compare)$/.exec(text);
+  const words=explicit?.[1]||spoken?.[1]||spoken?.[2];
+  if(!words)return null;
+  const pieces=words.split(/ (?:and|with|to|vs|versus) /);
+  if(pieces.length!==2||pieces.some(part=>part.length<3||part.length>80||!state.foodUnavailable&&possibleListedDishName(part)))return null;
+  return {words,kind:'general drink',prefix:'Compare '};
+}
+function generalComparisonChoiceIntent(query){
+  return oneSidedComparisonChoice(query,namedGeneralComparisonIntent(query),/ (?:and|with|to|vs|versus) /g,' and ');
+}
 function componentComparisonChoiceIntent(query){
   if(state.foodUnavailable)return null;
   const intent=namedComponentComparisonIntent(query),choice=oneSidedComparisonChoice(query,intent,/ and /g,' and ');
@@ -9407,7 +9424,7 @@ function possibleListedDishName(words){
   return state.foodUnavailable||dishProgramNames.has(words)||state.food.some(dish=>dish.status==='listed'&&[dish.name,...(dish.aliases||[])].some(name=>(' '+normalizeText(name)+' ').includes(' '+words+' ')));
 }
 function namedDrinkChoiceIntent(query){
-  const comparison=numericComparisonChoiceIntent(query)||sourceComparisonChoiceIntent(query)||componentComparisonChoiceIntent(query)||dishComparisonChoiceIntent(query);if(comparison)return comparison;
+  const comparison=numericComparisonChoiceIntent(query)||sourceComparisonChoiceIntent(query)||componentComparisonChoiceIntent(query)||dishComparisonChoiceIntent(query)||generalComparisonChoiceIntent(query);if(comparison)return comparison;
   const pairing=singlePairingChoiceIntent(query);if(pairing)return pairing;
   const availability=namedAvailabilityQuestionSubject(query);
   if(availability)return {words:availability,historical:true,label:'no stock answer is established.',question:name=>'Is '+name+(explicitLimitedAvailabilityQuestion(query)?' limited?':' available?')};
@@ -10098,7 +10115,7 @@ function availabilityNameChoices(query=state.query){
 // chooser must still offer a distinct exact second identity.
 function twoPartialComparisonOptions(query){
   if(!programReferenceChooserAllowed())return null;
-  const numeric=namedNumericComparisonIntent(query),component=namedComponentComparisonIntent(query),pairing=namedDishComparisonIntent(query),intent=numeric||namedSourceComparisonIntent(query)||component||pairing;
+  const numeric=namedNumericComparisonIntent(query),component=namedComponentComparisonIntent(query),pairing=namedDishComparisonIntent(query),intent=numeric||namedSourceComparisonIntent(query)||component||pairing||namedGeneralComparisonIntent(query);
   if(!intent||exactNamedDrinkComparison(query)||component&&state.foodUnavailable)return null;
   const splits=[...intent.words.matchAll(numeric?/ (?:or|vs|versus) /g:component?/ and /g:pairing?/ (?:and|vs|versus) /g:/ (?:and|with|to|vs|versus) /g)];
   if(splits.length!==1)return null;
@@ -10620,7 +10637,7 @@ function renderPartialFoodProgramRecovery(current=null){
   }else button.removeAttribute('aria-label');
 }
 function foodProgramQueryUnavailable(){
-  return programReferenceChooserAllowed()&&state.foodUnavailable&&Boolean(exactFoodProgramQuery(state.query)||exactFoodBudgetQuery(state.query)||isVenueDayFoodQuery(state.query)||isVenueDayChoiceQuery(state.query)||pairingQuestionSubject(state.query)||namedDrinkDishQuestionIntent(state.query)||namedDishPairingParts(state.query,true).length||(dishDetailQuestionSubject(state.query)||namedPriceQuestionSubject(state.query)||namedComponentQuestionIntent(state.query)||namedComponentComparisonIntent(state.query)||namedIdentityQuestionIntent(state.query)&&!namedIdentityQuestionIntent(state.query).drinkOnly)&&!exactDrinkQuestion());
+  return programReferenceChooserAllowed()&&state.foodUnavailable&&Boolean(exactFoodProgramQuery(state.query)||exactFoodBudgetQuery(state.query)||isVenueDayFoodQuery(state.query)||isVenueDayChoiceQuery(state.query)||pairingQuestionSubject(state.query)||namedDrinkDishQuestionIntent(state.query)||namedDishPairingParts(state.query,true).length||(dishDetailQuestionSubject(state.query)||namedPriceQuestionSubject(state.query)||namedComponentQuestionIntent(state.query)||namedComponentComparisonIntent(state.query)||namedGeneralComparisonIntent(state.query,{allowPending:true})||namedIdentityQuestionIntent(state.query)&&!namedIdentityQuestionIntent(state.query).drinkOnly)&&!exactDrinkQuestion());
 }
 function renderFoodProgramQueryStatus(){
   const notice=document.querySelector('#foodProgramQueryStatus'),button=document.querySelector('#foodProgramQueryRetry'),show=foodProgramQueryUnavailable();

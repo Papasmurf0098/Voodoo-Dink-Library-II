@@ -86,6 +86,6 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 
 1152: 2,276 tests per zone; 436 exact paths; five live simulated phone comparisons verified (proof, independent finish, original glass/garnish, evidence gap, editorial pairing). [Archive](METRICS_HISTORY_through-1152.md).
 
-1158: 2,291 tests per zone; 442 exact paths; 320×568/root32 proof title y−185…−11→12…186, 7/7 visible and center hit, h97px, zero short targets/overflow. Mixed Watermelon result-count focus on delayed roster; Carbonara Back restored. [Archive](METRICS_HISTORY_through-1158.md).
+1158: 2,291 tests/zone, 442 paths. Simulated narrow proof and delayed name choice focus evidence in archive. [Archive](METRICS_HISTORY_through-1158.md).
 
-1166: 2,314 tests/zone,448 paths. Live 320×568/root32: first 2/2 and second 1/1 visible, center hit, h97px/w263; scope y12–229/273; Return y388–485 fully visible. Oyster menu 3/4 initial, 4/4 after Tab, h97; last y446–542 center hit, zero short controls. Four simulated workflows. [Archive](METRICS_HISTORY_through-1166.md).
+1166: 2,314 tests/zone,448 paths; four simulated workflows, exact keyboard/focus/geometry evidence in archive. [Archive](METRICS_HISTORY_through-1166.md).

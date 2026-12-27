@@ -74,6 +74,8 @@ Main 0ec962274db03360d3d19f6c4d2ce58d5befe7b4; 2,291/zone,442 paths; scope QA ar
 ## Verified 1166 (PR300)
 Main 3b223a666778f379eedc8f11abe0d98b3d7b25e7; 2,314/zone,448 paths. [Exact archive and QA](NEXT_SESSION_HISTORY_through-1166.md).
 
+## Candidate 1180 — explicit general short-name Compare reuses guarded one/two choices, waits for roster and keeps scoped differences.
+
 ## Candidate 1179 — ordinary Compare exposes scoped price and reference point differences; no stale named-query rank.
 
 ## Candidate 1178 — two difference-question guide examples, fixture v28; preserve exact prior indices.
