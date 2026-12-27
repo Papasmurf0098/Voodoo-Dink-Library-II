@@ -16,6 +16,11 @@ export const SCENARIOS=Object.freeze({
   'availability-comparison':'../../?drink=eagle-rare-10-year&compare=wl-weller-special-reserve',
   'historical-availability':'../../?q=Is+Plymouth+Gin+available%3F',
   'named-study':'../../?q=Study+prices+of+Bellini+and+Aperol+Spritz',
+  'study-proof-source':'../../?q=Which+has+higher+proof+Bernheim+Original+Wheat+Whiskey+or+Mellow+Corn%3F',
+  'study-price-source':'../../?q=Which+is+cheaper+Bellini+or+Aperol+Spritz%3F',
+  'study-tasting-source':'../../?q=Compare+independent+finish+of+Monkey+Shoulder+and+The+Glenlivet+12+Year',
+  'study-original-source':'../../?q=Compare+original+glass+and+garnish+for+The+Big+Lebowski+and+Turbo+Lover+Espresso+Martini',
+  'study-pairing-source':'../../?q=How+do+Monkey+Shoulder+and+Maker%27s+Mark+pair+with+Brick+Oven+Roasted+Chicken%3F',
 });
 // Test-only root text scaling. It is not iOS Dynamic Type, page zoom, or
 // a guarantee that px-based app text responds to this simulation.
@@ -124,6 +129,37 @@ function measureProfileChrome(doc,win){
     closeTop:Math.round(c.top),closeBottom:Math.round(c.bottom),toolbarFullyVisible,closeFullyVisible,closeCenterHit,
     issue:Math.abs(panel.scrollTop)>1||!toolbarFullyVisible||!closeFullyVisible||closeCenterHit===false};
 }
+// Do not equate a rendered 44px button with a reachable action. A direct
+// answer can open several screens away from it, or sticky chrome can cover
+// its center. Only fixed control kinds, dimensions and hit status leave
+// this probe; no query, answer, identity, text or element ID is captured.
+function measureComparisonStudyAccess(doc,win,visible){
+  const fixed=[
+    ['#compareStrengthReference','strength'],['#compareMenuPriceReference','price'],
+    ['#comparePrimaryTasting','primary'],['#compareIndependentTasting','independent'],
+    ['#compareTraining','original'],['#comparePairingRow','pairing'],['#compareOutput','overview'],
+    ['#studyPanel','study']
+  ];
+  const nodes=selector=>[...doc.querySelectorAll(selector)].filter(visible);
+  const prepare=nodes('#compareOutput [data-action="compare-study-prepare"]');
+  const returning=nodes('#studyPanel [data-action="study-return-comparison"]');
+  const metric=el=>{
+    if(!el)return null;
+    const placement=fixed.find(([selector])=>el.closest(selector))?.[1]||'unknown';
+    const r=el.getBoundingClientRect(),reader=el.closest('.profile-scroll')?.getBoundingClientRect();
+    const left=Math.max(0,reader?.left??0),right=Math.min(win.innerWidth,reader?.right??win.innerWidth);
+    const top=Math.max(0,reader?.top??0),bottom=Math.min(win.innerHeight,reader?.bottom??win.innerHeight);
+    const x=r.left+r.width/2,y=r.top+r.height/2,visibleHeight=Math.max(0,Math.min(r.bottom,bottom)-Math.max(r.top,top));
+    const fullyVisible=r.width>0&&r.height>0&&r.left>=left-1&&r.right<=right+1&&r.top>=top-1&&r.bottom<=bottom+1;
+    let centerHit=null;
+    if(r.width>0&&r.height>0&&x>=left&&x<right&&y>=top&&y<bottom&&typeof doc.elementFromPoint==='function'){
+      const hit=doc.elementFromPoint(x,y);centerHit=hit===el||el.contains(hit);
+    }
+    return {placement,height:Math.round(r.height),width:Math.round(r.width),top:Math.round(r.top),bottom:Math.round(r.bottom),
+      visibleHeight:Math.round(visibleHeight),fullyVisible,centerHit};
+  };
+  return {prepareCount:prepare.length,prepare:metric(prepare[0]),returnCount:returning.length,return:metric(returning[0])};
+}
 export function measureLayout(frame){
   const doc=frame.contentDocument,win=frame.contentWindow;
   if(!doc?.querySelector('#catalogDeck')||!win)return {ready:false};
@@ -192,7 +228,7 @@ export function measureLayout(frame){
   };
   const studyExampleMetrics=exampleGroup?{...dimensions(exampleGroup),gridColumns:win.getComputedStyle(exampleGroup).gridTemplateColumns,
     children:[...exampleGroup.children].filter(visible).map(child=>({kind:child.tagName,...dimensions(child)}))}:null;
-  return {ready:true,viewport,viewportHeight:win.innerHeight,documentWidth,titleMetrics,readerHeight,profileChromeMetrics:measureProfileChrome(doc,win),rootFontSize:win.getComputedStyle(doc.documentElement).fontSize,readingMetrics,studyExampleMetrics,documentScrollWidth:doc.documentElement.scrollWidth,
+  return {ready:true,viewport,viewportHeight:win.innerHeight,documentWidth,titleMetrics,readerHeight,profileChromeMetrics:measureProfileChrome(doc,win),comparisonStudyAccess:measureComparisonStudyAccess(doc,win,visible),rootFontSize:win.getComputedStyle(doc.documentElement).fontSize,readingMetrics,studyExampleMetrics,documentScrollWidth:doc.documentElement.scrollWidth,
     bodyScrollWidth:doc.body.scrollWidth,containerCount:boxes.length,issues:boxes.filter(x=>x.issue),
     shortControlCount:shortControls.length,shortControls:shortControls.slice(0,15),
     labelCoveredControlCount:labelCoveredControls.length,labelCoveredControls:labelCoveredControls.slice(0,15),
