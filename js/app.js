@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1116;
+const APP_REVISION = 1117;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -8795,6 +8795,7 @@ function exactAvailabilityQuestionLabel(entry){
   const qualifier=getWhiskeyMenuAvailabilityQualifier(entry);
   const label=qualifier?(qualifier.kind==='limited'?'Menu lists limited availability':'Menu lists Pappy’s Stash while supplies last'):entry.menu?.seasonal?'Seasonal menu listing':'Menu listed';
   const checked=qualifier?.checkedAt||entry.menu?.checkedAt;
+  if(!qualifier&&explicitLimitedAvailabilityQuestion(state.query))return ['No exact limited-availability marker recorded',entry.name,(entry.menu?.seasonal?'Seasonal menu listing':'Menu listing')+(checked?' checked '+checked:' · check date not recorded'),'actual stock or service not confirmed'].join(' · ');
   return [label,entry.name,checked?'checked '+checked:'check date not recorded','actual stock or service not confirmed'].join(' · ');
 }
 function whiskeyAvailabilityMarkup(entry){
@@ -8807,7 +8808,8 @@ function profileMenuAvailabilityMarkup(entry,seasonal){
   const marked=whiskeyAvailabilityMarkup(entry);if(marked)return marked;
   if(exactListedDrinkName(namedAvailabilityQuestionSubject(state.query))?.id===entry.id){
     const source=safeUrl(entry.menu?.sourceUrl),date=entry.menu?.checkedAt;
-    return `<small id="profileMenuAvailability" tabindex="-1">${seasonal?'Seasonal menu listing':'Menu listed'}${date?' · checked '+escapeHtml(date):' · check date not recorded'}. Confirm current stock and service; not a stock guarantee.${source?` <a class="training-source-link" href="${escapeAttribute(source)}" target="_blank" rel="noopener noreferrer">Menu source ↗</a>`:''}</small>`;
+    const gap=explicitLimitedAvailabilityQuestion(state.query);
+    return `<small id="profileMenuAvailability" tabindex="-1">${gap?'No exact limited-availability marker recorded for this profile. ':''}${seasonal?'Seasonal menu listing':gap?'Menu listing':'Menu listed'}${date?' · checked '+escapeHtml(date):' · check date not recorded'}. Confirm current stock and service; not a stock guarantee.${source?` <a class="training-source-link" href="${escapeAttribute(source)}" target="_blank" rel="noopener noreferrer">Menu source ↗</a>`:''}</small>`;
   }
   return `<small>${seasonal?'Seasonal listing checked '+escapeHtml(entry.menu.checkedAt||'unknown date')+'. Confirm current availability.':entry.menu?.status==='listed'?'Menu listing is not a stock guarantee.':'Not found on retrieved menu; not a confirmed discontinuation.'}</small>`;
 }
@@ -9013,6 +9015,9 @@ function pairingQuestionIntent(query){
   return words?{words,family:'',category:''}:null;
 }
 function pairingQuestionSubject(query){return pairingQuestionIntent(query)?.words||'';}
+function explicitLimitedAvailabilityQuestion(query){
+  return /^is (.+) limited(?: availability)?$/.test(normalizeText(query));
+}
 function namedAvailabilityQuestionSubject(query){
   const text=normalizeText(query);
   return /^is (.+) (?:in stock|available|limited|limited availability)$/.exec(text)?.[1]||/^do we have (.+)$/.exec(text)?.[1]||'';

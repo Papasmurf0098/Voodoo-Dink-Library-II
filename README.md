@@ -4,7 +4,7 @@
 
 ## Current release
 
-Verified revision 1107: [PR290](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/290), 2,110 tests per zone, 386 exact paths. Chrome verified named primary/independent/original/dish practice reload and exact ingredient rapid reload recovery. No physical-device/disconnect test.
+Verified revision 1112: [PR291](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/291), 2,137 tests per zone, 393 exact paths. Chrome verified named price/ABV/proof source inspection, reload and return; 33 dated whiskey qualifiers. No physical-device/disconnect test.
 
 ## Quick guide
 
@@ -137,3 +137,5 @@ Future archives: run `python scripts/archive-verified-docs.py SOURCE_REV TARGET_
 **1102**: [Guide](README_HISTORY_through-1102.md) · [Handoff](NEXT_SESSION_HISTORY_through-1102.md) · [Backlog](BACKLOG_HISTORY_through-1102.md) · [Metrics](METRICS_HISTORY_through-1102.md) · [Notes](RELEASE_NOTES_HISTORY_through-1102.md) · [Manifest](audits/docs-archive-through-1102.json).
 
 **1107**: [Guide](README_HISTORY_through-1107.md) · [Handoff](NEXT_SESSION_HISTORY_through-1107.md) · [Backlog](BACKLOG_HISTORY_through-1107.md) · [Metrics](METRICS_HISTORY_through-1107.md) · [Notes](RELEASE_NOTES_HISTORY_through-1107.md). [Manifest](audits/docs-archive-through-1107.json).
+
+**1112**: [Guide](README_HISTORY_through-1112.md) · [Handoff](NEXT_SESSION_HISTORY_through-1112.md) · [Backlog](BACKLOG_HISTORY_through-1112.md) · [Metrics](METRICS_HISTORY_through-1112.md) · [Notes](RELEASE_NOTES_HISTORY_through-1112.md). [Manifest](audits/docs-archive-through-1112.json).

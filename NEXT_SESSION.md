@@ -2,7 +2,7 @@
 
 Verified commit anchors; [archive index](README.md).
 
-## Verified revision 1107 (archives from 813)
+## Verified revision 1112 (archives from 813)
 5bd319828fd53d46ef3260225dbf658bd9587586
 a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0
 6e756cbd97764b0c09c44cf71f44eeaba70b6e84
@@ -36,6 +36,7 @@ ffd31706f645f86cc9dc8ec93da8fac041f20c93
 677df01768e7ca90c8e33ec6f03b668581bc8bf8
 a17d8939de3f2f86baf4f19217e3a79a14e74395
 5da45119699f83127e6798d5da334e5b63bcab66
+2b88e1264f0bc96de97ea83b5778941250561aa6
 
 Verified 1056: 1,993 per zone, 326 paths; [full recovery](NEXT_SESSION_HISTORY_through-1056.md).
 
@@ -69,6 +70,12 @@ Main a17d8939de3f2f86baf4f19217e3a79a14e74395; CI 2096 per zone,44 hashes; Pages
 
 Main 5da45119699f83127e6798d5da334e5b63bcab66; CI 2110/2110 each zone,44 hashes; Pages 386 exact files. Chrome named primary, independent, original glass/garnish and reviewed roast-chicken pairing inspect/reload/Back all preserve revealed name, answer and focus; global dish stays empty. Immediate nested Bellini/Black Magic source reload retains open exact ingredients field, 0.75 oz Rosemary Syrup mark and field focus.
 
+## Verified 1112 (PR291)
+
+Main 2b88e1264f0bc96de97ea83b5778941250561aa6; CI 2,137/2,137 per zone, 44 hashes. Pages 393/393 exact paths (one transient 503 retried). In Chrome, named price, explicit ABV and proof practice reveal only matched source/placement and reload/Back returns same answer/focus. Eagle Rare limited, Weller Special Reserve while supplies last, unmarked Monkey Shoulder and Pappy Flight remain distinct; comparison no stock inference. [Verification archive](NEXT_SESSION_HISTORY_through-1112.md).
+
+## Candidate 1117 — exact limited question distinguishes an unassigned marker from actual stock. Archive verified 1112.
+
 ## Candidate 1116 — marked comparisons move one evidence row after strength; exact source link.
 
 ## Candidate 1115 — exact named availability note/link focus survives reload; later deliberate focus wins.
@@ -79,25 +86,11 @@ Main 5da45119699f83127e6798d5da334e5b63bcab66; CI 2110/2110 each zone,44 hashes;
 
 Exact named availability questions show dated menu evidence, source and Back; no stock claims.
 
-## Candidate 1112 — exact venue whiskey listing qualifiers.
+## Published 1108–1112
 
-Rechecked Palm Beach Gardens–linked menu HTML on Dec 27. 25 precisely mapped dagger rows and eight named Pappy’s Stash bottles receive concise dated menu-only limited/while-supplies-last qualifiers in cards, existing service brief and comparison; seven ambiguous mappings withheld. No live stock, release, price or promotion inference. Catalog unchanged; [source ledger](audits/whiskey-menu-availability-2026-12-27.json). Five 1107 docs archived.
+Candidate 1112 · Candidate 1111 · Candidate 1110 · Candidate 1109 · Candidate 1108
 
-## Candidate 1111 — named explicit product-strength unit practice.
-
-ABV or proof comparison/study of two exact reviewed products offers recall only when both sources explicitly support the requested unit; no conversion, conditional or alternate-market widening. Separate unit checkpoints, dated links and exact strength inspection/reload/Back; not venue strength.
-
-## Candidate 1110 — lazy practice roster.
-
-Five study pool entry points no longer eagerly scan the whole ordinary collection when the exact named pair or prepared roster already suffices. Explicit empty roster stays empty; ordinary fallback still resolves once. Synthetic callback check: 400 named and 400 empty calls invoke zero broad reads; not a device timing benchmark.
-
-## Candidate 1109 — explicit named Study searches hide answers.
-
-Study finish / independent stage / original field / pairings / prices of two exact drinks resolves the same bounded named selection as comparison, focuses its existing study action on submit and hides answers until the user explicitly starts and reveals. Ineligible and filtered pairs never start automatically; Compare previews remain unchanged.
-
-## Candidate 1108 — named shared regular price practice.
-
-Two exact listed drinks, one uniquely comparable printed placement only; preserve all filters and separate broad/program price rounds. Shared placement and unit qualification, exact rates and dated source; inspect same source, reload and return to the identical card. No mixed unit, fuzzy, absent or multi-shared inference.
+[Exact 1112 recovery archive](NEXT_SESSION_HISTORY_through-1112.md); [menu source ledger](audits/whiskey-menu-availability-2026-12-27.json). 33 exact dated qualifiers, seven unresolved. Named price, ABV/proof study, no unit conversions, hidden answers, lazy roster.
 
 ## Published 1103–1107
 

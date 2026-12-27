@@ -79,3 +79,5 @@ Exact historical snapshots: [Through 499](BACKLOG_HISTORY_through-499.md) · [Th
 [Verified 1102 archive](BACKLOG_HISTORY_through-1102.md).
 
 [Verified 1107 archive](BACKLOG_HISTORY_through-1107.md).
+
+[Verified 1112 archive](BACKLOG_HISTORY_through-1112.md).

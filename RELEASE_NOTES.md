@@ -40,6 +40,10 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1107:** 2,110 tests per zone,386 exact public paths; all named inspection reloads and rapid original field fix verified in Chrome. [PR290](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/290).
 
+**Verified 1112:** 2,137 tests per zone; 393 exact public paths. Named price, ABV and proof practice, 33 dated whiskey qualifiers, and source/reload/return verified. [PR291](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/291) · [Exact archive](RELEASE_NOTES_HISTORY_through-1112.md).
+
+**Candidate 1117:** Unassigned exact limited-availability question states evidence gap, not stock.
+
 **Candidate 1116:** Material menu qualifier and link appear sooner.
 
 **Candidate 1115:** Restore named availability source focus.
@@ -48,15 +52,7 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Candidate 1113:** Exact named availability questions show dated menu evidence; one tap opens source, Back restores answer. No fuzzy/historical or stock inference.
 
-**Candidate 1112:** Existing service and comparison evidence now distinguishes 25 dated limited-menu listings and eight section-qualified Pappy’s Stash bottles from unmarked products; no in-stock inference. Seven uncertain rows remain unassigned.
-
-**Candidate 1111:** Named ABV or proof study uses only two explicitly supported product-reference values for the requested unit, never a venue pour.
-
-**Candidate 1110:** Named practice avoids redundant ordinary catalog traversal during eligibility, inspection and recovery.
-
-**Candidate 1109:** Type Study for a supported two-drink stage, recipe field, dish pairing or shared price to focus the existing practice action without previewing its answer.
-
-**Candidate 1108:** Practice two exact published prices for one shared regular menu placement, with printed unit qualification and direct source inspection.
+**1108–1112:** [Exact archived candidate notes](RELEASE_NOTES_HISTORY_through-1112.md).
 
 **Published candidates 1103–1107:** [exact release record](RELEASE_NOTES_HISTORY_through-1107.md).
 
