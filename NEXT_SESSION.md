@@ -14,6 +14,10 @@ Earlier verified 924, 916 and 906 full evidence is preserved in the exact [929 r
 
 ## Resume the current batch
 
+## Candidate 941 — bounded natural beverage program questions
+
+Same fixed question prefix now resolves explicit recorded beverage-program aliases via one canonical group lookup for chart, related roster and group recall. Exact direct legacy HH aliases unchanged, but wrapped bare HH/menu/generic prices require explicit beverage wording; food/timing/current availability and unrecognized phrases not inferred. “What are the Happy Hour drinks?” opens same six-row chart; named eight-profile roster → exact original question return and group study pause preserve source scope. RED2→GREEN2, related11/11 both. No data or actual current-service change.
+
 ## Candidate 940 — bounded natural questions for exact published food scopes
 
 Accept a small explicit prefix (what is/are, how much is/are, show [me], prices of/for) followed only by an exact existing food-program alias. Example “How much are the Happy Hour oysters?” opens the same four-dish source; typed words, route and drink filters remain unchanged. Reject bare HH/ordinary dishes, beverage-only, combined, allergy and today questions, no fuzzy/default inference or present-day price claim. RED2→GREEN2, related12/12 each zone. No data changes.

@@ -10,6 +10,8 @@
 
 **Verified revision 934 ([PR259](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/259)):** CI both zones 1,663/1,663; Pages all3, 183/183 exact files. Actual 320×568 root32 food shortcuts, scoped return, natural alias, and Raw Oysters 0→3 pairing recovery verified.
 
+**Candidate 941:** Bounded exact beverage-program questions open the same published chart, named roster and group recall; ambiguous bare Happy Hour questions remain unclassified.
+
 **Candidate 940:** Exact food-special source lookup accepts bounded ordinary question wording such as “How much are the Happy Hour oysters?” while retaining the original query and ordinary drink results.
 
 **Candidate 939:** Counted source actions explicitly name menu dishes, not drink pairings; accessible names clarify the retained dish and unchanged filters.

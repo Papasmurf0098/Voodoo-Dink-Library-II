@@ -106,13 +106,18 @@ const HAPPY_HOUR_BEVERAGE_ROWS=Object.freeze(HAPPY_HOUR_RATE_REFERENCE.rows.filt
 // Only programs with an exact existing drink-section roster get a related
 // browse action. Group price wording alone never invents eligibility.
 export function relatedDrinkProgramSection(query){
-  const text=normalizeText(query),group=Object.hasOwn(DAILY_DRINK_QUERY_GROUPS,text)?DAILY_DRINK_QUERY_GROUPS[text]:'';
+  const group=drinkProgramStudyScope(query);
   return group==='happy-hour'?'happy-hour':group==='monday'?'bourbon-bash-monday':'';
 }
 export const DRINK_PROGRAM_STUDY_SCOPES=Object.freeze(['all','monday','tuesday','brunch','flights','bucket','happy-hour']);
 export function drinkProgramStudyScope(query){
   const text=normalizeText(query);
-  return Object.hasOwn(DAILY_DRINK_QUERY_GROUPS,text)?DAILY_DRINK_QUERY_GROUPS[text]:'';
+  if(Object.hasOwn(DAILY_DRINK_QUERY_GROUPS,text))return DAILY_DRINK_QUERY_GROUPS[text];
+  const subject=exactProgramQuestionSubject(text);
+  // Preserve direct legacy aliases, but questions about bare Happy Hour,
+  // its menu or generic prices need explicit beverage wording.
+  if(['happy hour','happy hour menu','happy hour prices'].includes(subject))return '';
+  return Object.hasOwn(DAILY_DRINK_QUERY_GROUPS,subject)?DAILY_DRINK_QUERY_GROUPS[subject]:'';
 }
 export function getDrinkProgramStudyCards(query){
   const group=drinkProgramStudyScope(query);
@@ -121,7 +126,7 @@ export function getDrinkProgramStudyCards(query){
   })):[];
 }
 export function getDailyDrinkSpecialRows(query){
-  const text=normalizeText(query),group=Object.hasOwn(DAILY_DRINK_QUERY_GROUPS,text)?DAILY_DRINK_QUERY_GROUPS[text]:'';
+  const group=drinkProgramStudyScope(query);
   const r=DAILY_DRINK_GROUP_RATES,monday=[r.bourbons,r.oldFashioneds,r.blackMagic];
   return group==='all'?[...monday,r.hurricanes,r.brunch,r.flights]:
     group==='monday'?monday:group==='tuesday'?[r.hurricanes]:group==='brunch'?[r.brunch]:
