@@ -1,10 +1,40 @@
 # Voodoo Drink Library II · verified recovery handoff
 
-## Resume immediately — verified revision 885 (after exact archive through 813)
+## Resume immediately — verified revision 892 (after exact archive through 813)
+
+Verified live revision 892 through [PR253](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/253), actual main `74648f2e957564e4d0cf2676cce1e560bb8be59f`, tree `ce7148f0a153753c434d5952fd0ff37b01e2a4e2`, tested head `801a0f92f6bcc3090443fc557d49f94c41842aba`, exact tested merge `8c0cd7fc792046743a339c7342d26dcbbb013c60`. [CI52062323746](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52062323746) NY22 and UTC24 each 1,560/1,560, zero skipped, 44 release hashes. [Pages52063381805](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52063381805) all three jobs successful, 135/135 exact public files. Actual cloud desktop fixture opened cached revision 885 twice; no revision892 layout or physical device verification claimed. Prior main885 post-merge CI successful. Main892 post-merge Validate52063382897 pending when observed. User notified 05:35 UTC.
 
 Verified live revision 885 through [PR252](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/252), actual main `3cc62e508d4992c88216a3974b515f0013d90277`, tree `82a4145bca4ba465e2a9220748a3522cdcc9130c`, tested head `bd08c0d883be27439e5e4526fd328bd240f22935`, exact tested merge `d692a06229c8d9dd46e96e58e0ec32ae9776dacf`. [CI52060890641](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52060890641) NY22 and UTC24 each 1,547/1,547, zero skipped, 44 release hashes. [Pages52061808269](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52061808269) all three jobs successful, 135/135 exact public files. Actual desktop browser responsive fixture revision885, viewport320×568, root32px, compact `$7-7` 14 profiles (13 Beer + RTD), Herradura Blanco recorded40/80 vs exact producer label46%, no inferred alternate proof, zero measured overflow/short effective targets with Saved 0. No physical iPhone, VoiceOver or offline claim. Main post-merge Validate52061809830 running when checked. User notified 05:21 UTC.
 
 Verified live revision 869 through [PR249](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/249), actual main `d60142c4da12f8b84ee3c791f253d1aeb0503993`, tree `824d5ce93ac2d203b2cca71d1502ab31ade39d56`, tested head `e78d5f812732d25c56ebc332934e7d5ce0d292e8`, exact tested merge `9efaa43f1f1aab5591bf18b0ba884216818f0bdf`. [CI52056265494](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52056265494) NY22/UTC24 each1,514 pass0 skipped0,44 hashes. [Pages52057092208](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52057092208) all3 successful,135/135 exact public paths. Actual desktop fixture CSS320×568 root32px, initial cached862 resolved on close/reopen: revision869, between $7 and $7 14 profiles/Stella regular $7 each; reversed range zero and counted Clear price only recovers359, source hidden; Gumbo Lunch small $11.99 in range with full $21.99 large retained; second-dish $15.99 range six choices including raw oysters Lunch half dozen (1); comparison $13.99 range seven choices, direct dated source link and zero measured overflow/effective short targets. Saved0 after closing. Earlier 862 cloud browser stalled; 869 opened normally, cause not established. No physical iPhone, VoiceOver or installed-offline verification. Local UTC full run finished 1,508 pass, one file-level failure in app-reference-additive-recovery without individual assertion; exact isolated UTC rerun54/54, no repro. Both exact GitHub CI jobs passed1,514; no claim local full pass.
+
+## Candidate 899 — isolate ordering references from unrelated special rates
+
+Kids Menu and official allergen guide views now suppress the unrelated Happy Hour chart and ordinary dish-search instructions even if a Happy Hour local scope is retained. Returning to Raw Oysters restores exact special information and selected dish; no scope or price mutation. RED1→GREEN1; broad20/20 in UTC and NY.
+
+## Candidate 898 — official allergen guide source links only
+
+Official location-linked Menu PDF links reopened 2026-12-27: Lunch/Dinner printed valid 2026-08-25; Brunch printed valid 2025-04-04, older source explicitly distinguished. A direct ordering shortcut or exact allergen-guide query opens links only, with shared prep and kitchen/manager current-version caveat. No matrix transcription, inferred allergen filters, dietary or item-safety assurance. Connection required. Source-only panel not eligible for practice or pairing. RED2→GREEN2; broad10/10 and final2/2 each zone.
+
+## Candidate 897 — optional ordering answer beside a genuine drink result
+
+Explicit menu queries with a real drink match (Wine + brunch toast gives Laurent-Perrier) now show a separate contextual ordering reference shortcut, preserving the matching drink, filter and URL. Empty-result action remains exact, pending/ordinary/price queries hide the alternate. RED2→GREEN2; affected10/10 each zone.
+
+## Candidate 896 — stable ordering practice identity and one source metadata
+
+Standalone practice card IDs now name the exact reference (not row indexes) and both displayed links/checked dates and practice read the same source metadata. Brunch service window in same metadata. No legacy migration needed: 893 practice was unreleased. RED2→GREEN2; affected10/10 each zone.
+
+## Candidate 895 — practical Brunch side shorthand and dated window
+
+Explicit Brunch scope supports toast, waffle, potatoes and other word prefixes for exact standalone items; bare ambiguous Any service queries remain ordinary. Exact currency queries separate. Published Saturday–Sunday open–3 PM Brunch service window is stated without confirming current service. Initial broad10/11 each showed Wine actually matches a legitimate drink (Laurent-Perrier); now RTD zero-match fixture and real Wine no diversion, repaired3/3 each zone.
+
+## Candidate 894 — direct exact Kids Menu answer matching
+
+Named kids queries display the matching printed choices first (or named group first), while preserving all 13 options and ordering rule. Multiple chicken choices remain separate. Unknown item explicitly says no exact listed choice, no adult/filter inference. Childrens prefix boundary and optional menu prefix handled; prototype-key alias guard. RED2→GREEN2; final8/8 each zone.
+
+## Candidate 893 — source-scoped ordering practice
+
+Existing recorded dish-detail study now offers four Kids Menu cards (rule and three groups) and five standalone Brunch side price cards only in explicit ordering scopes. One canonical source reference feeds both display and practice, never dish pairing IDs. Exact private independent checkpoints/fingerprints, hidden answers and action shortcuts during study, no regular Brunch study replacement. RED2→GREEN2; broad33/33 each zone, final repaired focus/hidden12/12 each.
 
 ## Candidate 892 testing recovery
 

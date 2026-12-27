@@ -1081,14 +1081,53 @@ export function matchingRegularDishPriceRates(dish,query,service=''){
     return matchedParts.length?[{...rate,matchedParts}]:[];
   });
 }
+// Official location-linked ordering reference, independent of dish IDs.
+// Source links only. Do not interpret or normalize the PDF allergen matrix.
+export const ALLERGEN_GUIDE_LINKS=Object.freeze([
+  Object.freeze({label:'Lunch / Dinner allergen guide',url:'https://voodoobayou.com/wp-content/uploads/2026/08/Voodoo-Bayou-Allergy-Menu-Voodoo-Bayou-LUNCH_DINNER.pdf',printedDate:'2026-08-25'}),
+  Object.freeze({label:'Brunch allergen guide',url:'https://voodoobayou.com/wp-content/uploads/2025/04/Allergy-Menu-Voodoo-Bayou-BRUNCH.pdf',printedDate:'2025-04-04'})
+]);
+export const KIDS_MENU_REFERENCE=Object.freeze({
+  age:'Kids 12 & Under',rule:'Choice of one side and soft drink',
+  groups:Object.freeze([
+    Object.freeze({id:'entrees',label:'Entrées',items:Object.freeze(['Grilled Cheese','Fried Chicken strips','Mac & Cheese','Pasta with Butter','Peanut Butter & Grape Jelly','Grilled Chicken Breast'])}),
+    Object.freeze({id:'sides',label:'Sides',items:Object.freeze(['Cajun waffle fries','Celery & Carrots','Side Salad','Sliced Apples','Seasonal Veggies'])}),
+    Object.freeze({id:'desserts',label:'Desserts',items:Object.freeze(['Beignet','Ice Cream Scoop'])})
+  ]),
+  sourceUrl:'https://voodoobayou.com/menu/',checkedAt:'2026-12-27'
+});
+// Explicit Kids Menu navigation only. Match printed option names by word
+// prefix, never ingredients, prices, allergies, or an adult counterpart.
+export function kidsMenuQueryMatch(query){
+  const normalized=normalizeText(query);
+  if(!/^(?:kids?|children|childrens)(?: |$)/.test(normalized))return null;
+  const term=normalized.replace(/^(?:kids?|childrens?)(?: |$)/,'').replace(/^menu(?: |$)/,'');
+  if(!term||['menu','options','menu options'].includes(term))return {specific:false,items:[],groupIds:[]};
+  const aliases={entree:'entrees',entrees:'entrees',main:'entrees',mains:'entrees',side:'sides',sides:'sides',dessert:'desserts',desserts:'desserts'};
+  const alias=Object.hasOwn(aliases,term)?aliases[term]:null;
+  if(alias)return {specific:true,items:[],groupIds:[alias]};
+  const words=term.split(' ');
+  const groups=KIDS_MENU_REFERENCE.groups.map(group=>({id:group.id,items:group.items.filter(item=>words.every(word=>normalizeText(item).split(' ').some(token=>token.startsWith(word))))})).filter(group=>group.items.length);
+  return {specific:true,items:groups.flatMap(group=>group.items),groupIds:groups.map(group=>group.id)};
+}
+export function getMenuOrderingStudyCards(kind){
+  if(kind==='kids')return [
+    {id:'ordering:kids:rule',name:'Kids Menu · age and included choices',answer:[KIDS_MENU_REFERENCE.age,KIDS_MENU_REFERENCE.rule]},
+    ...KIDS_MENU_REFERENCE.groups.map(group=>({id:'ordering:kids:'+group.id,name:'Kids Menu · '+group.label,answer:[...group.items]}))
+  ].map(row=>({...row,sourceUrl:KIDS_MENU_REFERENCE.sourceUrl,checkedAt:KIDS_MENU_REFERENCE.checkedAt,kind:'kids'}));
+  if(kind==='brunch')return BRUNCH_STANDALONE_ORDERING.map(row=>({id:'ordering:brunch:'+row.id,name:row.name,answer:[row.rate],sourceUrl:BRUNCH_ORDERING_REFERENCE.sourceUrl,checkedAt:BRUNCH_ORDERING_REFERENCE.checkedAt,kind:'brunch'}));
+  return [];
+}
+
 // Standalone ordering prices printed in Brunch · Odds N’ Ends. These are
 // intentionally not dish pairing records or prices for included substitutions.
+export const BRUNCH_ORDERING_REFERENCE=Object.freeze({sourceUrl:'https://voodoobayou.com/menu/',checkedAt:'2026-12-27',serviceWindow:'Saturday–Sunday, open–3 PM'});
 const BRUNCH_STANDALONE_ORDERING=Object.freeze([
-  Object.freeze({name:'Cheddar Waffle',rate:'$10'}),
-  Object.freeze({name:'Multi-grain Toast',rate:'$6'}),
-  Object.freeze({name:'Bacon',rate:'$8'}),
-  Object.freeze({name:'Sausage',rate:'$9'}),
-  Object.freeze({name:'Breakfast Potatoes',rate:'$9'}),
+  Object.freeze({id:'cheddar-waffle',name:'Cheddar Waffle',rate:'$10'}),
+  Object.freeze({id:'multi-grain-toast',name:'Multi-grain Toast',rate:'$6'}),
+  Object.freeze({id:'bacon',name:'Bacon',rate:'$8'}),
+  Object.freeze({id:'sausage',name:'Sausage',rate:'$9'}),
+  Object.freeze({id:'breakfast-potatoes',name:'Breakfast Potatoes',rate:'$9'}),
 ]);
 export function searchBrunchStandaloneOrdering(query='',service=''){
   if(service&&service!=='Brunch')return [];
@@ -1098,7 +1137,13 @@ export function searchBrunchStandaloneOrdering(query='',service=''){
   if((service==='Brunch'&&!normalized)||['brunch sides','brunch side','odds n ends','odds and ends','brunch odds n ends','brunch odds and ends'].includes(normalized))return [...BRUNCH_STANDALONE_ORDERING];
   const term=explicit?normalized.slice(7):normalized;
   if(!explicit&&service!=='Brunch'&&!['cheddar waffle','multi grain toast','multigrain toast','breakfast potatoes'].includes(term))return [];
-  return BRUNCH_STANDALONE_ORDERING.filter(row=>normalizeText(row.name)===term||(row.name==='Multi-grain Toast'&&term==='multigrain toast'));
+  const tokens=term.split(' ').filter(Boolean);
+  if(!tokens.length)return [];
+  return BRUNCH_STANDALONE_ORDERING.filter(row=>{
+    const aliases=[normalizeText(row.name),...(row.name==='Multi-grain Toast'?['multigrain toast']:[])];
+    if(!explicit&&service!=='Brunch')return aliases.includes(term);
+    return aliases.some(alias=>tokens.every(token=>alias.split(' ').some(word=>word.startsWith(token))));
+  });
 }
 
 export function searchDishLookup(dishes,query='',service=''){

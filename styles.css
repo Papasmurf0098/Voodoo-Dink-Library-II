@@ -1260,3 +1260,6 @@ body { background-color: var(--obsidian); }
 
 .table-primary-price-context { border-top: 1px solid var(--line); padding-top: 6px; margin-top: 8px; min-width: 0; overflow-wrap: anywhere; }
 .table-primary-price-context h4 { font-size: .875rem; margin: 4px 0; color: var(--gold); }
+
+.dish-kids-match-note, .kids-menu-match { color: var(--gold); overflow-wrap: anywhere; }
+.dish-kids-match-note { font-weight: 700; margin: 6px 0; }
