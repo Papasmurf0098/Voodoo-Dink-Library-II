@@ -24,6 +24,8 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1066:** 2,011 tests per zone; 338 paths, exact original source landing and reciprocal recorded/original navigation verified. [PR282](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/282).
 
+**Candidate 1081:** Compact two-note named comparison preview with emphasized names and unchanged source scope/full notes.
+
 **Candidate 1080:** Direct named tasting comparison lands on the actual palate rows with each name and source scope, not a screen of introduction.
 
 **Candidate 1079:** Missing menu on same-entry named comparison preserves the exact stored selected-dish reasons, not unrelated pairings.
