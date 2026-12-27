@@ -12,12 +12,7 @@ Earlier: [916 snapshot](METRICS_HISTORY_through-916.md).
 | Original training | 25 sheets, 237 exact lines. |
 | Current supplemental samples | 301; breakdown in exact archive. |
 | Verified 1076–1107 | 2,031→2,110 tests/zone; 350→386 exact paths. Individual checkpoints archived. |
-| Candidate 1114/1115 | 25/8/33 roster; QA archived. |
-| Candidate 1113 | Five synthetic cases; QA archived. |
-| Verified1112 | 2,137 tests/zone,393 paths; retry archived. |
-| Verified1117 | 2,153 tests/zone,399 paths; retry archived. |
-| Verified1122 | 2,167 tests/zone,399 paths; QA archived. |
-| Verified1127 | 2,189 tests/zone,405 paths; QA archived. |
+| Verified 1112–1127 | 2,137→2,189 tests/zone; 393→405 paths. Source roster and QA archived. |
 | Verified1146 | 2,258/zone,424 paths; seven visible/hit-tested; QA archived. |
 | Verified1138 | 2,232/zone,417 exact paths; QA archived. |
 | Verified1133 | 2,212/zone,411 paths; QA archived. |

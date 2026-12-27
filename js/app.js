@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1170;
+const APP_REVISION = 1171;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -10103,7 +10103,15 @@ function menuItemNameIntent(query){
   // In an explicit named pairing, the unknown subject can be a dish. Keep
   // exact drink identities and current drink filters fixed; choose a listed
   // food identity before showing any evidence or editorial suggestion.
-  const named=drinkDishQuestionSubject(query),pair=normalizeText(query).startsWith('study ')?null:exactNamedDishPairingComparison(query,true);
+  const named=drinkDishQuestionSubject(query),pair=normalizeText(query).startsWith('study ')?null:exactNamedDishPairingComparison(query,true),partial=namedDrinkDishQuestionIntent(query);
+  // If neither name is exact, the dish must be chosen first. Offer only
+  // listed dishes which would still allow an exact drink choice in the
+  // current public selection. No pairing answer appears at either step.
+  if(!named&&partial&&!exactListedDishName(partial.dishWords)&&!possibleListedDishName(partial.drinkWords)){
+    const question=name=>'Does '+partial.drinkWords+' pair with '+name+'?';
+    return {words:partial.dishWords,foodOnly:true,label:'Choose the exact dish first · then choose the exact drink for “'+partial.drinkWords+'”; no pairing yet.',
+      eligibleFood:dish=>availabilityNameChoices(question(dish.name)).length>0,question};
+  }
   if(named&&!exactListedDishName(named.words)&&filterCatalog([named.entry],{...state,query:''}).length===1)return {
     words:named.words,foodOnly:true,label:'Choose an exact dish · '+named.entry.name+' · editorial pairing; missing suggestion is an evidence gap.',
     question:name=>'Does '+named.entry.name+' pair with '+name+'?'
@@ -10140,7 +10148,9 @@ function menuPriceNameChoices(query=state.query){
   if(!words||words.length<3||words.length>80||dishProgramNames.has(words)||exactListedDishName(words)||exactListedDrinkName(words)||
      state.entries.some(entry=>[entry.family,entry.category].some(value=>normalizeText(value)===words)))return [];
   const hasName=entry=>[entry.name,...(entry.aliases||[])].some(name=>(' '+normalizeText(name)+' ').includes(' '+words+' '));
-  const food=state.food.filter(dish=>dish.status==='listed'&&hasName(dish)&&exactListedDishName(normalizeText(dish.name))?.id===dish.id&&!exactListedDrinkName(normalizeText(dish.name)));
+  const namedFood=state.food.filter(dish=>dish.status==='listed'&&hasName(dish)&&exactListedDishName(normalizeText(dish.name))?.id===dish.id&&!exactListedDrinkName(normalizeText(dish.name)));
+  if(!namedFood.length||namedFood.length>8)return [];
+  const food=intent.eligibleFood?namedFood.filter(intent.eligibleFood):namedFood;
   if(!food.length)return [];
   const drink=intent.foodOnly?[]:state.entries.filter(entry=>!entry.duplicateOf&&entry.menu?.status==='listed'&&hasName(entry)&&exactListedDrinkName(normalizeText(entry.name))?.id===entry.id&&!exactListedDishName(normalizeText(entry.name))&&(!intent.eligible||intent.eligible(entry)));
   if(food.length+drink.length>8)return [];

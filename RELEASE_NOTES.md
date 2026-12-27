@@ -56,6 +56,8 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1158:** 2,291 tests per zone; 442 exact paths; proof scope and mixed choices visible at doubled text. [PR299](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/299).
 
+**Candidate 1171:** A short dish and drink name can resolve in two explicit steps; no pairing guessed.
+
 **Candidate 1170:** Resolve two short drink names for one exact dish without ranking suggestions.
 
 **Candidate 1169:** Identify exact drinks or menu dishes from short names without guessing the domain.
