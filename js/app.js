@@ -39,7 +39,7 @@ import {
   getCategories,
   getRelated,
   relatedReasons,
-  normalizeText, resolveExactListedDrink, parseMenuAvailabilityQuery,
+  normalizeText, resolveExactListedDrink, resolveExactAvailabilityDrink, parseMenuAvailabilityQuery,
   sortCatalog,
 } from './catalog.js';
 import {
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1117;
+const APP_REVISION = 1122;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -66,7 +66,8 @@ const DRINK_QUESTION_SUBTOPICS=Object.freeze([
   ['Strength & origin',['How strong is Monkey Shoulder?','What proof is Monkey Shoulder?',"Which has higher ABV: Monkey Shoulder or Maker's Mark?","Which has higher proof: Monkey Shoulder or Maker's Mark?",'Where is Monkey Shoulder from?']],
   ['Prices',['Price of Bourbon Peach Tea','Which is cheaper: Bellini or Aperol Spritz?']],
   ['Compare drinks',["What's the difference between Monkey Shoulder and The Glenlivet 12 Year?",'Compare tasting notes for Monkey Shoulder and Black Magic Lemonade','Compare original training builds for The Big Lebowski and Turbo Lover Espresso Martini','Compare independent finish of Monkey Shoulder and The Glenlivet 12 Year',"How do Monkey Shoulder and Maker's Mark pair with Brick Oven Roasted Chicken?"]],
-  ['Menu availability',['Is Eagle Rare 10 Year limited?','Is W.L. Weller Special Reserve in stock?','Which whiskeys have limited availability?','Menu while supplies last']]
+  ['Menu availability',['Is Eagle Rare 10 Year limited?','Is W.L. Weller Special Reserve in stock?','Which whiskeys have limited availability?','Menu while supplies last']],
+  ['Two-drink study',['Study finish of Monkey Shoulder and The Glenlivet 12 Year','Study original glass and garnish for The Big Lebowski and Turbo Lover Espresso Martini',"Study pairings for Monkey Shoulder and Maker's Mark with Brick Oven Roasted Chicken",'Study prices of Bellini and Aperol Spritz','Study proof of Bernheim Original Wheat Whiskey and Mellow Corn']]
 ]);
 const SEARCH_QUESTION_GROUPS=Object.freeze([
   {label:'Menu and dishes',questions:["What are today's specials?","What's in Crabcake Benedict?",'How much is Gumbo Ya Ya?','Is shrimp listed in Gumbo Ya Ya?']},
@@ -82,7 +83,7 @@ function searchQuestionExamplesMarkup(questions){
 function searchQuestionGroupContent(group,index){
   if(index!==2)return searchQuestionExamplesMarkup(group.questions);
   return '<nav class="search-question-topic-nav search-question-subtopic-nav" aria-label="Jump to drink question type">'+DRINK_QUESTION_SUBTOPICS.map(([label],i)=>`<button type="button" class="text-button" data-action="search-question-subtopic" data-subtopic="${i}" aria-controls="searchQuestionSubtopic${i}Title">${escapeHtml(label)}</button>`).join('')+'</nav>'+
-    DRINK_QUESTION_SUBTOPICS.map(([label,questions],i)=>`<section class="search-question-subtopic" aria-labelledby="searchQuestionSubtopic${i}Title"><h4 id="searchQuestionSubtopic${i}Title" tabindex="-1">${escapeHtml(label)}</h4>${searchQuestionExamplesMarkup(questions)}</section>`).join('');
+    DRINK_QUESTION_SUBTOPICS.map(([label,questions],i)=>`<section class="search-question-subtopic" aria-labelledby="searchQuestionSubtopic${i}Title"><h4 id="searchQuestionSubtopic${i}Title" tabindex="-1">${escapeHtml(label)}</h4>${label==='Two-drink study'?'<p>Choose a supported tasting stage, original field, reviewed dish, one shared regular price placement, or explicitly sourced ABV / proof. Start the two-card round only when ready; answers stay hidden until Reveal.</p>':''}${searchQuestionExamplesMarkup(questions)}</section>`).join('');
 }
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
@@ -804,7 +805,7 @@ function renderShell() {
           <details id="searchQuestionHelp" class="search-question-help" hidden>
             <summary class="text-button">Search question examples</summary>
             <nav class="search-question-topic-nav" aria-label="Jump to question examples">${SEARCH_QUESTION_GROUPS.map((group,index)=>`<button type="button" class="text-button" data-action="search-question-group" data-group="${index}" aria-controls="searchQuestionGroup${index}Title">${escapeHtml(group.label)}</button>`).join('')}</nav>
-            <p>Examples use exact names and keep filters. Component checks show recorded wording, not allergen verification. For two named drinks, replace Compare with Study for supported stages, fields or pairings; use Study prices of X and Y for one shared regular placement, or Study ABV / proof of X and Y for explicitly sourced numbers. Study wording hides answers until Reveal.</p>
+            <p>Examples use exact names and keep filters. Component checks show recorded wording, not allergen verification. Two-drink Study examples prepare exact recall without starting practice or revealing answers.</p>
             ${SEARCH_QUESTION_GROUPS.map((group,index)=>`<section class="search-question-group" aria-label="${escapeAttribute(group.label)}"><h3 id="searchQuestionGroup${index}Title" tabindex="-1">${escapeHtml(group.label)}</h3>${searchQuestionGroupContent(group,index)}</section>`).join('')}
             <button type="button" class="text-button search-question-close" data-action="search-question-close">Close examples ↑</button>
           </details>
@@ -1521,7 +1522,7 @@ function handleClick(event) {
     checkpointCollectionPosition();cancelSearch();const originRoute=location.pathname+location.search;
     Object.assign(state,clearedDrinkScope(state,multiRecovery.keys));state.visible=PAGE_STEP;state.scrollY=0;
     const targetRoute=routeUrl(location.pathname,state);syncUrl({push:true,depth:0,drinkMultiRecoveryReturn:{originRoute,targetRoute,keys:multiRecovery.keys}});
-    renderAll();const answer=document.querySelector('#drinkQuestionJump');if(!answer.hidden&&!answer.disabled){answer.focus({preventScroll:true});answer.scrollIntoView?.({block:'start',behavior:'instant'});}else focusSearchResults();return;
+    renderAll();focusRecoveredDrinkQuestion();return;
   }
   if(action==='return-exact-drink-multi'){
     const marker=availableDrinkMultiRecoveryReturn(),button=document.querySelector('#drinkQuestionMultiReturn');
@@ -1535,8 +1536,7 @@ function handleClick(event) {
     Object.assign(state,clearedDrinkScope(state,keys));state.visible=PAGE_STEP;state.scrollY=0;
     const targetRoute=routeUrl(location.pathname,state);
     syncUrl({push:true,depth:0,drinkMultiRecoveryReturn:{originRoute,targetRoute,keys}});renderAll();
-    const answer=document.querySelector('#drinkQuestionJump');
-    if(!answer.hidden&&!answer.disabled){answer.focus({preventScroll:true});answer.scrollIntoView?.({block:'start',behavior:'instant'});}else focusSearchResults();
+    focusRecoveredDrinkQuestion();
     return;
   }
   if(action==='open-word-alternative'){
@@ -3200,12 +3200,21 @@ function renderActiveFilters() {
 
 // Explicit submission can land on a source-only answer or a counted section
 // action. Typing and ordinary result navigation retain the existing focus.
-function focusSubmittedSearch(){
+function focusNamedStudyAction(){
   const practice=namedPracticeMode(exactNamedDrinkComparison(state.query));
   const practiceButton=practice&&availableStudySelections[practice]?.count===2?document.querySelector('[data-action="'+STUDY_CONTROLS[practice][0]+'"]'):null;
   if(practiceButton&&!practiceButton.hidden&&!practiceButton.disabled&&!studyRound&&!state.selectedId){
-    practiceButton.focus({preventScroll:true});practiceButton.scrollIntoView?.({block:'start',behavior:'instant'});return;
+    practiceButton.focus({preventScroll:true});practiceButton.scrollIntoView?.({block:'start',behavior:'instant'});return true;
   }
+  return false;
+}
+function focusRecoveredDrinkQuestion(){
+  if(focusNamedStudyAction())return;
+  const answer=document.querySelector('#drinkQuestionJump');
+  if(!answer.hidden&&!answer.disabled){answer.focus({preventScroll:true});answer.scrollIntoView?.({block:'start',behavior:'instant'});}else focusSearchResults();
+}
+function focusSubmittedSearch(){
+  if(focusNamedStudyAction())return;
   const chart=document.querySelector('#dailyDrinkReference'),jump=document.querySelector('#menuSectionQueryJump'),food=document.querySelector('#foodProgramQueryJump'),day=document.querySelector('#venueDayQueryJump'),pair=document.querySelector('#pairingQuestionJump'),recipe=document.querySelector('#drinkQuestionJump'),recovery=document.querySelector('#drinkQuestionFilterRecovery'),multi=document.querySelector('#drinkQuestionMultiRecovery'),style=document.querySelector('#styleQuestionJump'),ingredient=document.querySelector('#ingredientQuestionJump'),tasting=document.querySelector('#tastingQuestionJump');
   if(renderedCardIds?.length===0){
     const target=!chart.hidden?document.querySelector('#dailyDrinkReferenceTitle'):!day.hidden&&!day.disabled?day:!jump.hidden&&!jump.disabled?jump:!recipe.hidden&&!recipe.disabled?recipe:!pair.hidden&&!pair.disabled?pair:!food.hidden&&!food.disabled?food:!recovery.hidden&&!recovery.disabled?recovery:!multi.hidden&&!multi.disabled?multi:!style.hidden&&!style.disabled?style:!ingredient.hidden&&!ingredient.disabled?ingredient:!tasting.hidden&&!tasting.disabled?tasting:null;
@@ -3499,7 +3508,7 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
   priceNote.hidden=!exactPrice||Boolean(studyRound);
   const availabilityNote=document.querySelector('#drinkAvailabilityLookupScope');
   const availabilitySource=exactAvailability?getWhiskeyMenuAvailabilityQualifier(results[0]||state.entries.find(entry=>{const row=getWhiskeyMenuAvailabilityQualifier(entry);return row&&(exactAvailability==='all'||row.kind===exactAvailability); })):null;
-  const availabilityMarkup=exactAvailability?`${results.length} ${results.length===1?'profile':'profiles'} with ${exactAvailability==='limited'?'dated limited availability markers':exactAvailability==='supplies-last'?'dated while-supplies-last section wording':'dated limited or while-supplies-last menu wording'} in this selection. Menu evidence, not current stock; missing markers do not establish availability.${availabilitySource?` Checked ${escapeHtml(availabilitySource.checkedAt)}. <a href="${escapeAttribute(availabilitySource.sourceUrl)}" target="_blank" rel="noopener noreferrer">Menu source ↗</a>`:''}`:'';
+  const availabilityMarkup=exactAvailability?`${results.length} ${results.length===1?'profile':'profiles'} with ${exactAvailability==='limited'?'dated limited availability markers':exactAvailability==='supplies-last'?'dated while-supplies-last section wording':'dated limited or while-supplies-last menu wording'} in this selection. Menu evidence, not current stock; missing markers do not establish availability.${availabilitySource?` Checked ${escapeHtml(availabilitySource.checkedAt)}.${availabilitySourceLink(availabilitySource.sourceUrl,availabilitySource.checkedAt,'menu availability roster')}`:''}`:'';
   if(availabilityNote.innerHTML!==availabilityMarkup){if(availabilityNote.contains(document.activeElement))elements.resultCount.focus({preventScroll:true});availabilityNote.innerHTML=availabilityMarkup;}
   availabilityNote.hidden=!exactAvailability||Boolean(studyRound)||Boolean(searchTimer)||searchComposing;
   const regularPriceScan=renderRegularPriceScan(results,visible);
@@ -6800,7 +6809,7 @@ function menuAvailabilityFocusToken(target){
   const snapshot=history.state?.voodoo,id=state.selectedId;
   if(!id||!snapshot?.profileKey||snapshot.selectedId!==id||snapshot.depth!==1||returnId!==id||
      returnOrigin?.kind!=='drink-question'||returnOrigin.mode!=='availability'||state.scope!=='all'||state.trainingOnly||state.ingredientsOnly||state.tastingOnly||state.pendingDish)return '';
-  const entry=exactListedDrinkName(namedAvailabilityQuestionSubject(state.query));
+  const entry=resolveExactAvailabilityDrink(state.entries,namedAvailabilityQuestionSubject(state.query));
   if(entry?.id!==id||!filterCatalog([entry],{...state,query:''}).length)return '';
   const note=elements.profilePanel.querySelector('#profileMenuAvailability');
   if(!note)return '';
@@ -8792,24 +8801,34 @@ function comparisonMenuAvailability(entry){
   return entry.menu?.status==='listed'?(entry.menu.seasonal?'Seasonal listing checked '+(entry.menu.checkedAt||'unknown date')+'; current availability not confirmed.':'Menu listed; actual venue availability not confirmed.'):'Historical reference; not found on retrieved menu.';
 }
 function exactAvailabilityQuestionLabel(entry){
+  if(entry.menu?.status==='not-found')return ['Not found on retrieved menu',entry.name,entry.menu.checkedAt?'checked '+entry.menu.checkedAt:'check date not recorded','not confirmed discontinuation; actual stock or service not confirmed'].join(' · ');
   const qualifier=getWhiskeyMenuAvailabilityQualifier(entry);
   const label=qualifier?(qualifier.kind==='limited'?'Menu lists limited availability':'Menu lists Pappy’s Stash while supplies last'):entry.menu?.seasonal?'Seasonal menu listing':'Menu listed';
   const checked=qualifier?.checkedAt||entry.menu?.checkedAt;
   if(!qualifier&&explicitLimitedAvailabilityQuestion(state.query))return ['No exact limited-availability marker recorded',entry.name,(entry.menu?.seasonal?'Seasonal menu listing':'Menu listing')+(checked?' checked '+checked:' · check date not recorded'),'actual stock or service not confirmed'].join(' · ');
   return [label,entry.name,checked?'checked '+checked:'check date not recorded','actual stock or service not confirmed'].join(' · ');
 }
+function exactMenuQualifierLabel(qualifier){
+  return qualifier?'Menu listed · '+(qualifier.kind==='limited'?'limited':'while supplies last'):'';
+}
+function availabilitySourceLink(source,date,kind){
+  const href=safeUrl(source);if(!href)return '';
+  const label='Read '+kind+(date?' checked '+date:' · check date not recorded')+' (opens in a new tab)';
+  return ` <a class="training-source-link" href="${escapeAttribute(href)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttribute(label)}">Menu source ↗</a>`;
+}
 function whiskeyAvailabilityMarkup(entry){
   const qualifier=getWhiskeyMenuAvailabilityQualifier(entry);
   if(!qualifier)return '';
   const phrase=qualifier.kind==='limited'?'The menu lists this as limited availability; check stock before offering.':'Listed in Pappy’s Stash while supplies last; check stock before offering.';
-  return `<small id="profileMenuAvailability" tabindex="-1" data-menu-availability-qualifier="${escapeAttribute(qualifier.kind)}">${escapeHtml(phrase)} Menu checked ${escapeHtml(qualifier.checkedAt)}. <a class="training-source-link" href="${escapeAttribute(qualifier.sourceUrl)}" target="_blank" rel="noopener noreferrer">Menu source ↗</a></small>`;
+  return `<small id="profileMenuAvailability" tabindex="-1" data-menu-availability-qualifier="${escapeAttribute(qualifier.kind)}">${escapeHtml(phrase)} Menu checked ${escapeHtml(qualifier.checkedAt)}.${availabilitySourceLink(qualifier.sourceUrl,qualifier.checkedAt,'menu availability source')}</small>`;
 }
 function profileMenuAvailabilityMarkup(entry,seasonal){
   const marked=whiskeyAvailabilityMarkup(entry);if(marked)return marked;
-  if(exactListedDrinkName(namedAvailabilityQuestionSubject(state.query))?.id===entry.id){
+  if(resolveExactAvailabilityDrink(state.entries,namedAvailabilityQuestionSubject(state.query))?.id===entry.id){
     const source=safeUrl(entry.menu?.sourceUrl),date=entry.menu?.checkedAt;
+    if(entry.menu?.status==='not-found')return `<small id="profileMenuAvailability" tabindex="-1">Not found on retrieved menu${date?' · checked '+escapeHtml(date):' · check date not recorded'}. Historical reference; not confirmed discontinuation. Confirm current stock or service.${availabilitySourceLink(source,date,'menu reference')}</small>`;
     const gap=explicitLimitedAvailabilityQuestion(state.query);
-    return `<small id="profileMenuAvailability" tabindex="-1">${gap?'No exact limited-availability marker recorded for this profile. ':''}${seasonal?'Seasonal menu listing':gap?'Menu listing':'Menu listed'}${date?' · checked '+escapeHtml(date):' · check date not recorded'}. Confirm current stock and service; not a stock guarantee.${source?` <a class="training-source-link" href="${escapeAttribute(source)}" target="_blank" rel="noopener noreferrer">Menu source ↗</a>`:''}</small>`;
+    return `<small id="profileMenuAvailability" tabindex="-1">${gap?'No exact limited-availability marker recorded for this profile. ':''}${seasonal?'Seasonal menu listing':gap?'Menu listing':'Menu listed'}${date?' · checked '+escapeHtml(date):' · check date not recorded'}. Confirm current stock and service; not a stock guarantee.${availabilitySourceLink(source,date,'menu listing')}</small>`;
   }
   return `<small>${seasonal?'Seasonal listing checked '+escapeHtml(entry.menu.checkedAt||'unknown date')+'. Confirm current availability.':entry.menu?.status==='listed'?'Menu listing is not a stock guarantee.':'Not found on retrieved menu; not a confirmed discontinuation.'}</small>`;
 }
@@ -8830,7 +8849,7 @@ function quickReadMarkup(entry) {
   const additionalTasting=getIndependentTastingReference(entry);
   const palateLookup=!studyRound&&palateExplorationOptions(entry).length>0;
   const seasonal = entry.menu?.status === 'listed' && entry.menu?.seasonal;
-  const menuLabel = seasonal ? 'Seasonal menu listing' : entry.menu?.status === 'listed' ? 'Menu listed' : 'Historical reference';
+  const menuLabel = exactMenuQualifierLabel(getWhiskeyMenuAvailabilityQualifier(entry))||(seasonal ? 'Seasonal menu listing' : entry.menu?.status === 'listed' ? 'Menu listed' : 'Historical reference');
   return `
     <section class="quick-read service-brief" id="profileService" tabindex="-1" aria-labelledby="serviceBriefTitle">
       <div class="service-brief-heading">
@@ -8927,7 +8946,7 @@ function cardTags(entry) {
   if (entry.menu?.status === 'not-found') tags.push('Not on retrieved menu');
   else {
     const qualifier=getWhiskeyMenuAvailabilityQualifier(entry);
-    tags.push(qualifier?'Menu listed · '+(qualifier.kind==='limited'?'limited':'while supplies last'):entry.menu?.seasonal?'Seasonal listing':'Menu listed');
+    tags.push(exactMenuQualifierLabel(qualifier)||(entry.menu?.seasonal?'Seasonal listing':'Menu listed'));
   }
   if (entry.research?.confidence === 'Low') tags.push('Confirm expression');
   else if (['Cocktail', 'Mocktail'].includes(entry.family)) tags.push('Recipe reference');
@@ -9155,7 +9174,7 @@ function exactDrinkQuestion(){
   const producer=/^who makes (.+)$/.exec(text)?.[1]||'';
   const identity=/^what (?:is|kind of drink is) (.+)$/.exec(text)?.[1]||'';
   const name=build||taste?.[1]||taste?.[2]||strength||price||availability||detail||origin||producer||identity;
-  const entry=exactListedDrinkName(name);
+  const entry=availability?resolveExactAvailabilityDrink(state.entries,name):exactListedDrinkName(name);
   if(!entry)return null;
   const mode=build?'training':taste?'tasting':strength?'strength':price?'price':availability?'availability':detail?'recorded':origin?'origin':producer?'producer':'identity';
   if(mode==='origin'&&!entry.origin?.display||mode==='producer'&&!entry.producer)return null;
@@ -9195,7 +9214,7 @@ function classifyDrinkQuestion(){
   const ids=new Set(filterCatalog(entries,scope).map(row=>row.id));
   const excluded=entries.filter(entry=>!ids.has(entry.id));
   if(!excluded.length)return {target:answer,excluded,recovery:null,multiRecovery:null};
-  return {target:null,excluded,...exactDrinkRecoveries(entries,scope)};
+  return {target:null,excluded,practice:answer.practice===true,...exactDrinkRecoveries(entries,scope)};
 }
 function validDrinkMultiRecoveryReturn(marker,targetRoute,{allowPending=false}={}){
   if(!marker||marker.targetRoute!==targetRoute||typeof marker.originRoute!=='string'||marker.originRoute.length>4000||
@@ -9626,15 +9645,16 @@ function renderIngredientQuestion(){
   }
 }
 function renderDrinkQuestion(){
-  const button=document.querySelector('#drinkQuestionJump'),notice=document.querySelector('#drinkQuestionFilterNotice'),clear=document.querySelector('#drinkQuestionFilterRecovery'),multi=document.querySelector('#drinkQuestionMultiRecovery'),back=document.querySelector('#drinkQuestionMultiReturn'),{target,excluded,recovery,multiRecovery}=classifyDrinkQuestion(),marker=availableDrinkMultiRecoveryReturn();
+  const button=document.querySelector('#drinkQuestionJump'),notice=document.querySelector('#drinkQuestionFilterNotice'),clear=document.querySelector('#drinkQuestionFilterRecovery'),multi=document.querySelector('#drinkQuestionMultiRecovery'),back=document.querySelector('#drinkQuestionMultiReturn'),{target,excluded,recovery,multiRecovery,practice}=classifyDrinkQuestion(),marker=availableDrinkMultiRecoveryReturn();
   if(!multiRecovery&&multi===document.activeElement||!marker&&back===document.activeElement)elements.resultCount.focus({preventScroll:true});
   multi.hidden=!multiRecovery;multi.disabled=!multiRecovery;multi.dataset.filters=multiRecovery?.keys.join('|')||'';multi.dataset.route=multiRecovery?routeUrl(location.pathname,state):'';
-  const multiLabel=multiRecovery?'Clear '+multiRecovery.label+' only · show exact answer':'';
+  const recoveryAction=practice?'show study options':'show exact answer';
+  const multiLabel=multiRecovery?'Clear '+multiRecovery.label+' only · '+recoveryAction:'';
   if(multi.textContent!==multiLabel)multi.textContent=multiLabel;
   back.hidden=!marker;back.disabled=!marker;
   if(!recovery&&clear===document.activeElement)elements.resultCount.focus({preventScroll:true});
   clear.hidden=!recovery;clear.disabled=!recovery;clear.dataset.filter=recovery?.key||'';clear.dataset.route=recovery?routeUrl(location.pathname,state):'';
-  const recoveryLabel=recovery?'Clear '+recovery.label+' only · show exact answer':'';
+  const recoveryLabel=recovery?'Clear '+recovery.label+' only · '+recoveryAction:'';
   if(clear.textContent!==recoveryLabel)clear.textContent=recoveryLabel;
   const message=excluded.length?excluded.map(entry=>entry.name).join(' and ')+' '+(excluded.length===1?'is':'are')+' outside your current drink filters. '+(multiRecovery?'Use the two-filter shortcut below or Refine.':'Remove a filter or use Refine to open the exact answer.')+' Your selection has not changed.':'';
   if(notice.textContent!==message)notice.textContent=message;notice.hidden=!message;

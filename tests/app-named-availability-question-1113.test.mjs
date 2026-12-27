@@ -14,8 +14,8 @@ test('exact availability questions provide dated menu qualifications without ass
    u.click('.profile-back');await until(()=>u.win.document.activeElement===u.$(jump));assert.equal(u.win.location.href,route);
   }}finally{u.close();}
 });
-test('unmatched, historical, fuzzy or negated requests never assert availability; exact results preserve filters',async()=>{
- const u=await mount();try{for(const q of ['Is Eagle Rare available?','Is Plymouth Gin available?','Is Eagle Rare 10 Year not available?','Are all whiskey bottles in stock?','Is unknown whiskey limited?'])assert.equal(submit(u,q).hidden,true,q);}finally{u.close();}
+test('unmatched, fuzzy or negated requests never assert availability; exact results preserve filters',async()=>{
+ const u=await mount();try{for(const q of ['Is Eagle Rare available?','Is Eagle Rare 10 Year not available?','Are all whiskey bottles in stock?','Is unknown whiskey limited?'])assert.equal(submit(u,q).hidden,true,q);}finally{u.close();}
  const v=await mount('?family=Wine');try{const b=submit(v,'Is Eagle Rare 10 Year available?');assert.equal(b.hidden,true);assert.match(v.$('#drinkQuestionFilterNotice').textContent,/outside your current drink filters/i);assert.equal(new URL(v.win.location.href).searchParams.get('family'),'Wine');v.click('#drinkQuestionFilterRecovery');assert.equal(v.$(jump).dataset.drink,'eagle-rare-10-year');}finally{v.close();}
 });
 test('new example is discoverable in existing guide and does not auto-open profile',async()=>{

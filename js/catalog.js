@@ -2137,23 +2137,31 @@ function tokenize(value = '') {
 }
 
 // Exact source lookup shares one index per immutable loaded catalog. Keep
-// duplicate and historical rows out, and mark collisions explicitly instead
-// of choosing the first matching expression. Menu display wording is not
-// an additional exact alias.
-const exactListedDrinkIndexes=new WeakMap();
+// duplicate rows out and mark collisions explicitly instead of choosing
+// the first match. The ordinary listed index excludes historical rows; the
+// availability index is separate. Menu display wording is not an alias.
+const exactListedDrinkIndexes=new WeakMap(),exactAvailabilityDrinkIndexes=new WeakMap();
 export function resolveExactListedDrink(entries,normalizedName){
+  return resolveExactMenuDrinkIdentity(entries,normalizedName,exactListedDrinkIndexes,false);
+}
+// Availability alone can answer a uniquely identified historical record;
+// an alias collision across current and historical is still unresolved.
+export function resolveExactAvailabilityDrink(entries,normalizedName){
+  return resolveExactMenuDrinkIdentity(entries,normalizedName,exactAvailabilityDrinkIndexes,true);
+}
+function resolveExactMenuDrinkIdentity(entries,normalizedName,indexes,includeHistorical){
   if(!normalizedName)return null;
-  let index=exactListedDrinkIndexes.get(entries);
+  let index=indexes.get(entries);
   if(!index){
     index=new Map();
     for(const entry of entries){
-      if(entry.duplicateOf||entry.menu?.status!=='listed')continue;
+      if(entry.duplicateOf||!(entry.menu?.status==='listed'||includeHistorical&&entry.menu?.status==='not-found'))continue;
       for(const name of new Set([entry.name,...(entry.aliases||[])].map(normalizeText).filter(Boolean))){
         if(!index.has(name))index.set(name,entry);
         else index.set(name,null);
       }
     }
-    exactListedDrinkIndexes.set(entries,index);
+    indexes.set(entries,index);
   }
   return index.get(normalizedName)||null;
 }
