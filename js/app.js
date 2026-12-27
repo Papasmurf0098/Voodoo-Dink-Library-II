@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1112;
+const APP_REVISION = 1113;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -65,7 +65,8 @@ const DRINK_QUESTION_SUBTOPICS=Object.freeze([
   ['Tasting notes',['Which bourbons have vanilla on the palate?','Which bourbons have vanilla and caramel on the palate?','Which whiskeys have pine in additional palate notes?','What does Meiomi Pinot Noir taste like?']],
   ['Strength & origin',['How strong is Monkey Shoulder?','What proof is Monkey Shoulder?',"Which has higher ABV: Monkey Shoulder or Maker's Mark?","Which has higher proof: Monkey Shoulder or Maker's Mark?",'Where is Monkey Shoulder from?']],
   ['Prices',['Price of Bourbon Peach Tea','Which is cheaper: Bellini or Aperol Spritz?']],
-  ['Compare drinks',["What's the difference between Monkey Shoulder and The Glenlivet 12 Year?",'Compare tasting notes for Monkey Shoulder and Black Magic Lemonade','Compare original training builds for The Big Lebowski and Turbo Lover Espresso Martini','Compare independent finish of Monkey Shoulder and The Glenlivet 12 Year',"How do Monkey Shoulder and Maker's Mark pair with Brick Oven Roasted Chicken?"]]
+  ['Compare drinks',["What's the difference between Monkey Shoulder and The Glenlivet 12 Year?",'Compare tasting notes for Monkey Shoulder and Black Magic Lemonade','Compare original training builds for The Big Lebowski and Turbo Lover Espresso Martini','Compare independent finish of Monkey Shoulder and The Glenlivet 12 Year',"How do Monkey Shoulder and Maker's Mark pair with Brick Oven Roasted Chicken?"]],
+  ['Menu availability',['Is Eagle Rare 10 Year limited?','Is W.L. Weller Special Reserve in stock?']]
 ]);
 const SEARCH_QUESTION_GROUPS=Object.freeze([
   {label:'Menu and dishes',questions:["What are today's specials?","What's in Crabcake Benedict?",'How much is Gumbo Ya Ya?','Is shrimp listed in Gumbo Ya Ya?']},
@@ -6170,7 +6171,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
   const strengthCompareTarget=!fromHistory&&drinkQuestion==='compare'&&['abv-compare','proof-compare'].includes(drinkQuestionUnit)
     ?elements.profilePanel.querySelector('#compareStrengthHeading'):null;
   const strengthQuestionTarget=!fromHistory&&drinkQuestion==='strength'?(elements.profilePanel.querySelector('#profileServiceStrength')||elements.profilePanel.querySelector('#profileOverview')):null;
-  const factQuestionSelector={identity:'#profileOverview',origin:'#profileOriginFact',producer:'#profileProducerFact'}[drinkQuestion];
+  const factQuestionSelector={identity:'#profileOverview',origin:'#profileOriginFact',producer:'#profileProducerFact',availability:'#profileMenuAvailability'}[drinkQuestion];
   const factQuestionTarget=!fromHistory&&factQuestionSelector?elements.profilePanel.querySelector(factQuestionSelector):null;
   const studyInspection=!fromHistory&&studyRound?.revealed&&studyRound.cards[studyRound.index]?.id===id;
   const namedPriceStudyTarget=studyInspection&&studyRound.mode==='price'&&namedPriceStudyPair()?elements.profilePanel.querySelector('#profilePriceLookup'):null;
@@ -8756,11 +8757,25 @@ function comparisonMenuAvailability(entry){
   if(qualifier)return 'Menu lists '+(qualifier.kind==='limited'?'limited availability':'the Pappy’s Stash item while supplies last')+' · checked '+qualifier.checkedAt+'; actual venue availability not confirmed.';
   return entry.menu?.status==='listed'?(entry.menu.seasonal?'Seasonal listing checked '+(entry.menu.checkedAt||'unknown date')+'; current availability not confirmed.':'Menu listed; actual venue availability not confirmed.'):'Historical reference; not found on retrieved menu.';
 }
+function exactAvailabilityQuestionLabel(entry){
+  const qualifier=getWhiskeyMenuAvailabilityQualifier(entry);
+  const label=qualifier?(qualifier.kind==='limited'?'Menu lists limited availability':'Menu lists Pappy’s Stash while supplies last'):entry.menu?.seasonal?'Seasonal menu listing':'Menu listed';
+  const checked=qualifier?.checkedAt||entry.menu?.checkedAt;
+  return [label,entry.name,checked?'checked '+checked:'check date not recorded','actual stock or service not confirmed'].join(' · ');
+}
 function whiskeyAvailabilityMarkup(entry){
   const qualifier=getWhiskeyMenuAvailabilityQualifier(entry);
   if(!qualifier)return '';
   const phrase=qualifier.kind==='limited'?'The menu lists this as limited availability; check stock before offering.':'Listed in Pappy’s Stash while supplies last; check stock before offering.';
-  return `<small data-menu-availability-qualifier="${escapeAttribute(qualifier.kind)}">${escapeHtml(phrase)} Menu checked ${escapeHtml(qualifier.checkedAt)}. <a class="training-source-link" href="${escapeAttribute(qualifier.sourceUrl)}" target="_blank" rel="noopener noreferrer">Menu source ↗</a></small>`;
+  return `<small id="profileMenuAvailability" tabindex="-1" data-menu-availability-qualifier="${escapeAttribute(qualifier.kind)}">${escapeHtml(phrase)} Menu checked ${escapeHtml(qualifier.checkedAt)}. <a class="training-source-link" href="${escapeAttribute(qualifier.sourceUrl)}" target="_blank" rel="noopener noreferrer">Menu source ↗</a></small>`;
+}
+function profileMenuAvailabilityMarkup(entry,seasonal){
+  const marked=whiskeyAvailabilityMarkup(entry);if(marked)return marked;
+  if(exactListedDrinkName(namedAvailabilityQuestionSubject(state.query))?.id===entry.id){
+    const source=safeUrl(entry.menu?.sourceUrl),date=entry.menu?.checkedAt;
+    return `<small id="profileMenuAvailability" tabindex="-1">${seasonal?'Seasonal menu listing':'Menu listed'}${date?' · checked '+escapeHtml(date):' · check date not recorded'}. Confirm current stock and service; not a stock guarantee.${source?` <a class="training-source-link" href="${escapeAttribute(source)}" target="_blank" rel="noopener noreferrer">Menu source ↗</a>`:''}</small>`;
+  }
+  return `<small>${seasonal?'Seasonal listing checked '+escapeHtml(entry.menu.checkedAt||'unknown date')+'. Confirm current availability.':entry.menu?.status==='listed'?'Menu listing is not a stock guarantee.':'Not found on retrieved menu; not a confirmed discontinuation.'}</small>`;
 }
 function serviceStrengthMarkup(entry){
   if(!entry.strength?.note)return '';
@@ -8791,7 +8806,7 @@ function quickReadMarkup(entry) {
         ${summary.notes.length ? `<div class="service-taste"><h3>${escapeHtml(summary.label)}</h3><p>${escapeHtml(summary.text)}</p>${palateLookup?`<button type="button" class="text-button service-palate-search" data-profile-section="profilePalateSearch" aria-controls="profilePalateSearch">Find drinks by a palate note ↓</button>`:''}${additionalTasting?`<button type="button" class="text-button service-tasting-reference" data-profile-section="profileIndependentTasting" aria-controls="profileIndependentTasting">Additional tasting reference ↓</button>`:''}</div>` : ''}
         ${pairingBrief}
         <div class="service-confirm${contrast ? ' service-confirm--contrast' : ''}"><h3>Confirm before describing</h3>${contrast ? recipeContrastMarkup(contrast) : `<p>${escapeHtml(entry.research?.ambiguityStatus || 'Reference only; venue pour not inspected.')}</p>`}
-        ${whiskeyAvailabilityMarkup(entry)||`<small>${seasonal ? 'Seasonal listing checked ' + escapeHtml(entry.menu.checkedAt || 'unknown date') + '. Confirm current availability.' : entry.menu?.status === 'listed' ? 'Menu listing is not a stock guarantee.' : 'Not found on retrieved menu; not a confirmed discontinuation.'}</small>`}${recipeVersionMarkup(entry)}${recordedStrengthConflict(entry)?'<small>Check the served package or keg before stating ABV.</small>':''}${labelCheckMarkup(entry)}${hasMaterialServiceEvidence(entry)?'<button type="button" class="text-button service-evidence-jump" data-action="service-evidence-jump" aria-controls="profileSources" aria-expanded="false">See verification details ↓</button>':''}</div>
+        ${profileMenuAvailabilityMarkup(entry,seasonal)}${recipeVersionMarkup(entry)}${recordedStrengthConflict(entry)?'<small>Check the served package or keg before stating ABV.</small>':''}${labelCheckMarkup(entry)}${hasMaterialServiceEvidence(entry)?'<button type="button" class="text-button service-evidence-jump" data-action="service-evidence-jump" aria-controls="profileSources" aria-expanded="false">See verification details ↓</button>':''}</div>
         ${serviceStrengthMarkup(entry)}
       </div>
       ${beverageMenuSectionMarkup(entry)}
@@ -8964,6 +8979,10 @@ function pairingQuestionIntent(query){
   return words?{words,family:'',category:''}:null;
 }
 function pairingQuestionSubject(query){return pairingQuestionIntent(query)?.words||'';}
+function namedAvailabilityQuestionSubject(query){
+  const text=normalizeText(query);
+  return /^is (.+) (?:in stock|available|limited|limited availability)$/.exec(text)?.[1]||/^do we have (.+)$/.exec(text)?.[1]||'';
+}
 function namedPriceQuestionSubject(query){
   return /^(?:how much is|(?:(?:what is|whats) the )?price of) (.+)$/.exec(normalizeText(query))?.[1]||/^(?:what does|how much does) (.+) cost$/.exec(normalizeText(query))?.[1]||'';
 }
@@ -9091,15 +9110,15 @@ function exactDrinkQuestion(){
   const taste=/^(?:what does (.+) taste like|tasting notes for (.+))$/.exec(normalizeText(state.query));
   const proof=/^(?:what proof is|(?:(?:what is|whats) the )?proof of) (.+)$/.exec(normalizeText(state.query))?.[1]||'';
   const strength=proof||/^(?:how strong is|(?:(?:what is|whats) the )?abv of) (.+)$/.exec(normalizeText(state.query))?.[1]||'';
-  const price=namedPriceQuestionSubject(state.query);
+  const price=namedPriceQuestionSubject(state.query),availability=namedAvailabilityQuestionSubject(state.query);
   const detail=dishDetailQuestionSubject(state.query),text=normalizeText(state.query);
   const origin=/^where is (.+) from$/.exec(text)?.[1]||'';
   const producer=/^who makes (.+)$/.exec(text)?.[1]||'';
   const identity=/^what (?:is|kind of drink is) (.+)$/.exec(text)?.[1]||'';
-  const name=build||taste?.[1]||taste?.[2]||strength||price||detail||origin||producer||identity;
+  const name=build||taste?.[1]||taste?.[2]||strength||price||availability||detail||origin||producer||identity;
   const entry=exactListedDrinkName(name);
   if(!entry)return null;
-  const mode=build?'training':taste?'tasting':strength?'strength':price?'price':detail?'recorded':origin?'origin':producer?'producer':'identity';
+  const mode=build?'training':taste?'tasting':strength?'strength':price?'price':availability?'availability':detail?'recorded':origin?'origin':producer?'producer':'identity';
   if(mode==='origin'&&!entry.origin?.display||mode==='producer'&&!entry.producer)return null;
   if(mode==='training'?!getBuildSheet(entry)?.text?.ingredients?.length:mode==='tasting'?!tastingSummary(entry).notes.length:mode==='strength'?!formatStrength(entry.strength)&&!entry.strength?.note:mode==='recorded'?!entry.ingredients?.length:false)return null;
   return {entry,mode,...(proof?{unit:'proof'}:{})};
@@ -9591,8 +9610,8 @@ function renderDrinkQuestion(){
     const facts={identity:'Recorded identity',origin:'Recorded origin',producer:'Recorded producer'};
     const comparison=target.mode==='compare'?(target.unit==='pairing-compare'?exactDishPairingComparisonAnswer(target.entry,target.second,target.dish):target.unit==='ingredient-compare'?exactRecordedIngredientComparisonAnswer(target.entry,target.second):target.unit==='component-compare'?exactComponentComparisonAnswer(target.entry,target.second,target.componentWords):isOriginalComparison(target.unit)?exactBuildComparisonAnswer(target.entry,target.second,originalCompareField(target.unit)):target.unit==='tasting-compare'?exactTastingComparisonAnswer(target.entry,target.second):primaryCompareStage(target.unit)?exactTastingStageComparisonAnswer(target.entry,target.second,primaryCompareStage(target.unit)):independentCompareStage(target.unit)?exactIndependentComparisonAnswer(target.entry,target.second,independentCompareStage(target.unit)):target.unit==='price-compare'?exactPriceComparisonAnswer(target.entry,target.second,target.direction):['abv-compare','proof-compare'].includes(target.unit)?exactNumericComparisonAnswer(target.entry,target.second,target.unit,target.direction):null):null;
     const component=target.componentWords&&target.mode!=='compare'?exactDrinkComponentQuestionAnswer(target.entry,target.componentWords):null;
-    const label=component?component.label:target.mode==='price'?exactPriceQuestionLabel(target.entry):target.mode==='strength'?exactStrengthQuestionLabel(target.entry,target.unit):target.mode==='tasting'?exactTastingQuestionLabel(target.entry):target.mode==='recorded'?exactIngredientQuestionLabel(target.entry):Object.hasOwn(facts,target.mode)?facts[target.mode]+' · '+target.entry.name+' · read profile reference':target.mode==='pairing-check'?exactPairingCheckLabel(target):target.mode==='compare'?(comparison?.label||'Compare '+target.entry.name+' and '+target.second.name+' · keep drink filters'):'Original training build · '+target.entry.name+' · confirm current recipe';
-    const compact=Boolean(target.componentWords)||Boolean(primaryCompareStage(target.unit)||independentCompareStage(target.unit)||originalCompareField(target.unit))||['abv-compare','proof-compare','price-compare','tasting-compare','build-compare','ingredient-compare','pairing-compare'].includes(target.unit)||['price','strength','tasting','recorded','pairing-check'].includes(target.mode);
+    const label=component?component.label:target.mode==='price'?exactPriceQuestionLabel(target.entry):target.mode==='availability'?exactAvailabilityQuestionLabel(target.entry):target.mode==='strength'?exactStrengthQuestionLabel(target.entry,target.unit):target.mode==='tasting'?exactTastingQuestionLabel(target.entry):target.mode==='recorded'?exactIngredientQuestionLabel(target.entry):Object.hasOwn(facts,target.mode)?facts[target.mode]+' · '+target.entry.name+' · read profile reference':target.mode==='pairing-check'?exactPairingCheckLabel(target):target.mode==='compare'?(comparison?.label||'Compare '+target.entry.name+' and '+target.second.name+' · keep drink filters'):'Original training build · '+target.entry.name+' · confirm current recipe';
+    const compact=Boolean(target.componentWords)||Boolean(primaryCompareStage(target.unit)||independentCompareStage(target.unit)||originalCompareField(target.unit))||['abv-compare','proof-compare','price-compare','tasting-compare','build-compare','ingredient-compare','pairing-compare'].includes(target.unit)||['price','strength','tasting','recorded','pairing-check','availability'].includes(target.mode);
     const rates=target.mode==='price'?getPublishedRegularDrinkPriceRates(target.entry,state.menuSection):[];
     const values=target.unit==='price-compare'?[target.entry,target.second].flatMap(item=>{const rates=getPublishedRegularDrinkPriceRates(item,state.menuSection);return rates.length===1?[rates[0].rate]:[]}):target.unit==='proof-compare'?[target.entry,target.second].filter(item=>strengthScopeLabel(item.strength)==='Reference ABV'&&Number.isFinite(item.strength?.proof)).map(item=>item.strength.proof+' proof'):target.unit==='abv-compare'?[target.entry,target.second].filter(item=>strengthScopeLabel(item.strength)==='Reference ABV'&&Number.isFinite(item.strength?.abv)).map(item=>formatStrength(item.strength)):rates.length===1?[rates[0].rate]:target.mode==='strength'&&strengthScopeLabel(target.entry.strength)==='Reference ABV'&&Number.isFinite(target.entry.strength?.abv)?[formatStrength(target.entry.strength),...(target.unit==='proof'&&Number.isFinite(target.entry.strength.proof)?[target.entry.strength.proof+' proof']:[])]:[];
     renderDirectAnswer(button,label,compact,comparison?.values||values,component?.outcomes||comparison?.outcome||'');
