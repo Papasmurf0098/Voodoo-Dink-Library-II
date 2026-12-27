@@ -28,11 +28,7 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 
 - Candidate 921: fresh source-only chart/section link reaches correct focus without an extra action; ordinary search, explicit anchor, restore kept. Related15/15 each zone; no geometry claim.
 
-Verified live revision 916 via [PR256](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/256), actual main `a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0`, tree `3f3f57192def4f5af02b1594a2d7dfb5d33771c3`, tested head `8eb280167f68a57d06135f1e1058f1ff90f67e27`, exact tested merge `bf2a72633e8767b226fcd34237fad150841bc0fc`. [CI52067413394](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52067413394) NY22 and UTC24 each 1,612/1,612, zero skipped, 44 release hashes. Local exact UTC24 full 1,612/1,612 also passed. The original conditional wine assertion passed in full CI unchanged. [Pages52068640183](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52068640183) all three jobs successful; verified all 141 published paths byte-for-byte.
-
-Actual 916 desktop browser 06:27 UTC: cached906 update ready, closed our temporary tab and reopened exact916. At CSS320×568/root32px, six Happy Hour category rows, single bar-only window, eight named cocktail shortcut, six group recall cards. Reveal showed Draft beers $5 and source/scope; both chart and revealed answer measured zero overflow/effective short targets. Ending practice restored chart, Saved0. Self-criticism found group cards incorrectly displayed an enabled Inspect full profile button with no canonical drink to open; next candidate922 fixes it. No physical iPhone, VoiceOver or installed-disconnect claim. User informed 06:27 UTC.
-
-Follow-up actual desktop 906 fixture at 06:24 UTC: opened cached899 with update ready, closed only our temporary tab and reopened at exact906. Daily Drink Specials chart shows six exact source rows with group scope; simulated CSS320×568/root32px measured zero overflow and zero effective short targets. No physical phone, VoiceOver or installed-disconnect verification.
+Earlier exact verification for 916 and 906 is retained in [through-929 metrics archive](METRICS_HISTORY_through-929.md).
 
 - Candidate 922: one dead action removed from revealed synthetic group-rate cards, legitimate product inspection and menu source retained; function/handler validate canonical ID. Browser observation on 916 and RED test reproduce the defect; affected22/22 each zone.
 
@@ -43,3 +39,5 @@ Exact verified documentation through 916: [Through 916](METRICS_HISTORY_through-
 - Candidate 924: five exact verified916 main docs 43,204 bytes archived; active five from 58,215 to 35,533 before final record, all prior links intact. 75/75 archive, worker and layout tests each zone, no runtime performance claim.
 
 - Candidate 934 synthetic exact Raw Oysters + Wine fixture: 0 drink profiles with Happy Hour oysters words; clear-food-only action advertises and yields exactly 3 reviewed pairings, preserving selected dish and family. Not a real-world outcome.
+
+Exact verified documentation through 929: [Through 929](METRICS_HISTORY_through-929.md). [Manifest](audits/docs-archive-through-929.json).

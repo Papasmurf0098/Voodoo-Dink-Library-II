@@ -8,6 +8,8 @@
 
 **Verified revision 929 ([PR258](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/258)):** CI both zones 1,648/1,648, exact local UTC also passed; Pages all3 jobs, 183/183 exact files. Actual 320×568 root32 chart/roster and return to original words verified.
 
+**Candidate 935:** Preserve exact verified 929 main documentation and compact the active recovery memory before it reaches the fixed 50 kB limit.
+
 **Candidate 934:** After choosing a food-special dish, a zero-match beverage search can show the exact count of reviewed pairings reachable by clearing only the food words, keeping dish and all other filters.
 
 **Candidate 933:** Recognizes explicit spoken-number and food-menu wording variants; tested repeated reload with temporarily unavailable optional menu retains exact food lookup context. Actual dictation not verified.
@@ -49,3 +51,5 @@ Exact verified documentation through 916: [Through 916](RELEASE_NOTES_HISTORY_th
 - Candidate 928: exact section roster returns to the prior source chart or menu search within standalone app.
 
 - Candidate 929: exact Happy Hour and Bourbon Bash named rosters link their separate counted group-price chart; restore search retains the roster.
+
+Exact verified documentation through 929: [Through 929](RELEASE_NOTES_HISTORY_through-929.md). [Manifest](audits/docs-archive-through-929.json).
