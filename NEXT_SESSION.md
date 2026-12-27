@@ -43,6 +43,10 @@ Verified 1066: 2,011 tests per zone, 338 paths; [full recovery](NEXT_SESSION_HIS
 
 Verified 1071 · PR283 main5e701ddd013f4166679ae4147bf8a2784057725c tree8b5801c440da437645437e306e5e0eb0f4fc514f. CI52125440324 exact merge924f27ce7c82e5d959d10d8e826e3dc3b6c562be 2020/2020 each zone,44 hashes, local NY same. Pages52127360873 all3 success,344/344 paths. Chrome Gumbo wording focused/marked without selecting dish; spoken difference opens heading; separate tasting source focus; original exact pages23/13 and Bellini no original explicit. Narrow320/root32: tasting answer717.9×263, direct heading136–236, warning ends560, names569 below fold; toolbar hit true and no measured width/target issue. Candidates1080/1081 remeasure after later release. No actual phone/VoiceOver/installed disconnect. User report15:09UTC.
 
+## Candidate 1083 — named exact tasting-stage comparison.
+
+Compare aroma/palate/body/finish of two exact drinks; only chosen stage affirmative lines in brief, source qualification/missing stage explicit, full original selected stage on direct landing, other stages retained. No subjective ranking. RED1→GREEN6.
+
 ## Candidate 1082 — archive verified 1071 docs.
 
 Five exact files plus manifest and active recovery, with older details retained in immutable archives.
