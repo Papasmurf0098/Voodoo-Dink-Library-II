@@ -888,3 +888,53 @@ These source-number checks are separate from the earlier flavor review and do no
 | suntory-toki | [Suntory U.S. launch release](https://www.suntoryglobalspirits.com/news/house-suntory-whisky-announces-introduction-suntory-whisky-toki) — 43% ABV | 2016 U.S. standard 750 mL reference, not Toki Black. |
 
 All seven numbers exactly match existing catalog; no canonical data, tasting notes, pairing, venue label or source history changes. Source-matched strength roster 86→93 of 188; 95 recorded-only. Hibiki 17 remains unsupported in this batch.
+
+
+### Revision 849 — six separately identified Irish whisky strength references (checked 2026-12-27)
+
+The exact named product strengths match the existing catalog. No new nutrition, tasting, portion, venue or bottle claim. Proof is independently printed only for Redbreast 12 and 15; the other four proof values are retained catalog context.
+
+| Catalog ID | Exact named source | Scope |
+|---|---|---|
+| jameson-black-barrel | [Jameson regional /uk-ua product information](https://www.jamesonwhiskey.com/uk-ua/nutritional-information/) — 40% ABV | The separate Black Barrel heading; standard, not cask strength. |
+| jameson-caskmates-ipa-edition | [Jameson regional /uk-ua product information](https://www.jamesonwhiskey.com/uk-ua/nutritional-information/) — 40% ABV | The named IPA Edition heading; no beer claim. |
+| jameson-caskmates-stout-edition | [Jameson regional /uk-ua product information](https://www.jamesonwhiskey.com/uk-ua/nutritional-information/) — 40% ABV | The named Stout Edition heading, not IPA. |
+| redbreast-12-year | [Redbreast U.S. standard 12 year](https://www.redbreastwhiskey.com/en-us/whiskey-collections/redbreast-12-year-old/) — 40% ABV and 80 proof | Named standard 12, excludes separately listed cask strength. |
+| redbreast-15-year | [Redbreast U.S. 15 year](https://www.redbreastwhiskey.com/en-us/whiskey-collections/redbreast-15-year-old/) — 46% ABV and 92 proof | Named 15, not another age. |
+| green-spot | [Pernod Ricard Austria 2025 catalog, printed p27](https://www.pernod-ricard.com/sites/default/files/2026-01/PRA_Produktbroschuere-2025_205x290_DNA9068_v11.pdf#page=14) — 40% ABV | Standard 70 cL listed Green Spot product; no Yellow Spot or wine-cask claim. |
+
+No source added for Tullamore D.E.W. from search excerpt because direct product page retrieval failed; no Yellow Spot strength source verified this batch.
+
+
+### Revision 851 — seven exact gin strength references (checked 2026-12-27)
+
+All match the unchanged catalog numbers. Four ABV-only, three both ABV/proof explicitly documented; no venue, serving, ingredient, nutrition or tasting claim added.
+
+| Catalog ID | Exact named source | Scope |
+|---|---|---|
+| st-george-terroir-gin | [2026 St. George sell sheet p4](https://stgeorgespirits.com/uploads/tradeSupport/SGS-Family-Sell-Sheet-2026.pdf#page=4) — 45% ABV | Named Terroir, 750/200 mL, ABV-only. |
+| st-george-botanivore | [2026 St. George sell sheet p4](https://stgeorgespirits.com/uploads/tradeSupport/SGS-Family-Sell-Sheet-2026.pdf#page=4) — 45% ABV | Separate named Botanivore field; ABV-only. |
+| the-botanist-islay-dry-gin | [The Botanist U.S. 750 mL](https://www.thebotanist.com/en-us/products/the-botanist-islay-dry-gin-750ml) — 46% ABV/92 proof | Standard named product, not Distiller Strength. |
+| aviation-american-gin | [Aviation producer](https://www.aviationgin.com/) — 42% ABV/84 proof | Final bottling step and product footer; 142-proof heart cut is intermediate. |
+| sipsmith-london-dry-gin | [Sipsmith U.S. London Dry](https://sipsmith.com/us/product/london-dry-gin/) — 41.6% ABV | Standard named 750 mL field, ABV-only. |
+| monkey-47-schwarzwald-dry-gin | [Monkey 47 product table](https://monkey47.com/nutritional-information) — 47% ABV | Combined table explicitly names standard dry, not the separate Sloe entry; ABV-only. |
+| gray-whale-gin | [Gray Whale Gin product and FAQ](https://graywhalespirits.com/pages/gin) — 43% ABV/86 proof | Named gin only. |
+
+Empress 1908 lacks a retrieved exact producer numeric field; no new source inferred. Matching eligible roster 99→106 of 188, 82 recorded only; legacy checkpoint remains exact.
+
+
+### Revision 852 — seven separately retrieved named rum strengths (checked 2026-12-27)
+
+Unchanged reference numbers, five ABV-only, one proof-only, one both ABV/proof from named producer bottle photograph. No venue, serving, tasting, recipe or nutrition claim.
+
+| Catalog ID | Exact named source | Scope |
+|---|---|---|
+| appleton-estate-12-year-old-rare-casks | [Appleton U.S. 12 Rare Casks](https://www.appletonestate.com/en-us/rums/12-year-old/) — 43% ABV | Named product field, not another age. |
+| captain-morgan-original-spiced-rum | [Captain Morgan U.S. Original Spiced](https://www.captainmorgan.com/en-us/products/captain-morgan-original-spiced-rum) — 35% ABV | Named declaration, not the nearby 100 Proof recipe or Silver. |
+| diplomatico-reserva-exclusiva | [Reserva Exclusiva](https://www.rondiplomatico.com/product/reserva-exclusiva/) — 40% ABV | Named standard expression, not brand-wide range. |
+| goslings-black-seal-rum | [Producer's Black Seal bottle photograph](https://goslings.com/wp-content/uploads/2023/07/Black-Seal-Rum_v2.webp) — 40% ABV/80 proof | Visually verified named 750 mL label, not generic website footer or 151-proof version. |
+| wray-nephew-white-overproof-rum | [Campari U.S. product declaration](https://www.camparigroup.info/usa/wray-nephew/white-overproof-rum/) — 63% ABV | Exact White Overproof product; independent proof not declared. |
+| santa-teresa-1796 | [Santa Teresa 1796 product FAQ](https://www.santateresarum.com/faq/) — 40% ABV | Product-specific FAQ, not denomination minimum. |
+| the-real-mccoy-5-year-aged-rum | [Real McCoy 5 Year Aged product](https://therealmccoyrum.com/products/5-year-aged-premium-rum) — 80 proof | Named product serving-facts heading specifies proof only; recorded ABV unchanged. |
+
+Sailor Jerry named site footer reads 40% ABV whereas catalog reflects 46% U.S. reference; not enough evidence of exact venue bottle, no new matching claim. Cruzan Black Strap has only broad brand footer 21–75.5% on retrieved page, not exact product strength. No unsupported claims added. Strength source roster106→113/188;75 recorded-only.
