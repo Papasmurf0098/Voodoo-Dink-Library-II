@@ -15,6 +15,7 @@ Earlier: [916 snapshot](METRICS_HISTORY_through-916.md).
 | Verified1082 | 2,042 tests per zone,356 paths. At320×568/root32 preview717.875→577.5px, first name569→418. Reader136–567, outer0, no measured overflow/short target. |
 | Verified1087 | 2,056 tests per zone,362 paths. 320×568/root32 independent preview1033.7×263; first article758, first note1201, reader136–567. No measured overflow/short target. |
 | Verified1092 | 2,071 tests per zone,368 paths. 320×568/root32 first article758→502, note1201→827, reader136–567, preview1033.7 unchanged; no measured overflow/short target. |
+| Verified1097 | 2,083 tests per zone,374 paths. Chrome320×568/root32 independent preview1033.7→928.4px (263px wide), exact sample date/notes and full source links retained. |
 | Physical device | Desktop CSS viewport and text simulation only; physical iPhone/VoiceOver/install-disconnect unverified. |
 
 Exact 981–1005 layout, word-match and benchmark details are retained in [1018 metrics archive](METRICS_HISTORY_through-1018.md). Earlier measurements: [992 archive](METRICS_HISTORY_through-992.md). [976 snapshot](METRICS_HISTORY_through-976.md).

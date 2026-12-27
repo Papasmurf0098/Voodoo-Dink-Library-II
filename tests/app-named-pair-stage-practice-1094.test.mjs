@@ -17,3 +17,17 @@ test('named pair practice never bypasses active membership filters or includes a
  const u=await mount('?family=Wine');try{assert.equal(submit(u,finish).disabled,true);assert.match(u.$('#drinkQuestionFilterNotice').textContent,/outside your current drink filters/i);}finally{u.close();}
  const v=await mount();try{assert.equal(submit(v,'Compare finish of Monkey Shoulder and The Macallan 12 Year').disabled,true);assert.equal(submit(v,'Which has higher ABV Monkey Shoulder or The Glenlivet 12 Year').disabled,true);assert.equal(submit(v,'Compare finish of Monkey Shoulder and Glenlivet').disabled,true);}finally{v.close();}
 });
+
+test('inspection of a revealed named finish card leads with that exact recorded stage, retaining the other stages and the card',async()=>{
+ const u=await mount();try{
+  submit(u,finish).click();await until(()=>u.$('#studyQuestion'));const name=u.$('#studyQuestion').textContent;
+  u.click('[data-action="study-reveal"]');const answer=u.$('#studyAnswer').textContent;
+  u.click('[data-action="study-open-profile"]');await until(()=>u.win.document.activeElement?.id==='profileTasting');
+  const section=u.$('#profileTasting'),order=[...section.querySelectorAll('[data-primary-tasting-stage]')].map(n=>n.dataset.primaryTastingStage);
+  assert.equal(order[0],'Finish');assert.ok(order.includes('Palate'));assert.ok(order.includes('Aroma'));
+  assert.match(section.querySelector('.tasting-stage-order').textContent,/Finish first/);
+  assert.ok(section.querySelector('[data-primary-tasting-stage="Finish"]').textContent.includes(entries.find(e=>e.name===name).tasting.finish));
+  u.click('.profile-back');await until(()=>u.win.document.activeElement?.dataset.action==='study-open-profile');
+  assert.equal(u.$('#studyQuestion').textContent,name);assert.equal(u.$('#studyAnswer').textContent,answer);
+ }finally{u.close();}
+});

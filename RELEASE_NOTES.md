@@ -34,6 +34,10 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1092:** 2,071 tests per zone,368 exact paths; paired wording, spoken pairings, exact source reload and independent reading order verified. [PR287](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/287) · [1092 archive](RELEASE_NOTES_HISTORY_through-1092.md).
 
+**Verified 1097:** 2,083 tests per zone,374 exact public paths; named stage practice, original field inspection and guide jumps. [PR288](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/288).
+
+**Candidate 1103:** Revealed named tasting cards inspect the requested stage first while preserving all recorded notes.
+
 **Candidate 1102:** Exact verified1092 archive and concise historical references.
 
 **Candidate 1101:** One available original in a paired wording query opens its marked field directly.

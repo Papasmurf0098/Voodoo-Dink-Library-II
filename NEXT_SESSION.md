@@ -55,6 +55,14 @@ Verified 1087: [full recovery](NEXT_SESSION_HISTORY_through-1087.md).
 
 Verified 1092 · PR287 main677df01768e7ca90c8e33ec6f03b668581bc8bf8 tree4ab5d7b5fc2047408170f99ff6a31a0d2aa97b4a. CI52133288844 exact merge95d6dc1e0d518e0fbf2f3573da59d2b10fbb3733, 2071/2071 each zone,44 hashes; local NY same. Pages52135541854 all3 success,368 exact paths. Chrome paired exact wording, spoken pairing, exact original field reload and quick close verified. 320/root32 first independent article758→502 and note1201→827; reader136–567, toolbar hit and no measured width/target issues. Preview1033.7 unchanged;1097 candidate. [Full recovery](NEXT_SESSION_HISTORY_through-1092.md).
 
+## Verified 1097 (PR288)
+
+Main c8c4735e7451b1456055a5d0f51912e637176c75; CI 2083/2083 each zone,44 hashes; Pages 374 exact paths. Chrome named primary finish practice reload and stage isolation, original field inspect/return, five guide jumps. 320×568/root32 preview 1033.7→928.4px, exact dates/notes and cited full reference. Physical phone unverified.
+
+## Candidate 1103 — named primary card inspection.
+
+The selected primary stage leads inside the revealed card’s own inspected profile; other stages and evidence stay intact; Back restores the exact revealed card and focus.
+
 ## Candidate 1102 — immutable verified1092 archive.
 
 Five exact records, manifest and concise historical reference index.

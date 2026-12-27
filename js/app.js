@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1102;
+const APP_REVISION = 1103;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -7867,7 +7867,10 @@ function tastingMarkup(entry) {
   if (!aroma.length && !flavor.length && !entry.tasting?.body && !entry.tasting?.finish) return '';
   const context=tastingEvidenceContext(entry);
   const label=stage=>context?.kind==='context'?'Recorded '+stage.toLowerCase()+' context':stage;
-  const stage=state.tastingOnly&&!additionalTastingSelected()&&['Palate','Aroma','Body','Finish'].includes(state.tastingStage)&&tastingMatchLines(entry,'',state.tastingStage).length?state.tastingStage:'';
+  const namedStudyStage=returnOrigin?.kind==='study'&&studyRound?.mode==='tasting'&&studyRound.revealed&&
+    studyRound.cards[studyRound.index]?.id===entry.id?namedPrimaryStudyPair()?.stage:'';
+  const selectedStage=state.tastingOnly&&!additionalTastingSelected()?state.tastingStage:namedStudyStage;
+  const stage=['Palate','Aroma','Body','Finish'].includes(selectedStage)&&tastingMatchLines(entry,'',selectedStage).length?selectedStage:'';
   const noteRows={Palate:flavor.length?noteGroup(label('Palate'),flavor,'Palate'):'',Aroma:aroma.length?noteGroup(label('Aroma'),aroma,'Aroma'):''};
   const proseRows={
     Body:entry.tasting?.body?`<div data-primary-tasting-stage="Body"><small>${label('Body')}</small><p>${escapeHtml(entry.tasting.body)}</p></div>`:'',
