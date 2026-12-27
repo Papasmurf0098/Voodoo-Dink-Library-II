@@ -43,13 +43,17 @@ Earlier: [1051 archive](NEXT_SESSION_HISTORY_through-1051.md), [1046 archive](NE
 
 ## Resume the current batch
 
+## Candidate 1061 — component scope before findings.
+
+Live1056 root32 component858px, caution below fold. Lead wording-only/no allergen verification, trim repeat, full source/absence/recipe caution retained. RED1→GREEN1.
+
 ## Candidate 1060 — guard every profile source jump.
 
-Common focus/scroll helper for manual strength/recipe/pairing/compare/section jumps, including returns; outer scroll event resets shell, inner reader remains. Initial focus retries protected. RED2→GREEN2; 39 broad tests.
+Shared manual source/return focus, outer scroll guard, inner reader intact, initial retry protected. RED2→GREEN2; 39 broad tests.
 
 ## Candidate 1059 — measure fixed profile chrome.
 
-Fixture v18 measures modal/reader scroll, toolbar/close bounds and hit; vertical defect apart from horizontal overflow. Geometry only. RED1→GREEN1.
+Fixture v18 detects modal scroll/close reachability, separate from horizontal overflow; geometry only. RED1→GREEN1.
 
 ## Candidate 1058 — keep modal toolbar in viewport.
 

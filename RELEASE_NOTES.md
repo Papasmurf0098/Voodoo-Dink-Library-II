@@ -16,11 +16,13 @@
 
 **Verified 1051:** 1980 tests per zone,326 exact paths; spoken service queries and directional comparisons. [PR279](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/279).
 
-**Candidate 1060:** Preserve fixed modal shell on manual reference jumps, returns and native outer scroll.
+**Candidate 1061:** Lead component answers with wording-only/no allergen verification.
 
-**Candidate 1059:** Responsive QA flags vertical modal toolbar/close escape and hit obstruction.
+**Candidate 1060:** Protect shell on manual reference jumps/returns/scroll.
 
-**Candidate 1058:** Prevent outer modal scroll from hiding toolbar during source navigation.
+**Candidate 1059:** QA flags unreachable modal chrome.
+
+**Candidate 1058:** Prevent source navigation hiding toolbar.
 
 **Candidate 1057:** Exact archive of verified 1051.
 

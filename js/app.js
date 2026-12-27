@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1060;
+const APP_REVISION = 1061;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -8658,8 +8658,8 @@ function exactDrinkComponentQuestionAnswer(entry,words){
     return {outcome,label:outcome+' · '+(lines.length<=120?lines:matches.length+' exact lines · read full source')};
   };
   const notes=summarize(recorded,recordedMatches,'Recorded ingredient notes','No recorded ingredient list available'),original=summarize(training,trainingMatches,'Original training ingredient lines','No original training ingredient list available');
-  return {outcomes:[notes.outcome,original.outcome],label:['Recorded component reference',entry.name,notes.label,original.label,
-    recipeQuestionScope(entry),'separate references, not current recipe confirmation; missing mentions are not evidence of absence','not a complete recipe or allergen statement; confirm current recipe'].filter(Boolean).join(' · ')};
+  return {outcomes:[notes.outcome,original.outcome],label:['Recorded wording only · not allergen verification',entry.name,notes.label,original.label,
+    recipeQuestionScope(entry),'Separate references; missing mentions are not evidence of absence','not a complete recipe or allergen statement; confirm current recipe'].filter(Boolean).join(' · ')};
 }
 function exactIngredientQuestionLabel(entry){
   const prefix='Recorded ingredients · '+entry.name,scope=recipeQuestionScope(entry);
@@ -9337,7 +9337,7 @@ function exactDishDetailQuestionLabel(dish){
 function exactDishComponentQuestionAnswer(dish,words){
   const description=dish.components?.trim()||'',mentioned=exactComponentMention(description,words);
   const finding=mentioned?'mentions “'+words+'” (wording only, may be an option)':'no exact mention of “'+words+'”; not evidence of absence';
-  return {outcome:finding,label:['Recorded menu description',dish.name,finding,description&&description.length<=160?description:'read full description',dish.service,dish.checkedAt?'checked '+dish.checkedAt:'','confirm preparation; not a complete recipe or allergen statement'].filter(Boolean).join(' · ')};
+  return {outcome:finding,label:['Menu wording only · not allergen verification',dish.name,finding,description&&description.length<=160?description:'read full description',dish.service,dish.checkedAt?'checked '+dish.checkedAt:'','confirm preparation; not a complete recipe or allergen statement'].filter(Boolean).join(' · ')};
 }
 function renderFoodProgramQueryJump(){
   renderFoodProgramQueryStatus();
