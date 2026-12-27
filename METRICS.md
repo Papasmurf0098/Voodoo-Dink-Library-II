@@ -2,6 +2,7 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
+| 873 candidate | Seven exact named state authority ABV/proof sources. 157→164/187 matching,23 recorded-only. Source-guard and separate comparisons; no inference from Silver to Herradura Blanco. Initial broad tests caught five expected legacy assertions; preserved negative cases with still-unsupported Blanco, exact repaired12/12 UTC; final broad source and strength suite77/77 each zone. |
 | 872 candidate | Alternate-market source exact guard, 119 label-check profiles,187 eligible numeric recall,157 matched,30 recorded-only. RED2→GREEN2 + checklist RED→GREEN3. 145/145 affected each zone; changed checklist/worker 24/24 each. No canonical data or venue claim. |
 | 871 candidate | Five matching named references, four state control authority both fields and one dated independent ABV-only;152→157/188 matching,31 recorded-only. Exact Oban/Laphroaig compare retains two distinct sources. Synthetic historic and additive checkpoints retain exact counts, final109/109 both zones. |
 | 870 candidate | Synthetic $18 Brunch bottomless matching answer and direct source before facts; daily $17.99 still in full service notes only. Exact price return preserved; ordinary, invalid, out-of-scope and copied profile link guards. No new data, no physical geometry claim. Final190/190 both zones. |

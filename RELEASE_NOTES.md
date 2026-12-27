@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 873:** Seven exact state control authority listings now explicitly support the recorded numbers for Angel’s Envy port-finished bourbon and rum-cask finished rye, Yellow Spot 12, Teremana Blanco and Reposado, Herradura Añejo and Reposado. Matching numeric sources increase from 157 to 164 of 187 eligible reference cards. Herradura Blanco remains recorded-only rather than substituting Silver. Actual venue bottles remain unconfirmed.
+
 **Candidate 872:** Monkey Shoulder now separates its recorded 40% ABV / 80 proof reference from a Virginia ABC listing at 43% / 86 proof. It can enter Label checks, but the uncertain number is excluded from numeric recall. Profile, compare and optional private checklist retain both references and the inspection source without claiming venue bottle strength.
 
 **Candidate 871:** Five more exact numeric references: Chivas Regal 12 (dated judged sample), The Sexton, Tullamore Original, Oban 14 and Laphroaig 10 (named state control authority listings). 152→157/188 matching, with ABV-only versus both explicit numbers separate. Monkey Shoulder alternate U.S. listing requires a scope check; no venue strength changed.

@@ -1045,3 +1045,17 @@ One dated judged sample (ABV only), four dated retrieved state-control-authority
 | Laphroaig 10 Year | [Virginia ABC original Laphroaig 10 Year product specification](https://www.abc.virginia.gov/products/scotch/laphroaig-single-malt-scotch?productSize=0) — The named original 10 Year Old single malt description and image caption explicitly identify the expression; the listing reports 43% alcohol by volume and 86 proof, not the separate cask-strength or sherry-cask variants. Scope is the listed product, not a verified venue bottle. |
 
 **Requires bottle-label check before memorizing venue strength:** [Virginia ABC Monkey Shoulder listing](https://www.abc.virginia.gov/products/scotch/monkey-shoulder-scotch) states 43% / 86 proof, while the catalog records 40% / 80 proof. No venue ABV change or positive match inferred; IWSC 2026 40% judged sample indexed but direct retrieval returned 403, so not elevated as retrieved evidence. Review a scoped market-variance cue and strength-practice guard next. IWSC pages for Siete Leguas and Teremana similarly blocked direct retrieval; do not invent access or use snippets as current product facts.
+
+## Cycle 873 — seven exact state-market product listings (2026-12-27)
+
+All seven retrieved individual Virginia ABC product pages explicitly state ABV and proof. Exact naming and market-listing scope only; no venue-bottle or stock inference. Herradura Silver not substituted for the distinct recorded Blanco.
+
+| Profile | Retrieved source |
+|---|---|
+| Angel's Envy Kentucky Straight Bourbon Finished in Port Wine Barrels | [Virginia ABC Angel's Envy Port Barrel Bourbon](https://www.abc.virginia.gov/products/bourbon/angels-envy-port-barrel-bourbon) — 43.3% ABV / 86.6 proof |
+| Angel's Envy Finished Rye | [Virginia ABC Angel's Envy rum-cask finished rye](https://www.abc.virginia.gov/products/rye/angels-envy-rye-whiskey?productSize=0) — 50% ABV / 100 proof |
+| Yellow Spot 12 Year | [Virginia ABC Yellow Spot 12 Year Irish Whiskey](https://www.abc.virginia.gov/products/irish-whiskey/yellow-spot-irish-whiskey?productSize=0) — 46% ABV / 92 proof |
+| Teremana Reposado | [Virginia ABC Teremana Reposado Tequila](https://www.abc.virginia.gov/products/tequila/teremana-reposado-tequila) — 40% ABV / 80 proof |
+| Herradura Añejo | [Virginia ABC Herradura Añejo Tequila](https://www.abc.virginia.gov/products/tequila/herradura-anejo-tequila) — 40% ABV / 80 proof |
+| Herradura Reposado | [Virginia ABC Herradura Reposado Tequila](https://www.abc.virginia.gov/products/tequila/herradura-reposado-tequila?productSize=0) — 40% ABV / 80 proof |
+| Teremana Blanco | [Virginia ABC Teremana Blanco Tequila](https://www.abc.virginia.gov/products/tequila/teremana-blanco-tequila?productSize=2) — 40% ABV / 80 proof |
