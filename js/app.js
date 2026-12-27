@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1147;
+const APP_REVISION = 1148;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -9269,9 +9269,31 @@ function namedTastingQuestionSubject(query){
 }
 function namedOriginQuestionSubject(query){return /^where is (.+) from$/.exec(normalizeText(query))?.[1]||'';}
 function namedProducerQuestionSubject(query){return /^who makes (.+)$/.exec(normalizeText(query))?.[1]||'';}
+function namedNumericComparisonIntent(query){
+  const text=normalizeText(query),numeric=/^which has (?:the )?(higher|lower) (abv|proof) (.+)$/.exec(text),cost=/^which (is cheaper|is more expensive|has (?:the )?(?:higher|lower) regular price) (.+)$/.exec(text);
+  if(numeric)return {words:numeric[3],unit:numeric[2]+'-compare',direction:numeric[1],kind:numeric[2],prefix:'Which has '+numeric[1]+' '+numeric[2]+' '};
+  if(cost){const higher=/higher|more expensive/.test(cost[1]);return {words:cost[2],unit:'price-compare',direction:higher?'higher':'lower',kind:'price',prefix:higher?'Which is more expensive ':'Which is cheaper '};}
+  return null;
+}
+function numericComparisonChoiceIntent(query){
+  const numeric=namedNumericComparisonIntent(query);
+  if(!numeric||exactNamedDrinkComparison(query))return null;
+  const matches=[];
+  for(const split of numeric.words.matchAll(/ (?:or|vs|versus) /g)){
+    const leftWords=numeric.words.slice(0,split.index),rightWords=numeric.words.slice(split.index+split[0].length),left=exactListedDrinkName(leftWords),right=exactListedDrinkName(rightWords);
+    if(Boolean(left)===Boolean(right))continue;
+    matches.push({anchor:left||right,words:left?rightWords:leftWords,anchorFirst:Boolean(left)});
+  }
+  if(matches.length!==1)return null;
+  const {anchor,words,anchorFirst}=matches[0];
+  if(filterCatalog([anchor],{...state,query:''}).length!==1)return null;
+  return {words,historical:false,eligible:entry=>entry.id!==anchor.id,label:'recorded '+numeric.kind+' comparison · '+anchor.name+' is fixed.',
+    question:name=>numeric.prefix+(anchorFirst?anchor.name+' or '+name:name+' or '+anchor.name)+'?'};
+}
 // Preserve the existing precise question grammar and unit. Choices never
 // substitute another question type or imply an answer.
 function namedDrinkChoiceIntent(query){
+  const comparison=numericComparisonChoiceIntent(query);if(comparison)return comparison;
   const availability=namedAvailabilityQuestionSubject(query);
   if(availability)return {words:availability,historical:true,label:'no stock answer is established.',question:name=>'Is '+name+(explicitLimitedAvailabilityQuestion(query)?' limited?':' available?')};
   const strength=namedStrengthQuestionIntent(query);
@@ -9371,15 +9393,15 @@ function computeExactNamedDrinkComparison(query){
   }
   const namedDish=exactNamedDishPairingComparison(query);if(namedDish)return namedDish;
   if(/^do /.test(normalizeText(query)))return exactNamedComponentComparison(query);
-  const text=normalizeText(query),numeric=/^which has (?:the )?(higher|lower) (abv|proof) (.+)$/.exec(text),cost=/^which (is cheaper|is more expensive|has (?:the )?(?:higher|lower) regular price) (.+)$/.exec(text);
+  const text=normalizeText(query),numeric=namedNumericComparisonIntent(query);
   const spoken=/^(?:(?:what is|whats) the difference between (.+)|how do (.+) compare)$/.exec(text),tasting=/^compare (?:the )?tasting notes (?:for|of) (.+)$/.exec(text),build=/^compare original (?:training )?builds (?:for|of) (.+)$/.exec(text),buildField=/^compare original (?:training )?(ingredients|ingredient lines|build method|batch pour|ice and method|ice|glass and garnish|presentation) (?:for|of) (.+)$/.exec(text),ingredients=/^compare (?:recorded )?ingredients (?:for|of) (.+)$/.exec(text),stage=/^compare (?:the )?(palate|aroma|body|finish) (?:for|of) (.+)$/.exec(text),independent=/^compare independent (tasting notes|palate|aroma|finish) (?:for|of) (.+)$/.exec(text);
-  const explicit=text.startsWith('compare ')||Boolean(spoken),words=numeric?numeric[3]:cost?cost[2]:tasting?tasting[1]:build?build[1]:buildField?buildField[2]:ingredients?ingredients[1]:stage?stage[2]:independent?independent[2]:spoken?(spoken[1]||spoken[2]):explicit?text.slice(8):text;
-  const delimiters=numeric||cost?/ (?:or|vs|versus) /g:explicit?/ (?:and|with|to|vs|versus) /g:/ (?:vs|versus) /g;
+  const explicit=text.startsWith('compare ')||Boolean(spoken),words=numeric?numeric.words:tasting?tasting[1]:build?build[1]:buildField?buildField[2]:ingredients?ingredients[1]:stage?stage[2]:independent?independent[2]:spoken?(spoken[1]||spoken[2]):explicit?text.slice(8):text;
+  const delimiters=numeric?/ (?:or|vs|versus) /g:explicit?/ (?:and|with|to|vs|versus) /g:/ (?:vs|versus) /g;
   const fields={'ingredients':'ingredients','ingredient lines':'ingredients','build method':'build','batch pour':'build','ice and method':'ice','ice':'ice','glass and garnish':'presentation','presentation':'presentation'};
   const pairs=new Map();
   for(const match of words.matchAll(delimiters)){
     const left=exactListedDrinkName(words.slice(0,match.index)),right=exactListedDrinkName(words.slice(match.index+match[0].length));
-    if(left&&right&&left.id!==right.id)pairs.set(left.id+'|'+right.id,{entry:left,second:right,mode:'compare',...(numeric?{unit:numeric[2]+'-compare',direction:numeric[1]}:cost?{unit:'price-compare',direction:/higher|more expensive/.test(cost[1])?'higher':'lower'}:tasting?{unit:'tasting-compare'}:build?{unit:'build-compare'}:buildField?{unit:'build-compare-'+fields[buildField[1]]}:ingredients?{unit:'ingredient-compare'}:stage?{unit:'tasting-compare-'+stage[1]}:independent?{unit:'independent-compare'+(independent[1]==='tasting notes'?'':'-'+independent[1])}:{})});
+    if(left&&right&&left.id!==right.id)pairs.set(left.id+'|'+right.id,{entry:left,second:right,mode:'compare',...(numeric?{unit:numeric.unit,direction:numeric.direction}:tasting?{unit:'tasting-compare'}:build?{unit:'build-compare'}:buildField?{unit:'build-compare-'+fields[buildField[1]]}:ingredients?{unit:'ingredient-compare'}:stage?{unit:'tasting-compare-'+stage[1]}:independent?{unit:'independent-compare'+(independent[1]==='tasting notes'?'':'-'+independent[1])}:{})});
   }
   return pairs.size===1?[...pairs.values()][0]:null;
 }
