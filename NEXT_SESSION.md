@@ -69,7 +69,12 @@ Main 224954e3f5ad80df0694690a17e4d9394438c23b; 2,232/zone, 417 paths; QA archive
 Main 353df16a840f5bcaed8b037f5ef8632f9ebd0640; 2,258/zone,424 paths; QA archived. [Exact archive](NEXT_SESSION_HISTORY_through-1146.md).
 
 ## Verified 1158 (PR299)
-Main 0ec962274db03360d3d19f6c4d2ce58d5befe7b4; 2,291 tests/zone, 442 exact paths. At 320×568/root32 proof scope y−185…−11→12…186; all seven choices visible/hit-tested. Watermelon focused result count on delayed menu arrival; inspect guarded focus recovery next cycle. [Exact archive](NEXT_SESSION_HISTORY_through-1158.md).
+Main 0ec962274db03360d3d19f6c4d2ce58d5befe7b4; 2,291/zone,442 paths; scope QA archived. [Exact archive](NEXT_SESSION_HISTORY_through-1158.md).
+
+## Verified 1166 (PR300)
+Main 3b223a666778f379eedc8f11abe0d98b3d7b25e7; 2,314 tests/zone, 448 paths. 320×568/root32 first/second scope and Return fully visible and center-hit; four oyster choices reachable by Tab, exact two returns. Budget $8 yielded two verified $7 regular placements; independent finish and evidence-gap references checked. [Exact archive](NEXT_SESSION_HISTORY_through-1166.md).
+
+## Candidate 1175 — archive verified 1166 with measured QA. [Manifest](audits/docs-archive-through-1166.json).
 
 ## Candidate 1174 — stage-specific dish Return labels, two table pairing examples and public fixture v27.
 
@@ -87,21 +92,7 @@ Main 0ec962274db03360d3d19f6c4d2ce58d5befe7b4; 2,291 tests/zone, 442 exact paths
 
 ## Candidate 1167 — fresh pending menu choice focuses on arrival only if result count, route, scroll unchanged.
 
-## Candidate 1166 — archive verified 1158 and its measured scope. [Manifest](audits/docs-archive-through-1158.json).
-
-## Candidate 1165 — retain exact original choice focus through reload then Forward/Return, optional menu retry.
-
-## Candidate 1164 — four appended discoverable short-name/dish examples; old 42 indices retained.
-
-## Candidate 1163 — full-height first names and fixture v25 measure sequential choices, return and dish/budget.
-
-## Candidate 1162 — partial dish in scoped recommendation; preserve exact family/category, raw budget, and two-step return.
-
-## Candidate 1161 — exact drink(s) plus a short listed dish offer explicit food-only choice; editorial scope retained.
-
-## Candidate 1160 — two unresolved comparison names require sequential exact choices; retain direction, stage and filters.
-
-## Candidate 1159 — in-app return from resolved partial name, exact local route/domain/identity and Back focus; no browser chrome needed.
+Candidate 1166, Candidate 1165, Candidate 1164, Candidate 1163, Candidate 1162, Candidate 1161, Candidate 1160, Candidate 1159 · [verified recovery](NEXT_SESSION_HISTORY_through-1166.md). [Manifest](audits/docs-archive-through-1158.json).
 
 Candidate 1158, Candidate 1157, Candidate 1156, Candidate 1155, Candidate 1154, Candidate 1153 · [verified recovery](NEXT_SESSION_HISTORY_through-1158.md). [Manifest](audits/docs-archive-through-1152.json).
 
