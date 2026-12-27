@@ -54,7 +54,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 832;
+const APP_REVISION = 835;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -202,6 +202,8 @@ const REGULAR_PRICE_SCAN_FAMILIES=new Set(['Beer','RTD','Mocktail','Soft Drink',
 const SPECIAL_PRICE_STUDY_SECTIONS=new Set(['happy-hour','bourbon-bash-monday','monday-wines']);
 const PRICE_STUDY_SCOPES=[...[...SPECIAL_PRICE_STUDY_SECTIONS].map(s=>'section:'+s),'section:brunch',...[...REGULAR_PRICE_SCAN_SECTIONS].map(s=>'section:'+s),...[...REGULAR_PRICE_SCAN_FAMILIES].map(f=>'family:'+f)];
 const PRICE_STUDY_CHECKPOINTS=PRICE_STUDY_SCOPES.map(scope=>'price:'+scope);
+const STRENGTH_STUDY_SCOPES=['reference',...Object.keys(REFERENCE_ABV_RANGES)];
+const STRENGTH_STUDY_CHECKPOINTS=STRENGTH_STUDY_SCOPES.map(scope=>'strength:'+scope);
 const DISH_PRICE_STUDY_SERVICES=['Lunch','Dinner','Brunch','Dessert',...Object.keys(DISH_PROGRAMS)];
 const DISH_PRICE_STUDY_CHECKPOINTS=DISH_PRICE_STUDY_SERVICES.map(service=>'dish-price:'+service);
 const DISH_DETAIL_STUDY_SERVICES=['Lunch','Dinner','Brunch','Dessert'];
@@ -219,6 +221,7 @@ function studyCheckpointSlot(mode,key,referenceStage){
   if(mode==='dish-price'){const service=DISH_PRICE_STUDY_SERVICES.find(s=>typeof key==='string'&&key.startsWith('dish-price:'+s+':'));return service?'dish-price:'+service:'dish-price:invalid';}
   if(mode==='dish-details'){const scope=DISH_DETAIL_STUDY_SCOPES.find(s=>typeof key==='string'&&key.startsWith('dish-details:'+s+':'));return scope?'dish-details:'+scope:'dish-details:invalid';}
   if(mode==='price'){const scope=PRICE_STUDY_SCOPES.find(s=>typeof key==='string'&&key.startsWith('price:'+s+':'));return scope?'price:'+scope:'price:invalid';}
+  if(mode==='strength'){const scope=STRENGTH_STUDY_SCOPES.find(s=>typeof key==='string'&&key.startsWith('strength:'+s+':'));return scope?'strength:'+scope:'strength:invalid';}
   if(mode==='reference')return typeof referenceStage==='string'&&Object.hasOwn(REFERENCE_STAGE_SLOTS,referenceStage)?REFERENCE_STAGE_SLOTS[referenceStage]:'reference:legacy';
   const stage=mode==='tasting'&&typeof key==='string'?/^primary:(Aroma|Body|Finish):[0-9a-f]+:/.exec(key)?.[1]:null;
   return stage?'tasting:'+stage:mode;
@@ -634,6 +637,7 @@ function renderShell() {
           <button type="button" id="regularPriceScanToggle" class="text-button regular-price-scan-toggle" data-action="toggle-regular-price-scan" aria-pressed="false" hidden>Show regular prices</button>
           <p id="drinkRegularPriceScope" class="program-price-scope" hidden></p>
           <button type="button" class="text-button regular-price-scan-toggle" data-action="study-start-price" aria-controls="studyPanel" aria-expanded="false" hidden disabled>Study published prices</button>
+          <button type="button" class="text-button regular-price-scan-toggle" data-action="study-start-strength" aria-controls="studyPanel" aria-expanded="false" hidden disabled>Study reference strengths</button>
           <button type="button" class="text-button" data-action="edit-search">Search selection</button>
           <div id="searchScopeNotice" class="search-scope-notice" hidden>
             <span>Search is limited by your current selection.</span>
@@ -812,6 +816,7 @@ function bindEvents() {
     document.querySelector('#dishLookupJump').disabled=true;
     const priceStudyButton=document.querySelector('[data-action="study-start-price"]');
     priceStudyButton.hidden=true;priceStudyButton.disabled=true;
+    const strengthStudyButton=document.querySelector('[data-action="study-start-strength"]');strengthStudyButton.hidden=true;strengthStudyButton.disabled=true;
     const dishPriceButton=document.querySelector('[data-action="study-start-dish-price"]');
     dishPriceButton.hidden=true;dishPriceButton.disabled=true;
     const dishDetailsButton=document.querySelector('[data-action="study-start-dish-details"]');dishDetailsButton.hidden=true;dishDetailsButton.disabled=true;
@@ -1548,6 +1553,9 @@ function handleClick(event) {
   } else if (action === 'study-start-dish-details') {
     if(searchTimer||studyRound||state.selectedId||state.pendingDish||actionTarget!==document.querySelector('[data-action="study-start-dish-details"]')||actionTarget.hidden||actionTarget.disabled||!actionTarget.isConnected||!dishDetailStudyPool().length)return;
     startStudy('dish-details');
+  } else if (action === 'study-start-strength') {
+    if(searchTimer||studyRound||state.selectedId||state.pendingDish||actionTarget!==document.querySelector('[data-action="study-start-strength"]')||actionTarget.hidden||actionTarget.disabled||!actionTarget.isConnected||actionTarget.closest('[hidden],[inert]')||!referenceStrengthStudyPool().length)return;
+    startStudy('strength');
   } else if (action === 'study-start-price') {
     if(searchTimer||studyRound||state.selectedId||state.pendingDish||actionTarget!==document.querySelector('[data-action="study-start-price"]')||actionTarget.hidden||actionTarget.disabled||!actionTarget.isConnected||
        !publishedPriceStudyPool().length)return;
@@ -2821,7 +2829,44 @@ function referenceCheckpointMeta(){
 // Build and pairing answer text can change while the drink IDs stay
 // identical. Keep the historical selection keys, and independently guard
 // newly saved answer sources with a compact same-tab fingerprint.
+// Numeric references are a deliberately narrow education corpus, not a
+// venue-pour answer. Conflicting/conditional/label-dependent rows require
+// review and are excluded rather than encouraging recall of uncertain proof.
+function referenceStrengthStudyScope(){
+  return STRENGTH_STUDY_SCOPES.includes(state.strengthScope)&&!state.pendingDish&&!state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly&&!activeExactStrengthQuery()?state.strengthScope:'';
+}
+// Only explicit strength quantities in the recorded support field count:
+// a mashbill percentage, generic 'proof may vary', or a venue menu is not
+// a matching product-strength citation. Conflicting reviewed sample numbers
+// remain in their original profile evidence, not memorization cards.
+const referenceStrengthEvidenceCache=new WeakMap();
+function referenceStrengthEvidence(entry){
+  if(referenceStrengthEvidenceCache.has(entry))return referenceStrengthEvidenceCache.get(entry);
+  const matching=[];let conflicting=false;
+  for(const source of studyEvidence(entry)){
+    if(/venue|menu/i.test(source.type||''))continue;
+    const support=source.supports||'', abv=[...support.matchAll(/(\d+(?:\.\d+)?)\s*%\s*(?:ABV|reference(?: strength)?|product|award sample|blend|straight bourbon)\b/gi)].map(m=>Number(m[1]));
+    const proof=[...support.matchAll(/(\d+(?:\.\d+)?)\s*-?\s*proof\b/gi)].map(m=>Number(m[1]));
+    if(!abv.length&&!proof.length)continue;
+    const differs=abv.some(n=>n!==entry.strength.abv)||proof.some(n=>Math.abs(n/2-entry.strength.abv)>1e-9||Number.isFinite(entry.strength.proof)&&n!==entry.strength.proof);
+    if(differs)conflicting=true;else matching.push(source);
+  }
+  const evidence={matching,conflicting};referenceStrengthEvidenceCache.set(entry,evidence);return evidence;
+}
+function referenceStrengthStudyEligible(entry){
+  return Boolean(entry&&!entry.duplicateOf&&entry.menu?.status==='listed'&&strengthScope(entry.strength)==='reference'&&
+    !needsLabelCheck(entry)&&!recordedStrengthConflict(entry)&&['High','Medium'].includes(entry.research?.confidence)&&studyEvidence(entry).length&&
+    !referenceStrengthEvidence(entry).conflicting);
+}
+function referenceStrengthStudyPool(results=getFiltered()){
+  return referenceStrengthStudyScope()?results.filter(referenceStrengthStudyEligible):[];
+}
 function practiceSourceFingerprint(mode,pool){
+  if(mode==='strength'){
+    const refs=pool.map(entry=>[entry.id,entry.name,entry.menu?.status,entry.strength,entry.research?.profileLevel,entry.research?.ambiguityStatus,
+      studyEvidence(entry).map(source=>[source.url,source.title,source.accessed,source.supports])]).sort((a,b)=>a[0].localeCompare(b[0]));
+    return studyFingerprint(JSON.stringify([mode,referenceStrengthStudyScope(),refs]));
+  }
   if(mode==='dish-details'){const scope=dishDetailStudyScope();return studyFingerprint(JSON.stringify([mode,scope,pool.map(dish=>[dish.id,dish.name,dishDetailEvidence(dish,scope)]).sort((a,b)=>a[0].localeCompare(b[0]))]));}
   if(mode==='dish-price'){
     const service=dishPriceStudyService();
@@ -2863,6 +2908,7 @@ function studySelectionKey(pool,mode) {
   if(mode==='dish-details')return 'dish-details:'+dishDetailStudyScope()+':'+pool.map(dish=>dish.id).sort().join('|');
   if(mode==='dish-price')return 'dish-price:'+dishPriceStudyService()+':'+pool.map(dish=>dish.id).sort().join('|');
   if(mode==='price')return 'price:'+priceStudyScopeKey()+':'+pool.map(entry=>entry.id).sort().join('|');
+  if(mode==='strength')return 'strength:'+referenceStrengthStudyScope()+':'+pool.map(entry=>entry.id).sort().join('|');
   if(mode==='build-field')return 'build-field:'+selectedBuildStudyField()+':'+pool.map(entry=>entry.id).sort().join('|');
   if(mode==='reference'){
     // Invalidate a changed reference without storing source text or answers.
@@ -2953,6 +2999,10 @@ function readStudyCheckpoints(){
       const snapshot=value.rounds[slot];
       if(validStudyCheckpoint(snapshot)&&studyCheckpointSlot('price',snapshot.key)===slot)rounds.set(slot,snapshot);
     }
+    for(const slot of STRENGTH_STUDY_CHECKPOINTS){
+      const snapshot=value.rounds[slot];
+      if(validStudyCheckpoint(snapshot)&&studyCheckpointSlot('strength',snapshot.key)===slot&&typeof snapshot.sourceFingerprint==='string')rounds.set(slot,snapshot);
+    }
     for(const slot of DISH_PRICE_STUDY_CHECKPOINTS){
       const snapshot=value.rounds[slot];
       if(validStudyCheckpoint(snapshot)&&studyCheckpointSlot('dish-price',snapshot.key)===slot)rounds.set(slot,snapshot);
@@ -2981,7 +3031,7 @@ function studyCheckpoint(round){
 function restoreStudyCheckpoint(mode,value,pool,key){
   if(!validStudyCheckpoint(value)||value.key!==key)return null;
   const sourceFingerprint=practiceSourceFingerprint(mode,pool);
-  if(['table-pairing','build-field','price','dish-price','dish-details'].includes(mode)&&value.sourceFingerprint!==sourceFingerprint)return null;
+  if(['table-pairing','build-field','price','strength','dish-price','dish-details'].includes(mode)&&value.sourceFingerprint!==sourceFingerprint)return null;
   if(sourceFingerprint!==undefined&&value.sourceFingerprint!==undefined&&value.sourceFingerprint!==sourceFingerprint)return null;
   const byId=new Map(pool.map(entry=>[entry.id,entry]));
   const listed=[...value.cards,...value.remaining,...value.revisit];
@@ -3104,6 +3154,7 @@ const STUDY_CONTROLS = {
   terms: ['study-start-terms','Study terms','Resume terms'],
   products: ['study-start-products','Study products','Resume products'],
   price: ['study-start-price','Study published prices','Resume published prices'],
+  strength: ['study-start-strength','Study reference strengths','Resume reference strengths'],
   'dish-price':['study-start-dish-price','Study published dish prices','Resume published dish prices'],
   'dish-details':['study-start-dish-details','Study recorded dish details','Resume recorded dish details'],
 };
@@ -3154,7 +3205,7 @@ function updateStudyCheckpointSelections(pools,{replace=false}={}){
   const changedPracticeSources=[];
   for(const [mode,{key}] of Object.entries(selections)){
     const slot=currentStudyCheckpointSlot(mode,key);
-    if(mode==='reference'&&!additionalTastingSelected()||mode==='price'&&!priceStudyScopeKey()||mode==='dish-price'&&!dishPriceStudyService()||mode==='dish-details'&&!dishDetailStudyScope())continue;
+    if(mode==='reference'&&!additionalTastingSelected()||mode==='price'&&!priceStudyScopeKey()||mode==='strength'&&!referenceStrengthStudyScope()||mode==='dish-price'&&!dishPriceStudyService()||mode==='dish-details'&&!dishDetailStudyScope())continue;
     let paused=pausedStudyRounds.get(slot);
     // A pre-stage-slot reference checkpoint may be scoped or broad. Move
     // it only after the exact old key or additive source proof matches
@@ -3173,7 +3224,7 @@ function updateStudyCheckpointSelections(pools,{replace=false}={}){
     }
     if(!paused)continue;
     if(paused.key===key&&!restoreStudyCheckpoint(mode,paused,pools[mode],key)){
-      if(['build','build-field','pairing','table-pairing','price','dish-price','dish-details'].includes(mode)&&(['table-pairing','build-field','price','dish-price','dish-details'].includes(mode)||paused.sourceFingerprint!==undefined)&&paused.sourceFingerprint!==practiceSourceFingerprint(mode,pools[mode])){
+      if(['build','build-field','pairing','table-pairing','price','strength','dish-price','dish-details'].includes(mode)&&(['table-pairing','build-field','price','strength','dish-price','dish-details'].includes(mode)||paused.sourceFingerprint!==undefined)&&paused.sourceFingerprint!==practiceSourceFingerprint(mode,pools[mode])){
         changedPracticeSources.push(mode);migratedCheckpoint=true;
       }
       pausedStudyRounds.delete(slot);
@@ -3221,7 +3272,7 @@ function showChangedStudySources(changedPracticeSources){
 function syncStudySelection(results,navigationCounts) {
   const pools={
     tasting:additionalTastingSelected()?[]:studyPool(results),reference:referenceStudyPool(results),build:buildStudyPool(results),'build-field':buildFieldStudyPool(results),pairing:pairingStudyPool(results),'table-pairing':tablePairingStudyPool(results),
-    style:getStyleStudyCards(state.family,state.category),terms:getTermStudyCards(results),products:productPracticePool(results,navigationCounts),price:publishedPriceStudyPool(results),'dish-price':dishPriceStudyPool(),'dish-details':dishDetailStudyPool(),
+    style:getStyleStudyCards(state.family,state.category),terms:getTermStudyCards(results),products:productPracticePool(results,navigationCounts),price:publishedPriceStudyPool(results),strength:referenceStrengthStudyPool(results),'dish-price':dishPriceStudyPool(),'dish-details':dishDetailStudyPool(),
   };
   const changedPracticeSources=updateStudyCheckpointSelections(pools,{replace:true});
   const button = document.querySelector('[data-action="study-start"]');
@@ -3248,6 +3299,8 @@ function syncStudySelection(results,navigationCounts) {
   const priceButton=document.querySelector('[data-action="study-start-price"]');
   priceButton.disabled=!pools.price.length;priceButton.hidden=priceButton.disabled||Boolean(studyRound);
   priceButton.title='Recall dated published menu price references within this exact selection';
+  const strengthButton=document.querySelector('[data-action="study-start-strength"]');strengthButton.disabled=!pools.strength.length;strengthButton.hidden=strengthButton.disabled||Boolean(studyRound);
+  strengthButton.title='Recall numeric product references only, not measured venue pours';
   updateLocalDishStudyButton('dish-price',pools['dish-price']);
   updateLocalDishStudyButton('dish-details',pools['dish-details']);
   reconcileActiveStudySelection(pools,changedPracticeSources);
@@ -3264,8 +3317,8 @@ function startStudy(mode = 'tasting') {
   if (searchTimer) {
     cancelSearch(); state.visible = PAGE_STEP; syncUrl(); renderLibrary();
   }
-  if(['terms','products','build-field','price','dish-price','dish-details'].includes(mode)&&document.querySelector('[data-action="study-start-'+mode+'"]').disabled){focusSearchResults();return;}
-  const pool = mode === 'style' ? getStyleStudyCards(state.family,state.category) : mode === 'build' ? buildStudyPool() : mode==='build-field'?buildFieldStudyPool(): mode === 'pairing' ? pairingStudyPool() : mode==='table-pairing'?tablePairingStudyPool():mode==='terms'?getTermStudyCards(getFiltered()):mode==='products'?productPracticePool():mode==='price'?publishedPriceStudyPool():mode==='dish-price'?dishPriceStudyPool():mode==='dish-details'?dishDetailStudyPool():mode==='reference'?referenceStudyPool():additionalTastingSelected()?[]:studyPool();
+  if(['terms','products','build-field','price','strength','dish-price','dish-details'].includes(mode)&&document.querySelector('[data-action="study-start-'+mode+'"]').disabled){focusSearchResults();return;}
+  const pool = mode === 'style' ? getStyleStudyCards(state.family,state.category) : mode === 'build' ? buildStudyPool() : mode==='build-field'?buildFieldStudyPool(): mode === 'pairing' ? pairingStudyPool() : mode==='table-pairing'?tablePairingStudyPool():mode==='terms'?getTermStudyCards(getFiltered()):mode==='products'?productPracticePool():mode==='price'?publishedPriceStudyPool():mode==='strength'?referenceStrengthStudyPool():mode==='dish-price'?dishPriceStudyPool():mode==='dish-details'?dishDetailStudyPool():mode==='reference'?referenceStudyPool():additionalTastingSelected()?[]:studyPool();
   if (!pool.length) { elements.resultCount.focus({preventScroll:true}); return; }
   const key=studySelectionKey(pool,mode);
   // A visible Resume belongs to that exact old selection. Settling a
@@ -3275,7 +3328,7 @@ function startStudy(mode = 'tasting') {
   }
   const slot=currentStudyCheckpointSlot(mode,key);
   const paused=restoreStudyCheckpoint(mode,pausedStudyRounds.get(slot),pool,key);
-  if(requestedResume&&!paused&&['build','build-field','pairing','table-pairing','price','dish-price','dish-details'].includes(mode)){
+  if(requestedResume&&!paused&&['build','build-field','pairing','table-pairing','price','strength','dish-price','dish-details'].includes(mode)){
     // The selected IDs can still match after a source correction. Never
     // reinterpret an explicit Resume click as consent to a new round.
     renderLibrary();elements.resultCount.focus({preventScroll:true});return;
@@ -3292,7 +3345,7 @@ function startStudy(mode = 'tasting') {
       [cards[i], cards[j]] = [cards[j], cards[i]];
     }
     studyRound = { mode, cards: cards.slice(0, STUDY_STEP), remaining:cards.slice(STUDY_STEP), key, index: 0, revealed: false, revisit: [],
-      styleGuideOpen:mode==='style' && document.querySelector('#styleGuide').open,...(['build','build-field','pairing','table-pairing','price','dish-price','dish-details'].includes(mode)?{sourceFingerprint:practiceSourceFingerprint(mode,pool)}:{}),...(mode==='reference'?referenceCheckpointMeta():{}) };
+      styleGuideOpen:mode==='style' && document.querySelector('#styleGuide').open,...(['build','build-field','pairing','table-pairing','price','strength','dish-price','dish-details'].includes(mode)?{sourceFingerprint:practiceSourceFingerprint(mode,pool)}:{}),...(mode==='reference'?referenceCheckpointMeta():{}) };
   }
   pausedStudyRounds.delete(slot);
   refreshStudyLabels();
@@ -3366,6 +3419,7 @@ function renderStudy() {
   const termsButton=document.querySelector('[data-action="study-start-terms"]');termsButton.hidden=true;
   const productButton=document.querySelector('[data-action="study-start-products"]');productButton.hidden=true;
   const priceButton=document.querySelector('[data-action="study-start-price"]');priceButton.hidden=true;
+  const strengthButton=document.querySelector('[data-action="study-start-strength"]');strengthButton.hidden=true;
   const dishPriceButton=document.querySelector('[data-action="study-start-dish-price"]');dishPriceButton.hidden=true;
   const dishDetailsButton=document.querySelector('[data-action="study-start-dish-details"]');dishDetailsButton.hidden=true;
   if(localDishStudyMode(studyRound.mode))hideDishPricePracticeClues();
@@ -3382,7 +3436,7 @@ function renderStudy() {
   const styleStart=guide.querySelector('[data-action="study-start-style"]');
   styleStart.disabled=true;
   if (studyRound.mode==='style') { guide.hidden=true; styleStart.setAttribute('aria-expanded','true'); }
-  else (studyRound.mode === 'build' ? buildButton : studyRound.mode==='build-field'?buildFieldButton:studyRound.mode === 'pairing' ? pairingButton : studyRound.mode==='table-pairing'?tableStudyButton:studyRound.mode==='terms'?termsButton:studyRound.mode==='products'?productButton:studyRound.mode==='price'?priceButton:studyRound.mode==='dish-price'?dishPriceButton:studyRound.mode==='dish-details'?dishDetailsButton:button).setAttribute('aria-expanded', 'true');
+  else (studyRound.mode === 'build' ? buildButton : studyRound.mode==='build-field'?buildFieldButton:studyRound.mode === 'pairing' ? pairingButton : studyRound.mode==='table-pairing'?tableStudyButton:studyRound.mode==='terms'?termsButton:studyRound.mode==='products'?productButton:studyRound.mode==='price'?priceButton:studyRound.mode==='strength'?strengthButton:studyRound.mode==='dish-price'?dishPriceButton:studyRound.mode==='dish-details'?dishDetailsButton:button).setAttribute('aria-expanded', 'true');
   elements.catalogDeck.hidden = true;
   elements.supplementalProductResults.hidden=true;
   document.querySelector('#menuScopeRecovery').hidden=true;
@@ -3396,7 +3450,7 @@ function renderStudy() {
   const entry = cards[index];
   const unfinished=Boolean(entry||studyRound.remaining.length||studyRound.revisit.length);
   const backLabel=mode==='style'?'Back to style guide':'Back to results';
-  const header = `<div class="study-heading"><h2 id="studyTitle">${mode === 'style' ? 'Style practice' : mode === 'build' ? 'Training builds' : mode==='build-field'?'Training · '+escapeHtml(TRAINING_FIELDS[selectedBuildStudyField()]||'source field'):mode === 'pairing' ? 'Dish pairing practice' : mode==='table-pairing'?'Two-dish pairing practice':mode==='terms'?'Ingredient & technique terms':mode==='products'?'Ingredient product practice':mode==='price'?'Published menu price practice':mode==='dish-price'?'Published dish price practice':mode==='dish-details'?(dishDetailStudyScope().startsWith('options:')?'Recorded ordering option practice':dishDetailStudyScope()==='program:you-pick-2'?'Recorded combination choice practice':'Recorded dish detail practice'):mode==='reference'?('Additional tasting practice'+(state.tastingStage!==ADDITIONAL_TASTING_SCOPE?' · '+escapeHtml(state.tastingStage.slice('Additional '.length)):'')):primaryStudyStage()?'Study '+primaryStudyStage().toLowerCase():'Study selection'}</h2><div class="study-return-actions"><button class="text-button" data-action="study-exit"${unfinished?' title="Keep this practice in the current tab only"':''}>${unfinished?'Pause &amp; '+(mode==='style'?'return to guide':'browse results'):backLabel}</button>${unfinished?'<button class="text-button" data-action="study-end">End practice</button>':''}</div></div>${studyCheckpointUnavailable?'<p class="study-recovery-note" role="status">Reload recovery unavailable. You can still pause while this page stays open.</p>':''}`;
+  const header = `<div class="study-heading"><h2 id="studyTitle">${mode === 'style' ? 'Style practice' : mode === 'build' ? 'Training builds' : mode==='build-field'?'Training · '+escapeHtml(TRAINING_FIELDS[selectedBuildStudyField()]||'source field'):mode === 'pairing' ? 'Dish pairing practice' : mode==='table-pairing'?'Two-dish pairing practice':mode==='terms'?'Ingredient & technique terms':mode==='products'?'Ingredient product practice':mode==='price'?'Published menu price practice':mode==='strength'?'Product-reference strength practice':mode==='dish-price'?'Published dish price practice':mode==='dish-details'?(dishDetailStudyScope().startsWith('options:')?'Recorded ordering option practice':dishDetailStudyScope()==='program:you-pick-2'?'Recorded combination choice practice':'Recorded dish detail practice'):mode==='reference'?('Additional tasting practice'+(state.tastingStage!==ADDITIONAL_TASTING_SCOPE?' · '+escapeHtml(state.tastingStage.slice('Additional '.length)):'')):primaryStudyStage()?'Study '+primaryStudyStage().toLowerCase():'Study selection'}</h2><div class="study-return-actions"><button class="text-button" data-action="study-exit"${unfinished?' title="Keep this practice in the current tab only"':''}>${unfinished?'Pause &amp; '+(mode==='style'?'return to guide':'browse results'):backLabel}</button>${unfinished?'<button class="text-button" data-action="study-end">End practice</button>':''}</div></div>${studyCheckpointUnavailable?'<p class="study-recovery-note" role="status">Reload recovery unavailable. You can still pause while this page stays open.</p>':''}`;
   if (!entry) {
     const count=studyRound.revisit.length,remaining=studyRound.remaining.length;
     const reviewLabel=count>STUDY_STEP?`Review ${STUDY_STEP} of ${count} cards`:`Review ${count} card${count===1?'':'s'} again`;
@@ -3465,6 +3519,23 @@ function renderStudy() {
         <p class="service-scope">Source checked ${escapeHtml(rate.checkedAt)}; confirm current price, unit, eligibility and availability.${rows.length>1?' Separate listings; do not combine rates.':''}</p>
         ${studyActionsMarkup()}${[...sources.values()].map(row=>`<a class="training-source-link" href="${escapeAttribute(safeUrl(row.sourceUrl))}" target="_blank" rel="noopener noreferrer" aria-label="Read dated menu price source (opens in new tab)">Menu source ↗</a>`).join('')}</div>`:''}
       ${revealed?'':studyActionsMarkup()}`;
+    return;
+  }
+  if(mode==='strength'){
+    if(!referenceStrengthStudyScope()||!referenceStrengthStudyEligible(entry)){closeStudy({discard:true});return;}
+    const strength=entry.strength,proof=Number.isFinite(strength.proof)&&strength.proof>=0&&strength.proof<=200?strength.proof+' proof':'';
+    const sources=referenceStrengthEvidence(entry).matching.slice(0,2);
+    panel.innerHTML=`${header}
+      <p id="studyProgress" role="status">${index+1} of ${cards.length} · Product reference · ${escapeHtml(STRENGTH_SCOPES[referenceStrengthStudyScope()])}</p>
+      <h3 id="studyQuestion" tabindex="-1">${escapeHtml(entry.name)}</h3>
+      <p>Recall the recorded product-reference ABV and any explicitly recorded proof, not the actual venue pour.</p>
+      ${revealed?`<div id="studyAnswer" tabindex="-1" class="study-answer"><h4>Recorded product strength</h4>
+        <p><strong>${escapeHtml(strength.abv+'% ABV')}</strong>${proof?' · '+escapeHtml(proof):''}</p>
+        ${entry.research?.profileLevel?`<p class="service-scope">${escapeHtml(entry.research.profileLevel)}</p>`:''}
+        ${strength.note?`<p class="service-scope">${escapeHtml(strength.note)}</p>`:''}
+        <p class="service-scope">Product reference, not verified venue strength or serving size. Confirm the served bottle or package before quoting.</p>
+        ${sources.length?'':'<p class="service-scope">The recorded source does not explicitly confirm this number; use it as a catalog reference only until checked.</p>'}
+        ${studyActionsMarkup()}${sources.map(source=>`<a class="training-source-link" href="${escapeAttribute(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer" aria-label="Read strength-related reference: ${escapeAttribute(source.title)} (opens in new tab)">Reference source · ${escapeHtml(source.title)} ↗</a>`).join('')}</div>`:studyActionsMarkup()}`;
     return;
   }
   if(['terms','products'].includes(mode)){
@@ -3638,6 +3709,7 @@ function closeStudy({restoreFocus=false,discard=false}={}) {
   const termsButton=document.querySelector('[data-action="study-start-terms"]');termsButton.hidden=termsButton.disabled;termsButton.setAttribute('aria-expanded','false');
   const productButton=document.querySelector('[data-action="study-start-products"]');productButton.hidden=productButton.disabled;productButton.setAttribute('aria-expanded','false');
   const priceButton=document.querySelector('[data-action="study-start-price"]');priceButton.hidden=priceButton.disabled;priceButton.setAttribute('aria-expanded','false');
+  const strengthButton=document.querySelector('[data-action="study-start-strength"]');strengthButton.hidden=strengthButton.disabled;strengthButton.setAttribute('aria-expanded','false');
   const dishPriceButton=document.querySelector('[data-action="study-start-dish-price"]');dishPriceButton.hidden=dishPriceButton.disabled;dishPriceButton.setAttribute('aria-expanded','false');
   const dishDetailsButton=document.querySelector('[data-action="study-start-dish-details"]');dishDetailsButton.hidden=dishDetailsButton.disabled;dishDetailsButton.setAttribute('aria-expanded','false');
   if(localDishStudyMode(mode)){
@@ -3674,9 +3746,9 @@ function closeStudy({restoreFocus=false,discard=false}={}) {
   }
   refreshStudyLabels();
   updateShortcutUI();
-  const origin = mode==='style' ? (sameGuide && guide.open ? styleStart : elements.resultCount) : mode === 'build' ? buildButton : mode==='build-field'?buildFieldButton:mode === 'pairing' ? pairingButton : mode==='table-pairing'?tableStudyButton:mode==='terms'?termsButton:mode==='products'?productButton:mode==='price'?priceButton:mode==='dish-price'?dishPriceButton:mode==='dish-details'?dishDetailsButton:button;
+  const origin = mode==='style' ? (sameGuide && guide.open ? styleStart : elements.resultCount) : mode === 'build' ? buildButton : mode==='build-field'?buildFieldButton:mode === 'pairing' ? pairingButton : mode==='table-pairing'?tableStudyButton:mode==='terms'?termsButton:mode==='products'?productButton:mode==='price'?priceButton:mode==='strength'?strengthButton:mode==='dish-price'?dishPriceButton:mode==='dish-details'?dishDetailsButton:button;
   if (restoreFocus || hadFocus) {
-    const target=origin.disabled||(['table-pairing','build-field','price','dish-price','dish-details'].includes(mode)&&(origin.hidden||origin.closest('[hidden]')||localDishStudyMode(mode)&&origin.closest('details:not([open])'))) ? (localDishStudyMode(mode)&&document.querySelector('#dishLookup').open&&!document.querySelector('#dishLookup').hidden?document.querySelector('#dishServiceSelect'):elements.resultCount) : origin;
+    const target=origin.disabled||(['table-pairing','build-field','price','strength','dish-price','dish-details'].includes(mode)&&(origin.hidden||origin.closest('[hidden]')||localDishStudyMode(mode)&&origin.closest('details:not([open])'))) ? (localDishStudyMode(mode)&&document.querySelector('#dishLookup').open&&!document.querySelector('#dishLookup').hidden?document.querySelector('#dishServiceSelect'):elements.resultCount) : origin;
     target.focus({preventScroll:true});
     if (mode==='style'||mode==='table-pairing'||localDishStudyMode(mode)) target.scrollIntoView?.({block:'nearest',behavior:'instant'});
   }
@@ -5431,7 +5503,7 @@ function hydrateFromUrl({ initial = false } = {}) {
   const snapshot = history.state?.voodoo;
   state.savedGroup = state.scope === 'favorites' && state.groups.some(group=>groupKey(group.name)===snapshot?.savedGroup) ? snapshot.savedGroup : '';
   if(!state.savedGroup&&state.scope==='favorites'&&snapshot?.savedGroup===groupKey(LABEL_CHECK_GROUP)&&
-    (snapshot.labelQueueReview===true||validLabelCandidateReturn(snapshot.labelCandidateReturn,location.pathname+location.search)))state.savedGroup=snapshot.savedGroup;
+    (snapshot.labelQueueReview===true||validLabelCandidateReturn(snapshot.labelCandidateReturn,location.pathname+location.search)||validProfileLabelQueueReview(snapshot.labelQueueReturn)))state.savedGroup=snapshot.savedGroup;
   state.visible = Math.max(PAGE_STEP, Math.min(state.entries.length, Number(snapshot?.visible) || PAGE_STEP));
   state.scrollY = Math.max(0, Number(snapshot?.scrollY) || 0);
   returnId = snapshot?.returnId || null;
@@ -5482,7 +5554,7 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
     referenceExploreReturn:!state.selectedId?(referenceExploreReturn||(!push&&referenceExploreReturnMatches(previous?.referenceExploreReturn,{allowPending:true})?previous.referenceExploreReturn:null)):null,
     labelCandidateReturn:clearLabelCandidateReturn?null:validLabelCandidateReturn(labelCandidateReturn||(!push&&previous?.labelCandidateReturn),url),
     labelQueueReview:Boolean(!state.selectedId&&state.scope==='favorites'&&state.savedGroup===groupKey(LABEL_CHECK_GROUP)&&!clearLabelCandidateReturn&&
-      (labelCandidateReturn||previous?.labelQueueReview===true||previous?.savedGroup===state.savedGroup&&previous?.labelCandidateReturn?.group===state.savedGroup&&previous.labelCandidateReturn.targetRoute===location.pathname+location.search)),
+      (labelCandidateReturn||validProfileLabelQueueReview(labelQueueReturn)||previous?.labelQueueReview===true||validProfileLabelQueueReview(previous?.labelQueueReturn)||previous?.savedGroup===state.savedGroup&&previous?.labelCandidateReturn?.group===state.savedGroup&&previous.labelCandidateReturn.targetRoute===location.pathname+location.search)),
     labelQueueReturn:!state.selectedId&&state.scope==='favorites'?(labelQueueReturn||(!push&&previous?.labelQueueReturn?.group===state.savedGroup?previous.labelQueueReturn:null)):null,
     parentProfileId: parentProfileId ?? (state.selectedId && previous?.selectedId === state.selectedId ? previous.parentProfileId || '' : ''),
     profileScroll: previous?.selectedId === state.selectedId ? previous?.profileScroll || 0 : 0,
@@ -6981,12 +7053,19 @@ function validLabelCandidateReturn(marker,targetRoute){
      url.searchParams.get('strength')!=='label-check-needed'||url.searchParams.has('drink')||url.pathname+url.search!==marker.originRoute)return null;}catch{return null;}
   return marker;
 }
+// Same exact private review can be launched from a service-brief profile.
+function validProfileLabelQueueReview(marker){
+  const key=groupKey(LABEL_CHECK_GROUP);
+  return Boolean(marker?.group===key&&!state.selectedId&&state.scope==='favorites'&&
+    (state.savedGroup===key||!state.savedGroup&&!state.groups.some(g=>groupKey(g.name)===key))&&
+    state.entries.some(entry=>entry.id===marker.id&&needsLabelCheck(entry)));
+}
 // The group may stay deliberately selected after filter changes invalidate
 // the narrower Return marker. Keep that separate, local history permission.
 function labelQueueReviewAllowed(){
   const snapshot=history.state?.voodoo;
   return state.scope==='favorites'&&state.savedGroup===groupKey(LABEL_CHECK_GROUP)&&
-    (snapshot?.labelQueueReview===true||Boolean(validLabelCandidateReturn(snapshot?.labelCandidateReturn,location.pathname+location.search)));
+    (snapshot?.labelQueueReview===true||Boolean(validLabelCandidateReturn(snapshot?.labelCandidateReturn,location.pathname+location.search))||validProfileLabelQueueReview(snapshot?.labelQueueReturn));
 }
 function usableLabelQueueAction(button){
   return button?.isConnected&&!button.disabled&&!button.closest('[hidden],[inert]')&&!state.selectedId&&!studyRound&&!searchTimer&&!profileBackPending&&!closingProfile;
@@ -7184,7 +7263,8 @@ function cardTags(entry) {
 function emptyState(counts,strengthCounts=new Map(),tastingCounts=new Map(),dishCounts=new Map(),sectionCounts=new Map()) {
   if(!labelCheckQueueCount()&&labelQueueReviewAllowed()){
     const exactReturn=history.length>=2&&validLabelCandidateReturn(history.state?.voodoo?.labelCandidateReturn,location.pathname+location.search);
-    const hint=exactReturn?'Return to label candidates to add another bottle or keg reference. ':'Browse label candidates to add another bottle or keg reference. ';
+    const profileReturn=history.length>=2&&validProfileLabelQueueReview(history.state?.voodoo?.labelQueueReturn);
+    const hint=exactReturn?'Return to label candidates to add another bottle or keg reference. ':profileReturn?'Return to the drink profile, or browse label candidates to add another bottle or keg reference. ':'Browse label candidates to add another bottle or keg reference. ';
     const recovery=normalizeText(state.query)?'Search all saved':Object.entries(FILTER_DEFAULTS).some(([key,value])=>state[key]!==value)?'Show matching saved':'Show all saved';
     return `<div class="empty-state"><span>${icon('bookmark')}</span><h2>No available label checks</h2><p>${hint}Other Saved and unavailable references remain unchanged.</p><button class="button" data-action="remove-filter" data-filter="savedGroup">${recovery}</button></div>`;
   }
