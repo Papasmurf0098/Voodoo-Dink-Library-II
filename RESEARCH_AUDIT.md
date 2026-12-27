@@ -1031,3 +1031,79 @@ Excluded: Plymouth original 41.2% and Sloe 26% are exact producer references but
 ## Cycle 869 — startup resilience design rationale
 
 Revision 862 deployed bytes and CI verified, but the cloud browser displayed the opening screen, document interactive with no app revision/results, and screenshot protocol timeout; one reload still stalled. Exact network/browser root cause was not established. The shell previously had no independently scheduled recovery if the main module failed before boot; optional remote font CSS was loaded as screen-blocking stylesheet. [MDN CSS performance guidance](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Performance/CSS) and [MDN web performance practices](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Performance/Best_practices) describe deferring nonessential CSS with nonmatching media then applying after load. Preserve core CSS, optional fonts, and existing fallback fonts; tests simulate timer, load and error rather than claim browser/device latency or established cause.
+
+## Cycle 871 — five exact named Scotch and Irish strength references (2026-12-27)
+
+One dated judged sample (ABV only), four dated retrieved state-control-authority product listings (explicit ABV and proof). Market/listing or described judged sample only; not venue bottle, serving, purchase or availability confirmation.
+
+| Profile | Retrieved numeric evidence |
+|---|---|
+| Chivas Regal 12 Year | [Beverage Testing Institute Chivas Regal 12 Year, June 18, 2026](https://www.tastings.com/Spirits-Review/Chivas-Regal-Blended-Scotch-Whisky-Aged-12-Years-Scotland-07-03-2026.aspx?Id=WS) — The independently judged 12-year blended Scotch sample tasted June 18, 2026 reports 40% alcohol, not an age-18, age-16 or XV release. Proof remains the recorded catalog reference. |
+| The Sexton | [Virginia ABC named The Sexton Irish Whiskey product specification](https://www.abc.virginia.gov/products/irish-whiskey/the-sexton-irish-whiskey?productSize=0) — The Virginia ABC listing identifies the named Irish single malt and explicitly reports 40% alcohol by volume and 80 proof for the listed product, not a confirmation of the venue bottle or stock. |
+| Tullamore D.E.W. Original | [Virginia ABC named Tullamore D.E.W. original blend specification](https://www.abc.virginia.gov/products/irish-whiskey/tullamore-dew-irish-whiskey?productSize=4) — The listing explicitly identifies the original blend and reports 40% alcohol by volume and 80 proof, not the age-12 or honey expression. Scope is the listed reference, not a verified venue bottle. |
+| Oban 14 Year | [Virginia ABC Oban 14 Year named product specification](https://www.abc.virginia.gov/products/scotch/oban-14-year-scotch) — The named 14 Year Scotch listing explicitly reports 43% alcohol by volume and 86 proof, not another age or special edition. Scope is the listed product, not a verified venue bottle. |
+| Laphroaig 10 Year | [Virginia ABC original Laphroaig 10 Year product specification](https://www.abc.virginia.gov/products/scotch/laphroaig-single-malt-scotch?productSize=0) — The named original 10 Year Old single malt description and image caption explicitly identify the expression; the listing reports 43% alcohol by volume and 86 proof, not the separate cask-strength or sherry-cask variants. Scope is the listed product, not a verified venue bottle. |
+
+**Requires bottle-label check before memorizing venue strength:** [Virginia ABC Monkey Shoulder listing](https://www.abc.virginia.gov/products/scotch/monkey-shoulder-scotch) states 43% / 86 proof, while the catalog records 40% / 80 proof. No venue ABV change or positive match inferred; IWSC 2026 40% judged sample indexed but direct retrieval returned 403, so not elevated as retrieved evidence. Review a scoped market-variance cue and strength-practice guard next. IWSC pages for Siete Leguas and Teremana similarly blocked direct retrieval; do not invent access or use snippets as current product facts.
+
+## Cycle 873 — seven exact state-market product listings (2026-12-27)
+
+All seven retrieved individual Virginia ABC product pages explicitly state ABV and proof. Exact naming and market-listing scope only; no venue-bottle or stock inference. Herradura Silver not substituted for the distinct recorded Blanco.
+
+| Profile | Retrieved source |
+|---|---|
+| Angel's Envy Kentucky Straight Bourbon Finished in Port Wine Barrels | [Virginia ABC Angel's Envy Port Barrel Bourbon](https://www.abc.virginia.gov/products/bourbon/angels-envy-port-barrel-bourbon) — 43.3% ABV / 86.6 proof |
+| Angel's Envy Finished Rye | [Virginia ABC Angel's Envy rum-cask finished rye](https://www.abc.virginia.gov/products/rye/angels-envy-rye-whiskey?productSize=0) — 50% ABV / 100 proof |
+| Yellow Spot 12 Year | [Virginia ABC Yellow Spot 12 Year Irish Whiskey](https://www.abc.virginia.gov/products/irish-whiskey/yellow-spot-irish-whiskey?productSize=0) — 46% ABV / 92 proof |
+| Teremana Reposado | [Virginia ABC Teremana Reposado Tequila](https://www.abc.virginia.gov/products/tequila/teremana-reposado-tequila) — 40% ABV / 80 proof |
+| Herradura Añejo | [Virginia ABC Herradura Añejo Tequila](https://www.abc.virginia.gov/products/tequila/herradura-anejo-tequila) — 40% ABV / 80 proof |
+| Herradura Reposado | [Virginia ABC Herradura Reposado Tequila](https://www.abc.virginia.gov/products/tequila/herradura-reposado-tequila?productSize=0) — 40% ABV / 80 proof |
+| Teremana Blanco | [Virginia ABC Teremana Blanco Tequila](https://www.abc.virginia.gov/products/tequila/teremana-blanco-tequila?productSize=2) — 40% ABV / 80 proof |
+
+
+## Cycle 876 — six exact product-strength checks, 2026-12-27
+
+All sources opened; five named state control authority listings and the producer’s named HoneyDew entry explicitly state both fields. Product-market references only: no venue bottle, recipe, serving, or current stock assertion.
+
+- [Virginia ABC Clase Azul Tequila Reposado](https://www.abc.virginia.gov/products/tequila/clase-azul-tequila-reposado): 40% ABV / 80 proof, exact listed product only.
+- [Virginia ABC Clase Azul Plata Tequila](https://www.abc.virginia.gov/products/tequila/clase-azul-plata-tequila?productSize=0): 40% ABV / 80 proof, exact listed product only.
+- [Virginia ABC Avión Reserva 44 Tequila](https://www.abc.virginia.gov/products/tequila/avion-reserva-44-tequila): 40% ABV / 80 proof, exact listed product only.
+- [Virginia ABC Proper No. Twelve Irish Whiskey](https://www.abc.virginia.gov/products/virginia-spirits/proper-no-twelve-irish-whiskey?productSize=0): 40% ABV / 80 proof, exact listed product only.
+- [Virginia ABC Sailor Jerry Spiced Rum](https://www.abc.virginia.gov/products/rum/sailor-jerry-spiced-rum?productSize=2): 46% ABV / 92 proof, exact listed product only.
+- [Garrison Brothers permanent collection, named HoneyDew entry](https://www.garrisonbros.com/collection/permanent-collection/): 40% ABV / 80 proof, exact listed product only.
+
+Avión’s [producer page](https://tequilaavion.com/reserva-44/) confirms Reserva 44 identity; state listing aging text is not relied upon. Sailor Jerry 46% / 92 proof is explicitly identified by the named Virginia listing; generic footer wording was not treated as a matching named product field. Herradura Blanco remains unsupported: no Silver substitution.
+
+
+## Cycle 879 — exact dated whiskey reference numbers, 2026-12-27
+
+Nine previously identified exact reviews were opened and their numeric fields verified. Proof-only and ABV-only fields remain distinct; no inference of current production or venue bottle.
+
+- [BTI July 22, 2026 Belle Meade judged sample](https://www.tastings.com/Spirits-Review/Belle-Meade-Sour-Mash-Straight-Bourbon-Whiskey-USA-90-4-Proof-08-02-2026.aspx): 2026-07-22 judged sample states 45.2% alcohol. Proof remains the recorded equivalent, not explicitly verified by this sample field. This is the exact reviewed expression or sample, not a verified venue bottle, serving size, current stock, or other release.
+- [Michael R. Veach November 8, 2017 Rock Hill Farms review](https://bourbonveach.com/2017/11/08/tasting-notes-rock-hill-farms/): 2017-11-08 review explicitly identifies 100 proof; ABV is the recorded equivalent, and the review distinguishes this from bonded whiskey. This is the exact reviewed expression or sample, not a verified venue bottle, serving size, current stock, or other release.
+- [BourbonBlog February 6, 2015 Straight Edge review](https://bourbonblog.com/2015/02/06/straight-edge-bourbon-review/): 2015-02-06 launch-era review explicitly identifies the 84-proof Mercury Head wine-barrel finished bourbon. ABV is the recorded equivalent. This is the exact reviewed expression or sample, not a verified venue bottle, serving size, current stock, or other release.
+- [IWSC 2026 Auchentoshan Double Cask 12 judged sample](https://iwsc.net/results/detail/171615/double-cask-12-yo-single-malt-scotch-whisky): 2026 IWSC named Double Cask 12 Year 700 mL judged sample explicitly states 40% alcohol level; proof remains recorded. This is the exact reviewed expression or sample, not a verified venue bottle, serving size, current stock, or other release.
+- [IWSC 2024 Auchentoshan 18 judged sample](https://www.iwsc.net/results/detail/149828/auchentoshan-18yo-single-malt-scotch-whisky): 2024 IWSC named 18 Year 750 mL judged sample explicitly states 43% alcohol level; proof remains recorded. This is the exact reviewed expression or sample, not a verified venue bottle, serving size, current stock, or other release.
+- [ModernThirst December 11, 2018 Akashi White Oak blended tasting](https://modernthirst.com/2018/12/01/japanese-whisky-advent-calendar-2018-updated-daily/): 2018-12-11 named standard White Oak Akashi tasting lists 40% alcohol, consistent with the named Shin Group listing; proof remains recorded. This is the exact reviewed expression or sample, not a verified venue bottle, serving size, current stock, or other release.
+- [WhiskyCast May 2014 Hibiki 17 tasting](https://whiskycast.com/ratings/hibiki-17/): May 2014 named Hibiki 17 tasting explicitly states 43% ABV; proof remains recorded, no present production inference. This is the exact reviewed expression or sample, not a verified venue bottle, serving size, current stock, or other release.
+- [Wine Enthusiast July 1, 2015 Duke blind review](https://www.wineenthusiast.com/buying-guide/duke-kentucky-straight-bourbon-whiskey/): 2015-07-01 Buying Guide issue names Duke Kentucky straight bourbon at 44% alcohol, 750 mL; proof remains recorded. This is the exact reviewed expression or sample, not a verified venue bottle, serving size, current stock, or other release.
+- [Wine Enthusiast July 1, 2015 Jim Beam Bonded blind review](https://www.wineenthusiast.com/buying-guide/jim-beam-bonded/): 2015-07-01 Buying Guide issue states 50% alcohol and identifies the product as 100 proof in the review; four-year bonded sample only. This is the exact reviewed expression or sample, not a verified venue bottle, serving size, current stock, or other release.
+
+Akashi corroborated by the named [Shin Group listing](https://shingroupcorp.com/products/white-oak-akashi-blended-whisky/). The 2018 [Ichiro review](https://whiskycast.com/ratings/ichiros-malt-grain/) states 46.5%, unlike the recorded 46%; [James E. Pepper PXI review](https://modernthirst.com/2018/04/05/james-e-pepper-1776-sherry-finished-rye/) states 46% / 92 proof, unlike recorded 50% / 100 proof. Neither is a matching reference. Assess as distinct alternate sample contexts, not generalize to venue bottle.
+
+
+## Cycle 881 — four final exact numeric source checks, 2026-12-27
+
+All four pages opened and their named ABV fields explicitly checked. No current venue bottle, package, stock, pour or generic variant claim.
+
+- [The Fat Rum Pirate Cruzan Black Strap review](https://thefatrumpirate.com/cruzan-black-strap-rum-2): Named Black Strap review retrieved December 27, 2026 explicitly lists 40% ABV; publication and tasting dates not stated. Proof remains recorded. Exact reviewed reference, not a verified venue bottle, serving size, stock or other Cruzan expression.
+- [The Tequila Report December 23, 2025 Siete Leguas Blanco review](https://www.tequilareport.com/p/siete-leguas-blanco-tequila-review): 2025-12-23 review explicitly lists 40% ABV for the standard Blanco, not Blanco 47 or another expression. Proof remains recorded. Exact reviewed reference, not a verified venue bottle, serving size or stock.
+- [The Tequila Report June 17, 2026 Tapatio Reposado review](https://www.tequilareport.com/p/tapatio-reposado-tequila-review): 2026-06-17 review explicitly lists 40% ABV for standard Reposado. Proof remains recorded. Exact reviewed reference, not a verified venue bottle, serving size, stock or other expression.
+- [New Belgium Voodoo Ranger Juicy Haze exact brewer product page](https://www.newbelgium.com/beer/voodoo-ranger-juicy-haze-ipa): Named Juicy Haze brewer page explicitly lists 7.5% ABV, not original IPA, Juice Force or a generic hazy IPA. No proof is recorded. Product listing, not a verified venue package, serving or stock.
+
+Herradura Blanco and Singin in Havana retain recorded-only status: no Silver substitution, no assumption that a differently named brewery product confirms the venue entry.
+
+
+## Cycle 882 — exact Herradura Blanco producer bottle label, 2026-12-27
+
+Opened [named official Blanco page](https://www.herradura.com/blog/product/blanco/) and visually inspected its [exact 700 mL Blanco Original bottle photograph](https://www.herradura.com/wp-content/uploads/2024/08/Product-Blanco.png): **46% Alc. Vol.** is visible on the lower front label. This is not Silver or a generic brand-page footer, and proof is not explicitly visible. Recorded 40% / 80 proof remains unchanged, but the product enters Label checks and numeric recall excludes the ambiguous reference. No venue bottle, market, serving size, or proof is inferred.
