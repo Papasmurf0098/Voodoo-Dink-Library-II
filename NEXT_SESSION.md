@@ -16,6 +16,10 @@ Earlier actual 954,947,939 evidence retained in [959 recovery archive](NEXT_SESS
 
 ## Resume the current batch
 
+## Candidate 966 — exact named strength question
+
+“How strong is Monkey Shoulder?” opens the stored 40% reference and bottle caveat, while cocktail and vintage-dependent wine show the existing unknown-strength scope without calculation. Exact query return and source focus; RED2→GREEN2, final related and archive guards 10/10 each zone. No data or venue/serving claim.
+
 ## Candidate 965 — preserve exact verified 959 development archive
 
 Five source documents from actual published main959, 47151 bytes, prior recovery links and candidate headings retained, unchanged <50k active memory guard. No catalog or runtime behavior change.
