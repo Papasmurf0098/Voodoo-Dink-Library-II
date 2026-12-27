@@ -13,31 +13,15 @@ Earlier detailed metrics through 916 are archived in [exact verified snapshot](M
 | Current supplemental samples | 301 (161 Whiskey,91 Spirit,35 Wine,13 Beer,1 RTD), 277 aroma,296 palate/texture,255 finish. |
 | Physical device | Desktop CSS viewport and text simulation only; physical iPhone/VoiceOver/install-disconnect unverified. |
 
-Older measured results remain in the exact archives.
+Older measured results, including candidates 917–924, remain in the exact archives. [976 metrics snapshot](METRICS_HISTORY_through-976.md).
 
 Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Through 635](METRICS_HISTORY_through-635.md) · [Through 710](METRICS_HISTORY_through-710.md) · [Through 813](METRICS_HISTORY_through-813.md) · [Through 899](METRICS_HISTORY_through-899.md). [Latest archive manifest](audits/docs-archive-through-899.json).
 
 
 
-- Candidate 917: seven existing source intents visible in one collapsed Refine control; 6/6/3/1/1/1/1 source rows, no product count conflation. Native disclosure, select and action 44px minimum authored CSS; broad61/61 plus practice guard1/1 in each zone. Actual browser geometry pending.
-
-- Candidate 918: exact chart → 13 Happy Hour or 5 Fat Tuesday listed food dishes in one synthetic DOM action; reverse one action. No new food records or pairings. 21/21 plus active recall guard1/1 both zones; actual mobile geometry pending.
-
-- Candidate 919: five recorded food program scopes link to two existing beverage charts (six or one source rows), one explicit action, preserves query context via Back. Resynchronizing actual optional food and debounce readiness fixes test isolation; 20/20 affected each zone; no user or device measured behavior.
-
-- Candidate 920: repeat chart↔food navigation now requires one focus action without re-entering subgroup, text or matching preference; no additional control. Related22/22 in both zones; simulated DOM, not measured physical device.
-
-- Candidate 921: fresh source-only chart/section link reaches correct focus without an extra action; ordinary search, explicit anchor, restore kept. Related15/15 each zone; no geometry claim.
-
 Earlier exact verification for 916 and 906 is retained in [through-929 metrics archive](METRICS_HISTORY_through-929.md).
 
-- Candidate 922: one dead action removed from revealed synthetic group-rate cards, legitimate product inspection and menu source retained; function/handler validate canonical ID. Browser observation on 916 and RED test reproduce the defect; affected22/22 each zone.
-
-- Candidate 923: one explicit date-aware choice reduces exact-program lookup after opening Refine; seven New York weekday mappings plus midnight/DST. UTC15+1, NY16/16. No measured real-user effect or live service assertion.
-
 Exact verified documentation through 916: [Through 916](METRICS_HISTORY_through-916.md). [Archive manifest](audits/docs-archive-through-916.json).
-
-- Candidate 924: five exact verified916 main docs 43,204 bytes archived; active five from 58,215 to 35,533 before final record, all prior links intact. 75/75 archive, worker and layout tests each zone, no runtime performance claim.
 
 - Candidate 934 synthetic exact Raw Oysters + Wine fixture: 0 drink profiles with Happy Hour oysters words; clear-food-only action advertises and yields exactly 3 reviewed pairings, preserving selected dish and family. Not a real-world outcome.
 
@@ -58,3 +42,8 @@ Exact verified documentation through 965: [Through 965](METRICS_HISTORY_through-
 - Candidate 975: equivalent result identities for all catalog names/aliases; 3,600 synthetic lookups 15,597ms scanning vs 17.9ms indexed, one busy Node run. No measured UI latency claim.
 
 Exact verified documentation through 971: [Through 971](METRICS_HISTORY_through-971.md). [Manifest](audits/docs-archive-through-971.json).
+
+- Candidate 978 synthetic exact named comparison: remove only Wine family while retaining listed menu and query; one explicit action, exact answer focus, no auto-open.
+- Candidate 980 exact price/ABV known single scope now visible before opening source; no measured real-user latency.
+
+Exact verified documentation through 976: [Through 976](METRICS_HISTORY_through-976.md). [Manifest](audits/docs-archive-through-976.json).

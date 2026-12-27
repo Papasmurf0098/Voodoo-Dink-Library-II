@@ -22,27 +22,19 @@
 
 **Verified revision 971 ([PR265](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/265)):** 1,761 tests per zone, 219 exact deployed paths; five desktop narrow-text views with zero measured layout issues or undersized targets. [CI](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52083790014) · [Pages](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52084922982) · [Detailed handoff](NEXT_SESSION.md).
 
-**Candidate 976:** Archive exact 971 verified development documents.
+**Verified revision 976 ([PR266](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/266)):** 1,776 tests per zone, 225 exact deployed paths. Four desktop 320×568/root32 views had zero measured layout issues or undersized targets. [CI](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52085450461) · [Pages](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52086678735) · [Detailed handoff](NEXT_SESSION.md).
 
-**Candidate 975:** Index exact listed names without changing matches.
+**Published candidates 966–976:** exact prior details in [976 release archive](RELEASE_NOTES_HISTORY_through-976.md).
 
-**Candidate 974:** Group search examples for faster recognition.
+**Candidate 981:** Archive verified 976 documents.
 
-**Candidate 973:** Named drink/dish questions open the exact reviewed pairing or an honest evidence gap, not a guessed recommendation.
+**Candidate 980:** Immediate dated source-scoped regular price and reference ABV.
 
-**Candidate 972:** Exact two-dish questions open the reviewed shared-pairing table, keeping original selection recoverable.
+**Candidate 979:** Exact identity, origin and producer questions.
 
-**Candidate 971:** Archive actual verified 965 documentation and retain recovery history.
+**Candidate 978:** One sufficient filter recovery.
 
-**Candidate 970:** One collapsed example guide makes exact questions discoverable without opening a profile or changing filters.
-
-**Candidate 969:** Exact named comparisons open the existing side-by-side profile reference with original search and filters retained.
-
-**Candidate 968:** Exact dish price questions display all recorded regular service and portion rates without changing the selected pairing dish.
-
-**Candidate 967:** Exact named drink prices show only verified regular placements and units, or an explicit unknown.
-
-**Candidate 966:** Exact named strength questions present existing reference and recipe/vintage qualifiers, never inferred ABV.
+**Candidate 977:** Exact excluded identity notice.
 
 **Published candidates 960–965:** Full exact details in [965 release archive](RELEASE_NOTES_HISTORY_through-965.md).
 
@@ -113,3 +105,5 @@ Exact verified documentation through 959: [Through 959](RELEASE_NOTES_HISTORY_th
 Exact verified documentation through 965: [Through 965](RELEASE_NOTES_HISTORY_through-965.md). [Manifest](audits/docs-archive-through-965.json).
 
 Exact verified documentation through 971: [Through 971](RELEASE_NOTES_HISTORY_through-971.md). [Manifest](audits/docs-archive-through-971.json).
+
+Exact verified documentation through 976: [Through 976](RELEASE_NOTES_HISTORY_through-976.md). [Manifest](audits/docs-archive-through-976.json).
