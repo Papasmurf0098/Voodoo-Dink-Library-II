@@ -63,3 +63,5 @@ Exact historical snapshots: [Through 499](BACKLOG_HISTORY_through-499.md) · [Th
 [Archive 1056](BACKLOG_HISTORY_through-1056.md). [Manifest](audits/docs-archive-through-1056.json).
 
 [Archive 1061](BACKLOG_HISTORY_through-1061.md).
+
+[Archive 1066](BACKLOG_HISTORY_through-1066.md).
