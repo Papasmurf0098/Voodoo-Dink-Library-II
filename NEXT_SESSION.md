@@ -44,30 +44,10 @@ a17d8939de3f2f86baf4f19217e3a79a14e74395
 [1061](NEXT_SESSION_HISTORY_through-1061.md) · [1066](NEXT_SESSION_HISTORY_through-1066.md) · [1071](NEXT_SESSION_HISTORY_through-1071.md) · [1076](NEXT_SESSION_HISTORY_through-1076.md) · [1082](NEXT_SESSION_HISTORY_through-1082.md) · [1087](NEXT_SESSION_HISTORY_through-1087.md) · [1092](NEXT_SESSION_HISTORY_through-1092.md) · [1097](NEXT_SESSION_HISTORY_through-1097.md) · [1102](NEXT_SESSION_HISTORY_through-1102.md) · [1107](NEXT_SESSION_HISTORY_through-1107.md) · [1112](NEXT_SESSION_HISTORY_through-1112.md) · [1117](NEXT_SESSION_HISTORY_through-1117.md) · [1122](NEXT_SESSION_HISTORY_through-1122.md) · [1127](NEXT_SESSION_HISTORY_through-1127.md) · [1133](NEXT_SESSION_HISTORY_through-1133.md) · [1138](NEXT_SESSION_HISTORY_through-1138.md) · [1146](NEXT_SESSION_HISTORY_through-1146.md) · [1158](NEXT_SESSION_HISTORY_through-1158.md) · [1166](NEXT_SESSION_HISTORY_through-1166.md) · [1175](NEXT_SESSION_HISTORY_through-1175.md)
 224954e3f5ad80df0694690a17e4d9394438c23b 353df16a840f5bcaed8b037f5ef8632f9ebd0640 0ec962274db03360d3d19f6c4d2ce58d5befe7b4 3b223a666778f379eedc8f11abe0d98b3d7b25e7 5c16b0d3efc62970db29c1db7539843d1377716d
 
-## Verified 1183 (PR302)
-Main 02914ac421c8b3685f17133a24cdde5cbd43f278; 2,366/zone,460 paths; exact comparison QA. [Exact archive](NEXT_SESSION_HISTORY_through-1183.md).
-
-## Candidate 1194 — separate discovery guide + verified 1183 archive. [Manifest](audits/docs-archive-through-1183.json).
-
-## Candidate 1193 — scoped palate preview.
-
-## Candidate 1192 — v31 layout QA.
-
-## Candidate 1191 — reciprocal budget Return.
-
-## Candidate 1190 — scoped name search.
-
-## Candidate 1189 — pagination.
-
-## Candidate 1188 — budget cue/test fix.
-
-## Candidate 1187 — v30 table QA.
-
-## Candidate 1186 — focus separate result.
-
-## Candidate 1185 — separate scoped previews.
-
-## Candidate 1184 — exact price scope.
+## Verified 1194 (PR303)
+Main ab572b5171af49eaf310d060ce16abac857d2ecb; 2,395/zone,466 paths; three live table flows. [Archive](NEXT_SESSION_HISTORY_through-1194.md) · [Manifest](audits/docs-archive-through-1194.json).
+Candidate 1200 guide; Candidate 1199 named sides; Candidate 1198 v32; Candidate 1197 source Return; Candidate 1196 three-card jumps + centered clear; Candidate 1195 group navigation.
+Candidate 1194, Candidate 1193, Candidate 1192, Candidate 1191, Candidate 1190, Candidate 1189, Candidate 1188, Candidate 1187, Candidate 1186, Candidate 1185, Candidate 1184 · [prior archive](NEXT_SESSION_HISTORY_through-1183.md). [Manifest](audits/docs-archive-through-1183.json).
 
 Candidate 1183, Candidate 1182, Candidate 1181, Candidate 1180, Candidate 1179, Candidate 1178, Candidate 1177, Candidate 1176 · [verified recovery](NEXT_SESSION_HISTORY_through-1183.md). [Manifest](audits/docs-archive-through-1175.json).
 

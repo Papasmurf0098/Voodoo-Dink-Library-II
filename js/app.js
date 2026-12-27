@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1194;
+const APP_REVISION = 1200;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -84,7 +84,7 @@ function searchQuestionExamplesMarkup(questions){
 function searchQuestionGroupContent(group,index){
   if(index!==2)return searchQuestionExamplesMarkup(group.questions);
   return '<nav class="search-question-topic-nav search-question-subtopic-nav" aria-label="Jump to drink question type">'+DRINK_QUESTION_SUBTOPICS.map(([label],i)=>`<button type="button" class="text-button" data-action="search-question-subtopic" data-subtopic="${i}" aria-controls="searchQuestionSubtopic${i}Title">${escapeHtml(label)}</button>`).join('')+'</nav>'+
-    DRINK_QUESTION_SUBTOPICS.map(([label,questions],i)=>`<section class="search-question-subtopic" aria-labelledby="searchQuestionSubtopic${i}Title"><h4 id="searchQuestionSubtopic${i}Title" tabindex="-1">${escapeHtml(label)}</h4>${label==='Two-drink study'?'<p>Choose a supported tasting stage, original field, reviewed dish, one shared regular price placement, or explicitly sourced ABV / proof. Start the two-card round only when ready; answers stay hidden until Reveal.</p>':label==='Short names & dishes'?'<p>Choose each exact name before the answer. Some pairings choose the dish first, then the drink. Choose two dishes to see shared reviewed pairings. No shared reviewed match? When available, open separate options to keep the family or budget. In large lists, find a drink by name. Recorded regular price matches are dated; confirm current price and unit. Use Choose another name or the stage return to change a name. Drink prices and food prices stay separate. Reference differences compare recorded amounts or points, not serving size. Pairings are editorial; wording is not allergen verification.</p>':''}${searchQuestionExamplesMarkup(questions)}</section>`).join('');
+    DRINK_QUESTION_SUBTOPICS.map(([label,questions],i)=>`<section class="search-question-subtopic" aria-labelledby="searchQuestionSubtopic${i}Title"><h4 id="searchQuestionSubtopic${i}Title" tabindex="-1">${escapeHtml(label)}</h4>${label==='Two-drink study'?'<p>Choose a supported tasting stage, original field, reviewed dish, one shared regular price placement, or explicitly sourced ABV / proof. Start the two-card round only when ready; answers stay hidden until Reveal.</p>':label==='Short names & dishes'?'<p>Choose each exact name before the answer. Some pairings choose the dish first, then the drink. Choose two dishes to see shared reviewed pairings. No shared reviewed match? When available, open separate options to keep the family or budget. In large lists, find a drink by name. When shown, Jump to and Back to move between dish groups. Recorded regular price matches are dated; confirm current price and unit. Use Choose another name or the stage return to change a name. Drink prices and food prices stay separate. Reference differences compare recorded amounts or points, not serving size. Pairings are editorial; wording is not allergen verification.</p>':''}${searchQuestionExamplesMarkup(questions)}</section>`).join('');
 }
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
@@ -1808,6 +1808,17 @@ function handleClick(event) {
     tablePairing.open=true;renderTablePairing(getFiltered());syncUrl();
     field.focus({preventScroll:true});field.scrollIntoView?.({block:'center',behavior:'instant'});return;
   }
+  if(action==='table-separate-second-jump'||action==='table-separate-first-return'){
+    const detail=document.querySelector('#tablePairingSeparateNonalcoholic'),forward=action==='table-separate-second-jump';
+    const button=detail.querySelector(forward?'#tableSeparateSecondJump':'#tableSeparateFirstReturn');
+    if(searchTimer||searchComposing||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||!tablePairing?.open||
+      detail.hidden||!detail.open||actionTarget!==button||!button?.isConnected||button.disabled||button.closest('details:not([open]),[hidden],[inert]'))return;
+    const prospect=separateTableProspect(tablePairing.primary,tablePairing.second);
+    if(!prospect||prospect.selection.legacy||prospect.shown[0].length<SEPARATE_TABLE_JUMP_THRESHOLD||button.dataset.scopeKey!==prospect.previewKey)return;
+    const target=detail.querySelector(forward?'#tableSeparateDish1':'#tableSeparateDish0');
+    if(!target||target.closest('[hidden],[inert]'))return;
+    target.focus({preventScroll:true});target.scrollIntoView?.({block:'center',behavior:'instant'});checkpointCollectionPosition();return;
+  }
   if(action==='table-separate-more'){
     const detail=document.querySelector('#tablePairingSeparateNonalcoholic');
     if(searchTimer||searchComposing||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||!tablePairing?.open||
@@ -1830,7 +1841,7 @@ function handleClick(event) {
   if(action==='table-separate-search-clear'){
     const field=document.querySelector('#tableSeparateSearch'),button=document.querySelector('#tableSeparateSearchControls button');
     if(actionTarget!==button||button.hidden||button.disabled||!actionTarget.isConnected)return;
-    if(updateSeparateTableNameSearch(''))field.focus({preventScroll:true});
+    if(updateSeparateTableNameSearch('')){field.focus({preventScroll:true});field.scrollIntoView?.({block:'center',behavior:'instant'});checkpointCollectionPosition();}
     return;
   }
   if(action==='table-pairing-search-clear'){
@@ -5403,6 +5414,8 @@ function individualMenuNonalcoholic(id){
 // category or valid regular-price scope. Never widen arbitrary text,
 // private selections, other evidence filters, or historical-only results.
 const SEPARATE_TABLE_PREVIEW=6;
+// Three full cards span several screens at larger text.
+const SEPARATE_TABLE_JUMP_THRESHOLD=3;
 function validSeparatePreviewCheckpoint(value){
   return value&&typeof value.key==='string'&&value.key.length<=1000&&Array.isArray(value.counts)&&value.counts.length===2&&value.counts.every(count=>Number.isInteger(count)&&count>=SEPARATE_TABLE_PREVIEW&&count<=360)?{key:value.key,counts:[...value.counts]}:null;
 }
@@ -5522,7 +5535,9 @@ function renderSeparateTableOptions(primary,second,hasShared){
     const count=shown[index].length,total=filtered[index].length;
     return count<total?'<button type="button" class="text-button table-separate-more" data-action="table-separate-more" data-dish="'+escapeAttribute(dish.id)+'" data-shown="'+count+'" data-total="'+total+'" data-scope-key="'+escapeAttribute(previewKey)+'" aria-controls="tableSeparateOptions">Show '+Math.min(SEPARATE_TABLE_PREVIEW,total-count)+' more · '+escapeHtml(dish.name)+'</button>':'';
   };
-  const markup=dishes.map((dish,index)=>`<section data-separate-dish="${escapeAttribute(dish.id)}" aria-labelledby="tableSeparateDish${index}"><h3 id="tableSeparateDish${index}">${escapeHtml(dish.name)} (${query?filtered[index].length+' of '+groups[index].length+' matching':groups[index].length})</h3>${shown[index].length<filtered[index].length?'<p>First '+shown[index].length+' alphabetically; not a ranking.</p>':''}${!groups[index].length?'<p>No reviewed menu-listed suggestion in this selection.</p>':!filtered[index].length?'<p>No separate option matches this name search.</p>':''}<ul>${shown[index].map(({entry,pair})=>`<li data-separate-drink="${escapeAttribute(entry.id)}"><button type="button" class="text-button table-separate-open" data-drink-id="${escapeAttribute(entry.id)}" data-separate-dish="${escapeAttribute(dish.id)}" data-table-primary="${escapeAttribute(primary.id)}" data-table-secondary="${escapeAttribute(second.id)}" aria-label="Open ${escapeAttribute(entry.name)} for ${escapeAttribute(dish.name)}"><strong>${escapeHtml(entry.name)}</strong> ↗</button>${priceMarkup(entry)}${selection.legacy?'':separateTablePalateMarkup(entry)}<p>${escapeHtml(pair.reason||'No specific pairing reason documented.')}</p>${pairingGuidance(entry,pair).map(note=>`<small>${escapeHtml(note)}</small>`).join('')}</li>`).join('')}</ul>${moreMarkup(dish,index)}</section>`).join('');
+  const jumpEnabled=!selection.legacy&&shown[0].length>=SEPARATE_TABLE_JUMP_THRESHOLD;
+  const groupNav=(forward)=>jumpEnabled?'<button type="button" id="'+(forward?'tableSeparateSecondJump':'tableSeparateFirstReturn')+'" class="text-button table-separate-navigation" data-action="'+(forward?'table-separate-second-jump':'table-separate-first-return')+'" data-scope-key="'+escapeAttribute(previewKey)+'" aria-controls="tableSeparateDish'+(forward?'1':'0')+'">'+escapeHtml((forward?'Jump to ':'Back to ')+dishes[forward?1:0].name+(forward?' ↓':' ↑'))+'</button>':'';
+  const markup=groupNav(true)+dishes.map((dish,index)=>`<section data-separate-dish="${escapeAttribute(dish.id)}" aria-labelledby="tableSeparateDish${index}"><h3 id="tableSeparateDish${index}" tabindex="-1">${escapeHtml(dish.name)} (${query?filtered[index].length+' of '+groups[index].length+' matching':groups[index].length})</h3>${index===1?groupNav(false):''}${shown[index].length<filtered[index].length?'<p>First '+shown[index].length+' alphabetically; not a ranking.</p>':''}${!groups[index].length?'<p>No reviewed menu-listed suggestion in this selection.</p>':!filtered[index].length?'<p>No separate option matches this name search.</p>':''}<ul>${shown[index].map(({entry,pair})=>`<li data-separate-drink="${escapeAttribute(entry.id)}"><button type="button" class="text-button table-separate-open" data-drink-id="${escapeAttribute(entry.id)}" data-separate-dish="${escapeAttribute(dish.id)}" data-table-primary="${escapeAttribute(primary.id)}" data-table-secondary="${escapeAttribute(second.id)}" aria-label="Open ${escapeAttribute(entry.name)} for ${escapeAttribute(dish.name)}"><strong>${escapeHtml(entry.name)}</strong> ↗</button>${priceMarkup(entry)}${selection.legacy?'':separateTablePalateMarkup(entry)}<p>${escapeHtml(pair.reason||'No specific pairing reason documented.')}</p>${pairingGuidance(entry,pair).map(note=>`<small>${escapeHtml(note)}</small>`).join('')}</li>`).join('')}</ul>${moreMarkup(dish,index)}</section>`).join('');
   if(content.innerHTML!==markup)content.innerHTML=markup;
   detail.hidden=false;
 }
@@ -8860,7 +8875,8 @@ function refreshSeparateBudgetReturn(entry){
   button.type='button';button.id='separateTableBudgetReturn';button.className='text-button profile-price-return';
   button.dataset.profileSection='profileService';button.dataset.profileSeparateBudgetReturn='';
   button.setAttribute('aria-controls','separateTableBudgetMatch');button.textContent='Back to table budget ↑';
-  price.append(button);
+  const firstSource=price.querySelector("div > small");
+  if(firstSource)firstSource.before(button);else price.append(button);
 }
 function separateServicePairingMarkup(entry,summary){
   const context=tableSeparateProfileContext(entry);
