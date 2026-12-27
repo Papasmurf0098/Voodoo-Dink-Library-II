@@ -33,3 +33,5 @@ Exact verified documentation through 971: [Through 971](BACKLOG_HISTORY_through-
 Exact verified documentation through 976: [Through 976](BACKLOG_HISTORY_through-976.md). [Manifest](audits/docs-archive-through-976.json).
 
 Exact verified documentation through 981: [Through 981](BACKLOG_HISTORY_through-981.md). [Manifest](audits/docs-archive-through-981.json).
+
+Exact verified documentation through 987: [Through 987](BACKLOG_HISTORY_through-987.md). [Manifest](audits/docs-archive-through-987.json).

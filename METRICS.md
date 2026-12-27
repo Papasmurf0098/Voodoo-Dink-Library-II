@@ -13,7 +13,7 @@ Earlier detailed metrics through 916 are archived in [exact verified snapshot](M
 | Current supplemental samples | 301 (161 Whiskey,91 Spirit,35 Wine,13 Beer,1 RTD), 277 aroma,296 palate/texture,255 finish. |
 | Physical device | Desktop CSS viewport and text simulation only; physical iPhone/VoiceOver/install-disconnect unverified. |
 
-Older measured results, including candidates 917–981, remain in the exact archives. [976 metrics snapshot](METRICS_HISTORY_through-976.md).
+Older measured results, including candidates 917–987, remain in the exact archives. [976 metrics snapshot](METRICS_HISTORY_through-976.md).
 
 Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Through 635](METRICS_HISTORY_through-635.md) · [Through 710](METRICS_HISTORY_through-710.md) · [Through 813](METRICS_HISTORY_through-813.md) · [Through 899](METRICS_HISTORY_through-899.md). [Latest archive manifest](audits/docs-archive-through-899.json).
 
@@ -54,3 +54,7 @@ Exact verified documentation through 976: [Through 976](METRICS_HISTORY_through-
 Exact verified documentation through 981: [Through 981](METRICS_HISTORY_through-981.md). [Manifest](audits/docs-archive-through-981.json).
 
 - Verified981 desktop CSS320×568/root32: Mimosa answer button419px, Bud Light258px, unknown Meiomi177px; zero horizontal issues or undersized targets. Prioritize shorter hierarchy without reducing type or omitting material facts.
+
+- Candidate 988 authored direct answer line-height 1.35, type unchanged; candidate989 expected +20px internal text width at 320 (229→249), actual comparison pending. Candidate990 exact reference status removes redundant empty result box. Candidate991 exact category query synthetic listed Bourbon/Ribeye7 and White wine Raw Oysters+Gumbo1, explicit scope/return. No measured UI latency or physical-device claim.
+
+Exact verified documentation through 987: [Through 987](METRICS_HISTORY_through-987.md). [Manifest](audits/docs-archive-through-987.json).
