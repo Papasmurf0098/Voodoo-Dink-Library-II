@@ -28,7 +28,7 @@ test('comparison distinguishes actual menu conflict, differing source samples, a
  });
  await comparison('slaughter-house-american-whiskey','bakers-7-year-single-barrel-bourbon',ui=>{
   assert.deepEqual([...ui.$(row).querySelectorAll('[data-strength-evidence]')].map(c=>c.dataset.strengthEvidence),['conflict','label-check']);
-  assert.equal(ui.$(row).querySelector('a'),null);
+  const cells=[...ui.$(row).querySelectorAll('[data-strength-evidence]')];assert.equal(cells[0].querySelector('a'),null);assert.match(cells[1].querySelector('a').href,/breakingbourbon/);assert.match(cells[1].textContent,/Label check needed/);
  });
  await comparison('caymus','the-big-lebowski',ui=>{
   assert.equal(ui.$(row).querySelector('[data-strength-evidence]'),null);
