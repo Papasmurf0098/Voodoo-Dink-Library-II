@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 870:** Opening a drink from a regular-price search keeps the exact matching price, menu placement, printed unit and dated source visible near the title. Other full menu rates remain in the service brief; ordinary browsing and shared profile links stay uncluttered.
+
 **Candidate 869:** If opening takes longer than 15 seconds or the main app module fails, the original startup screen offers a retry that preserves saved data. Optional remote typography loads without intentionally blocking screen rendering; system fallback remains, and normal app-level recovery is unchanged. This addresses a reproducible missing recovery path; the exact cause of the earlier cloud-browser stall remains unverified.
 
 **Candidate 868:** Search between two dollar values (for example, between $10 and $15) in any regular menu price lookup. Both endpoints count, exact printed units and portions remain distinct, invalid reversed bounds explain how to correct, and specials are not silently included.

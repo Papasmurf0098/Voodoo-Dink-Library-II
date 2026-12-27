@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 869;
+const APP_REVISION = 870;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -5029,6 +5029,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
         </div>
       </section>
 
+      ${profilePriceLookupMarkup(entry)}
       <section class="profile-facts">
         ${factMarkup('Producer', entry.producer)}
         ${factMarkup('Origin', entry.origin?.display)}
@@ -7361,6 +7362,26 @@ function toggleLabelCheck(id=state.selectedId){
   }
   updateFavoriteUI();
   showToast((active?'Removed from Label checks · still in Saved':'Added to Label checks')+(favoriteOk&&groupsOk?'':' · kept in this session; back up before leaving'));
+}
+// Keep the price answer near the title only when an explicit current
+// library price query matches this exact named regular menu placement.
+function profilePriceLookupMarkup(entry){
+  const query=activeRegularDrinkPriceQuery();
+  if(!query||studyRound)return '';
+  const rates=matchingRegularDrinkPriceRates(entry,query,state.menuSection);
+  if(!rates.length)return '';
+  const groups=new Map();
+  for(const rate of rates){
+    const key=JSON.stringify([rate.sourceUrl,rate.checkedAt]);
+    if(!groups.has(key))groups.set(key,{...rate,rates:[]});
+    groups.get(key).rates.push(rate);
+  }
+  return `<aside id="profilePriceLookup" class="profile-price-lookup" aria-label="Matching published regular price">
+    <h2>Matching published regular price</h2>
+    ${[...groups.values()].map(group=>`<div>${group.rates.map(rate=>`<p><strong>${escapeHtml(rate.rate)}</strong> · ${escapeHtml(rate.section==='brunch'?'Brunch · '+rate.heading:rate.heading)}</p>`).join('')}
+    <small>Checked ${escapeHtml(group.checkedAt)} · Confirm current price, unit and service.</small>
+    ${safeUrl(group.sourceUrl)?` <a class="text-button" href="${escapeAttribute(safeUrl(group.sourceUrl))}" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular menu price source (opens in a new tab)">Menu source ↗</a>`:''}</div>`).join('')}
+  </aside>`;
 }
 function otherMenuPriceMarkup(entry) {
   const price=getPublishedOtherMenuPrice(entry);

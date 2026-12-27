@@ -1244,3 +1244,9 @@ body { background-color: var(--obsidian); }
 @media (max-width: 640px) { .profile-hero__strength .strength-source-jump { margin-left: 0; } }
 
 .compare-price-source:not([hidden]) { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+
+.profile-price-lookup { padding: 10px 14px; margin: 0 0 15px; border: 1px solid var(--glass-line); border-radius: 12px; overflow-wrap: anywhere; min-width: 0; }
+.profile-price-lookup h2 { font-size: .9rem; margin: 0 0 6px; color: var(--muted); }
+.profile-price-lookup p { margin: 2px 0 5px; }
+.profile-price-lookup strong { color: var(--gold); }
+.profile-price-lookup a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
