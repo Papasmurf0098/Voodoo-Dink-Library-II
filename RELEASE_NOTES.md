@@ -26,55 +26,27 @@
 
 **Published candidates 966–976:** exact prior details in [976 release archive](RELEASE_NOTES_HISTORY_through-976.md).
 
-**Candidate 981:** Archive verified 976 documents.
+**Verified revision 981 ([PR267](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/267)):** 1,791 tests each zone, 231 exact deployed paths; five desktop 320×568/root32 views zero measured issues or undersized targets. Long direct answer layout remains a refinement opportunity. [CI](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52087068893) · [Pages](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52088643705) · [Handoff](NEXT_SESSION.md).
 
-**Candidate 980:** Immediate dated source-scoped regular price and reference ABV.
+**Published candidates 977–981:** exact prior details in [981 release archive](RELEASE_NOTES_HISTORY_through-981.md).
 
-**Candidate 979:** Exact identity, origin and producer questions.
+**Candidate 987:** Archive verified 981 documents.
 
-**Candidate 978:** One sufficient filter recovery.
+**Candidate 986:** Exact general style question using existing sourced guide, plus exact-row membership guard.
 
-**Candidate 977:** Exact excluded identity notice.
+**Candidate 985:** Complete brief scoped palate/ingredient previews and recipe warning.
+
+**Candidate 984:** Exact concise editorial pairing rationale and evidence gap.
+
+**Candidate 983:** Family-qualified exact dish and shared table pairing questions.
+
+**Candidate 982:** Exact separate meal/portion price and brief menu components.
 
 **Published candidates 960–965:** Full exact details in [965 release archive](RELEASE_NOTES_HISTORY_through-965.md).
 
 **Published candidates 940–959:** Full exact notes are preserved in the [959 release archive](RELEASE_NOTES_HISTORY_through-959.md).
 
-**Candidate 939:** Counted source actions explicitly name menu dishes, not drink pairings; accessible names clarify the retained dish and unchanged filters.
-
-**Candidate 938:** Positive food-special search matches can now offer the exact number of reviewed pairings available by clearing only the food words, keeping the current dish and all drink filters.
-
-**Candidate 937:** One context-checked return from local food lookup to the exact originating selected-dish note, preserving local words and drink filters; existing typed-search return takes priority.
-
-**Candidate 936:** Exact selected-dish special notes open their separately counted source menu without changing the pairing dish, drink search or filters. Same local lookup can be resumed rather than reset.
-
-**Candidate 935:** Preserve exact verified 929 main documentation and compact the active recovery memory before it reaches the fixed 50 kB limit.
-
-**Candidate 934:** After choosing a food-special dish, a zero-match beverage search can show the exact count of reviewed pairings reachable by clearing only the food words, keeping dish and all other filters.
-
-**Candidate 933:** Recognizes explicit spoken-number and food-menu wording variants; tested repeated reload with temporarily unavailable optional menu retains exact food lookup context. Actual dictation not verified.
-
-**Candidate 932:** Exact food program search explains pending or unavailable optional food data separately from drink results, with guarded retry and no focus theft on late recovery.
-
-**Candidate 931:** One focus-only contextual return from an exact food lookup to its global search action, without clearing local words or creating another history entry. Existing beverage reference action stays separate.
-
-**Candidate 930:** Exact typed food special searches offer eight separately counted source-menu shortcuts while preserving ordinary drink results, prior filters and selected pairing dish. Zero-result explicit submit focuses the actual food shortcut, not an empty list.
-
-**Candidate 924:** Compacted active five development documents below the unchanged 50 kB guard; preserved exact verified 916 main files and all archive links.
-
-**Candidate 923:** One optional venue-weekday shortcut in the existing Refine program chooser; revalidates stale midnight and preserves filter/back state. Recorded menu reference, not current service confirmation.
-
-**Candidate 922:** Remove a live-observed enabled but meaningless Inspect full profile button from synthetic program group-rate cards; exact named product cards retain inspection and source return.
-
-**Candidate 921:** Fresh direct source-only query links now focus the actual answer, consistent with Enter, while ordinary results, anchors and saved same-tab history remain unchanged.
-
-**Candidate 920:** The chart returns to an already open compatible food lookup without discarding its exact subgroup, words or matching preference. Explicit Browse all returns when that lookup closes or changes scope.
-
-**Candidate 919:** Starting from Fat Tuesday or any of four Happy Hour food scopes can open the corresponding separate beverage program chart and preserve food lookup and other drink filters. Same program uses a focus-only return.
-
-**Candidate 918:** Happy Hour and Fat Tuesday published beverage charts open separate exact food menus (13 and 5 dishes), with fast return and no drink filter or selected dish changes. No inferred pairing.
-
-**Candidate 917:** Refine now offers a collapsed, counted list of seven exact published beverage program charts; explicit Open preserves drink filters and Back restores the original query. No product eligibility inference.
+**Published candidates 917–939:** exact descriptions retained in the [981 release archive](RELEASE_NOTES_HISTORY_through-981.md).
 
 Earlier release notes and full verified history are preserved at exact source.
 
@@ -107,3 +79,5 @@ Exact verified documentation through 965: [Through 965](RELEASE_NOTES_HISTORY_th
 Exact verified documentation through 971: [Through 971](RELEASE_NOTES_HISTORY_through-971.md). [Manifest](audits/docs-archive-through-971.json).
 
 Exact verified documentation through 976: [Through 976](RELEASE_NOTES_HISTORY_through-976.md). [Manifest](audits/docs-archive-through-976.json).
+
+Exact verified documentation through 981: [Through 981](RELEASE_NOTES_HISTORY_through-981.md). [Manifest](audits/docs-archive-through-981.json).
