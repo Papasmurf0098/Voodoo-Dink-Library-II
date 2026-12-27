@@ -13,6 +13,10 @@ Earlier verified 934 and 929 full evidence preserved in exact [939 recovery arch
 
 ## Resume the current batch
 
+## Candidate 952 — generic weekday search focus follows source-choice order
+
+Explicit submission previously focused/scrolled to the second source (food), potentially hiding the beverage choice above it on a short phone. Focus and scroll now follow actual displayed order, without opening either source or changing explicit food/drink-only behavior. RED1→GREEN1, final related and archive guards 15/15 each zone.
+
 ## Candidate 951 — dated food search to selected-dish pairing recovery
 
 Explicit today-food query with an exact recorded weekday dish now offers counted clear-only pairing recovery; Monday Fried Oyster Po’ Boy + Wine 0→2; no drink price/availability or special-preparation pairing claim. Wednesday Raw Oysters 0→3 action invalidates at venue midnight, refreshes Thursday source before any clearing. Generic today-specials stays ambiguous. RED2→GREEN2; related10/10 UTC, final related and archive guards 21/21 each zone.
