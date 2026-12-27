@@ -74,6 +74,8 @@ Main 0ec962274db03360d3d19f6c4d2ce58d5befe7b4; 2,291/zone,442 paths; scope QA ar
 ## Verified 1166 (PR300)
 Main 3b223a666778f379eedc8f11abe0d98b3d7b25e7; 2,314 tests/zone, 448 paths. 320×568/root32 first/second scope and Return fully visible and center-hit; four oyster choices reachable by Tab, exact two returns. Budget $8 yielded two verified $7 regular placements; independent finish and evidence-gap references checked. [Exact archive](NEXT_SESSION_HISTORY_through-1166.md).
 
+## Candidate 1177 — exact reference-only proof/ABV point differences, scope in source row, no serving inference.
+
 ## Candidate 1176 — exact price difference in matched regular placements only, spoken more/less and mixed scopes.
 
 ## Candidate 1175 — archive verified 1166 with measured QA. [Manifest](audits/docs-archive-through-1166.json).

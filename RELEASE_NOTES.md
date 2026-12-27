@@ -50,13 +50,15 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1133:** 2,212 tests per zone;411 paths, reversed exact evidence and reload. [PR295](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/295) · [Exact archive](RELEASE_NOTES_HISTORY_through-1133.md).
 
-**Verified 1138:** 2,232 tests per zone; 417 paths; five source-adjacent study actions visible at 320×568/root32, exact proof return. [PR296](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/296) · [Exact archive](RELEASE_NOTES_HISTORY_through-1138.md).
+**Verified 1138:** 2,232/zone,417 paths; QA archived. [PR296](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/296) · [Exact archive](RELEASE_NOTES_HISTORY_through-1138.md).
 
 **Verified 1146:** 2,258/zone, 424 exact paths; five scenes archived. [PR297](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/297); [Exact archive](RELEASE_NOTES_HISTORY_through-1146.md).
 
-**Verified 1158:** 2,291 tests per zone; 442 exact paths; proof scope and mixed choices visible at doubled text. [PR299](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/299).
+**Verified 1158:** 2,291/zone,442 paths; mixed-choice QA archived. [PR299](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/299).
 
 **Verified 1166:** 2,314 tests per zone, 448 paths; four simulated responsive service workflows and exact Return. [PR300](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/300).
+
+**Candidate 1177:** Show exact recorded proof or ABV percentage-point differences, never equivalent serving strength.
 
 **Candidate 1176:** Show recorded price differences for matched placements, never unlike units or an overall mixed-price rank.
 

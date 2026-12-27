@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1176;
+const APP_REVISION = 1177;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -7969,7 +7969,8 @@ function comparisonStrengthMarkup(entries,strength){
     const link=source?`<a class="training-source-link" href="${escapeAttribute(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer" aria-label="Read ${status==='label-check'?'conditional reference':'matching strength'} source for ${escapeAttribute(entry.name)} (opens in new tab)">${status==='label-check'?'Reference source':'Strength source'} ↗</a>`:'';
     return `<div data-strength-evidence="${status}">${value}<p class="compare-strength-status">${escapeHtml(label)}</p>${link}</div>`;
   }).join('');
-  return `<div class="compare-row" id="compareStrengthReference"><h4 id="compareStrengthHeading" tabindex="-1">Strength reference</h4><div class="compare-columns">${cells}</div>${numeric?'<p class="compare-strength-caveat">Product references, not verified venue strength or serving size.</p>':''}<button type="button" class="text-button compare-return-overview" data-action="compare-return-strength" aria-controls="compareHeading">Back to comparison top ↑</button></div>`;
+  const question=exactNamedDrinkComparison(state.query),difference=question&&!question.practice&&['abv-compare','proof-compare'].includes(question.unit)&&exactComparisonPairMatches(question,entries[0].id,entries[1].id)?exactNumericComparisonAnswer(entries[0],entries[1],question.unit,question.direction).difference:'';
+  return `<div class="compare-row" id="compareStrengthReference"><h4 id="compareStrengthHeading" tabindex="-1">Strength reference</h4><div class="compare-columns">${cells}</div>${difference?'<p id="compareStrengthDifference" class="comparison-hint">'+escapeHtml(difference)+'</p>':''}${numeric?'<p class="compare-strength-caveat">Product references, not verified venue strength or serving size.</p>':''}<button type="button" class="text-button compare-return-overview" data-action="compare-return-strength" aria-controls="compareHeading">Back to comparison top ↑</button></div>`;
 }
 
 // Keep material verification alongside the compared reference strengths.
@@ -9338,6 +9339,11 @@ function namedIdentityQuestionIntent(query){
 function namedNumericComparisonIntent(query){
   const text=normalizeText(query),numeric=/^which has (?:the )?(higher|lower) (abv|proof) (.+)$/.exec(text),cost=/^which (is cheaper|is more expensive|has (?:the )?(?:higher|lower) regular price) (.+)$/.exec(text);
   if(numeric)return {words:numeric[3],unit:numeric[2]+'-compare',direction:numeric[1],kind:numeric[2],prefix:'Which has '+numeric[1]+' '+numeric[2]+' '};
+  const strengthDifference=/^what is (?:the )?(abv|proof) difference between (.+)$/.exec(text);
+  if(strengthDifference){
+    const names=strengthDifference[2].split(' and ');
+    if(names.length===2&&names.every(name=>name.length>=3&&name.length<=120))return {words:names.join(' or '),unit:strengthDifference[1]+'-compare',direction:'higher',kind:strengthDifference[1],prefix:'Which has higher '+strengthDifference[1]+' '};
+  }
   if(cost){const higher=/higher|more expensive/.test(cost[1]);return {words:cost[2],unit:'price-compare',direction:higher?'higher':'lower',kind:'price',prefix:higher?'Which is more expensive ':'Which is cheaper '};}
   const difference=/^how much (more(?: expensive)?|less(?: expensive)?) is (.+)$/.exec(text);
   if(difference){
@@ -9834,6 +9840,15 @@ function exactPriceComparisonAnswer(entry,second,direction){
   const {rows,rank,scope,shared,difference}=exactPriceComparisonContext(entry,second,direction);
   return {label:['Recorded regular price comparison',...rows.map(row=>row.item.name+' · '+row.displayed),rank,scope,difference,...shared.slice(0,1).map(pair=>sharedRegularPriceLabel(pair,[entry,second])),shared.length>1?'Read '+shared.length+' separate shared placements':'','confirm current price, unit and service · open comparison'].filter(Boolean).join(' · '),outcome:rank};
 }
+function referenceStrengthDifferenceLabel(left,right,proof){
+  if(!Number.isFinite(left)||!Number.isFinite(right))return '';
+  // Preserve the stored numerical precision; do not convert ABV to proof,
+  // infer serving volume, or calculate an intoxication ratio.
+  const digits=Math.max(...[left,right].map(value=>String(value).split('.')[1]?.length||0));
+  if(digits>4)return '';
+  const scale=10**digits,amount=Math.abs(Math.round(left*scale)-Math.round(right*scale))/scale;
+  return 'Recorded reference difference '+amount+(proof?' proof points':' ABV percentage points');
+}
 function exactNumericComparisonAnswer(entry,second,unit,direction='higher'){
   const proof=unit==='proof-compare',number=proof?'proof':'abv',label=proof?'proof':'ABV';
   const rows=[entry,second].map(item=>{
@@ -9844,7 +9859,8 @@ function exactNumericComparisonAnswer(entry,second,unit,direction='higher'){
   });
   const both=rows.every(row=>row.known),left=entry.strength?.[number],right=second.strength?.[number];
   const rank=!both?'no numeric ranking':left===right?'equal recorded '+label:((direction==='lower'?left<right:left>right)?entry.name:second.name)+' '+direction+' recorded '+label;
-  return {label:['Recorded '+label+' comparison',...rows.map(row=>row.item.name+' · '+row.displayed),rank,...rows.filter(row=>row.qualification).map(row=>row.item.name+': '+row.qualification),'not confirmed venue bottles or serving size · open comparison'].join(' · '),outcome:rank};
+  const difference=both?referenceStrengthDifferenceLabel(left,right,proof):'';
+  return {label:['Recorded '+label+' comparison',...rows.map(row=>row.item.name+' · '+row.displayed),rank,difference,...rows.filter(row=>row.qualification).map(row=>row.item.name+': '+row.qualification),'not confirmed venue bottles or serving size · open comparison'].filter(Boolean).join(' · '),outcome:rank,difference};
 }
 function exactStrengthQuestionLabel(entry,unit=''){
   const label=strengthScopeLabel(entry.strength),reference=label==='Reference ABV'&&Number.isFinite(entry.strength?.abv),knownProof=reference&&Number.isFinite(entry.strength?.proof),prefix=(unit==='proof'?(knownProof?'Recorded reference proof':reference?'No recorded proof':'No exact proof assigned'):label)+' · '+entry.name;
