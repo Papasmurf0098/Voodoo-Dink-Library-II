@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1100;
+const APP_REVISION = 1101;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -2377,13 +2377,14 @@ function handleClick(event) {
   } else if(action==='compare-open-single-build'){
     const compare=elements.profilePanel.querySelector('#profileCompare'),output=compare?.querySelector('#compareOutput');
     const left=state.entries.find(entry=>entry.id===state.selectedId),right=state.entries.find(entry=>entry.id===output?.dataset.compareId);
-    const gap=left&&right?exactBuildGap([left,right]):null,source=gap?.available.length===1?gap.available[0]:null;
-    if(!source||output.hidden||!usableComparisonFocus(actionTarget,compare)||actionTarget!==output.querySelector('#compareBuildGap [data-action="compare-open-single-build"]')||source.id!==actionTarget.dataset.profileId)return;
-    const requested=originalCompareField(exactNamedDrinkComparison(state.query)?.unit)||'ingredients';
+    const question=exactNamedDrinkComparison(state.query),pairedComponent=question?.unit==='component-compare';
+    const gap=left&&right?exactBuildGap([left,right],pairedComponent):null,source=gap?.available.length===1?gap.available[0]:null;
+    if(!source||output.hidden||!usableComparisonFocus(actionTarget,compare)||actionTarget!==output.querySelector((pairedComponent?'#compareComponentReference':'#compareBuildGap')+' [data-action="compare-open-single-build"]')||source.id!==actionTarget.dataset.profileId)return;
+    const requested=originalCompareField(question?.unit)||'ingredients';
     if(source.id===left.id){
       const training=elements.profilePanel.querySelector('#profileTraining'),field=training?.querySelector('#training-field-'+requested);
-      if(!field)return;training.open=true;syncTrainingBuildJump();focusProfileReadingTarget(field);rememberProfilePosition();flushProfilePosition();
-    }else openProfile(source.id,actionTarget,{drinkQuestion:'training',drinkQuestionUnit:'build-compare-'+requested});
+      if(!field)return;training.open=true;if(pairedComponent)markSingleComponentTraining(source,question,training,true);syncTrainingBuildJump();focusProfileReadingTarget(field);rememberProfilePosition();flushProfilePosition();
+    }else openProfile(source.id,actionTarget,{drinkQuestion:'training',drinkQuestionUnit:pairedComponent?'component-compare':'build-compare-'+requested});
   } else if (action === 'compare-open-profile') {
     openProfile(actionTarget.dataset.profileId,actionTarget);
   } else if(action==='compare-jump-strength'||action==='compare-return-strength'){
@@ -2413,6 +2414,12 @@ function handleClick(event) {
     const target=action==='compare-build-field-jump'?heading:jump;
     focusProfileReadingTarget(target);
     checkpointComparisonPosition();
+  } else if(action==='profile-component-return'){
+    const compare=elements.profilePanel.querySelector('#profileCompare'),output=compare?.querySelector('#compareOutput'),training=elements.profilePanel.querySelector('#profileTraining'),question=exactNamedDrinkComparison(state.query);
+    const source=question?.unit==='component-compare'?exactBuildGap([question.entry,question.second],true)?.available[0]:null;
+    const heading=output?.querySelector('#compareComponentHeading');
+    if(!source||source.id!==state.selectedId||source.id!==question.entry.id||output?.dataset.compareId!==question.second.id||output.hidden||!training?.open||actionTarget!==training.querySelector('[data-action="profile-component-return"]')||!usableComparisonFocus(heading,compare))return;
+    focusProfileReadingTarget(heading);checkpointComparisonPosition();
   } else if(action==='compare-component-return'){
     const compare=elements.profilePanel.querySelector('#profileCompare'),output=compare?.querySelector('#compareOutput'),build=output?.querySelector('#compareTraining'),target=output?.querySelector('#compareComponentHeading');
     if(!output||output.hidden||!build?.open||!usableComparisonFocus(actionTarget,compare)||actionTarget!==build.querySelector('[data-action="compare-component-return"]')||!usableComparisonFocus(target,compare))return;
@@ -6079,6 +6086,17 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
   const noteTarget=productNoteTarget||studyIngredientTermTarget||ingredientNotesSection;
   if(noteTarget)noteTarget.closest('#profileIngredientNotes').open=true;
   if (trainingTarget) trainingTarget.open = true;
+  // A named paired wording answer with one source can explicitly open that
+  // separate original. Restore markers only within the original comparison
+  // or its exact nested profile, never a forged/unrelated public profile.
+  const pairedQuestion=exactNamedDrinkComparison(state.query),singleGap=pairedQuestion?.unit==='component-compare'?exactBuildGap([pairedQuestion.entry,pairedQuestion.second],true):null;
+  if(singleGap?.available.length===1&&singleGap.available[0].id===id){
+    const training=elements.profilePanel.querySelector('#profileTraining');
+    const explicit=drinkQuestion==='training'&&drinkQuestionUnit==='component-compare';
+    const resumed=position?.selectedId===id&&position.trainingOpen&&returnOrigin?.kind==='drink-question'&&returnOrigin.mode==='compare'&&returnId===pairedQuestion.entry.id&&returnOrigin.second===pairedQuestion.second.id&&
+      (id===pairedQuestion.entry.id&&position.compareId===pairedQuestion.second.id||id===pairedQuestion.second.id&&snapshot?.parentProfileId===pairedQuestion.entry.id);
+    if(explicit||resumed)markSingleComponentTraining(entry,pairedQuestion,training,id===pairedQuestion.entry.id&&position?.compareId===pairedQuestion.second.id);
+  }
   syncTrainingBuildJump();
   syncServiceEvidenceJump();
   const targetField=drinkQuestion==='training'?(originalCompareField(drinkQuestionUnit)||'ingredients'):reverseTraining?'ingredients':(studyTrainingSource?.field||(studyInspection&&studyRound.mode==='build-field'?selectedBuildStudyField():state.trainingField));
@@ -6541,6 +6559,7 @@ const COMPARISON_FOCUS_TARGETS=Object.freeze({
   'recipe-field-scope':'#compareBuildFieldScope',
   'recipe-gap-heading':'#compareBuildGapTitle',
   'recipe-gap-open':'#compareBuildGap [data-action="compare-open-single-build"]',
+  'component-single-original':'#compareComponentReference [data-action="compare-open-single-build"]',
   'confirmation-summary':'#compareConfirmation > summary',
   'recipe-recorded':'#compareIngredientRow h4',
   'component-compare-heading':'#compareComponentHeading',
@@ -6598,6 +6617,7 @@ const TRAINING_FOCUS_TARGETS=Object.freeze({
   summary:'#profileTraining > summary',
   navigation:'#trainingFieldNavigation',
   'overview-jump':'[data-action="training-build-jump"]',
+  'component-return':'#profileTraining [data-action="profile-component-return"]',
   ...Object.fromEntries(Object.keys(TRAINING_FIELDS).flatMap(field=>[
     ['field-'+field,'#training-field-'+field],
     ['jump-'+field,'#training-jump-'+field],
@@ -7321,13 +7341,27 @@ function componentComparisonRows(entry,words){
   return [componentComparisonSource(recorded,recordedMatches,'Recorded notes','No recorded ingredient list available',words),
     componentComparisonSource(training,trainingMatches,'Original training lines','No original training ingredient list available',words)];
 }
+function clearSingleComponentTraining(training){
+  for(const node of training?.querySelectorAll('[data-single-component-hit]')||[]){delete node.dataset.singleComponentHit;delete node.dataset.componentSourceHit;}
+  training?.querySelector('[data-action="profile-component-return"]')?.remove();
+}
+function markSingleComponentTraining(entry,question,training,returnInPlace=false){
+  if(!training)return;
+  clearSingleComponentTraining(training);
+  const matches=new Set(drinkComponentReferences(entry,question.componentWords).trainingMatches);
+  const field=training.querySelector('#training-field-ingredients');
+  if(!field)return;
+  for(const node of field.querySelectorAll('li'))if(matches.has(node.textContent)){node.dataset.componentSourceHit='true';node.dataset.singleComponentHit='true';}
+  if(returnInPlace)field.insertAdjacentHTML('beforeend','<button type="button" class="text-button training-field-return" data-action="profile-component-return" aria-controls="compareComponentHeading">Back to paired wording ↑</button>');
+}
 function componentComparisonMarkup(entries,words,hasTraining){
+  const single=entries.filter(entry=>getBuildSheet(entry)?.text);
   const cells=entries.map(entry=>{
     const sheet=getBuildSheet(entry),contrast=recipeQuestionScope(entry);
     const sources=componentComparisonRows(entry,words).map(({label,matches},i)=>'<p><strong>'+escapeHtml(label)+'</strong></p>'+(matches.length?comparisonLineList(matches,new Set()):'')+(i===1&&sheet?.text?'<p><a class="training-source-link" href="'+escapeAttribute(sheet.href)+'" target="_blank" rel="noopener noreferrer">Original training page '+sheet.page+' PDF ↗</a></p>':'')).join('');
     return '<div><p><strong>'+escapeHtml(entry.name)+'</strong></p>'+sources+(contrast?'<p class="comparison-hint">'+escapeHtml(contrast)+'</p>':'')+'</div>';
   }).join('');
-  return '<section id="compareComponentReference" aria-labelledby="compareComponentHeading"><h5 id="compareComponentHeading" tabindex="-1" aria-describedby="compareComponentScope">Exact wording · '+escapeHtml(words)+'</h5><p id="compareComponentScope" class="comparison-hint">Recorded and original references are separate; not allergen verification. Missing mentions are not evidence of absence. Confirm current recipe.</p><div class="compare-columns">'+cells+'</div>'+(hasTraining?'<button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-build" aria-controls="compare-build-heading-ingredients">Open full original ingredient lines ↓</button>':'')+'</section>';
+  return '<section id="compareComponentReference" aria-labelledby="compareComponentHeading"><h5 id="compareComponentHeading" tabindex="-1" aria-describedby="compareComponentScope">Exact wording · '+escapeHtml(words)+'</h5><p id="compareComponentScope" class="comparison-hint">Recorded and original references are separate; not allergen verification. Missing mentions are not evidence of absence. Confirm current recipe.</p><div class="compare-columns">'+cells+'</div>'+(hasTraining?'<button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-build" aria-controls="compare-build-heading-ingredients">Open full original ingredient lines ↓</button>':single.length===1?'<button type="button" class="text-button training-product-note-jump" data-action="compare-open-single-build" data-profile-id="'+escapeAttribute(single[0].id)+'">Open separate original ingredient lines for '+escapeHtml(single[0].name)+' ↓</button>':'')+'</section>';
 }
 function comparisonIngredientMarkup(entries,hasTraining) {
   const question=exactNamedDrinkComparison(state.query),explicit=['ingredient-compare','component-compare'].includes(question?.unit)&&question.entry.id===entries[0].id&&question.second.id===entries[1].id;
@@ -7354,9 +7388,9 @@ const TRAINING_REFERENCE_FIELDS = [
   ['ice', 'Ice / method as listed'],
   ['presentation', 'Glass and garnish as listed'],
 ];
-function exactBuildGap(entries){
+function exactBuildGap(entries,includeComponent=false){
   const question=exactNamedDrinkComparison(state.query);
-  if(!isOriginalComparison(question?.unit)||question.entry.id!==entries[0]?.id||question.second.id!==entries[1]?.id)return null;
+  if(!(isOriginalComparison(question?.unit)||includeComponent&&question?.unit==='component-compare')||question.entry.id!==entries[0]?.id||question.second.id!==entries[1]?.id)return null;
   const available=entries.filter(entry=>getBuildSheet(entry)?.text),missing=entries.filter(entry=>!getBuildSheet(entry)?.text);
   return missing.length?{available,missing}:null;
 }
@@ -7515,6 +7549,7 @@ function comparisonConfirmationMarkup(entries){
   </details>`;
 }
 function showComparison(id, {restoring=false,dishChoice,trainingOpen,confirmationOpen,pairingOpen} = {}) {
+  if(!restoring)clearSingleComponentTraining(elements.profilePanel.querySelector('#profileTraining'));
   const left = state.entries.find(item => item.id === state.selectedId);
   const right = state.entries.find(item => item.id === id);
   const output = elements.profilePanel.querySelector('#compareOutput');
@@ -7583,6 +7618,7 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen,confirmatio
 }
 
 function clearComparison() {
+  clearSingleComponentTraining(elements.profilePanel.querySelector('#profileTraining'));
   const output = elements.profilePanel.querySelector('#compareOutput');
   if (!output) return;
   if(elements.profilePanel.querySelector('#shareLink label')?.textContent==='Comparison link')elements.profilePanel.querySelector('#shareLink').hidden=true;
