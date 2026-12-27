@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mount,until} from './app-fixture.mjs';
+import {mount,until} from './app-fixture.mjs';import{fetchStrengthCatalog}from'./strength-synthetic-fixture.mjs';
 const row='#compareStrengthReference';
 async function comparison(left,right,fn){
- const ui=await mount('?drink='+left+'&compare='+right);
+ const ui=await mount('?drink='+left+'&compare='+right,right==='singin-in-havana'?{fetch:fetchStrengthCatalog()}:{});
  try{await until(()=>ui.$('#compareOutput:not([hidden])'));return await fn(ui);}
  finally{ui.close();}
 }

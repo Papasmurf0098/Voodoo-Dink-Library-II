@@ -1107,3 +1107,8 @@ Herradura Blanco and Singin in Havana retain recorded-only status: no Silver sub
 ## Cycle 882 — exact Herradura Blanco producer bottle label, 2026-12-27
 
 Opened [named official Blanco page](https://www.herradura.com/blog/product/blanco/) and visually inspected its [exact 700 mL Blanco Original bottle photograph](https://www.herradura.com/wp-content/uploads/2024/08/Product-Blanco.png): **46% Alc. Vol.** is visible on the lower front label. This is not Silver or a generic brand-page footer, and proof is not explicitly visible. Recorded 40% / 80 proof remains unchanged, but the product enters Label checks and numeric recall excludes the ambiguous reference. No venue bottle, market, serving size, or proof is inferred.
+
+
+## Cycle 883 — canonical Single in Havana product confirmation
+
+The actual normalized and raw catalog name is **Single in Havana**, matching the brewer despite the legacy identifier `singin-in-havana`. Opened the named [Barrel of Monks keg listing](https://shop.barrelofmonks.com/products/single-in-havana-keg) with explicit 4.5% ABV, corroborated by the [four-pack listing](https://shop.barrelofmonks.com/products/single-in-havana-4pk). No venue package, stock, serving or proof inferred. All 184 currently eligible reference cards now have matching numeric support, not confirmation of any actual venue bottle. Earlier mixed-roster tests use an explicit synthetic historical source-unavailable fixture to preserve regression coverage.
