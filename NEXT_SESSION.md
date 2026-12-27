@@ -77,17 +77,19 @@ Main 3b223a666778f379eedc8f11abe0d98b3d7b25e7; 2,314/zone,448 paths. [Exact arch
 ## Verified 1175 (PR301)
 Main 5c16b0d3efc62970db29c1db7539843d1377716d; 2,342/zone,454 paths. [Exact archive](NEXT_SESSION_HISTORY_through-1175.md).
 
+## Candidate 1189 — independent six-option pagination and recovery.
+
 ## Candidate 1188 — validated budget cue; carry revised 1183 test.
 
 ## Candidate 1187 — v30 separate-option QA.
 
 ## Candidate 1186 — focus separate result.
 
-## Candidate 1185 — scoped separate previews, regular prices, safe Return.
+## Candidate 1185 — separate scoped previews.
 
 ## Candidate 1184 — exact price scope.
 
-## Candidate 1183 — archive verified 1175 and measured QA. [Manifest](audits/docs-archive-through-1175.json).
+## Candidate 1183 — archive 1175. [Manifest](audits/docs-archive-through-1175.json).
 
 ## Candidate 1182 — compact exact choice scope labels.
 

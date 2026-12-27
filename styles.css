@@ -848,6 +848,7 @@ body { background-color: var(--obsidian); }
 .table-separate-nonalcoholic li { padding: 8px 0; border-top: 1px solid var(--line); font-size: .875rem; line-height: 1.45; overflow-wrap: anywhere; }
 .table-separate-nonalcoholic li p { margin: 4px 0; }
 .table-separate-nonalcoholic li small { display: block; color: var(--muted); font-size: .8125rem; overflow-wrap: anywhere; }
+.table-separate-more { min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: left; font-size: .875rem; }
 #tablePairingResultsTitle { color: var(--gold); font-size: 1rem; line-height: 1.3; margin: 0; overflow-wrap: anywhere; scroll-margin-top: 24px; }
 .table-pairing-results-navigation { display: flex; align-items: center; flex-wrap: wrap; gap: .375rem; margin: .5rem 0; }
 .table-pairing-results-navigation > .pairing-return { max-width: 100%; min-width: 0; overflow-wrap: anywhere; flex-basis: 100%; }
