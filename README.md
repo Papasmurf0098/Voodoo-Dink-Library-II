@@ -4,7 +4,7 @@
 
 ## Current release
 
-Verified revision 1087: [PR286](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/286), 2,056 tests per zone, 362 exact paths. Chrome verified selected stages, original fields and shared regular prices. No physical device/disconnect test.
+Verified revision 1092: [PR287](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/287), 2,071 tests per zone, 368 exact paths. Chrome verified paired wording, spoken pairings and exact source reload. No physical device/disconnect test.
 
 ## Quick guide
 
@@ -131,3 +131,5 @@ Verified 1076 archives: [README.md](README_HISTORY_through-1076.md) · [NEXT_SES
 Verified 1082 archives: [README.md](README_HISTORY_through-1082.md) · [NEXT_SESSION.md](NEXT_SESSION_HISTORY_through-1082.md) · [BACKLOG.md](BACKLOG_HISTORY_through-1082.md) · [METRICS.md](METRICS_HISTORY_through-1082.md) · [RELEASE_NOTES.md](RELEASE_NOTES_HISTORY_through-1082.md) · [Manifest](audits/docs-archive-through-1082.json).
 
 Verified 1087 archives: [README.md](README_HISTORY_through-1087.md) · [NEXT_SESSION.md](NEXT_SESSION_HISTORY_through-1087.md) · [BACKLOG.md](BACKLOG_HISTORY_through-1087.md) · [METRICS.md](METRICS_HISTORY_through-1087.md) · [RELEASE_NOTES.md](RELEASE_NOTES_HISTORY_through-1087.md) · [Manifest](audits/docs-archive-through-1087.json).
+
+Verified 1092 archives: [README.md](README_HISTORY_through-1092.md) · [NEXT_SESSION.md](NEXT_SESSION_HISTORY_through-1092.md) · [BACKLOG.md](BACKLOG_HISTORY_through-1092.md) · [METRICS.md](METRICS_HISTORY_through-1092.md) · [RELEASE_NOTES.md](RELEASE_NOTES_HISTORY_through-1092.md) · [Manifest](audits/docs-archive-through-1092.json).

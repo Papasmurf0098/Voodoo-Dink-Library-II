@@ -1641,6 +1641,17 @@ export function createScopedReferenceProspectCache(){
     return values.get(kind);
   };
 }
+// Named comparison identity is independent of filter membership. Retain
+// only one exact query/immutable roster tuple, including the optional food
+// source state, and cache null as deliberately as a successful identity.
+export function createExactPairProspectCache(){
+  let prior=null,value=null;
+  return (drinks,food,foodUnavailable,query,compute)=>{
+    if(prior&&prior.drinks===drinks&&prior.food===food&&prior.foodUnavailable===foodUnavailable&&prior.query===query)return value;
+    const next=compute();
+    prior={drinks,food,foodUnavailable,query};value=next;return value;
+  };
+}
 export function isQuotedWordQuery(query){return /^"[^"]+"$/.test(String(query||'').trim())&&Boolean(normalizeText(query));}
 export function filterCatalog(entries, state, {navigationCounts=null,members=null} = {}) {
   const terms = tokenize(state.query);
