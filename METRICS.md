@@ -2,6 +2,7 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
+| 886 candidate | One-click Kids Menu and explicit kids query; 13 exact source-listed choices, no new pairing records; adult dish and history preserved. RED2 → GREEN2; affected20/20 each zone. |
 | 885 candidate | Restored original zero-source comparison regression using synthetic exact identity masking. PR251 NY 1542/1543, UTC cancelled; reproduced 3/4 → 4/4 each timezone. No production data change. |
 | 884 candidate | Typing `$7-15` (5 characters) instead of `between $7 and $15` (18) retains inclusive exact cents across price searches. 13 Beer profiles at $7 after Beer filter, not 14 including RTD. Negative proof/name/bare number tests preserved. RED2→GREEN2; affected16/16 both zones. |
 | 883 candidate | Exact canonical Single in Havana brewery keg 4.5% explicit. 183→184/184 eligible matching,122 label checks unchanged. Actual eligible Beer reference round9, redundant source-only start hidden; explicit synthetic mixed roster retains 8/9 and exact history recovery. RED2→GREEN2, affected22/22 and broad145/145 each zone. |

@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 886:** Find the Kids Menu immediately in the dish finder (or type kids mac / kids sides); 13 grouped exact printed choices and the one-side/soft-drink rule, no invented price or pairing.
+
 **Candidate 885:** Preserve the comparison zero-sourced-result regression with a synthetic unavailable-source fixture now that Straight Edge is explicitly sourced. No application behavior or evidence changed.
 
 **Candidate 884:** A currency-first compact range such as $7–15 or $11.99-$12 now works anywhere the existing regular-price search is supported. Both endpoints are inclusive; reversed ranges still give exact recovery guidance, and ordinary age/strength/name searches remain ordinary.
