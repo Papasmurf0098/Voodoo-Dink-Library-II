@@ -12,6 +12,10 @@ Follow-up actual 892 desktop fixture, 05:42 UTC: reopened exact revision892, Kid
 
 ## Resume the current batch
 
+## Candidate 916 — repair CI-detected selector collision without changing test
+
+[CI52066327306](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52066327306) on draft 912: Node22/New York 1602/1603, failure at app-service.test.mjs:195 (empty selected service-scope text); Node24/UTC cancelled by matrix. Exact isolated failure reproduced on 912 and 915. The new hidden Happy Hour window from 909 used the profile service-scope class and appeared earlier in the DOM; separate its class while sharing the exact same style declaration. The unchanged original test passes locally Node24.24.0 New York isolated and UTC broad53/53, including three exact conditional wine profiles. Broader New York run in progress. No test is removed, skipped or weakened, no source data or user-facing text changes. Full fresh CI is required on the expanded 916 candidate, do not merge 912.
+
 ## Candidate 915 — profile → exact published group reference → original profile
 
 Eleven existing conditional group-rate profiles now link directly to the appropriate canonical beverage program chart (Old Fashioneds → Monday, Frozen Hurricane → Tuesday, six featured spirit references → Happy Hour, High Noon Black Cherry → Brunch bucket). No inferred exact membership or price. One explicit action opens the reference heading; the existing Return control restores the original profile, query, focus and history. A changed route removes the return; practice hides it and an explicit pause restores it. RED2→GREEN2; self-criticism reproduced visible Return during practice and missing restore after pause, corrected. Affected16/16 in both time zones. No physical browser geometry claim.

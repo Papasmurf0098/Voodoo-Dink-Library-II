@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 915;
+const APP_REVISION = 916;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -683,7 +683,7 @@ function renderShell() {
           <p id="resultCount" tabindex="-1" role="status" aria-live="polite"></p>
           <section id="dailyDrinkReference" class="dish-kids-reference daily-drink-reference" aria-labelledby="dailyDrinkReferenceTitle" hidden>
             <h3 id="dailyDrinkReferenceTitle" tabindex="-1">Published beverage program reference</h3>
-            <p id="dailyDrinkReferenceWindow" class="service-scope" hidden></p>
+            <p id="dailyDrinkReferenceWindow" class="program-reference-window" hidden></p>
             <ul id="dailyDrinkReferenceRows"></ul>
             <p class="dish-lookup-note">Separate menu program wording, not an exact product price or drink pairing. Confirm current service, terms and eligibility.</p>
             <a class="text-button dish-kids-jump" href="https://voodoobayou.com/menu/" target="_blank" rel="noopener noreferrer">Official menu ↗ · checked 2026-12-27</a>
