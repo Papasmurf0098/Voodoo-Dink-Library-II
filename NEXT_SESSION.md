@@ -31,6 +31,10 @@ Earlier verification: [1018 recovery archive](NEXT_SESSION_HISTORY_through-1018.
 
 ## Resume the current batch
 
+## Candidate 1027 — comparison retains library budget evidence.
+
+Mark each compared item’s actual matching regular placements/units separately from all other rates; missing matches explicit even with no price rows, exact menu section preserved. Ordinary search unchanged. RED2→GREEN2; final31/31 each NY/UTC.
+
 ## Candidate 1026 — keep exact regular-price scope in comparison.
 
 Rank/caveat follows original ordered pair into source row, no stale summary after new second, explicit no-price row even if both unknown; exact reload focus preserved. Generic comparison stays unchanged. RED2→GREEN2; final31/31 each NY/UTC.
