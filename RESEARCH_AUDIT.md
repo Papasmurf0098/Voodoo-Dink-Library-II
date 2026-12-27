@@ -938,3 +938,41 @@ Unchanged reference numbers, five ABV-only, one proof-only, one both ABV/proof f
 | the-real-mccoy-5-year-aged-rum | [Real McCoy 5 Year Aged product](https://therealmccoyrum.com/products/5-year-aged-premium-rum) — 80 proof | Named product serving-facts heading specifies proof only; recorded ABV unchanged. |
 
 Sailor Jerry named site footer reads 40% ABV whereas catalog reflects 46% U.S. reference; not enough evidence of exact venue bottle, no new matching claim. Cruzan Black Strap has only broad brand footer 21–75.5% on retrieved page, not exact product strength. No unsupported claims added. Strength source roster106→113/188;75 recorded-only.
+
+
+### Revision 854 — ten named vodka and liqueur strengths (checked 2026-12-27)
+
+Each confirms the already recorded ABV, not source-printed proof or venue/serving values. No added nutrition, recipe, ingredient or tasting claims.
+
+| Catalog ID | Exact named source | Scope |
+|---|---|---|
+| belvedere-organic-vodka | [Belvedere U.S. product table](https://www.belvederevodka.com/en-us/nutrition-information) — 40% ABV | Separate Organic Vodka heading. |
+| ketel-one-vodka | [Ketel One US standard](https://www.ketelone.com/vodkas/ketel-one-vodka) — 40% ABV | Named standard product declaration. |
+| skyy-vodka | [Campari U.S. SKYY declaration](https://www.camparigroup.info/usa/skyy-vodka/skyy-vodka-3/) — 40% ABV | Named standard vodka, not infusions or RTD. |
+| amaro-di-angostura | [House of Angostura supplied July 2014 U.S. release](https://www.prnewswire.com/news-releases/award-winning-makers-of-aromatic-bitters-and-rum-house-of-angostura-announces-amaro-di-angostura-in-celebration-of-190th-anniversary-267682751.html) — 35% ABV | Historical named Amaro launch, not aromatic bitters. |
+| amaro-montenegro | [Montenegro Italian product information](https://www.montenegro.it/valori-nutrizionali) — 23% ABV | Product strength, not 15% category minimum. |
+| cointreau-lunique | [Rémy Cointreau 2018 archived press kit p15](https://www.remy-cointreau.com/app/uploads/2018/10/Cointreau-Press-Kit-min.pdf#page=15) — 40% ABV | Visually inspected named L’Unique 700 mL label, not Noir or concentrates; historical photograph. |
+| fernet-branca | [Branca U.S. named declaration](https://us.fernetbranca.com/) — 39% ABV | Fernet-Branca Amaro, not Menta. |
+| grand-marnier-cordon-rouge | [Campari U.S. Cordon Rouge declaration](https://www.camparigroup.info/usa/grand-marnier/cordon-rouge-3/) — 40% ABV | Named Cordon Rouge; do not apply generic footer proof to other cuvées. |
+| luxardo-maraschino-originale | [Luxardo named Originale page](https://www.luxardo.it/liqueurs-and-distillates/maraschino-originale/) — 32% ABV | Standard Originale not Perla Dry or cherries. |
+| pimms-no-1-cup | [Diageo The Bar U.S. named 750 mL product](https://www.thebar.com/en-us/products/pimms-no1-cup-750-ml) — 25% ABV | Named No.1 liqueur not prepared cocktail. |
+
+Matching source roster113→123/188;65 recorded-only. Cointreau direct product page was inaccessible; only the independently retrieved producer press-kit label supports the scoped claim. The retrieved new source for Angostura is the named producer's 2014 press release, not the inconsistent modern product-page dash wording.
+
+### Revision 855 — nine named bourbon strength sources (retrieved 2026-12-27)
+
+| Catalog identity | Direct source, explicit numeric statement | Scope |
+|---|---|---|
+| Wild Turkey Rare Breed | [Producer US product page](https://www.wildturkeybourbon.com/en-us/products/rare-breed/) — 116.8 barrel proof | Described bourbon release only; not every batch or Rare Breed Rye. |
+| Russell's Reserve 10 Year Old | [Producer product page](https://www.russellsreserve.com/en-us/our-products/10-year-old-bourbon/) — 90 proof | Named 10-year bourbon. |
+| Russell's Reserve Single Barrel | [Producer product page](https://www.russellsreserve.com/en-us/our-products/single-barrel-bourbon/) — 110 proof | Named bourbon, not private selection or rye. |
+| Four Roses Small Batch | [Named producer shop declaration](https://checkout.fourrosesbourbon.com/products/four-roses-small-batch-bourbon) — 90 proof, 45% ABV | Not Select or single-barrel expression. |
+| Michter's US★1 Small Batch Bourbon | [Producer bottling specification](https://michters.com/kentucky-straight-bourbon/) — 91.4 proof, 45.7% ABV | Named US★1 Kentucky Straight Bourbon, small-batch production. |
+| Rabbit Hole Cavehill | [Producer product declaration](https://www.rabbitholedistillery.com/collections/all-products/products/cavehill-kentucky-straight-bourbon-whiskey) — 95 proof, 47.5% ABV | Named Cavehill bourbon only. |
+| Old Forester 1870 Original Batch | [Distillery George’s Bar menu](https://www.oldforester.com/georges-bar-menu/) — 90 proof | Specifically listed 1870 Original Batch, not year or adjacent expressions. |
+| Garrison Brothers Small Batch | [Flagship product page](https://www.garrisonbros.com/our-babies/small-batch/) — 94 proof | Not HoneyDew or Single Barrel. |
+| Yellowstone Select | [Producer product page](https://yellowstonebourbon.com/select-bourbon/) — 93 proof, 46.5% ABV | Named Select, not limited edition. |
+
+Five proof-only, four explicit proof and ABV. Matching roster123→131/188;57 recorded-only. Angel’s Envy pages did not expose the advertised numeric text in retrieved page content; HoneyDew exact numeric statement was not reliably exposed. Left both unchanged. No new actual venue or serving verification.
+
+Russell’s single-barrel product reference is documented but excluded from source-matched recall under the existing label-check guard; other eight add eligible matches.

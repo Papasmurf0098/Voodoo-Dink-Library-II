@@ -2,13 +2,19 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
-**Candidate 852:** Seven named rum strength references, Appleton12, Captain Morgan Original, Diplomático Reserva Exclusiva, Goslings Black Seal, Wray & Nephew, Santa Teresa1796 and Real McCoy5. Five ABV-only, one proof-only, one both via exact producer bottle photograph. 106→113/188 source matched; unchanged catalog.
+**Candidate 855:** Nine named bourbon product strength references including Wild Turkey Rare Breed, two Russell’s Reserve expressions, Four Roses Small Batch, Michter’s US★1, Rabbit Hole Cavehill, Old Forester 1870, Garrison Brothers Small Batch, and Yellowstone Select. 123→131/188; five proof-only and four explicit both fields. No venue strength or recipe changes.
 
-**Candidate 851:** Seven named gin strength matches, including St. George Terroir and Botanivore, The Botanist, Aviation, Sipsmith, Monkey 47 and Gray Whale. Four ABV-only and three ABV/proof; 99→106/188 source matched. Current catalog and venue evidence unchanged.
+**Candidate 854:** Ten separately named vodka and liqueur ABV checks including Belvedere, Ketel One, SKYY, Amaro di ANGOSTURA, Montenegro, Cointreau L’Unique, Fernet-Branca, Cordon Rouge, Luxardo and Pimm’s. 113→123/188 matching sources; explicitly ABV-only, including historical named Angostura launch and Cointreau label. Existing catalog, tasting and venue data unchanged.
 
-**Candidate 850:** Explicit numeric strength queries, reference scopes and ABV sorting now show compact source status on catalog, dish examples and table pairing cards; ordinary palate-first lookup stays unchanged. Existing reference numbers and labels retained; ABV-only/proof-only/recorded-only/label-check and conflicting evidence remain distinct, existing menu-conflict badge not duplicated. Shared exact status logic with comparison; no new filter or panel.
+**Candidate 853:** Exact numeric comparison search now shows each candidate’s matching, recorded-only, conflicted or label-check evidence before opening the second profile; result status counts source matches across the full current comparison selection, including pages not yet shown. Existing scope, order, related-name lookup and comparison unchanged.
 
-**Candidate 849:** Six named Irish strength references: standard Jameson Black Barrel, IPA and Stout (40% each, regional product-information rows); U.S. Redbreast 12 and 15 (40%/80 and 46%/92); standard Green Spot (40%, 2025 Austria brochure). Four are ABV-only, two both proof/ABV. 93→99/188 source-matched and89 recorded-only. Comparison now opens exact Redbreast source links for each side; existing catalog unchanged.
+**Verified 852:** Seven named rum strength references, Appleton12, Captain Morgan Original, Diplomático Reserva Exclusiva, Goslings Black Seal, Wray & Nephew, Santa Teresa1796 and Real McCoy5. Five ABV-only, one proof-only, one both via exact producer bottle photograph. 106→113/188 source matched; unchanged catalog.
+
+**Verified 851:** Seven named gin strength matches, including St. George Terroir and Botanivore, The Botanist, Aviation, Sipsmith, Monkey 47 and Gray Whale. Four ABV-only and three ABV/proof; 99→106/188 source matched. Current catalog and venue evidence unchanged.
+
+**Verified 850:** Explicit numeric strength queries, reference scopes and ABV sorting now show compact source status on catalog, dish examples and table pairing cards; ordinary palate-first lookup stays unchanged. Existing reference numbers and labels retained; ABV-only/proof-only/recorded-only/label-check and conflicting evidence remain distinct, existing menu-conflict badge not duplicated. Shared exact status logic with comparison; no new filter or panel.
+
+**Verified 849:** Six named Irish strength references: standard Jameson Black Barrel, IPA and Stout (40% each, regional product-information rows); U.S. Redbreast 12 and 15 (40%/80 and 46%/92); standard Green Spot (40%, 2025 Austria brochure). Four are ABV-only, two both proof/ABV. 93→99/188 source-matched and89 recorded-only. Comparison now opens exact Redbreast source links for each side; existing catalog unchanged.
 
 **Verified 848:** Seven named Japanese whisky strength sources: Coffey Grain, Yoichi, Miyagikyo, Taketsuru, Hakushu 12, Hibiki 21 and standard Toki. ABV-only scope, including 2023 award/2016 launch/explicit named market fields; recorded proof remains unchanged. 86→93/188 source-backed,95 recorded-only. No venue or tasting claims added.
 
