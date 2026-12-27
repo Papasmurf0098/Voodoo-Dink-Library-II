@@ -17,6 +17,9 @@ Verified live 971: [PR265](https://github.com/Papasmurf0098/Voodoo-Dink-Library-
 Earlier 965,959,954 and 947 verification: [971 recovery archive](NEXT_SESSION_HISTORY_through-971.md), [965 recovery archive](NEXT_SESSION_HISTORY_through-965.md), [959 archive](NEXT_SESSION_HISTORY_through-959.md).
 
 ## Resume the current batch
+## Candidate 978 — one sufficient exact-question filter recovery.
+
+Explicitly remove only the uniquely sufficient restriction, preserve question and other restrictions, focus answer without opening. No shortcut if two filters need changing. Stale action denied; ordinary typing keeps focus. Evaluate only one/two exact rows, not whole catalog. RED3→GREEN3; final16/16 each zone.
 ## Candidate 977 — exact question explains excluded named drinks without widening filters.
 
 Recognized whole names outside current filters show only the excluded identities and prompt explicit filter change. No new source, private-scope inference, stale notice, or irrelevant food outage; matching answers retain prior explicit action. RED3 → GREEN3; final15/15 each zone.
