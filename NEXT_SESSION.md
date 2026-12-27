@@ -19,6 +19,9 @@ Verified live 981: [PR267](https://github.com/Papasmurf0098/Voodoo-Dink-Library-
 Earlier 976,971,965,959 verification: [981 recovery archive](NEXT_SESSION_HISTORY_through-981.md), [976 recovery archive](NEXT_SESSION_HISTORY_through-976.md), [971 recovery archive](NEXT_SESSION_HISTORY_through-971.md), [965 archive](NEXT_SESSION_HISTORY_through-965.md), [959 archive](NEXT_SESSION_HISTORY_through-959.md).
 
 ## Resume the current batch
+## Candidate 991 — exact category-qualified pairing questions.
+
+Bourbon/White wine etc exact catalog category, explicit narrowing only; preserve other filters, shared table and exact Back. Separate category action identity; no partial or guessed category. RED3→GREEN4; final24/24 each zone.
 ## Candidate 990 — source-only exact results no longer look like failed searches.
 
 Exact drink/menu references and general guide labeled distinctly only when no ordinary cards; remove redundant empty card. Genuine counts, special menus, excluded names and unknown queries unchanged; stale ready status clears immediately. RED2→GREEN3; final21/21 each zone.
