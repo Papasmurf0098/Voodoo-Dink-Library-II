@@ -14,6 +14,10 @@ Earlier verified 924, 916 and 906 full evidence is preserved in the exact [929 r
 
 ## Resume the current batch
 
+## Candidate 940 — bounded natural questions for exact published food scopes
+
+Accept a small explicit prefix (what is/are, how much is/are, show [me], prices of/for) followed only by an exact existing food-program alias. Example “How much are the Happy Hour oysters?” opens the same four-dish source; typed words, route and drink filters remain unchanged. Reject bare HH/ordinary dishes, beverage-only, combined, allergy and today questions, no fuzzy/default inference or present-day price claim. RED2→GREEN2, related12/12 each zone. No data changes.
+
 ## Candidate 939 — distinguish counted menu dishes from reviewed drink pairings
 
 Selected note Browse action names the counted unit (e.g. 4 menu dishes, versus 3 Wine profiles for Raw Oysters). Accessible label retains the exact visible name and states that the selected dish and drink filters stay unchanged. Return label updates accordingly; partial pairing recovery accessible label names its retained dish and no other filter changes. No new controls, content or storage. RED2→GREEN2, related11/11 per zone, archive and exact release hashes retained. No assistive-device behavior claim.

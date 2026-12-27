@@ -1007,9 +1007,18 @@ const GLOBAL_FOOD_PROGRAM_QUERIES=Object.freeze({
   'fat tuesday food':'program:fat-tuesdays','fat tuesdays food':'program:fat-tuesdays','fat tuesday food specials':'program:fat-tuesdays','fat tuesdays food specials':'program:fat-tuesdays',
   'prime rib thursday':'program:prime-rib-thursday','prime rib thursdays':'program:prime-rib-thursday'
 });
+// Strip only a fixed question/lookup prefix. The entire remaining subject
+// must be a known exact recorded program alias; no fuzzy, date, price,
+// allergy, or other inferred request is accepted.
+function exactProgramQuestionSubject(text){
+  const match=/^(?:whats|what (?:is|are)|how much (?:is|are)|show(?: me)?|prices? (?:of|for)) (?:the )?(.+)$/.exec(text);
+  return match?.[1]||'';
+}
 export function exactFoodProgramQuery(query){
   const text=normalizeText(query);
-  return Object.hasOwn(GLOBAL_FOOD_PROGRAM_QUERIES,text)?GLOBAL_FOOD_PROGRAM_QUERIES[text]:'';
+  if(Object.hasOwn(GLOBAL_FOOD_PROGRAM_QUERIES,text))return GLOBAL_FOOD_PROGRAM_QUERIES[text];
+  const subject=exactProgramQuestionSubject(text);
+  return Object.hasOwn(GLOBAL_FOOD_PROGRAM_QUERIES,subject)?GLOBAL_FOOD_PROGRAM_QUERIES[subject]:'';
 }
 export const DISH_LOOKUP_SERVICES=Object.freeze([...DISH_SERVICES,...Object.keys(DISH_PROGRAMS)]);
 export const dishLookupServiceLabel=service=>Object.hasOwn(DISH_PROGRAMS,service)?DISH_PROGRAMS[service].label:service||'Any service';
