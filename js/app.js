@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 978;
+const APP_REVISION = 979;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -63,7 +63,7 @@ const PROGRAM_REFERENCE_CHOICES=Object.freeze({
 const SEARCH_QUESTION_GROUPS=Object.freeze([
   {label:'Menu and dishes',questions:["What are today's specials?","What's in Crabcake Benedict?",'How much is Gumbo Ya Ya?']},
   {label:'Pairing questions',questions:['What pairs with Raw Oysters?','What pairs with Raw Oysters and Gumbo Ya Ya?','Does Santa Margherita Pinot Grigio pair with Raw Oysters?']},
-  {label:'Drink references',questions:["What's in Black Magic Lemonade?",'Original training build for Black Magic Lemonade','What does Meiomi Pinot Noir taste like?','How strong is Monkey Shoulder?','Price of Bourbon Peach Tea','Compare Monkey Shoulder and The Glenlivet 12 Year']}
+  {label:'Drink references',questions:["What's in Black Magic Lemonade?",'Original training build for Black Magic Lemonade','What does Meiomi Pinot Noir taste like?','How strong is Monkey Shoulder?','Where is Monkey Shoulder from?','Price of Bourbon Peach Tea','Compare Monkey Shoulder and The Glenlivet 12 Year']}
 ]);
 const SEARCH_QUESTION_EXAMPLES=Object.freeze(SEARCH_QUESTION_GROUPS.flatMap(group=>group.questions));
 const app = document.querySelector('#app');
@@ -5577,8 +5577,8 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
 
       ${profilePriceLookupMarkup(entry)}
       <section class="profile-facts">
-        ${factMarkup('Producer', entry.producer)}
-        ${factMarkup('Origin', entry.origin?.display)}
+        ${factMarkup('Producer', entry.producer,'profileProducerFact')}
+        ${factMarkup('Origin', entry.origin?.display,'profileOriginFact')}
         ${factMarkup(entry.varietal ? 'Varietal' : 'Style', entry.varietal || entry.subtype)}
         ${factMarkup('Proof', entry.strength?.proofDisplay || numberValue(entry.strength?.proof))}
       </section>
@@ -5674,6 +5674,8 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
   }
   const priceQuestionTarget=!fromHistory&&drinkQuestion==='price'?elements.profilePanel.querySelector('#profilePriceLookup'):null;
   const strengthQuestionTarget=!fromHistory&&drinkQuestion==='strength'?(elements.profilePanel.querySelector('#profileServiceStrength')||elements.profilePanel.querySelector('#profileOverview')):null;
+  const factQuestionSelector={identity:'#profileOverview',origin:'#profileOriginFact',producer:'#profileProducerFact'}[drinkQuestion];
+  const factQuestionTarget=!fromHistory&&factQuestionSelector?elements.profilePanel.querySelector(factQuestionSelector):null;
   const studyInspection=!fromHistory&&studyRound?.revealed&&studyRound.cards[studyRound.index]?.id===id;
   const trainingTarget = !fromHistory&&(trainingJump||studyTrainingSource||state.trainingOnly||(studyInspection&&studyRound.mode==='build')) ? elements.profilePanel.querySelector('#profileTraining') : null;
   const ingredientSection=(ingredientJump||reverseCatalog)&&!fromHistory?elements.profilePanel.querySelector('#profileIngredients'):null;
@@ -5722,6 +5724,8 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
       focusProfileSource(priceQuestionTarget,id,true);
     } else if(strengthQuestionTarget?.isConnected){
       focusProfileSource(strengthQuestionTarget,id,true);
+    } else if(factQuestionTarget?.isConnected){
+      focusProfileSource(factQuestionTarget,id,true);
     } else if(noteTarget?.isConnected){
       focusProfileSource(noteTarget,id,true);
     } else if(pairingTarget?.isConnected){
@@ -8084,9 +8088,9 @@ function researchFields(entry) {
   ].filter(([, value]) => value);
 }
 
-function factMarkup(label, value) {
+function factMarkup(label, value, id='') {
   if (!value) return '';
-  return `<div class="profile-fact"><small>${escapeHtml(label)}</small><strong>${escapeHtml(value)}</strong></div>`;
+  return `<div class="profile-fact"${id?' id="'+escapeAttribute(id)+'" tabindex="-1"':''}><small>${escapeHtml(label)}</small><strong>${escapeHtml(value)}</strong></div>`;
 }
 
 function profileBadges(entry) {
@@ -8169,10 +8173,15 @@ function exactDrinkQuestion(){
   const taste=/^(?:what does (.+) taste like|tasting notes for (.+))$/.exec(normalizeText(state.query));
   const strength=/^(?:how strong is|(?:what is the )?abv of) (.+)$/.exec(normalizeText(state.query))?.[1]||'';
   const price=namedPriceQuestionSubject(state.query);
-  const name=build||taste?.[1]||taste?.[2]||strength||price||dishDetailQuestionSubject(state.query);
+  const detail=dishDetailQuestionSubject(state.query),text=normalizeText(state.query);
+  const origin=/^where is (.+) from$/.exec(text)?.[1]||'';
+  const producer=/^who makes (.+)$/.exec(text)?.[1]||'';
+  const identity=/^what (?:is|kind of drink is) (.+)$/.exec(text)?.[1]||'';
+  const name=build||taste?.[1]||taste?.[2]||strength||price||detail||origin||producer||identity;
   const entry=exactListedDrinkName(name);
   if(!entry)return null;
-  const mode=build?'training':taste?'tasting':strength?'strength':price?'price':'recorded';
+  const mode=build?'training':taste?'tasting':strength?'strength':price?'price':detail?'recorded':origin?'origin':producer?'producer':'identity';
+  if(mode==='origin'&&!entry.origin?.display||mode==='producer'&&!entry.producer)return null;
   if(mode==='training'?!getBuildSheet(entry)?.text?.ingredients?.length:mode==='tasting'?!tastingSummary(entry).notes.length:mode==='strength'?!formatStrength(entry.strength)&&!entry.strength?.note:mode==='recorded'?!entry.ingredients?.length:false)return null;
   return {entry,mode};
 }
@@ -8213,7 +8222,8 @@ function renderDrinkQuestion(){
   if(!target&&button===document.activeElement)elements.resultCount.focus({preventScroll:true});
   button.hidden=!target;button.disabled=!target;button.dataset.drink=target?.entry.id||'';button.dataset.mode=target?.mode||'';button.dataset.second=target?.second?.id||'';button.dataset.dish=target?.dish?.id||'';
   if(target){
-    const label=target.mode==='pairing-check'?(target.pair?'Reviewed pairing':'No reviewed pairing recorded')+' · '+target.entry.name+' and '+target.dish.name:target.mode==='compare'?'Compare '+target.entry.name+' and '+target.second.name+' · keep drink filters':(target.mode==='training'?'Original training build':target.mode==='tasting'?tastingSummary(target.entry).label:target.mode==='strength'?strengthScopeLabel(target.entry.strength):target.mode==='price'?(getPublishedRegularDrinkPriceRates(target.entry,state.menuSection).length?'Recorded regular price':'No recorded regular price'):'Recorded ingredients')+' · '+target.entry.name+(['tasting','strength'].includes(target.mode)?' · read scoped reference':target.mode==='price'?' · confirm current price':' · confirm current recipe');
+    const facts={identity:'Recorded identity',origin:'Recorded origin',producer:'Recorded producer'};
+    const label=Object.hasOwn(facts,target.mode)?facts[target.mode]+' · '+target.entry.name+' · read profile reference':target.mode==='pairing-check'?(target.pair?'Reviewed pairing':'No reviewed pairing recorded')+' · '+target.entry.name+' and '+target.dish.name:target.mode==='compare'?'Compare '+target.entry.name+' and '+target.second.name+' · keep drink filters':(target.mode==='training'?'Original training build':target.mode==='tasting'?tastingSummary(target.entry).label:target.mode==='strength'?strengthScopeLabel(target.entry.strength):target.mode==='price'?(getPublishedRegularDrinkPriceRates(target.entry,state.menuSection).length?'Recorded regular price':'No recorded regular price'):'Recorded ingredients')+' · '+target.entry.name+(['tasting','strength'].includes(target.mode)?' · read scoped reference':target.mode==='price'?' · confirm current price':' · confirm current recipe');
     if(button.textContent!==label)button.textContent=label;
   }
 }

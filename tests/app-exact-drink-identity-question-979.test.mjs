@@ -1,0 +1,15 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {mount,until} from './app-fixture.mjs';
+const jump='#drinkQuestionJump';
+function submit(u,words){const input=u.$('#searchInput');input.value=words;input.dispatchEvent(new u.win.Event('input',{bubbles:true}));u.$('#librarySearch').dispatchEvent(new u.win.Event('submit',{bubbles:true,cancelable:true}));}
+test('exact identity question directs user to actual overview without replacing query or filters',async()=>{
+ const u=await mount('?family=Whiskey');try{const words='What is Monkey Shoulder?';submit(u,words);assert.match(u.$(jump).textContent,/Recorded identity.*Monkey Shoulder/);const original=u.win.location.href;u.click(jump);await until(()=>u.win.document.activeElement.id==='profileOverview');assert.match(u.$('#profileOverview').textContent,/Scotch whisky.*Monkey Shoulder/s);assert.equal(u.$('#profileTitle').textContent,'Monkey Shoulder');assert.equal(new URL(u.win.location.href).searchParams.get('family'),'Whiskey');u.click('[data-action="close-profile"]');await until(()=>u.win.location.href===original);await until(()=>u.win.document.activeElement.id==='drinkQuestionJump');assert.equal(u.$('#searchInput').value,words);}finally{u.close();}
+});
+test('exact origin and producer questions land on their actual stored fact and preserve data scope',async()=>{
+ for(const [words,id,fact,matcher] of [['Where is Monkey Shoulder from?','profileOriginFact','Origin',/Speyside-focused blend, Scotland/],['Who makes Black Magic Lemonade?','profileProducerFact','Producer',/Voodoo Bayou/]]){const u=await mount();try{submit(u,words);assert.match(u.$(jump).textContent,new RegExp('Recorded '+fact,'i'));u.click(jump);await until(()=>u.win.document.activeElement.id===id);assert.match(u.$('#'+id).textContent,matcher);}finally{u.close();}}
+});
+test('malformed, historical, private or constrained identity queries never claim a source answer',async()=>{
+ for(const route of ['?q=What%20is%20Monkey','?q=Who%20invented%20Monkey%20Shoulder','?scope=favorites&q=What%20is%20Monkey%20Shoulder','?tasting=1&q=Where%20is%20Monkey%20Shoulder%20from','?q=What%20is%20Blanche%20Devereaux%20Vol.%202']){const u=await mount(route);try{assert.equal(u.$(jump).hidden,true);}finally{u.close();}}
+});
+test('existing exact price and strength syntax stays primary; origin example submits without opening',async()=>{
+ const u=await mount();try{submit(u,'What is the ABV of Monkey Shoulder?');assert.match(u.$(jump).textContent,/Reference ABV/);submit(u,'What is the price of Bourbon Peach Tea?');assert.match(u.$(jump).textContent,/Recorded regular price/);u.click('#searchQuestionHelp summary');const b=[...u.$('#searchQuestionHelp').querySelectorAll('button')].find(x=>x.textContent==='Where is Monkey Shoulder from?');assert.ok(b);b.click();assert.equal(u.$('#searchQuestionHelp').open,false);assert.equal(u.$('#profileLayer').classList.contains('is-open'),false);assert.match(u.$(jump).textContent,/Recorded origin/);assert.equal(u.win.document.activeElement.id,'drinkQuestionJump');}finally{u.close();}
+});
