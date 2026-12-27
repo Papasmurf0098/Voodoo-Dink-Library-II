@@ -39,9 +39,13 @@ Earlier verification: [1041 recovery archive](NEXT_SESSION_HISTORY_through-1041.
 
 ## Resume the current batch
 
+## Candidate 1045 — preserve dormant dish-filter return.
+
+Optional food loading no longer discards a valid recovery origin with a cleared dish; syntactically exact marker stays inactive until canonical dish validation, invalid keys or invented dish rejected. RED→GREEN5 targeted.
+
 ## Candidate 1044 — exact two-filter recovery.
 
-Only unique minimal two necessary public filters explicitly named, all other selections retained; no action for single/private/three or ambiguous cases. Exact answer not auto-open; history Back restores filters and focus, including profile detour. Forged/stale guards. RED3→GREEN4.
+Unique minimal two public filters; preserve others. No private/three/ambiguous shortcut or auto-open; Back restores filters/focus after detour. Forged/stale guards. RED3→GREEN4.
 
 ## Candidate 1043 — exact archive of verified 1041.
 

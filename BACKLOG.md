@@ -2,7 +2,7 @@
 
 | Priority | Work | Acceptance / guard |
 |---|---|---|
-| 1 | Direct-answer layout | Verified 992/1006/1018 narrow enlarged-text checks improved answer height while retaining complete scope and controls. Exact results in archived metrics. 1035 two-name budget answer 507→472 CSS px (−6.9%) at 320×568/root32; complete exact names, prices, headings and active scope. Rapid iframe click no-op reproduced, direct desktop3/3 passed, cause unproven. Candidate1042 addresses separate stale-focus regression with interaction guard; recheck actual browser. |
+| 1 | Direct-answer layout | Prior enlarged-text results in archived metrics. 1035 two-name budget answer 507→472 CSS px (−6.9%) at 320×568/root32; complete exact names, prices, headings and active scope. Rapid iframe click no-op reproduced, direct desktop3/3 passed, cause unproven. Candidate1042 addresses separate stale-focus regression with interaction guard; recheck actual browser. |
 | 1 | Practical restaurant-service friction | Reduce real-service taps; preserve scope/evidence and integrate existing workflows. |
 | 1 | Alternate-market strength variance | Monkey Shoulder alternate 43% vs stored40% scoped separately; label check, not a venue claim. Add variants only with exact evidence. |
 | 2 | Evidence breadth | 301 supplemental references. Add only materially distinct exact samples. Unresolved private barrels/flights and variants require source/label evidence; Proverb independent dated reference withheld after Dec27 search. |

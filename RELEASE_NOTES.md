@@ -8,9 +8,11 @@
 
 **Verified 1024–1030:** 1,909→1,926 tests per zone,296→302 exact paths; detailed proof/price/budget and cache outcomes in [1035 release archive](RELEASE_NOTES_HISTORY_through-1035.md).
 
-**Verified 1035:** 1,940 tests per zone; 308 exact public paths,25 cached originals retained; exact ingredient and stage combinations; budget answer507→472px. [PR276](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/276).
+**Verified 1035:** [Archived details](RELEASE_NOTES_HISTORY_through-1041.md).
 
 **Verified 1041:** 1,957 tests per zone;314 exact public paths,25 cached originals retained; exact single-group recovery and scoped profile prices. [PR277](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/277).
+
+**Candidate 1045:** Keep valid dish-filter return dormant while food loads; reject invalid origins.
 
 **Candidate 1044:** Explicitly clear only two uniquely necessary public filters, with exact restoration after answering.
 

@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1044;
+const APP_REVISION = 1045;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -6518,7 +6518,7 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
     tablePriceRecoveryReturn:validTablePriceRecoveryReturn(tablePriceRecoveryReturn||(!push&&previous?.tablePriceRecoveryReturn),url),
     ingredientQuestionReturn:validIngredientQuestionReturn(ingredientQuestionReturn||(!push&&previous?.ingredientQuestionReturn),url),
     tastingQuestionReturn:validTastingQuestionReturn(tastingQuestionReturn||(!push&&previous?.tastingQuestionReturn),url),
-    drinkMultiRecoveryReturn:validDrinkMultiRecoveryReturn(drinkMultiRecoveryReturn||(!push&&previous?.drinkMultiRecoveryReturn),url),
+    drinkMultiRecoveryReturn:validDrinkMultiRecoveryReturn(drinkMultiRecoveryReturn||(!push&&previous?.drinkMultiRecoveryReturn),url,{allowPending:true}),
     programSearchReturn:validProgramSearchReturn(programSearchReturn||(!push&&previous?.programSearchReturn),url),
     programReturn:!state.selectedId&&programReturnMatches(programReturn||(!push&&previous?.programReturn))?(programReturn||previous.programReturn):null,
     sectionReturn:!state.selectedId?(sectionReturn||(!push&&previous?.sectionReturn?.section===state.menuSection?previous.sectionReturn:null)):null,
@@ -8552,14 +8552,27 @@ function classifyDrinkQuestion(){
   if(!excluded.length)return {target:answer,excluded,recovery:null,multiRecovery:null};
   return {target:null,excluded,...exactDrinkRecoveries(entries,scope)};
 }
-function validDrinkMultiRecoveryReturn(marker,targetRoute){
+function validDrinkMultiRecoveryReturn(marker,targetRoute,{allowPending=false}={}){
   if(!marker||marker.targetRoute!==targetRoute||typeof marker.originRoute!=='string'||marker.originRoute.length>4000||
-     !Array.isArray(marker.keys)||marker.keys.length!==2||!marker.keys.every(key=>typeof key==='string')||state.selectedId||state.scope!=='all'||state.trainingOnly||state.ingredientsOnly||state.tastingOnly)return null;
+     !Array.isArray(marker.keys)||marker.keys.length!==2||new Set(marker.keys).size!==2||!marker.keys.every(key=>typeof key==='string')||state.selectedId||state.scope!=='all'||state.trainingOnly||state.ingredientsOnly||state.tastingOnly)return null;
   try{
     const origin=new URL(marker.originRoute,location.origin);
     if(origin.origin!==location.origin||origin.pathname!==location.pathname||origin.hash||origin.pathname+origin.search!==marker.originRoute)return null;
     const original=readRoute(origin.search,state.entries,state.food,DEFAULT_SORT);
+    const rawDish=origin.searchParams.get('dish')||'',dormant=Boolean(state.foodUnavailable&&rawDish&&!original.dish);
+    if(dormant){
+      // Keep only a syntactically exact dormant marker while the separate
+      // menu roster is absent, including a dish cleared on the origin route.
+      // Never offer the button until canonical membership is revalidated.
+      if(!allowPending||!/^[a-z0-9-]{1,120}$/.test(rawDish))return null;
+      original.dish=rawDish;original.dishLegacy='';
+    }
     if(original.scope!=='all'||original.selectedId||original.trainingOnly||original.ingredientsOnly||original.tastingOnly||original.query!==state.query||routeUrl(location.pathname,original)!==marker.originRoute)return null;
+    if(dormant){
+      const labels=exactDrinkFilterLabels(original);
+      if(!marker.keys.every(key=>Object.hasOwn(labels,key)&&original[key]!==FILTER_DEFAULTS[key])||marker.keys.includes('family')&&original.category!=='All'&&!marker.keys.includes('category'))return null;
+      return routeUrl(location.pathname,clearedDrinkScope(original,marker.keys))===targetRoute?marker:null;
+    }
     const answer=exactDrinkQuestion();if(!answer)return null;
     const entries=[answer.entry,answer.second].filter(Boolean);
     const {multiRecovery}=exactDrinkRecoveries(entries,{...state,...original,query:''});
@@ -9981,6 +9994,10 @@ async function completeFoodLoad(task,{initial=false,queryRetryRoute=''}={}) {
     if (state.pendingDish) {
       Object.assign(state,resolveDishRoute(state.pendingDish,state.food));
       state.pendingDish = ''; selectedDishPriceContext=restoredSelectedDishPriceContext(selectedDishPriceContext); syncUrl();
+    }else if(history.state?.voodoo?.drinkMultiRecoveryReturn&&!state.selectedId&&!searchTimer&&!searchComposing&&routeUrl(location.pathname,state)===location.pathname+location.search){
+      // The recovered route may have cleared a dish, so no current pending
+      // dish exists. Revalidate its dormant origin against the loaded menu.
+      syncUrl();
     }
     elements.dishSelect.value=state.dish;
     renderLibrary();

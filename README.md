@@ -1,6 +1,6 @@
 # Voodoo Drink Library II
 
-[Open the library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · iPhone-first static catalog and restaurant-service study tool. The app is useful without a backend or paid services.
+[Open the library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · iPhone-first static catalog and restaurant-service study tool. No backend or paid services.
 
 ## Current release
 
@@ -15,7 +15,7 @@ Verified revision 1041: [PR277](https://github.com/Papasmurf0098/Voodoo-Dink-Lib
 - **Compare:** identity, palate, strength, recipe/price placements, original training and evidence. Named higher-ABV or higher-proof questions land on the strength references; general comparisons retain overview with an optional strength jump. Ask “Which is cheaper: Bellini or Aperol Spritz?” for matching regular menu placements; different units or multiple placements are never ranked. References establish neither venue bottles nor serving size.
 - **Study:** optional ten-card source-specific rounds for tasting, original builds, ingredients, techniques, styles, food, price and eligible strength. Pause/resume without streaks/timers; changed evidence cannot silently migrate a checkpoint.
 - **Original training:** exact build lines/PDFs with measures, garnish, ice, method. Historical and current recipes remain separate; no inferred ingredients.
-- **Detailed workflows:** [Exact verified 999 guide and prior feature history](README_HISTORY_through-999.md), [research evidence](RESEARCH_AUDIT.md), [release notes](RELEASE_NOTES.md).
+- **Detailed workflows:** [Verified 999 guide and history](README_HISTORY_through-999.md), [research evidence](RESEARCH_AUDIT.md), [release notes](RELEASE_NOTES.md).
 
 ## Data, privacy and offline use
 
