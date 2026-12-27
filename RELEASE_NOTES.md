@@ -16,45 +16,21 @@
 
 **Verified revision 954 ([PR262](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/262)):** 1,714 tests passed in each CI zone; 201 exact published paths. Actual simulated 320px/200% source and pairing workflows had no measured overflow or undersized controls.
 
-**Candidate 959:** Archive actual verified 954 development documentation without losing recovery history.
+**Verified revision 959 ([PR263](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/263)):** 1,726/1,726 both CI zones and local UTC, 207 exact files; actual narrow-source and pairing checks passed. [Detailed handoff](NEXT_SESSION.md).
 
-**Candidate 958:** Weekday group charts link the distinct Happy Hour bar-only source, preserving separate terms and exact return.
+**Candidate 965:** Archive actual verified 959 development documentation without losing recovery history.
 
-**Candidate 957:** A generic weekday lookup offers counted food-to-pairing recovery only after explicit compatible dish selection; validated same-tab context survives reload.
+**Candidate 964:** Known drinks no longer show unrelated food-loading notices.
 
-**Candidate 956:** Separate brunch beverage source references now link directly, preserving exact terms, prior query and selection.
+**Candidate 963:** Exact tasting questions open the scoped reference or expectation.
 
-**Candidate 955:** Recorded Monday drink lookup adds the separate source-listed wine bottle roster, retaining exact filter counts and original-question return.
+**Candidate 962:** Exact named drink ingredient and original training build questions land on the separate documented sources, preserving the previous search.
 
-**Candidate 954:** Archive actual verified 947 development documentation without losing recovery history.
+**Candidate 961:** Exact dish component questions open recorded local menu details without changing the active drink or pairing selection.
 
-**Candidate 953:** On returning to a suspended tab after venue midnight, dated source choices and pairing counts refresh without changing user selection or opening a reference.
+**Candidate 960:** Exact named dish pairing questions offer a counted direct selection, preserving drink filters and restoring the previous question and dish.
 
-**Candidate 952:** Generic weekday result focus follows both displayed source choices in order, rather than scrolling past the first.
-
-**Candidate 951:** Counted pairing recovery from explicit today-food searches retains the selected dish and filters; recorded weekday source is revalidated before clearing.
-
-**Candidate 950:** Generic today-specials wording offers separate counted recorded weekday food and beverage source choices; no inferred availability or automatic selection.
-
-**Candidate 949:** Explicit today-food questions offer only the recorded venue weekday menu source, with separately counted weekend brunch ordering references and stale midnight protection.
-
-**Candidate 948:** Exact today-beverage questions offer the recorded venue-weekday program as an explicit source action, revalidating midnight and retaining an exact original-question return. Not confirmation of current service.
-
-**Candidate 947:** Preserve exact verified main 939 documentation and compact active recovery memory ahead of the unchanged budget.
-
-**Candidate 946:** Choosing a real food-budget match can reveal counted reviewed drink pairings by clearing only the food budget words, while retaining the selected dish’s actual price evidence and all drink filters.
-
-**Candidate 945:** Explicit drink-budget questions are recognized only in drink search/comparison, keeping food-price lookups separate and preserving exact regular price sources.
-
-**Candidate 944:** Explicit global food-budget questions open the counted regular-menu food price lookup independently of beverage results and pairing selection, keeping standalone brunch ordering references separate.
-
-**Candidate 943:** Bounded natural regular budget queries and exact inclusive/exclusive synonyms reuse the existing published price lookup on each surface, preserving price units and dayparts.
-
-**Candidate 942:** Bounded exact named-menu questions open only the matching roster, preserving original wording and distinct published group chart navigation.
-
-**Candidate 941:** Bounded exact beverage-program questions open the same published chart, named roster and group recall; ambiguous bare Happy Hour questions remain unclassified.
-
-**Candidate 940:** Exact food-special source lookup accepts bounded ordinary question wording such as “How much are the Happy Hour oysters?” while retaining the original query and ordinary drink results.
+**Published candidates 940–959:** Full exact notes are preserved in the [959 release archive](RELEASE_NOTES_HISTORY_through-959.md).
 
 **Candidate 939:** Counted source actions explicitly name menu dishes, not drink pairings; accessible names clarify the retained dish and unchanged filters.
 
@@ -115,3 +91,5 @@ Exact verified documentation through 939: [Through 939](RELEASE_NOTES_HISTORY_th
 Exact verified documentation through 947: [Through 947](RELEASE_NOTES_HISTORY_through-947.md). [Manifest](audits/docs-archive-through-947.json).
 
 Exact verified documentation through 954: [Through 954](RELEASE_NOTES_HISTORY_through-954.md). [Manifest](audits/docs-archive-through-954.json).
+
+Exact verified documentation through 959: [Through 959](RELEASE_NOTES_HISTORY_through-959.md). [Manifest](audits/docs-archive-through-959.json).
