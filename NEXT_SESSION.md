@@ -49,6 +49,10 @@ Verified 1076 · PR284 main88d2c4029337a8268ab63a1d71fb66bf418eeeab treee8a3b3f2
 
 Verified 1082 · PR285 main911a9b5e3c1e014ba3b678629cce365c357346ee tree4a40a1daa039b39643178e7289b6af7036657e2a. CI52129448080 exact mergef31e084dfe02804a9b02a94b64eebc372aaeef74 2042/2042 each zone,44 hashes; local NY same. Pages52130945599 all3 success,356/356 exact paths. Chrome 320/root32 tasting preview717.875→577.5×263, first named cell569→418 in reader136–567, direct heading active. No measured width/short control issues. Exact local roast-chicken comparison preserved library scope and reasons. [Full recovery](NEXT_SESSION_HISTORY_through-1082.md).
 
+## Candidate 1094 — named primary stage practice.
+
+Exactly two eligible named drinks; selected stage, source fingerprint and four isolated stage slots.
+
 ## Candidate 1093 — drink-question guide subtopics.
 
 23 drink examples grouped by ingredients/recipes, notes, strength/origin, prices and comparison; direct bounded jumps and all existing examples/indices unchanged.
