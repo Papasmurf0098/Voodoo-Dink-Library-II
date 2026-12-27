@@ -4,7 +4,7 @@
 
 ## Current release
 
-Verified revision 1051: [PR279](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/279), 1,980 tests per zone, 326 exact files. Spoken service queries and directional comparisons verified in desktop Chrome; no physical phone/disconnect test.
+Verified revision 1056: [PR280](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/280), 1,993 tests per zone, 326 exact files. Rectangular answer cards, topic jumps and scoped component checks verified in desktop Chrome; no physical phone/disconnect test.
 
 ## Quick guide
 
@@ -114,3 +114,6 @@ Archive 1041: [README](README_HISTORY_through-1041.md) · [NEXT_SESSION](NEXT_SE
 
 [Archive 1051](README_HISTORY_through-1051.md). [Manifest](audits/docs-archive-through-1051.json).
 [Recovery](NEXT_SESSION_HISTORY_through-1051.md) · [Backlog](BACKLOG_HISTORY_through-1051.md) · [Metrics](METRICS_HISTORY_through-1051.md) · [Release](RELEASE_NOTES_HISTORY_through-1051.md).
+
+[Archive 1056](README_HISTORY_through-1056.md). [Manifest](audits/docs-archive-through-1056.json).
+[Recovery](NEXT_SESSION_HISTORY_through-1056.md) · [Backlog](BACKLOG_HISTORY_through-1056.md) · [Metrics](METRICS_HISTORY_through-1056.md) · [Release](RELEASE_NOTES_HISTORY_through-1056.md).
