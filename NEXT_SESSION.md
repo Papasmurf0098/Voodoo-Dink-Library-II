@@ -2,7 +2,7 @@
 
 Verified commit anchors; [archive index](README.md).
 
-## Verified revision 1102 (archives from 813)
+## Verified revision 1107 (archives from 813)
 5bd319828fd53d46ef3260225dbf658bd9587586
 a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0
 6e756cbd97764b0c09c44cf71f44eeaba70b6e84
@@ -35,6 +35,7 @@ ffd31706f645f86cc9dc8ec93da8fac041f20c93
 9f7b15340067dccbcf12ac7cbbe2eed29dd9031e
 677df01768e7ca90c8e33ec6f03b668581bc8bf8
 a17d8939de3f2f86baf4f19217e3a79a14e74395
+5da45119699f83127e6798d5da334e5b63bcab66
 
 Verified 1056: 1,993 per zone, 326 paths; [full recovery](NEXT_SESSION_HISTORY_through-1056.md).
 
@@ -64,25 +65,35 @@ Main c8c4735e7451b1456055a5d0f51912e637176c75; CI 2083/2083 each zone,44 hashes;
 
 Main a17d8939de3f2f86baf4f19217e3a79a14e74395; CI 2096 per zone,44 hashes; Pages 380 paths (one transient 503 retried exactly). Chrome exact independent finish recovery, paired original marks and reciprocal source jumps. Rapid nested source reload before focus lost marks and open state; 1105 fixes this.
 
-## Candidate 1107 — archive verified 1102 and make the active guide current.
+## Verified 1107 (PR290)
 
-Five exact verified main documents + manifest; keep every historic link/anchor and current candidates. The active guide now describes 1102 and named study modes.
+Main 5da45119699f83127e6798d5da334e5b63bcab66; CI 2110/2110 each zone,44 hashes; Pages 386 exact files. Chrome named primary, independent, original glass/garnish and reviewed roast-chicken pairing inspect/reload/Back all preserve revealed name, answer and focus; global dish stays empty. Immediate nested Bellini/Black Magic source reload retains open exact ingredients field, 0.75 oz Rosemary Syrup mark and field focus.
 
-## Candidate 1106 — named dish pairing practice.
+## Candidate 1112 — exact venue whiskey listing qualifiers.
 
-Two exact named beverages with reviewed reasons for the requested listed dish become two recall cards; library dish/filters remain intact. Separate same-tab named checkpoint keyed dish/IDs/source fingerprint; no gap or fuzzy expansion. Inspect exact dish, reload, and return to the answer.
+Rechecked Palm Beach Gardens–linked menu HTML on Dec 27. 25 precisely mapped dagger rows and eight named Pappy’s Stash bottles receive concise dated menu-only limited/while-supplies-last qualifiers in cards, existing service brief and comparison; seven ambiguous mappings withheld. No live stock, release, price or promotion inference. Catalog unchanged; [source ledger](audits/whiskey-menu-availability-2026-12-27.json). Five exact verified 1107 docs archived to keep recovery compact.
 
-## Candidate 1105 — checkpoint the nested original immediately.
+## Candidate 1111 — named explicit product-strength unit practice.
 
-Record the explicit field and open disclosure synchronously, before deferred landing. Exact nested source scope survives rapid reload, no change to recipe text or evidence.
+ABV or proof comparison/study of two exact reviewed products offers recall only when both sources explicitly support the requested unit; no conversion, conditional or alternate-market widening. Separate unit checkpoints, dated links and exact strength inspection/reload/Back; not venue strength.
 
-## Candidate 1104 — same-tab named inspection reload.
+## Candidate 1110 — lazy practice roster.
 
-An explicitly inspected named primary, independent or original-field card restores its exact revealed round on same-entry reload. Require matched source key, mode, revealed ID and history entry; plain links, changed checkpoints and forged/no-back markers never start a round. Back restores answer and inspection focus. No private task data or source text added to history.
+Five study pool entry points no longer eagerly scan the whole ordinary collection when the exact named pair or prepared roster already suffices. Explicit empty roster stays empty; ordinary fallback still resolves once. Synthetic callback check: 400 named and 400 empty calls invoke zero broad reads; not a device timing benchmark.
 
-## Candidate 1103 — named primary card inspection.
+## Candidate 1109 — explicit named Study searches hide answers.
 
-The selected primary stage leads inside the revealed card’s own inspected profile; other stages and evidence stay intact; Back restores the exact revealed card and focus.
+Study finish / independent stage / original field / pairings / prices of two exact drinks resolves the same bounded named selection as comparison, focuses its existing study action on submit and hides answers until the user explicitly starts and reveals. Ineligible and filtered pairs never start automatically; Compare previews remain unchanged.
+
+## Candidate 1108 — named shared regular price practice.
+
+Two exact listed drinks, one uniquely comparable printed placement only; preserve all filters and separate broad/program price rounds. Shared placement and unit qualification, exact rates and dated source; inspect same source, reload and return to the identical card. No mixed unit, fuzzy, absent or multi-shared inference.
+
+## Published 1103–1107
+
+Candidate 1107 · Candidate 1106 · Candidate 1105 · Candidate 1104 · Candidate 1103
+
+Full exact notes in [1107 recovery archive](NEXT_SESSION_HISTORY_through-1107.md).
 
 ## Published 1093–1102
 

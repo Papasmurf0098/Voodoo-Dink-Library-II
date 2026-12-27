@@ -5740,3 +5740,46 @@ export function getAlternateStrengthReference(entry){
 export function getAlternateMarketStrengthReference(entry){
   const ref=getAlternateStrengthReference(entry);return ref?.kind==='market'?ref:null;
 }
+
+// Exact location-linked menu listing qualifiers, not current stock.
+// Dated HTML evidence is separate from reference bottling identity.
+const WHISKEY_MENU_AVAILABILITY=Object.freeze({
+  "blantons-single-barrel-voodoo-private-barrel-selection":Object.freeze({"name":"Blanton's Single Barrel - Voodoo private barrel selection","kind":"limited","section":"Allocated Bourbons","menuRow":"Blanton’s (Voodoo Barrel)"}),
+  "blantons-gold-edition":Object.freeze({"name":"Blanton's Gold Edition","kind":"limited","section":"Allocated Bourbons","menuRow":"Blanton’s Gold"}),
+  "colonel-eh-taylor-jr-barrel-proof":Object.freeze({"name":"Colonel E.H. Taylor, Jr. Barrel Proof","kind":"limited","section":"Allocated Bourbons","menuRow":"Colonel E.H. Taylor – Barrel Proof"}),
+  "colonel-eh-taylor-jr-small-batch":Object.freeze({"name":"Colonel E.H. Taylor, Jr. Small Batch","kind":"limited","section":"Allocated Bourbons","menuRow":"Colonel E.H. Taylor – Small Batch"}),
+  "colonel-eh-taylor-jr-single-barrel":Object.freeze({"name":"Colonel E.H. Taylor, Jr. Single Barrel","kind":"limited","section":"Allocated Bourbons","menuRow":"Colonel E.H. Taylor – Single Barrel"}),
+  "eagle-rare-10-year":Object.freeze({"name":"Eagle Rare 10 Year","kind":"limited","section":"Allocated Bourbons","menuRow":"Eagle Rare 10yr"}),
+  "george-t-stagg":Object.freeze({"name":"George T. Stagg","kind":"limited","section":"Allocated Bourbons","menuRow":"George T. Stagg"}),
+  "stagg-formerly-stagg-jr":Object.freeze({"name":"Stagg (formerly Stagg Jr.)","kind":"limited","section":"Allocated Bourbons","menuRow":"Stagg Jr."}),
+  "straight-edge-bourbon":Object.freeze({"name":"Straight Edge Bourbon","kind":"limited","section":"Allocated Bourbons","menuRow":"Straight Edge"}),
+  "wild-turkey-rare-breed":Object.freeze({"name":"Wild Turkey Rare Breed","kind":"limited","section":"Allocated Bourbons","menuRow":"Wild Turkey Rare Breed"}),
+  "1792-small-batch":Object.freeze({"name":"1792 Small Batch","kind":"limited","section":"Kentucky Bourbons","menuRow":"1792 Bourbon – Small Batch"}),
+  "bookers-bourbon":Object.freeze({"name":"Booker's Bourbon","kind":"limited","section":"Kentucky Bourbons","menuRow":"Booker’s"}),
+  "old-fitzgerald-bottled-in-bond-19-year":Object.freeze({"name":"Old Fitzgerald Bottled-in-Bond 19 Year","kind":"limited","section":"Kentucky Bourbons","menuRow":"Old Fitzgerald 19yr"}),
+  "auchentoshan-12-year":Object.freeze({"name":"Auchentoshan 12 Year","kind":"limited","section":"Canadian, Irish & Scotch Whiskey","menuRow":"Auchentoshan 12yr"}),
+  "auchentoshan-18-year":Object.freeze({"name":"Auchentoshan 18 Year","kind":"limited","section":"Canadian, Irish & Scotch Whiskey","menuRow":"Auchentoshan 18yr"}),
+  "proper-no-twelve":Object.freeze({"name":"Proper No. Twelve","kind":"limited","section":"Canadian, Irish & Scotch Whiskey","menuRow":"Proper 12"}),
+  "elijah-craig-straight-rye":Object.freeze({"name":"Elijah Craig Straight Rye","kind":"limited","section":"Rye Whiskey","menuRow":"Elijah Craig Rye"}),
+  "sazerac-18-year-rye":Object.freeze({"name":"Sazerac 18 Year Rye","kind":"limited","section":"Rye Whiskey","menuRow":"Sazerac 18 yr"}),
+  "very-olde-st-nick-summer-rye":Object.freeze({"name":"Very Olde St. Nick Summer Rye","kind":"limited","section":"Rye Whiskey","menuRow":"Very Old St. Nick – Summer Rye"}),
+  "very-olde-st-nick-8-year-rye":Object.freeze({"name":"Very Olde St. Nick 8 Year Rye","kind":"limited","section":"Rye Whiskey","menuRow":"Very Old St. Nick 8YR"}),
+  "hakushu-12-year":Object.freeze({"name":"Hakushu 12 Year","kind":"limited","section":"Japanese Whiskey","menuRow":"Hakushu 12yr"}),
+  "hibiki-17-year":Object.freeze({"name":"Hibiki 17 Year","kind":"limited","section":"Japanese Whiskey","menuRow":"Hibiki 17yr"}),
+  "hibiki-21-year":Object.freeze({"name":"Hibiki 21 Year","kind":"limited","section":"Japanese Whiskey","menuRow":"Hibiki 21yr"}),
+  "ichiros-malt-grain-world-blended-whisky":Object.freeze({"name":"Ichiro's Malt & Grain World Blended Whisky","kind":"limited","section":"Japanese Whiskey","menuRow":"Ichiro’s Malt & Grain"}),
+  "nikka-taketsuru-pure-malt":Object.freeze({"name":"Nikka Taketsuru Pure Malt","kind":"limited","section":"Japanese Whiskey","menuRow":"Nikka – Taketsuru Pure Malt"}),
+  "wl-weller-special-reserve":Object.freeze({"name":"W.L. Weller Special Reserve","kind":"supplies-last","section":"Pappy’s Stash","menuRow":"Weller Special Reserve"}),
+  "wl-weller-antique-107":Object.freeze({"name":"W.L. Weller Antique 107","kind":"supplies-last","section":"Pappy’s Stash","menuRow":"Weller Antique 107"}),
+  "old-rip-van-winkle-10-year":Object.freeze({"name":"Old Rip Van Winkle 10 Year","kind":"supplies-last","section":"Pappy’s Stash","menuRow":"Old Rip Van Winkle 10yr"}),
+  "van-winkle-special-reserve-12-year-lot-b":Object.freeze({"name":"Van Winkle Special Reserve 12 Year Lot B","kind":"supplies-last","section":"Pappy’s Stash","menuRow":"Van Winkle 12yr – Lot B"}),
+  "van-winkle-family-reserve-rye-13-year":Object.freeze({"name":"Van Winkle Family Reserve Rye 13 Year","kind":"supplies-last","section":"Pappy’s Stash","menuRow":"Van Winkle 13yr – Rye"}),
+  "pappy-van-winkle-family-reserve-15-year":Object.freeze({"name":"Pappy Van Winkle Family Reserve 15 Year","kind":"supplies-last","section":"Pappy’s Stash","menuRow":"Pappy Van Winkle 15yr"}),
+  "pappy-van-winkle-family-reserve-20-year":Object.freeze({"name":"Pappy Van Winkle Family Reserve 20 Year","kind":"supplies-last","section":"Pappy’s Stash","menuRow":"Pappy Van Winkle 20yr"}),
+  "pappy-van-winkle-family-reserve-23-year":Object.freeze({"name":"Pappy Van Winkle Family Reserve 23 Year","kind":"supplies-last","section":"Pappy’s Stash","menuRow":"Pappy Van Winkle 23yr"}),
+});
+export function getWhiskeyMenuAvailabilityQualifier(entry){
+  const row=entry&&Object.hasOwn(WHISKEY_MENU_AVAILABILITY,entry.id)?WHISKEY_MENU_AVAILABILITY[entry.id]:null;
+  if(!row||entry.name!==row.name||entry.family!=='Whiskey'||entry.duplicateOf||entry.menu?.status!=='listed'||entry.menu?.sourceUrl!=='https://voodoobayou.com/menu/'||String(entry.menu.checkedAt||'')>'2026-12-27')return null;
+  return {...row,checkedAt:'2026-12-27',sourceUrl:'https://voodoobayou.com/menu/'};
+}
