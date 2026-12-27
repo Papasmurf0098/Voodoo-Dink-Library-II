@@ -68,6 +68,8 @@ Verified 1092: [full recovery](NEXT_SESSION_HISTORY_through-1092.md).
 
 Main 1ed043b70e9fafd757309c982d395969a30253be; corrected CI 2,153/2,153 each zone and full local NY. Pages 399 exact paths (one transient 503 retried). Chrome exact limited/supplies-last/unassigned answers, 25/8/33 roster, filtered zero, dated source focus reload and Back; marked comparison immediately after material confirmation, unmarked ordering intact. [Exact recovery archive](NEXT_SESSION_HISTORY_through-1117.md).
 
+## Candidate 1126 — one-tap pause/return to the exact prepared comparison; retain checkpoint.
+
 ## Candidate 1125 — prepare uniquely shared price or displayed reviewed dish study; stale dish action removed, dormant menu return.
 
 ## Candidate 1124 — source-specific independent, original-field and numeric study detours.
