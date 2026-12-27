@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1190;
+const APP_REVISION = 1191;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -1348,8 +1348,8 @@ function handleClick(event) {
       const noteId=sectionLink.dataset.profileNote;
       const trainingNote=sectionLink.dataset.trainingNote;
       const trainingField=sectionLink.dataset.trainingField;
-      const pairingDish=sectionLink.dataset.profilePairing,primaryReturn=sectionLink.dataset.profilePrimaryReturn,separateReturn=sectionLink.dataset.profileSeparateReturn;
-      const activeEntry=(pairingDish||primaryReturn||separateReturn)?state.entries.find(item=>item.id===state.selectedId):null;
+      const pairingDish=sectionLink.dataset.profilePairing,primaryReturn=sectionLink.dataset.profilePrimaryReturn,separateReturn=sectionLink.dataset.profileSeparateReturn,budgetReturn=sectionLink.hasAttribute('data-profile-separate-budget-return');
+      const activeEntry=(pairingDish||primaryReturn||separateReturn||budgetReturn)?state.entries.find(item=>item.id===state.selectedId):null;
       const pairingContext=pairingDish&&tableProfileSecondary(activeEntry);
       const primaryPairing=primaryServicePairing(activeEntry);
       const primaryJump=elements.profilePanel.querySelector('.service-primary-pairing-jump');
@@ -1365,13 +1365,17 @@ function handleClick(event) {
         ? primaryJump:null;
       const exactSeparateReturn=separateReturn&&section.id==='profileService'&&separateContext?.dish.id===separateReturn&&
         sectionLink.closest('[data-pairing-dish]')?.dataset.pairingDish===separateReturn&&separateJump?.dataset.profilePairing===separateReturn?separateJump:null;
+      const budgetCue=elements.profilePanel.querySelector('#separateTableBudgetMatch');
+      const exactBudgetReturn=budgetReturn&&section.id==='profileService'&&separateContext?.selection.budget&&
+        sectionLink===elements.profilePanel.querySelector('#separateTableBudgetReturn')&&sectionLink.closest('#profilePriceLookup')&&
+        budgetCue?.dataset.profileSection==='profilePriceLookup'&&section.contains(budgetCue)?budgetCue:null;
       const techniqueLine=sectionLink.dataset.techniqueSourceLine;
       const techniqueField=sectionLink.dataset.techniqueSourceField;
       const exactTechniqueLines=techniqueLine===undefined?[]:[...section.querySelectorAll('li[data-training-technique-line]')].filter(node=>
         node.textContent===techniqueLine&&node.closest('[data-training-field]')?.dataset.trainingField===techniqueField);
       // A source return uses an exact mapped product and original field;
       // never substitute a different field or a generic menu ingredient.
-      const target=pairingDish?exactPairingTarget:primaryReturn?exactPrimaryReturn:separateReturn?exactSeparateReturn:section.id==='profilePalateSearch'?section.querySelector('summary'):
+      const target=pairingDish?exactPairingTarget:primaryReturn?exactPrimaryReturn:separateReturn?exactSeparateReturn:budgetReturn?exactBudgetReturn:section.id==='profilePalateSearch'?section.querySelector('summary'):
         sectionLink.hasAttribute('data-service-palate-return')&&section.id==='profileService'?section.querySelector('.service-palate-search'):
         sectionLink.hasAttribute('data-service-tasting-return')&&section.id==='profileService'?section.querySelector('.service-tasting-reference'):techniqueLine!==undefined?(exactTechniqueLines.length===1?exactTechniqueLines[0]:null):trainingNote?[...section.querySelectorAll('button[data-profile-note]')].find(node=>
         node.dataset.profileNote===trainingNote&&node.closest('[data-training-field]')?.dataset.trainingField===trainingField)
@@ -6467,6 +6471,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
   elements.profilePanel.append(elements.toast);
   document.body.classList.add('profile-open');
   document.body.dataset.family = entry.family || state.family;
+  refreshSeparateBudgetReturn(entry);
   if(state.sharedCompareId||(state.missingCompare&&new URLSearchParams(location.search).has('compare')))syncUrl();
   const position = currentProfilePosition();
   const pairingNavTarget=position?.selectedId===id?restoreProfilePairingNavigation(position):null;
@@ -8832,6 +8837,22 @@ function tableSeparateProfileContext(entry){
   const origin=returnOrigin;
   if(!entry||returnId!==entry.id||origin?.kind!=='table-separate'||history.state?.voodoo?.depth!==1)return null;
   return validatedSeparateOriginChoice(origin,entry.id);
+}
+// The matching price lookup is already rendered for budget searches.
+// Only the exact current table-origin cue gets a reciprocal control.
+function refreshSeparateBudgetReturn(entry){
+  const panel=elements.profilePanel,price=panel.querySelector('#profilePriceLookup'),cue=panel.querySelector('#separateTableBudgetMatch'),old=panel.querySelector('#separateTableBudgetReturn');
+  const context=cue&&price?tableSeparateProfileContext(entry):null;
+  if(!context?.selection.budget||!separateTableRegularLabels(entry,context.selection).length){
+    if(old===document.activeElement)price?.focus({preventScroll:true});
+    old?.remove();return;
+  }
+  if(old)return;
+  const button=document.createElement('button');
+  button.type='button';button.id='separateTableBudgetReturn';button.className='text-button profile-price-return';
+  button.dataset.profileSection='profileService';button.dataset.profileSeparateBudgetReturn='';
+  button.setAttribute('aria-controls','separateTableBudgetMatch');button.textContent='Back to table budget ↑';
+  price.append(button);
 }
 function separateServicePairingMarkup(entry,summary){
   const context=tableSeparateProfileContext(entry);
@@ -11501,6 +11522,7 @@ function refreshProfileFoodContext(dishChanged) {
   refreshPairingCheckNote(entry);
   refreshProfilePairingServiceLabels(entry);
   refreshSeparatePairingReturn(entry);
+  refreshSeparateBudgetReturn(entry);
   refreshReferenceExploreFoodContext(entry);
   const comparison=panel.querySelector('#compareOutput');
   if (comparison && !comparison.hidden) refreshComparisonDish(comparison);

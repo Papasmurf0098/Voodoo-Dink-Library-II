@@ -77,13 +77,15 @@ Verified [1133 (PR295)](NEXT_SESSION_HISTORY_through-1133.md): 2,212 tests/zone;
 ## Verified 1175 (PR301)
 Main 5c16b0d3efc62970db29c1db7539843d1377716d; 2,342/zone,454 paths. [Exact archive](NEXT_SESSION_HISTORY_through-1175.md).
 
+## Candidate 1191 — exact budget-source reciprocal Return.
+
 ## Candidate 1190 — scoped separate name search and recovery.
 
-## Candidate 1189 — independent six-option pagination and recovery.
+## Candidate 1189 — six-option pagination.
 
-## Candidate 1188 — validated budget cue; carry revised 1183 test.
+## Candidate 1188 — budget cue + 1183 test fix.
 
-## Candidate 1187 — v30 separate-option QA.
+## Candidate 1187 — v30 table QA.
 
 ## Candidate 1186 — focus separate result.
 

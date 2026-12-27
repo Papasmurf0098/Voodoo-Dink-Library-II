@@ -60,7 +60,9 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1175:** 2,342 tests per zone, 454 paths; six simulated responsive wording, identity, and pairing flows. [PR301](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/301) · [Exact archive](RELEASE_NOTES_HISTORY_through-1175.md).
 
-**Candidate 1190:** Find a separate drink by name inside large lists, retaining both dishes and the global scope.
+**Candidate 1191:** Return from price source to exact table-budget cue.
+
+**Candidate 1190:** Separate name search without changing global scope.
 
 **Candidate 1189:** Separate pagination and recovery.
 
@@ -72,7 +74,7 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Candidate 1185:** Scoped separate menu-listed choices and budget rates.
 
-**Candidate 1184:** Exact manual difference placement/section.
+**Candidate 1184:** Manual price scope.
 
 **Candidate 1183:** Preserve exact verified development and deployment evidence.
 
