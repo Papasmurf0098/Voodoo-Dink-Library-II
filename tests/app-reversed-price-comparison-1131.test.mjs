@@ -1,0 +1,15 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {mount,until} from './app-fixture.mjs';
+const route=(q,left,right)=>'?q='+encodeURIComponent(q)+'&drink='+left+'&compare='+right;
+test('reversed displayed exact price comparison retains the requested directional same-placement recorded amount',async()=>{
+ const u=await mount(route('Which is cheaper Bellini or Aperol Spritz?','aperol-spritz','bellini'));try{await until(()=>u.$('#compareOutput h3'));assert.match(u.$('#compareRegularPriceQuestion').textContent,/Bellini lower recorded amount.*same published placement.*unit not separately stated.*regular.*separate/i);const row=u.$('#compareMenuPriceReference');assert.match(row.querySelector('.compare-columns>div').textContent,/Aperol Spritz/);assert.match(row.querySelector('.compare-columns>div+div').textContent,/Bellini/);}finally{u.close();}
+});
+test('reversed multi-placement answer retains only exact shared amounts in displayed order, never an overall rank',async()=>{
+ const u=await mount(route('Which is cheaper Turbo Lover Espresso Martini or Black Magic Lemonade?','black-magic-lemonade','turbo-lover-espresso-martini'));try{await until(()=>u.$('#compareOutput h3'));assert.match(u.$('#compareRegularPriceQuestion').textContent,/no comparable regular price ranking/i);assert.match(u.$('#compareSharedPricePlacements').textContent,/Cocktails.*Black Magic Lemonade.*\$13\.99.*Turbo Lover Espresso Martini.*\$16\.99/is);assert.match(u.$('#compareSharedPricePlacements').textContent,/not an overall ranking/i);assert.match(u.$('#compareMenuPriceReference').textContent,/After-dinner drinks/i);}finally{u.close();}
+});
+test('reversed unpriced comparison still indicates both missing amounts, and changed identity does not inherit the question',async()=>{
+ const u=await mount(route("Which is cheaper Monkey Shoulder or Maker's Mark?",'makers-mark','monkey-shoulder'));try{await until(()=>u.$('#compareOutput h3'));assert.match(u.$('#compareRegularPriceQuestion').textContent,/no comparable regular price ranking/i);assert.equal((u.$('#compareMenuPriceReference').textContent.match(/No exact published price recorded/g)||[]).length,2);assert.doesNotMatch(u.$('#compareMenuPriceReference').textContent,/\$[0-9]/);}finally{u.close();}
+ const v=await mount(route('Which is cheaper Bellini or Aperol Spritz?','aperol-spritz','bottomless-mimosa'));try{await until(()=>v.$('#compareOutput h3'));assert.equal(v.$('#compareRegularPriceQuestion'),null);}finally{v.close();}
+});
+test('reversed higher amount question retains the requested direction without implying service eligibility',async()=>{
+ const u=await mount(route('Which is more expensive Bellini or Aperol Spritz?','aperol-spritz','bellini'));try{await until(()=>u.$('#compareOutput h3'));assert.match(u.$('#compareRegularPriceQuestion').textContent,/Aperol Spritz higher recorded amount.*same published placement/i);assert.match(u.$('#compareMenuPriceReference').textContent,/confirm current price, portion and eligibility/i);}finally{u.close();}
+});

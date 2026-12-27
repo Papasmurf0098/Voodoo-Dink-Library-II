@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1130;
+const APP_REVISION = 1131;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -7580,10 +7580,10 @@ function comparisonMenuPriceMarkup(entries){
   const prices=entries.map(comparisonMenuPriceRows);
   const all=prices.flatMap(price=>price.rows);
   // Carry the exact named regular-price question into its source row
-  // only for the original ordered pair. The normal comparison retains
+  // for the same two exact identities in either display order. The normal comparison retains
   // all its menu placements and no stale rank when the second changes.
   const question=exactNamedDrinkComparison(state.query);
-  const comparison=question?.unit==='price-compare'&&question.entry.id===entries[0].id&&question.second.id===entries[1].id?exactPriceComparisonContext(entries[0],entries[1],question.direction):null;
+  const comparison=question?.unit==='price-compare'&&exactComparisonPairMatches(question,entries[0].id,entries[1].id)?exactPriceComparisonContext(entries[0],entries[1],question.direction):null;
   const budget=activeRegularDrinkPriceQuery();
   if(!all.length&&!comparison&&!budget)return '';
   const budgetScope=budget?'Library price search: '+state.query+'. Matching recorded regular prices only; other rates are separate.'+(budget.valid===false?' Invalid price range.':''):'';
