@@ -1219,3 +1219,11 @@ body { background-color: var(--obsidian); }
 .pairing-reason-action { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; font-size: .875rem; text-align: left; white-space: normal; overflow-wrap: anywhere; color: var(--gold); }
 [data-pairing-reason-target] { scroll-margin-top: 24px; min-width: 0; overflow-wrap: anywhere; }
 [data-pairing-reason-target]:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* Label-check copy is an optional local text action in its exact Saved group. */
+.label-checklist-export[hidden], #labelChecklistFallback[hidden] { display: none; }
+.label-checklist-export { flex: 1 1 100%; min-width: 0; max-width: 100%; }
+.label-checklist-export small, #labelChecklistFallback label { display: block; overflow-wrap: anywhere; }
+#labelChecklistText { display: block; width: 100%; max-width:100%; min-height: 100px; box-sizing: border-box; background: var(--surface-raised); color: var(--ink); font: inherit; padding: .5rem; margin-top: .35rem; border: 1px solid var(--line); border-radius: 7px; }
+
+#labelChecklistText:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }

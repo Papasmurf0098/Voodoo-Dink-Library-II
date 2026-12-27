@@ -54,7 +54,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 824;
+const APP_REVISION = 825;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -465,6 +465,15 @@ function renderShell() {
           <label id="savedGroupControl" class="saved-group-control" for="savedGroupSelect" hidden>Saved group
             <select id="savedGroupSelect" class="select-control"><option value="">All saved</option></select>
           </label>
+          <div id="labelChecklistExport" class="label-checklist-export" hidden>
+            <button type="button" class="text-button service-label-check" data-action="copy-label-checklist" aria-controls="labelChecklistFallback" disabled>Copy label checklist</button>
+            <small class="service-scope">All available profiles in Label checks, not just matching search results.</small>
+            <div id="labelChecklistFallback" hidden>
+              <label for="labelChecklistText">Label checklist text · select to copy</label>
+              <textarea id="labelChecklistText" rows="6" readonly></textarea>
+              <button type="button" class="text-button service-label-check" data-action="hide-label-checklist">Hide checklist</button>
+            </div>
+          </div>
           <button class="text-button" data-action="backup-saved">Back up saved</button>
           <button class="text-button" data-action="restore-saved">Restore saved</button>
           <button class="text-button" data-action="clear-recent">Clear history</button>
@@ -1497,6 +1506,12 @@ function handleClick(event) {
     if(action==='training-mode'&&state.trainingOnly){settlePendingSearch();renderLibrary();focusSearchResults();return;}
     cancelSearch(); state.ingredientsOnly=false; state.tastingOnly=false; state.tastingStage=''; state.trainingOnly = true; state.trainingField = ''; state.visible = PAGE_STEP; syncUrl(); renderLibrary();
     elements.resultCount.focus({preventScroll:true});
+  } else if (action === 'copy-label-checklist') {
+    copyLabelChecklist(actionTarget);
+  } else if (action === 'hide-label-checklist') {
+    if(actionTarget.isConnected&&actionTarget.closest('#labelChecklistFallback')){
+      clearLabelChecklistFallback();document.querySelector('[data-action="copy-label-checklist"]').focus({preventScroll:true});
+    }
   } else if (action === 'label-check-queue') {
     if(actionTarget.isConnected)toggleLabelCheck();
   } else if (action === 'label-check-card') {
@@ -7206,6 +7221,66 @@ function setGroupMarkup(node, markup) {
   node.dataset.renderedGroupMarkup = markup;
   node.innerHTML = markup;
 }
+// Read only the explicitly chosen private group. Query/other filters
+// intentionally do not affect this checklist; no saved edits or network.
+function labelChecklistMembers(){
+  if(state.scope!=='favorites'||state.savedGroup!==groupKey(LABEL_CHECK_GROUP))return [];
+  const group=activeSavedGroup();
+  if(!group)return [];
+  const wanted=new Set(group.ids);
+  return state.entries.filter(e=>!e.duplicateOf&&wanted.has(e.id)&&state.favorites.has(e.id))
+    .sort((a,b)=>FAMILY_ORDER.indexOf(a.family)-FAMILY_ORDER.indexOf(b.family)||a.name.localeCompare(b.name)||a.id.localeCompare(b.id));
+}
+let labelChecklistKey='',labelChecklistAttempt=0;
+function clearLabelChecklistFallback(){
+  labelChecklistAttempt++;
+  const fallback=document.querySelector('#labelChecklistFallback'),field=document.querySelector('#labelChecklistText');
+  if(!fallback||!field)return;
+  const focused=fallback.contains(document.activeElement);
+  fallback.hidden=true;field.value='';
+  if(focused){
+    const button=document.querySelector('[data-action="copy-label-checklist"]');
+    (button&&!button.disabled&&!button.closest('[hidden]')?button:elements.resultCount)?.focus({preventScroll:true});
+  }
+}
+function renderLabelChecklistExport(){
+  const wrap=document.querySelector('#labelChecklistExport'),button=wrap.querySelector('[data-action="copy-label-checklist"]');
+  const members=labelChecklistMembers(),key=members.map(e=>e.id).join('|');
+  wrap.hidden=!members.length;button.disabled=!members.length;
+  const label='Copy label checklist'+(members.length?' ('+members.length+')':'');
+  if(button.textContent!==label)button.textContent=label;
+  if(key!==labelChecklistKey){labelChecklistKey=key;clearLabelChecklistFallback();}
+  return members;
+}
+function formatLabelChecklist(members){
+  const clean=value=>String(value||'').replace(/\s+/g,' ').trim();
+  const intro='Voodoo · Label checks ('+members.length+' available profile'+(members.length===1?'':'s')+')\nRecorded references only, not confirmation of the served bottle, keg or stock. Fill in the actual observed labels.';
+  return [intro,...members.map((e,i)=>{
+    const conflict=recordedStrengthConflict(e);
+    const reason=conflict?'Menu reference '+conflict.menuAbv+'% ABV; product reference '+conflict.referenceAbv+'% ABV. Verify served package or keg.':
+      needsLabelCheck(e)?clean(e.research?.ambiguityStatus)||clean(e.strength?.note)||'Confirm exact expression, release or vintage and label strength.':
+      'Manually saved for checking; verify current label or listing if needed.';
+    return (i+1)+'. '+clean(e.name)+'\nCheck: '+reason+'\nObserved label / vintage / batch: \nObserved ABV / proof: \nPackage / date: ';
+  })].join('\n\n');
+}
+async function copyLabelChecklist(actionTarget){
+  const button=document.querySelector('[data-action="copy-label-checklist"]');
+  if(actionTarget!==button||!button.isConnected||button.disabled||button.closest('[hidden],[inert]')||state.selectedId||studyRound||state.scope!=='favorites'||state.savedGroup!==groupKey(LABEL_CHECK_GROUP))return;
+  refreshFavoritesFromStorage();refreshGroupsFromStorage();
+  const members=renderLabelChecklistExport(),key=labelChecklistKey;
+  if(!members.length)return;
+  clearLabelChecklistFallback();
+  const attempt=labelChecklistAttempt;
+  const text=formatLabelChecklist(members);
+  try{
+    await navigator.clipboard.writeText(text);
+    if(attempt===labelChecklistAttempt&&key===labelChecklistKey&&state.scope==='favorites'&&state.savedGroup===groupKey(LABEL_CHECK_GROUP))showToast('Label checklist copied');
+  }catch{
+    if(attempt!==labelChecklistAttempt||key!==labelChecklistKey||state.scope!=='favorites'||state.savedGroup!==groupKey(LABEL_CHECK_GROUP)||state.selectedId||studyRound)return;
+    const fallback=document.querySelector('#labelChecklistFallback'),field=document.querySelector('#labelChecklistText');
+    field.value=text;fallback.hidden=false;field.focus();field.select();showToast('Select and copy the label checklist');
+  }
+}
 function renderSavedGroupSelect() {
   const control = document.querySelector('#savedGroupControl');
   const select = document.querySelector('#savedGroupSelect');
@@ -7381,6 +7456,7 @@ function renderCollectionTools() {
   const panel = document.querySelector('#collectionTools');
   panel.hidden = state.scope === 'all';
   renderSavedGroupSelect();
+  renderLabelChecklistExport();
   panel.querySelector('[data-action="backup-saved"]').hidden = state.scope !== 'favorites';
   panel.querySelector('[data-action="backup-saved"]').disabled = favoriteRaw.length === 0;
   const savedStatus=panel.querySelector('#savedAvailability');

@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 825:** In the private Saved → Label checks group, explicitly copy a plain-text bottle/keg inspection checklist for all available group members (not merely the search results). Includes source/identity caveats or exact menu/product ABV differences and blank observed label, proof and package/date fields. No automatic sharing or storage change. Clipboard rejection opens a selected read-only text fallback; changing group or membership cancels stale text and delayed fallback. Three focused synthetic tests pass.
+
 **Candidate 824:** While reviewing the explicit Label checks filter, save/remove any one candidate directly on its card rather than opening and closing each profile (three actions to one). Reuses private saved-group recovery and preflight; no bulk save, no venue confirmation, removal keeps bookmark/other groups. Stale/hidden/disabled/inert/nonrendered control, capacity, cross-tab and disappearing-row focus tests3/3; broader affected108/108 each timezone before/around final guard, final guarded focused7/7 NY and3/3 UTC.
 
 **Candidate 823:** Numeric reference cards that still need expression/release confirmation now explain that only in the active Label check filter. Existing conflict and unknown-strength badges remain uncluttered; accessible cue disappears when clearing the filter even when the result IDs are identical.

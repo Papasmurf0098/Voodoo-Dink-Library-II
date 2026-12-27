@@ -36,6 +36,10 @@ Existing Strength / label evidence selector now has “Needs bottle / keg label 
 
 Direct Save/Remove to Label checks on the explicit 118-candidate list, using same private queue and storage preflight/merge logic as service brief. From already-filtered collection, open→save→close (3 actions) becomes one explicit card action; simulated workflow, no actual speed claim. Card stays in library, removing queue membership retains Saved and other groups. Hidden/disabled/inert or nonrendered controls, stale click/pending search and capacity rejection protected; cross-tab membership updates exact controls; removing active group row focuses result count. Three new focused UTC tests pass; broader final NY108/108; final corrected hidden-action guard3/3 UTC; final broader UTC108/108 (before/around hidden guard), final guarded focused NY7/7 and UTC3/3. No data/storage schema changes.
 
+## Candidate 825
+
+Optional explicit clipboard checklist in the private Saved Label checks group. Includes only saved available canonical members, independent of query, grouped and ordered by family/name, with exact recorded source caveats and blank observed label/ABV/package/date fields, no storage metadata or automatic sharing. Clipboard rejection selects readonly manual-copy text; group/membership change clears and invalidates asynchronous results. RED→GREEN three focused UTC tests, including leave/reenter race. No storage schema or data edits. Full CI/deployment pending.
+
 ## Guardrails and next steps
 
 Static GitHub Pages only, no paid service, no backend, preserve offline/local storage and Saved backup, exact stable IDs and byte-identical drink data copies. Prior producer and training sources, independent sample notes and venue context remain separate; none independently establishes actual current stock, proof, serving, recipes, allergy clearance or tested pairing. Do not regenerate catalog from legacy DOCX parser. Do not re-audit the entire completed catalog. Never leave substantial changes only in temp storage. Batch safe recoverable commits, CI, Pages, and public byte verification; avoid repeated permission requests.
