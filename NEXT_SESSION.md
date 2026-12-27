@@ -50,6 +50,10 @@ Earlier: [1056 archive](NEXT_SESSION_HISTORY_through-1056.md), [1051 archive](NE
 
 Verified live1061 · PR281 main 1306364ff8a79738aaf77f1c493d2d8dc10e61a9 tree7dd54d6139a9adc254f52f114e7a4fc166eaea1d. CI52121564171 2,001/2,001 per zone, local NY same; Pages52122866883 all3 success; 332/332 exact paths. Chrome desktop panel scroll116→0, reader3025px unchanged; close restored focus/query. At 320×568/root32 panel scroll0, reader12633, toolbar11–76, close21–65, center hit true, no measured issues/undersize; close works. Rosemary source warning displayed first, original 0.75oz and separate recorded absence unchanged. No physical phone/VoiceOver/disconnect. Report Dec27 14:31UTC.
 
+## Candidate 1070 — direct named tasting comparison.
+
+Exact pair previews reuse the two labeled source notes/expectations and qualifications, never rank. Open directly before primary tasting names/scopes and original rows; comparison scope/focus guard, earlier controls and ordinary compare unchanged. RED2→GREEN2.
+
 ## Candidate 1069 — spoken exact comparison.
 
 Natural difference / how-compare / compare-to wording resolves one uniquely named pair; existing filters, direction-specific numeric semantics, and exact return unchanged. No vague stronger ranking or approximate names. RED1→GREEN1.
