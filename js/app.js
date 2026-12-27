@@ -27,7 +27,7 @@ import {
   isAdditionalTastingScope,
   searchMatchContext,
   searchMatchExcerpts,
-  searchDishes, prepareDishSearch, searchDishLookup, searchBrunchStandaloneOrdering, KIDS_MENU_REFERENCE, DESSERT_SCOOP_REFERENCE, isDessertScoopQuery, ALLERGEN_GUIDE_LINKS, BRUNCH_ORDERING_REFERENCE, kidsMenuQueryMatch, getMenuOrderingStudyCards, parseRegularDishPriceQuery, matchingRegularDishPriceRates, matchingRegularDrinkPriceRates, searchDishRegularOptions, dishRegularOptionMatches, getDishMenuLinks, getPublishedDishLookupRate, getPublishedRegularDishRate, getPublishedDessertDishRate, getPublishedRegularDishRates, regularDishPriceNeedsRecheck, getPublishedDishServiceRates, getPublishedLunchComboScope, YOU_PICK_TWO_PRICE_REFERENCE,
+  searchDishes, prepareDishSearch, searchDishLookup, searchBrunchStandaloneOrdering, KIDS_MENU_REFERENCE, DESSERT_SCOOP_REFERENCE, isDessertScoopQuery, ALLERGEN_GUIDE_LINKS, BRUNCH_ORDERING_REFERENCE, kidsMenuQueryMatch, getMenuOrderingStudyCards, parseRegularDishPriceQuery, parseRegularDrinkPriceQuery, matchingRegularDishPriceRates, matchingRegularDrinkPriceRates, searchDishRegularOptions, dishRegularOptionMatches, getDishMenuLinks, getPublishedDishLookupRate, getPublishedRegularDishRate, getPublishedDessertDishRate, getPublishedRegularDishRates, regularDishPriceNeedsRecheck, getPublishedDishServiceRates, getPublishedLunchComboScope, YOU_PICK_TWO_PRICE_REFERENCE,
   DISH_SERVICES,DISH_PROGRAMS,DISH_LOOKUP_SERVICES,dishServiceMatches,dishLookupServiceLabel,exactFoodProgramQuery,exactFoodBudgetQuery,getVenueDishDayShortcut,getVenueBeverageDayShortcut,
   dishSearchAlias, dishServiceContextMatch,
   searchComparison,
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 944;
+const APP_REVISION = 945;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -2930,7 +2930,7 @@ function regularPriceRangeNote(query){
   return query.valid?' Inclusive range: both endpoints count.':' Invalid price range: enter the lower amount first.';
 }
 function activeRegularDrinkPriceQuery(){
-  return !state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly?parseRegularDishPriceQuery(state.query):null;
+  return !state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly?parseRegularDrinkPriceQuery(state.query):null;
 }
 // Opt-in only for an exact regular menu section, or an explicitly selected
 // noncocktail family without a menu section. Never infer rates from another scope.
@@ -6531,7 +6531,7 @@ function renderCompareResults(query,{visible=COMPARE_STEP,append=false,librarySe
     more.hidden=true;
     return;
   }
-  const priceQuery=parseRegularDishPriceQuery(query),priceSection=library.active?state.menuSection:'';
+  const priceQuery=parseRegularDrinkPriceQuery(query),priceSection=library.active?state.menuSection:'';
   const allMatches=normalized?searchComparison(pool,origin.id,query,{priceSection}):[...pool].sort((a,b)=>a.name.localeCompare(b.name));
   const sourceMatches=exactStrength?.valid?allMatches.filter(sourceMatchedStrength):[];
   if(sourceButton&&exactStrength?.valid){

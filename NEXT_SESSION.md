@@ -14,6 +14,10 @@ Earlier verified 924, 916 and 906 full evidence is preserved in the exact [929 r
 
 ## Resume the current batch
 
+## Candidate 945 — explicit drink-budget questions only on drink surfaces
+
+Global drink search and comparison now recognize exact “What drinks are under $8?”, “Show me drinks $7”, “Which beverages are up to $15?” using the same regular-rate bounds and unit/source restrictions. Food lookup deliberately uses the context-neutral parser and never misinterprets explicit drink words as food prices; explicit food budget still separate local source action. Actual Stella $7 draft and Bourbon Peach Tea $13.99 comparison source retained; selected comparison unchanged when typing food question. No price/product/family/availability inference. RED missing export→GREEN, related15/15 both zones. No data changes.
+
 ## Candidate 944 — explicit global food budget opens exact regular food price lookup
 
 Explicit food/dishes/menu-dishes subject plus existing currency-only expression, e.g. “What dishes are under $12?” offers separate local food-price action. Actual catalog under $12 has 9 pairing dishes and 5 distinct standalone brunch ordering references; label counts both separately. No beverage-price inference, preserved global query/family/dish/results; local Any service exact bounded amount only, focus-only return; zero-source price opens honest zero scope, incompatible/stale/tampered action rejected. Optional food unavailability uses existing contextual guarded retry and restores action only when waiting. No promotions, combos, per-person total, tax or tips inferred; invalid bounds rejected. RED missing export→GREEN, related15/15 both, final guard/archive18/18 per zone, no data changes.

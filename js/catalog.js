@@ -1200,6 +1200,14 @@ export function exactFoodBudgetQuery(query){
   const words=match[1].trim(),price=parseRegularDishPriceQuery(words);
   return price&&price.valid!==false?{words,price}:null;
 }
+// Drink surfaces can also name the drink corpus explicitly. Food lookup
+// deliberately continues to call the context-neutral price parser.
+export function parseRegularDrinkPriceQuery(query){
+  const direct=parseRegularDishPriceQuery(query);if(direct)return direct;
+  const raw=String(query||'').trim().replace(/\?$/,'').trim();
+  const match=/^(?:(?:show(?: me)?|what|which)\s+)?(?:the\s+)?(?:drinks|beverages)(?:\s+are)?\s+(.+)$/i.exec(raw);
+  return match?parseRegularDishPriceQuery(match[1]):null;
+}
 function regularPricePartMatches(part,query){
   const match=String(part).match(/^\$([0-9]+)(?:\.([0-9]{1,2}))?(?=\s|$)/);
   if(!match||!query)return false;
@@ -1607,7 +1615,7 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
   const stage = tasting&&TASTING_SEARCH_SCOPES.includes(state.tastingStage)?state.tastingStage:'';
   const countStages=tasting&&navigationCounts?.tastingStages;
   const exactStrength=!state.trainingOnly&&!ingredients&&!tasting?parseReferenceStrengthQuery(state.query):null;
-  const exactPrice=!state.trainingOnly&&!ingredients&&!tasting?parseRegularDishPriceQuery(state.query):null;
+  const exactPrice=!state.trainingOnly&&!ingredients&&!tasting?parseRegularDrinkPriceQuery(state.query):null;
   const matchesWords=tokens=>Boolean(tokens?.length)&&terms.every(term=>tokens.some(token=>token.startsWith(term)));
   const sizes=bodySizeQuery(terms);
   const matchesStage=(entry,stage)=>matchesWords(stage?entry._tastingStageTokens?.[stage]:entry._tastingTokens)&&hasReviewBodySize(entry,stage,sizes);
@@ -1931,7 +1939,7 @@ export function searchComparison(entries,originId,query,{priceSection=''}={}) {
   if (!normalized) return [];
   const exactStrength=parseReferenceStrengthQuery(query);
   if(exactStrength)return entries.filter(entry=>entry.id!==originId&&referenceStrengthMatches(entry.strength,exactStrength)).sort((a,b)=>a.name.localeCompare(b.name));
-  const priceQuery=parseRegularDishPriceQuery(query);
+  const priceQuery=parseRegularDrinkPriceQuery(query);
   if(priceQuery)return entries.filter(entry=>entry.id!==originId&&matchingRegularDrinkPriceRates(entry,priceQuery,priceSection).length).sort((a,b)=>a.name.localeCompare(b.name));
   const terms=normalized.split(/\s+/);
   const allTerms=value=>terms.every(term=>value.includes(term));
