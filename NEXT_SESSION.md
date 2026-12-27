@@ -77,11 +77,13 @@ Main 3b223a666778f379eedc8f11abe0d98b3d7b25e7; 2,314/zone,448 paths. [Exact arch
 ## Verified 1175 (PR301)
 Main 5c16b0d3efc62970db29c1db7539843d1377716d; 2,342/zone,454 paths. [Exact archive](NEXT_SESSION_HISTORY_through-1175.md).
 
+## Candidate 1187 — v30 separate-option geometry and trace.
+
 ## Candidate 1186 — focus separate result after named zero-shared answer.
 
 ## Candidate 1185 — no shared pairing: scoped separate previews, exact prices, 6/dish, safe Return.
 
-## Candidate 1184 — manual exact price delta names placement, date, window and current section.
+## Candidate 1184 — name exact price placement and section.
 
 ## Candidate 1183 — archive verified 1175 and measured QA. [Manifest](audits/docs-archive-through-1175.json).
 
