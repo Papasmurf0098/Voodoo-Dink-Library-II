@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 872:** Monkey Shoulder now separates its recorded 40% ABV / 80 proof reference from a Virginia ABC listing at 43% / 86 proof. It can enter Label checks, but the uncertain number is excluded from numeric recall. Profile, compare and optional private checklist retain both references and the inspection source without claiming venue bottle strength.
+
 **Candidate 871:** Five more exact numeric references: Chivas Regal 12 (dated judged sample), The Sexton, Tullamore Original, Oban 14 and Laphroaig 10 (named state control authority listings). 152→157/188 matching, with ABV-only versus both explicit numbers separate. Monkey Shoulder alternate U.S. listing requires a scope check; no venue strength changed.
 
 **Candidate 870:** Opening a drink from a regular-price search keeps the exact matching price, menu placement, printed unit and dated source visible near the title. Other full menu rates remain in the service brief; ordinary browsing and shared profile links stay uncluttered.

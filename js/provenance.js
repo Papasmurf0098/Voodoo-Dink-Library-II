@@ -5694,3 +5694,15 @@ export function getProductStrengthReference(entry){
  !['reference-bottling','menu-and-secondary-reference'].includes(entry.strength?.confirmation))return null;
  return {type:'producer product-strength reference',...ref,accessed:'2026-12-27',accessStatus:'retrieved',separateStrengthReference:true};
 }
+
+
+// Separately scoped market evidence; never a matching recorded reference or
+// a confirmed venue bottling. Require the exact previously recorded identity.
+const ALTERNATE_MARKET_STRENGTH_REFERENCES=Object.freeze({
+  'monkey-shoulder':Object.freeze({name:'Monkey Shoulder',family:'Whiskey',recordedAbv:40,recordedProof:80,abv:43,proof:86,url:'https://www.abc.virginia.gov/products/scotch/monkey-shoulder-scotch',title:'Virginia ABC Monkey Shoulder Scotch product listing',type:'State control authority alternate-market reference',supports:'Virginia ABC lists 43% ABV and 86 proof, differing from this catalog’s 40% ABV and 80 proof reference. Check the actual served bottle; neither listing confirms the venue strength.',accessed:'2026-12-27',accessStatus:'retrieved'})
+});
+export function getAlternateMarketStrengthReference(entry){
+  if(!entry||entry.duplicateOf||entry.menu?.status!=='listed'||!Object.hasOwn(ALTERNATE_MARKET_STRENGTH_REFERENCES,entry.id))return null;
+  const ref=ALTERNATE_MARKET_STRENGTH_REFERENCES[entry.id];
+  return entry.name===ref.name&&entry.family===ref.family&&entry.strength?.abv===ref.recordedAbv&&entry.strength?.proof===ref.recordedProof&&['reference-bottling','menu-and-secondary-reference'].includes(entry.strength?.confirmation)?ref:null;
+}

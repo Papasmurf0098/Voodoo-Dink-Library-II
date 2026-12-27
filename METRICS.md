@@ -2,6 +2,7 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
+| 872 candidate | Alternate-market source exact guard, 119 label-check profiles,187 eligible numeric recall,157 matched,30 recorded-only. RED2→GREEN2 + checklist RED→GREEN3. 145/145 affected each zone; changed checklist/worker 24/24 each. No canonical data or venue claim. |
 | 871 candidate | Five matching named references, four state control authority both fields and one dated independent ABV-only;152→157/188 matching,31 recorded-only. Exact Oban/Laphroaig compare retains two distinct sources. Synthetic historic and additive checkpoints retain exact counts, final109/109 both zones. |
 | 870 candidate | Synthetic $18 Brunch bottomless matching answer and direct source before facts; daily $17.99 still in full service notes only. Exact price return preserved; ordinary, invalid, out-of-scope and copied profile link guards. No new data, no physical geometry claim. Final190/190 both zones. |
 | 869 verified live | Synthetic 15-second watchdog and immediate module-error path provide one retry; normal/late loaded app and ordinary fatal recovery untouched, synthetic Saved data unchanged. Optional font stylesheet nonmatching until loaded. RED3 + one safety baseline pass → GREEN4, final192/192 both zones. Full CI1,514 each,135/135 public paths; 869 actual narrow browser opened and range, recovery, dish and compare source workflows verified. No causal performance claim; local parallel full one file-level failure, isolated54/54. |
