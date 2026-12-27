@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1021;
+const APP_REVISION = 1022;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -8286,7 +8286,7 @@ function exactPairingQuestionCategory(word){
 function pairingQuestionIntent(query){
   // Parse the raw currency before normalizing words so decimal amounts,
   // currency markers and strict/inclusive operators remain exact. A
-  // budget question names one drink scope and one entire listed dish.
+  // budget question names one drink scope and one or two entire listed dishes.
   const raw=String(query||'').trim().replace(/\?$/,'').trim();
   const priced=/^(?:what|which)\s+(.+?)\s+((?:(?:under|less than|below|at most|up to|no more than|between)\s+)?\$[0-9].*?)\s+(?:pairs?|go|goes)\s+with\s+(.+)$/i.exec(raw);
   if(priced){
@@ -8639,11 +8639,10 @@ function resolveNamedPairingQuestion(query){
   const intent=pairingQuestionIntent(query);if(!intent)return null;
   const {words,family,category,budget=''}=intent,one=exactListedDishName(words);
   if(one)return {dish:one,second:null,family,category,budget};
-  if(budget)return null;
   const pairs=new Map();
   for(const match of words.matchAll(/ and /g)){
     const dish=exactListedDishName(words.slice(0,match.index)),second=exactListedDishName(words.slice(match.index+match[0].length));
-    if(dish&&second&&dish.id!==second.id)pairs.set(dish.id+'|'+second.id,{dish,second,family,category});
+    if(dish&&second&&dish.id!==second.id)pairs.set(dish.id+'|'+second.id,{dish,second,family,category,budget});
   }
   return pairs.size===1?[...pairs.values()][0]:null;
 }
@@ -8663,7 +8662,7 @@ function pairingQuestionProspect(){
   return {dish,second,family,category,budget,count,blocked,scopeBlocked};
 }
 function validPairingQuestionReturn(marker,targetRoute){
-  if(!marker||typeof marker.originRoute!=='string'||marker.originRoute.length>4000||marker.targetRoute!==targetRoute||state.selectedId||state.scope!=='all'||state.trainingOnly||state.ingredientsOnly||state.tastingOnly||marker.budget!==undefined&&typeof marker.budget!=='string'||state.query!==(marker.budget||'')||(marker.budget&&marker.second)||(state.dish||state.pendingDish)!==marker.dish)return null;
+  if(!marker||typeof marker.originRoute!=='string'||marker.originRoute.length>4000||marker.targetRoute!==targetRoute||state.selectedId||state.scope!=='all'||state.trainingOnly||state.ingredientsOnly||state.tastingOnly||marker.budget!==undefined&&typeof marker.budget!=='string'||state.query!==(marker.budget||'')||(state.dish||state.pendingDish)!==marker.dish)return null;
   try{
     const origin=new URL(marker.originRoute,location.origin);
     if(origin.origin!==location.origin||origin.pathname!==location.pathname||origin.hash||origin.pathname+origin.search!==marker.originRoute)return null;

@@ -19,15 +19,13 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 
 
 
-Earlier exact verification for 916 and 906 is retained in [through-929 metrics archive](METRICS_HISTORY_through-929.md).
+Detailed earlier 934/938/975/978/980 synthetic metrics are preserved in the [1012 metrics archive](METRICS_HISTORY_through-1012.md). Earlier exact verification for 916 and 906 is retained in [through-929 metrics archive](METRICS_HISTORY_through-929.md).
 
 Archive 916: [Through 916](METRICS_HISTORY_through-916.md). [Archive manifest](audits/docs-archive-through-916.json).
 
-- Candidate 934 synthetic exact Raw Oysters + Wine fixture: 0 drink profiles with Happy Hour oysters words; clear-food-only action advertises and yields exactly 3 reviewed pairings, preserving selected dish and family. Not a real-world outcome.
 
 Archive 929: [Through 929](METRICS_HISTORY_through-929.md). [Manifest](audits/docs-archive-through-929.json).
 
-- Candidate 938 synthetic catalog fixtures: exact You Pick 2 + Fried Oyster Po’ Boy + Wine 1→2 reviewed profiles; exact You Pick 2 + Wings all families 3→12 with only food phrase cleared. No data or real-world behavior claim.
 
 Archive 939: [Through 939](METRICS_HISTORY_through-939.md). [Manifest](audits/docs-archive-through-939.json).
 
@@ -39,12 +37,9 @@ Archive 959: [Through 959](METRICS_HISTORY_through-959.md). [Manifest](audits/do
 
 Archive 965: [Through 965](METRICS_HISTORY_through-965.md). [Manifest](audits/docs-archive-through-965.json).
 
-- Candidate 975: equivalent result identities for all catalog names/aliases; 3,600 synthetic lookups 15,597ms scanning vs 17.9ms indexed, one busy Node run. No measured UI latency claim.
 
 Archive 971: [Through 971](METRICS_HISTORY_through-971.md). [Manifest](audits/docs-archive-through-971.json).
 
-- Candidate 978 synthetic exact named comparison: remove only Wine family while retaining listed menu and query; one explicit action, exact answer focus, no auto-open.
-- Candidate 980 exact price/ABV known single scope now visible before opening source; no measured real-user latency.
 
 Archive 976: [Through 976](METRICS_HISTORY_through-976.md). [Manifest](audits/docs-archive-through-976.json).
 

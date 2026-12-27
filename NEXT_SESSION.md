@@ -29,6 +29,10 @@ Earlier verification: [1012 recovery archive](NEXT_SESSION_HISTORY_through-1012.
 
 ## Resume the current batch
 
+## Candidate 1022 — shared two-dish regular-price budget.
+
+Extend the same exact route to two listed dishes; Stella is the shared $7 Beer match for Frenchmen oysters + BBQ shrimp, strict under $7 zero. Previous table context/reload preserved; reject partial, duplicate, third dish and tampered amount. RED3→GREEN7; final50/50 each NY/UTC.
+
 ## Candidate 1021 — budget-qualified dish pairing questions.
 
 One exact dish + drink scope + parsed regular price (strict/inclusive/range) opens existing intersection with units, zero evidence gap and exact guarded Back. Frenchmen oysters/Beer under $8 gives Stella/Michelob; $7 strict zero. RED4→GREEN4; final47/47 each NY/UTC. 1017 full NY 1888/1888.
