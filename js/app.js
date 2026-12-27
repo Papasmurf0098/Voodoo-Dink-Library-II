@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 891;
+const APP_REVISION = 892;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -1192,8 +1192,9 @@ function handleClick(event) {
   }
   if(action==='table-ordering-reference'){
     const table=document.querySelector('#tablePairing'),lookup=document.querySelector('#dishLookup'),field=document.querySelector('#dishLookupInput');
-    const kind=orderingReferenceKind(tablePairing?.query||'');
-    if(!kind||kind!==actionTarget.dataset.reference||searchTimer||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||table.hidden||!table.open||actionTarget.hidden||!actionTarget.isConnected||actionTarget!==table.querySelector('[data-action="table-ordering-reference"]')||tablePairing?.primary!==state.dish||lookup.hidden)return;
+    const query=tablePairing?.query||'',choices=state.food.filter(d=>d.id!==state.dish&&d.status==='listed');
+    const {kind,count}=tableOrderingReference(query,searchDishLookup(choices,query).length);
+    if(!kind||kind!==actionTarget.dataset.reference||String(count)!==actionTarget.dataset.count||searchTimer||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||table.hidden||!table.open||actionTarget.hidden||!actionTarget.isConnected||actionTarget!==table.querySelector('[data-action="table-ordering-reference"]')||tablePairing?.primary!==state.dish||lookup.hidden)return;
     document.querySelector('#dishRegularOptionsOnly').checked=false;
     if(kind==='brunch')document.querySelector('#dishServiceSelect').value='Brunch';
     field.value=tablePairing.query;dishLookupVisible=DISH_LOOKUP_STEP;lookup.open=true;renderDishLookup();updateDishLookupJump();
@@ -4620,7 +4621,7 @@ function renderTablePairing(results){
   const clear=document.querySelector('[data-action="table-pairing-clear"]'),program=document.querySelector('#tablePairingProgram'),menuContext=document.querySelector('#tablePairingMenuContext'),recover=document.querySelector('[data-action="table-pairing-browse-all"]');
   const field=document.querySelector('#tablePairingSearch'),searchCount=document.querySelector('#tablePairingSearchCount'),searchClear=document.querySelector('[data-action="table-pairing-search-clear"]');
   const orderingJump=details.querySelector('[data-action="table-ordering-reference"]');
-  const hideSearch=()=>{field.disabled=true;searchCount.hidden=true;searchClear.hidden=true;orderingJump.hidden=true;delete orderingJump.dataset.reference;};
+  const hideSearch=()=>{field.disabled=true;searchCount.hidden=true;searchClear.hidden=true;orderingJump.hidden=true;delete orderingJump.dataset.reference;delete orderingJump.dataset.count;};
   const swap=document.querySelector('[data-action="table-pairing-swap"]');
   swap.hidden=true;delete swap.dataset.primary;delete swap.dataset.secondary;
   recover.hidden=true;delete recover.dataset.primary;delete recover.dataset.secondary;delete recover.dataset.count;
@@ -4661,10 +4662,6 @@ function renderTablePairing(results){
   select.disabled=false;
   field.disabled=false;
   const query=tablePairing.query||'';
-  const ordering=orderingReferenceKind(query);
-  if(!ordering&&orderingJump===document.activeElement)field.focus({preventScroll:true});
-  orderingJump.hidden=!ordering;orderingJump.dataset.reference=ordering;
-  if(ordering)orderingJump.textContent='Open '+(ordering==='kids'?'Kids Menu':'Brunch sides')+' reference';
   if(field.value!==query)field.value=query;
   clear.hidden=!tablePairing.second;
   const pairsByDish=new Map();
@@ -4688,6 +4685,10 @@ function renderTablePairing(results){
   const lunchChoices=lunch?choices.filter(d=>{const group=exactLunchChoiceEvidence(d)?.group;return lunch.ids.includes(d.id)&&group&&group!==primaryLunchGroup;}):[];
   const priceQuery=parseRegularDishPriceQuery(query);
   const matching=query.trim()?searchDishLookup(choices,query):choices;
+  const {kind:ordering,count:orderingCount}=tableOrderingReference(query,matching.length);
+  if(!ordering&&orderingJump===document.activeElement)field.focus({preventScroll:true});
+  orderingJump.hidden=!ordering;orderingJump.dataset.reference=ordering;orderingJump.dataset.count=String(orderingCount);
+  if(ordering)orderingJump.textContent=orderingCount?'Open '+orderingCount+' separate Brunch side price'+(orderingCount===1?'':'s'):'Open '+(ordering==='kids'?'Kids Menu':'Brunch sides')+' reference';
   const pinned=choices.find(d=>d.id===tablePairing.second&&!matching.some(row=>row.id===d.id));
   const groupedIds=new Set(lunchChoices.map(d=>d.id));
   const grouped=matching.filter(d=>groupedIds.has(d.id));
@@ -7626,6 +7627,11 @@ function cardTags(entry) {
 function orderingReferenceKind(query){
   if(isKidsMenuQuery(query))return 'kids';
   return !parseRegularDishPriceQuery(query)&&searchBrunchStandaloneOrdering(query,'').length?'brunch':'';
+}
+function tableOrderingReference(query,matchedCount){
+  const kind=orderingReferenceKind(query);
+  const count=!kind&&matchedCount===0&&parseRegularDishPriceQuery(query)?searchBrunchStandaloneOrdering(query,'').length:0;
+  return {kind:kind||(count?'brunch':''),count};
 }
 function orderingReferenceForGlobalQuery(){
   if(state.foodUnavailable||state.pendingDish||state.scope!=='all'||state.trainingOnly||state.ingredientsOnly||state.tastingOnly)return '';
