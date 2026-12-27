@@ -70,6 +70,10 @@ export const DAILY_DRINK_GROUP_RATES=Object.freeze({
   oldFashioneds:dailyGroupRate('Voodoo Old Fashioneds','$6','Bourbon Bash Mondays; dine-in only. Exact expression not specified.'),
   hurricanes:dailyGroupRate('Hurricanes','$6','Fat Tuesdays; dine-in only. Frozen version not specified.'),
 });
+export const BRUNCH_BUCKET_REFERENCE=Object.freeze({
+  label:'High Noon buckets (5)',rate:'$20',scope:'Brunch Cocktails; Sat–Sun open–3 PM. Not bottomless. Included flavors not specified.',
+  checkedAt:'2026-12-27',sourceUrl:'https://voodoobayou.com/menu/'
+});
 const FEATURED_GROUP_RATE=Object.freeze({
   label:'Featured spirits',rate:HAPPY_HOUR_RATE_REFERENCE.rows[0][1],
   checkedAt:HAPPY_HOUR_RATE_REFERENCE.checkedAt,sourceUrl:HAPPY_HOUR_RATE_REFERENCE.sourceUrl,
@@ -225,8 +229,11 @@ const FEATURED_SPIRIT_CONTEXT=Object.freeze({
   'planteray-stiggins-fancy-pineapple':planterayContext,
   'corazon-tequila-blanco':featuredBrandContext('Corazon Tequila is named generically; it does not establish the blanco expression.'),
 });
+const highNoonBucketContext=programContext('Brunch bucket · brand wording only','The Brunch menu names a High Noon spiked-seltzer bucket of five; it does not identify Black Cherry or any other included flavors. The single-product Bottles & Cans listing remains separate.',BRUNCH_BUCKET_REFERENCE.checkedAt,BRUNCH_BUCKET_REFERENCE);
 export function getBeverageProgramContext(entry){
   if(entry?.menu?.status!=='listed'||entry.duplicateOf)return [];
+  if(entry.id==='high-noon-black-cherry')return entry.family==='RTD'?[highNoonBucketContext]:[];
+
   if(Object.hasOwn(FEATURED_SPIRIT_CONTEXT,entry.id)){
     const family=entry.id==='old-forester-house-bourbon'?'Whiskey':'Spirit';
     return entry.family===family?[FEATURED_SPIRIT_CONTEXT[entry.id]]:[];
