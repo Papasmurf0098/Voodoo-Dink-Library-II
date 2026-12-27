@@ -1,4 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import{mount,until,root}from'./app-fixture.mjs';import{readFileSync}from'node:fs';import{normalizeCatalog,searchComparison,sourceMatchedStrength}from'../js/catalog.js';
+import{fetchStrengthCatalog}from'./strength-synthetic-fixture.mjs';
 const entries=normalizeCatalog(JSON.parse(readFileSync(new URL('data/drinks.json',root))));
 const scope='[data-action="compare-source-scope"]',results='#compareResults',status='#compareStatus';
 const query=(ui,q)=>{const i=ui.$('#compareSearch');i.value=q;i.dispatchEvent(new ui.win.Event('input',{bubbles:true}));};
@@ -15,8 +16,15 @@ test('mixed explicit strength candidates can narrow to exact sourced matches wit
  }finally{ui.close();}
 });
 test('active sourced scope intersects dish selection, remains explicit for zero matching source, and never auto-widens',async()=>{
- const ui=await mount('?drink=evan-williams-bottled-in-bond-100-proof&dish=roast-chicken');try{ui.click('#profileCompare summary');ui.click('[data-action="compare-dish-scope"]');ui.click('[data-action="compare-same-strength"]');
- const pool=entries.filter(e=>e.pairings?.restaurant?.some(p=>p.dishId==='roast-chicken'));const all=matches(pool,'100 proof','evan-williams-bottled-in-bond-100-proof'),sourced=all.filter(sourceMatchedStrength);assert.ok(sourced.length>0&&sourced.length<all.length);ui.click(scope);assert.deepEqual(ids(ui),sourced.slice(0,8).map(x=>x.id));assert.equal(ui.$('[data-action="compare-dish-scope"]').getAttribute('aria-pressed'),'true');
+ // The real Straight Edge 84-proof source is now matched. Recreate the
+ // historical unavailable-source condition without modifying production evidence.
+ const payload=JSON.parse(readFileSync(new URL('data/drinks.json',root)));
+ payload.entries.find(e=>e.id==='straight-edge-bourbon').name+=' (synthetic source unavailable)';
+ const fixture=normalizeCatalog(payload);
+ assert.equal(sourceMatchedStrength(entries.find(e=>e.id==='straight-edge-bourbon')),true);
+ assert.equal(sourceMatchedStrength(fixture.find(e=>e.id==='straight-edge-bourbon')),false);
+ const ui=await mount('?drink=evan-williams-bottled-in-bond-100-proof&dish=roast-chicken',{fetch:fetchStrengthCatalog(payload)});try{ui.click('#profileCompare summary');ui.click('[data-action="compare-dish-scope"]');ui.click('[data-action="compare-same-strength"]');
+ const pool=fixture.filter(e=>e.pairings?.restaurant?.some(p=>p.dishId==='roast-chicken'));const all=matches(pool,'100 proof','evan-williams-bottled-in-bond-100-proof'),sourced=all.filter(sourceMatchedStrength);assert.ok(sourced.length>0&&sourced.length<all.length);ui.click(scope);assert.deepEqual(ids(ui),sourced.slice(0,8).map(x=>x.id));assert.equal(ui.$('[data-action="compare-dish-scope"]').getAttribute('aria-pressed'),'true');
  query(ui,'84 proof');assert.equal(ui.$(scope).getAttribute('aria-pressed'),'true');assert.equal(ui.$(scope).hidden,false);assert.equal(ids(ui).length,0);assert.match(ui.$(status).textContent,/sourced matches only/i);assert.equal(ui.$('[data-action="compare-same-strength"]').textContent,'Same 100 proof reference ('+sourced.length+')');
  ui.click(scope);assert.ok(ids(ui).includes('straight-edge-bourbon'));assert.equal(ui.$(scope).hidden,true);assert.equal(ui.win.document.activeElement.id,'compareSearch');assert.equal(ui.$('#compareOutput').hidden,true);
  }finally{ui.close();}

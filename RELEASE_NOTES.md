@@ -2,19 +2,51 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
-**Candidate 869:** If opening takes longer than 15 seconds or the main app module fails, the original startup screen offers a retry that preserves saved data. Optional remote typography loads without intentionally blocking screen rendering; system fallback remains, and normal app-level recovery is unchanged. This addresses a reproducible missing recovery path; the exact cause of the earlier cloud-browser stall remains unverified.
+**Candidate 885:** Preserve the comparison zero-sourced-result regression with a synthetic unavailable-source fixture now that Straight Edge is explicitly sourced. No application behavior or evidence changed.
 
-**Candidate 868:** Search between two dollar values (for example, between $10 and $15) in any regular menu price lookup. Both endpoints count, exact printed units and portions remain distinct, invalid reversed bounds explain how to correct, and specials are not silently included.
+**Candidate 884:** A currency-first compact range such as $7–15 or $11.99-$12 now works anywhere the existing regular-price search is supported. Both endpoints are inclusive; reversed ranges still give exact recovery guidance, and ordinary age/strength/name searches remain ordinary.
 
-**Candidate 867:** Five matching ABV-only references: Crown Royal Fine De Luxe, Empress 1908 Indigo Gin and all three separately named Don Fulano core tequilas. Distinguish producer declaration from dated independently judged samples; proof remains catalog-recorded. 147→152 of 188 eligible numeric reference cards.
+**Candidate 883:** The canonical Single in Havana name (rather than its legacy identifier) exactly matches the Barrel of Monks brewery’s named keg and four-pack listing. The keg listing explicitly states 4.5% ABV; venue package and serving remain unconfirmed. All 184 currently eligible numeric reference cards now have matching evidence, eliminating a redundant separate sourced-practice start when all eligible cards match. Mixed-source history and recovery still tested with synthetic older-source fixtures.
 
-**Candidate 866:** Compare price searches give you a direct dated menu-source link alongside matching candidates, without opening each profile. The link remains focused through equivalent redraws and same-tab reloads; if the source becomes unavailable or search turns ordinary, it hides and returns focus safely. No claim about current prices or available stock.
+**Candidate 882:** Herradura’s actual pictured Blanco Original 700 mL producer label explicitly shows 46% ABV, unlike the recorded 40% / 80 proof. It now goes to Label checks and is excluded from numeric recall; no proof is inferred for the photographed bottle. 183/184 eligible cards have matching numeric support, with only Singin in Havana remaining recorded-only.
 
-**Candidate 865:** A zero-match regular price search now offers a counted one-tap recovery that clears only the price query, preserving the dish, family, menu selection and private Saved group. Unknown prices and specials are not treated as unavailable drinks. Ordinary search and training remain unchanged.
+**Candidate 881:** Exact named ABV fields from the Juicy Haze brewer page and three independent product reviews extend support for Cruzan Black Strap, Siete Leguas Blanco and Tapatio Reposado. 183/185 eligible reference cards now have matching numeric support. No beer proof invented; Herradura Blanco and Singin in Havana remain separate pending exact evidence.
 
-**Candidate 864:** Six named whiskey numeric source checks: Breckenridge Bourbon, Widow Jane 10, Redemption Rye, Sagamore Double Oak Rye, Smooth Ambler Contradiction and Milam & Greene Triple Cask. 141→147/188 source matched; five both fields, one proof-only. No actual venue bottle confirmation.
+**Candidate 880:** Two conflicting reviewed samples now remain plainly distinct from the recorded product strength. Ichiro’s 2018 reference states 46.5% ABV (no proof explicitly stated); James E. Pepper PXI states 46% / 92 proof. Both enter label checks, leave numeric recall, and preserve the original recorded numbers and exact review links. No venue assertion.
 
-**Candidate 863:** Find the second dish in a shared pairing by typing a regular price or budget into its existing search. Native options emphasize the exact meal/portion amount matching the search, with the existing shared-drink count. Full regular rates stay separate from combination and special prices at selection; current choice is retained if it falls outside a new search.
+**Candidate 879:** Nine exact dated whiskey reviews now support their documented numeric fields separately: Belle Meade, Rock Hill Farms, Straight Edge, Auchentoshan 12 and 18, Akashi White Oak, Hibiki 17, Duke and Jim Beam Bonded. Matching numeric support rises from 170 to 179 of 187 eligible references; proof-only and ABV-only sources remain distinct, and historical samples do not confirm venue bottles.
+
+**Candidate 878:** Dessert’s qualifying regular rate now explicitly matches both actual meal services once. Equal Lunch/Dinner matches can share one row; a Lunch-only match keeps Dinner separate, so the lookup never overstates the selected service.
+
+**Candidate 877:** The selected dish’s exact private budget match now survives same-tab reload and optional food-menu recovery after reconfirming current evidence. Ordinary re-selection, mismatched/invalid checkpoints and public links clear it; no private budget is encoded in the shared address.
+
+**Candidate 876:** Six exact numeric references now explicitly support matching strength fields: Clase Azul Plata and Reposado; Avión Reserva 44; Proper No. Twelve; Sailor Jerry Spiced Rum; and Garrison Brothers HoneyDew. The state-market and producer evidence remains separate from venue-bottle confirmation. 164→170 of 187 eligible reference cards have matching numeric support.
+
+**Candidate 875:** Second-dish budget lookup shows the qualifying regular daypart and portion directly in the full-price disclosure heading, then highlights exact matching parts after opening it. Outside-search pinned dishes keep their full normal rates without a stale match. Same-tab private search recovery and open-disclosure state remain intact; no price is added to shared URLs.
+
+**Candidate 874:** A dish chosen from price lookup now labels exactly the matching daypart and emphasizes only the qualifying portion, while retaining full published regular prices and the dated source. Budget details stay on this page only; ordinary choices and shared links do not inherit the marker.
+
+**Candidate 873:** Seven exact state control authority listings now explicitly support the recorded numbers for Angel’s Envy port-finished bourbon and rum-cask finished rye, Yellow Spot 12, Teremana Blanco and Reposado, Herradura Añejo and Reposado. Matching numeric sources increase from 157 to 164 of 187 eligible reference cards. Herradura Blanco remains recorded-only rather than substituting Silver. Actual venue bottles remain unconfirmed.
+
+**Candidate 872:** Monkey Shoulder now separates its recorded 40% ABV / 80 proof reference from a Virginia ABC listing at 43% / 86 proof. It can enter Label checks, but the uncertain number is excluded from numeric recall. Profile, compare and optional private checklist retain both references and the inspection source without claiming venue bottle strength.
+
+**Candidate 871:** Five more exact numeric references: Chivas Regal 12 (dated judged sample), The Sexton, Tullamore Original, Oban 14 and Laphroaig 10 (named state control authority listings). 152→157/188 matching, with ABV-only versus both explicit numbers separate. Monkey Shoulder alternate U.S. listing requires a scope check; no venue strength changed.
+
+**Candidate 870:** Opening a drink from a regular-price search keeps the exact matching price, menu placement, printed unit and dated source visible near the title. Other full menu rates remain in the service brief; ordinary browsing and shared profile links stay uncluttered.
+
+**Verified 869:** If opening takes longer than 15 seconds or the main app module fails, the original startup screen offers a retry that preserves saved data. Optional remote typography loads without intentionally blocking screen rendering; system fallback remains, and normal app-level recovery is unchanged. This addresses a reproducible missing recovery path; the exact cause of the earlier cloud-browser stall remains unverified.
+
+**Verified 868:** Search between two dollar values (for example, between $10 and $15) in any regular menu price lookup. Both endpoints count, exact printed units and portions remain distinct, invalid reversed bounds explain how to correct, and specials are not silently included.
+
+**Verified 867:** Five matching ABV-only references: Crown Royal Fine De Luxe, Empress 1908 Indigo Gin and all three separately named Don Fulano core tequilas. Distinguish producer declaration from dated independently judged samples; proof remains catalog-recorded. 147→152 of 188 eligible numeric reference cards.
+
+**Verified 866:** Compare price searches give you a direct dated menu-source link alongside matching candidates, without opening each profile. The link remains focused through equivalent redraws and same-tab reloads; if the source becomes unavailable or search turns ordinary, it hides and returns focus safely. No claim about current prices or available stock.
+
+**Verified 865:** A zero-match regular price search now offers a counted one-tap recovery that clears only the price query, preserving the dish, family, menu selection and private Saved group. Unknown prices and specials are not treated as unavailable drinks. Ordinary search and training remain unchanged.
+
+**Verified 864:** Six named whiskey numeric source checks: Breckenridge Bourbon, Widow Jane 10, Redemption Rye, Sagamore Double Oak Rye, Smooth Ambler Contradiction and Milam & Greene Triple Cask. 141→147/188 source matched; five both fields, one proof-only. No actual venue bottle confirmation.
+
+**Verified 863:** Find the second dish in a shared pairing by typing a regular price or budget into its existing search. Native options emphasize the exact meal/portion amount matching the search, with the existing shared-drink count. Full regular rates stay separate from combination and special prices at selection; current choice is retained if it falls outside a new search.
 
 **Verified 862:** Use the same explicit currency and budget searches inside Compare. Matching candidates display their named regular menu price placement and printed unit before opening; an enabled library section remains exact, and promotional or unknown amounts are excluded. Name search clears price cues without changing the current comparison.
 
