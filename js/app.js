@@ -1,5 +1,5 @@
 import { loadCatalog, loadFood } from './data.js';
-import { getBuildSheet, getRecipeContrast, getSupplementalIngredientNotes, buildSupplementalRecipeReferences, getIngredientTermNotes, getTrainingTechniqueNotes, getTermStudyCards, getProductStudyCards, getConsolidatedProductNote, supplementalTrainingEvidenceLabel } from './build-sheets.js';
+import { COCKTAIL_BUILD_SHEETS, getBuildSheet, getRecipeContrast, getSupplementalIngredientNotes, buildSupplementalRecipeReferences, getIngredientTermNotes, getTrainingTechniqueNotes, getTermStudyCards, getProductStudyCards, getConsolidatedProductNote, supplementalTrainingEvidenceLabel } from './build-sheets.js';
 import { getStyleGuides, getStyleStudyCards, exactStyleGuideQuestion, getWhiskeyLabelTerms, STYLE_GUIDES_CHECKED_AT } from './style-guides.js';
 import { pairingGuidance, pairingExamples, splitSharedPairingCautions } from './pairing-guidance.js';
 import { partitionSources, accessStatusLabel, reviewStatusLabel, getIndependentTastingReference, getProductStrengthReference, getAlternateStrengthReference } from './provenance.js';
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1006;
+const APP_REVISION = 1012;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -63,7 +63,7 @@ const PROGRAM_REFERENCE_CHOICES=Object.freeze({
 const SEARCH_QUESTION_GROUPS=Object.freeze([
   {label:'Menu and dishes',questions:["What are today's specials?","What's in Crabcake Benedict?",'How much is Gumbo Ya Ya?']},
   {label:'Pairing questions',questions:['What pairs with Raw Oysters?','What wine pairs with Raw Oysters?','What pairs with Raw Oysters and Gumbo Ya Ya?','Does Santa Margherita Pinot Grigio pair with Raw Oysters?']},
-  {label:'Drink references',questions:["What's in Black Magic Lemonade?",'Original training build for Black Magic Lemonade','Which cocktails contain orgeat?','Which original cocktail builds use orgeat?','Which bourbons have vanilla on the palate?','Which whiskeys have pine in additional palate notes?','What does Meiomi Pinot Noir taste like?','How strong is Monkey Shoulder?','Where is Monkey Shoulder from?','Price of Bourbon Peach Tea','Compare Monkey Shoulder and The Glenlivet 12 Year']}
+  {label:'Drink references',questions:["What's in Black Magic Lemonade?",'Original training build for Black Magic Lemonade','Which cocktails contain orgeat?','Which original cocktail builds use orgeat?','Which bourbons have vanilla on the palate?','Which whiskeys have pine in additional palate notes?','What does Meiomi Pinot Noir taste like?','How strong is Monkey Shoulder?','What proof is Monkey Shoulder?',"Which has higher ABV: Monkey Shoulder or Maker's Mark?",'Where is Monkey Shoulder from?','Price of Bourbon Peach Tea','Compare Monkey Shoulder and The Glenlivet 12 Year']}
 ]);
 const SEARCH_QUESTION_EXAMPLES=Object.freeze(SEARCH_QUESTION_GROUPS.flatMap(group=>group.questions));
 const app = document.querySelector('#app');
@@ -812,7 +812,7 @@ function renderShell() {
         <section id="supplementalProductResults" class="supplemental-product-results" aria-label="Ingredient product note results" hidden></section>
         <section id="catalogDeck" class="catalog-deck" aria-label="Drink profiles"></section>
         <div id="loadMoreWrap" class="load-more-wrap"></div>
-        <footer class="library-footer"><span id="libraryRevision">Page revision ${APP_REVISION}</span><a href="RELEASE_NOTES.md">Release notes</a><span>Location-linked menu · item-level check dates</span><a href="RESEARCH_AUDIT.md">Menu scope</a><a href="https://voodoobayou.com/palmbeachgardens/" target="_blank" rel="noopener noreferrer">Palm Beach Gardens ↗</a><a href="ASSET_CREDITS.md">Photo credits</a><button type="button" class="text-button" data-action="offline-check" aria-describedby="offlineCheckStatus">Check offline files</button><button type="button" class="text-button" data-action="offline-repair" aria-describedby="offlineCheckStatus" hidden>Repair offline core &amp; menu</button><p id="offlineCheckStatus" role="status" hidden></p></footer>
+        <footer class="library-footer"><span id="libraryRevision">Page revision ${APP_REVISION}</span><a href="RELEASE_NOTES.md">Release notes</a><span>Location-linked menu · item-level check dates</span><a href="RESEARCH_AUDIT.md">Menu scope</a><a href="https://voodoobayou.com/palmbeachgardens/" target="_blank" rel="noopener noreferrer">Palm Beach Gardens ↗</a><a href="ASSET_CREDITS.md">Photo credits</a><button type="button" class="text-button" data-action="offline-check" aria-describedby="offlineCheckStatus">Check offline files</button><button type="button" class="text-button" data-action="offline-repair" aria-describedby="offlineCheckStatus" hidden>Repair offline core &amp; menu</button><p id="offlineCheckStatus" role="status" hidden></p><button type="button" class="text-button offline-pdf-pack" data-action="offline-pdf-pack" aria-describedby="offlinePdfPackStatus" hidden>Save missing originals offline (up to 14 MB)</button><button type="button" class="text-button offline-pdf-cancel" data-action="offline-pdf-cancel" aria-describedby="offlinePdfPackStatus" hidden>Stop saving originals</button><p id="offlinePdfPackStatus" role="status" hidden></p></footer>
       </section>
     </main>
 
@@ -1433,7 +1433,7 @@ function handleClick(event) {
   }
   if(action==='open-drink-question'){
     const target=drinkQuestionProspect(),button=document.querySelector('#drinkQuestionJump');
-    if(!target||actionTarget!==button||button.hidden||button.disabled||button.closest('[hidden],[inert]')||button.dataset.drink!==target.entry.id||button.dataset.mode!==target.mode||button.dataset.second!==(target.second?.id||'')||button.dataset.dish!==(target.dish?.id||''))return;
+    if(!target||actionTarget!==button||button.hidden||button.disabled||button.closest('[hidden],[inert]')||button.dataset.drink!==target.entry.id||button.dataset.mode!==target.mode||button.dataset.unit!==(target.unit||'')||button.dataset.second!==(target.second?.id||'')||button.dataset.dish!==(target.dish?.id||''))return;
     openProfile(target.entry.id,button,{drinkQuestion:target.mode,drinkCompareId:target.second?.id||'',drinkPairingDishId:target.dish?.id||''});return;
   }
   if(action==='open-pairing-question'){
@@ -2076,6 +2076,10 @@ function handleClick(event) {
     checkOfflineFiles();
   } else if (action === 'offline-repair') {
     checkOfflineFiles({repair:true});
+  } else if(action==='offline-pdf-pack'){
+    saveOfflineOriginalPack(actionTarget);
+  } else if(action==='offline-pdf-cancel'){
+    if(actionTarget===document.querySelector('[data-action="offline-pdf-cancel"]')&&!actionTarget.hidden)stopOfflineOriginalPack('Stopped.');
   } else if (action === 'retry-food') {
     retryFood();
   } else if (action === 'share-profile') {
@@ -2156,14 +2160,14 @@ function handleClick(event) {
       }
     }
     if(target){target.scrollIntoView?.({block:'start',behavior:'instant'});target.focus({preventScroll:true});rememberProfilePosition();flushProfilePosition();}
-  } else if(action==='profile-strength-source-jump'||action==='profile-strength-source-return'){
+  } else if(['profile-strength-source-jump','service-strength-source-jump','profile-strength-source-return'].includes(action)){
     const source=elements.profilePanel.querySelector('#profileSources'),heading=source?.querySelector('#profileProductStrengthEvidenceTitle');
-    const jump=elements.profilePanel.querySelector('[data-action="profile-strength-source-jump"]'),back=source?.querySelector('[data-action="profile-strength-source-return"]');
-    if(!state.selectedId||!elements.profileLayer.classList.contains('is-open')||!actionTarget.isConnected||!jump||!heading||actionTarget!==(action==='profile-strength-source-jump'?jump:back))return;
-    if(action==='profile-strength-source-return'&&!source.open)return;
-    if(action==='profile-strength-source-jump')source.open=true;
+    const jump=elements.profilePanel.querySelector('[data-action="profile-strength-source-jump"]'),service=elements.profilePanel.querySelector('[data-action="service-strength-source-jump"]'),back=source?.querySelector('[data-action="profile-strength-source-return"]');
+    const returning=action==='profile-strength-source-return',expected=returning?back:action==='service-strength-source-jump'?service:jump;
+    if(!state.selectedId||!elements.profileLayer.classList.contains('is-open')||!actionTarget.isConnected||!jump||!heading||actionTarget!==expected||(returning&&!source.open))return;
+    if(!returning){source.dataset.strengthOrigin=action==='service-strength-source-jump'?'service':'overview';source.open=true;}
     syncServiceEvidenceJump();
-    const target=action==='profile-strength-source-jump'?heading:jump;
+    const target=returning?(source.dataset.strengthOrigin==='service'&&service?service:jump):heading;
     target.scrollIntoView?.({block:'start',behavior:'instant'});target.focus({preventScroll:true});rememberProfilePosition();flushProfilePosition();
   } else if (action === 'service-evidence-jump' || action === 'service-evidence-return') {
     const source=elements.profilePanel.querySelector('#profileSources'),heading=source?.querySelector('#latestEvidenceTitle');
@@ -5714,6 +5718,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
   const sharedComparisonHeading=position?.selectedId===id&&position.compareOpen&&position.compareFocus==='heading';
   if (position?.selectedId === id) {
     elements.profilePanel.querySelector('.research-panel').open = Boolean(position.researchOpen);
+    if(position.researchOpen&&position.strengthServiceReturn===true&&elements.profilePanel.querySelector('[data-action="service-strength-source-jump"]'))elements.profilePanel.querySelector('.research-panel').dataset.strengthOrigin='service';
     const sourceHistory = elements.profilePanel.querySelector('#sourceHistory');
     if (sourceHistory) sourceHistory.open = Boolean(position.sourceHistoryOpen);
     const training = elements.profilePanel.querySelector('#profileTraining');
@@ -6248,7 +6253,7 @@ function rememberProfilePosition(trigger) {
   const choices=elements.profilePanel.querySelector('#compareResults');
   const active=trigger?.matches ? trigger : document.activeElement;
   const pairingNav=profilePairingNavControls();
-  const position={profileScroll: scroll.scrollTop, researchOpen: research.open, sourceHistoryOpen: Boolean(elements.profilePanel.querySelector('#sourceHistory')?.open), groupsOpen: Boolean(elements.profilePanel.querySelector('#profileGroups')?.open), trainingOpen: Boolean(elements.profilePanel.querySelector('#profileTraining')?.open),
+  const position={profileScroll: scroll.scrollTop, researchOpen: research.open, strengthServiceReturn:Boolean(research.open&&research.dataset.strengthOrigin==='service'&&elements.profilePanel.querySelector('[data-action="service-strength-source-jump"]')), sourceHistoryOpen: Boolean(elements.profilePanel.querySelector('#sourceHistory')?.open), groupsOpen: Boolean(elements.profilePanel.querySelector('#profileGroups')?.open), trainingOpen: Boolean(elements.profilePanel.querySelector('#profileTraining')?.open),
     labelTermsOpen:Boolean(elements.profilePanel.querySelector('#profileLabelTerms')?.open),
     trainingTermsOpen:Boolean(elements.profilePanel.querySelector('#profileTrainingTerms')?.open),
     ingredientNotesOpen:Boolean(elements.profilePanel.querySelector('#profileIngredientNotes')?.open),
@@ -6369,6 +6374,7 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
     parentProfileId: parentProfileId ?? (state.selectedId && previous?.selectedId === state.selectedId ? previous.parentProfileId || '' : ''),
     profileScroll: previous?.selectedId === state.selectedId ? previous?.profileScroll || 0 : 0,
     researchOpen: previous?.selectedId === state.selectedId ? Boolean(previous?.researchOpen) : false,
+    strengthServiceReturn:!push&&previous?.selectedId===state.selectedId&&previous?.strengthServiceReturn===true,
     sourceHistoryOpen: previous?.selectedId === state.selectedId ? Boolean(previous?.sourceHistoryOpen) : false,
     groupsOpen: previous?.selectedId === state.selectedId ? Boolean(previous?.groupsOpen) : false,
     trainingOpen: previous?.selectedId === state.selectedId ? Boolean(previous?.trainingOpen) : false,
@@ -8076,7 +8082,19 @@ function syncServiceEvidenceJump(){
   const jump=elements.profilePanel.querySelector('[data-action="service-evidence-jump"]');
   const sources=elements.profilePanel.querySelector('#profileSources');
   if(jump&&sources)jump.setAttribute('aria-expanded',String(sources.open));
-  const strengthJump=elements.profilePanel.querySelector('[data-action="profile-strength-source-jump"]');if(strengthJump&&sources)strengthJump.setAttribute('aria-expanded',String(sources.open));
+  const strengthJump=elements.profilePanel.querySelector('[data-action="profile-strength-source-jump"]'),serviceJump=elements.profilePanel.querySelector('[data-action="service-strength-source-jump"]');
+  if(sources){
+    if(!sources.open||!serviceJump)sources.dataset.strengthOrigin='overview';
+    for(const button of [strengthJump,serviceJump])if(button)button.setAttribute('aria-expanded',String(sources.open));
+    const back=sources.querySelector('[data-action="profile-strength-source-return"]');
+    if(back){const service=sources.dataset.strengthOrigin==='service';back.setAttribute('aria-controls',service?'profileServiceStrength':'profileOverview');back.textContent=service?'Back to service strength ↑':'Back to strength ↑';}
+  }
+}
+function serviceStrengthMarkup(entry){
+  if(!entry.strength?.note)return '';
+  const scope=strengthScope(entry.strength),proof=scope==='reference'&&Number.isFinite(entry.strength?.proof)?entry.strength.proof+' proof':'';
+  const info=productStrengthEvidenceInfo(entry),hasSource=sourceMatchedStrength(entry)||conditionalStrengthSources(entry).length||getAlternateStrengthReference(entry);
+  return `<div class="service-strength" id="profileServiceStrength" tabindex="-1"><h3>Strength reference</h3><p>${escapeHtml([formatStrength(entry.strength)||'Not published',proof].filter(Boolean).join(' · '))}</p><small>${escapeHtml(entry.strength.note)}</small>${info&&info.label!=='Matching numeric source'?`<small class="service-scope">${escapeHtml(info.label)}</small>`:''}${hasSource?'<button type="button" class="text-button strength-source-jump service-strength-source-jump" data-action="service-strength-source-jump" aria-controls="profileSources" aria-expanded="false">Read strength source ↓</button>':''}</div>`;
 }
 function quickReadMarkup(entry) {
   const contrast = getRecipeContrast(entry);
@@ -8100,7 +8118,7 @@ function quickReadMarkup(entry) {
         ${pairingBrief}
         <div class="service-confirm${contrast ? ' service-confirm--contrast' : ''}"><h3>Confirm before describing</h3>${contrast ? recipeContrastMarkup(contrast) : `<p>${escapeHtml(entry.research?.ambiguityStatus || 'Reference only; venue pour not inspected.')}</p>`}
         <small>${seasonal ? 'Seasonal listing checked ' + escapeHtml(entry.menu.checkedAt || 'unknown date') + '. Confirm current availability.' : entry.menu?.status === 'listed' ? 'Menu listing is not a stock guarantee.' : 'Not found on retrieved menu; not a confirmed discontinuation.'}</small>${recipeVersionMarkup(entry)}${recordedStrengthConflict(entry)?'<small>Check the served package or keg before stating ABV.</small>':''}${labelCheckMarkup(entry)}${hasMaterialServiceEvidence(entry)?'<button type="button" class="text-button service-evidence-jump" data-action="service-evidence-jump" aria-controls="profileSources" aria-expanded="false">See verification details ↓</button>':''}</div>
-        ${entry.strength?.note ? `<div class="service-strength" id="profileServiceStrength" tabindex="-1"><h3>Strength reference</h3><p>${escapeHtml(formatStrength(entry.strength) || 'Not published')}</p><small>${escapeHtml(entry.strength.note)}</small></div>` : ''}
+        ${serviceStrengthMarkup(entry)}
       </div>
       ${beverageMenuSectionMarkup(entry)}
       ${otherMenuPriceMarkup(entry)}
@@ -8250,12 +8268,12 @@ function exactListedDrinkName(name){
   return resolveExactListedDrink(state.entries,name);
 }
 function exactNamedDrinkComparison(query){
-  const text=normalizeText(query),explicit=text.startsWith('compare '),words=explicit?text.slice(8):text;
-  const delimiters=explicit?/ (?:and|with|vs|versus) /g:/ (?:vs|versus) /g;
+  const text=normalizeText(query),abv=/^which has (?:the )?higher abv (.+)$/.exec(text),explicit=text.startsWith('compare '),words=abv?abv[1]:explicit?text.slice(8):text;
+  const delimiters=abv?/ (?:or|vs|versus) /g:explicit?/ (?:and|with|vs|versus) /g:/ (?:vs|versus) /g;
   const pairs=new Map();
   for(const match of words.matchAll(delimiters)){
     const left=exactListedDrinkName(words.slice(0,match.index)),right=exactListedDrinkName(words.slice(match.index+match[0].length));
-    if(left&&right&&left.id!==right.id)pairs.set(left.id+'|'+right.id,{entry:left,second:right,mode:'compare'});
+    if(left&&right&&left.id!==right.id)pairs.set(left.id+'|'+right.id,{entry:left,second:right,mode:'compare',...(abv?{unit:'abv-compare'}:{})});
   }
   return pairs.size===1?[...pairs.values()][0]:null;
 }
@@ -8277,7 +8295,8 @@ function exactDrinkQuestion(){
   if(pair)return pair;
   const build=/^original (?:training )?build for (.+)$/.exec(normalizeText(state.query))?.[1]||'';
   const taste=/^(?:what does (.+) taste like|tasting notes for (.+))$/.exec(normalizeText(state.query));
-  const strength=/^(?:how strong is|(?:what is the )?abv of) (.+)$/.exec(normalizeText(state.query))?.[1]||'';
+  const proof=/^(?:what proof is|(?:what is the )?proof of) (.+)$/.exec(normalizeText(state.query))?.[1]||'';
+  const strength=proof||/^(?:how strong is|(?:what is the )?abv of) (.+)$/.exec(normalizeText(state.query))?.[1]||'';
   const price=namedPriceQuestionSubject(state.query);
   const detail=dishDetailQuestionSubject(state.query),text=normalizeText(state.query);
   const origin=/^where is (.+) from$/.exec(text)?.[1]||'';
@@ -8289,7 +8308,7 @@ function exactDrinkQuestion(){
   const mode=build?'training':taste?'tasting':strength?'strength':price?'price':detail?'recorded':origin?'origin':producer?'producer':'identity';
   if(mode==='origin'&&!entry.origin?.display||mode==='producer'&&!entry.producer)return null;
   if(mode==='training'?!getBuildSheet(entry)?.text?.ingredients?.length:mode==='tasting'?!tastingSummary(entry).notes.length:mode==='strength'?!formatStrength(entry.strength)&&!entry.strength?.note:mode==='recorded'?!entry.ingredients?.length:false)return null;
-  return {entry,mode};
+  return {entry,mode,...(proof?{unit:'proof'}:{})};
 }
 // Exact questions have at most two candidate identities. Membership rules
 // are the same as the main filter, but no unrelated roster scan is needed.
@@ -8364,17 +8383,27 @@ function exactPairingCheckLabel({entry,dish,pair}){
     return [prefix,'editorial suggestion',qualifier,unresolved?'confirmation needed':'',entry.menu?.seasonal?'confirm current seasonal service':'','read rationale and considerations'].filter(Boolean).join(' · ');
   return [prefix,reason,'editorial suggestion',qualifier,'confirm current preparation'].filter(Boolean).join(' · ');
 }
-function exactStrengthQuestionLabel(entry){
-  const label=strengthScopeLabel(entry.strength),prefix=label+' · '+entry.name;
+function exactAbvComparisonLabel(entry,second){
+  const rows=[entry,second].map(item=>{
+    const scope=strengthScopeLabel(item.strength),known=scope==='Reference ABV'&&Number.isFinite(item.strength?.abv);
+    const qualification=known?(recordedStrengthConflict(item)?'menu differs':productStrengthEvidenceInfo(item)?.status==='conflict'?'strength sources differ':getAlternateStrengthReference(item)?'alternate reference in profile':productStrengthEvidenceInfo(item)?.status==='recorded-only'?'numeric source not confirmed':''):'';
+    return {item,known,scope,qualification};
+  });
+  const both=rows.every(row=>row.known),left=entry.strength?.abv,right=second.strength?.abv;
+  const rank=!both?'no numeric ranking':left===right?'equal recorded ABV':(left>right?entry.name:second.name)+' higher recorded ABV';
+  return ['Recorded ABV comparison',...rows.map(row=>row.item.name+' · '+(row.known?formatStrength(row.item.strength):row.scope)),rank,...rows.filter(row=>row.qualification).map(row=>row.item.name+': '+row.qualification),'not confirmed venue bottles or serving size · open comparison'].join(' · ');
+}
+function exactStrengthQuestionLabel(entry,unit=''){
+  const label=strengthScopeLabel(entry.strength),reference=label==='Reference ABV'&&Number.isFinite(entry.strength?.abv),knownProof=reference&&Number.isFinite(entry.strength?.proof),prefix=(unit==='proof'?(knownProof?'Recorded reference proof':reference?'No recorded proof':'No exact proof assigned'):label)+' · '+entry.name;
   // Numeric previews are limited to recorded reference bottlings. An
   // alternate market/sample is a separate source, not a replacement value.
   if(label==='Reference ABV'&&Number.isFinite(entry.strength?.abv)){
     const info=productStrengthEvidenceInfo(entry),menuDiffers=recordedStrengthConflict(entry);
     const qualification=menuDiffers?'menu differs':info?.status==='conflict'?'strength sources differ':getAlternateStrengthReference(entry)?'alternate reference in profile':info?.status==='recorded-only'?'numeric source not confirmed':'';
     const check=entry.family==='Beer'?'check served bottle or keg':'check bottle';
-    return [prefix,formatStrength(entry.strength),qualification,check+' · read scoped reference'].filter(Boolean).join(' · ');
+    return [prefix,unit==='proof'&&knownProof?entry.strength.proof+' proof':'',formatStrength(entry.strength),qualification,check+' · read scoped reference'].filter(Boolean).join(' · ');
   }
-  return prefix+' · read scoped reference';
+  return prefix+(unit==='proof'?' · '+label:'')+' · read scoped reference';
 }
 // Keep the entire answer in a single native action, including every
 // qualifier. Emphasize only values already displayed by the exact answer.
@@ -8527,13 +8556,13 @@ function renderDrinkQuestion(){
   const message=excluded.length?excluded.map(entry=>entry.name).join(' and ')+' '+(excluded.length===1?'is':'are')+' outside your current drink filters. Remove a filter or use Refine to open the exact answer. Your selection has not changed.':'';
   if(notice.textContent!==message)notice.textContent=message;notice.hidden=!message;
   if(!target&&button===document.activeElement)elements.resultCount.focus({preventScroll:true});
-  button.hidden=!target;button.disabled=!target;button.dataset.drink=target?.entry.id||'';button.dataset.mode=target?.mode||'';button.dataset.second=target?.second?.id||'';button.dataset.dish=target?.dish?.id||'';
+  button.hidden=!target;button.disabled=!target;button.dataset.drink=target?.entry.id||'';button.dataset.mode=target?.mode||'';button.dataset.unit=target?.unit||'';button.dataset.second=target?.second?.id||'';button.dataset.dish=target?.dish?.id||'';
   if(target){
     const facts={identity:'Recorded identity',origin:'Recorded origin',producer:'Recorded producer'};
-    const label=target.mode==='price'?exactPriceQuestionLabel(target.entry):target.mode==='strength'?exactStrengthQuestionLabel(target.entry):target.mode==='tasting'?exactTastingQuestionLabel(target.entry):target.mode==='recorded'?exactIngredientQuestionLabel(target.entry):Object.hasOwn(facts,target.mode)?facts[target.mode]+' · '+target.entry.name+' · read profile reference':target.mode==='pairing-check'?exactPairingCheckLabel(target):target.mode==='compare'?'Compare '+target.entry.name+' and '+target.second.name+' · keep drink filters':'Original training build · '+target.entry.name+' · confirm current recipe';
-    const compact=['price','strength','tasting','recorded','pairing-check'].includes(target.mode);
+    const label=target.mode==='price'?exactPriceQuestionLabel(target.entry):target.mode==='strength'?exactStrengthQuestionLabel(target.entry,target.unit):target.mode==='tasting'?exactTastingQuestionLabel(target.entry):target.mode==='recorded'?exactIngredientQuestionLabel(target.entry):Object.hasOwn(facts,target.mode)?facts[target.mode]+' · '+target.entry.name+' · read profile reference':target.mode==='pairing-check'?exactPairingCheckLabel(target):target.mode==='compare'?(target.unit==='abv-compare'?exactAbvComparisonLabel(target.entry,target.second):'Compare '+target.entry.name+' and '+target.second.name+' · keep drink filters'):'Original training build · '+target.entry.name+' · confirm current recipe';
+    const compact=target.unit==='abv-compare'||['price','strength','tasting','recorded','pairing-check'].includes(target.mode);
     const rates=target.mode==='price'?getPublishedRegularDrinkPriceRates(target.entry,state.menuSection):[];
-    const values=rates.length===1?[rates[0].rate]:target.mode==='strength'&&strengthScopeLabel(target.entry.strength)==='Reference ABV'&&Number.isFinite(target.entry.strength?.abv)?[formatStrength(target.entry.strength)]:[];
+    const values=target.unit==='abv-compare'?[target.entry,target.second].filter(item=>strengthScopeLabel(item.strength)==='Reference ABV'&&Number.isFinite(item.strength?.abv)).map(item=>formatStrength(item.strength)):rates.length===1?[rates[0].rate]:target.mode==='strength'&&strengthScopeLabel(target.entry.strength)==='Reference ABV'&&Number.isFinite(target.entry.strength?.abv)?[formatStrength(target.entry.strength),...(target.unit==='proof'&&Number.isFinite(target.entry.strength.proof)?[target.entry.strength.proof+' proof']:[])]:[];
     renderDirectAnswer(button,label,compact,values);
   }else renderDirectAnswer(button,'',false);
 }
@@ -9655,13 +9684,88 @@ function invalidatePdfSave(){
   if(status&&!status.hidden)status.textContent='Library changed. Check again to verify this original.';
 }
 
+// Optional, explicit batch download. The existing worker validates every
+// exact source and readback; no prefetch during installation or cache check.
+const OFFLINE_ORIGINAL_PATHS=[...new Set(Object.values(COCKTAIL_BUILD_SHEETS).map(sheet=>sheet.href.replace(/^\.\//,'')).filter(path=>/^assets\/build-sheets\/[a-z0-9-]+\.pdf$/.test(path)))];
+let offlineOriginalGate=null,offlineOriginalPack=null;
+function setOfflineOriginalGate(gate){
+  offlineOriginalGate=gate;
+  const button=document.querySelector('[data-action="offline-pdf-pack"]');
+  if(button&&!offlineOriginalPack){button.hidden=!gate;if(button.hidden&&button===document.activeElement)document.querySelector('[data-action="offline-check"]')?.focus({preventScroll:true});}
+}
+function stopOfflineOriginalPack(reason){
+  const operation=offlineOriginalPack;if(!operation||operation.stopped)return;
+  operation.stopped=reason;operation.cancelCurrent?.();
+}
+function invalidateOfflineOriginalPack(){
+  setOfflineOriginalGate(null);
+  stopOfflineOriginalPack('Library changed.');
+  const status=document.querySelector('#offlinePdfPackStatus');
+  if(!offlineOriginalPack&&status&&!status.hidden)status.textContent='Library changed. Check again to verify the current release.';
+}
+function requestOfflinePackMessage(controller,message,operation){
+  return new Promise(resolve=>{
+    if(operation.stopped||navigator.serviceWorker?.controller!==controller){resolve(null);return;}
+    let channel;try{channel=new window.MessageChannel();}catch{resolve(null);return;}
+    let done=false;
+    const finish=ok=>{if(done)return;done=true;clearTimeout(timer);channel.port1.onmessage=null;channel.port1.close();if(operation.cancelCurrent===cancel)operation.cancelCurrent=null;resolve(ok);};
+    const cancel=()=>finish(null);operation.cancelCurrent=cancel;
+    const timer=setTimeout(cancel,15000);
+    channel.port1.onmessage=({data})=>finish(navigator.serviceWorker?.controller===controller&&!operation.stopped?data:null);
+    try{controller.postMessage(message,[channel.port2]);}catch{finish(null);}
+  });
+}
+async function saveOfflineOriginalPack(button){
+  const pack=document.querySelector('[data-action="offline-pdf-pack"]'),stop=document.querySelector('[data-action="offline-pdf-cancel"]'),status=document.querySelector('#offlinePdfPackStatus');
+  const check=document.querySelector('[data-action="offline-check"]'),repair=document.querySelector('[data-action="offline-repair"]'),controller=navigator.serviceWorker?.controller;
+  if(button!==pack||!status||!stop||!check||pack.hidden||pack.disabled||offlineOriginalPack||cancelOfflineCheck||!offlineOriginalGate||offlineOriginalGate.controller!==controller||typeof window.MessageChannel!=='function'||!OFFLINE_ORIGINAL_PATHS.length)return;
+  const operation={controller,releaseId:offlineOriginalGate.releaseId,stopped:'',cancelCurrent:null,verified:0};offlineOriginalPack=operation;
+  const wasFocused=document.activeElement===pack;pack.disabled=true;stop.hidden=false;check.disabled=true;if(repair)repair.disabled=true;status.hidden=false;
+  if(wasFocused)stop.focus({preventScroll:true});
+  const priorStatus=document.querySelector('#offlineCheckStatus');if(priorStatus)priorStatus.hidden=true;
+  for(const path of OFFLINE_ORIGINAL_PATHS){
+    if(operation.stopped||navigator.serviceWorker?.controller!==controller)break;
+    status.textContent='Checking and saving originals · '+operation.verified+'/'+OFFLINE_ORIGINAL_PATHS.length+' verified in this pass…';
+    const response=await requestOfflinePackMessage(controller,{type:'voodoo:save-pdf',path},operation);
+    if(response?.type!=='voodoo:pdf-status'||response.path!==path||response.ok!==true)break;
+    if(operation.stopped||navigator.serviceWorker?.controller!==controller)break;
+    operation.verified++;
+  }
+  const total=OFFLINE_ORIGINAL_PATHS.length,count=operation.verified+'/'+total;
+  let aggregate=null,aggregateValid=false,coreComplete=false;
+  if(!operation.stopped&&navigator.serviceWorker?.controller===controller&&operation.verified===total){
+    status.textContent='Rechecking all saved originals in the controlling cache…';
+    aggregate=await requestOfflinePackMessage(controller,{type:'voodoo:offline-check'},operation);
+    aggregateValid=Boolean(aggregate?.type==='voodoo:offline-status'&&aggregate.ok===true&&aggregate.revision===APP_REVISION&&aggregate.releaseId===operation.releaseId&&aggregate.pdfTotal===total&&Number.isInteger(aggregate.pdfVerified)&&aggregate.pdfVerified>=0&&aggregate.pdfVerified<=total&&Number.isInteger(aggregate.coreTotal)&&aggregate.coreTotal>0&&Number.isInteger(aggregate.coreVerified)&&aggregate.coreVerified>=0&&aggregate.coreVerified<=aggregate.coreTotal&&typeof aggregate.foodVerified==='boolean');
+    coreComplete=aggregateValid&&aggregate.coreVerified===aggregate.coreTotal&&aggregate.foodVerified;
+  }
+  if(navigator.serviceWorker?.controller!==controller)operation.stopped='Library changed.';
+  if(operation.stopped)status.textContent=operation.stopped+' '+count+' originals verified individually in this pass. A pending original may finish; check again to verify.';
+  else if(aggregateValid){
+    const verified=aggregate.pdfVerified+'/'+total;
+    status.textContent=verified+' original PDFs verified in the controlling cache. '+(coreComplete?(aggregate.pdfVerified===total?'Browser storage may be cleared.':'Some originals are not verified after saving; check storage or retry.'):'Core or menu is not fully verified; check and repair offline files.');
+    if(priorStatus){priorStatus.hidden=false;priorStatus.textContent=`Offline cache revision ${APP_REVISION} (build ${aggregate.releaseId.slice(0,8)}) · ${coreComplete?'Library core and menu verified':'Offline library not fully verified'} · ${aggregate.coreVerified}/${aggregate.coreTotal} core cache entries · food menu ${aggregate.foodVerified?'verified':'not verified'} · ${verified} original PDFs verified. Controlling cache at time of check; browser storage may be cleared.`;}
+    if(!coreComplete||aggregate.pdfVerified===total)offlineOriginalGate=null;
+    if(repair)repair.hidden=coreComplete;
+  }else if(operation.verified===total){
+    status.textContent=count+' originals verified individually; final controlling cache check not verified. Check offline files again before relying on the pack.';
+    offlineOriginalGate=null;
+  }else status.textContent='Saving stopped. '+count+' originals verified in this pass. The next original was not verified; check your connection or storage and try again.';
+  if(operation.stopped==='Library changed.')offlineOriginalGate=null;
+  offlineOriginalPack=null;
+  pack.disabled=false;pack.hidden=!offlineOriginalGate;check.disabled=false;if(repair)repair.disabled=false;
+  const focusWasStop=document.activeElement===stop;stop.hidden=true;
+  if(focusWasStop||pack.hidden&&document.activeElement===pack)(pack.hidden?check:pack).focus({preventScroll:true});
+}
+
 let cancelOfflineCheck=null;
 function checkOfflineFiles({repair=false}={}) {
   const status=document.querySelector('#offlineCheckStatus');
   const checkButton=document.querySelector('[data-action="offline-check"]');
   const repairButton=document.querySelector('[data-action="offline-repair"]');
   const button=repair?repairButton:checkButton;
-  if (!status || !button || button.disabled || (repair&&button.hidden) || cancelOfflineCheck) return;
+  if (!status || !button || button.disabled || (repair&&button.hidden) || cancelOfflineCheck||offlineOriginalPack) return;
+  setOfflineOriginalGate(null);const packStatus=document.querySelector('#offlinePdfPackStatus');if(packStatus)packStatus.hidden=true;
   status.hidden=false;
   const controller=navigator.serviceWorker?.controller;
   if (!controller?.postMessage || typeof window.MessageChannel!=='function') {
@@ -9709,6 +9813,7 @@ function checkOfflineFiles({repair=false}={}) {
     const result=`${edition} · ${summary} · ${data.coreVerified}/${data.coreTotal} core cache entries · food menu ${data.foodVerified?'verified':'not verified'} · ${data.pdfVerified}/${data.pdfTotal} original PDFs verified. Controlling cache at time of check; browser storage may be cleared.`;
     const guidance=cacheMismatch ? ` This is not page revision ${APP_REVISION}. Close all library tabs and reopen, then check again.` : complete ? (repair?' Reload when ready to use repaired files.':'') : ' Repair checks only core and menu; a connection or free device storage may be needed.';
     finish(result+guidance,{retryRepair:!complete&&!cacheMismatch,cacheMismatch});
+    if(complete&&usableRevision&&!cacheMismatch&&data.pdfTotal===OFFLINE_ORIGINAL_PATHS.length&&data.pdfVerified<data.pdfTotal)setOfflineOriginalGate({controller,releaseId:data.releaseId});
   };
   try {controller.postMessage({type:repair?'voodoo:offline-repair':'voodoo:offline-check'},[channel.port2]);}
   catch {finish('Offline files not verified. Reopen the library and check again.',{retryRepair:repair});}
@@ -9744,7 +9849,7 @@ function registerServiceWorker() {
       showReady();
     };
     registration.addEventListener('updatefound', watchInstall);
-    serviceWorker.addEventListener('controllerchange', ()=>{showReady();invalidateOfflineCheck();invalidatePdfSave();});
+    serviceWorker.addEventListener('controllerchange', ()=>{showReady();invalidateOfflineCheck();invalidatePdfSave();invalidateOfflineOriginalPack();});
     watchInstall();
   }).catch(() => {});
 }
