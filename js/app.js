@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 855;
+const APP_REVISION = 858;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -4763,11 +4763,22 @@ function numericStrengthEvidenceActive(){
     Object.hasOwn(REFERENCE_ABV_RANGES,state.strengthScope) ||
     state.scope!=='recent'&&['abv-asc','abv-desc'].includes(state.sort));
 }
+// A retrieved matching number can be useful even when the exact venue
+// expression or barrel still needs checking. Keep the label-check status and
+// never add these conditional references to source-matched counts or practice.
+function conditionalStrengthSources(entry){
+  if(strengthScope(entry.strength)!=='reference'||!needsLabelCheck(entry)||recordedStrengthConflict(entry))return [];
+  const evidence=referenceStrengthEvidence(entry);
+  return evidence.conflicting?[]:evidence.matching;
+}
 function productStrengthEvidenceInfo(entry){
   if(strengthScope(entry.strength)!=='reference')return null;
   const evidence=referenceStrengthEvidence(entry);
   if(recordedStrengthConflict(entry)||evidence.conflicting)return {status:'conflict',label:'Strength sources differ · check label'};
-  if(needsLabelCheck(entry))return {status:'label-check',label:'Label check needed'};
+  if(needsLabelCheck(entry)){
+    const source=conditionalStrengthSources(entry)[0];
+    return source?{status:'label-check',label:'Label check needed · reference source available',source}:{status:'label-check',label:'Label check needed'};
+  }
   if(!sourceMatchedStrength(entry))return {status:'recorded-only',label:'Recorded reference · no confirmed numeric match'};
   const source=evidence.matching[0];
   const label=source.numericScope==='proof-only'?'Proof explicitly sourced · ABV recorded':
@@ -4952,7 +4963,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
           <div class="profile-badges">${profileBadges(entry).map((badge) => `<span>${escapeHtml(badge)}</span>`).join('')}</div>
         </div>
         <div class="profile-hero__strength">
-          <strong>${escapeHtml(strength || 'Not published')}</strong><small>${escapeHtml(strengthScopeLabel(entry.strength))}</small>${strengthConflictBadge(entry)}${sourceMatchedStrength(entry)?'<button type="button" class="text-button strength-source-jump" data-action="profile-strength-source-jump" aria-controls="profileSources" aria-expanded="false">Strength source ↓</button>':''}
+          <strong>${escapeHtml(strength || 'Not published')}</strong><small>${escapeHtml(strengthScopeLabel(entry.strength))}</small>${strengthConflictBadge(entry)}${sourceMatchedStrength(entry)||conditionalStrengthSources(entry).length?'<button type="button" class="text-button strength-source-jump" data-action="profile-strength-source-jump" aria-controls="profileSources" aria-expanded="false">'+(sourceMatchedStrength(entry)?'Strength source':'Reference source')+' ↓</button>':''}
         </div>
       </section>
 
@@ -6249,7 +6260,7 @@ function comparisonStrengthMarkup(entries,strength){
     const value=`<p><span class="comparison-sr">${escapeHtml(entry.name)}: </span>${escapeHtml(strength(entry))}</p>`;
     if(strengthScope(entry.strength)!=='reference')return `<div>${value}</div>`;
     const {status,label,source}=productStrengthEvidenceInfo(entry);
-    const link=source?`<a class="training-source-link" href="${escapeAttribute(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer" aria-label="Read matching strength source for ${escapeAttribute(entry.name)} (opens in new tab)">Strength source ↗</a>`:'';
+    const link=source?`<a class="training-source-link" href="${escapeAttribute(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer" aria-label="Read ${status==='label-check'?'conditional reference':'matching strength'} source for ${escapeAttribute(entry.name)} (opens in new tab)">${status==='label-check'?'Reference source':'Strength source'} ↗</a>`:'';
     return `<div data-strength-evidence="${status}">${value}<p class="compare-strength-status">${escapeHtml(label)}</p>${link}</div>`;
   }).join('');
   return `<div class="compare-row" id="compareStrengthReference"><h4>Strength reference</h4><div class="compare-columns">${cells}</div>${numeric?'<p class="compare-strength-caveat">Product references, not verified venue strength or serving size.</p>':''}</div>`;
@@ -7325,12 +7336,12 @@ function sourceEvidenceMarkup(entry) {
   </section>`;
 }
 function productStrengthEvidenceMarkup(entry){
-  const ref=getProductStrengthReference(entry),matched=sourceMatchedStrength(entry);
-  if(!ref&&!matched)return '';
-  const evidence=matched?referenceStrengthEvidence(entry).matching:[];
+  const ref=getProductStrengthReference(entry),matched=sourceMatchedStrength(entry),conditional=conditionalStrengthSources(entry);
+  if(!ref&&!matched&&!conditional.length)return '';
+  const evidence=matched?referenceStrengthEvidence(entry).matching:conditional;
   const sources=ref?[ref,...evidence.filter(source=>source.url!==ref.url)]:evidence;
   const numeric=ref||entry.strength;
-  return `<section id="profileProductStrengthEvidence" class="latest-evidence" aria-labelledby="profileProductStrengthEvidenceTitle"><h3 id="profileProductStrengthEvidenceTitle" tabindex="-1">${ref?'Separate product-strength reference':'Matching product-strength evidence'}</h3>${matched?'<button type="button" class="text-button strength-source-return" data-action="profile-strength-source-return" aria-controls="profileOverview">Back to strength ↑</button>':''}<p>${ref?'Checked '+escapeHtml(ref.accessed)+' · ':'Recorded reference · '}${escapeHtml(numeric.abv+'% ABV'+(Number.isFinite(numeric.proof)?' · '+numeric.proof+' proof':''))}. Product reference only, not venue bottle or serving confirmation.</p>${sourceListMarkup(sources)}</section>`;
+  return `<section id="profileProductStrengthEvidence" class="latest-evidence" aria-labelledby="profileProductStrengthEvidenceTitle"><h3 id="profileProductStrengthEvidenceTitle" tabindex="-1">${conditional.length?'Conditional strength reference':ref?'Separate product-strength reference':'Matching product-strength evidence'}</h3>${matched||conditional.length?'<button type="button" class="text-button strength-source-return" data-action="profile-strength-source-return" aria-controls="profileOverview">Back to strength ↑</button>':''}<p>${ref?'Checked '+escapeHtml(ref.accessed)+' · ':'Recorded reference · '}${escapeHtml(numeric.abv+'% ABV'+(Number.isFinite(numeric.proof)?' · '+numeric.proof+' proof':''))}. Product reference only, not venue bottle or serving confirmation.</p>${conditional.length?'<p class="service-scope">Check the exact venue expression, release and label. The source supports only the recorded reference described below.</p>':''}${sourceListMarkup(sources)}</section>`;
 }
 function sourceHistoryMarkup(entry) {
   const { historical } = partitionSources(entry.research);
