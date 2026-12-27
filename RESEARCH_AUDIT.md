@@ -1,4 +1,48 @@
-# Current audit status · December 26, 2026
+# Current audit status · December 27, 2026
+
+## Candidate838 · six separate producer liqueur strength references
+
+Retrieved Dec 27, 2026. These are exact producer product references, not measured venue products or mixed-cocktail strengths. All six match existing numeric catalog values; no changes to prior tasting notes, flavor review dates, stock or portion.
+
+| Exact catalog ID | Explicit source strength | Producer evidence |
+|---|---|---|
+| aperol | 11% ABV | [U.S. product FAQ](https://www.aperol.com/en-us/faq/about-aperol/), explicitly Aperol itself, not the mixed spritz. |
+| stgermain-elderflower-liqueur | 20% ABV / 40 proof | [U.S. elderflower liqueur FAQ](https://www.stgermainliqueur.com/us/en/faq/). |
+| licor-43-original | 31% ABV | [Original-specific producer FAQ](https://licor43.com/faqs/), not variants. |
+| green-chartreuse | 55% ABV | [Traditional Green producer page](https://www.chartreuse.fr/en/produit/green-chartreuse/). |
+| yellow-chartreuse | 43% ABV | [Traditional Yellow producer page](https://www.chartreuse.fr/en/produit/yellow-chartreuse/), not Green or special cuvées. |
+| amaro-nonino-quintessentia | 35% ABV | [Standard named product Alcohol Content field](https://www.grappanonino.it/en/amaro-and-liqueurs/amaro-nonino-quintessentia/), not separate Riserva. |
+
+The five ABV-only sources do not separately print a proof value in the retrieved field; the unchanged catalog proof is labeled as such. Cointreau and Grand Marnier search excerpts showed a likely matching strength, but full page retrieval failed; no new exact evidence attached. No venue verification.
+
+## Candidate837 · exact U.S. whiskey, vodka and rum references
+
+Six further product-strength source checks retrieved Dec 27, 2026. Original catalog and prior sensory history preserved. No proof, strength or physical package measurement inferred.
+
+| Exact catalog ID | Explicit source number | Retrieved evidence |
+|---|---|---|
+| jack-daniels-old-no-7-tennessee-whiskey | 80 proof | [Producer 2015 press fact sheet](https://pressroom.jackdaniels.com/wp-content/uploads/2015/01/Old-No.7-Fact-Sheet.pdf#page=1); [current producer press room](https://pressroom.jackdaniels.com/products/) separately repeats 80 proof. |
+| jack-daniels-single-barrel-select | 94 proof | [Producer press room](https://pressroom.jackdaniels.com/products/), Single Barrel Tennessee Whiskey vs separate Rye and variable Barrel Proof; [producer fact sheet](https://pressroom.jackdaniels.com/wp-content/uploads/2015/01/Single-Barrel-Fact-Sheet.pdf#page=1) agrees. |
+| grey-goose-vodka | 40% ABV, 80 proof | [Producer original vodka FAQ](https://www.greygoose.com/faqs/what-is-the-alcohol-content-of-grey-goose-vodka.html). |
+| planteray-3-stars | 41.2% ABV | [U.S. 750mL distributor-hosted branded technical product sheet, page 1](https://www.pacificedgesales.com/wp-content/uploads/formidable/6/Planteray_Rum_3stars_product_sheet_750ml_US_tbv-1.pdf#page=1), comma decimal normalized. |
+| planteray-original-dark | 40% ABV | [U.S. 750mL distributor-hosted branded technical product sheet, page 1](https://www.pacificedgesales.com/wp-content/uploads/formidable/6/Planteray_Rum_OriginalDark_product_sheet_750ml_US.pdf#page=1). |
+| planteray-stiggins-fancy-pineapple | 40% ABV | [U.S. 750mL distributor-hosted branded technical product sheet, page 1](https://www.pacificedgesales.com/wp-content/uploads/formidable/6/Planteray_Rum_Stiggins_product_sheet_750ml_US.pdf#page=1). |
+
+All six agree with already-recorded catalog numbers. The three rum sheets provide ABV rather than a separately printed proof value; user-facing source scope says so. Producer site visible pages provided identities but no retrieved numeric ABV, so the distributor-hosted sheets are accurately attributed rather than called direct producer-site proof. No venue bottle confirmation.
+
+## Candidate836 · separate exact product-strength checks
+
+Producer pages retrieved Dec 27, 2026, supporting only exact named bottle/product reference. Numeric data, old flavor reviews, menu stock and serving portions are unchanged. The numeric source-support record is separate from prior sensory source records.
+
+| Exact catalog ID | Product strength cited | Retrieved producer evidence and scope |
+|---|---|---|
+| buffalo-trace-bourbon | 45% ABV, 90 proof | [Flagship Kentucky straight bourbon](https://www.buffalotracedistillery.com/our-brands/bourbon/buffalo-trace-bourbon/), product profile. |
+| makers-mark | 45% ABV, 90 proof | [US standard Maker's Mark](https://www.makersmark.com/en-us/bourbons/makers-mark), Proof field and standard product footer. Not 46 or cask strength. |
+| titos-handmade-vodka | 40% ABV, 80 proof | [Official product FAQ](https://www.titosvodka.com/contact-faqs), explicit product strength. |
+| old-forester-1910-old-fine-whisky | 93 proof, matches recorded 46.5% ABV | [1910 product page](https://www.oldforester.com/products/old-forester-1910-old-fine-whisky/), finished bottling rather than the distinct 100-proof second-barrel entry measurement. |
+| old-forester-1897-bottled-in-bond | 100 proof, matches recorded 50% ABV | [1897 product page](https://www.oldforester.com/products/old-forester-1897-bottled-in-bond-whisky/), explicitly describes strength at bottling. |
+
+Old Forester 1870 direct producer page describes selection and variable barrel-entry proof but did not disclose final product proof in retrieved content. No additional numeric evidence attached. The 835 strength-card exclusions remain (different scoped reviewed values for Slaughter House, Siete Leguas Reposado and Añejo). No venue bottle physical verification.
 
 ## Candidate706–710 · exact agave sample references
 
