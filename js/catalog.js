@@ -804,12 +804,12 @@ export function dishSearchAlias(dish, query = '') {
 // Context-only lookup is limited to one recorded special name plus
 // ordinary dish words. Never combine separate programs or index the
 // evidence text as if that text described ordinary recipe ingredients.
-function matchDishServiceLabel(dish,words,terms) {
+function matchDishServiceLabel(dish,words,terms,preparedIdentity=null) {
   if(!terms.length||matchesDishTerms(words,terms))return '';
   // Combine a special name with dish identity/ingredients, never the
   // ordinary service or section label: "Lunch Special" must not imply
   // that a Wednesday or evening promotion belongs to the lunch program.
-  const identityWords=[...dishTokens([dish.name,dish.components].filter(Boolean).join(' ')),...(dish.aliases||[]).flatMap(dishTokens)];
+  const identityWords=preparedIdentity||[...dishTokens([dish.name,dish.components].filter(Boolean).join(' ')),...(dish.aliases||[]).flatMap(dishTokens)];
   const phrase=' '+terms.join(' ')+' ';
   return (dish.serviceEvidence||[]).find(note=>
     matchesDishTerms([...identityWords,...dishTokens(note.label)],terms)||
@@ -851,12 +851,12 @@ export function getVenueDishDayShortcut(date=new Date()){
   }catch{return null;}
 }
 
-function programDishNote(dish,service,query=''){
+function programDishNote(dish,service,query='',prepared=null){
   if(!Object.hasOwn(DISH_PROGRAMS,service))return null;
   const notes=(dish.serviceEvidence||[]).filter(note=>DISH_PROGRAMS[service].notes.includes(note.label)&&typeof note.sourceUrl==='string'&&note.sourceUrl.startsWith('https://voodoobayou.com/'));
-  const terms=tokenize(query);
+  const terms=prepared?.terms||tokenize(query);
   if(!terms.length)return notes[0]||null;
-  const identity=[...dishTokens([dish.name,dish.components].filter(Boolean).join(' ')),...(dish.aliases||[]).flatMap(dishTokens)];
+  const identity=prepared?.identity||[...dishTokens([dish.name,dish.components].filter(Boolean).join(' ')),...(dish.aliases||[]).flatMap(dishTokens)];
   const phrase=' '+terms.join(' ')+' ';
   // Same special labels only. A literal full alias can be matched, never
   // another program or a fragment of a program alias as a dish ingredient.
@@ -1154,6 +1154,36 @@ export function searchDishRegularOptions(dishes, query = '', service = '') {
     .sort((a,b)=>a.name.localeCompare(b.name));
 }
 
+function dishSearchRank(normalized,terms,name,aliases,nameTokens,aliasTokens){
+  return !normalized||name===normalized?0:aliases.includes(normalized)?1:name.startsWith(normalized)?2:
+    aliases.some(alias=>alias.startsWith(normalized))?3:(' '+name).includes(' '+normalized)?4:
+    matchesDishTerms(nameTokens,terms)?5:matchesDishTerms([...nameTokens,...aliasTokens],terms)?6:7;
+}
+const byDishSearchRank=(a,b)=>a.rank-b.rank||a.dish.name.localeCompare(b.dish.name);
+
+// Ephemeral normalization for one roster/query and its prospective service
+// counts. No persistent cache or stale cross-query menu data. The original
+// single-service search still uses the same ranking and matching helpers.
+export function prepareDishSearch(dishes,query=''){
+  const normalized=normalizeText(query),terms=tokenize(query);
+  const rows=dishes.filter(dish=>dish.status!=='not-found').map(dish=>{
+    const name=normalizeText(dish.name),aliases=(dish.aliases||[]).map(normalizeText),nameTokens=dishTokens(dish.name),aliasTokens=(dish.aliases||[]).flatMap(dishTokens);
+    const componentTokens=dishTokens(dish.components||''),identity=[...nameTokens,...aliasTokens,...componentTokens];
+    const words=[...nameTokens,...aliasTokens,...dishTokens([dish.components,dish.service,dish.menuSection].filter(Boolean).join(' '))];
+    const ordinary=matchesDishTerms(words,terms),programOrdinary=matchesDishTerms(identity,terms);
+    const rank=dishSearchRank(normalized,terms,name,aliases,nameTokens,aliasTokens);
+    return {dish,ordinary,anyMatch:ordinary||Boolean(matchDishServiceLabel(dish,words,terms,identity)),programOrdinary,rank,identity,serviceTokens:tokenize(dish.service||'')};
+  });
+  return {search(service=''){
+    const program=Object.hasOwn(DISH_PROGRAMS,service),meal=DISH_SERVICES.includes(service),serviceWord=normalizeText(service);
+    return rows.flatMap(row=>{
+      if(program){if(!programDishNote(row.dish,service,query,{terms,identity:row.identity}))return [];return [{dish:row.dish,rank:row.programOrdinary?row.rank:8}];}
+      if(!service?row.anyMatch:meal&&row.ordinary&&row.serviceTokens.includes(serviceWord))return [{dish:row.dish,rank:row.ordinary?row.rank:8}];
+      return [];
+    }).sort(byDishSearchRank).map(row=>row.dish);
+  }};
+}
+
 export function searchDishes(dishes, query = '', service = '') {
   const normalized = normalizeText(query);
   const terms = tokenize(query);
@@ -1169,15 +1199,9 @@ export function searchDishes(dishes, query = '', service = '') {
     // Any service permits matching a named special. A selected ordinary
     // meal never implies that the special is served during that meal.
     if(!program&&!ordinary&&(service||!matchDishServiceLabel(dish,words,terms)))return null;
-    const rank = !ordinary ? 8 : !normalized || name===normalized ? 0 :
-      aliases.includes(normalized) ? 1 :
-      name.startsWith(normalized) ? 2 :
-      aliases.some(alias=>alias.startsWith(normalized)) ? 3 :
-      (' '+name).includes(' '+normalized) ? 4 :
-      matchesDishTerms(nameTokens,terms) ? 5 :
-      matchesDishTerms([...nameTokens,...aliasTokens],terms) ? 6 : 7;
+    const rank=ordinary?dishSearchRank(normalized,terms,name,aliases,nameTokens,aliasTokens):8;
     return {dish,rank};
-  }).filter(Boolean).sort((a,b)=>a.rank-b.rank || a.dish.name.localeCompare(b.dish.name)).map(item=>item.dish);
+  }).filter(Boolean).sort(byDishSearchRank).map(item=>item.dish);
 }
 
 export function getCategories(entries, family = 'All') {
