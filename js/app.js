@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1096;
+const APP_REVISION = 1097;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -8993,7 +8993,9 @@ function exactIndependentComparisonAnswer(left,right,stage){
     if(!reference)return entry.name+' · no additional independent tasting reference';
     const sourceRows=stage===ADDITIONAL_TASTING_SCOPE?reference.rows:tastingMatchLines(entry,'',stage).map(row=>({stage:row.field,line:row.line}));
     const notes=sourceRows.slice(0,stage===ADDITIONAL_TASTING_SCOPE?2:1).map(row=>row.stage+': '+row.line).join(' · ');
-    return [entry.name,reference.sourceName,reference.dateLabel,notes||'Requested stage not separately recorded'].join(' · ');
+    // The exact sample qualifier and selected sensory line stay in the brief;
+    // the immediately linked full comparison retains the publisher and URL.
+    return [entry.name,reference.dateLabel,notes||'Requested stage not separately recorded'].join(' · ');
   });
   return {label:[label+' comparison · separate samples, not confirmed venue bottles',...rows,'read full independent review references'].join(' · '),values:[left.name,right.name]};
 }
