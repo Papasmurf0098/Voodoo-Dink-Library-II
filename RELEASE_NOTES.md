@@ -54,6 +54,8 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1146:** 2,258 tests per zone; 424 exact paths. Five partial-name workflows and Back verified at 320×568/root32. [PR297](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/297); [Exact archive](RELEASE_NOTES_HISTORY_through-1146.md).
 
+**Candidate 1156:** Extend specific food/drink name recovery to recorded ingredient wording and menu details, not allergen verification.
+
 **Candidate 1155:** Choose an exact food or drink when a short price question overlaps both domains.
 
 **Candidate 1154:** Measure scope heading visibility and verify six comparison, pairing and ambiguity scenes.

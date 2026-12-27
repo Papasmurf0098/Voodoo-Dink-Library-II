@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1155;
+const APP_REVISION = 1156;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -1612,10 +1612,11 @@ function handleClick(event) {
   if(action==='choose-menu-price-name'){
     const group=document.querySelector('#menuPriceNameChoices'),entry=menuPriceNameChoices().find(item=>item.id===actionTarget.dataset.choiceId&&item.kind===actionTarget.dataset.kind);
     if(!entry||group.hidden||actionTarget.disabled||!actionTarget.isConnected||!group.contains(actionTarget)||actionTarget.closest('[hidden],[inert]')||actionTarget.textContent.trim()!==menuPriceChoiceLabel(entry)||actionTarget.dataset.route!==routeUrl(location.pathname,state))return;
+    const intent=menuItemNameIntent(state.query);if(!intent)return;
     checkpointCollectionPosition();
     const origin=location.pathname+location.search,snapshot=history.state?.voodoo;
     if(snapshot&&!snapshot.selectedId)try{history.replaceState({...history.state,voodoo:{...snapshot,menuPriceChoiceFocus:{route:origin,id:entry.id,kind:entry.kind}}},'');}catch{}
-    cancelSearch();state.query='How much is '+entry.name+'?';state.visible=PAGE_STEP;state.scrollY=0;
+    cancelSearch();state.query=intent.question(entry.name);state.visible=PAGE_STEP;state.scrollY=0;
     syncUrl({push:true,depth:0});renderAll();focusSubmittedSearch();return;
   }
   if(action==='open-drink-question'){
@@ -9362,6 +9363,8 @@ function namedDrinkChoiceIntent(query){
     words:component.dishWords,historical:false,eligible:entry=>Boolean(entry.ingredients?.length||getBuildSheet(entry)?.text?.ingredients?.length),
     label:'recorded wording only; not allergen verification.',question:name=>'Does '+name+' list '+component.words+'?'
   };
+  const detail=dishDetailQuestionSubject(query);
+  if(detail&&!possibleListedDishName(detail))return {words:detail,historical:false,eligible:entry=>Boolean(entry.ingredients?.length),label:'recorded ingredients only; not allergen verification.',question:name=>'What is in '+name+'?'};
   const tasting=namedTastingQuestionSubject(query);
   if(tasting)return {words:tasting,historical:false,eligible:entry=>tastingSummary(entry).notes.length>0,label:'scoped tasting reference or recipe expectation.',question:name=>'Tasting notes for '+name};
   const origin=namedOriginQuestionSubject(query);
@@ -10013,18 +10016,27 @@ function renderAvailabilityNameChoices(){
   if(list.dataset.markup!==markup||list.querySelector('button[disabled]')){if(active)elements.resultCount.focus({preventScroll:true});list.dataset.markup=markup;list.innerHTML=markup;}
   group.hidden=!entries.length;
 }
-// Price questions can refer to a dish or a beverage. Offer a bounded,
-// explicitly typed menu choice only when there is a listed food-name
-// match; never imply a drink-only answer for a cross-domain phrase.
+// The same explicitly typed menu choice handles price, component wording
+// and recorded menu details. Each selected name preserves the requested
+// source; component mentions never establish allergens or preparation.
+function menuItemNameIntent(query){
+  const price=namedPriceQuestionSubject(query);
+  if(price)return {words:price,label:'Choose an exact menu item · food and drink prices stay separate; confirm current price.',question:name=>'How much is '+name+'?'};
+  const mention=namedComponentQuestionIntent(query);
+  if(mention)return {words:mention.dishWords,label:'Choose an exact menu item · recorded wording only; not allergen verification.',eligible:entry=>Boolean(entry.ingredients?.length||getBuildSheet(entry)?.text?.ingredients?.length),question:name=>'Does '+name+' list '+mention.words+'?'};
+  const detail=dishDetailQuestionSubject(query);
+  if(detail){const prefix=/^what comes with /i.test(normalizeText(query))?'What comes with ':'What is in ';return {words:detail,label:'Choose an exact menu item · recorded details only; not allergen verification.',eligible:entry=>Boolean(entry.ingredients?.length),question:name=>prefix+name+'?'};}
+  return null;
+}
 function menuPriceNameChoices(){
   if(!programReferenceChooserAllowed()||state.foodUnavailable)return [];
-  const words=namedPriceQuestionSubject(state.query);
+  const intent=menuItemNameIntent(state.query),words=intent?.words;
   if(!words||words.length<3||words.length>80||dishProgramNames.has(words)||exactListedDishName(words)||exactListedDrinkName(words)||
      state.entries.some(entry=>[entry.family,entry.category].some(value=>normalizeText(value)===words)))return [];
   const hasName=entry=>[entry.name,...(entry.aliases||[])].some(name=>(' '+normalizeText(name)+' ').includes(' '+words+' '));
   const food=state.food.filter(dish=>dish.status==='listed'&&hasName(dish)&&exactListedDishName(normalizeText(dish.name))?.id===dish.id&&!exactListedDrinkName(normalizeText(dish.name)));
   if(!food.length)return [];
-  const drink=state.entries.filter(entry=>!entry.duplicateOf&&entry.menu?.status==='listed'&&hasName(entry)&&exactListedDrinkName(normalizeText(entry.name))?.id===entry.id&&!exactListedDishName(normalizeText(entry.name)));
+  const drink=state.entries.filter(entry=>!entry.duplicateOf&&entry.menu?.status==='listed'&&hasName(entry)&&exactListedDrinkName(normalizeText(entry.name))?.id===entry.id&&!exactListedDishName(normalizeText(entry.name))&&(!intent.eligible||intent.eligible(entry)));
   if(food.length+drink.length>8)return [];
   const sorted=rows=>rows.sort((a,b)=>a.name.localeCompare(b.name));
   return [...sorted(food).map(row=>({kind:'food',id:row.id,name:row.name})),...sorted(filterCatalog(drink,{...state,query:''})).map(row=>({kind:'drink',id:row.id,name:row.name}))];
@@ -10032,6 +10044,7 @@ function menuPriceNameChoices(){
 function menuPriceChoiceLabel(entry){return (entry.kind==='food'?'Food':'Drink')+' · '+entry.name;}
 function renderMenuPriceNameChoices(){
   const group=document.querySelector('#menuPriceNameChoices'),list=document.querySelector('#menuPriceNameChoiceButtons'),entries=menuPriceNameChoices(),active=group.contains(document.activeElement);
+  if(entries.length)document.querySelector('#menuPriceNameChoiceTitle').textContent=menuItemNameIntent(state.query).label;
   const route=routeUrl(location.pathname,state);
   const markup=entries.map(entry=>'<button type="button" class="text-button dish-kids-jump" aria-describedby="menuPriceNameChoiceTitle" data-action="choose-menu-price-name" data-kind="'+entry.kind+'" data-choice-id="'+escapeAttribute(entry.id)+'" data-route="'+escapeAttribute(route)+'">'+escapeHtml(menuPriceChoiceLabel(entry))+'</button>').join('');
   if(list.dataset.markup!==markup||list.querySelector('button[disabled]')){if(active)elements.resultCount.focus({preventScroll:true});list.dataset.markup=markup;list.innerHTML=markup;}

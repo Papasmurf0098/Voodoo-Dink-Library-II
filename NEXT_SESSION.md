@@ -68,6 +68,8 @@ Main 224954e3f5ad80df0694690a17e4d9394438c23b; 2,232 per zone, 417 paths; five s
 ## Verified 1146 (PR297)
 Main 353df16a840f5bcaed8b037f5ef8632f9ebd0640; 2,258/2,258 dual CI/local NY, 424 exact paths. Five partial-name QA scenes 320×568/root32, seven choices center hit, zero issues; exact Weller and Black Magic Back focus. [Exact archive](NEXT_SESSION_HISTORY_through-1146.md).
 
+## Candidate 1156 — same explicit menu chooser for recorded ingredient wording and menu details; domain and requested wording retained.
+
 ## Candidate 1155 — mixed food/drink partial price choices explicitly label domains; no automatic answer, current public filters and Back retained.
 
 ## Candidate 1154 — choice-scope geometry and description coverage; six public comparison/pairing/ambiguity QA scenes.
