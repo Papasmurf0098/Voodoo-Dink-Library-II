@@ -28,6 +28,8 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1076:** 2,031 tests per zone;350 paths. Adjacent source return, rapid close/reload and exact gap navigation verified. [PR284](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/284) · [1076 archive](RELEASE_NOTES_HISTORY_through-1076.md).
 
+**Candidate 1089:** Compare exact ingredient wording in two named drinks, with separate recorded/original lines and explicit source gaps.
+
 **Candidate 1088:** Individual original training field focus survives same-entry reload; closed or stale focus cannot reopen a source.
 
 **Candidate 1087:** Exact verified 1076 archive and active handoff compaction.
