@@ -4,7 +4,7 @@
 
 ## Current release
 
-Verified revision 1066: [PR282](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/282), 2,011 tests per zone, 338 exact paths. Desktop Chrome verified exact source line and reciprocal switches at 320×568 / doubled text; immediate reload limitation tracked, no physical phone/disconnect test.
+Verified revision 1071: [PR283](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/283), 2,020 tests per zone,344 exact paths. Chrome verified exact dish source, natural tasting/build comparisons; narrow tasting landing improvement tracked; no physical phone/disconnect test.
 
 ## Quick guide
 
@@ -12,7 +12,7 @@ Verified revision 1066: [PR282](https://github.com/Papasmurf0098/Voodoo-Dink-Lib
 - **Refine:** family/category, dish, flavor, strength evidence, menu status/section, corpus (all, recorded ingredients, training, primary/independent tasting). Seven dated program/weekday shortcuts accept exact spoken cost questions; no eligibility/service proof. Regular prices keep units, promotions separate.
 - **Profiles:** documented palate/expectation, pairings, strength/caveats; full stages/sources. Direct price and reciprocal recorded/original ingredient jumps (next to a unique exact source match); modal source jumps protect fixed toolbar; original disclosure changes checkpoint before rapid reload. Saved label-check: blank checklist, not stock/proof.
 - **Food:** recorded components, service, regular rates/portions and dated specials. Named component examples lead with wording-only scope, distinguish notes/originals, highlight exact source lines and land on named dish wording; no absence/allergen inference. Kids/sides/ordering/allergen guides: sources only. One/two dishes offer shared/separate pairings and reasons. “Which beers under $8 pair with Frenchmen Fried Oysters?” keeps exact regular placements; clear/restore budget explicitly. Tiny results preview exact names/rates.
-- **Compare:** exact natural difference/compare-to questions; separate tasting and recorded ingredient previews, identity, palate, strength, recipe/price placements, exact original-build comparisons with one-click separate available source when a page is missing. Highlighted outcomes keep qualifiers. Higher/lower ABV/proof lands on source; general comparison keeps overview. Cheaper/more expensive compares same regular placements only; no different units, venue bottle or serving-size claim.
+- **Compare:** exact natural difference/compare-to questions; direct primary palate comparison, compact two-note tasting previews and recorded ingredient and named dish pairing previews (stored selected reference survives missing optional menu), identity, palate, strength, recipe/price placements, exact original-build comparisons with one-click separate available source when a page is missing. Highlighted outcomes keep qualifiers. Higher/lower ABV/proof lands on source; general comparison keeps overview. Cheaper/more expensive compares same regular placements only; no different units, venue bottle or serving-size claim.
 - **Study:** optional ten-card source-specific tasting, builds, ingredients, techniques, styles, food, price/strength. Pause/resume; no streaks/timers or silent checkpoint migration.
 - **Original training:** exact build lines/PDFs with measures, garnish, ice/method; historical/current recipes separate.
 - **Detailed workflows:** [Verified 999 guide and history](README_HISTORY_through-999.md), [research evidence](RESEARCH_AUDIT.md), [release notes](RELEASE_NOTES.md).
@@ -123,3 +123,6 @@ Archive 1041: [README](README_HISTORY_through-1041.md) · [NEXT_SESSION](NEXT_SE
 
 [Archive 1066](README_HISTORY_through-1066.md). [Manifest](audits/docs-archive-through-1066.json).
 [Recovery](NEXT_SESSION_HISTORY_through-1066.md) · [Backlog](BACKLOG_HISTORY_through-1066.md) · [Metrics](METRICS_HISTORY_through-1066.md) · [Release](RELEASE_NOTES_HISTORY_through-1066.md).
+
+[Archive 1071](README_HISTORY_through-1071.md). [Manifest](audits/docs-archive-through-1071.json).
+[Recovery](NEXT_SESSION_HISTORY_through-1071.md) · [Backlog](BACKLOG_HISTORY_through-1071.md) · [Metrics](METRICS_HISTORY_through-1071.md) · [Release](RELEASE_NOTES_HISTORY_through-1071.md).
