@@ -135,3 +135,5 @@ Future archives: run `python scripts/archive-verified-docs.py SOURCE_REV TARGET_
 **1092**: [Guide](README_HISTORY_through-1092.md) · [Handoff](NEXT_SESSION_HISTORY_through-1092.md) · [Backlog](BACKLOG_HISTORY_through-1092.md) · [Metrics](METRICS_HISTORY_through-1092.md) · [Notes](RELEASE_NOTES_HISTORY_through-1092.md) · [Manifest](audits/docs-archive-through-1092.json).
 
 **1102**: [Guide](README_HISTORY_through-1102.md) · [Handoff](NEXT_SESSION_HISTORY_through-1102.md) · [Backlog](BACKLOG_HISTORY_through-1102.md) · [Metrics](METRICS_HISTORY_through-1102.md) · [Notes](RELEASE_NOTES_HISTORY_through-1102.md) · [Manifest](audits/docs-archive-through-1102.json).
+
+**1107**: [Guide](README_HISTORY_through-1107.md) · [Handoff](NEXT_SESSION_HISTORY_through-1107.md) · [Backlog](BACKLOG_HISTORY_through-1107.md) · [Metrics](METRICS_HISTORY_through-1107.md) · [Notes](RELEASE_NOTES_HISTORY_through-1107.md). [Manifest](audits/docs-archive-through-1107.json).

@@ -2,7 +2,7 @@ import { loadCatalog, loadFood } from './data.js';
 import { COCKTAIL_BUILD_SHEETS, getBuildSheet, getRecipeContrast, getSupplementalIngredientNotes, buildSupplementalRecipeReferences, getIngredientTermNotes, getTrainingTechniqueNotes, getTermStudyCards, getProductStudyCards, getConsolidatedProductNote, supplementalTrainingEvidenceLabel } from './build-sheets.js';
 import { getStyleGuides, getStyleStudyCards, exactStyleGuideQuestion, getWhiskeyLabelTerms, STYLE_GUIDES_CHECKED_AT } from './style-guides.js';
 import { pairingGuidance, pairingExamples, splitSharedPairingCautions } from './pairing-guidance.js';
-import { partitionSources, accessStatusLabel, reviewStatusLabel, getIndependentTastingReference, getProductStrengthReference, getAlternateStrengthReference } from './provenance.js';
+import { partitionSources, accessStatusLabel, reviewStatusLabel, getIndependentTastingReference, getProductStrengthReference, getAlternateStrengthReference, getWhiskeyMenuAvailabilityQualifier } from './provenance.js';
 import { FILTER_DEFAULTS, readRoute, routeUrl, profileUrl, comparisonUrl, resolveDishRoute } from './route.js';
 import {
   FAMILY_ORDER,
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1111;
+const APP_REVISION = 1112;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -7709,7 +7709,7 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen,confirmatio
     ['Finish', entry => sensory(entry,entry.tasting?.finish || 'Not documented')],
   ];
   const serviceRows = [
-    ['Evidence and availability', entry => [entry.research?.profileLevel, entry.research?.ambiguityStatus, entry.menu?.status === 'listed' ? (entry.menu.seasonal ? 'Seasonal listing checked ' + (entry.menu.checkedAt || 'unknown date') + '; current availability not confirmed.' : 'Menu listed; actual venue availability not confirmed.') : 'Historical reference; not found on retrieved menu.'].filter(Boolean).join(' — ')],
+    ['Evidence and availability', entry => [entry.research?.profileLevel, entry.research?.ambiguityStatus, comparisonMenuAvailability(entry)].filter(Boolean).join(' — ')],
   ];
   const independentCount=[left,right].filter(getIndependentTastingReference).length;
   const priceMarkup=comparisonMenuPriceMarkup([left,right]);
@@ -8751,6 +8751,17 @@ function syncServiceEvidenceJump(){
     if(back){const service=sources.dataset.strengthOrigin==='service';back.setAttribute('aria-controls',service?'profileServiceStrength':'profileOverview');back.textContent=service?'Back to service strength ↑':'Back to strength ↑';}
   }
 }
+function comparisonMenuAvailability(entry){
+  const qualifier=getWhiskeyMenuAvailabilityQualifier(entry);
+  if(qualifier)return 'Menu lists '+(qualifier.kind==='limited'?'limited availability':'the Pappy’s Stash item while supplies last')+' · checked '+qualifier.checkedAt+'; actual venue availability not confirmed.';
+  return entry.menu?.status==='listed'?(entry.menu.seasonal?'Seasonal listing checked '+(entry.menu.checkedAt||'unknown date')+'; current availability not confirmed.':'Menu listed; actual venue availability not confirmed.'):'Historical reference; not found on retrieved menu.';
+}
+function whiskeyAvailabilityMarkup(entry){
+  const qualifier=getWhiskeyMenuAvailabilityQualifier(entry);
+  if(!qualifier)return '';
+  const phrase=qualifier.kind==='limited'?'The menu lists this as limited availability; check stock before offering.':'Listed in Pappy’s Stash while supplies last; check stock before offering.';
+  return `<small data-menu-availability-qualifier="${escapeAttribute(qualifier.kind)}">${escapeHtml(phrase)} Menu checked ${escapeHtml(qualifier.checkedAt)}. <a class="training-source-link" href="${escapeAttribute(qualifier.sourceUrl)}" target="_blank" rel="noopener noreferrer">Menu source ↗</a></small>`;
+}
 function serviceStrengthMarkup(entry){
   if(!entry.strength?.note)return '';
   const scope=strengthScope(entry.strength),proof=scope==='reference'&&Number.isFinite(entry.strength?.proof)?entry.strength.proof+' proof':'';
@@ -8780,7 +8791,7 @@ function quickReadMarkup(entry) {
         ${summary.notes.length ? `<div class="service-taste"><h3>${escapeHtml(summary.label)}</h3><p>${escapeHtml(summary.text)}</p>${palateLookup?`<button type="button" class="text-button service-palate-search" data-profile-section="profilePalateSearch" aria-controls="profilePalateSearch">Find drinks by a palate note ↓</button>`:''}${additionalTasting?`<button type="button" class="text-button service-tasting-reference" data-profile-section="profileIndependentTasting" aria-controls="profileIndependentTasting">Additional tasting reference ↓</button>`:''}</div>` : ''}
         ${pairingBrief}
         <div class="service-confirm${contrast ? ' service-confirm--contrast' : ''}"><h3>Confirm before describing</h3>${contrast ? recipeContrastMarkup(contrast) : `<p>${escapeHtml(entry.research?.ambiguityStatus || 'Reference only; venue pour not inspected.')}</p>`}
-        <small>${seasonal ? 'Seasonal listing checked ' + escapeHtml(entry.menu.checkedAt || 'unknown date') + '. Confirm current availability.' : entry.menu?.status === 'listed' ? 'Menu listing is not a stock guarantee.' : 'Not found on retrieved menu; not a confirmed discontinuation.'}</small>${recipeVersionMarkup(entry)}${recordedStrengthConflict(entry)?'<small>Check the served package or keg before stating ABV.</small>':''}${labelCheckMarkup(entry)}${hasMaterialServiceEvidence(entry)?'<button type="button" class="text-button service-evidence-jump" data-action="service-evidence-jump" aria-controls="profileSources" aria-expanded="false">See verification details ↓</button>':''}</div>
+        ${whiskeyAvailabilityMarkup(entry)||`<small>${seasonal ? 'Seasonal listing checked ' + escapeHtml(entry.menu.checkedAt || 'unknown date') + '. Confirm current availability.' : entry.menu?.status === 'listed' ? 'Menu listing is not a stock guarantee.' : 'Not found on retrieved menu; not a confirmed discontinuation.'}</small>`}${recipeVersionMarkup(entry)}${recordedStrengthConflict(entry)?'<small>Check the served package or keg before stating ABV.</small>':''}${labelCheckMarkup(entry)}${hasMaterialServiceEvidence(entry)?'<button type="button" class="text-button service-evidence-jump" data-action="service-evidence-jump" aria-controls="profileSources" aria-expanded="false">See verification details ↓</button>':''}</div>
         ${serviceStrengthMarkup(entry)}
       </div>
       ${beverageMenuSectionMarkup(entry)}
@@ -8863,7 +8874,10 @@ function profileBadges(entry) {
 function cardTags(entry) {
   const tags = [];
   if (entry.menu?.status === 'not-found') tags.push('Not on retrieved menu');
-  else tags.push(entry.menu?.seasonal ? 'Seasonal listing' : 'Menu listed');
+  else {
+    const qualifier=getWhiskeyMenuAvailabilityQualifier(entry);
+    tags.push(qualifier?'Menu listed · '+(qualifier.kind==='limited'?'limited':'while supplies last'):entry.menu?.seasonal?'Seasonal listing':'Menu listed');
+  }
   if (entry.research?.confidence === 'Low') tags.push('Confirm expression');
   else if (['Cocktail', 'Mocktail'].includes(entry.family)) tags.push('Recipe reference');
   return tags;

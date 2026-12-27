@@ -1,0 +1,269 @@
+{
+  "checkedAt": "2026-12-27",
+  "sourceUrl": "https://voodoobayou.com/menu/",
+  "locationUrl": "https://voodoobayou.com/palmbeachgardens/",
+  "scope": "Location-linked HTML Whiskey List only. Dagger denotes limited availability; eight bottles in the Pappy’s Stash section are while supplies last. Listing qualification only, not live inventory, release identity, price or promotion eligibility. Unmarked does not establish stock. No qualifier applied to flights or other menu sections. Seven uncertain rows withheld.",
+  "mapped": [
+    {
+      "id": "blantons-single-barrel-voodoo-private-barrel-selection",
+      "name": "Blanton's Single Barrel - Voodoo private barrel selection",
+      "kind": "limited",
+      "section": "Allocated Bourbons",
+      "menuRow": "Blanton’s (Voodoo Barrel)"
+    },
+    {
+      "id": "blantons-gold-edition",
+      "name": "Blanton's Gold Edition",
+      "kind": "limited",
+      "section": "Allocated Bourbons",
+      "menuRow": "Blanton’s Gold"
+    },
+    {
+      "id": "colonel-eh-taylor-jr-barrel-proof",
+      "name": "Colonel E.H. Taylor, Jr. Barrel Proof",
+      "kind": "limited",
+      "section": "Allocated Bourbons",
+      "menuRow": "Colonel E.H. Taylor – Barrel Proof"
+    },
+    {
+      "id": "colonel-eh-taylor-jr-small-batch",
+      "name": "Colonel E.H. Taylor, Jr. Small Batch",
+      "kind": "limited",
+      "section": "Allocated Bourbons",
+      "menuRow": "Colonel E.H. Taylor – Small Batch"
+    },
+    {
+      "id": "colonel-eh-taylor-jr-single-barrel",
+      "name": "Colonel E.H. Taylor, Jr. Single Barrel",
+      "kind": "limited",
+      "section": "Allocated Bourbons",
+      "menuRow": "Colonel E.H. Taylor – Single Barrel"
+    },
+    {
+      "id": "eagle-rare-10-year",
+      "name": "Eagle Rare 10 Year",
+      "kind": "limited",
+      "section": "Allocated Bourbons",
+      "menuRow": "Eagle Rare 10yr"
+    },
+    {
+      "id": "george-t-stagg",
+      "name": "George T. Stagg",
+      "kind": "limited",
+      "section": "Allocated Bourbons",
+      "menuRow": "George T. Stagg"
+    },
+    {
+      "id": "stagg-formerly-stagg-jr",
+      "name": "Stagg (formerly Stagg Jr.)",
+      "kind": "limited",
+      "section": "Allocated Bourbons",
+      "menuRow": "Stagg Jr."
+    },
+    {
+      "id": "straight-edge-bourbon",
+      "name": "Straight Edge Bourbon",
+      "kind": "limited",
+      "section": "Allocated Bourbons",
+      "menuRow": "Straight Edge"
+    },
+    {
+      "id": "wild-turkey-rare-breed",
+      "name": "Wild Turkey Rare Breed",
+      "kind": "limited",
+      "section": "Allocated Bourbons",
+      "menuRow": "Wild Turkey Rare Breed"
+    },
+    {
+      "id": "1792-small-batch",
+      "name": "1792 Small Batch",
+      "kind": "limited",
+      "section": "Kentucky Bourbons",
+      "menuRow": "1792 Bourbon – Small Batch"
+    },
+    {
+      "id": "bookers-bourbon",
+      "name": "Booker's Bourbon",
+      "kind": "limited",
+      "section": "Kentucky Bourbons",
+      "menuRow": "Booker’s"
+    },
+    {
+      "id": "old-fitzgerald-bottled-in-bond-19-year",
+      "name": "Old Fitzgerald Bottled-in-Bond 19 Year",
+      "kind": "limited",
+      "section": "Kentucky Bourbons",
+      "menuRow": "Old Fitzgerald 19yr"
+    },
+    {
+      "id": "auchentoshan-12-year",
+      "name": "Auchentoshan 12 Year",
+      "kind": "limited",
+      "section": "Canadian, Irish & Scotch Whiskey",
+      "menuRow": "Auchentoshan 12yr"
+    },
+    {
+      "id": "auchentoshan-18-year",
+      "name": "Auchentoshan 18 Year",
+      "kind": "limited",
+      "section": "Canadian, Irish & Scotch Whiskey",
+      "menuRow": "Auchentoshan 18yr"
+    },
+    {
+      "id": "proper-no-twelve",
+      "name": "Proper No. Twelve",
+      "kind": "limited",
+      "section": "Canadian, Irish & Scotch Whiskey",
+      "menuRow": "Proper 12"
+    },
+    {
+      "id": "elijah-craig-straight-rye",
+      "name": "Elijah Craig Straight Rye",
+      "kind": "limited",
+      "section": "Rye Whiskey",
+      "menuRow": "Elijah Craig Rye"
+    },
+    {
+      "id": "sazerac-18-year-rye",
+      "name": "Sazerac 18 Year Rye",
+      "kind": "limited",
+      "section": "Rye Whiskey",
+      "menuRow": "Sazerac 18 yr"
+    },
+    {
+      "id": "very-olde-st-nick-summer-rye",
+      "name": "Very Olde St. Nick Summer Rye",
+      "kind": "limited",
+      "section": "Rye Whiskey",
+      "menuRow": "Very Old St. Nick – Summer Rye"
+    },
+    {
+      "id": "very-olde-st-nick-8-year-rye",
+      "name": "Very Olde St. Nick 8 Year Rye",
+      "kind": "limited",
+      "section": "Rye Whiskey",
+      "menuRow": "Very Old St. Nick 8YR"
+    },
+    {
+      "id": "hakushu-12-year",
+      "name": "Hakushu 12 Year",
+      "kind": "limited",
+      "section": "Japanese Whiskey",
+      "menuRow": "Hakushu 12yr"
+    },
+    {
+      "id": "hibiki-17-year",
+      "name": "Hibiki 17 Year",
+      "kind": "limited",
+      "section": "Japanese Whiskey",
+      "menuRow": "Hibiki 17yr"
+    },
+    {
+      "id": "hibiki-21-year",
+      "name": "Hibiki 21 Year",
+      "kind": "limited",
+      "section": "Japanese Whiskey",
+      "menuRow": "Hibiki 21yr"
+    },
+    {
+      "id": "ichiros-malt-grain-world-blended-whisky",
+      "name": "Ichiro's Malt & Grain World Blended Whisky",
+      "kind": "limited",
+      "section": "Japanese Whiskey",
+      "menuRow": "Ichiro’s Malt & Grain"
+    },
+    {
+      "id": "nikka-taketsuru-pure-malt",
+      "name": "Nikka Taketsuru Pure Malt",
+      "kind": "limited",
+      "section": "Japanese Whiskey",
+      "menuRow": "Nikka – Taketsuru Pure Malt"
+    },
+    {
+      "id": "wl-weller-special-reserve",
+      "name": "W.L. Weller Special Reserve",
+      "kind": "supplies-last",
+      "section": "Pappy’s Stash",
+      "menuRow": "Weller Special Reserve"
+    },
+    {
+      "id": "wl-weller-antique-107",
+      "name": "W.L. Weller Antique 107",
+      "kind": "supplies-last",
+      "section": "Pappy’s Stash",
+      "menuRow": "Weller Antique 107"
+    },
+    {
+      "id": "old-rip-van-winkle-10-year",
+      "name": "Old Rip Van Winkle 10 Year",
+      "kind": "supplies-last",
+      "section": "Pappy’s Stash",
+      "menuRow": "Old Rip Van Winkle 10yr"
+    },
+    {
+      "id": "van-winkle-special-reserve-12-year-lot-b",
+      "name": "Van Winkle Special Reserve 12 Year Lot B",
+      "kind": "supplies-last",
+      "section": "Pappy’s Stash",
+      "menuRow": "Van Winkle 12yr – Lot B"
+    },
+    {
+      "id": "van-winkle-family-reserve-rye-13-year",
+      "name": "Van Winkle Family Reserve Rye 13 Year",
+      "kind": "supplies-last",
+      "section": "Pappy’s Stash",
+      "menuRow": "Van Winkle 13yr – Rye"
+    },
+    {
+      "id": "pappy-van-winkle-family-reserve-15-year",
+      "name": "Pappy Van Winkle Family Reserve 15 Year",
+      "kind": "supplies-last",
+      "section": "Pappy’s Stash",
+      "menuRow": "Pappy Van Winkle 15yr"
+    },
+    {
+      "id": "pappy-van-winkle-family-reserve-20-year",
+      "name": "Pappy Van Winkle Family Reserve 20 Year",
+      "kind": "supplies-last",
+      "section": "Pappy’s Stash",
+      "menuRow": "Pappy Van Winkle 20yr"
+    },
+    {
+      "id": "pappy-van-winkle-family-reserve-23-year",
+      "name": "Pappy Van Winkle Family Reserve 23 Year",
+      "kind": "supplies-last",
+      "section": "Pappy’s Stash",
+      "menuRow": "Pappy Van Winkle 23yr"
+    }
+  ],
+  "withheld": [
+    {
+      "menuRow": "Willow Jane 10YR",
+      "reason": "Printed spelling differs from the catalog brand; no transfer without exact clarification."
+    },
+    {
+      "menuRow": "Heaven Hill 20yr",
+      "reason": "Menu gives age and brand only; catalog references a specific corn whiskey release."
+    },
+    {
+      "menuRow": "Buffalo Trace Rye",
+      "reason": "Unresolved generic venue identity; retain the label-check caveat only."
+    },
+    {
+      "menuRow": "Buffalo Trace Straight Rye",
+      "reason": "Exact release is unconfirmed; do not transfer the dagger to a particular expression."
+    },
+    {
+      "menuRow": "Sazerac 6 yr",
+      "reason": "Catalog display is Sazerac Rye and its exact age statement remains unconfirmed."
+    },
+    {
+      "menuRow": "Very old St. Nick",
+      "reason": "Generic brand-level menu shorthand; no specific bottle identity."
+    },
+    {
+      "menuRow": "Suntory Toki Harmony",
+      "reason": "Conflated or unconfirmed menu shorthand, distinct from standard Toki and Hibiki products."
+    }
+  ]
+}

@@ -40,6 +40,8 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1107:** 2,110 tests per zone,386 exact public paths; all named inspection reloads and rapid original field fix verified in Chrome. [PR290](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/290).
 
+**Candidate 1112:** Existing service and comparison evidence now distinguishes 25 dated limited-menu listings and eight section-qualified Pappy’s Stash bottles from unmarked products; no in-stock inference. Seven uncertain rows remain unassigned.
+
 **Candidate 1111:** Named ABV or proof study uses only two explicitly supported product-reference values for the requested unit, never a venue pour.
 
 **Candidate 1110:** Named practice avoids redundant ordinary catalog traversal during eligibility, inspection and recovery.
@@ -48,15 +50,7 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Candidate 1108:** Practice two exact published prices for one shared regular menu placement, with printed unit qualification and direct source inspection.
 
-**Candidate 1107:** Exact verified1102 archive and a current, concise guide.
-
-**Candidate 1106:** Exact named two-drink dish comparisons support reviewed pairing recall and direct inspection of the requested dish; broader pairing rounds remain separate.
-
-**Candidate 1105:** An explicitly opened separate original ingredient field is saved immediately, retaining exact marks after rapid reload.
-
-**Candidate 1104:** Named tasting and original field inspections restore the exact revealed practice card after same-tab reload rather than requiring a separate Resume tap.
-
-**Candidate 1103:** Revealed named tasting cards inspect the requested stage first while preserving all recorded notes.
+**Published candidates 1103–1107:** [exact release record](RELEASE_NOTES_HISTORY_through-1107.md).
 
 **Published candidates 1093–1102:** [exact release record](RELEASE_NOTES_HISTORY_through-1102.md).
 
