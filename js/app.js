@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1079;
+const APP_REVISION = 1080;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -7101,6 +7101,15 @@ function comparisonPairingListMarkup(entry,side,get){
   if(names.length<PROFILE_PAIRING_NAV_MIN)return `<p>${speaker}${escapeHtml(get(entry))}</p>`;
   return `<div class="compare-pairing-list"><p>${speaker}${names.length} recorded dishes · ${escapeHtml(names.slice(0,3).join(' · '))}</p><details data-compare-pair-list="${side}"><summary aria-label="Show all ${names.length} recorded dishes for ${escapeAttribute(entry.name)}">Show all ${names.length} recorded dishes</summary><ul>${names.map(name=>`<li>${escapeHtml(name)}</li>`).join('')}</ul></details></div>`;
 }
+function directPrimaryTastingMarkup(entries,get,contexts){
+  // Put the actual first source row at the direct landing, not the names
+  // and introductory buttons above it. Reference and expectation labels
+  // travel with each cell, including conditional and unresolved wording.
+  return `<div class="compare-row" id="comparePrimaryTasting"><h4 id="compareTastingStart" tabindex="-1">Primary tasting references</h4>
+    <p class="comparison-hint">Palate · Reference notes or expectations, not venue taste or ranking.</p>
+    <div class="compare-columns">${entries.map(entry=>`<div><p><strong>${escapeHtml(entry.name)}</strong></p>${tastingEvidenceScopeMarkup(contexts.get(entry.id))}<p>${escapeHtml(get(entry))}</p></div>`).join('')}</div>
+  </div>`;
+}
 function comparisonRowMarkup([label,get,id,dishId],entries) {
   const pairing=id==='comparePairingRow';
   const service=pairing&&dishId?pairingMenuServiceText(dishId):'';
@@ -7414,10 +7423,9 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen,confirmatio
     ${priceMarkup?'<button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-price" aria-controls="compareMenuPriceReference">Jump to menu prices ↓</button>':''}
     ${independentCount?`<button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-tasting" aria-controls="compareIndependentTasting">Jump to additional tasting (${independentCount} reference${independentCount===1?'':'s'}) ↓</button>`:''}
     ${trainingMarkup||ingredientMarkup?`<button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-recipe" aria-controls="${trainingMarkup?'compareTraining':'compareIngredientRow'}">Jump to ${trainingMarkup?'original training builds':'recorded ingredients'} ↓</button>`:''}
-    ${directTasting?'<h4 id="compareTastingStart" tabindex="-1">Primary tasting references</h4><p class="comparison-hint">Separate documented references or labeled expectations, not verified venue taste or a ranking.</p>':''}
     <div class="compare-columns compare-name-row"><div><strong>${escapeHtml(left.name)}</strong>${tastingEvidenceScopeMarkup(contexts.get(left.id))}</div><div><strong>${escapeHtml(right.name)}</strong>${tastingEvidenceScopeMarkup(contexts.get(right.id))}<button type="button" class="text-button compare-open-profile" data-action="compare-open-profile" data-profile-id="${escapeAttribute(right.id)}" aria-label="Open ${escapeAttribute(right.name)} profile">Open profile ↗</button></div></div>
     ${comparisonSharedPalateMarkup([left,right],contexts)}
-    ${tastingRows.map(row=>comparisonRowMarkup(row,[left,right])).join('')}
+    ${tastingRows.map((row,index)=>directTasting&&index===0?directPrimaryTastingMarkup([left,right],row[1],contexts):comparisonRowMarkup(row,[left,right])).join('')}
     ${comparisonStrengthMarkup([left,right],strength)}
     ${comparisonConfirmationMarkup([left,right])}
     ${priceMarkup}

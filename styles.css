@@ -1002,6 +1002,8 @@ body { background-color: var(--obsidian); }
 .tasting-evidence-scope strong { color: var(--ink); font-weight: 600; }
 .compare-name-row > div { min-width: 0; overflow-wrap: anywhere; }
 .compare-name-row .tasting-evidence-scope { font-size: .8125rem; margin: 4px 0 0; }
+#comparePrimaryTasting .tasting-evidence-scope { margin: 0 0 4px; font-size: .8125rem; }
+#comparePrimaryTasting .compare-columns > div { min-width: 0; overflow-wrap: anywhere; }
 
 #compareIngredientRow > .comparison-hint { color: var(--muted); font-size: .8125rem; margin: 0 0 8px; }
 #compareIngredientRow .compare-columns > div { min-width: 0; overflow-wrap: anywhere; }
