@@ -61,6 +61,20 @@ export const WINE_SPECIAL_CHECKED_AT='2026-12-26';
 const MONDAY_WINE_IDS=new Set(['beeker','meiomi','sterling-vintners','boneshaker','thomas-schmitt','fleurs-de-prairie','proverb','wither-hills','barone-fini','opera-prima','moet-chandon']);
 export const DAILY_BEVERAGE_SPECIAL_CHECKED_AT='2026-12-25';
 const DAILY_BEVERAGE_RATE_CHECKED_AT='2026-12-26';
+// Independent published group wording. These rows are never exact
+// product prices or menu-section membership; a named product must retain its
+// own separately audited identity and price evidence.
+const dailyGroupRate=(label,rate,scope)=>Object.freeze({label,rate,scope,checkedAt:'2026-12-27',sourceUrl:'https://voodoobayou.com/menu/'});
+export const DAILY_DRINK_GROUP_RATES=Object.freeze({
+  bourbons:dailyGroupRate('All bourbons','Half off','Bourbon Bash Mondays; dine-in only. Confirm bottle eligibility.'),
+  oldFashioneds:dailyGroupRate('Voodoo Old Fashioneds','$6','Bourbon Bash Mondays; dine-in only. Exact expression not specified.'),
+  hurricanes:dailyGroupRate('Hurricanes','$6','Fat Tuesdays; dine-in only. Frozen version not specified.'),
+});
+const FEATURED_GROUP_RATE=Object.freeze({
+  label:'Featured spirits',rate:HAPPY_HOUR_RATE_REFERENCE.rows[0][1],
+  checkedAt:HAPPY_HOUR_RATE_REFERENCE.checkedAt,sourceUrl:HAPPY_HOUR_RATE_REFERENCE.sourceUrl,
+  scope:'Happy Hour bar only; mixers listed; exact expressions not specified.'
+});
 export const BOURBON_BASH_GROUP_NOTE='Bourbon Bash Mondays: dine-in listing names all bourbons as a group; confirm bottle eligibility.';
 export const BEVERAGE_MENU_SECTIONS=Object.freeze({...COCKTAIL_MENU_SECTIONS,'monday-wines':'Monday wine special','bourbon-bash-monday':'Bourbon Bash Monday · named cocktail'});
 export const BEVERAGE_SERVICE_WINDOWS=Object.freeze({...COCKTAIL_SERVICE_WINDOWS,
@@ -187,9 +201,9 @@ export function beverageMenuPriceNeedsRecheck(entry,scope=''){
 
 // Program wording is an independently sourced service reference, NOT an
 // exact membership. Do not rank these ambiguous versions as special results.
-const programContext=(label,detail,checkedAt=DAILY_BEVERAGE_SPECIAL_CHECKED_AT)=>Object.freeze({label,detail,checkedAt,sourceUrl:'https://voodoobayou.com/menu/'});
-const oldFashionedContext=programContext('Bourbon Bash Mondays · wording only','The dine-in program lists Voodoo Old Fashioneds but does not identify the exact expression. The classic, smoked and private-barrel versions remain separate; confirm the actual offered version.');
-const hurricaneContext=programContext('Fat Tuesdays · wording only','The dine-in program lists Hurricanes but does not specify the frozen version. Frozen Hurricane is separately named in the frozen and Happy Hour sections; confirm the actual offered version.');
+const programContext=(label,detail,checkedAt=DAILY_BEVERAGE_SPECIAL_CHECKED_AT,groupRate=null)=>Object.freeze({label,detail,checkedAt,sourceUrl:'https://voodoobayou.com/menu/',...(groupRate?{groupRate}:{})});
+const oldFashionedContext=programContext('Bourbon Bash Mondays · wording only','The dine-in program lists Voodoo Old Fashioneds but does not identify the exact expression. The classic, smoked and private-barrel versions remain separate; confirm the actual offered version.',DAILY_BEVERAGE_SPECIAL_CHECKED_AT,DAILY_DRINK_GROUP_RATES.oldFashioneds);
+const hurricaneContext=programContext('Fat Tuesdays · wording only','The dine-in program lists Hurricanes but does not specify the frozen version. Frozen Hurricane is separately named in the frozen and Happy Hour sections; confirm the actual offered version.',DAILY_BEVERAGE_SPECIAL_CHECKED_AT,DAILY_DRINK_GROUP_RATES.hurricanes);
 const BEVERAGE_PROGRAM_CONTEXT=Object.freeze({
   'voodoo-smoked-old-fashioned':oldFashionedContext,
   'house-old-fashioned':oldFashionedContext,
@@ -201,7 +215,7 @@ const BEVERAGE_PROGRAM_CONTEXT=Object.freeze({
 // context only; no filter membership or measured strength is inferred.
 export const FEATURED_SPIRIT_BRANDS_CHECKED_AT='2026-12-25';
 const FEATURED_BRANDS_GROUP='The Happy Hour bar only listing names Old Forester, Svedka Vodka, Planteray Rum and Corazon Tequila, with mixers listed. The menu does not identify an exact expression or strength. Confirm the served bottle.';
-const featuredBrandContext=detail=>programContext('Happy Hour featured spirits · brand wording only',FEATURED_BRANDS_GROUP+' '+detail,FEATURED_SPIRIT_BRANDS_CHECKED_AT);
+const featuredBrandContext=detail=>programContext('Happy Hour featured spirits · brand wording only',FEATURED_BRANDS_GROUP+' '+detail,FEATURED_SPIRIT_BRANDS_CHECKED_AT,FEATURED_GROUP_RATE);
 const planterayContext=featuredBrandContext('Planteray Rum is named generically; 3 Stars, Original Dark and pineapple expressions are separate references, not confirmed featured pours.');
 const FEATURED_SPIRIT_CONTEXT=Object.freeze({
   'old-forester-house-bourbon':featuredBrandContext('Old Forester is a brand line, not confirmation of the house bourbon release or proof.'),

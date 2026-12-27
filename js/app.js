@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 902;
+const APP_REVISION = 903;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -7432,7 +7432,7 @@ function beverageMenuSectionMarkup(entry) {
       const rate=getPublishedCocktailProgramRate(entry,id);
       return `<p class="service-scope">${escapeHtml(BEVERAGE_SERVICE_WINDOWS[id])} Checked ${beverageMenuSectionServiceCheckedAt(id)}; confirm current service.${rate?` <span class="profile-program-rate">${escapeHtml(rate.rate)} · Published price listed under ${escapeHtml(rate.heading)} (checked ${escapeHtml(rate.checkedAt)}); confirm current price and eligibility.</span>`:''}</p>`;
     }).join('')}
-    ${context.map(note=>`<p class="service-scope"><strong>${escapeHtml(note.label)}:</strong> ${escapeHtml(note.detail)} Checked ${escapeHtml(note.checkedAt)}.</p>`).join('')}
+    ${context.map(note=>`<p class="service-scope"><strong>${escapeHtml(note.label)}:</strong> ${escapeHtml(note.detail)} Checked ${escapeHtml(note.checkedAt)}.${note.groupRate?` <span class="profile-group-rate">Published group listing: <strong>${escapeHtml(note.groupRate.label)} · ${escapeHtml(note.groupRate.rate)}</strong>. ${escapeHtml(note.groupRate.scope)} Not a price for this exact expression (checked ${escapeHtml(note.groupRate.checkedAt)}); confirm current service and eligibility.</span>`:''}</p>`).join('')}
     <div class="menu-section-evidence"><p class="service-scope">Checked ${dates.map(escapeHtml).join(' · ')}; not confirmation of stock or current service.</p>
       <a class="training-source-link" href="https://voodoobayou.com/menu/" target="_blank" rel="noopener noreferrer" aria-label="Venue menu section reference (opens in new tab)">Venue menu ↗</a>
     </div>
