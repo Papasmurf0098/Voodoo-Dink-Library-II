@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1203;
+const APP_REVISION = 1204;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -5387,6 +5387,7 @@ function hasExactTablePairing(entry,primary,secondary){
 function sharedMenuNonalcoholic(primary,secondary){
   return state.entries.filter(entry=>hasExactTablePairing(entry,primary,secondary)&&entry.menu?.status==='listed'&&strengthScope(entry.strength)==='menu-nonalcoholic');
 }
+let renderedSeparateOptionsMarkup='';
 function clearSeparateTableOptions(){
   const detail=document.querySelector('#tablePairingSeparateNonalcoholic'),content=document.querySelector('#tableSeparateOptions');
   if(detail.contains(document.activeElement)){
@@ -5397,6 +5398,7 @@ function clearSeparateTableOptions(){
   const field=document.querySelector('#tableSeparateSearch'),search=document.querySelector('#tableSeparateSearchControls'),clear=search.querySelector('button');
   search.hidden=true;field.disabled=true;field.value='';clear.hidden=true;clear.disabled=true;
   document.querySelector('#tableSeparateSearchCount').textContent='';
+  renderedSeparateOptionsMarkup='';
   if(content.innerHTML)content.replaceChildren();
 }
 function exactMenuNonalcoholicScope(){
@@ -5521,14 +5523,15 @@ function renderSeparateTableOptions(primary,second,hasShared){
   if(tablePairing?.separatePreview&&tablePairing.separatePreview.key!==previewKey)delete tablePairing.separatePreview;
   if(tablePairing?.separateSearch&&tablePairing.separateSearch.key!==key)delete tablePairing.separateSearch;
   if(detail.dataset.pair!==key){detail.open=false;detail.dataset.pair=key;}
-  const openedReasons=detail.dataset.previewKey===previewKey
+  const samePreview=detail.dataset.previewKey===previewKey;
+  const openedReasons=samePreview
     ?new Set([...content.querySelectorAll('details.table-separate-reason[open]')].map(node=>node.dataset.reasonKey)):new Set();
   detail.dataset.previewKey=previewKey;
   const reasonMarkup=(entry,pair,dish)=>{
     const reason='<p>'+escapeHtml(pair.reason||'No specific pairing reason documented.')+'</p>';
     if(selection.legacy||state.density!=='compact')return reason;
     const reasonKey=JSON.stringify([dish.id,entry.id]);
-    return '<details class="table-separate-reason" data-reason-key="'+escapeAttribute(reasonKey)+'"'+(openedReasons.has(reasonKey)?' open':'')+'><summary aria-label="'+escapeAttribute('Why this dish? · '+entry.name+' · '+dish.name)+'">Why this dish?</summary>'+reason+'</details>';
+    return '<details class="table-separate-reason" data-reason-key="'+escapeAttribute(reasonKey)+'"'+'><summary aria-label="'+escapeAttribute('Why this dish? · '+entry.name+' · '+dish.name)+'">Why this dish?</summary>'+reason+'</details>';
   };
   const summary=detail.querySelector('summary'),label='Separate '+selection.label+' options ('+groups.map(rows=>rows.length).join(' + ')+')';
   if(summary.textContent!==label)summary.textContent=label;
@@ -5553,7 +5556,20 @@ function renderSeparateTableOptions(primary,second,hasShared){
   const jumpEnabled=!selection.legacy&&shown[0].length>=SEPARATE_TABLE_JUMP_THRESHOLD;
   const groupNav=(forward)=>jumpEnabled?'<button type="button" id="'+(forward?'tableSeparateSecondJump':'tableSeparateFirstReturn')+'" class="text-button table-separate-navigation" data-action="'+(forward?'table-separate-second-jump':'table-separate-first-return')+'" data-scope-key="'+escapeAttribute(previewKey)+'" aria-controls="tableSeparateDish'+(forward?'1':'0')+'">'+escapeHtml((forward?'Jump to ':'Back to ')+dishes[forward?1:0].name+(forward?' ↓':' ↑'))+'</button>':'';
   const markup=groupNav(true)+dishes.map((dish,index)=>`<section data-separate-dish="${escapeAttribute(dish.id)}" aria-labelledby="tableSeparateDish${index}"><h3 id="tableSeparateDish${index}" tabindex="-1">${escapeHtml(dish.name)} (${query?filtered[index].length+' of '+groups[index].length+' matching':groups[index].length})</h3>${index===1?groupNav(false):''}${shown[index].length<filtered[index].length?'<p>First '+shown[index].length+' alphabetically; not a ranking.</p>':''}${!groups[index].length?'<p>No reviewed menu-listed suggestion in this selection.</p>':!filtered[index].length?'<p>No separate option matches this name search.</p>':''}<ul>${shown[index].map(({entry,pair})=>`<li data-separate-drink="${escapeAttribute(entry.id)}"><button type="button" class="text-button table-separate-open" data-drink-id="${escapeAttribute(entry.id)}" data-separate-dish="${escapeAttribute(dish.id)}" data-table-primary="${escapeAttribute(primary.id)}" data-table-secondary="${escapeAttribute(second.id)}" aria-label="Open ${escapeAttribute(entry.name)} for ${escapeAttribute(dish.name)}"><strong>${escapeHtml(entry.name)}</strong> ↗</button>${priceMarkup(entry)}${selection.legacy?'':separateTablePalateMarkup(entry)}${reasonMarkup(entry,pair,dish)}${separateTableGuidance(entry,pair,selection).map(note=>`<small>${escapeHtml(note)}</small>`).join('')}</li>`).join('')}</ul>${moreMarkup(dish,index)}</section>`).join('');
-  if(content.innerHTML!==markup)content.innerHTML=markup;
+  // Compare canonical markup instead of serialized browser HTML. Native
+  // disclosure state is restored only for the exact current preview.
+  if(!samePreview||renderedSeparateOptionsMarkup!==markup){
+    const focused=document.activeElement,hadFocus=content.contains(focused),oldRow=hadFocus?focused.closest('[data-separate-drink]'):null;
+    const oldDish=oldRow?.closest('section[data-separate-dish]')?.dataset.separateDish;
+    const oldId=oldRow?.dataset.separateDrink,wasReason=Boolean(focused?.closest('.table-separate-reason'));
+    renderedSeparateOptionsMarkup=markup;content.innerHTML=markup;
+    for(const node of content.querySelectorAll('details.table-separate-reason'))node.open=openedReasons.has(node.dataset.reasonKey);
+    if(hadFocus){
+      const row=samePreview&&[...content.querySelectorAll('li[data-separate-drink]')].find(node=>node.dataset.separateDrink===oldId&&node.closest('section[data-separate-dish]')?.dataset.separateDish===oldDish);
+      const target=row?(wasReason?row.querySelector('details summary')||row.querySelector('button'):row.querySelector('button')):summary;
+      target?.focus({preventScroll:true});
+    }
+  }
   detail.hidden=false;
 }
 function exactSharedSelection(current,target){
