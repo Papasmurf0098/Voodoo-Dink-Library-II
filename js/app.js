@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1152;
+const APP_REVISION = 1153;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -1229,7 +1229,7 @@ function bindEvents() {
       scheduleCollectionReturnFocus(availabilityFocus.route,()=>{
         if(!availabilityNameChoices().some(entry=>entry.id===availabilityFocus.drink))return;
         const button=[...document.querySelectorAll('#availabilityNameChoices:not([hidden]) button:not([disabled])')].find(node=>node.dataset.drink===availabilityFocus.drink&&node.dataset.route===availabilityFocus.route);
-        if(button){button.focus({preventScroll:true});button.scrollIntoView?.({block:'start',behavior:'instant'});}
+        if(button)focusAvailabilityNameChoice(button);
       });
     }
     if(tastingBack?.originRoute===location.pathname+location.search&&!state.selectedId){
@@ -3255,13 +3255,23 @@ function focusRecoveredDrinkQuestion(){
   const answer=document.querySelector('#drinkQuestionJump');
   if(!answer.hidden&&!answer.disabled){answer.focus({preventScroll:true});answer.scrollIntoView?.({block:'start',behavior:'instant'});}else focusSearchResults();
 }
+// Keep scope and the explicit name together when both fit. On short
+// viewports or a later choice, the selected button takes priority; its
+// accessible description still gives the same visible scope.
+function focusAvailabilityNameChoice(button){
+  const group=button?.closest('#availabilityNameChoices');if(!group||group.hidden||button.disabled)return;
+  button.focus({preventScroll:true});
+  const viewport=Math.min(window.innerHeight,window.visualViewport?.height||window.innerHeight),span=button.getBoundingClientRect().bottom-group.getBoundingClientRect().top;
+  const target=span>0&&span<=viewport-24?group:button;
+  target.scrollIntoView?.({block:'start',behavior:'instant'});
+}
 function focusSubmittedSearch(){
   if(focusNamedStudyAction())return;
   const chart=document.querySelector('#dailyDrinkReference'),jump=document.querySelector('#menuSectionQueryJump'),food=document.querySelector('#foodProgramQueryJump'),day=document.querySelector('#venueDayQueryJump'),pair=document.querySelector('#pairingQuestionJump'),recipe=document.querySelector('#drinkQuestionJump'),recovery=document.querySelector('#drinkQuestionFilterRecovery'),multi=document.querySelector('#drinkQuestionMultiRecovery'),style=document.querySelector('#styleQuestionJump'),ingredient=document.querySelector('#ingredientQuestionJump'),tasting=document.querySelector('#tastingQuestionJump');
   if(renderedCardIds?.length===0){
     const availabilityChoice=document.querySelector('#availabilityNameChoices:not([hidden]) button:not([disabled])');
     const target=!chart.hidden?document.querySelector('#dailyDrinkReferenceTitle'):!day.hidden&&!day.disabled?day:!jump.hidden&&!jump.disabled?jump:!recipe.hidden&&!recipe.disabled?recipe:!pair.hidden&&!pair.disabled?pair:!food.hidden&&!food.disabled?food:!recovery.hidden&&!recovery.disabled?recovery:!multi.hidden&&!multi.disabled?multi:!style.hidden&&!style.disabled?style:!ingredient.hidden&&!ingredient.disabled?ingredient:!tasting.hidden&&!tasting.disabled?tasting:availabilityChoice;
-    if(target){target.focus({preventScroll:true});target.scrollIntoView?.({block:'start',behavior:'instant'});return;}
+    if(target){if(target===availabilityChoice)focusAvailabilityNameChoice(target);else{target.focus({preventScroll:true});target.scrollIntoView?.({block:'start',behavior:'instant'});}return;}
   }
   focusSearchResults();
 }
@@ -9981,7 +9991,7 @@ function renderAvailabilityNameChoices(){
   const active=group.contains(document.activeElement);
   if(entries.length)document.querySelector('#availabilityNameChoiceTitle').textContent='Choose an exact catalog name · '+namedDrinkChoiceIntent(state.query).label;
   const route=routeUrl(location.pathname,state);
-  const markup=entries.map(entry=>'<button type="button" class="text-button dish-kids-jump" data-action="choose-availability-name" data-drink="'+escapeAttribute(entry.id)+'" data-route="'+escapeAttribute(route)+'">'+escapeHtml(entry.name)+'</button>').join('');
+  const markup=entries.map(entry=>'<button type="button" class="text-button dish-kids-jump" aria-describedby="availabilityNameChoiceTitle" data-action="choose-availability-name" data-drink="'+escapeAttribute(entry.id)+'" data-route="'+escapeAttribute(route)+'">'+escapeHtml(entry.name)+'</button>').join('');
   if(list.dataset.markup!==markup||list.querySelector('button[disabled]')){if(active)elements.resultCount.focus({preventScroll:true});list.dataset.markup=markup;list.innerHTML=markup;}
   group.hidden=!entries.length;
 }
@@ -11107,7 +11117,7 @@ async function completeFoodLoad(task,{initial=false,queryRetryRoute=''}={}) {
       if(!jump.hidden&&!jump.disabled)jump.focus({preventScroll:true});else if(!pair.hidden&&!pair.disabled)pair.focus({preventScroll:true});else if(!drink.hidden&&!drink.disabled)drink.focus({preventScroll:true});
       else {
         const choice=document.querySelector('#availabilityNameChoices:not([hidden]) button:not([disabled])');
-        if(choice){choice.focus({preventScroll:true});choice.scrollIntoView?.({block:'start',behavior:'instant'});}
+        if(choice)focusAvailabilityNameChoice(choice);
       }
     }
     if (!initial && !undoAction) showToast('Food menu restored');
