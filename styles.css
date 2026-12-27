@@ -646,7 +646,7 @@ body { background-color: var(--obsidian); }
 .service-brief { margin: 18px 0 0; padding: clamp(12px,2vw,20px); min-width: 0; }
 .service-brief-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 12px; }
 .service-brief-heading h2 { font: 600 1.35rem var(--serif); color: var(--gold); margin: 0; }
-.service-menu-status { font-size: .8rem; color: var(--green); padding: 4px 9px; border: 1px solid var(--line); border-radius: 99px; }
+.service-menu-status { min-width: 0; max-width: 100%; overflow-wrap: anywhere; font-size: .8rem; color: var(--green); padding: 4px 9px; border: 1px solid var(--line); border-radius: 99px; }
 .service-scope, .program-reference-window, .study-recovery-note, .label-checklist-scope { font-size: .85rem; color: var(--muted); margin: 6px 0 10px; overflow-wrap: anywhere; }
 .service-brief-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px 18px; }
 .service-brief-grid > div { border-top: 1px solid var(--line); padding-top: 9px; min-width: 0; overflow-wrap: anywhere; }

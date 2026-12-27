@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1120;
+const APP_REVISION = 1121;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -3508,7 +3508,7 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
   priceNote.hidden=!exactPrice||Boolean(studyRound);
   const availabilityNote=document.querySelector('#drinkAvailabilityLookupScope');
   const availabilitySource=exactAvailability?getWhiskeyMenuAvailabilityQualifier(results[0]||state.entries.find(entry=>{const row=getWhiskeyMenuAvailabilityQualifier(entry);return row&&(exactAvailability==='all'||row.kind===exactAvailability); })):null;
-  const availabilityMarkup=exactAvailability?`${results.length} ${results.length===1?'profile':'profiles'} with ${exactAvailability==='limited'?'dated limited availability markers':exactAvailability==='supplies-last'?'dated while-supplies-last section wording':'dated limited or while-supplies-last menu wording'} in this selection. Menu evidence, not current stock; missing markers do not establish availability.${availabilitySource?` Checked ${escapeHtml(availabilitySource.checkedAt)}. <a href="${escapeAttribute(availabilitySource.sourceUrl)}" target="_blank" rel="noopener noreferrer">Menu source ↗</a>`:''}`:'';
+  const availabilityMarkup=exactAvailability?`${results.length} ${results.length===1?'profile':'profiles'} with ${exactAvailability==='limited'?'dated limited availability markers':exactAvailability==='supplies-last'?'dated while-supplies-last section wording':'dated limited or while-supplies-last menu wording'} in this selection. Menu evidence, not current stock; missing markers do not establish availability.${availabilitySource?` Checked ${escapeHtml(availabilitySource.checkedAt)}.${availabilitySourceLink(availabilitySource.sourceUrl,availabilitySource.checkedAt,'menu availability roster')}`:''}`:'';
   if(availabilityNote.innerHTML!==availabilityMarkup){if(availabilityNote.contains(document.activeElement))elements.resultCount.focus({preventScroll:true});availabilityNote.innerHTML=availabilityMarkup;}
   availabilityNote.hidden=!exactAvailability||Boolean(studyRound)||Boolean(searchTimer)||searchComposing;
   const regularPriceScan=renderRegularPriceScan(results,visible);
@@ -8808,19 +8808,27 @@ function exactAvailabilityQuestionLabel(entry){
   if(!qualifier&&explicitLimitedAvailabilityQuestion(state.query))return ['No exact limited-availability marker recorded',entry.name,(entry.menu?.seasonal?'Seasonal menu listing':'Menu listing')+(checked?' checked '+checked:' · check date not recorded'),'actual stock or service not confirmed'].join(' · ');
   return [label,entry.name,checked?'checked '+checked:'check date not recorded','actual stock or service not confirmed'].join(' · ');
 }
+function exactMenuQualifierLabel(qualifier){
+  return qualifier?'Menu listed · '+(qualifier.kind==='limited'?'limited':'while supplies last'):'';
+}
+function availabilitySourceLink(source,date,kind){
+  const href=safeUrl(source);if(!href)return '';
+  const label='Read '+kind+(date?' checked '+date:' · check date not recorded')+' (opens in a new tab)';
+  return ` <a class="training-source-link" href="${escapeAttribute(href)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttribute(label)}">Menu source ↗</a>`;
+}
 function whiskeyAvailabilityMarkup(entry){
   const qualifier=getWhiskeyMenuAvailabilityQualifier(entry);
   if(!qualifier)return '';
   const phrase=qualifier.kind==='limited'?'The menu lists this as limited availability; check stock before offering.':'Listed in Pappy’s Stash while supplies last; check stock before offering.';
-  return `<small id="profileMenuAvailability" tabindex="-1" data-menu-availability-qualifier="${escapeAttribute(qualifier.kind)}">${escapeHtml(phrase)} Menu checked ${escapeHtml(qualifier.checkedAt)}. <a class="training-source-link" href="${escapeAttribute(qualifier.sourceUrl)}" target="_blank" rel="noopener noreferrer">Menu source ↗</a></small>`;
+  return `<small id="profileMenuAvailability" tabindex="-1" data-menu-availability-qualifier="${escapeAttribute(qualifier.kind)}">${escapeHtml(phrase)} Menu checked ${escapeHtml(qualifier.checkedAt)}.${availabilitySourceLink(qualifier.sourceUrl,qualifier.checkedAt,'menu availability source')}</small>`;
 }
 function profileMenuAvailabilityMarkup(entry,seasonal){
   const marked=whiskeyAvailabilityMarkup(entry);if(marked)return marked;
   if(resolveExactAvailabilityDrink(state.entries,namedAvailabilityQuestionSubject(state.query))?.id===entry.id){
     const source=safeUrl(entry.menu?.sourceUrl),date=entry.menu?.checkedAt;
-    if(entry.menu?.status==='not-found')return `<small id="profileMenuAvailability" tabindex="-1">Not found on retrieved menu${date?' · checked '+escapeHtml(date):' · check date not recorded'}. Historical reference; not confirmed discontinuation. Confirm current stock or service.${source?` <a class="training-source-link" href="${escapeAttribute(source)}" target="_blank" rel="noopener noreferrer">Menu source ↗</a>`:''}</small>`;
+    if(entry.menu?.status==='not-found')return `<small id="profileMenuAvailability" tabindex="-1">Not found on retrieved menu${date?' · checked '+escapeHtml(date):' · check date not recorded'}. Historical reference; not confirmed discontinuation. Confirm current stock or service.${availabilitySourceLink(source,date,'menu reference')}</small>`;
     const gap=explicitLimitedAvailabilityQuestion(state.query);
-    return `<small id="profileMenuAvailability" tabindex="-1">${gap?'No exact limited-availability marker recorded for this profile. ':''}${seasonal?'Seasonal menu listing':gap?'Menu listing':'Menu listed'}${date?' · checked '+escapeHtml(date):' · check date not recorded'}. Confirm current stock and service; not a stock guarantee.${source?` <a class="training-source-link" href="${escapeAttribute(source)}" target="_blank" rel="noopener noreferrer">Menu source ↗</a>`:''}</small>`;
+    return `<small id="profileMenuAvailability" tabindex="-1">${gap?'No exact limited-availability marker recorded for this profile. ':''}${seasonal?'Seasonal menu listing':gap?'Menu listing':'Menu listed'}${date?' · checked '+escapeHtml(date):' · check date not recorded'}. Confirm current stock and service; not a stock guarantee.${availabilitySourceLink(source,date,'menu listing')}</small>`;
   }
   return `<small>${seasonal?'Seasonal listing checked '+escapeHtml(entry.menu.checkedAt||'unknown date')+'. Confirm current availability.':entry.menu?.status==='listed'?'Menu listing is not a stock guarantee.':'Not found on retrieved menu; not a confirmed discontinuation.'}</small>`;
 }
@@ -8841,7 +8849,7 @@ function quickReadMarkup(entry) {
   const additionalTasting=getIndependentTastingReference(entry);
   const palateLookup=!studyRound&&palateExplorationOptions(entry).length>0;
   const seasonal = entry.menu?.status === 'listed' && entry.menu?.seasonal;
-  const menuLabel = seasonal ? 'Seasonal menu listing' : entry.menu?.status === 'listed' ? 'Menu listed' : 'Historical reference';
+  const menuLabel = exactMenuQualifierLabel(getWhiskeyMenuAvailabilityQualifier(entry))||(seasonal ? 'Seasonal menu listing' : entry.menu?.status === 'listed' ? 'Menu listed' : 'Historical reference');
   return `
     <section class="quick-read service-brief" id="profileService" tabindex="-1" aria-labelledby="serviceBriefTitle">
       <div class="service-brief-heading">
@@ -8938,7 +8946,7 @@ function cardTags(entry) {
   if (entry.menu?.status === 'not-found') tags.push('Not on retrieved menu');
   else {
     const qualifier=getWhiskeyMenuAvailabilityQualifier(entry);
-    tags.push(qualifier?'Menu listed · '+(qualifier.kind==='limited'?'limited':'while supplies last'):entry.menu?.seasonal?'Seasonal listing':'Menu listed');
+    tags.push(exactMenuQualifierLabel(qualifier)||(entry.menu?.seasonal?'Seasonal listing':'Menu listed'));
   }
   if (entry.research?.confidence === 'Low') tags.push('Confirm expression');
   else if (['Cocktail', 'Mocktail'].includes(entry.family)) tags.push('Recipe reference');

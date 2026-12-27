@@ -42,6 +42,8 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1112:** 2,137 tests per zone; 393 exact public paths. Named price, ABV and proof practice, 33 dated whiskey qualifiers, and source/reload/return verified. [PR291](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/291) · [Exact archive](RELEASE_NOTES_HISTORY_through-1112.md).
 
+**Candidate 1121:** Clearer availability status/source labels.
+
 **Candidate 1120:** Answer exact historical availability separately from current stock.
 
 **Candidate 1119:** Five working two-drink Study guide examples.
