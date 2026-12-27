@@ -4,7 +4,7 @@
 
 ## Current release
 
-Verified revision 1030: [PR275](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/275), 1,926 tests per zone, 302 exact files; fresh browser cached all 25 originals. Eight doubled-text narrow-screen checks, no physical phone or disconnect test.
+Verified revision 1035: [PR276](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/276), 1,940 tests per zone, 308 exact files; all 25 cached originals survived update. Nine doubled-text narrow-screen checks, no physical phone or disconnect test.
 
 ## Quick guide
 
@@ -21,7 +21,7 @@ Verified revision 1030: [PR275](https://github.com/Papasmurf0098/Voodoo-Dink-Lib
 
 No server accounts, API keys, runtime packages, telemetry or paid services. Saves, groups, recent history and preferences stay on-device. Back up Saved IDs/groups; Restore merges without clearing saves and retains unavailable references. Shared links contain only the public profile. Blocked/unreadable storage is reported, never silently cleared. Preserve `nightcap:v2:*` keys and backup compatibility.
 
-Worker verifies release-pinned bytes before cache writes. Optional food can load later. Check offline files reports controlling cache and repair; after core/menu verification, save 25 original PDFs (up to 14 MB) with stop/retry and aggregate readback, or save individually. No automatic pack. Page revision identifies loaded code: close all library tabs/windows and reopen on update ready/cache mismatch. Increment APP_REVISION before regenerating hashes (worker follows). Storage may be evicted; physical iPhone/touch/VoiceOver/installed disconnection unverified.
+Worker verifies pinned bytes; optional food loads later. Check offline files reports cache/repair; after core/menu verifies, save 25 PDFs (up to 14 MB) with stop/retry and readback, or save individually. No automatic pack. Close library tabs/windows and reopen on update ready/cache mismatch. Increment APP_REVISION then regenerate hashes. Storage can be evicted; physical phone/touch/VoiceOver/disconnection unverified.
 
 ## Development
 
@@ -104,3 +104,5 @@ Archive 1018: [README](README_HISTORY_through-1018.md) · [NEXT_SESSION](NEXT_SE
 Archive 1024: [README](README_HISTORY_through-1024.md) · [NEXT_SESSION](NEXT_SESSION_HISTORY_through-1024.md) · [BACKLOG](BACKLOG_HISTORY_through-1024.md) · [METRICS](METRICS_HISTORY_through-1024.md) · [RELEASE_NOTES](RELEASE_NOTES_HISTORY_through-1024.md). [Manifest](audits/docs-archive-through-1024.json).
 
 Archive 1030: [README](README_HISTORY_through-1030.md) · [NEXT_SESSION](NEXT_SESSION_HISTORY_through-1030.md) · [BACKLOG](BACKLOG_HISTORY_through-1030.md) · [METRICS](METRICS_HISTORY_through-1030.md) · [RELEASE_NOTES](RELEASE_NOTES_HISTORY_through-1030.md). [Manifest](audits/docs-archive-through-1030.json).
+
+Archive 1035: [README](README_HISTORY_through-1035.md) · [NEXT_SESSION](NEXT_SESSION_HISTORY_through-1035.md) · [BACKLOG](BACKLOG_HISTORY_through-1035.md) · [METRICS](METRICS_HISTORY_through-1035.md) · [RELEASE_NOTES](RELEASE_NOTES_HISTORY_through-1035.md). [Manifest](audits/docs-archive-through-1035.json).

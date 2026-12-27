@@ -71,6 +71,10 @@ Archive 1018: [Through 1018](METRICS_HISTORY_through-1018.md). [Manifest](audits
 
 Archive 1024: [Through 1024](METRICS_HISTORY_through-1024.md). [Manifest](audits/docs-archive-through-1024.json).
 
-1030 actual Chrome CSS320×568/root32 eight measured views zero overflow/short targets. Exact named price11/14, distinct beer headings no ranking, shared Gumbo/Jambalaya $12, two oyster Beer matches both $7 at 507 CSS px answer height. Budget compare matches7 vs no match12. Core19/19/menu, fresh pack0→25/25 and recheck; no upgrade-retention claim. 302 exact public paths,1926 tests each zone. Desktop simulation, not physical/VoiceOver/disconnected.
+1030: 302/302 paths,1926 tests per zone; eight narrow doubled-text measures zero issues/short targets. Price comparison, exact pairings and new pack25/25; details in1035 archive.
 
 Archive 1030: [Through 1030](METRICS_HISTORY_through-1030.md). [Manifest](audits/docs-archive-through-1030.json).
+
+1035 actual Chrome CSS320×568/root32 nine measurements zero issues/short targets; two-price answer507.31→472.22 CSS px (−35.09,6.9%), original price scope retained, text256→219. Exact ingredient and primary/independent counts and Back checked (one rapid click needed settled retry). Core19/19/menu and25/25 originals retained normal1030→1035;308 exact public paths,1940 tests each zone. Not physical/VoiceOver/disconnect.
+
+Archive 1035: [Through 1035](METRICS_HISTORY_through-1035.md). [Manifest](audits/docs-archive-through-1035.json).

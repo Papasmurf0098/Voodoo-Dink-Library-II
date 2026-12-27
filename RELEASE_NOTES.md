@@ -6,9 +6,11 @@
 
 **Verified 992–1018:** 1,822→1,890 tests per zone, 266→290 public paths. Exact PRs and browser observations in [1024 release archive](RELEASE_NOTES_HISTORY_through-1024.md).
 
-**Verified 1024:** 1,909 tests per zone; 296 exact public paths, cache retained 25 originals; proof and price-budget pairing workflows verified. [PR274](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/274).
+**Verified 1024–1030:** 1,909→1,926 tests per zone,296→302 exact paths; detailed proof/price/budget and cache outcomes in [1035 release archive](RELEASE_NOTES_HISTORY_through-1035.md).
 
-**Verified 1030:** 1,926 tests per zone; 302 exact public paths, fresh cache 25 originals verified; price comparison and direct budget pairings. [PR275](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/275).
+**Verified 1035:** 1,940 tests per zone; 308 exact public paths,25 cached originals retained; exact ingredient and stage combinations; budget answer507→472px. [PR276](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/276).
+
+**Candidate 1041:** Preserve five exact verified 1035 documents and current recovery guidance.
 
 **Candidate 1040:** Scope the quick price preview to an explicitly selected menu section, never substitute a regular price for a promotion.
 
@@ -20,15 +22,7 @@
 
 **Candidate 1036:** Explicit counted single-group recovery from a zero exact ingredient/tasting conjunction, with exact Back.
 
-**Candidate 1035:** Compact small budget pairing answers while retaining active filter and source scope.
-
-**Candidate 1034:** Preserve five exact verified 1030 documents and current recovery guidance.
-
-**Candidate 1033:** Preview short exact one/two-name ingredient and tasting results without removing source scope.
-
-**Candidate 1032:** Ask for two recorded flavor word groups within the same tasting stage and corpus.
-
-**Candidate 1031:** Ask for two known recorded ingredient word groups in the same source.
+**Published candidates 1031–1035:** exact details in [1035 release archive](RELEASE_NOTES_HISTORY_through-1035.md).
 
 **Published candidates 1025–1030:** exact details in [1030 release archive](RELEASE_NOTES_HISTORY_through-1030.md).
 
@@ -99,3 +93,5 @@ Archive 1018: [Through 1018](RELEASE_NOTES_HISTORY_through-1018.md). [Manifest](
 Archive 1024: [Through 1024](RELEASE_NOTES_HISTORY_through-1024.md). [Manifest](audits/docs-archive-through-1024.json).
 
 Archive 1030: [Through 1030](RELEASE_NOTES_HISTORY_through-1030.md). [Manifest](audits/docs-archive-through-1030.json).
+
+Archive 1035: [Through 1035](RELEASE_NOTES_HISTORY_through-1035.md). [Manifest](audits/docs-archive-through-1035.json).

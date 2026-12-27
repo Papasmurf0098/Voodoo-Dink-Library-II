@@ -1,6 +1,6 @@
 # Voodoo Drink Library II · verified recovery handoff
 
-## Resume immediately — verified revision 1030 (exact archives through 813, 899, 916, 929, 939, 947, 954, 959, 965, 971, 976, 981, 987, 992, 999, 1006, 1012, 1018, 1024 and 1030)
+## Resume immediately — verified revision 1035 (exact archives through 813, 899, 916, 929, 939, 947, 954, 959, 965, 971, 976, 981, 987, 992, 999, 1006, 1012, 1018, 1024, 1030 and 1035)
 
 899 `5bd319828fd53d46ef3260225dbf658bd9587586`
 916 `a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0`
@@ -29,11 +29,17 @@
 
 1030 `73fbc9a46facdca07a0b43fd2bb7d9a376b4852b`
 
-Verified live 1030 · [PR275](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/275) tree c0532836cd0f07ca413c689f8da10fc26f25fe2d exact tested merge f51f4309818d6a6c8e07aee66ad618355453e65d. [CI52106882425](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52106882425) NY22/UTC24 1926/1926 each,44 hashes, zero fail/cancel/skip/todo; [Pages52108710024](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52108710024) all3 success,302/302 exact public paths. Fresh actual Chrome core19/19/menu, optional PDF pack0→25/25, independent recheck25/25; not an upgrade-retention test. CSS320×568/root32 eight measured views zero issues/short targets; Bellini11/Aperol14 same brunch placement, exact price focus/Back, Stella/Michelob no rank across distinct headings. Dish-first shared Gumbo/Jambalaya under15 Blackberry12 each; oysters Beer under8 two $7 names and headings, 507px answer height. Turbo16.99 multiple placements count-only; comparison budget under8 Stella7 match, Blackberry12 no match. Synthetic desktop, no physical device/VoiceOver/disconnect. User report12:33UTC.
+1035 `4015fa093c480c9d37d1ed1ee8eaaeb578ad8468`
 
-Earlier verification: [1030 recovery archive](NEXT_SESSION_HISTORY_through-1030.md), [1024 archive](NEXT_SESSION_HISTORY_through-1024.md), [1018 archive](NEXT_SESSION_HISTORY_through-1018.md).
+Verified live 1035 · [PR276](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/276) tree 10ea41bc5cb9b531496fc07ba24b33923e18e2cf exact tested merge b154f9773f868a2d5d569d13f426e7eccff13a5f. [CI52109654162](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52109654162) NY22/UTC24 1940/1940 each,44 hashes, zero fail/cancel/skip/todo; [Pages52111485824](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52111485824) all3 success,308/308 exact paths. Chrome normal1030→1035 update retained core19/19/menu and25/25 PDFs. CSS320×568/root32 nine measured views zero issues/short targets; oyster two-price answer507.31→472.22px (−35.09,6.9%), text256→219; exact rates/headings unchanged. Ingredient lemon+orgeat Fortunate Son, zero orgeat+espresso explicit gap, original Ingredients separate. Bourbon vanilla+caramel primary11/independent13, raspberry0. Independent pine High West Rendezvous Rye vs primary Akashi/Michter; blackberry cocktail labelled recipe expectation. One rapid prior-Back/new-query click did not open until settled retry; investigate reproduction, later exact Back/commit succeeded. Desktop simulation, no physical device/VoiceOver/disconnect. User report12:56UTC.
+
+Earlier verification: [1035 recovery archive](NEXT_SESSION_HISTORY_through-1035.md), [1030 archive](NEXT_SESSION_HISTORY_through-1030.md), [1024 archive](NEXT_SESSION_HISTORY_through-1024.md).
 
 ## Resume the current batch
+
+## Candidate 1041 — exact archive of verified 1035.
+
+Five published source files, 49314 exact bytes. Preserve immutable docs, prior candidate headings and archive links; update recovery and scorecard. Earlier exact1036 full NY 1945/1945,44 hashes. Catalog/source/assets unchanged through1040.
 
 ## Candidate 1040 — exact menu-section guard for price shortcut.
 
@@ -55,25 +61,15 @@ Priced cocktails, brunch and noncocktails jump/focus on existing exact menu pric
 
 If both known groups have zero joint matches, independently count them in the same source/stage/category and filters. Open one positive group explicitly, mark not-both, exact Back and restored choice focus. Stale/forged/widened guards including nonzero original. RED3→GREEN5. Earlier1033 full NY 1936/1936,44 hashes.
 
-## Candidate 1035 — compact tiny budget answer.
+## Published candidates 1031–1035 (archived)
 
-Observed 507px at root32. Omit redundant filter message only for a preview with no active other filter; shorter regular-price wording, names/units/heading and changes retained. Baseline256 characters, new219 (text estimate only, browser pending). RED1→GREEN2.
+- Candidate 1035 — compact tiny budget answer.
+- Candidate 1034 — exact archive of verified 1030.
+- Candidate 1033 — tiny ingredient/tasting result previews.
+- Candidate 1032 — exact tasting-stage word conjunction.
+- Candidate 1031 — exact affirmative two-term ingredient conjunction.
 
-## Candidate 1034 — exact archive of verified 1030.
-
-Five published source files, 49558 exact bytes. Preserve immutable docs, prior candidate headings, archive links and update measured recovery scorecard.
-
-## Candidate 1033 — tiny ingredient/tasting result previews.
-
-One or two exact names (joined length ≤90) shown before detour; larger/empty/blocked remain count-only; recipe expectation labelled, source/allergen/venue caveats retained. Existing filter-preservation wording retained. RED3→GREEN3.
-
-## Candidate 1032 — exact tasting-stage word conjunction.
-
-Both positive groups match one profile in requested stage/corpus; Bourbon vanilla/caramel primary11 vs independent13; no co-occurrence honest zero. Shared parser with ingredient questions; exact Back. RED3→GREEN3.
-
-## Candidate 1031 — exact affirmative two-term ingredient conjunction.
-
-Recognize two known positive word groups, require every word in same recorded recipe or original Ingredients corpus; separately known but absent pair gives zero. Exact Back, no allergy/negative/OR or third group. RED3→GREEN3.
+[1035 recovery archive](NEXT_SESSION_HISTORY_through-1035.md).
 
 ## Published candidates 1025–1030 (archived)
 
@@ -340,3 +336,5 @@ Archive 1018: [Through 1018](NEXT_SESSION_HISTORY_through-1018.md). [Manifest](a
 Archive 1024: [Through 1024](NEXT_SESSION_HISTORY_through-1024.md). [Manifest](audits/docs-archive-through-1024.json).
 
 Archive 1030: [Through 1030](NEXT_SESSION_HISTORY_through-1030.md). [Manifest](audits/docs-archive-through-1030.json).
+
+Archive 1035: [Through 1035](NEXT_SESSION_HISTORY_through-1035.md). [Manifest](audits/docs-archive-through-1035.json).
