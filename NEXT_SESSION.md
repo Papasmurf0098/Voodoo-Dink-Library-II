@@ -68,6 +68,8 @@ Main 224954e3f5ad80df0694690a17e4d9394438c23b; 2,232 per zone, 417 paths; five s
 ## Verified 1146 (PR297)
 Main 353df16a840f5bcaed8b037f5ef8632f9ebd0640; 2,258/2,258 dual CI/local NY, 424 exact paths. Five partial-name QA scenes 320×568/root32, seven choices center hit, zero issues; exact Weller and Black Magic Back focus. [Exact archive](NEXT_SESSION_HISTORY_through-1146.md).
 
+## Candidate 1161 — exact drink(s) plus a short listed dish offer explicit food-only choice; editorial scope retained.
+
 ## Candidate 1160 — two unresolved comparison names require sequential exact choices; retain direction, stage and filters.
 
 ## Candidate 1159 — in-app return from resolved partial name, exact local route/domain/identity and Back focus; no browser chrome needed.
@@ -86,21 +88,7 @@ Main 353df16a840f5bcaed8b037f5ef8632f9ebd0640; 2,258/2,258 dual CI/local NY, 424
 
 Candidate 1152, Candidate 1151, Candidate 1150, Candidate 1149, Candidate 1148, Candidate 1147: [verified recovery](NEXT_SESSION_HISTORY_through-1152.md).
 
-## Candidate 1146 — Five fixed public QA name-choice scenes.
-
-## Candidate 1145 — Close/retry focus guards.
-
-## Candidate 1144 — Original build and ingredient wording.
-
-## Candidate 1143 — Tasting/producer/origin recovery.
-
-## Candidate 1142 — Partial price, ABV and proof recovery.
-
-## Candidate 1141 — Exact choice Back focus.
-
-## Candidate 1140 — Bounded explicit availability name choice.
-
-## Candidate 1139 — Complete archive digest index.
+Candidate 1146, Candidate 1145, Candidate 1144, Candidate 1143, Candidate 1142, Candidate 1141, Candidate 1140, Candidate 1139 · [archive](NEXT_SESSION_HISTORY_through-1146.md).
 
 ## Candidate 1138 — Fixed source QA and reading order.
 

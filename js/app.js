@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1160;
+const APP_REVISION = 1161;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -10073,6 +10073,18 @@ function renderAvailabilityNameChoices(){
 // and recorded menu details. Each selected name preserves the requested
 // source; component mentions never establish allergens or preparation.
 function menuItemNameIntent(query){
+  // In an explicit named pairing, the unknown subject can be a dish. Keep
+  // exact drink identities and current drink filters fixed; choose a listed
+  // food identity before showing any evidence or editorial suggestion.
+  const named=drinkDishQuestionSubject(query),pair=normalizeText(query).startsWith('study ')?null:exactNamedDishPairingComparison(query,true);
+  if(named&&!exactListedDishName(named.words)&&filterCatalog([named.entry],{...state,query:''}).length===1)return {
+    words:named.words,foodOnly:true,label:'Choose an exact dish · '+named.entry.name+' · editorial pairing; missing suggestion is an evidence gap.',
+    question:name=>'Does '+named.entry.name+' pair with '+name+'?'
+  };
+  if(pair&&!pair.dish&&filterCatalog([pair.entry,pair.second],{...state,query:''}).length===2)return {
+    words:pair.dishWords,foodOnly:true,label:'Choose an exact dish · '+pair.entry.name+' and '+pair.second.name+' · separate editorial pairings, not a ranking.',
+    question:name=>'Compare pairings for '+pair.entry.name+' and '+pair.second.name+' with '+name+'?'
+  };
   const price=namedPriceQuestionSubject(query);
   if(price)return {words:price,label:'Choose an exact menu item · food and drink prices stay separate; confirm current price.',question:name=>'How much is '+name+'?'};
   const mention=namedComponentQuestionIntent(query);
@@ -10089,7 +10101,7 @@ function menuPriceNameChoices(query=state.query){
   const hasName=entry=>[entry.name,...(entry.aliases||[])].some(name=>(' '+normalizeText(name)+' ').includes(' '+words+' '));
   const food=state.food.filter(dish=>dish.status==='listed'&&hasName(dish)&&exactListedDishName(normalizeText(dish.name))?.id===dish.id&&!exactListedDrinkName(normalizeText(dish.name)));
   if(!food.length)return [];
-  const drink=state.entries.filter(entry=>!entry.duplicateOf&&entry.menu?.status==='listed'&&hasName(entry)&&exactListedDrinkName(normalizeText(entry.name))?.id===entry.id&&!exactListedDishName(normalizeText(entry.name))&&(!intent.eligible||intent.eligible(entry)));
+  const drink=intent.foodOnly?[]:state.entries.filter(entry=>!entry.duplicateOf&&entry.menu?.status==='listed'&&hasName(entry)&&exactListedDrinkName(normalizeText(entry.name))?.id===entry.id&&!exactListedDishName(normalizeText(entry.name))&&(!intent.eligible||intent.eligible(entry)));
   if(food.length+drink.length>8)return [];
   const sorted=rows=>rows.sort((a,b)=>a.name.localeCompare(b.name));
   return [...sorted(food).map(row=>({kind:'food',id:row.id,name:row.name})),...sorted(filterCatalog(drink,{...state,query:''})).map(row=>({kind:'drink',id:row.id,name:row.name}))];

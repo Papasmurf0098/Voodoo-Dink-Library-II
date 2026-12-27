@@ -54,6 +54,8 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1146:** 2,258 tests per zone; 424 exact paths. Five partial-name workflows and Back verified at 320×568/root32. [PR297](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/297); [Exact archive](RELEASE_NOTES_HISTORY_through-1146.md).
 
+**Candidate 1161:** Choose the exact dish for a named drink or two-drink pairing question without guessing.
+
 **Candidate 1160:** Resolve two short comparison names explicitly, first then second; no inferred comparison.
 
 **Candidate 1159:** Choose another name directly from the resolved answer, keeping the original question, filters and exact choice focus.
@@ -72,21 +74,7 @@ Immutable archive manifests are indexed in [README](README.md).
 
 Verified Candidate 1152, Candidate 1151, Candidate 1150, Candidate 1149, Candidate 1148, Candidate 1147: [full release](RELEASE_NOTES_HISTORY_through-1152.md).
 
-**Candidate 1146:** Privacy-safe name-choice geometry and focus trace.
-
-**Candidate 1145:** Close and retry focus guards.
-
-**Candidate 1144:** Exact recipe and wording choice.
-
-**Candidate 1143:** Tasting/origin/producer name choice.
-
-**Candidate 1142:** Exact numeric name choice; proof stays proof.
-
-**Candidate 1141:** Exact choice Back focus.
-
-**Candidate 1140:** Explicit filtered availability-name choice.
-
-**Candidate 1139:** Complete digest-backed archive index; legacy checks preserved.
+Candidate 1146, Candidate 1145, Candidate 1144, Candidate 1143, Candidate 1142, Candidate 1141, Candidate 1140, Candidate 1139 · [archive](RELEASE_NOTES_HISTORY_through-1146.md).
 
 **Candidate 1138:** Five source-study QA scenes.
 
