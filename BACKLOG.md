@@ -4,7 +4,7 @@ Immutable archive manifests are indexed in [README](README.md).
 
 | Priority | Work | Acceptance / guard |
 |---|---|---|
-| 1 | Direct-answer layout | Verified1061 corrected hidden modal chrome after source jump; 320×568/root32 no measured overflow/undersize. Verified1066 reciprocal source jumps; rapid reload/return offscreen addressed in 1074/1075 pending live QA. Verified1071 narrow tasting landing below fold; 1080/1081 candidate improvements. |
+| 1 | Direct-answer layout | Verified1061 corrected hidden modal chrome after source jump; 320×568/root32 no measured overflow/undersize. Verified1076 rapid close/reload and adjacent source return repairs in Chrome. Verified1071 narrow tasting landing below fold; 1080/1081 candidate improvements. |
 | 1 | Practical restaurant-service friction | Reduce real-service taps; preserve scope/evidence and integrate existing workflows. |
 | 1 | Alternate-market strength variance | Monkey Shoulder alternate 43% vs stored40% scoped separately; label check, not a venue claim. Add variants only with exact evidence. |
 | 2 | Evidence breadth | 301 supplemental references. Add only materially distinct exact samples. Unresolved private barrels/flights and variants require source/label evidence; Proverb independent dated reference withheld after Dec27 search. |
@@ -67,3 +67,5 @@ Exact historical snapshots: [Through 499](BACKLOG_HISTORY_through-499.md) · [Th
 [Archive 1066](BACKLOG_HISTORY_through-1066.md).
 
 [Archive 1071](BACKLOG_HISTORY_through-1071.md).
+
+[Archive 1076](BACKLOG_HISTORY_through-1076.md).

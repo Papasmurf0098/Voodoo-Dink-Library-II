@@ -26,6 +26,18 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1071:** 2,020 tests per zone;344 paths; spoken comparison and source navigation verified. [PR283](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/283).
 
+**Verified 1076:** 2,031 tests per zone;350 paths. Adjacent source return, rapid close/reload and exact gap navigation verified. [PR284](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/284) · [1076 archive](RELEASE_NOTES_HISTORY_through-1076.md).
+
+**Candidate 1087:** Exact verified 1076 archive and active handoff compaction.
+
+**Candidate 1086:** Exact shared regular menu amounts are visible even when multiple placements prevent overall ranking. Promotions and different units remain separate.
+
+**Candidate 1085:** Compare a specific original training field directly; source pages, separate recipe scope and missing-source action preserved.
+
+**Candidate 1084:** Direct named independent review comparison, optionally stage-specific, retains separate sample context and source gaps.
+
+**Candidate 1083:** Named exact primary stage comparison previews and lands directly on aroma, palate, body or finish.
+
 **Candidate 1082:** Archive exact verified1071 documents and current QA.
 
 **Candidate 1081:** Compact two-note named comparison preview with emphasized names and unchanged source scope/full notes.
@@ -37,16 +49,6 @@ Immutable archive manifests are indexed in [README](README.md).
 **Candidate 1078:** Named pairing comparison retries missing optional dish source without treating it as zero recommendations.
 
 **Candidate 1077:** Named two-drink pairing question compares the separate reviewed reasons for one exact dish without changing library filters.
-
-**Candidate 1076:** Exact verified1066 documentation archive and current recovery.
-
-**Candidate 1075:** Existing recorded-note return sits beside a unique highlighted original ingredient line, preserving source order.
-
-**Candidate 1074:** Original source disclosure and reciprocal jumps checkpoint immediately; rapid-reload regression tests.
-
-**Candidate 1073:** Compare separate recorded ingredients directly, retaining exact wording and clear missing-list gaps.
-
-**Candidate 1072:** Exact original comparison gaps show available single-source jump or two-source absence in the comparison itself.
 
 **Published candidates 1042–1071:** Exact chronological descriptions and results remain in the [1071 release archive](RELEASE_NOTES_HISTORY_through-1071.md).
 
