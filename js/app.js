@@ -18,7 +18,7 @@ import {
   strengthScope, strengthScopeLabel, recordedStrengthConflict, needsLabelCheck, parseReferenceStrengthQuery, formatReferenceStrengthQuery,
   studyEvidence, referenceStrengthEvidence, referenceStrengthStudyEligible, sourceMatchedStrength,
   trainingMatchLines,
-  ingredientMatchLines,
+  ingredientMatchLines, isExactIngredientWordQuery,
   tastingMatchLines,
   referenceExplorationOptions,
   TRAINING_FIELDS,
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 997;
+const APP_REVISION = 998;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -1405,7 +1405,7 @@ function handleClick(event) {
   if(action==='open-ingredient-question'){
     const target=ingredientQuestionProspect(),button=document.querySelector('#ingredientQuestionJump');
     if(!target||target.blocked||actionTarget!==button||button.hidden||button.disabled||button.closest('[hidden],[inert]')||button.dataset.words!==target.words||button.dataset.family!==target.family||button.dataset.corpus!==target.corpus||button.dataset.count!==String(target.count))return;
-    checkpointCollectionPosition();cancelSearch();const originRoute=location.pathname+location.search;state.query=target.words;if(target.family)state.family=target.family;state.ingredientsOnly=target.corpus==='recorded';state.trainingOnly=target.corpus==='training';state.trainingField=state.trainingOnly?'ingredients':'';state.visible=PAGE_STEP;state.scrollY=0;
+    checkpointCollectionPosition();cancelSearch();const originRoute=location.pathname+location.search;state.query='"'+target.words+'"';if(target.family)state.family=target.family;state.ingredientsOnly=target.corpus==='recorded';state.trainingOnly=target.corpus==='training';state.trainingField=state.trainingOnly?'ingredients':'';state.visible=PAGE_STEP;state.scrollY=0;
     const targetRoute=routeUrl(location.pathname,state);syncUrl({push:true,depth:0,ingredientQuestionReturn:{originRoute,targetRoute,words:target.words,family:target.family,corpus:target.corpus}});renderAll();focusSearchResults();return;
   }
   if(action==='return-ingredient-question'){
@@ -2728,7 +2728,10 @@ function renderLibrary() {
   const ingredientButton=ingredientControl.querySelector('[data-action="ingredient-search"]');
   ingredientControl.querySelector('[data-action="broad-search"]').setAttribute('aria-pressed',String(!state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly));
   ingredientButton.setAttribute('aria-pressed',String(state.ingredientsOnly));
-  document.querySelector('#ingredientSearchNote').hidden=!state.ingredientsOnly;
+  const ingredientNote=document.querySelector('#ingredientSearchNote'),exactIngredient=(state.ingredientsOnly||state.trainingOnly&&state.trainingField==='ingredients')&&isExactIngredientWordQuery(state.query);
+  ingredientNote.hidden=!state.ingredientsOnly&&!exactIngredient;
+  const ingredientScope=(exactIngredient?'Exact words in '+(state.trainingOnly?'original training Ingredients':'recorded ingredients')+' (quoted search). Remove quotes for word-start search. ':'')+'Recorded ingredients may be incomplete or from different recipe versions; not allergen verification.';
+  if(ingredientNote.textContent!==ingredientScope)ingredientNote.textContent=ingredientScope;
   ingredientControl.querySelector('[data-action="tasting-search"]').setAttribute('aria-pressed',String(state.tastingOnly));
   ingredientControl.querySelector('[data-action="training-mode"]').setAttribute('aria-pressed',String(state.trainingOnly));
   const trainingLabel=document.querySelector('#trainingModeLabel');
@@ -3252,7 +3255,7 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
   if(priceNote.innerHTML!==noteMarkup){if(priceNote.contains(document.activeElement))elements.resultCount.focus({preventScroll:true});priceNote.innerHTML=noteMarkup;}
   priceNote.hidden=!exactPrice||Boolean(studyRound);
   const regularPriceScan=renderRegularPriceScan(results,visible);
-  const searchContext = JSON.stringify([state.trainingOnly,state.trainingField,state.ingredientsOnly,state.tastingOnly,state.tastingStage,normalizeText(state.query),state.flavor,exactStrength,exactPrice,state.menuSection,regularPriceScan,state.strengthScope==='label-check-needed',numericStrengthEvidenceActive()]);
+  const searchContext = JSON.stringify([state.trainingOnly,state.trainingField,state.ingredientsOnly,state.tastingOnly,state.tastingStage,normalizeText(state.query),(state.ingredientsOnly||state.trainingOnly&&state.trainingField==='ingredients')&&isExactIngredientWordQuery(state.query),state.flavor,exactStrength,exactPrice,state.menuSection,regularPriceScan,state.strengthScope==='label-check-needed',numericStrengthEvidenceActive()]);
   const reference=results.length?'':sourceOnlyReferenceLabel();
   elements.resultCount.dataset.sourceOnlyReference=String(Boolean(reference));
   elements.resultCount.textContent = reference||`${results.length} ${results.length === 1 ? 'profile' : 'profiles'}`;renderPartialFoodProgramRecovery(results.length);
@@ -6095,7 +6098,7 @@ function activeSavedGroup() {
 function getFiltered(navigationCounts = null) {
   const group = state.scope === 'favorites' ? activeSavedGroup() : null;
   const members = group ? new Set(group.ids) : null;
-  if(navigationCounts)navigationCounts.supplementalCandidates=(!state.tastingOnly&&!state.pendingDish&&!activeExactStrengthQuery()&&!activeRegularDrinkPriceQuery())?findSupplementalProductMatches(supplementalRecipeReferences,state.query,{trainingOnly:state.trainingOnly,trainingField:state.trainingField}):new Map();
+  if(navigationCounts)navigationCounts.supplementalCandidates=(!state.tastingOnly&&!state.pendingDish&&!activeExactStrengthQuery()&&!activeRegularDrinkPriceQuery()&&!((state.ingredientsOnly||state.trainingOnly&&state.trainingField==='ingredients')&&isExactIngredientWordQuery(state.query)))?findSupplementalProductMatches(supplementalRecipeReferences,state.query,{trainingOnly:state.trainingOnly,trainingField:state.trainingField}):new Map();
   const filtered = filterCatalog(state.entries, state, {navigationCounts,members});
   if (state.scope === 'recent') {
     const order = new Map(state.recent.map((id, index) => [id, index]));
@@ -8395,11 +8398,11 @@ function ingredientQuestionProspect(){
   const intent=ingredientQuestionIntent(state.query);if(!intent)return null;
   const {words,family,corpus}=intent;
   const blocked=Boolean(family&&(state.family!=='All'&&state.family!==family||state.family==='All'&&state.category!=='All'));
-  const count=blocked?0:filterCatalog(state.entries,{...state,query:words,ingredientsOnly:corpus==='recorded',trainingOnly:corpus==='training',trainingField:corpus==='training'?'ingredients':'',family:family||state.family}).length;
+  const count=blocked?0:filterCatalog(state.entries,{...state,query:'"'+words+'"',ingredientsOnly:corpus==='recorded',trainingOnly:corpus==='training',trainingField:corpus==='training'?'ingredients':'',family:family||state.family}).length;
   return {words,family,corpus,count,blocked};
 }
 function validIngredientQuestionReturn(marker,targetRoute){
-  if(!marker||typeof marker.originRoute!=='string'||marker.originRoute.length>4000||marker.targetRoute!==targetRoute||state.selectedId||state.scope!=='all'||state.tastingOnly||marker.words!==state.query)return null;
+  if(!marker||typeof marker.originRoute!=='string'||marker.originRoute.length>4000||marker.targetRoute!==targetRoute||state.selectedId||state.scope!=='all'||state.tastingOnly||'"'+marker.words+'"'!==state.query)return null;
   try{
     const origin=new URL(marker.originRoute,location.origin);
     if(origin.origin!==location.origin||origin.pathname!==location.pathname||origin.hash||origin.pathname+origin.search!==marker.originRoute)return null;
@@ -8423,7 +8426,7 @@ function renderIngredientQuestion(){
   back.hidden=!marker;back.disabled=!marker;
   button.hidden=!target;button.disabled=!target||target.blocked;button.dataset.words=target?.words||'';button.dataset.family=target?.family||'';button.dataset.corpus=target?.corpus||'';button.dataset.count=target?String(target.count):'';
   if(target){
-    const count=target.count+(target.corpus==='training'?' original training ingredient word match':' recorded ingredient word match')+(target.count===1?'':'es');
+    const count=target.count+(target.corpus==='training'?' exact original training ingredient word match':' exact recorded ingredient word match')+(target.count===1?'':'es');
     const label=target.blocked?'Cocktail ingredient reference search is outside current family/category filters · change filters first':count+' for '+target.words+(target.family&&state.family==='All'?' · select Cocktail family':'')+' · keep other filters · not allergen verification';
     renderDirectAnswer(button,label,!target.blocked,[count]);
   }

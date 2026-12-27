@@ -5,7 +5,7 @@ test('recorded ingredient question explicitly opens existing word search with cu
  const u=await mount('?menu=listed');try{
   const q='Which cocktails contain orgeat?',b=submit(u,q);assert.equal(b.hidden,false);assert.equal(b.disabled,false);assert.match(b.textContent,/recorded ingredient word matches.*orgeat.*select Cocktail family.*not allergen verification/i);const count=Number(b.dataset.count);assert.ok(count>0);assert.equal(new URL(u.win.location.href).searchParams.has('family'),false);
   assert.equal(u.$('#resultCount').textContent,'Ingredient reference search');assert.equal(u.win.document.activeElement.id,'ingredientQuestionJump');
-  const origin=u.win.location.href;u.click(jump);const route=new URL(u.win.location.href);assert.equal(route.searchParams.get('q'),'orgeat');assert.equal(route.searchParams.get('ingredients'),'1');assert.equal(route.searchParams.get('family'),'Cocktail');assert.equal(route.searchParams.get('menu'),'listed');assert.equal(u.$('#resultCount').textContent,count+' profile'+(count===1?'':'s'));assert.match(u.$('#ingredientSearchNote').textContent,/not allergen verification/i);
+  const origin=u.win.location.href;u.click(jump);const route=new URL(u.win.location.href);assert.equal(route.searchParams.get('q'),'"orgeat"');assert.equal(route.searchParams.get('ingredients'),'1');assert.equal(route.searchParams.get('family'),'Cocktail');assert.equal(route.searchParams.get('menu'),'listed');assert.equal(u.$('#resultCount').textContent,count+' profile'+(count===1?'':'s'));assert.match(u.$('#ingredientSearchNote').textContent,/not allergen verification/i);
   u.win.history.back();await until(()=>u.win.location.href===origin);assert.equal(u.$('#searchInput').value,q);assert.equal(u.$(jump).hidden,false);
  }finally{u.close();}
 });

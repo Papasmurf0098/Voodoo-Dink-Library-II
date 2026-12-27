@@ -1627,9 +1627,12 @@ export function findSupplementalProductMatches(index,query,{trainingOnly=false,t
   return matches;
 }
 
+export function isExactIngredientWordQuery(query){return /^"[^"]+"$/.test(String(query||'').trim())&&Boolean(normalizeText(query));}
 export function filterCatalog(entries, state, {navigationCounts=null,members=null} = {}) {
   const terms = tokenize(state.query);
   const ingredients = !state.trainingOnly && state.ingredientsOnly;
+  const exactIngredientWords=isExactIngredientWordQuery(state.query);
+  const ingredientWordMatches=(token,term)=>exactIngredientWords?token===term:token.startsWith(term);
   const tasting = !state.trainingOnly && !ingredients && state.tastingOnly;
   const stage = tasting&&TASTING_SEARCH_SCOPES.includes(state.tastingStage)?state.tastingStage:'';
   const countStages=tasting&&navigationCounts?.tastingStages;
@@ -1700,7 +1703,7 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
       !tasting&&!state.pendingDish)
       navigationCounts.supplementalEligible?.add(entry.id);
     if (ingredients) {
-      if (!terms.every(term=>(entry._ingredientTokens||[]).some(token=>token.startsWith(term)))) return false;
+      if (!terms.every(term=>(entry._ingredientTokens||[]).some(token=>ingredientWordMatches(token,term)))) return false;
     } else if (tasting) {
       // Predict the alternatives while ignoring only this stage selection.
       // All other filters, including a selected dish, still apply.
@@ -1712,7 +1715,7 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
     } else if (field) {
       // An explicit field uses word prefixes, so "ice" does not match "juice".
       // All query terms must occur within that original field, not a name or menu.
-      if (!terms.every(term=>(entry._trainingFieldTokens?.[field] || []).some(token=>token.startsWith(term)))) return false;
+      if (!terms.every(term=>(entry._trainingFieldTokens?.[field] || []).some(token=>field==='ingredients'?ingredientWordMatches(token,term):token.startsWith(term)))) return false;
     } else if(exactStrength) {
       if(!referenceStrengthMatches(entry.strength,exactStrength))return false;
     } else if(exactPrice) {
@@ -1773,16 +1776,17 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
 // Display original lines unchanged, including alternatives and source qualifiers.
 export function ingredientMatchLines(entry,query) {
   const terms=tokenize(query);
-  return (entry._ingredientRows||[]).filter(row=>!terms.length||terms.some(term=>row.tokens.some(token=>token.startsWith(term)))).map(row=>row.line);
+  const exact=isExactIngredientWordQuery(query);
+  return (entry._ingredientRows||[]).filter(row=>!terms.length||terms.some(term=>row.tokens.some(token=>exact?token===term:token.startsWith(term)))).map(row=>row.line);
 }
 
 export function trainingMatchLines(entry,query,limit=3,field='') {
   const terms = tokenize(query);
-  const scoped = Object.hasOwn(TRAINING_FIELDS,field);
+  const scoped = Object.hasOwn(TRAINING_FIELDS,field),exact=field==='ingredients'&&isExactIngredientWordQuery(query);
   const lines = (entry._trainingLines || []).filter(row=>!scoped || row.field===field);
   if (!terms.length) return scoped ? lines.slice(0,limit) : [];
   return lines.map((row,index)=>({
-    row,index,score:terms.filter(term=>scoped ? row.normalized.split(/\s+/).some(token=>token.startsWith(term)) : row.normalized.includes(term)).length,
+    row,index,score:terms.filter(term=>scoped ? row.normalized.split(/\s+/).some(token=>exact?token===term:token.startsWith(term)) : row.normalized.includes(term)).length,
   })).filter(match=>match.score>0)
     .sort((a,b)=>b.score-a.score || a.index-b.index)
     .slice(0,limit).map(match=>match.row);

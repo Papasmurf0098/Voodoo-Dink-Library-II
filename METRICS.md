@@ -58,3 +58,5 @@ Exact verified documentation through 981: [Through 981](METRICS_HISTORY_through-
 - Candidate 988 authored direct answer line-height 1.35, type unchanged; candidate989 expected +20px internal text width at 320 (229→249), actual comparison pending. Candidate990 exact reference status removes redundant empty result box. Candidate991 exact category query synthetic listed Bourbon/Ribeye7 and White wine Raw Oysters+Gumbo1, explicit scope/return. No measured UI latency or physical-device claim.
 
 Exact verified documentation through 987: [Through 987](METRICS_HISTORY_through-987.md). [Manifest](audits/docs-archive-through-987.json).
+
+- Candidate 998 synthetic exact source query blood: catalog word-prefix 3→exact 1; original Ingredients 2→1. Voodoo Child remains; unrelated Bloody Mary word-prefix matches removed only from explicit exact question. Ordinary unquoted search unchanged.

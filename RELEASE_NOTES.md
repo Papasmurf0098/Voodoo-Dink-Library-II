@@ -34,6 +34,8 @@
 
 **Published candidates 982–987:** exact prior details in [987 release archive](RELEASE_NOTES_HISTORY_through-987.md).
 
+**Candidate 998:** Exact quoted ingredient word questions remove unrelated word-prefix results while ordinary search remains unchanged.
+
 **Candidate 997:** Compact counted pairing and ingredient actions without shortening scope warnings.
 
 **Candidate 996:** Original cocktail build questions search only recorded training ingredient lines; two source-specific examples.

@@ -21,6 +21,10 @@ Earlier 981,976,971,965,959 verification: [987 recovery archive](NEXT_SESSION_HI
 
 ## Resume the current batch
 
+## Candidate 998 — exact ingredient words in explicit questions.
+
+Actual catalog fixture blood→3 prefix profiles included two Bloody Mary records; exact→1 Voodoo Child. Original Ingredients blood→2 prefix, exact→1. Quoted query selects exact tokens/lines, ordinary unquoted search unchanged, no allergy claims; source scope explains remove quotes. RED1→GREEN3;81/81 both zones. Broader 997 service/navigation suite 195/195 NY.
+
 ## Candidate 997 — compact counted service answers.
 
 Apply existing 44px wrap-safe direct layout and emphasize the full count phrase (not arbitrary digits) for pairing and both ingredient corpora; preserves all text and one native action, blocked answers unaccented. RED1→GREEN2;19/19 both zones.
