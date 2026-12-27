@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1149;
+const APP_REVISION = 1150;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -9275,20 +9275,41 @@ function namedNumericComparisonIntent(query){
   if(cost){const higher=/higher|more expensive/.test(cost[1]);return {words:cost[2],unit:'price-compare',direction:higher?'higher':'lower',kind:'price',prefix:higher?'Which is more expensive ':'Which is cheaper '};}
   return null;
 }
-function numericComparisonChoiceIntent(query){
-  const numeric=namedNumericComparisonIntent(query);
-  if(!numeric||exactNamedDrinkComparison(query))return null;
+function namedSourceComparisonIntent(query){
+  const text=normalizeText(query),tasting=/^compare (?:the )?tasting notes (?:for|of) (.+)$/.exec(text),
+    build=/^compare original (?:training )?builds (?:for|of) (.+)$/.exec(text),
+    field=/^compare original (?:training )?(ingredients|ingredient lines|build method|batch pour|ice and method|ice|glass and garnish|presentation) (?:for|of) (.+)$/.exec(text),
+    ingredients=/^compare (?:recorded )?ingredients (?:for|of) (.+)$/.exec(text),
+    stage=/^compare (?:the )?(palate|aroma|body|finish) (?:for|of) (.+)$/.exec(text),
+    independent=/^compare independent (tasting notes|palate|aroma|finish) (?:for|of) (.+)$/.exec(text);
+  const fields={'ingredients':'ingredients','ingredient lines':'ingredients','build method':'build','batch pour':'build','ice and method':'ice','ice':'ice','glass and garnish':'presentation','presentation':'presentation'};
+  if(tasting)return {words:tasting[1],unit:'tasting-compare',kind:'tasting notes',prefix:'Compare tasting notes for '};
+  if(build)return {words:build[1],unit:'build-compare',kind:'original training builds',prefix:'Compare original builds for '};
+  if(field)return {words:field[2],unit:'build-compare-'+fields[field[1]],kind:'original '+field[1],prefix:'Compare original '+field[1]+' for '};
+  if(ingredients)return {words:ingredients[1],unit:'ingredient-compare',kind:'recorded ingredients',prefix:'Compare recorded ingredients for '};
+  if(stage)return {words:stage[2],unit:'tasting-compare-'+stage[1],kind:stage[1],prefix:'Compare '+stage[1]+' of '};
+  if(independent)return {words:independent[2],unit:'independent-compare'+(independent[1]==='tasting notes'?'':'-'+independent[1]),kind:'independent '+independent[1],prefix:'Compare independent '+independent[1]+' of '};
+  return null;
+}
+function oneSidedComparisonChoice(query,intent,delimiters,join){
+  if(!intent||exactNamedDrinkComparison(query))return null;
   const matches=[];
-  for(const split of numeric.words.matchAll(/ (?:or|vs|versus) /g)){
-    const leftWords=numeric.words.slice(0,split.index),rightWords=numeric.words.slice(split.index+split[0].length),left=exactListedDrinkName(leftWords),right=exactListedDrinkName(rightWords);
+  for(const split of intent.words.matchAll(delimiters)){
+    const leftWords=intent.words.slice(0,split.index),rightWords=intent.words.slice(split.index+split[0].length),left=exactListedDrinkName(leftWords),right=exactListedDrinkName(rightWords);
     if(Boolean(left)===Boolean(right))continue;
     matches.push({anchor:left||right,words:left?rightWords:leftWords,anchorFirst:Boolean(left)});
   }
   if(matches.length!==1)return null;
   const {anchor,words,anchorFirst}=matches[0];
   if(filterCatalog([anchor],{...state,query:''}).length!==1)return null;
-  return {words,historical:false,eligible:entry=>entry.id!==anchor.id,label:'recorded '+numeric.kind+' comparison · '+anchor.name+' is fixed.',
-    question:name=>numeric.prefix+(anchorFirst?anchor.name+' or '+name:name+' or '+anchor.name)+'?'};
+  return {words,historical:false,eligible:entry=>entry.id!==anchor.id,label:'recorded '+intent.kind+' comparison · '+anchor.name+' is fixed.',
+    question:name=>intent.prefix+(anchorFirst?anchor.name+join+name:name+join+anchor.name)+'?'};
+}
+function numericComparisonChoiceIntent(query){
+  return oneSidedComparisonChoice(query,namedNumericComparisonIntent(query),/ (?:or|vs|versus) /g,' or ');
+}
+function sourceComparisonChoiceIntent(query){
+  return oneSidedComparisonChoice(query,namedSourceComparisonIntent(query),/ (?:and|with|to|vs|versus) /g,' and ');
 }
 // Preserve the existing precise question grammar and unit. Choices never
 // substitute another question type or imply an answer.
@@ -9296,7 +9317,7 @@ function possibleListedDishName(words){
   return state.foodUnavailable||dishProgramNames.has(words)||state.food.some(dish=>dish.status==='listed'&&[dish.name,...(dish.aliases||[])].some(name=>(' '+normalizeText(name)+' ').includes(' '+words+' ')));
 }
 function namedDrinkChoiceIntent(query){
-  const comparison=numericComparisonChoiceIntent(query);if(comparison)return comparison;
+  const comparison=numericComparisonChoiceIntent(query)||sourceComparisonChoiceIntent(query);if(comparison)return comparison;
   const availability=namedAvailabilityQuestionSubject(query);
   if(availability)return {words:availability,historical:true,label:'no stock answer is established.',question:name=>'Is '+name+(explicitLimitedAvailabilityQuestion(query)?' limited?':' available?')};
   const strength=namedStrengthQuestionIntent(query);
@@ -9396,15 +9417,14 @@ function computeExactNamedDrinkComparison(query){
   }
   const namedDish=exactNamedDishPairingComparison(query);if(namedDish)return namedDish;
   if(/^do /.test(normalizeText(query)))return exactNamedComponentComparison(query);
-  const text=normalizeText(query),numeric=namedNumericComparisonIntent(query);
-  const spoken=/^(?:(?:what is|whats) the difference between (.+)|how do (.+) compare)$/.exec(text),tasting=/^compare (?:the )?tasting notes (?:for|of) (.+)$/.exec(text),build=/^compare original (?:training )?builds (?:for|of) (.+)$/.exec(text),buildField=/^compare original (?:training )?(ingredients|ingredient lines|build method|batch pour|ice and method|ice|glass and garnish|presentation) (?:for|of) (.+)$/.exec(text),ingredients=/^compare (?:recorded )?ingredients (?:for|of) (.+)$/.exec(text),stage=/^compare (?:the )?(palate|aroma|body|finish) (?:for|of) (.+)$/.exec(text),independent=/^compare independent (tasting notes|palate|aroma|finish) (?:for|of) (.+)$/.exec(text);
-  const explicit=text.startsWith('compare ')||Boolean(spoken),words=numeric?numeric.words:tasting?tasting[1]:build?build[1]:buildField?buildField[2]:ingredients?ingredients[1]:stage?stage[2]:independent?independent[2]:spoken?(spoken[1]||spoken[2]):explicit?text.slice(8):text;
+  const text=normalizeText(query),numeric=namedNumericComparisonIntent(query),source=namedSourceComparisonIntent(query);
+  const spoken=/^(?:(?:what is|whats) the difference between (.+)|how do (.+) compare)$/.exec(text);
+  const explicit=text.startsWith('compare ')||Boolean(spoken),words=numeric?numeric.words:source?source.words:spoken?(spoken[1]||spoken[2]):explicit?text.slice(8):text;
   const delimiters=numeric?/ (?:or|vs|versus) /g:explicit?/ (?:and|with|to|vs|versus) /g:/ (?:vs|versus) /g;
-  const fields={'ingredients':'ingredients','ingredient lines':'ingredients','build method':'build','batch pour':'build','ice and method':'ice','ice':'ice','glass and garnish':'presentation','presentation':'presentation'};
   const pairs=new Map();
   for(const match of words.matchAll(delimiters)){
     const left=exactListedDrinkName(words.slice(0,match.index)),right=exactListedDrinkName(words.slice(match.index+match[0].length));
-    if(left&&right&&left.id!==right.id)pairs.set(left.id+'|'+right.id,{entry:left,second:right,mode:'compare',...(numeric?{unit:numeric.unit,direction:numeric.direction}:tasting?{unit:'tasting-compare'}:build?{unit:'build-compare'}:buildField?{unit:'build-compare-'+fields[buildField[1]]}:ingredients?{unit:'ingredient-compare'}:stage?{unit:'tasting-compare-'+stage[1]}:independent?{unit:'independent-compare'+(independent[1]==='tasting notes'?'':'-'+independent[1])}:{})});
+    if(left&&right&&left.id!==right.id)pairs.set(left.id+'|'+right.id,{entry:left,second:right,mode:'compare',...(numeric?{unit:numeric.unit,direction:numeric.direction}:source?{unit:source.unit}:{})});
   }
   return pairs.size===1?[...pairs.values()][0]:null;
 }
