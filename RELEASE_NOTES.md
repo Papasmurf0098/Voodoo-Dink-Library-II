@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Verified 916 (rounds 907–916):** Exact CI NY22 and UTC24 each 1,612/1,612; original 912 regression repaired without modifying the assertion. Exact Pages all three jobs successful; 141/141 files. Actual narrow desktop chart and reveal have zero measured overflow/effective short targets, no physical-device claim. [Release PR](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/256).
+
 **Verified 906 (rounds 900–906):** Exact dessert scoop ordering and practice, group-only rates and High Noon bucket, direct drink-special query and context, direct answer focus. Both exact CI suites 1,590/1,590; Pages3/3,135/135 public paths. Browser navigation timeout limited actual-layout follow-up. [Release PR](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/255).
 
 **Verified 899 (rounds 893–899):** Ordering cards, named queries, official dated allergen guides and cleaner source-only references. Both CI suites 1,575/1,575 and local UTC24 identical; 135 public paths exact. Actual desktop CSS320×568/root32 shows update-ready and reopens exact899, source panels and ordering practice no measured overflow or short effective target. [Release PR](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/254).
@@ -9,6 +11,18 @@
 **Verified 892 (rounds 886–892):** Kids Menu 13 exact listed choices, 5 standalone Brunch side prices, both selected dishes’ separate regular prices, direct ordering reference detours. Both CI suites 1,560/1,560; Pages all three jobs successful and 135 public paths byte-identical. Desktop fixture retained cached prior revision; no updated-layout claim. [Release PR](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/253).
 
 **Verified 885 (rounds 870–885):** Both full CI suites 1,547/1,547, deployed and all 135 public files exactly verified; actual desktop narrow and doubled-text fixture passed. 184/184 eligible matching published numeric references, 122 label-check cases; exact prices and private recovery, no venue bottle confirmation. [Release PR](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/252).
+
+**Candidate 922:** Remove a live-observed enabled but meaningless Inspect full profile button from synthetic program group-rate cards; exact named product cards retain inspection and source return.
+
+**Candidate 921:** Fresh direct source-only query links now focus the actual answer, consistent with Enter, while ordinary results, anchors and saved same-tab history remain unchanged.
+
+**Candidate 920:** The chart returns to an already open compatible food lookup without discarding its exact subgroup, words or matching preference. Explicit Browse all returns when that lookup closes or changes scope.
+
+**Candidate 919:** Starting from Fat Tuesday or any of four Happy Hour food scopes can open the corresponding separate beverage program chart and preserve food lookup and other drink filters. Same program uses a focus-only return.
+
+**Candidate 918:** Happy Hour and Fat Tuesday published beverage charts open separate exact food menus (13 and 5 dishes), with fast return and no drink filter or selected dish changes. No inferred pairing.
+
+**Candidate 917:** Refine now offers a collapsed, counted list of seven exact published beverage program charts; explicit Open preserves drink filters and Back restores the original query. No product eligibility inference.
 
 **Candidate 916:** Correct a CI-detected collision between the hidden global program window and the profile service-scope selector, preserving identical styles and the unchanged test.
 
