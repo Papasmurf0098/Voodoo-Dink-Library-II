@@ -1,6 +1,6 @@
 import './data-schema.js';
 import { getBuildSheet } from './build-sheets.js';
-import { getIndependentTastingReference, getProductStrengthReference, getAlternateStrengthReference, partitionSources } from './provenance.js';
+import { getIndependentTastingReference, getProductStrengthReference, getAlternateStrengthReference, getWhiskeyMenuAvailabilityQualifier, partitionSources } from './provenance.js';
 
 // Exact named cocktail placements on the retrieved venue menu. The brunch
 // entries combine its Brunch Cocktails, Bottomless and Bubbles subsections;
@@ -1681,6 +1681,14 @@ export function resolveStudyRoster(exact,prepared,readSelection){
   return exact??prepared??readSelection();
 }
 export function isQuotedWordQuery(query){return /^"[^"]+"$/.test(String(query||'').trim())&&Boolean(normalizeText(query));}
+// Exact menu evidence search, not an inventory or generic wording search.
+export function parseMenuAvailabilityQuery(query){
+  if(isQuotedWordQuery(query))return null;
+  const text=normalizeText(query);
+  if(['menu limited availability','which whiskeys have limited availability','which whiskies have limited availability'].includes(text))return 'limited';
+  if(['menu while supplies last','which whiskeys are listed while supplies last','which whiskies are listed while supplies last'].includes(text))return 'supplies-last';
+  return text==='menu availability qualifiers'?'all':null;
+}
 export function filterCatalog(entries, state, {navigationCounts=null,members=null} = {}) {
   const terms = tokenize(state.query);
   const ingredients = !state.trainingOnly && state.ingredientsOnly;
@@ -1691,6 +1699,7 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
   const countStages=tasting&&navigationCounts?.tastingStages;
   const exactStrength=!state.trainingOnly&&!ingredients&&!tasting?parseReferenceStrengthQuery(state.query):null;
   const exactPrice=!state.trainingOnly&&!ingredients&&!tasting?parseRegularDrinkPriceQuery(state.query):null;
+  const exactAvailability=!state.trainingOnly&&!ingredients&&!tasting?parseMenuAvailabilityQuery(state.query):null;
   const matchesWords=tokens=>Boolean(tokens?.length)&&terms.every(term=>tokens.some(token=>exactWords?token===term:token.startsWith(term)));
   const sizes=exactWords?[]:bodySizeQuery(terms);
   const matchesStage=(entry,stage)=>matchesWords(stage?(exactWords&&isAdditionalTastingScope(stage)?entry._tastingLiteralReviewTokens?.[stage]||entry._tastingStageTokens?.[stage]:entry._tastingStageTokens?.[stage]):entry._tastingTokens)&&hasReviewBodySize(entry,stage,sizes);
@@ -1711,8 +1720,8 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
       recovery.currentProfiles++;
       if (inCorpus) recovery.current++;
     }
-    const matchesAdditional=Boolean(!exactPrice&&navigationCounts&&matchesStage(entry,ADDITIONAL_TASTING_SCOPE));
-    const matchesTraining=Boolean(!exactPrice&&navigationCounts&&entry._trainingSearch&&terms.every(term=>entry._trainingSearch.includes(term)));
+    const matchesAdditional=Boolean(!exactPrice&&!exactAvailability&&navigationCounts&&matchesStage(entry,ADDITIONAL_TASTING_SCOPE));
+    const matchesTraining=Boolean(!exactPrice&&!exactAvailability&&navigationCounts&&entry._trainingSearch&&terms.every(term=>entry._trainingSearch.includes(term)));
     if (!inCorpus && !matchesAdditional && !matchesTraining && (!countStages||(!entry._tastingTokens?.length&&!entry._tastingStageTokens?.[ADDITIONAL_TASTING_SCOPE]?.length))) return false;
     const familyMatches = state.family === 'All' || entry.family === state.family;
     const categoryMatches = state.category === 'All' || entry.category === canonicalCategory(state.family,state.category);
@@ -1771,6 +1780,9 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
       if (!terms.every(term=>(entry._trainingFieldTokens?.[field] || []).some(token=>field==='ingredients'?ingredientWordMatches(token,term):token.startsWith(term)))) return false;
     } else if(exactStrength) {
       if(!referenceStrengthMatches(entry.strength,exactStrength))return false;
+    } else if(exactAvailability) {
+      const qualifier=getWhiskeyMenuAvailabilityQualifier(entry);
+      if(!qualifier||exactAvailability!=='all'&&qualifier.kind!==exactAvailability)return false;
     } else if(exactPrice) {
       // Price-match placement membership was checked above; do not also
       // match its numeric text against tasting or identity words.
