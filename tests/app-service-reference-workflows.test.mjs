@@ -1202,8 +1202,8 @@ test('comparison shows separate dated independent tasting sources without substi
   const none=await mount('?drink=the-macallan-12-year');
   try{
     none.click('#profileSections > summary');none.click('[data-profile-section="profileCompare"]');
-    const source=none.$('#compareSearch');source.value='Buffalo Trace straight rye whiskey';source.dispatchEvent(new none.win.Event('input',{bubbles:true}));
-    none.click('[data-compare-id="buffalo-trace-straight-rye-whiskey"]');
+    const source=none.$('#compareSearch');source.value='Buffalo Trace rye expression';source.dispatchEvent(new none.win.Event('input',{bubbles:true}));
+    none.click('[data-compare-id="buffalo-trace-rye-expression"]');
     assert.equal(none.$('#compareIndependentTasting'),null);
   }finally{none.close();}
 });

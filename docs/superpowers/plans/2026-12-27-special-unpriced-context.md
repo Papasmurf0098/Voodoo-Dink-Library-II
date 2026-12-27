@@ -1,0 +1,3 @@
+# Special lookup without a verified rate
+
+Goal: after a special source note changes, the remaining menu-special lookup must not imply regular portion or ingredients. Use the existing explicit special-scan toggle even if the exact dated rate is unavailable; hide only separately scoped regular dish descriptions by default, label the missing rate and retain source-note access. A non-regular special-only row keeps its recorded components. Ordinary and typed searches stay as before. Test using a changed synthetic burger note and separate narrower scopes; no actual source data edits. Retain exact current price rows and practice eligibility, route and focus behavior. RED then GREEN and affected regression suite.
