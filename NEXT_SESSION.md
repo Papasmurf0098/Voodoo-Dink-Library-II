@@ -1,5 +1,9 @@
 # Voodoo Drink Library II · verified recovery handoff
 
+## Candidate 878 — combined Dessert price matches
+
+Exact equivalent Lunch/Dinner daypart, portion, source and checked date required to group. Dessert projection or both matched parts may combine, but Lunch-only remains separate. RED2→GREEN2; affected30/30 each zone. Next: complete remaining exact strength reference evidence, preserve distinctions.
+
 ## Candidate 877 — same-tab selected dish price recovery
 
 Bounded exact ID, query text and ordinary service saved only in local history state. Reparse and revalidate against loaded food; if food unavailable, hold private pending context without showing evidence and validate after retry. Mismatched, invalid and stale records excluded. Next: group combined Dessert and equal regular-daypart matches without losing precision.

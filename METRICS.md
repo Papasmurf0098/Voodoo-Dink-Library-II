@@ -2,6 +2,7 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
+| 878 candidate | Beignets Dessert $12.99 now one explicitly matched Lunch / Dinner row instead of two unmarked rows; Any service identical matches likewise one. Lunch-only remains two rows with only Lunch marked. RED2→GREEN2; affected30/30 each zone. |
 | 877 candidate | Same-tab exact selected-dish match recovers on reload or menu retry rather than requiring repeat lookup. Synthetic invalid ID, range, special service, unmatched amount and fresh public route restore no marker; current exact portion remains after valid recovery. RED2→GREEN3; broad89/89 each zone. |
 | 876 candidate | Six exact ABV/proof references: 164→170/187 matching,17 recorded-only. Separate Clase Azul links and source scope guards. RED2→GREEN2 after correcting normalized Proper No. Twelve identity; broad79/79 each zone; no venue data changes. |
 | 875 candidate | One fewer disclosure tap to read exact matching second dish price; synthetic Gumbo Lunch $11.99 small shown, $21.99 large remains in full rates; changing to unmatched $20 clears cue but preserves selected dish and open disclosure. Same-tab versus public route tested. RED2→GREEN2; final59/59 each zone. |

@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 877;
+const APP_REVISION = 878;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -3958,10 +3958,13 @@ function regularDishPricesMarkup(dish,{table=false,priceQuery=null}={}){
   if(!rates.length)return !table&&regularDishPriceNeedsRecheck(dish)?'<p class="dish-price-recheck service-scope">Regular menu price needs recheck; confirm current amount and portion.</p>':'';
   const context=!table&&selectedDishPriceContext?.id===dish.id?selectedDishPriceContext:null;
   const matches=context?matchingRegularDishPriceRates(dish,context.query,context.service):table&&priceQuery?matchingRegularDishPriceRates(dish,priceQuery):[];
-  const same=!matches.length&&rates.length===2&&rates[0].rate===rates[1].rate&&rates[0].portion===rates[1].portion;
+  const equivalent=rates.length===2&&rates[0].service==='Lunch'&&rates[1].service==='Dinner'&&rates[0].rate===rates[1].rate&&rates[0].portion===rates[1].portion&&rates[0].sourceUrl===rates[1].sourceUrl&&rates[0].checkedAt===rates[1].checkedAt;
+  const projected=equivalent&&matches.find(ref=>ref.service==='Lunch / Dinner'&&ref.rate===rates[0].rate&&ref.portion===rates[0].portion);
+  const both=equivalent&&matches.length===2&&matches[0].service==='Lunch'&&matches[1].service==='Dinner'&&JSON.stringify(matches[0].matchedParts)===JSON.stringify(matches[1].matchedParts);
+  const same=equivalent&&(!matches.length||projected||both);
   const groups=same?[{...rates[0],service:'Lunch / Dinner'}]:rates;
   const rows=groups.map(rate=>{
-    const matched=matches.find(ref=>ref.service===rate.service&&ref.rate===rate.rate&&ref.portion===rate.portion);
+    const matched=same&&(projected||both&&matches[0])||matches.find(ref=>ref.service===rate.service&&ref.rate===rate.rate&&ref.portion===rate.portion);
     const value=matched?rate.rate.split(' / ').map(part=>matched.matchedParts.includes(part)?'<strong>'+escapeHtml(part)+'</strong>':escapeHtml(part)).join(' / '):'<strong>'+escapeHtml(rate.rate)+'</strong>';
     return `<span class="dish-regular-price-line${matched?' dish-selected-price-match':''}">${matched?'Matched price · ':''}${escapeHtml(rate.service)} ${value}</span>`;
   }).join('');

@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 878:** Dessert’s qualifying regular rate now explicitly matches both actual meal services once. Equal Lunch/Dinner matches can share one row; a Lunch-only match keeps Dinner separate, so the lookup never overstates the selected service.
+
 **Candidate 877:** The selected dish’s exact private budget match now survives same-tab reload and optional food-menu recovery after reconfirming current evidence. Ordinary re-selection, mismatched/invalid checkpoints and public links clear it; no private budget is encoded in the shared address.
 
 **Candidate 876:** Six exact numeric references now explicitly support matching strength fields: Clase Azul Plata and Reposado; Avión Reserva 44; Proper No. Twelve; Sailor Jerry Spiced Rum; and Garrison Brothers HoneyDew. The state-market and producer evidence remains separate from venue-bottle confirmation. 164→170 of 187 eligible reference cards have matching numeric support.
