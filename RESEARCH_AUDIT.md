@@ -904,3 +904,20 @@ The exact named product strengths match the existing catalog. No new nutrition, 
 | green-spot | [Pernod Ricard Austria 2025 catalog, printed p27](https://www.pernod-ricard.com/sites/default/files/2026-01/PRA_Produktbroschuere-2025_205x290_DNA9068_v11.pdf#page=14) — 40% ABV | Standard 70 cL listed Green Spot product; no Yellow Spot or wine-cask claim. |
 
 No source added for Tullamore D.E.W. from search excerpt because direct product page retrieval failed; no Yellow Spot strength source verified this batch.
+
+
+### Revision 851 — seven exact gin strength references (checked 2026-12-27)
+
+All match the unchanged catalog numbers. Four ABV-only, three both ABV/proof explicitly documented; no venue, serving, ingredient, nutrition or tasting claim added.
+
+| Catalog ID | Exact named source | Scope |
+|---|---|---|
+| st-george-terroir-gin | [2026 St. George sell sheet p4](https://stgeorgespirits.com/uploads/tradeSupport/SGS-Family-Sell-Sheet-2026.pdf#page=4) — 45% ABV | Named Terroir, 750/200 mL, ABV-only. |
+| st-george-botanivore | [2026 St. George sell sheet p4](https://stgeorgespirits.com/uploads/tradeSupport/SGS-Family-Sell-Sheet-2026.pdf#page=4) — 45% ABV | Separate named Botanivore field; ABV-only. |
+| the-botanist-islay-dry-gin | [The Botanist U.S. 750 mL](https://www.thebotanist.com/en-us/products/the-botanist-islay-dry-gin-750ml) — 46% ABV/92 proof | Standard named product, not Distiller Strength. |
+| aviation-american-gin | [Aviation producer](https://www.aviationgin.com/) — 42% ABV/84 proof | Final bottling step and product footer; 142-proof heart cut is intermediate. |
+| sipsmith-london-dry-gin | [Sipsmith U.S. London Dry](https://sipsmith.com/us/product/london-dry-gin/) — 41.6% ABV | Standard named 750 mL field, ABV-only. |
+| monkey-47-schwarzwald-dry-gin | [Monkey 47 product table](https://monkey47.com/nutritional-information) — 47% ABV | Combined table explicitly names standard dry, not the separate Sloe entry; ABV-only. |
+| gray-whale-gin | [Gray Whale Gin product and FAQ](https://graywhalespirits.com/pages/gin) — 43% ABV/86 proof | Named gin only. |
+
+Empress 1908 lacks a retrieved exact producer numeric field; no new source inferred. Matching eligible roster 99→106 of 188, 82 recorded only; legacy checkpoint remains exact.
