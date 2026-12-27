@@ -1,8 +1,4 @@
-# Voodoo · recovery handoff
-
-Verified commit anchors; [archive index](README.md).
-
-## Verified revision 1112 (archives from 813)
+# Recovery · verified 1117 (archives from 813)
 5bd319828fd53d46ef3260225dbf658bd9587586
 a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0
 6e756cbd97764b0c09c44cf71f44eeaba70b6e84
@@ -37,6 +33,9 @@ ffd31706f645f86cc9dc8ec93da8fac041f20c93
 a17d8939de3f2f86baf4f19217e3a79a14e74395
 5da45119699f83127e6798d5da334e5b63bcab66
 2b88e1264f0bc96de97ea83b5778941250561aa6
+1ed043b70e9fafd757309c982d395969a30253be
+
+[Archive index](README.md).
 
 Verified 1056: 1,993 per zone, 326 paths; [full recovery](NEXT_SESSION_HISTORY_through-1056.md).
 
@@ -58,43 +57,42 @@ Verified 1087: [full recovery](NEXT_SESSION_HISTORY_through-1087.md).
 
 Verified 1092: [full recovery](NEXT_SESSION_HISTORY_through-1092.md).
 
-## Verified 1097 (PR288)
+## Earlier verified releases
 
-Main c8c4735e7451b1456055a5d0f51912e637176c75; CI 2083/2083 each zone,44 hashes; Pages 374 exact paths. Chrome named primary finish practice reload and stage isolation, original field inspect/return, five guide jumps. 320×568/root32 preview 1033.7→928.4px, exact dates/notes and cited full reference. Physical phone unverified.
+- 1097: 2,083 per zone, 374 paths; [recovery](NEXT_SESSION_HISTORY_through-1097.md).
+- 1102: 2,096 per zone, 380 paths; [recovery](NEXT_SESSION_HISTORY_through-1102.md).
+- 1107: 2,110 per zone, 386 paths; [recovery](NEXT_SESSION_HISTORY_through-1107.md).
+- 1112: 2,137 per zone, 393 paths; [recovery](NEXT_SESSION_HISTORY_through-1112.md).
 
-## Verified 1102 (PR289)
+## Verified 1117 (PR292)
 
-Main a17d8939de3f2f86baf4f19217e3a79a14e74395; CI 2096 per zone,44 hashes; Pages 380 paths (one transient 503 retried exactly). Chrome exact independent finish recovery, paired original marks and reciprocal source jumps. Rapid nested source reload before focus lost marks and open state; 1105 fixes this.
+Main 1ed043b70e9fafd757309c982d395969a30253be; corrected CI 2,153/2,153 each zone and full local NY. Pages 399 exact paths (one transient 503 retried). Chrome exact limited/supplies-last/unassigned answers, 25/8/33 roster, filtered zero, dated source focus reload and Back; marked comparison immediately after material confirmation, unmarked ordering intact. [Exact recovery archive](NEXT_SESSION_HISTORY_through-1117.md).
 
-## Verified 1107 (PR290)
+## Candidate 1127 — explicitly selected shared pairing follows the displayed dish, including changed inherited dish; no one-sided recall.
 
-Main 5da45119699f83127e6798d5da334e5b63bcab66; CI 2110/2110 each zone,44 hashes; Pages 386 exact files. Chrome named primary, independent, original glass/garnish and reviewed roast-chicken pairing inspect/reload/Back all preserve revealed name, answer and focus; global dish stays empty. Immediate nested Bellini/Black Magic source reload retains open exact ingredients field, 0.75 oz Rosemary Syrup mark and field focus.
+## Candidate 1126 — one-tap pause/return to the exact prepared comparison; retain checkpoint.
 
-## Verified 1112 (PR291)
+## Candidate 1125 — prepare uniquely shared price or displayed reviewed dish study; stale dish action removed, dormant menu return.
 
-Main 2b88e1264f0bc96de97ea83b5778941250561aa6; CI 2,137/2,137 per zone, 44 hashes. Pages 393/393 exact paths (one transient 503 retried). In Chrome, named price, explicit ABV and proof practice reveal only matched source/placement and reload/Back returns same answer/focus. Eagle Rare limited, Weller Special Reserve while supplies last, unmarked Monkey Shoulder and Pappy Flight remain distinct; comparison no stock inference. [Verification archive](NEXT_SESSION_HISTORY_through-1112.md).
+## Candidate 1124 — source-specific independent, original-field and numeric study detours.
 
-## Candidate 1122 — fixed public availability/study geometry probes; keep confirmation adjacent and benchmark instrumentation exact.
+## Candidate 1123 — comparison prepares primary study, exact return and dormant dish recovery.
+
+## Candidate 1122 — public QA scenarios; preserve CI fixes.
 
 ## Candidate 1121 — consistent status pill and dated accessible menu links.
 
 ## Candidate 1120 — six historical availability: dated menu non-match, not stock/discontinuation.
 
-## Candidate 1119 — five exact two-drink Study examples in existing collapsed guide.
+## Candidate 1119 — five exact Study guide examples.
 
 ## Candidate 1118 — study recovery focuses eligible practice; otherwise exact reference.
 
-## Candidate 1117 — limited-marker evidence gap; verified 1112 archive.
+## Published 1113–1117
 
-## Candidate 1116 — marked comparison evidence after strength and material confirmation.
+Candidate 1117 · Candidate 1116 · Candidate 1115 · Candidate 1114 · Candidate 1113
 
-## Candidate 1115 — availability source focus survives reload.
-
-## Candidate 1114 — dated 33/25/8 rosters; filters retained.
-
-## Candidate 1113 — exact named menu-availability question.
-
-Dated menu evidence and source; not stock.
+[Exact 1117 recovery archive](NEXT_SESSION_HISTORY_through-1117.md).
 
 ## Published 1108–1112
 
