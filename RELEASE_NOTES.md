@@ -16,6 +16,8 @@
 
 **Verified 1051:** 1980 tests per zone,326 exact paths; spoken service queries and directional comparisons. [PR279](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/279).
 
+**Candidate 1060:** Preserve fixed modal shell on manual reference jumps, returns and native outer scroll.
+
 **Candidate 1059:** Responsive QA flags vertical modal toolbar/close escape and hit obstruction.
 
 **Candidate 1058:** Prevent outer modal scroll from hiding toolbar during source navigation.
@@ -80,7 +82,7 @@ Earlier release notes and full verified history are preserved at exact source.
 
 Exact historical snapshots: [Through 499](RELEASE_NOTES_HISTORY_through-499.md) · [Through 635](RELEASE_NOTES_HISTORY_through-635.md) · [Through 710](RELEASE_NOTES_HISTORY_through-710.md) · [Through 813](RELEASE_NOTES_HISTORY_through-813.md) · [Through 899](RELEASE_NOTES_HISTORY_through-899.md). [Latest archive manifest](audits/docs-archive-through-899.json).
 
-[Archive 916](RELEASE_NOTES_HISTORY_through-916.md). [Archive manifest](audits/docs-archive-through-916.json).
+[v916](RELEASE_NOTES_HISTORY_through-916.md). [Archive manifest](audits/docs-archive-through-916.json).
 
 - Candidate 925: canonical named source chart heading and row count, alias-safe.
 
@@ -92,41 +94,41 @@ Exact historical snapshots: [Through 499](RELEASE_NOTES_HISTORY_through-499.md) 
 
 - Candidate 929: exact Happy Hour and Bourbon Bash named rosters link their separate counted group-price chart; restore search retains the roster.
 
-[Archive 929](RELEASE_NOTES_HISTORY_through-929.md). [Manifest](audits/docs-archive-through-929.json).
+[v929](RELEASE_NOTES_HISTORY_through-929.md). [Manifest](audits/docs-archive-through-929.json).
 
-[Archive 939](RELEASE_NOTES_HISTORY_through-939.md). [Manifest](audits/docs-archive-through-939.json).
+[v939](RELEASE_NOTES_HISTORY_through-939.md). [Manifest](audits/docs-archive-through-939.json).
 
-[Archive 947](RELEASE_NOTES_HISTORY_through-947.md). [Manifest](audits/docs-archive-through-947.json).
+[v947](RELEASE_NOTES_HISTORY_through-947.md). [Manifest](audits/docs-archive-through-947.json).
 
-[Archive 954](RELEASE_NOTES_HISTORY_through-954.md). [Manifest](audits/docs-archive-through-954.json).
+[v954](RELEASE_NOTES_HISTORY_through-954.md). [Manifest](audits/docs-archive-through-954.json).
 
-[Archive 959](RELEASE_NOTES_HISTORY_through-959.md). [Manifest](audits/docs-archive-through-959.json).
+[v959](RELEASE_NOTES_HISTORY_through-959.md). [Manifest](audits/docs-archive-through-959.json).
 
-[Archive 965](RELEASE_NOTES_HISTORY_through-965.md). [Manifest](audits/docs-archive-through-965.json).
+[v965](RELEASE_NOTES_HISTORY_through-965.md). [Manifest](audits/docs-archive-through-965.json).
 
-[Archive 971](RELEASE_NOTES_HISTORY_through-971.md). [Manifest](audits/docs-archive-through-971.json).
+[v971](RELEASE_NOTES_HISTORY_through-971.md). [Manifest](audits/docs-archive-through-971.json).
 
-[Archive 976](RELEASE_NOTES_HISTORY_through-976.md). [Manifest](audits/docs-archive-through-976.json).
+[v976](RELEASE_NOTES_HISTORY_through-976.md). [Manifest](audits/docs-archive-through-976.json).
 
-[Archive 981](RELEASE_NOTES_HISTORY_through-981.md). [Manifest](audits/docs-archive-through-981.json).
+[v981](RELEASE_NOTES_HISTORY_through-981.md). [Manifest](audits/docs-archive-through-981.json).
 
-[Archive 987](RELEASE_NOTES_HISTORY_through-987.md). [Manifest](audits/docs-archive-through-987.json).
+[v987](RELEASE_NOTES_HISTORY_through-987.md). [Manifest](audits/docs-archive-through-987.json).
 
-[Archive 992](RELEASE_NOTES_HISTORY_through-992.md). [Manifest](audits/docs-archive-through-992.json).
+[v992](RELEASE_NOTES_HISTORY_through-992.md). [Manifest](audits/docs-archive-through-992.json).
 
-[Archive 999](RELEASE_NOTES_HISTORY_through-999.md). [Manifest](audits/docs-archive-through-999.json).
+[v999](RELEASE_NOTES_HISTORY_through-999.md). [Manifest](audits/docs-archive-through-999.json).
 
-[Archive 1006](RELEASE_NOTES_HISTORY_through-1006.md). [Manifest](audits/docs-archive-through-1006.json).
+[v1006](RELEASE_NOTES_HISTORY_through-1006.md). [Manifest](audits/docs-archive-through-1006.json).
 
-[Archive 1012](RELEASE_NOTES_HISTORY_through-1012.md). [Manifest](audits/docs-archive-through-1012.json).
+[v1012](RELEASE_NOTES_HISTORY_through-1012.md). [Manifest](audits/docs-archive-through-1012.json).
 
-[Archive 1018](RELEASE_NOTES_HISTORY_through-1018.md). [Manifest](audits/docs-archive-through-1018.json).
+[v1018](RELEASE_NOTES_HISTORY_through-1018.md). [Manifest](audits/docs-archive-through-1018.json).
 
-[Archive 1024](RELEASE_NOTES_HISTORY_through-1024.md). [Manifest](audits/docs-archive-through-1024.json).
+[v1024](RELEASE_NOTES_HISTORY_through-1024.md). [Manifest](audits/docs-archive-through-1024.json).
 
-[Archive 1030](RELEASE_NOTES_HISTORY_through-1030.md). [Manifest](audits/docs-archive-through-1030.json).
+[v1030](RELEASE_NOTES_HISTORY_through-1030.md). [Manifest](audits/docs-archive-through-1030.json).
 
-[Archive 1035](RELEASE_NOTES_HISTORY_through-1035.md). [Manifest](audits/docs-archive-through-1035.json).
+[v1035](RELEASE_NOTES_HISTORY_through-1035.md). [Manifest](audits/docs-archive-through-1035.json).
 
 [Archive 1041](RELEASE_NOTES_HISTORY_through-1041.md). [Manifest](audits/docs-archive-through-1041.json).
 

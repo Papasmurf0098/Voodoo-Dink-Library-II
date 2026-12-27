@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1059;
+const APP_REVISION = 1060;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -1139,7 +1139,10 @@ function bindEvents() {
   elements.profilePanel.addEventListener('compositionend', (event) => {
     if (event.target.id === 'compareSearch') { compareComposing.delete(event.target); renderCompareResults(event.target.value); rememberProfilePosition(); }
   });
-  elements.profilePanel.addEventListener('scroll', rememberProfilePosition, true);
+  elements.profilePanel.addEventListener('scroll',event=>{
+    if(event.target===elements.profilePanel){resetProfileShellScroll();return;}
+    rememberProfilePosition(event);
+  },true);
   elements.profilePanel.addEventListener('focusin',event=>{
     const target=event.target;
     if(target.matches?.('#profileAdditionalExplore [data-action="browse-reference-note"]')&&!target.dataset.referenceDish)
@@ -1276,8 +1279,7 @@ function handleClick(event) {
       const chooser = sectionLink.closest('#profileSections');
       if (chooser) chooser.open = false;
       if (section.tagName === 'DETAILS') section.open = true;
-      target.scrollIntoView?.({ block: 'start', behavior: 'instant' });
-      target.focus({ preventScroll: true });
+      focusProfileReadingTarget(target);
     }
     return;
   }
@@ -2257,7 +2259,7 @@ function handleClick(event) {
         setProfilePairingNavActive(controls,'');target=controls.select;
       }
     }
-    if(target){target.scrollIntoView?.({block:'start',behavior:'instant'});target.focus({preventScroll:true});rememberProfilePosition();flushProfilePosition();}
+    if(target){focusProfileReadingTarget(target);rememberProfilePosition();flushProfilePosition();}
   } else if(['profile-strength-source-jump','service-strength-source-jump','profile-strength-source-return'].includes(action)){
     const source=elements.profilePanel.querySelector('#profileSources'),heading=source?.querySelector('#profileProductStrengthEvidenceTitle');
     const jump=elements.profilePanel.querySelector('[data-action="profile-strength-source-jump"]'),service=elements.profilePanel.querySelector('[data-action="service-strength-source-jump"]'),back=source?.querySelector('[data-action="profile-strength-source-return"]');
@@ -2266,7 +2268,7 @@ function handleClick(event) {
     if(!returning){source.dataset.strengthOrigin=action==='service-strength-source-jump'?'service':'overview';source.open=true;}
     syncServiceEvidenceJump();
     const target=returning?(source.dataset.strengthOrigin==='service'&&service?service:jump):heading;
-    target.scrollIntoView?.({block:'start',behavior:'instant'});target.focus({preventScroll:true});rememberProfilePosition();flushProfilePosition();
+    focusProfileReadingTarget(target);rememberProfilePosition();flushProfilePosition();
   } else if (action === 'service-evidence-jump' || action === 'service-evidence-return') {
     const source=elements.profilePanel.querySelector('#profileSources'),heading=source?.querySelector('#latestEvidenceTitle');
     const jump=elements.profilePanel.querySelector('[data-action="service-evidence-jump"]');
@@ -2276,8 +2278,7 @@ function handleClick(event) {
     if(action==='service-evidence-jump')source.open=true;
     syncServiceEvidenceJump();
     const target=action==='service-evidence-jump'?heading:jump;
-    target.scrollIntoView?.({block:'start',behavior:'instant'});
-    target.focus({preventScroll:true});
+    focusProfileReadingTarget(target);
     rememberProfilePosition();flushProfilePosition();
   } else if (action === 'training-build-jump' || action === 'training-build-return') {
     const build=elements.profilePanel.querySelector('#profileTraining'),nav=build?.querySelector('#trainingFieldNavigation');
@@ -2288,8 +2289,7 @@ function handleClick(event) {
     if(action==='training-build-jump')build.open=true;
     syncTrainingBuildJump();
     const target=action==='training-build-jump'?nav:jump;
-    target.scrollIntoView?.({block:'start',behavior:'instant'});
-    target.focus({preventScroll:true});
+    focusProfileReadingTarget(target);
     rememberProfilePosition();flushProfilePosition();
   } else if (action === 'training-field-jump' || action === 'training-field-return') {
     const build=elements.profilePanel.querySelector('#profileTraining');
@@ -2300,8 +2300,7 @@ function handleClick(event) {
     const back=section?.querySelector('[data-action="training-field-return"]');
     if(!jump||!section||actionTarget!==(action==='training-field-jump'?jump:back))return;
     const target=action==='training-field-jump'?section:jump;
-    target.scrollIntoView?.({block:'start',behavior:'instant'});
-    target.focus({preventScroll:true});
+    focusProfileReadingTarget(target);
     rememberProfilePosition();flushProfilePosition();
   } else if (action === 'compare-confirmation-close') {
     const output=elements.profilePanel.querySelector('#compareOutput');
@@ -2310,8 +2309,7 @@ function handleClick(event) {
     if(!state.selectedId||!elements.profileLayer.classList.contains('is-open')||output?.hidden||!detail?.open||
        !detail.closest('#profileCompare')?.open||!summary||!actionTarget.isConnected||actionTarget!==detail.querySelector('[data-action="compare-confirmation-close"]'))return;
     detail.open=false;
-    summary.scrollIntoView?.({block:'start',behavior:'instant'});
-    summary.focus({preventScroll:true});
+    focusProfileReadingTarget(summary);
     checkpointComparisonPosition();
   } else if (action === 'compare-more') {
     expandCompareResults();
@@ -2322,7 +2320,7 @@ function handleClick(event) {
     const jump=output?.querySelector('[data-action="compare-jump-strength"]'),back=output?.querySelector('[data-action="compare-return-strength"]');
     if(!output||output.hidden||!compare.open||actionTarget!==(action==='compare-jump-strength'?jump:back)||!usableComparisonFocus(actionTarget,compare))return;
     const target=action==='compare-jump-strength'?output.querySelector('#compareStrengthHeading'):jump;
-    if(target&&usableComparisonFocus(target,compare)){target.scrollIntoView?.({block:'start',behavior:'instant'});target.focus({preventScroll:true});checkpointComparisonPosition();}
+    if(target&&usableComparisonFocus(target,compare)){focusProfileReadingTarget(target);checkpointComparisonPosition();}
   } else if (['compare-jump-pairings','compare-return-overview','compare-jump-tasting','compare-return-tasting','compare-jump-price','compare-return-price'].includes(action)) {
     const output=elements.profilePanel.querySelector('#compareOutput');
     const tasting=action==='compare-jump-tasting'||action==='compare-return-tasting';
@@ -2331,8 +2329,7 @@ function handleClick(event) {
     if(output&&!output.hidden&&actionTarget.isConnected&&output.contains(actionTarget)&&jump&&!jump.hidden){
       const destination=action.startsWith('compare-jump-')?output.querySelector(price?'#compareMenuPriceHeading':tasting?'#compareIndependentTastingTitle':'#comparePairingRow h4'):jump;
       if(destination){
-        destination.scrollIntoView?.({block:'start',behavior:'instant'});
-        destination.focus({preventScroll:true});
+        focusProfileReadingTarget(destination);
         checkpointComparisonPosition();
       }
     }
@@ -2343,8 +2340,7 @@ function handleClick(event) {
     const back=heading?.parentElement.querySelector('[data-action="compare-build-field-return"]');
     if(!jump||!heading||actionTarget!==(action==='compare-build-field-jump'?jump:back))return;
     const target=action==='compare-build-field-jump'?heading:jump;
-    target.scrollIntoView?.({block:'start',behavior:'instant'});
-    target.focus({preventScroll:true});
+    focusProfileReadingTarget(target);
     checkpointComparisonPosition();
   } else if (['compare-jump-recipe','compare-jump-recorded','compare-jump-build','compare-return-recipe'].includes(action)) {
     const output=elements.profilePanel.querySelector('#compareOutput');
@@ -2356,8 +2352,7 @@ function handleClick(event) {
       const destination=action==='compare-return-recipe'?jump:wantsBuild?build?.querySelector('summary'):recorded;
       if(destination){
         if(wantsBuild)build.open=true;
-        destination.scrollIntoView?.({block:'start',behavior:'instant'});
-        destination.focus({preventScroll:true});
+        focusProfileReadingTarget(destination);
         checkpointComparisonPosition();
       }
     }
@@ -5720,18 +5715,24 @@ function openProfile(id, trigger = document.activeElement, {studyTrainingSource=
 
 // Modal opening can defer focus. Retry only explicit source targets,
 // only while focus is unclaimed and the original dialog remains active.
-function focusProfileSource(target,id,retry=false){
+function resetProfileShellScroll(){
+  // The reader is the only intended scrolling viewport inside the modal.
+  // Fallback for engines where overflow:clip is unsupported.
+  if(elements.profilePanel.scrollTop)elements.profilePanel.scrollTop=0;
+}
+function focusProfileReadingTarget(target){
   target.scrollIntoView?.({block:'start',behavior:'instant'});
   target.focus({preventScroll:true});
-  // The modal shell must not scroll: only its inner reader may move.
-  // Fallback for engines that treat overflow:hidden as a scroll container.
-  if(elements.profilePanel.scrollTop)elements.profilePanel.scrollTop=0;
+  resetProfileShellScroll();
+}
+function focusProfileSource(target,id,retry=false){
+  focusProfileReadingTarget(target);
   const canRetry=()=>retry&&state.selectedId===id&&target.isConnected&&!closingProfile&&!profileBackPending&&
     elements.profileLayer.classList.contains('is-open')&&document.activeElement===document.body;
   if(canRetry())requestAnimationFrame(()=>{
     if(!canRetry())return;
-    target.focus({preventScroll:true});
-    if(canRetry())setTimeout(()=>{if(canRetry())target.focus({preventScroll:true});},300);
+    target.focus({preventScroll:true});resetProfileShellScroll();
+    if(canRetry())setTimeout(()=>{if(canRetry()){target.focus({preventScroll:true});resetProfileShellScroll();}},300);
   });
 }
 function renderProfile(id, { fromHistory = false, ingredientJump = false, tastingJump=false, trainingJump=false, reverseTraining=null, reverseCatalog=null, productNoteJump='', studyTrainingSource=null, studyIngredientSource=null, drinkQuestion='', drinkQuestionUnit='', drinkPairingDishId='' } = {}) {
@@ -5969,13 +5970,11 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
     } else if(noteTarget?.isConnected){
       focusProfileSource(noteTarget,id,true);
     } else if(pairingTarget?.isConnected){
-      pairingTarget.scrollIntoView?.({block:'start',behavior:'instant'});
-      pairingTarget.focus({preventScroll:true});
+      focusProfileReadingTarget(pairingTarget);
     } else if (ingredientTarget?.isConnected){
       focusProfileSource(ingredientTarget,id,Boolean(reverseCatalog||drinkQuestion));
     } else if(tastingTarget?.isConnected){
-      tastingTarget.scrollIntoView?.({block:'start',behavior:'instant'});
-      tastingTarget.focus({preventScroll:true});
+      focusProfileReadingTarget(tastingTarget);
     } else if (trainingTarget?.isConnected) {
       const destination = exactTrainingTarget || fieldTarget || trainingTarget;
       focusProfileSource(destination,id,Boolean(studyTrainingSource||reverseTraining||drinkQuestion));

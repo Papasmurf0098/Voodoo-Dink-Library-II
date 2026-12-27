@@ -14,43 +14,43 @@
 
 Exact historical snapshots: [Through 499](BACKLOG_HISTORY_through-499.md) · [Through 635](BACKLOG_HISTORY_through-635.md) · [Through 710](BACKLOG_HISTORY_through-710.md) · [Through 813](BACKLOG_HISTORY_through-813.md) · [Through 899](BACKLOG_HISTORY_through-899.md). [Latest archive manifest](audits/docs-archive-through-899.json).
 
-[Archive 916](BACKLOG_HISTORY_through-916.md). [Archive manifest](audits/docs-archive-through-916.json).
+[v916](BACKLOG_HISTORY_through-916.md). [Archive manifest](audits/docs-archive-through-916.json).
 
-[Archive 929](BACKLOG_HISTORY_through-929.md). [Manifest](audits/docs-archive-through-929.json).
+[v929](BACKLOG_HISTORY_through-929.md). [Manifest](audits/docs-archive-through-929.json).
 
-[Archive 939](BACKLOG_HISTORY_through-939.md). [Manifest](audits/docs-archive-through-939.json).
+[v939](BACKLOG_HISTORY_through-939.md). [Manifest](audits/docs-archive-through-939.json).
 
-[Archive 947](BACKLOG_HISTORY_through-947.md). [Manifest](audits/docs-archive-through-947.json).
+[v947](BACKLOG_HISTORY_through-947.md). [Manifest](audits/docs-archive-through-947.json).
 
-[Archive 954](BACKLOG_HISTORY_through-954.md). [Manifest](audits/docs-archive-through-954.json).
+[v954](BACKLOG_HISTORY_through-954.md). [Manifest](audits/docs-archive-through-954.json).
 
-[Archive 959](BACKLOG_HISTORY_through-959.md). [Manifest](audits/docs-archive-through-959.json).
+[v959](BACKLOG_HISTORY_through-959.md). [Manifest](audits/docs-archive-through-959.json).
 
-[Archive 965](BACKLOG_HISTORY_through-965.md). [Manifest](audits/docs-archive-through-965.json).
+[v965](BACKLOG_HISTORY_through-965.md). [Manifest](audits/docs-archive-through-965.json).
 
-[Archive 971](BACKLOG_HISTORY_through-971.md). [Manifest](audits/docs-archive-through-971.json).
+[v971](BACKLOG_HISTORY_through-971.md). [Manifest](audits/docs-archive-through-971.json).
 
-[Archive 976](BACKLOG_HISTORY_through-976.md). [Manifest](audits/docs-archive-through-976.json).
+[v976](BACKLOG_HISTORY_through-976.md). [Manifest](audits/docs-archive-through-976.json).
 
-[Archive 981](BACKLOG_HISTORY_through-981.md). [Manifest](audits/docs-archive-through-981.json).
+[v981](BACKLOG_HISTORY_through-981.md). [Manifest](audits/docs-archive-through-981.json).
 
-[Archive 987](BACKLOG_HISTORY_through-987.md). [Manifest](audits/docs-archive-through-987.json).
+[v987](BACKLOG_HISTORY_through-987.md). [Manifest](audits/docs-archive-through-987.json).
 
-[Archive 992](BACKLOG_HISTORY_through-992.md). [Manifest](audits/docs-archive-through-992.json).
+[v992](BACKLOG_HISTORY_through-992.md). [Manifest](audits/docs-archive-through-992.json).
 
-[Archive 999](BACKLOG_HISTORY_through-999.md). [Manifest](audits/docs-archive-through-999.json).
+[v999](BACKLOG_HISTORY_through-999.md). [Manifest](audits/docs-archive-through-999.json).
 
-[Archive 1006](BACKLOG_HISTORY_through-1006.md). [Manifest](audits/docs-archive-through-1006.json).
+[v1006](BACKLOG_HISTORY_through-1006.md). [Manifest](audits/docs-archive-through-1006.json).
 
-[Archive 1012](BACKLOG_HISTORY_through-1012.md). [Manifest](audits/docs-archive-through-1012.json).
+[v1012](BACKLOG_HISTORY_through-1012.md). [Manifest](audits/docs-archive-through-1012.json).
 
-[Archive 1018](BACKLOG_HISTORY_through-1018.md). [Manifest](audits/docs-archive-through-1018.json).
+[v1018](BACKLOG_HISTORY_through-1018.md). [Manifest](audits/docs-archive-through-1018.json).
 
-[Archive 1024](BACKLOG_HISTORY_through-1024.md). [Manifest](audits/docs-archive-through-1024.json).
+[v1024](BACKLOG_HISTORY_through-1024.md). [Manifest](audits/docs-archive-through-1024.json).
 
-[Archive 1030](BACKLOG_HISTORY_through-1030.md). [Manifest](audits/docs-archive-through-1030.json).
+[v1030](BACKLOG_HISTORY_through-1030.md). [Manifest](audits/docs-archive-through-1030.json).
 
-[Archive 1035](BACKLOG_HISTORY_through-1035.md). [Manifest](audits/docs-archive-through-1035.json).
+[v1035](BACKLOG_HISTORY_through-1035.md). [Manifest](audits/docs-archive-through-1035.json).
 
 [Archive 1041](BACKLOG_HISTORY_through-1041.md). [Manifest](audits/docs-archive-through-1041.json).
 

@@ -19,65 +19,65 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 
 [1012 metrics](METRICS_HISTORY_through-1012.md), [929 metrics](METRICS_HISTORY_through-929.md).
 
-[Archive 916](METRICS_HISTORY_through-916.md). [Archive manifest](audits/docs-archive-through-916.json).
+[v916](METRICS_HISTORY_through-916.md). [Archive manifest](audits/docs-archive-through-916.json).
 
 
-[Archive 929](METRICS_HISTORY_through-929.md). [Manifest](audits/docs-archive-through-929.json).
+[v929](METRICS_HISTORY_through-929.md). [Manifest](audits/docs-archive-through-929.json).
 
 
-[Archive 939](METRICS_HISTORY_through-939.md). [Manifest](audits/docs-archive-through-939.json).
+[v939](METRICS_HISTORY_through-939.md). [Manifest](audits/docs-archive-through-939.json).
 
-[Archive 947](METRICS_HISTORY_through-947.md). [Manifest](audits/docs-archive-through-947.json).
+[v947](METRICS_HISTORY_through-947.md). [Manifest](audits/docs-archive-through-947.json).
 
-[Archive 954](METRICS_HISTORY_through-954.md). [Manifest](audits/docs-archive-through-954.json).
+[v954](METRICS_HISTORY_through-954.md). [Manifest](audits/docs-archive-through-954.json).
 
-[Archive 959](METRICS_HISTORY_through-959.md). [Manifest](audits/docs-archive-through-959.json).
+[v959](METRICS_HISTORY_through-959.md). [Manifest](audits/docs-archive-through-959.json).
 
-[Archive 965](METRICS_HISTORY_through-965.md). [Manifest](audits/docs-archive-through-965.json).
-
-
-[Archive 971](METRICS_HISTORY_through-971.md). [Manifest](audits/docs-archive-through-971.json).
+[v965](METRICS_HISTORY_through-965.md). [Manifest](audits/docs-archive-through-965.json).
 
 
-[Archive 976](METRICS_HISTORY_through-976.md). [Manifest](audits/docs-archive-through-976.json).
+[v971](METRICS_HISTORY_through-971.md). [Manifest](audits/docs-archive-through-971.json).
 
 
-[Archive 981](METRICS_HISTORY_through-981.md). [Manifest](audits/docs-archive-through-981.json).
+[v976](METRICS_HISTORY_through-976.md). [Manifest](audits/docs-archive-through-976.json).
 
 
-
-[Archive 987](METRICS_HISTORY_through-987.md). [Manifest](audits/docs-archive-through-987.json).
-
-
-[Archive 992](METRICS_HISTORY_through-992.md). [Manifest](audits/docs-archive-through-992.json).
+[v981](METRICS_HISTORY_through-981.md). [Manifest](audits/docs-archive-through-981.json).
 
 
 
-[Archive 999](METRICS_HISTORY_through-999.md). [Manifest](audits/docs-archive-through-999.json).
+[v987](METRICS_HISTORY_through-987.md). [Manifest](audits/docs-archive-through-987.json).
+
+
+[v992](METRICS_HISTORY_through-992.md). [Manifest](audits/docs-archive-through-992.json).
+
+
+
+[v999](METRICS_HISTORY_through-999.md). [Manifest](audits/docs-archive-through-999.json).
 
 1006: 278 exact paths,1860 tests/zone; details in archive.
 
-[Archive 1006](METRICS_HISTORY_through-1006.md). [Manifest](audits/docs-archive-through-1006.json).
+[v1006](METRICS_HISTORY_through-1006.md). [Manifest](audits/docs-archive-through-1006.json).
 
 1012: 284 paths,1875 tests/zone; cache25/25. Details archived.
 
-[Archive 1012](METRICS_HISTORY_through-1012.md). [Manifest](audits/docs-archive-through-1012.json).
+[v1012](METRICS_HISTORY_through-1012.md). [Manifest](audits/docs-archive-through-1012.json).
 
 1018: 290 paths,1890 tests/zone; zero-match472→437px, full measures archived.
 
-[Archive 1018](METRICS_HISTORY_through-1018.md). [Manifest](audits/docs-archive-through-1018.json).
+[v1018](METRICS_HISTORY_through-1018.md). [Manifest](audits/docs-archive-through-1018.json).
 
 1024: 296 paths/1909 tests; narrow checks/cache details archived.
 
-[Archive 1024](METRICS_HISTORY_through-1024.md). [Manifest](audits/docs-archive-through-1024.json).
+[v1024](METRICS_HISTORY_through-1024.md). [Manifest](audits/docs-archive-through-1024.json).
 
 1030: 302 paths/1926 tests; narrow checks/cache details archived.
 
-[Archive 1030](METRICS_HISTORY_through-1030.md). [Manifest](audits/docs-archive-through-1030.json).
+[v1030](METRICS_HISTORY_through-1030.md). [Manifest](audits/docs-archive-through-1030.json).
 
 1035: 308 paths/1940 tests; budget answer507→472px; checks/cache archived.
 
-[Archive 1035](METRICS_HISTORY_through-1035.md). [Manifest](audits/docs-archive-through-1035.json).
+[v1035](METRICS_HISTORY_through-1035.md). [Manifest](audits/docs-archive-through-1035.json).
 
 1041 exact browser/cache measurements: [through 1046 archive](METRICS_HISTORY_through-1046.md).
 
