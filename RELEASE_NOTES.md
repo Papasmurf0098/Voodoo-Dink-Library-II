@@ -6,6 +6,18 @@
 
 **Verified revision 924 ([PR257](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/257)):** CI 1,632/1,632 each zone, Pages all3, expanded 183/183 exact published files, actual narrow chooser/food/recall verified.
 
+**Verified revision 929 ([PR258](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/258)):** CI both zones 1,648/1,648, exact local UTC also passed; Pages all3 jobs, 183/183 exact files. Actual 320×568 root32 chart/roster and return to original words verified.
+
+**Candidate 934:** After choosing a food-special dish, a zero-match beverage search can show the exact count of reviewed pairings reachable by clearing only the food words, keeping dish and all other filters.
+
+**Candidate 933:** Recognizes explicit spoken-number and food-menu wording variants; tested repeated reload with temporarily unavailable optional menu retains exact food lookup context. Actual dictation not verified.
+
+**Candidate 932:** Exact food program search explains pending or unavailable optional food data separately from drink results, with guarded retry and no focus theft on late recovery.
+
+**Candidate 931:** One focus-only contextual return from an exact food lookup to its global search action, without clearing local words or creating another history entry. Existing beverage reference action stays separate.
+
+**Candidate 930:** Exact typed food special searches offer eight separately counted source-menu shortcuts while preserving ordinary drink results, prior filters and selected pairing dish. Zero-result explicit submit focuses the actual food shortcut, not an empty list.
+
 **Candidate 924:** Compacted active five development documents below the unchanged 50 kB guard; preserved exact verified 916 main files and all archive links.
 
 **Candidate 923:** One optional venue-weekday shortcut in the existing Refine program chooser; revalidates stale midnight and preserves filter/back state. Recorded menu reference, not current service confirmation.
