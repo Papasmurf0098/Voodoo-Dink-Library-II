@@ -69,17 +69,17 @@ Main a17d8939de3f2f86baf4f19217e3a79a14e74395; CI 2096 per zone,44 hashes; Pages
 
 Main 5da45119699f83127e6798d5da334e5b63bcab66; CI 2110/2110 each zone,44 hashes; Pages 386 exact files. Chrome named primary, independent, original glass/garnish and reviewed roast-chicken pairing inspect/reload/Back all preserve revealed name, answer and focus; global dish stays empty. Immediate nested Bellini/Black Magic source reload retains open exact ingredients field, 0.75 oz Rosemary Syrup mark and field focus.
 
-## Candidate 1114 — dated qualifier rosters.
+## Candidate 1115 — exact named availability note/link focus survives reload; later deliberate focus wins.
 
-Exact Menu availability qualifiers / Menu limited availability / Menu while supplies last queries select 33 / 25 / 8 dated rows, preserving filters.
+## Candidate 1114 — dated rosters: 33/25/8 matches; filters retained.
 
 ## Candidate 1113 — exact named menu-availability question.
 
-Exact “Is [drink] available / in stock / limited?” or “Do we have [drink]?” gives dated menu evidence at search; one tap opens source, Back restores query. No fuzzy/historical resolution or stock claims; filters preserved.
+Exact named availability questions show dated menu evidence, source and Back; no stock claims.
 
 ## Candidate 1112 — exact venue whiskey listing qualifiers.
 
-Rechecked Palm Beach Gardens–linked menu HTML on Dec 27. 25 precisely mapped dagger rows and eight named Pappy’s Stash bottles receive concise dated menu-only limited/while-supplies-last qualifiers in cards, existing service brief and comparison; seven ambiguous mappings withheld. No live stock, release, price or promotion inference. Catalog unchanged; [source ledger](audits/whiskey-menu-availability-2026-12-27.json). Five exact verified 1107 docs archived to keep recovery compact.
+Rechecked Palm Beach Gardens–linked menu HTML on Dec 27. 25 precisely mapped dagger rows and eight named Pappy’s Stash bottles receive concise dated menu-only limited/while-supplies-last qualifiers in cards, existing service brief and comparison; seven ambiguous mappings withheld. No live stock, release, price or promotion inference. Catalog unchanged; [source ledger](audits/whiskey-menu-availability-2026-12-27.json). Five 1107 docs archived.
 
 ## Candidate 1111 — named explicit product-strength unit practice.
 
