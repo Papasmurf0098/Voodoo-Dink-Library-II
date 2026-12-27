@@ -28,23 +28,17 @@
 
 **Verified 1024:** 1,909 tests per zone; 296 exact public paths, cache retained 25 originals; proof and price-budget pairing workflows verified. [PR274](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/274).
 
+**Verified 1030:** 1,926 tests per zone; 302 exact public paths, fresh cache 25 originals verified; price comparison and direct budget pairings. [PR275](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/275).
+
+**Candidate 1034:** Preserve five exact verified 1030 documents and current recovery guidance.
+
 **Candidate 1033:** Preview short exact one/two-name ingredient and tasting results without removing source scope.
 
 **Candidate 1032:** Ask for two recorded flavor word groups within the same tasting stage and corpus.
 
 **Candidate 1031:** Ask for two known recorded ingredient word groups in the same source.
 
-**Candidate 1030:** Show names and recorded price placements for up to two exact, singly priced reviewed pairing results.
-
-**Candidate 1029:** Preserve all five verified 1024 development documents and update recovery guidance.
-
-**Candidate 1028:** Recognize a budget after one or two exact dish names as well as before them.
-
-**Candidate 1027:** Comparison price rows identify which drinks match the active library budget without conflating other rates.
-
-**Candidate 1026:** Exact regular-price question retains its ranking caveat in the comparison, including honest missing-price rows.
-
-**Candidate 1025:** Named regular-price comparison ranks only one matching published placement and opens price evidence.
+**Published candidates 1025–1030:** exact details in [1030 release archive](RELEASE_NOTES_HISTORY_through-1030.md).
 
 **Published candidates 1019–1024:** exact details in [1024 release archive](RELEASE_NOTES_HISTORY_through-1024.md).
 
@@ -111,3 +105,5 @@ Archive 1012: [Through 1012](RELEASE_NOTES_HISTORY_through-1012.md). [Manifest](
 Archive 1018: [Through 1018](RELEASE_NOTES_HISTORY_through-1018.md). [Manifest](audits/docs-archive-through-1018.json).
 
 Archive 1024: [Through 1024](RELEASE_NOTES_HISTORY_through-1024.md). [Manifest](audits/docs-archive-through-1024.json).
+
+Archive 1030: [Through 1030](RELEASE_NOTES_HISTORY_through-1030.md). [Manifest](audits/docs-archive-through-1030.json).

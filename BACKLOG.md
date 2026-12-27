@@ -2,7 +2,7 @@
 
 | Priority | Work | Acceptance / guard |
 |---|---|---|
-| 1 | Direct-answer layout | Verified 992/1006/1018 narrow enlarged-text checks improved answer height while retaining complete scope and controls. Exact results in archived metrics. |
+| 1 | Direct-answer layout | Verified 992/1006/1018 narrow enlarged-text checks improved answer height while retaining complete scope and controls. Exact results in archived metrics. 1030 two-name budget answer measured 507 CSS px at 320×568/root32; next refine redundant wording without hiding prices, headings, scope or actions. |
 | 1 | Practical restaurant-service friction | Reproduce a real task, reduce taps/clutter, retain exact scope and evidence; use existing menu/price/detail/pairing workflows rather than adding redundant dashboards. |
 | 1 | Alternate-market strength variance | Candidate 872 treats Monkey Shoulder Virginia ABC 43% vs recorded 40% as separate market references, offers label-check and prevents unqualified recall. No venue claim. Review other variants only with exact source evidence. |
 | 2 | Evidence breadth | 301 supplemental references. Add only materially distinct exact samples. Unresolved private barrels/flights and variants require source/label evidence; Proverb independent dated reference withheld after Dec27 search. |
@@ -47,3 +47,5 @@ Archive 1012: [Through 1012](BACKLOG_HISTORY_through-1012.md). [Manifest](audits
 Archive 1018: [Through 1018](BACKLOG_HISTORY_through-1018.md). [Manifest](audits/docs-archive-through-1018.json).
 
 Archive 1024: [Through 1024](BACKLOG_HISTORY_through-1024.md). [Manifest](audits/docs-archive-through-1024.json).
+
+Archive 1030: [Through 1030](BACKLOG_HISTORY_through-1030.md). [Manifest](audits/docs-archive-through-1030.json).
