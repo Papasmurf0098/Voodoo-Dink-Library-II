@@ -63,6 +63,11 @@ Verified [1127 (PR294)](NEXT_SESSION_HISTORY_through-1127.md): 2,189 tests/zone;
 ## Verified 1133 (PR295)
 Main 5ef2befbc6e8d1d2a10dda295c4ff9286f081354; 2,212 tests/zone, 411 exact paths; Chrome historical wording, reversed proof/price/stage and original component reload/return. [Exact archive](NEXT_SESSION_HISTORY_through-1133.md).
 
+## Verified 1138 (PR296)
+Main 224954e3f5ad80df0694690a17e4d9394438c23b, exact tree; 2,232/2,232 both CI zones and local NY, 417 exact paths. Five fully visible/hit-tested actions at CSS 320×568/root32; proof y−2012→194, hidden-answer reveal and exact focus return. [Exact archive](NEXT_SESSION_HISTORY_through-1138.md).
+
+## Candidate 1147 — immutable verified 1138 archive and measured responsive baseline.
+
 ## Candidate 1146 — five public name-choice QA scenes, fixed-kind focus trace, enabled choice visibility and center-hit geometry.
 
 ## Candidate 1145 — suppress deferred source focus during requested close; explicit menu retry focuses the validated name, not newer queries.

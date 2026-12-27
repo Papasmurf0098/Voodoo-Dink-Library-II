@@ -24,6 +24,7 @@ Earlier: [916 snapshot](METRICS_HISTORY_through-916.md).
 | Verified1117 | 2,153 tests per zone; 399 paths exact, one 503 retry; Details archived. |
 | Verified1122 | 2,167 tests/zone; 399 exact paths. Five 320×568/root32 scenes: zero measured overflow and effective targets under 44px; profile and comparison toolbar fully visible. |
 | Verified1127 | 2,189 tests/zone, 405 exact paths. 320×568/root32 generic prepare/return: 96.6px high, center hit, zero issues/short targets; direct proof prepare top −2,011.6px before 1134. |
+| Verified1138 | 2,232 tests per zone and 417 exact paths; Chrome simulated 320×568/root32: proof action y−2012→194, 97px visible; price 97px, independent/original/pairing each 137px visible; all five center hit true, zero overflow/effective short targets. |
 | Verified1133 | 2,212 tests/zone; 411 exact paths; exact reversed price and independent stages, shared original marks/reload/return. |
 | Physical device | Desktop CSS viewport and text simulation only; physical iPhone/VoiceOver/install-disconnect unverified. |
 
@@ -90,3 +91,5 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 [Archive 1127](METRICS_HISTORY_through-1127.md).
 
 [Archive 1133](METRICS_HISTORY_through-1133.md).
+
+[Archive 1138](METRICS_HISTORY_through-1138.md).
