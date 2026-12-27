@@ -8,11 +8,11 @@ Verified revision 1046: [PR278](https://github.com/Papasmurf0098/Voodoo-Dink-Lib
 
 ## Quick guide
 
-- **Search:** names, price, flavor, proof or questions such as “How much does Gumbo Ya Ya cost?” and “Which cocktails contain lemon and orgeat?” and “Which bourbons have vanilla on the palate?”. Small exact results preview names. Zero two-group results offer separate counted single-group searches; Back restores the question. Quoted words match exactly; primary/independent tastes and training ingredients stay separate. One or two uniquely conflicting public filters can be cleared and restored explicitly. No allergen clearance.
+- **Search:** names, prices, flavors, proof and exact questions (“How much does Gumbo Ya Ya cost?”, “Which cocktails contain lemon and orgeat?”). Small results preview names; zero two-group results offer separate counted groups and Back. Exact quoted words, separate primary/independent tasting and training. Jump to example topics; explicitly clear/restore one or two conflicting public filters. No allergen clearance.
 - **Refine:** family/category, dish, flavor, strength evidence, menu status/section, corpus (all, recorded ingredients, training, primary/independent tasting). Seven dated program/weekday shortcuts accept exact spoken cost questions; no eligibility/service proof. Regular prices keep units, promotions separate.
 - **Profiles:** service brief: documented palate/expectation, pairings, strength and caveats; full stages and conditional sources remain. Priced profiles link directly to recorded menu price. Saved label-check group: blank inspection checklist, not stock/proof confirmation.
-- **Food:** named components, service, regular price/portion or dated special. Kids/sides/ordering/allergen guides are source references only. One/two dishes show shared/separate suggestions and reasons. Ask “Which beers under $8 pair with Frenchmen Fried Oysters?” for recorded regular placement matches, or name two dishes for shared options; clear only a restrictive budget and restore it explicitly. One/two singly priced matches preview exact names/rates. Exact returns retain context.
-- **Compare:** identity, palate, strength, recipe/price placements, training and evidence. Higher/lower ABV and proof questions land on strength references; general comparisons keep overview. “Which is cheaper/more expensive: Bellini or Aperol Spritz?” compares matching regular placements only; never rank differing units/multiple placements. No venue bottle or serving-size claim.
+- **Food:** recorded components, service, regular rates/portions and dated specials. Named component examples highlight menu wording or distinct drink notes/original training; no absence/allergen inference. Kids/sides/ordering/allergen guides: sources only. One/two dishes offer shared/separate pairings and reasons. “Which beers under $8 pair with Frenchmen Fried Oysters?” keeps exact regular placements; clear/restore budget explicitly. Tiny results preview exact names/rates.
+- **Compare:** identity, palate, strength, recipe/price placements, training/evidence. Highlighted outcomes keep qualifiers. Higher/lower ABV/proof lands on source; general comparison keeps overview. Cheaper/more expensive compares same regular placements only; no different units, venue bottle or serving-size claim.
 - **Study:** optional ten-card source-specific tasting, builds, ingredients, techniques, styles, food, price/strength. Pause/resume; no streaks/timers or silent checkpoint migration.
 - **Original training:** exact build lines/PDFs with measures, garnish, ice/method; historical/current recipes separate.
 - **Detailed workflows:** [Verified 999 guide and history](README_HISTORY_through-999.md), [research evidence](RESEARCH_AUDIT.md), [release notes](RELEASE_NOTES.md).
@@ -41,7 +41,7 @@ git diff --check
 cmp data/drinks.json drinks.json
 ```
 
-No application build step. GitHub Actions validates the entire check suite on Node 22 in America/New_York and Node 24 in UTC on PRs and pushes; jobs explicitly assert the runtime time zone. Verify the exact tested branch/tree, merge only after passing CI, and independently confirm Pages deployment and live assets. The [responsive QA fixture](tests/browser/layout.html) measures desktop rendering at CSS widths 320, 390 and 768 and heights 568, 720 and 844; it distinguishes raw small native controls from effective label-covered targets. Measurements are not physical-device or actual user behavior.
+No build step. CI checks Node22/America/New_York and Node24/UTC on PR/push, asserts zones. Verify exact tested tree, merge after CI, independently confirm Pages and live bytes. [Responsive QA fixture](tests/browser/layout.html): desktop CSS widths320/390/768 and heights568/720/844, label-covered effective targets. Not physical-device/user behavior.
 
 Core files:
 
@@ -109,5 +109,5 @@ Archive 1035: [README](README_HISTORY_through-1035.md) · [NEXT_SESSION](NEXT_SE
 
 Archive 1041: [README](README_HISTORY_through-1041.md) · [NEXT_SESSION](NEXT_SESSION_HISTORY_through-1041.md) · [BACKLOG](BACKLOG_HISTORY_through-1041.md) · [METRICS](METRICS_HISTORY_through-1041.md) · [RELEASE_NOTES](RELEASE_NOTES_HISTORY_through-1041.md). [Manifest](audits/docs-archive-through-1041.json).
 
-Archive 1046: [Through 1046](README_HISTORY_through-1046.md). [Manifest](audits/docs-archive-through-1046.json).
+[Archive 1046](README_HISTORY_through-1046.md). [Manifest](audits/docs-archive-through-1046.json).
 [Recovery archive](NEXT_SESSION_HISTORY_through-1046.md) · [Backlog archive](BACKLOG_HISTORY_through-1046.md) · [Metrics archive](METRICS_HISTORY_through-1046.md) · [Release archive](RELEASE_NOTES_HISTORY_through-1046.md).

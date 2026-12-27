@@ -37,21 +37,41 @@
 
 Verified live 1046 · [PR278](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/278) tree58e7bb5efd0dd3459649b467b1c878ccd958cd48, exact merge b2af90ee2f14723cab3a8062b9b04c51730c4e82. [CI52114896922](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52114896922) NY22/UTC24 1970/1970 each (local NY same),44 hashes, zero fail/cancel/skip/todo. [Pages52116451951](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52116451951) all3 successful,320/320 public paths. Actual Chrome 1041 two actions→1046 one to clear exact Wine/Red wine pair while retaining Listed; exact Compare focused; explicit prior URL restored. Single-filter return also verified route/focus. Normal close/reopen update. Prior1041 cache19/19 +25 PDFs verified, not recounted on1046. Desktop only; no physical phone/VoiceOver/disconnect. User report13:37 UTC.
 
-Earlier verification: [1046 exact recovery archive](NEXT_SESSION_HISTORY_through-1046.md), [1041 archive](NEXT_SESSION_HISTORY_through-1041.md), [1035 archive](NEXT_SESSION_HISTORY_through-1035.md).
+Earlier: [1046 archive](NEXT_SESSION_HISTORY_through-1046.md), [1041 archive](NEXT_SESSION_HISTORY_through-1041.md), [1035 archive](NEXT_SESSION_HISTORY_through-1035.md).
 
 ## Resume the current batch
 
+## Candidate 1056 — discoverable source-specific component outcomes.
+
+Emphasize scoped recorded/original findings (including unknown), not unqualified ingredient names. Two examples plus explicit wording-only caution; exact existing action/filters unchanged. RED2→GREEN2.
+
+## Candidate 1055 — separate drink component references.
+
+Exact drink checks separate recorded notes/original lines, preserve conflicts and no absence/allergen clearance. Training-only hit opens original ingredients; filter recovery intact. RED3→GREEN3.
+
+## Candidate 1054 — exact recorded dish component check.
+
+Exact dish phrase mention, not inclusion/absence; optional wording/date/scope, no recipe/allergen clearance. Filters/detail retained, term updates, wait for menu. RED3→GREEN3.
+
+## Candidate 1053 — example-topic jump.
+
+Actual Chrome1046 320×568/root32: guide4125px, Drink heading1701px down. Topic jumps focus/scroll without query/filter change; close returns summary. RED3→GREEN3, original guard retained. Recheck live.
+
+## Candidate 1052 — rectangular direct-answer card and outcome emphasis.
+
+Chrome1046 320×568/root32 ABV answer542.4×263px, pill border crossed text corners; zero overflow/effective undersize. Rectangular12px and explicit outcome emphasis; text/type/targets retained. RED2→GREEN2; remeasure.
+
 ## Candidate 1051 — directional exact comparisons.
 
-Lower ABV/proof and higher regular price/more expensive ask the same scoped numeric comparison in requested direction; preserve unknown/equal/unit safeguards and original price rank in source panel. Ambiguous stronger still rejected. RED2→GREEN2.
+Lower ABV/proof, higher regular price; exact direction and unknown/equal/unit safeguards; source rank retained, ambiguous stronger rejected. RED2→GREEN2.
 
 ## Candidate 1050 — exact archive of verified 1046.
 
-Five published documents preserved byte-for-byte, active handoff updated.
+Five exact published docs; current handoff.
 
 ## Candidate 1049 — spoken source programs.
 
-Exact spoken food/beverage groups/sections open existing rows, study or rosters; no inferred price/eligibility. RED2→GREEN2.
+Spoken program scope opens existing rows/study/roster; no inferred rate or eligibility. RED2→GREEN2.
 
 ## Candidate 1048 — natural price and strength questions.
 
@@ -322,44 +342,44 @@ Named pairing keeps dormant marker without dish filter; validate drink/scope, th
 
 Exact historical snapshots: [Through 499](NEXT_SESSION_HISTORY_through-499.md) · [Through 635](NEXT_SESSION_HISTORY_through-635.md) · [Through 710](NEXT_SESSION_HISTORY_through-710.md) · [Through 813](NEXT_SESSION_HISTORY_through-813.md) · [Through 899](NEXT_SESSION_HISTORY_through-899.md). [Latest archive manifest](audits/docs-archive-through-899.json).
 
-Archive 916: [Through 916](NEXT_SESSION_HISTORY_through-916.md). [Archive manifest](audits/docs-archive-through-916.json).
+[Archive 916](NEXT_SESSION_HISTORY_through-916.md). [Archive manifest](audits/docs-archive-through-916.json).
 
-Archive 929: [Through 929](NEXT_SESSION_HISTORY_through-929.md). [Manifest](audits/docs-archive-through-929.json).
+[Archive 929](NEXT_SESSION_HISTORY_through-929.md). [Manifest](audits/docs-archive-through-929.json).
 
-Archive 939: [Through 939](NEXT_SESSION_HISTORY_through-939.md). [Manifest](audits/docs-archive-through-939.json).
+[Archive 939](NEXT_SESSION_HISTORY_through-939.md). [Manifest](audits/docs-archive-through-939.json).
 
-Archive 947: [Through 947](NEXT_SESSION_HISTORY_through-947.md). [Manifest](audits/docs-archive-through-947.json).
+[Archive 947](NEXT_SESSION_HISTORY_through-947.md). [Manifest](audits/docs-archive-through-947.json).
 
-Archive 954: [Through 954](NEXT_SESSION_HISTORY_through-954.md). [Manifest](audits/docs-archive-through-954.json).
+[Archive 954](NEXT_SESSION_HISTORY_through-954.md). [Manifest](audits/docs-archive-through-954.json).
 
-Archive 959: [Through 959](NEXT_SESSION_HISTORY_through-959.md). [Manifest](audits/docs-archive-through-959.json).
+[Archive 959](NEXT_SESSION_HISTORY_through-959.md). [Manifest](audits/docs-archive-through-959.json).
 
-Archive 965: [Through 965](NEXT_SESSION_HISTORY_through-965.md). [Manifest](audits/docs-archive-through-965.json).
+[Archive 965](NEXT_SESSION_HISTORY_through-965.md). [Manifest](audits/docs-archive-through-965.json).
 
-Archive 971: [Through 971](NEXT_SESSION_HISTORY_through-971.md). [Manifest](audits/docs-archive-through-971.json).
+[Archive 971](NEXT_SESSION_HISTORY_through-971.md). [Manifest](audits/docs-archive-through-971.json).
 
-Archive 976: [Through 976](NEXT_SESSION_HISTORY_through-976.md). [Manifest](audits/docs-archive-through-976.json).
+[Archive 976](NEXT_SESSION_HISTORY_through-976.md). [Manifest](audits/docs-archive-through-976.json).
 
-Archive 981: [Through 981](NEXT_SESSION_HISTORY_through-981.md). [Manifest](audits/docs-archive-through-981.json).
+[Archive 981](NEXT_SESSION_HISTORY_through-981.md). [Manifest](audits/docs-archive-through-981.json).
 
-Archive 987: [Through 987](NEXT_SESSION_HISTORY_through-987.md). [Manifest](audits/docs-archive-through-987.json).
+[Archive 987](NEXT_SESSION_HISTORY_through-987.md). [Manifest](audits/docs-archive-through-987.json).
 
-Archive 992: [Through 992](NEXT_SESSION_HISTORY_through-992.md). [Manifest](audits/docs-archive-through-992.json).
+[Archive 992](NEXT_SESSION_HISTORY_through-992.md). [Manifest](audits/docs-archive-through-992.json).
 
-Archive 999: [Through 999](NEXT_SESSION_HISTORY_through-999.md). [Manifest](audits/docs-archive-through-999.json).
+[Archive 999](NEXT_SESSION_HISTORY_through-999.md). [Manifest](audits/docs-archive-through-999.json).
 
-Archive 1006: [Through 1006](NEXT_SESSION_HISTORY_through-1006.md). [Manifest](audits/docs-archive-through-1006.json).
+[Archive 1006](NEXT_SESSION_HISTORY_through-1006.md). [Manifest](audits/docs-archive-through-1006.json).
 
-Archive 1012: [Through 1012](NEXT_SESSION_HISTORY_through-1012.md). [Manifest](audits/docs-archive-through-1012.json).
+[Archive 1012](NEXT_SESSION_HISTORY_through-1012.md). [Manifest](audits/docs-archive-through-1012.json).
 
-Archive 1018: [Through 1018](NEXT_SESSION_HISTORY_through-1018.md). [Manifest](audits/docs-archive-through-1018.json).
+[Archive 1018](NEXT_SESSION_HISTORY_through-1018.md). [Manifest](audits/docs-archive-through-1018.json).
 
-Archive 1024: [Through 1024](NEXT_SESSION_HISTORY_through-1024.md). [Manifest](audits/docs-archive-through-1024.json).
+[Archive 1024](NEXT_SESSION_HISTORY_through-1024.md). [Manifest](audits/docs-archive-through-1024.json).
 
-Archive 1030: [Through 1030](NEXT_SESSION_HISTORY_through-1030.md). [Manifest](audits/docs-archive-through-1030.json).
+[Archive 1030](NEXT_SESSION_HISTORY_through-1030.md). [Manifest](audits/docs-archive-through-1030.json).
 
-Archive 1035: [Through 1035](NEXT_SESSION_HISTORY_through-1035.md). [Manifest](audits/docs-archive-through-1035.json).
+[Archive 1035](NEXT_SESSION_HISTORY_through-1035.md). [Manifest](audits/docs-archive-through-1035.json).
 
-Archive 1041: [Through 1041](NEXT_SESSION_HISTORY_through-1041.md). [Manifest](audits/docs-archive-through-1041.json).
+[Archive 1041](NEXT_SESSION_HISTORY_through-1041.md). [Manifest](audits/docs-archive-through-1041.json).
 
-Archive 1046: [Through 1046](NEXT_SESSION_HISTORY_through-1046.md). [Manifest](audits/docs-archive-through-1046.json).
+[Archive 1046](NEXT_SESSION_HISTORY_through-1046.md). [Manifest](audits/docs-archive-through-1046.json).
