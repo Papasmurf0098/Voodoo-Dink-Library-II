@@ -13,6 +13,10 @@ Earlier verified 934 and 929 full evidence preserved in exact [939 recovery arch
 
 ## Resume the current batch
 
+## Candidate 951 — dated food search to selected-dish pairing recovery
+
+Explicit today-food query with an exact recorded weekday dish now offers counted clear-only pairing recovery; Monday Fried Oyster Po’ Boy + Wine 0→2; no drink price/availability or special-preparation pairing claim. Wednesday Raw Oysters 0→3 action invalidates at venue midnight, refreshes Thursday source before any clearing. Generic today-specials stays ambiguous. RED2→GREEN2; related10/10 UTC, final related and archive guards 21/21 each zone.
+
 ## Candidate 950 — generic today specials offers both recorded source choices
 
 Exact generic wording opens neither automatically; separate counted beverage/food actions retain the query and filters. Both date labels refresh before a stale midnight action, exact original query and focus restored after chart or food detour. Explicit food/drink intent stays separate; no availability or mixed list claim. RED1→GREEN; related17/17 each zone, including archive guards.
