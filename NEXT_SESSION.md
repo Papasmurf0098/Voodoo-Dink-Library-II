@@ -1,6 +1,6 @@
 # Voodoo Drink Library II · verified recovery handoff
 
-## Resume immediately — verified revision 947 (after exact archives through 813, 899, 916, 929, 939 and 947)
+## Resume immediately — verified revision 954 (after exact archives through 813, 899, 916, 929, 939 and 947)
 
 Archive source 899: actual main `5bd319828fd53d46ef3260225dbf658bd9587586`; source tree preserved in [899 manifest](audits/docs-archive-through-899.json).
 Archive source 916: actual main `a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0`; source tree preserved in [916 manifest](audits/docs-archive-through-916.json).
@@ -10,7 +10,13 @@ Archive source 947: actual main `4145fdf6de21cb8a5678d8e24342bd16dd49d999`; sour
 
 Verified live revision 947 via [PR261](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/261), main `4145fdf6de21cb8a5678d8e24342bd16dd49d999`, tree `3de3d0ee94a1b978d8dbf5e7cdaa2e4fbd567d9a`, exact tested head `48bf353151de9cb0293c42dec800f4f127dca2b3`, exact merge `4b34430a21302f63437d9286b6e8af3035c2fcfb`. [CI52075639321](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52075639321) NY22/UTC24 both 1,695/1,695 pass, zero skip/fail, 44 hashes. Prior runtime946 local UTC 1,693/1,693. [Pages52076573086](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52076573086) all3 success, 195/195 exact public files. Cloud browser unavailable (no active browser), no visual or physical-device claim for 947; follow up when available. User notified 07:44 UTC Dec27. Earlier 939 real narrow desktop checks and exact verification retained in [947 recovery archive](NEXT_SESSION_HISTORY_through-947.md).
 
+Verified live 954: [PR262](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/262) actual main `da7d5a062bb84d61919970f8802afa27d7961ab9`, exact tree `46541a815d056ff1e72d06a07e24f6e5907350bc`, tested merge `93e05dbec76e8c37b2bb2a83e50fb289a99cec83`. [CI52076902409](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52076902409) NY22/UTC24 each 1,714/1,714, zero skips/fails, 44 hashes. [Pages52079334224](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52079334224) all3 success, 201/201 exact public bytes. Actual simulated CSS320×568/root32: Sunday generic distinct beverage 1 source row and food 11 dishes plus 5 standalone refs; chart exact return and button focus, food counts; explicit today food Crabcake Benedict 0→5, dish retained. Four measured states zero layout issues/effective short controls. No physical-device claim. User informed 08:11 UTC.
+
 ## Resume the current batch
+
+## Candidate 957 — resolve generic weekday ambiguity only after recorded dish choice
+
+Generic weekday wording alone still offers both recorded sources, not inferred food. After explicitly choosing a compatible local weekday dish, counted food-only recovery becomes available; Sunday Crabcake Benedict + Cocktail 0→4. Validated same-entry reload context, no shared URL or stale day marker; selection and filter preserved, stale midnight invalidates before clearing. RED2→GREEN2 on actual compatible family; test correction verified Wine has zero reviewed matches. Final cross-scope and archive guards 14/14 each zone. No data changes.
 
 ## Candidate 956 — link independent brunch beverage source references
 

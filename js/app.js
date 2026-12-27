@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 956;
+const APP_REVISION = 957;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -71,6 +71,7 @@ let dishLookupExactId = '';
 let selectedDishNoteOrigin=null;
 // Local selection evidence: no budget or matched amount enters a shareable URL.
 let selectedDishPriceContext = null;
+let selectedGenericDayFoodContext = null;
 // Only the validated same-tab history entry retains a private budget.
 const exactDishNameIndexes=new WeakMap();
 const dishProgramNames=new Set(Object.values(DISH_PROGRAMS).flatMap(program=>[program.label,...program.notes]).map(normalizeText));
@@ -361,6 +362,18 @@ function restoredSelectedDishPriceContext(saved){
 function selectedDishPriceCheckpoint(){
   const context=restoredSelectedDishPriceContext(selectedDishPriceContext);
   return context?{id:context.id,queryText:context.queryText,service:context.service}:null;
+}
+// Generic weekday words become a food intent only after explicitly choosing
+// a dish from the matching recorded local source. Preserve that narrow
+// context in the existing same-tab entry, never in a shared URL.
+function restoredGenericDayFoodContext(saved){
+  if(!saved||typeof saved.id!=='string'||saved.id!==(state.dish||state.pendingDish)||saved.words!==state.query||!isVenueDayChoiceQuery(state.query))return null;
+  const day=getVenueDishDayShortcut(new window.Date());
+  if(!day||saved.day!==day.day||saved.service!==day.service)return null;
+  const dish=state.food.find(row=>row.id===saved.id);
+  if(dish&&!dishServiceMatches(dish,day.service))return null;
+  if(!dish&&!(state.foodUnavailable&&state.pendingDish===saved.id))return null;
+  return {id:saved.id,words:saved.words,day:day.day,service:day.service};
 }
 function dishLookupCheckpoint(){
   const lookup=document.querySelector('#dishLookup');
@@ -1262,7 +1275,7 @@ function handleClick(event) {
        !document.querySelector('#selectedDish .dish-menu-links')?.contains(actionTarget))return;
     const {originDish,dish:id}=actionTarget.dataset;
     if(originDish!==state.dish||!getDishMenuLinks(state.food,originDish).some(row=>row.dish.id===id))return;
-    checkpointCollectionPosition();cancelSearch();selectedDishPriceContext=null;state.dish=id;state.dishLegacy='';state.pendingDish='';state.visible=PAGE_STEP;state.scrollY=0;
+    checkpointCollectionPosition();cancelSearch();selectedDishPriceContext=null;selectedGenericDayFoodContext=null;state.dish=id;state.dishLegacy='';state.pendingDish='';state.visible=PAGE_STEP;state.scrollY=0;
     syncUrl({push:true,depth:0});renderAll();focusSearchResults();return;
   }
   if(action==='table-ordering-reference'){
@@ -1644,6 +1657,8 @@ function handleClick(event) {
       }
       const landingContext=comboContext&&exactLunchChoiceEvidence(dish)?'You Pick 2 lunch special':context;
       selectedDishPriceContext=priceQuery&&matchingRegularDishPriceRates(dish,priceQuery,lookupService).length?{id,queryText:lookupField.value.trim(),query:priceQuery,service:lookupService}:null;
+      const day=isVenueDayChoiceQuery(state.query)?getVenueDishDayShortcut(new window.Date()):null;
+      selectedGenericDayFoodContext=day&&lookupService===day.service&&!optionsOnly&&!priceQuery&&!orderingReferenceKind(lookupField.value)&&actionTarget.closest('#dishLookupResults')&&dishServiceMatches(dish,day.service)?{id,words:state.query,day:day.day,service:day.service}:null;
       cancelSearch(); state.dish = id; state.pendingDish = ''; state.dishLegacy=''; state.visible = PAGE_STEP;
       document.querySelector('#dishLookup').open = false;
       syncUrl(); renderAll();
@@ -2226,7 +2241,7 @@ function handleClick(event) {
     rememberProfilePosition(actionTarget);
     flushProfilePosition();
     if(studyRound)closeStudy();
-    selectedDishPriceContext=null;state.dish = dishId; state.dishLegacy='';
+    selectedDishPriceContext=null;selectedGenericDayFoodContext=null;state.dish = dishId; state.dishLegacy='';
     state.family = 'All'; state.category = 'All'; state.scope = 'all'; state.query = ''; state.flavor = ''; state.menu = ''; state.menuSection = ''; state.strengthScope = ''; state.trainingOnly = false; state.trainingField = ''; state.ingredientsOnly=false; state.tastingOnly=false; state.tastingStage=''; state.confidence = 'All'; state.pairingsOnly = false; state.caveatsOnly = false;
     state.selectedId = null; state.visible = PAGE_STEP; state.scrollY = 0; state.pendingDish = '';
     syncUrl({ push: true, depth: 0, pairingReturn:{id:origin.id,dish:dishId} }); renderAll();
@@ -2302,7 +2317,7 @@ function handleChange(event) {
     return;
   }
   if (event.target === elements.dishSelect) {
-    selectedDishPriceContext=null;state.dish = event.target.value; state.pendingDish = ''; state.dishLegacy='';
+    selectedDishPriceContext=null;selectedGenericDayFoodContext=null;state.dish = event.target.value; state.pendingDish = ''; state.dishLegacy='';
   } else if (event.target === elements.flavorSelect) {
     state.flavor = event.target.value;
   } else if (event.target === elements.menuSelect) {
@@ -2554,6 +2569,7 @@ function nonalcoholicReturnDish(){
 function renderLibrary() {
   settlePendingSearch();
   if(selectedDishPriceContext?.id!==(state.dish||state.pendingDish))selectedDishPriceContext=null;
+  selectedGenericDayFoodContext=restoredGenericDayFoodContext(selectedGenericDayFoodContext);
   if (state.scope !== 'favorites' || (state.savedGroup && !activeSavedGroup())) state.savedGroup = '';
   const navigationCounts = createNavigationCounts();
   const results = getFiltered(navigationCounts);
@@ -5841,7 +5857,7 @@ function clearFilters() {
 }
 
 function resetState() {
-  cancelSearch();selectedDishPriceContext=null;
+  cancelSearch();selectedDishPriceContext=null;selectedGenericDayFoodContext=null;
   Object.assign(state, {
     query: '', family: 'All', category: 'All', confidence: 'All',
     pairingsOnly: false, caveatsOnly: false, scope: 'all', visible: PAGE_STEP, selectedId: null,
@@ -6118,6 +6134,7 @@ function hydrateFromUrl({ initial = false } = {}) {
   state.pendingDish = state.foodUnavailable ? new URLSearchParams(location.search).get('dish') || '' : '';
   const snapshot = history.state?.voodoo;
   selectedDishPriceContext=restoredSelectedDishPriceContext(snapshot?.selectedDishPriceContext);
+  selectedGenericDayFoodContext=restoredGenericDayFoodContext(snapshot?.selectedGenericDayFoodContext);
   state.savedGroup = state.scope === 'favorites' && state.groups.some(group=>groupKey(group.name)===snapshot?.savedGroup) ? snapshot.savedGroup : '';
   if(!state.savedGroup&&state.scope==='favorites'&&snapshot?.savedGroup===groupKey(LABEL_CHECK_GROUP)&&
     (snapshot.labelQueueReview===true||validLabelCandidateReturn(snapshot.labelCandidateReturn,location.pathname+location.search)||validProfileLabelQueueReview(snapshot.labelQueueReturn)))state.savedGroup=snapshot.savedGroup;
@@ -6162,6 +6179,7 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
     collectionCheckpoint:Boolean(!state.selectedId && !push && previous?.collectionCheckpoint===true && location.pathname+location.search===url),
     dishLookup:!state.selectedId&&!push&&previous?.dishLookup?.route===url?previous.dishLookup:null,
     selectedDishPriceContext:selectedDishPriceCheckpoint(),
+    selectedGenericDayFoodContext:restoredGenericDayFoodContext(selectedGenericDayFoodContext),
     tablePairing:tablePairing?.primary===(state.dish||state.pendingDish)&&(tablePairing.open||tablePairing.second)?{...tablePairing}:null,
     savedGroup: state.scope === 'favorites' ? state.savedGroup : '',
     pairingReturn: !state.selectedId ? (pairingReturn || (!push && previous?.pairingReturn?.dish === (state.pendingDish || state.dish) ? previous.pairingReturn : null)) : null,
@@ -8079,7 +8097,7 @@ function refreshVenueDayOnResume(){
   if(!current)return;
   const stale=id=>{const day=document.querySelector('#'+id)?.dataset.day;return Boolean(day&&day!==current.day);};
   const foodStale=stale('foodProgramQueryJump')||stale('foodProgramPairingRecovery');
-  if(foodStale&&isVenueDayFoodQuery(state.query)){
+  if(foodStale&&(isVenueDayFoodQuery(state.query)||isVenueDayChoiceQuery(state.query)&&selectedGenericDayFoodContext)){
     // The zero-result pairing count and source date share the same render.
     renderLibrary();return;
   }
@@ -8200,7 +8218,7 @@ function foodProgramQueryProspect(){
 // pairings under the exact remaining selection.
 function foodProgramPairingRecovery(){
   if(!programReferenceChooserAllowed()||state.foodUnavailable||!state.dish)return null;
-  const day=isVenueDayFoodQuery(state.query)?getVenueDishDayShortcut(new window.Date()):null;
+  const day=isVenueDayFoodQuery(state.query)||restoredGenericDayFoodContext(selectedGenericDayFoodContext)?getVenueDishDayShortcut(new window.Date()):null;
   const service=exactFoodProgramQuery(state.query)||day?.service,budget=exactFoodBudgetQuery(state.query),dish=state.food.find(row=>row.id===state.dish);
   if(!dish||!(service?dishServiceMatches(dish,service):budget&&matchingRegularDishPriceRates(dish,budget.price,'').length))return null;
   const count=filterCatalog(state.entries,{...state,query:''}).length;

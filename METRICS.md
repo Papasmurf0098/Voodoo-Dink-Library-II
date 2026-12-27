@@ -5,6 +5,7 @@ Earlier detailed metrics through 916 are archived in [exact verified snapshot](M
 | Metric | Verified result / measurement type |
 |---|---|
 | Verified revision 939 | 1,676/1,676 both CI jobs and exact local UTC, 189/189 exact files. Actual CSS320×568/root32 selected note, local source and 1→2 pairing recovery with zero measured issues/effective short targets. |
+| Verified revision 954 | 1,714/1,714 in both CI zones; 201/201 public files. Actual CSS320×568/root32 source choices, chart return, food lookup and 0→5 dish recovery had zero measured issues and effective short targets. |
 | Catalog | 359 distinct / 360 stored; complete individual review, including265 spirits. |
 | Food | 67 listed / 70 stored; 838 editorial pairing suggestions; 65/67 with reviewed nonalcoholic suggestions. |
 | Original training | 25 sheets, 237 exact lines. |
