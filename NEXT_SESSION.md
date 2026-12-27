@@ -31,6 +31,10 @@ Earlier verification: [1018 recovery archive](NEXT_SESSION_HISTORY_through-1018.
 
 ## Resume the current batch
 
+## Candidate 1025 — named regular-price comparison.
+
+Exact “Which is cheaper” compares only one same source/date/heading/window/printed unit; otherwise display scopes and no comparable rank. Bellini $11 vs Aperol $14 same Bubbles placement; no inferred portion. Direct price-source focus/Back and example. RED2→GREEN4; final27/27 each NY/UTC.
+
 ## Candidate 1024 — exact archive of verified 1018.
 
 Five exact published files, 49452 bytes. Preserve immutable source docs, candidate headings and archive links; update current guide and scorecard. Unchanged <50k guard; 59/59 related and archive tests per zone.

@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1024;
+const APP_REVISION = 1025;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -63,7 +63,7 @@ const PROGRAM_REFERENCE_CHOICES=Object.freeze({
 const SEARCH_QUESTION_GROUPS=Object.freeze([
   {label:'Menu and dishes',questions:["What are today's specials?","What's in Crabcake Benedict?",'How much is Gumbo Ya Ya?']},
   {label:'Pairing questions',questions:['What pairs with Raw Oysters?','What wine pairs with Raw Oysters?','Which beers under $8 pair with Frenchmen Fried Oysters?','What pairs with Raw Oysters and Gumbo Ya Ya?','Does Santa Margherita Pinot Grigio pair with Raw Oysters?']},
-  {label:'Drink references',questions:["What's in Black Magic Lemonade?",'Original training build for Black Magic Lemonade','Which cocktails contain orgeat?','Which original cocktail builds use orgeat?','Which bourbons have vanilla on the palate?','Which whiskeys have pine in additional palate notes?','What does Meiomi Pinot Noir taste like?','How strong is Monkey Shoulder?','What proof is Monkey Shoulder?',"Which has higher ABV: Monkey Shoulder or Maker's Mark?","Which has higher proof: Monkey Shoulder or Maker's Mark?",'Where is Monkey Shoulder from?','Price of Bourbon Peach Tea','Compare Monkey Shoulder and The Glenlivet 12 Year']}
+  {label:'Drink references',questions:["What's in Black Magic Lemonade?",'Original training build for Black Magic Lemonade','Which cocktails contain orgeat?','Which original cocktail builds use orgeat?','Which bourbons have vanilla on the palate?','Which whiskeys have pine in additional palate notes?','What does Meiomi Pinot Noir taste like?','How strong is Monkey Shoulder?','What proof is Monkey Shoulder?',"Which has higher ABV: Monkey Shoulder or Maker's Mark?","Which has higher proof: Monkey Shoulder or Maker's Mark?",'Where is Monkey Shoulder from?','Price of Bourbon Peach Tea','Which is cheaper: Bellini or Aperol Spritz?','Compare Monkey Shoulder and The Glenlivet 12 Year']}
 ]);
 const SEARCH_QUESTION_EXAMPLES=Object.freeze(SEARCH_QUESTION_GROUPS.flatMap(group=>group.questions));
 const app = document.querySelector('#app');
@@ -5835,6 +5835,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
     if(controls?.target(drinkPairingDishId)){controls.select.value=drinkPairingDishId;controls.jump.disabled=false;setProfilePairingNavActive(controls,drinkPairingDishId);}
   }
   const priceQuestionTarget=!fromHistory&&drinkQuestion==='price'?elements.profilePanel.querySelector('#profilePriceLookup'):null;
+  const priceCompareTarget=!fromHistory&&drinkQuestion==='compare'&&drinkQuestionUnit==='price-compare'?elements.profilePanel.querySelector('#compareMenuPriceHeading'):null;
   const strengthCompareTarget=!fromHistory&&drinkQuestion==='compare'&&['abv-compare','proof-compare'].includes(drinkQuestionUnit)
     ?elements.profilePanel.querySelector('#compareStrengthHeading'):null;
   const strengthQuestionTarget=!fromHistory&&drinkQuestion==='strength'?(elements.profilePanel.querySelector('#profileServiceStrength')||elements.profilePanel.querySelector('#profileOverview')):null;
@@ -5879,8 +5880,8 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
        (latest.pairingNavFocus!==position.pairingNavFocus||latest.pairingNavActive!==position.pairingNavActive||latest.pairingNavChoice!==position.pairingNavChoice)&&
        latest.pairingNavFocus&&profilePairingNavFocusToken(document.activeElement,profilePairingNavControls())===latest.pairingNavFocus)return;
 
-    if(strengthCompareTarget?.isConnected){
-      focusProfileSource(strengthCompareTarget,id,true);
+    if(strengthCompareTarget?.isConnected||priceCompareTarget?.isConnected){
+      focusProfileSource(strengthCompareTarget||priceCompareTarget,id,true);
       checkpointComparisonPosition();
     } else if(sharedComparisonHeading){
       const heading=elements.profilePanel.querySelector('#compareHeading');
@@ -6976,7 +6977,7 @@ function comparisonMenuPriceMarkup(entries){
     sources.get(url).add(row.checkedAt);
   }
   const sourceMarkup=[...sources].map(([url,dates])=>`Checked ${[...dates].sort().map(escapeHtml).join(' · ')}. <a class="training-source-link" href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Published drink price source (opens in new tab)">Menu source ↗</a>`).join(' ');
-  return `<section id="compareMenuPriceReference" aria-labelledby="compareMenuPriceHeading"><h4 id="compareMenuPriceHeading" tabindex="-1">Published menu price references</h4><button type="button" class="text-button compare-return-overview" data-action="compare-return-price" aria-controls="compareHeading">Back to comparison top ↑</button><div class="compare-columns">${prices.map(({rows,brunchConflict},index)=>`<div><span class="comparison-sr">${escapeHtml(entries[index].name)}: </span>${rows.length?rows.map(row=>`<p><strong>${escapeHtml(row.rate)}</strong> · ${escapeHtml(row.label)}</p>`).join(''):'<p>No exact published price recorded.</p>'}${brunchConflict?'<p class="comparison-hint">Different published rates; confirm current price and charging unit.</p>':''}</div>`).join('')}</div><p class="comparison-hint">${sourceMarkup} Confirm current price, portion and eligibility; not an availability or package-size guarantee.</p></section>`;
+  return `<section id="compareMenuPriceReference" aria-labelledby="compareMenuPriceHeading"><h4 id="compareMenuPriceHeading" tabindex="-1">Published menu price references</h4><div class="compare-columns">${prices.map(({rows,brunchConflict},index)=>`<div><span class="comparison-sr">${escapeHtml(entries[index].name)}: </span>${rows.length?rows.map(row=>`<p><strong>${escapeHtml(row.rate)}</strong> · ${escapeHtml(row.label)}</p>`).join(''):'<p>No exact published price recorded.</p>'}${brunchConflict?'<p class="comparison-hint">Different published rates; confirm current price and charging unit.</p>':''}</div>`).join('')}</div><p class="comparison-hint">${sourceMarkup} Confirm current price, portion and eligibility; not an availability or package-size guarantee.</p><button type="button" class="text-button compare-return-overview" data-action="compare-return-price" aria-controls="compareHeading">Back to comparison top ↑</button></section>`;
 }
 // Mark only literal source text shared within the same field. Never infer
 // equivalent products, quantities, recipes or absent ingredients from a list.
@@ -8384,12 +8385,12 @@ function exactListedDrinkName(name){
   return resolveExactListedDrink(state.entries,name);
 }
 function exactNamedDrinkComparison(query){
-  const text=normalizeText(query),numeric=/^which has (?:the )?higher (abv|proof) (.+)$/.exec(text),explicit=text.startsWith('compare '),words=numeric?numeric[2]:explicit?text.slice(8):text;
-  const delimiters=numeric?/ (?:or|vs|versus) /g:explicit?/ (?:and|with|vs|versus) /g:/ (?:vs|versus) /g;
+  const text=normalizeText(query),numeric=/^which has (?:the )?higher (abv|proof) (.+)$/.exec(text),cost=/^which (?:is cheaper|has (?:the )?lower regular price) (.+)$/.exec(text),explicit=text.startsWith('compare '),words=numeric?numeric[2]:cost?cost[1]:explicit?text.slice(8):text;
+  const delimiters=numeric||cost?/ (?:or|vs|versus) /g:explicit?/ (?:and|with|vs|versus) /g:/ (?:vs|versus) /g;
   const pairs=new Map();
   for(const match of words.matchAll(delimiters)){
     const left=exactListedDrinkName(words.slice(0,match.index)),right=exactListedDrinkName(words.slice(match.index+match[0].length));
-    if(left&&right&&left.id!==right.id)pairs.set(left.id+'|'+right.id,{entry:left,second:right,mode:'compare',...(numeric?{unit:numeric[1]+'-compare'}:{})});
+    if(left&&right&&left.id!==right.id)pairs.set(left.id+'|'+right.id,{entry:left,second:right,mode:'compare',...(numeric?{unit:numeric[1]+'-compare'}:cost?{unit:'price-compare'}:{})});
   }
   return pairs.size===1?[...pairs.values()][0]:null;
 }
@@ -8512,6 +8513,30 @@ function numericQuestionQualification(entry,includesProof=false){
   if(info?.status==='matched'&&(info.source?.numericScope==='proof-only'||
     includesProof&&Number.isFinite(entry.strength?.proof)&&info.source?.numericScope==='abv-only'))return info.label;
   return '';
+}
+// Compare printed regular amounts only when both exact drinks have one
+// dated placement sharing the same source, menu heading/window and
+// explicitly printed unit (or neither unit is stated). A package size,
+// promotion, total bill or actual price must never be inferred.
+function comparableRegularRate(rate){
+  const amount=String(rate?.rate||'').match(/^\$([0-9]{1,4})(?:\.([0-9]{1,2}))?(?:\s+(each|per person|per glass|per bottle))?$/i);
+  if(!amount||!rate.heading||!rate.checkedAt||!safeUrl(rate.sourceUrl))return null;
+  const unit=(amount[3]||'').toLowerCase();
+  return {cents:Number(amount[1])*100+Number((amount[2]||'').padEnd(2,'0')),unit,
+    key:JSON.stringify([rate.sourceUrl,rate.checkedAt,rate.family||'',rate.section||'',rate.heading,rate.window||'',unit])};
+}
+function exactPriceComparisonLabel(entry,second){
+  const rows=[entry,second].map(item=>{
+    const rates=getPublishedRegularDrinkPriceRates(item,state.menuSection);
+    const rate=rates.length===1?rates[0]:null;
+    const displayed=rate?[rate.rate,rate.section==='brunch'?'Brunch · '+rate.heading:rate.heading,rate.window].filter(Boolean).join(' · '):
+      rates.length?rates.length+' recorded regular placements; read separate prices':'No recorded regular price'+(state.menuSection?' in this menu section':'');
+    return {item,rates,rate,displayed,comparable:rate?comparableRegularRate(rate):null};
+  });
+  const [left,right]=rows,known=left.comparable&&right.comparable&&left.comparable.key===right.comparable.key;
+  const rank=known?left.comparable.cents===right.comparable.cents?'equal recorded amount':(left.comparable.cents<right.comparable.cents?left.item.name:right.item.name)+' lower recorded amount':'no comparable regular price ranking (different or missing placements/units)';
+  const scope=known?'same published placement · '+(left.comparable.unit||'unit not separately stated')+' · checked '+left.rate.checkedAt:'';
+  return ['Recorded regular price comparison',...rows.map(row=>row.item.name+' · '+row.displayed),rank,scope,'confirm current price, unit and service · open comparison'].filter(Boolean).join(' · ');
 }
 function exactNumericComparisonLabel(entry,second,unit){
   const proof=unit==='proof-compare',number=proof?'proof':'abv',label=proof?'proof':'ABV';
@@ -8697,10 +8722,10 @@ function renderDrinkQuestion(){
   button.hidden=!target;button.disabled=!target;button.dataset.drink=target?.entry.id||'';button.dataset.mode=target?.mode||'';button.dataset.unit=target?.unit||'';button.dataset.second=target?.second?.id||'';button.dataset.dish=target?.dish?.id||'';
   if(target){
     const facts={identity:'Recorded identity',origin:'Recorded origin',producer:'Recorded producer'};
-    const label=target.mode==='price'?exactPriceQuestionLabel(target.entry):target.mode==='strength'?exactStrengthQuestionLabel(target.entry,target.unit):target.mode==='tasting'?exactTastingQuestionLabel(target.entry):target.mode==='recorded'?exactIngredientQuestionLabel(target.entry):Object.hasOwn(facts,target.mode)?facts[target.mode]+' · '+target.entry.name+' · read profile reference':target.mode==='pairing-check'?exactPairingCheckLabel(target):target.mode==='compare'?(['abv-compare','proof-compare'].includes(target.unit)?exactNumericComparisonLabel(target.entry,target.second,target.unit):'Compare '+target.entry.name+' and '+target.second.name+' · keep drink filters'):'Original training build · '+target.entry.name+' · confirm current recipe';
-    const compact=['abv-compare','proof-compare'].includes(target.unit)||['price','strength','tasting','recorded','pairing-check'].includes(target.mode);
+    const label=target.mode==='price'?exactPriceQuestionLabel(target.entry):target.mode==='strength'?exactStrengthQuestionLabel(target.entry,target.unit):target.mode==='tasting'?exactTastingQuestionLabel(target.entry):target.mode==='recorded'?exactIngredientQuestionLabel(target.entry):Object.hasOwn(facts,target.mode)?facts[target.mode]+' · '+target.entry.name+' · read profile reference':target.mode==='pairing-check'?exactPairingCheckLabel(target):target.mode==='compare'?(target.unit==='price-compare'?exactPriceComparisonLabel(target.entry,target.second):['abv-compare','proof-compare'].includes(target.unit)?exactNumericComparisonLabel(target.entry,target.second,target.unit):'Compare '+target.entry.name+' and '+target.second.name+' · keep drink filters'):'Original training build · '+target.entry.name+' · confirm current recipe';
+    const compact=['abv-compare','proof-compare','price-compare'].includes(target.unit)||['price','strength','tasting','recorded','pairing-check'].includes(target.mode);
     const rates=target.mode==='price'?getPublishedRegularDrinkPriceRates(target.entry,state.menuSection):[];
-    const values=target.unit==='proof-compare'?[target.entry,target.second].filter(item=>strengthScopeLabel(item.strength)==='Reference ABV'&&Number.isFinite(item.strength?.proof)).map(item=>item.strength.proof+' proof'):target.unit==='abv-compare'?[target.entry,target.second].filter(item=>strengthScopeLabel(item.strength)==='Reference ABV'&&Number.isFinite(item.strength?.abv)).map(item=>formatStrength(item.strength)):rates.length===1?[rates[0].rate]:target.mode==='strength'&&strengthScopeLabel(target.entry.strength)==='Reference ABV'&&Number.isFinite(target.entry.strength?.abv)?[formatStrength(target.entry.strength),...(target.unit==='proof'&&Number.isFinite(target.entry.strength.proof)?[target.entry.strength.proof+' proof']:[])]:[];
+    const values=target.unit==='price-compare'?[target.entry,target.second].flatMap(item=>{const rates=getPublishedRegularDrinkPriceRates(item,state.menuSection);return rates.length===1?[rates[0].rate]:[]}):target.unit==='proof-compare'?[target.entry,target.second].filter(item=>strengthScopeLabel(item.strength)==='Reference ABV'&&Number.isFinite(item.strength?.proof)).map(item=>item.strength.proof+' proof'):target.unit==='abv-compare'?[target.entry,target.second].filter(item=>strengthScopeLabel(item.strength)==='Reference ABV'&&Number.isFinite(item.strength?.abv)).map(item=>formatStrength(item.strength)):rates.length===1?[rates[0].rate]:target.mode==='strength'&&strengthScopeLabel(target.entry.strength)==='Reference ABV'&&Number.isFinite(target.entry.strength?.abv)?[formatStrength(target.entry.strength),...(target.unit==='proof'&&Number.isFinite(target.entry.strength.proof)?[target.entry.strength.proof+' proof']:[])]:[];
     renderDirectAnswer(button,label,compact,values);
   }else renderDirectAnswer(button,'',false);
 }
