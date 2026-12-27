@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 913;
+const APP_REVISION = 914;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -1406,6 +1406,9 @@ function handleClick(event) {
     if(actionTarget!==toggle||toggle.hidden||studyRound||!scope||toggle.dataset.scanScope!==scope)return;
     regularPriceScanScope=regularPriceScanScope===scope?'':scope;
     renderLibrary();
+  } else if (action === 'clear-service-query-only') {
+    if(searchTimer||studyRound||state.selectedId||state.pendingDish||actionTarget!==elements.catalogDeck.querySelector('[data-action="clear-service-query-only"]')||actionTarget.hidden||(!dailyDrinkReferenceRows().length&&!menuSectionQueryProspect()))return;
+    state.query='';state.visible=PAGE_STEP;syncUrl();renderAll();focusSearchResults();
   } else if (action === 'clear-price-query-only') {
     if(searchTimer||studyRound||state.selectedId||!activeRegularDrinkPriceQuery()||
        actionTarget!==elements.catalogDeck.querySelector('[data-action="clear-price-query-only"]')||actionTarget.hidden)return;
@@ -7822,6 +7825,9 @@ function emptyState(counts,strengthCounts=new Map(),tastingCounts=new Map(),dish
     ${orderingShortcut}
     ${withoutDishCount?`<button class="button" data-action="clear-dish-only">Clear dish only (${withoutDishCount})</button>`:'<button class="button" data-action="remove-filter" data-filter="dish">Clear dish filter</button>'}
   </div>`;
+  }
+  if(!state.pendingDish&&(dailyDrinkReferenceRows().length||menuSectionQueryProspect())){
+    return `<div class="empty-state service-query-empty"><p>No individual drink profiles match these words. Your other filters are unchanged.</p><button type="button" class="text-button" data-action="clear-service-query-only">Clear service search only</button></div>`;
   }
   const isEmptyCollection = state.scope === 'favorites' ? state.favorites.size === 0 : state.scope === 'recent' ? state.recent.length === 0 : false;
   const group = state.scope==='favorites' ? activeSavedGroup() : null;

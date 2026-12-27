@@ -12,6 +12,10 @@ Follow-up actual 892 desktop fixture, 05:42 UTC: reopened exact revision892, Kid
 
 ## Resume the current batch
 
+## Candidate 914 — compact source-only search recovery
+
+Explicit source/group or named-section intent with no matching drink profiles now shows a compact zero-results note and one action to clear only the service query, keeping family, dish and other filters. Existing ordinary empty result and no-reviewed-pairing recovery remain unchanged. Pending dish recovery never advertises an unusable clear-only action. RED3→GREEN3; affected13/13 in both zones.
+
 ## Candidate 913 — precise program labels in recall, checkpoint compatibility
 
 Group-price recall prompts include the exact menu-program heading (e.g. Hurricanes · Fat Tuesdays), so the user can distinguish the named promotions without seeing the rate or version caveat early. Existing 912 card IDs and source fingerprint remain identical for this presentation-only addition; actual changed rate/source/scope still invalidate. Three RED assertions including old-fingerprint regression, repaired12/12 each zone.
