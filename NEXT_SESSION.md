@@ -46,7 +46,7 @@ a17d8939de3f2f86baf4f19217e3a79a14e74395
 
 ## Verified 1194 (PR303)
 Main ab572b5171af49eaf310d060ce16abac857d2ecb; 2,395/zone,466 paths; three live table flows. [Archive](NEXT_SESSION_HISTORY_through-1194.md) · [Manifest](audits/docs-archive-through-1194.json).
-Candidate 1199: name two exact sides in existing warnings. Candidate 1198: v32 navigation measurements. Candidate 1197: budget Return before source footer. Candidate 1196: three-card jump, clear search centers field; archived1194. Candidate 1195: reciprocal group jumps.
+Candidate 1200 guide; Candidate 1199 named sides; Candidate 1198 v32; Candidate 1197 source Return; Candidate 1196 three-card jumps + centered clear; Candidate 1195 group navigation.
 Candidate 1194, Candidate 1193, Candidate 1192, Candidate 1191, Candidate 1190, Candidate 1189, Candidate 1188, Candidate 1187, Candidate 1186, Candidate 1185, Candidate 1184 · [prior archive](NEXT_SESSION_HISTORY_through-1183.md). [Manifest](audits/docs-archive-through-1183.json).
 
 Candidate 1183, Candidate 1182, Candidate 1181, Candidate 1180, Candidate 1179, Candidate 1178, Candidate 1177, Candidate 1176 · [verified recovery](NEXT_SESSION_HISTORY_through-1183.md). [Manifest](audits/docs-archive-through-1175.json).

@@ -60,10 +60,10 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1175:** 2,342 tests per zone, 454 paths; six simulated responsive wording, identity, and pairing flows. [PR301](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/301) · [Exact archive](RELEASE_NOTES_HISTORY_through-1175.md).
 
-**Verified 1183:** 2,366 tests per zone, 460 exact paths; scope labels shorter at doubled text and six live comparison flows. [PR302](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/302) · [Exact archive](RELEASE_NOTES_HISTORY_through-1183.md).
+**Verified 1183:** [Exact archive](RELEASE_NOTES_HISTORY_through-1183.md).
 
 **Verified 1194:** 2,395/zone,466 exact paths. [PR303](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/303) · [Archive](RELEASE_NOTES_HISTORY_through-1194.md).
-**Candidate 1195–1196:** Reciprocal jumps for large and three-card separate groups; Clear centers search.
+**Candidate 1195–1200:** Dish jumps, centered clear, earlier budget Return, v32 QA, two named side warnings and guide.
 Candidate 1194, Candidate 1193, Candidate 1192, Candidate 1191, Candidate 1190, Candidate 1189, Candidate 1188, Candidate 1187, Candidate 1186, Candidate 1185, Candidate 1184 · exact archive above.
 
 Verified Candidate 1183, Candidate 1182, Candidate 1181, Candidate 1180, Candidate 1179, Candidate 1178, Candidate 1177, Candidate 1176 · [full release](RELEASE_NOTES_HISTORY_through-1183.md).
