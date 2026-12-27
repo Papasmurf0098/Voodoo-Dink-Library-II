@@ -1,5 +1,24 @@
 # Current audit status · December 27, 2026
 
+## Candidate841 · ten exact agave product-strength checks
+
+Retrieved Dec 27, 2026; all match already-recorded product reference40% ABV. Nine provide ABV only; Espolòn U.S. page includes 80 proof. No actual venue bottle, package, pour or market-wide strength inferred. Product strength support is separately dated; prior flavor review dates unchanged.
+
+| Exact catalog ID | Retrieved evidence and scope |
+|---|---|
+| casamigos-blanco | [US Blanco 750 mL explicit 40%](https://www.casamigos.com/en-us/our-tequilas/blanco). |
+| casamigos-reposado | [US Reposado 750 mL explicit 40%](https://www.casamigos.com/en-us/our-tequilas/reposado). |
+| casamigos-anejo | [US Añejo 750 mL explicit 40%](https://www.casamigos.com/en-us/our-tequilas/anejo). |
+| don-julio-blanco | [Named Blanco product page explicit 40%](https://www.donjulio.com/our-tequilas/don-julio-blanco-tequila). |
+| don-julio-reposado | [Named Reposado product page explicit 40%](https://www.donjulio.com/our-tequilas/don-julio-reposado-tequila). |
+| don-julio-70-cristalino | [Named 70 product page explicit 40%](https://www.donjulio.com/our-tequilas/don-julio-70-cristalino-tequila); [separate international English version](https://www.donjulio.com/en/our-tequilas/don-julio-70-cristalino-tequila) lists 38–40%. Do not generalize across markets. |
+| don-julio-1942 | [Named 1942 product page explicit 40%](https://www.donjulio.com/our-tequilas/don-julio-1942-tequila). |
+| patron-silver | [Named Silver product detail card](https://www.patrontequila.com/products/patron-silver.html) explicit 40%; not PATRÓN 100 or Ahumado. |
+| patron-extra-anejo | [Named standard Extra Añejo product detail card](https://www.patrontequila.com/products/patron-extra-anejo.html) explicit 40%; separate special editions and high-proof variants excluded. |
+| espolon-blanco | [U.S. Blanco product page](https://www.espolontequila.com/en-us/our-tequilas/tequila-blanco/), U.S. footer 40% ABV/80 proof. |
+
+The PATRÓN broad FAQ is not used as blanket evidence: named product cards separately list high-proof and other variants. Existing ABV-only study caveats and exact identity guards retained. No source support for actual poured strength or venue package.
+
 ## Candidate838 · six separate producer liqueur strength references
 
 Retrieved Dec 27, 2026. These are exact producer product references, not measured venue products or mixed-cocktail strengths. All six match existing numeric catalog values; no changes to prior tasting notes, flavor review dates, stock or portion.
