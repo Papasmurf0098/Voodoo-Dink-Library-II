@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1012;
+const APP_REVISION = 1013;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -201,6 +201,7 @@ let profilePositionTimer=null;
 let profileSequence=0;
 const profileSessionKey=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
 let searchTimer;
+let searchComposing=false;
 let undoAction = null;
 let restoringBackup = false;
 let recentRaw = [];
@@ -934,25 +935,30 @@ function currentLibraryControl(target,key) {
   return current;
 }
 
+// The prior exact reference is no longer an actionable answer while the
+// input method is composing new text. Preserve the committed result deck,
+// URL and focus; only hide/disable query-dependent shortcuts.
+function hidePendingSearchReferenceActions(){
+  document.querySelector('#orderingReferenceAlternative').hidden=true;
+  document.querySelector('#dailyDrinkReference').hidden=true;
+  document.querySelector('#programReferenceOpen').disabled=true;
+  document.querySelector('#programReferenceDay').disabled=true;
+  const help=document.querySelector('#searchQuestionHelp');help.hidden=true;help.open=false;
+  for(const id of ['programFoodReferenceOpen','programFoodReferenceBack','relatedBeverageProgram','programSearchReturn','menuSectionQueryReturn','sectionProgramReferenceOpen','foodProgramQueryJump','drinkQuestionJump','tastingQuestionJump','tastingQuestionReturn','ingredientQuestionJump','ingredientQuestionReturn','pairingQuestionJump','pairingQuestionReturn','foodProgramQueryReturn','foodProgramNoteReturn','foodProgramPairingRecovery','venueDayQueryJump','drinkQuestionFilterRecovery','styleQuestionJump','foodProgramQueryRetry','menuSectionQueryJump']){
+    const button=document.querySelector('#'+id);button.hidden=true;button.disabled=true;
+  }
+  document.querySelector('#drinkQuestionFilterNotice').hidden=true;
+  document.querySelector('#foodProgramQueryStatus').hidden=true;
+  const guide=document.querySelector('#styleGuide');if(guide.dataset.questionGuide){guide.open=false;guide.hidden=true;}
+}
 function bindEvents() {
-  let searchComposing = false;
   const commitSearch = (event) => {
     cancelSearch();
     state.query = event.target.value;
     if(elements.resultCount.dataset.sourceOnlyReference==='true'){elements.resultCount.dataset.sourceOnlyReference='false';elements.resultCount.textContent='Searching…';elements.stageSummary.textContent='Searching…';}
-    document.querySelector('#orderingReferenceAlternative').hidden=true;
-    document.querySelector('#dailyDrinkReference').hidden=true;
-    document.querySelector('#programReferenceOpen').disabled=true;
-    document.querySelector('#programReferenceDay').disabled=true;
-    const questionHelp=document.querySelector('#searchQuestionHelp');questionHelp.hidden=true;questionHelp.open=false;
-    for(const id of ['programFoodReferenceOpen','programFoodReferenceBack','relatedBeverageProgram','programSearchReturn','menuSectionQueryReturn','sectionProgramReferenceOpen','foodProgramQueryJump','drinkQuestionJump','tastingQuestionJump','tastingQuestionReturn','ingredientQuestionJump','ingredientQuestionReturn','pairingQuestionJump','pairingQuestionReturn','foodProgramQueryReturn','foodProgramNoteReturn','foodProgramPairingRecovery','venueDayQueryJump']){const button=document.querySelector('#'+id);button.hidden=true;button.disabled=true;}
+    hidePendingSearchReferenceActions();
     selectedDishNoteOrigin=null;refreshSelectedDishProgramActions(true);
-    document.querySelector('#drinkQuestionFilterNotice').hidden=true;document.querySelector('#drinkQuestionFilterNotice').textContent='';
-    document.querySelector('#drinkQuestionFilterRecovery').hidden=true;document.querySelector('#drinkQuestionFilterRecovery').disabled=true;
-    const styleQuestion=document.querySelector('#styleQuestionJump');styleQuestion.hidden=true;styleQuestion.disabled=true;
-    const guide=document.querySelector('#styleGuide');if(guide.dataset.questionGuide){guide.open=false;guide.hidden=true;}
-    document.querySelector('#foodProgramQueryStatus').hidden=true;document.querySelector('#foodProgramQueryRetry').hidden=true;document.querySelector('#foodProgramQueryRetry').disabled=true;
-    document.querySelector('#menuSectionQueryJump').hidden=true;document.querySelector('#menuSectionQueryJump').disabled=true;
+    document.querySelector('#drinkQuestionFilterNotice').textContent='';
     // Do not advertise the previous query's prospective result count during
     // the short interval before the new query renders.
     const prospectiveLabel=document.querySelector('#additionalTastingLabel');
@@ -1010,6 +1016,7 @@ function bindEvents() {
   elements.searchInput.addEventListener('compositionstart', () => {
     searchComposing = true;
     cancelSearch();
+    hidePendingSearchReferenceActions();
   });
   elements.searchInput.addEventListener('input', (event) => {
     if (!searchComposing && !event.isComposing) commitSearch(event);
@@ -8482,7 +8489,7 @@ function validTastingQuestionReturn(marker,targetRoute){
   }catch{return null;}
 }
 function availableTastingQuestionReturn(){
-  if(studyRound||searchTimer||state.pendingDish||state.selectedId||history.length<2)return null;
+  if(studyRound||searchTimer||searchComposing||state.pendingDish||state.selectedId||history.length<2)return null;
   const route=location.pathname+location.search;
   return routeUrl(location.pathname,state)===route?validTastingQuestionReturn(history.state?.voodoo?.tastingQuestionReturn,route):null;
 }
@@ -8532,7 +8539,7 @@ function validIngredientQuestionReturn(marker,targetRoute){
   }catch{return null;}
 }
 function availableIngredientQuestionReturn(){
-  if(studyRound||searchTimer||state.pendingDish||state.selectedId||history.length<2)return null;
+  if(studyRound||searchTimer||searchComposing||state.pendingDish||state.selectedId||history.length<2)return null;
   const route=location.pathname+location.search;
   return routeUrl(location.pathname,state)===route?validIngredientQuestionReturn(history.state?.voodoo?.ingredientQuestionReturn,route):null;
 }
@@ -8634,7 +8641,7 @@ function renderPairingQuestion(){
   }
 }
 function menuSectionQueryProspect(){
-  if(searchTimer||studyRound||state.selectedId||state.pendingDish||state.scope!=='all'||state.trainingOnly||state.ingredientsOnly||state.tastingOnly)return null;
+  if(searchTimer||searchComposing||studyRound||state.selectedId||state.pendingDish||state.scope!=='all'||state.trainingOnly||state.ingredientsOnly||state.tastingOnly)return null;
   const normal=exactMenuSectionQuery(state.query)||relatedDrinkProgramSection(state.query);
   const day=!normal&&(isVenueDayBeverageQuery(state.query)||isVenueDayChoiceQuery(state.query))&&getVenueDishDayShortcut(new window.Date())?.day==='Monday'?'Monday':'';
   // The named Monday bottle roster is independent of Bourbon Bash group
@@ -8700,7 +8707,7 @@ function renderMenuSectionQueryJump(){
   renderSectionQueryReturn();renderSectionProgramReference();renderPairingQuestion();renderDrinkQuestion();renderIngredientQuestion();renderTastingQuestion();renderSearchQuestionHelp();
 }
 function programReferenceChooserAllowed(){
-  return !studyRound&&!searchTimer&&!state.selectedId&&!state.pendingDish&&state.scope==='all'&&!state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly;
+  return !studyRound&&!searchTimer&&!searchComposing&&!state.selectedId&&!state.pendingDish&&state.scope==='all'&&!state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly;
 }
 // A suspended phone tab can outlive venue midnight. Refresh only dated
 // controls with stale labels; never initiate a search, open a menu, or

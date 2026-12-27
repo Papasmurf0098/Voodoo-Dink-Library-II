@@ -27,6 +27,10 @@ Earlier verification: [1006 recovery archive](NEXT_SESSION_HISTORY_through-1006.
 
 ## Resume the current batch
 
+## Candidate 1013 — protect exact question actions during text composition.
+
+IME composition hides stale question actions, examples and exact returns without overwriting the committed route or moving focus. Shared prospect guard blocks stale navigation until commit; tests cover proof, tasting and edited reference return. RED3→GREEN3; 17/17 related tests each NY/UTC.
+
 ## Candidate 1012 — exact archive of verified 1006.
 
 Five exact published files, 46861 bytes. Preserve immutable source docs, candidate headings and archive links; update current guide and scorecard. Unchanged <50k guard; 47/47 targeted tests per zone, including exact archives, proof source and optional PDF pack. Prior 1011 broader NY143/143.
