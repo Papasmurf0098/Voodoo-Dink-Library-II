@@ -234,6 +234,8 @@ body[data-density="compact"] .catalog-card__preview { display: -webkit-box; -web
 .toast.is-visible { opacity: 1; transform: translate(-50%,0); }
 .boot-screen,.fatal-state { min-height: 85dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; text-align: center; }
 .boot-screen p,.fatal-state p { color: var(--muted); }
+.boot-recovery { display: grid; justify-items: center; gap: 12px; max-width: min(100%, 30rem); padding-inline: 12px; }
+#bootRetry { min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 .fatal-state h1 { font: 38px var(--serif); margin-bottom: 0; }
 @keyframes file-forward { from { opacity: 0; translate: 0 20px; } to { opacity: 1; translate: 0 0; } }
 @media (min-width: 1450px) { .catalog-deck { grid-template-columns: repeat(4,minmax(0,1fr)); } }
@@ -775,6 +777,7 @@ body { background-color: var(--obsidian); }
 .card-training-match ul { margin: 8px 0 0; padding-inline-start: 17px; }
 .card-training-match li + li { margin-top: 5px; }
 .card-training-match b { color: var(--green); }
+.empty-state [data-action="clear-price-query-only"] { min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 .empty-state [data-action="training-search"] { display: block; min-height: 44px; margin: 8px auto 0; }
 
 .dish-lookup { grid-column: 1 / -1; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
@@ -1239,3 +1242,5 @@ body { background-color: var(--obsidian); }
 .strength-source-jump, .strength-source-return { display: block; min-height: 44px; max-width: 100%; min-width: 0; white-space: normal; overflow-wrap: anywhere; text-align: left; margin-top: .35rem; font-size: .8125rem; }
 .profile-hero__strength .strength-source-jump { margin-left: auto; }
 @media (max-width: 640px) { .profile-hero__strength .strength-source-jump { margin-left: 0; } }
+
+.compare-price-source:not([hidden]) { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }

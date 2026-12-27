@@ -1047,7 +1047,14 @@ export function getPublishedRegularDishRates(dish){
 // number in a program name. Only actual base regular-menu rate amounts are
 // searched; add-on charges, per-item specials and combinations are excluded.
 export function parseRegularDishPriceQuery(query){
-  const match=String(query||'').trim().match(/^(?:(under|at most)\s+)?\$([0-9]{1,4})(?:\.([0-9]{1,2}))?$/i);
+  const text=String(query||'').trim();
+  const range=text.match(/^between\s+\$([0-9]{1,4})(?:\.([0-9]{1,2}))?\s+and\s+\$([0-9]{1,4})(?:\.([0-9]{1,2}))?$/i);
+  if(range){
+    const minCents=Number(range[1])*100+Number((range[2]||'').padEnd(2,'0'));
+    const maxCents=Number(range[3])*100+Number((range[4]||'').padEnd(2,'0'));
+    return {kind:'range',minCents,maxCents,valid:minCents<=maxCents};
+  }
+  const match=text.match(/^(?:(under|at most)\s+)?\$([0-9]{1,4})(?:\.([0-9]{1,2}))?$/i);
   if(!match)return null;
   const cents=Number(match[2])*100+Number((match[3]||'').padEnd(2,'0'));
   return {kind:match[1]?.toLowerCase()==='under'?'under':match[1]?'at-most':'exact',cents};
@@ -1056,6 +1063,7 @@ function regularPricePartMatches(part,query){
   const match=String(part).match(/^\$([0-9]+)(?:\.([0-9]{1,2}))?(?=\s|$)/);
   if(!match||!query)return false;
   const cents=Number(match[1])*100+Number((match[2]||'').padEnd(2,'0'));
+  if(query.kind==='range')return query.valid&&cents>=query.minCents&&cents<=query.maxCents;
   return query.kind==='under'?cents<query.cents:query.kind==='at-most'?cents<=query.cents:cents===query.cents;
 }
 // Matching published drink placements retain the printed unit and source

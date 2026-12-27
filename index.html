@@ -6,9 +6,32 @@
   <meta name="theme-color" content="#10051c" />
   <meta name="description" content="Explore drinks, tasting profiles, and Voodoo Bayou food pairings for Palm Beach Gardens." />
   <title>Voodoo · Drink Library II</title>
+  <script>
+    // Runs even if the app module or its imports cannot load. Only the
+    // original boot shell is touched; a loaded or failed app owns its UI.
+    (() => {
+      let moduleFailed = false;
+      const showRecovery = failed => {
+        const shell = document.querySelector('#app > .boot-screen');
+        if (!shell || (!failed && moduleFailed)) return;
+        moduleFailed = moduleFailed || failed;
+        shell.querySelector('#bootStatus').textContent = failed
+          ? 'The app code could not be loaded.'
+          : 'The library is taking longer than expected.';
+        shell.querySelector('#bootRecovery').hidden = false;
+      };
+      document.addEventListener('error', event => {
+        if (event.target.id === 'libraryModule') showRecovery(true);
+      }, true);
+      document.addEventListener('click', event => {
+        if (event.target.id === 'bootRetry' && event.target.closest('#app > .boot-screen')) location.reload();
+      });
+      setTimeout(() => showRecovery(false), 15000);
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <link rel="icon" href="assets/icons/voodoo.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/icons/voodoo-180.png" />
   <link rel="manifest" href="manifest.webmanifest" />
@@ -24,11 +47,15 @@
   <div id="app" class="app-shell">
     <div class="boot-screen">
       <div class="boot-mark">V</div>
-      <p>Opening the library…</p>
+      <p id="bootStatus" role="status">Opening the library…</p>
+      <div id="bootRecovery" class="boot-recovery" hidden>
+        <p>You can keep waiting or try again. Your saved items are not cleared by retrying.</p>
+        <button type="button" id="bootRetry" class="button button--primary">Try again</button>
+      </div>
     </div>
   </div>
 
   <noscript>Enable JavaScript to browse Voodoo Drink Library II.</noscript>
-  <script type="module" src="js/app.js"></script>
+  <script id="libraryModule" type="module" src="js/app.js"></script>
 </body>
 </html>
