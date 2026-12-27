@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 992;
+const APP_REVISION = 993;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -1240,7 +1240,7 @@ function handleClick(event) {
   const actionTarget = event.target.closest('[data-action]');
   const familyTarget = event.target.closest('.family-tab[data-family]');
   const categoryTarget = event.target.closest('.category-tab[data-category]');
-  const scopeTarget = event.target.closest('[data-scope]');
+  const scopeTarget = event.target.closest('.view-strip > button.view-chip[data-scope], button.saved-button[data-scope]');
   const drinkTarget = event.target.closest('[data-drink-id]');
   const favoriteTarget = event.target.closest('[data-favorite-id]');
   const densityTarget = event.target.closest('.segmented-control [data-density]');
@@ -1260,11 +1260,13 @@ function handleClick(event) {
   }
 
   if (familyTarget) {
+    if(familyTarget.parentElement!==elements.familyTabs||familyTarget.disabled||familyTarget.closest('[hidden],[inert]')||!FAMILY_ORDER.includes(familyTarget.dataset.family))return;
     setFamily(familyTarget.dataset.family);
     return;
   }
 
   if (categoryTarget) {
+    if(categoryTarget.parentElement!==elements.categoryTabs||categoryTarget.disabled||categoryTarget.closest('[hidden],[inert]')||(categoryTarget.dataset.category!=='All'&&!getCategories(state.entries,state.family).some(item=>item.name===categoryTarget.dataset.category)))return;
     // Preserve the completed words in the collection entry beneath this push.
     settlePendingSearch();
     state.category = categoryTarget.dataset.category;
@@ -1275,6 +1277,8 @@ function handleClick(event) {
   }
 
   if (scopeTarget) {
+    if(scopeTarget.disabled||scopeTarget.closest('[hidden],[inert]')||!['all','favorites','recent'].includes(scopeTarget.dataset.scope))return;
+    if(scopeTarget.matches('.saved-button')&&scopeTarget.dataset.scope!=='favorites')return;
     setScope(scopeTarget.dataset.scope);
     return;
   }
@@ -2926,7 +2930,7 @@ function renderStageHeader(filtered) {
 }
 
 function renderScopeTabs() {
-  document.querySelectorAll('[data-scope]').forEach((button) => {
+  document.querySelectorAll('.view-strip > button.view-chip[data-scope], button.saved-button[data-scope]').forEach((button) => {
     const active = button.dataset.scope === state.scope;
     button.classList.toggle('is-active', active);
     button.setAttribute('aria-pressed', String(active));

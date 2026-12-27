@@ -34,6 +34,8 @@
 
 **Published candidates 982–987:** exact prior details in [987 release archive](RELEASE_NOTES_HISTORY_through-987.md).
 
+**Candidate 993:** Accidental scope metadata and invalid selector values no longer change the collection.
+
 **Candidate 992:** Archive verified 987 documents.
 
 **Candidate 991:** Exact category-qualified pairing question; explicit scope with exact Back.

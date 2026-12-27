@@ -21,6 +21,10 @@ Earlier 981,976,971,965,959 verification: [987 recovery archive](NEXT_SESSION_HI
 
 ## Resume the current batch
 
+## Candidate 993 — restrict navigation to valid visible controls.
+
+Synthetic regression: unrelated scope metadata left Saved, and an unavailable category changed Whiskey route. Constrain native selectors, membership and visible scope; preserve child-label activation. RED2→GREEN3; 10/10 both zones with prior label/pairing regressions.
+
 ## Candidate 992 — preserve exact verified 987 development archive
 
 Five published source files, 48574 bytes. Preserve exact archive links and historic candidate headings; unchanged <50k guard.
