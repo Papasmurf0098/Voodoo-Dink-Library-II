@@ -4,6 +4,8 @@
 
 **Verified 885 (rounds 870–885):** Both full CI suites 1,547/1,547, deployed and all 135 public files exactly verified; actual desktop narrow and doubled-text fixture passed. 184/184 eligible matching published numeric references, 122 label-check cases; exact prices and private recovery, no venue bottle confirmation. [Release PR](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/252).
 
+**Candidate 894:** Kids mac, kids sides, or kids chicken now put the matching exact listed choices/group first, retaining the full grouped menu. Unknown named items show no exact match rather than inferring an adult equivalent.
+
 **Candidate 893:** Study the four source-listed Kids Menu ordering groups/rule or five standalone Brunch prices from the existing dish-detail practice workflow. Separate private pause/resume, ordinary Brunch study remains intact.
 
 **Candidate 892:** If a second-dish budget only matches standalone Brunch sides, the menu reference is one tap away without changing the selected pair. Ordinary matching dishes and invalid ranges are not diverted.

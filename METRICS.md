@@ -3,6 +3,7 @@
 | Metric | Verified result / measurement type |
 |---|---|
 | 885 verified release | 1,547/1,547 each NY22 and UTC24, 44 release hashes, 135/135 exact public files, Pages all 3 jobs successful. Live narrow fixture 320×568 root32, no overflow/effective short target, Saved0. No physical phone claim. |
+| 894 candidate | Exact Kids Menu query matches/group first with all 13 listed choices retained; unknown item explicit, no adult conflation; final8/8 each zone. |
 | 893 candidate | Four Kids Menu and five Brunch price cards from same exact menu reference; independent private recovery with no stored answer content; practice hides ordering context. RED2→GREEN2; broad33/33 and final affected12/12 each zone. |
 | 892 release recovery | Local 891 full run caught an old generic hidden-note selector; exact visible ordinary special-scope note targeted and its original assertions preserved. Reproduced, corrected, 8/8 each zone. |
 | 892 candidate | Counted standalone-price detour for exact zero-ordinary-match budget; $6 matches 1 separate toast reference, not a pairing. RED1→GREEN1; affected15/15 each zone. |

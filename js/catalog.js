@@ -1091,6 +1091,20 @@ export const KIDS_MENU_REFERENCE=Object.freeze({
   ]),
   sourceUrl:'https://voodoobayou.com/menu/',checkedAt:'2026-12-27'
 });
+// Explicit Kids Menu navigation only. Match printed option names by word
+// prefix, never ingredients, prices, allergies, or an adult counterpart.
+export function kidsMenuQueryMatch(query){
+  const normalized=normalizeText(query);
+  if(!/^(?:kids?|children|childrens)(?: |$)/.test(normalized))return null;
+  const term=normalized.replace(/^(?:kids?|childrens?)(?: |$)/,'').replace(/^menu(?: |$)/,'');
+  if(!term||['menu','options','menu options'].includes(term))return {specific:false,items:[],groupIds:[]};
+  const aliases={entree:'entrees',entrees:'entrees',main:'entrees',mains:'entrees',side:'sides',sides:'sides',dessert:'desserts',desserts:'desserts'};
+  const alias=Object.hasOwn(aliases,term)?aliases[term]:null;
+  if(alias)return {specific:true,items:[],groupIds:[alias]};
+  const words=term.split(' ');
+  const groups=KIDS_MENU_REFERENCE.groups.map(group=>({id:group.id,items:group.items.filter(item=>words.every(word=>normalizeText(item).split(' ').some(token=>token.startsWith(word))))})).filter(group=>group.items.length);
+  return {specific:true,items:groups.flatMap(group=>group.items),groupIds:groups.map(group=>group.id)};
+}
 export function getMenuOrderingStudyCards(kind){
   const source={sourceUrl:'https://voodoobayou.com/menu/',checkedAt:'2026-12-27'};
   if(kind==='kids')return [

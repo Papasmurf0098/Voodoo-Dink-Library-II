@@ -27,7 +27,7 @@ import {
   isAdditionalTastingScope,
   searchMatchContext,
   searchMatchExcerpts,
-  searchDishes, prepareDishSearch, searchDishLookup, searchBrunchStandaloneOrdering, KIDS_MENU_REFERENCE, getMenuOrderingStudyCards, parseRegularDishPriceQuery, matchingRegularDishPriceRates, matchingRegularDrinkPriceRates, searchDishRegularOptions, dishRegularOptionMatches, getDishMenuLinks, getPublishedDishLookupRate, getPublishedRegularDishRate, getPublishedDessertDishRate, getPublishedRegularDishRates, regularDishPriceNeedsRecheck, getPublishedDishServiceRates, getPublishedLunchComboScope, YOU_PICK_TWO_PRICE_REFERENCE,
+  searchDishes, prepareDishSearch, searchDishLookup, searchBrunchStandaloneOrdering, KIDS_MENU_REFERENCE, kidsMenuQueryMatch, getMenuOrderingStudyCards, parseRegularDishPriceQuery, matchingRegularDishPriceRates, matchingRegularDrinkPriceRates, searchDishRegularOptions, dishRegularOptionMatches, getDishMenuLinks, getPublishedDishLookupRate, getPublishedRegularDishRate, getPublishedDessertDishRate, getPublishedRegularDishRates, regularDishPriceNeedsRecheck, getPublishedDishServiceRates, getPublishedLunchComboScope, YOU_PICK_TWO_PRICE_REFERENCE,
   DISH_SERVICES,DISH_PROGRAMS,DISH_LOOKUP_SERVICES,dishServiceMatches,dishLookupServiceLabel,getVenueDishDayShortcut,
   dishSearchAlias, dishServiceContextMatch,
   searchComparison,
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 893;
+const APP_REVISION = 894;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -519,7 +519,8 @@ function renderShell() {
             <section id="dishKidsMenu" class="dish-kids-reference" aria-labelledby="dishKidsMenuTitle" hidden>
               <h3 id="dishKidsMenuTitle" tabindex="-1">Kids Menu · ${escapeHtml(KIDS_MENU_REFERENCE.age)}</h3>
               <p>Served with ${escapeHtml(KIDS_MENU_REFERENCE.rule.toLowerCase())}.</p>
-              ${KIDS_MENU_REFERENCE.groups.map(group=>`<h4>${escapeHtml(group.label)}</h4><ul>${group.items.map(item=>`<li>${escapeHtml(item)}</li>`).join('')}</ul>`).join('')}
+              <p id="dishKidsMatch" class="dish-kids-match-note" role="status" hidden></p>
+              <div id="dishKidsGroups"></div>
               <p class="dish-lookup-note">Prices, specific soft drink choices and meal hours are not stated. Dessert is not stated as included. Confirm current availability and preparation; not allergen verification. Separate from regular dishes and drink pairings.</p>
               <a class="text-button dish-kids-jump" href="https://voodoobayou.com/menu/" target="_blank" rel="noopener noreferrer">Official menu ↗ · checked Dec 27, 2026</a>
             </section>
@@ -4119,6 +4120,15 @@ function renderDishLookup({syncStudy=true}={}) {
   const kids=document.querySelector('#dishKidsMenu');
   if(!kidsScope&&kids.contains(document.activeElement))field.focus({preventScroll:true});
   kids.hidden=!kidsScope||localDishStudyMode(studyRound?.mode);
+  const kidsMatch=kidsMenuQueryMatch(kidsScope?field.value:'kids menu');
+  const kidsSummary=document.querySelector('#dishKidsMatch'),kidsGroups=document.querySelector('#dishKidsGroups');
+  kidsSummary.hidden=!kidsMatch.specific;
+  const matchedGroups=KIDS_MENU_REFERENCE.groups.filter(group=>kidsMatch.groupIds.includes(group.id));
+  const otherGroups=KIDS_MENU_REFERENCE.groups.filter(group=>!kidsMatch.groupIds.includes(group.id));
+  const kidsSummaryText=kidsMatch.items.length?'Matched listed choices: '+kidsMatch.items.join(' · '):matchedGroups.length?matchedGroups[0].label+' · '+matchedGroups[0].items.length+' listed choices first':kidsMatch.specific?'No exact listed Kids Menu choice matches these words; full reference below.':'';
+  if(kidsSummary.textContent!==kidsSummaryText)kidsSummary.textContent=kidsSummaryText;
+  const kidsMarkup=[...matchedGroups,...otherGroups].map(group=>`<h4>${escapeHtml(group.label)}</h4><ul>${group.items.map(item=>`<li>${kidsMatch.items.includes(item)?'<strong class="kids-menu-match">'+escapeHtml(item)+'</strong>':escapeHtml(item)}</li>`).join('')}</ul>`).join('');
+  if(kidsGroups.innerHTML!==kidsMarkup)kidsGroups.innerHTML=kidsMarkup;
   const standalone=optionsOnly||kidsScope?[]:searchBrunchStandaloneOrdering(field.value,service.value);
   const standalonePanel=document.querySelector('#dishBrunchStandalone'),standaloneRows=document.querySelector('#dishBrunchStandaloneRows');
   if(!standalone.length&&standalonePanel.contains(document.activeElement))field.focus({preventScroll:true});
