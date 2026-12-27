@@ -14,6 +14,7 @@ Earlier: [916 snapshot](METRICS_HISTORY_through-916.md).
 | Verified1076 | 2,031 tests per zone, 350 public paths. Chrome 320×568/root32 adjacent return302–448 (prior−458 to−312), reader136–567, outer0; immediate close/reload stays closed. |
 | Verified1082 | 2,042 tests per zone,356 paths. At320×568/root32 preview717.875→577.5px, first name569→418. Reader136–567, outer0, no measured overflow/short target. |
 | Verified1087 | 2,056 tests per zone,362 paths. 320×568/root32 independent preview1033.7×263; first article758, first note1201, reader136–567. No measured overflow/short target. |
+| Verified1092 | 2,071 tests per zone,368 paths. 320×568/root32 first article758→502, note1201→827, reader136–567, preview1033.7 unchanged; no measured overflow/short target. |
 | Physical device | Desktop CSS viewport and text simulation only; physical iPhone/VoiceOver/install-disconnect unverified. |
 
 Exact 981–1005 layout, word-match and benchmark details are retained in [1018 metrics archive](METRICS_HISTORY_through-1018.md). Earlier measurements: [992 archive](METRICS_HISTORY_through-992.md). [976 snapshot](METRICS_HISTORY_through-976.md).
@@ -105,3 +106,5 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 [Archive 1082](METRICS_HISTORY_through-1082.md).
 
 [Archive 1087](METRICS_HISTORY_through-1087.md).
+
+[Archive 1092](METRICS_HISTORY_through-1092.md).
