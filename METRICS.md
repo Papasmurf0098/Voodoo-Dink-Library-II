@@ -21,6 +21,7 @@ Earlier: [916 snapshot](METRICS_HISTORY_through-916.md).
 | Candidate 1114/1115 | 25/8/33 roster; note/link reload focus (synthetic). |
 | Candidate 1113 | Five synthetic cases: 0 profile opens, 1 tap to source, Back restores focus. |
 | Verified1112 | 2,137 tests per zone; 393 exact paths, one transient 503 retried. Chrome exact named price/ABV/proof source inspection, reload, return; 25 limited and eight supplies-last markers. |
+| Verified1117 | 2,153 tests per zone; 399 paths exact, one 503 retry; actual Chrome 25/8/33 rosters, source focus and confirmation adjacency. |
 | Physical device | Desktop CSS viewport and text simulation only; physical iPhone/VoiceOver/install-disconnect unverified. |
 
 Exact 981–1005 layout, word-match and benchmark details are retained in [1018 metrics archive](METRICS_HISTORY_through-1018.md). Earlier measurements: [992 archive](METRICS_HISTORY_through-992.md). [976 snapshot](METRICS_HISTORY_through-976.md).
@@ -120,3 +121,5 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 [Verified 1107 archive](METRICS_HISTORY_through-1107.md).
 
 [Verified 1112 archive](METRICS_HISTORY_through-1112.md).
+
+[Verified 1117 archive](METRICS_HISTORY_through-1117.md).
