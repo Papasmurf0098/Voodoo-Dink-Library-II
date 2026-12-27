@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 960;
+const APP_REVISION = 961;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -1411,8 +1411,8 @@ function handleClick(event) {
   if(action==='open-exact-food-program'){
     const target=foodProgramQueryProspect(),button=document.querySelector('#foodProgramQueryJump'),lookup=document.querySelector('#dishLookup');
     if(target?.kind==='day-food'&&actionTarget===button&&button.dataset.kind==='day-food'&&button.dataset.day!==target.day){renderFoodProgramQueryJump();renderVenueDayQuery();renderMenuSectionQueryJump();return;}
-    if(!target||actionTarget!==button||button.hidden||button.disabled||button.closest('[hidden],[inert]')||button.dataset.service!==target.service||button.dataset.kind!==target.kind||button.dataset.words!==target.words||button.dataset.day!==(target.day||'')||button.dataset.count!==String(target.count)||button.dataset.standalone!==String(target.standalone)||button.dataset.reuse!==String(target.reuse)||lookup.hidden)return;
-    selectedDishNoteOrigin=null;openExactLocalFoodProgram(target.service,target.reuse,target.words);renderSelectedDishNoteReturn();return;
+    if(!target||actionTarget!==button||button.hidden||button.disabled||button.closest('[hidden],[inert]')||button.dataset.service!==target.service||button.dataset.kind!==target.kind||button.dataset.words!==target.words||button.dataset.day!==(target.day||'')||button.dataset.count!==String(target.count)||button.dataset.standalone!==String(target.standalone)||button.dataset.reuse!==String(target.reuse)||button.dataset.exactId!==(target.exactId||'')||lookup.hidden)return;
+    selectedDishNoteOrigin=null;openExactLocalFoodProgram(target.service,target.reuse,target.words,target.exactId||'');renderSelectedDishNoteReturn();return;
   }
   if(action==='open-section-program-reference'){
     const target=sectionProgramReferenceProspect(),button=document.querySelector('#sectionProgramReferenceOpen');
@@ -8046,6 +8046,9 @@ function tableOrderingReference(query,matchedCount){
 }
 // Explicit pairing questions recognize only an entire, uniquely listed dish
 // title or alias, never a component, special preparation or inferred family.
+function dishDetailQuestionSubject(query){
+  return /^(?:what is in|whats in|what comes with|(?:show )?menu details? for) (.+)$/.exec(normalizeText(query))?.[1]||'';
+}
 function pairingQuestionSubject(query){
   return /^(?:what pairs with|what goes with|(?:drink )?pairings for|what drinks pair with) (.+)$/.exec(normalizeText(query))?.[1]||'';
 }
@@ -8252,12 +8255,12 @@ function compatibleLocalFoodProgram(service){
   return lookup.open&&document.querySelector('#dishServiceSelect').value===service&&
     !document.querySelector('#dishRegularOptionsOnly').checked&&!orderingReferenceKind(words)&&!parseRegularDishPriceQuery(words);
 }
-function openExactLocalFoodProgram(service,reuse,words=''){
+function openExactLocalFoodProgram(service,reuse,words='',exactId=''){
   const lookup=document.querySelector('#dishLookup'),field=document.querySelector('#dishServiceSelect');
   if(!reuse){
     document.querySelector('#dishLookupInput').value=words;field.value=service;
     document.querySelector('#dishMatchesOnly').checked=false;document.querySelector('#dishRegularOptionsOnly').checked=false;
-    dishLookupExactId='';dishLookupVisible=DISH_LOOKUP_STEP;
+    dishLookupExactId=exactId&&searchDishLookup(state.food,words,service).some(dish=>dish.id!==exactId)?exactId:'';dishLookupVisible=DISH_LOOKUP_STEP;
     if(!lookup.open)openingOrderingDetour=true;lookup.open=true;renderDishLookup();updateDishLookupJump();
   }
   field.focus({preventScroll:true});field.scrollIntoView?.({block:'nearest',behavior:'instant'});checkpointCollectionPosition();
@@ -8274,6 +8277,13 @@ function foodProgramQueryProspect(){
     const day=getVenueDishDayShortcut(new window.Date());if(!day)return null;
     const count=searchDishes(state.food,'',day.service).length,standalone=day.service==='Brunch'?searchBrunchStandaloneOrdering('','Brunch').length:0;
     return count||standalone?{kind:'day-food',day:day.day,service:day.service,words:'',count,standalone,reuse:compatibleLocalFoodProgram(day.service)}:null;
+  }
+  const detail=exactListedDishName(dishDetailQuestionSubject(state.query));
+  if(detail){
+    const field=document.querySelector('#dishLookupInput'),serviceField=document.querySelector('#dishServiceSelect');
+    const exactLocal=dishLookupExactId===detail.id||(!dishLookupExactId&&searchDishLookup(state.food,field.value,'').length===1);
+    const reuse=lookup.open&&!serviceField.value&&exactLocal&&exactListedDishName(normalizeText(field.value))?.id===detail.id&&!document.querySelector('#dishRegularOptionsOnly').checked&&!document.querySelector('#dishMatchesOnly').checked;
+    return {kind:'dish-detail',service:'',words:detail.name,count:1,standalone:0,reuse,exactId:detail.id};
   }
   const budget=exactFoodBudgetQuery(state.query);
   if(!budget)return null;
@@ -8313,7 +8323,7 @@ function renderPartialFoodProgramRecovery(current=null){
   }else button.removeAttribute('aria-label');
 }
 function foodProgramQueryUnavailable(){
-  return programReferenceChooserAllowed()&&state.foodUnavailable&&Boolean(exactFoodProgramQuery(state.query)||exactFoodBudgetQuery(state.query)||isVenueDayFoodQuery(state.query)||isVenueDayChoiceQuery(state.query)||pairingQuestionSubject(state.query));
+  return programReferenceChooserAllowed()&&state.foodUnavailable&&Boolean(exactFoodProgramQuery(state.query)||exactFoodBudgetQuery(state.query)||isVenueDayFoodQuery(state.query)||isVenueDayChoiceQuery(state.query)||pairingQuestionSubject(state.query)||dishDetailQuestionSubject(state.query));
 }
 function renderFoodProgramQueryStatus(){
   const notice=document.querySelector('#foodProgramQueryStatus'),button=document.querySelector('#foodProgramQueryRetry'),show=foodProgramQueryUnavailable();
@@ -8331,11 +8341,12 @@ function renderFoodProgramQueryJump(){
   if(!target&&button===document.activeElement)elements.resultCount.focus({preventScroll:true});
   if(!target?.reuse&&back===document.activeElement)document.querySelector('#dishServiceSelect').focus({preventScroll:true});
   back.hidden=!target?.reuse;back.disabled=!target?.reuse;back.dataset.service=target?.reuse?target.service:'';back.dataset.kind=target?.reuse?target.kind:'';back.dataset.words=target?.reuse?target.words:'';back.dataset.day=target?.reuse?target.day||'':'';
-  button.hidden=!target;button.disabled=!target;button.dataset.service=target?.service||'';button.dataset.kind=target?.kind||'';button.dataset.words=target?.words||'';button.dataset.day=target?.day||'';button.dataset.count=target?String(target.count):'';button.dataset.standalone=target?String(target.standalone):'';button.dataset.reuse=target?String(target.reuse):'false';
+  button.hidden=!target;button.disabled=!target;button.dataset.service=target?.service||'';button.dataset.kind=target?.kind||'';button.dataset.words=target?.words||'';button.dataset.day=target?.day||'';button.dataset.count=target?String(target.count):'';button.dataset.standalone=target?String(target.standalone):'';button.dataset.reuse=target?String(target.reuse):'false';button.dataset.exactId=target?.exactId||'';
   if(target){
     const count=target.count+' dish'+(target.count===1?'':'es'),standalone=target.standalone?' · '+target.standalone+' standalone brunch reference'+(target.standalone===1?'':'s'):'';
     const label=dishLookupServiceLabel(target.service);
-    const text=target.kind==='budget'?(target.reuse?'Return to regular food price lookup ↑':'Open regular food price search ('+count+standalone+')'):
+    const text=target.kind==='dish-detail'?(target.reuse?'Return to recorded '+target.words+' detail ↑':'Recorded '+target.words+' menu detail (1 dish) · confirm preparation'):
+      target.kind==='budget'?(target.reuse?'Return to regular food price lookup ↑':'Open regular food price search ('+count+standalone+')'):
       target.kind==='day-food'?(target.reuse?'Return to recorded '+target.day+' · '+label+' lookup ↑':'Recorded '+target.day+' · '+label+' menu ('+count+standalone+') · confirm current service'):
       (target.reuse?'Return to '+label+' food lookup ↑':'Browse '+label+' food menu ('+count+')');
     if(button.textContent!==text)button.textContent=text;

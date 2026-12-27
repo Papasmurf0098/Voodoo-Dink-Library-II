@@ -15,6 +15,10 @@ Verified live 954: [PR262](https://github.com/Papasmurf0098/Voodoo-Dink-Library-
 
 ## Resume the current batch
 
+## Candidate 961 — exact named dish component questions open the recorded local detail
+
+“What's in Crabcake Benedict?” opens just the exact recorded dish detail and price context without changing the selected pairing dish, original query or filters. “What comes with Watermelon Salad?” explicitly narrows four component matches to one; can broaden locally then reopen exact detail. No redundant expand button when only one match; partial names, drink, allergy and special-preparation wording excluded. RED1→GREEN1; final related and archive guards 16/16 each zone. No data or recipe claim.
+
 ## Candidate 960 — direct exact named dish pairing questions
 
 “What pairs with Raw Oysters?” offers a counted explicit reviewed-pairing action, not automatic dish or family inference. Wine + Gumbo prior selection → Raw Oysters3, exact previous question and dish restored by in-app Back. Zero actual matching pairings stays zero; partial names, products, allergy or special-preparation questions, private/corpus scopes excluded. Same-tab pending food restoration preserves inactive return marker until exact validation; shared routes, stale/tampered counts, pending input and late menu focus guarded. RED missing features→GREEN6/6; final related and archive guards 16/16 each zone. No data or current stock claims.
