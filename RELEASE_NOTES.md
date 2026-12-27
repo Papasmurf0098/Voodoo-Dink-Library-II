@@ -10,6 +10,24 @@
 
 **Verified revision 934 ([PR259](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/259)):** CI both zones 1,663/1,663; Pages all3, 183/183 exact files. Actual 320×568 root32 food shortcuts, scoped return, natural alias, and Raw Oysters 0→3 pairing recovery verified.
 
+**Verified revision 939 ([PR260](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/260)):** CI both zones and exact local UTC 1,676/1,676, Pages all3, 189/189 exact files. Actual 320×568/root32 selected note and 1→2 food-query pairing recovery verified.
+
+**Candidate 947:** Preserve exact verified main 939 documentation and compact active recovery memory ahead of the unchanged budget.
+
+**Candidate 946:** Choosing a real food-budget match can reveal counted reviewed drink pairings by clearing only the food budget words, while retaining the selected dish’s actual price evidence and all drink filters.
+
+**Candidate 945:** Explicit drink-budget questions are recognized only in drink search/comparison, keeping food-price lookups separate and preserving exact regular price sources.
+
+**Candidate 944:** Explicit global food-budget questions open the counted regular-menu food price lookup independently of beverage results and pairing selection, keeping standalone brunch ordering references separate.
+
+**Candidate 943:** Bounded natural regular budget queries and exact inclusive/exclusive synonyms reuse the existing published price lookup on each surface, preserving price units and dayparts.
+
+**Candidate 942:** Bounded exact named-menu questions open only the matching roster, preserving original wording and distinct published group chart navigation.
+
+**Candidate 941:** Bounded exact beverage-program questions open the same published chart, named roster and group recall; ambiguous bare Happy Hour questions remain unclassified.
+
+**Candidate 940:** Exact food-special source lookup accepts bounded ordinary question wording such as “How much are the Happy Hour oysters?” while retaining the original query and ordinary drink results.
+
 **Candidate 939:** Counted source actions explicitly name menu dishes, not drink pairings; accessible names clarify the retained dish and unchanged filters.
 
 **Candidate 938:** Positive food-special search matches can now offer the exact number of reviewed pairings available by clearing only the food words, keeping the current dish and all drink filters.
@@ -63,3 +81,5 @@ Exact verified documentation through 916: [Through 916](RELEASE_NOTES_HISTORY_th
 - Candidate 929: exact Happy Hour and Bourbon Bash named rosters link their separate counted group-price chart; restore search retains the roster.
 
 Exact verified documentation through 929: [Through 929](RELEASE_NOTES_HISTORY_through-929.md). [Manifest](audits/docs-archive-through-929.json).
+
+Exact verified documentation through 939: [Through 939](RELEASE_NOTES_HISTORY_through-939.md). [Manifest](audits/docs-archive-through-939.json).
