@@ -14,6 +14,10 @@ Earlier verified 924, 916 and 906 full evidence is preserved in the exact [929 r
 
 ## Resume the current batch
 
+## Candidate 942 — bounded exact named beverage menu questions
+
+The same fixed question prefix resolves exact named menu sections separately from food scopes and beverage group charts: “What are the Happy Hour cocktails?” offers exact eight named profiles, then the independent six-row group chart, exact roster return, then original question return. Other exact sections remain scoped, no bare/generic/timing/availability inference. RED2→GREEN2, related11/11 both zones. No data or source changes.
+
 ## Candidate 941 — bounded natural beverage program questions
 
 Same fixed question prefix now resolves explicit recorded beverage-program aliases via one canonical group lookup for chart, related roster and group recall. Exact direct legacy HH aliases unchanged, but wrapped bare HH/menu/generic prices require explicit beverage wording; food/timing/current availability and unrecognized phrases not inferred. “What are the Happy Hour drinks?” opens same six-row chart; named eight-profile roster → exact original question return and group study pause preserve source scope. RED2→GREEN2, related11/11 both. No data or actual current-service change.

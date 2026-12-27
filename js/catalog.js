@@ -152,7 +152,9 @@ const EXACT_MENU_SECTION_QUERIES=Object.freeze({
 });
 export function exactMenuSectionQuery(query){
   const key=normalizeText(query);
-  return Object.hasOwn(EXACT_MENU_SECTION_QUERIES,key)?EXACT_MENU_SECTION_QUERIES[key]:'';
+  if(Object.hasOwn(EXACT_MENU_SECTION_QUERIES,key))return EXACT_MENU_SECTION_QUERIES[key];
+  const subject=exactProgramQuestionSubject(key);
+  return Object.hasOwn(EXACT_MENU_SECTION_QUERIES,subject)?EXACT_MENU_SECTION_QUERIES[subject]:'';
 }
 export const beverageMenuSectionFamily=key=>key==='monday-wines'?'Wine':key==='bourbon-bash-monday'||Object.hasOwn(COCKTAIL_MENU_SECTIONS,key)?'Cocktail':'';
 export const beverageMenuSectionServiceCheckedAt=key=>key==='monday-wines'?WINE_SPECIAL_CHECKED_AT:key==='bourbon-bash-monday'?DAILY_BEVERAGE_SPECIAL_CHECKED_AT:COCKTAIL_SERVICE_WINDOWS_CHECKED_AT;
