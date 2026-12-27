@@ -1,6 +1,6 @@
 # Voodoo Drink Library II
 
-[Open the library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · iPhone-first static catalog and restaurant-service study tool. No backend or paid services.
+[Open the library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · iPhone-first offline restaurant-service catalog and study tool.
 
 ## Current release
 
@@ -8,7 +8,7 @@ Verified revision 1041: [PR277](https://github.com/Papasmurf0098/Voodoo-Dink-Lib
 
 ## Quick guide
 
-- **Search:** names, price, flavor, proof or exact questions such as “Which cocktails contain lemon and orgeat?” and “Which bourbons have vanilla on the palate?”. Small exact results preview names. Zero two-group results offer separate counted single-group searches; Back restores the question. Quoted words match exactly; primary/independent tastes and training ingredients stay separate. Actions wait for committed composition; no allergen clearance.
+- **Search:** names, price, flavor, proof or exact questions such as “Which cocktails contain lemon and orgeat?” and “Which bourbons have vanilla on the palate?”. Small exact results preview names. Zero two-group results offer separate counted single-group searches; Back restores the question. Quoted words match exactly; primary/independent tastes and training ingredients stay separate. One or two uniquely conflicting public filters can be cleared and restored explicitly. No allergen clearance.
 - **Refine:** family, category, dish, flavor, strength evidence, menu status/section or corpus (all, recorded ingredients, original training, primary/independent tasting). Seven venue programs and weekday shortcuts have dated scopes, not verified eligibility/service. Regular price ranges/budgets retain original serving units, separate from promotions.
 - **Profiles:** service brief leads with documented palate or expectation, pairings, strength and caveats. Full aroma/body/finish and conditional sources remain. Priced profiles offer direct recorded-menu-price navigation in Jump to section. Saved label-check group can prepare a blank inspection checklist, not confirm stock/proof.
 - **Food:** named components, service, regular price/portion or dated special. Kids/sides/ordering/allergen guides are source references only. One/two dishes show shared/separate reviewed suggestions and reasons. Ask “Which beers under $8 pair with Frenchmen Fried Oysters?” for recorded regular placement matches, or name two dishes for shared options; clear only a restrictive budget and restore it explicitly. One or two singly priced matches show exact names and recorded rates before opening. Exact returns retain context.
@@ -19,9 +19,9 @@ Verified revision 1041: [PR277](https://github.com/Papasmurf0098/Voodoo-Dink-Lib
 
 ## Data, privacy and offline use
 
-No accounts, API keys, runtime packages, telemetry or paid services. Saves/groups/history/preferences stay on-device. Backup Saved IDs/groups; Restore merges and retains unavailable references. Shared links contain only public profiles. Unreadable/blocked storage is reported, never erased. Preserve `nightcap:v2:*` keys and backup compatibility.
+No accounts, keys, runtime packages, telemetry or fees. Saved data stays on-device; Restore merges, retains unavailable IDs. Shared links public only. Blocked/unreadable storage never erased. Preserve `nightcap:v2:*` and backups.
 
-Worker verifies pinned bytes; optional food loads later. Check offline files reports cache/repair; after core/menu verifies, save 25 PDFs (up to 14 MB) with stop/retry and readback, or save individually. No automatic pack. Close library tabs/windows and reopen on update ready/cache mismatch. Increment APP_REVISION then regenerate hashes. Storage can be evicted; physical phone/touch/VoiceOver/disconnection unverified.
+Pinned bytes verified; optional menu loads later. Check offline files for cache/repair. Verified core/menu enables manual 25-PDF pack (14 MB maximum, stop/retry/readback) or individual saves. Close tabs and reopen on update/mismatch. Bump APP_REVISION then regenerate hashes. Storage evictable; physical phone/touch/VoiceOver/disconnection unverified.
 
 ## Development
 

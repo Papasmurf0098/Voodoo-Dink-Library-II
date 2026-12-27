@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1045;
+const APP_REVISION = 1046;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -1194,7 +1194,7 @@ function bindEvents() {
       scheduleCollectionReturnFocus(tastingBack.originRoute,()=>{const button=tastingBack.alternative?[...document.querySelectorAll('#tastingWordAlternatives button')].find(node=>node.dataset.words===tastingBack.words&&!node.hidden&&!node.disabled)||document.querySelector('#tastingQuestionJump'):document.querySelector('#tastingQuestionJump');const target=!button.hidden&&!button.disabled?button:elements.resultCount;target.focus({preventScroll:true});target.scrollIntoView?.({block:'start',behavior:'instant'});});
     }
     if(drinkMultiBack?.originRoute===location.pathname+location.search&&!state.selectedId){
-      scheduleCollectionReturnFocus(drinkMultiBack.originRoute,()=>{const button=document.querySelector('#drinkQuestionMultiRecovery');const target=!button.hidden&&!button.disabled?button:elements.resultCount;target.focus({preventScroll:true});target.scrollIntoView?.({block:'start',behavior:'instant'});});
+      scheduleCollectionReturnFocus(drinkMultiBack.originRoute,()=>{const button=document.querySelector(drinkMultiBack.keys.length===1?'#drinkQuestionFilterRecovery':'#drinkQuestionMultiRecovery');const target=!button.hidden&&!button.disabled?button:elements.resultCount;target.focus({preventScroll:true});target.scrollIntoView?.({block:'start',behavior:'instant'});});
     }
     if(ingredientBack?.originRoute===location.pathname+location.search&&!state.selectedId){
       scheduleCollectionReturnFocus(ingredientBack.originRoute,()=>{const button=ingredientBack.alternative?[...document.querySelectorAll('#ingredientWordAlternatives button')].find(node=>node.dataset.words===ingredientBack.words&&!node.hidden&&!node.disabled)||document.querySelector('#ingredientQuestionJump'):document.querySelector('#ingredientQuestionJump');const target=!button.hidden&&!button.disabled?button:elements.resultCount;target.focus({preventScroll:true});target.scrollIntoView?.({block:'start',behavior:'instant'});});
@@ -1455,9 +1455,10 @@ function handleClick(event) {
   if(action==='recover-exact-drink-question'){
     const button=document.querySelector('#drinkQuestionFilterRecovery'),{recovery}=classifyDrinkQuestion();
     if(!recovery||actionTarget!==button||button.hidden||button.disabled||button.closest('[hidden],[inert]')||button.dataset.filter!==recovery.key||button.dataset.route!==routeUrl(location.pathname,state))return;
-    state[recovery.key]=FILTER_DEFAULTS[recovery.key];
-    if(recovery.key==='dish')state.dishLegacy='';
-    state.visible=PAGE_STEP;cancelSearch();syncUrl();renderAll();
+    checkpointCollectionPosition();cancelSearch();const originRoute=location.pathname+location.search,keys=[recovery.key];
+    Object.assign(state,clearedDrinkScope(state,keys));state.visible=PAGE_STEP;state.scrollY=0;
+    const targetRoute=routeUrl(location.pathname,state);
+    syncUrl({push:true,depth:0,drinkMultiRecoveryReturn:{originRoute,targetRoute,keys}});renderAll();
     const answer=document.querySelector('#drinkQuestionJump');
     if(!answer.hidden&&!answer.disabled){answer.focus({preventScroll:true});answer.scrollIntoView?.({block:'start',behavior:'instant'});}else focusSearchResults();
     return;
@@ -8554,7 +8555,7 @@ function classifyDrinkQuestion(){
 }
 function validDrinkMultiRecoveryReturn(marker,targetRoute,{allowPending=false}={}){
   if(!marker||marker.targetRoute!==targetRoute||typeof marker.originRoute!=='string'||marker.originRoute.length>4000||
-     !Array.isArray(marker.keys)||marker.keys.length!==2||new Set(marker.keys).size!==2||!marker.keys.every(key=>typeof key==='string')||state.selectedId||state.scope!=='all'||state.trainingOnly||state.ingredientsOnly||state.tastingOnly)return null;
+     !Array.isArray(marker.keys)||![1,2].includes(marker.keys.length)||new Set(marker.keys).size!==marker.keys.length||!marker.keys.every(key=>typeof key==='string')||state.selectedId||state.scope!=='all'||state.trainingOnly||state.ingredientsOnly||state.tastingOnly)return null;
   try{
     const origin=new URL(marker.originRoute,location.origin);
     if(origin.origin!==location.origin||origin.pathname!==location.pathname||origin.hash||origin.pathname+origin.search!==marker.originRoute)return null;
@@ -8575,8 +8576,9 @@ function validDrinkMultiRecoveryReturn(marker,targetRoute,{allowPending=false}={
     }
     const answer=exactDrinkQuestion();if(!answer)return null;
     const entries=[answer.entry,answer.second].filter(Boolean);
-    const {multiRecovery}=exactDrinkRecoveries(entries,{...state,...original,query:''});
-    if(!multiRecovery||!multiRecovery.keys.every((key,index)=>key===marker.keys[index])||routeUrl(location.pathname,clearedDrinkScope(original,marker.keys))!==targetRoute)return null;
+    const {recovery,multiRecovery}=exactDrinkRecoveries(entries,{...state,...original,query:''});
+    const keys=recovery?[recovery.key]:multiRecovery?.keys;
+    if(!keys||keys.length!==marker.keys.length||!keys.every((key,index)=>key===marker.keys[index])||routeUrl(location.pathname,clearedDrinkScope(original,marker.keys))!==targetRoute)return null;
     return marker;
   }catch{return null;}
 }

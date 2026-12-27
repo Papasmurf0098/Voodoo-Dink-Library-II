@@ -39,6 +39,10 @@ Earlier verification: [1041 recovery archive](NEXT_SESSION_HISTORY_through-1041.
 
 ## Resume the current batch
 
+## Candidate 1046 — single-filter return.
+
+One-filter recovery now uses the same strictly validated explicit history return as two, preserving unrelated selections and focus after answer detour. Invalid cardinality/key/private or stale route rejected, dormant dish revalidated. RED2→GREEN3.
+
 ## Candidate 1045 — preserve dormant dish-filter return.
 
 Optional food loading no longer discards a valid recovery origin with a cleared dish; syntactically exact marker stays inactive until canonical dish validation, invalid keys or invented dish rejected. RED→GREEN5 targeted.
@@ -53,7 +57,7 @@ Five published source files, 49909 exact bytes. Preserve immutable docs, prior h
 
 ## Candidate 1042 — invalidate stale return frames on new interaction.
 
-Live1035 iframe click no-op recurred with input→window blur, settled retry worked; direct page rapid 3/3 passed, cause unproven. Separate reproducible synthetic same-route edit/commit/blur stole focus; invalidate deferred restore on later pointer/key/input/submit even if route/focus later matches. RED1→GREEN3, normal Back retained.
+Live1035 iframe no-op on input→window blur, settled retry worked; direct rapid3/3, cause unproven. Separate synthetic same-route edit/commit/blur stole focus; later interaction invalidates deferred restore. RED1→GREEN3; Back retained.
 
 ## Published candidates 1036–1041 (archived)
 
