@@ -3,10 +3,10 @@ const all='[data-action="study-start-strength"]',sourced='[data-action="study-st
 const payload=JSON.parse(readFileSync(new URL('data/drinks.json',root),'utf8'));
 test('only mixed explicit reference rosters offer source-matched recall without narrowing library results',async()=>{
  const ui=await mount('?strength=reference');try{
-  assert.equal(ui.$('#resultCount').textContent,'223 profiles');assert.match(ui.$(all).textContent,/\(188\)/);assert.equal(ui.$(sourced)?.hidden,false);assert.match(ui.$(sourced).textContent,/Study sourced strengths \(78\)/);
+  assert.equal(ui.$('#resultCount').textContent,'223 profiles');assert.match(ui.$(all).textContent,/\(188\)/);assert.equal(ui.$(sourced)?.hidden,false);assert.match(ui.$(sourced).textContent,/Study sourced strengths \(86\)/);
   const before=JSON.stringify(ui.win.localStorage),route=ui.win.location.href;ui.click(sourced);assert.equal(ui.$(all).hidden,true);assert.match(ui.$('#studyTitle').textContent,/source-matched/i);assert.match(ui.$('#studyProgress').textContent,/1 of 10/);ui.click('[data-action="study-reveal"]');assert.ok(ui.$('#studyAnswer .training-source-link'));assert.doesNotMatch(ui.$('#studyAnswer').textContent,/catalog reference only until checked/);assert.equal(ui.win.location.href,route);assert.equal(JSON.stringify(ui.win.localStorage),before);
   ui.click('[data-action="study-exit"]');assert.match(ui.$(sourced).textContent,/Resume sourced strengths \(1 of 10\)/);assert.equal(ui.win.document.activeElement,ui.$(sourced));
-  const snapshot=JSON.parse(ui.win.sessionStorage.getItem(storage));assert.equal(snapshot.rounds['strength-source:reference'].cards.length,10);assert.equal(snapshot.rounds['strength-source:reference'].remaining.length,68);
+  const snapshot=JSON.parse(ui.win.sessionStorage.getItem(storage));assert.equal(snapshot.rounds['strength-source:reference'].cards.length,10);assert.equal(snapshot.rounds['strength-source:reference'].remaining.length,76);
  }finally{ui.close();}
  for(const route of ['?family=Beer','?strength=label-check-needed','?strength=reference&q=Abita+Purple+Haze','?strength=reference&q=Angel%27s+Envy+Kentucky+Straight+Bourbon+Finished+in+Port+Wine+Barrels','?strength=reference&q=45%25+ABV']){const next=await mount(route);try{assert.equal(next.$(sourced).hidden,true,route);}finally{next.close();}}
 });

@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 846:** Eight exact Heaven Hill-family strength checks: seven named proof-only product fields (Bernheim, Mellow Corn, Heaven Hill 7-year BIB, Elijah Craig Small Batch/Toasted, Evan Williams1783/BIB), plus Black Label's 86 proof and 43% footer. Study and source evidence distinguish proof-only support from the unchanged catalog ABV. 86/188 exact matching,102 catalog-only. No venue/baseline/tasting claim changed.
+
 **Candidate 845:** Strength source ↓ on exact source-matched profiles jumps directly to the matching numeric evidence inside Accuracy & sources; Back to strength restores the origin. Existing separate source checks and full current/historical review are retained, matching subset also available for older direct strength support. No jump on unresolved/recorded-only/conflicting references. Explicit 44px target and wrap.
 
 **Candidate 844:** New Strength / label evidence → Matching numeric source browse filter. Browse the same 78 exact source-backed references as practice, including seven Beer profiles; exact proof/ABV query intersection, shareable scope, prospective counts and profile return. No extra source-only start control when the selection is already entirely backed. Same shared predicate for practice and browsing; excludes label-dependent and conflicting references, not actual pours. Final affected109/109 each zone.

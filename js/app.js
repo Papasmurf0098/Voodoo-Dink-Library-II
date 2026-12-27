@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 845;
+const APP_REVISION = 846;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -3582,7 +3582,7 @@ function renderStudy() {
         ${strength.note?`<p class="service-scope">${escapeHtml(strength.note)}</p>`:''}
         <p class="service-scope">Product reference, not verified venue strength or serving size. Confirm the served bottle or package before quoting.</p>
         ${sources.length?'':'<p class="service-scope">The recorded source does not explicitly confirm this number; use it as a catalog reference only until checked.</p>'}
-        ${studyActionsMarkup()}${sources.map(source=>`<a class="training-source-link" href="${escapeAttribute(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer" aria-label="Read strength-related reference: ${escapeAttribute(source.title)} (opens in new tab)">Reference source · ${escapeHtml(source.title)}${source.separateStrengthReference?' · checked '+escapeHtml(source.accessed):''} ↗</a>${source.separateStrengthReference&&source.numericScope==='abv-only'?'<p class="service-scope">'+escapeHtml(source.supports)+'</p>':''}`).join('')}</div>`:studyActionsMarkup()}`;
+        ${studyActionsMarkup()}${sources.map(source=>`<a class="training-source-link" href="${escapeAttribute(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer" aria-label="Read strength-related reference: ${escapeAttribute(source.title)} (opens in new tab)">Reference source · ${escapeHtml(source.title)}${source.separateStrengthReference?' · checked '+escapeHtml(source.accessed):''} ↗</a>${source.separateStrengthReference&&['abv-only','proof-only'].includes(source.numericScope)?'<p class="service-scope">'+escapeHtml(source.supports)+'</p>':''}`).join('')}</div>`:studyActionsMarkup()}`;
     return;
   }
   if(['terms','products'].includes(mode)){

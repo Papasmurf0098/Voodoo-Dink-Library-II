@@ -1,5 +1,22 @@
 # Current audit status · December 27, 2026
 
+## Candidate846 · eight Heaven Hill-family strength references, seven proof-only
+
+Retrieved Dec 27 2026. Named product-specific proof fields are direct evidence; corresponding existing catalog ABV stays unchanged, not represented as separately printed source measurement. Black Label named direct 86-proof and matching 43% footer both available. No venue bottle, release beyond exact expression, or new catalog values.
+
+| Exact catalog ID | Retrieved source and exact scope |
+|---|---|
+| bernheim-original-wheat-whiskey | [Bernheim Original seven-year producer page](https://heavenhilldistillery.com/bernheim-straight-wheat-whiskey.php) 90 proof only. |
+| mellow-corn | [Mellow Corn](https://heavenhilldistillery.com/mellow-corn.php) 100 proof only. |
+| heaven-hill-bottled-in-bond-7-year | [Heaven Hill seven-year BIB](https://heavenhilldistillery.com/hh-bottled-in-bond.php) 100 proof only. |
+| elijah-craig-small-batch | [Named Small Batch product proof field](https://elijahcraig.com/small-batch) 94 proof; do not use shared footer as other expressions. |
+| elijah-craig-toasted-barrel | [Named Toasted Barrel field](https://elijahcraig.com/toasted-barrel) 94 proof only. |
+| evan-williams-1783-small-batch | [1783 product-specific field](https://evanwilliams.com/ew_bourbon?cta=ew-1783) 90 proof; general 43% brand footer is not this expression's value. |
+| evan-williams-bottled-in-bond-100-proof | [White-label BIB product section](https://www.evanwilliams.com/family-of-bourbons?bottle=bottledinbond) 100 proof; not Black Label or 1783. |
+| evan-williams-black-label | [Named Black Label product page](https://evanwilliams.com/ew-blacklabel?page=black-label) 86 proof and 43% matching footer; not special EWBE label. |
+
+Separate proof-only disclosure in study and accuracy sources avoids overstating source measurement. All historical tasting dates and catalog values remain unchanged.
+
 ## Candidate843 · eight exact named distillery strength references
 
 Retrieved Dec 27 2026. The named producer profile specifies both variables; each matches existing catalog. Not verification of venue bottle, actual serving, another barrel or variant; existing flavor review dates untouched.
