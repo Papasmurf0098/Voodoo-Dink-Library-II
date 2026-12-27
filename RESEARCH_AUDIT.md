@@ -750,3 +750,7 @@ The existing [December 26 remaining price ledger](audits/regular-food-remaining-
 ### Candidate 808 · December 26, 2026 supplemental independent tasting observations
 
 [Five sample ledger](audits/independent-mixed-808-2026-12-26.json). Breaking Bourbon provides three separate 2026 Rough Rider expressions: Happy Warrior Batch 35 (114 proof, vegetative note), Big Stick rye Batch 43 (121 proof), straight bourbon finished in brandy casks (90 proof); provision disclosed, each scoped to exact reviewed sample. Julia Smith’s 2017 Amador Double Barrel 86.8-proof historic review is separate from the newer Classic/Wheated releases: only explicit almost tannic lingering finish phrase is reported, standalone finish heading empty. Zach Johnston’s 2023 standard three-year Extra Añejo PATRÓN 40% entry from professional lineup review, distinct from adjacent extra-aged expressions. Almond-like tasting impression not ingredient/allergy evidence. No new venue ABV, stock or production claims. Primary menu, price, pairing and profile records unchanged.
+
+## Candidate 811 · five distinct conditional dated whisky samples
+
+[Source ledger](audits/independent-conditional-811-2026-12-26.json). All earlier references unchanged; no venue strength or identity claim.

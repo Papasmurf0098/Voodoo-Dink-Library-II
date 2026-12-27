@@ -5218,6 +5218,125 @@ const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
         "line": "Soft oak, sage, dark fruit, honey, caramel, vanilla and white pepper."
       }
     ]
+  },
+  "kavalan-solist-bourbon-cask-strength": {
+    "family": "Whiskey",
+    "name": "Kavalan Solist Bourbon Cask Strength",
+    "sampleYear": "2026",
+    "dateLabel": "June 25, 2026 judged Solist Ex-Bourbon sample, 56.3%; cask number unstated; not reduced-strength Ex-Bourbon Oak or Peatist; sensory notes not ingredient or allergy evidence",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Beverage Testing Institute / Tastings",
+    "sourceUrl": "https://www.tastings.com/Spirits-Review/Kavalan-Solist-Ex-Bourbon-Single-Cask-Strength-Single-Malt-Whisky-Taiwan-112-6-Proof-700-ml-07-04-2026.aspx?Id=WS",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Fruit-forward medium to full body with wood, roasted nut and coconut impressions; spiced orange, mango, pistachio, mint, cola, pink pepper and dill."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Polished wood, roasted buttery nuts, coconut, leather, honeyed prune and a savory meat-like note."
+      },
+      {
+        "stage": "Finish",
+        "line": "Warming and exceptionally long."
+      }
+    ]
+  },
+  "kavalan-ex-bourbon-oak-ex-bourbon-matured-expression": {
+    "family": "Whiskey",
+    "name": "Kavalan Ex-Bourbon Oak / ex-bourbon matured expression",
+    "sampleYear": "2019",
+    "dateLabel": "2013 bottling · review #762, 2019, 46% · December 26, 2021 publication; reduced-strength Ex-Bourbon Oak, not Solist",
+    "checkedAt": "2026-12-26",
+    "sourceName": "The Whisky Viking",
+    "sourceUrl": "https://thewhiskyviking.com/index.php/2021/12/26/kavalan-ex-bourbon-oak-bottled-2013-46/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "White fruit and oak spice with a nearly creamy texture; citrus and scorched wood behind."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Intense vanilla and sweet pear with a white-cake-like sweetness."
+      },
+      {
+        "stage": "Finish",
+        "line": "A returning, restrained sweetness reminiscent of vanilla and marzipan."
+      }
+    ]
+  },
+  "westland-american-single-malt": {
+    "family": "Whiskey",
+    "name": "Westland American Single Malt",
+    "sampleYear": "2021",
+    "dateLabel": "March 1, 2021 issue, blind American Oak sample, 46%; conditional historical expression, not later flagship, Sherry Wood, Garryana or venue identity",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Kara Newman / Wine Enthusiast",
+    "sourceUrl": "https://www.wineenthusiast.com/buying-guide/westland-american-oak-single-malt-whiskey/",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Oak is the initial palate impression."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Oaky opening aroma."
+      },
+      {
+        "stage": "Finish",
+        "line": "Drying citrus warmth with lemon and pepper."
+      },
+      {
+        "stage": "Recorded flavor context",
+        "line": "Vanilla and cocoa develop with time and possibly water; the review does not assign this evolution to a separate stage."
+      }
+    ]
+  },
+  "very-olde-st-nick-summer-rye": {
+    "family": "Whiskey",
+    "name": "Very Olde St. Nick Summer Rye",
+    "sampleYear": "2019",
+    "dateLabel": "December 19, 2019 review · 2019 bottling, 118.9 proof, uncorking tasting; separate from 117.9-proof and unspecified releases; sensory impressions not ingredient or allergy evidence",
+    "checkedAt": "2026-12-26",
+    "sourceName": "The Right Spirit",
+    "sourceUrl": "https://the-right-spirit.com/2019/12/19/very-olde-st-nick-summer-rye/",
+    "rows": [
+      {
+        "stage": "Palate",
+        "line": "Butterscotch, caramel and candied fruit move into drying spice, oak and roasted peanut- and almond-shell impressions."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Butterscotch, dry hay, caramel candy, floral rye, preserved citrus and red berries with a cherry pastry-like note."
+      },
+      {
+        "stage": "Finish",
+        "line": "Throat warmth with a cool mint note, roasted nutshell, wood and tingling pepper."
+      }
+    ]
+  },
+  "jeffersons-reserve-very-small-batch": {
+    "family": "Whiskey",
+    "name": "Jefferson's Reserve Very Small Batch",
+    "sampleYear": "2018",
+    "dateLabel": "July 8, 2018 review, updated February 2021 · historical Very Old Reserve 90.2 proof, bottle and batch unstated; distinct from non-Reserve and current 96-proof Reserve 8 Year",
+    "checkedAt": "2026-12-26",
+    "sourceName": "Bourbon Paddy",
+    "sourceUrl": "https://bourbonpaddy.com/2018/07/08/jeffersons-reserve-very-old-bourbon-review/",
+    "rows": [
+      {
+        "stage": "Texture / palate",
+        "line": "Viscous, fruity orange zest, floral vanilla, deep toffee, earthy rye spice and a touch of charred oak."
+      },
+      {
+        "stage": "Aroma",
+        "line": "Rich caramel, vanilla, grassy rye spice and darker fruit with some alcohol heat."
+      },
+      {
+        "stage": "Finish",
+        "line": "Long and warm, orange with caramel and white pepper, then mint-like wood and citrus zest."
+      }
+    ]
   }
 });
 export function getIndependentTastingReference(entry) {
