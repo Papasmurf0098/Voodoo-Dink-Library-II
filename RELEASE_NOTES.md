@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 854:** Ten separately named vodka and liqueur ABV checks including Belvedere, Ketel One, SKYY, Amaro di ANGOSTURA, Montenegro, Cointreau L’Unique, Fernet-Branca, Cordon Rouge, Luxardo and Pimm’s. 113→123/188 matching sources; explicitly ABV-only, including historical named Angostura launch and Cointreau label. Existing catalog, tasting and venue data unchanged.
+
 **Candidate 853:** Exact numeric comparison search now shows each candidate’s matching, recorded-only, conflicted or label-check evidence before opening the second profile; result status counts source matches across the full current comparison selection, including pages not yet shown. Existing scope, order, related-name lookup and comparison unchanged.
 
 **Candidate 852:** Seven named rum strength references, Appleton12, Captain Morgan Original, Diplomático Reserva Exclusiva, Goslings Black Seal, Wray & Nephew, Santa Teresa1796 and Real McCoy5. Five ABV-only, one proof-only, one both via exact producer bottle photograph. 106→113/188 source matched; unchanged catalog.
