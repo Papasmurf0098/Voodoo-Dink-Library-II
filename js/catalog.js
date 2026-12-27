@@ -106,6 +106,17 @@ export const BEVERAGE_SERVICE_WINDOWS=Object.freeze({...COCKTAIL_SERVICE_WINDOWS
   'monday-wines':'Monday wine special: 50% off selected bottles every Monday; only the explicitly marked bottles in the retrieved wine list.',
   'bourbon-bash-monday':'Bourbon Bash Mondays: dine-in listing. Black Magic Lemonade is the exact named cocktail; all bourbons and Voodoo Old Fashioneds are group wording, not exact bottle or expression confirmation.',
 });
+const EXACT_MENU_SECTION_QUERIES=Object.freeze({
+  'happy hour cocktails':'happy-hour','happy hour drink specials':'happy-hour',
+  'after dinner drinks':'after-dinner','after dinner cocktails':'after-dinner',
+  'brunch cocktails':'brunch','brunch cocktails and bubbles':'brunch',
+  'monday wine special':'monday-wines','monday wines':'monday-wines',
+  'frozen cocktails':'frozen','spirit forward cocktails':'spirit-forward','spirit forward menu':'spirit-forward',
+});
+export function exactMenuSectionQuery(query){
+  const key=normalizeText(query);
+  return Object.hasOwn(EXACT_MENU_SECTION_QUERIES,key)?EXACT_MENU_SECTION_QUERIES[key]:'';
+}
 export const beverageMenuSectionFamily=key=>key==='monday-wines'?'Wine':key==='bourbon-bash-monday'||Object.hasOwn(COCKTAIL_MENU_SECTIONS,key)?'Cocktail':'';
 export const beverageMenuSectionServiceCheckedAt=key=>key==='monday-wines'?WINE_SPECIAL_CHECKED_AT:key==='bourbon-bash-monday'?DAILY_BEVERAGE_SPECIAL_CHECKED_AT:COCKTAIL_SERVICE_WINDOWS_CHECKED_AT;
 export const beverageMenuSectionCheckedAt=key=>key==='monday-wines'?WINE_SPECIAL_CHECKED_AT:key==='bourbon-bash-monday'?DAILY_BEVERAGE_SPECIAL_CHECKED_AT:COCKTAIL_MENU_SECTIONS_CHECKED_AT;

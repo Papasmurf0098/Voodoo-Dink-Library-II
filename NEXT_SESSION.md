@@ -8,6 +8,10 @@ Follow-up actual 892 desktop fixture, 05:42 UTC: reopened exact revision892, Kid
 
 ## Resume the current batch
 
+## Candidate 908 — exact named menu-section query shortcut
+
+Explicit global queries for Happy Hour cocktails, After-dinner drinks, Brunch cocktails, Monday wines, Frozen cocktails and Spirit Forward cocktails now offer one counted action opening the existing section, clearing only its exact intent phrase and retaining other filters, including compatible selected dish. Actual drink matches never replaced automatically; incompatible selection or pending query hides action; Back restores original route. RED3→GREEN3; affected22/22 each zone.
+
 ## Candidate 907 — exact verified 899 archive and compact active recovery
 
 Archived 168,258 exact source bytes from actual main 899 (5bd319828fd53d46ef3260225dbf658bd9587586), pinned source tree and SHA-256 for each of five documents. Active documentation 179,469 → 29,734 bytes before this record; current 900–906 candidates and latest verified browser/CI evidence retained. RED2→GREEN2; five archive suites10/10 in both zones. No app/runtime performance claim.
