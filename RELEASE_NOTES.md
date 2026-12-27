@@ -40,6 +40,8 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1107:** 2,110 tests per zone,386 exact public paths; all named inspection reloads and rapid original field fix verified in Chrome. [PR290](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/290).
 
+**Candidate 1111:** Named ABV or proof study uses only two explicitly supported product-reference values for the requested unit, never a venue pour.
+
 **Candidate 1110:** Named practice avoids redundant ordinary catalog traversal during eligibility, inspection and recovery.
 
 **Candidate 1109:** Type Study for a supported two-drink stage, recipe field, dish pairing or shared price to focus the existing practice action without previewing its answer.

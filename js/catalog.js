@@ -434,6 +434,28 @@ export function referenceStrengthStudyEligible(entry){
     !needsLabelCheck(entry)&&!recordedStrengthConflict(entry)&&['High','Medium'].includes(entry.research?.confidence)&&studyEvidence(entry).length&&
     !referenceStrengthEvidence(entry).conflicting);
 }
+// A numeric source matched for one dimension is not proof that the other
+// display number was explicitly stated. Named strength recall is restricted
+// to same-unit evidence, not arithmetic conversion or market inference.
+export function explicitStrengthUnitEvidence(entry,unit){
+  if(!['abv','proof'].includes(unit)||!referenceStrengthStudyEligible(entry)||getAlternateStrengthReference(entry))return [];
+  const value=entry.strength?.[unit];
+  if(!Number.isFinite(value))return [];
+  const direct=getProductStrengthReference(entry),sources=[direct,...referenceStrengthEvidence(entry).matching].filter(Boolean);
+  const unique=new Map();
+  for(const source of sources){
+    if(unique.has(source.url))continue;
+    let explicit;
+    if(source.numericScope)explicit=source.numericScope===unit+'-only'||source.numericScope==='abv-and-proof';
+    else{
+      const pattern=unit==='abv'?/(\d+(?:\.\d+)?)\s*%\s*ABV\b/gi:/(\d+(?:\.\d+)?)\s*-?\s*proof\b/gi;
+      const numbers=[...(source.supports||'').matchAll(pattern)].map(m=>Number(m[1]));
+      explicit=numbers.length&&numbers.every(number=>number===value);
+    }
+    if(explicit)unique.set(source.url,source);
+  }
+  return [...unique.values()];
+}
 export function sourceMatchedStrength(entry){
   return referenceStrengthStudyEligible(entry)&&referenceStrengthEvidence(entry).matching.length>0;
 }
