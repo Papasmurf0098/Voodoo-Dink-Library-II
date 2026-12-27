@@ -1,8 +1,11 @@
 # Voodoo Drink Library II · verified recovery handoff
 
-## Resume immediately — verified revision 916 (after exact archive through 813 and 899)
+## Resume immediately — verified revision 924 (after exact archive through 813, 899 and 916)
 
 Archive source 899: actual main `5bd319828fd53d46ef3260225dbf658bd9587586`; source tree preserved in [899 manifest](audits/docs-archive-through-899.json).
+Archive source 916: actual main `a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0`; source tree preserved in [916 manifest](audits/docs-archive-through-916.json).
+
+Verified live revision 924 via [PR257](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/257), actual main `ae283c3615d5bf8125f19de5ad478f77f10636c1`, tree `98824e00e74166ccb9a2adad31beab62dfca38c7`, exact tested head `6c7a57b92e284c8fbd4326163b23dfb797dda18e`, merge `0acecf18000b2a3951f1497298420be0d8dd6cfc`. [CI52069510032](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52069510032) UTC24 + NY22 each 1,632/1,632, zero skipped, 44 hashes. [Pages52070373775](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52070373775) all three jobs passed; expanded verification 183/183 exact paths (all root Markdown, top-level audit JSON, release hash manifest assets, root compatibility data, worker, browser fixture). Local full 924 was interrupted by cloud reprovision; full exact CI authoritative. Actual desktop fixture 06:44 UTC page924 CSS320×568/root32px: seven chooser rows, Sunday Brunch shortcut with service caveat; Happy Hour six source rows, bar-only window, 13 dish lookup, oysters subgroup4 retained across chart round trip; group recall source visible, dead Inspect absent, named Beer $ practice Bud Light opened exact profile and returned same revealed card; Saved0. Tested chooser, food and group practice zero measured overflow/effective short controls. No physical iPhone, VoiceOver or installed disconnect claim. User reported 06:44 UTC.
 
 Verified live revision 916 via [PR256](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/256), actual main `a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0`, tree `3f3f57192def4f5af02b1594a2d7dfb5d33771c3`, tested head `8eb280167f68a57d06135f1e1058f1ff90f67e27`, exact tested merge `bf2a72633e8767b226fcd34237fad150841bc0fc`. [CI52067413394](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52067413394) NY22 and UTC24 each 1,612/1,612, zero skipped, 44 release hashes. Local exact UTC24 full 1,612/1,612 also passed. The original conditional wine assertion passed in full CI unchanged. [Pages52068640183](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52068640183) all three jobs successful; verified all 141 published paths byte-for-byte.
 
@@ -13,6 +16,26 @@ Follow-up actual desktop 906 fixture at 06:24 UTC: opened cached899 with update 
 Earlier exact verified 906 and 899 details are preserved in [916 recovery archive](NEXT_SESSION_HISTORY_through-916.md); the newer 906 actual desktop test above is retained separately.
 
 ## Resume the current batch
+
+## Candidate 929 — direct named menu roster opens its exact separate program chart
+
+Only Happy Hour and Monday Bourbon Bash named sections offer a counted published group-rate shortcut; retains search filters and the exact selected section, restores original query via in-app return. No other section, private/narrow scope or already displayed chart inferred; existing program-origin return takes precedence. Active study/pending search guards. Return marker also validates exact section-to-program mapping and known food chart. RED3→GREEN3; related20/20, final guard12/12 each zone.
+
+## Candidate 928 — return from exact named roster to source query in app
+
+Counted menu-section shortcut changes only global query and section. Same-tab marker validates canonical origin and destination, original filters. Exact roster shows Return to published program (or Restore previous menu search for ordinary exact section query). Returns focus to source chart or named action, preserving previous section and alias, including chooser → chart → roster → profile → return chain. Hidden on direct route, changed filters, pending words and active practice. RED3→GREEN3 plus chain; affected18/18 both zones.
+
+## Candidate 927 — exact equivalent program opens focus only
+
+Selecting the canonical chooser option when an equivalent alias already displays the same chart no longer rewrites the query or creates redundant history. Existing marker retained if present; different program still pushes and restores the previous words. RED1→GREEN1; affected14/14 each zone.
+
+## Candidate 926 — in-app return to prior drink search
+
+Source program chooser, venue-day and food-first chart detours now offer Restore previous drink search without relying on browser chrome. Exact query-only local history marker; checks same-origin canonical route, original filters and current target. Hidden on direct URL, filter/word changes, pending search and active study; pause restores. Food-origin retains local menu words/subgroup and focuses service; chooser-origin focuses Refine. RED3→GREEN3 plus two scope tests; affected20/20 both zones.
+
+## Candidate 925 — clear program heading and source-row count
+
+Every exact program alias focuses its canonical named published reference and exact source-row count, separate from filtered individual profiles. Changing or clearing query resets identity; same-tab history, source data and recall fingerprints unchanged. RED2→GREEN2, affected12/12 each zone.
 
 ## Candidate 924 — compact recovery documentation after confirmed budget failure
 

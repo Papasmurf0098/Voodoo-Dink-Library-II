@@ -4,6 +4,8 @@
 
 **Verified 916 (rounds 907–916):** Exact CI NY22 and UTC24 each 1,612/1,612; original 912 regression repaired without modifying the assertion. Exact Pages all three jobs successful; 141/141 files. Actual narrow desktop chart and reveal have zero measured overflow/effective short targets, no physical-device claim. [Release PR](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/256).
 
+**Verified revision 924 ([PR257](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/257)):** CI 1,632/1,632 each zone, Pages all3, expanded 183/183 exact published files, actual narrow chooser/food/recall verified.
+
 **Candidate 924:** Compacted active five development documents below the unchanged 50 kB guard; preserved exact verified 916 main files and all archive links.
 
 **Candidate 923:** One optional venue-weekday shortcut in the existing Refine program chooser; revalidates stale midnight and preserves filter/back state. Recorded menu reference, not current service confirmation.
@@ -25,3 +27,13 @@ Earlier release notes and full verified history are preserved at exact source.
 Exact historical snapshots: [Through 499](RELEASE_NOTES_HISTORY_through-499.md) · [Through 635](RELEASE_NOTES_HISTORY_through-635.md) · [Through 710](RELEASE_NOTES_HISTORY_through-710.md) · [Through 813](RELEASE_NOTES_HISTORY_through-813.md) · [Through 899](RELEASE_NOTES_HISTORY_through-899.md). [Latest archive manifest](audits/docs-archive-through-899.json).
 
 Exact verified documentation through 916: [Through 916](RELEASE_NOTES_HISTORY_through-916.md). [Archive manifest](audits/docs-archive-through-916.json).
+
+- Candidate 925: canonical named source chart heading and row count, alias-safe.
+
+- Candidate 926: in-app return to previous drink search for explicit program detours; no shared URL marker or automatic navigation.
+
+- Candidate 927: equivalent program chooser action focuses the existing chart without duplicate navigation.
+
+- Candidate 928: exact section roster returns to the prior source chart or menu search within standalone app.
+
+- Candidate 929: exact Happy Hour and Bourbon Bash named rosters link their separate counted group-price chart; restore search retains the roster.
