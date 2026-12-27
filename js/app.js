@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 896;
+const APP_REVISION = 897;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -665,6 +665,7 @@ function renderShell() {
 
         <div class="result-bar">
           <p id="resultCount" tabindex="-1" role="status" aria-live="polite"></p>
+          <div id="orderingReferenceAlternative" class="search-scope-notice" role="note" hidden><span>Separate menu ordering reference, not a drink pairing.</span><button type="button" class="text-button dish-kids-jump" data-action="open-menu-ordering-reference"></button></div>
           <button type="button" class="text-button service-label-check" data-action="review-label-candidates-queue" hidden disabled>Review Label checks</button>
           <button type="button" class="text-button service-label-check" data-action="return-label-candidates" hidden disabled>Return to label candidates</button>
           <p id="drinkProgramPriceScope" class="program-price-scope" hidden></p>
@@ -842,6 +843,7 @@ function bindEvents() {
   const commitSearch = (event) => {
     cancelSearch();
     state.query = event.target.value;
+    document.querySelector('#orderingReferenceAlternative').hidden=true;
     // Do not advertise the previous query's prospective result count during
     // the short interval before the new query renders.
     const prospectiveLabel=document.querySelector('#additionalTastingLabel');
@@ -1202,7 +1204,9 @@ function handleClick(event) {
   }
   if(action==='open-menu-ordering-reference'){
     const kind=orderingReferenceForGlobalQuery(),lookup=document.querySelector('#dishLookup'),field=document.querySelector('#dishLookupInput');
-    if(!kind||kind!==actionTarget.dataset.reference||searchTimer||state.selectedId||studyRound||lookup.hidden||!actionTarget.isConnected||!elements.catalogDeck.contains(actionTarget))return;
+    const alternative=document.querySelector('#orderingReferenceAlternative');
+    const fromResults=elements.catalogDeck.contains(actionTarget),fromAlternative=!alternative.hidden&&alternative.querySelector('button')===actionTarget;
+    if(!kind||kind!==actionTarget.dataset.reference||searchTimer||state.selectedId||studyRound||lookup.hidden||!actionTarget.isConnected||(!fromResults&&!fromAlternative))return;
     document.querySelector('#dishRegularOptionsOnly').checked=false;
     if(kind==='brunch')document.querySelector('#dishServiceSelect').value='Brunch';
     field.value=state.query;dishLookupVisible=DISH_LOOKUP_STEP;lookup.open=true;renderDishLookup();updateDishLookupJump();
@@ -2858,6 +2862,13 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
   elements.resultCount.textContent = `${results.length} ${results.length === 1 ? 'profile' : 'profiles'}`;
   renderProgramPriceScope("drinkProgramPriceScope",exactPrice?null:visible.map(entry=>getPublishedCocktailProgramRate(entry,state.menuSection)).find(Boolean),false);
   renderMenuScopeRecovery(navigationCounts,results.length);
+  const orderingAlternative=document.querySelector('#orderingReferenceAlternative'),orderingButton=orderingAlternative.querySelector('button');
+  const ordering=results.length?orderingReferenceForGlobalQuery():'';
+  if(!ordering&&orderingAlternative.contains(document.activeElement))elements.resultCount.focus({preventScroll:true});
+  orderingAlternative.hidden=!ordering||Boolean(studyRound);
+  orderingAlternative.dataset.hasAlternative=String(Boolean(ordering));
+  orderingButton.dataset.reference=ordering;
+  if(ordering)orderingButton.textContent='Also open '+(ordering==='kids'?'Kids Menu':'Brunch sides')+' reference';
   renderSupplementalResults(navigationCounts,results.length);
   const showStrengthNote = state.scope !== 'recent' && ['abv-asc','abv-desc'].includes(state.sort);
   const rangeActive=Object.hasOwn(REFERENCE_ABV_RANGES,state.strengthScope);
@@ -3598,6 +3609,7 @@ function renderStudy() {
   document.querySelector('#drinkPriceLookupScope').hidden=true;
   elements.supplementalProductResults.hidden=true;
   document.querySelector('#menuScopeRecovery').hidden=true;
+  document.querySelector('#orderingReferenceAlternative').hidden=true;
   elements.loadMoreWrap.hidden = true;
   document.querySelector('#dishExamples').hidden = true;
   document.querySelector('#tablePairing').hidden = true;
@@ -3864,6 +3876,7 @@ function closeStudy({restoreFocus=false,discard=false}={}) {
   elements.supplementalProductResults.hidden=elements.supplementalProductResults.dataset.hasMatches!=='true';
   const menuRecovery=document.querySelector('#menuScopeRecovery');
   menuRecovery.hidden=menuRecovery.dataset.hasAlternative!=='true';
+  const orderingAlternative=document.querySelector('#orderingReferenceAlternative');orderingAlternative.hidden=orderingAlternative.dataset.hasAlternative!=='true';
   elements.loadMoreWrap.hidden = false;
   const examples = document.querySelector('#dishExamples');
   examples.hidden = examples.dataset.hasExamples !== 'true';

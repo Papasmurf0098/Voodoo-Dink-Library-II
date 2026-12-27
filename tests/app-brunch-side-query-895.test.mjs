@@ -15,12 +15,12 @@ test('explicit Brunch scope accepts practical shorthand while currency queries r
 });
 test('global explicit Brunch shorthand opens exact side and published service window, not live availability',async()=>{
  const ui=await mount('?family=RTD&q=brunch%20toast');try{
- const link=ui.$('[data-action="open-menu-ordering-reference"]');assert.ok(link);ui.click('[data-action="open-menu-ordering-reference"]');await until(()=>!ui.$('#dishBrunchStandalone').hidden);
+ const link=ui.$('.empty-state [data-action="open-menu-ordering-reference"]');assert.ok(link);ui.click('.empty-state [data-action="open-menu-ordering-reference"]');await until(()=>!ui.$('#dishBrunchStandalone').hidden);
  assert.equal(ui.$('#dishBrunchStandaloneRows').children.length,1);assert.match(ui.$('#dishBrunchStandalone').textContent,/Multi-grain Toast · \$6/);assert.match(ui.$('#dishBrunchStandalone').textContent,/Published Brunch service: Saturday.*Sunday.*open.*3 PM/i);assert.match(ui.$('#dishBrunchStandalone').textContent,/not confirmation of current service/i);
  assert.equal(ui.$('#dishLookupInput').value,'brunch toast');
  }finally{ui.close();}
 });
 
-test('a real drink match is not replaced by an ordering recovery action',async()=>{
- const ui=await mount('?family=Wine&q=brunch%20toast');try{assert.match(ui.$('#resultCount').textContent,/1 profile/);assert.equal(ui.$('[data-action="open-menu-ordering-reference"]'),null);assert.ok(ui.$('[data-drink-id="laurent-perrier-brut-champagne"]'));}finally{ui.close();}
+test('a real drink match remains visible alongside separate ordering action',async()=>{
+ const ui=await mount('?family=Wine&q=brunch%20toast');try{assert.match(ui.$('#resultCount').textContent,/1 profile/);assert.equal(ui.$('#orderingReferenceAlternative').hidden,false);assert.ok(ui.$('[data-drink-id="laurent-perrier-brut-champagne"]'));}finally{ui.close();}
 });
