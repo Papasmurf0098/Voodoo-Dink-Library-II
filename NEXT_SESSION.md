@@ -63,16 +63,18 @@ Verified [1127](NEXT_SESSION_HISTORY_through-1127.md): 2,189 tests/zone; 405 pat
 Verified [1133 (PR295)](NEXT_SESSION_HISTORY_through-1133.md): 2,212 tests/zone; 411 paths; reversed source recovery.
 
 ## Verified 1138 (PR296)
-Main 224954e3f5ad80df0694690a17e4d9394438c23b; 2,232/zone, 417 paths; QA archived. [Exact archive](NEXT_SESSION_HISTORY_through-1138.md).
+224954e3f5ad80df0694690a17e4d9394438c23b; 2,232/zone,417 paths. [Exact archive](NEXT_SESSION_HISTORY_through-1138.md).
 
 ## Verified 1146 (PR297)
-Main 353df16a840f5bcaed8b037f5ef8632f9ebd0640; 2,258/zone,424 paths; QA archived. [Exact archive](NEXT_SESSION_HISTORY_through-1146.md).
+353df16a840f5bcaed8b037f5ef8632f9ebd0640; 2,258/zone,424 paths. [Exact archive](NEXT_SESSION_HISTORY_through-1146.md).
 
 ## Verified 1158 (PR299)
 Main 0ec962274db03360d3d19f6c4d2ce58d5befe7b4; 2,291/zone,442 paths; scope QA archived. [Exact archive](NEXT_SESSION_HISTORY_through-1158.md).
 
 ## Verified 1166 (PR300)
 Main 3b223a666778f379eedc8f11abe0d98b3d7b25e7; 2,314 tests/zone, 448 paths. 320×568/root32 first/second scope and Return fully visible and center-hit; four oyster choices reachable by Tab, exact two returns. Budget $8 yielded two verified $7 regular placements; independent finish and evidence-gap references checked. [Exact archive](NEXT_SESSION_HISTORY_through-1166.md).
+
+## Candidate 1176 — exact price difference in matched regular placements only, spoken more/less and mixed scopes.
 
 ## Candidate 1175 — archive verified 1166 with measured QA. [Manifest](audits/docs-archive-through-1166.json).
 

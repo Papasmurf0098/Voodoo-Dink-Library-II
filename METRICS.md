@@ -2,17 +2,17 @@
 
 Immutable archive manifests are indexed in [README](README.md).
 
-Earlier: [916 snapshot](METRICS_HISTORY_through-916.md).
+[916 snapshot](METRICS_HISTORY_through-916.md).
 
 | Metric | Verified result / measurement type |
 |---|---|
-| Verified 939–965 | 1,676→1,745 tests per zone;189→213 paths. Earlier exact archives below. |
-| Catalog | 359 distinct / 360 stored; complete individual review, including265 spirits. |
+| Verified 939–965 | 1,676→1,745 tests/zone;189→213 paths. |
+| Catalog | 359 distinct/360 stored; all265 spirits reviewed. |
 | Food | 67 listed / 70 stored; 838 editorial pairing suggestions; 65/67 with reviewed nonalcoholic suggestions. |
 | Original training | 25 sheets, 237 exact lines. |
-| Current supplemental samples | 301; breakdown in exact archive. |
-| Verified 1076–1107 | 2,031→2,110 tests/zone; 350→386 exact paths. Individual checkpoints archived. |
-| Verified 1112–1127 | 2,137→2,189 tests/zone; 393→405 paths. Source roster and QA archived. |
+| Current supplemental samples | 301; exact archive. |
+| Verified 1076–1107 | 2,031→2,110 tests/zone; 350→386 exact paths. Exact archives. |
+| Verified 1112–1127 | 2,137→2,189 tests/zone; 393→405 paths. QA archived. |
 | Verified 1133–1146 | 2,212→2,258 tests/zone,411→424 paths; exact QA archived. |
 | Physical device | Simulated viewport/text scale; actual iPhone/VoiceOver/offline unverified. |
 

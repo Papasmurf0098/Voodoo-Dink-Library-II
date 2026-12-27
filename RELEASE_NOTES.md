@@ -58,6 +58,8 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1166:** 2,314 tests per zone, 448 paths; four simulated responsive service workflows and exact Return. [PR300](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/300).
 
+**Candidate 1176:** Show recorded price differences for matched placements, never unlike units or an overall mixed-price rank.
+
 **Candidate 1175:** Preserve exact verified publication and QA records.
 
 **Candidate 1174:** Change first dish/Change dish makes the intermediate return clearer; two examples and QA scenarios.

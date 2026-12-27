@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1175;
+const APP_REVISION = 1176;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -7694,7 +7694,7 @@ function comparisonMenuPriceMarkup(entries){
     const text=matches.length?'Matches: '+matches.map(row=>row.rate+' · '+(row.section==='brunch'?'Brunch · ':'')+row.heading).join(' · '):'No matching recorded regular price in this selection.';
     return '<p class="comparison-hint" data-compare-price-match="'+escapeAttribute(entry.id)+'">'+escapeHtml(text)+'</p>';
   };
-  const scope= comparison?[comparison.rank,comparison.scope,state.menuSection?'Current menu section only':'Regular price scope only','Separate displayed placements and promotions are not part of this ranking.'].filter(Boolean).join(' · '):'';
+  const scope= comparison?[comparison.rank,comparison.scope,comparison.difference,state.menuSection?'Current menu section only':'Regular price scope only','Separate displayed placements and promotions are not part of this ranking.'].filter(Boolean).join(' · '):'';
   const shared= comparison?.shared.length?'<section id="compareSharedPricePlacements" aria-label="Exact shared regular price placements"><p class="comparison-hint"><strong>Same placement amounts only</strong> · not an overall ranking.</p>'+comparison.shared.map(pair=>'<p>'+escapeHtml(sharedRegularPriceLabel(pair,entries))+'</p>').join('')+'</section>':'';
   const sources=new Map();
   for(const row of all){
@@ -9339,6 +9339,14 @@ function namedNumericComparisonIntent(query){
   const text=normalizeText(query),numeric=/^which has (?:the )?(higher|lower) (abv|proof) (.+)$/.exec(text),cost=/^which (is cheaper|is more expensive|has (?:the )?(?:higher|lower) regular price) (.+)$/.exec(text);
   if(numeric)return {words:numeric[3],unit:numeric[2]+'-compare',direction:numeric[1],kind:numeric[2],prefix:'Which has '+numeric[1]+' '+numeric[2]+' '};
   if(cost){const higher=/higher|more expensive/.test(cost[1]);return {words:cost[2],unit:'price-compare',direction:higher?'higher':'lower',kind:'price',prefix:higher?'Which is more expensive ':'Which is cheaper '};}
+  const difference=/^how much (more(?: expensive)?|less(?: expensive)?) is (.+)$/.exec(text);
+  if(difference){
+    const names=difference[2].split(' than ');
+    if(names.length===2&&names.every(name=>name.length>=3&&name.length<=120)){
+      const higher=difference[1].startsWith('more');
+      return {words:names.join(' or '),unit:'price-compare',direction:higher?'higher':'lower',kind:'price',prefix:higher?'Which is more expensive ':'Which is cheaper '};
+    }
+  }
   return null;
 }
 function namedSourceComparisonIntent(query){
@@ -9789,6 +9797,10 @@ function comparableRegularRate(rate){
   return {cents:Number(amount[1])*100+Number((amount[2]||'').padEnd(2,'0')),unit,
     key:JSON.stringify([rate.sourceUrl,rate.checkedAt,rate.family||'',rate.section||'',rate.heading,rate.window||'',unit])};
 }
+// Use integer cents and never subtract unlike placements/units.
+function regularPriceDifferenceLabel(left,right){
+  return left&&right&&left.key===right.key?'recorded difference $'+(Math.abs(left.cents-right.cents)/100).toFixed(2):'';
+}
 function exactPriceComparisonContext(entry,second,direction='lower',menuSection=state.menuSection){
   const rows=[entry,second].map(item=>{
     const rates=getPublishedRegularDrinkPriceRates(item,menuSection);
@@ -9812,15 +9824,15 @@ function exactPriceComparisonContext(entry,second,direction='lower',menuSection=
     const other=perPlacement[1].get(key);
     return options.length===1&&other?.length===1?[{left:options[0],right:other[0]}]:[];
   });
-  return {rows,rank,scope,shared};
+  return {rows,rank,scope,shared,difference:known?regularPriceDifferenceLabel(left.comparable,right.comparable):''};
 }
 function sharedRegularPriceLabel(pair,entries){
   const {left,right}=pair,{rate,comparable}=left;
-  return ['Shared placement only: '+(rate.section==='brunch'?'Brunch · ':'')+rate.heading,rate.window,entries[0].name+' '+rate.rate,entries[1].name+' '+right.rate.rate,comparable.unit||'unit not separately stated','checked '+rate.checkedAt].filter(Boolean).join(' · ');
+  return ['Shared placement only: '+(rate.section==='brunch'?'Brunch · ':'')+rate.heading,rate.window,entries[0].name+' '+rate.rate,entries[1].name+' '+right.rate.rate,comparable.unit||'unit not separately stated','checked '+rate.checkedAt,regularPriceDifferenceLabel(comparable,right.comparable)].filter(Boolean).join(' · ');
 }
 function exactPriceComparisonAnswer(entry,second,direction){
-  const {rows,rank,scope,shared}=exactPriceComparisonContext(entry,second,direction);
-  return {label:['Recorded regular price comparison',...rows.map(row=>row.item.name+' · '+row.displayed),rank,scope,...shared.slice(0,1).map(pair=>sharedRegularPriceLabel(pair,[entry,second])),shared.length>1?'Read '+shared.length+' separate shared placements':'','confirm current price, unit and service · open comparison'].filter(Boolean).join(' · '),outcome:rank};
+  const {rows,rank,scope,shared,difference}=exactPriceComparisonContext(entry,second,direction);
+  return {label:['Recorded regular price comparison',...rows.map(row=>row.item.name+' · '+row.displayed),rank,scope,difference,...shared.slice(0,1).map(pair=>sharedRegularPriceLabel(pair,[entry,second])),shared.length>1?'Read '+shared.length+' separate shared placements':'','confirm current price, unit and service · open comparison'].filter(Boolean).join(' · '),outcome:rank};
 }
 function exactNumericComparisonAnswer(entry,second,unit,direction='higher'){
   const proof=unit==='proof-compare',number=proof?'proof':'abv',label=proof?'proof':'ABV';
