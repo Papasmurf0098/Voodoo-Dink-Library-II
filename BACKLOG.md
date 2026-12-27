@@ -14,24 +14,26 @@
 
 Exact historical snapshots: [Through 499](BACKLOG_HISTORY_through-499.md) · [Through 635](BACKLOG_HISTORY_through-635.md) · [Through 710](BACKLOG_HISTORY_through-710.md) · [Through 813](BACKLOG_HISTORY_through-813.md) · [Through 899](BACKLOG_HISTORY_through-899.md). [Latest archive manifest](audits/docs-archive-through-899.json).
 
-Exact verified documentation through 916: [Through 916](BACKLOG_HISTORY_through-916.md). [Archive manifest](audits/docs-archive-through-916.json).
+Archive 916: [Through 916](BACKLOG_HISTORY_through-916.md). [Archive manifest](audits/docs-archive-through-916.json).
 
-Exact verified documentation through 929: [Through 929](BACKLOG_HISTORY_through-929.md). [Manifest](audits/docs-archive-through-929.json).
+Archive 929: [Through 929](BACKLOG_HISTORY_through-929.md). [Manifest](audits/docs-archive-through-929.json).
 
-Exact verified documentation through 939: [Through 939](BACKLOG_HISTORY_through-939.md). [Manifest](audits/docs-archive-through-939.json).
+Archive 939: [Through 939](BACKLOG_HISTORY_through-939.md). [Manifest](audits/docs-archive-through-939.json).
 
-Exact verified documentation through 947: [Through 947](BACKLOG_HISTORY_through-947.md). [Manifest](audits/docs-archive-through-947.json).
+Archive 947: [Through 947](BACKLOG_HISTORY_through-947.md). [Manifest](audits/docs-archive-through-947.json).
 
-Exact verified documentation through 954: [Through 954](BACKLOG_HISTORY_through-954.md). [Manifest](audits/docs-archive-through-954.json).
+Archive 954: [Through 954](BACKLOG_HISTORY_through-954.md). [Manifest](audits/docs-archive-through-954.json).
 
-Exact verified documentation through 959: [Through 959](BACKLOG_HISTORY_through-959.md). [Manifest](audits/docs-archive-through-959.json).
+Archive 959: [Through 959](BACKLOG_HISTORY_through-959.md). [Manifest](audits/docs-archive-through-959.json).
 
-Exact verified documentation through 965: [Through 965](BACKLOG_HISTORY_through-965.md). [Manifest](audits/docs-archive-through-965.json).
+Archive 965: [Through 965](BACKLOG_HISTORY_through-965.md). [Manifest](audits/docs-archive-through-965.json).
 
-Exact verified documentation through 971: [Through 971](BACKLOG_HISTORY_through-971.md). [Manifest](audits/docs-archive-through-971.json).
+Archive 971: [Through 971](BACKLOG_HISTORY_through-971.md). [Manifest](audits/docs-archive-through-971.json).
 
-Exact verified documentation through 976: [Through 976](BACKLOG_HISTORY_through-976.md). [Manifest](audits/docs-archive-through-976.json).
+Archive 976: [Through 976](BACKLOG_HISTORY_through-976.md). [Manifest](audits/docs-archive-through-976.json).
 
-Exact verified documentation through 981: [Through 981](BACKLOG_HISTORY_through-981.md). [Manifest](audits/docs-archive-through-981.json).
+Archive 981: [Through 981](BACKLOG_HISTORY_through-981.md). [Manifest](audits/docs-archive-through-981.json).
 
-Exact verified documentation through 987: [Through 987](BACKLOG_HISTORY_through-987.md). [Manifest](audits/docs-archive-through-987.json).
+Archive 987: [Through 987](BACKLOG_HISTORY_through-987.md). [Manifest](audits/docs-archive-through-987.json).
+
+Archive 992: [Through 992](BACKLOG_HISTORY_through-992.md). [Manifest](audits/docs-archive-through-992.json).
