@@ -1253,6 +1253,9 @@ body { background-color: var(--obsidian); }
 
 .dish-kids-jump { min-height: 44px; max-width: 100%; overflow-wrap: anywhere; text-align: left; }
 .dish-kids-reference { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 10px 12px; margin-block: 8px; overflow-wrap: anywhere; }
+.daily-drink-reference { flex: 1 0 100%; min-width: 0; box-sizing: border-box; }
+.daily-drink-reference li { padding-block: 4px; }
+.daily-drink-reference li small { display: block; font-size: .875rem; color: var(--muted); }
 .dish-kids-reference h3, .dish-kids-reference h4 { margin: 8px 0 4px; color: var(--gold); }
 .dish-kids-reference ul { padding-inline-start: 1.25em; margin-block: 4px 8px; }
 
