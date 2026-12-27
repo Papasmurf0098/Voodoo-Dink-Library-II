@@ -54,6 +54,8 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1146:** 2,258 tests per zone; 424 exact paths. Five partial-name workflows and Back verified at 320×568/root32. [PR297](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/297); [Exact archive](RELEASE_NOTES_HISTORY_through-1146.md).
 
+**Candidate 1159:** Choose another name directly from the resolved answer, keeping the original question, filters and exact choice focus.
+
 **Candidate 1158:** Preserve exact verified 1152 documentation and publication evidence.
 
 **Candidate 1157:** Check mixed food/drink choice reachability and scope in public responsive QA.
