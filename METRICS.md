@@ -3,6 +3,7 @@
 | Metric | Verified result / measurement type |
 |---|---|
 | 885 verified release | 1,547/1,547 each NY22 and UTC24, 44 release hashes, 135/135 exact public files, Pages all 3 jobs successful. Live narrow fixture 320×568 root32, no overflow/effective short target, Saved0. No physical phone claim. |
+| 898 candidate | Two official menu-linked allergen PDF source references with exact printed dates and explicit confirmation caveat; no safety classification or inferred matrix. RED2→GREEN2; broad10/10 and final2/2 each zone. |
 | 897 candidate | Explicit named ordering alternative coexists with real drink result, no false pairing assertion; one-tap direct reference. RED2→GREEN2, affected10/10 each zone. |
 | 896 candidate | Stable named standalone practice IDs; lookup and practice share exact source metadata and published window; RED2→GREEN2; affected10/10 each zone. |
 | 895 candidate | Explicit Brunch word-prefix searches and source-listed weekend window; actual drink result preserved. Initial broad10/11 each due real Wine match, repaired3/3 each with exact RTD zero-match and Wine positive control. |

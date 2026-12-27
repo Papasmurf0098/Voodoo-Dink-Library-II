@@ -27,7 +27,7 @@ import {
   isAdditionalTastingScope,
   searchMatchContext,
   searchMatchExcerpts,
-  searchDishes, prepareDishSearch, searchDishLookup, searchBrunchStandaloneOrdering, KIDS_MENU_REFERENCE, BRUNCH_ORDERING_REFERENCE, kidsMenuQueryMatch, getMenuOrderingStudyCards, parseRegularDishPriceQuery, matchingRegularDishPriceRates, matchingRegularDrinkPriceRates, searchDishRegularOptions, dishRegularOptionMatches, getDishMenuLinks, getPublishedDishLookupRate, getPublishedRegularDishRate, getPublishedDessertDishRate, getPublishedRegularDishRates, regularDishPriceNeedsRecheck, getPublishedDishServiceRates, getPublishedLunchComboScope, YOU_PICK_TWO_PRICE_REFERENCE,
+  searchDishes, prepareDishSearch, searchDishLookup, searchBrunchStandaloneOrdering, KIDS_MENU_REFERENCE, ALLERGEN_GUIDE_LINKS, BRUNCH_ORDERING_REFERENCE, kidsMenuQueryMatch, getMenuOrderingStudyCards, parseRegularDishPriceQuery, matchingRegularDishPriceRates, matchingRegularDrinkPriceRates, searchDishRegularOptions, dishRegularOptionMatches, getDishMenuLinks, getPublishedDishLookupRate, getPublishedRegularDishRate, getPublishedDessertDishRate, getPublishedRegularDishRates, regularDishPriceNeedsRecheck, getPublishedDishServiceRates, getPublishedLunchComboScope, YOU_PICK_TWO_PRICE_REFERENCE,
   DISH_SERVICES,DISH_PROGRAMS,DISH_LOOKUP_SERVICES,dishServiceMatches,dishLookupServiceLabel,getVenueDishDayShortcut,
   dishSearchAlias, dishServiceContextMatch,
   searchComparison,
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 897;
+const APP_REVISION = 898;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -515,7 +515,8 @@ function renderShell() {
             <label for="dishLookupInput">Search recorded dishes or special names</label>
             <input id="dishLookupInput" type="search" class="select-control" placeholder="e.g. crab, Wednesday, under $20" autocomplete="off" />
             <div class="dish-ordering-shortcuts"><button type="button" class="text-button dish-kids-jump" data-action="dish-kids-menu" aria-controls="dishKidsMenu">Kids Menu</button>
-            <button type="button" class="text-button dish-kids-jump" data-action="dish-brunch-standalone" aria-controls="dishBrunchStandalone">Brunch sides</button></div>
+            <button type="button" class="text-button dish-kids-jump" data-action="dish-brunch-standalone" aria-controls="dishBrunchStandalone">Brunch sides</button>
+            <button type="button" class="text-button dish-kids-jump" data-action="dish-allergen-guides" aria-controls="dishAllergenGuides">Official allergen guides</button></div>
             <section id="dishKidsMenu" class="dish-kids-reference" aria-labelledby="dishKidsMenuTitle" hidden>
               <h3 id="dishKidsMenuTitle" tabindex="-1">Kids Menu · ${escapeHtml(KIDS_MENU_REFERENCE.age)}</h3>
               <p>Served with ${escapeHtml(KIDS_MENU_REFERENCE.rule.toLowerCase())}.</p>
@@ -530,6 +531,12 @@ function renderShell() {
               <ul id="dishBrunchStandaloneRows"></ul>
               <p class="dish-lookup-note">Standalone menu prices, not included side choices or add-on charges. Separate ordering reference, not pairing records. Confirm actual price, portion and availability.</p>
               <a class="text-button dish-kids-jump" href="${escapeAttribute(BRUNCH_ORDERING_REFERENCE.sourceUrl)}" target="_blank" rel="noopener noreferrer">Official menu ↗ · checked ${escapeHtml(BRUNCH_ORDERING_REFERENCE.checkedAt)}</a>
+            </section>
+            <section id="dishAllergenGuides" class="dish-kids-reference" aria-labelledby="dishAllergenGuidesTitle" hidden>
+              <h3 id="dishAllergenGuidesTitle" tabindex="-1">Official allergen guides</h3>
+              <p>Shared cooking and preparation areas are possible. This is not allergen clearance; confirm the current guide and the exact order with the kitchen or manager.</p>
+              <ul>${ALLERGEN_GUIDE_LINKS.map(guide=>`<li><a class="text-button dish-kids-jump" href="${escapeAttribute(guide.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(guide.label)} PDF ↗</a><small>Printed date: ${escapeHtml(guide.printedDate)}</small></li>`).join()}</ul>
+              <p class="dish-lookup-note">Official menu-linked PDFs checked 2026-12-27; the Brunch guide bears the older printed date. Confirm the latest version with the venue. Connection required. No allergen-free or item-safety determination is made here.</p>
             </section>
             <label class="switch-row" for="dishRegularOptionsOnly"><input id="dishRegularOptionsOnly" type="checkbox" aria-describedby="dishRegularOptionsScope" /> <span id="dishRegularOptionsLabel">Regular add-ons &amp; requests only</span></label>
             <label for="dishServiceSelect">Menu service</label>
@@ -1173,13 +1180,13 @@ function handleClick(event) {
 
   if (!actionTarget) return;
   const action = actionTarget.dataset.action;
-  if(action==='dish-kids-menu'||action==='dish-brunch-standalone'){
+  if(action==='dish-kids-menu'||action==='dish-brunch-standalone'||action==='dish-allergen-guides'){
     if(state.foodUnavailable||studyRound||!actionTarget.isConnected||!document.querySelector('#dishLookup').open)return;
     const field=document.querySelector('#dishLookupInput');
     document.querySelector('#dishRegularOptionsOnly').checked=false;
     if(action==='dish-brunch-standalone')document.querySelector('#dishServiceSelect').value='Brunch';
-    field.value=action==='dish-kids-menu'?'Kids Menu':'Brunch sides';field.dispatchEvent(new window.Event('input',{bubbles:true}));
-    const heading=document.querySelector(action==='dish-kids-menu'?'#dishKidsMenuTitle':'#dishBrunchStandaloneTitle');
+    field.value=action==='dish-kids-menu'?'Kids Menu':action==='dish-allergen-guides'?'Allergen guides':'Brunch sides';field.dispatchEvent(new window.Event('input',{bubbles:true}));
+    const heading=document.querySelector(action==='dish-kids-menu'?'#dishKidsMenuTitle':action==='dish-allergen-guides'?'#dishAllergenGuidesTitle':'#dishBrunchStandaloneTitle');
     if(!heading.closest('[hidden]')){heading.focus({preventScroll:true});heading.scrollIntoView?.({block:'nearest',behavior:'instant'});}else field.focus({preventScroll:true});
     return;
   }
@@ -2777,6 +2784,7 @@ function dishDetailStudyScope(){
   if(!lookup?.open||lookup.hidden||state.foodUnavailable||state.pendingDish)return '';
   const query=normalizeText(document.querySelector('#dishLookupInput').value);
   const optionsOnly=document.querySelector('#dishRegularOptionsOnly').checked;
+  if(!optionsOnly&&isAllergenReferenceQuery(query))return '';
   if(!optionsOnly&&isKidsMenuQuery(query))return 'ordering:kids';
   if(!optionsOnly&&(!service||service==='Brunch')&&['brunch sides','brunch side','odds n ends','odds and ends','brunch odds n ends','brunch odds and ends'].includes(query))return 'ordering:brunch';
   if(document.querySelector('#dishRegularOptionsOnly').checked)
@@ -2868,7 +2876,7 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
   orderingAlternative.hidden=!ordering||Boolean(studyRound);
   orderingAlternative.dataset.hasAlternative=String(Boolean(ordering));
   orderingButton.dataset.reference=ordering;
-  if(ordering)orderingButton.textContent='Also open '+(ordering==='kids'?'Kids Menu':'Brunch sides')+' reference';
+  if(ordering)orderingButton.textContent='Also open '+orderingReferenceLabel(ordering)+' reference';
   renderSupplementalResults(navigationCounts,results.length);
   const showStrengthNote = state.scope !== 'recent' && ['abv-asc','abv-desc'].includes(state.sort);
   const rangeActive=Object.hasOwn(REFERENCE_ABV_RANGES,state.strengthScope);
@@ -4071,7 +4079,7 @@ function renderProgramPriceScope(id,rate,dish) {
 }
 
 function hideDishPricePracticeClues(){
-  for(const id of ['dishLookupResults','dishLookupCount','dishExactMatchToggle','dishSpecialDescriptionsToggle','dishRegularPriceScope','dishProgramPriceScope','dishPriceLookupScope','dishLookupEmpty','dishHappyHourRates','dishKidsMenu','dishBrunchStandalone','selectedDish'])document.querySelector('#'+id).hidden=true;
+  for(const id of ['dishLookupResults','dishLookupCount','dishExactMatchToggle','dishSpecialDescriptionsToggle','dishRegularPriceScope','dishProgramPriceScope','dishPriceLookupScope','dishLookupEmpty','dishHappyHourRates','dishKidsMenu','dishBrunchStandalone','dishAllergenGuides','selectedDish'])document.querySelector('#'+id).hidden=true;
   document.querySelector('#dishSpecialDescriptionsToggle').disabled=true;
   document.querySelector('[data-action="dish-lookup-more"]').hidden=true;
 }
@@ -4115,11 +4123,12 @@ function validateExactDishLookup(){
   if(dishLookupExactId&&dishLookupExactId!==match?.id)dishLookupExactId='';
   return match;
 }
+function isAllergenReferenceQuery(value){return /^(?:(?:brunch|lunch|dinner) )?allerg(?:y|en) (?:menu|guides?)$/.test(normalizeText(value));}
 function isKidsMenuQuery(value){return /^(?:kids?|children|childrens)(?: |$)/.test(normalizeText(value));}
 function localDishLookupCandidates(service,{broad=false}={}){
   const field=document.querySelector('#dishLookupInput'),options=document.querySelector('#dishRegularOptionsOnly').checked;
   const only=document.querySelector('#dishMatchesOnly').checked;
-  if(!options&&isKidsMenuQuery(field.value))return [];
+  if(!options&&(isKidsMenuQuery(field.value)||isAllergenReferenceQuery(field.value)))return [];
   if(dishLookupExactId)validateExactDishLookup();
   const search=options?searchDishRegularOptions:searchDishLookup;
   return search(state.food,field.value,service).filter(dish=>(!only||selectionDishCounts.get(dish.id)>0)&&(broad||!dishLookupExactId||dish.id===dishLookupExactId));
@@ -4131,6 +4140,10 @@ function renderDishLookup({syncStudy=true}={}) {
   const service = document.querySelector('#dishServiceSelect');
   const optionsOnly=document.querySelector('#dishRegularOptionsOnly').checked;
   const kidsScope=!optionsOnly&&isKidsMenuQuery(field.value);
+  const allergenScope=!optionsOnly&&isAllergenReferenceQuery(field.value);
+  const allergenPanel=document.querySelector('#dishAllergenGuides');
+  if(!allergenScope&&allergenPanel.contains(document.activeElement))field.focus({preventScroll:true});
+  allergenPanel.hidden=!allergenScope||localDishStudyMode(studyRound?.mode);
   const kids=document.querySelector('#dishKidsMenu');
   if(!kidsScope&&kids.contains(document.activeElement))field.focus({preventScroll:true});
   kids.hidden=!kidsScope||localDishStudyMode(studyRound?.mode);
@@ -4143,7 +4156,7 @@ function renderDishLookup({syncStudy=true}={}) {
   if(kidsSummary.textContent!==kidsSummaryText)kidsSummary.textContent=kidsSummaryText;
   const kidsMarkup=[...matchedGroups,...otherGroups].map(group=>`<h4>${escapeHtml(group.label)}</h4><ul>${group.items.map(item=>`<li>${kidsMatch.items.includes(item)?'<strong class="kids-menu-match">'+escapeHtml(item)+'</strong>':escapeHtml(item)}</li>`).join('')}</ul>`).join('');
   if(kidsGroups.innerHTML!==kidsMarkup)kidsGroups.innerHTML=kidsMarkup;
-  const standalone=optionsOnly||kidsScope?[]:searchBrunchStandaloneOrdering(field.value,service.value);
+  const standalone=optionsOnly||kidsScope||allergenScope?[]:searchBrunchStandaloneOrdering(field.value,service.value);
   const standalonePanel=document.querySelector('#dishBrunchStandalone'),standaloneRows=document.querySelector('#dishBrunchStandaloneRows');
   if(!standalone.length&&standalonePanel.contains(document.activeElement))field.focus({preventScroll:true});
   standalonePanel.hidden=!standalone.length||localDishStudyMode(studyRound?.mode);
@@ -4167,11 +4180,11 @@ function renderDishLookup({syncStudy=true}={}) {
   if(!priceQuery&&priceLookupScope.contains(document.activeElement))field.focus({preventScroll:true});
   priceLookupScope.hidden=!priceQuery;
   updateHappyHourRateVisibility('dishHappyHourRates',!optionsOnly&&['program:happy-hour','program:happy-hour-bar-bites','program:happy-hour-oysters','program:happy-hour-wings'].includes(service.value));
-  const exact=kidsScope?(dishLookupExactId='',null):validateExactDishLookup();
+  const exact=kidsScope||allergenScope?(dishLookupExactId='',null):validateExactDishLookup();
   // Validate once for this synchronous render, then share the same exact ID
   // across all prospective service counts without rerunning name resolution.
   const prepared=optionsOnly||priceQuery?null:prepareDishSearch(state.food,field.value);
-  const broadCandidates=value=>kidsScope?[]:(prepared?prepared.search(value):lookupSearch(state.food,field.value,value)).filter(matchesSelection);
+  const broadCandidates=value=>kidsScope||allergenScope?[]:(prepared?prepared.search(value):lookupSearch(state.food,field.value,value)).filter(matchesSelection);
   const narrow=rows=>dishLookupExactId?rows.filter(dish=>dish.id===dishLookupExactId):rows;
   const prospectiveBroad=broadCandidates(''),prospective=narrow(prospectiveBroad);
   const shortcut=!optionsOnly&&document.querySelector('#dishLookup').open&&!field.value.trim()&&!service.value?getVenueDishDayShortcut(new window.Date()):null;
@@ -4211,7 +4224,7 @@ function renderDishLookup({syncStudy=true}={}) {
   const focused=deck.contains(document.activeElement)?document.activeElement:null;
   const focusedId=focused?.dataset?.dish;
   const empty=document.querySelector('#dishLookupEmpty');
-  empty.hidden=kidsScope||standalone.length>0||results.length>0;
+  empty.hidden=kidsScope||allergenScope||standalone.length>0||results.length>0;
   if(!empty.hidden){
     const recorded=lookupSearch(state.food,field.value,service.value).filter(dish=>!dishLookupExactId||dish.id===dishLookupExactId);
     const message=priceQuery?.kind==='range'&&!priceQuery.valid?regularPriceRangeNote(priceQuery).trim():priceQuery&&Object.hasOwn(DISH_PROGRAMS,service.value)?'Regular price lookup does not search special rates. Show all services or choose an ordinary meal service.':dishLookupExactId?'The selected exact dish has no matches with this service and drink selection. Change service or show all matching dishes.':only&&recorded.length
@@ -4264,7 +4277,7 @@ function renderDishLookup({syncStudy=true}={}) {
   const descriptionLabel=(descriptionsShown?'Hide':'Show')+' regular dish descriptions';
   if(descriptionButton.textContent!==descriptionLabel)descriptionButton.textContent=descriptionLabel;
 
-  const summary = kidsScope?'Kids Menu reference · 13 listed choices':`${results.length} ${results.length===1?'dish':'dishes'} · Showing ${visible.length}`+(standalone.length?' · '+standalone.length+' standalone brunch '+(standalone.length===1?'reference':'references'):'');
+  const summary = allergenScope?'Official allergen guides · source links only':kidsScope?'Kids Menu reference · 13 listed choices':`${results.length} ${results.length===1?'dish':'dishes'} · Showing ${visible.length}`+(standalone.length?' · '+standalone.length+' standalone brunch '+(standalone.length===1?'reference':'references'):'');
   if (count.textContent !== summary) count.textContent = summary;
   const markup = priced.map(({dish,rate,regularRate,comboScope,priceMatches})=>{
     if(optionsOnly){
@@ -4733,7 +4746,7 @@ function renderTablePairing(results){
   const {kind:ordering,count:orderingCount}=tableOrderingReference(query,matching.length);
   if(!ordering&&orderingJump===document.activeElement)field.focus({preventScroll:true});
   orderingJump.hidden=!ordering;orderingJump.dataset.reference=ordering;orderingJump.dataset.count=String(orderingCount);
-  if(ordering)orderingJump.textContent=orderingCount?'Open '+orderingCount+' separate Brunch side price'+(orderingCount===1?'':'s'):'Open '+(ordering==='kids'?'Kids Menu':'Brunch sides')+' reference';
+  if(ordering)orderingJump.textContent=orderingCount?'Open '+orderingCount+' separate Brunch side price'+(orderingCount===1?'':'s'):'Open '+orderingReferenceLabel(ordering)+' reference';
   const pinned=choices.find(d=>d.id===tablePairing.second&&!matching.some(row=>row.id===d.id));
   const groupedIds=new Set(lunchChoices.map(d=>d.id));
   const grouped=matching.filter(d=>groupedIds.has(d.id));
@@ -7669,7 +7682,9 @@ function cardTags(entry) {
   return tags;
 }
 
+function orderingReferenceLabel(kind){return kind==='kids'?'Kids Menu':kind==='allergen'?'official allergen guides':'Brunch sides';}
 function orderingReferenceKind(query){
+  if(isAllergenReferenceQuery(query))return 'allergen';
   if(isKidsMenuQuery(query))return 'kids';
   return !parseRegularDishPriceQuery(query)&&searchBrunchStandaloneOrdering(query,'').length?'brunch':'';
 }
@@ -7684,7 +7699,7 @@ function orderingReferenceForGlobalQuery(){
 }
 function emptyState(counts,strengthCounts=new Map(),tastingCounts=new Map(),dishCounts=new Map(),sectionCounts=new Map()) {
   const ordering=orderingReferenceForGlobalQuery();
-  const orderingShortcut=ordering?`<button class="button" data-action="open-menu-ordering-reference" data-reference="${ordering}">Open ${ordering==='kids'?'Kids Menu':'Brunch sides'} reference</button>`:'';
+  const orderingShortcut=ordering?`<button class="button" data-action="open-menu-ordering-reference" data-reference="${ordering}">Open ${orderingReferenceLabel(ordering)} reference</button>`:'';
   if(!labelCheckQueueCount()&&labelQueueReviewAllowed()){
     const exactReturn=history.length>=2&&validLabelCandidateReturn(history.state?.voodoo?.labelCandidateReturn,location.pathname+location.search);
     const profileReturn=history.length>=2&&validProfileLabelQueueReview(history.state?.voodoo?.labelQueueReturn);

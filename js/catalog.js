@@ -1082,6 +1082,11 @@ export function matchingRegularDishPriceRates(dish,query,service=''){
   });
 }
 // Official location-linked ordering reference, independent of dish IDs.
+// Source links only. Do not interpret or normalize the PDF allergen matrix.
+export const ALLERGEN_GUIDE_LINKS=Object.freeze([
+  Object.freeze({label:'Lunch / Dinner allergen guide',url:'https://voodoobayou.com/wp-content/uploads/2026/08/Voodoo-Bayou-Allergy-Menu-Voodoo-Bayou-LUNCH_DINNER.pdf',printedDate:'2026-08-25'}),
+  Object.freeze({label:'Brunch allergen guide',url:'https://voodoobayou.com/wp-content/uploads/2025/04/Allergy-Menu-Voodoo-Bayou-BRUNCH.pdf',printedDate:'2025-04-04'})
+]);
 export const KIDS_MENU_REFERENCE=Object.freeze({
   age:'Kids 12 & Under',rule:'Choice of one side and soft drink',
   groups:Object.freeze([
