@@ -1,5 +1,9 @@
 # Voodoo Drink Library II · verified recovery handoff
 
+## Candidate 875 — second dish private price context
+
+Exact active price query updates chosen second dish summary and body. Same-pair query redraw preserves a just-opened disclosure; pinned outside search has no match. Same-tab query restores, copied route does not. Next: finish exact strength coverage without confusing producer-market and venue claims.
+
 ## Candidate 874 — selected dish price match
 
 Private in-page match marker validated against exact selected dish, daypart and portions. Ordinary re-selection or a different dish clears it; full regular prices and source remain visible. Direct/shared route does not inherit marker. Next: equivalent second-dish price detail with active private search scope.

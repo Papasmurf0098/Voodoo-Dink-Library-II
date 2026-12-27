@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 875:** Second-dish budget lookup shows the qualifying regular daypart and portion directly in the full-price disclosure heading, then highlights exact matching parts after opening it. Outside-search pinned dishes keep their full normal rates without a stale match. Same-tab private search recovery and open-disclosure state remain intact; no price is added to shared URLs.
+
 **Candidate 874:** A dish chosen from price lookup now labels exactly the matching daypart and emphasizes only the qualifying portion, while retaining full published regular prices and the dated source. Budget details stay on this page only; ordinary choices and shared links do not inherit the marker.
 
 **Candidate 873:** Seven exact state control authority listings now explicitly support the recorded numbers for Angel’s Envy port-finished bourbon and rum-cask finished rye, Yellow Spot 12, Teremana Blanco and Reposado, Herradura Añejo and Reposado. Matching numeric sources increase from 157 to 164 of 187 eligible reference cards. Herradura Blanco remains recorded-only rather than substituting Silver. Actual venue bottles remain unconfirmed.

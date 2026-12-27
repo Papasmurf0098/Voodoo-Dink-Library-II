@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 874;
+const APP_REVISION = 875;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -3939,11 +3939,11 @@ function updateHappyHourRateVisibility(id,show){
 
 // A scoped result set has one dated source/caution, associated with
 // each price-bearing action. Keep the original detailed evidence in profiles.
-function regularDishPricesMarkup(dish,{table=false}={}){
+function regularDishPricesMarkup(dish,{table=false,priceQuery=null}={}){
   const rates=getPublishedRegularDishRates(dish);
   if(!rates.length)return !table&&regularDishPriceNeedsRecheck(dish)?'<p class="dish-price-recheck service-scope">Regular menu price needs recheck; confirm current amount and portion.</p>':'';
   const context=!table&&selectedDishPriceContext?.id===dish.id?selectedDishPriceContext:null;
-  const matches=context?matchingRegularDishPriceRates(dish,context.query,context.service):[];
+  const matches=context?matchingRegularDishPriceRates(dish,context.query,context.service):table&&priceQuery?matchingRegularDishPriceRates(dish,priceQuery):[];
   const same=!matches.length&&rates.length===2&&rates[0].rate===rates[1].rate&&rates[0].portion===rates[1].portion;
   const groups=same?[{...rates[0],service:'Lunch / Dinner'}]:rates;
   const rows=groups.map(rate=>{
@@ -4485,12 +4485,18 @@ function validTableDrinkPicker(field,id,{allowEmpty=false}={}){
 function renderTableSecondMenuRegion(id,markup,primary,second,flag){
   const group=document.querySelector('#'+id);
   const table=document.querySelector('#tablePairing'),select=document.querySelector('#tablePairingSelect');
-  const key=markup?JSON.stringify([primary.id,second.id,markup]):'';
+  const pair=markup?JSON.stringify([primary.id,second.id]):'';
+  const key=markup?JSON.stringify([pair,markup]):'';
   const previous=renderedTableSecondMenuRegions.get(id);
   const hadFocus=group.contains(document.activeElement);
   const changed=key!==previous?.key;
   const restored=previous?.state!==tablePairing;
-  renderedTableSecondMenuRegions.set(id,{key,state:tablePairing});
+  // A price-query redraw within the same pair must not undo a just-opened
+  // disclosure before its native toggle event has run.
+  if(changed&&!restored&&pair&&previous?.pair===pair&&group.firstElementChild){
+    if(group.firstElementChild.open)tablePairing[flag]=second.id;else delete tablePairing[flag];
+  }
+  renderedTableSecondMenuRegions.set(id,{key,pair,state:tablePairing});
   if(changed){
     group.innerHTML=markup;
     if(hadFocus){
@@ -4520,8 +4526,14 @@ function renderTableSecondMenuRegion(id,markup,primary,second,flag){
   }
 }
 function renderTableSecondMenuContext(primary,second){
-  const regular=primary&&second?regularDishPricesMarkup(second,{table:true}):'';
-  const prices=regular?`<details class="table-second-regular-prices"><summary aria-label="Second dish · regular menu prices · ${escapeAttribute(second.name)}">Second dish · regular menu prices</summary>${regular}<p class="table-pairing-note">Published regular menu rates only, not special or combination rates and not a calculated table total. Separate optional charges appear only if stated.</p></details>`:'';
+  const priceQuery=primary&&second?parseRegularDishPriceQuery(tablePairing?.query||''):null;
+  const regular=primary&&second?regularDishPricesMarkup(second,{table:true,priceQuery}):'';
+  const matched=priceQuery?matchingRegularDishPriceRates(second,priceQuery):[];
+  const groups=new Map();
+  for(const rate of matched){const amount=rate.matchedParts.join(' / ');if(!groups.has(amount))groups.set(amount,[]);groups.get(amount).push(rate.service);}
+  const labels=[...groups].map(([amount,services])=>services.join(' / ')+' '+amount);
+  const title=labels.length?'Second dish · matched '+labels[0]+(labels.length>1?' + '+(labels.length-1)+' more':'')+' · full prices':'Second dish · regular menu prices';
+  const prices=regular?`<details class="table-second-regular-prices"><summary aria-label="${escapeAttribute(title+' · '+second.name)}">${escapeHtml(title)}</summary>${regular}<p class="table-pairing-note">Published regular menu rates only, not special or combination rates and not a calculated table total. Separate optional charges appear only if stated.</p></details>`:'';
   const options=primary&&second?dishRegularOptionsMarkup(second,{table:true}):'';
   renderTableSecondMenuRegion('tableSecondRegularPrices',prices,primary,second,'regularPricesOpen');
   renderTableSecondMenuRegion('tableSecondRegularOptions',options,primary,second,'regularOptionsOpen');

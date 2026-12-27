@@ -2,6 +2,7 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
+| 875 candidate | One fewer disclosure tap to read exact matching second dish price; synthetic Gumbo Lunch $11.99 small shown, $21.99 large remains in full rates; changing to unmatched $20 clears cue but preserves selected dish and open disclosure. Same-tab versus public route tested. RED2→GREEN2; final59/59 each zone. |
 | 874 candidate | Match is carried into selected dish without re-reading the search result. Synthetic under $12 Gumbo highlights only Lunch $11.99 small; full $21.99 large and Dinner remain. Explicit Lunch roast chicken matches $19.99, other rates remain; no query in shared route. RED2→GREEN2, broad194/194 each zone. |
 | 873 candidate | Seven exact named state authority ABV/proof sources. 157→164/187 matching,23 recorded-only. Source-guard and separate comparisons; no inference from Silver to Herradura Blanco. Initial broad tests caught five expected legacy assertions; preserved negative cases with still-unsupported Blanco, exact repaired12/12 UTC; final broad source and strength suite77/77 each zone. |
 | 872 candidate | Alternate-market source exact guard, 119 label-check profiles,187 eligible numeric recall,157 matched,30 recorded-only. RED2→GREEN2 + checklist RED→GREEN3. 145/145 affected each zone; changed checklist/worker 24/24 each. No canonical data or venue claim. |
