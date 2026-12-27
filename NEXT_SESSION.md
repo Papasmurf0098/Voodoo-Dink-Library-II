@@ -1,23 +1,30 @@
 # Voodoo Drink Library II · verified recovery handoff
 
-## Resume immediately — verified revision 971 (exact archives through 813, 899, 916, 929, 939, 947, 954, 959, 965 and 971)
+## Resume immediately — verified revision 976 (exact archives through 813, 899, 916, 929, 939, 947, 954, 959, 965, 971 and 976)
 
-Archive source 899: actual main `5bd319828fd53d46ef3260225dbf658bd9587586`; tree: [899 manifest](audits/docs-archive-through-899.json).
-Archive source 916: actual main `a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0`; tree: [916 manifest](audits/docs-archive-through-916.json).
-Archive source 929: actual main `6e756cbd97764b0c09c44cf71f44eeaba70b6e84`; tree: [929 manifest](audits/docs-archive-through-929.json).
-Archive source 939: actual main `c23a198a8538e90dc7d5a25437f79b6c1ac436cc`; tree: [939 manifest](audits/docs-archive-through-939.json).
-Archive source 947: actual main `4145fdf6de21cb8a5678d8e24342bd16dd49d999`; tree: [947 manifest](audits/docs-archive-through-947.json).
-Archive source 954: actual main `da7d5a062bb84d61919970f8802afa27d7961ab9`; tree: [954 manifest](audits/docs-archive-through-954.json).
-Archive source 959: actual main `50a4e79e2ad8151655147f780edb374763847d16`; tree: [959 manifest](audits/docs-archive-through-959.json).
-Archive source 965: actual main `5c2d9a763e3854dffb98490326733d0e3c1da13a`; tree: [965 manifest](audits/docs-archive-through-965.json).
-Archive source 971: actual main `49c5f4f0cb2bf4772f54ee4175e311525e2b2fae`; tree: [971 manifest](audits/docs-archive-through-971.json).
+Archive 899 main `5bd319828fd53d46ef3260225dbf658bd9587586`; tree: [899 manifest](audits/docs-archive-through-899.json).
+Archive 916 main `a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0`; tree: [916 manifest](audits/docs-archive-through-916.json).
+Archive 929 main `6e756cbd97764b0c09c44cf71f44eeaba70b6e84`; tree: [929 manifest](audits/docs-archive-through-929.json).
+Archive 939 main `c23a198a8538e90dc7d5a25437f79b6c1ac436cc`; tree: [939 manifest](audits/docs-archive-through-939.json).
+Archive 947 main `4145fdf6de21cb8a5678d8e24342bd16dd49d999`; tree: [947 manifest](audits/docs-archive-through-947.json).
+Archive 954 main `da7d5a062bb84d61919970f8802afa27d7961ab9`; tree: [954 manifest](audits/docs-archive-through-954.json).
+Archive 959 main `50a4e79e2ad8151655147f780edb374763847d16`; tree: [959 manifest](audits/docs-archive-through-959.json).
+Archive 965 main `5c2d9a763e3854dffb98490326733d0e3c1da13a`; tree: [965 manifest](audits/docs-archive-through-965.json).
+Archive 971 main `49c5f4f0cb2bf4772f54ee4175e311525e2b2fae`; tree: [971 manifest](audits/docs-archive-through-971.json).
+Archive 976 main `ba5d769799f95dc68a65436a6d07cdca6cbbe5f1`; tree: [976 manifest](audits/docs-archive-through-976.json).
 
-Verified live 971: [PR265](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/265), main `49c5f4f0cb2bf4772f54ee4175e311525e2b2fae`, exact tree `00e23ec78723cfbc2c93a8b3231341e974d9d5b5`, exact merge `eeb31fbf4385095dd8c74989239896c4b0ef5dfd`. [CI52083790014](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52083790014) NY22/UTC24 1,761/1,761 each, zero fail/cancel/skip, 44 hashes. [Pages52084922982](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52084922982) all3 jobs, 219/219 exact public paths. Actual desktop CSS320×568/root32: guide collapsed then pairing example stays explicit; Bourbon Peach Tea $13.99, Gumbo lunch $11.99/$21.99 dinner $12.99/$22.99 small/large, Monkey Shoulder40% reference only, exact Monkey Shoulder/Glenlivet12 comparison and focus return. Five measured views zero overflow/effective short targets; no physical-device claim. User informed09:03 UTC.
+Verified live 976: [PR266](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/266), main `ba5d769799f95dc68a65436a6d07cdca6cbbe5f1`, exact tree `c54cc241ce971c04de41a5529053bc5e92775c0e`, merge `5683fa9518544a8e62219f50fcfe8dce5e2874ce`. [CI52085450461](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52085450461) NY22/UTC24 1,776/1,776 each, zero fail/cancel/skip, 44 hashes. [Pages52086678735](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52086678735) all3 success, 225/225 exact published paths. Actual Chrome CSS320×568/root32: three labeled groups collapsed by default; Wine/Crabcake Benedict→Raw Oysters+Gumbo exact shared1 Santa Margherita and Back original selection/question/focus; exact Santa Margherita/oyster reason retained Gumbo; Meiomi/oysters evidence gap not unsuitable, exact focus return. Four measured views zero layout issues/effective short targets. Cached971 update ready/exact976 after reopening own tab. No physical-device claim. User informed09:17 UTC.
 
-Earlier 965,959,954 and 947 verification: [971 recovery archive](NEXT_SESSION_HISTORY_through-971.md), [965 recovery archive](NEXT_SESSION_HISTORY_through-965.md), [959 archive](NEXT_SESSION_HISTORY_through-959.md).
+Earlier 971,965,959 verification: [976 recovery archive](NEXT_SESSION_HISTORY_through-976.md), [971 recovery archive](NEXT_SESSION_HISTORY_through-971.md), [965 recovery archive](NEXT_SESSION_HISTORY_through-965.md), [959 archive](NEXT_SESSION_HISTORY_through-959.md).
 
 ## Resume the current batch
-## Candidate 980 — scoped price and ABV previews, no numeric inference. RED3→GREEN3; final14/14 each zone.
+
+## Candidate 981 — exact verified 976 development archive
+
+Five exact published source documents, 48838 bytes; immutable past snapshots, previous headers/links, unchanged <50k guard. Final31/31 each zone.
+## Candidate 980 — scoped price and ABV previews, no numeric inference.
+
+Single regular price exact printed unit, source heading/window and date; multiple placements counted rather than conflated. Known numeric reference ABV only; explicit menu/source conflict, alternate reference, bottle/keg check. Recipe/vintage unknowns no number. Final14/14 both zones.
 ## Candidate 979 — exact identity, origin and producer questions.
 
 Open existing overview or exact stored fact with previous query and filters retained; no new facts or venue inference. Origin example; RED2→GREEN4, final18/18 each zone.
@@ -27,25 +34,15 @@ Explicitly remove only the uniquely sufficient restriction, preserve question an
 ## Candidate 977 — exact question explains excluded named drinks without widening filters.
 
 Recognized whole names outside current filters show only the excluded identities and prompt explicit filter change. No new source, private-scope inference, stale notice, or irrelevant food outage; matching answers retain prior explicit action. RED3 → GREEN3; final15/15 each zone.
-## Candidate 976 — archive exact verified 971 development history
+## Published candidates 972–976 (exact prior detail archived)
 
-Five source files, 48318 bytes, prior links/headings and unchanged <50k guard.
+- Candidate 976 — archive exact verified 971 development history
+- Candidate 975 — indexed exact listed beverage names, ambiguity unchanged
+- Candidate 974 — grouped examples include exact table and drink/dish questions
+- Candidate 973 — exact named drink/dish relationship question
+- Candidate 972 — exact two-dish pairing question opens the existing shared table
 
-## Candidate 975 — indexed exact listed beverage names, ambiguity unchanged
-
-All catalog names and aliases match prior resolver; 3,600 synthetic real-catalog lookups returned identical results, scan 15,597ms versus cached 17.9ms (single busy Node run, not user latency). Final14/14 each zone. Immutable loaded roster; ambiguous and historical matches remain excluded.
-
-## Candidate 974 — grouped examples include exact table and drink/dish questions
-
-Three labeled groups, collapsed by default. Exact examples submit only the question, no source or profile auto-open. RED1→GREEN1; final16/16 each zone.
-
-## Candidate 973 — exact named drink/dish relationship question
-
-Does Santa Margherita Pinot Grigio pair with Raw Oysters? Opens exact reviewed reason, retains Gumbo selection and original query. Meiomi + oysters has no reviewed relationship; explicit evidence gap not unsuitable. Private/partial/allergy/incompatible phrases excluded; pending food and same-entry negative note restored only after validation, focus kept. RED2→GREEN2; final profile and table guards 31/31 each zone. No data changes.
-
-## Candidate 972 — exact two-dish pairing question opens the existing shared table
-
-Exact two distinct dishes only. Raw Oysters + Gumbo Ya Ya in Wine → one shared reviewed Santa Margherita profile, zero stays zero, first dish without evidence gives honest gap. Explicit selection and exact Back retain old primary/second, query and filters; no shared URL second or inference. RED2→GREEN2, final table and archive guards 33/33 each zone. No data change.
+Exact detail: [976 recovery archive](NEXT_SESSION_HISTORY_through-976.md).
 
 ## Published candidates 966–971 (exact prior detail archived)
 
@@ -183,3 +180,5 @@ Exact verified documentation through 959: [Through 959](NEXT_SESSION_HISTORY_thr
 Exact verified documentation through 965: [Through 965](NEXT_SESSION_HISTORY_through-965.md). [Manifest](audits/docs-archive-through-965.json).
 
 Exact verified documentation through 971: [Through 971](NEXT_SESSION_HISTORY_through-971.md). [Manifest](audits/docs-archive-through-971.json).
+
+Exact verified documentation through 976: [Through 976](NEXT_SESSION_HISTORY_through-976.md). [Manifest](audits/docs-archive-through-976.json).
