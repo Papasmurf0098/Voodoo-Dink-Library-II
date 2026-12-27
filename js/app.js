@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1115;
+const APP_REVISION = 1116;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -1172,7 +1172,7 @@ function bindEvents() {
     const target=event.target;
     if(target.matches?.('#profileAdditionalExplore [data-action="browse-reference-note"]')&&!target.dataset.referenceDish)
       clearReferenceExplorePending(target.closest('#profileAdditionalExplore'));
-    if(target.matches?.('#profileAdditionalExplore > summary,#profileAdditionalExplore [data-action="browse-reference-note"],#referenceExploreScope,#comparePriceSource')||trainingFocusToken(target)||currentProfilePosition()?.trainingFocus||menuAvailabilityFocusToken(target)||currentProfilePosition()?.menuAvailabilityFocus){
+    if(target.matches?.('#profileAdditionalExplore > summary,#profileAdditionalExplore [data-action="browse-reference-note"],#referenceExploreScope,#comparePriceSource,#compareAvailabilitySource')||currentProfilePosition()?.compareFocus==='availability-source'||trainingFocusToken(target)||currentProfilePosition()?.trainingFocus||menuAvailabilityFocusToken(target)||currentProfilePosition()?.menuAvailabilityFocus){
       rememberProfilePosition(target);flushProfilePosition();
     }
   });
@@ -6726,6 +6726,7 @@ const COMPARISON_FOCUS_TARGETS=Object.freeze({
   'pair-list-right':'#comparePairingRow [data-compare-pair-list="right"] > summary',
   'pairing-jump':'[data-action="compare-jump-pairings"]',
   'price-source':'#comparePriceSource',
+  'availability-source':'#compareAvailabilitySource',
   'price-heading':'#compareMenuPriceHeading',
   'price-jump':'[data-action="compare-jump-price"]',
   'price-return':'[data-action="compare-return-price"]',
@@ -7406,10 +7407,10 @@ function directPrimaryTastingMarkup(entries,get,contexts,stage='Palate'){
     <div class="compare-columns">${entries.map(entry=>`<div><p><strong>${escapeHtml(entry.name)}</strong></p>${tastingEvidenceScopeMarkup(contexts.get(entry.id))}<p>${escapeHtml(get(entry))}</p></div>`).join('')}</div>
   </div>`;
 }
-function comparisonRowMarkup([label,get,id,dishId],entries) {
+function comparisonRowMarkup([label,get,id,dishId,tail],entries) {
   const pairing=id==='comparePairingRow';
   const service=pairing&&dishId?pairingMenuServiceText(dishId):'';
-  return `<div class="compare-row"${id ? ` id="${id}"` : ''}><h4${pairing?' tabindex="-1"':''}>${escapeHtml(label)}</h4>${service?`<small class="pairing-service-context" data-compare-pairing-service>${escapeHtml(service)}</small>`:''}${pairing?'<button type="button" class="text-button compare-return-overview" data-action="compare-return-overview" aria-controls="compareHeading">Back to comparison top ↑</button>':''}<div class="compare-columns">${entries.map((entry,index)=>pairing&&!dishId?comparisonPairingListMarkup(entry,index===0?'left':'right',get):`<p><span class="comparison-sr">${escapeHtml(entry.name)}: </span>${escapeHtml(get(entry))}</p>`).join('')}</div></div>`;
+  return `<div class="compare-row"${id ? ` id="${id}"` : ''}><h4${pairing?' tabindex="-1"':''}>${escapeHtml(label)}</h4>${service?`<small class="pairing-service-context" data-compare-pairing-service>${escapeHtml(service)}</small>`:''}${pairing?'<button type="button" class="text-button compare-return-overview" data-action="compare-return-overview" aria-controls="compareHeading">Back to comparison top ↑</button>':''}<div class="compare-columns">${entries.map((entry,index)=>pairing&&!dishId?comparisonPairingListMarkup(entry,index===0?'left':'right',get):`<p><span class="comparison-sr">${escapeHtml(entry.name)}: </span>${escapeHtml(get(entry))}</p>`).join('')}</div>${tail||''}</div>`;
 }
 // Reuse the exact existing per-dish reason/guidance logic twice, retaining
 // one pairing jump and one return. Names stay visible on stacked screens.
@@ -7739,9 +7740,11 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen,confirmatio
     ['Body', entry => sensory(entry,entry.tasting?.body || 'Not documented')],
     ['Finish', entry => sensory(entry,entry.tasting?.finish || 'Not documented')],
   ];
-  const serviceRows = [
-    ['Evidence and availability', entry => [entry.research?.profileLevel, entry.research?.ambiguityStatus, comparisonMenuAvailability(entry)].filter(Boolean).join(' — ')],
-  ];
+  // Only a material exact menu qualification moves this existing row.
+  // Keep ordinary comparisons, tasting order and strength references intact.
+  const menuQualifier=[left,right].map(getWhiskeyMenuAvailabilityQualifier).find(Boolean);
+  const menuSource=menuQualifier?`<a id="compareAvailabilitySource" class="training-source-link compare-availability-source" href="${escapeAttribute(menuQualifier.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Read menu availability source checked ${escapeAttribute(menuQualifier.checkedAt)} (opens in a new tab)">Menu availability source ↗</a>`:'';
+  const serviceMarkup=comparisonRowMarkup(['Evidence and availability', entry=>[entry.research?.profileLevel,entry.research?.ambiguityStatus,comparisonMenuAvailability(entry)].filter(Boolean).join(' — '),'compareMenuEvidence','',menuSource],[left,right]);
   const independentCount=[left,right].filter(getIndependentTastingReference).length;
   const priceMarkup=comparisonMenuPriceMarkup([left,right]);
   const trainingMarkup=comparisonTrainingMarkup([left,right]);
@@ -7760,13 +7763,14 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen,confirmatio
     ${comparisonSharedPalateMarkup([left,right],contexts)}
     ${tastingRows.map(row=>directTasting===row[0]?directPrimaryTastingMarkup([left,right],row[1],contexts,row[0]):comparisonRowMarkup(row,[left,right])).join('')}
     ${comparisonStrengthMarkup([left,right],strength)}
+    ${menuQualifier?serviceMarkup:''}
     ${comparisonConfirmationMarkup([left,right])}
     ${priceMarkup}
     ${comparisonIndependentTastingMarkup([left,right],directIndependent)}
     ${ingredientMarkup}
     ${trainingMarkup}
     ${compareDishControlMarkup()}${comparisonPairingMarkup(choice,[left,right])}
-    ${serviceRows.map(row => comparisonRowMarkup(row,[left,right])).join('')}
+    ${menuQualifier?'':serviceMarkup}
     <p class="comparison-hint">These are reference notes and conditional editorial pairings, not a firsthand tasting or restaurant endorsement.</p>`;
   output.hidden = false;
   output.dataset.compareId=id;

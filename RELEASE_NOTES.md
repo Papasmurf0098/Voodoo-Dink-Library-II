@@ -40,6 +40,8 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1107:** 2,110 tests per zone,386 exact public paths; all named inspection reloads and rapid original field fix verified in Chrome. [PR290](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/290).
 
+**Candidate 1116:** Material menu qualifier and link appear sooner.
+
 **Candidate 1115:** Restore named availability source focus.
 
 **Candidate 1114:** Browse 25 limited and eight supplies-last rows.

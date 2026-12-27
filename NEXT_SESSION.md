@@ -69,6 +69,8 @@ Main a17d8939de3f2f86baf4f19217e3a79a14e74395; CI 2096 per zone,44 hashes; Pages
 
 Main 5da45119699f83127e6798d5da334e5b63bcab66; CI 2110/2110 each zone,44 hashes; Pages 386 exact files. Chrome named primary, independent, original glass/garnish and reviewed roast-chicken pairing inspect/reload/Back all preserve revealed name, answer and focus; global dish stays empty. Immediate nested Bellini/Black Magic source reload retains open exact ingredients field, 0.75 oz Rosemary Syrup mark and field focus.
 
+## Candidate 1116 — marked comparisons move one evidence row after strength; exact source link.
+
 ## Candidate 1115 — exact named availability note/link focus survives reload; later deliberate focus wins.
 
 ## Candidate 1114 — dated rosters: 33/25/8 matches; filters retained.
