@@ -13,6 +13,10 @@ Earlier verified 934 and 929 full evidence preserved in exact [939 recovery arch
 
 ## Resume the current batch
 
+## Candidate 949 — explicit today food question opens recorded venue weekday menu
+
+Exact today food/dish wording stays separate from beverages and generic specials. Result action explicitly says recorded venue weekday, confirm current service; weekend Brunch menu includes distinct standalone brunch references rather than claiming they are specials. Midnight stale click refreshes to new weekday before any action; Monday exact You Pick 2 eleven dishes, selection/query/filters unchanged, same exact lookup focus return. Optional food pending notice and no late focus steal, private guard. RED missing export→GREEN, related15/15 both, final guards+archive19/19 each zone. No data or live service claim.
+
 ## Candidate 948 — explicit today beverage question opens recorded venue weekday program
 
 Exact today beverage wording (“What are today’s drink specials?”) offers counted canonical recorded weekday program action without automatically inferring current service. Fixed New York venue date and explicit Sunday→Monday midnight stale-click refresh before opening; exact canonical chart then in-app return to original question/action and filters. Bare today specials, food, generic timing, private and pending queries excluded. No dynamic study fingerprint or current availability claim. RED missing export→GREEN, related9/9 both and final guards+archive19/19 both zones.
