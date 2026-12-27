@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1008;
+const APP_REVISION = 1009;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -2156,14 +2156,14 @@ function handleClick(event) {
       }
     }
     if(target){target.scrollIntoView?.({block:'start',behavior:'instant'});target.focus({preventScroll:true});rememberProfilePosition();flushProfilePosition();}
-  } else if(action==='profile-strength-source-jump'||action==='profile-strength-source-return'){
+  } else if(['profile-strength-source-jump','service-strength-source-jump','profile-strength-source-return'].includes(action)){
     const source=elements.profilePanel.querySelector('#profileSources'),heading=source?.querySelector('#profileProductStrengthEvidenceTitle');
-    const jump=elements.profilePanel.querySelector('[data-action="profile-strength-source-jump"]'),back=source?.querySelector('[data-action="profile-strength-source-return"]');
-    if(!state.selectedId||!elements.profileLayer.classList.contains('is-open')||!actionTarget.isConnected||!jump||!heading||actionTarget!==(action==='profile-strength-source-jump'?jump:back))return;
-    if(action==='profile-strength-source-return'&&!source.open)return;
-    if(action==='profile-strength-source-jump')source.open=true;
+    const jump=elements.profilePanel.querySelector('[data-action="profile-strength-source-jump"]'),service=elements.profilePanel.querySelector('[data-action="service-strength-source-jump"]'),back=source?.querySelector('[data-action="profile-strength-source-return"]');
+    const returning=action==='profile-strength-source-return',expected=returning?back:action==='service-strength-source-jump'?service:jump;
+    if(!state.selectedId||!elements.profileLayer.classList.contains('is-open')||!actionTarget.isConnected||!jump||!heading||actionTarget!==expected||(returning&&!source.open))return;
+    if(!returning){source.dataset.strengthOrigin=action==='service-strength-source-jump'?'service':'overview';source.open=true;}
     syncServiceEvidenceJump();
-    const target=action==='profile-strength-source-jump'?heading:jump;
+    const target=returning?(source.dataset.strengthOrigin==='service'&&service?service:jump):heading;
     target.scrollIntoView?.({block:'start',behavior:'instant'});target.focus({preventScroll:true});rememberProfilePosition();flushProfilePosition();
   } else if (action === 'service-evidence-jump' || action === 'service-evidence-return') {
     const source=elements.profilePanel.querySelector('#profileSources'),heading=source?.querySelector('#latestEvidenceTitle');
@@ -5714,6 +5714,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
   const sharedComparisonHeading=position?.selectedId===id&&position.compareOpen&&position.compareFocus==='heading';
   if (position?.selectedId === id) {
     elements.profilePanel.querySelector('.research-panel').open = Boolean(position.researchOpen);
+    if(position.researchOpen&&position.strengthServiceReturn===true&&elements.profilePanel.querySelector('[data-action="service-strength-source-jump"]'))elements.profilePanel.querySelector('.research-panel').dataset.strengthOrigin='service';
     const sourceHistory = elements.profilePanel.querySelector('#sourceHistory');
     if (sourceHistory) sourceHistory.open = Boolean(position.sourceHistoryOpen);
     const training = elements.profilePanel.querySelector('#profileTraining');
@@ -6248,7 +6249,7 @@ function rememberProfilePosition(trigger) {
   const choices=elements.profilePanel.querySelector('#compareResults');
   const active=trigger?.matches ? trigger : document.activeElement;
   const pairingNav=profilePairingNavControls();
-  const position={profileScroll: scroll.scrollTop, researchOpen: research.open, sourceHistoryOpen: Boolean(elements.profilePanel.querySelector('#sourceHistory')?.open), groupsOpen: Boolean(elements.profilePanel.querySelector('#profileGroups')?.open), trainingOpen: Boolean(elements.profilePanel.querySelector('#profileTraining')?.open),
+  const position={profileScroll: scroll.scrollTop, researchOpen: research.open, strengthServiceReturn:Boolean(research.open&&research.dataset.strengthOrigin==='service'&&elements.profilePanel.querySelector('[data-action="service-strength-source-jump"]')), sourceHistoryOpen: Boolean(elements.profilePanel.querySelector('#sourceHistory')?.open), groupsOpen: Boolean(elements.profilePanel.querySelector('#profileGroups')?.open), trainingOpen: Boolean(elements.profilePanel.querySelector('#profileTraining')?.open),
     labelTermsOpen:Boolean(elements.profilePanel.querySelector('#profileLabelTerms')?.open),
     trainingTermsOpen:Boolean(elements.profilePanel.querySelector('#profileTrainingTerms')?.open),
     ingredientNotesOpen:Boolean(elements.profilePanel.querySelector('#profileIngredientNotes')?.open),
@@ -6369,6 +6370,7 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
     parentProfileId: parentProfileId ?? (state.selectedId && previous?.selectedId === state.selectedId ? previous.parentProfileId || '' : ''),
     profileScroll: previous?.selectedId === state.selectedId ? previous?.profileScroll || 0 : 0,
     researchOpen: previous?.selectedId === state.selectedId ? Boolean(previous?.researchOpen) : false,
+    strengthServiceReturn:!push&&previous?.selectedId===state.selectedId&&previous?.strengthServiceReturn===true,
     sourceHistoryOpen: previous?.selectedId === state.selectedId ? Boolean(previous?.sourceHistoryOpen) : false,
     groupsOpen: previous?.selectedId === state.selectedId ? Boolean(previous?.groupsOpen) : false,
     trainingOpen: previous?.selectedId === state.selectedId ? Boolean(previous?.trainingOpen) : false,
@@ -8076,7 +8078,19 @@ function syncServiceEvidenceJump(){
   const jump=elements.profilePanel.querySelector('[data-action="service-evidence-jump"]');
   const sources=elements.profilePanel.querySelector('#profileSources');
   if(jump&&sources)jump.setAttribute('aria-expanded',String(sources.open));
-  const strengthJump=elements.profilePanel.querySelector('[data-action="profile-strength-source-jump"]');if(strengthJump&&sources)strengthJump.setAttribute('aria-expanded',String(sources.open));
+  const strengthJump=elements.profilePanel.querySelector('[data-action="profile-strength-source-jump"]'),serviceJump=elements.profilePanel.querySelector('[data-action="service-strength-source-jump"]');
+  if(sources){
+    if(!sources.open||!serviceJump)sources.dataset.strengthOrigin='overview';
+    for(const button of [strengthJump,serviceJump])if(button)button.setAttribute('aria-expanded',String(sources.open));
+    const back=sources.querySelector('[data-action="profile-strength-source-return"]');
+    if(back){const service=sources.dataset.strengthOrigin==='service';back.setAttribute('aria-controls',service?'profileServiceStrength':'profileOverview');back.textContent=service?'Back to service strength ↑':'Back to strength ↑';}
+  }
+}
+function serviceStrengthMarkup(entry){
+  if(!entry.strength?.note)return '';
+  const scope=strengthScope(entry.strength),proof=scope==='reference'&&Number.isFinite(entry.strength?.proof)?entry.strength.proof+' proof':'';
+  const info=productStrengthEvidenceInfo(entry),hasSource=sourceMatchedStrength(entry)||conditionalStrengthSources(entry).length||getAlternateStrengthReference(entry);
+  return `<div class="service-strength" id="profileServiceStrength" tabindex="-1"><h3>Strength reference</h3><p>${escapeHtml([formatStrength(entry.strength)||'Not published',proof].filter(Boolean).join(' · '))}</p><small>${escapeHtml(entry.strength.note)}</small>${info&&info.label!=='Matching numeric source'?`<small class="service-scope">${escapeHtml(info.label)}</small>`:''}${hasSource?'<button type="button" class="text-button strength-source-jump service-strength-source-jump" data-action="service-strength-source-jump" aria-controls="profileSources" aria-expanded="false">Read strength source ↓</button>':''}</div>`;
 }
 function quickReadMarkup(entry) {
   const contrast = getRecipeContrast(entry);
@@ -8100,7 +8114,7 @@ function quickReadMarkup(entry) {
         ${pairingBrief}
         <div class="service-confirm${contrast ? ' service-confirm--contrast' : ''}"><h3>Confirm before describing</h3>${contrast ? recipeContrastMarkup(contrast) : `<p>${escapeHtml(entry.research?.ambiguityStatus || 'Reference only; venue pour not inspected.')}</p>`}
         <small>${seasonal ? 'Seasonal listing checked ' + escapeHtml(entry.menu.checkedAt || 'unknown date') + '. Confirm current availability.' : entry.menu?.status === 'listed' ? 'Menu listing is not a stock guarantee.' : 'Not found on retrieved menu; not a confirmed discontinuation.'}</small>${recipeVersionMarkup(entry)}${recordedStrengthConflict(entry)?'<small>Check the served package or keg before stating ABV.</small>':''}${labelCheckMarkup(entry)}${hasMaterialServiceEvidence(entry)?'<button type="button" class="text-button service-evidence-jump" data-action="service-evidence-jump" aria-controls="profileSources" aria-expanded="false">See verification details ↓</button>':''}</div>
-        ${entry.strength?.note ? `<div class="service-strength" id="profileServiceStrength" tabindex="-1"><h3>Strength reference</h3><p>${escapeHtml(formatStrength(entry.strength) || 'Not published')}</p><small>${escapeHtml(entry.strength.note)}</small></div>` : ''}
+        ${serviceStrengthMarkup(entry)}
       </div>
       ${beverageMenuSectionMarkup(entry)}
       ${otherMenuPriceMarkup(entry)}

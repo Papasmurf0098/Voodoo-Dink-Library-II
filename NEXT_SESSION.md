@@ -25,6 +25,10 @@ Earlier verification: [999 recovery archive](NEXT_SESSION_HISTORY_through-999.md
 
 ## Resume the current batch
 
+## Candidate 1009 — service-brief proof and direct strength evidence.
+
+Named proof focus now includes stored 80 proof with 40% ABV and alternate-label caution. Direct service source jumps to exact numeric evidence and Back restores service control, including same-tab reload; hero origin unchanged. Proof-only matched Bernheim keeps ABV recorded caveat; no derived beer/recipe/vintage proof. RED3→GREEN3;21/21 both zones.
+
 ## Candidate 1008 — named higher-ABV questions compare recorded concentration only.
 
 Monkey Shoulder40% vs Maker’s Mark45% immediate reference comparison, alternate/source/venue scope explicit, exact comparison opens and Back returns. Equal recorded values labeled; missing cocktail/vintage numeric source never ranked; ambiguous "stronger" unsupported. RED2→GREEN2;20/20 both.
