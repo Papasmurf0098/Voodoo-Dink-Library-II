@@ -27,6 +27,10 @@ Earlier verification: [1006 recovery archive](NEXT_SESSION_HISTORY_through-1006.
 
 ## Resume the current batch
 
+## Candidate 1016 — land explicit ABV comparisons on strength evidence.
+
+Stored reference row gets exact focus, bounded reload token, comparison-top return and optional jump for ordinary comparisons; overview untouched for generic compare; values and caveat before return control. RED3→GREEN3; final 24/24 each NY/UTC.
+
 ## Candidate 1015 — compact exact tasting answers in unfiltered searches.
 
 Remove 21 redundant characters only when no other tasting restrictions exist; keep actual filter scope and all evidence caveats. Preserve established ingredient-action copy (broader test caught the incompatible change). Bourbon zero-match copy 216→195 characters; RED1→GREEN2; final 26/26 each NY/UTC. 1014 broader NY77/77.
