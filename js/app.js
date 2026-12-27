@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1007;
+const APP_REVISION = 1008;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -63,7 +63,7 @@ const PROGRAM_REFERENCE_CHOICES=Object.freeze({
 const SEARCH_QUESTION_GROUPS=Object.freeze([
   {label:'Menu and dishes',questions:["What are today's specials?","What's in Crabcake Benedict?",'How much is Gumbo Ya Ya?']},
   {label:'Pairing questions',questions:['What pairs with Raw Oysters?','What wine pairs with Raw Oysters?','What pairs with Raw Oysters and Gumbo Ya Ya?','Does Santa Margherita Pinot Grigio pair with Raw Oysters?']},
-  {label:'Drink references',questions:["What's in Black Magic Lemonade?",'Original training build for Black Magic Lemonade','Which cocktails contain orgeat?','Which original cocktail builds use orgeat?','Which bourbons have vanilla on the palate?','Which whiskeys have pine in additional palate notes?','What does Meiomi Pinot Noir taste like?','How strong is Monkey Shoulder?','What proof is Monkey Shoulder?','Where is Monkey Shoulder from?','Price of Bourbon Peach Tea','Compare Monkey Shoulder and The Glenlivet 12 Year']}
+  {label:'Drink references',questions:["What's in Black Magic Lemonade?",'Original training build for Black Magic Lemonade','Which cocktails contain orgeat?','Which original cocktail builds use orgeat?','Which bourbons have vanilla on the palate?','Which whiskeys have pine in additional palate notes?','What does Meiomi Pinot Noir taste like?','How strong is Monkey Shoulder?','What proof is Monkey Shoulder?',"Which has higher ABV: Monkey Shoulder or Maker's Mark?",'Where is Monkey Shoulder from?','Price of Bourbon Peach Tea','Compare Monkey Shoulder and The Glenlivet 12 Year']}
 ]);
 const SEARCH_QUESTION_EXAMPLES=Object.freeze(SEARCH_QUESTION_GROUPS.flatMap(group=>group.questions));
 const app = document.querySelector('#app');
@@ -8250,12 +8250,12 @@ function exactListedDrinkName(name){
   return resolveExactListedDrink(state.entries,name);
 }
 function exactNamedDrinkComparison(query){
-  const text=normalizeText(query),explicit=text.startsWith('compare '),words=explicit?text.slice(8):text;
-  const delimiters=explicit?/ (?:and|with|vs|versus) /g:/ (?:vs|versus) /g;
+  const text=normalizeText(query),abv=/^which has (?:the )?higher abv (.+)$/.exec(text),explicit=text.startsWith('compare '),words=abv?abv[1]:explicit?text.slice(8):text;
+  const delimiters=abv?/ (?:or|vs|versus) /g:explicit?/ (?:and|with|vs|versus) /g:/ (?:vs|versus) /g;
   const pairs=new Map();
   for(const match of words.matchAll(delimiters)){
     const left=exactListedDrinkName(words.slice(0,match.index)),right=exactListedDrinkName(words.slice(match.index+match[0].length));
-    if(left&&right&&left.id!==right.id)pairs.set(left.id+'|'+right.id,{entry:left,second:right,mode:'compare'});
+    if(left&&right&&left.id!==right.id)pairs.set(left.id+'|'+right.id,{entry:left,second:right,mode:'compare',...(abv?{unit:'abv-compare'}:{})});
   }
   return pairs.size===1?[...pairs.values()][0]:null;
 }
@@ -8364,6 +8364,16 @@ function exactPairingCheckLabel({entry,dish,pair}){
   if(!reason||reason.length>140||unresolved||entry.menu?.seasonal||cautions.length)
     return [prefix,'editorial suggestion',qualifier,unresolved?'confirmation needed':'',entry.menu?.seasonal?'confirm current seasonal service':'','read rationale and considerations'].filter(Boolean).join(' · ');
   return [prefix,reason,'editorial suggestion',qualifier,'confirm current preparation'].filter(Boolean).join(' · ');
+}
+function exactAbvComparisonLabel(entry,second){
+  const rows=[entry,second].map(item=>{
+    const scope=strengthScopeLabel(item.strength),known=scope==='Reference ABV'&&Number.isFinite(item.strength?.abv);
+    const qualification=known?(recordedStrengthConflict(item)?'menu differs':productStrengthEvidenceInfo(item)?.status==='conflict'?'strength sources differ':getAlternateStrengthReference(item)?'alternate reference in profile':productStrengthEvidenceInfo(item)?.status==='recorded-only'?'numeric source not confirmed':''):'';
+    return {item,known,scope,qualification};
+  });
+  const both=rows.every(row=>row.known),left=entry.strength?.abv,right=second.strength?.abv;
+  const rank=!both?'no numeric ranking':left===right?'equal recorded ABV':(left>right?entry.name:second.name)+' higher recorded ABV';
+  return ['Recorded ABV comparison',...rows.map(row=>row.item.name+' · '+(row.known?formatStrength(row.item.strength):row.scope)),rank,...rows.filter(row=>row.qualification).map(row=>row.item.name+': '+row.qualification),'not confirmed venue bottles or serving size · open comparison'].join(' · ');
 }
 function exactStrengthQuestionLabel(entry,unit=''){
   const label=strengthScopeLabel(entry.strength),reference=label==='Reference ABV'&&Number.isFinite(entry.strength?.abv),knownProof=reference&&Number.isFinite(entry.strength?.proof),prefix=(unit==='proof'?(knownProof?'Recorded reference proof':reference?'No recorded proof':'No exact proof assigned'):label)+' · '+entry.name;
@@ -8531,10 +8541,10 @@ function renderDrinkQuestion(){
   button.hidden=!target;button.disabled=!target;button.dataset.drink=target?.entry.id||'';button.dataset.mode=target?.mode||'';button.dataset.unit=target?.unit||'';button.dataset.second=target?.second?.id||'';button.dataset.dish=target?.dish?.id||'';
   if(target){
     const facts={identity:'Recorded identity',origin:'Recorded origin',producer:'Recorded producer'};
-    const label=target.mode==='price'?exactPriceQuestionLabel(target.entry):target.mode==='strength'?exactStrengthQuestionLabel(target.entry,target.unit):target.mode==='tasting'?exactTastingQuestionLabel(target.entry):target.mode==='recorded'?exactIngredientQuestionLabel(target.entry):Object.hasOwn(facts,target.mode)?facts[target.mode]+' · '+target.entry.name+' · read profile reference':target.mode==='pairing-check'?exactPairingCheckLabel(target):target.mode==='compare'?'Compare '+target.entry.name+' and '+target.second.name+' · keep drink filters':'Original training build · '+target.entry.name+' · confirm current recipe';
-    const compact=['price','strength','tasting','recorded','pairing-check'].includes(target.mode);
+    const label=target.mode==='price'?exactPriceQuestionLabel(target.entry):target.mode==='strength'?exactStrengthQuestionLabel(target.entry,target.unit):target.mode==='tasting'?exactTastingQuestionLabel(target.entry):target.mode==='recorded'?exactIngredientQuestionLabel(target.entry):Object.hasOwn(facts,target.mode)?facts[target.mode]+' · '+target.entry.name+' · read profile reference':target.mode==='pairing-check'?exactPairingCheckLabel(target):target.mode==='compare'?(target.unit==='abv-compare'?exactAbvComparisonLabel(target.entry,target.second):'Compare '+target.entry.name+' and '+target.second.name+' · keep drink filters'):'Original training build · '+target.entry.name+' · confirm current recipe';
+    const compact=target.unit==='abv-compare'||['price','strength','tasting','recorded','pairing-check'].includes(target.mode);
     const rates=target.mode==='price'?getPublishedRegularDrinkPriceRates(target.entry,state.menuSection):[];
-    const values=rates.length===1?[rates[0].rate]:target.mode==='strength'&&strengthScopeLabel(target.entry.strength)==='Reference ABV'&&Number.isFinite(target.entry.strength?.abv)?[formatStrength(target.entry.strength),...(target.unit==='proof'&&Number.isFinite(target.entry.strength.proof)?[target.entry.strength.proof+' proof']:[])]:[];
+    const values=target.unit==='abv-compare'?[target.entry,target.second].filter(item=>strengthScopeLabel(item.strength)==='Reference ABV'&&Number.isFinite(item.strength?.abv)).map(item=>formatStrength(item.strength)):rates.length===1?[rates[0].rate]:target.mode==='strength'&&strengthScopeLabel(target.entry.strength)==='Reference ABV'&&Number.isFinite(target.entry.strength?.abv)?[formatStrength(target.entry.strength),...(target.unit==='proof'&&Number.isFinite(target.entry.strength.proof)?[target.entry.strength.proof+' proof']:[])]:[];
     renderDirectAnswer(button,label,compact,values);
   }else renderDirectAnswer(button,'',false);
 }

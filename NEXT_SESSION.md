@@ -25,6 +25,10 @@ Earlier verification: [999 recovery archive](NEXT_SESSION_HISTORY_through-999.md
 
 ## Resume the current batch
 
+## Candidate 1008 — named higher-ABV questions compare recorded concentration only.
+
+Monkey Shoulder40% vs Maker’s Mark45% immediate reference comparison, alternate/source/venue scope explicit, exact comparison opens and Back returns. Equal recorded values labeled; missing cocktail/vintage numeric source never ranked; ambiguous "stronger" unsupported. RED2→GREEN2;20/20 both.
+
 ## Candidate 1007 — named proof lookup, no calculated proof or serving inference.
 
 "What proof is Monkey Shoulder?" shows stored80 proof and40% ABV, alternate-market caveat and exact strength focus/return. Bud Light4.2% reference but no recorded proof; cocktail and unknown wine no assigned proof. Unit guard prevents stale actions; example. RED2→GREEN2;20/20 both zones.

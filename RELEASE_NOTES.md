@@ -38,6 +38,8 @@
 
 **Published candidates 982–987:** exact prior details in [987 release archive](RELEASE_NOTES_HISTORY_through-987.md).
 
+**Candidate 1008:** Named higher-ABV question compares recorded references, never actual bottle or total serving alcohol.
+
 **Candidate 1007:** Named proof questions display only stored scoped proof, never calculated cocktail or unknown-bottle strength.
 
 **Candidate 1006:** Archive verified999 documentation, correct stale release heading and condense guide with full exact history retained.
