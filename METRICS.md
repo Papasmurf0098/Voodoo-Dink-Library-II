@@ -55,15 +55,15 @@ Archive 992: [Through 992](METRICS_HISTORY_through-992.md). [Manifest](audits/do
 
 Archive 999: [Through 999](METRICS_HISTORY_through-999.md). [Manifest](audits/docs-archive-through-999.json).
 
-1006: 278/278 paths, 1,860 tests per zone; four exact taste searches and returns, eight narrow enlarged-text views zero layout/target issues. Exact measures in archive.
+1006: 278 exact paths,1860 tests/zone; details in archive.
 
 Archive 1006: [Through 1006](METRICS_HISTORY_through-1006.md). [Manifest](audits/docs-archive-through-1006.json).
 
-1012: 284/284 paths, 1875 tests per zone; strength/alternate and exact return checks. PDF pack 0→25/25 independently rechecked, core19/19/menu. Full simulated layout observations in archive.
+1012: 284 paths,1875 tests/zone; cache25/25. Details archived.
 
 Archive 1012: [Through 1012](METRICS_HISTORY_through-1012.md). [Manifest](audits/docs-archive-through-1012.json).
 
-1018: 290/290 paths,1890 tests each zone; six narrow enlarged-text layouts zero issues/short targets, zero-match answer472→437 CSS px. Core19/19 and25/25 saved originals survived update. Exact strength checks and synthetic limitations in archive.
+1018: 290 paths,1890 tests/zone; zero-match472→437px, full measures archived.
 
 Archive 1018: [Through 1018](METRICS_HISTORY_through-1018.md). [Manifest](audits/docs-archive-through-1018.json).
 

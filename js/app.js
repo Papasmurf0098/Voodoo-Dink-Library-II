@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1041;
+const APP_REVISION = 1042;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -188,6 +188,8 @@ let returnOrigin = null;
 let returnId = null;
 let closingProfile = false;
 let profileBackPending = false;
+let collectionInteractionEpoch=0;
+function noteCollectionInteraction(){collectionInteractionEpoch++;}
 let labelCandidateBackRoute = null;
 let programSearchBack = null;
 let sectionQueryBack = null;
@@ -964,7 +966,12 @@ function hidePendingSearchReferenceActions(){
   const guide=document.querySelector('#styleGuide');if(guide.dataset.questionGuide){guide.open=false;guide.hidden=true;}
 }
 function bindEvents() {
+  // Invalidate a deferred restoration at interaction start, not only once
+  // the route changes. A pointer press can precede focus or click.
+  app.addEventListener('pointerdown',noteCollectionInteraction,true);
+  app.addEventListener('keydown',noteCollectionInteraction,true);
   const commitSearch = (event) => {
+    noteCollectionInteraction();
     cancelSearch();
     state.query = event.target.value;
     if(elements.resultCount.dataset.sourceOnlyReference==='true'){elements.resultCount.dataset.sourceOnlyReference='false';elements.resultCount.textContent='Searching…';elements.stageSummary.textContent='Searching…';}
@@ -1026,6 +1033,7 @@ function bindEvents() {
     }, 90);
   };
   elements.searchInput.addEventListener('compositionstart', () => {
+    noteCollectionInteraction();
     searchComposing = true;
     cancelSearch();
     hidePendingSearchReferenceActions();
@@ -1039,6 +1047,7 @@ function bindEvents() {
   });
 
   document.querySelector('#librarySearch').addEventListener('submit', (event) => {
+    noteCollectionInteraction();
     event.preventDefault();
     if (searchComposing || state.selectedId) return;
     if (searchTimer || state.query !== elements.searchInput.value) state.visible = PAGE_STEP;
@@ -1202,6 +1211,7 @@ function bindEvents() {
 }
 
 function handleClick(event) {
+  noteCollectionInteraction();
   const spinTarget = event.target.closest('[data-spin]');
   if (spinTarget) { spinRolodex(Number(spinTarget.dataset.spin)); return; }
   if (suppressCardClick && event.target.closest('.rolodex-card')) { event.preventDefault(); return; }
@@ -6064,10 +6074,10 @@ function collectionReturnTarget(origin,id) {
 // pending text has not yet updated the URL, so a route check alone is
 // insufficient. Normal Back still restores its precise original target.
 function scheduleCollectionReturnFocus(route,restore){
-  const initialFocus=document.activeElement;
+  const initialFocus=document.activeElement,interaction=collectionInteractionEpoch;
   requestAnimationFrame(()=>{
     const currentFocus=document.activeElement;
-    if(state.selectedId||searchTimer||searchComposing||route!==location.pathname+location.search||
+    if(interaction!==collectionInteractionEpoch||state.selectedId||searchTimer||searchComposing||route!==location.pathname+location.search||
        currentFocus===elements.searchInput||(currentFocus!==initialFocus&&currentFocus!==document.body))return;
     restore();
   });

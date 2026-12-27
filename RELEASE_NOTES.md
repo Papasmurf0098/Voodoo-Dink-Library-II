@@ -10,6 +10,8 @@
 
 **Verified 1035:** 1,940 tests per zone; 308 exact public paths,25 cached originals retained; exact ingredient and stage combinations; budget answer507→472px. [PR276](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/276).
 
+**Candidate 1042:** Prevent deferred history focus from overriding a later same-route edit or pointer press; ordinary Back unchanged.
+
 **Candidate 1041:** Preserve five exact verified 1035 documents and current recovery guidance.
 
 **Candidate 1040:** Scope the quick price preview to an explicitly selected menu section, never substitute a regular price for a promotion.

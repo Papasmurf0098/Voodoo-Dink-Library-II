@@ -37,6 +37,10 @@ Earlier verification: [1035 recovery archive](NEXT_SESSION_HISTORY_through-1035.
 
 ## Resume the current batch
 
+## Candidate 1042 — invalidate stale return frames on new interaction.
+
+Live1035 iframe click no-op recurred with input→window blur, settled retry worked; direct page rapid 3/3 passed, cause unproven. Separate reproducible synthetic same-route edit/commit/blur stole focus; invalidate deferred restore on later pointer/key/input/submit even if route/focus later matches. RED1→GREEN3, normal Back retained.
+
 ## Candidate 1041 — exact archive of verified 1035.
 
 Five published source files, 49314 exact bytes. Preserve immutable docs, prior candidate headings and archive links; update recovery and scorecard. Earlier exact1036 full NY 1945/1945,44 hashes. Catalog/source/assets unchanged through1040.
