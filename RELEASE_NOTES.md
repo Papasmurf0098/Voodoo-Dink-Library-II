@@ -2,7 +2,11 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
-**Candidate 832:** Searching an empty private Label checks review no longer silently broadens to unrelated Saved drinks when the exact Return marker is invalidated. Separate local review permission preserves selected scope, with clear recovery wording, cross-tab restoration and same-entry recovery. Explicit All saved, other group or clearing filters abandons review. RED→GREEN final focused11/11 UTC.
+**Candidate 834:** New optional strength recall for exactly selected numeric product-reference scopes. 191 eligible references (108 Whiskey,73 Spirit,9 Beer,1 RTD); uncertain labels and conflicts excluded, no inferred proof or served strength. Bounded rounds, independent per-band recovery, exact source fingerprint and explicit reference caveat. Four focused RED→GREEN UTC tests; full CI and live preview pending.
+
+**Candidate 833:** The same isolated empty label review works when launched from a drink profile as from the candidate list. Removing the last reference does not expose unrelated bookmarks; exact profile Return survives and old same-entry history is supported. Explicit Show all saved ends review. RED2→GREEN, 16 focused UTC tests including existing profile return checks.
+
+**Verified 832:** Searching an empty private Label checks review no longer silently broadens to unrelated Saved drinks when the exact Return marker is invalidated. Separate local review permission preserves selected scope, with clear recovery wording, cross-tab restoration and same-entry recovery. Explicit All saved, other group or clearing filters abandons review. RED→GREEN final focused11/11 UTC.
 
 **Verified 831:** An unrelated Saved-group synchronization no longer rewrites all label-check or bookmark accessibility attributes and Saved counts. Exact affected card still updates instantly; unchanged nodes remain stable. Synthetic four-beer test measured 16 redundant label and 16 redundant bookmark attribute writes before, zero after; actual single label membership two ARIA changes and actual saved bookmark three attributes/one count change. No phone speed or assistive technology claim.
 
