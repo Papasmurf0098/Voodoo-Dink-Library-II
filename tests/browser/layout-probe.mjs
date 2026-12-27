@@ -26,6 +26,12 @@ export const SCENARIOS=Object.freeze({
   'choice-tasting':'../../?q=What+does+Meiomi+taste+like%3F',
   'choice-original':'../../?q=Original+build+for+Turbo+Lover%3F',
   'choice-component':'../../?q=Does+Black+Magic+list+rosemary+syrup%3F',
+  'choice-comparison-proof':'../../?q=Which+has+lower+proof+Weller+or+Bernheim+Original+Wheat+Whiskey%3F',
+  'choice-comparison-independent':'../../?q=Compare+independent+finish+of+Monkey+Shoulder+and+Glenlivet',
+  'choice-comparison-original':'../../?q=Compare+original+glass+and+garnish+for+The+Big+Lebowski+and+Turbo+Lover',
+  'choice-pairing-single':'../../?q=Does+Meiomi+go+with+Raw+Oysters%3F',
+  'choice-pairing-compare':'../../?q=Compare+pairings+for+Monkey+Shoulder+and+Weller+with+Brick+Oven+Roasted+Chicken',
+  'choice-price-ambiguous':'../../?q=How+much+is+Cajun%3F',
 });
 // Test-only root text scaling. It is not iOS Dynamic Type, page zoom, or
 // a guarantee that px-based app text responds to this simulation.
@@ -184,6 +190,16 @@ function measureNameChoiceAccess(doc,win,visible){
   });
   return {count:metrics.length,fullyVisibleCount:metrics.filter(row=>row.fullyVisible).length,centerHitCount:metrics.filter(row=>row.centerHit===true).length,shortCount:metrics.filter(row=>row.width<44||row.height<44).length,first:metrics[0]||null,last:metrics.at(-1)||null};
 }
+// The title can be rendered yet entirely above the viewport. Report only
+// its fixed geometric bounds and how many enabled choices describe it.
+function measureNameChoiceScope(doc,win,visible){
+  const title=doc.querySelector('#availabilityNameChoiceTitle');
+  if(!title||!visible(title))return null;
+  const rect=title.getBoundingClientRect(),choices=[...doc.querySelectorAll('#availabilityNameChoices button[data-action="choose-availability-name"]')].filter(el=>!el.disabled&&visible(el));
+  const fullyVisible=rect.height>0&&rect.width>0&&rect.left>=-1&&rect.right<=win.innerWidth+1&&rect.top>=-1&&rect.bottom<=win.innerHeight+1;
+  return {top:Math.round(rect.top),bottom:Math.round(rect.bottom),height:Math.round(rect.height),visibleHeight:Math.round(Math.max(0,Math.min(rect.bottom,win.innerHeight)-Math.max(rect.top,0))),fullyVisible,
+    choiceCount:choices.length,describedChoiceCount:choices.filter(el=>(el.getAttribute('aria-describedby')||'').split(/\s+/).includes('availabilityNameChoiceTitle')).length};
+}
 export function measureLayout(frame){
   const doc=frame.contentDocument,win=frame.contentWindow;
   if(!doc?.querySelector('#catalogDeck')||!win)return {ready:false};
@@ -252,7 +268,7 @@ export function measureLayout(frame){
   };
   const studyExampleMetrics=exampleGroup?{...dimensions(exampleGroup),gridColumns:win.getComputedStyle(exampleGroup).gridTemplateColumns,
     children:[...exampleGroup.children].filter(visible).map(child=>({kind:child.tagName,...dimensions(child)}))}:null;
-  return {ready:true,viewport,viewportHeight:win.innerHeight,documentWidth,titleMetrics,readerHeight,profileChromeMetrics:measureProfileChrome(doc,win),comparisonStudyAccess:measureComparisonStudyAccess(doc,win,visible),nameChoiceAccess:measureNameChoiceAccess(doc,win,visible),rootFontSize:win.getComputedStyle(doc.documentElement).fontSize,readingMetrics,studyExampleMetrics,documentScrollWidth:doc.documentElement.scrollWidth,
+  return {ready:true,viewport,viewportHeight:win.innerHeight,documentWidth,titleMetrics,readerHeight,profileChromeMetrics:measureProfileChrome(doc,win),comparisonStudyAccess:measureComparisonStudyAccess(doc,win,visible),nameChoiceAccess:measureNameChoiceAccess(doc,win,visible),nameChoiceScope:measureNameChoiceScope(doc,win,visible),rootFontSize:win.getComputedStyle(doc.documentElement).fontSize,readingMetrics,studyExampleMetrics,documentScrollWidth:doc.documentElement.scrollWidth,
     bodyScrollWidth:doc.body.scrollWidth,containerCount:boxes.length,issues:boxes.filter(x=>x.issue),
     shortControlCount:shortControls.length,shortControls:shortControls.slice(0,15),
     labelCoveredControlCount:labelCoveredControls.length,labelCoveredControls:labelCoveredControls.slice(0,15),

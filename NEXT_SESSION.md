@@ -63,10 +63,12 @@ Verified [1127](NEXT_SESSION_HISTORY_through-1127.md): 2,189 tests/zone; 405 pat
 Verified [1133 (PR295)](NEXT_SESSION_HISTORY_through-1133.md): 2,212 tests/zone; 411 paths; reversed source recovery.
 
 ## Verified 1138 (PR296)
-Main 224954e3f5ad80df0694690a17e4d9394438c23b, exact tree; 2,232/2,232 both CI zones and local NY, 417 exact paths. Five fully visible/hit-tested actions at CSS 320×568/root32; proof y−2012→194, hidden-answer reveal and exact focus return. [Exact archive](NEXT_SESSION_HISTORY_through-1138.md).
+Main 224954e3f5ad80df0694690a17e4d9394438c23b; 2,232 per zone, 417 paths; five source actions fully visible and hit-tested. [Exact archive](NEXT_SESSION_HISTORY_through-1138.md).
 
 ## Verified 1146 (PR297)
 Main 353df16a840f5bcaed8b037f5ef8632f9ebd0640; 2,258/2,258 dual CI/local NY, 424 exact paths. Five partial-name QA scenes 320×568/root32, seven choices center hit, zero issues; exact Weller and Black Magic Back focus. [Exact archive](NEXT_SESSION_HISTORY_through-1146.md).
+
+## Candidate 1154 — choice-scope geometry and description coverage; six public comparison/pairing/ambiguity QA scenes.
 
 ## Candidate 1153 — retain visible choice scope when it fits; exact choice focus remains, with accessible scope description. 1146 proof heading y−185…−11 at 320×568/root32.
 
