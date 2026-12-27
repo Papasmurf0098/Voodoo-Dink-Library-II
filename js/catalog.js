@@ -87,13 +87,45 @@ const DAILY_DRINK_QUERY_GROUPS=Object.freeze({
   'brunch drink special':'brunch','brunch drink specials':'brunch','brunch daily drink special':'brunch',
   'monthly whiskey flight':'flights','monthly whiskey flights':'flights','whiskey flight special':'flights',
   'high noon bucket':'bucket','high noon buckets':'bucket','brunch high noon bucket':'bucket',
+  'happy hour':'happy-hour','happy hour menu':'happy-hour','happy hour prices':'happy-hour','happy hour drinks':'happy-hour','happy hour beverage prices':'happy-hour',
 });
+// Reuse the existing audited Happy Hour chart; no new evidence date or
+// exact wine, draft, spirit expression or cocktail membership is inferred.
+const happyHourBeverageScope=Object.freeze({
+  'Featured spirits (mixers listed)':'Old Forester, Svedka Vodka, Planteray Rum and Corazon Tequila named; mixers listed; exact expressions and strength not specified.',
+  'Named Happy Hour cocktails':'Named regular Happy Hour cocktail group, not all cocktails.',
+  'Named Happy Hour Old Fashioneds':'Separate named Old Fashioned group, not every Old Fashioned.',
+  'Draft beers':'Draft category, not bottled or canned beer.',
+  'House wines':'House wine category; exact wines not specified in the group wording.',
+  'Bourbon and whiskey group':'Group discount; confirm bottle eligibility.'
+});
+const HAPPY_HOUR_BEVERAGE_ROWS=Object.freeze(HAPPY_HOUR_RATE_REFERENCE.rows.filter(([label])=>Object.hasOwn(happyHourBeverageScope,label)).map(([label,rate])=>Object.freeze({
+  label,rate,scope:happyHourBeverageScope[label],checkedAt:HAPPY_HOUR_RATE_REFERENCE.checkedAt,
+  sourceUrl:HAPPY_HOUR_RATE_REFERENCE.sourceUrl,window:HAPPY_HOUR_RATE_REFERENCE.window
+})));
+// Only programs with an exact existing drink-section roster get a related
+// browse action. Group price wording alone never invents eligibility.
+export function relatedDrinkProgramSection(query){
+  const text=normalizeText(query),group=Object.hasOwn(DAILY_DRINK_QUERY_GROUPS,text)?DAILY_DRINK_QUERY_GROUPS[text]:'';
+  return group==='happy-hour'?'happy-hour':group==='monday'?'bourbon-bash-monday':'';
+}
+export const DRINK_PROGRAM_STUDY_SCOPES=Object.freeze(['all','monday','tuesday','brunch','flights','bucket','happy-hour']);
+export function drinkProgramStudyScope(query){
+  const text=normalizeText(query);
+  return Object.hasOwn(DAILY_DRINK_QUERY_GROUPS,text)?DAILY_DRINK_QUERY_GROUPS[text]:'';
+}
+export function getDrinkProgramStudyCards(query){
+  const group=drinkProgramStudyScope(query);
+  return group?getDailyDrinkSpecialRows(query).map(row=>({
+    id:'group-price:'+group+':'+normalizeText(row.label).replace(/ /g,'-'),name:row.label,groupRate:row
+  })):[];
+}
 export function getDailyDrinkSpecialRows(query){
   const text=normalizeText(query),group=Object.hasOwn(DAILY_DRINK_QUERY_GROUPS,text)?DAILY_DRINK_QUERY_GROUPS[text]:'';
   const r=DAILY_DRINK_GROUP_RATES,monday=[r.bourbons,r.oldFashioneds,r.blackMagic];
   return group==='all'?[...monday,r.hurricanes,r.brunch,r.flights]:
     group==='monday'?monday:group==='tuesday'?[r.hurricanes]:group==='brunch'?[r.brunch]:
-    group==='flights'?[r.flights]:group==='bucket'?[BRUNCH_BUCKET_REFERENCE]:[];
+    group==='flights'?[r.flights]:group==='bucket'?[BRUNCH_BUCKET_REFERENCE]:group==='happy-hour'?[...HAPPY_HOUR_BEVERAGE_ROWS]:[];
 }
 const FEATURED_GROUP_RATE=Object.freeze({
   label:'Featured spirits',rate:HAPPY_HOUR_RATE_REFERENCE.rows[0][1],
@@ -106,6 +138,17 @@ export const BEVERAGE_SERVICE_WINDOWS=Object.freeze({...COCKTAIL_SERVICE_WINDOWS
   'monday-wines':'Monday wine special: 50% off selected bottles every Monday; only the explicitly marked bottles in the retrieved wine list.',
   'bourbon-bash-monday':'Bourbon Bash Mondays: dine-in listing. Black Magic Lemonade is the exact named cocktail; all bourbons and Voodoo Old Fashioneds are group wording, not exact bottle or expression confirmation.',
 });
+const EXACT_MENU_SECTION_QUERIES=Object.freeze({
+  'happy hour cocktails':'happy-hour','happy hour drink specials':'happy-hour',
+  'after dinner drinks':'after-dinner','after dinner cocktails':'after-dinner',
+  'brunch cocktails':'brunch','brunch cocktails and bubbles':'brunch',
+  'monday wine special':'monday-wines','monday wines':'monday-wines',
+  'frozen cocktails':'frozen','spirit forward cocktails':'spirit-forward','spirit forward menu':'spirit-forward',
+});
+export function exactMenuSectionQuery(query){
+  const key=normalizeText(query);
+  return Object.hasOwn(EXACT_MENU_SECTION_QUERIES,key)?EXACT_MENU_SECTION_QUERIES[key]:'';
+}
 export const beverageMenuSectionFamily=key=>key==='monday-wines'?'Wine':key==='bourbon-bash-monday'||Object.hasOwn(COCKTAIL_MENU_SECTIONS,key)?'Cocktail':'';
 export const beverageMenuSectionServiceCheckedAt=key=>key==='monday-wines'?WINE_SPECIAL_CHECKED_AT:key==='bourbon-bash-monday'?DAILY_BEVERAGE_SPECIAL_CHECKED_AT:COCKTAIL_SERVICE_WINDOWS_CHECKED_AT;
 export const beverageMenuSectionCheckedAt=key=>key==='monday-wines'?WINE_SPECIAL_CHECKED_AT:key==='bourbon-bash-monday'?DAILY_BEVERAGE_SPECIAL_CHECKED_AT:COCKTAIL_MENU_SECTIONS_CHECKED_AT;
