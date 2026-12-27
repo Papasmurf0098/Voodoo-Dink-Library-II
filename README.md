@@ -4,11 +4,11 @@
 
 ## Current release
 
-Verified revision 1107: [PR290](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/290), 2,110 tests per zone, 386 exact paths. Chrome verified named primary/independent/original/dish practice reload and exact ingredient rapid reload recovery. No physical-device/disconnect test.
+Verified revision 1112: [PR291](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/291), 2,137 tests per zone, 393 exact paths. Chrome verified named price/ABV/proof source inspection, reload and return; 33 dated whiskey qualifiers. No physical-device/disconnect test.
 
 ## Quick guide
 
-- **Search:** names, prices, flavors, proof and exact questions (“How much does Gumbo Ya Ya cost?”, “Which cocktails contain lemon and orgeat?”). Small results preview names; zero two-group results offer separate counted groups and Back. Exact quoted words, separate primary/independent tasting and training. Jump to example topics; explicitly clear/restore one or two conflicting public filters. No allergen clearance.
+- **Search:** names, prices, flavors, proof and exact questions (“How much does Gumbo Ya Ya cost?”, “Which cocktails contain lemon and orgeat?”). Small results preview names; zero two-group results offer separate counted groups and Back. Exact quoted words, separate primary/independent tasting and training. Jump to example topics; explicitly clear/restore one or two conflicting public filters. No allergen clearance. “Is Eagle Rare 10 Year limited?” gives dated menu evidence, not stock.
 - **Refine:** family/category, dish, flavor, strength evidence, menu status/section, corpus (all, recorded ingredients, training, primary/independent tasting). Seven dated program/weekday shortcuts accept exact spoken cost questions; no eligibility/service proof. Regular prices keep units, promotions separate; named multiple-placement questions show uniquely shared placement amounts without an overall ranking.
 - **Profiles:** documented palate/expectation, pairings, strength/caveats; full stages/sources. Direct original-field comparison (ingredients, build/batch, ice/method or glass/garnish), direct price and reciprocal recorded/original ingredient jumps (next to a unique exact source match); modal source jumps protect fixed toolbar; original disclosure and individual field focus checkpoint before rapid reload. Saved label-check: blank checklist, not stock/proof.
 - **Food:** recorded components, service, regular rates/portions and dated specials. Named component examples lead with wording-only scope, distinguish notes/originals, highlight exact source lines and land on named dish wording; no absence/allergen inference. Kids/sides/ordering/allergen guides: sources only. One/two dishes offer shared/separate pairings and reasons. “Which beers under $8 pair with Frenchmen Fried Oysters?” keeps exact regular placements; clear/restore budget explicitly. Tiny results preview exact names/rates.
@@ -137,3 +137,5 @@ Future archives: run `python scripts/archive-verified-docs.py SOURCE_REV TARGET_
 **1102**: [Guide](README_HISTORY_through-1102.md) · [Handoff](NEXT_SESSION_HISTORY_through-1102.md) · [Backlog](BACKLOG_HISTORY_through-1102.md) · [Metrics](METRICS_HISTORY_through-1102.md) · [Notes](RELEASE_NOTES_HISTORY_through-1102.md) · [Manifest](audits/docs-archive-through-1102.json).
 
 **1107**: [Guide](README_HISTORY_through-1107.md) · [Handoff](NEXT_SESSION_HISTORY_through-1107.md) · [Backlog](BACKLOG_HISTORY_through-1107.md) · [Metrics](METRICS_HISTORY_through-1107.md) · [Notes](RELEASE_NOTES_HISTORY_through-1107.md). [Manifest](audits/docs-archive-through-1107.json).
+
+**1112**: [Guide](README_HISTORY_through-1112.md) · [Handoff](NEXT_SESSION_HISTORY_through-1112.md) · [Backlog](BACKLOG_HISTORY_through-1112.md) · [Metrics](METRICS_HISTORY_through-1112.md) · [Notes](RELEASE_NOTES_HISTORY_through-1112.md). [Manifest](audits/docs-archive-through-1112.json).

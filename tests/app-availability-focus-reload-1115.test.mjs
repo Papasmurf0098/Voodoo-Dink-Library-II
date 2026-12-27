@@ -1,0 +1,13 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {mount,until} from './app-fixture.mjs';
+test('same-tab named availability inspection restores exact source focus after immediate reload and Back',async()=>{
+ const requested='?q='+encodeURIComponent('Is Eagle Rare 10 Year limited?');const u=await mount(requested);const q=u.win.location.search;let route,initialHistory,initialBackEntry;
+ try{u.click('#drinkQuestionJump');await until(()=>u.win.document.activeElement.id==='profileMenuAvailability');route=u.win.location.search;initialHistory=structuredClone(u.win.history.state);u.win.history.back();await until(()=>!u.$('#profileLayer').classList.contains('is-open'));initialBackEntry={route:q,state:structuredClone(u.win.history.state)};}finally{u.close();}
+ const v=await mount(route,{initialHistory,initialBackEntry});try{await until(()=>v.win.document.activeElement.id==='profileMenuAvailability');assert.match(v.$('#profileMenuAvailability').textContent,/limited availability.*2026-12-27/is);v.click('.profile-back');await until(()=>v.win.document.activeElement.id==='drinkQuestionJump');assert.equal(v.win.location.search,q);}finally{v.close();}
+ const w=await mount(route.replace(/q=[^&]+/,'q=Monkey+Shoulder'),{initialHistory,initialBackEntry});try{assert.notEqual(w.win.document.activeElement.id,'profileMenuAvailability');}finally{w.close();}
+});
+test('source-link focus restores only the exact source, and later intentional focus overrides it',async()=>{
+ const requested='?q='+encodeURIComponent('Is Monkey Shoulder available?');const u=await mount(requested);const q=u.win.location.search;let route,initialHistory,initialBackEntry,cleared;
+ try{u.click('#drinkQuestionJump');await until(()=>u.win.document.activeElement.id==='profileMenuAvailability');u.$('#profileMenuAvailability a').focus();route=u.win.location.search;initialHistory=structuredClone(u.win.history.state);u.$('.profile-back').focus();cleared=structuredClone(u.win.history.state);u.win.history.back();await until(()=>!u.$('#profileLayer').classList.contains('is-open'));initialBackEntry={route:q,state:structuredClone(u.win.history.state)};}finally{u.close();}
+ const v=await mount(route,{initialHistory,initialBackEntry});try{await until(()=>v.win.document.activeElement===v.$('#profileMenuAvailability a'));assert.equal(v.win.document.activeElement.getAttribute('href'),'https://voodoobayou.com/menu/');}finally{v.close();}
+ const w=await mount(route,{initialHistory:cleared,initialBackEntry});try{await until(()=>w.win.document.activeElement===w.$('.profile-back'));}finally{w.close();}
+});

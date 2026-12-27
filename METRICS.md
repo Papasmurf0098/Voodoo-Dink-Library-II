@@ -18,6 +18,9 @@ Earlier: [916 snapshot](METRICS_HISTORY_through-916.md).
 | Verified1097 | 2,083 tests per zone,374 paths. Chrome320×568/root32 independent preview1033.7→928.4px (263px wide), exact sample date/notes and full source links retained. |
 | Verified1102 | 2,096 tests per zone,380 byte-matched public paths (one transient HTTP 503 retried). Chrome sample scope and ingredient marks verified; nested immediate reload issue identified for 1105. |
 | Verified1107 | 2,110 tests per zone,386 exact public paths. Actual Chrome four named practice inspection/reload/Back workflows; rapid nested original retains exact field/mark. |
+| Candidate 1114/1115 | 25/8/33 roster; note/link reload focus (synthetic). |
+| Candidate 1113 | Five synthetic cases: 0 profile opens, 1 tap to source, Back restores focus. |
+| Verified1112 | 2,137 tests per zone; 393 exact paths, one transient 503 retried. Chrome exact named price/ABV/proof source inspection, reload, return; 25 limited and eight supplies-last markers. |
 | Physical device | Desktop CSS viewport and text simulation only; physical iPhone/VoiceOver/install-disconnect unverified. |
 
 Exact 981–1005 layout, word-match and benchmark details are retained in [1018 metrics archive](METRICS_HISTORY_through-1018.md). Earlier measurements: [992 archive](METRICS_HISTORY_through-992.md). [976 snapshot](METRICS_HISTORY_through-976.md).
@@ -115,3 +118,5 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 [Verified 1102 archive](METRICS_HISTORY_through-1102.md).
 
 [Verified 1107 archive](METRICS_HISTORY_through-1107.md).
+
+[Verified 1112 archive](METRICS_HISTORY_through-1112.md).
