@@ -220,3 +220,7 @@ Exact currency ($19.99), under and at-most in existing dish lookup; source-guard
 ## Candidate 861 — regular drink price search
 
 Existing main All text search accepts same explicit currency query as dish lookup. Exact regular cocktail sections, standard brunch placements (not Daily Specials), named beer/RTD/nonalcoholic/flight prices, printed units. Prospective menu sections match actual price placements, ordinary queries unchanged; source guard on stale listing, special rates and unknown prices excluded. Cards, table and dish options reuse scoped price cues; normal query clears same ID. Price study and optional scan hidden on price-answer query, source link/check context shared. RED3→GREEN3 UTC, broad suite in both zones running, worker a84fa71d6a07d18690741a26/44. Parent860 remote8185bf583d5b98db385d372b5f9a85e95ad5253c tree9c71d0b8a70db6841f98b6fed0893389d100f602, broad333/333 both.
+
+## Candidate 862 — regular price comparison candidates
+
+Same currency/threshold parser in existing comparison search. Exact published regular menu placement and unit shown before open, promotions excluded; library scope preserves exact menu section, ordinary name clears price cue without losing comparison; numeric source scope not applied to price queries. RED3→GREEN3 after corrected source fixture (exact Brunch origin). Parent861 remote22b22edb73093b14d7334292372eca29405c95fe tree970a580a3f9955cad0ceca0a30e3207bb1142e26. Broad both zones running; worker9ea7edd0e61cc2a50ee7231b/44, no actual venue prices or source changes.

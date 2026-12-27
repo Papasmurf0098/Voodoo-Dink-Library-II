@@ -1697,11 +1697,13 @@ export function sortCatalog(entries, sort, query = "", {trainingOnly = false,tas
 // Comparison is an identity lookup, not the broad library's sensory or
 // pairing search. Keep old name/alias/ID matches and allow documented
 // identity fields to work together; exact name and alias win.
-export function searchComparison(entries,originId,query) {
+export function searchComparison(entries,originId,query,{priceSection=''}={}) {
   const normalized=normalizeText(query);
   if (!normalized) return [];
   const exactStrength=parseReferenceStrengthQuery(query);
   if(exactStrength)return entries.filter(entry=>entry.id!==originId&&referenceStrengthMatches(entry.strength,exactStrength)).sort((a,b)=>a.name.localeCompare(b.name));
+  const priceQuery=parseRegularDishPriceQuery(query);
+  if(priceQuery)return entries.filter(entry=>entry.id!==originId&&matchingRegularDrinkPriceRates(entry,priceQuery,priceSection).length).sort((a,b)=>a.name.localeCompare(b.name));
   const terms=normalized.split(/\s+/);
   const allTerms=value=>terms.every(term=>value.includes(term));
   return entries.filter(entry=>entry.id!==originId).map(entry=>{
