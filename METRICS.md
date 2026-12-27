@@ -64,3 +64,7 @@ Archive 987: [Through 987](METRICS_HISTORY_through-987.md). [Manifest](audits/do
 Archive 992: [Through 992](METRICS_HISTORY_through-992.md). [Manifest](audits/docs-archive-through-992.json).
 
 - Candidate 1005 synthetic 240 render simulations ×4 prospect reads: 960→240 full membership scans, equal total memberships. 58.42→11.98ms single Node run; not measured app latency.
+
+- Verified999 actual desktop CSS320×568/root32: exact ingredient questions recorded orgeat2/training orgeat2; blood both exact1, ordinary catalog prefix3 with unrelated Bloody Mary words. Four question & four result views zero issues/short targets, buttons262px recorded/297px training. Controlling cache verified core19/19 and food, PDFs0/25 optional. Not actual disconnect, app latency, or physical-device verification.
+
+Archive 999: [Through 999](METRICS_HISTORY_through-999.md). [Manifest](audits/docs-archive-through-999.json).

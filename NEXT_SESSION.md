@@ -1,27 +1,33 @@
 # Voodoo Drink Library II · verified recovery handoff
 
-## Resume immediately — verified revision 992 (exact archives through 813, 899, 916, 929, 939, 947, 954, 959, 965, 971, 976, 981, 987 and 992)
+## Resume immediately — verified revision 999 (exact archives through 813, 899, 916, 929, 939, 947, 954, 959, 965, 971, 976, 981, 987, 992 and 999)
 
-899 `5bd319828fd53d46ef3260225dbf658bd9587586` [manifest](audits/docs-archive-through-899.json).
-916 `a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0` [manifest](audits/docs-archive-through-916.json).
-929 `6e756cbd97764b0c09c44cf71f44eeaba70b6e84` [manifest](audits/docs-archive-through-929.json).
-939 `c23a198a8538e90dc7d5a25437f79b6c1ac436cc` [manifest](audits/docs-archive-through-939.json).
-947 `4145fdf6de21cb8a5678d8e24342bd16dd49d999` [manifest](audits/docs-archive-through-947.json).
-954 `da7d5a062bb84d61919970f8802afa27d7961ab9` [manifest](audits/docs-archive-through-954.json).
-959 `50a4e79e2ad8151655147f780edb374763847d16` [manifest](audits/docs-archive-through-959.json).
-965 `5c2d9a763e3854dffb98490326733d0e3c1da13a` [manifest](audits/docs-archive-through-965.json).
-971 `49c5f4f0cb2bf4772f54ee4175e311525e2b2fae` [manifest](audits/docs-archive-through-971.json).
-976 `ba5d769799f95dc68a65436a6d07cdca6cbbe5f1` [manifest](audits/docs-archive-through-976.json).
-981 `99e46e88dc069b9dd6053dd585ff02afc14282fc` [manifest](audits/docs-archive-through-981.json).
-987 `0eebf927132f95bb57e85b12d65847bffcbaa191` [manifest](audits/docs-archive-through-987.json).
+899 `5bd319828fd53d46ef3260225dbf658bd9587586`
+916 `a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0`
+929 `6e756cbd97764b0c09c44cf71f44eeaba70b6e84`
+939 `c23a198a8538e90dc7d5a25437f79b6c1ac436cc`
+947 `4145fdf6de21cb8a5678d8e24342bd16dd49d999`
+954 `da7d5a062bb84d61919970f8802afa27d7961ab9`
+959 `50a4e79e2ad8151655147f780edb374763847d16`
+965 `5c2d9a763e3854dffb98490326733d0e3c1da13a`
+971 `49c5f4f0cb2bf4772f54ee4175e311525e2b2fae`
+976 `ba5d769799f95dc68a65436a6d07cdca6cbbe5f1`
+981 `99e46e88dc069b9dd6053dd585ff02afc14282fc`
+987 `0eebf927132f95bb57e85b12d65847bffcbaa191`
 
-992 `dcc0aac58a239a8df983ef25b41fcfd9af68d910` [manifest](audits/docs-archive-through-992.json).
+992 `dcc0aac58a239a8df983ef25b41fcfd9af68d910`
 
-Verified live 992: [PR #269](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/269); exact main tree a6ad3e8db7ad60e72c8ab3c69e819d52f3271c48, parent 987. [CI52090736373](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52090736373) NY22 161068676749 and UTC24 161068676481 each 1,822/1,822, zero fail/cancel/skip/todo; 44 asset hashes. [Pages52092618153](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52092618153) all three jobs succeeded; broader public verification 266/266 exact paths (includes root docs, audits, runtime, browser fixture). Chrome exact992 at CSS320×568/root32: Bourbon+Ribeye 7 reviewed, White wine Oysters+Gumbo 1 shared Santa Margherita, exact Back restores question/All. Six answer views no measured issues/short targets; exact references label correctly and empty deck omitted. Mimosa419→332 px; Gumbo540→472; Black Magic ingredients540→402; Blanche620→472; Meiomi palate298→227; Black Magic expected palate379→297. Typeface size26px unchanged; button width263 vs247, line height35.1 vs40.3. All qualifications preserved. Physical iPhone/VoiceOver unverified. User informed 10:10 UTC.
+999 `480eaa9ca1d3ce8de7f4518fb07451639a290633`
 
-Earlier verification: [992 archive](NEXT_SESSION_HISTORY_through-992.md), [987 archive](NEXT_SESSION_HISTORY_through-987.md), [981 archive](NEXT_SESSION_HISTORY_through-981.md).
+Verified live 999: [PR270](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/270) exact main tree639f9e695ae8db9e21538a34d7b285df0d223779, parent992. [CI52093073895](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52093073895), NY22 job161076169202 UTC24 job161076168957 each1,841/1,841, zero fail/cancel/skip/todo,44 release hashes, exact tested merge4c66d44cb2d37861f0a5e498ffc083a584987f55. [Pages52094749765](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52094749765) all3 success build161081592292 deploy161081790577 report161081790659, 272/272 exact relevant public files. Public Chrome normal 992→999 cache update, CSS320×568 root32: recorded orgeat2, original training Ingredients orgeat2, exact blood1 Voodoo Child in both, exact in-app return all four, quote removal ordinary cocktail blood3 with two Bloody Mary word-prefix matches, return invalidated. Four questions and four result layouts/no measured issues/undersized targets; recorded question heights262px, original training297px. Actual offline check revision999 build35f3192d: core19/19, food menu verified, optional PDFs0/25 cached; controlling cache check only, physical/iPhone disconnected behavior unverified. User report10:29 UTC.
+
+Earlier verification: [999 recovery archive](NEXT_SESSION_HISTORY_through-999.md), [992 archive](NEXT_SESSION_HISTORY_through-992.md), [987 archive](NEXT_SESSION_HISTORY_through-987.md).
 
 ## Resume the current batch
+
+## Candidate 1006 — exact archive of verified 999.
+
+Five exact published files, 49938 bytes; durable script reproduced immutable hashes and manifest. All candidate headings/archive links retained; README current release corrected from965→999 and guide condensed (full exact archive retained); active ~46.7k, unchanged <50k guard.40/40 both zones.
 
 ## Candidate 1005 — bounded exact source-question prospect count cache.
 
@@ -47,33 +53,17 @@ Canonical prior query, words, family/category/stage and all filters checked; Bac
 
 "Which bourbons have vanilla on the palate?" → 31 recorded word matches; explicit Whiskey/Bourbon/Palate only; exact primary quotation, existing scope preserved, ingredient-based expectation shown. Whiskey palate pine 3 prefix→2 exact (removes pineapple-only Kavalan), ordinary unquoted unchanged. RED3→GREEN4;83/83 each zone. Browser Back verified; in-app exact return next.
 
-## Candidate 999 — archive verified 992 and durable archive tooling.
+## Published candidates 993–999 (archived)
 
-Five exact published files, 49,616 bytes; immutable hashes/manifest, reusable archive and public-byte scripts check source/target revision. Preserve all links/headings and unchanged <50k size guard.
+- Candidate 999 — archive verified 992 and durable archive tooling.
+- Candidate 998 — exact ingredient words in explicit questions.
+- Candidate 997 — compact counted service answers.
+- Candidate 996 — explicit original-build ingredient questions.
+- Candidate 995 — in-app exact return for ingredient question detour.
+- Candidate 994 — positive ingredient-word questions reuse existing recipe references.
+- Candidate 993 — restrict navigation to valid visible controls.
 
-## Candidate 998 — exact ingredient words in explicit questions.
-
-Actual catalog fixture blood→3 prefix profiles included two Bloody Mary records; exact→1 Voodoo Child. Original Ingredients blood→2 prefix, exact→1. Quoted query selects exact tokens/lines, ordinary unquoted search unchanged, no allergy claims; source scope explains remove quotes. RED1→GREEN3;81/81 both zones. Broader 997 service/navigation suite 195/195 NY.
-
-## Candidate 997 — compact counted service answers.
-
-Apply existing 44px wrap-safe direct layout and emphasize the full count phrase (not arbitrary digits) for pairing and both ingredient corpora; preserves all text and one native action, blocked answers unaccented. RED1→GREEN2;19/19 both zones.
-
-## Candidate 996 — explicit original-build ingredient questions.
-
-Separate training Ingredients-only field, not catalog ingredients or other build fields; scoped counts and exact return; examples for both corpora. RED2→GREEN2;25/25 both zones including prior question/recovery suites.
-
-## Candidate 995 — in-app exact return for ingredient question detour.
-
-History marker validates canonical prior question, words, family and all existing filters; inactive pending food, valid marker retained, tampered marker discarded. Back restores prior context/focus, edited query invalidates; direct URL has no Return. RED2→GREEN3;15/15 both zones.
-
-## Candidate 994 — positive ingredient-word questions reuse existing recipe references.
-
-"What drinks use orgeat?" or cocktail-specific question offers exact prospective word-match count, explicit family and corpus selection, unchanged filters, no allergy/absence claims. Unknown/negated/ambiguous requests hidden, incompatible family disabled. Browser Back verified; in-app return next. RED3→GREEN4; 14/14 both zones.
-
-## Candidate 993 — restrict navigation to valid visible controls.
-
-Synthetic regression: unrelated scope metadata left Saved, and an unavailable category changed Whiskey route. Constrain native selectors, membership and visible scope; preserve child-label activation. RED2→GREEN3; 10/10 both zones with prior label/pairing regressions.
+[999 recovery archive](NEXT_SESSION_HISTORY_through-999.md).
 
 ## Published candidates 988–992 (archived)
 
@@ -260,3 +250,5 @@ Archive 981: [Through 981](NEXT_SESSION_HISTORY_through-981.md). [Manifest](audi
 Archive 987: [Through 987](NEXT_SESSION_HISTORY_through-987.md). [Manifest](audits/docs-archive-through-987.json).
 
 Archive 992: [Through 992](NEXT_SESSION_HISTORY_through-992.md). [Manifest](audits/docs-archive-through-992.json).
+
+Archive 999: [Through 999](NEXT_SESSION_HISTORY_through-999.md). [Manifest](audits/docs-archive-through-999.json).
