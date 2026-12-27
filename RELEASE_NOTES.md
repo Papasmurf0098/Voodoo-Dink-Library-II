@@ -42,6 +42,10 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1112:** 2,137 tests per zone; 393 exact public paths. Named price, ABV and proof practice, 33 dated whiskey qualifiers, and source/reload/return verified. [PR291](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/291) · [Exact archive](RELEASE_NOTES_HISTORY_through-1112.md).
 
+**Verified 1117:** 2,153 tests per zone,399 exact public paths; dated availability lookup, roster counts, corrected comparison order and source recovery verified. [PR292](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/292) · [Exact archive](RELEASE_NOTES_HISTORY_through-1117.md).
+
+**Candidate 1124:** Prepare exact independent tasting, original field and sourced numeric practice from comparison.
+
 **Candidate 1123:** Prepare eligible primary study from comparison; exact return.
 
 **Candidate 1122:** Fixed responsive QA scenarios and CI corrections.
@@ -54,15 +58,7 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Candidate 1118:** After explicit filter recovery, eligible named Study focuses practice without revealing answers.
 
-**Candidate 1117:** Unassigned exact limited-availability question states evidence gap, not stock.
-
-**Candidate 1116:** Material menu qualifier and link appear sooner.
-
-**Candidate 1115:** Restore named availability source focus.
-
-**Candidate 1114:** Browse 25 limited and eight supplies-last rows.
-
-**Candidate 1113:** Exact named availability shows dated evidence; source and Back. No stock inference.
+**1113–1117:** [Exact archived candidate notes](RELEASE_NOTES_HISTORY_through-1117.md).
 
 **1108–1112:** [Exact archived candidate notes](RELEASE_NOTES_HISTORY_through-1112.md).
 

@@ -9,9 +9,9 @@ test('manual/generic exact comparison prepares two-card palate recall, preserves
   u.click(start);await until(()=>u.$('#studyQuestion'));assert.equal(u.$('#studyAnswer'),null);assert.equal(u.$(back).hidden,true);u.click('[data-action="study-reveal"]');assert.ok(u.$('#studyAnswer'));u.click('[data-action="study-exit"]');await until(()=>!u.$(back).hidden);assert.match(u.$(start).textContent,/Resume named pair/i);u.click(back);await until(()=>u.win.location.href===origin&&u.$('#profileLayer').classList.contains('is-open'));await until(()=>u.win.document.activeElement===u.$(prepare));assert.equal(u.$('#compareOutput').dataset.compareId,'monkey-shoulder');
  }finally{u.close();}
 });
-test('explicit primary source stage prepares that exact recall, while other source comparisons and ineligible choices omit the action',async()=>{
+test('explicit primary source stage prepares that exact recall, while unsupported source comparisons and ineligible choices omit the action',async()=>{
  const u=await mount(route('Compare finish of Monkey Shoulder and The Glenlivet 12 Year'));try{u.click('#drinkQuestionJump');await until(()=>u.$(prepare));assert.match(u.$(prepare).textContent,/Prepare finish study/);u.click(prepare);assert.match(u.$(start).textContent,/Study named pair · finish/);assert.match(u.$('#searchInput').value,/Study finish/);}finally{u.close();}
- const v=await mount(route('Compare independent finish of Monkey Shoulder and The Glenlivet 12 Year'));try{v.click('#drinkQuestionJump');await until(()=>v.$('#compareOutput h3'));assert.equal(v.$(prepare),null);}finally{v.close();}
+ const v=await mount(route('Compare recorded ingredients for The Big Lebowski and Turbo Lover Espresso Martini'));try{v.click('#drinkQuestionJump');await until(()=>v.$('#compareOutput h3'));assert.equal(v.$(prepare),null);}finally{v.close();}
  for(const r of ['?scope=favorites&drink=monkey-shoulder&compare=eagle-rare-10-year','?family=Wine&drink=monkey-shoulder&compare=eagle-rare-10-year','?drink=monkey-shoulder&compare=plymouth-gin']){
   const x=await mount(r);try{await until(()=>x.$('#compareOutput h3'));assert.equal(x.$(prepare),null,r);}finally{x.close();}
  }

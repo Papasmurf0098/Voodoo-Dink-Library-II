@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1123;
+const APP_REVISION = 1124;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -3614,9 +3614,10 @@ function namedIndependentStudyPair(){
 function referencePracticeSelected(){return additionalTastingSelected()||Boolean(namedIndependentStudyPair());}
 function referencePracticeStage(){return namedIndependentStudyPair()?.stage||state.tastingStage;}
 function referencePracticeCheckpointStage(){const named=namedIndependentStudyPair();return named?'Named '+named.stage:state.tastingStage;}
+function independentStudyEligible(entry,stage){return Boolean(getIndependentTastingReference(entry)&&(stage===ADDITIONAL_TASTING_SCOPE||tastingMatchLines(entry,'',stage).length));}
 function referenceStudyPool(results=null){
   const named=namedIndependentStudyPair();
-  if(named){const eligible=named.entries.filter(entry=>getIndependentTastingReference(entry)&&(named.stage===ADDITIONAL_TASTING_SCOPE||tastingMatchLines(entry,'',named.stage).length));return eligible.length===2?eligible:[];}
+  if(named){const eligible=named.entries.filter(entry=>independentStudyEligible(entry,named.stage));return eligible.length===2?eligible:[];}
   return additionalTastingSelected()?resolveStudyRoster(null,results,getFiltered).filter(getIndependentTastingReference):[];
 }
 function primaryStudyEligible(entry,stage=primaryStudyStage()){
@@ -3628,18 +3629,31 @@ function studyPool(results = null) {
   const eligible=resolveStudyRoster(named?.entries,results,getFiltered).filter(entry=>primaryStudyEligible(entry));
   return named&&eligible.length!==2?[]:eligible;
 }
-// One exact current comparison can prepare its primary recall without
-// mutating scope or opening a round. Generic comparison defaults to palate;
-// explicitly different evidence types retain their own workflows.
+// Prepare precisely the comparison's supported source, without mutating
+// scope or opening practice. A generic comparison defaults to palate.
 function comparisonStudyProspect(left,right,scope=state){
   if(!left||!right||left.id===right.id||scope.scope!=='all'||scope.pendingDish||scope.trainingOnly||scope.ingredientsOnly||scope.tastingOnly)return null;
   const prior=exactNamedDrinkComparison(scope.query),same=prior?.entry?.id===left.id&&prior?.second?.id===right.id;
   if(same&&prior.practice)return null; // The existing Library return already reaches that prepared round.
-  const stage=same&&prior.unit?primaryCompareStage(prior.unit):'Palate';
-  if(!stage||filterCatalog([left,right],{...scope,query:''}).length!==2||![left,right].every(entry=>primaryStudyEligible(entry,stage)))return null;
-  const query='Study '+stage.toLowerCase()+' of '+left.name+' and '+right.name;
-  const pair=exactNamedDrinkComparison(query);
-  return pair?.practice&&pair.entry.id===left.id&&pair.second.id===right.id&&primaryCompareStage(pair.unit)===stage?{query,stage,left:left.id,right:right.id}:null;
+  const unit=same&&prior.unit?prior.unit:'tasting-compare-palate',entries=[left,right];
+  if(filterCatalog(entries,{...scope,query:''}).length!==2)return null;
+  const stage=primaryCompareStage(unit),independent=independentCompareStage(unit),field=originalCompareField(unit);
+  let label='',prefix='',eligible=false,expected='';
+  if(stage){
+    label=stage.toLowerCase();prefix='Study '+label+' of ';eligible=entries.every(entry=>primaryStudyEligible(entry,stage));expected='tasting-compare-'+label;
+  }else if(independent){
+    label=independent===ADDITIONAL_TASTING_SCOPE?'independent tasting notes':independent==='Additional palate / texture'?'independent palate':independent.toLowerCase().replace('additional','independent');
+    prefix='Study '+label+' of ';eligible=entries.every(entry=>independentStudyEligible(entry,independent));expected=unit;
+  }else if(field){
+    label='original '+({ingredients:'ingredients',build:'build method',ice:'ice and method',presentation:'glass and garnish'}[field]);
+    prefix='Study '+label+' for ';eligible=entries.every(entry=>originalFieldStudyEligible(entry,field));expected=unit;
+  }else if(['abv-compare','proof-compare'].includes(unit)){
+    const numeric=unit==='abv-compare'?'abv':'proof',word=namedStrengthUnitLabel(numeric);
+    label='reference '+word;prefix='Study '+word+' of ';eligible=entries.every(entry=>explicitStrengthUnitEvidence(entry,numeric).length);expected=unit;
+  }
+  if(!eligible)return null;
+  const query=prefix+left.name+' and '+right.name,pair=exactNamedDrinkComparison(query);
+  return pair?.practice&&pair.entry.id===left.id&&pair.second.id===right.id&&pair.unit===expected?{query,label,left:left.id,right:right.id}:null;
 }
 function comparisonStudyReturnMatches(marker,targetRoute,{allowPending=false}={}){
   if(!marker||typeof marker.originRoute!=='string'||marker.originRoute.length>4000||marker.targetRoute!==targetRoute||state.selectedId||state.query!==marker.query)return null;
@@ -3801,9 +3815,10 @@ function namedOriginalFieldStudyPair(){
   return filterCatalog(entries,{...state,query:''}).length===2?{field,entries}:null;
 }
 function selectedBuildStudyField(){return state.trainingOnly&&Object.hasOwn(TRAINING_FIELDS,state.trainingField)?state.trainingField:namedOriginalFieldStudyPair()?.field||'';}
+function originalFieldStudyEligible(entry,field){return Boolean(getBuildSheet(entry)?.text?.[field]?.some(line=>typeof line==='string'&&line.trim()));}
 function buildFieldStudyPool(results=null){
   const named=namedOriginalFieldStudyPair(),field=selectedBuildStudyField();
-  const eligible=field?resolveStudyRoster(named?.entries,results,getFiltered).filter(entry=>getBuildSheet(entry)?.text?.[field]?.some(line=>typeof line==='string'&&line.trim())):[];
+  const eligible=field?resolveStudyRoster(named?.entries,results,getFiltered).filter(entry=>originalFieldStudyEligible(entry,field)):[];
   return named&&eligible.length!==2?[]:eligible;
 }
 function buildStudyPool(results = getFiltered()) {
@@ -7812,7 +7827,7 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen,confirmatio
   const directIndependent=tastingQuestion&&tastingQuestion.entry.id===left.id&&tastingQuestion.second.id===right.id?independentCompareStage(tastingQuestion.unit):'';
   const prepareStudy=!studyRound&&!searchTimer&&!searchComposing?comparisonStudyProspect(left,right):null;
   output.innerHTML = `<div class="compare-output-heading"><h3 id="compareHeading" tabindex="-1">Drink comparison</h3><div class="compare-output-actions"><button type="button" class="text-button" data-action="share-comparison">Share comparison</button><button class="text-button" data-action="compare-clear">Clear comparison</button></div></div>
-    ${prepareStudy?`<button type="button" class="text-button compare-study-prepare compare-pairing-jump" data-action="compare-study-prepare" data-query="${escapeAttribute(prepareStudy.query)}" data-right="${escapeAttribute(prepareStudy.right)}">Prepare ${escapeHtml(prepareStudy.stage.toLowerCase())} study (2)</button>`:''}
+    ${prepareStudy?`<button type="button" class="text-button compare-study-prepare compare-pairing-jump" data-action="compare-study-prepare" data-query="${escapeAttribute(prepareStudy.query)}" data-right="${escapeAttribute(prepareStudy.right)}">Prepare ${escapeHtml(prepareStudy.label)} study (2)</button>`:''}
     ${buildComparisonGapMarkup([left,right])}
     <button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-strength" aria-controls="compareStrengthReference">Jump to strength references ↓</button>
     <button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-pairings" aria-controls="comparePairingRow" hidden>Jump to food pairing suggestions ↓</button>
