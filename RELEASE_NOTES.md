@@ -35,3 +35,5 @@ Exact verified documentation through 916: [Through 916](RELEASE_NOTES_HISTORY_th
 - Candidate 927: equivalent program chooser action focuses the existing chart without duplicate navigation.
 
 - Candidate 928: exact section roster returns to the prior source chart or menu search within standalone app.
+
+- Candidate 929: exact Happy Hour and Bourbon Bash named rosters link their separate counted group-price chart; restore search retains the roster.

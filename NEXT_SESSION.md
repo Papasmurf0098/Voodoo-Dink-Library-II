@@ -17,6 +17,10 @@ Earlier exact verified 906 and 899 details are preserved in [916 recovery archiv
 
 ## Resume the current batch
 
+## Candidate 929 — direct named menu roster opens its exact separate program chart
+
+Only Happy Hour and Monday Bourbon Bash named sections offer a counted published group-rate shortcut; retains search filters and the exact selected section, restores original query via in-app return. No other section, private/narrow scope or already displayed chart inferred; existing program-origin return takes precedence. Active study/pending search guards. Return marker also validates exact section-to-program mapping and known food chart. RED3→GREEN3; related20/20, final guard12/12 each zone.
+
 ## Candidate 928 — return from exact named roster to source query in app
 
 Counted menu-section shortcut changes only global query and section. Same-tab marker validates canonical origin and destination, original filters. Exact roster shows Return to published program (or Restore previous menu search for ordinary exact section query). Returns focus to source chart or named action, preserving previous section and alias, including chooser → chart → roster → profile → return chain. Hidden on direct route, changed filters, pending words and active practice. RED3→GREEN3 plus chain; affected18/18 both zones.
