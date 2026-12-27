@@ -2,6 +2,7 @@
 
 | Metric | Verified result / measurement type |
 |---|---|
+| 888 candidate | Both selected dishes’ separate regular rates in one disclosure, no extra control or total; no unverified special price, independent source links and second-dish highlight. RED2→GREEN2; affected19/19 each zone. |
 | 887 candidate | Five exact standalone brunch prices, dedicated shortcut and compatible inclusive currency search; no new pairing IDs or included-price claims. RED2→GREEN2; affected14/14 each zone. |
 | 886 candidate | One-click Kids Menu and explicit kids query; 13 exact source-listed choices, no new pairing records; adult dish and history preserved. RED2 → GREEN2; affected20/20 each zone. |
 | 885 candidate | Restored original zero-source comparison regression using synthetic exact identity masking. PR251 NY 1542/1543, UTC cancelled; reproduced 3/4 → 4/4 each timezone. No production data change. |

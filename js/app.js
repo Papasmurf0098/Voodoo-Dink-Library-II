@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 887;
+const APP_REVISION = 888;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -4591,7 +4591,9 @@ function renderTableSecondMenuContext(primary,second){
   for(const rate of matched){const amount=rate.matchedParts.join(' / ');if(!groups.has(amount))groups.set(amount,[]);groups.get(amount).push(rate.service);}
   const labels=[...groups].map(([amount,services])=>services.join(' / ')+' '+amount);
   const title=labels.length?'Second dish · matched '+labels[0]+(labels.length>1?' + '+(labels.length-1)+' more':'')+' · full prices':'Second dish · regular menu prices';
-  const prices=regular?`<details class="table-second-regular-prices"><summary aria-label="${escapeAttribute(title+' · '+second.name)}">${escapeHtml(title)}</summary>${regular}<p class="table-pairing-note">Published regular menu rates only, not special or combination rates and not a calculated table total. Separate optional charges appear only if stated.</p></details>`:'';
+  const primaryRegular=regular&&primary?regularDishPricesMarkup(primary,{table:true}):'';
+  const primaryContext=regular?`<section id="tablePrimaryPriceContext" class="table-primary-price-context"><h4>Primary dish · ${escapeHtml(primary.name)}</h4>${primaryRegular||'<p class="table-pairing-note">Published regular price not verified; confirm current price separately.</p>'}</section>`:'';
+  const prices=regular?`<details class="table-second-regular-prices"><summary aria-label="${escapeAttribute(title+' · '+second.name)}">${escapeHtml(title)}</summary>${regular}${primaryContext}<p class="table-pairing-note">Published regular menu rates only, not special or combination rates and not a calculated table total. Separate optional charges appear only if stated.</p></details>`:'';
   const options=primary&&second?dishRegularOptionsMarkup(second,{table:true}):'';
   renderTableSecondMenuRegion('tableSecondRegularPrices',prices,primary,second,'regularPricesOpen');
   renderTableSecondMenuRegion('tableSecondRegularOptions',options,primary,second,'regularOptionsOpen');
