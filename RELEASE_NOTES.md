@@ -24,6 +24,8 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1066:** 2,011 tests per zone; 338 paths, exact original source landing and reciprocal recorded/original navigation verified. [PR282](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/282).
 
+**Candidate 1077:** Named two-drink pairing question compares the separate reviewed reasons for one exact dish without changing library filters.
+
 **Candidate 1076:** Exact verified1066 documentation archive and current recovery.
 
 **Candidate 1075:** Existing recorded-note return sits beside a unique highlighted original ingredient line, preserving source order.
