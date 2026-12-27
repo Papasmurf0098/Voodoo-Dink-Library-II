@@ -7,7 +7,7 @@ test('a global kids query with no matching drinks offers a direct reference with
  assert.match(ui.$(jump).textContent,/Kids Menu/);const url=ui.win.location.href;
  ui.click(jump);await until(()=>ui.$('#dishLookup').open&&ui.$('#dishKidsMenu').hidden===false);
  assert.equal(ui.$('#dishLookupInput').value,'kids mac');assert.equal(ui.$('#searchInput').value,'kids mac');assert.equal(ui.$('#dishSelect').value,'raw-oysters');assert.equal(ui.win.location.href,url);
- assert.match(ui.$('#dishKidsMenu').textContent,/Mac & Cheese/);assert.equal(ui.win.document.activeElement.id,'dishLookupInput');assert.equal(ui.$('#dishLookupResults').children.length,0);
+ assert.match(ui.$('#dishKidsMenu').textContent,/Mac & Cheese/);assert.equal(ui.win.document.activeElement.id,'dishKidsMenuTitle');assert.equal(ui.$('#dishLookupResults').children.length,0);
  }finally{ui.close();}
 });
 test('a standalone brunch named query opens the dated ordering reference, not an inferred drink pairing',async()=>{

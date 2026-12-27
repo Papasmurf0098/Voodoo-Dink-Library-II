@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 899;
+const APP_REVISION = 900;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -70,6 +70,7 @@ let selectedDishPriceContext = null;
 const exactDishNameIndexes=new WeakMap();
 const dishProgramNames=new Set(Object.values(DISH_PROGRAMS).flatMap(program=>[program.label,...program.notes]).map(normalizeText));
 let restoringDishLookupToggle=false;
+let openingOrderingDetour=false;
 let selectionDishCounts = new Map();
 let renderedDishLookupMarkup = null;
 let dishSpecialDescriptionsScope = "";
@@ -949,11 +950,11 @@ function bindEvents() {
   const lookup = document.querySelector('#dishLookup');
   const dishLookupInput = document.querySelector('#dishLookupInput');
   lookup.addEventListener('toggle',()=>{
-    const restoring=restoringDishLookupToggle;
-    restoringDishLookupToggle=false;
+    const restoring=restoringDishLookupToggle,orderingDetour=openingOrderingDetour;
+    restoringDishLookupToggle=false;openingOrderingDetour=false;
     if (lookup.open && !state.foodUnavailable) {
       if (searchTimer) renderLibrary(); else renderDishLookup();
-      if(!restoring)dishLookupInput.focus({preventScroll:true});
+      if(!restoring&&!orderingDetour)dishLookupInput.focus({preventScroll:true});
     }else if(!lookup.open){syncLocalDishPracticeFromLookup();}
     // Save before an actual browser reload. A history update attempted only
     // inside pagehide may be too late for the browser's next history snapshot.
@@ -1186,8 +1187,7 @@ function handleClick(event) {
     document.querySelector('#dishRegularOptionsOnly').checked=false;
     if(action==='dish-brunch-standalone')document.querySelector('#dishServiceSelect').value='Brunch';
     field.value=action==='dish-kids-menu'?'Kids Menu':action==='dish-allergen-guides'?'Allergen guides':'Brunch sides';field.dispatchEvent(new window.Event('input',{bubbles:true}));
-    const heading=document.querySelector(action==='dish-kids-menu'?'#dishKidsMenuTitle':action==='dish-allergen-guides'?'#dishAllergenGuidesTitle':'#dishBrunchStandaloneTitle');
-    if(!heading.closest('[hidden]')){heading.focus({preventScroll:true});heading.scrollIntoView?.({block:'nearest',behavior:'instant'});}else field.focus({preventScroll:true});
+    focusOrderingReference(action==='dish-kids-menu'?'kids':action==='dish-allergen-guides'?'allergen':'brunch');
     return;
   }
   if(action==='browse-menu-linked-dish'){
@@ -1206,8 +1206,8 @@ function handleClick(event) {
     if(!kind||kind!==actionTarget.dataset.reference||String(count)!==actionTarget.dataset.count||searchTimer||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||table.hidden||!table.open||actionTarget.hidden||!actionTarget.isConnected||actionTarget!==table.querySelector('[data-action="table-ordering-reference"]')||tablePairing?.primary!==state.dish||lookup.hidden)return;
     document.querySelector('#dishRegularOptionsOnly').checked=false;
     if(kind==='brunch')document.querySelector('#dishServiceSelect').value='Brunch';
-    field.value=tablePairing.query;dishLookupVisible=DISH_LOOKUP_STEP;lookup.open=true;renderDishLookup();updateDishLookupJump();
-    field.focus({preventScroll:true});field.scrollIntoView?.({block:'center',behavior:'instant'});checkpointCollectionPosition();return;
+    field.value=tablePairing.query;dishLookupVisible=DISH_LOOKUP_STEP;if(!lookup.open)openingOrderingDetour=true;lookup.open=true;renderDishLookup();updateDishLookupJump();
+    focusOrderingReference(kind);checkpointCollectionPosition();return;
   }
   if(action==='open-menu-ordering-reference'){
     const kind=orderingReferenceForGlobalQuery(),lookup=document.querySelector('#dishLookup'),field=document.querySelector('#dishLookupInput');
@@ -1216,8 +1216,8 @@ function handleClick(event) {
     if(!kind||kind!==actionTarget.dataset.reference||searchTimer||state.selectedId||studyRound||lookup.hidden||!actionTarget.isConnected||(!fromResults&&!fromAlternative))return;
     document.querySelector('#dishRegularOptionsOnly').checked=false;
     if(kind==='brunch')document.querySelector('#dishServiceSelect').value='Brunch';
-    field.value=state.query;dishLookupVisible=DISH_LOOKUP_STEP;lookup.open=true;renderDishLookup();updateDishLookupJump();
-    field.focus({preventScroll:true});field.scrollIntoView?.({block:'center',behavior:'instant'});checkpointCollectionPosition();return;
+    field.value=state.query;dishLookupVisible=DISH_LOOKUP_STEP;if(!lookup.open)openingOrderingDetour=true;lookup.open=true;renderDishLookup();updateDishLookupJump();
+    focusOrderingReference(kind);checkpointCollectionPosition();return;
   }
   if(action==='dish-lookup-jump'){
     const lookup=document.querySelector('#dishLookup'),field=document.querySelector('#dishLookupInput');
@@ -7682,6 +7682,13 @@ function cardTags(entry) {
   return tags;
 }
 
+// Direct reference detours land on the named answer, without bringing up the
+// touch keyboard. The native disclosure toggle must not steal that focus.
+function focusOrderingReference(kind){
+  const heading=document.querySelector(kind==='kids'?'#dishKidsMenuTitle':kind==='allergen'?'#dishAllergenGuidesTitle':'#dishBrunchStandaloneTitle');
+  const target=heading&&!heading.closest('[hidden]')?heading:document.querySelector('#dishLookupInput');
+  target.focus({preventScroll:true});target.scrollIntoView?.({block:'nearest',behavior:'instant'});
+}
 function orderingReferenceLabel(kind){return kind==='kids'?'Kids Menu':kind==='allergen'?'official allergen guides':'Brunch sides';}
 function orderingReferenceKind(query){
   if(isAllergenReferenceQuery(query))return 'allergen';
