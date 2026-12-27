@@ -929,6 +929,10 @@ body { background-color: var(--obsidian); }
 .search-scope-notice > span { min-width: 0; }
 .search-scope-notice[hidden] { display: none; }
 .search-scope-notice .text-button { min-height: 44px; white-space: normal; }
+#comparisonFirstNameChoices:not([hidden]) { scroll-margin-top: 12px; display: grid; grid-template-columns: minmax(0,1fr); gap: .35rem; font-size: .875rem; }
+#comparisonFirstNameChoices p { margin: 0; }
+#comparisonFirstNameButtons { display: grid; grid-template-columns: minmax(0,1fr); gap: .25rem; min-width: 0; }
+#comparisonFirstNameButtons button { width: 100%; min-height: 44px; text-align: left; overflow-wrap: anywhere; white-space: normal; }
 #availabilityNameChoices:not([hidden]) { scroll-margin-top: 12px; display: grid; grid-template-columns: minmax(0,1fr); gap: .35rem; font-size: .875rem; }
 #availabilityNameChoices p { margin: 0; }
 #availabilityNameChoiceButtons { display: grid; grid-template-columns: minmax(0,1fr); gap: .25rem; min-width: 0; }

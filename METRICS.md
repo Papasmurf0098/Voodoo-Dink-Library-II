@@ -22,8 +22,8 @@ Earlier: [916 snapshot](METRICS_HISTORY_through-916.md).
 | Candidate 1113 | Five synthetic cases: 0 profile opens, 1 tap to source, Back restores focus. |
 | Verified1112 | 2,137 tests per zone; 393 exact paths, one transient 503 retried. Details archived. |
 | Verified1117 | 2,153 tests per zone; 399 paths exact, one 503 retry; Details archived. |
-| Verified1122 | 2,167 tests/zone; 399 exact paths. Five 320×568/root32 scenes: zero measured overflow and effective targets under 44px; profile and comparison toolbar fully visible. |
-| Verified1127 | 2,189 tests/zone, 405 exact paths. 320×568/root32 generic prepare/return: 96.6px high, center hit, zero issues/short targets; direct proof prepare top −2,011.6px before 1134. |
+| Verified1122 | 2,167 tests/zone; 399 exact paths. Five simulated narrow scenes: zero overflow/short targets; see exact archive. |
+| Verified1127 | 2,189 tests/zone, 405 exact paths. 96.6px prepare/return, center hit; exact narrow baseline archived. |
 | Verified1146 | 2,258 per zone, 424 exact paths. Chrome 320×568/root32: seven choices fully visible/center hit across five scenes; 56–97px high, 263px wide; zero measured overflow or short targets. Exact Weller and Black Magic Back focus. |
 | Verified1138 | 2,232 tests per zone and 417 exact paths; Chrome simulated 320×568/root32: proof action y−2012→194, 97px visible; price 97px, independent/original/pairing each 137px visible; all five center hit true, zero overflow/effective short targets. |
 | Verified1133 | 2,212 tests/zone; 411 exact paths; exact reversed price and independent stages, shared original marks/reload/return. |
