@@ -48,6 +48,24 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1127:** 2,189 tests per zone,405 exact paths; comparison study, proof reload, shared-dish and one-tap return. [PR294](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/294) · [Exact archive](RELEASE_NOTES_HISTORY_through-1127.md).
 
+**Verified 1133:** 2,212 tests per zone;411 paths, reversed exact evidence and reload. [PR295](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/295) · [Exact archive](RELEASE_NOTES_HISTORY_through-1133.md).
+
+**Candidate 1146:** Measure name-choice reachability and trace source/retry navigation without recording names or queries.
+
+**Candidate 1145:** Closing wins over delayed source focus; a recovered menu question focuses the exact identity choice.
+
+**Candidate 1144:** Short recipe names can resolve to an exact original build or ingredient wording; no food/drink guessing.
+
+**Candidate 1143:** Disambiguate a partial tasting, origin or producer question before opening a source.
+
+**Candidate 1142:** Select a precise listed identity before interpreting partial price or strength questions; proof stays proof.
+
+**Candidate 1141:** Return focus to the selected name when revisiting an ambiguous availability question.
+
+**Candidate 1140:** Choose the exact drink when a partial availability name matches a short, filtered catalog roster.
+
+**Candidate 1139:** Index all immutable manifests by verified commit/tree and digest; preserve every legacy archive check.
+
 **Candidate 1138:** Extend responsive QA with five direct source scenarios and exact comparison-study action reachability.
 
 **Candidate 1137:** Place shared dish study beside the actual selected pairing; one action survives menu and dish changes.
@@ -58,53 +76,39 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Candidate 1134:** Keep the single eligible proof/ABV or shared-price Study action adjacent to the direct evidence heading.
 
-**Candidate 1133:** Exact shared original source inspection persists its marks and return after reload.
-
-**Candidate 1132:** Exact component wording, source marks and original gap survive reversed comparisons.
-
-**Candidate 1131:** Preserve exact same-placement price scope and missing-price answers when order reverses.
-
-**Candidate 1130:** Preserve requested tasting-stage evidence in reversed exact comparisons.
-
-**Candidate 1129:** Natural still-listed, on-menu and carry questions retain exact dated menu scope.
-
-**Candidate 1128:** Preserve the exact source when the same named comparison is displayed in reversed order.
-
 **1113–1117:** [Exact archived candidate notes](RELEASE_NOTES_HISTORY_through-1117.md).
 
 **1108–1112:** [Exact archived candidate notes](RELEASE_NOTES_HISTORY_through-1112.md).
 
-**Published candidates 1103–1107:** [exact release record](RELEASE_NOTES_HISTORY_through-1107.md).
+**1103–1107:** [exact release record](RELEASE_NOTES_HISTORY_through-1107.md).
 
-**Published candidates 1093–1102:** [exact release record](RELEASE_NOTES_HISTORY_through-1102.md).
+**1093–1102:** [exact release record](RELEASE_NOTES_HISTORY_through-1102.md).
 
 **Published candidates 1042–1071:** Exact chronological descriptions and results remain in the [1071 release archive](RELEASE_NOTES_HISTORY_through-1071.md).
 
-**Published candidates 1036–1041:** exact details in [1041 release archive](RELEASE_NOTES_HISTORY_through-1041.md).
+**1036–1041:** [1041 release archive](RELEASE_NOTES_HISTORY_through-1041.md).
 
-**Published candidates 1031–1035:** exact details in [1035 release archive](RELEASE_NOTES_HISTORY_through-1035.md).
+**1031–1035:** [1035 release archive](RELEASE_NOTES_HISTORY_through-1035.md).
 
-**Published candidates 1025–1030:** exact details in [1030 release archive](RELEASE_NOTES_HISTORY_through-1030.md).
+**1025–1030:** [1030 release archive](RELEASE_NOTES_HISTORY_through-1030.md).
 
-**Published candidates 1019–1024:** exact details in [1024 release archive](RELEASE_NOTES_HISTORY_through-1024.md).
+**1019–1024:** [1024 release archive](RELEASE_NOTES_HISTORY_through-1024.md).
 
-**Published candidates 1013–1018:** exact details in [1018 release archive](RELEASE_NOTES_HISTORY_through-1018.md).
+**1013–1018:** [1018 release archive](RELEASE_NOTES_HISTORY_through-1018.md).
 
-**Published candidates 1007–1012:** exact details in [1012 release archive](RELEASE_NOTES_HISTORY_through-1012.md).
+**1007–1012:** [1012 release archive](RELEASE_NOTES_HISTORY_through-1012.md).
 
-**Published candidates 1000–1006:** exact details in [1006 release archive](RELEASE_NOTES_HISTORY_through-1006.md).
+**1000–1006:** [1006 release archive](RELEASE_NOTES_HISTORY_through-1006.md).
 
-**Published candidates 993–999:** exact details in [999 release archive](RELEASE_NOTES_HISTORY_through-999.md).
+**993–999:** [999 release archive](RELEASE_NOTES_HISTORY_through-999.md).
 
-**Published candidates 988–992:** exact details in [992 release archive](RELEASE_NOTES_HISTORY_through-992.md).
+**988–992:** [992 release archive](RELEASE_NOTES_HISTORY_through-992.md).
 
-**Published candidates 960–965:** Full exact details in [965 release archive](RELEASE_NOTES_HISTORY_through-965.md).
+**960–965:** [965 release archive](RELEASE_NOTES_HISTORY_through-965.md).
 
-**Published candidates 940–959:** Full exact notes are preserved in the [959 release archive](RELEASE_NOTES_HISTORY_through-959.md).
+**940–959:** [959 release archive](RELEASE_NOTES_HISTORY_through-959.md).
 
-**Published candidates 917–939:** exact descriptions retained in the [981 release archive](RELEASE_NOTES_HISTORY_through-981.md).
-
-Earlier release notes and full verified history are preserved at exact source.
+**917–939:** [981 release archive](RELEASE_NOTES_HISTORY_through-981.md).
 
 Exact historical snapshots: [Through 499](RELEASE_NOTES_HISTORY_through-499.md) · [Through 635](RELEASE_NOTES_HISTORY_through-635.md) · [Through 710](RELEASE_NOTES_HISTORY_through-710.md) · [Through 813](RELEASE_NOTES_HISTORY_through-813.md) · [Through 899](RELEASE_NOTES_HISTORY_through-899.md).
 [v916](RELEASE_NOTES_HISTORY_through-916.md).
