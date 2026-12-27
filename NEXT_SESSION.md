@@ -53,6 +53,10 @@ Verified 1061: 2,001 per zone, 332 paths; [full recovery](NEXT_SESSION_HISTORY_t
 
 Verified 1066 · PR282 main 78dc266af7c8d7a64218a1a570885abaea863841 tree31f803ef489ac2f18205b442a375f90126d4103b. CI52123510220 exact merge a6f3dca9b8979a120e1c94e97a6b425197036328, 2011/2011 NY22/UTC24,44 hashes; local NY same. Pages52125389444 all3 success,338/338 paths. Chrome exact rosemary source 0.75oz focused, outer0 reader2337; reciprocal recorded/original focus and route verified, marker on reload. 320×568/root32 reader10670 then9545, toolbar11–76 and close21–65 visible/hit, no measured overflow/undersize. Rapid close/reload reopened once; settled reload stayed closed. Exact match line136.8–290.4, return control−458 to−312 (1074/1075 candidates). No physical phone/VoiceOver/disconnect. Report Dec27 14:53UTC.
 
+## Candidate 1078 — optional dish source retry for named pair comparison.
+
+Recognize unique exact known drink pair when food menu pending/unavailable, never claim dish identity before data. Existing loading/failure/retry notice, retry resumes exact answer without filter change. RED1→GREEN1.
+
 ## Candidate 1077 — named two-drink / exact-dish comparison.
 
 Ask Compare pairings for X and Y with a full listed dish; unique pair/dish only, separate editorial reasons and gaps, no ranking. One action selects dish locally in comparison and lands on exact reasons while the library filter remains unchanged. Missing suggestion is not incompatibility. RED2→GREEN2.

@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1077;
+const APP_REVISION = 1078;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -8621,18 +8621,19 @@ function namedPriceQuestionSubject(query){
 function exactListedDrinkName(name){
   return resolveExactListedDrink(state.entries,name);
 }
-function exactNamedDishPairingComparison(query){
+function exactNamedDishPairingComparison(query,menuPending=false){
   const words=/^compare pairings for (.+)$/.exec(normalizeText(query))?.[1];
   if(!words)return null;
   const matches=new Map();
   // Parse every possible delimiter, accepting only a single full named
   // dish and unique distinct drink pair. No inferred ranking or fuzzy names.
   for(const boundary of words.matchAll(/ with /g)){
-    const dish=exactListedDishName(words.slice(boundary.index+boundary[0].length));if(!dish)continue;
+    const dishWords=words.slice(boundary.index+boundary[0].length),dish=exactListedDishName(dishWords);
+    if(!dish&&!(menuPending&&dishWords.length>0&&dishWords.length<=120))continue;
     const pair=words.slice(0,boundary.index);
     for(const split of pair.matchAll(/ (?:and|vs|versus) /g)){
       const entry=exactListedDrinkName(pair.slice(0,split.index)),second=exactListedDrinkName(pair.slice(split.index+split[0].length));
-      if(entry&&second&&entry.id!==second.id)matches.set(entry.id+'|'+second.id+'|'+dish.id,{entry,second,dish,mode:'compare',unit:'pairing-compare'});
+      if(entry&&second&&entry.id!==second.id)matches.set(entry.id+'|'+second.id+'|'+(dish?.id||dishWords),{entry,second,dish,mode:'compare',unit:'pairing-compare'});
     }
   }
   return matches.size===1?[...matches.values()][0]:null;
@@ -9462,7 +9463,7 @@ function renderPartialFoodProgramRecovery(current=null){
   }else button.removeAttribute('aria-label');
 }
 function foodProgramQueryUnavailable(){
-  return programReferenceChooserAllowed()&&state.foodUnavailable&&Boolean(exactFoodProgramQuery(state.query)||exactFoodBudgetQuery(state.query)||isVenueDayFoodQuery(state.query)||isVenueDayChoiceQuery(state.query)||pairingQuestionSubject(state.query)||drinkDishQuestionSubject(state.query)||(dishDetailQuestionSubject(state.query)||namedPriceQuestionSubject(state.query)||namedComponentQuestionIntent(state.query))&&!exactDrinkQuestion());
+  return programReferenceChooserAllowed()&&state.foodUnavailable&&Boolean(exactFoodProgramQuery(state.query)||exactFoodBudgetQuery(state.query)||isVenueDayFoodQuery(state.query)||isVenueDayChoiceQuery(state.query)||pairingQuestionSubject(state.query)||drinkDishQuestionSubject(state.query)||exactNamedDishPairingComparison(state.query,true)||(dishDetailQuestionSubject(state.query)||namedPriceQuestionSubject(state.query)||namedComponentQuestionIntent(state.query))&&!exactDrinkQuestion());
 }
 function renderFoodProgramQueryStatus(){
   const notice=document.querySelector('#foodProgramQueryStatus'),button=document.querySelector('#foodProgramQueryRetry'),show=foodProgramQueryUnavailable();
