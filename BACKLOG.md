@@ -2,6 +2,7 @@
 
 | Priority | Work | Acceptance / guard |
 |---|---|---|
+| 1 | Direct-answer layout | Actual981 Mimosa button419px at 320×568/root32; make value/scope scannable with less vertical space, preserve all critical qualifiers, accessible type and source action. |
 | 1 | Practical restaurant-service friction | Reproduce a real task, reduce taps/clutter, retain exact scope and evidence; use existing menu/price/detail/pairing workflows rather than adding redundant dashboards. |
 | 1 | Alternate-market strength variance | Candidate 872 treats Monkey Shoulder Virginia ABC 43% vs recorded 40% as separate market references, offers label-check and prevents unqualified recall. No venue claim. Review other variants only with exact source evidence. |
 | 2 | Evidence breadth | Search only for materially distinct exact sample or expression sources; 301 supplemental references supplement the audited main catalog. Remaining ambiguous private barrels/flights, unresolved bottle variants and uncaptured reviews must not inherit invented claims. Proverb remains without a distinct dated independent source (Dec27 recheck found generic merchant/producer-like language and undated customer/aggregator notes; withheld). Verified 819 adds Éric Louis 2023 Vin de France merchant notes and four exact conditional whiskey samples; remaining ambiguous labels still require inspection. |
@@ -30,3 +31,5 @@ Exact verified documentation through 965: [Through 965](BACKLOG_HISTORY_through-
 Exact verified documentation through 971: [Through 971](BACKLOG_HISTORY_through-971.md). [Manifest](audits/docs-archive-through-971.json).
 
 Exact verified documentation through 976: [Through 976](BACKLOG_HISTORY_through-976.md). [Manifest](audits/docs-archive-through-976.json).
+
+Exact verified documentation through 981: [Through 981](BACKLOG_HISTORY_through-981.md). [Manifest](audits/docs-archive-through-981.json).
