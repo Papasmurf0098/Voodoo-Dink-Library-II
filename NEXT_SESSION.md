@@ -17,6 +17,10 @@ Earlier exact verified 906 and 899 details are preserved in [916 recovery archiv
 
 ## Resume the current batch
 
+## Candidate 933 — natural exact alias recognition and interrupted reload verification
+
+Recognize spelled-out You Pick Two, explicit Happy Hour food menu, Fat Tuesday(s) food specials, plural Prime Rib Thursdays; no fuzzy or ambiguous beverage inference. Exact typed text and filters preserved. Added same-tab optional menu late-load and double reload with failed food checkpoint tests; canonical actual URL used for the repeat reload (noncanonical fixture was not an actual reload). Existing checkpoint passes unchanged, no false bug claim. Alias RED1→GREEN1; 16/16 related tests each zone. No physical dictation claim.
+
 ## Candidate 932 — exact food searches stay actionable when optional menu is unavailable
 
 Pending and failed menu loads are explicitly separate from ordinary drink results. No fabricated count, source or stock. Failed exact source search provides contextual Retry food menu; successful explicit retry restores action focus only if same route and user has not moved; failed retry restores its own focus. Private collections and changed query reject stale notice/retry, ordinary data unaffected. RED2→GREEN2, related8/8 per zone, final4/4 including retry failure and private guard per zone.

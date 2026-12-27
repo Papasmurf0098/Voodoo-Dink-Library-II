@@ -6,6 +6,8 @@
 
 **Verified revision 924 ([PR257](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/257)):** CI 1,632/1,632 each zone, Pages all3, expanded 183/183 exact published files, actual narrow chooser/food/recall verified.
 
+**Candidate 933:** Recognizes explicit spoken-number and food-menu wording variants; tested repeated reload with temporarily unavailable optional menu retains exact food lookup context. Actual dictation not verified.
+
 **Candidate 932:** Exact food program search explains pending or unavailable optional food data separately from drink results, with guarded retry and no focus theft on late recovery.
 
 **Candidate 931:** One focus-only contextual return from an exact food lookup to its global search action, without clearing local words or creating another history entry. Existing beverage reference action stays separate.

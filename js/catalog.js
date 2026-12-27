@@ -1000,12 +1000,12 @@ export const DISH_PROGRAMS=Object.freeze({
 // Exact food intent only. Bare beverage programs and partial dish names
 // keep their original search meaning; no mixed group-price membership.
 const GLOBAL_FOOD_PROGRAM_QUERIES=Object.freeze({
-  'happy hour food':'program:happy-hour','happy hour food specials':'program:happy-hour',
+  'happy hour food':'program:happy-hour','happy hour food specials':'program:happy-hour','happy hour food menu':'program:happy-hour',
   'happy hour bar bites':'program:happy-hour-bar-bites','happy hour oysters':'program:happy-hour-oysters','happy hour wings':'program:happy-hour-wings',
-  'you pick 2':'program:you-pick-2','you pick 2 lunch special':'program:you-pick-2',
+  'you pick 2':'program:you-pick-2','you pick 2 lunch special':'program:you-pick-2','you pick two':'program:you-pick-2','you pick two lunch special':'program:you-pick-2',
   'wild oyster wednesdays':'program:wild-oyster-wednesday','wild oyster wednesday':'program:wild-oyster-wednesday',
-  'fat tuesday food':'program:fat-tuesdays','fat tuesdays food':'program:fat-tuesdays',
-  'prime rib thursday':'program:prime-rib-thursday'
+  'fat tuesday food':'program:fat-tuesdays','fat tuesdays food':'program:fat-tuesdays','fat tuesday food specials':'program:fat-tuesdays','fat tuesdays food specials':'program:fat-tuesdays',
+  'prime rib thursday':'program:prime-rib-thursday','prime rib thursdays':'program:prime-rib-thursday'
 });
 export function exactFoodProgramQuery(query){
   const text=normalizeText(query);
