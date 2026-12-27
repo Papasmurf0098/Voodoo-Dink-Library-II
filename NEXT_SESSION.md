@@ -25,6 +25,10 @@ Earlier verification: [999 recovery archive](NEXT_SESSION_HISTORY_through-999.md
 
 ## Resume the current batch
 
+## Candidate 1010 — optional complete original-sheet offline pack.
+
+Current verified core/menu cache check reveals explicit up to14 MB action only if originals missing. Existing worker path guard/byte validation/readback reused sequentially for 25 originals, no install prefetch; stop on failure/cancel/controller change. Pack controls/status wrap and 44px target. Actual PDFs13,528,093 bytes. RED2→GREEN3;29/29 both including cache tests. Aggregate completion recheck next.
+
 ## Candidate 1009 — service-brief proof and direct strength evidence.
 
 Named proof focus now includes stored 80 proof with 40% ABV and alternate-label caution. Direct service source jumps to exact numeric evidence and Back restores service control, including same-tab reload; hero origin unchanged. Proof-only matched Bernheim keeps ABV recorded caveat; no derived beer/recipe/vintage proof. RED3→GREEN3;21/21 both zones.

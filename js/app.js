@@ -1,5 +1,5 @@
 import { loadCatalog, loadFood } from './data.js';
-import { getBuildSheet, getRecipeContrast, getSupplementalIngredientNotes, buildSupplementalRecipeReferences, getIngredientTermNotes, getTrainingTechniqueNotes, getTermStudyCards, getProductStudyCards, getConsolidatedProductNote, supplementalTrainingEvidenceLabel } from './build-sheets.js';
+import { COCKTAIL_BUILD_SHEETS, getBuildSheet, getRecipeContrast, getSupplementalIngredientNotes, buildSupplementalRecipeReferences, getIngredientTermNotes, getTrainingTechniqueNotes, getTermStudyCards, getProductStudyCards, getConsolidatedProductNote, supplementalTrainingEvidenceLabel } from './build-sheets.js';
 import { getStyleGuides, getStyleStudyCards, exactStyleGuideQuestion, getWhiskeyLabelTerms, STYLE_GUIDES_CHECKED_AT } from './style-guides.js';
 import { pairingGuidance, pairingExamples, splitSharedPairingCautions } from './pairing-guidance.js';
 import { partitionSources, accessStatusLabel, reviewStatusLabel, getIndependentTastingReference, getProductStrengthReference, getAlternateStrengthReference } from './provenance.js';
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1009;
+const APP_REVISION = 1010;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -812,7 +812,7 @@ function renderShell() {
         <section id="supplementalProductResults" class="supplemental-product-results" aria-label="Ingredient product note results" hidden></section>
         <section id="catalogDeck" class="catalog-deck" aria-label="Drink profiles"></section>
         <div id="loadMoreWrap" class="load-more-wrap"></div>
-        <footer class="library-footer"><span id="libraryRevision">Page revision ${APP_REVISION}</span><a href="RELEASE_NOTES.md">Release notes</a><span>Location-linked menu · item-level check dates</span><a href="RESEARCH_AUDIT.md">Menu scope</a><a href="https://voodoobayou.com/palmbeachgardens/" target="_blank" rel="noopener noreferrer">Palm Beach Gardens ↗</a><a href="ASSET_CREDITS.md">Photo credits</a><button type="button" class="text-button" data-action="offline-check" aria-describedby="offlineCheckStatus">Check offline files</button><button type="button" class="text-button" data-action="offline-repair" aria-describedby="offlineCheckStatus" hidden>Repair offline core &amp; menu</button><p id="offlineCheckStatus" role="status" hidden></p></footer>
+        <footer class="library-footer"><span id="libraryRevision">Page revision ${APP_REVISION}</span><a href="RELEASE_NOTES.md">Release notes</a><span>Location-linked menu · item-level check dates</span><a href="RESEARCH_AUDIT.md">Menu scope</a><a href="https://voodoobayou.com/palmbeachgardens/" target="_blank" rel="noopener noreferrer">Palm Beach Gardens ↗</a><a href="ASSET_CREDITS.md">Photo credits</a><button type="button" class="text-button" data-action="offline-check" aria-describedby="offlineCheckStatus">Check offline files</button><button type="button" class="text-button" data-action="offline-repair" aria-describedby="offlineCheckStatus" hidden>Repair offline core &amp; menu</button><p id="offlineCheckStatus" role="status" hidden></p><button type="button" class="text-button offline-pdf-pack" data-action="offline-pdf-pack" aria-describedby="offlinePdfPackStatus" hidden>Save missing originals offline (up to 14 MB)</button><button type="button" class="text-button offline-pdf-cancel" data-action="offline-pdf-cancel" aria-describedby="offlinePdfPackStatus" hidden>Stop saving originals</button><p id="offlinePdfPackStatus" role="status" hidden></p></footer>
       </section>
     </main>
 
@@ -2076,6 +2076,10 @@ function handleClick(event) {
     checkOfflineFiles();
   } else if (action === 'offline-repair') {
     checkOfflineFiles({repair:true});
+  } else if(action==='offline-pdf-pack'){
+    saveOfflineOriginalPack(actionTarget);
+  } else if(action==='offline-pdf-cancel'){
+    if(actionTarget===document.querySelector('[data-action="offline-pdf-cancel"]')&&!actionTarget.hidden)stopOfflineOriginalPack('Stopped.');
   } else if (action === 'retry-food') {
     retryFood();
   } else if (action === 'share-profile') {
@@ -9680,13 +9684,71 @@ function invalidatePdfSave(){
   if(status&&!status.hidden)status.textContent='Library changed. Check again to verify this original.';
 }
 
+// Optional, explicit batch download. The existing worker validates every
+// exact source and readback; no prefetch during installation or cache check.
+const OFFLINE_ORIGINAL_PATHS=[...new Set(Object.values(COCKTAIL_BUILD_SHEETS).map(sheet=>sheet.href.replace(/^\.\//,'')).filter(path=>/^assets\/build-sheets\/[a-z0-9-]+\.pdf$/.test(path)))];
+let offlineOriginalGate=null,offlineOriginalPack=null;
+function setOfflineOriginalGate(gate){
+  offlineOriginalGate=gate;
+  const button=document.querySelector('[data-action="offline-pdf-pack"]');
+  if(button&&!offlineOriginalPack){button.hidden=!gate;if(button.hidden&&button===document.activeElement)document.querySelector('[data-action="offline-check"]')?.focus({preventScroll:true});}
+}
+function stopOfflineOriginalPack(reason){
+  const operation=offlineOriginalPack;if(!operation||operation.stopped)return;
+  operation.stopped=reason;operation.cancelCurrent?.();
+}
+function invalidateOfflineOriginalPack(){
+  setOfflineOriginalGate(null);
+  stopOfflineOriginalPack('Library changed.');
+  const status=document.querySelector('#offlinePdfPackStatus');
+  if(!offlineOriginalPack&&status&&!status.hidden)status.textContent='Library changed. Check again to verify the current release.';
+}
+function requestOfflineOriginal(controller,path,operation){
+  return new Promise(resolve=>{
+    if(operation.stopped||navigator.serviceWorker?.controller!==controller){resolve(false);return;}
+    let channel;try{channel=new window.MessageChannel();}catch{resolve(false);return;}
+    let done=false;
+    const finish=ok=>{if(done)return;done=true;clearTimeout(timer);channel.port1.onmessage=null;channel.port1.close();if(operation.cancelCurrent===cancel)operation.cancelCurrent=null;resolve(ok);};
+    const cancel=()=>finish(false);operation.cancelCurrent=cancel;
+    const timer=setTimeout(cancel,15000);
+    channel.port1.onmessage=({data})=>finish(navigator.serviceWorker?.controller===controller&&!operation.stopped&&data?.type==='voodoo:pdf-status'&&data.path===path&&data.ok===true);
+    try{controller.postMessage({type:'voodoo:save-pdf',path},[channel.port2]);}catch{finish(false);}
+  });
+}
+async function saveOfflineOriginalPack(button){
+  const pack=document.querySelector('[data-action="offline-pdf-pack"]'),stop=document.querySelector('[data-action="offline-pdf-cancel"]'),status=document.querySelector('#offlinePdfPackStatus');
+  const check=document.querySelector('[data-action="offline-check"]'),repair=document.querySelector('[data-action="offline-repair"]'),controller=navigator.serviceWorker?.controller;
+  if(button!==pack||!status||!stop||!check||pack.hidden||pack.disabled||offlineOriginalPack||cancelOfflineCheck||!offlineOriginalGate||offlineOriginalGate.controller!==controller||typeof window.MessageChannel!=='function'||!OFFLINE_ORIGINAL_PATHS.length)return;
+  const operation={controller,stopped:'',cancelCurrent:null,verified:0};offlineOriginalPack=operation;
+  const wasFocused=document.activeElement===pack;pack.disabled=true;stop.hidden=false;check.disabled=true;if(repair)repair.disabled=true;status.hidden=false;
+  if(wasFocused)stop.focus({preventScroll:true});
+  for(const path of OFFLINE_ORIGINAL_PATHS){
+    if(operation.stopped||navigator.serviceWorker?.controller!==controller)break;
+    status.textContent='Checking and saving originals · '+operation.verified+'/'+OFFLINE_ORIGINAL_PATHS.length+' verified in this pass…';
+    if(!await requestOfflineOriginal(controller,path,operation))break;
+    if(operation.stopped||navigator.serviceWorker?.controller!==controller)break;
+    operation.verified++;
+  }
+  if(navigator.serviceWorker?.controller!==controller)operation.stopped='Library changed.';
+  const count=operation.verified+'/'+OFFLINE_ORIGINAL_PATHS.length,complete=!operation.stopped&&operation.verified===OFFLINE_ORIGINAL_PATHS.length;
+  if(complete){status.textContent=count+' originals verified and saved during this pass. Browser storage may be cleared.';offlineOriginalGate=null;}
+  else if(operation.stopped)status.textContent=operation.stopped+' '+count+' originals verified in this pass. A pending original may finish; check again to verify.';
+  else status.textContent='Saving stopped. '+count+' originals verified in this pass. The next original was not verified; check your connection or storage and try again.';
+  if(operation.stopped==='Library changed.')offlineOriginalGate=null;
+  offlineOriginalPack=null;
+  pack.disabled=false;pack.hidden=!offlineOriginalGate;check.disabled=false;if(repair)repair.disabled=false;
+  const focusWasStop=document.activeElement===stop;stop.hidden=true;
+  if(focusWasStop||pack.hidden&&document.activeElement===pack)(pack.hidden?check:pack).focus({preventScroll:true});
+}
+
 let cancelOfflineCheck=null;
 function checkOfflineFiles({repair=false}={}) {
   const status=document.querySelector('#offlineCheckStatus');
   const checkButton=document.querySelector('[data-action="offline-check"]');
   const repairButton=document.querySelector('[data-action="offline-repair"]');
   const button=repair?repairButton:checkButton;
-  if (!status || !button || button.disabled || (repair&&button.hidden) || cancelOfflineCheck) return;
+  if (!status || !button || button.disabled || (repair&&button.hidden) || cancelOfflineCheck||offlineOriginalPack) return;
+  setOfflineOriginalGate(null);const packStatus=document.querySelector('#offlinePdfPackStatus');if(packStatus)packStatus.hidden=true;
   status.hidden=false;
   const controller=navigator.serviceWorker?.controller;
   if (!controller?.postMessage || typeof window.MessageChannel!=='function') {
@@ -9734,6 +9796,7 @@ function checkOfflineFiles({repair=false}={}) {
     const result=`${edition} · ${summary} · ${data.coreVerified}/${data.coreTotal} core cache entries · food menu ${data.foodVerified?'verified':'not verified'} · ${data.pdfVerified}/${data.pdfTotal} original PDFs verified. Controlling cache at time of check; browser storage may be cleared.`;
     const guidance=cacheMismatch ? ` This is not page revision ${APP_REVISION}. Close all library tabs and reopen, then check again.` : complete ? (repair?' Reload when ready to use repaired files.':'') : ' Repair checks only core and menu; a connection or free device storage may be needed.';
     finish(result+guidance,{retryRepair:!complete&&!cacheMismatch,cacheMismatch});
+    if(complete&&usableRevision&&!cacheMismatch&&data.pdfTotal===OFFLINE_ORIGINAL_PATHS.length&&data.pdfVerified<data.pdfTotal)setOfflineOriginalGate({controller});
   };
   try {controller.postMessage({type:repair?'voodoo:offline-repair':'voodoo:offline-check'},[channel.port2]);}
   catch {finish('Offline files not verified. Reopen the library and check again.',{retryRepair:repair});}
@@ -9769,7 +9832,7 @@ function registerServiceWorker() {
       showReady();
     };
     registration.addEventListener('updatefound', watchInstall);
-    serviceWorker.addEventListener('controllerchange', ()=>{showReady();invalidateOfflineCheck();invalidatePdfSave();});
+    serviceWorker.addEventListener('controllerchange', ()=>{showReady();invalidateOfflineCheck();invalidatePdfSave();invalidateOfflineOriginalPack();});
     watchInstall();
   }).catch(() => {});
 }
