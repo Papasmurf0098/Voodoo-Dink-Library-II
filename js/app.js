@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 984;
+const APP_REVISION = 985;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -8220,6 +8220,28 @@ function renderSearchQuestionHelp(){
 // Give a complete, dated single-rate answer at a glance rather than
 // requiring the source panel for every routine lookup. Multiple placements
 // deliberately remain separate; never collapse unlike units or windows.
+function recipeQuestionScope(entry){
+  const contrast=getRecipeContrast(entry);
+  if(!contrast)return '';
+  if(contrast.kind==='menu-warning')return contrast.menu+' · read recorded warning and training distinction';
+  return 'menu and training distinctions recorded · read separate references';
+}
+function exactIngredientQuestionLabel(entry){
+  const prefix='Recorded ingredients · '+entry.name,scope=recipeQuestionScope(entry);
+  if(scope)return prefix+' · '+scope+' · confirm current recipe';
+  const words=entry.ingredients.join(' · ');
+  return [prefix,words.length<=120?words:'read complete recorded list','not a complete recipe or allergen statement; confirm current recipe'].join(' · ');
+}
+function exactTastingQuestionLabel(entry){
+  const summary=tastingSummary(entry),prefix=summary.label+' · '+entry.name,scope=recipeQuestionScope(entry);
+  if(scope)return prefix+' · '+scope+' · confirm current recipe';
+  const recipe=summary.label.startsWith('Expected '),style=summary.label==='Style expectation',conditional=summary.label.startsWith('Conditional reference');
+  const qualifier=recipe?'recipe expectation, not a documented tasting':style?'not a confirmed tasting':'reference only; confirm bottle';
+  // Excerpt, not a replacement for all stages; do not drop a conditional
+  // expression/vintage scope solely to fit an at-a-glance line.
+  if(!summary.text||summary.text.length+summary.scope.length>160||(conditional||style)&&!summary.scope)return prefix+' · read scoped reference';
+  return [prefix,summary.text,summary.scope,qualifier].filter(Boolean).join(' · ');
+}
 function exactPriceQuestionLabel(entry){
   const rates=getPublishedRegularDrinkPriceRates(entry,state.menuSection);
   const prefix=(rates.length?'Recorded regular price':'No recorded regular price')+' · '+entry.name;
@@ -8266,7 +8288,7 @@ function renderDrinkQuestion(){
   button.hidden=!target;button.disabled=!target;button.dataset.drink=target?.entry.id||'';button.dataset.mode=target?.mode||'';button.dataset.second=target?.second?.id||'';button.dataset.dish=target?.dish?.id||'';
   if(target){
     const facts={identity:'Recorded identity',origin:'Recorded origin',producer:'Recorded producer'};
-    const label=target.mode==='price'?exactPriceQuestionLabel(target.entry):target.mode==='strength'?exactStrengthQuestionLabel(target.entry):Object.hasOwn(facts,target.mode)?facts[target.mode]+' · '+target.entry.name+' · read profile reference':target.mode==='pairing-check'?exactPairingCheckLabel(target):target.mode==='compare'?'Compare '+target.entry.name+' and '+target.second.name+' · keep drink filters':(target.mode==='training'?'Original training build':target.mode==='tasting'?tastingSummary(target.entry).label:'Recorded ingredients')+' · '+target.entry.name+(target.mode==='tasting'?' · read scoped reference':' · confirm current recipe');
+    const label=target.mode==='price'?exactPriceQuestionLabel(target.entry):target.mode==='strength'?exactStrengthQuestionLabel(target.entry):target.mode==='tasting'?exactTastingQuestionLabel(target.entry):target.mode==='recorded'?exactIngredientQuestionLabel(target.entry):Object.hasOwn(facts,target.mode)?facts[target.mode]+' · '+target.entry.name+' · read profile reference':target.mode==='pairing-check'?exactPairingCheckLabel(target):target.mode==='compare'?'Compare '+target.entry.name+' and '+target.second.name+' · keep drink filters':'Original training build · '+target.entry.name+' · confirm current recipe';
     if(button.textContent!==label)button.textContent=label;
   }
 }

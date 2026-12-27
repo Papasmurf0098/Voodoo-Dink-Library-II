@@ -18,6 +18,9 @@ Verified live 976: [PR266](https://github.com/Papasmurf0098/Voodoo-Dink-Library-
 Earlier 971,965,959 verification: [976 recovery archive](NEXT_SESSION_HISTORY_through-976.md), [971 recovery archive](NEXT_SESSION_HISTORY_through-971.md), [965 recovery archive](NEXT_SESSION_HISTORY_through-965.md), [959 archive](NEXT_SESSION_HISTORY_through-959.md).
 
 ## Resume the current batch
+## Candidate 985 — exact brief palate and ingredient answers.
+
+Retain conditional sample/style/recipe scope with existing notes and complete short ingredient lists; recipe contrasts and exact nut warning lead instead of a guessed build. RED2→GREEN2; final17/17 each zone.
 ## Candidate 984 — concise scoped pairing rationale and immediate evidence gap.
 
 Complete short reviewed reason only when no extra material considerations; partial/unresolved/seasonal or cautioned stays behind source. Negative evidence gap not unsuitable. RED3→GREEN3; final17/17 each zone.
