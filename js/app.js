@@ -55,17 +55,34 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1092;
+const APP_REVISION = 1093;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
 });
+const DRINK_QUESTION_SUBTOPICS=Object.freeze([
+  ['Ingredients & recipes',["What's in Black Magic Lemonade?",'Does Black Magic Lemonade list rosemary syrup?','Do Black Magic Lemonade and The Big Lebowski list rosemary syrup?','Original training build for Black Magic Lemonade','Which cocktails contain orgeat?','Which cocktails contain lemon and orgeat?','Which original cocktail builds use orgeat?']],
+  ['Tasting notes',['Which bourbons have vanilla on the palate?','Which bourbons have vanilla and caramel on the palate?','Which whiskeys have pine in additional palate notes?','What does Meiomi Pinot Noir taste like?']],
+  ['Strength & origin',['How strong is Monkey Shoulder?','What proof is Monkey Shoulder?',"Which has higher ABV: Monkey Shoulder or Maker's Mark?","Which has higher proof: Monkey Shoulder or Maker's Mark?",'Where is Monkey Shoulder from?']],
+  ['Prices',['Price of Bourbon Peach Tea','Which is cheaper: Bellini or Aperol Spritz?']],
+  ['Compare drinks',["What's the difference between Monkey Shoulder and The Glenlivet 12 Year?",'Compare tasting notes for Monkey Shoulder and Black Magic Lemonade','Compare original training builds for The Big Lebowski and Turbo Lover Espresso Martini','Compare independent finish of Monkey Shoulder and The Glenlivet 12 Year',"How do Monkey Shoulder and Maker's Mark pair with Brick Oven Roasted Chicken?"]]
+]);
 const SEARCH_QUESTION_GROUPS=Object.freeze([
   {label:'Menu and dishes',questions:["What are today's specials?","What's in Crabcake Benedict?",'How much is Gumbo Ya Ya?','Is shrimp listed in Gumbo Ya Ya?']},
   {label:'Pairing questions',questions:['What pairs with Raw Oysters?','What wine pairs with Raw Oysters?','Which beers under $8 pair with Frenchmen Fried Oysters?','What pairs with Gumbo Ya Ya and Jambalaya under $15?','What pairs with Raw Oysters and Gumbo Ya Ya?','Does Santa Margherita Pinot Grigio pair with Raw Oysters?']},
-  {label:'Drink references',questions:["What's in Black Magic Lemonade?",'Does Black Magic Lemonade list rosemary syrup?','Do Black Magic Lemonade and The Big Lebowski list rosemary syrup?','Original training build for Black Magic Lemonade','Which cocktails contain orgeat?','Which cocktails contain lemon and orgeat?','Which original cocktail builds use orgeat?','Which bourbons have vanilla on the palate?','Which bourbons have vanilla and caramel on the palate?','Which whiskeys have pine in additional palate notes?','What does Meiomi Pinot Noir taste like?','How strong is Monkey Shoulder?','What proof is Monkey Shoulder?',"Which has higher ABV: Monkey Shoulder or Maker's Mark?","Which has higher proof: Monkey Shoulder or Maker's Mark?",'Where is Monkey Shoulder from?','Price of Bourbon Peach Tea','Which is cheaper: Bellini or Aperol Spritz?',"What's the difference between Monkey Shoulder and The Glenlivet 12 Year?",'Compare tasting notes for Monkey Shoulder and Black Magic Lemonade','Compare original training builds for The Big Lebowski and Turbo Lover Espresso Martini','Compare independent finish of Monkey Shoulder and The Glenlivet 12 Year',"How do Monkey Shoulder and Maker's Mark pair with Brick Oven Roasted Chicken?"]}
+  {label:'Drink references',questions:DRINK_QUESTION_SUBTOPICS.flatMap(([,questions])=>questions)}
 ]);
 const SEARCH_QUESTION_EXAMPLES=Object.freeze(SEARCH_QUESTION_GROUPS.flatMap(group=>group.questions));
+// Retain the existing three top-level topics and exact example indices.
+// The now-long Drink references group has contiguous named subtopics.
+function searchQuestionExamplesMarkup(questions){
+  return '<div class="search-question-examples">'+questions.map(example=>`<button type="button" class="text-button" data-action="search-question-example" data-example="${SEARCH_QUESTION_EXAMPLES.indexOf(example)}">${escapeHtml(example)}</button>`).join('')+'</div>';
+}
+function searchQuestionGroupContent(group,index){
+  if(index!==2)return searchQuestionExamplesMarkup(group.questions);
+  return '<nav class="search-question-topic-nav search-question-subtopic-nav" aria-label="Jump to drink question type">'+DRINK_QUESTION_SUBTOPICS.map(([label],i)=>`<button type="button" class="text-button" data-action="search-question-subtopic" data-subtopic="${i}" aria-controls="searchQuestionSubtopic${i}Title">${escapeHtml(label)}</button>`).join('')+'</nav>'+
+    DRINK_QUESTION_SUBTOPICS.map(([label,questions],i)=>`<section class="search-question-subtopic" aria-labelledby="searchQuestionSubtopic${i}Title"><h4 id="searchQuestionSubtopic${i}Title" tabindex="-1">${escapeHtml(label)}</h4>${searchQuestionExamplesMarkup(questions)}</section>`).join('');
+}
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -782,7 +799,7 @@ function renderShell() {
             <summary class="text-button">Search question examples</summary>
             <nav class="search-question-topic-nav" aria-label="Jump to question examples">${SEARCH_QUESTION_GROUPS.map((group,index)=>`<button type="button" class="text-button" data-action="search-question-group" data-group="${index}" aria-controls="searchQuestionGroup${index}Title">${escapeHtml(group.label)}</button>`).join('')}</nav>
             <p>Examples use exact names and keep filters. Component checks show recorded wording, not allergen verification. Choose whether to open the reference.</p>
-            ${SEARCH_QUESTION_GROUPS.map((group,index)=>`<section class="search-question-group" aria-label="${escapeAttribute(group.label)}"><h3 id="searchQuestionGroup${index}Title" tabindex="-1">${escapeHtml(group.label)}</h3><div class="search-question-examples">${group.questions.map(example=>`<button type="button" class="text-button" data-action="search-question-example" data-example="${SEARCH_QUESTION_EXAMPLES.indexOf(example)}">${escapeHtml(example)}</button>`).join('')}</div></section>`).join('')}
+            ${SEARCH_QUESTION_GROUPS.map((group,index)=>`<section class="search-question-group" aria-label="${escapeAttribute(group.label)}"><h3 id="searchQuestionGroup${index}Title" tabindex="-1">${escapeHtml(group.label)}</h3>${searchQuestionGroupContent(group,index)}</section>`).join('')}
             <button type="button" class="text-button search-question-close" data-action="search-question-close">Close examples ↑</button>
           </details>
           <div id="searchScopeNotice" class="search-scope-notice" hidden>
@@ -1461,13 +1478,18 @@ function handleClick(event) {
     const targetRoute=routeUrl(location.pathname,state);
     syncUrl({push:true,depth:0,sectionQueryReturn:{originRoute,targetRoute,section:target.section,...(target.day?{day:target.day}:{})}});renderAll();focusSearchResults();return;
   }
-  if(action==='search-question-group'||action==='search-question-close'){
+  if(action==='search-question-group'||action==='search-question-subtopic'||action==='search-question-close'){
     const help=document.querySelector('#searchQuestionHelp');
     if(!programReferenceChooserAllowed()||!help.open||help.hidden||!help.contains(actionTarget)||!actionTarget.isConnected||actionTarget.hidden||actionTarget.disabled||actionTarget.closest('[hidden],[inert]'))return;
     if(action==='search-question-close'){
       if(actionTarget!==help.querySelector('[data-action="search-question-close"]'))return;
       help.open=false;
       const summary=help.querySelector('summary');summary.focus({preventScroll:true});summary.scrollIntoView?.({block:'start',behavior:'instant'});checkpointCollectionPosition();return;
+    }
+    if(action==='search-question-subtopic'){
+      const index=Number(actionTarget.dataset.subtopic),sub=DRINK_QUESTION_SUBTOPICS[index],button=help.querySelectorAll('[data-action="search-question-subtopic"]')[index];
+      if(!Number.isInteger(index)||String(index)!==actionTarget.dataset.subtopic||!sub||actionTarget!==button||button.textContent!==sub[0])return;
+      const heading=help.querySelector('#searchQuestionSubtopic'+index+'Title');heading.focus();heading.scrollIntoView?.({block:'start',behavior:'instant'});checkpointCollectionPosition();return;
     }
     const index=Number(actionTarget.dataset.group),group=SEARCH_QUESTION_GROUPS[index];
     const button=help.querySelectorAll('[data-action="search-question-group"]')[index];
