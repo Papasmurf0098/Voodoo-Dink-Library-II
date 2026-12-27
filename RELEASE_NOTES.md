@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
+**Candidate 887:** Brunch sides shortcut and exact standalone price reference (five verified Brunch Odds N’ Ends), also surfaced for compatible budget queries. Separate from regular pairing records, substitutions and add-ons.
+
 **Candidate 886:** Find the Kids Menu immediately in the dish finder (or type kids mac / kids sides); 13 grouped exact printed choices and the one-side/soft-drink rule, no invented price or pairing.
 
 **Candidate 885:** Preserve the comparison zero-sourced-result regression with a synthetic unavailable-source fixture now that Straight Edge is explicitly sourced. No application behavior or evidence changed.

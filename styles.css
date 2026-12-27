@@ -1255,3 +1255,5 @@ body { background-color: var(--obsidian); }
 .dish-kids-reference { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 10px 12px; margin-block: 8px; overflow-wrap: anywhere; }
 .dish-kids-reference h3, .dish-kids-reference h4 { margin: 8px 0 4px; color: var(--gold); }
 .dish-kids-reference ul { padding-inline-start: 1.25em; margin-block: 4px 8px; }
+
+.dish-ordering-shortcuts { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-block: 4px; }

@@ -27,7 +27,7 @@ import {
   isAdditionalTastingScope,
   searchMatchContext,
   searchMatchExcerpts,
-  searchDishes, prepareDishSearch, searchDishLookup, parseRegularDishPriceQuery, matchingRegularDishPriceRates, matchingRegularDrinkPriceRates, searchDishRegularOptions, dishRegularOptionMatches, getDishMenuLinks, getPublishedDishLookupRate, getPublishedRegularDishRate, getPublishedDessertDishRate, getPublishedRegularDishRates, regularDishPriceNeedsRecheck, getPublishedDishServiceRates, getPublishedLunchComboScope, YOU_PICK_TWO_PRICE_REFERENCE,
+  searchDishes, prepareDishSearch, searchDishLookup, searchBrunchStandaloneOrdering, parseRegularDishPriceQuery, matchingRegularDishPriceRates, matchingRegularDrinkPriceRates, searchDishRegularOptions, dishRegularOptionMatches, getDishMenuLinks, getPublishedDishLookupRate, getPublishedRegularDishRate, getPublishedDessertDishRate, getPublishedRegularDishRates, regularDishPriceNeedsRecheck, getPublishedDishServiceRates, getPublishedLunchComboScope, YOU_PICK_TWO_PRICE_REFERENCE,
   DISH_SERVICES,DISH_PROGRAMS,DISH_LOOKUP_SERVICES,dishServiceMatches,dishLookupServiceLabel,getVenueDishDayShortcut,
   dishSearchAlias, dishServiceContextMatch,
   searchComparison,
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 886;
+const APP_REVISION = 887;
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
 const COMPARE_STEP = 8;
@@ -514,7 +514,8 @@ function renderShell() {
             <summary>Find a dish or menu special</summary>
             <label for="dishLookupInput">Search recorded dishes or special names</label>
             <input id="dishLookupInput" type="search" class="select-control" placeholder="e.g. crab, Wednesday, under $20" autocomplete="off" />
-            <button type="button" class="text-button dish-kids-jump" data-action="dish-kids-menu" aria-controls="dishKidsMenu" aria-expanded="false">Kids Menu (ordering reference)</button>
+            <div class="dish-ordering-shortcuts"><button type="button" class="text-button dish-kids-jump" data-action="dish-kids-menu" aria-controls="dishKidsMenu" aria-expanded="false">Kids Menu</button>
+            <button type="button" class="text-button dish-kids-jump" data-action="dish-brunch-standalone" aria-controls="dishBrunchStandalone" aria-expanded="false">Brunch sides</button></div>
             <section id="dishKidsMenu" class="dish-kids-reference" aria-labelledby="dishKidsMenuTitle" hidden>
               <h3 id="dishKidsMenuTitle">Kids Menu · Kids 12 &amp; Under</h3>
               <p>Served with choice of one side and soft drink.</p>
@@ -522,6 +523,12 @@ function renderShell() {
               <h4>Sides</h4><ul><li>Cajun waffle fries</li><li>Celery &amp; Carrots</li><li>Side Salad</li><li>Sliced Apples</li><li>Seasonal Veggies</li></ul>
               <h4>Desserts</h4><ul><li>Beignet</li><li>Ice Cream Scoop</li></ul>
               <p class="dish-lookup-note">Prices, specific soft drink choices and meal hours are not stated. Dessert is not stated as included. Confirm current availability and preparation; not allergen verification. Separate from regular dishes and drink pairings.</p>
+              <a class="text-button dish-kids-jump" href="https://voodoobayou.com/menu/" target="_blank" rel="noopener noreferrer">Official menu ↗ · checked Dec 27, 2026</a>
+            </section>
+            <section id="dishBrunchStandalone" class="dish-kids-reference" aria-labelledby="dishBrunchStandaloneTitle" hidden>
+              <h3 id="dishBrunchStandaloneTitle">Brunch · Odds N’ Ends</h3>
+              <ul id="dishBrunchStandaloneRows"></ul>
+              <p class="dish-lookup-note">Standalone menu prices, not included side choices or add-on charges. Separate ordering reference, not pairing records. Confirm actual price, portion and availability.</p>
               <a class="text-button dish-kids-jump" href="https://voodoobayou.com/menu/" target="_blank" rel="noopener noreferrer">Official menu ↗ · checked Dec 27, 2026</a>
             </section>
             <label class="switch-row" for="dishRegularOptionsOnly"><input id="dishRegularOptionsOnly" type="checkbox" aria-describedby="dishRegularOptionsScope" /> <span id="dishRegularOptionsLabel">Regular add-ons &amp; requests only</span></label>
@@ -1162,11 +1169,12 @@ function handleClick(event) {
 
   if (!actionTarget) return;
   const action = actionTarget.dataset.action;
-  if(action==='dish-kids-menu'){
+  if(action==='dish-kids-menu'||action==='dish-brunch-standalone'){
     if(state.foodUnavailable||studyRound||!actionTarget.isConnected||!document.querySelector('#dishLookup').open)return;
     const field=document.querySelector('#dishLookupInput');
     document.querySelector('#dishRegularOptionsOnly').checked=false;
-    field.value='Kids Menu';field.dispatchEvent(new window.Event('input',{bubbles:true}));field.focus({preventScroll:true});
+    if(action==='dish-brunch-standalone')document.querySelector('#dishServiceSelect').value='Brunch';
+    field.value=action==='dish-kids-menu'?'Kids Menu':'Brunch sides';field.dispatchEvent(new window.Event('input',{bubbles:true}));field.focus({preventScroll:true});
     return;
   }
   if(action==='browse-menu-linked-dish'){
@@ -4005,9 +4013,10 @@ function renderProgramPriceScope(id,rate,dish) {
 }
 
 function hideDishPricePracticeClues(){
-  for(const id of ['dishLookupResults','dishLookupCount','dishExactMatchToggle','dishSpecialDescriptionsToggle','dishRegularPriceScope','dishProgramPriceScope','dishPriceLookupScope','dishLookupEmpty','dishHappyHourRates','dishKidsMenu','selectedDish'])document.querySelector('#'+id).hidden=true;
+  for(const id of ['dishLookupResults','dishLookupCount','dishExactMatchToggle','dishSpecialDescriptionsToggle','dishRegularPriceScope','dishProgramPriceScope','dishPriceLookupScope','dishLookupEmpty','dishHappyHourRates','dishKidsMenu','dishBrunchStandalone','selectedDish'])document.querySelector('#'+id).hidden=true;
   document.querySelector('#dishSpecialDescriptionsToggle').disabled=true;
   document.querySelector('[data-action="dish-kids-menu"]').setAttribute('aria-expanded','false');
+  document.querySelector('[data-action="dish-brunch-standalone"]').setAttribute('aria-expanded','false');
   document.querySelector('[data-action="dish-lookup-more"]').hidden=true;
 }
 // Local lookup controls do not alter the shareable drink selection. Refresh
@@ -4070,6 +4079,13 @@ function renderDishLookup({syncStudy=true}={}) {
   if(!kidsScope&&kids.contains(document.activeElement))field.focus({preventScroll:true});
   kids.hidden=!kidsScope||localDishStudyMode(studyRound?.mode);
   kidsJump.setAttribute('aria-expanded',String(!kids.hidden));
+  const standalone=optionsOnly||kidsScope?[]:searchBrunchStandaloneOrdering(field.value,service.value);
+  const standalonePanel=document.querySelector('#dishBrunchStandalone'),standaloneRows=document.querySelector('#dishBrunchStandaloneRows');
+  if(!standalone.length&&standalonePanel.contains(document.activeElement))field.focus({preventScroll:true});
+  standalonePanel.hidden=!standalone.length||localDishStudyMode(studyRound?.mode);
+  document.querySelector('[data-action="dish-brunch-standalone"]').setAttribute('aria-expanded',String(!standalonePanel.hidden));
+  const standaloneMarkup=standalone.map(row=>`<li>${escapeHtml(row.name)} · ${escapeHtml(row.rate)}</li>`).join('');
+  if(standaloneRows.innerHTML!==standaloneMarkup)standaloneRows.innerHTML=standaloneMarkup;
   const priceQuery=!optionsOnly&&parseRegularDishPriceQuery(field.value);
   const lookupSearch=optionsOnly?searchDishRegularOptions:searchDishLookup;
   const matchesSelection=dish=>!only||selectionDishCounts.get(dish.id)>0;
@@ -4132,7 +4148,7 @@ function renderDishLookup({syncStudy=true}={}) {
   const focused=deck.contains(document.activeElement)?document.activeElement:null;
   const focusedId=focused?.dataset?.dish;
   const empty=document.querySelector('#dishLookupEmpty');
-  empty.hidden=kidsScope||results.length>0;
+  empty.hidden=kidsScope||standalone.length>0||results.length>0;
   if(!empty.hidden){
     const recorded=lookupSearch(state.food,field.value,service.value).filter(dish=>!dishLookupExactId||dish.id===dishLookupExactId);
     const message=priceQuery?.kind==='range'&&!priceQuery.valid?regularPriceRangeNote(priceQuery).trim():priceQuery&&Object.hasOwn(DISH_PROGRAMS,service.value)?'Regular price lookup does not search special rates. Show all services or choose an ordinary meal service.':dishLookupExactId?'The selected exact dish has no matches with this service and drink selection. Change service or show all matching dishes.':only&&recorded.length
@@ -4185,7 +4201,7 @@ function renderDishLookup({syncStudy=true}={}) {
   const descriptionLabel=(descriptionsShown?'Hide':'Show')+' regular dish descriptions';
   if(descriptionButton.textContent!==descriptionLabel)descriptionButton.textContent=descriptionLabel;
 
-  const summary = kidsScope?'Kids Menu reference · 13 listed choices':`${results.length} ${results.length===1?'dish':'dishes'} · Showing ${visible.length}`;
+  const summary = kidsScope?'Kids Menu reference · 13 listed choices':`${results.length} ${results.length===1?'dish':'dishes'} · Showing ${visible.length}`+(standalone.length?' · '+standalone.length+' standalone brunch '+(standalone.length===1?'reference':'references'):'');
   if (count.textContent !== summary) count.textContent = summary;
   const markup = priced.map(({dish,rate,regularRate,comboScope,priceMatches})=>{
     if(optionsOnly){

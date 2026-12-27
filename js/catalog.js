@@ -1081,6 +1081,26 @@ export function matchingRegularDishPriceRates(dish,query,service=''){
     return matchedParts.length?[{...rate,matchedParts}]:[];
   });
 }
+// Standalone ordering prices printed in Brunch · Odds N’ Ends. These are
+// intentionally not dish pairing records or prices for included substitutions.
+const BRUNCH_STANDALONE_ORDERING=Object.freeze([
+  Object.freeze({name:'Cheddar Waffle',rate:'$10'}),
+  Object.freeze({name:'Multi-grain Toast',rate:'$6'}),
+  Object.freeze({name:'Bacon',rate:'$8'}),
+  Object.freeze({name:'Sausage',rate:'$9'}),
+  Object.freeze({name:'Breakfast Potatoes',rate:'$9'}),
+]);
+export function searchBrunchStandaloneOrdering(query='',service=''){
+  if(service&&service!=='Brunch')return [];
+  const price=parseRegularDishPriceQuery(query);
+  if(price)return BRUNCH_STANDALONE_ORDERING.filter(row=>regularPricePartMatches(row.rate,price));
+  const normalized=normalizeText(query),explicit=normalized.startsWith('brunch ');
+  if((service==='Brunch'&&!normalized)||['brunch sides','brunch side','odds n ends','odds and ends','brunch odds n ends','brunch odds and ends'].includes(normalized))return [...BRUNCH_STANDALONE_ORDERING];
+  const term=explicit?normalized.slice(7):normalized;
+  if(!explicit&&service!=='Brunch'&&!['cheddar waffle','multi grain toast','multigrain toast','breakfast potatoes'].includes(term))return [];
+  return BRUNCH_STANDALONE_ORDERING.filter(row=>normalizeText(row.name)===term||(row.name==='Multi-grain Toast'&&term==='multigrain toast'));
+}
+
 export function searchDishLookup(dishes,query='',service=''){
   const price=parseRegularDishPriceQuery(query);
   return price?dishes.filter(dish=>matchingRegularDishPriceRates(dish,price,service).length).sort((a,b)=>a.name.localeCompare(b.name)):searchDishes(dishes,query,service);
