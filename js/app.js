@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1201;
+const APP_REVISION = 1202;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -5499,6 +5499,12 @@ function updateSeparateTableNameSearch(value){
   if(query!==prospect.query){tablePairing.separateSearch={key:prospect.key,query};delete tablePairing.separatePreview;}
   renderSeparateTableOptions(...prospect.dishes,false);syncUrl();return true;
 }
+function separateTableGuidance(entry,pair,selection){
+  if(selection.legacy)return pairingGuidance(entry,pair);
+  const notes=pairingGuidance(entry,pair,{includeReferenceNote:false});
+  if(entry.pairingReview?.conditional||pair.conditional)notes.unshift('Reference match; confirm bottle or recipe.');
+  return notes;
+}
 function separateTablePalateMarkup(entry){
   const preview=pairingPrimaryPreviewMarkup(entry,'table-pairing-flavor table-separate-palate');
   const reference=entry.research?.profileLevel||'';
@@ -5537,7 +5543,7 @@ function renderSeparateTableOptions(primary,second,hasShared){
   };
   const jumpEnabled=!selection.legacy&&shown[0].length>=SEPARATE_TABLE_JUMP_THRESHOLD;
   const groupNav=(forward)=>jumpEnabled?'<button type="button" id="'+(forward?'tableSeparateSecondJump':'tableSeparateFirstReturn')+'" class="text-button table-separate-navigation" data-action="'+(forward?'table-separate-second-jump':'table-separate-first-return')+'" data-scope-key="'+escapeAttribute(previewKey)+'" aria-controls="tableSeparateDish'+(forward?'1':'0')+'">'+escapeHtml((forward?'Jump to ':'Back to ')+dishes[forward?1:0].name+(forward?' ↓':' ↑'))+'</button>':'';
-  const markup=groupNav(true)+dishes.map((dish,index)=>`<section data-separate-dish="${escapeAttribute(dish.id)}" aria-labelledby="tableSeparateDish${index}"><h3 id="tableSeparateDish${index}" tabindex="-1">${escapeHtml(dish.name)} (${query?filtered[index].length+' of '+groups[index].length+' matching':groups[index].length})</h3>${index===1?groupNav(false):''}${shown[index].length<filtered[index].length?'<p>First '+shown[index].length+' alphabetically; not a ranking.</p>':''}${!groups[index].length?'<p>No reviewed menu-listed suggestion in this selection.</p>':!filtered[index].length?'<p>No separate option matches this name search.</p>':''}<ul>${shown[index].map(({entry,pair})=>`<li data-separate-drink="${escapeAttribute(entry.id)}"><button type="button" class="text-button table-separate-open" data-drink-id="${escapeAttribute(entry.id)}" data-separate-dish="${escapeAttribute(dish.id)}" data-table-primary="${escapeAttribute(primary.id)}" data-table-secondary="${escapeAttribute(second.id)}" aria-label="Open ${escapeAttribute(entry.name)} for ${escapeAttribute(dish.name)}"><strong>${escapeHtml(entry.name)}</strong> ↗</button>${priceMarkup(entry)}${selection.legacy?'':separateTablePalateMarkup(entry)}<p>${escapeHtml(pair.reason||'No specific pairing reason documented.')}</p>${pairingGuidance(entry,pair).map(note=>`<small>${escapeHtml(note)}</small>`).join('')}</li>`).join('')}</ul>${moreMarkup(dish,index)}</section>`).join('');
+  const markup=groupNav(true)+dishes.map((dish,index)=>`<section data-separate-dish="${escapeAttribute(dish.id)}" aria-labelledby="tableSeparateDish${index}"><h3 id="tableSeparateDish${index}" tabindex="-1">${escapeHtml(dish.name)} (${query?filtered[index].length+' of '+groups[index].length+' matching':groups[index].length})</h3>${index===1?groupNav(false):''}${shown[index].length<filtered[index].length?'<p>First '+shown[index].length+' alphabetically; not a ranking.</p>':''}${!groups[index].length?'<p>No reviewed menu-listed suggestion in this selection.</p>':!filtered[index].length?'<p>No separate option matches this name search.</p>':''}<ul>${shown[index].map(({entry,pair})=>`<li data-separate-drink="${escapeAttribute(entry.id)}"><button type="button" class="text-button table-separate-open" data-drink-id="${escapeAttribute(entry.id)}" data-separate-dish="${escapeAttribute(dish.id)}" data-table-primary="${escapeAttribute(primary.id)}" data-table-secondary="${escapeAttribute(second.id)}" aria-label="Open ${escapeAttribute(entry.name)} for ${escapeAttribute(dish.name)}"><strong>${escapeHtml(entry.name)}</strong> ↗</button>${priceMarkup(entry)}${selection.legacy?'':separateTablePalateMarkup(entry)}<p>${escapeHtml(pair.reason||'No specific pairing reason documented.')}</p>${separateTableGuidance(entry,pair,selection).map(note=>`<small>${escapeHtml(note)}</small>`).join('')}</li>`).join('')}</ul>${moreMarkup(dish,index)}</section>`).join('');
   if(content.innerHTML!==markup)content.innerHTML=markup;
   detail.hidden=false;
 }
