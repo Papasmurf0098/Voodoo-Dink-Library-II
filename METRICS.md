@@ -44,3 +44,5 @@ Exact verified documentation through 929: [Through 929](METRICS_HISTORY_through-
 - Candidate 938 synthetic catalog fixtures: exact You Pick 2 + Fried Oyster Po’ Boy + Wine 1→2 reviewed profiles; exact You Pick 2 + Wings all families 3→12 with only food phrase cleared. No data or real-world behavior claim.
 
 Exact verified documentation through 939: [Through 939](METRICS_HISTORY_through-939.md). [Manifest](audits/docs-archive-through-939.json).
+
+Exact verified documentation through 947: [Through 947](METRICS_HISTORY_through-947.md). [Manifest](audits/docs-archive-through-947.json).

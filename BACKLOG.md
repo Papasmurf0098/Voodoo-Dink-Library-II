@@ -18,3 +18,5 @@ Exact verified documentation through 916: [Through 916](BACKLOG_HISTORY_through-
 Exact verified documentation through 929: [Through 929](BACKLOG_HISTORY_through-929.md). [Manifest](audits/docs-archive-through-929.json).
 
 Exact verified documentation through 939: [Through 939](BACKLOG_HISTORY_through-939.md). [Manifest](audits/docs-archive-through-939.json).
+
+Exact verified documentation through 947: [Through 947](BACKLOG_HISTORY_through-947.md). [Manifest](audits/docs-archive-through-947.json).

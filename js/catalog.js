@@ -1032,6 +1032,18 @@ export const dishLookupServiceLabel=service=>Object.hasOwn(DISH_PROGRAMS,service
 // Dated program headings, not a schedule/holiday/opening-hours assertion.
 // Calendar-day choice is in venue time, independent of device time zone.
 const VENUE_DAY_DISH_SHORTCUTS=Object.freeze({Monday:'program:you-pick-2',Tuesday:'program:fat-tuesdays',Wednesday:'program:wild-oyster-wednesday',Thursday:'program:prime-rib-thursday',Friday:'program:you-pick-2',Saturday:'Brunch',Sunday:'Brunch'});
+// Ambiguous exact wording offers both independent source routes, never a
+// merged special list or a claim of current service.
+export function isVenueDayChoiceQuery(query){
+  const words=normalizeText(query),subject=exactProgramQuestionSubject(words);
+  const aliases=['todays specials','today specials'];
+  return aliases.includes(words)||aliases.includes(subject);
+}
+export function isVenueDayFoodQuery(query){
+  const words=normalizeText(query),subject=exactProgramQuestionSubject(words);
+  const aliases=['todays food specials','today food specials','todays dish specials','today dish specials','todays food special','todays dish special'];
+  return aliases.includes(words)||aliases.includes(subject);
+}
 export function getVenueDishDayShortcut(date=new Date()){
   try{
     const day=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'long'}).format(date);
@@ -1046,6 +1058,11 @@ const VENUE_DAY_BEVERAGE_QUERY=Object.freeze({
   Monday:'bourbon bash drinks',Tuesday:'fat tuesday drinks',Wednesday:'happy hour menu',
   Thursday:'happy hour menu',Friday:'happy hour menu',Saturday:'brunch drink special',Sunday:'brunch drink special'
 });
+export function isVenueDayBeverageQuery(query){
+  const words=normalizeText(query),subject=exactProgramQuestionSubject(words);
+  const aliases=['todays drink specials','today drink specials','todays beverage specials','today beverage specials','todays drink special','todays beverage special'];
+  return aliases.includes(words)||aliases.includes(subject);
+}
 export function getVenueBeverageDayShortcut(date=new Date()){
   const day=getVenueDishDayShortcut(date)?.day;
   const query=day&&VENUE_DAY_BEVERAGE_QUERY[day],count=query?getDailyDrinkSpecialRows(query).length:0;
