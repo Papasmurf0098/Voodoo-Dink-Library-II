@@ -14,6 +14,18 @@
 
 **Verified revision 947 ([PR261](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/261)):** Exact CI 1,695/1,695 each zone, Pages all3 success, 195/195 exact public files; browser unavailable for visual check.
 
+**Verified revision 954 ([PR262](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/262)):** 1,714 tests passed in each CI zone; 201 exact published paths. Actual simulated 320px/200% source and pairing workflows had no measured overflow or undersized controls.
+
+**Candidate 959:** Archive actual verified 954 development documentation without losing recovery history.
+
+**Candidate 958:** Weekday group charts link the distinct Happy Hour bar-only source, preserving separate terms and exact return.
+
+**Candidate 957:** A generic weekday lookup offers counted food-to-pairing recovery only after explicit compatible dish selection; validated same-tab context survives reload.
+
+**Candidate 956:** Separate brunch beverage source references now link directly, preserving exact terms, prior query and selection.
+
+**Candidate 955:** Recorded Monday drink lookup adds the separate source-listed wine bottle roster, retaining exact filter counts and original-question return.
+
 **Candidate 954:** Archive actual verified 947 development documentation without losing recovery history.
 
 **Candidate 953:** On returning to a suspended tab after venue midnight, dated source choices and pairing counts refresh without changing user selection or opening a reference.
@@ -101,3 +113,5 @@ Exact verified documentation through 929: [Through 929](RELEASE_NOTES_HISTORY_th
 Exact verified documentation through 939: [Through 939](RELEASE_NOTES_HISTORY_through-939.md). [Manifest](audits/docs-archive-through-939.json).
 
 Exact verified documentation through 947: [Through 947](RELEASE_NOTES_HISTORY_through-947.md). [Manifest](audits/docs-archive-through-947.json).
+
+Exact verified documentation through 954: [Through 954](RELEASE_NOTES_HISTORY_through-954.md). [Manifest](audits/docs-archive-through-954.json).
