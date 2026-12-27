@@ -14,7 +14,11 @@ export async function mount(search = '', options = {}) {
   const dom = new JSDOM(html, { url: `https://example.com/library/${search}`, pretendToBeVisual: true });
   const win = dom.window;
   win.scrollTo = ({ top }) => Object.defineProperty(win, 'scrollY', { value: top, configurable: true });
-  if(options.initialHistory)win.history.replaceState(options.initialHistory,'',win.location.href);
+  if(options.initialBackEntry){
+    const current=win.location.href;
+    win.history.replaceState(options.initialBackEntry.state,'',options.initialBackEntry.route);
+    win.history.pushState(options.initialHistory,'',current);
+  }else if(options.initialHistory)win.history.replaceState(options.initialHistory,'',win.location.href);
   if(options.onScrollIntoView)win.HTMLElement.prototype.scrollIntoView=function(settings){options.onScrollIntoView(this.id,settings);};
   for (const key of ['window', 'document', 'location', 'history', 'localStorage', 'navigator']) {
     Object.defineProperty(globalThis, key, { value: key === 'window' ? win : win[key], configurable: true });
