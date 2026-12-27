@@ -19,6 +19,9 @@ Verified live 981: [PR267](https://github.com/Papasmurf0098/Voodoo-Dink-Library-
 Earlier 976,971,965,959 verification: [981 recovery archive](NEXT_SESSION_HISTORY_through-981.md), [976 recovery archive](NEXT_SESSION_HISTORY_through-976.md), [971 recovery archive](NEXT_SESSION_HISTORY_through-971.md), [965 archive](NEXT_SESSION_HISTORY_through-965.md), [959 archive](NEXT_SESSION_HISTORY_through-959.md).
 
 ## Resume the current batch
+## Candidate 990 — source-only exact results no longer look like failed searches.
+
+Exact drink/menu references and general guide labeled distinctly only when no ordinary cards; remove redundant empty card. Genuine counts, special menus, excluded names and unknown queries unchanged; stale ready status clears immediately. RED2→GREEN3; final21/21 each zone.
 ## Candidate 989 — smallest viewport uses more text width.
 
 At ≤360px shell/panel/button side gutters reclaim 20px of expected internal answer width (229→249 CSS px in 320px stress view), no font reduction, clipping or fixed height. Actual after pending; RED1→GREEN1; final51/51 each zone.

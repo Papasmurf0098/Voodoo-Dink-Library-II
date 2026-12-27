@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 989;
+const APP_REVISION = 990;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -933,6 +933,7 @@ function bindEvents() {
   const commitSearch = (event) => {
     cancelSearch();
     state.query = event.target.value;
+    if(elements.resultCount.dataset.sourceOnlyReference==='true'){elements.resultCount.dataset.sourceOnlyReference='false';elements.resultCount.textContent='Searching…';elements.stageSummary.textContent='Searching…';}
     document.querySelector('#orderingReferenceAlternative').hidden=true;
     document.querySelector('#dailyDrinkReference').hidden=true;
     document.querySelector('#programReferenceOpen').disabled=true;
@@ -2889,6 +2890,16 @@ function renderStyleGuide() {
     </section>`).join('')}` : '';
 }
 
+// A named source is not a matching catalog card. When it is the only
+// answer, label it as a reference instead of reporting a misleading zero
+// followed by a second empty-state message.
+function sourceOnlyReferenceLabel(){
+  if(drinkQuestionProspect())return 'Exact drink reference';
+  const food=foodProgramQueryProspect();
+  if(food?.kind==='dish-price'||food?.kind==='dish-detail')return 'Exact menu reference';
+  if(styleQuestionProspect())return 'General style guide';
+  return '';
+}
 function renderStageHeader(filtered) {
   const scopeLabels = { all: 'Full collection', favorites: 'Saved collection', recent: 'Recently viewed' };
   elements.stageKicker.textContent = state.category !== 'All' ? `${state.family === 'Spirit' ? 'Spirits' : state.family} collection` : scopeLabels[state.scope] || 'Collection';
@@ -2908,8 +2919,9 @@ function renderStageHeader(filtered) {
   if(state.ingredientsOnly)descriptors.push('Ingredient references');
   if(state.tastingOnly)descriptors.push(state.tastingStage?'Tasting · '+state.tastingStage:'Tasting notes');
   if (state.query) descriptors.push(`“${state.query}”`);
+  const reference=filtered.length?'':sourceOnlyReferenceLabel();
   elements.stageSummary.textContent = descriptors.length
-    ? `${filtered.length} matching profile${filtered.length === 1 ? '' : 's'} · ${descriptors.join(' · ')}`
+    ? `${reference||filtered.length+' matching profile'+(filtered.length===1?'':'s')} · ${descriptors.join(' · ')}`
     : `${filtered.length} profiles · Choose a category, explore a flavor, find your pour.`;
 }
 
@@ -3218,7 +3230,9 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
   priceNote.hidden=!exactPrice||Boolean(studyRound);
   const regularPriceScan=renderRegularPriceScan(results,visible);
   const searchContext = JSON.stringify([state.trainingOnly,state.trainingField,state.ingredientsOnly,state.tastingOnly,state.tastingStage,normalizeText(state.query),state.flavor,exactStrength,exactPrice,state.menuSection,regularPriceScan,state.strengthScope==='label-check-needed',numericStrengthEvidenceActive()]);
-  elements.resultCount.textContent = `${results.length} ${results.length === 1 ? 'profile' : 'profiles'}`;renderPartialFoodProgramRecovery(results.length);
+  const reference=results.length?'':sourceOnlyReferenceLabel();
+  elements.resultCount.dataset.sourceOnlyReference=String(Boolean(reference));
+  elements.resultCount.textContent = reference||`${results.length} ${results.length === 1 ? 'profile' : 'profiles'}`;renderPartialFoodProgramRecovery(results.length);
   renderProgramPriceScope("drinkProgramPriceScope",exactPrice?null:visible.map(entry=>getPublishedCocktailProgramRate(entry,state.menuSection)).find(Boolean),false);
   renderMenuScopeRecovery(navigationCounts,results.length);
   renderDailyDrinkReference();renderMenuSectionQueryJump();renderProgramReferenceChooser();
@@ -8811,8 +8825,7 @@ function emptyState(counts,strengthCounts=new Map(),tastingCounts=new Map(),dish
     const recovery=normalizeText(state.query)?'Search all saved':Object.entries(FILTER_DEFAULTS).some(([key,value])=>state[key]!==value)?'Show matching saved':'Show all saved';
     return `<div class="empty-state"><span>${icon('bookmark')}</span><h2>No available label checks</h2><p>${hint}Other Saved and unavailable references remain unchanged.</p><button class="button" data-action="remove-filter" data-filter="savedGroup">${recovery}</button></div>`;
   }
-  if(drinkQuestionProspect())return '<div class="empty-state service-query-empty"><p>The question names a recorded profile reference. Open its scoped source above; drink filters stay unchanged.</p></div>';
-  if(styleQuestionProspect())return '<div class="empty-state service-query-empty"><p>This question names a general category guide, not a particular menu drink. Open its sourced explanation above; drink filters stay unchanged.</p></div>';
+  if(sourceOnlyReferenceLabel())return '';
   const questionPair=pairingQuestionProspect();
   if(questionPair)return questionPair.scopeBlocked?'<div class="empty-state service-query-empty"><p>The requested drink family is outside your selected family or category. Change the filter explicitly to see the scoped pairing question; no selection was changed.</p></div>':questionPair.blocked?'<div class="empty-state service-query-empty"><p>No reviewed suggestions are documented for the first named dish; shared pairing cannot be established. This is an evidence gap, not an unsuitable pairing.</p></div>':'<div class="empty-state service-query-empty"><p>The question names exact listed '+(questionPair.second?'dishes':'dish')+'. Use the reviewed-pairing action above; your selection stays unchanged until you choose it.</p></div>';
   const selectedDish=state.food.find(dish=>dish.id===state.dish);
