@@ -21,6 +21,10 @@ Earlier 981,976,971,965,959 verification: [987 recovery archive](NEXT_SESSION_HI
 
 ## Resume the current batch
 
+## Candidate 994 — positive ingredient-word questions reuse existing recipe references.
+
+"What drinks use orgeat?" or cocktail-specific question offers exact prospective word-match count, explicit family and corpus selection, unchanged filters, no allergy/absence claims. Unknown/negated/ambiguous requests hidden, incompatible family disabled. Browser Back verified; in-app return next. RED3→GREEN4; 14/14 both zones.
+
 ## Candidate 993 — restrict navigation to valid visible controls.
 
 Synthetic regression: unrelated scope metadata left Saved, and an unavailable category changed Whiskey route. Constrain native selectors, membership and visible scope; preserve child-label activation. RED2→GREEN3; 10/10 both zones with prior label/pairing regressions.
