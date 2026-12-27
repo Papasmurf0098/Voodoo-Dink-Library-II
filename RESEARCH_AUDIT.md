@@ -758,3 +758,7 @@ The existing [December 26 remaining price ledger](audits/regular-food-remaining-
 ## Candidate 813 · five additional exact mixed product observations
 
 [Source ledger](audits/independent-mixed-813-2026-12-27.json): Stella 2022 review, Single in Havana 2025 review, Spearfish 2018 contextual review (no assigned stages), exact Belle Meade 2026 barrel/bottle, and Pimm’s 2011 product notes before mixed-drink recipes. Reviewer articles and exact samples are scoped; not current venue bottle or ABV confirmation. Prior291 unchanged.
+
+### December 27, 2026 · five previously uncovered exact reference samples (819 candidate)
+
+[Sample ledger](audits/independent-conditional-819-2026-12-27.json) includes exact dates, sources, scoped stages and limitations. The pictured Kosher Straight Rye label is distinct from the article’s misquoted Rye Recipe Bourbon blurb; its own first-person tasting is used. Named retailer staff review (86.8 proof 8-year Ancient Cask) and 2023 Vin de France merchant sheet are explicitly attributed, not anonymous independent blind panels. No venue strength, vintage, recipe, ingredients or stock conclusion. Prior 296 samples and primary records remain byte-identical.

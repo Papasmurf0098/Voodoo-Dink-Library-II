@@ -16,7 +16,7 @@ const cases=[
 ];
 test('five exact independently dated whiskey sample references retain identity, strength and release boundaries',()=>{
  for(const [id,year,...terms] of cases){const e=get(id),r=ref(e);assert.ok(r,id);assert.equal(r.name,e.name);assert.equal(r.family,e.family);assert.equal(r.sampleYear,year);for(const term of terms)assert.ok(r.dateLabel.includes(term),id+' '+term);assert.equal(ref({...e,name:e.name+' other release'}),null);assert.equal(ref({...e,duplicateOf:'other'}),null);assert.ok(!e.research.sources.some(s=>s.url===r.sourceUrl),id);}
- assert.equal(get(cases[0][0]).strength.abv,undefined);assert.equal(get(cases[2][0]).strength.abv,undefined);assert.equal(get(cases[3][0]).strength.abv,undefined);assert.equal(ref(get('jeffersons-reserve-very-old-very-small-batch-style-bottling')),null);
+ assert.equal(get(cases[0][0]).strength.abv,undefined);assert.equal(get(cases[2][0]).strength.abv,undefined);assert.equal(get(cases[3][0]).strength.abv,undefined);assert.notEqual(ref(get('jeffersons-reserve-very-old-very-small-batch-style-bottling')).sourceUrl,ref(get(cases[4][0])).sourceUrl);assert.match(ref(get('jeffersons-reserve-very-old-very-small-batch-style-bottling')).dateLabel,/batch 176.*2013 of 2400/);
  const ledger=JSON.parse(readFileSync(new URL('audits/independent-conditional-811-2026-12-26.json',root),'utf8'));assert.equal(ledger.baselineTotal,286);assert.equal(ledger.total,291);for(const {id,...sample} of ledger.samples)assert.deepEqual(ref(get(id)),sample);
  assert.deepEqual(referenceIdsAfterCount(286).slice(0,5).sort(),cases.map(x=>x[0]).sort());for(const [id] of cases)assert.ok(expectedReferenceIds().includes(id));
 });

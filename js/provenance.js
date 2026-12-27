@@ -5440,6 +5440,121 @@ const INDEPENDENT_TASTING_REFERENCES = Object.freeze({
         "line": "Overall light in character."
       }
     ]
+  },
+  "jeffersons-reserve-very-old-very-small-batch-style-bottling": {
+    "family": "Whiskey",
+    "name": "Jefferson's Reserve Very Old / Very Small Batch style bottling",
+    "sampleYear": "2014",
+    "dateLabel": "August 8, 2014 tasting of historical Very Old Very Small Batch, batch 176, bottle 2013 of 2400, 90.2 proof; not confirmation of venue expression",
+    "checkedAt": "2026-12-27",
+    "sourceName": "Simon Difford / Difford’s Guide",
+    "sourceUrl": "https://www.diffordsguide.com/beer-wine-spirits/1399/jeffersons-reserve-small-batch",
+    "rows": [
+      {
+        "stage": "Aroma",
+        "line": "Popcorn and vanilla with raisin, peach and subtle ginger; water accentuates the fruit and spice."
+      },
+      {
+        "stage": "Texture / palate",
+        "line": "Nearly chewy texture, dry smoky oak, salted buttery corn, toffee and dried-fruit cake spice."
+      },
+      {
+        "stage": "Finish",
+        "line": "Buttery corn, cinnamon, ginger heat and a prolonged pepper note."
+      }
+    ]
+  },
+  "very-olde-st-nick-8-year-rye": {
+    "family": "Whiskey",
+    "name": "Very Olde St. Nick 8 Year Rye",
+    "sampleYear": null,
+    "dateLabel": "May 2023 named merchant staff tasting of Ancient Cask 8-year rye, 86.8 proof; batch and tasting date unstated; distinct from historical 82.8-proof reference",
+    "checkedAt": "2026-12-27",
+    "sourceName": "Neal Fischer / K&L Wine Merchants",
+    "sourceUrl": "https://shop.klwines.com/products/details/1491357",
+    "rows": [
+      {
+        "stage": "Aroma",
+        "line": "Dry wood, dill, sage, nougat and toffee; air brings raisin and baking spice."
+      },
+      {
+        "stage": "Palate",
+        "line": "Cooked apple, caramel and earthy herbs, with a stronger spice impression than the nose."
+      },
+      {
+        "stage": "Finish",
+        "line": "Cooling spice gives way to vanilla."
+      }
+    ]
+  },
+  "buffalo-trace-wheated-bourbon-wheat-recipe-bourbon": {
+    "family": "Whiskey",
+    "name": "Buffalo Trace wheated bourbon / wheat-recipe bourbon",
+    "sampleYear": "2020",
+    "dateLabel": "October 27, 2020 Kosher Wheat Recipe straight bourbon review, 94 proof; producer-supplied sample, possible identity only",
+    "checkedAt": "2026-12-27",
+    "sourceName": "Eric Hasman / Breaking Bourbon",
+    "sourceUrl": "https://breakingbourbon.com/review/buffalo-trace-kosher-wheat-recipe-2020-release",
+    "rows": [
+      {
+        "stage": "Aroma",
+        "line": "Soft vanilla and cinnamon, floral notes and summery fruit."
+      },
+      {
+        "stage": "Texture / palate",
+        "line": "A little creamy, with a sweet dark-fruit impression and restrained cinnamon."
+      },
+      {
+        "stage": "Finish",
+        "line": "Brief, drying oak and leather with a small bitter edge."
+      }
+    ]
+  },
+  "buffalo-trace-straight-rye-whiskey": {
+    "family": "Whiskey",
+    "name": "Buffalo Trace straight rye whiskey",
+    "sampleYear": null,
+    "dateLabel": "Purchased 47% Kosher Straight Rye with exact front label pictured; review/sample date and release unstated, conditional on venue label; not Rye Recipe Bourbon",
+    "checkedAt": "2026-12-27",
+    "sourceName": "Alex Wang / The Whiskey Shelf",
+    "sourceUrl": "https://www.thewhiskeyshelf.com/buffalo-trace-kosher-rye-whiskey/",
+    "rows": [
+      {
+        "stage": "Aroma",
+        "line": "Honeyed licorice, candied citrus, cherry, floral spice and faint caraway."
+      },
+      {
+        "stage": "Texture / palate",
+        "line": "Not thin; cherry, lychee and pineapple over licorice, honey and roasted wood, with earthy spice."
+      },
+      {
+        "stage": "Finish",
+        "line": "Lingering honeyed herbs and tropical fruit, cinnamon, nutmeg and drying oak."
+      }
+    ]
+  },
+  "eric-louis-pinot-noir": {
+    "family": "Wine",
+    "name": "Eric Louis Pinot Noir",
+    "sampleYear": "2023",
+    "dateLabel": "2023 Vin de France red Pinot Noir, merchant sommelier tasting sheet; taster name, tasting date and strength unstated; not Sancerre or current venue vintage",
+    "checkedAt": "2026-12-27",
+    "sourceName": "La Cave des Sommeliers / merchant tasting sheet",
+    "sourceUrl": "https://la-cave-des-sommeliers.com/acheter-vin/technic?p=149078#page=1",
+    "rows": [
+      {
+        "stage": "Aroma",
+        "line": "Elegant red-fruit aroma, including raspberry and cherry."
+      },
+      {
+        "stage": "Texture / palate",
+        "line": "Supple, medium-bodied and balanced."
+      },
+      {
+        "stage": "Finish",
+        "line": "Fruit carries through a medium-length finish."
+      }
+    ]
   }
 });
 export function getIndependentTastingReference(entry) {

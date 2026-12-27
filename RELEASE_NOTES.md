@@ -2,11 +2,17 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
-**Candidate 816:** Exact complementary choice table grouping and combo price now use the same dated group guard as the dish lookup. Changed or missing role evidence removes only the special grouping and rate, leaving ordinary reviewed pairing suggestions and choices. UTC14/14 and NY24/24 focused/affected.
+**Candidate 819:** Five new source-bounded observations (301 total): 2014 Jefferson Very Old batch176, named K&L Ancient Cask 8yr staff review, conditional Kosher Wheat 2020 and photographed Straight Rye, 2023 Éric Louis Vin de France merchant sheet. All 296 earlier references and primary catalog unchanged. No venue-release or strength claim. [Source ledger](audits/independent-conditional-819-2026-12-27.json).
 
-**Candidate 815:** Reuse one ephemeral normalized query for prospective dish-service counts rather than 13 independent repeated normalizations. Exact ordered IDs across 700+ actual/synthetic query-service intersections and all 42 price traces retained. Pure synthetic catalog median4.964→1.685ms (repeat4.474→1.629), mixed local-input timings; no measured phone speed claim.
+**Candidate 818:** Explicit special lookup with no verified rate retains the exact dated note and distinguishes ordinary components with the same one-tap restore. No inferred price, portion or ingredient transfers. Synthetic changed-source burger regression.
 
-**Candidate 814:** Exact historical documentation archive and concise current recovery handoff; no history removed.
+**Candidate 817:** Exact dated source note (Dec25) is distinct from rate audit (Dec26). Changed, duplicate, missing, blank or undated notes suppress only their old special rate; previously reviewed regular and separate program rates remain. Combo price requires audited choice ID and exact note rather than any same-URL record. Three direct RED→GREEN tests and 33 affected New York tests.
+
+**Verified 816:** Exact complementary choice table grouping and combo price now use the same dated group guard as the dish lookup. Changed or missing role evidence removes only the special grouping and rate, leaving ordinary reviewed pairing suggestions and choices. UTC14/14 and NY24/24 focused/affected. Combined [PR234](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/234) live; 1,373 tests each time zone, 134 exact deployed paths. Actual narrow fixture unchanged 11 choices, four shared suggestions for chicken and fries, burger hides combo rate.
+
+**Verified 815:** Reuse one ephemeral normalized query for prospective dish-service counts rather than 13 independent repeated normalizations. Exact ordered IDs across 700+ actual/synthetic query-service intersections and all 42 price traces retained. Pure synthetic catalog median4.964→1.685ms (repeat4.474→1.629), mixed local-input timings; no measured phone speed claim.
+
+**Verified 814:** Exact historical documentation archive and concise current recovery handoff; no history removed.
 
 **Verified 813:** Five independent exact sample observations fill prior named gaps: 2022 Stella Artois 5%, 2025 Single in Havana 4.5%, post-rename Spearfish Amber 2018 5.4%, Belle Meade 2026 barrel547185 bottle43 121.74 proof and 2011 Pimm’s No.1 25% product observations. 291→296, all earlier objects identical. No venue-strength inference, no staging of unassigned flavors; exact body-range search separately scoped. Focused 11/11 both zones. Broad166/168 initially found two old exact expectations after adding three beers/Pimm; targeted 6/6 prospective and 1/1 comparison green with exact missing-state coverage retained. Corrected broader suite168/168 UTC. Initial full CI identified five stale source-dependent fixtures; kept missing-source behavior verified on genuinely unreviewed profiles and corrected exact expected counts. Final corrected CI: 1,368 passed / 0 failed each timezone; all 127 public paths exact. [PR 233](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/233) · [Recovery handoff](NEXT_SESSION.md).
 
