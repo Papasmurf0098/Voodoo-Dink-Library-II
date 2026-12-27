@@ -12,6 +12,10 @@ Follow-up actual 892 desktop fixture, 05:42 UTC: reopened exact revision892, Kid
 
 ## Resume the current batch
 
+## Candidate 920 — round-trip food lookup retains exact local selection
+
+If the chart already has an open compatible food lookup (including exact Happy Hour subgroups), the existing Browse-all action becomes a focus-only Return to the current lookup. Subgroup, local words, matching-only preference and global route are unchanged. Closing the lookup or choosing incompatible service restores the original explicit Browse-all action/count, which opens all documented program dishes. Guard revalidates the local service before acting; no extra control, menu/price/pairing data changes or geometry claim. RED2→GREEN2; related22/22 each zone.
+
 ## Candidate 919 — food-first service navigation opens the matching separate beverage reference
 
 Existing Fat Tuesday and four Happy Hour food scopes (parent/bar bites/oysters/wings) now reuse the chart-return control to directly open the corresponding canonical beverage program. Source row count 6 or 1, no exact product or pairing inference. Explicit Open pushes only the global query; retains selected dish, other drink filters, open local lookup/service/words; same chart becomes a simple focus return, no duplicate history. Hidden for private/reference-only, Kids, allergen, add-on or regular budget lookup and active practice. RED2→GREEN2; an earlier combined run exposed test isolation: prior test closed a tab as soon as chart hid (synchronous), before its 90ms search debounce rendered. Wait for actual new route before closing, and for optional menu controls before clicking; retain all original assertions. Focused5/5; broad20/20 each zone after synchronization. No source data changes.

@@ -41,3 +41,5 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 - Candidate 918: exact chart → 13 Happy Hour or 5 Fat Tuesday listed food dishes in one synthetic DOM action; reverse one action. No new food records or pairings. 21/21 plus active recall guard1/1 both zones; actual mobile geometry pending.
 
 - Candidate 919: five recorded food program scopes link to two existing beverage charts (six or one source rows), one explicit action, preserves query context via Back. Resynchronizing actual optional food and debounce readiness fixes test isolation; 20/20 affected each zone; no user or device measured behavior.
+
+- Candidate 920: repeat chart↔food navigation now requires one focus action without re-entering subgroup, text or matching preference; no additional control. Related22/22 in both zones; simulated DOM, not measured physical device.
