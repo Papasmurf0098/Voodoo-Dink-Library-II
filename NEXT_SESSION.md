@@ -67,6 +67,8 @@ Verified 1092: [full recovery](NEXT_SESSION_HISTORY_through-1092.md).
 ## Verified 1127 (PR294)
 2,189 tests per zone, 405 exact paths; Chrome proof reveal/reload/return, manually selected shared dish and generic one-sided fallback verified. At 320×568/root32, generic comparison prepare and active return were both 96.6px high and hit-tested; direct proof study action was 2,011.6px above viewport, prompting 1134. [Exact archive](NEXT_SESSION_HISTORY_through-1127.md).
 
+## Candidate 1136 — exact original field study follows open source and returns to overview when disclosure closes.
+
 ## Candidate 1135 — exact primary and independent stage study action follows its source heading without duplicate controls.
 
 ## Candidate 1134 — place the single numeric study action beside the exact direct answer heading.

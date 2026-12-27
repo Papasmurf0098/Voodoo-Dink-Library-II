@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1135;
+const APP_REVISION = 1136;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -1178,6 +1178,7 @@ function bindEvents() {
     }
   });
   elements.profilePanel.addEventListener('toggle', event => {
+    if(event.target.isConnected&&event.target===elements.profilePanel.querySelector('#compareTraining'))refreshCurrentComparisonStudyShortcut();
     rememberProfilePosition();
     // A native comparison disclosure intentionally opened or closed from
     // its summary should survive an immediate reload, not just a later scroll.
@@ -6291,7 +6292,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
   const originalField=originalCompareField(drinkQuestionUnit);
   const buildCompareTarget=!fromHistory&&drinkQuestion==='compare'&&isOriginalComparison(drinkQuestionUnit)?elements.profilePanel.querySelector(originalField?'#compare-build-heading-'+originalField:'#compareBuildFieldScope')||elements.profilePanel.querySelector('#compareBuildGapTitle'):null;
   const comparedBuild=buildCompareTarget?.closest('#compareTraining');
-  if(comparedBuild)comparedBuild.open=true;
+  if(comparedBuild){comparedBuild.open=true;refreshCurrentComparisonStudyShortcut();}
   const pairingCompareTarget=!fromHistory&&drinkQuestion==='compare'&&drinkQuestionUnit==='pairing-compare'&&elements.profilePanel.querySelector('#compareOutput')?.dataset.compareDish===drinkPairingDishId?elements.profilePanel.querySelector('#comparePairingRow h4'):null;
   const ingredientCompareTarget=!fromHistory&&drinkQuestion==='compare'&&['ingredient-compare','component-compare'].includes(drinkQuestionUnit)?elements.profilePanel.querySelector(drinkQuestionUnit==='component-compare'?'#compareComponentHeading':'#compareRecordedIngredientsHeading'):null;
   const independentCompareTarget=!fromHistory&&drinkQuestion==='compare'&&independentCompareStage(drinkQuestionUnit)?elements.profilePanel.querySelector('#compareIndependentTastingTitle'):null;
@@ -7824,9 +7825,18 @@ function comparisonStudyButtonMarkup(choice){
 function positionComparisonStudyShortcut(output,slot,choice,left,right){
   const question=exactNamedDrinkComparison(state.query);
   const unit=choice&&exactComparisonPairMatches(question,left.id,right.id)?question.unit:'';
-  const heading=['abv-compare','proof-compare'].includes(unit)?'#compareStrengthHeading':unit==='price-compare'?'#compareMenuPriceHeading':primaryCompareStage(unit)?'#compareTastingStart':independentCompareStage(unit)?'#compareIndependentTastingTitle':'';
+  const original=originalCompareField(unit);
+  const heading=['abv-compare','proof-compare'].includes(unit)?'#compareStrengthHeading':unit==='price-compare'?'#compareMenuPriceHeading':primaryCompareStage(unit)?'#compareTastingStart':independentCompareStage(unit)?'#compareIndependentTastingTitle':
+    original&&output.querySelector('#compareTraining')?.open?'#compare-build-heading-'+original:'';
   const anchor=(heading&&output.querySelector(heading))||output.querySelector('.compare-output-heading');
   if(anchor&&anchor.nextElementSibling!==slot)anchor.after(slot);
+}
+function refreshCurrentComparisonStudyShortcut(){
+  if(!originalCompareField(exactNamedDrinkComparison(state.query)?.unit))return;
+  const output=elements.profilePanel.querySelector('#compareOutput');
+  if(!output||output.hidden)return;
+  const left=state.entries.find(row=>row.id===state.selectedId),right=state.entries.find(row=>row.id===output.dataset.compareId);
+  if(left&&right)refreshComparisonStudyShortcut(output,left,right);
 }
 function refreshComparisonStudyShortcut(output,left,right){
   const slot=output.querySelector('#compareStudyPrepareSlot');if(!slot)return;
@@ -7939,11 +7949,11 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen,confirmatio
   output.hidden = false;
   output.dataset.compareId=id;
   output.dataset.compareDish=choice;
-  positionComparisonStudyShortcut(output,output.querySelector('#compareStudyPrepareSlot'),prepareStudy,left,right);
   const checks=output.querySelector('#compareConfirmation');
   if(checks)checks.open=checksOpen===true;
   const builds=output.querySelector('#compareTraining');
   if(builds)builds.open=Boolean(buildsOpen);
+  positionComparisonStudyShortcut(output,output.querySelector('#compareStudyPrepareSlot'),prepareStudy,left,right);
   restoreComparisonPairingOpen(output,pairListsOpen);
   updateCompareDishControl(output,left,right);
   if (!restoring) {
