@@ -17,6 +17,10 @@ Earlier exact verified 906 and 899 details are preserved in [916 recovery archiv
 
 ## Resume the current batch
 
+## Candidate 932 — exact food searches stay actionable when optional menu is unavailable
+
+Pending and failed menu loads are explicitly separate from ordinary drink results. No fabricated count, source or stock. Failed exact source search provides contextual Retry food menu; successful explicit retry restores action focus only if same route and user has not moved; failed retry restores its own focus. Private collections and changed query reject stale notice/retry, ordinary data unaffected. RED2→GREEN2, related8/8 per zone, final4/4 including retry failure and private guard per zone.
+
 ## Candidate 931 — return from exact food lookup to global food search
 
 Focus-only return in the same exact compatible local lookup, preserving global route, selected dish, local words, and independent beverage chart action. No history or filters changed; changed local scope, closed lookup and pending global query hide and reject stale return. RED2→GREEN2, related 8/8 both zones, final closure guard 2/2 both.

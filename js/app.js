@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 931;
+const APP_REVISION = 932;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -717,6 +717,7 @@ function renderShell() {
           <button type="button" id="menuSectionQueryReturn" class="text-button dish-kids-jump" data-action="return-menu-section-query" hidden disabled></button>
           <button type="button" id="sectionProgramReferenceOpen" class="text-button dish-kids-jump" data-action="open-section-program-reference" hidden disabled></button>
           <button type="button" id="foodProgramQueryJump" class="text-button dish-kids-jump" data-action="open-exact-food-program" hidden disabled></button>
+          <div id="foodProgramQueryStatus" class="search-scope-notice" hidden><span role="status"></span><button type="button" id="foodProgramQueryRetry" class="text-button dish-kids-jump" data-action="retry-food-program-query" hidden disabled>Retry food menu</button></div>
           <div id="orderingReferenceAlternative" class="search-scope-notice" role="note" hidden><span>Separate menu ordering reference, not a drink pairing.</span><button type="button" class="text-button dish-kids-jump" data-action="open-menu-ordering-reference"></button></div>
           <button type="button" class="text-button service-label-check" data-action="review-label-candidates-queue" hidden disabled>Review Label checks</button>
           <button type="button" class="text-button service-label-check" data-action="return-label-candidates" hidden disabled>Return to label candidates</button>
@@ -900,6 +901,7 @@ function bindEvents() {
     document.querySelector('#programReferenceOpen').disabled=true;
     document.querySelector('#programReferenceDay').disabled=true;
     for(const id of ['programFoodReferenceOpen','programFoodReferenceBack','programSearchReturn','menuSectionQueryReturn','sectionProgramReferenceOpen','foodProgramQueryJump','foodProgramQueryReturn']){const button=document.querySelector('#'+id);button.hidden=true;button.disabled=true;}
+    document.querySelector('#foodProgramQueryStatus').hidden=true;document.querySelector('#foodProgramQueryRetry').hidden=true;document.querySelector('#foodProgramQueryRetry').disabled=true;
     document.querySelector('#menuSectionQueryJump').hidden=true;document.querySelector('#menuSectionQueryJump').disabled=true;
     // Do not advertise the previous query's prospective result count during
     // the short interval before the new query renders.
@@ -1318,6 +1320,12 @@ function handleClick(event) {
     const targetRoute=routeUrl(location.pathname,state);
     syncUrl({push:true,depth:0,sectionQueryReturn:{originRoute,targetRoute,section:target.section}});renderAll();focusSearchResults();return;
   }
+  if(action==='retry-food-program-query'){
+    const notice=document.querySelector('#foodProgramQueryStatus'),button=document.querySelector('#foodProgramQueryRetry');
+    if(actionTarget!==button||notice.hidden||button.hidden||button.disabled||button.closest('[hidden],[inert]')||!foodProgramQueryUnavailable()||state.foodLoading)return;
+    const route=location.pathname+location.search;
+    elements.resultCount.focus({preventScroll:true});void retryFood({queryRetryRoute:route});return;
+  }
   if(action==='return-food-program-query'){
     const target=foodProgramQueryProspect(),button=document.querySelector('#foodProgramQueryReturn'),jump=document.querySelector('#foodProgramQueryJump');
     if(!target?.reuse||actionTarget!==button||button.hidden||button.disabled||button.closest('[hidden],[inert],details:not([open])')||button.dataset.service!==target.service||jump.hidden||jump.disabled||jump.dataset.service!==target.service)return;
@@ -1538,7 +1546,7 @@ function handleClick(event) {
     if(!marker||actionTarget!==button||button.hidden||button.disabled||button.closest('[hidden],[inert]')||profileBackPending||closingProfile)return;
     programSearchBack=marker;profileBackPending=true;history.back();
   } else if (action === 'clear-service-query-only') {
-    if(searchTimer||studyRound||state.selectedId||state.pendingDish||actionTarget!==elements.catalogDeck.querySelector('[data-action="clear-service-query-only"]')||actionTarget.hidden||(!dailyDrinkReferenceRows().length&&!menuSectionQueryProspect()&&!foodProgramQueryProspect()))return;
+    if(searchTimer||studyRound||state.selectedId||state.pendingDish||actionTarget!==elements.catalogDeck.querySelector('[data-action="clear-service-query-only"]')||actionTarget.hidden||(!dailyDrinkReferenceRows().length&&!menuSectionQueryProspect()&&!foodProgramQueryProspect()&&!foodProgramQueryUnavailable()))return;
     state.query='';state.visible=PAGE_STEP;syncUrl();renderAll();focusSearchResults();
   } else if (action === 'clear-price-query-only') {
     if(searchTimer||studyRound||state.selectedId||!activeRegularDrinkPriceQuery()||
@@ -8058,7 +8066,21 @@ function foodProgramQueryProspect(){
     !document.querySelector('#dishRegularOptionsOnly').checked&&!orderingReferenceKind(words)&&!parseRegularDishPriceQuery(words);
   return {service,count,reuse};
 }
+function foodProgramQueryUnavailable(){
+  return programReferenceChooserAllowed()&&state.foodUnavailable&&Boolean(exactFoodProgramQuery(state.query));
+}
+function renderFoodProgramQueryStatus(){
+  const notice=document.querySelector('#foodProgramQueryStatus'),button=document.querySelector('#foodProgramQueryRetry'),show=foodProgramQueryUnavailable();
+  const canRetry=show&&!state.foodLoading;
+  if(!canRetry&&button===document.activeElement)elements.resultCount.focus({preventScroll:true});
+  notice.hidden=!show;button.hidden=!canRetry;button.disabled=!canRetry;
+  if(show){
+    const text=state.foodLoading?'Food menu loading. Drink results are separate.':'Food menu unavailable. Drink results are separate.';
+    const message=notice.querySelector('span');if(message.textContent!==text)message.textContent=text;
+  }
+}
 function renderFoodProgramQueryJump(){
+  renderFoodProgramQueryStatus();
   const button=document.querySelector('#foodProgramQueryJump'),back=document.querySelector('#foodProgramQueryReturn'),target=foodProgramQueryProspect();
   if(!target&&button===document.activeElement)elements.resultCount.focus({preventScroll:true});
   if(!target?.reuse&&back===document.activeElement)document.querySelector('#dishServiceSelect').focus({preventScroll:true});
@@ -8155,7 +8177,7 @@ function emptyState(counts,strengthCounts=new Map(),tastingCounts=new Map(),dish
     ${withoutDishCount?`<button class="button" data-action="clear-dish-only">Clear dish only (${withoutDishCount})</button>`:'<button class="button" data-action="remove-filter" data-filter="dish">Clear dish filter</button>'}
   </div>`;
   }
-  if(!state.pendingDish&&(dailyDrinkReferenceRows().length||menuSectionQueryProspect()||foodProgramQueryProspect())){
+  if(!state.pendingDish&&(dailyDrinkReferenceRows().length||menuSectionQueryProspect()||foodProgramQueryProspect()||foodProgramQueryUnavailable())){
     return `<div class="empty-state service-query-empty"><p>No individual drink profiles match these words. Your other filters are unchanged.</p><button type="button" class="text-button" data-action="clear-service-query-only">Clear service search only</button></div>`;
   }
   const isEmptyCollection = state.scope === 'favorites' ? state.favorites.size === 0 : state.scope === 'recent' ? state.recent.length === 0 : false;
@@ -8686,19 +8708,20 @@ function refreshProfileFoodContext(dishChanged) {
   rememberProfilePosition();
 }
 
-async function retryFood() {
+async function retryFood(options={}) {
   if (state.foodLoading) return;
-  return completeFoodLoad(loadFood());
+  return completeFoodLoad(loadFood(),options);
 }
 
-async function completeFoodLoad(task,{initial=false}={}) {
+async function completeFoodLoad(task,{initial=false,queryRetryRoute=''}={}) {
   state.foodLoading = true;
   const button = document.querySelector('[data-action="retry-food"]');
   const status=document.querySelector('#foodStatus');
   const startedFocused=document.activeElement===button;
+  const stillWaitingForQuery=()=>queryRetryRoute&&queryRetryRoute===location.pathname+location.search&&!state.selectedId&&!studyRound&&!searchTimer&&document.activeElement===elements.resultCount;
   const stillWaiting=()=>!state.selectedId && (document.activeElement===button ||
     (startedFocused && document.activeElement===document.body));
-  button.disabled = true; button.textContent = 'Loading…';
+  button.disabled = true; button.textContent = 'Loading…';renderFoodProgramQueryStatus();
   try {
     state.food = await task;
     state.foodUnavailable = false;
@@ -8715,14 +8738,20 @@ async function completeFoodLoad(task,{initial=false}={}) {
     renderLibrary();
     if (state.selectedId) refreshProfileFoodContext(previousDish!==state.dish);
     else if (restoreFocus) elements.dishSelect.focus({preventScroll:true});
+    else if(stillWaitingForQuery()){
+      const jump=document.querySelector('#foodProgramQueryJump');if(!jump.hidden&&!jump.disabled)jump.focus({preventScroll:true});
+    }
     if (!initial && !undoAction) showToast('Food menu restored');
   } catch {
     status.querySelector('span').textContent='Dish details are still unavailable. Drink profiles are still available.';
     if (!initial && !undoAction) showToast('Food menu is still unavailable. Try again when connected.');
   } finally {
     state.foodLoading = false;
-    button.disabled = false; button.textContent = 'Retry food menu';
+    button.disabled = false; button.textContent = 'Retry food menu';renderFoodProgramQueryStatus();
     if (!status.hidden && stillWaiting()) button.focus({preventScroll:true});
+    else if(!status.hidden&&stillWaitingForQuery()){
+      const retry=document.querySelector('#foodProgramQueryRetry');if(!retry.hidden&&!retry.disabled)retry.focus({preventScroll:true});
+    }
   }
 }
 
