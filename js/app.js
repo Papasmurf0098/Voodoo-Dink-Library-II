@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1419;
+const APP_REVISION = 1420;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -5333,8 +5333,7 @@ function closeStudy({restoreFocus=false,discard=false}={}) {
       ? paused?'Practice paused in this page, but reload recovery is unavailable.':'Practice ended here, but the browser could not clear its checkpoint. It may reappear after reload.'
       : '';
   }
-  const backLabel=elements.profilePanel.querySelector('.profile-back-label');
-  if(backLabel)backLabel.textContent='Library';
+  refreshProfileReturnCaption(state.entries.find(entry=>entry.id===state.selectedId));
   panel.hidden = true;
   panel.innerHTML = '';
   elements.catalogDeck.hidden = false;
@@ -7186,6 +7185,22 @@ function focusProfileSource(target,id,retry=false){
     if(canRetry())setTimeout(()=>{if(canRetry()){target.focus({preventScroll:true});resetProfileShellScroll();}},300);
   });
 }
+// The sticky toolbar names the actual reciprocal destination only when
+// the private origin and current selection still validate. A public or
+// nested profile link retains the ordinary Library return.
+function profileReturnCaption(entry){
+  if(studyRound)return {label:'Back to practice',aria:'Back to practice'};
+  if(history.length>1&&tableSeparateProfileContext(entry))return {label:'Separate options',aria:'Back to separate options'};
+  if(history.length>1&&returnOrigin?.kind==='table-pairing'&&tableProfileSecondary(entry)&&getFiltered().some(candidate=>candidate.id===entry.id))return {label:'Table results',aria:'Back to shared table results'};
+  return {label:'Library',aria:'Back to library'};
+}
+function refreshProfileReturnCaption(entry){
+  const button=elements.profilePanel.querySelector('.profile-back'),label=button?.querySelector('.profile-back-label');
+  if(!label)return;
+  const caption=profileReturnCaption(entry);
+  if(label.textContent!==caption.label)label.textContent=caption.label;
+  button.setAttribute('aria-label',caption.aria);
+}
 function renderProfile(id, { fromHistory = false, ingredientJump = false, tastingJump=false, trainingJump=false, reverseTraining=null, reverseCatalog=null, productNoteJump='', studyTrainingSource=null, studyIngredientSource=null, drinkQuestion='', drinkQuestionUnit='', drinkPairingDishId='', selectedPriceMemberOpen=false } = {}) {
   const entry = state.entries.find((item) => item.id === id);
   if (entry && history.state?.voodoo?.selectedId===id && !history.state.voodoo.profileKey) syncUrl();
@@ -7208,6 +7223,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
   const tasting = tastingMarkup(entry);
   const labelTerms = getWhiskeyLabelTerms(entry);
   const snapshot = history.state?.voodoo;
+  const returnCaption=profileReturnCaption(entry);
   const parentProfile = snapshot?.selectedId===id && snapshot.depth>0
     ? state.entries.find(item=>item.id===snapshot.parentProfileId && item.id!==id) : null;
 
@@ -7216,7 +7232,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
   app.append(elements.toast);
   elements.profilePanel.innerHTML = `
     <header class="profile-toolbar">
-      <button class="profile-back" data-action="close-profile">${icon('arrow-left')} <span class="profile-back-label">${studyRound?'Back to practice':'Library'}</span></button>
+      <button class="profile-back" data-action="close-profile" aria-label="${escapeAttribute(returnCaption.aria)}">${icon('arrow-left')} <span class="profile-back-label">${escapeHtml(returnCaption.label)}</span></button>
       <div class="profile-toolbar__actions">
         <button class="icon-button ${saved ? 'is-saved' : ''}" data-favorite-id="${escapeAttribute(entry.id)}" aria-pressed="${saved}" aria-label="Save ${escapeAttribute(entry.name)}" title="${saved ? 'Remove from saved' : 'Save profile'}">${icon('bookmark')}</button>
         <button class="icon-button" data-action="share-profile" aria-label="Share profile" title="Share profile">${icon('share')}</button>
@@ -9620,7 +9636,7 @@ function restoreProfilePairingNavigation(position){
   return typeof position?.pairingNavFocus==='string'&&Object.hasOwn(targets,position.pairingNavFocus)?targets[position.pairingNavFocus]||null:null;
 }
 function separatePairingReturnMarkup(dishId){
-  return `<button type="button" class="text-button service-pairing-jump" data-profile-section="profileService" data-profile-separate-return="${escapeAttribute(dishId)}" aria-controls="profileService">Back to separate option ↑</button>`;
+  return `<button type="button" class="text-button service-pairing-jump" data-profile-section="profileService" data-profile-separate-return="${escapeAttribute(dishId)}" aria-controls="profileService">Back to separate service brief ↑</button>`;
 }
 function refreshSeparatePairingReturn(entry){
   const pair=tableSeparateProfileContext(entry)?.pair;
@@ -12763,6 +12779,7 @@ function refreshProfileFoodContext(dishChanged) {
       }
     }
   }
+  refreshProfileReturnCaption(entry);
   refreshPairingCheckNote(entry);
   refreshProfilePairingServiceLabels(entry);
   refreshSeparatePairingReturn(entry);
