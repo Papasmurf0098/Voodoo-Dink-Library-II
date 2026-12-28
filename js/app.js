@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1251;
+const APP_REVISION = 1252;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -5413,6 +5413,9 @@ function renderDishLookup({syncStudy=true}={}) {
   const focused=deck.contains(document.activeElement)?document.activeElement:null;
   const focusedId=focused?.dataset?.dish;
   const empty=document.querySelector('#dishLookupEmpty');
+  const recoveryFocus=empty.contains(document.activeElement)?document.activeElement:null;
+  const more=document.querySelector('[data-action="dish-lookup-more"]');
+  const moreFocused=document.activeElement===more;
   empty.hidden=kidsScope||allergenScope||scoopScope||standalone.length>0||results.length>0;
   if(!empty.hidden){
     const recorded=lookupSearch(state.food,field.value,service.value).filter(dish=>!dishLookupExactId||dish.id===dishLookupExactId);
@@ -5506,12 +5509,23 @@ function renderDishLookup({syncStudy=true}={}) {
       (replacement||field).focus({preventScroll:true});
     }
   }
-  const more = document.querySelector('[data-action="dish-lookup-more"]');
   more.hidden = visible.length>=results.length;
   more.textContent = `Show ${Math.min(DISH_LOOKUP_STEP,results.length-visible.length)} more dishes`;
   if(syncStudy)syncLocalDishPracticeFromLookup(results);
   if(localDishStudyMode(studyRound?.mode))hideDishPricePracticeClues();
-  else {deck.hidden=false;count.hidden=false;}
+  else {
+    deck.hidden=false;count.hidden=false;
+    // External Saved/group changes can resolve an empty result or shrink
+    // the current preview without any local click to restore keyboard focus.
+    if(recoveryFocus&&(empty.hidden||recoveryFocus.hidden)&&
+       (document.activeElement===recoveryFocus||document.activeElement===document.body)){
+      const target=recoveryFocus.dataset.recovery==='service'?service:
+        recoveryFocus.dataset.recovery==='include'?document.querySelector('#dishMatchesOnly'):field;
+      target.focus({preventScroll:true});
+    }else if(moreFocused&&more.hidden&&(document.activeElement===more||document.activeElement===document.body)){
+      (deck.lastElementChild||field).focus({preventScroll:true});
+    }
+  }
   renderProgramFoodNavigation();
 }
 
