@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1340;
+const APP_REVISION = 1341;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -11806,8 +11806,10 @@ function formatLabelChecklist(members){
     // menu designation, unresolved identity or ingredient into a measured pour.
     const reference=!conflict&&strengthScope(strength)==='reference'
       ? '\nRecorded product reference: '+strength.abv+'% ABV'+(Number.isFinite(strength.proof)&&strength.proof>=0&&strength.proof<=200?'; '+strength.proof+' proof':'')+'.' : '';
-    const alternateNote=alternate?'\n'+(alternate.kind==='sample'?'Reviewed sample':alternate.kind==='label'?'Producer label':'Alternate market listing')+': '+alternateStrengthNumbers(alternate,'; ')+'. Verify the served label.\nAlternate source: '+alternate.url:'';
-    return (i+1)+'. '+clean(e.name)+'\nCheck: '+reason+reference+alternateNote+'\nProfile reference: '+profileUrl(location.href,e.id)+'\nObserved label / vintage / batch: \nObserved ABV / proof: \nPackage / date: ';
+    const alternateNote=alternate?'\n'+(alternate.kind==='sample'?'Reviewed sample':alternate.kind==='label'?'Producer label':'Alternate market listing')+': '+alternateStrengthNumbers(alternate,'; ')+'. '+[clean(alternate.scopeLabel),!Number.isFinite(alternate.proof)?'alternate proof not stated':'','Verify the served label.'].filter(Boolean).join(' · ')+'\nAlternate source: '+alternate.url:'';
+    const recordedSource=alternate?referenceStrengthEvidence(e).matching.find(source=>source.url!==alternate.url):conditionalStrengthSources(e)[0];
+    const sourceNote=recordedSource?'\nRecorded reference source: '+[clean(recordedSource.title),conditionalNumericScopeLabel(recordedSource,e),recordedSource.url].filter(Boolean).join(' · '):'';
+    return (i+1)+'. '+clean(e.name)+'\nCheck: '+reason+reference+alternateNote+sourceNote+'\nProfile reference: '+profileUrl(location.href,e.id)+'\nObserved label / vintage / batch: \nObserved ABV / proof: \nPackage / date: ';
   })].join('\n\n');
 }
 function prepareLabelChecklist(actionTarget,action){
