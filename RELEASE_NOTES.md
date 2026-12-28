@@ -1,99 +1,27 @@
 # Voodoo Drink Library II · verified release notes
 
-Immutable archive manifests are indexed in [README](README.md).
+[Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · [Provenance and exact archive index](README.md)
 
-[Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
-
-**916–987:** [1012](RELEASE_NOTES_HISTORY_through-1012.md), [992](RELEASE_NOTES_HISTORY_through-992.md).
-
-**992–1018:** [1024](RELEASE_NOTES_HISTORY_through-1024.md).
-
-**1024–1030:** [1035](RELEASE_NOTES_HISTORY_through-1035.md).
-- 1035: [1041](RELEASE_NOTES_HISTORY_through-1041.md).
-- 1041: [1046](RELEASE_NOTES_HISTORY_through-1046.md).
-- 1046: [1051](RELEASE_NOTES_HISTORY_through-1051.md).
-- 1051: [1056](RELEASE_NOTES_HISTORY_through-1056.md).
-- 1056: PR280.
-- 1061: PR281.
-- 1066: PR282.
-- 1071: PR283.
-- PR284 · [1076](RELEASE_NOTES_HISTORY_through-1076.md).
-- PR285 · [1082](RELEASE_NOTES_HISTORY_through-1082.md).
-- PR286 · [1087](RELEASE_NOTES_HISTORY_through-1087.md).
-- PR287 · [1092](RELEASE_NOTES_HISTORY_through-1092.md).
-- 1097: PR288.
-- 1102: PR289.
-- 1107: PR290.
-- PR291 · [1112](RELEASE_NOTES_HISTORY_through-1112.md).
-- PR292 · [1117](RELEASE_NOTES_HISTORY_through-1117.md).
-- PR293 · [1122](RELEASE_NOTES_HISTORY_through-1122.md).
-- PR294 · [1127](RELEASE_NOTES_HISTORY_through-1127.md).
-- PR295 · [1133](RELEASE_NOTES_HISTORY_through-1133.md).
-- PR296 · [1138](RELEASE_NOTES_HISTORY_through-1138.md).
-- PR297; [1146](RELEASE_NOTES_HISTORY_through-1146.md).
-- 1158: [1158](RELEASE_NOTES_HISTORY_through-1158.md). PR299.
-- 1166: [1166](RELEASE_NOTES_HISTORY_through-1166.md). PR300.
-- 1175: [1175](RELEASE_NOTES_HISTORY_through-1175.md).
-- 1183: [1183](RELEASE_NOTES_HISTORY_through-1183.md).
-- 1194: [1194](RELEASE_NOTES_HISTORY_through-1194.md).
-- 1200: [1200](RELEASE_NOTES_HISTORY_through-1200.md).
-- PR305 · [1209](RELEASE_NOTES_HISTORY_through-1209.md).
-- PR306 · [1217](RELEASE_NOTES_HISTORY_through-1217.md).
-- PR307 · [1225](RELEASE_NOTES_HISTORY_through-1225.md).
-- PR308 · [1232](RELEASE_NOTES_HISTORY_through-1232.md).
-- PR309 · [1240](RELEASE_NOTES_HISTORY_through-1240.md).
-- PR310 · [1249](RELEASE_NOTES_HISTORY_through-1249.md).
-Candidates 1134–1194: exact history in [1372](RELEASE_NOTES_HISTORY_through-1372.md) and the handoff.
-[1152](RELEASE_NOTES_HISTORY_through-1152.md)
-
-**1103–1107:** [1107](RELEASE_NOTES_HISTORY_through-1107.md).
-
-**1093–1102:** [1102](RELEASE_NOTES_HISTORY_through-1102.md).
-
-**Published candidates 1042–1071:** [1071](RELEASE_NOTES_HISTORY_through-1071.md).
-
-**1025–1030:** [1030](RELEASE_NOTES_HISTORY_through-1030.md).
-
-**1013–1018:** [1018](RELEASE_NOTES_HISTORY_through-1018.md).
-
-**1000–1006:** [1006](RELEASE_NOTES_HISTORY_through-1006.md).
-
-**993–999:** [999](RELEASE_NOTES_HISTORY_through-999.md).
-
-**960–965:** [965](RELEASE_NOTES_HISTORY_through-965.md).
-
-**940–959:** [959](RELEASE_NOTES_HISTORY_through-959.md).
-
-**917–939:** [981](RELEASE_NOTES_HISTORY_through-981.md).
-
-History: [499](RELEASE_NOTES_HISTORY_through-499.md) · [635](RELEASE_NOTES_HISTORY_through-635.md) · [710](RELEASE_NOTES_HISTORY_through-710.md) · [813](RELEASE_NOTES_HISTORY_through-813.md) · [899](RELEASE_NOTES_HISTORY_through-899.md).
-[916](RELEASE_NOTES_HISTORY_through-916.md).
-Candidates 925–929: retained in the exact history.
-[929](RELEASE_NOTES_HISTORY_through-929.md).
-[939](RELEASE_NOTES_HISTORY_through-939.md).
-[947](RELEASE_NOTES_HISTORY_through-947.md).
-[954](RELEASE_NOTES_HISTORY_through-954.md).
-[971](RELEASE_NOTES_HISTORY_through-971.md).
-[976](RELEASE_NOTES_HISTORY_through-976.md).
-[987](RELEASE_NOTES_HISTORY_through-987.md).
-archive 1051.
-archive 1056.
-[1061](RELEASE_NOTES_HISTORY_through-1061.md).
-[1066](RELEASE_NOTES_HISTORY_through-1066.md).
-- PR311 · [1254](RELEASE_NOTES_HISTORY_through-1254.md).
-Candidate 1255–1260: focus recovery, stable redraws, generic pairing language, archive.
-- PR312 · [1260](RELEASE_NOTES_HISTORY_through-1260.md).
-- PR313 · [1267](RELEASE_NOTES_HISTORY_through-1267.md).
-- PR314 · [1273](RELEASE_NOTES_HISTORY_through-1273.md).
-- PR315 · [1282](RELEASE_NOTES_HISTORY_through-1282.md).
-- PR316 · [1288](RELEASE_NOTES_HISTORY_through-1288.md).
-- PR317 · [1294](RELEASE_NOTES_HISTORY_through-1294.md).
-- PR318 · [1303](RELEASE_NOTES_HISTORY_through-1303.md).
-- PR319 · [1308](RELEASE_NOTES_HISTORY_through-1308.md).
-- [PR320](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/320) · [1314](RELEASE_NOTES_HISTORY_through-1314.md).
-- 1325: [PR321](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/321) · [1325](RELEASE_NOTES_HISTORY_through-1325.md).
-- [PR323](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/323) · [1343](RELEASE_NOTES_HISTORY_through-1343.md).
-- [PR324](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/324) · [1350](RELEASE_NOTES_HISTORY_through-1350.md).
-- [PR325](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/325) · [1357](RELEASE_NOTES_HISTORY_through-1357.md): meal price, wording, recovery, 2711/zone,592 paths.
-- [PR326](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/326) · [1367](RELEASE_NOTES_HISTORY_through-1367.md): exact meal prices and visible recovery controls; 2738/zone,598 paths. Prior full PR links in the archived notes.
+- [PR328](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/328) · [1382](RELEASE_NOTES_HISTORY_through-1382.md): precise numeric/stage tasting recovery, source-stage reader and practice, 61% shorter meal pairing action and adjacent visible Back; 2785/zone,610 paths.
 - [PR327](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/327) · [1372](RELEASE_NOTES_HISTORY_through-1372.md): meal price comparison to shared pairings, two exact menu phrases + amount, strength + primary note search; 2760/zone,604 paths.
+- [PR326](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/326) · [1367](RELEASE_NOTES_HISTORY_through-1367.md): exact meal prices and visible recovery controls; 2738/zone,598 paths.
+
+## Earlier exact verified release notes
+
+Each archive preserves the original notes, PR links and measurements. See the verified provenance index in [README](README.md).
+
+[499](RELEASE_NOTES_HISTORY_through-499.md) · [635](RELEASE_NOTES_HISTORY_through-635.md) · [710](RELEASE_NOTES_HISTORY_through-710.md) · [813](RELEASE_NOTES_HISTORY_through-813.md) · [899](RELEASE_NOTES_HISTORY_through-899.md).
+[916](RELEASE_NOTES_HISTORY_through-916.md) · [929](RELEASE_NOTES_HISTORY_through-929.md) · [939](RELEASE_NOTES_HISTORY_through-939.md) · [947](RELEASE_NOTES_HISTORY_through-947.md) · [954](RELEASE_NOTES_HISTORY_through-954.md).
+[959](RELEASE_NOTES_HISTORY_through-959.md) · [965](RELEASE_NOTES_HISTORY_through-965.md) · [971](RELEASE_NOTES_HISTORY_through-971.md) · [976](RELEASE_NOTES_HISTORY_through-976.md) · [981](RELEASE_NOTES_HISTORY_through-981.md).
+[987](RELEASE_NOTES_HISTORY_through-987.md) · [992](RELEASE_NOTES_HISTORY_through-992.md) · [999](RELEASE_NOTES_HISTORY_through-999.md) · [1006](RELEASE_NOTES_HISTORY_through-1006.md) · [1012](RELEASE_NOTES_HISTORY_through-1012.md).
+[1018](RELEASE_NOTES_HISTORY_through-1018.md) · [1024](RELEASE_NOTES_HISTORY_through-1024.md) · [1030](RELEASE_NOTES_HISTORY_through-1030.md) · [1035](RELEASE_NOTES_HISTORY_through-1035.md) · [1041](RELEASE_NOTES_HISTORY_through-1041.md).
+[1046](RELEASE_NOTES_HISTORY_through-1046.md) · [1051](RELEASE_NOTES_HISTORY_through-1051.md) · [1056](RELEASE_NOTES_HISTORY_through-1056.md) · [1061](RELEASE_NOTES_HISTORY_through-1061.md) · [1066](RELEASE_NOTES_HISTORY_through-1066.md).
+[1071](RELEASE_NOTES_HISTORY_through-1071.md) · [1076](RELEASE_NOTES_HISTORY_through-1076.md) · [1082](RELEASE_NOTES_HISTORY_through-1082.md) · [1087](RELEASE_NOTES_HISTORY_through-1087.md) · [1092](RELEASE_NOTES_HISTORY_through-1092.md).
+[1102](RELEASE_NOTES_HISTORY_through-1102.md) · [1107](RELEASE_NOTES_HISTORY_through-1107.md) · [1112](RELEASE_NOTES_HISTORY_through-1112.md) · [1117](RELEASE_NOTES_HISTORY_through-1117.md) · [1122](RELEASE_NOTES_HISTORY_through-1122.md).
+[1127](RELEASE_NOTES_HISTORY_through-1127.md) · [1133](RELEASE_NOTES_HISTORY_through-1133.md) · [1138](RELEASE_NOTES_HISTORY_through-1138.md) · [1146](RELEASE_NOTES_HISTORY_through-1146.md) · [1152](RELEASE_NOTES_HISTORY_through-1152.md).
+[1158](RELEASE_NOTES_HISTORY_through-1158.md) · [1166](RELEASE_NOTES_HISTORY_through-1166.md) · [1175](RELEASE_NOTES_HISTORY_through-1175.md) · [1183](RELEASE_NOTES_HISTORY_through-1183.md) · [1194](RELEASE_NOTES_HISTORY_through-1194.md).
+[1200](RELEASE_NOTES_HISTORY_through-1200.md) · [1209](RELEASE_NOTES_HISTORY_through-1209.md) · [1217](RELEASE_NOTES_HISTORY_through-1217.md) · [1225](RELEASE_NOTES_HISTORY_through-1225.md) · [1232](RELEASE_NOTES_HISTORY_through-1232.md).
+[1240](RELEASE_NOTES_HISTORY_through-1240.md) · [1249](RELEASE_NOTES_HISTORY_through-1249.md) · [1254](RELEASE_NOTES_HISTORY_through-1254.md) · [1260](RELEASE_NOTES_HISTORY_through-1260.md) · [1267](RELEASE_NOTES_HISTORY_through-1267.md).
+[1273](RELEASE_NOTES_HISTORY_through-1273.md) · [1282](RELEASE_NOTES_HISTORY_through-1282.md) · [1288](RELEASE_NOTES_HISTORY_through-1288.md) · [1294](RELEASE_NOTES_HISTORY_through-1294.md) · [1303](RELEASE_NOTES_HISTORY_through-1303.md).
+[1308](RELEASE_NOTES_HISTORY_through-1308.md) · [1314](RELEASE_NOTES_HISTORY_through-1314.md) · [1325](RELEASE_NOTES_HISTORY_through-1325.md) · [1343](RELEASE_NOTES_HISTORY_through-1343.md) · [1350](RELEASE_NOTES_HISTORY_through-1350.md).
+[1357](RELEASE_NOTES_HISTORY_through-1357.md) · [1367](RELEASE_NOTES_HISTORY_through-1367.md) · [1372](RELEASE_NOTES_HISTORY_through-1372.md) · [1382](RELEASE_NOTES_HISTORY_through-1382.md).
