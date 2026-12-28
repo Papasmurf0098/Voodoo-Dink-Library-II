@@ -10,6 +10,7 @@ Immutable archive manifests are indexed in [README](README.md).
 | Original training | 25 sheets, 237 exact lines. |
 | Supplemental samples | 301; exact archive. |
 | Physical device | iPhone/VoiceOver/offline unverified. |
+| Portion comparison baseline · live 1468 | Chrome fixture 320×568 / 200% root (32px), ordinary Cajun Tomahawk vs Thursday: grid 1785px tall, one 189px column, card heights 661/1107px; card content 147px wide; common caveat 694px tall; document 305/320px, 0 short targets. 1480 spacing candidate not yet remeasured live. |
 
 981–1005: [1018](METRICS_HISTORY_through-1018.md). Earlier: [992](METRICS_HISTORY_through-992.md). [976](METRICS_HISTORY_through-976.md).
 

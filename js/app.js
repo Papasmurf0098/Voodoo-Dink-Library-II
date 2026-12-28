@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1479;
+const APP_REVISION = 1480;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -10854,7 +10854,7 @@ function dishPairServingMarkup(pair){
   // value. Relative columns stack naturally when enlarged text has no room.
   return '<h3>Recorded portion comparison</h3><div class="serving-comparison-grid" role="group" aria-label="Separate recorded portion references">'+
     [pair.first,pair.second].map(servingComparisonCard).join('')+
-    '</div><p class="serving-comparison-scope">Separate published portions, not a comparison of actual served amounts, serving equivalence, or value. Confirm current preparation.</p>';
+    '</div><p class="serving-comparison-scope">Not a comparison of actual served amounts, serving equivalence, or value. Confirm current portion.</p>';
 }
 function namedDishMealPriceQuestion(query){
   const text=normalizeText(query);
@@ -12539,6 +12539,7 @@ function renderNamedDishPriceReference(){
   const servingPair=target?.kind==='dish-serving-pair'&&target.reuse?target.servingPair:null;
   if(!dish&&!pair&&!servingPair&&panel.contains(document.activeElement))document.querySelector('#dishLookupInput').focus({preventScroll:true});
   panel.hidden=!dish&&!pair&&!servingPair;
+  panel.classList.toggle('serving-comparison-reference',Boolean(servingPair));
   panel.setAttribute('aria-label',target?.kind==='dish-serving-pair'?'Recorded portion comparison':target?.kind==='dish-serving'?(target.service.startsWith('program:')?'Recorded special dish portion':'Recorded regular dish portion'):'Recorded regular dish prices');
   const markup=servingPair?dishPairServingMarkup(servingPair):pair?dishPairPriceReferenceMarkup(pair):dish?target.kind==='dish-serving'?namedDishServingMarkup(dish,target.servingUnit,target.service):target.kind==='dish-meal-price'?dishMealPriceReferenceMarkup(dish):regularDishPricesMarkup(dish,{table:true})||'<p>No recorded regular price for '+escapeHtml(dish.name)+'. Confirm current price and portion; specials and combination charges are separate.</p>':'';
   if(panel.innerHTML!==markup){if(panel.contains(document.activeElement))document.querySelector('#dishLookupInput').focus({preventScroll:true});panel.innerHTML=markup;}
