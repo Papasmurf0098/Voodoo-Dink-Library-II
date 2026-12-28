@@ -874,7 +874,8 @@ body { background-color: var(--obsidian); }
 }
 #tablePairingResultsTitle { color: var(--gold); font-size: 1rem; line-height: 1.3; margin: 0; overflow-wrap: anywhere; scroll-margin-top: 24px; }
 .table-pairing-results-navigation { display: flex; align-items: center; flex-wrap: wrap; gap: .375rem; margin: .5rem 0; }
-.table-pairing-results-navigation > .pairing-return, .table-pairing-results-navigation > #pairingQuestionReturn { max-width: 100%; min-width: 0; overflow-wrap: anywhere; flex-basis: 100%; }
+.table-pairing-results-navigation > .pairing-return { max-width: 100%; min-width: 0; overflow-wrap: anywhere; flex-basis: 100%; }
+.table-pairing-results-navigation > #pairingQuestionReturn { max-width: 100%; min-width: 0; overflow-wrap: anywhere; flex-basis: 100%; }
 #tableReferenceScopeNote { min-width: 0; overflow-wrap: anywhere; flex-basis: 100%; }
 #tablePriceRecoveryScope:not([hidden]) { display: block; min-width: 0; overflow-wrap: anywhere; }
 .table-pairing-results-action { display: inline-flex; min-height: 44px; max-width: 100%; font-size: .875rem; text-align: left; white-space: normal; overflow-wrap: anywhere; }
