@@ -1,3 +1,4 @@
+import {retainedCandidate} from '../scripts/verified-candidate-history.mjs';
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {createHash} from 'node:crypto';
 const root=new URL('../',import.meta.url);
 const sourceCommit='5bd319828fd53d46ef3260225dbf658bd9587586',sourceTree='4d86cfb37140266ed0771b47e183da2968232fcf';
@@ -16,6 +17,6 @@ test('active handoff stays concise, includes every recent candidate, and retains
   for(const rev of [499,635,710,813,899]){const href=name.replace(/\.md$/,`_HISTORY_through-${rev}.md`);assert.ok(current.includes(`](${href})`),name+' '+rev);assert.ok(readme.includes(`](${href})`),href);}
  }
  assert.ok(total<50000,'active five docs should remain under 50 kB, actual '+total);
- const handoff=readFileSync(new URL('NEXT_SESSION.md',root),'utf8');assert.ok(handoff.indexOf(sourceCommit)<1000);for(let rev=900;rev<=906;rev++)assert.ok(handoff.includes('Candidate '+rev),'lost recent candidate '+rev);
+ const handoff=readFileSync(new URL('NEXT_SESSION.md',root),'utf8');assert.ok(handoff.indexOf(sourceCommit)<1000);for(let rev=900;rev<=906;rev++)assert.ok(retainedCandidate(handoff,rev,root),'lost recent candidate '+rev);
  assert.ok(handoff.includes('296 independent'));assert.ok(handoff.includes('b6d3ec124cc991adae1304fdae677902e1fe982b'));
 });

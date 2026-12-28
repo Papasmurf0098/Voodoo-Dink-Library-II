@@ -12,7 +12,7 @@ test('portion guide explains wing and oyster count questions and the different c
 });
 test('fixed mobile fixture reproduces raw oyster options and same-dish regular versus combo wing portions',async()=>{
  const html=readFileSync(new URL('browser/layout.html',import.meta.url),'utf8');
- assert.match(html,/layout-probe\.mjs\?v=78/);
+ assert.match(html,/layout-probe\.mjs\?v=79/);
  for(const [id,q,expected] of [
   ['serving-raw-oysters','How many oysters in Raw Oysters?',/half dozen or dozen.*Lunch \/ Dinner regular/is],
   ['serving-combo-wings','Compare portion sizes of Hickory Smoked Chicken Wings and You Pick 2 wings',/8 wings.*4 wings.*You Pick 2/is]
