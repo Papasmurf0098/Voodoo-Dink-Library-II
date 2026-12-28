@@ -13,17 +13,17 @@ Immutable archive manifests are indexed in [README](README.md).
 - 1041: [1046](RELEASE_NOTES_HISTORY_through-1046.md).
 - 1046: [1051](RELEASE_NOTES_HISTORY_through-1051.md).
 - 1051: [1056](RELEASE_NOTES_HISTORY_through-1056.md).
-- 1056: [PR280](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/280).
-- 1061: [PR281](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/281).
-- 1066: [PR282](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/282).
-- 1071: [PR283](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/283).
+- 1056: PR280.
+- 1061: PR281.
+- 1066: PR282.
+- 1071: PR283.
 - PR284 · [1076](RELEASE_NOTES_HISTORY_through-1076.md).
 - PR285 · [1082](RELEASE_NOTES_HISTORY_through-1082.md).
 - PR286 · [1087](RELEASE_NOTES_HISTORY_through-1087.md).
 - PR287 · [1092](RELEASE_NOTES_HISTORY_through-1092.md).
-- 1097: [PR288](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/288).
-- 1102: [PR289](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/289).
-- 1107: [PR290](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/290).
+- 1097: PR288.
+- 1102: PR289.
+- 1107: PR290.
 - PR291 · [1112](RELEASE_NOTES_HISTORY_through-1112.md).
 - PR292 · [1117](RELEASE_NOTES_HISTORY_through-1117.md).
 - PR293 · [1122](RELEASE_NOTES_HISTORY_through-1122.md).
@@ -43,14 +43,8 @@ Immutable archive manifests are indexed in [README](README.md).
 - PR308 · [1232](RELEASE_NOTES_HISTORY_through-1232.md).
 - PR309 · [1240](RELEASE_NOTES_HISTORY_through-1240.md).
 - PR310 · [1249](RELEASE_NOTES_HISTORY_through-1249.md).
-Candidate 1194;Candidate 1193;Candidate 1192;Candidate 1191;Candidate 1190;Candidate 1189;Candidate 1188;Candidate 1187;Candidate 1186;Candidate 1185;Candidate 1184.
-Candidate 1183;Candidate 1182;Candidate 1181;Candidate 1180;Candidate 1179;Candidate 1178;Candidate 1177;Candidate 1176.
-Candidate 1175;Candidate 1174;Candidate 1173;Candidate 1172;Candidate 1171;Candidate 1170;Candidate 1169;Candidate 1168;Candidate 1167.
-Candidate 1166;Candidate 1165;Candidate 1164;Candidate 1163;Candidate 1162;Candidate 1161;Candidate 1160;Candidate 1159.
-Candidate 1158;Candidate 1157;Candidate 1156;Candidate 1155;Candidate 1154;Candidate 1153.
-Candidate 1152;Candidate 1151;Candidate 1150;Candidate 1149;Candidate 1148;Candidate 1147: [1152](RELEASE_NOTES_HISTORY_through-1152.md).
-Candidate 1146;Candidate 1145;Candidate 1144;Candidate 1143;Candidate 1142;Candidate 1141;Candidate 1140;Candidate 1139.
-Candidate 1138;Candidate 1137;Candidate 1136;Candidate 1135;Candidate 1134.
+Candidates 1134–1194: exact history in [1372](RELEASE_NOTES_HISTORY_through-1372.md) and the handoff.
+[1152](RELEASE_NOTES_HISTORY_through-1152.md)
 
 **1103–1107:** [1107](RELEASE_NOTES_HISTORY_through-1107.md).
 
@@ -74,7 +68,7 @@ Candidate 1138;Candidate 1137;Candidate 1136;Candidate 1135;Candidate 1134.
 
 History: [499](RELEASE_NOTES_HISTORY_through-499.md) · [635](RELEASE_NOTES_HISTORY_through-635.md) · [710](RELEASE_NOTES_HISTORY_through-710.md) · [813](RELEASE_NOTES_HISTORY_through-813.md) · [899](RELEASE_NOTES_HISTORY_through-899.md).
 [916](RELEASE_NOTES_HISTORY_through-916.md).
-Candidate 925 · Candidate 926 · Candidate 927 · Candidate 928 · Candidate 929
+Candidates 925–929: retained in the exact history.
 [929](RELEASE_NOTES_HISTORY_through-929.md).
 [939](RELEASE_NOTES_HISTORY_through-939.md).
 [947](RELEASE_NOTES_HISTORY_through-947.md).
@@ -102,3 +96,4 @@ Candidate 1255–1260: focus recovery, stable redraws, generic pairing language,
 - [PR324](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/324) · [1350](RELEASE_NOTES_HISTORY_through-1350.md).
 - [PR325](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/325) · [1357](RELEASE_NOTES_HISTORY_through-1357.md): meal price, wording, recovery, 2711/zone,592 paths.
 - [PR326](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/326) · [1367](RELEASE_NOTES_HISTORY_through-1367.md): exact meal prices and visible recovery controls; 2738/zone,598 paths. Prior full PR links in the archived notes.
+- [PR327](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/327) · [1372](RELEASE_NOTES_HISTORY_through-1372.md): meal price comparison to shared pairings, two exact menu phrases + amount, strength + primary note search; 2760/zone,604 paths.

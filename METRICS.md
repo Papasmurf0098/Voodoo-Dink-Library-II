@@ -80,3 +80,4 @@ History: [499](METRICS_HISTORY_through-499.md) · [635](METRICS_HISTORY_through-
 1367:2738/zone,598 paths; Chrome320×568/200% clear top470h97, return top0h137; all fully visible, hit centers,0 short/overflow. [1367](METRICS_HISTORY_through-1367.md).
 
 1375 candidate: zero bourbons below 1 recorded proof with vanilla palate → 23 at any recorded proof (menu-listed); restore exact query, 26 tests/zone.
+1372: 2760/zone,604 paths; Chrome320×568/200% Gumbo+Oysters→Wine1→exact return; 2-word Lunch budget1, proof+vanilla14,0 overflow/short. Pair action h459 initial top3428, restored top0; return h97 top2494. Candidates1380–81 shorten caption and reposition return; actual new geometry unverified. [1372](METRICS_HISTORY_through-1372.md).
