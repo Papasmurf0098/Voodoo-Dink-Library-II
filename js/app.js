@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1223;
+const APP_REVISION = 1224;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -3357,6 +3357,13 @@ function renderActiveFilters() {
 // Explicit submission can land on a source-only answer or a counted section
 // action. Typing and ordinary result navigation retain the existing focus.
 const namedStudyActionHomes=new Map();
+// Announce the exact question context without the hidden card's answers.
+function namedStudyActionLabel(label,pair){
+  const dish=pair.unit==='pairing-compare'?pair.dish?.name:'';
+  const price=pair.unit==='price-compare'?namedPriceStudyPair():null;
+  const placement=price?priceStudyScopeLabel(price.scope):'';
+  return [label,pair.entry.name+' and '+pair.second.name,dish,placement].filter(Boolean).join(' · ');
+}
 function placeNamedStudyAction(pools){
   const actions=['study-start','study-start-build-field','study-start-pairing','study-start-price','study-start-strength-source'];
   for(const action of actions){
@@ -3382,7 +3389,7 @@ function placeNamedStudyAction(pools){
   if(eligible){
     const order=pair.practice?'practice-first':'references-first';
     if(eligible.dataset.namedStudyAdjacent!==order)eligible.dataset.namedStudyAdjacent=order;
-    const label=eligible.textContent+' · '+pair.entry.name+' and '+pair.second.name;
+    const label=namedStudyActionLabel(eligible.textContent,pair);
     if(eligible.getAttribute('aria-label')!==label)eligible.setAttribute('aria-label',label);
     if(pair.practice&&answer.previousElementSibling!==eligible)answer.before(eligible);
     else if(!pair.practice&&answer.nextElementSibling!==eligible)answer.after(eligible);
@@ -4353,7 +4360,7 @@ function refreshStudyLabels(onlyMode=null) {
     if(button.textContent!==label)button.textContent=label;
     if(button.hasAttribute('data-named-study-adjacent')){
       const pair=exactNamedDrinkComparison(state.query);
-      if(pair){const accessible=label+' · '+pair.entry.name+' and '+pair.second.name;if(button.getAttribute('aria-label')!==accessible)button.setAttribute('aria-label',accessible);}
+      if(pair){const accessible=namedStudyActionLabel(label,pair);if(button.getAttribute('aria-label')!==accessible)button.setAttribute('aria-label',accessible);}
     }
   }
 }
