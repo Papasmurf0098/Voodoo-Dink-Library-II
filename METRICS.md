@@ -13,7 +13,7 @@ Immutable archive manifests are indexed in [README](README.md).
 
 981–1005: [1018](METRICS_HISTORY_through-1018.md). Earlier: [992](METRICS_HISTORY_through-992.md). [976](METRICS_HISTORY_through-976.md).
 
-History: [499](METRICS_HISTORY_through-499.md) · [635](METRICS_HISTORY_through-635.md) · [710](METRICS_HISTORY_through-710.md) · [813](METRICS_HISTORY_through-813.md) · [899](METRICS_HISTORY_through-899.md).
+History: [499](METRICS_HISTORY_through-499.md); [635](METRICS_HISTORY_through-635.md); [710](METRICS_HISTORY_through-710.md); [813](METRICS_HISTORY_through-813.md); [899](METRICS_HISTORY_through-899.md).
 [1012](METRICS_HISTORY_through-1012.md), [929](METRICS_HISTORY_through-929.md).
 [939](METRICS_HISTORY_through-939.md).
 [947](METRICS_HISTORY_through-947.md).
@@ -85,6 +85,8 @@ History: [499](METRICS_HISTORY_through-499.md) · [635](METRICS_HISTORY_through-
 
 1413 synthetic scans3→0/3→1; visits3×359→21+359; six-state parity, not device latency.
 
-1408:2863/zone,628 paths; separate count and source QA. [1408](METRICS_HISTORY_through-1408.md).
+1408:2863/zone,628 paths. [1408](METRICS_HISTORY_through-1408.md).
 
-1419:2890/zone,634 paths. Chrome320×568/root32: shared vanilla4 or pepper1, independent vanilla3, recipe blackberry1; exact return. Choices97px high, before long answer, initially above viewport. [1419](METRICS_HISTORY_through-1419.md).
+1419:2890/zone,634 paths. [1419](METRICS_HISTORY_through-1419.md).
+
+1426:2905/zone,640 paths. Chrome320×568/root32: separate Back28px,249×59 visible/hit, reader365px; exact row focus restored. Word choices97px each, both fully visible/hit (prior0/2). [1426](METRICS_HISTORY_through-1426.md).
