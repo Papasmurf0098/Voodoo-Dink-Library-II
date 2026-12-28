@@ -12,9 +12,10 @@ const source=(ref ? execFileSync('git',['show',ref+':js/app.js'],{cwd:fileURLToP
   .replace(/from '\.\/([^']+)'/g,(_,path)=>`from '${new URL('js/'+path,root).href}'`)
   .replace(/function getFiltered\(([^)]*)\) \{/, 'function getFiltered($1) { globalThis.bench.filterCalls++; const _t=globalThis.bench.now(); try {')
   .replace(/(return sortCatalog\(filtered, state\.sort, (?:state\.query|activeRegularDrinkPriceQuery\(\)(?:\|\|activeMenuAvailabilityQuery\(\))?\?'':state\.query)(?:, \{trainingOnly:state\.trainingOnly(?:,tastingOnly:state\.tastingOnly(?:,tastingStage:state\.tastingStage)?)?\})?\);)\n}/, '$1\n} finally { globalThis.bench.filterMs += globalThis.bench.now()-_t; }}')
+  .replace('const button=document.querySelector(`[data-action="${action}"]`);','globalThis.bench.labelLookups++; const button=document.querySelector(`[data-action="${action}"]`);')
   .replace('function studyEvidence(entry) {','function studyEvidence(entry) { globalThis.bench.studyCalls++;')
   .replace('const { current, unmatched } = partitionSources(entry.research);','globalThis.bench.studyPartitions++; const { current, unmatched } = partitionSources(entry.research);');
-if(!source.includes('globalThis.bench.filterCalls++')||!source.includes('globalThis.bench.filterMs += globalThis.bench.now()-_t'))throw new Error('Benchmark could not instrument both filter boundaries; update the exact getFiltered matcher.');
+if(!source.includes('globalThis.bench.labelLookups++')||!source.includes('globalThis.bench.filterCalls++')||!source.includes('globalThis.bench.filterMs += globalThis.bench.now()-_t'))throw new Error('Benchmark could not instrument both filter boundaries; update the exact getFiltered matcher.');
 const url='data:text/javascript;base64,'+Buffer.from(source).toString('base64');
 export async function createBench() {
 const dom=new JSDOM(html,{url:'https://example.com/library/',pretendToBeVisual:true});
@@ -23,7 +24,7 @@ win.scrollTo=()=>{};
 for(const name of ['window','document','location','history','localStorage','navigator'])Object.defineProperty(globalThis,name,{value:name==='window'?win:win[name],configurable:true});
 globalThis.requestAnimationFrame=win.requestAnimationFrame.bind(win);
 globalThis.fetch=async path=>new Response(readFileSync(new URL(path,root),'utf8'));
-globalThis.bench={filterCalls:0,filterMs:0,studyCalls:0,studyPartitions:0,now:()=>performance.now()};
+globalThis.bench={filterCalls:0,filterMs:0,studyCalls:0,studyPartitions:0,labelLookups:0,now:()=>performance.now()};
 await import(url);
 for(let i=0;i<100&&!win.document.querySelector('#catalogDeck');i++)await new Promise(r=>setTimeout(r,20));
 const $=q=>win.document.querySelector(q);
@@ -53,9 +54,9 @@ function measure(action,count){
   const runs=[];
   for(let i=0;i<7;i++){
     observer.takeRecords();
-    Object.assign(bench,{filterCalls:0,filterMs:0,studyCalls:0,studyPartitions:0});
+    Object.assign(bench,{filterCalls:0,filterMs:0,studyCalls:0,studyPartitions:0,labelLookups:0});
     const t=performance.now();action();
-    runs.push({totalMs:performance.now()-t,filterCalls:bench.filterCalls,filterMs:bench.filterMs,studyCalls:bench.studyCalls,studyPartitions:bench.studyPartitions,deckMutations:observer.takeRecords().length});
+    runs.push({totalMs:performance.now()-t,filterCalls:bench.filterCalls,filterMs:bench.filterMs,studyCalls:bench.studyCalls,studyPartitions:bench.studyPartitions,labelLookups:bench.labelLookups,deckMutations:observer.takeRecords().length});
   }
   const median=key=>runs.map(r=>r[key]).sort((a,b)=>a-b)[3];
   return {interactions:count,samples:runs.length,median:Object.fromEntries(Object.keys(runs[0]).map(key=>[key,Math.round(median(key)*100)/100])),samplesRaw:runs};
