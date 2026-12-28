@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1262;
+const APP_REVISION = 1263;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -3821,7 +3821,8 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
   const conflictActive=state.strengthScope==='menu-strength-conflict';
   const sourceMatchedActive=state.strengthScope==='reference-source-matched';
   const labelCheckActive=state.strengthScope==='label-check-needed';
-  elements.strengthSortNote.hidden = !showStrengthNote&&!rangeActive&&!conflictActive&&!labelCheckActive&&!sourceMatchedActive&&!exactStrength&&state.strengthScope!=='reference';
+  const menuNonalcoholicActive=state.strengthScope==='menu-nonalcoholic';
+  elements.strengthSortNote.hidden = !showStrengthNote&&!rangeActive&&!conflictActive&&!labelCheckActive&&!sourceMatchedActive&&!menuNonalcoholicActive&&!exactStrength&&state.strengthScope!=='reference';
   const numeric = showStrengthNote ? results.filter(entry => hasNumericStrength(entry.strength)).length : 0;
   const note = [
     exactStrength?exactStrength.valid?`${formatReferenceStrengthQuery(exactStrength)}${exactStrength.range?' (inclusive range)':exactStrength.cutoff?' ('+(exactStrength.inclusive?'inclusive':'exclusive')+' cutoff)':''}: matching recorded numeric product references only, not measured venue pours or alcohol per serving.${exactStrength.unit==='abv'&&(exactStrength.range?exactStrength.min===0:exactStrength.value===0)?' Menu-designated non-alcoholic is a separate strength-evidence filter.':''}`:'Invalid reference strength or range (use ordered bounds within 0–100% ABV or 0–200 proof).':'',
@@ -3829,6 +3830,7 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
     rangeActive?'Only numeric product references in this range; menu-designated non-alcoholic and unknown label/recipe strengths are excluded. Not actual venue pours or alcohol per serving.':'',
     state.strengthScope==='reference'?'Numeric product references; source cues reflect explicit retrieved evidence, not verified venue strength or serving size.':'',
     sourceMatchedActive?'Numeric product references with retrieved exact matching strength evidence; label-dependent and conflicting samples excluded. Not verified venue pours or alcohol per serving.':'',
+    menuNonalcoholicActive?'Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.':'',
     conflictActive?'Recorded menu and product ABV disagree for these references. Figures are not verified venue strengths; check the served package or keg.':'',
     labelCheckActive?'Listed profiles with unresolved bottle, vintage, strength or menu ABV evidence. A numeric reference may still need checking. Browsing does not save anything or confirm stock; save individual profiles to your private Label checks list.':''
   ].filter(Boolean).join(' ');

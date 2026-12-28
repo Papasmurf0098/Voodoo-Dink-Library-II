@@ -46,7 +46,7 @@ a17d8939de3f2f86baf4f19217e3a79a14e74395
 
 ## Verified 1254 (PR311)
 Main 3c542c1087c221a9fa756e67d079f87fd57d239e; tree 6fef16e2193743ffdae3caece3f77d3fa12efde6; 2,498/zone,514 paths. [Archive](NEXT_SESSION_HISTORY_through-1254.md) · [Manifest](audits/docs-archive-through-1254.json).
-Candidate 1255 comparison More focus; Candidate 1256 stable status; Candidate 1257 one bookmark scan; Candidate 1258 shared navigation focus; Candidate 1259 generic pairing questions; Candidate 1260 archive; Candidate 1261 exact non-alcoholic pairing questions; Candidate 1262 runnable guide. Next: ambiguity/return guards, test/CI.
+Candidate 1255 comparison More focus; Candidate 1256 stable status; Candidate 1257 one bookmark scan; Candidate 1258 shared navigation focus; Candidate 1259 generic pairing questions; Candidate 1260 archive; Candidate 1261 exact non-alcoholic pairing questions; Candidate 1262 runnable guide; Candidate 1263 persistent menu-designation scope. Next: ambiguity/return guards, test/CI.
 
 ## Verified 1249 (PR310)
 Main 97eea2cdeb8032f4784294613a44b2a550a26662; 2,489/zone,508 paths. [Archive](NEXT_SESSION_HISTORY_through-1249.md). Candidate 1250, Candidate 1251, Candidate 1252, Candidate 1253, Candidate 1254 · verified archive above.
