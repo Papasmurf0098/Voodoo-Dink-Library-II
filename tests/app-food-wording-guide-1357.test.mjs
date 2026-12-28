@@ -7,7 +7,7 @@ test('existing food guide teaches exact meal budget, positive menu wording and r
  const u=await mount();try{
  u.click('#searchQuestionHelp summary');const h=u.$('#searchQuestionHelp'),group=h.querySelector('.search-question-group');
  assert.match(group.textContent,/Which dinner dishes cost under \$12\?.*regular.*meal.*Which dinner dishes list shrimp\?.*recorded description.*not allergen verification.*Which lunch dishes under \$20 list shrimp\?.*Remove price only.*Restore price search/is);
- assert.equal(h.querySelectorAll('.search-question-group').length,3);assert.equal(h.querySelectorAll('[data-action="search-question-example"]').length,72);
+ assert.equal(h.querySelectorAll('.search-question-group').length,3);assert.equal(h.querySelectorAll('[data-action="search-question-example"]').length,73);
  }finally{u.close();}
 });
 test('fixed public QA scenarios for exact food wording and price-only recovery preserve all other fixture routes',async()=>{

@@ -21,6 +21,6 @@ test('ordinary dish lookup reveals five supplemental regular servings before fil
 test('existing menu-and-dishes help demonstrates exact portion questions and source limits with no new examples or screens',async()=>{
  const u=await mount();try{u.click('#searchQuestionHelp summary');const h=u.$('#searchQuestionHelp'),group=h.querySelectorAll('.search-question-group')[0];
   assert.match(group.textContent,/How many ounces is Cajun Ribeye\?.*How many pieces come with Chicken and Biscuit\?.*regular.*not.*actual served.*special.*separate/is);
-  assert.equal(h.querySelectorAll('[data-action="search-question-example"]').length,72);
+  assert.equal(h.querySelectorAll('[data-action="search-question-example"]').length,73);
  }finally{u.close();}
 });

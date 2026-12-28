@@ -7,7 +7,7 @@ test('existing guide teaches two exact recorded phrases and one-tap food price t
  const u=await mount();try{u.click('#searchQuestionHelp summary');const h=u.$('#searchQuestionHelp'),group=h.querySelector('.search-question-group');
  assert.match(group.textContent,/Which lunch dishes list shrimp and chicken under \$20\?.*both exact recorded phrases.*not allergen verification/is);
  assert.match(group.textContent,/Compare dinner prices for Gumbo Ya Ya and Raw Oysters.*reviewed pairings.*keep drink filters.*food price is not a drink budget/is);
- assert.equal(h.querySelectorAll('[data-action="search-question-example"]').length,72);
+ assert.equal(h.querySelectorAll('[data-action="search-question-example"]').length,73);
  }finally{u.close();}
 });
 test('fixed public QA pair comparison demonstrates one reviewed pairing with an exact private second dish and reciprocal return',async()=>{

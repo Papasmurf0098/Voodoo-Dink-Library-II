@@ -7,7 +7,7 @@ test('portion guide explains wing and oyster count questions and the different c
  const u=await mount();try{
   u.click('#searchQuestionHelp summary');const group=u.$('#searchQuestionHelp .search-question-group');
   assert.match(group.textContent,/How many oysters in Raw Oysters\?.*half dozen or dozen.*How many wings in You Pick 2 wings\?.*four.*eight.*minimum/is);
-  assert.equal(u.$('#searchQuestionHelp').querySelectorAll('[data-action="search-question-example"]').length,72);
+  assert.equal(u.$('#searchQuestionHelp').querySelectorAll('[data-action="search-question-example"]').length,73);
  }finally{u.close();}
 });
 test('fixed mobile fixture reproduces raw oyster options and same-dish regular versus combo wing portions',async()=>{

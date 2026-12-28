@@ -12,7 +12,7 @@ test('existing menu-and-dishes guide teaches explicit regular versus special por
  const u=await mount();try{
   u.click('#searchQuestionHelp summary');const guide=u.$('#searchQuestionHelp');const group=guide.querySelectorAll('.search-question-group')[0];
   assert.match(group.textContent,/How many ounces is Thursday Tomahawk\?.*size (?:was )?not restated.*Compare portion sizes of Cajun Tomahawk and Thursday Tomahawk.*separate recorded.*no.*serving equivalence/is);
-  assert.equal(guide.querySelectorAll('[data-action="search-question-example"]').length,72);
+  assert.equal(guide.querySelectorAll('[data-action="search-question-example"]').length,73);
  }finally{u.close();}
 });
 test('fixed responsive scope scenarios preserve two distinct references and exact reciprocal navigation',async()=>{

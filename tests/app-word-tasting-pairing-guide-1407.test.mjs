@@ -6,5 +6,5 @@ test('fixed public QA covers exact stage-only pairing and separate source reader
  }
 });
 test('pairing guide explains exact positive stage words without requiring a strength limit, separate samples and nearby Return',async()=>{
- const u=await mount('');try{u.click('#searchQuestionHelp summary');const h=u.$('#searchQuestionHelp'),text=h.querySelectorAll('.search-question-group')[1].textContent;assert.match(text,/Which bourbons have vanilla on the palate and pair with Filet\?.*exact primary recorded words.*independent aroma notes.*separate review samples/is);assert.match(text,/separate options.*preserve.*stage.*return.*beside.*table/is);assert.equal(h.querySelectorAll('[data-action="search-question-example"]').length,72);}finally{u.close();}
+ const u=await mount('');try{u.click('#searchQuestionHelp summary');const h=u.$('#searchQuestionHelp'),text=h.querySelectorAll('.search-question-group')[1].textContent;assert.match(text,/Which bourbons have vanilla on the palate and pair with Filet\?.*exact primary recorded words.*independent aroma notes.*separate review samples/is);assert.match(text,/separate options.*preserve.*stage.*return.*beside.*table/is);assert.equal(h.querySelectorAll('[data-action="search-question-example"]').length,73);}finally{u.close();}
 });
