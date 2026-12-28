@@ -4,13 +4,13 @@ Immutable archive manifests are indexed in [README](README.md).
 
 | Priority | Work | Acceptance / guard |
 |---|---|---|
-| 1 | Direct-answer layout | Preserve visible toolbar and exact source focus; adjacency and exact blocks verified; one-action price/Brunch shortcut verified; exact source detour and reload verified; next first-price navigation and rapid-focus guard. |
-| 1 | Practical restaurant-service friction | Reduce service taps without stock/allergen inference. Scope choices verified shorter; Shorter labels and Compact verified; separate price scan and narrow gutters verified; identify next service friction. |
+| 1 | Direct-answer layout | Preserve source focus and exact blocks; price jump/Brunch detour verified; audit keyboard recovery from external updates. |
+| 1 | Practical restaurant-service friction | Reduce service taps without stock/allergen inference; scoped price scan and compact layout verified. |
 | 1 | Alternate-market strength variance | Monkey Shoulder alternate 43% vs stored40% scoped separately; label check, not a venue claim. Add variants only with exact evidence. |
 | 2 | Evidence breadth | 301 supplemental references. Add only materially distinct exact samples. Unresolved private barrels/flights and variants require source/label evidence; Proverb independent dated reference withheld after Dec27 search. |
 | 3 | Food/menu coverage | 67 listed dishes, 838 reviewed suggestions, 65/67 with reviewed nonalcoholic suggestions. Braised Green Beans and Rockefeller are unresolved until preparation evidence supports useful recommendations. Do not fabricate allergens or stock. |
 | 4 | Reliability and accessibility | Preserve local saved/backup, stable IDs, exact practice checkpoints, source guards, optional food/load/cache recovery and effective 44px targets; explicit PDF pack only with size disclosure, sequential/aggregate readback, no automatic fetch; physical iPhone/VoiceOver/installed-disconnect unverified. |
-| 5 | Maintainability | Keep concise recovery and immutable history; validate complete provenance index, exact tested tree and deployed bytes. No feature-count churn. |
+| 5 | Maintainability | Keep immutable history, exact tests and deployed bytes. No feature-count churn. |
 
 [Current handoff](NEXT_SESSION.md) · [Research](RESEARCH_AUDIT.md) · [Metrics](METRICS.md) · [Release notes](RELEASE_NOTES.md).
 
@@ -86,3 +86,5 @@ Exact historical snapshots: [Through 499](BACKLOG_HISTORY_through-499.md) · [Th
 [Archive 1232](BACKLOG_HISTORY_through-1232.md).
 
 [Archive 1240](BACKLOG_HISTORY_through-1240.md).
+
+[Archive 1249](BACKLOG_HISTORY_through-1249.md).
