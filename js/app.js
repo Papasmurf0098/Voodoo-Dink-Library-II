@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1394;
+const APP_REVISION = 1395;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -10405,11 +10405,13 @@ function compoundStrengthTastingPairingIntent(raw){
   const subject=parsed.family?{family:parsed.family,category:''}:exactPairingQuestionCategory(normalizeText(parsed.category));
   return subject?{words:normalizeText(match[2]),...subject,budget}:null;
 }
+// Normalize only the explicit positive pairing verb phrase. Keep the
+// original search text and every qualifier for history and return.
 function pairingQuestionIntent(query){
   // Parse the raw currency before normalizing words so decimal amounts,
   // currency markers and strict/inclusive operators remain exact. A
   // budget question names one drink scope and one or two entire listed dishes.
-  const raw=String(query||'').trim().replace(/\?$/,'').trim();
+  const raw=String(query||'').trim().replace(/\?$/,'').trim().replace(/\b(?:would\s+)?(?:pairs?|go(?:es)?)\s+(?:well\s+)?with\b/i,'pair with');
   const compound=compoundStrengthTastingPairingIntent(raw);if(compound)return compound;
   const numeric=numericPairingQuestionIntent(raw);if(numeric)return numeric;
   const priced=/^(?:what|which)\s+(.+?)\s+((?:(?:under|less than|below|at most|up to|no more than|between)\s+)?\$[0-9].*?)\s+(?:pairs?|go|goes)\s+with\s+(.+)$/i.exec(raw);
@@ -10429,10 +10431,10 @@ function pairingQuestionIntent(query){
     if(scope==='drinks'||scope==='beverages')return {words,family:'',category:'',budget};
     const menuSection=regularPriceSectionSubject(scope);if(menuSection)return {words,family:'Cocktail',category:'',budget,menuSection};
     if(Object.hasOwn(DRINK_QUESTION_FAMILIES,scope))return {words,family:DRINK_QUESTION_FAMILIES[scope],category:'',budget};
-    const category=exactPairingQuestionCategory(scope);
+    const category=exactPairingQuestionCategory(normalizeText(strengthTastingSubject(scope)?.category||scope));
     return category?{words,...category,budget}:null;
   }
-  const text=normalizeText(query);
+  const text=normalizeText(raw);
   const scoped=/^(?:what|which) (.+?) (?:pairs?|go|goes) with (.+)$/.exec(text);
   if(scoped){
     // Generic spoken drink/beverage questions preserve the existing scope.
@@ -10440,10 +10442,10 @@ function pairingQuestionIntent(query){
     if(['drink','drinks','beverage','beverages'].includes(scoped[1]))return {words:scoped[2],family:'',category:''};
     const menuSection=regularPriceSectionSubject(scoped[1]);if(menuSection)return {words:scoped[2],family:'Cocktail',category:'',menuSection};
     if(Object.hasOwn(DRINK_QUESTION_FAMILIES,scoped[1]))return {words:scoped[2],family:DRINK_QUESTION_FAMILIES[scoped[1]],category:''};
-    const category=exactPairingQuestionCategory(scoped[1]);
+    const category=exactPairingQuestionCategory(normalizeText(strengthTastingSubject(scoped[1])?.category||scoped[1]));
     if(category)return {words:scoped[2],...category};
   }
-  const words=/^(?:what pairs with|what goes with|(?:drink )?pairings for|what drinks pair with) (.+)$/.exec(text)?.[1]||'';
+  const words=/^(?:what pairs? with|what goes with|(?:drink )?pairings for|what drinks pair with) (.+)$/.exec(text)?.[1]||'';
   return words?{words,family:'',category:''}:null;
 }
 function pairingQuestionSubject(query){return pairingQuestionIntent(query)?.words||'';}
@@ -11323,8 +11325,13 @@ function renderAvailabilityNameChoices(){
 // unambiguous conjunction split is allowed. Every offered dish must have a
 // distinct exact counterpart; if both are partial their candidate sets
 // must not overlap. A whole-name fragment keeps the single-dish workflow.
+function pairingDishLookupWords(words){
+  return /^the /.test(words)&&!exactListedDishName(words)?words.slice(4):words;
+}
+function exactPairingDishName(words){return exactListedDishName(pairingDishLookupWords(words));}
 function twoDishPairingNameIntent(words,question){
   const lookup=part=>{
+    part=pairingDishLookupWords(part);
     if(part.length<3||part.length>80||dishProgramNames.has(part)||exactListedDrinkName(part))return null;
     const exact=exactListedDishName(part);
     if(exact)return {exact,rows:[exact]};
@@ -11341,7 +11348,7 @@ function twoDishPairingNameIntent(words,question){
     const eligible=dish=>subject.rows.some(a=>a.id===dish.id)&&known.rows.some(b=>b.id!==dish.id);
     if(!subject.rows.some(eligible))continue;
     const fixed=known.exact?.name,other=fixed||(chooseLeft?right:left);
-    choices.push({words:chooseLeft?left:right,foodOnly:true,eligibleFood:eligible,
+    choices.push({words:pairingDishLookupWords(chooseLeft?left:right),foodOnly:true,eligibleFood:eligible,
       label:fixed?'Choose an exact dish · '+fixed+' is fixed; shared pairing suggestions after both choices.':'Choose the first exact dish · then choose the second; no shared pairing yet.',
       question:name=>question(chooseLeft?name+' and '+other:other+' and '+name)});
   }
@@ -11377,7 +11384,7 @@ function menuItemNameIntent(query){
     if(!blocked){
       const scope=menuSection?regularPriceSectionQuestionWords(menuSection):nonalcoholic?'non-alcoholic drinks':category||family||'drinks',compound=Boolean(parseRegularDrinkPriceQuery(budget)?.ingredientWords),strengthTasting=parseLibraryStrengthQuery(budget)?.stage,question=name=>(strengthTasting?budget.replace(/\?$/,'')+' and pair with ':compound?budget+' pair with ':budget?'Which '+scope+' '+budget+' pair with ':family||category||nonalcoholic?'Which '+scope+' pair with ':'What drinks pair with ')+name+'?';
       const two=twoDishPairingNameIntent(words,question);if(two)return two;
-      return {words,foodOnly:true,label:'Choose an exact dish · '+(strengthTasting?budget+' · separate recorded strength and tasting references':compound?budget+' · recorded ingredient words only; not allergen verification':scope+(budget?' '+budget:''))+' · reviewed editorial pairings only.',question};
+      return {words:pairingDishLookupWords(words),foodOnly:true,label:'Choose an exact dish · '+(strengthTasting?budget+' · separate recorded strength and tasting references':compound?budget+' · recorded ingredient words only; not allergen verification':scope+(budget?' '+budget:''))+' · reviewed editorial pairings only.',question};
     }
   }
   const price=namedPriceQuestionSubject(query);
@@ -11491,11 +11498,11 @@ function renderDrinkQuestion(){
 }
 function resolveNamedPairingQuestion(query){
   const intent=pairingQuestionIntent(query);if(!intent)return null;
-  const {words,family,category,budget='',nonalcoholic=false,menuSection=''}=intent,one=exactListedDishName(words);
+  const {words,family,category,budget='',nonalcoholic=false,menuSection=''}=intent,one=exactPairingDishName(words);
   if(one)return {dish:one,second:null,family,category,budget,nonalcoholic,menuSection};
   const pairs=new Map();
   for(const match of words.matchAll(/ and /g)){
-    const dish=exactListedDishName(words.slice(0,match.index)),second=exactListedDishName(words.slice(match.index+match[0].length));
+    const dish=exactPairingDishName(words.slice(0,match.index)),second=exactPairingDishName(words.slice(match.index+match[0].length));
     if(dish&&second&&dish.id!==second.id)pairs.set(dish.id+'|'+second.id,{dish,second,family,category,budget,nonalcoholic,menuSection});
   }
   return pairs.size===1?[...pairs.values()][0]:null;
