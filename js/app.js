@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1425;
+const APP_REVISION = 1426;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -844,11 +844,11 @@ function renderShell() {
           <button type="button" id="menuSectionQueryJump" class="text-button dish-kids-jump" data-action="open-exact-menu-section" hidden disabled></button>
           <button type="button" id="menuSectionQueryReturn" class="text-button dish-kids-jump" data-action="return-menu-section-query" hidden disabled></button>
           <button type="button" id="sectionProgramReferenceOpen" class="text-button dish-kids-jump" data-action="open-section-program-reference" hidden disabled></button>
-          <button type="button" id="tastingQuestionJump" class="text-button dish-kids-jump" data-action="open-tasting-question" hidden disabled></button>
           <div id="tastingWordAlternatives" class="search-scope-notice" hidden><span id="tastingWordAlternativeHint">Separate matches, not both. Choose one exact word group in this source.</span><button type="button" class="text-button dish-kids-jump" data-action="open-word-alternative" data-kind="tasting" data-index="0" aria-describedby="tastingWordAlternativeHint" hidden disabled></button><button type="button" class="text-button dish-kids-jump" data-action="open-word-alternative" data-kind="tasting" data-index="1" aria-describedby="tastingWordAlternativeHint" hidden disabled></button></div>
+          <button type="button" id="tastingQuestionJump" class="text-button dish-kids-jump" data-action="open-tasting-question" hidden disabled></button>
           <button type="button" id="tastingQuestionReturn" class="text-button dish-kids-jump" data-action="return-tasting-question" hidden disabled>Restore previous tasting question ↑</button>
-          <button type="button" id="ingredientQuestionJump" class="text-button dish-kids-jump" data-action="open-ingredient-question" hidden disabled></button>
           <div id="ingredientWordAlternatives" class="search-scope-notice" hidden><span id="ingredientWordAlternativeHint">Separate matches, not both. Choose one exact word group in this source.</span><button type="button" class="text-button dish-kids-jump" data-action="open-word-alternative" data-kind="ingredient" data-index="0" aria-describedby="ingredientWordAlternativeHint" hidden disabled></button><button type="button" class="text-button dish-kids-jump" data-action="open-word-alternative" data-kind="ingredient" data-index="1" aria-describedby="ingredientWordAlternativeHint" hidden disabled></button></div>
+          <button type="button" id="ingredientQuestionJump" class="text-button dish-kids-jump" data-action="open-ingredient-question" hidden disabled></button>
           <button type="button" id="ingredientQuestionReturn" class="text-button dish-kids-jump" data-action="return-ingredient-question" hidden disabled>Restore previous ingredient question ↑</button>
           <button type="button" id="drinkQuestionJump" class="text-button dish-kids-jump" data-action="open-drink-question" hidden disabled></button>
           <p id="drinkQuestionFilterNotice" class="search-scope-notice" role="status" hidden></p>
@@ -3652,7 +3652,7 @@ function focusRecoveredDrinkQuestion(){
 // viewports or a later choice, the selected button takes priority; its
 // accessible description still gives the same visible scope.
 function focusAvailabilityNameChoice(button){
-  const group=button?.closest('#comparisonFirstNameChoices,#availabilityNameChoices,#menuPriceNameChoices,#pairingWordAlternatives');if(!group||group.hidden||button.disabled)return;
+  const group=button?.closest('#comparisonFirstNameChoices,#availabilityNameChoices,#menuPriceNameChoices,#pairingWordAlternatives,#tastingWordAlternatives,#ingredientWordAlternatives');if(!group||group.hidden||button.disabled)return;
   button.focus({preventScroll:true});
   const viewport=Math.min(window.innerHeight,window.visualViewport?.height||window.innerHeight),span=button.getBoundingClientRect().bottom-group.getBoundingClientRect().top;
   const target=span>0&&span<=viewport-24?group:button;
@@ -3663,9 +3663,10 @@ function focusSubmittedSearch(){
   const chart=document.querySelector('#dailyDrinkReference'),jump=document.querySelector('#menuSectionQueryJump'),food=document.querySelector('#foodProgramQueryJump'),day=document.querySelector('#venueDayQueryJump'),pair=document.querySelector('#pairingQuestionJump'),recipe=document.querySelector('#drinkQuestionJump'),recovery=document.querySelector('#drinkQuestionFilterRecovery'),multi=document.querySelector('#drinkQuestionMultiRecovery'),style=document.querySelector('#styleQuestionJump'),ingredient=document.querySelector('#ingredientQuestionJump'),tasting=document.querySelector('#tastingQuestionJump');
   if(renderedCardIds?.length===0){
     const availabilityChoice=document.querySelector('#comparisonFirstNameChoices:not([hidden]) button:not([disabled]),#availabilityNameChoices:not([hidden]) button:not([disabled]),#menuPriceNameChoices:not([hidden]) button:not([disabled])');
-    const pairingChoice=document.querySelector('#pairingWordAlternatives:not([hidden]) button:not([hidden]):not([disabled])');
-    const target=!chart.hidden?document.querySelector('#dailyDrinkReferenceTitle'):!day.hidden&&!day.disabled?day:!jump.hidden&&!jump.disabled?jump:!recipe.hidden&&!recipe.disabled?recipe:!pair.hidden&&!pair.disabled?(pairingChoice||pair):!food.hidden&&!food.disabled?food:!recovery.hidden&&!recovery.disabled?recovery:!multi.hidden&&!multi.disabled?multi:!style.hidden&&!style.disabled?style:!ingredient.hidden&&!ingredient.disabled?ingredient:!tasting.hidden&&!tasting.disabled?tasting:availabilityChoice;
-    if(target){if(target===availabilityChoice||target===pairingChoice)focusAvailabilityNameChoice(target);else{target.focus({preventScroll:true});target.scrollIntoView?.({block:'start',behavior:'instant'});}return;}
+    const firstWordChoice=kind=>document.querySelector('#'+kind+'WordAlternatives:not([hidden]) button:not([hidden]):not([disabled])');
+    const pairingChoice=firstWordChoice('pairing'),ingredientChoice=firstWordChoice('ingredient'),tastingChoice=firstWordChoice('tasting');
+    const target=!chart.hidden?document.querySelector('#dailyDrinkReferenceTitle'):!day.hidden&&!day.disabled?day:!jump.hidden&&!jump.disabled?jump:!recipe.hidden&&!recipe.disabled?recipe:!pair.hidden&&!pair.disabled?(pairingChoice||pair):!food.hidden&&!food.disabled?food:!recovery.hidden&&!recovery.disabled?recovery:!multi.hidden&&!multi.disabled?multi:!style.hidden&&!style.disabled?style:!ingredient.hidden&&!ingredient.disabled?(ingredientChoice||ingredient):!tasting.hidden&&!tasting.disabled?(tastingChoice||tasting):availabilityChoice;
+    if(target){if(target===availabilityChoice||target===pairingChoice||target===ingredientChoice||target===tastingChoice)focusAvailabilityNameChoice(target);else{target.focus({preventScroll:true});target.scrollIntoView?.({block:'start',behavior:'instant'});}return;}
   }
   focusSearchResults();
 }
@@ -11284,6 +11285,11 @@ function renderWordAlternatives(kind,target){
   const buttons=[...group.querySelectorAll('button')];
   if(buttons.some((button,index)=>button===document.activeElement&&!rows[index]))elements.resultCount.focus({preventScroll:true});
   group.hidden=!rows.length;
+  if(rows.length&&kind!=='pairing'){
+    const independent=kind==='tasting'&&isAdditionalTastingScope(target.stage);
+    const scope=kind==='ingredient'?(target.corpus==='training'?'Original training ingredients; not confirmed current recipe or allergen verification.':'Recorded ingredients; not allergen verification.'):(independent?'Separate independent review sample; not verified venue taste.':'Recorded '+target.stage.toLowerCase()+'; not verified venue taste.');
+    const hint=group.querySelector('span');const label='Separate matches, not both. Choose one exact word group. '+scope;if(hint.textContent!==label)hint.textContent=label;
+  }
   buttons.forEach((button,index)=>{
     const row=rows[index];button.hidden=!row;button.disabled=!row;button.dataset.words=row?.words||'';button.dataset.count=row?String(row.count):'';
     const label=row?'Search '+row.words+' only ('+row.count+(kind==='pairing'?(target.second?' shared':' reviewed'):'')+')'+(kind==='pairing'?(row.expectation?' · includes recipe or style expectations':row.independent?' · separate review samples':''):''):'';
