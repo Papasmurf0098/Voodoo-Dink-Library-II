@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1296;
+const APP_REVISION = 1297;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -1003,6 +1003,7 @@ function currentLibraryControl(target,key) {
 // URL and focus; only hide/disable query-dependent shortcuts.
 function hidePendingSearchReferenceActions(){
   document.querySelector('#drinkAvailabilityLookupScope').hidden=true;
+  document.querySelector('#drinkPriceLookupScope').hidden=true;
   document.querySelector('#orderingReferenceAlternative').hidden=true;
   document.querySelector('#dailyDrinkReference').hidden=true;
   document.querySelector('#programReferenceOpen').disabled=true;
@@ -3828,7 +3829,7 @@ function renderRecordedQueryNotes(results,visible,exactPrice=activeRegularDrinkP
   // between different exact price questions or changed source evidence.
   const priceNoticeSignature=JSON.stringify([state.query,state.menuSection,noteMarkup]);
   if(renderedPriceNoticeSignature!==priceNoticeSignature){if(priceNote.contains(document.activeElement))elements.resultCount.focus({preventScroll:true});priceNote.innerHTML=noteMarkup;renderedPriceNoticeSignature=priceNoticeSignature;}
-  priceNote.hidden=!exactPrice||Boolean(studyRound);
+  priceNote.hidden=!exactPrice||Boolean(studyRound)||Boolean(searchTimer)||searchComposing;
   const availabilityNote=document.querySelector('#drinkAvailabilityLookupScope');
   const availabilitySource=exactAvailability?getWhiskeyMenuAvailabilityQualifier(results[0]||state.entries.find(entry=>{const row=getWhiskeyMenuAvailabilityQualifier(entry);return row&&(exactAvailability==='all'||row.kind===exactAvailability); })):null;
   const availabilityMarkup=exactAvailability?`${results.length} ${results.length===1?'profile':'profiles'} with ${exactAvailability==='limited'?'dated limited availability markers':exactAvailability==='supplies-last'?'dated while-supplies-last section wording':'dated limited or while-supplies-last menu wording'} in this selection. Menu evidence, not current stock; missing markers do not establish availability.${availabilitySource?` Checked ${escapeHtml(availabilitySource.checkedAt)}.${availabilitySourceLink(availabilitySource.sourceUrl,availabilitySource.checkedAt,'menu availability roster')}`:''}`:'';
