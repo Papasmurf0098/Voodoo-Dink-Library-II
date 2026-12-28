@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1468;
+const APP_REVISION = 1469;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -10717,9 +10717,10 @@ function namedDishServingQuestion(query){
   const text=normalizeText(query);
   const ounces=/^how many (?:ounces|oz) (?:is|are in|in) (?:the )?(.+)$/.exec(text);
   const pieces=/^how many pieces (?:come with|are in|is|in) (?:the )?(.+)$/.exec(text);
+  const itemCount=/^how many (oysters|wings) (?:come with|are in|is|in) (?:the )?(.+)$/.exec(text);
   const generic=/^(?:how big is|what size is|(?:(?:what is|whats) the )?portion size (?:of|for)) (?:the )?(.+)$/.exec(text);
-  const words=ounces?.[1]||pieces?.[1]||generic?.[1]||'';
-  return words?{words,unit:ounces?'oz':pieces?'pieces':''}:null;
+  const words=ounces?.[1]||pieces?.[1]||itemCount?.[2]||generic?.[1]||'';
+  return words?{words,unit:ounces?'oz':pieces?'pieces':itemCount?.[1]||''}:null;
 }
 // Keep the actual printed source and unit. Prior price-unit records for
 // wings/oysters are eligible, never an inferred portion or conversion.
@@ -10731,7 +10732,7 @@ function namedDishServingRows(dish,unit=''){
       const text=/^\d+ (?:wings|oysters)$/.test(rate?.portion||'')?rate.portion:rate?.rate?.includes('half dozen')&&rate.rate.includes('dozen')?'half dozen or dozen':'';
       if(text)serving={text,checkedAt:rate.checkedAt,sourceUrl:rate.sourceUrl};
     }
-    return serving&&(!unit||unit==='oz'&&/\boz\b/.test(serving.text)||unit==='pieces'&&/pieces|wings|oysters/.test(serving.text))?[{...serving,service}]:[];
+    return serving&&(!unit||unit==='oz'&&/\boz\b/.test(serving.text)||unit==='pieces'&&/pieces|wings|oysters/.test(serving.text)||unit==='oysters'&&(/^\d+ oysters$/.test(serving.text)||dish.id==='raw-oysters'&&serving.text==='half dozen or dozen')||unit==='wings'&&/^\d+ wings$/.test(serving.text))?[{...serving,service}]:[];
   });
   if(rows.length===2&&rows[0].text===rows[1].text&&rows[0].checkedAt===rows[1].checkedAt&&rows[0].sourceUrl===rows[1].sourceUrl)return [{...rows[0],service:'Lunch / Dinner'}];
   return rows;
@@ -10752,7 +10753,7 @@ function specialServingEvidence(dish,program,unit){
   if(program==='program:you-pick-2'&&dish.id==='fried-chicken-lunch-special'){
     const note=exactLunchChoiceEvidence(dish);
     if(note?.group==='entree'&&note.checkedAt==='2026-12-25'&&/^two-piece fried chicken/i.test(note.specialComponents||''))
-      return {label:unit==='oz'?'Requested ounce portion not stated':'2 pieces',scope:'You Pick 2 entree choice · '+(unit==='oz'?'separate recorded piece count':'Monday–Friday open–3 PM'),sourceUrl:note.sourceUrl,checkedAt:note.checkedAt,detail:note.specialComponents};
+      return {label:unit==='oz'?'Requested ounce portion not stated':unit==='oysters'?'Requested oyster count not stated':unit==='wings'?'Requested wing count not stated':'2 pieces',scope:'You Pick 2 entree choice · '+(unit&&!['pieces'].includes(unit)?'separate recorded piece count':'Monday–Friday open–3 PM'),sourceUrl:note.sourceUrl,checkedAt:note.checkedAt,detail:note.specialComponents};
   }
   if(program==='program:prime-rib-thursday'&&['thursday-prime-rib','cajun-tomahawk'].includes(dish.id)){
     const rate=getPublishedDishServiceRates(dish).find(row=>row.programId===program);
@@ -10760,7 +10761,7 @@ function specialServingEvidence(dish,program,unit){
     if(dish.id==='cajun-tomahawk'&&rate.detail==='Cut size and accompaniments not restated.')
       return {label:rate.detail,scope:'Thursday special · dine-in only',sourceUrl:rate.sourceUrl,checkedAt:rate.checkedAt,gap:true};
     if(dish.id==='thursday-prime-rib'&&/^12 oz House-Smoked Angus Prime Rib;/.test(rate.detail))
-      return {label:unit==='pieces'?'Requested piece count not stated':'12 oz',scope:'Thursday special · dine-in only',sourceUrl:rate.sourceUrl,noteSourceUrl:rate.noteSourceUrl,checkedAt:rate.checkedAt,detail:'Accompaniments not restated.'};
+      return {label:unit==='pieces'?'Requested piece count not stated':unit==='oysters'?'Requested oyster count not stated':unit==='wings'?'Requested wing count not stated':'12 oz',scope:'Thursday special · dine-in only',sourceUrl:rate.sourceUrl,noteSourceUrl:rate.noteSourceUrl,checkedAt:rate.checkedAt,detail:'Accompaniments not restated.'};
   }
   return null;
 }
