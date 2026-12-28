@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1274;
+const APP_REVISION = 1275;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -1938,7 +1938,7 @@ function handleClick(event) {
   if(action==='table-pairing-clear-price'){
     const button=document.querySelector('[data-action="table-pairing-clear-price"]'),target=tablePriceRecoveryProspect();
     if(!target||actionTarget!==button||button.hidden||button.disabled||button.closest('details:not([open]),[hidden],[inert]')||button.dataset.route!==target.route||button.dataset.primary!==target.primary||button.dataset.secondary!==target.second||button.dataset.count!==String(target.count))return;
-    checkpointCollectionPosition();cancelSearch();const budget=state.query;state.query='';state.visible=PAGE_STEP;tablePairing.visible=TABLE_PAIRING_STEP;
+    checkpointCollectionPosition();cancelSearch();const budget=state.query;Object.assign(state,target.patch,{visible:PAGE_STEP});tablePairing.visible=TABLE_PAIRING_STEP;
     const targetRoute=routeUrl(location.pathname,state);
     syncUrl({push:true,depth:0,tablePriceRecoveryReturn:{originRoute:target.route,targetRoute,primary:target.primary,second:target.second,budget,tableQuery:tablePairing.query||''}});renderAll();
     const heading=document.querySelector('#tablePairingResultsTitle');heading.focus({preventScroll:true});heading.scrollIntoView?.({block:'start',behavior:'instant'});checkpointCollectionPosition();return;
@@ -3610,10 +3610,10 @@ function activeRegularDrinkPriceQuery(){
 }
 // The currency expression may also explicitly name a corpus. Remove the
 // amount without discarding that subject, or refuse a conflicting selection.
-function priceOnlyClearPatch(price=activeRegularDrinkPriceQuery()){
+function priceOnlyClearPatch(price=activeRegularDrinkPriceQuery(),selection=state){
   if(!price)return null;
-  if(price.family&&state.family!=='All'&&state.family!==price.family)return null;
-  if(price.nonalcoholic&&pairingNonalcoholicBlocked(true))return null;
+  if(price.family&&selection.family!=='All'&&selection.family!==price.family)return null;
+  if(price.nonalcoholic&&(selection.menu&&selection.menu!=='listed'||selection.strengthScope&&selection.strengthScope!=='menu-nonalcoholic'))return null;
   return {query:'',...(price.family?{family:price.family}:{}),...(price.nonalcoholic?{menu:'listed',strengthScope:'menu-nonalcoholic'}:{})};
 }
 // Opt-in only for an exact regular menu section, or an explicitly selected
@@ -6165,18 +6165,14 @@ function renderTableSecondMenuContext(primary,second){
 // A price-only recovery is useful only when removing that exact query
 // produces shared suggestions under every other active collection filter.
 function tablePriceRecoveryProspect(currentCount=null){
-  const primary=state.dish,second=tablePairing?.second,budget=activeRegularDrinkPriceQuery();
-  // A compound query carries a designation as well as its price. Clearing
-  // the whole query is not a price-only recovery unless both constraints
-  // already live in the selected filters.
-  if(budget?.nonalcoholic&&(state.menu!=='listed'||state.strengthScope!=='menu-nonalcoholic')||budget?.family&&state.family!==budget.family)return null;
-  if(!budget||searchTimer||searchComposing||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||
+  const primary=state.dish,second=tablePairing?.second,budget=activeRegularDrinkPriceQuery(),patch=priceOnlyClearPatch(budget);
+  if(!patch||searchTimer||searchComposing||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||
      !primary||!second||primary===second||tablePairing?.primary!==primary||!tablePairing.open||
      ![primary,second].every(id=>state.food.some(d=>d.id===id&&d.status==='listed')))return null;
   if(currentCount===null?getFiltered().some(entry=>hasExactTablePairing(entry,primary,second)):currentCount!==0)return null;
   const group=state.scope==='favorites'?activeSavedGroup():null,members=group?new Set(group.ids):null;
-  const count=filterCatalog(state.entries,{...state,query:''},{members}).filter(entry=>hasExactTablePairing(entry,primary,second)).length;
-  return count?{primary,second,count,route:routeUrl(location.pathname,state)}:null;
+  const count=filterCatalog(state.entries,{...state,...patch},{members}).filter(entry=>hasExactTablePairing(entry,primary,second)).length;
+  return count?{primary,second,count,patch,scopeLabel:budget.nonalcoholic?'menu-designated non-alcoholic':budget.family||'',route:routeUrl(location.pathname,state)}:null;
 }
 function validTablePriceRecoveryReturn(marker,targetRoute){
   const primary=state.pendingDish||state.dish,second=tablePairing?.second;
@@ -6189,8 +6185,15 @@ function validTablePriceRecoveryReturn(marker,targetRoute){
   if(state.foodUnavailable&&state.pendingDish!==primary)return null;
   try{
     const origin=new URL(marker.originRoute,location.origin);
-    if(origin.origin!==location.origin||origin.pathname!==location.pathname||origin.hash||origin.pathname+origin.search!==marker.originRoute||
-       routeUrl(location.pathname,{...state,dish:primary,query:marker.budget})!==marker.originRoute)return null;
+    if(origin.origin!==location.origin||origin.pathname!==location.pathname||origin.hash||origin.pathname+origin.search!==marker.originRoute)return null;
+    // Only the subject filters encoded by this exact compound question may
+    // differ between the two routes. Rebuild the previous scope from the
+    // canonical origin URL; then independently reproduce the landing.
+    const price=parseRegularDrinkPriceQuery(marker.budget),before={...state,dish:primary,query:marker.budget};
+    if(price.family)before.family=origin.searchParams.get('family')||'All';
+    if(price.nonalcoholic){before.menu=origin.searchParams.get('menu')||'';before.strengthScope=origin.searchParams.get('strength')||'';}
+    const patch=priceOnlyClearPatch(price,before);
+    if(!patch||routeUrl(location.pathname,before)!==marker.originRoute||routeUrl(location.pathname,{...before,...patch})!==targetRoute)return null;
   }catch{return null;}
   return marker;
 }
@@ -6352,11 +6355,11 @@ function renderTablePairing(results){
   if(second){
     const priceRecovery=tablePriceRecoveryProspect(matches.length),priceReturn=availableTablePriceRecoveryReturn();
     if(priceRecovery){
-      recoverPrice.hidden=false;recoverPrice.disabled=false;recoverPrice.textContent='Show '+priceRecovery.count+' shared · clear price only';
+      recoverPrice.hidden=false;recoverPrice.disabled=false;recoverPrice.textContent='Show '+priceRecovery.count+' shared · clear price'+(priceRecovery.scopeLabel?' · keep '+priceRecovery.scopeLabel:' only');
       recoverPrice.dataset.primary=priceRecovery.primary;recoverPrice.dataset.secondary=priceRecovery.second;recoverPrice.dataset.count=String(priceRecovery.count);recoverPrice.dataset.route=priceRecovery.route;
     }
     restorePrice.hidden=!priceReturn;restorePrice.disabled=!priceReturn;
-    recoveryScope.hidden=!priceReturn;if(priceReturn){const text='Price search '+priceReturn.budget+' cleared. Shared options may exceed it or have an unverified price.';if(recoveryScope.textContent!==text)recoveryScope.textContent=text;}
+    recoveryScope.hidden=!priceReturn;if(priceReturn){const price=parseRegularDrinkPriceQuery(priceReturn.budget),scopeLabel=price.nonalcoholic?'Menu-designated non-alcoholic':price.family||'';const text='Price search '+priceReturn.budget+' cleared. Shared options may exceed it or have an unverified price.'+(scopeLabel?' '+scopeLabel+' kept.':'');if(recoveryScope.textContent!==text)recoveryScope.textContent=text;}
     const available=sharedMenuNonalcoholic(primary.id,second.id);
     renderSeparateTableOptions(primary,second,matches.length>0);
     if(available.length&&!exactSharedSelection(matches.map(row=>row.entry),available)){
