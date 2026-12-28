@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1308;
+const APP_REVISION = 1309;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -682,8 +682,6 @@ function renderShell() {
             </details>
             <button id="tablePairingResultsJump" type="button" class="text-button table-pairing-results-action" data-action="table-pairing-results-jump" aria-controls="tablePairingResultsNavigation" hidden disabled>Shared profiles</button>
             <button type="button" class="text-button" data-action="table-pairing-clear-price" aria-controls="tablePairingResults" hidden disabled>Show shared · clear price only</button>
-            <button type="button" class="text-button" data-action="table-pairing-restore-price" aria-controls="tablePairingResults" aria-describedby="tablePriceRecoveryScope" hidden disabled>Restore price search ↑</button>
-            <small id="tablePriceRecoveryScope" class="table-pairing-note" hidden></small>
             <button type="button" class="text-button" data-action="table-pairing-browse-all" hidden>Show shared · clear drink filters</button>
             <div id="tablePairingNonalcoholic" class="table-nonalcoholic-shortcut" hidden>
               <button type="button" class="text-button table-nonalcoholic-action" data-action="table-pairing-menu-nonalcoholic" aria-describedby="tableNonalcoholicScope">Non-alcoholic</button>
@@ -701,6 +699,8 @@ function renderShell() {
               <p id="tableReferenceScopeNote" class="table-pairing-note" hidden></p>
               <button id="tablePairingResultsBack" type="button" class="text-button table-pairing-results-action" data-action="table-pairing-results-back" aria-controls="tablePairingSelect" hidden disabled>Back to second dish ↑</button>
             </div>
+            <button type="button" class="text-button" data-action="table-pairing-restore-price" aria-controls="tablePairingResults" aria-describedby="tablePriceRecoveryScope" hidden disabled>Restore price search ↑</button>
+            <small id="tablePriceRecoveryScope" class="table-pairing-note" hidden></small>
             <div id="tableDrinkPicker" class="table-drink-picker" hidden>
               <label for="tableDrinkSelect">Find a shared drink by name</label>
               <select id="tableDrinkSelect" class="select-control" disabled><option value="">Choose a shared drink</option></select>
