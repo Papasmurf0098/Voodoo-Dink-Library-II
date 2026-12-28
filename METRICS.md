@@ -10,6 +10,7 @@
 | Training | 25 sheets,237 exact lines. |
 | Supplements | 301; exact archive. |
 | Device | iPhone/VoiceOver/offline unverified. |
+| Live1529 | Chrome320×568/200%: exact comparison, source203×99px fully visible/center hit after focus; same-budget stage return; doc320/320. |
 | Live1519 | Chrome320×568/200%: exact budget/stage recovery, doc305/320. |
 | Live1513 | Chrome320×568/200%:2 independent paused pairs; exact resumed revealed card; doc305/320. |
 | CI | PR344: 921 files,3114/zone; 701 deployed exact paths. |
@@ -102,3 +103,4 @@ History: [499](METRICS_HISTORY_through-499.md);[635](METRICS_HISTORY_through-635
 [1519](METRICS_HISTORY_through-1519.md)
 
 - Candidate1530: active handoff duplicate candidate IDs moved into exact linked, indexed1519 source; all earlier assertions retained as byte-verified lookup.
+[1529](METRICS_HISTORY_through-1529.md):3154/zone,937 files,708 paths.
