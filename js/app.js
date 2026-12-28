@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1237;
+const APP_REVISION = 1238;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -1206,7 +1206,7 @@ function bindEvents() {
     const target=event.target;
     if(target.matches?.('#profileAdditionalExplore [data-action="browse-reference-note"]')&&!target.dataset.referenceDish)
       clearReferenceExplorePending(target.closest('#profileAdditionalExplore'));
-    if(target.matches?.('#profileAdditionalExplore > summary,#profileAdditionalExplore [data-action="browse-reference-note"],#referenceExploreScope,#comparePriceSource,#compareAvailabilitySource')||currentProfilePosition()?.compareFocus==='availability-source'||trainingFocusToken(target)||currentProfilePosition()?.trainingFocus||menuAvailabilityFocusToken(target)||currentProfilePosition()?.menuAvailabilityFocus){
+    if(target.matches?.('#profileAdditionalExplore > summary,#profileAdditionalExplore [data-action="browse-reference-note"],#referenceExploreScope,#comparePriceSource,#compareAvailabilitySource')||currentProfilePosition()?.compareFocus==='availability-source'||trainingFocusToken(target)||currentProfilePosition()?.trainingFocus||menuAvailabilityFocusToken(target)||currentProfilePosition()?.menuAvailabilityFocus||namedBrunchFocusToken(target)||currentProfilePosition()?.namedBrunchFocus){
       rememberProfilePosition(target);flushProfilePosition();
     }
   });
@@ -6882,9 +6882,10 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
       const exploreScope=exactExplore&&position.referenceExploreScopeFocus?explore.querySelector('#referenceExploreScope'):null;
       const trainingRestored=position?.selectedId===id?restoreTrainingFocusTarget(position):null;
       const availabilityRestored=position?.selectedId===id?restoreMenuAvailabilityFocus(position):null;
-      const destination=restored || trainingRestored || availabilityRestored || pairingNavTarget || referenceTrigger || relatedTrigger || pairingTrigger || sectionTrigger || programTrigger || labelQueueTrigger || palateTrigger || exploreTrigger || exploreScope || elements.profilePanel.querySelector('.profile-back');
+      const namedBrunchRestored=position?.selectedId===id?restoreNamedBrunchFocus(position):null;
+      const destination=restored || trainingRestored || availabilityRestored || namedBrunchRestored || pairingNavTarget || referenceTrigger || relatedTrigger || pairingTrigger || sectionTrigger || programTrigger || labelQueueTrigger || palateTrigger || exploreTrigger || exploreScope || elements.profilePanel.querySelector('.profile-back');
       destination?.focus({preventScroll:true});
-      if((destination===exploreTrigger||destination===availabilityRestored)&&document.activeElement===destination){rememberProfilePosition(destination);flushProfilePosition();}
+      if((destination===exploreTrigger||destination===availabilityRestored||destination===namedBrunchRestored)&&document.activeElement===destination){rememberProfilePosition(destination);flushProfilePosition();}
     }
   });
   updateFavoriteUI();
@@ -7356,6 +7357,24 @@ function restoreMenuAvailabilityFocus(position){
   const note=elements.profilePanel.querySelector('#profileMenuAvailability'),target=position.menuAvailabilityFocus==='note'?note:note?.querySelector('a[href]');
   return target&&menuAvailabilityFocusToken(target)===position.menuAvailabilityFocus?target:null;
 }
+// Bounded same-entry focus for the exact named regular/other-rate detour.
+// No selector or user query is persisted; validate the current evidence.
+const NAMED_BRUNCH_FOCUS_TARGETS=Object.freeze({regular:'#profilePriceLookup',other:'#namedBrunchOtherRate',daily:'#profileBrunchDailyRate',return:'#namedBrunchRegularReturn'});
+function namedBrunchFocusToken(target){
+  const snapshot=history.state?.voodoo,id=state.selectedId;
+  if(!id||!snapshot?.profileKey||snapshot.selectedId!==id||snapshot.depth!==1||returnId!==id||
+     returnOrigin?.kind!=='drink-question'||returnOrigin.mode!=='price'||state.pendingDish)return '';
+  const entry=state.entries.find(item=>item.id===id);
+  if(!entry||!namedBrunchOtherRateAvailable(entry)||!filterCatalog([entry],{...state,query:''}).length||
+     !elements.profilePanel.querySelector('#namedBrunchOtherRate'))return '';
+  return Object.entries(NAMED_BRUNCH_FOCUS_TARGETS).find(([,selector])=>target===elements.profilePanel.querySelector(selector))?.[0]||'';
+}
+function restoreNamedBrunchFocus(position){
+  const token=position?.namedBrunchFocus;
+  if(typeof token!=='string'||!Object.hasOwn(NAMED_BRUNCH_FOCUS_TARGETS,token))return null;
+  const target=elements.profilePanel.querySelector(NAMED_BRUNCH_FOCUS_TARGETS[token]);
+  return target&&namedBrunchFocusToken(target)===token?target:null;
+}
 function rememberProfilePosition(trigger) {
   const snapshot=history.state?.voodoo;
   if (!state.selectedId || snapshot?.selectedId !== state.selectedId || !snapshot.profileKey) return;
@@ -7371,6 +7390,7 @@ function rememberProfilePosition(trigger) {
     trainingFocus:trainingFocusToken(active),
     singleComponentToken:elements.profilePanel.querySelector('#profileTraining[open]')?.dataset.singleComponentToken||'',
     menuAvailabilityFocus:menuAvailabilityFocusToken(active),
+    namedBrunchFocus:namedBrunchFocusToken(active),
     labelTermsOpen:Boolean(elements.profilePanel.querySelector('#profileLabelTerms')?.open),
     trainingTermsOpen:Boolean(elements.profilePanel.querySelector('#profileTrainingTerms')?.open),
     ingredientNotesOpen:Boolean(elements.profilePanel.querySelector('#profileIngredientNotes')?.open),
@@ -7507,6 +7527,7 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
     trainingFocus: previous?.selectedId === state.selectedId&&typeof previous?.trainingFocus==='string' ? previous.trainingFocus : '',
     singleComponentToken: !push&&!incomingComparison&&previous?.selectedId===state.selectedId&&typeof previous?.singleComponentToken==='string'&&previous.singleComponentToken.length<=1000?previous.singleComponentToken:'',
     menuAvailabilityFocus:!push&&previous?.selectedId===state.selectedId&&['note','source'].includes(previous?.menuAvailabilityFocus)?previous.menuAvailabilityFocus:'',
+    namedBrunchFocus:!push&&previous?.selectedId===state.selectedId&&typeof previous?.namedBrunchFocus==='string'&&Object.hasOwn(NAMED_BRUNCH_FOCUS_TARGETS,previous.namedBrunchFocus)?previous.namedBrunchFocus:'',
     labelTermsOpen: previous?.selectedId === state.selectedId ? Boolean(previous?.labelTermsOpen) : false,
     compareOpen: incomingComparison ? Boolean(shared) : previous?.selectedId === state.selectedId ? Boolean(previous?.compareOpen) : false,
     compareQuery: incomingComparison ? '' : previous?.selectedId === state.selectedId ? previous?.compareQuery || '' : '',
