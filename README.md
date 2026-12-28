@@ -4,17 +4,17 @@
 
 ## Current release
 
-Verified revision 1382: [PR328](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/328), 2,785 tests/zone, 610 exact paths. Chrome320×568/200% exact strength/stage recovery and shorter meal-pair action; physical device unverified.
+Verified revision 1389: [PR329](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/329), 2,804 tests/zone, 616 exact public paths. Chrome320×568/200% numeric pairing/recovery; physical device unverified. Previous [PR328](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/328).
 
 ## Quick guide
 
-- **Search:** names, prices, flavor, proof, words, primary/independent taste and training. Exact names keep filters; zero matches count/Back; not stock/allergen clearance.
-- **Refine:** family/category, dish, flavor, strength evidence, menu status/section, corpus. Dated program/weekday costs; regular budgets exclude promotions. “List” matches recorded words, not allergen verification. Remove price, keep scope. Compare recorded amounts by placement: same dated menu placement and unit, no overall rank. Cheapest/most expensive by family/section; open table ranks shared reviewed options.
-- **Profiles:** documented palate/expectation, pairings, strength/caveats; stages/sources. Field/price/ingredient jumps; reload focus; label-check, not stock/proof.
-- **Food:** components, service, regular rates/portions, dated specials. Exact wording only, not allergen clearance. Meal budgets/list wording; remove only price. Kids/sides/ordering/allergen source guides. Choose one/two dishes. NA menu designation, not verified alcohol content. No shared match? Separate menu-listed options retain family/budget; name search and jump between dish groups. Compact cards: reasons on demand. Optional separate price scan is not a budget; Show prices opens the list. First recorded price/Back to price controls jump; beyond preview, first recorded price reveals only enough. Clear/restore regular budget.
-- **Compare:** exact identities, tasting stages, independent samples, strength, recipes, ingredients, prices, pairings. Keep sources/units; never infer venue strength, stock or portion. Separate build fields and pairing scopes.
-- **Study:** source-specific ten-card/exact two-drink rounds. Study action beside references. Reveal answers; inspect/reload resumes exact card. Pause/resume, no streaks/timers.
-- **Training:** exact PDFs/lines, measures, garnish, ice/method; versions separate.
+- **Search:** names, prices, flavor, proof, words, primary/independent taste, training. Exact choice, scope and Back; no stock/allergen clearance.
+- **Refine:** family, category, dish, flavor, strength, menu section, corpus. Regular budgets exclude specials. Compare recorded amounts by placement: same dated placement and unit, no overall rank. Clear price only; cheapest/most expensive by comparable placement.
+- **Profiles:** scoped notes, strength, caveats and sources. Field/price/ingredient jumps; reload focus; check bottle/recipe.
+- **Food:** exact menu wording, service, regular rates/portions, specials; not allergen clearance. One/two dishes. Menu-designated non-alcoholic, not verified alcohol content. No shared match? Separate options retain family/budget, name search and jump between dish groups. Compact cards: reasons on demand. Optional separate price scan is not a budget; Show prices opens the list. First recorded price/Back to price controls jump; beyond preview, first recorded price reveals only enough. Clear/restore budget or recorded strength.
+- **Compare:** exact identities and separate tasting, strength, recipe, ingredient, price and pairing evidence.
+- **Study:** source-specific ten-card or two-drink rounds. Study action beside references; Reveal, inspect, reload, pause/resume. No streaks/timers.
+- **Training:** 25 exact PDFs/lines, measures, garnish, ice/method; versions separate.
 - **Detailed workflows:** [Verified 999 guide and history](README_HISTORY_through-999.md), [research evidence](RESEARCH_AUDIT.md), [release notes](RELEASE_NOTES.md).
 
 ## Data, privacy and offline use
@@ -138,3 +138,5 @@ Archive only after verified CI/Pages: `python scripts/archive-verified-docs.py S
 - 1367: [G](README_HISTORY_through-1367.md) [H](NEXT_SESSION_HISTORY_through-1367.md) [B](BACKLOG_HISTORY_through-1367.md) [M](METRICS_HISTORY_through-1367.md) [N](RELEASE_NOTES_HISTORY_through-1367.md) [Manifest](audits/docs-archive-through-1367.json).
 - 1372: [G](README_HISTORY_through-1372.md) [H](NEXT_SESSION_HISTORY_through-1372.md) [B](BACKLOG_HISTORY_through-1372.md) [M](METRICS_HISTORY_through-1372.md) [N](RELEASE_NOTES_HISTORY_through-1372.md) [Manifest](audits/docs-archive-through-1372.json).
 - 1382: [G](README_HISTORY_through-1382.md) [H](NEXT_SESSION_HISTORY_through-1382.md) [B](BACKLOG_HISTORY_through-1382.md) [M](METRICS_HISTORY_through-1382.md) [N](RELEASE_NOTES_HISTORY_through-1382.md) [Manifest](audits/docs-archive-through-1382.json).
+
+- 1389: [G](README_HISTORY_through-1389.md) [H](NEXT_SESSION_HISTORY_through-1389.md) [B](BACKLOG_HISTORY_through-1389.md) [M](METRICS_HISTORY_through-1389.md) [N](RELEASE_NOTES_HISTORY_through-1389.md) [Manifest](audits/docs-archive-through-1389.json).
