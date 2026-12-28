@@ -79,5 +79,6 @@ History: [499](METRICS_HISTORY_through-499.md) · [635](METRICS_HISTORY_through-
 1357:2711/zone,592 paths, meal wording recovery. [1357](METRICS_HISTORY_through-1357.md).
 1367:2738/zone,598 paths; clear top470h97, return top0h137. [1367](METRICS_HISTORY_through-1367.md).
 1372:2760/zone,604 paths; meal pair action h459, Back top2494. [1372](METRICS_HISTORY_through-1372.md).
-1382:2785/zone,610 paths; Chrome320×568/200% numeric 0→23→0 (h67/h97) and alternate stage 0→1→0 (h137/h97), all restored actions visible/hit. Meal pairing h459→177 (61% shorter), Back top2494→78 and h137 fully visible; 0 measured overflow/short, width305. [1382](METRICS_HISTORY_through-1382.md).
-1389:2804/zone,616 public paths (614 first,2 exact retries); Chrome320×568/200% Filet5, separate5+35, numeric recovery0→6→0 single and shared. Return h97 and restored cutoff h67/h146 at top0, fully visible/hit; shared doc/scroll305, effective short0. [1389](METRICS_HISTORY_through-1389.md).
+1382:2785/zone,610 paths; compound0→23→0, meal pairing action459→177px, Back adjacent. [1382](METRICS_HISTORY_through-1382.md).
+1389:2804/zone,616 paths; Filet5, separate5+35; cutoff0→6→0 single/shared, visible Back. [1389](METRICS_HISTORY_through-1389.md).
+1399:2838/zone,622 paths; Chrome320×568/200% Filet1 (91.4 proof), separate1+9 summary130px; shared limit0→1→0 h97/h233, stage0→1→0 h97/h146 (restored Aroma visible/hit, Palate above). Shared width/scroll305 effective short0. Natural Filet9, primary/independent reader verified, profile width/scroll320. [1399](METRICS_HISTORY_through-1399.md).

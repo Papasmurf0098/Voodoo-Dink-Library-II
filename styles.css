@@ -877,6 +877,7 @@ body { background-color: var(--obsidian); }
 .table-pairing-results-navigation { display: flex; align-items: center; flex-wrap: wrap; gap: .375rem; margin: .5rem 0; }
 .table-pairing-results-navigation > .pairing-return { max-width: 100%; min-width: 0; overflow-wrap: anywhere; flex-basis: 100%; }
 .table-pairing-results-navigation > #pairingQuestionReturn { max-width: 100%; min-width: 0; overflow-wrap: anywhere; flex-basis: 100%; }
+.table-pairing > #pairingQuestionReturn { max-width: 100%; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 .table-pairing-results-navigation > #strengthTastingRecoveryReturn, .table-pairing-results-navigation > #strengthTastingRecoveryNotice { min-width: 0; max-width: 100%; flex-basis: 100%; overflow-wrap: anywhere; }
 #tableReferenceScopeNote { min-width: 0; overflow-wrap: anywhere; flex-basis: 100%; }
 #tablePriceRecoveryScope:not([hidden]) { display: block; min-width: 0; overflow-wrap: anywhere; }
