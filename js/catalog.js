@@ -500,11 +500,13 @@ export function parseReferenceStrengthQuery(query){
   return {...bound,cutoff:direction,inclusive};
 }
 export function formatReferenceStrengthQuery(query){
+  if(query.any)return query.unit==='proof'?'any recorded proof':'any recorded ABV';
   return `${query.cutoff?(query.cutoff==='below'?(query.inclusive?'at most ':'under '):(query.inclusive?'at least ':'over ')):''}${query.range?query.min+'–'+query.max:query.value}${query.unit==='proof'?' proof':'% ABV'}`;
 }
 function referenceStrengthMatches(strength,query){
   if(!query.valid||strengthScope(strength)!=='reference'||!Number.isFinite(strength?.[query.unit]))return false;
   const value=strength[query.unit];
+  if(query.any)return true;
   if(query.cutoff==='below')return query.inclusive?value<=query.value:value<query.value;
   if(query.cutoff==='above')return query.inclusive?value>=query.value:value>query.value;
   return query.range?value>=query.min&&value<=query.max:value===query.value;
@@ -517,7 +519,15 @@ function strengthTastingSubject(subject){
   const key=normalizeText(subject);
   const family=Object.hasOwn(DRINK_QUESTION_FAMILIES,key)?DRINK_QUESTION_FAMILIES[key]:'';
   const category=Object.hasOwn(STRENGTH_TASTING_CATEGORY_SUBJECTS,key)?STRENGTH_TASTING_CATEGORY_SUBJECTS[key]:'';
-  return family||category?{family,category}:null;
+  return family||category?{family,category,subject:key}:null;
+}
+function parseCompoundNumericReference(query){
+  const any=/^at any recorded (proof|abv)$/i.exec(query);
+  return any?{unit:any[1].toLowerCase(),any:true,valid:true}:parseReferenceStrengthQuery(query);
+}
+export function unlimitedStrengthTastingQuery(query){
+  if(!query?.valid||query.any||!query.stage||!query.subject||!query.tastingGroups?.length)return '';
+  return `Which ${query.subject} at any recorded ${query.unit==='proof'?'proof':'ABV'} have ${query.tastingGroups.join(' and ')} on the ${query.stage.toLowerCase()}?`;
 }
 export function parseLibraryStrengthQuery(query){
   const ordinary=parseReferenceStrengthQuery(query);
@@ -531,7 +541,7 @@ export function parseLibraryStrengthQuery(query){
   let subject,strength;
   if(trailing){
     subject=strengthTastingSubject(match[1]);
-    strength=parseReferenceStrengthQuery(match[4]);
+    strength=parseCompoundNumericReference(match[4]);
   }else{
     // Match an entire known subject followed by an entire numeric reference.
     // The same isolated parser owns cutoffs, ranges and invalid-bound checks.
@@ -539,7 +549,7 @@ export function parseLibraryStrengthQuery(query){
     for(let i=1;i<words.length;i++){
       const candidate=strengthTastingSubject(words.slice(0,i).join(' '));
       if(!candidate)continue;
-      const bound=parseReferenceStrengthQuery(words.slice(i).join(' '));
+      const bound=parseCompoundNumericReference(words.slice(i).join(' '));
       if(bound){subject=candidate;strength=bound;break;}
     }
   }
