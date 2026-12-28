@@ -1216,6 +1216,63 @@ export function getPublishedRegularDishRates(dish){
   return ['Lunch','Dinner','Brunch'].map(service=>getPublishedRegularDishRate(dish,service)).filter(Boolean);
 }
 
+// Compare only the recorded amount for the same literal printed portion
+// within the two ordinary meal menus. No per-person or serving-size inference.
+export function compareDishMealPrices(dish){
+  const lunch=getPublishedRegularDishRate(dish,'Lunch'),dinner=getPublishedRegularDishRate(dish,'Dinner'),comparisons=[];
+  if(!lunch||!dinner||lunch.sourceUrl!==dinner.sourceUrl||lunch.checkedAt!==dinner.checkedAt||lunch.portion!==dinner.portion)return {lunch,dinner,comparisons};
+  const parts=rate=>{
+    const rows=new Map();
+    for(const printed of rate.rate.split(' / ')){
+      const match=/^\$([0-9]+)(?:\.([0-9]{1,2}))?(?: (small|large|half dozen|dozen))?$/.exec(printed);
+      if(!match)return null;
+      const key=match[3]||'';
+      if(rows.has(key))return null;
+      rows.set(key,Number(match[1])*100+Number((match[2]||'').padEnd(2,'0')));
+    }
+    // Unlabelled prices are only comparable as recorded base amounts.
+    return rows;
+  };
+  const l=parts(lunch),d=parts(dinner);
+  if(l&&d)for(const [key,lunchCents] of l){
+    if(!d.has(key))continue;
+    const dinnerCents=d.get(key);
+    comparisons.push({label:key||lunch.portion||'listed base amount',lunchCents,dinnerCents,differenceCents:dinnerCents-lunchCents});
+  }
+  return {lunch,dinner,comparisons};
+}
+
+// Same-dish price changes across ordinary meal menus are a source roster,
+ // not an overall food-price rank or a serving comparison.
+const DISH_MEAL_PRICE_ROSTER_WORDS=Object.freeze({'dinner regular price higher':'dinner-higher','lunch regular price higher':'lunch-higher','same lunch and dinner regular prices':'same'});
+export function parseFoodMealPriceRosterLookup(query){
+  const text=normalizeText(query);return Object.hasOwn(DISH_MEAL_PRICE_ROSTER_WORDS,text)?DISH_MEAL_PRICE_ROSTER_WORDS[text]:'';
+}
+export function exactFoodMealPriceRosterQuery(query){
+  const text=normalizeText(query);
+  const mode=/^(?:which|what) dishes cost more at dinner than lunch$/.test(text)?'dinner-higher':/^(?:which|what) dishes cost more at lunch than dinner$/.test(text)?'lunch-higher':/^(?:which|what) dishes cost the same at (?:lunch and dinner|dinner and lunch)$/.test(text)?'same':'';
+  return mode?{words:Object.keys(DISH_MEAL_PRICE_ROSTER_WORDS).find(key=>DISH_MEAL_PRICE_ROSTER_WORDS[key]===mode),mode}:null;
+}
+function foodMealPriceRosterServiceMatches(dish,service){
+  return !service||['Lunch','Dinner','Dessert'].includes(service)&&dishServiceMatches(dish,service);
+}
+function foodMealPriceRosterComparisonMatches({lunch,dinner,comparisons},mode){
+  if(!comparisons.length)return false;
+  if(mode==='any')return true;
+  if(mode==='same')return comparisons.length===lunch.rate.split(' / ').length&&comparisons.length===dinner.rate.split(' / ').length&&comparisons.every(row=>row.differenceCents===0);
+  return mode==='dinner-higher'?comparisons.some(row=>row.differenceCents>0):mode==='lunch-higher'?comparisons.some(row=>row.differenceCents<0):false;
+}
+export function foodMealPriceRosterMatches(dish,mode,service=''){
+  return Boolean(mode&&foodMealPriceRosterServiceMatches(dish,service)&&foodMealPriceRosterComparisonMatches(compareDishMealPrices(dish),mode));
+}
+// One ephemeral pass per lookup render. Its prospective service counts,
+// current rows and source coverage all reuse exactly the same comparisons.
+// No cache survives a replacement roster or a later render.
+export function prepareDishMealPriceRoster(dishes,mode,compare=compareDishMealPrices){
+  const rows=dishes.map(dish=>{const comparison=compare(dish);return {dish,eligible:foodMealPriceRosterComparisonMatches(comparison,'any'),matches:foodMealPriceRosterComparisonMatches(comparison,mode)};}).sort((a,b)=>a.dish.name.localeCompare(b.dish.name));
+  const select=(service,field)=>rows.filter(row=>row[field]&&foodMealPriceRosterServiceMatches(row.dish,service)).map(row=>row.dish);
+  return {search:(service='')=>select(service,'matches'),eligible:(service='')=>select(service,'eligible')};
+}
 // Explicit currency-only shortcuts. Never reinterpret a dish name or the
 // number in a program name. Only actual base regular-menu rate amounts are
 // searched; add-on charges, per-item specials and combinations are excluded.
@@ -1448,7 +1505,7 @@ export function searchBrunchStandaloneOrdering(query='',service=''){
   if(service&&service!=='Brunch')return [];
   const price=parseFoodPriceLookupQuery(query);
   if(price)return price.componentWords?[]:BRUNCH_STANDALONE_ORDERING.filter(row=>regularPricePartMatches(row.rate,price));
-  if(parseFoodWordingLookupQuery(query))return [];
+  if(parseFoodWordingLookupQuery(query)||parseFoodMealPriceRosterLookup(query))return [];
   const normalized=normalizeText(query),explicit=normalized.startsWith('brunch ');
   if((service==='Brunch'&&!normalized)||['brunch sides','brunch side','odds n ends','odds and ends','brunch odds n ends','brunch odds and ends'].includes(normalized))return [...BRUNCH_STANDALONE_ORDERING];
   const term=explicit?normalized.slice(7):normalized;
@@ -1464,8 +1521,8 @@ export function searchBrunchStandaloneOrdering(query='',service=''){
 
 export function searchDishLookup(dishes,query='',service=''){
   const price=parseFoodPriceLookupQuery(query);
-  const wording=price?'':parseFoodWordingLookupQuery(query);
-  return price||wording?dishes.filter(dish=>price?matchingRegularDishPriceRates(dish,price,service).length:recordedFoodWordingMatches(dish,wording,service)).sort((a,b)=>a.name.localeCompare(b.name)):searchDishes(dishes,query,service);
+  const wording=price?'':parseFoodWordingLookupQuery(query),mealRoster=price||wording?'':parseFoodMealPriceRosterLookup(query);
+  return price||wording||mealRoster?dishes.filter(dish=>price?matchingRegularDishPriceRates(dish,price,service).length:wording?recordedFoodWordingMatches(dish,wording,service):foodMealPriceRosterMatches(dish,mealRoster,service)).sort((a,b)=>a.name.localeCompare(b.name)):searchDishes(dishes,query,service);
 }
 
 

@@ -44,8 +44,9 @@ a17d8939de3f2f86baf4f19217e3a79a14e74395
 [1061](NEXT_SESSION_HISTORY_through-1061.md) · [1066](NEXT_SESSION_HISTORY_through-1066.md) · [1071](NEXT_SESSION_HISTORY_through-1071.md) · [1076](NEXT_SESSION_HISTORY_through-1076.md) · [1082](NEXT_SESSION_HISTORY_through-1082.md) · [1087](NEXT_SESSION_HISTORY_through-1087.md) · [1092](NEXT_SESSION_HISTORY_through-1092.md) · [1097](NEXT_SESSION_HISTORY_through-1097.md) · [1102](NEXT_SESSION_HISTORY_through-1102.md) · [1107](NEXT_SESSION_HISTORY_through-1107.md) · [1112](NEXT_SESSION_HISTORY_through-1112.md) · [1117](NEXT_SESSION_HISTORY_through-1117.md) · [1122](NEXT_SESSION_HISTORY_through-1122.md) · [1127](NEXT_SESSION_HISTORY_through-1127.md) · [1133](NEXT_SESSION_HISTORY_through-1133.md) · [1138](NEXT_SESSION_HISTORY_through-1138.md) · [1146](NEXT_SESSION_HISTORY_through-1146.md) · [1158](NEXT_SESSION_HISTORY_through-1158.md) · [1166](NEXT_SESSION_HISTORY_through-1166.md) · [1175](NEXT_SESSION_HISTORY_through-1175.md)
 224954e3f5ad80df0694690a17e4d9394438c23b 353df16a840f5bcaed8b037f5ef8632f9ebd0640 0ec962274db03360d3d19f6c4d2ce58d5befe7b4 3b223a666778f379eedc8f11abe0d98b3d7b25e7 5c16b0d3efc62970db29c1db7539843d1377716d
 
-## Verified 1350 (PR324)
-Main 1f79368485f2f175ad6bc0ffe4438dc1752d0ed0; tree 74e6ea9f7905670ff61a9eab8515d1844c23e520; 2687/zone,586 paths. [1350](NEXT_SESSION_HISTORY_through-1350.md) · [Manifest](audits/docs-archive-through-1350.json).
+## Verified 1357 (PR325)
+Main 1701eefa390cea3ab0e347e38b4a5a19c7b65972; tree 7c01e78e3c3a858344470bee9efcb221af597d2c; 2711/zone,592 paths. [1357](NEXT_SESSION_HISTORY_through-1357.md) · [Manifest](audits/docs-archive-through-1357.json).
+PR324: [1350](NEXT_SESSION_HISTORY_through-1350.md) · [Manifest](audits/docs-archive-through-1350.json).
 PR323: [1343](NEXT_SESSION_HISTORY_through-1343.md) · [Manifest](audits/docs-archive-through-1343.json).
 
 PR321: [1325](NEXT_SESSION_HISTORY_through-1325.md) · [Manifest](audits/docs-archive-through-1325.json).
@@ -62,7 +63,7 @@ PR313: [1267](NEXT_SESSION_HISTORY_through-1267.md) · [Manifest](audits/docs-ar
 PR312: [1260](NEXT_SESSION_HISTORY_through-1260.md) · [Manifest](audits/docs-archive-through-1260.json).
 ## Verified 1254 (PR311)
 [1254](NEXT_SESSION_HISTORY_through-1254.md) · [Manifest](audits/docs-archive-through-1254.json).
-Candidate 1255;Candidate 1256;Candidate 1257;Candidate 1258;Candidate 1259;Candidate 1260;Candidate 1261;Candidate 1262;Candidate 1263;Candidate 1264;Candidate 1265;Candidate 1266;Candidate 1267;Candidate 1268;Candidate 1269;Candidate 1270;Candidate 1271;Candidate 1272;Candidate 1273;Candidate 1274;Candidate 1275;Candidate 1276;Candidate 1277;Candidate 1278;Candidate 1279;Candidate 1280;Candidate 1281;Candidate 1282;Candidate 1283;Candidate 1284;Candidate 1285;Candidate 1286;Candidate 1287;Candidate 1288;Candidate 1289;Candidate 1290;Candidate 1291;Candidate 1292;Candidate 1293;Candidate 1294. Candidate 1295;Candidate 1296;Candidate 1297;Candidate 1298;Candidate 1299;Candidate 1300;Candidate 1301;Candidate 1302;Candidate 1303;Candidate 1304;Candidate 1305;Candidate 1306;Candidate 1307;Candidate 1308;Candidate 1309;Candidate 1310;Candidate 1311;Candidate 1312;Candidate 1313;Candidate 1314;Candidate 1315;Candidate 1316;Candidate 1317;Candidate 1318;Candidate 1319;Candidate 1320;Candidate 1321;Candidate 1322;Candidate 1323;Candidate 1324;Candidate 1325;Candidate 1326;Candidate 1327;Candidate 1328;Candidate 1329;Candidate 1330;Candidate 1331;Candidate 1332;Candidate 1333;Candidate 1334;Candidate 1335;Candidate 1336;Candidate 1337;Candidate 1338;Candidate 1339;Candidate 1340;Candidate 1341;Candidate 1342;Candidate 1343;Candidate 1344;Candidate 1345;Candidate 1346;Candidate 1347;Candidate 1348;Candidate 1349;Candidate 1350;Candidate 1351;Candidate 1352;Candidate 1353;Candidate 1354;Candidate 1355;Candidate 1356 archive1350;Candidate 1357 guide and QA. Food meal budgets, exact description and price, scoped recovery.
+Candidate 1255;Candidate 1256;Candidate 1257;Candidate 1258;Candidate 1259;Candidate 1260;Candidate 1261;Candidate 1262;Candidate 1263;Candidate 1264;Candidate 1265;Candidate 1266;Candidate 1267;Candidate 1268;Candidate 1269;Candidate 1270;Candidate 1271;Candidate 1272;Candidate 1273;Candidate 1274;Candidate 1275;Candidate 1276;Candidate 1277;Candidate 1278;Candidate 1279;Candidate 1280;Candidate 1281;Candidate 1282;Candidate 1283;Candidate 1284;Candidate 1285;Candidate 1286;Candidate 1287;Candidate 1288;Candidate 1289;Candidate 1290;Candidate 1291;Candidate 1292;Candidate 1293;Candidate 1294. Candidate 1295;Candidate 1296;Candidate 1297;Candidate 1298;Candidate 1299;Candidate 1300;Candidate 1301;Candidate 1302;Candidate 1303;Candidate 1304;Candidate 1305;Candidate 1306;Candidate 1307;Candidate 1308;Candidate 1309;Candidate 1310;Candidate 1311;Candidate 1312;Candidate 1313;Candidate 1314;Candidate 1315;Candidate 1316;Candidate 1317;Candidate 1318;Candidate 1319;Candidate 1320;Candidate 1321;Candidate 1322;Candidate 1323;Candidate 1324;Candidate 1325;Candidate 1326;Candidate 1327;Candidate 1328;Candidate 1329;Candidate 1330;Candidate 1331;Candidate 1332;Candidate 1333;Candidate 1334;Candidate 1335;Candidate 1336;Candidate 1337;Candidate 1338;Candidate 1339;Candidate 1340;Candidate 1341;Candidate 1342;Candidate 1343;Candidate 1344;Candidate 1345;Candidate 1346;Candidate 1347;Candidate 1348;Candidate 1349;Candidate 1350;Candidate 1351;Candidate 1352;Candidate 1353;Candidate 1354;Candidate 1355;Candidate 1356 archive1350;Candidate 1357;Candidate 1358 update check;Candidate 1359;Candidate 1360;Candidate 1361;Candidate 1362;Candidate 1363;Candidate 1364 2229→1183 chars/8;Candidate 1365;Candidate 1366;Candidate 1367 archive1357. Food service.
 
 PR310: [1249](NEXT_SESSION_HISTORY_through-1249.md). Candidate 1250;Candidate 1251;Candidate 1252;Candidate 1253;Candidate 1254.
 PR309: [1240](NEXT_SESSION_HISTORY_through-1240.md). Candidate 1249 archive.
@@ -145,7 +146,7 @@ Candidate 939;Candidate 938;Candidate 937;Candidate 936;Candidate 935;Candidate 
 Candidate 929;Candidate 928;Candidate 927;Candidate 926;Candidate 925;Candidate 924;Candidate 923;Candidate 922;Candidate 921;Candidate 920;Candidate 919;Candidate 918;Candidate 917
 [929](NEXT_SESSION_HISTORY_through-929.md).
 
-## Earlier candidates · [exact 916 recovery record](NEXT_SESSION_HISTORY_through-916.md)
+## Earlier candidates · [916 recovery](NEXT_SESSION_HISTORY_through-916.md)
 Candidate 916;Candidate 915;Candidate 914;Candidate 913;Candidate 912;Candidate 911;Candidate 910;Candidate 909;Candidate 908;Candidate 907;Candidate 906;Candidate 905;Candidate 904;Candidate 903;Candidate 902;Candidate 901;Candidate 900
 
 ## Stable baseline and next priorities
@@ -156,6 +157,4 @@ Candidate 916;Candidate 915;Candidate 914;Candidate 913;Candidate 912;Candidate 
 - Service/reliability; verify both CI jobs and Pages bytes.
 
 History: [499](NEXT_SESSION_HISTORY_through-499.md) · [635](NEXT_SESSION_HISTORY_through-635.md) · [710](NEXT_SESSION_HISTORY_through-710.md) · [813](NEXT_SESSION_HISTORY_through-813.md) · [899](NEXT_SESSION_HISTORY_through-899.md).
-archive 1051.
-archive 1056.
 Archived Candidate 1088;Candidate 1089;Candidate 1090;Candidate 1091;Candidate 1092 [1092].
