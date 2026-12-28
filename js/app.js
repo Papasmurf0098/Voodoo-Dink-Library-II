@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1225;
+const APP_REVISION = 1232;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -84,7 +84,7 @@ function searchQuestionExamplesMarkup(questions){
 function searchQuestionGroupContent(group,index){
   if(index!==2)return searchQuestionExamplesMarkup(group.questions);
   return '<nav class="search-question-topic-nav search-question-subtopic-nav" aria-label="Jump to drink question type">'+DRINK_QUESTION_SUBTOPICS.map(([label],i)=>`<button type="button" class="text-button" data-action="search-question-subtopic" data-subtopic="${i}" aria-controls="searchQuestionSubtopic${i}Title">${escapeHtml(label)}</button>`).join('')+'</nav>'+
-    DRINK_QUESTION_SUBTOPICS.map(([label,questions],i)=>`<section class="search-question-subtopic" aria-labelledby="searchQuestionSubtopic${i}Title"><h4 id="searchQuestionSubtopic${i}Title" tabindex="-1">${escapeHtml(label)}</h4>${label==='Two-drink study'?'<p>Choose a supported tasting stage, original field, reviewed dish, one shared regular price placement, or explicitly sourced ABV / proof. The Study action sits next to the references. Start the two-card round only when ready; answers stay hidden until Reveal.</p>':label==='Short names & dishes'?'<p>Choose each exact name before the answer. Some pairings choose the dish first, then the drink. Choose two dishes to see shared reviewed pairings. No shared reviewed match? When available, open separate options to keep the family or budget. In large lists, find a drink by name. When shown, Jump to and Back to move between dish groups. In Compact cards, open Why this dish? for the reason; palate, price matches and cautions stay visible. Show regular or brunch prices, when offered, also works on separate options; it does not set a budget. Recorded regular price matches are dated; confirm current price and unit. Use Choose another name or the stage return to change a name. Drink prices and food prices stay separate. Reference differences compare recorded amounts or points, not serving size. Pairings are editorial; wording is not allergen verification.</p>':''}${searchQuestionExamplesMarkup(questions)}</section>`).join('');
+    DRINK_QUESTION_SUBTOPICS.map(([label,questions],i)=>`<section class="search-question-subtopic" aria-labelledby="searchQuestionSubtopic${i}Title"><h4 id="searchQuestionSubtopic${i}Title" tabindex="-1">${escapeHtml(label)}</h4>${label==='Two-drink study'?'<p>Choose a supported tasting stage, original field, reviewed dish, one shared regular price placement, or explicitly sourced ABV / proof. The Study action sits next to the references. Start the two-card round only when ready; answers stay hidden until Reveal.</p>':label==='Short names & dishes'?'<p>Choose each exact name before the answer. Some pairings choose the dish first, then the drink. Choose two dishes to see shared reviewed pairings. No shared reviewed match? When available, open separate options to keep the family or budget. In large lists, find a drink by name. When shown, Jump to and Back to move between dish groups. In Compact cards, open Why this dish? for the reason; palate, price matches and cautions stay visible. Show regular or brunch prices, when offered, opens separate options; it does not set a budget. Hiding prices leaves the list open. Recorded regular price matches are dated; confirm current price and unit. Use Choose another name or the stage return to change a name. Drink prices and food prices stay separate. Reference differences compare recorded amounts or points, not serving size. Pairings are editorial; wording is not allergen verification.</p>':''}${searchQuestionExamplesMarkup(questions)}</section>`).join('');
 }
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
@@ -1977,7 +1977,14 @@ function handleClick(event) {
     const scan=tableRegularPriceProspect(current,scope);
     if(!scan.count||toggle.dataset.scanKind!==scan.kind||toggle.dataset.scanPreview!==scan.previewKey)return;
     regularPriceScanScope=regularPriceScanScope===scope?'':scope;
+    const revealSeparate=scan.kind==='separate'&&regularPriceScanScope===scope;
     renderLibrary();
+    // The local Show prices action explicitly asks to see these rows.
+    // Hiding prices and the catalog-wide toggle leave disclosure alone.
+    if(revealSeparate){
+      const detail=document.querySelector('#tablePairingSeparateNonalcoholic');
+      if(!detail.hidden&&toggle.dataset.scanKind==='separate'&&toggle.dataset.scanPreview===scan.previewKey)detail.open=true;
+    }
   } else if (action === 'toggle-regular-price-scan') {
     if(searchTimer)renderLibrary();
     const toggle=document.querySelector('#regularPriceScanToggle');
@@ -5175,9 +5182,15 @@ function renderProgramPriceScope(id,rate,dish) {
   const node=document.querySelector('#'+id);
   if(!node)return;
   const url=rate&&safeUrl(rate.sourceUrl);
-  const markup=rate&&url?rate.comboOnly?comboPriceMarkup(rate):rate.brunchPrices?`Published Brunch menu: Sat–Sun open–3 PM${rate.brunchBottomless?'; 2-hour limit for Bottomless':''}.${rate.brunchDaily?' Separate Daily Special: dine-in only, Sat–Sun open–3 PM; charging unit and duration not restated.':''} Checked ${escapeHtml(rate.checkedAt)}; confirm current price, unit and eligibility. <a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated brunch price source (opens in new tab)">Menu source ↗</a>`:rate.regular?`Published ${escapeHtml(rate.service)} regular menu prices. Checked ${escapeHtml(rate.checkedAt)}; confirm current price and portion. <a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular menu price source (opens in new tab)">Menu source ↗</a>`:`Published ${escapeHtml(rate.program)} rates · ${dish&&rate.window?`general program window: ${escapeHtml(rate.window)} Row-specific conditions below.`:escapeHtml(rate.scope)+'.'} Checked ${escapeHtml(rate.checkedAt)}; confirm current price${dish?', portion and eligibility':' and eligibility'}. <a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated venue program price source (opens in a new tab)">Menu source ↗</a>`:'';
+  const markup=rate&&url?rate.comboOnly?comboPriceMarkup(rate):rate.brunchPrices?`Published Brunch menu: ${rate.brunchBottomless&&rate.brunchDaily?'both ':''}Sat–Sun open–3 PM.${rate.brunchBottomless?' Bottomless: 2-hour limit.':''}${rate.brunchDaily?' Separate Daily Special: dine-in only; charging unit and duration not restated.':''} Checked ${escapeHtml(rate.checkedAt)}; confirm current price, unit and eligibility. <a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated brunch price source (opens in new tab)">Menu source ↗</a>`:rate.regular?`Published ${escapeHtml(rate.service)} regular menu prices. Checked ${escapeHtml(rate.checkedAt)}; confirm current price and portion. <a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular menu price source (opens in new tab)">Menu source ↗</a>`:`Published ${escapeHtml(rate.program)} rates · ${dish&&rate.window?`general program window: ${escapeHtml(rate.window)} Row-specific conditions below.`:escapeHtml(rate.scope)+'.'} Checked ${escapeHtml(rate.checkedAt)}; confirm current price${dish?', portion and eligibility':' and eligibility'}. <a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated venue program price source (opens in a new tab)">Menu source ↗</a>`:'';
   if(node.innerHTML!==markup){
-    if(node.contains(document.activeElement))(id==='tablePairingPriceScope'?document.querySelector('#tablePairingSelect'):dish?document.querySelector('#dishLookupInput'):elements.resultCount)?.focus({preventScroll:true});
+    if(node.contains(document.activeElement)){
+      const tableToggle=id==='tableSeparateRegularPriceScope'?document.querySelector('#tableRegularPriceToggle'):null;
+      const fallback=tableToggle&&!tableToggle.hidden&&!tableToggle.disabled?tableToggle
+        :(id==='tablePairingPriceScope'||id==='tableSeparateRegularPriceScope')?document.querySelector('#tablePairingSelect')
+        :dish?document.querySelector('#dishLookupInput'):elements.resultCount;
+      fallback?.focus({preventScroll:true});
+    }
     node.innerHTML=markup;
   }
   node.hidden=!markup;
@@ -5810,7 +5823,11 @@ function tableRegularPriceProspect(matches,scope){
 function renderTablePriceToggle(matches){
   const button=document.querySelector('#tableRegularPriceToggle'),scope=regularPriceScanKey();
   const scan=tableRegularPriceProspect(matches,scope),available=Boolean(scan.count),hadFocus=document.activeElement===button;
-  if(!available&&hadFocus)elements.resultCount.focus({preventScroll:true});
+  if(!available&&hadFocus){
+    const detail=document.querySelector('#tablePairingSeparateNonalcoholic'),nameField=document.querySelector('#tableSeparateSearch');
+    const local=button.dataset.scanKind==='separate'&&!detail.hidden&&detail.open&&!nameField.disabled&&!nameField.closest('[hidden],[inert],details:not([open])');
+    (local?nameField:elements.resultCount).focus({preventScroll:true});
+  }
   const anchor=document.querySelector(scan.kind==='separate'?'#tablePairingSeparateNonalcoholic':'#tableDrinkProgramPriceScope');
   if(button.nextElementSibling!==anchor)anchor.before(button);
   button.hidden=!available;button.disabled=!available;
@@ -9366,6 +9383,13 @@ function profileRegularPriceShortcutMarkup(entry){
   const rates=ordinaryProfilePriceRates(entry);
   if(!rates.length)return '';
   const target=entry.family==='Cocktail'?'profileMenuSections':'profileRegularMenuPrice';
+  // The Brunch comparison must retain a distinct published special, without
+  // turning it into a regular rate or extending an explicit budget lookup.
+  const brunch=state.menuSection==='brunch'?getPublishedBrunchCocktailPrices(entry):[];
+  if(brunch.length>1){
+    const label='Recorded Brunch prices: '+brunch.map(price=>escapeHtml(price.rate)+' · '+escapeHtml(price.heading)).join('; ')+' · confirm current price, unit and service ↓';
+    return `<button type="button" id="profilePriceShortcut" class="text-button direct-answer profile-price-lookup" data-profile-section="${target}" aria-controls="${target}">${label}</button>`;
+  }
   const rate=rates.length===1?rates[0]:null,scope=rate?comparableRegularRate(rate):null;
   const markup=scope?escapeHtml(rate.heading==='Whiskey flights'?'Recorded flight total':'Recorded regular menu price')+' · <strong>'+escapeHtml(rate.rate)+'</strong>'+escapeHtml((scope.unit?'':' (unit not stated)')+' · '+(rate.section==='brunch'?'Brunch · ':'')+rate.heading+(rate.window?' · '+rate.window:'')+(state.menuSection?' · selected menu section':'')+' · confirm current price/unit/service ↓'):escapeHtml(rates.length+' recorded regular menu placement'+(rates.length===1?'':'s')+(state.menuSection?' in selected menu section':'')+' · read separate price reference'+(rates.length===1?'':'s')+' ↓');
   return `<button type="button" id="profilePriceShortcut" class="text-button direct-answer profile-price-lookup" data-profile-section="${target}" aria-controls="${target}">${markup}</button>`;

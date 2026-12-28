@@ -44,13 +44,17 @@ a17d8939de3f2f86baf4f19217e3a79a14e74395
 [1061](NEXT_SESSION_HISTORY_through-1061.md) · [1066](NEXT_SESSION_HISTORY_through-1066.md) · [1071](NEXT_SESSION_HISTORY_through-1071.md) · [1076](NEXT_SESSION_HISTORY_through-1076.md) · [1082](NEXT_SESSION_HISTORY_through-1082.md) · [1087](NEXT_SESSION_HISTORY_through-1087.md) · [1092](NEXT_SESSION_HISTORY_through-1092.md) · [1097](NEXT_SESSION_HISTORY_through-1097.md) · [1102](NEXT_SESSION_HISTORY_through-1102.md) · [1107](NEXT_SESSION_HISTORY_through-1107.md) · [1112](NEXT_SESSION_HISTORY_through-1112.md) · [1117](NEXT_SESSION_HISTORY_through-1117.md) · [1122](NEXT_SESSION_HISTORY_through-1122.md) · [1127](NEXT_SESSION_HISTORY_through-1127.md) · [1133](NEXT_SESSION_HISTORY_through-1133.md) · [1138](NEXT_SESSION_HISTORY_through-1138.md) · [1146](NEXT_SESSION_HISTORY_through-1146.md) · [1158](NEXT_SESSION_HISTORY_through-1158.md) · [1166](NEXT_SESSION_HISTORY_through-1166.md) · [1175](NEXT_SESSION_HISTORY_through-1175.md)
 224954e3f5ad80df0694690a17e4d9394438c23b 353df16a840f5bcaed8b037f5ef8632f9ebd0640 0ec962274db03360d3d19f6c4d2ce58d5befe7b4 3b223a666778f379eedc8f11abe0d98b3d7b25e7 5c16b0d3efc62970db29c1db7539843d1377716d
 
+## Verified 1225 (PR307)
+Main 8bba8b9a80e5ea8d249cc74b70d9540fd535314e; tree a94dec91d9381e4f7377d72a6e9fad506447bddc; 2,449/zone,490 paths. [Archive](NEXT_SESSION_HISTORY_through-1225.md) · [Manifest](audits/docs-archive-through-1225.json).
+Candidate 1232 verified archive. Next: full CI for 1226–1232; live v37 one-action prices, Brunch scope/shortcut.
+
 ## Verified 1217 (PR306)
 Main 828a88c6ed80da786a0d3cf4195641fe7ff8a99a; tree 19b43a88805823233c05f831faf4e5086c5b0547; 2,436/zone,484 paths. [Archive](NEXT_SESSION_HISTORY_through-1217.md) · [Manifest](audits/docs-archive-through-1217.json).
-Candidate 1225 verified archive. Next: full CI for 1218–1225, then live v36 named-study and exact source block QA.
+Candidate 1231 exact Brunch profile rate shortcut; Candidate 1230 local price reveal QA/guide; Candidate 1229 local price-switch focus recovery; Candidate 1228 local Show opens list; Candidate 1227 common Brunch schedule once; Candidate 1226 local price source focus recovery; Candidate 1225 verified archive. Next: full CI for 1218–1225, then live v36 named-study and exact source block QA.
 
 ## Verified 1209 (PR305)
 Main 46eff467f1fc3650984835fa4de126069906ad14; 2,423/zone,478 paths. [Archive](NEXT_SESSION_HISTORY_through-1209.md) · [Manifest](audits/docs-archive-through-1209.json).
-Candidate 1224 named study accessible context; Candidate 1223 numeric block geometry; Candidate 1222 exact comparison blocks; Candidate 1221 guide and action style; Candidate 1220 v35 study QA; Candidate 1219 named action identity; Candidate 1218 adjacent Study action; Candidate 1217 archive; Candidate 1216 price count; Candidate 1215 stale notice; Candidate 1214 guide; Candidate 1213 v34; Candidate 1212 price evidence; Candidate 1211 scan; Candidate 1210 gutters.
+Candidate 1224, Candidate 1223, Candidate 1222, Candidate 1221, Candidate 1220, Candidate 1219, Candidate 1218, Candidate 1217, Candidate 1216, Candidate 1215, Candidate 1214, Candidate 1213, Candidate 1212, Candidate 1211, Candidate 1210 · verified archives above.
 Candidate 1209, Candidate 1208, Candidate 1207, Candidate 1206, Candidate 1205, Candidate 1204, Candidate 1203, Candidate 1202, Candidate 1201 · [prior archive](NEXT_SESSION_HISTORY_through-1200.md) · [Manifest](audits/docs-archive-through-1200.json).
 Candidate 1200, Candidate 1199, Candidate 1198, Candidate 1197, Candidate 1196, Candidate 1195 · [prior archive](NEXT_SESSION_HISTORY_through-1194.md) · [Manifest](audits/docs-archive-through-1194.json).
 Candidate 1194, Candidate 1193, Candidate 1192, Candidate 1191, Candidate 1190, Candidate 1189, Candidate 1188, Candidate 1187, Candidate 1186, Candidate 1185, Candidate 1184 · [prior archive](NEXT_SESSION_HISTORY_through-1183.md). [Manifest](audits/docs-archive-through-1183.json).
