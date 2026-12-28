@@ -83,7 +83,7 @@ History: [499](METRICS_HISTORY_through-499.md) · [635](METRICS_HISTORY_through-
 1389:2804/zone,616 paths. [1389](METRICS_HISTORY_through-1389.md).
 1399:2838/zone,622 paths. [1399](METRICS_HISTORY_through-1399.md).
 
-1413 synthetic: stage scans render3→0/action3→1; shared visits3×359→21+359; parity across six states, not device latency.
+1413 synthetic scans3→0/3→1; visits3×359→21+359; six-state parity, not device latency.
 
 1408:2863/zone,628 paths; separate count and source QA. [1408](METRICS_HISTORY_through-1408.md).
 

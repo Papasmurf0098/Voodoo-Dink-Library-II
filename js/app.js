@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1429;
+const APP_REVISION = 1430;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -11023,25 +11023,25 @@ function namedTastingAnswerBlocks(entry,blocks){
 }
 // Two named fields are from one recorded corpus, never a fusion of
 // primary and independent samples. Preserve missing stages explicitly.
-function namedTwoStageRows(entry,pair){
+function namedTwoStageRows(entry,pair,compact=true){
   const context=tastingEvidenceContext(entry);
   return pair.stages.map(stage=>{
     const label=pair.independent?stage.slice('Additional '.length):stage;
     const rows=!pair.independent&&context?.kind==='context'?[]:tastingMatchLines(entry,'',stage);
-    const excerpt=rows.slice(0,pair.independent?1:2).map(row=>row.line).join(' · ');
-    return {label:label[0].toUpperCase()+label.slice(1),text:excerpt?(excerpt.length<=155?excerpt:'Read the exact '+label.toLowerCase()+' wording below'):(pair.independent?'Not separately recorded in this review':'No affirmative '+label.toLowerCase()+' wording separately recorded')};
+    const excerpt=(compact?rows.slice(0,pair.independent?1:2):rows).map(row=>row.line).join(' · ');
+    return {label:label[0].toUpperCase()+label.slice(1),text:excerpt?(!compact||excerpt.length<=155?excerpt:'Read the exact '+label.toLowerCase()+' wording below'):(pair.independent?'Not separately recorded in this review':'No affirmative '+label.toLowerCase()+' wording separately recorded')};
   });
 }
 function namedTwoStageExcerptMarkup(entry,intent,independent){
   if(!intent?.stages||Boolean(intent.independent)!==independent)return '';
   const pair=namedTastingPairStages((independent?'independent-':'')+'tasting-two-'+intent.stages.join('-'));
   if(!pair||independent&&!getIndependentTastingReference(entry))return '';
-  return '<div class="card-training-match named-two-stage-excerpts"><strong>'+ (independent?'Requested stages · separate review sample':'Requested recorded stages')+'</strong><ul>'+namedTwoStageRows(entry,pair).map(row=>'<li><b>'+escapeHtml(row.label)+':</b> '+escapeHtml(row.text)+'</li>').join('')+'</ul></div>';
+  return '<div class="card-training-match named-two-stage-excerpts"><strong>'+ (independent?'Requested stages · separate review sample':'Requested recorded stages')+'</strong><ul>'+namedTwoStageRows(entry,pair,false).map(row=>'<li><b>'+escapeHtml(row.label)+':</b> '+escapeHtml(row.text)+'</li>').join('')+'</ul></div>';
 }
 function exactNamedTwoTastingAnswer(entry,pair){
   const context=tastingEvidenceContext(entry),ref=pair.independent?getIndependentTastingReference(entry):null;
   const labels=pair.stages.map(s=>pair.independent?s.slice('Additional '.length):s.toLowerCase());
-  const title=(pair.independent?'Independent ':'')+labels.join(' and ')+' · '+entry.name+(pair.independent?'':' · '+(context?.label||'Recorded reference'));
+  const title=(pair.independent?'Independent '+labels.join(' and '):labels[0][0].toUpperCase()+labels[0].slice(1)+' and '+labels[1])+' · '+entry.name+(pair.independent?'':' · '+(context?.label||'Recorded reference'));
   if(pair.independent&&!ref)return namedTastingAnswerBlocks(entry,[title,'No additional independent tasting reference in this library','primary notes are separate']);
   const rows=namedTwoStageRows(entry,pair),source=pair.independent?ref.sourceName+' · '+ref.dateLabel+' · separate sample, not confirmation of the current venue bottle':[context?.scope||recipeQuestionScope(entry)||entry.research?.profileLevel||'',context?.kind==='recipe'?'not verified venue taste; recipe expectation only, confirm recipe':'not verified venue taste; confirm bottle/recipe'].filter(Boolean).join(' · ');
   return namedTastingAnswerBlocks(entry,[title,...rows.map(row=>row.label+': '+row.text),source]);
