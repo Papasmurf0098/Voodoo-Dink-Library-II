@@ -87,4 +87,5 @@ History: [499](METRICS_HISTORY_through-499.md); [635](METRICS_HISTORY_through-63
 
 [1426](METRICS_HISTORY_through-1426.md).
 [1432](METRICS_HISTORY_through-1432.md).
-1437:2927/zone,652 paths. Chrome320/root32: source links243×149 visible/hit; exact gap and Back. [1437](METRICS_HISTORY_through-1437.md).
+1437:2927/zone,652 paths. [1437](METRICS_HISTORY_through-1437.md).
+1444:2946/zone,658 paths; Chrome320×568/root32 exact 4 primary/1 independent; 2 shared and 3+1 separate; exact reader/Back, no short controls, width320. [1444](METRICS_HISTORY_through-1444.md).
