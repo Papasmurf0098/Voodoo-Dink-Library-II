@@ -46,7 +46,7 @@ a17d8939de3f2f86baf4f19217e3a79a14e74395
 
 ## Verified 1225 (PR307)
 Main 8bba8b9a80e5ea8d249cc74b70d9540fd535314e; tree a94dec91d9381e4f7377d72a6e9fad506447bddc; 2,449/zone,490 paths. [Archive](NEXT_SESSION_HISTORY_through-1225.md) · [Manifest](audits/docs-archive-through-1225.json).
-Candidate 1233 distinct Brunch shortcut blocks; Candidate 1232 verified archive. Next: full CI for 1226–1232; live v37 one-action prices, Brunch scope/shortcut.
+Candidate 1234 named Brunch alternative source detour; Candidate 1233 distinct Brunch shortcut blocks; Candidate 1232 verified archive. Next: full CI for 1226–1232; live v37 one-action prices, Brunch scope/shortcut.
 
 ## Verified 1217 (PR306)
 Main 828a88c6ed80da786a0d3cf4195641fe7ff8a99a; tree 19b43a88805823233c05f831faf4e5086c5b0547; 2,436/zone,484 paths. [Archive](NEXT_SESSION_HISTORY_through-1217.md) · [Manifest](audits/docs-archive-through-1217.json).

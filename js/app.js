@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1233;
+const APP_REVISION = 1234;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -9244,6 +9244,7 @@ function beverageMenuSectionMarkup(entry) {
     ${regularMenuPricesMarkup(entry,regularPrices)}
     ${brunchMenuPricesMarkup(entry)}
     ${entry.family==='Cocktail'?profilePriceReturnMarkup(entry):''}
+    ${namedBrunchOtherRateAvailable(entry)?'<button type="button" id="namedBrunchRegularReturn" class="text-button profile-price-return" data-profile-section="profilePriceLookup" aria-controls="profilePriceLookup">Back to regular price ↑</button>':''}
     ${studyRound?(regularPrices.length&&otherSections.length?`<p class="service-scope">${menuSectionNamesMarkup(otherSections,entry)}</p>`: ''):menuSectionNamesMarkup(otherSections,entry)}
     ${sections.filter(id=>BEVERAGE_SERVICE_WINDOWS[id]).map(id=>{
       const rate=getPublishedCocktailProgramRate(entry,id);
@@ -9416,6 +9417,7 @@ function profilePriceLookupMarkup(entry){
     ${[...groups.values()].map(group=>`<div>${group.rates.map(rate=>`<p><strong>${escapeHtml(rate.rate)}</strong> · ${escapeHtml(rate.section==='brunch'?'Brunch · '+rate.heading:rate.heading)}${rate.window?' · '+escapeHtml(rate.window):''}</p>`).join('')}
     <small>Checked ${escapeHtml(group.checkedAt)} · Confirm current price, unit and service.</small>
     ${safeUrl(group.sourceUrl)?` <a class="text-button" href="${escapeAttribute(safeUrl(group.sourceUrl))}" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular menu price source (opens in a new tab)">Menu source ↗</a>`:''}</div>`).join('')}
+    ${named&&!namedStudy&&namedBrunchOtherRateAvailable(entry)?'<button type="button" id="namedBrunchOtherRate" class="text-button profile-price-return" data-profile-section="profileMenuSections" aria-controls="profileMenuSections">Separate Brunch special also listed · read its terms ↓</button>':''}
   </aside>`;
 }
 function otherMenuPriceMarkup(entry) {
@@ -10148,13 +10150,25 @@ function exactTastingComparisonAnswer(left,right){
   const blocks=['Separate tasting references · not verified venue taste',exactTastingQuestionLabel(left,{comparison:true}),exactTastingQuestionLabel(right,{comparison:true}),'check bottle/recipe · compare full notes'];
   return {label:blocks.join(' · '),blocks,values:[left.name,right.name]};
 }
+// A named regular lookup is not a complete Brunch price list. Flag only
+// a separate, exact published Daily Special, never attach its amount to
+// the regular answer or to a numeric budget match.
+function hasSeparateNamedBrunchRate(entry,rates){
+  return rates.some(rate=>rate.section==='brunch'&&rate.heading==='Bottomless')&&
+    getPublishedBrunchCocktailPrices(entry).some(rate=>rate.heading==='Daily Specials · Brunch Special');
+}
+function namedBrunchOtherRateAvailable(entry){
+  return !studyRound&&!state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly&&state.scope==='all'&&
+    exactListedDrinkName(namedPriceQuestionSubject(state.query))?.id===entry.id&&
+    hasSeparateNamedBrunchRate(entry,getPublishedRegularDrinkPriceRates(entry,state.menuSection));
+}
 function exactPriceQuestionLabel(entry){
   const rates=getPublishedRegularDrinkPriceRates(entry,state.menuSection);
   const prefix=(rates.length?'Recorded regular price':'No recorded regular price')+' · '+entry.name;
   if(!rates.length)return prefix+' · confirm current price';
   if(rates.length!==1)return prefix+' · '+rates.length+' recorded placements · read separate rates · confirm current price';
   const row=rates[0],heading=row.section==='brunch'?'Brunch · '+row.heading:row.heading;
-  return [prefix,row.rate,heading,row.window,row.checkedAt?'checked '+row.checkedAt:'','confirm current price'].filter(Boolean).join(' · ');
+  return [prefix,row.rate,heading,row.window,row.checkedAt?'checked '+row.checkedAt:'','confirm current price',hasSeparateNamedBrunchRate(entry,rates)?'Separate Brunch special also listed':''].filter(Boolean).join(' · ');
 }
 // A concise complete reason can answer a table question without opening
 // the profile. Keep material cautions attached to the full source; do not
