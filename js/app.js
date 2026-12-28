@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1422;
+const APP_REVISION = 1423;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -9325,6 +9325,18 @@ function refreshReferenceExploreFoodContext(entry){
   if(!restored)setReferenceExploreDish(details,entry,'',available);
   clearReferenceExplorePending(details);
 }
+// Show exact positive recorded excerpts first without rewriting the full
+// source, equating distinct samples, or inferring a venue pairing.
+function profileExactMatchMarkup(entry,independent=false){
+  if(studyRound||!state.tastingOnly||!isQuotedWordQuery(state.query)||additionalTastingSelected()!==independent)return '';
+  const stage=state.tastingStage;
+  if(!stage)return '';
+  const context=tastingEvidenceContext(entry),rows=tastingMatchLines(entry,state.query,stage);
+  if(!rows.length||!independent&&context?.kind==='context')return '';
+  const label=independent?'Matching independent '+stage.replace(/^Additional /,'').toLowerCase()+' · separate sample':(context?.label?context.label+' · ':'')+'Matching primary '+stage.toLowerCase();
+  const visible=rows.slice(0,4);
+  return '<div class="card-training-match profile-exact-match"><strong>'+escapeHtml(label)+'</strong><ul>'+visible.map(({field,line})=>'<li><b>'+escapeHtml(field)+':</b> '+escapeHtml(line)+'</li>').join('')+'</ul>'+(rows.length>visible.length?'<small>'+String(rows.length-visible.length)+' more matching notes in the full record below.</small>':'')+'</div>';
+}
 function independentTastingMarkup(entry) {
   const question=matchingNamedTastingIntent(entry),questionStage=question?.independent?namedIndependentTastingStage('independent-tasting-'+question.independent):'';
   const reference=getIndependentTastingReference(entry);
@@ -9336,6 +9348,7 @@ function independentTastingMarkup(entry) {
   return `<aside class="tasting-reference-note" id="profileIndependentTasting" tabindex="-1" data-independent-tasting aria-label="Additional independent tasting reference">
     <h3>Additional independent tasting${stageLabel?' · '+escapeHtml(stageLabel)+' first':''}</h3>
     ${questionStage&&stage&&prioritized===reference?`<p class="service-scope">${escapeHtml(stage.slice('Additional '.length))} not separately recorded in this review.</p>`:''}
+    ${profileExactMatchMarkup(entry,true)}
     ${independentTastingBody(entry,prioritized)}
     <button type="button" class="text-button tasting-reference-return" data-profile-section="profileService" data-service-tasting-return aria-controls="profileService">Back to service brief ↑</button>
     ${referenceExploreMarkup(entry,stage)}
@@ -9437,6 +9450,7 @@ function tastingMarkup(entry) {
       <div class="section-heading"><span>01</span><h2 id="profileTastingTitle">Tasting profile</h2></div>
       ${tastingEvidenceScopeMarkup(context)}
       ${namedStage&&!context?.scope&&entry.research?.profileLevel?`<p class="service-scope named-tasting-reference">${escapeHtml(recipeQuestionScope(entry)||entry.research.profileLevel)} · not verified venue taste.</p>`:''}
+      ${profileExactMatchMarkup(entry)}
       ${stage?`<p class="service-scope tasting-stage-order">${escapeHtml(stage)} first; all recorded stages remain below.</p>`:''}
       ${compoundStage&&stage===compoundStage?'<p class="service-scope compound-tasting-evidence">'+(compoundContext.separate?'This separate dish option matches':'Your search matches')+' a primary tasting note and a separate numeric reference, not necessarily the same reviewed sample or venue bottle.</p>':''}
       ${['Body','Finish'].includes(stage)?prose+notes:notes+prose}
