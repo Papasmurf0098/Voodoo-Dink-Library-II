@@ -34,7 +34,7 @@ test('unknown exact regular amount or incompatible requested unit is a stated ev
  for(const q of ['How big is Brick Oven Roasted Chicken?','How many pieces is Filet?']){
   let u=await mount('?q='+encodeURIComponent(q));try{await until(()=>!u.$(jump).hidden);assert.match(u.$(jump).textContent,/no recorded.*regular.*portion/is);u.click(jump);assert.match(u.$(panel).textContent,/No recorded.*regular.*portion/is);assert.doesNotMatch(u.$(panel).textContent,/8 oz|\$\d/);}finally{u.close();}
  }
- for(const q of ['How big is Cajun?','How big is Thursday Tomahawk?','How big is Bellini?','How many pieces come with Two-piece Fried Chicken (You Pick 2)?']){
+ for(const q of ['How big is Cajun?','How big is Prime Rib Thursday?','How big is Bellini?','How big is Thursday?']){
   const u=await mount('?q='+encodeURIComponent(q));try{assert.equal(u.$(jump).hidden,true,q);}finally{u.close();}
  }
 });

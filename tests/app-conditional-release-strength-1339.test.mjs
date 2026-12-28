@@ -26,7 +26,7 @@ test('eight exact conditional product strength references retain their numeric f
   assert.equal(getProductStrengthReference({...e,name:e.name+' different variant'}),null);
   assert.equal(getProductStrengthReference({...e,strength:{...e.strength,proof:proof+1}}),null);
  }
- assert.equal(entries.filter(needsLabelCheck).length,131);assert.equal(entries.filter(referenceStrengthStudyEligible).length,175);assert.equal(entries.filter(sourceMatchedStrength).length,175);
+ assert.equal(entries.filter(needsLabelCheck).length,133);assert.equal(entries.filter(referenceStrengthStudyEligible).length,173);assert.equal(entries.filter(sourceMatchedStrength).length,173);
  assert.equal(getProductStrengthReference(entries.find(e=>e.id==='jeffersons-reserve-very-old-very-small-batch-style-bottling')),null);
 });
 test('conditional comparison supports the exact 2023 corn whiskey and 2022 Old Fitzgerald release without clearing their label checks',async()=>{

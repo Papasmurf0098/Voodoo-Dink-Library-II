@@ -6,7 +6,7 @@ Immutable archive manifests are indexed in [README](README.md).
 |---|---|---|
 | 1 | Direct-answer layout | Preserve precise scope and source focus. |
 | 1 | Practical restaurant-service friction | Same-source recovery; service UX and prices. |
-| 1 | Alternate-market strength variance | 15 alternate, 22 conditional; preserve venue/field scope. |
+| 1 | Alternate-market strength variance | 17 alternate, 22 conditional; preserve venue/field scope. |
 | 2 | Evidence breadth | 301 supplemental references. Exact samples; private barrel/flight/variant needs source or label. Proverb withheld Dec27. |
 | 3 | Food/menu coverage | 67 dishes, 838 editorial suggestions, 65/67 with NA suggestions. Green Beans/Rockefeller need preparation evidence. Never infer allergens/stock. |
 | 4 | Reliability and accessibility | Local data/IDs, practice, sources, offline/PDFs, 44px targets; physical phone unverified. |

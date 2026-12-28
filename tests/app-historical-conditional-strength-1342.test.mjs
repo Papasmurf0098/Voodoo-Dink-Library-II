@@ -25,7 +25,7 @@ test('four exact historical or product-specific strength references retain scope
  const sa=getAlternateStrengthReference(sag);assert.equal(sa.kind,'version');assert.equal(sa.abv,46.5);assert.equal(sa.proof,93);assert.match(sa.scopeLabel,/2024 Maryland Small Batch/);assert.match(sa.supports,/not.*venue/i);assert.equal(getAlternateMarketStrengthReference(sag),null);
  const four=entries.find(e=>e.id===cases[3][0]),fa=getAlternateStrengthReference(four);assert.equal(fa.kind,'version');assert.equal(fa.abv,50);assert.equal(fa.proof,100);assert.match(fa.scopeLabel,/100-proof version/);assert.match(fa.supports,/not.*venue/i);assert.equal(getAlternateMarketStrengthReference(four),null);
  assert.equal(getProductStrengthReference(entries.find(e=>e.id==='jeffersons-reserve-very-old-very-small-batch-style-bottling')),null);
- assert.equal(entries.filter(needsLabelCheck).length,131);assert.equal(entries.filter(referenceStrengthStudyEligible).length,175);assert.equal(entries.filter(sourceMatchedStrength).length,175);
+ assert.equal(entries.filter(needsLabelCheck).length,133);assert.equal(entries.filter(referenceStrengthStudyEligible).length,173);assert.equal(entries.filter(sourceMatchedStrength).length,173);
 });
 test('Sagamore historical reference is labeled and Longbranch ABV source does not confirm proof or venue bottle',async()=>{
  const u=await mount('?drink=sagamore-spirit-rye-whiskey&compare=wild-turkey-longbranch');
