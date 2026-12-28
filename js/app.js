@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1359;
+const APP_REVISION = 1360;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -512,6 +512,7 @@ function renderShell() {
 
     <div id="connectionStatus" class="connection-status" role="status" hidden>Offline · The library is open; some resources may be unavailable</div>
     <div id="updateStatus" class="connection-status" role="status" hidden>Library update ready. Close all open library tabs or windows, then reopen when convenient.</div>
+    <div id="updateRevisionStatus" class="connection-status" role="status" hidden>Library cache controller changed. Reopen when convenient to load the matching page revision.</div>
     <div id="storageStatus" class="connection-status" hidden><span id="storageMessage" role="status">Changes are kept for this session. Device storage is unavailable. Back up your saved profiles before leaving.</span> <button type="button" class="text-button" data-action="retry-saved" hidden>Retry saved changes</button></div>
     <main class="workspace" id="mainContent" tabindex="-1">
       <section class="tray-hero" aria-labelledby="trayTitle">
@@ -12554,33 +12555,54 @@ function invalidateOfflineCheck() {
 function registerServiceWorker() {
   if (!('serviceWorker' in navigator) || !location.protocol.startsWith('http')) return;
   const serviceWorker = navigator.serviceWorker;
+  let lastController=serviceWorker.controller||null,controllerChangedSincePage=false;
   serviceWorker.register('./sw.js', {updateViaCache:'none'}).then(registration => {
-    const notice = document.querySelector('#updateStatus');
+    const notice = document.querySelector('#updateStatus'),revisionNotice=document.querySelector('#updateRevisionStatus');
     const button=document.querySelector('#libraryUpdateCheck'),status=document.querySelector('#libraryUpdateCheckStatus');
     let checking=false,manual=false,controllerChangedDuringCheck=false;
     const readyText='Library update ready. Close all library tabs or windows, then reopen when convenient.';
     const report=text=>{if(manual){status.hidden=false;status.textContent=text;}};
     const reportCurrent=()=>{
       if(serviceWorker.controller&&registration.waiting)report(readyText);
+      else if(controllerChangedSincePage)report(revisionNotice.textContent);
       else if(registration.installing&&['installing','installed'].includes(registration.installing.state))report('Preparing library update or offline files. Keep this page open; no reload is required now.');
       else report('No newer update is waiting after this check. This does not confirm the latest published revision; check again if needed.');
     };
     const showReady = () => {
       notice.hidden = !(serviceWorker.controller && registration.waiting);
+      revisionNotice.hidden=!controllerChangedSincePage||!notice.hidden;
     };
     const watchInstall = () => {
       const worker = registration.installing;
       if (worker) worker.addEventListener('statechange', () => {
         // 'installed' can be sent just before registration.waiting updates.
-        if (worker.state === 'installed' && serviceWorker.controller){notice.hidden = false;report(readyText);}
+        if (worker.state === 'installed' && serviceWorker.controller){notice.hidden = false;revisionNotice.hidden=true;report(readyText);}
         else {showReady();if(manual&&!checking){if(worker.state==='redundant')report('Update not ready. Keep using this library; try checking again.');else reportCurrent();}}
       });
       showReady();
       if(manual&&!checking)reportCurrent();
     };
+    const reconcileController=()=>{
+      const current=serviceWorker.controller;
+      if(!current||current===lastController)return false;
+      const changed=Boolean(lastController);lastController=current;
+      if(changed){
+        controllerChangedSincePage=true;
+        if(checking)controllerChangedDuringCheck=true;
+        if(manual)report('Library controller changed. Reopen when convenient to load the current page revision.');
+      }
+      return changed;
+    };
+    const invalidateControllerFiles=()=>{invalidateOfflineCheck();invalidatePdfSave();invalidateOfflineOriginalPack();};
+    const resumeStatus=()=>{
+      if(reconcileController())invalidateControllerFiles();
+      showReady();
+    };
     registration.addEventListener('updatefound', watchInstall);
-    serviceWorker.addEventListener('controllerchange', ()=>{showReady();if(checking)controllerChangedDuringCheck=true;if(manual)report('Library controller changed. Reopen when convenient to load the current page revision.');invalidateOfflineCheck();invalidatePdfSave();invalidateOfflineOriginalPack();});
-    watchInstall();
+    serviceWorker.addEventListener('controllerchange', ()=>{reconcileController();showReady();invalidateControllerFiles();});
+    window.addEventListener('pageshow',resumeStatus);
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')resumeStatus();});
+    resumeStatus();watchInstall();
     if(button&&typeof registration.update==='function'){
       button.hidden=false;
       button.addEventListener('click',async()=>{
