@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1456;
+const APP_REVISION = 1457;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -3947,7 +3947,8 @@ function dishDetailEvidence(dish,scope=dishDetailStudyScope()){
       note.label==='Website Benedict side choices'&&note.sourceUrl==='https://voodoobayou.com/menu/'||
       note.label==='October 9, 2026 PDF Benedict side choices'&&note.sourceUrl==='https://voodoobayou.com/wp-content/uploads/2026/10/VB-Brunch-10.9.26.pdf#page=2');
   }).map(({label,detail,sourceUrl,checkedAt})=>({label,detail,sourceUrl,checkedAt})):[];
-  return {kind:'menu',service:dish.service,components:dish.components,context:dish.note||'',sourceUrl:dish.sourceUrl,checkedAt:dish.checkedAt,...(sideChoices.length?{sideChoices}:{})};
+  const listedServing=getPublishedRegularDishServing(dish,service);
+  return {kind:'menu',service:dish.service,components:dish.components,context:dish.note||'',sourceUrl:dish.sourceUrl,checkedAt:dish.checkedAt,...(listedServing?{listedServing}:{}),...(sideChoices.length?{sideChoices}:{})};
 }
 function dishDetailStudyPool(lookupResults=null){
   const scope=dishDetailStudyScope();
@@ -5149,9 +5150,9 @@ function renderStudy() {
     const sideMarkup=evidence.sideChoices?.length?`<section class="study-side-choices"><h4>Separate recorded side-choice sources</h4>${evidence.sideChoices.map(note=>`<div><p><b>${escapeHtml(note.label)}</b></p><p>${escapeHtml(note.detail)}</p><small>Source checked ${escapeHtml(note.checkedAt)}</small> <a class="training-source-link" href="${escapeAttribute(note.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Read ${escapeAttribute(note.label)} (opens in new tab)">Source ↗</a></div>`).join('')}</section>`:'';
     panel.innerHTML=`${header}<p id="studyProgress" role="status">${index+1} of ${cards.length} · ${options?'Recorded regular ordering options':'Recorded menu details'} · ${escapeHtml(evidence.service)}</p>
       <h3 id="studyQuestion" tabindex="-1">${escapeHtml(entry.name)}</h3>
-      <p>${options?'Recall the separately listed options and any specific menu request.':evidence.sideChoices?.length?'Recall the recorded menu components and the separate side-choice lists, not a complete recipe.':'Recall the recorded menu components, not a complete recipe.'}</p>
+      <p>${options?'Recall the separately listed options and any specific menu request.':evidence.sideChoices?.length?'Recall the recorded menu components and the separate side-choice lists, not a complete recipe.':evidence.listedServing?'Recall the recorded menu components and listed regular portion, not a complete recipe.':'Recall the recorded menu components, not a complete recipe.'}</p>
       ${revealed?`<div id="studyAnswer" tabindex="-1" class="study-answer"><h4>${options?'Regular Lunch / Dinner options':'Recorded menu components'}</h4>
-        ${options?`<ul class="study-price-rows">${evidence.addOns.map(addOn=>`<li class="study-price-row">${escapeHtml(addOn)}</li>`).join('')}</ul>${evidence.request?`<p>${escapeHtml(evidence.request)}</p>`:''}<p class="service-scope">Separate from the base dish; not confirmed for specials. Add-on prices not stated here; confirm current options and charges.</p>`:`<p>${escapeHtml(evidence.components)}</p>${evidence.context?`<p><b>Menu context:</b> ${escapeHtml(evidence.context)}</p>`:''}<p class="service-scope">${escapeHtml(evidence.service)} · Recorded menu description, not a complete recipe or allergen statement. Confirm current ingredients and preparation.</p>`}
+        ${options?`<ul class="study-price-rows">${evidence.addOns.map(addOn=>`<li class="study-price-row">${escapeHtml(addOn)}</li>`).join('')}</ul>${evidence.request?`<p>${escapeHtml(evidence.request)}</p>`:''}<p class="service-scope">Separate from the base dish; not confirmed for specials. Add-on prices not stated here; confirm current options and charges.</p>`:`<p>${escapeHtml(evidence.components)}</p>${evidence.context?`<p><b>Menu context:</b> ${escapeHtml(evidence.context)}</p>`:''}${evidence.listedServing?`<p>${escapeHtml(regularDishServingText(evidence))}. Not confirmed actual served amount.</p>`:''}<p class="service-scope">${escapeHtml(evidence.service)} · Recorded menu description, not a complete recipe or allergen statement. Confirm current ingredients and preparation.</p>`}
         <p class="service-scope">Source checked ${escapeHtml(evidence.checkedAt)}.</p>
         ${studyActionsMarkup()}<a class="training-source-link" href="${escapeAttribute(evidence.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated menu detail source (opens in new tab)">Menu source ↗</a>${sideMarkup}</div>`:studyActionsMarkup()}`;
     return;
@@ -5163,7 +5164,7 @@ function renderStudy() {
     const description=special?(rate.comboOnly?'standard combination':rate.label):rate.service+' regular';
     const regularStudyLabel=service==='Dessert'?'Lunch / Dinner dessert':service;
     const regularPromptService=service==='Dessert'?rate.service:service;
-    const details=special?[rate.detail,rate.window||rate.scope]:[rate.portion];
+    const details=special?[rate.detail,rate.window||rate.scope]:[rate.portion,regularDishServingText(rate)];
     const noteUrl=special&&rate.noteSourceUrl!==rate.sourceUrl?safeUrl(rate.noteSourceUrl):'';
     panel.innerHTML=`${header}<p id="studyProgress" role="status">${index+1} of ${cards.length} · ${special?'Published special rate · '+escapeHtml(label):'Published regular '+escapeHtml(regularStudyLabel)+' price'}</p>
       <h3 id="studyQuestion" tabindex="-1">${escapeHtml(entry.name)}</h3>
