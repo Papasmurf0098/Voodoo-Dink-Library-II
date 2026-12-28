@@ -1,0 +1,14 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {mount} from './app-fixture.mjs';import {SCENARIOS,measureLayout} from './browser/layout-probe.mjs';
+const route='compare-price-taste-study',query='Which beers under $8 have honey in the aroma?';
+test('fixed public scenario exercises the complete matched-stage comparison and adjacent study without exposing private content in metrics',async()=>{
+ const r=SCENARIOS[route];assert.ok(r,'fixed public exact study route is required');const url=new URL(r,'https://example.com/library/tests/browser/layout.html');assert.equal(url.searchParams.get('q'),query);assert.equal(url.searchParams.get('drink'),'la-fin-du-monde');
+ const u=await mount(url.search);try{if(!u.$('#profileCompare').open)u.click('#profileCompare summary');u.click('[data-action="compare-library-scope"]');u.click('#compareResults [data-compare-id="corona-light"]');
+  const doc=u.win.document,title=u.$('#comparePriceTastingTitle'),back=u.$('[data-action="compare-return-price-tasting-candidates"]'),reader=u.$('.profile-scroll');
+  const rect=(left,top,width,height)=>({left,top,width,height,right:left+width,bottom:top+height,x:left,y:top});
+  const tr=rect(12,100,296,56),br=rect(12,280,296,52),rr=rect(10,80,302,460);
+  title.getBoundingClientRect=()=>tr;title.getClientRects=()=>[tr];back.getBoundingClientRect=()=>br;back.getClientRects=()=>[br];reader.getBoundingClientRect=()=>rr;const panel=u.$("#comparePriceTastingContext"),study=u.$("#compareStudyPrepareSlot button"),pr=rect(12,90,296,250),sr=rect(12,342,296,48);panel.getBoundingClientRect=()=>pr;panel.getClientRects=()=>[pr];study.getBoundingClientRect=()=>sr;study.getClientRects=()=>[sr];doc.elementFromPoint=()=>back;
+  let m=measureLayout({contentDocument:doc,contentWindow:u.win});assert.equal(m.comparePriceTasteAnswerGeometry.headingHeight,56);assert.equal(m.comparePriceTasteAnswerGeometry.focusedHeading,true);assert.equal(m.comparePriceTasteReturnAccess.count,1);assert.equal(m.comparePriceTasteReturnAccess.centerHitCount,1);assert.equal(m.comparePriceTasteStudyAdjacent,true);assert.doesNotMatch(JSON.stringify([m.comparePriceTasteAnswerGeometry,m.comparePriceTasteReturnAccess,m.comparePriceTasteStudyAdjacent]),/Corona|honey|\$8|Aroma/i);
+  u.click('[data-action="compare-return-price-tasting-candidates"]');m=measureLayout({contentDocument:doc,contentWindow:u.win});assert.equal(m.comparePriceTasteAnswerGeometry.focusedHeading,false);assert.equal(m.comparePriceTasteStudyAdjacent,true);
+ }finally{u.close()}
+});
+test('versioned public fixture exposes the new fixed scenario',()=>{const html=readFileSync(new URL('browser/layout.html',import.meta.url),'utf8');assert.match(html,/layout-probe\.mjs\?v=80/);assert.ok(html.includes('value="'+route+'"'));});

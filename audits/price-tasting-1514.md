@@ -78,3 +78,6 @@ Reproduced generic palate-study shortcut for two exact price-filtered Aroma matc
 
 ### 1542 — study action beside the exact selected answer
 Move the existing full-stage price-cohort Prepare action immediately after the selected candidate context; selecting candidate focuses evidence first, study follows instead of requiring scrolling back above it. Ordinary comparison and explicitly selected non-price source/dish study keep their existing placement, no duplicate action. Exact return restores the same adjacent action. Red1, green17 source/practice/layout tests per zone; 44 hashes.
+
+### 1543 — verify immediate exact comparison answer and adjacent study
+Fixed public v80 honey-Aroma comparison scenario, numeric answer-heading geometry/focus, current candidate return access and adjacent-stage-study flag. No private names or queries in metrics. Red2; broad53 tested with two expected adjustment failures (new roster exact appended and synthetic geometry needed real positive rects), corrected; final47 per zone pass. Legacy fixture assertions version-only except exact one appended roster key; full CI still required.
