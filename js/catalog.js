@@ -1249,14 +1249,35 @@ export function exactFoodBudgetQuery(query){
 // Drink surfaces can also name the drink corpus explicitly. Food lookup
 // deliberately continues to call the context-neutral price parser.
 export const DRINK_QUESTION_FAMILIES=Object.freeze({wine:'Wine',wines:'Wine',cocktail:'Cocktail',cocktails:'Cocktail',beer:'Beer',beers:'Beer',whiskey:'Whiskey',whiskeys:'Whiskey',whisky:'Whiskey',whiskies:'Whiskey',spirit:'Spirit',spirits:'Spirit',mocktail:'Mocktail',mocktails:'Mocktail','soft drink':'Soft Drink','soft drinks':'Soft Drink',water:'Water',rtd:'RTD',rtds:'RTD'});
+export function positiveReferenceTerms(words){
+  const terms=words.split(' ');
+  return words.length<=64&&terms.length<=5&&terms.every(term=>/^[a-z0-9]+$/.test(term))&&!terms.some(term=>/^(?:no|not|without|free|exclude|excluding|avoid|and|or|allerg.*|safe|unsafe|dietary|intoleran.*)$/.test(term))?terms:null;
+}
+// Keep the same positive-word and length rules in both source queries.
+export function positiveReferenceGroups(request){
+  const groups=request.split(' and ');
+  if(groups.length>2||groups.some(group=>!group))return null;
+  const sets=groups.map(positiveReferenceTerms),terms=sets.every(Boolean)?sets.flat():null;
+  if(!terms||terms.length>5||request.length>64||groups.length===2&&groups[0]===groups[1])return null;
+  return {sets,words:terms.join(' '),request:groups.length===2?request:''};
+}
 export function parseRegularDrinkPriceQuery(query){
+  // Every supported exact price expression contains an explicit currency
+  // symbol. Avoid running compound grammars during ordinary name search.
+  if(!String(query||'').includes('$'))return null;
   const direct=parseRegularDishPriceQuery(query);if(direct)return direct;
   const raw=String(query||'').trim().replace(/\?$/,'').trim();
-  const match=/^(?:(?:show(?: me)?|what|which)\s+)?(?:the\s+)?(non[- ]?alcoholic\s+)?(?:drinks|beverages)(?:\s+are)?\s+(.+)$/i.exec(raw);
+  // "List" asks about recorded wording, never a recipe or absence claim.
+  const ingredient=/^(?:what|which)\s+cocktails?\s+(.+?)\s+lists?\s+(.+)$/i.exec(raw);
+  if(ingredient){
+    const amount=parseRegularDishPriceQuery(ingredient[1]),terms=positiveReferenceGroups(normalizeText(ingredient[2]));
+    return amount&&terms?{...amount,family:'Cocktail',ingredientWords:terms.words}:null;
+  }
+  const match=/^(?:(?:show(?: me)?|what|which)\s+)?(?:the\s+)?(non[- ]?alcoholic\s+)?(?:drinks?|beverages?)(?:\s+(?:is|are))?\s+(.+)$/i.exec(raw);
   if(match){const price=parseRegularDishPriceQuery(match[2]);return price&&match[1]?{...price,nonalcoholic:true}:price;}
   // An entire known family name, followed by an exact currency expression.
   // Extra adjectives, ingredients, preparation and dish names are not parsed.
-  const familyMatch=/^(?:(?:show(?: me)?|what|which)\s+)?(?:the\s+)?(.+?)(?:\s+are)?\s+((?:(?:under|less than|below|at most|up to|no more than|between)\s+)?\$[0-9].*)$/i.exec(raw);
+  const familyMatch=/^(?:(?:show(?: me)?|what|which)\s+)?(?:the\s+)?(.+?)(?:\s+(?:is|are))?\s+((?:(?:under|less than|below|at most|up to|no more than|between)\s+)?\$[0-9].*)$/i.exec(raw);
   const familyKey=familyMatch?normalizeText(familyMatch[1]):'';
   const family=Object.hasOwn(DRINK_QUESTION_FAMILIES,familyKey)?DRINK_QUESTION_FAMILIES[familyKey]:null;
   const price=family?parseRegularDishPriceQuery(familyMatch[2]):null;
@@ -1276,7 +1297,8 @@ export function getPublishedRegularDrinkPriceRates(entry,section=''){
   return rows.filter(rate=>!section||rate.section===section);
 }
 export function matchingRegularDrinkPriceRates(entry,query,section=''){
-  if(!query||query.family&&entry.family!==query.family||query.nonalcoholic&&(entry.menu?.status!=='listed'||strengthScope(entry.strength)!=='menu-nonalcoholic'))return [];
+  if(!query||query.family&&entry.family!==query.family||query.nonalcoholic&&(entry.menu?.status!=='listed'||strengthScope(entry.strength)!=='menu-nonalcoholic')||
+     query.ingredientWords&&!query.ingredientWords.split(' ').every(word=>entry._ingredientTokens?.includes(word)))return [];
   return getPublishedRegularDrinkPriceRates(entry,section).filter(rate=>regularPricePartMatches(rate.rate,query));
 }
 export function matchingRegularDishPriceRates(dish,query,service=''){
