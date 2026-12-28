@@ -1,4 +1,4 @@
-# Voodoo Drink Library · verified scorecard
+# Voodoo · verified scorecard
 
 [Archive index](README.md).
 [916](METRICS_HISTORY_through-916.md)

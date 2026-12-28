@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1527;
+const APP_REVISION = 1528;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -8750,7 +8750,7 @@ function syncCompareLibraryScopeControl(results,origin,context,selection){
     const stage=comparisonReferenceStage(),stageScoped=stage&&results.dataset.referenceScope===stage;
     const ids=dishScoped?new Set(context.entries.map(e=>e.id)):null;
     const count=entries.filter(entry=>(!ids||ids.has(entry.id))&&(!stageScoped||hasComparisonReferenceStage(entry,stage))).length;
-    const label='Library matches ('+count+')';
+    const label=(activeRegularDrinkPriceQuery()?.tastingStage?'Library price and tasting matches':'Library matches')+' ('+count+')';
     if(button.textContent!==label)button.textContent=label;
   }
   return {active,entries};
@@ -8881,7 +8881,7 @@ function compareMarkup(entry, related) {
     <input type="search" class="select-control comparison-search" id="compareSearch" maxlength="240" placeholder="Name, under $15, or 90–100 proof" autocomplete="off" />
     <button type="button" class="text-button compare-dish-scope" data-action="compare-dish-scope" aria-pressed="false" aria-controls="compareResults"${context.dish&&context.entries.length?'':' hidden'}>${escapeHtml(comparisonDishScopeLabel(context.dish,context.entries.length))}</button>
     <button type="button" class="text-button compare-reference-scope" data-action="compare-reference-scope" aria-pressed="false" aria-controls="compareResults"${stage&&referenceCandidates.length?'':' hidden'}>${escapeHtml(stage?stage+' ('+referenceCandidates.length+')':'Additional references')}</button>
-    <button type="button" class="text-button compare-library-scope" data-action="compare-library-scope" aria-pressed="false" aria-controls="compareResults"${libraryCandidates.length?'':' hidden'}>Library matches (${libraryCandidates.length})</button>
+    <button type="button" class="text-button compare-library-scope" data-action="compare-library-scope" aria-pressed="false" aria-controls="compareResults"${libraryCandidates.length?'':' hidden'}>${activeRegularDrinkPriceQuery()?.tastingStage?'Library price and tasting matches':'Library matches'} (${libraryCandidates.length})</button>
     <button type="button" class="text-button compare-same-strength" data-action="compare-same-strength" aria-controls="compareResults"${sameCount?'':' hidden'}>${sameStrength?escapeHtml(comparisonSameStrengthLabel(sameStrength,sameCount)):'Same reference strength'}</button>
     <button type="button" class="text-button compare-source-scope" data-action="compare-source-scope" aria-pressed="false" aria-controls="compareResults" hidden>Matching numeric source</button>
     <p id="compareStatus" role="status" aria-live="polite" tabindex="-1" class="comparison-hint">${related.length ? 'Related references to compare' : escapeHtml(emptyRelatedComparisonMessage(entry))}</p>
@@ -8981,7 +8981,8 @@ function renderCompareResults(query,{visible=COMPARE_STEP,append=false,librarySe
     more.hidden=true;hideComparePriceStageRecovery(true);
     return;
   }
-  const priceQuery=parseRegularDrinkPriceQuery(query),priceSection=library.active?state.menuSection:'';
+  const inheritedPrice=library.active&&!normalized&&activeRegularDrinkPriceQuery()?.tastingStage?activeRegularDrinkPriceQuery():null;
+  const priceQuery=parseRegularDrinkPriceQuery(query)||inheritedPrice,priceSection=library.active?state.menuSection:'';
   const allMatches=normalized?searchComparison(pool,origin.id,query,{priceSection}):[...pool].sort((a,b)=>a.name.localeCompare(b.name));
   const sourceMatches=exactStrength?.valid?allMatches.filter(sourceMatchedStrength):[];
   if(sourceButton&&exactStrength?.valid){
@@ -9016,7 +9017,7 @@ function renderCompareResults(query,{visible=COMPARE_STEP,append=false,librarySe
   const firstRate=priceQuery&&matches.length?matchingRegularDrinkPriceRates(matches[0],priceQuery,priceSection)[0]:null;
   syncComparePriceSource(firstRate);
   if(priceQuery){
-    status.textContent+=' · Published regular price lookup; printed units remain distinct, special rates are excluded. Confirm current price and service.'+regularPriceRangeNote(priceQuery)+(regularPriceSubjectNote(priceQuery)?' '+regularPriceSubjectNote(priceQuery):'')+(firstRate?' Checked '+firstRate.checkedAt+'.':' No published regular price matches this selection.');
+    status.textContent+=(inheritedPrice?' · Using the current library price and tasting question.':'')+' · Published regular price lookup; printed units remain distinct, special rates are excluded. Confirm current price and service.'+regularPriceRangeNote(priceQuery)+(regularPriceSubjectNote(priceQuery)?' '+regularPriceSubjectNote(priceQuery):'')+(firstRate?' Checked '+firstRate.checkedAt+'.':' No published regular price matches this selection.');
   }
   more.hidden=count>=matches.length;
   more.textContent=`Show ${Math.min(COMPARE_STEP,matches.length-count)} more matches`;
