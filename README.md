@@ -4,7 +4,7 @@
 
 ## Current release
 
-Verified revision 1357: [PR325](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/325), 2,711 tests/zone, 592 exact paths. Chrome320×568/200% joint food query 3 results, exact 0→5→0 recovery. Physical device unverified.
+Verified revision 1367: [PR326](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/326), 2,738 tests/zone, 598 exact paths. Chrome320×568/200% price recovery 0→5→0, both return controls fully visible. Physical device unverified.
 
 ## Quick guide
 
@@ -135,3 +135,4 @@ Archive only after verified CI/Pages: `python scripts/archive-verified-docs.py S
 - 1343: [G](README_HISTORY_through-1343.md) [H](NEXT_SESSION_HISTORY_through-1343.md) [B](BACKLOG_HISTORY_through-1343.md) [M](METRICS_HISTORY_through-1343.md) [N](RELEASE_NOTES_HISTORY_through-1343.md) [Manifest](audits/docs-archive-through-1343.json).
 - 1350: [G](README_HISTORY_through-1350.md) [H](NEXT_SESSION_HISTORY_through-1350.md) [B](BACKLOG_HISTORY_through-1350.md) [M](METRICS_HISTORY_through-1350.md) [N](RELEASE_NOTES_HISTORY_through-1350.md) [Manifest](audits/docs-archive-through-1350.json).
 - 1357: [G](README_HISTORY_through-1357.md) [H](NEXT_SESSION_HISTORY_through-1357.md) [B](BACKLOG_HISTORY_through-1357.md) [M](METRICS_HISTORY_through-1357.md) [N](RELEASE_NOTES_HISTORY_through-1357.md) [Manifest](audits/docs-archive-through-1357.json).
+- 1367: [G](README_HISTORY_through-1367.md) [H](NEXT_SESSION_HISTORY_through-1367.md) [B](BACKLOG_HISTORY_through-1367.md) [M](METRICS_HISTORY_through-1367.md) [N](RELEASE_NOTES_HISTORY_through-1367.md) [Manifest](audits/docs-archive-through-1367.json).
