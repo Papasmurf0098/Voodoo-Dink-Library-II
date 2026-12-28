@@ -14,7 +14,7 @@ Immutable archive manifests are indexed in [README](README.md).
 
 [Current handoff](NEXT_SESSION.md) · [Research](RESEARCH_AUDIT.md) · [Metrics](METRICS.md) · [Release notes](RELEASE_NOTES.md).
 
-Exact historical snapshots: [499](BACKLOG_HISTORY_through-499.md) · [635](BACKLOG_HISTORY_through-635.md) · [710](BACKLOG_HISTORY_through-710.md) · [813](BACKLOG_HISTORY_through-813.md) · [899](BACKLOG_HISTORY_through-899.md).
+History: [499](BACKLOG_HISTORY_through-499.md) · [635](BACKLOG_HISTORY_through-635.md) · [710](BACKLOG_HISTORY_through-710.md) · [813](BACKLOG_HISTORY_through-813.md) · [899](BACKLOG_HISTORY_through-899.md).
 [916](BACKLOG_HISTORY_through-916.md).
 [929](BACKLOG_HISTORY_through-929.md).
 [939](BACKLOG_HISTORY_through-939.md).
@@ -63,15 +63,15 @@ Exact historical snapshots: [499](BACKLOG_HISTORY_through-499.md) · [635](BACKL
 
 [1146](BACKLOG_HISTORY_through-1146.md).
 
-[Verified archive](BACKLOG_HISTORY_through-1152.md).
+[1152](BACKLOG_HISTORY_through-1152.md).
 
-[Verified archive](BACKLOG_HISTORY_through-1158.md).
+[1158](BACKLOG_HISTORY_through-1158.md).
 
-[Verified archive](BACKLOG_HISTORY_through-1166.md).
+[1166](BACKLOG_HISTORY_through-1166.md).
 
-[Verified archive](BACKLOG_HISTORY_through-1175.md).
+[1175](BACKLOG_HISTORY_through-1175.md).
 
-[Verified archive](BACKLOG_HISTORY_through-1183.md).
+[1183](BACKLOG_HISTORY_through-1183.md).
 
 [1194](BACKLOG_HISTORY_through-1194.md).
 
@@ -90,3 +90,5 @@ Exact historical snapshots: [499](BACKLOG_HISTORY_through-499.md) · [635](BACKL
 [1249](BACKLOG_HISTORY_through-1249.md).
 
 [1254](BACKLOG_HISTORY_through-1254.md).
+
+[1260](BACKLOG_HISTORY_through-1260.md).
