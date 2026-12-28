@@ -18,42 +18,42 @@ Immutable archive manifests are indexed in [README](README.md).
 
 981–1005 layout and benchmark details: [1018 metrics archive](METRICS_HISTORY_through-1018.md). Earlier measurements: [992 archive](METRICS_HISTORY_through-992.md). [976 snapshot](METRICS_HISTORY_through-976.md).
 
-Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Through 635](METRICS_HISTORY_through-635.md) · [Through 710](METRICS_HISTORY_through-710.md) · [Through 813](METRICS_HISTORY_through-813.md) · [Through 899](METRICS_HISTORY_through-899.md).
+Exact historical snapshots: [499](METRICS_HISTORY_through-499.md) · [635](METRICS_HISTORY_through-635.md) · [710](METRICS_HISTORY_through-710.md) · [813](METRICS_HISTORY_through-813.md) · [899](METRICS_HISTORY_through-899.md).
 [1012 metrics](METRICS_HISTORY_through-1012.md), [929 metrics](METRICS_HISTORY_through-929.md).
-[v939](METRICS_HISTORY_through-939.md).
-[v947](METRICS_HISTORY_through-947.md).
-[v954](METRICS_HISTORY_through-954.md).
-[v959](METRICS_HISTORY_through-959.md).
-[v965](METRICS_HISTORY_through-965.md).
-[v971](METRICS_HISTORY_through-971.md).
-[v981](METRICS_HISTORY_through-981.md).
-[v987](METRICS_HISTORY_through-987.md).
-[v999](METRICS_HISTORY_through-999.md).
+[939](METRICS_HISTORY_through-939.md).
+[947](METRICS_HISTORY_through-947.md).
+[954](METRICS_HISTORY_through-954.md).
+[959](METRICS_HISTORY_through-959.md).
+[965](METRICS_HISTORY_through-965.md).
+[971](METRICS_HISTORY_through-971.md).
+[981](METRICS_HISTORY_through-981.md).
+[987](METRICS_HISTORY_through-987.md).
+[999](METRICS_HISTORY_through-999.md).
 
-[v1006](METRICS_HISTORY_through-1006.md).
+[1006](METRICS_HISTORY_through-1006.md).
 
-[v1024](METRICS_HISTORY_through-1024.md).
+[1024](METRICS_HISTORY_through-1024.md).
 
-[v1030](METRICS_HISTORY_through-1030.md).
+[1030](METRICS_HISTORY_through-1030.md).
 
-[v1035](METRICS_HISTORY_through-1035.md).
+[1035](METRICS_HISTORY_through-1035.md).
 
 1041 exact browser/cache measurements: [through 1046 archive](METRICS_HISTORY_through-1046.md).
-[Archive 1041](METRICS_HISTORY_through-1041.md).
+[1041](METRICS_HISTORY_through-1041.md).
 
-[Archive 1051](METRICS_HISTORY_through-1051.md).
+[1051](METRICS_HISTORY_through-1051.md).
 
-[Archive 1056](METRICS_HISTORY_through-1056.md).
-[Archive 1061](METRICS_HISTORY_through-1061.md).
+[1056](METRICS_HISTORY_through-1056.md).
+[1061](METRICS_HISTORY_through-1061.md).
 
-[Archive 1066](METRICS_HISTORY_through-1066.md).
+[1066](METRICS_HISTORY_through-1066.md).
 
-[Archive 1071](METRICS_HISTORY_through-1071.md).
+[1071](METRICS_HISTORY_through-1071.md).
 
-[Archive 1076](METRICS_HISTORY_through-1076.md).
-[Archive 1082](METRICS_HISTORY_through-1082.md).
-[Archive 1087](METRICS_HISTORY_through-1087.md).
-[Archive 1092](METRICS_HISTORY_through-1092.md).
+[1076](METRICS_HISTORY_through-1076.md).
+[1082](METRICS_HISTORY_through-1082.md).
+[1087](METRICS_HISTORY_through-1087.md).
+[1092](METRICS_HISTORY_through-1092.md).
 
 [Verified 1102 archive](METRICS_HISTORY_through-1102.md).
 
@@ -62,15 +62,15 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 [Verified 1112 archive](METRICS_HISTORY_through-1112.md).
 
 [Verified 1117 archive](METRICS_HISTORY_through-1117.md).
-[Archive 1122](METRICS_HISTORY_through-1122.md).
+[1122](METRICS_HISTORY_through-1122.md).
 
-[Archive 1127](METRICS_HISTORY_through-1127.md).
+[1127](METRICS_HISTORY_through-1127.md).
 
-[Archive 1133](METRICS_HISTORY_through-1133.md).
+[1133](METRICS_HISTORY_through-1133.md).
 
-[Archive 1138](METRICS_HISTORY_through-1138.md).
+[1138](METRICS_HISTORY_through-1138.md).
 
-[Archive 1146](METRICS_HISTORY_through-1146.md).
+[1146](METRICS_HISTORY_through-1146.md).
 
 1152: 2,276/zone,436 paths. [Archive](METRICS_HISTORY_through-1152.md).
 
@@ -93,6 +93,8 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 
 1240: 2,475/zone,502 paths; exact Brunch detour and same-entry reload. [Archive](METRICS_HISTORY_through-1240.md).
 
-1249: 2,489/zone,508 paths. 320×568/root32 first price jump gap147px both vs earlier Beer1256/Brunch1737; return gap0, exact priced card and return focused, no profile opened. 3 Beer/7 Brunch rows, scope 369/734px, zero overflow/effective short targets. Ordinary Study Tab at y428–565 (viewport568), no round started. Rapid named Brunch detour exact Daily focus and return. [Archive](METRICS_HISTORY_through-1249.md).
+1249: 2,489/zone,508 paths; price navigation 147px/return0; exact focus. [Archive](METRICS_HISTORY_through-1249.md).
 
 1256–57 synthetic: stable text mutations 8→0; bookmark scans 2→1.
+
+1254: 2,498/zone,514 paths. Four focus/identity fixes, synthetic regression cases. [Archive](METRICS_HISTORY_through-1254.md).
