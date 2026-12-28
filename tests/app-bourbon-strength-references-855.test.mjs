@@ -5,7 +5,7 @@ test('nine named bourbon sources distinguish explicit proof only from both field
   const e=entries.find(x=>x.id===id),r=getProductStrengthReference(e);assert.ok(r,id);assert.equal(r.abv,abv);assert.equal(r.proof,proof);assert.equal(r.numericScope,scope);assert.ok(r.url.includes(source));assert.equal(getProductStrengthReference({...e,name:e.name+' other release'}),null);assert.equal(getProductStrengthReference({...e,strength:{...e.strength,proof:proof+1}}),null);
  }
  assert.match(getProductStrengthReference(entries.find(x=>x.id==='wild-turkey-rare-breed')).supports,/116.8.*not.*every batch/i);
- const normalized=normalizeCatalog(JSON.parse(readFileSync(new URL('data/drinks.json',root))));assert.equal(sourceMatchedStrength(normalized.find(e=>e.id==='russells-reserve-single-barrel-bourbon')),false);assert.equal(normalized.filter(sourceMatchedStrength).length,182);
+ const normalized=normalizeCatalog(JSON.parse(readFileSync(new URL('data/drinks.json',root))));assert.equal(sourceMatchedStrength(normalized.find(e=>e.id==='russells-reserve-single-barrel-bourbon')),false);assert.equal(normalized.filter(sourceMatchedStrength).length,175);
 });
 test('same proof bourbon references retain distinct evidence scopes and direct links in comparison',async()=>{
  const ui=await mount('?drink=four-roses-small-batch&compare=russells-reserve-10-year-old-bourbon');

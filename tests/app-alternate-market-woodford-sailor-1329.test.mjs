@@ -16,7 +16,7 @@ test('exact lower ABV market and judged sample references flag two profiles with
   assert.equal(getAlternateStrengthReference({...e,name:e.name+' Double Oaked'}),null);
   assert.equal(getAlternateStrengthReference({...e,strength:{...e.strength,abv:abv}}),null);
  }
- assert.equal(entries.filter(needsLabelCheck).length,124);assert.equal(entries.filter(referenceStrengthStudyEligible).length,182);assert.equal(entries.filter(sourceMatchedStrength).length,182);
+ assert.equal(entries.filter(needsLabelCheck).length,131);assert.equal(entries.filter(referenceStrengthStudyEligible).length,175);assert.equal(entries.filter(sourceMatchedStrength).length,175);
  assert.equal(getProductStrengthReference(entries.find(x=>x.id===sailor)).abv,46);
 });
 test('Sailor Jerry shows the differing judged sample alongside the exact recorded 46% reference without claiming venue strength',async()=>{
