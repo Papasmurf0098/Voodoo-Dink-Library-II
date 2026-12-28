@@ -2,19 +2,19 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · [Provenance and exact archive index](README.md)
 
+- [PR334](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/334) · [1432](RELEASE_NOTES_HISTORY_through-1432.md): two named stages, exact source and zero-stage recovery; 2917/zone,646 paths.
 - [PR333](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/333) · [1426](RELEASE_NOTES_HISTORY_through-1426.md): contextual Back, source matches, early exact choice focus; 2905/zone,640 paths.
-- [PR332](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/332) · [1419](RELEASE_NOTES_HISTORY_through-1419.md): 2890/zone,634 paths.
-- [PR331](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/331) · [1408](RELEASE_NOTES_HISTORY_through-1408.md): 2863/zone,628 paths.
-- [PR330](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/330) · [1399](RELEASE_NOTES_HISTORY_through-1399.md): 2838/zone,622 paths.
-- [PR329](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/329) · [1389](RELEASE_NOTES_HISTORY_through-1389.md): 2804/zone,616 paths.
-- [PR328](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/328) · [1382](RELEASE_NOTES_HISTORY_through-1382.md): 2785/zone,610 paths.
-- [PR327](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/327) · [1372](RELEASE_NOTES_HISTORY_through-1372.md): 2760/zone,604 paths.
-- [PR326](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/326) · [1367](RELEASE_NOTES_HISTORY_through-1367.md): 2738/zone,598 paths.
+- [PR332](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/332) · [1419](RELEASE_NOTES_HISTORY_through-1419.md).
+- [PR331](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/331) · [1408](RELEASE_NOTES_HISTORY_through-1408.md).
+- [PR330](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/330) · [1399](RELEASE_NOTES_HISTORY_through-1399.md).
+- [PR329](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/329) · [1389](RELEASE_NOTES_HISTORY_through-1389.md).
+- [PR328](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/328) · [1382](RELEASE_NOTES_HISTORY_through-1382.md).
+- [PR327](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/327) · [1372](RELEASE_NOTES_HISTORY_through-1372.md).
+- [PR326](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/326) · [1367](RELEASE_NOTES_HISTORY_through-1367.md).
 
 ## Earlier exact verified release notes
 
 Exact history and [provenance](README.md).
-
 [499](RELEASE_NOTES_HISTORY_through-499.md); [635](RELEASE_NOTES_HISTORY_through-635.md); [710](RELEASE_NOTES_HISTORY_through-710.md); [813](RELEASE_NOTES_HISTORY_through-813.md); [899](RELEASE_NOTES_HISTORY_through-899.md).
 [916](RELEASE_NOTES_HISTORY_through-916.md); [929](RELEASE_NOTES_HISTORY_through-929.md); [939](RELEASE_NOTES_HISTORY_through-939.md); [947](RELEASE_NOTES_HISTORY_through-947.md); [954](RELEASE_NOTES_HISTORY_through-954.md).
 [959](RELEASE_NOTES_HISTORY_through-959.md); [965](RELEASE_NOTES_HISTORY_through-965.md); [971](RELEASE_NOTES_HISTORY_through-971.md); [976](RELEASE_NOTES_HISTORY_through-976.md); [981](RELEASE_NOTES_HISTORY_through-981.md).
