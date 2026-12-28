@@ -27,6 +27,6 @@ test('existing guide distinguishes shared table price comparison from first-dish
   assert.match(prices.textContent,/two dishes.*both reviewed dishes.*library cards.*first dish/is);
   assert.match(prices.textContent,/no budget is set/i);
   assert.equal(h.querySelectorAll('[data-action="search-question-subtopic"]').length,8);
-  assert.equal(h.querySelectorAll('[data-action="search-question-example"]').length,67);
+  assert.equal(h.querySelectorAll('[data-action="search-question-example"]').length,72);
  }finally{u.close();}
 });
