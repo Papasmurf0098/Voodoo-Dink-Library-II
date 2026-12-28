@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1321;
+const APP_REVISION = 1322;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -3857,7 +3857,8 @@ function renderRegularPriceComparison(results,scope,active,priceQuery=null){
   const markup=groups.map(({rate,unit,rows})=>{
     const low=rows[0].cents,high=rows.at(-1).cents,heading=(rate.section==='brunch'?'Brunch · ':'')+rate.heading;
     const value=low===high?'<strong>'+escapeHtml(money(low,unit))+'</strong> · equal recorded amount for '+rows.length+' profiles':'<strong>Lowest '+escapeHtml(money(low,unit))+'</strong> · '+escapeHtml(names(rows.filter(row=>row.cents===low)))+'; <strong>highest '+escapeHtml(money(high,unit))+'</strong> · '+escapeHtml(names(rows.filter(row=>row.cents===high)))+' · '+rows.length+' priced profiles';
-    return '<li data-regular-price-group><b>'+escapeHtml(heading)+'</b> · '+value+'<small>'+escapeHtml(unit||'unit not separately stated')+(rate.window?' · '+escapeHtml(rate.window):'')+' · checked '+escapeHtml(rate.checkedAt)+' · <a href="'+escapeAttribute(rate.sourceUrl)+'" target="_blank" rel="noopener noreferrer" aria-label="'+escapeAttribute('Read '+heading+' menu price source checked '+rate.checkedAt+' (opens in a new tab)')+'">Menu source ↗</a></small></li>';
+    const members='<details class="regular-price-group-members"><summary aria-label="'+escapeAttribute(heading+': see all '+rows.length+' priced profiles')+'">See all '+rows.length+' priced profiles</summary><ul>'+rows.map(row=>'<li><span>'+escapeHtml(row.entry.name)+'</span> · <strong>'+escapeHtml(money(row.cents,unit))+'</strong></li>').join('')+'</ul></details>';
+    return '<li data-regular-price-group><b>'+escapeHtml(heading)+'</b> · '+value+'<small>'+escapeHtml(unit||'unit not separately stated')+(rate.window?' · '+escapeHtml(rate.window):'')+' · checked '+escapeHtml(rate.checkedAt)+' · <a href="'+escapeAttribute(rate.sourceUrl)+'" target="_blank" rel="noopener noreferrer" aria-label="'+escapeAttribute('Read '+heading+' menu price source checked '+rate.checkedAt+' (opens in a new tab)')+'">Menu source ↗</a></small>'+members+'</li>';
   }).join('');
   const signature=groups.length?JSON.stringify([scope,state.query,state.scope,state.savedGroup,groups.map(g=>[g.key,g.rows.map(r=>[r.entry.id,r.cents])]),markup]):'';
   if(signature!==renderedRegularPriceComparisonSignature){

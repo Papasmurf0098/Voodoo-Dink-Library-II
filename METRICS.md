@@ -68,13 +68,13 @@ History: [499](METRICS_HISTORY_through-499.md) · [635](METRICS_HISTORY_through-
 
 1256–57 synthetic: mutations8→0, scans2→1.
 [1254](METRICS_HISTORY_through-1254.md).
-1260:2510/zone,520 paths; Chrome Wine/oyster question→3→focused return. [1260](METRICS_HISTORY_through-1260.md).
-1267:2524/zone,520 paths; 320×568/root32 shared2/separate3+1, $6.50, no overflow/short targets. [1267](METRICS_HISTORY_through-1267.md).
-1273:2537/zone,526 paths; 320×568/root32 NA9 Beer13 NA0→11; no overflow/short targets. [1273](METRICS_HISTORY_through-1273.md).
+1260:2510/zone,520 paths. [1260](METRICS_HISTORY_through-1260.md).
+1267:2524/zone,520 paths. [1267](METRICS_HISTORY_through-1267.md).
+1273:2537/zone,526 paths. [1273](METRICS_HISTORY_through-1273.md).
 
 1285/1288 simulated NA notice911→546px (40%).
 1288:43→1 parse; latency unmeasured.
-1282:2555/zone,532 paths; 320×568/root32 orgeat/$12.99 0→2, NA2 return; no overflow/short targets. [1282](METRICS_HISTORY_through-1282.md).
+1282:2555/zone,532 paths. [1282](METRICS_HISTORY_through-1282.md).
 1288: 2565/zone,538 paths. [1288](METRICS_HISTORY_through-1288.md).
 1294:2577/zone,544 paths; Chrome320×568/root32 orgeat0→2→0 exact focus, return97px/scope161px fully visible/center hit, no overflow/short targets measured. Beer0→13→study→0 focused. [1294](METRICS_HISTORY_through-1294.md).
 1303:2597/zone,550 paths; restore above viewport after clear (−1615px), Candidate1309 addresses. [1303](METRICS_HISTORY_through-1303.md).
