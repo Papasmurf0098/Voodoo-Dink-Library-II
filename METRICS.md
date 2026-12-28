@@ -85,5 +85,5 @@ History: [499](METRICS_HISTORY_through-499.md); [635](METRICS_HISTORY_through-63
 [1408](METRICS_HISTORY_through-1408.md).
 [1419](METRICS_HISTORY_through-1419.md).
 
-1426:2905/zone,640 paths. Chrome320/root32: Back visible/hit; both word choices visible (prior0/2). [1426](METRICS_HISTORY_through-1426.md).
+1426:2905/zone,640 paths. Chrome320: Back and word choices visible. [1426](METRICS_HISTORY_through-1426.md).
 1432:2917/zone,646 paths. Chrome320×568/root32 two-stage reader415px width320, Back visible/hit; exact independent/partial-name return; vanilla Body0→Palate31. [1432](METRICS_HISTORY_through-1432.md).
