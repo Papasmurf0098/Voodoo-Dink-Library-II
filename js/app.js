@@ -15,7 +15,7 @@ import {
   STRENGTH_SCOPES,
   REFERENCE_ABV_RANGES,
   hasNumericStrength,
-  strengthScope, strengthScopeLabel, recordedStrengthConflict, needsLabelCheck, parseReferenceStrengthQuery, parseLibraryStrengthQuery, unlimitedStrengthTastingQuery, changeStrengthTastingStageQuery, referenceStrengthTastingRows, formatReferenceStrengthQuery,
+  strengthScope, strengthScopeLabel, recordedStrengthConflict, needsLabelCheck, parseReferenceStrengthQuery, parseLibraryStrengthQuery, strengthTastingSubject, unlimitedStrengthTastingQuery, changeStrengthTastingStageQuery, referenceStrengthTastingRows, formatReferenceStrengthQuery,
   studyEvidence, referenceStrengthEvidence, referenceStrengthStudyEligible, explicitStrengthUnitEvidence, sourceMatchedStrength,
   trainingMatchLines,
   ingredientMatchLines, isQuotedWordQuery, createScopedReferenceProspectCache, createExactPairProspectCache, resolveStudyRoster,
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1382;
+const APP_REVISION = 1383;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -3124,7 +3124,8 @@ function refreshExplorationReturn(){
   const choice=origin&&marker?.second&&origin.id===marker.id&&referenceExploreKey(origin)===marker.key&&
     referenceExploreReturnMatches(marker)&&referenceExploreChoices(origin,marker.stage,marker.dish+'|'+marker.second).find(option=>option.note===marker.note);
   const shared=Boolean(choice&&!nav.hidden);
-  const menuDesignation=!nav.hidden&&(state.strengthScope==='menu-nonalcoholic'||activeRegularDrinkPriceQuery()?.nonalcoholic)?MENU_NONALCOHOLIC_SCOPE_TEXT:'';
+  const numeric=activeExactStrengthQuery();
+  const menuDesignation=!nav.hidden&&(state.strengthScope==='menu-nonalcoholic'||activeRegularDrinkPriceQuery()?.nonalcoholic)?MENU_NONALCOHOLIC_SCOPE_TEXT:!nav.hidden&&numeric?.valid&&!numeric.stage?formatReferenceStrengthQuery(numeric)+' · recorded product-reference strength only, not measured venue pours or alcohol per serving.':'';
   button.hidden=!origin||Boolean(marker?.second&&!shared);
   const comparison=origin&&!studyRound&&comparisonStudyReturnMatches(history.state?.voodoo?.comparisonStudyReturn,location.pathname+location.search);
   const label=origin?(comparison?'Return to comparison':'Return to '+origin.name):'';
@@ -10292,11 +10293,46 @@ function pairingNonalcoholicScope(words){
 function pairingNonalcoholicBlocked(requested){
   return Boolean(requested&&(state.menu&&state.menu!=='listed'||state.strengthScope&&state.strengthScope!=='menu-nonalcoholic'));
 }
+// A numeric pairing question reuses only the exact isolated reference
+// grammar and the existing immutable category roster. It is not a price
+// or a statement of the actual strength in a served bottle.
+function numericPairingSubject(raw){
+  const words=normalizeText(raw);
+  if(['drink','drinks','beverage','beverages'].includes(words))return {family:'',category:''};
+  const mapped=strengthTastingSubject(words);
+  if(mapped?.family)return {family:mapped.family,category:''};
+  return exactPairingQuestionCategory(mapped?.category?normalizeText(mapped.category):words);
+}
+function numericPairingQuestionIntent(raw){
+  if(raw.length>180)return null;
+  const match=/^(?:what|which)\s+(.+?)\s+(?:pairs?|go|goes)\s+with\s+(.+)$/i.exec(raw);
+  if(!match)return null;
+  const left=match[1].trim().split(/\s+/);
+  for(let i=1;i<left.length;i++){
+    const subject=numericPairingSubject(left.slice(0,i).join(' '));
+    if(!subject)continue;
+    const budget=left.slice(i).join(' '),bound=parseReferenceStrengthQuery(budget);
+    if(bound)return bound.valid?{words:normalizeText(match[2]),...subject,budget}:null;
+  }
+  const subject=numericPairingSubject(match[1]);
+  if(!subject)return null;
+  const right=match[2].trim().split(/\s+/);
+  for(let i=1;i<right.length;i++){
+    const budget=right.slice(i).join(' '),bound=parseReferenceStrengthQuery(budget);
+    if(!bound)continue;
+    // Do not salvage a shorter bound from an unsupported nested operator.
+    const words=normalizeText(right.slice(0,i).join(' '));
+    if(!bound.valid||/\b(?:under|below|less than|at most|up to|over|above|more than|at least|between|proof|abv)$/.test(words))return null;
+    return words?{words,...subject,budget}:null;
+  }
+  return null;
+}
 function pairingQuestionIntent(query){
   // Parse the raw currency before normalizing words so decimal amounts,
   // currency markers and strict/inclusive operators remain exact. A
   // budget question names one drink scope and one or two entire listed dishes.
   const raw=String(query||'').trim().replace(/\?$/,'').trim();
+  const numeric=numericPairingQuestionIntent(raw);if(numeric)return numeric;
   const priced=/^(?:what|which)\s+(.+?)\s+((?:(?:under|less than|below|at most|up to|no more than|between)\s+)?\$[0-9].*?)\s+(?:pairs?|go|goes)\s+with\s+(.+)$/i.exec(raw);
   // A spoken dish-first question can put the price after the dish names.
   // Keep the same strict currency and exact dish checks; bare “what pairs”
@@ -11470,7 +11506,8 @@ function renderPairingQuestion(){
     const count=target.count+(target.second?' shared':'')+' reviewed '+(scope?scope+' ':'')+'pairing'+(target.count===1?'':'s');
     const quotes=target.shortlist.map(({name,rate,unit})=>name+' · '+rate.rate+(unit?'':' (unit not stated)')+' · '+(rate.section==='brunch'?'Brunch · ':'')+rate.heading+(rate.window?' · '+rate.window:''));
     const priceScope=parseRegularDrinkPriceQuery(target.budget),wordScope=priceScope?.ingredientWords?' · Recorded ingredient words: '+priceScope.ingredientWords+'; not allergen verification.':'';
-    const priced=target.budget?' '+target.budget+' · '+(quotes.length?'recorded regular prices':'recorded regular price placements')+'; confirm unit/current price'+(!target.count?' · no recorded budget match; not evidence of no available pairing':quotes.length?' · '+quotes.join('; '):'')+wordScope:'';
+    const numeric=parseReferenceStrengthQuery(target.budget);
+    const priced=numeric?.valid?' · '+formatReferenceStrengthQuery(numeric)+' · recorded numeric product references only, not verified venue strength or alcohol per serving'+(!target.count?' · no recorded strength-and-pairing match; not evidence of availability':''):target.budget?' '+target.budget+' · '+(quotes.length?'recorded regular prices':'recorded regular price placements')+'; confirm unit/current price'+(!target.count?' · no recorded budget match; not evidence of no available pairing':quotes.length?' · '+quotes.join('; '):'')+wordScope:'';
     // A short price preview may already fill the screen at large text.
     // Retain explicit filter preservation whenever it carries information;
     // named selections and prior-dish replacement remain visible.
