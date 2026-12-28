@@ -4,7 +4,7 @@
 
 ## Current release
 
-Verified revision 1408: [PR331](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/331), 2,863 tests/zone, 628 exact public paths. Chrome 320×568/200% exact tasting pairings and source reader; physical device unverified.
+Verified revision 1419: [PR332](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/332), 2,890 tests/zone, 634 exact public paths. Chrome320×568/200% exact word choices and return; physical device unverified.
 
 ## Quick guide
 
@@ -83,17 +83,17 @@ Archive only after verified CI/Pages: `python scripts/archive-verified-docs.py S
 - 1035: [G](README_HISTORY_through-1035.md) [H](NEXT_SESSION_HISTORY_through-1035.md) [B](BACKLOG_HISTORY_through-1035.md) [M](METRICS_HISTORY_through-1035.md) [N](RELEASE_NOTES_HISTORY_through-1035.md).
 - 1041: [G](README_HISTORY_through-1041.md) [H](NEXT_SESSION_HISTORY_through-1041.md) [B](BACKLOG_HISTORY_through-1041.md) [M](METRICS_HISTORY_through-1041.md) [N](RELEASE_NOTES_HISTORY_through-1041.md).
 [Archive 1046](README_HISTORY_through-1046.md).
-[Recovery](NEXT_SESSION_HISTORY_through-1046.md); [Backlog](BACKLOG_HISTORY_through-1046.md); [Metrics](METRICS_HISTORY_through-1046.md); [Release](RELEASE_NOTES_HISTORY_through-1046.md).
+[H](NEXT_SESSION_HISTORY_through-1046.md); [B](BACKLOG_HISTORY_through-1046.md); [M](METRICS_HISTORY_through-1046.md); [N](RELEASE_NOTES_HISTORY_through-1046.md).
 [Archive 1051](README_HISTORY_through-1051.md).
-[Recovery](NEXT_SESSION_HISTORY_through-1051.md); [Backlog](BACKLOG_HISTORY_through-1051.md); [Metrics](METRICS_HISTORY_through-1051.md); [Release](RELEASE_NOTES_HISTORY_through-1051.md).
+[H](NEXT_SESSION_HISTORY_through-1051.md); [B](BACKLOG_HISTORY_through-1051.md); [M](METRICS_HISTORY_through-1051.md); [N](RELEASE_NOTES_HISTORY_through-1051.md).
 [Archive 1056](README_HISTORY_through-1056.md).
-[Recovery](NEXT_SESSION_HISTORY_through-1056.md); [Backlog](BACKLOG_HISTORY_through-1056.md); [Metrics](METRICS_HISTORY_through-1056.md); [Release](RELEASE_NOTES_HISTORY_through-1056.md).
+[H](NEXT_SESSION_HISTORY_through-1056.md); [B](BACKLOG_HISTORY_through-1056.md); [M](METRICS_HISTORY_through-1056.md); [N](RELEASE_NOTES_HISTORY_through-1056.md).
 [Archive 1061](README_HISTORY_through-1061.md).
-[Recovery](NEXT_SESSION_HISTORY_through-1061.md); [Backlog](BACKLOG_HISTORY_through-1061.md); [Metrics](METRICS_HISTORY_through-1061.md); [Release](RELEASE_NOTES_HISTORY_through-1061.md).
+[H](NEXT_SESSION_HISTORY_through-1061.md); [B](BACKLOG_HISTORY_through-1061.md); [M](METRICS_HISTORY_through-1061.md); [N](RELEASE_NOTES_HISTORY_through-1061.md).
 [Archive 1066](README_HISTORY_through-1066.md).
-[Recovery](NEXT_SESSION_HISTORY_through-1066.md); [Backlog](BACKLOG_HISTORY_through-1066.md); [Metrics](METRICS_HISTORY_through-1066.md); [Release](RELEASE_NOTES_HISTORY_through-1066.md).
+[H](NEXT_SESSION_HISTORY_through-1066.md); [B](BACKLOG_HISTORY_through-1066.md); [M](METRICS_HISTORY_through-1066.md); [N](RELEASE_NOTES_HISTORY_through-1066.md).
 [Archive 1071](README_HISTORY_through-1071.md).
-[Recovery](NEXT_SESSION_HISTORY_through-1071.md); [Backlog](BACKLOG_HISTORY_through-1071.md); [Metrics](METRICS_HISTORY_through-1071.md); [Release](RELEASE_NOTES_HISTORY_through-1071.md).
+[H](NEXT_SESSION_HISTORY_through-1071.md); [B](BACKLOG_HISTORY_through-1071.md); [M](METRICS_HISTORY_through-1071.md); [N](RELEASE_NOTES_HISTORY_through-1071.md).
 - 1076: [G](README_HISTORY_through-1076.md) [H](NEXT_SESSION_HISTORY_through-1076.md) [B](BACKLOG_HISTORY_through-1076.md) [M](METRICS_HISTORY_through-1076.md) [N](RELEASE_NOTES_HISTORY_through-1076.md);
 - 1082: [G](README_HISTORY_through-1082.md) [H](NEXT_SESSION_HISTORY_through-1082.md) [B](BACKLOG_HISTORY_through-1082.md) [M](METRICS_HISTORY_through-1082.md) [N](RELEASE_NOTES_HISTORY_through-1082.md);
 - 1087: [G](README_HISTORY_through-1087.md) [H](NEXT_SESSION_HISTORY_through-1087.md) [B](BACKLOG_HISTORY_through-1087.md) [M](METRICS_HISTORY_through-1087.md) [N](RELEASE_NOTES_HISTORY_through-1087.md);
@@ -140,3 +140,5 @@ Archive only after verified CI/Pages: `python scripts/archive-verified-docs.py S
 - 1389: [G](README_HISTORY_through-1389.md) [H](NEXT_SESSION_HISTORY_through-1389.md) [B](BACKLOG_HISTORY_through-1389.md) [M](METRICS_HISTORY_through-1389.md) [N](RELEASE_NOTES_HISTORY_through-1389.md) [X](audits/docs-archive-through-1389.json).
 - 1399: [G](README_HISTORY_through-1399.md) [H](NEXT_SESSION_HISTORY_through-1399.md) [B](BACKLOG_HISTORY_through-1399.md) [M](METRICS_HISTORY_through-1399.md) [N](RELEASE_NOTES_HISTORY_through-1399.md) [X](audits/docs-archive-through-1399.json).
 - 1408: [G](README_HISTORY_through-1408.md) [H](NEXT_SESSION_HISTORY_through-1408.md) [B](BACKLOG_HISTORY_through-1408.md) [M](METRICS_HISTORY_through-1408.md) [N](RELEASE_NOTES_HISTORY_through-1408.md) [X](audits/docs-archive-through-1408.json).
+
+- 1419: [G](README_HISTORY_through-1419.md) [H](NEXT_SESSION_HISTORY_through-1419.md) [B](BACKLOG_HISTORY_through-1419.md) [M](METRICS_HISTORY_through-1419.md) [N](RELEASE_NOTES_HISTORY_through-1419.md) [X](audits/docs-archive-through-1419.json).

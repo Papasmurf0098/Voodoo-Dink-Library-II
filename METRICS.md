@@ -77,12 +77,14 @@ History: [499](METRICS_HISTORY_through-499.md) · [635](METRICS_HISTORY_through-
 1343: [1343](METRICS_HISTORY_through-1343.md).
 1350: [1350](METRICS_HISTORY_through-1350.md).
 1357:2711/zone,592 paths, meal wording recovery. [1357](METRICS_HISTORY_through-1357.md).
-1367:2738/zone,598 paths; clear top470h97, return top0h137. [1367](METRICS_HISTORY_through-1367.md).
-1372:2760/zone,604 paths; meal pair action h459, Back top2494. [1372](METRICS_HISTORY_through-1372.md).
-1382:2785/zone,610 paths; compound0→23→0, meal pairing action459→177px, Back adjacent. [1382](METRICS_HISTORY_through-1382.md).
-1389:2804/zone,616 paths; Filet5, separate5+35; cutoff0→6→0 single/shared, visible Back. [1389](METRICS_HISTORY_through-1389.md).
-1399:2838/zone,622 paths; exact compound and tasting stage QA. [1399](METRICS_HISTORY_through-1399.md).
+1367:2738/zone,598 paths. [1367](METRICS_HISTORY_through-1367.md).
+1372:2760/zone,604 paths. [1372](METRICS_HISTORY_through-1372.md).
+1382:2785/zone,610 paths. [1382](METRICS_HISTORY_through-1382.md).
+1389:2804/zone,616 paths. [1389](METRICS_HISTORY_through-1389.md).
+1399:2838/zone,622 paths. [1399](METRICS_HISTORY_through-1399.md).
 
 1413 synthetic: stage scans render3→0/action3→1; shared visits3×359→21+359; parity across six states, not device latency.
 
-1408:2863/zone,628 paths. Chrome320×568/root32: Filet4, shared independent3, separate4+23 and numeric1+16. Count→summary adjacent, summary205×174 fully visible; Back219×137 above count. Exact named/source reader. [1408](METRICS_HISTORY_through-1408.md).
+1408:2863/zone,628 paths; separate count and source QA. [1408](METRICS_HISTORY_through-1408.md).
+
+1419:2890/zone,634 paths. Chrome320×568/root32: shared vanilla4 or pepper1, independent vanilla3, recipe blackberry1; exact return. Choices97px high, before long answer, initially above viewport. [1419](METRICS_HISTORY_through-1419.md).
