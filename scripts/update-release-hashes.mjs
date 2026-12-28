@@ -13,6 +13,19 @@ if (!pattern.test(source)) throw Error('Missing generated release block');
 const revisionMatch = readFileSync(new URL('js/app.js',root),'utf8').match(/^const APP_REVISION = ([1-9][0-9]*);$/m);
 const revision = revisionMatch ? Number(revisionMatch[1]) : 0;
 if (!Number.isSafeInteger(revision) || revision <= 0) throw Error('Missing or invalid literal APP_REVISION');
+// A copied preview may have an older literal even when every byte hash is
+// internally consistent. Require agreement with the durable latest candidate
+// and, when provided, the explicitly intended revision before writing hashes.
+const candidates=[...readFileSync(new URL('NEXT_SESSION.md',root),'utf8').matchAll(/\bCandidate ([1-9][0-9]*)\b/g)].map(match=>Number(match[1]));
+const latest=Math.max(...candidates);
+if(!Number.isSafeInteger(latest)||latest!==revision)throw Error('Documented candidate revision '+latest+' does not match APP_REVISION '+revision);
+const expectedArgs=process.argv.slice(2).filter(arg=>arg.startsWith('--expected-revision'));
+if(expectedArgs.length){
+  const expected=expectedArgs.length===1?/^--expected-revision=([1-9][0-9]*)$/.exec(expectedArgs[0]):null;
+  const number=expected?Number(expected[1]):0;
+  if(!Number.isSafeInteger(number)||number<=0)throw Error('Invalid expected revision');
+  if(number!==revision)throw Error('Expected candidate revision '+number+' does not match APP_REVISION '+revision);
+}
 const required = source.match(/const REQUIRED = (\[[^;]+\]);/);
 if (!required) throw Error('Missing required asset array');
 const paths = JSON.parse(required[1].replaceAll("'",'"'));

@@ -10,7 +10,7 @@ const scenarios=[
 ];
 test('fixed named serving scenarios preserve prior dish and filters, exact source scope, explicit gap and reciprocal focus',async()=>{
  const html=readFileSync(new URL('browser/layout.html',import.meta.url),'utf8'),probe=readFileSync(new URL('browser/layout-probe.mjs',import.meta.url),'utf8');
- assert.match(html,/layout-probe\.mjs\?v=76/);assert.match(probe,/regularServingAnswerAccess/);assert.match(probe,/regularServingSourceAccess/);assert.match(probe,/regularServingReturnAccess/);
+ assert.match(html,/layout-probe\.mjs\?v=78/);assert.match(probe,/regularServingAnswerAccess/);assert.match(probe,/regularServingSourceAccess/);assert.match(probe,/regularServingReturnAccess/);
  for(const [id,q,answer] of scenarios){
   assert.ok(SCENARIOS[id]);assert.ok(html.includes('value="'+id+'"'));const route=new URL(SCENARIOS[id],'https://example.com/library/tests/browser/layout.html');
   assert.equal(route.searchParams.get('q'),q);assert.equal(route.searchParams.get('dish'),'raw-oysters');assert.equal(route.searchParams.get('family'),'Wine');

@@ -1,4 +1,4 @@
-# Voodoo Drink Library · verified scorecard
+# Voodoo · verified scorecard
 
 [Archive index](README.md).
 [916](METRICS_HISTORY_through-916.md)
@@ -88,13 +88,13 @@ History: [499](METRICS_HISTORY_through-499.md);[635](METRICS_HISTORY_through-635
 
 [1426](METRICS_HISTORY_through-1426.md)
 [1432](METRICS_HISTORY_through-1432.md)
-[1437](METRICS_HISTORY_through-1437.md).
-[1444](METRICS_HISTORY_through-1444.md).
-[1453](METRICS_HISTORY_through-1453.md).
+[1437](METRICS_HISTORY_through-1437.md)
+[1444](METRICS_HISTORY_through-1444.md)
+[1453](METRICS_HISTORY_through-1453.md)
 
 [1468](METRICS_HISTORY_through-1468.md)
-[1487](METRICS_HISTORY_through-1487.md).
-[1494](METRICS_HISTORY_through-1494.md).
-[1501](METRICS_HISTORY_through-1501.md).
-[1507](METRICS_HISTORY_through-1507.md).
-[1513](METRICS_HISTORY_through-1513.md).
+[1487](METRICS_HISTORY_through-1487.md)
+[1494](METRICS_HISTORY_through-1494.md)
+[1501](METRICS_HISTORY_through-1501.md)
+[1507](METRICS_HISTORY_through-1507.md)
+[1513](METRICS_HISTORY_through-1513.md)
