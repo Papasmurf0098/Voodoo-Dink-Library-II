@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1526;
+const APP_REVISION = 1527;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -7682,6 +7682,8 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
       elements.profilePanel.querySelector('#compareResults').dataset.referenceScope=position.compareReferenceScope||'';
       elements.profilePanel.querySelector('#compareResults').dataset.libraryScope=position.compareLibraryScope==='1'?'1':'';
       elements.profilePanel.querySelector('#compareResults').dataset.sourceScope=position.compareSourceScope==='1'?'1':'';
+      const stageReturn=validComparePriceStageSnapshot(position.comparePriceStageReturn,compareSearch.value);
+      if(stageReturn)comparePriceStageReturns.set(elements.profilePanel.querySelector('#compareResults'),stageReturn);
       renderCompareResults(compareSearch.value,{visible:position.compareVisible});
     }
     elements.profilePanel.querySelector('.profile-scroll').scrollTop = position.profileScroll || 0;
@@ -8278,6 +8280,7 @@ const COMPARISON_FOCUS_TARGETS=Object.freeze({
   'price-heading':'#compareMenuPriceHeading',
   'price-jump':'[data-action="compare-jump-price"]',
   'price-return':'[data-action="compare-return-price"]',
+  'price-stage-return':'#comparePriceStageReturn',
   'tasting-heading':'#compareIndependentTastingTitle',
   'tasting-jump':'[data-action="compare-jump-tasting"]',
   'scope-dish':'[data-action="compare-dish-scope"]',
@@ -8405,6 +8408,7 @@ function rememberProfilePosition(trigger) {
     compareReferenceScope:choices?.dataset.referenceScope||'',
     compareLibraryScope:choices?.dataset.libraryScope||'',
     compareSourceScope:choices?.dataset.sourceScope||'',
+    comparePriceStageReturn:validComparePriceStageSnapshot(choices&&comparePriceStageReturns.get(choices),choices?.dataset.query),
     compareId:output && !output.hidden ? output.dataset.compareId || '' : '',
     compareDish:output && !output.hidden ? output.dataset.compareDish || 'library' : 'library',
     compareConfirmationOpen:Boolean(output&&!output.hidden&&output.querySelector('#compareConfirmation')?.open),
@@ -8543,6 +8547,7 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
     compareReferenceScope: incomingComparison ? '' : previous?.selectedId === state.selectedId ? previous?.compareReferenceScope || '' : '',
     compareLibraryScope: incomingComparison ? '' : previous?.selectedId === state.selectedId ? previous?.compareLibraryScope || '' : '',
     compareSourceScope: incomingComparison ? '' : previous?.selectedId === state.selectedId ? previous?.compareSourceScope || '' : '',
+    comparePriceStageReturn:!incomingComparison&&previous?.selectedId===state.selectedId?validComparePriceStageSnapshot(previous?.comparePriceStageReturn,previous?.compareQuery):null,
     compareId: incomingComparison ? shared||'' : previous?.selectedId === state.selectedId ? previous?.compareId || '' : '',
     compareDish: incomingComparison ? 'library' : previous?.selectedId === state.selectedId ? previous?.compareDish || 'library' : 'library',
     compareConfirmationOpen:!incomingComparison&&previous?.selectedId===state.selectedId&&previous?.compareConfirmationOpen===true,
@@ -8907,6 +8912,11 @@ function syncComparePriceSource(rate=null){
 // Exact stage alternatives are transient to the current local candidate
 // search. Never broaden a dish, library, independent-reference or price scope.
 const comparePriceStageOptions=new WeakMap(),comparePriceStageReturns=new WeakMap();
+function validComparePriceStageSnapshot(marker,query){
+  if(!marker||typeof marker.origin!=='string'||marker.origin.length>160||typeof marker.target!=='string'||marker.target.length>160||marker.target!==query||!TASTING_STAGES.includes(marker.stage)||typeof marker.scopeKey!=='string'||!/^([0-9a-f]{1,8}):[0-9]{1,4}$/.test(marker.scopeKey)||changePriceTastingStageQuery(marker.origin,marker.stage)!==marker.target)return null;
+  return {origin:marker.origin,target:marker.target,stage:marker.stage,scopeKey:marker.scopeKey};
+}
+
 function hideComparePriceStageRecovery(invalidate=false){
   const results=elements.profilePanel.querySelector('#compareResults'),host=elements.profilePanel.querySelector('#comparePriceStageAlternatives'),button=elements.profilePanel.querySelector('#comparePriceStageReturn');
   if(!results||!host||!button)return;
@@ -8917,9 +8927,9 @@ function renderComparePriceStageRecovery(results,pool,origin,query,price,section
   const host=elements.profilePanel.querySelector('#comparePriceStageAlternatives'),button=elements.profilePanel.querySelector('#comparePriceStageReturn');
   if(!host||!button)return;
   if(!price?.tastingStage||price.valid===false){hideComparePriceStageRecovery(true);return;}
-  const scopeKey=JSON.stringify([origin.id,results.dataset.dishScope||'',results.dataset.libraryScope||'',results.dataset.referenceScope||'',section,pool.map(e=>e.id).sort()]);
+  const scopeKey=studyFingerprint(JSON.stringify([origin.id,results.dataset.dishScope||'',results.dataset.libraryScope||'',results.dataset.referenceScope||'',section,pool.map(e=>e.id).sort()]))+':'+pool.length;
   const marker=comparePriceStageReturns.get(results);
-  if(marker&&(marker.scopeKey!==scopeKey||marker.target!==query))comparePriceStageReturns.delete(results);
+  if(marker&&(!validComparePriceStageSnapshot(marker,query)||marker.scopeKey!==scopeKey||!matches.length||searchComparison(pool,origin.id,marker.origin,{priceSection:section}).length))comparePriceStageReturns.delete(results);
   const valid=comparePriceStageReturns.get(results);button.hidden=!valid;button.disabled=!valid;
   const rows=matches.length?[]:TASTING_STAGES.flatMap(stage=>{const changed=changePriceTastingStageQuery(query,stage),count=changed?searchComparison(pool,origin.id,changed,{priceSection:section}).length:0;return count?[{stage,query:changed,count}]:[];});
   comparePriceStageOptions.set(results,{query,scopeKey,rows});host.hidden=!rows.length;
