@@ -23,3 +23,7 @@ test('no waiting worker is not a guarantee of freshest publication, and a reject
 test('unsupported worker registration leaves manual check hidden',async()=>{const u=await mount();try{assert.equal(u.$(button).hidden,true);assert.equal(u.$(status).hidden,true);}finally{u.close();}});
 
  test('manual update status wraps in the existing footer and the action has a full touch height',async()=>{const {readFileSync}=await import('node:fs');const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');assert.match(css,/#libraryUpdateCheck[^{}]*\{[^}]*min-height:\s*44px/);assert.match(css,/#libraryUpdateCheckStatus[^{}]*\{[^}]*overflow-wrap:\s*anywhere/);});
+test('a controlling-worker change during the network check remains explicit after the check settles',async()=>{
+ let sw,reg,resolve;const u=await mount('?family=Wine',{serviceWorker(win){sw=new win.EventTarget();reg=new win.EventTarget();sw.controller={};sw.register=async()=>reg;reg.update=()=>new Promise(r=>resolve=r);return sw;}});
+ try{await until(()=>!u.$(button).hidden);u.click(button);sw.controller={};sw.dispatchEvent(new u.win.Event('controllerchange'));assert.match(u.$(status).textContent,/controller changed.*reopen/i);resolve(reg);await until(()=>u.$(button).getAttribute('aria-disabled')==='false');assert.match(u.$(status).textContent,/controller changed.*reopen/i);assert.equal(u.$('#resultCount').textContent,'36 profiles');}finally{u.close();}
+});

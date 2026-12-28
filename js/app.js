@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1358;
+const APP_REVISION = 1359;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -12557,7 +12557,7 @@ function registerServiceWorker() {
   serviceWorker.register('./sw.js', {updateViaCache:'none'}).then(registration => {
     const notice = document.querySelector('#updateStatus');
     const button=document.querySelector('#libraryUpdateCheck'),status=document.querySelector('#libraryUpdateCheckStatus');
-    let checking=false,manual=false;
+    let checking=false,manual=false,controllerChangedDuringCheck=false;
     const readyText='Library update ready. Close all library tabs or windows, then reopen when convenient.';
     const report=text=>{if(manual){status.hidden=false;status.textContent=text;}};
     const reportCurrent=()=>{
@@ -12579,7 +12579,7 @@ function registerServiceWorker() {
       if(manual&&!checking)reportCurrent();
     };
     registration.addEventListener('updatefound', watchInstall);
-    serviceWorker.addEventListener('controllerchange', ()=>{showReady();if(manual)report('Library controller changed. Reopen when convenient to load the current page revision.');invalidateOfflineCheck();invalidatePdfSave();invalidateOfflineOriginalPack();});
+    serviceWorker.addEventListener('controllerchange', ()=>{showReady();if(checking)controllerChangedDuringCheck=true;if(manual)report('Library controller changed. Reopen when convenient to load the current page revision.');invalidateOfflineCheck();invalidatePdfSave();invalidateOfflineOriginalPack();});
     watchInstall();
     if(button&&typeof registration.update==='function'){
       button.hidden=false;
@@ -12588,9 +12588,9 @@ function registerServiceWorker() {
         manual=true;
         if(serviceWorker.controller&&registration.waiting){report(readyText);return;}
         if(registration.installing?.state==='installing'){reportCurrent();return;}
-        checking=true;button.setAttribute('aria-disabled','true');report('Checking for a library update…');
-        try{await registration.update();reportCurrent();}
-        catch{report('Could not check for an update. Keep using this library and try again when connected.');}
+        checking=true;controllerChangedDuringCheck=false;button.setAttribute('aria-disabled','true');report('Checking for a library update…');
+        try{await registration.update();if(!controllerChangedDuringCheck)reportCurrent();}
+        catch{if(!controllerChangedDuringCheck)report('Could not check for an update. Keep using this library and try again when connected.');}
         finally{checking=false;button.setAttribute('aria-disabled','false');}
       });
     }
