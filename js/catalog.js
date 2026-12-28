@@ -85,6 +85,11 @@ const DAILY_DRINK_QUERY_GROUPS=Object.freeze({
   'bourbon bash':'monday','bourbon bash monday':'monday','bourbon bash mondays':'monday','bourbon bash drinks':'monday','monday drink specials':'monday',
   'fat tuesday drinks':'tuesday','fat tuesdays drinks':'tuesday','fat tuesday cocktails':'tuesday','tuesday drink specials':'tuesday',
   'brunch drink special':'brunch','brunch drink specials':'brunch','brunch daily drink special':'brunch',
+  // Exact named variants of the published two-drink group. A plain drink
+  // name or generic Brunch Special remains separate from this price.
+  'mimosa brunch special':'brunch','bottomless mimosa brunch special':'brunch','endless bloody mary brunch special':'brunch',
+  'brunch special mimosa':'brunch','brunch special bottomless mimosa':'brunch','brunch special endless bloody mary':'brunch',
+  'brunch special for mimosa':'brunch','brunch special for bottomless mimosa':'brunch','brunch special for endless bloody mary':'brunch',
   'monthly whiskey flight':'flights','monthly whiskey flights':'flights','whiskey flight special':'flights',
   'high noon bucket':'bucket','high noon buckets':'bucket','brunch high noon bucket':'bucket',
   'happy hour':'happy-hour','happy hour menu':'happy-hour','happy hour prices':'happy-hour','happy hour drinks':'happy-hour','happy hour beverage prices':'happy-hour',
