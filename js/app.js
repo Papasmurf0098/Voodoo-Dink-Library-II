@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1285;
+const APP_REVISION = 1286;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -297,6 +297,7 @@ let renderedDeckDish = null;
 let renderedDeckQuery = null;
 let regularPriceScanScope = '';
 let renderedEmptyMarkup = null;
+let renderedPriceNoticeSignature=null;
 let renderedLoadMoreMarkup = null;
 
 boot();
@@ -866,7 +867,7 @@ function renderShell() {
 
         <p id="studyRecoveryNotice" class="study-recovery-note" role="status" hidden></p>
         <p id="strengthSortNote" class="strength-sort-note" role="status" hidden></p>
-        <p id="drinkPriceLookupScope" class="program-price-scope" role="note" hidden></p>
+        <div id="drinkPriceLookupScope" class="program-price-scope" role="note" hidden></div>
         <p id="drinkAvailabilityLookupScope" class="program-price-scope" role="note" hidden></p>
         <section id="studyPanel" class="study-panel" aria-labelledby="studyTitle" hidden></section>
         <section id="supplementalProductResults" class="supplemental-product-results" aria-label="Ingredient product note results" hidden></section>
@@ -3808,8 +3809,11 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
   const priceNote=document.querySelector('#drinkPriceLookupScope');
   const matchedSource=exactPrice?visible.flatMap(entry=>matchingRegularDrinkPriceRates(entry,exactPrice,state.menuSection))[0]:null;
   const priceLink=matchedSource&&safeUrl(matchedSource.sourceUrl);
-  const noteMarkup=exactPrice?'Published regular prices: at least one listed amount per match. Units differ (not a common per-person or per-drink budget); specials and unknown prices separate. Confirm current price, unit and service.'+regularPriceRangeNote(exactPrice)+(regularPriceSubjectNote(exactPrice)?' '+escapeHtml(regularPriceSubjectNote(exactPrice)):'')+(priceLink?` Checked ${escapeHtml(matchedSource.checkedAt)}. <a href="${escapeAttribute(priceLink)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular drink menu price source (opens in a new tab)">Menu source ↗</a>`:''):'';
-  if(priceNote.innerHTML!==noteMarkup){if(priceNote.contains(document.activeElement))elements.resultCount.focus({preventScroll:true});priceNote.innerHTML=noteMarkup;}
+  const noteMarkup=exactPrice?'<p id="drinkPriceLookupSummary">Regular prices; units differ. Confirm current price, unit and service.'+regularPriceRangeNote(exactPrice)+(regularPriceSubjectNote(exactPrice)?' '+escapeHtml(regularPriceSubjectNote(exactPrice)):'')+'</p>'+(priceLink?`<p>Checked ${escapeHtml(matchedSource.checkedAt)}. <a href="${escapeAttribute(priceLink)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular drink menu price source (opens in a new tab)">Menu source ↗</a></p>`:'')+'<details id="drinkPriceLookupDetails" class="price-lookup-details"><summary>Price details</summary><p>At least one listed amount per match; not a common per-person or per-drink budget. Specials and unknown prices separate.</p></details>':'';
+  // Native disclosure state survives stable rerenders, but never carries
+  // between different exact price questions or changed source evidence.
+  const priceNoticeSignature=JSON.stringify([state.query,state.menuSection,noteMarkup]);
+  if(renderedPriceNoticeSignature!==priceNoticeSignature){if(priceNote.contains(document.activeElement))elements.resultCount.focus({preventScroll:true});priceNote.innerHTML=noteMarkup;renderedPriceNoticeSignature=priceNoticeSignature;}
   priceNote.hidden=!exactPrice||Boolean(studyRound);
   const availabilityNote=document.querySelector('#drinkAvailabilityLookupScope');
   const availabilitySource=exactAvailability?getWhiskeyMenuAvailabilityQualifier(results[0]||state.entries.find(entry=>{const row=getWhiskeyMenuAvailabilityQualifier(entry);return row&&(exactAvailability==='all'||row.kind===exactAvailability); })):null;
@@ -6002,7 +6006,7 @@ function refreshPairingPriceRows(deck,entries,prefix){
       let slot=existing;
       if(!slot){slot=document.createElement('div');slot.dataset.pairingPriceRef='';(card.querySelector('.table-pairing-type')||trigger.closest('h3')).after(slot);}
       if(slot.innerHTML!==markup)slot.innerHTML=markup;
-      trigger.setAttribute('aria-describedby',[...(programRate?[programId,programScope]:[]),...(regularRate?[regularId,regularScope]:[]),...(priceRecheck?[regularId+'-recheck']:[]),...(lookupRates?.length?[regularId,'drinkPriceLookupScope']:[])].join(' '));
+      trigger.setAttribute('aria-describedby',[...(programRate?[programId,programScope]:[]),...(regularRate?[regularId,regularScope]:[]),...(priceRecheck?[regularId+'-recheck']:[]),...(lookupRates?.length?[regularId,'drinkPriceLookupSummary']:[])].join(' '));
       if(programRate)programs.push(programRate);
       if(regularRate)regulars.push(regularRate);
     }else if(existing){existing.remove();trigger.removeAttribute('aria-describedby');}
@@ -6592,7 +6596,7 @@ function cardMarkup(entry, index) {
   const refs=selectionPriceRefs(entry),{programRate,regularRate,priceRecheck,lookupRates}=refs;
   const labelCue=state.strengthScope==='label-check-needed'&&strengthScope(entry.strength)==='reference'&&!recordedStrengthConflict(entry)&&needsLabelCheck(entry);
   const labelCueId='cardLabelCheck-'+entry.id;
-  const descriptions=lookupRates?.length?['regularCardRate-'+entry.id,'drinkPriceLookupScope']:programRate?['cardRate-'+entry.id,'drinkProgramPriceScope']:regularRate?['regularCardRate-'+entry.id,'drinkRegularPriceScope']:priceRecheck?['regularCardRate-'+entry.id+'-recheck']:[];
+  const descriptions=lookupRates?.length?['regularCardRate-'+entry.id,'drinkPriceLookupSummary']:programRate?['cardRate-'+entry.id,'drinkProgramPriceScope']:regularRate?['regularCardRate-'+entry.id,'drinkRegularPriceScope']:priceRecheck?['regularCardRate-'+entry.id+'-recheck']:[];
   if(labelCue)descriptions.push(labelCueId);
   return `
     <article class="catalog-card" data-card-id="${escapeAttribute(entry.id)}" style="--card-order:${index % 8}">
