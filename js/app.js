@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1256;
+const APP_REVISION = 1257;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -2391,7 +2391,7 @@ function handleClick(event) {
   } else if (action === 'retry-saved') {
     const bookmarksOk = (!pendingFavoriteEdits.size && !favoriteStorageUnreadable) || persistFavoriteEdits();
     const groupsOk = (!pendingGroupEdits.length && !groupStorageUnreadable && !groupMergeConflict) || persistPendingGroupEdits();
-    renderLibrary(); updateFavoriteUI(); updateStorageStatus();
+    renderLibrary(); updateStorageStatus();
     if (bookmarksOk && groupsOk) {
       showToast('Saved changes synchronized');
       elements.resultCount.focus({preventScroll:true});
@@ -2958,7 +2958,6 @@ function renderAll({ fromHistory = false } = {}) {
   elements.caveatsOnly.checked = state.caveatsOnly;
   elements.trainingOnly.checked = state.trainingOnly;
   renderLibrary();
-  updateFavoriteUI();
 
   if (state.selectedId) {
     restoreNamedStudyInspection();
@@ -7252,16 +7251,16 @@ function toggleFavorite(id) {
   const persisted = persistFavoriteEdits([[id,saved]]);
   const undo = !saved ? () => {
     const ok = persistFavoriteEdits([[id,true]]);
-    updateFavoriteUI(); renderLibrary(); renderProfileGroups(); updateStorageStatus();
+    renderLibrary(); updateStorageStatus();
     return {focusId:id,message:ok ? 'Restored' : 'Restored for this session. Device storage is unavailable.'};
   } : null;
   showToast(persisted ? (saved ? 'Saved to your library' : 'Removed from saved · ' + entry.name)
     : (saved ? 'Saved for this session. Device storage is unavailable.' : 'Removed for this session · ' + entry.name + '. Device storage is unavailable.'),undo);
   updateStorageStatus();
-  // Mutate only bookmark controls: preserve the reader's scroll, focus and details.
-  updateFavoriteUI();
+  // The full library render already refreshes bookmark and group controls;
+  // other scopes update only those controls, preserving the open reader.
   if (state.scope === 'favorites') renderLibrary();
-  renderProfileGroups();
+  else updateFavoriteUI();
 }
 
 function updateFavoriteUI() {
@@ -9514,7 +9513,6 @@ function toggleLabelCheck(id=state.selectedId){
     groupRaw=next;state.groups=projectSavedGroups(next,state.entries);pendingGroupEdits.push(edit);
     renderLibrary();updateStorageStatus();groupsOk=false;
   }
-  updateFavoriteUI();
   showToast((active?'Removed from Label checks · still in Saved':'Added to Label checks')+(favoriteOk&&groupsOk?'':' · kept in this session; back up before leaving'));
 }
 // Keep the price answer near the title only when an explicit current
@@ -11800,13 +11798,13 @@ function syncDeviceStorage(event) {
     const current=readPreferenceSnapshot();
     if(current)applyDisplayPreferences(current);
   }
-  renderLibrary(); updateFavoriteUI(); updateStorageStatus();
+  renderLibrary(); updateStorageStatus();
 }
 
 function exportSaved() {
   const favoriteReadable=refreshFavoritesFromStorage()!==null;
   const groupsReadable=refreshGroupsFromStorage()!==null;
-  renderLibrary();updateFavoriteUI();updateStorageStatus();
+  renderLibrary();updateStorageStatus();
   if (!favoriteRaw.length) {showToast('No saved references available to back up.');return;}
   let url;
   try {
