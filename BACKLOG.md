@@ -4,7 +4,7 @@ Immutable archive manifests are indexed in [README](README.md).
 
 | Priority | Work | Acceptance / guard |
 |---|---|---|
-| 1 | Direct-answer layout | Preserve visible toolbar and exact source focus; adjacency and exact blocks verified; validate one-action price/Brunch profile. |
+| 1 | Direct-answer layout | Preserve visible toolbar and exact source focus; adjacency and exact blocks verified; one-action price/Brunch shortcut verified; next exact source detour and first-price navigation. |
 | 1 | Practical restaurant-service friction | Reduce service taps without stock/allergen inference. Scope choices verified shorter; Shorter labels and Compact verified; separate price scan and narrow gutters verified; identify next service friction. |
 | 1 | Alternate-market strength variance | Monkey Shoulder alternate 43% vs stored40% scoped separately; label check, not a venue claim. Add variants only with exact evidence. |
 | 2 | Evidence breadth | 301 supplemental references. Add only materially distinct exact samples. Unresolved private barrels/flights and variants require source/label evidence; Proverb independent dated reference withheld after Dec27 search. |
@@ -36,8 +36,8 @@ Exact historical snapshots: [Through 499](BACKLOG_HISTORY_through-499.md) · [Th
 [v1035](BACKLOG_HISTORY_through-1035.md).
 [Archive 1041](BACKLOG_HISTORY_through-1041.md).
 [Archive 1046](BACKLOG_HISTORY_through-1046.md).
-[Archive 1051](BACKLOG_HISTORY_through-1051.md). [Manifest](audits/docs-archive-through-1051.json).
-[Archive 1056](BACKLOG_HISTORY_through-1056.md). [Manifest](audits/docs-archive-through-1056.json).
+[Archive 1051](BACKLOG_HISTORY_through-1051.md).
+[Archive 1056](BACKLOG_HISTORY_through-1056.md).
 [Archive 1061](BACKLOG_HISTORY_through-1061.md).
 [Archive 1066](BACKLOG_HISTORY_through-1066.md).
 [Archive 1071](BACKLOG_HISTORY_through-1071.md).
@@ -82,3 +82,5 @@ Exact historical snapshots: [Through 499](BACKLOG_HISTORY_through-499.md) · [Th
 [Archive 1217](BACKLOG_HISTORY_through-1217.md).
 
 [Archive 1225](BACKLOG_HISTORY_through-1225.md).
+
+[Archive 1232](BACKLOG_HISTORY_through-1232.md).

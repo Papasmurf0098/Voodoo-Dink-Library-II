@@ -67,7 +67,8 @@ Immutable archive manifests are indexed in [README](README.md).
 **Verified 1209:** 2,423/zone,478 paths. [PR305](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/305) · [Archive](RELEASE_NOTES_HISTORY_through-1209.md).
 **Verified 1217:** 2,436/zone,484 paths. [PR306](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/306) · [Archive](RELEASE_NOTES_HISTORY_through-1217.md). Separate scoped price scan, v34 QA.
 **Verified 1225:** 2,449/zone,490 paths; [PR307](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/307) · [Archive](RELEASE_NOTES_HISTORY_through-1225.md). Adjacent Study, exact blocks and v36 QA.
-Candidate 1226–1232: local price focus, common Brunch schedule, one-action reveal, v37 QA, scoped Brunch shortcut and archive.
+**Verified 1232:** 2,461/zone,496 paths. [PR308](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/308) · [Archive](RELEASE_NOTES_HISTORY_through-1232.md). One-action reveal and scoped price shortcut.
+Candidate 1233–1240: exact named special detour, price blocks, reload, v38 QA, exact group questions and archive.
 Candidate 1194, Candidate 1193, Candidate 1192, Candidate 1191, Candidate 1190, Candidate 1189, Candidate 1188, Candidate 1187, Candidate 1186, Candidate 1185, Candidate 1184 · exact archive above.
 
 Verified Candidate 1183, Candidate 1182, Candidate 1181, Candidate 1180, Candidate 1179, Candidate 1178, Candidate 1177, Candidate 1176 · [full release](RELEASE_NOTES_HISTORY_through-1183.md).
@@ -129,7 +130,7 @@ Candidate 925 · Candidate 926 · Candidate 927 · Candidate 928 · Candidate 92
 [v971](RELEASE_NOTES_HISTORY_through-971.md).
 [v976](RELEASE_NOTES_HISTORY_through-976.md).
 [v987](RELEASE_NOTES_HISTORY_through-987.md).
-[Archive 1051](RELEASE_NOTES_HISTORY_through-1051.md). [Manifest](audits/docs-archive-through-1051.json).
-[Archive 1056](RELEASE_NOTES_HISTORY_through-1056.md). [Manifest](audits/docs-archive-through-1056.json).
+[Archive 1051](RELEASE_NOTES_HISTORY_through-1051.md).
+[Archive 1056](RELEASE_NOTES_HISTORY_through-1056.md).
 [Archive 1061](RELEASE_NOTES_HISTORY_through-1061.md).
 [Archive 1066](RELEASE_NOTES_HISTORY_through-1066.md).
