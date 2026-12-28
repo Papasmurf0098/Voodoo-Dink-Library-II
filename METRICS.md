@@ -41,9 +41,9 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 1041 exact browser/cache measurements: [through 1046 archive](METRICS_HISTORY_through-1046.md).
 [Archive 1041](METRICS_HISTORY_through-1041.md).
 
-[Archive 1051](METRICS_HISTORY_through-1051.md). [Manifest](audits/docs-archive-through-1051.json).
+[Archive 1051](METRICS_HISTORY_through-1051.md).
 
-[Archive 1056](METRICS_HISTORY_through-1056.md). [Manifest](audits/docs-archive-through-1056.json).
+[Archive 1056](METRICS_HISTORY_through-1056.md).
 [Archive 1061](METRICS_HISTORY_through-1061.md).
 
 [Archive 1066](METRICS_HISTORY_through-1066.md).
@@ -87,4 +87,6 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 
 1217: 2,436/zone,484 paths; Beer and Brunch price scope, controls, shared and budget guards verified. [Archive](METRICS_HISTORY_through-1217.md).
 
-1225: 2,449/zone,490 paths. Simulated320×568/root32 Study gaps 443/526/508→8/8/8px (tasting/build/pairing); answer heights 928/648/999→964/683/999; four exact blocks each, zero outside, no measured overflow/effective short targets. Explicit Study first, both controls center-hit, hidden answer before Reveal; synthetic practice ended. Physical device unverified. [Archive](METRICS_HISTORY_through-1225.md).
+1225: 2,449/zone,490 paths; Study gap443/526/508→8px; exact blocks. [Archive](METRICS_HISTORY_through-1225.md).
+
+1232: 2,461/zone,496 paths. 320×568/root32 local Show opens in one action; Off leaves open and global leaves closed. Beer3/3 $7 rows; Brunch7 rows/5 choices; paired scope height775→734px. First price gap Beer1256/Brunch1737px, next navigation opportunity. Toggle219×146 center-hit; two labeled checkboxes, zero effective short targets/overflow. Both Mimosa rates and Return verified. [Archive](METRICS_HISTORY_through-1232.md).
