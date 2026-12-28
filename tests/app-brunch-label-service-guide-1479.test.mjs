@@ -5,7 +5,7 @@ test('existing menu and label-check guidance explains direct Brunch portion reca
   u.click('#searchQuestionHelp summary');const group=u.$('#searchQuestionHelp .search-question-group');
   assert.match(group.textContent,/How many eggs in Avocado Toast\?.*Brunch.*price and detail practice/is);
   assert.match(u.$('#strengthSortNote').textContent,/Copy candidate checklist.*current matching.*without saving/is);
-  assert.equal(u.$('#searchQuestionHelp').querySelectorAll('[data-action="search-question-example"]').length,73);
+  assert.equal(u.$('#searchQuestionHelp').querySelectorAll('[data-action="search-question-example"]').length,74);
  }finally{u.close();}
 });
 test('fixed public browser fixtures reproduce exact Brunch recall detour and direct label candidate checklist without private sample data',async()=>{

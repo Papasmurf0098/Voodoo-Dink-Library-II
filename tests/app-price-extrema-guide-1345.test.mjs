@@ -14,7 +14,7 @@ test('existing Prices guide explains grouped superlatives and retains earlier ru
   assert.ok(ex);assert.equal(ex.dataset.example,'62');
   assert.equal(buttons.find(b=>b.textContent==='Which brunch cocktails cost under $20?').dataset.example,'60');
   assert.equal(buttons.find(b=>b.textContent==='Which has higher proof Don Julio 70 Cristalino or Don Julio 1942?').dataset.example,'61');
-  assert.equal(new Set(buttons.map(b=>b.dataset.example)).size,73);
+  assert.equal(new Set(buttons.map(b=>b.dataset.example)).size,74);
   ex.click();assert.equal(h.open,false);
   assert.equal(u.$('#drinkRegularPriceComparison').open,true);
   assert.match(u.$('#drinkRegularPriceComparison summary').textContent,/Lowest recorded amounts by placement.*3/);
