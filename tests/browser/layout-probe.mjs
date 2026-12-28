@@ -124,6 +124,8 @@ export const SCENARIOS=Object.freeze({
   'serving-pair-combination':'../../?family=Wine&dish=raw-oysters&q=Compare+portion+sizes+of+Chicken+and+Biscuit+and+Two-piece+Fried+Chicken+%28You+Pick+2%29',
   'serving-raw-oysters':'../../?family=Wine&dish=raw-oysters&q=How+many+oysters+in+Raw+Oysters%3F',
   'serving-combo-wings':'../../?family=Wine&dish=raw-oysters&q=Compare+portion+sizes+of+Hickory+Smoked+Chicken+Wings+and+You+Pick+2+wings',
+  'serving-brunch-egg':'../../?family=Wine&dish=raw-oysters&q=How+many+eggs+in+Avocado+Toast%3F',
+  'label-candidate-checklist':'../../?family=Beer&strength=label-check-needed&sort=label-check-priority',
 });
 // Test-only root text scaling. It is not iOS Dynamic Type, page zoom, or
 // a guarantee that px-based app text responds to this simulation.

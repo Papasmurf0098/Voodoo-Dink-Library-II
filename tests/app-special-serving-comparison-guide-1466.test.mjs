@@ -17,7 +17,7 @@ test('existing menu-and-dishes guide teaches explicit regular versus special por
 });
 test('fixed responsive scope scenarios preserve two distinct references and exact reciprocal navigation',async()=>{
  const html=readFileSync(new URL('browser/layout.html',import.meta.url),'utf8'),probe=readFileSync(new URL('browser/layout-probe.mjs',import.meta.url),'utf8');
- assert.match(html,/layout-probe\.mjs\?v=72/);assert.match(probe,/servingComparisonGeometry/);
+ assert.match(html,/layout-probe\.mjs\?v=73/);assert.match(probe,/servingComparisonGeometry/);
  for(const [id,q,evidence] of cases){
   assert.ok(SCENARIOS[id]);assert.ok(html.includes('value="'+id+'"'));const route=new URL(SCENARIOS[id],'https://example.com/library/tests/browser/layout.html');
   assert.equal(route.searchParams.get('q'),q);assert.equal(route.searchParams.get('dish'),'raw-oysters');assert.equal(route.searchParams.get('family'),'Wine');
