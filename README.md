@@ -4,24 +4,21 @@
 
 ## Current release
 
-Verified revision 1453: [PR337](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/337), 2,969 tests/zone, 664 exact paths. Chrome320×568/200% stage alternatives and practice; practice-return edge fixed in candidate1461. Physical device unverified.
+Verified revision 1468: [PR339](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/339), 3,005 tests/zone, 671 exact paths. Regular/special portions, alternate markets; Chrome320×568/200%. Physical device unverified.
 
 ## Quick guide
 
-- **Search:** names, price, proof, exact tasting stages, training. Exact source, scope, Back.
-- **Refine:** family/category, dish, flavor, strength, menu, corpus. Regular budgets exclude specials. Compare recorded amounts by placement: same dated placement and unit, no overall rank.
-- **Profiles:** source-specific notes, strength and caveats; direct field jumps; confirm bottle/recipe.
-- **Food:** menu wording, service, regular rates/portions, specials; not allergen clearance. Two dishes. Menu non-alcoholic designation, not verified alcohol. No shared match? Separate options retain family/budget, name search and jump between dish groups. Compact: reasons on demand. Optional separate price scan is not a budget; Show prices opens the list. First recorded price/Back to price controls; beyond preview, first recorded price reveals only enough. Clear/restore budget or strength.
-- **Compare:** exact identities and separate tasting, strength, recipe, ingredient, price and pairing evidence.
-- **Study:** source-specific ten-card or two-drink rounds. Study action beside references; Reveal, inspect, reload, pause/resume. No streaks/timers.
-- **Training:** 25 exact PDFs/lines, measures, garnish, ice/method; versions separate.
-- **Detailed workflows:** [Verified 999 guide](README_HISTORY_through-999.md).
+- **Search/refine:** names, exact tasting stages, price, proof, training, family, dish and source. Compare only same dated price placement/unit.
+- **Profiles/compare:** sourced tasting, strength, recipe and pairing. Confirm bottle and venue.
+- **Food:** menu portions/prices and specials; distinct scopes, no allergen clearance. Two dishes, separate options on no shared match. Menu-designated non-alcoholic, not tested ABV. Clear/restore scope.
+- **Study:** Reveal, inspect, pause/resume, reload; no streaks.
+- **Training:** 25 originals; source versions stay separate. [Verified workflows](README_HISTORY_through-999.md).
 
 ## Data, privacy and offline use
 
 No accounts/keys/telemetry/fees. Local saves; Restore merges IDs. Preserve unreadable storage and `nightcap:v2:*`/backups.
 
-Pinned bytes; offline repair, 25-PDF pack (14 MB), individual saves; storage evictable. Close/reopen after updates. Physical phone/touch/VoiceOver/offline unverified.
+Offline repair, 25-PDF pack (14 MB); storage evictable. Close/reopen after updates. Physical iPhone unverified.
 
 ## Development
 
@@ -145,3 +142,5 @@ Archive only after verified CI/Pages: `python scripts/archive-verified-docs.py S
 - [1437](README_HISTORY_through-1437.md)[H](NEXT_SESSION_HISTORY_through-1437.md)[B](BACKLOG_HISTORY_through-1437.md)[M](METRICS_HISTORY_through-1437.md)[N](RELEASE_NOTES_HISTORY_through-1437.md)[X](audits/docs-archive-through-1437.json).
 - [1444](README_HISTORY_through-1444.md)[H](NEXT_SESSION_HISTORY_through-1444.md)[B](BACKLOG_HISTORY_through-1444.md)[M](METRICS_HISTORY_through-1444.md)[N](RELEASE_NOTES_HISTORY_through-1444.md)[X](audits/docs-archive-through-1444.json).
 - [1453](README_HISTORY_through-1453.md)[H](NEXT_SESSION_HISTORY_through-1453.md)[B](BACKLOG_HISTORY_through-1453.md)[M](METRICS_HISTORY_through-1453.md)[N](RELEASE_NOTES_HISTORY_through-1453.md)[X](audits/docs-archive-through-1453.json).
+
+- [1468](README_HISTORY_through-1468.md)[H](NEXT_SESSION_HISTORY_through-1468.md)[B](BACKLOG_HISTORY_through-1468.md)[M](METRICS_HISTORY_through-1468.md)[N](RELEASE_NOTES_HISTORY_through-1468.md)[X](audits/docs-archive-through-1468.json).
