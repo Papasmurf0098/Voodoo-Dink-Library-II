@@ -52,22 +52,22 @@ History: [499](METRICS_HISTORY_through-499.md) · [635](METRICS_HISTORY_through-
 [1133](METRICS_HISTORY_through-1133.md).
 [1138](METRICS_HISTORY_through-1138.md).
 [1146](METRICS_HISTORY_through-1146.md).
-1152: 2,276/zone,436 paths. [1152](METRICS_HISTORY_through-1152.md).
-1158: 2,291/zone,442 paths. [1158](METRICS_HISTORY_through-1158.md).
-1166: 2,314/zone,448 paths; four simulations. [1166](METRICS_HISTORY_through-1166.md).
-1175: 2,342/zone,454 paths; six simulated; geometry in 1183. [1175](METRICS_HISTORY_through-1175.md).
-1183: 2,366/zone,460 paths; [1183](METRICS_HISTORY_through-1183.md).
-1194: 2,395/zone,466 paths; [1194](METRICS_HISTORY_through-1194.md).
-1200: 2,406/zone,472 paths; [1200](METRICS_HISTORY_through-1200.md).
-1209: 2,423/zone,478 paths; Compact Wine options −39%. [1209](METRICS_HISTORY_through-1209.md).
-1217: 2,436/zone,484 paths; scoped price QA. [1217](METRICS_HISTORY_through-1217.md).
-1225: 2,449/zone,490 paths; Study gap443/526/508→8px; exact blocks. [1225](METRICS_HISTORY_through-1225.md).
-1232: 2,461/zone,496 paths; one-action price reveal. [1232](METRICS_HISTORY_through-1232.md).
-1240: 2,475/zone,502 paths; exact Brunch detour and same-entry reload. [1240](METRICS_HISTORY_through-1240.md).
-1249: 2,489/zone,508 paths; price navigation 147px/return0; exact focus. [1249](METRICS_HISTORY_through-1249.md).
+[1152](METRICS_HISTORY_through-1152.md).
+[1158](METRICS_HISTORY_through-1158.md).
+[1166](METRICS_HISTORY_through-1166.md).
+[1175](METRICS_HISTORY_through-1175.md).
+[1183](METRICS_HISTORY_through-1183.md).
+[1194](METRICS_HISTORY_through-1194.md).
+[1200](METRICS_HISTORY_through-1200.md).
+[1209](METRICS_HISTORY_through-1209.md).
+[1217](METRICS_HISTORY_through-1217.md).
+[1225](METRICS_HISTORY_through-1225.md).
+[1232](METRICS_HISTORY_through-1232.md).
+[1240](METRICS_HISTORY_through-1240.md).
+[1249](METRICS_HISTORY_through-1249.md).
 
 1256–57 synthetic: mutations8→0, scans2→1.
-1254:2498/zone,514 paths; four focus/ID fixes. [1254](METRICS_HISTORY_through-1254.md).
+[1254](METRICS_HISTORY_through-1254.md).
 1260:2510/zone,520 paths; Chrome Wine/oyster question→3→focused return. [1260](METRICS_HISTORY_through-1260.md).
 1267:2524/zone,520 paths; 320×568/root32 shared2/separate3+1, $6.50, no overflow/short targets. [1267](METRICS_HISTORY_through-1267.md).
 1273:2537/zone,526 paths; 320×568/root32 NA9 Beer13 NA0→11; no overflow/short targets. [1273](METRICS_HISTORY_through-1273.md).
@@ -77,3 +77,4 @@ History: [499](METRICS_HISTORY_through-499.md) · [635](METRICS_HISTORY_through-
 1282:2555/zone,532 paths; 320×568/root32 orgeat/$12.99 0→2, NA2 return; no overflow/short targets. [1282](METRICS_HISTORY_through-1282.md).
 1288: 2565/zone,538 paths. [1288](METRICS_HISTORY_through-1288.md).
 1294:2577/zone,544 paths; Chrome320×568/root32 orgeat0→2→0 exact focus, return97px/scope161px fully visible/center hit, no overflow/short targets measured. Beer0→13→study→0 focused. [1294](METRICS_HISTORY_through-1294.md).
+1303:2597/zone,550 paths; Chrome320×568/root32 Brunch under$20 six regular profiles (two $18/person), notice433px/card445px; 0→2 shared Bellini/Mimosa→0 exact focus, section preserved. No measured overflow/short targets. Restore was above viewport after clear (−1615px); Candidate1309 moves it beside results, unmeasured live. [1303](METRICS_HISTORY_through-1303.md).
