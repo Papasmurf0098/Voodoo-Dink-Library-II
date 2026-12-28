@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1380;
+const APP_REVISION = 1381;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -851,6 +851,7 @@ function renderShell() {
           <button type="button" id="drinkQuestionMultiReturn" class="text-button dish-kids-jump" data-action="return-exact-drink-multi" hidden disabled>Restore prior filters ↑</button>
           <button type="button" id="styleQuestionJump" class="text-button dish-kids-jump" data-action="open-style-question" hidden disabled></button>
           <button type="button" id="pairingQuestionJump" class="text-button dish-kids-jump" data-action="open-pairing-question" hidden disabled></button>
+          <span id="pairingQuestionReturnHome" hidden aria-hidden="true"></span>
           <button type="button" id="pairingQuestionReturn" class="text-button dish-kids-jump" data-action="return-pairing-question" hidden disabled>Restore previous pairing search ↑</button>
           <p id="collectionPriceRecoveryNotice" class="search-scope-notice" role="note" hidden>Price limit removed. Matches may exceed it or have an unverified price.</p>
           <button type="button" id="collectionPriceRecoveryReturn" class="text-button dish-kids-jump" data-action="return-collection-price" aria-describedby="collectionPriceRecoveryNotice" hidden disabled>Restore price search ↑</button>
@@ -6548,6 +6549,7 @@ function availableTablePriceRecoveryReturn(){
 function renderLocalTablePairing(){
   const results=getFiltered();
   renderTablePairing(results);
+  positionFoodPairingReturn();
   const price=activeRegularDrinkPriceQuery();
   if(price?.kind==='overview'&&!state.selectedId&&!studyRound){
     renderRecordedQueryNotes(results,results.slice(0,state.visible),price);
@@ -11443,12 +11445,25 @@ function availablePairingQuestionReturn(){
   const route=location.pathname+location.search;
   return routeUrl(location.pathname,state)===route?validPairingQuestionReturn(history.state?.voodoo?.pairingQuestionReturn,route):null;
 }
+// Keep one validated reciprocal control. A meal-price detour landing on a
+// shared table should not require scrolling past the results to find Back.
+function positionFoodPairingReturn(marker=availablePairingQuestionReturn()){
+  const button=document.querySelector('#pairingQuestionReturn'),home=document.querySelector('#pairingQuestionReturnHome'),table=document.querySelector('#tablePairing'),navigation=document.querySelector('#tablePairingResultsNavigation'),title=document.querySelector('#tablePairingResultsTitle');
+  if(!button||!home||!table||!navigation||!title)return;
+  const beside=Boolean(marker?.foodMeal&&table.open&&!table.hidden&&!navigation.hidden&&tablePairing?.primary===marker.dish&&tablePairing?.second===marker.second);
+  const anchor=beside?title:home;
+  if(button.previousElementSibling===anchor)return;
+  const focused=document.activeElement===button;
+  anchor.after(button);
+  if(focused&&!button.hidden&&!button.disabled)button.focus({preventScroll:true});
+}
 function renderPairingQuestion(){
   const button=document.querySelector('#pairingQuestionJump'),back=document.querySelector('#pairingQuestionReturn'),target=pairingQuestionProspect(),marker=availablePairingQuestionReturn();
   if((!target&&button===document.activeElement)||(!marker&&back===document.activeElement))elements.resultCount.focus({preventScroll:true});
   button.hidden=!target;button.disabled=!target||target.blocked;button.dataset.dish=target?.dish.id||'';button.dataset.second=target?.second?.id||'';button.dataset.family=target?.family||'';button.dataset.pairingCategory=target?.category||'';button.dataset.menuSection=target?.menuSection||'';button.dataset.nonalcoholic=String(Boolean(target?.nonalcoholic));button.dataset.budget=target?.budget||'';button.dataset.count=target?String(target.count):'';
   back.hidden=!marker;back.disabled=!marker;
   const backLabel=marker?.foodMeal?'Back to dish price comparison ↑':'Restore previous pairing search ↑';if(back.textContent!==backLabel)back.textContent=backLabel;
+  positionFoodPairingReturn(marker);
   if(target){
     const prior=state.dish&&state.dish!==target.dish.id?state.food.find(row=>row.id===state.dish):null;
     const scope=target.menuSection?BEVERAGE_MENU_SECTIONS[target.menuSection]:target.nonalcoholic?'menu-listed non-alcoholic':target.category||target.family,changes=[target.family&&state.family==='All'?target.family+' family':'',target.category&&state.category==='All'?target.category+' category':'',target.menuSection&&!state.menuSection?BEVERAGE_MENU_SECTIONS[target.menuSection]+' menu section':'',target.nonalcoholic&&(state.menu!=='listed'||state.strengthScope!=='menu-nonalcoholic')?'menu-listed non-alcoholic scope':''].filter(Boolean);
