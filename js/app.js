@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1316;
+const APP_REVISION = 1317;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -824,7 +824,7 @@ function renderShell() {
           <p id="drinkProgramPriceScope" class="program-price-scope" hidden></p>
           <button type="button" id="regularPriceScanToggle" class="text-button regular-price-scan-toggle" data-action="toggle-regular-price-scan" aria-pressed="false" hidden>Show regular prices</button>
           <p id="drinkRegularPriceScope" class="program-price-scope" hidden></p>
-          <details id="drinkRegularPriceComparison" class="program-price-scope price-lookup-details" hidden><summary>Compare recorded amounts by placement</summary><p>Only same dated placement and unit. Specials, unmatched and single-record placements remain separate; not an overall rank.</p><ul id="drinkRegularPriceComparisonGroups"></ul></details>
+          <details id="drinkRegularPriceComparison" class="program-price-scope price-lookup-details" hidden><summary aria-describedby="drinkRegularPriceComparisonScope">Compare recorded amounts by placement</summary><p id="drinkRegularPriceComparisonScope">Only same dated placement and unit. Specials, unmatched and single-record placements remain separate; not an overall rank.</p><ul id="drinkRegularPriceComparisonGroups"></ul></details>
           <button type="button" class="text-button regular-price-scan-toggle" data-action="study-start-price" aria-controls="studyPanel" aria-expanded="false" hidden disabled>Study published prices</button>
           <button type="button" class="text-button regular-price-scan-toggle" data-action="study-start-strength" aria-controls="studyPanel" aria-expanded="false" hidden disabled>Study reference strengths</button>
           <button type="button" class="text-button regular-price-scan-toggle" data-action="study-start-strength-source" aria-controls="studyPanel" aria-expanded="false" hidden disabled>Study sourced strengths</button>
@@ -3846,12 +3846,14 @@ function renderRegularPriceComparison(results,scope,active){
   const details=document.querySelector('#drinkRegularPriceComparison'),list=document.querySelector('#drinkRegularPriceComparisonGroups');
   if(studyRound||searchTimer||searchComposing){details.hidden=true;return;}
   const groups=active&&scope?regularPricePlacementGroups(results,scope):[];
+  const summary=details.querySelector('summary'),summaryLabel='Compare recorded amounts by placement'+(groups.length?' ('+groups.length+')':'');
+  if(summary.textContent!==summaryLabel)summary.textContent=summaryLabel;
   const money=(cents,unit)=>'$'+(cents/100).toFixed(cents%100?2:0)+(unit?' '+unit:'');
   const names=rows=>rows.slice(0,3).map(row=>row.entry.name).join(', ')+(rows.length>3?' +'+(rows.length-3)+' more':'');
   const markup=groups.map(({rate,unit,rows})=>{
     const low=rows[0].cents,high=rows.at(-1).cents,heading=(rate.section==='brunch'?'Brunch · ':'')+rate.heading;
     const value=low===high?'<strong>'+escapeHtml(money(low,unit))+'</strong> · equal recorded amount for '+rows.length+' profiles':'<strong>Lowest '+escapeHtml(money(low,unit))+'</strong> · '+escapeHtml(names(rows.filter(row=>row.cents===low)))+'; <strong>highest '+escapeHtml(money(high,unit))+'</strong> · '+escapeHtml(names(rows.filter(row=>row.cents===high)))+' · '+rows.length+' priced profiles';
-    return '<li data-regular-price-group><b>'+escapeHtml(heading)+'</b> · '+value+'<small>'+escapeHtml(unit||'unit not separately stated')+' · checked '+escapeHtml(rate.checkedAt)+' · <a href="'+escapeAttribute(rate.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Menu source ↗</a></small></li>';
+    return '<li data-regular-price-group><b>'+escapeHtml(heading)+'</b> · '+value+'<small>'+escapeHtml(unit||'unit not separately stated')+' · checked '+escapeHtml(rate.checkedAt)+' · <a href="'+escapeAttribute(rate.sourceUrl)+'" target="_blank" rel="noopener noreferrer" aria-label="'+escapeAttribute('Read '+heading+' menu price source checked '+rate.checkedAt+' (opens in a new tab)')+'">Menu source ↗</a></small></li>';
   }).join('');
   const signature=groups.length?JSON.stringify([scope,state.query,state.scope,state.savedGroup,groups.map(g=>[g.key,g.rows.map(r=>[r.entry.id,r.cents])]),markup]):'';
   if(signature!==renderedRegularPriceComparisonSignature){
