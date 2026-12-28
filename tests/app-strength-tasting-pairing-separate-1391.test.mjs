@@ -1,0 +1,14 @@
+import test from 'node:test';import assert from 'node:assert/strict';import{mount,until}from'./app-fixture.mjs';
+const prefix='Which bourbons under 100 proof have vanilla on the palate?',q=prefix.replace('?',' and pair with Filet and Brick Oven Roasted Chicken?'),jump='#pairingQuestionJump',back='#pairingQuestionReturn',detail='#tablePairingSeparateNonalcoholic';
+test('zero shared compound match has actual separate menu-listed choices in the exact numeric and primary stage scope',async()=>{
+ const u=await mount('?menu=listed&q='+encodeURIComponent(q));try{await until(()=>!u.$(jump).hidden);const origin=u.win.location.href;
+ assert.match(u.$(jump).textContent,/0 shared reviewed Bourbon pairings.*under 100 proof.*Palate.*vanilla.*separate menu-listed options available/is);u.click(jump);await until(()=>!u.$(detail).hidden);assert.match(u.$(detail+' summary').textContent,/Separate Bourbon options \(1 \+ 9\)/);u.click(detail+' summary');
+ assert.match(u.$('#tableSeparateScope').textContent,/under 100 proof.*Palate.*vanilla.*separate recorded strength and tasting references.*not necessarily the same reviewed sample/i);
+ const rows=[...u.win.document.querySelectorAll('#tableSeparateOptions li[data-separate-drink]')];assert.ok(rows.length>=6);for(const row of rows){const e=row.querySelector('.table-separate-strength'),m=e.textContent.match(/(\d+(?:\.\d+)?) proof/);assert.ok(m);assert.ok(Number(m[1])<100);assert.match(e.textContent,/Reference ABV/i);assert.match(row.querySelector('.card-search-context').textContent,/Palate.*vanilla/i);assert.ok(row.querySelector('details.pairing-primary-preview'));}
+ assert.equal(u.$('#searchInput').value,prefix);assert.equal(u.$('#tablePairingSelect').value,'roast-chicken');assert.equal(u.$('#drinkPriceLookupScope').hidden,true);u.click(back);await until(()=>u.win.location.href===origin);assert.equal(u.$('#searchInput').value,q);
+ }finally{u.close();}
+});
+test('shared exact aroma excerpt remains visible and secondary primary preview is optional; no separate promise for absent or blocked scope',async()=>{
+ const p='Which bourbons have vanilla in the aroma under 100 proof?',u=await mount('?menu=listed&q='+encodeURIComponent(p.replace('?',' and pair with Filet and Pear & Pecan Salad?')));try{await until(()=>!u.$(jump).hidden);u.click(jump);assert.match(u.$('#tablePairingResults .card-search-context').textContent,/Aroma.*vanilla/i);assert.equal(u.$('#tablePairingResults details.pairing-primary-preview').open,false);assert.equal(u.$(detail).hidden,true);}finally{u.close();}
+ for(const path of ['?menu=listed&family=Wine&q='+encodeURIComponent(q),'?menu=listed&q='+encodeURIComponent(q.replace('100 proof','1 proof'))]){const v=await mount(path);try{await until(()=>!v.$(jump).hidden);assert.doesNotMatch(v.$(jump).textContent,/separate menu-listed options available/i);}finally{v.close();}}
+});

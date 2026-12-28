@@ -2,6 +2,7 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · [Provenance and exact archive index](README.md)
 
+- [PR329](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/329) · [1389](RELEASE_NOTES_HISTORY_through-1389.md): exact strength and dish questions, same-scope separate choices, explicit numeric-only recovery; 2804/zone,616 paths.
 - [PR328](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/328) · [1382](RELEASE_NOTES_HISTORY_through-1382.md): precise numeric/stage tasting recovery, source-stage reader and practice, 61% shorter meal pairing action and adjacent visible Back; 2785/zone,610 paths.
 - [PR327](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/327) · [1372](RELEASE_NOTES_HISTORY_through-1372.md): meal price comparison to shared pairings, two exact menu phrases + amount, strength + primary note search; 2760/zone,604 paths.
 - [PR326](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/326) · [1367](RELEASE_NOTES_HISTORY_through-1367.md): exact meal prices and visible recovery controls; 2738/zone,598 paths.
