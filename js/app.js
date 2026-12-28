@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1483;
+const APP_REVISION = 1484;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -876,6 +876,7 @@ function renderShell() {
           <button type="button" id="foodProgramPairingRecovery" class="text-button dish-kids-jump" data-action="clear-food-program-partial" hidden disabled></button>
           <div id="foodProgramQueryStatus" class="search-scope-notice" hidden><span role="status"></span><button type="button" id="foodProgramQueryRetry" class="text-button dish-kids-jump" data-action="retry-food-program-query" hidden disabled>Retry food menu</button></div>
           <div id="orderingReferenceAlternative" class="search-scope-notice" role="note" hidden><span>Separate menu ordering reference, not a drink pairing.</span><button type="button" class="text-button dish-kids-jump" data-action="open-menu-ordering-reference"></button></div>
+          <button type="button" id="labelScopeShortcut" class="text-button service-label-check" data-action="label-scope-shortcut" hidden disabled>Identity checks only</button>
           <button type="button" class="text-button service-label-check" data-action="review-label-candidates-queue" hidden disabled>Review Label checks</button>
           <button type="button" class="text-button service-label-check" data-action="return-label-candidates" hidden disabled>Return to label candidates</button>
           <span id="labelChecklistCandidatesHome" hidden aria-hidden="true"></span>
@@ -1082,7 +1083,7 @@ function hidePendingSearchReferenceActions(){
   document.querySelector('#programReferenceOpen').disabled=true;
   document.querySelector('#programReferenceDay').disabled=true;
   const help=document.querySelector('#searchQuestionHelp');help.hidden=true;help.open=false;
-  for(const id of ['programFoodReferenceOpen','programFoodReferenceBack','relatedBeverageProgram','programSearchReturn','menuSectionQueryReturn','sectionProgramReferenceOpen','foodProgramQueryJump','drinkQuestionJump','tastingQuestionJump','tastingQuestionReturn','ingredientQuestionJump','ingredientQuestionReturn','pairingQuestionJump','pairingQuestionReturn','collectionPriceRecoveryReturn','strengthTastingRecoveryReturn','foodProgramQueryReturn','foodProgramNoteReturn','foodProgramPairingRecovery','venueDayQueryJump','drinkQuestionFilterRecovery','drinkQuestionMultiRecovery','drinkQuestionMultiReturn','nameChoiceReturn','styleQuestionJump','foodProgramQueryRetry','menuSectionQueryJump']){
+  for(const id of ['programFoodReferenceOpen','programFoodReferenceBack','relatedBeverageProgram','programSearchReturn','menuSectionQueryReturn','sectionProgramReferenceOpen','foodProgramQueryJump','drinkQuestionJump','tastingQuestionJump','tastingQuestionReturn','ingredientQuestionJump','ingredientQuestionReturn','pairingQuestionJump','pairingQuestionReturn','collectionPriceRecoveryReturn','strengthTastingRecoveryReturn','foodProgramQueryReturn','foodProgramNoteReturn','foodProgramPairingRecovery','venueDayQueryJump','drinkQuestionFilterRecovery','drinkQuestionMultiRecovery','drinkQuestionMultiReturn','nameChoiceReturn','styleQuestionJump','foodProgramQueryRetry','menuSectionQueryJump','labelScopeShortcut']){
     const button=document.querySelector('#'+id);button.hidden=true;button.disabled=true;
   }
   for(const kind of ['tasting','ingredient','pairing']){
@@ -2811,6 +2812,11 @@ function handleClick(event) {
       cancelSearch();
       history.back();
     }
+  } else if (action === 'label-scope-shortcut') {
+    const button=document.querySelector('#labelScopeShortcut'),target=labelScopeShortcutProspect();
+    if(!target||button!==actionTarget||button.hidden||button.disabled||button.closest('[hidden],[inert]')||button.dataset.scope!==target.scope||button.dataset.count!==String(target.count))return;
+    state.strengthScope=target.scope;elements.strengthScopeSelect.value=target.scope;state.visible=PAGE_STEP;syncUrl();renderLibrary();
+    (button.hidden||button.disabled?elements.resultCount:button).focus({preventScroll:true});
   } else if (action === 'review-label-candidates-queue') {
     if(actionTarget!==document.querySelector('[data-action="review-label-candidates-queue"]')||!usableLabelQueueAction(actionTarget)||!isLabelCheckScope(state.strengthScope))return;
     refreshFavoritesFromStorage();refreshGroupsFromStorage();
@@ -4132,6 +4138,7 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
     labelCheckActive?(state.strengthScope==='label-identity-needed'?'Exact identity or expression unresolved for these listed profiles; check the exact label or vintage. Not a verified bottle. ':'Listed profiles with unresolved bottle, vintage, strength or menu ABV evidence. A numeric reference may still need checking. ')+ 'Browsing does not save anything or confirm stock. Copy candidate checklist exports all current matching profiles without saving. Save individual profiles separately to your private Label checks list.':''
   ].filter(Boolean).join(' ');
   if (elements.strengthSortNote.textContent !== note) elements.strengthSortNote.textContent = note;
+  refreshLabelScopeShortcut(navigationCounts.strengths);
   if (!results.length) {
     const markup = emptyState(navigationCounts.recovery,navigationCounts.strengths,navigationCounts.tastingStages,navigationCounts.dishes,navigationCounts.menuSections);
     if (markup !== renderedEmptyMarkup) elements.catalogDeck.innerHTML = markup;
@@ -10219,7 +10226,23 @@ function labelQueueReviewAllowed(){
 function usableLabelQueueAction(button){
   return button?.isConnected&&!button.disabled&&!button.closest('[hidden],[inert]')&&!state.selectedId&&!studyRound&&!searchTimer&&!profileBackPending&&!closingProfile;
 }
+// Use the existing prospective strength counts; never widen unrelated
+// query/family/dish filters or silently save any candidate.
+let labelScopeCounts=new Map();
+function labelScopeShortcutProspect(){
+  if(!isLabelCheckScope(state.strengthScope)||state.selectedId||studyRound||searchTimer||searchComposing)return null;
+  const scope=state.strengthScope==='label-identity-needed'?'label-check-needed':'label-identity-needed',count=labelScopeCounts.get(scope)||0;
+  return count?{scope,count}:null;
+}
+function refreshLabelScopeShortcut(counts){
+  if(counts)labelScopeCounts=counts;
+  const button=document.querySelector('#labelScopeShortcut'),target=labelScopeShortcutProspect();
+  if(!target&&button===document.activeElement)elements.resultCount.focus({preventScroll:true});
+  button.hidden=!target;button.disabled=!target;button.dataset.scope=target?.scope||'';button.dataset.count=target?String(target.count):'';
+  if(target){const label=(target.scope==='label-identity-needed'?'Identity checks only':'All label checks')+' ('+target.count+')';if(button.textContent!==label)button.textContent=label;}
+}
 function refreshLabelCandidateActions(){
+  refreshLabelScopeShortcut();
   const jump=document.querySelector('[data-action="review-label-candidates-queue"]'),back=document.querySelector('[data-action="return-label-candidates"]');
   if(!jump||!back)return;
   const count=labelCheckQueueCount();
