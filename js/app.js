@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1255;
+const APP_REVISION = 1256;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -3338,8 +3338,10 @@ function sourceOnlyReferenceLabel(){
 }
 function renderStageHeader(filtered) {
   const scopeLabels = { all: 'Full collection', favorites: 'Saved collection', recent: 'Recently viewed' };
-  elements.stageKicker.textContent = state.category !== 'All' ? `${state.family === 'Spirit' ? 'Spirits' : state.family} collection` : scopeLabels[state.scope] || 'Collection';
-  elements.stageTitle.textContent = state.category !== 'All' ? state.category : state.family === 'All' ? 'The Bar' : state.family === 'Spirit' ? 'Spirits' : state.family === 'Cocktail' ? 'Cocktails' : state.family;
+  const kicker = state.category !== 'All' ? `${state.family === 'Spirit' ? 'Spirits' : state.family} collection` : scopeLabels[state.scope] || 'Collection';
+  const title = state.category !== 'All' ? state.category : state.family === 'All' ? 'The Bar' : state.family === 'Spirit' ? 'Spirits' : state.family === 'Cocktail' ? 'Cocktails' : state.family;
+  if(elements.stageKicker.textContent!==kicker)elements.stageKicker.textContent=kicker;
+  if(elements.stageTitle.textContent!==title)elements.stageTitle.textContent=title;
 
   const descriptors = [];
   if (state.category !== 'All') descriptors.push(state.category);
@@ -3356,9 +3358,10 @@ function renderStageHeader(filtered) {
   if(state.tastingOnly)descriptors.push(state.tastingStage?'Tasting · '+state.tastingStage:'Tasting notes');
   if (state.query) descriptors.push(`“${state.query}”`);
   const reference=filtered.length?'':sourceOnlyReferenceLabel();
-  elements.stageSummary.textContent = descriptors.length
+  const summary = descriptors.length
     ? `${reference||filtered.length+' matching profile'+(filtered.length===1?'':'s')} · ${descriptors.join(' · ')}`
     : `${filtered.length} profiles · Choose a category, explore a flavor, find your pour.`;
+  if(elements.stageSummary.textContent!==summary)elements.stageSummary.textContent=summary;
 }
 
 function renderScopeTabs() {
@@ -3795,8 +3798,11 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
   const regularPriceScan=renderRegularPriceScan(results,visible);
   const searchContext = JSON.stringify([state.trainingOnly,state.trainingField,state.ingredientsOnly,state.tastingOnly,state.tastingStage,normalizeText(state.query),(state.ingredientsOnly||state.trainingOnly&&state.trainingField==='ingredients'||state.tastingOnly)&&isQuotedWordQuery(state.query),state.flavor,exactStrength,exactPrice,state.menuSection,regularPriceScan,state.strengthScope==='label-check-needed',numericStrengthEvidenceActive()]);
   const reference=results.length?'':sourceOnlyReferenceLabel();
-  elements.resultCount.dataset.sourceOnlyReference=String(Boolean(reference));
-  elements.resultCount.textContent = reference||`${results.length} ${results.length === 1 ? 'profile' : 'profiles'}`;renderPartialFoodProgramRecovery(results.length);
+  const sourceFlag=String(Boolean(reference)),countText=reference||`${results.length} ${results.length === 1 ? 'profile' : 'profiles'}`;
+  // Stable display changes must not rewrite the polite live region.
+  if(elements.resultCount.dataset.sourceOnlyReference!==sourceFlag)elements.resultCount.dataset.sourceOnlyReference=sourceFlag;
+  if(elements.resultCount.textContent!==countText)elements.resultCount.textContent=countText;
+  renderPartialFoodProgramRecovery(results.length);
   renderProgramPriceScope("drinkProgramPriceScope",exactPrice?null:visible.map(entry=>getPublishedCocktailProgramRate(entry,state.menuSection)).find(Boolean),false);
   renderMenuScopeRecovery(navigationCounts,results.length);
   renderDailyDrinkReference();renderMenuSectionQueryJump();renderProgramReferenceChooser();

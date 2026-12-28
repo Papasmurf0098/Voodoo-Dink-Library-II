@@ -46,7 +46,7 @@ a17d8939de3f2f86baf4f19217e3a79a14e74395
 
 ## Verified 1249 (PR310)
 Main 97eea2cdeb8032f4784294613a44b2a550a26662; tree 01d5de2d379df6b79e45004d1ff065c4af64fcfe; 2,489/zone,508 paths. [Archive](NEXT_SESSION_HISTORY_through-1249.md) · [Manifest](audits/docs-archive-through-1249.json).
-Candidate 1250 stable breadcrumb; Candidate 1251 surviving filter chip focus; Candidate 1252 local dish recovery/More focus; Candidate 1253 archive; Candidate 1254 shared table recovery/More focus; Candidate 1255 comparison More focus. Next: focus continuity and stable renders, full CI and Pages.
+Candidate 1250 stable breadcrumb; Candidate 1251 surviving filter chip focus; Candidate 1252 local dish recovery/More focus; Candidate 1253 archive; Candidate 1254 shared table recovery/More focus; Candidate 1255 comparison More focus; Candidate 1256 stable live count/heading DOM. Next: focus continuity and stable renders, full CI and Pages.
 
 ## Verified 1240 (PR309)
 Main 84963e4a0a9a31098b6e6f5198969b575938c5e4; 2,475/zone,502 paths. [Archive](NEXT_SESSION_HISTORY_through-1240.md). Candidate 1249 archive.
