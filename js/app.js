@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1487;
+const APP_REVISION = 1488;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -4135,7 +4135,7 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
     menuNonalcoholicActive?MENU_NONALCOHOLIC_SCOPE_TEXT:'',
     conflictActive?'Recorded menu and product ABV disagree for these references. Figures are not verified venue strengths; check the served package or keg.':'',
     labelPriorityActive?'Label review order only: exact identity or formulation unresolved first, then menu/product strength conflicts, alternate market/version/sample references, other label checks, and remaining matches. Not a risk, quality, or stock ranking.':'',
-    labelCheckActive?(state.strengthScope==='label-identity-needed'?'Exact identity or expression unresolved for these listed profiles; check the exact label or vintage. Not a verified bottle. ':'Listed profiles with unresolved bottle, vintage, strength or menu ABV evidence. A numeric reference may still need checking. ')+ 'Browsing does not save anything or confirm stock. Copy candidate checklist exports all current matching profiles without saving. Save individual profiles separately to your private Label checks list.':''
+    labelCheckActive?(state.strengthScope==='label-identity-needed'?'Exact identity or expression unresolved for these listed profiles; check the exact label or vintage. Not a verified bottle. ':'Listed profiles with unresolved bottle, vintage, strength or menu ABV evidence. A numeric reference may still need checking. ')+ 'Browsing does not save anything or confirm stock. Identity checks only (when shown) narrows to exact identity or expression gaps; All label checks restores the prior scope. Copy candidate checklist exports all current matching profiles without saving. Save individual profiles separately to your private Label checks list.':''
   ].filter(Boolean).join(' ');
   if (elements.strengthSortNote.textContent !== note) elements.strengthSortNote.textContent = note;
   refreshLabelScopeShortcut(navigationCounts.strengths);

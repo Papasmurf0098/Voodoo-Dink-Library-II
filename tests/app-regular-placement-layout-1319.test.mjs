@@ -20,6 +20,6 @@ test('fixed public layout scenario reaches the opt-in Brunch comparison without 
  try{
   u.click('#regularPriceScanToggle');u.click('#drinkRegularPriceComparison summary');
   assert.equal(u.$('#drinkRegularPriceComparison').open,true);assert.equal(u.$('#drinkRegularPriceComparisonGroups').children.length,3);
-  const fixture=readFileSync(new URL('browser/layout.html',import.meta.url),'utf8');assert.match(fixture,/value="regular-placement-brunch"/);assert.match(fixture,/layout-probe\.mjs\?v=73/);
+  const fixture=readFileSync(new URL('browser/layout.html',import.meta.url),'utf8');assert.match(fixture,/value="regular-placement-brunch"/);assert.match(fixture,/layout-probe\.mjs\?v=74/);
  }finally{u.close();}
 });
