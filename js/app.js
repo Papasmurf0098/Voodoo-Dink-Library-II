@@ -35,7 +35,7 @@ import {
   deriveFacets,
   buildIngredientReferences,
   findSupplementalProductMatches,
-  filterCatalog,
+  filterCatalog, countTastingStageOptions,
   getCategories,
   getRelated,
   relatedReasons,
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1412;
+const APP_REVISION = 1413;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -6556,20 +6556,27 @@ function tableStrengthStageProspects(currentCount=null){
   const parsed=activeExactStrengthQuery();
   if(parsed?.valid&&parsed.stage)return TASTING_STAGES.flatMap(stage=>{const row=tableStrengthQueryProspect(changeStrengthTastingStageQuery(parsed,stage),currentCount);return row?[{...row,stage}]:[];});
   if(!state.tastingOnly)return [];
-  // One explicitly chosen alternate stage in the same primary or
-  // independent corpus, with the exact quoted words and both dishes kept.
-  return tableWordStageChoices(state.query,state.tastingStage).filter(stage=>stage!==state.tastingStage).flatMap(stage=>{
-    const row=tableStrengthQueryProspect(state.query,currentCount,stage);return row?[{...row,stage,wordStage:true}]:[];
-  });
+  const choices=tableWordStageChoices(state.query,state.tastingStage),primary=state.dish,second=tablePairing?.second;
+  if(!choices.length||searchTimer||searchComposing||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||
+     !primary||!second||primary===second||tablePairing?.primary!==primary||!tablePairing.open||
+     ![primary,second].every(id=>state.food.some(d=>d.id===id&&d.status==='listed')))return [];
+  // Match the reviewed pair once, then obtain every stage count from the
+  // same filter traversal instead of rescanning the entire catalog per stage.
+  const shared=state.entries.filter(entry=>hasExactTablePairing(entry,primary,second));
+  const group=state.scope==='favorites'?activeSavedGroup():null,members=group?new Set(group.ids):null;
+  const {currentCount:matched,stages}=countTastingStageOptions(shared,state,{members});
+  if(matched)return [];
+  const route=routeUrl(location.pathname,state);
+  return choices.filter(stage=>stage!==state.tastingStage).flatMap(stage=>{const count=stages.get(stage)||0;return count?[{primary,second,count,query:state.query,route,stage,wordStage:true}]:[];});
 }
-function tableStrengthQueryProspect(query,currentCount=null,stageOverride=''){
+function tableStrengthQueryProspect(query,currentCount=null){
   const primary=state.dish,second=tablePairing?.second;
   if(!query||searchTimer||searchComposing||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||
      !primary||!second||primary===second||tablePairing?.primary!==primary||!tablePairing.open||
      ![primary,second].every(id=>state.food.some(d=>d.id===id&&d.status==='listed')))return null;
   if(currentCount===null?getFiltered().some(entry=>hasExactTablePairing(entry,primary,second)):currentCount!==0)return null;
   const group=state.scope==='favorites'?activeSavedGroup():null,members=group?new Set(group.ids):null;
-  const count=filterCatalog(state.entries,{...state,query,...(stageOverride?{tastingStage:stageOverride}:{})},{members}).filter(entry=>hasExactTablePairing(entry,primary,second)).length;
+  const count=filterCatalog(state.entries,{...state,query},{members}).filter(entry=>hasExactTablePairing(entry,primary,second)).length;
   return count?{primary,second,count,query,route:routeUrl(location.pathname,state)}:null;
 }
 function strengthTastingRecoveryProspect(){
@@ -6577,12 +6584,15 @@ function strengthTastingRecoveryProspect(){
   const query=unlimitedStrengthTastingQuery(activeExactStrengthQuery()),count=strengthTastingQueryCount(query);
   return count?{query,count}:null;
 }
-function wordTastingStageProspects(){
+function wordTastingStageProspects(prospectiveCounts=null){
   if(!state.tastingOnly||hasPrivateSecondDish()||searchTimer||searchComposing||studyRound||state.selectedId||state.pendingDish)return [];
+  const choices=tableWordStageChoices(state.query,state.tastingStage);if(!choices.length)return [];
   const group=state.scope==='favorites'?activeSavedGroup():null,members=group?new Set(group.ids):null;
-  return tableWordStageChoices(state.query,state.tastingStage).filter(stage=>stage!==state.tastingStage).flatMap(stage=>{
-    const count=filterCatalog(state.entries,{...state,tastingStage:stage},{members}).length;
-    return count?[{stage,count,query:state.query,wordStage:true}]:[];
+  // Rendering already has all prospective stage counts. An actual click
+  // revalidates from one fresh count pass, not a stale rendered number.
+  const stages=prospectiveCounts||countTastingStageOptions(state.entries,state,{members}).stages;
+  return choices.filter(stage=>stage!==state.tastingStage).flatMap(stage=>{
+    const count=stages.get(stage)||0;return count?[{stage,count,query:state.query,wordStage:true}]:[];
   });
 }
 function strengthTastingStageProspects(){
@@ -12268,7 +12278,7 @@ function emptyState(counts,strengthCounts=new Map(),tastingCounts=new Map(),dish
   const withoutPriceCount=priceClearPatch&&!isEmptyCollection&&!state.pendingDish
     ? filterCatalog(state.entries,{...state,...priceClearPatch},{members:group?new Set(group.ids):null}).length:0;
   const priceScope=priceRecoveryScopeLabel(priceQuery),priceClearLabel=priceScope?'Clear price · keep '+priceScope:'Clear price search only';
-  const wordStageAlternatives=!isEmptyCollection?wordTastingStageProspects():[];
+  const wordStageAlternatives=!isEmptyCollection?wordTastingStageProspects(tastingCounts):[];
   if(wordStageAlternatives.length)copy=['No exact tasting words in this stage','The other stages below keep the exact words and drink filters in the same source corpus. Missing evidence is not a claim of absence.'];
   const strengthTasting=activeExactStrengthQuery(),strengthRecovery=!isEmptyCollection&&strengthTasting?.stage?strengthTastingRecoveryProspect():null,stageAlternatives=!isEmptyCollection&&strengthTasting?.stage?strengthTastingStageProspects():[],dishStrengthRecovery=!isEmptyCollection&&strengthTasting?.valid&&!strengthTasting.stage?singleDishStrengthRecoveryProspect():null;
   if(strengthTasting?.stage&&!isEmptyCollection){

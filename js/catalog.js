@@ -2083,6 +2083,15 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
   });
 }
 
+// Predict exact alternate stages in one traversal of the applicable
+// candidate set. The same filter engine guards all other active filters
+// and membership; the caller may pre-restrict to an exact reviewed pair.
+export function countTastingStageOptions(entries,state,{members=null,scan=filterCatalog}={}){
+  const navigationCounts={families:new Map(),categories:new Map(),tastingStages:new Map()};
+  const currentCount=scan(entries,state,{members,navigationCounts}).length;
+  return {currentCount,stages:navigationCounts.tastingStages};
+}
+
 // Display original lines unchanged, including alternatives and source qualifiers.
 export function ingredientMatchLines(entry,query) {
   const terms=tokenize(query);
