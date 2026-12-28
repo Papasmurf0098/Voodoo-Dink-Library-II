@@ -4,7 +4,7 @@
 
 ## Current release
 
-Verified revision 1399: [PR330](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/330), 2,838 tests/zone, 622 exact public paths. Chrome320×568/200% compound queries and named source reader; physical device unverified. Prior [PR329](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/329), [PR328](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/328).
+Verified revision 1408: [PR331](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/331), 2,863 tests/zone, 628 exact public paths. Chrome 320×568/200% exact tasting pairings and source reader; physical device unverified.
 
 ## Quick guide
 
@@ -121,7 +121,6 @@ Archive only after verified CI/Pages: `python scripts/archive-verified-docs.py S
 - 1240: [G](README_HISTORY_through-1240.md) [H](NEXT_SESSION_HISTORY_through-1240.md) [B](BACKLOG_HISTORY_through-1240.md) [M](METRICS_HISTORY_through-1240.md) [N](RELEASE_NOTES_HISTORY_through-1240.md).
 - 1249: [G](README_HISTORY_through-1249.md) [H](NEXT_SESSION_HISTORY_through-1249.md) [B](BACKLOG_HISTORY_through-1249.md) [M](METRICS_HISTORY_through-1249.md) [N](RELEASE_NOTES_HISTORY_through-1249.md).
 - 1254: [G](README_HISTORY_through-1254.md) [H](NEXT_SESSION_HISTORY_through-1254.md) [B](BACKLOG_HISTORY_through-1254.md) [M](METRICS_HISTORY_through-1254.md) [N](RELEASE_NOTES_HISTORY_through-1254.md) [X](audits/docs-archive-through-1254.json).
-
 - 1260: [G](README_HISTORY_through-1260.md) [H](NEXT_SESSION_HISTORY_through-1260.md) [B](BACKLOG_HISTORY_through-1260.md) [M](METRICS_HISTORY_through-1260.md) [N](RELEASE_NOTES_HISTORY_through-1260.md) [X](audits/docs-archive-through-1260.json).
 - 1267: [G](README_HISTORY_through-1267.md) [H](NEXT_SESSION_HISTORY_through-1267.md) [B](BACKLOG_HISTORY_through-1267.md) [M](METRICS_HISTORY_through-1267.md) [N](RELEASE_NOTES_HISTORY_through-1267.md) [X](audits/docs-archive-through-1267.json).
 - 1273: [G](README_HISTORY_through-1273.md) [H](NEXT_SESSION_HISTORY_through-1273.md) [B](BACKLOG_HISTORY_through-1273.md) [M](METRICS_HISTORY_through-1273.md) [N](RELEASE_NOTES_HISTORY_through-1273.md) [X](audits/docs-archive-through-1273.json).
@@ -138,7 +137,6 @@ Archive only after verified CI/Pages: `python scripts/archive-verified-docs.py S
 - 1367: [G](README_HISTORY_through-1367.md) [H](NEXT_SESSION_HISTORY_through-1367.md) [B](BACKLOG_HISTORY_through-1367.md) [M](METRICS_HISTORY_through-1367.md) [N](RELEASE_NOTES_HISTORY_through-1367.md) [X](audits/docs-archive-through-1367.json).
 - 1372: [G](README_HISTORY_through-1372.md) [H](NEXT_SESSION_HISTORY_through-1372.md) [B](BACKLOG_HISTORY_through-1372.md) [M](METRICS_HISTORY_through-1372.md) [N](RELEASE_NOTES_HISTORY_through-1372.md) [X](audits/docs-archive-through-1372.json).
 - 1382: [G](README_HISTORY_through-1382.md) [H](NEXT_SESSION_HISTORY_through-1382.md) [B](BACKLOG_HISTORY_through-1382.md) [M](METRICS_HISTORY_through-1382.md) [N](RELEASE_NOTES_HISTORY_through-1382.md) [X](audits/docs-archive-through-1382.json).
-
 - 1389: [G](README_HISTORY_through-1389.md) [H](NEXT_SESSION_HISTORY_through-1389.md) [B](BACKLOG_HISTORY_through-1389.md) [M](METRICS_HISTORY_through-1389.md) [N](RELEASE_NOTES_HISTORY_through-1389.md) [X](audits/docs-archive-through-1389.json).
-
 - 1399: [G](README_HISTORY_through-1399.md) [H](NEXT_SESSION_HISTORY_through-1399.md) [B](BACKLOG_HISTORY_through-1399.md) [M](METRICS_HISTORY_through-1399.md) [N](RELEASE_NOTES_HISTORY_through-1399.md) [X](audits/docs-archive-through-1399.json).
+- 1408: [G](README_HISTORY_through-1408.md) [H](NEXT_SESSION_HISTORY_through-1408.md) [B](BACKLOG_HISTORY_through-1408.md) [M](METRICS_HISTORY_through-1408.md) [N](RELEASE_NOTES_HISTORY_through-1408.md) [X](audits/docs-archive-through-1408.json).

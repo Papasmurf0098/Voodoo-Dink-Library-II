@@ -2,15 +2,16 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · [Provenance and exact archive index](README.md)
 
-- [PR330](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/330) · [1399](RELEASE_NOTES_HISTORY_through-1399.md): compound and natural pairing queries, exact named primary/independent tasting, explicit shared recovery; 2838/zone,622 paths.
-- [PR329](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/329) · [1389](RELEASE_NOTES_HISTORY_through-1389.md): reference strength pairings; 2804/zone,616 paths.
-- [PR328](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/328) · [1382](RELEASE_NOTES_HISTORY_through-1382.md): numeric/stage tasting recovery; 2785/zone,610 paths.
-- [PR327](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/327) · [1372](RELEASE_NOTES_HISTORY_through-1372.md): meal/strength queries; 2760/zone,604 paths.
-- [PR326](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/326) · [1367](RELEASE_NOTES_HISTORY_through-1367.md): meal price recovery; 2738/zone,598 paths.
+- [PR331](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/331) · [1408](RELEASE_NOTES_HISTORY_through-1408.md): exact tasting words + reviewed dish scope, separate options, source-specific direct reader, restored count adjacency; 2863/zone,628 paths.
+- [PR330](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/330) · [1399](RELEASE_NOTES_HISTORY_through-1399.md): 2838/zone,622 paths.
+- [PR329](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/329) · [1389](RELEASE_NOTES_HISTORY_through-1389.md): 2804/zone,616 paths.
+- [PR328](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/328) · [1382](RELEASE_NOTES_HISTORY_through-1382.md): 2785/zone,610 paths.
+- [PR327](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/327) · [1372](RELEASE_NOTES_HISTORY_through-1372.md): 2760/zone,604 paths.
+- [PR326](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/326) · [1367](RELEASE_NOTES_HISTORY_through-1367.md): 2738/zone,598 paths.
 
 ## Earlier exact verified release notes
 
-Each archive preserves the original notes, PR links and measurements. See the verified provenance index in [README](README.md).
+Exact history and [provenance](README.md).
 
 [499](RELEASE_NOTES_HISTORY_through-499.md) · [635](RELEASE_NOTES_HISTORY_through-635.md) · [710](RELEASE_NOTES_HISTORY_through-710.md) · [813](RELEASE_NOTES_HISTORY_through-813.md) · [899](RELEASE_NOTES_HISTORY_through-899.md).
 [916](RELEASE_NOTES_HISTORY_through-916.md) · [929](RELEASE_NOTES_HISTORY_through-929.md) · [939](RELEASE_NOTES_HISTORY_through-939.md) · [947](RELEASE_NOTES_HISTORY_through-947.md) · [954](RELEASE_NOTES_HISTORY_through-954.md).
