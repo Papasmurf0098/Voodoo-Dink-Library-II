@@ -69,6 +69,7 @@ export const SCENARIOS=Object.freeze({
   'named-nonalcoholic-budget-separate':'../../?q=Which+non-alcoholic+drinks+under+%248+pair+with+Shakey%27s+Gator+Tail+and+BBQ+Shrimp%3F',
   'regular-placement-brunch':'../../?family=Cocktail&menuSection=brunch',
   'alternate-proof-two':'../../?q=Which+has+higher+proof+Don+Julio+70+Cristalino+or+Don+Julio+1942%3F',
+  'regular-extrema-brunch':'../../?q=What+are+the+cheapest+brunch+cocktails%3F',
 });
 // Test-only root text scaling. It is not iOS Dynamic Type, page zoom, or
 // a guarantee that px-based app text responds to this simulation.
