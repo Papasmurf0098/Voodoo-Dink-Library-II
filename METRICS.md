@@ -5,14 +5,10 @@ Immutable archive manifests are indexed in [README](README.md).
 
 | Metric | Verified result / measurement type |
 |---|---|
-| Verified 939–965 | 1,676→1,745 tests/zone;189→213 paths. |
 | Catalog | 359 distinct/360 stored; all265 spirits reviewed. |
 | Food | 67 listed / 70 stored; 838 editorial pairing suggestions; 65/67 with reviewed nonalcoholic suggestions. |
 | Original training | 25 sheets, 237 exact lines. |
 | Supplemental samples | 301; exact archive. |
-| 1076–1107 | 2031→2110/zone;350→386 paths. |
-| 1112–1127 | 2137→2189/zone;393→405 paths. |
-| 1133–1146 | 2212→2258/zone;411→424 paths. |
 | Physical device | iPhone/VoiceOver/offline unverified. |
 
 981–1005: [1018](METRICS_HISTORY_through-1018.md). Earlier: [992](METRICS_HISTORY_through-992.md). [976](METRICS_HISTORY_through-976.md).
@@ -66,16 +62,15 @@ History: [499](METRICS_HISTORY_through-499.md) · [635](METRICS_HISTORY_through-
 [1240](METRICS_HISTORY_through-1240.md).
 [1249](METRICS_HISTORY_through-1249.md).
 
-1256–57 synthetic: mutations8→0, scans2→1.
 [1254](METRICS_HISTORY_through-1254.md).
-1260:2510/zone,520 paths. [1260](METRICS_HISTORY_through-1260.md).
-1267:2524/zone,520 paths. [1267](METRICS_HISTORY_through-1267.md).
-1273:2537/zone,526 paths. [1273](METRICS_HISTORY_through-1273.md).
+[1260](METRICS_HISTORY_through-1260.md).
+[1267](METRICS_HISTORY_through-1267.md).
+[1273](METRICS_HISTORY_through-1273.md).
 
-1285/1288 simulated NA notice911→546px (40%).
-1288:43→1 parse; latency unmeasured.
-1282:2555/zone,532 paths. [1282](METRICS_HISTORY_through-1282.md).
-1288: 2565/zone,538 paths. [1288](METRICS_HISTORY_through-1288.md).
-1294:2577/zone,544 paths; Chrome320×568/root32 orgeat0→2→0 exact focus, return97px/scope161px fully visible/center hit, no overflow/short targets measured. Beer0→13→study→0 focused. [1294](METRICS_HISTORY_through-1294.md).
-1303:2597/zone,550 paths; restore above viewport after clear (−1615px), Candidate1309 addresses. [1303](METRICS_HISTORY_through-1303.md).
-1308:2610/zone,556 paths; Chrome320×568/root32 compound question 0→2→0, exact query and focus restored; no overflow/effective short targets. [1308](METRICS_HISTORY_through-1308.md).
+[1282](METRICS_HISTORY_through-1282.md).
+[1288](METRICS_HISTORY_through-1288.md).
+[1294](METRICS_HISTORY_through-1294.md).
+[1303](METRICS_HISTORY_through-1303.md).
+[1308](METRICS_HISTORY_through-1308.md).
+1314: [1314](METRICS_HISTORY_through-1314.md).
+1325: 2641/zone,568 paths; Chrome320×568/200% 3 Brunch groups; 512px scan→summary gap, no overflow/short targets; exact return focused; gap addressed in candidate1333, remeasure. [1325](METRICS_HISTORY_through-1325.md).
