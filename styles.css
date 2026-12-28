@@ -1391,3 +1391,6 @@ body { background-color: var(--obsidian); }
 .search-question-subtopic { margin-block: .875rem; min-width: 0; max-width: 100%; }
 .search-question-subtopic h4 { font-size: .875rem; color: var(--green); margin: 0 0 6px; overflow-wrap: anywhere; scroll-margin-top: 16px; }
 .search-question-subtopic-nav { border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+
+.named-meal-practice-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 6px; min-width: 0; }
+.named-meal-practice-actions button { min-height: 44px; max-width: 100%; overflow-wrap: anywhere; }
