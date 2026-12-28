@@ -4,10 +4,10 @@ Immutable archive manifests are indexed in [README](README.md).
 
 | Priority | Work | Acceptance / guard |
 |---|---|---|
-| 1 | Direct-answer layout | Preserve source focus and exact blocks; price jump/Brunch detour and external-update focus fixed; review spoken service questions. |
-| 1 | Practical restaurant-service friction | Fewer service taps; no stock/allergen inference; scoped prices/compact layout verified. |
+| 1 | Direct-answer layout | Preserve source focus and exact blocks; review service questions. |
+| 1 | Practical restaurant-service friction | Fewer taps; no stock/allergen inference; scoped prices. |
 | 1 | Alternate-market strength variance | 15 alternate references; 22 conditional matches. Preserve venue/field scope. |
-| 2 | Evidence breadth | 301 supplemental references. Only distinct exact samples. Private barrels/flights/variants need source/label. Proverb independent dated reference withheld Dec27. |
+| 2 | Evidence breadth | 301 supplemental references. Exact samples; private barrel/flight/variant needs source or label. Proverb withheld Dec27. |
 | 3 | Food/menu coverage | 67 listed dishes, 838 reviewed suggestions, 65/67 with reviewed nonalcoholic suggestions. Braised Green Beans and Rockefeller are unresolved until preparation evidence supports useful recommendations. Do not fabricate allergens or stock. |
 | 4 | Reliability and accessibility | Keep local saved/backup, IDs, practice, source guards, food/cache, 44px targets and PDF pack verification; physical device unverified. |
 | 5 | Maintainability | Keep immutable history, exact tests and deployed bytes. No feature-count churn. |
