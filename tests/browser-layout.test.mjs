@@ -5,7 +5,7 @@ import {classifyLayoutBox,VIEWPORTS,SCENARIOS} from './browser/layout-probe.mjs'
 
 test('narrow QA fixture exposes only fixed public-library routes and supported viewport sizes',()=>{
   assert.deepEqual(VIEWPORTS,[320,390,768]);
-  assert.deepEqual(Object.keys(SCENARIOS),['library','cocktails','profile','long-profile','dish','comparison','palate-dish','special-oysters','availability-roster','availability-profile','availability-comparison','historical-availability','named-study','study-proof-source','study-price-source','study-tasting-source','study-original-source','study-pairing-source','choice-availability','choice-proof','choice-tasting','choice-original','choice-component','choice-comparison-proof','choice-comparison-independent','choice-comparison-original','choice-pairing-single','choice-pairing-compare','choice-price-ambiguous','choice-mixed-price','choice-mixed-wording','choice-food-detail','choice-two-proof','choice-two-tasting','choice-pairing-dish','choice-budget-dish','choice-two-wording','choice-identity-mixed','choice-two-pairing','choice-dish-drink','choice-two-dishes','choice-budget-two-dishes','choice-price-difference','choice-proof-difference','choice-general-one','choice-general-two','manual-strength-difference','manual-price-difference','table-separate-wine','table-separate-budget','table-separate-large','table-separate-scan-beer','table-separate-scan-brunch','named-brunch-price','brunch-price-profile']);
+  assert.deepEqual(Object.keys(SCENARIOS),['library','cocktails','profile','long-profile','dish','comparison','palate-dish','special-oysters','availability-roster','availability-profile','availability-comparison','historical-availability','named-study','study-proof-source','study-price-source','study-tasting-source','study-original-source','study-pairing-source','choice-availability','choice-proof','choice-tasting','choice-original','choice-component','choice-comparison-proof','choice-comparison-independent','choice-comparison-original','choice-pairing-single','choice-pairing-compare','choice-price-ambiguous','choice-mixed-price','choice-mixed-wording','choice-food-detail','choice-two-proof','choice-two-tasting','choice-pairing-dish','choice-budget-dish','choice-two-wording','choice-identity-mixed','choice-two-pairing','choice-dish-drink','choice-two-dishes','choice-budget-two-dishes','choice-price-difference','choice-proof-difference','choice-general-one','choice-general-two','manual-strength-difference','manual-price-difference','table-separate-wine','table-separate-budget','table-separate-large','table-separate-scan-beer','table-separate-scan-brunch','named-brunch-price','brunch-price-profile','named-nonalcoholic-pairing']);
   assert.ok(Object.values(SCENARIOS).every(route=>route.startsWith('../../')&&!route.includes('http')));
   const entries=JSON.parse(readFileSync(new URL('../data/drinks.json',import.meta.url),'utf8')).entries;
   const food=JSON.parse(readFileSync(new URL('../data/food.json',import.meta.url),'utf8'));
@@ -80,7 +80,7 @@ test('responsive fixture offers short and tall viewports and reports remaining r
   const html=readFileSync(new URL('./browser/layout.html',import.meta.url),'utf8');
   assert.match(html,/id="viewportHeight"/);
   assert.match(html,/frame\.style\.height=value\+'px'/);
-  assert.match(html,/layout-probe\.mjs\?v=40/);
+  assert.match(html,/layout-probe\.mjs\?v=41/);
   const probe=readFileSync(new URL('./browser/layout-probe.mjs',import.meta.url),'utf8');
   assert.match(probe,/viewportHeight:\s*win\.innerHeight/);
   assert.match(probe,/readerHeight/);
