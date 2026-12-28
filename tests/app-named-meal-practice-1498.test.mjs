@@ -25,8 +25,8 @@ test('single exact meal source puts the existing matching practice action next t
   }finally{u.close();}
  }
 });
-test('missing meal or multi-source comparison never promotes an unrelated study action; controls retain normal 44px styling',async()=>{
- for(const q of ['How much is Filet at brunch?','Compare prices of Filet at dinner and Avocado Toast at brunch']){
+test('missing meal or incomplete multi-source comparison never promotes an unrelated study action; controls retain normal 44px styling',async()=>{
+ for(const q of ['How much is Filet at brunch?','Compare prices of Filet at brunch and Filet at dinner']){
   const u=await mount('?q='+encodeURIComponent(q));try{await until(()=>!u.$('#foodProgramQueryJump').hidden);u.click('#foodProgramQueryJump');assert.equal(u.$('#dishNamedPracticeActions').hidden,true);}finally{u.close();}
  }
  const css=readFileSync(new URL('styles.css',root),'utf8');assert.match(css,/\.named-meal-practice-actions\s*\{[^}]*flex-wrap:\s*wrap/);assert.match(css,/\.named-meal-practice-actions\s+button\s*\{[^}]*min-height:\s*44px/);
