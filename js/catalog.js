@@ -1532,11 +1532,15 @@ export function parseRegularDrinkPriceQuery(query){
   // A single exact affirmative primary phrase may be combined with the
   // existing published ordinary menu price grammar. Preserve the exact
   // stage; do not reinterpret it as ingredients, name text or sensory rank.
-  const taste=raw.length<=160?/^(?:what|which)\s+(.+?)\s+(?:has|have|with)\s+([a-z0-9]+(?: [a-z0-9]+)*)\s+(?:on|in) the (palate|aroma|body|finish)$/i.exec(raw):null;
-  if(taste){
-    const amount=parseRegularDrinkPriceQuery('Which '+taste[1]),groups=positiveReferenceGroups(normalizeText(taste[2]));
+  const taste=raw.length<=160?/^(?:what|which|show(?: me)?)\s+(.+?)\s+(?:has|have|with)\s+([a-z0-9]+(?: [a-z0-9]+)*)\s+(?:on|in) the (palate|aroma|body|finish)$/i.exec(raw):null;
+  // In a spoken service question the amount may follow the exact stage.
+  // Reuse the same amount and subject grammar; no adjectives or fuzzy words.
+  const trailingTaste=!taste&&raw.length<=160?/^(?:what|which|show(?: me)?)\s+(.+?)\s+(?:has|have|with)\s+([a-z0-9]+(?: [a-z0-9]+)*)\s+(?:on|in) the (palate|aroma|body|finish)\s+((?:(?:under|less than|below|at most|up to|no more than|between)\s+)?\$[0-9].*)$/i.exec(raw):null;
+  if(taste||trailingTaste){
+    const match=taste||trailingTaste,subjectAmount=taste?match[1]:match[1]+' '+match[4];
+    const amount=parseRegularDrinkPriceQuery('Which '+subjectAmount),groups=positiveReferenceGroups(normalizeText(match[2]));
     if(!amount||amount.kind==='overview'||amount.ingredientWords||amount.tastingStage||groups?.sets.length!==1)return null;
-    const tastingStage=TASTING_STAGES.find(stage=>stage.toLowerCase()===taste[3].toLowerCase());
+    const tastingStage=TASTING_STAGES.find(stage=>stage.toLowerCase()===match[3].toLowerCase());
     return {...amount,tastingStage,tastingPhrase:groups.words};
   }
   // "List" asks about recorded wording, never a recipe or absence claim.
@@ -1563,7 +1567,10 @@ export function parseRegularDrinkPriceQuery(query){
 export function changePriceTastingStageQuery(query,stage){
   const parsed=parseRegularDrinkPriceQuery(query);
   if(!parsed?.tastingStage||parsed.valid===false||!TASTING_STAGES.includes(stage)||stage===parsed.tastingStage)return '';
-  const target=String(query).trim().replace(/(?:on|in) the (?:palate|aroma|body|finish)\??$/i,(stage==='Palate'?'on':'in')+' the '+stage.toLowerCase()+'?');
+  const raw=String(query).trim().replace(/\?$/,'').trim(),wording=(stage==='Palate'?'on':'in')+' the '+stage.toLowerCase();
+  const terminal=/(?:on|in) the (?:palate|aroma|body|finish)$/i;
+  const priceAfter=/(?:on|in) the (?:palate|aroma|body|finish)(?=\s+(?:(?:under|less than|below|at most|up to|no more than|between)\s+)?\$)/i;
+  const target=raw.replace(terminal.test(raw)?terminal:priceAfter,wording)+'?';
   const next=parseRegularDrinkPriceQuery(target);
   return next?.tastingStage===stage&&JSON.stringify({...parsed,tastingStage:stage})===JSON.stringify(next)?target:'';
 }

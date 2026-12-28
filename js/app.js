@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1534;
+const APP_REVISION = 1535;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -10919,7 +10919,7 @@ function compoundStrengthTastingPairingIntent(raw){
 // The complete compound query is retained; no ingredient or strength inference.
 function compoundPriceTastingPairingIntent(raw){
   if(raw.length>240)return null;
-  const match=/^((?:which|what)\s+.+?)\s+and\s+(?:pairs?|go|goes)\s+with\s+(.+)$/i.exec(raw);
+  const match=/^((?:which|what|show(?: me)?)\s+.+?)\s+and\s+(?:pairs?|go|goes)\s+with\s+(.+)$/i.exec(raw);
   if(!match)return null;
   const budget=match[1].trim()+'?',parsed=parseRegularDrinkPriceQuery(budget);
   if(!parsed?.tastingStage||parsed.valid===false)return null;
