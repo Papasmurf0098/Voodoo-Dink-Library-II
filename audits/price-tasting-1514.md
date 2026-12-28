@@ -63,3 +63,6 @@ Live1529 at simulated320×568/200% placed the matched source link at top2373px b
 
 ### 1537 — reciprocal return to the exact candidate list
 The focused exact candidate answer now has one Back to candidate matches action, returning to the existing result status while retaining the chosen comparison, exact lookup text and all scopes. The current source match is revalidated by the shared evidence resolver; stale detached or ordinary-name results cannot use it. Same-tab reload restores status focus without dropping answer. Red3, green21 comparison/focus/restore tests in each timezone; no new independent menu or data changes.
+
+### 1538 — retain visible scope through both dish choices and explain the natural query
+The existing two-partial-dish chooser now displays the same exact regular budget+tasting question in both name steps, associated with each button via its existing accessible description. Help explains stage-first wording and explicit partial dish resolution without adding example buttons or changing any of the 74 prior example IDs/text. Red2, green18 exact guide/choice/grammar regressions per zone. No new navigation or source claims.
