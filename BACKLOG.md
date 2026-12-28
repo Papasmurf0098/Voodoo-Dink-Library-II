@@ -83,3 +83,4 @@ History: [499](BACKLOG_HISTORY_through-499.md) · [635](BACKLOG_HISTORY_through-
 [1357](BACKLOG_HISTORY_through-1357.md).
 [1367](BACKLOG_HISTORY_through-1367.md).
 [1372](BACKLOG_HISTORY_through-1372.md).
+[1382](BACKLOG_HISTORY_through-1382.md).
