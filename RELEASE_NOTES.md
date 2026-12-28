@@ -2,7 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · [Provenance and exact archive index](README.md)
 
-- [PR331](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/331) · [1408](RELEASE_NOTES_HISTORY_through-1408.md): exact tasting words + reviewed dish scope, separate options, source-specific direct reader, restored count adjacency; 2863/zone,628 paths.
+- [PR332](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/332) · [1419](RELEASE_NOTES_HISTORY_through-1419.md): exact stage/word-group recovery; 2890/zone,634 paths.
+- [PR331](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/331) · [1408](RELEASE_NOTES_HISTORY_through-1408.md): 2863/zone,628 paths.
 - [PR330](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/330) · [1399](RELEASE_NOTES_HISTORY_through-1399.md): 2838/zone,622 paths.
 - [PR329](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/329) · [1389](RELEASE_NOTES_HISTORY_through-1389.md): 2804/zone,616 paths.
 - [PR328](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/328) · [1382](RELEASE_NOTES_HISTORY_through-1382.md): 2785/zone,610 paths.
