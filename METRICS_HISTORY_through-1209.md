@@ -1,0 +1,97 @@
+# Voodoo Drink Library · verified scorecard
+
+Immutable archive manifests are indexed in [README](README.md).
+
+[916 snapshot](METRICS_HISTORY_through-916.md).
+
+| Metric | Verified result / measurement type |
+|---|---|
+| Verified 939–965 | 1,676→1,745 tests/zone;189→213 paths. |
+| Catalog | 359 distinct/360 stored; all265 spirits reviewed. |
+| Food | 67 listed / 70 stored; 838 editorial pairing suggestions; 65/67 with reviewed nonalcoholic suggestions. |
+| Original training | 25 sheets, 237 exact lines. |
+| Current supplemental samples | 301; exact archive. |
+| Verified 1076–1107 | 2,031→2,110 tests/zone; 350→386 exact paths. Exact archives. |
+| Verified 1112–1127 | 2,137→2,189 tests/zone; 393→405 paths. QA archived. |
+| Verified 1133–1146 | 2,212→2,258 tests/zone,411→424 paths; exact QA archived. |
+| Physical device | Simulated viewport/text scale; actual iPhone/VoiceOver/offline unverified. |
+
+981–1005 layout and benchmark details: [1018 metrics archive](METRICS_HISTORY_through-1018.md). Earlier measurements: [992 archive](METRICS_HISTORY_through-992.md). [976 snapshot](METRICS_HISTORY_through-976.md).
+
+Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Through 635](METRICS_HISTORY_through-635.md) · [Through 710](METRICS_HISTORY_through-710.md) · [Through 813](METRICS_HISTORY_through-813.md) · [Through 899](METRICS_HISTORY_through-899.md).
+[1012 metrics](METRICS_HISTORY_through-1012.md), [929 metrics](METRICS_HISTORY_through-929.md).
+[v939](METRICS_HISTORY_through-939.md).
+[v947](METRICS_HISTORY_through-947.md).
+[v954](METRICS_HISTORY_through-954.md).
+[v959](METRICS_HISTORY_through-959.md).
+[v965](METRICS_HISTORY_through-965.md).
+[v971](METRICS_HISTORY_through-971.md).
+[v981](METRICS_HISTORY_through-981.md).
+[v987](METRICS_HISTORY_through-987.md).
+[v999](METRICS_HISTORY_through-999.md).
+
+1006: 278 exact paths,1860 tests/zone; details in archive.
+[v1006](METRICS_HISTORY_through-1006.md).
+
+1012: 284 paths,1875 tests/zone; cache25/25. Details archived.
+1018: 290 paths,1890 tests/zone; zero-match472→437px, full measures archived.
+1024: 296 paths/1909 tests; narrow checks/cache details archived.
+[v1024](METRICS_HISTORY_through-1024.md).
+
+1030: 302 paths/1926 tests; narrow checks/cache details archived.
+[v1030](METRICS_HISTORY_through-1030.md).
+
+1035: 308 paths/1940 tests; budget answer507→472px; checks/cache archived.
+[v1035](METRICS_HISTORY_through-1035.md).
+
+1041 exact browser/cache measurements: [through 1046 archive](METRICS_HISTORY_through-1046.md).
+[Archive 1041](METRICS_HISTORY_through-1041.md).
+
+1046: 1970 each/320 paths; exact filter comparison two actions→one, reversible. Details in1051 archive.
+1051: 1980 each/326 paths; exact natural service queries, details archived.
+[Archive 1051](METRICS_HISTORY_through-1051.md). [Manifest](audits/docs-archive-through-1051.json).
+
+1056: 1,993/zone,326 paths; ABV and guide geometry archived.
+[Archive 1056](METRICS_HISTORY_through-1056.md). [Manifest](audits/docs-archive-through-1056.json).
+[Archive 1061](METRICS_HISTORY_through-1061.md).
+
+1061: 2,001/zone,332 paths; fixed reader and modal focus archived.
+[Archive 1066](METRICS_HISTORY_through-1066.md).
+
+1066: 2,011/zone,338 paths; source marker, return and disclosure checks archived.
+[Archive 1071](METRICS_HISTORY_through-1071.md).
+
+1071: 2,020/zone,344 paths; direct tasting geometry archived.
+[Archive 1076](METRICS_HISTORY_through-1076.md).
+[Archive 1082](METRICS_HISTORY_through-1082.md).
+[Archive 1087](METRICS_HISTORY_through-1087.md).
+[Archive 1092](METRICS_HISTORY_through-1092.md).
+
+[Verified 1102 archive](METRICS_HISTORY_through-1102.md).
+
+[Verified 1107 archive](METRICS_HISTORY_through-1107.md).
+
+[Verified 1112 archive](METRICS_HISTORY_through-1112.md).
+
+[Verified 1117 archive](METRICS_HISTORY_through-1117.md).
+[Archive 1122](METRICS_HISTORY_through-1122.md).
+
+[Archive 1127](METRICS_HISTORY_through-1127.md).
+
+[Archive 1133](METRICS_HISTORY_through-1133.md).
+
+[Archive 1138](METRICS_HISTORY_through-1138.md).
+
+[Archive 1146](METRICS_HISTORY_through-1146.md).
+
+1152: 2,276/zone,436 paths. [Archive](METRICS_HISTORY_through-1152.md).
+
+1158: 2,291/zone,442 paths. [Archive](METRICS_HISTORY_through-1158.md).
+
+1166: 2,314/zone,448 paths; four simulated flows. [Archive](METRICS_HISTORY_through-1166.md).
+
+1175: 2,342/zone,454 paths; six simulated flows; exact geometry in 1183 archive. [Archive](METRICS_HISTORY_through-1175.md).
+
+1183: 2,366/zone,460 paths; [Archive](METRICS_HISTORY_through-1183.md).
+1194: 2,395/zone,466 paths; [Archive](METRICS_HISTORY_through-1194.md).
+1200: 2,406/zone,472 paths. 320×568/root32: Wine3+5 gap4360px, exact heading jumps/Return center-hit 103px; jump190px. Beer $7 exact source Return0→97/97px, center-hit; cue217px. Whiskey21+123,6+12 then Four Ros1+2, exact profile Return, Clear38/70→70/70px. No measured overflow/short targets. Physical phone unverified. [Archive](METRICS_HISTORY_through-1200.md).
