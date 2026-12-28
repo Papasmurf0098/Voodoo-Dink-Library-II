@@ -59,6 +59,7 @@ export const SCENARIOS=Object.freeze({
   'named-brunch-price':'../../?q=How+much+is+Mimosa%3F',
   'brunch-price-profile':'../../?menuSection=brunch&drink=bottomless-mimosa',
   'named-nonalcoholic-pairing':'../../?q=Which+non-alcoholic+drinks+pair+with+Raw+Oysters+and+Filet%3F',
+  'named-nonalcoholic-budget-separate':'../../?q=Which+non-alcoholic+drinks+under+%248+pair+with+Shakey%27s+Gator+Tail+and+BBQ+Shrimp%3F',
 });
 // Test-only root text scaling. It is not iOS Dynamic Type, page zoom, or
 // a guarantee that px-based app text responds to this simulation.
