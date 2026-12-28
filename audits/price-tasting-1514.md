@@ -72,3 +72,6 @@ Explicit taste like/of phrases (including Show me ... that taste like and both a
 
 ### 1540 — exact live1529 recovery documentation
 Verified PR346 main b1435f164326740258b0e11e14994c7dab9339bb tree bb5c2fe2bead0b9deaa4c0a6ee5b0660eac12119; archived 49,996 exact source document bytes, prior 1520–1529 explicit candidate IDs now recovered from the linked SHA-verified handoff, active docs42,601 bytes. New status: 3154/zone, 708 exact paths, live Chrome320×568/200% price+taste comparison with source203×99px after focus and exact private stage return. Red1, green189 archive/revision tests per timezone. No source content changed.
+
+### 1541 — exact matched comparison stage study
+Reproduced generic palate-study shortcut for two exact price-filtered Aroma matches (La Fin du Monde and Corona Light, honey Aroma). When both actual library profiles meet the complete priced-stage query and source eligibility, the existing Prepare action now selects the requested full recorded stage, labels full stage/not price practice, and restores the original comparison after recall. One-sided or ordinary name lookup does not silently acquire the matched-source scope; explicit named and local-dish study choices retain precedence. Red1, green20 source/practice/return tests per zone.

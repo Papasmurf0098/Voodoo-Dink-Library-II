@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1540;
+const APP_REVISION = 1541;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -2875,7 +2875,7 @@ function handleClick(event) {
     const output=elements.profilePanel.querySelector('#compareOutput'),button=output?.querySelector('[data-action="compare-study-prepare"]');
     const left=state.entries.find(entry=>entry.id===state.selectedId),right=state.entries.find(entry=>entry.id===output?.dataset.compareId);
     const choice=comparisonStudyProspect(left,right,state,comparisonDishId(output?.dataset.compareDish),locallyChosenComparisonDish(output?.dataset.compareDish));
-    if(!choice||studyRound||searchTimer||searchComposing||profileBackPending||closingProfile||!elements.profileLayer.classList.contains('is-open')||!output||output.hidden||actionTarget!==button||!button.isConnected||button.disabled||button.closest('[hidden],[inert],details:not([open])')||button.dataset.query!==choice.query||button.dataset.right!==choice.right||button.dataset.dish!==(choice.dish||''))return;
+    if(!choice||studyRound||searchTimer||searchComposing||profileBackPending||closingProfile||!elements.profileLayer.classList.contains('is-open')||!output||output.hidden||actionTarget!==button||!button.isConnected||button.disabled||button.closest('[hidden],[inert],details:not([open])')||button.dataset.query!==choice.query||button.dataset.right!==choice.right||button.dataset.dish!==(choice.dish||'')||button.dataset.priceStage!==(choice.pricedStage||''))return;
     const originRoute=location.pathname+location.search;
     if(routeUrl(location.pathname,state)!==originRoute)return;
     rememberProfilePosition(actionTarget);flushProfilePosition();cancelSearch();
@@ -4347,7 +4347,11 @@ function comparisonStudyProspect(left,right,scope=state,displayedDish='',localDi
   const explicitUnit=same&&prior.unit?prior.unit:'';
   // A locally selected single dish can make a generic comparison more
   // useful. Explicitly requested non-pairing source modes stay unchanged.
-  const unit=explicitUnit||(localDish&&currentDish&&entries.every(entry=>isPairingStudyEligible(entry,currentDish))?'pairing-compare':'tasting-compare-palate');
+  // A price-stage Library question can explicitly qualify both drinks.
+  // Do not switch a one-sided candidate lookup into a claimed matched pair.
+  const price=parseRegularDrinkPriceQuery(scope.query),pricedStage=price?.tastingStage&&price.valid!==false&&filterCatalog(entries,scope).length===2?price.tastingStage:'';
+  const unit=explicitUnit||(localDish&&currentDish&&entries.every(entry=>isPairingStudyEligible(entry,currentDish))?'pairing-compare':pricedStage?'tasting-compare-'+pricedStage.toLowerCase():'tasting-compare-palate');
+  const pricedStudy=Boolean(!explicitUnit&&pricedStage&&unit==='tasting-compare-'+pricedStage.toLowerCase());
   const stage=primaryCompareStage(unit),independent=independentCompareStage(unit),field=originalCompareField(unit);
   let label='',prefix='',suffix='',eligible=false,expected='',dish='';
   if(stage){
@@ -4369,7 +4373,7 @@ function comparisonStudyProspect(left,right,scope=state,displayedDish='',localDi
   }
   if(!eligible)return null;
   const query=prefix+left.name+' and '+right.name+suffix,pair=exactNamedDrinkComparison(query);
-  return pair?.practice&&pair.entry.id===left.id&&pair.second.id===right.id&&pair.unit===expected&&(!dish||pair.dish?.id===dish)?{query,label,left:left.id,right:right.id,...(dish?{dish,localDish:Boolean(localDish||prior?.dish&&prior.dish.id!==dish)}:{})}:null;
+  return pair?.practice&&pair.entry.id===left.id&&pair.second.id===right.id&&pair.unit===expected&&(!dish||pair.dish?.id===dish)?{query,label,left:left.id,right:right.id,...(pricedStudy?{pricedStage}:{}),...(dish?{dish,localDish:Boolean(localDish||prior?.dish&&prior.dish.id!==dish)}:{})}:null;
 }
 function comparisonStudyReturnMatches(marker,targetRoute,{allowPending=false}={}){
   if(!marker||typeof marker.originRoute!=='string'||marker.originRoute.length>4000||marker.targetRoute!==targetRoute||state.selectedId||state.query!==marker.query)return null;
@@ -9398,7 +9402,7 @@ function refreshComparisonDish(output) {
 }
 
 function comparisonStudyButtonMarkup(choice){
-  return choice?`<button type="button" class="text-button compare-study-prepare compare-pairing-jump" data-action="compare-study-prepare" data-query="${escapeAttribute(choice.query)}" data-right="${escapeAttribute(choice.right)}" data-dish="${escapeAttribute(choice.dish||'')}">Prepare ${escapeHtml(choice.label)} study (2)</button>`:'';
+  return choice?`<button type="button" class="text-button compare-study-prepare compare-pairing-jump" data-action="compare-study-prepare" data-query="${escapeAttribute(choice.query)}" data-right="${escapeAttribute(choice.right)}" data-dish="${escapeAttribute(choice.dish||'')}" data-price-stage="${escapeAttribute(choice.pricedStage||'')}"${choice.pricedStage?' aria-label="Prepare full recorded '+escapeAttribute(choice.pricedStage)+' study (2), not price practice"':''}>Prepare ${escapeHtml(choice.label)} study (2)${choice.pricedStage?' · full stage':''}</button>`:'';
 }
 // A direct named source question can land far below the comparison overview.
 // Keep one prepare action beside its exact source heading instead
@@ -9427,7 +9431,7 @@ function refreshComparisonStudyShortcut(output,left,right){
   const slot=output.querySelector('#compareStudyPrepareSlot');if(!slot)return;
   const choice=!studyRound&&!searchTimer&&!searchComposing?comparisonStudyProspect(left,right,state,comparisonDishId(output.dataset.compareDish),locallyChosenComparisonDish(output.dataset.compareDish)):null;
   const button=slot.querySelector('[data-action="compare-study-prepare"]');
-  const same=!choice&&!button||choice&&button?.dataset.query===choice.query&&button.dataset.right===choice.right&&button.dataset.dish===(choice.dish||'');
+  const same=!choice&&!button||choice&&button?.dataset.query===choice.query&&button.dataset.right===choice.right&&button.dataset.dish===(choice.dish||'')&&button.dataset.priceStage===(choice.pricedStage||'');
   const focused=slot.contains(document.activeElement);
   if(focused&&!same)output.querySelector('#compareDishSelect')?.focus({preventScroll:true});
   positionComparisonStudyShortcut(output,slot,choice,left,right);
