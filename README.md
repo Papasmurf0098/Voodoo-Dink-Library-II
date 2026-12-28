@@ -4,7 +4,7 @@
 
 ## Current release
 
-Verified 1487: [PR340](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/340), 3,047 tests/zone, 677 exact paths. Brunch/servings, label shortlist; Chrome320×568/200%, physical device unverified.
+Verified1494: [PR341](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/341), 3063 tests/zone,683 exact paths. Meal prices/portions; Chrome320×568/200%, physical device unverified.
 
 ## Quick guide
 
@@ -16,19 +16,19 @@ Verified 1487: [PR340](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/p
 
 ## Data, privacy and offline use
 
-No accounts/keys/telemetry/fees. Local saves; Restore merges IDs. Preserve unreadable storage and `nightcap:v2:*`/backups.
+No accounts/keys/telemetry/fees. Local saves; Restore merges IDs; preserve unreadable storage and `nightcap:v2:*`/backups.
 
 Offline repair, 25-PDF pack (14 MB); storage evictable. Close/reopen after updates. Physical iPhone unverified.
 
 ## Development
 
-Serve the repository root over HTTP (not `file://`):
+Serve root over HTTP, not `file://`:
 
 ```sh
 python -m http.server 4173
 ```
 
-Use Node.js 22.22.2+, 24.15.0+ or 26+ for tests:
+Node22.22.2+,24.15.0+ or26+:
 
 ```sh
 npm ci --ignore-scripts
@@ -40,16 +40,16 @@ cmp data/drinks.json drinks.json
 
 No build. CI Node22/NY, Node24/UTC; verify exact merge/Pages bytes. [Responsive QA fixture](tests/browser/layout.html): CSS320/390/768×568/720/844; simulated only.
 
-Core: `data/drinks.json` = `drinks.json`; food/ledgers in `data/` and `audits/`; runtime `js/`; original PDFs in `assets/build-sheets/`. See architecture.
+Core: `data/drinks.json` = `drinks.json`; `data/`, `audits/`, `js/`, original PDFs `assets/build-sheets/`.
 
 **Never regenerate the reviewed catalog from legacy DOCX.** Preserve provenance, stable IDs/links and identical catalog copies. No invented flavor or producer-as-venue verification.
 
 ## Development records
 
-[Complete verified archive provenance index](audits/docs-archive-index.json).
+[Verified archive index](audits/docs-archive-index.json).
 
-[Next session](NEXT_SESSION.md) · [Release notes](RELEASE_NOTES.md) · [Research audit](RESEARCH_AUDIT.md) · [Metrics](METRICS.md) · [Backlog](BACKLOG.md) · [Architecture](architecture.md) · [Original README history](README_HISTORY_2026-12-24.md) · [Archives through 121](CHECKPOINT_HISTORY_001-121.md).
-Archive: guide; H handoff, B backlog, M metrics, N notes, X manifest.
+[Next session](NEXT_SESSION.md) · [Release notes](RELEASE_NOTES.md) · [Research audit](RESEARCH_AUDIT.md) · [Metrics](METRICS.md) · [Backlog](BACKLOG.md) · [Architecture](architecture.md) · [Original guide](README_HISTORY_2026-12-24.md) · [Through121](CHECKPOINT_HISTORY_001-121.md).
+Archive: G guide,H handoff,B backlog,M metrics,N notes,X manifest.
 - [499](README_HISTORY_through-499.md)[H](NEXT_SESSION_HISTORY_through-499.md)[B](BACKLOG_HISTORY_through-499.md)[M](METRICS_HISTORY_through-499.md)[N](RELEASE_NOTES_HISTORY_through-499.md)
 - [635](README_HISTORY_through-635.md)[H](NEXT_SESSION_HISTORY_through-635.md)[B](BACKLOG_HISTORY_through-635.md)[M](METRICS_HISTORY_through-635.md)[N](RELEASE_NOTES_HISTORY_through-635.md)
 - [710](README_HISTORY_through-710.md)[H](NEXT_SESSION_HISTORY_through-710.md)[B](BACKLOG_HISTORY_through-710.md)[M](METRICS_HISTORY_through-710.md)[N](RELEASE_NOTES_HISTORY_through-710.md)
@@ -145,3 +145,4 @@ Archive only after verified CI/Pages: `python scripts/archive-verified-docs.py S
 
 - [1468](README_HISTORY_through-1468.md)[H](NEXT_SESSION_HISTORY_through-1468.md)[B](BACKLOG_HISTORY_through-1468.md)[M](METRICS_HISTORY_through-1468.md)[N](RELEASE_NOTES_HISTORY_through-1468.md)[X](audits/docs-archive-through-1468.json)
 - [1487](README_HISTORY_through-1487.md)[H](NEXT_SESSION_HISTORY_through-1487.md)[B](BACKLOG_HISTORY_through-1487.md)[M](METRICS_HISTORY_through-1487.md)[N](RELEASE_NOTES_HISTORY_through-1487.md)[X](audits/docs-archive-through-1487.json)
+- [1494](README_HISTORY_through-1494.md)[H](NEXT_SESSION_HISTORY_through-1494.md)[B](BACKLOG_HISTORY_through-1494.md)[M](METRICS_HISTORY_through-1494.md)[N](RELEASE_NOTES_HISTORY_through-1494.md)[X](audits/docs-archive-through-1494.json)

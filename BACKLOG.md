@@ -4,15 +4,15 @@
 
 | Priority | Work | Acceptance / guard |
 |---|---|---|
-| 1 | Direct answers | Scope and source focus. |
+| 1 | Direct answers | Scope/source. |
 | 1 | Service UX | Exact scope. |
-| 1 | Strength variance | 17 alternate,22 conditional; no venue inference. |
-| 2 | Evidence | 301 supplements; exact label needed. |
-| 3 | Menu | 67 dishes/838 pairings;65 NA. No allergen/stock inference. |
-| 4 | Reliability/access | Local, sources, offline/PDFs,44px; iPhone unverified. |
-| 5 | Maintainability | Exact history, tests, deploy. |
+| 1 | Strength | 17 alternate,22 conditional; no venue inference. |
+| 2 | Evidence | 301 supplements; exact labels. |
+| 3 | Menu | 67/838;65 NA. No allergen/stock claims. |
+| 4 | Reliability/access | Local/offline/PDFs,44px; iPhone unverified. |
+| 5 | Maintainability | History/tests/deploy. |
 
-[Current handoff](NEXT_SESSION.md) · [Research](RESEARCH_AUDIT.md) · [Metrics](METRICS.md) · [Release notes](RELEASE_NOTES.md).
+[Handoff](NEXT_SESSION.md) · [Research](RESEARCH_AUDIT.md) · [Metrics](METRICS.md) · [Release notes](RELEASE_NOTES.md).
 
 History: [499](BACKLOG_HISTORY_through-499.md); [635](BACKLOG_HISTORY_through-635.md); [710](BACKLOG_HISTORY_through-710.md); [813](BACKLOG_HISTORY_through-813.md); [899](BACKLOG_HISTORY_through-899.md).
 [916](BACKLOG_HISTORY_through-916.md)
@@ -96,3 +96,4 @@ History: [499](BACKLOG_HISTORY_through-499.md); [635](BACKLOG_HISTORY_through-63
 
 [1468](BACKLOG_HISTORY_through-1468.md)
 [1487](BACKLOG_HISTORY_through-1487.md)
+[1494](BACKLOG_HISTORY_through-1494.md)

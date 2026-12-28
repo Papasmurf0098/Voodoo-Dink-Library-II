@@ -3,16 +3,16 @@
 [Archive index](README.md).
 [916](METRICS_HISTORY_through-916.md)
 
-| Metric | Verified result / measurement type |
+| Metric | Result / measurement |
 |---|---|
 | Catalog | 359 distinct/360 stored; all265 spirits reviewed. |
 | Food | 67 listed / 70 stored; 838 editorial pairing suggestions; 65/67 with reviewed nonalcoholic suggestions. |
 | Original training | 25 sheets, 237 exact lines. |
 | Supplemental samples | 301; exact archive. |
 | Physical device | iPhone/VoiceOver/offline unverified. |
-| Live1487 vs1468 | Chrome320×568/200%: grid1785→1353px (24% shorter), column189→203, cards661/1107→524/821, caveat694→546; doc305/320,0 short targets, root32px. |
+| Live1494 baseline | Chrome320×568/200%,root32: price grid2444px,cols203, cards1019/1416,scope843; doc305/320,0 short targets. First guide chips menu5420/pairing5195px below headings. Remeasure1496/1499/1500. |
 
-981–1005: [1018](METRICS_HISTORY_through-1018.md). Earlier: [992](METRICS_HISTORY_through-992.md). [976](METRICS_HISTORY_through-976.md).
+[1018](METRICS_HISTORY_through-1018.md) [992](METRICS_HISTORY_through-992.md) [976](METRICS_HISTORY_through-976.md)
 
 History: [499](METRICS_HISTORY_through-499.md); [635](METRICS_HISTORY_through-635.md); [710](METRICS_HISTORY_through-710.md); [813](METRICS_HISTORY_through-813.md); [899](METRICS_HISTORY_through-899.md).
 [1012](METRICS_HISTORY_through-1012.md), [929](METRICS_HISTORY_through-929.md)
@@ -82,15 +82,15 @@ History: [499](METRICS_HISTORY_through-499.md); [635](METRICS_HISTORY_through-63
 [1389](METRICS_HISTORY_through-1389.md)
 [1399](METRICS_HISTORY_through-1399.md)
 
-1413 parity.
 [1408](METRICS_HISTORY_through-1408.md)
 [1419](METRICS_HISTORY_through-1419.md)
 
 [1426](METRICS_HISTORY_through-1426.md)
 [1432](METRICS_HISTORY_through-1432.md)
-1437:2927/zone,652 paths. [1437](METRICS_HISTORY_through-1437.md).
-1444:2946/zone,658 paths. [1444](METRICS_HISTORY_through-1444.md).
-1453:2969/zone,664 paths. [1453](METRICS_HISTORY_through-1453.md).
+[1437](METRICS_HISTORY_through-1437.md).
+[1444](METRICS_HISTORY_through-1444.md).
+[1453](METRICS_HISTORY_through-1453.md).
 
 [1468](METRICS_HISTORY_through-1468.md)
-[1487](METRICS_HISTORY_through-1487.md):3047/zone,677 paths. Candidate1489: stable study label lookups260→140/10 synthetic renders.
+[1487](METRICS_HISTORY_through-1487.md): grid1785→1353px.
+[1494](METRICS_HISTORY_through-1494.md):3063/zone,683 paths; synthetic labels260→140/10 stable renders.
