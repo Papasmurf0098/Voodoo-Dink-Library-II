@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1402;
+const APP_REVISION = 1403;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -1772,11 +1772,11 @@ function handleClick(event) {
   }
   if(action==='open-pairing-question'){
     const target=pairingQuestionProspect(),button=document.querySelector('#pairingQuestionJump');
-    if(!target||actionTarget!==button||button.hidden||button.disabled||button.closest('[hidden],[inert]')||button.dataset.dish!==target.dish.id||button.dataset.second!==(target.second?.id||'')||button.dataset.family!==(target.family||'')||button.dataset.pairingCategory!==(target.category||'')||button.dataset.menuSection!==(target.menuSection||'')||button.dataset.nonalcoholic!==String(Boolean(target.nonalcoholic))||button.dataset.budget!==(target.budget||'')||button.dataset.count!==String(target.count)||target.blocked)return;
+    if(!target||actionTarget!==button||button.hidden||button.disabled||button.closest('[hidden],[inert]')||button.dataset.dish!==target.dish.id||button.dataset.second!==(target.second?.id||'')||button.dataset.family!==(target.family||'')||button.dataset.pairingCategory!==(target.category||'')||button.dataset.menuSection!==(target.menuSection||'')||button.dataset.nonalcoholic!==String(Boolean(target.nonalcoholic))||button.dataset.budget!==(target.budget||'')||button.dataset.tastingStage!==(target.tastingStage||'')||button.dataset.count!==String(target.count)||target.blocked)return;
     checkpointCollectionPosition();cancelSearch();const originRoute=location.pathname+location.search;
-    selectedDishPriceContext=null;selectedGenericDayFoodContext=null;state.query=target.budget||'';if(target.family)state.family=target.family;if(target.category)state.category=target.category;if(target.menuSection)state.menuSection=target.menuSection;if(target.nonalcoholic){state.menu='listed';state.strengthScope='menu-nonalcoholic';}state.dish=target.dish.id;state.dishLegacy='';state.pendingDish='';state.visible=PAGE_STEP;state.scrollY=0;
+    selectedDishPriceContext=null;selectedGenericDayFoodContext=null;state.query=target.budget||'';if(target.tastingStage){state.tastingOnly=true;state.tastingStage=target.tastingStage;}if(target.family)state.family=target.family;if(target.category)state.category=target.category;if(target.menuSection)state.menuSection=target.menuSection;if(target.nonalcoholic){state.menu='listed';state.strengthScope='menu-nonalcoholic';}state.dish=target.dish.id;state.dishLegacy='';state.pendingDish='';state.visible=PAGE_STEP;state.scrollY=0;
     if(target.second)tablePairing={primary:target.dish.id,second:target.second.id,open:true,visible:TABLE_PAIRING_STEP,query:''};
-    const targetRoute=routeUrl(location.pathname,state);syncUrl({push:true,depth:0,pairingQuestionReturn:{originRoute,targetRoute,dish:target.dish.id,...(target.budget?{budget:target.budget}:{}),...(target.second?{second:target.second.id}:{}),...(target.family?{family:target.family}:{}),...(target.category?{category:target.category}:{}),...(target.menuSection?{menuSection:target.menuSection}:{}),...(target.nonalcoholic?{nonalcoholic:true}:{})}});renderAll();
+    const targetRoute=routeUrl(location.pathname,state);syncUrl({push:true,depth:0,pairingQuestionReturn:{originRoute,targetRoute,dish:target.dish.id,...(target.budget?{budget:target.budget}:{}),...(target.tastingStage?{tastingStage:target.tastingStage}:{}),...(target.second?{second:target.second.id}:{}),...(target.family?{family:target.family}:{}),...(target.category?{category:target.category}:{}),...(target.menuSection?{menuSection:target.menuSection}:{}),...(target.nonalcoholic?{nonalcoholic:true}:{})}});renderAll();
     if(target.second&&!document.querySelector('#tablePairing').hidden){
       const separate=document.querySelector('#tablePairingSeparateNonalcoholic');
       const fallback=!target.count&&!separate.hidden?separate.querySelector('summary'):null;
@@ -10419,12 +10419,20 @@ function compoundStrengthTastingPairingIntent(raw){
 }
 // Normalize only the explicit positive pairing verb phrase. Keep the
 // original search text and every qualifier for history and return.
+function compoundWordTastingPairingIntent(raw){
+  if(raw.length>200)return null;
+  const match=/^((?:which|what)\s+.+?)\s+and\s+(?:pairs?|go|goes)\s+with\s+(.+)$/i.exec(raw);
+  if(!match)return null;
+  const tastingQuestion=match[1].trim()+'?',tasting=tastingQuestionIntent(tastingQuestion);
+  if(!tasting)return null;
+  return {words:normalizeText(match[2]),family:tasting.family,category:tasting.category,budget:'"'+tasting.words+'"',tastingStage:tasting.stage,tastingQuestion};
+}
 function pairingQuestionIntent(query){
   // Parse the raw currency before normalizing words so decimal amounts,
   // currency markers and strict/inclusive operators remain exact. A
   // budget question names one drink scope and one or two entire listed dishes.
   const raw=String(query||'').trim().replace(/\?$/,'').trim().replace(/\b(?:would\s+)?(?:pairs?|go(?:es)?)\s+(?:well\s+)?with\b/i,'pair with');
-  const compound=compoundStrengthTastingPairingIntent(raw);if(compound)return compound;
+  const compound=compoundStrengthTastingPairingIntent(raw)||compoundWordTastingPairingIntent(raw);if(compound)return compound;
   const numeric=numericPairingQuestionIntent(raw);if(numeric)return numeric;
   const priced=/^(?:what|which)\s+(.+?)\s+((?:(?:under|less than|below|at most|up to|no more than|between)\s+)?\$[0-9].*?)\s+(?:pairs?|go|goes)\s+with\s+(.+)$/i.exec(raw);
   // A spoken dish-first question can put the price after the dish names.
@@ -11417,12 +11425,12 @@ function menuItemNameIntent(query){
   // exact raw price condition while the diner names only part of one dish.
   const pairing=pairingQuestionIntent(query);
   if(pairing&&!resolveNamedPairingQuestion(query)){
-    const {words,family,category,budget='',nonalcoholic=false,menuSection=''}=pairing,blocked=Boolean(family&&state.family!=='All'&&state.family!==family||
+    const {words,family,category,budget='',nonalcoholic=false,menuSection='',tastingQuestion=''}=pairing,blocked=Boolean(family&&state.family!=='All'&&state.family!==family||
       category&&state.category!=='All'&&state.category!==category||family&&!category&&state.family==='All'&&state.category!=='All'||pairingNonalcoholicBlocked(nonalcoholic)||menuSection&&state.menuSection&&state.menuSection!==menuSection);
     if(!blocked){
-      const scope=menuSection?regularPriceSectionQuestionWords(menuSection):nonalcoholic?'non-alcoholic drinks':category||family||'drinks',compound=Boolean(parseRegularDrinkPriceQuery(budget)?.ingredientWords),strengthTasting=parseLibraryStrengthQuery(budget)?.stage,question=name=>(strengthTasting?budget.replace(/\?$/,'')+' and pair with ':compound?budget+' pair with ':budget?'Which '+scope+' '+budget+' pair with ':family||category||nonalcoholic?'Which '+scope+' pair with ':'What drinks pair with ')+name+'?';
+      const scope=menuSection?regularPriceSectionQuestionWords(menuSection):nonalcoholic?'non-alcoholic drinks':category||family||'drinks',compound=Boolean(parseRegularDrinkPriceQuery(budget)?.ingredientWords),strengthTasting=parseLibraryStrengthQuery(budget)?.stage,question=name=>(tastingQuestion?tastingQuestion.replace(/\?$/,'')+' and pair with ':strengthTasting?budget.replace(/\?$/,'')+' and pair with ':compound?budget+' pair with ':budget?'Which '+scope+' '+budget+' pair with ':family||category||nonalcoholic?'Which '+scope+' pair with ':'What drinks pair with ')+name+'?';
       const two=twoDishPairingNameIntent(words,question);if(two)return two;
-      return {words:pairingDishLookupWords(words),foodOnly:true,label:'Choose an exact dish · '+(strengthTasting?budget+' · separate recorded strength and tasting references':compound?budget+' · recorded ingredient words only; not allergen verification':scope+(budget?' '+budget:''))+' · reviewed editorial pairings only.',question};
+      return {words:pairingDishLookupWords(words),foodOnly:true,label:'Choose an exact dish · '+(tastingQuestion?tastingQuestion+' · exact recorded tasting source':strengthTasting?budget+' · separate recorded strength and tasting references':compound?budget+' · recorded ingredient words only; not allergen verification':scope+(budget?' '+budget:''))+' · reviewed editorial pairings only.',question};
     }
   }
   const price=namedPriceQuestionSubject(query);
@@ -11537,12 +11545,12 @@ function renderDrinkQuestion(){
 }
 function resolveNamedPairingQuestion(query){
   const intent=pairingQuestionIntent(query);if(!intent)return null;
-  const {words,family,category,budget='',nonalcoholic=false,menuSection=''}=intent,one=exactPairingDishName(words);
-  if(one)return {dish:one,second:null,family,category,budget,nonalcoholic,menuSection};
+  const {words,family,category,budget='',nonalcoholic=false,menuSection='',tastingStage=''}=intent,one=exactPairingDishName(words);
+  if(one)return {dish:one,second:null,family,category,budget,nonalcoholic,menuSection,tastingStage};
   const pairs=new Map();
   for(const match of words.matchAll(/ and /g)){
     const dish=exactPairingDishName(words.slice(0,match.index)),second=exactPairingDishName(words.slice(match.index+match[0].length));
-    if(dish&&second&&dish.id!==second.id)pairs.set(dish.id+'|'+second.id,{dish,second,family,category,budget,nonalcoholic,menuSection});
+    if(dish&&second&&dish.id!==second.id)pairs.set(dish.id+'|'+second.id,{dish,second,family,category,budget,nonalcoholic,menuSection,tastingStage});
   }
   return pairs.size===1?[...pairs.values()][0]:null;
 }
@@ -11550,14 +11558,14 @@ function pairingQuestionProspect(){
   if(!programReferenceChooserAllowed()||state.foodUnavailable)return null;
   const pair=resolveNamedPairingQuestion(state.query);
   if(!pair)return null;
-  const {dish,second,family,category,budget='',nonalcoholic=false,menuSection=''}=pair;
+  const {dish,second,family,category,budget='',nonalcoholic=false,menuSection='',tastingStage=''}=pair;
   // Named scopes only narrow All or match an existing selection; no
   // selected category/family is cleared behind an exact answer.
   const scopeBlocked=Boolean(family&&state.family!=='All'&&state.family!==family||
     category&&state.category!=='All'&&state.category!==category||
     family&&!category&&state.family==='All'&&state.category!=='All'||pairingNonalcoholicBlocked(nonalcoholic)||menuSection&&state.menuSection&&state.menuSection!==menuSection);
   const selectedSection=menuSection||state.menuSection;
-  const prospective={...state,family:family||state.family,category:category||state.category,menuSection:selectedSection,query:budget,dish:'',dishLegacy:'',...(nonalcoholic?{menu:'listed',strengthScope:'menu-nonalcoholic'}:{})};
+  const prospective={...state,family:family||state.family,category:category||state.category,menuSection:selectedSection,query:budget,dish:'',dishLegacy:'',...(tastingStage?{tastingOnly:true,tastingStage}:{}),...(nonalcoholic?{menu:'listed',strengthScope:'menu-nonalcoholic'}:{})};
   const available=scopeBlocked?[]:filterCatalog(state.entries,{...prospective,dish:dish.id});
   const matches=second?available.filter(entry=>hasExactTablePairing(entry,dish.id,second.id)):available;
   const count=matches.length;
@@ -11572,17 +11580,18 @@ function pairingQuestionProspect(){
   }):[];
   const shortlist=quotes.every(Boolean)?quotes:[],numeric=parseLibraryStrengthQuery(budget);
   const separateNumeric=Boolean(second&&!count&&!blocked&&numeric?.valid&&separateTableSelectionFor(prospective,null,numeric)&&filterCatalog(state.entries,prospective).some(entry=>!entry.duplicateOf&&entry.menu?.status==='listed'&&entry.pairings?.restaurant?.some(p=>p.dishId===dish.id||p.dishId===second.id)));
-  return {dish,second,family,category,budget,nonalcoholic,menuSection,count,blocked,scopeBlocked,shortlist,separateNumeric};
+  const tastingExpectation=Boolean(tastingStage&&!isAdditionalTastingScope(tastingStage)&&matches.some(entry=>['recipe','style'].includes(tastingEvidenceContext(entry)?.kind)));
+  return {dish,second,family,category,budget,nonalcoholic,menuSection,tastingStage,tastingExpectation,count,blocked,scopeBlocked,shortlist,separateNumeric};
 }
 function validPairingQuestionReturn(marker,targetRoute){
-  if(!marker||typeof marker.originRoute!=='string'||marker.originRoute.length>4000||marker.targetRoute!==targetRoute||state.selectedId||state.scope!=='all'||state.trainingOnly||state.ingredientsOnly||state.tastingOnly||marker.budget!==undefined&&typeof marker.budget!=='string'||state.query!==(marker.budget||'')||(state.dish||state.pendingDish)!==marker.dish)return null;
+  if(!marker||typeof marker.originRoute!=='string'||marker.originRoute.length>4000||marker.targetRoute!==targetRoute||state.selectedId||state.scope!=='all'||state.trainingOnly||state.ingredientsOnly||Boolean(marker.tastingStage)!==state.tastingOnly||marker.tastingStage!==undefined&&(typeof marker.tastingStage!=='string'||!TASTING_SEARCH_SCOPES.includes(marker.tastingStage)||state.tastingStage!==marker.tastingStage)||marker.budget!==undefined&&typeof marker.budget!=='string'||state.query!==(marker.budget||'')||(state.dish||state.pendingDish)!==marker.dish)return null;
   try{
     const origin=new URL(marker.originRoute,location.origin);
     if(origin.origin!==location.origin||origin.pathname!==location.pathname||origin.hash||origin.pathname+origin.search!==marker.originRoute)return null;
     const query=origin.searchParams.get('q')||'',viaFood=marker.foodMeal!==undefined,foodIntent=viaFood?namedFoodPairPriceIntent(query):null;
-    if(viaFood&&(!foodIntent||foodIntent.service!==marker.foodMeal||marker.budget||marker.family||marker.category||marker.menuSection||marker.nonalcoholic))return null;
+    if(viaFood&&(!foodIntent||foodIntent.service!==marker.foodMeal||marker.budget||marker.family||marker.category||marker.menuSection||marker.nonalcoholic||marker.tastingStage))return null;
     const intent=viaFood?{}:pairingQuestionIntent(query),family=intent?.family||'',category=intent?.category||'',nonalcoholic=Boolean(intent?.nonalcoholic),menuSection=intent?.menuSection||'';
-    if(!intent||(marker.budget||'')!==(intent.budget||'')||marker.family!==undefined&&typeof marker.family!=='string'||(marker.family||'')!==family||marker.category!==undefined&&typeof marker.category!=='string'||(marker.category||'')!==category||marker.menuSection!==undefined&&typeof marker.menuSection!=='string'||(marker.menuSection||'')!==menuSection||marker.nonalcoholic!==undefined&&typeof marker.nonalcoholic!=='boolean'||Boolean(marker.nonalcoholic)!==nonalcoholic)return null;
+    if(!intent||(marker.budget||'')!==(intent.budget||'')||(marker.tastingStage||'')!==(intent.tastingStage||'')||marker.family!==undefined&&typeof marker.family!=='string'||(marker.family||'')!==family||marker.category!==undefined&&typeof marker.category!=='string'||(marker.category||'')!==category||marker.menuSection!==undefined&&typeof marker.menuSection!=='string'||(marker.menuSection||'')!==menuSection||marker.nonalcoholic!==undefined&&typeof marker.nonalcoholic!=='boolean'||Boolean(marker.nonalcoholic)!==nonalcoholic)return null;
     const previousFamily=origin.searchParams.get('family')||'All',previousCategory=origin.searchParams.get('category')||'All';
     if(family&&(state.family!==family||previousFamily!=='All'&&previousFamily!==family||!category&&previousFamily==='All'&&state.category!=='All'))return null;
     if(category&&(state.category!==category||previousCategory!=='All'&&previousCategory!==category))return null;
@@ -11590,7 +11599,7 @@ function validPairingQuestionReturn(marker,targetRoute){
     if(menuSection&&(state.menuSection!==menuSection||previousSection&&previousSection!==menuSection))return null;
     if(nonalcoholic&&(state.menu!=='listed'||state.strengthScope!=='menu-nonalcoholic'||previousMenu&&previousMenu!=='listed'||previousStrength&&previousStrength!=='menu-nonalcoholic'))return null;
     const originFamily=family?previousFamily:state.family,originCategory=category?previousCategory:state.category;
-    const originScope={...(nonalcoholic?{menu:previousMenu,strengthScope:previousStrength}:{}),...(menuSection?{menuSection:previousSection}:{})};
+    const originScope={...(nonalcoholic?{menu:previousMenu,strengthScope:previousStrength}:{}),...(menuSection?{menuSection:previousSection}:{}),...(marker.tastingStage?{tastingOnly:false,tastingStage:''}:{})};
     // Keep an inactive candidate during optional food loading. Exact identity
     // and membership must be validated before the return becomes available.
     if(state.foodUnavailable){
@@ -11598,15 +11607,17 @@ function validPairingQuestionReturn(marker,targetRoute){
     }else{
       const oldDish=resolveDishRoute(origin.searchParams.get('dish'),state.food);
       const foodPair=viaFood?exactFoodPairPriceQuestion(query):null,pair=viaFood?(foodPair?{dish:foodPair.first,second:foodPair.second}:null):resolveNamedPairingQuestion(query);
-      if(pair?.dish.id!==marker.dish||(pair?.second?.id||'')!==(marker.second||'')||(pair?.budget||'')!==(marker.budget||'')||(pair?.menuSection||'')!==menuSection||Boolean(pair?.nonalcoholic)!==nonalcoholic||routeUrl(location.pathname,{...state,family:originFamily,category:originCategory,...originScope,...oldDish,query})!==marker.originRoute)return null;
+      if(pair?.dish.id!==marker.dish||(pair?.second?.id||'')!==(marker.second||'')||(pair?.budget||'')!==(marker.budget||'')||(pair?.menuSection||'')!==menuSection||(pair?.tastingStage||'')!==(marker.tastingStage||'')||Boolean(pair?.nonalcoholic)!==nonalcoholic||routeUrl(location.pathname,{...state,family:originFamily,category:originCategory,...originScope,...oldDish,query})!==marker.originRoute)return null;
     }
   }catch{return null;}
   return marker;
 }
 function availablePairingQuestionReturn(){
-  if(!programReferenceChooserAllowed()||state.foodUnavailable||history.length<2)return null;
+  const stored=history.state?.voodoo?.pairingQuestionReturn;
+  const exactTastingReturn=stored?.tastingStage&&state.tastingOnly&&!studyRound&&!searchTimer&&!searchComposing&&!state.selectedId&&!state.pendingDish&&state.scope==='all'&&!state.trainingOnly&&!state.ingredientsOnly;
+  if((!programReferenceChooserAllowed()&&!exactTastingReturn)||state.foodUnavailable||history.length<2)return null;
   const route=location.pathname+location.search;
-  return routeUrl(location.pathname,state)===route?validPairingQuestionReturn(history.state?.voodoo?.pairingQuestionReturn,route):null;
+  return routeUrl(location.pathname,state)===route?validPairingQuestionReturn(stored,route):null;
 }
 // Keep one validated reciprocal control. A meal-price detour landing on a
 // shared table should not require scrolling past the results to find Back.
@@ -11623,7 +11634,7 @@ function positionFoodPairingReturn(marker=availablePairingQuestionReturn()){
 function renderPairingQuestion(){
   const button=document.querySelector('#pairingQuestionJump'),back=document.querySelector('#pairingQuestionReturn'),target=pairingQuestionProspect(),marker=availablePairingQuestionReturn();
   if((!target&&button===document.activeElement)||(!marker&&back===document.activeElement))elements.resultCount.focus({preventScroll:true});
-  button.hidden=!target;button.disabled=!target||target.blocked;button.dataset.dish=target?.dish.id||'';button.dataset.second=target?.second?.id||'';button.dataset.family=target?.family||'';button.dataset.pairingCategory=target?.category||'';button.dataset.menuSection=target?.menuSection||'';button.dataset.nonalcoholic=String(Boolean(target?.nonalcoholic));button.dataset.budget=target?.budget||'';button.dataset.count=target?String(target.count):'';
+  button.hidden=!target;button.disabled=!target||target.blocked;button.dataset.dish=target?.dish.id||'';button.dataset.second=target?.second?.id||'';button.dataset.family=target?.family||'';button.dataset.pairingCategory=target?.category||'';button.dataset.menuSection=target?.menuSection||'';button.dataset.nonalcoholic=String(Boolean(target?.nonalcoholic));button.dataset.budget=target?.budget||'';button.dataset.tastingStage=target?.tastingStage||'';button.dataset.count=target?String(target.count):'';
   back.hidden=!marker;back.disabled=!marker;
   const backLabel=marker?.foodMeal?'Back to dish price comparison ↑':'Restore previous pairing search ↑';if(back.textContent!==backLabel)back.textContent=backLabel;
   positionFoodPairingReturn(marker);
@@ -11634,7 +11645,7 @@ function renderPairingQuestion(){
     const quotes=target.shortlist.map(({name,rate,unit})=>name+' · '+rate.rate+(unit?'':' (unit not stated)')+' · '+(rate.section==='brunch'?'Brunch · ':'')+rate.heading+(rate.window?' · '+rate.window:''));
     const priceScope=parseRegularDrinkPriceQuery(target.budget),wordScope=priceScope?.ingredientWords?' · Recorded ingredient words: '+priceScope.ingredientWords+'; not allergen verification.':'';
     const numeric=parseLibraryStrengthQuery(target.budget);
-    const priced=numeric?.valid&&numeric.stage?' · '+formatReferenceStrengthQuery(numeric)+' · '+numeric.stage+': '+numeric.tastingGroups.join(' and ')+' · separate recorded strength and tasting references, not necessarily the same reviewed sample or venue bottle'+(!target.count?' · no joint reference and reviewed pairing match; not evidence of availability'+(target.separateNumeric?' · separate menu-listed options available':''):''):numeric?.valid?' · '+formatReferenceStrengthQuery(numeric)+' · recorded numeric product references only, not verified venue strength or alcohol per serving'+(!target.count?' · no recorded strength-and-pairing match; not evidence of availability'+(target.separateNumeric?' · separate menu-listed options available':''):''):target.budget?' '+target.budget+' · '+(quotes.length?'recorded regular prices':'recorded regular price placements')+'; confirm unit/current price'+(!target.count?' · no recorded budget match; not evidence of no available pairing':quotes.length?' · '+quotes.join('; '):'')+wordScope:'';
+    const priced=target.tastingStage?' · '+(isAdditionalTastingScope(target.tastingStage)?'exact independent '+target.tastingStage.slice('Additional '.length):'exact recorded '+target.tastingStage)+' words: '+target.budget.replace(/"/g,'')+(isAdditionalTastingScope(target.tastingStage)?' · separate review samples':target.tastingExpectation?' · includes recipe or style expectations, not confirmed tastings':'')+' · not verified venue taste or ingredients'+(!target.count?' · no joint recorded taste and reviewed pairing match; not evidence of availability':''):numeric?.valid&&numeric.stage?' · '+formatReferenceStrengthQuery(numeric)+' · '+numeric.stage+': '+numeric.tastingGroups.join(' and ')+' · separate recorded strength and tasting references, not necessarily the same reviewed sample or venue bottle'+(!target.count?' · no joint reference and reviewed pairing match; not evidence of availability'+(target.separateNumeric?' · separate menu-listed options available':''):''):numeric?.valid?' · '+formatReferenceStrengthQuery(numeric)+' · recorded numeric product references only, not verified venue strength or alcohol per serving'+(!target.count?' · no recorded strength-and-pairing match; not evidence of availability'+(target.separateNumeric?' · separate menu-listed options available':''):''):target.budget?' '+target.budget+' · '+(quotes.length?'recorded regular prices':'recorded regular price placements')+'; confirm unit/current price'+(!target.count?' · no recorded budget match; not evidence of no available pairing':quotes.length?' · '+quotes.join('; '):'')+wordScope:'';
     // A short price preview may already fill the screen at large text.
     // Retain explicit filter preservation whenever it carries information;
     // named selections and prior-dish replacement remain visible.
