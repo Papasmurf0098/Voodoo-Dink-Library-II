@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1475;
+const APP_REVISION = 1476;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -7173,6 +7173,11 @@ function cardMarkup(entry, index) {
   const subtitle = [entry.subtype || entry.varietal, entry.producer].filter(Boolean).join(' · ');
   const refs=selectionPriceRefs(entry),{programRate,regularRate,priceRecheck,lookupRates}=refs;
   const labelCue=state.strengthScope==='label-check-needed'&&strengthScope(entry.strength)==='reference'&&!recordedStrengthConflict(entry)&&needsLabelCheck(entry);
+  // The alternate reference is a concrete strength discrepancy, not an
+  // unresolved expression. In this explicit lens show one qualified reason
+  // beside the title rather than repeat the same evidence in the footer.
+  const alternateLabelCue=labelCue&&getAlternateStrengthReference(entry);
+  const labelCueText=alternateLabelCue?numericQuestionQualification(entry,activeExactStrengthQuery()?.unit==='proof'):'Check exact expression or release';
   const labelCueId='cardLabelCheck-'+entry.id;
   const descriptions=lookupRates?.length?['regularCardRate-'+entry.id,'drinkPriceLookupSummary']:programRate?['cardRate-'+entry.id,'drinkProgramPriceScope']:regularRate?['regularCardRate-'+entry.id,'drinkRegularPriceScope']:priceRecheck?['regularCardRate-'+entry.id+'-recheck']:[];
   if(labelCue)descriptions.push(labelCueId);
@@ -7188,7 +7193,7 @@ function cardMarkup(entry, index) {
         <h2><button class="card-open" data-drink-id="${escapeAttribute(entry.id)}" aria-label="Open ${escapeAttribute(entry.name)}"${descriptions.length?` aria-describedby="${escapeAttribute(descriptions.join(' '))}"`:''}>${escapeHtml(entry.name)}</button></h2>
         ${subtitle ? `<p class="catalog-card__meta">${escapeHtml(subtitle)}</p>` : ''}
         ${selectionPriceMarkup(refs,'cardRate-'+entry.id,'regularCardRate-'+entry.id)}
-        ${labelCue?`<p id="${escapeAttribute(labelCueId)}" class="card-label-check-note card-regular-rate">Check exact expression or release</p>`:''}
+        ${labelCue?`<p id="${escapeAttribute(labelCueId)}" class="card-label-check-note card-regular-rate">${escapeHtml(labelCueText)}</p>`:''}
         ${state.trainingOnly ? trainingCardMarkup(entry) : state.ingredientsOnly ? ingredientCardMarkup(entry) : state.tastingOnly ? tastingCardMarkup(entry) : activeCrossStageTastingQuery() ? searchContextMarkup(entry)+pairingPrimaryPreviewMarkup(entry,'catalog-card__preview') : `<p class="catalog-card__preview">${flavorPreviewMarkup(entry)}</p>${entry._previewScope?previewReferenceMarkup(entry):''}${searchContextMarkup(entry)}`}
         ${flavorCardMarkup(entry)}
         ${pairingCardMarkup(entry)}
@@ -7196,7 +7201,7 @@ function cardMarkup(entry, index) {
       </div>
       <footer class="catalog-card__footer">
         <div class="micro-tags">${tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join('')}</div>
-        <div class="card-strength"><strong>${escapeHtml(strength || 'Not published')}</strong><small>${escapeHtml(strengthLabel)}</small>${strengthConflictBadge(entry)}${selectionStrengthEvidenceMarkup(entry)}</div>
+        <div class="card-strength"><strong>${escapeHtml(strength || 'Not published')}</strong><small>${escapeHtml(strengthLabel)}</small>${strengthConflictBadge(entry)}${alternateLabelCue?'':selectionStrengthEvidenceMarkup(entry)}</div>
       </footer>
     </article>`;
 }
