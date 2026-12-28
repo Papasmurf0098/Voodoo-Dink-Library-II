@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1404;
+const APP_REVISION = 1405;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -11624,13 +11624,14 @@ function availablePairingQuestionReturn(){
   const route=location.pathname+location.search;
   return routeUrl(location.pathname,state)===route?validPairingQuestionReturn(stored,route):null;
 }
-// Keep one validated reciprocal control. A meal-price detour landing on a
-// shared table should not require scrolling past the results to find Back.
+// Keep one validated reciprocal control near either the shared results
+// or the separate/no-match count. Never attach an old question to a
+// changed pair; a closed or changed table leaves Back at its home.
 function positionFoodPairingReturn(marker=availablePairingQuestionReturn()){
-  const button=document.querySelector('#pairingQuestionReturn'),home=document.querySelector('#pairingQuestionReturnHome'),table=document.querySelector('#tablePairing'),navigation=document.querySelector('#tablePairingResultsNavigation'),title=document.querySelector('#tablePairingResultsTitle');
-  if(!button||!home||!table||!navigation||!title)return;
-  const beside=Boolean(marker?.foodMeal&&table.open&&!table.hidden&&!navigation.hidden&&tablePairing?.primary===marker.dish&&tablePairing?.second===marker.second);
-  const anchor=beside?title:home;
+  const button=document.querySelector('#pairingQuestionReturn'),home=document.querySelector('#pairingQuestionReturnHome'),table=document.querySelector('#tablePairing'),navigation=document.querySelector('#tablePairingResultsNavigation'),title=document.querySelector('#tablePairingResultsTitle'),count=document.querySelector('#tablePairingCount');
+  if(!button||!home||!table||!navigation||!title||!count)return;
+  const samePair=Boolean(marker?.second&&table.open&&!table.hidden&&tablePairing?.primary===marker.dish&&tablePairing?.second===marker.second);
+  const anchor=samePair?(!navigation.hidden?title:count):home;
   if(button.previousElementSibling===anchor)return;
   const focused=document.activeElement===button;
   anchor.after(button);

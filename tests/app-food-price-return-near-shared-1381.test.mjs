@@ -7,6 +7,6 @@ test('meal price return is the same single control immediately after the shared 
  u.$('#tablePairing').open=true;u.$('#tablePairing').dispatchEvent(new u.win.Event('toggle'));await until(()=>u.$(back).parentElement.id==='tablePairingResultsNavigation');assert.equal(button,u.$(back));u.click(back);await until(()=>u.win.location.href===origin);await until(()=>u.win.document.activeElement?.id==='foodPricePairingJump');assert.equal(button.previousElementSibling.id,'pairingQuestionReturnHome');assert.equal(button.hidden,true);
  }finally{u.close();}
 });
-test('ordinary pairing-question and direct shared links never gain a misleading meal-price return in the table',async()=>{
- const u=await mount('?family=Wine&q='+encodeURIComponent('What pairs with Gumbo Ya Ya and Raw Oysters?'));try{await until(()=>!u.$('#pairingQuestionJump').hidden);u.click('#pairingQuestionJump');await until(()=>!u.$(back).hidden);assert.equal(u.$(back).previousElementSibling.id,'pairingQuestionReturnHome');assert.match(u.$(back).textContent,/Restore previous pairing search/i);}finally{u.close();}
+test('ordinary pairing-question uses the nearby shared return without gaining misleading meal-price wording',async()=>{
+ const u=await mount('?family=Wine&q='+encodeURIComponent('What pairs with Gumbo Ya Ya and Raw Oysters?'));try{await until(()=>!u.$('#pairingQuestionJump').hidden);u.click('#pairingQuestionJump');await until(()=>!u.$(back).hidden);assert.equal(u.$(back).previousElementSibling.id,'tablePairingResultsTitle');assert.match(u.$(back).textContent,/Restore previous pairing search/i);assert.doesNotMatch(u.$(back).textContent,/dish price comparison/);}finally{u.close();}
 });
