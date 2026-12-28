@@ -19,7 +19,7 @@ Verified revision 1350: [PR324](https://github.com/Papasmurf0098/Voodoo-Dink-Lib
 
 ## Data, privacy and offline use
 
-No accounts/keys/packages/telemetry/fees. Saved locally; Restore merges unavailable IDs; shared links public. Never erase blocked/unreadable storage. Preserve `nightcap:v2:*`/backups.
+No accounts/keys/packages/telemetry/fees. Saved locally; Restore merges IDs; public links. Preserve blocked/unreadable storage and `nightcap:v2:*`/backups.
 
 Pinned bytes; menu loads later. Offline repair, manual 25-PDF pack (14 MB), individual saves; storage evictable. Close/reopen tabs after updates. Physical phone/touch/VoiceOver/offline unverified.
 

@@ -1220,6 +1220,8 @@ body { background-color: var(--obsidian); }
 
 /* Explicit meal-menu prices stay compact and separate from specials. */
 .dish-regular-rate { color: var(--ink); overflow-wrap: anywhere; }
+.dish-lookup-choice .dish-meal-price-match { font-size: .875rem; color: var(--ink); overflow-wrap: anywhere; }
+#dishMealPriceRosterScope a, #dishNamedPriceReference a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; overflow-wrap: anywhere; color: var(--green); }
 .selected-dish .dish-regular-prices, .table-second-regular-prices .dish-regular-prices { display: grid; justify-items: start; gap: 3px; margin: 8px 0; min-width: 0; overflow-wrap: anywhere; }
 .selected-dish .dish-regular-prices p, .table-second-regular-prices .dish-regular-prices p { margin: 0; font-size: .875rem; }
 .selected-dish .dish-regular-price-line, .table-second-regular-prices .dish-regular-price-line { color: var(--ink); font-size: .875rem; overflow-wrap: anywhere; }

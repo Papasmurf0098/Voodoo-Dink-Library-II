@@ -1242,6 +1242,25 @@ export function compareDishMealPrices(dish){
   return {lunch,dinner,comparisons};
 }
 
+// Same-dish price changes across ordinary meal menus are a source roster,
+ // not an overall food-price rank or a serving comparison.
+const DISH_MEAL_PRICE_ROSTER_WORDS=Object.freeze({'dinner regular price higher':'dinner-higher','lunch regular price higher':'lunch-higher','same lunch and dinner regular prices':'same'});
+export function parseFoodMealPriceRosterLookup(query){
+  const text=normalizeText(query);return Object.hasOwn(DISH_MEAL_PRICE_ROSTER_WORDS,text)?DISH_MEAL_PRICE_ROSTER_WORDS[text]:'';
+}
+export function exactFoodMealPriceRosterQuery(query){
+  const text=normalizeText(query);
+  const mode=/^(?:which|what) dishes cost more at dinner than lunch$/.test(text)?'dinner-higher':/^(?:which|what) dishes cost more at lunch than dinner$/.test(text)?'lunch-higher':/^(?:which|what) dishes cost the same at (?:lunch and dinner|dinner and lunch)$/.test(text)?'same':'';
+  return mode?{words:Object.keys(DISH_MEAL_PRICE_ROSTER_WORDS).find(key=>DISH_MEAL_PRICE_ROSTER_WORDS[key]===mode),mode}:null;
+}
+export function foodMealPriceRosterMatches(dish,mode,service=''){
+  if(!mode||service&&(!['Lunch','Dinner','Dessert'].includes(service)||!dishServiceMatches(dish,service)))return false;
+  const {lunch,dinner,comparisons}=compareDishMealPrices(dish);
+  if(!comparisons.length)return false;
+  if(mode==='any')return true;
+  if(mode==='same')return comparisons.length===lunch.rate.split(' / ').length&&comparisons.length===dinner.rate.split(' / ').length&&comparisons.every(row=>row.differenceCents===0);
+  return mode==='dinner-higher'?comparisons.some(row=>row.differenceCents>0):mode==='lunch-higher'?comparisons.some(row=>row.differenceCents<0):false;
+}
 // Explicit currency-only shortcuts. Never reinterpret a dish name or the
 // number in a program name. Only actual base regular-menu rate amounts are
 // searched; add-on charges, per-item specials and combinations are excluded.
@@ -1474,7 +1493,7 @@ export function searchBrunchStandaloneOrdering(query='',service=''){
   if(service&&service!=='Brunch')return [];
   const price=parseFoodPriceLookupQuery(query);
   if(price)return price.componentWords?[]:BRUNCH_STANDALONE_ORDERING.filter(row=>regularPricePartMatches(row.rate,price));
-  if(parseFoodWordingLookupQuery(query))return [];
+  if(parseFoodWordingLookupQuery(query)||parseFoodMealPriceRosterLookup(query))return [];
   const normalized=normalizeText(query),explicit=normalized.startsWith('brunch ');
   if((service==='Brunch'&&!normalized)||['brunch sides','brunch side','odds n ends','odds and ends','brunch odds n ends','brunch odds and ends'].includes(normalized))return [...BRUNCH_STANDALONE_ORDERING];
   const term=explicit?normalized.slice(7):normalized;
@@ -1490,8 +1509,8 @@ export function searchBrunchStandaloneOrdering(query='',service=''){
 
 export function searchDishLookup(dishes,query='',service=''){
   const price=parseFoodPriceLookupQuery(query);
-  const wording=price?'':parseFoodWordingLookupQuery(query);
-  return price||wording?dishes.filter(dish=>price?matchingRegularDishPriceRates(dish,price,service).length:recordedFoodWordingMatches(dish,wording,service)).sort((a,b)=>a.name.localeCompare(b.name)):searchDishes(dishes,query,service);
+  const wording=price?'':parseFoodWordingLookupQuery(query),mealRoster=price||wording?'':parseFoodMealPriceRosterLookup(query);
+  return price||wording||mealRoster?dishes.filter(dish=>price?matchingRegularDishPriceRates(dish,price,service).length:wording?recordedFoodWordingMatches(dish,wording,service):foodMealPriceRosterMatches(dish,mealRoster,service)).sort((a,b)=>a.name.localeCompare(b.name)):searchDishes(dishes,query,service);
 }
 
 
