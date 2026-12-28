@@ -46,7 +46,7 @@ a17d8939de3f2f86baf4f19217e3a79a14e74395
 
 ## Verified 1240 (PR309)
 Main 84963e4a0a9a31098b6e6f5198969b575938c5e4; tree 35081fb70dde2d3c38f6ea91e71b61325ee9171a; 2,475/zone,502 paths. [Archive](NEXT_SESSION_HISTORY_through-1240.md) · [Manifest](audits/docs-archive-through-1240.json).
-Candidate 1249 archive. Next: full CI 1241–1249; v40 first-price navigation, Study focus, rapid named detour.
+Candidate 1250 stable breadcrumb DOM and focus; Candidate 1249 archive. Next: full CI 1241–1249; v40 first-price navigation, Study focus, rapid named detour.
 
 ## Verified 1232 (PR308)
 Main 03b9078c92a3fd053c01fed6bcedd451911a684f; tree e1081e7bdd5e1bee152c25b8553f64197ffc59b5; 2,461/zone,496 paths. [Archive](NEXT_SESSION_HISTORY_through-1232.md)

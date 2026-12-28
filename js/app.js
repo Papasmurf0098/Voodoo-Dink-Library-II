@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1249;
+const APP_REVISION = 1250;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -3196,7 +3196,10 @@ function renderLibrary() {
   renderCategories(navigationCounts.categories);
   renderStyleGuide();
   renderStageHeader(results);
-  document.querySelector('#libraryBreadcrumbs').innerHTML = breadcrumbMarkup();
+  const breadcrumb=document.querySelector('#libraryBreadcrumbs'),breadcrumbHtml=breadcrumbMarkup();
+  if(renderedLibraryBreadcrumbMarkup!==breadcrumbHtml||!breadcrumb.firstElementChild){
+    breadcrumb.innerHTML=breadcrumbHtml;renderedLibraryBreadcrumbMarkup=breadcrumbHtml;
+  }
   if (rolodexFamily !== state.family) {
     const index = ROLODEX.findIndex((card) => card.family === state.family);
     if (index >= 0) rolodexIndex = index;
@@ -7115,6 +7118,7 @@ function renderRolodex() {
   document.querySelector('#rolodexStatus').textContent = `${String(rolodexIndex + 1).padStart(2, '0')} / ${String(ROLODEX.length).padStart(2, '0')} · ${ROLODEX[rolodexIndex].label}`;
 }
 
+let renderedLibraryBreadcrumbMarkup=null;
 function breadcrumbMarkup(entry) {
   const family = entry?.family || state.family;
   const category = entry?.category || state.category;
