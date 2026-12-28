@@ -88,4 +88,5 @@ History: [499](METRICS_HISTORY_through-499.md); [635](METRICS_HISTORY_through-63
 [1426](METRICS_HISTORY_through-1426.md).
 [1432](METRICS_HISTORY_through-1432.md).
 1437:2927/zone,652 paths. [1437](METRICS_HISTORY_through-1437.md).
-1444:2946/zone,658 paths; Chrome320×568/root32 exact 4 primary/1 independent; 2 shared and 3+1 separate; exact reader/Back, no short controls, width320. [1444](METRICS_HISTORY_through-1444.md).
+1444:2946/zone,658 paths. [1444](METRICS_HISTORY_through-1444.md).
+1453:2969/zone,664 paths. Chrome320×568/root32 alternatives 34/2,5/23,13/2; two targets 213×67 and 213×97, full visibility/center hit, no overflow. Practice inspection retained answer but removed restore both; candidate1461 regression fix. [1453](METRICS_HISTORY_through-1453.md).
