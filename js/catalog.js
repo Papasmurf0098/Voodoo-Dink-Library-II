@@ -515,7 +515,7 @@ function referenceStrengthMatches(strength,query){
 // Library-only conjunction: numeric reference and affirmative primary note
 // are distinct evidence even when both belong to the same catalog profile.
 const STRENGTH_TASTING_CATEGORY_SUBJECTS=Object.freeze({bourbon:'Bourbon',bourbons:'Bourbon','rye whiskey':'Rye whiskey','rye whiskeys':'Rye whiskey','scotch whisky':'Scotch whisky','scotch whiskies':'Scotch whisky','japanese whisky':'Japanese whisky','irish whiskey':'Irish whiskey','tennessee whiskey':'Tennessee whiskey',gin:'Gin',gins:'Gin',rum:'Rum',rums:'Rum',tequila:'Tequila',tequilas:'Tequila',mezcal:'Mezcal',mezcals:'Mezcal',vodka:'Vodka',vodkas:'Vodka',liqueur:'Liqueur',liqueurs:'Liqueur'});
-function strengthTastingSubject(subject){
+export function strengthTastingSubject(subject){
   const key=normalizeText(subject);
   const family=Object.hasOwn(DRINK_QUESTION_FAMILIES,key)?DRINK_QUESTION_FAMILIES[key]:'';
   const category=Object.hasOwn(STRENGTH_TASTING_CATEGORY_SUBJECTS,key)?STRENGTH_TASTING_CATEGORY_SUBJECTS[key]:'';
