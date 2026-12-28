@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1460;
+const APP_REVISION = 1461;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -6683,9 +6683,9 @@ function strengthTastingStageProspects(){
 }
 // A zero intersection may still have useful separate literal phrases.
 // Count the original and each one-stage destination with identical scope.
-function crossStageSingleProspects(original=state.query,{allowPending=false,table=false}={}){
+function crossStageSingleProspects(original=state.query,{allowPending=false,table=false,allowStudy=false}={}){
   const source=parseCrossStageTastingQuery(original),primary=state.pendingDish||state.dish,second=tablePairing?.second;
-  if(source?.stages.length!==2||state.trainingOnly||state.ingredientsOnly||state.tastingOnly||state.selectedId||studyRound||state.pendingDish&&!allowPending)return [];
+  if(source?.stages.length!==2||state.trainingOnly||state.ingredientsOnly||state.tastingOnly||state.selectedId||studyRound&&!allowStudy||state.pendingDish&&!allowPending)return [];
   if(table?(!primary||!second||primary===second||tablePairing?.primary!==primary||!tablePairing.open||
     state.foodUnavailable&&!allowPending||!state.foodUnavailable&&![primary,second].every(id=>state.food.some(d=>d.id===id&&d.status==='listed'))):hasPrivateSecondDish())return [];
   const group=state.scope==='favorites'?activeSavedGroup():null,members=group?new Set(group.ids):null,scope={...state,dish:primary};
@@ -6699,7 +6699,10 @@ function validCrossStageSingleReturn(marker,targetRoute){
     state.selectedId||state.trainingOnly||state.ingredientsOnly||state.tastingOnly||(!table&&hasPrivateSecondDish())||
     marker.group!==(state.scope==='favorites'?state.savedGroup:'')||marker.table!==collectionPriceTableKey()||typeof marker.originalQuery!=='string')return null;
   if(table&&(marker.dish!==(state.pendingDish||state.dish)||marker.second!==tablePairing?.second))return null;
-  const row=crossStageSingleProspects(marker.originalQuery,{allowPending:true,table}).find(row=>row.stage===marker.stage);
+  // The originating collection entry may be checkpointed just before an
+  // explicit study-to-profile detour. Validate the exact original selection
+  // even during that round; availability still hides controls in practice.
+  const row=crossStageSingleProspects(marker.originalQuery,{allowPending:true,table,allowStudy:true}).find(row=>row.stage===marker.stage);
   if(!row||row.query!==state.query)return null;
   const current={...state,dish:state.pendingDish||state.dish};
   return routeUrl(location.pathname,current)===targetRoute&&routeUrl(location.pathname,{...current,query:marker.originalQuery})===marker.originRoute?marker:null;
