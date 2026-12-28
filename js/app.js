@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1253;
+const APP_REVISION = 1254;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -6159,6 +6159,7 @@ function availableTablePriceRecoveryReturn(){
 function renderTablePairing(results){
   const details=document.querySelector('#tablePairing'),select=document.querySelector('#tablePairingSelect'),count=document.querySelector('#tablePairingCount'),deck=document.querySelector('#tablePairingResults'),more=document.querySelector('[data-action="table-pairing-more"]');
   const clear=document.querySelector('[data-action="table-pairing-clear"]'),program=document.querySelector('#tablePairingProgram'),menuContext=document.querySelector('#tablePairingMenuContext'),recover=document.querySelector('[data-action="table-pairing-browse-all"]');
+  const focusedAction=[more,recover].includes(document.activeElement)?document.activeElement:null;
   const field=document.querySelector('#tablePairingSearch'),searchCount=document.querySelector('#tablePairingSearchCount'),searchClear=document.querySelector('[data-action="table-pairing-search-clear"]');
   const orderingJump=details.querySelector('[data-action="table-ordering-reference"]');
   const hideSearch=()=>{field.disabled=true;searchCount.hidden=true;searchClear.hidden=true;orderingJump.hidden=true;delete orderingJump.dataset.reference;delete orderingJump.dataset.count;};
@@ -6341,6 +6342,13 @@ function renderTablePairing(results){
   more.hidden=visible.length===0||visible.length>=matches.length;
   more.textContent=`Show ${Math.min(TABLE_PAIRING_STEP,Math.max(0,matches.length-visible.length))} more (${visible.length}/${matches.length})`;
   if(activeId&&!focused.isConnected&&!details.hidden&&details.open)([...deck.querySelectorAll('[data-drink-id]')].find(n=>n.dataset.drinkId===activeId)||select).focus({preventScroll:true});
+  // Saved changes in another tab can remove a local paging or recovery
+  // action without a click. Keep focus in the same still-visible workflow.
+  if(focusedAction&&focusedAction.hidden&&!details.hidden&&details.open&&
+     (document.activeElement===focusedAction||document.activeElement===document.body)){
+    const target=focusedAction===more?deck.lastElementChild?.querySelector('.table-pairing-open'):null;
+    (target||select).focus({preventScroll:true});
+  }
 }
 
 function renderDishExamples(results) {
