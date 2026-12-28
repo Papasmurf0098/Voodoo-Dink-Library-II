@@ -89,4 +89,6 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 
 1225: 2,449/zone,490 paths; Study gap443/526/508→8px; exact blocks. [Archive](METRICS_HISTORY_through-1225.md).
 
-1232: 2,461/zone,496 paths. 320×568/root32 local Show opens in one action; Off leaves open and global leaves closed. Beer3/3 $7 rows; Brunch7 rows/5 choices; paired scope height775→734px. First price gap Beer1256/Brunch1737px, next navigation opportunity. Toggle219×146 center-hit; two labeled checkboxes, zero effective short targets/overflow. Both Mimosa rates and Return verified. [Archive](METRICS_HISTORY_through-1232.md).
+1232: 2,461/zone,496 paths; one-action reveal and prior scope height/price gaps verified. [Archive](METRICS_HISTORY_through-1232.md).
+
+1240: 2,475/zone,502 paths. 320×568/root32 named answer four blocks, shortcut four blocks 408px; zero outside/overflow/effective short targets. Exact regular $18 only, Daily $17.99 unit unstated focused and returned; 137/97px source/Return heights. Desktop same-entry stable Daily focus reload verified; rapid initial detour race fixed in 1248 candidate. Group query distinct. [Archive](METRICS_HISTORY_through-1240.md).
