@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1499;
+const APP_REVISION = 1500;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -10927,7 +10927,7 @@ function namedDishMealPriceQuestion(query){
     /^how much (?:more|less|cheaper|more expensive) is (.+) at (?:dinner than lunch|lunch than dinner)$/.exec(text)?.[1]||'';
 }
 function namedPriceQuestionSubject(query){
-  return /^(?:how much is|(?:(?:what is|whats) the )?price of) (.+)$/.exec(normalizeText(query))?.[1]||/^(?:what does|how much does) (.+) cost$/.exec(normalizeText(query))?.[1]||'';
+  return /^(?:how much (?:is|are)|(?:(?:what is|whats) the )?price of) (.+)$/.exec(normalizeText(query))?.[1]||/^(?:what (?:does|do)|how much (?:does|do)) (.+) cost$/.exec(normalizeText(query))?.[1]||'';
 }
 function namedStrengthQuestionIntent(query){
   const text=normalizeText(query),proof=/^(?:what proof is|(?:(?:what is|whats) the )?proof of) (.+)$/.exec(text)?.[1]||'';
@@ -12494,8 +12494,21 @@ function dishScopedPricePairLabel(pair){
   const blocks=['Recorded meal price references',...items.map((item,i)=>scopedPriceIdentity(item)+' · '+(rates[i]?.rate||('price not recorded'+(regularDishPriceNeedsRecheck(item.dish,item.meal)?' · price needs recheck':'')))),'Separate printed amounts only · confirm current price and portion'];
   return {label:blocks.join(' · '),values:rates.filter(Boolean).map(rate=>rate.rate),blocks};
 }
+function scopedDishPriceCard(item){
+  const {dish,meal}=item,rate=getPublishedRegularDishRate(dish,meal),serving=getPublishedRegularDishServing(dish,meal);
+  const amount=rate?'<strong>'+escapeHtml(rate.rate)+'</strong> · price checked '+escapeHtml(rate.checkedAt):
+    regularDishPriceNeedsRecheck(dish,meal)?'Regular '+escapeHtml(meal)+' menu price needs recheck':'No recorded regular price · requested '+escapeHtml(meal)+' regular';
+  const sourceItem={dish,program:meal},links=[];
+  if(rate)links.push(servingComparisonSource(rate.sourceUrl,sourceItem,serving&&serving.sourceUrl===rate.sourceUrl?'Price and portion source':'Price source'));
+  if(serving&&(!rate||serving.sourceUrl!==rate.sourceUrl))links.push(servingComparisonSource(serving.sourceUrl,sourceItem,'Portion source'));
+  return '<section class="serving-comparison-card meal-price-comparison-card"><h4>'+escapeHtml(scopedPriceIdentity(item))+'</h4>'+
+    '<p class="serving-comparison-result meal-price-amount">'+amount+'</p>'+
+    (serving?'<p class="meal-price-serving">'+escapeHtml(regularDishServingText({listedServing:serving}))+'</p>':'')+
+    (rate?.portion?'<p class="meal-price-printed-context">'+escapeHtml(rate.portion)+'</p>':'')+
+    (links.length?'<div class="serving-comparison-sources">'+links.join('')+'</div>':'')+'</section>';
+}
 function dishScopedPricePairMarkup(pair){
-  return '<h3>Recorded meal price references</h3><div class="serving-comparison-grid" role="group" aria-label="Separate recorded meal prices">'+[pair.first,pair.second].map(item=>'<section class="serving-comparison-card meal-price-comparison-card"><h4>'+escapeHtml(scopedPriceIdentity(item))+'</h4>'+regularDishPricesMarkup(item.dish,{table:true,service:item.meal})+'</section>').join('')+'</div><p class="serving-comparison-scope">Separate printed prices only; not a ranking of value, equivalent portions or actual served amounts. Confirm current prices and portions; specials and combination charges are separate.</p>';
+  return '<h3>Recorded meal price references</h3><div class="serving-comparison-grid" role="group" aria-label="Separate recorded meal prices">'+[pair.first,pair.second].map(scopedDishPriceCard).join('')+'</div><p class="serving-comparison-scope">Separate printed prices; not actual servings, serving equivalence or value. Specials and combinations excluded. Confirm current price and portion.</p>';
 }
 function dishPairPriceDifferenceLabel(pair,row){
   return row.label+': '+(row.differenceCents===0?'equal recorded amount':(row.differenceCents>0?pair.first.name:pair.second.name)+' $'+(Math.abs(row.differenceCents)/100).toFixed(2)+' lower');
