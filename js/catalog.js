@@ -513,20 +513,40 @@ function referenceStrengthMatches(strength,query){
 // Library-only conjunction: numeric reference and affirmative primary note
 // are distinct evidence even when both belong to the same catalog profile.
 const STRENGTH_TASTING_CATEGORY_SUBJECTS=Object.freeze({bourbon:'Bourbon',bourbons:'Bourbon','rye whiskey':'Rye whiskey','rye whiskeys':'Rye whiskey','scotch whisky':'Scotch whisky','scotch whiskies':'Scotch whisky','japanese whisky':'Japanese whisky','irish whiskey':'Irish whiskey','tennessee whiskey':'Tennessee whiskey',gin:'Gin',gins:'Gin',rum:'Rum',rums:'Rum',tequila:'Tequila',tequilas:'Tequila',mezcal:'Mezcal',mezcals:'Mezcal',vodka:'Vodka',vodkas:'Vodka',liqueur:'Liqueur',liqueurs:'Liqueur'});
+function strengthTastingSubject(subject){
+  const key=normalizeText(subject);
+  const family=Object.hasOwn(DRINK_QUESTION_FAMILIES,key)?DRINK_QUESTION_FAMILIES[key]:'';
+  const category=Object.hasOwn(STRENGTH_TASTING_CATEGORY_SUBJECTS,key)?STRENGTH_TASTING_CATEGORY_SUBJECTS[key]:'';
+  return family||category?{family,category}:null;
+}
 export function parseLibraryStrengthQuery(query){
   const ordinary=parseReferenceStrengthQuery(query);
   if(ordinary)return ordinary;
-  const raw=String(query||'').trim().replace(/\?$/,'').trim();
+  const raw=String(query||'').trim().replace(/\?$/,'').trim().replace(/\s+/g,' ');
   if(raw.length>160)return null;
-  const match=/^(?:which|what) (.+?) ((?:(?:under|below|less than|at most|up to|over|above|more than|at least) )?\d[^ ]*.*?(?:proof|%\s*(?:abv)?|abv)) (?:has|have) ([a-z0-9]+(?: [a-z0-9]+)*) (?:on|in) the (palate|aroma|body|finish)$/i.exec(raw);
+  const prefix=/^(?:which|what) (.+?) (?:has|have|with) ([a-z0-9]+(?: [a-z0-9]+)*) (?:on|in) the (palate|aroma|body|finish)$/i.exec(raw);
+  const trailing=prefix?null:/^(?:which|what) (.+?) (?:has|have|with) ([a-z0-9]+(?: [a-z0-9]+)*) (?:on|in) the (palate|aroma|body|finish),? (.+)$/i.exec(raw);
+  const match=prefix||trailing;
   if(!match)return null;
-  const subject=normalizeText(match[1]),strength=parseReferenceStrengthQuery(match[2]),groups=positiveReferenceGroups(match[3].toLowerCase());
-  if(!strength||!groups)return null;
-  const family=Object.hasOwn(DRINK_QUESTION_FAMILIES,subject)?DRINK_QUESTION_FAMILIES[subject]:'';
-  const category=Object.hasOwn(STRENGTH_TASTING_CATEGORY_SUBJECTS,subject)?STRENGTH_TASTING_CATEGORY_SUBJECTS[subject]:'';
-  if(!family&&!category)return null;
-  const stage=TASTING_STAGES.find(stage=>stage.toLowerCase()===match[4].toLowerCase());
-  return {...strength,family,category,stage,tastingGroups:groups.sets.map(terms=>terms.join(' '))};
+  let subject,strength;
+  if(trailing){
+    subject=strengthTastingSubject(match[1]);
+    strength=parseReferenceStrengthQuery(match[4]);
+  }else{
+    // Match an entire known subject followed by an entire numeric reference.
+    // The same isolated parser owns cutoffs, ranges and invalid-bound checks.
+    const words=match[1].split(' ');
+    for(let i=1;i<words.length;i++){
+      const candidate=strengthTastingSubject(words.slice(0,i).join(' '));
+      if(!candidate)continue;
+      const bound=parseReferenceStrengthQuery(words.slice(i).join(' '));
+      if(bound){subject=candidate;strength=bound;break;}
+    }
+  }
+  const groups=positiveReferenceGroups(match[2].toLowerCase());
+  if(!strength||!groups||!subject)return null;
+  const stage=TASTING_STAGES.find(stage=>stage.toLowerCase()===match[3].toLowerCase());
+  return {...strength,...subject,stage,tastingGroups:groups.sets.map(terms=>terms.join(' '))};
 }
 export function referenceStrengthTastingRows(entry,query){
   if(!query?.stage||!query.tastingGroups?.length)return [];
