@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1254;
+const APP_REVISION = 1255;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -7837,6 +7837,8 @@ function refreshCompareLibrarySelection(selection){
   if(key===results.dataset.libraryKey)return;
   const activeElement=document.activeElement;
   const focusedId=results.contains(activeElement)?activeElement.dataset.compareId:'';
+  const more=elements.profilePanel.querySelector('[data-action="compare-more"]');
+  const moreFocused=activeElement===more;
   const scoped=results.dataset.libraryScope==='1';
   if(!scoped){syncCompareLibraryScopeControl(results,origin,context,selection);
     if(activeElement?.dataset?.action==='compare-library-scope'&&activeElement.hidden)input.focus({preventScroll:true});
@@ -7846,6 +7848,9 @@ function refreshCompareLibrarySelection(selection){
   if(focusedId){
     const replacement=[...results.children].find(node=>node.dataset.compareId===focusedId);
     (replacement||input).focus({preventScroll:true});
+  }else if(moreFocused&&more?.hidden&&
+    (document.activeElement===more||document.activeElement===document.body)){
+    (results.lastElementChild||input).focus({preventScroll:true});
   }
   rememberProfilePosition();
 }
