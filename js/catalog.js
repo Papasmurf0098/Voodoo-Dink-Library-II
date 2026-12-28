@@ -332,7 +332,7 @@ export function isAdditionalTastingScope(stage) {
 }
 export const TASTING_SEARCH_SCOPES=Object.freeze([...TASTING_STAGES,ADDITIONAL_TASTING_SCOPE,...Object.keys(ADDITIONAL_STAGE_FIELDS)]);
 export const DEFAULT_SORT = 'relevance';
-export const SORT_OPTIONS = Object.freeze(['relevance','name','name-desc','abv-asc','abv-desc','family','confidence','original']);
+export const SORT_OPTIONS = Object.freeze(['relevance','name','name-desc','abv-asc','abv-desc','family','confidence','label-check-priority','original']);
 export const FAMILY_ORDER = ['All', ...globalThis.VoodooDataSchema.families];
 // Match pear and pepper as genuine words/inflections: spearmint and
 // peppermint are herbal evidence, not fruit or pepper spice. Other
@@ -2325,6 +2325,16 @@ export function sortCatalog(entries, sort, query = "", {trainingOnly = false,tas
         const familyDiff = FAMILY_ORDER.indexOf(a.family) - FAMILY_ORDER.indexOf(b.family);
         return familyDiff || a.name.localeCompare(b.name);
       });
+    case 'label-check-priority': {
+      // Optional staff review order, not an assessment of product quality,
+      // actual stock, or safety. Compute each evidence tier once. Keep all
+      // already-filtered entries, and preserve alphabetical ties.
+      const priority=entry=>!needsLabelCheck(entry)?4:
+        /unresolved/i.test(entry.research?.flavorCheck?.status||'')?0:
+        recordedStrengthConflict(entry)?1:getAlternateStrengthReference(entry)?2:3;
+      return result.map(entry=>({entry,tier:priority(entry)}))
+        .sort((a,b)=>a.tier-b.tier||a.entry.name.localeCompare(b.entry.name)).map(row=>row.entry);
+    }
     case 'confidence':
       return result.sort((a, b) => {
         const confidenceDiff = (CONFIDENCE_RANK[a.research?.confidence] ?? 9) - (CONFIDENCE_RANK[b.research?.confidence] ?? 9);

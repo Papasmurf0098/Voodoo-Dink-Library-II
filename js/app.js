@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1476;
+const APP_REVISION = 1477;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -793,6 +793,7 @@ function renderShell() {
               <option value="abv-desc">Reference ABV: High to low</option>
               <option value="family">Family</option>
               <option value="confidence">Confidence</option>
+              <option value="label-check-priority">Label checks · identity first</option>
               <option value="original">Source order</option>
             </select>
           </div>
@@ -4111,8 +4112,9 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
   const conflictActive=state.strengthScope==='menu-strength-conflict';
   const sourceMatchedActive=state.strengthScope==='reference-source-matched';
   const labelCheckActive=state.strengthScope==='label-check-needed';
+  const labelPriorityActive=state.scope!=='recent'&&state.sort==='label-check-priority';
   const menuNonalcoholicActive=state.strengthScope==='menu-nonalcoholic';
-  elements.strengthSortNote.hidden = !showStrengthNote&&!rangeActive&&!conflictActive&&!labelCheckActive&&!sourceMatchedActive&&!menuNonalcoholicActive&&!exactStrength&&state.strengthScope!=='reference';
+  elements.strengthSortNote.hidden = !showStrengthNote&&!rangeActive&&!conflictActive&&!labelCheckActive&&!labelPriorityActive&&!sourceMatchedActive&&!menuNonalcoholicActive&&!exactStrength&&state.strengthScope!=='reference';
   const numeric = showStrengthNote ? results.filter(entry => hasNumericStrength(entry.strength)).length : 0;
   const note = [
     exactStrength?exactStrength.valid?`${formatReferenceStrengthQuery(exactStrength)}${exactStrength.range?' (inclusive range)':exactStrength.cutoff?' ('+(exactStrength.inclusive?'inclusive':'exclusive')+' cutoff)':''}: matching recorded numeric product references only, not measured venue pours or alcohol per serving.${exactStrength.unit==='abv'&&(exactStrength.range?exactStrength.min===0:exactStrength.value===0)?' Menu-designated non-alcoholic is a separate strength-evidence filter.':''}`:'Invalid reference strength or range (use ordered bounds within 0–100% ABV or 0–200 proof).':'',
@@ -4123,6 +4125,7 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
     sourceMatchedActive?'Numeric product references with retrieved exact matching strength evidence; label-dependent and conflicting samples excluded. Not verified venue pours or alcohol per serving.':'',
     menuNonalcoholicActive?MENU_NONALCOHOLIC_SCOPE_TEXT:'',
     conflictActive?'Recorded menu and product ABV disagree for these references. Figures are not verified venue strengths; check the served package or keg.':'',
+    labelPriorityActive?'Label review order only: exact identity or formulation unresolved first, then menu/product strength conflicts, alternate market/version/sample references, other label checks, and remaining matches. Not a risk, quality, or stock ranking.':'',
     labelCheckActive?'Listed profiles with unresolved bottle, vintage, strength or menu ABV evidence. A numeric reference may still need checking. Browsing does not save anything or confirm stock; save individual profiles to your private Label checks list.':''
   ].filter(Boolean).join(' ');
   if (elements.strengthSortNote.textContent !== note) elements.strengthSortNote.textContent = note;
