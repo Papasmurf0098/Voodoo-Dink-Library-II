@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1433;
+const APP_REVISION = 1434;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -7401,7 +7401,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
   const pairingCompareTarget=!fromHistory&&drinkQuestion==='compare'&&drinkQuestionUnit==='pairing-compare'&&elements.profilePanel.querySelector('#compareOutput')?.dataset.compareDish===drinkPairingDishId?elements.profilePanel.querySelector('#comparePairingRow h4'):null;
   const ingredientCompareTarget=!fromHistory&&drinkQuestion==='compare'&&['ingredient-compare','component-compare'].includes(drinkQuestionUnit)?elements.profilePanel.querySelector(drinkQuestionUnit==='component-compare'?'#compareComponentHeading':'#compareRecordedIngredientsHeading'):null;
   const independentCompareTarget=!fromHistory&&drinkQuestion==='compare'&&independentCompareStage(drinkQuestionUnit)?elements.profilePanel.querySelector('#compareIndependentTastingTitle'):null;
-  const tastingCompareTarget=!fromHistory&&drinkQuestion==='compare'&&primaryCompareStage(drinkQuestionUnit)?elements.profilePanel.querySelector('#compareTastingStart'):null;
+  const tastingCompareTarget=!fromHistory&&drinkQuestion==='compare'?(comparisonTwoTastingStages(drinkQuestionUnit)?elements.profilePanel.querySelector('#compareTwoTastingHeading'):primaryCompareStage(drinkQuestionUnit)?elements.profilePanel.querySelector('#compareTastingStart'):null):null;
   const strengthCompareTarget=!fromHistory&&drinkQuestion==='compare'&&['abv-compare','proof-compare'].includes(drinkQuestionUnit)
     ?elements.profilePanel.querySelector('#compareStrengthHeading'):null;
   const strengthQuestionTarget=!fromHistory&&drinkQuestion==='strength'?(elements.profilePanel.querySelector('#profileServiceStrength')||elements.profilePanel.querySelector('#profileOverview')):null;
@@ -9130,6 +9130,7 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen,confirmatio
   const tastingQuestion=exactNamedDrinkComparison(state.query);
   const directTasting=exactComparisonPairMatches(tastingQuestion,left.id,right.id)?primaryCompareStage(tastingQuestion.unit):'';
   const directIndependent=exactComparisonPairMatches(tastingQuestion,left.id,right.id)?independentCompareStage(tastingQuestion.unit):'';
+  const directTwo=exactComparisonPairMatches(tastingQuestion,left.id,right.id)?comparisonTwoTastingStages(tastingQuestion.unit):null;
   const prepareStudy=!studyRound&&!searchTimer&&!searchComposing?comparisonStudyProspect(left,right,state,comparisonDishId(choice),locallyChosenComparisonDish(choice)):null;
   const studyMarkup=comparisonStudyButtonMarkup(prepareStudy);
   output.innerHTML = `<div class="compare-output-heading"><h3 id="compareHeading" tabindex="-1">Drink comparison</h3><div class="compare-output-actions"><button type="button" class="text-button" data-action="share-comparison">Share comparison</button><button class="text-button" data-action="compare-clear">Clear comparison</button></div></div>
@@ -9141,6 +9142,7 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen,confirmatio
     ${independentCount?`<button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-tasting" aria-controls="compareIndependentTasting">Jump to additional tasting (${independentCount} reference${independentCount===1?'':'s'}) ↓</button>`:''}
     ${trainingMarkup||ingredientMarkup?`<button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-recipe" aria-controls="${trainingMarkup?'compareTraining':'compareIngredientRow'}">Jump to ${trainingMarkup?'original training builds':'recorded ingredients'} ↓</button>`:''}
     <div class="compare-columns compare-name-row"><div><strong>${escapeHtml(left.name)}</strong>${tastingEvidenceScopeMarkup(contexts.get(left.id))}</div><div><strong>${escapeHtml(right.name)}</strong>${tastingEvidenceScopeMarkup(contexts.get(right.id))}<button type="button" class="text-button compare-open-profile" data-action="compare-open-profile" data-profile-id="${escapeAttribute(right.id)}" aria-label="Open ${escapeAttribute(right.name)} profile">Open profile ↗</button></div></div>
+    ${comparisonTwoTastingMarkup([left,right],directTwo)}
     ${comparisonSharedPalateMarkup([left,right],contexts)}
     ${tastingRows.map(row=>directTasting===row[0]?directPrimaryTastingMarkup([left,right],row[1],contexts,row[0]):comparisonRowMarkup(row,[left,right])).join('')}
     ${comparisonStrengthMarkup([left,right],strength)}
@@ -10643,6 +10645,13 @@ function namedNumericComparisonIntent(query){
   return null;
 }
 function namedSourceComparisonIntent(query){
+  const requested=/^compare (?:the )?(independent )?(palate|aroma|body|finish) and (palate|aroma|body|finish) (?:for|of) (.+)$/.exec(normalizeText(query));
+  if(requested){
+    const independent=Boolean(requested[1]),stages=[requested[2],requested[3]];
+    if(stages[0]===stages[1]||independent&&stages.includes('body'))return null;
+    const kind=(independent?'independent ':'')+stages.join(' and ');
+    return {words:requested[4],unit:(independent?'independent-compare-two-':'tasting-compare-two-')+stages.join('-'),kind,prefix:'Compare '+kind+' of '};
+  }
   const text=normalizeText(query),tasting=/^compare (?:the )?tasting notes (?:for|of) (.+)$/.exec(text),
     build=/^compare original (?:training )?builds (?:for|of) (.+)$/.exec(text),
     field=/^compare original (?:training )?(ingredients|ingredient lines|build method|batch pour|ice and method|ice|glass and garnish|presentation) (?:for|of) (.+)$/.exec(text),
@@ -10775,6 +10784,10 @@ function singlePairingChoiceIntent(query){
   const intent=namedDrinkDishQuestionIntent(query),dish=intent&&exactListedDishName(intent.dishWords);
   if(!dish||exactListedDrinkName(intent.drinkWords)||possibleListedDishName(intent.drinkWords))return null;
   return {words:intent.drinkWords,historical:false,label:'recorded pairing with '+dish.name+'; missing suggestion is an evidence gap.',question:name=>'Does '+name+' pair with '+dish.name+'?'};
+}
+function comparisonTwoTastingStages(unit){
+  if(!/^(?:tasting|independent)-compare-two-/.test(unit||''))return null;
+  return namedTastingPairStages(unit.replace(/^tasting-compare-two-/,'tasting-two-').replace(/^independent-compare-two-/,'independent-tasting-two-'));
 }
 function primaryCompareStage(unit){
   const stages={'tasting-compare':'Palate','tasting-compare-palate':'Palate','tasting-compare-aroma':'Aroma','tasting-compare-body':'Body','tasting-compare-finish':'Finish'};return Object.hasOwn(stages,unit)?stages[unit]:'';
@@ -11077,6 +11090,33 @@ function exactBuildComparisonAnswer(left,right,field=''){
   const header=['Original training only · not confirmed current house recipes',...(field?[TRAINING_REFERENCE_FIELDS.find(([key])=>key===field)?.[1]]:[])].join(' · ');
   const blocks=[header,...rows.map(row=>row.label),rows.every(row=>row.available)?'open original comparison':'No two-source original comparison · open separate recorded references'];
   return {label:blocks.join(' · '),blocks,values:[left.name,right.name]};
+}
+function twoStageComparisonLabel(pair){
+  const names=pair.stages.map(stage=>pair.independent?stage.slice('Additional '.length):stage.toLowerCase());
+  return pair.independent?'Independent '+names.join(' and '):names[0][0].toUpperCase()+names[0].slice(1)+' and '+names[1];
+}
+function exactTwoTastingComparisonAnswer(left,right,pair){
+  const blocks=[twoStageComparisonLabel(pair)+' comparison · separate references, not verified venue taste',
+    ...[left,right].map(entry=>{
+      const ref=pair.independent?getIndependentTastingReference(entry):null,context=tastingEvidenceContext(entry);
+      if(pair.independent&&!ref)return entry.name+' · no additional independent tasting reference';
+      const rows=namedTwoStageRows(entry,pair).map(row=>row.label+': '+row.text);
+      const scope=pair.independent?ref.sourceName+' · '+ref.dateLabel+' · separate sample':[(context?.label||'Recorded reference'),context?.scope||recipeQuestionScope(entry)||entry.research?.profileLevel||''].filter(Boolean).join(' · ');
+      return [entry.name,...(!pair.independent?[scope]:[]),...rows,...(pair.independent?[scope]:[])].join(' · ');
+    }),'Read full recorded references · confirm bottle/recipe'];
+  return {label:blocks.join(' · '),blocks,values:[left.name,right.name]};
+}
+function comparisonTwoTastingMarkup(entries,pair){
+  if(!pair)return '';
+  return '<section id="compareTwoTasting" class="compare-row" aria-labelledby="compareTwoTastingHeading"><h4 id="compareTwoTastingHeading" tabindex="-1">'+escapeHtml(twoStageComparisonLabel(pair))+'</h4><p class="comparison-hint">Separate references, not verified venue taste or ranking. Full original records follow.</p><div class="compare-columns">'+entries.map(entry=>{
+    const ref=pair.independent?getIndependentTastingReference(entry):null;
+    const name='<p><strong>'+escapeHtml(entry.name)+'</strong></p>';
+    if(pair.independent&&!ref)return '<div>'+name+'<p>no additional independent tasting reference</p></div>';
+    const context=tastingEvidenceContext(entry),scope=pair.independent?'<p class="service-scope">'+escapeHtml(ref.sourceName+' · '+ref.dateLabel+' · separate sample')+'</p>':tastingEvidenceScopeMarkup(context);
+    const rows=namedTwoStageRows(entry,pair,false).map(row=>'<p><strong>'+escapeHtml(row.label)+':</strong> '+escapeHtml(row.text)+'</p>').join('');
+    const link=pair.independent?'<a class="training-source-link" href="'+escapeAttribute(ref.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Read '+escapeHtml(entry.name)+' review ↗</a>':'';
+    return '<div>'+name+scope+rows+link+'</div>';
+  }).join('')+'</div></section>';
 }
 function exactIndependentComparisonAnswer(left,right,stage){
   const label=stage===ADDITIONAL_TASTING_SCOPE?'Independent tasting': 'Independent '+stage.slice('Additional '.length);
@@ -11664,13 +11704,13 @@ function renderDrinkQuestion(){
   }
   if(target){
     const facts={identity:'Recorded identity',origin:'Recorded origin',producer:'Recorded producer'};
-    const comparison=target.mode==='compare'?(target.unit==='pairing-compare'?exactDishPairingComparisonAnswer(target.entry,target.second,target.dish):target.unit==='ingredient-compare'?exactRecordedIngredientComparisonAnswer(target.entry,target.second):target.unit==='component-compare'?exactComponentComparisonAnswer(target.entry,target.second,target.componentWords):isOriginalComparison(target.unit)?exactBuildComparisonAnswer(target.entry,target.second,originalCompareField(target.unit)):target.unit==='tasting-compare'?exactTastingComparisonAnswer(target.entry,target.second):primaryCompareStage(target.unit)?exactTastingStageComparisonAnswer(target.entry,target.second,primaryCompareStage(target.unit)):independentCompareStage(target.unit)?exactIndependentComparisonAnswer(target.entry,target.second,independentCompareStage(target.unit)):target.unit==='price-compare'?exactPriceComparisonAnswer(target.entry,target.second,target.direction):['abv-compare','proof-compare'].includes(target.unit)?exactNumericComparisonAnswer(target.entry,target.second,target.unit,target.direction):null):null;
+    const comparison=target.mode==='compare'?(target.unit==='pairing-compare'?exactDishPairingComparisonAnswer(target.entry,target.second,target.dish):target.unit==='ingredient-compare'?exactRecordedIngredientComparisonAnswer(target.entry,target.second):target.unit==='component-compare'?exactComponentComparisonAnswer(target.entry,target.second,target.componentWords):isOriginalComparison(target.unit)?exactBuildComparisonAnswer(target.entry,target.second,originalCompareField(target.unit)):target.unit==='tasting-compare'?exactTastingComparisonAnswer(target.entry,target.second):comparisonTwoTastingStages(target.unit)?exactTwoTastingComparisonAnswer(target.entry,target.second,comparisonTwoTastingStages(target.unit)):primaryCompareStage(target.unit)?exactTastingStageComparisonAnswer(target.entry,target.second,primaryCompareStage(target.unit)):independentCompareStage(target.unit)?exactIndependentComparisonAnswer(target.entry,target.second,independentCompareStage(target.unit)):target.unit==='price-compare'?exactPriceComparisonAnswer(target.entry,target.second,target.direction):['abv-compare','proof-compare'].includes(target.unit)?exactNumericComparisonAnswer(target.entry,target.second,target.unit,target.direction):null):null;
     const component=target.componentWords&&target.mode!=='compare'?exactDrinkComponentQuestionAnswer(target.entry,target.componentWords):null;
     const stageAnswer=target.mode==='tasting'?(namedTastingPairStages(target.unit)?exactNamedTwoTastingAnswer(target.entry,namedTastingPairStages(target.unit)):namedIndependentTastingStage(target.unit)?exactNamedIndependentTastingAnswer(target.entry,namedIndependentTastingStage(target.unit)):namedPrimaryTastingStage(target.unit)?exactNamedTastingStageAnswer(target.entry,namedPrimaryTastingStage(target.unit)):null):null;
     const rates=target.mode==='price'?getPublishedRegularDrinkPriceRates(target.entry,state.menuSection):[];
     const priceAnswer=target.mode==='price'?exactPriceQuestionAnswer(target.entry,rates):null;
     const label=component?component.label:priceAnswer?priceAnswer.label:target.mode==='availability'?exactAvailabilityQuestionLabel(target.entry):target.mode==='strength'?exactStrengthQuestionLabel(target.entry,target.unit):target.mode==='tasting'?(stageAnswer?.label||exactTastingQuestionLabel(target.entry)):target.mode==='recorded'?exactIngredientQuestionLabel(target.entry):Object.hasOwn(facts,target.mode)?facts[target.mode]+' · '+target.entry.name+' · read profile reference':target.mode==='pairing-check'?exactPairingCheckLabel(target):target.mode==='compare'?(comparison?.label||'Compare '+target.entry.name+' and '+target.second.name+' · keep drink filters'):'Original training build · '+target.entry.name+' · confirm current recipe';
-    const compact=Boolean(target.componentWords)||Boolean(primaryCompareStage(target.unit)||independentCompareStage(target.unit)||originalCompareField(target.unit))||['abv-compare','proof-compare','price-compare','tasting-compare','build-compare','ingredient-compare','pairing-compare'].includes(target.unit)||['price','strength','tasting','recorded','pairing-check','availability'].includes(target.mode);
+    const compact=Boolean(target.componentWords)||Boolean(comparisonTwoTastingStages(target.unit)||primaryCompareStage(target.unit)||independentCompareStage(target.unit)||originalCompareField(target.unit))||['abv-compare','proof-compare','price-compare','tasting-compare','build-compare','ingredient-compare','pairing-compare'].includes(target.unit)||['price','strength','tasting','recorded','pairing-check','availability'].includes(target.mode);
     const values=target.unit==='price-compare'?[target.entry,target.second].flatMap(item=>{const rates=getPublishedRegularDrinkPriceRates(item,state.menuSection);return rates.length===1?[rates[0].rate]:[]}):target.unit==='proof-compare'?[target.entry,target.second].filter(item=>strengthScopeLabel(item.strength)==='Reference ABV'&&Number.isFinite(item.strength?.proof)).map(item=>item.strength.proof+' proof'):target.unit==='abv-compare'?[target.entry,target.second].filter(item=>strengthScopeLabel(item.strength)==='Reference ABV'&&Number.isFinite(item.strength?.abv)).map(item=>formatStrength(item.strength)):rates.length===1?[rates[0].rate]:target.mode==='strength'&&strengthScopeLabel(target.entry.strength)==='Reference ABV'&&Number.isFinite(target.entry.strength?.abv)?[formatStrength(target.entry.strength),...(target.unit==='proof'&&Number.isFinite(target.entry.strength.proof)?[target.entry.strength.proof+' proof']:[])]:[];
     renderDirectAnswer(button,label,compact,stageAnswer?.values||comparison?.values||values,component?.outcomes||comparison?.outcome||'',stageAnswer?.blocks||comparison?.blocks||priceAnswer?.blocks||[]);
   }else renderDirectAnswer(button,'',false);

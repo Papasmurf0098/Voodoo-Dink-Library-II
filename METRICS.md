@@ -89,4 +89,4 @@ History: [499](METRICS_HISTORY_through-499.md); [635](METRICS_HISTORY_through-63
 
 1419:2890/zone,634 paths. [1419](METRICS_HISTORY_through-1419.md).
 
-1426:2905/zone,640 paths. Chrome320×568/root32: separate Back28px,249×59 visible/hit, reader365px; exact row focus restored. Word choices97px each, both fully visible/hit (prior0/2). [1426](METRICS_HISTORY_through-1426.md).
+1426:2905/zone,640 paths. Chrome320/root32: Back visible/hit; both word choices visible (prior0/2). [1426](METRICS_HISTORY_through-1426.md).
