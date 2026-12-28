@@ -25,5 +25,5 @@ test('an explicit scoped budget on an existing table does not offer an unqualifi
 }finally{u.close();}});
 test('zero scoped price results do not disguise removal of non-alcoholic scope as price-only recovery',async()=>{const u=await mount('?dish=raw-oysters&q='+encodeURIComponent('Which non-alcoholic drinks under $1?'));try{
  u.click('#tablePairing summary');await until(()=>u.$('#tablePairingSelect').options.length>1);const sel=u.$('#tablePairingSelect');sel.value='filet';sel.dispatchEvent(new u.win.Event('change',{bubbles:true}));
- assert.equal(u.$('#tablePairingSelect').value,'filet');assert.equal(u.$('[data-action="table-pairing-clear-price"]').hidden,true);
+ assert.equal(u.$('#tablePairingSelect').value,'filet');const b=u.$('[data-action="table-pairing-clear-price"]');assert.equal(b.hidden,false);assert.match(b.textContent,/keep menu-designated non-alcoholic/i);b.click();assert.equal(new URL(u.win.location.href).searchParams.get('strength'),'menu-nonalcoholic');
 }finally{u.close();}});
