@@ -1325,6 +1325,15 @@ body { background-color: var(--obsidian); }
 .daily-drink-reference li small { display: block; font-size: .875rem; color: var(--muted); }
 .dish-kids-reference h3, .dish-kids-reference h4 { margin: 8px 0 4px; color: var(--gold); }
 .dish-kids-reference ul { padding-inline-start: 1.25em; margin-block: 4px 8px; }
+.serving-comparison-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .5rem; min-width: 0; }
+.serving-comparison-card { min-width: 0; overflow-wrap: anywhere; border: 1px solid var(--line); border-radius: 8px; padding: .625rem; background: var(--surface-raised); }
+.serving-comparison-card h4 { margin-top: 0; font-size: 1rem; }
+.serving-comparison-result { margin: .375rem 0; }
+.serving-comparison-result strong { color: var(--gold); }
+.serving-comparison-card p { margin-block: .375rem; }
+.serving-comparison-sources { display: flex; flex-wrap: wrap; gap: .375rem .75rem; min-width: 0; }
+.serving-comparison-scope { color: var(--muted); margin: .625rem 0 0; }
+
 
 .dish-ordering-shortcuts { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-block: 4px; }
 
