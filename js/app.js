@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1250;
+const APP_REVISION = 1251;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -3159,6 +3159,7 @@ function renderLibrary() {
   elements.trainingFieldSelect.value = state.trainingOnly ? state.trainingField : '';
   const focused = document.activeElement;
   const focusKey = ['family', 'category', 'scope', 'density'].find((key) => focused?.dataset?.[key]);
+  const activeFilter = elements.activeFilters.contains(focused) && focused?.dataset?.filter;
   const emptyAction = elements.catalogDeck.contains(focused) && focused?.closest('.empty-state') && focused?.dataset?.action;
   const cardKey = elements.catalogDeck.contains(focused) ? ['drinkId', 'favoriteId'].find(key => focused?.dataset?.[key]) : null;
   const cardAttribute = cardKey === 'drinkId' ? 'data-drink-id' : 'data-favorite-id';
@@ -3227,6 +3228,10 @@ function renderLibrary() {
   document.querySelectorAll('[data-action="random"]').forEach((button) => { button.disabled = noResults; });
   if (focusKey && !focused.isConnected) {
     [...document.querySelectorAll(`[data-${focusKey}]`)].find((node) => node.dataset[focusKey] === focused.dataset[focusKey])?.focus({ preventScroll: true });
+  } else if (activeFilter && !focused.isConnected && !state.selectedId && !elements.catalogDeck.hidden) {
+    // A cross-tab edit can remove the selected Saved group. Don't leave
+    // keyboard focus on the document body or focus an unrelated chip.
+    elements.resultCount.focus({preventScroll:true});
   } else if (emptyAction && !focused.isConnected && !state.selectedId && !elements.catalogDeck.hidden) {
     // The old recovery action may now have a different scope; don't focus it
     // as though it were the same choice.
@@ -3388,7 +3393,22 @@ function renderActiveFilters() {
   `).join('');
   if (markup === renderedFiltersMarkup) return;
   renderedFiltersMarkup = markup;
-  elements.activeFilters.innerHTML = markup;
+  // Retain unchanged chips when another filter disappears or changes.
+  // Removing obsolete nodes first avoids moving or blurring surviving chips.
+  const template=document.createElement('template');
+  template.innerHTML=markup;
+  const wanted=[...template.content.children];
+  const old=new Map([...elements.activeFilters.children].map(node=>[node.dataset.filter,node]));
+  const exact=wanted.map(node=>{
+    const prior=old.get(node.dataset.filter);
+    return prior?.outerHTML===node.outerHTML?prior:node;
+  });
+  const retained=new Set(exact);
+  for(const child of [...elements.activeFilters.children])if(!retained.has(child))child.remove();
+  for(const [index,child] of exact.entries()){
+    const current=elements.activeFilters.children[index]||null;
+    if(current!==child)elements.activeFilters.insertBefore(child,current);
+  }
 }
 
 // Explicit submission can land on a source-only answer or a counted section
