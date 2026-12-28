@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1330;
+const APP_REVISION = 1331;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -10583,7 +10583,8 @@ function numericQuestionQualification(entry,includesProof=false){
   const info=productStrengthEvidenceInfo(entry);
   if(recordedStrengthConflict(entry))return 'menu differs';
   if(info?.status==='conflict')return 'strength sources differ';
-  if(getAlternateStrengthReference(entry))return 'alternate reference in profile';
+  const alternate=getAlternateStrengthReference(entry);
+  if(alternate)return (alternate.kind==='sample'?'Reviewed sample lists':alternate.kind==='label'?'Producer label shows':'Alternate market lists')+' '+alternateStrengthNumbers(alternate)+(alternate.scopeLabel?' ('+alternate.scopeLabel+')':'')+(includesProof&&!Number.isFinite(alternate.proof)?' · alternate proof not stated':'')+' · check label';
   if(info?.status==='label-check')return info.label;
   if(info?.status==='recorded-only')return 'numeric source not confirmed';
   if(info?.status==='matched'&&(info.source?.numericScope==='proof-only'||
