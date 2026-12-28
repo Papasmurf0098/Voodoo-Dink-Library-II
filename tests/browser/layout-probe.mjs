@@ -70,6 +70,7 @@ export const SCENARIOS=Object.freeze({
   'regular-placement-brunch':'../../?family=Cocktail&menuSection=brunch',
   'alternate-proof-two':'../../?q=Which+has+higher+proof+Don+Julio+70+Cristalino+or+Don+Julio+1942%3F',
   'regular-extrema-brunch':'../../?q=What+are+the+cheapest+brunch+cocktails%3F',
+  'regular-extrema-table':'../../?dish=burger&q=Which+soft+drinks+are+cheapest%3F',
 });
 // Test-only root text scaling. It is not iOS Dynamic Type, page zoom, or
 // a guarantee that px-based app text responds to this simulation.
