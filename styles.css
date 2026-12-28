@@ -1335,6 +1335,14 @@ body { background-color: var(--obsidian); }
 .serving-comparison-card p { margin-block: clamp(4px, 1.5vw, 6px); }
 .serving-comparison-sources { display: flex; flex-wrap: wrap; gap: .375rem .75rem; min-width: 0; }
 .serving-comparison-scope { color: var(--muted); margin: clamp(6px, 1.5vw, 10px) 0 0; }
+/* The live 320px/200% reader had 14px finder and 8px lookup gutters.
+   Recover 18px across those nested gutters only while a two-source card is visible.
+   Keep the inner card, font sizes, outline clearance and hit targets unchanged. */
+@media (max-width: 400px) {
+  .pairing-finder.has-scoped-comparison { padding-inline: 8px; }
+  #dishNamedPriceReference.serving-comparison-reference:not([hidden]) { margin-inline: -3px; }
+}
+
 
 
 .dish-ordering-shortcuts { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-block: 4px; }
