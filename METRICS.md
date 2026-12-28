@@ -78,4 +78,4 @@ History: [499](METRICS_HISTORY_through-499.md) · [635](METRICS_HISTORY_through-
 1288: 2565/zone,538 paths. [1288](METRICS_HISTORY_through-1288.md).
 1294:2577/zone,544 paths; Chrome320×568/root32 orgeat0→2→0 exact focus, return97px/scope161px fully visible/center hit, no overflow/short targets measured. Beer0→13→study→0 focused. [1294](METRICS_HISTORY_through-1294.md).
 1303:2597/zone,550 paths; restore above viewport after clear (−1615px), Candidate1309 addresses. [1303](METRICS_HISTORY_through-1303.md).
-1308:2610/zone,556 paths; Chrome320×568/root32 compound question yielded Bellini/Mimosa, budget $1 clearance 0→2→0, exact query and focus restored; section/ingredient preserved. No measured overflow/effective short targets. [1308](METRICS_HISTORY_through-1308.md).
+1308:2610/zone,556 paths; Chrome320×568/root32 compound question 0→2→0, exact query and focus restored; no overflow/effective short targets. [1308](METRICS_HISTORY_through-1308.md).
