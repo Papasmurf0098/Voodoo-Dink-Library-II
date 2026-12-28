@@ -5,7 +5,7 @@ import { pairingGuidance, pairingExamples, splitSharedPairingCautions } from './
 import { partitionSources, accessStatusLabel, reviewStatusLabel, getIndependentTastingReference, getProductStrengthReference, getAlternateStrengthReference, getWhiskeyMenuAvailabilityQualifier } from './provenance.js';
 import { FILTER_DEFAULTS, readRoute, routeUrl, profileUrl, comparisonUrl, resolveDishRoute } from './route.js';
 import {
-  FAMILY_ORDER, DRINK_QUESTION_FAMILIES,
+  FAMILY_ORDER, DRINK_QUESTION_FAMILIES, positiveReferenceTerms, positiveReferenceGroups,
   BEVERAGE_MENU_SECTIONS, BEVERAGE_SERVICE_WINDOWS, HAPPY_HOUR_RATE_REFERENCE, getPublishedCocktailProgramRate, getPublishedRegularCocktailPrices, getPublishedBrunchCocktailPrices, getPublishedOtherMenuPrice, beverageMenuPriceNeedsRecheck, BOURBON_BASH_GROUP_NOTE, DAILY_BEVERAGE_SPECIAL_CHECKED_AT, beverageMenuSectionFamily, beverageMenuSectionServiceCheckedAt, beverageMenuSectionCheckedAt, getBeverageMenuSections, getBeverageProgramContext, getDailyDrinkSpecialRows, DAILY_DRINK_GROUP_RATES, exactMenuSectionQuery, relatedDrinkProgramSection, DRINK_PROGRAM_STUDY_SCOPES, drinkProgramStudyScope, getDrinkProgramStudyCards,
   DEFAULT_SORT,
   FLAVOR_FILTERS,
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1278;
+const APP_REVISION = 1279;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -3606,7 +3606,7 @@ function regularPriceRangeNote(query){
   return query.valid?' Inclusive range: both endpoints count.':' Invalid price range: enter the lower amount first.';
 }
 function regularPriceSubjectNote(query){
-  return [query?.family?query.family+' family only.':'',query?.nonalcoholic?MENU_NONALCOHOLIC_SCOPE_TEXT:''].filter(Boolean).join(' ');
+  return [query?.family?query.family+' family only.':'',query?.nonalcoholic?MENU_NONALCOHOLIC_SCOPE_TEXT:'',query?.ingredientWords?'Recorded ingredient words: '+query.ingredientWords+'. Not allergen verification or confirmation of the current recipe.':''].filter(Boolean).join(' ');
 }
 function activeRegularDrinkPriceQuery(){
   return !state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly?parseRegularDrinkPriceQuery(state.query):null;
@@ -3614,7 +3614,7 @@ function activeRegularDrinkPriceQuery(){
 // The currency expression may also explicitly name a corpus. Remove the
 // amount without discarding that subject, or refuse a conflicting selection.
 function priceOnlyClearPatch(price=activeRegularDrinkPriceQuery(),selection=state){
-  if(!price)return null;
+  if(!price||price.ingredientWords)return null;
   if(price.family&&selection.family!=='All'&&selection.family!==price.family)return null;
   if(price.nonalcoholic&&(selection.menu&&selection.menu!=='listed'||selection.strengthScope&&selection.strengthScope!=='menu-nonalcoholic'))return null;
   return {query:'',...(price.family?{family:price.family}:{}),...(price.nonalcoholic?{menu:'listed',strengthScope:'menu-nonalcoholic'}:{})};
@@ -6467,10 +6467,10 @@ function trainingCardMarkup(entry) {
   </div>`;
 }
 
-function ingredientCardMarkup(entry) {
-  const rows=ingredientMatchLines(entry,state.query);
+function ingredientCardMarkup(entry,query=state.query) {
+  const rows=ingredientMatchLines(entry,query);
   const visible=rows.slice(0,4);
-  return `<div class="card-training-match card-ingredient-match"><strong>${normalizeText(state.query)?'Matching ingredient references':'Recorded ingredient references'}</strong>
+  return `<div class="card-training-match card-ingredient-match"><strong>${normalizeText(query)?'Matching ingredient references':'Recorded ingredient references'}</strong>
     <ul>${visible.map(line=>`<li>${escapeHtml(line)}</li>`).join('')}</ul>
     ${rows.length>visible.length?`<small>${rows.length-visible.length} more matching references; open profile for full list.</small>`:''}
   </div>`;
@@ -6494,6 +6494,8 @@ function tastingCardMarkup(entry,{pairing=false}={}) {
 }
 
 function searchContextMarkup(entry) {
+  const price=activeRegularDrinkPriceQuery();
+  if(price?.ingredientWords)return ingredientCardMarkup(entry,'"'+price.ingredientWords+'"');
   if (!normalizeText(state.query)||activeExactStrengthQuery()||activeRegularDrinkPriceQuery()||activeMenuAvailabilityQuery()) return '';
   const {labels,direct,partialWord} = searchMatchContext(entry,state.query);
   if (!labels.length) return '';
@@ -10516,18 +10518,6 @@ function renderDirectAnswer(button,label,compact,values=[],outcome='',blocks=[])
 // Explicit positive ingredient-word questions route to the existing recorded
 // reference search. No inference of current recipes, negation, or allergy
 // safety; only candidate words present in the immutable recorded corpus.
-function positiveReferenceTerms(words){
-  const terms=words.split(' ');
-  return words.length<=64&&terms.length<=5&&terms.every(term=>/^[a-z0-9]+$/.test(term))&&!terms.some(term=>/^(?:no|not|without|free|exclude|excluding|avoid|and|or|allerg.*|safe|unsafe|dietary|intoleran.*)$/.test(term))?terms:null;
-}
-// Keep the same positive-word and length rules in both source queries.
-function positiveReferenceGroups(request){
-  const groups=request.split(' and ');
-  if(groups.length>2||groups.some(group=>!group))return null;
-  const sets=groups.map(positiveReferenceTerms),terms=sets.every(Boolean)?sets.flat():null;
-  if(!terms||terms.length>5||request.length>64||groups.length===2&&groups[0]===groups[1])return null;
-  return {sets,words:terms.join(' '),request:groups.length===2?request:''};
-}
 function tastingQuestionIntent(query){
   const text=normalizeText(query),independent=/^(?:what|which) (.+?) have (.+) in (?:the )?(?:additional|independent) (palate|nose|aroma|finish) (?:notes|references)$/.exec(text);
   const match=independent||/^(?:what|which) (.+?) have (.+) (?:on|in) the (palate|nose|aroma|finish)$/.exec(text);
@@ -11505,7 +11495,7 @@ function emptyState(counts,strengthCounts=new Map(),tastingCounts=new Map(),dish
     ? filterCatalog(state.entries,{...state,...priceClearPatch},{members:group?new Set(group.ids):null}).length:0;
   const priceClearLabel=priceQuery?.nonalcoholic?'Clear price · keep menu-designated non-alcoholic':priceQuery?.family?'Clear price · keep '+priceQuery.family:'Clear price search only';
   if(priceQuery&&!isEmptyCollection){
-    copy=priceQuery.kind==='range'&&!priceQuery.valid?['Invalid price range',regularPriceRangeNote(priceQuery).trim()]:['No matching published regular prices','No exact regular menu price fits this search and selection. Unknown prices and specials are separate; this does not mean the drink is unavailable.'];
+    copy=priceQuery.kind==='range'&&!priceQuery.valid?['Invalid price range',regularPriceRangeNote(priceQuery).trim()]:priceQuery.ingredientWords?['No joint recorded ingredient and price match','No matching recorded words and regular price in this selection. Unknown prices and specials are separate; missing wording is not evidence of absence. Not allergen verification.']:['No matching published regular prices','No exact regular menu price fits this search and selection. Unknown prices and specials are separate; this does not mean the drink is unavailable.'];
   }
 
   return `<div class="empty-state">
