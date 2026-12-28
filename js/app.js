@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1268;
+const APP_REVISION = 1269;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -2984,7 +2984,7 @@ function refreshExplorationReturn(){
   const choice=origin&&marker?.second&&origin.id===marker.id&&referenceExploreKey(origin)===marker.key&&
     referenceExploreReturnMatches(marker)&&referenceExploreChoices(origin,marker.stage,marker.dish+'|'+marker.second).find(option=>option.note===marker.note);
   const shared=Boolean(choice&&!nav.hidden);
-  const menuDesignation=!nav.hidden&&state.strengthScope==='menu-nonalcoholic'?MENU_NONALCOHOLIC_SCOPE_TEXT:'';
+  const menuDesignation=!nav.hidden&&(state.strengthScope==='menu-nonalcoholic'||activeRegularDrinkPriceQuery()?.nonalcoholic)?MENU_NONALCOHOLIC_SCOPE_TEXT:'';
   button.hidden=!origin||Boolean(marker?.second&&!shared);
   const comparison=origin&&!studyRound&&comparisonStudyReturnMatches(history.state?.voodoo?.comparisonStudyReturn,location.pathname+location.search);
   const label=origin?(comparison?'Return to comparison':'Return to '+origin.name):'';
@@ -3794,7 +3794,7 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
   const priceNote=document.querySelector('#drinkPriceLookupScope');
   const matchedSource=exactPrice?visible.flatMap(entry=>matchingRegularDrinkPriceRates(entry,exactPrice,state.menuSection))[0]:null;
   const priceLink=matchedSource&&safeUrl(matchedSource.sourceUrl);
-  const noteMarkup=exactPrice?'Published regular drink price search. Each match has at least one listed amount in the selected menu context. Printed price units remain distinct, not a common per-person or per-drink budget; special rates and unknown prices are separate. Confirm current price, unit and service.'+regularPriceRangeNote(exactPrice)+(priceLink?` Checked ${escapeHtml(matchedSource.checkedAt)}. <a href="${escapeAttribute(priceLink)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular drink menu price source (opens in a new tab)">Menu source ↗</a>`:''):'';
+  const noteMarkup=exactPrice?'Published regular drink price search. Each match has at least one listed amount in the selected menu context. Printed price units remain distinct, not a common per-person or per-drink budget; special rates and unknown prices are separate. Confirm current price, unit and service.'+regularPriceRangeNote(exactPrice)+(exactPrice.nonalcoholic?' '+MENU_NONALCOHOLIC_SCOPE_TEXT:'')+(priceLink?` Checked ${escapeHtml(matchedSource.checkedAt)}. <a href="${escapeAttribute(priceLink)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular drink menu price source (opens in a new tab)">Menu source ↗</a>`:''):'';
   if(priceNote.innerHTML!==noteMarkup){if(priceNote.contains(document.activeElement))elements.resultCount.focus({preventScroll:true});priceNote.innerHTML=noteMarkup;}
   priceNote.hidden=!exactPrice||Boolean(studyRound);
   const availabilityNote=document.querySelector('#drinkAvailabilityLookupScope');
@@ -5608,7 +5608,8 @@ function separateTableSelection(){
   const budget=activeRegularDrinkPriceQuery();
   // Only expand the already-supported exact legacy scope to explicit
   // regular budgets. Other restrictive non-alcoholic combinations remain closed.
-  const nonalcoholic=Boolean(budget&&state.menu==='listed'&&state.strengthScope==='menu-nonalcoholic');
+  const nonalcoholic=Boolean(budget&&(budget.nonalcoholic||state.menu==='listed'&&state.strengthScope==='menu-nonalcoholic'));
+  if(budget?.nonalcoholic&&state.strengthScope&&state.strengthScope!=='menu-nonalcoholic')return null;
   if(state.query.trim()&&(!budget||budget.valid===false))return null;
   if(state.family==='All'&&state.category==='All'&&!budget&&!nonalcoholic)return null;
   if(!Object.entries(FILTER_DEFAULTS).every(([key,value])=>['dish','dishLegacy','query','family','category','menu','menuSection'].includes(key)||(nonalcoholic&&key==='strengthScope')||state[key]===value))return null;
@@ -6154,8 +6155,12 @@ function renderTableSecondMenuContext(primary,second){
 // A price-only recovery is useful only when removing that exact query
 // produces shared suggestions under every other active collection filter.
 function tablePriceRecoveryProspect(currentCount=null){
-  const primary=state.dish,second=tablePairing?.second;
-  if(!activeRegularDrinkPriceQuery()||searchTimer||searchComposing||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||
+  const primary=state.dish,second=tablePairing?.second,budget=activeRegularDrinkPriceQuery();
+  // A compound query carries a designation as well as its price. Clearing
+  // the whole query is not a price-only recovery unless both constraints
+  // already live in the selected filters.
+  if(budget?.nonalcoholic&&(state.menu!=='listed'||state.strengthScope!=='menu-nonalcoholic'))return null;
+  if(!budget||searchTimer||searchComposing||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||
      !primary||!second||primary===second||tablePairing?.primary!==primary||!tablePairing.open||
      ![primary,second].every(id=>state.food.some(d=>d.id===id&&d.status==='listed')))return null;
   if(currentCount===null?getFiltered().some(entry=>hasExactTablePairing(entry,primary,second)):currentCount!==0)return null;

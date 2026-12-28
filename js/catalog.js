@@ -1251,8 +1251,9 @@ export function exactFoodBudgetQuery(query){
 export function parseRegularDrinkPriceQuery(query){
   const direct=parseRegularDishPriceQuery(query);if(direct)return direct;
   const raw=String(query||'').trim().replace(/\?$/,'').trim();
-  const match=/^(?:(?:show(?: me)?|what|which)\s+)?(?:the\s+)?(?:drinks|beverages)(?:\s+are)?\s+(.+)$/i.exec(raw);
-  return match?parseRegularDishPriceQuery(match[1]):null;
+  const match=/^(?:(?:show(?: me)?|what|which)\s+)?(?:the\s+)?(non[- ]?alcoholic\s+)?(?:drinks|beverages)(?:\s+are)?\s+(.+)$/i.exec(raw);
+  const price=match?parseRegularDishPriceQuery(match[2]):null;
+  return price&&match[1]?{...price,nonalcoholic:true}:price;
 }
 function regularPricePartMatches(part,query){
   const match=String(part).match(/^\$([0-9]+)(?:\.([0-9]{1,2}))?(?=\s|$)/);
@@ -1268,7 +1269,8 @@ export function getPublishedRegularDrinkPriceRates(entry,section=''){
   return rows.filter(rate=>!section||rate.section===section);
 }
 export function matchingRegularDrinkPriceRates(entry,query,section=''){
-  return query?getPublishedRegularDrinkPriceRates(entry,section).filter(rate=>regularPricePartMatches(rate.rate,query)):[];
+  if(!query||query.nonalcoholic&&(entry.menu?.status!=='listed'||strengthScope(entry.strength)!=='menu-nonalcoholic'))return [];
+  return getPublishedRegularDrinkPriceRates(entry,section).filter(rate=>regularPricePartMatches(rate.rate,query));
 }
 export function matchingRegularDishPriceRates(dish,query,service=''){
   if(!query||!['','Lunch','Dinner','Brunch','Dessert'].includes(service))return [];
