@@ -68,26 +68,27 @@ Immutable archive manifests are indexed in [README](README.md).
 **Verified 1217:** 2,436/zone,484 paths. [PR306](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/306) · [Archive](RELEASE_NOTES_HISTORY_through-1217.md). Separate scoped price scan, v34 QA.
 **Verified 1225:** 2,449/zone,490 paths; [PR307](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/307) · [Archive](RELEASE_NOTES_HISTORY_through-1225.md). Adjacent Study, exact blocks and v36 QA.
 **Verified 1232:** 2,461/zone,496 paths. [PR308](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/308) · [Archive](RELEASE_NOTES_HISTORY_through-1232.md). One-action reveal and scoped price shortcut.
-Candidate 1233–1240: exact named special detour, price blocks, reload, v38 QA, exact group questions and archive.
+**Verified 1240:** 2,475/zone,502 paths. [PR309](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/309) · [Archive](RELEASE_NOTES_HISTORY_through-1240.md). Brunch group and source recovery.
+Candidate 1241–1249: first price jump/return/off-preview, v40 QA, Study focus, price help, rapid detour and archive.
 Candidate 1194, Candidate 1193, Candidate 1192, Candidate 1191, Candidate 1190, Candidate 1189, Candidate 1188, Candidate 1187, Candidate 1186, Candidate 1185, Candidate 1184 · exact archive above.
 
-Verified Candidate 1183, Candidate 1182, Candidate 1181, Candidate 1180, Candidate 1179, Candidate 1178, Candidate 1177, Candidate 1176 · [full release](RELEASE_NOTES_HISTORY_through-1183.md).
+Verified Candidate 1183, Candidate 1182, Candidate 1181, Candidate 1180, Candidate 1179, Candidate 1178, Candidate 1177, Candidate 1176 · archive 1183.
 
-Verified Candidate 1175, Candidate 1174, Candidate 1173, Candidate 1172, Candidate 1171, Candidate 1170, Candidate 1169, Candidate 1168, Candidate 1167 · [full release](RELEASE_NOTES_HISTORY_through-1175.md).
+Verified Candidate 1175, Candidate 1174, Candidate 1173, Candidate 1172, Candidate 1171, Candidate 1170, Candidate 1169, Candidate 1168, Candidate 1167 · archive 1175.
 
-Verified Candidate 1166, Candidate 1165, Candidate 1164, Candidate 1163, Candidate 1162, Candidate 1161, Candidate 1160, Candidate 1159 · [full release](RELEASE_NOTES_HISTORY_through-1166.md).
+Verified Candidate 1166, Candidate 1165, Candidate 1164, Candidate 1163, Candidate 1162, Candidate 1161, Candidate 1160, Candidate 1159 · archive 1166.
 
-Verified Candidate 1158, Candidate 1157, Candidate 1156, Candidate 1155, Candidate 1154, Candidate 1153 · [full release](RELEASE_NOTES_HISTORY_through-1158.md).
+Verified Candidate 1158, Candidate 1157, Candidate 1156, Candidate 1155, Candidate 1154, Candidate 1153 · archive 1158.
 
 Verified Candidate 1152, Candidate 1151, Candidate 1150, Candidate 1149, Candidate 1148, Candidate 1147: [full release](RELEASE_NOTES_HISTORY_through-1152.md).
 
-Candidate 1146, Candidate 1145, Candidate 1144, Candidate 1143, Candidate 1142, Candidate 1141, Candidate 1140, Candidate 1139 · [archive](RELEASE_NOTES_HISTORY_through-1146.md).
+Candidate 1146, Candidate 1145, Candidate 1144, Candidate 1143, Candidate 1142, Candidate 1141, Candidate 1140, Candidate 1139 · archive 1146.
 
-Candidate 1138, Candidate 1137, Candidate 1136, Candidate 1135, Candidate 1134 · [archive](RELEASE_NOTES_HISTORY_through-1138.md).
+Candidate 1138, Candidate 1137, Candidate 1136, Candidate 1135, Candidate 1134 · archive 1138.
 
-**1113–1117:** [Exact archived candidate notes](RELEASE_NOTES_HISTORY_through-1117.md).
+**1113–1117:** archive 1117.
 
-**1108–1112:** [Exact archived candidate notes](RELEASE_NOTES_HISTORY_through-1112.md).
+**1108–1112:** archive 1112.
 
 **1103–1107:** [exact release record](RELEASE_NOTES_HISTORY_through-1107.md).
 
@@ -95,23 +96,23 @@ Candidate 1138, Candidate 1137, Candidate 1136, Candidate 1135, Candidate 1134 �
 
 **Published candidates 1042–1071:** Exact chronological descriptions and results remain in the [1071 release archive](RELEASE_NOTES_HISTORY_through-1071.md).
 
-**1036–1041:** [1041 release archive](RELEASE_NOTES_HISTORY_through-1041.md).
+**1036–1041:** archive 1041.
 
-**1031–1035:** [1035 release archive](RELEASE_NOTES_HISTORY_through-1035.md).
+**1031–1035:** archive 1035.
 
 **1025–1030:** [1030 release archive](RELEASE_NOTES_HISTORY_through-1030.md).
 
-**1019–1024:** [1024 release archive](RELEASE_NOTES_HISTORY_through-1024.md).
+**1019–1024:** archive 1024.
 
 **1013–1018:** [1018 release archive](RELEASE_NOTES_HISTORY_through-1018.md).
 
-**1007–1012:** [1012 release archive](RELEASE_NOTES_HISTORY_through-1012.md).
+**1007–1012:** archive 1012.
 
 **1000–1006:** [1006 release archive](RELEASE_NOTES_HISTORY_through-1006.md).
 
 **993–999:** [999 release archive](RELEASE_NOTES_HISTORY_through-999.md).
 
-**988–992:** [992 release archive](RELEASE_NOTES_HISTORY_through-992.md).
+**988–992:** archive 992.
 
 **960–965:** [965 release archive](RELEASE_NOTES_HISTORY_through-965.md).
 
@@ -130,7 +131,7 @@ Candidate 925 · Candidate 926 · Candidate 927 · Candidate 928 · Candidate 92
 [v971](RELEASE_NOTES_HISTORY_through-971.md).
 [v976](RELEASE_NOTES_HISTORY_through-976.md).
 [v987](RELEASE_NOTES_HISTORY_through-987.md).
-[Archive 1051](RELEASE_NOTES_HISTORY_through-1051.md).
-[Archive 1056](RELEASE_NOTES_HISTORY_through-1056.md).
+archive 1051.
+archive 1056.
 [Archive 1061](RELEASE_NOTES_HISTORY_through-1061.md).
 [Archive 1066](RELEASE_NOTES_HISTORY_through-1066.md).

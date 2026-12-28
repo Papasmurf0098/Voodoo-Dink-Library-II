@@ -4,7 +4,7 @@ Immutable archive manifests are indexed in [README](README.md).
 
 | Priority | Work | Acceptance / guard |
 |---|---|---|
-| 1 | Direct-answer layout | Preserve visible toolbar and exact source focus; adjacency and exact blocks verified; one-action price/Brunch shortcut verified; next exact source detour and first-price navigation. |
+| 1 | Direct-answer layout | Preserve visible toolbar and exact source focus; adjacency and exact blocks verified; one-action price/Brunch shortcut verified; exact source detour and reload verified; next first-price navigation and rapid-focus guard. |
 | 1 | Practical restaurant-service friction | Reduce service taps without stock/allergen inference. Scope choices verified shorter; Shorter labels and Compact verified; separate price scan and narrow gutters verified; identify next service friction. |
 | 1 | Alternate-market strength variance | Monkey Shoulder alternate 43% vs stored40% scoped separately; label check, not a venue claim. Add variants only with exact evidence. |
 | 2 | Evidence breadth | 301 supplemental references. Add only materially distinct exact samples. Unresolved private barrels/flights and variants require source/label evidence; Proverb independent dated reference withheld after Dec27 search. |
@@ -84,3 +84,5 @@ Exact historical snapshots: [Through 499](BACKLOG_HISTORY_through-499.md) · [Th
 [Archive 1225](BACKLOG_HISTORY_through-1225.md).
 
 [Archive 1232](BACKLOG_HISTORY_through-1232.md).
+
+[Archive 1240](BACKLOG_HISTORY_through-1240.md).
