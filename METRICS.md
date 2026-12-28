@@ -10,10 +10,10 @@ Immutable archive manifests are indexed in [README](README.md).
 | Food | 67 listed / 70 stored; 838 editorial pairing suggestions; 65/67 with reviewed nonalcoholic suggestions. |
 | Original training | 25 sheets, 237 exact lines. |
 | Supplemental samples | 301; exact archive. |
-| Verified 1076–1107 | 2,031→2,110 tests/zone; 350→386 exact paths. Archived. |
-| Verified 1112–1127 | 2,137→2,189 tests/zone; 393→405 paths. Archived. |
-| Verified 1133–1146 | 2,212→2,258 tests/zone,411→424 paths; exact Archived. |
-| Physical device | Simulated only; iPhone/VoiceOver/offline unverified. |
+| 1076–1107 | 2031→2110/zone;350→386 paths. |
+| 1112–1127 | 2137→2189/zone;393→405 paths. |
+| 1133–1146 | 2212→2258/zone;411→424 paths. |
+| Physical device | iPhone/VoiceOver/offline unverified. |
 
 981–1005: [1018](METRICS_HISTORY_through-1018.md). Earlier: [992](METRICS_HISTORY_through-992.md). [976](METRICS_HISTORY_through-976.md).
 
@@ -66,13 +66,14 @@ History: [499](METRICS_HISTORY_through-499.md) · [635](METRICS_HISTORY_through-
 1240: 2,475/zone,502 paths; exact Brunch detour and same-entry reload. [1240](METRICS_HISTORY_through-1240.md).
 1249: 2,489/zone,508 paths; price navigation 147px/return0; exact focus. [1249](METRICS_HISTORY_through-1249.md).
 
-1256–57 synthetic: stable text mutations 8→0; bookmark scans 2→1.
-1254: 2,498/zone,514 paths. Four focus/identity fixes, synthetic regression cases. [1254](METRICS_HISTORY_through-1254.md).
-1260: 2,510/zone,520 paths; Chrome generic question→3 Wine/oyster matches→exact focused return. [1260](METRICS_HISTORY_through-1260.md).
-1267: 2,524/zone,520 paths; 320×568/root32, shared2/separate3+1, $6.50, no overflow/short targets. [1267](METRICS_HISTORY_through-1267.md).
+1256–57 synthetic: mutations8→0, scans2→1.
+1254:2498/zone,514 paths; four focus/ID fixes. [1254](METRICS_HISTORY_through-1254.md).
+1260:2510/zone,520 paths; Chrome Wine/oyster question→3→focused return. [1260](METRICS_HISTORY_through-1260.md).
+1267:2524/zone,520 paths; 320×568/root32 shared2/separate3+1, $6.50, no overflow/short targets. [1267](METRICS_HISTORY_through-1267.md).
 1273:2537/zone,526 paths; 320×568/root32 NA9 Beer13 NA0→11; no overflow/short targets. [1273](METRICS_HISTORY_through-1273.md).
 
 1285/1288 Chrome320×568/root32: NA notice911→546px (40%), first card921→552px, open810px. Nine profiles; source/risk visible; no overflow/short targets measured; ingredient table return verified; physical iPhone untested.
 1288 synthetic reader: 43→1 parse, one cached key; latency unmeasured.
-1282: 2555/zone,532 exact paths; 320×568/root32 orgeat/$12.99 0→2; table NA2 exact return; no overflow/short targets. [1282](METRICS_HISTORY_through-1282.md).
+1282:2555/zone,532 paths; 320×568/root32 orgeat/$12.99 0→2, NA2 return; no overflow/short targets. [1282](METRICS_HISTORY_through-1282.md).
 1288: 2565/zone,538 paths. [1288](METRICS_HISTORY_through-1288.md).
+1294:2577/zone,544 paths; Chrome320×568/root32 orgeat0→2→0 exact focus, return97px/scope161px fully visible/center hit, no overflow/short targets measured. Beer0→13→study→0 focused. [1294](METRICS_HISTORY_through-1294.md).
