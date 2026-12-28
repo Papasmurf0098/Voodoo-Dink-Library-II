@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1365;
+const APP_REVISION = 1366;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -681,7 +681,7 @@ function renderShell() {
             <div id="dishLookupEmpty" class="dish-lookup-note" hidden>
               <p id="dishLookupEmptyMessage"></p>
               <div class="dish-lookup-recovery">
-                <button type="button" class="text-button" data-action="dish-lookup-recover" data-recovery="price-only" hidden>Remove price only</button>
+                <button type="button" class="text-button" id="dishWordingPriceClear" data-action="dish-lookup-recover" data-recovery="price-only" hidden>Remove price only</button>
                 <button type="button" class="text-button" data-action="dish-lookup-recover" data-recovery="query" hidden>Clear dish search</button>
                 <button type="button" class="text-button" data-action="dish-lookup-recover" data-recovery="service" hidden>Show all services</button>
                 <button type="button" class="text-button" data-action="dish-lookup-recover" data-recovery="include" hidden>Include menu dishes</button>
@@ -1822,6 +1822,15 @@ function handleClick(event) {
     if(target?.kind==='day-food'&&actionTarget===button&&button.dataset.kind==='day-food'&&button.dataset.day!==target.day){renderFoodProgramQueryJump();renderVenueDayQuery();renderMenuSectionQueryJump();return;}
     if(!target||actionTarget!==button||button.hidden||button.disabled||button.closest('[hidden],[inert]')||button.dataset.service!==target.service||button.dataset.kind!==target.kind||button.dataset.words!==target.words||button.dataset.day!==(target.day||'')||button.dataset.count!==String(target.count)||button.dataset.standalone!==String(target.standalone)||button.dataset.reuse!==String(target.reuse)||button.dataset.exactId!==(target.exactId||'')||lookup.hidden)return;
     selectedDishNoteOrigin=null;openExactLocalFoodProgram(target.service,target.reuse,target.words,target.exactId||'');renderSelectedDishNoteReturn();
+    // The explicit zero-result joint search has an immediately useful
+    // alternative. Land on that actual visible control instead of a meal
+    // selector far above it, particularly with enlarged mobile text.
+    if(target.kind==='budget'){
+      const clear=document.querySelector('#dishWordingPriceClear');
+      if(clear&&!clear.hidden&&!clear.disabled&&!clear.closest('[hidden],[inert],details:not([open])')&&dishWordingPriceRecoveryProspect()){
+        clear.focus({preventScroll:true});clear.scrollIntoView?.({block:'nearest',behavior:'instant'});checkpointCollectionPosition();
+      }
+    }
     if(['dish-price','dish-meal-price'].includes(target.kind)){const panel=document.querySelector('#dishNamedPriceReference');if(!panel.hidden){panel.focus({preventScroll:true});panel.scrollIntoView?.({block:'start',behavior:'instant'});checkpointCollectionPosition();}}
     if(target.kind==='dish-detail'&&target.componentWords){
       // Focus but do not select the exact recorded dish; the drink filter
@@ -2245,7 +2254,8 @@ function handleClick(event) {
     const button=document.querySelector('#dishWordingPriceReturn'),marker=currentDishWordingPriceRecovery();
     if(!marker||actionTarget!==button||button.hidden||button.disabled||button.closest('[hidden],[inert],details:not([open])')||state.foodUnavailable||studyRound)return;
     dishWordingPriceRecovery=null;const field=document.querySelector('#dishLookupInput');field.value=marker.original;dishLookupVisible=DISH_LOOKUP_STEP;renderDishLookup();
-    const clear=document.querySelector('#dishLookupEmpty [data-recovery="price-only"]');(clear.hidden||clear.closest('[hidden]')?field:clear).focus({preventScroll:true});checkpointCollectionPosition();
+    const clear=document.querySelector('#dishWordingPriceClear'),landing=clear.hidden||clear.closest('[hidden]')?field:clear;
+    landing.focus({preventScroll:true});landing.scrollIntoView?.({block:'nearest',behavior:'instant'});checkpointCollectionPosition();
   } else if (action === 'dish-lookup-recover') {
     if (searchTimer) renderLibrary();
     if (state.foodUnavailable || actionTarget.hidden || document.querySelector('#dishLookupEmpty').hidden) return;
@@ -2258,7 +2268,7 @@ function handleClick(event) {
       const prospect=dishWordingPriceRecoveryProspect(),button=document.querySelector('#dishLookupEmpty [data-recovery="price-only"]');
       if(!prospect||actionTarget!==button||button.dataset.count!==String(prospect.count))return;
       const {count,...marker}=prospect;dishWordingPriceRecovery=marker;field.value=marker.wording;dishLookupVisible=DISH_LOOKUP_STEP;
-      renderDishLookup();document.querySelector('#dishWordingPriceReturn').focus({preventScroll:true});checkpointCollectionPosition();return;
+      renderDishLookup();const landing=document.querySelector('#dishWordingPriceReturn');landing.focus({preventScroll:true});landing.scrollIntoView?.({block:'nearest',behavior:'instant'});checkpointCollectionPosition();return;
     }
     dishWordingPriceRecovery=null;
     switch(actionTarget.dataset.recovery){
