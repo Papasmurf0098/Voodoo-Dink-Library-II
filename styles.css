@@ -179,7 +179,8 @@ body[data-density="compact"] .catalog-card__preview { display: -webkit-box; -web
 .profile-panel { width: min(1230px,100%); height: min(920px,calc(100dvh - 60px)); position: relative; display: flex; flex-direction: column; border: 1px solid #c6a0e780; border-top: 3px solid var(--gold); border-radius: 13px; background: linear-gradient(125deg,#2b153e,#190a28 58%,#11071d); box-shadow: inset 0 1px 0 #fff4b350,0 40px 110px #030006d9; transform: translateY(55px) rotateX(-5deg) scale(.97); opacity: 0; transition: transform .35s cubic-bezier(.2,.7,.2,1),opacity .3s; overflow: hidden; overflow: clip; }
 .is-open .profile-panel { transform: translateY(0) rotateX(0) scale(1); opacity: 1; }
 .profile-toolbar { display: flex; align-items: center; justify-content: space-between; padding: 13px 26px; border-bottom: 1px solid var(--line); background: #3c2057a8; flex-shrink: 0; }
-.profile-back { display: inline-flex; align-items: center; gap: 8px; color: var(--gold); font-size: 14px; padding: 8px 0; }
+.profile-back { display: inline-flex; align-items: center; gap: 8px; color: var(--gold); font-size: .875rem; padding: 8px 0; min-width: 0; max-width: 100%; text-align: left; }
+.profile-back-label { min-width: 0; overflow-wrap: anywhere; }
 .profile-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 32px 36px 50px; overflow-wrap: anywhere; }
 .profile-hero { display: flex; align-items: flex-start; gap: 25px; padding-bottom: 27px; }
 .profile-hero__index { font: 24px var(--serif); color: #b399c7; padding-top: 7px; border-top: 1px solid var(--gold); }
