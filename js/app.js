@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1348;
+const APP_REVISION = 1349;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -3914,8 +3914,18 @@ function renderRecordedQueryNotes(results,visible,exactPrice=activeRegularDrinkP
   const matchedSource=exactPrice?visible.flatMap(entry=>matchingRegularDrinkPriceRates(entry,exactPrice,state.menuSection))[0]:null;
   const priceLink=matchedSource&&safeUrl(matchedSource.sourceUrl);
   const tableScope=regularPriceOverviewTableScope(exactPrice);
-  const tableOverviewNote=tableScope?(regularPricePlacementGroups(results,'query',exactPrice).length?'Comparison covers both reviewed dishes. ':'No comparable shared placement for both dishes. ')+'Library cards still match the first dish. ':'';
-  const overviewNote=exactPrice?.kind==='overview'?(exactPrice.extreme==='highest'?'Highest':'Lowest')+' recorded prices within comparable placements, not an overall rank. Single or unmatched placements remain in results. '+tableOverviewNote:'';
+  let overviewNote='';
+  if(exactPrice?.kind==='overview'){
+    const groups=regularPricePlacementGroups(results,'query',exactPrice);
+    const population=tableScope?results.filter(entry=>hasExactTablePairing(entry,tableScope.first.id,tableScope.second.id)):results;
+    const count=population.length,groupMembers=new Set(groups.flatMap(group=>group.rows.map(row=>row.entry.id)));
+    const outside=count-groupMembers.size;
+    const coverage=count?count+(count===1?' profile with a recorded regular price':' profiles with recorded regular prices')+
+      (groups.length?' · '+groups.length+' comparable placement'+(groups.length===1?'':'s')+(outside?' · '+outside+' outside comparable groups':'')+'. ':'; no comparable placement to rank. '):
+      (tableScope?'No shared reviewed profiles with recorded regular prices. ':'No recorded regular prices in this selection; not evidence of unavailability. ');
+    const tableNote=tableScope?(groups.length?'Comparison covers both reviewed dishes. ':'No comparable shared placement for both dishes. ')+'Library cards still match the first dish. ':'';
+    overviewNote=(exactPrice.extreme==='highest'?'Highest':'Lowest')+' recorded prices within comparable placements, not an overall rank. '+coverage+tableNote;
+  }
   const noteMarkup=exactPrice?'<p id="drinkPriceLookupSummary">'+overviewNote+'Regular prices; units differ. Confirm current price, unit and service.'+regularPriceRangeNote(exactPrice)+(regularPriceSubjectNote(exactPrice)?' '+escapeHtml(regularPriceSubjectNote(exactPrice)):'')+'</p>'+(priceLink?`<p>Checked ${escapeHtml(matchedSource.checkedAt)}. <a href="${escapeAttribute(priceLink)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular drink menu price source (opens in a new tab)">Menu source ↗</a></p>`:'')+'<details id="drinkPriceLookupDetails" class="price-lookup-details"><summary>Price details</summary><p>At least one listed amount per match; '+(overviewNote?'no budget set.':'not a common per-person or per-drink budget.')+' Specials and unknown prices separate.</p></details>':'';
   // Native disclosure state survives stable rerenders, but never carries
   // between different exact price questions or changed source evidence.
