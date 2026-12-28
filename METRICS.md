@@ -61,32 +61,29 @@ History: [499](METRICS_HISTORY_through-499.md); [635](METRICS_HISTORY_through-63
 [1232](METRICS_HISTORY_through-1232.md).
 [1240](METRICS_HISTORY_through-1240.md).
 [1249](METRICS_HISTORY_through-1249.md).
-
 [1254](METRICS_HISTORY_through-1254.md).
 [1260](METRICS_HISTORY_through-1260.md).
 [1267](METRICS_HISTORY_through-1267.md).
 [1273](METRICS_HISTORY_through-1273.md).
-
 [1282](METRICS_HISTORY_through-1282.md).
 [1288](METRICS_HISTORY_through-1288.md).
 [1294](METRICS_HISTORY_through-1294.md).
 [1303](METRICS_HISTORY_through-1303.md).
 [1308](METRICS_HISTORY_through-1308.md).
-1314: [1314](METRICS_HISTORY_through-1314.md).
-1325: [1325](METRICS_HISTORY_through-1325.md).
-1343: [1343](METRICS_HISTORY_through-1343.md).
-1350: [1350](METRICS_HISTORY_through-1350.md).
-1357:2711/zone,592 paths, meal wording recovery. [1357](METRICS_HISTORY_through-1357.md).
-1367:2738/zone,598 paths. [1367](METRICS_HISTORY_through-1367.md).
-1372:2760/zone,604 paths. [1372](METRICS_HISTORY_through-1372.md).
-1382:2785/zone,610 paths. [1382](METRICS_HISTORY_through-1382.md).
-1389:2804/zone,616 paths. [1389](METRICS_HISTORY_through-1389.md).
-1399:2838/zone,622 paths. [1399](METRICS_HISTORY_through-1399.md).
+[1314](METRICS_HISTORY_through-1314.md).
+[1325](METRICS_HISTORY_through-1325.md).
+[1343](METRICS_HISTORY_through-1343.md).
+[1350](METRICS_HISTORY_through-1350.md).
+[1357](METRICS_HISTORY_through-1357.md).
+[1367](METRICS_HISTORY_through-1367.md).
+[1372](METRICS_HISTORY_through-1372.md).
+[1382](METRICS_HISTORY_through-1382.md).
+[1389](METRICS_HISTORY_through-1389.md).
+[1399](METRICS_HISTORY_through-1399.md).
 
-1413 synthetic scans3→0/3→1; visits3×359→21+359; six-state parity, not device latency.
+1413 synthetic parity; see archive.
+[1408](METRICS_HISTORY_through-1408.md).
+[1419](METRICS_HISTORY_through-1419.md).
 
-1408:2863/zone,628 paths. [1408](METRICS_HISTORY_through-1408.md).
-
-1419:2890/zone,634 paths. [1419](METRICS_HISTORY_through-1419.md).
-
-1426:2905/zone,640 paths. Chrome320×568/root32: separate Back28px,249×59 visible/hit, reader365px; exact row focus restored. Word choices97px each, both fully visible/hit (prior0/2). [1426](METRICS_HISTORY_through-1426.md).
+1426:2905/zone,640 paths. Chrome320/root32: Back visible/hit; both word choices visible (prior0/2). [1426](METRICS_HISTORY_through-1426.md).
+1432:2917/zone,646 paths. Chrome320×568/root32 two-stage reader415px width320, Back visible/hit; exact independent/partial-name return; vanilla Body0→Palate31. [1432](METRICS_HISTORY_through-1432.md).

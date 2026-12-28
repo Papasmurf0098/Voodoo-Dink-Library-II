@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import{mount,until}from'./app-fixture.mjs';import{readFileSync}from'node:fs';import{SCENARIOS}from'./browser/layout-probe.mjs';
+const cases=[
+ ['named-two-stage-primary','What are the aroma and finish of Monkey Shoulder?','#profileTasting',/^Aroma:.*vanilla cake/i,/^Finish:.*Short close with vanilla/i],
+ ['named-two-stage-independent','What are the independent finish and aroma of Monkey Shoulder?','#profileIndependentTasting',/^Finish:.*Moderate length/i,/^Aroma:.*Fresh pineapple/i],
+ ['named-two-stage-missing','What are the palate and finish of Meiomi?','#profileTasting',/^Palate:/i,/^Finish:.*No affirmative finish/i]
+];
+test('fixed mobile QA routes open both exact stages, distinguish missing and independent evidence, and return to original answer',async()=>{
+ const html=readFileSync(new URL('browser/layout.html',import.meta.url),'utf8');assert.match(html,/layout-probe\.mjs\?v=67/);
+ for(const [id,query,section,first,second]of cases){assert.ok(SCENARIOS[id]);assert.ok(html.includes('value="'+id+'"'));const route=new URL(SCENARIOS[id],'https://example.com/library/tests/browser/layout.html');assert.equal(route.searchParams.get('q'),query);const u=await mount(route.search);try{if(id.endsWith('missing')){const choices=[...u.$('#availabilityNameChoices').querySelectorAll('button')];assert.deepEqual(choices.map(b=>b.textContent.trim()),['Meiomi Pinot Noir']);choices[0].click();}const jump=u.$('#drinkQuestionJump');await until(()=>!jump.hidden);const origin=u.win.location.href;jump.click();await until(()=>u.$(section+' .named-two-stage-excerpts'));const rows=[...u.$(section+' .named-two-stage-excerpts').querySelectorAll('li')];assert.equal(rows.length,2);assert.match(rows[0].textContent,first);assert.match(rows[1].textContent,second);await until(()=>u.win.document.activeElement===u.$(section));u.click('.profile-back');await until(()=>u.win.location.href===origin);assert.equal(u.$('#drinkQuestionJump').hidden,false);}finally{u.close();}}
+});
