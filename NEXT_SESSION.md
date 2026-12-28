@@ -44,12 +44,15 @@ a17d8939de3f2f86baf4f19217e3a79a14e74395
 [1061](NEXT_SESSION_HISTORY_through-1061.md) · [1066](NEXT_SESSION_HISTORY_through-1066.md) · [1071](NEXT_SESSION_HISTORY_through-1071.md) · [1076](NEXT_SESSION_HISTORY_through-1076.md) · [1082](NEXT_SESSION_HISTORY_through-1082.md) · [1087](NEXT_SESSION_HISTORY_through-1087.md) · [1092](NEXT_SESSION_HISTORY_through-1092.md) · [1097](NEXT_SESSION_HISTORY_through-1097.md) · [1102](NEXT_SESSION_HISTORY_through-1102.md) · [1107](NEXT_SESSION_HISTORY_through-1107.md) · [1112](NEXT_SESSION_HISTORY_through-1112.md) · [1117](NEXT_SESSION_HISTORY_through-1117.md) · [1122](NEXT_SESSION_HISTORY_through-1122.md) · [1127](NEXT_SESSION_HISTORY_through-1127.md) · [1133](NEXT_SESSION_HISTORY_through-1133.md) · [1138](NEXT_SESSION_HISTORY_through-1138.md) · [1146](NEXT_SESSION_HISTORY_through-1146.md) · [1158](NEXT_SESSION_HISTORY_through-1158.md) · [1166](NEXT_SESSION_HISTORY_through-1166.md) · [1175](NEXT_SESSION_HISTORY_through-1175.md)
 224954e3f5ad80df0694690a17e4d9394438c23b 353df16a840f5bcaed8b037f5ef8632f9ebd0640 0ec962274db03360d3d19f6c4d2ce58d5befe7b4 3b223a666778f379eedc8f11abe0d98b3d7b25e7 5c16b0d3efc62970db29c1db7539843d1377716d
 
+## Verified 1267 (PR313)
+Main ead6882795b951889db8dd1d0b9d671379db4f25; tree dbd0c410b85365acc806fda9d16dce5d81e59e2b; 2,524/zone,520 paths. [1267](NEXT_SESSION_HISTORY_through-1267.md) · [Manifest](audits/docs-archive-through-1267.json).
+
 ## Verified 1260 (PR312)
 Main 5f58142b2d2d0fd80e168d6c0000a43590256f35; tree 54b7e38d043c5044e734bc28341cbfcea4eab9e7; 2,510/zone,520 paths. [1260](NEXT_SESSION_HISTORY_through-1260.md) · [Manifest](audits/docs-archive-through-1260.json).
 
 ## Verified 1254 (PR311)
 Main 3c542c1087c221a9fa756e67d079f87fd57d239e; tree 6fef16e2193743ffdae3caece3f77d3fa12efde6; 2,498/zone,514 paths. [1254](NEXT_SESSION_HISTORY_through-1254.md) · [Manifest](audits/docs-archive-through-1254.json).
-Candidate 1255 comparison More focus; Candidate 1256 stable status; Candidate 1257 one bookmark scan; Candidate 1258 shared navigation focus; Candidate 1259 generic pairing questions; Candidate 1260 archive; Candidate 1261 exact non-alcoholic pairing questions; Candidate 1262 runnable guide; Candidate 1263 persistent menu-designation scope; Candidate 1264 v41 non-alcoholic QA; Candidate 1265 scoped separate options; Candidate 1266 shared menu designation; Candidate 1267 v42 budget/reload QA; Candidate 1268 exact 1260 docs; Candidate 1269 scoped regular non-alcoholic price question; Candidate 1270 runnable Prices help; Candidate 1271 v43 narrow regular price QA; Candidate 1272 exact family budget; Candidate 1273 scope-preserving empty budget recovery. Next: practical service friction.
+Candidate 1255 comparison More focus; Candidate 1256 stable status; Candidate 1257 one bookmark scan; Candidate 1258 shared navigation focus; Candidate 1259 generic pairing questions; Candidate 1260 archive; Candidate 1261 exact non-alcoholic pairing questions; Candidate 1262 runnable guide; Candidate 1263 persistent menu-designation scope; Candidate 1264 v41 non-alcoholic QA; Candidate 1265 scoped separate options; Candidate 1266 shared menu designation; Candidate 1267 v42 budget/reload QA; Candidate 1268 exact 1260 docs; Candidate 1269 scoped regular non-alcoholic price question; Candidate 1270 runnable Prices help; Candidate 1271 v43 narrow regular price QA; Candidate 1272 exact family budget; Candidate 1273 scope-preserving empty budget recovery; Candidate 1274 exact 1267 docs. Next: practical service friction.
 
 ## Verified 1249 (PR310)
 Main 97eea2cdeb8032f4784294613a44b2a550a26662; 2,489/zone,508 paths. [1249](NEXT_SESSION_HISTORY_through-1249.md). Candidate 1250, Candidate 1251, Candidate 1252, Candidate 1253, Candidate 1254.
@@ -76,25 +79,25 @@ Candidate 1209, Candidate 1208, Candidate 1207, Candidate 1206, Candidate 1205, 
 Candidate 1200, Candidate 1199, Candidate 1198, Candidate 1197, Candidate 1196, Candidate 1195 · [prior archive](NEXT_SESSION_HISTORY_through-1194.md)
 Candidate 1194, Candidate 1193, Candidate 1192, Candidate 1191, Candidate 1190, Candidate 1189, Candidate 1188, Candidate 1187, Candidate 1186, Candidate 1185, Candidate 1184 · [prior archive](NEXT_SESSION_HISTORY_through-1183.md).
 
-Candidate 1183, Candidate 1182, Candidate 1181, Candidate 1180, Candidate 1179, Candidate 1178, Candidate 1177, Candidate 1176 · archive 1183.
+Candidate 1183, Candidate 1182, Candidate 1181, Candidate 1180, Candidate 1179, Candidate 1178, Candidate 1177, Candidate 1176 [1183].
 
-Candidate 1175, Candidate 1174, Candidate 1173, Candidate 1172, Candidate 1171, Candidate 1170, Candidate 1169, Candidate 1168, Candidate 1167 · archive 1175.
+Candidate 1175, Candidate 1174, Candidate 1173, Candidate 1172, Candidate 1171, Candidate 1170, Candidate 1169, Candidate 1168, Candidate 1167 [1175].
 
-Candidate 1166, Candidate 1165, Candidate 1164, Candidate 1163, Candidate 1162, Candidate 1161, Candidate 1160, Candidate 1159 · archive 1166.
+Candidate 1166, Candidate 1165, Candidate 1164, Candidate 1163, Candidate 1162, Candidate 1161, Candidate 1160, Candidate 1159 [1166].
 
-Candidate 1158, Candidate 1157, Candidate 1156, Candidate 1155, Candidate 1154, Candidate 1153 · archive 1158.
+Candidate 1158, Candidate 1157, Candidate 1156, Candidate 1155, Candidate 1154, Candidate 1153 [1158].
 
 Candidate 1152, Candidate 1151, Candidate 1150, Candidate 1149, Candidate 1148, Candidate 1147: [verified recovery](NEXT_SESSION_HISTORY_through-1152.md).
 
-Candidate 1146, Candidate 1145, Candidate 1144, Candidate 1143, Candidate 1142, Candidate 1141, Candidate 1140, Candidate 1139 · archive 1146.
+Candidate 1146, Candidate 1145, Candidate 1144, Candidate 1143, Candidate 1142, Candidate 1141, Candidate 1140, Candidate 1139 [1146].
 
-Candidate 1138, Candidate 1137, Candidate 1136, Candidate 1135, Candidate 1134 · archive 1138.
+Candidate 1138, Candidate 1137, Candidate 1136, Candidate 1135, Candidate 1134 [1138].
 
-Candidate 1133, Candidate 1132, Candidate 1131, Candidate 1130, Candidate 1129, Candidate 1128 · archive 1133.
+Candidate 1133, Candidate 1132, Candidate 1131, Candidate 1130, Candidate 1129, Candidate 1128 [1133].
 
-Candidate 1127, Candidate 1126, Candidate 1125, Candidate 1124, Candidate 1123 · archive 1127.
+Candidate 1127, Candidate 1126, Candidate 1125, Candidate 1124, Candidate 1123 [1127].
 
-Candidate 1122, Candidate 1121, Candidate 1120, Candidate 1119, Candidate 1118 · archive 1122.
+Candidate 1122, Candidate 1121, Candidate 1120, Candidate 1119, Candidate 1118 [1122].
 
 Candidate 1117, Candidate 1116, Candidate 1115, Candidate 1114, Candidate 1113
 
@@ -106,7 +109,7 @@ Candidate 1107, Candidate 1106, Candidate 1105, Candidate 1104, Candidate 1103
 
 Candidate 1102, Candidate 1101, Candidate 1100, Candidate 1099, Candidate 1098, Candidate 1097, Candidate 1096, Candidate 1095, Candidate 1094, Candidate 1093
 
-## Published candidate index — exact records in archive 1087 and earlier linked archives.
+## Candidates (exact linked archives)
 Candidate 1087, Candidate 1086, Candidate 1085, Candidate 1084, Candidate 1083, Candidate 1082, Candidate 1081, Candidate 1080, Candidate 1079, Candidate 1078, Candidate 1077, Candidate 1076, Candidate 1075, Candidate 1074, Candidate 1073, Candidate 1072, Candidate 1071, Candidate 1070, Candidate 1069, Candidate 1068, Candidate 1067, Candidate 1066, Candidate 1065, Candidate 1064, Candidate 1063, Candidate 1062, Candidate 1061, Candidate 1060, Candidate 1059, Candidate 1058, Candidate 1057
 
 Candidate 1056, Candidate 1055, Candidate 1054, Candidate 1053, Candidate 1052
@@ -183,4 +186,4 @@ Candidate 916, Candidate 915, Candidate 914, Candidate 913, Candidate 912, Candi
 History: [499](NEXT_SESSION_HISTORY_through-499.md) · [635](NEXT_SESSION_HISTORY_through-635.md) · [710](NEXT_SESSION_HISTORY_through-710.md) · [813](NEXT_SESSION_HISTORY_through-813.md) · [899](NEXT_SESSION_HISTORY_through-899.md).
 archive 1051.
 archive 1056.
-Archived Candidate 1088, Candidate 1089, Candidate 1090, Candidate 1091, Candidate 1092 · archive 1092.
+Archived Candidate 1088, Candidate 1089, Candidate 1090, Candidate 1091, Candidate 1092 [1092].

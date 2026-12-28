@@ -10,13 +10,13 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **1024–1030:** [1035](RELEASE_NOTES_HISTORY_through-1035.md).
 
-**Verified 1035:** [Archived details](RELEASE_NOTES_HISTORY_through-1041.md).
+**Verified 1035:** [1041](RELEASE_NOTES_HISTORY_through-1041.md).
 
-**Verified 1041:** [Archived details](RELEASE_NOTES_HISTORY_through-1046.md).
+**Verified 1041:** [1046](RELEASE_NOTES_HISTORY_through-1046.md).
 
-**Verified 1046:** [Archived details](RELEASE_NOTES_HISTORY_through-1051.md).
+**Verified 1046:** [1051](RELEASE_NOTES_HISTORY_through-1051.md).
 
-**Verified 1051:** [Archived details](RELEASE_NOTES_HISTORY_through-1056.md).
+**Verified 1051:** [1056](RELEASE_NOTES_HISTORY_through-1056.md).
 
 **Verified 1056:** 1993 tests per zone,326 paths. [PR280](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/280).
 
@@ -141,3 +141,5 @@ archive 1056.
 Candidate 1255–1260: focus recovery, stable redraws, generic pairing language, archive.
 
 **Verified 1260:** 2,510/zone,520 paths; generic spoken pairing and scoped return. [PR312](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/312) · [1260](RELEASE_NOTES_HISTORY_through-1260.md).
+
+**Verified 1267:** 2,524/zone,520 paths; explicit menu-designated shared/separate budget. [PR313](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/313) · [1267](RELEASE_NOTES_HISTORY_through-1267.md).

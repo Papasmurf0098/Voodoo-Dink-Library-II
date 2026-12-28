@@ -100,3 +100,5 @@ History: [499](METRICS_HISTORY_through-499.md) · [635](METRICS_HISTORY_through-
 1254: 2,498/zone,514 paths. Four focus/identity fixes, synthetic regression cases. [1254](METRICS_HISTORY_through-1254.md).
 
 1260: 2,510/zone,520 paths; Chrome generic question→3 Wine/oyster matches→exact focused return. [1260](METRICS_HISTORY_through-1260.md).
+
+1267: 2,524/zone,520 exact paths; 320×568/32px root shared2 and separate3+1, no measured overflow/short targets; exact $6.50 cue. [1267](METRICS_HISTORY_through-1267.md).
