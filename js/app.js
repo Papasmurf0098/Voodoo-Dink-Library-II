@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1449;
+const APP_REVISION = 1450;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -4897,6 +4897,7 @@ function syncStudySelection(results,navigationCounts) {
 // Plain shared profile links, unrelated history and changed sources remain
 // ordinary profile reads; never create a fresh round during reload.
 function namedStudyInspectionPool(mode){
+  if(crossStageStudyQuery(mode))return mode==='reference'?referenceStudyPool():studyPool();
   if(mode==='tasting'&&namedPrimaryStudyPair())return studyPool();
   if(mode==='reference'&&namedIndependentStudyPair())return referenceStudyPool();
   if(mode==='build-field'&&namedOriginalFieldStudyPair())return buildFieldStudyPool();
@@ -4920,7 +4921,7 @@ function namedStudyReturnOrigin(id){
   const origin={kind:'study'},round=studyRound;
   if(round?.revealed&&round.cards[round.index]?.id===id){
     const pool=namedStudyInspectionPool(round.mode);
-    if(pool.length===2&&studySelectionKey(pool,round.mode)===round.key){
+    if((crossStageStudyQuery(round.mode)?pool.length>0:pool.length===2)&&studySelectionKey(pool,round.mode)===round.key){
       origin.namedMode=round.mode;origin.namedKey=round.key;
     }
   }
@@ -4931,7 +4932,7 @@ function restoreNamedStudyInspection(){
   if(studyRound||!id||history.length<2||snapshot?.depth!==1||snapshot.selectedId!==id||returnId!==id||
      !snapshot.profileKey||origin?.kind!=='study'||!origin.namedMode||!origin.namedKey)return;
   const mode=origin.namedMode,pool=namedStudyInspectionPool(mode);
-  if(pool.length!==2)return;
+  if(crossStageStudyQuery(mode)?!pool.length:pool.length!==2)return;
   const key=studySelectionKey(pool,mode);
   if(key!==origin.namedKey)return;
   const slot=currentStudyCheckpointSlot(mode,key),round=restoreStudyCheckpoint(mode,pausedStudyRounds.get(slot),pool,key);
