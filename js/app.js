@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1541;
+const APP_REVISION = 1542;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -9413,7 +9413,7 @@ function positionComparisonStudyShortcut(output,slot,choice,left,right){
   const original=originalCompareField(unit);
   const heading=choice?.dish?'#comparePairingRow h4':['abv-compare','proof-compare'].includes(unit)?'#compareStrengthHeading':unit==='price-compare'?'#compareMenuPriceHeading':primaryCompareStage(unit)?'#compareTastingStart':independentCompareStage(unit)?'#compareIndependentTastingTitle':
     original&&output.querySelector('#compareTraining')?.open?'#compare-build-heading-'+original:'';
-  const anchor=(heading&&output.querySelector(heading))||output.querySelector('.compare-output-heading');
+  const anchor=(choice?.pricedStage&&output.querySelector('#comparePriceTastingContext'))||(heading&&output.querySelector(heading))||output.querySelector('.compare-output-heading');
   // Preserve the established uninterrupted price and sample reading order.
   // The single action precedes these headings; other sections keep it after.
   if(anchor?.matches('#compareMenuPriceHeading,#compareIndependentTastingTitle')){

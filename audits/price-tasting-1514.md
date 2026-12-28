@@ -75,3 +75,6 @@ Verified PR346 main b1435f164326740258b0e11e14994c7dab9339bb tree bb5c2fe2bead0b
 
 ### 1541 — exact matched comparison stage study
 Reproduced generic palate-study shortcut for two exact price-filtered Aroma matches (La Fin du Monde and Corona Light, honey Aroma). When both actual library profiles meet the complete priced-stage query and source eligibility, the existing Prepare action now selects the requested full recorded stage, labels full stage/not price practice, and restores the original comparison after recall. One-sided or ordinary name lookup does not silently acquire the matched-source scope; explicit named and local-dish study choices retain precedence. Red1, green20 source/practice/return tests per zone.
+
+### 1542 — study action beside the exact selected answer
+Move the existing full-stage price-cohort Prepare action immediately after the selected candidate context; selecting candidate focuses evidence first, study follows instead of requiring scrolling back above it. Ordinary comparison and explicitly selected non-price source/dish study keep their existing placement, no duplicate action. Exact return restores the same adjacent action. Red1, green17 source/practice/layout tests per zone; 44 hashes.
