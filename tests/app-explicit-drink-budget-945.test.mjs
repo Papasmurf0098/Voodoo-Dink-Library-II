@@ -11,7 +11,7 @@ test('explicit drink budget wording is only interpreted in drink search/comparis
   assert.deepEqual(p(words),parseRegularDishPriceQuery(plain));assert.equal(parseRegularDishPriceQuery(words),null);assert.equal(exactFoodBudgetQuery(words),null);
   assert.deepEqual(filterCatalog(entries,{...s,query:words}).map(e=>e.id),filterCatalog(entries,{...s,query:plain}).map(e=>e.id));assert.deepEqual(searchComparison(entries,'stella',words).map(e=>e.id),searchComparison(entries,'stella',plain).map(e=>e.id));
  }
- for(const words of ['food under $12','What dishes are under $12?','What drinks are under $8 today?','cocktails under $8','what drinks are under 8','drinks under $8 including tip','drinks under $8 each'])assert.equal(p(words),null);
+ for(const words of ['food under $12','What dishes are under $12?','What drinks are under $8 today?','sweet cocktails under $8','what drinks are under 8','drinks under $8 including tip','drinks under $8 each'])assert.equal(p(words),null);
  assert.ok(exactFoodBudgetQuery('What dishes are under $12?'));
 });
 test('explicit drink-budget query retains source units, while local food search does not reinterpret it as a dish budget',async()=>{

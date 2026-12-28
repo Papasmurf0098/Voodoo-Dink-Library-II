@@ -1248,11 +1248,19 @@ export function exactFoodBudgetQuery(query){
 }
 // Drink surfaces can also name the drink corpus explicitly. Food lookup
 // deliberately continues to call the context-neutral price parser.
+export const DRINK_QUESTION_FAMILIES=Object.freeze({wine:'Wine',wines:'Wine',cocktail:'Cocktail',cocktails:'Cocktail',beer:'Beer',beers:'Beer',whiskey:'Whiskey',whiskeys:'Whiskey',whisky:'Whiskey',whiskies:'Whiskey',spirit:'Spirit',spirits:'Spirit',mocktail:'Mocktail',mocktails:'Mocktail','soft drink':'Soft Drink','soft drinks':'Soft Drink',water:'Water',rtd:'RTD',rtds:'RTD'});
 export function parseRegularDrinkPriceQuery(query){
   const direct=parseRegularDishPriceQuery(query);if(direct)return direct;
   const raw=String(query||'').trim().replace(/\?$/,'').trim();
-  const match=/^(?:(?:show(?: me)?|what|which)\s+)?(?:the\s+)?(?:drinks|beverages)(?:\s+are)?\s+(.+)$/i.exec(raw);
-  return match?parseRegularDishPriceQuery(match[1]):null;
+  const match=/^(?:(?:show(?: me)?|what|which)\s+)?(?:the\s+)?(non[- ]?alcoholic\s+)?(?:drinks|beverages)(?:\s+are)?\s+(.+)$/i.exec(raw);
+  if(match){const price=parseRegularDishPriceQuery(match[2]);return price&&match[1]?{...price,nonalcoholic:true}:price;}
+  // An entire known family name, followed by an exact currency expression.
+  // Extra adjectives, ingredients, preparation and dish names are not parsed.
+  const familyMatch=/^(?:(?:show(?: me)?|what|which)\s+)?(?:the\s+)?(.+?)(?:\s+are)?\s+((?:(?:under|less than|below|at most|up to|no more than|between)\s+)?\$[0-9].*)$/i.exec(raw);
+  const familyKey=familyMatch?normalizeText(familyMatch[1]):'';
+  const family=Object.hasOwn(DRINK_QUESTION_FAMILIES,familyKey)?DRINK_QUESTION_FAMILIES[familyKey]:null;
+  const price=family?parseRegularDishPriceQuery(familyMatch[2]):null;
+  return price?{...price,family}:null;
 }
 function regularPricePartMatches(part,query){
   const match=String(part).match(/^\$([0-9]+)(?:\.([0-9]{1,2}))?(?=\s|$)/);
@@ -1268,7 +1276,8 @@ export function getPublishedRegularDrinkPriceRates(entry,section=''){
   return rows.filter(rate=>!section||rate.section===section);
 }
 export function matchingRegularDrinkPriceRates(entry,query,section=''){
-  return query?getPublishedRegularDrinkPriceRates(entry,section).filter(rate=>regularPricePartMatches(rate.rate,query)):[];
+  if(!query||query.family&&entry.family!==query.family||query.nonalcoholic&&(entry.menu?.status!=='listed'||strengthScope(entry.strength)!=='menu-nonalcoholic'))return [];
+  return getPublishedRegularDrinkPriceRates(entry,section).filter(rate=>regularPricePartMatches(rate.rate,query));
 }
 export function matchingRegularDishPriceRates(dish,query,service=''){
   if(!query||!['','Lunch','Dinner','Brunch','Dessert'].includes(service))return [];
