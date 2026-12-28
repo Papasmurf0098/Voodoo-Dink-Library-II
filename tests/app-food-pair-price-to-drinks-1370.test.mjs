@@ -6,7 +6,7 @@ const words='Compare dinner prices for Gumbo Ya Ya and Raw Oysters',route='?fami
 test('one explicit action opens exact two-dish reviewed drink pairings without treating food price as beverage budget; return restores price comparison and local focus',async()=>{
  const u=await mount(route);try{
  await until(()=>!u.$(jump).hidden);u.click(jump);const origin=u.win.location.href,compare=u.$(panel).textContent;
- assert.match(u.$(action).textContent,/1 shared reviewed pairing.*replace Voodoo Smash Burger.*keep drink filters/is);
+ assert.match(u.$(action).textContent,/1 shared reviewed pairing/i);assert.equal(u.$(action).getAttribute('aria-describedby'),'foodPricePairingContext');assert.match(u.$('#foodPricePairingContext').textContent,/replace Voodoo Smash Burger.*keep drink filters.*food price is not a drink budget/is);
  assert.equal(u.$('#dishSelect').value,'burger');const button=u.$(action);button.dataset.count='99';button.click();assert.equal(u.win.location.href,origin);button.dataset.count='1';button.click();
  await until(()=>!u.$(back).hidden);assert.equal(u.$('#dishSelect').value,'gumbo');assert.equal(u.$('#tablePairingSelect').value,'raw-oysters');assert.equal(u.$('#searchInput').value,'');assert.equal(new URL(u.win.location.href).searchParams.get('family'),'Wine');assert.equal(u.$('#drinkPriceLookupScope').hidden,true);
  assert.match(u.$('#tablePairingResults').textContent,/Santa Margherita Pinot Grigio/i);assert.match(u.$(back).textContent,/Back to dish price comparison/i);assert.equal(new URL(u.win.location.href).searchParams.has('second'),false);
@@ -16,7 +16,7 @@ test('one explicit action opens exact two-dish reviewed drink pairings without t
 });
 test('zero shared wine matches explicitly shows separate options, without clearing the current wine filter',async()=>{
  const u=await mount('?family=Wine&q='+encodeURIComponent('Compare dinner prices for Filet and Cajun Ribeye'));try{
- await until(()=>!u.$(jump).hidden);u.click(jump);assert.match(u.$(action).textContent,/0 shared reviewed pairings.*separate options.*keep drink filters/i);
+ await until(()=>!u.$(jump).hidden);u.click(jump);assert.match(u.$(action).textContent,/0 shared reviewed pairings.*separate options/i);assert.match(u.$('#foodPricePairingContext').textContent,/keep drink filters/i);
  u.click(action);await until(()=>!u.$(back).hidden);assert.equal(u.$('#dishSelect').value,'filet');assert.equal(u.$('#tablePairingSelect').value,'ribeye');assert.equal(new URL(u.win.location.href).searchParams.get('family'),'Wine');assert.equal(u.$('#searchInput').value,'');
  assert.doesNotMatch(u.$('#tablePairingCount').textContent,/1 shared reviewed pairing/);
  }finally{u.close();}
@@ -42,7 +42,7 @@ test('optional food outage leaves exact price-to-pairing Return dormant until bo
 });
 test('zero-result comparison promises separate options only if the existing table supports that exact scope',async()=>{
  const u=await mount('?family=Wine&flavor=Smoke&q='+encodeURIComponent('Compare dinner prices for Filet and Cajun Ribeye'));try{
- await until(()=>!u.$(jump).hidden);u.click(jump);assert.match(u.$(action).textContent,/0 shared reviewed pairings.*no shared match.*keep drink filters/i);assert.doesNotMatch(u.$(action).textContent,/browse separate options/i);
+ await until(()=>!u.$(jump).hidden);u.click(jump);assert.match(u.$(action).textContent,/0 shared reviewed pairings/i);assert.match(u.$('#foodPricePairingContext').textContent,/no shared match.*keep drink filters/i);assert.doesNotMatch(u.$(action).textContent,/browse separate options/i);
  u.click(action);await until(()=>!u.$(back).hidden);assert.equal(u.$('#tablePairingSeparateNonalcoholic').hidden,true);assert.equal(new URL(u.win.location.href).searchParams.get('flavor'),'Smoke');
  }finally{u.close();}
 });

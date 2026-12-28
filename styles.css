@@ -794,6 +794,7 @@ body { background-color: var(--obsidian); }
 .card-training-match li + li { margin-top: 5px; }
 .card-training-match b { color: var(--green); }
 .empty-state [data-action="clear-price-query-only"] { min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+#strengthTastingLimitClear, .empty-state [data-action="change-strength-tasting-stage"], #strengthTastingRecoveryReturn { min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 .empty-state.service-query-empty { padding: 12px; text-align: start; }
 .service-query-empty p { max-width: none; margin: 0 0 4px; overflow-wrap: anywhere; }
 .service-query-empty [data-action="clear-service-query-only"] { min-height: 44px; white-space: normal; overflow-wrap: anywhere; }
@@ -873,7 +874,7 @@ body { background-color: var(--obsidian); }
 }
 #tablePairingResultsTitle { color: var(--gold); font-size: 1rem; line-height: 1.3; margin: 0; overflow-wrap: anywhere; scroll-margin-top: 24px; }
 .table-pairing-results-navigation { display: flex; align-items: center; flex-wrap: wrap; gap: .375rem; margin: .5rem 0; }
-.table-pairing-results-navigation > .pairing-return { max-width: 100%; min-width: 0; overflow-wrap: anywhere; flex-basis: 100%; }
+.table-pairing-results-navigation > .pairing-return, .table-pairing-results-navigation > #pairingQuestionReturn { max-width: 100%; min-width: 0; overflow-wrap: anywhere; flex-basis: 100%; }
 #tableReferenceScopeNote { min-width: 0; overflow-wrap: anywhere; flex-basis: 100%; }
 #tablePriceRecoveryScope:not([hidden]) { display: block; min-width: 0; overflow-wrap: anywhere; }
 .table-pairing-results-action { display: inline-flex; min-height: 44px; max-width: 100%; font-size: .875rem; text-align: left; white-space: normal; overflow-wrap: anywhere; }
