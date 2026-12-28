@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1525;
+const APP_REVISION = 1526;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -1313,7 +1313,7 @@ function bindEvents() {
   elements.profilePanel.addEventListener('submit',event=>{
     if (event.target.id === 'groupForm') { event.preventDefault(); addCurrentGroup(); }
   });
-  elements.profilePanel.addEventListener('compositionstart',event=>{ if(event.target.id==='compareSearch'){compareComposing.add(event.target);syncComparePriceTastingContext();} });
+  elements.profilePanel.addEventListener('compositionstart',event=>{ if(event.target.id==='compareSearch'){compareComposing.add(event.target);syncComparePriceTastingContext();hideComparePriceStageRecovery(true);} });
   elements.profilePanel.addEventListener('input', (event) => {
     if (event.target.id === 'compareSearch' && !event.isComposing && !compareComposing.has(event.target)) { renderCompareResults(event.target.value); rememberProfilePosition(); }
   });
@@ -2664,6 +2664,17 @@ function handleClick(event) {
     }
   } else if (action === 'compare-choice') {
     if (actionTarget.isConnected) showComparison(actionTarget.dataset.compareId);
+  } else if(action==='compare-price-stage'||action==='compare-price-stage-return'){
+    const results=elements.profilePanel.querySelector('#compareResults'),field=elements.profilePanel.querySelector('#compareSearch'),host=elements.profilePanel.querySelector('#comparePriceStageAlternatives'),button=elements.profilePanel.querySelector('#comparePriceStageReturn');
+    if(!results||!field||compareComposing.has(field)||!actionTarget.isConnected||actionTarget.hidden||actionTarget.disabled||actionTarget.closest('[hidden],[inert],details:not([open])')||field.value!==results.dataset.query)return;
+    if(action==='compare-price-stage'){
+      const prospect=comparePriceStageOptions.get(results),row=prospect?.rows.find(r=>r.stage===actionTarget.dataset.stage);
+      if(!row||prospect.query!==field.value||!host.contains(actionTarget)||actionTarget.dataset.count!==String(row.count)||actionTarget!==[...host.querySelectorAll('[data-action="compare-price-stage"]')].find(b=>b.dataset.stage===row.stage))return;
+      comparePriceStageReturns.set(results,{origin:field.value,target:row.query,stage:row.stage,scopeKey:prospect.scopeKey});field.value=row.query;renderCompareResults(field.value);button.focus({preventScroll:true});checkpointComparisonPosition();
+    }else{
+      const marker=comparePriceStageReturns.get(results);if(!marker||actionTarget!==button||marker.target!==field.value)return;
+      comparePriceStageReturns.delete(results);field.value=marker.origin;renderCompareResults(field.value);const stage=[...host.querySelectorAll('[data-action="compare-price-stage"]')].find(b=>b.dataset.stage===marker.stage);(stage||field).focus({preventScroll:true});checkpointComparisonPosition();
+    }
   } else if (action === 'compare-same-strength') {
     const origin=state.entries.find(item=>item.id===state.selectedId);
     const input=elements.profilePanel.querySelector('#compareSearch');
@@ -8870,6 +8881,8 @@ function compareMarkup(entry, related) {
     <button type="button" class="text-button compare-source-scope" data-action="compare-source-scope" aria-pressed="false" aria-controls="compareResults" hidden>Matching numeric source</button>
     <p id="compareStatus" role="status" aria-live="polite" tabindex="-1" class="comparison-hint">${related.length ? 'Related references to compare' : escapeHtml(emptyRelatedComparisonMessage(entry))}</p>
     <a id="comparePriceSource" class="text-button compare-price-source" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular drink menu price source (opens in a new tab)" hidden>Menu source ↗</a>
+    <div id="comparePriceStageAlternatives" class="search-question-examples" hidden></div>
+    <button id="comparePriceStageReturn" type="button" class="text-button" data-action="compare-price-stage-return" hidden disabled>Restore original candidate stage ↑</button>
     <div id="compareResults" class="compare-results" data-origin-id="${escapeAttribute(entry.id)}" data-library-key="${escapeAttribute(comparisonLibraryKey(libraryCandidates))}" data-query="" data-visible="${Math.min(related.length,6)}">${compareChoices(related.filter(item => item.id !== entry.id).slice(0, 6),entry)}</div>
     <button type="button" class="text-button compare-more" data-action="compare-more" hidden>Show more matches</button>
     <section id="compareOutput" aria-labelledby="compareHeading" hidden></section>
@@ -8891,13 +8904,34 @@ function syncComparePriceSource(rate=null){
     link.hidden=false;
   }
 }
+// Exact stage alternatives are transient to the current local candidate
+// search. Never broaden a dish, library, independent-reference or price scope.
+const comparePriceStageOptions=new WeakMap(),comparePriceStageReturns=new WeakMap();
+function hideComparePriceStageRecovery(invalidate=false){
+  const results=elements.profilePanel.querySelector('#compareResults'),host=elements.profilePanel.querySelector('#comparePriceStageAlternatives'),button=elements.profilePanel.querySelector('#comparePriceStageReturn');
+  if(!results||!host||!button)return;
+  comparePriceStageOptions.delete(results);if(invalidate)comparePriceStageReturns.delete(results);
+  host.hidden=true;host.replaceChildren();button.hidden=true;button.disabled=true;
+}
+function renderComparePriceStageRecovery(results,pool,origin,query,price,section,matches){
+  const host=elements.profilePanel.querySelector('#comparePriceStageAlternatives'),button=elements.profilePanel.querySelector('#comparePriceStageReturn');
+  if(!host||!button)return;
+  if(!price?.tastingStage||price.valid===false){hideComparePriceStageRecovery(true);return;}
+  const scopeKey=JSON.stringify([origin.id,results.dataset.dishScope||'',results.dataset.libraryScope||'',results.dataset.referenceScope||'',section,pool.map(e=>e.id).sort()]);
+  const marker=comparePriceStageReturns.get(results);
+  if(marker&&(marker.scopeKey!==scopeKey||marker.target!==query))comparePriceStageReturns.delete(results);
+  const valid=comparePriceStageReturns.get(results);button.hidden=!valid;button.disabled=!valid;
+  const rows=matches.length?[]:TASTING_STAGES.flatMap(stage=>{const changed=changePriceTastingStageQuery(query,stage),count=changed?searchComparison(pool,origin.id,changed,{priceSection:section}).length:0;return count?[{stage,query:changed,count}]:[];});
+  comparePriceStageOptions.set(results,{query,scopeKey,rows});host.hidden=!rows.length;
+  host.innerHTML=rows.map(row=>'<button type="button" class="text-button" data-action="compare-price-stage" data-stage="'+escapeAttribute(row.stage)+'" data-count="'+row.count+'">Search '+escapeHtml(row.stage)+' · keep price ('+row.count+')</button>').join('');
+}
 function renderCompareResults(query,{visible=COMPARE_STEP,append=false,librarySelection}={}) {
   const origin = state.entries.find(item => item.id === state.selectedId);
   const results = elements.profilePanel.querySelector('#compareResults');
   const status = elements.profilePanel.querySelector('#compareStatus');
   const more = elements.profilePanel.querySelector('[data-action="compare-more"]');
   if (!origin || !results || !status || !more) return;
-  comparePriceTastingSnapshots.delete(results);syncComparePriceTastingContext();
+  comparePriceTastingSnapshots.delete(results);syncComparePriceTastingContext();hideComparePriceStageRecovery();
   const normalized = normalizeText(query);
   const exactStrength=parseReferenceStrengthQuery(query);
   const sourceButton=elements.profilePanel.querySelector('[data-action="compare-source-scope"]');
@@ -8921,7 +8955,7 @@ function renderCompareResults(query,{visible=COMPARE_STEP,append=false,librarySe
     // the optional menu is unavailable. The existing comparison stays readable.
     results.replaceChildren();results.dataset.visible=String(Math.max(COMPARE_STEP,Math.min(state.entries.length,Math.trunc(Number(visible))||COMPARE_STEP)));
     status.textContent='Both-dish matches unavailable until the food menu is restored.';syncComparePriceSource();
-    more.hidden=true;if(sourceButton)sourceButton.hidden=true;syncCompareSameStrengthControl(origin,[],query);return;
+    more.hidden=true;if(sourceButton)sourceButton.hidden=true;hideComparePriceStageRecovery(true);syncCompareSameStrengthControl(origin,[],query);return;
   }
   results.dataset.renderedReferenceScope=results.dataset.referenceScope;
   results.dataset.renderedLibraryScope=results.dataset.libraryScope;
@@ -8934,7 +8968,7 @@ function renderCompareResults(query,{visible=COMPARE_STEP,append=false,librarySe
     results.innerHTML = compareChoices(related,origin);
     results.dataset.visible=String(related.length);
     status.textContent = related.length ? 'Related references to compare' : emptyRelatedComparisonMessage(origin);syncComparePriceSource();
-    more.hidden=true;
+    more.hidden=true;hideComparePriceStageRecovery(true);
     return;
   }
   const priceQuery=parseRegularDrinkPriceQuery(query),priceSection=library.active?state.menuSection:'';
@@ -8947,6 +8981,7 @@ function renderCompareResults(query,{visible=COMPARE_STEP,append=false,librarySe
   }
   const matches=sourceScoped?sourceMatches:allMatches;
   if(priceQuery?.tastingStage&&priceQuery.valid!==false){comparePriceTastingSnapshots.set(results,{query,price:priceQuery,section:priceSection,ids:new Set(matches.map(entry=>entry.id))});syncComparePriceTastingContext();}
+  renderComparePriceStageRecovery(results,pool,origin,query,priceQuery,priceSection,matches);
   const count=Math.min(matches.length,Math.max(COMPARE_STEP,Math.trunc(Number(visible))||COMPARE_STEP));
   if (append && same && previous===results.children.length && previous<count) {
     results.insertAdjacentHTML('beforeend',compareChoices(matches.slice(previous,count),null,exactStrength,priceQuery,priceSection));

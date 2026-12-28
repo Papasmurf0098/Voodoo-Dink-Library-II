@@ -4,7 +4,7 @@
 
 ## Current release
 
-Verified1513: [PR344](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/344),3114 tests/zone,701 paths. Direct recall,8 paused pairs; Chrome320×568/200%, iPhone unverified.
+Verified1513: [PR344](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/344),3114 tests/zone,701 paths. Direct recall,8 paused pairs; iPhone unverified.
 
 ## Quick guide
 
