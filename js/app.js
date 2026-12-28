@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1288;
+const APP_REVISION = 1294;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -90,7 +90,7 @@ function searchQuestionGroupContent(group,index){
   if(index===1)return '<p>Non-alcoholic questions select menu-listed choices by menu designation, not verified alcohol content. Existing drink filters stay in place.</p>'+searchQuestionExamplesMarkup([...group.questions,NONALCOHOLIC_PAIRING_EXAMPLE]);
   if(index!==2)return searchQuestionExamplesMarkup(group.questions);
   return '<nav class="search-question-topic-nav search-question-subtopic-nav" aria-label="Jump to drink question type">'+DRINK_QUESTION_SUBTOPICS.map(([label],i)=>`<button type="button" class="text-button" data-action="search-question-subtopic" data-subtopic="${i}" aria-controls="searchQuestionSubtopic${i}Title">${escapeHtml(label)}</button>`).join('')+'</nav>'+
-    DRINK_QUESTION_SUBTOPICS.map(([label,questions],i)=>`<section class="search-question-subtopic" aria-labelledby="searchQuestionSubtopic${i}Title"><h4 id="searchQuestionSubtopic${i}Title" tabindex="-1">${escapeHtml(label)}</h4>${label==='Prices'?'<p>Try How much is Mimosa? for the recorded regular price. Price of Mimosa Brunch Special opens the separate published group rate; charging unit not restated. Non-alcoholic budget questions use menu designation, not verified alcohol content. “List” questions combine recorded ingredient wording and regular prices; not allergen verification.</p>':label==='Two-drink study'?'<p>Choose a supported tasting stage, original field, reviewed dish, one shared regular price placement, or explicitly sourced ABV / proof. The Study action sits next to the references. Start the two-card round only when ready; answers stay hidden until Reveal.</p>':label==='Short names & dishes'?'<p>Choose each exact name before the answer. Some pairings choose the dish first, then the drink. Choose two dishes to see shared reviewed pairings. No shared reviewed match? When available, open separate options to keep the family or budget. In large lists, find a drink by name. When shown, Jump to and Back to move between dish groups. In Compact cards, open Why this dish? for the reason; palate, price matches and cautions stay visible. Show regular or brunch prices, when offered, opens separate options; it does not set a budget. Hiding prices leaves the list open. First recorded price jumps to the first visible priced choice; Back to price controls returns to the same list. Show first recorded price beyond preview reveals only enough choices to reach it. Recorded regular price matches are dated; confirm current price and unit. Use Choose another name or the stage return to change a name. Drink prices and food prices stay separate. Reference differences compare recorded amounts or points, not serving size. Pairings are editorial; wording is not allergen verification.</p>':''}${searchQuestionExamplesMarkup(label==='Prices'?[...questions,NONALCOHOLIC_PRICE_EXAMPLE,PRICED_INGREDIENT_EXAMPLE]:questions)}</section>`).join('');
+    DRINK_QUESTION_SUBTOPICS.map(([label,questions],i)=>`<section class="search-question-subtopic" aria-labelledby="searchQuestionSubtopic${i}Title"><h4 id="searchQuestionSubtopic${i}Title" tabindex="-1">${escapeHtml(label)}</h4>${label==='Prices'?'<p>Try How much is Mimosa? for the recorded regular price. Price of Mimosa Brunch Special opens the separate published group rate; charging unit not restated. Non-alcoholic budget questions use menu designation, not verified alcohol content. “List” questions combine recorded ingredient wording and regular prices; not allergen verification. Clear price keeps the requested scope; Restore price search brings back the exact budget.</p>':label==='Two-drink study'?'<p>Choose a supported tasting stage, original field, reviewed dish, one shared regular price placement, or explicitly sourced ABV / proof. The Study action sits next to the references. Start the two-card round only when ready; answers stay hidden until Reveal.</p>':label==='Short names & dishes'?'<p>Choose each exact name before the answer. Some pairings choose the dish first, then the drink. Choose two dishes to see shared reviewed pairings. No shared reviewed match? When available, open separate options to keep the family or budget. In large lists, find a drink by name. When shown, Jump to and Back to move between dish groups. In Compact cards, open Why this dish? for the reason; palate, price matches and cautions stay visible. Show regular or brunch prices, when offered, opens separate options; it does not set a budget. Hiding prices leaves the list open. First recorded price jumps to the first visible priced choice; Back to price controls returns to the same list. Show first recorded price beyond preview reveals only enough choices to reach it. Recorded regular price matches are dated; confirm current price and unit. Use Choose another name or the stage return to change a name. Drink prices and food prices stay separate. Reference differences compare recorded amounts or points, not serving size. Pairings are editorial; wording is not allergen verification.</p>':''}${searchQuestionExamplesMarkup(label==='Prices'?[...questions,NONALCOHOLIC_PRICE_EXAMPLE,PRICED_INGREDIENT_EXAMPLE]:questions)}</section>`).join('');
 }
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
@@ -221,6 +221,7 @@ let programSearchBack = null;
 let sectionQueryBack = null;
 let pairingQuestionBack = null;
 let tablePriceRecoveryBack=null;
+let collectionPriceRecoveryBack=null;
 let ingredientQuestionBack = null;
 let tastingQuestionBack = null;
 let drinkMultiRecoveryBack=null;
@@ -810,6 +811,8 @@ function renderShell() {
           <button type="button" id="styleQuestionJump" class="text-button dish-kids-jump" data-action="open-style-question" hidden disabled></button>
           <button type="button" id="pairingQuestionJump" class="text-button dish-kids-jump" data-action="open-pairing-question" hidden disabled></button>
           <button type="button" id="pairingQuestionReturn" class="text-button dish-kids-jump" data-action="return-pairing-question" hidden disabled>Restore previous pairing search ↑</button>
+          <p id="collectionPriceRecoveryNotice" class="search-scope-notice" role="note" hidden>Price limit removed. Matches may exceed it or have an unverified price.</p>
+          <button type="button" id="collectionPriceRecoveryReturn" class="text-button dish-kids-jump" data-action="return-collection-price" aria-describedby="collectionPriceRecoveryNotice" hidden disabled>Restore price search ↑</button>
           <button type="button" id="foodProgramQueryJump" class="text-button dish-kids-jump" data-action="open-exact-food-program" hidden disabled></button>
           <button type="button" id="nameChoiceReturn" class="text-button dish-kids-jump" data-action="return-name-choice" hidden disabled>Choose another name ↑</button>
           <button type="button" id="foodProgramPairingRecovery" class="text-button dish-kids-jump" data-action="clear-food-program-partial" hidden disabled></button>
@@ -1005,7 +1008,7 @@ function hidePendingSearchReferenceActions(){
   document.querySelector('#programReferenceOpen').disabled=true;
   document.querySelector('#programReferenceDay').disabled=true;
   const help=document.querySelector('#searchQuestionHelp');help.hidden=true;help.open=false;
-  for(const id of ['programFoodReferenceOpen','programFoodReferenceBack','relatedBeverageProgram','programSearchReturn','menuSectionQueryReturn','sectionProgramReferenceOpen','foodProgramQueryJump','drinkQuestionJump','tastingQuestionJump','tastingQuestionReturn','ingredientQuestionJump','ingredientQuestionReturn','pairingQuestionJump','pairingQuestionReturn','foodProgramQueryReturn','foodProgramNoteReturn','foodProgramPairingRecovery','venueDayQueryJump','drinkQuestionFilterRecovery','drinkQuestionMultiRecovery','drinkQuestionMultiReturn','nameChoiceReturn','styleQuestionJump','foodProgramQueryRetry','menuSectionQueryJump']){
+  for(const id of ['programFoodReferenceOpen','programFoodReferenceBack','relatedBeverageProgram','programSearchReturn','menuSectionQueryReturn','sectionProgramReferenceOpen','foodProgramQueryJump','drinkQuestionJump','tastingQuestionJump','tastingQuestionReturn','ingredientQuestionJump','ingredientQuestionReturn','pairingQuestionJump','pairingQuestionReturn','collectionPriceRecoveryReturn','foodProgramQueryReturn','foodProgramNoteReturn','foodProgramPairingRecovery','venueDayQueryJump','drinkQuestionFilterRecovery','drinkQuestionMultiRecovery','drinkQuestionMultiReturn','nameChoiceReturn','styleQuestionJump','foodProgramQueryRetry','menuSectionQueryJump']){
     const button=document.querySelector('#'+id);button.hidden=true;button.disabled=true;
   }
   for(const kind of ['tasting','ingredient']){
@@ -1013,6 +1016,7 @@ function hidePendingSearchReferenceActions(){
     for(const button of group.querySelectorAll('button')){button.hidden=true;button.disabled=true;}
   }
   document.querySelector('#drinkQuestionFilterNotice').hidden=true;
+  document.querySelector('#collectionPriceRecoveryNotice').hidden=true;
   for(const choices of document.querySelectorAll('#comparisonFirstNameChoices,#availabilityNameChoices,#menuPriceNameChoices')){choices.hidden=true;for(const button of choices.querySelectorAll('button'))button.disabled=true;}
   document.querySelector('#foodProgramQueryStatus').hidden=true;
   document.querySelector('#tablePriceRecoveryScope').hidden=true;
@@ -1255,6 +1259,7 @@ function bindEvents() {
     const sectionBack=sectionQueryBack;sectionQueryBack=null;
     const pairingBack=pairingQuestionBack;pairingQuestionBack=null;
     const priceBack=tablePriceRecoveryBack;tablePriceRecoveryBack=null;
+    const collectionPriceBack=collectionPriceRecoveryBack;collectionPriceRecoveryBack=null;
     const ingredientBack=ingredientQuestionBack;ingredientQuestionBack=null;
     const tastingBack=tastingQuestionBack;tastingQuestionBack=null;
     const drinkMultiBack=drinkMultiRecoveryBack;drinkMultiRecoveryBack=null;
@@ -1296,6 +1301,9 @@ function bindEvents() {
     }
     if(ingredientBack?.originRoute===location.pathname+location.search&&!state.selectedId){
       scheduleCollectionReturnFocus(ingredientBack.originRoute,()=>{const button=ingredientBack.alternative?[...document.querySelectorAll('#ingredientWordAlternatives button')].find(node=>node.dataset.words===ingredientBack.words&&!node.hidden&&!node.disabled)||document.querySelector('#ingredientQuestionJump'):document.querySelector('#ingredientQuestionJump');const target=!button.hidden&&!button.disabled?button:elements.resultCount;target.focus({preventScroll:true});target.scrollIntoView?.({block:'start',behavior:'instant'});});
+    }
+    if(collectionPriceBack?.originRoute===location.pathname+location.search&&!state.selectedId){
+      scheduleCollectionReturnFocus(collectionPriceBack.originRoute,()=>{const button=elements.catalogDeck.querySelector('[data-action="clear-price-query-only"]');const target=button&&!button.hidden&&!button.disabled?button:elements.resultCount;target.focus({preventScroll:true});target.scrollIntoView?.({block:'start',behavior:'instant'});});
     }
     if(priceBack?.originRoute===location.pathname+location.search&&!state.selectedId){
       scheduleCollectionReturnFocus(priceBack.originRoute,()=>{const button=document.querySelector('[data-action="table-pairing-clear-price"]');const target=!button.hidden&&!button.disabled?button:document.querySelector('#tablePairingSelect');target.focus({preventScroll:true});target.scrollIntoView?.({block:'start',behavior:'instant'});});
@@ -2062,10 +2070,17 @@ function handleClick(event) {
     state.query='';state.visible=PAGE_STEP;syncUrl();renderAll();focusSearchResults();
   } else if (action === 'clear-price-query-only') {
     const patch=priceOnlyClearPatch();
-    if(searchTimer||studyRound||state.selectedId||!patch||
+    if(searchTimer||searchComposing||studyRound||state.selectedId||state.pendingDish||!patch||
        actionTarget!==elements.catalogDeck.querySelector('[data-action="clear-price-query-only"]')||actionTarget.hidden)return;
+    const originRoute=routeUrl(location.pathname,state),budget=state.query,group=state.scope==='favorites'?state.savedGroup:'',table=collectionPriceTableKey();
+    checkpointCollectionPosition();
     Object.assign(state,patch,{visible:PAGE_STEP});
-    syncUrl();renderAll();focusSearchResults();
+    const targetRoute=routeUrl(location.pathname,state);
+    syncUrl({push:true,depth:0,collectionPriceRecoveryReturn:{originRoute,targetRoute,budget,group,table}});renderAll();focusSearchResults();
+  } else if(action==='return-collection-price'){
+    const button=document.querySelector('#collectionPriceRecoveryReturn'),marker=availableCollectionPriceRecoveryReturn();
+    if(!marker||actionTarget!==button||button.hidden||button.disabled||profileBackPending||closingProfile)return;
+    collectionPriceRecoveryBack=marker;profileBackPending=true;history.back();
   } else if (action === 'clear-menu-section-only') {
     if (searchTimer) renderLibrary();
     if (actionTarget!==elements.catalogDeck.querySelector('[data-action="clear-menu-section-only"]')||actionTarget.hidden||!state.menuSection||state.pendingDish) return;
@@ -3816,6 +3831,7 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
   const priceNoticeSignature=JSON.stringify([state.query,state.menuSection,noteMarkup]);
   if(renderedPriceNoticeSignature!==priceNoticeSignature){if(priceNote.contains(document.activeElement))elements.resultCount.focus({preventScroll:true});priceNote.innerHTML=noteMarkup;renderedPriceNoticeSignature=priceNoticeSignature;}
   priceNote.hidden=!exactPrice||Boolean(studyRound);
+  renderCollectionPriceRecoveryReturn();
   const availabilityNote=document.querySelector('#drinkAvailabilityLookupScope');
   const availabilitySource=exactAvailability?getWhiskeyMenuAvailabilityQualifier(results[0]||state.entries.find(entry=>{const row=getWhiskeyMenuAvailabilityQualifier(entry);return row&&(exactAvailability==='all'||row.kind===exactAvailability); })):null;
   const availabilityMarkup=exactAvailability?`${results.length} ${results.length===1?'profile':'profiles'} with ${exactAvailability==='limited'?'dated limited availability markers':exactAvailability==='supplies-last'?'dated while-supplies-last section wording':'dated limited or while-supplies-last menu wording'} in this selection. Menu evidence, not current stock; missing markers do not establish availability.${availabilitySource?` Checked ${escapeHtml(availabilitySource.checkedAt)}.${availabilitySourceLink(availabilitySource.sourceUrl,availabilitySource.checkedAt,'menu availability roster')}`:''}`:'';
@@ -4760,6 +4776,7 @@ function visibleStudyExamples(card){
   return studyRound?.revealed&&studyRound.examplesExpanded?card.examples:card.examples.slice(0,3);
 }
 function renderStudy() {
+  renderCollectionPriceRecoveryReturn();
   renderVenueDayQuery();
   renderPairingQuestion();renderDrinkQuestion();renderIngredientQuestion();renderTastingQuestion();renderSearchQuestionHelp();
   renderPartialFoodProgramRecovery();
@@ -5070,6 +5087,7 @@ function closeStudy({restoreFocus=false,discard=false}={}) {
     else pausedStudyRounds.delete(slot);
   }
   studyRound = null;
+  renderCollectionPriceRecoveryReturn();
   document.querySelector('.dish-ordering-shortcuts').hidden=false;
   refreshLabelCandidateActions();renderLabelChecklistExport();
   if(previous){
@@ -6194,19 +6212,44 @@ function validTablePriceRecoveryReturn(marker,targetRoute){
      typeof marker.tableQuery!=='string'||marker.tableQuery!==(tablePairing.query||''))return null;
   if(!state.foodUnavailable&&![primary,second].every(id=>state.food.some(d=>d.id===id&&d.status==='listed')))return null;
   if(state.foodUnavailable&&state.pendingDish!==primary)return null;
+  return validPriceRecoveryRoutes(marker,targetRoute,price,primary)?marker:null;
+}
+function validPriceRecoveryRoutes(marker,targetRoute,price,dish){
   try{
     const origin=new URL(marker.originRoute,location.origin);
-    if(origin.origin!==location.origin||origin.pathname!==location.pathname||origin.hash||origin.pathname+origin.search!==marker.originRoute)return null;
-    // Only the subject filters encoded by this exact compound question may
-    // differ between the two routes. Rebuild the previous scope from the
-    // canonical origin URL; then independently reproduce the landing.
-    const before={...state,dish:primary,query:marker.budget,ingredientsOnly:false};
+    if(origin.origin!==location.origin||origin.pathname!==location.pathname||origin.hash||origin.pathname+origin.search!==marker.originRoute)return false;
+    // Only subject filters encoded by this exact compound question may
+    // differ. Reconstruct the previous scope; reproduce the landing.
+    const before={...state,dish,query:marker.budget,ingredientsOnly:false};
     if(price.family)before.family=origin.searchParams.get('family')||'All';
     if(price.nonalcoholic){before.menu=origin.searchParams.get('menu')||'';before.strengthScope=origin.searchParams.get('strength')||'';}
     const patch=priceOnlyClearPatch(price,before);
-    if(!patch||routeUrl(location.pathname,before)!==marker.originRoute||routeUrl(location.pathname,{...before,...patch})!==targetRoute)return null;
-  }catch{return null;}
-  return marker;
+    return Boolean(patch&&routeUrl(location.pathname,before)===marker.originRoute&&routeUrl(location.pathname,{...before,...patch})===targetRoute);
+  }catch{return false;}
+}
+function collectionPriceTableKey(){
+  const t=tablePairing,dish=state.pendingDish||state.dish;
+  return t?.primary===dish&&t.second?JSON.stringify([dish,t.second,t.open===true,t.query||'']):'';
+}
+function validCollectionPriceRecoveryReturn(marker,targetRoute){
+  const price=typeof marker?.budget==='string'?parseRegularDrinkPriceQuery(marker.budget):null,dish=state.pendingDish||state.dish;
+  const expectedWords=price?.ingredientWords?'"'+price.ingredientWords+'"':'';
+  if(!marker||typeof marker.originRoute!=='string'||marker.originRoute.length>4000||marker.targetRoute!==targetRoute||!price||
+     state.selectedId||state.trainingOnly||state.tastingOnly||state.ingredientsOnly!==Boolean(price.ingredientWords)||state.query!==expectedWords||
+     marker.group!==(state.scope==='favorites'?state.savedGroup:'')||marker.table!==collectionPriceTableKey())return null;
+  return validPriceRecoveryRoutes(marker,targetRoute,price,dish)?marker:null;
+}
+function availableCollectionPriceRecoveryReturn(){
+  if(searchTimer||searchComposing||studyRound||state.selectedId||state.pendingDish||history.length<2)return null;
+  const route=location.pathname+location.search;
+  return routeUrl(location.pathname,state)===route?validCollectionPriceRecoveryReturn(history.state?.voodoo?.collectionPriceRecoveryReturn,route):null;
+}
+function renderCollectionPriceRecoveryReturn(){
+  const button=document.querySelector('#collectionPriceRecoveryReturn');if(!button)return;
+  const marker=availableCollectionPriceRecoveryReturn();
+  if(!marker&&button===document.activeElement)elements.resultCount.focus({preventScroll:true});
+  button.hidden=!marker;button.disabled=!marker;
+  document.querySelector('#collectionPriceRecoveryNotice').hidden=!marker;
 }
 function availableTablePriceRecoveryReturn(){
   if(searchTimer||searchComposing||studyRound||state.selectedId||state.foodUnavailable||state.pendingDish||history.length<2)return null;
@@ -7645,7 +7688,7 @@ function referenceExploreReturnMatches(origin,{allowPending=false}={}){
     REFERENCE_EXPLORE_STAGES.includes(origin.stage)&&state.tastingStage===origin.stage&&
     Object.entries(FILTER_DEFAULTS).every(([key,value])=>['query','family','tastingOnly','tastingStage','dish'].includes(key)||state[key]===value));
 }
-function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionReturn, programReturn, labelQueueReturn, labelCandidateReturn, clearLabelCandidateReturn=false, palateReturn, referenceExploreReturn, nonalcoholicReturn, programSearchReturn, sectionQueryReturn, pairingQuestionReturn, ingredientQuestionReturn, tastingQuestionReturn, tablePriceRecoveryReturn, drinkMultiRecoveryReturn, comparisonStudyReturn, nameChoiceReturn } = {}) {
+function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionReturn, programReturn, labelQueueReturn, labelCandidateReturn, clearLabelCandidateReturn=false, palateReturn, referenceExploreReturn, nonalcoholicReturn, programSearchReturn, sectionQueryReturn, pairingQuestionReturn, ingredientQuestionReturn, tastingQuestionReturn, tablePriceRecoveryReturn, collectionPriceRecoveryReturn, drinkMultiRecoveryReturn, comparisonStudyReturn, nameChoiceReturn } = {}) {
   const url = routeUrl(location.pathname, { ...state, dish: state.pendingDish || state.dish });
   if(push)flushProfilePosition();
   else cancelProfilePositionTimer();
@@ -7679,6 +7722,7 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
     sectionQueryReturn:validSectionQueryReturn(sectionQueryReturn||(!push&&previous?.sectionQueryReturn),url),
     pairingQuestionReturn:validPairingQuestionReturn(pairingQuestionReturn||(!push&&previous?.pairingQuestionReturn),url),
     tablePriceRecoveryReturn:validTablePriceRecoveryReturn(tablePriceRecoveryReturn||(!push&&previous?.tablePriceRecoveryReturn),url),
+    collectionPriceRecoveryReturn:validCollectionPriceRecoveryReturn(collectionPriceRecoveryReturn||(!push&&previous?.collectionPriceRecoveryReturn),url),
     ingredientQuestionReturn:validIngredientQuestionReturn(ingredientQuestionReturn||(!push&&previous?.ingredientQuestionReturn),url),
     tastingQuestionReturn:validTastingQuestionReturn(tastingQuestionReturn||(!push&&previous?.tastingQuestionReturn),url),
     drinkMultiRecoveryReturn:validDrinkMultiRecoveryReturn(drinkMultiRecoveryReturn||(!push&&previous?.drinkMultiRecoveryReturn),url,{allowPending:true}),
@@ -7738,6 +7782,9 @@ function syncUrl({ push = false, depth, parentProfileId, pairingReturn, sectionR
     compareFocus: incomingComparison ? (shared?'heading':'') : previous?.selectedId === state.selectedId && typeof previous.compareFocus==='string' ? previous.compareFocus : '',
   };
   history[push ? 'pushState' : 'replaceState']({ voodoo: snapshot }, '', url);
+  // Table and Saved-group changes may commit history without rerendering
+  // the main catalog. Remove an invalid collection return immediately.
+  if(snapshot.collectionPriceRecoveryReturn||previous?.collectionPriceRecoveryReturn)renderCollectionPriceRecoveryReturn();
   if(!state.selectedId&&(snapshot.referenceExploreReturn?.second||previous?.referenceExploreReturn?.second||document.querySelector('#tablePairingResultsNavigation > .pairing-return')))refreshExplorationReturn();
 }
 
