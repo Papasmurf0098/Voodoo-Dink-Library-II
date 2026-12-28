@@ -164,6 +164,8 @@ body[data-density="compact"] .catalog-card__preview { display: -webkit-box; -web
 [data-action="offline-repair"][hidden] { display: none; }
 #offlineCheckStatus { flex-basis: 100%; min-width: 0; max-width: 100%; margin: 0; line-height: 1.5; overflow-wrap: anywhere; }
 #offlineCheckStatus[hidden] { display: none; }
+#libraryUpdateCheck { min-height: 44px; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+#libraryUpdateCheckStatus { flex-basis: 100%; min-width: 0; max-width: 100%; margin: 0; line-height: 1.5; overflow-wrap: anywhere; }
 .offline-pdf-pack, .offline-pdf-cancel { min-height: 44px; min-width: 0; max-width: 100%; overflow-wrap: anywhere; white-space: normal; text-align: left; }
 #offlinePdfPackStatus { flex-basis: 100%; min-width: 0; max-width: 100%; margin: 0; line-height: 1.5; overflow-wrap: anywhere; }
 .empty-state { grid-column: 1 / -1; text-align: center; padding: 64px 24px; background: #2c1746c9; border: 1px solid var(--line); border-radius: 10px; }

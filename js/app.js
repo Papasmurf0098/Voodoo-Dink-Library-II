@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1357;
+const APP_REVISION = 1358;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -914,7 +914,7 @@ function renderShell() {
         <section id="supplementalProductResults" class="supplemental-product-results" aria-label="Ingredient product note results" hidden></section>
         <section id="catalogDeck" class="catalog-deck" aria-label="Drink profiles"></section>
         <div id="loadMoreWrap" class="load-more-wrap"></div>
-        <footer class="library-footer"><span id="libraryRevision">Page revision ${APP_REVISION}</span><a href="RELEASE_NOTES.md">Release notes</a><span>Location-linked menu · item-level check dates</span><a href="RESEARCH_AUDIT.md">Menu scope</a><a href="https://voodoobayou.com/palmbeachgardens/" target="_blank" rel="noopener noreferrer">Palm Beach Gardens ↗</a><a href="ASSET_CREDITS.md">Photo credits</a><button type="button" class="text-button" data-action="offline-check" aria-describedby="offlineCheckStatus">Check offline files</button><button type="button" class="text-button" data-action="offline-repair" aria-describedby="offlineCheckStatus" hidden>Repair offline core &amp; menu</button><p id="offlineCheckStatus" role="status" hidden></p><button type="button" class="text-button offline-pdf-pack" data-action="offline-pdf-pack" aria-describedby="offlinePdfPackStatus" hidden>Save missing originals offline (up to 14 MB)</button><button type="button" class="text-button offline-pdf-cancel" data-action="offline-pdf-cancel" aria-describedby="offlinePdfPackStatus" hidden>Stop saving originals</button><p id="offlinePdfPackStatus" role="status" hidden></p></footer>
+        <footer class="library-footer"><span id="libraryRevision">Page revision ${APP_REVISION}</span><button type="button" class="text-button" id="libraryUpdateCheck" aria-describedby="libraryUpdateCheckStatus" aria-disabled="false" hidden>Check for update</button><p id="libraryUpdateCheckStatus" role="status" hidden></p><a href="RELEASE_NOTES.md">Release notes</a><span>Location-linked menu · item-level check dates</span><a href="RESEARCH_AUDIT.md">Menu scope</a><a href="https://voodoobayou.com/palmbeachgardens/" target="_blank" rel="noopener noreferrer">Palm Beach Gardens ↗</a><a href="ASSET_CREDITS.md">Photo credits</a><button type="button" class="text-button" data-action="offline-check" aria-describedby="offlineCheckStatus">Check offline files</button><button type="button" class="text-button" data-action="offline-repair" aria-describedby="offlineCheckStatus" hidden>Repair offline core &amp; menu</button><p id="offlineCheckStatus" role="status" hidden></p><button type="button" class="text-button offline-pdf-pack" data-action="offline-pdf-pack" aria-describedby="offlinePdfPackStatus" hidden>Save missing originals offline (up to 14 MB)</button><button type="button" class="text-button offline-pdf-cancel" data-action="offline-pdf-cancel" aria-describedby="offlinePdfPackStatus" hidden>Stop saving originals</button><p id="offlinePdfPackStatus" role="status" hidden></p></footer>
       </section>
     </main>
 
@@ -12556,6 +12556,15 @@ function registerServiceWorker() {
   const serviceWorker = navigator.serviceWorker;
   serviceWorker.register('./sw.js', {updateViaCache:'none'}).then(registration => {
     const notice = document.querySelector('#updateStatus');
+    const button=document.querySelector('#libraryUpdateCheck'),status=document.querySelector('#libraryUpdateCheckStatus');
+    let checking=false,manual=false;
+    const readyText='Library update ready. Close all library tabs or windows, then reopen when convenient.';
+    const report=text=>{if(manual){status.hidden=false;status.textContent=text;}};
+    const reportCurrent=()=>{
+      if(serviceWorker.controller&&registration.waiting)report(readyText);
+      else if(registration.installing&&['installing','installed'].includes(registration.installing.state))report('Preparing library update or offline files. Keep this page open; no reload is required now.');
+      else report('No newer update is waiting after this check. This does not confirm the latest published revision; check again if needed.');
+    };
     const showReady = () => {
       notice.hidden = !(serviceWorker.controller && registration.waiting);
     };
@@ -12563,14 +12572,28 @@ function registerServiceWorker() {
       const worker = registration.installing;
       if (worker) worker.addEventListener('statechange', () => {
         // 'installed' can be sent just before registration.waiting updates.
-        if (worker.state === 'installed' && serviceWorker.controller) notice.hidden = false;
-        else showReady();
+        if (worker.state === 'installed' && serviceWorker.controller){notice.hidden = false;report(readyText);}
+        else {showReady();if(manual&&!checking){if(worker.state==='redundant')report('Update not ready. Keep using this library; try checking again.');else reportCurrent();}}
       });
       showReady();
+      if(manual&&!checking)reportCurrent();
     };
     registration.addEventListener('updatefound', watchInstall);
-    serviceWorker.addEventListener('controllerchange', ()=>{showReady();invalidateOfflineCheck();invalidatePdfSave();invalidateOfflineOriginalPack();});
+    serviceWorker.addEventListener('controllerchange', ()=>{showReady();if(manual)report('Library controller changed. Reopen when convenient to load the current page revision.');invalidateOfflineCheck();invalidatePdfSave();invalidateOfflineOriginalPack();});
     watchInstall();
+    if(button&&typeof registration.update==='function'){
+      button.hidden=false;
+      button.addEventListener('click',async()=>{
+        if(checking)return;
+        manual=true;
+        if(serviceWorker.controller&&registration.waiting){report(readyText);return;}
+        if(registration.installing?.state==='installing'){reportCurrent();return;}
+        checking=true;button.setAttribute('aria-disabled','true');report('Checking for a library update…');
+        try{await registration.update();reportCurrent();}
+        catch{report('Could not check for an update. Keep using this library and try again when connected.');}
+        finally{checking=false;button.setAttribute('aria-disabled','false');}
+      });
+    }
   }).catch(() => {});
 }
 
