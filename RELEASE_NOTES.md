@@ -2,7 +2,8 @@
 
 [Live](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · [Archive index](README.md)
 
-- [PR343](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/343) · [1507](RELEASE_NOTES_HISTORY_through-1507.md):3098/zone,695 paths; paired meal recall.
+- [PR344](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/344) · [1513](RELEASE_NOTES_HISTORY_through-1513.md):3114/zone,701 paths; direct recall, paused pairs.
+- PR343 · [1507](RELEASE_NOTES_HISTORY_through-1507.md).
 - PR342 · [1501](RELEASE_NOTES_HISTORY_through-1501.md).
 - PR341 · [1494](RELEASE_NOTES_HISTORY_through-1494.md).
 - PR340 · [1487](RELEASE_NOTES_HISTORY_through-1487.md).

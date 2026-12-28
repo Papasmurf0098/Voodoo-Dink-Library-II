@@ -7,12 +7,12 @@ test('portion guide explains wing and oyster count questions and the different c
  const u=await mount();try{
   u.click('#searchQuestionHelp summary');const group=u.$('#searchQuestionHelp .search-question-group');
   assert.match(group.textContent,/How many oysters in Raw Oysters\?.*half dozen or dozen.*How many wings in You Pick 2 wings\?.*four.*eight.*minimum/is);
-  assert.equal(u.$('#searchQuestionHelp').querySelectorAll('[data-action="search-question-example"]').length,72);
+  assert.equal(u.$('#searchQuestionHelp').querySelectorAll('[data-action="search-question-example"]').length,73);
  }finally{u.close();}
 });
 test('fixed mobile fixture reproduces raw oyster options and same-dish regular versus combo wing portions',async()=>{
  const html=readFileSync(new URL('browser/layout.html',import.meta.url),'utf8');
- assert.match(html,/layout-probe\.mjs\?v=75/);
+ assert.match(html,/layout-probe\.mjs\?v=76/);
  for(const [id,q,expected] of [
   ['serving-raw-oysters','How many oysters in Raw Oysters?',/half dozen or dozen.*Lunch \/ Dinner regular/is],
   ['serving-combo-wings','Compare portion sizes of Hickory Smoked Chicken Wings and You Pick 2 wings',/8 wings.*4 wings.*You Pick 2/is]
