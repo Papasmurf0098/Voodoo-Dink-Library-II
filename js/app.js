@@ -55,7 +55,8 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1264;
+const APP_REVISION = 1265;
+const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -3830,7 +3831,7 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
     rangeActive?'Only numeric product references in this range; menu-designated non-alcoholic and unknown label/recipe strengths are excluded. Not actual venue pours or alcohol per serving.':'',
     state.strengthScope==='reference'?'Numeric product references; source cues reflect explicit retrieved evidence, not verified venue strength or serving size.':'',
     sourceMatchedActive?'Numeric product references with retrieved exact matching strength evidence; label-dependent and conflicting samples excluded. Not verified venue pours or alcohol per serving.':'',
-    menuNonalcoholicActive?'Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.':'',
+    menuNonalcoholicActive?MENU_NONALCOHOLIC_SCOPE_TEXT:'',
     conflictActive?'Recorded menu and product ABV disagree for these references. Figures are not verified venue strengths; check the served package or keg.':'',
     labelCheckActive?'Listed profiles with unresolved bottle, vintage, strength or menu ABV evidence. A numeric reference may still need checking. Browsing does not save anything or confirm stock; save individual profiles to your private Label checks list.':''
   ].filter(Boolean).join(' ');
@@ -5598,14 +5599,20 @@ function setSeparateReasonCheckpoint(key,keys){
   return true;
 }
 function separateTableSelection(){
-  if(exactMenuNonalcoholicScope())return {legacy:true,label:'non-alcoholic',key:'na'};
+  if(exactMenuNonalcoholicScope())return {legacy:true,nonalcoholic:true,label:'non-alcoholic',key:'na'};
   if(state.scope!=='all'||state.menu==='not-found')return null;
   const budget=activeRegularDrinkPriceQuery();
+  // Only expand the already-supported exact legacy scope to explicit
+  // regular budgets. Other restrictive non-alcoholic combinations remain closed.
+  const nonalcoholic=Boolean(budget&&state.menu==='listed'&&state.strengthScope==='menu-nonalcoholic');
   if(state.query.trim()&&(!budget||budget.valid===false))return null;
-  if(state.family==='All'&&state.category==='All'&&!budget)return null;
-  if(!Object.entries(FILTER_DEFAULTS).every(([key,value])=>['dish','dishLegacy','query','family','category','menu','menuSection'].includes(key)||state[key]===value))return null;
-  const label=state.category!=='All'?state.category:state.family!=='All'?state.family:'budget-matching drink';
-  return {label,budget,key:JSON.stringify([state.family,state.category,state.query,state.menu,state.menuSection])};
+  if(state.family==='All'&&state.category==='All'&&!budget&&!nonalcoholic)return null;
+  if(!Object.entries(FILTER_DEFAULTS).every(([key,value])=>['dish','dishLegacy','query','family','category','menu','menuSection'].includes(key)||(nonalcoholic&&key==='strengthScope')||state[key]===value))return null;
+  const scope=state.category!=='All'?state.category:state.family!=='All'?state.family:'';
+  const label=nonalcoholic?'menu-designated non-alcoholic'+(scope?' '+scope:''):scope||'budget-matching drink';
+  // Keep old family/budget checkpoint keys exact; the explicit new strength
+  // scope has a distinct key, including its exact budget and menu placement.
+  return {label,budget,nonalcoholic,key:JSON.stringify([state.family,state.category,state.query,state.menu,state.menuSection,...(nonalcoholic?['menu-nonalcoholic']:[])])};
 }
 // Compute the exact shared test and single-dish groups from the same
 // scope. General options use only menu-listed records and bounded
@@ -5746,11 +5753,11 @@ function renderSeparateTableOptions(primary,second,hasShared){
   const matchCount=filtered.reduce((sum,rows)=>sum+rows.length,0),fullCount=groups.reduce((sum,rows)=>sum+rows.length,0);
   const searchLabel=query?matchCount+' matching of '+fullCount+' separate options · name only.':fullCount+' separate options · names only; library filters stay active.';
   if(searchCount.textContent!==searchLabel)searchCount.textContent=searchLabel;
-  const text=selection.legacy?'There is no reviewed menu-listed non-alcoholic suggestion for both dishes. This is an evidence gap, not a claim that a shared pairing is impossible. These are separate editorial suggestions; confirm the current recipe and service.':
+  const text=(selection.legacy?'There is no reviewed menu-listed non-alcoholic suggestion for both dishes. This is an evidence gap, not a claim that a shared pairing is impossible. These are separate editorial suggestions; confirm the current recipe and service.':
     'No shared reviewed '+selection.label+' pairing in this selection. Evidence gap, not proof none works. Separate editorial menu-listed options; confirm recipe and service.'+
     (selection.budget?' '+state.query+' · recorded regular placements only; confirm price and unit.':'')+
     (state.menuSection?' Menu section: '+BEVERAGE_MENU_SECTIONS[state.menuSection]+'.':'')+
-    (groups.some(rows=>rows.length>SEPARATE_TABLE_PREVIEW)?' More alphabetically; filters stay. Swap dishes to browse the full selection.':'');
+    (groups.some(rows=>rows.length>SEPARATE_TABLE_PREVIEW)?' More alphabetically; filters stay. Swap dishes to browse the full selection.':''))+(selection.nonalcoholic?' '+MENU_NONALCOHOLIC_SCOPE_TEXT:'');
   if(scope.textContent!==text)scope.textContent=text;
   const scanScope=regularPriceScanKey(),scanActive=!selection.budget&&scanScope&&regularPriceScanScope===scanScope&&!studyRound;
   const scanRates=scanActive?shown.flatMap(rows=>rows.map(({entry})=>scopedRegularPrice(entry,scanScope)).filter(Boolean)):[];
