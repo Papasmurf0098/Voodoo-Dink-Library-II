@@ -105,8 +105,10 @@ Candidate 1255–1260: focus recovery, stable redraws, generic pairing language,
 - 1260: [PR312](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/312) · [1260](RELEASE_NOTES_HISTORY_through-1260.md).
 - 1267: [PR313](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/313) · [1267](RELEASE_NOTES_HISTORY_through-1267.md).
 - 1273: [PR314](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/314) · [1273](RELEASE_NOTES_HISTORY_through-1273.md).
-- 1282: 2555/zone,532 paths. Exact price/ingredient words and scoped returns. [PR315](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/315) · [1282](RELEASE_NOTES_HISTORY_through-1282.md).
-- 1288: 2565/zone,538 paths. Price notice −40%; scoped table ingredient return. [PR316](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/316) · [1288](RELEASE_NOTES_HISTORY_through-1288.md).
-- 1294: 2577/zone,544 paths. Reciprocal collection budget and practice recovery. [PR317](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/317) · [1294](RELEASE_NOTES_HISTORY_through-1294.md).
-- 1303: 2597/zone,550 paths. Spoken cost and exact section/ingredient budgets, practice context. [PR318](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/318) · [1303](RELEASE_NOTES_HISTORY_through-1303.md).
-- 1308: 2610/zone,556 paths; combined section/ingredient/budget table questions and nested return. [PR319](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/319) · [1308](RELEASE_NOTES_HISTORY_through-1308.md).
+- 1282: [PR315](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/315) · [1282](RELEASE_NOTES_HISTORY_through-1282.md).
+- 1288: [PR316](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/316) · [1288](RELEASE_NOTES_HISTORY_through-1288.md).
+- 1294: [PR317](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/317) · [1294](RELEASE_NOTES_HISTORY_through-1294.md).
+- 1303: [PR318](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/318) · [1303](RELEASE_NOTES_HISTORY_through-1303.md).
+- 1308: [PR319](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/319) · [1308](RELEASE_NOTES_HISTORY_through-1308.md).
+- 1314: [PR320](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/320) · [1314](RELEASE_NOTES_HISTORY_through-1314.md).
+- 1325: 2641/zone,568 paths; same-placement regular price comparisons, exact profile and practice return. [PR321](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/321) · [1325](RELEASE_NOTES_HISTORY_through-1325.md).

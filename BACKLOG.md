@@ -6,7 +6,7 @@ Immutable archive manifests are indexed in [README](README.md).
 |---|---|---|
 | 1 | Direct-answer layout | Preserve source focus and exact blocks; price jump/Brunch detour and external-update focus fixed; review spoken service questions. |
 | 1 | Practical restaurant-service friction | Fewer service taps; no stock/allergen inference; scoped prices/compact layout verified. |
-| 1 | Alternate-market strength variance | Monkey Shoulder 43% vs stored40% separately scoped; add only exact variants. |
+| 1 | Alternate-market strength variance | 13 scoped alternate references; nine new exact market/sample checks. Preserve numeric caveats. |
 | 2 | Evidence breadth | 301 supplemental references. Only distinct exact samples. Private barrels/flights/variants need source/label. Proverb independent dated reference withheld Dec27. |
 | 3 | Food/menu coverage | 67 listed dishes, 838 reviewed suggestions, 65/67 with reviewed nonalcoholic suggestions. Braised Green Beans and Rockefeller are unresolved until preparation evidence supports useful recommendations. Do not fabricate allergens or stock. |
 | 4 | Reliability and accessibility | Keep local saved/backup, IDs, practice, source guards, food/cache, 44px targets and PDF pack verification; physical device unverified. |
@@ -76,3 +76,5 @@ History: [499](BACKLOG_HISTORY_through-499.md) · [635](BACKLOG_HISTORY_through-
 [1294](BACKLOG_HISTORY_through-1294.md).
 [1303](BACKLOG_HISTORY_through-1303.md).
 [1308](BACKLOG_HISTORY_through-1308.md).
+[1314](BACKLOG_HISTORY_through-1314.md).
+[1325](BACKLOG_HISTORY_through-1325.md).

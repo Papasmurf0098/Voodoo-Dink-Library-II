@@ -1,5 +1,28 @@
 # Current audit status · December 27, 2026
 
+## Candidate 1330 · seven exact differing agave/Scotch strength references (Dec 28, 2026)
+
+All source pages directly inspected; use the explicit named product field only, not regional range, footer of another expression or inferred proof.
+
+| Exact record | Alternate ABV | Scope and source |
+|---|---:|---|
+| Don Julio Blanco | 38% | [Don Julio Mexico Blanco product page](https://www.donjulio.com/es-mx/nuestros-tequilas/don-julio-blanco-tequila); The Mexico-localized exact Blanco listing prints 38% alcohol by volume, not Serrano or another expression. |
+| Don Julio Reposado | 38% | [Don Julio Mexico Reposado product page](https://www.donjulio.com/es-mx/nuestros-tequilas/don-julio-reposado-tequila); The Mexico-localized exact Reposado listing prints 38% alcohol by volume. |
+| Don Julio 70 Cristalino | 35% | [Don Julio Mexico 70 Cristalino product page](https://www.donjulio.com/es-mx/nuestros-tequilas/don-julio-70-cristalino-tequila); The Mexico-localized exact 70 Cristalino listing prints 35% alcohol by volume; this is not an inferred endpoint of the international range. |
+| Don Julio 1942 | 38% | [Don Julio Mexico 1942 product page](https://www.donjulio.com/es-mx/nuestros-tequilas/don-julio-1942-tequila); The Mexico-localized exact 1942 listing prints 38% alcohol by volume. |
+| PATRÓN Silver | 35% | [PATRÓN Mexico Silver named 700 mL listing](https://www.patrontequila.com/es-mx/products/patron-silver.html); The Mexico-localized named standard Silver listing explicitly states 700 mL and 35% alcohol, not Reposado, Extra Añejo or a high-proof expression. |
+| Laphroaig 10 Year | 40% | [IWSC 2025 Laphroaig 10 YO judged 700 mL sample](https://www.iwsc.net/results/detail/164794/10-yo-single-malt-scotch-whisky); The 2025 named 10-year Islay sample is 700 mL at 40% alcohol; not Cask Strength or Sherry Oak Finish. |
+| The Glenlivet 18 Year | 43% | [IWSC 2017 The Glenlivet 18 Year Old judged sample](https://iwsc.net/results/detail/81161/the-glenlivet-18-year-old); The 2017 exact 18-year named adjudicated sample states 43% alcohol; do not generalize to current batch, another age or market. |
+
+All seven retain their existing recorded references and separately retrieved matching source evidence. The different named market/sample values are not venue bottle verification and no alternate proof field was explicitly provided. These seven are excluded from unqualified strength recall and move to label-confirmation scope; no other profile fields or tasting claims changed.
+
+## Candidate 1329 · two separate differing strength references (Dec 28, 2026)
+
+- **Woodford Reserve Kentucky Straight Bourbon Whiskey**: [French product page](https://www.woodfordreserve.com/fr/whiskey/straight-bourbon-whiskey/) explicitly gives the named bourbon 43.2% alcohol; the [Polish product page](https://www.woodfordreserve.com/pl/whiskey/straight-bourbon-whiskey/) corroborates the same alcohol-content field. The [US product](https://www.woodfordreserve.com/whiskey/straight-bourbon-whiskey/) retains the 45.2% / 90.4-proof reference. A 2022 IWSC exact 700 mL listing was indexed at 43.2% but full page retrieval was unavailable; not used for the new citation. Do not apply either market reference to Double Oaked, Rye, or the venue bottle.
+- **Sailor Jerry Spiced Rum**: [IWSC 2025](https://www.iwsc.net/results/detail/162058/sailor-jerry-spiced-rum) names the 700 mL judged sample at 40%. The [UK producer page](https://www.sailorjerry.com/en-gb) also identifies a 40% product in the site footer, while [Virginia ABC](https://www.abc.virginia.gov/products/rum/sailor-jerry-spiced-rum?productSize=2) remains the existing 46% / 92-proof named reference. The judged-sample result is separate, not a new review of its flavor or an actual venue check.
+
+Both alternate sources explicitly give ABV only; do not derive printed proof. Catalog ABV/proof, recipes, flavor reviews, availability and pairings unchanged. Both exact recorded-value cards now require label confirmation and are excluded from unqualified numeric recall; recorded matching sources remain visible separately.
+
 ## Candidate 1112 · whiskey listing availability qualifiers
 
 [The location page](https://voodoobayou.com/palmbeachgardens/) links to the [official HTML menu](https://voodoobayou.com/menu/), checked Dec 27. The whiskey-list dagger denotes limited availability; the eight Pappy’s Stash names are separately qualified as while supplies last. 25 precisely mapped dagger records plus eight section-qualified catalog records now carry a dated menu-only reference in [the audit ledger](audits/whiskey-menu-availability-2026-12-27.json). Seven uncertain mappings were withheld. This is not a bottle or live-stock check, serving/price confirmation or promotion inference; an unmarked profile is not evidence of availability. Original catalog, strength, flavor, recipe, prices and pairing data are unchanged.
