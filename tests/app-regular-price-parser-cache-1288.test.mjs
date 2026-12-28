@@ -1,0 +1,9 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as cat from '../js/catalog.js';import{mount}from'./app-fixture.mjs';
+test('one-entry exact query reader avoids repeated parsing for stable card renders without retaining a growing history',()=>{
+ assert.equal(typeof cat.createRegularPriceQueryReader,'function');let parses=0;const read=cat.createRegularPriceQueryReader(q=>{parses++;return cat.parseRegularDrinkPriceQuery(q);}),q='Which cocktails under $15 list orgeat?';
+ const first=read(q);assert.deepEqual(first,cat.parseRegularDrinkPriceQuery(q));assert.ok(Object.isFrozen(first));for(let i=0;i<42;i++)assert.equal(read(q),first);assert.equal(parses,1);
+ assert.equal(read('Stella'),null);assert.equal(read('Stella'),null);assert.equal(parses,2);assert.deepEqual(read('Which beers under $8?'),{kind:'under',cents:800,family:'Beer'});assert.equal(parses,3);assert.deepEqual(read(q),first);assert.equal(parses,4);
+});
+test('price scope and sourced cards disappear in explicit ingredient mode and restore for same exact ordinary question',async()=>{const q='Which non-alcoholic drinks under $7?',u=await mount('?q='+encodeURIComponent(q));try{
+ assert.equal(u.$('#resultCount').textContent,'9 profiles');u.click('[data-action="ingredient-search"]');assert.equal(u.$('#drinkPriceLookupScope').hidden,true);assert.equal(u.win.document.querySelectorAll('#catalogDeck .drink-price-match').length,0);assert.equal(new URL(u.win.location.href).searchParams.get('ingredients'),'1');u.click('[data-action="broad-search"]');assert.equal(u.$('#resultCount').textContent,'9 profiles');assert.equal(u.$('#drinkPriceLookupScope').hidden,false);assert.equal(u.win.document.querySelectorAll('#catalogDeck .drink-price-match').length,9);assert.equal(u.$('#searchInput').value,q);
+}finally{u.close();}});

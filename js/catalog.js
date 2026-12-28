@@ -1283,6 +1283,16 @@ export function parseRegularDrinkPriceQuery(query){
   const price=family?parseRegularDishPriceQuery(familyMatch[2]):null;
   return price?{...price,family}:null;
 }
+// One exact input at a time: a stable render may read its price scope
+// for dozens of cards, but the grammar is independent of selected filters.
+export function createRegularPriceQueryReader(parse=parseRegularDrinkPriceQuery){
+  let lastQuery=null,lastResult=null;
+  return query=>{
+    const key=String(query||'');
+    if(key!==lastQuery){lastQuery=key;const value=parse(key);lastResult=value?Object.freeze(value):null;}
+    return lastResult;
+  };
+}
 function regularPricePartMatches(part,query){
   const match=String(part).match(/^\$([0-9]+)(?:\.([0-9]{1,2}))?(?=\s|$)/);
   if(!match||!query)return false;
