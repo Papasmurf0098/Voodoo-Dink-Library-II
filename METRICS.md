@@ -91,4 +91,6 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 
 1232: 2,461/zone,496 paths; one-action reveal and prior scope height/price gaps verified. [Archive](METRICS_HISTORY_through-1232.md).
 
-1240: 2,475/zone,502 paths. 320×568/root32 named answer four blocks, shortcut four blocks 408px; zero outside/overflow/effective short targets. Exact regular $18 only, Daily $17.99 unit unstated focused and returned; 137/97px source/Return heights. Desktop same-entry stable Daily focus reload verified; rapid initial detour race fixed in 1248 candidate. Group query distinct. [Archive](METRICS_HISTORY_through-1240.md).
+1240: 2,475/zone,502 paths; exact Brunch detour and same-entry reload. [Archive](METRICS_HISTORY_through-1240.md).
+
+1249: 2,489/zone,508 paths. 320×568/root32 first price jump gap147px both vs earlier Beer1256/Brunch1737; return gap0, exact priced card and return focused, no profile opened. 3 Beer/7 Brunch rows, scope 369/734px, zero overflow/effective short targets. Ordinary Study Tab at y428–565 (viewport568), no round started. Rapid named Brunch detour exact Daily focus and return. [Archive](METRICS_HISTORY_through-1249.md).

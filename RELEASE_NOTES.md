@@ -69,7 +69,7 @@ Immutable archive manifests are indexed in [README](README.md).
 **Verified 1225:** 2,449/zone,490 paths; [PR307](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/307) · [Archive](RELEASE_NOTES_HISTORY_through-1225.md). Adjacent Study, exact blocks and v36 QA.
 **Verified 1232:** 2,461/zone,496 paths. [PR308](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/308) · [Archive](RELEASE_NOTES_HISTORY_through-1232.md). One-action reveal and scoped price shortcut.
 **Verified 1240:** 2,475/zone,502 paths. [PR309](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/309) · [Archive](RELEASE_NOTES_HISTORY_through-1240.md). Brunch group and source recovery.
-Candidate 1241–1249: first price jump/return/off-preview, v40 QA, Study focus, price help, rapid detour and archive.
+**Verified 1249:** 2,489/zone,508 paths. [PR310](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/310) · [Archive](RELEASE_NOTES_HISTORY_through-1249.md). First recorded price jump, exact focus and return.
 Candidate 1194, Candidate 1193, Candidate 1192, Candidate 1191, Candidate 1190, Candidate 1189, Candidate 1188, Candidate 1187, Candidate 1186, Candidate 1185, Candidate 1184 · exact archive above.
 
 Verified Candidate 1183, Candidate 1182, Candidate 1181, Candidate 1180, Candidate 1179, Candidate 1178, Candidate 1177, Candidate 1176 · archive 1183.
@@ -135,3 +135,5 @@ archive 1051.
 archive 1056.
 [Archive 1061](RELEASE_NOTES_HISTORY_through-1061.md).
 [Archive 1066](RELEASE_NOTES_HISTORY_through-1066.md).
+
+Candidate 1250–1253: stable breadcrumb/filter chip and dish recovery focus; archive.
