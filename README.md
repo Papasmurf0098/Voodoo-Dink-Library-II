@@ -4,14 +4,14 @@
 
 ## Current release
 
-Verified revision 1343: [PR323](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/323), 2,670 tests/zone, 580 exact paths. Chrome320×568/200%: comparison gap 512→8px; exact strength and price source scopes; physical device unverified.
+Verified revision 1350: [PR324](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/324), 2,687 tests/zone, 586 exact paths. Browser retained revision 1343; close all library tabs and reopen. Physical device unverified.
 
 ## Quick guide
 
-- **Search:** names, prices, flavor, proof, words, primary/independent taste and training. Preview names; zero matches show counts/Back. Choose exact identities (two names, two choices). Change name retains filters. Clear/restore conflicts. Dated menu evidence, not stock/allergen clearance.
-- **Refine:** family/category, dish, flavor, strength evidence, menu status/section, corpus. Dated program/weekday costs. Regular prices retain units, exclude promotions; family/NA/section budgets and “list” match recorded ingredient wording, not recipe/allergen verification. Remove price, keep scope. Compare recorded amounts by placement: same dated menu placement and unit, no overall rank. Ask cheapest/most expensive by family/section; unfold the group to see all matching drink names and rates.
-- **Profiles:** documented palate/expectation, pairings, strength/caveats; stages/sources. Original fields, prices, reciprocal ingredient jumps; toolbar and disclosure/focus survive reload. Saved label-check: blank checklist, not stock/proof.
-- **Food:** recorded components, service, regular rates/portions and dated specials. Named components highlight exact wording and source; no absence/allergen inference. Kids/sides/ordering/allergen guides: sources only. Choose one/two exact dishes. Non-alcoholic questions use menu designation, not verified alcohol content. No shared match? Separate menu-listed options retain family/budget; name search and jump between dish groups. Compact cards: reasons on demand, prices/palate/cautions visible. Optional separate price scan is not a budget; Show prices opens the list. First recorded price/Back to price controls jump; beyond preview, first recorded price reveals only enough. Budget: recorded regular placements; clear/restore explicitly.
+- **Search:** names, prices, flavor, proof, words, primary/independent taste and training. Name choices keep filters; zero matches show counts/Back. Dated evidence, not stock/allergen clearance.
+- **Refine:** family/category, dish, flavor, strength evidence, menu status/section, corpus. Dated program/weekday costs. Regular prices retain units, exclude promotions; family/NA/section budgets and “list” match recorded ingredient wording, not recipe/allergen verification. Remove price, keep scope. Compare recorded amounts by placement: same dated menu placement and unit, no overall rank. Ask cheapest/most expensive by family/section; with an open table, rank only shared reviewed options. Unfold all group members.
+- **Profiles:** documented palate/expectation, pairings, strength/caveats; stages/sources. Original fields, price/ingredient jumps, reload focus; saved label-check, not stock/proof.
+- **Food:** recorded components, service, regular rates/portions and dated specials. Named components highlight exact wording and source; no absence/allergen inference. Ask meal-specific prices or “list shrimp” with/without budget. Remove price only keeps meal and wording. Kids/sides/ordering/allergen guides: sources only. Choose one/two exact dishes. Non-alcoholic questions use menu designation, not verified alcohol content. No shared match? Separate menu-listed options retain family/budget; name search and jump between dish groups. Compact cards: reasons on demand, prices/palate/cautions visible. Optional separate price scan is not a budget; Show prices opens the list. First recorded price/Back to price controls jump; beyond preview, first recorded price reveals only enough. Budget: recorded regular placements; clear/restore explicitly.
 - **Compare:** exact identities, tasting stages, independent samples, strength, recipes, ingredients, prices, pairings. Keep sources/units; never infer venue strength, stock or portion. Exact build fields and pairing scopes stay separate.
 - **Study:** source-specific ten-card/exact two-drink rounds. Study action beside references. Reveal answers; inspect/reload resumes exact card. Pause/resume, no streaks/timers.
 - **Training:** exact PDFs/lines, measures, garnish, ice/method; versions separate.
@@ -21,7 +21,7 @@ Verified revision 1343: [PR323](https://github.com/Papasmurf0098/Voodoo-Dink-Lib
 
 No accounts/keys/packages/telemetry/fees. Saved locally; Restore merges unavailable IDs; shared links public. Never erase blocked/unreadable storage. Preserve `nightcap:v2:*`/backups.
 
-Pinned bytes verified; menu loads later. Offline check/repair, manual 25-PDF pack (14 MB max, stop/retry/readback), individual saves. Close/reopen tabs on update/mismatch. Bump APP_REVISION; regenerate hashes. Storage evictable; physical phone/touch/VoiceOver/disconnection unverified.
+Pinned bytes; menu loads later. Offline repair, manual 25-PDF pack (14 MB), individual saves; storage evictable. Close/reopen tabs after updates. Physical phone/touch/VoiceOver/offline unverified.
 
 ## Development
 
@@ -133,3 +133,4 @@ Archive only after verified CI/Pages: `python scripts/archive-verified-docs.py S
 - 1314: [G](README_HISTORY_through-1314.md) [H](NEXT_SESSION_HISTORY_through-1314.md) [B](BACKLOG_HISTORY_through-1314.md) [M](METRICS_HISTORY_through-1314.md) [N](RELEASE_NOTES_HISTORY_through-1314.md) [Manifest](audits/docs-archive-through-1314.json).
 - 1325: [G](README_HISTORY_through-1325.md) [H](NEXT_SESSION_HISTORY_through-1325.md) [B](BACKLOG_HISTORY_through-1325.md) [M](METRICS_HISTORY_through-1325.md) [N](RELEASE_NOTES_HISTORY_through-1325.md) [Manifest](audits/docs-archive-through-1325.json).
 - 1343: [G](README_HISTORY_through-1343.md) [H](NEXT_SESSION_HISTORY_through-1343.md) [B](BACKLOG_HISTORY_through-1343.md) [M](METRICS_HISTORY_through-1343.md) [N](RELEASE_NOTES_HISTORY_through-1343.md) [Manifest](audits/docs-archive-through-1343.json).
+- 1350: [G](README_HISTORY_through-1350.md) [H](NEXT_SESSION_HISTORY_through-1350.md) [B](BACKLOG_HISTORY_through-1350.md) [M](METRICS_HISTORY_through-1350.md) [N](RELEASE_NOTES_HISTORY_through-1350.md) [Manifest](audits/docs-archive-through-1350.json).

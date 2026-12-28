@@ -27,8 +27,8 @@ import {
   isAdditionalTastingScope,
   searchMatchContext,
   searchMatchExcerpts,
-  searchDishes, prepareDishSearch, searchDishLookup, searchBrunchStandaloneOrdering, KIDS_MENU_REFERENCE, DESSERT_SCOOP_REFERENCE, isDessertScoopQuery, ALLERGEN_GUIDE_LINKS, BRUNCH_ORDERING_REFERENCE, kidsMenuQueryMatch, getMenuOrderingStudyCards, parseRegularDishPriceQuery, parseRegularDrinkPriceQuery, createRegularPriceQueryReader, matchingRegularDishPriceRates, matchingRegularDrinkPriceRates, getPublishedRegularDrinkPriceRates, searchDishRegularOptions, dishRegularOptionMatches, getDishMenuLinks, getPublishedDishLookupRate, getPublishedRegularDishRate, getPublishedDessertDishRate, getPublishedRegularDishRates, regularDishPriceNeedsRecheck, getPublishedDishServiceRates, getPublishedLunchComboScope, YOU_PICK_TWO_PRICE_REFERENCE,
-  DISH_SERVICES,DISH_PROGRAMS,DISH_LOOKUP_SERVICES,dishServiceMatches,dishLookupServiceLabel,exactFoodProgramQuery,exactFoodBudgetQuery,getVenueDishDayShortcut,getVenueBeverageDayShortcut,isVenueDayBeverageQuery,isVenueDayFoodQuery,isVenueDayChoiceQuery,
+  searchDishes, prepareDishSearch, searchDishLookup, searchBrunchStandaloneOrdering, KIDS_MENU_REFERENCE, DESSERT_SCOOP_REFERENCE, isDessertScoopQuery, ALLERGEN_GUIDE_LINKS, BRUNCH_ORDERING_REFERENCE, kidsMenuQueryMatch, getMenuOrderingStudyCards, parseFoodPriceLookupQuery, parseRegularDrinkPriceQuery, createRegularPriceQueryReader, matchingRegularDishPriceRates, matchingRegularDrinkPriceRates, getPublishedRegularDrinkPriceRates, searchDishRegularOptions, dishRegularOptionMatches, getDishMenuLinks, getPublishedDishLookupRate, getPublishedRegularDishRate, getPublishedDessertDishRate, getPublishedRegularDishRates, regularDishPriceNeedsRecheck, getPublishedDishServiceRates, getPublishedLunchComboScope, YOU_PICK_TWO_PRICE_REFERENCE,
+  DISH_SERVICES,DISH_PROGRAMS,DISH_LOOKUP_SERVICES,dishServiceMatches,dishLookupServiceLabel,exactFoodProgramQuery,exactFoodBudgetQuery,exactFoodWordingQuery,parseFoodWordingLookupQuery,recordedFoodWordingMatches,getVenueDishDayShortcut,getVenueBeverageDayShortcut,isVenueDayBeverageQuery,isVenueDayFoodQuery,isVenueDayChoiceQuery,
   dishSearchAlias, dishServiceContextMatch,
   searchComparison,
   catalogStats,
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1350;
+const APP_REVISION = 1357;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -92,9 +92,10 @@ function searchQuestionExamplesMarkup(questions){
 }
 function searchQuestionGroupContent(group,index){
   if(index===1)return '<p>Non-alcoholic questions select menu-listed choices by menu designation, not verified alcohol content. Existing drink filters stay in place. Named regular menu section questions preserve that section; budget prices exclude separate specials. Which brunch cocktails list champagne under $20 pair with Crabcake Benedict? uses recorded ingredient words, not allergen verification.</p>'+searchQuestionExamplesMarkup([...group.questions,NONALCOHOLIC_PAIRING_EXAMPLE,SECTION_BUDGET_PAIRING_EXAMPLE]);
+  if(index===0)return '<p>Which dinner dishes cost under $12? searches regular prices for that meal. Which dinner dishes list shrimp? looks at exact recorded description wording, not allergen verification. Which lunch dishes under $20 list shrimp? combines both. When no amount matches, Remove price only keeps the wording and meal; Restore price search returns to the exact original.</p>'+searchQuestionExamplesMarkup(group.questions);
   if(index!==2)return searchQuestionExamplesMarkup(group.questions);
   return '<nav class="search-question-topic-nav search-question-subtopic-nav" aria-label="Jump to drink question type">'+DRINK_QUESTION_SUBTOPICS.map(([label],i)=>`<button type="button" class="text-button" data-action="search-question-subtopic" data-subtopic="${i}" aria-controls="searchQuestionSubtopic${i}Title">${escapeHtml(label)}</button>`).join('')+'</nav>'+
-    DRINK_QUESTION_SUBTOPICS.map(([label,questions],i)=>`<section class="search-question-subtopic" aria-labelledby="searchQuestionSubtopic${i}Title"><h4 id="searchQuestionSubtopic${i}Title" tabindex="-1">${escapeHtml(label)}</h4>${label==='Prices'?'<p>Try How much is Mimosa? for the recorded regular price. Price of Mimosa Brunch Special opens the separate published group rate; charging unit not restated. Which beers cost under $8? and other explicit cost questions use recorded regular prices, not guaranteed current amounts. Which brunch cocktails cost under $20? matches regular prices in that exact menu section; separate specials are excluded. Non-alcoholic budget questions use menu designation, not verified alcohol content. Which brunch cocktails list champagne under $20? combines the section with recorded ingredient wording and regular prices; not allergen verification. Clear price keeps the requested scope; Restore price search brings back the exact budget. Compare recorded amounts by placement, when available, shows only matching amounts from the same dated menu placement and unit, not an overall rank. Show regular or brunch prices also offers this comparison for the current selection. Ask cheapest or most expensive within a named drink family or menu section to open each comparable placement, not an overall rank; no budget is set.</p>':label==='Strength & origin'?'<p>Strength questions compare the recorded reference, not the actual serving. Another market or reviewed sample may list a different ABV or proof. We show the separate reference when documented; we do not derive alternate proof if the source only gives ABV. Check the actual served bottle label.</p>':label==='Two-drink study'?'<p>Choose a supported tasting stage, original field, reviewed dish, one shared regular price placement, or explicitly sourced ABV / proof. The Study action sits next to the references. Start the two-card round only when ready; answers stay hidden until Reveal.</p>':label==='Short names & dishes'?'<p>Choose each exact name before the answer. Some pairings choose the dish first, then the drink. Choose two dishes to see shared reviewed pairings. No shared reviewed match? When available, open separate options to keep the family or budget. In large lists, find a drink by name. When shown, Jump to and Back to move between dish groups. In Compact cards, open Why this dish? for the reason; palate, price matches and cautions stay visible. Show regular or brunch prices, when offered, opens separate options; it does not set a budget. Hiding prices leaves the list open. First recorded price jumps to the first visible priced choice; Back to price controls returns to the same list. Show first recorded price beyond preview reveals only enough choices to reach it. Recorded regular price matches are dated; confirm current price and unit. Use Choose another name or the stage return to change a name. Drink prices and food prices stay separate. Reference differences compare recorded amounts or points, not serving size. Pairings are editorial; wording is not allergen verification.</p>':''}${searchQuestionExamplesMarkup(label==='Prices'?[...questions,NONALCOHOLIC_PRICE_EXAMPLE,PRICED_INGREDIENT_EXAMPLE,SECTION_PRICE_COMPARISON_EXAMPLE,EXTREMA_PRICE_EXAMPLE]:label==='Strength & origin'?[...questions,ALTERNATE_STRENGTH_EXAMPLE]:questions)}</section>`).join('');
+    DRINK_QUESTION_SUBTOPICS.map(([label,questions],i)=>`<section class="search-question-subtopic" aria-labelledby="searchQuestionSubtopic${i}Title"><h4 id="searchQuestionSubtopic${i}Title" tabindex="-1">${escapeHtml(label)}</h4>${label==='Prices'?'<p>Try How much is Mimosa? for the recorded regular price. Price of Mimosa Brunch Special opens the separate published group rate; charging unit not restated. Which beers cost under $8? and other explicit cost questions use recorded regular prices, not guaranteed current amounts. Which brunch cocktails cost under $20? matches regular prices in that exact menu section; separate specials are excluded. Non-alcoholic budget questions use menu designation, not verified alcohol content. Which brunch cocktails list champagne under $20? combines the section with recorded ingredient wording and regular prices; not allergen verification. Clear price keeps the requested scope; Restore price search brings back the exact budget. Compare recorded amounts by placement, when available, shows only matching amounts from the same dated menu placement and unit, not an overall rank. Show regular or brunch prices also offers this comparison for the current selection. Ask cheapest or most expensive within a named drink family or menu section to open each comparable placement, not an overall rank; no budget is set. With two dishes selected and the table open, compare both reviewed dishes; library cards still match the first dish.</p>':label==='Strength & origin'?'<p>Strength questions compare the recorded reference, not the actual serving. Another market or reviewed sample may list a different ABV or proof. We show the separate reference when documented; we do not derive alternate proof if the source only gives ABV. Check the actual served bottle label.</p>':label==='Two-drink study'?'<p>Choose a supported tasting stage, original field, reviewed dish, one shared regular price placement, or explicitly sourced ABV / proof. The Study action sits next to the references. Start the two-card round only when ready; answers stay hidden until Reveal.</p>':label==='Short names & dishes'?'<p>Choose each exact name before the answer. Some pairings choose the dish first, then the drink. Choose two dishes to see shared reviewed pairings. No shared reviewed match? When available, open separate options to keep the family or budget. In large lists, find a drink by name. When shown, Jump to and Back to move between dish groups. In Compact cards, open Why this dish? for the reason; palate, price matches and cautions stay visible. Show regular or brunch prices, when offered, opens separate options; it does not set a budget. Hiding prices leaves the list open. First recorded price jumps to the first visible priced choice; Back to price controls returns to the same list. Show first recorded price beyond preview reveals only enough choices to reach it. Recorded regular price matches are dated; confirm current price and unit. Use Choose another name or the stage return to change a name. Drink prices and food prices stay separate. Reference differences compare recorded amounts or points, not serving size. Pairings are editorial; wording is not allergen verification.</p>':''}${searchQuestionExamplesMarkup(label==='Prices'?[...questions,NONALCOHOLIC_PRICE_EXAMPLE,PRICED_INGREDIENT_EXAMPLE,SECTION_PRICE_COMPARISON_EXAMPLE,EXTREMA_PRICE_EXAMPLE]:label==='Strength & origin'?[...questions,ALTERNATE_STRENGTH_EXAMPLE]:questions)}</section>`).join('');
 }
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
@@ -104,6 +105,7 @@ const compareComposing = new WeakSet();
 const DISH_LOOKUP_STEP = 8;
 let dishLookupVisible = DISH_LOOKUP_STEP;
 let dishLookupExactId = '';
+let dishWordingPriceRecovery=null;
 let selectedDishNoteOrigin=null;
 // Local selection evidence: no budget or matched amount enters a shareable URL.
 let selectedDishPriceContext = null;
@@ -404,7 +406,7 @@ function restoreInitialCollection(snapshot) {
 // Retain only the visible same-tab exploration in the existing history entry.
 function restoredSelectedDishPriceContext(saved){
   if(!saved||typeof saved.id!=='string'||saved.id!==(state.dish||state.pendingDish)||typeof saved.queryText!=='string'||saved.queryText.length>100||!['',...DISH_SERVICES].includes(saved.service))return null;
-  const query=parseRegularDishPriceQuery(saved.queryText);
+  const query=parseFoodPriceLookupQuery(saved.queryText);
   if(!query||query.valid===false)return null;
   const dish=state.food.find(row=>row.id===saved.id);
   if(dish&&!matchingRegularDishPriceRates(dish,query,saved.service).length)return null;
@@ -427,15 +429,42 @@ function restoredGenericDayFoodContext(saved){
   if(!dish&&!(state.foodUnavailable&&state.pendingDish===saved.id))return null;
   return {id:saved.id,words:saved.words,day:day.day,service:day.service};
 }
+// Restore only the exact local price detour and its existing route, meal
+// and paired-only filters. Nothing enters the public URL.
+function validDishWordingPriceRecovery(saved=dishWordingPriceRecovery){
+  if(!saved||saved.route!==location.pathname+location.search||typeof saved.original!=='string'||saved.original.length>100||
+     !['',...DISH_SERVICES].includes(saved.service)||saved.service!==document.querySelector('#dishServiceSelect').value||saved.only!==document.querySelector('#dishMatchesOnly').checked||
+     document.querySelector('#dishRegularOptionsOnly').checked)return null;
+  const price=parseFoodPriceLookupQuery(saved.original),wording=parseFoodWordingLookupQuery(document.querySelector('#dishLookupInput').value);
+  if(!price||price.valid===false||!wording||price.componentWords!==wording||saved.wording!=='list '+wording||document.querySelector('#dishLookupInput').value!==saved.wording)return null;
+  return {route:saved.route,original:saved.original,wording:saved.wording,service:saved.service,only:saved.only};
+}
+function currentDishWordingPriceRecovery(){
+  const marker=validDishWordingPriceRecovery();if(!marker||state.foodUnavailable||dishLookupExactId)return null;
+  const matches=row=>!marker.only||selectionDishCounts.get(row.id)>0;
+  return !searchDishLookup(state.food,marker.original,marker.service).some(matches)&&searchDishLookup(state.food,marker.wording,marker.service).some(matches)?marker:null;
+}
+function dishWordingPriceRecoveryProspect(){
+  const lookup=document.querySelector('#dishLookup'),field=document.querySelector('#dishLookupInput'),service=document.querySelector('#dishServiceSelect').value,only=document.querySelector('#dishMatchesOnly').checked;
+  if(state.foodUnavailable||!lookup.open||lookup.hidden||state.selectedId||studyRound||document.querySelector('#dishRegularOptionsOnly').checked||dishLookupExactId)return null;
+  const original=field.value.trim(),price=parseFoodPriceLookupQuery(original);
+  if(!price?.componentWords||price.valid===false||original.length>100)return null;
+  const match=row=>!only||selectionDishCounts.get(row.id)>0;
+  if(searchDishLookup(state.food,original,service).some(match))return null;
+  const wording='list '+price.componentWords,count=searchDishLookup(state.food,wording,service).filter(match).length;
+  return count?{route:location.pathname+location.search,original,wording,service,only,count}:null;
+}
 function dishLookupCheckpoint(){
   const lookup=document.querySelector('#dishLookup');
   if(!lookup?.open||lookup.hidden||state.foodUnavailable)return null;
+  const wordingPriceRecovery=currentDishWordingPriceRecovery();
   return {route:location.pathname+location.search,
     query:document.querySelector('#dishLookupInput').value.slice(0,240),
     service:document.querySelector('#dishServiceSelect').value,
     only:document.querySelector('#dishMatchesOnly').checked,visible:dishLookupVisible,
     ...(document.querySelector('#dishRegularOptionsOnly').checked?{regularOptions:true}:{}),
-    ...(dishLookupExactId?{exactId:dishLookupExactId}:{})};
+    ...(dishLookupExactId?{exactId:dishLookupExactId}:{}),
+    ...(wordingPriceRecovery?{wordingPriceRecovery}: {})};
 }
 function restoreInitialDishLookup(snapshot){
   const saved=snapshot?.dishLookup;
@@ -450,6 +479,7 @@ function restoreInitialDishLookup(snapshot){
   document.querySelector('#dishRegularOptionsOnly').checked=saved.regularOptions===true;
   dishLookupVisible=saved.visible;
   dishLookupExactId=typeof saved.exactId==='string'&&saved.exactId.length<=240?saved.exactId:'';
+  dishWordingPriceRecovery=validDishWordingPriceRecovery(saved.wordingPriceRecovery);
   restoringDishLookupToggle=true;
   document.querySelector('#dishLookup').open=true;
 }
@@ -631,6 +661,8 @@ function renderShell() {
             <p id="dishOrdinaryLookupNote" class="dish-lookup-note">Search dish names, ingredients or sections. Choose a recorded special to browse its listed dishes, or use Any service to search across special programs. Regular dish components may differ from a special. Selecting its match opens the dated note. Counts preserve other drink filters; not current availability or allergen verification.</p>
             <p id="dishRegularOptionsScope" class="dish-lookup-note" hidden>Recorded regular Lunch/Dinner add-ons or requests, separate from base dishes. Not confirmed for specials; add-on prices not stated here. Confirm current options, charges and preparation; not dietary or allergen clearance.</p>
             <p id="dishPriceLookupScope" class="dish-lookup-note" hidden></p>
+            <p id="dishWordingLookupScope" class="dish-lookup-note" hidden></p>
+            <button type="button" id="dishWordingPriceReturn" class="text-button dish-kids-jump" data-action="restore-dish-wording-price" hidden disabled>Restore price search</button>
             <section id="dishNamedPriceReference" class="dish-kids-reference" tabindex="-1" aria-label="Recorded regular dish prices" hidden></section>
             <p id="dishLookupCount" role="status"></p>
             <button type="button" id="foodProgramNoteReturn" class="text-button dish-kids-jump" data-action="return-selected-dish-program-note" hidden disabled></button>
@@ -647,6 +679,7 @@ function renderShell() {
             <div id="dishLookupEmpty" class="dish-lookup-note" hidden>
               <p id="dishLookupEmptyMessage"></p>
               <div class="dish-lookup-recovery">
+                <button type="button" class="text-button" data-action="dish-lookup-recover" data-recovery="price-only" hidden>Remove price only</button>
                 <button type="button" class="text-button" data-action="dish-lookup-recover" data-recovery="query" hidden>Clear dish search</button>
                 <button type="button" class="text-button" data-action="dish-lookup-recover" data-recovery="service" hidden>Show all services</button>
                 <button type="button" class="text-button" data-action="dish-lookup-recover" data-recovery="include" hidden>Include menu dishes</button>
@@ -1185,6 +1218,7 @@ function bindEvents() {
     if(!restoring)checkpointCollectionPosition();
   });
   const updateLookup = () => {
+    dishWordingPriceRecovery=null;
     dishLookupVisible = DISH_LOOKUP_STEP;
     if (searchTimer) renderLibrary(); else renderDishLookup();
     checkpointCollectionPosition();
@@ -2129,7 +2163,7 @@ function handleClick(event) {
     const lookupField = document.querySelector('#dishLookupInput');
     const lookupService = document.querySelector('#dishServiceSelect').value;
     const optionsOnly=document.querySelector('#dishRegularOptionsOnly').checked;
-    const priceQuery=!optionsOnly&&parseRegularDishPriceQuery(lookupField.value);
+    const priceQuery=!optionsOnly&&parseFoodPriceLookupQuery(lookupField.value),wordingQuery=!optionsOnly&&parseFoodWordingLookupQuery(lookupField.value);
     if (optionsOnly!==(actionTarget.dataset.regularOptions==='true') ||
         !localDishLookupCandidates(lookupService).some(dish=>dish.id===id)) {
       lookupField.focus({preventScroll:true});
@@ -2137,12 +2171,12 @@ function handleClick(event) {
     }
     const dish=state.food.find(dish=>dish.id===id);
     if (!state.foodUnavailable && dish) {
-      const rate=optionsOnly||priceQuery?null:getPublishedDishLookupRate(dish,lookupField.value,lookupService);
+      const rate=optionsOnly||priceQuery||wordingQuery?null:getPublishedDishLookupRate(dish,lookupField.value,lookupService);
       const renderedProgram=actionTarget.querySelector('.dish-program-rate')?.dataset.program||'';
       const regularRate=optionsOnly?null:regularDishLookupRate(dish,lookupService);
       const renderedRegular=actionTarget.querySelector('.dish-regular-rate')?.dataset.service||'';
-      const context=optionsOnly||priceQuery?'':rate?.label||dishServiceContextMatch(dish,lookupField.value,lookupService);
-      const comboContext=!optionsOnly&&!priceQuery&&lunchComboLookupContext(dish,lookupField.value,lookupService,context,getPublishedLunchComboScope(dish,lookupField.value,lookupService));
+      const context=optionsOnly||priceQuery||wordingQuery?'':rate?.label||dishServiceContextMatch(dish,lookupField.value,lookupService);
+      const comboContext=!optionsOnly&&!priceQuery&&!wordingQuery&&lunchComboLookupContext(dish,lookupField.value,lookupService,context,getPublishedLunchComboScope(dish,lookupField.value,lookupService));
       if(renderedProgram!==(rate?.programId||'')||renderedRegular!==(regularRate?.service||'')||comboContext!==(actionTarget.dataset.comboContext==='true')){
         renderDishLookup();lookupField.focus({preventScroll:true});return;
       }
@@ -2205,6 +2239,11 @@ function handleClick(event) {
     if(!lookup.open||lookup.hidden||actionTarget!==button||button.hidden||button.disabled||!valid||button.dataset.specialScope!==wanted){renderDishLookup();(button.hidden?service:button).focus({preventScroll:true});return;}
     dishSpecialDescriptionsScope=dishSpecialDescriptionsScope===wanted?'':wanted;
     renderDishLookup({syncStudy:false});button.focus({preventScroll:true});
+  } else if(action==='restore-dish-wording-price'){
+    const button=document.querySelector('#dishWordingPriceReturn'),marker=currentDishWordingPriceRecovery();
+    if(!marker||actionTarget!==button||button.hidden||button.disabled||button.closest('[hidden],[inert],details:not([open])')||state.foodUnavailable||studyRound)return;
+    dishWordingPriceRecovery=null;const field=document.querySelector('#dishLookupInput');field.value=marker.original;dishLookupVisible=DISH_LOOKUP_STEP;renderDishLookup();
+    const clear=document.querySelector('#dishLookupEmpty [data-recovery="price-only"]');(clear.hidden||clear.closest('[hidden]')?field:clear).focus({preventScroll:true});checkpointCollectionPosition();
   } else if (action === 'dish-lookup-recover') {
     if (searchTimer) renderLibrary();
     if (state.foodUnavailable || actionTarget.hidden || document.querySelector('#dishLookupEmpty').hidden) return;
@@ -2213,6 +2252,13 @@ function handleClick(event) {
     const only=document.querySelector('#dishMatchesOnly');
     const options=document.querySelector('#dishRegularOptionsOnly');
     let focus=field;
+    if(actionTarget.dataset.recovery==='price-only'){
+      const prospect=dishWordingPriceRecoveryProspect(),button=document.querySelector('#dishLookupEmpty [data-recovery="price-only"]');
+      if(!prospect||actionTarget!==button||button.dataset.count!==String(prospect.count))return;
+      const {count,...marker}=prospect;dishWordingPriceRecovery=marker;field.value=marker.wording;dishLookupVisible=DISH_LOOKUP_STEP;
+      renderDishLookup();document.querySelector('#dishWordingPriceReturn').focus({preventScroll:true});checkpointCollectionPosition();return;
+    }
+    dishWordingPriceRecovery=null;
     switch(actionTarget.dataset.recovery){
       case 'query': field.value=''; break;
       case 'service': service.value='';focus=service;break;
@@ -3748,7 +3794,7 @@ function publishedPriceStudyPool(results=null){
 }
 function dishPriceStudyService(){
   const lookup=document.querySelector('#dishLookup'),service=document.querySelector('#dishServiceSelect')?.value||'';
-  return lookup?.open&&!lookup.hidden&&!state.foodUnavailable&&!state.pendingDish&&!document.querySelector('#dishRegularOptionsOnly').checked&&!isKidsMenuQuery(document.querySelector('#dishLookupInput').value)&&!parseRegularDishPriceQuery(document.querySelector('#dishLookupInput').value)&&DISH_PRICE_STUDY_SERVICES.includes(service)?service:'';
+  return lookup?.open&&!lookup.hidden&&!state.foodUnavailable&&!state.pendingDish&&!document.querySelector('#dishRegularOptionsOnly').checked&&!isKidsMenuQuery(document.querySelector('#dishLookupInput').value)&&!parseFoodPriceLookupQuery(document.querySelector('#dishLookupInput').value)&&DISH_PRICE_STUDY_SERVICES.includes(service)?service:'';
 }
 function dishPriceStudySpecial(service=dishPriceStudyService()){
   return Object.hasOwn(DISH_PROGRAMS,service);
@@ -5401,7 +5447,8 @@ function regularDishPricesMarkup(dish,{table=false,priceQuery=null}={}){
     return `<span class="dish-regular-price-line${matched?' dish-selected-price-match':''}">${matched?'Matched price · ':''}${escapeHtml(rate.service)} ${value}</span>`;
   }).join('');
   const portions=[...new Set(rates.map(rate=>rate.portion).filter(Boolean))];
-  return `<div class="dish-regular-prices"><p>Published regular menu prices${table?' · '+escapeHtml(dish.name):''}</p>${rows}<small>${portions.length?escapeHtml(portions.join(' · '))+' · ':''}Checked ${escapeHtml(rates[0].checkedAt)}; confirm current price and portion.</small> <a href="${escapeAttribute(rates[0].sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Published regular dish price source${table?' for '+escapeAttribute(dish.name):''} (opens in new tab)">Menu source ↗</a></div>`;
+  const words=matches.length?(context?.query.componentWords||priceQuery?.componentWords):'';
+  return `<div class="dish-regular-prices"><p>Published regular menu prices${table?' · '+escapeHtml(dish.name):''}</p>${words?'<small>Matched recorded description: “'+escapeHtml(words)+'” · not allergen verification.</small>':''}${rows}<small>${portions.length?escapeHtml(portions.join(' · '))+' · ':''}Checked ${escapeHtml(rates[0].checkedAt)}; confirm current price and portion.</small> <a href="${escapeAttribute(rates[0].sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Published regular dish price source${table?' for '+escapeAttribute(dish.name):''} (opens in new tab)">Menu source ↗</a></div>`;
 }
 function comboPriceMarkup(ref=YOU_PICK_TWO_PRICE_REFERENCE){
   return `Published ${escapeHtml(ref.program)}: <strong>${escapeHtml(ref.rate)}</strong> standard combination · ${escapeHtml(ref.scope)}. ${escapeHtml(ref.detail)} Checked ${escapeHtml(ref.checkedAt)}; confirm current price and portion. <a href="${escapeAttribute(ref.sourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated You Pick 2 combination price source (opens in a new tab)">Menu source ↗</a>`;
@@ -5426,7 +5473,7 @@ function renderProgramPriceScope(id,rate,dish) {
 }
 
 function hideDishPricePracticeClues(){
-  for(const id of ['dishLookupResults','dishLookupCount','dishExactMatchToggle','dishSpecialDescriptionsToggle','dishRegularPriceScope','dishProgramPriceScope','dishProgramDrinkContext','dishPriceLookupScope','dishNamedPriceReference','dishLookupEmpty','dishHappyHourRates','dishKidsMenu','dishBrunchStandalone','dishDessertScoopReference','dishAllergenGuides','selectedDish'])document.querySelector('#'+id).hidden=true;
+  for(const id of ['dishLookupResults','dishLookupCount','dishExactMatchToggle','dishSpecialDescriptionsToggle','dishRegularPriceScope','dishProgramPriceScope','dishProgramDrinkContext','dishPriceLookupScope','dishWordingLookupScope','dishWordingPriceReturn','dishNamedPriceReference','dishLookupEmpty','dishHappyHourRates','dishKidsMenu','dishBrunchStandalone','dishDessertScoopReference','dishAllergenGuides','selectedDish'])document.querySelector('#'+id).hidden=true;
   document.querySelector('#dishSpecialDescriptionsToggle').disabled=true;
   document.querySelector('[data-action="dish-lookup-more"]').hidden=true;
 }
@@ -5519,7 +5566,7 @@ function renderDishLookup({syncStudy=true}={}) {
   standalonePanel.hidden=!standalone.length||localDishStudyMode(studyRound?.mode);
   const standaloneMarkup=standalone.map(row=>`<li>${escapeHtml(row.name)} · ${escapeHtml(row.rate)}</li>`).join('');
   if(standaloneRows.innerHTML!==standaloneMarkup)standaloneRows.innerHTML=standaloneMarkup;
-  const priceQuery=!optionsOnly&&parseRegularDishPriceQuery(field.value);
+  const priceQuery=!optionsOnly&&parseFoodPriceLookupQuery(field.value),wordingQuery=!optionsOnly&&parseFoodWordingLookupQuery(field.value);
   const lookupSearch=optionsOnly?searchDishRegularOptions:searchDishLookup;
   const matchesSelection=dish=>!only||selectionDishCounts.get(dish.id)>0;
   const optionsCount=searchDishRegularOptions(state.food,field.value,service.value).filter(matchesSelection).length;
@@ -5532,15 +5579,27 @@ function renderDishLookup({syncStudy=true}={}) {
   const placeholder=optionsOnly?'e.g. High Life, shrimp, herb butter':'e.g. crab, Wednesday, under $20';
   if(field.placeholder!==placeholder)field.placeholder=placeholder;
   document.querySelector('#dishRegularOptionsScope').hidden=!optionsOnly;
-  document.querySelector('#dishOrdinaryLookupNote').hidden=Boolean(optionsOnly||priceQuery||kidsScope||allergenScope);
+  document.querySelector('#dishOrdinaryLookupNote').hidden=Boolean(optionsOnly||priceQuery||wordingQuery||kidsScope||allergenScope);
   const priceLookupScope=document.querySelector('#dishPriceLookupScope');
   if(!priceQuery&&priceLookupScope.contains(document.activeElement))field.focus({preventScroll:true});
   priceLookupScope.hidden=!priceQuery;
+  const wordingScope=document.querySelector('#dishWordingLookupScope');
+  wordingScope.hidden=!wordingQuery;
+  if(wordingQuery){
+    const text='Matches exact recorded regular description wording “'+wordingQuery+'” only; not allergen verification. Missing wording is not evidence of absence. Confirm current preparation.';
+    if(wordingScope.textContent!==text)wordingScope.textContent=text;
+  }
   updateHappyHourRateVisibility('dishHappyHourRates',!optionsOnly&&!kidsScope&&!allergenScope&&['program:happy-hour','program:happy-hour-bar-bites','program:happy-hour-oysters','program:happy-hour-wings'].includes(service.value));
   const exact=kidsScope||allergenScope?(dishLookupExactId='',null):validateExactDishLookup();
   // Validate once for this synchronous render, then share the same exact ID
   // across all prospective service counts without rerunning name resolution.
-  const prepared=optionsOnly||priceQuery?null:prepareDishSearch(state.food,field.value);
+  const recoveryMarker=currentDishWordingPriceRecovery();
+  if(!recoveryMarker)dishWordingPriceRecovery=null;
+  const priceReturn=document.querySelector('#dishWordingPriceReturn');
+  if(!recoveryMarker&&priceReturn===document.activeElement)field.focus({preventScroll:true});
+  priceReturn.hidden=!recoveryMarker;priceReturn.disabled=!recoveryMarker;
+  if(recoveryMarker)priceReturn.textContent='Restore price search · '+recoveryMarker.original;
+  const prepared=optionsOnly||priceQuery||wordingQuery?null:prepareDishSearch(state.food,field.value);
   const broadCandidates=value=>kidsScope||allergenScope?[]:(prepared?prepared.search(value):lookupSearch(state.food,field.value,value)).filter(matchesSelection);
   const narrow=rows=>dishLookupExactId?rows.filter(dish=>dish.id===dishLookupExactId):rows;
   const prospectiveBroad=broadCandidates(''),prospective=narrow(prospectiveBroad);
@@ -5597,13 +5656,15 @@ function renderDishLookup({syncStudy=true}={}) {
     const includeCount=only?recorded.length:0;
     const ordinaryCount=optionsOnly?searchDishes(state.food,field.value,service.value).filter(matchesSelection).length:0;
     const resetCount=!queryCount&&!serviceCount&&!includeCount&&!ordinaryCount&&(field.value.trim()||service.value||only||optionsOnly)?searchDishes(state.food).length:0;
+    const priceOnly=dishWordingPriceRecoveryProspect()?.count||0;
+    empty.querySelector('[data-recovery="price-only"]').dataset.count=String(priceOnly);
     for(const [kind,label,amount] of [
-      ['query','Clear dish search',queryCount],['service','Show all services',serviceCount],
+      ['price-only','Remove price only',priceOnly],['query','Clear dish search',queryCount],['service','Show all services',serviceCount],
       ['include','Include menu dishes',includeCount],['ordinary','Search dishes instead',ordinaryCount],['reset','Reset dish lookup',resetCount],
     ]){
       const button=empty.querySelector('[data-recovery="'+kind+'"]');
       button.hidden=!amount;
-      if(amount)button.textContent=label+' ('+amount+')';
+      if(amount)button.textContent=label+' ('+amount+(kind==='price-only'?' dish'+(amount===1?'':'es'):'')+')';
     }
   }
   const count = document.querySelector('#dishLookupCount');
@@ -5611,7 +5672,7 @@ function renderDishLookup({syncStudy=true}={}) {
   const comboEvidence=explicitCombo?new Map(results.map(d=>[d.id,exactLunchChoiceEvidence(d)])):null;
   const knownCombo=comboEvidence&&results.length<=11&&results.every(d=>comboEvidence.get(d.id)?.group);
   const visible=knownCombo?(field.value.trim()?results:[...results].sort((a,b)=>Number(comboEvidence.get(a.id).group==='entree')-Number(comboEvidence.get(b.id).group==='entree'))):results.slice(0,dishLookupVisible);
-  const priced=visible.map(dish=>({dish,rate:optionsOnly||priceQuery?null:getPublishedDishLookupRate(dish,field.value,service.value),regularRate:optionsOnly?null:regularDishLookupRate(dish,service.value),comboScope:optionsOnly||priceQuery?null:getPublishedLunchComboScope(dish,field.value,service.value),priceMatches:priceQuery?matchingRegularDishPriceRates(dish,priceQuery,service.value):[]}));
+  const priced=visible.map(dish=>({dish,rate:optionsOnly||priceQuery||wordingQuery?null:getPublishedDishLookupRate(dish,field.value,service.value),regularRate:optionsOnly?null:regularDishLookupRate(dish,service.value),comboScope:optionsOnly||priceQuery||wordingQuery?null:getPublishedLunchComboScope(dish,field.value,service.value),priceMatches:priceQuery?matchingRegularDishPriceRates(dish,priceQuery,service.value):[]}));
   renderProgramPriceScope("dishProgramPriceScope",optionsOnly?null:priced.find(row=>row.rate)?.rate||priced.find(row=>row.comboScope)?.comboScope,true);
   const programDrinkContext=document.querySelector('#dishProgramDrinkContext');
   const drinkGroup=!optionsOnly&&!priceQuery&&!kidsScope&&!allergenScope&&service.value==='program:fat-tuesdays'&&results.length?DAILY_DRINK_GROUP_RATES.hurricanes:null;
@@ -5623,12 +5684,12 @@ function renderDishLookup({syncStudy=true}={}) {
   renderProgramPriceScope("dishRegularPriceScope",priceQuery?null:priced.find(row=>row.regularRate)?.regularRate,true);
   const priceSource=priceQuery?priced.find(row=>row.priceMatches.length)?.priceMatches[0]:null;
   const priceSourceUrl=priceSource&&safeUrl(priceSource.sourceUrl);
-  const priceScopeMarkup=priceQuery?'Published regular menu price search. A dish matches if at least one listed base price or portion matches. Matching parts are emphasized; other portions are shown for context. Specials, combinations and add-ons are separate. Confirm current prices and portions.'+regularPriceRangeNote(priceQuery)+(priceSourceUrl?` Checked ${escapeHtml(priceSource.checkedAt)}. <a href="${escapeAttribute(priceSourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular menu price source (opens in a new tab)">Menu source ↗</a>`:''):'';
+  const priceScopeMarkup=priceQuery?'Published regular menu price search. A dish matches if at least one listed base price or portion matches. Matching parts are emphasized; other portions are shown for context. Specials, combinations and add-ons are separate. Confirm current prices and portions.'+(priceQuery.componentWords?' Also matches the recorded description wording “'+escapeHtml(priceQuery.componentWords)+'” only; not allergen verification.':'')+regularPriceRangeNote(priceQuery)+(priceSourceUrl?` Checked ${escapeHtml(priceSource.checkedAt)}. <a href="${escapeAttribute(priceSourceUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular menu price source (opens in a new tab)">Menu source ↗</a>`:''):'';
   if(priceLookupScope.innerHTML!==priceScopeMarkup){
     if(priceLookupScope.contains(document.activeElement))field.focus({preventScroll:true});
     priceLookupScope.innerHTML=priceScopeMarkup;
   }
-  const specialDescriptionsScope=!optionsOnly&&Object.hasOwn(DISH_PROGRAMS,service.value)&&!explicitCombo?service.value:'';
+  const specialDescriptionsScope=!optionsOnly&&!wordingQuery&&Object.hasOwn(DISH_PROGRAMS,service.value)&&!explicitCombo?service.value:'';
   if(dishSpecialDescriptionsScope!==specialDescriptionsScope)dishSpecialDescriptionsScope='';
   const hasRegularDescription=dish=>DISH_SERVICES.some(meal=>dishServiceMatches(dish,meal))&&Boolean(dish.components?.trim());
   const showDescriptionToggle=Boolean(specialDescriptionsScope&&priced.some(row=>hasRegularDescription(row.dish)));
@@ -5648,7 +5709,7 @@ function renderDishLookup({syncStudy=true}={}) {
   if (count.textContent !== summary) count.textContent = summary;
   const namedSource=namedComponentQuestionIntent(state.query)?foodProgramQueryProspect():null;
   const markup = priced.map(({dish,rate,regularRate,comboScope,priceMatches})=>{
-    const componentWords=namedSource?.reuse&&namedSource.kind==='dish-detail'&&namedSource.exactId===dish.id?namedSource.componentWords:'';
+    const componentWords=priceQuery?.componentWords||wordingQuery||(namedSource?.reuse&&namedSource.kind==='dish-detail'&&namedSource.exactId===dish.id?namedSource.componentWords:'');
     const componentHit=componentWords&&exactComponentMention(dish.components,componentWords);
     const componentScope=componentWords?'<small class="dish-context-match">Menu wording only · not allergen verification'+(componentHit?' · matching description':' · no exact mention; not evidence of absence')+'</small>':'';
     if(optionsOnly){
@@ -5667,7 +5728,7 @@ function renderDishLookup({syncStudy=true}={}) {
       const value=ref.rate.split(' / ').map(part=>ref.matchedParts.includes(part)?'<strong>'+escapeHtml(part)+'</strong>':escapeHtml(part)).join(' / ');
       return `<small class="dish-price-match${regularRate?' dish-regular-rate':''}"${regularRate?' data-service="'+escapeAttribute(ref.service)+'"':''}>${escapeHtml(ref.service)} regular · ${value}${ref.portion&&!/ small| half dozen/i.test(ref.rate)?' · '+escapeHtml(ref.portion):''}</small>`;
     }).join('');
-    return `<button type="button" class="dish-lookup-choice" data-action="choose-dish" data-dish="${escapeAttribute(dish.id)}" aria-pressed="${state.dish===dish.id}"${priceQuery?' aria-describedby="dishPriceLookupScope"':rate?' aria-describedby="dishProgramPriceScope"':regularRate?' aria-describedby="dishRegularPriceScope"':''}><strong>${escapeHtml(dish.name)}</strong>${rate?`<small class="dish-program-rate" data-program="${escapeAttribute(rate.programId)}"><strong>${escapeHtml(rate.rate)}</strong> · published special · ${escapeHtml(rate.groupOnly?'Confirm offered choice, portion and final price.':rate.detail)}</small>`:specialDescriptionsScope?'<small>Special price not verified for this note · select to read source</small>':''}${priceQuery?priceMatchMarkup:regularRate?`<small class="dish-regular-rate" data-service="${escapeAttribute(regularRate.service)}"><strong>${escapeHtml(regularRate.rate)}</strong> · ${escapeHtml(regularRate.service)} regular${regularRate.portion&&!/ small| half dozen/i.test(regularRate.rate)?' · '+escapeHtml(regularRate.portion):''}</small>`:regularDishPriceNeedsRecheck(dish,service.value)&&service.value?'<small class="dish-price-recheck">Price needs recheck</small>':''}${alias?`<small>Recorded alias: ${escapeHtml(alias)}</small>`:''}${context&&(!rate||field.value.trim()||context!==rate.label)?`<small class="dish-context-match">Matches special service note: ${escapeHtml(context)} · ${Object.hasOwn(DISH_PROGRAMS,service.value)?'recorded dish service below':'ordinary service below'}</small>`:''}${componentScope}<span${componentHit?' data-component-source-hit="true"':''}${regularDescription?` class="regular-dish-components"${specialDescriptionsScope&&!descriptionsShown?' hidden':''}`:''}>${scopedSpecial?(regularDescription?'Regular menu: ':'Recorded special: '):''}${escapeHtml(dish.components)}</span><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · ${selectionDishCounts.get(dish.id)||0} in your selection · ${dishSuggestionCount(dish.id)} overall</small>${dish.note?.trim()?`<small class="dish-menu-context-marker">Menu context available</small>`:''}${dish.regularOptions?`<small class="dish-menu-context-marker">Regular menu options available · select to read</small>`:''}${dish.serviceEvidence?.length?`<small>Special service notes (${dish.serviceEvidence.length}) · select to read</small>`:''}</button>`;
+    return `<button type="button" class="dish-lookup-choice" data-action="choose-dish" data-dish="${escapeAttribute(dish.id)}" aria-pressed="${state.dish===dish.id}"${priceQuery?' aria-describedby="dishPriceLookupScope"':wordingQuery?' aria-describedby="dishWordingLookupScope"':rate?' aria-describedby="dishProgramPriceScope"':regularRate?' aria-describedby="dishRegularPriceScope"':''}><strong>${escapeHtml(dish.name)}</strong>${rate?`<small class="dish-program-rate" data-program="${escapeAttribute(rate.programId)}"><strong>${escapeHtml(rate.rate)}</strong> · published special · ${escapeHtml(rate.groupOnly?'Confirm offered choice, portion and final price.':rate.detail)}</small>`:specialDescriptionsScope?'<small>Special price not verified for this note · select to read source</small>':''}${priceQuery?priceMatchMarkup:regularRate?`<small class="dish-regular-rate" data-service="${escapeAttribute(regularRate.service)}"><strong>${escapeHtml(regularRate.rate)}</strong> · ${escapeHtml(regularRate.service)} regular${regularRate.portion&&!/ small| half dozen/i.test(regularRate.rate)?' · '+escapeHtml(regularRate.portion):''}</small>`:regularDishPriceNeedsRecheck(dish,service.value)&&service.value?'<small class="dish-price-recheck">Price needs recheck</small>':''}${alias?`<small>Recorded alias: ${escapeHtml(alias)}</small>`:''}${context&&(!rate||field.value.trim()||context!==rate.label)?`<small class="dish-context-match">Matches special service note: ${escapeHtml(context)} · ${Object.hasOwn(DISH_PROGRAMS,service.value)?'recorded dish service below':'ordinary service below'}</small>`:''}${componentScope}<span${componentHit?' data-component-source-hit="true"':''}${regularDescription?` class="regular-dish-components"${specialDescriptionsScope&&!descriptionsShown?' hidden':''}`:''}>${scopedSpecial?(regularDescription?'Regular menu: ':'Recorded special: '):''}${escapeHtml(dish.components)}</span><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · ${selectionDishCounts.get(dish.id)||0} in your selection · ${dishSuggestionCount(dish.id)} overall</small>${dish.note?.trim()?`<small class="dish-menu-context-marker">Menu context available</small>`:''}${dish.regularOptions?`<small class="dish-menu-context-marker">Regular menu options available · select to read</small>`:''}${dish.serviceEvidence?.length?`<small>Special service notes (${dish.serviceEvidence.length}) · select to read</small>`:''}</button>`;
   }).join('');
   // Avoid replacing the focused row on a redraw that changes no dish content.
   if (renderedDishLookupMarkup !== markup) {
@@ -6292,7 +6353,7 @@ function renderTableSecondMenuRegion(id,markup,primary,second,flag){
   }
 }
 function renderTableSecondMenuContext(primary,second){
-  const priceQuery=primary&&second?parseRegularDishPriceQuery(tablePairing?.query||''):null;
+  const priceQuery=primary&&second?parseFoodPriceLookupQuery(tablePairing?.query||''):null;
   const regular=primary&&second?regularDishPricesMarkup(second,{table:true,priceQuery}):'';
   const matched=priceQuery?matchingRegularDishPriceRates(second,priceQuery):[];
   const groups=new Map();
@@ -6461,7 +6522,7 @@ function renderTablePairing(results){
   // Both the exact menu roster and retained evidence are required. Other
   // ordinary dish choices remain available; no filtering or new route state.
   const lunchChoices=lunch?choices.filter(d=>{const group=exactLunchChoiceEvidence(d)?.group;return lunch.ids.includes(d.id)&&group&&group!==primaryLunchGroup;}):[];
-  const priceQuery=parseRegularDishPriceQuery(query);
+  const priceQuery=parseFoodPriceLookupQuery(query),wordingQuery=parseFoodWordingLookupQuery(query);
   const matching=query.trim()?searchDishLookup(choices,query):choices;
   const {kind:ordering,count:orderingCount}=tableOrderingReference(query,matching.length);
   if(!ordering&&orderingJump===document.activeElement)field.focus({preventScroll:true});
@@ -6478,7 +6539,7 @@ function renderTablePairing(results){
   ];
   searchCount.hidden=false;searchClear.hidden=!query;
   const searchLabel=query.trim()
-    ? `${matching.length} matching ${matching.length===1?'dish':'dishes'}${pinned?' · current choice retained':''}${priceQuery?' · Published regular price matches; special or combination prices are separate. Check full portion rates and current prices.'+regularPriceRangeNote(priceQuery):''}`
+    ? `${matching.length} matching ${matching.length===1?'dish':'dishes'}${pinned?' · current choice retained':''}${priceQuery?' · Published regular price matches; special or combination prices are separate. Check full portion rates and current prices.'+(priceQuery.componentWords?' Recorded description wording “'+priceQuery.componentWords+'” only; not allergen verification.':'')+regularPriceRangeNote(priceQuery):wordingQuery?' · Recorded description wording “'+wordingQuery+'” only; not allergen verification. Missing wording is not evidence of absence.':''}`
     : `${matching.length} recorded dishes`;
   if(searchCount.textContent!==searchLabel)searchCount.textContent=searchLabel;
   select.disabled=!matching.length&&!pinned;
@@ -10055,11 +10116,11 @@ function orderingReferenceKind(query){
   if(isAllergenReferenceQuery(query))return 'allergen';
   if(isKidsMenuQuery(query))return 'kids';
   if(isDessertScoopQuery(query))return 'dessert';
-  return !parseRegularDishPriceQuery(query)&&searchBrunchStandaloneOrdering(query,'').length?'brunch':'';
+  return !parseFoodPriceLookupQuery(query)&&searchBrunchStandaloneOrdering(query,'').length?'brunch':'';
 }
 function tableOrderingReference(query,matchedCount){
   const kind=orderingReferenceKind(query);
-  const count=!kind&&matchedCount===0&&parseRegularDishPriceQuery(query)?searchBrunchStandaloneOrdering(query,'').length:0;
+  const count=!kind&&matchedCount===0&&parseFoodPriceLookupQuery(query)?searchBrunchStandaloneOrdering(query,'').length:0;
   return {kind:kind||(count?'brunch':''),count};
 }
 // Explicit pairing questions recognize only an entire, uniquely listed dish
@@ -11379,7 +11440,7 @@ function programFoodProspect(){
 function foodProgramBeverageProspect(){
   const lookup=document.querySelector('#dishLookup'),service=document.querySelector('#dishServiceSelect').value,words=document.querySelector('#dishLookupInput').value;
   if(!programReferenceChooserAllowed()||state.foodUnavailable||lookup.hidden||!lookup.open||
-     document.querySelector('#dishRegularOptionsOnly').checked||orderingReferenceKind(words)||parseRegularDishPriceQuery(words))return null;
+     document.querySelector('#dishRegularOptionsOnly').checked||orderingReferenceKind(words)||parseFoodPriceLookupQuery(words))return null;
   const query=['program:happy-hour','program:happy-hour-bar-bites','program:happy-hour-oysters','program:happy-hour-wings'].includes(service)?'happy hour menu':
     service==='program:fat-tuesdays'?'fat tuesday drinks':'';
   if(!query||!searchDishes(state.food,'',service).length)return null;
@@ -11416,7 +11477,7 @@ function refreshSelectedDishProgramActions(forceHidden=false){
 function compatibleLocalFoodProgram(service){
   const lookup=document.querySelector('#dishLookup'),words=document.querySelector('#dishLookupInput').value;
   return lookup.open&&document.querySelector('#dishServiceSelect').value===service&&
-    !document.querySelector('#dishRegularOptionsOnly').checked&&!orderingReferenceKind(words)&&!parseRegularDishPriceQuery(words);
+    !document.querySelector('#dishRegularOptionsOnly').checked&&!orderingReferenceKind(words)&&!parseFoodPriceLookupQuery(words);
 }
 function openExactLocalFoodProgram(service,reuse,words='',exactId=''){
   const lookup=document.querySelector('#dishLookup'),field=document.querySelector('#dishServiceSelect');
@@ -11451,13 +11512,20 @@ function foodProgramQueryProspect(){
     const reuse=lookup.open&&!serviceField.value&&exactLocal&&exactListedDishName(normalizeText(field.value))?.id===detail.id&&!document.querySelector('#dishRegularOptionsOnly').checked&&!document.querySelector('#dishMatchesOnly').checked;
     return {kind:pricedDish?'dish-price':'dish-detail',service:'',words:detail.name,count:1,standalone:0,reuse,exactId:detail.id,...(!pricedDish&&mention?{componentWords:mention.words}:{})};
   }
+  const wording=exactFoodWordingQuery(state.query);
+  if(wording){
+    const count=searchDishLookup(state.food,wording.words,wording.service).length;
+    const reuse=lookup.open&&document.querySelector('#dishServiceSelect').value===wording.service&&!document.querySelector('#dishRegularOptionsOnly').checked&&!document.querySelector('#dishMatchesOnly').checked&&parseFoodWordingLookupQuery(document.querySelector('#dishLookupInput').value)===wording.componentWords;
+    return {kind:'wording',service:wording.service,words:wording.words,componentWords:wording.componentWords,count,standalone:0,reuse};
+  }
   const budget=exactFoodBudgetQuery(state.query);
   if(!budget)return null;
-  const count=searchDishLookup(state.food,budget.words,'').length;
-  const standalone=searchBrunchStandaloneOrdering(budget.words,'').length;
-  const localPrice=parseRegularDishPriceQuery(document.querySelector('#dishLookupInput').value);
-  const reuse=lookup.open&&document.querySelector('#dishServiceSelect').value===''&&!document.querySelector('#dishRegularOptionsOnly').checked&&JSON.stringify(localPrice)===JSON.stringify(budget.price);
-  return {kind:'budget',service:'',words:budget.words,count,standalone,reuse};
+  const budgetService=budget.service||'';
+  const count=searchDishLookup(state.food,budget.words,budgetService).length;
+  const standalone=searchBrunchStandaloneOrdering(budget.words,budgetService).length;
+  const localPrice=parseFoodPriceLookupQuery(document.querySelector('#dishLookupInput').value);
+  const reuse=lookup.open&&document.querySelector('#dishServiceSelect').value===budgetService&&!document.querySelector('#dishRegularOptionsOnly').checked&&!document.querySelector('#dishMatchesOnly').checked&&JSON.stringify(localPrice)===JSON.stringify(budget.price);
+  return {kind:'budget',service:budgetService,words:budget.words,count,standalone,reuse};
 }
 // A selected food source remains explicit; only clear its search words,
 // never the dish or any other drink filter. Only count already-reviewed
@@ -11465,10 +11533,10 @@ function foodProgramQueryProspect(){
 function foodProgramPairingRecovery(){
   if(!programReferenceChooserAllowed()||state.foodUnavailable||!state.dish)return null;
   const day=isVenueDayFoodQuery(state.query)||restoredGenericDayFoodContext(selectedGenericDayFoodContext)?getVenueDishDayShortcut(new window.Date()):null;
-  const service=exactFoodProgramQuery(state.query)||day?.service,budget=exactFoodBudgetQuery(state.query),dish=state.food.find(row=>row.id===state.dish);
-  if(!dish||!(service?dishServiceMatches(dish,service):budget&&matchingRegularDishPriceRates(dish,budget.price,'').length))return null;
+  const service=exactFoodProgramQuery(state.query)||day?.service,budget=exactFoodBudgetQuery(state.query),wording=exactFoodWordingQuery(state.query),dish=state.food.find(row=>row.id===state.dish);
+  if(!dish||!(service?dishServiceMatches(dish,service):budget?matchingRegularDishPriceRates(dish,budget.price,budget.service||'').length:wording&&recordedFoodWordingMatches(dish,wording.componentWords,wording.service)))return null;
   const count=filterCatalog(state.entries,{...state,query:''}).length;
-  return count?{count,dish,kind:day?'day-food':service?'program':'budget',day:day?.day,serviceLabel:day?.label}:null;
+  return count?{count,dish,kind:day?'day-food':service?'program':wording?'wording':'budget',day:day?.day,serviceLabel:day?.label}:null;
 }
 // A genuine drink match can coexist with an exact food-source query. Offer
 // a clear-only alternative only if that exact selection has more reviewed
@@ -11489,7 +11557,7 @@ function renderPartialFoodProgramRecovery(current=null){
   }else button.removeAttribute('aria-label');
 }
 function foodProgramQueryUnavailable(){
-  return programReferenceChooserAllowed()&&state.foodUnavailable&&Boolean(exactFoodProgramQuery(state.query)||exactFoodBudgetQuery(state.query)||isVenueDayFoodQuery(state.query)||isVenueDayChoiceQuery(state.query)||pairingQuestionSubject(state.query)||namedDrinkDishQuestionIntent(state.query)||namedDishPairingParts(state.query,true).length||(dishDetailQuestionSubject(state.query)||namedPriceQuestionSubject(state.query)||namedComponentQuestionIntent(state.query)||namedComponentComparisonIntent(state.query)||namedGeneralComparisonIntent(state.query,{allowPending:true})||namedIdentityQuestionIntent(state.query)&&!namedIdentityQuestionIntent(state.query).drinkOnly)&&!exactDrinkQuestion());
+  return programReferenceChooserAllowed()&&state.foodUnavailable&&Boolean(exactFoodProgramQuery(state.query)||exactFoodBudgetQuery(state.query)||exactFoodWordingQuery(state.query)||isVenueDayFoodQuery(state.query)||isVenueDayChoiceQuery(state.query)||pairingQuestionSubject(state.query)||namedDrinkDishQuestionIntent(state.query)||namedDishPairingParts(state.query,true).length||(dishDetailQuestionSubject(state.query)||namedPriceQuestionSubject(state.query)||namedComponentQuestionIntent(state.query)||namedComponentComparisonIntent(state.query)||namedGeneralComparisonIntent(state.query,{allowPending:true})||namedIdentityQuestionIntent(state.query)&&!namedIdentityQuestionIntent(state.query).drinkOnly)&&!exactDrinkQuestion());
 }
 function renderFoodProgramQueryStatus(){
   const notice=document.querySelector('#foodProgramQueryStatus'),button=document.querySelector('#foodProgramQueryRetry'),show=foodProgramQueryUnavailable();
@@ -11533,13 +11601,14 @@ function renderFoodProgramQueryJump(){
     const count=target.count+' dish'+(target.count===1?'':'es'),standalone=target.standalone?' · '+target.standalone+' standalone brunch reference'+(target.standalone===1?'':'s'):'';
     const label=dishLookupServiceLabel(target.service);
     const exactDish=target.exactId?state.food.find(d=>d.id===target.exactId):null;
-    const component=target.componentWords?exactDishComponentQuestionAnswer(exactDish,target.componentWords):null;
+    const component=target.kind==='dish-detail'&&target.componentWords?exactDishComponentQuestionAnswer(exactDish,target.componentWords):null;
     const text=target.kind==='dish-price'?(target.reuse?'Return to recorded '+target.words+' price ↑':exactDishPriceQuestionLabel(exactDish)):
       target.kind==='dish-detail'?(component?component.label+(target.reuse?' · return to recorded detail ↑':' · open recorded detail'):target.reuse?'Return to recorded '+target.words+' detail ↑':exactDishDetailQuestionLabel(exactDish)):
-      target.kind==='budget'?(target.reuse?'Return to regular food price lookup ↑':'Open regular food price search ('+count+standalone+')'):
+      target.kind==='wording'?(target.reuse?'Return to '+(target.service?label+' ':'')+'recorded wording lookup ↑':'Open '+(target.service?label+' ':'')+'recorded wording “'+target.componentWords+'” ('+count+') · not allergen verification'):
+      target.kind==='budget'?(target.reuse?'Return to '+(target.service?label+' ':'')+'regular food price lookup ↑':'Open '+(target.service?label+' ':'')+'regular food price search ('+count+standalone+')'):
       target.kind==='day-food'?(target.reuse?'Return to recorded '+target.day+' · '+label+' lookup ↑':'Recorded '+target.day+' · '+label+' menu ('+count+standalone+') · confirm current service'):
       (target.reuse?'Return to '+label+' food lookup ↑':'Browse '+label+' food menu ('+count+')');
-    const compact=Boolean(target.componentWords)||!target.reuse&&['dish-price','dish-detail'].includes(target.kind);
+    const compact=Boolean(component)||!target.reuse&&['dish-price','dish-detail'].includes(target.kind);
     const rates=compact&&target.kind==='dish-price'?getPublishedRegularDishRates(exactDish):[];
     renderDirectAnswer(button,text,compact,rates.length<=2?rates.map(row=>row.rate):[],component?.outcome||'');
   }else renderDirectAnswer(button,'',false);
