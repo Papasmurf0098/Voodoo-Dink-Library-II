@@ -1269,8 +1269,9 @@ export function parseRegularDrinkPriceQuery(query){
   const raw=String(query||'').trim().replace(/\?$/,'').trim();
   // "List" asks about recorded wording, never a recipe or absence claim.
   const ingredient=/^(?:what|which)\s+cocktails?\s+(.+?)\s+lists?\s+(.+)$/i.exec(raw);
-  if(ingredient){
-    const amount=parseRegularDishPriceQuery(ingredient[1]),terms=positiveReferenceGroups(normalizeText(ingredient[2]));
+  const ingredientFirst=ingredient?null:/^(?:what|which)\s+cocktails?\s+lists?\s+(.+?)\s+((?:(?:under|less than|below|at most|up to|no more than|between)\s+)?\$[0-9].*)$/i.exec(raw);
+  if(ingredient||ingredientFirst){
+    const amount=parseRegularDishPriceQuery(ingredient?ingredient[1]:ingredientFirst[2]),terms=positiveReferenceGroups(normalizeText(ingredient?ingredient[2]:ingredientFirst[1]));
     return amount&&terms?{...amount,family:'Cocktail',ingredientWords:terms.words}:null;
   }
   const match=/^(?:(?:show(?: me)?|what|which)\s+)?(?:the\s+)?(non[- ]?alcoholic\s+)?(?:drinks?|beverages?)(?:\s+(?:is|are))?\s+(.+)$/i.exec(raw);
