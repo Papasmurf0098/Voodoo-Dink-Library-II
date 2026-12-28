@@ -4,17 +4,17 @@
 
 ## Current release
 
-Verified revision 1288: [PR316](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/316), 2,565 tests/zone, 538 exact paths. Chrome 320px/200%: compact price notice and ingredient table round trip; physical device unverified.
+Verified revision 1294: [PR317](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/317), 2,577 tests/zone, 544 exact paths. Chrome 320px/200%: exact scoped price return and study exit; physical device unverified.
 
 ## Quick guide
 
-- **Search:** names, prices, flavor, proof, quoted words, primary/independent taste and training. Preview names; zero matches show counts/Back. Choose exact drink/dish identities; two names need two choices. Change name retains filters. Clear/restore conflicts. Availability is dated menu evidence, not stock; no allergen clearance.
-- **Refine:** family/category, dish, flavor, strength evidence, menu status/section, corpus. Dated program/weekday shortcuts answer recorded cost. Regular prices retain units, exclude promotions; family/NA budget queries and “list” with a budget match exact recorded ingredient wording, not recipe or allergen verification. Remove price without dropping scope; compare shared placements without ranking.
-- **Profiles:** documented palate/expectation, pairings, strength/caveats; full stages/sources. Direct original fields, prices and exact reciprocal ingredient jumps; fixed toolbar and disclosure/field focus survive reload. Saved label-check: blank checklist, not stock/proof.
+- **Search:** names, prices, flavor, proof, words, primary/independent taste and training. Preview names; zero matches show counts/Back. Choose exact identities (two names, two choices). Change name retains filters. Clear/restore conflicts. Dated menu evidence, not stock/allergen clearance.
+- **Refine:** family/category, dish, flavor, strength evidence, menu status/section, corpus. Dated program/weekday costs. Regular prices retain units, exclude promotions; family/NA/section budgets and “list” match recorded ingredient wording, not recipe/allergen verification. Remove price, keep scope; compare shared placements without rank.
+- **Profiles:** documented palate/expectation, pairings, strength/caveats; stages/sources. Original fields, prices, reciprocal ingredient jumps; toolbar and disclosure/focus survive reload. Saved label-check: blank checklist, not stock/proof.
 - **Food:** recorded components, service, regular rates/portions and dated specials. Named components highlight exact wording and source; no absence/allergen inference. Kids/sides/ordering/allergen guides: sources only. Choose one/two exact dishes. Non-alcoholic questions use menu designation, not verified alcohol content. No shared match? Separate menu-listed options retain family/budget; name search and jump between dish groups. Compact cards: reasons on demand, prices/palate/cautions visible. Optional separate price scan is not a budget; Show prices opens the list. First recorded price/Back to price controls jump; beyond preview, first recorded price reveals only enough. Budget: recorded regular placements; clear/restore explicitly.
 - **Compare:** exact identities, tasting stages, independent samples, strength, recipes, ingredients, prices, pairings. Keep sources/units; never infer venue strength, stock or portion. Exact build fields and pairing scopes stay separate.
 - **Study:** source-specific ten-card/exact two-drink rounds. Study action beside references. Reveal answers; inspect/reload resumes exact card. Pause/resume, no streaks/timers.
-- **Training:** exact lines/PDFs, measures, garnish, ice/method; historical/current separate.
+- **Training:** exact PDFs/lines, measures, garnish, ice/method; versions separate.
 - **Detailed workflows:** [Verified 999 guide and history](README_HISTORY_through-999.md), [research evidence](RESEARCH_AUDIT.md), [release notes](RELEASE_NOTES.md).
 
 ## Data, privacy and offline use
@@ -127,3 +127,4 @@ Archive only after verified CI/Pages: `python scripts/archive-verified-docs.py S
 - 1273: [G](README_HISTORY_through-1273.md) [H](NEXT_SESSION_HISTORY_through-1273.md) [B](BACKLOG_HISTORY_through-1273.md) [M](METRICS_HISTORY_through-1273.md) [N](RELEASE_NOTES_HISTORY_through-1273.md). [Manifest](audits/docs-archive-through-1273.json).
 - 1282: [G](README_HISTORY_through-1282.md) [H](NEXT_SESSION_HISTORY_through-1282.md) [B](BACKLOG_HISTORY_through-1282.md) [M](METRICS_HISTORY_through-1282.md) [N](RELEASE_NOTES_HISTORY_through-1282.md). [Manifest](audits/docs-archive-through-1282.json).
 - 1288: [G](README_HISTORY_through-1288.md) [H](NEXT_SESSION_HISTORY_through-1288.md) [B](BACKLOG_HISTORY_through-1288.md) [M](METRICS_HISTORY_through-1288.md) [N](RELEASE_NOTES_HISTORY_through-1288.md). [Manifest](audits/docs-archive-through-1288.json).
+- 1294: [G](README_HISTORY_through-1294.md) [H](NEXT_SESSION_HISTORY_through-1294.md) [B](BACKLOG_HISTORY_through-1294.md) [M](METRICS_HISTORY_through-1294.md) [N](RELEASE_NOTES_HISTORY_through-1294.md). [Manifest](audits/docs-archive-through-1294.json).

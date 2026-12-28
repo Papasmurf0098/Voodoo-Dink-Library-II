@@ -5,11 +5,11 @@ Immutable archive manifests are indexed in [README](README.md).
 | Priority | Work | Acceptance / guard |
 |---|---|---|
 | 1 | Direct-answer layout | Preserve source focus and exact blocks; price jump/Brunch detour and external-update focus fixed; review spoken service questions. |
-| 1 | Practical restaurant-service friction | Reduce service taps without stock/allergen inference; scoped price scan and compact layout verified. |
+| 1 | Practical restaurant-service friction | Fewer service taps; no stock/allergen inference; scoped prices/compact layout verified. |
 | 1 | Alternate-market strength variance | Monkey Shoulder 43% vs stored40% separately scoped; add only exact variants. |
-| 2 | Evidence breadth | 301 supplemental references. Add only materially distinct exact samples. Unresolved private barrels/flights and variants require source/label evidence; Proverb independent dated reference withheld after Dec27 search. |
+| 2 | Evidence breadth | 301 supplemental references. Only distinct exact samples. Private barrels/flights/variants need source/label. Proverb independent dated reference withheld Dec27. |
 | 3 | Food/menu coverage | 67 listed dishes, 838 reviewed suggestions, 65/67 with reviewed nonalcoholic suggestions. Braised Green Beans and Rockefeller are unresolved until preparation evidence supports useful recommendations. Do not fabricate allergens or stock. |
-| 4 | Reliability and accessibility | Preserve local saved/backup, stable IDs, practice checkpoints, source guards, food/cache recovery, 44px targets and explicit PDF pack verification; physical device unverified. |
+| 4 | Reliability and accessibility | Keep local saved/backup, IDs, practice, source guards, food/cache, 44px targets and PDF pack verification; physical device unverified. |
 | 5 | Maintainability | Keep immutable history, exact tests and deployed bytes. No feature-count churn. |
 
 [Current handoff](NEXT_SESSION.md) · [Research](RESEARCH_AUDIT.md) · [Metrics](METRICS.md) · [Release notes](RELEASE_NOTES.md).
@@ -73,3 +73,4 @@ History: [499](BACKLOG_HISTORY_through-499.md) · [635](BACKLOG_HISTORY_through-
 [1273](BACKLOG_HISTORY_through-1273.md).
 [1282](BACKLOG_HISTORY_through-1282.md).
 [1288](BACKLOG_HISTORY_through-1288.md).
+[1294](BACKLOG_HISTORY_through-1294.md).
