@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1515;
+const APP_REVISION = 1516;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -7207,7 +7207,7 @@ function searchContextMarkup(entry) {
   if(price?.ingredientWords)return ingredientCardMarkup(entry,'"'+price.ingredientWords+'"');
   if(price?.tastingStage){
     const rows=priceTastingRows(entry,price),context=tastingSummary(entry);
-    return rows.length?`<div class="card-search-context"><strong>${escapeHtml(context.label)} · exact ${escapeHtml(price.tastingStage)} phrase</strong>${context.scope?`<small>${escapeHtml(context.scope)}</small>`:''}<ul class="card-search-excerpts">${rows.map(row=>`<li><b>${escapeHtml(row.field)}:</b> ${escapeHtml(row.line)}</li>`).join('')}</ul><small>Separate recorded price and tasting references; not verified venue taste.</small></div>`:'';
+    return rows.length?`<div class="card-search-context" data-price-tasting><strong>${escapeHtml(context.label)} · exact ${escapeHtml(price.tastingStage)} phrase</strong>${context.scope?`<small>${escapeHtml(context.scope)}</small>`:''}<ul class="card-search-excerpts">${rows.map(row=>`<li><b>${escapeHtml(row.field)}:</b> ${escapeHtml(row.line)}</li>`).join('')}</ul><small>Separate recorded price and tasting references; not verified venue taste.</small></div>`:'';
   }
   const strength=activeExactStrengthQuery();
   if(strength?.stage){
