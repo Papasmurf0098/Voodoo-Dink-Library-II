@@ -10,7 +10,8 @@
 | Training | 25 sheets,237 exact lines. |
 | Supplements | 301; exact archive. |
 | Device | iPhone/VoiceOver/offline unverified. |
-| Live1501 vs1494 | Chrome320×568/200%:price grid2444→1764px; cols203→221; cards1019/1416→677/1079;scope843→645; guide offsets5420/5195→276px; doc305/320. |
+| Live1507 | Chrome320×568/200%:2 exact meal cards, no answer before Reveal; paused same card; overlap one dated source; doc305/320. |
+| CI | PR342 ~21m41→PR343 ~12m44 across runs; 915 files partitioned, 3098/zone. |
 
 [1018](METRICS_HISTORY_through-1018.md) [992](METRICS_HISTORY_through-992.md) [976](METRICS_HISTORY_through-976.md)
 
@@ -92,6 +93,7 @@ History: [499](METRICS_HISTORY_through-499.md);[635](METRICS_HISTORY_through-635
 [1453](METRICS_HISTORY_through-1453.md).
 
 [1468](METRICS_HISTORY_through-1468.md)
-[1487](METRICS_HISTORY_through-1487.md): grid1785→1353px.
-[1494](METRICS_HISTORY_through-1494.md):3063/zone,683 paths; synthetic labels260→140/10 stable renders.
-[1501](METRICS_HISTORY_through-1501.md):3082/zone,689 paths; CI17.6/21.4min full.
+[1487](METRICS_HISTORY_through-1487.md).
+[1494](METRICS_HISTORY_through-1494.md).
+[1501](METRICS_HISTORY_through-1501.md).
+[1507](METRICS_HISTORY_through-1507.md):3098/zone,695 paths; 50% fewer synthetic prospect resolutions.
