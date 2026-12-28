@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1234;
+const APP_REVISION = 1235;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -10162,13 +10162,14 @@ function namedBrunchOtherRateAvailable(entry){
     exactListedDrinkName(namedPriceQuestionSubject(state.query))?.id===entry.id&&
     hasSeparateNamedBrunchRate(entry,getPublishedRegularDrinkPriceRates(entry,state.menuSection));
 }
-function exactPriceQuestionLabel(entry){
-  const rates=getPublishedRegularDrinkPriceRates(entry,state.menuSection);
+function exactPriceQuestionAnswer(entry,rates){
   const prefix=(rates.length?'Recorded regular price':'No recorded regular price')+' · '+entry.name;
-  if(!rates.length)return prefix+' · confirm current price';
-  if(rates.length!==1)return prefix+' · '+rates.length+' recorded placements · read separate rates · confirm current price';
+  if(!rates.length)return {label:prefix+' · confirm current price'};
+  if(rates.length!==1)return {label:prefix+' · '+rates.length+' recorded placements · read separate rates · confirm current price'};
   const row=rates[0],heading=row.section==='brunch'?'Brunch · '+row.heading:row.heading;
-  return [prefix,row.rate,heading,row.window,row.checkedAt?'checked '+row.checkedAt:'','confirm current price',hasSeparateNamedBrunchRate(entry,rates)?'Separate Brunch special also listed':''].filter(Boolean).join(' · ');
+  const blocks=[prefix,[row.rate,heading].join(' · '),[row.window,row.checkedAt?'checked '+row.checkedAt:'','confirm current price'].filter(Boolean).join(' · ')];
+  if(hasSeparateNamedBrunchRate(entry,rates))blocks.push('Separate Brunch special also listed');
+  return {label:blocks.join(' · '),blocks:blocks.length===4?blocks:[]};
 }
 // A concise complete reason can answer a table question without opening
 // the profile. Keep material cautions attached to the full source; do not
@@ -10701,11 +10702,12 @@ function renderDrinkQuestion(){
     const facts={identity:'Recorded identity',origin:'Recorded origin',producer:'Recorded producer'};
     const comparison=target.mode==='compare'?(target.unit==='pairing-compare'?exactDishPairingComparisonAnswer(target.entry,target.second,target.dish):target.unit==='ingredient-compare'?exactRecordedIngredientComparisonAnswer(target.entry,target.second):target.unit==='component-compare'?exactComponentComparisonAnswer(target.entry,target.second,target.componentWords):isOriginalComparison(target.unit)?exactBuildComparisonAnswer(target.entry,target.second,originalCompareField(target.unit)):target.unit==='tasting-compare'?exactTastingComparisonAnswer(target.entry,target.second):primaryCompareStage(target.unit)?exactTastingStageComparisonAnswer(target.entry,target.second,primaryCompareStage(target.unit)):independentCompareStage(target.unit)?exactIndependentComparisonAnswer(target.entry,target.second,independentCompareStage(target.unit)):target.unit==='price-compare'?exactPriceComparisonAnswer(target.entry,target.second,target.direction):['abv-compare','proof-compare'].includes(target.unit)?exactNumericComparisonAnswer(target.entry,target.second,target.unit,target.direction):null):null;
     const component=target.componentWords&&target.mode!=='compare'?exactDrinkComponentQuestionAnswer(target.entry,target.componentWords):null;
-    const label=component?component.label:target.mode==='price'?exactPriceQuestionLabel(target.entry):target.mode==='availability'?exactAvailabilityQuestionLabel(target.entry):target.mode==='strength'?exactStrengthQuestionLabel(target.entry,target.unit):target.mode==='tasting'?exactTastingQuestionLabel(target.entry):target.mode==='recorded'?exactIngredientQuestionLabel(target.entry):Object.hasOwn(facts,target.mode)?facts[target.mode]+' · '+target.entry.name+' · read profile reference':target.mode==='pairing-check'?exactPairingCheckLabel(target):target.mode==='compare'?(comparison?.label||'Compare '+target.entry.name+' and '+target.second.name+' · keep drink filters'):'Original training build · '+target.entry.name+' · confirm current recipe';
-    const compact=Boolean(target.componentWords)||Boolean(primaryCompareStage(target.unit)||independentCompareStage(target.unit)||originalCompareField(target.unit))||['abv-compare','proof-compare','price-compare','tasting-compare','build-compare','ingredient-compare','pairing-compare'].includes(target.unit)||['price','strength','tasting','recorded','pairing-check','availability'].includes(target.mode);
     const rates=target.mode==='price'?getPublishedRegularDrinkPriceRates(target.entry,state.menuSection):[];
+    const priceAnswer=target.mode==='price'?exactPriceQuestionAnswer(target.entry,rates):null;
+    const label=component?component.label:priceAnswer?priceAnswer.label:target.mode==='availability'?exactAvailabilityQuestionLabel(target.entry):target.mode==='strength'?exactStrengthQuestionLabel(target.entry,target.unit):target.mode==='tasting'?exactTastingQuestionLabel(target.entry):target.mode==='recorded'?exactIngredientQuestionLabel(target.entry):Object.hasOwn(facts,target.mode)?facts[target.mode]+' · '+target.entry.name+' · read profile reference':target.mode==='pairing-check'?exactPairingCheckLabel(target):target.mode==='compare'?(comparison?.label||'Compare '+target.entry.name+' and '+target.second.name+' · keep drink filters'):'Original training build · '+target.entry.name+' · confirm current recipe';
+    const compact=Boolean(target.componentWords)||Boolean(primaryCompareStage(target.unit)||independentCompareStage(target.unit)||originalCompareField(target.unit))||['abv-compare','proof-compare','price-compare','tasting-compare','build-compare','ingredient-compare','pairing-compare'].includes(target.unit)||['price','strength','tasting','recorded','pairing-check','availability'].includes(target.mode);
     const values=target.unit==='price-compare'?[target.entry,target.second].flatMap(item=>{const rates=getPublishedRegularDrinkPriceRates(item,state.menuSection);return rates.length===1?[rates[0].rate]:[]}):target.unit==='proof-compare'?[target.entry,target.second].filter(item=>strengthScopeLabel(item.strength)==='Reference ABV'&&Number.isFinite(item.strength?.proof)).map(item=>item.strength.proof+' proof'):target.unit==='abv-compare'?[target.entry,target.second].filter(item=>strengthScopeLabel(item.strength)==='Reference ABV'&&Number.isFinite(item.strength?.abv)).map(item=>formatStrength(item.strength)):rates.length===1?[rates[0].rate]:target.mode==='strength'&&strengthScopeLabel(target.entry.strength)==='Reference ABV'&&Number.isFinite(target.entry.strength?.abv)?[formatStrength(target.entry.strength),...(target.unit==='proof'&&Number.isFinite(target.entry.strength.proof)?[target.entry.strength.proof+' proof']:[])]:[];
-    renderDirectAnswer(button,label,compact,comparison?.values||values,component?.outcomes||comparison?.outcome||'',comparison?.blocks||[]);
+    renderDirectAnswer(button,label,compact,comparison?.values||values,component?.outcomes||comparison?.outcome||'',comparison?.blocks||priceAnswer?.blocks||[]);
   }else renderDirectAnswer(button,'',false);
 }
 function resolveNamedPairingQuestion(query){
