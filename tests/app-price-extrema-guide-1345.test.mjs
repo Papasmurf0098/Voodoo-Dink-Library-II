@@ -14,7 +14,7 @@ test('existing Prices guide explains grouped superlatives and retains earlier ru
   assert.ok(ex);assert.equal(ex.dataset.example,'62');
   assert.equal(buttons.find(b=>b.textContent==='Which brunch cocktails cost under $20?').dataset.example,'60');
   assert.equal(buttons.find(b=>b.textContent==='Which has higher proof Don Julio 70 Cristalino or Don Julio 1942?').dataset.example,'61');
-  assert.equal(new Set(buttons.map(b=>b.dataset.example)).size,63);
+  assert.equal(new Set(buttons.map(b=>b.dataset.example)).size,64);
   ex.click();assert.equal(h.open,false);
   assert.equal(u.$('#drinkRegularPriceComparison').open,true);
   assert.match(u.$('#drinkRegularPriceComparison summary').textContent,/Lowest recorded amounts by placement.*3/);
@@ -23,7 +23,7 @@ test('existing Prices guide explains grouped superlatives and retains earlier ru
 test('public mobile fixture includes a fixed scoped price superlative route and opens the same 3 comparison groups',async()=>{
  const route=SCENARIOS['regular-extrema-brunch'];assert.ok(route);
  const url=new URL(route,'https://example.com/library/tests/browser/layout.html');assert.equal(url.searchParams.get('q'),question);
- const html=readFileSync(new URL('browser/layout.html',import.meta.url),'utf8');assert.match(html,/value="regular-extrema-brunch"/);assert.match(html,/layout-probe\.mjs\?v=56/);
+ const html=readFileSync(new URL('browser/layout.html',import.meta.url),'utf8');assert.match(html,/value="regular-extrema-brunch"/);assert.match(html,/layout-probe\.mjs\?v=57/);
  const u=await mount(url.search);
  try{
   const detail=u.$('#drinkRegularPriceComparison');assert.equal(detail.open,true);

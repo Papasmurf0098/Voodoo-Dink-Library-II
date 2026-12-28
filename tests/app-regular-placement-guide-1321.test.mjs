@@ -12,7 +12,7 @@ test('existing Prices guide teaches comparable placement limits and offers one e
   const b=buttons.find(x=>x.textContent==='Which brunch cocktails cost under $20?');assert.ok(b);assert.equal(b.dataset.example,'60');
   assert.equal(buttons.find(x=>x.textContent==='Which cocktails under $15 list orgeat?').dataset.example,'58');
   assert.equal(buttons.find(x=>x.textContent==='Which brunch cocktails under $20 pair with Crabcake Benedict and Chicken and Waffles?').dataset.example,'59');
-  assert.equal(new Set(buttons.map(x=>x.dataset.example)).size,63);
+  assert.equal(new Set(buttons.map(x=>x.dataset.example)).size,64);
   b.click();assert.equal(help.open,false);assert.equal(u.$('#resultCount').textContent,'6 profiles');
   const d=u.$('#drinkRegularPriceComparison');assert.equal(d.hidden,false);assert.equal(d.open,false);assert.match(d.querySelector('summary').textContent,/\(3\)/);
  }finally{u.close();}

@@ -77,6 +77,7 @@ export const SCENARIOS=Object.freeze({
   'food-meal-price-roster':'../../?q=Which+dishes+cost+more+at+dinner+than+lunch%3F',
   'food-pair-price-drinks':'../../?family=Wine&dish=burger&q=Compare+dinner+prices+for+Gumbo+Ya+Ya+and+Raw+Oysters',
   'food-two-phrase-budget':'../../?q=Which+lunch+dishes+list+shrimp+and+chicken+under+%2420%3F',
+  'strength-tasting-primary':'../../?q=Which+bourbons+under+100+proof+have+vanilla+on+the+palate%3F',
 });
 // Test-only root text scaling. It is not iOS Dynamic Type, page zoom, or
 // a guarantee that px-based app text responds to this simulation.
