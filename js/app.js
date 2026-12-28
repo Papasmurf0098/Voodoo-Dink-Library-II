@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1322;
+const APP_REVISION = 1323;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -5159,9 +5159,13 @@ function closeStudy({restoreFocus=false,discard=false}={}) {
   }
   studyRound = null;
   renderCollectionPriceRecoveryReturn();
-  if(mode!=='price'&&regularPriceScanScope&&regularPriceScanScope===regularPriceScanKey()&&!searchTimer&&!searchComposing)renderRegularPriceComparison(getFiltered(),regularPriceScanScope,true);
-  if(!localDishStudyMode(mode)&&mode!=='price'&&!searchTimer&&!searchComposing&&(activeRegularDrinkPriceQuery()||activeMenuAvailabilityQuery())){
-    const results=getFiltered();renderRecordedQueryNotes(results,results.slice(0,state.visible));
+  if(!localDishStudyMode(mode)&&mode!=='price'&&!searchTimer&&!searchComposing){
+    const price=activeRegularDrinkPriceQuery(),availability=activeMenuAvailabilityQuery(),scan=Boolean(regularPriceScanScope&&regularPriceScanScope===regularPriceScanKey());
+    if(price||availability||scan){
+      const results=getFiltered();
+      if(price||scan)renderRegularPriceComparison(results,regularPriceScanScope,scan,price);
+      if(price||availability)renderRecordedQueryNotes(results,results.slice(0,state.visible),price,availability);
+    }
   }
   document.querySelector('.dish-ordering-shortcuts').hidden=false;
   refreshLabelCandidateActions();renderLabelChecklistExport();
