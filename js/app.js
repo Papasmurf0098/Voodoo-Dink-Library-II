@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1469;
+const APP_REVISION = 1470;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -10745,11 +10745,18 @@ function namedSpecialServingTarget(intent,exactDish){
   let dish=exactDish,program='';
   if(['thursday tomahawk','thursday cajun tomahawk','cajun tomahawk thursday special','thursday special cajun tomahawk'].includes(intent.words)){
     dish=state.food.find(row=>row.id==='cajun-tomahawk'&&row.status==='listed');program='program:prime-rib-thursday';
+  }else if(['you pick 2 wings','you pick 2 hickory smoked chicken wings','hickory smoked chicken wings you pick 2','four hickory smoked chicken wings you pick 2','4 hickory smoked chicken wings you pick 2'].includes(intent.words)){
+    dish=state.food.find(row=>row.id==='wings'&&row.status==='listed');program='program:you-pick-2';
   }else if(dish?.id==='thursday-prime-rib')program='program:prime-rib-thursday';
   else if(dish?.id==='fried-chicken-lunch-special')program='program:you-pick-2';
   return dish&&program&&dishServiceMatches(dish,program)?{dish,program,unit:intent.unit}:null;
 }
 function specialServingEvidence(dish,program,unit){
+  if(program==='program:you-pick-2'&&dish.id==='wings'){
+    const note=exactLunchChoiceEvidence(dish);
+    if(note?.group==='entree'&&note.checkedAt==='2026-12-25'&&/Four hickory-smoked chicken wings are listed as an entree choice;/.test(note.detail))
+      return {label:unit==='oz'?'Requested ounce portion not stated':unit==='oysters'?'Requested oyster count not stated':'4 wings',scope:'You Pick 2 entree choice · Monday–Friday open–3 PM',sourceUrl:note.sourceUrl,checkedAt:note.checkedAt,detail:'Sauce and accompaniments are not restated.'};
+  }
   if(program==='program:you-pick-2'&&dish.id==='fried-chicken-lunch-special'){
     const note=exactLunchChoiceEvidence(dish);
     if(note?.group==='entree'&&note.checkedAt==='2026-12-25'&&/^two-piece fried chicken/i.test(note.specialComponents||''))
