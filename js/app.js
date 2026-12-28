@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1245;
+const APP_REVISION = 1246;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -1189,6 +1189,7 @@ function bindEvents() {
   document.addEventListener('click', handleClick);
   document.addEventListener('change', handleChange);
   document.addEventListener('keydown', handleKeydown);
+  document.addEventListener('focusin',event=>ensureAdjacentStudyFocusVisible(event.target));
   elements.profilePanel.addEventListener('submit',event=>{
     if (event.target.id === 'groupForm') { event.preventDefault(); addCurrentGroup(); }
   });
@@ -3431,6 +3432,17 @@ function placeNamedStudyAction(pools){
     const recovery=!focused.hidden&&!focused.disabled?focused:!answer.hidden&&!answer.disabled?answer:elements.resultCount;
     recovery.focus({preventScroll:true});
   }
+}
+// On a long exact comparison, native Tab focus can land beyond the
+// current viewport. Bring only that focused existing action into view;
+// the query's reference order and explicit Study start remain unchanged.
+function ensureAdjacentStudyFocusVisible(target){
+  if(target?.dataset?.namedStudyAdjacent!=='references-first'||target!==document.activeElement||
+     target.hidden||target.disabled||state.selectedId||studyRound||target.closest('[hidden],[inert]'))return;
+  const viewport=Math.min(window.innerHeight,window.visualViewport?.height||window.innerHeight);
+  const top=window.visualViewport?.offsetTop||0,rect=target.getBoundingClientRect();
+  if(viewport>0&&rect.height>0&&(rect.top<top||rect.bottom>top+viewport))
+    target.scrollIntoView?.({block:rect.height>viewport?'start':'nearest',behavior:'instant'});
 }
 function focusNamedStudyAction(){
   const practice=namedPracticeMode(exactNamedDrinkComparison(state.query));
