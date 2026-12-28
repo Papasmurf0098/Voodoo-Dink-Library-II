@@ -1,17 +1,17 @@
 # Voodoo Drink Library II
 
-[Open the library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · iPhone-first offline restaurant-service catalog and study tool.
+[Open the library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · iPhone-first offline service and study.
 
 ## Current release
 
-Verified revision 1389: [PR329](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/329), 2,804 tests/zone, 616 exact public paths. Chrome320×568/200% numeric pairing/recovery; physical device unverified. Previous [PR328](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/328).
+Verified revision 1399: [PR330](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/330), 2,838 tests/zone, 622 exact public paths. Chrome320×568/200% compound queries and named source reader; physical device unverified. Prior [PR329](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/329), [PR328](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/328).
 
 ## Quick guide
 
-- **Search:** names, prices, flavor, proof, words, primary/independent taste, training. Exact choice, scope and Back; no stock/allergen clearance.
-- **Refine:** family, category, dish, flavor, strength, menu section, corpus. Regular budgets exclude specials. Compare recorded amounts by placement: same dated placement and unit, no overall rank. Clear price only; cheapest/most expensive by comparable placement.
+- **Search:** names, price, proof, exact stage/independent taste, words, training. Exact choice, scope, Back; no stock/allergen clearance.
+- **Refine:** family/category, dish, flavor, strength, menu section, corpus. Regular budgets exclude specials. Compare recorded amounts by placement: same dated placement and unit, no overall rank. Clear price; comparable extrema.
 - **Profiles:** scoped notes, strength, caveats and sources. Field/price/ingredient jumps; reload focus; check bottle/recipe.
-- **Food:** exact menu wording, service, regular rates/portions, specials; not allergen clearance. One/two dishes. Menu-designated non-alcoholic, not verified alcohol content. No shared match? Separate options retain family/budget, name search and jump between dish groups. Compact cards: reasons on demand. Optional separate price scan is not a budget; Show prices opens the list. First recorded price/Back to price controls jump; beyond preview, first recorded price reveals only enough. Clear/restore budget or recorded strength.
+- **Food:** menu wording, service, regular rates/portions, specials; not allergen clearance. Two dishes. Menu non-alcoholic designation, not verified alcohol. No shared match? Separate options retain family/budget, name search and jump between dish groups. Compact: reasons on demand. Optional separate price scan is not a budget; Show prices opens the list. First recorded price/Back to price controls; beyond preview, first recorded price reveals only enough. Clear/restore budget or strength.
 - **Compare:** exact identities and separate tasting, strength, recipe, ingredient, price and pairing evidence.
 - **Study:** source-specific ten-card or two-drink rounds. Study action beside references; Reveal, inspect, reload, pause/resume. No streaks/timers.
 - **Training:** 25 exact PDFs/lines, measures, garnish, ice/method; versions separate.
@@ -19,9 +19,9 @@ Verified revision 1389: [PR329](https://github.com/Papasmurf0098/Voodoo-Dink-Lib
 
 ## Data, privacy and offline use
 
-No accounts/keys/packages/telemetry/fees. Saved locally; Restore merges IDs; public links. Preserve blocked/unreadable storage and `nightcap:v2:*`/backups.
+No accounts/keys/telemetry/fees. Local saves; Restore merges IDs. Preserve unreadable storage and `nightcap:v2:*`/backups.
 
-Pinned bytes; menu loads later. Offline repair, manual 25-PDF pack (14 MB), individual saves; storage evictable. Close/reopen tabs after updates. Physical phone/touch/VoiceOver/offline unverified.
+Pinned bytes; offline repair, 25-PDF pack (14 MB), individual saves; storage evictable. Close/reopen after updates. Physical phone/touch/VoiceOver/offline unverified.
 
 ## Development
 
@@ -45,14 +45,14 @@ No build. CI Node22/NY, Node24/UTC; merge exact tested tree, verify Pages bytes.
 
 Core: `data/drinks.json` = `drinks.json`; `data/food.json`, `audits/` menu/ledgers; `js/` search/routes/storage; `assets/build-sheets/` originals; `styles.css`, `sw.js`, `tests/`. [architecture](architecture.md).
 
-**Do not regenerate the active catalog from the legacy DOCX parser.** Inputs/prior values are provenance; reviewed catalog is authoritative. Keep stable IDs/links and identical catalog copies. No invented flavor or producer-as-venue-bottle verification.
+**Never regenerate the reviewed catalog from legacy DOCX.** Preserve provenance, stable IDs/links and identical catalog copies. No invented flavor or producer-as-venue verification.
 
 ## Development records
 
 [Complete verified archive provenance index](audits/docs-archive-index.json).
 
 [Next session](NEXT_SESSION.md) · [Release notes](RELEASE_NOTES.md) · [Research audit](RESEARCH_AUDIT.md) · [Metrics](METRICS.md) · [Backlog](BACKLOG.md) · [Architecture](architecture.md) · [Original README history](README_HISTORY_2026-12-24.md) · [Archives through 121](CHECKPOINT_HISTORY_001-121.md).
-Archive key: G guide, H handoff, B backlog, M metrics, N notes.
+Archive key: G guide, H handoff, B backlog, M metrics, N notes, X manifest.
 
 - 499: [G](README_HISTORY_through-499.md) [H](NEXT_SESSION_HISTORY_through-499.md) [B](BACKLOG_HISTORY_through-499.md) [M](METRICS_HISTORY_through-499.md) [N](RELEASE_NOTES_HISTORY_through-499.md).
 - 635: [G](README_HISTORY_through-635.md) [H](NEXT_SESSION_HISTORY_through-635.md) [B](BACKLOG_HISTORY_through-635.md) [M](METRICS_HISTORY_through-635.md) [N](RELEASE_NOTES_HISTORY_through-635.md).
@@ -120,23 +120,25 @@ Archive only after verified CI/Pages: `python scripts/archive-verified-docs.py S
 - 1232: [G](README_HISTORY_through-1232.md) [H](NEXT_SESSION_HISTORY_through-1232.md) [B](BACKLOG_HISTORY_through-1232.md) [M](METRICS_HISTORY_through-1232.md) [N](RELEASE_NOTES_HISTORY_through-1232.md).
 - 1240: [G](README_HISTORY_through-1240.md) [H](NEXT_SESSION_HISTORY_through-1240.md) [B](BACKLOG_HISTORY_through-1240.md) [M](METRICS_HISTORY_through-1240.md) [N](RELEASE_NOTES_HISTORY_through-1240.md).
 - 1249: [G](README_HISTORY_through-1249.md) [H](NEXT_SESSION_HISTORY_through-1249.md) [B](BACKLOG_HISTORY_through-1249.md) [M](METRICS_HISTORY_through-1249.md) [N](RELEASE_NOTES_HISTORY_through-1249.md).
-- 1254: [G](README_HISTORY_through-1254.md) [H](NEXT_SESSION_HISTORY_through-1254.md) [B](BACKLOG_HISTORY_through-1254.md) [M](METRICS_HISTORY_through-1254.md) [N](RELEASE_NOTES_HISTORY_through-1254.md) [Manifest](audits/docs-archive-through-1254.json).
+- 1254: [G](README_HISTORY_through-1254.md) [H](NEXT_SESSION_HISTORY_through-1254.md) [B](BACKLOG_HISTORY_through-1254.md) [M](METRICS_HISTORY_through-1254.md) [N](RELEASE_NOTES_HISTORY_through-1254.md) [X](audits/docs-archive-through-1254.json).
 
-- 1260: [G](README_HISTORY_through-1260.md) [H](NEXT_SESSION_HISTORY_through-1260.md) [B](BACKLOG_HISTORY_through-1260.md) [M](METRICS_HISTORY_through-1260.md) [N](RELEASE_NOTES_HISTORY_through-1260.md) [Manifest](audits/docs-archive-through-1260.json).
-- 1267: [G](README_HISTORY_through-1267.md) [H](NEXT_SESSION_HISTORY_through-1267.md) [B](BACKLOG_HISTORY_through-1267.md) [M](METRICS_HISTORY_through-1267.md) [N](RELEASE_NOTES_HISTORY_through-1267.md) [Manifest](audits/docs-archive-through-1267.json).
-- 1273: [G](README_HISTORY_through-1273.md) [H](NEXT_SESSION_HISTORY_through-1273.md) [B](BACKLOG_HISTORY_through-1273.md) [M](METRICS_HISTORY_through-1273.md) [N](RELEASE_NOTES_HISTORY_through-1273.md) [Manifest](audits/docs-archive-through-1273.json).
-- 1282: [G](README_HISTORY_through-1282.md) [H](NEXT_SESSION_HISTORY_through-1282.md) [B](BACKLOG_HISTORY_through-1282.md) [M](METRICS_HISTORY_through-1282.md) [N](RELEASE_NOTES_HISTORY_through-1282.md) [Manifest](audits/docs-archive-through-1282.json).
-- 1288: [G](README_HISTORY_through-1288.md) [H](NEXT_SESSION_HISTORY_through-1288.md) [B](BACKLOG_HISTORY_through-1288.md) [M](METRICS_HISTORY_through-1288.md) [N](RELEASE_NOTES_HISTORY_through-1288.md) [Manifest](audits/docs-archive-through-1288.json).
-- 1294: [G](README_HISTORY_through-1294.md) [H](NEXT_SESSION_HISTORY_through-1294.md) [B](BACKLOG_HISTORY_through-1294.md) [M](METRICS_HISTORY_through-1294.md) [N](RELEASE_NOTES_HISTORY_through-1294.md) [Manifest](audits/docs-archive-through-1294.json).
-- 1303: [G](README_HISTORY_through-1303.md) [H](NEXT_SESSION_HISTORY_through-1303.md) [B](BACKLOG_HISTORY_through-1303.md) [M](METRICS_HISTORY_through-1303.md) [N](RELEASE_NOTES_HISTORY_through-1303.md) [Manifest](audits/docs-archive-through-1303.json).
-- 1308: [G](README_HISTORY_through-1308.md) [H](NEXT_SESSION_HISTORY_through-1308.md) [B](BACKLOG_HISTORY_through-1308.md) [M](METRICS_HISTORY_through-1308.md) [N](RELEASE_NOTES_HISTORY_through-1308.md) [Manifest](audits/docs-archive-through-1308.json).
-- 1314: [G](README_HISTORY_through-1314.md) [H](NEXT_SESSION_HISTORY_through-1314.md) [B](BACKLOG_HISTORY_through-1314.md) [M](METRICS_HISTORY_through-1314.md) [N](RELEASE_NOTES_HISTORY_through-1314.md) [Manifest](audits/docs-archive-through-1314.json).
-- 1325: [G](README_HISTORY_through-1325.md) [H](NEXT_SESSION_HISTORY_through-1325.md) [B](BACKLOG_HISTORY_through-1325.md) [M](METRICS_HISTORY_through-1325.md) [N](RELEASE_NOTES_HISTORY_through-1325.md) [Manifest](audits/docs-archive-through-1325.json).
-- 1343: [G](README_HISTORY_through-1343.md) [H](NEXT_SESSION_HISTORY_through-1343.md) [B](BACKLOG_HISTORY_through-1343.md) [M](METRICS_HISTORY_through-1343.md) [N](RELEASE_NOTES_HISTORY_through-1343.md) [Manifest](audits/docs-archive-through-1343.json).
-- 1350: [G](README_HISTORY_through-1350.md) [H](NEXT_SESSION_HISTORY_through-1350.md) [B](BACKLOG_HISTORY_through-1350.md) [M](METRICS_HISTORY_through-1350.md) [N](RELEASE_NOTES_HISTORY_through-1350.md) [Manifest](audits/docs-archive-through-1350.json).
-- 1357: [G](README_HISTORY_through-1357.md) [H](NEXT_SESSION_HISTORY_through-1357.md) [B](BACKLOG_HISTORY_through-1357.md) [M](METRICS_HISTORY_through-1357.md) [N](RELEASE_NOTES_HISTORY_through-1357.md) [Manifest](audits/docs-archive-through-1357.json).
-- 1367: [G](README_HISTORY_through-1367.md) [H](NEXT_SESSION_HISTORY_through-1367.md) [B](BACKLOG_HISTORY_through-1367.md) [M](METRICS_HISTORY_through-1367.md) [N](RELEASE_NOTES_HISTORY_through-1367.md) [Manifest](audits/docs-archive-through-1367.json).
-- 1372: [G](README_HISTORY_through-1372.md) [H](NEXT_SESSION_HISTORY_through-1372.md) [B](BACKLOG_HISTORY_through-1372.md) [M](METRICS_HISTORY_through-1372.md) [N](RELEASE_NOTES_HISTORY_through-1372.md) [Manifest](audits/docs-archive-through-1372.json).
-- 1382: [G](README_HISTORY_through-1382.md) [H](NEXT_SESSION_HISTORY_through-1382.md) [B](BACKLOG_HISTORY_through-1382.md) [M](METRICS_HISTORY_through-1382.md) [N](RELEASE_NOTES_HISTORY_through-1382.md) [Manifest](audits/docs-archive-through-1382.json).
+- 1260: [G](README_HISTORY_through-1260.md) [H](NEXT_SESSION_HISTORY_through-1260.md) [B](BACKLOG_HISTORY_through-1260.md) [M](METRICS_HISTORY_through-1260.md) [N](RELEASE_NOTES_HISTORY_through-1260.md) [X](audits/docs-archive-through-1260.json).
+- 1267: [G](README_HISTORY_through-1267.md) [H](NEXT_SESSION_HISTORY_through-1267.md) [B](BACKLOG_HISTORY_through-1267.md) [M](METRICS_HISTORY_through-1267.md) [N](RELEASE_NOTES_HISTORY_through-1267.md) [X](audits/docs-archive-through-1267.json).
+- 1273: [G](README_HISTORY_through-1273.md) [H](NEXT_SESSION_HISTORY_through-1273.md) [B](BACKLOG_HISTORY_through-1273.md) [M](METRICS_HISTORY_through-1273.md) [N](RELEASE_NOTES_HISTORY_through-1273.md) [X](audits/docs-archive-through-1273.json).
+- 1282: [G](README_HISTORY_through-1282.md) [H](NEXT_SESSION_HISTORY_through-1282.md) [B](BACKLOG_HISTORY_through-1282.md) [M](METRICS_HISTORY_through-1282.md) [N](RELEASE_NOTES_HISTORY_through-1282.md) [X](audits/docs-archive-through-1282.json).
+- 1288: [G](README_HISTORY_through-1288.md) [H](NEXT_SESSION_HISTORY_through-1288.md) [B](BACKLOG_HISTORY_through-1288.md) [M](METRICS_HISTORY_through-1288.md) [N](RELEASE_NOTES_HISTORY_through-1288.md) [X](audits/docs-archive-through-1288.json).
+- 1294: [G](README_HISTORY_through-1294.md) [H](NEXT_SESSION_HISTORY_through-1294.md) [B](BACKLOG_HISTORY_through-1294.md) [M](METRICS_HISTORY_through-1294.md) [N](RELEASE_NOTES_HISTORY_through-1294.md) [X](audits/docs-archive-through-1294.json).
+- 1303: [G](README_HISTORY_through-1303.md) [H](NEXT_SESSION_HISTORY_through-1303.md) [B](BACKLOG_HISTORY_through-1303.md) [M](METRICS_HISTORY_through-1303.md) [N](RELEASE_NOTES_HISTORY_through-1303.md) [X](audits/docs-archive-through-1303.json).
+- 1308: [G](README_HISTORY_through-1308.md) [H](NEXT_SESSION_HISTORY_through-1308.md) [B](BACKLOG_HISTORY_through-1308.md) [M](METRICS_HISTORY_through-1308.md) [N](RELEASE_NOTES_HISTORY_through-1308.md) [X](audits/docs-archive-through-1308.json).
+- 1314: [G](README_HISTORY_through-1314.md) [H](NEXT_SESSION_HISTORY_through-1314.md) [B](BACKLOG_HISTORY_through-1314.md) [M](METRICS_HISTORY_through-1314.md) [N](RELEASE_NOTES_HISTORY_through-1314.md) [X](audits/docs-archive-through-1314.json).
+- 1325: [G](README_HISTORY_through-1325.md) [H](NEXT_SESSION_HISTORY_through-1325.md) [B](BACKLOG_HISTORY_through-1325.md) [M](METRICS_HISTORY_through-1325.md) [N](RELEASE_NOTES_HISTORY_through-1325.md) [X](audits/docs-archive-through-1325.json).
+- 1343: [G](README_HISTORY_through-1343.md) [H](NEXT_SESSION_HISTORY_through-1343.md) [B](BACKLOG_HISTORY_through-1343.md) [M](METRICS_HISTORY_through-1343.md) [N](RELEASE_NOTES_HISTORY_through-1343.md) [X](audits/docs-archive-through-1343.json).
+- 1350: [G](README_HISTORY_through-1350.md) [H](NEXT_SESSION_HISTORY_through-1350.md) [B](BACKLOG_HISTORY_through-1350.md) [M](METRICS_HISTORY_through-1350.md) [N](RELEASE_NOTES_HISTORY_through-1350.md) [X](audits/docs-archive-through-1350.json).
+- 1357: [G](README_HISTORY_through-1357.md) [H](NEXT_SESSION_HISTORY_through-1357.md) [B](BACKLOG_HISTORY_through-1357.md) [M](METRICS_HISTORY_through-1357.md) [N](RELEASE_NOTES_HISTORY_through-1357.md) [X](audits/docs-archive-through-1357.json).
+- 1367: [G](README_HISTORY_through-1367.md) [H](NEXT_SESSION_HISTORY_through-1367.md) [B](BACKLOG_HISTORY_through-1367.md) [M](METRICS_HISTORY_through-1367.md) [N](RELEASE_NOTES_HISTORY_through-1367.md) [X](audits/docs-archive-through-1367.json).
+- 1372: [G](README_HISTORY_through-1372.md) [H](NEXT_SESSION_HISTORY_through-1372.md) [B](BACKLOG_HISTORY_through-1372.md) [M](METRICS_HISTORY_through-1372.md) [N](RELEASE_NOTES_HISTORY_through-1372.md) [X](audits/docs-archive-through-1372.json).
+- 1382: [G](README_HISTORY_through-1382.md) [H](NEXT_SESSION_HISTORY_through-1382.md) [B](BACKLOG_HISTORY_through-1382.md) [M](METRICS_HISTORY_through-1382.md) [N](RELEASE_NOTES_HISTORY_through-1382.md) [X](audits/docs-archive-through-1382.json).
 
-- 1389: [G](README_HISTORY_through-1389.md) [H](NEXT_SESSION_HISTORY_through-1389.md) [B](BACKLOG_HISTORY_through-1389.md) [M](METRICS_HISTORY_through-1389.md) [N](RELEASE_NOTES_HISTORY_through-1389.md) [Manifest](audits/docs-archive-through-1389.json).
+- 1389: [G](README_HISTORY_through-1389.md) [H](NEXT_SESSION_HISTORY_through-1389.md) [B](BACKLOG_HISTORY_through-1389.md) [M](METRICS_HISTORY_through-1389.md) [N](RELEASE_NOTES_HISTORY_through-1389.md) [X](audits/docs-archive-through-1389.json).
+
+- 1399: [G](README_HISTORY_through-1399.md) [H](NEXT_SESSION_HISTORY_through-1399.md) [B](BACKLOG_HISTORY_through-1399.md) [M](METRICS_HISTORY_through-1399.md) [N](RELEASE_NOTES_HISTORY_through-1399.md) [X](audits/docs-archive-through-1399.json).

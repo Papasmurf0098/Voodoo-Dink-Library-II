@@ -8,7 +8,7 @@ test('fixed public narrow QA scenario exercises both-dish price comparison witho
  const url=new URL(route,'https://example.com/library/tests/browser/layout.html');
  assert.deepEqual([...url.searchParams.keys()].sort(),['dish','q']);
  assert.equal(url.searchParams.get('dish'),'burger');assert.equal(url.searchParams.get('q'),'Which soft drinks are cheapest?');
- const html=readFileSync(new URL('browser/layout.html',import.meta.url),'utf8');assert.match(html,/value="regular-extrema-table"/);assert.match(html,/layout-probe\.mjs\?v=61/);
+ const html=readFileSync(new URL('browser/layout.html',import.meta.url),'utf8');assert.match(html,/value="regular-extrema-table"/);assert.match(html,/layout-probe\.mjs\?v=63/);
  const u=await mount(url.search);
  try{
   const price=u.$('#drinkRegularPriceComparison');assert.match(price.textContent,/Lowest \$4\.60/);
@@ -27,6 +27,6 @@ test('existing guide distinguishes shared table price comparison from first-dish
   assert.match(prices.textContent,/two dishes.*both reviewed dishes.*library cards.*first dish/is);
   assert.match(prices.textContent,/no budget is set/i);
   assert.equal(h.querySelectorAll('[data-action="search-question-subtopic"]').length,8);
-  assert.equal(h.querySelectorAll('[data-action="search-question-example"]').length,65);
+  assert.equal(h.querySelectorAll('[data-action="search-question-example"]').length,67);
  }finally{u.close();}
 });
