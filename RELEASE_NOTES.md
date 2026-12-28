@@ -110,3 +110,4 @@ Candidate 1255–1260: focus recovery, stable redraws, generic pairing language,
 - 1294: 2577/zone,544 paths. Reciprocal collection budget and practice recovery. [PR317](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/317) · [1294](RELEASE_NOTES_HISTORY_through-1294.md).
 - 1303: 2597/zone,550 paths. Spoken cost and exact section/ingredient budgets, practice context. [PR318](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/318) · [1303](RELEASE_NOTES_HISTORY_through-1303.md).
 - 1308: 2610/zone,556 paths; combined section/ingredient/budget table questions and nested return. [PR319](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/319) · [1308](RELEASE_NOTES_HISTORY_through-1308.md).
+- 1314: 2623/zone,562 paths; accessible budget recovery and exact private Saved group guard. [PR320](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/320) · [1314](RELEASE_NOTES_HISTORY_through-1314.md).
