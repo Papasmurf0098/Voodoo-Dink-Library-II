@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {mount,until,root} from './app-fixture.mjs';
 const q='Compare prices of Raw Oysters at lunch and Raw Oysters at dinner',route='?family=Wine&dish=raw-oysters&q='+encodeURIComponent(q);
-const button='#dishPriceStudyStart',host='#dishNamedPracticeActions',answer='#studyAnswer',key='voodoo:study-session:v1',slot='dish-price:named-meal-pair';
+const button='#dishPriceStudyStart',host='#dishNamedPracticeActions',answer='#studyAnswer',key='voodoo:study-session:v1',slot='dish-price:named-meal-pair:meal:raw-oysters:Dinner|meal:raw-oysters:Lunch',mixedSlot='dish-price:named-meal-pair:meal:avocado-toast:Brunch|meal:filet:Dinner';
 const rounds=u=>JSON.parse(u.win.sessionStorage.getItem(key)||'{"rounds":{}}').rounds;
 const edit=(u,sel,value,event='change')=>{const el=u.$(sel);if(typeof value==='boolean')el.checked=value;else el.value=value;el.dispatchEvent(new u.win.Event(event,{bubbles:true}));};
 async function open(u){await until(()=>!u.$('#foodProgramQueryJump').hidden);u.click('#foodProgramQueryJump');}
@@ -17,9 +17,9 @@ test('mixed meal pair pause/reload and ordinary Lunch round stay separate; optio
  try{await open(u);u.click(button);first=u.$('#studyQuestion').textContent;assert.match(first,/Filet · Dinner|Avocado Toast · Brunch/);u.click('[data-action="study-reveal"]');sourceAnswer=u.$(answer).textContent;
   assert.match(sourceAnswer,first.includes('Filet')?/\$49\.99.*8 oz/is:/\$20.*Optional 2 bacon pieces \+\$3.*not included in base/is);u.click('[data-action="study-exit"]');
   edit(u,'#dishServiceSelect','Lunch');edit(u,'#dishLookupInput','Raw Oysters','input');assert.notEqual(u.$(button).parentElement,u.$(host));assert.match(u.$(button).textContent,/Study published dish prices \(1\)/);u.click(button);u.click('[data-action="study-reveal"]');u.click('[data-action="study-exit"]');
-  assert.ok(rounds(u)[slot]);assert.ok(rounds(u)['dish-price:Lunch']);await open(u);assert.match(u.$(button).textContent,/Resume named meal prices/);saved={initialHistory:structuredClone(u.win.history.state),sessionStorage:{[key]:u.win.sessionStorage.getItem(key)}};assert.doesNotMatch(saved.sessionStorage[key],/\$49\.99|\$20|poached eggs|\$15\.99/);
+  assert.ok(rounds(u)[mixedSlot]);assert.ok(rounds(u)['dish-price:Lunch']);await open(u);assert.match(u.$(button).textContent,/Resume named meal prices/);saved={initialHistory:structuredClone(u.win.history.state),sessionStorage:{[key]:u.win.sessionStorage.getItem(key)}};assert.doesNotMatch(saved.sessionStorage[key],/\$49\.99|\$20|poached eggs|\$15\.99/);
  }finally{u.close();}
- u=await mount(path,saved);try{await until(()=>!u.$(host).hidden);assert.match(u.$(button).textContent,/Resume named meal prices/);u.click(button);assert.equal(u.$('#studyQuestion').textContent,first);assert.equal(u.$(answer).textContent,sourceAnswer);u.click('[data-action="study-end"]');assert.ok(rounds(u)['dish-price:Lunch']);assert.equal(rounds(u)[slot],undefined);}finally{u.close();}
+ u=await mount(path,saved);try{await until(()=>!u.$(host).hidden);assert.match(u.$(button).textContent,/Resume named meal prices/);u.click(button);assert.equal(u.$('#studyQuestion').textContent,first);assert.equal(u.$(answer).textContent,sourceAnswer);u.click('[data-action="study-end"]');assert.ok(rounds(u)['dish-price:Lunch']);assert.equal(rounds(u)[mixedSlot],undefined);}finally{u.close();}
 });
 test('missing or held meal price does not offer a partial pair, and source change invalidates prior exact pair only',async()=>{
  for(const question of ['Compare prices of Filet at brunch and Filet at dinner','Compare prices of Cajun Ribeye at dinner and Avocado Toast at brunch']){

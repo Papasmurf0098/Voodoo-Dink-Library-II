@@ -8,7 +8,7 @@ test('fixed public narrow QA scenario exercises both-dish price comparison witho
  const url=new URL(route,'https://example.com/library/tests/browser/layout.html');
  assert.deepEqual([...url.searchParams.keys()].sort(),['dish','q']);
  assert.equal(url.searchParams.get('dish'),'burger');assert.equal(url.searchParams.get('q'),'Which soft drinks are cheapest?');
- const html=readFileSync(new URL('browser/layout.html',import.meta.url),'utf8');assert.match(html,/value="regular-extrema-table"/);assert.match(html,/layout-probe\.mjs\?v=74/);
+ const html=readFileSync(new URL('browser/layout.html',import.meta.url),'utf8');assert.match(html,/value="regular-extrema-table"/);assert.match(html,/layout-probe\.mjs\?v=75/);
  const u=await mount(url.search);
  try{
   const price=u.$('#drinkRegularPriceComparison');assert.match(price.textContent,/Lowest \$4\.60/);
