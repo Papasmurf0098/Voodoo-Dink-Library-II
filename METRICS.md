@@ -10,7 +10,7 @@
 | Training | 25 sheets,237 exact lines. |
 | Supplemental samples | 301; exact archive. |
 | Device | iPhone/VoiceOver/offline unverified. |
-| Live1494 baseline | Chrome320×568/200%,root32: price grid2444px,cols203, cards1019/1416,scope843; doc305/320,0 short targets. Guide chips menu5420/pairing5195px below headings. Remeasure1496/1499/1500. |
+| Live1494 baseline | Chrome320×568/200%,root32: price grid2444px,cols203, cards1019/1416,scope843; doc305/320,0 short targets. Guide offsets menu5420/pairing5195px. Remeasure1496/1499/1500. |
 
 [1018](METRICS_HISTORY_through-1018.md) [992](METRICS_HISTORY_through-992.md) [976](METRICS_HISTORY_through-976.md)
 
