@@ -3,13 +3,13 @@
 [Live](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · [Archive index](README.md)
 
 - [PR344](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/344) · [1513](RELEASE_NOTES_HISTORY_through-1513.md):3114/zone,701 paths; direct recall, paused pairs.
-- PR343 · [1507](RELEASE_NOTES_HISTORY_through-1507.md).
-- PR342 · [1501](RELEASE_NOTES_HISTORY_through-1501.md).
-- PR341 · [1494](RELEASE_NOTES_HISTORY_through-1494.md).
-- PR340 · [1487](RELEASE_NOTES_HISTORY_through-1487.md).
-- PR339 · [1468](RELEASE_NOTES_HISTORY_through-1468.md).
+- [1507](RELEASE_NOTES_HISTORY_through-1507.md).
+- [1501](RELEASE_NOTES_HISTORY_through-1501.md).
+- [1494](RELEASE_NOTES_HISTORY_through-1494.md).
+- [1487](RELEASE_NOTES_HISTORY_through-1487.md).
+- [1468](RELEASE_NOTES_HISTORY_through-1468.md).
 - PR338:1462.
-- PR337 · [1453](RELEASE_NOTES_HISTORY_through-1453.md).
+- [1453](RELEASE_NOTES_HISTORY_through-1453.md).
 - [1444](RELEASE_NOTES_HISTORY_through-1444.md)
 - [1437](RELEASE_NOTES_HISTORY_through-1437.md)
 - [1432](RELEASE_NOTES_HISTORY_through-1432.md)
