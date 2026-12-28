@@ -1335,6 +1335,14 @@ body { background-color: var(--obsidian); }
 .serving-comparison-card p { margin-block: clamp(4px, 1.5vw, 6px); }
 .serving-comparison-sources { display: flex; flex-wrap: wrap; gap: .375rem .75rem; min-width: 0; }
 .serving-comparison-scope { color: var(--muted); margin: clamp(6px, 1.5vw, 10px) 0 0; }
+/* The live 320px/200% reader had 14px finder and 8px lookup gutters.
+   Recover 18px across those nested gutters only while a two-source card is visible.
+   Keep the inner card, font sizes, outline clearance and hit targets unchanged. */
+@media (max-width: 400px) {
+  .pairing-finder.has-scoped-comparison { padding-inline: 8px; }
+  #dishNamedPriceReference.serving-comparison-reference:not([hidden]) { margin-inline: -3px; }
+}
+
 
 
 .dish-ordering-shortcuts { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-block: 4px; }
@@ -1383,3 +1391,8 @@ body { background-color: var(--obsidian); }
 .search-question-subtopic { margin-block: .875rem; min-width: 0; max-width: 100%; }
 .search-question-subtopic h4 { font-size: .875rem; color: var(--green); margin: 0 0 6px; overflow-wrap: anywhere; scroll-margin-top: 16px; }
 .search-question-subtopic-nav { border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+
+.named-meal-practice-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 6px; min-width: 0; }
+.named-meal-practice-actions button { min-height: 44px; max-width: 100%; overflow-wrap: anywhere; }
+
+.search-question-explanation { min-width: 0; margin-top: 8px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; }

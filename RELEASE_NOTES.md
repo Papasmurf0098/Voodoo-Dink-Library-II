@@ -1,11 +1,12 @@
-# Voodoo Drink Library II · verified release notes
+# Verified releases
 
-[Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · [Provenance and exact archive index](README.md)
+[Live](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · [Archive index](README.md)
 
-- [PR340](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/340) · [1487](RELEASE_NOTES_HISTORY_through-1487.md): servings, label checklist;3047/zone,677 paths.
-- [PR339](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/339) · [1468](RELEASE_NOTES_HISTORY_through-1468.md): special portions, alternate strength;3005/zone,671 paths.
-- [PR338](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/338): 1462 portions/practice;2990/zone,671 paths.
-- [PR337](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/337) · [1453](RELEASE_NOTES_HISTORY_through-1453.md): stage recovery;2969/zone,664 paths.
+- [PR341](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/341) · [1494](RELEASE_NOTES_HISTORY_through-1494.md): meal references;3063/zone,683 paths.
+- [PR340](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/340) · [1487](RELEASE_NOTES_HISTORY_through-1487.md): portions/labels;3047/zone.
+- [PR339](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/339) · [1468](RELEASE_NOTES_HISTORY_through-1468.md): special portions/strength;3005/zone.
+- [PR338](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/338):1462 portions/practice.
+- [PR337](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/337) · [1453](RELEASE_NOTES_HISTORY_through-1453.md):stage recovery.
 - [1444](RELEASE_NOTES_HISTORY_through-1444.md)
 - [1437](RELEASE_NOTES_HISTORY_through-1437.md)
 - [1432](RELEASE_NOTES_HISTORY_through-1432.md)
