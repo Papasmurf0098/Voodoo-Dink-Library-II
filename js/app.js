@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1230;
+const APP_REVISION = 1231;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -9383,6 +9383,13 @@ function profileRegularPriceShortcutMarkup(entry){
   const rates=ordinaryProfilePriceRates(entry);
   if(!rates.length)return '';
   const target=entry.family==='Cocktail'?'profileMenuSections':'profileRegularMenuPrice';
+  // The Brunch comparison must retain a distinct published special, without
+  // turning it into a regular rate or extending an explicit budget lookup.
+  const brunch=state.menuSection==='brunch'?getPublishedBrunchCocktailPrices(entry):[];
+  if(brunch.length>1){
+    const label='Recorded Brunch prices: '+brunch.map(price=>escapeHtml(price.rate)+' · '+escapeHtml(price.heading)).join('; ')+' · confirm current price, unit and service ↓';
+    return `<button type="button" id="profilePriceShortcut" class="text-button direct-answer profile-price-lookup" data-profile-section="${target}" aria-controls="${target}">${label}</button>`;
+  }
   const rate=rates.length===1?rates[0]:null,scope=rate?comparableRegularRate(rate):null;
   const markup=scope?escapeHtml(rate.heading==='Whiskey flights'?'Recorded flight total':'Recorded regular menu price')+' · <strong>'+escapeHtml(rate.rate)+'</strong>'+escapeHtml((scope.unit?'':' (unit not stated)')+' · '+(rate.section==='brunch'?'Brunch · ':'')+rate.heading+(rate.window?' · '+rate.window:'')+(state.menuSection?' · selected menu section':'')+' · confirm current price/unit/service ↓'):escapeHtml(rates.length+' recorded regular menu placement'+(rates.length===1?'':'s')+(state.menuSection?' in selected menu section':'')+' · read separate price reference'+(rates.length===1?'':'s')+' ↓');
   return `<button type="button" id="profilePriceShortcut" class="text-button direct-answer profile-price-lookup" data-profile-section="${target}" aria-controls="${target}">${markup}</button>`;
