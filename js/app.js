@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1377;
+const APP_REVISION = 1378;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -6986,11 +6986,20 @@ function renderDensityControl() {
   });
 }
 
+// A reader opened from an exact compound result should show the requested
+// primary stage, but never imply that a directly linked or unrelated drink
+// matches the question. Recheck the complete current filter and group.
+function matchingCompoundTastingStage(entry){
+  const query=activeExactStrengthQuery();
+  if(!entry||!query?.valid||!query.stage||state.pendingDish)return '';
+  const group=state.scope==='favorites'?activeSavedGroup():null;
+  return filterCatalog([entry],state,{members:group?new Set(group.ids):null}).length?query.stage:'';
+}
 function openProfile(id, trigger = document.activeElement, {studyTrainingSource=null,studyIngredientSource=null,selectionJump=false,drinkQuestion='',drinkQuestionUnit='',drinkCompareId='',drinkPairingDishId=''} = {}) {
   if (closingProfile || profileBackPending || state.selectedId === id || !state.entries.some((entry) => entry.id === id)) return;
   const fromSelection=selectionJump||trigger?.matches?.('.card-open,.table-pairing-open,.dish-example-open,.regular-price-member-open');
   const ingredientJump=drinkQuestion==='recorded'||!state.selectedId&&state.ingredientsOnly&&fromSelection;
-  const tastingJump=drinkQuestion==='tasting'||!state.selectedId&&state.tastingOnly&&fromSelection;
+  const tastingJump=drinkQuestion==='tasting'||!state.selectedId&&fromSelection&&(state.tastingOnly||Boolean(!studyRound&&matchingCompoundTastingStage(state.entries.find(entry=>entry.id===id))));
   const trainingJump=drinkQuestion==='training'||trigger?.dataset?.referenceSource==='reverse'&&trigger.dataset.trainingOnly==='true';
   const reverseTraining=trainingJump?(ingredientReferences.trainingForward.get(id)||[]).find(ref=>ref.productId===state.selectedId):null;
   const reverseCatalog=trigger?.dataset?.referenceSource==='reverse'&&!trainingJump?(ingredientReferences.forward.get(id)||[]).find(ref=>ref.productId===state.selectedId):null;
@@ -9265,7 +9274,8 @@ function tastingMarkup(entry) {
   const label=stage=>context?.kind==='context'?'Recorded '+stage.toLowerCase()+' context':stage;
   const namedStudyStage=returnOrigin?.kind==='study'&&studyRound?.mode==='tasting'&&studyRound.revealed&&
     studyRound.cards[studyRound.index]?.id===entry.id?namedPrimaryStudyPair()?.stage:'';
-  const selectedStage=state.tastingOnly&&!additionalTastingSelected()?state.tastingStage:namedStudyStage;
+  const compoundStage=!studyRound?matchingCompoundTastingStage(entry):'';
+  const selectedStage=state.tastingOnly&&!additionalTastingSelected()?state.tastingStage:namedStudyStage||compoundStage;
   const stage=['Palate','Aroma','Body','Finish'].includes(selectedStage)&&tastingMatchLines(entry,'',selectedStage).length?selectedStage:'';
   const noteRows={Palate:flavor.length?noteGroup(label('Palate'),flavor,'Palate'):'',Aroma:aroma.length?noteGroup(label('Aroma'),aroma,'Aroma'):''};
   const proseRows={
@@ -9281,6 +9291,7 @@ function tastingMarkup(entry) {
       <div class="section-heading"><span>01</span><h2 id="profileTastingTitle">Tasting profile</h2></div>
       ${tastingEvidenceScopeMarkup(context)}
       ${stage?`<p class="service-scope tasting-stage-order">${escapeHtml(stage)} first; all recorded stages remain below.</p>`:''}
+      ${compoundStage&&stage===compoundStage?'<p class="service-scope compound-tasting-evidence">Your search matches a primary tasting note and a separate numeric reference, not necessarily the same reviewed sample or venue bottle.</p>':''}
       ${['Body','Finish'].includes(stage)?prose+notes:notes+prose}
       ${palateExplorationMarkup(entry)}
       ${independentTastingMarkup(entry)}
