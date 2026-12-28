@@ -1279,9 +1279,18 @@ const REGULAR_DISH_SERVINGS=new Map([
   ['cajun-tomahawk','38 oz'],
   ['fried-chicken','4 pieces'],
 ]);
+// The Brunch menu separately states these four base portions. Optional
+// additions (e.g. avocado toast bacon), unspecified Benedict egg counts and
+// ordinary Lunch/Dinner portions must not become Brunch base quantities.
+const REGULAR_BRUNCH_SERVINGS=new Map([
+  ['bayou-breakfast-slam','2 eggs'],
+  ['avocado-toast','2 poached eggs'],
+  ['steak-eggs','6 oz blackened sirloin · 2 eggs'],
+  ['eggs-sardou','3 baked eggs'],
+]);
 export function getPublishedRegularDishServing(dish,service){
-  if(dish?.status!=='listed'||!['Lunch','Dinner'].includes(service)||!dishServiceMatches(dish,service)||!compatibleMenuPriceEvidence(dish,'2026-12-28'))return null;
-  const text=REGULAR_DISH_SERVINGS.get(dish.id);
+  if(dish?.status!=='listed'||!['Lunch','Dinner','Brunch'].includes(service)||!dishServiceMatches(dish,service)||!compatibleMenuPriceEvidence(dish,'2026-12-28'))return null;
+  const text=(service==='Brunch'?REGULAR_BRUNCH_SERVINGS:REGULAR_DISH_SERVINGS).get(dish.id);
   return text?{text,checkedAt:'2026-12-28',sourceUrl:'https://voodoobayou.com/menu/'}:null;
 }
 
