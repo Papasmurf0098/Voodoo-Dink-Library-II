@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1419;
+const APP_REVISION = 1426;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -844,11 +844,11 @@ function renderShell() {
           <button type="button" id="menuSectionQueryJump" class="text-button dish-kids-jump" data-action="open-exact-menu-section" hidden disabled></button>
           <button type="button" id="menuSectionQueryReturn" class="text-button dish-kids-jump" data-action="return-menu-section-query" hidden disabled></button>
           <button type="button" id="sectionProgramReferenceOpen" class="text-button dish-kids-jump" data-action="open-section-program-reference" hidden disabled></button>
-          <button type="button" id="tastingQuestionJump" class="text-button dish-kids-jump" data-action="open-tasting-question" hidden disabled></button>
           <div id="tastingWordAlternatives" class="search-scope-notice" hidden><span id="tastingWordAlternativeHint">Separate matches, not both. Choose one exact word group in this source.</span><button type="button" class="text-button dish-kids-jump" data-action="open-word-alternative" data-kind="tasting" data-index="0" aria-describedby="tastingWordAlternativeHint" hidden disabled></button><button type="button" class="text-button dish-kids-jump" data-action="open-word-alternative" data-kind="tasting" data-index="1" aria-describedby="tastingWordAlternativeHint" hidden disabled></button></div>
+          <button type="button" id="tastingQuestionJump" class="text-button dish-kids-jump" data-action="open-tasting-question" hidden disabled></button>
           <button type="button" id="tastingQuestionReturn" class="text-button dish-kids-jump" data-action="return-tasting-question" hidden disabled>Restore previous tasting question ↑</button>
-          <button type="button" id="ingredientQuestionJump" class="text-button dish-kids-jump" data-action="open-ingredient-question" hidden disabled></button>
           <div id="ingredientWordAlternatives" class="search-scope-notice" hidden><span id="ingredientWordAlternativeHint">Separate matches, not both. Choose one exact word group in this source.</span><button type="button" class="text-button dish-kids-jump" data-action="open-word-alternative" data-kind="ingredient" data-index="0" aria-describedby="ingredientWordAlternativeHint" hidden disabled></button><button type="button" class="text-button dish-kids-jump" data-action="open-word-alternative" data-kind="ingredient" data-index="1" aria-describedby="ingredientWordAlternativeHint" hidden disabled></button></div>
+          <button type="button" id="ingredientQuestionJump" class="text-button dish-kids-jump" data-action="open-ingredient-question" hidden disabled></button>
           <button type="button" id="ingredientQuestionReturn" class="text-button dish-kids-jump" data-action="return-ingredient-question" hidden disabled>Restore previous ingredient question ↑</button>
           <button type="button" id="drinkQuestionJump" class="text-button dish-kids-jump" data-action="open-drink-question" hidden disabled></button>
           <p id="drinkQuestionFilterNotice" class="search-scope-notice" role="status" hidden></p>
@@ -3304,7 +3304,9 @@ function renderLibrary() {
 
   const tastingSearchNote=document.querySelector('#tastingSearchNote');
   tastingSearchNote.hidden=!state.tastingOnly;
-  const tastingScopeCopy=(state.tastingOnly&&availableTastingQuestionReturn()?.alternative?'One word group only, not both. ':'')+(state.tastingOnly&&isQuotedWordQuery(state.query)&&!results.length?'No recorded match in this selection is not evidence of absence. ':'')+(additionalTastingSelected()?(isQuotedWordQuery(state.query)?'Exact words in separate review notes (quoted search). Remove quotes for word-start and body-range matching. Not verified venue taste or ingredients.':'Separate review word matches. Body, bodied and weight are equivalent when explicitly stated; size phrases match recorded body ranges, not finish length. Not verified venue taste or ingredients.'):(isQuotedWordQuery(state.query)?'Exact words in primary recorded tasting stages (quoted search). Remove quotes for word-start search. Omits negative clauses and unresolved identities; not verified venue taste or ingredients.':'Word beginnings in primary tasting stages, or choose Additional references for separate review notes. Omits negative clauses and unresolved identities; not verified venue taste or ingredients.'));
+  const pairingAlternative=state.tastingOnly?availablePairingQuestionReturn():null;
+  const bothTableDishes=pairingAlternative?.alternative&&pairingAlternative.second&&tablePairing?.open&&tablePairing.primary===pairingAlternative.dish&&tablePairing.second===pairingAlternative.second;
+  const tastingScopeCopy=(state.tastingOnly&&(availableTastingQuestionReturn()?.alternative||pairingAlternative?.alternative)?'One word group only, not both. ':'')+(bothTableDishes?'Table results keep both dishes; the main catalog uses the first dish only. ':'')+(state.tastingOnly&&isQuotedWordQuery(state.query)&&!results.length?'No recorded match in this selection is not evidence of absence. ':'')+(additionalTastingSelected()?(isQuotedWordQuery(state.query)?'Exact words in separate review notes (quoted search). Remove quotes for word-start and body-range matching. Not verified venue taste or ingredients.':'Separate review word matches. Body, bodied and weight are equivalent when explicitly stated; size phrases match recorded body ranges, not finish length. Not verified venue taste or ingredients.'):(isQuotedWordQuery(state.query)?'Exact words in primary recorded tasting stages (quoted search). Remove quotes for word-start search. Omits negative clauses and unresolved identities; not verified venue taste or ingredients.':'Word beginnings in primary tasting stages, or choose Additional references for separate review notes. Omits negative clauses and unresolved identities; not verified venue taste or ingredients.'));
   if(tastingSearchNote.textContent!==tastingScopeCopy)tastingSearchNote.textContent=tastingScopeCopy;
   document.querySelector('#tastingStageControl').hidden=!state.tastingOnly;
   const tastingSelect=document.querySelector('#tastingStageSelect');
@@ -3386,6 +3388,7 @@ function renderLibrary() {
   renderDensityControl();
   updateShortcutUI();
   updateFavoriteUI();
+  if(state.selectedId)refreshProfileReturnCaption(state.entries.find(entry=>entry.id===state.selectedId),results);
   const noResults = results.length === 0;
   document.querySelectorAll('[data-action="random"]').forEach((button) => { button.disabled = noResults; });
   if (focusKey && !focused.isConnected) {
@@ -3649,7 +3652,7 @@ function focusRecoveredDrinkQuestion(){
 // viewports or a later choice, the selected button takes priority; its
 // accessible description still gives the same visible scope.
 function focusAvailabilityNameChoice(button){
-  const group=button?.closest('#comparisonFirstNameChoices,#availabilityNameChoices,#menuPriceNameChoices');if(!group||group.hidden||button.disabled)return;
+  const group=button?.closest('#comparisonFirstNameChoices,#availabilityNameChoices,#menuPriceNameChoices,#pairingWordAlternatives,#tastingWordAlternatives,#ingredientWordAlternatives');if(!group||group.hidden||button.disabled)return;
   button.focus({preventScroll:true});
   const viewport=Math.min(window.innerHeight,window.visualViewport?.height||window.innerHeight),span=button.getBoundingClientRect().bottom-group.getBoundingClientRect().top;
   const target=span>0&&span<=viewport-24?group:button;
@@ -3660,8 +3663,10 @@ function focusSubmittedSearch(){
   const chart=document.querySelector('#dailyDrinkReference'),jump=document.querySelector('#menuSectionQueryJump'),food=document.querySelector('#foodProgramQueryJump'),day=document.querySelector('#venueDayQueryJump'),pair=document.querySelector('#pairingQuestionJump'),recipe=document.querySelector('#drinkQuestionJump'),recovery=document.querySelector('#drinkQuestionFilterRecovery'),multi=document.querySelector('#drinkQuestionMultiRecovery'),style=document.querySelector('#styleQuestionJump'),ingredient=document.querySelector('#ingredientQuestionJump'),tasting=document.querySelector('#tastingQuestionJump');
   if(renderedCardIds?.length===0){
     const availabilityChoice=document.querySelector('#comparisonFirstNameChoices:not([hidden]) button:not([disabled]),#availabilityNameChoices:not([hidden]) button:not([disabled]),#menuPriceNameChoices:not([hidden]) button:not([disabled])');
-    const target=!chart.hidden?document.querySelector('#dailyDrinkReferenceTitle'):!day.hidden&&!day.disabled?day:!jump.hidden&&!jump.disabled?jump:!recipe.hidden&&!recipe.disabled?recipe:!pair.hidden&&!pair.disabled?pair:!food.hidden&&!food.disabled?food:!recovery.hidden&&!recovery.disabled?recovery:!multi.hidden&&!multi.disabled?multi:!style.hidden&&!style.disabled?style:!ingredient.hidden&&!ingredient.disabled?ingredient:!tasting.hidden&&!tasting.disabled?tasting:availabilityChoice;
-    if(target){if(target===availabilityChoice)focusAvailabilityNameChoice(target);else{target.focus({preventScroll:true});target.scrollIntoView?.({block:'start',behavior:'instant'});}return;}
+    const firstWordChoice=kind=>document.querySelector('#'+kind+'WordAlternatives:not([hidden]) button:not([hidden]):not([disabled])');
+    const pairingChoice=firstWordChoice('pairing'),ingredientChoice=firstWordChoice('ingredient'),tastingChoice=firstWordChoice('tasting');
+    const target=!chart.hidden?document.querySelector('#dailyDrinkReferenceTitle'):!day.hidden&&!day.disabled?day:!jump.hidden&&!jump.disabled?jump:!recipe.hidden&&!recipe.disabled?recipe:!pair.hidden&&!pair.disabled?(pairingChoice||pair):!food.hidden&&!food.disabled?food:!recovery.hidden&&!recovery.disabled?recovery:!multi.hidden&&!multi.disabled?multi:!style.hidden&&!style.disabled?style:!ingredient.hidden&&!ingredient.disabled?(ingredientChoice||ingredient):!tasting.hidden&&!tasting.disabled?(tastingChoice||tasting):availabilityChoice;
+    if(target){if(target===availabilityChoice||target===pairingChoice||target===ingredientChoice||target===tastingChoice)focusAvailabilityNameChoice(target);else{target.focus({preventScroll:true});target.scrollIntoView?.({block:'start',behavior:'instant'});}return;}
   }
   focusSearchResults();
 }
@@ -5333,8 +5338,7 @@ function closeStudy({restoreFocus=false,discard=false}={}) {
       ? paused?'Practice paused in this page, but reload recovery is unavailable.':'Practice ended here, but the browser could not clear its checkpoint. It may reappear after reload.'
       : '';
   }
-  const backLabel=elements.profilePanel.querySelector('.profile-back-label');
-  if(backLabel)backLabel.textContent='Library';
+  refreshProfileReturnCaption(state.entries.find(entry=>entry.id===state.selectedId));
   panel.hidden = true;
   panel.innerHTML = '';
   elements.catalogDeck.hidden = false;
@@ -7186,6 +7190,22 @@ function focusProfileSource(target,id,retry=false){
     if(canRetry())setTimeout(()=>{if(canRetry()){target.focus({preventScroll:true});resetProfileShellScroll();}},300);
   });
 }
+// The sticky toolbar names the actual reciprocal destination only when
+// the private origin and current selection still validate. A public or
+// nested profile link retains the ordinary Library return.
+function profileReturnCaption(entry,results=null){
+  if(studyRound)return {label:'Back to practice',aria:'Back to practice'};
+  if(history.length>1&&tableSeparateProfileContext(entry))return {label:'Separate options',aria:'Back to separate options'};
+  if(history.length>1&&returnOrigin?.kind==='table-pairing'&&tableProfileSecondary(entry)&&(results||getFiltered()).some(candidate=>candidate.id===entry.id))return {label:'Table results',aria:'Back to shared table results'};
+  return {label:'Library',aria:'Back to library'};
+}
+function refreshProfileReturnCaption(entry,results=null){
+  const button=elements.profilePanel.querySelector('.profile-back'),label=button?.querySelector('.profile-back-label');
+  if(!label)return;
+  const caption=profileReturnCaption(entry,results);
+  if(label.textContent!==caption.label)label.textContent=caption.label;
+  button.setAttribute('aria-label',caption.aria);
+}
 function renderProfile(id, { fromHistory = false, ingredientJump = false, tastingJump=false, trainingJump=false, reverseTraining=null, reverseCatalog=null, productNoteJump='', studyTrainingSource=null, studyIngredientSource=null, drinkQuestion='', drinkQuestionUnit='', drinkPairingDishId='', selectedPriceMemberOpen=false } = {}) {
   const entry = state.entries.find((item) => item.id === id);
   if (entry && history.state?.voodoo?.selectedId===id && !history.state.voodoo.profileKey) syncUrl();
@@ -7208,6 +7228,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
   const tasting = tastingMarkup(entry);
   const labelTerms = getWhiskeyLabelTerms(entry);
   const snapshot = history.state?.voodoo;
+  const returnCaption=profileReturnCaption(entry);
   const parentProfile = snapshot?.selectedId===id && snapshot.depth>0
     ? state.entries.find(item=>item.id===snapshot.parentProfileId && item.id!==id) : null;
 
@@ -7216,7 +7237,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
   app.append(elements.toast);
   elements.profilePanel.innerHTML = `
     <header class="profile-toolbar">
-      <button class="profile-back" data-action="close-profile">${icon('arrow-left')} <span class="profile-back-label">${studyRound?'Back to practice':'Library'}</span></button>
+      <button class="profile-back" data-action="close-profile" aria-label="${escapeAttribute(returnCaption.aria)}">${icon('arrow-left')} <span class="profile-back-label">${escapeHtml(returnCaption.label)}</span></button>
       <div class="profile-toolbar__actions">
         <button class="icon-button ${saved ? 'is-saved' : ''}" data-favorite-id="${escapeAttribute(entry.id)}" aria-pressed="${saved}" aria-label="Save ${escapeAttribute(entry.name)}" title="${saved ? 'Remove from saved' : 'Save profile'}">${icon('bookmark')}</button>
         <button class="icon-button" data-action="share-profile" aria-label="Share profile" title="Share profile">${icon('share')}</button>
@@ -9306,6 +9327,18 @@ function refreshReferenceExploreFoodContext(entry){
   if(!restored)setReferenceExploreDish(details,entry,'',available);
   clearReferenceExplorePending(details);
 }
+// Show exact positive recorded excerpts first without rewriting the full
+// source, equating distinct samples, or inferring a venue pairing.
+function profileExactMatchMarkup(entry,independent=false){
+  if(studyRound||!state.tastingOnly||!isQuotedWordQuery(state.query)||additionalTastingSelected()!==independent)return '';
+  const stage=state.tastingStage;
+  if(!stage)return '';
+  const context=tastingEvidenceContext(entry),rows=tastingMatchLines(entry,state.query,stage);
+  if(!rows.length||!independent&&context?.kind==='context')return '';
+  const label=independent?'Matching independent '+stage.replace(/^Additional /,'').toLowerCase()+' · separate sample':(context?.label?context.label+' · ':'')+'Matching primary '+stage.toLowerCase();
+  const visible=rows.slice(0,4);
+  return '<div class="card-training-match profile-exact-match"><strong>'+escapeHtml(label)+'</strong><ul>'+visible.map(({field,line})=>'<li><b>'+escapeHtml(field)+':</b> '+escapeHtml(line)+'</li>').join('')+'</ul>'+(rows.length>visible.length?'<small>'+String(rows.length-visible.length)+' more matching notes in the full record below.</small>':'')+'</div>';
+}
 function independentTastingMarkup(entry) {
   const question=matchingNamedTastingIntent(entry),questionStage=question?.independent?namedIndependentTastingStage('independent-tasting-'+question.independent):'';
   const reference=getIndependentTastingReference(entry);
@@ -9317,6 +9350,7 @@ function independentTastingMarkup(entry) {
   return `<aside class="tasting-reference-note" id="profileIndependentTasting" tabindex="-1" data-independent-tasting aria-label="Additional independent tasting reference">
     <h3>Additional independent tasting${stageLabel?' · '+escapeHtml(stageLabel)+' first':''}</h3>
     ${questionStage&&stage&&prioritized===reference?`<p class="service-scope">${escapeHtml(stage.slice('Additional '.length))} not separately recorded in this review.</p>`:''}
+    ${profileExactMatchMarkup(entry,true)}
     ${independentTastingBody(entry,prioritized)}
     <button type="button" class="text-button tasting-reference-return" data-profile-section="profileService" data-service-tasting-return aria-controls="profileService">Back to service brief ↑</button>
     ${referenceExploreMarkup(entry,stage)}
@@ -9418,6 +9452,7 @@ function tastingMarkup(entry) {
       <div class="section-heading"><span>01</span><h2 id="profileTastingTitle">Tasting profile</h2></div>
       ${tastingEvidenceScopeMarkup(context)}
       ${namedStage&&!context?.scope&&entry.research?.profileLevel?`<p class="service-scope named-tasting-reference">${escapeHtml(recipeQuestionScope(entry)||entry.research.profileLevel)} · not verified venue taste.</p>`:''}
+      ${profileExactMatchMarkup(entry)}
       ${stage?`<p class="service-scope tasting-stage-order">${escapeHtml(stage)} first; all recorded stages remain below.</p>`:''}
       ${compoundStage&&stage===compoundStage?'<p class="service-scope compound-tasting-evidence">'+(compoundContext.separate?'This separate dish option matches':'Your search matches')+' a primary tasting note and a separate numeric reference, not necessarily the same reviewed sample or venue bottle.</p>':''}
       ${['Body','Finish'].includes(stage)?prose+notes:notes+prose}
@@ -9620,7 +9655,7 @@ function restoreProfilePairingNavigation(position){
   return typeof position?.pairingNavFocus==='string'&&Object.hasOwn(targets,position.pairingNavFocus)?targets[position.pairingNavFocus]||null:null;
 }
 function separatePairingReturnMarkup(dishId){
-  return `<button type="button" class="text-button service-pairing-jump" data-profile-section="profileService" data-profile-separate-return="${escapeAttribute(dishId)}" aria-controls="profileService">Back to separate option ↑</button>`;
+  return `<button type="button" class="text-button service-pairing-jump" data-profile-section="profileService" data-profile-separate-return="${escapeAttribute(dishId)}" aria-controls="profileService">Back to separate service brief ↑</button>`;
 }
 function refreshSeparatePairingReturn(entry){
   const pair=tableSeparateProfileContext(entry)?.pair;
@@ -11250,6 +11285,11 @@ function renderWordAlternatives(kind,target){
   const buttons=[...group.querySelectorAll('button')];
   if(buttons.some((button,index)=>button===document.activeElement&&!rows[index]))elements.resultCount.focus({preventScroll:true});
   group.hidden=!rows.length;
+  if(rows.length&&kind!=='pairing'){
+    const independent=kind==='tasting'&&isAdditionalTastingScope(target.stage);
+    const scope=kind==='ingredient'?(target.corpus==='training'?'Original training ingredients; not confirmed current recipe or allergen verification.':'Recorded ingredients; not allergen verification.'):(independent?'Separate independent review sample; not verified venue taste.':'Recorded '+target.stage.toLowerCase()+'; not verified venue taste.');
+    const hint=group.querySelector('span');const label='Separate matches, not both. Choose one exact word group. '+scope;if(hint.textContent!==label)hint.textContent=label;
+  }
   buttons.forEach((button,index)=>{
     const row=rows[index];button.hidden=!row;button.disabled=!row;button.dataset.words=row?.words||'';button.dataset.count=row?String(row.count):'';
     const label=row?'Search '+row.words+' only ('+row.count+(kind==='pairing'?(target.second?' shared':' reviewed'):'')+')'+(kind==='pairing'?(row.expectation?' · includes recipe or style expectations':row.independent?' · separate review samples':''):''):'';
@@ -12763,6 +12803,7 @@ function refreshProfileFoodContext(dishChanged) {
       }
     }
   }
+  refreshProfileReturnCaption(entry);
   refreshPairingCheckNote(entry);
   refreshProfilePairingServiceLabels(entry);
   refreshSeparatePairingReturn(entry);
