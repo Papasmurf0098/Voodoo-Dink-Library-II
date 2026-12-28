@@ -4,7 +4,7 @@
 
 ## Current release
 
-Verified revision 1303: [PR318](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/318), 2,597 tests/zone, 550 exact paths. Chrome320px/200%: scoped Brunch prices and two-dish return; physical device unverified.
+Verified revision 1308: [PR319](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/319), 2,610 tests/zone, 556 exact paths. Chrome320×568/200%: compound Brunch/ingredient/budget pairing and exact return; physical device unverified.
 
 ## Quick guide
 
@@ -71,7 +71,7 @@ Archive key: G guide, H handoff, B backlog, M metrics, N notes.
 - 981: [G](README_HISTORY_through-981.md) [H](NEXT_SESSION_HISTORY_through-981.md) [B](BACKLOG_HISTORY_through-981.md) [M](METRICS_HISTORY_through-981.md) [N](RELEASE_NOTES_HISTORY_through-981.md).
 - 987: [G](README_HISTORY_through-987.md) [H](NEXT_SESSION_HISTORY_through-987.md) [B](BACKLOG_HISTORY_through-987.md) [M](METRICS_HISTORY_through-987.md) [N](RELEASE_NOTES_HISTORY_through-987.md).
 
-Archive 992: [README](README_HISTORY_through-992.md); [NEXT_SESSION](NEXT_SESSION_HISTORY_through-992.md); [BACKLOG](BACKLOG_HISTORY_through-992.md); [METRICS](METRICS_HISTORY_through-992.md); [RELEASE_NOTES](RELEASE_NOTES_HISTORY_through-992.md).
+992: [G](README_HISTORY_through-992.md); [H](NEXT_SESSION_HISTORY_through-992.md); [B](BACKLOG_HISTORY_through-992.md); [M](METRICS_HISTORY_through-992.md); [N](RELEASE_NOTES_HISTORY_through-992.md).
 Archive only after verified CI/Pages: `python scripts/archive-verified-docs.py SOURCE_REV TARGET_REV MAIN_COMMIT MAIN_TREE`; update links/handoff, test before publication.
 
 - 999: Guide [H](NEXT_SESSION_HISTORY_through-999.md) [B](BACKLOG_HISTORY_through-999.md) [M](METRICS_HISTORY_through-999.md) [N](RELEASE_NOTES_HISTORY_through-999.md).
@@ -129,3 +129,5 @@ Archive only after verified CI/Pages: `python scripts/archive-verified-docs.py S
 - 1288: [G](README_HISTORY_through-1288.md) [H](NEXT_SESSION_HISTORY_through-1288.md) [B](BACKLOG_HISTORY_through-1288.md) [M](METRICS_HISTORY_through-1288.md) [N](RELEASE_NOTES_HISTORY_through-1288.md). [Manifest](audits/docs-archive-through-1288.json).
 - 1294: [G](README_HISTORY_through-1294.md) [H](NEXT_SESSION_HISTORY_through-1294.md) [B](BACKLOG_HISTORY_through-1294.md) [M](METRICS_HISTORY_through-1294.md) [N](RELEASE_NOTES_HISTORY_through-1294.md). [Manifest](audits/docs-archive-through-1294.json).
 - 1303: [G](README_HISTORY_through-1303.md) [H](NEXT_SESSION_HISTORY_through-1303.md) [B](BACKLOG_HISTORY_through-1303.md) [M](METRICS_HISTORY_through-1303.md) [N](RELEASE_NOTES_HISTORY_through-1303.md). [Manifest](audits/docs-archive-through-1303.json).
+
+- 1308: [G](README_HISTORY_through-1308.md) [H](NEXT_SESSION_HISTORY_through-1308.md) [B](BACKLOG_HISTORY_through-1308.md) [M](METRICS_HISTORY_through-1308.md) [N](RELEASE_NOTES_HISTORY_through-1308.md). [Manifest](audits/docs-archive-through-1308.json).
