@@ -4,7 +4,7 @@
 
 ## Current release
 
-Verified revision 1294: [PR317](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/317), 2,577 tests/zone, 544 exact paths. Chrome 320px/200%: exact scoped price return and study exit; physical device unverified.
+Verified revision 1303: [PR318](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/318), 2,597 tests/zone, 550 exact paths. Chrome320px/200%: scoped Brunch prices and two-dish return; physical device unverified.
 
 ## Quick guide
 
@@ -128,3 +128,4 @@ Archive only after verified CI/Pages: `python scripts/archive-verified-docs.py S
 - 1282: [G](README_HISTORY_through-1282.md) [H](NEXT_SESSION_HISTORY_through-1282.md) [B](BACKLOG_HISTORY_through-1282.md) [M](METRICS_HISTORY_through-1282.md) [N](RELEASE_NOTES_HISTORY_through-1282.md). [Manifest](audits/docs-archive-through-1282.json).
 - 1288: [G](README_HISTORY_through-1288.md) [H](NEXT_SESSION_HISTORY_through-1288.md) [B](BACKLOG_HISTORY_through-1288.md) [M](METRICS_HISTORY_through-1288.md) [N](RELEASE_NOTES_HISTORY_through-1288.md). [Manifest](audits/docs-archive-through-1288.json).
 - 1294: [G](README_HISTORY_through-1294.md) [H](NEXT_SESSION_HISTORY_through-1294.md) [B](BACKLOG_HISTORY_through-1294.md) [M](METRICS_HISTORY_through-1294.md) [N](RELEASE_NOTES_HISTORY_through-1294.md). [Manifest](audits/docs-archive-through-1294.json).
+- 1303: [G](README_HISTORY_through-1303.md) [H](NEXT_SESSION_HISTORY_through-1303.md) [B](BACKLOG_HISTORY_through-1303.md) [M](METRICS_HISTORY_through-1303.md) [N](RELEASE_NOTES_HISTORY_through-1303.md). [Manifest](audits/docs-archive-through-1303.json).

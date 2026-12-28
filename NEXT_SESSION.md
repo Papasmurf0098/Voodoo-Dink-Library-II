@@ -44,48 +44,53 @@ a17d8939de3f2f86baf4f19217e3a79a14e74395
 [1061](NEXT_SESSION_HISTORY_through-1061.md) · [1066](NEXT_SESSION_HISTORY_through-1066.md) · [1071](NEXT_SESSION_HISTORY_through-1071.md) · [1076](NEXT_SESSION_HISTORY_through-1076.md) · [1082](NEXT_SESSION_HISTORY_through-1082.md) · [1087](NEXT_SESSION_HISTORY_through-1087.md) · [1092](NEXT_SESSION_HISTORY_through-1092.md) · [1097](NEXT_SESSION_HISTORY_through-1097.md) · [1102](NEXT_SESSION_HISTORY_through-1102.md) · [1107](NEXT_SESSION_HISTORY_through-1107.md) · [1112](NEXT_SESSION_HISTORY_through-1112.md) · [1117](NEXT_SESSION_HISTORY_through-1117.md) · [1122](NEXT_SESSION_HISTORY_through-1122.md) · [1127](NEXT_SESSION_HISTORY_through-1127.md) · [1133](NEXT_SESSION_HISTORY_through-1133.md) · [1138](NEXT_SESSION_HISTORY_through-1138.md) · [1146](NEXT_SESSION_HISTORY_through-1146.md) · [1158](NEXT_SESSION_HISTORY_through-1158.md) · [1166](NEXT_SESSION_HISTORY_through-1166.md) · [1175](NEXT_SESSION_HISTORY_through-1175.md)
 224954e3f5ad80df0694690a17e4d9394438c23b 353df16a840f5bcaed8b037f5ef8632f9ebd0640 0ec962274db03360d3d19f6c4d2ce58d5befe7b4 3b223a666778f379eedc8f11abe0d98b3d7b25e7 5c16b0d3efc62970db29c1db7539843d1377716d
 
+## Verified 1303 (PR318)
+Main ee961d025df6ab36ccd137ecc85a537875036b47; tree e8714a9311349130d2ebb450f6c75748b18e281e; 2597/zone,550 paths. [1303](NEXT_SESSION_HISTORY_through-1303.md) · [Manifest](audits/docs-archive-through-1303.json).
+
 ## Verified 1294 (PR317)
 Main d79c1a27e875cf3681a211ddde188d0522b2fdd3; tree 600da95edab78835a01c3a0faf3183ced6b52bf1; 2577/zone,544 paths. [1294](NEXT_SESSION_HISTORY_through-1294.md) · [Manifest](audits/docs-archive-through-1294.json).
 
+Older exact commit/tree identities: [provenance index](audits/docs-archive-index.json).
+
 ## Verified 1288 (PR316)
-Main 84ab19bbefd781a41bc0cee8b5bdf982abd0e9d5; tree a71a88f0544eea3f8d9701a9f21ec7f33e296ecb; 2565/zone,538 paths. [1288](NEXT_SESSION_HISTORY_through-1288.md) · [Manifest](audits/docs-archive-through-1288.json).
+2565/zone,538 paths. [1288](NEXT_SESSION_HISTORY_through-1288.md) · [Manifest](audits/docs-archive-through-1288.json).
 
 ## Verified 1282 (PR315)
-Main 77a386fcbc9d81c5240d9a7e07a0743aedaca081; tree 320cc93768635baa27590784252ea99b651aad98; 2555/zone,532 paths. [1282](NEXT_SESSION_HISTORY_through-1282.md) · [Manifest](audits/docs-archive-through-1282.json).
+2555/zone,532 paths. [1282](NEXT_SESSION_HISTORY_through-1282.md) · [Manifest](audits/docs-archive-through-1282.json).
 
 ## Verified 1273 (PR314)
-Main db0b7c50ec0fc817fd59058df4f9905c8ff22e0a; tree 0fe619801f8b569dcba8935a4c7d50cb61728d0a; 2,537/zone,526 paths. [1273](NEXT_SESSION_HISTORY_through-1273.md) · [Manifest](audits/docs-archive-through-1273.json).
+2,537/zone,526 paths. [1273](NEXT_SESSION_HISTORY_through-1273.md) · [Manifest](audits/docs-archive-through-1273.json).
 
 ## Verified 1267 (PR313)
-Main ead6882795b951889db8dd1d0b9d671379db4f25; tree dbd0c410b85365acc806fda9d16dce5d81e59e2b; 2,524/zone,520 paths. [1267](NEXT_SESSION_HISTORY_through-1267.md) · [Manifest](audits/docs-archive-through-1267.json).
+2,524/zone,520 paths. [1267](NEXT_SESSION_HISTORY_through-1267.md) · [Manifest](audits/docs-archive-through-1267.json).
 
 ## Verified 1260 (PR312)
-Main 5f58142b2d2d0fd80e168d6c0000a43590256f35; tree 54b7e38d043c5044e734bc28341cbfcea4eab9e7; 2,510/zone,520 paths. [1260](NEXT_SESSION_HISTORY_through-1260.md) · [Manifest](audits/docs-archive-through-1260.json).
+2,510/zone,520 paths. [1260](NEXT_SESSION_HISTORY_through-1260.md) · [Manifest](audits/docs-archive-through-1260.json).
 
 ## Verified 1254 (PR311)
-Main 3c542c1087c221a9fa756e67d079f87fd57d239e; tree 6fef16e2193743ffdae3caece3f77d3fa12efde6; 2498/zone,514 paths. [1254](NEXT_SESSION_HISTORY_through-1254.md) · [Manifest](audits/docs-archive-through-1254.json).
-Candidate 1255; Candidate 1256; Candidate 1257; Candidate 1258; Candidate 1259; Candidate 1260; Candidate 1261; Candidate 1262; Candidate 1263; Candidate 1264; Candidate 1265; Candidate 1266; Candidate 1267; Candidate 1268; Candidate 1269; Candidate 1270; Candidate 1271; Candidate 1272; Candidate 1273; Candidate 1274; Candidate 1275; Candidate 1276; Candidate 1277; Candidate 1278; Candidate 1279; Candidate 1280; Candidate 1281; Candidate 1282; Candidate 1283; Candidate 1284; Candidate 1285; Candidate 1286; Candidate 1287; Candidate 1288; Candidate 1289; Candidate 1290; Candidate 1291; Candidate 1292; Candidate 1293; Candidate 1294. Candidate 1295 archive1288; Candidate 1296 restore scopes; Candidate 1297 pending price; Candidate 1298 costs; Candidate 1299 guide/README; Candidate 1300 section budgets; Candidate 1301 guide/QA; Candidate 1302 section/ingredient budgets; Candidate 1303 separate detour/guide; Candidate 1304 archive1294; Candidate 1305 section pairing questions; Candidate 1306 partial/guide recovery; Candidate 1307 ingredient/price pairing; Candidate 1308 nested return/guide; Candidate 1309 restore placement.
+2498/zone,514 paths. [1254](NEXT_SESSION_HISTORY_through-1254.md) · [Manifest](audits/docs-archive-through-1254.json).
+Candidate 1255; Candidate 1256; Candidate 1257; Candidate 1258; Candidate 1259; Candidate 1260; Candidate 1261; Candidate 1262; Candidate 1263; Candidate 1264; Candidate 1265; Candidate 1266; Candidate 1267; Candidate 1268; Candidate 1269; Candidate 1270; Candidate 1271; Candidate 1272; Candidate 1273; Candidate 1274; Candidate 1275; Candidate 1276; Candidate 1277; Candidate 1278; Candidate 1279; Candidate 1280; Candidate 1281; Candidate 1282; Candidate 1283; Candidate 1284; Candidate 1285; Candidate 1286; Candidate 1287; Candidate 1288; Candidate 1289; Candidate 1290; Candidate 1291; Candidate 1292; Candidate 1293; Candidate 1294. Candidate 1295 archive1288; Candidate 1296 restore scopes; Candidate 1297 pending price; Candidate 1298 costs; Candidate 1299 guide/README; Candidate 1300 section budgets; Candidate 1301 guide/QA; Candidate 1302 section/ingredient budgets; Candidate 1303 separate detour/guide; Candidate 1304 archive1294; Candidate 1305 section pairing questions; Candidate 1306 partial/guide recovery; Candidate 1307 ingredient/price pairing; Candidate 1308 nested return/guide; Candidate 1309 restore placement; Candidate 1310 archive1303.
 
 ## Verified 1249 (PR310)
-Main 97eea2cdeb8032f4784294613a44b2a550a26662; 2,489/zone,508 paths. [1249](NEXT_SESSION_HISTORY_through-1249.md). Candidate 1250;Candidate 1251;Candidate 1252;Candidate 1253;Candidate 1254.
+2,489/zone,508 paths. [1249](NEXT_SESSION_HISTORY_through-1249.md). Candidate 1250;Candidate 1251;Candidate 1252;Candidate 1253;Candidate 1254.
 
 ## Verified 1240 (PR309)
-Main 84963e4a0a9a31098b6e6f5198969b575938c5e4; 2,475/zone,502 paths. [1240](NEXT_SESSION_HISTORY_through-1240.md). Candidate 1249 archive.
+2,475/zone,502 paths. [1240](NEXT_SESSION_HISTORY_through-1240.md). Candidate 1249 archive.
 
 ## Verified 1232 (PR308)
-Main 03b9078c92a3fd053c01fed6bcedd451911a684f; tree e1081e7bdd5e1bee152c25b8553f64197ffc59b5; 2,461/zone,496 paths. [1232](NEXT_SESSION_HISTORY_through-1232.md)
+2,461/zone,496 paths. [1232](NEXT_SESSION_HISTORY_through-1232.md)
 Candidate 1248;Candidate 1247;Candidate 1246;Candidate 1245;Candidate 1244;Candidate 1243;Candidate 1242;Candidate 1241;Candidate 1240.
 
 ## Verified 1225 (PR307)
-Main 8bba8b9a80e5ea8d249cc74b70d9540fd535314e; tree a94dec91d9381e4f7377d72a6e9fad506447bddc; 2,449/zone,490 paths. [1225](NEXT_SESSION_HISTORY_through-1225.md)
+2,449/zone,490 paths. [1225](NEXT_SESSION_HISTORY_through-1225.md)
 Candidate 1239;Candidate 1238;Candidate 1237;Candidate 1236;Candidate 1235;Candidate 1234;Candidate 1233;Candidate 1232.
 
 ## Verified 1217 (PR306)
-Main 828a88c6ed80da786a0d3cf4195641fe7ff8a99a; tree 19b43a88805823233c05f831faf4e5086c5b0547; 2,436/zone,484 paths. [1217](NEXT_SESSION_HISTORY_through-1217.md)
+2,436/zone,484 paths. [1217](NEXT_SESSION_HISTORY_through-1217.md)
 Candidate 1231;Candidate 1230;Candidate 1229;Candidate 1228;Candidate 1227;Candidate 1226;Candidate 1225.
 
 ## Verified 1209 (PR305)
-Main 46eff467f1fc3650984835fa4de126069906ad14; 2,423/zone,478 paths. [1209](NEXT_SESSION_HISTORY_through-1209.md)
+2,423/zone,478 paths. [1209](NEXT_SESSION_HISTORY_through-1209.md)
 Candidate 1224;Candidate 1223;Candidate 1222;Candidate 1221;Candidate 1220;Candidate 1219;Candidate 1218;Candidate 1217;Candidate 1216;Candidate 1215;Candidate 1214;Candidate 1213;Candidate 1212;Candidate 1211;Candidate 1210.
 Candidate 1209;Candidate 1208;Candidate 1207;Candidate 1206;Candidate 1205;Candidate 1204;Candidate 1203;Candidate 1202;Candidate 1201 · [archive](NEXT_SESSION_HISTORY_through-1200.md)
 Candidate 1200;Candidate 1199;Candidate 1198;Candidate 1197;Candidate 1196;Candidate 1195 · [archive](NEXT_SESSION_HISTORY_through-1194.md)
