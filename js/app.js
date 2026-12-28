@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1437;
+const APP_REVISION = 1438;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -10598,16 +10598,21 @@ function namedStrengthQuestionIntent(query){
   return words?{words,unit:proof?'proof':''}:null;
 }
 function namedOriginalBuildQuestionSubject(query){return /^original (?:training )?build for (.+)$/.exec(normalizeText(query))?.[1]||'';}
+function canonicalNamedTastingWord(word,independent=false){
+  const stage=({palate:'palate',palates:'palate',aroma:'aroma',aromas:'aroma',nose:'aroma',noses:'aroma',finish:'finish',finishes:'finish',body:'body',bodies:'body',texture:'palate',textures:'palate'})[word];
+  return !stage||independent&&stage==='body'||!independent&&['texture','textures'].includes(word)?'':stage;
+}
 function namedTastingQuestionIntent(query){
-  const text=normalizeText(query),two=/^(?:(?:what are|what is|whats) (?:the )?)?(independent )?(palate|aroma|body|finish) and (palate|aroma|body|finish) of (.+)$/.exec(text);
+  const text=normalizeText(query),two=/^(?:(?:what are|what is|whats) (?:the )?)?(independent )?(palates?|aromas?|noses?|body|bodies|finishes|finish|textures?) and (palates?|aromas?|noses?|body|bodies|finishes|finish|textures?) of (.+)$/.exec(text);
   if(two){
-    const independent=Boolean(two[1]),stages=[two[2],two[3]];
-    if(stages[0]===stages[1]||independent&&stages.includes('body'))return null;
+    const independent=Boolean(two[1]),stages=[two[2],two[3]].map(word=>canonicalNamedTastingWord(word,independent));
+    if(stages.some(stage=>!stage)||stages[0]===stages[1])return null;
     return {words:pairingDrinkLookupWords(two[4]),stage:independent?'':TASTING_STAGES.find(value=>value.toLowerCase()===stages[0]),...(independent?{independent:stages[0]}:{}),stages};
   }
-  const independent=/^(?:(?:what is|whats) (?:the )?)?independent (palate|aroma|finish) of (.+)$/.exec(text),independentAll=/^(?:(?:what are|what is) (?:the )?)?independent tasting notes (?:for|of) (.+)$/.exec(text),stage=/^(?:(?:what is|whats) (?:the )?)?(palate|aroma|body|finish) of (.+)$/.exec(text);
-  if(independent||independentAll)return {words:pairingDrinkLookupWords(independent?.[2]||independentAll[1]),stage:'',independent:independent?.[1]||'all'};
-  if(stage)return {words:pairingDrinkLookupWords(stage[2]),stage:TASTING_STAGES.find(value=>value.toLowerCase()===stage[1])};
+  const independent=/^(?:(?:what are|what is|whats) (?:the )?)?independent (palates?|aromas?|noses?|body|bodies|finishes|finish|textures?) of (.+)$/.exec(text),independentAll=/^(?:(?:what are|what is) (?:the )?)?independent tasting notes (?:for|of) (.+)$/.exec(text),stage=/^(?:(?:what are|what is|whats) (?:the )?)?(palates?|aromas?|noses?|body|bodies|finishes|finish|textures?) of (.+)$/.exec(text);
+  if(independent){const word=canonicalNamedTastingWord(independent[1],true);return word?{words:pairingDrinkLookupWords(independent[2]),stage:'',independent:word}:null;}
+  if(independentAll)return {words:pairingDrinkLookupWords(independentAll[1]),stage:'',independent:'all'};
+  if(stage){const word=canonicalNamedTastingWord(stage[1]);return word?{words:pairingDrinkLookupWords(stage[2]),stage:TASTING_STAGES.find(value=>value.toLowerCase()===word)}:null;}
   const match=/^(?:what does (.+) taste like|how does (.+) taste|tasting notes for (.+))$/.exec(text);
   const words=match?.[1]||match?.[2]||match?.[3]||'';
   return words?{words:pairingDrinkLookupWords(words),stage:''}:null;
@@ -10646,10 +10651,10 @@ function namedNumericComparisonIntent(query){
   return null;
 }
 function namedSourceComparisonIntent(query){
-  const requested=/^compare (?:the )?(independent )?(palate|aroma|body|finish) and (palate|aroma|body|finish) (?:for|of) (.+)$/.exec(normalizeText(query));
+  const requested=/^compare (?:the )?(independent )?(palates?|aromas?|noses?|body|bodies|finishes|finish|textures?) and (palates?|aromas?|noses?|body|bodies|finishes|finish|textures?) (?:for|of) (.+)$/.exec(normalizeText(query));
   if(requested){
-    const independent=Boolean(requested[1]),stages=[requested[2],requested[3]];
-    if(stages[0]===stages[1]||independent&&stages.includes('body'))return null;
+    const independent=Boolean(requested[1]),stages=[requested[2],requested[3]].map(word=>canonicalNamedTastingWord(word,independent));
+    if(stages.some(stage=>!stage)||stages[0]===stages[1])return null;
     const kind=(independent?'independent ':'')+stages.join(' and ');
     return {words:requested[4],unit:(independent?'independent-compare-two-':'tasting-compare-two-')+stages.join('-'),kind,prefix:'Compare '+kind+' of '};
   }
@@ -10657,15 +10662,15 @@ function namedSourceComparisonIntent(query){
     build=/^compare original (?:training )?builds (?:for|of) (.+)$/.exec(text),
     field=/^compare original (?:training )?(ingredients|ingredient lines|build method|batch pour|ice and method|ice|glass and garnish|presentation) (?:for|of) (.+)$/.exec(text),
     ingredients=/^compare (?:recorded )?ingredients (?:for|of) (.+)$/.exec(text),
-    stage=/^compare (?:the )?(palate|aroma|body|finish) (?:for|of) (.+)$/.exec(text),
-    independent=/^compare independent (tasting notes|palate|aroma|finish) (?:for|of) (.+)$/.exec(text);
+    stage=/^compare (?:the )?(palates?|aromas?|noses?|body|bodies|finishes|finish|textures?) (?:for|of) (.+)$/.exec(text),
+    independent=/^compare independent (tasting notes|palates?|aromas?|noses?|body|bodies|finishes|finish|textures?) (?:for|of) (.+)$/.exec(text);
   const fields={'ingredients':'ingredients','ingredient lines':'ingredients','build method':'build','batch pour':'build','ice and method':'ice','ice':'ice','glass and garnish':'presentation','presentation':'presentation'};
   if(tasting)return {words:tasting[1],unit:'tasting-compare',kind:'tasting notes',prefix:'Compare tasting notes for '};
   if(build)return {words:build[1],unit:'build-compare',kind:'original training builds',prefix:'Compare original builds for '};
   if(field)return {words:field[2],unit:'build-compare-'+fields[field[1]],kind:'original '+field[1],prefix:'Compare original '+field[1]+' for '};
   if(ingredients)return {words:ingredients[1],unit:'ingredient-compare',kind:'recorded ingredients',prefix:'Compare recorded ingredients for '};
-  if(stage)return {words:stage[2],unit:'tasting-compare-'+stage[1],kind:stage[1],prefix:'Compare '+stage[1]+' of '};
-  if(independent)return {words:independent[2],unit:'independent-compare'+(independent[1]==='tasting notes'?'':'-'+independent[1]),kind:'independent '+independent[1],prefix:'Compare independent '+independent[1]+' of '};
+  if(stage){const word=canonicalNamedTastingWord(stage[1]);return word?{words:stage[2],unit:'tasting-compare-'+word,kind:word,prefix:'Compare '+word+' of '}:null;}
+  if(independent){const word=independent[1]==='tasting notes'?independent[1]:canonicalNamedTastingWord(independent[1],true);return word?{words:independent[2],unit:'independent-compare'+(word==='tasting notes'?'':'-'+word),kind:'independent '+word,prefix:'Compare independent '+word+' of '}:null;}
   return null;
 }
 function oneSidedComparisonChoice(query,intent,delimiters,join){
