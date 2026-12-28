@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1405;
+const APP_REVISION = 1406;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -7066,17 +7066,24 @@ function renderDensityControl() {
 // A reader opened from an exact compound result should show the requested
 // primary stage, but never imply that a directly linked or unrelated drink
 // matches the question. Recheck the complete current filter and group.
-function matchingCompoundTastingStage(entry){
+function matchingCompoundTastingContext(entry,explicitOrigin=null){
   const query=activeExactStrengthQuery();
-  if(!entry||!query?.valid||!query.stage||state.pendingDish)return '';
-  const group=state.scope==='favorites'?activeSavedGroup():null;
-  return filterCatalog([entry],state,{members:group?new Set(group.ids):null}).length?query.stage:'';
+  if(!entry||!query?.valid||!query.stage||state.pendingDish)return null;
+  const group=state.scope==='favorites'?activeSavedGroup():null,origin=explicitOrigin||(returnId===entry.id?returnOrigin:null);
+  // A separately reviewed choice can belong only to the second dish.
+  // Validate the exact ordered pair, shown row and source scope; never
+  // replace the primary dish in the public route or infer another choice.
+  const separate=origin?.kind==='table-separate'?validatedSeparateOriginChoice(origin,entry.id):null;
+  const scope=separate?{...state,dish:separate.dish.id,dishLegacy:''}:state;
+  return filterCatalog([entry],scope,{members:group?new Set(group.ids):null}).length?{stage:query.stage,separate:Boolean(separate)}:null;
 }
+function matchingCompoundTastingStage(entry,origin=null){return matchingCompoundTastingContext(entry,origin)?.stage||'';}
 function openProfile(id, trigger = document.activeElement, {studyTrainingSource=null,studyIngredientSource=null,selectionJump=false,drinkQuestion='',drinkQuestionUnit='',drinkCompareId='',drinkPairingDishId=''} = {}) {
   if (closingProfile || profileBackPending || state.selectedId === id || !state.entries.some((entry) => entry.id === id)) return;
   const fromSelection=selectionJump||trigger?.matches?.('.card-open,.table-pairing-open,.table-separate-open,.dish-example-open,.regular-price-member-open');
   const ingredientJump=drinkQuestion==='recorded'||!state.selectedId&&state.ingredientsOnly&&fromSelection;
-  const tastingJump=drinkQuestion==='tasting'||!state.selectedId&&fromSelection&&(state.tastingOnly||Boolean(!studyRound&&matchingCompoundTastingStage(state.entries.find(entry=>entry.id===id))));
+  const separateOrigin=trigger?.matches?.('.table-separate-open')?{kind:'table-separate',dish:trigger.dataset.tablePrimary,second:trigger.dataset.tableSecondary,choice:trigger.dataset.separateDish,scopeKey:separateTableSelection()?.key}:null;
+  const tastingJump=drinkQuestion==='tasting'||!state.selectedId&&fromSelection&&(state.tastingOnly||Boolean(!studyRound&&matchingCompoundTastingStage(state.entries.find(entry=>entry.id===id),separateOrigin)));
   const trainingJump=drinkQuestion==='training'||trigger?.dataset?.referenceSource==='reverse'&&trigger.dataset.trainingOnly==='true';
   const reverseTraining=trainingJump?(ingredientReferences.trainingForward.get(id)||[]).find(ref=>ref.productId===state.selectedId):null;
   const reverseCatalog=trigger?.dataset?.referenceSource==='reverse'&&!trainingJump?(ingredientReferences.forward.get(id)||[]).find(ref=>ref.productId===state.selectedId):null;
@@ -9359,7 +9366,7 @@ function tastingMarkup(entry) {
   const label=stage=>context?.kind==='context'?'Recorded '+stage.toLowerCase()+' context':stage;
   const inspectionStage=returnOrigin?.kind==='study'&&studyRound?.mode==='tasting'&&studyRound.revealed&&
     studyRound.cards[studyRound.index]?.id===entry.id?primaryStudyStage():'';
-  const compoundStage=!studyRound?matchingCompoundTastingStage(entry):'';
+  const compoundContext=!studyRound?matchingCompoundTastingContext(entry):null,compoundStage=compoundContext?.stage||'';
   const namedStage=matchingNamedTastingStage(entry),selectedStage=state.tastingOnly&&!additionalTastingSelected()?state.tastingStage:inspectionStage||compoundStage||namedStage;
   const recordedStage={Palate:flavor.length,Aroma:aroma.length,Body:entry.tasting?.body,Finish:entry.tasting?.finish};
   const stage=TASTING_STAGES.includes(selectedStage)&&(tastingMatchLines(entry,'',selectedStage).length||namedStage===selectedStage&&recordedStage[selectedStage])?selectedStage:'';
@@ -9378,7 +9385,7 @@ function tastingMarkup(entry) {
       ${tastingEvidenceScopeMarkup(context)}
       ${namedStage&&!context?.scope&&entry.research?.profileLevel?`<p class="service-scope named-tasting-reference">${escapeHtml(recipeQuestionScope(entry)||entry.research.profileLevel)} · not verified venue taste.</p>`:''}
       ${stage?`<p class="service-scope tasting-stage-order">${escapeHtml(stage)} first; all recorded stages remain below.</p>`:''}
-      ${compoundStage&&stage===compoundStage?'<p class="service-scope compound-tasting-evidence">Your search matches a primary tasting note and a separate numeric reference, not necessarily the same reviewed sample or venue bottle.</p>':''}
+      ${compoundStage&&stage===compoundStage?'<p class="service-scope compound-tasting-evidence">'+(compoundContext.separate?'This separate dish option matches':'Your search matches')+' a primary tasting note and a separate numeric reference, not necessarily the same reviewed sample or venue bottle.</p>':''}
       ${['Body','Finish'].includes(stage)?prose+notes:notes+prose}
       ${palateExplorationMarkup(entry)}
       ${independentTastingMarkup(entry)}
