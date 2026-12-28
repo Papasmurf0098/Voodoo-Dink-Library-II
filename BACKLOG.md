@@ -8,8 +8,8 @@ Immutable archive manifests are indexed in [README](README.md).
 | 1 | Practical restaurant-service friction | Fewer taps; no stock/allergen inference; scoped prices. |
 | 1 | Alternate-market strength variance | 15 alternate references; 22 conditional matches. Preserve venue/field scope. |
 | 2 | Evidence breadth | 301 supplemental references. Exact samples; private barrel/flight/variant needs source or label. Proverb withheld Dec27. |
-| 3 | Food/menu coverage | 67 listed dishes, 838 reviewed suggestions, 65/67 with reviewed nonalcoholic suggestions. Braised Green Beans and Rockefeller are unresolved until preparation evidence supports useful recommendations. Do not fabricate allergens or stock. |
-| 4 | Reliability and accessibility | Keep local saved/backup, IDs, practice, source guards, food/cache, 44px targets and PDF pack verification; physical device unverified. |
+| 3 | Food/menu coverage | 67 dishes, 838 editorial suggestions, 65/67 with NA suggestions. Green Beans/Rockefeller need preparation evidence. Never infer allergens/stock. |
+| 4 | Reliability and accessibility | Preserve local data/IDs, practice, exact sources, offline/PDFs, 44px targets; actual phone unverified. |
 | 5 | Maintainability | Keep immutable history, exact tests and deployed bytes. No feature-count churn. |
 
 [Current handoff](NEXT_SESSION.md) · [Research](RESEARCH_AUDIT.md) · [Metrics](METRICS.md) · [Release notes](RELEASE_NOTES.md).
@@ -78,3 +78,4 @@ History: [499](BACKLOG_HISTORY_through-499.md) · [635](BACKLOG_HISTORY_through-
 [1308](BACKLOG_HISTORY_through-1308.md).
 [1314](BACKLOG_HISTORY_through-1314.md).
 [1325](BACKLOG_HISTORY_through-1325.md).
+[1343](BACKLOG_HISTORY_through-1343.md).
