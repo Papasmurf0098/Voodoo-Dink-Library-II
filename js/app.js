@@ -15,7 +15,7 @@ import {
   STRENGTH_SCOPES,
   REFERENCE_ABV_RANGES,
   hasNumericStrength,
-  strengthScope, strengthScopeLabel, recordedStrengthConflict, needsLabelCheck, parseReferenceStrengthQuery, parseLibraryStrengthQuery, strengthTastingSubject, unlimitedStrengthTastingQuery, changeStrengthTastingStageQuery, referenceStrengthTastingRows, parseCrossStageTastingQuery, crossStageTastingRows, crossStageSingleQuery, formatReferenceStrengthQuery,
+  strengthScope, strengthScopeLabel, recordedStrengthConflict, needsLabelCheck, isLabelCheckScope, parseReferenceStrengthQuery, parseLibraryStrengthQuery, strengthTastingSubject, unlimitedStrengthTastingQuery, changeStrengthTastingStageQuery, referenceStrengthTastingRows, parseCrossStageTastingQuery, crossStageTastingRows, crossStageSingleQuery, formatReferenceStrengthQuery,
   studyEvidence, referenceStrengthEvidence, referenceStrengthStudyEligible, explicitStrengthUnitEvidence, sourceMatchedStrength,
   trainingMatchLines,
   ingredientMatchLines, isQuotedWordQuery, createScopedReferenceProspectCache, createExactPairProspectCache, resolveStudyRoster,
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1482;
+const APP_REVISION = 1483;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -1400,7 +1400,7 @@ function bindEvents() {
     if(programBack?.originRoute===location.pathname+location.search&&!state.selectedId){
       scheduleCollectionReturnFocus(programBack.originRoute,()=>{window.scrollTo({top:state.scrollY,behavior:'auto'});const sectionButton=document.querySelector('#sectionProgramReferenceOpen'),dayButton=document.querySelector('#venueDayQueryJump');const related=document.querySelector('#relatedBeverageProgram');const target=programBack.kind==='related-beverage'&&!related.hidden&&!related.disabled?related:programBack.kind==='day-query'&&!dayButton.hidden&&!dayButton.disabled?dayButton:programBack.kind==='food'&&document.querySelector('#dishLookup').open&&!document.querySelector('#dishLookup').hidden?document.querySelector('#dishServiceSelect'):programBack.kind==='section'&&!sectionButton.hidden&&!sectionButton.disabled?sectionButton:elements.filterToggle;target.focus({preventScroll:true});});
     }
-    if(labelReturnRoute===location.pathname+location.search&&!state.selectedId&&state.strengthScope==='label-check-needed'){
+    if(labelReturnRoute===location.pathname+location.search&&!state.selectedId&&isLabelCheckScope(state.strengthScope)){
       scheduleCollectionReturnFocus(labelReturnRoute,()=>{window.scrollTo({top:state.scrollY,behavior:'auto'});const button=document.querySelector('[data-action="review-label-candidates-queue"]');(button&&!button.hidden&&!button.disabled?button:elements.resultCount).focus({preventScroll:true});});
     }
   });
@@ -2455,7 +2455,7 @@ function handleClick(event) {
     if(actionTarget.isConnected)toggleLabelCheck();
   } else if (action === 'label-check-card') {
     const id=actionTarget.dataset.labelCheckId,card=actionTarget.closest('[data-card-id]');
-    if(searchTimer||studyRound||state.selectedId||state.strengthScope!=='label-check-needed'||!actionTarget.isConnected||actionTarget.hidden||actionTarget.disabled||actionTarget.closest('[hidden],[inert],details:not([open])')||!renderedCardIds?.includes(id)||
+    if(searchTimer||studyRound||state.selectedId||!isLabelCheckScope(state.strengthScope)||!actionTarget.isConnected||actionTarget.hidden||actionTarget.disabled||actionTarget.closest('[hidden],[inert],details:not([open])')||!renderedCardIds?.includes(id)||
        !elements.catalogDeck.contains(actionTarget)||card?.dataset.cardId!==id||actionTarget!==card.querySelector('[data-label-check-id]')||
        !getFiltered().some(entry=>entry.id===id&&needsLabelCheck(entry)))return;
     const focused=document.activeElement===actionTarget;
@@ -2812,7 +2812,7 @@ function handleClick(event) {
       history.back();
     }
   } else if (action === 'review-label-candidates-queue') {
-    if(actionTarget!==document.querySelector('[data-action="review-label-candidates-queue"]')||!usableLabelQueueAction(actionTarget)||state.strengthScope!=='label-check-needed')return;
+    if(actionTarget!==document.querySelector('[data-action="review-label-candidates-queue"]')||!usableLabelQueueAction(actionTarget)||!isLabelCheckScope(state.strengthScope))return;
     refreshFavoritesFromStorage();refreshGroupsFromStorage();
     if(!labelCheckQueueCount()){refreshLabelCandidateActions();return;}
     const originRoute=location.pathname+location.search,key=groupKey(LABEL_CHECK_GROUP);
@@ -4092,7 +4092,7 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
   renderCollectionPriceRecoveryReturn();
   renderStrengthTastingRecoveryReturn();
   const regularPriceScan=renderRegularPriceScan(results,visible);
-  const searchContext = JSON.stringify([state.trainingOnly,state.trainingField,state.ingredientsOnly,state.tastingOnly,state.tastingStage,normalizeText(state.query),(state.ingredientsOnly||state.trainingOnly&&state.trainingField==='ingredients'||state.tastingOnly)&&isQuotedWordQuery(state.query),state.flavor,exactStrength,exactPrice,state.menuSection,regularPriceScan,state.strengthScope==='label-check-needed',numericStrengthEvidenceActive()]);
+  const searchContext = JSON.stringify([state.trainingOnly,state.trainingField,state.ingredientsOnly,state.tastingOnly,state.tastingStage,normalizeText(state.query),(state.ingredientsOnly||state.trainingOnly&&state.trainingField==='ingredients'||state.tastingOnly)&&isQuotedWordQuery(state.query),state.flavor,exactStrength,exactPrice,state.menuSection,regularPriceScan,isLabelCheckScope(state.strengthScope),numericStrengthEvidenceActive()]);
   const reference=results.length?'':sourceOnlyReferenceLabel();
   const sourceFlag=String(Boolean(reference)),countText=reference||`${results.length} ${results.length === 1 ? 'profile' : 'profiles'}`;
   // Stable display changes must not rewrite the polite live region.
@@ -4114,7 +4114,7 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
   const rangeActive=Object.hasOwn(REFERENCE_ABV_RANGES,state.strengthScope);
   const conflictActive=state.strengthScope==='menu-strength-conflict';
   const sourceMatchedActive=state.strengthScope==='reference-source-matched';
-  const labelCheckActive=state.strengthScope==='label-check-needed';
+  const labelCheckActive=isLabelCheckScope(state.strengthScope);
   const labelPriorityActive=state.scope!=='recent'&&state.sort==='label-check-priority';
   const menuNonalcoholicActive=state.strengthScope==='menu-nonalcoholic';
   elements.strengthSortNote.hidden = !showStrengthNote&&!rangeActive&&!conflictActive&&!labelCheckActive&&!labelPriorityActive&&!sourceMatchedActive&&!menuNonalcoholicActive&&!exactStrength&&state.strengthScope!=='reference';
@@ -4129,7 +4129,7 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
     menuNonalcoholicActive?MENU_NONALCOHOLIC_SCOPE_TEXT:'',
     conflictActive?'Recorded menu and product ABV disagree for these references. Figures are not verified venue strengths; check the served package or keg.':'',
     labelPriorityActive?'Label review order only: exact identity or formulation unresolved first, then menu/product strength conflicts, alternate market/version/sample references, other label checks, and remaining matches. Not a risk, quality, or stock ranking.':'',
-    labelCheckActive?'Listed profiles with unresolved bottle, vintage, strength or menu ABV evidence. A numeric reference may still need checking. Browsing does not save anything or confirm stock. Copy candidate checklist exports all current matching profiles without saving. Save individual profiles separately to your private Label checks list.':''
+    labelCheckActive?(state.strengthScope==='label-identity-needed'?'Exact identity or expression unresolved for these listed profiles; check the exact label or vintage. Not a verified bottle. ':'Listed profiles with unresolved bottle, vintage, strength or menu ABV evidence. A numeric reference may still need checking. ')+ 'Browsing does not save anything or confirm stock. Copy candidate checklist exports all current matching profiles without saving. Save individual profiles separately to your private Label checks list.':''
   ].filter(Boolean).join(' ');
   if (elements.strengthSortNote.textContent !== note) elements.strengthSortNote.textContent = note;
   if (!results.length) {
@@ -7178,7 +7178,7 @@ function cardMarkup(entry, index) {
   const saved = state.favorites.has(entry.id);
   const subtitle = [entry.subtype || entry.varietal, entry.producer].filter(Boolean).join(' · ');
   const refs=selectionPriceRefs(entry),{programRate,regularRate,priceRecheck,lookupRates}=refs;
-  const labelCue=state.strengthScope==='label-check-needed'&&strengthScope(entry.strength)==='reference'&&!recordedStrengthConflict(entry)&&needsLabelCheck(entry);
+  const labelCue=isLabelCheckScope(state.strengthScope)&&strengthScope(entry.strength)==='reference'&&!recordedStrengthConflict(entry)&&needsLabelCheck(entry);
   // The alternate reference is a concrete strength discrepancy, not an
   // unresolved expression. In this explicit lens show one qualified reason
   // beside the title rather than repeat the same evidence in the footer.
@@ -10199,7 +10199,7 @@ function validLabelCandidateReturn(marker,targetRoute){
     !(state.savedGroup===key||!state.savedGroup&&!state.groups.some(g=>groupKey(g.name)===key))||
     typeof marker.originRoute!=='string'||marker.originRoute.length>1200)return null;
   try{const url=new URL(marker.originRoute,location.origin);if(url.origin!==location.origin||url.pathname!==location.pathname||url.hash||
-     url.searchParams.get('strength')!=='label-check-needed'||url.searchParams.has('drink')||url.pathname+url.search!==marker.originRoute)return null;}catch{return null;}
+     !isLabelCheckScope(url.searchParams.get('strength'))||url.searchParams.has('drink')||url.pathname+url.search!==marker.originRoute)return null;}catch{return null;}
   return marker;
 }
 // Same exact private review can be launched from a service-brief profile.
@@ -10223,7 +10223,7 @@ function refreshLabelCandidateActions(){
   const jump=document.querySelector('[data-action="review-label-candidates-queue"]'),back=document.querySelector('[data-action="return-label-candidates"]');
   if(!jump||!back)return;
   const count=labelCheckQueueCount();
-  const showJump=!studyRound&&!state.selectedId&&state.strengthScope==='label-check-needed'&&count>0;
+  const showJump=!studyRound&&!state.selectedId&&isLabelCheckScope(state.strengthScope)&&count>0;
   const showBack=!studyRound&&history.length>=2&&Boolean(validLabelCandidateReturn(history.state?.voodoo?.labelCandidateReturn,location.pathname+location.search));
   for(const [button,show] of [[jump,showJump],[back,showBack]]){
     if(!show&&document.activeElement===button&&!state.selectedId)elements.resultCount.focus({preventScroll:true});
@@ -10240,7 +10240,7 @@ function labelCheckMarkup(entry){
   return `<button type="button" class="text-button service-label-check" data-action="label-check-queue" aria-pressed="${active}">${active?'Remove from Label checks':'Save to Label checks'}</button><button type="button" class="text-button service-label-check" data-action="browse-label-checks"${count&&!studyRound?'':' hidden'}>Review Label checks (${count}) ↗</button><small class="service-scope">Private Saved group, not a verified bottle${recordedStrengthConflict(entry)?' or keg':''}.</small>`;
 }
 function cardLabelCheckMarkup(entry){
-  if(state.strengthScope!=='label-check-needed'||!needsLabelCheck(entry))return '';
+  if(!isLabelCheckScope(state.strengthScope)||!needsLabelCheck(entry))return '';
   const active=hasLabelCheck(entry.id);
   const label=active?'Remove from Label checks':'Save to Label checks';
   return `<button type="button" class="text-button service-label-check card-label-check" data-action="label-check-card" data-label-check-id="${escapeAttribute(entry.id)}" aria-pressed="${active}" aria-label="${escapeAttribute(label+' · '+entry.name)}">${label}</button>`;
@@ -12803,7 +12803,7 @@ function setGroupMarkup(node, markup) {
 // intentionally do not affect this checklist; no saved edits or network.
 function labelChecklistMode(){
   if(state.scope==='favorites'&&state.savedGroup===groupKey(LABEL_CHECK_GROUP))return 'saved';
-  return state.strengthScope==='label-check-needed'?'candidates':'';
+  return isLabelCheckScope(state.strengthScope)?'candidates':'';
 }
 function labelChecklistMembers(mode=labelChecklistMode(),results=null){
   if(mode==='candidates')return (results??getFiltered()).filter(entry=>!entry.duplicateOf&&needsLabelCheck(entry));

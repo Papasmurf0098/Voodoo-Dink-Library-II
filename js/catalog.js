@@ -365,6 +365,7 @@ export const STRENGTH_SCOPES = Object.freeze({
   unconfirmed: 'Strength not established',
   'menu-strength-conflict':'Menu / product ABV differs',
   'label-check-needed':'Needs bottle / keg label check',
+  'label-identity-needed':'Exact identity / expression unresolved',
   ...REFERENCE_ABV_RANGES,
 });
 
@@ -398,6 +399,9 @@ export function recordedStrengthConflict(entry) {
   return {menuAbv,referenceAbv};
 }
 
+export function isLabelCheckScope(scope){
+  return scope==='label-check-needed'||scope==='label-identity-needed';
+}
 // Shared with the explicit private Label checks queue. A reference ABV
 // can still require an expression, vintage or package check; this is a
 // research-needed filter, not a stock or venue-strength confirmation.
@@ -405,6 +409,12 @@ export function needsLabelCheck(entry){
   return Boolean(entry&&!entry.duplicateOf&&entry.menu?.status==='listed'&&['Whiskey','Spirit','Wine','Beer','RTD'].includes(entry.family)&&
     !/flight/i.test(entry.category||'')&&(strengthScope(entry.strength)==='unconfirmed'||recordedStrengthConflict(entry)||getAlternateStrengthReference(entry)||
     /unresolved|conditional/i.test(entry.research?.flavorCheck?.status||'')));
+}
+// A narrower, verified-research identity subset of the existing queue.
+// It must not admit flights, unsupported stock claims or all alternate
+// market strengths simply because the venue bottle has not been inspected.
+export function needsIdentityLabelCheck(entry){
+  return needsLabelCheck(entry)&&/unresolved/i.test(entry.research?.flavorCheck?.status||'');
 }
 // One source/eligibility contract for browse filters, facet counts and recall.
 const studyEvidenceCache = new WeakMap();
@@ -2053,9 +2063,10 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
     const sectionMatches=!state.menuSection||sectionKeys.includes(state.menuSection);
     if(!sectionMatches&&(!navigationCounts?.menuSections||!familyMatches||!categoryMatches||!dishMatches))return false;
     const strengthConflict=Boolean((state.strengthScope==='menu-strength-conflict'||navigationCounts?.strengths)&&recordedStrengthConflict(entry));
-    const labelCheck=Boolean((state.strengthScope==='label-check-needed'||navigationCounts?.strengths)&&needsLabelCheck(entry));
+    const labelCheck=Boolean((isLabelCheckScope(state.strengthScope)||navigationCounts?.strengths)&&needsLabelCheck(entry));
+    const identityCheck=labelCheck&&needsIdentityLabelCheck(entry);
     const sourceMatched=Boolean((state.strengthScope==='reference-source-matched'||navigationCounts?.strengths)&&sourceMatchedStrength(entry));
-    const strengthMatches=state.strengthScope==='reference-source-matched'?sourceMatched:state.strengthScope==='menu-strength-conflict'?strengthConflict:state.strengthScope==='label-check-needed'?labelCheck:matchesStrengthScope(entry.strength,state.strengthScope);
+    const strengthMatches=state.strengthScope==='reference-source-matched'?sourceMatched:state.strengthScope==='menu-strength-conflict'?strengthConflict:state.strengthScope==='label-check-needed'?labelCheck:state.strengthScope==='label-identity-needed'?identityCheck:matchesStrengthScope(entry.strength,state.strengthScope);
     // Strength options predict the active selection ignoring just strength.
     // Ineligible strength still cannot enter dish or tasting-stage counts.
     if(!strengthMatches&&(!navigationCounts?.strengths||!familyMatches||!categoryMatches||!dishMatches))return false;
@@ -2115,6 +2126,7 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
       add(navigationCounts.strengths,strengthScope(entry.strength));
       if(strengthConflict)add(navigationCounts.strengths,'menu-strength-conflict');
       if(labelCheck)add(navigationCounts.strengths,'label-check-needed');
+      if(identityCheck)add(navigationCounts.strengths,'label-identity-needed');
       if(sourceMatched)add(navigationCounts.strengths,'reference-source-matched');
       const range=strengthRange(entry.strength);
       if(range)add(navigationCounts.strengths,range);
@@ -2330,7 +2342,7 @@ export function sortCatalog(entries, sort, query = "", {trainingOnly = false,tas
       // actual stock, or safety. Compute each evidence tier once. Keep all
       // already-filtered entries, and preserve alphabetical ties.
       const priority=entry=>!needsLabelCheck(entry)?4:
-        /unresolved/i.test(entry.research?.flavorCheck?.status||'')?0:
+        needsIdentityLabelCheck(entry)?0:
         recordedStrengthConflict(entry)?1:getAlternateStrengthReference(entry)?2:3;
       return result.map(entry=>({entry,tier:priority(entry)}))
         .sort((a,b)=>a.tier-b.tier||a.entry.name.localeCompare(b.entry.name)).map(row=>row.entry);
