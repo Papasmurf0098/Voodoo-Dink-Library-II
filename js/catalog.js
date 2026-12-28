@@ -1216,6 +1216,32 @@ export function getPublishedRegularDishRates(dish){
   return ['Lunch','Dinner','Brunch'].map(service=>getPublishedRegularDishRate(dish,service)).filter(Boolean);
 }
 
+// Compare only the recorded amount for the same literal printed portion
+// within the two ordinary meal menus. No per-person or serving-size inference.
+export function compareDishMealPrices(dish){
+  const lunch=getPublishedRegularDishRate(dish,'Lunch'),dinner=getPublishedRegularDishRate(dish,'Dinner'),comparisons=[];
+  if(!lunch||!dinner||lunch.sourceUrl!==dinner.sourceUrl||lunch.checkedAt!==dinner.checkedAt||lunch.portion!==dinner.portion)return {lunch,dinner,comparisons};
+  const parts=rate=>{
+    const rows=new Map();
+    for(const printed of rate.rate.split(' / ')){
+      const match=/^\$([0-9]+)(?:\.([0-9]{1,2}))?(?: (small|large|half dozen|dozen))?$/.exec(printed);
+      if(!match)return null;
+      const key=match[3]||'';
+      if(rows.has(key))return null;
+      rows.set(key,Number(match[1])*100+Number((match[2]||'').padEnd(2,'0')));
+    }
+    // Unlabelled prices are only comparable as recorded base amounts.
+    return rows;
+  };
+  const l=parts(lunch),d=parts(dinner);
+  if(l&&d)for(const [key,lunchCents] of l){
+    if(!d.has(key))continue;
+    const dinnerCents=d.get(key);
+    comparisons.push({label:key||lunch.portion||'listed base amount',lunchCents,dinnerCents,differenceCents:dinnerCents-lunchCents});
+  }
+  return {lunch,dinner,comparisons};
+}
+
 // Explicit currency-only shortcuts. Never reinterpret a dish name or the
 // number in a program name. Only actual base regular-menu rate amounts are
 // searched; add-on charges, per-item specials and combinations are excluded.
