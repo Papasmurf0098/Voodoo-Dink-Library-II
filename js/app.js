@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1408;
+const APP_REVISION = 1409;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -11166,12 +11166,12 @@ function renderDirectAnswer(button,label,compact,values=[],outcome='',blocks=[])
 // reference search. No inference of current recipes, negation, or allergy
 // safety; only candidate words present in the immutable recorded corpus.
 function tastingQuestionIntent(query){
-  const text=normalizeText(query),independent=/^(?:what|which) (.+?) have (.+) in (?:the )?(?:additional|independent) (palate|texture|nose|aroma|finish) (?:notes|references)$/.exec(text),body=/^(?:what|which) (.+?) have (?:a |an )?(.+?) body$/.exec(text);
-  const match=independent||/^(?:what|which) (.+?) have (.+) (?:on|in) the (palate|nose|aroma|body|finish)$/.exec(text)||body;
+  const text=normalizeText(query),independent=/^(?:what|which) (.+?) have (.+) in (?:the )?(?:additional|independent) (palate|texture|nose|aroma|finish) (?:notes|references)$/.exec(text),naturalStage=/^(?:what|which) (.+?) have (?:a |an )?(.+?) (palate|aroma|body|finish)$/.exec(text);
+  const match=independent||/^(?:what|which) (.+?) have (.+) (?:on|in) (?:the )?(palate|nose|aroma|body|finish)$/.exec(text)||naturalStage;
   if(!match)return null;
   const terms=positiveReferenceGroups(match[2]);
   if(!terms)return null;
-  const stage=independent?(['palate','texture'].includes(match[3])?'Additional palate / texture':match[3]==='finish'?'Additional finish':'Additional aroma'):match===body||match[3]==='body'?'Body':match[3]==='palate'?'Palate':match[3]==='finish'?'Finish':'Aroma';
+  const stage=independent?(['palate','texture'].includes(match[3])?'Additional palate / texture':match[3]==='finish'?'Additional finish':'Additional aroma'):match[3]==='body'?'Body':match[3]==='palate'?'Palate':match[3]==='finish'?'Finish':'Aroma';
   let family='',category='';
   if(match[1]!=='drinks'){
     if(Object.hasOwn(DRINK_QUESTION_FAMILIES,match[1]))family=DRINK_QUESTION_FAMILIES[match[1]];
