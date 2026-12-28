@@ -1281,6 +1281,7 @@ body { background-color: var(--obsidian); }
 .profile-price-lookup h2 { font-size: .9rem; margin: 0 0 6px; color: var(--muted); }
 .profile-price-lookup p { margin: 2px 0 5px; }
 .profile-price-lookup strong { color: var(--gold); }
+.profile-price-return { min-height: 44px; min-width: 44px; max-width: 100%; white-space: normal; text-align: left; overflow-wrap: anywhere; }
 .profile-price-lookup a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 
 .dish-kids-jump { min-height: 44px; max-width: 100%; overflow-wrap: anywhere; text-align: left; }

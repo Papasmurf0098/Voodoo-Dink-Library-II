@@ -56,6 +56,8 @@ export const SCENARIOS=Object.freeze({
   'table-separate-large':'../../?family=Whiskey&menu=listed&dish=pear',
   'table-separate-scan-beer':'../../?family=Beer&dish=roast-chicken',
   'table-separate-scan-brunch':'../../?family=Cocktail&menuSection=brunch&dish=waffles',
+  'named-brunch-price':'../../?q=How+much+is+Mimosa%3F',
+  'brunch-price-profile':'../../?menuSection=brunch&drink=bottomless-mimosa',
 });
 // Test-only root text scaling. It is not iOS Dynamic Type, page zoom, or
 // a guarantee that px-based app text responds to this simulation.
@@ -323,12 +325,17 @@ export function measureLayout(frame){
   const namedStudyActionOrder=namedStudyVisible?(namedStudyAnswer.compareDocumentPosition(namedStudyAction)&win.Node.DOCUMENT_POSITION_FOLLOWING?'references-first':'practice-first'):null;
   const namedStudyActionGap=namedStudyVisible?Math.round(Math.max(0,namedStudyAction.getBoundingClientRect().top-namedStudyAnswer.getBoundingClientRect().bottom,namedStudyAnswer.getBoundingClientRect().top-namedStudyAction.getBoundingClientRect().bottom)):null;
   // Report numeric geometry only: no comparison words, labels, or task data.
-  const directAnswerBlocks=namedStudyAnswer&&visible(namedStudyAnswer)?[...namedStudyAnswer.querySelectorAll('.direct-answer-block')].filter(visible):[];
-  const directAnswerBlockGeometry=directAnswerBlocks.length?(()=>{
-    const bounds=namedStudyAnswer.getBoundingClientRect(),rows=directAnswerBlocks.map(row=>row.getBoundingClientRect());
+  const blockGeometry=answer=>{
+    const blocks=answer&&visible(answer)?[...answer.querySelectorAll('.direct-answer-block')].filter(visible):[];
+    if(!blocks.length)return null;
+    const bounds=answer.getBoundingClientRect(),rows=blocks.map(row=>row.getBoundingClientRect());
     return {count:rows.length,heights:rows.map(row=>Math.round(row.height)),gaps:rows.slice(1).map((row,i)=>Math.round(row.top-rows[i].bottom)),
       outsideAnswerCount:rows.filter(row=>row.left<bounds.left-1||row.right>bounds.right+1||row.top<bounds.top-1||row.bottom>bounds.bottom+1).length};
-  })():null;
+  };
+  const directAnswerBlockGeometry=blockGeometry(namedStudyAnswer),brunchProfileShortcutBlockGeometry=blockGeometry(doc.querySelector('#profilePriceShortcut'));
+  const brunchProfileShortcutAccess=measureNameChoiceAccess(doc,win,visible,'#profilePriceShortcut',{clipReader:true});
+  const namedBrunchOtherRateAccess=measureNameChoiceAccess(doc,win,visible,'#namedBrunchOtherRate',{clipReader:true});
+  const namedBrunchRegularReturnAccess=measureNameChoiceAccess(doc,win,visible,'#namedBrunchRegularReturn',{clipReader:true});
   const separateSummary='#tablePairingSeparateNonalcoholic > summary',separateTableSummaryAccess=measureNameChoiceAccess(doc,win,visible,separateSummary);
   const separateTableOptionsAccess=measureNameChoiceAccess(doc,win,visible,'#tableSeparateOptions .table-separate-open');
   const separateTableCountScope=separateTableSummaryAccess.count?measureNameChoiceScope(doc,win,visible,separateSummary,'tablePairingCount'):null;
@@ -351,7 +358,7 @@ export function measureLayout(frame){
   const separateTableScanScope=measureNameChoiceScope(doc,win,visible,'#tableSeparateOptions .table-separate-open[aria-describedby~="tableSeparateRegularPriceScope"]','tableSeparateRegularPriceScope');
   const separateBudgetCueAccess=measureNameChoiceAccess(doc,win,visible,'#separateTableBudgetMatch',{clipReader:true});
   const separateBudgetReturnAccess=measureNameChoiceAccess(doc,win,visible,'#separateTableBudgetReturn',{clipReader:true});
-  return {ready:true,namedStudyActionAccess,namedStudyAnswerAccess,namedStudyActionOrder,namedStudyActionGap,directAnswerBlockGeometry,separateTableSummaryAccess,separateTableOptionsAccess,separateTableCountScope,separateTableSearchAccess,separateTableMoreAccess,separateTableJumpAccess,separateTableReturnAccess,separateTableHeadingGap,separateTableReasonAccess,separateTableReasonsOpen,separateTableScanAccess,separateTablePriceReveal,separateTableScanPriceCount,separateTableScanRecheckCount,separateTableScanScope,separateBudgetCueAccess,separateBudgetReturnAccess,viewport,viewportHeight:win.innerHeight,documentWidth,titleMetrics,readerHeight,profileChromeMetrics:measureProfileChrome(doc,win),comparisonStudyAccess:measureComparisonStudyAccess(doc,win,visible),nameChoiceAccess:measureNameChoiceAccess(doc,win,visible),nameChoiceScope:measureNameChoiceScope(doc,win,visible),menuChoiceAccess:measureNameChoiceAccess(doc,win,visible,MENU_CHOICE_BUTTONS),menuChoiceScope:measureNameChoiceScope(doc,win,visible,MENU_CHOICE_BUTTONS,'menuPriceNameChoiceTitle'),firstComparisonChoiceAccess:measureNameChoiceAccess(doc,win,visible,FIRST_COMPARISON_CHOICE_BUTTONS),firstComparisonChoiceScope:measureNameChoiceScope(doc,win,visible,FIRST_COMPARISON_CHOICE_BUTTONS,'comparisonFirstNameTitle'),nameChoiceReturnAccess:measureNameChoiceAccess(doc,win,visible,'#nameChoiceReturn'),rootFontSize:win.getComputedStyle(doc.documentElement).fontSize,readingMetrics,studyExampleMetrics,documentScrollWidth:doc.documentElement.scrollWidth,
+  return {ready:true,namedStudyActionAccess,namedStudyAnswerAccess,namedStudyActionOrder,namedStudyActionGap,directAnswerBlockGeometry,brunchProfileShortcutBlockGeometry,brunchProfileShortcutAccess,namedBrunchOtherRateAccess,namedBrunchRegularReturnAccess,separateTableSummaryAccess,separateTableOptionsAccess,separateTableCountScope,separateTableSearchAccess,separateTableMoreAccess,separateTableJumpAccess,separateTableReturnAccess,separateTableHeadingGap,separateTableReasonAccess,separateTableReasonsOpen,separateTableScanAccess,separateTablePriceReveal,separateTableScanPriceCount,separateTableScanRecheckCount,separateTableScanScope,separateBudgetCueAccess,separateBudgetReturnAccess,viewport,viewportHeight:win.innerHeight,documentWidth,titleMetrics,readerHeight,profileChromeMetrics:measureProfileChrome(doc,win),comparisonStudyAccess:measureComparisonStudyAccess(doc,win,visible),nameChoiceAccess:measureNameChoiceAccess(doc,win,visible),nameChoiceScope:measureNameChoiceScope(doc,win,visible),menuChoiceAccess:measureNameChoiceAccess(doc,win,visible,MENU_CHOICE_BUTTONS),menuChoiceScope:measureNameChoiceScope(doc,win,visible,MENU_CHOICE_BUTTONS,'menuPriceNameChoiceTitle'),firstComparisonChoiceAccess:measureNameChoiceAccess(doc,win,visible,FIRST_COMPARISON_CHOICE_BUTTONS),firstComparisonChoiceScope:measureNameChoiceScope(doc,win,visible,FIRST_COMPARISON_CHOICE_BUTTONS,'comparisonFirstNameTitle'),nameChoiceReturnAccess:measureNameChoiceAccess(doc,win,visible,'#nameChoiceReturn'),rootFontSize:win.getComputedStyle(doc.documentElement).fontSize,readingMetrics,studyExampleMetrics,documentScrollWidth:doc.documentElement.scrollWidth,
     bodyScrollWidth:doc.body.scrollWidth,containerCount:boxes.length,issues:boxes.filter(x=>x.issue),
     shortControlCount:shortControls.length,shortControls:shortControls.slice(0,15),
     labelCoveredControlCount:labelCoveredControls.length,labelCoveredControls:labelCoveredControls.slice(0,15),
