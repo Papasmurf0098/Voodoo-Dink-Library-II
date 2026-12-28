@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1218;
+const APP_REVISION = 1219;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -3357,7 +3357,7 @@ function renderActiveFilters() {
 // Explicit submission can land on a source-only answer or a counted section
 // action. Typing and ordinary result navigation retain the existing focus.
 const namedStudyActionHomes=new Map();
-function placeNamedStudyAction(){
+function placeNamedStudyAction(pools){
   const actions=['study-start','study-start-build-field','study-start-pairing','study-start-price','study-start-strength-source'];
   for(const action of actions){
     const button=document.querySelector('[data-action="'+action+'"]');
@@ -3367,15 +3367,22 @@ function placeNamedStudyAction(){
   }
   const answer=document.querySelector('#drinkQuestionJump'),pair=exactNamedDrinkComparison(state.query);
   const mode=pair?namedPracticeMode({...pair,practice:true}):'';
-  const target=mode&&availableStudySelections[mode]?.count===2&&!studyRound&&!state.selectedId&&!searchTimer&&!searchComposing&&!answer.hidden&&!answer.disabled
+  const pool=mode?pools[mode]:null,exactPool=pool?.length===2&&pair&&pool.every(entry=>[pair.entry.id,pair.second.id].includes(entry.id));
+  const target=mode&&exactPool&&availableStudySelections[mode]?.count===2&&!studyRound&&!state.selectedId&&!searchTimer&&!searchComposing&&!answer.hidden&&!answer.disabled
     ?document.querySelector('[data-action="'+STUDY_CONTROLS[mode][0]+'"]'):null;
   const eligible=target&&!target.hidden&&!target.disabled?target:null;
   const focused=document.activeElement,wasFocused=namedStudyActionHomes.has(focused);
   // Move one existing action, never create a duplicate or change the pool.
   for(const [button,marker] of namedStudyActionHomes){
-    if(button!==eligible&&marker.isConnected&&marker.nextSibling!==button)marker.after(button);
+    if(button!==eligible){
+      if(button.hasAttribute('data-named-study-adjacent')){button.removeAttribute('data-named-study-adjacent');button.removeAttribute('aria-label');}
+      if(marker.isConnected&&marker.nextSibling!==button)marker.after(button);
+    }
   }
   if(eligible){
+    if(!eligible.hasAttribute('data-named-study-adjacent'))eligible.dataset.namedStudyAdjacent='';
+    const label=eligible.textContent+' · '+pair.entry.name+' and '+pair.second.name;
+    if(eligible.getAttribute('aria-label')!==label)eligible.setAttribute('aria-label',label);
     if(pair.practice&&answer.previousElementSibling!==eligible)answer.before(eligible);
     else if(!pair.practice&&answer.nextElementSibling!==eligible)answer.after(eligible);
   }
@@ -4343,6 +4350,10 @@ function refreshStudyLabels(onlyMode=null) {
     const namedReferenceSuffix=namedReference&&namedReference.stage!==ADDITIONAL_TASTING_SCOPE?' · '+namedReference.stage.slice('Additional '.length).toLowerCase():'';
     const label=namedStrength?(matching?`Resume named ${namedStrengthUnitLabel(namedStrength.unit)} (${position})`:`Study named ${namedStrengthUnitLabel(namedStrength.unit)} (${available.count})`):namedPrice?(matching?`Resume named prices (${position})`:`Study named prices (${available.count})`):namedPairing?(matching?`Resume named pairings (${position})`:`Study named pairings (${available.count})`):namedReference?(matching?`Resume named independent pair${namedReferenceSuffix} (${position})`:`Study named independent pair${namedReferenceSuffix} (${available.count})`):namedBuild?(matching?`Resume named builds · ${focusStage} (${position})`:`Study named builds · ${focusStage} (${available.count})`):named?(matching?`Resume named pair · ${named.stage.toLowerCase()} (${position})`:`Study named pair · ${named.stage.toLowerCase()} (${available.count})`):orderingLabel?(matching?`Resume ${orderingLabel} (${position})`:`Study ${orderingLabel} (${available.count})`):dishCombo?(matching?`Resume recorded combination choices (${position})`:`Study recorded combination choices (${available.count})`):dishOptions?(matching?`Resume recorded ordering options (${position})`:`Study recorded ordering options (${available.count})`):dishSpecial?(matching?`Resume published dish special rates (${position})`:`Study published dish special rates (${available.count})`):programPrice?(matching?`Resume program group rates (${position})`:`Study program group rates (${available.count})`):special?(matching?`Resume published special rates (${position})`:`Study published special rates (${available.count})`):focusStage?(matching?`Resume ${focusStage} (${position})`:`Study ${focusStage} (${available.count})`):matching ? `${resume} (${position})` : `${start} (${available.count})`;
     if(button.textContent!==label)button.textContent=label;
+    if(button.hasAttribute('data-named-study-adjacent')){
+      const pair=exactNamedDrinkComparison(state.query);
+      if(pair){const accessible=label+' · '+pair.entry.name+' and '+pair.second.name;if(button.getAttribute('aria-label')!==accessible)button.setAttribute('aria-label',accessible);}
+    }
   }
 }
 // A distinct named-product search may have zero ordinary profile matches.
@@ -4483,7 +4494,7 @@ function syncStudySelection(results,navigationCounts) {
   reconcileActiveStudySelection(pools,changedPracticeSources);
   showChangedStudySources(changedPracticeSources);
   refreshStudyLabels();
-  placeNamedStudyAction();
+  placeNamedStudyAction(pools);
   button.title = referencePracticeSelected()?'Practice separately sourced independent tasting references':namedPrimaryStudyPair()&&pools.tasting.length===2?'Practice only the two named, source-backed tasting references':pools.tasting.length ? 'Practice up to ten drinks from these results' : 'No source-backed tasting cards in these results';
   buildButton.title = 'Practice up to ten exact original training sheets from these results';
 }
