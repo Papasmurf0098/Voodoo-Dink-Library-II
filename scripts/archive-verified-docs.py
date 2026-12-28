@@ -104,7 +104,7 @@ def main():
     manifest_path.write_bytes(manifest_bytes)
     INDEX.write_text(json.dumps(updated, indent=2) + '\n')
     test_path.write_text(
-        "import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {createHash} from 'node:crypto';\n"
+        "import {retainedCandidate} from '../scripts/verified-candidate-history.mjs';import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {createHash} from 'node:crypto';\n"
         f"const root=new URL('../',import.meta.url),sourceCommit='{commit}',sourceTree='{tree}';\n"
         'const fixed=' + json.dumps(files) + ';\n'
         f"test('{source} archive is byte-identical to five verified main files',()=>{{const m=JSON.parse(readFileSync(new URL('{manifest_path}',root),'utf8'));"
@@ -117,7 +117,7 @@ def main():
         "const row=JSON.parse(readFileSync(new URL('audits/docs-archive-index.json',root),'utf8')).archives.find(r=>r.revision==="+str(source)+");"
         "assert.deepEqual(row,{revision:"+str(source)+",sourceCommit,sourceTree,manifest,manifestSha256:createHash('sha256').update(raw).digest('hex'),archivedBytes:fixed.reduce((n,f)=>n+f.bytes,0)});"
         "assert.ok(next.includes('](audits/docs-archive-index.json)'));assert.ok(readme.includes('](audits/docs-archive-index.json)'));"
-        f"for(let i={source+1};i<={target};i++)assert.ok(next.includes('Candidate '+i),'missing '+i);}});\n"
+        f"for(let i={source+1};i<={target};i++)assert.ok(retainedCandidate(next,i,root),'missing '+i);}});\n"
     )
     print(f"Archived {len(files)} exact files, {manifest['archivedBytes']} bytes from {commit}.")
 
