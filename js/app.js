@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1349;
+const APP_REVISION = 1350;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -8017,13 +8017,27 @@ function sharedComparisonContext(origin){
   const {primary,dish:second}=table;
   return {id:'table:'+primary.id+'|'+second.id,name:primary.name+' + '+second.name,shared:true,primary,second};
 }
+// For a pending food-menu recovery, verify the exact price history against
+// catalog links and the scoped numeric placement; this retains a dormant
+// comparison key, never a live dish or availability claim.
+function pendingSharedPriceMemberMatches(entry){
+  const origin=returnOrigin,price=activeRegularDrinkPriceQuery(),primary=state.pendingDish,second=tablePairing?.second;
+  if(origin?.kind!=='regular-price-member'||price?.kind!=='overview'||!primary||!second||primary===second||
+     origin.scope!==''||origin.overviewTable!==JSON.stringify([primary,second])||origin.savedGroup!==state.savedGroup||
+     origin.route!==routeUrl(location.pathname,{...state,selectedId:null,dish:primary}))return false;
+  const group=state.scope==='favorites'?activeSavedGroup():null,members=group?new Set(group.ids):null;
+  const candidates=filterCatalog(state.entries,{...state,dish:primary,pendingDish:'',selectedId:null},{members})
+    .filter(item=>hasExactTablePairing(item,primary,second));
+  return regularPricePlacementGroups(candidates,'query',price).some(item=>item.key===origin.placement&&item.rows.some(row=>row.entry.id===entry.id));
+}
 function pendingSharedComparisonKey(origin){
   if(!origin||history.length<2||!state.foodUnavailable||!state.pendingDish||
-     returnId!==origin.id||returnOrigin?.kind!=='table-pairing'||history.state?.voodoo?.depth!==1||
-     tablePairing?.primary!==state.pendingDish||returnOrigin.dish!==tablePairing.primary||
-     returnOrigin.second!==tablePairing.second||!tablePairing.open||
-     returnOrigin.picker===true&&tablePairing.drink!==origin.id||
+     returnId!==origin.id||history.state?.voodoo?.depth!==1||
+     tablePairing?.primary!==state.pendingDish||!tablePairing.open||
      !hasExactTablePairing(origin,tablePairing.primary,tablePairing.second))return '';
+  const direct=returnOrigin?.kind==='table-pairing'&&returnOrigin.dish===tablePairing.primary&&returnOrigin.second===tablePairing.second&&
+    (returnOrigin.picker!==true||tablePairing.drink===origin.id);
+  if(!direct&&!pendingSharedPriceMemberMatches(origin))return '';
   return 'table:'+tablePairing.primary+'|'+tablePairing.second;
 }
 function comparisonDishCandidateContext(origin,choice=currentComparisonDishChoice()) {
