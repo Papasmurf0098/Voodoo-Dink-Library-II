@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1295;
+const APP_REVISION = 1296;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -3818,10 +3818,8 @@ function renderRegularPriceScan(results,visible){
   renderProgramPriceScope('drinkRegularPriceScope',regularPriceScopeReference(visibleRates,scope),false);
   return active?scope:'';
 }
-function renderResults({ appendFrom = 0, navigationCounts = createNavigationCounts(), results = getFiltered(navigationCounts) } = {}) {
-  const visible = results.slice(0, state.visible);
-  const ids = visible.map(entry => entry.id);
-  const exactStrength=activeExactStrengthQuery(),exactPrice=activeRegularDrinkPriceQuery(),exactAvailability=activeMenuAvailabilityQuery();
+// Keep dated query context and its native disclosure stable across practice detours.
+function renderRecordedQueryNotes(results,visible,exactPrice=activeRegularDrinkPriceQuery(),exactAvailability=activeMenuAvailabilityQuery()) {
   const priceNote=document.querySelector('#drinkPriceLookupScope');
   const matchedSource=exactPrice?visible.flatMap(entry=>matchingRegularDrinkPriceRates(entry,exactPrice,state.menuSection))[0]:null;
   const priceLink=matchedSource&&safeUrl(matchedSource.sourceUrl);
@@ -3831,12 +3829,18 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
   const priceNoticeSignature=JSON.stringify([state.query,state.menuSection,noteMarkup]);
   if(renderedPriceNoticeSignature!==priceNoticeSignature){if(priceNote.contains(document.activeElement))elements.resultCount.focus({preventScroll:true});priceNote.innerHTML=noteMarkup;renderedPriceNoticeSignature=priceNoticeSignature;}
   priceNote.hidden=!exactPrice||Boolean(studyRound);
-  renderCollectionPriceRecoveryReturn();
   const availabilityNote=document.querySelector('#drinkAvailabilityLookupScope');
   const availabilitySource=exactAvailability?getWhiskeyMenuAvailabilityQualifier(results[0]||state.entries.find(entry=>{const row=getWhiskeyMenuAvailabilityQualifier(entry);return row&&(exactAvailability==='all'||row.kind===exactAvailability); })):null;
   const availabilityMarkup=exactAvailability?`${results.length} ${results.length===1?'profile':'profiles'} with ${exactAvailability==='limited'?'dated limited availability markers':exactAvailability==='supplies-last'?'dated while-supplies-last section wording':'dated limited or while-supplies-last menu wording'} in this selection. Menu evidence, not current stock; missing markers do not establish availability.${availabilitySource?` Checked ${escapeHtml(availabilitySource.checkedAt)}.${availabilitySourceLink(availabilitySource.sourceUrl,availabilitySource.checkedAt,'menu availability roster')}`:''}`:'';
   if(availabilityNote.innerHTML!==availabilityMarkup){if(availabilityNote.contains(document.activeElement))elements.resultCount.focus({preventScroll:true});availabilityNote.innerHTML=availabilityMarkup;}
   availabilityNote.hidden=!exactAvailability||Boolean(studyRound)||Boolean(searchTimer)||searchComposing;
+}
+function renderResults({ appendFrom = 0, navigationCounts = createNavigationCounts(), results = getFiltered(navigationCounts) } = {}) {
+  const visible = results.slice(0, state.visible);
+  const ids = visible.map(entry => entry.id);
+  const exactStrength=activeExactStrengthQuery(),exactPrice=activeRegularDrinkPriceQuery(),exactAvailability=activeMenuAvailabilityQuery();
+  renderRecordedQueryNotes(results,visible,exactPrice,exactAvailability);
+  renderCollectionPriceRecoveryReturn();
   const regularPriceScan=renderRegularPriceScan(results,visible);
   const searchContext = JSON.stringify([state.trainingOnly,state.trainingField,state.ingredientsOnly,state.tastingOnly,state.tastingStage,normalizeText(state.query),(state.ingredientsOnly||state.trainingOnly&&state.trainingField==='ingredients'||state.tastingOnly)&&isQuotedWordQuery(state.query),state.flavor,exactStrength,exactPrice,state.menuSection,regularPriceScan,state.strengthScope==='label-check-needed',numericStrengthEvidenceActive()]);
   const reference=results.length?'':sourceOnlyReferenceLabel();
@@ -5088,6 +5092,9 @@ function closeStudy({restoreFocus=false,discard=false}={}) {
   }
   studyRound = null;
   renderCollectionPriceRecoveryReturn();
+  if(!localDishStudyMode(mode)&&mode!=='price'&&!searchTimer&&!searchComposing&&(activeRegularDrinkPriceQuery()||activeMenuAvailabilityQuery())){
+    const results=getFiltered();renderRecordedQueryNotes(results,results.slice(0,state.visible));
+  }
   document.querySelector('.dish-ordering-shortcuts').hidden=false;
   refreshLabelCandidateActions();renderLabelChecklistExport();
   if(previous){
