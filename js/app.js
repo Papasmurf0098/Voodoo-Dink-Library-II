@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1240;
+const APP_REVISION = 1241;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -660,6 +660,7 @@ function renderShell() {
             <p id="tablePairingCount" role="status" aria-atomic="true"></p>
             <details id="tablePairingSeparateNonalcoholic" class="table-separate-nonalcoholic" hidden>
               <summary aria-describedby="tablePairingCount">Separate non-alcoholic options</summary>
+              <button id="tableSeparateFirstPriceJump" type="button" class="text-button table-separate-navigation" data-action="table-separate-first-price" aria-describedby="tableSeparateRegularPriceScope" hidden disabled>First recorded price ↓</button>
               <p id="tableSeparateScope">There is no reviewed menu-listed non-alcoholic suggestion for both dishes. This is an evidence gap, not a claim that a shared pairing is impossible. These are separate editorial suggestions; confirm the current recipe and service.</p>
               <div id="tableSeparateSearchControls" class="table-separate-search" hidden>
                 <label for="tableSeparateSearch">Find a separate drink by name</label>
@@ -1819,6 +1820,17 @@ function handleClick(event) {
        !actionTarget.isConnected||actionTarget!==document.querySelector('#tablePairingJump'))return;
     tablePairing.open=true;renderTablePairing(getFiltered());syncUrl();
     field.focus({preventScroll:true});field.scrollIntoView?.({block:'center',behavior:'instant'});return;
+  }
+  if(action==='table-separate-first-price'){
+    const detail=document.querySelector('#tablePairingSeparateNonalcoholic'),button=document.querySelector('#tableSeparateFirstPriceJump'),scope=regularPriceScanKey();
+    if(searchTimer||searchComposing||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||!tablePairing?.open||
+       detail.hidden||!detail.open||actionTarget!==button||button.hidden||button.disabled||button.closest('[hidden],[inert]'))return;
+    const prospect=separateTableProspect(tablePairing.primary,tablePairing.second),choice=firstSeparatePricedChoice(prospect,scope);
+    if(!choice||button.dataset.scopeKey!==prospect.previewKey||button.dataset.priceDrink!==choice.entry.id||button.dataset.priceDish!==choice.dish.id)return;
+    const target=[...detail.querySelectorAll('.table-separate-open')].find(node=>node.dataset.drinkId===choice.entry.id&&node.dataset.separateDish===choice.dish.id);
+    const rate=document.getElementById(choice.rateId);
+    if(!target||!rate||!rate.querySelector('.table-separate-scan-price')||target.nextElementSibling!==rate)return;
+    target.focus({preventScroll:true});target.scrollIntoView?.({block:'center',behavior:'instant'});checkpointCollectionPosition();return;
   }
   if(action==='table-separate-second-jump'||action==='table-separate-first-return'){
     const detail=document.querySelector('#tablePairingSeparateNonalcoholic'),forward=action==='table-separate-second-jump';
@@ -5474,6 +5486,7 @@ function clearSeparateTableOptions(){
   document.querySelector('#tableSeparateSearchCount').textContent='';
   renderedSeparateOptionsMarkup='';
   renderProgramPriceScope('tableSeparateRegularPriceScope',null,false);
+  refreshSeparateFirstPriceJump(null,'');
   if(content.innerHTML)content.replaceChildren();
 }
 function exactMenuNonalcoholicScope(){
@@ -5602,6 +5615,28 @@ function separateTablePalateMarkup(entry){
   // already explain their own identity and need no duplicate label.
   return preview+(entry.family==='Wine'&&!entry._previewScope&&/\b(?:19|20)\d{2}\b/.test(reference)?'<small class="preview-reference">'+escapeHtml(reference+' · confirm current vintage.')+'</small>':'');
 }
+// Price navigation points to an existing visible exact card, never an
+// unpriced or hidden result, and never creates another price citation.
+function firstSeparatePricedChoice(prospect,scope){
+  if(!prospect||prospect.selection.budget||!scope||regularPriceScanScope!==scope||studyRound)return null;
+  for(let index=0;index<prospect.shown.length;index++){
+    const row=prospect.shown[index].find(({entry})=>scopedRegularPrice(entry,scope));
+    if(row)return {entry:row.entry,dish:prospect.dishes[index],rateId:'tableSeparateRate'+index+'-'+row.entry.id};
+  }
+  return null;
+}
+function refreshSeparateFirstPriceJump(prospect,scope){
+  const button=document.querySelector('#tableSeparateFirstPriceJump'),detail=document.querySelector('#tablePairingSeparateNonalcoholic');
+  const choice=firstSeparatePricedChoice(prospect,scope);
+  if(!choice&&button===document.activeElement){
+    const field=document.querySelector('#tableSeparateSearch');
+    (!field.disabled&&detail.open&&!detail.hidden?field:detail.querySelector('summary')).focus({preventScroll:true});
+  }
+  button.hidden=!choice;button.disabled=!choice;button.dataset.scopeKey=choice?prospect.previewKey:'';
+  button.dataset.priceDrink=choice?.entry.id||'';button.dataset.priceDish=choice?.dish.id||'';
+  if(choice){button.setAttribute('aria-controls',choice.rateId);button.setAttribute('aria-label','First recorded price · '+choice.entry.name+' for '+choice.dish.name);}
+  else{button.removeAttribute('aria-controls');button.removeAttribute('aria-label');}
+}
 function renderSeparateTableOptions(primary,second,hasShared){
   const prospect=!hasShared&&second&&separateTableProspect(primary.id,second.id);
   if(!prospect){if(tablePairing&&!state.foodUnavailable&&!state.pendingDish){delete tablePairing.separatePreview;delete tablePairing.separateSearch;delete tablePairing.separateReasons;}clearSeparateTableOptions();return;}
@@ -5688,6 +5723,7 @@ function renderSeparateTableOptions(primary,second,hasShared){
     }
   }
   detail.hidden=false;
+  refreshSeparateFirstPriceJump(prospect,scanScope);
 }
 function exactSharedSelection(current,target){
   if(current.length!==target.length)return false;
