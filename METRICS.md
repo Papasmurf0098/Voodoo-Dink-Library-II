@@ -85,4 +85,6 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 1200: 2,406/zone,472 paths; [Archive](METRICS_HISTORY_through-1200.md).
 1209: 2,423/zone,478 paths; Compact Wine options −39%. [Archive](METRICS_HISTORY_through-1209.md).
 
-1217: 2,436/zone,484 paths. Simulated 320×568/root32: Beer 3 exact $7 entries, 3/3 described; first width185→205px; Brunch 5/5 described, 7 rate rows; both scan toggles219×146 center-hit; no overflow. Two native 17px checkboxes reported (label targets not measured here). Off removes prices, shared switch and budget guard verified. Actual phone/VoiceOver unverified. [Archive](METRICS_HISTORY_through-1217.md).
+1217: 2,436/zone,484 paths; Beer and Brunch price scope, controls, shared and budget guards verified. [Archive](METRICS_HISTORY_through-1217.md).
+
+1225: 2,449/zone,490 paths. Simulated320×568/root32 Study gaps 443/526/508→8/8/8px (tasting/build/pairing); answer heights 928/648/999→964/683/999; four exact blocks each, zero outside, no measured overflow/effective short targets. Explicit Study first, both controls center-hit, hidden answer before Reveal; synthetic practice ended. Physical device unverified. [Archive](METRICS_HISTORY_through-1225.md).

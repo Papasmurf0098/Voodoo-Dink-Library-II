@@ -4,7 +4,7 @@
 
 ## Current release
 
-Verified revision 1217: [PR306](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/306), 2,436 tests per zone, 484 exact paths. Live simulated Beer/Brunch price workflows; actual device/disconnect unverified.
+Verified revision 1225: [PR307](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/307), 2,449 tests per zone, 490 exact paths. Live simulated comparison and Study workflows; actual device/disconnect unverified.
 
 ## Quick guide
 
@@ -158,10 +158,12 @@ Future archives: run `python scripts/archive-verified-docs.py SOURCE_REV TARGET_
 
 **1183**: [Guide](README_HISTORY_through-1183.md); [Handoff](NEXT_SESSION_HISTORY_through-1183.md); [Backlog](BACKLOG_HISTORY_through-1183.md); [Metrics](METRICS_HISTORY_through-1183.md); [Notes](RELEASE_NOTES_HISTORY_through-1183.md).
 
-**1194**: [Guide](README_HISTORY_through-1194.md); [Handoff](NEXT_SESSION_HISTORY_through-1194.md); [Backlog](BACKLOG_HISTORY_through-1194.md); [Metrics](METRICS_HISTORY_through-1194.md); [Notes](RELEASE_NOTES_HISTORY_through-1194.md). [Manifest](audits/docs-archive-through-1194.json).
+**1194**: [Guide](README_HISTORY_through-1194.md); [Handoff](NEXT_SESSION_HISTORY_through-1194.md); [Backlog](BACKLOG_HISTORY_through-1194.md); [Metrics](METRICS_HISTORY_through-1194.md); [Notes](RELEASE_NOTES_HISTORY_through-1194.md).
 
-**1200**: [Guide](README_HISTORY_through-1200.md); [Handoff](NEXT_SESSION_HISTORY_through-1200.md); [Backlog](BACKLOG_HISTORY_through-1200.md); [Metrics](METRICS_HISTORY_through-1200.md); [Notes](RELEASE_NOTES_HISTORY_through-1200.md). [Manifest](audits/docs-archive-through-1200.json).
+**1200**: [Guide](README_HISTORY_through-1200.md); [Handoff](NEXT_SESSION_HISTORY_through-1200.md); [Backlog](BACKLOG_HISTORY_through-1200.md); [Metrics](METRICS_HISTORY_through-1200.md); [Notes](RELEASE_NOTES_HISTORY_through-1200.md).
 
-**1209**: [Guide](README_HISTORY_through-1209.md); [Handoff](NEXT_SESSION_HISTORY_through-1209.md); [Backlog](BACKLOG_HISTORY_through-1209.md); [Metrics](METRICS_HISTORY_through-1209.md); [Notes](RELEASE_NOTES_HISTORY_through-1209.md). [Manifest](audits/docs-archive-through-1209.json).
+**1209**: [Guide](README_HISTORY_through-1209.md); [Handoff](NEXT_SESSION_HISTORY_through-1209.md); [Backlog](BACKLOG_HISTORY_through-1209.md); [Metrics](METRICS_HISTORY_through-1209.md); [Notes](RELEASE_NOTES_HISTORY_through-1209.md).
 
-**1217**: [Guide](README_HISTORY_through-1217.md); [Handoff](NEXT_SESSION_HISTORY_through-1217.md); [Backlog](BACKLOG_HISTORY_through-1217.md); [Metrics](METRICS_HISTORY_through-1217.md); [Notes](RELEASE_NOTES_HISTORY_through-1217.md). [Manifest](audits/docs-archive-through-1217.json).
+**1217**: [Guide](README_HISTORY_through-1217.md); [Handoff](NEXT_SESSION_HISTORY_through-1217.md); [Backlog](BACKLOG_HISTORY_through-1217.md); [Metrics](METRICS_HISTORY_through-1217.md); [Notes](RELEASE_NOTES_HISTORY_through-1217.md).
+
+**1225**: [Guide](README_HISTORY_through-1225.md); [Handoff](NEXT_SESSION_HISTORY_through-1225.md); [Backlog](BACKLOG_HISTORY_through-1225.md); [Metrics](METRICS_HISTORY_through-1225.md); [Notes](RELEASE_NOTES_HISTORY_through-1225.md). [Manifest](audits/docs-archive-through-1225.json).
