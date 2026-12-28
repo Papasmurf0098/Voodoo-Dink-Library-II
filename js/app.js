@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1225;
+const APP_REVISION = 1226;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -5177,7 +5177,13 @@ function renderProgramPriceScope(id,rate,dish) {
   const url=rate&&safeUrl(rate.sourceUrl);
   const markup=rate&&url?rate.comboOnly?comboPriceMarkup(rate):rate.brunchPrices?`Published Brunch menu: Sat–Sun open–3 PM${rate.brunchBottomless?'; 2-hour limit for Bottomless':''}.${rate.brunchDaily?' Separate Daily Special: dine-in only, Sat–Sun open–3 PM; charging unit and duration not restated.':''} Checked ${escapeHtml(rate.checkedAt)}; confirm current price, unit and eligibility. <a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated brunch price source (opens in new tab)">Menu source ↗</a>`:rate.regular?`Published ${escapeHtml(rate.service)} regular menu prices. Checked ${escapeHtml(rate.checkedAt)}; confirm current price and portion. <a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular menu price source (opens in new tab)">Menu source ↗</a>`:`Published ${escapeHtml(rate.program)} rates · ${dish&&rate.window?`general program window: ${escapeHtml(rate.window)} Row-specific conditions below.`:escapeHtml(rate.scope)+'.'} Checked ${escapeHtml(rate.checkedAt)}; confirm current price${dish?', portion and eligibility':' and eligibility'}. <a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated venue program price source (opens in a new tab)">Menu source ↗</a>`:'';
   if(node.innerHTML!==markup){
-    if(node.contains(document.activeElement))(id==='tablePairingPriceScope'?document.querySelector('#tablePairingSelect'):dish?document.querySelector('#dishLookupInput'):elements.resultCount)?.focus({preventScroll:true});
+    if(node.contains(document.activeElement)){
+      const tableToggle=id==='tableSeparateRegularPriceScope'?document.querySelector('#tableRegularPriceToggle'):null;
+      const fallback=tableToggle&&!tableToggle.hidden&&!tableToggle.disabled?tableToggle
+        :(id==='tablePairingPriceScope'||id==='tableSeparateRegularPriceScope')?document.querySelector('#tablePairingSelect')
+        :dish?document.querySelector('#dishLookupInput'):elements.resultCount;
+      fallback?.focus({preventScroll:true});
+    }
     node.innerHTML=markup;
   }
   node.hidden=!markup;
