@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1524;
+const APP_REVISION = 1525;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -1313,7 +1313,7 @@ function bindEvents() {
   elements.profilePanel.addEventListener('submit',event=>{
     if (event.target.id === 'groupForm') { event.preventDefault(); addCurrentGroup(); }
   });
-  elements.profilePanel.addEventListener('compositionstart',event=>{ if(event.target.id==='compareSearch') compareComposing.add(event.target); });
+  elements.profilePanel.addEventListener('compositionstart',event=>{ if(event.target.id==='compareSearch'){compareComposing.add(event.target);syncComparePriceTastingContext();} });
   elements.profilePanel.addEventListener('input', (event) => {
     if (event.target.id === 'compareSearch' && !event.isComposing && !compareComposing.has(event.target)) { renderCompareResults(event.target.value); rememberProfilePosition(); }
   });
@@ -8622,6 +8622,23 @@ function comparisonLookupEvidenceMarkup(entry,query){
   const label=recordedStrengthConflict(entry)?'Menu differs · check label':info.label;
   return `<span class="compare-lookup-evidence" data-compare-lookup-evidence="${info.status}">${escapeHtml(label)}</span>`;
 }
+// Keep the current candidate lookup separate from the chosen comparison.
+// Its evidence is valid only while the exact matched candidate stays in the
+// current search and active scopes; the origin is deliberately not evaluated.
+const comparePriceTastingSnapshots=new WeakMap();
+function syncComparePriceTastingContext(){
+  const results=elements.profilePanel.querySelector('#compareResults'),output=elements.profilePanel.querySelector('#compareOutput'),section=output?.querySelector('#comparePriceTastingContext');
+  if(!section)return;
+  const snapshot=results&&comparePriceTastingSnapshots.get(results),entry=state.entries.find(item=>item.id===output.dataset.compareId);
+  const field=elements.profilePanel.querySelector('#compareSearch');
+  const match=snapshot&&entry&&field&&!compareComposing.has(field)&&snapshot.query===results.dataset.query&&snapshot.query===field.value&&snapshot.ids.has(entry.id),price=match?snapshot.price:null;
+  const rates=price?matchingRegularDrinkPriceRates(entry,price,snapshot.section):[],rows=price?priceTastingRows(entry,price):[];
+  if(!rates.length||!rows.length){section.hidden=true;section.classList.remove('compare-row');section.replaceChildren();return;}
+  const context=tastingSummary(entry);
+  const markup='<h4>Candidate lookup match · '+escapeHtml(entry.name)+'</h4><p class="comparison-hint">Origin not evaluated by this candidate lookup. Separate recorded price and tasting references, not verified venue taste; confirm current price and bottle or recipe.</p><ul>'+rates.map(rate=>'<li><strong>'+escapeHtml(rate.rate)+'</strong> · '+escapeHtml((rate.section==='brunch'?'Brunch · ':'')+rate.heading)+' regular · checked '+escapeHtml(rate.checkedAt)+' · <a href="'+escapeAttribute(safeUrl(rate.sourceUrl))+'" target="_blank" rel="noopener noreferrer">Price source ↗</a></li>').join('')+'</ul><p class="service-scope">'+escapeHtml(context.label)+(context.scope?' · '+escapeHtml(context.scope):'')+'</p><ul>'+rows.map(row=>'<li><b>'+escapeHtml(row.field)+':</b> '+escapeHtml(row.line)+'</li>').join('')+'</ul>';
+  if(section.innerHTML!==markup)section.innerHTML=markup;
+  section.classList.add('compare-row');section.hidden=false;
+}
 function compareChoices(entries,origin=null,exactStrength=null,priceQuery=null,priceSection='') {
   return entries.map((entry) => `<button type="button" class="compare-option" data-action="compare-choice" data-compare-id="${escapeAttribute(entry.id)}"><strong>${escapeHtml(entry.name)}</strong><span>${escapeHtml(entry.category)}${entry.menu?.status === 'not-found' ? ' · Historical reference' : ''}</span>${entry.producer? `<span>Reference producer: ${escapeHtml(entry.producer)}</span>`:''}${exactStrength?`<span>${escapeHtml(formatStrength(entry.strength))}${exactStrength.unit==='proof'?' · '+escapeHtml(String(entry.strength.proof))+' proof':''} · Numeric product reference</span>`:''}${comparisonLookupEvidenceMarkup(entry,exactStrength)}${priceQuery?matchingRegularDrinkPriceRates(entry,priceQuery,priceSection).map(rate=>`<span class="compare-price-match"><strong>${escapeHtml(rate.rate)}</strong> · ${escapeHtml(rate.section==='brunch'?'Brunch · '+rate.heading:rate.heading)} regular</span>`).join(''):''}${priceQuery?.ingredientWords?ingredientMatchLines(entry,'"'+priceQuery.ingredientWords+'"').slice(0,4).map(line=>'<span class="compare-ingredient-match">Recorded wording: '+escapeHtml(line)+'</span>').join(''):''}${priceQuery?.tastingStage?priceTastingRows(entry,priceQuery).slice(0,4).map(row=>'<span class="compare-tasting-match">'+escapeHtml(tastingSummary(entry).label+' · '+row.field+': '+row.line)+'</span>').join(''):''}${origin?relatedReasonMarkup(origin,entry):''}</button>`).join('');
 }
@@ -8880,6 +8897,7 @@ function renderCompareResults(query,{visible=COMPARE_STEP,append=false,librarySe
   const status = elements.profilePanel.querySelector('#compareStatus');
   const more = elements.profilePanel.querySelector('[data-action="compare-more"]');
   if (!origin || !results || !status || !more) return;
+  comparePriceTastingSnapshots.delete(results);syncComparePriceTastingContext();
   const normalized = normalizeText(query);
   const exactStrength=parseReferenceStrengthQuery(query);
   const sourceButton=elements.profilePanel.querySelector('[data-action="compare-source-scope"]');
@@ -8928,6 +8946,7 @@ function renderCompareResults(query,{visible=COMPARE_STEP,append=false,librarySe
     if(sourceButton.hidden&&document.activeElement===sourceButton)elements.profilePanel.querySelector('#compareSearch')?.focus({preventScroll:true});
   }
   const matches=sourceScoped?sourceMatches:allMatches;
+  if(priceQuery?.tastingStage&&priceQuery.valid!==false){comparePriceTastingSnapshots.set(results,{query,price:priceQuery,section:priceSection,ids:new Set(matches.map(entry=>entry.id))});syncComparePriceTastingContext();}
   const count=Math.min(matches.length,Math.max(COMPARE_STEP,Math.trunc(Number(visible))||COMPARE_STEP));
   if (append && same && previous===results.children.length && previous<count) {
     results.insertAdjacentHTML('beforeend',compareChoices(matches.slice(previous,count),null,exactStrength,priceQuery,priceSection));
@@ -9432,6 +9451,7 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen,confirmatio
     ${independentCount?`<button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-tasting" aria-controls="compareIndependentTasting">Jump to additional tasting (${independentCount} reference${independentCount===1?'':'s'}) ↓</button>`:''}
     ${trainingMarkup||ingredientMarkup?`<button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-recipe" aria-controls="${trainingMarkup?'compareTraining':'compareIngredientRow'}">Jump to ${trainingMarkup?'original training builds':'recorded ingredients'} ↓</button>`:''}
     <div class="compare-columns compare-name-row"><div><strong>${escapeHtml(left.name)}</strong>${tastingEvidenceScopeMarkup(contexts.get(left.id))}</div><div><strong>${escapeHtml(right.name)}</strong>${tastingEvidenceScopeMarkup(contexts.get(right.id))}<button type="button" class="text-button compare-open-profile" data-action="compare-open-profile" data-profile-id="${escapeAttribute(right.id)}" aria-label="Open ${escapeAttribute(right.name)} profile">Open profile ↗</button></div></div>
+    <section id="comparePriceTastingContext" hidden></section>
     ${comparisonTwoTastingMarkup([left,right],directTwo)}
     ${comparisonSharedPalateMarkup([left,right],contexts)}
     ${tastingRows.map(row=>directTasting===row[0]?directPrimaryTastingMarkup([left,right],row[1],contexts,row[0]):comparisonRowMarkup(row,[left,right])).join('')}
@@ -9456,7 +9476,7 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen,confirmatio
   restoreComparisonPairingOpen(output,pairListsOpen);
   updateCompareDishControl(output,left,right);
   if (!restoring) {
-    refreshCompareCandidateScope({followChoice:true});
+    refreshCompareCandidateScope({followChoice:true});syncComparePriceTastingContext();
     output.querySelector('#compareHeading').focus();
     checkpointComparisonPosition();
   }
