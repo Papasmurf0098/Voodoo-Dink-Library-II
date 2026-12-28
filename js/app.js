@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1481;
+const APP_REVISION = 1482;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -1072,6 +1072,7 @@ function currentLibraryControl(target,key) {
 // input method is composing new text. Preserve the committed result deck,
 // URL and focus; only hide/disable query-dependent shortcuts.
 function hidePendingSearchReferenceActions(){
+  suspendPendingCandidateChecklist();
   document.querySelector('#drinkAvailabilityLookupScope').hidden=true;
   document.querySelector('#drinkPriceLookupScope').hidden=true;
   document.querySelector('#drinkRegularPriceComparison').hidden=true;
@@ -12828,10 +12829,18 @@ function clearLabelChecklistFallback(){
   }
   labelChecklistOrigin='copy-label-checklist';
 }
+function suspendPendingCandidateChecklist(){
+  if(labelChecklistMode()!=='candidates')return;
+  const wrap=document.querySelector('#labelChecklistExport');
+  wrap.hidden=true;
+  for(const button of wrap.querySelectorAll('[data-action="copy-label-checklist"],[data-action="show-label-checklist"]'))button.disabled=true;
+  labelChecklistKey='pending-candidates';
+  clearLabelChecklistFallback();
+}
 function renderLabelChecklistExport(results=null){
   const wrap=document.querySelector('#labelChecklistExport'),button=wrap.querySelector('[data-action="copy-label-checklist"]');
   const mode=labelChecklistMode(),candidates=mode==='candidates';
-  const members=studyRound||state.selectedId||candidates&&searchTimer?[]:labelChecklistMembers(mode,results),key=mode+'|'+members.map(e=>e.id).join('|');
+  const members=studyRound||state.selectedId||candidates&&(searchTimer||searchComposing)?[]:labelChecklistMembers(mode,results),key=mode+'|'+members.map(e=>e.id).join('|');
   wrap.hidden=!members.length;button.disabled=!members.length;wrap.querySelector('[data-action="show-label-checklist"]').disabled=!members.length;
   const label=(candidates?'Copy candidate checklist':'Copy label checklist')+(members.length?' ('+members.length+')':'');
   if(button.textContent!==label)button.textContent=label;
@@ -12868,7 +12877,7 @@ function formatLabelChecklist(members,mode='saved'){
 function prepareLabelChecklist(actionTarget,action){
   const button=document.querySelector('[data-action="'+action+'"]');
   const mode=labelChecklistMode();
-  if(actionTarget!==button||!button.isConnected||button.disabled||button.closest('[hidden],[inert]')||state.selectedId||studyRound||!mode||mode==='candidates'&&searchTimer)return;
+  if(actionTarget!==button||!button.isConnected||button.disabled||button.closest('[hidden],[inert]')||state.selectedId||studyRound||!mode||mode==='candidates'&&(searchTimer||searchComposing))return;
   refreshFavoritesFromStorage();refreshGroupsFromStorage();
   const members=renderLabelChecklistExport(),key=labelChecklistKey;
   if(!members.length||mode!==labelChecklistMode())return;
@@ -12886,7 +12895,7 @@ async function copyLabelChecklist(actionTarget){
   const request=prepareLabelChecklist(actionTarget,'copy-label-checklist');
   if(!request)return;
   const {attempt,key,mode,text}=request;
-  const current=()=>attempt===labelChecklistAttempt&&key===labelChecklistKey&&labelChecklistMode()===mode&&!state.selectedId&&!studyRound&&!(mode==='candidates'&&searchTimer);
+  const current=()=>attempt===labelChecklistAttempt&&key===labelChecklistKey&&labelChecklistMode()===mode&&!state.selectedId&&!studyRound&&!(mode==='candidates'&&(searchTimer||searchComposing));
   try{
     await navigator.clipboard.writeText(text);
     if(current())showToast(mode==='candidates'?'Candidate checklist copied':'Label checklist copied');
