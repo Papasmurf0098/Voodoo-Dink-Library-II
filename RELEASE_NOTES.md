@@ -108,3 +108,4 @@ Candidate 1255–1260: focus recovery, stable redraws, generic pairing language,
 - 1282: 2555/zone,532 paths. Exact price/ingredient words and scoped returns. [PR315](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/315) · [1282](RELEASE_NOTES_HISTORY_through-1282.md).
 - 1288: 2565/zone,538 paths. Price notice −40%; scoped table ingredient return. [PR316](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/316) · [1288](RELEASE_NOTES_HISTORY_through-1288.md).
 - 1294: 2577/zone,544 paths. Reciprocal collection budget and practice recovery. [PR317](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/317) · [1294](RELEASE_NOTES_HISTORY_through-1294.md).
+- 1303: 2597/zone,550 paths. Spoken cost and exact section/ingredient budgets, practice context. [PR318](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/318) · [1303](RELEASE_NOTES_HISTORY_through-1303.md).
