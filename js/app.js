@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1227;
+const APP_REVISION = 1228;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -1977,7 +1977,14 @@ function handleClick(event) {
     const scan=tableRegularPriceProspect(current,scope);
     if(!scan.count||toggle.dataset.scanKind!==scan.kind||toggle.dataset.scanPreview!==scan.previewKey)return;
     regularPriceScanScope=regularPriceScanScope===scope?'':scope;
+    const revealSeparate=scan.kind==='separate'&&regularPriceScanScope===scope;
     renderLibrary();
+    // The local Show prices action explicitly asks to see these rows.
+    // Hiding prices and the catalog-wide toggle leave disclosure alone.
+    if(revealSeparate){
+      const detail=document.querySelector('#tablePairingSeparateNonalcoholic');
+      if(!detail.hidden&&toggle.dataset.scanKind==='separate'&&toggle.dataset.scanPreview===scan.previewKey)detail.open=true;
+    }
   } else if (action === 'toggle-regular-price-scan') {
     if(searchTimer)renderLibrary();
     const toggle=document.querySelector('#regularPriceScanToggle');
