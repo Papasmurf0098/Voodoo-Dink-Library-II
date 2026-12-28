@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1323;
+const APP_REVISION = 1324;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -958,6 +958,16 @@ function settlePendingSearch() {
 // A card touched during the debounce may belong to the previous selection.
 // Only activate the same named control if it survives the latest render.
 function currentLibraryControl(target,key) {
+  if(target.matches('.regular-price-member-open')){
+    if(state.selectedId||studyRound||searchComposing)return null;
+    const id=target.dataset.drinkId,placement=target.dataset.pricePlacement;
+    if(searchTimer)renderLibrary();
+    const detail=document.querySelector('#drinkRegularPriceComparison'),price=activeRegularDrinkPriceQuery(),scope=regularPriceScanKey();
+    const valid=(price||scope&&regularPriceScanScope===scope)&&regularPricePlacementGroups(getFiltered(),price?'query':scope,price).some(group=>group.key===placement&&group.rows.some(row=>row.entry.id===id));
+    const current=valid&&!detail.hidden&&detail.open&&[...detail.querySelectorAll('.regular-price-member-open')].find(node=>node.dataset.drinkId===id&&node.dataset.pricePlacement===placement&&!node.closest('[hidden],[inert],details:not([open])'));
+    if(!current){focusSearchResults();return null;}
+    current.focus({preventScroll:true});return current;
+  }
   if(target.matches('.table-separate-open')){
     if(state.selectedId||studyRound)return null;
     const {drinkId:id,tablePrimary:primary,tableSecondary:secondary,separateDish:choice}=target.dataset;
@@ -3854,10 +3864,10 @@ function renderRegularPriceComparison(results,scope,active,priceQuery=null){
   if(scopeNote.textContent!==scopeLabel)scopeNote.textContent=scopeLabel;
   const money=(cents,unit)=>'$'+(cents/100).toFixed(cents%100?2:0)+(unit?' '+unit:'');
   const names=rows=>rows.slice(0,3).map(row=>row.entry.name).join(', ')+(rows.length>3?' +'+(rows.length-3)+' more':'');
-  const markup=groups.map(({rate,unit,rows})=>{
+  const markup=groups.map(({key,rate,unit,rows})=>{
     const low=rows[0].cents,high=rows.at(-1).cents,heading=(rate.section==='brunch'?'Brunch · ':'')+rate.heading;
     const value=low===high?'<strong>'+escapeHtml(money(low,unit))+'</strong> · equal recorded amount for '+rows.length+' profiles':'<strong>Lowest '+escapeHtml(money(low,unit))+'</strong> · '+escapeHtml(names(rows.filter(row=>row.cents===low)))+'; <strong>highest '+escapeHtml(money(high,unit))+'</strong> · '+escapeHtml(names(rows.filter(row=>row.cents===high)))+' · '+rows.length+' priced profiles';
-    const members='<details class="regular-price-group-members"><summary aria-label="'+escapeAttribute(heading+': see all '+rows.length+' priced profiles')+'">See all '+rows.length+' priced profiles</summary><ul>'+rows.map(row=>'<li><span>'+escapeHtml(row.entry.name)+'</span> · <strong>'+escapeHtml(money(row.cents,unit))+'</strong></li>').join('')+'</ul></details>';
+    const members='<details class="regular-price-group-members"><summary aria-label="'+escapeAttribute(heading+': see all '+rows.length+' priced profiles')+'">See all '+rows.length+' priced profiles</summary><ul>'+rows.map(row=>'<li><button type="button" class="regular-price-member-open" data-drink-id="'+escapeAttribute(row.entry.id)+'" data-price-placement="'+escapeAttribute(key)+'" aria-label="'+escapeAttribute('Open '+row.entry.name+' · '+heading+' price reference')+'"><span>'+escapeHtml(row.entry.name)+'</span></button> · <strong>'+escapeHtml(money(row.cents,unit))+'</strong></li>').join('')+'</ul></details>';
     return '<li data-regular-price-group><b>'+escapeHtml(heading)+'</b> · '+value+'<small>'+escapeHtml(unit||'unit not separately stated')+(rate.window?' · '+escapeHtml(rate.window):'')+' · checked '+escapeHtml(rate.checkedAt)+' · <a href="'+escapeAttribute(rate.sourceUrl)+'" target="_blank" rel="noopener noreferrer" aria-label="'+escapeAttribute('Read '+heading+' menu price source checked '+rate.checkedAt+' (opens in a new tab)')+'">Menu source ↗</a></small>'+members+'</li>';
   }).join('');
   const signature=groups.length?JSON.stringify([scope,state.query,state.scope,state.savedGroup,groups.map(g=>[g.key,g.rows.map(r=>[r.entry.id,r.cents])]),markup]):'';
@@ -6761,7 +6771,7 @@ function renderDensityControl() {
 
 function openProfile(id, trigger = document.activeElement, {studyTrainingSource=null,studyIngredientSource=null,selectionJump=false,drinkQuestion='',drinkQuestionUnit='',drinkCompareId='',drinkPairingDishId=''} = {}) {
   if (closingProfile || profileBackPending || state.selectedId === id || !state.entries.some((entry) => entry.id === id)) return;
-  const fromSelection=selectionJump||trigger?.matches?.('.card-open,.table-pairing-open,.dish-example-open');
+  const fromSelection=selectionJump||trigger?.matches?.('.card-open,.table-pairing-open,.dish-example-open,.regular-price-member-open');
   const ingredientJump=drinkQuestion==='recorded'||!state.selectedId&&state.ingredientsOnly&&fromSelection;
   const tastingJump=drinkQuestion==='tasting'||!state.selectedId&&state.tastingOnly&&fromSelection;
   const trainingJump=drinkQuestion==='training'||trigger?.dataset?.referenceSource==='reverse'&&trigger.dataset.trainingOnly==='true';
@@ -6774,6 +6784,7 @@ function openProfile(id, trigger = document.activeElement, {studyTrainingSource=
     state.scrollY = window.scrollY;
     returnId = id;
     returnOrigin = drinkQuestion ? {kind:'drink-question',mode:drinkQuestion,...(drinkQuestion==='compare'?{second:drinkCompareId}:drinkQuestion==='pairing-check'?{dish:drinkPairingDishId}:{})}
+      : trigger?.matches?.('.regular-price-member-open') ? {kind:'regular-price-member',placement:trigger.dataset.pricePlacement,scope:activeRegularDrinkPriceQuery()?'':regularPriceScanKey(),route:routeUrl(location.pathname,{...state,dish:state.pendingDish||state.dish}),savedGroup:state.savedGroup}
       : trigger?.matches?.('.supplemental-result-link') ? {kind:'supplemental',product:productNoteJump}
       : trigger?.matches?.('.table-separate-open') ? {kind:'table-separate',dish:state.dish,second:tablePairing?.second,choice:trigger.dataset.separateDish,scopeKey:separateTableSelection()?.key}
       : trigger?.id==='tableDrinkOpen' ? {kind:'table-pairing',dish:state.dish,second:tablePairing?.second,picker:true}
@@ -7228,6 +7239,19 @@ function collectionReturnTarget(origin,id) {
   if(origin?.kind==='drink-question'){
     const target=drinkQuestionProspect(),button=document.querySelector('#drinkQuestionJump');
     return target?.entry.id===id&&target.mode===origin.mode&&(target.mode!=='compare'||target.second?.id===origin.second)&&(target.mode!=='pairing-check'||target.dish?.id===origin.dish)&&usable(button)?button:elements.resultCount;
+  }
+  if(origin?.kind==='regular-price-member'){
+    const price=activeRegularDrinkPriceQuery(),scope=regularPriceScanKey(),results=getFiltered();
+    if(origin.route!==routeUrl(location.pathname,{...state,dish:state.pendingDish||state.dish})||origin.savedGroup!==state.savedGroup||
+       origin.scope!==(price?'':scope)||!price&&!scope||studyRound||searchTimer||searchComposing||
+       !regularPricePlacementGroups(results,price?'query':scope,price).some(group=>group.key===origin.placement&&group.rows.some(row=>row.entry.id===id)))return elements.resultCount;
+    if(!price&&regularPriceScanScope!==scope){regularPriceScanScope=scope;renderResults({results});}
+    const detail=document.querySelector('#drinkRegularPriceComparison');
+    if(!detail.hidden){
+      const member=[...detail.querySelectorAll('.regular-price-member-open')].find(node=>node.dataset.drinkId===id&&node.dataset.pricePlacement===origin.placement);
+      if(member){detail.open=true;member.closest('.regular-price-group-members').open=true;if(usable(member))return member;}
+    }
+    return elements.resultCount;
   }
   if(origin?.kind==='supplemental'){
     const panel=elements.supplementalProductResults;
