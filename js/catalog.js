@@ -1265,10 +1265,29 @@ export function positiveReferenceGroups(request){
 const REGULAR_PRICE_SECTION_SUBJECTS=Object.freeze({'brunch cocktails':'brunch','spirit forward cocktails':'spirit-forward','frozen cocktails':'frozen','after dinner cocktails':'after-dinner','after dinner drinks':'after-dinner'});
 export function regularPriceSectionSubject(words){const key=normalizeText(words);return Object.hasOwn(REGULAR_PRICE_SECTION_SUBJECTS,key)?REGULAR_PRICE_SECTION_SUBJECTS[key]:'';}
 export function regularPriceSectionQuestionWords(section){return Object.keys(REGULAR_PRICE_SECTION_SUBJECTS).find(key=>REGULAR_PRICE_SECTION_SUBJECTS[key]===section)||'';}
+// Explicit superlatives are a price overview, never a menu-wide ranking
+// or an inferred budget. Restrict the entire subject to a known drink
+// corpus or exact regular-menu section.
+function regularPriceOverviewQuery(query){
+  if(!/cheapest|expensive|costs? the (?:least|most)|(?:lowest|highest)(?: recorded)?(?: regular)? prices?/i.test(String(query||'')))return null;
+  const text=normalizeText(query);
+  const prefix=/^(?:what|which) (?:are|is) the (cheapest|most expensive) (.+)$/.exec(text);
+  const suffix=prefix?null:/^(?:what|which) (.+?) (?:are|is) (?:the )?(cheapest|most expensive)$/.exec(text);
+  const cost=prefix||suffix?null:/^(?:what|which) (.+?) costs? the (least|most)$/.exec(text);
+  const bound=prefix||suffix||cost?null:/^(?:what|which) (.+?) (?:has|have) the (lowest|highest)(?: recorded)?(?: regular)? prices?$/.exec(text);
+  const match=prefix||suffix||cost||bound;if(!match)return null;
+  const subject=prefix?match[2]:match[1],word=prefix?match[1]:match[2];
+  const extreme=['cheapest','least','lowest'].includes(word)?'lowest':'highest';
+  const section=regularPriceSectionSubject(subject);
+  if(section)return {kind:'overview',extreme,family:'Cocktail',menuSection:section};
+  if(/^(?:non alcoholic|nonalcoholic) (?:drinks?|beverages?)$/.test(subject))return {kind:'overview',extreme,nonalcoholic:true};
+  if(/^(?:drinks?|beverages?)$/.test(subject))return {kind:'overview',extreme};
+  return Object.hasOwn(DRINK_QUESTION_FAMILIES,subject)?{kind:'overview',extreme,family:DRINK_QUESTION_FAMILIES[subject]}:null;
+}
 export function parseRegularDrinkPriceQuery(query){
-  // Every supported exact price expression contains an explicit currency
-  // symbol. Avoid running compound grammars during ordinary name search.
-  if(!String(query||'').includes('$'))return null;
+  // Currency-free exact superlatives are treated separately; ordinary
+  // name searches and unrelated text are not price queries.
+  if(!String(query||'').includes('$'))return regularPriceOverviewQuery(query);
   const direct=parseRegularDishPriceQuery(query);if(direct)return direct;
   const raw=String(query||'').trim().replace(/\?$/,'').trim();
   // "List" asks about recorded wording, never a recipe or absence claim.
@@ -1300,10 +1319,11 @@ export function createRegularPriceQueryReader(parse=parseRegularDrinkPriceQuery)
     return lastResult;
   };
 }
-function regularPricePartMatches(part,query){
+function regularPricePartMatches(part,query,allowOverview=false){
   const match=String(part).match(/^\$([0-9]+)(?:\.([0-9]{1,2}))?(?=\s|$)/);
   if(!match||!query)return false;
   const cents=Number(match[1])*100+Number((match[2]||'').padEnd(2,'0'));
+  if(query.kind==='overview')return allowOverview&&['lowest','highest'].includes(query.extreme);
   if(query.kind==='range')return query.valid&&cents>=query.minCents&&cents<=query.maxCents;
   return query.kind==='under'?cents<query.cents:query.kind==='at-most'?cents<=query.cents:cents===query.cents;
 }
@@ -1317,7 +1337,7 @@ export function matchingRegularDrinkPriceRates(entry,query,section=''){
   if(!query||query.family&&entry.family!==query.family||query.nonalcoholic&&(entry.menu?.status!=='listed'||strengthScope(entry.strength)!=='menu-nonalcoholic')||
      query.ingredientWords&&!query.ingredientWords.split(' ').every(word=>entry._ingredientTokens?.includes(word)))return [];
   if(query.menuSection&&section&&query.menuSection!==section)return [];
-  return getPublishedRegularDrinkPriceRates(entry,query.menuSection||section).filter(rate=>regularPricePartMatches(rate.rate,query));
+  return getPublishedRegularDrinkPriceRates(entry,query.menuSection||section).filter(rate=>regularPricePartMatches(rate.rate,query,true));
 }
 export function matchingRegularDishPriceRates(dish,query,service=''){
   if(!query||!['','Lunch','Dinner','Brunch','Dessert'].includes(service))return [];

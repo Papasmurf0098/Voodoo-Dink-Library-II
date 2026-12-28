@@ -73,4 +73,5 @@ History: [499](METRICS_HISTORY_through-499.md) · [635](METRICS_HISTORY_through-
 [1303](METRICS_HISTORY_through-1303.md).
 [1308](METRICS_HISTORY_through-1308.md).
 1314: [1314](METRICS_HISTORY_through-1314.md).
-1325: 2641/zone,568 paths; Chrome320×568/200% 3 Brunch groups; 512px scan→summary gap, no overflow/short targets; exact return focused; gap addressed in candidate1333, remeasure. [1325](METRICS_HISTORY_through-1325.md).
+1325: [1325](METRICS_HISTORY_through-1325.md).
+1343:2670/zone,580 paths; Chrome320×568/200% proof four blocks 316/246/140/281px, none outside; 512→8px scan→summary; summary 263×125px fully visible/center hit, 3 group disclosures, 2 visible member buttons ≥44px both center hit, zero overflow/short targets; Bellini exact dated source focused and same member return. [1343](METRICS_HISTORY_through-1343.md).
