@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1428;
+const APP_REVISION = 1429;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -9359,6 +9359,7 @@ function independentTastingMarkup(entry) {
   return `<aside class="tasting-reference-note" id="profileIndependentTasting" tabindex="-1" data-independent-tasting aria-label="Additional independent tasting reference">
     <h3>Additional independent tasting${stageLabel?' · '+escapeHtml(stageLabel)+' first':''}</h3>
     ${questionStage&&stage&&prioritized===reference?`<p class="service-scope">${escapeHtml(stage.slice('Additional '.length))} not separately recorded in this review.</p>`:''}
+    ${namedTwoStageExcerptMarkup(entry,question,true)}
     ${profileExactMatchMarkup(entry,true)}
     ${independentTastingBody(entry,prioritized)}
     <button type="button" class="text-button tasting-reference-return" data-profile-section="profileService" data-service-tasting-return aria-controls="profileService">Back to service brief ↑</button>
@@ -9461,6 +9462,7 @@ function tastingMarkup(entry) {
       <div class="section-heading"><span>01</span><h2 id="profileTastingTitle">Tasting profile</h2></div>
       ${tastingEvidenceScopeMarkup(context)}
       ${namedStage&&!context?.scope&&entry.research?.profileLevel?`<p class="service-scope named-tasting-reference">${escapeHtml(recipeQuestionScope(entry)||entry.research.profileLevel)} · not verified venue taste.</p>`:''}
+      ${namedTwoStageExcerptMarkup(entry,matchingNamedTastingIntent(entry),false)}
       ${profileExactMatchMarkup(entry)}
       ${stage?`<p class="service-scope tasting-stage-order">${escapeHtml(stage)} first; all recorded stages remain below.</p>`:''}
       ${compoundStage&&stage===compoundStage?'<p class="service-scope compound-tasting-evidence">'+(compoundContext.separate?'This separate dish option matches':'Your search matches')+' a primary tasting note and a separate numeric reference, not necessarily the same reviewed sample or venue bottle.</p>':''}
@@ -10594,15 +10596,26 @@ function namedStrengthQuestionIntent(query){
 }
 function namedOriginalBuildQuestionSubject(query){return /^original (?:training )?build for (.+)$/.exec(normalizeText(query))?.[1]||'';}
 function namedTastingQuestionIntent(query){
-  const text=normalizeText(query),independent=/^(?:(?:what is|whats) (?:the )?)?independent (palate|aroma|finish) of (.+)$/.exec(text),independentAll=/^(?:(?:what are|what is) (?:the )?)?independent tasting notes (?:for|of) (.+)$/.exec(text),stage=/^(?:(?:what is|whats) (?:the )?)?(palate|aroma|body|finish) of (.+)$/.exec(text);
+  const text=normalizeText(query),two=/^(?:(?:what are|what is|whats) (?:the )?)?(independent )?(palate|aroma|body|finish) and (palate|aroma|body|finish) of (.+)$/.exec(text);
+  if(two){
+    const independent=Boolean(two[1]),stages=[two[2],two[3]];
+    if(stages[0]===stages[1]||independent&&stages.includes('body'))return null;
+    return {words:pairingDrinkLookupWords(two[4]),stage:independent?'':TASTING_STAGES.find(value=>value.toLowerCase()===stages[0]),...(independent?{independent:stages[0]}:{}),stages};
+  }
+  const independent=/^(?:(?:what is|whats) (?:the )?)?independent (palate|aroma|finish) of (.+)$/.exec(text),independentAll=/^(?:(?:what are|what is) (?:the )?)?independent tasting notes (?:for|of) (.+)$/.exec(text),stage=/^(?:(?:what is|whats) (?:the )?)?(palate|aroma|body|finish) of (.+)$/.exec(text);
   if(independent||independentAll)return {words:pairingDrinkLookupWords(independent?.[2]||independentAll[1]),stage:'',independent:independent?.[1]||'all'};
   if(stage)return {words:pairingDrinkLookupWords(stage[2]),stage:TASTING_STAGES.find(value=>value.toLowerCase()===stage[1])};
   const match=/^(?:what does (.+) taste like|how does (.+) taste|tasting notes for (.+))$/.exec(text);
   const words=match?.[1]||match?.[2]||match?.[3]||'';
   return words?{words:pairingDrinkLookupWords(words),stage:''}:null;
 }
-function namedPrimaryTastingStage(unit){return TASTING_STAGES.find(stage=>unit==='tasting-'+stage.toLowerCase())||'';}
-function namedIndependentTastingStage(unit){const stages={'independent-tasting-all':ADDITIONAL_TASTING_SCOPE,'independent-tasting-palate':'Additional palate / texture','independent-tasting-aroma':'Additional aroma','independent-tasting-finish':'Additional finish'};return Object.hasOwn(stages,unit)?stages[unit]:'';}
+function namedTastingPairStages(unit){
+  const m=/^(independent-)?tasting-two-(palate|aroma|body|finish)-(palate|aroma|body|finish)$/.exec(unit||'');
+  if(!m||m[2]===m[3]||m[1]&&[m[2],m[3]].includes('body'))return null;
+  return {independent:Boolean(m[1]),stages:[m[2],m[3]].map(stage=>m[1]?stage==='palate'?'Additional palate / texture':'Additional '+stage:TASTING_STAGES.find(value=>value.toLowerCase()===stage))};
+}
+function namedPrimaryTastingStage(unit){const pair=namedTastingPairStages(unit);return pair&&!pair.independent?pair.stages[0]:TASTING_STAGES.find(stage=>unit==='tasting-'+stage.toLowerCase())||'';}
+function namedIndependentTastingStage(unit){const pair=namedTastingPairStages(unit);if(pair?.independent)return pair.stages[0];const stages={'independent-tasting-all':ADDITIONAL_TASTING_SCOPE,'independent-tasting-palate':'Additional palate / texture','independent-tasting-aroma':'Additional aroma','independent-tasting-finish':'Additional finish'};return Object.hasOwn(stages,unit)?stages[unit]:'';}
 function namedOriginQuestionSubject(query){return /^where is (.+) from$/.exec(normalizeText(query))?.[1]||'';}
 function namedProducerQuestionSubject(query){return /^who makes (.+)$/.exec(normalizeText(query))?.[1]||'';}
 function namedIdentityQuestionIntent(query){
@@ -10711,7 +10724,7 @@ function namedDrinkChoiceIntent(query){
   const detail=dishDetailQuestionSubject(query);
   if(detail&&!possibleListedDishName(detail))return {words:detail,historical:false,eligible:entry=>Boolean(entry.ingredients?.length),label:'recorded ingredients only; not allergen verification.',question:name=>'What is in '+name+'?'};
   const tasting=namedTastingQuestionIntent(query);
-  if(tasting)return {words:tasting.words,historical:false,eligible:entry=>Boolean(tasting.independent|| (tasting.stage?entry.tasting:tastingSummary(entry).notes.length>0)),label:tasting.independent?'separate independent tasting reference or evidence gap.':'scoped '+(tasting.stage?tasting.stage.toLowerCase()+' reference':'tasting reference')+' or recipe expectation.',question:name=>tasting.independent?tasting.independent==='all'?'Independent tasting notes for '+name:'What is the independent '+tasting.independent+' of '+name+'?':tasting.stage?'What is the '+tasting.stage.toLowerCase()+' of '+name+'?':'Tasting notes for '+name};
+  if(tasting)return {words:tasting.words,historical:false,eligible:entry=>Boolean(tasting.independent|| (tasting.stage?entry.tasting:tastingSummary(entry).notes.length>0)),label:tasting.independent?'separate independent tasting reference or evidence gap.':'scoped '+(tasting.stage?tasting.stage.toLowerCase()+' reference':'tasting reference')+' or recipe expectation.',question:name=>tasting.stages?'What are the '+(tasting.independent?'independent ':'')+tasting.stages.join(' and ')+' of '+name+'?':tasting.independent?tasting.independent==='all'?'Independent tasting notes for '+name:'What is the independent '+tasting.independent+' of '+name+'?':tasting.stage?'What is the '+tasting.stage.toLowerCase()+' of '+name+'?':'Tasting notes for '+name};
   const origin=namedOriginQuestionSubject(query);
   if(origin)return {words:origin,historical:false,eligible:entry=>Boolean(entry.origin?.display),label:'recorded origin reference.',question:name=>'Where is '+name+' from?'};
   const producer=namedProducerQuestionSubject(query);
@@ -10883,7 +10896,7 @@ function exactDrinkQuestion(){
   const mode=build?'training':taste?'tasting':strength?'strength':price?'price':availability?'availability':detail?'recorded':origin?'origin':producer?'producer':'identity';
   if(mode==='origin'&&!entry.origin?.display||mode==='producer'&&!entry.producer)return null;
   if(mode==='training'?!getBuildSheet(entry)?.text?.ingredients?.length:mode==='tasting'?(tasteIntent.independent?false:tasteIntent.stage?!entry.tasting:!tastingSummary(entry).notes.length):mode==='strength'?!formatStrength(entry.strength)&&!entry.strength?.note:mode==='recorded'?!entry.ingredients?.length:false)return null;
-  return {entry,mode,...(proof?{unit:'proof'}:mode==='tasting'&&tasteIntent.independent?{unit:'independent-tasting-'+tasteIntent.independent}:mode==='tasting'&&tasteIntent.stage?{unit:'tasting-'+tasteIntent.stage.toLowerCase()}:{})};
+  return {entry,mode,...(proof?{unit:'proof'}:mode==='tasting'&&tasteIntent.stages?{unit:(tasteIntent.independent?'independent-':'')+'tasting-two-'+tasteIntent.stages.join('-')}:mode==='tasting'&&tasteIntent.independent?{unit:'independent-tasting-'+tasteIntent.independent}:mode==='tasting'&&tasteIntent.stage?{unit:'tasting-'+tasteIntent.stage.toLowerCase()}:{})};
 }
 // Exact questions have at most two candidate identities. Membership rules
 // are the same as the main filter, but no unrelated roster scan is needed.
@@ -11007,6 +11020,31 @@ function exactTastingQuestionLabel(entry,{comparison=false}={}){
 // separated beneath it rather than burying the note under long metadata.
 function namedTastingAnswerBlocks(entry,blocks){
   const clean=blocks.filter(Boolean);return {label:clean.join(' · '),blocks:clean,values:[entry.name]};
+}
+// Two named fields are from one recorded corpus, never a fusion of
+// primary and independent samples. Preserve missing stages explicitly.
+function namedTwoStageRows(entry,pair){
+  const context=tastingEvidenceContext(entry);
+  return pair.stages.map(stage=>{
+    const label=pair.independent?stage.slice('Additional '.length):stage;
+    const rows=!pair.independent&&context?.kind==='context'?[]:tastingMatchLines(entry,'',stage);
+    const excerpt=rows.slice(0,pair.independent?1:2).map(row=>row.line).join(' · ');
+    return {label:label[0].toUpperCase()+label.slice(1),text:excerpt?(excerpt.length<=155?excerpt:'Read the exact '+label.toLowerCase()+' wording below'):(pair.independent?'Not separately recorded in this review':'No affirmative '+label.toLowerCase()+' wording separately recorded')};
+  });
+}
+function namedTwoStageExcerptMarkup(entry,intent,independent){
+  if(!intent?.stages||Boolean(intent.independent)!==independent)return '';
+  const pair=namedTastingPairStages((independent?'independent-':'')+'tasting-two-'+intent.stages.join('-'));
+  if(!pair||independent&&!getIndependentTastingReference(entry))return '';
+  return '<div class="card-training-match named-two-stage-excerpts"><strong>'+ (independent?'Requested stages · separate review sample':'Requested recorded stages')+'</strong><ul>'+namedTwoStageRows(entry,pair).map(row=>'<li><b>'+escapeHtml(row.label)+':</b> '+escapeHtml(row.text)+'</li>').join('')+'</ul></div>';
+}
+function exactNamedTwoTastingAnswer(entry,pair){
+  const context=tastingEvidenceContext(entry),ref=pair.independent?getIndependentTastingReference(entry):null;
+  const labels=pair.stages.map(s=>pair.independent?s.slice('Additional '.length):s.toLowerCase());
+  const title=(pair.independent?'Independent ':'')+labels.join(' and ')+' · '+entry.name+(pair.independent?'':' · '+(context?.label||'Recorded reference'));
+  if(pair.independent&&!ref)return namedTastingAnswerBlocks(entry,[title,'No additional independent tasting reference in this library','primary notes are separate']);
+  const rows=namedTwoStageRows(entry,pair),source=pair.independent?ref.sourceName+' · '+ref.dateLabel+' · separate sample, not confirmation of the current venue bottle':[context?.scope||recipeQuestionScope(entry)||entry.research?.profileLevel||'',context?.kind==='recipe'?'not verified venue taste; recipe expectation only, confirm recipe':'not verified venue taste; confirm bottle/recipe'].filter(Boolean).join(' · ');
+  return namedTastingAnswerBlocks(entry,[title,...rows.map(row=>row.label+': '+row.text),source]);
 }
 function exactNamedIndependentTastingAnswer(entry,stage){
   const title=stage===ADDITIONAL_TASTING_SCOPE?'Independent tasting':'Independent '+stage.slice('Additional '.length),reference=getIndependentTastingReference(entry);
@@ -11628,7 +11666,7 @@ function renderDrinkQuestion(){
     const facts={identity:'Recorded identity',origin:'Recorded origin',producer:'Recorded producer'};
     const comparison=target.mode==='compare'?(target.unit==='pairing-compare'?exactDishPairingComparisonAnswer(target.entry,target.second,target.dish):target.unit==='ingredient-compare'?exactRecordedIngredientComparisonAnswer(target.entry,target.second):target.unit==='component-compare'?exactComponentComparisonAnswer(target.entry,target.second,target.componentWords):isOriginalComparison(target.unit)?exactBuildComparisonAnswer(target.entry,target.second,originalCompareField(target.unit)):target.unit==='tasting-compare'?exactTastingComparisonAnswer(target.entry,target.second):primaryCompareStage(target.unit)?exactTastingStageComparisonAnswer(target.entry,target.second,primaryCompareStage(target.unit)):independentCompareStage(target.unit)?exactIndependentComparisonAnswer(target.entry,target.second,independentCompareStage(target.unit)):target.unit==='price-compare'?exactPriceComparisonAnswer(target.entry,target.second,target.direction):['abv-compare','proof-compare'].includes(target.unit)?exactNumericComparisonAnswer(target.entry,target.second,target.unit,target.direction):null):null;
     const component=target.componentWords&&target.mode!=='compare'?exactDrinkComponentQuestionAnswer(target.entry,target.componentWords):null;
-    const stageAnswer=target.mode==='tasting'?(namedIndependentTastingStage(target.unit)?exactNamedIndependentTastingAnswer(target.entry,namedIndependentTastingStage(target.unit)):namedPrimaryTastingStage(target.unit)?exactNamedTastingStageAnswer(target.entry,namedPrimaryTastingStage(target.unit)):null):null;
+    const stageAnswer=target.mode==='tasting'?(namedTastingPairStages(target.unit)?exactNamedTwoTastingAnswer(target.entry,namedTastingPairStages(target.unit)):namedIndependentTastingStage(target.unit)?exactNamedIndependentTastingAnswer(target.entry,namedIndependentTastingStage(target.unit)):namedPrimaryTastingStage(target.unit)?exactNamedTastingStageAnswer(target.entry,namedPrimaryTastingStage(target.unit)):null):null;
     const rates=target.mode==='price'?getPublishedRegularDrinkPriceRates(target.entry,state.menuSection):[];
     const priceAnswer=target.mode==='price'?exactPriceQuestionAnswer(target.entry,rates):null;
     const label=component?component.label:priceAnswer?priceAnswer.label:target.mode==='availability'?exactAvailabilityQuestionLabel(target.entry):target.mode==='strength'?exactStrengthQuestionLabel(target.entry,target.unit):target.mode==='tasting'?(stageAnswer?.label||exactTastingQuestionLabel(target.entry)):target.mode==='recorded'?exactIngredientQuestionLabel(target.entry):Object.hasOwn(facts,target.mode)?facts[target.mode]+' · '+target.entry.name+' · read profile reference':target.mode==='pairing-check'?exactPairingCheckLabel(target):target.mode==='compare'?(comparison?.label||'Compare '+target.entry.name+' and '+target.second.name+' · keep drink filters'):'Original training build · '+target.entry.name+' · confirm current recipe';
