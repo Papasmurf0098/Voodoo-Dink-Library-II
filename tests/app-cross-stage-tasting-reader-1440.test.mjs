@@ -1,0 +1,13 @@
+import test from 'node:test';import assert from 'node:assert/strict';import{mount,until}from'./app-fixture.mjs';
+const primary='Which bourbons have vanilla in the aroma and pepper on the palate?',independent='Which whiskeys have pineapple in independent aroma notes and malt in independent finish notes?';
+for(const [kind,q,id,section,pattern]of [['primary',primary,'evan-williams-bottled-in-bond-100-proof','#profileTasting',/Aroma:.*vanilla.*Palate:.*black pepper/is],['independent',independent,'monkey-shoulder','#profileIndependentTasting',/Aroma:.*Fresh pineapple.*Finish:.*little malt/is]]){
+ test(kind+' cross-stage match opens exact complete matching excerpts, retains original records, and returns to the same card after reload',async()=>{
+  let u=await mount('?menu=listed&q='+encodeURIComponent(q)),origin,originState,path,snap;try{
+   const card='[data-card-id="'+id+'"] .card-open';assert.ok(u.$(card));origin=u.win.location.href;originState=structuredClone(u.win.history.state);u.click(card);await until(()=>u.$(section+' .profile-cross-stage-match'));const match=u.$(section+' .profile-cross-stage-match');assert.match(match.textContent,pattern);assert.match(match.textContent,/not verified venue taste/i);if(kind==='independent'){assert.match(match.textContent,/separate reviewed sample/i);assert.equal(u.$('#profileTasting > .profile-cross-stage-match'),null);assert.ok(u.$(section+' a[href^="https://"]'));}else{assert.ok(u.$('#profileTasting [data-primary-tasting-stage="Palate"]'));assert.ok(u.$('#profileTasting [data-primary-tasting-stage="Aroma"]'));}
+   await until(()=>u.win.document.activeElement===u.$(section));u.click('.profile-back');await until(()=>u.win.location.href===origin);await until(()=>u.win.document.activeElement===u.$(card));originState=structuredClone(u.win.history.state);u.click(card);await until(()=>u.win.document.activeElement===u.$(section));path=u.win.location.search;snap=structuredClone(u.win.history.state);u.close();u=await mount(path,{initialHistory:snap,initialBackEntry:{route:origin,state:originState}});assert.match(u.$(section+' .profile-cross-stage-match').textContent,pattern);u.click('.profile-back');await until(()=>u.win.location.href===origin);await until(()=>u.win.document.activeElement===u.$(card));
+  }finally{u.close();}
+ });
+}
+test('plain, unrelated and filtered-out links never acquire a false cross-stage match',async()=>{
+ for(const route of ['?drink=monkey-shoulder','?drink=monkey-shoulder&q='+encodeURIComponent(primary),'?drink=monkey-shoulder&family=Wine&q='+encodeURIComponent(independent)]){const u=await mount(route);try{assert.equal(u.$('.profile-cross-stage-match'),null);}finally{u.close();}}
+});

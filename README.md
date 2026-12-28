@@ -4,7 +4,7 @@
 
 ## Current release
 
-Verified revision 1432: [PR334](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/334), 2,917 tests/zone, 646 exact public paths. Chrome320×568/200% two-stage tasting reader and counted recovery; physical device unverified.
+Verified revision 1437: [PR335](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/335), 2,927 tests/zone, 652 exact public paths. Chrome320×568/200% two-stage comparisons, readable sources and Back; physical device unverified.
 
 ## Quick guide
 
@@ -142,3 +142,4 @@ Archive only after verified CI/Pages: `python scripts/archive-verified-docs.py S
 - [1419](README_HISTORY_through-1419.md)[H](NEXT_SESSION_HISTORY_through-1419.md)[B](BACKLOG_HISTORY_through-1419.md)[M](METRICS_HISTORY_through-1419.md)[N](RELEASE_NOTES_HISTORY_through-1419.md)[X](audits/docs-archive-through-1419.json).
 - [1426](README_HISTORY_through-1426.md)[H](NEXT_SESSION_HISTORY_through-1426.md)[B](BACKLOG_HISTORY_through-1426.md)[M](METRICS_HISTORY_through-1426.md)[N](RELEASE_NOTES_HISTORY_through-1426.md)[X](audits/docs-archive-through-1426.json).
 - [1432](README_HISTORY_through-1432.md)[H](NEXT_SESSION_HISTORY_through-1432.md)[B](BACKLOG_HISTORY_through-1432.md)[M](METRICS_HISTORY_through-1432.md)[N](RELEASE_NOTES_HISTORY_through-1432.md)[X](audits/docs-archive-through-1432.json).
+- [1437](README_HISTORY_through-1437.md)[H](NEXT_SESSION_HISTORY_through-1437.md)[B](BACKLOG_HISTORY_through-1437.md)[M](METRICS_HISTORY_through-1437.md)[N](RELEASE_NOTES_HISTORY_through-1437.md)[X](audits/docs-archive-through-1437.json).
