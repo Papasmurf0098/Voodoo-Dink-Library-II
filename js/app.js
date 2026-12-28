@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1336;
+const APP_REVISION = 1337;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -8667,8 +8667,12 @@ function comparisonStrengthMarkup(entries,strength){
     const value=`<p><span class="comparison-sr">${escapeHtml(entry.name)}: </span>${escapeHtml(strength(entry))}</p>`;
     if(strengthScope(entry.strength)!=='reference')return `<div>${value}</div>`;
     const {status,label,source}=productStrengthEvidenceInfo(entry);
-    const link=source?`<a class="training-source-link" href="${escapeAttribute(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer" aria-label="Read ${status==='label-check'?'conditional reference':'matching strength'} source for ${escapeAttribute(entry.name)} (opens in new tab)">${status==='label-check'?'Reference source':'Strength source'} ↗</a>`:'';
-    return `<div data-strength-evidence="${status}">${value}<p class="compare-strength-status">${escapeHtml(label)}</p>${link}</div>`;
+    const alternate=getAlternateStrengthReference(entry);
+    const recorded=alternate?referenceStrengthEvidence(entry).matching.find(item=>item.url!==alternate.url):null;
+    const link=source?`<a class="training-source-link" href="${escapeAttribute(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer" aria-label="Read ${alternate?'alternate strength':status==='label-check'?'conditional reference':'matching strength'} source for ${escapeAttribute(entry.name)} (opens in new tab)">${alternate?'Alternate source':status==='label-check'?'Reference source':'Strength source'} ↗</a>`:'';
+    const recordedLabel=recorded?.numericScope==='abv-only'?'Recorded ABV source':recorded?.numericScope==='proof-only'?'Recorded proof source':'Recorded reference source';
+    const recordedLink=recorded?`<a class="training-source-link" href="${escapeAttribute(safeUrl(recorded.url))}" target="_blank" rel="noopener noreferrer" aria-label="Read ${recordedLabel.toLowerCase()} for ${escapeAttribute(entry.name)} (opens in new tab)">${recordedLabel} ↗</a>`:'';
+    return `<div data-strength-evidence="${status}">${value}<p class="compare-strength-status">${escapeHtml(alternate?numericQuestionQualification(entry,Number.isFinite(entry.strength.proof)):label)}</p>${link}${recordedLink}</div>`;
   }).join('');
   const question=exactNamedDrinkComparison(state.query),difference=question&&!question.practice&&['abv-compare','proof-compare'].includes(question.unit)&&exactComparisonPairMatches(question,entries[0].id,entries[1].id)?exactNumericComparisonAnswer(entries[0],entries[1],question.unit,question.direction).difference:'';
   const general=!question||!question.unit&&exactComparisonPairMatches(question,entries[0].id,entries[1].id);
