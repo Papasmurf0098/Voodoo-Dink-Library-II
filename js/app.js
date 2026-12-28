@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1217;
+const APP_REVISION = 1218;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -3356,6 +3356,34 @@ function renderActiveFilters() {
 
 // Explicit submission can land on a source-only answer or a counted section
 // action. Typing and ordinary result navigation retain the existing focus.
+const namedStudyActionHomes=new Map();
+function placeNamedStudyAction(){
+  const actions=['study-start','study-start-build-field','study-start-pairing','study-start-price','study-start-strength-source'];
+  for(const action of actions){
+    const button=document.querySelector('[data-action="'+action+'"]');
+    if(!button||namedStudyActionHomes.get(button)?.isConnected)continue;
+    const marker=document.createComment('named-study-home');
+    button.before(marker);namedStudyActionHomes.set(button,marker);
+  }
+  const answer=document.querySelector('#drinkQuestionJump'),pair=exactNamedDrinkComparison(state.query);
+  const mode=pair?namedPracticeMode({...pair,practice:true}):'';
+  const target=mode&&availableStudySelections[mode]?.count===2&&!studyRound&&!state.selectedId&&!searchTimer&&!searchComposing&&!answer.hidden&&!answer.disabled
+    ?document.querySelector('[data-action="'+STUDY_CONTROLS[mode][0]+'"]'):null;
+  const eligible=target&&!target.hidden&&!target.disabled?target:null;
+  const focused=document.activeElement,wasFocused=namedStudyActionHomes.has(focused);
+  // Move one existing action, never create a duplicate or change the pool.
+  for(const [button,marker] of namedStudyActionHomes){
+    if(button!==eligible&&marker.isConnected&&marker.nextSibling!==button)marker.after(button);
+  }
+  if(eligible){
+    if(pair.practice&&answer.previousElementSibling!==eligible)answer.before(eligible);
+    else if(!pair.practice&&answer.nextElementSibling!==eligible)answer.after(eligible);
+  }
+  if(wasFocused&&document.activeElement!==focused){
+    const recovery=!focused.hidden&&!focused.disabled?focused:!answer.hidden&&!answer.disabled?answer:elements.resultCount;
+    recovery.focus({preventScroll:true});
+  }
+}
 function focusNamedStudyAction(){
   const practice=namedPracticeMode(exactNamedDrinkComparison(state.query));
   const practiceButton=practice&&availableStudySelections[practice]?.count===2?document.querySelector('[data-action="'+STUDY_CONTROLS[practice][0]+'"]'):null;
@@ -4455,6 +4483,7 @@ function syncStudySelection(results,navigationCounts) {
   reconcileActiveStudySelection(pools,changedPracticeSources);
   showChangedStudySources(changedPracticeSources);
   refreshStudyLabels();
+  placeNamedStudyAction();
   button.title = referencePracticeSelected()?'Practice separately sourced independent tasting references':namedPrimaryStudyPair()&&pools.tasting.length===2?'Practice only the two named, source-backed tasting references':pools.tasting.length ? 'Practice up to ten drinks from these results' : 'No source-backed tasting cards in these results';
   buildButton.title = 'Practice up to ten exact original training sheets from these results';
 }
