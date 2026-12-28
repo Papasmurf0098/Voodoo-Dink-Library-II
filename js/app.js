@@ -5,7 +5,7 @@ import { pairingGuidance, pairingExamples, splitSharedPairingCautions } from './
 import { partitionSources, accessStatusLabel, reviewStatusLabel, getIndependentTastingReference, getProductStrengthReference, getAlternateStrengthReference, getWhiskeyMenuAvailabilityQualifier } from './provenance.js';
 import { FILTER_DEFAULTS, readRoute, routeUrl, profileUrl, comparisonUrl, resolveDishRoute } from './route.js';
 import {
-  FAMILY_ORDER,
+  FAMILY_ORDER, DRINK_QUESTION_FAMILIES,
   BEVERAGE_MENU_SECTIONS, BEVERAGE_SERVICE_WINDOWS, HAPPY_HOUR_RATE_REFERENCE, getPublishedCocktailProgramRate, getPublishedRegularCocktailPrices, getPublishedBrunchCocktailPrices, getPublishedOtherMenuPrice, beverageMenuPriceNeedsRecheck, BOURBON_BASH_GROUP_NOTE, DAILY_BEVERAGE_SPECIAL_CHECKED_AT, beverageMenuSectionFamily, beverageMenuSectionServiceCheckedAt, beverageMenuSectionCheckedAt, getBeverageMenuSections, getBeverageProgramContext, getDailyDrinkSpecialRows, DAILY_DRINK_GROUP_RATES, exactMenuSectionQuery, relatedDrinkProgramSection, DRINK_PROGRAM_STUDY_SCOPES, drinkProgramStudyScope, getDrinkProgramStudyCards,
   DEFAULT_SORT,
   FLAVOR_FILTERS,
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1271;
+const APP_REVISION = 1272;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -3795,7 +3795,7 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
   const priceNote=document.querySelector('#drinkPriceLookupScope');
   const matchedSource=exactPrice?visible.flatMap(entry=>matchingRegularDrinkPriceRates(entry,exactPrice,state.menuSection))[0]:null;
   const priceLink=matchedSource&&safeUrl(matchedSource.sourceUrl);
-  const noteMarkup=exactPrice?'Published regular drink price search. Each match has at least one listed amount in the selected menu context. Printed price units remain distinct, not a common per-person or per-drink budget; special rates and unknown prices are separate. Confirm current price, unit and service.'+regularPriceRangeNote(exactPrice)+(exactPrice.nonalcoholic?' '+MENU_NONALCOHOLIC_SCOPE_TEXT:'')+(priceLink?` Checked ${escapeHtml(matchedSource.checkedAt)}. <a href="${escapeAttribute(priceLink)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular drink menu price source (opens in a new tab)">Menu source ↗</a>`:''):'';
+  const noteMarkup=exactPrice?'Published regular drink price search. Each match has at least one listed amount in the selected menu context. Printed price units remain distinct, not a common per-person or per-drink budget; special rates and unknown prices are separate. Confirm current price, unit and service.'+regularPriceRangeNote(exactPrice)+(exactPrice.family?' '+escapeHtml(exactPrice.family)+' family only.':'')+(exactPrice.nonalcoholic?' '+MENU_NONALCOHOLIC_SCOPE_TEXT:'')+(priceLink?` Checked ${escapeHtml(matchedSource.checkedAt)}. <a href="${escapeAttribute(priceLink)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular drink menu price source (opens in a new tab)">Menu source ↗</a>`:''):'';
   if(priceNote.innerHTML!==noteMarkup){if(priceNote.contains(document.activeElement))elements.resultCount.focus({preventScroll:true});priceNote.innerHTML=noteMarkup;}
   priceNote.hidden=!exactPrice||Boolean(studyRound);
   const availabilityNote=document.querySelector('#drinkAvailabilityLookupScope');
@@ -5614,7 +5614,7 @@ function separateTableSelection(){
   if(state.query.trim()&&(!budget||budget.valid===false))return null;
   if(state.family==='All'&&state.category==='All'&&!budget&&!nonalcoholic)return null;
   if(!Object.entries(FILTER_DEFAULTS).every(([key,value])=>['dish','dishLegacy','query','family','category','menu','menuSection'].includes(key)||(nonalcoholic&&key==='strengthScope')||state[key]===value))return null;
-  const scope=state.category!=='All'?state.category:state.family!=='All'?state.family:'';
+  const scope=state.category!=='All'?state.category:state.family!=='All'?state.family:budget?.family||'';
   const label=nonalcoholic?'menu-designated non-alcoholic'+(scope?' '+scope:''):scope||'budget-matching drink';
   // Keep old family/budget checkpoint keys exact; the explicit new strength
   // scope has a distinct key, including its exact budget and menu placement.
@@ -6160,7 +6160,7 @@ function tablePriceRecoveryProspect(currentCount=null){
   // A compound query carries a designation as well as its price. Clearing
   // the whole query is not a price-only recovery unless both constraints
   // already live in the selected filters.
-  if(budget?.nonalcoholic&&(state.menu!=='listed'||state.strengthScope!=='menu-nonalcoholic'))return null;
+  if(budget?.nonalcoholic&&(state.menu!=='listed'||state.strengthScope!=='menu-nonalcoholic')||budget?.family&&state.family!==budget.family)return null;
   if(!budget||searchTimer||searchComposing||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||
      !primary||!second||primary===second||tablePairing?.primary!==primary||!tablePairing.open||
      ![primary,second].every(id=>state.food.some(d=>d.id===id&&d.status==='listed')))return null;
@@ -9811,7 +9811,7 @@ function namedComponentQuestionIntent(query){
   const dishWords=does?does[1]:listed[2],words=does?does[2]:listed[1];
   return dishWords.length<=120&&positiveReferenceTerms(words)?{dishWords,words}:null;
 }
-const PAIRING_QUESTION_FAMILIES=Object.freeze({wine:'Wine',wines:'Wine',cocktail:'Cocktail',cocktails:'Cocktail',beer:'Beer',beers:'Beer',whiskey:'Whiskey',whiskeys:'Whiskey',whisky:'Whiskey',whiskies:'Whiskey',spirit:'Spirit',spirits:'Spirit',mocktail:'Mocktail',mocktails:'Mocktail','soft drink':'Soft Drink','soft drinks':'Soft Drink',water:'Water',rtd:'RTD',rtds:'RTD'});
+
 // Only an exact, unambiguous catalog category can qualify a dish question.
 // The existing immutable roster defines the category, not a guessed style.
 const pairingQuestionCategoryIndexes=new WeakMap();
@@ -9851,7 +9851,7 @@ function pairingQuestionIntent(query){
     if(!words||budget.length>80||!price||price.valid===false)return null;
     if(pairingNonalcoholicScope(scope))return {words,family:'',category:'',budget,nonalcoholic:true};
     if(scope==='drinks'||scope==='beverages')return {words,family:'',category:'',budget};
-    if(Object.hasOwn(PAIRING_QUESTION_FAMILIES,scope))return {words,family:PAIRING_QUESTION_FAMILIES[scope],category:'',budget};
+    if(Object.hasOwn(DRINK_QUESTION_FAMILIES,scope))return {words,family:DRINK_QUESTION_FAMILIES[scope],category:'',budget};
     const category=exactPairingQuestionCategory(scope);
     return category?{words,...category,budget}:null;
   }
@@ -9861,7 +9861,7 @@ function pairingQuestionIntent(query){
     // Generic spoken drink/beverage questions preserve the existing scope.
     if(pairingNonalcoholicScope(scoped[1]))return {words:scoped[2],family:'',category:'',nonalcoholic:true};
     if(['drink','drinks','beverage','beverages'].includes(scoped[1]))return {words:scoped[2],family:'',category:''};
-    if(Object.hasOwn(PAIRING_QUESTION_FAMILIES,scoped[1]))return {words:scoped[2],family:PAIRING_QUESTION_FAMILIES[scoped[1]],category:''};
+    if(Object.hasOwn(DRINK_QUESTION_FAMILIES,scoped[1]))return {words:scoped[2],family:DRINK_QUESTION_FAMILIES[scoped[1]],category:''};
     const category=exactPairingQuestionCategory(scoped[1]);
     if(category)return {words:scoped[2],...category};
   }
@@ -10521,7 +10521,7 @@ function tastingQuestionIntent(query){
   const stage=independent?(match[3]==='palate'?'Additional palate / texture':match[3]==='finish'?'Additional finish':'Additional aroma'):(match[3]==='palate'?'Palate':match[3]==='finish'?'Finish':'Aroma');
   let family='',category='';
   if(match[1]!=='drinks'){
-    if(Object.hasOwn(PAIRING_QUESTION_FAMILIES,match[1]))family=PAIRING_QUESTION_FAMILIES[match[1]];
+    if(Object.hasOwn(DRINK_QUESTION_FAMILIES,match[1]))family=DRINK_QUESTION_FAMILIES[match[1]];
     else {const exact=exactPairingQuestionCategory(match[1])||(match[1].endsWith('s')?exactPairingQuestionCategory(match[1].slice(0,-1)):null);if(!exact)return null;({family,category}=exact);}
   }
   // Recognize a word only from the specified source corpus; a known word
