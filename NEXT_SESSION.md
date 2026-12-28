@@ -54,8 +54,8 @@ Main ead6882795b951889db8dd1d0b9d671379db4f25; tree dbd0c410b85365acc806fda9d16d
 Main 5f58142b2d2d0fd80e168d6c0000a43590256f35; tree 54b7e38d043c5044e734bc28341cbfcea4eab9e7; 2,510/zone,520 paths. [1260](NEXT_SESSION_HISTORY_through-1260.md) · [Manifest](audits/docs-archive-through-1260.json).
 
 ## Verified 1254 (PR311)
-Main 3c542c1087c221a9fa756e67d079f87fd57d239e; tree 6fef16e2193743ffdae3caece3f77d3fa12efde6; 2,498/zone,514 paths. [1254](NEXT_SESSION_HISTORY_through-1254.md) · [Manifest](audits/docs-archive-through-1254.json).
-Candidate 1255; Candidate 1256; Candidate 1257; Candidate 1258; Candidate 1259; Candidate 1260; Candidate 1261; Candidate 1262; Candidate 1263; Candidate 1264; Candidate 1265; Candidate 1266; Candidate 1267; Candidate 1268; Candidate 1269; Candidate 1270; Candidate 1271; Candidate 1272; Candidate 1273; Candidate 1274 exact 1267 docs; Candidate 1275 scoped table clear/restore; Candidate 1276 matching scope notes in Compare and profile; Candidate 1277 v44 scoped table recovery QA; Candidate 1278 singular budget language; Candidate 1279 exact price/recorded ingredient words; Candidate 1280 exact lines in profile, Compare and separate options; Candidate 1281 price-only recovery retains recorded words; Candidate 1282 guide and v45 QA; Candidate 1283 exact 1273 docs; Candidate 1284 ingredient table return. Next: practical service friction.
+Main 3c542c1087c221a9fa756e67d079f87fd57d239e; tree 6fef16e2193743ffdae3caece3f77d3fa12efde6; 2498/zone,514 paths. [1254](NEXT_SESSION_HISTORY_through-1254.md) · [Manifest](audits/docs-archive-through-1254.json).
+Candidate 1255; Candidate 1256; Candidate 1257; Candidate 1258; Candidate 1259; Candidate 1260; Candidate 1261; Candidate 1262; Candidate 1263; Candidate 1264; Candidate 1265; Candidate 1266; Candidate 1267; Candidate 1268; Candidate 1269; Candidate 1270; Candidate 1271; Candidate 1272; Candidate 1273; Candidate 1274 exact 1267 docs; Candidate 1275 scoped table clear/restore; Candidate 1276 matching scope notes in Compare and profile; Candidate 1277 v44 scoped table recovery QA; Candidate 1278 singular budget language; Candidate 1279 exact price/recorded ingredient words; Candidate 1280 exact lines in profile, Compare and separate options; Candidate 1281 price-only recovery retains recorded words; Candidate 1282 guide and v45 QA; Candidate 1283 exact 1273 docs; Candidate 1284 ingredient table return; Candidate 1285 compact price note. Next: practical service friction.
 
 ## Verified 1249 (PR310)
 Main 97eea2cdeb8032f4784294613a44b2a550a26662; 2,489/zone,508 paths. [1249](NEXT_SESSION_HISTORY_through-1249.md). Candidate 1250, Candidate 1251, Candidate 1252, Candidate 1253, Candidate 1254.
@@ -181,10 +181,10 @@ Candidate 916, Candidate 915, Candidate 914, Candidate 913, Candidate 912, Candi
 
 ## Stable baseline and next priorities
 
-- Unchanged catalog: 359 distinct/360 stored beverages, all 265 spirits; 67 listed/70 stored dishes, 838 editorial pairings; 65 dishes with nonalcoholic suggestions; 301 supplemental exact references.
-- Preserve IDs, dates, exact training, duplicate sync, local data, provenance and offline Pages. No venue bottle, rate, allergen or flight inference.
+- Catalog: 359 distinct/360 stored,265 spirits; 67 listed/70 dishes,838 editorial pairings;65 with nonalcoholic suggestions;301 supplements.
+- Preserve IDs, dates, training, duplicate sync, local data, provenance, offline Pages. No bottle/rate/allergen/flight inference.
 - Verified 813 (`b6d3ec124cc991adae1304fdae677902e1fe982b`): 296 independent samples; exact archived history retained through 899 and later.
-- Continue practical service and reliability work; check both CI jobs, verified Pages bytes and meaningful results.
+- Service/reliability; verify both CI jobs and Pages bytes.
 
 History: [499](NEXT_SESSION_HISTORY_through-499.md) · [635](NEXT_SESSION_HISTORY_through-635.md) · [710](NEXT_SESSION_HISTORY_through-710.md) · [813](NEXT_SESSION_HISTORY_through-813.md) · [899](NEXT_SESSION_HISTORY_through-899.md).
 archive 1051.
