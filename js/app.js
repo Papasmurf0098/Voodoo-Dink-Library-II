@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1477;
+const APP_REVISION = 1478;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -602,6 +602,7 @@ function renderShell() {
           <label id="savedGroupControl" class="saved-group-control" for="savedGroupSelect" hidden>Saved group
             <select id="savedGroupSelect" class="select-control"><option value="">All saved</option></select>
           </label>
+          <span id="labelChecklistSavedHome" hidden aria-hidden="true"></span>
           <div id="labelChecklistExport" class="label-checklist-export" hidden>
             <button type="button" class="text-button service-label-check" data-action="copy-label-checklist" aria-controls="labelChecklistFallback" disabled>Copy label checklist</button>
             <button type="button" class="text-button service-label-check" data-action="show-label-checklist" aria-controls="labelChecklistFallback" aria-expanded="false" disabled>Show text</button>
@@ -877,6 +878,7 @@ function renderShell() {
           <div id="orderingReferenceAlternative" class="search-scope-notice" role="note" hidden><span>Separate menu ordering reference, not a drink pairing.</span><button type="button" class="text-button dish-kids-jump" data-action="open-menu-ordering-reference"></button></div>
           <button type="button" class="text-button service-label-check" data-action="review-label-candidates-queue" hidden disabled>Review Label checks</button>
           <button type="button" class="text-button service-label-check" data-action="return-label-candidates" hidden disabled>Return to label candidates</button>
+          <span id="labelChecklistCandidatesHome" hidden aria-hidden="true"></span>
           <p id="drinkProgramPriceScope" class="program-price-scope" hidden></p>
           <button type="button" id="regularPriceScanToggle" class="text-button regular-price-scan-toggle" data-action="toggle-regular-price-scan" aria-pressed="false" hidden>Show regular prices</button>
           <details id="drinkRegularPriceComparison" class="program-price-scope price-lookup-details" hidden><summary aria-describedby="drinkRegularPriceComparisonScope">Compare recorded amounts by placement</summary><p id="drinkRegularPriceComparisonScope">Only same dated placement and unit. Specials, unmatched and single-record placements remain separate; not an overall rank.</p><ul id="drinkRegularPriceComparisonGroups"></ul></details>
@@ -3383,7 +3385,7 @@ function renderLibrary() {
     renderRolodex();
   }
   renderScopeTabs();
-  renderCollectionTools();
+  renderCollectionTools(results);
   elements.sortSelect.disabled = state.scope === 'recent';
   elements.sortSelect.title = state.scope === 'recent' ? 'Newest viewed first' : '';
   renderActiveFilters();
@@ -12797,8 +12799,13 @@ function setGroupMarkup(node, markup) {
 }
 // Read only the explicitly chosen private group. Query/other filters
 // intentionally do not affect this checklist; no saved edits or network.
-function labelChecklistMembers(){
-  if(state.scope!=='favorites'||state.savedGroup!==groupKey(LABEL_CHECK_GROUP))return [];
+function labelChecklistMode(){
+  if(state.scope==='favorites'&&state.savedGroup===groupKey(LABEL_CHECK_GROUP))return 'saved';
+  return state.strengthScope==='label-check-needed'?'candidates':'';
+}
+function labelChecklistMembers(mode=labelChecklistMode(),results=null){
+  if(mode==='candidates')return (results??getFiltered()).filter(entry=>!entry.duplicateOf&&needsLabelCheck(entry));
+  if(mode!=='saved')return [];
   const group=activeSavedGroup();
   if(!group)return [];
   const wanted=new Set(group.ids);
@@ -12820,18 +12827,27 @@ function clearLabelChecklistFallback(){
   }
   labelChecklistOrigin='copy-label-checklist';
 }
-function renderLabelChecklistExport(){
+function renderLabelChecklistExport(results=null){
   const wrap=document.querySelector('#labelChecklistExport'),button=wrap.querySelector('[data-action="copy-label-checklist"]');
-  const members=studyRound||state.selectedId?[]:labelChecklistMembers(),key=members.map(e=>e.id).join('|');
+  const mode=labelChecklistMode(),candidates=mode==='candidates';
+  const members=studyRound||state.selectedId||candidates&&searchTimer?[]:labelChecklistMembers(mode,results),key=mode+'|'+members.map(e=>e.id).join('|');
   wrap.hidden=!members.length;button.disabled=!members.length;wrap.querySelector('[data-action="show-label-checklist"]').disabled=!members.length;
-  const label='Copy label checklist'+(members.length?' ('+members.length+')':'');
+  const label=(candidates?'Copy candidate checklist':'Copy label checklist')+(members.length?' ('+members.length+')':'');
   if(button.textContent!==label)button.textContent=label;
+  const scope=wrap.querySelector('.label-checklist-scope');
+  const scopeText=candidates?'All matching label candidates, including beyond this page. Not saved automatically.':'All available profiles in Label checks, not just matching search results.';
+  if(scope.textContent!==scopeText)scope.textContent=scopeText;
   if(key!==labelChecklistKey){labelChecklistKey=key;clearLabelChecklistFallback();}
+  // Reuse the same text and clipboard controls, at their existing relevant
+  // action area; no separate private list or extra management screen.
+  const home=document.querySelector(candidates?'#labelChecklistCandidatesHome':'#labelChecklistSavedHome');
+  if(home&&home.nextElementSibling!==wrap)home.after(wrap);
   return members;
 }
-function formatLabelChecklist(members){
+function formatLabelChecklist(members,mode='saved'){
   const clean=value=>String(value||'').replace(/\s+/g,' ').trim();
-  const intro='Voodoo · Label checks ('+members.length+' available profile'+(members.length===1?'':'s')+')\nRecorded references only, not confirmation of the served bottle, keg or stock. Fill in the actual observed labels.';
+  const candidates=mode==='candidates';
+  const intro='Voodoo · '+(candidates?'Current label candidates':'Label checks')+' ('+members.length+(candidates?' matching profile':' available profile')+(members.length===1?'':'s')+')\n'+(candidates?'Current selection only; not automatically saved. ':'')+'Recorded references only, not confirmation of the served bottle, keg or stock. Fill in the actual observed labels.';
   return [intro,...members.map((e,i)=>{
     const conflict=recordedStrengthConflict(e);
     const reason=conflict?'Menu reference '+conflict.menuAbv+'% ABV; product reference '+conflict.referenceAbv+'% ABV. Verify served package or keg.':
@@ -12850,12 +12866,13 @@ function formatLabelChecklist(members){
 }
 function prepareLabelChecklist(actionTarget,action){
   const button=document.querySelector('[data-action="'+action+'"]');
-  if(actionTarget!==button||!button.isConnected||button.disabled||button.closest('[hidden],[inert]')||state.selectedId||studyRound||state.scope!=='favorites'||state.savedGroup!==groupKey(LABEL_CHECK_GROUP))return;
+  const mode=labelChecklistMode();
+  if(actionTarget!==button||!button.isConnected||button.disabled||button.closest('[hidden],[inert]')||state.selectedId||studyRound||!mode||mode==='candidates'&&searchTimer)return;
   refreshFavoritesFromStorage();refreshGroupsFromStorage();
   const members=renderLabelChecklistExport(),key=labelChecklistKey;
-  if(!members.length)return;
+  if(!members.length||mode!==labelChecklistMode())return;
   clearLabelChecklistFallback();
-  return {attempt:labelChecklistAttempt,key,text:formatLabelChecklist(members)};
+  return {attempt:labelChecklistAttempt,key,mode,text:formatLabelChecklist(members,mode)};
 }
 function showLabelChecklistText(text,origin){
   const fallback=document.querySelector('#labelChecklistFallback'),field=document.querySelector('#labelChecklistText');
@@ -12867,12 +12884,13 @@ function showLabelChecklistText(text,origin){
 async function copyLabelChecklist(actionTarget){
   const request=prepareLabelChecklist(actionTarget,'copy-label-checklist');
   if(!request)return;
-  const {attempt,key,text}=request;
+  const {attempt,key,mode,text}=request;
+  const current=()=>attempt===labelChecklistAttempt&&key===labelChecklistKey&&labelChecklistMode()===mode&&!state.selectedId&&!studyRound&&!(mode==='candidates'&&searchTimer);
   try{
     await navigator.clipboard.writeText(text);
-    if(attempt===labelChecklistAttempt&&key===labelChecklistKey&&state.scope==='favorites'&&state.savedGroup===groupKey(LABEL_CHECK_GROUP))showToast('Label checklist copied');
+    if(current())showToast(mode==='candidates'?'Candidate checklist copied':'Label checklist copied');
   }catch{
-    if(attempt!==labelChecklistAttempt||key!==labelChecklistKey||state.scope!=='favorites'||state.savedGroup!==groupKey(LABEL_CHECK_GROUP)||state.selectedId||studyRound)return;
+    if(!current())return;
     showLabelChecklistText(text,'copy-label-checklist');showToast('Select and copy the label checklist');
   }
 }
@@ -13049,11 +13067,11 @@ function clearRecentHistory() {
   });
 }
 
-function renderCollectionTools() {
+function renderCollectionTools(results=null) {
   const panel = document.querySelector('#collectionTools');
   panel.hidden = state.scope === 'all';
   renderSavedGroupSelect();
-  renderLabelChecklistExport();
+  renderLabelChecklistExport(results);
   panel.querySelector('[data-action="backup-saved"]').hidden = state.scope !== 'favorites';
   panel.querySelector('[data-action="backup-saved"]').disabled = favoriteRaw.length === 0;
   const savedStatus=panel.querySelector('#savedAvailability');
