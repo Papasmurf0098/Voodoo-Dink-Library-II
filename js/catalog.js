@@ -1218,28 +1218,37 @@ export function getPublishedRegularDishRates(dish){
 
 // Compare only the recorded amount for the same literal printed portion
 // within the two ordinary meal menus. No per-person or serving-size inference.
-export function compareDishMealPrices(dish){
-  const lunch=getPublishedRegularDishRate(dish,'Lunch'),dinner=getPublishedRegularDishRate(dish,'Dinner'),comparisons=[];
-  if(!lunch||!dinner||lunch.sourceUrl!==dinner.sourceUrl||lunch.checkedAt!==dinner.checkedAt||lunch.portion!==dinner.portion)return {lunch,dinner,comparisons};
+function comparePrintedDishRates(firstRate,secondRate){
+  const comparisons=[];
+  if(!firstRate||!secondRate||firstRate.sourceUrl!==secondRate.sourceUrl||firstRate.checkedAt!==secondRate.checkedAt||firstRate.portion!==secondRate.portion)return comparisons;
   const parts=rate=>{
     const rows=new Map();
-    for(const printed of rate.rate.split(' / ')){
+    for(const printed of String(rate.rate||'').split(' / ')){
       const match=/^\$([0-9]+)(?:\.([0-9]{1,2}))?(?: (small|large|half dozen|dozen))?$/.exec(printed);
       if(!match)return null;
       const key=match[3]||'';
       if(rows.has(key))return null;
       rows.set(key,Number(match[1])*100+Number((match[2]||'').padEnd(2,'0')));
     }
-    // Unlabelled prices are only comparable as recorded base amounts.
     return rows;
   };
-  const l=parts(lunch),d=parts(dinner);
-  if(l&&d)for(const [key,lunchCents] of l){
+  const l=parts(firstRate),d=parts(secondRate);
+  if(l&&d)for(const [key,firstCents] of l){
     if(!d.has(key))continue;
-    const dinnerCents=d.get(key);
-    comparisons.push({label:key||lunch.portion||'listed base amount',lunchCents,dinnerCents,differenceCents:dinnerCents-lunchCents});
+    const secondCents=d.get(key);
+    comparisons.push({label:key||firstRate.portion||'listed base amount',firstCents,secondCents,differenceCents:secondCents-firstCents});
   }
-  return {lunch,dinner,comparisons};
+  return comparisons;
+}
+export function compareDishMealPrices(dish){
+  const lunch=getPublishedRegularDishRate(dish,'Lunch'),dinner=getPublishedRegularDishRate(dish,'Dinner');
+  return {lunch,dinner,comparisons:comparePrintedDishRates(lunch,dinner).map(row=>({label:row.label,lunchCents:row.firstCents,dinnerCents:row.secondCents,differenceCents:row.differenceCents}))};
+}
+// Only an explicitly named ordinary meal. Printed rates can be compared,
+// not a guarantee that different dishes have equivalent sizes or ingredients.
+export function compareDishRegularPrices(first,second,service){
+  const firstRate=getPublishedRegularDishRate(first,service),secondRate=getPublishedRegularDishRate(second,service);
+  return {firstRate,secondRate,comparisons:first?.id!==second?.id?comparePrintedDishRates(firstRate,secondRate):[]};
 }
 
 // Same-dish price changes across ordinary meal menus are a source roster,
