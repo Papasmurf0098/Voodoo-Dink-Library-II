@@ -112,4 +112,5 @@ Candidate 1255–1260: focus recovery, stable redraws, generic pairing language,
 - [PR319](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/319) · [1308](RELEASE_NOTES_HISTORY_through-1308.md).
 - [PR320](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/320) · [1314](RELEASE_NOTES_HISTORY_through-1314.md).
 - 1325: [PR321](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/321) · [1325](RELEASE_NOTES_HISTORY_through-1325.md).
-- 1343:2670/zone,580 paths; nine distinct alternate-market/sample checks, 12 separately scoped recorded sources and 2 offered versions, exact field-specific sources and recorded rank, direct price placement source, comparison next to scan. [PR323](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/323) · [1343](RELEASE_NOTES_HISTORY_through-1343.md).
+- [PR323](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/323) · [1343](RELEASE_NOTES_HISTORY_through-1343.md).
+- [PR324](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/324) · [1350](RELEASE_NOTES_HISTORY_through-1350.md): scoped price extrema, exact shared table and recovery; 2687/zone,586 paths.

@@ -74,4 +74,5 @@ History: [499](METRICS_HISTORY_through-499.md) · [635](METRICS_HISTORY_through-
 [1308](METRICS_HISTORY_through-1308.md).
 1314: [1314](METRICS_HISTORY_through-1314.md).
 1325: [1325](METRICS_HISTORY_through-1325.md).
-1343:2670/zone,580 paths; Chrome320×568/200% proof four blocks 316/246/140/281px, none outside; 512→8px scan→summary; summary 263×125px fully visible/center hit, 3 group disclosures, 2 visible member buttons ≥44px both center hit, zero overflow/short targets; Bellini exact dated source focused and same member return. [1343](METRICS_HISTORY_through-1343.md).
+1343: [1343](METRICS_HISTORY_through-1343.md).
+1350:2687/zone,586 paths (one 503 recovered exact); Brunch 7 profiles/3 comparable groups/1 separate, burger+gator shared 3 equal $6.50 vs primary $4.60. Browser cache retained1343. [1350](METRICS_HISTORY_through-1350.md).
