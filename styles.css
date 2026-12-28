@@ -164,6 +164,8 @@ body[data-density="compact"] .catalog-card__preview { display: -webkit-box; -web
 [data-action="offline-repair"][hidden] { display: none; }
 #offlineCheckStatus { flex-basis: 100%; min-width: 0; max-width: 100%; margin: 0; line-height: 1.5; overflow-wrap: anywhere; }
 #offlineCheckStatus[hidden] { display: none; }
+#libraryUpdateCheck { min-height: 44px; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+#libraryUpdateCheckStatus { flex-basis: 100%; min-width: 0; max-width: 100%; margin: 0; line-height: 1.5; overflow-wrap: anywhere; }
 .offline-pdf-pack, .offline-pdf-cancel { min-height: 44px; min-width: 0; max-width: 100%; overflow-wrap: anywhere; white-space: normal; text-align: left; }
 #offlinePdfPackStatus { flex-basis: 100%; min-width: 0; max-width: 100%; margin: 0; line-height: 1.5; overflow-wrap: anywhere; }
 .empty-state { grid-column: 1 / -1; text-align: center; padding: 64px 24px; background: #2c1746c9; border: 1px solid var(--line); border-radius: 10px; }
@@ -374,6 +376,7 @@ button:disabled { cursor: default; opacity: .45; }
 .inline-status,.connection-status { padding: 12px 16px; border: 1px solid var(--line); border-radius: 8px; background: #251238; color: var(--gold); font-size: 14px; }
 .inline-status { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .connection-status { margin-top: 14px; }
+#updateStatus,#updateRevisionStatus { font-size: .875rem; overflow-wrap: anywhere; }
 .inline-status[hidden],.connection-status[hidden], #storageStatus button[hidden] { display: none; }
 #storageStatus button { min-height: 44px; margin-top: 6px; }
 @media (max-width: 560px) {
@@ -1217,6 +1220,8 @@ body { background-color: var(--obsidian); }
 
 /* Explicit meal-menu prices stay compact and separate from specials. */
 .dish-regular-rate { color: var(--ink); overflow-wrap: anywhere; }
+.dish-lookup-choice .dish-meal-price-match { font-size: .875rem; color: var(--ink); overflow-wrap: anywhere; }
+#dishMealPriceRosterScope a, #dishNamedPriceReference a { display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; overflow-wrap: anywhere; color: var(--green); }
 .selected-dish .dish-regular-prices, .table-second-regular-prices .dish-regular-prices { display: grid; justify-items: start; gap: 3px; margin: 8px 0; min-width: 0; overflow-wrap: anywhere; }
 .selected-dish .dish-regular-prices p, .table-second-regular-prices .dish-regular-prices p { margin: 0; font-size: .875rem; }
 .selected-dish .dish-regular-price-line, .table-second-regular-prices .dish-regular-price-line { color: var(--ink); font-size: .875rem; overflow-wrap: anywhere; }

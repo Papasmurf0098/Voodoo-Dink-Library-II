@@ -44,17 +44,13 @@ Immutable archive manifests are indexed in [README](README.md).
 - [PR309](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/309) · [1240](RELEASE_NOTES_HISTORY_through-1240.md).
 - [PR310](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/310) · [1249](RELEASE_NOTES_HISTORY_through-1249.md).
 Candidate 1194;Candidate 1193;Candidate 1192;Candidate 1191;Candidate 1190;Candidate 1189;Candidate 1188;Candidate 1187;Candidate 1186;Candidate 1185;Candidate 1184.
-Candidate 1183;Candidate 1182;Candidate 1181;Candidate 1180;Candidate 1179;Candidate 1178;Candidate 1177;Candidate 1176 · archive 1183.
-Candidate 1175;Candidate 1174;Candidate 1173;Candidate 1172;Candidate 1171;Candidate 1170;Candidate 1169;Candidate 1168;Candidate 1167 · archive 1175.
-Candidate 1166;Candidate 1165;Candidate 1164;Candidate 1163;Candidate 1162;Candidate 1161;Candidate 1160;Candidate 1159 · archive 1166.
-Candidate 1158;Candidate 1157;Candidate 1156;Candidate 1155;Candidate 1154;Candidate 1153 · archive 1158.
+Candidate 1183;Candidate 1182;Candidate 1181;Candidate 1180;Candidate 1179;Candidate 1178;Candidate 1177;Candidate 1176.
+Candidate 1175;Candidate 1174;Candidate 1173;Candidate 1172;Candidate 1171;Candidate 1170;Candidate 1169;Candidate 1168;Candidate 1167.
+Candidate 1166;Candidate 1165;Candidate 1164;Candidate 1163;Candidate 1162;Candidate 1161;Candidate 1160;Candidate 1159.
+Candidate 1158;Candidate 1157;Candidate 1156;Candidate 1155;Candidate 1154;Candidate 1153.
 Candidate 1152;Candidate 1151;Candidate 1150;Candidate 1149;Candidate 1148;Candidate 1147: [1152](RELEASE_NOTES_HISTORY_through-1152.md).
-Candidate 1146;Candidate 1145;Candidate 1144;Candidate 1143;Candidate 1142;Candidate 1141;Candidate 1140;Candidate 1139 · archive 1146.
-Candidate 1138;Candidate 1137;Candidate 1136;Candidate 1135;Candidate 1134 · archive 1138.
-
-**1113–1117:** archive 1117.
-
-**1108–1112:** archive 1112.
+Candidate 1146;Candidate 1145;Candidate 1144;Candidate 1143;Candidate 1142;Candidate 1141;Candidate 1140;Candidate 1139.
+Candidate 1138;Candidate 1137;Candidate 1136;Candidate 1135;Candidate 1134.
 
 **1103–1107:** [1107](RELEASE_NOTES_HISTORY_through-1107.md).
 
@@ -62,23 +58,13 @@ Candidate 1138;Candidate 1137;Candidate 1136;Candidate 1135;Candidate 1134 · ar
 
 **Published candidates 1042–1071:** [1071](RELEASE_NOTES_HISTORY_through-1071.md).
 
-**1036–1041:** archive 1041.
-
-**1031–1035:** archive 1035.
-
 **1025–1030:** [1030](RELEASE_NOTES_HISTORY_through-1030.md).
 
-**1019–1024:** archive 1024.
-
 **1013–1018:** [1018](RELEASE_NOTES_HISTORY_through-1018.md).
-
-**1007–1012:** archive 1012.
 
 **1000–1006:** [1006](RELEASE_NOTES_HISTORY_through-1006.md).
 
 **993–999:** [999](RELEASE_NOTES_HISTORY_through-999.md).
-
-**988–992:** archive 992.
 
 **960–965:** [965](RELEASE_NOTES_HISTORY_through-965.md).
 
@@ -113,4 +99,5 @@ Candidate 1255–1260: focus recovery, stable redraws, generic pairing language,
 - [PR320](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/320) · [1314](RELEASE_NOTES_HISTORY_through-1314.md).
 - 1325: [PR321](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/321) · [1325](RELEASE_NOTES_HISTORY_through-1325.md).
 - [PR323](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/323) · [1343](RELEASE_NOTES_HISTORY_through-1343.md).
-- [PR324](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/324) · [1350](RELEASE_NOTES_HISTORY_through-1350.md): scoped price extrema, exact shared table and recovery; 2687/zone,586 paths.
+- [PR324](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/324) · [1350](RELEASE_NOTES_HISTORY_through-1350.md).
+- [PR325](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/325) · [1357](RELEASE_NOTES_HISTORY_through-1357.md): meal price, wording, recovery, 2711/zone,592 paths.

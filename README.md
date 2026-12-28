@@ -4,22 +4,22 @@
 
 ## Current release
 
-Verified revision 1350: [PR324](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/324), 2,687 tests/zone, 586 exact paths. Browser retained revision 1343; close all library tabs and reopen. Physical device unverified.
+Verified revision 1357: [PR325](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/325), 2,711 tests/zone, 592 exact paths. Chrome320×568/200% joint food query 3 results, exact 0→5→0 recovery. Physical device unverified.
 
 ## Quick guide
 
-- **Search:** names, prices, flavor, proof, words, primary/independent taste and training. Name choices keep filters; zero matches show counts/Back. Dated evidence, not stock/allergen clearance.
-- **Refine:** family/category, dish, flavor, strength evidence, menu status/section, corpus. Dated program/weekday costs. Regular prices retain units, exclude promotions; family/NA/section budgets and “list” match recorded ingredient wording, not recipe/allergen verification. Remove price, keep scope. Compare recorded amounts by placement: same dated menu placement and unit, no overall rank. Ask cheapest/most expensive by family/section; with an open table, rank only shared reviewed options. Unfold all group members.
-- **Profiles:** documented palate/expectation, pairings, strength/caveats; stages/sources. Original fields, price/ingredient jumps, reload focus; saved label-check, not stock/proof.
-- **Food:** recorded components, service, regular rates/portions and dated specials. Named components highlight exact wording and source; no absence/allergen inference. Ask meal-specific prices or “list shrimp” with/without budget. Remove price only keeps meal and wording. Kids/sides/ordering/allergen guides: sources only. Choose one/two exact dishes. Non-alcoholic questions use menu designation, not verified alcohol content. No shared match? Separate menu-listed options retain family/budget; name search and jump between dish groups. Compact cards: reasons on demand, prices/palate/cautions visible. Optional separate price scan is not a budget; Show prices opens the list. First recorded price/Back to price controls jump; beyond preview, first recorded price reveals only enough. Budget: recorded regular placements; clear/restore explicitly.
-- **Compare:** exact identities, tasting stages, independent samples, strength, recipes, ingredients, prices, pairings. Keep sources/units; never infer venue strength, stock or portion. Exact build fields and pairing scopes stay separate.
+- **Search:** names, prices, flavor, proof, words, primary/independent taste and training. Exact names keep filters; zero matches count/Back; not stock/allergen clearance.
+- **Refine:** family/category, dish, flavor, strength evidence, menu status/section, corpus. Dated program/weekday costs; regular budgets exclude promotions. “List” matches recorded words, not allergen verification. Remove price, keep scope. Compare recorded amounts by placement: same dated menu placement and unit, no overall rank. Cheapest/most expensive by family/section; open table ranks shared reviewed options.
+- **Profiles:** documented palate/expectation, pairings, strength/caveats; stages/sources. Field/price/ingredient jumps; reload focus; label-check, not stock/proof.
+- **Food:** components, service, regular rates/portions, dated specials. Exact wording only, not allergen clearance. Meal budgets/list wording; remove only price. Kids/sides/ordering/allergen source guides. Choose one/two dishes. NA menu designation, not verified alcohol content. No shared match? Separate menu-listed options retain family/budget; name search and jump between dish groups. Compact cards: reasons on demand. Optional separate price scan is not a budget. First recorded price/Back jumps; beyond preview reveals only enough. Clear/restore regular budget.
+- **Compare:** exact identities, tasting stages, independent samples, strength, recipes, ingredients, prices, pairings. Keep sources/units; never infer venue strength, stock or portion. Separate build fields and pairing scopes.
 - **Study:** source-specific ten-card/exact two-drink rounds. Study action beside references. Reveal answers; inspect/reload resumes exact card. Pause/resume, no streaks/timers.
 - **Training:** exact PDFs/lines, measures, garnish, ice/method; versions separate.
 - **Detailed workflows:** [Verified 999 guide and history](README_HISTORY_through-999.md), [research evidence](RESEARCH_AUDIT.md), [release notes](RELEASE_NOTES.md).
 
 ## Data, privacy and offline use
 
-No accounts/keys/packages/telemetry/fees. Saved locally; Restore merges unavailable IDs; shared links public. Never erase blocked/unreadable storage. Preserve `nightcap:v2:*`/backups.
+No accounts/keys/packages/telemetry/fees. Saved locally; Restore merges IDs; public links. Preserve blocked/unreadable storage and `nightcap:v2:*`/backups.
 
 Pinned bytes; menu loads later. Offline repair, manual 25-PDF pack (14 MB), individual saves; storage evictable. Close/reopen tabs after updates. Physical phone/touch/VoiceOver/offline unverified.
 
@@ -134,3 +134,4 @@ Archive only after verified CI/Pages: `python scripts/archive-verified-docs.py S
 - 1325: [G](README_HISTORY_through-1325.md) [H](NEXT_SESSION_HISTORY_through-1325.md) [B](BACKLOG_HISTORY_through-1325.md) [M](METRICS_HISTORY_through-1325.md) [N](RELEASE_NOTES_HISTORY_through-1325.md) [Manifest](audits/docs-archive-through-1325.json).
 - 1343: [G](README_HISTORY_through-1343.md) [H](NEXT_SESSION_HISTORY_through-1343.md) [B](BACKLOG_HISTORY_through-1343.md) [M](METRICS_HISTORY_through-1343.md) [N](RELEASE_NOTES_HISTORY_through-1343.md) [Manifest](audits/docs-archive-through-1343.json).
 - 1350: [G](README_HISTORY_through-1350.md) [H](NEXT_SESSION_HISTORY_through-1350.md) [B](BACKLOG_HISTORY_through-1350.md) [M](METRICS_HISTORY_through-1350.md) [N](RELEASE_NOTES_HISTORY_through-1350.md) [Manifest](audits/docs-archive-through-1350.json).
+- 1357: [G](README_HISTORY_through-1357.md) [H](NEXT_SESSION_HISTORY_through-1357.md) [B](BACKLOG_HISTORY_through-1357.md) [M](METRICS_HISTORY_through-1357.md) [N](RELEASE_NOTES_HISTORY_through-1357.md) [Manifest](audits/docs-archive-through-1357.json).
