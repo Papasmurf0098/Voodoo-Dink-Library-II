@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1301;
+const APP_REVISION = 1302;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -3632,6 +3632,10 @@ function activeRegularDrinkPriceQuery(){
 }
 // The currency expression may also explicitly name a corpus. Remove the
 // amount without discarding that subject, or refuse a conflicting selection.
+function priceRecoveryScopeLabel(price){
+  if(price?.menuSection)return BEVERAGE_MENU_SECTIONS[price.menuSection]+(price.ingredientWords?' · recorded ingredient words':'');
+  return price?.ingredientWords?'Cocktail recorded ingredient words':price?.nonalcoholic?'menu-designated non-alcoholic':price?.family||'';
+}
 function priceOnlyClearPatch(price=activeRegularDrinkPriceQuery(),selection=state){
   if(!price)return null;
   if(price.family&&selection.family!=='All'&&selection.family!==price.family)return null;
@@ -6208,7 +6212,7 @@ function tablePriceRecoveryProspect(currentCount=null){
   if(currentCount===null?getFiltered().some(entry=>hasExactTablePairing(entry,primary,second)):currentCount!==0)return null;
   const group=state.scope==='favorites'?activeSavedGroup():null,members=group?new Set(group.ids):null;
   const count=filterCatalog(state.entries,{...state,...patch},{members}).filter(entry=>hasExactTablePairing(entry,primary,second)).length;
-  return count?{primary,second,count,patch,scopeLabel:budget.menuSection?BEVERAGE_MENU_SECTIONS[budget.menuSection]:budget.ingredientWords?'Cocktail recorded ingredient words':budget.nonalcoholic?'menu-designated non-alcoholic':budget.family||'',route:routeUrl(location.pathname,state)}:null;
+  return count?{primary,second,count,patch,scopeLabel:priceRecoveryScopeLabel(budget),route:routeUrl(location.pathname,state)}:null;
 }
 function validTablePriceRecoveryReturn(marker,targetRoute){
   const primary=state.pendingDish||state.dish,second=tablePairing?.second;
@@ -6423,7 +6427,7 @@ function renderTablePairing(results){
       recoverPrice.dataset.primary=priceRecovery.primary;recoverPrice.dataset.secondary=priceRecovery.second;recoverPrice.dataset.count=String(priceRecovery.count);recoverPrice.dataset.route=priceRecovery.route;
     }
     restorePrice.hidden=!priceReturn;restorePrice.disabled=!priceReturn;
-    recoveryScope.hidden=!priceReturn;if(priceReturn){const price=parseRegularDrinkPriceQuery(priceReturn.budget),scopeLabel=price.menuSection?BEVERAGE_MENU_SECTIONS[price.menuSection]:price.ingredientWords?'Cocktail recorded ingredient words':price.nonalcoholic?'Menu-designated non-alcoholic':price.family||'';const text='Price search '+priceReturn.budget+' cleared. Shared options may exceed it or have an unverified price.'+(scopeLabel?' '+scopeLabel+' kept.':'');if(recoveryScope.textContent!==text)recoveryScope.textContent=text;}
+    recoveryScope.hidden=!priceReturn;if(priceReturn){const price=parseRegularDrinkPriceQuery(priceReturn.budget),scopeLabel=price.nonalcoholic?'Menu-designated non-alcoholic':priceRecoveryScopeLabel(price);const text='Price search '+priceReturn.budget+' cleared. Shared options may exceed it or have an unverified price.'+(scopeLabel?' '+scopeLabel+' kept.':'');if(recoveryScope.textContent!==text)recoveryScope.textContent=text;}
     const available=sharedMenuNonalcoholic(primary.id,second.id);
     renderSeparateTableOptions(primary,second,matches.length>0);
     if(available.length&&!exactSharedSelection(matches.map(row=>row.entry),available)){
@@ -11559,7 +11563,7 @@ function emptyState(counts,strengthCounts=new Map(),tastingCounts=new Map(),dish
   const priceClearPatch=priceOnlyClearPatch(priceQuery);
   const withoutPriceCount=priceClearPatch&&!isEmptyCollection&&!state.pendingDish
     ? filterCatalog(state.entries,{...state,...priceClearPatch},{members:group?new Set(group.ids):null}).length:0;
-  const priceClearLabel=priceQuery?.menuSection?'Clear price · keep '+BEVERAGE_MENU_SECTIONS[priceQuery.menuSection]:priceQuery?.ingredientWords?'Clear price · keep Cocktail recorded ingredient words':priceQuery?.nonalcoholic?'Clear price · keep menu-designated non-alcoholic':priceQuery?.family?'Clear price · keep '+priceQuery.family:'Clear price search only';
+  const priceScope=priceRecoveryScopeLabel(priceQuery),priceClearLabel=priceScope?'Clear price · keep '+priceScope:'Clear price search only';
   if(priceQuery&&!isEmptyCollection){
     copy=priceQuery.kind==='range'&&!priceQuery.valid?['Invalid price range',regularPriceRangeNote(priceQuery).trim()]:priceQuery.ingredientWords?['No joint recorded ingredient and price match','No matching recorded words and regular price in this selection. Unknown prices and specials are separate; missing wording is not evidence of absence. Not allergen verification.']:['No matching published regular prices','No exact regular menu price fits this search and selection. Unknown prices and specials are separate; this does not mean the drink is unavailable.'];
   }
