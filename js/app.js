@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1326;
+const APP_REVISION = 1327;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -7018,7 +7018,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
     const controls=profilePairingNavControls();
     if(controls?.target(drinkPairingDishId)){controls.select.value=drinkPairingDishId;controls.jump.disabled=false;setProfilePairingNavActive(controls,drinkPairingDishId);}
   }
-  const priceQuestionTarget=!fromHistory&&drinkQuestion==='price'?elements.profilePanel.querySelector('#profilePriceLookup'):null;
+  const priceQuestionTarget=!fromHistory&&(drinkQuestion==='price'||returnOrigin?.kind==='regular-price-member'&&selectedPriceMemberRate(entry))?elements.profilePanel.querySelector('#profilePriceLookup'):null;
   const priceCompareTarget=!fromHistory&&drinkQuestion==='compare'&&drinkQuestionUnit==='price-compare'?elements.profilePanel.querySelector('#compareMenuPriceHeading'):null;
   const originalField=originalCompareField(drinkQuestionUnit);
   const buildCompareTarget=!fromHistory&&drinkQuestion==='compare'&&isOriginalComparison(drinkQuestionUnit)?elements.profilePanel.querySelector(originalField?'#compare-build-heading-'+originalField:'#compareBuildFieldScope')||elements.profilePanel.querySelector('#compareBuildGapTitle'):null;
@@ -9753,13 +9753,26 @@ function profileRegularPriceShortcutMarkup(entry){
   const markup=scope?escapeHtml(rate.heading==='Whiskey flights'?'Recorded flight total':'Recorded regular menu price')+' · <strong>'+escapeHtml(rate.rate)+'</strong>'+escapeHtml((scope.unit?'':' (unit not stated)')+' · '+(rate.section==='brunch'?'Brunch · ':'')+rate.heading+(rate.window?' · '+rate.window:'')+(state.menuSection?' · selected menu section':'')+' · confirm current price/unit/service ↓'):escapeHtml(rates.length+' recorded regular menu placement'+(rates.length===1?'':'s')+(state.menuSection?' in selected menu section':'')+' · read separate price reference'+(rates.length===1?'':'s')+' ↓');
   return `<button type="button" id="profilePriceShortcut" class="text-button direct-answer profile-price-lookup" data-profile-section="${target}" aria-controls="${target}">${markup}</button>`;
 }
+function selectedPriceMemberRate(entry){
+  const origin=returnOrigin,price=activeRegularDrinkPriceQuery(),scope=regularPriceScanKey();
+  if(studyRound||origin?.kind!=='regular-price-member'||returnId!==entry.id||state.selectedId!==entry.id||
+     history.state?.voodoo?.depth!==1||origin.savedGroup!==state.savedGroup||origin.scope!==(price?'':scope)||!price&&!scope||
+     origin.route!==routeUrl(location.pathname,{...state,selectedId:null,dish:state.pendingDish||state.dish}))return null;
+  const group=regularPricePlacementGroups(getFiltered(),price?'query':scope,price).find(item=>item.key===origin.placement);
+  const member=group?.rows.find(row=>row.entry.id===entry.id);
+  if(!member)return null;
+  const rates=getPublishedRegularDrinkPriceRates(entry,price?(price.menuSection||state.menuSection):(scope.startsWith('section:')?scope.slice(8):'')).filter(rate=>{
+    const comparable=comparableRegularRate(rate);return comparable?.key===group.key&&comparable.cents===member.cents;
+  });
+  return rates.length===1?rates[0]:null;
+}
 function profilePriceLookupMarkup(entry){
-  const query=activeRegularDrinkPriceQuery();
+  const query=activeRegularDrinkPriceQuery(),memberRate=selectedPriceMemberRate(entry);
   const named=!state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly&&state.scope==='all'&&exactListedDrinkName(namedPriceQuestionSubject(state.query))?.id===entry.id;
   const namedStudy=returnOrigin?.kind==='study'&&studyRound?.mode==='price'&&studyRound.revealed&&studyRound.cards[studyRound.index]?.id===entry.id&&namedPriceStudyPair();
-  if(!namedStudy&&((!query&&!named)||studyRound))return '';
+  if(!memberRate&&!namedStudy&&((!query&&!named)||studyRound))return '';
   const namedRate=namedStudy?scopedPriceStudyRate(entry,namedStudy.scope):null;
-  const rates=namedStudy?(namedRate?[namedRate]:[]):named?getPublishedRegularDrinkPriceRates(entry,state.menuSection):matchingRegularDrinkPriceRates(entry,query,state.menuSection);
+  const rates=memberRate?[memberRate]:namedStudy?(namedRate?[namedRate]:[]):named?getPublishedRegularDrinkPriceRates(entry,state.menuSection):matchingRegularDrinkPriceRates(entry,query,state.menuSection);
   if(!rates.length)return named?'<aside id="profilePriceLookup" tabindex="-1" class="profile-price-lookup" aria-label="Recorded regular price"><h2>No recorded regular price'+(state.menuSection?' in this menu section':'')+'</h2><p>Confirm the current price, unit and service. A separate promotion does not establish a regular rate.</p></aside>':'';
   const groups=new Map();
   for(const rate of rates){
@@ -9767,13 +9780,13 @@ function profilePriceLookupMarkup(entry){
     if(!groups.has(key))groups.set(key,{...rate,rates:[]});
     groups.get(key).rates.push(rate);
   }
-  const label=namedStudy?'Recorded shared regular placement':named?'Recorded regular price':'Matching published regular price';
+  const label=memberRate?'Selected regular price placement':namedStudy?'Recorded shared regular placement':named?'Recorded regular price':'Matching published regular price';
   return `<aside id="profilePriceLookup" tabindex="-1" class="profile-price-lookup" aria-label="${label}">
-    <h2>${label}</h2>${namedStudy?'<p>Shared placement only; not an overall ranking. Other listed prices remain separate. '+escapeHtml(namedPriceUnitScope(namedRate))+'</p>':''}
+    <h2>${label}</h2>${memberRate?'<p>Other recorded menu prices remain separate. '+escapeHtml(namedPriceUnitScope(memberRate))+'</p>':''}${namedStudy?'<p>Shared placement only; not an overall ranking. Other listed prices remain separate. '+escapeHtml(namedPriceUnitScope(namedRate))+'</p>':''}
     ${[...groups.values()].map(group=>`<div>${group.rates.map(rate=>`<p><strong>${escapeHtml(rate.rate)}</strong> · ${escapeHtml(rate.section==='brunch'?'Brunch · '+rate.heading:rate.heading)}${rate.window?' · '+escapeHtml(rate.window):''}</p>`).join('')}
     <small>Checked ${escapeHtml(group.checkedAt)} · Confirm current price, unit and service.</small>
     ${safeUrl(group.sourceUrl)?` <a class="text-button" href="${escapeAttribute(safeUrl(group.sourceUrl))}" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular menu price source (opens in a new tab)">Menu source ↗</a>`:''}</div>`).join('')}
-    ${!named&&!namedStudy&&regularPriceSubjectNote(query)?'<p class="dish-lookup-note">'+escapeHtml(regularPriceSubjectNote(query))+'</p>':''}
+    ${!named&&!namedStudy&&query&&regularPriceSubjectNote(query)?'<p class="dish-lookup-note">'+escapeHtml(regularPriceSubjectNote(query))+'</p>':''}
     ${!named&&!namedStudy&&query?.ingredientWords?ingredientCardMarkup(entry,'"'+query.ingredientWords+'"'):''}
     ${named&&!namedStudy&&namedBrunchOtherRateAvailable(entry)?'<button type="button" id="namedBrunchOtherRate" class="text-button profile-price-return" data-profile-section="profileBrunchDailyRate" aria-controls="profileBrunchDailyRate">Separate Brunch special also listed · read its terms ↓</button>':''}
   </aside>`;
