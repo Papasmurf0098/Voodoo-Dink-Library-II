@@ -62,6 +62,8 @@ export const SCENARIOS=Object.freeze({
   'named-nonalcoholic-price':'../../?q=Which+non-alcoholic+drinks+under+%247%3F',
   'priced-recorded-ingredient':'../../?q=Which+cocktails+under+%2415+list+orgeat%3F',
   'collection-price-recovery':'../../?q=Which+cocktails+under+%241+list+orgeat%3F',
+  'section-price-search':'../../?q=Which+brunch+cocktails+cost+under+%2420%3F',
+  'section-price-table-recovery':'../../?dish=crab-benedict&q=Which+brunch+cocktails+under+%241%3F',
   'priced-ingredient-table-recovery':'../../?dish=voodoo-krewe-snapper&menu=listed&q=Which+cocktails+under+%241+list+orgeat%3F',
   'compound-table-price-recovery':'../../?dish=raw-oysters&q=Which+non-alcoholic+drinks+under+%241%3F',
   'named-nonalcoholic-budget-separate':'../../?q=Which+non-alcoholic+drinks+under+%248+pair+with+Shakey%27s+Gator+Tail+and+BBQ+Shrimp%3F',

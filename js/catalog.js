@@ -1261,6 +1261,8 @@ export function positiveReferenceGroups(request){
   if(!terms||terms.length>5||request.length>64||groups.length===2&&groups[0]===groups[1])return null;
   return {sets,words:terms.join(' '),request:groups.length===2?request:''};
 }
+// Exact published regular section wording; special/group prices remain separate.
+const REGULAR_PRICE_SECTION_SUBJECTS=Object.freeze({'brunch cocktails':'brunch','spirit forward cocktails':'spirit-forward','frozen cocktails':'frozen','after dinner cocktails':'after-dinner','after dinner drinks':'after-dinner'});
 export function parseRegularDrinkPriceQuery(query){
   // Every supported exact price expression contains an explicit currency
   // symbol. Avoid running compound grammars during ordinary name search.
@@ -1268,21 +1270,23 @@ export function parseRegularDrinkPriceQuery(query){
   const direct=parseRegularDishPriceQuery(query);if(direct)return direct;
   const raw=String(query||'').trim().replace(/\?$/,'').trim();
   // "List" asks about recorded wording, never a recipe or absence claim.
-  const ingredient=/^(?:what|which)\s+cocktails?\s+(.+?)\s+lists?\s+(.+)$/i.exec(raw);
-  const ingredientFirst=ingredient?null:/^(?:what|which)\s+cocktails?\s+lists?\s+(.+?)\s+((?:(?:under|less than|below|at most|up to|no more than|between)\s+)?\$[0-9].*)$/i.exec(raw);
+  const ingredient=/^(?:what|which)\s+(?:(brunch|spirit[- ]forward|frozen|after[- ]dinner)\s+)?cocktails?\s+(.+?)\s+lists?\s+(.+)$/i.exec(raw);
+  const ingredientFirst=ingredient?null:/^(?:what|which)\s+(?:(brunch|spirit[- ]forward|frozen|after[- ]dinner)\s+)?cocktails?\s+lists?\s+(.+?)\s+((?:(?:under|less than|below|at most|up to|no more than|between)\s+)?\$[0-9].*)$/i.exec(raw);
   if(ingredient||ingredientFirst){
-    const amount=parseRegularDishPriceQuery(ingredient?ingredient[1]:ingredientFirst[2]),terms=positiveReferenceGroups(normalizeText(ingredient?ingredient[2]:ingredientFirst[1]));
-    return amount&&terms?{...amount,family:'Cocktail',ingredientWords:terms.words}:null;
+    const match=ingredient||ingredientFirst,section=match[1]?REGULAR_PRICE_SECTION_SUBJECTS[normalizeText(match[1]+' cocktails')]:'';
+    const amount=parseRegularDishPriceQuery(ingredient?match[2]:match[3]),terms=positiveReferenceGroups(normalizeText(ingredient?match[3]:match[2]));
+    return amount&&terms?{...amount,family:'Cocktail',ingredientWords:terms.words,...(section?{menuSection:section}:{})}:null;
   }
-  const match=/^(?:(?:show(?: me)?|what|which)\s+)?(?:the\s+)?(non[- ]?alcoholic\s+)?(?:drinks?|beverages?)(?:\s+(?:is|are))?\s+(.+)$/i.exec(raw);
+  const match=/^(?:(?:show(?: me)?|what|which)\s+)?(?:the\s+)?(non[- ]?alcoholic\s+)?(?:drinks?|beverages?)(?:\s+(?:(?:is|are)\s+priced(?:\s+at(?=\s+\$))?|costs?|is|are))?\s+(.+)$/i.exec(raw);
   if(match){const price=parseRegularDishPriceQuery(match[2]);return price&&match[1]?{...price,nonalcoholic:true}:price;}
   // An entire known family name, followed by an exact currency expression.
   // Extra adjectives, ingredients, preparation and dish names are not parsed.
-  const familyMatch=/^(?:(?:show(?: me)?|what|which)\s+)?(?:the\s+)?(.+?)(?:\s+(?:is|are))?\s+((?:(?:under|less than|below|at most|up to|no more than|between)\s+)?\$[0-9].*)$/i.exec(raw);
+  const familyMatch=/^(?:(?:show(?: me)?|what|which)\s+)?(?:the\s+)?(.+?)(?:\s+(?:(?:is|are)\s+priced(?:\s+at(?=\s+\$))?|costs?|is|are))?\s+((?:(?:under|less than|below|at most|up to|no more than|between)\s+)?\$[0-9].*)$/i.exec(raw);
   const familyKey=familyMatch?normalizeText(familyMatch[1]):'';
-  const family=Object.hasOwn(DRINK_QUESTION_FAMILIES,familyKey)?DRINK_QUESTION_FAMILIES[familyKey]:null;
+  const exactSection=Object.hasOwn(REGULAR_PRICE_SECTION_SUBJECTS,familyKey)?REGULAR_PRICE_SECTION_SUBJECTS[familyKey]:'';
+  const family=exactSection?'Cocktail':Object.hasOwn(DRINK_QUESTION_FAMILIES,familyKey)?DRINK_QUESTION_FAMILIES[familyKey]:null;
   const price=family?parseRegularDishPriceQuery(familyMatch[2]):null;
-  return price?{...price,family}:null;
+  return price?{...price,family,...(exactSection?{menuSection:exactSection}:{})}:null;
 }
 // One exact input at a time: a stable render may read its price scope
 // for dozens of cards, but the grammar is independent of selected filters.
@@ -1310,7 +1314,8 @@ export function getPublishedRegularDrinkPriceRates(entry,section=''){
 export function matchingRegularDrinkPriceRates(entry,query,section=''){
   if(!query||query.family&&entry.family!==query.family||query.nonalcoholic&&(entry.menu?.status!=='listed'||strengthScope(entry.strength)!=='menu-nonalcoholic')||
      query.ingredientWords&&!query.ingredientWords.split(' ').every(word=>entry._ingredientTokens?.includes(word)))return [];
-  return getPublishedRegularDrinkPriceRates(entry,section).filter(rate=>regularPricePartMatches(rate.rate,query));
+  if(query.menuSection&&section&&query.menuSection!==section)return [];
+  return getPublishedRegularDrinkPriceRates(entry,query.menuSection||section).filter(rate=>regularPricePartMatches(rate.rate,query));
 }
 export function matchingRegularDishPriceRates(dish,query,service=''){
   if(!query||!['','Lunch','Dinner','Brunch','Dessert'].includes(service))return [];
