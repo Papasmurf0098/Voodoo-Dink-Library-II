@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1236;
+const APP_REVISION = 1237;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -9229,7 +9229,7 @@ function regularMenuPricesMarkup(entry,prices) {
 function brunchMenuPricesMarkup(entry){
   const prices=getPublishedBrunchCocktailPrices(entry);
   if(!prices.length)return '';
-  return prices.map(price=>`<p class="service-scope profile-brunch-price">Published brunch price: <strong>${escapeHtml(price.rate)}</strong> · ${escapeHtml(price.heading)} · ${escapeHtml(price.window)}. Checked ${escapeHtml(price.checkedAt)}; confirm current price and eligibility.</p>`).join('')+
+  return prices.map(price=>`<p${price.heading==='Daily Specials · Brunch Special'?' id="profileBrunchDailyRate" tabindex="-1"':''} class="service-scope profile-brunch-price">Published brunch price: <strong>${escapeHtml(price.rate)}</strong> · ${escapeHtml(price.heading)} · ${escapeHtml(price.window)}. Checked ${escapeHtml(price.checkedAt)}; confirm current price and eligibility.</p>`).join('')+
     (prices.length>1?'<p class="service-scope brunch-price-discrepancy">Different published rates; confirm current price and charging unit.</p>':'');
 }
 
@@ -9417,7 +9417,7 @@ function profilePriceLookupMarkup(entry){
     ${[...groups.values()].map(group=>`<div>${group.rates.map(rate=>`<p><strong>${escapeHtml(rate.rate)}</strong> · ${escapeHtml(rate.section==='brunch'?'Brunch · '+rate.heading:rate.heading)}${rate.window?' · '+escapeHtml(rate.window):''}</p>`).join('')}
     <small>Checked ${escapeHtml(group.checkedAt)} · Confirm current price, unit and service.</small>
     ${safeUrl(group.sourceUrl)?` <a class="text-button" href="${escapeAttribute(safeUrl(group.sourceUrl))}" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular menu price source (opens in a new tab)">Menu source ↗</a>`:''}</div>`).join('')}
-    ${named&&!namedStudy&&namedBrunchOtherRateAvailable(entry)?'<button type="button" id="namedBrunchOtherRate" class="text-button profile-price-return" data-profile-section="profileMenuSections" aria-controls="profileMenuSections">Separate Brunch special also listed · read its terms ↓</button>':''}
+    ${named&&!namedStudy&&namedBrunchOtherRateAvailable(entry)?'<button type="button" id="namedBrunchOtherRate" class="text-button profile-price-return" data-profile-section="profileBrunchDailyRate" aria-controls="profileBrunchDailyRate">Separate Brunch special also listed · read its terms ↓</button>':''}
   </aside>`;
 }
 function otherMenuPriceMarkup(entry) {
