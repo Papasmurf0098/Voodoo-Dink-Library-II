@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1272;
+const APP_REVISION = 1273;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -2059,9 +2059,10 @@ function handleClick(event) {
     if((recovery?String(recovery.count):undefined)!==actionTarget.dataset.count||recovery?.day!==actionTarget.dataset.day)return;
     state.query='';state.visible=PAGE_STEP;syncUrl();renderAll();focusSearchResults();
   } else if (action === 'clear-price-query-only') {
-    if(searchTimer||studyRound||state.selectedId||!activeRegularDrinkPriceQuery()||
+    const patch=priceOnlyClearPatch();
+    if(searchTimer||studyRound||state.selectedId||!patch||
        actionTarget!==elements.catalogDeck.querySelector('[data-action="clear-price-query-only"]')||actionTarget.hidden)return;
-    state.query='';state.visible=PAGE_STEP;
+    Object.assign(state,patch,{visible:PAGE_STEP});
     syncUrl();renderAll();focusSearchResults();
   } else if (action === 'clear-menu-section-only') {
     if (searchTimer) renderLibrary();
@@ -3606,6 +3607,14 @@ function regularPriceRangeNote(query){
 }
 function activeRegularDrinkPriceQuery(){
   return !state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly?parseRegularDrinkPriceQuery(state.query):null;
+}
+// The currency expression may also explicitly name a corpus. Remove the
+// amount without discarding that subject, or refuse a conflicting selection.
+function priceOnlyClearPatch(price=activeRegularDrinkPriceQuery()){
+  if(!price)return null;
+  if(price.family&&state.family!=='All'&&state.family!==price.family)return null;
+  if(price.nonalcoholic&&pairingNonalcoholicBlocked(true))return null;
+  return {query:'',...(price.family?{family:price.family}:{}),...(price.nonalcoholic?{menu:'listed',strengthScope:'menu-nonalcoholic'}:{})};
 }
 // Opt-in only for an exact regular menu section, or an explicitly selected
 // noncocktail family without a menu section. Never infer rates from another scope.
@@ -11484,8 +11493,10 @@ function emptyState(counts,strengthCounts=new Map(),tastingCounts=new Map(),dish
   const withoutSectionCount=state.menuSection&&!state.pendingDish?sectionCounts.get('')||0:0;
   const overallPairingCount=state.dish?facets.dishCounts.get(state.dish)||0:0;
   const priceQuery=activeRegularDrinkPriceQuery();
-  const withoutPriceCount=priceQuery&&!isEmptyCollection&&!state.pendingDish
-    ? filterCatalog(state.entries,{...state,query:''},{members:group?new Set(group.ids):null}).length:0;
+  const priceClearPatch=priceOnlyClearPatch(priceQuery);
+  const withoutPriceCount=priceClearPatch&&!isEmptyCollection&&!state.pendingDish
+    ? filterCatalog(state.entries,{...state,...priceClearPatch},{members:group?new Set(group.ids):null}).length:0;
+  const priceClearLabel=priceQuery?.nonalcoholic?'Clear price · keep menu-designated non-alcoholic':priceQuery?.family?'Clear price · keep '+priceQuery.family:'Clear price search only';
   if(priceQuery&&!isEmptyCollection){
     copy=priceQuery.kind==='range'&&!priceQuery.valid?['Invalid price range',regularPriceRangeNote(priceQuery).trim()]:['No matching published regular prices','No exact regular menu price fits this search and selection. Unknown prices and specials are separate; this does not mean the drink is unavailable.'];
   }
@@ -11495,7 +11506,7 @@ function emptyState(counts,strengthCounts=new Map(),tastingCounts=new Map(),dish
     <h2>${copy[0]}</h2><p>${copy[1]}</p>
     ${orderingShortcut}
     ${alternateCount?`<button class="button" data-action="switch-tasting-corpus" data-tasting-scope="${escapeAttribute(alternative)}">${alternateLabel}</button>`:''}
-    ${withoutPriceCount?`<button class="button" data-action="clear-price-query-only">Clear price search only (${withoutPriceCount})</button>`:''}
+    ${withoutPriceCount?`<button class="button" data-action="clear-price-query-only">${escapeHtml(priceClearLabel)} (${withoutPriceCount})</button>`:''}
     ${withoutSectionCount?`<button class="${alternateCount||withoutPriceCount?'text-button':'button'}" data-action="clear-menu-section-only">Clear menu section only (${withoutSectionCount})</button>`:''}
     ${withoutDishCount?`<button class="${alternateCount||withoutSectionCount||withoutPriceCount?'text-button':'button'}" data-action="clear-dish-only">Clear dish only (${withoutDishCount})</button>`:''}
     <button class="${alternateCount||withoutDishCount||withoutSectionCount||withoutPriceCount?'text-button':'button'}" data-action="${action}"${recovery?` data-recovery="${recovery}"`:''}>${label}</button>
