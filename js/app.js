@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1384;
+const APP_REVISION = 1385;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -85,14 +85,15 @@ const SECTION_PRICE_COMPARISON_EXAMPLE='Which brunch cocktails cost under $20?';
 const ALTERNATE_STRENGTH_EXAMPLE='Which has higher proof Don Julio 70 Cristalino or Don Julio 1942?';
 const EXTREMA_PRICE_EXAMPLE='What are the cheapest brunch cocktails?';
 const STRENGTH_TASTING_EXAMPLE='Which bourbons under 100 proof have vanilla on the palate?';
-const SEARCH_QUESTION_EXAMPLES=Object.freeze([...SEARCH_QUESTION_GROUPS.flatMap(group=>group.questions),NONALCOHOLIC_PAIRING_EXAMPLE,NONALCOHOLIC_PRICE_EXAMPLE,PRICED_INGREDIENT_EXAMPLE,SECTION_BUDGET_PAIRING_EXAMPLE,SECTION_PRICE_COMPARISON_EXAMPLE,ALTERNATE_STRENGTH_EXAMPLE,EXTREMA_PRICE_EXAMPLE,STRENGTH_TASTING_EXAMPLE]);
+const STRENGTH_PAIRING_EXAMPLE='Which bourbons under 100 proof pair with Filet?';
+const SEARCH_QUESTION_EXAMPLES=Object.freeze([...SEARCH_QUESTION_GROUPS.flatMap(group=>group.questions),NONALCOHOLIC_PAIRING_EXAMPLE,NONALCOHOLIC_PRICE_EXAMPLE,PRICED_INGREDIENT_EXAMPLE,SECTION_BUDGET_PAIRING_EXAMPLE,SECTION_PRICE_COMPARISON_EXAMPLE,ALTERNATE_STRENGTH_EXAMPLE,EXTREMA_PRICE_EXAMPLE,STRENGTH_TASTING_EXAMPLE,STRENGTH_PAIRING_EXAMPLE]);
 // Retain the existing three top-level topics and exact example indices.
 // The now-long Drink references group has contiguous named subtopics.
 function searchQuestionExamplesMarkup(questions){
   return '<div class="search-question-examples">'+questions.map(example=>`<button type="button" class="text-button" data-action="search-question-example" data-example="${SEARCH_QUESTION_EXAMPLES.indexOf(example)}">${escapeHtml(example)}</button>`).join('')+'</div>';
 }
 function searchQuestionGroupContent(group,index){
-  if(index===1)return '<p>Non-alcoholic questions select menu-listed choices by menu designation, not verified alcohol content. Existing drink filters stay in place. Named regular menu section questions preserve that section; budget prices exclude separate specials. Which brunch cocktails list champagne under $20 pair with Crabcake Benedict? uses recorded ingredient words, not allergen verification.</p>'+searchQuestionExamplesMarkup([...group.questions,NONALCOHOLIC_PAIRING_EXAMPLE,SECTION_BUDGET_PAIRING_EXAMPLE]);
+  if(index===1)return '<p>Non-alcoholic questions select menu-listed choices by menu designation, not verified alcohol content. Existing drink filters stay in place. Named regular menu section questions preserve that section; budget prices exclude separate specials. Which brunch cocktails list champagne under $20 pair with Crabcake Benedict? uses recorded ingredient words, not allergen verification. A proof or ABV pairing question selects recorded numeric product references, not verified venue strength or alcohol per serving. If no shared reviewed match, separate options when available keep the same numeric limit.</p>'+searchQuestionExamplesMarkup([...group.questions,NONALCOHOLIC_PAIRING_EXAMPLE,SECTION_BUDGET_PAIRING_EXAMPLE,STRENGTH_PAIRING_EXAMPLE]);
   if(index===0)return '<p>Which dinner dishes cost under $12? searches regular prices for that meal. Which dinner dishes list shrimp? looks at exact recorded description wording, not allergen verification. Which lunch dishes under $20 list shrimp? combines both. When no amount matches, Remove price only keeps the wording and meal; Restore price search returns to the exact original. Compare lunch and dinner prices for Gumbo Ya Ya or ask Which dishes cost more at dinner than lunch? Both compare the same dish’s matched printed amounts, not equal serving sizes.</p><p>Which lunch dishes list shrimp and chicken under $20? requires both exact recorded phrases, not allergen verification. Compare dinner prices for Gumbo Ya Ya and Raw Oysters, then open their reviewed pairings; keep drink filters and remember the food price is not a drink budget.</p>'+searchQuestionExamplesMarkup(group.questions);
   if(index!==2)return searchQuestionExamplesMarkup(group.questions);
   return '<nav class="search-question-topic-nav search-question-subtopic-nav" aria-label="Jump to drink question type">'+DRINK_QUESTION_SUBTOPICS.map(([label],i)=>`<button type="button" class="text-button" data-action="search-question-subtopic" data-subtopic="${i}" aria-controls="searchQuestionSubtopic${i}Title">${escapeHtml(label)}</button>`).join('')+'</nav>'+
