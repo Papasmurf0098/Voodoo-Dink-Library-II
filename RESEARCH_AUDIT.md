@@ -1170,3 +1170,13 @@ The [Four Roses producer page](https://www.fourrosesbourbon.com/bourbon/four-ros
 - **jack-daniels-single-barrel-select** · [Alko named Jack Daniel’s Single Barrel Select 700 mL](https://www.alko.fi/en/products/174167/jack-daniels-single-barrel-select). The Finnish listing, product 174167, specifically identifies Single Barrel Select from Jack Daniel Distillery with 45% ABV in a 700 mL bottle. It is not Barrel Proof or Single Barrel Rye. Alternate proof is not explicitly stated. The recorded 47% ABV / 94 proof reference remains unchanged; neither identifies the venue bottle.
 
 The original producer references are retained. Both previously unqualified recall profiles now require label checks; the alternative strength roster increases from 15 to 17. No new venue ABV, proof conversion, flavor note or bottle claim. Finnish SKYY listing states 40%, and Swedish Woodford rye 45.2%; neither establishes an alternate to the recorded strength.
+
+### Exact seafood and wing count lookup (2026-12-28; round 1469)
+
+Rechecked the location-linked [menu](https://voodoobayou.com/menu/) Lunch and Dinner sections: the three fixed oyster preparations each list five oysters, raw oysters are offered as half dozen or dozen, and the named Hickory Smoked Chicken Wings entry lists eight. The existing Dec 26 price-unit evidence remains unmodified and retains its date; explicit oyster/wing count questions now reuse it. Tuesday/wednesday and Happy Hour minimum quantities are minimums, not the regular serving count, and the You Pick 2 entree choice is separate. The current beignets menu does not specify a count; no quantity is inferred.
+
+Round 1470: The same [Lunch Special section](https://voodoobayou.com/menu/) states four Hickory Smoked Chicken Wings as an entree choice. The existing Dec 25 exact You Pick 2 note supports this number and is deliberately distinct from the regular eight-wing plate. A combination is a choice within the fixed menu program, not an individual price or serving equivalence. No sauce, regular portion, or special minimum is substituted.
+
+### Brunch base serving evidence (2026-12-28; round 1472)
+
+The location-linked [Brunch Menu](https://voodoobayou.com/menu/) names Bayou Breakfast Slam (two eggs), Avocado Toast (two poached eggs), Wood-Fired Steak & Eggs (six-ounce blackened sirloin and two eggs), and Baked Eggs Sardou (three baked eggs). These four exact base serving records are separate from prices reviewed Dec 26. Saturday/Sunday Brunch only. The avocado bacon addition is optional, and the Benedict section states the availability of a side but not a specific count of eggs. No actual served weight, new price, or other meal portions inferred.
