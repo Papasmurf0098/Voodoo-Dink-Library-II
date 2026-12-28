@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1485;
+const APP_REVISION = 1486;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -12868,7 +12868,7 @@ function suspendPendingCandidateChecklist(){
 function renderLabelChecklistExport(results=null){
   const wrap=document.querySelector('#labelChecklistExport'),button=wrap.querySelector('[data-action="copy-label-checklist"]');
   const mode=labelChecklistMode(),candidates=mode==='candidates';
-  const members=studyRound||state.selectedId||candidates&&(searchTimer||searchComposing)?[]:labelChecklistMembers(mode,results),key=mode+'|'+members.map(e=>e.id).join('|');
+  const members=studyRound||state.selectedId||candidates&&(searchTimer||searchComposing)?[]:labelChecklistMembers(mode,results),key=mode+(candidates?':'+state.strengthScope:'')+'|'+members.map(e=>e.id).join('|');
   wrap.hidden=!members.length;button.disabled=!members.length;wrap.querySelector('[data-action="show-label-checklist"]').disabled=!members.length;
   const label=(candidates?'Copy candidate checklist':'Copy label checklist')+(members.length?' ('+members.length+')':'');
   if(button.textContent!==label)button.textContent=label;
@@ -12882,10 +12882,10 @@ function renderLabelChecklistExport(results=null){
   if(home&&home.nextElementSibling!==wrap)home.after(wrap);
   return members;
 }
-function formatLabelChecklist(members,mode='saved'){
+function formatLabelChecklist(members,mode='saved',filterScope=''){
   const clean=value=>String(value||'').replace(/\s+/g,' ').trim();
   const candidates=mode==='candidates';
-  const intro='Voodoo · '+(candidates?'Current label candidates':'Label checks')+' ('+members.length+(candidates?' matching profile':' available profile')+(members.length===1?'':'s')+')\n'+(candidates?'Current selection only; not automatically saved. ':'')+'Recorded references only, not confirmation of the served bottle, keg or stock. Fill in the actual observed labels.';
+  const intro='Voodoo · '+(candidates?'Current label candidates':'Label checks')+' ('+members.length+(candidates?' matching profile':' available profile')+(members.length===1?'':'s')+')\n'+(candidates?(filterScope==='label-identity-needed'?'Exact identity or expression unresolved only. ':'')+'Current selection only; not automatically saved. ':'')+'Recorded references only, not confirmation of the served bottle, keg or stock. Fill in the actual observed labels.';
   return [intro,...members.map((e,i)=>{
     const conflict=recordedStrengthConflict(e);
     const reason=conflict?'Menu reference '+conflict.menuAbv+'% ABV; product reference '+conflict.referenceAbv+'% ABV. Verify served package or keg.':
@@ -12910,7 +12910,7 @@ function prepareLabelChecklist(actionTarget,action){
   const members=renderLabelChecklistExport(),key=labelChecklistKey;
   if(!members.length||mode!==labelChecklistMode())return;
   clearLabelChecklistFallback();
-  return {attempt:labelChecklistAttempt,key,mode,text:formatLabelChecklist(members,mode)};
+  return {attempt:labelChecklistAttempt,key,mode,text:formatLabelChecklist(members,mode,state.strengthScope)};
 }
 function showLabelChecklistText(text,origin){
   const fallback=document.querySelector('#labelChecklistFallback'),field=document.querySelector('#labelChecklistText');
