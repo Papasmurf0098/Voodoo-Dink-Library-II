@@ -794,6 +794,7 @@ body { background-color: var(--obsidian); }
 .card-training-match li + li { margin-top: 5px; }
 .card-training-match b { color: var(--green); }
 .empty-state [data-action="clear-price-query-only"] { min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+#strengthTastingLimitClear, .empty-state [data-action="change-strength-tasting-stage"], #strengthTastingRecoveryReturn { min-height: 44px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 .empty-state.service-query-empty { padding: 12px; text-align: start; }
 .service-query-empty p { max-width: none; margin: 0 0 4px; overflow-wrap: anywhere; }
 .service-query-empty [data-action="clear-service-query-only"] { min-height: 44px; white-space: normal; overflow-wrap: anywhere; }
