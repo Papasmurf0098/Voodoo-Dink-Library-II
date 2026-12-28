@@ -12,7 +12,7 @@ test('known regular price preview answers immediately with printed unit and serv
 });
 test('strength preview shows scoped numeric reference only, never a calculated cocktail or unverified vintage strength',async()=>{
  const u=await mount();try{
- const known=submit(u,'How strong is Monkey Shoulder?');assert.match(known,/Reference ABV.*Monkey Shoulder.*40\.0% ABV.*check bottle/i);assert.doesNotMatch(known,/43%/);assert.match(known,/alternate reference/i);
+ const known=submit(u,'How strong is Monkey Shoulder?');assert.match(known,/Reference ABV.*Monkey Shoulder.*40\.0% ABV.*check bottle/i);assert.doesNotMatch(known.split('Alternate market lists')[0],/43%/);assert.match(known,/Alternate market lists 43% ABV.*86 proof \(Virginia ABC\).*check label/i);assert.equal((known.match(/43% ABV/g)||[]).length,1);
  for(const [words,qualifier] of [['How strong is Black Magic Lemonade?',/Recipe dependent/],['How strong is Meiomi Pinot Noir?',/Vintage \/ label needed/]]){const unknown=submit(u,words);assert.match(unknown,qualifier);assert.doesNotMatch(unknown,/\d+(?:\.\d+)?%/);}
  assert.equal(u.$('#profileLayer').classList.contains('is-open'),false);
  }finally{u.close();}
