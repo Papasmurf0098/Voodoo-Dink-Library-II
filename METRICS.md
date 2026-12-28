@@ -85,11 +85,11 @@ Exact historical snapshots: [499](METRICS_HISTORY_through-499.md) · [635](METRI
 1200: 2,406/zone,472 paths; [Archive](METRICS_HISTORY_through-1200.md).
 1209: 2,423/zone,478 paths; Compact Wine options −39%. [Archive](METRICS_HISTORY_through-1209.md).
 
-1217: 2,436/zone,484 paths; Beer and Brunch price scope, controls, shared and budget guards verified. [Archive](METRICS_HISTORY_through-1217.md).
+1217: 2,436/zone,484 paths; scoped price QA. [Archive](METRICS_HISTORY_through-1217.md).
 
 1225: 2,449/zone,490 paths; Study gap443/526/508→8px; exact blocks. [Archive](METRICS_HISTORY_through-1225.md).
 
-1232: 2,461/zone,496 paths; one-action reveal and prior scope height/price gaps verified. [Archive](METRICS_HISTORY_through-1232.md).
+1232: 2,461/zone,496 paths; one-action price reveal. [Archive](METRICS_HISTORY_through-1232.md).
 
 1240: 2,475/zone,502 paths; exact Brunch detour and same-entry reload. [Archive](METRICS_HISTORY_through-1240.md).
 
