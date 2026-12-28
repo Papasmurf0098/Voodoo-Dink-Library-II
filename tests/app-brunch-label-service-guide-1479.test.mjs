@@ -5,11 +5,11 @@ test('existing menu and label-check guidance explains direct Brunch portion reca
   u.click('#searchQuestionHelp summary');const group=u.$('#searchQuestionHelp .search-question-group');
   assert.match(group.textContent,/How many eggs in Avocado Toast\?.*Brunch.*price and detail practice/is);
   assert.match(u.$('#strengthSortNote').textContent,/Copy candidate checklist.*current matching.*without saving/is);
-  assert.equal(u.$('#searchQuestionHelp').querySelectorAll('[data-action="search-question-example"]').length,72);
+  assert.equal(u.$('#searchQuestionHelp').querySelectorAll('[data-action="search-question-example"]').length,73);
  }finally{u.close();}
 });
 test('fixed public browser fixtures reproduce exact Brunch recall detour and direct label candidate checklist without private sample data',async()=>{
- const html=readFileSync(new URL('browser/layout.html',import.meta.url),'utf8');assert.match(html,/layout-probe\.mjs\?v=75/);
+ const html=readFileSync(new URL('browser/layout.html',import.meta.url),'utf8');assert.match(html,/layout-probe\.mjs\?v=76/);
  for(const id of ['serving-brunch-egg','label-candidate-checklist'])assert.ok(html.includes('value="'+id+'"'));
  const brunch=new URL(SCENARIOS['serving-brunch-egg'],'https://example.com/library/tests/browser/layout.html'),label=new URL(SCENARIOS['label-candidate-checklist'],'https://example.com/library/tests/browser/layout.html');
  assert.equal(brunch.searchParams.get('q'),'How many eggs in Avocado Toast?');assert.equal(brunch.searchParams.get('family'),'Wine');assert.equal(brunch.searchParams.get('dish'),'raw-oysters');
