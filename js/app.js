@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1426;
+const APP_REVISION = 1427;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -1716,7 +1716,7 @@ function handleClick(event) {
     const target=tastingQuestionProspect(),button=document.querySelector('#tastingQuestionJump');
     if(!target||target.blocked||actionTarget!==button||button.hidden||button.disabled||button.closest('[hidden],[inert]')||button.dataset.words!==target.words||button.dataset.family!==target.family||button.dataset.tastingCategory!==target.category||button.dataset.stage!==target.stage||button.dataset.count!==String(target.count))return;
     checkpointCollectionPosition();cancelSearch();const originRoute=location.pathname+location.search;state.query='"'+target.words+'"';if(target.family)state.family=target.family;if(target.category)state.category=target.category;state.tastingOnly=true;state.tastingStage=target.stage;state.visible=PAGE_STEP;state.scrollY=0;
-    const targetRoute=routeUrl(location.pathname,state);syncUrl({push:true,depth:0,tastingQuestionReturn:{originRoute,targetRoute,words:target.words,family:target.family,category:target.category,stage:target.stage}});renderAll();focusSearchResults();return;
+    const targetRoute=routeUrl(location.pathname,state);syncUrl({push:true,depth:0,tastingQuestionReturn:{originRoute,targetRoute,words:target.words,family:target.family,category:target.category,stage:target.stage}});renderAll();if(!focusExactStageAlternative())focusSearchResults();return;
   }
   if(action==='return-tasting-question'){
     const marker=availableTastingQuestionReturn(),button=document.querySelector('#tastingQuestionReturn');
@@ -1789,7 +1789,7 @@ function handleClick(event) {
       const separate=document.querySelector('#tablePairingSeparateNonalcoholic');
       const fallback=!selectedCount&&!separate.hidden?separate.querySelector('summary'):null;
       const result=fallback||document.querySelector(selectedCount?'#tablePairingResultsTitle':'#tablePairingSelect');result.focus({preventScroll:true});result.scrollIntoView?.({block:fallback?'center':'start',behavior:'instant'});checkpointCollectionPosition();
-    }else focusSearchResults();return;
+    }else if(!focusExactStageAlternative())focusSearchResults();return;
   }
   if(action==='open-food-price-pairings'){
     const target=foodPairPricePairingProspect(),button=document.querySelector('#foodPricePairingJump');
@@ -3669,6 +3669,14 @@ function focusSubmittedSearch(){
     if(target){if(target===availabilityChoice||target===pairingChoice||target===ingredientChoice||target===tastingChoice)focusAvailabilityNameChoice(target);else{target.focus({preventScroll:true});target.scrollIntoView?.({block:'start',behavior:'instant'});}return;}
   }
   focusSearchResults();
+}
+function focusExactStageAlternative(){
+  const button=elements.catalogDeck.querySelector('[data-action="change-word-tasting-stage"]:not([hidden]):not([disabled])');
+  if(!button||button.closest('[hidden],[inert]'))return false;
+  button.focus({preventScroll:true});
+  const group=button.closest('.empty-state'),viewport=Math.min(window.innerHeight,window.visualViewport?.height||window.innerHeight),span=button.getBoundingClientRect().bottom-group.getBoundingClientRect().top;
+  (span>0&&span<=viewport-24?group:button).scrollIntoView?.({block:'start',behavior:'instant'});
+  return true;
 }
 function focusSearchResults() {
   elements.resultCount.focus({preventScroll:true});
@@ -12353,9 +12361,9 @@ function emptyState(counts,strengthCounts=new Map(),tastingCounts=new Map(),dish
 
   return `<div class="empty-state">
     <span>${icon(state.scope === 'favorites' ? 'bookmark' : 'search')}</span>
-    <h2>${copy[0]}</h2><p>${copy[1]}</p>
+    <h2>${copy[0]}</h2><p${wordStageAlternatives.length?' id="wordStageRecoveryScope"':''}>${copy[1]}</p>
     ${orderingShortcut}
-    ${wordStageAlternatives.map((row,i)=>`<button class="${i?'text-button':'button'}" type="button" data-action="change-word-tasting-stage" data-stage="${row.stage}" data-count="${row.count}">Search same words in ${row.stage} (${row.count})</button>`).join('')}
+    ${wordStageAlternatives.map((row,i)=>`<button class="${i?'text-button':'button'}" type="button" aria-describedby="wordStageRecoveryScope" data-action="change-word-tasting-stage" data-stage="${row.stage}" data-count="${row.count}">Search same words in ${row.stage} (${row.count})</button>`).join('')}
     ${alternateCount?`<button class="${wordStageAlternatives.length?'text-button':'button'}" data-action="switch-tasting-corpus" data-tasting-scope="${escapeAttribute(alternative)}">${alternateLabel}</button>`:''}
     ${dishStrengthRecovery?`<button type="button" id="dishStrengthLimitClear" class="button" data-action="clear-dish-strength-limit" data-count="${dishStrengthRecovery.count}">Show same dish at any recorded ${strengthTasting.unit==='proof'?'proof':'ABV'} (${dishStrengthRecovery.count})</button>`:''}
     ${strengthRecovery?`<button type="button" id="strengthTastingLimitClear" class="button" data-action="clear-strength-tasting-limit" data-count="${strengthRecovery.count}">Show same tasting at any recorded ${strengthTasting.unit==='proof'?'proof':'ABV'} (${strengthRecovery.count})</button>`:''}
