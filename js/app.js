@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1464;
+const APP_REVISION = 1465;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -10805,11 +10805,37 @@ function exactFoodPairServingQuestion(query){
 function servingPairIdentity(item){
   return item.program==='program:prime-rib-thursday'?item.dish.name+' · Thursday special':item.program==='program:you-pick-2'?item.dish.name+' · combination choice':item.dish.name+' · regular menu';
 }
+function servingComparisonSource(url,item,label='Menu source'){
+  const scope=item.program==='program:prime-rib-thursday'?'Thursday special':item.program==='program:you-pick-2'?'combination choice':'regular menu';
+  return '<a href="'+escapeAttribute(url)+'" target="_blank" rel="noopener noreferrer" aria-label="'+escapeAttribute(label+' for '+item.dish.name+' · '+scope+' (opens in a new tab)')+'">'+escapeHtml(label)+' ↗</a>';
+}
+function servingComparisonCard(item){
+  const {dish,program}=item;
+  let title=dish.name,content='';
+  if(program){
+    const source=specialServingEvidence(dish,program,'');
+    if(source){
+      if(source.gap)title='Thursday special · '+dish.name;
+      content='<p class="serving-comparison-result"><strong>'+escapeHtml(source.label)+'</strong> · '+escapeHtml(source.scope)+' · Checked '+escapeHtml(source.checkedAt)+'</p>'+
+        (source.detail?'<p>'+escapeHtml(source.detail)+'</p>':'')+
+        '<div class="serving-comparison-sources">'+servingComparisonSource(source.sourceUrl,item)+(source.noteSourceUrl&&source.noteSourceUrl!==source.sourceUrl?servingComparisonSource(source.noteSourceUrl,item,'Separate special note'):'')+'</div>';
+    }else{
+      title=servingPairIdentity(item);
+      content='<p class="serving-comparison-result">No verified special portion. Confirm current special.</p>';
+    }
+  }else{
+    const rows=namedDishServingRows(dish);
+    content=rows.length?rows.map(row=>'<p class="serving-comparison-result"><strong>'+escapeHtml(row.text)+'</strong> · '+escapeHtml(row.service)+' regular · Checked '+escapeHtml(row.checkedAt)+'</p>').join('')+
+      '<div class="serving-comparison-sources">'+[...new Set(rows.map(row=>row.sourceUrl))].map(url=>servingComparisonSource(url,item)).join('')+'</div>':'<p class="serving-comparison-result">No recorded regular portion. Confirm current service.</p>';
+  }
+  return '<section class="serving-comparison-card"><h4>'+escapeHtml(title)+'</h4>'+content+'</section>';
+}
 function dishPairServingMarkup(pair){
-  // Compare only separately published descriptions; no serving equivalence,
-  // numeric conversion, per-unit calculation or inferred price ranking.
-  const rows=[pair.first,pair.second].map(item=>'<section>'+namedDishServingMarkup(item.dish,'',item.program)+'</section>').join('');
-  return '<h3>Recorded portion comparison</h3>'+rows+'<p>Separate published portions, not a comparison of actual served amounts, serving equivalence, or value. Confirm current preparation.</p>';
+  // One common caveat, distinct scoped records, never convert units or rank
+  // value. Relative columns stack naturally when enlarged text has no room.
+  return '<h3>Recorded portion comparison</h3><div class="serving-comparison-grid" role="group" aria-label="Separate recorded portion references">'+
+    [pair.first,pair.second].map(servingComparisonCard).join('')+
+    '</div><p class="serving-comparison-scope">Separate published portions, not a comparison of actual served amounts, serving equivalence, or value. Confirm current preparation.</p>';
 }
 function namedDishMealPriceQuestion(query){
   const text=normalizeText(query);
