@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1221;
+const APP_REVISION = 1222;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -10067,7 +10067,8 @@ function exactTastingQuestionLabel(entry,{comparison=false}={}){
   return [prefix,summary.text,summary.scope,qualifier].filter(Boolean).join(' · ');
 }
 function exactDishPairingComparisonAnswer(left,right,dish){
-  return {label:['Separate editorial pairing suggestions · not a tested ranking',...[left,right].map(entry=>exactPairingCheckLabel({entry,dish,pair:entry.pairings?.restaurant?.find(row=>row.dishId===dish.id)})),'open selected dish comparison'].join(' · ')};
+  const blocks=['Separate editorial pairing suggestions · not a tested ranking',...[left,right].map(entry=>exactPairingCheckLabel({entry,dish,pair:entry.pairings?.restaurant?.find(row=>row.dishId===dish.id)})),'open selected dish comparison'];
+  return {label:blocks.join(' · '),blocks,values:[left.name,right.name]};
 }
 function exactComponentComparisonAnswer(left,right,words){
   const rows=[left,right].map(entry=>[entry.name,...componentComparisonRows(entry,words).map(({label,matches})=>label+(matches.length?' '+matches[0]+(matches.length>1?' · '+matches.length+' exact lines':''):'') )].join(' · '));
@@ -10081,8 +10082,9 @@ function exactBuildComparisonAnswer(left,right,field=''){
     const sheet=getBuildSheet(entry);
     return {available:Boolean(sheet?.text),label:entry.name+' · '+(sheet?.text?'original training page '+sheet.page+(entry.menu?.status==='not-found'?' · historical reference':'')+(recipeQuestionScope(entry)?' · '+recipeQuestionScope(entry):''):'no exact original training page')+(field&&sheet?.text?' · '+(sheet.text[field]?.[0]||'No wording recorded in this field')+(sheet.text[field]?.length>1?' · '+sheet.text[field].length+' source lines':''):'')};
   });
-  return {label:['Original training only · not confirmed current house recipes',...(field?[TRAINING_REFERENCE_FIELDS.find(([key])=>key===field)?.[1]]:[]),...rows.map(row=>row.label),
-    rows.every(row=>row.available)?'open original comparison':'No two-source original comparison · open separate recorded references'].join(' · ')};
+  const header=['Original training only · not confirmed current house recipes',...(field?[TRAINING_REFERENCE_FIELDS.find(([key])=>key===field)?.[1]]:[])].join(' · ');
+  const blocks=[header,...rows.map(row=>row.label),rows.every(row=>row.available)?'open original comparison':'No two-source original comparison · open separate recorded references'];
+  return {label:blocks.join(' · '),blocks,values:[left.name,right.name]};
 }
 function exactIndependentComparisonAnswer(left,right,stage){
   const label=stage===ADDITIONAL_TASTING_SCOPE?'Independent tasting': 'Independent '+stage.slice('Additional '.length);
@@ -10095,7 +10097,8 @@ function exactIndependentComparisonAnswer(left,right,stage){
     // the immediately linked full comparison retains the publisher and URL.
     return [entry.name,reference.dateLabel,notes||'Requested stage not separately recorded'].join(' · ');
   });
-  return {label:[label+' comparison · separate samples, not confirmed venue bottles',...rows,'read full independent review references'].join(' · '),values:[left.name,right.name]};
+  const blocks=[label+' comparison · separate samples, not confirmed venue bottles',...rows,'read full independent review references'];
+  return {label:blocks.join(' · '),blocks,values:[left.name,right.name]};
 }
 function exactTastingStageComparisonAnswer(left,right,stage){
   const rows=[left,right].map(entry=>{
@@ -10105,10 +10108,12 @@ function exactTastingStageComparisonAnswer(left,right,stage){
     return [entry.name,context?.label||'Recorded reference',scope,
       content&&content.length<=140?content:content?'read exact '+stage.toLowerCase()+' reference':'No affirmative '+stage.toLowerCase()+' wording separately recorded'].filter(Boolean).join(' · ');
   });
-  return {label:[stage+' comparison · separate references, not verified venue taste',...rows,'check bottle/recipe · compare full notes'].join(' · '),values:[left.name,right.name]};
+  const blocks=[stage+' comparison · separate references, not verified venue taste',...rows,'check bottle/recipe · compare full notes'];
+  return {label:blocks.join(' · '),blocks,values:[left.name,right.name]};
 }
 function exactTastingComparisonAnswer(left,right){
-  return {label:['Separate tasting references · not verified venue taste',exactTastingQuestionLabel(left,{comparison:true}),exactTastingQuestionLabel(right,{comparison:true}),'check bottle/recipe · compare full notes'].join(' · '),values:[left.name,right.name]};
+  const blocks=['Separate tasting references · not verified venue taste',exactTastingQuestionLabel(left,{comparison:true}),exactTastingQuestionLabel(right,{comparison:true}),'check bottle/recipe · compare full notes'];
+  return {label:blocks.join(' · '),blocks,values:[left.name,right.name]};
 }
 function exactPriceQuestionLabel(entry){
   const rates=getPublishedRegularDrinkPriceRates(entry,state.menuSection);
@@ -10229,10 +10234,11 @@ function exactStrengthQuestionLabel(entry,unit=''){
 }
 // Keep the entire answer in a single native action, including every
 // qualifier. Emphasize only values already displayed by the exact answer.
-function renderDirectAnswer(button,label,compact,values=[],outcome=''){
+function renderDirectAnswer(button,label,compact,values=[],outcome='',blocks=[]){
   const outcomes=Array.isArray(outcome)?outcome:[outcome];
   const selected=[...new Set([...values,...outcomes].filter(value=>typeof value==='string'&&value&&label.includes(value)))].sort((a,b)=>b.length-a.length);
-  const signature=JSON.stringify([label,selected,outcomes]);
+  const structured=blocks.length===4&&blocks.join(' · ')===label&&label.length>180?blocks:[];
+  const signature=JSON.stringify([label,selected,outcomes,structured]);
   if(!compact){
     button.classList.remove('direct-answer');
     delete button.dataset.answerLayout;
@@ -10243,14 +10249,19 @@ function renderDirectAnswer(button,label,compact,values=[],outcome=''){
   if(button.dataset.answerLayout===signature&&button.firstElementChild?.classList.contains('direct-answer-copy'))return;
   button.dataset.answerLayout=signature;
   const copy=document.createElement('span');copy.className='direct-answer-copy';
-  let offset=0;
-  while(offset<label.length){
-    let next=-1,match='';
-    for(const value of selected){const i=label.indexOf(value,offset);if(i>=0&&(next<0||i<next)){next=i;match=value;}}
-    if(next<0){copy.append(document.createTextNode(label.slice(offset)));break;}
-    if(next>offset)copy.append(document.createTextNode(label.slice(offset,next)));
-    const emphasis=document.createElement('strong');emphasis.className=outcomes.includes(match)?'direct-answer-outcome':'direct-answer-value';emphasis.textContent=match;copy.append(emphasis);offset=next+match.length;
-  }
+  const appendCopy=(container,text)=>{
+    let offset=0;
+    while(offset<text.length){
+      let next=-1,match='';
+      for(const value of selected){const i=text.indexOf(value,offset);if(i>=0&&(next<0||i<next)){next=i;match=value;}}
+      if(next<0){container.append(document.createTextNode(text.slice(offset)));break;}
+      if(next>offset)container.append(document.createTextNode(text.slice(offset,next)));
+      const emphasis=document.createElement('strong');emphasis.className=outcomes.includes(match)?'direct-answer-outcome':'direct-answer-value';emphasis.textContent=match;container.append(emphasis);offset=next+match.length;
+    }
+  };
+  if(structured.length)structured.forEach((block,index)=>{
+    const row=document.createElement('span');row.className='direct-answer-block';appendCopy(row,(index?' · ':'')+block);copy.append(row);
+  });else appendCopy(copy,label);
   button.replaceChildren(copy);
 }
 // Explicit positive ingredient-word questions route to the existing recorded
@@ -10647,7 +10658,7 @@ function renderDrinkQuestion(){
     const compact=Boolean(target.componentWords)||Boolean(primaryCompareStage(target.unit)||independentCompareStage(target.unit)||originalCompareField(target.unit))||['abv-compare','proof-compare','price-compare','tasting-compare','build-compare','ingredient-compare','pairing-compare'].includes(target.unit)||['price','strength','tasting','recorded','pairing-check','availability'].includes(target.mode);
     const rates=target.mode==='price'?getPublishedRegularDrinkPriceRates(target.entry,state.menuSection):[];
     const values=target.unit==='price-compare'?[target.entry,target.second].flatMap(item=>{const rates=getPublishedRegularDrinkPriceRates(item,state.menuSection);return rates.length===1?[rates[0].rate]:[]}):target.unit==='proof-compare'?[target.entry,target.second].filter(item=>strengthScopeLabel(item.strength)==='Reference ABV'&&Number.isFinite(item.strength?.proof)).map(item=>item.strength.proof+' proof'):target.unit==='abv-compare'?[target.entry,target.second].filter(item=>strengthScopeLabel(item.strength)==='Reference ABV'&&Number.isFinite(item.strength?.abv)).map(item=>formatStrength(item.strength)):rates.length===1?[rates[0].rate]:target.mode==='strength'&&strengthScopeLabel(target.entry.strength)==='Reference ABV'&&Number.isFinite(target.entry.strength?.abv)?[formatStrength(target.entry.strength),...(target.unit==='proof'&&Number.isFinite(target.entry.strength.proof)?[target.entry.strength.proof+' proof']:[])]:[];
-    renderDirectAnswer(button,label,compact,comparison?.values||values,component?.outcomes||comparison?.outcome||'');
+    renderDirectAnswer(button,label,compact,comparison?.values||values,component?.outcomes||comparison?.outcome||'',comparison?.blocks||[]);
   }else renderDirectAnswer(button,'',false);
 }
 function resolveNamedPairingQuestion(query){
