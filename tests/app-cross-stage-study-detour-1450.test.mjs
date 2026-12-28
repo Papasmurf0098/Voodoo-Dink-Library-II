@@ -1,0 +1,14 @@
+import test from 'node:test';import assert from 'node:assert/strict';import{mount,until}from'./app-fixture.mjs';
+const independent='Which whiskeys have pineapple in independent aroma notes and malt in independent finish notes?',primary='Which bourbons have vanilla in the aroma and pepper on the palate?',route=q=>'?menu=listed&q='+encodeURIComponent(q),start='[data-action="study-start"]',inspect='[data-action="study-open-profile"]',reveal='[data-action="study-reveal"]';
+for(const [kind,q]of [['one independent sample',independent],['multiple primary profiles',primary]]){
+ test(kind+' revealed cross-stage study card survives same-tab profile reload and Back without changing answer',async()=>{
+  let u=await mount(route(q)),origin,originState,target,saved,storage,answer,name;try{
+   u.click(start);u.click(reveal);answer=u.$('#studyAnswer').textContent;name=u.$('#studyQuestion').textContent;origin=u.win.location.href;u.click(inspect);await until(()=>u.$('#profileTasting'));u.click('.profile-back');await until(()=>u.win.location.href===origin);await until(()=>u.win.document.activeElement?.dataset.action==='study-open-profile');originState=structuredClone(u.win.history.state);u.click(inspect);await until(()=>u.$('.profile-cross-stage-match'));target=u.win.location.search;saved=structuredClone(u.win.history.state);storage=Object.fromEntries(Object.entries(u.win.sessionStorage));assert.match(saved.voodoo.returnOrigin.namedKey,/^cross-stage-(?:primary|reference):/);u.close();u=await mount(target,{sessionStorage:storage,initialHistory:saved,initialBackEntry:{route:origin,state:originState}});assert.ok(u.$('.profile-cross-stage-match'));assert.equal(u.$('#studyQuestion').textContent,name);assert.equal(u.$('#studyAnswer').textContent,answer);u.click('.profile-back');await until(()=>u.win.location.href===origin);await until(()=>u.win.document.activeElement?.dataset.action==='study-open-profile');assert.equal(u.$('#studyAnswer').textContent,answer);
+  }finally{u.close();}
+ });
+}
+test('forged cross-stage inspection key and ordinary shared profile never create a fresh practice round',async()=>{
+ let u=await mount(route(independent)),target,saved,storage;try{u.click(start);u.click(reveal);u.click(inspect);target=u.win.location.search;saved=structuredClone(u.win.history.state);storage=Object.fromEntries(Object.entries(u.win.sessionStorage));}finally{u.close();}
+ const origin=route(independent),bad=structuredClone(saved);bad.voodoo.returnOrigin.namedKey='cross-stage-reference:123:monkey-shoulder';
+ for(const [path,options]of [[target,{sessionStorage:storage,initialHistory:bad,initialBackEntry:{route:origin,state:{voodoo:{depth:0}}}}],['?drink=monkey-shoulder',{sessionStorage:storage}]]){u=await mount(path,options);try{assert.equal(u.$('#studyPanel').hidden,true);}finally{u.close();}}
+});

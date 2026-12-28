@@ -4,18 +4,18 @@
 
 ## Current release
 
-Verified revision 1437: [PR335](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/335), 2,927 tests/zone, 652 exact public paths. Chrome320×568/200% two-stage comparisons, readable sources and Back; physical device unverified.
+Verified revision 1444: [PR336](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/336), 2,946 tests/zone, 658 exact paths. Chrome320×568/200% exact stage search, evidence and separate options; physical device unverified.
 
 ## Quick guide
 
-- **Search:** names, price, proof, exact stage/independent taste, words, training. Exact choice, scope, Back; no stock/allergen clearance.
-- **Refine:** family/category, dish, flavor, strength, menu section, corpus. Regular budgets exclude specials. Compare recorded amounts by placement: same dated placement and unit, no overall rank. Clear price; comparable extrema.
-- **Profiles:** scoped notes, strength, caveats and sources. Field/price/ingredient jumps; reload focus; check bottle/recipe.
+- **Search:** names, price, proof, exact tasting stages, training. Exact source, scope, Back.
+- **Refine:** family/category, dish, flavor, strength, menu, corpus. Regular budgets exclude specials. Compare recorded amounts by placement: same dated placement and unit, no overall rank.
+- **Profiles:** source-specific notes, strength and caveats; direct field jumps; confirm bottle/recipe.
 - **Food:** menu wording, service, regular rates/portions, specials; not allergen clearance. Two dishes. Menu non-alcoholic designation, not verified alcohol. No shared match? Separate options retain family/budget, name search and jump between dish groups. Compact: reasons on demand. Optional separate price scan is not a budget; Show prices opens the list. First recorded price/Back to price controls; beyond preview, first recorded price reveals only enough. Clear/restore budget or strength.
 - **Compare:** exact identities and separate tasting, strength, recipe, ingredient, price and pairing evidence.
 - **Study:** source-specific ten-card or two-drink rounds. Study action beside references; Reveal, inspect, reload, pause/resume. No streaks/timers.
 - **Training:** 25 exact PDFs/lines, measures, garnish, ice/method; versions separate.
-- **Detailed workflows:** [Verified 999 guide and history](README_HISTORY_through-999.md), [research evidence](RESEARCH_AUDIT.md), [release notes](RELEASE_NOTES.md).
+- **Detailed workflows:** [Verified 999 guide](README_HISTORY_through-999.md).
 
 ## Data, privacy and offline use
 
@@ -41,9 +41,9 @@ git diff --check
 cmp data/drinks.json drinks.json
 ```
 
-No build. CI Node22/NY, Node24/UTC; merge exact tested tree, verify Pages bytes. [Responsive QA fixture](tests/browser/layout.html): CSS320/390/768×568/720/844, targets/modals; no physical-device test.
+No build. CI Node22/NY, Node24/UTC; verify exact merge/Pages bytes. [Responsive QA fixture](tests/browser/layout.html): CSS320/390/768×568/720/844; simulated only.
 
-Core: `data/drinks.json` = `drinks.json`; `data/food.json`, `audits/` menu/ledgers; `js/` search/routes/storage; `assets/build-sheets/` originals; `styles.css`, `sw.js`, `tests/`. [architecture](architecture.md).
+Core: `data/drinks.json` = `drinks.json`; food/ledgers in `data/` and `audits/`; runtime `js/`; original PDFs in `assets/build-sheets/`. See architecture.
 
 **Never regenerate the reviewed catalog from legacy DOCX.** Preserve provenance, stable IDs/links and identical catalog copies. No invented flavor or producer-as-venue verification.
 
@@ -143,3 +143,4 @@ Archive only after verified CI/Pages: `python scripts/archive-verified-docs.py S
 - [1426](README_HISTORY_through-1426.md)[H](NEXT_SESSION_HISTORY_through-1426.md)[B](BACKLOG_HISTORY_through-1426.md)[M](METRICS_HISTORY_through-1426.md)[N](RELEASE_NOTES_HISTORY_through-1426.md)[X](audits/docs-archive-through-1426.json).
 - [1432](README_HISTORY_through-1432.md)[H](NEXT_SESSION_HISTORY_through-1432.md)[B](BACKLOG_HISTORY_through-1432.md)[M](METRICS_HISTORY_through-1432.md)[N](RELEASE_NOTES_HISTORY_through-1432.md)[X](audits/docs-archive-through-1432.json).
 - [1437](README_HISTORY_through-1437.md)[H](NEXT_SESSION_HISTORY_through-1437.md)[B](BACKLOG_HISTORY_through-1437.md)[M](METRICS_HISTORY_through-1437.md)[N](RELEASE_NOTES_HISTORY_through-1437.md)[X](audits/docs-archive-through-1437.json).
+- [1444](README_HISTORY_through-1444.md)[H](NEXT_SESSION_HISTORY_through-1444.md)[B](BACKLOG_HISTORY_through-1444.md)[M](METRICS_HISTORY_through-1444.md)[N](RELEASE_NOTES_HISTORY_through-1444.md)[X](audits/docs-archive-through-1444.json).

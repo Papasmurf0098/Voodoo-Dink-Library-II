@@ -85,6 +85,7 @@ History: [499](METRICS_HISTORY_through-499.md); [635](METRICS_HISTORY_through-63
 [1408](METRICS_HISTORY_through-1408.md).
 [1419](METRICS_HISTORY_through-1419.md).
 
-1426:2905/zone,640 paths. [1426](METRICS_HISTORY_through-1426.md).
-1432:2917/zone,646 paths. [1432](METRICS_HISTORY_through-1432.md).
-1437:2927/zone,652 paths. Chrome320×568/root32 reader415px, Back visible/hit; 2 sample links243×149 each keyboard visible/hit; exact gap and return. [1437](METRICS_HISTORY_through-1437.md).
+[1426](METRICS_HISTORY_through-1426.md).
+[1432](METRICS_HISTORY_through-1432.md).
+1437:2927/zone,652 paths. [1437](METRICS_HISTORY_through-1437.md).
+1444:2946/zone,658 paths; Chrome320×568/root32 exact 4 primary/1 independent; 2 shared and 3+1 separate; exact reader/Back, no short controls, width320. [1444](METRICS_HISTORY_through-1444.md).

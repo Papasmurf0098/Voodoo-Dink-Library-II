@@ -570,16 +570,28 @@ export function parseCrossStageTastingQuery(query){
   if(raw.length>160)return null;
   const review=/^(?:which|what) (.+?) have ([a-z0-9]+(?: [a-z0-9]+)*) (?:on|in) independent (aroma|nose|palate|texture|finish) notes and ([a-z0-9]+(?: [a-z0-9]+)*) (?:on|in) independent (aroma|nose|palate|texture|finish) notes$/.exec(raw);
   const primary=review?null:/^(?:which|what) (.+?) have ([a-z0-9]+(?: [a-z0-9]+)*) (?:on|in) the (aroma|nose|palate|body|finish) and ([a-z0-9]+(?: [a-z0-9]+)*) (?:on|in) the (aroma|nose|palate|body|finish)$/.exec(raw);
-  const match=review||primary;if(!match)return null;
+  // Explicit phrase-only grammar is also the reversible destination of
+  // a deliberately selected single-stage alternative. It never accepts
+  // the looser token search as a substitute for the original phrase.
+  const singleReview=!review&&!primary?/^(?:which|what) (.+?) have the exact phrase ([a-z0-9]+(?: [a-z0-9]+)*) (?:on|in) independent (aroma|nose|palate|texture|finish) notes$/.exec(raw):null;
+  const singlePrimary=!review&&!primary&&!singleReview?/^(?:which|what) (.+?) have the exact phrase ([a-z0-9]+(?: [a-z0-9]+)*) (?:on|in) the (aroma|nose|palate|body|finish)$/.exec(raw):null;
+  const match=review||primary||singleReview||singlePrimary;if(!match)return null;
+  const independent=Boolean(review||singleReview),single=Boolean(singleReview||singlePrimary);
   const subject=match[1]==='drinks'?{family:'',category:'',subject:'drinks'}:strengthTastingSubject(match[1]);
-  const first=positiveReferenceTerms(match[2]),second=positiveReferenceTerms(match[4]);
+  const first=positiveReferenceTerms(match[2]),second=single?[]:positiveReferenceTerms(match[4]);
   if(!subject||!first||!second||first.length+second.length>5)return null;
-  const canonical=word=>review?(['palate','texture'].includes(word)?'Additional palate / texture':word==='finish'?'Additional finish':'Additional aroma'):word==='nose'?'Aroma':word[0].toUpperCase()+word.slice(1);
-  const stages=[{stage:canonical(match[3]),words:match[2]},{stage:canonical(match[5]),words:match[4]}];
-  return stages[0].stage!==stages[1].stage?{...subject,independent:Boolean(review),stages}:null;
+  const canonical=word=>independent?(['palate','texture'].includes(word)?'Additional palate / texture':word==='finish'?'Additional finish':'Additional aroma'):word==='nose'?'Aroma':word[0].toUpperCase()+word.slice(1);
+  const stages=[{stage:canonical(match[3]),words:match[2]},...(single?[]:[{stage:canonical(match[5]),words:match[4]}])];
+  return single||stages[0].stage!==stages[1].stage?{...subject,independent,stages}:null;
+}
+export function crossStageSingleQuery(query,stage){
+  const match=query?.stages?.length===2?query.stages.find(row=>row.stage===stage):null;
+  if(!match||!query.subject)return '';
+  const where=query.independent?'in independent '+(stage==='Additional palate / texture'?'palate':stage.slice('Additional '.length))+' notes':(stage==='Palate'?'on':'in')+' the '+stage.toLowerCase();
+  return 'Which '+query.subject+' have the exact phrase '+match.words+' '+where+'?';
 }
 export function crossStageTastingRows(entry,query){
-  if(!query?.stages||query.stages.length!==2||query.family&&entry.family!==query.family||query.category&&entry.category!==query.category||!query.independent&&/^Reference needs confirmation/.test(entry._previewLabel||''))return [];
+  if(!query?.stages||![1,2].includes(query.stages.length)||query.family&&entry.family!==query.family||query.category&&entry.category!==query.category||!query.independent&&/^Reference needs confirmation/.test(entry._previewLabel||''))return [];
   const source=query.independent?entry._additionalTastingRows||[]:entry._tastingRows||[];
   const rows=query.stages.map(({stage,words})=>{
     const fields=query.independent?ADDITIONAL_STAGE_FIELDS[stage]:[stage];
