@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1386;
+const APP_REVISION = 1387;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -722,6 +722,7 @@ function renderShell() {
               <div id="tableSeparateOptions"></div>
             </details>
             <button id="tablePairingResultsJump" type="button" class="text-button table-pairing-results-action" data-action="table-pairing-results-jump" aria-controls="tablePairingResultsNavigation" hidden disabled>Shared profiles</button>
+            <button id="tableStrengthLimitClear" type="button" class="text-button table-pairing-results-action" data-action="clear-table-strength-limit" aria-controls="tablePairingResults" hidden disabled>Show shared at any recorded strength</button>
             <button type="button" class="text-button" data-action="table-pairing-clear-price" aria-controls="tablePairingResults" hidden disabled>Show shared · clear price only</button>
             <button type="button" class="text-button" data-action="table-pairing-browse-all" hidden>Show shared · clear drink filters</button>
             <div id="tablePairingNonalcoholic" class="table-nonalcoholic-shortcut" hidden>
@@ -856,6 +857,7 @@ function renderShell() {
           <button type="button" id="pairingQuestionReturn" class="text-button dish-kids-jump" data-action="return-pairing-question" hidden disabled>Restore previous pairing search ↑</button>
           <p id="collectionPriceRecoveryNotice" class="search-scope-notice" role="note" hidden>Price limit removed. Matches may exceed it or have an unverified price.</p>
           <button type="button" id="collectionPriceRecoveryReturn" class="text-button dish-kids-jump" data-action="return-collection-price" aria-describedby="collectionPriceRecoveryNotice" hidden disabled>Restore price search ↑</button>
+          <span id="strengthTastingRecoveryHome" hidden aria-hidden="true"></span>
           <p id="strengthTastingRecoveryNotice" class="search-scope-notice" role="note" hidden>Numeric limit removed; matches may exceed the original limit. Primary tasting wording and other filters are unchanged.</p>
           <button type="button" id="strengthTastingRecoveryReturn" class="text-button dish-kids-jump" data-action="return-strength-tasting-limit" aria-describedby="strengthTastingRecoveryNotice" hidden disabled>Restore strength limit ↑</button>
           <button type="button" id="foodProgramQueryJump" class="text-button dish-kids-jump" data-action="open-exact-food-program" hidden disabled></button>
@@ -1081,7 +1083,7 @@ function hidePendingSearchReferenceActions(){
   document.querySelector('#foodProgramQueryStatus').hidden=true;
   document.querySelector('#tablePriceRecoveryScope').hidden=true;
   syncTableHeadingDescriptions();
-  for(const action of ['table-pairing-clear-price','table-pairing-restore-price']){const button=document.querySelector('[data-action="'+action+'"]');button.hidden=true;button.disabled=true;}
+  for(const action of ['table-pairing-clear-price','table-pairing-restore-price','clear-table-strength-limit']){const button=document.querySelector('[data-action="'+action+'"]');button.hidden=true;button.disabled=true;}
   const guide=document.querySelector('#styleGuide');if(guide.dataset.questionGuide){guide.open=false;guide.hidden=true;}
 }
 function bindEvents() {
@@ -1370,7 +1372,7 @@ function bindEvents() {
       scheduleCollectionReturnFocus(collectionPriceBack.originRoute,()=>{const button=elements.catalogDeck.querySelector('[data-action="clear-price-query-only"]');const target=button&&!button.hidden&&!button.disabled?button:elements.resultCount;target.focus({preventScroll:true});target.scrollIntoView?.({block:'start',behavior:'instant'});});
     }
     if(strengthTastingBack?.originRoute===location.pathname+location.search&&!state.selectedId){
-      scheduleCollectionReturnFocus(strengthTastingBack.originRoute,()=>{const button=strengthTastingBack.kind==='stage'?[...elements.catalogDeck.querySelectorAll('[data-action="change-strength-tasting-stage"]')].find(b=>b.dataset.stage===strengthTastingBack.stage):elements.catalogDeck.querySelector(strengthTastingBack.kind==='dish-strength'?'[data-action="clear-dish-strength-limit"]':'[data-action="clear-strength-tasting-limit"]');const target=button&&!button.hidden&&!button.disabled?button:elements.resultCount;target.focus({preventScroll:true});target.scrollIntoView?.({block:'start',behavior:'instant'});});
+      scheduleCollectionReturnFocus(strengthTastingBack.originRoute,()=>{const button=strengthTastingBack.kind==='table-strength'?document.querySelector('#tableStrengthLimitClear'):strengthTastingBack.kind==='stage'?[...elements.catalogDeck.querySelectorAll('[data-action="change-strength-tasting-stage"]')].find(b=>b.dataset.stage===strengthTastingBack.stage):elements.catalogDeck.querySelector(strengthTastingBack.kind==='dish-strength'?'[data-action="clear-dish-strength-limit"]':'[data-action="clear-strength-tasting-limit"]');const target=button&&!button.hidden&&!button.disabled?button:elements.resultCount;target.focus({preventScroll:true});target.scrollIntoView?.({block:'start',behavior:'instant'});});
     }
     if(priceBack?.originRoute===location.pathname+location.search&&!state.selectedId){
       scheduleCollectionReturnFocus(priceBack.originRoute,()=>{const button=document.querySelector('[data-action="table-pairing-clear-price"]');const target=!button.hidden&&!button.disabled?button:document.querySelector('#tablePairingSelect');target.focus({preventScroll:true});target.scrollIntoView?.({block:'start',behavior:'instant'});});
@@ -2168,15 +2170,15 @@ function handleClick(event) {
     const button=document.querySelector('#collectionPriceRecoveryReturn'),marker=availableCollectionPriceRecoveryReturn();
     if(!marker||actionTarget!==button||button.hidden||button.disabled||profileBackPending||closingProfile)return;
     collectionPriceRecoveryBack=marker;profileBackPending=true;history.back();
-  } else if(action==='clear-strength-tasting-limit'||action==='change-strength-tasting-stage'||action==='clear-dish-strength-limit'){
-    const stageChange=action==='change-strength-tasting-stage',dishChange=action==='clear-dish-strength-limit',prospect=dishChange?singleDishStrengthRecoveryProspect():stageChange?strengthTastingStageProspects().find(row=>row.stage===actionTarget.dataset.stage):strengthTastingRecoveryProspect();
-    const expected=stageChange?[...elements.catalogDeck.querySelectorAll('[data-action="change-strength-tasting-stage"]')].find(b=>b.dataset.stage===prospect?.stage):elements.catalogDeck.querySelector(dishChange?'[data-action="clear-dish-strength-limit"]':'[data-action="clear-strength-tasting-limit"]');
+  } else if(action==='clear-strength-tasting-limit'||action==='change-strength-tasting-stage'||action==='clear-dish-strength-limit'||action==='clear-table-strength-limit'){
+    const stageChange=action==='change-strength-tasting-stage',dishChange=action==='clear-dish-strength-limit',tableChange=action==='clear-table-strength-limit',prospect=tableChange?tableStrengthRecoveryProspect():dishChange?singleDishStrengthRecoveryProspect():stageChange?strengthTastingStageProspects().find(row=>row.stage===actionTarget.dataset.stage):strengthTastingRecoveryProspect();
+    const expected=tableChange?document.querySelector('#tableStrengthLimitClear'):stageChange?[...elements.catalogDeck.querySelectorAll('[data-action="change-strength-tasting-stage"]')].find(b=>b.dataset.stage===prospect?.stage):elements.catalogDeck.querySelector(dishChange?'[data-action="clear-dish-strength-limit"]':'[data-action="clear-strength-tasting-limit"]');
     if(!prospect||searchTimer||searchComposing||studyRound||state.selectedId||state.pendingDish||
-       actionTarget!==expected||actionTarget.hidden||actionTarget.dataset.count!==String(prospect.count)||getFiltered().length)return;
+       actionTarget!==expected||actionTarget.hidden||actionTarget.dataset.count!==String(prospect.count)||(!tableChange&&getFiltered().length)||tableChange&&(actionTarget.dataset.primary!==prospect.primary||actionTarget.dataset.secondary!==prospect.second||actionTarget.dataset.route!==prospect.route))return;
     const originRoute=routeUrl(location.pathname,state),originalQuery=state.query,group=state.scope==='favorites'?state.savedGroup:'',table=collectionPriceTableKey();
     checkpointCollectionPosition();state.query=prospect.query;state.visible=PAGE_STEP;
     const targetRoute=routeUrl(location.pathname,state);
-    syncUrl({push:true,depth:0,strengthTastingRecoveryReturn:{originRoute,targetRoute,originalQuery,group,table,...(dishChange?{kind:'dish-strength',dish:state.dish}:stageChange?{kind:'stage',stage:prospect.stage}:{kind:'numeric'})}});
+    syncUrl({push:true,depth:0,strengthTastingRecoveryReturn:{originRoute,targetRoute,originalQuery,group,table,...(tableChange?{kind:'table-strength',dish:prospect.primary,second:prospect.second}:dishChange?{kind:'dish-strength',dish:state.dish}:stageChange?{kind:'stage',stage:prospect.stage}:{kind:'numeric'})}});
     renderAll();const button=document.querySelector('#strengthTastingRecoveryReturn');
     if(!button.hidden&&!button.disabled){button.focus({preventScroll:true});button.scrollIntoView?.({block:'start',behavior:'instant'});}else focusSearchResults();
   } else if(action==='return-strength-tasting-limit'){
@@ -6533,6 +6535,16 @@ function singleDishStrengthRecoveryProspect(){
   const query=fullRecordedStrengthRange(activeExactStrengthQuery()),count=strengthTastingQueryCount(query);
   return count?{query,count}:null;
 }
+function tableStrengthRecoveryProspect(currentCount=null){
+  const primary=state.dish,second=tablePairing?.second,query=fullRecordedStrengthRange(activeExactStrengthQuery());
+  if(!query||searchTimer||searchComposing||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||
+     !primary||!second||primary===second||tablePairing?.primary!==primary||!tablePairing.open||
+     ![primary,second].every(id=>state.food.some(d=>d.id===id&&d.status==='listed')))return null;
+  if(currentCount===null?getFiltered().some(entry=>hasExactTablePairing(entry,primary,second)):currentCount!==0)return null;
+  const group=state.scope==='favorites'?activeSavedGroup():null,members=group?new Set(group.ids):null;
+  const count=filterCatalog(state.entries,{...state,query},{members}).filter(entry=>hasExactTablePairing(entry,primary,second)).length;
+  return count?{primary,second,count,query,route:routeUrl(location.pathname,state)}:null;
+}
 function strengthTastingRecoveryProspect(){
   const query=unlimitedStrengthTastingQuery(activeExactStrengthQuery()),count=strengthTastingQueryCount(query);
   return count?{query,count}:null;
@@ -6546,11 +6558,12 @@ function strengthTastingStageProspects(){
   });
 }
 function validStrengthTastingRecoveryReturn(marker,targetRoute){
-  const source=typeof marker?.originalQuery==='string'?parseLibraryStrengthQuery(marker.originalQuery):null,expected=marker?.kind==='stage'?changeStrengthTastingStageQuery(source,marker.stage):marker?.kind==='dish-strength'?fullRecordedStrengthRange(source):!marker?.kind||marker.kind==='numeric'?unlimitedStrengthTastingQuery(source):'';
+  const source=typeof marker?.originalQuery==='string'?parseLibraryStrengthQuery(marker.originalQuery):null,expected=marker?.kind==='stage'?changeStrengthTastingStageQuery(source,marker.stage):['dish-strength','table-strength'].includes(marker?.kind)?fullRecordedStrengthRange(source):!marker?.kind||marker.kind==='numeric'?unlimitedStrengthTastingQuery(source):'';
   if(!marker||typeof marker.originRoute!=='string'||marker.originRoute.length>4000||marker.targetRoute!==targetRoute||!expected||
     state.selectedId||state.trainingOnly||state.tastingOnly||state.ingredientsOnly||state.query!==expected||
     marker.group!==(state.scope==='favorites'?state.savedGroup:'')||marker.table!==collectionPriceTableKey()||
-    marker.kind==='dish-strength'&&(!marker.dish||marker.dish!==(state.pendingDish||state.dish)||hasPrivateSecondDish()))return null;
+    marker.kind==='dish-strength'&&(!marker.dish||marker.dish!==(state.pendingDish||state.dish)||hasPrivateSecondDish())||
+    marker.kind==='table-strength'&&(!marker.dish||!marker.second||marker.dish===marker.second||marker.dish!==(state.pendingDish||state.dish)||tablePairing?.primary!==marker.dish||tablePairing.second!==marker.second||!tablePairing.open||!state.foodUnavailable&&![marker.dish,marker.second].every(id=>state.food.some(d=>d.id===id&&d.status==='listed'))))return null;
   const current={...state,dish:state.pendingDish||state.dish};
   return routeUrl(location.pathname,current)===targetRoute&&routeUrl(location.pathname,{...current,query:marker.originalQuery})===marker.originRoute?marker:null;
 }
@@ -6558,7 +6571,7 @@ function availableStrengthTastingRecoveryReturn(){
   if(searchTimer||searchComposing||studyRound||state.selectedId||state.pendingDish||history.length<2)return null;
   const route=location.pathname+location.search;
   const marker=validStrengthTastingRecoveryReturn(history.state?.voodoo?.strengthTastingRecoveryReturn,route);
-  return marker?.kind==='dish-strength'&&state.foodUnavailable?null:marker;
+  return ['dish-strength','table-strength'].includes(marker?.kind)&&state.foodUnavailable?null:marker;
 }
 function renderStrengthTastingRecoveryReturn(){
   const button=document.querySelector('#strengthTastingRecoveryReturn');if(!button)return;
@@ -6566,7 +6579,19 @@ function renderStrengthTastingRecoveryReturn(){
   if(!marker&&button===document.activeElement)elements.resultCount.focus({preventScroll:true});
   button.hidden=!marker;button.disabled=!marker;
   const notice=document.querySelector('#strengthTastingRecoveryNotice');notice.hidden=!marker;
-  if(marker){const stageChange=marker.kind==='stage';button.textContent=stageChange?'Restore original tasting stage ↑':'Restore strength limit ↑';notice.textContent=stageChange?'Tasting stage changed to '+marker.stage+'. The original numeric reference and other filters are unchanged.':marker.kind==='dish-strength'?'Same dish and other drink filters kept; recorded numeric references only, and matches may exceed the original limit.':'Numeric limit removed; matches may exceed the original limit. Primary tasting wording and other filters are unchanged.';}
+  if(marker){const stageChange=marker.kind==='stage';button.textContent=stageChange?'Restore original tasting stage ↑':'Restore strength limit ↑';notice.textContent=stageChange?'Tasting stage changed to '+marker.stage+'. The original numeric reference and other filters are unchanged.':marker.kind==='table-strength'?'Both dishes and other drink filters kept; recorded numeric references only, and matches may exceed the original limit.':marker.kind==='dish-strength'?'Same dish and other drink filters kept; recorded numeric references only, and matches may exceed the original limit.':'Numeric limit removed; matches may exceed the original limit. Primary tasting wording and other filters are unchanged.';}
+  positionTableStrengthReturn(marker);
+}
+function positionTableStrengthReturn(marker){
+  const button=document.querySelector('#strengthTastingRecoveryReturn'),notice=document.querySelector('#strengthTastingRecoveryNotice'),home=document.querySelector('#strengthTastingRecoveryHome'),nav=document.querySelector('#tablePairingResultsNavigation'),title=document.querySelector('#tablePairingResultsTitle');
+  if(!button||!notice||!home||!nav||!title)return;
+  const table=document.querySelector('#tablePairing');
+  const beside=Boolean(marker?.kind==='table-strength'&&table.open&&!table.hidden&&!nav.hidden);
+  const anchor=beside?title:home;
+  const first=beside?button:notice,second=beside?notice:button;
+  if(anchor.nextElementSibling===first&&first.nextElementSibling===second)return;
+  const focused=document.activeElement===button;anchor.after(first,second);
+  if(focused&&!button.hidden&&!button.disabled)button.focus({preventScroll:true});
 }
 function availableTablePriceRecoveryReturn(){
   if(searchTimer||searchComposing||studyRound||state.selectedId||state.foodUnavailable||state.pendingDish||history.length<2)return null;
@@ -6586,8 +6611,8 @@ function renderLocalTablePairing(){
 function renderTablePairing(results){
   const details=document.querySelector('#tablePairing'),select=document.querySelector('#tablePairingSelect'),count=document.querySelector('#tablePairingCount'),deck=document.querySelector('#tablePairingResults'),more=document.querySelector('[data-action="table-pairing-more"]');
   const clear=document.querySelector('[data-action="table-pairing-clear"]'),program=document.querySelector('#tablePairingProgram'),menuContext=document.querySelector('#tablePairingMenuContext'),recover=document.querySelector('[data-action="table-pairing-browse-all"]');
-  const recoverPrice=details.querySelector('[data-action="table-pairing-clear-price"]'),restorePrice=details.querySelector('[data-action="table-pairing-restore-price"]');
-  const focusedAction=[more,recover,recoverPrice,restorePrice].includes(document.activeElement)?document.activeElement:null;
+  const recoverPrice=details.querySelector('[data-action="table-pairing-clear-price"]'),restorePrice=details.querySelector('[data-action="table-pairing-restore-price"]'),recoverStrength=details.querySelector('#tableStrengthLimitClear');
+  const focusedAction=[more,recover,recoverPrice,restorePrice,recoverStrength].includes(document.activeElement)?document.activeElement:null;
   const recoverLostActionFocus=target=>{if(focusedAction&&focusedAction.hidden&&(document.activeElement===focusedAction||document.activeElement===document.body))target.focus({preventScroll:true});};
   const field=document.querySelector('#tablePairingSearch'),searchCount=document.querySelector('#tablePairingSearchCount'),searchClear=document.querySelector('[data-action="table-pairing-search-clear"]');
   const orderingJump=details.querySelector('[data-action="table-ordering-reference"]');
@@ -6596,6 +6621,7 @@ function renderTablePairing(results){
   swap.hidden=true;delete swap.dataset.primary;delete swap.dataset.secondary;
   recover.hidden=true;delete recover.dataset.primary;delete recover.dataset.secondary;delete recover.dataset.count;
   recoverPrice.hidden=true;recoverPrice.disabled=true;delete recoverPrice.dataset.primary;delete recoverPrice.dataset.secondary;delete recoverPrice.dataset.count;delete recoverPrice.dataset.route;
+  recoverStrength.hidden=true;recoverStrength.disabled=true;delete recoverStrength.dataset.primary;delete recoverStrength.dataset.secondary;delete recoverStrength.dataset.count;delete recoverStrength.dataset.route;
   restorePrice.hidden=true;restorePrice.disabled=true;
   const recoveryScope=document.querySelector('#tablePriceRecoveryScope');recoveryScope.hidden=true;
 
@@ -6738,7 +6764,8 @@ function renderTablePairing(results){
   }
   if(count.textContent!==label)count.textContent=label;
   if(second){
-    const priceRecovery=tablePriceRecoveryProspect(matches.length),priceReturn=availableTablePriceRecoveryReturn();
+    const priceRecovery=tablePriceRecoveryProspect(matches.length),priceReturn=availableTablePriceRecoveryReturn(),strengthRecovery=tableStrengthRecoveryProspect(matches.length);
+    if(strengthRecovery){recoverStrength.hidden=false;recoverStrength.disabled=false;recoverStrength.textContent='Show '+strengthRecovery.count+' shared at any recorded '+(activeExactStrengthQuery().unit==='proof'?'proof':'ABV');recoverStrength.dataset.primary=strengthRecovery.primary;recoverStrength.dataset.secondary=strengthRecovery.second;recoverStrength.dataset.count=String(strengthRecovery.count);recoverStrength.dataset.route=strengthRecovery.route;}
     if(priceRecovery){
       recoverPrice.hidden=false;recoverPrice.disabled=false;recoverPrice.textContent='Show '+priceRecovery.count+' shared · clear price'+(priceRecovery.scopeLabel?' · keep '+priceRecovery.scopeLabel:' only');
       recoverPrice.dataset.primary=priceRecovery.primary;recoverPrice.dataset.secondary=priceRecovery.second;recoverPrice.dataset.count=String(priceRecovery.count);recoverPrice.dataset.route=priceRecovery.route;
