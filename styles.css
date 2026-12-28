@@ -1276,6 +1276,7 @@ body { background-color: var(--obsidian); }
 
 /* Secondary primary preview stays available without crowding matched evidence. */
 .pairing-primary-preview { margin: .25rem 0; min-width: 0; overflow-wrap: anywhere; }
+.catalog-card .pairing-primary-preview { position: relative; z-index: 1; }
 .pairing-primary-preview > summary { cursor: pointer; min-height: 44px; align-content: center; color: var(--gold); font-size: .8125rem; white-space: normal; overflow-wrap: anywhere; }
 .pairing-primary-preview[open] { border-bottom: 1px solid var(--line); padding-bottom: .25rem; }
 
