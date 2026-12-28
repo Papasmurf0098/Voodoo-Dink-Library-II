@@ -8,7 +8,7 @@ test('existing pairing question guide offers one exact reference-strength exampl
  }finally{u.close();}
 });
 test('fixed mobile QA routes exercise exact single and separate numeric pairing choices without adding private dish links',async()=>{
- const html=readFileSync(new URL('browser/layout.html',import.meta.url),'utf8'),probe=readFileSync(new URL('browser/layout-probe.mjs',import.meta.url),'utf8');assert.match(html,/layout-probe\.mjs\?v=69/);
+ const html=readFileSync(new URL('browser/layout.html',import.meta.url),'utf8'),probe=readFileSync(new URL('browser/layout-probe.mjs',import.meta.url),'utf8');assert.match(html,/layout-probe\.mjs\?v=70/);
  assert.match(probe,/pairingQueryJumpAccess/);assert.match(probe,/pairingQueryBackAccess/);assert.match(probe,/\.table-separate-strength/);
  for(const [key,query,count]of [['strength-pairing-single',q,5],['strength-pairing-separate',separate,0]]){
  assert.ok(SCENARIOS[key]);assert.ok(html.includes('value="'+key+'"'));const url=new URL(SCENARIOS[key],'https://example.com/library/tests/browser/layout.html');assert.equal(url.searchParams.get('q'),query);assert.equal(url.searchParams.get('menu'),'listed');assert.equal(url.searchParams.has('second'),false);

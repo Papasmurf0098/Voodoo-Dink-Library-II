@@ -1269,6 +1269,22 @@ const REGULAR_DISH_PRICE_ROWS=[
   ["elvis","$13.99","$13.99",null],
 ];
 const REGULAR_DISH_PRICE_MAP=new Map(REGULAR_DISH_PRICE_ROWS.map(([id,lunch,dinner,portion])=>[id,{lunch,dinner,portion}]));
+// Regular menu serving descriptions separately reviewed on Dec 28. These are
+// not printed price units: preserve the recorded base-amount comparison and
+// never carry these descriptions into specials, combinations or Brunch.
+const REGULAR_DISH_SERVINGS=new Map([
+  ['hanger-steak','8 oz bone-in'],
+  ['ribeye','16 oz bone-in'],
+  ['filet','8 oz'],
+  ['cajun-tomahawk','38 oz'],
+  ['fried-chicken','4 pieces'],
+]);
+export function getPublishedRegularDishServing(dish,service){
+  if(dish?.status!=='listed'||!['Lunch','Dinner'].includes(service)||!dishServiceMatches(dish,service)||!compatibleMenuPriceEvidence(dish,'2026-12-28'))return null;
+  const text=REGULAR_DISH_SERVINGS.get(dish.id);
+  return text?{text,checkedAt:'2026-12-28',sourceUrl:'https://voodoobayou.com/menu/'}:null;
+}
+
 // Brunch is its own explicit source section; included side choices do
 // not receive a hypothetical standalone menu price.
 const REGULAR_BRUNCH_PRICE_MAP=new Map([
@@ -1298,7 +1314,8 @@ export function regularDishPriceNeedsRecheck(dish,service=''){
 export function getPublishedRegularDishRate(dish,service){
   const row=recordedRegularDishRow(dish,service);
   if(!row||!compatibleMenuPriceEvidence(dish,'2026-12-26'))return null;
-  return row?{service,rate:row[service.toLowerCase()],portion:row.portion,checkedAt:'2026-12-26',sourceUrl:'https://voodoobayou.com/menu/',regular:true}:null;
+  const listedServing=getPublishedRegularDishServing(dish,service);
+  return {service,rate:row[service.toLowerCase()],portion:row.portion,checkedAt:'2026-12-26',sourceUrl:'https://voodoobayou.com/menu/',regular:true,...(listedServing?{listedServing}:{})};
 }
 // Dessert is a browsing category, not a separate price listing. Show a
 // combined rate only when both named regular meal menus actually agree.

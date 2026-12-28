@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-12-28",
+  "sourceUrl": "https://voodoobayou.com/menu/",
+  "locationLink": "https://voodoobayou.com/palmbeachgardens/",
+  "retrieval": "Official HTML via web search, retrieved 2026-12-28; separate regular Lunch and Dinner headings reviewed, also the separate Thursday and You Pick 2 listings.",
+  "scope": "Listed portion descriptions, not a price unit, cooked weight, actual served portion, allergen or recipe claim. Prices corroborate the unchanged Dec 26 price ledger. No generalization from regular portions to specials or Brunch.",
+  "distinct": 5,
+  "placements": 10,
+  "items": [
+    {"id":"hanger-steak","section":"Wood-Fired","Lunch":"$30.99","Dinner":"$34.99","listedServing":"8 oz bone-in","previous":null},
+    {"id":"ribeye","section":"Wood-Fired","Lunch":"$54.99","Dinner":"$64.99","listedServing":"16 oz bone-in","previous":null},
+    {"id":"filet","section":"Wood-Fired","Lunch":"$49.99","Dinner":"$49.99","listedServing":"8 oz","previous":null},
+    {"id":"cajun-tomahawk","section":"Wood-Fired","Lunch":"$125.99","Dinner":"$149.99","listedServing":"38 oz","previous":null},
+    {"id":"fried-chicken","section":"Famous Fried Chicken","Lunch":"$19.99","Dinner":"$24.99","listedServing":"4 pieces","previous":null}
+  ],
+  "separate": [
+    {"id":"cajun-tomahawk","program":"Prime Rib Thursday","rate":"$99","listedServing":null,"reason":"Special does not restate weight or accompaniments."},
+    {"id":"fried-chicken-lunch-special","program":"You Pick 2","rate":"$15.99 combination","listedServing":"2 pieces","reason":"Separate entree choice; do not borrow regular accompaniments or portion."}
+  ]
+}
