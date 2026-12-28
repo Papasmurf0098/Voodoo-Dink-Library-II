@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1395;
+const APP_REVISION = 1396;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -10607,12 +10607,13 @@ function namedDrinkChoiceIntent(query){
 function exactListedDrinkName(name){
   return resolveExactListedDrink(state.entries,name);
 }
+function pairingDrinkLookupWords(words){return /^the /.test(words)&&!exactListedDrinkName(words)?words.slice(4):words;}
 function namedDishPairingParts(query,menuPending=false){
-  const text=normalizeText(query).replace(/^study pairings for /,'compare pairings for '),explicit=/^compare pairings for (.+)$/.exec(text),spoken=/^(?:how do |do (?:both )?)(.+)$/.exec(text);
+  const text=normalizeText(query).replace(/^study pairings for /,'compare pairings for '),explicit=/^compare pairings for (.+)$/.exec(text),spoken=/^(?:how do |do (?:both )?|how would |would (?:both )?)(.+)$/.exec(text);
   const words=explicit?.[1]||spoken?.[1];if(!words)return [];
   const parts=[];
-  for(const boundary of words.matchAll(explicit?/ with /g:/ (?:pair|go) with /g)){
-    const dishWords=words.slice(boundary.index+boundary[0].length),dish=exactListedDishName(dishWords);
+  for(const boundary of words.matchAll(explicit?/ with /g:/ (?:pair|go)(?: well)? with /g)){
+    const dishWords=pairingDishLookupWords(words.slice(boundary.index+boundary[0].length)),dish=exactListedDishName(dishWords);
     if(!dish&&!(menuPending&&dishWords.length>0&&dishWords.length<=120))continue;
     parts.push({pair:words.slice(0,boundary.index),dish,dishWords});
   }
@@ -10624,7 +10625,7 @@ function exactNamedDishPairingComparison(query,menuPending=false){
   // dish and unique distinct drink pair. No inferred ranking or fuzzy names.
   for(const {pair,dish,dishWords} of namedDishPairingParts(query,menuPending)){
     for(const split of pair.matchAll(/ (?:and|vs|versus) /g)){
-      const entry=exactListedDrinkName(pair.slice(0,split.index)),second=exactListedDrinkName(pair.slice(split.index+split[0].length));
+      const entry=exactListedDrinkName(pairingDrinkLookupWords(pair.slice(0,split.index))),second=exactListedDrinkName(pairingDrinkLookupWords(pair.slice(split.index+split[0].length)));
       if(entry&&second&&entry.id!==second.id)matches.set(entry.id+'|'+second.id+'|'+(dish?.id||dishWords),{entry,second,dish,mode:'compare',unit:'pairing-compare',...(menuPending?{dishWords}:{})});
     }
   }
@@ -10719,8 +10720,8 @@ function computeExactNamedDrinkComparison(query){
   return pairs.size===1?[...pairs.values()][0]:null;
 }
 function namedDrinkDishQuestionIntent(query){
-  const text=normalizeText(query),match=/^does (.+) (?:pair|go) with (.+)$/.exec(text);
-  return match?{drinkWords:match[1],dishWords:match[2]}:null;
+  const text=normalizeText(query),match=/^(?:does|would) (.+) (?:pair|go)(?: well)? with (.+)$/.exec(text);
+  return match?{drinkWords:pairingDrinkLookupWords(match[1]),dishWords:pairingDishLookupWords(match[2])}:null;
 }
 function drinkDishQuestionSubject(query){
   const intent=namedDrinkDishQuestionIntent(query),entry=intent&&exactListedDrinkName(intent.drinkWords);
