@@ -45,3 +45,6 @@ Archived 49,979 verified1519 document bytes with exact source commit/tree and in
 
 ### 1531 — show the exact answer together
 For a price plus exact tasting-stage query only, matching regular-price row and matched stage evidence now appear adjacent before the ordinary preview, with scope/expectation warning, source wording, meal pairings and price accessibility IDs retained. Ordinary price browsing unchanged. Red: previously intervening preview; green: 24 tests each New York and UTC. Local headless browser unavailable (Chromium executable missing), so numeric gap comparison requires the published synthetic fixture; prior1519 live gap231px.
+
+### 1532 — direct comparison from existing section navigation
+Only when current exact price and tasting cohort has another eligible candidate, the existing Compare section button becomes an explicitly labeled current-match shortcut. One selection opens the existing comparison and activates the exact library cohort, saving the later scope-button tap; no new card controls. Ordinary price, unmatched origin and sole matches use regular Compare. Explicit choice resets local candidate text/scope only, preserves Library query/dish; IME drafts protected. Red/green, 12 integration tests and 3 final shortcut/IME tests in each timezone. Full CI/Pages and physical iPhone not verified.

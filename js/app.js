@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1531;
+const APP_REVISION = 1532;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -1525,6 +1525,17 @@ function handleClick(event) {
         :noteId?[...section.querySelectorAll('[data-product-note]')].find(node=>node.dataset.productNote===noteId):section;
       if(!target)return;
       const chooser = sectionLink.closest('#profileSections');
+      if(sectionLink.hasAttribute('data-current-price-taste')&&section.id==='profileCompare'){
+        const entry=state.entries.find(item=>item.id===state.selectedId),results=section.querySelector('#compareResults'),field=section.querySelector('#compareSearch');
+        if(!chooser?.open||sectionLink!==chooser.querySelector('[data-profile-section="profileCompare"]')||!results||!field||compareComposing.has(field))return;
+        const context=entry&&comparisonDishCandidateContext(entry);
+        if(!entry||!activeRegularDrinkPriceQuery()?.tastingStage||!comparisonLibraryCandidates(entry,context,comparisonReferenceStage(),null,results.dataset.libraryScope==='1').length){sectionLink.removeAttribute('data-current-price-taste');sectionLink.textContent='Compare';return;}
+        // The explicit section label requests the current exact Library cohort,
+        // replacing only the local candidate search, not the Library filters.
+        field.value='';results.dataset.libraryScope='1';results.dataset.dishScope='';results.dataset.referenceScope='';results.dataset.sourceScope='';
+        comparePriceStageReturns.delete(results);section.open=true;renderCompareResults(field.value);
+        chooser.open=false;focusProfileReadingTarget(section);checkpointComparisonPosition();return;
+      }
       if (chooser) chooser.open = false;
       if (section.tagName === 'DETAILS') section.open = true;
       focusProfileReadingTarget(target);
@@ -7578,7 +7589,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
         ${getBuildSheet(entry)?.text ? '<button data-profile-section="profileTraining">Training build</button>' : ''}
         ${tasting ? '<button data-profile-section="profileTasting">Tasting profile</button>' : ''}
         <button data-profile-section="profilePairings">Food pairings</button>
-        <button data-profile-section="profileCompare">Compare</button>
+        <button data-profile-section="profileCompare"${priceTasteComparisonShortcut(entry)?' data-current-price-taste>Compare current price and tasting matches':'>Compare'}</button>
         <button data-profile-section="profileSources">Accuracy & sources</button>
       </nav>
     </details>
@@ -8742,10 +8753,17 @@ function comparisonLibraryCandidates(origin,context,stage,selection,keepRedundan
   return entries;
 }
 function comparisonLibraryKey(entries){return entries.map(entry=>entry.id).sort().join('|');}
+function priceTasteComparisonShortcut(entry){
+  return Boolean(activeRegularDrinkPriceQuery()?.tastingStage&&comparisonLibraryCandidates(entry,comparisonDishCandidateContext(entry,'before-comparison'),comparisonReferenceStage()).length);
+}
+
 function syncCompareLibraryScopeControl(results,origin,context,selection){
   const active=results.dataset.libraryScope==='1';
   const entries=comparisonLibraryCandidates(origin,context,comparisonReferenceStage(),selection,active);
   const available=active||Boolean(entries.length);
+  const jump=elements.profilePanel.querySelector('#profileSections [data-profile-section="profileCompare"]');
+  if(jump){const shortcut=Boolean(entries.length&&activeRegularDrinkPriceQuery()?.tastingStage);jump.toggleAttribute('data-current-price-taste',shortcut);
+    const label=shortcut?'Compare current price and tasting matches':'Compare';if(jump.textContent!==label)jump.textContent=label;}
   results.dataset.libraryKey=comparisonLibraryKey(entries);
 
   const button=elements.profilePanel.querySelector('[data-action="compare-library-scope"]');
