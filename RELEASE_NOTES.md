@@ -4,11 +4,11 @@ Immutable archive manifests are indexed in [README](README.md).
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)
 
-**916–987:** [1012 archive](RELEASE_NOTES_HISTORY_through-1012.md), [992 archive](RELEASE_NOTES_HISTORY_through-992.md).
+**916–987:** [1012](RELEASE_NOTES_HISTORY_through-1012.md), [992](RELEASE_NOTES_HISTORY_through-992.md).
 
-**992–1018:** [1024 archive](RELEASE_NOTES_HISTORY_through-1024.md).
+**992–1018:** [1024](RELEASE_NOTES_HISTORY_through-1024.md).
 
-**1024–1030:** [1035 archive](RELEASE_NOTES_HISTORY_through-1035.md).
+**1024–1030:** [1035](RELEASE_NOTES_HISTORY_through-1035.md).
 
 **Verified 1035:** [Archived details](RELEASE_NOTES_HISTORY_through-1041.md).
 
@@ -26,13 +26,13 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1071:** 2,020 tests per zone;344 paths. [PR283](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/283).
 
-**Verified 1076:** [PR284](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/284) · [1076 archive](RELEASE_NOTES_HISTORY_through-1076.md).
+**Verified 1076:** [PR284](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/284) · [1076](RELEASE_NOTES_HISTORY_through-1076.md).
 
-**Verified 1082:** [PR285](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/285) · [1082 archive](RELEASE_NOTES_HISTORY_through-1082.md).
+**Verified 1082:** [PR285](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/285) · [1082](RELEASE_NOTES_HISTORY_through-1082.md).
 
-**Verified 1087:** [PR286](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/286) · [1087 archive](RELEASE_NOTES_HISTORY_through-1087.md).
+**Verified 1087:** [PR286](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/286) · [1087](RELEASE_NOTES_HISTORY_through-1087.md).
 
-**Verified 1092:** [PR287](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/287) · [1092 archive](RELEASE_NOTES_HISTORY_through-1092.md).
+**Verified 1092:** [PR287](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/287) · [1092](RELEASE_NOTES_HISTORY_through-1092.md).
 
 **Verified 1097:** 2,083 tests per zone,374 exact public paths. [PR288](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/288).
 
@@ -54,22 +54,22 @@ Immutable archive manifests are indexed in [README](README.md).
 
 **Verified 1146:** [PR297](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/297); [Exact archive](RELEASE_NOTES_HISTORY_through-1146.md).
 
-**Verified 1158:** [Archive](RELEASE_NOTES_HISTORY_through-1158.md). [PR299](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/299).
+**Verified 1158:** [1158](RELEASE_NOTES_HISTORY_through-1158.md). [PR299](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/299).
 
-**Verified 1166:** [Archive](RELEASE_NOTES_HISTORY_through-1166.md). [PR300](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/300).
+**Verified 1166:** [1166](RELEASE_NOTES_HISTORY_through-1166.md). [PR300](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/300).
 
 **Verified 1175:** [Exact archive](RELEASE_NOTES_HISTORY_through-1175.md).
 
 **Verified 1183:** [Exact archive](RELEASE_NOTES_HISTORY_through-1183.md).
 
-**Verified 1194:** [Archive](RELEASE_NOTES_HISTORY_through-1194.md).
-**Verified 1200:** [Archive](RELEASE_NOTES_HISTORY_through-1200.md).
-**Verified 1209:** 2,423/zone,478 paths. [PR305](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/305) · [Archive](RELEASE_NOTES_HISTORY_through-1209.md).
-**Verified 1217:** 2,436/zone,484 paths. [PR306](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/306) · [Archive](RELEASE_NOTES_HISTORY_through-1217.md). Separate scoped price scan, v34 QA.
-**Verified 1225:** 2,449/zone,490 paths; [PR307](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/307) · [Archive](RELEASE_NOTES_HISTORY_through-1225.md). Adjacent Study, exact blocks and v36 QA.
-**Verified 1232:** 2,461/zone,496 paths. [PR308](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/308) · [Archive](RELEASE_NOTES_HISTORY_through-1232.md). One-action reveal and scoped price shortcut.
-**Verified 1240:** 2,475/zone,502 paths. [PR309](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/309) · [Archive](RELEASE_NOTES_HISTORY_through-1240.md). Brunch group and source recovery.
-**Verified 1249:** 2,489/zone,508 paths. [PR310](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/310) · [Archive](RELEASE_NOTES_HISTORY_through-1249.md). First recorded price jump, exact focus and return.
+**Verified 1194:** [1194](RELEASE_NOTES_HISTORY_through-1194.md).
+**Verified 1200:** [1200](RELEASE_NOTES_HISTORY_through-1200.md).
+**Verified 1209:** 2,423/zone,478 paths. [PR305](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/305) · [1209](RELEASE_NOTES_HISTORY_through-1209.md).
+**Verified 1217:** 2,436/zone,484 paths. [PR306](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/306) · [1217](RELEASE_NOTES_HISTORY_through-1217.md). Separate scoped price scan, v34 QA.
+**Verified 1225:** 2,449/zone,490 paths; [PR307](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/307) · [1225](RELEASE_NOTES_HISTORY_through-1225.md). Adjacent Study, exact blocks and v36 QA.
+**Verified 1232:** 2,461/zone,496 paths. [PR308](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/308) · [1232](RELEASE_NOTES_HISTORY_through-1232.md). One-action reveal and scoped price shortcut.
+**Verified 1240:** 2,475/zone,502 paths. [PR309](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/309) · [1240](RELEASE_NOTES_HISTORY_through-1240.md). Brunch group and source recovery.
+**Verified 1249:** 2,489/zone,508 paths. [PR310](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/310) · [1249](RELEASE_NOTES_HISTORY_through-1249.md). First recorded price jump, exact focus and return.
 Candidate 1194, Candidate 1193, Candidate 1192, Candidate 1191, Candidate 1190, Candidate 1189, Candidate 1188, Candidate 1187, Candidate 1186, Candidate 1185, Candidate 1184 · exact archive above.
 
 Verified Candidate 1183, Candidate 1182, Candidate 1181, Candidate 1180, Candidate 1179, Candidate 1178, Candidate 1177, Candidate 1176 · archive 1183.
@@ -120,7 +120,7 @@ Candidate 1138, Candidate 1137, Candidate 1136, Candidate 1135, Candidate 1134 �
 
 **917–939:** [981 release archive](RELEASE_NOTES_HISTORY_through-981.md).
 
-Exact historical snapshots: [499](RELEASE_NOTES_HISTORY_through-499.md) · [635](RELEASE_NOTES_HISTORY_through-635.md) · [710](RELEASE_NOTES_HISTORY_through-710.md) · [813](RELEASE_NOTES_HISTORY_through-813.md) · [899](RELEASE_NOTES_HISTORY_through-899.md).
+History: [499](RELEASE_NOTES_HISTORY_through-499.md) · [635](RELEASE_NOTES_HISTORY_through-635.md) · [710](RELEASE_NOTES_HISTORY_through-710.md) · [813](RELEASE_NOTES_HISTORY_through-813.md) · [899](RELEASE_NOTES_HISTORY_through-899.md).
 [916](RELEASE_NOTES_HISTORY_through-916.md).
 
 Candidate 925 · Candidate 926 · Candidate 927 · Candidate 928 · Candidate 929
@@ -136,6 +136,8 @@ archive 1056.
 [1061](RELEASE_NOTES_HISTORY_through-1061.md).
 [1066](RELEASE_NOTES_HISTORY_through-1066.md).
 
-**Verified 1254:** 2,498/zone,514 paths. [PR311](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/311) · [Archive](RELEASE_NOTES_HISTORY_through-1254.md). Stable focus/navigation.
+**Verified 1254:** 2,498/zone,514 paths. [PR311](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/311) · [1254](RELEASE_NOTES_HISTORY_through-1254.md). Stable focus/navigation.
 
 Candidate 1255–1260: focus recovery, stable redraws, generic pairing language, archive.
+
+**Verified 1260:** 2,510/zone,520 paths; generic spoken pairing and scoped return. [PR312](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/312) · [1260](RELEASE_NOTES_HISTORY_through-1260.md).

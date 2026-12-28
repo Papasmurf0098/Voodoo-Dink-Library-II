@@ -4,12 +4,12 @@
 
 ## Current release
 
-Verified revision 1254: [PR311](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/311), 2,498 tests per zone, 514 exact paths. Stable navigation and focus recovery verified in synthetic DOM tests; physical device unverified.
+Verified revision 1260: [PR312](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/312), 2,510 tests/zone, 520 exact paths. Generic pairing questions and exact return verified in desktop Chrome; physical device unverified.
 
 ## Quick guide
 
 - **Search:** names, prices, flavors, proof and exact questions. Small results preview names; zero matches offer counts and Back. Exact quotes, primary/independent taste and training. Short names: choose exact drinks/dishes without guessing; two names require two choices. Choose another name returns with filters. Search examples cover this. Clear/restore conflicting filters explicitly; no allergen clearance. Availability questions give dated menu evidence, not stock.
-- **Refine:** family/category, dish, flavor, strength evidence, menu status/section, corpus (all, recorded ingredients, training, primary/independent tasting). Seven dated program/weekday shortcuts answer recorded cost only. Regular prices retain units and separate promotions; compare shared placements without ranking.
+- **Refine:** family/category, dish, flavor, strength evidence, menu status/section, corpus (all, recorded ingredients, training, primary/independent tasting). Seven dated program/weekday shortcuts answer recorded cost only. Regular prices retain units and separate promotions; menu-designated non-alcoholic budget questions narrow results; compare shared placements without ranking.
 - **Profiles:** documented palate/expectation, pairings, strength/caveats; full stages/sources. Direct original fields, prices and exact reciprocal ingredient jumps; fixed toolbar and disclosure/field focus survive reload. Saved label-check: blank checklist, not stock/proof.
 - **Food:** recorded components, service, regular rates/portions and dated specials. Named components highlight exact wording and source; no absence/allergen inference. Kids/sides/ordering/allergen guides: sources only. Choose one/two exact dishes. Non-alcoholic questions use menu designation, not verified alcohol content. No shared match? When available, separate menu-listed options keep family/budget; local name search for large lists; jump between dish groups when shown. Compact cards: reasons on demand, prices/palate/cautions visible. Optional separate price scan is not a budget; local Show prices opens the list. First recorded price and Back to price controls jump within it; beyond preview, Show first recorded price reveals only enough choices. Budget: recorded regular placements; clear/restore explicitly.
 - **Compare:** exact identity, tasting stages, independent samples, scoped strength, recipes, ingredients, regular prices and dish pairing. Numeric/price comparisons retain source and unit, never infer actual venue strength, stock or portion. Exact original fields and pairing scopes remain separate.
@@ -59,56 +59,56 @@ Core files:
 
 [Next session](NEXT_SESSION.md) · [Release notes](RELEASE_NOTES.md) · [Research audit](RESEARCH_AUDIT.md) · [Metrics](METRICS.md) · [Backlog](BACKLOG.md) · [Architecture](architecture.md) · [Original README history](README_HISTORY_2026-12-24.md) · [Archives through 121](CHECKPOINT_HISTORY_001-121.md).
 
-**499**: [Guide](README_HISTORY_through-499.md); [Handoff](NEXT_SESSION_HISTORY_through-499.md); [Backlog](BACKLOG_HISTORY_through-499.md); [Metrics](METRICS_HISTORY_through-499.md); [Notes](RELEASE_NOTES_HISTORY_through-499.md).
+**499**: [G](README_HISTORY_through-499.md); [H](NEXT_SESSION_HISTORY_through-499.md); [B](BACKLOG_HISTORY_through-499.md); [M](METRICS_HISTORY_through-499.md); [N](RELEASE_NOTES_HISTORY_through-499.md).
 
-**635**: [Guide](README_HISTORY_through-635.md); [Handoff](NEXT_SESSION_HISTORY_through-635.md); [Backlog](BACKLOG_HISTORY_through-635.md); [Metrics](METRICS_HISTORY_through-635.md); [Notes](RELEASE_NOTES_HISTORY_through-635.md).
+**635**: [G](README_HISTORY_through-635.md); [H](NEXT_SESSION_HISTORY_through-635.md); [B](BACKLOG_HISTORY_through-635.md); [M](METRICS_HISTORY_through-635.md); [N](RELEASE_NOTES_HISTORY_through-635.md).
 
-**710**: [Guide](README_HISTORY_through-710.md); [Handoff](NEXT_SESSION_HISTORY_through-710.md); [Backlog](BACKLOG_HISTORY_through-710.md); [Metrics](METRICS_HISTORY_through-710.md); [Notes](RELEASE_NOTES_HISTORY_through-710.md).
+**710**: [G](README_HISTORY_through-710.md); [H](NEXT_SESSION_HISTORY_through-710.md); [B](BACKLOG_HISTORY_through-710.md); [M](METRICS_HISTORY_through-710.md); [N](RELEASE_NOTES_HISTORY_through-710.md).
 
-**813**: [Guide](README_HISTORY_through-813.md); [Handoff](NEXT_SESSION_HISTORY_through-813.md); [Backlog](BACKLOG_HISTORY_through-813.md); [Metrics](METRICS_HISTORY_through-813.md); [Notes](RELEASE_NOTES_HISTORY_through-813.md).
+**813**: [G](README_HISTORY_through-813.md); [H](NEXT_SESSION_HISTORY_through-813.md); [B](BACKLOG_HISTORY_through-813.md); [M](METRICS_HISTORY_through-813.md); [N](RELEASE_NOTES_HISTORY_through-813.md).
 
-**899**: [Guide](README_HISTORY_through-899.md); [Handoff](NEXT_SESSION_HISTORY_through-899.md); [Backlog](BACKLOG_HISTORY_through-899.md); [Metrics](METRICS_HISTORY_through-899.md); [Notes](RELEASE_NOTES_HISTORY_through-899.md).
+**899**: [G](README_HISTORY_through-899.md); [H](NEXT_SESSION_HISTORY_through-899.md); [B](BACKLOG_HISTORY_through-899.md); [M](METRICS_HISTORY_through-899.md); [N](RELEASE_NOTES_HISTORY_through-899.md).
 
-**916**: [Guide](README_HISTORY_through-916.md); [Handoff](NEXT_SESSION_HISTORY_through-916.md); [Backlog](BACKLOG_HISTORY_through-916.md); [Metrics](METRICS_HISTORY_through-916.md); [Notes](RELEASE_NOTES_HISTORY_through-916.md).
+**916**: [G](README_HISTORY_through-916.md); [H](NEXT_SESSION_HISTORY_through-916.md); [B](BACKLOG_HISTORY_through-916.md); [M](METRICS_HISTORY_through-916.md); [N](RELEASE_NOTES_HISTORY_through-916.md).
 
-**929**: [Guide](README_HISTORY_through-929.md); [Handoff](NEXT_SESSION_HISTORY_through-929.md); [Backlog](BACKLOG_HISTORY_through-929.md); [Metrics](METRICS_HISTORY_through-929.md); [Notes](RELEASE_NOTES_HISTORY_through-929.md).
+**929**: [G](README_HISTORY_through-929.md); [H](NEXT_SESSION_HISTORY_through-929.md); [B](BACKLOG_HISTORY_through-929.md); [M](METRICS_HISTORY_through-929.md); [N](RELEASE_NOTES_HISTORY_through-929.md).
 
-**939**: [Guide](README_HISTORY_through-939.md); [Handoff](NEXT_SESSION_HISTORY_through-939.md); [Backlog](BACKLOG_HISTORY_through-939.md); [Metrics](METRICS_HISTORY_through-939.md); [Notes](RELEASE_NOTES_HISTORY_through-939.md).
+**939**: [G](README_HISTORY_through-939.md); [H](NEXT_SESSION_HISTORY_through-939.md); [B](BACKLOG_HISTORY_through-939.md); [M](METRICS_HISTORY_through-939.md); [N](RELEASE_NOTES_HISTORY_through-939.md).
 
-**947**: [Guide](README_HISTORY_through-947.md); [Handoff](NEXT_SESSION_HISTORY_through-947.md); [Backlog](BACKLOG_HISTORY_through-947.md); [Metrics](METRICS_HISTORY_through-947.md); [Notes](RELEASE_NOTES_HISTORY_through-947.md).
+**947**: [G](README_HISTORY_through-947.md); [H](NEXT_SESSION_HISTORY_through-947.md); [B](BACKLOG_HISTORY_through-947.md); [M](METRICS_HISTORY_through-947.md); [N](RELEASE_NOTES_HISTORY_through-947.md).
 
-**954**: [Guide](README_HISTORY_through-954.md); [Handoff](NEXT_SESSION_HISTORY_through-954.md); [Backlog](BACKLOG_HISTORY_through-954.md); [Metrics](METRICS_HISTORY_through-954.md); [Notes](RELEASE_NOTES_HISTORY_through-954.md).
+**954**: [G](README_HISTORY_through-954.md); [H](NEXT_SESSION_HISTORY_through-954.md); [B](BACKLOG_HISTORY_through-954.md); [M](METRICS_HISTORY_through-954.md); [N](RELEASE_NOTES_HISTORY_through-954.md).
 
-**959**: [Guide](README_HISTORY_through-959.md); [Handoff](NEXT_SESSION_HISTORY_through-959.md); [Backlog](BACKLOG_HISTORY_through-959.md); [Metrics](METRICS_HISTORY_through-959.md); [Notes](RELEASE_NOTES_HISTORY_through-959.md).
+**959**: [G](README_HISTORY_through-959.md); [H](NEXT_SESSION_HISTORY_through-959.md); [B](BACKLOG_HISTORY_through-959.md); [M](METRICS_HISTORY_through-959.md); [N](RELEASE_NOTES_HISTORY_through-959.md).
 
-**965**: [Guide](README_HISTORY_through-965.md); [Handoff](NEXT_SESSION_HISTORY_through-965.md); [Backlog](BACKLOG_HISTORY_through-965.md); [Metrics](METRICS_HISTORY_through-965.md); [Notes](RELEASE_NOTES_HISTORY_through-965.md).
+**965**: [G](README_HISTORY_through-965.md); [H](NEXT_SESSION_HISTORY_through-965.md); [B](BACKLOG_HISTORY_through-965.md); [M](METRICS_HISTORY_through-965.md); [N](RELEASE_NOTES_HISTORY_through-965.md).
 
-**971**: [Guide](README_HISTORY_through-971.md); [Handoff](NEXT_SESSION_HISTORY_through-971.md); [Backlog](BACKLOG_HISTORY_through-971.md); [Metrics](METRICS_HISTORY_through-971.md); [Notes](RELEASE_NOTES_HISTORY_through-971.md).
+**971**: [G](README_HISTORY_through-971.md); [H](NEXT_SESSION_HISTORY_through-971.md); [B](BACKLOG_HISTORY_through-971.md); [M](METRICS_HISTORY_through-971.md); [N](RELEASE_NOTES_HISTORY_through-971.md).
 
-**976**: [Guide](README_HISTORY_through-976.md); [Handoff](NEXT_SESSION_HISTORY_through-976.md); [Backlog](BACKLOG_HISTORY_through-976.md); [Metrics](METRICS_HISTORY_through-976.md); [Notes](RELEASE_NOTES_HISTORY_through-976.md).
+**976**: [G](README_HISTORY_through-976.md); [H](NEXT_SESSION_HISTORY_through-976.md); [B](BACKLOG_HISTORY_through-976.md); [M](METRICS_HISTORY_through-976.md); [N](RELEASE_NOTES_HISTORY_through-976.md).
 
-**981**: [Guide](README_HISTORY_through-981.md); [Handoff](NEXT_SESSION_HISTORY_through-981.md); [Backlog](BACKLOG_HISTORY_through-981.md); [Metrics](METRICS_HISTORY_through-981.md); [Notes](RELEASE_NOTES_HISTORY_through-981.md).
+**981**: [G](README_HISTORY_through-981.md); [H](NEXT_SESSION_HISTORY_through-981.md); [B](BACKLOG_HISTORY_through-981.md); [M](METRICS_HISTORY_through-981.md); [N](RELEASE_NOTES_HISTORY_through-981.md).
 
-**987**: [Guide](README_HISTORY_through-987.md); [Handoff](NEXT_SESSION_HISTORY_through-987.md); [Backlog](BACKLOG_HISTORY_through-987.md); [Metrics](METRICS_HISTORY_through-987.md); [Notes](RELEASE_NOTES_HISTORY_through-987.md).
+**987**: [G](README_HISTORY_through-987.md); [H](NEXT_SESSION_HISTORY_through-987.md); [B](BACKLOG_HISTORY_through-987.md); [M](METRICS_HISTORY_through-987.md); [N](RELEASE_NOTES_HISTORY_through-987.md).
 
 Archive 992: [README](README_HISTORY_through-992.md); [NEXT_SESSION](NEXT_SESSION_HISTORY_through-992.md); [BACKLOG](BACKLOG_HISTORY_through-992.md); [METRICS](METRICS_HISTORY_through-992.md); [RELEASE_NOTES](RELEASE_NOTES_HISTORY_through-992.md).
 Future archives: run `python scripts/archive-verified-docs.py SOURCE_REV TARGET_REV MAIN_COMMIT MAIN_TREE` only after independently verified CI and Pages; update active links/handoff and run archive checks before publication.
 
-**999**: Guide; [Handoff](NEXT_SESSION_HISTORY_through-999.md); [Backlog](BACKLOG_HISTORY_through-999.md); [Metrics](METRICS_HISTORY_through-999.md); [Notes](RELEASE_NOTES_HISTORY_through-999.md).
+**999**: Guide; [H](NEXT_SESSION_HISTORY_through-999.md); [B](BACKLOG_HISTORY_through-999.md); [M](METRICS_HISTORY_through-999.md); [N](RELEASE_NOTES_HISTORY_through-999.md).
 
-**1006**: [Guide](README_HISTORY_through-1006.md); [Handoff](NEXT_SESSION_HISTORY_through-1006.md); [Backlog](BACKLOG_HISTORY_through-1006.md); [Metrics](METRICS_HISTORY_through-1006.md); [Notes](RELEASE_NOTES_HISTORY_through-1006.md).
+**1006**: [G](README_HISTORY_through-1006.md); [H](NEXT_SESSION_HISTORY_through-1006.md); [B](BACKLOG_HISTORY_through-1006.md); [M](METRICS_HISTORY_through-1006.md); [N](RELEASE_NOTES_HISTORY_through-1006.md).
 
-**1012**: [Guide](README_HISTORY_through-1012.md); [Handoff](NEXT_SESSION_HISTORY_through-1012.md); [Backlog](BACKLOG_HISTORY_through-1012.md); [Metrics](METRICS_HISTORY_through-1012.md); [Notes](RELEASE_NOTES_HISTORY_through-1012.md).
+**1012**: [G](README_HISTORY_through-1012.md); [H](NEXT_SESSION_HISTORY_through-1012.md); [B](BACKLOG_HISTORY_through-1012.md); [M](METRICS_HISTORY_through-1012.md); [N](RELEASE_NOTES_HISTORY_through-1012.md).
 
-**1018**: [Guide](README_HISTORY_through-1018.md); [Handoff](NEXT_SESSION_HISTORY_through-1018.md); [Backlog](BACKLOG_HISTORY_through-1018.md); [Metrics](METRICS_HISTORY_through-1018.md); [Notes](RELEASE_NOTES_HISTORY_through-1018.md).
+**1018**: [G](README_HISTORY_through-1018.md); [H](NEXT_SESSION_HISTORY_through-1018.md); [B](BACKLOG_HISTORY_through-1018.md); [M](METRICS_HISTORY_through-1018.md); [N](RELEASE_NOTES_HISTORY_through-1018.md).
 
-**1024**: [Guide](README_HISTORY_through-1024.md); [Handoff](NEXT_SESSION_HISTORY_through-1024.md); [Backlog](BACKLOG_HISTORY_through-1024.md); [Metrics](METRICS_HISTORY_through-1024.md); [Notes](RELEASE_NOTES_HISTORY_through-1024.md).
+**1024**: [G](README_HISTORY_through-1024.md); [H](NEXT_SESSION_HISTORY_through-1024.md); [B](BACKLOG_HISTORY_through-1024.md); [M](METRICS_HISTORY_through-1024.md); [N](RELEASE_NOTES_HISTORY_through-1024.md).
 
-**1030**: [Guide](README_HISTORY_through-1030.md); [Handoff](NEXT_SESSION_HISTORY_through-1030.md); [Backlog](BACKLOG_HISTORY_through-1030.md); [Metrics](METRICS_HISTORY_through-1030.md); [Notes](RELEASE_NOTES_HISTORY_through-1030.md).
+**1030**: [G](README_HISTORY_through-1030.md); [H](NEXT_SESSION_HISTORY_through-1030.md); [B](BACKLOG_HISTORY_through-1030.md); [M](METRICS_HISTORY_through-1030.md); [N](RELEASE_NOTES_HISTORY_through-1030.md).
 
-**1035**: [Guide](README_HISTORY_through-1035.md); [Handoff](NEXT_SESSION_HISTORY_through-1035.md); [Backlog](BACKLOG_HISTORY_through-1035.md); [Metrics](METRICS_HISTORY_through-1035.md); [Notes](RELEASE_NOTES_HISTORY_through-1035.md).
+**1035**: [G](README_HISTORY_through-1035.md); [H](NEXT_SESSION_HISTORY_through-1035.md); [B](BACKLOG_HISTORY_through-1035.md); [M](METRICS_HISTORY_through-1035.md); [N](RELEASE_NOTES_HISTORY_through-1035.md).
 
-**1041**: [Guide](README_HISTORY_through-1041.md); [Handoff](NEXT_SESSION_HISTORY_through-1041.md); [Backlog](BACKLOG_HISTORY_through-1041.md); [Metrics](METRICS_HISTORY_through-1041.md); [Notes](RELEASE_NOTES_HISTORY_through-1041.md).
+**1041**: [G](README_HISTORY_through-1041.md); [H](NEXT_SESSION_HISTORY_through-1041.md); [B](BACKLOG_HISTORY_through-1041.md); [M](METRICS_HISTORY_through-1041.md); [N](RELEASE_NOTES_HISTORY_through-1041.md).
 [Archive 1046](README_HISTORY_through-1046.md).
 [Recovery](NEXT_SESSION_HISTORY_through-1046.md); [Backlog](BACKLOG_HISTORY_through-1046.md); [Metrics](METRICS_HISTORY_through-1046.md); [Release](RELEASE_NOTES_HISTORY_through-1046.md).
 [Archive 1051](README_HISTORY_through-1051.md).
@@ -122,56 +122,60 @@ Future archives: run `python scripts/archive-verified-docs.py SOURCE_REV TARGET_
 [Archive 1071](README_HISTORY_through-1071.md).
 [Recovery](NEXT_SESSION_HISTORY_through-1071.md); [Backlog](BACKLOG_HISTORY_through-1071.md); [Metrics](METRICS_HISTORY_through-1071.md); [Release](RELEASE_NOTES_HISTORY_through-1071.md).
 
-**1076**: [Guide](README_HISTORY_through-1076.md); [Handoff](NEXT_SESSION_HISTORY_through-1076.md); [Backlog](BACKLOG_HISTORY_through-1076.md); [Metrics](METRICS_HISTORY_through-1076.md); [Notes](RELEASE_NOTES_HISTORY_through-1076.md);
+**1076**: [G](README_HISTORY_through-1076.md); [H](NEXT_SESSION_HISTORY_through-1076.md); [B](BACKLOG_HISTORY_through-1076.md); [M](METRICS_HISTORY_through-1076.md); [N](RELEASE_NOTES_HISTORY_through-1076.md);
 
-**1082**: [Guide](README_HISTORY_through-1082.md); [Handoff](NEXT_SESSION_HISTORY_through-1082.md); [Backlog](BACKLOG_HISTORY_through-1082.md); [Metrics](METRICS_HISTORY_through-1082.md); [Notes](RELEASE_NOTES_HISTORY_through-1082.md);
+**1082**: [G](README_HISTORY_through-1082.md); [H](NEXT_SESSION_HISTORY_through-1082.md); [B](BACKLOG_HISTORY_through-1082.md); [M](METRICS_HISTORY_through-1082.md); [N](RELEASE_NOTES_HISTORY_through-1082.md);
 
-**1087**: [Guide](README_HISTORY_through-1087.md); [Handoff](NEXT_SESSION_HISTORY_through-1087.md); [Backlog](BACKLOG_HISTORY_through-1087.md); [Metrics](METRICS_HISTORY_through-1087.md); [Notes](RELEASE_NOTES_HISTORY_through-1087.md);
+**1087**: [G](README_HISTORY_through-1087.md); [H](NEXT_SESSION_HISTORY_through-1087.md); [B](BACKLOG_HISTORY_through-1087.md); [M](METRICS_HISTORY_through-1087.md); [N](RELEASE_NOTES_HISTORY_through-1087.md);
 
-**1092**: [Guide](README_HISTORY_through-1092.md); [Handoff](NEXT_SESSION_HISTORY_through-1092.md); [Backlog](BACKLOG_HISTORY_through-1092.md); [Metrics](METRICS_HISTORY_through-1092.md); [Notes](RELEASE_NOTES_HISTORY_through-1092.md);
+**1092**: [G](README_HISTORY_through-1092.md); [H](NEXT_SESSION_HISTORY_through-1092.md); [B](BACKLOG_HISTORY_through-1092.md); [M](METRICS_HISTORY_through-1092.md); [N](RELEASE_NOTES_HISTORY_through-1092.md);
 
-**1102**: [Guide](README_HISTORY_through-1102.md); [Handoff](NEXT_SESSION_HISTORY_through-1102.md); [Backlog](BACKLOG_HISTORY_through-1102.md); [Metrics](METRICS_HISTORY_through-1102.md); [Notes](RELEASE_NOTES_HISTORY_through-1102.md);
+**1102**: [G](README_HISTORY_through-1102.md); [H](NEXT_SESSION_HISTORY_through-1102.md); [B](BACKLOG_HISTORY_through-1102.md); [M](METRICS_HISTORY_through-1102.md); [N](RELEASE_NOTES_HISTORY_through-1102.md);
 
-**1107**: [Guide](README_HISTORY_through-1107.md); [Handoff](NEXT_SESSION_HISTORY_through-1107.md); [Backlog](BACKLOG_HISTORY_through-1107.md); [Metrics](METRICS_HISTORY_through-1107.md); [Notes](RELEASE_NOTES_HISTORY_through-1107.md).
+**1107**: [G](README_HISTORY_through-1107.md); [H](NEXT_SESSION_HISTORY_through-1107.md); [B](BACKLOG_HISTORY_through-1107.md); [M](METRICS_HISTORY_through-1107.md); [N](RELEASE_NOTES_HISTORY_through-1107.md).
 
-**1112**: [Guide](README_HISTORY_through-1112.md); [Handoff](NEXT_SESSION_HISTORY_through-1112.md); [Backlog](BACKLOG_HISTORY_through-1112.md); [Metrics](METRICS_HISTORY_through-1112.md); [Notes](RELEASE_NOTES_HISTORY_through-1112.md).
+**1112**: [G](README_HISTORY_through-1112.md); [H](NEXT_SESSION_HISTORY_through-1112.md); [B](BACKLOG_HISTORY_through-1112.md); [M](METRICS_HISTORY_through-1112.md); [N](RELEASE_NOTES_HISTORY_through-1112.md).
 
-**1117**: [Guide](README_HISTORY_through-1117.md); [Handoff](NEXT_SESSION_HISTORY_through-1117.md); [Backlog](BACKLOG_HISTORY_through-1117.md); [Metrics](METRICS_HISTORY_through-1117.md); [Notes](RELEASE_NOTES_HISTORY_through-1117.md).
+**1117**: [G](README_HISTORY_through-1117.md); [H](NEXT_SESSION_HISTORY_through-1117.md); [B](BACKLOG_HISTORY_through-1117.md); [M](METRICS_HISTORY_through-1117.md); [N](RELEASE_NOTES_HISTORY_through-1117.md).
 
-**1122**: [Guide](README_HISTORY_through-1122.md); [Handoff](NEXT_SESSION_HISTORY_through-1122.md); [Backlog](BACKLOG_HISTORY_through-1122.md); [Metrics](METRICS_HISTORY_through-1122.md); [Notes](RELEASE_NOTES_HISTORY_through-1122.md).
+**1122**: [G](README_HISTORY_through-1122.md); [H](NEXT_SESSION_HISTORY_through-1122.md); [B](BACKLOG_HISTORY_through-1122.md); [M](METRICS_HISTORY_through-1122.md); [N](RELEASE_NOTES_HISTORY_through-1122.md).
 
-**1127**: [Guide](README_HISTORY_through-1127.md); [Handoff](NEXT_SESSION_HISTORY_through-1127.md); [Backlog](BACKLOG_HISTORY_through-1127.md); [Metrics](METRICS_HISTORY_through-1127.md); [Notes](RELEASE_NOTES_HISTORY_through-1127.md).
+**1127**: [G](README_HISTORY_through-1127.md); [H](NEXT_SESSION_HISTORY_through-1127.md); [B](BACKLOG_HISTORY_through-1127.md); [M](METRICS_HISTORY_through-1127.md); [N](RELEASE_NOTES_HISTORY_through-1127.md).
 
-**1133**: [Guide](README_HISTORY_through-1133.md); [Handoff](NEXT_SESSION_HISTORY_through-1133.md); [Backlog](BACKLOG_HISTORY_through-1133.md); [Metrics](METRICS_HISTORY_through-1133.md); [Notes](RELEASE_NOTES_HISTORY_through-1133.md).
+**1133**: [G](README_HISTORY_through-1133.md); [H](NEXT_SESSION_HISTORY_through-1133.md); [B](BACKLOG_HISTORY_through-1133.md); [M](METRICS_HISTORY_through-1133.md); [N](RELEASE_NOTES_HISTORY_through-1133.md).
 
-**1138**: [Guide](README_HISTORY_through-1138.md); [Handoff](NEXT_SESSION_HISTORY_through-1138.md); [Backlog](BACKLOG_HISTORY_through-1138.md); [Metrics](METRICS_HISTORY_through-1138.md); [Notes](RELEASE_NOTES_HISTORY_through-1138.md).
+**1138**: [G](README_HISTORY_through-1138.md); [H](NEXT_SESSION_HISTORY_through-1138.md); [B](BACKLOG_HISTORY_through-1138.md); [M](METRICS_HISTORY_through-1138.md); [N](RELEASE_NOTES_HISTORY_through-1138.md).
 
-**1146**: [Guide](README_HISTORY_through-1146.md); [Handoff](NEXT_SESSION_HISTORY_through-1146.md); [Backlog](BACKLOG_HISTORY_through-1146.md); [Metrics](METRICS_HISTORY_through-1146.md); [Notes](RELEASE_NOTES_HISTORY_through-1146.md).
+**1146**: [G](README_HISTORY_through-1146.md); [H](NEXT_SESSION_HISTORY_through-1146.md); [B](BACKLOG_HISTORY_through-1146.md); [M](METRICS_HISTORY_through-1146.md); [N](RELEASE_NOTES_HISTORY_through-1146.md).
 
-**1152**: [Guide](README_HISTORY_through-1152.md); [Handoff](NEXT_SESSION_HISTORY_through-1152.md); [Backlog](BACKLOG_HISTORY_through-1152.md); [Metrics](METRICS_HISTORY_through-1152.md); [Notes](RELEASE_NOTES_HISTORY_through-1152.md).
+**1152**: [G](README_HISTORY_through-1152.md); [H](NEXT_SESSION_HISTORY_through-1152.md); [B](BACKLOG_HISTORY_through-1152.md); [M](METRICS_HISTORY_through-1152.md); [N](RELEASE_NOTES_HISTORY_through-1152.md).
 
-**1158**: [Guide](README_HISTORY_through-1158.md); [Handoff](NEXT_SESSION_HISTORY_through-1158.md); [Backlog](BACKLOG_HISTORY_through-1158.md); [Metrics](METRICS_HISTORY_through-1158.md); [Notes](RELEASE_NOTES_HISTORY_through-1158.md).
+**1158**: [G](README_HISTORY_through-1158.md); [H](NEXT_SESSION_HISTORY_through-1158.md); [B](BACKLOG_HISTORY_through-1158.md); [M](METRICS_HISTORY_through-1158.md); [N](RELEASE_NOTES_HISTORY_through-1158.md).
 
-**1166**: [Guide](README_HISTORY_through-1166.md); [Handoff](NEXT_SESSION_HISTORY_through-1166.md); [Backlog](BACKLOG_HISTORY_through-1166.md); [Metrics](METRICS_HISTORY_through-1166.md); [Notes](RELEASE_NOTES_HISTORY_through-1166.md).
+**1166**: [G](README_HISTORY_through-1166.md); [H](NEXT_SESSION_HISTORY_through-1166.md); [B](BACKLOG_HISTORY_through-1166.md); [M](METRICS_HISTORY_through-1166.md); [N](RELEASE_NOTES_HISTORY_through-1166.md).
 
-**1175**: [Guide](README_HISTORY_through-1175.md); [Handoff](NEXT_SESSION_HISTORY_through-1175.md); [Backlog](BACKLOG_HISTORY_through-1175.md); [Metrics](METRICS_HISTORY_through-1175.md); [Notes](RELEASE_NOTES_HISTORY_through-1175.md).
+**1175**: [G](README_HISTORY_through-1175.md); [H](NEXT_SESSION_HISTORY_through-1175.md); [B](BACKLOG_HISTORY_through-1175.md); [M](METRICS_HISTORY_through-1175.md); [N](RELEASE_NOTES_HISTORY_through-1175.md).
 
-**1183**: [Guide](README_HISTORY_through-1183.md); [Handoff](NEXT_SESSION_HISTORY_through-1183.md); [Backlog](BACKLOG_HISTORY_through-1183.md); [Metrics](METRICS_HISTORY_through-1183.md); [Notes](RELEASE_NOTES_HISTORY_through-1183.md).
+**1183**: [G](README_HISTORY_through-1183.md); [H](NEXT_SESSION_HISTORY_through-1183.md); [B](BACKLOG_HISTORY_through-1183.md); [M](METRICS_HISTORY_through-1183.md); [N](RELEASE_NOTES_HISTORY_through-1183.md).
 
-**1194**: [Guide](README_HISTORY_through-1194.md); [Handoff](NEXT_SESSION_HISTORY_through-1194.md); [Backlog](BACKLOG_HISTORY_through-1194.md); [Metrics](METRICS_HISTORY_through-1194.md); [Notes](RELEASE_NOTES_HISTORY_through-1194.md).
+**1194**: [G](README_HISTORY_through-1194.md); [H](NEXT_SESSION_HISTORY_through-1194.md); [B](BACKLOG_HISTORY_through-1194.md); [M](METRICS_HISTORY_through-1194.md); [N](RELEASE_NOTES_HISTORY_through-1194.md).
 
-**1200**: [Guide](README_HISTORY_through-1200.md); [Handoff](NEXT_SESSION_HISTORY_through-1200.md); [Backlog](BACKLOG_HISTORY_through-1200.md); [Metrics](METRICS_HISTORY_through-1200.md); [Notes](RELEASE_NOTES_HISTORY_through-1200.md).
+**1200**: [G](README_HISTORY_through-1200.md); [H](NEXT_SESSION_HISTORY_through-1200.md); [B](BACKLOG_HISTORY_through-1200.md); [M](METRICS_HISTORY_through-1200.md); [N](RELEASE_NOTES_HISTORY_through-1200.md).
 
-**1209**: [Guide](README_HISTORY_through-1209.md); [Handoff](NEXT_SESSION_HISTORY_through-1209.md); [Backlog](BACKLOG_HISTORY_through-1209.md); [Metrics](METRICS_HISTORY_through-1209.md); [Notes](RELEASE_NOTES_HISTORY_through-1209.md).
+**1209**: [G](README_HISTORY_through-1209.md); [H](NEXT_SESSION_HISTORY_through-1209.md); [B](BACKLOG_HISTORY_through-1209.md); [M](METRICS_HISTORY_through-1209.md); [N](RELEASE_NOTES_HISTORY_through-1209.md).
 
-**1217**: [Guide](README_HISTORY_through-1217.md); [Handoff](NEXT_SESSION_HISTORY_through-1217.md); [Backlog](BACKLOG_HISTORY_through-1217.md); [Metrics](METRICS_HISTORY_through-1217.md); [Notes](RELEASE_NOTES_HISTORY_through-1217.md).
+**1217**: [G](README_HISTORY_through-1217.md); [H](NEXT_SESSION_HISTORY_through-1217.md); [B](BACKLOG_HISTORY_through-1217.md); [M](METRICS_HISTORY_through-1217.md); [N](RELEASE_NOTES_HISTORY_through-1217.md).
 
-**1225**: [Guide](README_HISTORY_through-1225.md); [Handoff](NEXT_SESSION_HISTORY_through-1225.md); [Backlog](BACKLOG_HISTORY_through-1225.md); [Metrics](METRICS_HISTORY_through-1225.md); [Notes](RELEASE_NOTES_HISTORY_through-1225.md).
+**1225**: [G](README_HISTORY_through-1225.md); [H](NEXT_SESSION_HISTORY_through-1225.md); [B](BACKLOG_HISTORY_through-1225.md); [M](METRICS_HISTORY_through-1225.md); [N](RELEASE_NOTES_HISTORY_through-1225.md).
 
-**1232**: [Guide](README_HISTORY_through-1232.md); [Handoff](NEXT_SESSION_HISTORY_through-1232.md); [Backlog](BACKLOG_HISTORY_through-1232.md); [Metrics](METRICS_HISTORY_through-1232.md); [Notes](RELEASE_NOTES_HISTORY_through-1232.md).
+**1232**: [G](README_HISTORY_through-1232.md); [H](NEXT_SESSION_HISTORY_through-1232.md); [B](BACKLOG_HISTORY_through-1232.md); [M](METRICS_HISTORY_through-1232.md); [N](RELEASE_NOTES_HISTORY_through-1232.md).
 
-**1240**: [Guide](README_HISTORY_through-1240.md); [Handoff](NEXT_SESSION_HISTORY_through-1240.md); [Backlog](BACKLOG_HISTORY_through-1240.md); [Metrics](METRICS_HISTORY_through-1240.md); [Notes](RELEASE_NOTES_HISTORY_through-1240.md)..
+**1240**: [G](README_HISTORY_through-1240.md); [H](NEXT_SESSION_HISTORY_through-1240.md); [B](BACKLOG_HISTORY_through-1240.md); [M](METRICS_HISTORY_through-1240.md); [N](RELEASE_NOTES_HISTORY_through-1240.md).
 
-**1249**: [Guide](README_HISTORY_through-1249.md); [Handoff](NEXT_SESSION_HISTORY_through-1249.md); [Backlog](BACKLOG_HISTORY_through-1249.md); [Metrics](METRICS_HISTORY_through-1249.md); [Notes](RELEASE_NOTES_HISTORY_through-1249.md)..
+**1249**: [G](README_HISTORY_through-1249.md); [H](NEXT_SESSION_HISTORY_through-1249.md); [B](BACKLOG_HISTORY_through-1249.md); [M](METRICS_HISTORY_through-1249.md); [N](RELEASE_NOTES_HISTORY_through-1249.md).
 
-**1254**: [Guide](README_HISTORY_through-1254.md); [Handoff](NEXT_SESSION_HISTORY_through-1254.md); [Backlog](BACKLOG_HISTORY_through-1254.md); [Metrics](METRICS_HISTORY_through-1254.md); [Notes](RELEASE_NOTES_HISTORY_through-1254.md). [Manifest](audits/docs-archive-through-1254.json).
+**1254**: [G](README_HISTORY_through-1254.md); [H](NEXT_SESSION_HISTORY_through-1254.md); [B](BACKLOG_HISTORY_through-1254.md); [M](METRICS_HISTORY_through-1254.md); [N](RELEASE_NOTES_HISTORY_through-1254.md). [Manifest](audits/docs-archive-through-1254.json).
+
+Archive key: G guide, H handoff, B backlog, M metrics, N notes.
+
+**1260**: [G](README_HISTORY_through-1260.md); [H](NEXT_SESSION_HISTORY_through-1260.md); [B](BACKLOG_HISTORY_through-1260.md); [M](METRICS_HISTORY_through-1260.md); [N](RELEASE_NOTES_HISTORY_through-1260.md). [Manifest](audits/docs-archive-through-1260.json).
