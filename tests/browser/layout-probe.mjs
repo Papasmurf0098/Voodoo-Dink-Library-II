@@ -60,6 +60,7 @@ export const SCENARIOS=Object.freeze({
   'brunch-price-profile':'../../?menuSection=brunch&drink=bottomless-mimosa',
   'named-nonalcoholic-pairing':'../../?q=Which+non-alcoholic+drinks+pair+with+Raw+Oysters+and+Filet%3F',
   'named-nonalcoholic-price':'../../?q=Which+non-alcoholic+drinks+under+%247%3F',
+  'priced-recorded-ingredient':'../../?q=Which+cocktails+under+%2415+list+orgeat%3F',
   'compound-table-price-recovery':'../../?dish=raw-oysters&q=Which+non-alcoholic+drinks+under+%241%3F',
   'named-nonalcoholic-budget-separate':'../../?q=Which+non-alcoholic+drinks+under+%248+pair+with+Shakey%27s+Gator+Tail+and+BBQ+Shrimp%3F',
 });
@@ -166,7 +167,7 @@ export function classifyLayoutBox(box,viewportWidth,{allowHorizontalScroll=true}
 const CONTAINERS=[
   '.masthead','.command-search','.tray-hero','.rolodex__controls','.library-stage',
   '.stage-header','.category-browser','.filter-drawer','.pairing-finder','.selected-dish','.dish-service-evidence','.dish-lookup-choice','.dish-regular-options','.table-pairing','.table-pairing-card','#tablePairingSeparateNonalcoholic','#tableSeparateOptions','#tableSeparateOptions section','#tableSeparateSearchControls','#tableSeparateRegularPriceScope','#tablePriceRecoveryScope','[data-action="table-pairing-clear-price"]','[data-action="table-pairing-restore-price"]','#tableRegularPriceToggle[aria-controls="tableSeparateOptions"]','#tableSeparateSecondJump','#tableSeparateFirstReturn','#separateTableBudgetMatch','#separateTableBudgetReturn',
-  '.result-bar','.label-checklist-export','#labelChecklistFallback','.training-field-control','.study-panel','#studyExamples .note-group','.catalog-card','.breadcrumbs ol','.profile-panel','.profile-toolbar','.profile-section-chooser','.profile-previous',
+  '.result-bar','.label-checklist-export','#labelChecklistFallback','.training-field-control','.study-panel','#studyExamples .note-group','.catalog-card','.card-ingredient-match','.breadcrumbs ol','.profile-panel','.profile-toolbar','.profile-section-chooser','.profile-previous',
   '.profile-scroll','.profile-hero','.profile-grid','.profile-facts',
   '.service-brief','.service-brief-heading','.service-menu-status','#profileMenuAvailability','#compareMenuEvidence','#drinkAvailabilityLookupScope','#drinkPriceLookupScope','#drinkQuestionJump','[data-named-study-adjacent]','#availabilityNameChoices','#availabilityNameChoiceButtons','#menuPriceNameChoices','#menuPriceNameChoiceButtons','#searchQuestionHelp','.search-question-subtopic','.service-secondary-pairing','.palate-exploration','.palate-exploration__choices','.comparison-panel','.compare-columns','#compareManualStrengthDifference','#compareManualPriceDifference','#compareSharedPricePlacements','.training-build-grid',
 ];
