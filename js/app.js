@@ -15,7 +15,7 @@ import {
   STRENGTH_SCOPES,
   REFERENCE_ABV_RANGES,
   hasNumericStrength,
-  strengthScope, strengthScopeLabel, recordedStrengthConflict, needsLabelCheck, parseReferenceStrengthQuery, parseLibraryStrengthQuery, strengthTastingSubject, unlimitedStrengthTastingQuery, changeStrengthTastingStageQuery, referenceStrengthTastingRows, parseCrossStageTastingQuery, crossStageTastingRows, formatReferenceStrengthQuery,
+  strengthScope, strengthScopeLabel, recordedStrengthConflict, needsLabelCheck, parseReferenceStrengthQuery, parseLibraryStrengthQuery, strengthTastingSubject, unlimitedStrengthTastingQuery, changeStrengthTastingStageQuery, referenceStrengthTastingRows, parseCrossStageTastingQuery, crossStageTastingRows, crossStageSingleQuery, formatReferenceStrengthQuery,
   studyEvidence, referenceStrengthEvidence, referenceStrengthStudyEligible, explicitStrengthUnitEvidence, sourceMatchedStrength,
   trainingMatchLines,
   ingredientMatchLines, isQuotedWordQuery, createScopedReferenceProspectCache, createExactPairProspectCache, resolveStudyRoster,
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1444;
+const APP_REVISION = 1445;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -3523,7 +3523,7 @@ function renderStageHeader(filtered) {
   if(state.ingredientsOnly)descriptors.push('Ingredient references');
   if(state.tastingOnly)descriptors.push(state.tastingStage?'Tasting · '+state.tastingStage:'Tasting notes');
   const cross=activeCrossStageTastingQuery();
-  if(cross)descriptors.push((cross.independent?'Both exact stages of one separate independent review':'Both exact recorded stages')+' · '+cross.stages.map(row=>row.stage+': '+row.words).join(' and ')+' · not verified venue taste');
+  if(cross)descriptors.push((cross.stages.length===1?(cross.independent?'Exact phrase in one separate independent review':'Exact recorded stage phrase'):cross.independent?'Both exact stages of one separate independent review':'Both exact recorded stages')+' · '+cross.stages.map(row=>row.stage+': '+row.words).join(' and ')+' · not verified venue taste');
   if (state.query) descriptors.push(`“${state.query}”`);
   const reference=filtered.length?'':sourceOnlyReferenceLabel();
   const summary = descriptors.length
@@ -6085,7 +6085,7 @@ function renderSeparateTableOptions(primary,second,hasShared){
     (selection.budget?' '+state.query+' · recorded regular placements only; confirm price and unit.':'')+
     (selection.numeric?' '+formatReferenceStrengthQuery(selection.numeric)+(selection.numeric.stage?' · '+selection.numeric.stage+': '+selection.numeric.tastingGroups.join(' and ')+' · separate recorded strength and tasting references, not necessarily the same reviewed sample or venue bottle.':' · recorded numeric product references only, not verified venue strength or alcohol per serving.'):'')+
     (selection.tasting?' '+(isAdditionalTastingScope(selection.tasting.stage)?'exact independent '+selection.tasting.stage.slice('Additional '.length):'exact recorded '+selection.tasting.stage)+' words: '+selection.tasting.words+(isAdditionalTastingScope(selection.tasting.stage)?' · separate review samples':groups.some(rows=>rows.some(({entry})=>['recipe','style'].includes(tastingEvidenceContext(entry)?.kind)))?' · recipe or style expectations, not confirmed tastings':'')+' · not verified venue taste or ingredients.':'')+
-    (selection.cross?' Both exact recorded stages: '+selection.cross.stages.map(row=>row.stage+': '+row.words).join(' and ')+(selection.cross.independent?' · separate reviewed samples':' · primary reference or expectation')+' · not verified venue taste.':'')+
+    (selection.cross?' '+(selection.cross.stages.length===1?'One exact recorded stage phrase: ':'Both exact recorded stages: ')+selection.cross.stages.map(row=>row.stage+': '+row.words).join(' and ')+(selection.cross.independent?' · separate reviewed samples':' · primary reference or expectation')+' · not verified venue taste.':'')+
     (state.menuSection?' Menu section: '+BEVERAGE_MENU_SECTIONS[state.menuSection]+'.':'')+
     (groups.some(rows=>rows.length>SEPARATE_TABLE_PREVIEW)?' More alphabetically; filters stay. Swap dishes to browse the full selection.':''))+(selection.nonalcoholic?' '+MENU_NONALCOHOLIC_SCOPE_TEXT:'')+(selection.budget?.ingredientWords||selection.budget?.menuSection?' '+regularPriceSubjectNote(selection.budget):'');
   if(scope.textContent!==text)scope.textContent=text;
@@ -6982,7 +6982,7 @@ function searchContextMarkup(entry) {
   if(cross){
     const rows=crossStageTastingRows(entry,cross),ref=cross.independent?getIndependentTastingReference(entry):null,context=tastingSummary(entry);
     const scope=cross.independent?(ref?ref.sourceName+' · '+ref.dateLabel+' · separate reviewed sample':'Separate independent review'):[context.label,context.scope].filter(Boolean).join(' · ');
-    return rows.length?`<div class="card-search-context"><strong>Both exact recorded stages · ${escapeHtml(scope)}</strong><ul class="card-search-excerpts">${rows.map(row=>`<li><b>${escapeHtml(row.field)}:</b> ${escapeHtml(row.line)}</li>`).join('')}</ul><small>Not verified venue taste; confirm bottle or recipe.</small></div>`:'';
+    return rows.length?`<div class="card-search-context"><strong>${cross.stages.length===1?'One exact recorded stage':'Both exact recorded stages'} · ${escapeHtml(scope)}</strong><ul class="card-search-excerpts">${rows.map(row=>`<li><b>${escapeHtml(row.field)}:</b> ${escapeHtml(row.line)}</li>`).join('')}</ul><small>Not verified venue taste; confirm bottle or recipe.</small></div>`:'';
   }
   const price=activeRegularDrinkPriceQuery();
   if(price?.ingredientWords)return ingredientCardMarkup(entry,'"'+price.ingredientWords+'"');
@@ -9375,7 +9375,7 @@ function profileCrossStageMatchMarkup(entry,independent=false){
   if(!match||match.query.independent!==independent||!match.rows.length)return '';
   const review=independent?getIndependentTastingReference(entry):null,context=tastingEvidenceContext(entry);
   const scope=independent&&review?review.sourceName+' · '+review.dateLabel+' · separate reviewed sample':(context?.scope||recipeQuestionScope(entry)||entry.research?.profileLevel||'');
-  return '<div class="card-training-match profile-cross-stage-match"><strong>Both exact recorded stages · '+escapeHtml(independent?'independent review':context?.label||'primary record')+'</strong>'+(scope?'<p class="service-scope">'+escapeHtml(scope)+'</p>':'')+'<ul>'+match.rows.map(row=>'<li><b>'+escapeHtml(row.field)+':</b> '+escapeHtml(row.line)+'</li>').join('')+'</ul><p class="service-scope">Not verified venue taste; full original records remain below.</p></div>';
+  return '<div class="card-training-match profile-cross-stage-match"><strong>'+(match.query.stages.length===1?'One exact recorded stage':'Both exact recorded stages')+' · '+escapeHtml(independent?'independent review':context?.label||'primary record')+'</strong>'+(scope?'<p class="service-scope">'+escapeHtml(scope)+'</p>':'')+'<ul>'+match.rows.map(row=>'<li><b>'+escapeHtml(row.field)+':</b> '+escapeHtml(row.line)+'</li>').join('')+'</ul><p class="service-scope">Not verified venue taste; full original records remain below.</p></div>';
 }
 function profileExactMatchMarkup(entry,independent=false){
   if(studyRound||!state.tastingOnly||!isQuotedWordQuery(state.query)||additionalTastingSelected()!==independent)return '';
@@ -11375,6 +11375,7 @@ function renderDirectAnswer(button,label,compact,values=[],outcome='',blocks=[])
 // reference search. No inference of current recipes, negation, or allergy
 // safety; only candidate words present in the immutable recorded corpus.
 function tastingQuestionIntent(query){
+  if(parseCrossStageTastingQuery(query))return null;
   const text=normalizeText(query),independent=/^(?:what|which) (.+?) have (.+) in (?:the )?(?:additional|independent) (palate|texture|nose|aroma|finish) (?:notes|references)$/.exec(text),naturalStage=/^(?:what|which) (.+?) have (?:a |an )?(.+?) (palate|aroma|body|finish)$/.exec(text);
   const match=independent||/^(?:what|which) (.+?) have (.+) (?:on|in) (?:the )?(palate|nose|aroma|body|finish)$/.exec(text)||naturalStage;
   if(!match)return null;
@@ -11892,7 +11893,7 @@ function renderPairingQuestion(){
     const quotes=target.shortlist.map(({name,rate,unit})=>name+' · '+rate.rate+(unit?'':' (unit not stated)')+' · '+(rate.section==='brunch'?'Brunch · ':'')+rate.heading+(rate.window?' · '+rate.window:''));
     const priceScope=parseRegularDrinkPriceQuery(target.budget),wordScope=priceScope?.ingredientWords?' · Recorded ingredient words: '+priceScope.ingredientWords+'; not allergen verification.':'';
     const numeric=parseLibraryStrengthQuery(target.budget),cross=parseCrossStageTastingQuery(target.budget);
-    const priced=cross?' · both exact stages: '+cross.stages.map(row=>row.stage+': '+row.words).join(' and ')+(cross.independent?' · separate independent review per drink':' · recorded primary references or expectations')+' · not verified venue taste'+(!target.count?' · no joint recorded taste and reviewed pairing match'+(target.separateCross?' · separate menu-listed options available':''):''):target.tastingStage?' · '+(isAdditionalTastingScope(target.tastingStage)?'exact independent '+target.tastingStage.slice('Additional '.length):'exact recorded '+target.tastingStage)+' words: '+target.budget.replace(/"/g,'')+(isAdditionalTastingScope(target.tastingStage)?' · separate review samples':target.tastingExpectation?' · includes recipe or style expectations, not confirmed tastings':'')+' · not verified venue taste or ingredients'+(!target.count?' · no joint recorded taste and reviewed pairing match; not evidence of availability'+(target.separateTasting?' · separate menu-listed options available':''):''):numeric?.valid&&numeric.stage?' · '+formatReferenceStrengthQuery(numeric)+' · '+numeric.stage+': '+numeric.tastingGroups.join(' and ')+' · separate recorded strength and tasting references, not necessarily the same reviewed sample or venue bottle'+(!target.count?' · no joint reference and reviewed pairing match; not evidence of availability'+(target.separateNumeric?' · separate menu-listed options available':''):''):numeric?.valid?' · '+formatReferenceStrengthQuery(numeric)+' · recorded numeric product references only, not verified venue strength or alcohol per serving'+(!target.count?' · no recorded strength-and-pairing match; not evidence of availability'+(target.separateNumeric?' · separate menu-listed options available':''):''):target.budget?' '+target.budget+' · '+(quotes.length?'recorded regular prices':'recorded regular price placements')+'; confirm unit/current price'+(!target.count?' · no recorded budget match; not evidence of no available pairing':quotes.length?' · '+quotes.join('; '):'')+wordScope:'';
+    const priced=cross?' · '+(cross.stages.length===1?'one exact stage phrase: ':'both exact stages: ')+cross.stages.map(row=>row.stage+': '+row.words).join(' and ')+(cross.independent?' · separate independent review per drink':' · recorded primary references or expectations')+' · not verified venue taste'+(!target.count?' · no joint recorded taste and reviewed pairing match'+(target.separateCross?' · separate menu-listed options available':''):''):target.tastingStage?' · '+(isAdditionalTastingScope(target.tastingStage)?'exact independent '+target.tastingStage.slice('Additional '.length):'exact recorded '+target.tastingStage)+' words: '+target.budget.replace(/"/g,'')+(isAdditionalTastingScope(target.tastingStage)?' · separate review samples':target.tastingExpectation?' · includes recipe or style expectations, not confirmed tastings':'')+' · not verified venue taste or ingredients'+(!target.count?' · no joint recorded taste and reviewed pairing match; not evidence of availability'+(target.separateTasting?' · separate menu-listed options available':''):''):numeric?.valid&&numeric.stage?' · '+formatReferenceStrengthQuery(numeric)+' · '+numeric.stage+': '+numeric.tastingGroups.join(' and ')+' · separate recorded strength and tasting references, not necessarily the same reviewed sample or venue bottle'+(!target.count?' · no joint reference and reviewed pairing match; not evidence of availability'+(target.separateNumeric?' · separate menu-listed options available':''):''):numeric?.valid?' · '+formatReferenceStrengthQuery(numeric)+' · recorded numeric product references only, not verified venue strength or alcohol per serving'+(!target.count?' · no recorded strength-and-pairing match; not evidence of availability'+(target.separateNumeric?' · separate menu-listed options available':''):''):target.budget?' '+target.budget+' · '+(quotes.length?'recorded regular prices':'recorded regular price placements')+'; confirm unit/current price'+(!target.count?' · no recorded budget match; not evidence of no available pairing':quotes.length?' · '+quotes.join('; '):'')+wordScope:'';
     // A short price preview may already fill the screen at large text.
     // Retain explicit filter preservation whenever it carries information;
     // named selections and prior-dish replacement remain visible.
