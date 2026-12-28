@@ -81,9 +81,9 @@ History: [499](METRICS_HISTORY_through-499.md); [635](METRICS_HISTORY_through-63
 [1389](METRICS_HISTORY_through-1389.md).
 [1399](METRICS_HISTORY_through-1399.md).
 
-1413 synthetic parity; see archive.
+1413 parity.
 [1408](METRICS_HISTORY_through-1408.md).
 [1419](METRICS_HISTORY_through-1419.md).
 
-1426:2905/zone,640 paths. Chrome320: verified Back/choices. [1426](METRICS_HISTORY_through-1426.md).
+1426:2905/zone,640 paths. Chrome320 QA. [1426](METRICS_HISTORY_through-1426.md).
 1432:2917/zone,646 paths. Chrome320×568/root32 two-stage reader415px width320, Back visible/hit; exact independent/partial-name return; vanilla Body0→Palate31. [1432](METRICS_HISTORY_through-1432.md).
