@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1530;
+const APP_REVISION = 1531;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -7350,6 +7350,11 @@ function cardMarkup(entry, index) {
   const saved = state.favorites.has(entry.id);
   const subtitle = [entry.subtype || entry.varietal, entry.producer].filter(Boolean).join(' · ');
   const refs=selectionPriceRefs(entry),{programRate,regularRate,priceRecheck,lookupRates}=refs;
+  // A compound question is answered by two independent, exact records.
+  // Keep them adjacent before the ordinary preview instead of asking the
+  // reader to scroll through general notes to locate the matched stage.
+  const priceTasteAnswer=lookupRates?.length&&activeRegularDrinkPriceQuery()?.tastingStage&&
+    !state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly&&!activeCrossStageTastingQuery()?searchContextMarkup(entry):'';
   // Unresolved wines can have useful conditional palate notes, but these
   // need not answer the exact label question. In the review lens show the
   // existing research reason only if the card preview does not already say it.
@@ -7376,8 +7381,9 @@ function cardMarkup(entry, index) {
         <h2><button class="card-open" data-drink-id="${escapeAttribute(entry.id)}" aria-label="Open ${escapeAttribute(entry.name)}"${descriptions.length?` aria-describedby="${escapeAttribute(descriptions.join(' '))}"`:''}>${escapeHtml(entry.name)}</button></h2>
         ${subtitle ? `<p class="catalog-card__meta">${escapeHtml(subtitle)}</p>` : ''}
         ${selectionPriceMarkup(refs,'cardRate-'+entry.id,'regularCardRate-'+entry.id)}
+        ${priceTasteAnswer}
         ${labelCue?`<p id="${escapeAttribute(labelCueId)}" class="card-label-check-note card-regular-rate">${escapeHtml(labelCueText)}</p>`:''}
-        ${state.trainingOnly ? trainingCardMarkup(entry) : state.ingredientsOnly ? ingredientCardMarkup(entry) : state.tastingOnly ? tastingCardMarkup(entry) : activeCrossStageTastingQuery() ? searchContextMarkup(entry)+pairingPrimaryPreviewMarkup(entry,'catalog-card__preview') : `<p class="catalog-card__preview">${flavorPreviewMarkup(entry)}</p>${entry._previewScope?previewReferenceMarkup(entry):''}${searchContextMarkup(entry)}`}
+        ${state.trainingOnly ? trainingCardMarkup(entry) : state.ingredientsOnly ? ingredientCardMarkup(entry) : state.tastingOnly ? tastingCardMarkup(entry) : activeCrossStageTastingQuery() ? searchContextMarkup(entry)+pairingPrimaryPreviewMarkup(entry,'catalog-card__preview') : `<p class="catalog-card__preview">${flavorPreviewMarkup(entry)}</p>${entry._previewScope?previewReferenceMarkup(entry):''}${priceTasteAnswer?'':searchContextMarkup(entry)}`}
         ${flavorCardMarkup(entry)}
         ${pairingCardMarkup(entry)}
         ${cardLabelCheckMarkup(entry)}

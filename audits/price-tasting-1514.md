@@ -42,3 +42,6 @@ Round 1523 adds three fixed public v77 QA routes for exact single-dish budget+ta
 
 ### 1530 — exact historical candidate recovery
 Archived 49,979 verified1519 document bytes with exact source commit/tree and index. Active five-doc set 49,996 → 41,735 bytes before this audit note. Historical candidate assertions still validate exact candidate IDs, now through directly linked indexed archives whose manifest and handoff bytes are checked; current revision still appears in active handoff. New tests reject unlinked/tampered records and false numeric prefixes. 186 archive/revision tests pass in each timezone; full CI pending. No runtime/data change except release identity.
+
+### 1531 — show the exact answer together
+For a price plus exact tasting-stage query only, matching regular-price row and matched stage evidence now appear adjacent before the ordinary preview, with scope/expectation warning, source wording, meal pairings and price accessibility IDs retained. Ordinary price browsing unchanged. Red: previously intervening preview; green: 24 tests each New York and UTC. Local headless browser unavailable (Chromium executable missing), so numeric gap comparison requires the published synthetic fixture; prior1519 live gap231px.
