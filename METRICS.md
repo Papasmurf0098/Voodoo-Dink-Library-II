@@ -10,13 +10,13 @@ Immutable archive manifests are indexed in [README](README.md).
 | Catalog | 359 distinct/360 stored; all265 spirits reviewed. |
 | Food | 67 listed / 70 stored; 838 editorial pairing suggestions; 65/67 with reviewed nonalcoholic suggestions. |
 | Original training | 25 sheets, 237 exact lines. |
-| Current supplemental samples | 301; exact archive. |
-| Verified 1076–1107 | 2,031→2,110 tests/zone; 350→386 exact paths. Exact archives. |
-| Verified 1112–1127 | 2,137→2,189 tests/zone; 393→405 paths. QA archived. |
-| Verified 1133–1146 | 2,212→2,258 tests/zone,411→424 paths; exact QA archived. |
-| Physical device | Simulated viewport/text scale; actual iPhone/VoiceOver/offline unverified. |
+| Supplemental samples | 301; exact archive. |
+| Verified 1076–1107 | 2,031→2,110 tests/zone; 350→386 exact paths. Archived. |
+| Verified 1112–1127 | 2,137→2,189 tests/zone; 393→405 paths. Archived. |
+| Verified 1133–1146 | 2,212→2,258 tests/zone,411→424 paths; exact Archived. |
+| Physical device | Simulated only; iPhone/VoiceOver/offline unverified. |
 
-981–1005 layout and benchmark details: [1018 metrics archive](METRICS_HISTORY_through-1018.md). Earlier measurements: [992](METRICS_HISTORY_through-992.md). [976](METRICS_HISTORY_through-976.md).
+981–1005: [1018](METRICS_HISTORY_through-1018.md). Earlier: [992](METRICS_HISTORY_through-992.md). [976](METRICS_HISTORY_through-976.md).
 
 History: [499](METRICS_HISTORY_through-499.md) · [635](METRICS_HISTORY_through-635.md) · [710](METRICS_HISTORY_through-710.md) · [813](METRICS_HISTORY_through-813.md) · [899](METRICS_HISTORY_through-899.md).
 [1012](METRICS_HISTORY_through-1012.md), [929](METRICS_HISTORY_through-929.md).
@@ -38,7 +38,7 @@ History: [499](METRICS_HISTORY_through-499.md) · [635](METRICS_HISTORY_through-
 
 [1035](METRICS_HISTORY_through-1035.md).
 
-1041 exact browser/cache measurements: [through 1046 archive](METRICS_HISTORY_through-1046.md).
+1041: [1046](METRICS_HISTORY_through-1046.md).
 [1041](METRICS_HISTORY_through-1041.md).
 
 [1051](METRICS_HISTORY_through-1051.md).
@@ -55,13 +55,13 @@ History: [499](METRICS_HISTORY_through-499.md) · [635](METRICS_HISTORY_through-
 [1087](METRICS_HISTORY_through-1087.md).
 [1092](METRICS_HISTORY_through-1092.md).
 
-[Verified 1102 archive](METRICS_HISTORY_through-1102.md).
+[1102](METRICS_HISTORY_through-1102.md).
 
-[Verified 1107 archive](METRICS_HISTORY_through-1107.md).
+[1107](METRICS_HISTORY_through-1107.md).
 
-[Verified 1112 archive](METRICS_HISTORY_through-1112.md).
+[1112](METRICS_HISTORY_through-1112.md).
 
-[Verified 1117 archive](METRICS_HISTORY_through-1117.md).
+[1117](METRICS_HISTORY_through-1117.md).
 [1122](METRICS_HISTORY_through-1122.md).
 
 [1127](METRICS_HISTORY_through-1127.md).
@@ -102,3 +102,8 @@ History: [499](METRICS_HISTORY_through-499.md) · [635](METRICS_HISTORY_through-
 1260: 2,510/zone,520 paths; Chrome generic question→3 Wine/oyster matches→exact focused return. [1260](METRICS_HISTORY_through-1260.md).
 
 1267: 2,524/zone,520 exact paths; 320×568/32px root shared2 and separate3+1, no measured overflow/short targets; exact $6.50 cue. [1267](METRICS_HISTORY_through-1267.md).
+
+1273: 2,537/zone,526 paths; 320×568/32px root NA9, Beer13, NA zero→11 scope retained; no measured overflow/short targets. [1273](METRICS_HISTORY_through-1273.md).
+
+1285: 1273 live NA notice 422 chars/911px at320×568/32px root; 1285 text ≤345 chars; new height not yet verified.
+1288 synthetic exact-reader calls: 43→1 parse, one cached key; no latency measurement.

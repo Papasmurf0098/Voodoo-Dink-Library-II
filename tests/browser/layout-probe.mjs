@@ -61,6 +61,7 @@ export const SCENARIOS=Object.freeze({
   'named-nonalcoholic-pairing':'../../?q=Which+non-alcoholic+drinks+pair+with+Raw+Oysters+and+Filet%3F',
   'named-nonalcoholic-price':'../../?q=Which+non-alcoholic+drinks+under+%247%3F',
   'priced-recorded-ingredient':'../../?q=Which+cocktails+under+%2415+list+orgeat%3F',
+  'priced-ingredient-table-recovery':'../../?dish=voodoo-krewe-snapper&menu=listed&q=Which+cocktails+under+%241+list+orgeat%3F',
   'compound-table-price-recovery':'../../?dish=raw-oysters&q=Which+non-alcoholic+drinks+under+%241%3F',
   'named-nonalcoholic-budget-separate':'../../?q=Which+non-alcoholic+drinks+under+%248+pair+with+Shakey%27s+Gator+Tail+and+BBQ+Shrimp%3F',
 });
@@ -157,6 +158,12 @@ export function startFocusTrace(frame){
   }};
 }
 
+export function measurePriceNoticeGeometry(doc,visible){
+  const notice=doc.querySelector('#drinkPriceLookupScope'),card=doc.querySelector('#catalogDeck .catalog-card'),details=doc.querySelector('#drinkPriceLookupDetails');
+  if(!notice||!visible(notice))return null;
+  const box=notice.getBoundingClientRect();
+  return {height:Math.round(box.height),firstCardOffset:card&&visible(card)?Math.round(card.getBoundingClientRect().top-box.top):null,detailsOpen:details?details.open:null};
+}
 export function classifyLayoutBox(box,viewportWidth,{allowHorizontalScroll=true}={}){
   // Allow a pixel for rounding of fractional CSS coordinates.
   const exceedsViewport=box.left < -1 || box.right > viewportWidth+1;
@@ -375,7 +382,9 @@ export function measureLayout(frame){
   const separateBudgetReturnAccess=measureNameChoiceAccess(doc,win,visible,'#separateTableBudgetReturn',{clipReader:true});
   const compoundPriceRecoveryAccess=measureNameChoiceAccess(doc,win,visible,'[data-action="table-pairing-clear-price"]');
   const compoundPriceReturnAccess=measureNameChoiceAccess(doc,win,visible,'[data-action="table-pairing-restore-price"]');
-  return {ready:true,namedStudyActionAccess,namedStudyAnswerAccess,namedStudyActionOrder,namedStudyActionGap,directAnswerBlockGeometry,brunchProfileShortcutBlockGeometry,brunchProfileShortcutAccess,namedBrunchOtherRateAccess,namedBrunchRegularReturnAccess,separateTableSummaryAccess,separateTableOptionsAccess,separateTableCountScope,separateTableSearchAccess,separateTableMoreAccess,separateTableJumpAccess,separateTableReturnAccess,separateTableHeadingGap,separateTableReasonAccess,separateTableReasonsOpen,separateTableScanAccess,separateTablePriceReveal,separateFirstPriceNavigation,separateFirstPricePending,separateFirstPriceJumpAccess,separateFirstPriceReturnAccess,separateTableScanPriceCount,separateTableScanRecheckCount,separateTableScanScope,separateBudgetCueAccess,separateBudgetReturnAccess,compoundPriceRecoveryAccess,compoundPriceReturnAccess,viewport,viewportHeight:win.innerHeight,documentWidth,titleMetrics,readerHeight,profileChromeMetrics:measureProfileChrome(doc,win),comparisonStudyAccess:measureComparisonStudyAccess(doc,win,visible),nameChoiceAccess:measureNameChoiceAccess(doc,win,visible),nameChoiceScope:measureNameChoiceScope(doc,win,visible),menuChoiceAccess:measureNameChoiceAccess(doc,win,visible,MENU_CHOICE_BUTTONS),menuChoiceScope:measureNameChoiceScope(doc,win,visible,MENU_CHOICE_BUTTONS,'menuPriceNameChoiceTitle'),firstComparisonChoiceAccess:measureNameChoiceAccess(doc,win,visible,FIRST_COMPARISON_CHOICE_BUTTONS),firstComparisonChoiceScope:measureNameChoiceScope(doc,win,visible,FIRST_COMPARISON_CHOICE_BUTTONS,'comparisonFirstNameTitle'),nameChoiceReturnAccess:measureNameChoiceAccess(doc,win,visible,'#nameChoiceReturn'),rootFontSize:win.getComputedStyle(doc.documentElement).fontSize,readingMetrics,studyExampleMetrics,documentScrollWidth:doc.documentElement.scrollWidth,
+  const priceNoticeGeometry=measurePriceNoticeGeometry(doc,visible);
+  const priceNoticeDetailAccess=measureNameChoiceAccess(doc,win,visible,'#drinkPriceLookupDetails summary');
+  return {ready:true,namedStudyActionAccess,namedStudyAnswerAccess,namedStudyActionOrder,namedStudyActionGap,directAnswerBlockGeometry,brunchProfileShortcutBlockGeometry,brunchProfileShortcutAccess,namedBrunchOtherRateAccess,namedBrunchRegularReturnAccess,separateTableSummaryAccess,separateTableOptionsAccess,separateTableCountScope,separateTableSearchAccess,separateTableMoreAccess,separateTableJumpAccess,separateTableReturnAccess,separateTableHeadingGap,separateTableReasonAccess,separateTableReasonsOpen,separateTableScanAccess,separateTablePriceReveal,separateFirstPriceNavigation,separateFirstPricePending,separateFirstPriceJumpAccess,separateFirstPriceReturnAccess,separateTableScanPriceCount,separateTableScanRecheckCount,separateTableScanScope,separateBudgetCueAccess,separateBudgetReturnAccess,compoundPriceRecoveryAccess,compoundPriceReturnAccess,priceNoticeGeometry,priceNoticeDetailAccess,viewport,viewportHeight:win.innerHeight,documentWidth,titleMetrics,readerHeight,profileChromeMetrics:measureProfileChrome(doc,win),comparisonStudyAccess:measureComparisonStudyAccess(doc,win,visible),nameChoiceAccess:measureNameChoiceAccess(doc,win,visible),nameChoiceScope:measureNameChoiceScope(doc,win,visible),menuChoiceAccess:measureNameChoiceAccess(doc,win,visible,MENU_CHOICE_BUTTONS),menuChoiceScope:measureNameChoiceScope(doc,win,visible,MENU_CHOICE_BUTTONS,'menuPriceNameChoiceTitle'),firstComparisonChoiceAccess:measureNameChoiceAccess(doc,win,visible,FIRST_COMPARISON_CHOICE_BUTTONS),firstComparisonChoiceScope:measureNameChoiceScope(doc,win,visible,FIRST_COMPARISON_CHOICE_BUTTONS,'comparisonFirstNameTitle'),nameChoiceReturnAccess:measureNameChoiceAccess(doc,win,visible,'#nameChoiceReturn'),rootFontSize:win.getComputedStyle(doc.documentElement).fontSize,readingMetrics,studyExampleMetrics,documentScrollWidth:doc.documentElement.scrollWidth,
     bodyScrollWidth:doc.body.scrollWidth,containerCount:boxes.length,issues:boxes.filter(x=>x.issue),
     shortControlCount:shortControls.length,shortControls:shortControls.slice(0,15),
     labelCoveredControlCount:labelCoveredControls.length,labelCoveredControls:labelCoveredControls.slice(0,15),

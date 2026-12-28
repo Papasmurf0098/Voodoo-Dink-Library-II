@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import{mount,until}from'./app-fixture.mjs';
+const q='Which non-alcoholic drinks under $7?',scope='#drinkPriceLookupScope',short='#drinkPriceLookupSummary',detail='#drinkPriceLookupDetails';
+function submit(u,words){const input=u.$('#searchInput');input.value=words;input.dispatchEvent(new u.win.Event('input',{bubbles:true}));u.$('#librarySearch').dispatchEvent(new u.win.Event('submit',{bubbles:true,cancelable:true}));}
+test('price scope retains essential warnings and directly reachable source, while optional details are initially folded and do not repeat in every card description',async()=>{const u=await mount('?q='+encodeURIComponent(q));try{
+ const summary=u.$(short),expanded=u.$(detail);assert.ok(summary);assert.ok(expanded);assert.equal(expanded.open,false);assert.match(summary.textContent,/regular prices.*units differ.*confirm current price, unit and service/i);assert.match(summary.textContent,/menu designation.*not independently verified alcohol content/i);assert.match(expanded.textContent,/at least one listed amount per match.*not a common per-person or per-drink budget.*specials.*unknown prices.*separate/i);
+ const link=u.$(scope+' a[href]');assert.ok(link);assert.equal(expanded.contains(link),false);assert.match(u.$(scope).textContent,/Checked 2026-12-26/);
+ const card=u.$('[data-card-id="aqua-panna"] .card-open');assert.ok(card.getAttribute('aria-describedby').split(' ').includes('drinkPriceLookupSummary'));assert.ok(!card.getAttribute('aria-describedby').split(' ').includes('drinkPriceLookupDetails'));
+ u.click(detail+' summary');assert.equal(expanded.open,true);const sort=u.$('#sortSelect');sort.value='name-desc';sort.dispatchEvent(new u.win.Event('change',{bubbles:true}));assert.equal(u.$(detail),expanded);assert.equal(expanded.open,true);
+ submit(u,'Which beers under $8?');assert.equal(u.$(detail).open,false);assert.match(u.$(short).textContent,/Beer family only/i);assert.doesNotMatch(u.$(short).textContent,/menu designation/i);submit(u,'Stella');await until(()=>u.$(scope).hidden);assert.equal(u.$(detail),null);
+}finally{u.close();}});

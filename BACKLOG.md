@@ -46,13 +46,13 @@ History: [499](BACKLOG_HISTORY_through-499.md) · [635](BACKLOG_HISTORY_through-
 [1087](BACKLOG_HISTORY_through-1087.md).
 [1092](BACKLOG_HISTORY_through-1092.md).
 
-[Verified 1102 archive](BACKLOG_HISTORY_through-1102.md).
+[1102](BACKLOG_HISTORY_through-1102.md).
 
-[Verified 1107 archive](BACKLOG_HISTORY_through-1107.md).
+[1107](BACKLOG_HISTORY_through-1107.md).
 
-[Verified 1112 archive](BACKLOG_HISTORY_through-1112.md).
+[1112](BACKLOG_HISTORY_through-1112.md).
 
-[Verified 1117 archive](BACKLOG_HISTORY_through-1117.md).
+[1117](BACKLOG_HISTORY_through-1117.md).
 [1122](BACKLOG_HISTORY_through-1122.md).
 
 [1127](BACKLOG_HISTORY_through-1127.md).
@@ -94,3 +94,5 @@ History: [499](BACKLOG_HISTORY_through-499.md) · [635](BACKLOG_HISTORY_through-
 [1260](BACKLOG_HISTORY_through-1260.md).
 
 [1267](BACKLOG_HISTORY_through-1267.md).
+
+[1273](BACKLOG_HISTORY_through-1273.md).

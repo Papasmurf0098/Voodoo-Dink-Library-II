@@ -44,6 +44,9 @@ a17d8939de3f2f86baf4f19217e3a79a14e74395
 [1061](NEXT_SESSION_HISTORY_through-1061.md) · [1066](NEXT_SESSION_HISTORY_through-1066.md) · [1071](NEXT_SESSION_HISTORY_through-1071.md) · [1076](NEXT_SESSION_HISTORY_through-1076.md) · [1082](NEXT_SESSION_HISTORY_through-1082.md) · [1087](NEXT_SESSION_HISTORY_through-1087.md) · [1092](NEXT_SESSION_HISTORY_through-1092.md) · [1097](NEXT_SESSION_HISTORY_through-1097.md) · [1102](NEXT_SESSION_HISTORY_through-1102.md) · [1107](NEXT_SESSION_HISTORY_through-1107.md) · [1112](NEXT_SESSION_HISTORY_through-1112.md) · [1117](NEXT_SESSION_HISTORY_through-1117.md) · [1122](NEXT_SESSION_HISTORY_through-1122.md) · [1127](NEXT_SESSION_HISTORY_through-1127.md) · [1133](NEXT_SESSION_HISTORY_through-1133.md) · [1138](NEXT_SESSION_HISTORY_through-1138.md) · [1146](NEXT_SESSION_HISTORY_through-1146.md) · [1158](NEXT_SESSION_HISTORY_through-1158.md) · [1166](NEXT_SESSION_HISTORY_through-1166.md) · [1175](NEXT_SESSION_HISTORY_through-1175.md)
 224954e3f5ad80df0694690a17e4d9394438c23b 353df16a840f5bcaed8b037f5ef8632f9ebd0640 0ec962274db03360d3d19f6c4d2ce58d5befe7b4 3b223a666778f379eedc8f11abe0d98b3d7b25e7 5c16b0d3efc62970db29c1db7539843d1377716d
 
+## Verified 1273 (PR314)
+Main db0b7c50ec0fc817fd59058df4f9905c8ff22e0a; tree 0fe619801f8b569dcba8935a4c7d50cb61728d0a; 2,537/zone,526 paths. [1273](NEXT_SESSION_HISTORY_through-1273.md) · [Manifest](audits/docs-archive-through-1273.json).
+
 ## Verified 1267 (PR313)
 Main ead6882795b951889db8dd1d0b9d671379db4f25; tree dbd0c410b85365acc806fda9d16dce5d81e59e2b; 2,524/zone,520 paths. [1267](NEXT_SESSION_HISTORY_through-1267.md) · [Manifest](audits/docs-archive-through-1267.json).
 
@@ -51,8 +54,8 @@ Main ead6882795b951889db8dd1d0b9d671379db4f25; tree dbd0c410b85365acc806fda9d16d
 Main 5f58142b2d2d0fd80e168d6c0000a43590256f35; tree 54b7e38d043c5044e734bc28341cbfcea4eab9e7; 2,510/zone,520 paths. [1260](NEXT_SESSION_HISTORY_through-1260.md) · [Manifest](audits/docs-archive-through-1260.json).
 
 ## Verified 1254 (PR311)
-Main 3c542c1087c221a9fa756e67d079f87fd57d239e; tree 6fef16e2193743ffdae3caece3f77d3fa12efde6; 2,498/zone,514 paths. [1254](NEXT_SESSION_HISTORY_through-1254.md) · [Manifest](audits/docs-archive-through-1254.json).
-Candidate 1255; Candidate 1256; Candidate 1257; Candidate 1258; Candidate 1259; Candidate 1260; Candidate 1261; Candidate 1262; Candidate 1263; Candidate 1264; Candidate 1265; Candidate 1266; Candidate 1267; Candidate 1268 exact 1260 docs; Candidate 1269 scoped regular non-alcoholic price question; Candidate 1270 runnable Prices help; Candidate 1271 v43 narrow regular price QA; Candidate 1272 exact family budget; Candidate 1273 scope-preserving empty budget recovery; Candidate 1274 exact 1267 docs; Candidate 1275 scoped table clear/restore; Candidate 1276 matching scope notes in Compare and profile; Candidate 1277 v44 scoped table recovery QA; Candidate 1278 singular budget language; Candidate 1279 exact price/recorded ingredient words; Candidate 1280 exact lines in profile, Compare and separate options; Candidate 1281 price-only recovery retains recorded words; Candidate 1282 guide and v45 QA. Next: practical service friction.
+Main 3c542c1087c221a9fa756e67d079f87fd57d239e; tree 6fef16e2193743ffdae3caece3f77d3fa12efde6; 2498/zone,514 paths. [1254](NEXT_SESSION_HISTORY_through-1254.md) · [Manifest](audits/docs-archive-through-1254.json).
+Candidate 1255; Candidate 1256; Candidate 1257; Candidate 1258; Candidate 1259; Candidate 1260; Candidate 1261; Candidate 1262; Candidate 1263; Candidate 1264; Candidate 1265; Candidate 1266; Candidate 1267; Candidate 1268; Candidate 1269; Candidate 1270; Candidate 1271; Candidate 1272; Candidate 1273; Candidate 1274 archive; Candidate 1275 table return; Candidate 1276 scoped sources; Candidate 1277 v44 QA; Candidate 1278 singular budgets; Candidate 1279 priced words; Candidate 1280 source lines; Candidate 1281 scope recovery; Candidate 1282 v45 guide; Candidate 1283 exact 1273 docs; Candidate 1284 ingredient table return; Candidate 1285 compact price note; Candidate 1286 optional scope details; Candidate 1287 geometry/ingredient table QA; Candidate 1288 bounded price parser cache. Next: practical service friction.
 
 ## Verified 1249 (PR310)
 Main 97eea2cdeb8032f4784294613a44b2a550a26662; 2,489/zone,508 paths. [1249](NEXT_SESSION_HISTORY_through-1249.md). Candidate 1250, Candidate 1251, Candidate 1252, Candidate 1253, Candidate 1254.
@@ -116,31 +119,31 @@ Candidate 1056, Candidate 1055, Candidate 1054, Candidate 1053, Candidate 1052
 Candidate 1051, Candidate 1050, Candidate 1049, Candidate 1048, Candidate 1047
 Candidate 1046, Candidate 1045, Candidate 1044, Candidate 1043, Candidate 1042
 Candidate 1041, Candidate 1040, Candidate 1039, Candidate 1038, Candidate 1037, Candidate 1036
-[1041 recovery archive](NEXT_SESSION_HISTORY_through-1041.md).
+[1041](NEXT_SESSION_HISTORY_through-1041.md).
 
 Candidate 1035, Candidate 1034, Candidate 1033, Candidate 1032, Candidate 1031
-[1035 recovery archive](NEXT_SESSION_HISTORY_through-1035.md).
+[1035](NEXT_SESSION_HISTORY_through-1035.md).
 
 Candidate 1030, Candidate 1029, Candidate 1028, Candidate 1027, Candidate 1026, Candidate 1025
-[1030 recovery archive](NEXT_SESSION_HISTORY_through-1030.md).
+[1030](NEXT_SESSION_HISTORY_through-1030.md).
 
 Candidate 1024, Candidate 1023, Candidate 1022, Candidate 1021, Candidate 1020, Candidate 1019
-[1024 recovery archive](NEXT_SESSION_HISTORY_through-1024.md).
+[1024](NEXT_SESSION_HISTORY_through-1024.md).
 
 Candidate 1018, Candidate 1017, Candidate 1016, Candidate 1015, Candidate 1014, Candidate 1013
-[1018 recovery archive](NEXT_SESSION_HISTORY_through-1018.md).
+[1018](NEXT_SESSION_HISTORY_through-1018.md).
 
 Candidate 1012, Candidate 1011, Candidate 1010, Candidate 1009, Candidate 1008, Candidate 1007
-[1012 recovery archive](NEXT_SESSION_HISTORY_through-1012.md).
+[1012](NEXT_SESSION_HISTORY_through-1012.md).
 
 Candidate 1006, Candidate 1005, Candidate 1004, Candidate 1003, Candidate 1002, Candidate 1001, Candidate 1000
-[1006 recovery archive](NEXT_SESSION_HISTORY_through-1006.md).
+[1006](NEXT_SESSION_HISTORY_through-1006.md).
 
 Candidate 999, Candidate 998, Candidate 997, Candidate 996, Candidate 995, Candidate 994, Candidate 993
-[999 recovery archive](NEXT_SESSION_HISTORY_through-999.md).
+[999](NEXT_SESSION_HISTORY_through-999.md).
 
 Candidate 992, Candidate 991, Candidate 990, Candidate 989, Candidate 988
-[992 recovery archive](NEXT_SESSION_HISTORY_through-992.md).
+[992](NEXT_SESSION_HISTORY_through-992.md).
 
 Candidate 987, Candidate 986, Candidate 985, Candidate 984, Candidate 983, Candidate 982
 [987](NEXT_SESSION_HISTORY_through-987.md).
@@ -178,10 +181,10 @@ Candidate 916, Candidate 915, Candidate 914, Candidate 913, Candidate 912, Candi
 
 ## Stable baseline and next priorities
 
-- Unchanged catalog: 359 distinct/360 stored beverages, all 265 spirits; 67 listed/70 stored dishes, 838 editorial pairings; 65 dishes with nonalcoholic suggestions; 301 supplemental exact references.
-- Preserve IDs, dates, exact training, duplicate sync, local data, provenance and offline Pages. No venue bottle, rate, allergen or flight inference.
+- Catalog: 359 distinct/360 stored,265 spirits; 67 listed/70 dishes,838 editorial pairings;65 with nonalcoholic suggestions;301 supplements.
+- Preserve IDs, dates, training, duplicate sync, local data, provenance, offline Pages. No bottle/rate/allergen/flight inference.
 - Verified 813 (`b6d3ec124cc991adae1304fdae677902e1fe982b`): 296 independent samples; exact archived history retained through 899 and later.
-- Continue practical service and reliability work; check both CI jobs, verified Pages bytes and meaningful results.
+- Service/reliability; verify both CI jobs and Pages bytes.
 
 History: [499](NEXT_SESSION_HISTORY_through-499.md) · [635](NEXT_SESSION_HISTORY_through-635.md) · [710](NEXT_SESSION_HISTORY_through-710.md) · [813](NEXT_SESSION_HISTORY_through-813.md) · [899](NEXT_SESSION_HISTORY_through-899.md).
 archive 1051.
