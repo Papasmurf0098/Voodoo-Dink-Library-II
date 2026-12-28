@@ -103,6 +103,9 @@ export const SCENARIOS=Object.freeze({
   'word-pairing-group-shared':'../../?menu=listed&q=Which+bourbons+have+vanilla+and+pepper+on+the+palate+and+pair+with+Filet+and+Pear+%26+Pecan+Salad%3F',
   'word-pairing-group-independent':'../../?menu=listed&q=Which+bourbons+have+apple+and+vanilla+in+independent+aroma+notes+and+pair+with+Filet+and+Pear+%26+Pecan+Salad%3F',
   'word-pairing-group-recipe':'../../?menu=listed&q=Which+cocktails+have+blackberry+and+molasses+on+the+palate+and+pair+with+Brick+Oven+Roasted+Chicken%3F',
+  'named-two-stage-primary':'../../?menu=listed&q=What+are+the+aroma+and+finish+of+Monkey+Shoulder%3F',
+  'named-two-stage-independent':'../../?menu=listed&q=What+are+the+independent+finish+and+aroma+of+Monkey+Shoulder%3F',
+  'named-two-stage-missing':'../../?menu=listed&family=Wine&q=What+are+the+palate+and+finish+of+Meiomi%3F',
 });
 // Test-only root text scaling. It is not iOS Dynamic Type, page zoom, or
 // a guarantee that px-based app text responds to this simulation.
