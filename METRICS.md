@@ -5,14 +5,10 @@ Immutable archive manifests are indexed in [README](README.md).
 
 | Metric | Verified result / measurement type |
 |---|---|
-| Verified 939–965 | 1,676→1,745 tests/zone;189→213 paths. |
 | Catalog | 359 distinct/360 stored; all265 spirits reviewed. |
 | Food | 67 listed / 70 stored; 838 editorial pairing suggestions; 65/67 with reviewed nonalcoholic suggestions. |
 | Original training | 25 sheets, 237 exact lines. |
 | Supplemental samples | 301; exact archive. |
-| 1076–1107 | 2031→2110/zone;350→386 paths. |
-| 1112–1127 | 2137→2189/zone;393→405 paths. |
-| 1133–1146 | 2212→2258/zone;411→424 paths. |
 | Physical device | iPhone/VoiceOver/offline unverified. |
 
 981–1005: [1018](METRICS_HISTORY_through-1018.md). Earlier: [992](METRICS_HISTORY_through-992.md). [976](METRICS_HISTORY_through-976.md).
@@ -76,4 +72,5 @@ History: [499](METRICS_HISTORY_through-499.md) · [635](METRICS_HISTORY_through-
 [1294](METRICS_HISTORY_through-1294.md).
 [1303](METRICS_HISTORY_through-1303.md).
 [1308](METRICS_HISTORY_through-1308.md).
-1314:2623/zone,562 paths; Chrome320×568/root32 two-dish restore top −1615→196px; 97px button fully visible/center hit, note365/447px (plain/ingredient), 8px gap, heading/return ARIA described scope; 0 overflow/short targets; 0→2→0 exact returned. [1314](METRICS_HISTORY_through-1314.md).
+1314: [1314](METRICS_HISTORY_through-1314.md).
+1325: 2641/zone,568 paths; Chrome320×568/200% 3 Brunch groups; 512px scan→summary gap, no overflow/short targets; exact return focused; gap addressed in candidate1333, remeasure. [1325](METRICS_HISTORY_through-1325.md).
