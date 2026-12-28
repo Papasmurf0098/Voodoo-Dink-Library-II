@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1254;
+const APP_REVISION = 1260;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -2391,7 +2391,7 @@ function handleClick(event) {
   } else if (action === 'retry-saved') {
     const bookmarksOk = (!pendingFavoriteEdits.size && !favoriteStorageUnreadable) || persistFavoriteEdits();
     const groupsOk = (!pendingGroupEdits.length && !groupStorageUnreadable && !groupMergeConflict) || persistPendingGroupEdits();
-    renderLibrary(); updateFavoriteUI(); updateStorageStatus();
+    renderLibrary(); updateStorageStatus();
     if (bookmarksOk && groupsOk) {
       showToast('Saved changes synchronized');
       elements.resultCount.focus({preventScroll:true});
@@ -2958,7 +2958,6 @@ function renderAll({ fromHistory = false } = {}) {
   elements.caveatsOnly.checked = state.caveatsOnly;
   elements.trainingOnly.checked = state.trainingOnly;
   renderLibrary();
-  updateFavoriteUI();
 
   if (state.selectedId) {
     restoreNamedStudyInspection();
@@ -3338,8 +3337,10 @@ function sourceOnlyReferenceLabel(){
 }
 function renderStageHeader(filtered) {
   const scopeLabels = { all: 'Full collection', favorites: 'Saved collection', recent: 'Recently viewed' };
-  elements.stageKicker.textContent = state.category !== 'All' ? `${state.family === 'Spirit' ? 'Spirits' : state.family} collection` : scopeLabels[state.scope] || 'Collection';
-  elements.stageTitle.textContent = state.category !== 'All' ? state.category : state.family === 'All' ? 'The Bar' : state.family === 'Spirit' ? 'Spirits' : state.family === 'Cocktail' ? 'Cocktails' : state.family;
+  const kicker = state.category !== 'All' ? `${state.family === 'Spirit' ? 'Spirits' : state.family} collection` : scopeLabels[state.scope] || 'Collection';
+  const title = state.category !== 'All' ? state.category : state.family === 'All' ? 'The Bar' : state.family === 'Spirit' ? 'Spirits' : state.family === 'Cocktail' ? 'Cocktails' : state.family;
+  if(elements.stageKicker.textContent!==kicker)elements.stageKicker.textContent=kicker;
+  if(elements.stageTitle.textContent!==title)elements.stageTitle.textContent=title;
 
   const descriptors = [];
   if (state.category !== 'All') descriptors.push(state.category);
@@ -3356,9 +3357,10 @@ function renderStageHeader(filtered) {
   if(state.tastingOnly)descriptors.push(state.tastingStage?'Tasting · '+state.tastingStage:'Tasting notes');
   if (state.query) descriptors.push(`“${state.query}”`);
   const reference=filtered.length?'':sourceOnlyReferenceLabel();
-  elements.stageSummary.textContent = descriptors.length
+  const summary = descriptors.length
     ? `${reference||filtered.length+' matching profile'+(filtered.length===1?'':'s')} · ${descriptors.join(' · ')}`
     : `${filtered.length} profiles · Choose a category, explore a flavor, find your pour.`;
+  if(elements.stageSummary.textContent!==summary)elements.stageSummary.textContent=summary;
 }
 
 function renderScopeTabs() {
@@ -3795,8 +3797,11 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
   const regularPriceScan=renderRegularPriceScan(results,visible);
   const searchContext = JSON.stringify([state.trainingOnly,state.trainingField,state.ingredientsOnly,state.tastingOnly,state.tastingStage,normalizeText(state.query),(state.ingredientsOnly||state.trainingOnly&&state.trainingField==='ingredients'||state.tastingOnly)&&isQuotedWordQuery(state.query),state.flavor,exactStrength,exactPrice,state.menuSection,regularPriceScan,state.strengthScope==='label-check-needed',numericStrengthEvidenceActive()]);
   const reference=results.length?'':sourceOnlyReferenceLabel();
-  elements.resultCount.dataset.sourceOnlyReference=String(Boolean(reference));
-  elements.resultCount.textContent = reference||`${results.length} ${results.length === 1 ? 'profile' : 'profiles'}`;renderPartialFoodProgramRecovery(results.length);
+  const sourceFlag=String(Boolean(reference)),countText=reference||`${results.length} ${results.length === 1 ? 'profile' : 'profiles'}`;
+  // Stable display changes must not rewrite the polite live region.
+  if(elements.resultCount.dataset.sourceOnlyReference!==sourceFlag)elements.resultCount.dataset.sourceOnlyReference=sourceFlag;
+  if(elements.resultCount.textContent!==countText)elements.resultCount.textContent=countText;
+  renderPartialFoodProgramRecovery(results.length);
   renderProgramPriceScope("drinkProgramPriceScope",exactPrice?null:visible.map(entry=>getPublishedCocktailProgramRate(entry,state.menuSection)).find(Boolean),false);
   renderMenuScopeRecovery(navigationCounts,results.length);
   renderDailyDrinkReference();renderMenuSectionQueryJump();renderProgramReferenceChooser();
@@ -6021,6 +6026,13 @@ function updateTableResultsNavigation(primary='',secondary='',total=0){
   const jump=document.querySelector('#tablePairingResultsJump'),back=document.querySelector('#tablePairingResultsBack');
   const nav=document.querySelector('#tablePairingResultsNavigation');
   const available=Boolean(primary&&secondary&&total>0);
+  // External collection changes may remove the final shared result while
+  // the user is on its heading or reciprocal navigation control.
+  if(!available&&(document.activeElement===jump||nav.contains(document.activeElement))){
+    const table=document.querySelector('#tablePairing'),select=document.querySelector('#tablePairingSelect');
+    const target=table.hidden?elements.resultCount:table.open&&!select.disabled?select:table.querySelector('summary');
+    target.focus({preventScroll:true});
+  }
   nav.hidden=!available;
   for(const button of [jump,back]){
     button.hidden=!available;button.disabled=!available;
@@ -7246,16 +7258,16 @@ function toggleFavorite(id) {
   const persisted = persistFavoriteEdits([[id,saved]]);
   const undo = !saved ? () => {
     const ok = persistFavoriteEdits([[id,true]]);
-    updateFavoriteUI(); renderLibrary(); renderProfileGroups(); updateStorageStatus();
+    renderLibrary(); updateStorageStatus();
     return {focusId:id,message:ok ? 'Restored' : 'Restored for this session. Device storage is unavailable.'};
   } : null;
   showToast(persisted ? (saved ? 'Saved to your library' : 'Removed from saved · ' + entry.name)
     : (saved ? 'Saved for this session. Device storage is unavailable.' : 'Removed for this session · ' + entry.name + '. Device storage is unavailable.'),undo);
   updateStorageStatus();
-  // Mutate only bookmark controls: preserve the reader's scroll, focus and details.
-  updateFavoriteUI();
+  // The full library render already refreshes bookmark and group controls;
+  // other scopes update only those controls, preserving the open reader.
   if (state.scope === 'favorites') renderLibrary();
-  renderProfileGroups();
+  else updateFavoriteUI();
 }
 
 function updateFavoriteUI() {
@@ -7837,6 +7849,8 @@ function refreshCompareLibrarySelection(selection){
   if(key===results.dataset.libraryKey)return;
   const activeElement=document.activeElement;
   const focusedId=results.contains(activeElement)?activeElement.dataset.compareId:'';
+  const more=elements.profilePanel.querySelector('[data-action="compare-more"]');
+  const moreFocused=activeElement===more;
   const scoped=results.dataset.libraryScope==='1';
   if(!scoped){syncCompareLibraryScopeControl(results,origin,context,selection);
     if(activeElement?.dataset?.action==='compare-library-scope'&&activeElement.hidden)input.focus({preventScroll:true});
@@ -7846,6 +7860,9 @@ function refreshCompareLibrarySelection(selection){
   if(focusedId){
     const replacement=[...results.children].find(node=>node.dataset.compareId===focusedId);
     (replacement||input).focus({preventScroll:true});
+  }else if(moreFocused&&more?.hidden&&
+    (document.activeElement===more||document.activeElement===document.body)){
+    (results.lastElementChild||input).focus({preventScroll:true});
   }
   rememberProfilePosition();
 }
@@ -9503,7 +9520,6 @@ function toggleLabelCheck(id=state.selectedId){
     groupRaw=next;state.groups=projectSavedGroups(next,state.entries);pendingGroupEdits.push(edit);
     renderLibrary();updateStorageStatus();groupsOk=false;
   }
-  updateFavoriteUI();
   showToast((active?'Removed from Label checks · still in Saved':'Added to Label checks')+(favoriteOk&&groupsOk?'':' · kept in this session; back up before leaving'));
 }
 // Keep the price answer near the title only when an explicit current
@@ -9813,6 +9829,8 @@ function pairingQuestionIntent(query){
   const text=normalizeText(query);
   const scoped=/^(?:what|which) (.+?) (?:pairs?|go|goes) with (.+)$/.exec(text);
   if(scoped){
+    // Generic spoken drink/beverage questions preserve the existing scope.
+    if(['drink','drinks','beverage','beverages'].includes(scoped[1]))return {words:scoped[2],family:'',category:''};
     if(Object.hasOwn(PAIRING_QUESTION_FAMILIES,scoped[1]))return {words:scoped[2],family:PAIRING_QUESTION_FAMILIES[scoped[1]],category:''};
     const category=exactPairingQuestionCategory(scoped[1]);
     if(category)return {words:scoped[2],...category};
@@ -11789,13 +11807,13 @@ function syncDeviceStorage(event) {
     const current=readPreferenceSnapshot();
     if(current)applyDisplayPreferences(current);
   }
-  renderLibrary(); updateFavoriteUI(); updateStorageStatus();
+  renderLibrary(); updateStorageStatus();
 }
 
 function exportSaved() {
   const favoriteReadable=refreshFavoritesFromStorage()!==null;
   const groupsReadable=refreshGroupsFromStorage()!==null;
-  renderLibrary();updateFavoriteUI();updateStorageStatus();
+  renderLibrary();updateStorageStatus();
   if (!favoriteRaw.length) {showToast('No saved references available to back up.');return;}
   let url;
   try {

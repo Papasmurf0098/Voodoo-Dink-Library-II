@@ -120,20 +120,22 @@ Candidate 1138, Candidate 1137, Candidate 1136, Candidate 1135, Candidate 1134 �
 
 **917–939:** [981 release archive](RELEASE_NOTES_HISTORY_through-981.md).
 
-Exact historical snapshots: [Through 499](RELEASE_NOTES_HISTORY_through-499.md) · [Through 635](RELEASE_NOTES_HISTORY_through-635.md) · [Through 710](RELEASE_NOTES_HISTORY_through-710.md) · [Through 813](RELEASE_NOTES_HISTORY_through-813.md) · [Through 899](RELEASE_NOTES_HISTORY_through-899.md).
-[v916](RELEASE_NOTES_HISTORY_through-916.md).
+Exact historical snapshots: [499](RELEASE_NOTES_HISTORY_through-499.md) · [635](RELEASE_NOTES_HISTORY_through-635.md) · [710](RELEASE_NOTES_HISTORY_through-710.md) · [813](RELEASE_NOTES_HISTORY_through-813.md) · [899](RELEASE_NOTES_HISTORY_through-899.md).
+[916](RELEASE_NOTES_HISTORY_through-916.md).
 
 Candidate 925 · Candidate 926 · Candidate 927 · Candidate 928 · Candidate 929
-[v929](RELEASE_NOTES_HISTORY_through-929.md).
-[v939](RELEASE_NOTES_HISTORY_through-939.md).
-[v947](RELEASE_NOTES_HISTORY_through-947.md).
-[v954](RELEASE_NOTES_HISTORY_through-954.md).
-[v971](RELEASE_NOTES_HISTORY_through-971.md).
-[v976](RELEASE_NOTES_HISTORY_through-976.md).
-[v987](RELEASE_NOTES_HISTORY_through-987.md).
+[929](RELEASE_NOTES_HISTORY_through-929.md).
+[939](RELEASE_NOTES_HISTORY_through-939.md).
+[947](RELEASE_NOTES_HISTORY_through-947.md).
+[954](RELEASE_NOTES_HISTORY_through-954.md).
+[971](RELEASE_NOTES_HISTORY_through-971.md).
+[976](RELEASE_NOTES_HISTORY_through-976.md).
+[987](RELEASE_NOTES_HISTORY_through-987.md).
 archive 1051.
 archive 1056.
-[Archive 1061](RELEASE_NOTES_HISTORY_through-1061.md).
-[Archive 1066](RELEASE_NOTES_HISTORY_through-1066.md).
+[1061](RELEASE_NOTES_HISTORY_through-1061.md).
+[1066](RELEASE_NOTES_HISTORY_through-1066.md).
 
-Candidate 1250–1253: stable breadcrumb/filter chip and dish recovery focus; archive.
+**Verified 1254:** 2,498/zone,514 paths. [PR311](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/311) · [Archive](RELEASE_NOTES_HISTORY_through-1254.md). Stable focus/navigation.
+
+Candidate 1255–1260: focus recovery, stable redraws, generic pairing language, archive.

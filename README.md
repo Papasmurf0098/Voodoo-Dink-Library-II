@@ -4,7 +4,7 @@
 
 ## Current release
 
-Verified revision 1249: [PR310](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/310), 2,489 tests per zone, 508 exact paths. Two-dish price jump and keyboard Study verified in desktop simulation; actual device/disconnect unverified.
+Verified revision 1254: [PR311](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/311), 2,498 tests per zone, 514 exact paths. Stable navigation and focus recovery verified in synthetic DOM tests; physical device unverified.
 
 ## Quick guide
 
@@ -172,4 +172,6 @@ Future archives: run `python scripts/archive-verified-docs.py SOURCE_REV TARGET_
 
 **1240**: [Guide](README_HISTORY_through-1240.md); [Handoff](NEXT_SESSION_HISTORY_through-1240.md); [Backlog](BACKLOG_HISTORY_through-1240.md); [Metrics](METRICS_HISTORY_through-1240.md); [Notes](RELEASE_NOTES_HISTORY_through-1240.md)..
 
-**1249**: [Guide](README_HISTORY_through-1249.md); [Handoff](NEXT_SESSION_HISTORY_through-1249.md); [Backlog](BACKLOG_HISTORY_through-1249.md); [Metrics](METRICS_HISTORY_through-1249.md); [Notes](RELEASE_NOTES_HISTORY_through-1249.md). [Manifest](audits/docs-archive-through-1249.json).
+**1249**: [Guide](README_HISTORY_through-1249.md); [Handoff](NEXT_SESSION_HISTORY_through-1249.md); [Backlog](BACKLOG_HISTORY_through-1249.md); [Metrics](METRICS_HISTORY_through-1249.md); [Notes](RELEASE_NOTES_HISTORY_through-1249.md)..
+
+**1254**: [Guide](README_HISTORY_through-1254.md); [Handoff](NEXT_SESSION_HISTORY_through-1254.md); [Backlog](BACKLOG_HISTORY_through-1254.md); [Metrics](METRICS_HISTORY_through-1254.md); [Notes](RELEASE_NOTES_HISTORY_through-1254.md). [Manifest](audits/docs-archive-through-1254.json).
