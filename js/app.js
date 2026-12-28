@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1241;
+const APP_REVISION = 1242;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -1821,8 +1821,8 @@ function handleClick(event) {
     tablePairing.open=true;renderTablePairing(getFiltered());syncUrl();
     field.focus({preventScroll:true});field.scrollIntoView?.({block:'center',behavior:'instant'});return;
   }
-  if(action==='table-separate-first-price'){
-    const detail=document.querySelector('#tablePairingSeparateNonalcoholic'),button=document.querySelector('#tableSeparateFirstPriceJump'),scope=regularPriceScanKey();
+  if(action==='table-separate-first-price'||action==='table-separate-price-return'){
+    const returning=action==='table-separate-price-return',detail=document.querySelector('#tablePairingSeparateNonalcoholic'),button=document.querySelector(returning?'#tableSeparateFirstPriceReturn':'#tableSeparateFirstPriceJump'),scope=regularPriceScanKey();
     if(searchTimer||searchComposing||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||!tablePairing?.open||
        detail.hidden||!detail.open||actionTarget!==button||button.hidden||button.disabled||button.closest('[hidden],[inert]'))return;
     const prospect=separateTableProspect(tablePairing.primary,tablePairing.second),choice=firstSeparatePricedChoice(prospect,scope);
@@ -1830,7 +1830,10 @@ function handleClick(event) {
     const target=[...detail.querySelectorAll('.table-separate-open')].find(node=>node.dataset.drinkId===choice.entry.id&&node.dataset.separateDish===choice.dish.id);
     const rate=document.getElementById(choice.rateId);
     if(!target||!rate||!rate.querySelector('.table-separate-scan-price')||target.nextElementSibling!==rate)return;
-    target.focus({preventScroll:true});target.scrollIntoView?.({block:'center',behavior:'instant'});checkpointCollectionPosition();return;
+    const destination=returning?document.querySelector('#tableSeparateFirstPriceJump'):target;
+    if(!destination||destination.closest('[hidden],[inert]')||destination.disabled)return;
+    if(returning&&(button.closest('li')!==target.closest('li')||destination.dataset.scopeKey!==prospect.previewKey||destination.dataset.priceDrink!==choice.entry.id||destination.dataset.priceDish!==choice.dish.id))return;
+    destination.focus({preventScroll:true});destination.scrollIntoView?.({block:'center',behavior:'instant'});checkpointCollectionPosition();return;
   }
   if(action==='table-separate-second-jump'||action==='table-separate-first-return'){
     const detail=document.querySelector('#tablePairingSeparateNonalcoholic'),forward=action==='table-separate-second-jump';
@@ -5692,6 +5695,9 @@ function renderSeparateTableOptions(primary,second,hasShared){
     }
     return wrap((rate.brunchPrices||[rate]).map(row=>'<small class="table-separate-price table-separate-scan-price">'+escapeHtml(row.rate+' · '+(row.heading||BEVERAGE_MENU_SECTIONS[row.section]||scanScope.slice(7))+(rate.brunchPrices?'':' regular'))+'</small>').join(''),'tableSeparateRegularPriceScope');
   };
+  const firstPriced=firstSeparatePricedChoice(prospect,scanScope);
+  const priceReturnMarkup=(entry,dish)=>firstPriced?.entry.id===entry.id&&firstPriced.dish.id===dish.id
+    ?'<button type="button" id="tableSeparateFirstPriceReturn" class="text-button table-separate-navigation" data-action="table-separate-price-return" data-scope-key="'+escapeAttribute(previewKey)+'" data-price-drink="'+escapeAttribute(entry.id)+'" data-price-dish="'+escapeAttribute(dish.id)+'" aria-controls="tableSeparateFirstPriceJump">Back to price controls ↑</button>':'';
   const moreMarkup=(dish,index)=>{
     const count=shown[index].length,total=filtered[index].length;
     return count<total?'<button type="button" class="text-button table-separate-more" data-action="table-separate-more" data-dish="'+escapeAttribute(dish.id)+'" data-shown="'+count+'" data-total="'+total+'" data-scope-key="'+escapeAttribute(previewKey)+'" aria-controls="tableSeparateOptions">Show '+Math.min(SEPARATE_TABLE_PREVIEW,total-count)+' more · '+escapeHtml(dish.name)+'</button>':'';
@@ -5702,7 +5708,7 @@ function renderSeparateTableOptions(primary,second,hasShared){
     const label=forward?'Jump to second dish ↓':'Back to first dish ↑';
     return '<button type="button" id="'+(forward?'tableSeparateSecondJump':'tableSeparateFirstReturn')+'" class="text-button table-separate-navigation" data-action="'+(forward?'table-separate-second-jump':'table-separate-first-return')+'" data-scope-key="'+escapeAttribute(previewKey)+'" aria-controls="tableSeparateDish'+(forward?'1':'0')+'" aria-label="'+escapeAttribute(label+' · '+dishes[forward?1:0].name)+'">'+label+'</button>';
   };
-  const markup=groupNav(true)+dishes.map((dish,index)=>`<section data-separate-dish="${escapeAttribute(dish.id)}" aria-labelledby="tableSeparateDish${index}"><h3 id="tableSeparateDish${index}" tabindex="-1">${escapeHtml(dish.name)} (${query?filtered[index].length+' of '+groups[index].length+' matching':groups[index].length})</h3>${index===1?groupNav(false):''}${shown[index].length<filtered[index].length?'<p>First '+shown[index].length+' alphabetically; not a ranking.</p>':''}${!groups[index].length?'<p>No reviewed menu-listed suggestion in this selection.</p>':!filtered[index].length?'<p>No separate option matches this name search.</p>':''}<ul>${shown[index].map(({entry,pair})=>{const price=priceMarkup(entry,index);return `<li data-separate-drink="${escapeAttribute(entry.id)}"><button type="button" class="text-button table-separate-open" data-drink-id="${escapeAttribute(entry.id)}" data-separate-dish="${escapeAttribute(dish.id)}" data-table-primary="${escapeAttribute(primary.id)}" data-table-secondary="${escapeAttribute(second.id)}" aria-label="Open ${escapeAttribute(entry.name)} for ${escapeAttribute(dish.name)}"${price.describedBy?' aria-describedby="'+escapeAttribute(price.describedBy)+'"':''}><strong>${escapeHtml(entry.name)}</strong> ↗</button>${price.markup}${selection.legacy?'':separateTablePalateMarkup(entry)}${reasonMarkup(entry,pair,dish)}${separateTableGuidance(entry,pair,selection).map(note=>`<small>${escapeHtml(note)}</small>`).join('')}</li>`;}).join('')}</ul>${moreMarkup(dish,index)}</section>`).join('');
+  const markup=groupNav(true)+dishes.map((dish,index)=>`<section data-separate-dish="${escapeAttribute(dish.id)}" aria-labelledby="tableSeparateDish${index}"><h3 id="tableSeparateDish${index}" tabindex="-1">${escapeHtml(dish.name)} (${query?filtered[index].length+' of '+groups[index].length+' matching':groups[index].length})</h3>${index===1?groupNav(false):''}${shown[index].length<filtered[index].length?'<p>First '+shown[index].length+' alphabetically; not a ranking.</p>':''}${!groups[index].length?'<p>No reviewed menu-listed suggestion in this selection.</p>':!filtered[index].length?'<p>No separate option matches this name search.</p>':''}<ul>${shown[index].map(({entry,pair})=>{const price=priceMarkup(entry,index);return `<li data-separate-drink="${escapeAttribute(entry.id)}"><button type="button" class="text-button table-separate-open" data-drink-id="${escapeAttribute(entry.id)}" data-separate-dish="${escapeAttribute(dish.id)}" data-table-primary="${escapeAttribute(primary.id)}" data-table-secondary="${escapeAttribute(second.id)}" aria-label="Open ${escapeAttribute(entry.name)} for ${escapeAttribute(dish.name)}"${price.describedBy?' aria-describedby="'+escapeAttribute(price.describedBy)+'"':''}><strong>${escapeHtml(entry.name)}</strong> ↗</button>${price.markup}${priceReturnMarkup(entry,dish)}${selection.legacy?'':separateTablePalateMarkup(entry)}${reasonMarkup(entry,pair,dish)}${separateTableGuidance(entry,pair,selection).map(note=>`<small>${escapeHtml(note)}</small>`).join('')}</li>`;}).join('')}</ul>${moreMarkup(dish,index)}</section>`).join('');
   // Compare canonical markup instead of serialized browser HTML. Native
   // disclosure state is restored only for the exact current preview.
   if(!samePreview||renderedSeparateOptionsMarkup!==markup){
