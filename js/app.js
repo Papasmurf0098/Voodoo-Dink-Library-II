@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1474;
+const APP_REVISION = 1475;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -10784,13 +10784,13 @@ function namedSpecialServingMarkup(dish,program,unit){
     '<p>Published specific special or combination choice only; not a confirmation of the actual served amount or cooked weight. Regular menu portions and prices are separate.</p>';
 }
 function namedDishServingLabel(dish,unit,program=''){
-  if(program)return namedSpecialServingLabel(dish,program,unit);
-  const rows=namedDishServingRows(dish,unit);
+  if(program.startsWith('program:'))return namedSpecialServingLabel(dish,program,unit);
+  const rows=namedDishServingRows(dish,unit).filter(row=>!program||row.service===program);
   return rows.length?[dish.name,...rows.map(row=>row.text+' · listed regular '+row.service+' · checked '+row.checkedAt),'confirm current portion'].join(' · '):'No recorded regular portion for '+dish.name+(unit?' in requested '+unit+' unit':'')+' · confirm current service';
 }
 function namedDishServingMarkup(dish,unit,program=''){
-  if(program)return namedSpecialServingMarkup(dish,program,unit);
-  const rows=namedDishServingRows(dish,unit);
+  if(program.startsWith('program:'))return namedSpecialServingMarkup(dish,program,unit);
+  const rows=namedDishServingRows(dish,unit).filter(row=>!program||row.service===program);
   return '<h3>Recorded regular portion · '+escapeHtml(dish.name)+'</h3>'+(rows.length?rows.map(row=>'<p><strong>'+escapeHtml(row.text)+'</strong> · '+escapeHtml(row.service)+' regular · Checked '+escapeHtml(row.checkedAt)+'. <a href="'+escapeAttribute(row.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Menu source ↗</a></p>').join(''):'<p>No recorded regular portion for this request. Read the named dish and confirm with the kitchen.</p>')+'<p>Published ordinary-menu description only; not a confirmation of actual served amount or cooked weight. Special and combination portions are separate.</p>';
 }
 function namedFoodPairServingIntent(query){
@@ -12328,10 +12328,14 @@ function foodProgramQueryProspect(){
   const genericDish=identity&&!identity.drinkOnly&&!exactListedDrinkName(identity.words)?exactListedDishName(identity.words):null;
   const detail=mealPriceDish||pricedDish||servingDish||exactListedDishName(mention?.dishWords||dishDetailQuestionSubject(state.query))||genericDish;
   if(detail){
+    // A Brunch-only portion question can use its exact local meal scope,
+    // making existing meal-specific recall immediately available. No global
+    // dish or beverage filter is changed, and regular Lunch/Dinner stays shared.
+    const localService=servingDish&&dishServiceMatches(servingDish,'Brunch')&&!['Lunch','Dinner'].some(meal=>dishServiceMatches(servingDish,meal))?'Brunch':'';
     const field=document.querySelector('#dishLookupInput'),serviceField=document.querySelector('#dishServiceSelect');
-    const exactLocal=dishLookupExactId===detail.id||(!dishLookupExactId&&searchDishLookup(state.food,field.value,'').length===1);
-    const reuse=lookup.open&&!serviceField.value&&exactLocal&&exactListedDishName(normalizeText(field.value))?.id===detail.id&&!document.querySelector('#dishRegularOptionsOnly').checked&&!document.querySelector('#dishMatchesOnly').checked;
-    return {kind:mealPriceDish?'dish-meal-price':pricedDish?'dish-price':servingDish?'dish-serving':'dish-detail',service:'',words:detail.name,count:1,standalone:0,reuse,exactId:detail.id,...(servingDish?{servingUnit:servingIntent.unit}:{}),...(!mealPriceDish&&!pricedDish&&!servingDish&&mention?{componentWords:mention.words}:{})};
+    const exactLocal=dishLookupExactId===detail.id||(!dishLookupExactId&&searchDishLookup(state.food,field.value,localService).length===1);
+    const reuse=lookup.open&&serviceField.value===localService&&exactLocal&&exactListedDishName(normalizeText(field.value))?.id===detail.id&&!document.querySelector('#dishRegularOptionsOnly').checked&&!document.querySelector('#dishMatchesOnly').checked;
+    return {kind:mealPriceDish?'dish-meal-price':pricedDish?'dish-price':servingDish?'dish-serving':'dish-detail',service:localService,words:detail.name,count:1,standalone:0,reuse,exactId:detail.id,...(servingDish?{servingUnit:servingIntent.unit}:{}),...(!mealPriceDish&&!pricedDish&&!servingDish&&mention?{componentWords:mention.words}:{})};
   }
   const mealRoster=exactFoodMealPriceRosterQuery(state.query);
   if(mealRoster){
@@ -12525,7 +12529,7 @@ function renderNamedDishPriceReference(){
   const servingPair=target?.kind==='dish-serving-pair'&&target.reuse?target.servingPair:null;
   if(!dish&&!pair&&!servingPair&&panel.contains(document.activeElement))document.querySelector('#dishLookupInput').focus({preventScroll:true});
   panel.hidden=!dish&&!pair&&!servingPair;
-  panel.setAttribute('aria-label',target?.kind==='dish-serving-pair'?'Recorded portion comparison':target?.kind==='dish-serving'?(target.service?'Recorded special dish portion':'Recorded regular dish portion'):'Recorded regular dish prices');
+  panel.setAttribute('aria-label',target?.kind==='dish-serving-pair'?'Recorded portion comparison':target?.kind==='dish-serving'?(target.service.startsWith('program:')?'Recorded special dish portion':'Recorded regular dish portion'):'Recorded regular dish prices');
   const markup=servingPair?dishPairServingMarkup(servingPair):pair?dishPairPriceReferenceMarkup(pair):dish?target.kind==='dish-serving'?namedDishServingMarkup(dish,target.servingUnit,target.service):target.kind==='dish-meal-price'?dishMealPriceReferenceMarkup(dish):regularDishPricesMarkup(dish,{table:true})||'<p>No recorded regular price for '+escapeHtml(dish.name)+'. Confirm current price and portion; specials and combination charges are separate.</p>':'';
   if(panel.innerHTML!==markup){if(panel.contains(document.activeElement))document.querySelector('#dishLookupInput').focus({preventScroll:true});panel.innerHTML=markup;}
 }
