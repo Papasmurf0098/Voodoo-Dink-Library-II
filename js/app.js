@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1427;
+const APP_REVISION = 1428;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -729,7 +729,7 @@ function renderShell() {
             </details>
             <button id="tablePairingResultsJump" type="button" class="text-button table-pairing-results-action" data-action="table-pairing-results-jump" aria-controls="tablePairingResultsNavigation" hidden disabled>Shared profiles</button>
             <button id="tableStrengthLimitClear" type="button" class="text-button table-pairing-results-action" data-action="clear-table-strength-limit" aria-controls="tablePairingResults" hidden disabled>Show shared at any recorded strength</button>
-            ${TABLE_STAGE_OPTIONS.map(stage=>`<button id="${tableStageActionId(stage)}" type="button" class="text-button table-pairing-results-action" data-action="change-table-strength-stage" data-stage="${stage}" aria-controls="tablePairingResults" hidden disabled>Other shared tasting stage</button>`).join('')}
+            ${TABLE_STAGE_OPTIONS.map(stage=>`<button id="${tableStageActionId(stage)}" type="button" class="text-button table-pairing-results-action" data-action="change-table-strength-stage" data-stage="${stage}" aria-describedby="tablePairingCount" aria-controls="tablePairingResults" hidden disabled>Other shared tasting stage</button>`).join('')}
             <button type="button" class="text-button" data-action="table-pairing-clear-price" aria-controls="tablePairingResults" hidden disabled>Show shared · clear price only</button>
             <button type="button" class="text-button" data-action="table-pairing-browse-all" hidden>Show shared · clear drink filters</button>
             <div id="tablePairingNonalcoholic" class="table-nonalcoholic-shortcut" hidden>
@@ -1788,7 +1788,8 @@ function handleClick(event) {
     if(target.second&&!document.querySelector('#tablePairing').hidden){
       const separate=document.querySelector('#tablePairingSeparateNonalcoholic');
       const fallback=!selectedCount&&!separate.hidden?separate.querySelector('summary'):null;
-      const result=fallback||document.querySelector(selectedCount?'#tablePairingResultsTitle':'#tablePairingSelect');result.focus({preventScroll:true});result.scrollIntoView?.({block:fallback?'center':'start',behavior:'instant'});checkpointCollectionPosition();
+      const stageChoice=!selectedCount&&!fallback&&target.tastingStage?document.querySelector('#tablePairing [data-action="change-table-strength-stage"]:not([hidden]):not([disabled])'):null;
+      const result=fallback||stageChoice||document.querySelector(selectedCount?'#tablePairingResultsTitle':'#tablePairingSelect');result.focus({preventScroll:true});result.scrollIntoView?.({block:fallback?'center':'start',behavior:'instant'});checkpointCollectionPosition();
     }else if(!focusExactStageAlternative())focusSearchResults();return;
   }
   if(action==='open-food-price-pairings'){
