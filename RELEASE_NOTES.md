@@ -2,7 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · [Provenance and exact archive index](README.md)
 
-- [PR336](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/336) · [1444](RELEASE_NOTES_HISTORY_through-1444.md): exact stage search and pairings;2946/zone,658 paths.
+- [PR337](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/337) · [1453](RELEASE_NOTES_HISTORY_through-1453.md): exact stage recovery and practice;2969/zone,664 paths. Practice return edge in candidate1461.
+- [1444](RELEASE_NOTES_HISTORY_through-1444.md).
 - [1437](RELEASE_NOTES_HISTORY_through-1437.md).
 - [1432](RELEASE_NOTES_HISTORY_through-1432.md).
 - [1426](RELEASE_NOTES_HISTORY_through-1426.md).
