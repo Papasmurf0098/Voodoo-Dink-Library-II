@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1528;
+const APP_REVISION = 1529;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -8651,7 +8651,7 @@ function syncComparePriceTastingContext(){
   const rates=price?matchingRegularDrinkPriceRates(entry,price,snapshot.section):[],rows=price?priceTastingRows(entry,price):[];
   if(!rates.length||!rows.length){section.hidden=true;section.classList.remove('compare-row');section.replaceChildren();return;}
   const context=tastingSummary(entry);
-  const markup='<h4>Candidate lookup match · '+escapeHtml(entry.name)+'</h4><p class="comparison-hint">Origin not evaluated by this candidate lookup. Separate recorded price and tasting references, not verified venue taste; confirm current price and bottle or recipe.</p><ul>'+rates.map(rate=>'<li><strong>'+escapeHtml(rate.rate)+'</strong> · '+escapeHtml((rate.section==='brunch'?'Brunch · ':'')+rate.heading)+' regular · checked '+escapeHtml(rate.checkedAt)+' · <a href="'+escapeAttribute(safeUrl(rate.sourceUrl))+'" target="_blank" rel="noopener noreferrer">Price source ↗</a></li>').join('')+'</ul><p class="service-scope">'+escapeHtml(context.label)+(context.scope?' · '+escapeHtml(context.scope):'')+'</p><ul>'+rows.map(row=>'<li><b>'+escapeHtml(row.field)+':</b> '+escapeHtml(row.line)+'</li>').join('')+'</ul>';
+  const markup='<h4 id="comparePriceTastingTitle">Candidate lookup match · '+escapeHtml(entry.name)+'</h4><p class="comparison-hint">Origin not evaluated by this candidate lookup. Separate recorded price and tasting references, not verified venue taste; confirm current price and bottle or recipe.</p><ul>'+rates.map(rate=>'<li><strong>'+escapeHtml(rate.rate)+'</strong> · '+escapeHtml((rate.section==='brunch'?'Brunch · ':'')+rate.heading)+' regular · checked '+escapeHtml(rate.checkedAt)+' · <a class="training-source-link" href="'+escapeAttribute(safeUrl(rate.sourceUrl))+'" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular menu price source checked '+escapeAttribute(rate.checkedAt)+' (opens in a new tab)">Price source ↗</a></li>').join('')+'</ul><p class="service-scope">'+escapeHtml(context.label)+(context.scope?' · '+escapeHtml(context.scope):'')+'</p><ul>'+rows.map(row=>'<li><b>'+escapeHtml(row.field)+':</b> '+escapeHtml(row.line)+'</li>').join('')+'</ul>';
   if(section.innerHTML!==markup)section.innerHTML=markup;
   section.classList.add('compare-row');section.hidden=false;
 }
@@ -9497,7 +9497,7 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen,confirmatio
     ${independentCount?`<button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-tasting" aria-controls="compareIndependentTasting">Jump to additional tasting (${independentCount} reference${independentCount===1?'':'s'}) ↓</button>`:''}
     ${trainingMarkup||ingredientMarkup?`<button type="button" class="text-button compare-pairing-jump" data-action="compare-jump-recipe" aria-controls="${trainingMarkup?'compareTraining':'compareIngredientRow'}">Jump to ${trainingMarkup?'original training builds':'recorded ingredients'} ↓</button>`:''}
     <div class="compare-columns compare-name-row"><div><strong>${escapeHtml(left.name)}</strong>${tastingEvidenceScopeMarkup(contexts.get(left.id))}</div><div><strong>${escapeHtml(right.name)}</strong>${tastingEvidenceScopeMarkup(contexts.get(right.id))}<button type="button" class="text-button compare-open-profile" data-action="compare-open-profile" data-profile-id="${escapeAttribute(right.id)}" aria-label="Open ${escapeAttribute(right.name)} profile">Open profile ↗</button></div></div>
-    <section id="comparePriceTastingContext" hidden></section>
+    <section id="comparePriceTastingContext" aria-labelledby="comparePriceTastingTitle" hidden></section>
     ${comparisonTwoTastingMarkup([left,right],directTwo)}
     ${comparisonSharedPalateMarkup([left,right],contexts)}
     ${tastingRows.map(row=>directTasting===row[0]?directPrimaryTastingMarkup([left,right],row[1],contexts,row[0]):comparisonRowMarkup(row,[left,right])).join('')}

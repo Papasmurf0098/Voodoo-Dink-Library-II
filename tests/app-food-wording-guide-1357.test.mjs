@@ -15,7 +15,7 @@ test('fixed public QA scenarios for exact food wording and price-only recovery p
  for(const [key,query] of [['food-wording-budget','Which lunch dishes under $20 list shrimp?'],['food-wording-price-recovery','Which dinner dishes under $1 list shrimp?']]){
   assert.ok(SCENARIOS[key]);const url=new URL(SCENARIOS[key],'https://example.com/library/tests/browser/layout.html');assert.equal(url.searchParams.get('q'),query);assert.deepEqual([...url.searchParams.keys()],['q']);assert.ok(html.includes('value="'+key+'"'));
  }
- assert.match(html,/layout-probe\.mjs\?v=77/);assert.match(probe,/dishWordingPriceClearAccess/);assert.match(probe,/dishWordingPriceReturnAccess/);
+ assert.match(html,/layout-probe\.mjs\?v=78/);assert.match(probe,/dishWordingPriceClearAccess/);assert.match(probe,/dishWordingPriceReturnAccess/);
  const u=await mount(new URL(SCENARIOS['food-wording-price-recovery'],'https://example.com/library/tests/browser/layout.html').search);try{
  await until(()=>!u.$('#foodProgramQueryJump').hidden);u.click('#foodProgramQueryJump');assert.match(u.$('[data-recovery="price-only"]').textContent,/5 dishes/);u.click('[data-recovery="price-only"]');assert.equal(u.$('#dishWordingPriceReturn').hidden,false);
  }finally{u.close();}
