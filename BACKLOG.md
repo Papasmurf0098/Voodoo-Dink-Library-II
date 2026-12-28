@@ -6,10 +6,10 @@ Immutable archive manifests are indexed in [README](README.md).
 |---|---|---|
 | 1 | Direct-answer layout | Preserve source focus and exact blocks; price jump/Brunch detour verified; audit keyboard recovery from external updates. |
 | 1 | Practical restaurant-service friction | Reduce service taps without stock/allergen inference; scoped price scan and compact layout verified. |
-| 1 | Alternate-market strength variance | Monkey Shoulder alternate 43% vs stored40% scoped separately; label check, not a venue claim. Add variants only with exact evidence. |
+| 1 | Alternate-market strength variance | Monkey Shoulder 43% vs stored40% separately scoped; add only exact variants. |
 | 2 | Evidence breadth | 301 supplemental references. Add only materially distinct exact samples. Unresolved private barrels/flights and variants require source/label evidence; Proverb independent dated reference withheld after Dec27 search. |
 | 3 | Food/menu coverage | 67 listed dishes, 838 reviewed suggestions, 65/67 with reviewed nonalcoholic suggestions. Braised Green Beans and Rockefeller are unresolved until preparation evidence supports useful recommendations. Do not fabricate allergens or stock. |
-| 4 | Reliability and accessibility | Preserve local saved/backup, stable IDs, exact practice checkpoints, source guards, optional food/load/cache recovery and effective 44px targets; explicit PDF pack only with size disclosure, sequential/aggregate readback, no automatic fetch; physical iPhone/VoiceOver/installed-disconnect unverified. |
+| 4 | Reliability and accessibility | Preserve local saved/backup, stable IDs, practice checkpoints, source guards, food/cache recovery, 44px targets and explicit PDF pack verification; physical device unverified. |
 | 5 | Maintainability | Keep immutable history, exact tests and deployed bytes. No feature-count churn. |
 
 [Current handoff](NEXT_SESSION.md) · [Research](RESEARCH_AUDIT.md) · [Metrics](METRICS.md) · [Release notes](RELEASE_NOTES.md).

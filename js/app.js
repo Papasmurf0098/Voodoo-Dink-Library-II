@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1257;
+const APP_REVISION = 1258;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -6026,6 +6026,13 @@ function updateTableResultsNavigation(primary='',secondary='',total=0){
   const jump=document.querySelector('#tablePairingResultsJump'),back=document.querySelector('#tablePairingResultsBack');
   const nav=document.querySelector('#tablePairingResultsNavigation');
   const available=Boolean(primary&&secondary&&total>0);
+  // External collection changes may remove the final shared result while
+  // the user is on its heading or reciprocal navigation control.
+  if(!available&&(document.activeElement===jump||nav.contains(document.activeElement))){
+    const table=document.querySelector('#tablePairing'),select=document.querySelector('#tablePairingSelect');
+    const target=table.hidden?elements.resultCount:table.open&&!select.disabled?select:table.querySelector('summary');
+    target.focus({preventScroll:true});
+  }
   nav.hidden=!available;
   for(const button of [jump,back]){
     button.hidden=!available;button.disabled=!available;
