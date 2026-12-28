@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1232;
+const APP_REVISION = 1233;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -9387,7 +9387,9 @@ function profileRegularPriceShortcutMarkup(entry){
   // turning it into a regular rate or extending an explicit budget lookup.
   const brunch=state.menuSection==='brunch'?getPublishedBrunchCocktailPrices(entry):[];
   if(brunch.length>1){
-    const label='Recorded Brunch prices: '+brunch.map(price=>escapeHtml(price.rate)+' · '+escapeHtml(price.heading)).join('; ')+' · confirm current price, unit and service ↓';
+    const label='<span class="direct-answer-copy"><span class="direct-answer-block">Recorded Brunch prices: </span>'+
+      brunch.map((price,index)=>'<span class="direct-answer-block">'+(index?'; ':'')+'<strong class="direct-answer-value">'+escapeHtml(price.rate)+'</strong> · '+escapeHtml(price.heading)+'</span>').join('')+
+      '<span class="direct-answer-block"> · confirm current price, unit and service ↓</span></span>';
     return `<button type="button" id="profilePriceShortcut" class="text-button direct-answer profile-price-lookup" data-profile-section="${target}" aria-controls="${target}">${label}</button>`;
   }
   const rate=rates.length===1?rates[0]:null,scope=rate?comparableRegularRate(rate):null;
