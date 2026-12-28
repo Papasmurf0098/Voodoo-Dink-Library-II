@@ -529,6 +529,11 @@ export function unlimitedStrengthTastingQuery(query){
   if(!query?.valid||query.any||!query.stage||!query.subject||!query.tastingGroups?.length)return '';
   return `Which ${query.subject} at any recorded ${query.unit==='proof'?'proof':'ABV'} have ${query.tastingGroups.join(' and ')} on the ${query.stage.toLowerCase()}?`;
 }
+export function changeStrengthTastingStageQuery(query,stage){
+  if(!query?.valid||!query.stage||!query.subject||!query.tastingGroups?.length||!TASTING_STAGES.includes(stage)||stage===query.stage)return '';
+  const strength=(query.any?'at ':'')+formatReferenceStrengthQuery(query);
+  return `Which ${query.subject} ${strength} have ${query.tastingGroups.join(' and ')} ${stage==='Palate'?'on':'in'} the ${stage.toLowerCase()}?`;
+}
 export function parseLibraryStrengthQuery(query){
   const ordinary=parseReferenceStrengthQuery(query);
   if(ordinary)return ordinary;
