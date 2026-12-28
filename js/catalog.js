@@ -1529,6 +1529,16 @@ export function parseRegularDrinkPriceQuery(query){
   if(!String(query||'').includes('$'))return regularPriceOverviewQuery(query);
   const direct=parseRegularDishPriceQuery(query);if(direct)return direct;
   const raw=String(query||'').trim().replace(/\?$/,'').trim();
+  // A single exact affirmative primary phrase may be combined with the
+  // existing published ordinary menu price grammar. Preserve the exact
+  // stage; do not reinterpret it as ingredients, name text or sensory rank.
+  const taste=raw.length<=160?/^(?:what|which)\s+(.+?)\s+(?:has|have|with)\s+([a-z0-9]+(?: [a-z0-9]+)*)\s+(?:on|in) the (palate|aroma|body|finish)$/i.exec(raw):null;
+  if(taste){
+    const amount=parseRegularDrinkPriceQuery('Which '+taste[1]),groups=positiveReferenceGroups(normalizeText(taste[2]));
+    if(!amount||amount.kind==='overview'||amount.ingredientWords||amount.tastingStage||groups?.sets.length!==1)return null;
+    const tastingStage=TASTING_STAGES.find(stage=>stage.toLowerCase()===taste[3].toLowerCase());
+    return {...amount,tastingStage,tastingPhrase:groups.words};
+  }
   // "List" asks about recorded wording, never a recipe or absence claim.
   const ingredient=/^(?:what|which)\s+(?:(brunch|spirit[- ]forward|frozen|after[- ]dinner)\s+)?cocktails?\s+(.+?)\s+lists?\s+(.+)$/i.exec(raw);
   const ingredientFirst=ingredient?null:/^(?:what|which)\s+(?:(brunch|spirit[- ]forward|frozen|after[- ]dinner)\s+)?cocktails?\s+lists?\s+(.+?)\s+((?:(?:under|less than|below|at most|up to|no more than|between)\s+)?\$[0-9].*)$/i.exec(raw);
@@ -1572,9 +1582,13 @@ export function getPublishedRegularDrinkPriceRates(entry,section=''){
   const rows=entry.family==='Cocktail'?[...getPublishedRegularCocktailPrices(entry).map(rate=>({...rate,heading:BEVERAGE_MENU_SECTIONS[rate.section]})),...getPublishedBrunchCocktailPrices(entry).filter(rate=>rate.heading!=='Daily Specials · Brunch Special').map(rate=>({...rate,section:'brunch'}))]:[getPublishedOtherMenuPrice(entry)].filter(Boolean);
   return rows.filter(rate=>!section||rate.section===section);
 }
+export function priceTastingRows(entry,query){
+  if(!TASTING_STAGES.includes(query?.tastingStage)||!query.tastingPhrase)return [];
+  return crossStageTastingRows(entry,{family:query.family,independent:false,stages:[{stage:query.tastingStage,words:query.tastingPhrase}]});
+}
 export function matchingRegularDrinkPriceRates(entry,query,section=''){
   if(!query||query.family&&entry.family!==query.family||query.nonalcoholic&&(entry.menu?.status!=='listed'||strengthScope(entry.strength)!=='menu-nonalcoholic')||
-     query.ingredientWords&&!query.ingredientWords.split(' ').every(word=>entry._ingredientTokens?.includes(word)))return [];
+     query.ingredientWords&&!query.ingredientWords.split(' ').every(word=>entry._ingredientTokens?.includes(word))||query.tastingStage&&!priceTastingRows(entry,query).length)return [];
   if(query.menuSection&&section&&query.menuSection!==section)return [];
   return getPublishedRegularDrinkPriceRates(entry,query.menuSection||section).filter(rate=>regularPricePartMatches(rate.rate,query,true));
 }
