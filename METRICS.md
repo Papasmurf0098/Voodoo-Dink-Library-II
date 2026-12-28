@@ -30,38 +30,26 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 [v987](METRICS_HISTORY_through-987.md).
 [v999](METRICS_HISTORY_through-999.md).
 
-1006: 278 exact paths,1860 tests/zone; details in archive.
 [v1006](METRICS_HISTORY_through-1006.md).
 
-1012: 284 paths,1875 tests/zone; cache25/25. Details archived.
-1018: 290 paths,1890 tests/zone; zero-match472→437px, full measures archived.
-1024: 296 paths/1909 tests; narrow checks/cache details archived.
 [v1024](METRICS_HISTORY_through-1024.md).
 
-1030: 302 paths/1926 tests; narrow checks/cache details archived.
 [v1030](METRICS_HISTORY_through-1030.md).
 
-1035: 308 paths/1940 tests; budget answer507→472px; checks/cache archived.
 [v1035](METRICS_HISTORY_through-1035.md).
 
 1041 exact browser/cache measurements: [through 1046 archive](METRICS_HISTORY_through-1046.md).
 [Archive 1041](METRICS_HISTORY_through-1041.md).
 
-1046: 1970 each/320 paths; exact filter comparison two actions→one, reversible. Details in1051 archive.
-1051: 1980 each/326 paths; exact natural service queries, details archived.
 [Archive 1051](METRICS_HISTORY_through-1051.md). [Manifest](audits/docs-archive-through-1051.json).
 
-1056: 1,993/zone,326 paths; ABV and guide geometry archived.
 [Archive 1056](METRICS_HISTORY_through-1056.md). [Manifest](audits/docs-archive-through-1056.json).
 [Archive 1061](METRICS_HISTORY_through-1061.md).
 
-1061: 2,001/zone,332 paths; fixed reader and modal focus archived.
 [Archive 1066](METRICS_HISTORY_through-1066.md).
 
-1066: 2,011/zone,338 paths; source marker, return and disclosure checks archived.
 [Archive 1071](METRICS_HISTORY_through-1071.md).
 
-1071: 2,020/zone,344 paths; direct tasting geometry archived.
 [Archive 1076](METRICS_HISTORY_through-1076.md).
 [Archive 1082](METRICS_HISTORY_through-1082.md).
 [Archive 1087](METRICS_HISTORY_through-1087.md).
@@ -94,4 +82,5 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 
 1183: 2,366/zone,460 paths; [Archive](METRICS_HISTORY_through-1183.md).
 1194: 2,395/zone,466 paths; [Archive](METRICS_HISTORY_through-1194.md).
-1200: 2,406/zone,472 paths. 320×568/root32: Wine3+5 gap4360px, exact heading jumps/Return center-hit 103px; jump190px. Beer $7 exact source Return0→97/97px, center-hit; cue217px. Whiskey21+123,6+12 then Four Ros1+2, exact profile Return, Clear38/70→70/70px. No measured overflow/short targets. Physical phone unverified. [Archive](METRICS_HISTORY_through-1200.md).
+1200: 2,406/zone,472 paths; [Archive](METRICS_HISTORY_through-1200.md).
+1209: 2,423/zone,478 paths. 320×568/root32 Wine gap4360→4021 Comfort→2681 Compact (-39% vs1200); jump190→146, back103 center-hit. Beer exact $7 scoped cue217→177px, Return97/97 center-hit. Compact 8 closed reasons, dated palate/cautions retained; exact Meiomi profile Return; same-entry reload one exact open reason, outer collapsed. Whiskey21+123→6+12→1+2→6+6 (keyboard Clear). No measured overflow/short targets on measured views; physical iPhone unverified. [Archive](METRICS_HISTORY_through-1209.md).

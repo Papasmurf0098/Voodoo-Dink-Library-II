@@ -854,6 +854,10 @@ body { background-color: var(--obsidian); }
 .table-separate-search:not([hidden]) { display: grid; gap: .25rem; min-width: 0; margin: .5rem 0; }
 .table-separate-search label, .table-separate-search p { font-size: .875rem; overflow-wrap: anywhere; }
 .table-separate-search input { min-height: 44px; min-width: 0; max-width: 100%; }
+/* Reclaim nested gutter space on small phones without shrinking text or targets. */
+@media (max-width: 360px) {
+  .table-pairing, .table-pairing .table-separate-nonalcoholic { padding-inline: 6px; }
+}
 #tablePairingResultsTitle { color: var(--gold); font-size: 1rem; line-height: 1.3; margin: 0; overflow-wrap: anywhere; scroll-margin-top: 24px; }
 .table-pairing-results-navigation { display: flex; align-items: center; flex-wrap: wrap; gap: .375rem; margin: .5rem 0; }
 .table-pairing-results-navigation > .pairing-return { max-width: 100%; min-width: 0; overflow-wrap: anywhere; flex-basis: 100%; }
