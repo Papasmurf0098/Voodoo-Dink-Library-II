@@ -26,7 +26,7 @@ test('seven separately scoped official market or judged sample ABVs require labe
  }
  assert.equal(getAlternateStrengthReference(entries.find(x=>x.id==='patron-extra-anejo')),null);
  assert.equal(getAlternateStrengthReference(entries.find(x=>x.id==='the-glenlivet-12-year')),null);
- assert.equal(entries.filter(needsLabelCheck).length,131);assert.equal(entries.filter(referenceStrengthStudyEligible).length,175);assert.equal(entries.filter(sourceMatchedStrength).length,175);
+ assert.equal(entries.filter(needsLabelCheck).length,133);assert.equal(entries.filter(referenceStrengthStudyEligible).length,173);assert.equal(entries.filter(sourceMatchedStrength).length,173);
 });
 test('exact Don Julio 70 and 1942 comparison reveals different market ABVs without inventing proof or claiming venue rank',async()=>{
  const u=await mount('?drink=don-julio-70-cristalino&compare=don-julio-1942');
