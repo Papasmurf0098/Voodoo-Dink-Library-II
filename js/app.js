@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1228;
+const APP_REVISION = 1229;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -5823,7 +5823,11 @@ function tableRegularPriceProspect(matches,scope){
 function renderTablePriceToggle(matches){
   const button=document.querySelector('#tableRegularPriceToggle'),scope=regularPriceScanKey();
   const scan=tableRegularPriceProspect(matches,scope),available=Boolean(scan.count),hadFocus=document.activeElement===button;
-  if(!available&&hadFocus)elements.resultCount.focus({preventScroll:true});
+  if(!available&&hadFocus){
+    const detail=document.querySelector('#tablePairingSeparateNonalcoholic'),nameField=document.querySelector('#tableSeparateSearch');
+    const local=button.dataset.scanKind==='separate'&&!detail.hidden&&detail.open&&!nameField.disabled&&!nameField.closest('[hidden],[inert],details:not([open])');
+    (local?nameField:elements.resultCount).focus({preventScroll:true});
+  }
   const anchor=document.querySelector(scan.kind==='separate'?'#tablePairingSeparateNonalcoholic':'#tableDrinkProgramPriceScope');
   if(button.nextElementSibling!==anchor)anchor.before(button);
   button.hidden=!available;button.disabled=!available;

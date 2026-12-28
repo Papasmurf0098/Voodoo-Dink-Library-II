@@ -46,7 +46,7 @@ a17d8939de3f2f86baf4f19217e3a79a14e74395
 
 ## Verified 1217 (PR306)
 Main 828a88c6ed80da786a0d3cf4195641fe7ff8a99a; tree 19b43a88805823233c05f831faf4e5086c5b0547; 2,436/zone,484 paths. [Archive](NEXT_SESSION_HISTORY_through-1217.md) · [Manifest](audits/docs-archive-through-1217.json).
-Candidate 1228 local Show opens list; Candidate 1227 common Brunch schedule once; Candidate 1226 local price source focus recovery; Candidate 1225 verified archive. Next: full CI for 1218–1225, then live v36 named-study and exact source block QA.
+Candidate 1229 local price-switch focus recovery; Candidate 1228 local Show opens list; Candidate 1227 common Brunch schedule once; Candidate 1226 local price source focus recovery; Candidate 1225 verified archive. Next: full CI for 1218–1225, then live v36 named-study and exact source block QA.
 
 ## Verified 1209 (PR305)
 Main 46eff467f1fc3650984835fa4de126069906ad14; 2,423/zone,478 paths. [Archive](NEXT_SESSION_HISTORY_through-1209.md) · [Manifest](audits/docs-archive-through-1209.json).
