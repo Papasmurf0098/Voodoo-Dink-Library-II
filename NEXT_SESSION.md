@@ -166,7 +166,7 @@ Candidate 916;Candidate 915;Candidate 914;Candidate 913;Candidate 912;Candidate 
 - 359 distinct/360 stored,265 spirits; 67 listed/70 dishes,838 pairings;65 with NA suggestions;301 supplements.
 - Preserve IDs, dates, originals, duplicate sync, local data, provenance, offline Pages; no bottle/rate/allergen/flight inference.
 - Legacy 813: b6d3ec124cc991adae1304fdae677902e1fe982b; 296 independent samples.
-- Candidate 1487; Candidate 1488; Candidate 1489; Candidate 1490; Candidate 1491; Candidate 1492; Candidate 1493 scoped prices; Candidate 1494 archive; Candidate 1495;Candidate 1496;Candidate 1497;Candidate 1498;Candidate 1499;Candidate 1500;Candidate 1501 archive; Candidate 1502; Candidate 1503;Candidate 1504.
+- Candidate 1487; Candidate 1488; Candidate 1489; Candidate 1490; Candidate 1491; Candidate 1492; Candidate 1493 scoped prices; Candidate 1494 archive; Candidate 1495;Candidate 1496;Candidate 1497;Candidate 1498;Candidate 1499;Candidate 1500;Candidate 1501 archive; Candidate 1502; Candidate 1503;Candidate 1504;Candidate 1505.
 
 History: [499](NEXT_SESSION_HISTORY_through-499.md); [635](NEXT_SESSION_HISTORY_through-635.md); [710](NEXT_SESSION_HISTORY_through-710.md); [813](NEXT_SESSION_HISTORY_through-813.md); [899](NEXT_SESSION_HISTORY_through-899.md).
 Archived Candidate 1088;Candidate 1089;Candidate 1090;Candidate 1091;Candidate 1092 [1092].

@@ -7,9 +7,9 @@
 |---|---|
 | Catalog | 359 distinct/360 stored; all265 spirits reviewed. |
 | Food | 67 listed / 70 stored; 838 editorial pairing suggestions; 65/67 with reviewed nonalcoholic suggestions. |
-| Original training | 25 sheets, 237 exact lines. |
+| Training | 25 sheets,237 exact lines. |
 | Supplemental samples | 301; exact archive. |
-| Physical device | iPhone/VoiceOver/offline unverified. |
+| Device | iPhone/VoiceOver/offline unverified. |
 | Live1494 baseline | Chrome320×568/200%,root32: price grid2444px,cols203, cards1019/1416,scope843; doc305/320,0 short targets. Guide chips menu5420/pairing5195px below headings. Remeasure1496/1499/1500. |
 
 [1018](METRICS_HISTORY_through-1018.md) [992](METRICS_HISTORY_through-992.md) [976](METRICS_HISTORY_through-976.md)
