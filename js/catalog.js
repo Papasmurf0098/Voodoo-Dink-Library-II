@@ -1274,11 +1274,11 @@ export function parseRegularDrinkPriceQuery(query){
     const amount=parseRegularDishPriceQuery(ingredient?ingredient[1]:ingredientFirst[2]),terms=positiveReferenceGroups(normalizeText(ingredient?ingredient[2]:ingredientFirst[1]));
     return amount&&terms?{...amount,family:'Cocktail',ingredientWords:terms.words}:null;
   }
-  const match=/^(?:(?:show(?: me)?|what|which)\s+)?(?:the\s+)?(non[- ]?alcoholic\s+)?(?:drinks?|beverages?)(?:\s+(?:is|are))?\s+(.+)$/i.exec(raw);
+  const match=/^(?:(?:show(?: me)?|what|which)\s+)?(?:the\s+)?(non[- ]?alcoholic\s+)?(?:drinks?|beverages?)(?:\s+(?:(?:is|are)\s+priced(?:\s+at(?=\s+\$))?|costs?|is|are))?\s+(.+)$/i.exec(raw);
   if(match){const price=parseRegularDishPriceQuery(match[2]);return price&&match[1]?{...price,nonalcoholic:true}:price;}
   // An entire known family name, followed by an exact currency expression.
   // Extra adjectives, ingredients, preparation and dish names are not parsed.
-  const familyMatch=/^(?:(?:show(?: me)?|what|which)\s+)?(?:the\s+)?(.+?)(?:\s+(?:is|are))?\s+((?:(?:under|less than|below|at most|up to|no more than|between)\s+)?\$[0-9].*)$/i.exec(raw);
+  const familyMatch=/^(?:(?:show(?: me)?|what|which)\s+)?(?:the\s+)?(.+?)(?:\s+(?:(?:is|are)\s+priced(?:\s+at(?=\s+\$))?|costs?|is|are))?\s+((?:(?:under|less than|below|at most|up to|no more than|between)\s+)?\$[0-9].*)$/i.exec(raw);
   const familyKey=familyMatch?normalizeText(familyMatch[1]):'';
   const family=Object.hasOwn(DRINK_QUESTION_FAMILIES,familyKey)?DRINK_QUESTION_FAMILIES[familyKey]:null;
   const price=family?parseRegularDishPriceQuery(familyMatch[2]):null;
