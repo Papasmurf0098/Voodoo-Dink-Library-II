@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1220;
+const APP_REVISION = 1221;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -84,7 +84,7 @@ function searchQuestionExamplesMarkup(questions){
 function searchQuestionGroupContent(group,index){
   if(index!==2)return searchQuestionExamplesMarkup(group.questions);
   return '<nav class="search-question-topic-nav search-question-subtopic-nav" aria-label="Jump to drink question type">'+DRINK_QUESTION_SUBTOPICS.map(([label],i)=>`<button type="button" class="text-button" data-action="search-question-subtopic" data-subtopic="${i}" aria-controls="searchQuestionSubtopic${i}Title">${escapeHtml(label)}</button>`).join('')+'</nav>'+
-    DRINK_QUESTION_SUBTOPICS.map(([label,questions],i)=>`<section class="search-question-subtopic" aria-labelledby="searchQuestionSubtopic${i}Title"><h4 id="searchQuestionSubtopic${i}Title" tabindex="-1">${escapeHtml(label)}</h4>${label==='Two-drink study'?'<p>Choose a supported tasting stage, original field, reviewed dish, one shared regular price placement, or explicitly sourced ABV / proof. Start the two-card round only when ready; answers stay hidden until Reveal.</p>':label==='Short names & dishes'?'<p>Choose each exact name before the answer. Some pairings choose the dish first, then the drink. Choose two dishes to see shared reviewed pairings. No shared reviewed match? When available, open separate options to keep the family or budget. In large lists, find a drink by name. When shown, Jump to and Back to move between dish groups. In Compact cards, open Why this dish? for the reason; palate, price matches and cautions stay visible. Show regular or brunch prices, when offered, also works on separate options; it does not set a budget. Recorded regular price matches are dated; confirm current price and unit. Use Choose another name or the stage return to change a name. Drink prices and food prices stay separate. Reference differences compare recorded amounts or points, not serving size. Pairings are editorial; wording is not allergen verification.</p>':''}${searchQuestionExamplesMarkup(questions)}</section>`).join('');
+    DRINK_QUESTION_SUBTOPICS.map(([label,questions],i)=>`<section class="search-question-subtopic" aria-labelledby="searchQuestionSubtopic${i}Title"><h4 id="searchQuestionSubtopic${i}Title" tabindex="-1">${escapeHtml(label)}</h4>${label==='Two-drink study'?'<p>Choose a supported tasting stage, original field, reviewed dish, one shared regular price placement, or explicitly sourced ABV / proof. The Study action sits next to the references. Start the two-card round only when ready; answers stay hidden until Reveal.</p>':label==='Short names & dishes'?'<p>Choose each exact name before the answer. Some pairings choose the dish first, then the drink. Choose two dishes to see shared reviewed pairings. No shared reviewed match? When available, open separate options to keep the family or budget. In large lists, find a drink by name. When shown, Jump to and Back to move between dish groups. In Compact cards, open Why this dish? for the reason; palate, price matches and cautions stay visible. Show regular or brunch prices, when offered, also works on separate options; it does not set a budget. Recorded regular price matches are dated; confirm current price and unit. Use Choose another name or the stage return to change a name. Drink prices and food prices stay separate. Reference differences compare recorded amounts or points, not serving size. Pairings are editorial; wording is not allergen verification.</p>':''}${searchQuestionExamplesMarkup(questions)}</section>`).join('');
 }
 const app = document.querySelector('#app');
 const PAGE_STEP = 42;
@@ -3380,7 +3380,8 @@ function placeNamedStudyAction(pools){
     }
   }
   if(eligible){
-    if(!eligible.hasAttribute('data-named-study-adjacent'))eligible.dataset.namedStudyAdjacent='';
+    const order=pair.practice?'practice-first':'references-first';
+    if(eligible.dataset.namedStudyAdjacent!==order)eligible.dataset.namedStudyAdjacent=order;
     const label=eligible.textContent+' · '+pair.entry.name+' and '+pair.second.name;
     if(eligible.getAttribute('aria-label')!==label)eligible.setAttribute('aria-label',label);
     if(pair.practice&&answer.previousElementSibling!==eligible)answer.before(eligible);
