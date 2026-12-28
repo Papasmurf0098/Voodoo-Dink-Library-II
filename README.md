@@ -4,14 +4,14 @@
 
 ## Current release
 
-Verified revision 1282: [PR315](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/315), 2,555 tests/zone, 532 exact paths. Recorded ingredient/price and table return tested in 320px/200% Chrome; physical device unverified.
+Verified revision 1288: [PR316](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/316), 2,565 tests/zone, 538 exact paths. Chrome 320px/200%: compact price notice and ingredient table round trip; physical device unverified.
 
 ## Quick guide
 
-- **Search:** names, prices, flavor, proof, quoted words, primary/independent taste and training. Small results preview names; zero matches offer counts and Back. Short names: choose exact drinks/dishes; two names require two choices. Choose another name returns with filters. Clear/restore conflicts explicitly. Availability is dated menu evidence, not stock; no allergen clearance.
+- **Search:** names, prices, flavor, proof, quoted words, primary/independent taste and training. Preview names; zero matches show counts/Back. Choose exact drink/dish identities; two names need two choices. Change name retains filters. Clear/restore conflicts. Availability is dated menu evidence, not stock; no allergen clearance.
 - **Refine:** family/category, dish, flavor, strength evidence, menu status/section, corpus. Dated program/weekday shortcuts answer recorded cost. Regular prices retain units, exclude promotions; family/NA budget queries and “list” with a budget match exact recorded ingredient wording, not recipe or allergen verification. Remove price without dropping scope; compare shared placements without ranking.
 - **Profiles:** documented palate/expectation, pairings, strength/caveats; full stages/sources. Direct original fields, prices and exact reciprocal ingredient jumps; fixed toolbar and disclosure/field focus survive reload. Saved label-check: blank checklist, not stock/proof.
-- **Food:** recorded components, service, regular rates/portions and dated specials. Named components highlight exact wording and source; no absence/allergen inference. Kids/sides/ordering/allergen guides: sources only. Choose one/two exact dishes. Non-alcoholic questions use menu designation, not verified alcohol content. No shared match? When available, separate menu-listed options keep family/budget; local name search for large lists; jump between dish groups when shown. Compact cards: reasons on demand, prices/palate/cautions visible. Optional separate price scan is not a budget; local Show prices opens the list. First recorded price and Back to price controls jump within it; beyond preview, Show first recorded price reveals only enough choices. Budget: recorded regular placements; clear/restore explicitly.
+- **Food:** recorded components, service, regular rates/portions and dated specials. Named components highlight exact wording and source; no absence/allergen inference. Kids/sides/ordering/allergen guides: sources only. Choose one/two exact dishes. Non-alcoholic questions use menu designation, not verified alcohol content. No shared match? Separate menu-listed options retain family/budget; search large lists, jump between dish groups. Compact cards reveal reasons; prices/palate/cautions stay visible. Separate price scan is not a budget. Show prices opens list; First recorded price/Back jumps; reveal only enough beyond preview. Budget: recorded regular placements; clear/restore explicitly.
 - **Compare:** exact identity, tasting stages, independent samples, scoped strength, recipes, ingredients, regular prices and dish pairing. Numeric/price comparisons retain source and unit, never infer actual venue strength, stock or portion. Exact original fields and pairing scopes remain separate.
 - **Study:** source-specific ten-card or exact named two-drink practice. Study action beside exact references. Answers hidden until reveal; inspect and reload resumes the card. Pause/resume without streaks or timers.
 - **Original training:** exact build lines/PDFs with measures, garnish, ice/method; historical/current recipes separate.
@@ -19,9 +19,9 @@ Verified revision 1282: [PR315](https://github.com/Papasmurf0098/Voodoo-Dink-Lib
 
 ## Data, privacy and offline use
 
-No accounts/keys/packages/telemetry/fees. Saved on-device; Restore merges unavailable IDs; shared links public. Blocked/unreadable storage never erased. Preserve `nightcap:v2:*` and backups.
+No accounts/keys/packages/telemetry/fees. Saved locally; Restore merges unavailable IDs; shared links public. Never erase blocked/unreadable storage. Preserve `nightcap:v2:*`/backups.
 
-Pinned bytes verified; menu loads later. Check/repair offline files; manual 25-PDF pack (14 MB maximum, stop/retry/readback) or individual saves. Close tabs and reopen on update/mismatch. Bump APP_REVISION then regenerate hashes. Storage evictable; physical phone/touch/VoiceOver/disconnection unverified.
+Pinned bytes verified; menu loads later. Offline check/repair, manual 25-PDF pack (14 MB max, stop/retry/readback), individual saves. Close/reopen tabs on update/mismatch. Bump APP_REVISION; regenerate hashes. Storage evictable; physical phone/touch/VoiceOver/disconnection unverified.
 
 ## Development
 
@@ -41,11 +41,11 @@ git diff --check
 cmp data/drinks.json drinks.json
 ```
 
-No build. CI Node22/NY and Node24/UTC, both zones; verify exact tested tree, merge after CI, confirm Pages and live bytes. [Responsive QA fixture](tests/browser/layout.html): CSS widths320/390/768, heights568/720/844, target and modal checks. Not physical-device behavior.
+No build. CI Node22/NY, Node24/UTC; merge exact tested tree after CI, verify Pages bytes. [Responsive QA fixture](tests/browser/layout.html): CSS320/390/768×568/720/844, targets/modals; not physical device.
 
-Core files: `data/drinks.json` / identical `drinks.json` (catalog/provenance); `data/food.json`, `audits/` (menu/ledgers); `js/` (search, routes, storage); `assets/build-sheets/` (original evidence); `styles.css`, `sw.js`, `tests/` (UI, offline, checks). See [architecture](architecture.md).
+Core: `data/drinks.json` = `drinks.json`; `data/food.json`, `audits/` menu/ledgers; `js/` search/routes/storage; `assets/build-sheets/` originals; `styles.css`, `sw.js`, `tests/`. [architecture](architecture.md).
 
-**Do not regenerate the active catalog from the legacy DOCX parser.** The input documents and prior values are preserved as provenance; the reviewed catalog is authoritative. Maintain stable IDs/links and exact synchronized catalog copies. Never fabricate tasting details or use a producer reference as venue-bottle verification.
+**Do not regenerate the active catalog from the legacy DOCX parser.** Inputs/prior values are provenance; reviewed catalog is authoritative. Keep stable IDs/links and identical catalog copies. No invented flavor or producer-as-venue-bottle verification.
 
 ## Development records
 
@@ -126,3 +126,4 @@ Future archives: run `python scripts/archive-verified-docs.py SOURCE_REV TARGET_
 - 1267: [G](README_HISTORY_through-1267.md) [H](NEXT_SESSION_HISTORY_through-1267.md) [B](BACKLOG_HISTORY_through-1267.md) [M](METRICS_HISTORY_through-1267.md) [N](RELEASE_NOTES_HISTORY_through-1267.md). [Manifest](audits/docs-archive-through-1267.json).
 - 1273: [G](README_HISTORY_through-1273.md) [H](NEXT_SESSION_HISTORY_through-1273.md) [B](BACKLOG_HISTORY_through-1273.md) [M](METRICS_HISTORY_through-1273.md) [N](RELEASE_NOTES_HISTORY_through-1273.md). [Manifest](audits/docs-archive-through-1273.json).
 - 1282: [G](README_HISTORY_through-1282.md) [H](NEXT_SESSION_HISTORY_through-1282.md) [B](BACKLOG_HISTORY_through-1282.md) [M](METRICS_HISTORY_through-1282.md) [N](RELEASE_NOTES_HISTORY_through-1282.md). [Manifest](audits/docs-archive-through-1282.json).
+- 1288: [G](README_HISTORY_through-1288.md) [H](NEXT_SESSION_HISTORY_through-1288.md) [B](BACKLOG_HISTORY_through-1288.md) [M](METRICS_HISTORY_through-1288.md) [N](RELEASE_NOTES_HISTORY_through-1288.md). [Manifest](audits/docs-archive-through-1288.json).
