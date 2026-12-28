@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1243;
+const APP_REVISION = 1244;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -1825,8 +1825,19 @@ function handleClick(event) {
     const returning=action==='table-separate-price-return',detail=document.querySelector('#tablePairingSeparateNonalcoholic'),button=document.querySelector(returning?'#tableSeparateFirstPriceReturn':'#tableSeparateFirstPriceJump'),scope=regularPriceScanKey();
     if(searchTimer||searchComposing||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||!tablePairing?.open||
        detail.hidden||!detail.open||actionTarget!==button||button.hidden||button.disabled||button.closest('[hidden],[inert]'))return;
-    const prospect=separateTableProspect(tablePairing.primary,tablePairing.second),choice=firstSeparatePricedChoice(prospect,scope);
+    let prospect=separateTableProspect(tablePairing.primary,tablePairing.second),choice=firstSeparatePricedChoice(prospect,scope);
     if(!choice||button.dataset.scopeKey!==prospect.previewKey||button.dataset.priceDrink!==choice.entry.id||button.dataset.priceDish!==choice.dish.id)return;
+    if(!choice.visible){
+      if(returning)return;
+      // Explicitly reveal only enough of the exact filtered group to reach
+      // the first compatible rate. Never expose another group's choices.
+      const expected=choice,counts=prospect.shown.map(rows=>Math.max(SEPARATE_TABLE_PREVIEW,rows.length));
+      counts[choice.index]=Math.max(counts[choice.index],choice.position+1);
+      tablePairing.separatePreview={key:prospect.previewKey,counts};
+      renderSeparateTableOptions(...prospect.dishes,false);syncUrl();
+      prospect=separateTableProspect(tablePairing.primary,tablePairing.second);choice=firstSeparatePricedChoice(prospect,scope);
+      if(!choice?.visible||choice.entry.id!==expected.entry.id||choice.dish.id!==expected.dish.id)return;
+    }
     const target=[...detail.querySelectorAll('.table-separate-open')].find(node=>node.dataset.drinkId===choice.entry.id&&node.dataset.separateDish===choice.dish.id);
     const rate=document.getElementById(choice.rateId);
     if(!target||!rate||!rate.querySelector('.table-separate-scan-price')||target.nextElementSibling!==rate)return;
@@ -5622,9 +5633,11 @@ function separateTablePalateMarkup(entry){
 // unpriced or hidden result, and never creates another price citation.
 function firstSeparatePricedChoice(prospect,scope){
   if(!prospect||prospect.selection.budget||!scope||regularPriceScanScope!==scope||studyRound)return null;
-  for(let index=0;index<prospect.shown.length;index++){
-    const row=prospect.shown[index].find(({entry})=>scopedRegularPrice(entry,scope));
-    if(row)return {entry:row.entry,dish:prospect.dishes[index],rateId:'tableSeparateRate'+index+'-'+row.entry.id};
+  for(const [groups,visible] of [[prospect.shown,true],[prospect.filtered,false]]){
+    for(let index=0;index<groups.length;index++){
+      const position=groups[index].findIndex(({entry})=>scopedRegularPrice(entry,scope));
+      if(position>=0){const entry=groups[index][position].entry;return {entry,dish:prospect.dishes[index],index,position,visible,rate:scopedRegularPrice(entry,scope),rateId:'tableSeparateRate'+index+'-'+entry.id};}
+    }
   }
   return null;
 }
@@ -5637,7 +5650,9 @@ function refreshSeparateFirstPriceJump(prospect,scope){
   }
   button.hidden=!choice;button.disabled=!choice;button.dataset.scopeKey=choice?prospect.previewKey:'';
   button.dataset.priceDrink=choice?.entry.id||'';button.dataset.priceDish=choice?.dish.id||'';
-  if(choice){button.setAttribute('aria-controls',choice.rateId);button.setAttribute('aria-label','First recorded price · '+choice.entry.name+' for '+choice.dish.name);}
+  const label=choice&&!choice.visible?'Show first recorded price ↓':'First recorded price ↓';
+  if(button.textContent!==label)button.textContent=label;
+  if(choice){button.setAttribute('aria-controls',choice.visible?choice.rateId:'tableSeparateOptions');button.setAttribute('aria-label',label+' · '+choice.entry.name+' for '+choice.dish.name);}
   else{button.removeAttribute('aria-controls');button.removeAttribute('aria-label');}
 }
 function renderSeparateTableOptions(primary,second,hasShared){
@@ -5680,7 +5695,8 @@ function renderSeparateTableOptions(primary,second,hasShared){
   if(scope.textContent!==text)scope.textContent=text;
   const scanScope=regularPriceScanKey(),scanActive=!selection.budget&&scanScope&&regularPriceScanScope===scanScope&&!studyRound;
   const scanRates=scanActive?shown.flatMap(rows=>rows.map(({entry})=>scopedRegularPrice(entry,scanScope)).filter(Boolean)):[];
-  renderProgramPriceScope('tableSeparateRegularPriceScope',regularPriceScopeReference(scanRates,scanScope),false);
+  const firstPriced=firstSeparatePricedChoice(prospect,scanScope);
+  renderProgramPriceScope('tableSeparateRegularPriceScope',regularPriceScopeReference(scanRates.length?scanRates:firstPriced?[firstPriced.rate]:[],scanScope),false);
   const priceMarkup=(entry,index)=>{
     const id='tableSeparateRate'+index+'-'+entry.id;
     const wrap=(rows,description='')=>rows?{markup:'<div id="'+escapeAttribute(id)+'">'+rows+'</div>',describedBy:id+(description?' '+description:'')}:{markup:'',describedBy:''};
@@ -5695,7 +5711,6 @@ function renderSeparateTableOptions(primary,second,hasShared){
     }
     return wrap((rate.brunchPrices||[rate]).map(row=>'<small class="table-separate-price table-separate-scan-price">'+escapeHtml(row.rate+' · '+(row.heading||BEVERAGE_MENU_SECTIONS[row.section]||scanScope.slice(7))+(rate.brunchPrices?'':' regular'))+'</small>').join(''),'tableSeparateRegularPriceScope');
   };
-  const firstPriced=firstSeparatePricedChoice(prospect,scanScope);
   const priceReturnMarkup=(entry,dish)=>firstPriced?.entry.id===entry.id&&firstPriced.dish.id===dish.id
     ?'<button type="button" id="tableSeparateFirstPriceReturn" class="text-button table-separate-navigation" data-action="table-separate-price-return" data-scope-key="'+escapeAttribute(previewKey)+'" data-price-drink="'+escapeAttribute(entry.id)+'" data-price-dish="'+escapeAttribute(dish.id)+'" aria-controls="tableSeparateFirstPriceJump">Back to price controls ↑</button>':'';
   const moreMarkup=(dish,index)=>{

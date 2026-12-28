@@ -46,7 +46,7 @@ a17d8939de3f2f86baf4f19217e3a79a14e74395
 
 ## Verified 1232 (PR308)
 Main 03b9078c92a3fd053c01fed6bcedd451911a684f; tree e1081e7bdd5e1bee152c25b8553f64197ffc59b5; 2,461/zone,496 paths. [Archive](NEXT_SESSION_HISTORY_through-1232.md) · [Manifest](audits/docs-archive-through-1232.json).
-Candidate 1243 v39 first-price geometry and guide; Candidate 1242 reciprocal price control return; Candidate 1241 first recorded price jump; Candidate 1240 archive. Next: full CI 1233–1240; live v38 named special/detour/shortcut, same-entry recovery.
+Candidate 1244 exact priced option beyond preview; Candidate 1243 v39 first-price geometry and guide; Candidate 1242 reciprocal price control return; Candidate 1241 first recorded price jump; Candidate 1240 archive. Next: full CI 1233–1240; live v38 named special/detour/shortcut, same-entry recovery.
 
 ## Verified 1225 (PR307)
 Main 8bba8b9a80e5ea8d249cc74b70d9540fd535314e; tree a94dec91d9381e4f7377d72a6e9fad506447bddc; 2,449/zone,490 paths. [Archive](NEXT_SESSION_HISTORY_through-1225.md)
