@@ -12,10 +12,12 @@ test('each library render computes exactly one filtered order and reuses static 
     assert.equal(bench.studyPartitions,0);
     assert.equal($('#resultCount').textContent,'359 profiles');
     const card = $('.catalog-card');
-    bench.filterCalls=0;bench.studyPartitions=0;
+    bench.filterCalls=0;bench.studyPartitions=0;bench.labelLookups=0;
     stableUpdates();
     assert.equal(bench.filterCalls,10);
     assert.equal(bench.studyPartitions,0);
     assert.equal($('.catalog-card'),card);
+    // Every stable render updates the full roster once, plus only the two-dish label.
+    assert.ok(bench.labelLookups<=145, 'redundant study-label lookups: '+bench.labelLookups);
   }finally{close();}
 });

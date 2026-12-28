@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1488;
+const APP_REVISION = 1489;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -6432,7 +6432,9 @@ function refreshTableStudyControl(results,show=true){
     const target=panel.hidden?elements.resultCount:panel.open&&!select.disabled?select:panel.querySelector('summary');
     target.focus({preventScroll:true});
   }
-  refreshStudyLabels();
+  // This control changes only the two-dish selection. The full library
+  // render refreshes the other study labels from their own current pools.
+  refreshStudyLabels('table-pairing');
 }
 // These are only shortcuts to existing visible shared results, not a
 // separate set or a new selection. Remove old count/identity before recovery.
