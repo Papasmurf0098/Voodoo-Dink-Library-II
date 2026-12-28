@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1346;
+const APP_REVISION = 1347;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -9386,11 +9386,16 @@ function recipeContrastMarkup(contrast) {
 // Only the profile directly entered from a currently valid shared result
 // gets the second dish. A public route and nested/ordinary opens do not.
 function tableProfileSecondary(entry){
-  if(!entry||state.foodUnavailable||returnId!==entry.id||returnOrigin?.kind!=='table-pairing'||
-     returnOrigin.dish!==state.dish||returnOrigin.dish!==tablePairing?.primary||
-     returnOrigin.second!==tablePairing?.second||!tablePairing.open||history.state?.voodoo?.depth!==1||
+  const origin=returnOrigin;
+  if(!entry||state.foodUnavailable||returnId!==entry.id||history.state?.voodoo?.depth!==1||
+     tablePairing?.primary!==state.dish||!tablePairing?.open||
      !hasExactTablePairing(entry,state.dish,tablePairing.second))return null;
-  if(returnOrigin.picker===true&&(tablePairing.drink!==entry.id||
+  const directTable=origin?.kind==='table-pairing'&&origin.dish===state.dish&&origin.second===tablePairing.second;
+  // A price member is a valid shared entry only while its exact local
+  // two-dish identity and its selected published placement still validate.
+  const sharedPrice=origin?.kind==='regular-price-member'&&Boolean(origin.overviewTable)&&Boolean(selectedPriceMemberRate(entry));
+  if(!directTable&&!sharedPrice)return null;
+  if(directTable&&origin.picker===true&&(tablePairing.drink!==entry.id||
      !getFiltered().some(candidate=>candidate.id===entry.id&&hasExactTablePairing(candidate,state.dish,tablePairing.second))))return null;
   const primary=state.food.find(d=>d.id===state.dish&&d.status==='listed');
   const dish=state.food.find(d=>d.id===tablePairing.second&&d.status==='listed');
