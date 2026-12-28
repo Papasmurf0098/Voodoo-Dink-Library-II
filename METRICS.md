@@ -68,13 +68,14 @@ History: [499](METRICS_HISTORY_through-499.md) · [635](METRICS_HISTORY_through-
 
 1256–57 synthetic: mutations8→0, scans2→1.
 [1254](METRICS_HISTORY_through-1254.md).
-1260:2510/zone,520 paths; Chrome Wine/oyster question→3→focused return. [1260](METRICS_HISTORY_through-1260.md).
-1267:2524/zone,520 paths; 320×568/root32 shared2/separate3+1, $6.50, no overflow/short targets. [1267](METRICS_HISTORY_through-1267.md).
-1273:2537/zone,526 paths; 320×568/root32 NA9 Beer13 NA0→11; no overflow/short targets. [1273](METRICS_HISTORY_through-1273.md).
+1260:2510/zone,520 paths. [1260](METRICS_HISTORY_through-1260.md).
+1267:2524/zone,520 paths. [1267](METRICS_HISTORY_through-1267.md).
+1273:2537/zone,526 paths. [1273](METRICS_HISTORY_through-1273.md).
 
-1285/1288 Chrome320×568/root32: NA notice911→546px (40%), first card921→552px, open810px. Nine profiles; source/risk visible; no overflow/short targets measured; ingredient table return verified; physical iPhone untested.
-1288 synthetic reader: 43→1 parse, one cached key; latency unmeasured.
-1282:2555/zone,532 paths; 320×568/root32 orgeat/$12.99 0→2, NA2 return; no overflow/short targets. [1282](METRICS_HISTORY_through-1282.md).
+1285/1288 simulated NA notice911→546px (40%).
+1288:43→1 parse; latency unmeasured.
+1282:2555/zone,532 paths. [1282](METRICS_HISTORY_through-1282.md).
 1288: 2565/zone,538 paths. [1288](METRICS_HISTORY_through-1288.md).
 1294:2577/zone,544 paths; Chrome320×568/root32 orgeat0→2→0 exact focus, return97px/scope161px fully visible/center hit, no overflow/short targets measured. Beer0→13→study→0 focused. [1294](METRICS_HISTORY_through-1294.md).
-1303:2597/zone,550 paths; Chrome320×568/root32 Brunch under$20 six regular profiles (two $18/person), notice433px/card445px; 0→2 shared Bellini/Mimosa→0 exact focus, section preserved. No measured overflow/short targets. Restore was above viewport after clear (−1615px); Candidate1309 moves it beside results, unmeasured live. [1303](METRICS_HISTORY_through-1303.md).
+1303:2597/zone,550 paths; restore above viewport after clear (−1615px), Candidate1309 addresses. [1303](METRICS_HISTORY_through-1303.md).
+1308:2610/zone,556 paths; Chrome320×568/root32 compound question 0→2→0, exact query and focus restored; no overflow/effective short targets. [1308](METRICS_HISTORY_through-1308.md).
