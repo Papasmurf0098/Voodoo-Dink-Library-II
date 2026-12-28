@@ -70,9 +70,9 @@ History: [499](METRICS_HISTORY_through-499.md) · [635](METRICS_HISTORY_through-
 1254: 2,498/zone,514 paths. Four focus/identity fixes, synthetic regression cases. [1254](METRICS_HISTORY_through-1254.md).
 1260: 2,510/zone,520 paths; Chrome generic question→3 Wine/oyster matches→exact focused return. [1260](METRICS_HISTORY_through-1260.md).
 1267: 2,524/zone,520 paths; 320×568/root32, shared2/separate3+1, $6.50, no overflow/short targets. [1267](METRICS_HISTORY_through-1267.md).
-1273: 2,537/zone,526 paths; 320×568/root32 NA9, Beer13, NA0→11, no overflow/short targets. [1273](METRICS_HISTORY_through-1273.md).
+1273:2537/zone,526 paths; 320×568/root32 NA9 Beer13 NA0→11; no overflow/short targets. [1273](METRICS_HISTORY_through-1273.md).
 
-1285/1288: 320×568/root32 Chrome NA notice 911→546px (40%); first-card offset 921→552px; expanded 810px. Nine profiles; source/risk visible; no measured overflow/short targets; table exact ingredient round trip verified; physical iPhone untested.
-1288 synthetic exact-reader calls: 43→1 parse, one cached key; no latency measurement.
+1285/1288 Chrome320×568/root32: NA notice911→546px (40%), first card921→552px, open810px. Nine profiles; source/risk visible; no overflow/short targets measured; ingredient table return verified; physical iPhone untested.
+1288 synthetic reader: 43→1 parse, one cached key; latency unmeasured.
 1282: 2555/zone,532 exact paths; 320×568/root32 orgeat/$12.99 0→2; table NA2 exact return; no overflow/short targets. [1282](METRICS_HISTORY_through-1282.md).
 1288: 2565/zone,538 paths. [1288](METRICS_HISTORY_through-1288.md).

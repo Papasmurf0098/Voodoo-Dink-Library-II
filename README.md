@@ -41,7 +41,7 @@ git diff --check
 cmp data/drinks.json drinks.json
 ```
 
-No build. CI Node22/NY, Node24/UTC; merge exact tested tree after CI, verify Pages bytes. [Responsive QA fixture](tests/browser/layout.html): CSS320/390/768×568/720/844, targets/modals; not physical device.
+No build. CI Node22/NY, Node24/UTC; merge exact tested tree, verify Pages bytes. [Responsive QA fixture](tests/browser/layout.html): CSS320/390/768×568/720/844, targets/modals; no physical-device test.
 
 Core: `data/drinks.json` = `drinks.json`; `data/food.json`, `audits/` menu/ledgers; `js/` search/routes/storage; `assets/build-sheets/` originals; `styles.css`, `sw.js`, `tests/`. [architecture](architecture.md).
 
