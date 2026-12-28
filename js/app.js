@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1446;
+const APP_REVISION = 1447;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -1381,7 +1381,7 @@ function bindEvents() {
       scheduleCollectionReturnFocus(collectionPriceBack.originRoute,()=>{const button=elements.catalogDeck.querySelector('[data-action="clear-price-query-only"]');const target=button&&!button.hidden&&!button.disabled?button:elements.resultCount;target.focus({preventScroll:true});target.scrollIntoView?.({block:'start',behavior:'instant'});});
     }
     if(strengthTastingBack?.originRoute===location.pathname+location.search&&!state.selectedId){
-      scheduleCollectionReturnFocus(strengthTastingBack.originRoute,()=>{const button=strengthTastingBack.kind==='table-strength'?document.querySelector('#tableStrengthLimitClear'):['table-stage','table-word-stage'].includes(strengthTastingBack.kind)?document.getElementById(tableStageActionId(strengthTastingBack.stage)):strengthTastingBack.kind==='cross-single'?[...elements.catalogDeck.querySelectorAll('[data-action="choose-cross-stage-phrase"]')].find(b=>b.dataset.stage===strengthTastingBack.stage):strengthTastingBack.kind==='word-stage'?[...elements.catalogDeck.querySelectorAll('[data-action="change-word-tasting-stage"]')].find(b=>b.dataset.stage===strengthTastingBack.stage):strengthTastingBack.kind==='stage'?[...elements.catalogDeck.querySelectorAll('[data-action="change-strength-tasting-stage"]')].find(b=>b.dataset.stage===strengthTastingBack.stage):elements.catalogDeck.querySelector(strengthTastingBack.kind==='dish-strength'?'[data-action="clear-dish-strength-limit"]':'[data-action="clear-strength-tasting-limit"]');const target=button&&!button.hidden&&!button.disabled?button:elements.resultCount;target.focus({preventScroll:true});target.scrollIntoView?.({block:'start',behavior:'instant'});});
+      scheduleCollectionReturnFocus(strengthTastingBack.originRoute,()=>{const button=strengthTastingBack.kind==='table-strength'?document.querySelector('#tableStrengthLimitClear'):['table-stage','table-word-stage','table-cross-single'].includes(strengthTastingBack.kind)?document.getElementById(tableStageActionId(strengthTastingBack.stage)):strengthTastingBack.kind==='cross-single'?[...elements.catalogDeck.querySelectorAll('[data-action="choose-cross-stage-phrase"]')].find(b=>b.dataset.stage===strengthTastingBack.stage):strengthTastingBack.kind==='word-stage'?[...elements.catalogDeck.querySelectorAll('[data-action="change-word-tasting-stage"]')].find(b=>b.dataset.stage===strengthTastingBack.stage):strengthTastingBack.kind==='stage'?[...elements.catalogDeck.querySelectorAll('[data-action="change-strength-tasting-stage"]')].find(b=>b.dataset.stage===strengthTastingBack.stage):elements.catalogDeck.querySelector(strengthTastingBack.kind==='dish-strength'?'[data-action="clear-dish-strength-limit"]':'[data-action="clear-strength-tasting-limit"]');const target=button&&!button.hidden&&!button.disabled?button:elements.resultCount;target.focus({preventScroll:true});target.scrollIntoView?.({block:'start',behavior:'instant'});});
     }
     if(priceBack?.originRoute===location.pathname+location.search&&!state.selectedId){
       scheduleCollectionReturnFocus(priceBack.originRoute,()=>{const button=document.querySelector('[data-action="table-pairing-clear-price"]');const target=!button.hidden&&!button.disabled?button:document.querySelector('#tablePairingSelect');target.focus({preventScroll:true});target.scrollIntoView?.({block:'start',behavior:'instant'});});
@@ -1788,7 +1788,7 @@ function handleClick(event) {
     if(target.second&&!document.querySelector('#tablePairing').hidden){
       const separate=document.querySelector('#tablePairingSeparateNonalcoholic');
       const fallback=!selectedCount&&!separate.hidden?separate.querySelector('summary'):null;
-      const stageChoice=!selectedCount&&!fallback&&target.tastingStage?document.querySelector('#tablePairing [data-action="change-table-strength-stage"]:not([hidden]):not([disabled])'):null;
+      const stageChoice=!selectedCount&&!fallback&&(target.tastingStage||parseCrossStageTastingQuery(target.budget))?document.querySelector('#tablePairing [data-action="change-table-strength-stage"]:not([hidden]):not([disabled])'):null;
       const result=fallback||stageChoice||document.querySelector(selectedCount?'#tablePairingResultsTitle':'#tablePairingSelect');result.focus({preventScroll:true});result.scrollIntoView?.({block:fallback?'center':'start',behavior:'instant'});checkpointCollectionPosition();
     }else if(!focusExactStageAlternative())focusSearchResults();return;
   }
@@ -2191,7 +2191,7 @@ function handleClick(event) {
     const originRoute=routeUrl(location.pathname,state),originalQuery=state.query,originalStage=state.tastingStage,group=state.scope==='favorites'?state.savedGroup:'',table=collectionPriceTableKey();
     checkpointCollectionPosition();state.query=prospect.query;if(prospect.wordStage)state.tastingStage=prospect.stage;state.visible=PAGE_STEP;
     const targetRoute=routeUrl(location.pathname,state);
-    syncUrl({push:true,depth:0,strengthTastingRecoveryReturn:{originRoute,targetRoute,originalQuery,group,table,...(tableChange?{kind:tableStage?(prospect.wordStage?'table-word-stage':'table-stage'):'table-strength',dish:prospect.primary,second:prospect.second,...(tableStage?{stage:prospect.stage,...(prospect.wordStage?{originalStage}:{})}:{})}:wordChange?{kind:'word-stage',stage:prospect.stage,originalStage}:dishChange?{kind:'dish-strength',dish:state.dish}:stageChange?{kind:'stage',stage:prospect.stage}:{kind:'numeric'})}});
+    syncUrl({push:true,depth:0,strengthTastingRecoveryReturn:{originRoute,targetRoute,originalQuery,group,table,...(tableChange?{kind:tableStage?(prospect.crossSingle?'table-cross-single':prospect.wordStage?'table-word-stage':'table-stage'):'table-strength',dish:prospect.primary,second:prospect.second,...(tableStage?{stage:prospect.stage,...(prospect.wordStage?{originalStage}:{})}:{})}:wordChange?{kind:'word-stage',stage:prospect.stage,originalStage}:dishChange?{kind:'dish-strength',dish:state.dish}:stageChange?{kind:'stage',stage:prospect.stage}:{kind:'numeric'})}});
     renderAll();const button=document.querySelector('#strengthTastingRecoveryReturn');
     if(!button.hidden&&!button.disabled){button.focus({preventScroll:true});button.scrollIntoView?.({block:'start',behavior:'instant'});}else focusSearchResults();
   } else if(action==='choose-cross-stage-phrase'){
@@ -6587,6 +6587,7 @@ function tableStrengthRecoveryProspect(currentCount=null){
 }
 function tableStrengthStageProspects(currentCount=null){
   if(currentCount!==null&&currentCount!==0)return [];
+  if(activeCrossStageTastingQuery())return searchTimer||searchComposing?[]:crossStageSingleProspects(state.query,{table:true});
   const parsed=activeExactStrengthQuery();
   if(parsed?.valid&&parsed.stage)return TASTING_STAGES.flatMap(stage=>{const row=tableStrengthQueryProspect(changeStrengthTastingStageQuery(parsed,stage),currentCount);return row?[{...row,stage}]:[];});
   if(!state.tastingOnly)return [];
@@ -6639,25 +6640,29 @@ function strengthTastingStageProspects(){
 }
 // A zero intersection may still have useful separate literal phrases.
 // Count the original and each one-stage destination with identical scope.
-function crossStageSingleProspects(original=state.query,{allowPending=false}={}){
-  const source=parseCrossStageTastingQuery(original);
-  if(source?.stages.length!==2||state.trainingOnly||state.ingredientsOnly||state.tastingOnly||state.selectedId||studyRound||hasPrivateSecondDish()||state.pendingDish&&!allowPending)return [];
-  const group=state.scope==='favorites'?activeSavedGroup():null,members=group?new Set(group.ids):null,scope={...state,dish:state.pendingDish||state.dish};
-  const count=query=>filterCatalog(state.entries,{...scope,query},{members}).length;
+function crossStageSingleProspects(original=state.query,{allowPending=false,table=false}={}){
+  const source=parseCrossStageTastingQuery(original),primary=state.pendingDish||state.dish,second=tablePairing?.second;
+  if(source?.stages.length!==2||state.trainingOnly||state.ingredientsOnly||state.tastingOnly||state.selectedId||studyRound||state.pendingDish&&!allowPending)return [];
+  if(table?(!primary||!second||primary===second||tablePairing?.primary!==primary||!tablePairing.open||
+    state.foodUnavailable&&!allowPending||!state.foodUnavailable&&![primary,second].every(id=>state.food.some(d=>d.id===id&&d.status==='listed'))):hasPrivateSecondDish())return [];
+  const group=state.scope==='favorites'?activeSavedGroup():null,members=group?new Set(group.ids):null,scope={...state,dish:primary};
+  const count=query=>filterCatalog(state.entries,{...scope,query},{members}).filter(entry=>!table||hasExactTablePairing(entry,primary,second)).length;
   if(count(original))return [];
-  return source.stages.flatMap(row=>{const query=crossStageSingleQuery(source,row.stage),n=count(query);return n?[{...row,query,count:n}]:[];});
+  return source.stages.flatMap(row=>{const query=crossStageSingleQuery(source,row.stage),n=count(query);return n?[{...row,query,count:n,...(table?{primary,second,crossSingle:true,route:routeUrl(location.pathname,state)}:{})}]:[];});
 }
 function validCrossStageSingleReturn(marker,targetRoute){
-  if(marker?.kind!=='cross-single'||typeof marker.originRoute!=='string'||marker.originRoute.length>4000||marker.targetRoute!==targetRoute||
-    state.selectedId||state.trainingOnly||state.ingredientsOnly||state.tastingOnly||hasPrivateSecondDish()||
+  const table=marker?.kind==='table-cross-single';
+  if(!['cross-single','table-cross-single'].includes(marker?.kind)||typeof marker.originRoute!=='string'||marker.originRoute.length>4000||marker.targetRoute!==targetRoute||
+    state.selectedId||state.trainingOnly||state.ingredientsOnly||state.tastingOnly||(!table&&hasPrivateSecondDish())||
     marker.group!==(state.scope==='favorites'?state.savedGroup:'')||marker.table!==collectionPriceTableKey()||typeof marker.originalQuery!=='string')return null;
-  const row=crossStageSingleProspects(marker.originalQuery,{allowPending:true}).find(row=>row.stage===marker.stage);
+  if(table&&(marker.dish!==(state.pendingDish||state.dish)||marker.second!==tablePairing?.second))return null;
+  const row=crossStageSingleProspects(marker.originalQuery,{allowPending:true,table}).find(row=>row.stage===marker.stage);
   if(!row||row.query!==state.query)return null;
   const current={...state,dish:state.pendingDish||state.dish};
   return routeUrl(location.pathname,current)===targetRoute&&routeUrl(location.pathname,{...current,query:marker.originalQuery})===marker.originRoute?marker:null;
 }
 function validStrengthTastingRecoveryReturn(marker,targetRoute){
-  if(marker?.kind==='cross-single')return validCrossStageSingleReturn(marker,targetRoute);
+  if(['cross-single','table-cross-single'].includes(marker?.kind))return validCrossStageSingleReturn(marker,targetRoute);
   const wordStage=['word-stage','table-word-stage'].includes(marker?.kind),source=typeof marker?.originalQuery==='string'?parseLibraryStrengthQuery(marker.originalQuery):null,expected=wordStage?marker.originalQuery:['stage','table-stage'].includes(marker?.kind)?changeStrengthTastingStageQuery(source,marker.stage):['dish-strength','table-strength'].includes(marker?.kind)?marker.kind==='table-strength'&&source?.stage?unlimitedStrengthTastingQuery(source):fullRecordedStrengthRange(source):!marker?.kind||marker.kind==='numeric'?unlimitedStrengthTastingQuery(source):'';
   if(!marker||typeof marker.originRoute!=='string'||marker.originRoute.length>4000||marker.targetRoute!==targetRoute||!expected||
     state.selectedId||state.trainingOnly||Boolean(state.tastingOnly)!==wordStage||state.ingredientsOnly||state.query!==expected||
@@ -6672,7 +6677,7 @@ function availableStrengthTastingRecoveryReturn(){
   if(searchTimer||searchComposing||studyRound||state.selectedId||state.pendingDish||history.length<2)return null;
   const route=location.pathname+location.search;
   const marker=validStrengthTastingRecoveryReturn(history.state?.voodoo?.strengthTastingRecoveryReturn,route);
-  return ['dish-strength','table-strength','table-stage','table-word-stage'].includes(marker?.kind)&&state.foodUnavailable?null:marker;
+  return ['dish-strength','table-strength','table-stage','table-word-stage','table-cross-single'].includes(marker?.kind)&&state.foodUnavailable?null:marker;
 }
 function renderStrengthTastingRecoveryReturn(){
   const button=document.querySelector('#strengthTastingRecoveryReturn');if(!button)return;
@@ -6680,14 +6685,14 @@ function renderStrengthTastingRecoveryReturn(){
   if(!marker&&button===document.activeElement)elements.resultCount.focus({preventScroll:true});
   button.hidden=!marker;button.disabled=!marker;
   const notice=document.querySelector('#strengthTastingRecoveryNotice');notice.hidden=!marker;
-  if(marker){const stageChange=['stage','table-stage','table-word-stage','word-stage'].includes(marker.kind);button.textContent=marker.kind==='cross-single'?'Restore both tasting stages ↑':stageChange?'Restore original tasting stage ↑':'Restore strength limit ↑';notice.textContent=marker.kind==='cross-single'?'Showing one stage only, not both: '+marker.stage+'. Exact phrase, same source and all other filters kept.':marker.kind==='table-word-stage'?'Tasting stage changed to '+marker.stage+'. Both dishes, exact words and other filters kept in the same source corpus.':marker.kind==='word-stage'?'Tasting stage changed to '+marker.stage+'. '+(state.dish?'Same dish kept. ':'')+'Exact words and other filters kept in the same source corpus.':stageChange?'Tasting stage changed to '+marker.stage+'. '+(marker.kind==='table-stage'?'Both dishes kept. ':'')+'The original numeric reference and other filters are unchanged.':marker.kind==='table-strength'?(activeExactStrengthQuery()?.stage?'Both dishes, primary tasting wording and other drink filters kept; recorded numeric references only, and matches may exceed the original limit.':'Both dishes and other drink filters kept; recorded numeric references only, and matches may exceed the original limit.'):marker.kind==='dish-strength'?'Same dish and other drink filters kept; recorded numeric references only, and matches may exceed the original limit.':'Numeric limit removed; matches may exceed the original limit. Primary tasting wording and other filters are unchanged.';}
+  if(marker){const stageChange=['stage','table-stage','table-word-stage','word-stage'].includes(marker.kind);button.textContent=['cross-single','table-cross-single'].includes(marker.kind)?'Restore both tasting stages ↑':stageChange?'Restore original tasting stage ↑':'Restore strength limit ↑';notice.textContent=marker.kind==='table-cross-single'?'Showing one stage only, not both: '+marker.stage+'. Exact phrase, same source, both dishes and other filters kept.':marker.kind==='cross-single'?'Showing one stage only, not both: '+marker.stage+'. Exact phrase, same source and all other filters kept.':marker.kind==='table-word-stage'?'Tasting stage changed to '+marker.stage+'. Both dishes, exact words and other filters kept in the same source corpus.':marker.kind==='word-stage'?'Tasting stage changed to '+marker.stage+'. '+(state.dish?'Same dish kept. ':'')+'Exact words and other filters kept in the same source corpus.':stageChange?'Tasting stage changed to '+marker.stage+'. '+(marker.kind==='table-stage'?'Both dishes kept. ':'')+'The original numeric reference and other filters are unchanged.':marker.kind==='table-strength'?(activeExactStrengthQuery()?.stage?'Both dishes, primary tasting wording and other drink filters kept; recorded numeric references only, and matches may exceed the original limit.':'Both dishes and other drink filters kept; recorded numeric references only, and matches may exceed the original limit.'):marker.kind==='dish-strength'?'Same dish and other drink filters kept; recorded numeric references only, and matches may exceed the original limit.':'Numeric limit removed; matches may exceed the original limit. Primary tasting wording and other filters are unchanged.';}
   positionTableStrengthReturn(marker);
 }
 function positionTableStrengthReturn(marker){
   const button=document.querySelector('#strengthTastingRecoveryReturn'),notice=document.querySelector('#strengthTastingRecoveryNotice'),home=document.querySelector('#strengthTastingRecoveryHome'),nav=document.querySelector('#tablePairingResultsNavigation'),title=document.querySelector('#tablePairingResultsTitle');
   if(!button||!notice||!home||!nav||!title)return;
   const table=document.querySelector('#tablePairing');
-  const beside=Boolean(['table-strength','table-stage','table-word-stage'].includes(marker?.kind)&&table.open&&!table.hidden&&!nav.hidden);
+  const beside=Boolean(['table-strength','table-stage','table-word-stage','table-cross-single'].includes(marker?.kind)&&table.open&&!table.hidden&&!nav.hidden);
   const anchor=beside?title:home;
   const first=beside?button:notice,second=beside?notice:button;
   if(anchor.nextElementSibling===first&&first.nextElementSibling===second)return;
@@ -6864,11 +6869,13 @@ function renderTablePairing(results){
       label=overall?`No shared reviewed pairings in this selection (${overall} in the full library). Your current filters remain active.`:'No shared reviewed pairings in the full library. This does not mean a shared pairing is impossible.';
     }
   }
+  const stageRecoveries=second?tableStrengthStageProspects(matches.length):[];
+  if(stageRecoveries.some(row=>row.crossSingle))label+=' Separate one-stage matches, not both. Both dishes and other filters stay.';
   if(count.textContent!==label)count.textContent=label;
   if(second){
     const priceRecovery=tablePriceRecoveryProspect(matches.length),priceReturn=availableTablePriceRecoveryReturn(),strengthRecovery=tableStrengthRecoveryProspect(matches.length);
     if(strengthRecovery){recoverStrength.hidden=false;recoverStrength.disabled=false;recoverStrength.textContent='Show '+strengthRecovery.count+' shared at any recorded '+(activeExactStrengthQuery().unit==='proof'?'proof':'ABV')+(activeExactStrengthQuery().stage?' · keep tasting wording':'');recoverStrength.dataset.primary=strengthRecovery.primary;recoverStrength.dataset.secondary=strengthRecovery.second;recoverStrength.dataset.count=String(strengthRecovery.count);recoverStrength.dataset.route=strengthRecovery.route;}
-    for(const row of tableStrengthStageProspects(matches.length)){const button=document.getElementById(tableStageActionId(row.stage));button.hidden=false;button.disabled=false;button.textContent='Show '+row.count+' shared in '+row.stage+(row.wordStage?' · same words':' · keep strength');button.dataset.primary=row.primary;button.dataset.secondary=row.second;button.dataset.count=String(row.count);button.dataset.route=row.route;}
+    for(const row of stageRecoveries){const button=document.getElementById(tableStageActionId(row.stage));button.hidden=false;button.disabled=false;button.textContent=row.crossSingle?'Show '+row.count+' shared · '+row.words+' in '+row.stage+' only':'Show '+row.count+' shared in '+row.stage+(row.wordStage?' · same words':' · keep strength');button.dataset.primary=row.primary;button.dataset.secondary=row.second;button.dataset.count=String(row.count);button.dataset.route=row.route;}
     if(priceRecovery){
       recoverPrice.hidden=false;recoverPrice.disabled=false;recoverPrice.textContent='Show '+priceRecovery.count+' shared · clear price'+(priceRecovery.scopeLabel?' · keep '+priceRecovery.scopeLabel:' only');
       recoverPrice.dataset.primary=priceRecovery.primary;recoverPrice.dataset.secondary=priceRecovery.second;recoverPrice.dataset.count=String(priceRecovery.count);recoverPrice.dataset.route=priceRecovery.route;
