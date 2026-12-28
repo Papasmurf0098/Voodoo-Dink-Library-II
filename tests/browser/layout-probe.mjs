@@ -92,6 +92,10 @@ export const SCENARIOS=Object.freeze({
   'natural-named-pairing':'../../?menu=listed&q=Would+Monkey+Shoulder+and+Maker%27s+Mark+go+well+with+the+Brick+Oven+Roasted+Chicken%3F',
   'named-primary-stage':'../../?menu=listed&q=What+is+the+finish+of+Monkey+Shoulder%3F',
   'named-independent-stage':'../../?menu=listed&q=What+is+the+independent+finish+of+Monkey+Shoulder%3F',
+  'word-tasting-pairing-single':'../../?menu=listed&q=Which+bourbons+have+vanilla+on+the+palate+and+pair+with+Filet%3F',
+  'word-tasting-pairing-shared':'../../?menu=listed&q=Which+bourbons+have+vanilla+in+independent+aroma+notes+and+pair+with+Filet+and+Pear+%26+Pecan+Salad%3F',
+  'word-tasting-pairing-separate':'../../?menu=listed&q=Which+bourbons+have+vanilla+on+the+palate+and+pair+with+Filet+and+Brick+Oven+Roasted+Chicken%3F',
+  'numeric-separate-aroma-reader':'../../?menu=listed&q=Which+bourbons+under+100+proof+have+vanilla+in+the+aroma+and+pair+with+Filet+and+Brick+Oven+Roasted+Chicken%3F',
 });
 // Test-only root text scaling. It is not iOS Dynamic Type, page zoom, or
 // a guarantee that px-based app text responds to this simulation.

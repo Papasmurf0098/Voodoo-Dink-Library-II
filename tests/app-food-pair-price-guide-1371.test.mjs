@@ -16,7 +16,7 @@ test('fixed public QA pair comparison demonstrates one reviewed pairing with an 
  const url=new URL(pair,'https://example.com/library/tests/browser/layout.html');assert.deepEqual([...url.searchParams.keys()].sort(),['dish','family','q']);assert.equal(url.searchParams.get('family'),'Wine');assert.equal(url.searchParams.get('dish'),'burger');
  assert.equal(url.searchParams.get('q'),'Compare dinner prices for Gumbo Ya Ya and Raw Oysters');
  assert.equal(new URL(joint,'https://example.com/library/tests/browser/layout.html').searchParams.get('q'),'Which lunch dishes list shrimp and chicken under $20?');
- assert.match(html,/layout-probe\.mjs\?v=62/);assert.match(html,/value="food-pair-price-drinks"/);assert.match(html,/value="food-two-phrase-budget"/);
+ assert.match(html,/layout-probe\.mjs\?v=63/);assert.match(html,/value="food-pair-price-drinks"/);assert.match(html,/value="food-two-phrase-budget"/);
  assert.match(probe,/foodPairPricePairingAccess/);assert.match(probe,/foodPairPriceReturnAccess/);
  const u=await mount(url.search);try{await until(()=>!u.$('#foodProgramQueryJump').hidden);u.click('#foodProgramQueryJump');assert.match(u.$('#foodPricePairingJump').textContent,/1 shared reviewed pairing/);u.click('#foodPricePairingJump');await until(()=>!u.$('#pairingQuestionReturn').hidden);assert.equal(u.$('#tablePairingSelect').value,'raw-oysters');}finally{u.close();}
 });
