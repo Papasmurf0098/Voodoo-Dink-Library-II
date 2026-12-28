@@ -44,8 +44,9 @@ a17d8939de3f2f86baf4f19217e3a79a14e74395
 [1061](NEXT_SESSION_HISTORY_through-1061.md) · [1066](NEXT_SESSION_HISTORY_through-1066.md) · [1071](NEXT_SESSION_HISTORY_through-1071.md) · [1076](NEXT_SESSION_HISTORY_through-1076.md) · [1082](NEXT_SESSION_HISTORY_through-1082.md) · [1087](NEXT_SESSION_HISTORY_through-1087.md) · [1092](NEXT_SESSION_HISTORY_through-1092.md) · [1097](NEXT_SESSION_HISTORY_through-1097.md) · [1102](NEXT_SESSION_HISTORY_through-1102.md) · [1107](NEXT_SESSION_HISTORY_through-1107.md) · [1112](NEXT_SESSION_HISTORY_through-1112.md) · [1117](NEXT_SESSION_HISTORY_through-1117.md) · [1122](NEXT_SESSION_HISTORY_through-1122.md) · [1127](NEXT_SESSION_HISTORY_through-1127.md) · [1133](NEXT_SESSION_HISTORY_through-1133.md) · [1138](NEXT_SESSION_HISTORY_through-1138.md) · [1146](NEXT_SESSION_HISTORY_through-1146.md) · [1158](NEXT_SESSION_HISTORY_through-1158.md) · [1166](NEXT_SESSION_HISTORY_through-1166.md) · [1175](NEXT_SESSION_HISTORY_through-1175.md)
 224954e3f5ad80df0694690a17e4d9394438c23b 353df16a840f5bcaed8b037f5ef8632f9ebd0640 0ec962274db03360d3d19f6c4d2ce58d5befe7b4 3b223a666778f379eedc8f11abe0d98b3d7b25e7 5c16b0d3efc62970db29c1db7539843d1377716d
 
-## Verified 1357 (PR325)
-Main 1701eefa390cea3ab0e347e38b4a5a19c7b65972; tree 7c01e78e3c3a858344470bee9efcb221af597d2c; 2711/zone,592 paths. [1357](NEXT_SESSION_HISTORY_through-1357.md) · [Manifest](audits/docs-archive-through-1357.json).
+## Verified 1367 (PR326)
+Main 9b88b966d89e2068e1dd462b637a57e43c878e3d; tree 0d2087cefeed703d3b50ba40d4e37b49f626e3a2; 2738/zone,598 paths. [1367](NEXT_SESSION_HISTORY_through-1367.md) · [Manifest](audits/docs-archive-through-1367.json).
+PR325: [1357](NEXT_SESSION_HISTORY_through-1357.md) · [Manifest](audits/docs-archive-through-1357.json).
 PR324: [1350](NEXT_SESSION_HISTORY_through-1350.md) · [Manifest](audits/docs-archive-through-1350.json).
 PR323: [1343](NEXT_SESSION_HISTORY_through-1343.md) · [Manifest](audits/docs-archive-through-1343.json).
 
