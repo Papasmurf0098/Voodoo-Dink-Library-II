@@ -11,7 +11,7 @@ Verified revision 1408: [PR331](https://github.com/Papasmurf0098/Voodoo-Dink-Lib
 - **Search:** names, price, proof, exact stage/independent taste, words, training. Exact choice, scope, Back; no stock/allergen clearance.
 - **Refine:** family/category, dish, flavor, strength, menu section, corpus. Regular budgets exclude specials. Compare recorded amounts by placement: same dated placement and unit, no overall rank. Clear price; comparable extrema.
 - **Profiles:** scoped notes, strength, caveats and sources. Field/price/ingredient jumps; reload focus; check bottle/recipe.
-- **Food:** menu wording, service, regular rates/portions, specials; not allergen clearance. Two dishes. Menu non-alcoholic designation, not verified alcohol. Separate options retain filters, name search, dish-group jumps and reasons on demand. Price scan is not a budget; Show prices, first recorded price and Back. Clear/restore budget or strength.
+- **Food:** menu wording, service, regular rates/portions, specials; not allergen clearance. Two dishes. Menu non-alcoholic designation, not verified alcohol. No shared match? Separate options retain family/budget, name search and jump between dish groups. Compact: reasons on demand. Optional separate price scan is not a budget; Show prices opens the list. First recorded price/Back to price controls; beyond preview, first recorded price reveals only enough. Clear/restore budget or strength.
 - **Compare:** exact identities and separate tasting, strength, recipe, ingredient, price and pairing evidence.
 - **Study:** source-specific ten-card or two-drink rounds. Study action beside references; Reveal, inspect, reload, pause/resume. No streaks/timers.
 - **Training:** 25 exact PDFs/lines, measures, garnish, ice/method; versions separate.

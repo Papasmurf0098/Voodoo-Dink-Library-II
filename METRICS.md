@@ -83,6 +83,6 @@ History: [499](METRICS_HISTORY_through-499.md) · [635](METRICS_HISTORY_through-
 1389:2804/zone,616 paths; Filet5, separate5+35; cutoff0→6→0 single/shared, visible Back. [1389](METRICS_HISTORY_through-1389.md).
 1399:2838/zone,622 paths; exact compound and tasting stage QA. [1399](METRICS_HISTORY_through-1399.md).
 
-1413 candidate deterministic synthetic work: collection render extra stage scans3→0, action3→1. Filet/Pear shared stage filter input visits3×359→21 plus one359 prefilter; exact count parity across six filter/membership states. Not a measured device latency.
+1413 synthetic: stage scans render3→0/action3→1; shared visits3×359→21+359; parity across six states, not device latency.
 
 1408:2863/zone,628 paths. Chrome320×568/root32: Filet4, shared independent3, separate4+23 and numeric1+16. Count→summary adjacent, summary205×174 fully visible; Back219×137 above count. Exact named/source reader. [1408](METRICS_HISTORY_through-1408.md).
