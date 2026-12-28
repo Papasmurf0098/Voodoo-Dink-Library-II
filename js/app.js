@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1215;
+const APP_REVISION = 1216;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -5747,7 +5747,7 @@ function navigatePairingReasons(control,forward){
   checkpointCollectionPosition();
 }
 // Keep the shared price switch and global switch in the same transient scope.
-// Only expose this switch for exact reviewed shared matches with priced records.
+// Reuse the switch for exact reviewed shared or separate scoped options.
 function tableRegularPriceProspect(matches,scope){
   const empty={kind:'shared',previewKey:'',count:0};
   if(!scope||studyRound||searchTimer||searchComposing||activeRegularDrinkPriceQuery()||!tablePairing?.second||!tablePairing.open||state.foodUnavailable||state.pendingDish)return empty;
@@ -5756,7 +5756,8 @@ function tableRegularPriceProspect(matches,scope){
   if(separate.hidden)return empty;
   const prospect=separateTableProspect(tablePairing.primary,tablePairing.second);
   if(!prospect||prospect.selection.budget)return empty;
-  return {kind:'separate',previewKey:prospect.previewKey,count:prospect.filtered.flat().filter(({entry})=>scopedRegularPrice(entry,scope)).length};
+  const options=prospect.filtered.flat();
+  return {kind:'separate',previewKey:prospect.previewKey,count:options.filter(({entry})=>scopedRegularPrice(entry,scope)).length,total:options.length};
 }
 function renderTablePriceToggle(matches){
   const button=document.querySelector('#tableRegularPriceToggle'),scope=regularPriceScanKey();
@@ -5771,7 +5772,8 @@ function renderTablePriceToggle(matches){
   button.setAttribute('aria-controls',scan.kind==='separate'?'tableSeparateOptions':'tablePairingResults');
   const active=available&&regularPriceScanScope===scope;
   button.setAttribute('aria-pressed',String(active));
-  const label=(active?'Hide':'Show')+(scope==='section:brunch'?' brunch prices':' regular prices')+(available?' ('+scan.count+' '+scan.kind+')':'');
+  const pricedCount=scan.kind==='separate'&&scan.count<scan.total?scan.count+' of '+scan.total:String(scan.count);
+  const label=(active?'Hide':'Show')+(scope==='section:brunch'?' brunch prices':' regular prices')+(available?' ('+pricedCount+' '+scan.kind+')':'');
   if(button.textContent!==label)button.textContent=label;
   if(available&&hadFocus&&document.activeElement!==button)button.focus({preventScroll:true});
 }
