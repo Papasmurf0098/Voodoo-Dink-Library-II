@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1378;
+const APP_REVISION = 1379;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -4118,7 +4118,8 @@ function namedPrimaryStudyPair(){
   return filterCatalog(entries,{...state,query:''}).length===2?{stage,entries}:null;
 }
 function primaryStudyStage(){
-  return state.tastingOnly&&!additionalTastingSelected()&&['Aroma','Body','Finish','Palate'].includes(state.tastingStage)?state.tastingStage:namedPrimaryStudyPair()?.stage||'';
+  const compound=activeExactStrengthQuery();
+  return state.tastingOnly&&!additionalTastingSelected()&&TASTING_STAGES.includes(state.tastingStage)?state.tastingStage:namedPrimaryStudyPair()?.stage||(compound?.valid?compound.stage||'':'');
 }
 function studyNotes(entry,stage=primaryStudyStage()) {
   return stage&&stage!=='Palate'?tastingMatchLines(entry,'',stage).map(row=>row.line):usableTastingNotes(entry.tasting?.flavor);
@@ -5274,6 +5275,7 @@ function renderStudy() {
     <p id="studyProgress" role="status">${index + 1} of ${cards.length} · Source-backed reference cards</p>
     <h3 id="studyQuestion" tabindex="-1">${escapeHtml(entry.name)}</h3>
     <p>${primaryStage?`Recall the ${recipe?'expected':'documented'} ${primaryStage.toLowerCase()} for this ${recipe?'recipe reference':'profile'}.`:`What ${recipe ? 'flavors would you expect from the documented ingredients?' : 'tasting notes are documented for this reference?'}`}</p>
+    ${activeExactStrengthQuery()?.stage?'<p class="service-scope">The numeric reference scoped your selection, not a strength practice question.</p>':''}
     ${revealed ? `<div id="studyAnswer" tabindex="-1" class="study-answer"><h4>${primaryStage?(recipe?'Expected ':'Reference ')+primaryStage.toLowerCase():recipe ? 'Expected flavors' : 'Reference palate'}</h4>
       <p>${escapeHtml(studyNotes(entry).join(' · '))}</p>
       <p class="service-scope">${escapeHtml(entry.research.profileLevel || 'Reference profile')}</p>
@@ -9272,10 +9274,10 @@ function tastingMarkup(entry) {
   if (!aroma.length && !flavor.length && !entry.tasting?.body && !entry.tasting?.finish) return '';
   const context=tastingEvidenceContext(entry);
   const label=stage=>context?.kind==='context'?'Recorded '+stage.toLowerCase()+' context':stage;
-  const namedStudyStage=returnOrigin?.kind==='study'&&studyRound?.mode==='tasting'&&studyRound.revealed&&
-    studyRound.cards[studyRound.index]?.id===entry.id?namedPrimaryStudyPair()?.stage:'';
+  const inspectionStage=returnOrigin?.kind==='study'&&studyRound?.mode==='tasting'&&studyRound.revealed&&
+    studyRound.cards[studyRound.index]?.id===entry.id?primaryStudyStage():'';
   const compoundStage=!studyRound?matchingCompoundTastingStage(entry):'';
-  const selectedStage=state.tastingOnly&&!additionalTastingSelected()?state.tastingStage:namedStudyStage||compoundStage;
+  const selectedStage=state.tastingOnly&&!additionalTastingSelected()?state.tastingStage:inspectionStage||compoundStage;
   const stage=['Palate','Aroma','Body','Finish'].includes(selectedStage)&&tastingMatchLines(entry,'',selectedStage).length?selectedStage:'';
   const noteRows={Palate:flavor.length?noteGroup(label('Palate'),flavor,'Palate'):'',Aroma:aroma.length?noteGroup(label('Aroma'),aroma,'Aroma'):''};
   const proseRows={
