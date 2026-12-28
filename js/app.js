@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1319;
+const APP_REVISION = 1320;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -3829,25 +3829,28 @@ function selectionPriceMarkup({programRate,regularRate,priceRecheck,lookupRates=
 // Compare only like-for-like regular placements; never rank distinct menu
 // sections, source dates or unlike units against each other. The opt-in scan
 // uses the full current result set, not just its first rendered page.
-function regularPricePlacementGroups(results,scope){
-  const placements=new Map(),section=scope.startsWith('section:')?scope.slice(8):'';
+function regularPricePlacementGroups(results,scope,priceQuery=null){
+  const placements=new Map(),section=priceQuery?(priceQuery.menuSection||state.menuSection):(scope.startsWith('section:')?scope.slice(8):'');
   for(const entry of results){
     if(entry.duplicateOf||scope.startsWith('family:')&&entry.family!==scope.slice(7))continue;
+    const matching=priceQuery?new Set(matchingRegularDrinkPriceRates(entry,priceQuery,state.menuSection).map(comparableRegularRate).filter(Boolean).map(rate=>JSON.stringify([rate.key,rate.cents]))):null;
     for(const rate of getPublishedRegularDrinkPriceRates(entry,section)){
       const comparable=comparableRegularRate(rate);if(!comparable)continue;
       const group=placements.get(comparable.key)||{rate,unit:comparable.unit,records:new Map()};
-      const rows=group.records.get(entry.id)||[];rows.push({entry,cents:comparable.cents});group.records.set(entry.id,rows);placements.set(comparable.key,group);
+      const rows=group.records.get(entry.id)||[];rows.push({entry,cents:comparable.cents,matches:!matching||matching.has(JSON.stringify([comparable.key,comparable.cents]))});group.records.set(entry.id,rows);placements.set(comparable.key,group);
     }
   }
-  return [...placements.entries()].map(([key,group])=>({...group,key,rows:[...group.records.values()].filter(rows=>rows.length===1).map(rows=>rows[0]).sort((a,b)=>a.cents-b.cents||a.entry.name.localeCompare(b.entry.name)||a.entry.id.localeCompare(b.entry.id))})).filter(group=>group.rows.length>=2).sort((a,b)=>a.rate.heading.localeCompare(b.rate.heading)||a.key.localeCompare(b.key));
+  return [...placements.entries()].map(([key,group])=>({...group,key,rows:[...group.records.values()].filter(rows=>rows.length===1&&rows[0].matches).map(rows=>rows[0]).sort((a,b)=>a.cents-b.cents||a.entry.name.localeCompare(b.entry.name)||a.entry.id.localeCompare(b.entry.id))})).filter(group=>group.rows.length>=2).sort((a,b)=>a.rate.heading.localeCompare(b.rate.heading)||a.key.localeCompare(b.key));
 }
 let renderedRegularPriceComparisonSignature='';
-function renderRegularPriceComparison(results,scope,active){
+function renderRegularPriceComparison(results,scope,active,priceQuery=null){
   const details=document.querySelector('#drinkRegularPriceComparison'),list=document.querySelector('#drinkRegularPriceComparisonGroups');
   if(studyRound||searchTimer||searchComposing){details.hidden=true;return;}
-  const groups=active&&scope?regularPricePlacementGroups(results,scope):[];
+  const groups=(active&&scope)||priceQuery?regularPricePlacementGroups(results,priceQuery?'query':scope,priceQuery):[];
   const summary=details.querySelector('summary'),summaryLabel='Compare recorded amounts by placement'+(groups.length?' ('+groups.length+')':'');
   if(summary.textContent!==summaryLabel)summary.textContent=summaryLabel;
+  const scopeNote=details.querySelector('#drinkRegularPriceComparisonScope'),scopeLabel=(priceQuery?'Only amounts matching your price question; same dated placement and unit.':'Only same dated placement and unit.')+' Specials, unmatched and single-record placements remain separate; not an overall rank.';
+  if(scopeNote.textContent!==scopeLabel)scopeNote.textContent=scopeLabel;
   const money=(cents,unit)=>'$'+(cents/100).toFixed(cents%100?2:0)+(unit?' '+unit:'');
   const names=rows=>rows.slice(0,3).map(row=>row.entry.name).join(', ')+(rows.length>3?' +'+(rows.length-3)+' more':'');
   const markup=groups.map(({rate,unit,rows})=>{
@@ -3876,7 +3879,7 @@ function renderRegularPriceScan(results,visible){
   if(toggle.textContent!==label)toggle.textContent=label;
   const visibleRates=active?visible.map(entry=>scopedRegularPrice(entry,scope)).filter(Boolean):[];
   renderProgramPriceScope('drinkRegularPriceScope',regularPriceScopeReference(visibleRates,scope),false);
-  renderRegularPriceComparison(results,scope,active);
+  renderRegularPriceComparison(results,scope,active,activeRegularDrinkPriceQuery());
   return active?scope:'';
 }
 // Keep dated query context and its native disclosure stable across practice detours.

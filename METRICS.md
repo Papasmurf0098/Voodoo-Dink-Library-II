@@ -72,8 +72,8 @@ History: [499](METRICS_HISTORY_through-499.md) · [635](METRICS_HISTORY_through-
 1267:2524/zone,520 paths; 320×568/root32 shared2/separate3+1, $6.50, no overflow/short targets. [1267](METRICS_HISTORY_through-1267.md).
 1273:2537/zone,526 paths; 320×568/root32 NA9 Beer13 NA0→11; no overflow/short targets. [1273](METRICS_HISTORY_through-1273.md).
 
-1285/1288 simulated NA notice911→546px (40%), first card921→552px; physical iPhone untested.
-1288 synthetic reader: 43→1 parse, one cached key; latency unmeasured.
+1285/1288 simulated NA notice911→546px (40%).
+1288:43→1 parse; latency unmeasured.
 1282:2555/zone,532 paths; 320×568/root32 orgeat/$12.99 0→2, NA2 return; no overflow/short targets. [1282](METRICS_HISTORY_through-1282.md).
 1288: 2565/zone,538 paths. [1288](METRICS_HISTORY_through-1288.md).
 1294:2577/zone,544 paths; Chrome320×568/root32 orgeat0→2→0 exact focus, return97px/scope161px fully visible/center hit, no overflow/short targets measured. Beer0→13→study→0 focused. [1294](METRICS_HISTORY_through-1294.md).
