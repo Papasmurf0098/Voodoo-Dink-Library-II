@@ -4,12 +4,12 @@
 
 ## Current release
 
-Verified revision 1273: [PR314](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/314), 2,537 tests/zone, 526 exact paths. Scoped price and recovery verified in 320px/200% Chrome simulation; physical device unverified.
+Verified revision 1282: [PR315](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/315), 2,555 tests/zone, 532 exact paths. Recorded ingredient/price and table return tested in 320px/200% Chrome; physical device unverified.
 
 ## Quick guide
 
-- **Search:** names, prices, flavors, proof and exact questions. Small results preview names; zero matches offer counts and Back. Exact quotes, primary/independent taste and training. Short names: choose exact drinks/dishes without guessing; two names require two choices. Choose another name returns with filters. Search examples cover this. Clear/restore conflicting filters explicitly; no allergen clearance. Availability questions give dated menu evidence, not stock.
-- **Refine:** family/category, dish, flavor, strength evidence, menu status/section, corpus (all, recorded ingredients, training, primary/independent tasting). Seven dated program/weekday shortcuts answer recorded cost only. Regular prices retain units and separate promotions; exact family and menu-designated non-alcoholic budget questions narrow results; remove price without dropping scope; “list” with a budget matches exact recorded ingredient wording; not recipe or allergen verification; compare shared placements without ranking.
+- **Search:** names, prices, flavor, proof, quoted words, primary/independent taste and training. Small results preview names; zero matches offer counts and Back. Short names: choose exact drinks/dishes; two names require two choices. Choose another name returns with filters. Clear/restore conflicts explicitly. Availability is dated menu evidence, not stock; no allergen clearance.
+- **Refine:** family/category, dish, flavor, strength evidence, menu status/section, corpus. Dated program/weekday shortcuts answer recorded cost. Regular prices retain units, exclude promotions; family/NA budget queries and “list” with a budget match exact recorded ingredient wording, not recipe or allergen verification. Remove price without dropping scope; compare shared placements without ranking.
 - **Profiles:** documented palate/expectation, pairings, strength/caveats; full stages/sources. Direct original fields, prices and exact reciprocal ingredient jumps; fixed toolbar and disclosure/field focus survive reload. Saved label-check: blank checklist, not stock/proof.
 - **Food:** recorded components, service, regular rates/portions and dated specials. Named components highlight exact wording and source; no absence/allergen inference. Kids/sides/ordering/allergen guides: sources only. Choose one/two exact dishes. Non-alcoholic questions use menu designation, not verified alcohol content. No shared match? When available, separate menu-listed options keep family/budget; local name search for large lists; jump between dish groups when shown. Compact cards: reasons on demand, prices/palate/cautions visible. Optional separate price scan is not a budget; local Show prices opens the list. First recorded price and Back to price controls jump within it; beyond preview, Show first recorded price reveals only enough choices. Budget: recorded regular placements; clear/restore explicitly.
 - **Compare:** exact identity, tasting stages, independent samples, scoped strength, recipes, ingredients, regular prices and dish pairing. Numeric/price comparisons retain source and unit, never infer actual venue strength, stock or portion. Exact original fields and pairing scopes remain separate.
@@ -41,7 +41,7 @@ git diff --check
 cmp data/drinks.json drinks.json
 ```
 
-No build step. CI checks Node22/America/New_York and Node24/UTC on PR/push, asserts zones. Verify exact tested tree, merge after CI, independently confirm Pages and live bytes. [Responsive QA fixture](tests/browser/layout.html): desktop CSS widths320/390/768 and heights568/720/844, label-covered effective targets, fixed modal chrome bounds/hit checks. Not physical-device/user behavior.
+No build. CI Node22/NY and Node24/UTC, both zones; verify exact tested tree, merge after CI, confirm Pages and live bytes. [Responsive QA fixture](tests/browser/layout.html): CSS widths320/390/768, heights568/720/844, target and modal checks. Not physical-device behavior.
 
 Core files: `data/drinks.json` / identical `drinks.json` (catalog/provenance); `data/food.json`, `audits/` (menu/ledgers); `js/` (search, routes, storage); `assets/build-sheets/` (original evidence); `styles.css`, `sw.js`, `tests/` (UI, offline, checks). See [architecture](architecture.md).
 
@@ -125,3 +125,4 @@ Future archives: run `python scripts/archive-verified-docs.py SOURCE_REV TARGET_
 - 1260: [G](README_HISTORY_through-1260.md) [H](NEXT_SESSION_HISTORY_through-1260.md) [B](BACKLOG_HISTORY_through-1260.md) [M](METRICS_HISTORY_through-1260.md) [N](RELEASE_NOTES_HISTORY_through-1260.md). [Manifest](audits/docs-archive-through-1260.json).
 - 1267: [G](README_HISTORY_through-1267.md) [H](NEXT_SESSION_HISTORY_through-1267.md) [B](BACKLOG_HISTORY_through-1267.md) [M](METRICS_HISTORY_through-1267.md) [N](RELEASE_NOTES_HISTORY_through-1267.md). [Manifest](audits/docs-archive-through-1267.json).
 - 1273: [G](README_HISTORY_through-1273.md) [H](NEXT_SESSION_HISTORY_through-1273.md) [B](BACKLOG_HISTORY_through-1273.md) [M](METRICS_HISTORY_through-1273.md) [N](RELEASE_NOTES_HISTORY_through-1273.md). [Manifest](audits/docs-archive-through-1273.json).
+- 1282: [G](README_HISTORY_through-1282.md) [H](NEXT_SESSION_HISTORY_through-1282.md) [B](BACKLOG_HISTORY_through-1282.md) [M](METRICS_HISTORY_through-1282.md) [N](RELEASE_NOTES_HISTORY_through-1282.md). [Manifest](audits/docs-archive-through-1282.json).

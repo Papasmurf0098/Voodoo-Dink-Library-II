@@ -1,7 +1,6 @@
 # Voodoo Drink Library · verified scorecard
 
 Immutable archive manifests are indexed in [README](README.md).
-
 [916](METRICS_HISTORY_through-916.md).
 
 | Metric | Verified result / measurement type |
@@ -29,56 +28,39 @@ History: [499](METRICS_HISTORY_through-499.md) · [635](METRICS_HISTORY_through-
 [981](METRICS_HISTORY_through-981.md).
 [987](METRICS_HISTORY_through-987.md).
 [999](METRICS_HISTORY_through-999.md).
-
 [1006](METRICS_HISTORY_through-1006.md).
-
 [1024](METRICS_HISTORY_through-1024.md).
-
 [1030](METRICS_HISTORY_through-1030.md).
-
 [1035](METRICS_HISTORY_through-1035.md).
 
 1041: [1046](METRICS_HISTORY_through-1046.md).
 [1041](METRICS_HISTORY_through-1041.md).
-
 [1051](METRICS_HISTORY_through-1051.md).
-
 [1056](METRICS_HISTORY_through-1056.md).
 [1061](METRICS_HISTORY_through-1061.md).
-
 [1066](METRICS_HISTORY_through-1066.md).
-
 [1071](METRICS_HISTORY_through-1071.md).
-
 [1076](METRICS_HISTORY_through-1076.md).
 [1082](METRICS_HISTORY_through-1082.md).
 [1087](METRICS_HISTORY_through-1087.md).
 [1092](METRICS_HISTORY_through-1092.md).
-
 [1102](METRICS_HISTORY_through-1102.md).
-
 [1107](METRICS_HISTORY_through-1107.md).
-
 [1112](METRICS_HISTORY_through-1112.md).
-
 [1117](METRICS_HISTORY_through-1117.md).
 [1122](METRICS_HISTORY_through-1122.md).
-
 [1127](METRICS_HISTORY_through-1127.md).
-
 [1133](METRICS_HISTORY_through-1133.md).
-
 [1138](METRICS_HISTORY_through-1138.md).
-
 [1146](METRICS_HISTORY_through-1146.md).
 
 1152: 2,276/zone,436 paths. [1152](METRICS_HISTORY_through-1152.md).
 
 1158: 2,291/zone,442 paths. [1158](METRICS_HISTORY_through-1158.md).
 
-1166: 2,314/zone,448 paths; four simulated flows. [1166](METRICS_HISTORY_through-1166.md).
+1166: 2,314/zone,448 paths; four simulations. [1166](METRICS_HISTORY_through-1166.md).
 
-1175: 2,342/zone,454 paths; six simulated flows; exact geometry in 1183 archive. [1175](METRICS_HISTORY_through-1175.md).
+1175: 2,342/zone,454 paths; six simulated; geometry in 1183. [1175](METRICS_HISTORY_through-1175.md).
 
 1183: 2,366/zone,460 paths; [1183](METRICS_HISTORY_through-1183.md).
 1194: 2,395/zone,466 paths; [1194](METRICS_HISTORY_through-1194.md).
@@ -107,3 +89,4 @@ History: [499](METRICS_HISTORY_through-499.md) · [635](METRICS_HISTORY_through-
 
 1285: 1273 live NA notice 422 chars/911px at320×568/32px root; 1285 text ≤345 chars; new height not yet verified.
 1288 synthetic exact-reader calls: 43→1 parse, one cached key; no latency measurement.
+1282: 2555/zone,532 exact paths; 320×568/32px root, recorded orgeat/$12.99, zero→2 exact word profiles, table NA2 and exact return; no measured overflow/short targets. [1282](METRICS_HISTORY_through-1282.md).
