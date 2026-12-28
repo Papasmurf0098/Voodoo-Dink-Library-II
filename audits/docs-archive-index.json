@@ -672,6 +672,14 @@
       "manifest": "audits/docs-archive-through-1468.json",
       "manifestSha256": "f19e83355caa0519edf81b498768df7af7b351167c529c0c7b69557ee407e8a2",
       "archivedBytes": 49791
+    },
+    {
+      "revision": 1487,
+      "sourceCommit": "cdfbd9b7ac4d0a71af28dcde44a47a84a00309f9",
+      "sourceTree": "7c2f332976b4427397696ab30b426eb8f37f4ff5",
+      "manifest": "audits/docs-archive-through-1487.json",
+      "manifestSha256": "990af12af216bce64151f469c2331c84b422339567da8a1cad83572c7b8b7d2a",
+      "archivedBytes": 49977
     }
   ]
 }

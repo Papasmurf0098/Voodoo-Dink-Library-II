@@ -4,7 +4,7 @@
 
 ## Current release
 
-Verified revision 1468: [PR339](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/339), 3,005 tests/zone, 671 exact paths. Regular/special portions, alternate markets; Chrome320×568/200%. Physical device unverified.
+Verified 1487: [PR340](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/340), 3,047 tests/zone, 677 exact paths. Brunch/servings, label shortlist; Chrome320×568/200%, physical device unverified.
 
 ## Quick guide
 
@@ -49,7 +49,7 @@ Core: `data/drinks.json` = `drinks.json`; food/ledgers in `data/` and `audits/`;
 [Complete verified archive provenance index](audits/docs-archive-index.json).
 
 [Next session](NEXT_SESSION.md) · [Release notes](RELEASE_NOTES.md) · [Research audit](RESEARCH_AUDIT.md) · [Metrics](METRICS.md) · [Backlog](BACKLOG.md) · [Architecture](architecture.md) · [Original README history](README_HISTORY_2026-12-24.md) · [Archives through 121](CHECKPOINT_HISTORY_001-121.md).
-Archive key: revision=guide; H handoff, B backlog, M metrics, N notes, X manifest.
+Archive: guide; H handoff, B backlog, M metrics, N notes, X manifest.
 - [499](README_HISTORY_through-499.md)[H](NEXT_SESSION_HISTORY_through-499.md)[B](BACKLOG_HISTORY_through-499.md)[M](METRICS_HISTORY_through-499.md)[N](RELEASE_NOTES_HISTORY_through-499.md)
 - [635](README_HISTORY_through-635.md)[H](NEXT_SESSION_HISTORY_through-635.md)[B](BACKLOG_HISTORY_through-635.md)[M](METRICS_HISTORY_through-635.md)[N](RELEASE_NOTES_HISTORY_through-635.md)
 - [710](README_HISTORY_through-710.md)[H](NEXT_SESSION_HISTORY_through-710.md)[B](BACKLOG_HISTORY_through-710.md)[M](METRICS_HISTORY_through-710.md)[N](RELEASE_NOTES_HISTORY_through-710.md)
@@ -144,3 +144,4 @@ Archive only after verified CI/Pages: `python scripts/archive-verified-docs.py S
 - [1453](README_HISTORY_through-1453.md)[H](NEXT_SESSION_HISTORY_through-1453.md)[B](BACKLOG_HISTORY_through-1453.md)[M](METRICS_HISTORY_through-1453.md)[N](RELEASE_NOTES_HISTORY_through-1453.md)[X](audits/docs-archive-through-1453.json)
 
 - [1468](README_HISTORY_through-1468.md)[H](NEXT_SESSION_HISTORY_through-1468.md)[B](BACKLOG_HISTORY_through-1468.md)[M](METRICS_HISTORY_through-1468.md)[N](RELEASE_NOTES_HISTORY_through-1468.md)[X](audits/docs-archive-through-1468.json)
+- [1487](README_HISTORY_through-1487.md)[H](NEXT_SESSION_HISTORY_through-1487.md)[B](BACKLOG_HISTORY_through-1487.md)[M](METRICS_HISTORY_through-1487.md)[N](RELEASE_NOTES_HISTORY_through-1487.md)[X](audits/docs-archive-through-1487.json)

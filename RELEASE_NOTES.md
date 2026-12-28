@@ -2,9 +2,10 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · [Provenance and exact archive index](README.md)
 
+- [PR340](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/340) · [1487](RELEASE_NOTES_HISTORY_through-1487.md): servings, label checklist;3047/zone,677 paths.
 - [PR339](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/339) · [1468](RELEASE_NOTES_HISTORY_through-1468.md): special portions, alternate strength;3005/zone,671 paths.
-- [PR338](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/338): 1462 regular portions and practice return fix;2990/zone,671 paths.
-- [PR337](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/337) · [1453](RELEASE_NOTES_HISTORY_through-1453.md): exact stage recovery and practice;2969/zone,664 paths. Practice return edge in candidate1461.
+- [PR338](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/338): 1462 portions/practice;2990/zone,671 paths.
+- [PR337](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/337) · [1453](RELEASE_NOTES_HISTORY_through-1453.md): stage recovery;2969/zone,664 paths.
 - [1444](RELEASE_NOTES_HISTORY_through-1444.md)
 - [1437](RELEASE_NOTES_HISTORY_through-1437.md)
 - [1432](RELEASE_NOTES_HISTORY_through-1432.md)
@@ -14,9 +15,7 @@
 - [1399](RELEASE_NOTES_HISTORY_through-1399.md)
 - [1389](RELEASE_NOTES_HISTORY_through-1389.md)
 
-## Earlier exact verified release notes
-
-[Provenance](README.md).
+## Earlier verified releases
 [499](RELEASE_NOTES_HISTORY_through-499.md); [635](RELEASE_NOTES_HISTORY_through-635.md); [710](RELEASE_NOTES_HISTORY_through-710.md); [813](RELEASE_NOTES_HISTORY_through-813.md); [899](RELEASE_NOTES_HISTORY_through-899.md)
 [916](RELEASE_NOTES_HISTORY_through-916.md); [929](RELEASE_NOTES_HISTORY_through-929.md); [939](RELEASE_NOTES_HISTORY_through-939.md); [947](RELEASE_NOTES_HISTORY_through-947.md); [954](RELEASE_NOTES_HISTORY_through-954.md)
 [959](RELEASE_NOTES_HISTORY_through-959.md); [965](RELEASE_NOTES_HISTORY_through-965.md); [971](RELEASE_NOTES_HISTORY_through-971.md); [976](RELEASE_NOTES_HISTORY_through-976.md); [981](RELEASE_NOTES_HISTORY_through-981.md)

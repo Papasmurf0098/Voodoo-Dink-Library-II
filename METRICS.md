@@ -1,6 +1,6 @@
 # Voodoo Drink Library · verified scorecard
 
-Immutable archive manifests are indexed in [README](README.md).
+[Archive index](README.md).
 [916](METRICS_HISTORY_through-916.md)
 
 | Metric | Verified result / measurement type |
@@ -10,7 +10,7 @@ Immutable archive manifests are indexed in [README](README.md).
 | Original training | 25 sheets, 237 exact lines. |
 | Supplemental samples | 301; exact archive. |
 | Physical device | iPhone/VoiceOver/offline unverified. |
-| Portion comparison baseline · live 1468 | Chrome320×568/200%: Tomahawk regular/Thursday grid 1785px, 189px column, cards661/1107px, content147px, caveat694px; doc305/320,0 short targets. 1480 remeasure pending. |
+| Live1487 vs1468 | Chrome320×568/200%: grid1785→1353px (24% shorter), column189→203, cards661/1107→524/821, caveat694→546; doc305/320,0 short targets, root32px. |
 
 981–1005: [1018](METRICS_HISTORY_through-1018.md). Earlier: [992](METRICS_HISTORY_through-992.md). [976](METRICS_HISTORY_through-976.md).
 
@@ -90,6 +90,7 @@ History: [499](METRICS_HISTORY_through-499.md); [635](METRICS_HISTORY_through-63
 [1432](METRICS_HISTORY_through-1432.md)
 1437:2927/zone,652 paths. [1437](METRICS_HISTORY_through-1437.md).
 1444:2946/zone,658 paths. [1444](METRICS_HISTORY_through-1444.md).
-1453:2969/zone,664 paths. Chrome320×568/root32 alternatives 34/2,5/23,13/2; two targets 213×67 and 213×97, full visibility/center hit, no overflow. Practice inspection retained answer but removed restore both; candidate1461 regression fix. [1453](METRICS_HISTORY_through-1453.md).
+1453:2969/zone,664 paths. [1453](METRICS_HISTORY_through-1453.md).
 
 [1468](METRICS_HISTORY_through-1468.md)
+[1487](METRICS_HISTORY_through-1487.md):3047/zone,677 paths. Candidate1489: stable study label lookups260→140/10 synthetic renders.

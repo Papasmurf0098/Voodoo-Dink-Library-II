@@ -1,16 +1,16 @@
 # Prioritized opportunities
 
-Immutable archive manifests are indexed in [README](README.md).
+[Archive index](README.md).
 
 | Priority | Work | Acceptance / guard |
 |---|---|---|
-| 1 | Direct-answer layout | Preserve precise scope and source focus. |
-| 1 | Practical restaurant-service friction | Service UX, exact scope. |
-| 1 | Alternate-market strength variance | 17 alternate, 22 conditional; preserve venue/field scope. |
-| 2 | Evidence breadth | 301 supplements; unresolved releases need label. |
-| 3 | Food/menu coverage | 67 dishes/838 pairings; 65 with NA suggestions. No unsupported allergens/stock. |
-| 4 | Reliability and accessibility | Local data, sources, offline/PDFs, 44px targets; iPhone unverified. |
-| 5 | Maintainability | Immutable history, tests and deployed bytes; no churn. |
+| 1 | Direct answers | Scope and source focus. |
+| 1 | Service UX | Exact scope. |
+| 1 | Strength variance | 17 alternate,22 conditional; no venue inference. |
+| 2 | Evidence | 301 supplements; exact label needed. |
+| 3 | Menu | 67 dishes/838 pairings;65 NA. No allergen/stock inference. |
+| 4 | Reliability/access | Local, sources, offline/PDFs,44px; iPhone unverified. |
+| 5 | Maintainability | Exact history, tests, deploy. |
 
 [Current handoff](NEXT_SESSION.md) · [Research](RESEARCH_AUDIT.md) · [Metrics](METRICS.md) · [Release notes](RELEASE_NOTES.md).
 
@@ -95,3 +95,4 @@ History: [499](BACKLOG_HISTORY_through-499.md); [635](BACKLOG_HISTORY_through-63
 [1453](BACKLOG_HISTORY_through-1453.md)
 
 [1468](BACKLOG_HISTORY_through-1468.md)
+[1487](BACKLOG_HISTORY_through-1487.md)

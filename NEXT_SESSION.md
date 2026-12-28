@@ -37,18 +37,16 @@ a17d8939de3f2f86baf4f19217e3a79a14e74395
 7cafc82dda0377b188ad101b10a730d422dacc0c
 16430f7d451809c36976b7e96fe5c2443203f915
 
-[Archive links](README.md) · [Verified source provenance index](audits/docs-archive-index.json). Legacy anchors.
+[Archive links](README.md) · [Verified source provenance index](audits/docs-archive-index.json).
 [1056](NEXT_SESSION_HISTORY_through-1056.md), [1051](NEXT_SESSION_HISTORY_through-1051.md), [1046](NEXT_SESSION_HISTORY_through-1046.md)
 
 ## Verified 1175
 [1061](NEXT_SESSION_HISTORY_through-1061.md); [1066](NEXT_SESSION_HISTORY_through-1066.md); [1071](NEXT_SESSION_HISTORY_through-1071.md); [1076](NEXT_SESSION_HISTORY_through-1076.md); [1082](NEXT_SESSION_HISTORY_through-1082.md); [1087](NEXT_SESSION_HISTORY_through-1087.md); [1092](NEXT_SESSION_HISTORY_through-1092.md); [1097](NEXT_SESSION_HISTORY_through-1097.md); [1102](NEXT_SESSION_HISTORY_through-1102.md); [1107](NEXT_SESSION_HISTORY_through-1107.md); [1112](NEXT_SESSION_HISTORY_through-1112.md); [1117](NEXT_SESSION_HISTORY_through-1117.md); [1122](NEXT_SESSION_HISTORY_through-1122.md); [1127](NEXT_SESSION_HISTORY_through-1127.md); [1133](NEXT_SESSION_HISTORY_through-1133.md); [1138](NEXT_SESSION_HISTORY_through-1138.md); [1146](NEXT_SESSION_HISTORY_through-1146.md); [1158](NEXT_SESSION_HISTORY_through-1158.md); [1166](NEXT_SESSION_HISTORY_through-1166.md); [1175](NEXT_SESSION_HISTORY_through-1175.md)
 224954e3f5ad80df0694690a17e4d9394438c23b 353df16a840f5bcaed8b037f5ef8632f9ebd0640 0ec962274db03360d3d19f6c4d2ce58d5befe7b4 3b223a666778f379eedc8f11abe0d98b3d7b25e7 5c16b0d3efc62970db29c1db7539843d1377716d
 
-## Verified 1468 (PR339)
-Main 557837d13105a46ffc2fd021639120908c6502c2; tree 3cc0f95946febddeab3959c09e293bc5d57353c0;3005/zone,671 paths. [1468](NEXT_SESSION_HISTORY_through-1468.md).
-
-## Verified 1453 (PR337)
-Main c9eb84163bc3b27d7b92be2b489148412207ad1a; tree a0a8fa4b0693dc523862267d0d2d33bc9d8a2c0d;2969/zone,664 paths. [1453](NEXT_SESSION_HISTORY_through-1453.md) · [X](audits/docs-archive-through-1453.json).
+## Verified 1487 (PR340)
+Main cdfbd9b7ac4d0a71af28dcde44a47a84a00309f9; tree 7c2f332976b4427397696ab30b426eb8f37f4ff5;3047/zone,677 paths. [1487](NEXT_SESSION_HISTORY_through-1487.md)
+[1468](NEXT_SESSION_HISTORY_through-1468.md), [1453](NEXT_SESSION_HISTORY_through-1453.md) [X](audits/docs-archive-through-1453.json)
  [1444](NEXT_SESSION_HISTORY_through-1444.md)
  [1437](NEXT_SESSION_HISTORY_through-1437.md)
 [1432](NEXT_SESSION_HISTORY_through-1432.md)
@@ -164,10 +162,10 @@ Candidate 916;Candidate 915;Candidate 914;Candidate 913;Candidate 912;Candidate 
 
 ## Stable baseline and next priorities
 
-- Catalog: 359 distinct/360 stored,265 spirits; 67 listed/70 dishes,838 editorial pairings;65 with nonalcoholic suggestions;301 supplements.
-- Preserve IDs, dates, training, duplicate sync, local data, provenance, offline Pages. No bottle/rate/allergen/flight inference.
+- 359 distinct/360 stored,265 spirits; 67 listed/70 dishes,838 pairings;65 with NA suggestions;301 supplements.
+- Preserve IDs, dates, originals, duplicate sync, local data, provenance, offline Pages; no bottle/rate/allergen/flight inference.
 - Legacy 813: b6d3ec124cc991adae1304fdae677902e1fe982b; 296 independent samples.
-- Candidate 1487: restore nine README workflow guides lost in 1481; CI340 failed 9/3035 (docs), no merge. Retest.
+- Candidate 1487; Candidate 1488; Candidate 1489; Candidate 1490; Candidate 1491; Candidate 1492; Candidate 1493 scoped prices; Candidate 1494 archive.
 
 History: [499](NEXT_SESSION_HISTORY_through-499.md); [635](NEXT_SESSION_HISTORY_through-635.md); [710](NEXT_SESSION_HISTORY_through-710.md); [813](NEXT_SESSION_HISTORY_through-813.md); [899](NEXT_SESSION_HISTORY_through-899.md).
 Archived Candidate 1088;Candidate 1089;Candidate 1090;Candidate 1091;Candidate 1092 [1092].
