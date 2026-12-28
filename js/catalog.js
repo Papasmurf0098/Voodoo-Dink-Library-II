@@ -510,6 +510,32 @@ function referenceStrengthMatches(strength,query){
   return query.range?value>=query.min&&value<=query.max:value===query.value;
 }
 
+// Library-only conjunction: numeric reference and affirmative primary note
+// are distinct evidence even when both belong to the same catalog profile.
+const STRENGTH_TASTING_CATEGORY_SUBJECTS=Object.freeze({bourbon:'Bourbon',bourbons:'Bourbon','rye whiskey':'Rye whiskey','rye whiskeys':'Rye whiskey','scotch whisky':'Scotch whisky','scotch whiskies':'Scotch whisky','japanese whisky':'Japanese whisky','irish whiskey':'Irish whiskey','tennessee whiskey':'Tennessee whiskey',gin:'Gin',gins:'Gin',rum:'Rum',rums:'Rum',tequila:'Tequila',tequilas:'Tequila',mezcal:'Mezcal',mezcals:'Mezcal',vodka:'Vodka',vodkas:'Vodka',liqueur:'Liqueur',liqueurs:'Liqueur'});
+export function parseLibraryStrengthQuery(query){
+  const ordinary=parseReferenceStrengthQuery(query);
+  if(ordinary)return ordinary;
+  const raw=String(query||'').trim().replace(/\?$/,'').trim();
+  if(raw.length>160)return null;
+  const match=/^(?:which|what) (.+?) ((?:(?:under|below|less than|at most|up to|over|above|more than|at least) )?\d[^ ]*.*?(?:proof|%\s*(?:abv)?|abv)) (?:has|have) ([a-z0-9]+(?: [a-z0-9]+)*) (?:on|in) the (palate|aroma|body|finish)$/i.exec(raw);
+  if(!match)return null;
+  const subject=normalizeText(match[1]),strength=parseReferenceStrengthQuery(match[2]),groups=positiveReferenceGroups(match[3].toLowerCase());
+  if(!strength||!groups)return null;
+  const family=Object.hasOwn(DRINK_QUESTION_FAMILIES,subject)?DRINK_QUESTION_FAMILIES[subject]:'';
+  const category=Object.hasOwn(STRENGTH_TASTING_CATEGORY_SUBJECTS,subject)?STRENGTH_TASTING_CATEGORY_SUBJECTS[subject]:'';
+  if(!family&&!category)return null;
+  const stage=TASTING_STAGES.find(stage=>stage.toLowerCase()===match[4].toLowerCase());
+  return {...strength,family,category,stage,tastingGroups:groups.sets.map(terms=>terms.join(' '))};
+}
+export function referenceStrengthTastingRows(entry,query){
+  if(!query?.stage||!query.tastingGroups?.length)return [];
+  const matches=(line,phrase)=>affirmativeTastingClauses(line).some(clause=>(' '+clause+' ').includes(' '+phrase+' '));
+  const stage=(entry._tastingRows||[]).filter(row=>row.field===query.stage);
+  if(!query.tastingGroups.every(phrase=>stage.some(row=>matches(row.line,phrase))))return [];
+  return stage.filter(row=>query.tastingGroups.some(phrase=>matches(row.line,phrase))).map(({field,line})=>({field,line}));
+}
+
 export function strengthScopeLabel(strength) {
   const scope = strengthScope(strength);
   if (scope === 'reference') return 'Reference ABV';
@@ -1218,28 +1244,37 @@ export function getPublishedRegularDishRates(dish){
 
 // Compare only the recorded amount for the same literal printed portion
 // within the two ordinary meal menus. No per-person or serving-size inference.
-export function compareDishMealPrices(dish){
-  const lunch=getPublishedRegularDishRate(dish,'Lunch'),dinner=getPublishedRegularDishRate(dish,'Dinner'),comparisons=[];
-  if(!lunch||!dinner||lunch.sourceUrl!==dinner.sourceUrl||lunch.checkedAt!==dinner.checkedAt||lunch.portion!==dinner.portion)return {lunch,dinner,comparisons};
+function comparePrintedDishRates(firstRate,secondRate){
+  const comparisons=[];
+  if(!firstRate||!secondRate||firstRate.sourceUrl!==secondRate.sourceUrl||firstRate.checkedAt!==secondRate.checkedAt||firstRate.portion!==secondRate.portion)return comparisons;
   const parts=rate=>{
     const rows=new Map();
-    for(const printed of rate.rate.split(' / ')){
+    for(const printed of String(rate.rate||'').split(' / ')){
       const match=/^\$([0-9]+)(?:\.([0-9]{1,2}))?(?: (small|large|half dozen|dozen))?$/.exec(printed);
       if(!match)return null;
       const key=match[3]||'';
       if(rows.has(key))return null;
       rows.set(key,Number(match[1])*100+Number((match[2]||'').padEnd(2,'0')));
     }
-    // Unlabelled prices are only comparable as recorded base amounts.
     return rows;
   };
-  const l=parts(lunch),d=parts(dinner);
-  if(l&&d)for(const [key,lunchCents] of l){
+  const l=parts(firstRate),d=parts(secondRate);
+  if(l&&d)for(const [key,firstCents] of l){
     if(!d.has(key))continue;
-    const dinnerCents=d.get(key);
-    comparisons.push({label:key||lunch.portion||'listed base amount',lunchCents,dinnerCents,differenceCents:dinnerCents-lunchCents});
+    const secondCents=d.get(key);
+    comparisons.push({label:key||firstRate.portion||'listed base amount',firstCents,secondCents,differenceCents:secondCents-firstCents});
   }
-  return {lunch,dinner,comparisons};
+  return comparisons;
+}
+export function compareDishMealPrices(dish){
+  const lunch=getPublishedRegularDishRate(dish,'Lunch'),dinner=getPublishedRegularDishRate(dish,'Dinner');
+  return {lunch,dinner,comparisons:comparePrintedDishRates(lunch,dinner).map(row=>({label:row.label,lunchCents:row.firstCents,dinnerCents:row.secondCents,differenceCents:row.differenceCents}))};
+}
+// Only an explicitly named ordinary meal. Printed rates can be compared,
+// not a guarantee that different dishes have equivalent sizes or ingredients.
+export function compareDishRegularPrices(first,second,service){
+  const firstRate=getPublishedRegularDishRate(first,service),secondRate=getPublishedRegularDishRate(second,service);
+  return {firstRate,secondRate,comparisons:first?.id!==second?.id?comparePrintedDishRates(firstRate,secondRate):[]};
 }
 
 // Same-dish price changes across ordinary meal menus are a source roster,
@@ -1301,15 +1336,18 @@ export function parseFoodPriceLookupQuery(query){
   const direct=parseRegularDishPriceQuery(query);if(direct)return direct;
   const raw=String(query||'').trim().replace(/\?$/,'').trim();
   const joint=/^(.+?)\s+lists?\s+(.+)$/i.exec(raw);
-  if(!joint)return null;
-  const price=parseRegularDishPriceQuery(joint[1]),words=normalizeText(joint[2]);
-  return price&&positiveReferenceTerms(words)?{...price,componentWords:words}:null;
+  const reverse=joint?null:/^lists?\s+(.+?)\s+((?:(?:under|less than|below|at most|up to|no more than|between)\s+)?\$[0-9].*)$/i.exec(raw);
+  if(!joint&&!reverse)return null;
+  const price=parseRegularDishPriceQuery(joint?joint[1]:reverse[2]),words=normalizeText(joint?joint[2]:reverse[1]);
+  return price&&positiveReferenceGroups(words)?{...price,componentWords:words}:null;
 }
 // Exact source wording is opt-in, unlike broad word-prefix dish search.
 export function parseFoodWordingLookupQuery(query){
-  const match=/^lists?\s+(.+)$/i.exec(String(query||'').trim().replace(/\?$/,'').trim());
+  const raw=String(query||'').trim().replace(/\?$/,'').trim();
+  if(raw.includes('$'))return '';
+  const match=/^lists?\s+(.+)$/i.exec(raw);
   const words=match?normalizeText(match[1]):'';
-  return words&&positiveReferenceTerms(words)?words:'';
+  return words&&positiveReferenceGroups(words)?words:'';
 }
 export function exactFoodWordingQuery(query){
   const raw=String(query||'').trim().replace(/\?$/,'').trim();
@@ -1320,10 +1358,14 @@ export function exactFoodWordingQuery(query){
   const service=dessert?'Dessert':DISH_SERVICES.find(s=>s.toLowerCase()===match[1]?.toLowerCase())||'';
   return {words,componentWords,service};
 }
+export function foodDescriptionWordsMatch(description,words){
+  const groups=words&&positiveReferenceGroups(words),text=' '+normalizeText(description)+' ';
+  return Boolean(groups&&groups.sets.every(terms=>text.includes(' '+terms.join(' ')+' ')));
+}
 export function recordedFoodWordingMatches(dish,words,service=''){
   return Boolean(words&&dish&&dish.status!=='not-found'&&
     (service?DISH_SERVICES.includes(service)&&dishServiceMatches(dish,service):DISH_SERVICES.some(s=>dishServiceMatches(dish,s)))&&
-    (' '+normalizeText(dish.components)+' ').includes(' '+words+' '));
+    foodDescriptionWordsMatch(dish.components,words));
 }
 // Explicit food-only global budget intent. Keep its amount separate from
 // ordinary beverage search; the local food price lookup consumes that amount.
@@ -1431,7 +1473,7 @@ export function matchingRegularDrinkPriceRates(entry,query,section=''){
 }
 export function matchingRegularDishPriceRates(dish,query,service=''){
   if(!query||!['','Lunch','Dinner','Brunch','Dessert'].includes(service)||
-      query.componentWords&&!(' '+normalizeText(dish?.components)+' ').includes(' '+query.componentWords+' '))return [];
+      query.componentWords&&!foodDescriptionWordsMatch(dish?.components,query.componentWords))return [];
   const rates=service==='Dessert'?[getPublishedDessertDishRate(dish)]:service?[getPublishedRegularDishRate(dish,service)]:getPublishedRegularDishRates(dish);
   return rates.filter(Boolean).flatMap(rate=>{
     const parts=rate.rate.split(' / '),matchedParts=parts.filter(part=>regularPricePartMatches(part,query));
@@ -1864,7 +1906,7 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
   const tasting = !state.trainingOnly && !ingredients && state.tastingOnly;
   const stage = tasting&&TASTING_SEARCH_SCOPES.includes(state.tastingStage)?state.tastingStage:'';
   const countStages=tasting&&navigationCounts?.tastingStages;
-  const exactStrength=!state.trainingOnly&&!ingredients&&!tasting?parseReferenceStrengthQuery(state.query):null;
+  const exactStrength=!state.trainingOnly&&!ingredients&&!tasting?parseLibraryStrengthQuery(state.query):null;
   const exactPrice=!state.trainingOnly&&!ingredients&&!tasting?parseRegularDrinkPriceQuery(state.query):null;
   const exactAvailability=!state.trainingOnly&&!ingredients&&!tasting?parseMenuAvailabilityQuery(state.query):null;
   const matchesWords=tokens=>Boolean(tokens?.length)&&terms.every(term=>tokens.some(token=>exactWords?token===term:token.startsWith(term)));
@@ -1887,8 +1929,8 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
       recovery.currentProfiles++;
       if (inCorpus) recovery.current++;
     }
-    const matchesAdditional=Boolean(!exactPrice&&!exactAvailability&&navigationCounts&&matchesStage(entry,ADDITIONAL_TASTING_SCOPE));
-    const matchesTraining=Boolean(!exactPrice&&!exactAvailability&&navigationCounts&&entry._trainingSearch&&terms.every(term=>entry._trainingSearch.includes(term)));
+    const matchesAdditional=Boolean(!exactStrength?.stage&&!exactPrice&&!exactAvailability&&navigationCounts&&matchesStage(entry,ADDITIONAL_TASTING_SCOPE));
+    const matchesTraining=Boolean(!exactStrength?.stage&&!exactPrice&&!exactAvailability&&navigationCounts&&entry._trainingSearch&&terms.every(term=>entry._trainingSearch.includes(term)));
     if (!inCorpus && !matchesAdditional && !matchesTraining && (!countStages||(!entry._tastingTokens?.length&&!entry._tastingStageTokens?.[ADDITIONAL_TASTING_SCOPE]?.length))) return false;
     const familyMatches = state.family === 'All' || entry.family === state.family;
     const categoryMatches = state.category === 'All' || entry.category === canonicalCategory(state.family,state.category);
@@ -1947,6 +1989,7 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
       if (!terms.every(term=>(entry._trainingFieldTokens?.[field] || []).some(token=>field==='ingredients'?ingredientWordMatches(token,term):token.startsWith(term)))) return false;
     } else if(exactStrength) {
       if(!referenceStrengthMatches(entry.strength,exactStrength))return false;
+      if(exactStrength.stage&&((exactStrength.family&&entry.family!==exactStrength.family)||(exactStrength.category&&entry.category!==exactStrength.category)||/^(?:Style expectation|Expected |Reference needs confirmation)/.test(entry._previewLabel||'')||!referenceStrengthTastingRows(entry,exactStrength).length))return false;
     } else if(exactAvailability) {
       const qualifier=getWhiskeyMenuAvailabilityQualifier(entry);
       if(!qualifier||exactAvailability!=='all'&&qualifier.kind!==exactAvailability)return false;
