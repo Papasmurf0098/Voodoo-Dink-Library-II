@@ -28,7 +28,7 @@ import {
   searchMatchContext,
   searchMatchExcerpts,
   searchDishes, prepareDishSearch, searchDishLookup, searchBrunchStandaloneOrdering, KIDS_MENU_REFERENCE, DESSERT_SCOOP_REFERENCE, isDessertScoopQuery, ALLERGEN_GUIDE_LINKS, BRUNCH_ORDERING_REFERENCE, kidsMenuQueryMatch, getMenuOrderingStudyCards, parseFoodPriceLookupQuery, parseRegularDrinkPriceQuery, createRegularPriceQueryReader, matchingRegularDishPriceRates, matchingRegularDrinkPriceRates, getPublishedRegularDrinkPriceRates, searchDishRegularOptions, dishRegularOptionMatches, getDishMenuLinks, getPublishedDishLookupRate, getPublishedRegularDishRate, getPublishedDessertDishRate, getPublishedRegularDishRates, compareDishMealPrices, regularDishPriceNeedsRecheck, getPublishedDishServiceRates, getPublishedLunchComboScope, YOU_PICK_TWO_PRICE_REFERENCE,
-  DISH_SERVICES,DISH_PROGRAMS,DISH_LOOKUP_SERVICES,dishServiceMatches,dishLookupServiceLabel,exactFoodProgramQuery,exactFoodBudgetQuery,exactFoodWordingQuery,parseFoodWordingLookupQuery,recordedFoodWordingMatches,exactFoodMealPriceRosterQuery,parseFoodMealPriceRosterLookup,foodMealPriceRosterMatches,getVenueDishDayShortcut,getVenueBeverageDayShortcut,isVenueDayBeverageQuery,isVenueDayFoodQuery,isVenueDayChoiceQuery,
+  DISH_SERVICES,DISH_PROGRAMS,DISH_LOOKUP_SERVICES,dishServiceMatches,dishLookupServiceLabel,exactFoodProgramQuery,exactFoodBudgetQuery,exactFoodWordingQuery,parseFoodWordingLookupQuery,recordedFoodWordingMatches,exactFoodMealPriceRosterQuery,parseFoodMealPriceRosterLookup,foodMealPriceRosterMatches,prepareDishMealPriceRoster,getVenueDishDayShortcut,getVenueBeverageDayShortcut,isVenueDayBeverageQuery,isVenueDayFoodQuery,isVenueDayChoiceQuery,
   dishSearchAlias, dishServiceContextMatch,
   searchComparison,
   catalogStats,
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1364;
+const APP_REVISION = 1365;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -5601,7 +5601,7 @@ function renderDishLookup({syncStudy=true}={}) {
   if(!recoveryMarker&&priceReturn===document.activeElement)field.focus({preventScroll:true});
   priceReturn.hidden=!recoveryMarker;priceReturn.disabled=!recoveryMarker;
   if(recoveryMarker)priceReturn.textContent='Restore price search · '+recoveryMarker.original;
-  const prepared=optionsOnly||priceQuery||wordingQuery||mealRoster?null:prepareDishSearch(state.food,field.value);
+  const prepared=mealRoster?prepareDishMealPriceRoster(state.food,mealRoster):optionsOnly||priceQuery||wordingQuery?null:prepareDishSearch(state.food,field.value);
   const broadCandidates=value=>kidsScope||allergenScope?[]:(prepared?prepared.search(value):lookupSearch(state.food,field.value,value)).filter(matchesSelection);
   const narrow=rows=>dishLookupExactId?rows.filter(dish=>dish.id===dishLookupExactId):rows;
   const prospectiveBroad=broadCandidates(''),prospective=narrow(prospectiveBroad);
@@ -5672,7 +5672,7 @@ function renderDishLookup({syncStudy=true}={}) {
   const rosterScope=document.querySelector('#dishMealPriceRosterScope');
   if(!mealRoster&&rosterScope.contains(document.activeElement))field.focus({preventScroll:true});
   rosterScope.hidden=!mealRoster;
-  const rosterEligible=mealRoster?state.food.filter(d=>matchesSelection(d)&&foodMealPriceRosterMatches(d,'any',service.value)):[];
+  const rosterEligible=mealRoster?prepared.eligible(service.value).filter(matchesSelection):[];
   const rosterRate=rosterEligible.length?compareDishMealPrices(rosterEligible[0]).lunch:null;
   const rosterMarkup=mealRoster?'Same dish · compare only the recorded regular Lunch and Dinner printed amounts for exactly matched portions. Not a claim of equal serving size or preparation. Specials and combination prices are separate. Confirm current price and portion. '+rosterEligible.length+' dishes with matched printed amounts; '+results.length+' match this question. Select a dish for all recorded components, regular rates, specials and reviewed pairings.'+(rosterRate?` Checked ${escapeHtml(rosterRate.checkedAt)}. <a href="${escapeAttribute(rosterRate.sourceUrl)}" target="_blank" rel="noopener noreferrer">Menu source ↗</a>`:''):'';
   if(rosterScope.innerHTML!==rosterMarkup){if(rosterScope.contains(document.activeElement))field.focus({preventScroll:true});rosterScope.innerHTML=rosterMarkup;}

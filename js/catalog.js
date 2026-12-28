@@ -1253,13 +1253,25 @@ export function exactFoodMealPriceRosterQuery(query){
   const mode=/^(?:which|what) dishes cost more at dinner than lunch$/.test(text)?'dinner-higher':/^(?:which|what) dishes cost more at lunch than dinner$/.test(text)?'lunch-higher':/^(?:which|what) dishes cost the same at (?:lunch and dinner|dinner and lunch)$/.test(text)?'same':'';
   return mode?{words:Object.keys(DISH_MEAL_PRICE_ROSTER_WORDS).find(key=>DISH_MEAL_PRICE_ROSTER_WORDS[key]===mode),mode}:null;
 }
-export function foodMealPriceRosterMatches(dish,mode,service=''){
-  if(!mode||service&&(!['Lunch','Dinner','Dessert'].includes(service)||!dishServiceMatches(dish,service)))return false;
-  const {lunch,dinner,comparisons}=compareDishMealPrices(dish);
+function foodMealPriceRosterServiceMatches(dish,service){
+  return !service||['Lunch','Dinner','Dessert'].includes(service)&&dishServiceMatches(dish,service);
+}
+function foodMealPriceRosterComparisonMatches({lunch,dinner,comparisons},mode){
   if(!comparisons.length)return false;
   if(mode==='any')return true;
   if(mode==='same')return comparisons.length===lunch.rate.split(' / ').length&&comparisons.length===dinner.rate.split(' / ').length&&comparisons.every(row=>row.differenceCents===0);
   return mode==='dinner-higher'?comparisons.some(row=>row.differenceCents>0):mode==='lunch-higher'?comparisons.some(row=>row.differenceCents<0):false;
+}
+export function foodMealPriceRosterMatches(dish,mode,service=''){
+  return Boolean(mode&&foodMealPriceRosterServiceMatches(dish,service)&&foodMealPriceRosterComparisonMatches(compareDishMealPrices(dish),mode));
+}
+// One ephemeral pass per lookup render. Its prospective service counts,
+// current rows and source coverage all reuse exactly the same comparisons.
+// No cache survives a replacement roster or a later render.
+export function prepareDishMealPriceRoster(dishes,mode,compare=compareDishMealPrices){
+  const rows=dishes.map(dish=>{const comparison=compare(dish);return {dish,eligible:foodMealPriceRosterComparisonMatches(comparison,'any'),matches:foodMealPriceRosterComparisonMatches(comparison,mode)};}).sort((a,b)=>a.dish.name.localeCompare(b.dish.name));
+  const select=(service,field)=>rows.filter(row=>row[field]&&foodMealPriceRosterServiceMatches(row.dish,service)).map(row=>row.dish);
+  return {search:(service='')=>select(service,'matches'),eligible:(service='')=>select(service,'eligible')};
 }
 // Explicit currency-only shortcuts. Never reinterpret a dish name or the
 // number in a program name. Only actual base regular-menu rate amounts are
