@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1327;
+const APP_REVISION = 1328;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -6810,7 +6810,7 @@ function openProfile(id, trigger = document.activeElement, {studyTrainingSource=
   state.selectedId = id;
   if(drinkQuestion==='compare'&&drinkCompareId&&drinkCompareId!==id)state.sharedCompareId=drinkCompareId;
   syncUrl({ push: true, depth, parentProfileId });
-  renderProfile(id,{ingredientJump,tastingJump,trainingJump,reverseTraining,reverseCatalog,productNoteJump,studyTrainingSource,studyIngredientSource,drinkQuestion,drinkQuestionUnit,drinkPairingDishId});
+  renderProfile(id,{ingredientJump,tastingJump,trainingJump,reverseTraining,reverseCatalog,productNoteJump,studyTrainingSource,studyIngredientSource,drinkQuestion,drinkQuestionUnit,drinkPairingDishId,selectedPriceMemberOpen:trigger?.matches?.('.regular-price-member-open')});
 }
 
 // Modal opening can defer focus. Retry only explicit source targets,
@@ -6842,7 +6842,7 @@ function focusProfileSource(target,id,retry=false){
     if(canRetry())setTimeout(()=>{if(canRetry()){target.focus({preventScroll:true});resetProfileShellScroll();}},300);
   });
 }
-function renderProfile(id, { fromHistory = false, ingredientJump = false, tastingJump=false, trainingJump=false, reverseTraining=null, reverseCatalog=null, productNoteJump='', studyTrainingSource=null, studyIngredientSource=null, drinkQuestion='', drinkQuestionUnit='', drinkPairingDishId='' } = {}) {
+function renderProfile(id, { fromHistory = false, ingredientJump = false, tastingJump=false, trainingJump=false, reverseTraining=null, reverseCatalog=null, productNoteJump='', studyTrainingSource=null, studyIngredientSource=null, drinkQuestion='', drinkQuestionUnit='', drinkPairingDishId='', selectedPriceMemberOpen=false } = {}) {
   const entry = state.entries.find((item) => item.id === id);
   if (entry && history.state?.voodoo?.selectedId===id && !history.state.voodoo.profileKey) syncUrl();
   if (!entry) {
@@ -7018,7 +7018,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
     const controls=profilePairingNavControls();
     if(controls?.target(drinkPairingDishId)){controls.select.value=drinkPairingDishId;controls.jump.disabled=false;setProfilePairingNavActive(controls,drinkPairingDishId);}
   }
-  const priceQuestionTarget=!fromHistory&&(drinkQuestion==='price'||returnOrigin?.kind==='regular-price-member'&&selectedPriceMemberRate(entry))?elements.profilePanel.querySelector('#profilePriceLookup'):null;
+  const priceQuestionTarget=!fromHistory&&(drinkQuestion==='price'||selectedPriceMemberOpen&&selectedPriceMemberRate(entry))?elements.profilePanel.querySelector('#profilePriceLookup'):null;
   const priceCompareTarget=!fromHistory&&drinkQuestion==='compare'&&drinkQuestionUnit==='price-compare'?elements.profilePanel.querySelector('#compareMenuPriceHeading'):null;
   const originalField=originalCompareField(drinkQuestionUnit);
   const buildCompareTarget=!fromHistory&&drinkQuestion==='compare'&&isOriginalComparison(drinkQuestionUnit)?elements.profilePanel.querySelector(originalField?'#compare-build-heading-'+originalField:'#compareBuildFieldScope')||elements.profilePanel.querySelector('#compareBuildGapTitle'):null;
@@ -7684,17 +7684,20 @@ function restoreMenuAvailabilityFocus(position){
   const note=elements.profilePanel.querySelector('#profileMenuAvailability'),target=position.menuAvailabilityFocus==='note'?note:note?.querySelector('a[href]');
   return target&&menuAvailabilityFocusToken(target)===position.menuAvailabilityFocus?target:null;
 }
-// Bounded same-entry focus for the exact named regular/other-rate detour.
+// Bounded same-entry focus for exact named regular/other-rate and selected placement evidence.
 // No selector or user query is persisted; validate the current evidence.
-const NAMED_BRUNCH_FOCUS_TARGETS=Object.freeze({regular:'#profilePriceLookup',other:'#namedBrunchOtherRate',daily:'#profileBrunchDailyRate',return:'#namedBrunchRegularReturn'});
+const NAMED_BRUNCH_FOCUS_TARGETS=Object.freeze({regular:'#profilePriceLookup',other:'#namedBrunchOtherRate',daily:'#profileBrunchDailyRate',return:'#namedBrunchRegularReturn',member:'#profilePriceLookup','member-source':'#profilePriceLookup a[href]'});
 function namedBrunchFocusToken(target){
   const snapshot=history.state?.voodoo,id=state.selectedId;
-  if(!id||!snapshot?.profileKey||snapshot.selectedId!==id||snapshot.depth!==1||returnId!==id||
-     returnOrigin?.kind!=='drink-question'||returnOrigin.mode!=='price'||state.pendingDish)return '';
+  if(!id||!snapshot?.profileKey||snapshot.selectedId!==id||snapshot.depth!==1||returnId!==id||state.pendingDish)return '';
   const entry=state.entries.find(item=>item.id===id);
-  if(!entry||!namedBrunchOtherRateAvailable(entry)||!filterCatalog([entry],{...state,query:''}).length||
+  if(returnOrigin?.kind==='regular-price-member'){
+    if(!entry||!selectedPriceMemberRate(entry))return '';
+    return ['member','member-source'].find(token=>target===elements.profilePanel.querySelector(NAMED_BRUNCH_FOCUS_TARGETS[token]))||'';
+  }
+  if(returnOrigin?.kind!=='drink-question'||returnOrigin.mode!=='price'||!entry||!namedBrunchOtherRateAvailable(entry)||!filterCatalog([entry],{...state,query:''}).length||
      !elements.profilePanel.querySelector('#namedBrunchOtherRate'))return '';
-  return Object.entries(NAMED_BRUNCH_FOCUS_TARGETS).find(([,selector])=>target===elements.profilePanel.querySelector(selector))?.[0]||'';
+  return Object.entries(NAMED_BRUNCH_FOCUS_TARGETS).find(([token,selector])=>!token.startsWith('member')&&target===elements.profilePanel.querySelector(selector))?.[0]||'';
 }
 function restoreNamedBrunchFocus(position){
   const token=position?.namedBrunchFocus;
