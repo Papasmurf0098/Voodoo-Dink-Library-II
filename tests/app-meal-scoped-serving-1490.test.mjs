@@ -46,11 +46,11 @@ test('meal-scoped source gap and an exact serving remain distinct after same-tab
  }
 });
 
-test('the existing menu-question guide teaches explicit meal suffixes without growing its example roster',async()=>{
+test('the existing menu-question guide teaches explicit meal suffixes with explicit meal wording and original ID preservation',async()=>{
  const u=await mount();
  try{
   u.click('#searchQuestionHelp summary');
   assert.match(u.$('#searchQuestionHelp .search-question-group').textContent,/at lunch, at dinner or at brunch.*How many ounces is Filet at dinner\?.*without borrowing another meal or special/is);
-  assert.equal(u.$('#searchQuestionHelp').querySelectorAll('[data-action="search-question-example"]').length,67);
+  assert.equal(u.$('#searchQuestionHelp').querySelectorAll('[data-action="search-question-example"]').length,72);
  }finally{u.close();}
 });

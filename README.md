@@ -4,7 +4,7 @@
 
 ## Current release
 
-Verified1494: [PR341](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/341), 3063 tests/zone,683 exact paths. Meal prices/portions; Chrome320×568/200%, physical device unverified.
+Verified1501: [PR342](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/342),3082 tests/zone,689 paths. Meal source/guide; Chrome320×568/200%, physical device unverified.
 
 ## Quick guide
 
@@ -22,7 +22,7 @@ Offline repair, 25-PDF pack (14 MB); storage evictable. Close/reopen after updat
 
 ## Development
 
-Serve root over HTTP, not `file://`:
+Serve via HTTP, not `file://`:
 
 ```sh
 python -m http.server 4173
@@ -32,15 +32,15 @@ Node22.22.2+,24.15.0+ or26+:
 
 ```sh
 npm ci --ignore-scripts
-node scripts/update-release-hashes.mjs # after changing protected assets or sw.js
+node scripts/update-release-hashes.mjs # after asset/sw changes
 npm run check
 git diff --check
 cmp data/drinks.json drinks.json
 ```
 
-No build. CI Node22/NY, Node24/UTC; verify exact merge/Pages bytes. [Responsive QA fixture](tests/browser/layout.html): CSS320/390/768×568/720/844; simulated only.
+No build. CI Node22/NY,Node24/UTC; full test suite across both public shards; private/full local unsharded. [Responsive QA fixture](tests/browser/layout.html): simulated.
 
-Core: `data/drinks.json` = `drinks.json`; `data/`, `audits/`, `js/`, original PDFs `assets/build-sheets/`.
+Core: `data/drinks.json` = `drinks.json`; `data/`, `audits/`, `js/`, PDFs `assets/build-sheets/`.
 
 **Never regenerate the reviewed catalog from legacy DOCX.** Preserve provenance, stable IDs/links and identical catalog copies. No invented flavor or producer-as-venue verification.
 
@@ -67,8 +67,8 @@ Archive: G guide,H handoff,B backlog,M metrics,N notes,X manifest.
 - [981](README_HISTORY_through-981.md)[H](NEXT_SESSION_HISTORY_through-981.md)[B](BACKLOG_HISTORY_through-981.md)[M](METRICS_HISTORY_through-981.md)[N](RELEASE_NOTES_HISTORY_through-981.md)
 - [987](README_HISTORY_through-987.md)[H](NEXT_SESSION_HISTORY_through-987.md)[B](BACKLOG_HISTORY_through-987.md)[M](METRICS_HISTORY_through-987.md)[N](RELEASE_NOTES_HISTORY_through-987.md)
 
-992: [G](README_HISTORY_through-992.md); [H](NEXT_SESSION_HISTORY_through-992.md); [B](BACKLOG_HISTORY_through-992.md); [M](METRICS_HISTORY_through-992.md); [N](RELEASE_NOTES_HISTORY_through-992.md).
-Archive only after verified CI/Pages: `python scripts/archive-verified-docs.py SOURCE_REV TARGET_REV MAIN_COMMIT MAIN_TREE`; update links/handoff, test before publication.
+992: [G](README_HISTORY_through-992.md);[H](NEXT_SESSION_HISTORY_through-992.md);[B](BACKLOG_HISTORY_through-992.md);[M](METRICS_HISTORY_through-992.md);[N](RELEASE_NOTES_HISTORY_through-992.md).
+After verified CI/Pages: `python scripts/archive-verified-docs.py SOURCE_REV TARGET_REV MAIN_COMMIT MAIN_TREE`; link/test before publication.
 
 - 999: Guide [H](NEXT_SESSION_HISTORY_through-999.md)[B](BACKLOG_HISTORY_through-999.md)[M](METRICS_HISTORY_through-999.md)[N](RELEASE_NOTES_HISTORY_through-999.md).
 - [1006](README_HISTORY_through-1006.md)[H](NEXT_SESSION_HISTORY_through-1006.md)[B](BACKLOG_HISTORY_through-1006.md)[M](METRICS_HISTORY_through-1006.md)[N](RELEASE_NOTES_HISTORY_through-1006.md)
@@ -79,17 +79,17 @@ Archive only after verified CI/Pages: `python scripts/archive-verified-docs.py S
 - [1035](README_HISTORY_through-1035.md)[H](NEXT_SESSION_HISTORY_through-1035.md)[B](BACKLOG_HISTORY_through-1035.md)[M](METRICS_HISTORY_through-1035.md)[N](RELEASE_NOTES_HISTORY_through-1035.md)
 - [1041](README_HISTORY_through-1041.md)[H](NEXT_SESSION_HISTORY_through-1041.md)[B](BACKLOG_HISTORY_through-1041.md)[M](METRICS_HISTORY_through-1041.md)[N](RELEASE_NOTES_HISTORY_through-1041.md)
 [Archive 1046](README_HISTORY_through-1046.md)
-[H](NEXT_SESSION_HISTORY_through-1046.md); [B](BACKLOG_HISTORY_through-1046.md); [M](METRICS_HISTORY_through-1046.md); [N](RELEASE_NOTES_HISTORY_through-1046.md)
+[H](NEXT_SESSION_HISTORY_through-1046.md);[B](BACKLOG_HISTORY_through-1046.md);[M](METRICS_HISTORY_through-1046.md);[N](RELEASE_NOTES_HISTORY_through-1046.md)
 [Archive 1051](README_HISTORY_through-1051.md)
-[H](NEXT_SESSION_HISTORY_through-1051.md); [B](BACKLOG_HISTORY_through-1051.md); [M](METRICS_HISTORY_through-1051.md); [N](RELEASE_NOTES_HISTORY_through-1051.md)
+[H](NEXT_SESSION_HISTORY_through-1051.md);[B](BACKLOG_HISTORY_through-1051.md);[M](METRICS_HISTORY_through-1051.md);[N](RELEASE_NOTES_HISTORY_through-1051.md)
 [Archive 1056](README_HISTORY_through-1056.md)
-[H](NEXT_SESSION_HISTORY_through-1056.md); [B](BACKLOG_HISTORY_through-1056.md); [M](METRICS_HISTORY_through-1056.md); [N](RELEASE_NOTES_HISTORY_through-1056.md)
+[H](NEXT_SESSION_HISTORY_through-1056.md);[B](BACKLOG_HISTORY_through-1056.md);[M](METRICS_HISTORY_through-1056.md);[N](RELEASE_NOTES_HISTORY_through-1056.md)
 [Archive 1061](README_HISTORY_through-1061.md)
-[H](NEXT_SESSION_HISTORY_through-1061.md); [B](BACKLOG_HISTORY_through-1061.md); [M](METRICS_HISTORY_through-1061.md); [N](RELEASE_NOTES_HISTORY_through-1061.md)
+[H](NEXT_SESSION_HISTORY_through-1061.md);[B](BACKLOG_HISTORY_through-1061.md);[M](METRICS_HISTORY_through-1061.md);[N](RELEASE_NOTES_HISTORY_through-1061.md)
 [Archive 1066](README_HISTORY_through-1066.md)
-[H](NEXT_SESSION_HISTORY_through-1066.md); [B](BACKLOG_HISTORY_through-1066.md); [M](METRICS_HISTORY_through-1066.md); [N](RELEASE_NOTES_HISTORY_through-1066.md)
+[H](NEXT_SESSION_HISTORY_through-1066.md);[B](BACKLOG_HISTORY_through-1066.md);[M](METRICS_HISTORY_through-1066.md);[N](RELEASE_NOTES_HISTORY_through-1066.md)
 [Archive 1071](README_HISTORY_through-1071.md)
-[H](NEXT_SESSION_HISTORY_through-1071.md); [B](BACKLOG_HISTORY_through-1071.md); [M](METRICS_HISTORY_through-1071.md); [N](RELEASE_NOTES_HISTORY_through-1071.md)
+[H](NEXT_SESSION_HISTORY_through-1071.md);[B](BACKLOG_HISTORY_through-1071.md);[M](METRICS_HISTORY_through-1071.md);[N](RELEASE_NOTES_HISTORY_through-1071.md)
 - [1076](README_HISTORY_through-1076.md)[H](NEXT_SESSION_HISTORY_through-1076.md)[B](BACKLOG_HISTORY_through-1076.md)[M](METRICS_HISTORY_through-1076.md)[N](RELEASE_NOTES_HISTORY_through-1076.md);
 - [1082](README_HISTORY_through-1082.md)[H](NEXT_SESSION_HISTORY_through-1082.md)[B](BACKLOG_HISTORY_through-1082.md)[M](METRICS_HISTORY_through-1082.md)[N](RELEASE_NOTES_HISTORY_through-1082.md);
 - [1087](README_HISTORY_through-1087.md)[H](NEXT_SESSION_HISTORY_through-1087.md)[B](BACKLOG_HISTORY_through-1087.md)[M](METRICS_HISTORY_through-1087.md)[N](RELEASE_NOTES_HISTORY_through-1087.md);
@@ -146,3 +146,4 @@ Archive only after verified CI/Pages: `python scripts/archive-verified-docs.py S
 - [1468](README_HISTORY_through-1468.md)[H](NEXT_SESSION_HISTORY_through-1468.md)[B](BACKLOG_HISTORY_through-1468.md)[M](METRICS_HISTORY_through-1468.md)[N](RELEASE_NOTES_HISTORY_through-1468.md)[X](audits/docs-archive-through-1468.json)
 - [1487](README_HISTORY_through-1487.md)[H](NEXT_SESSION_HISTORY_through-1487.md)[B](BACKLOG_HISTORY_through-1487.md)[M](METRICS_HISTORY_through-1487.md)[N](RELEASE_NOTES_HISTORY_through-1487.md)[X](audits/docs-archive-through-1487.json)
 - [1494](README_HISTORY_through-1494.md)[H](NEXT_SESSION_HISTORY_through-1494.md)[B](BACKLOG_HISTORY_through-1494.md)[M](METRICS_HISTORY_through-1494.md)[N](RELEASE_NOTES_HISTORY_through-1494.md)[X](audits/docs-archive-through-1494.json)
+- [1501](README_HISTORY_through-1501.md)[H](NEXT_SESSION_HISTORY_through-1501.md)[B](BACKLOG_HISTORY_through-1501.md)[M](METRICS_HISTORY_through-1501.md)[N](RELEASE_NOTES_HISTORY_through-1501.md)[X](audits/docs-archive-through-1501.json)

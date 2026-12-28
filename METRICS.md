@@ -6,16 +6,16 @@
 | Metric | Result / measurement |
 |---|---|
 | Catalog | 359 distinct/360 stored; all265 spirits reviewed. |
-| Food | 67 listed / 70 stored; 838 editorial pairing suggestions; 65/67 with reviewed nonalcoholic suggestions. |
-| Original training | 25 sheets, 237 exact lines. |
-| Supplemental samples | 301; exact archive. |
-| Physical device | iPhone/VoiceOver/offline unverified. |
-| Live1494 baseline | Chrome320×568/200%,root32: price grid2444px,cols203, cards1019/1416,scope843; doc305/320,0 short targets. First guide chips menu5420/pairing5195px below headings. Remeasure1496/1499/1500. |
+| Food | 67 listed / 70 stored; 838 editorial pairings;65/67 with reviewed NA suggestions. |
+| Training | 25 sheets,237 exact lines. |
+| Supplements | 301; exact archive. |
+| Device | iPhone/VoiceOver/offline unverified. |
+| Live1501 vs1494 | Chrome320×568/200%:price grid2444→1764px; cols203→221; cards1019/1416→677/1079;scope843→645; guide offsets5420/5195→276px; doc305/320. |
 
 [1018](METRICS_HISTORY_through-1018.md) [992](METRICS_HISTORY_through-992.md) [976](METRICS_HISTORY_through-976.md)
 
-History: [499](METRICS_HISTORY_through-499.md); [635](METRICS_HISTORY_through-635.md); [710](METRICS_HISTORY_through-710.md); [813](METRICS_HISTORY_through-813.md); [899](METRICS_HISTORY_through-899.md).
-[1012](METRICS_HISTORY_through-1012.md), [929](METRICS_HISTORY_through-929.md)
+History: [499](METRICS_HISTORY_through-499.md);[635](METRICS_HISTORY_through-635.md);[710](METRICS_HISTORY_through-710.md);[813](METRICS_HISTORY_through-813.md);[899](METRICS_HISTORY_through-899.md).
+[1012](METRICS_HISTORY_through-1012.md),[929](METRICS_HISTORY_through-929.md)
 [939](METRICS_HISTORY_through-939.md)
 [947](METRICS_HISTORY_through-947.md)
 [954](METRICS_HISTORY_through-954.md)
@@ -94,3 +94,4 @@ History: [499](METRICS_HISTORY_through-499.md); [635](METRICS_HISTORY_through-63
 [1468](METRICS_HISTORY_through-1468.md)
 [1487](METRICS_HISTORY_through-1487.md): grid1785→1353px.
 [1494](METRICS_HISTORY_through-1494.md):3063/zone,683 paths; synthetic labels260→140/10 stable renders.
+[1501](METRICS_HISTORY_through-1501.md):3082/zone,689 paths; CI17.6/21.4min full.
