@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1351;
+const APP_REVISION = 1352;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -11453,11 +11453,12 @@ function foodProgramQueryProspect(){
   }
   const budget=exactFoodBudgetQuery(state.query);
   if(!budget)return null;
-  const count=searchDishLookup(state.food,budget.words,'').length;
-  const standalone=searchBrunchStandaloneOrdering(budget.words,'').length;
+  const budgetService=budget.service||'';
+  const count=searchDishLookup(state.food,budget.words,budgetService).length;
+  const standalone=searchBrunchStandaloneOrdering(budget.words,budgetService).length;
   const localPrice=parseRegularDishPriceQuery(document.querySelector('#dishLookupInput').value);
-  const reuse=lookup.open&&document.querySelector('#dishServiceSelect').value===''&&!document.querySelector('#dishRegularOptionsOnly').checked&&JSON.stringify(localPrice)===JSON.stringify(budget.price);
-  return {kind:'budget',service:'',words:budget.words,count,standalone,reuse};
+  const reuse=lookup.open&&document.querySelector('#dishServiceSelect').value===budgetService&&!document.querySelector('#dishRegularOptionsOnly').checked&&!document.querySelector('#dishMatchesOnly').checked&&JSON.stringify(localPrice)===JSON.stringify(budget.price);
+  return {kind:'budget',service:budgetService,words:budget.words,count,standalone,reuse};
 }
 // A selected food source remains explicit; only clear its search words,
 // never the dish or any other drink filter. Only count already-reviewed
@@ -11466,7 +11467,7 @@ function foodProgramPairingRecovery(){
   if(!programReferenceChooserAllowed()||state.foodUnavailable||!state.dish)return null;
   const day=isVenueDayFoodQuery(state.query)||restoredGenericDayFoodContext(selectedGenericDayFoodContext)?getVenueDishDayShortcut(new window.Date()):null;
   const service=exactFoodProgramQuery(state.query)||day?.service,budget=exactFoodBudgetQuery(state.query),dish=state.food.find(row=>row.id===state.dish);
-  if(!dish||!(service?dishServiceMatches(dish,service):budget&&matchingRegularDishPriceRates(dish,budget.price,'').length))return null;
+  if(!dish||!(service?dishServiceMatches(dish,service):budget&&matchingRegularDishPriceRates(dish,budget.price,budget.service||'').length))return null;
   const count=filterCatalog(state.entries,{...state,query:''}).length;
   return count?{count,dish,kind:day?'day-food':service?'program':'budget',day:day?.day,serviceLabel:day?.label}:null;
 }
@@ -11536,7 +11537,7 @@ function renderFoodProgramQueryJump(){
     const component=target.componentWords?exactDishComponentQuestionAnswer(exactDish,target.componentWords):null;
     const text=target.kind==='dish-price'?(target.reuse?'Return to recorded '+target.words+' price ↑':exactDishPriceQuestionLabel(exactDish)):
       target.kind==='dish-detail'?(component?component.label+(target.reuse?' · return to recorded detail ↑':' · open recorded detail'):target.reuse?'Return to recorded '+target.words+' detail ↑':exactDishDetailQuestionLabel(exactDish)):
-      target.kind==='budget'?(target.reuse?'Return to regular food price lookup ↑':'Open regular food price search ('+count+standalone+')'):
+      target.kind==='budget'?(target.reuse?'Return to '+(target.service?label+' ':'')+'regular food price lookup ↑':'Open '+(target.service?label+' ':'')+'regular food price search ('+count+standalone+')'):
       target.kind==='day-food'?(target.reuse?'Return to recorded '+target.day+' · '+label+' lookup ↑':'Recorded '+target.day+' · '+label+' menu ('+count+standalone+') · confirm current service'):
       (target.reuse?'Return to '+label+' food lookup ↑':'Browse '+label+' food menu ('+count+')');
     const compact=Boolean(target.componentWords)||!target.reuse&&['dish-price','dish-detail'].includes(target.kind);

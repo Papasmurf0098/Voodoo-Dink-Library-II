@@ -1241,10 +1241,12 @@ export function parseRegularDishPriceQuery(query){
 // ordinary beverage search; the local food price lookup consumes that amount.
 export function exactFoodBudgetQuery(query){
   const raw=String(query||'').trim().replace(/\?$/,'').trim();
-  const match=/^(?:(?:show(?: me)?|what|which)\s+)?(?:the\s+)?(?:food|dishes|menu dishes)(?:\s+(?:is|are))?\s+(.+)$/i.exec(raw);
-  if(!match)return null;
-  const words=match[1].trim(),price=parseRegularDishPriceQuery(words);
-  return price&&price.valid!==false?{words,price}:null;
+  const scoped=/^(?:(?:show(?: me)?|what|which)\s+)?(?:the\s+)?(?:(lunch|dinner|brunch)\s+(?:food|dishes|menu dishes)|desserts?)(?:\s+(?:is|are|costs?))?\s+(.+)$/i.exec(raw);
+  const match=scoped?null:/^(?:(?:show(?: me)?|what|which)\s+)?(?:the\s+)?(?:food|dishes|menu dishes)(?:\s+(?:is|are))?\s+(.+)$/i.exec(raw);
+  if(!scoped&&!match)return null;
+  const words=(scoped?scoped[2]:match[1]).trim(),price=parseRegularDishPriceQuery(words);
+  const service=scoped?DISH_SERVICES.find(value=>value.toLowerCase()===(scoped[1]||'dessert').toLowerCase()):'';
+  return price&&price.valid!==false?{words,price,...(service?{service}:{})}:null;
 }
 // Drink surfaces can also name the drink corpus explicitly. Food lookup
 // deliberately continues to call the context-neutral price parser.
