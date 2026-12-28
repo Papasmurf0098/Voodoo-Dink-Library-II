@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1337;
+const APP_REVISION = 1338;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -10669,7 +10669,7 @@ function exactNumericComparisonAnswer(entry,second,unit,direction='higher'){
   // avoids repeated names and a misleading detached pair of alternate values.
   if(rows.some(row=>getAlternateStrengthReference(row.item))){
     const line=row=>[row.item.name,row.displayed,row.qualification].filter(Boolean).join(' · ');
-    const blocks=[heading+' · '+line(rows[0]),line(rows[1]),[rank,difference].filter(Boolean).join(' · '),caution];
+    const blocks=[heading+' · '+line(rows[0]),line(rows[1]),[rank,difference].filter(Boolean).join(' · '),'Alternate references are separate from the recorded ranking · '+caution];
     return {label:blocks.join(' · '),blocks,outcome:rank,difference};
   }
   return {label:[heading,...rows.map(row=>row.item.name+' · '+row.displayed),rank,difference,...rows.filter(row=>row.qualification).map(row=>row.item.name+': '+row.qualification),caution].filter(Boolean).join(' · '),outcome:rank,difference};
