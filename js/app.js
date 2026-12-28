@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1331;
+const APP_REVISION = 1332;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -10659,7 +10659,15 @@ function exactNumericComparisonAnswer(entry,second,unit,direction='higher'){
   const both=rows.every(row=>row.known),left=entry.strength?.[number],right=second.strength?.[number];
   const rank=!both?'no numeric ranking':left===right?'equal recorded '+label:((direction==='lower'?left<right:left>right)?entry.name:second.name)+' '+direction+' recorded '+label;
   const difference=both?referenceStrengthDifferenceLabel(left,right,proof):'';
-  return {label:['Recorded '+label+' comparison',...rows.map(row=>row.item.name+' · '+row.displayed),rank,difference,...rows.filter(row=>row.qualification).map(row=>row.item.name+': '+row.qualification),'not confirmed venue bottles or serving size · open comparison'].filter(Boolean).join(' · '),outcome:rank,difference};
+  const heading='Recorded '+label+' comparison',caution='not confirmed venue bottles or serving size · open comparison';
+  // Keep each differing market/sample beside its own recorded drink. This
+  // avoids repeated names and a misleading detached pair of alternate values.
+  if(rows.some(row=>getAlternateStrengthReference(row.item))){
+    const line=row=>[row.item.name,row.displayed,row.qualification].filter(Boolean).join(' · ');
+    const blocks=[heading+' · '+line(rows[0]),line(rows[1]),[rank,difference].filter(Boolean).join(' · '),caution];
+    return {label:blocks.join(' · '),blocks,outcome:rank,difference};
+  }
+  return {label:[heading,...rows.map(row=>row.item.name+' · '+row.displayed),rank,difference,...rows.filter(row=>row.qualification).map(row=>row.item.name+': '+row.qualification),caution].filter(Boolean).join(' · '),outcome:rank,difference};
 }
 function exactStrengthQuestionLabel(entry,unit=''){
   const label=strengthScopeLabel(entry.strength),reference=label==='Reference ABV'&&Number.isFinite(entry.strength?.abv),knownProof=reference&&Number.isFinite(entry.strength?.proof),prefix=(unit==='proof'?(knownProof?'Recorded reference proof':reference?'No recorded proof':'No exact proof assigned'):label)+' · '+entry.name;

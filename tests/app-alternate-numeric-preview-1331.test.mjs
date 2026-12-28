@@ -19,8 +19,8 @@ test('two explicit strength references keep their recorded rank separate from th
   const b=u.$('#drinkQuestionJump');assert.equal(b.hidden,false);const copy=b.textContent;
   assert.match(copy,/Don Julio 70 Cristalino.*80 proof.*Don Julio 1942.*80 proof/is);
   assert.match(copy,/equal recorded proof/i);
-  assert.match(copy,/Don Julio 70 Cristalino:.*35% ABV.*Mexico.*proof not stated/is);
-  assert.match(copy,/Don Julio 1942:.*38% ABV.*Mexico.*proof not stated/is);
+  assert.match(copy,/Don Julio 70 Cristalino.*35% ABV.*Mexico.*proof not stated/is);
+  assert.match(copy,/Don Julio 1942.*38% ABV.*Mexico.*proof not stated/is);
   assert.doesNotMatch(copy,/70 proof|76 proof/);
   assert.match(copy,/not confirmed venue bottles or serving size/i);
  }finally{u.close();}
