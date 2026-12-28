@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1462;
+const APP_REVISION = 1463;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -10736,11 +10736,51 @@ function namedDishServingRows(dish,unit=''){
   if(rows.length===2&&rows[0].text===rows[1].text&&rows[0].checkedAt===rows[1].checkedAt&&rows[0].sourceUrl===rows[1].sourceUrl)return [{...rows[0],service:'Lunch / Dinner'}];
   return rows;
 }
-function namedDishServingLabel(dish,unit){
+// Only explicit special names or a special-only exact dish can activate
+// this source. Shared program aliases (such as Prime Rib Thursday) are not
+// a specific dish, and ordinary Tomahawk/Chicken questions stay regular.
+function namedSpecialServingTarget(intent,exactDish){
+  if(!intent)return null;
+  let dish=exactDish,program='';
+  if(['thursday tomahawk','thursday cajun tomahawk','cajun tomahawk thursday special','thursday special cajun tomahawk'].includes(intent.words)){
+    dish=state.food.find(row=>row.id==='cajun-tomahawk'&&row.status==='listed');program='program:prime-rib-thursday';
+  }else if(dish?.id==='thursday-prime-rib')program='program:prime-rib-thursday';
+  else if(dish?.id==='fried-chicken-lunch-special')program='program:you-pick-2';
+  return dish&&program&&dishServiceMatches(dish,program)?{dish,program,unit:intent.unit}:null;
+}
+function specialServingEvidence(dish,program,unit){
+  if(program==='program:you-pick-2'&&dish.id==='fried-chicken-lunch-special'){
+    const note=exactLunchChoiceEvidence(dish);
+    if(note?.group==='entree'&&note.checkedAt==='2026-12-25'&&/^two-piece fried chicken/i.test(note.specialComponents||''))
+      return {label:unit==='oz'?'Requested ounce portion not stated':'2 pieces',scope:'You Pick 2 entree choice · '+(unit==='oz'?'separate recorded piece count':'Monday–Friday open–3 PM'),sourceUrl:note.sourceUrl,checkedAt:note.checkedAt,detail:note.specialComponents};
+  }
+  if(program==='program:prime-rib-thursday'&&['thursday-prime-rib','cajun-tomahawk'].includes(dish.id)){
+    const rate=getPublishedDishServiceRates(dish).find(row=>row.programId===program);
+    if(!rate)return null;
+    if(dish.id==='cajun-tomahawk'&&rate.detail==='Cut size and accompaniments not restated.')
+      return {label:rate.detail,scope:'Thursday special · dine-in only',sourceUrl:rate.sourceUrl,checkedAt:rate.checkedAt,gap:true};
+    if(dish.id==='thursday-prime-rib'&&/^12 oz House-Smoked Angus Prime Rib;/.test(rate.detail))
+      return {label:unit==='pieces'?'Requested piece count not stated':'12 oz',scope:'Thursday special · dine-in only',sourceUrl:rate.sourceUrl,noteSourceUrl:rate.noteSourceUrl,checkedAt:rate.checkedAt,detail:'Accompaniments not restated.'};
+  }
+  return null;
+}
+function namedSpecialServingLabel(dish,program,unit){
+  const evidence=specialServingEvidence(dish,program,unit);
+  return evidence?(evidence.gap?evidence.scope+' · '+dish.name+' · '+evidence.label:dish.name+' · '+evidence.label+' · '+evidence.scope)+' · checked '+evidence.checkedAt+' · confirm current portion':'No verified special portion for '+dish.name+' · confirm current special';
+}
+function namedSpecialServingMarkup(dish,program,unit){
+  const evidence=specialServingEvidence(dish,program,unit);
+  return '<h3>Recorded special portion</h3><p><strong>'+escapeHtml(namedSpecialServingLabel(dish,program,unit))+'</strong></p>'+
+    (evidence?'<p>'+(evidence.detail?escapeHtml(evidence.detail)+' · ':'')+'<a href="'+escapeAttribute(evidence.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Menu source ↗</a>'+(evidence.noteSourceUrl&&evidence.noteSourceUrl!==evidence.sourceUrl?' · <a href="'+escapeAttribute(evidence.noteSourceUrl)+'" target="_blank" rel="noopener noreferrer">Separate special note ↗</a>':'')+'</p>':'')+
+    '<p>Published specific special or combination choice only; not a confirmation of the actual served amount or cooked weight. Regular menu portions and prices are separate.</p>';
+}
+function namedDishServingLabel(dish,unit,program=''){
+  if(program)return namedSpecialServingLabel(dish,program,unit);
   const rows=namedDishServingRows(dish,unit);
   return rows.length?[dish.name,...rows.map(row=>row.text+' · listed regular '+row.service+' · checked '+row.checkedAt),'confirm current portion'].join(' · '):'No recorded regular portion for '+dish.name+(unit?' in requested '+unit+' unit':'')+' · confirm current service';
 }
-function namedDishServingMarkup(dish,unit){
+function namedDishServingMarkup(dish,unit,program=''){
+  if(program)return namedSpecialServingMarkup(dish,program,unit);
   const rows=namedDishServingRows(dish,unit);
   return '<h3>Recorded regular portion · '+escapeHtml(dish.name)+'</h3>'+(rows.length?rows.map(row=>'<p><strong>'+escapeHtml(row.text)+'</strong> · '+escapeHtml(row.service)+' regular · Checked '+escapeHtml(row.checkedAt)+'. <a href="'+escapeAttribute(row.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Menu source ↗</a></p>').join(''):'<p>No recorded regular portion for this request. Read the named dish and confirm with the kitchen.</p>')+'<p>Published ordinary-menu description only; not a confirmation of actual served amount or cooked weight. Special and combination portions are separate.</p>';
 }
@@ -12210,6 +12250,13 @@ function foodProgramQueryProspect(){
   }
   const mealPriceDish=exactListedDishName(namedDishMealPriceQuestion(state.query)),pricedDish=exactListedDishName(namedPriceQuestionSubject(state.query));
   const servingIntent=namedDishServingQuestion(state.query),servingCandidate=servingIntent?exactListedDishName(servingIntent.words):null,servingDish=servingCandidate&&['Lunch','Dinner'].some(meal=>dishServiceMatches(servingCandidate,meal))?servingCandidate:null;
+  const specialServing=namedSpecialServingTarget(servingIntent,servingCandidate);
+  if(specialServing){
+    const {dish,program,unit}=specialServing,field=document.querySelector('#dishLookupInput'),serviceField=document.querySelector('#dishServiceSelect');
+    const exactLocal=dishLookupExactId===dish.id||(!dishLookupExactId&&searchDishLookup(state.food,field.value,program).length===1);
+    const reuse=lookup.open&&serviceField.value===program&&exactLocal&&exactListedDishName(normalizeText(field.value))?.id===dish.id&&!document.querySelector('#dishRegularOptionsOnly').checked&&!document.querySelector('#dishMatchesOnly').checked;
+    return {kind:'dish-serving',service:program,words:dish.name,count:1,standalone:0,reuse,exactId:dish.id,servingUnit:unit};
+  }
   const mention=namedComponentQuestionIntent(state.query),identity=namedIdentityQuestionIntent(state.query);
   const genericDish=identity&&!identity.drinkOnly&&!exactListedDrinkName(identity.words)?exactListedDishName(identity.words):null;
   const detail=mealPriceDish||pricedDish||servingDish||exactListedDishName(mention?.dishWords||dishDetailQuestionSubject(state.query))||genericDish;
@@ -12367,7 +12414,7 @@ function renderFoodProgramQueryJump(){
     const text=target.kind==='dish-pair-price'?(target.reuse?'Return to recorded '+target.service+' prices · '+target.pair.first.name+' / '+target.pair.second.name+' ↑':pairAnswer.label):
       target.kind==='dish-meal-price'?(target.reuse?'Return to recorded Lunch / Dinner comparison · '+target.words+' ↑':exactDishMealPriceLabel(exactDish)):
       target.kind==='dish-price'?(target.reuse?'Return to recorded '+target.words+' price ↑':exactDishPriceQuestionLabel(exactDish)):
-      target.kind==='dish-serving'?(target.reuse?'Return to recorded '+target.words+' portion ↑':namedDishServingLabel(exactDish,target.servingUnit)):
+      target.kind==='dish-serving'?(target.reuse?'Return to recorded '+target.words+' portion ↑':namedDishServingLabel(exactDish,target.servingUnit,target.service)):
       target.kind==='dish-detail'?(component?component.label+(target.reuse?' · return to recorded detail ↑':' · open recorded detail'):target.reuse?'Return to recorded '+target.words+' detail ↑':exactDishDetailQuestionLabel(exactDish)):
       target.kind==='meal-price-roster'?(target.reuse?'Return to same-dish meal price comparison ↑':'Recorded '+(target.mode==='same'?'equal Lunch / Dinner prices':target.mode==='dinner-higher'?'Dinner higher than Lunch':'Lunch higher than Dinner')+' ('+count+') · compare printed amounts'):
       target.kind==='wording'?(target.reuse?'Return to '+(target.service?label+' ':'')+'recorded wording lookup ↑':'Open '+(target.service?label+' ':'')+'recorded wording '+foodWordingDisplay(target.componentWords)+' ('+count+') · not allergen verification'):
@@ -12409,8 +12456,8 @@ function renderNamedDishPriceReference(){
   const pair=target?.kind==='dish-pair-price'&&target.reuse?target.pair:null;
   if(!dish&&!pair&&panel.contains(document.activeElement))document.querySelector('#dishLookupInput').focus({preventScroll:true});
   panel.hidden=!dish&&!pair;
-  panel.setAttribute('aria-label',target?.kind==='dish-serving'?'Recorded regular dish portion':'Recorded regular dish prices');
-  const markup=pair?dishPairPriceReferenceMarkup(pair):dish?target.kind==='dish-serving'?namedDishServingMarkup(dish,target.servingUnit):target.kind==='dish-meal-price'?dishMealPriceReferenceMarkup(dish):regularDishPricesMarkup(dish,{table:true})||'<p>No recorded regular price for '+escapeHtml(dish.name)+'. Confirm current price and portion; specials and combination charges are separate.</p>':'';
+  panel.setAttribute('aria-label',target?.kind==='dish-serving'?(target.service?'Recorded special dish portion':'Recorded regular dish portion'):'Recorded regular dish prices');
+  const markup=pair?dishPairPriceReferenceMarkup(pair):dish?target.kind==='dish-serving'?namedDishServingMarkup(dish,target.servingUnit,target.service):target.kind==='dish-meal-price'?dishMealPriceReferenceMarkup(dish):regularDishPricesMarkup(dish,{table:true})||'<p>No recorded regular price for '+escapeHtml(dish.name)+'. Confirm current price and portion; specials and combination charges are separate.</p>':'';
   if(panel.innerHTML!==markup){if(panel.contains(document.activeElement))document.querySelector('#dishLookupInput').focus({preventScroll:true});panel.innerHTML=markup;}
 }
 function renderProgramFoodNavigation(){
