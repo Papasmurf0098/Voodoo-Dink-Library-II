@@ -1558,6 +1558,15 @@ export function parseRegularDrinkPriceQuery(query){
   const price=family?parseRegularDishPriceQuery(familyMatch[2]):null;
   return price?{...price,family,...(exactSection?{menuSection:exactSection}:{})}:null;
 }
+// Reword only the terminal primary stage of a valid compound price query.
+// Preserve the actual amount expression, subject and exact affirmative phrase.
+export function changePriceTastingStageQuery(query,stage){
+  const parsed=parseRegularDrinkPriceQuery(query);
+  if(!parsed?.tastingStage||parsed.valid===false||!TASTING_STAGES.includes(stage)||stage===parsed.tastingStage)return '';
+  const target=String(query).trim().replace(/(?:on|in) the (?:palate|aroma|body|finish)\??$/i,(stage==='Palate'?'on':'in')+' the '+stage.toLowerCase()+'?');
+  const next=parseRegularDrinkPriceQuery(target);
+  return next?.tastingStage===stage&&JSON.stringify({...parsed,tastingStage:stage})===JSON.stringify(next)?target:'';
+}
 // One exact input at a time: a stable render may read its price scope
 // for dozens of cards, but the grammar is independent of selected filters.
 export function createRegularPriceQueryReader(parse=parseRegularDrinkPriceQuery){
