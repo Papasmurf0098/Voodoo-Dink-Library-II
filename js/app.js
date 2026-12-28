@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1249;
+const APP_REVISION = 1254;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -3159,6 +3159,7 @@ function renderLibrary() {
   elements.trainingFieldSelect.value = state.trainingOnly ? state.trainingField : '';
   const focused = document.activeElement;
   const focusKey = ['family', 'category', 'scope', 'density'].find((key) => focused?.dataset?.[key]);
+  const activeFilter = elements.activeFilters.contains(focused) && focused?.dataset?.filter;
   const emptyAction = elements.catalogDeck.contains(focused) && focused?.closest('.empty-state') && focused?.dataset?.action;
   const cardKey = elements.catalogDeck.contains(focused) ? ['drinkId', 'favoriteId'].find(key => focused?.dataset?.[key]) : null;
   const cardAttribute = cardKey === 'drinkId' ? 'data-drink-id' : 'data-favorite-id';
@@ -3196,7 +3197,10 @@ function renderLibrary() {
   renderCategories(navigationCounts.categories);
   renderStyleGuide();
   renderStageHeader(results);
-  document.querySelector('#libraryBreadcrumbs').innerHTML = breadcrumbMarkup();
+  const breadcrumb=document.querySelector('#libraryBreadcrumbs'),breadcrumbHtml=breadcrumbMarkup();
+  if(renderedLibraryBreadcrumbMarkup!==breadcrumbHtml||!breadcrumb.firstElementChild){
+    breadcrumb.innerHTML=breadcrumbHtml;renderedLibraryBreadcrumbMarkup=breadcrumbHtml;
+  }
   if (rolodexFamily !== state.family) {
     const index = ROLODEX.findIndex((card) => card.family === state.family);
     if (index >= 0) rolodexIndex = index;
@@ -3224,6 +3228,10 @@ function renderLibrary() {
   document.querySelectorAll('[data-action="random"]').forEach((button) => { button.disabled = noResults; });
   if (focusKey && !focused.isConnected) {
     [...document.querySelectorAll(`[data-${focusKey}]`)].find((node) => node.dataset[focusKey] === focused.dataset[focusKey])?.focus({ preventScroll: true });
+  } else if (activeFilter && !focused.isConnected && !state.selectedId && !elements.catalogDeck.hidden) {
+    // A cross-tab edit can remove the selected Saved group. Don't leave
+    // keyboard focus on the document body or focus an unrelated chip.
+    elements.resultCount.focus({preventScroll:true});
   } else if (emptyAction && !focused.isConnected && !state.selectedId && !elements.catalogDeck.hidden) {
     // The old recovery action may now have a different scope; don't focus it
     // as though it were the same choice.
@@ -3385,7 +3393,22 @@ function renderActiveFilters() {
   `).join('');
   if (markup === renderedFiltersMarkup) return;
   renderedFiltersMarkup = markup;
-  elements.activeFilters.innerHTML = markup;
+  // Retain unchanged chips when another filter disappears or changes.
+  // Removing obsolete nodes first avoids moving or blurring surviving chips.
+  const template=document.createElement('template');
+  template.innerHTML=markup;
+  const wanted=[...template.content.children];
+  const old=new Map([...elements.activeFilters.children].map(node=>[node.dataset.filter,node]));
+  const exact=wanted.map(node=>{
+    const prior=old.get(node.dataset.filter);
+    return prior?.outerHTML===node.outerHTML?prior:node;
+  });
+  const retained=new Set(exact);
+  for(const child of [...elements.activeFilters.children])if(!retained.has(child))child.remove();
+  for(const [index,child] of exact.entries()){
+    const current=elements.activeFilters.children[index]||null;
+    if(current!==child)elements.activeFilters.insertBefore(child,current);
+  }
 }
 
 // Explicit submission can land on a source-only answer or a counted section
@@ -5390,6 +5413,9 @@ function renderDishLookup({syncStudy=true}={}) {
   const focused=deck.contains(document.activeElement)?document.activeElement:null;
   const focusedId=focused?.dataset?.dish;
   const empty=document.querySelector('#dishLookupEmpty');
+  const recoveryFocus=empty.contains(document.activeElement)?document.activeElement:null;
+  const more=document.querySelector('[data-action="dish-lookup-more"]');
+  const moreFocused=document.activeElement===more;
   empty.hidden=kidsScope||allergenScope||scoopScope||standalone.length>0||results.length>0;
   if(!empty.hidden){
     const recorded=lookupSearch(state.food,field.value,service.value).filter(dish=>!dishLookupExactId||dish.id===dishLookupExactId);
@@ -5483,12 +5509,23 @@ function renderDishLookup({syncStudy=true}={}) {
       (replacement||field).focus({preventScroll:true});
     }
   }
-  const more = document.querySelector('[data-action="dish-lookup-more"]');
   more.hidden = visible.length>=results.length;
   more.textContent = `Show ${Math.min(DISH_LOOKUP_STEP,results.length-visible.length)} more dishes`;
   if(syncStudy)syncLocalDishPracticeFromLookup(results);
   if(localDishStudyMode(studyRound?.mode))hideDishPricePracticeClues();
-  else {deck.hidden=false;count.hidden=false;}
+  else {
+    deck.hidden=false;count.hidden=false;
+    // External Saved/group changes can resolve an empty result or shrink
+    // the current preview without any local click to restore keyboard focus.
+    if(recoveryFocus&&(empty.hidden||recoveryFocus.hidden)&&
+       (document.activeElement===recoveryFocus||document.activeElement===document.body)){
+      const target=recoveryFocus.dataset.recovery==='service'?service:
+        recoveryFocus.dataset.recovery==='include'?document.querySelector('#dishMatchesOnly'):field;
+      target.focus({preventScroll:true});
+    }else if(moreFocused&&more.hidden&&(document.activeElement===more||document.activeElement===document.body)){
+      (deck.lastElementChild||field).focus({preventScroll:true});
+    }
+  }
   renderProgramFoodNavigation();
 }
 
@@ -6122,6 +6159,7 @@ function availableTablePriceRecoveryReturn(){
 function renderTablePairing(results){
   const details=document.querySelector('#tablePairing'),select=document.querySelector('#tablePairingSelect'),count=document.querySelector('#tablePairingCount'),deck=document.querySelector('#tablePairingResults'),more=document.querySelector('[data-action="table-pairing-more"]');
   const clear=document.querySelector('[data-action="table-pairing-clear"]'),program=document.querySelector('#tablePairingProgram'),menuContext=document.querySelector('#tablePairingMenuContext'),recover=document.querySelector('[data-action="table-pairing-browse-all"]');
+  const focusedAction=[more,recover].includes(document.activeElement)?document.activeElement:null;
   const field=document.querySelector('#tablePairingSearch'),searchCount=document.querySelector('#tablePairingSearchCount'),searchClear=document.querySelector('[data-action="table-pairing-search-clear"]');
   const orderingJump=details.querySelector('[data-action="table-ordering-reference"]');
   const hideSearch=()=>{field.disabled=true;searchCount.hidden=true;searchClear.hidden=true;orderingJump.hidden=true;delete orderingJump.dataset.reference;delete orderingJump.dataset.count;};
@@ -6304,6 +6342,13 @@ function renderTablePairing(results){
   more.hidden=visible.length===0||visible.length>=matches.length;
   more.textContent=`Show ${Math.min(TABLE_PAIRING_STEP,Math.max(0,matches.length-visible.length))} more (${visible.length}/${matches.length})`;
   if(activeId&&!focused.isConnected&&!details.hidden&&details.open)([...deck.querySelectorAll('[data-drink-id]')].find(n=>n.dataset.drinkId===activeId)||select).focus({preventScroll:true});
+  // Saved changes in another tab can remove a local paging or recovery
+  // action without a click. Keep focus in the same still-visible workflow.
+  if(focusedAction&&focusedAction.hidden&&!details.hidden&&details.open&&
+     (document.activeElement===focusedAction||document.activeElement===document.body)){
+    const target=focusedAction===more?deck.lastElementChild?.querySelector('.table-pairing-open'):null;
+    (target||select).focus({preventScroll:true});
+  }
 }
 
 function renderDishExamples(results) {
@@ -7115,6 +7160,7 @@ function renderRolodex() {
   document.querySelector('#rolodexStatus').textContent = `${String(rolodexIndex + 1).padStart(2, '0')} / ${String(ROLODEX.length).padStart(2, '0')} · ${ROLODEX[rolodexIndex].label}`;
 }
 
+let renderedLibraryBreadcrumbMarkup=null;
 function breadcrumbMarkup(entry) {
   const family = entry?.family || state.family;
   const category = entry?.category || state.category;

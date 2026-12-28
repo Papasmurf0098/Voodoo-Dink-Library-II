@@ -44,13 +44,16 @@ a17d8939de3f2f86baf4f19217e3a79a14e74395
 [1061](NEXT_SESSION_HISTORY_through-1061.md) · [1066](NEXT_SESSION_HISTORY_through-1066.md) · [1071](NEXT_SESSION_HISTORY_through-1071.md) · [1076](NEXT_SESSION_HISTORY_through-1076.md) · [1082](NEXT_SESSION_HISTORY_through-1082.md) · [1087](NEXT_SESSION_HISTORY_through-1087.md) · [1092](NEXT_SESSION_HISTORY_through-1092.md) · [1097](NEXT_SESSION_HISTORY_through-1097.md) · [1102](NEXT_SESSION_HISTORY_through-1102.md) · [1107](NEXT_SESSION_HISTORY_through-1107.md) · [1112](NEXT_SESSION_HISTORY_through-1112.md) · [1117](NEXT_SESSION_HISTORY_through-1117.md) · [1122](NEXT_SESSION_HISTORY_through-1122.md) · [1127](NEXT_SESSION_HISTORY_through-1127.md) · [1133](NEXT_SESSION_HISTORY_through-1133.md) · [1138](NEXT_SESSION_HISTORY_through-1138.md) · [1146](NEXT_SESSION_HISTORY_through-1146.md) · [1158](NEXT_SESSION_HISTORY_through-1158.md) · [1166](NEXT_SESSION_HISTORY_through-1166.md) · [1175](NEXT_SESSION_HISTORY_through-1175.md)
 224954e3f5ad80df0694690a17e4d9394438c23b 353df16a840f5bcaed8b037f5ef8632f9ebd0640 0ec962274db03360d3d19f6c4d2ce58d5befe7b4 3b223a666778f379eedc8f11abe0d98b3d7b25e7 5c16b0d3efc62970db29c1db7539843d1377716d
 
+## Verified 1249 (PR310)
+Main 97eea2cdeb8032f4784294613a44b2a550a26662; tree 01d5de2d379df6b79e45004d1ff065c4af64fcfe; 2,489/zone,508 paths. [Archive](NEXT_SESSION_HISTORY_through-1249.md) · [Manifest](audits/docs-archive-through-1249.json).
+Candidate 1250 stable breadcrumb; Candidate 1251 surviving filter chip focus; Candidate 1252 local dish recovery/More focus; Candidate 1253 archive; Candidate 1254 shared table recovery/More focus. Next: focus continuity and stable renders, full CI and Pages.
+
 ## Verified 1240 (PR309)
-Main 84963e4a0a9a31098b6e6f5198969b575938c5e4; tree 35081fb70dde2d3c38f6ea91e71b61325ee9171a; 2,475/zone,502 paths. [Archive](NEXT_SESSION_HISTORY_through-1240.md) · [Manifest](audits/docs-archive-through-1240.json).
-Candidate 1249 archive. Next: full CI 1241–1249; v40 first-price navigation, Study focus, rapid named detour.
+Main 84963e4a0a9a31098b6e6f5198969b575938c5e4; 2,475/zone,502 paths. [Archive](NEXT_SESSION_HISTORY_through-1240.md). Candidate 1249 archive.
 
 ## Verified 1232 (PR308)
 Main 03b9078c92a3fd053c01fed6bcedd451911a684f; tree e1081e7bdd5e1bee152c25b8553f64197ffc59b5; 2,461/zone,496 paths. [Archive](NEXT_SESSION_HISTORY_through-1232.md)
-Candidate 1248 rapid source focus guard; Candidate 1247 named Brunch price help; Candidate 1246 offscreen named Study focus visibility; Candidate 1245 off-preview price cue and v40 QA; Candidate 1244 exact priced option beyond preview; Candidate 1243 v39 first-price geometry and guide; Candidate 1242 reciprocal price control return; Candidate 1241 first recorded price jump; Candidate 1240 archive. Next: full CI 1233–1240; live v38 named special/detour/shortcut, same-entry recovery.
+Candidate 1248, Candidate 1247, Candidate 1246, Candidate 1245, Candidate 1244, Candidate 1243, Candidate 1242, Candidate 1241, Candidate 1240 · verified archive above.
 
 ## Verified 1225 (PR307)
 Main 8bba8b9a80e5ea8d249cc74b70d9540fd535314e; tree a94dec91d9381e4f7377d72a6e9fad506447bddc; 2,449/zone,490 paths. [Archive](NEXT_SESSION_HISTORY_through-1225.md)
