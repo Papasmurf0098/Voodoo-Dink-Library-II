@@ -9,7 +9,7 @@ test('existing menu and label-check guidance explains direct Brunch portion reca
  }finally{u.close();}
 });
 test('fixed public browser fixtures reproduce exact Brunch recall detour and direct label candidate checklist without private sample data',async()=>{
- const html=readFileSync(new URL('browser/layout.html',import.meta.url),'utf8');assert.match(html,/layout-probe\.mjs\?v=78/);
+ const html=readFileSync(new URL('browser/layout.html',import.meta.url),'utf8');assert.match(html,/layout-probe\.mjs\?v=79/);
  for(const id of ['serving-brunch-egg','label-candidate-checklist'])assert.ok(html.includes('value="'+id+'"'));
  const brunch=new URL(SCENARIOS['serving-brunch-egg'],'https://example.com/library/tests/browser/layout.html'),label=new URL(SCENARIOS['label-candidate-checklist'],'https://example.com/library/tests/browser/layout.html');
  assert.equal(brunch.searchParams.get('q'),'How many eggs in Avocado Toast?');assert.equal(brunch.searchParams.get('family'),'Wine');assert.equal(brunch.searchParams.get('dish'),'raw-oysters');
