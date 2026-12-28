@@ -11638,10 +11638,12 @@ function positionFoodPairingReturn(marker=availablePairingQuestionReturn()){
   const button=document.querySelector('#pairingQuestionReturn'),home=document.querySelector('#pairingQuestionReturnHome'),table=document.querySelector('#tablePairing'),navigation=document.querySelector('#tablePairingResultsNavigation'),title=document.querySelector('#tablePairingResultsTitle'),count=document.querySelector('#tablePairingCount');
   if(!button||!home||!table||!navigation||!title||!count)return;
   const samePair=Boolean(marker?.second&&table.open&&!table.hidden&&tablePairing?.primary===marker.dish&&tablePairing?.second===marker.second);
-  const anchor=samePair?(!navigation.hidden?title:count):home;
-  if(button.previousElementSibling===anchor)return;
+  const beforeCount=samePair&&navigation.hidden,anchor=samePair?(beforeCount?count:title):home;
+  // Keep the result count and its collapsed alternatives adjacent.
+  // Back stays nearby immediately before the count, not between them.
+  if(beforeCount?button.nextElementSibling===anchor:button.previousElementSibling===anchor)return;
   const focused=document.activeElement===button;
-  anchor.after(button);
+  if(beforeCount)anchor.before(button);else anchor.after(button);
   if(focused&&!button.hidden&&!button.disabled)button.focus({preventScroll:true});
 }
 function renderPairingQuestion(){
