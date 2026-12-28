@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1379;
+const APP_REVISION = 1380;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -11758,8 +11758,12 @@ function dishPairPriceReferenceMarkup(pair){
   const rates=[[pair.first,firstRate],[pair.second,secondRate]].map(([dish,rate])=>`<section><h4>${escapeHtml(dish.name)}</h4>${rate?`<p><strong>${escapeHtml(rate.service)} regular ${escapeHtml(rate.rate)}</strong>${rate.portion?' · '+escapeHtml(rate.portion):''} · Checked ${escapeHtml(rate.checkedAt)}. <a href="${escapeAttribute(rate.sourceUrl)}" target="_blank" rel="noopener noreferrer">Menu source ↗</a></p>`:`<p>No recorded ${escapeHtml(pair.service)} price${regularDishPriceNeedsRecheck(dish,pair.service)?' · price needs recheck':''}.</p>`}</section>`).join('');
   const difference=comparisons.length?'<ul>'+comparisons.map(row=>'<li>'+escapeHtml(dishPairPriceDifferenceLabel(pair,row))+'</li>').join('')+'</ul>':'<p>No exact comparable printed amount. Read the separate rates above.</p>';
   const target=foodPairPricePairingTarget(pair);
-  const label=target?'Show '+target.count+' shared reviewed pairing'+(target.count===1?'':'s')+(target.count?'':target.separate?' · browse separate options':' · no shared match in this selection')+(target.prior?' · replace '+target.prior.name:'')+' · keep drink filters (food price is not a drink budget)':'';
-  const action=target?`<button type="button" id="foodPricePairingJump" class="text-button dish-kids-jump" data-action="open-food-price-pairings" data-first="${escapeAttribute(pair.first.id)}" data-second="${escapeAttribute(pair.second.id)}" data-meal="${escapeAttribute(pair.service)}" data-count="${target.count}">${escapeHtml(label)}</button>`:'';
+  const label=target?'Show '+target.count+' shared reviewed pairing'+(target.count===1?'':'s')+(!target.count&&target.separate?' · browse separate options':''):'';
+  // Scope must precede the action visually and remain its accessible
+  // description. Do not cram the entire explanation into a 459px-tall
+  // button at doubled text, or conceal what clicking will replace.
+  const context=target?(target.count?'':target.separate?'No shared match; separate options stay in this selection. ':'No shared match in this selection. ')+(target.prior?'Replace '+target.prior.name+'; ':'')+'Keep drink filters. Food price is not a drink budget.':'';
+  const action=target?`<p id="foodPricePairingContext" class="service-scope">${escapeHtml(context)}</p><button type="button" id="foodPricePairingJump" class="text-button dish-kids-jump" aria-describedby="foodPricePairingContext" data-action="open-food-price-pairings" data-first="${escapeAttribute(pair.first.id)}" data-second="${escapeAttribute(pair.second.id)}" data-meal="${escapeAttribute(pair.service)}" data-count="${target.count}">${escapeHtml(label)}</button>`:'';
   return '<h3>'+escapeHtml(pair.service)+' regular price comparison</h3>'+rates+difference+'<p>Comparison of printed amounts only; not confirmation of equal serving size, preparation or value. Specials, combinations and add-on charges are separate. Confirm current price and portion.</p>'+action;
 }
 function dishMealDifferenceOutcome(row){return row.differenceCents===0?'equal recorded amount':(row.differenceCents>0?'Dinner':'Lunch')+' $'+(Math.abs(row.differenceCents)/100).toFixed(2)+' higher';}
