@@ -166,8 +166,8 @@ Candidate 916;Candidate 915;Candidate 914;Candidate 913;Candidate 912;Candidate 
 
 - Catalog: 359 distinct/360 stored,265 spirits; 67 listed/70 dishes,838 editorial pairings;65 with nonalcoholic suggestions;301 supplements.
 - Preserve IDs, dates, training, duplicate sync, local data, provenance, offline Pages. No bottle/rate/allergen/flight inference.
-- Legacy 813: b6d3ec124cc991adae1304fdae677902e1fe982b; 296 independent samples.
-- Candidate 1487 guides; Candidate 1488 QA; Candidate 1489 label perf; Candidate 1490 meals; Candidate 1491 pairs.
+- Legacy 813: b6d3ec124cc991adae1304fdae677902e1fe982b; 296 samples.
+- Candidate 1487 guides; Candidate 1488 QA; Candidate 1489 label perf; Candidate 1490 meals; Candidate 1491 pairs; Candidate 1492 prices.
 
 History: [499](NEXT_SESSION_HISTORY_through-499.md); [635](NEXT_SESSION_HISTORY_through-635.md); [710](NEXT_SESSION_HISTORY_through-710.md); [813](NEXT_SESSION_HISTORY_through-813.md); [899](NEXT_SESSION_HISTORY_through-899.md).
 Archived Candidate 1088;Candidate 1089;Candidate 1090;Candidate 1091;Candidate 1092 [1092].
