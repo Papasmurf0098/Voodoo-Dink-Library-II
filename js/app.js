@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1345;
+const APP_REVISION = 1346;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -1139,7 +1139,7 @@ function bindEvents() {
   table.addEventListener('toggle',()=>{
     if(table.hidden||!tablePairing||tablePairing.primary!==state.dish||tablePairing.open===table.open)return;
     tablePairing.open=table.open;
-    if(searchTimer)renderLibrary();else renderTablePairing(getFiltered());
+    if(searchTimer)renderLibrary();else renderLocalTablePairing();
     syncUrl();
   });
   const tableSearch=document.querySelector('#tablePairingSearch');
@@ -1147,7 +1147,7 @@ function bindEvents() {
     if(event.isComposing||table.hidden||!table.open||tableSearch.disabled||searchTimer||
        state.selectedId||studyRound||tablePairing?.primary!==state.dish)return;
     tablePairing.query=tableSearch.value.slice(0,100);
-    renderTablePairing(getFiltered());
+    renderLocalTablePairing();
     syncUrl();
   };
   tableSearch.addEventListener('input',commitTableSearch);
@@ -1852,7 +1852,7 @@ function handleClick(event) {
     if(searchTimer||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||
        table.hidden||tablePairing?.primary!==state.dish||actionTarget.hidden||actionTarget.disabled||
        !actionTarget.isConnected||actionTarget!==document.querySelector('#tablePairingJump'))return;
-    tablePairing.open=true;renderTablePairing(getFiltered());syncUrl();
+    tablePairing.open=true;renderLocalTablePairing();syncUrl();
     field.focus({preventScroll:true});field.scrollIntoView?.({block:'center',behavior:'instant'});return;
   }
   if(action==='table-separate-first-price'||action==='table-separate-price-return'){
@@ -1921,7 +1921,7 @@ function handleClick(event) {
     if(searchTimer||state.selectedId||studyRound||table.hidden||!table.open||field.disabled||
        tablePairing?.primary!==state.dish||actionTarget.hidden||!actionTarget.isConnected||
        actionTarget!==table.querySelector('[data-action="table-pairing-search-clear"]'))return;
-    tablePairing.query='';renderTablePairing(getFiltered());syncUrl();field.focus({preventScroll:true});return;
+    tablePairing.query='';renderLocalTablePairing();syncUrl();field.focus({preventScroll:true});return;
   }
   if(action==='table-pairing-swap'){
     const table=document.querySelector('#tablePairing');
@@ -1941,7 +1941,7 @@ function handleClick(event) {
   if(action==='table-pairing-clear'){
     if(state.selectedId||studyRound||!tablePairing?.second||actionTarget.hidden||actionTarget.closest('details:not([open]),[hidden]'))return;
     tablePairing.second='';tablePairing.visible=TABLE_PAIRING_STEP;delete tablePairing.regularOptionsOpen;delete tablePairing.regularPricesOpen;delete tablePairing.separatePreview;delete tablePairing.separateSearch;delete tablePairing.separateReasons;
-    if(searchTimer)renderLibrary();else renderTablePairing(getFiltered());
+    if(searchTimer)renderLibrary();else renderLocalTablePairing();
     syncUrl();document.querySelector('#tablePairingSelect').focus({preventScroll:true});return;
   }
   if(action==='table-pairing-menu-nonalcoholic'){
@@ -1997,7 +1997,7 @@ function handleClick(event) {
   if(action==='table-pairing-more'){
     if(searchTimer||state.selectedId||studyRound||!tablePairing?.second||actionTarget.hidden||actionTarget.closest('details:not([open]),[hidden]'))return;
     const previous=tablePairing.visible;tablePairing.visible+=TABLE_PAIRING_STEP;
-    renderTablePairing(getFiltered());syncUrl();
+    renderLocalTablePairing();syncUrl();
     if(actionTarget.hidden)document.querySelectorAll('#tablePairingResults .table-pairing-open')[previous]?.focus({preventScroll:true});
     return;
   }
@@ -2801,7 +2801,7 @@ function handleChange(event) {
     tablePairing={primary:state.dish,second,open:true,visible:TABLE_PAIRING_STEP,query:tablePairing.query||'',
       ...(second&&tablePairing.second===second&&tablePairing.regularOptionsOpen===second?{regularOptionsOpen:second}:{}),
       ...(second&&tablePairing.second===second&&tablePairing.regularPricesOpen===second?{regularPricesOpen:second}:{})};
-    if(searchTimer)renderLibrary();else renderTablePairing(getFiltered());
+    if(searchTimer)renderLibrary();else renderLocalTablePairing();
     syncUrl();return;
   }
   if(event.target.id==='referenceExploreScope'){
@@ -3843,10 +3843,17 @@ function selectionPriceMarkup({programRate,regularRate,priceRecheck,lookupRates=
 // Compare only like-for-like regular placements; never rank distinct menu
 // sections, source dates or unlike units against each other. The opt-in scan
 // uses the full current result set, not just its first rendered page.
+function regularPriceOverviewTableScope(priceQuery){
+  if(priceQuery?.kind!=='overview'||state.foodUnavailable||state.pendingDish||
+     !tablePairing?.open||tablePairing.primary!==state.dish||!tablePairing.second||tablePairing.second===state.dish)return null;
+  const first=state.food.find(d=>d.id===state.dish&&d.status==='listed'),second=state.food.find(d=>d.id===tablePairing.second&&d.status==='listed');
+  return first&&second?{first,second,key:JSON.stringify([first.id,second.id])}:null;
+}
 function regularPricePlacementGroups(results,scope,priceQuery=null){
+  const tableScope=regularPriceOverviewTableScope(priceQuery);
   const placements=new Map(),section=priceQuery?(priceQuery.menuSection||state.menuSection):(scope.startsWith('section:')?scope.slice(8):'');
   for(const entry of results){
-    if(entry.duplicateOf||scope.startsWith('family:')&&entry.family!==scope.slice(7))continue;
+    if(entry.duplicateOf||scope.startsWith('family:')&&entry.family!==scope.slice(7)||tableScope&&!hasExactTablePairing(entry,tableScope.first.id,tableScope.second.id))continue;
     const matching=priceQuery?new Set(matchingRegularDrinkPriceRates(entry,priceQuery,state.menuSection).map(comparableRegularRate).filter(Boolean).map(rate=>JSON.stringify([rate.key,rate.cents]))):null;
     for(const rate of getPublishedRegularDrinkPriceRates(entry,section)){
       const comparable=comparableRegularRate(rate);if(!comparable)continue;
@@ -3864,7 +3871,8 @@ function renderRegularPriceComparison(results,scope,active,priceQuery=null){
   const overview=priceQuery?.kind==='overview',highest=overview&&priceQuery.extreme==='highest';
   const summary=details.querySelector('summary'),summaryLabel=(overview?(highest?'Highest':'Lowest')+' recorded amounts by placement':'Compare recorded amounts by placement')+(groups.length?' ('+groups.length+')':'');
   if(summary.textContent!==summaryLabel)summary.textContent=summaryLabel;
-  const scopeNote=details.querySelector('#drinkRegularPriceComparisonScope'),scopeLabel=(priceQuery?'Only amounts matching your price question; same dated placement and unit.':'Only same dated placement and unit.')+' Specials, unmatched and single-record placements remain separate; not an overall rank.';
+  const tableScope=regularPriceOverviewTableScope(priceQuery);
+  const scopeNote=details.querySelector('#drinkRegularPriceComparisonScope'),scopeLabel=(tableScope?'Reviewed suggestions for both '+tableScope.first.name+' and '+tableScope.second.name+' only. Library cards still match the first dish. ':'')+(priceQuery?'Only amounts matching your price question; same dated placement and unit.':'Only same dated placement and unit.')+' Specials, unmatched and single-record placements remain separate; not an overall rank.';
   if(scopeNote.textContent!==scopeLabel)scopeNote.textContent=scopeLabel;
   const money=(cents,unit)=>'$'+(cents/100).toFixed(cents%100?2:0)+(unit?' '+unit:'');
   const names=rows=>rows.slice(0,3).map(row=>row.entry.name).join(', ')+(rows.length>3?' +'+(rows.length-3)+' more':'');
@@ -3876,7 +3884,7 @@ function renderRegularPriceComparison(results,scope,active,priceQuery=null){
     const members='<details class="regular-price-group-members"><summary aria-label="'+escapeAttribute(heading+': see all '+rows.length+' priced profiles')+'">See all '+rows.length+' priced profiles</summary><ul>'+rows.map(row=>'<li><button type="button" class="regular-price-member-open" data-drink-id="'+escapeAttribute(row.entry.id)+'" data-price-placement="'+escapeAttribute(key)+'" aria-label="'+escapeAttribute('Open '+row.entry.name+' · '+heading+' price reference')+'"><span>'+escapeHtml(row.entry.name)+'</span></button> · <strong>'+escapeHtml(money(row.cents,unit))+'</strong></li>').join('')+'</ul></details>';
     return '<li data-regular-price-group><b>'+escapeHtml(heading)+'</b> · '+value+'<small>'+escapeHtml(unit||'unit not separately stated')+(rate.window?' · '+escapeHtml(rate.window):'')+' · checked '+escapeHtml(rate.checkedAt)+' · <a href="'+escapeAttribute(rate.sourceUrl)+'" target="_blank" rel="noopener noreferrer" aria-label="'+escapeAttribute('Read '+heading+' menu price source checked '+rate.checkedAt+' (opens in a new tab)')+'">Menu source ↗</a></small>'+members+'</li>';
   }).join('');
-  const signature=groups.length?JSON.stringify([scope,state.query,state.scope,state.savedGroup,groups.map(g=>[g.key,g.rows.map(r=>[r.entry.id,r.cents])]),markup]):'';
+  const signature=groups.length?JSON.stringify([scope,state.query,state.scope,state.savedGroup,tableScope?.key||'',groups.map(g=>[g.key,g.rows.map(r=>[r.entry.id,r.cents])]),markup]):'';
   if(signature!==renderedRegularPriceComparisonSignature){
     if(details.contains(document.activeElement)){const toggle=document.querySelector('#regularPriceScanToggle');(toggle.hidden?elements.resultCount:toggle).focus({preventScroll:true});}
     details.open=Boolean(overview&&groups.length);if(list.innerHTML!==markup)list.innerHTML=markup;renderedRegularPriceComparisonSignature=signature;
@@ -3905,7 +3913,9 @@ function renderRecordedQueryNotes(results,visible,exactPrice=activeRegularDrinkP
   const priceNote=document.querySelector('#drinkPriceLookupScope');
   const matchedSource=exactPrice?visible.flatMap(entry=>matchingRegularDrinkPriceRates(entry,exactPrice,state.menuSection))[0]:null;
   const priceLink=matchedSource&&safeUrl(matchedSource.sourceUrl);
-  const overviewNote=exactPrice?.kind==='overview'?(exactPrice.extreme==='highest'?'Highest':'Lowest')+' recorded prices within comparable placements, not an overall rank. Single or unmatched placements remain in results. ':'';
+  const tableScope=regularPriceOverviewTableScope(exactPrice);
+  const tableOverviewNote=tableScope?(regularPricePlacementGroups(results,'query',exactPrice).length?'Comparison covers both reviewed dishes. ':'No comparable shared placement for both dishes. ')+'Library cards still match the first dish. ':'';
+  const overviewNote=exactPrice?.kind==='overview'?(exactPrice.extreme==='highest'?'Highest':'Lowest')+' recorded prices within comparable placements, not an overall rank. Single or unmatched placements remain in results. '+tableOverviewNote:'';
   const noteMarkup=exactPrice?'<p id="drinkPriceLookupSummary">'+overviewNote+'Regular prices; units differ. Confirm current price, unit and service.'+regularPriceRangeNote(exactPrice)+(regularPriceSubjectNote(exactPrice)?' '+escapeHtml(regularPriceSubjectNote(exactPrice)):'')+'</p>'+(priceLink?`<p>Checked ${escapeHtml(matchedSource.checkedAt)}. <a href="${escapeAttribute(priceLink)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular drink menu price source (opens in a new tab)">Menu source ↗</a></p>`:'')+'<details id="drinkPriceLookupDetails" class="price-lookup-details"><summary>Price details</summary><p>At least one listed amount per match; '+(overviewNote?'no budget set.':'not a common per-person or per-drink budget.')+' Specials and unknown prices separate.</p></details>':'';
   // Native disclosure state survives stable rerenders, but never carries
   // between different exact price questions or changed source evidence.
@@ -6356,6 +6366,15 @@ function availableTablePriceRecoveryReturn(){
   const route=location.pathname+location.search;
   return routeUrl(location.pathname,state)===route?validTablePriceRecoveryReturn(history.state?.voodoo?.tablePriceRecoveryReturn,route):null;
 }
+function renderLocalTablePairing(){
+  const results=getFiltered();
+  renderTablePairing(results);
+  const price=activeRegularDrinkPriceQuery();
+  if(price?.kind==='overview'&&!state.selectedId&&!studyRound){
+    renderRecordedQueryNotes(results,results.slice(0,state.visible),price);
+    renderRegularPriceComparison(results,regularPriceScanKey(),false,price);
+  }
+}
 function renderTablePairing(results){
   const details=document.querySelector('#tablePairing'),select=document.querySelector('#tablePairingSelect'),count=document.querySelector('#tablePairingCount'),deck=document.querySelector('#tablePairingResults'),more=document.querySelector('[data-action="table-pairing-more"]');
   const clear=document.querySelector('[data-action="table-pairing-clear"]'),program=document.querySelector('#tablePairingProgram'),menuContext=document.querySelector('#tablePairingMenuContext'),recover=document.querySelector('[data-action="table-pairing-browse-all"]');
@@ -6798,7 +6817,7 @@ function openProfile(id, trigger = document.activeElement, {studyTrainingSource=
     state.scrollY = window.scrollY;
     returnId = id;
     returnOrigin = drinkQuestion ? {kind:'drink-question',mode:drinkQuestion,...(drinkQuestion==='compare'?{second:drinkCompareId}:drinkQuestion==='pairing-check'?{dish:drinkPairingDishId}:{})}
-      : trigger?.matches?.('.regular-price-member-open') ? {kind:'regular-price-member',placement:trigger.dataset.pricePlacement,scope:activeRegularDrinkPriceQuery()?'':regularPriceScanKey(),route:routeUrl(location.pathname,{...state,dish:state.pendingDish||state.dish}),savedGroup:state.savedGroup}
+      : trigger?.matches?.('.regular-price-member-open') ? {kind:'regular-price-member',placement:trigger.dataset.pricePlacement,scope:activeRegularDrinkPriceQuery()?'':regularPriceScanKey(),...(regularPriceOverviewTableScope(activeRegularDrinkPriceQuery())?{overviewTable:regularPriceOverviewTableScope(activeRegularDrinkPriceQuery()).key}:{}),route:routeUrl(location.pathname,{...state,dish:state.pendingDish||state.dish}),savedGroup:state.savedGroup}
       : trigger?.matches?.('.supplemental-result-link') ? {kind:'supplemental',product:productNoteJump}
       : trigger?.matches?.('.table-separate-open') ? {kind:'table-separate',dish:state.dish,second:tablePairing?.second,choice:trigger.dataset.separateDish,scopeKey:separateTableSelection()?.key}
       : trigger?.id==='tableDrinkOpen' ? {kind:'table-pairing',dish:state.dish,second:tablePairing?.second,picker:true}
@@ -7257,7 +7276,7 @@ function collectionReturnTarget(origin,id) {
   if(origin?.kind==='regular-price-member'){
     const price=activeRegularDrinkPriceQuery(),scope=regularPriceScanKey(),results=getFiltered();
     if(origin.route!==routeUrl(location.pathname,{...state,dish:state.pendingDish||state.dish})||origin.savedGroup!==state.savedGroup||
-       origin.scope!==(price?'':scope)||!price&&!scope||studyRound||searchTimer||searchComposing||
+       origin.scope!==(price?'':scope)||(origin.overviewTable||'')!==(regularPriceOverviewTableScope(price)?.key||'')||!price&&!scope||studyRound||searchTimer||searchComposing||
        !regularPricePlacementGroups(results,price?'query':scope,price).some(group=>group.key===origin.placement&&group.rows.some(row=>row.entry.id===id)))return elements.resultCount;
     if(!price&&regularPriceScanScope!==scope){regularPriceScanScope=scope;renderResults({results});}
     const detail=document.querySelector('#drinkRegularPriceComparison');
@@ -9777,7 +9796,7 @@ function profileRegularPriceShortcutMarkup(entry){
 function selectedPriceMemberRate(entry){
   const origin=returnOrigin,price=activeRegularDrinkPriceQuery(),scope=regularPriceScanKey();
   if(studyRound||origin?.kind!=='regular-price-member'||returnId!==entry.id||state.selectedId!==entry.id||
-     history.state?.voodoo?.depth!==1||origin.savedGroup!==state.savedGroup||origin.scope!==(price?'':scope)||!price&&!scope||
+     history.state?.voodoo?.depth!==1||origin.savedGroup!==state.savedGroup||origin.scope!==(price?'':scope)||(origin.overviewTable||'')!==(regularPriceOverviewTableScope(price)?.key||'')||!price&&!scope||
      origin.route!==routeUrl(location.pathname,{...state,selectedId:null,dish:state.pendingDish||state.dish}))return null;
   const group=regularPricePlacementGroups(getFiltered(),price?'query':scope,price).find(item=>item.key===origin.placement);
   const member=group?.rows.find(row=>row.entry.id===entry.id);
