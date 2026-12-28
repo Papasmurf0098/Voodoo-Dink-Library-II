@@ -15,7 +15,7 @@ import {
   STRENGTH_SCOPES,
   REFERENCE_ABV_RANGES,
   hasNumericStrength,
-  strengthScope, strengthScopeLabel, recordedStrengthConflict, needsLabelCheck, parseReferenceStrengthQuery, parseLibraryStrengthQuery, strengthTastingSubject, unlimitedStrengthTastingQuery, changeStrengthTastingStageQuery, referenceStrengthTastingRows, formatReferenceStrengthQuery,
+  strengthScope, strengthScopeLabel, recordedStrengthConflict, needsLabelCheck, parseReferenceStrengthQuery, parseLibraryStrengthQuery, strengthTastingSubject, unlimitedStrengthTastingQuery, changeStrengthTastingStageQuery, referenceStrengthTastingRows, parseCrossStageTastingQuery, crossStageTastingRows, formatReferenceStrengthQuery,
   studyEvidence, referenceStrengthEvidence, referenceStrengthStudyEligible, explicitStrengthUnitEvidence, sourceMatchedStrength,
   trainingMatchLines,
   ingredientMatchLines, isQuotedWordQuery, createScopedReferenceProspectCache, createExactPairProspectCache, resolveStudyRoster,
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1438;
+const APP_REVISION = 1439;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -3522,6 +3522,8 @@ function renderStageHeader(filtered) {
   if (state.trainingOnly) descriptors.push(state.trainingField ? 'Training · '+TRAINING_FIELDS[state.trainingField] : 'Original training sheets');
   if(state.ingredientsOnly)descriptors.push('Ingredient references');
   if(state.tastingOnly)descriptors.push(state.tastingStage?'Tasting · '+state.tastingStage:'Tasting notes');
+  const cross=activeCrossStageTastingQuery();
+  if(cross)descriptors.push((cross.independent?'Both exact stages of one separate independent review':'Both exact recorded stages')+' · '+cross.stages.map(row=>row.stage+': '+row.words).join(' and ')+' · not verified venue taste');
   if (state.query) descriptors.push(`“${state.query}”`);
   const reference=filtered.length?'':sourceOnlyReferenceLabel();
   const summary = descriptors.length
@@ -3764,6 +3766,9 @@ function renderMenuScopeRecovery(navigationCounts,resultCount){
 }
 function activeMenuAvailabilityQuery(){
   return !state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly?parseMenuAvailabilityQuery(state.query):null;
+}
+function activeCrossStageTastingQuery(){
+  return !state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly?parseCrossStageTastingQuery(state.query):null;
 }
 function activeExactStrengthQuery(){
   return !state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly?parseLibraryStrengthQuery(state.query):null;
@@ -6969,6 +6974,12 @@ function tastingCardMarkup(entry,{pairing=false}={}) {
 }
 
 function searchContextMarkup(entry) {
+  const cross=activeCrossStageTastingQuery();
+  if(cross){
+    const rows=crossStageTastingRows(entry,cross),ref=cross.independent?getIndependentTastingReference(entry):null,context=tastingSummary(entry);
+    const scope=cross.independent?(ref?ref.sourceName+' · '+ref.dateLabel+' · separate reviewed sample':'Separate independent review'):[context.label,context.scope].filter(Boolean).join(' · ');
+    return rows.length?`<div class="card-search-context"><strong>Both exact recorded stages · ${escapeHtml(scope)}</strong><ul class="card-search-excerpts">${rows.map(row=>`<li><b>${escapeHtml(row.field)}:</b> ${escapeHtml(row.line)}</li>`).join('')}</ul><small>Not verified venue taste; confirm bottle or recipe.</small></div>`:'';
+  }
   const price=activeRegularDrinkPriceQuery();
   if(price?.ingredientWords)return ingredientCardMarkup(entry,'"'+price.ingredientWords+'"');
   const strength=activeExactStrengthQuery();
@@ -7878,7 +7889,7 @@ function activeSavedGroup() {
 function getFiltered(navigationCounts = null) {
   const group = state.scope === 'favorites' ? activeSavedGroup() : null;
   const members = group ? new Set(group.ids) : null;
-  if(navigationCounts)navigationCounts.supplementalCandidates=(!state.tastingOnly&&!state.pendingDish&&!activeExactStrengthQuery()&&!activeRegularDrinkPriceQuery()&&!activeMenuAvailabilityQuery()&&!((state.ingredientsOnly||state.trainingOnly&&state.trainingField==='ingredients')&&isQuotedWordQuery(state.query)))?findSupplementalProductMatches(supplementalRecipeReferences,state.query,{trainingOnly:state.trainingOnly,trainingField:state.trainingField}):new Map();
+  if(navigationCounts)navigationCounts.supplementalCandidates=(!state.tastingOnly&&!state.pendingDish&&!activeExactStrengthQuery()&&!activeCrossStageTastingQuery()&&!activeRegularDrinkPriceQuery()&&!activeMenuAvailabilityQuery()&&!((state.ingredientsOnly||state.trainingOnly&&state.trainingField==='ingredients')&&isQuotedWordQuery(state.query)))?findSupplementalProductMatches(supplementalRecipeReferences,state.query,{trainingOnly:state.trainingOnly,trainingField:state.trainingField}):new Map();
   const filtered = filterCatalog(state.entries, state, {navigationCounts,members});
   if (state.scope === 'recent') {
     const order = new Map(state.recent.map((id, index) => [id, index]));

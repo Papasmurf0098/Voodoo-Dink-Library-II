@@ -563,6 +563,30 @@ export function parseLibraryStrengthQuery(query){
   const stage=TASTING_STAGES.find(stage=>stage.toLowerCase()===match[3].toLowerCase());
   return {...strength,...subject,stage,tastingGroups:groups.sets.map(terms=>terms.join(' '))};
 }
+// Cross-stage positive words: both complete phrases must occur in the
+// specified distinct stages of one primary reference or one independent review.
+export function parseCrossStageTastingQuery(query){
+  const raw=String(query||'').trim().replace(/\?$/,'').trim().replace(/\s+/g,' ').toLowerCase();
+  if(raw.length>160)return null;
+  const review=/^(?:which|what) (.+?) have ([a-z0-9]+(?: [a-z0-9]+)*) (?:on|in) independent (aroma|nose|palate|texture|finish) notes and ([a-z0-9]+(?: [a-z0-9]+)*) (?:on|in) independent (aroma|nose|palate|texture|finish) notes$/.exec(raw);
+  const primary=review?null:/^(?:which|what) (.+?) have ([a-z0-9]+(?: [a-z0-9]+)*) (?:on|in) the (aroma|nose|palate|body|finish) and ([a-z0-9]+(?: [a-z0-9]+)*) (?:on|in) the (aroma|nose|palate|body|finish)$/.exec(raw);
+  const match=review||primary;if(!match)return null;
+  const subject=match[1]==='drinks'?{family:'',category:'',subject:'drinks'}:strengthTastingSubject(match[1]);
+  const first=positiveReferenceTerms(match[2]),second=positiveReferenceTerms(match[4]);
+  if(!subject||!first||!second||first.length+second.length>5)return null;
+  const canonical=word=>review?(['palate','texture'].includes(word)?'Additional palate / texture':word==='finish'?'Additional finish':'Additional aroma'):word==='nose'?'Aroma':word[0].toUpperCase()+word.slice(1);
+  const stages=[{stage:canonical(match[3]),words:match[2]},{stage:canonical(match[5]),words:match[4]}];
+  return stages[0].stage!==stages[1].stage?{...subject,independent:Boolean(review),stages}:null;
+}
+export function crossStageTastingRows(entry,query){
+  if(!query?.stages||query.stages.length!==2||query.family&&entry.family!==query.family||query.category&&entry.category!==query.category||!query.independent&&/^Reference needs confirmation/.test(entry._previewLabel||''))return [];
+  const source=query.independent?entry._additionalTastingRows||[]:entry._tastingRows||[];
+  const rows=query.stages.map(({stage,words})=>{
+    const fields=query.independent?ADDITIONAL_STAGE_FIELDS[stage]:[stage];
+    return fields?source.filter(row=>fields.includes(row.field)&&affirmativeTastingClauses(row.line).some(clause=>(' '+clause+' ').includes(' '+words+' '))).map(row=>({field:row.field,line:row.line})):[];
+  });
+  return rows.every(part=>part.length)?rows.flat():[];
+}
 export function referenceStrengthTastingRows(entry,query){
   if(!query?.stage||!query.tastingGroups?.length)return [];
   const matches=(line,phrase)=>affirmativeTastingClauses(line).some(clause=>(' '+clause+' ').includes(' '+phrase+' '));
@@ -1942,6 +1966,7 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
   const stage = tasting&&TASTING_SEARCH_SCOPES.includes(state.tastingStage)?state.tastingStage:'';
   const countStages=tasting&&navigationCounts?.tastingStages;
   const exactStrength=!state.trainingOnly&&!ingredients&&!tasting?parseLibraryStrengthQuery(state.query):null;
+  const crossStage=!state.trainingOnly&&!ingredients&&!tasting?parseCrossStageTastingQuery(state.query):null;
   const exactPrice=!state.trainingOnly&&!ingredients&&!tasting?parseRegularDrinkPriceQuery(state.query):null;
   const exactAvailability=!state.trainingOnly&&!ingredients&&!tasting?parseMenuAvailabilityQuery(state.query):null;
   const matchesWords=tokens=>Boolean(tokens?.length)&&terms.every(term=>tokens.some(token=>exactWords?token===term:token.startsWith(term)));
@@ -1964,8 +1989,8 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
       recovery.currentProfiles++;
       if (inCorpus) recovery.current++;
     }
-    const matchesAdditional=Boolean(!exactStrength?.stage&&!exactPrice&&!exactAvailability&&navigationCounts&&matchesStage(entry,ADDITIONAL_TASTING_SCOPE));
-    const matchesTraining=Boolean(!exactStrength?.stage&&!exactPrice&&!exactAvailability&&navigationCounts&&entry._trainingSearch&&terms.every(term=>entry._trainingSearch.includes(term)));
+    const matchesAdditional=Boolean(!exactStrength?.stage&&!crossStage&&!exactPrice&&!exactAvailability&&navigationCounts&&matchesStage(entry,ADDITIONAL_TASTING_SCOPE));
+    const matchesTraining=Boolean(!exactStrength?.stage&&!crossStage&&!exactPrice&&!exactAvailability&&navigationCounts&&entry._trainingSearch&&terms.every(term=>entry._trainingSearch.includes(term)));
     if (!inCorpus && !matchesAdditional && !matchesTraining && (!countStages||(!entry._tastingTokens?.length&&!entry._tastingStageTokens?.[ADDITIONAL_TASTING_SCOPE]?.length))) return false;
     const familyMatches = state.family === 'All' || entry.family === state.family;
     const categoryMatches = state.category === 'All' || entry.category === canonicalCategory(state.family,state.category);
@@ -2022,6 +2047,8 @@ export function filterCatalog(entries, state, {navigationCounts=null,members=nul
       // An explicit field uses word prefixes, so "ice" does not match "juice".
       // All query terms must occur within that original field, not a name or menu.
       if (!terms.every(term=>(entry._trainingFieldTokens?.[field] || []).some(token=>field==='ingredients'?ingredientWordMatches(token,term):token.startsWith(term)))) return false;
+    } else if(crossStage) {
+      if(!crossStageTastingRows(entry,crossStage).length)return false;
     } else if(exactStrength) {
       if(!referenceStrengthMatches(entry.strength,exactStrength))return false;
       if(exactStrength.stage&&((exactStrength.family&&entry.family!==exactStrength.family)||(exactStrength.category&&entry.category!==exactStrength.category)||/^(?:Style expectation|Expected |Reference needs confirmation)/.test(entry._previewLabel||'')||!referenceStrengthTastingRows(entry,exactStrength).length))return false;
