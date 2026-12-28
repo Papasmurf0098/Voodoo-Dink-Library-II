@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1310;
+const APP_REVISION = 1311;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -3633,6 +3633,14 @@ function activeRegularDrinkPriceQuery(){
 }
 // The currency expression may also explicitly name a corpus. Remove the
 // amount without discarding that subject, or refuse a conflicting selection.
+// State only the exact parsed currency condition; the complete original
+// question remains in the validated history marker for reciprocal return.
+function clearedPriceLabel(price){
+  const money=cents=>'$'+(cents/100).toFixed(cents%100?2:0);
+  if(price.kind==='range')return (price.valid===false?'Invalid price range ':'Price between ')+money(price.minCents)+' and '+money(price.maxCents)+' cleared.';
+  const operator=price.kind==='under'?'under ':price.kind==='at-most'?'at most ':'';
+  return 'Price '+operator+money(price.cents)+' cleared.';
+}
 function priceRecoveryScopeLabel(price){
   if(price?.menuSection)return BEVERAGE_MENU_SECTIONS[price.menuSection]+(price.ingredientWords?' · recorded ingredient words':'');
   return price?.ingredientWords?'Cocktail recorded ingredient words':price?.nonalcoholic?'menu-designated non-alcoholic':price?.family||'';
@@ -6428,7 +6436,7 @@ function renderTablePairing(results){
       recoverPrice.dataset.primary=priceRecovery.primary;recoverPrice.dataset.secondary=priceRecovery.second;recoverPrice.dataset.count=String(priceRecovery.count);recoverPrice.dataset.route=priceRecovery.route;
     }
     restorePrice.hidden=!priceReturn;restorePrice.disabled=!priceReturn;
-    recoveryScope.hidden=!priceReturn;if(priceReturn){const price=parseRegularDrinkPriceQuery(priceReturn.budget),scopeLabel=price.nonalcoholic?'Menu-designated non-alcoholic':priceRecoveryScopeLabel(price);const text='Price search '+priceReturn.budget+' cleared. Shared options may exceed it or have an unverified price.'+(scopeLabel?' '+scopeLabel+' kept.':'');if(recoveryScope.textContent!==text)recoveryScope.textContent=text;}
+    recoveryScope.hidden=!priceReturn;if(priceReturn){const price=parseRegularDrinkPriceQuery(priceReturn.budget),scopeLabel=price.nonalcoholic?'Menu-designated non-alcoholic':priceRecoveryScopeLabel(price);const text=clearedPriceLabel(price)+' Shared options may exceed it or have an unverified price.'+(scopeLabel?' '+scopeLabel+' kept.':'');if(recoveryScope.textContent!==text)recoveryScope.textContent=text;}
     const available=sharedMenuNonalcoholic(primary.id,second.id);
     renderSeparateTableOptions(primary,second,matches.length>0);
     if(available.length&&!exactSharedSelection(matches.map(row=>row.entry),available)){
