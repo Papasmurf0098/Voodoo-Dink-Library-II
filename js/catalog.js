@@ -332,7 +332,7 @@ export function isAdditionalTastingScope(stage) {
 }
 export const TASTING_SEARCH_SCOPES=Object.freeze([...TASTING_STAGES,ADDITIONAL_TASTING_SCOPE,...Object.keys(ADDITIONAL_STAGE_FIELDS)]);
 export const DEFAULT_SORT = 'relevance';
-export const SORT_OPTIONS = Object.freeze(['relevance','name','name-desc','abv-asc','abv-desc','family','confidence','original']);
+export const SORT_OPTIONS = Object.freeze(['relevance','name','name-desc','abv-asc','abv-desc','family','confidence','label-check-priority','original']);
 export const FAMILY_ORDER = ['All', ...globalThis.VoodooDataSchema.families];
 // Match pear and pepper as genuine words/inflections: spearmint and
 // peppermint are herbal evidence, not fruit or pepper spice. Other
@@ -1279,9 +1279,18 @@ const REGULAR_DISH_SERVINGS=new Map([
   ['cajun-tomahawk','38 oz'],
   ['fried-chicken','4 pieces'],
 ]);
+// The Brunch menu separately states these four base portions. Optional
+// additions (e.g. avocado toast bacon), unspecified Benedict egg counts and
+// ordinary Lunch/Dinner portions must not become Brunch base quantities.
+const REGULAR_BRUNCH_SERVINGS=new Map([
+  ['bayou-breakfast-slam','2 eggs'],
+  ['avocado-toast','2 poached eggs'],
+  ['steak-eggs','6 oz blackened sirloin · 2 eggs'],
+  ['eggs-sardou','3 baked eggs'],
+]);
 export function getPublishedRegularDishServing(dish,service){
-  if(dish?.status!=='listed'||!['Lunch','Dinner'].includes(service)||!dishServiceMatches(dish,service)||!compatibleMenuPriceEvidence(dish,'2026-12-28'))return null;
-  const text=REGULAR_DISH_SERVINGS.get(dish.id);
+  if(dish?.status!=='listed'||!['Lunch','Dinner','Brunch'].includes(service)||!dishServiceMatches(dish,service)||!compatibleMenuPriceEvidence(dish,'2026-12-28'))return null;
+  const text=(service==='Brunch'?REGULAR_BRUNCH_SERVINGS:REGULAR_DISH_SERVINGS).get(dish.id);
   return text?{text,checkedAt:'2026-12-28',sourceUrl:'https://voodoobayou.com/menu/'}:null;
 }
 
@@ -2316,6 +2325,16 @@ export function sortCatalog(entries, sort, query = "", {trainingOnly = false,tas
         const familyDiff = FAMILY_ORDER.indexOf(a.family) - FAMILY_ORDER.indexOf(b.family);
         return familyDiff || a.name.localeCompare(b.name);
       });
+    case 'label-check-priority': {
+      // Optional staff review order, not an assessment of product quality,
+      // actual stock, or safety. Compute each evidence tier once. Keep all
+      // already-filtered entries, and preserve alphabetical ties.
+      const priority=entry=>!needsLabelCheck(entry)?4:
+        /unresolved/i.test(entry.research?.flavorCheck?.status||'')?0:
+        recordedStrengthConflict(entry)?1:getAlternateStrengthReference(entry)?2:3;
+      return result.map(entry=>({entry,tier:priority(entry)}))
+        .sort((a,b)=>a.tier-b.tier||a.entry.name.localeCompare(b.entry.name)).map(row=>row.entry);
+    }
     case 'confidence':
       return result.sort((a, b) => {
         const confidenceDiff = (CONFIDENCE_RANK[a.research?.confidence] ?? 9) - (CONFIDENCE_RANK[b.research?.confidence] ?? 9);

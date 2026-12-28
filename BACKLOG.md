@@ -5,11 +5,11 @@ Immutable archive manifests are indexed in [README](README.md).
 | Priority | Work | Acceptance / guard |
 |---|---|---|
 | 1 | Direct-answer layout | Preserve precise scope and source focus. |
-| 1 | Practical restaurant-service friction | Same-source recovery; service UX and prices. |
+| 1 | Practical restaurant-service friction | Service UX, exact scope. |
 | 1 | Alternate-market strength variance | 17 alternate, 22 conditional; preserve venue/field scope. |
-| 2 | Evidence breadth | 301 supplemental references. Exact samples; private barrel/flight/variant needs source or label. Proverb withheld Dec27. |
-| 3 | Food/menu coverage | 67 dishes, 838 editorial suggestions, 65/67 with NA suggestions. Green Beans/Rockefeller need preparation evidence. Never infer allergens/stock. |
-| 4 | Reliability and accessibility | Local data/IDs, practice, sources, offline/PDFs, 44px targets; physical phone unverified. |
+| 2 | Evidence breadth | 301 supplements; unresolved releases need label. |
+| 3 | Food/menu coverage | 67 dishes/838 pairings; 65 with NA suggestions. No unsupported allergens/stock. |
+| 4 | Reliability and accessibility | Local data, sources, offline/PDFs, 44px targets; iPhone unverified. |
 | 5 | Maintainability | Immutable history, tests and deployed bytes; no churn. |
 
 [Current handoff](NEXT_SESSION.md) · [Research](RESEARCH_AUDIT.md) · [Metrics](METRICS.md) · [Release notes](RELEASE_NOTES.md).
@@ -93,3 +93,5 @@ History: [499](BACKLOG_HISTORY_through-499.md); [635](BACKLOG_HISTORY_through-63
 [1437](BACKLOG_HISTORY_through-1437.md).
 [1444](BACKLOG_HISTORY_through-1444.md).
 [1453](BACKLOG_HISTORY_through-1453.md).
+
+[1468](BACKLOG_HISTORY_through-1468.md).

@@ -2,6 +2,8 @@
 
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · [Provenance and exact archive index](README.md)
 
+- [PR339](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/339) · [1468](RELEASE_NOTES_HISTORY_through-1468.md): special portions, alternate strength;3005/zone,671 paths.
+- [PR338](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/338): 1462 regular portions and practice return fix;2990/zone,671 paths.
 - [PR337](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/337) · [1453](RELEASE_NOTES_HISTORY_through-1453.md): exact stage recovery and practice;2969/zone,664 paths. Practice return edge in candidate1461.
 - [1444](RELEASE_NOTES_HISTORY_through-1444.md).
 - [1437](RELEASE_NOTES_HISTORY_through-1437.md).
