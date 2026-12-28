@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1339;
+const APP_REVISION = 1340;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -6699,6 +6699,12 @@ function conditionalStrengthSources(entry){
 function alternateStrengthNumbers(ref,separator=' · '){
   return ref.abv+'% ABV'+(Number.isFinite(ref.proof)?separator+ref.proof+' proof':'');
 }
+function conditionalNumericScopeLabel(source,entry){
+  if(source?.numericScope==='proof-only')return 'Proof explicitly sourced · ABV recorded';
+  if(source?.numericScope==='abv-only')return Number.isFinite(entry.strength?.proof)?'ABV explicitly sourced · proof recorded':'ABV explicitly sourced';
+  if(source?.numericScope==='abv-and-proof')return 'ABV and proof explicitly sourced';
+  return '';
+}
 function productStrengthEvidenceInfo(entry){
   if(strengthScope(entry.strength)!=='reference')return null;
   const alternate=getAlternateStrengthReference(entry);
@@ -6707,7 +6713,7 @@ function productStrengthEvidenceInfo(entry){
   if(recordedStrengthConflict(entry)||evidence.conflicting)return {status:'conflict',label:'Strength sources differ · check label'};
   if(needsLabelCheck(entry)){
     const source=conditionalStrengthSources(entry)[0];
-    return source?{status:'label-check',label:'Label check needed · reference source available',source}:{status:'label-check',label:'Label check needed'};
+    return source?{status:'label-check',label:['Label check needed · reference source available',conditionalNumericScopeLabel(source,entry)].filter(Boolean).join(' · '),source}:{status:'label-check',label:'Label check needed'};
   }
   if(!sourceMatchedStrength(entry))return {status:'recorded-only',label:'Recorded reference · no confirmed numeric match'};
   const source=evidence.matching[0];
@@ -9935,8 +9941,8 @@ function productStrengthEvidenceMarkup(entry){
   if(!ref&&!matched&&!conditional.length)return '';
   const evidence=matched?referenceStrengthEvidence(entry).matching:conditional;
   const sources=ref?[ref,...evidence.filter(source=>source.url!==ref.url)]:evidence;
-  const numeric=ref||entry.strength;
-  return `<section id="profileProductStrengthEvidence" class="latest-evidence" aria-labelledby="profileProductStrengthEvidenceTitle"><h3 id="profileProductStrengthEvidenceTitle" tabindex="-1">${conditional.length?'Conditional strength reference':ref?'Separate product-strength reference':'Matching product-strength evidence'}</h3>${matched||conditional.length?'<button type="button" class="text-button strength-source-return" data-action="profile-strength-source-return" aria-controls="profileOverview">Back to strength ↑</button>':''}<p>${ref?'Checked '+escapeHtml(ref.accessed)+' · ':'Recorded reference · '}${escapeHtml(numeric.abv+'% ABV'+(Number.isFinite(numeric.proof)?' · '+numeric.proof+' proof':''))}. Product reference only, not venue bottle or serving confirmation.</p>${conditional.length?'<p class="service-scope">Check the exact venue expression, release and label. The source supports only the recorded reference described below.</p>':''}${sourceListMarkup(sources)}</section>`;
+  const numeric=ref||entry.strength,conditionalFields=conditional.length?conditionalNumericScopeLabel(ref||conditional[0],entry):'';
+  return `<section id="profileProductStrengthEvidence" class="latest-evidence" aria-labelledby="profileProductStrengthEvidenceTitle"><h3 id="profileProductStrengthEvidenceTitle" tabindex="-1">${conditional.length?'Conditional strength reference':ref?'Separate product-strength reference':'Matching product-strength evidence'}</h3>${matched||conditional.length?'<button type="button" class="text-button strength-source-return" data-action="profile-strength-source-return" aria-controls="profileOverview">Back to strength ↑</button>':''}<p>${ref?'Checked '+escapeHtml(ref.accessed)+' · ':'Recorded reference · '}${escapeHtml(numeric.abv+'% ABV'+(Number.isFinite(numeric.proof)?' · '+numeric.proof+' proof':''))}. Product reference only, not venue bottle or serving confirmation.</p>${conditional.length?'<p class="service-scope">'+(conditionalFields?escapeHtml(conditionalFields)+'. ':'')+'Check the exact venue expression, release and label. The source supports only the recorded reference described below.</p>':''}${sourceListMarkup(sources)}</section>`;
 }
 function sourceHistoryMarkup(entry) {
   const { historical } = partitionSources(entry.research);
