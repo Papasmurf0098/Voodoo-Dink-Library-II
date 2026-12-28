@@ -83,4 +83,6 @@ Exact historical snapshots: [Through 499](METRICS_HISTORY_through-499.md) · [Th
 1183: 2,366/zone,460 paths; [Archive](METRICS_HISTORY_through-1183.md).
 1194: 2,395/zone,466 paths; [Archive](METRICS_HISTORY_through-1194.md).
 1200: 2,406/zone,472 paths; [Archive](METRICS_HISTORY_through-1200.md).
-1209: 2,423/zone,478 paths. 320×568/root32 Wine gap4360→4021 Comfort→2681 Compact (-39% vs1200); jump190→146, back103 center-hit. Beer exact $7 scoped cue217→177px, Return97/97 center-hit. Compact 8 closed reasons, dated palate/cautions retained; exact Meiomi profile Return; same-entry reload one exact open reason, outer collapsed. Whiskey21+123→6+12→1+2→6+6 (keyboard Clear). No measured overflow/short targets on measured views; physical iPhone unverified. [Archive](METRICS_HISTORY_through-1209.md).
+1209: 2,423/zone,478 paths; Compact Wine options −39%. [Archive](METRICS_HISTORY_through-1209.md).
+
+1217: 2,436/zone,484 paths. Simulated 320×568/root32: Beer 3 exact $7 entries, 3/3 described; first width185→205px; Brunch 5/5 described, 7 rate rows; both scan toggles219×146 center-hit; no overflow. Two native 17px checkboxes reported (label targets not measured here). Off removes prices, shared switch and budget guard verified. Actual phone/VoiceOver unverified. [Archive](METRICS_HISTORY_through-1217.md).
