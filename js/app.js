@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1421;
+const APP_REVISION = 1422;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -3304,7 +3304,9 @@ function renderLibrary() {
 
   const tastingSearchNote=document.querySelector('#tastingSearchNote');
   tastingSearchNote.hidden=!state.tastingOnly;
-  const tastingScopeCopy=(state.tastingOnly&&availableTastingQuestionReturn()?.alternative?'One word group only, not both. ':'')+(state.tastingOnly&&isQuotedWordQuery(state.query)&&!results.length?'No recorded match in this selection is not evidence of absence. ':'')+(additionalTastingSelected()?(isQuotedWordQuery(state.query)?'Exact words in separate review notes (quoted search). Remove quotes for word-start and body-range matching. Not verified venue taste or ingredients.':'Separate review word matches. Body, bodied and weight are equivalent when explicitly stated; size phrases match recorded body ranges, not finish length. Not verified venue taste or ingredients.'):(isQuotedWordQuery(state.query)?'Exact words in primary recorded tasting stages (quoted search). Remove quotes for word-start search. Omits negative clauses and unresolved identities; not verified venue taste or ingredients.':'Word beginnings in primary tasting stages, or choose Additional references for separate review notes. Omits negative clauses and unresolved identities; not verified venue taste or ingredients.'));
+  const pairingAlternative=state.tastingOnly?availablePairingQuestionReturn():null;
+  const bothTableDishes=pairingAlternative?.alternative&&pairingAlternative.second&&tablePairing?.open&&tablePairing.primary===pairingAlternative.dish&&tablePairing.second===pairingAlternative.second;
+  const tastingScopeCopy=(state.tastingOnly&&(availableTastingQuestionReturn()?.alternative||pairingAlternative?.alternative)?'One word group only, not both. ':'')+(bothTableDishes?'Table results keep both dishes; the main catalog uses the first dish only. ':'')+(state.tastingOnly&&isQuotedWordQuery(state.query)&&!results.length?'No recorded match in this selection is not evidence of absence. ':'')+(additionalTastingSelected()?(isQuotedWordQuery(state.query)?'Exact words in separate review notes (quoted search). Remove quotes for word-start and body-range matching. Not verified venue taste or ingredients.':'Separate review word matches. Body, bodied and weight are equivalent when explicitly stated; size phrases match recorded body ranges, not finish length. Not verified venue taste or ingredients.'):(isQuotedWordQuery(state.query)?'Exact words in primary recorded tasting stages (quoted search). Remove quotes for word-start search. Omits negative clauses and unresolved identities; not verified venue taste or ingredients.':'Word beginnings in primary tasting stages, or choose Additional references for separate review notes. Omits negative clauses and unresolved identities; not verified venue taste or ingredients.'));
   if(tastingSearchNote.textContent!==tastingScopeCopy)tastingSearchNote.textContent=tastingScopeCopy;
   document.querySelector('#tastingStageControl').hidden=!state.tastingOnly;
   const tastingSelect=document.querySelector('#tastingStageSelect');
@@ -3386,6 +3388,7 @@ function renderLibrary() {
   renderDensityControl();
   updateShortcutUI();
   updateFavoriteUI();
+  if(state.selectedId)refreshProfileReturnCaption(state.entries.find(entry=>entry.id===state.selectedId),results);
   const noResults = results.length === 0;
   document.querySelectorAll('[data-action="random"]').forEach((button) => { button.disabled = noResults; });
   if (focusKey && !focused.isConnected) {
@@ -7188,16 +7191,16 @@ function focusProfileSource(target,id,retry=false){
 // The sticky toolbar names the actual reciprocal destination only when
 // the private origin and current selection still validate. A public or
 // nested profile link retains the ordinary Library return.
-function profileReturnCaption(entry){
+function profileReturnCaption(entry,results=null){
   if(studyRound)return {label:'Back to practice',aria:'Back to practice'};
   if(history.length>1&&tableSeparateProfileContext(entry))return {label:'Separate options',aria:'Back to separate options'};
-  if(history.length>1&&returnOrigin?.kind==='table-pairing'&&tableProfileSecondary(entry)&&getFiltered().some(candidate=>candidate.id===entry.id))return {label:'Table results',aria:'Back to shared table results'};
+  if(history.length>1&&returnOrigin?.kind==='table-pairing'&&tableProfileSecondary(entry)&&(results||getFiltered()).some(candidate=>candidate.id===entry.id))return {label:'Table results',aria:'Back to shared table results'};
   return {label:'Library',aria:'Back to library'};
 }
-function refreshProfileReturnCaption(entry){
+function refreshProfileReturnCaption(entry,results=null){
   const button=elements.profilePanel.querySelector('.profile-back'),label=button?.querySelector('.profile-back-label');
   if(!label)return;
-  const caption=profileReturnCaption(entry);
+  const caption=profileReturnCaption(entry,results);
   if(label.textContent!==caption.label)label.textContent=caption.label;
   button.setAttribute('aria-label',caption.aria);
 }
