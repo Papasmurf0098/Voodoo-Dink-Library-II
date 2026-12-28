@@ -1310,15 +1310,18 @@ export function parseFoodPriceLookupQuery(query){
   const direct=parseRegularDishPriceQuery(query);if(direct)return direct;
   const raw=String(query||'').trim().replace(/\?$/,'').trim();
   const joint=/^(.+?)\s+lists?\s+(.+)$/i.exec(raw);
-  if(!joint)return null;
-  const price=parseRegularDishPriceQuery(joint[1]),words=normalizeText(joint[2]);
-  return price&&positiveReferenceTerms(words)?{...price,componentWords:words}:null;
+  const reverse=joint?null:/^lists?\s+(.+?)\s+((?:(?:under|less than|below|at most|up to|no more than|between)\s+)?\$[0-9].*)$/i.exec(raw);
+  if(!joint&&!reverse)return null;
+  const price=parseRegularDishPriceQuery(joint?joint[1]:reverse[2]),words=normalizeText(joint?joint[2]:reverse[1]);
+  return price&&positiveReferenceGroups(words)?{...price,componentWords:words}:null;
 }
 // Exact source wording is opt-in, unlike broad word-prefix dish search.
 export function parseFoodWordingLookupQuery(query){
-  const match=/^lists?\s+(.+)$/i.exec(String(query||'').trim().replace(/\?$/,'').trim());
+  const raw=String(query||'').trim().replace(/\?$/,'').trim();
+  if(raw.includes('$'))return '';
+  const match=/^lists?\s+(.+)$/i.exec(raw);
   const words=match?normalizeText(match[1]):'';
-  return words&&positiveReferenceTerms(words)?words:'';
+  return words&&positiveReferenceGroups(words)?words:'';
 }
 export function exactFoodWordingQuery(query){
   const raw=String(query||'').trim().replace(/\?$/,'').trim();
@@ -1329,10 +1332,14 @@ export function exactFoodWordingQuery(query){
   const service=dessert?'Dessert':DISH_SERVICES.find(s=>s.toLowerCase()===match[1]?.toLowerCase())||'';
   return {words,componentWords,service};
 }
+export function foodDescriptionWordsMatch(description,words){
+  const groups=words&&positiveReferenceGroups(words),text=' '+normalizeText(description)+' ';
+  return Boolean(groups&&groups.sets.every(terms=>text.includes(' '+terms.join(' ')+' ')));
+}
 export function recordedFoodWordingMatches(dish,words,service=''){
   return Boolean(words&&dish&&dish.status!=='not-found'&&
     (service?DISH_SERVICES.includes(service)&&dishServiceMatches(dish,service):DISH_SERVICES.some(s=>dishServiceMatches(dish,s)))&&
-    (' '+normalizeText(dish.components)+' ').includes(' '+words+' '));
+    foodDescriptionWordsMatch(dish.components,words));
 }
 // Explicit food-only global budget intent. Keep its amount separate from
 // ordinary beverage search; the local food price lookup consumes that amount.
@@ -1440,7 +1447,7 @@ export function matchingRegularDrinkPriceRates(entry,query,section=''){
 }
 export function matchingRegularDishPriceRates(dish,query,service=''){
   if(!query||!['','Lunch','Dinner','Brunch','Dessert'].includes(service)||
-      query.componentWords&&!(' '+normalizeText(dish?.components)+' ').includes(' '+query.componentWords+' '))return [];
+      query.componentWords&&!foodDescriptionWordsMatch(dish?.components,query.componentWords))return [];
   const rates=service==='Dessert'?[getPublishedDessertDishRate(dish)]:service?[getPublishedRegularDishRate(dish,service)]:getPublishedRegularDishRates(dish);
   return rates.filter(Boolean).flatMap(rate=>{
     const parts=rate.rate.split(' / '),matchedParts=parts.filter(part=>regularPricePartMatches(part,query));
