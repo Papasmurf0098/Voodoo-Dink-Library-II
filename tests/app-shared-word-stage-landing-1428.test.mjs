@@ -1,0 +1,9 @@
+import test from 'node:test';import assert from 'node:assert/strict';import{mount,until}from'./app-fixture.mjs';
+const mountQuestion=q=>mount('?menu=listed&q='+encodeURIComponent(q)),visible=u=>[...u.win.document.querySelectorAll('[data-action="change-table-strength-stage"]')].filter(b=>!b.hidden&&!b.disabled);
+test('zero joint stage answer with no separate match lands on first counted shared same-source option',async()=>{
+ for(const [q,stage,count]of [['Which bourbons have vanilla in the body and pair with Filet and Pear & Pecan Salad?','Palate','4'],['Which bourbons have apple in independent aroma notes and pair with Filet and Pear & Pecan Salad?','Additional palate / texture','1']]){const u=await mountQuestion(q);try{u.click('#pairingQuestionJump');assert.equal(u.$('#tablePairingSeparateNonalcoholic').hidden,true);const first=visible(u)[0];assert.equal(u.win.document.activeElement,first);assert.equal(first.dataset.stage,stage);assert.equal(first.dataset.count,count);assert.match(first.getAttribute('aria-describedby'),/tablePairingCount/);first.click();assert.match(u.$('#tablePairingCount').textContent,new RegExp(count+' reviewed'));assert.equal(u.$('#tablePairingSelect').value,'pear');}finally{u.close();}}
+});
+test('when exact separate dish options exist or shared results are positive, original landing stays intact',async()=>{
+ const cases=[['Which bourbons have vanilla on the palate and pair with Filet and Brick Oven Roasted Chicken?','#tablePairingSeparateNonalcoholic summary'],['Which bourbons have vanilla in independent aroma notes and pair with Filet and Pear & Pecan Salad?','#tablePairingResultsTitle']];
+ for(const [q,focus]of cases){const u=await mountQuestion(q);try{u.click('#pairingQuestionJump');assert.equal(u.win.document.activeElement,u.$(focus));}finally{u.close();}}
+});

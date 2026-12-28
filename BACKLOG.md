@@ -5,16 +5,16 @@ Immutable archive manifests are indexed in [README](README.md).
 | Priority | Work | Acceptance / guard |
 |---|---|---|
 | 1 | Direct-answer layout | Preserve precise scope and source focus. |
-| 1 | Practical restaurant-service friction | Exact same-source recovery; next improve practical service UX and scoped prices. |
+| 1 | Practical restaurant-service friction | Same-source recovery; service UX and prices. |
 | 1 | Alternate-market strength variance | 15 alternate, 22 conditional; preserve venue/field scope. |
 | 2 | Evidence breadth | 301 supplemental references. Exact samples; private barrel/flight/variant needs source or label. Proverb withheld Dec27. |
 | 3 | Food/menu coverage | 67 dishes, 838 editorial suggestions, 65/67 with NA suggestions. Green Beans/Rockefeller need preparation evidence. Never infer allergens/stock. |
-| 4 | Reliability and accessibility | Preserve local data/IDs, practice, exact sources, offline/PDFs, 44px targets; actual phone unverified. |
-| 5 | Maintainability | Keep immutable history, exact tests and deployed bytes. No feature-count churn. |
+| 4 | Reliability and accessibility | Local data/IDs, practice, sources, offline/PDFs, 44px targets; physical phone unverified. |
+| 5 | Maintainability | Immutable history, tests and deployed bytes; no churn. |
 
 [Current handoff](NEXT_SESSION.md) · [Research](RESEARCH_AUDIT.md) · [Metrics](METRICS.md) · [Release notes](RELEASE_NOTES.md).
 
-History: [499](BACKLOG_HISTORY_through-499.md) · [635](BACKLOG_HISTORY_through-635.md) · [710](BACKLOG_HISTORY_through-710.md) · [813](BACKLOG_HISTORY_through-813.md) · [899](BACKLOG_HISTORY_through-899.md).
+History: [499](BACKLOG_HISTORY_through-499.md); [635](BACKLOG_HISTORY_through-635.md); [710](BACKLOG_HISTORY_through-710.md); [813](BACKLOG_HISTORY_through-813.md); [899](BACKLOG_HISTORY_through-899.md).
 [916](BACKLOG_HISTORY_through-916.md).
 [929](BACKLOG_HISTORY_through-929.md).
 [939](BACKLOG_HISTORY_through-939.md).
@@ -90,3 +90,5 @@ History: [499](BACKLOG_HISTORY_through-499.md) · [635](BACKLOG_HISTORY_through-
 [1408](BACKLOG_HISTORY_through-1408.md).
 
 [1419](BACKLOG_HISTORY_through-1419.md).
+
+[1426](BACKLOG_HISTORY_through-1426.md).
