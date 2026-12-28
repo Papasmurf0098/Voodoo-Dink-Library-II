@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1265;
+const APP_REVISION = 1266;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -2984,6 +2984,7 @@ function refreshExplorationReturn(){
   const choice=origin&&marker?.second&&origin.id===marker.id&&referenceExploreKey(origin)===marker.key&&
     referenceExploreReturnMatches(marker)&&referenceExploreChoices(origin,marker.stage,marker.dish+'|'+marker.second).find(option=>option.note===marker.note);
   const shared=Boolean(choice&&!nav.hidden);
+  const menuDesignation=!nav.hidden&&state.strengthScope==='menu-nonalcoholic'?MENU_NONALCOHOLIC_SCOPE_TEXT:'';
   button.hidden=!origin||Boolean(marker?.second&&!shared);
   const comparison=origin&&!studyRound&&comparisonStudyReturnMatches(history.state?.voodoo?.comparisonStudyReturn,location.pathname+location.search);
   const label=origin?(comparison?'Return to comparison':'Return to '+origin.name):'';
@@ -2991,14 +2992,17 @@ function refreshExplorationReturn(){
   if(shared){
     if(button.parentElement!==nav||button.previousElementSibling!==title)title.after(button);
     const heading=choice.count+' shared review matches';
-    const context='Both dishes · '+marker.note+' · '+marker.stage+'. Main catalog below is filtered by the first dish, not both.';
+    const context='Both dishes · '+marker.note+' · '+marker.stage+'. Main catalog below is filtered by the first dish, not both.'+(menuDesignation?' '+menuDesignation:'');
     if(title.textContent!==heading)title.textContent=heading;
     if(note.textContent!==context)note.textContent=context;
     title.setAttribute('aria-describedby','tablePairingCount tableReferenceScopeNote');note.hidden=false;
   }else{
     if(button.previousElementSibling!==table)table.insertAdjacentElement('afterend',button);
     if(title.textContent!=='Shared drinks')title.textContent='Shared drinks';
-    title.setAttribute('aria-describedby','tablePairingCount');note.hidden=true;
+    const description=menuDesignation?'tablePairingCount tableReferenceScopeNote':'tablePairingCount';
+    if(title.getAttribute('aria-describedby')!==description)title.setAttribute('aria-describedby',description);
+    if(note.textContent!==menuDesignation)note.textContent=menuDesignation;
+    note.hidden=!menuDesignation;
   }
 }
 
