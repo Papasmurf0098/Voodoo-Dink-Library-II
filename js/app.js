@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1328;
+const APP_REVISION = 1329;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -9925,7 +9925,7 @@ function sourceEvidenceMarkup(entry) {
 }
 function productStrengthEvidenceMarkup(entry){
   const alternate=getAlternateStrengthReference(entry);
-  if(alternate)return `<section id="profileProductStrengthEvidence" class="latest-evidence" aria-labelledby="profileProductStrengthEvidenceTitle"><h3 id="profileProductStrengthEvidenceTitle" tabindex="-1">${alternate.kind==='sample'?'Alternate reviewed-sample strength reference':alternate.kind==='label'?'Producer label strength reference':'Alternate-market strength reference'}</h3><button type="button" class="text-button strength-source-return" data-action="profile-strength-source-return" aria-controls="profileOverview">Back to strength ↑</button><p>Recorded reference: ${alternate.recordedAbv}% ABV · ${alternate.recordedProof} proof. ${alternate.kind==='sample'?'Reviewed sample':alternate.kind==='label'?'Producer label':'Another market listing'}: ${escapeHtml(alternateStrengthNumbers(alternate))}. Check the actual served bottle; not verified venue strength or serving size.</p>${sourceListMarkup([alternate])}</section>`;
+  if(alternate){const recordedSources=referenceStrengthEvidence(entry).matching.filter(source=>source.url!==alternate.url);return `<section id="profileProductStrengthEvidence" class="latest-evidence" aria-labelledby="profileProductStrengthEvidenceTitle"><h3 id="profileProductStrengthEvidenceTitle" tabindex="-1">${alternate.kind==='sample'?'Alternate reviewed-sample strength reference':alternate.kind==='label'?'Producer label strength reference':'Alternate-market strength reference'}</h3><button type="button" class="text-button strength-source-return" data-action="profile-strength-source-return" aria-controls="profileOverview">Back to strength ↑</button><p>Recorded reference: ${alternate.recordedAbv}% ABV · ${alternate.recordedProof} proof. ${alternate.kind==='sample'?'Reviewed sample':alternate.kind==='label'?'Producer label':'Another market listing'}: ${escapeHtml(alternateStrengthNumbers(alternate))}. Check the actual served bottle; not verified venue strength or serving size.</p> ${sourceListMarkup([alternate])}${recordedSources.length?'<h4>Separate support for the recorded reference</h4>'+sourceListMarkup(recordedSources):''}</section>`;}
   const ref=getProductStrengthReference(entry),matched=sourceMatchedStrength(entry),conditional=conditionalStrengthSources(entry);
   if(!ref&&!matched&&!conditional.length)return '';
   const evidence=matched?referenceStrengthEvidence(entry).matching:conditional;

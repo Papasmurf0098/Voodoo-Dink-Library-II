@@ -1,5 +1,12 @@
 # Current audit status · December 27, 2026
 
+## Candidate 1329 · two separate differing strength references (Dec 28, 2026)
+
+- **Woodford Reserve Kentucky Straight Bourbon Whiskey**: [French product page](https://www.woodfordreserve.com/fr/whiskey/straight-bourbon-whiskey/) explicitly gives the named bourbon 43.2% alcohol; the [Polish product page](https://www.woodfordreserve.com/pl/whiskey/straight-bourbon-whiskey/) corroborates the same alcohol-content field. The [US product](https://www.woodfordreserve.com/whiskey/straight-bourbon-whiskey/) retains the 45.2% / 90.4-proof reference. A 2022 IWSC exact 700 mL listing was indexed at 43.2% but full page retrieval was unavailable; not used for the new citation. Do not apply either market reference to Double Oaked, Rye, or the venue bottle.
+- **Sailor Jerry Spiced Rum**: [IWSC 2025](https://www.iwsc.net/results/detail/162058/sailor-jerry-spiced-rum) names the 700 mL judged sample at 40%. The [UK producer page](https://www.sailorjerry.com/en-gb) also identifies a 40% product in the site footer, while [Virginia ABC](https://www.abc.virginia.gov/products/rum/sailor-jerry-spiced-rum?productSize=2) remains the existing 46% / 92-proof named reference. The judged-sample result is separate, not a new review of its flavor or an actual venue check.
+
+Both alternate sources explicitly give ABV only; do not derive printed proof. Catalog ABV/proof, recipes, flavor reviews, availability and pairings unchanged. Both exact recorded-value cards now require label confirmation and are excluded from unqualified numeric recall; recorded matching sources remain visible separately.
+
 ## Candidate 1112 · whiskey listing availability qualifiers
 
 [The location page](https://voodoobayou.com/palmbeachgardens/) links to the [official HTML menu](https://voodoobayou.com/menu/), checked Dec 27. The whiskey-list dagger denotes limited availability; the eight Pappy’s Stash names are separately qualified as while supplies last. 25 precisely mapped dagger records plus eight section-qualified catalog records now carry a dated menu-only reference in [the audit ledger](audits/whiskey-menu-availability-2026-12-27.json). Seven uncertain mappings were withheld. This is not a bottle or live-stock check, serving/price confirmation or promotion inference; an unmarked profile is not evidence of availability. Original catalog, strength, flavor, recipe, prices and pairing data are unchanged.
