@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1472;
+const APP_REVISION = 1473;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -10717,7 +10717,7 @@ function namedDishServingQuestion(query){
   const text=normalizeText(query);
   const ounces=/^how many (?:ounces|oz) (?:is|are in|in) (?:the )?(.+)$/.exec(text);
   const pieces=/^how many pieces (?:come with|are in|is|in) (?:the )?(.+)$/.exec(text);
-  const itemCount=/^how many (oysters|wings) (?:come with|are in|is|in) (?:the )?(.+)$/.exec(text);
+  const itemCount=/^how many (oysters|wings|eggs) (?:come with|are in|is|in) (?:the )?(.+)$/.exec(text);
   const generic=/^(?:how big is|what size is|(?:(?:what is|whats) the )?portion size (?:of|for)) (?:the )?(.+)$/.exec(text);
   const words=ounces?.[1]||pieces?.[1]||itemCount?.[2]||generic?.[1]||'';
   return words?{words,unit:ounces?'oz':pieces?'pieces':itemCount?.[1]||''}:null;
@@ -10725,16 +10725,16 @@ function namedDishServingQuestion(query){
 // Keep the actual printed source and unit. Prior price-unit records for
 // wings/oysters are eligible, never an inferred portion or conversion.
 function namedDishServingRows(dish,unit=''){
-  const rows=['Lunch','Dinner'].flatMap(service=>{
+  const rows=['Lunch','Dinner','Brunch'].flatMap(service=>{
     let serving=getPublishedRegularDishServing(dish,service);
     if(!serving){
       const rate=getPublishedRegularDishRate(dish,service);
       const text=/^\d+ (?:wings|oysters)$/.test(rate?.portion||'')?rate.portion:rate?.rate?.includes('half dozen')&&rate.rate.includes('dozen')?'half dozen or dozen':'';
       if(text)serving={text,checkedAt:rate.checkedAt,sourceUrl:rate.sourceUrl};
     }
-    return serving&&(!unit||unit==='oz'&&/\boz\b/.test(serving.text)||unit==='pieces'&&/pieces|wings|oysters/.test(serving.text)||unit==='oysters'&&(/^\d+ oysters$/.test(serving.text)||dish.id==='raw-oysters'&&serving.text==='half dozen or dozen')||unit==='wings'&&/^\d+ wings$/.test(serving.text))?[{...serving,service}]:[];
+    return serving&&(!unit||unit==='oz'&&/\boz\b/.test(serving.text)||unit==='pieces'&&/pieces|wings|oysters/.test(serving.text)||unit==='oysters'&&(/^\d+ oysters$/.test(serving.text)||dish.id==='raw-oysters'&&serving.text==='half dozen or dozen')||unit==='wings'&&/^\d+ wings$/.test(serving.text)||unit==='eggs'&&/\b\d+ (?:poached |baked )?eggs\b/.test(serving.text))?[{...serving,service}]:[];
   });
-  if(rows.length===2&&rows[0].text===rows[1].text&&rows[0].checkedAt===rows[1].checkedAt&&rows[0].sourceUrl===rows[1].sourceUrl)return [{...rows[0],service:'Lunch / Dinner'}];
+  if(rows.length===2&&rows[0].service==='Lunch'&&rows[1].service==='Dinner'&&rows[0].text===rows[1].text&&rows[0].checkedAt===rows[1].checkedAt&&rows[0].sourceUrl===rows[1].sourceUrl)return [{...rows[0],service:'Lunch / Dinner'}];
   return rows;
 }
 // Only explicit special names or a special-only exact dish can activate
@@ -10755,12 +10755,12 @@ function specialServingEvidence(dish,program,unit){
   if(program==='program:you-pick-2'&&dish.id==='wings'){
     const note=exactLunchChoiceEvidence(dish);
     if(note?.group==='entree'&&note.checkedAt==='2026-12-25'&&/Four hickory-smoked chicken wings are listed as an entree choice;/.test(note.detail))
-      return {label:unit==='oz'?'Requested ounce portion not stated':unit==='oysters'?'Requested oyster count not stated':'4 wings',scope:'You Pick 2 entree choice · Monday–Friday open–3 PM',sourceUrl:note.sourceUrl,checkedAt:note.checkedAt,detail:'Sauce and accompaniments are not restated.'};
+      return {label:unit==='oz'?'Requested ounce portion not stated':unit==='oysters'?'Requested oyster count not stated':unit==='eggs'?'Requested egg count not stated':'4 wings',scope:'You Pick 2 entree choice · Monday–Friday open–3 PM',sourceUrl:note.sourceUrl,checkedAt:note.checkedAt,detail:'Sauce and accompaniments are not restated.'};
   }
   if(program==='program:you-pick-2'&&dish.id==='fried-chicken-lunch-special'){
     const note=exactLunchChoiceEvidence(dish);
     if(note?.group==='entree'&&note.checkedAt==='2026-12-25'&&/^two-piece fried chicken/i.test(note.specialComponents||''))
-      return {label:unit==='oz'?'Requested ounce portion not stated':unit==='oysters'?'Requested oyster count not stated':unit==='wings'?'Requested wing count not stated':'2 pieces',scope:'You Pick 2 entree choice · '+(unit&&!['pieces'].includes(unit)?'separate recorded piece count':'Monday–Friday open–3 PM'),sourceUrl:note.sourceUrl,checkedAt:note.checkedAt,detail:note.specialComponents};
+      return {label:unit==='oz'?'Requested ounce portion not stated':unit==='oysters'?'Requested oyster count not stated':unit==='wings'?'Requested wing count not stated':unit==='eggs'?'Requested egg count not stated':'2 pieces',scope:'You Pick 2 entree choice · '+(unit&&!['pieces'].includes(unit)?'separate recorded piece count':'Monday–Friday open–3 PM'),sourceUrl:note.sourceUrl,checkedAt:note.checkedAt,detail:note.specialComponents};
   }
   if(program==='program:prime-rib-thursday'&&['thursday-prime-rib','cajun-tomahawk'].includes(dish.id)){
     const rate=getPublishedDishServiceRates(dish).find(row=>row.programId===program);
@@ -10768,7 +10768,7 @@ function specialServingEvidence(dish,program,unit){
     if(dish.id==='cajun-tomahawk'&&rate.detail==='Cut size and accompaniments not restated.')
       return {label:rate.detail,scope:'Thursday special · dine-in only',sourceUrl:rate.sourceUrl,checkedAt:rate.checkedAt,gap:true};
     if(dish.id==='thursday-prime-rib'&&/^12 oz House-Smoked Angus Prime Rib;/.test(rate.detail))
-      return {label:unit==='pieces'?'Requested piece count not stated':unit==='oysters'?'Requested oyster count not stated':unit==='wings'?'Requested wing count not stated':'12 oz',scope:'Thursday special · dine-in only',sourceUrl:rate.sourceUrl,noteSourceUrl:rate.noteSourceUrl,checkedAt:rate.checkedAt,detail:'Accompaniments not restated.'};
+      return {label:unit==='pieces'?'Requested piece count not stated':unit==='oysters'?'Requested oyster count not stated':unit==='wings'?'Requested wing count not stated':unit==='eggs'?'Requested egg count not stated':'12 oz',scope:'Thursday special · dine-in only',sourceUrl:rate.sourceUrl,noteSourceUrl:rate.noteSourceUrl,checkedAt:rate.checkedAt,detail:'Accompaniments not restated.'};
   }
   return null;
 }
@@ -10799,7 +10799,7 @@ function namedServingIdentity(words){
   const dish=exactListedDishName(words);
   const special=namedSpecialServingTarget({words,unit:''},dish);
   if(special)return special;
-  return dish&&['Lunch','Dinner'].some(service=>dishServiceMatches(dish,service))?{dish,program:'',unit:''}:null;
+  return dish&&['Lunch','Dinner','Brunch'].some(service=>dishServiceMatches(dish,service))?{dish,program:'',unit:''}:null;
 }
 function exactFoodPairServingQuestion(query){
   const intent=namedFoodPairServingIntent(query);if(!intent)return null;
@@ -12315,7 +12315,7 @@ function foodProgramQueryProspect(){
     return {kind:'dish-pair-price',service:pair.service,words:'',count:2,standalone:0,reuse,exactId:pair.first.id+'|'+pair.second.id,pair};
   }
   const mealPriceDish=exactListedDishName(namedDishMealPriceQuestion(state.query)),pricedDish=exactListedDishName(namedPriceQuestionSubject(state.query));
-  const servingIntent=namedDishServingQuestion(state.query),servingCandidate=servingIntent?exactListedDishName(servingIntent.words):null,servingDish=servingCandidate&&['Lunch','Dinner'].some(meal=>dishServiceMatches(servingCandidate,meal))?servingCandidate:null;
+  const servingIntent=namedDishServingQuestion(state.query),servingCandidate=servingIntent?exactListedDishName(servingIntent.words):null,servingDish=servingCandidate&&['Lunch','Dinner','Brunch'].some(meal=>dishServiceMatches(servingCandidate,meal))?servingCandidate:null;
   const specialServing=namedSpecialServingTarget(servingIntent,servingCandidate);
   if(specialServing){
     const {dish,program,unit}=specialServing,field=document.querySelector('#dishLookupInput'),serviceField=document.querySelector('#dishServiceSelect');
