@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1280;
+const APP_REVISION = 1281;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -3614,10 +3614,10 @@ function activeRegularDrinkPriceQuery(){
 // The currency expression may also explicitly name a corpus. Remove the
 // amount without discarding that subject, or refuse a conflicting selection.
 function priceOnlyClearPatch(price=activeRegularDrinkPriceQuery(),selection=state){
-  if(!price||price.ingredientWords)return null;
+  if(!price)return null;
   if(price.family&&selection.family!=='All'&&selection.family!==price.family)return null;
   if(price.nonalcoholic&&(selection.menu&&selection.menu!=='listed'||selection.strengthScope&&selection.strengthScope!=='menu-nonalcoholic'))return null;
-  return {query:'',...(price.family?{family:price.family}:{}),...(price.nonalcoholic?{menu:'listed',strengthScope:'menu-nonalcoholic'}:{})};
+  return {query:price.ingredientWords?'"'+price.ingredientWords+'"':'',...(price.family?{family:price.family}:{}),...(price.nonalcoholic?{menu:'listed',strengthScope:'menu-nonalcoholic'}:{}),...(price.ingredientWords?{ingredientsOnly:true}:{})};
 }
 // Opt-in only for an exact regular menu section, or an explicitly selected
 // noncocktail family without a menu section. Never infer rates from another scope.
@@ -6169,7 +6169,9 @@ function renderTableSecondMenuContext(primary,second){
 // produces shared suggestions under every other active collection filter.
 function tablePriceRecoveryProspect(currentCount=null){
   const primary=state.dish,second=tablePairing?.second,budget=activeRegularDrinkPriceQuery(),patch=priceOnlyClearPatch(budget);
-  if(!patch||searchTimer||searchComposing||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||
+  // The table return protocol expects an ordinary price-free collection;
+  // ingredient mode has a different source route, so do not offer this shortcut.
+  if(!patch||patch.ingredientsOnly||searchTimer||searchComposing||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||
      !primary||!second||primary===second||tablePairing?.primary!==primary||!tablePairing.open||
      ![primary,second].every(id=>state.food.some(d=>d.id===id&&d.status==='listed')))return null;
   if(currentCount===null?getFiltered().some(entry=>hasExactTablePairing(entry,primary,second)):currentCount!==0)return null;
@@ -11494,7 +11496,7 @@ function emptyState(counts,strengthCounts=new Map(),tastingCounts=new Map(),dish
   const priceClearPatch=priceOnlyClearPatch(priceQuery);
   const withoutPriceCount=priceClearPatch&&!isEmptyCollection&&!state.pendingDish
     ? filterCatalog(state.entries,{...state,...priceClearPatch},{members:group?new Set(group.ids):null}).length:0;
-  const priceClearLabel=priceQuery?.nonalcoholic?'Clear price · keep menu-designated non-alcoholic':priceQuery?.family?'Clear price · keep '+priceQuery.family:'Clear price search only';
+  const priceClearLabel=priceQuery?.ingredientWords?'Clear price · keep Cocktail recorded ingredient words':priceQuery?.nonalcoholic?'Clear price · keep menu-designated non-alcoholic':priceQuery?.family?'Clear price · keep '+priceQuery.family:'Clear price search only';
   if(priceQuery&&!isEmptyCollection){
     copy=priceQuery.kind==='range'&&!priceQuery.valid?['Invalid price range',regularPriceRangeNote(priceQuery).trim()]:priceQuery.ingredientWords?['No joint recorded ingredient and price match','No matching recorded words and regular price in this selection. Unknown prices and specials are separate; missing wording is not evidence of absence. Not allergen verification.']:['No matching published regular prices','No exact regular menu price fits this search and selection. Unknown prices and specials are separate; this does not mean the drink is unavailable.'];
   }
