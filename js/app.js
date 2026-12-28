@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1314;
+const APP_REVISION = 1315;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -824,6 +824,7 @@ function renderShell() {
           <p id="drinkProgramPriceScope" class="program-price-scope" hidden></p>
           <button type="button" id="regularPriceScanToggle" class="text-button regular-price-scan-toggle" data-action="toggle-regular-price-scan" aria-pressed="false" hidden>Show regular prices</button>
           <p id="drinkRegularPriceScope" class="program-price-scope" hidden></p>
+          <details id="drinkRegularPriceComparison" class="program-price-scope price-lookup-details" hidden><summary>Compare recorded amounts by placement</summary><p>Only same dated placement and unit. Specials, unmatched and single-record placements remain separate; not an overall rank.</p><ul id="drinkRegularPriceComparisonGroups"></ul></details>
           <button type="button" class="text-button regular-price-scan-toggle" data-action="study-start-price" aria-controls="studyPanel" aria-expanded="false" hidden disabled>Study published prices</button>
           <button type="button" class="text-button regular-price-scan-toggle" data-action="study-start-strength" aria-controls="studyPanel" aria-expanded="false" hidden disabled>Study reference strengths</button>
           <button type="button" class="text-button regular-price-scan-toggle" data-action="study-start-strength-source" aria-controls="studyPanel" aria-expanded="false" hidden disabled>Study sourced strengths</button>
@@ -1005,6 +1006,7 @@ function currentLibraryControl(target,key) {
 function hidePendingSearchReferenceActions(){
   document.querySelector('#drinkAvailabilityLookupScope').hidden=true;
   document.querySelector('#drinkPriceLookupScope').hidden=true;
+  document.querySelector('#drinkRegularPriceComparison').hidden=true;
   document.querySelector('#orderingReferenceAlternative').hidden=true;
   document.querySelector('#dailyDrinkReference').hidden=true;
   document.querySelector('#programReferenceOpen').disabled=true;
@@ -3824,6 +3826,40 @@ function selectionPriceMarkup({programRate,regularRate,priceRecheck,lookupRates=
   if(lookupRates.length)return `<p id="${escapeAttribute(regularId)}" class="card-regular-rate drink-price-match">${lookupRates.map(rate=>`<span class="card-brunch-rate"><strong>${escapeHtml(rate.rate)}</strong> · ${escapeHtml(rate.section==='brunch'?'Brunch · '+rate.heading:rate.heading)} regular</span>`).join('')}</p>`;
   return `${priceRecheck?`<p id="${escapeAttribute(regularId)}-recheck" class="card-price-recheck card-regular-rate">Price needs recheck</p>`:''}${programRate?`<p id="${escapeAttribute(programId)}" class="card-program-rate"><strong>${escapeHtml(programRate.rate)}</strong> · Published ${escapeHtml(programRate.program)}</p>`:''}${regularRate?`<p id="${escapeAttribute(regularId)}" class="card-regular-rate">${regularRate.brunchPrices?regularRate.brunchPrices.map(price=>`<span class="card-brunch-rate"><strong>${escapeHtml(price.rate)}</strong> · ${escapeHtml(price.heading)}</span>`).join(''):`<strong>${escapeHtml(regularRate.rate)}</strong> · Published regular${regularRate.heading?' · '+escapeHtml(regularRate.heading):''}`}</p>`:''}`;
 }
+// Compare only like-for-like regular placements; never rank distinct menu
+// sections, source dates or unlike units against each other. The opt-in scan
+// uses the full current result set, not just its first rendered page.
+function regularPricePlacementGroups(results,scope){
+  const placements=new Map(),section=scope.startsWith('section:')?scope.slice(8):'';
+  for(const entry of results){
+    if(entry.duplicateOf||scope.startsWith('family:')&&entry.family!==scope.slice(7))continue;
+    for(const rate of getPublishedRegularDrinkPriceRates(entry,section)){
+      const comparable=comparableRegularRate(rate);if(!comparable)continue;
+      const group=placements.get(comparable.key)||{rate,unit:comparable.unit,records:new Map()};
+      const rows=group.records.get(entry.id)||[];rows.push({entry,cents:comparable.cents});group.records.set(entry.id,rows);placements.set(comparable.key,group);
+    }
+  }
+  return [...placements.entries()].map(([key,group])=>({...group,key,rows:[...group.records.values()].filter(rows=>rows.length===1).map(rows=>rows[0]).sort((a,b)=>a.cents-b.cents||a.entry.name.localeCompare(b.entry.name)||a.entry.id.localeCompare(b.entry.id))})).filter(group=>group.rows.length>=2).sort((a,b)=>a.rate.heading.localeCompare(b.rate.heading)||a.key.localeCompare(b.key));
+}
+let renderedRegularPriceComparisonSignature='';
+function renderRegularPriceComparison(results,scope,active){
+  const details=document.querySelector('#drinkRegularPriceComparison'),list=document.querySelector('#drinkRegularPriceComparisonGroups');
+  if(studyRound||searchTimer||searchComposing){details.hidden=true;return;}
+  const groups=active&&scope?regularPricePlacementGroups(results,scope):[];
+  const money=(cents,unit)=>'$'+(cents/100).toFixed(cents%100?2:0)+(unit?' '+unit:'');
+  const names=rows=>rows.slice(0,3).map(row=>row.entry.name).join(', ')+(rows.length>3?' +'+(rows.length-3)+' more':'');
+  const markup=groups.map(({rate,unit,rows})=>{
+    const low=rows[0].cents,high=rows.at(-1).cents,heading=(rate.section==='brunch'?'Brunch · ':'')+rate.heading;
+    const value=low===high?'<strong>'+escapeHtml(money(low,unit))+'</strong> · equal recorded amount for '+rows.length+' profiles':'<strong>Lowest '+escapeHtml(money(low,unit))+'</strong> · '+escapeHtml(names(rows.filter(row=>row.cents===low)))+'; <strong>highest '+escapeHtml(money(high,unit))+'</strong> · '+escapeHtml(names(rows.filter(row=>row.cents===high)))+' · '+rows.length+' priced profiles';
+    return '<li data-regular-price-group><b>'+escapeHtml(heading)+'</b> · '+value+'<small>'+escapeHtml(unit||'unit not separately stated')+' · checked '+escapeHtml(rate.checkedAt)+' · <a href="'+escapeAttribute(rate.sourceUrl)+'" target="_blank" rel="noopener noreferrer">Menu source ↗</a></small></li>';
+  }).join('');
+  const signature=groups.length?JSON.stringify([scope,state.query,state.scope,state.savedGroup,groups.map(g=>[g.key,g.rows.map(r=>[r.entry.id,r.cents])]),markup]):'';
+  if(signature!==renderedRegularPriceComparisonSignature){
+    if(details.contains(document.activeElement)){const toggle=document.querySelector('#regularPriceScanToggle');(toggle.hidden?elements.resultCount:toggle).focus({preventScroll:true});}
+    details.open=false;if(list.innerHTML!==markup)list.innerHTML=markup;renderedRegularPriceComparisonSignature=signature;
+  }
+  details.hidden=!groups.length;
+}
 function renderRegularPriceScan(results,visible){
   const scope=regularPriceScanKey();
   if(regularPriceScanScope!==scope)regularPriceScanScope='';
@@ -3838,6 +3874,7 @@ function renderRegularPriceScan(results,visible){
   if(toggle.textContent!==label)toggle.textContent=label;
   const visibleRates=active?visible.map(entry=>scopedRegularPrice(entry,scope)).filter(Boolean):[];
   renderProgramPriceScope('drinkRegularPriceScope',regularPriceScopeReference(visibleRates,scope),false);
+  renderRegularPriceComparison(results,scope,active);
   return active?scope:'';
 }
 // Keep dated query context and its native disclosure stable across practice detours.
@@ -4845,6 +4882,7 @@ function renderStudy() {
   if (studyRound.mode==='style') { guide.hidden=true; styleStart.setAttribute('aria-expanded','true'); }
   else (studyRound.mode === 'build' ? buildButton : studyRound.mode==='build-field'?buildFieldButton:studyRound.mode === 'pairing' ? pairingButton : studyRound.mode==='table-pairing'?tableStudyButton:studyRound.mode==='terms'?termsButton:studyRound.mode==='products'?productButton:studyRound.mode==='price'?priceButton:studyRound.mode==='strength'?strengthButton:studyRound.mode==='strength-source'?sourcedStrengthButton:studyRound.mode==='dish-price'?dishPriceButton:studyRound.mode==='dish-details'?dishDetailsButton:button).setAttribute('aria-expanded', 'true');
   elements.catalogDeck.hidden = true;
+  document.querySelector('#drinkRegularPriceComparison').hidden=true;
   document.querySelector('#drinkPriceLookupScope').hidden=true;
   document.querySelector('#drinkAvailabilityLookupScope').hidden=true;
   elements.supplementalProductResults.hidden=true;
@@ -5114,6 +5152,7 @@ function closeStudy({restoreFocus=false,discard=false}={}) {
   }
   studyRound = null;
   renderCollectionPriceRecoveryReturn();
+  if(mode!=='price'&&regularPriceScanScope&&regularPriceScanScope===regularPriceScanKey()&&!searchTimer&&!searchComposing)renderRegularPriceComparison(getFiltered(),regularPriceScanScope,true);
   if(!localDishStudyMode(mode)&&mode!=='price'&&!searchTimer&&!searchComposing&&(activeRegularDrinkPriceQuery()||activeMenuAvailabilityQuery())){
     const results=getFiltered();renderRecordedQueryNotes(results,results.slice(0,state.visible));
   }
