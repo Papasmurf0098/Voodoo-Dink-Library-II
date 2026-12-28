@@ -3,8 +3,8 @@
 [Open live library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · [Provenance and exact archive index](README.md)
 
 - [PR335](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/335) · [1437](RELEASE_NOTES_HISTORY_through-1437.md): compare two exact stages; 2927/zone,652 paths.
-- PR334: [1432](RELEASE_NOTES_HISTORY_through-1432.md): 2917/zone,646 paths.
-- PR333: [1426](RELEASE_NOTES_HISTORY_through-1426.md): 2905/zone,640 paths.
+- [1432](RELEASE_NOTES_HISTORY_through-1432.md).
+- [1426](RELEASE_NOTES_HISTORY_through-1426.md).
 - PR332: [1419](RELEASE_NOTES_HISTORY_through-1419.md).
 - PR331: [1408](RELEASE_NOTES_HISTORY_through-1408.md).
 - PR330: [1399](RELEASE_NOTES_HISTORY_through-1399.md).
