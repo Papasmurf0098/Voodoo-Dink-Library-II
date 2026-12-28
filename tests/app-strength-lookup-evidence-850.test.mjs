@@ -26,7 +26,8 @@ test('explicit source cues retain ABV-only and proof-only boundaries and avoid a
  ['?q=82.4+proof','planteray-3-stars','ABV explicitly sourced · proof recorded'],
  ['?q=44%25+ABV','slaughter-house-american-whiskey','Strength sources differ · check label'],
  ['?q=107+proof','bakers-7-year-single-barrel-bourbon','Label check needed · reference source available'],
- ['?q=93+proof','few-straight-bourbon','Label check needed']]){
+ ['?q=93+proof','few-straight-bourbon','Label check needed · reference source available · ABV explicitly sourced · proof recorded'],
+ ['?q=90.2+proof','jeffersons-reserve-very-old-very-small-batch-style-bottling','Label check needed']]){
   const ui=await mount(route);try{assert.equal(badge(card(ui,id))?.textContent,expected,route);}finally{ui.close();}
  }
  const ui=await mount('?q=4.2%25+ABV');try{assert.equal(badge(card(ui,'bud-light')),null);assert.match(card(ui,'bud-light').textContent,/Menu differs/);assert.match(badge(card(ui,'abita-purple-haze'))?.textContent,/Matching numeric source|ABV explicitly sourced/);}
