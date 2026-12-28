@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1306;
+const APP_REVISION = 1307;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -9936,8 +9936,13 @@ function pairingQuestionIntent(query){
   // means drinks rather than a food-price question.
   const trailing=priced?null:/^(?:what|which)(?:\s+(.+?))?\s+(?:pairs?|go|goes)\s+with\s+(.+?)\s+((?:(?:under|less than|below|at most|up to|no more than|between)\s+)?\$[0-9].*?)$/i.exec(raw);
   if(priced||trailing){
-    const scope=normalizeText(priced?priced[1]:trailing[1]||'drinks'),budget=(priced?priced[2]:trailing[3]).trim(),price=parseRegularDrinkPriceQuery(budget),words=normalizeText(priced?priced[3]:trailing[2]);
-    if(!words||budget.length>80||!price||price.valid===false)return null;
+    const rawScope=priced?priced[1]:trailing[1]||'drinks',scope=normalizeText(rawScope),budget=(priced?priced[2]:trailing[3]).trim(),price=parseRegularDrinkPriceQuery(budget),words=normalizeText(priced?priced[3]:trailing[2]);
+    if(!words)return null;
+    // Reuse the same strict recorded-word + regular price grammar, preserving
+    // the complete query on landing rather than dropping the ingredient scope.
+    const compoundBudget=(raw.match(/^(?:what|which)/i)?.[0]||'Which')+' '+rawScope+' '+budget,compoundPrice=compoundBudget.length<=160?parseRegularDrinkPriceQuery(compoundBudget):null;
+    if(compoundPrice?.ingredientWords&&compoundPrice.valid!==false)return {words,family:compoundPrice.family,category:'',budget:compoundBudget,menuSection:compoundPrice.menuSection||''};
+    if(budget.length>80||!price||price.valid===false)return null;
     if(pairingNonalcoholicScope(scope))return {words,family:'',category:'',budget,nonalcoholic:true};
     if(scope==='drinks'||scope==='beverages')return {words,family:'',category:'',budget};
     const menuSection=regularPriceSectionSubject(scope);if(menuSection)return {words,family:'Cocktail',category:'',budget,menuSection};
@@ -10860,9 +10865,9 @@ function menuItemNameIntent(query){
     const {words,family,category,budget='',nonalcoholic=false,menuSection=''}=pairing,blocked=Boolean(family&&state.family!=='All'&&state.family!==family||
       category&&state.category!=='All'&&state.category!==category||family&&!category&&state.family==='All'&&state.category!=='All'||pairingNonalcoholicBlocked(nonalcoholic)||menuSection&&state.menuSection&&state.menuSection!==menuSection);
     if(!blocked){
-      const scope=menuSection?regularPriceSectionQuestionWords(menuSection):nonalcoholic?'non-alcoholic drinks':category||family||'drinks',question=name=>(budget?'Which '+scope+' '+budget+' pair with ':family||category||nonalcoholic?'Which '+scope+' pair with ':'What drinks pair with ')+name+'?';
+      const scope=menuSection?regularPriceSectionQuestionWords(menuSection):nonalcoholic?'non-alcoholic drinks':category||family||'drinks',compound=Boolean(parseRegularDrinkPriceQuery(budget)?.ingredientWords),question=name=>(compound?budget+' pair with ':budget?'Which '+scope+' '+budget+' pair with ':family||category||nonalcoholic?'Which '+scope+' pair with ':'What drinks pair with ')+name+'?';
       const two=twoDishPairingNameIntent(words,question);if(two)return two;
-      return {words,foodOnly:true,label:'Choose an exact dish · '+scope+(budget?' '+budget:'')+' · reviewed editorial pairings only.',question};
+      return {words,foodOnly:true,label:'Choose an exact dish · '+(compound?budget+' · recorded ingredient words only; not allergen verification':scope+(budget?' '+budget:''))+' · reviewed editorial pairings only.',question};
     }
   }
   const price=namedPriceQuestionSubject(query);
@@ -11053,7 +11058,8 @@ function renderPairingQuestion(){
     const scope=target.menuSection?BEVERAGE_MENU_SECTIONS[target.menuSection]:target.nonalcoholic?'menu-listed non-alcoholic':target.category||target.family,changes=[target.family&&state.family==='All'?target.family+' family':'',target.category&&state.category==='All'?target.category+' category':'',target.menuSection&&!state.menuSection?BEVERAGE_MENU_SECTIONS[target.menuSection]+' menu section':'',target.nonalcoholic&&(state.menu!=='listed'||state.strengthScope!=='menu-nonalcoholic')?'menu-listed non-alcoholic scope':''].filter(Boolean);
     const count=target.count+(target.second?' shared':'')+' reviewed '+(scope?scope+' ':'')+'pairing'+(target.count===1?'':'s');
     const quotes=target.shortlist.map(({name,rate,unit})=>name+' · '+rate.rate+(unit?'':' (unit not stated)')+' · '+(rate.section==='brunch'?'Brunch · ':'')+rate.heading+(rate.window?' · '+rate.window:''));
-    const priced=target.budget?' '+target.budget+' · '+(quotes.length?'recorded regular prices':'recorded regular price placements')+'; confirm unit/current price'+(!target.count?' · no recorded budget match; not evidence of no available pairing':quotes.length?' · '+quotes.join('; '):''):'';
+    const priceScope=parseRegularDrinkPriceQuery(target.budget),wordScope=priceScope?.ingredientWords?' · Recorded ingredient words: '+priceScope.ingredientWords+'; not allergen verification.':'';
+    const priced=target.budget?' '+target.budget+' · '+(quotes.length?'recorded regular prices':'recorded regular price placements')+'; confirm unit/current price'+(!target.count?' · no recorded budget match; not evidence of no available pairing':quotes.length?' · '+quotes.join('; '):'')+wordScope:'';
     // A short price preview may already fill the screen at large text.
     // Retain explicit filter preservation whenever it carries information;
     // named selections and prior-dish replacement remain visible.
