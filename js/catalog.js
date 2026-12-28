@@ -1279,8 +1279,8 @@ const REGULAR_DISH_SERVINGS=new Map([
   ['cajun-tomahawk','38 oz'],
   ['fried-chicken','4 pieces'],
 ]);
-function recordedRegularDishServing(dish,service){
-  if(!['Lunch','Dinner'].includes(service)||!compatibleMenuPriceEvidence(dish,'2026-12-28'))return null;
+export function getPublishedRegularDishServing(dish,service){
+  if(dish?.status!=='listed'||!['Lunch','Dinner'].includes(service)||!dishServiceMatches(dish,service)||!compatibleMenuPriceEvidence(dish,'2026-12-28'))return null;
   const text=REGULAR_DISH_SERVINGS.get(dish.id);
   return text?{text,checkedAt:'2026-12-28',sourceUrl:'https://voodoobayou.com/menu/'}:null;
 }
@@ -1314,7 +1314,7 @@ export function regularDishPriceNeedsRecheck(dish,service=''){
 export function getPublishedRegularDishRate(dish,service){
   const row=recordedRegularDishRow(dish,service);
   if(!row||!compatibleMenuPriceEvidence(dish,'2026-12-26'))return null;
-  const listedServing=recordedRegularDishServing(dish,service);
+  const listedServing=getPublishedRegularDishServing(dish,service);
   return {service,rate:row[service.toLowerCase()],portion:row.portion,checkedAt:'2026-12-26',sourceUrl:'https://voodoobayou.com/menu/',regular:true,...(listedServing?{listedServing}:{})};
 }
 // Dessert is a browsing category, not a separate price listing. Show a
