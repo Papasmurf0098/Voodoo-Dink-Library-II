@@ -7,7 +7,7 @@ const scenarios=[
  ['meal-serving-overlap','Compare portion sizes of Filet and Filet at dinner',/Dinner already included.*8 oz/is,'']
 ];
 test('five fixed narrow public meal scenarios reproduce the exact source, eligible study action and retained drink selection',async()=>{
- const html=readFileSync(new URL('browser/layout.html',import.meta.url),'utf8');assert.match(html,/layout-probe\.mjs\?v=76/);
+ const html=readFileSync(new URL('browser/layout.html',import.meta.url),'utf8');assert.match(html,/layout-probe\.mjs\?v=77/);
  for(const [id,q,expected,study] of scenarios){
   assert.ok(html.includes('value="'+id+'"'));assert.ok(SCENARIOS[id]);const route=new URL(SCENARIOS[id],'https://example.com/library/tests/browser/layout.html');assert.equal(route.searchParams.get('q'),q);assert.equal(route.searchParams.get('family'),'Wine');assert.equal(route.searchParams.get('dish'),'raw-oysters');
   const u=await mount(route.search);try{

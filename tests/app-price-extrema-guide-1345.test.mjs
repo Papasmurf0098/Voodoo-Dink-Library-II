@@ -23,7 +23,7 @@ test('existing Prices guide explains grouped superlatives and retains earlier ru
 test('public mobile fixture includes a fixed scoped price superlative route and opens the same 3 comparison groups',async()=>{
  const route=SCENARIOS['regular-extrema-brunch'];assert.ok(route);
  const url=new URL(route,'https://example.com/library/tests/browser/layout.html');assert.equal(url.searchParams.get('q'),question);
- const html=readFileSync(new URL('browser/layout.html',import.meta.url),'utf8');assert.match(html,/value="regular-extrema-brunch"/);assert.match(html,/layout-probe\.mjs\?v=76/);
+ const html=readFileSync(new URL('browser/layout.html',import.meta.url),'utf8');assert.match(html,/value="regular-extrema-brunch"/);assert.match(html,/layout-probe\.mjs\?v=77/);
  const u=await mount(url.search);
  try{
   const detail=u.$('#drinkRegularPriceComparison');assert.equal(detail.open,true);

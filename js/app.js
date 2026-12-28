@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1520;
+const APP_REVISION = 1523;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -7085,7 +7085,7 @@ function renderTablePairing(results){
   if(second){
     const priceRecovery=tablePriceRecoveryProspect(matches.length),priceReturn=availableTablePriceRecoveryReturn(),strengthRecovery=tableStrengthRecoveryProspect(matches.length);
     if(strengthRecovery){recoverStrength.hidden=false;recoverStrength.disabled=false;recoverStrength.textContent='Show '+strengthRecovery.count+' shared at any recorded '+(activeExactStrengthQuery().unit==='proof'?'proof':'ABV')+(activeExactStrengthQuery().stage?' · keep tasting wording':'');recoverStrength.dataset.primary=strengthRecovery.primary;recoverStrength.dataset.secondary=strengthRecovery.second;recoverStrength.dataset.count=String(strengthRecovery.count);recoverStrength.dataset.route=strengthRecovery.route;}
-    for(const row of stageRecoveries){const button=document.getElementById(tableStageActionId(row.stage));button.hidden=false;button.disabled=false;button.textContent=row.crossSingle?'Show '+row.count+' shared · '+row.words+' in '+row.stage+' only'+(row.independent?' · independent review':row.expectation?' · includes expectations':''):'Show '+row.count+' shared in '+row.stage+(row.wordStage?' · same words':row.priceStage?' · keep price':' · keep strength');button.dataset.primary=row.primary;button.dataset.secondary=row.second;button.dataset.count=String(row.count);button.dataset.route=row.route;}
+    for(const row of stageRecoveries){const button=document.getElementById(tableStageActionId(row.stage));button.hidden=false;button.disabled=false;button.textContent=row.crossSingle?'Show '+row.count+' shared · '+row.words+' in '+row.stage+' only'+(row.independent?' · independent review':row.expectation?' · includes expectations':''):'Show '+row.count+' shared in '+row.stage+(row.wordStage?' · same words':row.priceStage?' · keep price':' · keep strength');button.dataset.priceStage=String(Boolean(row.priceStage));button.dataset.primary=row.primary;button.dataset.secondary=row.second;button.dataset.count=String(row.count);button.dataset.route=row.route;}
     if(priceRecovery){
       recoverPrice.hidden=false;recoverPrice.disabled=false;recoverPrice.textContent='Show '+priceRecovery.count+' shared · clear price'+(priceRecovery.scopeLabel?' · keep '+priceRecovery.scopeLabel:' only');
       recoverPrice.dataset.primary=priceRecovery.primary;recoverPrice.dataset.secondary=priceRecovery.second;recoverPrice.dataset.count=String(priceRecovery.count);recoverPrice.dataset.route=priceRecovery.route;
