@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1502;
+const APP_REVISION = 1503;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -10884,7 +10884,17 @@ function exactFoodPairServingQuestion(query){
     const first=namedServingIdentity(intent.slice(0,split.index)),second=namedServingIdentity(intent.slice(split.index+split[0].length));
     if(first&&second&&key(first)!==key(second))candidates.set(key(first)+'~'+key(second),{first,second});
   }
-  return candidates.size===1?[...candidates.values()][0]:null;
+  if(candidates.size!==1)return null;
+  const pair=[...candidates.values()][0],{first,second}=pair;
+  if(first.dish.id!==second.dish.id||first.program.startsWith('program:')||second.program.startsWith('program:'))return pair;
+  const regular=!first.program?first:!second.program?second:null,scoped=regular===first?second:regular===second?first:null;
+  if(regular&&scoped&&namedDishServingRows(scoped.dish,'',scoped.program).length)
+    return {...pair,overlap:{regular,meal:scoped.program}};
+  if(first.program&&second.program){
+    const [a]=namedDishServingRows(first.dish,'',first.program),[b]=namedDishServingRows(second.dish,'',second.program);
+    if(a&&b&&a.text===b.text&&a.checkedAt===b.checkedAt&&a.sourceUrl===b.sourceUrl)return {...pair,sharedSource:true};
+  }
+  return pair;
 }
 function servingPairIdentity(item){
   return item.program==='program:prime-rib-thursday'?item.dish.name+' · Thursday special':item.program==='program:you-pick-2'?item.dish.name+' · combination choice':item.dish.name+' · '+(item.program?item.program+' regular':'regular menu');
@@ -10918,9 +10928,11 @@ function servingComparisonCard(item){
 function dishPairServingMarkup(pair){
   // One common caveat, distinct scoped records, never convert units or rank
   // value. Relative columns stack naturally when enlarged text has no room.
+  const caveat='<p class="serving-comparison-scope">Not a comparison of actual served amounts, serving equivalence, or value. Confirm current portion.</p>';
+  if(pair.overlap)return '<h3>Recorded portion reference</h3><p><strong>'+escapeHtml(pair.overlap.meal)+' already included</strong> in the regular-menu reference; not a second independent portion.</p>'+servingComparisonCard(pair.overlap.regular)+caveat;
   return '<h3>Recorded portion comparison</h3><div class="serving-comparison-grid" role="group" aria-label="Separate recorded portion references">'+
     [pair.first,pair.second].map(servingComparisonCard).join('')+
-    '</div><p class="serving-comparison-scope">Not a comparison of actual served amounts, serving equivalence, or value. Confirm current portion.</p>';
+    '</div>'+(pair.sharedSource?'<p>Both meals use the same recorded wording and source; not independent preparation confirmation.</p>':'')+caveat;
 }
 function namedDishMealPriceQuestion(query){
   const text=normalizeText(query);
@@ -12384,7 +12396,7 @@ function foodProgramQueryProspect(){
   const servingPair=exactFoodPairServingQuestion(state.query);
   if(servingPair){
     const reuse=compatibleLocalFoodProgram('')&&!document.querySelector('#dishLookupInput').value.trim()&&!document.querySelector('#dishMatchesOnly').checked&&!dishLookupExactId;
-    return {kind:'dish-serving-pair',service:'',words:'',count:2,standalone:0,reuse,exactId:[servingPair.first,servingPair.second].map(item=>item.dish.id+'|'+item.program).join('~'),servingPair};
+    return {kind:'dish-serving-pair',service:'',words:'',count:servingPair.overlap?1:2,standalone:0,reuse,exactId:[servingPair.first,servingPair.second].map(item=>item.dish.id+'|'+item.program).join('~'),servingPair};
   }
   const scopedPricePair=exactFoodScopedPricePairQuestion(state.query);
   if(scopedPricePair){
@@ -12615,7 +12627,7 @@ function renderFoodProgramQueryJump(){
     const exactDish=target.exactId?state.food.find(d=>d.id===target.exactId):null;
     const component=target.kind==='dish-meal-wording'?namedMealWordingAnswer(exactDish,target.service,target.componentWords):target.kind==='dish-detail'&&target.componentWords?exactDishComponentQuestionAnswer(exactDish,target.componentWords):null;
     const pairAnswer=target.kind==='dish-pair-price'?dishPairPriceLabel(target.pair):target.kind==='dish-scoped-price-pair'?dishScopedPricePairLabel(target.scopedPricePair):null;
-    const text=target.kind==='dish-serving-pair'?(target.reuse?'Return to recorded portion comparison ↑':'Recorded portion comparison · '+servingPairIdentity(target.servingPair.first)+' / '+servingPairIdentity(target.servingPair.second)+' · read separate sources'):
+    const text=target.kind==='dish-serving-pair'?(target.servingPair.overlap?(target.reuse?'Return to recorded portion reference ↑':'Recorded portion reference · '+target.servingPair.overlap.regular.dish.name+' · '+target.servingPair.overlap.meal+' already included'):(target.reuse?'Return to recorded portion comparison ↑':'Recorded portion comparison · '+servingPairIdentity(target.servingPair.first)+' / '+servingPairIdentity(target.servingPair.second)+(target.servingPair.sharedSource?' · same recorded wording and source':' · read separate sources'))):
       target.kind==='dish-scoped-price-pair'?(target.reuse?'Return to recorded meal prices · '+scopedPriceIdentity(target.scopedPricePair.first)+' / '+scopedPriceIdentity(target.scopedPricePair.second)+' ↑':pairAnswer.label):
       target.kind==='dish-pair-price'?(target.reuse?'Return to recorded '+target.service+' prices · '+target.pair.first.name+' / '+target.pair.second.name+' ↑':pairAnswer.label):
       target.kind==='dish-meal-price'?(target.reuse?'Return to recorded Lunch / Dinner comparison · '+target.words+' ↑':exactDishMealPriceLabel(exactDish)):
@@ -12700,10 +12712,10 @@ function renderNamedDishPriceReference(){
   const scopedPricePair=target?.kind==='dish-scoped-price-pair'&&target.reuse?target.scopedPricePair:null;
   if(!dish&&!pair&&!servingPair&&!scopedPricePair&&panel.contains(document.activeElement))document.querySelector('#dishLookupInput').focus({preventScroll:true});
   panel.hidden=!dish&&!pair&&!servingPair&&!scopedPricePair;
-  const comparisonVisible=Boolean(servingPair||scopedPricePair);
+  const comparisonVisible=Boolean(servingPair&&!servingPair.overlap||scopedPricePair);
   panel.classList.toggle('serving-comparison-reference',comparisonVisible);
   panel.closest('.pairing-finder')?.classList.toggle('has-scoped-comparison',comparisonVisible);
-  panel.setAttribute('aria-label',target?.kind==='dish-meal-wording'?'Recorded meal menu wording':target?.kind==='dish-meal-listing'?'Recorded menu service listing':target?.kind==='dish-scoped-price-pair'?'Recorded meal price references':target?.kind==='dish-serving-pair'?'Recorded portion comparison':target?.kind==='dish-serving'?(target.service.startsWith('program:')?'Recorded special dish portion':'Recorded regular dish portion'):'Recorded regular dish prices');
+  panel.setAttribute('aria-label',target?.kind==='dish-meal-wording'?'Recorded meal menu wording':target?.kind==='dish-meal-listing'?'Recorded menu service listing':target?.kind==='dish-scoped-price-pair'?'Recorded meal price references':target?.kind==='dish-serving-pair'?(servingPair?.overlap?'Recorded portion reference':'Recorded portion comparison'):target?.kind==='dish-serving'?(target.service.startsWith('program:')?'Recorded special dish portion':'Recorded regular dish portion'):'Recorded regular dish prices');
   const markup=scopedPricePair?dishScopedPricePairMarkup(scopedPricePair):servingPair?dishPairServingMarkup(servingPair):pair?dishPairPriceReferenceMarkup(pair):dish?target.kind==='dish-meal-wording'?namedMealWordingMarkup(dish,target.service,target.componentWords):target.kind==='dish-meal-listing'?namedMealListingMarkup(dish,target.service):target.kind==='dish-serving'?namedDishServingMarkup(dish,target.servingUnit,target.service):target.kind==='dish-meal-price'?dishMealPriceReferenceMarkup(dish):regularDishPricesMarkup(dish,{table:true,service:target.service})||'<p>No recorded regular price for '+escapeHtml(dish.name)+'. Confirm current price and portion; specials and combination charges are separate.</p>':'';
   if(panel.innerHTML!==markup){if(panel.contains(document.activeElement))document.querySelector('#dishLookupInput').focus({preventScroll:true});panel.innerHTML=markup;}
   placeNamedMealPracticeActions(target);
