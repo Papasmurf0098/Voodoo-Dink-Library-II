@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1311;
+const APP_REVISION = 1312;
 const MENU_NONALCOHOLIC_SCOPE_TEXT='Recorded menu designation, not independently verified alcohol content. Confirm the served product or recipe.';
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
@@ -1022,6 +1022,7 @@ function hidePendingSearchReferenceActions(){
   for(const choices of document.querySelectorAll('#comparisonFirstNameChoices,#availabilityNameChoices,#menuPriceNameChoices')){choices.hidden=true;for(const button of choices.querySelectorAll('button'))button.disabled=true;}
   document.querySelector('#foodProgramQueryStatus').hidden=true;
   document.querySelector('#tablePriceRecoveryScope').hidden=true;
+  syncTableHeadingDescriptions();
   for(const action of ['table-pairing-clear-price','table-pairing-restore-price']){const button=document.querySelector('[data-action="'+action+'"]');button.hidden=true;button.disabled=true;}
   const guide=document.querySelector('#styleGuide');if(guide.dataset.questionGuide){guide.open=false;guide.hidden=true;}
 }
@@ -2994,6 +2995,13 @@ function renderAll({ fromHistory = false } = {}) {
 
 // Keep the same return control; a shared-note detour places it next to the
 // existing shared results rather than after all of their lengthy cards.
+// The result heading is the first focus after a table detour. Include
+// visible evidence and recovery cautions, and never reference hidden stale copy.
+function syncTableHeadingDescriptions(){
+  const title=document.querySelector('#tablePairingResultsTitle'),nav=document.querySelector('#tablePairingResultsNavigation');
+  const ids=['tablePairingCount',...(!nav.hidden?['tableReferenceScopeNote','tablePriceRecoveryScope'].filter(id=>!document.getElementById(id).hidden):[])].join(' ');
+  if(title.getAttribute('aria-describedby')!==ids)title.setAttribute('aria-describedby',ids);
+}
 function refreshExplorationReturn(){
   const button=document.querySelector('[data-action="return-pairing-profile"]');
   if(!button)return;
@@ -3016,15 +3024,14 @@ function refreshExplorationReturn(){
     const context='Both dishes · '+marker.note+' · '+marker.stage+'. Main catalog below is filtered by the first dish, not both.'+(menuDesignation?' '+menuDesignation:'');
     if(title.textContent!==heading)title.textContent=heading;
     if(note.textContent!==context)note.textContent=context;
-    title.setAttribute('aria-describedby','tablePairingCount tableReferenceScopeNote');note.hidden=false;
+    note.hidden=false;
   }else{
     if(button.previousElementSibling!==table)table.insertAdjacentElement('afterend',button);
     if(title.textContent!=='Shared drinks')title.textContent='Shared drinks';
-    const description=menuDesignation?'tablePairingCount tableReferenceScopeNote':'tablePairingCount';
-    if(title.getAttribute('aria-describedby')!==description)title.setAttribute('aria-describedby',description);
     if(note.textContent!==menuDesignation)note.textContent=menuDesignation;
     note.hidden=!menuDesignation;
   }
+  syncTableHeadingDescriptions();
 }
 
 // Only the explicitly opened public program route may offer its origin.
@@ -6110,6 +6117,7 @@ function updateTableResultsNavigation(primary='',secondary='',total=0){
     target.focus({preventScroll:true});
   }
   nav.hidden=!available;
+  syncTableHeadingDescriptions();
   for(const button of [jump,back]){
     button.hidden=!available;button.disabled=!available;
     if(available){button.dataset.primary=primary;button.dataset.secondary=secondary;}
