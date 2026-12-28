@@ -4,7 +4,7 @@
 
 ## Current release
 
-Verified revision 1267: [PR313](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/313), 2,524 tests/zone, 520 exact paths. Non-alcoholic shared and separate budget flows verified in 320px/200% Chrome simulation; physical device unverified.
+Verified revision 1273: [PR314](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/314), 2,537 tests/zone, 526 exact paths. Scoped price and recovery verified in 320px/200% Chrome simulation; physical device unverified.
 
 ## Quick guide
 
@@ -122,6 +122,6 @@ Future archives: run `python scripts/archive-verified-docs.py SOURCE_REV TARGET_
 - 1249: [G](README_HISTORY_through-1249.md) [H](NEXT_SESSION_HISTORY_through-1249.md) [B](BACKLOG_HISTORY_through-1249.md) [M](METRICS_HISTORY_through-1249.md) [N](RELEASE_NOTES_HISTORY_through-1249.md).
 - 1254: [G](README_HISTORY_through-1254.md) [H](NEXT_SESSION_HISTORY_through-1254.md) [B](BACKLOG_HISTORY_through-1254.md) [M](METRICS_HISTORY_through-1254.md) [N](RELEASE_NOTES_HISTORY_through-1254.md). [Manifest](audits/docs-archive-through-1254.json).
 
-Archive key: G guide, H handoff, B backlog, M metrics, N notes.
 - 1260: [G](README_HISTORY_through-1260.md) [H](NEXT_SESSION_HISTORY_through-1260.md) [B](BACKLOG_HISTORY_through-1260.md) [M](METRICS_HISTORY_through-1260.md) [N](RELEASE_NOTES_HISTORY_through-1260.md). [Manifest](audits/docs-archive-through-1260.json).
 - 1267: [G](README_HISTORY_through-1267.md) [H](NEXT_SESSION_HISTORY_through-1267.md) [B](BACKLOG_HISTORY_through-1267.md) [M](METRICS_HISTORY_through-1267.md) [N](RELEASE_NOTES_HISTORY_through-1267.md). [Manifest](audits/docs-archive-through-1267.json).
+- 1273: [G](README_HISTORY_through-1273.md) [H](NEXT_SESSION_HISTORY_through-1273.md) [B](BACKLOG_HISTORY_through-1273.md) [M](METRICS_HISTORY_through-1273.md) [N](RELEASE_NOTES_HISTORY_through-1273.md). [Manifest](audits/docs-archive-through-1273.json).
