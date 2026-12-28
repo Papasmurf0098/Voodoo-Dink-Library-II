@@ -46,7 +46,7 @@ a17d8939de3f2f86baf4f19217e3a79a14e74395
 
 ## Verified 1200 (PR304)
 Main f322eb456c2fefeaa00ef5e8db2c411b8717e895; 2,406/zone,472 paths. [Archive](NEXT_SESSION_HISTORY_through-1200.md) · [Manifest](audits/docs-archive-through-1200.json).
-Candidate 1214 scan guide/test; Candidate 1213 v34 price QA; Candidate 1212 accessible price evidence; Candidate 1211 separate price scan; Candidate 1210 narrow gutters; Candidate 1209 short jump/cue labels; Candidate 1208 archive; Candidate 1207 reason recovery; Candidate 1206 focus; Candidate 1205 v33; Candidate 1204 stable focus; Candidate 1203 Compact; Candidate 1202 qualifier; Candidate 1201 scope.
+Candidate 1215 all-stale price notice; Candidate 1214 scan guide/test; Candidate 1213 v34 price QA; Candidate 1212 accessible price evidence; Candidate 1211 separate price scan; Candidate 1210 narrow gutters; Candidate 1209 short jump/cue labels; Candidate 1208 archive; Candidate 1207 reason recovery; Candidate 1206 focus; Candidate 1205 v33; Candidate 1204 stable focus; Candidate 1203 Compact; Candidate 1202 qualifier; Candidate 1201 scope.
 Candidate 1200, Candidate 1199, Candidate 1198, Candidate 1197, Candidate 1196, Candidate 1195 · [prior archive](NEXT_SESSION_HISTORY_through-1194.md) · [Manifest](audits/docs-archive-through-1194.json).
 Candidate 1194, Candidate 1193, Candidate 1192, Candidate 1191, Candidate 1190, Candidate 1189, Candidate 1188, Candidate 1187, Candidate 1186, Candidate 1185, Candidate 1184 · [prior archive](NEXT_SESSION_HISTORY_through-1183.md). [Manifest](audits/docs-archive-through-1183.json).
 

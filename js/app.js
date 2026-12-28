@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1214;
+const APP_REVISION = 1215;
 const PROGRAM_REFERENCE_CHOICES=Object.freeze({
   'happy hour menu':'Happy Hour','daily drink specials':'Daily drink specials','bourbon bash drinks':'Bourbon Bash Mondays',
   'fat tuesday drinks':'Fat Tuesdays','brunch drink special':'Brunch Special','monthly whiskey flights':'Monthly whiskey flights','high noon buckets':'High Noon buckets'
@@ -5586,7 +5586,9 @@ function renderSeparateTableOptions(primary,second,hasShared){
     const id='tableSeparateRate'+index+'-'+entry.id;
     const wrap=(rows,description='')=>rows?{markup:'<div id="'+escapeAttribute(id)+'">'+rows+'</div>',describedBy:id+(description?' '+description:'')}:{markup:'',describedBy:''};
     if(selection.budget)return wrap(separateTableRegularLabels(entry,selection,{includeDate:true}).map(label=>'<small class="table-separate-price">'+escapeHtml(label)+'</small>').join(''),'tableSeparateScope');
-    if(!scanActive)return wrap('');
+    if(!scanActive){
+      return wrap(scanScope&&state.menuSection&&beverageMenuPriceNeedsRecheck(entry,scanScope)?'<small class="table-separate-price-recheck">Price needs recheck</small>':'');
+    }
     const rate=scopedRegularPrice(entry,scanScope);
     if(!rate){
       const recheck=beverageMenuPriceNeedsRecheck(entry,scanScope);
