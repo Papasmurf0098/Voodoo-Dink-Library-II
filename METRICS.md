@@ -7,7 +7,7 @@ Catalog:359/360;265 spirits reviewed.
 Food:67/70;838 editorial pairs;65/67 NA.
 25 sheets/237 exact lines;301 supplements.
 Device:iPhone/VoiceOver/offline unverified.
-Live1647:3391/zone;320×568/200%,14/14 Peach+Redfish,20/20 Burger. [QA](audits/release-1647.md).
+Live1652:3395/zone;320×568/200%,29/29 Pear,10/10 Biscuit; source labels 25%/40% shorter. [QA](audits/release-1652.md).
 
 [1018](METRICS_HISTORY_through-1018.md) [992](METRICS_HISTORY_through-992.md) [976](METRICS_HISTORY_through-976.md)
 [499](METRICS_HISTORY_through-499.md);[635](METRICS_HISTORY_through-635.md);[710](METRICS_HISTORY_through-710.md);[813](METRICS_HISTORY_through-813.md);[899](METRICS_HISTORY_through-899.md)
