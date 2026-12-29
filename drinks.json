@@ -41383,8 +41383,18 @@
           {
             "dishId": "fried-chicken",
             "name": "Chicken and Biscuit",
-            "reason": "If the pour matches this reference, banana and pineapple impressions provide a fruity or spiced aromatic contrast to fried chicken and its buttermilk biscuit; hot honey supplies the dish’s sweet and hot element. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Pineapple cake and cocoa palate impressions with grilled pineapple finish offer a fruit-spice direction alongside hot honey and biscuit; consider spirit warmth.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.tastings.com/Spirits-Review/Planteray-Stiggins-Fancy-Pineapple-Rum-Barbados-05-01-2025.aspx",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "The previously audited 2025 Tastings judging panel reference supplies tropical/cocoa palate impressions, silky medium-to-full body and grilled pineapple/spiced cookie finish.",
+              "dishFacts": "Regular Chicken and Biscuit menu entry lists Claxton Farms 4-Piece Fried Chicken, Hot Honey and Buttermilk Biscuit, under Lunch and Dinner. The separate two-piece You Pick 2 lunch special and Chicken and Waffles are not assumed. Coating, exact hot-honey recipe, preparation amount and spice intensity are unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23; prior exact reference reused where applicable. 2025 judging panel reference, not a verified venue bottle. The separate Difford aroma reference is not merged into this sample; sensory cake or cookie impressions are not ingredients. No guarantee of cooling or actual sweetness. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -62846,8 +62856,18 @@
           {
             "dishId": "fried-chicken",
             "name": "Chicken and Biscuit",
-            "reason": "If this historical recipe is served: peach sweetness complements hot honey; pineapple and lemon add acidity.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "If the historical recipe is still prepared, peach puree and pineapple/lemon ingredients could provide fruit-tart contrast to hot honey and biscuit, with tea and bourbon adding another direction.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/depeache-mode.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Original training sheet names tea infusion, Horse Soldier, peach puree, pineapple and lemon juice, garnish lemon wheel and pineapple frond; printed full batch quantity and individual components differ. Current menu separately lists Bourbon Peach Tea, not this named cocktail.",
+              "dishFacts": "Regular Chicken and Biscuit menu entry lists Claxton Farms 4-Piece Fried Chicken, Hot Honey and Buttermilk Biscuit, under Lunch and Dinner. The separate two-piece You Pick 2 lunch special and Chicken and Waffles are not assumed. Coating, exact hot-honey recipe, preparation amount and spice intensity are unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29; prior exact reference reused where applicable. Historical DePeache Mode training recipe only, not current Bourbon Peach Tea or a currently confirmed listing. Printed batch amount and liquid sum differ; no reconstruction, recipe guarantee, measured balance or strength. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -64327,8 +64347,18 @@
           {
             "dishId": "fried-chicken",
             "name": "Chicken and Biscuit",
-            "reason": "Fruit sweetness complements hot honey and offsets savory fried chicken.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Menu-listed tropical fruit and citrus with grenadine suggest a fruit-led contrast to savory fried chicken and hot honey; actual sweetness and slushy texture depend on the served mixture.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/frozen-hurricane.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Retrieved menu labels Papa’s Pilar Blonde Rum, citrus, tropical notes and grenadine. Original frozen recipe names Papa’s Pilar Blonde and Hurricane Mix, with machine pour and orange wheel garnish.",
+              "dishFacts": "Regular Chicken and Biscuit menu entry lists Claxton Farms 4-Piece Fried Chicken, Hot Honey and Buttermilk Biscuit, under Lunch and Dinner. The separate two-piece You Pick 2 lunch special and Chicken and Waffles are not assumed. Coating, exact hot-honey recipe, preparation amount and spice intensity are unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29; prior exact reference reused where applicable. Ingredient-based expectation; mix composition unknown, no assumption about actual sugars, citrus species, specific juice amounts, serving temperature, alcohol content or heat relief. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -65030,8 +65060,18 @@
           {
             "dishId": "fried-chicken",
             "name": "Chicken and Biscuit",
-            "reason": "Wheat softness and banana-like yeast fruit suit the fried crust and hot honey.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Smooth wheat body and general banana, citrus and clove impressions could contrast the fried crust while complementing hot honey and biscuit.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://funkybuddha.com/beer/floridian/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Brewery identifies Floridian unfiltered wheat beer with banana, citrus and clove impressions and a smooth wheat body in the earlier profile evidence.",
+              "dishFacts": "Regular Chicken and Biscuit menu entry lists Claxton Farms 4-Piece Fried Chicken, Hot Honey and Buttermilk Biscuit, under Lunch and Dinner. The separate two-piece You Pick 2 lunch special and Chicken and Waffles are not assumed. Coating, exact hot-honey recipe, preparation amount and spice intensity are unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-25; prior exact reference reused where applicable. Exact Floridian wheat beer reference, not a current venue keg or serving strength. No separate aroma or finish claim and no promise of cooling. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "cornbread",
@@ -65284,8 +65324,18 @@
           {
             "dishId": "fried-chicken",
             "name": "Chicken and Biscuit",
-            "reason": "Fruity lager contrasts with the savory fried chicken.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Raspberry flavor could contrast savory fried chicken and complement hot-honey sweetness; not a claim of measured sweetness or cooling.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://abita.com/brew/purple-haze/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer reference identifies raspberry character in refreshed formulation; recipe ingredients do not establish separate aroma, body or finish. Venue menu names Raspberry Lager.",
+              "dishFacts": "Regular Chicken and Biscuit menu entry lists Claxton Farms 4-Piece Fried Chicken, Hot Honey and Buttermilk Biscuit, under Lunch and Dinner. The separate two-piece You Pick 2 lunch special and Chicken and Waffles are not assumed. Coating, exact hot-honey recipe, preparation amount and spice intensity are unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23; prior exact reference reused where applicable. Exact Purple Haze Raspberry Lager reference; raspberry character is not a separate aroma or finish measurement, nor proof of current venue keg, strength, recipe or actual sweetness. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -66407,8 +66457,18 @@
           {
             "dishId": "fried-chicken",
             "name": "Chicken and Biscuit",
-            "reason": "A light, carbonated lager refreshes between bites without crowding the chicken’s flavor.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Light body and crisp finish could offer a contrasting mouthfeel between bites of the fried coating and biscuit, with malt giving a savory grain direction.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.abdraught.com/assets/pdf/BEER_BRAND_PROFILES_4-16-2024_003.pdf#page=2",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Previously audited 2024 trade brand sheet describes subtle sweet malt/mild fruity hops in aroma, balanced malt and light hop bitterness on the palate, light body and crisp snappy finish; US producer and venue menu strength differ.",
+              "dishFacts": "Regular Chicken and Biscuit menu entry lists Claxton Farms 4-Piece Fried Chicken, Hot Honey and Buttermilk Biscuit, under Lunch and Dinner. The separate two-piece You Pick 2 lunch special and Chicken and Waffles are not assumed. Coating, exact hot-honey recipe, preparation amount and spice intensity are unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23; prior exact reference reused where applicable. 2024 trade profile and different producer/menu strength references, not verified venue ABV or bottle, not a separate Budweiser expression. No heat relief claim. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "gumbo",
@@ -67265,8 +67325,18 @@
           {
             "dishId": "fried-chicken",
             "name": "Chicken and Biscuit",
-            "reason": "Pale malt sweetness complements the crust and hot honey.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The smooth slightly sweet malt character may echo biscuit and hot honey, while the assertive finish could contrast rich fried coating. Consider the stronger reference style.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://abita.com/brew/andygator/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Prior Abita Andygator producer reference describes a smooth, slightly sweet character and strong finish; older separate brewery tasting notes describe malty sweetness and a dry slightly fruity close.",
+              "dishFacts": "Regular Chicken and Biscuit menu entry lists Claxton Farms 4-Piece Fried Chicken, Hot Honey and Buttermilk Biscuit, under Lunch and Dinner. The separate two-piece You Pick 2 lunch special and Chicken and Waffles are not assumed. Coating, exact hot-honey recipe, preparation amount and spice intensity are unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23; prior exact reference reused where applicable. Andygator named Helles Doppelbock producer reference, not verified venue bottle or strength. Older distinct brewery description is not a new sensory inspection or assurance of actual sweetness. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "voodoo-krewe-snapper",
@@ -68391,8 +68461,18 @@
           {
             "dishId": "fried-chicken",
             "name": "Chicken and Biscuit",
-            "reason": "Tea character is a conditional contrast to the fried coating; sweetening and tea strength should be confirmed.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "If served unsweetened, the expected brewed tea character may contrast the fried coating and hot honey while keeping the biscuit flavors central. Confirm sweetening.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current Non-Alcoholic menu lists Iced Tea / Southern Sweet Tea without supplying recipe, blend, sweetener or serving details.",
+              "dishFacts": "Regular Chicken and Biscuit menu entry lists Claxton Farms 4-Piece Fried Chicken, Hot Honey and Buttermilk Biscuit, under Lunch and Dinner. The separate two-piece You Pick 2 lunch special and Chicken and Waffles are not assumed. Coating, exact hot-honey recipe, preparation amount and spice intensity are unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29; prior exact reference reused where applicable. Unsweetened recipe is not confirmed; distinct menu Iced Tea, not assumed Southern Sweet Tea. Tea blend, tannin, caffeine and sweetener amounts are unknown. Menu designation is not independent alcohol-content verification. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "burger",
@@ -68561,8 +68641,18 @@
           {
             "dishId": "fried-chicken",
             "name": "Chicken and Biscuit",
-            "reason": "Tea provides a familiar contrast to fried crust; sweet tea also connects with hot honey.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Expected sweetened tea may echo the hot honey and contrast savory chicken and biscuit; actual sweetness depends on preparation.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current Non-Alcoholic menu lists Iced Tea / Southern Sweet Tea. Sweet Tea title supports sweetened brewed-tea expectation; recipe and amounts unspecified.",
+              "dishFacts": "Regular Chicken and Biscuit menu entry lists Claxton Farms 4-Piece Fried Chicken, Hot Honey and Buttermilk Biscuit, under Lunch and Dinner. The separate two-piece You Pick 2 lunch special and Chicken and Waffles are not assumed. Coating, exact hot-honey recipe, preparation amount and spice intensity are unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29; prior exact reference reused where applicable. Menu title supports sweetened tea expectation only; no recipe, blend, tannin, caffeine or sweetener amount known. Do not infer Iced Tea recipe or heat relief. Menu designation is not independent alcohol-content verification. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "burger",
@@ -68748,8 +68838,18 @@
           {
             "dishId": "fried-chicken",
             "name": "Chicken and Biscuit",
-            "reason": "Carbonation and cola acidity contrast with the fried crust.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Expected cola character and carbonation could contrast savory fried coating, while the sweet flavor direction may echo hot honey. Confirm actual bottle.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.coca-cola.com/us/en/brands/coca-cola/products/original/original-taste",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current menu lists Bottled Coca-Cola; earlier checked US Original Taste product reference supports the likely unqualified identity. Cola character and carbonation are style expectations.",
+              "dishFacts": "Regular Chicken and Biscuit menu entry lists Claxton Farms 4-Piece Fried Chicken, Hot Honey and Buttermilk Biscuit, under Lunch and Dinner. The separate two-piece You Pick 2 lunch special and Chicken and Waffles are not assumed. Coating, exact hot-honey recipe, preparation amount and spice intensity are unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23; prior exact reference reused where applicable. Original Taste reference is not confirmed by unqualified Bottled Coca-Cola menu wording. No exact formula, sugar or caffeine amount, portion, measured acidity, cooling effect or independent alcohol-content verification. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
