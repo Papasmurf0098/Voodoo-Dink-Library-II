@@ -131,3 +131,5 @@ Candidate 1893
 Candidate 1894
 
 Candidate 1895
+
+Candidate 1896
