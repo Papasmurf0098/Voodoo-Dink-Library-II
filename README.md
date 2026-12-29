@@ -38,6 +38,8 @@ Static; CI22/NY,24/UTC,4 shards/zone; local whole. [QA](tests/browser/layout.htm
 
 ## Records
 
+[Pairing source coverage](audits/pairing-source-coverage-1703.md) · candidate audit; release verification above.
+
 [Index](audits/docs-archive-index.json)·[Checkpoint segments](audits/checkpoint-segments.json)
 
 [Handoff](NEXT_SESSION.md)·[Releases](RELEASE_NOTES.md)·[Audit](RESEARCH_AUDIT.md)·[Metrics](METRICS.md)·[Backlog](BACKLOG.md)·[Arch](architecture.md)·[Orig](README_HISTORY_2026-12-24.md)·[121](CHECKPOINT_HISTORY_001-121.md).

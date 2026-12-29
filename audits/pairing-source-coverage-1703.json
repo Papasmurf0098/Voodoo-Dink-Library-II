@@ -1,0 +1,513 @@
+{
+  "version": 1,
+  "revision": 1703,
+  "checkedAt": "2026-12-29",
+  "catalogSourceRevision": 1702,
+  "catalogSourceLocalCommit": "29563a0987c8f069789998b9bf2f0ffde373fa1b",
+  "catalogSourceBlob": "86a2e877625bad29db90109c03da6cc197cc4903",
+  "catalogSha256": "d1df73495e991a0e324c127466733cc8ff948f810f5e5a129ac5702ae580d431",
+  "stored": 840,
+  "storedWithEvidence": 840,
+  "active": 838,
+  "activeWithEvidence": 838,
+  "originalStoredRefined": 698,
+  "originalActiveRefined": 696,
+  "addedActive": 142,
+  "activeDrinkProfilesWithPairings": 348,
+  "distinctActiveDrinkSourceUrls": 333,
+  "sourceApplicationDates": {
+    "2026-12-23": 20,
+    "2026-12-24": 2,
+    "2026-12-25": 99,
+    "2026-12-26": 21,
+    "2026-12-29": 698
+  },
+  "activeFamilyCounts": {
+    "Beer": 43,
+    "Cocktail": 69,
+    "Mocktail": 20,
+    "RTD": 2,
+    "Soft Drink": 18,
+    "Spirit": 184,
+    "Water": 49,
+    "Whiskey": 325,
+    "Wine": 128
+  },
+  "dishes": [
+    {
+      "dishId": "avocado-toast",
+      "name": "Avocado Toast",
+      "service": "Brunch",
+      "active": 4,
+      "activeWithEvidence": 4
+    },
+    {
+      "dishId": "bacon-benedict",
+      "name": "Bacon Benedict",
+      "service": "Brunch",
+      "active": 4,
+      "activeWithEvidence": 4
+    },
+    {
+      "dishId": "banana-french-toast-sticks",
+      "name": "Banana French Toast Sticks",
+      "service": "Brunch",
+      "active": 3,
+      "activeWithEvidence": 3
+    },
+    {
+      "dishId": "bayou-breakfast-slam",
+      "name": "Bayou Breakfast Slam",
+      "service": "Brunch",
+      "active": 4,
+      "activeWithEvidence": 4
+    },
+    {
+      "dishId": "bbq-shrimp",
+      "name": "BBQ Shrimp",
+      "service": "Lunch / Dinner",
+      "active": 3,
+      "activeWithEvidence": 3
+    },
+    {
+      "dishId": "beignets",
+      "name": "Beignets",
+      "service": "Dessert (Lunch / Dinner)",
+      "active": 9,
+      "activeWithEvidence": 9
+    },
+    {
+      "dishId": "biscuits",
+      "name": "Buttermilk Biscuits",
+      "service": "Lunch / Dinner",
+      "active": 3,
+      "activeWithEvidence": 3
+    },
+    {
+      "dishId": "blackened-chicken-po-boy",
+      "name": "Blackened Chicken Po’ Boy",
+      "service": "Lunch / Dinner",
+      "active": 4,
+      "activeWithEvidence": 4
+    },
+    {
+      "dishId": "burger",
+      "name": "Voodoo Smash Burger",
+      "service": "Lunch / Dinner",
+      "active": 20,
+      "activeWithEvidence": 20
+    },
+    {
+      "dishId": "caesar",
+      "name": "Caesar Salad",
+      "service": "Lunch / Dinner",
+      "active": 3,
+      "activeWithEvidence": 3
+    },
+    {
+      "dishId": "cajun-crab-hushpuppies",
+      "name": "Cajun Crab Hushpuppies",
+      "service": "Lunch / Dinner",
+      "active": 4,
+      "activeWithEvidence": 4
+    },
+    {
+      "dishId": "cajun-fries-lunch-special",
+      "name": "Cajun Fries (You Pick 2)",
+      "service": "Monday–Friday special (Open–3 PM)",
+      "active": 4,
+      "activeWithEvidence": 4
+    },
+    {
+      "dishId": "cajun-tomahawk",
+      "name": "Cajun Tomahawk",
+      "service": "Lunch / Dinner",
+      "active": 5,
+      "activeWithEvidence": 5
+    },
+    {
+      "dishId": "cajun-waffle-fries",
+      "name": "Cajun Waffle Fries",
+      "service": "Lunch / Dinner",
+      "active": 3,
+      "activeWithEvidence": 3
+    },
+    {
+      "dishId": "carbonara",
+      "name": "Cajun Carbonara",
+      "service": "Lunch / Dinner",
+      "active": 4,
+      "activeWithEvidence": 4
+    },
+    {
+      "dishId": "charred-broccolini-cauliflower",
+      "name": "Charred Broccolini & Cauliflower",
+      "service": "Lunch / Dinner",
+      "active": 5,
+      "activeWithEvidence": 5
+    },
+    {
+      "dishId": "chocolate",
+      "name": "Midnight Fortune",
+      "service": "Dessert (Lunch / Dinner)",
+      "active": 30,
+      "activeWithEvidence": 30
+    },
+    {
+      "dishId": "corn-ribs",
+      "name": "Corn Ribs",
+      "service": "Lunch / Dinner",
+      "active": 3,
+      "activeWithEvidence": 3
+    },
+    {
+      "dishId": "cornbread",
+      "name": "Famous Cornbread",
+      "service": "Lunch / Dinner",
+      "active": 98,
+      "activeWithEvidence": 98
+    },
+    {
+      "dishId": "crab",
+      "name": "Jumbo Lump Crab Cake",
+      "service": "Lunch / Dinner",
+      "active": 17,
+      "activeWithEvidence": 17
+    },
+    {
+      "dishId": "crab-benedict",
+      "name": "Crabcake Benedict",
+      "service": "Brunch",
+      "active": 5,
+      "activeWithEvidence": 5
+    },
+    {
+      "dishId": "crawfish-benedict",
+      "name": "Crawfish Benedict",
+      "service": "Brunch",
+      "active": 3,
+      "activeWithEvidence": 3
+    },
+    {
+      "dishId": "crawfish-cornbread-stuffing",
+      "name": "Crawfish-Cornbread Stuffing",
+      "service": "Lunch / Dinner",
+      "active": 2,
+      "activeWithEvidence": 2
+    },
+    {
+      "dishId": "date-cake",
+      "name": "Date Night Spell",
+      "service": "Dessert (Lunch / Dinner)",
+      "active": 16,
+      "activeWithEvidence": 16
+    },
+    {
+      "dishId": "eggs",
+      "name": "Deviled Eggs",
+      "service": "Lunch / Dinner",
+      "active": 20,
+      "activeWithEvidence": 20
+    },
+    {
+      "dishId": "eggs-sardou",
+      "name": "Baked Eggs Sardou",
+      "service": "Brunch",
+      "active": 3,
+      "activeWithEvidence": 3
+    },
+    {
+      "dishId": "elvis",
+      "name": "The Elvis",
+      "service": "Dessert (Lunch / Dinner)",
+      "active": 20,
+      "activeWithEvidence": 20
+    },
+    {
+      "dishId": "etouffee",
+      "name": "Shrimp & Crawfish Étouffée",
+      "service": "Lunch / Dinner",
+      "active": 3,
+      "activeWithEvidence": 3
+    },
+    {
+      "dishId": "filet",
+      "name": "Filet",
+      "service": "Lunch / Dinner",
+      "active": 23,
+      "activeWithEvidence": 23
+    },
+    {
+      "dishId": "frenchmen-fried-oysters",
+      "name": "Frenchmen Fried Oysters",
+      "service": "Lunch / Dinner",
+      "active": 12,
+      "activeWithEvidence": 12
+    },
+    {
+      "dishId": "fried-chicken",
+      "name": "Chicken and Biscuit",
+      "service": "Lunch / Dinner",
+      "active": 10,
+      "activeWithEvidence": 10
+    },
+    {
+      "dishId": "fried-chicken-lunch-special",
+      "name": "Two-piece Fried Chicken (You Pick 2)",
+      "service": "Monday–Friday special (Open–3 PM)",
+      "active": 6,
+      "activeWithEvidence": 6
+    },
+    {
+      "dishId": "fried-chicken-sandwich",
+      "name": "Fried Chicken Sandwich",
+      "service": "Lunch / Dinner",
+      "active": 4,
+      "activeWithEvidence": 4
+    },
+    {
+      "dishId": "fried-oyster-po-boy",
+      "name": "Fried Oyster Po’ Boy",
+      "service": "Lunch / Dinner",
+      "active": 4,
+      "activeWithEvidence": 4
+    },
+    {
+      "dishId": "garden-district-ceviche",
+      "name": "Garden District Ceviche",
+      "service": "Lunch / Dinner",
+      "active": 29,
+      "activeWithEvidence": 29
+    },
+    {
+      "dishId": "gator",
+      "name": "Shakey’s Gator Tail",
+      "service": "Lunch / Dinner",
+      "active": 27,
+      "activeWithEvidence": 27
+    },
+    {
+      "dishId": "gravy",
+      "name": "Biscuits & Gravy",
+      "service": "Brunch",
+      "active": 3,
+      "activeWithEvidence": 3
+    },
+    {
+      "dishId": "gumbo",
+      "name": "Gumbo Ya Ya",
+      "service": "Lunch / Dinner",
+      "active": 3,
+      "activeWithEvidence": 3
+    },
+    {
+      "dishId": "hanger-steak",
+      "name": "Hanger Steak",
+      "service": "Lunch / Dinner",
+      "active": 5,
+      "activeWithEvidence": 5
+    },
+    {
+      "dishId": "holy-sunday",
+      "name": "Holy Sunday",
+      "service": "Dessert (Lunch / Dinner)",
+      "active": 3,
+      "activeWithEvidence": 3
+    },
+    {
+      "dishId": "jambalaya",
+      "name": "Jambalaya",
+      "service": "Lunch / Dinner",
+      "active": 3,
+      "activeWithEvidence": 3
+    },
+    {
+      "dishId": "mushroom",
+      "name": "Mushroom “Bolognese”",
+      "service": "Lunch / Dinner",
+      "active": 7,
+      "activeWithEvidence": 7
+    },
+    {
+      "dishId": "oysters-rockefeller",
+      "name": "Oysters Rockefeller",
+      "service": "Lunch / Dinner",
+      "active": 2,
+      "activeWithEvidence": 2
+    },
+    {
+      "dishId": "pear",
+      "name": "Pear & Pecan Salad",
+      "service": "Lunch / Dinner",
+      "active": 29,
+      "activeWithEvidence": 29
+    },
+    {
+      "dishId": "prime-rib-po-boy",
+      "name": "Prime Rib Po’ Boy",
+      "service": "Lunch / Dinner",
+      "active": 5,
+      "activeWithEvidence": 5
+    },
+    {
+      "dishId": "raw-oysters",
+      "name": "Raw Oysters",
+      "service": "Lunch / Dinner",
+      "active": 5,
+      "activeWithEvidence": 5
+    },
+    {
+      "dishId": "red-beans-rice",
+      "name": "Red Beans & Rice",
+      "service": "Lunch / Dinner",
+      "active": 3,
+      "activeWithEvidence": 3
+    },
+    {
+      "dishId": "redfish",
+      "name": "Redfish",
+      "service": "Lunch / Dinner",
+      "active": 14,
+      "activeWithEvidence": 14
+    },
+    {
+      "dishId": "ribeye",
+      "name": "Cajun Ribeye",
+      "service": "Lunch / Dinner",
+      "active": 33,
+      "activeWithEvidence": 33
+    },
+    {
+      "dishId": "roast-chicken",
+      "name": "Brick Oven Roasted Chicken",
+      "service": "Lunch / Dinner",
+      "active": 163,
+      "activeWithEvidence": 163
+    },
+    {
+      "dishId": "roasted-peach-salad",
+      "name": "Roasted Peach Salad",
+      "service": "Lunch / Dinner",
+      "active": 14,
+      "activeWithEvidence": 14
+    },
+    {
+      "dishId": "salmon",
+      "name": "Creole Mustard Salmon",
+      "service": "Lunch / Dinner",
+      "active": 7,
+      "activeWithEvidence": 7
+    },
+    {
+      "dishId": "salmon-tartare",
+      "name": "Salmon Tartare au Citron",
+      "service": "Lunch / Dinner",
+      "active": 3,
+      "activeWithEvidence": 3
+    },
+    {
+      "dishId": "scalloped-potatoes",
+      "name": "Scalloped Potatoes",
+      "service": "Lunch / Dinner",
+      "active": 2,
+      "activeWithEvidence": 2
+    },
+    {
+      "dishId": "shrimp-po-boy",
+      "name": "Shrimp Po’ Boy",
+      "service": "Lunch / Dinner",
+      "active": 4,
+      "activeWithEvidence": 4
+    },
+    {
+      "dishId": "smokey-collards",
+      "name": "Smokey Collards",
+      "service": "Lunch / Dinner",
+      "active": 3,
+      "activeWithEvidence": 3
+    },
+    {
+      "dishId": "steak-eggs",
+      "name": "Wood-Fired Steak & Eggs",
+      "service": "Brunch",
+      "active": 4,
+      "activeWithEvidence": 4
+    },
+    {
+      "dishId": "tasso-ham-mac-cheese",
+      "name": "Tasso Ham Mac & Cheese",
+      "service": "Lunch / Dinner",
+      "active": 3,
+      "activeWithEvidence": 3
+    },
+    {
+      "dishId": "thursday-prime-rib",
+      "name": "House-Smoked Angus Prime Rib",
+      "service": "Thursday special (Dine-in only)",
+      "active": 6,
+      "activeWithEvidence": 6
+    },
+    {
+      "dishId": "tomato",
+      "name": "Fried Green Tomato",
+      "service": "Lunch / Dinner",
+      "active": 7,
+      "activeWithEvidence": 7
+    },
+    {
+      "dishId": "voodoo-brunch-burger",
+      "name": "Voodoo Brunch Burger",
+      "service": "Brunch",
+      "active": 4,
+      "activeWithEvidence": 4
+    },
+    {
+      "dishId": "voodoo-krewe-snapper",
+      "name": "Voodoo Krewe Snapper",
+      "service": "Lunch / Dinner",
+      "active": 10,
+      "activeWithEvidence": 10
+    },
+    {
+      "dishId": "waffles",
+      "name": "Chicken and Waffles",
+      "service": "Lunch / Dinner",
+      "active": 56,
+      "activeWithEvidence": 56
+    },
+    {
+      "dishId": "watermelon",
+      "name": "Watermelon Salad",
+      "service": "Brunch",
+      "active": 2,
+      "activeWithEvidence": 2
+    },
+    {
+      "dishId": "wings",
+      "name": "Hickory Smoked Chicken Wings",
+      "service": "Lunch / Dinner",
+      "active": 12,
+      "activeWithEvidence": 12
+    },
+    {
+      "dishId": "wood-oysters",
+      "name": "Wood-Fired Oysters",
+      "service": "Lunch / Dinner",
+      "active": 6,
+      "activeWithEvidence": 6
+    }
+  ],
+  "historicalAliases": [
+    {
+      "drinkId": "most-likely-milam-greene-straight-rye-finished-in-port-casks",
+      "dishId": "roast-chicken",
+      "canonicalId": "milam-greene-straight-rye-whiskey"
+    },
+    {
+      "drinkId": "most-likely-milam-greene-straight-rye-finished-in-port-casks",
+      "dishId": "cornbread",
+      "canonicalId": "milam-greene-straight-rye-whiskey"
+    }
+  ],
+  "scope": "Complete per-relationship editorial source applications, not tested pairings or a new drink-source retrieval. Exact previously verified drink-reference scopes and dated venue menu components retained; source-application date is not proof of fresh retrieval or actual venue bottle, portion, stock, ingredient, ABV or dietary verification."
+}
