@@ -1536,11 +1536,15 @@ export function parseRegularDrinkPriceQuery(query){
   // In a spoken service question the amount may follow the exact stage.
   // Reuse the same amount and subject grammar; no adjectives or fuzzy words.
   const trailingTaste=!taste&&raw.length<=160?/^(?:what|which|show(?: me)?)\s+(.+?)\s+(?:has|have|with)\s+([a-z0-9]+(?: [a-z0-9]+)*)\s+(?:on|in) the (palate|aroma|body|finish)\s+((?:(?:under|less than|below|at most|up to|no more than|between)\s+)?\$[0-9].*)$/i.exec(raw):null;
-  if(taste||trailingTaste){
-    const match=taste||trailingTaste,subjectAmount=taste?match[1]:match[1]+' '+match[4];
+  // "Taste like/of" explicitly asks for palate wording, not ingredients.
+  // Never assume a tasting stage from a bare "with" phrase.
+  const impliedTaste=!taste&&!trailingTaste&&raw.length<=160?/^(?:what|which|show(?: me)?)\s+(.+?)\s+(?:that\s+)?tastes?\s+(?:like|of)\s+([a-z0-9]+(?: [a-z0-9]+)*?)(?:\s+((?:(?:under|less than|below|at most|up to|no more than|between)\s+)?\$[0-9].*))?$/i.exec(raw):null;
+  if(taste||trailingTaste||impliedTaste){
+    const match=taste||trailingTaste||impliedTaste,subjectAmount=taste?match[1]:trailingTaste?match[1]+' '+match[4]:[match[1],match[3]].filter(Boolean).join(' ');
+    if(impliedTaste&&/\b(?:on|in) the (?:palate|aroma|body|finish)\b/i.test(match[2]))return null;
     const amount=parseRegularDrinkPriceQuery('Which '+subjectAmount),groups=positiveReferenceGroups(normalizeText(match[2]));
     if(!amount||amount.kind==='overview'||amount.ingredientWords||amount.tastingStage||groups?.sets.length!==1)return null;
-    const tastingStage=TASTING_STAGES.find(stage=>stage.toLowerCase()===match[3].toLowerCase());
+    const tastingStage=impliedTaste?'Palate':TASTING_STAGES.find(stage=>stage.toLowerCase()===match[3].toLowerCase());
     return {...amount,tastingStage,tastingPhrase:groups.words};
   }
   // "List" asks about recorded wording, never a recipe or absence claim.
@@ -1570,7 +1574,10 @@ export function changePriceTastingStageQuery(query,stage){
   const raw=String(query).trim().replace(/\?$/,'').trim(),wording=(stage==='Palate'?'on':'in')+' the '+stage.toLowerCase();
   const terminal=/(?:on|in) the (?:palate|aroma|body|finish)$/i;
   const priceAfter=/(?:on|in) the (?:palate|aroma|body|finish)(?=\s+(?:(?:under|less than|below|at most|up to|no more than|between)\s+)?\$)/i;
-  const target=raw.replace(terminal.test(raw)?terminal:priceAfter,wording)+'?';
+  const implied=/(?:that\s+)?(tastes?)\s+(?:like|of)\s+([a-z0-9]+(?: [a-z0-9]+)*?)(?=$|\s+(?:(?:under|less than|below|at most|up to|no more than|between)\s+)?\$)/i;
+  const revised=terminal.test(raw)?raw.replace(terminal,wording):priceAfter.test(raw)?raw.replace(priceAfter,wording):
+    raw.replace(implied,(_,verb,phrase)=>(/^show/i.test(raw)?'with':verb.toLowerCase()==='tastes'?'has':'have')+' '+phrase+' '+wording);
+  const target=revised+'?';
   const next=parseRegularDrinkPriceQuery(target);
   return next?.tastingStage===stage&&JSON.stringify({...parsed,tastingStage:stage})===JSON.stringify(next)?target:'';
 }

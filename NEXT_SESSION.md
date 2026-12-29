@@ -39,9 +39,11 @@ a17d8939de3f2f86baf4f19217e3a79a14e74395
 [Archives](README.md) · [Verified index](audits/docs-archive-index.json).
 [1056](NEXT_SESSION_HISTORY_through-1056.md),[1051](NEXT_SESSION_HISTORY_through-1051.md),[1046](NEXT_SESSION_HISTORY_through-1046.md)
 [1061](NEXT_SESSION_HISTORY_through-1061.md);[1066](NEXT_SESSION_HISTORY_through-1066.md);[1071](NEXT_SESSION_HISTORY_through-1071.md);[1076](NEXT_SESSION_HISTORY_through-1076.md);[1082](NEXT_SESSION_HISTORY_through-1082.md);[1087](NEXT_SESSION_HISTORY_through-1087.md);[1092](NEXT_SESSION_HISTORY_through-1092.md);[1097](NEXT_SESSION_HISTORY_through-1097.md);[1102](NEXT_SESSION_HISTORY_through-1102.md);[1107](NEXT_SESSION_HISTORY_through-1107.md);[1112](NEXT_SESSION_HISTORY_through-1112.md);[1117](NEXT_SESSION_HISTORY_through-1117.md);[1122](NEXT_SESSION_HISTORY_through-1122.md);[1127](NEXT_SESSION_HISTORY_through-1127.md);[1133](NEXT_SESSION_HISTORY_through-1133.md);[1138](NEXT_SESSION_HISTORY_through-1138.md);[1146](NEXT_SESSION_HISTORY_through-1146.md);[1158](NEXT_SESSION_HISTORY_through-1158.md);[1166](NEXT_SESSION_HISTORY_through-1166.md);[1175](NEXT_SESSION_HISTORY_through-1175.md)
+## Verified1529 (PR346)
+Main b1435f164326740258b0e11e14994c7dab9339bb; treebb5c2fe2bead0b9deaa4c0a6ee5b0660eac12119;3154/zone,708 paths. [1529](NEXT_SESSION_HISTORY_through-1529.md)
 ## Verified1519 (PR345)
 Main c31a2f52d33df44df84d19334a42b52a4820128e; tree640480b6ca2a3c54d7a4980f8ac21de205c118b7;3130/zone,708 paths. [1519](NEXT_SESSION_HISTORY_through-1519.md)
-Historical candidate IDs remain in the linked byte-verified 1519 handoff.
+Historical candidate IDs remain in the linked byte-verified handoffs.
 ## Verified1513 (PR344)
 Main e3567e9011b8677d69faaeca0994ca1ea219c730; tree9abae8eaf52a99b8946cb9fa2513964c89ed10f8;3114/zone,701 paths. [1513](NEXT_SESSION_HISTORY_through-1513.md)
 [1507](NEXT_SESSION_HISTORY_through-1507.md)
@@ -117,8 +119,7 @@ PR309: [1240](NEXT_SESSION_HISTORY_through-1240.md).
 - 359 distinct/360 stored,265 spirits; 67 listed/70 dishes,838 pairings;65 dishes with NA;301 supplements.
 - Preserve IDs/dates/originals/duplicate sync/local data/provenance/offline; no bottle/rate/allergen/flight inference.
 - 813: b6d3ec124cc991adae1304fdae677902e1fe982b; 296 independent samples.
-- Candidate 1520;Candidate 1521;Candidate 1522;Candidate 1523;Candidate 1524;Candidate 1525;Candidate 1526;Candidate 1527;Candidate 1528;Candidate 1529.
 History: [499](NEXT_SESSION_HISTORY_through-499.md);[635](NEXT_SESSION_HISTORY_through-635.md);[710](NEXT_SESSION_HISTORY_through-710.md);[813](NEXT_SESSION_HISTORY_through-813.md);[899](NEXT_SESSION_HISTORY_through-899.md).
 
 [1514–16](audits/price-tasting-1514.md).
-Candidate 1530. Candidate 1531. Candidate 1532. Candidate 1533. Candidate 1534. Candidate 1535.
+Candidate 1530. Candidate 1531. Candidate 1532. Candidate 1533. Candidate 1534. Candidate 1535. Candidate 1536. Candidate 1537. Candidate 1538. Candidate 1539. Candidate 1540. Candidate 1541.
