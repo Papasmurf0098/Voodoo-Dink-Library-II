@@ -127,3 +127,4 @@ Candidate 1688: 18 more Cornbread whiskies scope, 61/98 sourced.
 Candidate 1689: archive exact live1681 and resolve PR379 data-fixture/doc-budget failures.
 Candidate 1690: 18 stored rye pairings incl inactive alias; 78/98 active Cornbread sourced.
 Candidate 1691: all 98 active Cornbread and one inactive alias sourced; 65/66 complete.
+Candidate 1692: 19 roast chicken tequila source applications; 34/163 active sourced.
