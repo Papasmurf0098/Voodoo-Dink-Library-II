@@ -87,3 +87,6 @@ Accept either order of explicit price superlative plus one affirmative recorded 
 
 ### 1545 — compact selected comparison answer before dated sources
 Live1541 at simulated320×568/200% put selected heading top151px but price source at779px. Shorten candidate heading and caution, group exact regular amount/placement and requested stage rows together before source dates/links, with scalable compact list typography. Full source date/URL/amount linkage and origin-not-evaluated qualification retained. Recipe expectations remain labeled. Red2, green19 comparison/source/layout/study tests per zone, final2/zone after explicit separate-reference wording. New physical browser distance not yet measured.
+
+### 1546 — exact source field labels
+Previously a verified primary Aroma result could say Reference palate above actual Aroma rows (including candidate list and selected compact answer). Derive the label from the requested affirmative stage while retaining evidence type and scope; ordinary generic palate preview remains unchanged. Recipe expectations remain explicitly Expected aroma rather than a firsthand tasting. Red2, green21 price/stage/comparison tests per zone. No source data changes.
