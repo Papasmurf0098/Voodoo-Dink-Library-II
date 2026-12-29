@@ -1,7 +1,7 @@
 # Backlog
 [Index](README.md)
 
-1. Service UX (scope); strength (17 alternate,22 conditional; no venue inference).
+1. Service UX; strength (17 alternate,22 conditional; no venue claim).
 2. Evidence:301 supplements; labels.
 3. Menu:67/838;65 NA; no allergen/stock claims.
 4. Offline/PDFs,44px; iPhone unverified.
