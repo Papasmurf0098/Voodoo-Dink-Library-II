@@ -1,0 +1,218 @@
+{
+  "checkedAt": "2026-12-29",
+  "sourceUrl": "https://voodoobayou.com/menu/",
+  "locationUrl": "https://voodoobayou.com/palmbeachgardens/",
+  "retrievalScope": "Location-linked HTML ordinary cocktails, spirit-forward and frozen, brunch, after-dinner, and two Happy Hour-only rows (lines 151–210, 1420–1543, 1845–1880, 1917–1963). Normalized factual labels only; existing recipe/training version distinctions unchanged. Turbo and frozen milk punch in two ordinary sections; no duplicated profile. The Grinch is seasonal; two Happy Hour-only listings do not establish regular service. Other Happy Hour repetitions and group promotions are not part of this listing crosswalk. No new price or ingredients, actual recipe, stock, allergen or ABV claim. Four historical cocktail records not promoted.",
+  "mapped": [
+    {
+      "id": "black-magic-lemonade",
+      "name": "Black Magic Lemonade",
+      "family": "Cocktail",
+      "section": "Cocktails",
+      "menuLabel": "Black Magic Lemonade"
+    },
+    {
+      "id": "saint-vallencourt",
+      "name": "Saint Vallencourt",
+      "family": "Cocktail",
+      "section": "Cocktails",
+      "menuLabel": "Saint Vallencourt"
+    },
+    {
+      "id": "verdita",
+      "name": "Verdita",
+      "family": "Cocktail",
+      "section": "Cocktails",
+      "menuLabel": "Verdita"
+    },
+    {
+      "id": "gris-gris-rita",
+      "name": "Gris-Gris Rita",
+      "family": "Cocktail",
+      "section": "Cocktails",
+      "menuLabel": "Gris-Gris Rita"
+    },
+    {
+      "id": "jameoretto-sour",
+      "name": "Jameo’retto Sour",
+      "family": "Cocktail",
+      "section": "Cocktails",
+      "menuLabel": "Jameo’retto Sour"
+    },
+    {
+      "id": "snake-oil-saloon",
+      "name": "Snake Oil Salesman",
+      "family": "Cocktail",
+      "section": "Cocktails",
+      "menuLabel": "Snake Oil Salesman"
+    },
+    {
+      "id": "blanche-devereaux-vol-3",
+      "name": "Blanche Devereaux Vol. 3",
+      "family": "Cocktail",
+      "section": "Cocktails",
+      "menuLabel": "Blanche Devereaux Vol. 3"
+    },
+    {
+      "id": "lavender-love",
+      "name": "Lavender Love Spell",
+      "family": "Cocktail",
+      "section": "Cocktails",
+      "menuLabel": "Lavender Love Spell"
+    },
+    {
+      "id": "bourbon-peach-tea",
+      "name": "Bourbon Peach Tea",
+      "family": "Cocktail",
+      "section": "Cocktails",
+      "menuLabel": "Bourbon Peach Tea"
+    },
+    {
+      "id": "the-mixtress",
+      "name": "The Mistress",
+      "family": "Cocktail",
+      "section": "Cocktails",
+      "menuLabel": "The Mistress"
+    },
+    {
+      "id": "turbo-lover-espresso-martini",
+      "name": "Turbo Lover Espresso Martini",
+      "family": "Cocktail",
+      "section": "Cocktails / After-Dinner Drinks",
+      "menuLabel": "Turbo Lover Espresso Martini"
+    },
+    {
+      "id": "the-grinch",
+      "name": "The Grinch",
+      "family": "Cocktail",
+      "section": "Cocktails · Seasonal",
+      "menuLabel": "The Grinch (holiday listing)"
+    },
+    {
+      "id": "voodoo-smoked-old-fashioned",
+      "name": "Voodoo Smoked Old Fashioned",
+      "family": "Cocktail",
+      "section": "Spirit Forward",
+      "menuLabel": "Voodoo Smoked Old Fashioned"
+    },
+    {
+      "id": "espresso-old-fashioned",
+      "name": "Espresso Old Fashioned",
+      "family": "Cocktail",
+      "section": "Spirit Forward",
+      "menuLabel": "Espresso Old Fashioned"
+    },
+    {
+      "id": "fortunate-son",
+      "name": "Fortunate Son",
+      "family": "Cocktail",
+      "section": "Spirit Forward",
+      "menuLabel": "Fortunate Son"
+    },
+    {
+      "id": "blantons-private-barrel-old-fashioned",
+      "name": "Voodoo Private Barrel Old Fashioned",
+      "family": "Cocktail",
+      "section": "Spirit Forward",
+      "menuLabel": "Voodoo Private Barrel Old Fashioned"
+    },
+    {
+      "id": "frozen-bourbon-milk-punch",
+      "name": "Frozen Bourbon Milk Punch",
+      "family": "Cocktail",
+      "section": "Frozen Cocktails / After-Dinner Drinks",
+      "menuLabel": "Frozen Bourbon Milk Punch"
+    },
+    {
+      "id": "frozen-hurricane",
+      "name": "Frozen Hurricane",
+      "family": "Cocktail",
+      "section": "Frozen Cocktails",
+      "menuLabel": "Frozen Hurricane"
+    },
+    {
+      "id": "the-big-lebowski",
+      "name": "The Big Lebowski",
+      "family": "Cocktail",
+      "section": "After-Dinner Drinks",
+      "menuLabel": "The Big Lebowski"
+    },
+    {
+      "id": "grasshopper",
+      "name": "Grasshopper",
+      "family": "Cocktail",
+      "section": "After-Dinner Drinks",
+      "menuLabel": "Grasshopper"
+    },
+    {
+      "id": "hooo-lawd",
+      "name": "Hooo Lawd",
+      "family": "Cocktail",
+      "section": "After-Dinner Drinks",
+      "menuLabel": "Hooo Lawd"
+    },
+    {
+      "id": "shakeys-cajun-bloody-mary",
+      "name": "Shakey's Cajun Bloody Mary",
+      "family": "Cocktail",
+      "section": "Brunch · Cocktails",
+      "menuLabel": "Shakey's Cajun Bloody Mary"
+    },
+    {
+      "id": "breakfast-old-fashioned",
+      "name": "Breakfast Old Fashioned",
+      "family": "Cocktail",
+      "section": "Brunch · Cocktails",
+      "menuLabel": "Breakfast Old Fashioned"
+    },
+    {
+      "id": "bottomless-mimosa",
+      "name": "Mimosa",
+      "family": "Cocktail",
+      "section": "Brunch · Bottomless",
+      "menuLabel": "Bottomless Mimosas"
+    },
+    {
+      "id": "boujie-mimosa",
+      "name": "Boujie Mimosa",
+      "family": "Cocktail",
+      "section": "Brunch · Bottomless",
+      "menuLabel": "Boujie Bottomless"
+    },
+    {
+      "id": "endless-bloody-mary",
+      "name": "Endless Bloody Mary",
+      "family": "Cocktail",
+      "section": "Brunch · Bottomless",
+      "menuLabel": "Endless Bloody Marys"
+    },
+    {
+      "id": "bellini",
+      "name": "Bellini",
+      "family": "Cocktail",
+      "section": "Brunch · Bubbles",
+      "menuLabel": "Bellini"
+    },
+    {
+      "id": "aperol-spritz",
+      "name": "Aperol Spritz",
+      "family": "Cocktail",
+      "section": "Brunch · Bubbles",
+      "menuLabel": "Aperol Spritz"
+    },
+    {
+      "id": "happy-hour-margarita",
+      "name": "Happy Hour Margarita",
+      "family": "Cocktail",
+      "section": "Happy Hour only · Cocktails",
+      "menuLabel": "Happy Hour Margarita"
+    },
+    {
+      "id": "house-old-fashioned",
+      "name": "Old Fashioned",
+      "family": "Cocktail",
+      "section": "Happy Hour only · Old Fashioneds",
+      "menuLabel": "Old Fashioned"
+    }
+  ]
+}

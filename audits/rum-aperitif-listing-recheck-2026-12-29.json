@@ -1,0 +1,280 @@
+{
+  "checkedAt": "2026-12-29",
+  "sourceUrl": "https://voodoobayou.com/menu/",
+  "locationUrl": "https://voodoobayou.com/palmbeachgardens/",
+  "retrievalScope": "Location-linked menu HTML lines 1727–1770. Current name-level listing only. Brand-only Bacardi, Brugal, Captain Morgan and other short names do not verify the matched reference expression. Plantation labels are retained as shown on the menu, not claims of current bottle branding. Appleton Reserve 12 is a name reference, not evidence confirming Rare Casks. No inference of stock, strength, ingredients, price or taste.",
+  "mapped": [
+    {
+      "id": "appleton-estate-12-year-old-rare-casks",
+      "name": "Appleton Estate 12 Year Old Rare Casks",
+      "family": "Spirit",
+      "category": "Rum",
+      "section": "Spirits · Rum",
+      "menuLabel": "Appleton Reserve 12"
+    },
+    {
+      "id": "bacardi-superior-rum",
+      "name": "BACARDÍ Superior Rum",
+      "family": "Spirit",
+      "category": "Rum",
+      "section": "Spirits · Rum",
+      "menuLabel": "Bacardi"
+    },
+    {
+      "id": "brugal-anejo",
+      "name": "Brugal Añejo",
+      "family": "Spirit",
+      "category": "Rum",
+      "section": "Spirits · Rum",
+      "menuLabel": "Brugal"
+    },
+    {
+      "id": "captain-morgan-original-spiced-rum",
+      "name": "Captain Morgan Original Spiced Rum",
+      "family": "Spirit",
+      "category": "Rum",
+      "section": "Spirits · Rum",
+      "menuLabel": "Captain Morgan"
+    },
+    {
+      "id": "rhum-clement-canne-bleue",
+      "name": "Rhum Clément Canne Bleue",
+      "family": "Spirit",
+      "category": "Rum",
+      "section": "Spirits · Rum",
+      "menuLabel": "Clement Canne Bleue"
+    },
+    {
+      "id": "cruzan-black-strap-rum",
+      "name": "Cruzan Black Strap Rum",
+      "family": "Spirit",
+      "category": "Rum",
+      "section": "Spirits · Rum",
+      "menuLabel": "Cruzan Black Strap"
+    },
+    {
+      "id": "diplomatico-reserva-exclusiva",
+      "name": "Diplomático Reserva Exclusiva",
+      "family": "Spirit",
+      "category": "Rum",
+      "section": "Spirits · Rum",
+      "menuLabel": "Diplomático Reserva Exclusiva"
+    },
+    {
+      "id": "goslings-black-seal-rum",
+      "name": "Goslings Black Seal Rum",
+      "family": "Spirit",
+      "category": "Rum",
+      "section": "Spirits · Rum",
+      "menuLabel": "Goslings Black Seal"
+    },
+    {
+      "id": "planteray-3-stars",
+      "name": "Planteray 3 Stars",
+      "family": "Spirit",
+      "category": "Rum",
+      "section": "Spirits · Rum",
+      "menuLabel": "Plantation 3 Star"
+    },
+    {
+      "id": "planteray-original-dark",
+      "name": "Planteray Original Dark",
+      "family": "Spirit",
+      "category": "Rum",
+      "section": "Spirits · Rum",
+      "menuLabel": "Plantation Original Dark"
+    },
+    {
+      "id": "planteray-stiggins-fancy-pineapple",
+      "name": "Planteray Stiggins’ Fancy Pineapple",
+      "family": "Spirit",
+      "category": "Rum",
+      "section": "Spirits · Rum",
+      "menuLabel": "Plantation Pineapple"
+    },
+    {
+      "id": "the-real-mccoy-5-year-aged-rum",
+      "name": "The Real McCoy 5 Year Aged Rum",
+      "family": "Spirit",
+      "category": "Rum",
+      "section": "Spirits · Rum",
+      "menuLabel": "Real McCoy 5 yr"
+    },
+    {
+      "id": "ron-zacapa-no-23",
+      "name": "Ron Zacapa No. 23",
+      "family": "Spirit",
+      "category": "Rum",
+      "section": "Spirits · Rum",
+      "menuLabel": "Ron Zacapa Centenario"
+    },
+    {
+      "id": "santa-teresa-1796",
+      "name": "Santa Teresa 1796",
+      "family": "Spirit",
+      "category": "Rum",
+      "section": "Spirits · Rum",
+      "menuLabel": "Santa Teresa 1796"
+    },
+    {
+      "id": "sailor-jerry-spiced-rum",
+      "name": "Sailor Jerry Spiced Rum",
+      "family": "Spirit",
+      "category": "Rum",
+      "section": "Spirits · Rum",
+      "menuLabel": "Sailor Jerry’s"
+    },
+    {
+      "id": "wray-nephew-white-overproof-rum",
+      "name": "Wray & Nephew White Overproof Rum",
+      "family": "Spirit",
+      "category": "Rum",
+      "section": "Spirits · Rum",
+      "menuLabel": "Wray & Nephew Overproof"
+    },
+    {
+      "id": "amaro-di-angostura",
+      "name": "Amaro di ANGOSTURA",
+      "family": "Spirit",
+      "category": "Aperitif",
+      "section": "Spirits · Aperitifs",
+      "menuLabel": "Amaro di Angostura"
+    },
+    {
+      "id": "amaro-montenegro",
+      "name": "Amaro Montenegro",
+      "family": "Spirit",
+      "category": "Aperitif",
+      "section": "Spirits · Aperitifs",
+      "menuLabel": "Amaro Montenegro"
+    },
+    {
+      "id": "amaro-nonino-quintessentia",
+      "name": "Amaro Nonino Quintessentia",
+      "family": "Spirit",
+      "category": "Aperitif",
+      "section": "Spirits · Aperitifs",
+      "menuLabel": "Amaro Nonino"
+    },
+    {
+      "id": "aperol",
+      "name": "Aperol",
+      "family": "Spirit",
+      "category": "Aperitif",
+      "section": "Spirits · Aperitifs",
+      "menuLabel": "Aperol"
+    },
+    {
+      "id": "campari",
+      "name": "Campari",
+      "family": "Spirit",
+      "category": "Aperitif",
+      "section": "Spirits · Aperitifs",
+      "menuLabel": "Campari"
+    },
+    {
+      "id": "green-chartreuse",
+      "name": "Green Chartreuse",
+      "family": "Spirit",
+      "category": "Aperitif",
+      "section": "Spirits · Aperitifs",
+      "menuLabel": "Chartreuse Green"
+    },
+    {
+      "id": "yellow-chartreuse",
+      "name": "Yellow Chartreuse",
+      "family": "Spirit",
+      "category": "Aperitif",
+      "section": "Spirits · Aperitifs",
+      "menuLabel": "Chartreuse Yellow"
+    },
+    {
+      "id": "cointreau-lunique",
+      "name": "Cointreau L’Unique",
+      "family": "Spirit",
+      "category": "Aperitif",
+      "section": "Spirits · Aperitifs",
+      "menuLabel": "Cointreau"
+    },
+    {
+      "id": "cynar-70-proof",
+      "name": "Cynar 70 Proof",
+      "family": "Spirit",
+      "category": "Aperitif",
+      "section": "Spirits · Aperitifs",
+      "menuLabel": "Cynar 70"
+    },
+    {
+      "id": "fernet-branca",
+      "name": "Fernet-Branca",
+      "family": "Spirit",
+      "category": "Aperitif",
+      "section": "Spirits · Aperitifs",
+      "menuLabel": "Fernet-Branca"
+    },
+    {
+      "id": "branca-menta",
+      "name": "Branca Menta",
+      "family": "Spirit",
+      "category": "Aperitif",
+      "section": "Spirits · Aperitifs",
+      "menuLabel": "Fernet-Menta"
+    },
+    {
+      "id": "grand-marnier-cordon-rouge",
+      "name": "Grand Marnier Cordon Rouge",
+      "family": "Spirit",
+      "category": "Aperitif",
+      "section": "Spirits · Aperitifs",
+      "menuLabel": "Grand Marnier"
+    },
+    {
+      "id": "licor-43-original",
+      "name": "Licor 43 Original",
+      "family": "Spirit",
+      "category": "Aperitif",
+      "section": "Spirits · Aperitifs",
+      "menuLabel": "Licor 43"
+    },
+    {
+      "id": "luxardo-amaretto-di-saschira",
+      "name": "Luxardo Amaretto di Saschira",
+      "family": "Spirit",
+      "category": "Aperitif",
+      "section": "Spirits · Aperitifs",
+      "menuLabel": "Luxardo Amaretto"
+    },
+    {
+      "id": "luxardo-maraschino-originale",
+      "name": "Luxardo Maraschino Originale",
+      "family": "Spirit",
+      "category": "Aperitif",
+      "section": "Spirits · Aperitifs",
+      "menuLabel": "Luxardo Maraschino"
+    },
+    {
+      "id": "pernod-absinthe-superieure",
+      "name": "Pernod Absinthe Supérieure",
+      "family": "Spirit",
+      "category": "Aperitif",
+      "section": "Spirits · Aperitifs",
+      "menuLabel": "Pernod Absinthe"
+    },
+    {
+      "id": "pimms-no-1-cup",
+      "name": "Pimm’s No. 1 Cup",
+      "family": "Spirit",
+      "category": "Aperitif",
+      "section": "Spirits · Aperitifs",
+      "menuLabel": "Pimm’s No. 1"
+    },
+    {
+      "id": "stgermain-elderflower-liqueur",
+      "name": "St‑Germain Elderflower Liqueur",
+      "family": "Spirit",
+      "category": "Aperitif",
+      "section": "Spirits · Aperitifs",
+      "menuLabel": "St-Germain Elderflower"
+    }
+  ]
+}

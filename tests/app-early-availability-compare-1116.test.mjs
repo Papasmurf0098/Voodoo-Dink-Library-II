@@ -8,7 +8,7 @@ test('marked menu evidence is directly after strength, with a single exact dated
  }finally{u.close();}
 });
 test('unmarked comparison ordering stays unchanged; mixed marked and unmarked evidence never transfers qualifier',async()=>{
- const u=await mount('?q='+encodeURIComponent('Compare Monkey Shoulder and The Glenlivet 12 Year'));try{u.click('#drinkQuestionJump');await until(()=>u.$('#compareOutput h3'));assert.equal(rows(u).at(-1),'Evidence and availability');assert.equal(u.$('#compareAvailabilitySource'),null);}finally{u.close();}
+ const u=await mount('?q='+encodeURIComponent('Compare Monkey Shoulder and The Glenlivet 12 Year'));try{u.click('#drinkQuestionJump');await until(()=>u.$('#compareOutput h3'));assert.equal(rows(u).at(-1),'Evidence and availability');assert.match(u.$('#compareAvailabilitySource').getAttribute('aria-label'),/menu listing recheck.*2026-12-29/i);assert.match(u.$('#compareMenuEvidence').textContent,/Menu listing rechecked 2026-12-29/);}finally{u.close();}
  const v=await mount('?q='+encodeURIComponent('Compare Eagle Rare 10 Year and Monkey Shoulder'));try{v.click('#drinkQuestionJump');await until(()=>v.$('#compareOutput h3'));const row=v.$('#compareMenuEvidence');assert.match(row.textContent,/Monkey Shoulder: .*Menu listed; actual venue availability not confirmed/is);assert.doesNotMatch(row.querySelectorAll('.compare-columns p')[1].textContent,/limited|while supplies last/i);}finally{v.close();}
 });
 test('source link itself reloads with exact comparison focus, not unrelated or changed pair',async()=>{
