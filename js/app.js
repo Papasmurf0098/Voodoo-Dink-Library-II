@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1715;
+const APP_REVISION = 1716;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -562,8 +562,8 @@ function renderShell() {
       </form>
 
       <nav class="masthead__actions" aria-label="Library actions">
-        <button class="icon-button hide-mobile" data-action="random" title="Open a random profile" aria-label="Open a random profile">${icon('shuffle')}</button>
-        <button class="saved-button" data-scope="favorites" aria-pressed="false">
+        <button class="icon-button hide-mobile" id="mastheadDiscover" data-action="random" title="Open a random profile" aria-label="Open a random profile">${icon('shuffle')}</button>
+        <button class="saved-button" id="mastheadSaved" data-scope="favorites" aria-pressed="false">
           ${icon('bookmark')}
           <span>Saved</span>
           <b id="favoriteCount">0</b>
@@ -629,7 +629,7 @@ function renderShell() {
             <p id="stageSummary" class="stage-summary"></p>
           </div>
           <div class="stage-header__tools">
-            <button class="text-button" data-action="random">${icon('spark')} Discover</button>
+            <button class="text-button" id="stageDiscover" data-action="random">${icon('spark')} Discover</button>
             <button id="filterToggle" aria-controls="filterDrawer" class="text-button" data-action="toggle-filters" aria-expanded="false">${icon('sliders')} Refine</button>
           </div>
         </header>
@@ -643,7 +643,7 @@ function renderShell() {
           <button class="text-button style-study-start" data-action="study-start-style" aria-controls="studyPanel" aria-expanded="false">Practice styles</button>
           <div id="styleGuideTopics"></div>
         </details>
-        <div class="view-strip" role="navigation" aria-label="Library views">
+        <div class="view-strip" id="libraryViewStrip" role="navigation" aria-label="Library views">
           <button class="view-chip" data-scope="all">All</button>
           <button class="view-chip" data-scope="favorites">${icon('bookmark')} Saved <span id="savedChipCount">0</span></button>
           <button class="view-chip" data-scope="recent">${icon('clock')} Recent</button>
@@ -3294,10 +3294,12 @@ function persistPreferences(key) {
   }
   return Boolean(saved);
 }
+// Discover controls are fixed shell nodes, not catalog-card actions.
+function libraryDiscoverButtons(){return [document.getElementById("mastheadDiscover"),document.getElementById("stageDiscover")].filter(Boolean);}
 function updateShortcutUI() {
   elements.shortcutToggle.checked = state.shortcuts;
-  document.querySelector('.command-search kbd').hidden = !state.shortcuts;
-  document.querySelectorAll('[data-action="random"]').forEach(button => {
+  document.getElementById('librarySearch').querySelector('kbd').hidden = !state.shortcuts;
+  libraryDiscoverButtons().forEach(button => {
     if (state.shortcuts && !studyRound) button.setAttribute('aria-keyshortcuts', 'R');
     else button.removeAttribute('aria-keyshortcuts');
   });
@@ -3666,7 +3668,7 @@ function renderLibrary() {
   updateFavoriteUI();
   if(state.selectedId)refreshProfileReturnCaption(state.entries.find(entry=>entry.id===state.selectedId),results);
   const noResults = results.length === 0;
-  document.querySelectorAll('[data-action="random"]').forEach((button) => { button.disabled = noResults; });
+  libraryDiscoverButtons().forEach((button) => { button.disabled = noResults; });
   if (focusKey && !focused.isConnected) {
     [...document.querySelectorAll(`[data-${focusKey}]`)].find((node) => node.dataset[focusKey] === focused.dataset[focusKey])?.focus({ preventScroll: true });
   } else if (activeFilter && !focused.isConnected && !state.selectedId && !elements.catalogDeck.hidden) {
@@ -3808,7 +3810,7 @@ function renderStageHeader(filtered) {
 }
 
 function renderScopeTabs() {
-  document.querySelectorAll('.view-strip > button.view-chip[data-scope], button.saved-button[data-scope]').forEach((button) => {
+  [...document.getElementById('libraryViewStrip').querySelectorAll(':scope > button.view-chip[data-scope]'),document.getElementById('mastheadSaved')].filter(Boolean).forEach((button) => {
     const active = button.dataset.scope === state.scope;
     button.classList.toggle('is-active', active);
     button.setAttribute('aria-pressed', String(active));
@@ -7867,7 +7869,7 @@ function cardMarkup(entry, index) {
 }
 
 function renderDensityControl() {
-  document.querySelectorAll('.segmented-control [data-density]').forEach((button) => {
+  elements.filterDrawer.querySelectorAll('.segmented-control [data-density]').forEach((button) => {
     const active=button.dataset.density === state.density;
     button.classList.toggle('is-active',active);
     if(button.getAttribute('aria-pressed')!==String(active))button.setAttribute('aria-pressed',String(active));
