@@ -50023,8 +50023,19 @@
           {
             "dishId": "redfish",
             "name": "Redfish",
-            "reason": "If the pour matches this reference, flamed orange peel impressions offer an aromatic link to charred lemon beside redfish and chili butter; this does not establish acidity in the spirit. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The reviewed orange-peel finish may connect to charred lemon; lavender aroma and cinnamon/cassia/cardamom palate offer a spiced herbal contrast to butter and beans. Consider chili and spirit warmth.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://theginisin.com/gin-reviews/aviation-gin/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "The GIN is IN tasting of Aviation describes lavender and earthy spice in the aroma; cinnamon, cassia and cardamom on the palate; an orange-peel impression in the long warm finish.",
+              "dishFacts": "Regular Redfish menu entry is served on the Half Shell with Chili Butter, White Rice, Braised Green Beans (contains pork), and Charred Lemon. Severity and ingredients of the chili butter, cooking method beyond the named presentation, serving portion and fish provenance are not established by this listing.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Firsthand review describes the 42% reference, not a verified venue bottle or formulation. Orange peel in the finish is a tasting impression, not an ingredient claim. Citrus impressions are not measured acidity in the spirit. If the chili butter contains capsaicin, the ethanol/capsaicin study is mechanistic, not a test of this pairing. Actual warmth, dilution, preparation and personal preference vary. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -50237,8 +50248,19 @@
           {
             "dishId": "redfish",
             "name": "Redfish",
-            "reason": "If the pour matches this reference, citrus rind and lemon zest impressions offer an aromatic link to charred lemon beside redfish and chili butter; this does not establish acidity in the spirit. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "In the historic reviewed sample, bitter citrus rind and coriander on the palate can echo charred lemon and contrast the chili butter; lemon zest aroma gives an aromatic link. Consider chili and spirit warmth.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://theginisin.com/gin-reviews/beefeater-gin/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "The GIN is IN explicitly reviews the historical pre-2020 47% expression, with lemon zest aroma and juniper, coriander and bitter citrus-rind character on the palate, followed by a warm coriander/citrus finish.",
+              "dishFacts": "Regular Redfish menu entry is served on the Half Shell with Chili Butter, White Rice, Braised Green Beans (contains pork), and Charred Lemon. Severity and ingredients of the chili butter, cooking method beyond the named presentation, serving portion and fish provenance are not established by this listing.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Historical pre-2020 47% US reference; not evidence of the current market formulation or the venue bottle. Do not infer the same heat or strength across releases. Citrus impressions are not measured acidity in the spirit. If the chili butter contains capsaicin, the ethanol/capsaicin study is mechanistic, not a test of this pairing. Actual warmth, dilution, preparation and personal preference vary. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -50452,8 +50474,19 @@
           {
             "dishId": "redfish",
             "name": "Redfish",
-            "reason": "If the pour matches this reference, grapefruit and citrus impressions offer an aromatic link to charred lemon beside redfish and chili butter; this does not establish acidity in the spirit. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Mid-palate grapefruit and juniper could echo charred lemon and contrast buttery fish, with dry cinnamon and coriander toward the finish. Consider chili and spirit warmth.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://theginisin.com/gin-reviews/empress-1908-gin/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "The GIN is IN distinguishes juniper/citrus aroma, early rose and mid-palate grapefruit/juniper, then coriander, green tea and dry cinnamon toward the finish. The reviewer describes lasting warmth.",
+              "dishFacts": "Regular Redfish menu entry is served on the Half Shell with Chili Butter, White Rice, Braised Green Beans (contains pork), and Charred Lemon. Severity and ingredients of the chili butter, cooking method beyond the named presentation, serving portion and fish provenance are not established by this listing.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Indigo reference review, not Empress Elderflower Rose or other expressions. The reviewer does not characterize its cinnamon as hot pepper; no color change or food ingredient inferred. Citrus impressions are not measured acidity in the spirit. If the chili butter contains capsaicin, the ethanol/capsaicin study is mechanistic, not a test of this pairing. Actual warmth, dilution, preparation and personal preference vary. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -50669,8 +50702,19 @@
           {
             "dishId": "redfish",
             "name": "Redfish",
-            "reason": "If the pour matches this reference, lime peel and citrus pith impressions offer an aromatic link to charred lemon beside redfish and chili butter; this does not establish acidity in the spirit. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Lime peel and citrus pith in the palate may echo charred lemon; lemon and mint aroma and juniper can offer a herbal contrast to the butter and green beans. Consider chili and spirit warmth.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://theginisin.com/gin-reviews/gray-whale-gin/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "The GIN is IN tasting describes lemon, mint and pine aroma; mint and nutty impressions early on the palate, then juniper, lime peel and citrus pith, with a mint/mineral impression toward the back of the palate.",
+              "dishFacts": "Regular Redfish menu entry is served on the Half Shell with Chili Butter, White Rice, Braised Green Beans (contains pork), and Charred Lemon. Severity and ingredients of the chili butter, cooking method beyond the named presentation, serving portion and fish provenance are not established by this listing.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference tasting only. Minerality is not measured salinity, and nut-like taste is not an allergen guarantee. No inference about actual heat or ingredient absence. Citrus impressions are not measured acidity in the spirit. If the chili butter contains capsaicin, the ethanol/capsaicin study is mechanistic, not a test of this pairing. Actual warmth, dilution, preparation and personal preference vary. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -50884,8 +50928,19 @@
           {
             "dishId": "redfish",
             "name": "Redfish",
-            "reason": "If the pour matches this reference, orange and lime impressions offer an aromatic link to charred lemon beside redfish and chili butter; this does not establish acidity in the spirit. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Orange and lime flavor may echo charred lemon; rose and cucumber in the finish provide a floral and vegetal contrast to the chili butter and green beans. Consider chili and spirit warmth.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://theginisin.com/gin-reviews/hendricks/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "The GIN is IN describes orange and lime in the aroma and mid-palate, juniper and coriander on the palate, and rose, cucumber and tea impressions in the long, slightly bitter finish of the original Hendrick’s reference.",
+              "dishFacts": "Regular Redfish menu entry is served on the Half Shell with Chili Butter, White Rice, Braised Green Beans (contains pork), and Charred Lemon. Severity and ingredients of the chili butter, cooking method beyond the named presentation, serving portion and fish provenance are not established by this listing.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. The original Hendrick’s reviewed sample only, not the limited editions. Cucumber in the finish is a source-specific sensory impression; no cucumber is inferred in the dish. Citrus impressions are not measured acidity in the spirit. If the chili butter contains capsaicin, the ethanol/capsaicin study is mechanistic, not a test of this pairing. Actual warmth, dilution, preparation and personal preference vary. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -51103,8 +51158,19 @@
           {
             "dishId": "redfish",
             "name": "Redfish",
-            "reason": "If the pour matches this reference, lemon verbena and lime impressions offer an aromatic link to charred lemon beside redfish and chili butter; this does not establish acidity in the spirit. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Lemon verbena and lime aroma could echo charred lemon; mint, herbs and juniper on the palate offer a savory-herbal direction alongside the butter and beans. Consider chili and spirit warmth.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://theginisin.com/gin-reviews/monkey-47/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Firsthand tasting identifies lemon verbena/lime among aromas, mint, herbs, juniper, lavender and pine on the palate, and aromatic herbs, lemon balm, blackberry and a faint green tomato impression in the aftertaste.",
+              "dishFacts": "Regular Redfish menu entry is served on the Half Shell with Chili Butter, White Rice, Braised Green Beans (contains pork), and Charred Lemon. Severity and ingredients of the chili butter, cooking method beyond the named presentation, serving portion and fish provenance are not established by this listing.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Standard Schwarzwald Dry Gin reference, not a Distiller’s Cut expression. Green tomato is one reviewer’s sensory impression, not an ingredient assertion. Citrus impressions are not measured acidity in the spirit. If the chili butter contains capsaicin, the ethanol/capsaicin study is mechanistic, not a test of this pairing. Actual warmth, dilution, preparation and personal preference vary. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -51319,8 +51385,19 @@
           {
             "dishId": "redfish",
             "name": "Redfish",
-            "reason": "If the pour matches this reference, lemon impressions offer an aromatic link to charred lemon beside redfish and chili butter; this does not establish acidity in the spirit. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Cardamom and coriander on the nose may contrast chili butter, and a full-bodied smooth palate may sit beside the rich fish preparation. Charred lemon is a separate dish component. Consider chili and spirit warmth.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.plymouthgin.com/en/product/plymouth-gin/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Producer tasting section identifies cardamom and coriander in the nose; the palate is described as smooth, sweet and full-bodied, followed by a long aromatic finish.",
+              "dishFacts": "Regular Redfish menu entry is served on the Half Shell with Chili Butter, White Rice, Braised Green Beans (contains pork), and Charred Lemon. Severity and ingredients of the chili butter, cooking method beyond the named presentation, serving portion and fish provenance are not established by this listing.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Original Plymouth Gin, not Plymouth Navy Strength or Sloe Gin. Sweetness describes a sensory impression, not sugar content, and body is not a measured property. Citrus impressions are not measured acidity in the spirit. If the chili butter contains capsaicin, the ethanol/capsaicin study is mechanistic, not a test of this pairing. Actual warmth, dilution, preparation and personal preference vary. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -51719,8 +51796,19 @@
           {
             "dishId": "redfish",
             "name": "Redfish",
-            "reason": "If the pour matches this reference, lemon tart and orange marmalade impressions offer an aromatic link to charred lemon beside redfish and chili butter; this does not establish acidity in the spirit. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Lemon-tart and orange-marmalade palate impressions can echo charred lemon; dry juniper and a spicy finish contrast the buttery fish and beans. Consider chili and spirit warmth.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://sipsmith.com/us/product/london-dry-gin/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Producer distinguishes a floral, juniper and fresh citrus nose from dry juniper and lemon-tart/orange-marmalade palate notes; the finish is dry and spicy.",
+              "dishFacts": "Regular Redfish menu entry is served on the Half Shell with Chili Butter, White Rice, Braised Green Beans (contains pork), and Charred Lemon. Severity and ingredients of the chili butter, cooking method beyond the named presentation, serving portion and fish provenance are not established by this listing.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Standard London Dry Gin, not V.J.O.P. or flavored expressions. Dessert-like descriptors are tasting impressions, not added ingredients or sweetness measurements. Citrus impressions are not measured acidity in the spirit. If the chili butter contains capsaicin, the ethanol/capsaicin study is mechanistic, not a test of this pairing. Actual warmth, dilution, preparation and personal preference vary. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -51930,8 +52018,19 @@
           {
             "dishId": "redfish",
             "name": "Redfish",
-            "reason": "If the pour matches this reference, orange impressions offer an aromatic link to charred lemon beside redfish and chili butter; this does not establish acidity in the spirit. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Orange and cardamom on the nose could echo charred lemon; the ginger and pepper palate impressions offer a spiced contrast to chili butter. Consider chili and spirit warmth.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://theginisin.com/gin-reviews/st-george-botanivore/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Reviewer identifies orange and cardamom on the nose, cinnamon, ginger and pepper on the palate, a rich slightly oily sensation and a warm finish with late juniper.",
+              "dishFacts": "Regular Redfish menu entry is served on the Half Shell with Chili Butter, White Rice, Braised Green Beans (contains pork), and Charred Lemon. Severity and ingredients of the chili butter, cooking method beyond the named presentation, serving portion and fish provenance are not established by this listing.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Botanivore expression only, not St. George Terroir or Dry Rye. Ginger and pepper tasting notes do not establish ingredient quantity or actual heat. Citrus impressions are not measured acidity in the spirit. If the chili butter contains capsaicin, the ethanol/capsaicin study is mechanistic, not a test of this pairing. Actual warmth, dilution, preparation and personal preference vary. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -52341,8 +52440,19 @@
           {
             "dishId": "redfish",
             "name": "Redfish",
-            "reason": "If the pour matches this reference, lemon and lemon zest impressions offer an aromatic link to charred lemon beside redfish and chili butter; this does not establish acidity in the spirit. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Citrus zest aroma and lemon in the middle palate could echo charred lemon, while woodland herbs and a long dry finish provide contrast to the butter and beans. Consider chili and spirit warmth.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://theginisin.com/gin-reviews/the-botanist/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Firsthand tasting reports juniper and citrus zest aromas, mint/juniper early on the palate, lemon through the middle, woodland herbs and flowers, a slightly oily texture and a long dry finish with gentle astringency.",
+              "dishFacts": "Regular Redfish menu entry is served on the Half Shell with Chili Butter, White Rice, Braised Green Beans (contains pork), and Charred Lemon. Severity and ingredients of the chili butter, cooking method beyond the named presentation, serving portion and fish provenance are not established by this listing.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Classic Islay Dry Gin only, not a Cask Aged or other release. Dryness and astringency are impressions rather than measurements of sugar or tannin. Citrus impressions are not measured acidity in the spirit. If the chili butter contains capsaicin, the ethanol/capsaicin study is mechanistic, not a test of this pairing. Actual warmth, dilution, preparation and personal preference vary. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",

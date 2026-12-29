@@ -14,9 +14,9 @@ Verified1631: [PR371](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pu
 
 ## Privacy/offline
 
-No accounts/keys/telemetry/fees. Local saves/merge restore; preserve unreadable `nightcap:v2:*`/backups.
+No accounts/keys/telemetry/fees; local saves/merge restore; preserve unreadable `nightcap:v2:*`/backups.
 
-Offline repair;25 PDFs(14MB), evictable; reopen after update. iPhone unverified.
+Offline repair;25 evictable PDFs(14MB); reopen after update. iPhone unverified.
 
 ## Dev
 
@@ -34,13 +34,13 @@ Static; CI22/NY,24/UTC,4 shards/zone; local whole. [QA](tests/browser/layout.htm
 
 `data/`; PDFs `assets/build-sheets/`.
 
-**No legacy DOCX rebuilds.** Preserve data/provenance/IDs/links; identical catalogs. No invented flavor/venue claims.
+**No legacy DOCX rebuilds.** Preserve data/provenance/IDs/links and identical catalogs. No invented claims.
 
 ## Records
 
-[Index](audits/docs-archive-index.json) · [Checkpoint segments](audits/checkpoint-segments.json)
+[Index](audits/docs-archive-index.json)·[Checkpoint segments](audits/checkpoint-segments.json)
 
-[Handoff](NEXT_SESSION.md) · [Releases](RELEASE_NOTES.md) · [Audit](RESEARCH_AUDIT.md) · [Metrics](METRICS.md) · [Backlog](BACKLOG.md) · [Arch](architecture.md) · [Orig](README_HISTORY_2026-12-24.md) · [121](CHECKPOINT_HISTORY_001-121.md).
+[Handoff](NEXT_SESSION.md)·[Releases](RELEASE_NOTES.md)·[Audit](RESEARCH_AUDIT.md)·[Metrics](METRICS.md)·[Backlog](BACKLOG.md)·[Arch](architecture.md)·[Orig](README_HISTORY_2026-12-24.md)·[121](CHECKPOINT_HISTORY_001-121.md).
 H handoff;B backlog;M metrics;N notes;X manifest
 - [499](README_HISTORY_through-499.md)[H](NEXT_SESSION_HISTORY_through-499.md)[B](BACKLOG_HISTORY_through-499.md)[M](METRICS_HISTORY_through-499.md)[N](RELEASE_NOTES_HISTORY_through-499.md)[635](README_HISTORY_through-635.md)[H](NEXT_SESSION_HISTORY_through-635.md)[B](BACKLOG_HISTORY_through-635.md)[M](METRICS_HISTORY_through-635.md)[N](RELEASE_NOTES_HISTORY_through-635.md)[710](README_HISTORY_through-710.md)[H](NEXT_SESSION_HISTORY_through-710.md)[B](BACKLOG_HISTORY_through-710.md)[M](METRICS_HISTORY_through-710.md)[N](RELEASE_NOTES_HISTORY_through-710.md)[813](README_HISTORY_through-813.md)[H](NEXT_SESSION_HISTORY_through-813.md)[B](BACKLOG_HISTORY_through-813.md)[M](METRICS_HISTORY_through-813.md)[N](RELEASE_NOTES_HISTORY_through-813.md)[899](README_HISTORY_through-899.md)[H](NEXT_SESSION_HISTORY_through-899.md)[B](BACKLOG_HISTORY_through-899.md)[M](METRICS_HISTORY_through-899.md)[N](RELEASE_NOTES_HISTORY_through-899.md)[916](README_HISTORY_through-916.md)[H](NEXT_SESSION_HISTORY_through-916.md)[B](BACKLOG_HISTORY_through-916.md)[M](METRICS_HISTORY_through-916.md)[N](RELEASE_NOTES_HISTORY_through-916.md)
 - [929](README_HISTORY_through-929.md)[H](NEXT_SESSION_HISTORY_through-929.md)[B](BACKLOG_HISTORY_through-929.md)[M](METRICS_HISTORY_through-929.md)[N](RELEASE_NOTES_HISTORY_through-929.md)[939](README_HISTORY_through-939.md)[H](NEXT_SESSION_HISTORY_through-939.md)[B](BACKLOG_HISTORY_through-939.md)[M](METRICS_HISTORY_through-939.md)[N](RELEASE_NOTES_HISTORY_through-939.md)[947](README_HISTORY_through-947.md)[H](NEXT_SESSION_HISTORY_through-947.md)[B](BACKLOG_HISTORY_through-947.md)[M](METRICS_HISTORY_through-947.md)[N](RELEASE_NOTES_HISTORY_through-947.md)[954](README_HISTORY_through-954.md)[H](NEXT_SESSION_HISTORY_through-954.md)[B](BACKLOG_HISTORY_through-954.md)[M](METRICS_HISTORY_through-954.md)[N](RELEASE_NOTES_HISTORY_through-954.md)[959](README_HISTORY_through-959.md)[H](NEXT_SESSION_HISTORY_through-959.md)[B](BACKLOG_HISTORY_through-959.md)[M](METRICS_HISTORY_through-959.md)[N](RELEASE_NOTES_HISTORY_through-959.md)[965](README_HISTORY_through-965.md)[H](NEXT_SESSION_HISTORY_through-965.md)[B](BACKLOG_HISTORY_through-965.md)[M](METRICS_HISTORY_through-965.md)[N](RELEASE_NOTES_HISTORY_through-965.md)
