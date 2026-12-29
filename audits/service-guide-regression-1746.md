@@ -1,0 +1,5 @@
+# Restore exact quick-guide recovery wording · 1746
+
+PR386 initial 1742 head `79626f18829b9721988f857e4f82e4a374598fb0`, synthetic `044c4868de3434cb5885a7071f6841240c0c0735`, CI52517714704 failed the existing `service-guide-preflight-1574.test.mjs:3` in shard4 both zones. The active guide continued to pass its direct nine scope checks, but earlier compaction changed the exact “No shared match?” phrase used by the existing negative regression simulation, causing the test's deliberately malformed guide substitution to become a no-op. Reproduced locally. Restore the exact original user-facing recovery phrase, without touching the old test or preflight. Preserve all direct historical links; minor shortening of unrelated labels and redundant metrics maintains active documentation at 41993 bytes under 42000.
+
+219 guide, archive and new label-check tests passed each in America/New_York and UTC, 44 release hashes and nine guides verified. No production behavior/data change beyond revision marker. Never merge original failed head; rerun complete CI with corrected candidate and its additional tested label improvements.

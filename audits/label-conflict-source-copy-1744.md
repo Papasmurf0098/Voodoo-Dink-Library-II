@@ -1,0 +1,5 @@
+# Separate recorded menu and product-strength sources in label checklist · 1744
+
+The four existing listed beer strength conflicts (Bud Light, Stella, Corona Light, Golden Monkey) now copy the separately dated menu listing and matching numeric producer reference URLs in all checklist modes, not merely the two different numbers. Only already retrieved, currently associated evidence qualifies. The Bud Light audited phrase “4.2% current reference” is interpreted only for this scoped checklist, not as a change to global strength eligibility. Neither source proves served package/keg; inaccessible exact sources are omitted, and old sources do not substitute.
+
+Initial tests failed on missing source lines; 14 direct/profile, saved/candidate, and scoped-source related tests passed each zone after implementation. All four exact current links and the inaccessible-source negative case are checked. No current research retrieval, menu or product strength changes. 44 hashes and nine guide contracts verified. Synthetic clipboard only.
