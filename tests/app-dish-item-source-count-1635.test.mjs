@@ -9,6 +9,10 @@ test('selected dish shows exact item-specific evidence count from the active sel
  assert.equal(u.$(mark),note,'same dish does not recreate existing details');search.value='nothingwillmatchxyz';search.dispatchEvent(new u.win.Event('input',{bubbles:true}));await until(()=>u.$('#resultCount').textContent==='0 profiles');assert.equal(note.hidden,true);
  }finally{u.close();}
 });
-test('mixed and legacy evidence totals are exact and current scope is preserved across ordinary query and clear',async()=>{
- const u=await mount('?dish=roast-chicken');try{let note=u.$(mark);assert.equal(note.textContent,label(counts('roast-chicken')));const search=u.$('#searchInput');search.value='maker';search.dispatchEvent(new u.win.Event('input',{bubbles:true}));await until(()=>note.textContent===label(counts('roast-chicken',rows.filter(e=>['makers-mark','makers-mark-46'].includes(e.id)))));assert.equal(note.textContent,'Individual sources: 1 of 2 matches.');u.click('[data-action="remove-filter"][data-filter="dish"]');await until(()=>u.$('#selectedDish').hidden);assert.equal(u.$(mark),null);}finally{u.close();}
+test('full, mixed and legacy evidence totals are exact in current and synthetic catalogs across ordinary query and clear',async()=>{
+ for(const missing of [[],['makers-mark-46'],['makers-mark','makers-mark-46']]){
+   const fixture=structuredClone(rows);for(const e of fixture)if(missing.includes(e.id)){const p=e.pairings.restaurant.find(x=>x.dishId==='roast-chicken');assert.ok(p.editorialReview);delete p.editorialReview;}
+   const u=await mount('?dish=roast-chicken',{fetch:async path=>{const raw=readFileSync(new URL(path,root),'utf8');if(!path.endsWith('drinks.json'))return new Response(raw);const payload=JSON.parse(raw);payload.entries=fixture;return new Response(JSON.stringify(payload));}});
+   try{const note=u.$(mark);assert.equal(note.textContent,label(counts('roast-chicken',fixture)));const search=u.$('#searchInput');search.value='maker';search.dispatchEvent(new u.win.Event('input',{bubbles:true}));assert.equal(note.hidden,true);await until(()=>!note.hidden&&note.textContent===label(counts('roast-chicken',fixture.filter(e=>['makers-mark','makers-mark-46'].includes(e.id)))));assert.equal(note.textContent,'Individual sources: '+(2-missing.length)+' of 2 matches.');u.click('[data-action="remove-filter"][data-filter="dish"]');await until(()=>u.$('#selectedDish').hidden);assert.equal(u.$(mark),null);}finally{u.close();}
+ }
 });
