@@ -1407,11 +1407,11 @@ body { background-color: var(--obsidian); }
 
 .profile-service-jump { min-height: 44px; max-width: 100%; text-align: left; margin-bottom: 8px; overflow-wrap: anywhere; }
 
-.service-brief-copy, .food-price-reference-copy { margin-top: 10px; min-width: 0; }
-.service-brief-copy button, .food-price-reference-copy button { min-height: 44px; overflow-wrap: anywhere; max-width: 100%; }
-#serviceBriefCopyFallback, #recordedIngredientCopyFallback, #originalTrainingCopyFallback, #comparisonReferenceCopyFallback, .pairing-copy-fallback, #dishNamedPriceCopyFallback { padding: 8px 0; }
-#serviceBriefCopyFallback label, #recordedIngredientCopyFallback label, #originalTrainingCopyFallback label, #comparisonReferenceCopyFallback label, .pairing-copy-fallback label, #dishNamedPriceCopyFallback label { display: block; color: var(--muted); }
-#serviceBriefCopyText, #recordedIngredientCopyText, #originalTrainingCopyText, #comparisonReferenceCopyText, .pairing-copy-fallback textarea, #dishNamedPriceCopyText { display: block; width: 100%; max-width: 100%; min-height: 104px; resize: vertical; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px; font: inherit; }
+.service-brief-copy, .food-price-reference-copy, .pairing-shortlist-copy { margin-top: 10px; min-width: 0; }
+.service-brief-copy button, .food-price-reference-copy button, .pairing-shortlist-copy button { min-height: 44px; overflow-wrap: anywhere; max-width: 100%; }
+#serviceBriefCopyFallback, #recordedIngredientCopyFallback, #originalTrainingCopyFallback, #comparisonReferenceCopyFallback, .pairing-copy-fallback, #dishNamedPriceCopyFallback, #pairingShortlistCopyFallback { padding: 8px 0; }
+#serviceBriefCopyFallback label, #recordedIngredientCopyFallback label, #originalTrainingCopyFallback label, #comparisonReferenceCopyFallback label, .pairing-copy-fallback label, #dishNamedPriceCopyFallback label, #pairingShortlistCopyFallback label { display: block; color: var(--muted); }
+#serviceBriefCopyText, #recordedIngredientCopyText, #originalTrainingCopyText, #comparisonReferenceCopyText, .pairing-copy-fallback textarea, #dishNamedPriceCopyText, #pairingShortlistCopyText { display: block; width: 100%; max-width: 100%; min-height: 104px; resize: vertical; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px; font: inherit; }
 
 /* The hero flavor jump lands on the qualified reading group, not tall service chrome. */
 #profileServiceTaste:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }

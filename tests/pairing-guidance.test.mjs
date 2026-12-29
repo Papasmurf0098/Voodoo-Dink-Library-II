@@ -153,8 +153,28 @@ test('added dish suggestions preserve the exact original audit relationships and
   assert.equal(wave15.baselinePairings,833);assert.equal(wave15.addedPairings,5);assert.equal(wave15.activePairings,838);
   assert.equal(report.counts.pairings,EXPECTED_PAIRING_COUNT);
   assert.equal(newPairs.length,EXPECTED_EDITORIAL_PAIRING_COUNT);
-  for(const entry of entries) assert.deepEqual(entry.pairings.restaurant.filter(pair=>!pair.editorialReview),baseline.get(entry.id),entry.id);
-  assert.deepEqual(new Set([...expansion.additions,...wave2.additions,...wave3.additions,...wave4.additions,...wave5.additions,...wave6.additions,...wave7.additions,...wave8.additions,...wave9.additions,...wave10.additions,...wave11.additions,...wave12.additions,...wave13.additions,...wave14.additions,...wave15.additions].map(row=>row.drinkId+'|'+row.pair.dishId)),new Set(newPairs.map(row=>row.drinkId+'|'+row.pair.dishId)));
+  // Original relationships are immutable except an explicitly reviewed,
+  // independently checked before/after ledger. Verify BOTH exact objects
+  // and reconstruct the full original baseline; no unledgered changes pass.
+  const fried=read('../audits/fried-oyster-pairing-review-2026-12-29.json'),raw=read('../audits/raw-oyster-pairing-review-2026-12-29.json'),wood=read('../audits/wood-oyster-pairing-review-2026-12-29.json'),filet=read('../audits/filet-bourbon-pairing-review-2026-12-29.json');
+  assert.equal(fried.items.length,11);assert.equal(raw.items.length,5);assert.equal(wood.items.length,5);assert.equal(filet.items.length,6);
+  const refinements=[...fried.items,...raw.items,...wood.items,...filet.items],refined=new Map(refinements.map(row=>[row.drinkId+'|'+row.after.dishId,row]));
+  assert.equal(refined.size,27);
+  for(const row of refinements){
+    const entry=get(row.drinkId),current=entry.pairings.restaurant.find(pair=>pair.dishId===row.after.dishId);
+    assert.equal(row.before.dishId,row.after.dishId);assert.ok(!row.before.editorialReview);
+    assert.deepEqual(baseline.get(row.drinkId).find(pair=>pair.dishId===row.before.dishId),row.before);
+    assert.deepEqual(current,row.after);assert.ok(current.conditional);
+    assert.ok(entry.research.flavorCheck.evidenceUrls.includes(current.editorialReview.drinkSourceUrl));
+    assert.match(current.editorialReview.scope,/not a tested pairing/i);
+  }
+  for(const entry of entries){
+    const original=entry.pairings.restaurant.flatMap(pair=>{const row=refined.get(entry.id+'|'+pair.dishId);return row?[row.before]:pair.editorialReview?[]:[pair];});
+    assert.deepEqual(original,baseline.get(entry.id),entry.id);
+  }
+  const addedKeys=[...expansion.additions,...wave2.additions,...wave3.additions,...wave4.additions,...wave5.additions,...wave6.additions,...wave7.additions,...wave8.additions,...wave9.additions,...wave10.additions,...wave11.additions,...wave12.additions,...wave13.additions,...wave14.additions,...wave15.additions].map(row=>row.drinkId+'|'+row.pair.dishId);
+  assert.equal(addedKeys.length,142);assert.equal(new Set(addedKeys).size,142);assert.ok(addedKeys.every(key=>!refined.has(key)));
+  assert.deepEqual(new Set([...addedKeys,...refined.keys()]),new Set(newPairs.map(row=>row.drinkId+'|'+row.pair.dishId)));
   for(const row of wave7.additions){
     const entry=get(row.drinkId),pair=entry.pairings.restaurant.find(p=>p.dishId===row.pair.dishId);
     assert.deepEqual(pair,row.pair);assert.equal(row.before,null);assert.equal(pair.conditional,true);

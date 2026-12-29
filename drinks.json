@@ -8887,9 +8887,19 @@
           {
             "dishId": "filet",
             "name": "Filet",
-            "reason": "Roasted nuts and dried fruit may contrast with beef and bourbon jus. Editorial suggestion.",
+            "reason": "Roasted peanut and baked apricot impressions offer a fuller, nutty-fruit contrast to the rich steak, with a touch of pepper beside chili butter.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.lispirits.com/spirits/rough-rider-straight/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Producer page attributes a rounded, rich palate with peanut, apricot, fig and pepper impressions to a named reviewer of Double Cask Straight Bourbon.",
+              "dishFacts": "Filet is listed under Wood-Fired; the shared menu header specifies steaks served with bourbon au jus and chili butter. Doneness, sauce recipe, dose and perceived spice are not established.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Double Cask reference, not another Rough Rider expression. Peanut is a tasting descriptor, not an ingredient claim or allergen determination; confirm actual bottle. Tasting impressions are not measured sugar or sweetness content. Ethanol/capsaicin evidence is mechanistic, not a direct test of this pairing; actual heat may vary."
+            }
           }
         ]
       },
@@ -9481,9 +9491,19 @@
           {
             "dishId": "filet",
             "name": "Filet",
-            "reason": "Sweet spice and fig notes may contrast with filet and bourbon jus; editorial suggestion.",
+            "reason": "Fig and allspice impressions offer a sweet-spiced aromatic contrast to the beef and jus, with a warm finish beside chili butter.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://sites.salsify.com/c1f255a9-992a-490a-af17-0a225b7fbc83/c05cce1a-ed46-4743-a214-750a539b4a1f/product/60308001/TX-Whiskey-Straight-Bourbon-Whiskey-750-ml-Bottle-90-Proof/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Supplier reference for TX Straight Bourbon records fig, allspice and brown sugar on the palate and floral/maple/cinnamon aromatics.",
+              "dishFacts": "Filet is listed under Wood-Fired; the shared menu header specifies steaks served with bourbon au jus and chili butter. Doneness, sauce recipe, dose and perceived spice are not established.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact straight bourbon reference, not TX Blended or a cask-finished release; confirm actual bottle. Tasting impressions are not measured sugar or sweetness content. Ethanol/capsaicin evidence is mechanistic, not a direct test of this pairing; actual heat may vary."
+            }
           }
         ]
       },
@@ -26084,9 +26104,19 @@
           {
             "dishId": "filet",
             "name": "Filet",
-            "reason": "Beef and bourbon jus offer a savory contrast to the fruit-led reference profile.",
+            "reason": "Toffee and oak impressions complement the savory beef and bourbon jus, with dark fruit and anise giving contrast. Consider combined warmth if the chili butter is pronounced.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.buffalotracedistillery.com/our-brands/bourbon/buffalo-trace-bourbon/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "The flagship reference moves from brown-sugar and spice impressions into oak, toffee, dark fruit and anise.",
+              "dishFacts": "Filet is listed under Wood-Fired; the shared menu header specifies steaks served with bourbon au jus and chili butter. Doneness, sauce recipe, dose and perceived spice are not established.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Current flagship reference; the producer page includes more than one market strength, so confirm actual bottle. Tasting impressions are not measured sugar or sweetness content. Ethanol/capsaicin evidence is mechanistic, not a direct test of this pairing; actual heat may vary."
+            }
           }
         ]
       },
@@ -26482,9 +26512,19 @@
           {
             "dishId": "filet",
             "name": "Filet",
-            "reason": "Beef and bourbon jus offer a savory contrast to the fruit-led reference profile.",
+            "reason": "Pear and apple impressions offer a fresher fruit contrast to the rich beef and jus; gentle spice is an alternative to a heavier oak-led profile.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.fourrosesbourbon.com/bourbon/four-roses-bourbon",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "The producer identifies apple and pear on the mellow core reference palate and gentle floral spice and honey on the nose.",
+              "dishFacts": "Filet is listed under Wood-Fired; the shared menu header specifies steaks served with bourbon au jus and chili butter. Doneness, sauce recipe, dose and perceived spice are not established.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. The cited sensory description is for the 80-proof core release, not the separate 100-proof release. Confirm actual bottle and strength. Tasting impressions are not measured sugar or sweetness content. Ethanol/capsaicin evidence is mechanistic, not a direct test of this pairing; actual heat may vary."
+            }
           }
         ]
       },
@@ -29868,9 +29908,19 @@
           {
             "dishId": "filet",
             "name": "Filet",
-            "reason": "Beef and bourbon jus offer a savory contrast to the fruit-led reference profile.",
+            "reason": "Caramel and stone fruit contrast the savory steak, while smoky depth and an oak-led finish may connect with the wood-fired preparation.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://michters.com/kentucky-straight-bourbon/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "The producer gives an overall profile of caramel, vanilla, stone fruit and smoke, assigning oak to the finish.",
+              "dishFacts": "Filet is listed under Wood-Fired; the shared menu header specifies steaks served with bourbon au jus and chili butter. Doneness, sauce recipe, dose and perceived spice are not established.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Overall producer notes are not separately stage-assigned except oak in the finish; confirm actual bottle. Tasting impressions are not measured sugar or sweetness content. Ethanol/capsaicin evidence is mechanistic, not a direct test of this pairing; actual heat may vary."
+            }
           }
         ]
       },
@@ -30664,9 +30714,19 @@
           {
             "dishId": "filet",
             "name": "Filet",
-            "reason": "Beef and bourbon jus offer a savory contrast to the fruit-led reference profile.",
+            "reason": "Roasted coffee and mature oak offer a darker, bolder complement to beef and bourbon jus than a light fruit-led bourbon. Consider warmth alongside chili butter.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://shop.oldforester.com/old-forester-1897-bottled-in-bod-750-ml/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "The exact 1897 producer reference includes coffee, mature oak, spiced dark fruit, and a substantial palate; the finish remains fruit-, spice- and oak-led.",
+              "dishFacts": "Filet is listed under Wood-Fired; the shared menu header specifies steaks served with bourbon au jus and chili butter. Doneness, sauce recipe, dose and perceived spice are not established.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact 1897 Bottled in Bond, not other Whisky Row expressions. Confirm actual bottle and strength. Tasting impressions are not measured sugar or sweetness content. Ethanol/capsaicin evidence is mechanistic, not a direct test of this pairing; actual heat may vary."
+            }
           }
         ]
       },
@@ -48460,8 +48520,19 @@
           {
             "dishId": "wood-oysters",
             "name": "Wood-Fired Oysters",
-            "reason": "If the pour matches this reference, smoke impressions offer an aromatic link to the wood-fired preparation, with chili butter and garlic bread providing richer accompaniments. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Delicate smoke and black pepper may echo the wood-fired preparation; herbal notes bring a different aromatic direction beside garlic bread. Consider the combined chili and spirit heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.casamigos.com/en-us/our-tequilas/mezcal",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "The producer describes smoke as delicate, with pepper on the palate, herbal and fruit aromas, and a silky finish.",
+              "dishFacts": "The regular wood-fired oyster listing specifies chili butter and garlic bread. Wednesday and Happy Hour alternatives list chili butter or Rockefeller; actual spice intensity is not stated.",
+              "scope": "Regular chili-butter preparation only; do not extrapolate to Rockefeller. Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Current Joven reference only; no actual bottle or pour strength confirmed. The ethanol/capsaicin study is mechanistic evidence, not a test of these drinks or this dish; actual perceived heat varies."
+            }
           },
           {
             "dishId": "tomato",
@@ -48658,9 +48729,19 @@
           {
             "dishId": "wood-oysters",
             "name": "Wood-Fired Oysters",
-            "reason": "Earthy agave and chipotle aromas can connect with wood-fired oysters and chili butter; take a small taste first for combined heat. Editorial suggestion.",
+            "reason": "Roasted agave and chipotle aromas connect with the wood-fired preparation; mint in the long finish gives aromatic contrast. Warming spice may add to the perceived chili heat.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://delmaguey.com/chichicapa/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Producer Chichicapa describes roasted agave and chipotle on the nose, warming spice and chocolate on the palate, mint and mineral notes in the finish.",
+              "dishFacts": "The regular wood-fired oyster listing specifies chili butter and garlic bread. Wednesday and Happy Hour alternatives list chili butter or Rockefeller; actual spice intensity is not stated.",
+              "scope": "Regular chili-butter preparation only; do not extrapolate to Rockefeller. Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference is the current named Chichicapa, not a confirmation of venue strength. Mint aroma does not establish relief of chili burn. The ethanol/capsaicin study is mechanistic evidence, not a test of these drinks or this dish; actual perceived heat varies."
+            }
           },
           {
             "dishId": "tomato",
@@ -48854,8 +48935,19 @@
           {
             "dishId": "wood-oysters",
             "name": "Wood-Fired Oysters",
-            "reason": "If the pour matches this reference, cinnamon impressions contrast aromatically with wood-fired oysters, chili butter and garlic bread; no smoky flavor is assumed in this drink. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The creamy, earth-and-cinnamon profile could contrast the savory oysters and rich chili butter without relying on a smoke match; consider spirit warmth alongside chili heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://delmaguey.com/wp-content/uploads/2024/01/Tobala_NewBA_Sell_sheet_Del_Maguey.pdf#page=1",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "The Santa Maria Albarradas technical sheet documents a creamy palate, earthy and cinnamon notes with delicate florals, and lingering mineral character.",
+              "dishFacts": "The regular wood-fired oyster listing specifies chili butter and garlic bread. Wednesday and Happy Hour alternatives list chili butter or Rockefeller; actual spice intensity is not stated.",
+              "scope": "Regular chili-butter preparation only; do not extrapolate to Rockefeller. Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Santa Maria Albarradas Tobalá technical-sheet reference only; no smoky flavor or actual lot inferred. The ethanol/capsaicin study is mechanistic evidence, not a test of these drinks or this dish; actual perceived heat varies."
+            }
           },
           {
             "dishId": "tomato",
@@ -49053,9 +49145,19 @@
           {
             "dishId": "wood-oysters",
             "name": "Wood-Fired Oysters",
-            "reason": "Tangerine and roasted-agave aromas may contrast with wood-fired oysters and chili butter; burnt wood character may echo the cooking method. Editorial suggestion.",
+            "reason": "Tangerine aroma and the burnt sandalwood finish could give contrasting fruit and char-like impressions against wood-fired oysters. Cinnamon and spirit warmth may compound chili heat.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://delmaguey.com/vida-clasico/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Producer Vida Clásico documents tangerine and roasted agave aromatics, warming cinnamon palate and a burnt sandalwood finish.",
+              "dishFacts": "The regular wood-fired oyster listing specifies chili butter and garlic bread. Wednesday and Happy Hour alternatives list chili butter or Rockefeller; actual spice intensity is not stated.",
+              "scope": "Regular chili-butter preparation only; do not extrapolate to Rockefeller. Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Vida Clásico reference only, not Vida Puebla or Vida de Muertos; confirm the expression poured. Tangerine aroma does not establish acidity. The ethanol/capsaicin study is mechanistic evidence, not a test of these drinks or this dish; actual perceived heat varies."
+            }
           },
           {
             "dishId": "tomato",
@@ -49247,8 +49349,19 @@
           {
             "dishId": "wood-oysters",
             "name": "Wood-Fired Oysters",
-            "reason": "If the pour matches this reference, ginger and green bell pepper impressions contrast aromatically with wood-fired oysters, chili butter and garlic bread; no smoky flavor is assumed in this drink. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Roasted fruit, ginger and green pepper impressions in the reference give a more vegetal and spicy contrast to the butter and garlic. Consider combined chili and spirit heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://bevinfogroup.com/2018/12/14/sazerac-partners-with-casa-san-matias-on-new-mezcal-line/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "2018 Espadín release report attributes a spice-led tasting progression through roasted tropical fruit, ginger and green pepper to the company, not specifically to aroma.",
+              "dishFacts": "The regular wood-fired oyster listing specifies chili butter and garlic bread. Wednesday and Happy Hour alternatives list chili butter or Rockefeller; actual spice intensity is not stated.",
+              "scope": "Regular chili-butter preparation only; do not extrapolate to Rockefeller. Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Dated Espadín release reference only, not the Tobalá or Ensamble. No smoke-flavor, capsaicin-content or current lot inference. The ethanol/capsaicin study is mechanistic evidence, not a test of these drinks or this dish; actual perceived heat varies."
+            }
           },
           {
             "dishId": "tomato",
@@ -51875,9 +51988,19 @@
           {
             "dishId": "frenchmen-fried-oysters",
             "name": "Frenchmen Fried Oysters",
-            "reason": "The reference’s delicate citrus scent and vine-peach palate offer fruit contrast to honeydew and green-goddess flavors; fine bubbles contrast the fried coating.",
+            "reason": "Fine bubbles contrast the fried coating; vine peach and other white-fruit flavors complement the honeydew, while citrus on the nose sits alongside the white balsamic.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.laurent-perrier.com/en/champagnes/la-cuvee/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-wine-with-your-favourite-takeaway-meals/",
+              "drinkFacts": "The La Cuvée producer describes delicate citrus and floral aromas, a peach and white-fruit palate, persistent mousse and a fresh, fruit-led close.",
+              "dishFacts": "The recorded Frenchmen Fried Oysters menu description lists compressed honeydew, white balsamic vinegar and green goddess.",
+              "scope": "Conditional editorial suggestion using the exact beverage reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; confirm the served product."
+            }
           },
           {
             "dishId": "eggs",
@@ -52247,9 +52370,19 @@
           {
             "dishId": "frenchmen-fried-oysters",
             "name": "Frenchmen Fried Oysters",
-            "reason": "If Brut is poured, the bubbles can cut through fried oysters; fruit notes may echo the honeydew accompaniment.",
+            "reason": "If the Brut bottling is poured, lychee and gentle sweetness sit beside the honeydew, while the sparkling texture contrasts the fried oyster coating.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://garciacarrionusa.com/wp-content/uploads/2024/09/Opera-Prima-SparklingSPARKLING-WINE-OPERA-PRIMA_Part2.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-wine-with-your-favourite-takeaway-meals/",
+              "drinkFacts": "The Opera Prima Brut technical sheet describes pear and citrus aroma, lychee flavor, gentle sweetness and effervescence.",
+              "dishFacts": "The recorded Frenchmen Fried Oysters menu description lists compressed honeydew, white balsamic vinegar and green goddess.",
+              "scope": "Conditional editorial suggestion using the exact beverage reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; confirm the served product. Only the reviewed Brut expression is supported; confirm the exact venue bottle."
+            }
           },
           {
             "dishId": "eggs",
@@ -52551,9 +52684,19 @@
           {
             "dishId": "frenchmen-fried-oysters",
             "name": "Frenchmen Fried Oysters",
-            "reason": "Freshness contrasts the fried oyster coating; buttery brioche aroma supplies a pastry-like echo, while honeydew and green goddess add the dish's own fruit and herb notes.",
+            "reason": "A crisp entry contrasts the fried coating; the buttery brioche aroma echoes browned crust, and floral and fruit aromas sit beside honeydew.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.perrier-jouet.com/en-us/champagnes/grand-brut",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-wine-with-your-favourite-takeaway-meals/",
+              "drinkFacts": "The Grand Brut producer describes floral and fruit aromas with buttery bread and vanilla, a light crisp entry and a rich lingering finish.",
+              "dishFacts": "The recorded Frenchmen Fried Oysters menu description lists compressed honeydew, white balsamic vinegar and green goddess.",
+              "scope": "Conditional editorial suggestion using the exact beverage reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; confirm the served product."
+            }
           },
           {
             "dishId": "eggs",
@@ -52776,9 +52919,19 @@
           {
             "dishId": "frenchmen-fried-oysters",
             "name": "Frenchmen Fried Oysters",
-            "reason": "Fine mousse contrasts fried oyster coating; bread and toasted almond impressions provide a savory-leaning aromatic connection to the fried texture while honeydew adds fruit.",
+            "reason": "Lively fine mousse contrasts fried oysters; brioche and honey on the palate echo the browned coating and honeydew, with a toasted almond finish adding a nutty accent.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://medias.taittinger.com/files/user-1/en-brut-reserve-6a214cfa2cf46000961037.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-wine-with-your-favourite-takeaway-meals/",
+              "drinkFacts": "The Brut Réserve producer sheet describes persistent fine bubbles, brioche, honey and vanilla flavors and a long finish with lightly toasted almond.",
+              "dishFacts": "The recorded Frenchmen Fried Oysters menu description lists compressed honeydew, white balsamic vinegar and green goddess.",
+              "scope": "Conditional editorial suggestion using the exact beverage reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; confirm the served product."
+            }
           },
           {
             "dishId": "eggs",
@@ -53018,9 +53171,19 @@
           {
             "dishId": "frenchmen-fried-oysters",
             "name": "Frenchmen Fried Oysters",
-            "reason": "Pear and peach impressions sit alongside the dish’s honeydew; lively bubbles contrast fried oyster coating and the pastry note echoes its browned crust.",
+            "reason": "Pear and peach flavors echo the honeydew, while pastry notes complement the browned coating. Fine persistent bubbles provide a contrasting texture.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.veuveclicquot.com/en-us/veuve-clicquot-yellow-label-brut-champagne-11003681.html",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-wine-with-your-favourite-takeaway-meals/",
+              "drinkFacts": "The Yellow Label producer describes pear, peach, pastry and dried fruit flavors with sustained effervescence and a fresh structured style.",
+              "dishFacts": "The recorded Frenchmen Fried Oysters menu description lists compressed honeydew, white balsamic vinegar and green goddess.",
+              "scope": "Conditional editorial suggestion using the exact beverage reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; confirm the served product."
+            }
           },
           {
             "dishId": "eggs",
@@ -53233,9 +53396,19 @@
           {
             "dishId": "frenchmen-fried-oysters",
             "name": "Frenchmen Fried Oysters",
-            "reason": "Red-fruit impressions offer contrast to savory fried oysters; the biscuit and toast character suggests a link with browned coating and freshness with the green goddess.",
+            "reason": "Red-fruit and pastry impressions contrast the savory oysters and pale melon; biscuit and toast on the nose echo the browned coating, with a fresh structured palate.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.veuveclicquot.com/en-us/veuve-clicquot-rose-champagne-1100471.html",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-wine-with-your-favourite-takeaway-meals/",
+              "drinkFacts": "The Brut Rosé producer describes red and dark fruit and biscuit/toast aromas, followed by a red-fruit and pastry-led palate with freshness and structure.",
+              "dishFacts": "The recorded Frenchmen Fried Oysters menu description lists compressed honeydew, white balsamic vinegar and green goddess.",
+              "scope": "Conditional editorial suggestion using the exact beverage reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; confirm the served product."
+            }
           },
           {
             "dishId": "eggs",
@@ -53440,9 +53613,19 @@
           {
             "dishId": "frenchmen-fried-oysters",
             "name": "Frenchmen Fried Oysters",
-            "reason": "Bright red-berry impressions offer contrast to honeydew and the savory oysters; the fresh entry contrasts the fried texture.",
+            "reason": "A fresh entry and red-berry palate offer a contrast to honeydew and the savory oysters; the rounded texture sits beside the crisp fried coating.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.laurent-perrier.com/en/champagnes/cuvee-rose/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-wine-with-your-favourite-takeaway-meals/",
+              "drinkFacts": "The Cuvée Rosé producer describes red-fruit aromas, fresh attack and a supple palate reminiscent of ripe red berries.",
+              "dishFacts": "The recorded Frenchmen Fried Oysters menu description lists compressed honeydew, white balsamic vinegar and green goddess.",
+              "scope": "Conditional editorial suggestion using the exact beverage reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; confirm the served product."
+            }
           },
           {
             "dishId": "eggs",
@@ -53651,9 +53834,19 @@
           {
             "dishId": "frenchmen-fried-oysters",
             "name": "Frenchmen Fried Oysters",
-            "reason": "Pear and apple impressions complement honeydew; the fine bubbles contrast the fried coating, and cereal or brioche aromas supply a toasted-grain echo.",
+            "reason": "Pear, peach and apple sit alongside the honeydew; citrus freshness and fine bubbles contrast the fried coating, and brioche and cereal aromas echo browned crust.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.moet.com/en-us/moet-imperial",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-wine-with-your-favourite-takeaway-meals/",
+              "drinkFacts": "The Brut Impérial producer describes white-fleshed fruit on the palate, citrus liveliness and fine bubbles; cereal, brioche and nut scents are aromatic notes.",
+              "dishFacts": "The recorded Frenchmen Fried Oysters menu description lists compressed honeydew, white balsamic vinegar and green goddess.",
+              "scope": "Conditional editorial suggestion using the exact beverage reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; confirm the served product."
+            }
           },
           {
             "dishId": "eggs",
@@ -54540,8 +54733,19 @@
           {
             "dishId": "raw-oysters",
             "name": "Raw Oysters",
-            "reason": "The reference is rich and broad, making this a fuller accompaniment to oysters rather than a light pairing. Oyster salinity offers contrast; strongly flavored toppings may dominate.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The rich, broad and subtly spiced reference is a fuller alternative to a light white wine. Its velvety texture may contrast raw oysters; delicate oyster flavors or assertive accompaniments can change the match.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://cave-lugny.com/boutique/produit/14/macon-lugny-les-charmes.html",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/",
+              "drinkFacts": "The named Les Charmes producer describes a rich, broad, velvety mouthfeel and subtle spice; hazelnut, honey, acacia and citrus are aromas, not confirmed palate fruit.",
+              "dishFacts": "Menu lists a daily oyster selection with accompaniments; the exact accompaniments and oyster variety are not specified.",
+              "scope": "Conditional editorial suggestion using the exact beverage reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Confirm the served product and oyster preparation. This is a fuller style alternative, not a claim of high acidity or an exact oyster recommendation by the producer."
+            }
           }
         ]
       },
@@ -55150,8 +55354,19 @@
           {
             "dishId": "raw-oysters",
             "name": "Raw Oysters",
-            "reason": "If the bottle is the Valdadige reference, crispness and lemon aroma offer a contrast to oyster salinity. Alto Adige notes require a separate assessment.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "If the Valdadige Pinot Grigio is poured, its bright acidity and crisp texture offer a contrast to oyster salinity; lemon is an aroma in the reference, not a confirmed accompaniment.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.baronefiniwines.com/our-wines/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/",
+              "drinkFacts": "The producer Valdadige DOC reference describes lemon/floral aroma, honeydew, ripe apple and mineral impressions with a crisp, acidic profile. The Alto Adige DOC is a separate wine.",
+              "dishFacts": "Menu lists a daily oyster selection with accompaniments; the exact accompaniments and oyster variety are not specified.",
+              "scope": "Conditional editorial suggestion using the exact beverage reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Confirm the served product and oyster preparation. Valdadige reference only; Alto Adige is distinct. Confirm the exact appellation and served bottle."
+            }
           }
         ]
       },
@@ -55333,7 +55548,18 @@
             "dishId": "raw-oysters",
             "name": "Raw Oysters",
             "reason": "The reference’s bright, dry style offers a contrast to oyster salinity; specific body weight and oak intensity are not asserted.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.santamargheritawines.com/pinotgrigio",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/",
+              "drinkFacts": "The producer describes dry, bright, balanced taste and Golden Delicious apple on the nose, with general seafood and shellfish serving suggestions.",
+              "dishFacts": "Menu lists a daily oyster selection with accompaniments; the exact accompaniments and oyster variety are not specified.",
+              "scope": "Conditional editorial suggestion using the exact beverage reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Confirm the served product and oyster preparation. Producer shellfish guidance is general; no exact tested pairing or actual oyster origin asserted."
+            }
           },
           {
             "dishId": "bbq-shrimp",
@@ -63061,8 +63287,19 @@
           {
             "dishId": "frenchmen-fried-oysters",
             "name": "Frenchmen Fried Oysters",
-            "reason": "Freshness and carbonation or acidity contrast with the fried coating; honeydew and green goddess add fruit and herbal notes.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Balanced malt and mild hop bitterness contrast the fried coating; the dry finish can keep the honeydew and dressing in focus.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.abdraught.com/assets/pdf/BEER_BRAND_PROFILES_4-16-2024_003.pdf#page=5",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.craftbeer.com/wp-content/uploads/CB_Food_Course/BeerAndFoodCourse_LR.pdf#page=54",
+              "drinkFacts": "The 2024 producer trade sheet, Stella page 5, describes a medium body, gentle malt and floral-hop aroma, balanced malt/hops and a quick dry finish.",
+              "dishFacts": "The recorded Frenchmen Fried Oysters menu description lists compressed honeydew, white balsamic vinegar and green goddess.",
+              "scope": "Conditional editorial suggestion using the exact beverage reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; confirm the served product. Trade sheet describes a reference beer, not the venue keg. No venue strength change."
+            }
           },
           {
             "dishId": "bbq-shrimp",
@@ -65065,8 +65302,19 @@
           {
             "dishId": "frenchmen-fried-oysters",
             "name": "Frenchmen Fried Oysters",
-            "reason": "Freshness and carbonation or acidity contrast with the fried coating; honeydew and green goddess add fruit and herbal notes.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Light body and crisp bitterness can refresh after the fried coating; subtle citrus aroma and gentle malt sweetness sit beside the white balsamic and honeydew.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.abdraught.com/assets/pdf/BEER_BRAND_PROFILES_4-16-2024_003.pdf#page=4",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.craftbeer.com/wp-content/uploads/CB_Food_Course/BeerAndFoodCourse_LR.pdf#page=54",
+              "drinkFacts": "The 2024 producer trade sheet, Michelob Ultra page 4, describes subtle citrus and malt scent, modest fruity character with malt sweetness and bitter contrast, light body and a smooth crisp close.",
+              "dishFacts": "The recorded Frenchmen Fried Oysters menu description lists compressed honeydew, white balsamic vinegar and green goddess.",
+              "scope": "Conditional editorial suggestion using the exact beverage reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; confirm the served product. Trade sheet describes a reference beer, not the venue package. No venue strength change."
+            }
           }
         ]
       },
@@ -67527,8 +67775,19 @@
           {
             "dishId": "raw-oysters",
             "name": "Raw Oysters",
-            "reason": "Water keeps the oyster’s salinity central without sweetness or competing aromas.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Smooth still water with a balanced mineral character offers a lower-impact texture so the oyster’s own taste can stay central, without a competing fruit or herb flavor.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.acquapanna.com/us/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.mdpi.com/2813-513X/3/3/12",
+              "drinkFacts": "The producer describes plain still natural spring water with balanced mineral character; no served sample or mineral amount is verified.",
+              "dishFacts": "Menu lists a daily oyster selection with accompaniments; the exact accompaniments and oyster variety are not specified.",
+              "scope": "Conditional editorial suggestion using the exact beverage reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Confirm the served product and oyster preparation. The water–food framework proposes lower-impact waters for delicate dishes; this product-specific oyster pairing is not tested. No mineralization classification or dietary claim."
+            }
           },
           {
             "dishId": "filet",
@@ -67885,8 +68144,19 @@
           {
             "dishId": "raw-oysters",
             "name": "Raw Oysters",
-            "reason": "Water keeps the oyster’s salinity central without sweetness or competing aromas.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Gentle bubbles and mineral character offer a more stimulating textural contrast to raw oysters than still water; the slightly bitter finish may appeal to guests who prefer sparkling water.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.mdpi.com/2813-513X/3/3/12",
+              "drinkFacts": "The producer describes plain sparkling natural mineral water with added carbon dioxide, a gentle sparkle and a slight bitter close.",
+              "dishFacts": "Menu lists a daily oyster selection with accompaniments; the exact accompaniments and oyster variety are not specified.",
+              "scope": "Conditional editorial suggestion using the exact beverage reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Confirm the served product and oyster preparation. The proposed water–food framework describes carbon dioxide and tactile/acid sensations; the exact oyster pairing is not tested. No mineral content or dietary claim."
+            }
           },
           {
             "dishId": "filet",
@@ -69966,8 +70236,19 @@
           {
             "dishId": "frenchmen-fried-oysters",
             "name": "Frenchmen Fried Oysters",
-            "reason": "Freshness and carbonation or acidity contrast with the fried coating; honeydew and green goddess add fruit and herbal notes.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "An expected bittersweet orange and herbal character may sit alongside green goddess; the listed Champagne Brut and sparkling water suggest bubbles against the fried coating. The actual balance depends on the build.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-wine-with-your-favourite-takeaway-meals/",
+              "drinkFacts": "The venue menu lists Aperol, Champagne Brut and sparkling water in this cocktail. Citrus, bitterness and effervescence are ingredient-based expectations, not a tasted finished drink.",
+              "dishFacts": "The recorded Frenchmen Fried Oysters menu description lists compressed honeydew, white balsamic vinegar and green goddess.",
+              "scope": "Conditional editorial suggestion using the exact beverage reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; confirm the served product. Ingredient-based expectation only; the general sparkling-wine guidance is an analogy, not an endorsement of this cocktail or a verified recipe ratio."
+            }
           },
           {
             "dishId": "roasted-peach-salad",
