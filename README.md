@@ -2,7 +2,7 @@
 
 [Live](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · iPhone-first.
 
-Verified1610: [PR365](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/365),3344/zone; [QA](audits/release-1610.md).
+Verified1613: [PR366](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/366),3352/zone; [QA](audits/release-1613.md).
 
 ## Quick guide
 
@@ -38,7 +38,7 @@ Static; CI22/NY,24/UTC,4 shards/zone; local whole. [QA](tests/browser/layout.htm
 
 ## Records
 
-[Index](audits/docs-archive-index.json)
+[Index](audits/docs-archive-index.json) · [Checkpoint segments](audits/checkpoint-segments.json)
 
 [Handoff](NEXT_SESSION.md) · [Releases](RELEASE_NOTES.md) · [Audit](RESEARCH_AUDIT.md) · [Metrics](METRICS.md) · [Backlog](BACKLOG.md) · [Arch](architecture.md) · [Orig](README_HISTORY_2026-12-24.md) · [121](CHECKPOINT_HISTORY_001-121.md).
 H handoff;B backlog;M metrics;N notes;X manifest

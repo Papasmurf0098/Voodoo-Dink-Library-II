@@ -1,14 +1,37 @@
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 const indexPath='audits/docs-archive-index.json';
+const segmentIndex='audits/checkpoint-segments.json';
+const segmentScope='exact-main-tree-and-ci-pages-ui; public-byte-comparison-unavailable';
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const contains=(source,id)=>new RegExp('\\bCandidate '+id+'\\b').test(source);
 const linked=(source,path)=>source.includes(']('+path+')');
+// A checkpoint segment proves the exact Git handoff, not byte identity of
+// all deployed public files. Explicit scope, deterministic paths and hashes
+// keep these records separate from the older full documentation archives.
+function retainedCheckpoint(active,id,root){
+ if(!linked(active,segmentIndex))return false;
+ let rows;
+ try{const index=JSON.parse(readFileSync(new URL(segmentIndex,root)));if(index.version!==1||!Array.isArray(index.segments))return false;rows=index.segments;if(new Set(rows.map(row=>row.revision)).size!==rows.length)return false;}catch{return false;}
+ for(const row of rows){
+  if(!Number.isSafeInteger(row.revision)||row.revision<id)continue;
+  const file='CHECKPOINT_HANDOFF_through-'+row.revision+'.md',manifest='audits/checkpoint-handoff-through-'+row.revision+'.json';
+  if(row.manifest!==manifest||!/^[a-f0-9]{40}$/.test(row.sourceCommit)||!/^[a-f0-9]{40}$/.test(row.sourceTree))continue;
+  try{
+   const raw=readFileSync(new URL(manifest,root));if(hash(raw)!==row.manifestSha256)continue;
+   const m=JSON.parse(raw);if(m.revision!==row.revision||m.sourceCommit!==row.sourceCommit||m.sourceTree!==row.sourceTree||m.file!==file||m.verificationScope!==segmentScope)continue;
+   const bytes=readFileSync(new URL(file,root));if(bytes.length!==m.bytes||hash(bytes)!==m.sha256)continue;
+   if(contains(bytes.toString('utf8'),id))return true;
+  }catch{continue;}
+ }
+ return false;
+}
 // Active candidates are explicit. Historical candidates may live in a directly
 // linked, indexed byte-verified handoff. Never infer them from a revision range.
 export function retainedCandidate(active,id,root){
  if(!Number.isSafeInteger(id)||id<=0)return false;
  if(contains(active,id))return true;
+ if(retainedCheckpoint(active,id,root))return true;
  if(!linked(active,indexPath))return false;
  let rows;
  try{const index=JSON.parse(readFileSync(new URL(indexPath,root)));if(index.version!==1||!Array.isArray(index.archives))return false;rows=index.archives.slice().sort((a,b)=>b.revision-a.revision)}catch{return false}
