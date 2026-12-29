@@ -2,7 +2,7 @@
 
 [Index](README.md).
 
-| Priority | Work | Guard |
+| Rank | Work | Guard |
 |---|---|---|
 | 1 | Direct answers | Scope/source. |
 | 1 | Service UX | Exact scope. |
@@ -105,3 +105,4 @@
 [1554](BACKLOG_HISTORY_through-1554.md)
 
 [1568](BACKLOG_HISTORY_through-1568.md)
+[1583](BACKLOG_HISTORY_through-1583.md)

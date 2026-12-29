@@ -5,13 +5,13 @@
 
 | Metric | Result |
 |---|---|
-| Catalog | 359 distinct/360 stored; all265 spirits reviewed. |
+| Catalog | 359 distinct/360 stored; 265 spirits reviewed. |
 | Food | 67 listed / 70 stored; 838 editorial pairings;65/67 with reviewed NA suggestions. |
 | Training | 25 sheets,237 exact lines. |
-| Supplements | 301; exact archive. |
+| Supplements | 301; archived. |
 | Device | iPhone/VoiceOver/offline unverified. |
-| Live1578 | Chrome320×568/200%: exact and qualified copy; no sideways overflow. |
-| CI | PR354:986 files,3269/zone,738 exact paths. |
+| Live1583 | Chrome320×568/200%: flavor landing 522→152px; doc320. |
+| CI | PR355:991 files,3278/zone,738 exact paths. |
 
 [1018](METRICS_HISTORY_through-1018.md) [992](METRICS_HISTORY_through-992.md) [976](METRICS_HISTORY_through-976.md)
 [499](METRICS_HISTORY_through-499.md);[635](METRICS_HISTORY_through-635.md);[710](METRICS_HISTORY_through-710.md);[813](METRICS_HISTORY_through-813.md);[899](METRICS_HISTORY_through-899.md)
@@ -100,3 +100,4 @@
 [1554](METRICS_HISTORY_through-1554.md)
 
 [1568](METRICS_HISTORY_through-1568.md)
+[1583](METRICS_HISTORY_through-1583.md)

@@ -2,7 +2,7 @@
 
 [Open the library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · iPhone-first offline service and study.
 
-Verified1578: [PR354](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/354),3269 tests/zone,738 paths.
+Verified1583: [PR355](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/355),3278 tests/zone,738 paths.
 
 ## Quick guide
 
@@ -12,37 +12,31 @@ Verified1578: [PR354](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pu
 - **Study:** Study action beside references; Reveal, inspect, pause/resume, reload; no streaks.
 - **Training:** 25 originals; source versions stay separate. [Verified workflows](README_HISTORY_through-999.md).
 
-## Data, privacy and offline use
+## Privacy & offline
 
-No accounts/keys/telemetry/fees. Local saves; Restore merges IDs; preserve unreadable storage and `nightcap:v2:*`/backups.
+No accounts/keys/telemetry/fees. Local saves; Restore merges. Preserve unreadable `nightcap:v2:*`/backups.
 
-Offline repair, 25-PDF pack (14 MB); storage evictable. Close/reopen after updates. Physical iPhone unverified.
+Offline repair; 25 PDFs (14 MB); storage evictable. Reopen after updates. Physical iPhone unverified.
 
 ## Development
 
-Serve via HTTP, not `file://`:
-
-```sh
-python -m http.server 4173
-```
-
-Node22.22.2+,24.15.0+ or26+:
+HTTP only: `python -m http.server 4173`. Node22.22.2+,24.15.0+ or26+:
 
 ```sh
 npm ci --ignore-scripts
-node scripts/update-release-hashes.mjs # after asset/sw changes
+node scripts/update-release-hashes.mjs
 npm run check
 git diff --check
 cmp data/drinks.json drinks.json
 ```
 
-No build. CI Node22/NY,Node24/UTC; two shards/zone. Local full suite unsharded. [Responsive QA fixture](tests/browser/layout.html): simulated.
+No build. CI22/NY,24/UTC,2 shards/zone; local unsharded. [Responsive QA fixture](tests/browser/layout.html): simulated.
 
-Data: `data/`; PDFs: `assets/build-sheets/`.
+`data/`; PDFs `assets/build-sheets/`.
 
-**Never regenerate the reviewed catalog from legacy DOCX.** Preserve provenance, stable IDs/links and identical catalog copies. No invented flavor or producer-as-venue verification.
+**Never regenerate from legacy DOCX.** Preserve reviewed data, provenance, IDs/links, identical catalogs. No invented flavor or venue claims.
 
-## Development records
+## Records
 
 [Verified archive index](audits/docs-archive-index.json)
 
@@ -52,7 +46,7 @@ Archive: H handoff,B backlog,M metrics,N notes,X manifest
 - [929](README_HISTORY_through-929.md)[H](NEXT_SESSION_HISTORY_through-929.md)[B](BACKLOG_HISTORY_through-929.md)[M](METRICS_HISTORY_through-929.md)[N](RELEASE_NOTES_HISTORY_through-929.md) [939](README_HISTORY_through-939.md)[H](NEXT_SESSION_HISTORY_through-939.md)[B](BACKLOG_HISTORY_through-939.md)[M](METRICS_HISTORY_through-939.md)[N](RELEASE_NOTES_HISTORY_through-939.md) [947](README_HISTORY_through-947.md)[H](NEXT_SESSION_HISTORY_through-947.md)[B](BACKLOG_HISTORY_through-947.md)[M](METRICS_HISTORY_through-947.md)[N](RELEASE_NOTES_HISTORY_through-947.md) [954](README_HISTORY_through-954.md)[H](NEXT_SESSION_HISTORY_through-954.md)[B](BACKLOG_HISTORY_through-954.md)[M](METRICS_HISTORY_through-954.md)[N](RELEASE_NOTES_HISTORY_through-954.md) [959](README_HISTORY_through-959.md)[H](NEXT_SESSION_HISTORY_through-959.md)[B](BACKLOG_HISTORY_through-959.md)[M](METRICS_HISTORY_through-959.md)[N](RELEASE_NOTES_HISTORY_through-959.md) [965](README_HISTORY_through-965.md)[H](NEXT_SESSION_HISTORY_through-965.md)[B](BACKLOG_HISTORY_through-965.md)[M](METRICS_HISTORY_through-965.md)[N](RELEASE_NOTES_HISTORY_through-965.md)
 - [971](README_HISTORY_through-971.md)[H](NEXT_SESSION_HISTORY_through-971.md)[B](BACKLOG_HISTORY_through-971.md)[M](METRICS_HISTORY_through-971.md)[N](RELEASE_NOTES_HISTORY_through-971.md) [976](README_HISTORY_through-976.md)[H](NEXT_SESSION_HISTORY_through-976.md)[B](BACKLOG_HISTORY_through-976.md)[M](METRICS_HISTORY_through-976.md)[N](RELEASE_NOTES_HISTORY_through-976.md) [981](README_HISTORY_through-981.md)[H](NEXT_SESSION_HISTORY_through-981.md)[B](BACKLOG_HISTORY_through-981.md)[M](METRICS_HISTORY_through-981.md)[N](RELEASE_NOTES_HISTORY_through-981.md) [987](README_HISTORY_through-987.md)[H](NEXT_SESSION_HISTORY_through-987.md)[B](BACKLOG_HISTORY_through-987.md)[M](METRICS_HISTORY_through-987.md)[N](RELEASE_NOTES_HISTORY_through-987.md)
 992: [G](README_HISTORY_through-992.md);[H](NEXT_SESSION_HISTORY_through-992.md);[B](BACKLOG_HISTORY_through-992.md);[M](METRICS_HISTORY_through-992.md);[N](RELEASE_NOTES_HISTORY_through-992.md)
-After verified CI/Pages: `python scripts/archive-verified-docs.py SOURCE_REV TARGET_REV MAIN_COMMIT MAIN_TREE`; link/test before publication.
+Verified CI/Pages: `python scripts/archive-verified-docs.py REV NEXT COMMIT TREE`; link/test.
 - 999: Guide [H](NEXT_SESSION_HISTORY_through-999.md)[B](BACKLOG_HISTORY_through-999.md)[M](METRICS_HISTORY_through-999.md)[N](RELEASE_NOTES_HISTORY_through-999.md).
 - [1006](README_HISTORY_through-1006.md)[H](NEXT_SESSION_HISTORY_through-1006.md)[B](BACKLOG_HISTORY_through-1006.md)[M](METRICS_HISTORY_through-1006.md)[N](RELEASE_NOTES_HISTORY_through-1006.md) [1012](README_HISTORY_through-1012.md)[H](NEXT_SESSION_HISTORY_through-1012.md)[B](BACKLOG_HISTORY_through-1012.md)[M](METRICS_HISTORY_through-1012.md)[N](RELEASE_NOTES_HISTORY_through-1012.md) [1018](README_HISTORY_through-1018.md)[H](NEXT_SESSION_HISTORY_through-1018.md)[B](BACKLOG_HISTORY_through-1018.md)[M](METRICS_HISTORY_through-1018.md)[N](RELEASE_NOTES_HISTORY_through-1018.md) [1024](README_HISTORY_through-1024.md)[H](NEXT_SESSION_HISTORY_through-1024.md)[B](BACKLOG_HISTORY_through-1024.md)[M](METRICS_HISTORY_through-1024.md)[N](RELEASE_NOTES_HISTORY_through-1024.md) [1030](README_HISTORY_through-1030.md)[H](NEXT_SESSION_HISTORY_through-1030.md)[B](BACKLOG_HISTORY_through-1030.md)[M](METRICS_HISTORY_through-1030.md)[N](RELEASE_NOTES_HISTORY_through-1030.md) [1035](README_HISTORY_through-1035.md)[H](NEXT_SESSION_HISTORY_through-1035.md)[B](BACKLOG_HISTORY_through-1035.md)[M](METRICS_HISTORY_through-1035.md)[N](RELEASE_NOTES_HISTORY_through-1035.md)
 - [1041](README_HISTORY_through-1041.md)[H](NEXT_SESSION_HISTORY_through-1041.md)[B](BACKLOG_HISTORY_through-1041.md)[M](METRICS_HISTORY_through-1041.md)[N](RELEASE_NOTES_HISTORY_through-1041.md)
@@ -80,3 +74,4 @@ After verified CI/Pages: `python scripts/archive-verified-docs.py SOURCE_REV TAR
 - [1494](README_HISTORY_through-1494.md)[H](NEXT_SESSION_HISTORY_through-1494.md)[B](BACKLOG_HISTORY_through-1494.md)[M](METRICS_HISTORY_through-1494.md)[N](RELEASE_NOTES_HISTORY_through-1494.md)[X](audits/docs-archive-through-1494.json) [1501](README_HISTORY_through-1501.md)[H](NEXT_SESSION_HISTORY_through-1501.md)[B](BACKLOG_HISTORY_through-1501.md)[M](METRICS_HISTORY_through-1501.md)[N](RELEASE_NOTES_HISTORY_through-1501.md)[X](audits/docs-archive-through-1501.json) [1507](README_HISTORY_through-1507.md)[H](NEXT_SESSION_HISTORY_through-1507.md)[B](BACKLOG_HISTORY_through-1507.md)[M](METRICS_HISTORY_through-1507.md)[N](RELEASE_NOTES_HISTORY_through-1507.md)[X](audits/docs-archive-through-1507.json) [1513](README_HISTORY_through-1513.md)[H](NEXT_SESSION_HISTORY_through-1513.md)[B](BACKLOG_HISTORY_through-1513.md)[M](METRICS_HISTORY_through-1513.md)[N](RELEASE_NOTES_HISTORY_through-1513.md)[X](audits/docs-archive-through-1513.json) [1519](README_HISTORY_through-1519.md)[H](NEXT_SESSION_HISTORY_through-1519.md)[B](BACKLOG_HISTORY_through-1519.md)[M](METRICS_HISTORY_through-1519.md)[N](RELEASE_NOTES_HISTORY_through-1519.md)[X](audits/docs-archive-through-1519.json) [1529](README_HISTORY_through-1529.md)[H](NEXT_SESSION_HISTORY_through-1529.md)[B](BACKLOG_HISTORY_through-1529.md)[M](METRICS_HISTORY_through-1529.md)[N](RELEASE_NOTES_HISTORY_through-1529.md)[X](audits/docs-archive-through-1529.json)
 - [1541](README_HISTORY_through-1541.md)[H](NEXT_SESSION_HISTORY_through-1541.md)[B](BACKLOG_HISTORY_through-1541.md)[M](METRICS_HISTORY_through-1541.md)[N](RELEASE_NOTES_HISTORY_through-1541.md)[X](audits/docs-archive-through-1541.json) [1554](README_HISTORY_through-1554.md)[H](NEXT_SESSION_HISTORY_through-1554.md)[B](BACKLOG_HISTORY_through-1554.md)[M](METRICS_HISTORY_through-1554.md)[N](RELEASE_NOTES_HISTORY_through-1554.md)[X](audits/docs-archive-through-1554.json)
 - [1568](README_HISTORY_through-1568.md)[H](NEXT_SESSION_HISTORY_through-1568.md)[B](BACKLOG_HISTORY_through-1568.md)[M](METRICS_HISTORY_through-1568.md)[N](RELEASE_NOTES_HISTORY_through-1568.md)[X](audits/docs-archive-through-1568.json)
+- [1583](README_HISTORY_through-1583.md)[H](NEXT_SESSION_HISTORY_through-1583.md)[B](BACKLOG_HISTORY_through-1583.md)[M](METRICS_HISTORY_through-1583.md)[N](RELEASE_NOTES_HISTORY_through-1583.md)[X](audits/docs-archive-through-1583.json)

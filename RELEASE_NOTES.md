@@ -2,7 +2,7 @@
 
 [Live](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · [Archive index](README.md)
 
-- 1578 PR354:3269/zone,738 paths. Service/ingredient copy.
+- 1583 PR355:3278/zone,738 paths. Direct flavor; fewer catalog passes. [1583](RELEASE_NOTES_HISTORY_through-1583.md)
 - [1568](RELEASE_NOTES_HISTORY_through-1568.md):3248/zone,732 paths.
 - [1541](RELEASE_NOTES_HISTORY_through-1541.md)
 - [1529](RELEASE_NOTES_HISTORY_through-1529.md)

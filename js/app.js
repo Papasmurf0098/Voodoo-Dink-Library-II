@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1587;
+const APP_REVISION = 1588;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -9844,7 +9844,7 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen,confirmatio
   const directTwo=exactComparisonPairMatches(tastingQuestion,left.id,right.id)?comparisonTwoTastingStages(tastingQuestion.unit):null;
   const prepareStudy=!studyRound&&!searchTimer&&!searchComposing?comparisonStudyProspect(left,right,state,comparisonDishId(choice),locallyChosenComparisonDish(choice)):null;
   const studyMarkup=comparisonStudyButtonMarkup(prepareStudy);
-  output.innerHTML = `<div class="compare-output-heading"><h3 id="compareHeading" tabindex="-1">Drink comparison</h3><div class="compare-output-actions"><button type="button" class="text-button" data-action="share-comparison">Share comparison</button>${!studyRound?'<button type="button" class="text-button" data-action="copy-comparison-reference" aria-controls="comparisonReferenceCopyFallback" aria-expanded="false">Copy service references</button>':''}<button class="text-button" data-action="compare-clear">Clear comparison</button></div></div>${!studyRound?'<div class="service-brief-copy" id="comparisonReferenceCopyFallback" hidden><label for="comparisonReferenceCopyText">Comparison references · select to copy</label><textarea id="comparisonReferenceCopyText" rows="6" readonly></textarea><button type="button" class="text-button" data-action="close-comparison-reference-copy">Hide text</button></div>':''}
+  output.innerHTML = `<div class="compare-output-heading"><h3 id="compareHeading" tabindex="-1">Drink comparison</h3><div class="compare-output-actions"><button type="button" class="text-button" data-action="share-comparison" aria-label="Share comparison link">Share link</button>${!studyRound?'<button type="button" class="text-button" data-action="copy-comparison-reference" aria-label="Copy service notes for both drinks" aria-controls="comparisonReferenceCopyFallback" aria-expanded="false">Copy notes</button>':''}<button class="text-button" data-action="compare-clear">Clear comparison</button></div></div>${!studyRound?'<div class="service-brief-copy" id="comparisonReferenceCopyFallback" hidden><label for="comparisonReferenceCopyText">Comparison references · select to copy</label><textarea id="comparisonReferenceCopyText" rows="6" readonly></textarea><button type="button" class="text-button" data-action="close-comparison-reference-copy">Hide text</button></div>':''}
     <div id="compareStudyPrepareSlot"${studyMarkup?'':' hidden'}>${studyMarkup}</div>
     <section id="comparePriceTastingContext" aria-labelledby="comparePriceTastingTitle" hidden></section>
     ${buildComparisonGapMarkup([left,right])}
