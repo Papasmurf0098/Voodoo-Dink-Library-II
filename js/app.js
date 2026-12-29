@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1906;
+const APP_REVISION = 1907;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -10519,7 +10519,7 @@ function comparisonStrengthMarkup(entries,strength){
     if(strengthScope(entry.strength)!=='reference'){
       const ref=scoped[index];if(!ref)return `<div>${value}</div>`;
       const other=getAlternateNonVintageStrengthReference(entry),sourceLabel=ref.vintage?'Documented '+(ref.authority||'producer')+' vintage':ref.kind==='producer'?'Producer specification':'Non-vintage review listing';
-      const sourceLink=(item,label)=>`<a class="training-source-link" href="${escapeAttribute(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer" title="${escapeAttribute(item.title)}" aria-label="${escapeAttribute(label+' · '+entry.name+' · '+item.title+' · source checked '+item.checkedAt+' (opens in new tab)')}">${escapeHtml(label)} ↗</a>`;
+      const sourceLink=(item,label)=>`<a class="training-source-link" href="${escapeAttribute(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer" title="${escapeAttribute(item.title)}" aria-label="${escapeAttribute(label+' · '+entry.name+' · '+item.title+' · source checked '+item.accessed+' (opens in new tab)')}">${escapeHtml(label)} ↗</a>`;
       return `<div data-wine-scoped-strength>${value}<p class="compare-strength-status">${escapeHtml(ref.scopeLabel+' · '+ref.abv+'% ABV')}. ${escapeHtml(sourceLabel)} only; not the current venue bottle.</p>${sourceLink(ref,ref.vintage?'Vintage source':ref.kind==='producer'?'Producer source':'Review source')}${other?`<p class="compare-strength-status">${escapeHtml(other.scopeLabel+' · '+other.abv+'% ABV')}. Other listing; check bottle.</p>${sourceLink(other,'Other listing')}`:''}</div>`;
     }
     const {status,label,source}=productStrengthEvidenceInfo(entry);
@@ -15273,7 +15273,7 @@ function formatLabelChecklist(members,mode='saved',filterScope=''){
     const recordedSource=alternate?referenceStrengthEvidence(e).matching.find(source=>source.url!==alternate.url):conditionalStrengthSources(e)[0];
     const sourceNote=recordedSource?'\nRecorded reference source: '+[clean(recordedSource.title),conditionalNumericScopeLabel(recordedSource,e),recordedSource.accessed?'checked '+recordedSource.accessed:'',recordedSource.url].filter(Boolean).join(' · '):'';
     const vintageNote=vintage?'\nDocumented '+(vintage.authority||'producer')+' vintage: '+clean(vintage.scopeLabel)+' · '+vintage.abv+'% ABV, not the current venue bottle. Check exact vintage and label.\nVintage source: '+safeUrl(vintage.url)+' · checked '+vintage.accessed+' · '+clean(vintage.title):'';
-    const nonVintageNote=nonVintage?'\nDocumented '+(nonVintage.kind==='producer'?'producer cuvée specification':'non-vintage review listing')+': '+clean(nonVintage.scopeLabel)+' · '+nonVintage.abv+'% ABV, not the current venue bottle. Check exact cuvée and label.\nNon-vintage source: '+safeUrl(nonVintage.url)+' · checked '+nonVintage.accessed+' · '+clean(nonVintage.title)+(alternateNV?'\nOther non-vintage source: '+clean(alternateNV.scopeLabel)+' · '+alternateNV.abv+'% ABV, not the current venue bottle. '+safeUrl(alternateNV.url)+' · checked '+alternateNV.accessed:''):'';
+    const nonVintageNote=nonVintage?'\nDocumented '+(nonVintage.kind==='producer'?'producer cuvée specification':'non-vintage review listing')+': '+clean(nonVintage.scopeLabel)+' · '+nonVintage.abv+'% ABV, not the current venue bottle. Check exact cuvée and label.\nNon-vintage source: '+safeUrl(nonVintage.url)+' · checked '+nonVintage.accessed+' · '+clean(nonVintage.title)+(alternateNV?'\nOther non-vintage source: '+clean(alternateNV.scopeLabel)+' · '+alternateNV.abv+'% ABV, not the current venue bottle. '+safeUrl(alternateNV.url)+' · checked '+alternateNV.accessed+' · '+clean(alternateNV.title):''):'';
     const conflictNotes=[...labelConflictSourceLines(e,conflict),...labelIdentityContextLines(e)];
     return (i+1)+'. '+clean(e.name)+'\nCheck: '+reason+reference+alternateNote+sourceNote+vintageNote+nonVintageNote+(conflictNotes.length?'\n'+conflictNotes.join('\n'):'')+'\nProfile reference: '+profileUrl(location.href,e.id)+'\nObserved label / vintage / batch: \nObserved ABV / proof: \nPackage / date: ';
   })].join('\n\n');
