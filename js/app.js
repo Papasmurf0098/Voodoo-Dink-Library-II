@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1570;
+const APP_REVISION = 1571;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -7670,6 +7670,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
       <nav class="profile-chapters" aria-label="Inside this profile">
         <button data-profile-section="profileOverview">Overview</button>
         <button data-profile-section="profileService">Service brief</button>
+        <button data-profile-section="profileFacts">Producer, origin & style</button>
         ${!studyRound&&getPublishedRegularDrinkPriceRates(entry).length?'<button data-profile-section="'+(entry.family==='Cocktail'?'profileMenuSections':'profileRegularMenuPrice')+'">'+(state.menuSection?'All recorded menu prices':'Recorded menu prices')+'</button>':''}
         ${entry.ingredients?.length ? '<button data-profile-section="profileIngredients">Recorded ingredients</button>' : ''}
         ${getSupplementalIngredientNotes(entry).length ? '<button data-profile-section="profileIngredientNotes">Ingredient product notes</button>' : getIngredientTermNotes(entry).length ? '<button data-profile-section="profileIngredientNotes">Ingredient terms</button>' : getConsolidatedProductNote(entry)?'<button data-profile-section="profileIngredientNotes">Producer product reference</button>':''}
@@ -7688,6 +7689,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
         <div class="profile-hero__copy">
           <p>${escapeHtml(entry.family)} <span>·</span> ${escapeHtml(entry.category)}</p>
           <h1 id="profileTitle">${escapeHtml(entry.name)}</h1>
+          <button type="button" class="text-button profile-service-jump" data-profile-section="profileService" aria-controls="profileService">Flavor &amp; service ↓</button>
           ${buildSheetMarkup(entry)}
           <div class="profile-badges">${profileBadges(entry).map((badge) => `<span>${escapeHtml(badge)}</span>`).join('')}</div>
         </div>
@@ -7698,13 +7700,6 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
 
       ${profileIngredientPhraseAnswerMarkup(entry)}
       ${profilePriceLookupMarkup(entry)||profileRegularPriceShortcutMarkup(entry)}
-      <section class="profile-facts">
-        ${factMarkup('Producer', entry.producer,'profileProducerFact')}
-        ${factMarkup('Origin', entry.origin?.display,'profileOriginFact')}
-        ${factMarkup(entry.varietal ? 'Varietal' : 'Style', entry.varietal || entry.subtype)}
-        ${factMarkup('Proof', entry.strength?.proofDisplay || numberValue(entry.strength?.proof))}
-      </section>
-
       ${quickReadMarkup(entry)}
       ${profileLabelTermsMarkup(labelTerms)}
       ${trainingBuildMarkup(entry)}
@@ -10917,6 +10912,12 @@ function quickReadMarkup(entry) {
         ${profileMenuAvailabilityMarkup(entry,seasonal)}${recipeVersionMarkup(entry)}${recordedStrengthConflict(entry)?'<small>Check the served package or keg before stating ABV.</small>':''}${labelCheckMarkup(entry)}${hasMaterialServiceEvidence(entry)?'<button type="button" class="text-button service-evidence-jump" data-action="service-evidence-jump" aria-controls="profileSources" aria-expanded="false">See verification details ↓</button>':''}</div>
         ${serviceStrengthMarkup(entry)}
       </div>
+      <section class="profile-facts" id="profileFacts" tabindex="-1" aria-label="Recorded producer, origin, style and proof">
+        ${factMarkup('Producer', entry.producer,'profileProducerFact')}
+        ${factMarkup('Origin', entry.origin?.display,'profileOriginFact')}
+        ${factMarkup(entry.varietal ? 'Varietal' : 'Style', entry.varietal || entry.subtype)}
+        ${factMarkup('Proof', entry.strength?.proofDisplay || numberValue(entry.strength?.proof))}
+      </section>
       ${beverageMenuSectionMarkup(entry)}
       ${otherMenuPriceMarkup(entry)}
       ${beverageMenuPriceNeedsRecheck(entry)?'<p class="service-scope profile-price-recheck">Price needs recheck; confirm the current menu amount and eligibility.</p>':''}
