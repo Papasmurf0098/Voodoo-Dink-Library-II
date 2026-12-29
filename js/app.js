@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1885;
+const APP_REVISION = 1886;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -15212,7 +15212,7 @@ function formatLabelChecklist(members,mode='saved',filterScope=''){
     const reason=conflict?'Menu reference '+conflict.menuAbv+'% ABV; product reference '+conflict.referenceAbv+'% ABV. Verify served package or keg.':
       needsLabelCheck(e)?clean(e.research?.ambiguityStatus)||clean(e.strength?.note)||'Confirm exact expression, release or vintage and label strength.':
       'Manually saved for checking; verify current label or listing if needed.';
-    const strength=e.strength,alternate=getAlternateStrengthReference(e);
+    const strength=e.strength,alternate=getAlternateStrengthReference(e),vintage=getVintageStrengthReference(e);
     // Only the existing numeric product reference qualifies. Never turn a
     // menu designation, unresolved identity or ingredient into a measured pour.
     const reference=!conflict&&strengthScope(strength)==='reference'
@@ -15220,8 +15220,9 @@ function formatLabelChecklist(members,mode='saved',filterScope=''){
     const alternateNote=alternate?'\n'+(alternate.kind==='sample'?'Reviewed sample':alternate.kind==='label'?'Producer label':alternate.kind==='version'?'Alternate offered version':'Alternate market listing')+': '+alternateStrengthNumbers(alternate,'; ')+'. '+[clean(alternate.scopeLabel),!Number.isFinite(alternate.proof)?'alternate proof not stated':'','Verify the served label.'].filter(Boolean).join(' · ')+'\nAlternate source: '+alternate.url+(alternate.accessed?' · checked '+alternate.accessed:'')+(alternate.title?' · '+clean(alternate.title):''):'';
     const recordedSource=alternate?referenceStrengthEvidence(e).matching.find(source=>source.url!==alternate.url):conditionalStrengthSources(e)[0];
     const sourceNote=recordedSource?'\nRecorded reference source: '+[clean(recordedSource.title),conditionalNumericScopeLabel(recordedSource,e),recordedSource.accessed?'checked '+recordedSource.accessed:'',recordedSource.url].filter(Boolean).join(' · '):'';
+    const vintageNote=vintage?'\nDocumented producer vintage: '+clean(vintage.scopeLabel)+' · '+vintage.abv+'% ABV, not the current venue bottle. Check exact vintage and label.\nVintage source: '+safeUrl(vintage.url)+' · checked '+vintage.accessed+' · '+clean(vintage.title):'';
     const conflictNotes=[...labelConflictSourceLines(e,conflict),...labelIdentityContextLines(e)];
-    return (i+1)+'. '+clean(e.name)+'\nCheck: '+reason+reference+alternateNote+sourceNote+(conflictNotes.length?'\n'+conflictNotes.join('\n'):'')+'\nProfile reference: '+profileUrl(location.href,e.id)+'\nObserved label / vintage / batch: \nObserved ABV / proof: \nPackage / date: ';
+    return (i+1)+'. '+clean(e.name)+'\nCheck: '+reason+reference+alternateNote+sourceNote+vintageNote+(conflictNotes.length?'\n'+conflictNotes.join('\n'):'')+'\nProfile reference: '+profileUrl(location.href,e.id)+'\nObserved label / vintage / batch: \nObserved ABV / proof: \nPackage / date: ';
   })].join('\n\n');
 }
 function prepareLabelChecklist(actionTarget,action){
