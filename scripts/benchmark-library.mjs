@@ -13,6 +13,7 @@ let source=(ref ? execFileSync('git',['show',ref+':js/app.js'],{cwd:fileURLToPat
   .replace(/function getFiltered\(([^)]*)\) \{/, 'function getFiltered($1) { globalThis.bench.filterCalls++; const _t=globalThis.bench.now(); try {')
   .replace(/(return sortCatalog\(filtered, state\.sort, (?:state\.query|activeRegularDrinkPriceQuery\(\)(?:\|\|activeRecordedIngredientPhraseQuery\(\))?(?:\|\|activeMenuAvailabilityQuery\(\))?\?'':state\.query)(?:, \{trainingOnly:state\.trainingOnly(?:,tastingOnly:state\.tastingOnly(?:,tastingStage:state\.tastingStage)?)?\})?\);)\n}/, '$1\n} finally { globalThis.bench.filterMs += globalThis.bench.now()-_t; }}')
   .replace('const button=document.querySelector(`[data-action="${action}"]`);','globalThis.bench.labelLookups++; const button=document.querySelector(`[data-action="${action}"]`);')
+  .replace('function restoreStudyCheckpoint(mode,value,pool,key){','function restoreStudyCheckpoint(mode,value,pool,key){ if(mode===\'recorded-ingredients\'&&value)globalThis.bench.ingredientPauseValidations++;')
   .replace('function studyEvidence(entry) {','function studyEvidence(entry) { globalThis.bench.studyCalls++;')
   .replace('const { current, unmatched } = partitionSources(entry.research);','globalThis.bench.studyPartitions++; const { current, unmatched } = partitionSources(entry.research);');
 if(!source.includes('globalThis.bench.labelLookups++')||!source.includes('globalThis.bench.filterCalls++')||!source.includes('globalThis.bench.filterMs += globalThis.bench.now()-_t'))throw new Error('Benchmark could not instrument both filter boundaries; update the exact getFiltered matcher.');
@@ -38,7 +39,7 @@ win.scrollTo=()=>{};
 for(const name of ['window','document','location','history','localStorage','navigator'])Object.defineProperty(globalThis,name,{value:name==='window'?win:win[name],configurable:true});
 globalThis.requestAnimationFrame=win.requestAnimationFrame.bind(win);
 globalThis.fetch=async path=>new Response(readFileSync(new URL(path,root),'utf8'));
-globalThis.bench={filterCalls:0,filterMs:0,studyCalls:0,studyPartitions:0,labelLookups:0,exactScopeParses:0,now:()=>performance.now()};
+globalThis.bench={filterCalls:0,filterMs:0,studyCalls:0,studyPartitions:0,labelLookups:0,exactScopeParses:0,ingredientPauseValidations:0,now:()=>performance.now()};
 await import(url);
 for(let i=0;i<100&&!win.document.querySelector('#catalogDeck');i++)await new Promise(r=>setTimeout(r,20));
 const $=q=>win.document.querySelector(q);
