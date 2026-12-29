@@ -96,3 +96,6 @@ Collection, local comparison and two-dish stage recovery now distinguish keeping
 
 ### 1548 — distinguish comparison candidate ordering from lowest/highest pricing
 Local and inherited Library price-overview candidate searches now explain that candidate names are alphabetical, not a price rank; Library groups lowest/highest recorded amounts within comparable printed placements, no budget set. Numeric-budget lookup remains unchanged. Red2; broad regressions initially one fixture ID mismatch (canonical `voodoo-ranger`, not display-name slug), corrected; final2/zone pass. Actual candidate order unchanged and no source content changed.
+
+### 1549 — clarify eligible amounts in the full comparison price evidence
+The existing price evidence section now explains eligible recorded amounts for lowest/highest comparison within comparable placements, not an overall rank, no budget set. Exact candidate price rows say Eligible recorded amounts instead of ambiguous Matches; ordinary numeric price matching unchanged. Both citrus candidates retain exact $7 Drafts source and $0.00 equal-placement difference. Red1 (numeric control already passed); broader test initially expected multi-placement markup for a single exact shared amount; corrected to assert the actual single-placement difference and no-budget scope. Final2/zone pass, 44 hashes. No price or source data changed.

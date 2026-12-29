@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1548;
+const APP_REVISION = 1549;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -9181,11 +9181,11 @@ function comparisonMenuPriceMarkup(entries){
   const manualDifference=manualRate?'<p id="compareManualPriceDifference" class="comparison-hint">'+escapeHtml(['same published placement',manualPlacement,manual.rows[0].comparable.unit||'unit not separately stated','checked '+manualRate.checkedAt,manual.difference,state.menuSection?'Current menu section only':''].filter(Boolean).join(' · '))+'</p>':'';
   const budget=activeRegularDrinkPriceQuery();
   if(!all.length&&!comparison&&!budget)return '';
-  const budgetScope=budget?'Library price search: '+state.query+'. Matching recorded regular prices only; other rates are separate.'+(budget.valid===false?' Invalid price range.':''):'';
+  const budgetScope=budget?'Library price search: '+state.query+(budget.kind==='overview'?' · Eligible recorded regular amounts for '+(budget.extreme==='highest'?'highest':'lowest')+' comparison within comparable placements, not an overall rank; no budget set. Other rates are separate.':'. Matching recorded regular prices only; other rates are separate.')+(budget.valid===false?' Invalid price range.':''):'';
   const budgetMatch=entry=>{
     if(!budget)return '';
     const matches=matchingRegularDrinkPriceRates(entry,budget,state.menuSection);
-    const text=matches.length?'Matches: '+matches.map(row=>row.rate+' · '+(row.section==='brunch'?'Brunch · ':'')+row.heading).join(' · '):'No matching recorded regular price in this selection.';
+    const text=matches.length?(budget.kind==='overview'?'Eligible recorded amounts: ':'Matches: ')+matches.map(row=>row.rate+' · '+(row.section==='brunch'?'Brunch · ':'')+row.heading).join(' · '):'No matching recorded regular price in this selection.';
     return '<p class="comparison-hint" data-compare-price-match="'+escapeAttribute(entry.id)+'">'+escapeHtml(text)+'</p>';
   };
   const scope= comparison?[comparison.rank,comparison.scope,comparison.difference,state.menuSection?'Current menu section only':'Regular price scope only','Separate displayed placements and promotions are not part of this ranking.'].filter(Boolean).join(' · '):'';
