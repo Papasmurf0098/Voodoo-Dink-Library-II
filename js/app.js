@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1901;
+const APP_REVISION = 1902;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -8043,12 +8043,14 @@ function cardMarkup(entry, index) {
   // existing research reason only if the card preview does not already say it.
   const identityReason=isLabelCheckScope(state.strengthScope)&&needsIdentityLabelCheck(entry)&&entry.research?.ambiguityStatus?.trim()||'';
   const showIdentityReason=Boolean(identityReason&&!normalizeText(entry._preview||'').includes(normalizeText(identityReason)));
-  const labelCue=isLabelCheckScope(state.strengthScope)&&(showIdentityReason||strengthScope(entry.strength)==='reference'&&!recordedStrengthConflict(entry)&&needsLabelCheck(entry));
-  // The alternate reference is a concrete strength discrepancy, not an
-  // unresolved expression. In this explicit lens show one qualified reason
-  // beside the title rather than repeat the same evidence in the footer.
-  const alternateLabelCue=labelCue&&getAlternateStrengthReference(entry);
-  const labelCueText=showIdentityReason?identityReason:alternateLabelCue?numericQuestionQualification(entry,activeExactStrengthQuery()?.unit==='proof'):'Check exact expression or release';
+  const wineRef=isLabelCheckScope(state.strengthScope)&&entry.family==='Wine'&&!entry.duplicateOf&&needsLabelCheck(entry)?getVintageStrengthReference(entry)||getNonVintageStrengthReference(entry)||false:null;
+  const wineCue=wineRef===null?'':wineRef===false?'No exact scoped ABV reference · check bottle':getAlternateNonVintageStrengthReference(entry)?'Published ABV references differ · check bottle':wineRef.kind==='producer'?'Producer ABV reference available · check bottle':'Dated ABV reference available · check bottle';
+  const standardCue=isLabelCheckScope(state.strengthScope)&&(showIdentityReason||strengthScope(entry.strength)==='reference'&&!recordedStrengthConflict(entry)&&needsLabelCheck(entry));
+  const labelCue=standardCue||Boolean(wineCue);
+  // Preserve the specific identity reason. The wine cue indicates availability,
+  // not the number or confirmation, only in the explicit label-check lens.
+  const alternateLabelCue=standardCue&&getAlternateStrengthReference(entry);
+  const labelCueText=[standardCue?(showIdentityReason?identityReason:alternateLabelCue?numericQuestionQualification(entry,activeExactStrengthQuery()?.unit==='proof'):'Check exact expression or release'):'',wineCue].filter(Boolean).join(' · ');
   const labelCueId='cardLabelCheck-'+entry.id;
   // In the explicit conflict lens show both recorded figures in the normal
   // strength footer; never substitute menu wording for the reference ABV.
