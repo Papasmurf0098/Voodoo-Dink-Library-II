@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1717;
+const APP_REVISION = 1718;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -3889,10 +3889,13 @@ function placeNamedStudyAction(pools){
     for(const [old,marker] of namedStudyActionHomes){
       if(old===button||old.dataset.action!==action)continue;
       namedStudyActionHomes.delete(old);
-      if(button&&marker.isConnected&&!namedStudyActionHomes.has(button))namedStudyActionHomes.set(button,marker);
-      else marker.remove();
+      // A late render from a disposed document must not adopt controls
+      // into its old DOM. Only transfer an attached home in this document.
+      if(button&&marker.isConnected&&marker.ownerDocument===document&&!namedStudyActionHomes.has(button))namedStudyActionHomes.set(button,marker);
+      else if(marker.ownerDocument===document)marker.remove();
     }
-    if(!button||namedStudyActionHomes.get(button)?.isConnected)continue;
+    const home=namedStudyActionHomes.get(button);
+    if(!button||home?.isConnected&&home.ownerDocument===document)continue;
     const marker=document.createComment('named-study-home');
     button.before(marker);namedStudyActionHomes.set(button,marker);
   }
@@ -3907,7 +3910,7 @@ function placeNamedStudyAction(pools){
   for(const [button,marker] of namedStudyActionHomes){
     if(button!==eligible){
       if(button.hasAttribute('data-named-study-adjacent')){button.removeAttribute('data-named-study-adjacent');button.removeAttribute('aria-label');}
-      if(marker.isConnected&&marker.nextSibling!==button)marker.after(button);
+      if(marker.isConnected&&marker.ownerDocument===document&&button.ownerDocument===document&&marker.nextSibling!==button)marker.after(button);
     }
   }
   if(eligible){

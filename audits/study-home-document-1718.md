@@ -1,0 +1,7 @@
+# Named study home document guard · 1718
+
+PR382 original exact candidate 1715 failed Node24 UTC shard 3 in existing `app-exact-question-filter-recovery-978.test.mjs` (third test: ordinary typing followed by explicit excluded question submission). Never merge the failed head.
+
+Reproduced the same failure repeatedly from the exact 1715 repository archive and again from candidate 1717: pending-input handler raised a TypeError setting hidden on missing price study button. A temporary diagnostic on the archived source recorded five FOREIGN HOME transfers (study, build field, pairing, price, strength source) with the marker owned by the former document and the new button owned by the current document. A pending render from an earlier disposed test-document instance adopted controls into a foreign DOM, preventing ordinary typing from settling. The old 1713 replacement guard tested connectivity but not marker ownership.
+
+Only transfer/restore markers attached to the current document; drop foreign map entries without manipulating foreign nodes. Same-document replaced/moved action preserves its original home and remains unique. No changes to the existing failing test or timer, selection, eligibility, source, checkpoint or focus contract. Red/green verification: original test and 12 additional targeted tests (15 total each NY and UTC) passed after the guard, including same-document replacement, named action placement, static shell and example copy. Corrected exact tree must pass full CI before merge. Not a claim of an actual user-reported cross-document defect.
