@@ -78,3 +78,4 @@ PR309: [1240](NEXT_SESSION_HISTORY_through-1240.md).
 Candidate 1919
 Candidate 1920
 Candidate 1921
+Candidate 1922
