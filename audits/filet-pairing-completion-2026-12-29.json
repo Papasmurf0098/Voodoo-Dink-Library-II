@@ -485,7 +485,7 @@
       "after": {
         "dishId": "filet",
         "name": "Filet",
-        "reason": "Plain sparkling water offers gentle bubbles and mineral character as a texture contrast to Filet and its sauces; no cooling claim for chili-butter heat.",
+        "reason": "Gentle bubbles and mineral character in the plain sparkling reference offer a texture contrast to Filet and its sauces; no cooling claim for chili-butter heat.",
         "sourceUrl": "https://voodoobayou.com/menu/",
         "conditional": true,
         "editorialReview": {
@@ -497,6 +497,12 @@
           "dishFacts": "Regular Filet in Lunch and Dinner is listed as 8 oz, Certified Black Angus, with the Wood-Fired steaks served with Bourbon Au Jus and Chili Butter. Distinct from Cajun Ribeye or steak and eggs; no actual doneness, heat, sauce formula, measured serving portion or optional additions inferred.",
           "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. San Pellegrino producer reference checked 2026-12-23 and reused without new retrieval. Plain sparkling mineral water, not flavored sparkling drink or citrus soda; no health or measured mineral claim. Actual preparation, chili-butter heat, balance and personal preference vary; confirm served reference and dish."
         }
+      },
+      "revisionCorrection": {
+        "revision": 1677,
+        "reason": "Preserve the precise existing user-facing service copy phrase while retaining the newly sourced plain sparkling reference and limits; full CI PR378 exposed case-sensitive copy regression.",
+        "candidateReason": "Plain sparkling water offers gentle bubbles and mineral character as a texture contrast to Filet and its sauces; no cooling claim for chili-butter heat.",
+        "correctedReason": "Gentle bubbles and mineral character in the plain sparkling reference offer a texture contrast to Filet and its sauces; no cooling claim for chili-butter heat."
       }
     }
   ]
