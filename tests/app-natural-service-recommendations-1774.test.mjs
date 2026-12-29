@@ -25,7 +25,7 @@ test('recommendation aliases preserve ambiguity and reject unsupported constrain
   await until(()=>!u.$('#menuPriceNameChoices').hidden);assert.equal(u.$(jump).hidden,true);
   assert.ok([...u.$('#menuPriceNameChoices').querySelectorAll('button')].some(b=>b.textContent==='Food · Raw Oysters'));
  }finally{u.close();}
- for(const q of ['Recommend wine for Filet or Pear & Pecan Salad','Recommend wine for Filet under $5','Recommend wine under $5 for Filet','Recommend bourbon without alcohol for Filet','Recommend a drink for an unknown private phrase','Recommend the best wine for Filet','What is a good price for Filet?']){
+ for(const q of ['Recommend wine for Filet or Pear & Pecan Salad','Recommend wine for Filet under €5','Recommend wine under $-1 for Filet','Recommend bourbon without alcohol for Filet','Recommend a drink for an unknown private phrase','Recommend the best wine for Filet','What is a good price for Filet?']){
   const v=await mount(path(q));try{assert.equal(v.$(jump).hidden,true,q);}finally{v.close();}
  }
 });

@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1774;
+const APP_REVISION = 1775;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -11883,7 +11883,7 @@ function compoundCrossStagePairingIntent(raw){
   const subject=cross.category?exactPairingQuestionCategory(normalizeText(cross.category)):{family:cross.family,category:''};
   return subject?{words:normalizeText(match[2]),...subject,budget:tastingQuestion,tastingQuestion}:null;
 }
-function pairingQuestionIntent(query){
+function pairingQuestionIntent(query,allowServiceAlias=true){
   // Parse the raw currency before normalizing words so decimal amounts,
   // currency markers and strict/inclusive operators remain exact. A
   // budget question names one drink scope and one or two entire listed dishes.
@@ -11921,21 +11921,18 @@ function pairingQuestionIntent(query){
     const category=exactPairingQuestionCategory(normalizeText(strengthTastingSubject(scoped[1])?.category||scoped[1]));
     if(category)return {words:scoped[2],...category};
   }
-  // Common restaurant-service phrasing uses the same reviewed pairing
-  // roster and exact dish resolver as "Which wines pair with ...".
-  // Do not interpret unsupported budgets, attributes, or "best" rankings.
-  if(!raw.includes('$')){
-    const request=/^(?:(?:can|could) you |please )?(?:recommend|suggest) (?:me )?(?:a |an |some )?(?:good )?(.+?) (?:for|with) (.+)$/.exec(text)||
-      /^(?:whats|what is) (?:a |an )?good (.+?) (?:for|with) (.+)$/.exec(text)||
-      /^(.+?) pairings? (?:for|with) (.+)$/.exec(text);
+  // Service phrasing delegates once to the existing exact-question grammar.
+  // Keep raw dollar amounts, comparison operators, proof/ABV and dish words
+  // intact. No permissive fallback if the translated scoped request fails.
+  if(allowServiceAlias){
+    const request=/^(?:(?:can|could) you |please )?(?:recommend|suggest) (?:me )?(?:a |an |some )?(?:good )?(.+?) (?:for|with) (.+)$/i.exec(raw)||
+      /^(?:what[’']?s|what is) (?:a |an )?good (.+?) (?:for|with) (.+)$/i.exec(raw)||
+      /^(.+?) pairings? (?:for|with) (.+)$/i.exec(raw);
     if(request){
-      const scope=request[1].replace(/ pairings?$/,''),words=request[2];
-      if(pairingNonalcoholicScope(scope))return {words,family:'',category:'',nonalcoholic:true};
-      if(['drink','drinks','beverage','beverages'].includes(scope))return {words,family:'',category:''};
-      const menuSection=regularPriceSectionSubject(scope);if(menuSection)return {words,family:'Cocktail',category:'',menuSection};
-      if(Object.hasOwn(DRINK_QUESTION_FAMILIES,scope))return {words,family:DRINK_QUESTION_FAMILIES[scope],category:''};
-      const category=exactPairingQuestionCategory(normalizeText(strengthTastingSubject(scope)?.category||scope));
-      if(category)return {words,...category};
+      const scope=request[1].replace(/\s+pairings?$/i,'').trim(),words=request[2].trim();
+      const canonical='Which '+scope+' pair with '+words;
+      const translated=pairingQuestionIntent(canonical,false);
+      if(translated)return translated;
     }
   }
   const words=/^(?:what pairs? with|what goes with|(?:drink )?pairings for|what drinks pair with) (.+)$/.exec(text)?.[1]||'';
