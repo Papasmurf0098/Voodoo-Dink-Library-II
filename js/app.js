@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1821;
+const APP_REVISION = 1822;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -9308,11 +9308,16 @@ function formatServiceBriefText(entry){
 function formatComparisonServiceText(left,right){
   return [left.name+' vs '+right.name,'Separate recorded service references, not a verified venue comparison or ranking.','',formatServiceBriefText(left),'','---','',formatServiceBriefText(right),'','Comparison reference: '+comparisonUrl(location.href,left.id,right.id)].join('\n');
 }
-function formatMenuNoticeLines(entry){
+function menuNoticeReference(entry){
   const contrast=getRecipeContrast(entry);
+  return contrast?.kind==='menu-warning'&&contrast.checkedAt&&safeUrl(contrast.menuUrl)?contrast:null;
+}
+const MENU_NOTICE_SCOPE='Confirm the allergy concern with the venue; the references are not an allergen or cross-contact assessment.';
+function formatMenuNoticeLines(entry){
+  const contrast=menuNoticeReference(entry);
   // Standalone copies retain an attributed menu notice only for the exact
   // listed expression. No inferred allergen or current preparation claims.
-  return contrast?.kind==='menu-warning'&&contrast.checkedAt&&safeUrl(contrast.menuUrl)?['Menu notice (checked '+contrast.checkedAt+'): '+contrast.menu,'Menu notice source: '+safeUrl(contrast.menuUrl),'Confirm the allergy concern with the venue; the references are not an allergen or cross-contact assessment.']:[];
+  return contrast?['Menu notice (checked '+contrast.checkedAt+'): '+contrast.menu,'Menu notice source: '+safeUrl(contrast.menuUrl),MENU_NOTICE_SCOPE]:[];
 }
 function formatRecordedIngredientText(entry){
   const checked=entry.menu?.checkedAt;
@@ -11066,6 +11071,11 @@ function profileShortlistTastingMarkup(entry,request,dishId){
   const rows=evidence.filter(line=>!line.startsWith(sourcePrefix));
   return '<aside id="profileShortlistTastingLookup" class="profile-price-lookup" tabindex="-1" aria-label="Requested tasting evidence"><h2>Requested tasting evidence</h2><p>'+escapeHtml(pairingShortlistTastingLabel(spec))+'</p><small>'+escapeHtml(rows[0])+'</small><ul>'+rows.slice(1).map(line=>'<li>'+escapeHtml(line)+'</li>').join('')+'</ul>'+(price||numeric?.valid?'<p>Separate recorded '+(price?'price':'strength')+' and tasting references, not necessarily from the same reviewed sample or venue bottle.</p>':'')+sourceLinks.map((url,i)=>'<a class="text-button" href="'+escapeAttribute(url)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(sourcePrefix.trim().replace(/:$/,'')+(sourceLinks.length>1?' '+(i+1):''))+' ↗</a>').join('')+'</aside>';
 }
+function profileShortlistMenuNoticeMarkup(entry,request,dishId){
+  if(!request||request.dish.id!==dishId||studyRound)return '';
+  const notice=menuNoticeReference(entry);if(!notice)return '';
+  return '<aside id="profileShortlistMenuNotice" class="profile-price-lookup" aria-label="Recorded menu notice"><p><strong>Menu notice:</strong> '+escapeHtml(notice.menu)+'</p><small>'+escapeHtml(MENU_NOTICE_SCOPE)+'</small> <a class="text-button" href="'+escapeAttribute(safeUrl(notice.menuUrl))+'" target="_blank" rel="noopener noreferrer">Menu source · checked '+escapeHtml(notice.checkedAt)+' ↗</a></aside>';
+}
 function pairingsMarkup(entry) {
   const match = selectedPairing(entry);
   const allPairs = entry.pairings?.restaurant || [],request=shortlistProfilePairing(entry);
@@ -11087,6 +11097,7 @@ function pairingsMarkup(entry) {
           ${pair === match ? '<span class="pairing-selected-label">Selected dish</span>' : ''}
           ${requestedIds.includes(pair.dishId)?'<span class="pairing-shortlist-request-label">Requested pairing</span>':''}
           <h3>${escapeHtml(pair.name)}</h3>
+          ${profileShortlistMenuNoticeMarkup(entry,request,pair.dishId)}
           ${pairingMenuServiceMarkup(pair.dishId)}
           <p>${escapeHtml(pair.reason)}</p>
           ${editorialPairingEvidence(pair)}
