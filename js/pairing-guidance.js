@@ -58,7 +58,7 @@ const exampleStyles = [
   ['Cocktail',['Cocktail']],
   ['Whiskey / spirit',['Whiskey','Spirit']],
 ];
-export function pairingExamples(entries,dishId,limit=5) {
+export function pairingExamples(entries,dishId,limit=5,{preferItemEvidence=false}={}) {
   if (!dishId || limit<=0) return [];
   const candidates = entries.flatMap(entry=>{
     const pair=entry.pairings?.restaurant?.find(p=>p.dishId===dishId);
@@ -68,7 +68,7 @@ export function pairingExamples(entries,dishId,limit=5) {
       || !['High','Medium'].includes(entry.research?.confidence)
       || !review || /unresolved|partial|inherited/i.test(review)) return [];
     return [{entry,pair,style,reasonKey:pair.reason.trim().replace(/\s+/g,' ').toLowerCase()}];
-  }).sort((a,b)=>Number(b.entry.research.confidence==='High')-Number(a.entry.research.confidence==='High') || a.entry.name.localeCompare(b.entry.name) || a.entry.id.localeCompare(b.entry.id));
+  }).sort((a,b)=>(preferItemEvidence?Number(Boolean(b.pair.editorialReview))-Number(Boolean(a.pair.editorialReview)):0) || Number(b.entry.research.confidence==='High')-Number(a.entry.research.confidence==='High') || a.entry.name.localeCompare(b.entry.name) || a.entry.id.localeCompare(b.entry.id));
   const categoryKey = choice=>choice.entry.family+'::'+choice.entry.category;
   const categoryLimit = new Set(candidates.map(categoryKey)).size>1 ? 2 : limit;
   const selected=[], ids=new Set(), reasons=new Set(), categories=new Map();
