@@ -111,3 +111,6 @@ Candidate-only comparable result carries the same derived badge into the selecte
 
 ### 1553 — exact verified1541 source recovery and current scorecard
 Archived five immutable actual main documents, 42,617 bytes from verified PR348 main3c21d1ebbf09f6e8b3086da6a8a45ae40e33a89a tree1b02a44e65c9fc9b23cc1182a4143fa6a631adb8. Active release status corrected from1529 to1541 (3191/zone,720 paths, Chrome320×568/200% selected heading top151px and price source779px versus2373px before; physical iPhone unverified). Candidate IDs1530–1541 preserved in direct SHA-verified handoff, active five docs42,583 bytes. All186 archive tests each zone plus final3/zone new exact recovery test; no behavior or source changes,44 release hashes.
+
+### 1554 — prominent scalable candidate placement cue
+Use semantic strong text for the exact candidate-only amount badge in list and selected answer, explicit high-contrast foreground token, .875rem type and normal wrap; no new touch target, tab stop, fixed height or color-only communication. Red1, green7/zone including exact rank, no stale selected badge and compact source order; 44 hashes. Actual narrow-browser verification remains pending deployment.

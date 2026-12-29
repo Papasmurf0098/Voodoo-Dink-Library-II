@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1553;
+const APP_REVISION = 1554;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -8715,7 +8715,7 @@ function comparisonPriceCandidateExtrema(matches,priceQuery,section){
 }
 function candidatePriceExtremaMarkup(rate,entry,extrema){
   const label=extrema?.labels.get(entry.id)?.get(comparableRegularRate(rate)?.key);
-  return label?' · <span data-candidate-price-extreme>'+escapeHtml(label)+'</span>':'';
+  return label?' · <strong data-candidate-price-extreme>'+escapeHtml(label)+'</strong>':'';
 }
 function comparePriceRateMarkup(rate,entry,extrema){
   return '<span class="compare-price-match"><strong>'+escapeHtml(rate.rate)+'</strong> · '+escapeHtml(rate.section==='brunch'?'Brunch · '+rate.heading:rate.heading)+' regular'+candidatePriceExtremaMarkup(rate,entry,extrema)+'</span>';
