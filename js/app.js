@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1755;
+const APP_REVISION = 1756;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -7965,8 +7965,13 @@ function cardMarkup(entry, index) {
   const alternateLabelCue=labelCue&&getAlternateStrengthReference(entry);
   const labelCueText=showIdentityReason?identityReason:alternateLabelCue?numericQuestionQualification(entry,activeExactStrengthQuery()?.unit==='proof'):'Check exact expression or release';
   const labelCueId='cardLabelCheck-'+entry.id;
+  // In the explicit conflict lens show both recorded figures in the normal
+  // strength footer; never substitute menu wording for the reference ABV.
+  const conflictCue=state.strengthScope==='menu-strength-conflict'?recordedStrengthConflict(entry):null;
+  const conflictCueId='cardStrengthConflict-'+entry.id;
   const descriptions=lookupRates?.length?['regularCardRate-'+entry.id,'drinkPriceLookupSummary']:programRate?['cardRate-'+entry.id,'drinkProgramPriceScope']:regularRate?['regularCardRate-'+entry.id,'drinkRegularPriceScope']:priceRecheck?['regularCardRate-'+entry.id+'-recheck']:[];
   if(labelCue)descriptions.push(labelCueId);
+  if(conflictCue)descriptions.push(conflictCueId);
   return `
     <article class="catalog-card" data-card-id="${escapeAttribute(entry.id)}" style="--card-order:${index % 8}">
       <div class="catalog-card__edge" aria-hidden="true"></div>
@@ -7988,7 +7993,7 @@ function cardMarkup(entry, index) {
       </div>
       <footer class="catalog-card__footer">
         <div class="micro-tags">${tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join('')}</div>
-        <div class="card-strength"><strong>${escapeHtml(strength || 'Not published')}</strong><small>${escapeHtml(strengthLabel)}</small>${strengthConflictBadge(entry)}${alternateLabelCue?'':selectionStrengthEvidenceMarkup(entry)}</div>
+        <div class="card-strength"${conflictCue?` id="${escapeAttribute(conflictCueId)}"`:""}><strong>${escapeHtml(strength || 'Not published')}</strong><small>${escapeHtml(strengthLabel)}</small>${conflictCue?`<span class="strength-conflict-badge">Menu differs · ${escapeHtml(conflictCue.menuAbv)}% menu ABV</span>`:strengthConflictBadge(entry)}${alternateLabelCue?'':selectionStrengthEvidenceMarkup(entry)}</div>
       </footer>
     </article>`;
 }
