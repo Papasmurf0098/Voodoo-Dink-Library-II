@@ -11,7 +11,7 @@ test('two exact named dishes open existing table pairing with counted shared res
  }finally{ui.close();}
 });
 test('zero shared reviewed suggestions stays zero without broadening or inventing a match',async()=>{
- const ui=await mount('?family=Wine');try{submit(ui,'What pairs with Raw Oysters and Wood-Fired Oysters?');assert.match(ui.$(jump).textContent,/0 shared reviewed pairings/);ui.click(jump);assert.equal(ui.$('#tablePairing').open,true);assert.match(ui.$('#tablePairingCount').textContent,/No shared reviewed pairings/);assert.equal(new URL(ui.win.location.href).searchParams.get('family'),'Wine');}finally{ui.close();}
+ const ui=await mount('?family=Wine');try{submit(ui,'What pairs with Raw Oysters and Filet?');assert.match(ui.$(jump).textContent,/0 shared reviewed pairings/);ui.click(jump);assert.equal(ui.$('#tablePairing').open,true);assert.match(ui.$('#tablePairingCount').textContent,/No shared reviewed pairings/);assert.equal(new URL(ui.win.location.href).searchParams.get('family'),'Wine');}finally{ui.close();}
 });
 test('partial, third, duplicate, or stale second dish cannot resolve to the table',async()=>{
  for(const q of ['What pairs with Raw Oysters and Gum','What pairs with Raw Oysters and Gumbo Ya Ya and Watermelon Salad','What pairs with Raw Oysters and Raw Oysters']){
@@ -28,3 +28,5 @@ test('new exact two-dish question return restores previous open table context',a
   submit(ui,'What pairs with Raw Oysters and Jumbo Lump Crab Cake?');const origin=ui.win.location.href;assert.match(ui.$(jump).textContent,/3 shared reviewed pairings/);ui.click(jump);assert.equal(select.value,'crab');ui.click('#pairingQuestionReturn');await until(()=>ui.win.location.href===origin);assert.equal(ui.$('#tablePairing').open,true);assert.equal(select.value,'gumbo');
  }finally{ui.close();}
 });
+
+test('new wood-fired oyster wine rows create two exact shared reviewed matches with Raw Oysters',async()=>{const ui=await mount('?family=Wine');try{submit(ui,'What pairs with Raw Oysters and Wood-Fired Oysters?');assert.match(ui.$(jump).textContent,/2 shared reviewed Wine pairings|2 shared reviewed pairings/);ui.click(jump);assert.equal(ui.$('#tablePairing').open,true);assert.equal(ui.$('#dishSelect').value,'raw-oysters');assert.equal(ui.$('#tablePairingSelect').value,'wood-oysters');assert.deepEqual([...ui.win.document.querySelectorAll('#tablePairingResults .table-pairing-open')].map(x=>x.dataset.drinkId).sort(),['cave-de-lugny-les-charmes','santa-margherita']);}finally{ui.close();}});
