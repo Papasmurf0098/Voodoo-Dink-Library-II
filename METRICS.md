@@ -3,7 +3,7 @@
 [Archive index](README.md).
 [916](METRICS_HISTORY_through-916.md)
 
-| Metric | Result / measurement |
+| Metric | Result |
 |---|---|
 | Catalog | 359 distinct/360 stored; all265 spirits reviewed. |
 | Food | 67 listed / 70 stored; 838 editorial pairings;65/67 with reviewed NA suggestions. |

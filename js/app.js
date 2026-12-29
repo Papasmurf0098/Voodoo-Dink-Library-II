@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1578;
+const APP_REVISION = 1579;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -7754,7 +7754,7 @@ function renderProfile(id, { fromHistory = false, restoredRecordedIngredientStud
         <div class="profile-hero__copy">
           <p>${escapeHtml(entry.family)} <span>·</span> ${escapeHtml(entry.category)}</p>
           <h1 id="profileTitle">${escapeHtml(entry.name)}</h1>
-          <button type="button" class="text-button profile-service-jump" data-profile-section="profileService" aria-controls="profileService">Flavor &amp; service ↓</button>
+          ${tastingSummary(entry,4).notes.length?'<button type="button" class="text-button profile-service-jump" data-profile-section="profileServiceTaste" aria-controls="profileServiceTaste">Flavor &amp; service ↓</button>':'<button type="button" class="text-button profile-service-jump" data-profile-section="profileService" aria-controls="profileService">Service notes ↓</button>'}
           ${buildSheetMarkup(entry)}
           <div class="profile-badges">${profileBadges(entry).map((badge) => `<span>${escapeHtml(badge)}</span>`).join('')}</div>
         </div>
@@ -11014,9 +11014,9 @@ function quickReadMarkup(entry) {
         <h2 id="serviceBriefTitle">Service brief</h2>
         <span class="service-menu-status">${escapeHtml(menuLabel)}</span>
       </div>
-      <p class="service-scope">${recipe ? 'Ingredient-based expectation · ' : ''}${escapeHtml(scope)}</p>
+      ${!summary.notes.length?`<p class="service-scope">${recipe?'Ingredient-based expectation · ':''}${escapeHtml(scope)}</p>`:''}
       <div class="service-brief-grid">
-        ${summary.notes.length ? `<div class="service-taste"><h3>${escapeHtml(summary.label)}</h3><p>${escapeHtml(summary.text)}</p>${palateLookup?`<button type="button" class="text-button service-palate-search" data-profile-section="profilePalateSearch" aria-controls="profilePalateSearch">Find drinks by a palate note ↓</button>`:''}${additionalTasting?`<button type="button" class="text-button service-tasting-reference" data-profile-section="profileIndependentTasting" aria-controls="profileIndependentTasting">Additional tasting reference ↓</button>`:''}</div>` : ''}
+        ${summary.notes.length ? `<div class="service-taste" id="profileServiceTaste" tabindex="-1" role="group" aria-labelledby="profileServiceTasteTitle" aria-describedby="profileServiceTasteScope"><h3 id="profileServiceTasteTitle">${escapeHtml(summary.label)}</h3><small class="service-scope" id="profileServiceTasteScope">${recipe?'Ingredient-based expectation · ':''}${escapeHtml(scope)}</small><p data-service-taste-notes>${escapeHtml(summary.text)}</p>${palateLookup?`<button type="button" class="text-button service-palate-search" data-profile-section="profilePalateSearch" aria-controls="profilePalateSearch">Find drinks by a palate note ↓</button>`:''}${additionalTasting?`<button type="button" class="text-button service-tasting-reference" data-profile-section="profileIndependentTasting" aria-controls="profileIndependentTasting">Additional tasting reference ↓</button>`:''}</div>` : ''}
         ${pairingBrief}
         <div class="service-confirm${contrast ? ' service-confirm--contrast' : ''}"><h3>Confirm before describing</h3>${contrast ? recipeContrastMarkup(contrast) : `<p>${escapeHtml(entry.research?.ambiguityStatus || 'Reference only; venue pour not inspected.')}</p>`}
         ${profileMenuAvailabilityMarkup(entry,seasonal)}${recipeVersionMarkup(entry)}${recordedStrengthConflict(entry)?'<small>Check the served package or keg before stating ABV.</small>':''}${labelCheckMarkup(entry)}${hasMaterialServiceEvidence(entry)?'<button type="button" class="text-button service-evidence-jump" data-action="service-evidence-jump" aria-controls="profileSources" aria-expanded="false">See verification details ↓</button>':''}</div>
