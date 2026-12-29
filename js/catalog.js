@@ -1597,8 +1597,9 @@ export function parseRegularDrinkPriceQuery(query){
   const ingredientFirst=ingredient?null:/^(?:what|which)\s+(?:(brunch|spirit[- ]forward|frozen|after[- ]dinner)\s+)?cocktails?\s+lists?\s+(.+?)\s+((?:(?:under|less than|below|at most|up to|no more than|between)\s+)?\$[0-9].*)$/i.exec(raw);
   if(ingredient||ingredientFirst){
     const match=ingredient||ingredientFirst,section=match[1]?regularPriceSectionSubject(match[1]+' cocktails'):'';
-    const amount=parseRegularDishPriceQuery(ingredient?match[2]:match[3]),terms=positiveReferenceGroups(normalizeText(ingredient?match[3]:match[2]));
-    return amount&&terms?{...amount,family:'Cocktail',ingredientWords:terms.words,...(section?{menuSection:section}:{})}:null;
+    const amount=parseRegularDishPriceQuery(ingredient?match[2]:match[3]),wording=normalizeText(ingredient?match[3]:match[2]),phrase=wording.startsWith('the exact phrase ');
+    const terms=positiveReferenceGroups(phrase?wording.slice('the exact phrase '.length):wording);
+    return amount&&terms&&(!phrase||terms.sets.length===1)?{...amount,family:'Cocktail',ingredientWords:terms.words,...(phrase?{ingredientPhrase:true}:{}),...(section?{menuSection:section}:{})}:null;
   }
   const match=/^(?:(?:show(?: me)?|what|which)\s+)?(?:the\s+)?(non[- ]?alcoholic\s+)?(?:drinks?|beverages?)(?:\s+(?:(?:is|are)\s+priced(?:\s+at(?=\s+\$))?|costs?|is|are))?\s+(.+)$/i.exec(raw);
   if(match){const price=parseRegularDishPriceQuery(match[2]);return price&&match[1]?{...price,nonalcoholic:true}:price;}
@@ -1657,7 +1658,7 @@ export function priceTastingRows(entry,query){
 }
 export function matchingRegularDrinkPriceRates(entry,query,section=''){
   if(!query||query.family&&entry.family!==query.family||query.nonalcoholic&&(entry.menu?.status!=='listed'||strengthScope(entry.strength)!=='menu-nonalcoholic')||
-     query.ingredientWords&&!query.ingredientWords.split(' ').every(word=>entry._ingredientTokens?.includes(word))||query.tastingStage&&!priceTastingRows(entry,query).length)return [];
+     query.ingredientWords&&!(query.ingredientPhrase?recordedIngredientPhraseLines(entry,query.ingredientWords).length:query.ingredientWords.split(' ').every(word=>entry._ingredientTokens?.includes(word)))||query.tastingStage&&!priceTastingRows(entry,query).length)return [];
   if(query.menuSection&&section&&query.menuSection!==section)return [];
   return getPublishedRegularDrinkPriceRates(entry,query.menuSection||section).filter(rate=>regularPricePartMatches(rate.rate,query,true));
 }
