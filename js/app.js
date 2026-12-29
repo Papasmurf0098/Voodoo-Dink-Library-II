@@ -27,7 +27,7 @@ import {
   isAdditionalTastingScope,
   searchMatchContext,
   searchMatchExcerpts,
-  searchDishes, prepareDishSearch, searchDishLookup, searchBrunchStandaloneOrdering, KIDS_MENU_REFERENCE, DESSERT_SCOOP_REFERENCE, isDessertScoopQuery, ALLERGEN_GUIDE_LINKS, BRUNCH_ORDERING_REFERENCE, kidsMenuQueryMatch, getMenuOrderingStudyCards, parseFoodPriceLookupQuery, parseRegularDrinkPriceQuery, changePriceTastingStageQuery, createRegularPriceQueryReader, createExactQueryReader, matchingRegularDishPriceRates, matchingRegularDrinkPriceRates, priceTastingRows, getPublishedRegularDrinkPriceRates, searchDishRegularOptions, dishRegularOptionMatches, getDishMenuLinks, getPublishedDishLookupRate, getPublishedRegularDishRate, getPublishedRegularDishServing, getPublishedDessertDishRate, getPublishedRegularDishRates, compareDishMealPrices, compareDishRegularPrices, regularDishPriceNeedsRecheck, getPublishedDishServiceRates, getPublishedLunchComboScope, YOU_PICK_TWO_PRICE_REFERENCE,
+  searchDishes, prepareDishSearch, searchDishLookup, searchBrunchStandaloneOrdering, KIDS_MENU_REFERENCE, DESSERT_SCOOP_REFERENCE, isDessertScoopQuery, ALLERGEN_GUIDE_LINKS, BRUNCH_ORDERING_REFERENCE, kidsMenuQueryMatch, getMenuOrderingStudyCards, parseFoodPriceLookupQuery, parseRegularDrinkPriceQuery, changePriceTastingStageQuery, createRegularPriceQueryReader, createExactQueryReader, matchingRegularDishPriceRates, matchingRegularDrinkPriceRates, priceTastingRows, getPublishedRegularDrinkPriceRates, searchDishRegularOptions, dishRegularOptionMatches, getDishMenuLinks, getPublishedDishLookupRate, getPublishedRegularDishRate, getPublishedRegularDishServing, getPublishedDessertDishRate, getPublishedRegularDishRates, getRegularDishRecheck, compareDishMealPrices, compareDishRegularPrices, regularDishPriceNeedsRecheck, getPublishedDishServiceRates, getPublishedLunchComboScope, YOU_PICK_TWO_PRICE_REFERENCE,
   DISH_SERVICES,DISH_PROGRAMS,DISH_LOOKUP_SERVICES,dishServiceMatches,dishLookupServiceLabel,exactFoodProgramQuery,exactFoodBudgetQuery,exactFoodWordingQuery,parseFoodWordingLookupQuery,recordedFoodWordingMatches,foodDescriptionWordsMatch,exactFoodMealPriceRosterQuery,parseFoodMealPriceRosterLookup,foodMealPriceRosterMatches,prepareDishMealPriceRoster,getVenueDishDayShortcut,getVenueBeverageDayShortcut,isVenueDayBeverageQuery,isVenueDayFoodQuery,isVenueDayChoiceQuery,
   dishSearchAlias, dishServiceContextMatch,
   searchComparison,
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1760;
+const APP_REVISION = 1761;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -6055,12 +6055,17 @@ function dishRegularOptionsMarkup(dish,{table=false}={}){
     <small>Source checked ${escapeHtml(row.checkedAt)}</small> <a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Read regular menu options source for ${escapeAttribute(dish.name)} (opens in a new tab)">Menu source ↗</a>
   </details>`;
 }
+function regularDishRecheckText(dish){
+  const ref=getRegularDishRecheck(dish);
+  return ref?`Regular ${ref.scope} wording and printed prices rechecked ${ref.checkedAt}; unchanged.`:'';
+}
 function dishMenuContextMarkup(dish) {
   if(!dish||dish.status==='not-found')return '';
   const options=dishRegularOptionsMarkup(dish);
   const url=safeUrl(dish.sourceUrl);
   const current=dish.note?.trim()?`<div class="dish-menu-context"><b>Menu context</b><p>${escapeHtml(dish.note)}</p><small>${dish.checkedAt?.trim()?'Source checked '+escapeHtml(dish.checkedAt):'Check date not recorded'}</small>${url?` <a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated menu source for ${escapeAttribute(dish.name)} (opens in a new tab)">Menu source ↗</a>`:''}</div>`:'';
-  return current+dishHistoricalMenuContextMarkup(dish)+options;
+  const recheck=regularDishRecheckText(dish);
+  return current+(recheck?`<small class="dish-regular-recheck">${escapeHtml(recheck)}</small>`:'')+dishHistoricalMenuContextMarkup(dish)+options;
 }
 function dishHistoricalMenuRows(dish){
   return dish&&dish.status!=='not-found'?(dish.historicalMenuContext||[]).filter(row=>safeUrl(row.sourceUrl)):[];
@@ -14050,8 +14055,10 @@ function ordinaryFoodCopyDish(id){
     safeUrl(dish.sourceUrl)&&dish.checkedAt&&dish.components?.trim())||null;
 }
 function selectedFoodCopyLines(dish){
+  const recheck=regularDishRecheckText(dish);
   return [dish.name+' · '+dish.service+' · checked '+dish.checkedAt,
     dish.components,'Menu source: '+safeUrl(dish.sourceUrl),
+    ...(recheck?[recheck]:[]),
     ...(dish.note?.trim()?['Menu context: '+dish.note]:[]),
     ...selectedFoodCopyPriceLines(dish),
     'Menu wording only; not a complete recipe or allergen verification. Confirm current ingredients, preparation and availability.',
