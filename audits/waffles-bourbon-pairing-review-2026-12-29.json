@@ -1,0 +1,447 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-29",
+  "dishId": "waffles",
+  "reviewType": "existing source-scoped editorial pairing review, same-day regular menu and prior exact drink references",
+  "menuReference": {
+    "url": "https://voodoobayou.com/menu/",
+    "scope": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle."
+  },
+  "items": [
+    {
+      "drinkId": "blantons-single-barrel-voodoo-private-barrel-selection",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "waffles",
+        "name": "Chicken and Waffles",
+        "reason": "The caramel note connects with bourbon maple syrup and the browned cheddar–cornbread waffle.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "waffles",
+        "name": "Chicken and Waffles",
+        "reason": "If the private barrel resembles the Original Single Barrel reference, citrus and oak may contrast the cheddar-cornbread waffle and bourbon maple syrup. Confirm the selected barrel before recommending.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.blantonsbourbon.com/pages/our-bourbon",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Standard Original Single Barrel producer describes vanilla, caramel, butterscotch and baking spice aroma; citrus and oak palate. Private barrel texture and finish not established.",
+          "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Original Single Barrel comparator only, not a tasting of the Voodoo private barrel or actual venue proof; confirm exact barrel and bottle. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "bernheim-original-wheat-whiskey",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "waffles",
+        "name": "Chicken and Waffles",
+        "reason": "If the bottle matches this reference: The reference vanilla, honey impressions offer an aromatic link to the menu’s bourbon maple syrup; chicken and the cheddar–cornbread waffle add savory contrast.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "waffles",
+        "name": "Chicken and Waffles",
+        "reason": "The reference toffee and berry palate could contrast savory cheddar and cornbread, while spice and toasted oak give a direction alongside the bourbon maple syrup.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://heavenhilldistillery.com/bernheim-straight-wheat-whiskey.php",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer seven-year wheat whiskey reference gives vanilla and honey nose, toffee, berries and spice palate, warm toasted-oak finish, no separate body.",
+          "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Named Bernheim Original seven-year wheat whiskey reference, not verified venue bottle or barrel strength expression. Honey and toffee sensory language not measured sugar. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "colonel-eh-taylor-jr-barrel-proof",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "waffles",
+        "name": "Chicken and Waffles",
+        "reason": "The caramel note connects with bourbon maple syrup and the browned cheddar–cornbread waffle.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "waffles",
+        "name": "Chicken and Waffles",
+        "reason": "Toasted vanilla, dry oak and black pepper on the Barrel Proof reference’s palate could contrast the syrup and cheddar waffle; the strong flavor may dominate chicken, so confirm reference and intensity.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.buffalotracedistillery.com/our-brands/e-h-taylor-jr/e-h-taylor-jr-barrel-proof/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer Barrel Proof gives cooked berries, caramel and floral aroma, toasted vanilla, dry oak and black pepper palate, strong full-flavored character and long rye-spice/fruit finish.",
+          "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact E.H. Taylor Barrel Proof producer reference, not a verified venue release or proof; flavor intensity not a measured viscosity or serving-strength guarantee. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "colonel-eh-taylor-jr-single-barrel",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "waffles",
+        "name": "Chicken and Waffles",
+        "reason": "Butterscotch aroma may echo maple syrup and browned cheddar-cornbread waffle; balance is untested.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "waffles",
+        "name": "Chicken and Waffles",
+        "reason": "The named Single Barrel reference’s tobacco and dark baking-spice palate could contrast sweet bourbon maple syrup, while toasted oak and butterscotch aroma offer another direction with cheddar cornbread.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.buffalotracedistillery.com/our-brands/e-h-taylor-jr/e-h-taylor-jr-single-barrel/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer 100-proof Single Barrel describes light toasted oak, dried fig and butterscotch nose, sweet impression, tobacco and dark baking spice palate, moderately persistent barrel-dependent finish.",
+          "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Named Single Barrel producer reference, not the Barrel Proof or verified venue barrel; no caramel palate or fixed texture inferred. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "evan-williams-1783-small-batch",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "waffles",
+        "name": "Chicken and Waffles",
+        "reason": "The honey note connects with bourbon maple syrup and the browned cheddar–cornbread waffle.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "waffles",
+        "name": "Chicken and Waffles",
+        "reason": "Honeyed sweetness and oak on the reference palate may echo syrup while contrasting savory cheddar cornbread; sweet-corn and browned-butter aroma provide another direction.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://evanwilliams.com/ew_bourbon?cta=ew-1783",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "1783 producer gives oak, vanilla, browned butter and sweet corn aroma, oak/honeyed sweetness palate and lean slightly dry finish; no separate texture.",
+          "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact Evan Williams 1783 reference, not Black Label or venue bottle. Butter/honey impressions are sensory, not dairy or sugar measurement. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "evan-williams-black-label",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "waffles",
+        "name": "Chicken and Waffles",
+        "reason": "The caramel note connects with bourbon maple syrup and the browned cheddar–cornbread waffle.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "waffles",
+        "name": "Chicken and Waffles",
+        "reason": "Oak, brown-sugar and caramel impressions on the Black Label palate may echo the bourbon maple syrup and contrast savory chicken and cheddar-cornbread waffle.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://evanwilliams.com/family-of-bourbons?bottle=blacklabel",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Core producer Black Label notes vanilla and mint aroma, oak, brown sugar and caramel palate, medium-long finish; separate body not specified.",
+          "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Named Black Label Kentucky Straight Bourbon producer reference, not 1783 or another family expression or verified venue pour. No sugar ingredient claim. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "henry-mckenna-single-barrel-bottled-in-bond-10-year",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "waffles",
+        "name": "Chicken and Waffles",
+        "reason": "The caramel note connects with bourbon maple syrup and the browned cheddar–cornbread waffle.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "waffles",
+        "name": "Chicken and Waffles",
+        "reason": "The producer reference’s oak, honey and sharp spice could contrast the cheddar-cornbread waffle and echo a syrup-like direction; confirm the individual barrel and intensity.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://heavenhilldistillery.com/henry-mckenna-single-barrel.php",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer 10-year Single Barrel Bottled-in-Bond: vanilla, caramel, oak and faint herbs aroma, oak/sharp spice/honey/sweet impression palate, long sweet-spicy finish; body not fixed.",
+          "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Named single barrel reference, not confirmed venue barrel or fixed body/finish for all barrels. Honey is a tasting impression, not measured sweetness. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "rock-hill-farms-single-barrel-bourbon",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "waffles",
+        "name": "Chicken and Waffles",
+        "reason": "If the pour matches the reviewed barrel, toasted sugar and vanilla offer a browned-sugar aroma link to bourbon maple syrup and cheddar-cornbread waffle; balance is editorial rather than tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "waffles",
+        "name": "Chicken and Waffles",
+        "reason": "The reviewed single barrel’s vanilla, allspice and toasted-sugar palate could echo bourbon maple syrup and contrast savory cheddar; creamy texture gives another direction.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.breakingbourbon.com/review/rock-hill-farms-single-barrel-bourbon",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Independent 100-proof Rock Hill Farms sample describes cherry, berries, baked apple, hay, vanilla, cinnamon and charred oak aroma; leather, oak, allspice, vanilla, toasted sugar and light cherry palate; creamy texture; oak, rye spice and evergreen-like finish.",
+          "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Reviewed 100-proof single-barrel sample, not the venue barrel. No caramel palate substituted, and toasted sugar/creaminess are sensory. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "straight-edge-bourbon",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "waffles",
+        "name": "Chicken and Waffles",
+        "reason": "The caramel note connects with bourbon maple syrup and the browned cheddar–cornbread waffle.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "waffles",
+        "name": "Chicken and Waffles",
+        "reason": "The 2016 reviewed Straight Edge fruit, caramel and warm spice palate may echo syrup and contrast chicken and cheddar waffle; mouth-filling texture offers a fuller direction.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://thewhiskeywash.com/bourbon/whiskey-review-straight-edge-bourbon/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "2016 independent wine-barrel-finished review records vanilla, caramel, brown sugar, blackberry, currant and oak aroma; fruit, caramel and warm spice palate; mouth-filling texture, oak and wine-like finish.",
+          "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact 2016 tasted Napa Cabernet-barrel-finished bourbon reference, not inspected venue batch or fixed proof. Wine-like taste is not added wine or residual sugar. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "smooth-ambler-contradiction-bourbon",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "waffles",
+        "name": "Chicken and Waffles",
+        "reason": "If the bottle matches this reference: The reference vanilla impressions offer an aromatic link to the menu’s bourbon maple syrup; chicken and the cheddar–cornbread waffle add savory contrast.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "waffles",
+        "name": "Chicken and Waffles",
+        "reason": "The reference’s wheat sweetness and rye spice may contrast savory chicken and cheddar cornbread; its fuller texture offers a different direction with bourbon maple syrup.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://smoothambler.com/our_spirits/smooth-ambler-contradiction/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Contradiction Bourbon producer gives oak, dried cherry, vanilla and cinnamon aroma; wheat sweetness, rye spice and leather palate; full viscous body and smooth finish of unspecified duration.",
+          "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact Contradiction Bourbon producer reference, not Contradiction Rye or actual venue bottle. Wheat sweetness is sensory and not measured sugar or ingredient determination. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "few-straight-bourbon",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "waffles",
+        "name": "Chicken and Waffles",
+        "reason": "The caramel note connects with bourbon maple syrup and the browned cheddar–cornbread waffle.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "waffles",
+        "name": "Chicken and Waffles",
+        "reason": "The reviewed batch’s corn, caramel and spice palate could echo the cornbread waffle and bourbon maple syrup, with tannic oak finish providing contrast. Confirm batch and intensity.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.breakingbourbon.com/review/few-bourbon-whiskey",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Specific Breaking Bourbon batch sample has cherry, caramel, seasoned wood, burnt sugar and grain aroma; corn/spice/caramel/vanilla palate; tannic, bitter oak and slight sweetness on finish; no separate body.",
+          "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. FEW reviewed batch 5/14, barrel 13-339, bottle 118, not confirmed venue or general current release profile. No measured bitterness, tannin or sugar. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "horse-soldier-straight-bourbon-whiskey",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "waffles",
+        "name": "Chicken and Waffles",
+        "reason": "The toffee note connects with bourbon maple syrup and the browned cheddar–cornbread waffle.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "waffles",
+        "name": "Chicken and Waffles",
+        "reason": "The 87-proof reference’s toasted corn, vanilla and honey palate may echo cheddar-cornbread waffle and bourbon maple syrup. Check actual sweetness and spirit intensity.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://horsesoldierbourbon.com/pages/our-bourbon",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Core Straight Bourbon producer gives toffee, sweet corn and apple aroma; vanilla/toasted corn/honey palate; full-bodied rich finish without separate closing flavor.",
+          "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Original 87-proof Straight Bourbon producer reference, not 95-proof Signature Small Batch or barrel-strength Reserve, or verified venue bottle. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "horse-soldier-small-batch-bourbon-whiskey",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "waffles",
+        "name": "Chicken and Waffles",
+        "reason": "The caramel note connects with bourbon maple syrup and the browned cheddar–cornbread waffle.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "waffles",
+        "name": "Chicken and Waffles",
+        "reason": "The Signature Small Batch reference’s caramel, nutmeg and oak palate could echo syrup and offer a baking-spice contrast to cheddar-cornbread waffle. Confirm expression.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://horsesoldierbourbon.com/pages/signature-bourbon",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Signature Small Batch producer gives butterscotch, ginger and cherry aroma; caramel, nutmeg and oak palate; full-bodied rich finish with no discrete closing flavor.",
+          "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact 95-proof wheated Signature Small Batch reference, not 87-proof Straight or variable Reserve or verified venue bottle; no implied age. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "horse-soldier-barrel-strength-bourbon-whiskey",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "waffles",
+        "name": "Chicken and Waffles",
+        "reason": "Toffee impressions may echo bourbon maple syrup and browned cheddar-cornbread waffle. Editorial suggestion.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "waffles",
+        "name": "Chicken and Waffles",
+        "reason": "The Reserve Barrel Strength reference’s toffee, ginger and stone-fruit palate could contrast savory cheddar and echo syrup. Its intensity can dominate the dish; confirm actual release.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://horsesoldierbourbon.com/pages/reserve-bourbon",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Reserve producer describes butterscotch, ginger and cherry aroma; toffee/ginger/stone fruit palate; full-bodied rich finish with variable strength and no discrete closing flavor.",
+          "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Named variable-proof barrel-strength Reserve, not a verified venue proof/bottle or either fixed-proof Horse Soldier expression. No age or intensity guarantee. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "slaughter-house-american-whiskey",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "waffles",
+        "name": "Chicken and Waffles",
+        "reason": "Butterscotch and honeyed impressions may echo bourbon maple syrup and browned waffle; editorial suggestion.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "waffles",
+        "name": "Chicken and Waffles",
+        "reason": "The August 2018 reviewed sample’s butterscotch, vanilla, raisin and baking-spice palate could echo syrup and contrast cheddar-cornbread waffle. Check dessert-like sweetness against savory chicken.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://whiskycast.com/ratings/slaughter-house-american-whiskey/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "2018 WhiskyCast 47% sample: butterscotch, vanilla, caramel, plum, raisin and spice aroma; baking spice, butterscotch, vanilla and raisin palate; long honeyed caramel, mild spice and charred oak finish.",
+          "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact August 2018 tasted wine-cask-finished reference, not verified venue bottle or current release. Flavor terms are sensory and no measured sugar/strength inference. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    }
+  ]
+}
