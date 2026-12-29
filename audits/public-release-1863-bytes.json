@@ -1,0 +1,441 @@
+{
+  "revision": 1863,
+  "sourceCommit": "a4db473de93469075eaf6b827e549c7c06e414b5",
+  "sourceTree": "c1626ddfe5d74358e449cdbdb7e6fd5693df2e04",
+  "results": [
+    {
+      "path": "assets/build-sheets/black-magic-lemonade.pdf",
+      "ok": true,
+      "expected": "a12509a862580fdad3eafb60f408e633f3b8a9e4156e039ab08b35fd0166272a",
+      "actual": "a12509a862580fdad3eafb60f408e633f3b8a9e4156e039ab08b35fd0166272a",
+      "bytes": 504293
+    },
+    {
+      "path": "assets/build-sheets/blanche-devereaux-vol-2.pdf",
+      "ok": true,
+      "expected": "79bf6c728dda042a159ca7ae01f3f8cb0ae5bfd506c972cea177f96c759cf694",
+      "actual": "79bf6c728dda042a159ca7ae01f3f8cb0ae5bfd506c972cea177f96c759cf694",
+      "bytes": 549874
+    },
+    {
+      "path": "assets/build-sheets/blanche-devereaux-vol-3.pdf",
+      "ok": true,
+      "expected": "ace00f9f977a9114f8f8bbe1a75cd85e59b29a5813cf90a11ddbc21b192ebe35",
+      "actual": "ace00f9f977a9114f8f8bbe1a75cd85e59b29a5813cf90a11ddbc21b192ebe35",
+      "bytes": 489548
+    },
+    {
+      "path": "assets/build-sheets/bourbon-peach-tea.pdf",
+      "ok": true,
+      "expected": "143909185eb488ff24022a7c32dbf0d77dc31d081dde43369bd2bdddc52407e9",
+      "actual": "143909185eb488ff24022a7c32dbf0d77dc31d081dde43369bd2bdddc52407e9",
+      "bytes": 540849
+    },
+    {
+      "path": "assets/build-sheets/breakfast-old-fashioned.pdf",
+      "ok": true,
+      "expected": "3373ca3482962703b7434aab6c9448e0e28a1652842a5f91a24b9c6d5d472756",
+      "actual": "3373ca3482962703b7434aab6c9448e0e28a1652842a5f91a24b9c6d5d472756",
+      "bytes": 672867
+    },
+    {
+      "path": "assets/build-sheets/depeache-mode.pdf",
+      "ok": true,
+      "expected": "3c6c00757a32d70ae87046ed57c42ef20362f205f4194768518b287c4f836cac",
+      "actual": "3c6c00757a32d70ae87046ed57c42ef20362f205f4194768518b287c4f836cac",
+      "bytes": 515211
+    },
+    {
+      "path": "assets/build-sheets/espresso-old-fashioned.pdf",
+      "ok": true,
+      "expected": "fa32f82e9e94997361c49d964a3772aa8ea46eb4f508c710cdd5cd9872214a0a",
+      "actual": "fa32f82e9e94997361c49d964a3772aa8ea46eb4f508c710cdd5cd9872214a0a",
+      "bytes": 523991
+    },
+    {
+      "path": "assets/build-sheets/fortunate-son.pdf",
+      "ok": true,
+      "expected": "b64cafae5eb57b37987d0dfbac506d4aa5523e3b89914158313799df21ea7e38",
+      "actual": "b64cafae5eb57b37987d0dfbac506d4aa5523e3b89914158313799df21ea7e38",
+      "bytes": 556490
+    },
+    {
+      "path": "assets/build-sheets/frozen-bourbon-milk-punch.pdf",
+      "ok": true,
+      "expected": "536536919d58e29962605609e45e419decbfd227c266d58ff3c351e827fe309e",
+      "actual": "536536919d58e29962605609e45e419decbfd227c266d58ff3c351e827fe309e",
+      "bytes": 521977
+    },
+    {
+      "path": "assets/build-sheets/frozen-hurricane.pdf",
+      "ok": true,
+      "expected": "6825b32ccb61d9f4de7e83bde44066686d078a7328e4fd4fe6f18e7eaea1770b",
+      "actual": "6825b32ccb61d9f4de7e83bde44066686d078a7328e4fd4fe6f18e7eaea1770b",
+      "bytes": 512194
+    },
+    {
+      "path": "assets/build-sheets/grasshopper.pdf",
+      "ok": true,
+      "expected": "47e6ea8b95642f400d4962283d3b82cf0ca65f55dcf5929f04de7a5944fe12f9",
+      "actual": "47e6ea8b95642f400d4962283d3b82cf0ca65f55dcf5929f04de7a5944fe12f9",
+      "bytes": 481175
+    },
+    {
+      "path": "assets/build-sheets/gris-gris-rita.pdf",
+      "ok": true,
+      "expected": "2ba7b71dd365482b6615583dde98047fbd641cc2d9b0abdf4dd9d1ba2f8102c6",
+      "actual": "2ba7b71dd365482b6615583dde98047fbd641cc2d9b0abdf4dd9d1ba2f8102c6",
+      "bytes": 545160
+    },
+    {
+      "path": "assets/build-sheets/hooo-lawd.pdf",
+      "ok": true,
+      "expected": "0e4c1900b149f88791e930b4584fa158c02d8ab07319089be106359f27ce46e3",
+      "actual": "0e4c1900b149f88791e930b4584fa158c02d8ab07319089be106359f27ce46e3",
+      "bytes": 534587
+    },
+    {
+      "path": "assets/build-sheets/jameoretto-sour.pdf",
+      "ok": true,
+      "expected": "f03eecf45a2635035a0d652eca37566ede4ddbe6251e1e760388d39a48e6851f",
+      "actual": "f03eecf45a2635035a0d652eca37566ede4ddbe6251e1e760388d39a48e6851f",
+      "bytes": 525048
+    },
+    {
+      "path": "assets/build-sheets/lavender-love.pdf",
+      "ok": true,
+      "expected": "a167d2527b076f634196abe6b9ebca94a52219cb6b12a524639bce58b0554e15",
+      "actual": "a167d2527b076f634196abe6b9ebca94a52219cb6b12a524639bce58b0554e15",
+      "bytes": 514200
+    },
+    {
+      "path": "assets/build-sheets/pimp-chalice.pdf",
+      "ok": true,
+      "expected": "6cb728a345f089ad559a591f84469e0b906f51e157569afc9db658b8e291c5ba",
+      "actual": "6cb728a345f089ad559a591f84469e0b906f51e157569afc9db658b8e291c5ba",
+      "bytes": 529944
+    },
+    {
+      "path": "assets/build-sheets/saint-vallencourt.pdf",
+      "ok": true,
+      "expected": "4d235fecaed356c9d1984e953e64a652f49bfed508163099c42194ce8441d803",
+      "actual": "4d235fecaed356c9d1984e953e64a652f49bfed508163099c42194ce8441d803",
+      "bytes": 465621
+    },
+    {
+      "path": "assets/build-sheets/shakeys-cajun-bloody-mary.pdf",
+      "ok": true,
+      "expected": "fa6cba5c9d1d98c2dbda00b67ce35c301d57961358ff794c9f7524f0ad485fab",
+      "actual": "fa6cba5c9d1d98c2dbda00b67ce35c301d57961358ff794c9f7524f0ad485fab",
+      "bytes": 794688
+    },
+    {
+      "path": "assets/build-sheets/snake-oil-saloon.pdf",
+      "ok": true,
+      "expected": "ffa0035830796cef7d0f351054c80d4be94310f691b1737c78baffefa9658655",
+      "actual": "ffa0035830796cef7d0f351054c80d4be94310f691b1737c78baffefa9658655",
+      "bytes": 534534
+    },
+    {
+      "path": "assets/build-sheets/the-big-lebowski.pdf",
+      "ok": true,
+      "expected": "bd8ee18d330cd57f78b3a84f9b55837f79ea6eb072135b196ffa0fb5797e9b58",
+      "actual": "bd8ee18d330cd57f78b3a84f9b55837f79ea6eb072135b196ffa0fb5797e9b58",
+      "bytes": 487814
+    },
+    {
+      "path": "assets/build-sheets/the-mixtress.pdf",
+      "ok": true,
+      "expected": "9d42e0b81b761435f2bdfa93376693f41e6e297127b3baa960a7464e24305ce8",
+      "actual": "9d42e0b81b761435f2bdfa93376693f41e6e297127b3baa960a7464e24305ce8",
+      "bytes": 521748
+    },
+    {
+      "path": "assets/build-sheets/turbo-lover-espresso-martini.pdf",
+      "ok": true,
+      "expected": "9c74836d988d77f84d90eb369700f760e0c364fe691223c06e05f3efab3c3c09",
+      "actual": "9c74836d988d77f84d90eb369700f760e0c364fe691223c06e05f3efab3c3c09",
+      "bytes": 642166
+    },
+    {
+      "path": "assets/build-sheets/verdita.pdf",
+      "ok": true,
+      "expected": "9dbd2cf964c94357a0ea975dfc0a215c2c7b19de48193ff5c71bcb17f6248bd9",
+      "actual": "9dbd2cf964c94357a0ea975dfc0a215c2c7b19de48193ff5c71bcb17f6248bd9",
+      "bytes": 500778
+    },
+    {
+      "path": "assets/build-sheets/voodoo-child.pdf",
+      "ok": true,
+      "expected": "7b028145a68261bf50544c9ca1efb51ecb8961143fea54496920b5d51683f852",
+      "actual": "7b028145a68261bf50544c9ca1efb51ecb8961143fea54496920b5d51683f852",
+      "bytes": 487667
+    },
+    {
+      "path": "assets/build-sheets/voodoo-smoked-old-fashioned.pdf",
+      "ok": true,
+      "expected": "51432d36bace719db80235b2c70fedeb136c312286e386679fc2216896d899c2",
+      "actual": "51432d36bace719db80235b2c70fedeb136c312286e386679fc2216896d899c2",
+      "bytes": 575669
+    },
+    {
+      "path": "assets/icons/voodoo-180.png",
+      "ok": true,
+      "expected": "9d44848330b3b5902a44090dfe8cdf928a4844a390103a71946d77e839e8e699",
+      "actual": "9d44848330b3b5902a44090dfe8cdf928a4844a390103a71946d77e839e8e699",
+      "bytes": 8345
+    },
+    {
+      "path": "assets/icons/voodoo-192.png",
+      "ok": true,
+      "expected": "336e48def81a85c14bc52ca636df45997d1cb514c34ec223afde9751ff42ec8e",
+      "actual": "336e48def81a85c14bc52ca636df45997d1cb514c34ec223afde9751ff42ec8e",
+      "bytes": 8999
+    },
+    {
+      "path": "assets/icons/voodoo-512.png",
+      "ok": true,
+      "expected": "4d7ba1695bab552fb556246e63f09bede3108cf3e91b4202e45db4ad39d3851f",
+      "actual": "4d7ba1695bab552fb556246e63f09bede3108cf3e91b4202e45db4ad39d3851f",
+      "bytes": 26901
+    },
+    {
+      "path": "assets/icons/voodoo.svg",
+      "ok": true,
+      "expected": "32640d71b3458a776d7d06aa9659704b735fe6759aa9345d897efbb47b6da536",
+      "actual": "32640d71b3458a776d7d06aa9659704b735fe6759aa9345d897efbb47b6da536",
+      "bytes": 503
+    },
+    {
+      "path": "data/drinks.json",
+      "ok": true,
+      "expected": "2f916b4f4dff2ef66a7b1db1297a653d10636a61247407e48477f0e7ab4e29f7",
+      "actual": "2f916b4f4dff2ef66a7b1db1297a653d10636a61247407e48477f0e7ab4e29f7",
+      "bytes": 3885207
+    },
+    {
+      "path": "data/food.json",
+      "ok": true,
+      "expected": "4aadb7abb226271c154447b979537e3fa4859d8bb1672deec2cebba2a8e50f34",
+      "actual": "4aadb7abb226271c154447b979537e3fa4859d8bb1672deec2cebba2a8e50f34",
+      "bytes": 62977
+    },
+    {
+      "path": "index.html",
+      "ok": true,
+      "expected": "b731289d7d0fd5cc8fc6968dfc08cfd6b65dbf77f6f66a718c69b8abded26629",
+      "actual": "b731289d7d0fd5cc8fc6968dfc08cfd6b65dbf77f6f66a718c69b8abded26629",
+      "bytes": 2907
+    },
+    {
+      "path": "js/app.js",
+      "ok": true,
+      "expected": "e73050f0dd69fb007a1bec292dc8c7aa99c1954dfc558789d151d8257fd74d2d",
+      "actual": "e73050f0dd69fb007a1bec292dc8c7aa99c1954dfc558789d151d8257fd74d2d",
+      "bytes": 1426230
+    },
+    {
+      "path": "js/build-sheets.js",
+      "ok": true,
+      "expected": "a55493963853d602ca70acee6ea7efc4fec0c58a8a3b6e2e691c3286e996e188",
+      "actual": "a55493963853d602ca70acee6ea7efc4fec0c58a8a3b6e2e691c3286e996e188",
+      "bytes": 45110
+    },
+    {
+      "path": "js/catalog.js",
+      "ok": true,
+      "expected": "f0200ef9ef523f5489fb53674aad15c561687626426e509fdafdb60376dbd489",
+      "actual": "f0200ef9ef523f5489fb53674aad15c561687626426e509fdafdb60376dbd489",
+      "bytes": 181567
+    },
+    {
+      "path": "js/data-schema.js",
+      "ok": true,
+      "expected": "f931b78aee47ef05ade1b79dbfd97e96074a35bd7b745e8ed18e02b7aa17c09a",
+      "actual": "f931b78aee47ef05ade1b79dbfd97e96074a35bd7b745e8ed18e02b7aa17c09a",
+      "bytes": 7772
+    },
+    {
+      "path": "js/data.js",
+      "ok": true,
+      "expected": "fe02c0a713f3fa6c0c96754def5a138e15af316fe816c1ed8e601cc637169331",
+      "actual": "fe02c0a713f3fa6c0c96754def5a138e15af316fe816c1ed8e601cc637169331",
+      "bytes": 1596
+    },
+    {
+      "path": "js/pairing-guidance.js",
+      "ok": true,
+      "expected": "8c246f33c086bf6eec54b5c2cf7fd3762807c32fd1ae321942bb12812711970f",
+      "actual": "8c246f33c086bf6eec54b5c2cf7fd3762807c32fd1ae321942bb12812711970f",
+      "bytes": 6372
+    },
+    {
+      "path": "js/provenance.js",
+      "ok": true,
+      "expected": "b54c89d5a113e92ecdeebe8c6a64ec5dbf741bf1e4cc27e5847b2666af700cea",
+      "actual": "b54c89d5a113e92ecdeebe8c6a64ec5dbf741bf1e4cc27e5847b2666af700cea",
+      "bytes": 404224
+    },
+    {
+      "path": "js/route.js",
+      "ok": true,
+      "expected": "ba146a4f0d9d64d7191c9fa20e59ce1e9bd3f8f91af295ddb8d8ac0420e1a7ac",
+      "actual": "ba146a4f0d9d64d7191c9fa20e59ce1e9bd3f8f91af295ddb8d8ac0420e1a7ac",
+      "bytes": 5052
+    },
+    {
+      "path": "js/storage.js",
+      "ok": true,
+      "expected": "64a4c24ce024633ac130bae015d8a041add4ecbbaaf604ea19318a83ab757c47",
+      "actual": "64a4c24ce024633ac130bae015d8a041add4ecbbaaf604ea19318a83ab757c47",
+      "bytes": 9747
+    },
+    {
+      "path": "js/style-guides.js",
+      "ok": true,
+      "expected": "4004b97daba8e57ee676f35986b9adc7f104415bd0841c70774013df7b4185f3",
+      "actual": "4004b97daba8e57ee676f35986b9adc7f104415bd0841c70774013df7b4185f3",
+      "bytes": 22411
+    },
+    {
+      "path": "manifest.webmanifest",
+      "ok": true,
+      "expected": "2da16551e41489aba7173f1c40fdde09be27fba0c377fc6adb29ed9206305ca2",
+      "actual": "2da16551e41489aba7173f1c40fdde09be27fba0c377fc6adb29ed9206305ca2",
+      "bytes": 565
+    },
+    {
+      "path": "styles.css",
+      "ok": true,
+      "expected": "a29f950f282366ec49236b90e4abf445c884456b0f0e48bcfcd99bbc5373d855",
+      "actual": "a29f950f282366ec49236b90e4abf445c884456b0f0e48bcfcd99bbc5373d855",
+      "bytes": 130524
+    },
+    {
+      "path": "sw.js",
+      "ok": true,
+      "expected": "0390037f59be045fc7844a43b863efeef41c93fcffc6a775649046ab0d107dce",
+      "actual": "0390037f59be045fc7844a43b863efeef41c93fcffc6a775649046ab0d107dce",
+      "bytes": 20028
+    },
+    {
+      "path": "README.md",
+      "ok": true,
+      "expected": "03570c81a6043075cdb2410604654c6cfb7b125fedfb64d88272ae0d9f030155",
+      "actual": "03570c81a6043075cdb2410604654c6cfb7b125fedfb64d88272ae0d9f030155",
+      "bytes": 20798
+    },
+    {
+      "path": "NEXT_SESSION.md",
+      "ok": true,
+      "expected": "35760570d3e80c1c6fdede0100d81d275beb8c71aef77e4a52fd5eafcff9998c",
+      "actual": "35760570d3e80c1c6fdede0100d81d275beb8c71aef77e4a52fd5eafcff9998c",
+      "bytes": 7586
+    },
+    {
+      "path": "RELEASE_NOTES.md",
+      "ok": true,
+      "expected": "d6d45be0e07d7b22314c0600c88a86a0286dd2d38d4f87bd6676d4dafab28778",
+      "actual": "d6d45be0e07d7b22314c0600c88a86a0286dd2d38d4f87bd6676d4dafab28778",
+      "bytes": 5088
+    },
+    {
+      "path": "tests/browser/layout.html",
+      "ok": true,
+      "expected": "121d497c0ce8908e08dd847bcee9ba5462ecdcff7b286bbae955babd0307e498",
+      "actual": "121d497c0ce8908e08dd847bcee9ba5462ecdcff7b286bbae955babd0307e498",
+      "bytes": 15851
+    },
+    {
+      "path": "tests/browser/layout-probe.mjs",
+      "ok": true,
+      "expected": "200904b49e982bf3778b3f88f892ef6a93f5b203c4a53154a98f41281de81339",
+      "actual": "200904b49e982bf3778b3f88f892ef6a93f5b203c4a53154a98f41281de81339",
+      "bytes": 61267
+    },
+    {
+      "path": "audits/release-1852.md",
+      "ok": true,
+      "expected": "fc67b8c5bef02f248128c51053b0c32102bb8a04f88ff9976e6a688f810c0845",
+      "actual": "fc67b8c5bef02f248128c51053b0c32102bb8a04f88ff9976e6a688f810c0845",
+      "bytes": 2141
+    },
+    {
+      "path": "audits/public-release-1852-bytes.json",
+      "ok": true,
+      "expected": "97a361920e2af42fd791628c8cc188baf2e4d1499adaf4b77375c45954afca44",
+      "actual": "97a361920e2af42fd791628c8cc188baf2e4d1499adaf4b77375c45954afca44",
+      "bytes": 15027
+    },
+    {
+      "path": "CHECKPOINT_HANDOFF_through-1852.md",
+      "ok": true,
+      "expected": "855528d1b59976ab4aa3855f0bea4b7db3c0515cc40a6af415c79e69f3b7b351",
+      "actual": "855528d1b59976ab4aa3855f0bea4b7db3c0515cc40a6af415c79e69f3b7b351",
+      "bytes": 7511
+    },
+    {
+      "path": "audits/checkpoint-handoff-through-1852.json",
+      "ok": true,
+      "expected": "8cd2086743b1bf02fe6d00293e66ba5f9778f5c188b42a765c05b0afe5a2f4bf",
+      "actual": "8cd2086743b1bf02fe6d00293e66ba5f9778f5c188b42a765c05b0afe5a2f4bf",
+      "bytes": 535
+    },
+    {
+      "path": "audits/related-reading-scale-1853.md",
+      "ok": true,
+      "expected": "89325496d0f119a3a32112d88c1c79e497ad6c92fe09b136b25192cd2ca3593f",
+      "actual": "89325496d0f119a3a32112d88c1c79e497ad6c92fe09b136b25192cd2ca3593f",
+      "bytes": 1180
+    },
+    {
+      "path": "audits/requested-pairing-jumps-1856.md",
+      "ok": true,
+      "expected": "3cc59d85d2b506a828a9acc3806b00e79c383f0d0b5ab0c25ee60dbf8cc9b020",
+      "actual": "3cc59d85d2b506a828a9acc3806b00e79c383f0d0b5ab0c25ee60dbf8cc9b020",
+      "bytes": 918
+    },
+    {
+      "path": "audits/related-reader-recovery-1857.md",
+      "ok": true,
+      "expected": "ea352064b2c9936066339b1ccb5b480ef23a60ca5d421659ab68ea72b230ea68",
+      "actual": "ea352064b2c9936066339b1ccb5b480ef23a60ca5d421659ab68ea72b230ea68",
+      "bytes": 805
+    },
+    {
+      "path": "audits/shortlist-reader-recovery-1859.md",
+      "ok": true,
+      "expected": "2d2ce258d31815d5c940719c95bab02be47d219206353353edca61202d12b564",
+      "actual": "2d2ce258d31815d5c940719c95bab02be47d219206353353edca61202d12b564",
+      "bytes": 741
+    },
+    {
+      "path": "audits/retry-copy-freshness-1860.md",
+      "ok": true,
+      "expected": "244ec625e89c74e5068bb9d9d4d81e5a5a0673ae928fdbd50b514fd442c24d9e",
+      "actual": "244ec625e89c74e5068bb9d9d4d81e5a5a0673ae928fdbd50b514fd442c24d9e",
+      "bytes": 671
+    },
+    {
+      "path": "audits/pairing-strength-gap-copy-1861.md",
+      "ok": true,
+      "expected": "556079c0c4d2eeccad519cc6c46ac6353515c576a8194d07029e5b63d4559087",
+      "actual": "556079c0c4d2eeccad519cc6c46ac6353515c576a8194d07029e5b63d4559087",
+      "bytes": 709
+    },
+    {
+      "path": "audits/strength-gap-reader-recovery-1862.md",
+      "ok": true,
+      "expected": "3c7cbc54a46a5a45176114a7afb1b802f4af8e57bd75fb3cc728a9295e68ce11",
+      "actual": "3c7cbc54a46a5a45176114a7afb1b802f4af8e57bd75fb3cc728a9295e68ce11",
+      "bytes": 479
+    },
+    {
+      "path": "audits/service-guide-recovery-1863.md",
+      "ok": true,
+      "expected": "94ebf88680865d6d09054f5ab3327b32e196eaab30b7afff93431db23b36f3d5",
+      "actual": "94ebf88680865d6d09054f5ab3327b32e196eaab30b7afff93431db23b36f3d5",
+      "bytes": 739
+    }
+  ]
+}

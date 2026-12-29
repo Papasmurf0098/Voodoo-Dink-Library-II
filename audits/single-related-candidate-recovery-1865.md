@@ -1,0 +1,2 @@
+# Single related candidate scope recovery 1865
+Synthetic explicit Cajun Ribeye candidate filter with “bourbon” during optional food failure broadened silently to eight ordinary results rather than withholding uncertain dish matches. Preserve exact validated single related candidate scope in dormant history (existing two-dish recovery unchanged). During failure show no broadened results, explain menu dependency; after retry restore same query, scope, exact result IDs and selected comparison. Actual native offline/physical-device test not established. Catalog unchanged.
