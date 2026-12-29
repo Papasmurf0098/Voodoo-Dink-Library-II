@@ -11,7 +11,7 @@ test('five exact ordinary meal shortcuts appear under Menu and dishes, preservin
   const h=u.$('#searchQuestionHelp'),all=[...h.querySelectorAll('[data-action="search-question-example"]')],group=h.querySelector('.search-question-group'),buttons=[...group.querySelectorAll('[data-action="search-question-example"]')];
   const prior=all.filter(b=>Number(b.dataset.example)<67).map(b=>[Number(b.dataset.example),b.textContent]).sort((a,b)=>a[0]-b[0]);
   assert.equal(prior.length,67);assert.equal(createHash('sha256').update(JSON.stringify(prior)).digest('hex'),'d2ae494babbd14517bb25687a72026d3bb5a41663d7c8a54300331988f37b5b0');
-  assert.equal(all.length,74);assert.equal(new Set(all.map(b=>b.dataset.example)).size,74);assert.equal(h.querySelectorAll('.search-question-group').length,3);
+  assert.equal(all.length,76);assert.equal(new Set(all.map(b=>b.dataset.example)).size,76);assert.equal(h.querySelectorAll('.search-question-group').length,3);
   assert.deepEqual(buttons.slice(4).map(b=>[Number(b.dataset.example),b.textContent]),cases.map(([q],i)=>[67+i,q]));
   assert.equal(group.querySelector('.search-question-explanation').open,false);
  }finally{u.close();}

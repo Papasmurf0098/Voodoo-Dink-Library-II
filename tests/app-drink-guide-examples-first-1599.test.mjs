@@ -25,7 +25,7 @@ test('drink guide jumps land on a short scoped note and runnable examples before
    assert.equal(u.win.location.href,origin);
   }
   for(const i of [0,4,5])assert.equal(u.$('#searchQuestionSubtopic'+i+'Title').parentElement.querySelector('.search-question-explanation'),null);
-  const all=[...help.querySelectorAll('[data-action="search-question-example"]')];assert.equal(all.length,74);assert.equal(new Set(all.map(b=>b.dataset.example)).size,74);
+  const all=[...help.querySelectorAll('[data-action="search-question-example"]')];assert.equal(all.length,76);assert.equal(new Set(all.map(b=>b.dataset.example)).size,76);
   const example=u.$('#searchQuestionSubtopic3Title').parentElement.querySelector('[data-action="search-question-example"]');example.click();assert.equal(help.open,false);assert.equal(u.$('#searchInput').value,example.textContent);assert.equal(new URL(u.win.location.href).searchParams.get('family'),'Wine');
  }finally{u.close();}
 });
