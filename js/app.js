@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1735;
+const APP_REVISION = 1736;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -14030,8 +14030,16 @@ function selectedFoodCopyLines(dish){
     'Menu wording only; not a complete recipe or allergen verification. Confirm current ingredients, preparation and availability.',
     ...dishHistoricalMenuCopyLines(dish)];
 }
+function selectedFoodCopyQueryAllowed(){
+  if(!state.query.trim())return true;
+  const query=normalizeText(state.query);
+  // Only a unique ordinary public drink name may coexist with this menu
+  // reference. Never replace an exact food, ambiguous or private question.
+  const drink=exactListedDrinkName(query);
+  return Boolean(drink&&!exactListedDishName(query)&&drink.pairings?.restaurant?.some(pair=>pair.dishId===state.dish));
+}
 function selectedFoodCopyProspect(){
-  if(!programReferenceChooserAllowed()||state.foodUnavailable||state.query.trim()||
+  if(!programReferenceChooserAllowed()||state.foodUnavailable||!selectedFoodCopyQueryAllowed()||
      document.querySelector('#selectedDish').hidden||!document.querySelector('#dishNamedPriceReference').hidden)return null;
   const dish=ordinaryFoodCopyDish(state.dish);
   if(!dish)return null;
