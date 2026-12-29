@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1711;
+const APP_REVISION = 1713;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -3870,7 +3870,15 @@ function namedStudyActionLabel(label,pair){
 function placeNamedStudyAction(pools){
   const actions=['study-start','study-start-build-field','study-start-pairing','study-start-price','study-start-strength-source'];
   for(const action of actions){
-    const button=document.querySelector('[data-action="'+action+'"]');
+    const button=studyLabelButton(action);
+    // If the shell replaces a moved control, retain its original home but
+    // never reinsert the detached node or create a duplicate action.
+    for(const [old,marker] of namedStudyActionHomes){
+      if(old===button||old.dataset.action!==action)continue;
+      namedStudyActionHomes.delete(old);
+      if(button&&marker.isConnected&&!namedStudyActionHomes.has(button))namedStudyActionHomes.set(button,marker);
+      else marker.remove();
+    }
     if(!button||namedStudyActionHomes.get(button)?.isConnected)continue;
     const marker=document.createComment('named-study-home');
     button.before(marker);namedStudyActionHomes.set(button,marker);
@@ -3879,7 +3887,7 @@ function placeNamedStudyAction(pools){
   const mode=pair?namedPracticeMode({...pair,practice:true}):'';
   const pool=mode?pools[mode]:null,exactPool=pool?.length===2&&pair&&pool.every(entry=>[pair.entry.id,pair.second.id].includes(entry.id));
   const target=mode&&exactPool&&availableStudySelections[mode]?.count===2&&!studyRound&&!state.selectedId&&!searchTimer&&!searchComposing&&!answer.hidden&&!answer.disabled
-    ?document.querySelector('[data-action="'+STUDY_CONTROLS[mode][0]+'"]'):null;
+    ?studyLabelButton(STUDY_CONTROLS[mode][0]):null;
   const eligible=target&&!target.hidden&&!target.disabled?target:null;
   const focused=document.activeElement,wasFocused=namedStudyActionHomes.has(focused);
   // Move one existing action, never create a duplicate or change the pool.
@@ -5292,7 +5300,7 @@ function updateStudyCheckpointSelections(pools,{replace=false}={}){
   return changedPracticeSources;
 }
 function updateLocalDishStudyButton(mode,pool){
-  const dishPriceButton=document.querySelector('[data-action="study-start-'+mode+'"]');
+  const dishPriceButton=studyLabelButton('study-start-'+mode);
   const disabled=!pool.length,hidden=disabled||Boolean(studyRound);
   if(dishPriceButton.disabled!==disabled)dishPriceButton.disabled=disabled;
   if(dishPriceButton.hidden!==hidden)dishPriceButton.hidden=hidden;
@@ -5321,7 +5329,7 @@ function showChangedStudySources(changedPracticeSources){
   }
 }
 function updateSourcedStrengthStudyButton(){
-  const button=document.querySelector('[data-action="study-start-strength-source"]'),all=availableStudySelections.strength,source=availableStudySelections['strength-source'];
+  const button=studyLabelButton('study-start-strength-source'),all=availableStudySelections.strength,source=availableStudySelections['strength-source'];
   const paused=source&&pausedStudyRounds.get(currentStudyCheckpointSlot('strength-source',source.key));
   button.disabled=!(source?.count&&(namedStrengthStudyPair()||source.count<(all?.count||0)||paused?.key===source.key));
   button.hidden=button.disabled||Boolean(studyRound);
@@ -5334,32 +5342,32 @@ function syncStudySelection(results,navigationCounts) {
     style:getStyleStudyCards(state.family,state.category),terms:getTermStudyCards(results),products:productPracticePool(results,navigationCounts),price:publishedPriceStudyPool(results),strength:strengths,'strength-source':referenceStrengthStudyPool(results,true),'dish-price':dishPriceStudyPool(),'dish-details':dishDetailStudyPool(),
   };
   const changedPracticeSources=updateStudyCheckpointSelections(pools,{replace:true});
-  const button = document.querySelector('[data-action="study-start"]');
-  const buildButton = document.querySelector('[data-action="study-start-build"]');
-  const pairingButton = document.querySelector('[data-action="study-start-pairing"]');
+  const button = studyLabelButton('study-start');
+  const buildButton = studyLabelButton('study-start-build');
+  const pairingButton = studyLabelButton('study-start-pairing');
   button.disabled = !(referencePracticeSelected()?pools.reference:pools.tasting).length;
   pairingButton.disabled = !pools.pairing.length;
   pairingButton.hidden = !pools.pairing.length || Boolean(studyRound);
   pairingButton.title = namedPairingStudyPair()&&pools.pairing.length===2?'Practice both reviewed pairing reasons for the named dish':'Recall editorial pairing reasons and caveats for this dish';
   buildButton.disabled = !pools.build.length;
   buildButton.hidden = !pools.build.length || Boolean(studyRound);
-  const buildFieldButton=document.querySelector('[data-action="study-start-build-field"]');
+  const buildFieldButton=studyLabelButton('study-start-build-field');
   buildFieldButton.disabled=!pools['build-field'].length;buildFieldButton.hidden=buildFieldButton.disabled||Boolean(studyRound);
   buildFieldButton.title=namedOriginalFieldStudyPair()&&pools['build-field'].length===2?'Practice only the requested field from the two exact original sources':'Practice only the selected original training field; full builds remain separate';
-  const recordedButton=document.querySelector('[data-action="study-start-recorded-ingredients"]');recordedButton.disabled=!pools['recorded-ingredients'].length;recordedButton.hidden=recordedButton.disabled||Boolean(studyRound);recordedButton.title='Recall the recorded ingredient lists in this selection, not the current recipe or allergens';
-  const termsButton=document.querySelector('[data-action="study-start-terms"]');
+  const recordedButton=studyLabelButton('study-start-recorded-ingredients');recordedButton.disabled=!pools['recorded-ingredients'].length;recordedButton.hidden=recordedButton.disabled||Boolean(studyRound);recordedButton.title='Recall the recorded ingredient lists in this selection, not the current recipe or allergens';
+  const termsButton=studyLabelButton('study-start-terms');
   const termContext=state.family!=='All'||state.category!=='All'||state.trainingOnly||state.scope!=='all'||Boolean(normalizeText(state.query)||state.dish||state.menuSection);
   termsButton.disabled=!pools.terms.length||!termContext;
   termsButton.hidden=termsButton.disabled||Boolean(studyRound);
   termsButton.title='Recall sourced ingredient and technique terms in these profiles';
-  const productButton=document.querySelector('[data-action="study-start-products"]');
+  const productButton=studyLabelButton('study-start-products');
   productButton.disabled=!pools.products.length||!termContext;
   productButton.hidden=productButton.disabled||Boolean(studyRound);
   productButton.title='Recall named ingredient product references in this selection';
-  const priceButton=document.querySelector('[data-action="study-start-price"]');
+  const priceButton=studyLabelButton('study-start-price');
   priceButton.disabled=!pools.price.length;priceButton.hidden=priceButton.disabled||Boolean(studyRound);
   priceButton.title = namedPriceStudyPair()&&pools.price.length===2?'Practice the two exact prices for one shared regular placement':'Recall dated published menu price references within this exact selection';
-  const strengthButton=document.querySelector('[data-action="study-start-strength"]');strengthButton.disabled=!pools.strength.length;strengthButton.hidden=strengthButton.disabled||Boolean(studyRound);
+  const strengthButton=studyLabelButton('study-start-strength');strengthButton.disabled=!pools.strength.length;strengthButton.hidden=strengthButton.disabled||Boolean(studyRound);
   strengthButton.title='Recall numeric product references only, not measured venue pours';
   updateSourcedStrengthStudyButton();
   updateLocalDishStudyButton('dish-price',pools['dish-price']);

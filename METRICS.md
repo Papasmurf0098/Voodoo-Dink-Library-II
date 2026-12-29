@@ -100,3 +100,5 @@ Live1700:3445/zone;320×568/200%,65/66 sourced;810 active notes. [QA](audits/rel
 [1597](METRICS_HISTORY_through-1597.md)
 
 1712: [Measured render phases](audits/service-render-phases-1712.md); JSDOM diagnosis, not phone timing.
+
+1713: [Study-control cost](audits/study-control-cost-1713.md); 36→2 lookups, duplicate2→1; study phase 693.81→99.06ms synthetic, no overall speedup claim.
