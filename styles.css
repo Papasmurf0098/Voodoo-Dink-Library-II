@@ -1457,5 +1457,5 @@ details[data-pairing-evidence-dish] .source-links a { display: flex; align-items
 }
 
 /* Optional exact related-dish cue uses existing card reading order. */
-.related-card > .related-pairing-match { color: var(--green); font-size: .8125rem; line-height: 1.4; margin-top: 6px; overflow-wrap: anywhere; }
+.related-card > .related-pairing-match { color: var(--green); font-size: .8125rem; line-height: 1.4; margin-bottom: 6px; overflow-wrap: anywhere; }
 #profileRelated:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }

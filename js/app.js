@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1866;
+const APP_REVISION = 1867;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -11295,10 +11295,10 @@ function relatedMarkup(origin,related,selection,dishes) {
         <button class="related-card" data-drink-id="${escapeAttribute(entry.id)}"${scoped?' data-related-pairing-match="'+selection.reviewedIds.has(entry.id)+'"':''}>
           <small>${escapeHtml(entry.category)}${entry.menu?.status==='not-found'?' · Historical reference':exactMenuQualifierLabel(getWhiskeyMenuAvailabilityQualifier(entry))?' · '+escapeHtml(exactMenuQualifierLabel(getWhiskeyMenuAvailabilityQualifier(entry))):''}</small>
           <strong>${escapeHtml(entry.name)}</strong>
+          ${scoped&&selection.reviewedIds.has(entry.id)?'<small class="related-pairing-match">'+(dishes.length===2?'Both reviewed dish pairings':'Reviewed dish pairing')+'</small>':''}
           <span>${flavorPreviewMarkup(entry)}</span>
           ${entry._previewScope?previewReferenceMarkup(entry):''}
           ${relatedReasonMarkup(origin,entry)}
-          ${scoped&&selection.reviewedIds.has(entry.id)?'<small class="related-pairing-match">'+(dishes.length===2?'Both reviewed dish pairings':'Reviewed dish pairing')+'</small>':''}
         </button>`).join('')}</div>
     </section>`;
 }
