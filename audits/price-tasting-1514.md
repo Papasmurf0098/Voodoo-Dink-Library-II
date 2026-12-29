@@ -159,3 +159,6 @@ When the comparison candidate intersection is empty, count each of the two exact
 
 ### 1569 — one tap from exact ingredient answer to same Library comparison cohort
 The compact source answer now offers the actual number of other eligible exact matches, with no shortcut for a sole match or ordinary search. Opens comparison already restricted to the exact current library selection rather than opening generic candidates and asking for another filter tap. Price and exact phrase(s) retained, selected comparison preserved. Reciprocal shortcut from both candidate list and compact candidate evidence returns directly to the original ingredient or priced answer. Count validated before action. No source data or storage changes.
+
+### 1570 — preserve working service documentation across archives
+PR352's initial full CI failed six existing README assertions in both time zones; archiving had shortened the user-facing table navigation instructions. Restored the exact full guide from verified1554 and compacted only historical index groups, retaining all original archive links and identifiers. Existing fail-closed test coverage unchanged; all affected guide and archive tests pass (16 per zone) on the corrected exact release1568 tree. Preserve the guide when compacting documents; run the existing guide tests before pushing any README changes. New full CI required.
