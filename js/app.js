@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1844;
+const APP_REVISION = 1845;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -7725,7 +7725,7 @@ function dishExampleCopyText(picks,mode='examples'){
   const dish=state.food.find(item=>item.id===state.dish&&item.status==='listed');
   if(!dish||picks.some(({pair})=>pair.dishId!==dish.id||!pair.reason||!pair.editorialReview||!safeUrl(pair.sourceUrl)||!safeUrl(pair.editorialReview.drinkSourceUrl)||!safeUrl(pair.editorialReview.foodSourceUrl)))return '';
   const matched=mode==='matches';
-  return ['Reviewed '+mode+' · '+dish.name,'The exact displayed '+(matched?'matching profiles':'example shortlist')+', not an overall ranking. Confirm actual bottle or recipe, preparation and current availability.',...picks.map(({entry,pair})=>formatPairingReferenceText(entry,pair,{includeHistorical:false})),...dishHistoricalMenuCopyLines(dish)].join('\n\n');
+  return ['Reviewed '+mode+' · '+dish.name,'The exact displayed '+(matched?'matching profiles':'example shortlist')+', not an overall ranking. Confirm actual bottle or recipe, preparation and current availability.',...picks.map(({entry,pair})=>formatPairingReferenceText(entry,pair,{includeHistorical:false,requestedEvidence:formatBeverageMenuScopeLines(entry)})),...dishHistoricalMenuCopyLines(dish)].join('\n\n');
 }
 function renderDishExampleCopy(picks,mode='examples'){
   const {host,button,fallback}=dishExampleCopyControls(),text=dishExampleCopyText(picks,mode);
@@ -9398,7 +9398,7 @@ function currentComparisonPairingCopy(output){
   const ids=shared&&choice===shared.id?[shared.primary.id,shared.second.id]:[comparisonDishId(choice)].filter(Boolean);
   const selection=comparisonPairingCopySelection([left,right],ids);
   if(!selection)return null;
-  const text=[left.name+' vs '+right.name,'Separate recorded editorial pairing references, not a tested comparison, ranking or venue endorsement.',...selection.groups.flatMap(({dish,options})=>['',dish.name,...options.flatMap(({entry,pair})=>['',pair?formatPairingReferenceText(entry,pair,{includeHistorical:false}):entry.name+' with '+dish.name+': No reviewed suggestion recorded. Missing evidence is not incompatibility.']),...dishHistoricalMenuCopyLines(dish)])].join('\n');
+  const text=[left.name+' vs '+right.name,'Separate recorded editorial pairing references, not a tested comparison, ranking or venue endorsement.','Drink menu evidence:',...[left,right].flatMap(entry=>[entry.name,...formatBeverageMenuScopeLines(entry)]),...selection.groups.flatMap(({dish,options})=>['',dish.name,...options.flatMap(({entry,pair})=>['',pair?formatPairingReferenceText(entry,pair,{includeHistorical:false}):entry.name+' with '+dish.name+': No reviewed suggestion recorded. Missing evidence is not incompatibility.']),...dishHistoricalMenuCopyLines(dish)])].join('\n');
   return {...selection,text};
 }
 async function copyPublicComparisonPairing(actionTarget){
