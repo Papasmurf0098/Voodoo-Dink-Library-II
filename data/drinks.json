@@ -8887,9 +8887,19 @@
           {
             "dishId": "filet",
             "name": "Filet",
-            "reason": "Roasted nuts and dried fruit may contrast with beef and bourbon jus. Editorial suggestion.",
+            "reason": "Roasted peanut and baked apricot impressions offer a fuller, nutty-fruit contrast to the rich steak, with a touch of pepper beside chili butter.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.lispirits.com/spirits/rough-rider-straight/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Producer page attributes a rounded, rich palate with peanut, apricot, fig and pepper impressions to a named reviewer of Double Cask Straight Bourbon.",
+              "dishFacts": "Filet is listed under Wood-Fired; the shared menu header specifies steaks served with bourbon au jus and chili butter. Doneness, sauce recipe, dose and perceived spice are not established.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Double Cask reference, not another Rough Rider expression. Peanut is a tasting descriptor, not an ingredient claim or allergen determination; confirm actual bottle. Tasting impressions are not measured sugar or sweetness content. Ethanol/capsaicin evidence is mechanistic, not a direct test of this pairing; actual heat may vary."
+            }
           }
         ]
       },
@@ -9481,9 +9491,19 @@
           {
             "dishId": "filet",
             "name": "Filet",
-            "reason": "Sweet spice and fig notes may contrast with filet and bourbon jus; editorial suggestion.",
+            "reason": "Fig and allspice impressions offer a sweet-spiced aromatic contrast to the beef and jus, with a warm finish beside chili butter.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://sites.salsify.com/c1f255a9-992a-490a-af17-0a225b7fbc83/c05cce1a-ed46-4743-a214-750a539b4a1f/product/60308001/TX-Whiskey-Straight-Bourbon-Whiskey-750-ml-Bottle-90-Proof/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Supplier reference for TX Straight Bourbon records fig, allspice and brown sugar on the palate and floral/maple/cinnamon aromatics.",
+              "dishFacts": "Filet is listed under Wood-Fired; the shared menu header specifies steaks served with bourbon au jus and chili butter. Doneness, sauce recipe, dose and perceived spice are not established.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact straight bourbon reference, not TX Blended or a cask-finished release; confirm actual bottle. Tasting impressions are not measured sugar or sweetness content. Ethanol/capsaicin evidence is mechanistic, not a direct test of this pairing; actual heat may vary."
+            }
           }
         ]
       },
@@ -26084,9 +26104,19 @@
           {
             "dishId": "filet",
             "name": "Filet",
-            "reason": "Beef and bourbon jus offer a savory contrast to the fruit-led reference profile.",
+            "reason": "Toffee and oak impressions complement the savory beef and bourbon jus, with dark fruit and anise giving contrast. Consider combined warmth if the chili butter is pronounced.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.buffalotracedistillery.com/our-brands/bourbon/buffalo-trace-bourbon/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "The flagship reference moves from brown-sugar and spice impressions into oak, toffee, dark fruit and anise.",
+              "dishFacts": "Filet is listed under Wood-Fired; the shared menu header specifies steaks served with bourbon au jus and chili butter. Doneness, sauce recipe, dose and perceived spice are not established.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Current flagship reference; the producer page includes more than one market strength, so confirm actual bottle. Tasting impressions are not measured sugar or sweetness content. Ethanol/capsaicin evidence is mechanistic, not a direct test of this pairing; actual heat may vary."
+            }
           }
         ]
       },
@@ -26482,9 +26512,19 @@
           {
             "dishId": "filet",
             "name": "Filet",
-            "reason": "Beef and bourbon jus offer a savory contrast to the fruit-led reference profile.",
+            "reason": "Pear and apple impressions offer a fresher fruit contrast to the rich beef and jus; gentle spice is an alternative to a heavier oak-led profile.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.fourrosesbourbon.com/bourbon/four-roses-bourbon",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "The producer identifies apple and pear on the mellow core reference palate and gentle floral spice and honey on the nose.",
+              "dishFacts": "Filet is listed under Wood-Fired; the shared menu header specifies steaks served with bourbon au jus and chili butter. Doneness, sauce recipe, dose and perceived spice are not established.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. The cited sensory description is for the 80-proof core release, not the separate 100-proof release. Confirm actual bottle and strength. Tasting impressions are not measured sugar or sweetness content. Ethanol/capsaicin evidence is mechanistic, not a direct test of this pairing; actual heat may vary."
+            }
           }
         ]
       },
@@ -29868,9 +29908,19 @@
           {
             "dishId": "filet",
             "name": "Filet",
-            "reason": "Beef and bourbon jus offer a savory contrast to the fruit-led reference profile.",
+            "reason": "Caramel and stone fruit contrast the savory steak, while smoky depth and an oak-led finish may connect with the wood-fired preparation.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://michters.com/kentucky-straight-bourbon/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "The producer gives an overall profile of caramel, vanilla, stone fruit and smoke, assigning oak to the finish.",
+              "dishFacts": "Filet is listed under Wood-Fired; the shared menu header specifies steaks served with bourbon au jus and chili butter. Doneness, sauce recipe, dose and perceived spice are not established.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Overall producer notes are not separately stage-assigned except oak in the finish; confirm actual bottle. Tasting impressions are not measured sugar or sweetness content. Ethanol/capsaicin evidence is mechanistic, not a direct test of this pairing; actual heat may vary."
+            }
           }
         ]
       },
@@ -30664,9 +30714,19 @@
           {
             "dishId": "filet",
             "name": "Filet",
-            "reason": "Beef and bourbon jus offer a savory contrast to the fruit-led reference profile.",
+            "reason": "Roasted coffee and mature oak offer a darker, bolder complement to beef and bourbon jus than a light fruit-led bourbon. Consider warmth alongside chili butter.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://shop.oldforester.com/old-forester-1897-bottled-in-bod-750-ml/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "The exact 1897 producer reference includes coffee, mature oak, spiced dark fruit, and a substantial palate; the finish remains fruit-, spice- and oak-led.",
+              "dishFacts": "Filet is listed under Wood-Fired; the shared menu header specifies steaks served with bourbon au jus and chili butter. Doneness, sauce recipe, dose and perceived spice are not established.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact 1897 Bottled in Bond, not other Whisky Row expressions. Confirm actual bottle and strength. Tasting impressions are not measured sugar or sweetness content. Ethanol/capsaicin evidence is mechanistic, not a direct test of this pairing; actual heat may vary."
+            }
           }
         ]
       },
@@ -55294,7 +55354,7 @@
           {
             "dishId": "raw-oysters",
             "name": "Raw Oysters",
-            "reason": "If the Valdadige Pinot Grigio is poured, its bright acidity and crisp texture offer a fresher contrast to the oysters; lemon is an aroma in the reference, not a confirmed accompaniment.",
+            "reason": "If the Valdadige Pinot Grigio is poured, its bright acidity and crisp texture offer a contrast to oyster salinity; lemon is an aroma in the reference, not a confirmed accompaniment.",
             "sourceUrl": "https://voodoobayou.com/menu/",
             "conditional": true,
             "editorialReview": {
@@ -55487,7 +55547,7 @@
           {
             "dishId": "raw-oysters",
             "name": "Raw Oysters",
-            "reason": "The dry, bright, balanced Pinot Grigio reference is a fresh accompaniment to raw oysters; the apple aroma adds fruit interest without asserting a specific apple palate or an oak style.",
+            "reason": "The reference’s bright, dry style offers a contrast to oyster salinity; specific body weight and oak intensity are not asserted.",
             "sourceUrl": "https://voodoobayou.com/menu/",
             "conditional": true,
             "editorialReview": {

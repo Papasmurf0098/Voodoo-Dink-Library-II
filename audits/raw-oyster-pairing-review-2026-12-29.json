@@ -61,7 +61,7 @@
       "after": {
         "dishId": "raw-oysters",
         "name": "Raw Oysters",
-        "reason": "If the Valdadige Pinot Grigio is poured, its bright acidity and crisp texture offer a fresher contrast to the oysters; lemon is an aroma in the reference, not a confirmed accompaniment.",
+        "reason": "If the Valdadige Pinot Grigio is poured, its bright acidity and crisp texture offer a contrast to oyster salinity; lemon is an aroma in the reference, not a confirmed accompaniment.",
         "sourceUrl": "https://voodoobayou.com/menu/",
         "conditional": true,
         "editorialReview": {
@@ -90,7 +90,7 @@
       "after": {
         "dishId": "raw-oysters",
         "name": "Raw Oysters",
-        "reason": "The dry, bright, balanced Pinot Grigio reference is a fresh accompaniment to raw oysters; the apple aroma adds fruit interest without asserting a specific apple palate or an oak style.",
+        "reason": "The reference’s bright, dry style offers a contrast to oyster salinity; specific body weight and oak intensity are not asserted.",
         "sourceUrl": "https://voodoobayou.com/menu/",
         "conditional": true,
         "editorialReview": {
