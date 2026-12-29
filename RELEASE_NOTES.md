@@ -2,6 +2,7 @@
 
 [Live](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/)·[Index](README.md)
 
+- [1892](audits/release-1892.md):3835/zone,60 paths;16 vintage refs.
 - [1886](audits/release-1886.md):3824/zone,60 paths;6 vintage refs.
 - [1881](audits/release-1881.md):3813/zone,58 paths; compact −60%.
 [Exact prior notes](RELEASE_NOTES_VERIFIED_through-1881.md) · prior QA: [1834](audits/release-1834.md) [1876](audits/release-1876.md) [1871](audits/release-1871.md) [1863](audits/release-1863.md) [1852](audits/release-1852.md) [1846](audits/release-1846.md) [1841](audits/release-1841.md) [1824](audits/release-1824.md) [1738](audits/release-1738.md) [1730](audits/release-1730.md) [1725](audits/release-1725.md) [1718](audits/release-1718.md) [1710](audits/release-1710.md) [1700](audits/release-1700.md)
