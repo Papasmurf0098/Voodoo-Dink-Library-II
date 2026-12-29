@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1827;
+const APP_REVISION = 1828;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -11731,8 +11731,9 @@ function profileMenuAvailabilityMarkup(entry,seasonal){
   const marked=whiskeyAvailabilityMarkup(entry);if(marked)return marked;
   const recheck=getBeverageListingRecheck(entry);
   if(recheck){
-    const gap=resolveExactAvailabilityDrink(state.entries,namedAvailabilityQuestionSubject(state.query))?.id===entry.id&&explicitLimitedAvailabilityQuestion(state.query);
-    return '<small id="profileMenuAvailability" tabindex="-1">'+(gap?'No exact limited-availability marker recorded for this profile. ':'')+escapeHtml(beverageListingRecheckLabel(entry))+' Not a stock guarantee.'+availabilitySourceLink(recheck.sourceUrl,recheck.checkedAt,'menu listing recheck')+'</small>';
+    const named=resolveExactAvailabilityDrink(state.entries,namedAvailabilityQuestionSubject(state.query))?.id===entry.id,gap=named&&explicitLimitedAvailabilityQuestion(state.query);
+    const original=named?(seasonal?'Seasonal menu listing':'Menu listed')+(entry.menu?.checkedAt?' · original catalog checked '+entry.menu.checkedAt:'')+'. ':'';
+    return '<small id="profileMenuAvailability" tabindex="-1">'+(gap?'No exact limited-availability marker recorded for this profile. ':'')+escapeHtml(original+beverageListingRecheckLabel(entry))+' Confirm current stock and service; not a stock guarantee.'+availabilitySourceLink(recheck.sourceUrl,recheck.checkedAt,'menu listing recheck')+'</small>';
   }
   if(resolveExactAvailabilityDrink(state.entries,namedAvailabilityQuestionSubject(state.query))?.id===entry.id){
     const source=safeUrl(entry.menu?.sourceUrl),date=entry.menu?.checkedAt;
