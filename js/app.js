@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1915;
+const APP_REVISION = 1916;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -794,6 +794,7 @@ function renderShell() {
               <div id="tableSeparateOptions"></div>
             </details>
             <button id="tablePairingResultsJump" type="button" class="text-button table-pairing-results-action" data-action="table-pairing-results-jump" aria-controls="tablePairingResultsNavigation" hidden disabled>Shared profiles</button>
+            <div id="tableMenuReferenceCopyHome" hidden></div>
             <button id="tableStrengthLimitClear" type="button" class="text-button table-pairing-results-action" data-action="clear-table-strength-limit" aria-controls="tablePairingResults" hidden disabled>Show shared at any recorded strength</button>
             ${TABLE_STAGE_OPTIONS.map(stage=>`<button id="${tableStageActionId(stage)}" type="button" class="text-button table-pairing-results-action" data-action="change-table-strength-stage" data-stage="${stage}" aria-describedby="tablePairingCount" aria-controls="tablePairingResults" hidden disabled>Other shared tasting stage</button>`).join('')}
             ${[0,1].map(i=>`<button id="tableIngredientSingle${i}" type="button" class="text-button table-pairing-results-action" data-action="choose-table-ingredient-single" aria-describedby="tablePairingCount" aria-controls="tablePairingResults" hidden disabled>One shared ingredient phrase</button>`).join('')}
@@ -812,7 +813,6 @@ function renderShell() {
             <div id="tableSecondHistoricalContext" hidden></div>
             <div id="tableSecondRegularPrices" hidden></div>
             <div id="tableSecondRegularOptions" hidden></div>
-            <div id="tableMenuReferenceCopyHome" hidden></div>
             <div id="tablePairingResultsNavigation" class="table-pairing-results-navigation" hidden>
               <h3 id="tablePairingResultsTitle" tabindex="-1" aria-describedby="tablePairingCount">Shared drinks</h3>
               <p id="tableReferenceScopeNote" class="table-pairing-note" hidden></p>
