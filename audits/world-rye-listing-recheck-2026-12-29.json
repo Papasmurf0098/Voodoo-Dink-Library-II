@@ -1,0 +1,577 @@
+{
+  "checkedAt": "2026-12-29",
+  "sourceUrl": "https://voodoobayou.com/menu/",
+  "locationUrl": "https://voodoobayou.com/palmbeachgardens/",
+  "retrievalScope": "Location-linked HTML lines 1095–1195. Current listed name rows only. Five ambiguous dagger-marked menu names (two Buffalo Trace rye rows, Sazerac 6 yr, Very old St. Nick and Suntory Toki Harmony) retain name-level marker but are not promoted into the exact-expression availability roster. Existing separate dated exact marker qualifications stay intact; no inference of bottle, expression, stock, proof, recipe or tasting. No catalog reclassification.",
+  "mapped": [
+    {
+      "id": "auchentoshan-12-year",
+      "name": "Auchentoshan 12 Year",
+      "family": "Whiskey",
+      "category": "Scotch whisky",
+      "section": "Canadian, Irish & Scotch Whiskey",
+      "menuLabel": "Auchentoshan 12yr",
+      "menuMarker": "limited"
+    },
+    {
+      "id": "auchentoshan-18-year",
+      "name": "Auchentoshan 18 Year",
+      "family": "Whiskey",
+      "category": "Scotch whisky",
+      "section": "Canadian, Irish & Scotch Whiskey",
+      "menuLabel": "Auchentoshan 18yr",
+      "menuMarker": "limited"
+    },
+    {
+      "id": "chivas-regal-12-year",
+      "name": "Chivas Regal 12 Year",
+      "family": "Whiskey",
+      "category": "Scotch whisky",
+      "section": "Canadian, Irish & Scotch Whiskey",
+      "menuLabel": "Chivas 12yr"
+    },
+    {
+      "id": "compass-box-peat-monster",
+      "name": "Compass Box Peat Monster",
+      "family": "Whiskey",
+      "category": "Scotch whisky",
+      "section": "Canadian, Irish & Scotch Whiskey",
+      "menuLabel": "Compass Box Peat Monster"
+    },
+    {
+      "id": "crown-royal-deluxe",
+      "name": "Crown Royal Deluxe",
+      "family": "Whiskey",
+      "category": "Canadian whisky",
+      "section": "Canadian, Irish & Scotch Whiskey",
+      "menuLabel": "Crown Royal"
+    },
+    {
+      "id": "the-glenlivet-12-year",
+      "name": "The Glenlivet 12 Year",
+      "family": "Whiskey",
+      "category": "Scotch whisky",
+      "section": "Canadian, Irish & Scotch Whiskey",
+      "menuLabel": "Glenlivet 12yr"
+    },
+    {
+      "id": "the-glenlivet-14-year-cognac-cask-selection",
+      "name": "The Glenlivet 14 Year Cognac Cask Selection",
+      "family": "Whiskey",
+      "category": "Scotch whisky",
+      "section": "Canadian, Irish & Scotch Whiskey",
+      "menuLabel": "Glenlivet 14yr"
+    },
+    {
+      "id": "the-glenlivet-18-year",
+      "name": "The Glenlivet 18 Year",
+      "family": "Whiskey",
+      "category": "Scotch whisky",
+      "section": "Canadian, Irish & Scotch Whiskey",
+      "menuLabel": "Glenlivet 18yr"
+    },
+    {
+      "id": "green-spot",
+      "name": "Green Spot",
+      "family": "Whiskey",
+      "category": "Irish whiskey",
+      "section": "Canadian, Irish & Scotch Whiskey",
+      "menuLabel": "Green Spot"
+    },
+    {
+      "id": "jameson-black-barrel",
+      "name": "Jameson Black Barrel",
+      "family": "Whiskey",
+      "category": "Irish whiskey",
+      "section": "Canadian, Irish & Scotch Whiskey",
+      "menuLabel": "Jameson – Black Barrel"
+    },
+    {
+      "id": "jameson-caskmates-ipa-edition",
+      "name": "Jameson Caskmates IPA Edition",
+      "family": "Whiskey",
+      "category": "Irish whiskey",
+      "section": "Canadian, Irish & Scotch Whiskey",
+      "menuLabel": "Jameson – Caskmates IPA"
+    },
+    {
+      "id": "jameson-caskmates-stout-edition",
+      "name": "Jameson Caskmates Stout Edition",
+      "family": "Whiskey",
+      "category": "Irish whiskey",
+      "section": "Canadian, Irish & Scotch Whiskey",
+      "menuLabel": "Jameson – Caskmates Stout"
+    },
+    {
+      "id": "lagavulin-16-year",
+      "name": "Lagavulin 16 Year",
+      "family": "Whiskey",
+      "category": "Scotch whisky",
+      "section": "Canadian, Irish & Scotch Whiskey",
+      "menuLabel": "Lagavulin 16yr"
+    },
+    {
+      "id": "laphroaig-10-year",
+      "name": "Laphroaig 10 Year",
+      "family": "Whiskey",
+      "category": "Scotch whisky",
+      "section": "Canadian, Irish & Scotch Whiskey",
+      "menuLabel": "Laphroaig 10yr"
+    },
+    {
+      "id": "the-macallan-12-year",
+      "name": "The Macallan 12 Year",
+      "family": "Whiskey",
+      "category": "Scotch whisky",
+      "section": "Canadian, Irish & Scotch Whiskey",
+      "menuLabel": "Macallan 12yr"
+    },
+    {
+      "id": "monkey-shoulder",
+      "name": "Monkey Shoulder",
+      "family": "Whiskey",
+      "category": "Scotch whisky",
+      "section": "Canadian, Irish & Scotch Whiskey",
+      "menuLabel": "Monkey Shoulder"
+    },
+    {
+      "id": "oban-14-year",
+      "name": "Oban 14 Year",
+      "family": "Whiskey",
+      "category": "Scotch whisky",
+      "section": "Canadian, Irish & Scotch Whiskey",
+      "menuLabel": "Oban 14yr"
+    },
+    {
+      "id": "proper-no-twelve",
+      "name": "Proper No. Twelve",
+      "family": "Whiskey",
+      "category": "Irish whiskey",
+      "section": "Canadian, Irish & Scotch Whiskey",
+      "menuLabel": "Proper 12",
+      "menuMarker": "limited"
+    },
+    {
+      "id": "redbreast-12-year",
+      "name": "Redbreast 12 Year",
+      "family": "Whiskey",
+      "category": "Irish whiskey",
+      "section": "Canadian, Irish & Scotch Whiskey",
+      "menuLabel": "Redbreast 12yr"
+    },
+    {
+      "id": "redbreast-15-year",
+      "name": "Redbreast 15 Year",
+      "family": "Whiskey",
+      "category": "Irish whiskey",
+      "section": "Canadian, Irish & Scotch Whiskey",
+      "menuLabel": "Redbreast 15yr"
+    },
+    {
+      "id": "the-sexton",
+      "name": "The Sexton",
+      "family": "Whiskey",
+      "category": "Irish whiskey",
+      "section": "Canadian, Irish & Scotch Whiskey",
+      "menuLabel": "Sexton"
+    },
+    {
+      "id": "tullamore-dew-original",
+      "name": "Tullamore D.E.W. Original",
+      "family": "Whiskey",
+      "category": "Irish whiskey",
+      "section": "Canadian, Irish & Scotch Whiskey",
+      "menuLabel": "Tullamore Dew"
+    },
+    {
+      "id": "yellow-spot-12-year",
+      "name": "Yellow Spot 12 Year",
+      "family": "Whiskey",
+      "category": "Irish whiskey",
+      "section": "Canadian, Irish & Scotch Whiskey",
+      "menuLabel": "Yellow Spot"
+    },
+    {
+      "id": "akashi-white-oak-blended-whisky",
+      "name": "Akashi White Oak Blended Whisky",
+      "family": "Whiskey",
+      "category": "Japanese whisky",
+      "section": "Japanese Whiskey",
+      "menuLabel": "Akashi White Oak"
+    },
+    {
+      "id": "hakushu-12-year",
+      "name": "Hakushu 12 Year",
+      "family": "Whiskey",
+      "category": "Japanese whisky",
+      "section": "Japanese Whiskey",
+      "menuLabel": "Hakushu 12yr",
+      "menuMarker": "limited"
+    },
+    {
+      "id": "hibiki-17-year",
+      "name": "Hibiki 17 Year",
+      "family": "Whiskey",
+      "category": "Japanese whisky",
+      "section": "Japanese Whiskey",
+      "menuLabel": "Hibiki 17yr",
+      "menuMarker": "limited"
+    },
+    {
+      "id": "hibiki-21-year",
+      "name": "Hibiki 21 Year",
+      "family": "Whiskey",
+      "category": "Japanese whisky",
+      "section": "Japanese Whiskey",
+      "menuLabel": "Hibiki 21yr",
+      "menuMarker": "limited"
+    },
+    {
+      "id": "ichiros-malt-grain-world-blended-whisky",
+      "name": "Ichiro's Malt & Grain World Blended Whisky",
+      "family": "Whiskey",
+      "category": "Japanese whisky",
+      "section": "Japanese Whiskey",
+      "menuLabel": "Ichiro’s Malt & Grain",
+      "menuMarker": "limited"
+    },
+    {
+      "id": "nikka-coffey-grain-whisky",
+      "name": "Nikka Coffey Grain Whisky",
+      "family": "Whiskey",
+      "category": "Japanese whisky",
+      "section": "Japanese Whiskey",
+      "menuLabel": "Nikka – Coffey Grain"
+    },
+    {
+      "id": "nikka-miyagikyo-single-malt",
+      "name": "Nikka Miyagikyo Single Malt",
+      "family": "Whiskey",
+      "category": "Japanese whisky",
+      "section": "Japanese Whiskey",
+      "menuLabel": "Nikka – Miyagikyo"
+    },
+    {
+      "id": "nikka-taketsuru-pure-malt",
+      "name": "Nikka Taketsuru Pure Malt",
+      "family": "Whiskey",
+      "category": "Japanese whisky",
+      "section": "Japanese Whiskey",
+      "menuLabel": "Nikka – Taketsuru Pure Malt",
+      "menuMarker": "limited"
+    },
+    {
+      "id": "nikka-yoichi-single-malt",
+      "name": "Nikka Yoichi Single Malt",
+      "family": "Whiskey",
+      "category": "Japanese whisky",
+      "section": "Japanese Whiskey",
+      "menuLabel": "Nikka – Yoichi"
+    },
+    {
+      "id": "suntory-toki",
+      "name": "Suntory Toki",
+      "family": "Whiskey",
+      "category": "Japanese whisky",
+      "section": "Japanese Whiskey",
+      "menuLabel": "Suntory Toki"
+    },
+    {
+      "id": "most-likely-hibiki-japanese-harmony-or-a-venue-shorthand-conflating-toki-and-harmony",
+      "name": "Suntory “Toki Harmony” — label unconfirmed",
+      "family": "Whiskey",
+      "category": "Japanese whisky",
+      "section": "Japanese Whiskey",
+      "menuLabel": "Suntory Toki Harmony",
+      "menuMarker": "limited-name-only"
+    },
+    {
+      "id": "angels-envy-finished-rye",
+      "name": "Angel's Envy Finished Rye",
+      "family": "Whiskey",
+      "category": "Rye whiskey",
+      "section": "Rye Whiskey",
+      "menuLabel": "Angel’s Envy – Rum Cask"
+    },
+    {
+      "id": "basil-hayden-dark-rye",
+      "name": "Basil Hayden Dark Rye",
+      "family": "Whiskey",
+      "category": "Rye whiskey",
+      "section": "Rye Whiskey",
+      "menuLabel": "Basil Hayden – Dark Rye"
+    },
+    {
+      "id": "buffalo-trace-rye-expression",
+      "name": "Buffalo Trace rye expression",
+      "family": "Whiskey",
+      "category": "Whiskey — identity unconfirmed",
+      "section": "Rye Whiskey",
+      "menuLabel": "Buffalo Trace Rye",
+      "menuMarker": "limited-name-only"
+    },
+    {
+      "id": "buffalo-trace-straight-rye-whiskey",
+      "name": "Buffalo Trace straight rye whiskey",
+      "family": "Whiskey",
+      "category": "Rye whiskey",
+      "section": "Rye Whiskey",
+      "menuLabel": "Buffalo Trace Straight Rye",
+      "menuMarker": "limited-name-only"
+    },
+    {
+      "id": "bulleit-95-rye",
+      "name": "Bulleit 95 Rye",
+      "family": "Whiskey",
+      "category": "Rye whiskey",
+      "section": "Rye Whiskey",
+      "menuLabel": "Bulleit – Rye"
+    },
+    {
+      "id": "elijah-craig-straight-rye",
+      "name": "Elijah Craig Straight Rye",
+      "family": "Whiskey",
+      "category": "Rye whiskey",
+      "section": "Rye Whiskey",
+      "menuLabel": "Elijah Craig Rye",
+      "menuMarker": "limited"
+    },
+    {
+      "id": "high-west-double-rye",
+      "name": "High West Double Rye",
+      "family": "Whiskey",
+      "category": "Rye whiskey",
+      "section": "Rye Whiskey",
+      "menuLabel": "High West – Double Rye"
+    },
+    {
+      "id": "high-west-rendezvous-rye",
+      "name": "High West Rendezvous Rye",
+      "family": "Whiskey",
+      "category": "Rye whiskey",
+      "section": "Rye Whiskey",
+      "menuLabel": "High West – Rendezvous Rye"
+    },
+    {
+      "id": "michters-us1-single-barrel-straight-rye",
+      "name": "Michter's US*1 Single Barrel Straight Rye",
+      "family": "Whiskey",
+      "category": "Rye whiskey",
+      "section": "Rye Whiskey",
+      "menuLabel": "Michter’s Straight"
+    },
+    {
+      "id": "james-e-pepper-1776-rye-finished-in-sherry-casks",
+      "name": "James E. Pepper 1776 Rye Finished in Sherry Casks",
+      "family": "Whiskey",
+      "category": "Rye whiskey",
+      "section": "Rye Whiskey",
+      "menuLabel": "James Pepper 1776 – Sherry Cask"
+    },
+    {
+      "id": "james-e-pepper-1776-barrel-proof-rye",
+      "name": "James E. Pepper 1776 Barrel Proof Rye",
+      "family": "Whiskey",
+      "category": "Rye whiskey",
+      "section": "Rye Whiskey",
+      "menuLabel": "James Pepper 1776 – Barrel Proof"
+    },
+    {
+      "id": "james-e-pepper-1776-straight-rye",
+      "name": "James E. Pepper 1776 Straight Rye",
+      "family": "Whiskey",
+      "category": "Rye whiskey",
+      "section": "Rye Whiskey",
+      "menuLabel": "James Pepper 1776 – Straight Rye"
+    },
+    {
+      "id": "knob-creek-rye",
+      "name": "Knob Creek Rye",
+      "family": "Whiskey",
+      "category": "Rye whiskey",
+      "section": "Rye Whiskey",
+      "menuLabel": "Knob Creek – Rye"
+    },
+    {
+      "id": "pikesville-straight-rye",
+      "name": "Pikesville Straight Rye",
+      "family": "Whiskey",
+      "category": "Rye whiskey",
+      "section": "Rye Whiskey",
+      "menuLabel": "Pikesville – Rye"
+    },
+    {
+      "id": "redemption-rye",
+      "name": "Redemption Rye",
+      "family": "Whiskey",
+      "category": "Rye whiskey",
+      "section": "Rye Whiskey",
+      "menuLabel": "Redemption – Rye"
+    },
+    {
+      "id": "rough-rider-the-big-stick-cask-strength-rye",
+      "name": "Rough Rider The Big Stick Cask Strength Rye",
+      "family": "Whiskey",
+      "category": "Rye whiskey",
+      "section": "Rye Whiskey",
+      "menuLabel": "Rough Rider – Big Stick"
+    },
+    {
+      "id": "rittenhouse-rye-bottled-in-bond",
+      "name": "Rittenhouse Rye Bottled-in-Bond",
+      "family": "Whiskey",
+      "category": "Rye whiskey",
+      "section": "Rye Whiskey",
+      "menuLabel": "Rittenhouse"
+    },
+    {
+      "id": "milam-greene-straight-rye-whiskey",
+      "name": "Milam & Greene Straight Rye Whiskey",
+      "family": "Whiskey",
+      "category": "Rye whiskey",
+      "section": "Rye Whiskey",
+      "menuLabel": "Milam & Greene Straight Rye Port Casks"
+    },
+    {
+      "id": "old-forester-rye",
+      "name": "Old Forester Rye",
+      "family": "Whiskey",
+      "category": "Rye whiskey",
+      "section": "Rye Whiskey",
+      "menuLabel": "Old Forester – Rye"
+    },
+    {
+      "id": "sagamore-spirit-rye-whiskey",
+      "name": "Sagamore Spirit Rye Whiskey",
+      "family": "Whiskey",
+      "category": "Rye whiskey",
+      "section": "Rye Whiskey",
+      "menuLabel": "Sagamore"
+    },
+    {
+      "id": "sagamore-spirit-double-oak-rye",
+      "name": "Sagamore Spirit Double Oak Rye",
+      "family": "Whiskey",
+      "category": "Rye whiskey",
+      "section": "Rye Whiskey",
+      "menuLabel": "Sagamore – Double-Cask"
+    },
+    {
+      "id": "sazerac-rye-6-year",
+      "name": "Sazerac Rye",
+      "family": "Whiskey",
+      "category": "Rye whiskey",
+      "section": "Rye Whiskey",
+      "menuLabel": "Sazerac 6 yr",
+      "menuMarker": "limited-name-only"
+    },
+    {
+      "id": "sazerac-18-year-rye",
+      "name": "Sazerac 18 Year Rye",
+      "family": "Whiskey",
+      "category": "Rye whiskey",
+      "section": "Rye Whiskey",
+      "menuLabel": "Sazerac 18 yr",
+      "menuMarker": "limited"
+    },
+    {
+      "id": "thomas-h-handy-sazerac-rye",
+      "name": "Thomas H. Handy Sazerac Rye",
+      "family": "Whiskey",
+      "category": "Rye whiskey",
+      "section": "Rye Whiskey",
+      "menuLabel": "Thomas Handy Sazerac Rye"
+    },
+    {
+      "id": "very-olde-st-nick-rye-expression",
+      "name": "Very Olde St. Nick rye expression",
+      "family": "Whiskey",
+      "category": "Rye whiskey",
+      "section": "Rye Whiskey",
+      "menuLabel": "Very old St. Nick",
+      "menuMarker": "limited-name-only"
+    },
+    {
+      "id": "very-olde-st-nick-summer-rye",
+      "name": "Very Olde St. Nick Summer Rye",
+      "family": "Whiskey",
+      "category": "Rye whiskey",
+      "section": "Rye Whiskey",
+      "menuLabel": "Very Old St. Nick – Summer Rye",
+      "menuMarker": "limited"
+    },
+    {
+      "id": "very-olde-st-nick-8-year-rye",
+      "name": "Very Olde St. Nick 8 Year Rye",
+      "family": "Whiskey",
+      "category": "Rye whiskey",
+      "section": "Rye Whiskey",
+      "menuLabel": "Very Old St. Nick 8yr",
+      "menuMarker": "limited"
+    },
+    {
+      "id": "whistlepig-piggyback-6-year-rye",
+      "name": "WhistlePig PiggyBack 6 Year Rye",
+      "family": "Whiskey",
+      "category": "Rye whiskey",
+      "section": "Rye Whiskey",
+      "menuLabel": "Whistle Pig 6yr"
+    },
+    {
+      "id": "whistlepig-10-year",
+      "name": "WhistlePig 10 Year",
+      "family": "Whiskey",
+      "category": "Rye whiskey",
+      "section": "Rye Whiskey",
+      "menuLabel": "Whistle Pig 10yr"
+    },
+    {
+      "id": "whistlepig-12-year-private-barrel-old-world-style-rye-selection",
+      "name": "WhistlePig 12 Year private barrel / Old World style rye selection",
+      "family": "Whiskey",
+      "category": "Rye whiskey",
+      "section": "Rye Whiskey",
+      "menuLabel": "Whistle Pig 12yr – Private Barrel"
+    },
+    {
+      "id": "whistlepig-15-year-estate-oak-rye",
+      "name": "WhistlePig 15 Year Estate Oak Rye",
+      "family": "Whiskey",
+      "category": "Rye whiskey",
+      "section": "Rye Whiskey",
+      "menuLabel": "Whistle Pig 15yr"
+    },
+    {
+      "id": "whistlepig-18-year-double-malt-rye",
+      "name": "WhistlePig 18 Year Double Malt Rye",
+      "family": "Whiskey",
+      "category": "Rye whiskey",
+      "section": "Rye Whiskey",
+      "menuLabel": "Whistle Pig 18yr"
+    },
+    {
+      "id": "whistlepig-farmstock-rye",
+      "name": "WhistlePig FarmStock Rye",
+      "family": "Whiskey",
+      "category": "Rye whiskey",
+      "section": "Rye Whiskey",
+      "menuLabel": "Whistle Pig Farmstock"
+    },
+    {
+      "id": "widow-jane-oak-apple-wood-aged-rye",
+      "name": "Widow Jane Oak & Apple Wood Aged Rye",
+      "family": "Whiskey",
+      "category": "Rye whiskey",
+      "section": "Rye Whiskey",
+      "menuLabel": "Widow Jane – Applewood Aged"
+    },
+    {
+      "id": "woodford-reserve-rye",
+      "name": "Woodford Reserve Rye",
+      "family": "Whiskey",
+      "category": "Rye whiskey",
+      "section": "Rye Whiskey",
+      "menuLabel": "Woodford Reserve – Rye"
+    }
+  ]
+}
