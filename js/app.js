@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1813;
+const APP_REVISION = 1814;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -943,6 +943,7 @@ function renderShell() {
             <button type="button" class="text-button" data-action="copy-pairing-shortlist" aria-controls="pairingShortlistCopyFallback" aria-expanded="false">Copy reviewed shortlist</button>
             <div id="pairingShortlistCopyFallback" hidden><label for="pairingShortlistCopyText">Reviewed shortlist · select to copy</label><textarea id="pairingShortlistCopyText" rows="5" readonly></textarea><button type="button" class="text-button" data-action="close-pairing-shortlist-copy">Hide text</button></div>
             <div id="pairingShortlistNames" class="pairing-shortlist-names" hidden><p id="pairingShortlistNameScope">All matching reviewed menu-listed references · not ranked; confirm current availability and price.</p><ul role="list" aria-labelledby="pairingShortlistNameScope"></ul></div>
+            <div id="pairingShortlistPricedNames" class="pairing-shortlist-names" hidden><p id="pairingShortlistPricedScope">Inspect reviewed pairings · exact recorded regular placements, not verified current price or availability.</p><ul role="list" aria-labelledby="pairingShortlistPricedScope"></ul></div>
           </div>
           <p id="collectionPriceRecoveryNotice" class="search-scope-notice" role="note" hidden>Price limit removed. Matches may exceed it or have an unverified price.</p>
           <button type="button" id="collectionPriceRecoveryReturn" class="text-button dish-kids-jump" data-action="return-collection-price" aria-describedby="collectionPriceRecoveryNotice" hidden disabled>Restore price search ↑</button>
@@ -1661,8 +1662,8 @@ function handleClick(event) {
     openProfile(actionTarget.dataset.drinkId,actionTarget,{drinkQuestion:'shortlist-strength-gap',drinkQuestionUnit:gap.numeric.unit,drinkPairingDishId:target.dish.id,drinkCompareId:target.second?.id||''});return;
   }
   if(actionTarget?.dataset.action==='open-pairing-shortlist-profile'){
-    const target=pairingQuestionProspect(),host=document.querySelector('#pairingShortlistNames'),text=pairingShortlistCopyText(target);
-    if(!target||!text||text!==pairingShortlistCopySignature||host.hidden||!host.contains(actionTarget)||actionTarget.closest('[hidden],[inert]')||!target.plainShortlist.some(row=>row.id===actionTarget.dataset.drinkId))return;
+    const target=pairingQuestionProspect(),host=document.querySelector('#pairingShortlistCopy'),text=pairingShortlistCopyText(target);
+    if(!target||!text||text!==pairingShortlistCopySignature||host.hidden||!host.contains(actionTarget)||actionTarget.closest('[hidden],[inert]')||!pairingShortlistInspectionRows(target,text).some(row=>row.id===actionTarget.dataset.drinkId))return;
     openProfile(actionTarget.dataset.drinkId,actionTarget,{drinkQuestion:'shortlist-pairing',drinkPairingDishId:target.dish.id});return;
   }
 
@@ -8594,8 +8595,8 @@ function collectionReturnTarget(origin,id) {
     return elements.resultCount;
   }
   if(origin?.kind==='pairing-shortlist'){
-    const host=document.querySelector('#pairingShortlistNames'),target=pairingQuestionProspect(),button=byId(host,'[data-action="open-pairing-shortlist-profile"]');
-    return origin.route===routeUrl(location.pathname,state)&&origin.dish===target?.dish.id&&target.plainShortlist.some(row=>row.id===id)&&usable(button)?button:elements.resultCount;
+    const host=document.querySelector('#pairingShortlistCopy'),target=pairingQuestionProspect(),button=byId(host,'[data-action="open-pairing-shortlist-profile"]');
+    return origin.route===routeUrl(location.pathname,state)&&origin.dish===target?.dish.id&&pairingShortlistInspectionRows(target,pairingShortlistCopyText(target)).some(row=>row.id===id)&&usable(button)?button:elements.resultCount;
   }
   if(origin?.kind==='drink-question'){
     const target=drinkQuestionProspect(),button=document.querySelector('#drinkQuestionJump');
@@ -13607,10 +13608,15 @@ function renderPairingShortlistCoverage(target,text){
   if(list.innerHTML!==markup)list.innerHTML=markup;
   review.hidden=!gap;
 }
+function pairingShortlistInspectionRows(target,text){
+  if(!text||!target?.count)return [];
+  if(target.count<=2&&target.shortlist.length===target.count)return target.shortlist;
+  return target.plainShortlist?.length===target.count?target.plainShortlist:[];
+}
 function renderPairingShortlistCopy(target){
   const {host,button,fallback}=pairingShortlistCopyControls(),text=pairingShortlistCopyText(target);
   renderPairingShortlistCoverage(target,text);
-  const preview=host.querySelector('#pairingShortlistNames'),list=preview.querySelector('ul'),names=text&&target?.plainShortlist?.length===target.count?target.plainShortlist:[];
+  const preview=host.querySelector('#pairingShortlistNames'),list=preview.querySelector('ul'),rows=pairingShortlistInspectionRows(target,text),pricedRows=rows.filter(row=>row.rate),names=rows.filter(row=>!row.rate),pricedPreview=host.querySelector('#pairingShortlistPricedNames'),pricedList=pricedPreview.querySelector('ul');
   // Capture focus before replacement: removing a focused name moves focus
   // to the document body before any later test can recover its identity.
   const active=document.activeElement,focused=host.contains(active),focusId=active?.dataset.action==='open-pairing-shortlist-profile'?active.dataset.drinkId:'';
@@ -13623,12 +13629,14 @@ function renderPairingShortlistCopy(target){
     return '<li><button type="button" class="text-button pairing-shortlist-profile" data-action="open-pairing-shortlist-profile" data-drink-id="'+escapeAttribute(row.id)+'" aria-label="Open '+escapeAttribute(row.name)+' pairing'+(amount?' · '+escapeAttribute(amount):'')+'"><span class="pairing-shortlist-name">'+escapeHtml(row.name)+'</span>'+(amount?'<small class="pairing-shortlist-strength">'+escapeHtml(amount)+'</small>':'')+'</button></li>';
   }).join('');
   if(list.innerHTML!==markup)list.innerHTML=markup;preview.hidden=!names.length;
+  const pricedMarkup=pricedRows.map(row=>'<li><button type="button" class="text-button pairing-shortlist-profile" data-action="open-pairing-shortlist-profile" data-drink-id="'+escapeAttribute(row.id)+'" aria-label="Open '+escapeAttribute(row.name)+' pairing · recorded '+escapeAttribute(row.rate.rate)+'"><span class="pairing-shortlist-name">'+escapeHtml(row.name)+'</span></button></li>').join('');
+  if(pricedList.innerHTML!==pricedMarkup)pricedList.innerHTML=pricedMarkup;pricedPreview.hidden=!pricedRows.length;
   const scope=preview.querySelector('#pairingShortlistNameScope'),phrase=names.length?(parseRecordedIngredientPhraseQuery(target.budget)||parseRecordedIngredientWordQuery(target.budget)):null,tasting=names.length?pairingShortlistTastingSpec(target):null;
   const description='All matching reviewed menu-listed references · not ranked; confirm current availability and price.'+(phrase?' '+regularPriceSubjectNote(phrase):'')+(numeric?' '+pairingShortlistStrengthLabel(numeric):'')+(tasting?' '+pairingShortlistTastingLabel(tasting)+(target.tastingExpectation?' Includes recipe or style expectations.':''):'');if(scope.textContent!==description)scope.textContent=description;
-  if(names.length)button.setAttribute('aria-describedby','pairingShortlistNameScope');else button.removeAttribute('aria-describedby');
+  if(names.length||pricedRows.length)button.setAttribute('aria-describedby',names.length?'pairingShortlistNameScope':'pairingShortlistPricedScope');else button.removeAttribute('aria-describedby');
   const restoreFocus=()=>{
     if(!focused)return;
-    const same=focusId&&[...list.querySelectorAll('[data-action="open-pairing-shortlist-profile"]')].find(node=>node.dataset.drinkId===focusId);
+    const same=focusId&&[...host.querySelectorAll('[data-action="open-pairing-shortlist-profile"]')].find(node=>node.dataset.drinkId===focusId&&!node.closest('[hidden]'));
     (text?same||button:elements.resultCount).focus({preventScroll:true});
   };
   if(text===pairingShortlistCopySignature){host.hidden=!text;if(focused&&!active.isConnected)restoreFocus();return;}
