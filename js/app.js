@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1908;
+const APP_REVISION = 1912;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -8763,6 +8763,13 @@ function hideProfile({ restoreScroll = true } = {}) {
     const target=collectionReturnTarget(returnOrigin,returnId);
     window.scrollTo({ top: state.scrollY, behavior: 'auto' });
     target?.focus({ preventScroll: true });
+    // A long exact answer can be taller than the phone viewport. The prior
+    // click may have centered it with its heading already above the screen.
+    // Preserve ordinary collection returns; only reveal that clipped start.
+    if(target?.matches('#drinkQuestionJump.direct-answer')){
+      const box=target.getBoundingClientRect(),height=window.innerHeight;
+      if(height>0&&box.height>height&&box.top<0){target.scrollIntoView?.({block:'start',behavior:'instant'});checkpointCollectionPosition();}
+    }
   });
 }
 

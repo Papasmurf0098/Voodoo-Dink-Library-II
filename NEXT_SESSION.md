@@ -40,6 +40,7 @@ a17d8939de3f2f86baf4f19217e3a79a14e74395
 [1056](NEXT_SESSION_HISTORY_through-1056.md),[1051](NEXT_SESSION_HISTORY_through-1051.md),[1046](NEXT_SESSION_HISTORY_through-1046.md)
 [1061](NEXT_SESSION_HISTORY_through-1061.md);[1066](NEXT_SESSION_HISTORY_through-1066.md);[1071](NEXT_SESSION_HISTORY_through-1071.md);[1076](NEXT_SESSION_HISTORY_through-1076.md);[1082](NEXT_SESSION_HISTORY_through-1082.md);[1087](NEXT_SESSION_HISTORY_through-1087.md);[1092](NEXT_SESSION_HISTORY_through-1092.md);[1097](NEXT_SESSION_HISTORY_through-1097.md);[1102](NEXT_SESSION_HISTORY_through-1102.md);[1107](NEXT_SESSION_HISTORY_through-1107.md);[1112](NEXT_SESSION_HISTORY_through-1112.md);[1117](NEXT_SESSION_HISTORY_through-1117.md);[1122](NEXT_SESSION_HISTORY_through-1122.md);[1127](NEXT_SESSION_HISTORY_through-1127.md);[1133](NEXT_SESSION_HISTORY_through-1133.md);[1138](NEXT_SESSION_HISTORY_through-1138.md);[1146](NEXT_SESSION_HISTORY_through-1146.md);[1158](NEXT_SESSION_HISTORY_through-1158.md);[1166](NEXT_SESSION_HISTORY_through-1166.md);[1175](NEXT_SESSION_HISTORY_through-1175.md)
 ## Verified
+1908 [QA](audits/release-1908.md).
 1903 [QA](audits/release-1903.md).
 1846 [QA](audits/release-1846.md).
 1597 PR359: 504483da7a8f6dac6ba5192429969ad19bdc12db/1186d83045607bd9d3b2edcf174caec63291ddfd;3312/zone,744 paths. [1597](NEXT_SESSION_HISTORY_through-1597.md)
@@ -113,16 +114,13 @@ PR309: [1240](NEXT_SESSION_HISTORY_through-1240.md).
 [939](NEXT_SESSION_HISTORY_through-939.md)
 [929](NEXT_SESSION_HISTORY_through-929.md)
 [916](NEXT_SESSION_HISTORY_through-916.md)
-Audit:359/360,265 spirits;67/70 dishes,858 pairs;65 NA,301 supplements.
+[Current coverage](METRICS.md).
 - Preserve IDs/dates/originals/duplicates/local data/sources/offline. No bottle/rate/allergen/flight inference.
 - 813: b6d3ec124cc991adae1304fdae677902e1fe982b; 296 independent samples.
 [499](NEXT_SESSION_HISTORY_through-499.md);[635](NEXT_SESSION_HISTORY_through-635.md);[710](NEXT_SESSION_HISTORY_through-710.md);[813](NEXT_SESSION_HISTORY_through-813.md);[899](NEXT_SESSION_HISTORY_through-899.md)
 [1514–16](audits/price-tasting-1514.md).
 
-Candidate 1904
-
-Candidate 1905
-
-Candidate 1906
-Candidate 1907
-Candidate 1908
+Candidate 1909
+Candidate 1910
+Candidate 1911
+Candidate 1912
