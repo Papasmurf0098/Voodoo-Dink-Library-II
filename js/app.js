@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1550;
+const APP_REVISION = 1551;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -4108,12 +4108,11 @@ function regularPriceOverviewTableScope(priceQuery){
   const first=state.food.find(d=>d.id===state.dish&&d.status==='listed'),second=state.food.find(d=>d.id===tablePairing.second&&d.status==='listed');
   return first&&second?{first,second,key:JSON.stringify([first.id,second.id])}:null;
 }
-function regularPricePlacementGroups(results,scope,priceQuery=null){
-  const tableScope=regularPriceOverviewTableScope(priceQuery);
-  const placements=new Map(),section=priceQuery?(priceQuery.menuSection||state.menuSection):(scope.startsWith('section:')?scope.slice(8):'');
+function regularPricePlacementGroups(results,scope,priceQuery=null,{menuSection=state.menuSection,tableScope=regularPriceOverviewTableScope(priceQuery)}={}){
+  const placements=new Map(),section=priceQuery?(priceQuery.menuSection||menuSection):(scope.startsWith('section:')?scope.slice(8):'');
   for(const entry of results){
     if(entry.duplicateOf||scope.startsWith('family:')&&entry.family!==scope.slice(7)||tableScope&&!hasExactTablePairing(entry,tableScope.first.id,tableScope.second.id))continue;
-    const matching=priceQuery?new Set(matchingRegularDrinkPriceRates(entry,priceQuery,state.menuSection).map(comparableRegularRate).filter(Boolean).map(rate=>JSON.stringify([rate.key,rate.cents]))):null;
+    const matching=priceQuery?new Set(matchingRegularDrinkPriceRates(entry,priceQuery,menuSection).map(comparableRegularRate).filter(Boolean).map(rate=>JSON.stringify([rate.key,rate.cents]))):null;
     for(const rate of getPublishedRegularDrinkPriceRates(entry,section)){
       const comparable=comparableRegularRate(rate);if(!comparable)continue;
       const group=placements.get(comparable.key)||{rate,unit:comparable.unit,records:new Map()};
@@ -8698,8 +8697,27 @@ function syncComparePriceTastingContext(){
   if(section.innerHTML!==markup)section.innerHTML=markup;
   section.classList.add('compare-row');section.hidden=false;
 }
-function compareChoices(entries,origin=null,exactStrength=null,priceQuery=null,priceSection='') {
-  return entries.map((entry) => `<button type="button" class="compare-option" data-action="compare-choice" data-compare-id="${escapeAttribute(entry.id)}"><strong>${escapeHtml(entry.name)}</strong><span>${escapeHtml(entry.category)}${entry.menu?.status === 'not-found' ? ' · Historical reference' : ''}</span>${entry.producer? `<span>Reference producer: ${escapeHtml(entry.producer)}</span>`:''}${exactStrength?`<span>${escapeHtml(formatStrength(entry.strength))}${exactStrength.unit==='proof'?' · '+escapeHtml(String(entry.strength.proof))+' proof':''} · Numeric product reference</span>`:''}${comparisonLookupEvidenceMarkup(entry,exactStrength)}${priceQuery?matchingRegularDrinkPriceRates(entry,priceQuery,priceSection).map(rate=>`<span class="compare-price-match"><strong>${escapeHtml(rate.rate)}</strong> · ${escapeHtml(rate.section==='brunch'?'Brunch · '+rate.heading:rate.heading)} regular</span>`).join(''):''}${priceQuery?.ingredientWords?ingredientMatchLines(entry,'"'+priceQuery.ingredientWords+'"').slice(0,4).map(line=>'<span class="compare-ingredient-match">Recorded wording: '+escapeHtml(line)+'</span>').join(''):''}${priceQuery?.tastingStage?priceTastingRows(entry,priceQuery).slice(0,4).map(row=>'<span class="compare-tasting-match">'+escapeHtml(pricedTastingEvidenceContext(entry,priceQuery.tastingStage).label+' · '+row.field+': '+row.line)+'</span>').join(''):''}${origin?relatedReasonMarkup(origin,entry):''}</button>`).join('');
+// Candidate-only like-for-like ranks use the full candidate set, including
+// not-yet-rendered pages, but exclude the origin and any unrelated global
+// table selection. Shared grouping keeps date, printed placement and units.
+function comparisonPriceCandidateExtrema(matches,priceQuery,section){
+  const groups=priceQuery?.kind==='overview'?regularPricePlacementGroups(matches,'query',priceQuery,{menuSection:section,tableScope:null}):[],labels=new Map();
+  for(const {key,rows} of groups){
+    const low=rows[0].cents,high=rows.at(-1).cents,equal=low===high,highest=priceQuery.extreme==='highest',amount=highest?high:low;
+    for(const {entry,cents} of rows){
+      if(cents!==amount)continue;
+      if(!labels.has(entry.id))labels.set(entry.id,new Map());
+      labels.get(entry.id).set(key,equal?'Equal candidate amount ('+rows.length+')':(highest?'Highest':'Lowest')+' candidate amount ('+rows.length+' in placement)');
+    }
+  }
+  return {count:groups.length,labels};
+}
+function comparePriceRateMarkup(rate,entry,extrema){
+  const label=extrema?.labels.get(entry.id)?.get(comparableRegularRate(rate)?.key);
+  return '<span class="compare-price-match"><strong>'+escapeHtml(rate.rate)+'</strong> · '+escapeHtml(rate.section==='brunch'?'Brunch · '+rate.heading:rate.heading)+' regular'+(label?' · <span data-candidate-price-extreme>'+escapeHtml(label)+'</span>':'')+'</span>';
+}
+function compareChoices(entries,origin=null,exactStrength=null,priceQuery=null,priceSection='',extrema=null) {
+  return entries.map((entry) => `<button type="button" class="compare-option" data-action="compare-choice" data-compare-id="${escapeAttribute(entry.id)}"><strong>${escapeHtml(entry.name)}</strong><span>${escapeHtml(entry.category)}${entry.menu?.status === 'not-found' ? ' · Historical reference' : ''}</span>${entry.producer? `<span>Reference producer: ${escapeHtml(entry.producer)}</span>`:''}${exactStrength?`<span>${escapeHtml(formatStrength(entry.strength))}${exactStrength.unit==='proof'?' · '+escapeHtml(String(entry.strength.proof))+' proof':''} · Numeric product reference</span>`:''}${comparisonLookupEvidenceMarkup(entry,exactStrength)}${priceQuery?matchingRegularDrinkPriceRates(entry,priceQuery,priceSection).map(rate=>comparePriceRateMarkup(rate,entry,extrema)).join(''):''}${priceQuery?.ingredientWords?ingredientMatchLines(entry,'"'+priceQuery.ingredientWords+'"').slice(0,4).map(line=>'<span class="compare-ingredient-match">Recorded wording: '+escapeHtml(line)+'</span>').join(''):''}${priceQuery?.tastingStage?priceTastingRows(entry,priceQuery).slice(0,4).map(row=>'<span class="compare-tasting-match">'+escapeHtml(pricedTastingEvidenceContext(entry,priceQuery.tastingStage).label+' · '+row.field+': '+row.line)+'</span>').join(''):''}${origin?relatedReasonMarkup(origin,entry):''}</button>`).join('');
 }
 
 function currentComparisonDishChoice(){
@@ -9043,10 +9061,11 @@ function renderCompareResults(query,{visible=COMPARE_STEP,append=false,librarySe
   const matches=sourceScoped?sourceMatches:allMatches;
   if(priceQuery?.tastingStage&&priceQuery.valid!==false){comparePriceTastingSnapshots.set(results,{query,price:priceQuery,section:priceSection,ids:new Set(matches.map(entry=>entry.id))});syncComparePriceTastingContext();}
   renderComparePriceStageRecovery(results,pool,origin,query,priceQuery,priceSection,matches);
+  const extrema=priceQuery?.kind==='overview'?comparisonPriceCandidateExtrema(matches,priceQuery,priceSection):null;
   const count=Math.min(matches.length,Math.max(COMPARE_STEP,Math.trunc(Number(visible))||COMPARE_STEP));
   if (append && same && previous===results.children.length && previous<count) {
-    results.insertAdjacentHTML('beforeend',compareChoices(matches.slice(previous,count),null,exactStrength,priceQuery,priceSection));
-  } else results.innerHTML=compareChoices(matches.slice(0,count),null,exactStrength,priceQuery,priceSection);
+    results.insertAdjacentHTML('beforeend',compareChoices(matches.slice(previous,count),null,exactStrength,priceQuery,priceSection,extrema));
+  } else results.innerHTML=compareChoices(matches.slice(0,count),null,exactStrength,priceQuery,priceSection,extrema);
   results.dataset.visible=String(count);
   if(library.active){
     const restriction='current library selection'+(scoped?' for '+context.dish.name:'')+(reference.active?' with '+reference.stage:'');
@@ -9067,7 +9086,7 @@ function renderCompareResults(query,{visible=COMPARE_STEP,append=false,librarySe
   const firstRate=priceQuery&&matches.length?matchingRegularDrinkPriceRates(matches[0],priceQuery,priceSection)[0]:null;
   syncComparePriceSource(firstRate);
   if(priceQuery){
-    status.textContent+=(inheritedPrice?' · Using the current library price and tasting question.':'')+' · Published regular price lookup; printed units remain distinct, special rates are excluded. Confirm current price and service.'+(priceQuery.kind==='overview'?' Candidates are alphabetical, not a price rank. Library groups '+(priceQuery.extreme==='highest'?'highest':'lowest')+' recorded amounts by comparable placements; no budget set.':'')+regularPriceRangeNote(priceQuery)+(regularPriceSubjectNote(priceQuery)?' '+regularPriceSubjectNote(priceQuery):'')+(firstRate?' Checked '+firstRate.checkedAt+'.':' No published regular price matches this selection.');
+    status.textContent+=(inheritedPrice?' · Using the current library price and tasting question.':'')+' · Published regular price lookup; printed units remain distinct, special rates are excluded. Confirm current price and service.'+(priceQuery.kind==='overview'?' Candidates are alphabetical, not a price rank. Library groups '+(priceQuery.extreme==='highest'?'highest':'lowest')+' recorded amounts by comparable placements; no budget set. '+(extrema.count?extrema.count+' comparable candidate placement'+(extrema.count===1?'':'s'):'No comparable candidate placement')+'; origin excluded.':'')+regularPriceRangeNote(priceQuery)+(regularPriceSubjectNote(priceQuery)?' '+regularPriceSubjectNote(priceQuery):'')+(firstRate?' Checked '+firstRate.checkedAt+'.':' No published regular price matches this selection.');
   }
   more.hidden=count>=matches.length;
   more.textContent=`Show ${Math.min(COMPARE_STEP,matches.length-count)} more matches`;
