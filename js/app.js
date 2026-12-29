@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1839;
+const APP_REVISION = 1840;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -9299,6 +9299,12 @@ function formatBeverageMenuScopeLines(entry){
   const menu=comparisonMenuAvailability(entry),checked=entry.menu?.checkedAt,recheck=getBeverageListingRecheck(entry)||getBeverageListingDiscrepancy(entry);
   return ['Menu scope: '+menu+(checked&&!menu.includes(checked)?(recheck?' Original catalog listing checked ':' Menu checked ')+checked+'.':''),...(recheck?['Menu listing source: '+recheck.sourceUrl]:[])];
 }
+function requestedStrengthGapScope(entry){
+  const numeric=shortlistGapProfileReference(entry);
+  if(!numeric)return '';
+  const unit=numeric.unit==='proof'?'proof':'ABV';
+  return 'Requested '+unit+' source gap: no eligible explicit '+unit+' source for this match. '+shortlistGapReason(entry,numeric)+' Not verified venue strength or alcohol per serving.';
+}
 function formatServiceBriefText(entry){
   const summary=tastingSummary(entry,4),recipe=['Cocktail','Mocktail'].includes(entry.family),scope=entry.research?.profileLevel||'Reference profile';
   const flavor=summary.label+': '+summary.text;
@@ -9306,7 +9312,7 @@ function formatServiceBriefText(entry){
   const proof=strengthScope(entry.strength)==='reference'&&Number.isFinite(entry.strength?.proof)?entry.strength.proofDisplay||entry.strength.proof+' proof':'';
   const strength=[formatStrength(entry.strength)||'ABV not published',proof,strengthScopeLabel(entry.strength),entry.strength?.note].filter(Boolean).join(' · ');
   const ambiguity=entry.research?.ambiguityStatus;
-  return [entry.name,...formatMenuNoticeLines(entry),flavor,qualifier,'Strength: '+strength,...formatServiceStrengthEvidenceLines(entry),...formatBeverageMenuScopeLines(entry),
+  return [entry.name,...formatMenuNoticeLines(entry),flavor,qualifier,...[requestedStrengthGapScope(entry)].filter(Boolean),'Strength: '+strength,...formatServiceStrengthEvidenceLines(entry),...formatBeverageMenuScopeLines(entry),
     ...formatServicePriceLines(entry),'Confirm current bottle or recipe, price and service before quoting.'+(ambiguity&&ambiguity!==summary.text?' '+ambiguity:''),'Profile reference: '+profileUrl(location.href,entry.id)].join('\n');
 }
 function formatComparisonServiceText(left,right){
@@ -11780,7 +11786,8 @@ function serviceStrengthMarkup(entry){
   const info=productStrengthEvidenceInfo(entry),hasSource=sourceMatchedStrength(entry)||conditionalStrengthSources(entry).length||getAlternateStrengthReference(entry);
   const named=returnOrigin?.kind==='study'&&studyRound?.mode==='strength-source'&&studyRound.revealed&&studyRound.cards[studyRound.index]?.id===entry.id?namedStrengthStudyPair():null;
   const namedMarkup=named?`<section data-named-strength-study><p>Explicitly sourced ${escapeHtml(namedStrengthUnitLabel(named.unit))}: <strong>${escapeHtml(namedStrengthNumber(entry,named.unit))}</strong></p><small>Product reference, not verified venue strength.</small> ${explicitStrengthUnitEvidence(entry,named.unit).slice(0,2).map(source=>`<a class="training-source-link" href="${escapeAttribute(safeUrl(source.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(source.title)} · checked ${escapeHtml(source.accessed)} ↗</a>`).join(' ')}</section>`:'';
-  return `<div class="service-strength" id="profileServiceStrength" tabindex="-1"><h3>Strength reference</h3>${namedMarkup}<p>${escapeHtml([formatStrength(entry.strength)||'Not published',proof].filter(Boolean).join(' · '))}</p><small>${escapeHtml(entry.strength.note)}</small>${info&&info.label!=='Matching numeric source'?`<small class="service-scope">${escapeHtml(info.label)}</small>`:''}${hasSource?'<button type="button" class="text-button strength-source-jump service-strength-source-jump" data-action="service-strength-source-jump" aria-controls="profileSources" aria-expanded="false">Read strength source ↓</button>':''}</div>`;
+  const gap=requestedStrengthGapScope(entry);
+  return `<div class="service-strength" id="profileServiceStrength" tabindex="-1"><h3>Strength reference</h3>${namedMarkup}${gap?'<small data-strength-gap-scope class="service-scope">'+escapeHtml(gap)+'</small>':''}<p>${escapeHtml([formatStrength(entry.strength)||'Not published',proof].filter(Boolean).join(' · '))}</p><small>${escapeHtml(entry.strength.note)}</small>${info&&info.label!=='Matching numeric source'?`<small class="service-scope">${escapeHtml(info.label)}</small>`:''}${hasSource?'<button type="button" class="text-button strength-source-jump service-strength-source-jump" data-action="service-strength-source-jump" aria-controls="profileSources" aria-expanded="false">Read strength source ↓</button>':''}</div>`;
 }
 function quickReadMarkup(entry) {
   const contrast = getRecipeContrast(entry);
