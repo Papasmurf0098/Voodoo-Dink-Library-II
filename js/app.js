@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1634;
+const APP_REVISION = 1635;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -1148,6 +1148,7 @@ function currentLibraryControl(target,key) {
 // input method is composing new text. Preserve the committed result deck,
 // URL and focus; only hide/disable query-dependent shortcuts.
 function hidePendingSearchReferenceActions(){
+  const dishSourceCount=document.querySelector('#dishItemSourceCount');if(dishSourceCount)dishSourceCount.hidden=true;
   renderPairingShortlistCopy(null);
   suspendPendingCandidateChecklist();
   document.querySelector('#drinkAvailabilityLookupScope').hidden=true;
@@ -3578,11 +3579,18 @@ function renderLibrary() {
   const dish = state.food.find((item) => item.id === state.dish);
   const dishDetail = document.querySelector('#selectedDish');
   dishDetail.hidden = !dish;
-  const dishDetailMarkup = dish ? `<h2 id="selectedDishTitle" tabindex="-1">${escapeHtml(dish.name)}</h2><button type="button" class="text-button dish-results-jump" data-action="dish-results-jump" data-dish="${escapeAttribute(dish.id)}"></button>${legacyDishNotice(dish)}<p>${escapeHtml(dish.components)}</p><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · Menu checked ${escapeHtml(dish.checkedAt)} · ${dishSuggestionCount(dish.id)} in full library</small>${regularDishPricesMarkup(dish)}${dishNonalcoholicMarkup(dish)}${dishMenuContextMarkup(dish)}${dishServiceEvidenceMarkup(dish,{selected:true})}${dishMenuLinksMarkup(dish)}` : '';
+  const dishDetailMarkup = dish ? `<h2 id="selectedDishTitle" tabindex="-1">${escapeHtml(dish.name)}</h2><button type="button" class="text-button dish-results-jump" data-action="dish-results-jump" data-dish="${escapeAttribute(dish.id)}"></button>${legacyDishNotice(dish)}<p>${escapeHtml(dish.components)}</p><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · Menu checked ${escapeHtml(dish.checkedAt)} · ${dishSuggestionCount(dish.id)} in full library</small><small id="dishItemSourceCount" hidden></small>${regularDishPricesMarkup(dish)}${dishNonalcoholicMarkup(dish)}${dishMenuContextMarkup(dish)}${dishServiceEvidenceMarkup(dish,{selected:true})}${dishMenuLinksMarkup(dish)}` : '';
   // Ordinary query/family changes must not close a source disclosure or
   // destroy its focused link while the exact selected dish is unchanged.
   if(renderedDishDetailMarkup!==dishDetailMarkup){
     renderedDishDetailMarkup=dishDetailMarkup;dishDetail.innerHTML=dishDetailMarkup;
+  }
+  const dishSourceCount=dishDetail.querySelector('#dishItemSourceCount');
+  if(dishSourceCount){
+    const pairs=results.flatMap(entry=>(entry.pairings?.restaurant||[]).filter(pair=>pair.dishId===dish.id));
+    dishSourceCount.hidden=!pairs.length||Boolean(searchTimer||searchComposing);
+    const label='Individual source notes: '+pairs.filter(pair=>pair.editorialReview).length+' of '+pairs.length+' matching suggestions.';
+    if(dishSourceCount.textContent!==label)dishSourceCount.textContent=label;
   }
   const dishResultsJump=dishDetail.querySelector('[data-action="dish-results-jump"]');
   if(dishResultsJump){
