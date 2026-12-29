@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-29",
+  "dishId": "salmon",
+  "reviewType": "existing source-scoped editorial pairing review, same-day menu and prior exact drink references",
+  "menuReference": {
+    "url": "https://voodoobayou.com/menu/",
+    "scope": "Regular Creole Mustard Salmon menu entry lists Vegetable White Rice and Creole Mustard Sauce alongside salmon. The menu does not specify sauce formula, actual heat, fish cut, preparation or portion. It is distinct from Redfish Half Shell and Voodoo Krewe Snapper."
+  },
+  "items": [
+    {
+      "drinkId": "thomas-schmitt",
+      "drinkSourceRechecked": "2026-12-25",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "salmon",
+        "name": "Creole Mustard Salmon",
+        "reason": "If the served bottle is the cited QbA, restrained sweetness and crisp acidity offer a contrast to salmon and tangy Creole mustard. Confirm the sweetness level first.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "salmon",
+        "name": "Creole Mustard Salmon",
+        "reason": "If the served bottle is the QbA reference, moderate perceived sweetness and crisp acidity could contrast salmon and the Creole mustard sauce. Confirm the wine label and desired sweetness.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.schmitt-soehne.com/products/pi-thomas-schmitt-riesling-qba-estate-bottled-984288547",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Mosel QbA Estate Bottled producer describes moderate perceived sweetness countered by crisp acidity, with poultry among its listed pairings. Venue exact QbA, Dry or Kabinett label not established; no sweetness transfer to other expressions.",
+          "dishFacts": "Regular Creole Mustard Salmon menu entry lists Vegetable White Rice and Creole Mustard Sauce alongside salmon. The menu does not specify sauce formula, actual heat, fish cut, preparation or portion. It is distinct from Redfish Half Shell and Voodoo Krewe Snapper.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-25 and reused without new retrieval. Mosel QbA Estate Bottled producer reference, not verified venue Dry or Kabinett bottle or vintage. No transfer of sweetness level to other expressions, measured sugar or acidity. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "fleurs-de-prairie",
+      "drinkSourceRechecked": "2026-12-29",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "salmon",
+        "name": "Creole Mustard Salmon",
+        "reason": "If the bottle is the 2024 Languedoc reference, strawberry and watermelon provide a fruity contrast to salmon and tangy Creole mustard; the stony mineral impression adds dimension.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "salmon",
+        "name": "Creole Mustard Salmon",
+        "reason": "Strawberry and watermelon in the 2024 reviewed palate may offer a fruit contrast to Creole mustard and salmon; the clean stony mineral-like character adds a different direction.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.wineenthusiast.com/buying-guide/fleurs-de-prairie-2024-rose-languedoc/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "2024 Languedoc Wine Enthusiast blind-tasting reference describes bubblegum, peach and ripe melon aroma, watermelon and strawberry palate with stony mineral impression and clean precise character; separately rated finish not established.",
+          "dishFacts": "Regular Creole Mustard Salmon menu entry lists Vegetable White Rice and Creole Mustard Sauce alongside salmon. The menu does not specify sauce formula, actual heat, fish cut, preparation or portion. It is distinct from Redfish Half Shell and Voodoo Krewe Snapper.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29 and reused without new retrieval. Exact 2024 Languedoc rosé independent tasting, not verified venue bottle or other vintages. Mineral is sensory wording, not measured mineral content or acidity; separate general brand flavor not assigned to vintage. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "whispering-angel",
+      "drinkSourceRechecked": "2026-12-29",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "salmon",
+        "name": "Creole Mustard Salmon",
+        "reason": "The 2024 reference’s bright citrus aroma and dry, smooth structure contrast rich salmon and tangy mustard; strawberry offers a light fruit counterpoint.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "salmon",
+        "name": "Creole Mustard Salmon",
+        "reason": "Orange and grapefruit aroma in one 2024 review and strawberry palate can contrast salmon and Creole mustard; the cited medium-bodied, dry-leaning style gives a different direction.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.esclans.com/wp-content/uploads/2025/06/sheet-wa-2024-1.pdf#page=1",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "2024 producer vintage sheet republishes named reviews: James Suckling strawberry/raspberry aroma, bright medium body and persistent finish; Decanter competition orange/grapefruit aroma and delicate strawberry with smoky lees palate. General producer style is bone dry.",
+          "dishFacts": "Regular Creole Mustard Salmon menu entry lists Vegetable White Rice and Creole Mustard Sauce alongside salmon. The menu does not specify sauce formula, actual heat, fish cut, preparation or portion. It is distinct from Redfish Half Shell and Voodoo Krewe Snapper.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29 and reused without new retrieval. Exact 2024 producer sheet republishes named separate reviews, not a verified venue vintage or serving. General dry style is not a residual-sugar measurement or actual taste guarantee. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "beeker",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "salmon",
+        "name": "Creole Mustard Salmon",
+        "reason": "Reference cherry fruit and balanced acidity offer contrast to rich salmon and tangy mustard; fine tannins and silky texture suit an editorial red-wine pairing.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "salmon",
+        "name": "Creole Mustard Salmon",
+        "reason": "Cherry, earth and spice on the palate with fine tannins and balanced acidity could contrast the salmon and mustard sauce, offering a lighter-structured red direction.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.theseekerwines.com/pinot-noir",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "French Vin de Pays The Seeker Pinot Noir producer describes cherry, earth and spice flavors; silky texture, fine ripe tannins and balanced acidity. No separate nose profile is established.",
+          "dishFacts": "Regular Creole Mustard Salmon menu entry lists Vegetable White Rice and Creole Mustard Sauce alongside salmon. The menu does not specify sauce formula, actual heat, fish cut, preparation or portion. It is distinct from Redfish Half Shell and Voodoo Krewe Snapper.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Named The Seeker Pinot Noir French producer reference, not verified venue vintage or other expression. Producer does not give a separate nose stage, and perceived acidity/tannins are not measured in the venue pour. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "blanche-devereaux-vol-2",
+      "drinkSourceRechecked": "2026-12-29",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "salmon",
+        "name": "Creole Mustard Salmon",
+        "reason": "If this historical recipe is served: grapefruit freshness contrasts with rich salmon and connects with tangy mustard.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "salmon",
+        "name": "Creole Mustard Salmon",
+        "reason": "If the historical Vol. 2 recipe is served, the grapefruit and lemon named in the build suggest a fruit-citrus contrast to salmon and Creole mustard sauce.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/blanche-devereaux-vol-2.pdf",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Original Vol. 2 sheet lists Corazón Reposado, St-Germain, lemon and cinnamon-vanilla demerara in the ingredient list; its build separately names grapefruit juice and lemon. The retrieved menu lists a Blanche Patrick’s Edition with Corazón Reposado, amaretto, grapefruit, lime, orgeat and cinnamon.",
+          "dishFacts": "Regular Creole Mustard Salmon menu entry lists Vegetable White Rice and Creole Mustard Sauce alongside salmon. The menu does not specify sauce formula, actual heat, fish cut, preparation or portion. It is distinct from Redfish Half Shell and Voodoo Krewe Snapper.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29 and reused without new retrieval. Historical Vol. 2 original sheet only, not the separate menu Patrick’s Edition (Vol. 3) or current listing confirmation. Ingredient-based expectation not measured cocktail taste or acidity; no volume reconciliation or ingredients transferred between editions. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "eric-louis-pinot-noir",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "salmon",
+        "name": "Creole Mustard Salmon",
+        "reason": "The 2025 Vin de France reference’s red fruit offers contrast to salmon and tangy mustard; body and tannin intensity are unconfirmed.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "salmon",
+        "name": "Creole Mustard Salmon",
+        "reason": "Fresh raspberry and strawberry in the 2025 reference could contrast the salmon and mustard sauce while the light rounded style provides a less weighty red-wine direction.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.sancerre-ericlouis.com/en/wp-content/uploads/sites/3/2020/12/Pinot-noir-anglais.pdf#page=1",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Exact 2025 producer Vin de France Pinot Noir technical sheet lists red fruit aroma, fresh raspberry and strawberry flavor and light rounded style without separate finish.",
+          "dishFacts": "Regular Creole Mustard Salmon menu entry lists Vegetable White Rice and Creole Mustard Sauce alongside salmon. The menu does not specify sauce formula, actual heat, fish cut, preparation or portion. It is distinct from Redfish Half Shell and Voodoo Krewe Snapper.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. 2025 Vin de France Pinot Noir sheet only, not changed current English 2026 page or a verified venue vintage. No exact tannin, measured acidity, alcohol or distinct finish confirmed. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    }
+  ]
+}
