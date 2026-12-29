@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1703;
+const APP_REVISION = 1704;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -10648,11 +10648,11 @@ function editorialPairingEvidence(pair,{entryName=""}={}) {
     roles.push(role);
     links.set(url, roles);
   }
-  const label='Editorial suggestion · evidence checked '+review.checkedAt;
+  const label='Editorial suggestion · pairing review '+review.checkedAt;
   const cardScope=entryName?` data-pairing-evidence-dish="${escapeAttribute(pair.dishId)}"`:'';
   const summaryScope=entryName?` aria-label="${escapeAttribute(label+' · '+entryName+' · '+pair.name)}"`:'';
   return `<details class="pairing-editorial-evidence"${cardScope}><summary${summaryScope}>${escapeHtml(label)}</summary>
-    <p>${escapeHtml(review.scope)}</p><p><strong>Drink reference:</strong> ${escapeHtml(review.drinkFacts)}</p><p><strong>Menu components:</strong> ${escapeHtml(review.dishFacts)}</p>
+    <p><strong>Drink reference:</strong> ${escapeHtml(review.drinkFacts)}</p><p><strong>Menu components:</strong> ${escapeHtml(review.dishFacts)}</p><p><strong>Scope:</strong> ${escapeHtml(review.scope)}</p>
     <ul class="source-links">${[...links].map(([url,roles])=>{
       const label = roles.join(' · ');
       return `<li><a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttribute(label+' for '+(entryName?entryName+' · ':'')+pair.name+' (opens in new tab)')}">${escapeHtml(label)} ↗</a></li>`;
@@ -13213,7 +13213,7 @@ function pairingShortlistCopyText(target){
     for(const {dish,pair} of pairs){
       const review=pair.editorialReview,links=new Set([pair.sourceUrl,review?.drinkSourceUrl,review?.foodSourceUrl,review?.principleSourceUrl].map(safeUrl).filter(Boolean));
       blocks.push(['Pairing with '+dish.name+': '+pair.reason,...pairingGuidance(entry,pair).map(note=>'Consider: '+note),
-        ...(review?[review.scope,...(review.checkedAt?['Pairing evidence checked '+review.checkedAt]:[])]:['Recorded catalog rationale; no separate item-specific editorial review.']),
+        ...(review?[review.scope,...(review.checkedAt?['Pairing review date '+review.checkedAt]:[])]:['Recorded catalog rationale; no separate item-specific editorial review.']),
         ...[...links].map(url=>'Pairing source: '+url)]);
     }
   }
