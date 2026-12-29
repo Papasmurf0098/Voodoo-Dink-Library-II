@@ -3,12 +3,12 @@
 [Archive index](README.md).
 [916](METRICS_HISTORY_through-916.md)
 
-Catalog:359 distinct/360 stored;265 spirits reviewed.
-Food:67 listed/70 stored;838 editorial pairings;65/67 NA.
-Training:25 sheets,237 exact lines. Supplements:301.
+Catalog:359/360;265 spirits reviewed.
+Food:67/70;838 editorial pairs;65/67 NA.
+25 sheets/237 exact lines;301 supplements.
 Device:iPhone/VoiceOver/offline unverified.
-Live1588: Chrome320×568/200% comparison 319.89px, three actions, doc320; original/copy scopes verified.
-CI PR356:997 files,3294/zone,744 exact paths.
+Live1597: Chrome320×568/200% Turbo Lover answer→controls 827→738px; exact Undo/pause/copy.
+CI PR359:1003 files,3312/zone,744 paths; slowest full test shard 927→432s.
 
 [1018](METRICS_HISTORY_through-1018.md) [992](METRICS_HISTORY_through-992.md) [976](METRICS_HISTORY_through-976.md)
 [499](METRICS_HISTORY_through-499.md);[635](METRICS_HISTORY_through-635.md);[710](METRICS_HISTORY_through-710.md);[813](METRICS_HISTORY_through-813.md);[899](METRICS_HISTORY_through-899.md)
@@ -98,3 +98,4 @@ CI PR356:997 files,3294/zone,744 exact paths.
 
 [1568](METRICS_HISTORY_through-1568.md)
 [1583](METRICS_HISTORY_through-1583.md)
+[1597](METRICS_HISTORY_through-1597.md)
