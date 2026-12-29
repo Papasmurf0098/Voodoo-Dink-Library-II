@@ -18,7 +18,7 @@ test('shared one-drink result keeps both distinct reviewed pairing reasons and n
 });
 test('zero, blocked, large and multi-placement price answers never offer a guessed or incomplete shortlist',async()=>{
  const u=await mount('?q='+encodeURIComponent(q));try{await until(()=>!u.$('#pairingQuestionJump').hidden);assert.ok(!u.$(host).hidden);
- for(const question of ['Which beers under $7 pair with Frenchmen Fried Oysters and BBQ Shrimp?','What drinks at most $14 pair with Jambalaya?','Which cocktails $16.99 pair with The Elvis?','What pairs with Gumbo Ya Ya and Jambalaya?']){submit(u,question);assert.ok(u.$(host).hidden,question);}
+ for(const question of ['Which beers under $7 pair with Frenchmen Fried Oysters and BBQ Shrimp?','What drinks at most $14 pair with Jambalaya?','Which cocktails $16.99 pair with The Elvis?','What pairs with Brick Oven Roasted Chicken?']){submit(u,question);assert.ok(u.$(host).hidden,question);}
  }finally{u.close();}
  const v=await mount('?family=Wine&q='+encodeURIComponent(q));try{assert.ok(v.$(host).hidden);assert.ok(v.$('#pairingQuestionJump').disabled);}finally{v.close();}
 });

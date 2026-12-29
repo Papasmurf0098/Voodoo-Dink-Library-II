@@ -1413,6 +1413,10 @@ body { background-color: var(--obsidian); }
 .profile-service-jump { min-height: 44px; max-width: 100%; text-align: left; margin-bottom: 8px; overflow-wrap: anywhere; }
 
 .service-brief-copy, .food-price-reference-copy, .pairing-shortlist-copy { margin-top: 10px; min-width: 0; }
+.pairing-shortlist-names { min-width: 0; overflow-wrap: anywhere; }
+.pairing-shortlist-names p { margin: 0 0 4px; font-size: .875rem; }
+.pairing-shortlist-names ul { margin: 0 0 6px; padding-inline-start: 1.35em; line-height: 1.3; }
+.pairing-shortlist-names li { margin-block: 3px; }
 #dishScopedPriceCopyHome:not([hidden]) { margin-block-end: 8px; }
 .service-brief-copy button, .food-price-reference-copy button, .pairing-shortlist-copy button { min-height: 44px; overflow-wrap: anywhere; max-width: 100%; }
 #serviceBriefCopyFallback, #recordedIngredientCopyFallback, #originalTrainingCopyFallback, #comparisonReferenceCopyFallback, .pairing-copy-fallback, #dishNamedPriceCopyFallback, #pairingShortlistCopyFallback { padding: 8px 0; }

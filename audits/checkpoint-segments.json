@@ -203,6 +203,20 @@
       "sourceTree": "746db08b55ffb675dfcc6aef806884848f1c16c8",
       "manifest": "audits/checkpoint-handoff-through-1780.json",
       "manifestSha256": "fb036402ed7cc35d3119c70b1568ec4a1b866e69b4f19110fd79eb4bb767e3c6"
+    },
+    {
+      "revision": 1785,
+      "sourceCommit": "290180066ef3971670f1e1ff03d679b1a8da6929",
+      "sourceTree": "a6c07004b149d109f937f0366b3529f99f7e995b",
+      "manifest": "audits/checkpoint-handoff-through-1785.json",
+      "manifestSha256": "155a5f6875f63fda924916066bf8c2ce4de8eb6d800e36ec7ee237e1324a426d"
+    },
+    {
+      "revision": 1787,
+      "sourceCommit": "faf820b735e7e277c565d96642d9c50a68cc3e71",
+      "sourceTree": "0cd2a22be7230602209c2c2970e66d44f00709c7",
+      "manifest": "audits/checkpoint-handoff-through-1787.json",
+      "manifestSha256": "3da5adf066ebf0ffba2f0370768efaed8c8ed5ec8be33df2f940724e9502dcbd"
     }
   ]
 }
