@@ -69995,8 +69995,18 @@
           {
             "dishId": "watermelon",
             "name": "Watermelon Salad",
-            "reason": "Water leaves the brunch side’s fruit flavors central. Its current dressing and other ingredients are not specified.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Plain still water offers a neutral direction with watermelon as named; the side’s current dressing and additions are unknown.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.acquapanna.com/us/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer reference supports still smooth water and balanced mineral sensory character. No numerical mineral composition or finish.",
+              "dishFacts": "Watermelon Salad is listed as a brunch side choice for Benedicts on the HTML menu; current components are not specified. Do not assume old full salad feta, fennel, pistachio vinaigrette or citronette. October 9 PDF side choices differ; confirm what is offered.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Acqua Panna producer reference checked 2026-12-23 and reused without new retrieval. Plain still water, not a flavored product; no actual bottle composition, packaging, health or dietary claim. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "etouffee",
@@ -70364,8 +70374,18 @@
           {
             "dishId": "watermelon",
             "name": "Watermelon Salad",
-            "reason": "Water leaves the brunch side’s fruit flavors central. Its current dressing and other ingredients are not specified.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Plain sparkling water offers gentle bubbles as a texture contrast to the named watermelon side; current ingredients and dressing remain unknown.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.sanpellegrino.com/s.pellegrino-water/origins",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer plain mineral water reference supports gentle bubbles, mineral character and slightly bitter finish; no actual composition amounts.",
+              "dishFacts": "Watermelon Salad is listed as a brunch side choice for Benedicts on the HTML menu; current components are not specified. Do not assume old full salad feta, fennel, pistachio vinaigrette or citronette. October 9 PDF side choices differ; confirm what is offered.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. San Pellegrino producer reference checked 2026-12-23 and reused without new retrieval. Plain sparkling mineral water, not flavored sparkling drink or citrus soda; no health or measured mineral claim. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "bbq-shrimp",
@@ -72078,14 +72098,34 @@
           {
             "dishId": "steak-eggs",
             "name": "Wood-Fired Steak & Eggs",
-            "reason": "Savory spices and meat garnishes connect with blackened sirloin and eggs.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Savory mix, Cajun spice and recorded meat garnish offer a direction alongside blackened sirloin and eggs. Taste intensity can vary; consider the steak seasoning and drink spice.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/shakeys-cajun-bloody-mary.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Original training sheet and current menu agree on Grey Goose, Charleston Fresh & Veggie mix, shrimp, meat garnishes and Cajun seasoning. Training specifies mild spice, Tajín rim, regular ice, olive, citrus and celery additions; actual balance and texture not tasted.",
+              "dishFacts": "Regular Brunch Wood-Fired Steak & Eggs menu lists 6 oz blackened sirloin, two eggs, breakfast potatoes and bourbon au jus. Not the separate dinner steak plates; no actual doneness, heat, sauce formula or portion verification.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Original training build checked 2026-12-23 and reused without new retrieval; current venue menu separately checked 2026-12-29 confirms core listing. Not the Endless Bloody Mary build; no measured heat, ratio, finished strength or dietary clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "crab-benedict",
             "name": "Crabcake Benedict",
-            "reason": "Tomato-style acidity offsets hollandaise while seafood garnish connects with crab.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Savory mix and Cajun seasoning in the recorded build could contrast the rich hollandaise; shrimp garnish offers a seafood direction alongside crab. Consider the actual spice level.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/shakeys-cajun-bloody-mary.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Original training sheet and current menu agree on Grey Goose, Charleston Fresh & Veggie mix, shrimp, meat garnishes and Cajun seasoning. Training specifies mild spice, Tajín rim, regular ice, olive, citrus and celery additions; actual balance and texture not tasted.",
+              "dishFacts": "Brunch Crabcake Benedict is jumbo lump crab cake over fried green tomatoes, poached eggs and Cajun hollandaise. The HTML menu offers one side from breakfast potatoes, cheddar grits, multigrain toast or watermelon salad; the October 9, 2026 PDF differs, listing potatoes, multigrain toast or roasted peach salad. No side assumed. Distinct from regular Jumbo Lump Crab Cake with Creole mustard.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Original training build checked 2026-12-23 and reused without new retrieval; current venue menu separately checked 2026-12-29 confirms core listing. Not the Endless Bloody Mary build; no measured heat, ratio, finished strength or dietary clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -72228,14 +72268,34 @@
           {
             "dishId": "gravy",
             "name": "Biscuits & Gravy",
-            "reason": "Bacon and herbal bitters could accompany andouille gravy; sweetness depends on whether maple or the training sheet's brown sugar is used.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Expected bacon-infused bourbon and herbal bitters could connect with smoky andouille gravy while contrasting the biscuit texture. Sweetener differs by recipe; consider actual balance.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/breakfast-old-fashioned.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Both menu and training sheet identify bacon-infused bourbon, Amaro Nonino and aromatic/orange bitters. Menu names maple syrup and double-smoked bacon; training sheet names brown sugar sweetener, Redemption and orange peel garnish. No composite recipe.",
+              "dishFacts": "Regular Brunch Biscuits & Gravy lists buttermilk biscuits with smoky andouille sausage gravy; different from ordinary Buttermilk Biscuits and Chicken and Biscuit. No measured spiciness, gravy formula or serving size assumed.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Training source checked 2026-12-23 and reused; current menu rechecked 2026-12-29. Maple and brown sugar are different recipe records, not a composite recipe; no measured sweetness, actual pour strength or verified bourbon label. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "steak-eggs",
             "name": "Wood-Fired Steak & Eggs",
-            "reason": "Bourbon and bacon connect with steak and bourbon jus.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Expected bourbon and bacon notes may echo bourbon au jus and blackened sirloin; Nonino and bitters provide a contrasting herbal direction. Confirm sweetener and actual balance.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/breakfast-old-fashioned.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Both menu and training sheet identify bacon-infused bourbon, Amaro Nonino and aromatic/orange bitters. Menu names maple syrup and double-smoked bacon; training sheet names brown sugar sweetener, Redemption and orange peel garnish. No composite recipe.",
+              "dishFacts": "Regular Brunch Wood-Fired Steak & Eggs menu lists 6 oz blackened sirloin, two eggs, breakfast potatoes and bourbon au jus. Not the separate dinner steak plates; no actual doneness, heat, sauce formula or portion verification.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Training source checked 2026-12-23 and reused; current menu rechecked 2026-12-29. Maple and brown sugar are different recipe records, not a composite recipe; no measured sweetness, actual pour strength or verified bourbon label. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -72376,8 +72436,18 @@
           {
             "dishId": "crab-benedict",
             "name": "Crabcake Benedict",
-            "reason": "Peach and sparkling acidity offset rich hollandaise.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The recorded peach and sparkling wine suggest a fruit-and-bubble contrast to crab cake, poached egg and hollandaise. Confirm the actual sweetness.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current menu lists crème de pêche, peach nectar and Champagne Brut. Bubbles, peach and fruit sweetness/tartness are recipe expectations; exact ratios and finish not measured.",
+              "dishFacts": "Brunch Crabcake Benedict is jumbo lump crab cake over fried green tomatoes, poached eggs and Cajun hollandaise. The HTML menu offers one side from breakfast potatoes, cheddar grits, multigrain toast or watermelon salad; the October 9, 2026 PDF differs, listing potatoes, multigrain toast or roasted peach salad. No side assumed. Distinct from regular Jumbo Lump Crab Cake with Creole mustard.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Named current menu recipe checked 2026-12-29; not a classic Prosecco assumption, specific Champagne label or finished ABV. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "waffles",
@@ -72662,8 +72732,18 @@
           {
             "dishId": "crab-benedict",
             "name": "Crabcake Benedict",
-            "reason": "Orange acidity and bubbles offset the hollandaise and fried green tomato.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The recorded orange juice and sparkling wine suggest a citrus-and-bubbles contrast to the fried green tomato and rich hollandaise. Confirm the actual mix.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current menu lists Champagne and freshly squeezed orange juice. Orange tartness and bubbles are expectations; no ratio or measured finish.",
+              "dishFacts": "Brunch Crabcake Benedict is jumbo lump crab cake over fried green tomatoes, poached eggs and Cajun hollandaise. The HTML menu offers one side from breakfast potatoes, cheddar grits, multigrain toast or watermelon salad; the October 9, 2026 PDF differs, listing potatoes, multigrain toast or roasted peach salad. No side assumed. Distinct from regular Jumbo Lump Crab Cake with Creole mustard.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Current menu checked 2026-12-29. Bottomless is a service designation, not a strength, per-serving volume, drinking goal or specific Champagne cuvée. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "waffles",
@@ -72786,8 +72866,18 @@
           {
             "dishId": "crab-benedict",
             "name": "Crabcake Benedict",
-            "reason": "Orange and Champagne acidity contrast with rich hollandaise.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Expected orange and sparkling wine fruit may contrast crab cake and hollandaise. Confirm the actual mix, sweetness and requested serving.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current menu lists Moët & Chandon Champagne and freshly squeezed orange juice for Boujie Bottomless. No exact cuvée, ratio, finished strength or direct tasting documented.",
+              "dishFacts": "Brunch Crabcake Benedict is jumbo lump crab cake over fried green tomatoes, poached eggs and Cajun hollandaise. The HTML menu offers one side from breakfast potatoes, cheddar grits, multigrain toast or watermelon salad; the October 9, 2026 PDF differs, listing potatoes, multigrain toast or roasted peach salad. No side assumed. Distinct from regular Jumbo Lump Crab Cake with Creole mustard.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Current menu listing rechecked 2026-12-29; names Moët & Chandon, not a specific cuvée or a measured finished drink. The service designation is not a volume or strength claim. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "eggs",
@@ -72920,14 +73010,34 @@
           {
             "dishId": "gravy",
             "name": "Biscuits & Gravy",
-            "reason": "Savory tomato and spice work with smoky andouille; acidity contrasts with rich gravy.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The recorded savory Bloody Mary mix and spiced rim suggest a tangy contrast to biscuits and smoky andouille gravy. Confirm the actual heat and mix; no garnish assumed.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current menu names Irvine Vodka, Zing Zang Bloody Mary Mix and a spiced rim. Actual vegetable-mix taste, tanginess, ratio and intensity are recipe expectations, not direct tasting.",
+              "dishFacts": "Regular Brunch Biscuits & Gravy lists buttermilk biscuits with smoky andouille sausage gravy; different from ordinary Buttermilk Biscuits and Chicken and Biscuit. No measured spiciness, gravy formula or serving size assumed.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Current named menu recipe checked 2026-12-29; not Shakey’s Cajun Bloody Mary or its shrimp and meat garnish. Service program does not establish quantity consumed, recipe ratios or measured strength. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "steak-eggs",
             "name": "Wood-Fired Steak & Eggs",
-            "reason": "Tomato and seasoning accompany blackened steak and eggs.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The listed vodka, savory mix and spiced rim suggest a tangy savory contrast to sirloin and potatoes. Consider the blackening and drink spice; no garnishes from Shakey’s assumed.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current menu names Irvine Vodka, Zing Zang Bloody Mary Mix and a spiced rim. Actual vegetable-mix taste, tanginess, ratio and intensity are recipe expectations, not direct tasting.",
+              "dishFacts": "Regular Brunch Wood-Fired Steak & Eggs menu lists 6 oz blackened sirloin, two eggs, breakfast potatoes and bourbon au jus. Not the separate dinner steak plates; no actual doneness, heat, sauce formula or portion verification.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Current named menu recipe checked 2026-12-29; not Shakey’s Cajun Bloody Mary or its shrimp and meat garnish. Service program does not establish quantity consumed, recipe ratios or measured strength. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
