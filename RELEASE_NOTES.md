@@ -2,7 +2,8 @@
 
 [Live](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · [Archive index](README.md)
 
-- [PR348](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/348) · [1541](RELEASE_NOTES_HISTORY_through-1541.md):3191/zone,720 paths; exact answer and recall.
+- [1568](RELEASE_NOTES_HISTORY_through-1568.md):3248/zone,732 paths. Two exact phrases and scoped recovery.
+- [1541](RELEASE_NOTES_HISTORY_through-1541.md)
 
 - [1529](RELEASE_NOTES_HISTORY_through-1529.md).
 - [1519](RELEASE_NOTES_HISTORY_through-1519.md).
@@ -23,7 +24,7 @@
 - [1399](RELEASE_NOTES_HISTORY_through-1399.md)
 - [1389](RELEASE_NOTES_HISTORY_through-1389.md)
 
-## Earlier verified releases
+## Earlier releases
 [499](RELEASE_NOTES_HISTORY_through-499.md);[635](RELEASE_NOTES_HISTORY_through-635.md);[710](RELEASE_NOTES_HISTORY_through-710.md);[813](RELEASE_NOTES_HISTORY_through-813.md);[899](RELEASE_NOTES_HISTORY_through-899.md)
 [916](RELEASE_NOTES_HISTORY_through-916.md);[929](RELEASE_NOTES_HISTORY_through-929.md);[939](RELEASE_NOTES_HISTORY_through-939.md);[947](RELEASE_NOTES_HISTORY_through-947.md);[954](RELEASE_NOTES_HISTORY_through-954.md)
 [959](RELEASE_NOTES_HISTORY_through-959.md);[965](RELEASE_NOTES_HISTORY_through-965.md);[971](RELEASE_NOTES_HISTORY_through-971.md);[976](RELEASE_NOTES_HISTORY_through-976.md);[981](RELEASE_NOTES_HISTORY_through-981.md)
