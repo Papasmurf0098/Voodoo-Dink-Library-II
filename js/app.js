@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1575;
+const APP_REVISION = 1576;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -3264,8 +3264,8 @@ function renderAll({ fromHistory = false } = {}) {
   renderLibrary();
 
   if (state.selectedId) {
-    restoreNamedStudyInspection();
-    renderProfile(state.selectedId, { fromHistory });
+    const restoredPractice=restoreNamedStudyInspection();
+    renderProfile(state.selectedId, { fromHistory, restoredRecordedIngredientStudy:restoredPractice==='recorded-ingredients' });
   } else {
     hideProfile({ restoreScroll: false });
   }
@@ -5153,6 +5153,7 @@ function syncStudySelection(results,navigationCounts) {
 // Plain shared profile links, unrelated history and changed sources remain
 // ordinary profile reads; never create a fresh round during reload.
 function namedStudyInspectionPool(mode){
+  if(mode==='recorded-ingredients')return recordedIngredientStudyPool();
   if(crossStageStudyQuery(mode))return mode==='reference'?referenceStudyPool():studyPool();
   if(mode==='tasting'&&namedPrimaryStudyPair())return studyPool();
   if(mode==='reference'&&namedIndependentStudyPair())return referenceStudyPool();
@@ -5177,7 +5178,7 @@ function namedStudyReturnOrigin(id){
   const origin={kind:'study'},round=studyRound;
   if(round?.revealed&&round.cards[round.index]?.id===id){
     const pool=namedStudyInspectionPool(round.mode);
-    if((crossStageStudyQuery(round.mode)?pool.length>0:pool.length===2)&&studySelectionKey(pool,round.mode)===round.key){
+    if((round.mode==='recorded-ingredients'||crossStageStudyQuery(round.mode)?pool.length>0:pool.length===2)&&studySelectionKey(pool,round.mode)===round.key){
       origin.namedMode=round.mode;origin.namedKey=round.key;
     }
   }
@@ -5188,7 +5189,7 @@ function restoreNamedStudyInspection(){
   if(studyRound||!id||history.length<2||snapshot?.depth!==1||snapshot.selectedId!==id||returnId!==id||
      !snapshot.profileKey||origin?.kind!=='study'||!origin.namedMode||!origin.namedKey)return;
   const mode=origin.namedMode,pool=namedStudyInspectionPool(mode);
-  if(crossStageStudyQuery(mode)?!pool.length:pool.length!==2)return;
+  if(mode==='recorded-ingredients'||crossStageStudyQuery(mode)?!pool.length:pool.length!==2)return;
   const key=studySelectionKey(pool,mode);
   if(key!==origin.namedKey)return;
   const slot=currentStudyCheckpointSlot(mode,key),round=restoreStudyCheckpoint(mode,pausedStudyRounds.get(slot),pool,key);
@@ -5198,6 +5199,7 @@ function restoreNamedStudyInspection(){
   refreshStudyLabels();
   updateShortcutUI();
   renderStudy();
+  return mode;
 }
 function startStudy(mode = 'tasting') {
   if (studyRound) return;
@@ -7677,7 +7679,7 @@ function refreshProfileReturnCaption(entry,results=null){
   if(label.textContent!==caption.label)label.textContent=caption.label;
   button.setAttribute('aria-label',caption.aria);
 }
-function renderProfile(id, { fromHistory = false, ingredientJump = false, tastingJump=false, trainingJump=false, reverseTraining=null, reverseCatalog=null, productNoteJump='', studyTrainingSource=null, studyIngredientSource=null, drinkQuestion='', drinkQuestionUnit='', drinkPairingDishId='', selectedPriceMemberOpen=false } = {}) {
+function renderProfile(id, { fromHistory = false, restoredRecordedIngredientStudy=false, ingredientJump = false, tastingJump=false, trainingJump=false, reverseTraining=null, reverseCatalog=null, productNoteJump='', studyTrainingSource=null, studyIngredientSource=null, drinkQuestion='', drinkQuestionUnit='', drinkPairingDishId='', selectedPriceMemberOpen=false } = {}) {
   const entry = state.entries.find((item) => item.id === id);
   if (entry && history.state?.voodoo?.selectedId===id && !history.state.voodoo.profileKey) syncUrl();
   if (!entry) {
@@ -7885,7 +7887,8 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
   const candidateMode=candidateSources&&(candidateSources.recorded.length||candidateSources.training.length)
     ?(candidateSources.trainingMatches.length&&!candidateSources.recordedMatches.length||!candidateSources.recorded.length?'training':'recorded'):'';
   const componentSources=candidateMode===componentMode?candidateSources:null;
-  const ingredientSection=(ingredientJump||reverseCatalog)&&!fromHistory?elements.profilePanel.querySelector('#profileIngredients'):null;
+  const restoredIngredientStudy=(restoredRecordedIngredientStudy||fromHistory)&&returnOrigin?.kind==='study'&&returnOrigin.namedMode==='recorded-ingredients'&&studyRound?.mode==='recorded-ingredients'&&studyRound.revealed&&studyRound.cards[studyRound.index]?.id===id&&returnOrigin.namedKey===studyRound.key;
+  const ingredientSection=(ingredientJump||reverseCatalog)&&!fromHistory||restoredIngredientStudy?elements.profilePanel.querySelector('#profileIngredients'):null;
   const phraseContext=profileIngredientPhraseContext(entry),phraseSource=phraseContext?elements.profilePanel.querySelector('#profileIngredients'):null;
   if(phraseSource){
     const matches=new Set(phraseContext.rows);
@@ -8011,7 +8014,7 @@ function renderProfile(id, { fromHistory = false, ingredientJump = false, tastin
     } else if(phraseTarget?.isConnected){
       focusProfileReadingTarget(phraseTarget);
     } else if (ingredientTarget?.isConnected){
-      focusProfileSource(ingredientTarget,id,Boolean(reverseCatalog||drinkQuestion));
+      focusProfileSource(ingredientTarget,id,Boolean(reverseCatalog||drinkQuestion||restoredIngredientStudy));
     } else if(tastingTarget?.isConnected){
       focusProfileReadingTarget(tastingTarget);
     } else if (trainingTarget?.isConnected) {
