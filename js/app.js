@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1572;
+const APP_REVISION = 1573;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -268,7 +268,7 @@ let studyRound = null;
 // Same-tab recovery only. Never write study progress to permanent storage,
 // backups, URLs or Recent. Store IDs/position, not answer or source text.
 const STUDY_CHECKPOINT_KEY='voodoo:study-session:v1';
-const STUDY_MODES=['tasting','reference','build','pairing','table-pairing','style','terms','products','recorded-ingredients'];
+const STUDY_MODES=['tasting','reference','build','pairing','table-pairing','style','terms','products'];
 const REGULAR_PRICE_SCAN_SECTIONS=new Set(['cocktails','spirit-forward','frozen','after-dinner']);
 const REGULAR_PRICE_SCAN_FAMILIES=new Set(['Beer','RTD','Mocktail','Soft Drink','Water']);
 const SPECIAL_PRICE_STUDY_SECTIONS=new Set(['happy-hour','bourbon-bash-monday','monday-wines']);
@@ -298,6 +298,21 @@ function validNamedMealPairSnapshot(snapshot,slot){
   const ids=new Set(slot.slice(NAMED_MEAL_PAIR_PREFIX.length).split('|'));
   return [...snapshot.cards,...snapshot.remaining,...snapshot.revisit].every(id=>ids.has(id));
 }
+const RECORDED_INGREDIENT_SLOT_PREFIX='recorded-ingredients:',RECORDED_INGREDIENT_SLOT_LIMIT=6;
+function recordedIngredientCheckpointSlot(key){
+  if(typeof key!=='string'||!key.startsWith(RECORDED_INGREDIENT_SLOT_PREFIX))return '';
+  const ids=key.slice(RECORDED_INGREDIENT_SLOT_PREFIX.length).split('|');
+  return ids.length<=100&&ids.every((id,i)=>/^[a-z0-9][a-z0-9-]{0,100}$/.test(id)&&(!i||ids[i-1]<id))?key:'';
+}
+function validRecordedIngredientSnapshot(value,slot){
+  if(!recordedIngredientCheckpointSlot(slot)||!validStudyCheckpoint(value)||value.key!==slot||typeof value.sourceFingerprint!=='string'||!value.sourceFingerprint)return false;
+  const ids=new Set(slot.slice(RECORDED_INGREDIENT_SLOT_PREFIX.length).split('|'));
+  return [...value.cards,...value.remaining,...value.revisit].every(id=>ids.has(id));
+}
+function pruneRecordedIngredientCheckpoints(rounds,limit=RECORDED_INGREDIENT_SLOT_LIMIT){
+  const slots=[...rounds.keys()].filter(slot=>recordedIngredientCheckpointSlot(slot));
+  while(slots.length>limit)rounds.delete(slots.shift());
+}
 const DISH_DETAIL_STUDY_SERVICES=['Lunch','Dinner','Brunch','Dessert'];
 const DISH_DETAIL_STUDY_SCOPES=[...DISH_DETAIL_STUDY_SERVICES.map(s=>'menu:'+s),'program:you-pick-2','options:All','options:Lunch','options:Dinner','ordering:kids','ordering:brunch','ordering:dessert'];
 const DISH_DETAIL_STUDY_CHECKPOINTS=DISH_DETAIL_STUDY_SCOPES.map(scope=>'dish-details:'+scope);
@@ -309,6 +324,7 @@ const REFERENCE_STAGE_CHECKPOINTS=['reference:legacy',...Object.values(REFERENCE
 // Keep one bounded round per explicitly chosen non-palate stage. The original
 // general/Palate key remains in the legacy tasting slot.
 function studyCheckpointSlot(mode,key,referenceStage){
+  if(mode==='recorded-ingredients')return recordedIngredientCheckpointSlot(key)||'recorded-ingredients:!invalid';
   if(mode==='build-field'){const field=/^build-field:(named:)?(ingredients|build|ice|presentation):/.exec(key||'');return field?'build-field:'+(field[1]||'')+field[2]:'build-field:invalid';}
   if(mode==='dish-price'){if(typeof key==='string'&&key.startsWith(NAMED_MEAL_PAIR_PREFIX))return namedMealPairCheckpointSlot(key)||'dish-price:invalid';const service=DISH_PRICE_STUDY_SERVICES.find(s=>typeof key==='string'&&key.startsWith('dish-price:'+s+':'));return service?'dish-price:'+service:'dish-price:invalid';}
   if(mode==='dish-details'){const scope=DISH_DETAIL_STUDY_SCOPES.find(s=>typeof key==='string'&&key.startsWith('dish-details:'+s+':'));return scope?'dish-details:'+scope:'dish-details:invalid';}
@@ -4684,6 +4700,12 @@ function readStudyCheckpoints(){
       // that exact key into its own slot without discarding old palate data.
       if(validStudyCheckpoint(snapshot))rounds.set(studyCheckpointSlot(mode,snapshot.key,snapshot.referenceStage),snapshot);
     }
+    const legacyIngredients=value.rounds['recorded-ingredients'],legacyIngredientSlot=recordedIngredientCheckpointSlot(legacyIngredients?.key);
+    if(legacyIngredientSlot&&validRecordedIngredientSnapshot(legacyIngredients,legacyIngredientSlot))rounds.set(legacyIngredientSlot,legacyIngredients);
+    for(const [slot,snapshot] of Object.entries(value.rounds)){
+      if(validRecordedIngredientSnapshot(snapshot,slot)){rounds.delete(slot);rounds.set(slot,snapshot);}
+    }
+    pruneRecordedIngredientCheckpoints(rounds);
     const namedPairing=value.rounds['pairing:named'];
     if(validStudyCheckpoint(namedPairing)&&studyCheckpointSlot('pairing',namedPairing.key)==='pairing:named'&&typeof namedPairing.sourceFingerprint==='string')rounds.set('pairing:named',namedPairing);
     for(const slot of BUILD_FIELD_CHECKPOINTS){
@@ -4878,6 +4900,7 @@ function saveStudyCheckpoints(){
   // Active practice is the newest slot; keep at most eight exact named
   // pairs including that active round, without evicting any other mode.
   pruneNamedMealPairCheckpoints(pausedStudyRounds,NAMED_MEAL_PAIR_LIMIT-(namedMealPairCheckpointSlot(activeSlot)&&!pausedStudyRounds.has(activeSlot)?1:0));
+  pruneRecordedIngredientCheckpoints(pausedStudyRounds,RECORDED_INGREDIENT_SLOT_LIMIT-(recordedIngredientCheckpointSlot(activeSlot)&&!pausedStudyRounds.has(activeSlot)?1:0));
   const rounds=Object.fromEntries(pausedStudyRounds);
   if(active)rounds[activeSlot]=active;
   try{
