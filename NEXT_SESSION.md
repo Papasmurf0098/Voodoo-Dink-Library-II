@@ -128,3 +128,5 @@ Candidate 1708
 Candidate 1709
 Candidate 1710
 Candidate 1711
+
+Candidate 1712: optional phase benchmark; see [report](audits/service-render-phases-1712.md). No shipped code or data change.

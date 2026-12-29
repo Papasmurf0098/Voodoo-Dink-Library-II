@@ -98,3 +98,5 @@ Live1700:3445/zone;320×568/200%,65/66 sourced;810 active notes. [QA](audits/rel
 [1568](METRICS_HISTORY_through-1568.md)
 [1583](METRICS_HISTORY_through-1583.md)
 [1597](METRICS_HISTORY_through-1597.md)
+
+1712: [Measured render phases](audits/service-render-phases-1712.md); JSDOM diagnosis, not phone timing.
