@@ -313,7 +313,7 @@
       "after": {
         "dishId": "waffles",
         "name": "Chicken and Waffles",
-        "reason": "The original reference’s vanilla, oak and fruit palate could echo bourbon maple syrup and contrast cheddar and chicken; velvety texture offers another direction.",
+        "reason": "The reference vanilla and fruit impressions on the palate could echo bourbon maple syrup; oak adds savory contrast to cheddar and chicken.",
         "sourceUrl": "https://voodoobayou.com/menu/",
         "conditional": true,
         "editorialReview": {
@@ -343,6 +343,26 @@
             "drinkFacts": "Maker’s Mark producer for original Kentucky Straight Bourbon separates sweet oak, vanilla, fruit and wheat in the nose, oak/vanilla/fruit taste, and a creamy clean softly spiced finish.",
             "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
             "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Original Maker’s Mark, not Maker’s Mark 46, Cask Strength or Wood Finishing Series. Sensory sweetness is not a sugar-content claim; the bourbon in the jus is not established as this brand or proof. The suggested contrast depends on the actual served drink and preparation; confirm both."
+          }
+        }
+      },
+      "revisionCorrection2": {
+        "revision": 1689,
+        "reason": "Preserve exact comparison reason cue and retain palate-specific evidence; no unsupported body assertion.",
+        "before": {
+          "dishId": "waffles",
+          "name": "Chicken and Waffles",
+          "reason": "The original reference’s vanilla, oak and fruit palate could echo bourbon maple syrup and contrast cheddar and chicken; velvety texture offers another direction.",
+          "sourceUrl": "https://voodoobayou.com/menu/",
+          "conditional": true,
+          "editorialReview": {
+            "checkedAt": "2026-12-29",
+            "kind": "editorial-source-application",
+            "drinkSourceUrl": "https://www.makersmark.com/en-us/bourbons/makers-mark",
+            "foodSourceUrl": "https://voodoobayou.com/menu/",
+            "drinkFacts": "Maker’s Mark producer for original Kentucky Straight Bourbon separates sweet oak, vanilla, fruit and wheat in the nose, oak/vanilla/fruit taste, and a creamy clean softly spiced finish.",
+            "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+            "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Original Maker’s Mark, not Maker’s Mark 46, Cask Strength or Wood Finishing Series. Sensory sweetness is not a sugar-content claim; the bourbon maple syrup is not established as containing this brand or proof. The suggested contrast depends on the actual served drink and preparation; confirm both."
           }
         }
       }
