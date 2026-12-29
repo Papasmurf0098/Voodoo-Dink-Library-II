@@ -1639,15 +1639,26 @@ export function changePriceTastingStageQuery(query,stage){
   const next=parseRegularDrinkPriceQuery(target);
   return next?.tastingStage===stage&&JSON.stringify({...parsed,tastingStage:stage})===JSON.stringify(next)?target:'';
 }
-// One exact input at a time: a stable render may read its price scope
-// for dozens of cards, but the grammar is independent of selected filters.
-export function createRegularPriceQueryReader(parse=parseRegularDrinkPriceQuery){
+// Pure exact grammar is independent of selected filters. Retain exactly one
+// input per reader, including a null parse, and keep nested parsed scopes
+// immutable so a later card/scope cannot mutate the shared result.
+export function createExactQueryReader(parse){
   let lastQuery=null,lastResult=null;
+  const freeze=value=>{
+    if(value&&typeof value==='object'&&!Object.isFrozen(value)){
+      for(const item of Object.values(value))freeze(item);
+      Object.freeze(value);
+    }
+    return value;
+  };
   return query=>{
     const key=String(query||'');
-    if(key!==lastQuery){lastQuery=key;const value=parse(key);lastResult=value?Object.freeze(value):null;}
+    if(key!==lastQuery){const value=parse(key);lastResult=value?freeze(value):null;lastQuery=key;}
     return lastResult;
   };
+}
+export function createRegularPriceQueryReader(parse=parseRegularDrinkPriceQuery){
+  return createExactQueryReader(parse);
 }
 function regularPricePartMatches(part,query,allowOverview=false){
   const match=String(part).match(/^\$([0-9]+)(?:\.([0-9]{1,2}))?(?=\s|$)/);

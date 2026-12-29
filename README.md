@@ -2,9 +2,7 @@
 
 [Open the library](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · iPhone-first offline service and study.
 
-## Current release
-
-Verified1568: [PR352](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/352),3248 tests/zone,732 paths.
+Verified1578: [PR354](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/354),3269 tests/zone,738 paths.
 
 ## Quick guide
 

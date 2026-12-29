@@ -2,7 +2,7 @@
 
 [Index](README.md).
 
-| Priority | Work | Acceptance / guard |
+| Priority | Work | Guard |
 |---|---|---|
 | 1 | Direct answers | Scope/source. |
 | 1 | Service UX | Exact scope. |

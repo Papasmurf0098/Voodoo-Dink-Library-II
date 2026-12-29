@@ -3,15 +3,15 @@
 [Archive index](README.md).
 [916](METRICS_HISTORY_through-916.md)
 
-| Metric | Result / measurement |
+| Metric | Result |
 |---|---|
 | Catalog | 359 distinct/360 stored; all265 spirits reviewed. |
 | Food | 67 listed / 70 stored; 838 editorial pairings;65/67 with reviewed NA suggestions. |
 | Training | 25 sheets,237 exact lines. |
 | Supplements | 301; exact archive. |
 | Device | iPhone/VoiceOver/offline unverified. |
-| Live1568 | Chrome320×568/200%: zero→one exact ingredient match; option213×137; both dishes and budget retained, reciprocal focus. |
-| CI | PR352:977 files,3248/zone,732 exact paths. |
+| Live1578 | Chrome320×568/200%: exact and qualified copy; no sideways overflow. |
+| CI | PR354:986 files,3269/zone,738 exact paths. |
 
 [1018](METRICS_HISTORY_through-1018.md) [992](METRICS_HISTORY_through-992.md) [976](METRICS_HISTORY_through-976.md)
 
