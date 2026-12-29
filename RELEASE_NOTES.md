@@ -2,7 +2,7 @@
 
 [Live](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · [Archive index](README.md)
 
-- 1573 PR353:3257/zone,732 paths. Flavor & ingredient practice.
+- 1578 PR354:3269/zone,738 paths. Service/ingredient copy.
 - [1568](RELEASE_NOTES_HISTORY_through-1568.md):3248/zone,732 paths.
 - [1541](RELEASE_NOTES_HISTORY_through-1541.md)
 - [1529](RELEASE_NOTES_HISTORY_through-1529.md).

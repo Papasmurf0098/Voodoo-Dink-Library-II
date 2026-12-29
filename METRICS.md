@@ -10,8 +10,8 @@
 | Training | 25 sheets,237 exact lines. |
 | Supplements | 301; exact archive. |
 | Device | iPhone/VoiceOver/offline unverified. |
-| Live1573 | Chrome320×568/200%: LB taste starts258px earlier; ingredient cohort 2/1 resume verified. |
-| CI | PR353:981 files,3257/zone,732 exact paths. |
+| Live1578 | Chrome320×568/200%: exact and qualified copy; no sideways overflow. |
+| CI | PR354:986 files,3269/zone,738 exact paths. |
 
 [1018](METRICS_HISTORY_through-1018.md) [992](METRICS_HISTORY_through-992.md) [976](METRICS_HISTORY_through-976.md)
 

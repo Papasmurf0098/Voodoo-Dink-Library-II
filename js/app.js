@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1582;
+const APP_REVISION = 1583;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -13936,6 +13936,11 @@ function syncDeviceStorage(event) {
   if (!event.key || event.key === STORAGE_KEYS.preferences) {
     const current=readPreferenceSnapshot();
     if(current)applyDisplayPreferences(current);
+  }
+  // The ordinary All library roster is independent of favorites; update the
+  // controls in place, but retain the full path for a dependent selection.
+  if(event.key===STORAGE_KEYS.favorites&&state.scope==='all'&&!state.strengthScope&&!state.selectedId&&!studyRound&&!searchTimer&&!searchComposing&&!tablePairing?.open&&!state.pendingDish){
+    updateFavoriteUI();updateStorageStatus();return;
   }
   renderLibrary(); updateStorageStatus();
 }
