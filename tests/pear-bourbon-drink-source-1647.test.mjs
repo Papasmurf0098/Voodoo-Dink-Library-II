@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';import{readFileSync}from'node:fs';
+const {entries}=JSON.parse(readFileSync(new URL('../data/drinks.json',import.meta.url)));
+const ids=['rough-rider-bourbon','tx-straight-bourbon','buffalo-trace-bourbon','four-roses-bourbon-formerly-yellow-label','michters-us1-small-batch-bourbon','old-forester-1897-bottled-in-bond','black-magic-lemonade','blackberry-lemonade','high-noon-black-cherry'];
+const pair=id=>entries.find(e=>e.id===id).pairings.restaurant.find(p=>p.dishId==='pear');
+test('nine Pear & Pecan suggestions apply exact bourbon/recipe/beer-style references without ingredient or venue bottle inference',()=>{
+ for(const id of ids){const p=pair(id),r=p.editorialReview;assert.ok(r,id);assert.equal(p.conditional,true);assert.ok(entries.find(e=>e.id===id).research.flavorCheck.evidenceUrls.includes(r.drinkSourceUrl));assert.match(r.dishFacts,/Artisanal Lettuce.*Balsamic Dressing.*Asian Pear.*Candied Pecan.*Black Cherry.*Goat Cheese/i);assert.match(r.scope,/not a tested pairing.*dietary guarantee/i);assert.match(r.scope,/not allergen clearance/i);}
+ assert.match(pair(ids[0]).editorialReview.scope,/Double Cask.*Peanut-like taste.*not an ingredient/i);assert.match(pair(ids[1]).reason,/fig.*allspice.*palate.*cinnamon aroma/i);assert.match(pair(ids[3]).editorialReview.scope,/80-proof.*not.*100-proof/i);assert.match(pair(ids[4]).editorialReview.scope,/not assigned separate.*except oak finish/i);assert.match(pair(ids[6]).editorialReview.scope,/training sheet.*not actual smoke/i);assert.match(pair(ids[7]).editorialReview.scope,/Not Black Magic Lemonade/i);assert.match(pair(ids[8]).editorialReview.scope,/2026-12-23.*age gate/i);
+});

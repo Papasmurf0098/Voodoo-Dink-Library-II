@@ -1,0 +1,219 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-29",
+  "dishId": "burger",
+  "reviewType": "existing source-scoped editorial pairing review; exact wine profile audits reused, not fresh retrieval",
+  "menuReference": {
+    "url": "https://voodoobayou.com/menu/",
+    "scope": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger."
+  },
+  "items": [
+    {
+      "drinkId": "sterling-vintners",
+      "drinkSourceRechecked": "2026-12-22",
+      "drinkSourceBasis": "Prior exact vintage/product profile audit",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "Red fruit, earthy spice and oak offer contrast to beef and cheddar, alongside the tangy pickles.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "Red berry concentrate and toasted wood on the palate offer a fruit-and-savory contrast to the beef and cheddar; the dry finish may complement tangy pickles.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.wineenthusiast.com/buying-guide/sterling-2022-vintners-collection-merlot-california/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "2022 Wine Enthusiast independent blind tasting identifies dried red berries, orange zest and coriander aroma; concentrated red berry, toasted wood, earthy spice, clove, cardamom and coffee palate; soft-textured dry finish.",
+          "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact drink reference checked 2026-12-22; source is reused from prior profile audit rather than retrieved again. 2022 Vintner’s Collection Merlot California blind tasting, not the distinct 2021 profile or a confirmed venue vintage. No precise body rating or measured tannin level. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "terrazas",
+      "drinkSourceRechecked": "2026-12-22",
+      "drinkSourceBasis": "Prior exact vintage/product profile audit",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "Red fruit and acidity can accompany the beef and cheddar; pickles add their own tang.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "Fresh fruit and bright acidity in the 2012 reference may contrast the double beef patty and cheddar; pickles offer their own tang.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www1.mhusa.com/files/media/838terz5204_altos_malbec_2012_ss.pdf",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "2012 importer technical sheet for Altos del Plata Malbec lists raspberry, cherry, violet, pepper, vanilla and coconut aroma; fresh fruit, bright acidity and soft round mouthfeel, no distinct finish.",
+          "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact drink reference checked 2026-12-22; source is reused from prior profile audit rather than retrieved again. 2012 exact Altos del Plata Malbec reference, not the different 2014 sheet or Reserva expression, nor a confirmed venue vintage. No weight or separately documented finish. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "boneshaker",
+      "drinkSourceRechecked": "2026-12-22",
+      "drinkSourceBasis": "Prior exact vintage/product profile audit",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "The dense dark-berry character and vanilla spice contrast with savory beef and cheddar.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "Dense berry fruit and black pepper/vanilla impressions on the palate could contrast the savory double patty and cheddar; the fuller body may suit richer bites.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://castelnau.co.uk/wine/download/570/boneshaker-zinfandel",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Branded 2021 technical sheet lists cocoa and blackberry aromas, blueberry, blackberry, black pepper, vanilla and warm spice palate; full-bodied dense fruit and silky finish.",
+          "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact drink reference checked 2026-12-22; source is reused from prior profile audit rather than retrieved again. 2021 Boneshaker Old Vine Zinfandel branded sheet, not a confirmed venue vintage; no precise age of vines, finish flavor or length inferred. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "8-years-in-the-desert",
+      "drinkSourceRechecked": "2026-12-23",
+      "drinkSourceBasis": "Prior exact vintage/product profile audit",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "The 2024 reference’s blackberry fruit and supple texture sit beside beef and cheddar; pickles add contrast.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "Wild blackberry and fennel impressions on the palate offer a fruit-herbal contrast to the beef and cheddar; the supple body could complement rich bites.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.orinswift.com/product/2024-8-years-in-the-desert/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "2024 producer notes distinguish dark plum and berry pastry aroma from wild blackberry, pluot, fennel and slate-like mineral palate; taut yet supple texture with soft framing tannins; milk chocolate and raspberry finish.",
+          "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact drink reference checked 2026-12-23; source is reused from prior profile audit rather than retrieved again. 2024 Orin Swift 8 Years in the Desert only, not a confirmed venue vintage. Slate-like impression is not mineral content; chocolate impression is not ingredient or allergy evidence. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "abstract",
+      "drinkSourceRechecked": "2026-12-23",
+      "drinkSourceBasis": "Prior exact vintage/product profile audit",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "The 2023 reference’s broad berry palate offers an accompaniment to beef and cheddar; pickles add contrast.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "The 2023 reference’s broad berry palate and silky tannins could complement beef and cheddar; dried lavender provides a herbal contrast to pickles.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.orinswift.com/wp-content/uploads/2024/11/2023-Abstract-Fact-Sheet-DSP-Approved-1.pdf",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "2023 producer fact sheet names blue and black berries, blackberry compote and dried lavender on the palate, with broad rich concentration, silky tannins and a lifted close; aroma is distinct.",
+          "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact drink reference checked 2026-12-23; source is reused from prior profile audit rather than retrieved again. 2023 Orin Swift Abstract reference, not a verified venue vintage or other Orin Swift expression. Lavender is an impression, not an ingredient. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "3-finger-jack",
+      "drinkSourceRechecked": "2026-12-22",
+      "drinkSourceBasis": "Prior exact vintage/product profile audit",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "Blackcurrant, cherry and charred oak contrast with the beef and cheddar; pickles add brightness.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "Cherry, blackcurrant and charred oak on the palate could contrast the browned beef and cheddar; noticeable acidity in the reference may complement the pickles.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://vinumlector.com/wp-content/uploads/2023/01/Three-Finger-Jack-East-Side-Ridge-Cabernet-Sauvignon-2020.pdf",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "2020 distributor technical sheet identifies cherry, blackcurrant, earth, charred oak and black pepper palate, bold mouthfeel, noticeable acidity and long-lasting close; separate nose not established.",
+          "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact drink reference checked 2026-12-22; source is reused from prior profile audit rather than retrieved again. 2020 Three Finger Jack East Side Ridge Cabernet, not the separate 2016 launch reference or confirmed venue vintage. No specific aroma or precise tannin firmness. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "josh-cellars",
+      "drinkSourceRechecked": "2026-12-23",
+      "drinkSourceBasis": "Prior exact vintage/product profile audit",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "Reference blackberry and toasted oak offer an accompaniment to beef and cheddar; pickles contrast with the wine’s round fruit character.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "Blackberry and toasted oak impressions may offer a fruit-and-savory contrast to the double patty and cheddar; the round juicy texture gives a richer direction.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.joshcellars.com/products/josh-cellars-cabernet-sauvignon",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "US producer overall flavor note names blackberry, toasted hazelnut, cinnamon, vanilla and toasted oak, with round juicy body; does not establish separate aroma or finish.",
+          "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact drink reference checked 2026-12-23; source is reused from prior profile audit rather than retrieved again. Core Josh Cellars Cabernet Sauvignon, not Reserve or Hearth, not confirmed venue vintage. Overall descriptors lack distinct aroma assignment; toasted hazelnut is not allergen or ingredient clearance, and tannin firmness and finish remain unspecified. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    }
+  ]
+}

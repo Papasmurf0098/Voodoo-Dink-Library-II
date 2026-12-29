@@ -1,0 +1,237 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-29",
+  "dishId": "burger",
+  "reviewType": "existing source-scoped editorial pairing review; fresh menu and prior exact product references",
+  "menuReference": {
+    "url": "https://voodoobayou.com/menu/",
+    "scope": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger."
+  },
+  "items": [
+    {
+      "drinkId": "funky-buddha-hop-gun",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "Caramel malt meets browned beef, while grapefruit hops offset cheddar and aioli.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "Grapefruit and pineapple hop flavors could contrast cheddar and Cajun aioli, with caramel malt echoing browned beef. Consider the effect of bitter hops if the seasoning is spicy.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://funkybuddha.com/beer/hop-gun-ipa/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Prior exact producer Hop Gun IPA reference identifies grapefruit and pineapple hop flavors and a caramel malt balance toward the finish; current menu lists Hop Gun IPA under drafts.",
+          "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23; earlier exact reference reused where applicable. Exact Hop Gun IPA producer profile, not a verified venue keg or fixed coast style. Separate aroma and body not established; grapefruit does not establish juice, acidity or actual spice intensity. Actual preparation, balance and personal preference vary; confirm served drink and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "voodoo-ranger",
+      "drinkSourceRechecked": "2026-12-29",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "Documented citrus flavor offers a contrast to cheddar and Cajun aioli; hop bitterness, if noticeable in service, may emphasize spicy seasoning.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "Citrus flavor may contrast cheddar and pickles; tropical fruit aroma adds a different direction, with smooth finish in the producer reference. Consider bitterness if Cajun aioli is spicy.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.newbelgium.com/beer/voodoo-ranger-juicy-haze-ipa",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "New Belgium’s Juicy Haze IPA description assigns tropical fruit to aroma, citrus to flavor and a smooth finish; the retrieved menu names Juicy Haze IPA.",
+          "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29; earlier exact reference reused where applicable. Juicy Haze IPA only, not Juice Force, Juicifer or the original Voodoo Ranger IPA. No venue tap verification or quantified hop bitterness; citrus impressions are not actual acidity. Actual preparation, balance and personal preference vary; confirm served drink and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "iced-tea",
+      "drinkSourceRechecked": "2026-12-29",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "If the served tea is unsweetened, tea character may contrast with beef and cheddar; tannin intensity and sweetening are not verified.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "If the iced tea is served unsweetened, the expected brewed-tea character may offer a savory contrast to beef and cheddar; ask about sweetening.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://voodoobayou.com/menu/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Current Non-Alcoholic menu lists Iced Tea / Southern Sweet Tea without supplying recipe, blend, sweetener or serving details.",
+          "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29; earlier exact reference reused where applicable. Unsweetened recipe is not confirmed; distinct menu-listed Iced Tea reference, not assumed Southern Sweet Tea. Tea type, strength, tannin content, sweetening and caffeine amounts unknown. Menu non-alcoholic designation is not independent alcohol-content verification; no heat relief or dietary suitability claim. Actual preparation, balance and personal preference vary; confirm served drink and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "southern-sweet-tea",
+      "drinkSourceRechecked": "2026-12-29",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "Sweetened tea offers an editorial sweet contrast to beef and cheddar; tannin strength is not documented.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "Expected sweetened tea provides a sweet contrast to beef, cheddar and house pickles; the amount of sweetening and tea strength depend on preparation.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://voodoobayou.com/menu/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Current Non-Alcoholic menu lists Iced Tea / Southern Sweet Tea. Sweet Tea title supports sweetened brewed-tea expectation; recipe and amounts unspecified.",
+          "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29; earlier exact reference reused where applicable. Sweetened tea is an expectation based on menu name; actual recipe, tea blend, sweetness, tannin and caffeine content unknown. Do not infer Iced Tea recipe. Menu non-alcoholic designation is not independent alcohol-content verification; no heat relief or dietary suitability claim. Actual preparation, balance and personal preference vary; confirm served drink and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "bottled-coca-cola",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "Sweet, acidic cola contrasts with beef, cheddar and pickles.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "Expected sweet cola character and bubbles could contrast savory beef, cheddar and pickles; actual formula and sweetness depend on the bottle.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.coca-cola.com/us/en/brands/coca-cola/products/original/original-taste",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Current menu lists Bottled Coca-Cola; earlier checked US Original Taste product reference supports the likely unqualified identity. Cola character and carbonation are style expectations.",
+          "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23; earlier exact reference reused where applicable. Original Taste identity is not confirmed by the unqualified menu listing; no exact bottle origin, sugar source, caffeine content, measured acidity or portion inferred. Menu non-alcoholic designation is not independent alcohol-content verification; no heat relief or dietary suitability claim. Actual preparation, balance and personal preference vary; confirm served drink and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "red-bull",
+      "drinkSourceRechecked": "2026-12-29",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "The sweet-tart drink cuts through the impression of rich cheddar and aioli.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "If served as expected, sweet-tart energy-drink character and bubbles could contrast savory beef and cheddar; house pickles provide separate tang. A menu-listed non-alcoholic choice.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.redbull.com/us-en/energydrink/products/red-bull-energy-drink",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "US producer identifies the original Energy Drink; the restaurant menu lists Red Bull separately from Sugar-free Red Bull and Red Bull Watermelon. No detailed producer tasting profile is supplied.",
+          "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29; earlier exact reference reused where applicable. Original Energy Drink only, distinct from Zero, Sugarfree and flavored editions. Sweet-tart flavor is a sensory expectation, not manufacturer tasting data; bubbles are style expectations. Menu non-alcoholic designation is not independent alcohol-content verification; no heat relief or dietary suitability claim. Actual preparation, balance and personal preference vary; confirm served drink and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "sugar-free-red-bull",
+      "drinkSourceRechecked": "2026-12-29",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "The sweet-tart drink cuts through the impression of rich cheddar and aioli.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "Expected sweet-tart character and bubbles of the original Sugarfree option could contrast savory cheddar and beef. The exact served label matters.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.redbull.com/us-en/energydrink/products/red-bull-sugarfree",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "US producer identifies Sugarfree as its sugar-free original-style product, distinct from flavored Sugarfree editions; the menu separately lists Sugar-free Red Bull. No detailed producer tasting profile is supplied.",
+          "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29; earlier exact reference reused where applicable. Original Sugarfree reference, not Red Bull Zero or any flavored Sugarfree edition. Sweet-tart and bubbles are expectations; no precise sweetness or nutrition claim. Menu non-alcoholic designation is not independent alcohol-content verification; no heat relief or dietary suitability claim. Actual preparation, balance and personal preference vary; confirm served drink and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "red-bull-watermelon",
+      "drinkSourceRechecked": "2026-12-29",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "Watermelon flavor may contrast with beef and cheddar; drink sweetness level and combined balance not verified. Editorial suggestion.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "burger",
+        "name": "Voodoo Smash Burger",
+        "reason": "Watermelon flavor could provide a fruit contrast to beef and cheddar, while bubbles offer a contrasting texture if served carbonated.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.redbull.com/us-en/energydrink/questions/what-s-the-difference-between-the-red-bull-energy-drink-and-the-red-bull-editions",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "US producer identifies the Red Edition as watermelon-flavored, separate from other editions; its earlier launch page also identifies a historical sugarfree watermelon edition. The menu lists Red Bull Watermelon without specifying a variant.",
+          "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29; earlier exact reference reused where applicable. Watermelon reference only; regular or sugarfree status is not confirmed by menu. No actual fruit ingredient, precise sweetness, caffeine, alcohol or serving amount inferred. Menu non-alcoholic designation is not independent alcohol-content verification; no heat relief or dietary suitability claim. Actual preparation, balance and personal preference vary; confirm served drink and dish."
+        }
+      }
+    }
+  ]
+}

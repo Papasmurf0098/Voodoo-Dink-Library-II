@@ -8930,9 +8930,18 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "The apricot, fig and roasted nut impressions may complement fruit and pecans in the dish, with no guarantee of balance. Editorial suggestion.",
+            "reason": "Apricot and fig on the reviewed rich palate can contrast Asian pear and black cherry; a peanut-like impression may echo the pecans without implying an ingredient. Consider the whiskey’s intensity.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.lispirits.com/spirits/rough-rider-straight/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer page attributes a rounded, rich palate with peanut, apricot, fig and pepper impressions to a named reviewer of Double Cask Straight Bourbon.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Earlier relationship evidence recorded 2026-12-29; reused exact drink source without new retrieval. Double Cask Straight Bourbon named reviewer reference, not a verified venue bottle or other Rough Rider expression. Peanut-like taste is not an ingredient or allergen inference. The menu lists pecans and goat cheese, but this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "filet",
@@ -9534,9 +9543,18 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "Fig and cinnamon-like notes may echo pear, black cherry and pecans; editorial suggestion.",
+            "reason": "Fig and allspice on the palate may echo black cherry and candied pecan, while floral, maple and cinnamon aroma offers a spiced-fruit contrast to pear.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://sites.salsify.com/c1f255a9-992a-490a-af17-0a225b7fbc83/c05cce1a-ed46-4743-a214-750a539b4a1f/product/60308001/TX-Whiskey-Straight-Bourbon-Whiskey-750-ml-Bottle-90-Proof/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Supplier reference for TX Straight Bourbon records fig, allspice and brown sugar on the palate and floral/maple/cinnamon aromatics.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Earlier relationship evidence recorded 2026-12-29; reused exact drink source without new retrieval. Exact TX Straight Bourbon supplier reference, not TX Blended or another cask finish. Brown sugar, maple and cinnamon impressions do not establish added ingredients or sugar content. The menu lists pecans and goat cheese, but this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "filet",
@@ -26192,9 +26210,18 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "The whiskey’s fruit notes connect with pear and black cherry; pecans provide a toasted accent.",
+            "reason": "Dark fruit and toffee impressions could echo black cherry and candied pecan; oak and anise offer a savory contrast to tangy goat cheese and balsamic dressing.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.buffalotracedistillery.com/our-brands/bourbon/buffalo-trace-bourbon/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "The flagship reference moves from brown-sugar and spice impressions into oak, toffee, dark fruit and anise.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Earlier relationship evidence recorded 2026-12-29; reused exact drink source without new retrieval. Flagship Bourbon producer reference only, not a verified venue strength; the producer describes multiple markets. Overall descriptors are not separate aroma or sugar measurements. The menu lists pecans and goat cheese, but this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "filet",
@@ -26600,9 +26627,18 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "The whiskey’s fruit notes connect with pear and black cherry; pecans provide a toasted accent.",
+            "reason": "Apple and pear on the mellow reference palate may connect directly with Asian pear, while gentle floral spice and honey aroma can contrast goat cheese and balsamic dressing.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.fourrosesbourbon.com/bourbon/four-roses-bourbon",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "The producer identifies apple and pear on the mellow core reference palate and gentle floral spice and honey on the nose.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Earlier relationship evidence recorded 2026-12-29; reused exact drink source without new retrieval. 80-proof core Bourbon reference, not the separate 100-proof or other recipes, nor verified venue bottle. Honey aroma is not an ingredient or sugar determination. The menu lists pecans and goat cheese, but this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "filet",
@@ -30005,9 +30041,18 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "The whiskey’s fruit notes connect with pear and black cherry; pecans provide a toasted accent.",
+            "reason": "Stone-fruit, caramel and vanilla impressions may echo pear, cherry and candied pecans; oak in the finish offers a savory contrast to the goat cheese.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://michters.com/kentucky-straight-bourbon/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "The producer gives an overall profile of caramel, vanilla, stone fruit and smoke, assigning oak to the finish.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Earlier relationship evidence recorded 2026-12-29; reused exact drink source without new retrieval. US1 Small Batch Bourbon reference only, not another Michter’s expression or verified venue bottle. Overall notes are not assigned separate aroma/taste stages except oak finish; smoke is a sensory impression. The menu lists pecans and goat cheese, but this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "filet",
@@ -30811,9 +30856,18 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "The whiskey’s fruit notes connect with pear and black cherry; pecans provide a toasted accent.",
+            "reason": "Spiced dark fruit could connect to black cherry and candied pecan, while coffee and mature oak provide a stronger savory direction with tangy goat cheese.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://shop.oldforester.com/old-forester-1897-bottled-in-bod-750-ml/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "The exact 1897 producer reference includes coffee, mature oak, spiced dark fruit, and a substantial palate; the finish remains fruit-, spice- and oak-led.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Earlier relationship evidence recorded 2026-12-29; reused exact drink source without new retrieval. Exact 1897 Bottled in Bond producer reference, not other Whisky Row expressions. Sensory fruit/spice/oak are not ingredient, sugar or strength measurements of the served pour. The menu lists pecans and goat cheese, but this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "filet",
@@ -39329,8 +39383,18 @@
           {
             "dishId": "roasted-peach-salad",
             "name": "Roasted Peach Salad",
-            "reason": "If the pour matches this reference, fruit impressions offer a fruit-aroma link to roasted peach, while whipped ricotta, arugula and lemon-thyme vinaigrette provide a contrasting savory context. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Fruit aroma may echo roasted peach and the creamy palate may complement whipped ricotta; general lime impressions can echo lemon-thyme vinaigrette. Dry finish offers contrast.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.bacardi.com/us/en/our-rums/superior-rum/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "US producer lists almonds and fruit under nose; smooth creamy palate and dry fresh finish. The general description also names lime and vanilla but does not assign those to a stage.",
+              "dishFacts": "Regular Roasted Peach Salad is listed for Lunch and Dinner with Arugula, Whipped Ricotta, Cornbread Crumble, Pink Peppercorn, Candied Pecans and Lemon-thyme Vinaigrette; roasted peach is named in the dish title. The menu offers optional Chicken, Shrimp, Steak or Salmon separately, not assumed here. Portion, dressing recipe and fruit ripeness unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Superior reference only, not an exact served venue bottle or other Bacardí expression. Lime is general sensory wording, not assigned aroma or measured acidity. Almond impression is not allergen clearance. Actual preparation, drink balance and personal preference vary; confirm the served reference and dish."
+            }
           }
         ]
       },
@@ -39918,8 +39982,18 @@
           {
             "dishId": "roasted-peach-salad",
             "name": "Roasted Peach Salad",
-            "reason": "If the pour matches this reference, lime zest and orange peel impressions connect aromatically with lemon-thyme vinaigrette, alongside roasted peach and whipped ricotta; citrus tasting notes do not establish drink acidity. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Lime zest and orange peel on the palate could echo lemon-thyme vinaigrette, while grass and vegetal impressions complement arugula. Consider the reviewed sample’s pronounced warmth.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://thefatrumpirate.com/rhum-clement-canne-bleue",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "The Fat Rum Pirate review describes grassy, cane, citrus and vegetal aroma, lime zest/orange peel, grassy and bitter marmalade palate, ginger and white pepper warmth, and a slightly dry spicy finish.",
+              "dishFacts": "Regular Roasted Peach Salad is listed for Lunch and Dinner with Arugula, Whipped Ricotta, Cornbread Crumble, Pink Peppercorn, Candied Pecans and Lemon-thyme Vinaigrette; roasted peach is named in the dish title. The menu offers optional Chicken, Shrimp, Steak or Salmon separately, not assumed here. Portion, dressing recipe and fruit ripeness unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reviewed 50% Canne Bleue sample, not the current served bottle or annual edition. Citrus impressions do not establish measured acidity, pepper impressions do not establish ingredients or the actual warmth of the combination. Actual preparation, drink balance and personal preference vary; confirm the served reference and dish."
+            }
           }
         ]
       },
@@ -40721,8 +40795,18 @@
           {
             "dishId": "roasted-peach-salad",
             "name": "Roasted Peach Salad",
-            "reason": "If the pour matches this reference, root beer impressions provide an herbal or spiced aromatic contrast to roasted peach and whipped ricotta, with pink peppercorn and lemon-thyme vinaigrette adding the dish’s seasoning. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Clove aroma and root beer / biscuit-like palate impressions could echo the cornbread crumble and pink peppercorn seasoning in a fruit-and-ricotta contrast.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.pacificedgesales.com/wp-content/uploads/formidable/6/Planteray_Rum_3stars_product_sheet_750ml_US_tbv-1.pdf#page=2",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "The US 3 Stars product sheet gives honey/coffee/cocoa and baking-spice aromas including clove, then a biscuit-like bittersweet light palate moving to root beer, dark chocolate and toasted marshmallow.",
+              "dishFacts": "Regular Roasted Peach Salad is listed for Lunch and Dinner with Arugula, Whipped Ricotta, Cornbread Crumble, Pink Peppercorn, Candied Pecans and Lemon-thyme Vinaigrette; roasted peach is named in the dish title. The menu offers optional Chicken, Shrimp, Steak or Salmon separately, not assumed here. Portion, dressing recipe and fruit ripeness unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Three Stars product-sheet blend, not O.F.T.D. or a verified venue bottle. Root beer is a palate impression, not a separately assigned aroma. The sheet does not establish added spices, actual chocolate, ingredient amounts or sweetness. Actual preparation, drink balance and personal preference vary; confirm the served reference and dish."
+            }
           }
         ]
       },
@@ -42165,9 +42249,18 @@
           {
             "dishId": "roasted-peach-salad",
             "name": "Roasted Peach Salad",
-            "reason": "If the pour matches this reference, banana and pineapple impressions may echo the roasted peach fruit, while whipped ricotta, arugula and lemon-thyme vinaigrette provide contrast. Editorial suggestion; balance has not been tested.",
+            "reason": "Tropical fruit aroma may connect to roasted peach, and the drier grassy first taste can contrast whipped ricotta and arugula. Consider the reviewed sample’s strong character.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.liquor.com/wray-and-nephew-white-overproof-rum-review-5219198",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Liquor.com’s firsthand White Overproof review distinguishes tropical fruit and vegetal notes on the nose, drier grassy first taste, later vanilla/banana/coconut/molasses sensations and a lingering bitter-to-fruit finish.",
+              "dishFacts": "Regular Roasted Peach Salad is listed for Lunch and Dinner with Arugula, Whipped Ricotta, Cornbread Crumble, Pink Peppercorn, Candied Pecans and Lemon-thyme Vinaigrette; roasted peach is named in the dish title. The menu offers optional Chicken, Shrimp, Steak or Salmon separately, not assumed here. Portion, dressing recipe and fruit ripeness unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reviewed 126 proof White Overproof sample, not verified venue strength, ingredients, serving volume or actual combined heat. No assertion that a high-proof pour is mild or suitable. Actual preparation, drink balance and personal preference vary; confirm the served reference and dish."
+            }
           }
         ]
       },
@@ -49984,8 +50077,19 @@
           {
             "dishId": "redfish",
             "name": "Redfish",
-            "reason": "If the pour matches this reference, flamed orange peel impressions offer an aromatic link to charred lemon beside redfish and chili butter; this does not establish acidity in the spirit. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The reviewed orange-peel finish may connect to charred lemon; lavender aroma and cinnamon/cassia/cardamom palate offer a spiced herbal contrast to butter and beans. Consider chili and spirit warmth.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://theginisin.com/gin-reviews/aviation-gin/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "The GIN is IN tasting of Aviation describes lavender and earthy spice in the aroma; cinnamon, cassia and cardamom on the palate; an orange-peel impression in the long warm finish.",
+              "dishFacts": "Regular Redfish menu entry is served on the Half Shell with Chili Butter, White Rice, Braised Green Beans (contains pork), and Charred Lemon. Severity and ingredients of the chili butter, cooking method beyond the named presentation, serving portion and fish provenance are not established by this listing.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Firsthand review describes the 42% reference, not a verified venue bottle or formulation. Orange peel in the finish is a tasting impression, not an ingredient claim. Citrus impressions are not measured acidity in the spirit. If the chili butter contains capsaicin, the ethanol/capsaicin study is mechanistic, not a test of this pairing. Actual warmth, dilution, preparation and personal preference vary. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -50198,8 +50302,19 @@
           {
             "dishId": "redfish",
             "name": "Redfish",
-            "reason": "If the pour matches this reference, citrus rind and lemon zest impressions offer an aromatic link to charred lemon beside redfish and chili butter; this does not establish acidity in the spirit. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "In the historic reviewed sample, bitter citrus rind and coriander on the palate can echo charred lemon and contrast the chili butter; lemon zest aroma gives an aromatic link. Consider chili and spirit warmth.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://theginisin.com/gin-reviews/beefeater-gin/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "The GIN is IN explicitly reviews the historical pre-2020 47% expression, with lemon zest aroma and juniper, coriander and bitter citrus-rind character on the palate, followed by a warm coriander/citrus finish.",
+              "dishFacts": "Regular Redfish menu entry is served on the Half Shell with Chili Butter, White Rice, Braised Green Beans (contains pork), and Charred Lemon. Severity and ingredients of the chili butter, cooking method beyond the named presentation, serving portion and fish provenance are not established by this listing.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Historical pre-2020 47% US reference; not evidence of the current market formulation or the venue bottle. Do not infer the same heat or strength across releases. Citrus impressions are not measured acidity in the spirit. If the chili butter contains capsaicin, the ethanol/capsaicin study is mechanistic, not a test of this pairing. Actual warmth, dilution, preparation and personal preference vary. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -50413,8 +50528,19 @@
           {
             "dishId": "redfish",
             "name": "Redfish",
-            "reason": "If the pour matches this reference, grapefruit and citrus impressions offer an aromatic link to charred lemon beside redfish and chili butter; this does not establish acidity in the spirit. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Mid-palate grapefruit and juniper could echo charred lemon and contrast buttery fish, with dry cinnamon and coriander toward the finish. Consider chili and spirit warmth.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://theginisin.com/gin-reviews/empress-1908-gin/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "The GIN is IN distinguishes juniper/citrus aroma, early rose and mid-palate grapefruit/juniper, then coriander, green tea and dry cinnamon toward the finish. The reviewer describes lasting warmth.",
+              "dishFacts": "Regular Redfish menu entry is served on the Half Shell with Chili Butter, White Rice, Braised Green Beans (contains pork), and Charred Lemon. Severity and ingredients of the chili butter, cooking method beyond the named presentation, serving portion and fish provenance are not established by this listing.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Indigo reference review, not Empress Elderflower Rose or other expressions. The reviewer does not characterize its cinnamon as hot pepper; no color change or food ingredient inferred. Citrus impressions are not measured acidity in the spirit. If the chili butter contains capsaicin, the ethanol/capsaicin study is mechanistic, not a test of this pairing. Actual warmth, dilution, preparation and personal preference vary. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -50630,8 +50756,19 @@
           {
             "dishId": "redfish",
             "name": "Redfish",
-            "reason": "If the pour matches this reference, lime peel and citrus pith impressions offer an aromatic link to charred lemon beside redfish and chili butter; this does not establish acidity in the spirit. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Lime peel and citrus pith in the palate may echo charred lemon; lemon and mint aroma and juniper can offer a herbal contrast to the butter and green beans. Consider chili and spirit warmth.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://theginisin.com/gin-reviews/gray-whale-gin/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "The GIN is IN tasting describes lemon, mint and pine aroma; mint and nutty impressions early on the palate, then juniper, lime peel and citrus pith, with a mint/mineral impression toward the back of the palate.",
+              "dishFacts": "Regular Redfish menu entry is served on the Half Shell with Chili Butter, White Rice, Braised Green Beans (contains pork), and Charred Lemon. Severity and ingredients of the chili butter, cooking method beyond the named presentation, serving portion and fish provenance are not established by this listing.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference tasting only. Minerality is not measured salinity, and nut-like taste is not an allergen guarantee. No inference about actual heat or ingredient absence. Citrus impressions are not measured acidity in the spirit. If the chili butter contains capsaicin, the ethanol/capsaicin study is mechanistic, not a test of this pairing. Actual warmth, dilution, preparation and personal preference vary. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -50845,8 +50982,19 @@
           {
             "dishId": "redfish",
             "name": "Redfish",
-            "reason": "If the pour matches this reference, orange and lime impressions offer an aromatic link to charred lemon beside redfish and chili butter; this does not establish acidity in the spirit. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Orange and lime flavor may echo charred lemon; rose and cucumber in the finish provide a floral and vegetal contrast to the chili butter and green beans. Consider chili and spirit warmth.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://theginisin.com/gin-reviews/hendricks/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "The GIN is IN describes orange and lime in the aroma and mid-palate, juniper and coriander on the palate, and rose, cucumber and tea impressions in the long, slightly bitter finish of the original Hendrick’s reference.",
+              "dishFacts": "Regular Redfish menu entry is served on the Half Shell with Chili Butter, White Rice, Braised Green Beans (contains pork), and Charred Lemon. Severity and ingredients of the chili butter, cooking method beyond the named presentation, serving portion and fish provenance are not established by this listing.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. The original Hendrick’s reviewed sample only, not the limited editions. Cucumber in the finish is a source-specific sensory impression; no cucumber is inferred in the dish. Citrus impressions are not measured acidity in the spirit. If the chili butter contains capsaicin, the ethanol/capsaicin study is mechanistic, not a test of this pairing. Actual warmth, dilution, preparation and personal preference vary. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -51064,8 +51212,19 @@
           {
             "dishId": "redfish",
             "name": "Redfish",
-            "reason": "If the pour matches this reference, lemon verbena and lime impressions offer an aromatic link to charred lemon beside redfish and chili butter; this does not establish acidity in the spirit. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Lemon verbena and lime aroma could echo charred lemon; mint, herbs and juniper on the palate offer a savory-herbal direction alongside the butter and beans. Consider chili and spirit warmth.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://theginisin.com/gin-reviews/monkey-47/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Firsthand tasting identifies lemon verbena/lime among aromas, mint, herbs, juniper, lavender and pine on the palate, and aromatic herbs, lemon balm, blackberry and a faint green tomato impression in the aftertaste.",
+              "dishFacts": "Regular Redfish menu entry is served on the Half Shell with Chili Butter, White Rice, Braised Green Beans (contains pork), and Charred Lemon. Severity and ingredients of the chili butter, cooking method beyond the named presentation, serving portion and fish provenance are not established by this listing.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Standard Schwarzwald Dry Gin reference, not a Distiller’s Cut expression. Green tomato is one reviewer’s sensory impression, not an ingredient assertion. Citrus impressions are not measured acidity in the spirit. If the chili butter contains capsaicin, the ethanol/capsaicin study is mechanistic, not a test of this pairing. Actual warmth, dilution, preparation and personal preference vary. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -51280,8 +51439,19 @@
           {
             "dishId": "redfish",
             "name": "Redfish",
-            "reason": "If the pour matches this reference, lemon impressions offer an aromatic link to charred lemon beside redfish and chili butter; this does not establish acidity in the spirit. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Cardamom and coriander on the nose may contrast chili butter, and a full-bodied smooth palate may sit beside the rich fish preparation. Charred lemon is a separate dish component. Consider chili and spirit warmth.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.plymouthgin.com/en/product/plymouth-gin/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Producer tasting section identifies cardamom and coriander in the nose; the palate is described as smooth, sweet and full-bodied, followed by a long aromatic finish.",
+              "dishFacts": "Regular Redfish menu entry is served on the Half Shell with Chili Butter, White Rice, Braised Green Beans (contains pork), and Charred Lemon. Severity and ingredients of the chili butter, cooking method beyond the named presentation, serving portion and fish provenance are not established by this listing.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Original Plymouth Gin, not Plymouth Navy Strength or Sloe Gin. Sweetness describes a sensory impression, not sugar content, and body is not a measured property. Citrus impressions are not measured acidity in the spirit. If the chili butter contains capsaicin, the ethanol/capsaicin study is mechanistic, not a test of this pairing. Actual warmth, dilution, preparation and personal preference vary. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -51680,8 +51850,19 @@
           {
             "dishId": "redfish",
             "name": "Redfish",
-            "reason": "If the pour matches this reference, lemon tart and orange marmalade impressions offer an aromatic link to charred lemon beside redfish and chili butter; this does not establish acidity in the spirit. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Lemon-tart and orange-marmalade palate impressions can echo charred lemon; dry juniper and a spicy finish contrast the buttery fish and beans. Consider chili and spirit warmth.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://sipsmith.com/us/product/london-dry-gin/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Producer distinguishes a floral, juniper and fresh citrus nose from dry juniper and lemon-tart/orange-marmalade palate notes; the finish is dry and spicy.",
+              "dishFacts": "Regular Redfish menu entry is served on the Half Shell with Chili Butter, White Rice, Braised Green Beans (contains pork), and Charred Lemon. Severity and ingredients of the chili butter, cooking method beyond the named presentation, serving portion and fish provenance are not established by this listing.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Standard London Dry Gin, not V.J.O.P. or flavored expressions. Dessert-like descriptors are tasting impressions, not added ingredients or sweetness measurements. Citrus impressions are not measured acidity in the spirit. If the chili butter contains capsaicin, the ethanol/capsaicin study is mechanistic, not a test of this pairing. Actual warmth, dilution, preparation and personal preference vary. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -51891,8 +52072,19 @@
           {
             "dishId": "redfish",
             "name": "Redfish",
-            "reason": "If the pour matches this reference, orange impressions offer an aromatic link to charred lemon beside redfish and chili butter; this does not establish acidity in the spirit. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Orange and cardamom on the nose could echo charred lemon; the ginger and pepper palate impressions offer a spiced contrast to chili butter. Consider chili and spirit warmth.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://theginisin.com/gin-reviews/st-george-botanivore/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Reviewer identifies orange and cardamom on the nose, cinnamon, ginger and pepper on the palate, a rich slightly oily sensation and a warm finish with late juniper.",
+              "dishFacts": "Regular Redfish menu entry is served on the Half Shell with Chili Butter, White Rice, Braised Green Beans (contains pork), and Charred Lemon. Severity and ingredients of the chili butter, cooking method beyond the named presentation, serving portion and fish provenance are not established by this listing.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Botanivore expression only, not St. George Terroir or Dry Rye. Ginger and pepper tasting notes do not establish ingredient quantity or actual heat. Citrus impressions are not measured acidity in the spirit. If the chili butter contains capsaicin, the ethanol/capsaicin study is mechanistic, not a test of this pairing. Actual warmth, dilution, preparation and personal preference vary. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -52302,8 +52494,19 @@
           {
             "dishId": "redfish",
             "name": "Redfish",
-            "reason": "If the pour matches this reference, lemon and lemon zest impressions offer an aromatic link to charred lemon beside redfish and chili butter; this does not establish acidity in the spirit. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Citrus zest aroma and lemon in the middle palate could echo charred lemon, while woodland herbs and a long dry finish provide contrast to the butter and beans. Consider chili and spirit warmth.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://theginisin.com/gin-reviews/the-botanist/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Firsthand tasting reports juniper and citrus zest aromas, mint/juniper early on the palate, lemon through the middle, woodland herbs and flowers, a slightly oily texture and a long dry finish with gentle astringency.",
+              "dishFacts": "Regular Redfish menu entry is served on the Half Shell with Chili Butter, White Rice, Braised Green Beans (contains pork), and Charred Lemon. Severity and ingredients of the chili butter, cooking method beyond the named presentation, serving portion and fish provenance are not established by this listing.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Classic Islay Dry Gin only, not a Cask Aged or other release. Dryness and astringency are impressions rather than measurements of sugar or tannin. Citrus impressions are not measured acidity in the spirit. If the chili butter contains capsaicin, the ethanol/capsaicin study is mechanistic, not a test of this pairing. Actual warmth, dilution, preparation and personal preference vary. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -56438,8 +56641,19 @@
           {
             "dishId": "redfish",
             "name": "Redfish",
-            "reason": "Reference grapefruit and vibrant acidity offer a link to charred lemon and a contrast to chili butter.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Grapefruit and lively acidity in the producer reference offer citrus continuity with the charred lemon and contrast to the chili butter; tropical fruit gives a brighter direction.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.kimcrawfordwines.com/products/sauvignon-blanc",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer reference has tropical fruit, grapefruit and lively acidity; suggests seafood, including oysters.",
+              "dishFacts": "Regular Redfish menu entry is served on the Half Shell with Chili Butter, White Rice, Braised Green Beans (contains pork), and Charred Lemon. Severity and ingredients of the chili butter, cooking method beyond the named presentation, serving portion and fish provenance are not established by this listing.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact reference checked 2026-12-25 and reused without new retrieval. Core Kim Crawford Sauvignon Blanc producer reference; venue vintage is not confirmed. Its general seafood pairing suggestion is not a test of this Redfish; perceived acidity is not measured acidity. Actual preparation, balance and personal preference vary; confirm served reference and dish.",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/"
+            }
           },
           {
             "dishId": "caesar",
@@ -56693,8 +56907,19 @@
           {
             "dishId": "redfish",
             "name": "Redfish",
-            "reason": "Reference juicy citrus and mouthwatering acidity offer a link to charred lemon and a contrast to chili butter.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Juicy citrus fruit and mouthwatering acidity could echo charred lemon and contrast chili butter. Guava and green-vegetable aroma may provide an additional link to the beans.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://witherhills.co.nz/products/wairau-valley-sauvignon-blanc",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer’s general Wairau Valley Sauvignon Blanc description distinguishes guava and green vegetables on the nose from juicy citrus fruit and a textural, mouthwatering acidity. It does not specify finish length or a vintage in that description.",
+              "dishFacts": "Regular Redfish menu entry is served on the Half Shell with Chili Butter, White Rice, Braised Green Beans (contains pork), and Charred Lemon. Severity and ingredients of the chili butter, cooking method beyond the named presentation, serving portion and fish provenance are not established by this listing.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact reference checked 2026-12-29 and reused without new retrieval. Wairau Valley Sauvignon Blanc producer profile, vintage not stated and venue label unconfirmed. Guava/green vegetables are aroma, not palate or ingredient claims. Perceived acidity is not measured acidity. Actual preparation, balance and personal preference vary; confirm served reference and dish.",
+              "principleSourceUrl": "https://www.wsetglobal.com/knowledge-centre/blog/2023/july/13/four-rules-to-masterful-food-and-wine-pairing"
+            }
           },
           {
             "dishId": "garden-district-ceviche",
@@ -58106,9 +58331,18 @@
           {
             "dishId": "burger",
             "name": "Voodoo Smash Burger",
-            "reason": "Red fruit, earthy spice and oak offer contrast to beef and cheddar, alongside the tangy pickles.",
+            "reason": "Red berry concentrate and toasted wood on the palate offer a fruit-and-savory contrast to the beef and cheddar; the dry finish may complement tangy pickles.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.wineenthusiast.com/buying-guide/sterling-2022-vintners-collection-merlot-california/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2022 Wine Enthusiast independent blind tasting identifies dried red berries, orange zest and coriander aroma; concentrated red berry, toasted wood, earthy spice, clove, cardamom and coffee palate; soft-textured dry finish.",
+              "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact drink reference checked 2026-12-22; source is reused from prior profile audit rather than retrieved again. 2022 Vintner’s Collection Merlot California blind tasting, not the distinct 2021 profile or a confirmed venue vintage. No precise body rating or measured tannin level. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -58303,9 +58537,18 @@
           {
             "dishId": "burger",
             "name": "Voodoo Smash Burger",
-            "reason": "Red fruit and acidity can accompany the beef and cheddar; pickles add their own tang.",
+            "reason": "Fresh fruit and bright acidity in the 2012 reference may contrast the double beef patty and cheddar; pickles offer their own tang.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www1.mhusa.com/files/media/838terz5204_altos_malbec_2012_ss.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2012 importer technical sheet for Altos del Plata Malbec lists raspberry, cherry, violet, pepper, vanilla and coconut aroma; fresh fruit, bright acidity and soft round mouthfeel, no distinct finish.",
+              "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact drink reference checked 2026-12-22; source is reused from prior profile audit rather than retrieved again. 2012 exact Altos del Plata Malbec reference, not the different 2014 sheet or Reserva expression, nor a confirmed venue vintage. No weight or separately documented finish. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -58503,9 +58746,18 @@
           {
             "dishId": "burger",
             "name": "Voodoo Smash Burger",
-            "reason": "The dense dark-berry character and vanilla spice contrast with savory beef and cheddar.",
+            "reason": "Dense berry fruit and black pepper/vanilla impressions on the palate could contrast the savory double patty and cheddar; the fuller body may suit richer bites.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://castelnau.co.uk/wine/download/570/boneshaker-zinfandel",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Branded 2021 technical sheet lists cocoa and blackberry aromas, blueberry, blackberry, black pepper, vanilla and warm spice palate; full-bodied dense fruit and silky finish.",
+              "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact drink reference checked 2026-12-22; source is reused from prior profile audit rather than retrieved again. 2021 Boneshaker Old Vine Zinfandel branded sheet, not a confirmed venue vintage; no precise age of vines, finish flavor or length inferred. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -58697,8 +58949,18 @@
           {
             "dishId": "burger",
             "name": "Voodoo Smash Burger",
-            "reason": "The 2024 reference’s blackberry fruit and supple texture sit beside beef and cheddar; pickles add contrast.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Wild blackberry and fennel impressions on the palate offer a fruit-herbal contrast to the beef and cheddar; the supple body could complement rich bites.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.orinswift.com/product/2024-8-years-in-the-desert/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2024 producer notes distinguish dark plum and berry pastry aroma from wild blackberry, pluot, fennel and slate-like mineral palate; taut yet supple texture with soft framing tannins; milk chocolate and raspberry finish.",
+              "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact drink reference checked 2026-12-23; source is reused from prior profile audit rather than retrieved again. 2024 Orin Swift 8 Years in the Desert only, not a confirmed venue vintage. Slate-like impression is not mineral content; chocolate impression is not ingredient or allergy evidence. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -58893,8 +59155,18 @@
           {
             "dishId": "burger",
             "name": "Voodoo Smash Burger",
-            "reason": "The 2023 reference’s broad berry palate offers an accompaniment to beef and cheddar; pickles add contrast.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The 2023 reference’s broad berry palate and silky tannins could complement beef and cheddar; dried lavender provides a herbal contrast to pickles.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.orinswift.com/wp-content/uploads/2024/11/2023-Abstract-Fact-Sheet-DSP-Approved-1.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2023 producer fact sheet names blue and black berries, blackberry compote and dried lavender on the palate, with broad rich concentration, silky tannins and a lifted close; aroma is distinct.",
+              "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact drink reference checked 2026-12-23; source is reused from prior profile audit rather than retrieved again. 2023 Orin Swift Abstract reference, not a verified venue vintage or other Orin Swift expression. Lavender is an impression, not an ingredient. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -59089,9 +59361,18 @@
           {
             "dishId": "burger",
             "name": "Voodoo Smash Burger",
-            "reason": "Blackcurrant, cherry and charred oak contrast with the beef and cheddar; pickles add brightness.",
+            "reason": "Cherry, blackcurrant and charred oak on the palate could contrast the browned beef and cheddar; noticeable acidity in the reference may complement the pickles.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://vinumlector.com/wp-content/uploads/2023/01/Three-Finger-Jack-East-Side-Ridge-Cabernet-Sauvignon-2020.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2020 distributor technical sheet identifies cherry, blackcurrant, earth, charred oak and black pepper palate, bold mouthfeel, noticeable acidity and long-lasting close; separate nose not established.",
+              "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact drink reference checked 2026-12-22; source is reused from prior profile audit rather than retrieved again. 2020 Three Finger Jack East Side Ridge Cabernet, not the separate 2016 launch reference or confirmed venue vintage. No specific aroma or precise tannin firmness. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -59293,8 +59574,18 @@
           {
             "dishId": "burger",
             "name": "Voodoo Smash Burger",
-            "reason": "Reference blackberry and toasted oak offer an accompaniment to beef and cheddar; pickles contrast with the wine’s round fruit character.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Blackberry and toasted oak impressions may offer a fruit-and-savory contrast to the double patty and cheddar; the round juicy texture gives a richer direction.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.joshcellars.com/products/josh-cellars-cabernet-sauvignon",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "US producer overall flavor note names blackberry, toasted hazelnut, cinnamon, vanilla and toasted oak, with round juicy body; does not establish separate aroma or finish.",
+              "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact drink reference checked 2026-12-23; source is reused from prior profile audit rather than retrieved again. Core Josh Cellars Cabernet Sauvignon, not Reserve or Hearth, not confirmed venue vintage. Overall descriptors lack distinct aroma assignment; toasted hazelnut is not allergen or ingredient clearance, and tannin firmness and finish remain unspecified. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -59485,8 +59776,18 @@
           {
             "dishId": "burger",
             "name": "Voodoo Smash Burger",
-            "reason": "The 2023 reference’s rich texture and fine tannins sit beside beef and cheddar; the black-cherry aroma offers fruit contrast and pickles add tang.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The 2023 reference’s rich texture and fine chalky tannins could complement double beef and cheddar; black-cherry aroma offers a fruit contrast to pickles.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.martinraywinery.com/wp-content/uploads/2025/05/MR_23_Napa-Valley_Cab-Sauv_Wine-on-Tap_Sell-Sheet.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2023 Napa Valley wine-on-tap sheet: rich texture, fine chalky tannins and black-cherry aroma. The serving format at the venue is not established.",
+              "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Prior exact wine reference recorded 2026-12-25; no new vintage or source retrieval is claimed. 2023 Napa Valley Cabernet wine-on-tap producer sheet; its serving format is not established for the venue and the vintage or bottle is not confirmed. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "thursday-prime-rib",
@@ -59703,8 +60004,18 @@
           {
             "dishId": "burger",
             "name": "Voodoo Smash Burger",
-            "reason": "The 2023 reference’s dark fruit and refined structure offer an accompaniment to beef and cheddar; pickles add contrast.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Dark fruit and cocoa in the 2023 Oakville reference could contrast savory beef and cheddar, with its refined tannin structure alongside the double patty.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://textbookvineyards.com/wines/oakville-napa-valley-mise-en-place-cabernet-sauvignon-2023/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2023 Oakville reference has dark fruit and cocoa, with refined tannin structure.",
+              "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Prior exact wine reference recorded 2026-12-25; no new vintage or source retrieval is claimed. 2023 Oakville Mise en Place reference only; not a verified venue bottle or inference about other Textbook cuvées. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "hanger-steak",
@@ -59947,8 +60258,18 @@
           {
             "dishId": "burger",
             "name": "Voodoo Smash Burger",
-            "reason": "The 2019 reference’s fruit and fresh acidity offer contrast to beef and cheddar; no exact tannin firmness is assumed.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Fresh acidity and red/dark berry notes in the 2019 Alexander Valley reference can offer contrast to cheddar, pickles and savory beef; clove provides a spiced direction.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://silveroak.com/pages/tasting-notes/alexander-valley",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2019 Alexander Valley reference has red/dark berries, vanilla, clove and fresh acidity.",
+              "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Prior exact wine reference recorded 2026-12-25; no new vintage or source retrieval is claimed. 2019 Alexander Valley Cabernet only, not Napa Valley or a verified venue vintage. Fresh acidity is producer sensory description, not measured acidity or proof of tannin firmness. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "hanger-steak",
@@ -60204,8 +60525,18 @@
           {
             "dishId": "burger",
             "name": "Voodoo Smash Burger",
-            "reason": "Reference ripe dark fruit and softness sit beside beef and cheddar; pickles add contrast.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Rich round texture and the reference’s balancing acidity could complement double beef and cheddar, while pickles offer a separate tangy contrast.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.caymus.com/wp-content/uploads/2024/06/2022-Caymus-Cab-50th-tasting-notes.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2022 50th-anniversary Napa Valley winery sheet, page 2: rich, round texture, non-bitter textural tannins, restrained French oak and balancing acidity.",
+              "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Prior exact wine reference recorded 2026-12-25; no new vintage or source retrieval is claimed. 2022 50th-anniversary Napa Valley winery sheet, page 2, not a confirmed venue vintage. No inferred particular fruit descriptor from that sheet, exact tannin amount or strength. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "thursday-prime-rib",
@@ -60426,8 +60757,18 @@
           {
             "dishId": "burger",
             "name": "Voodoo Smash Burger",
-            "reason": "The 2022 reference’s expansive texture and dark fruit sit beside beef and cheddar, while pickles add contrast.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Dark fruit, cocoa and firm polished tannins in the 2022 Signature reference may complement the browned double beef patty and cheddar; smoked-thyme impression gives a savory direction.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.darioush.com/shop/product/2022-signature-cabernet-sauvignon/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2022 Signature Cabernet reference has dark fruit, cocoa, smoked thyme and firm, polished tannins.",
+              "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Prior exact wine reference recorded 2026-12-25; no new vintage or source retrieval is claimed. 2022 Signature Cabernet reference only; not a verified served vintage, actual smoked herb ingredient, or quantified acidity/tannin. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "cajun-tomahawk",
@@ -60672,8 +61013,18 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "Blackberry connects with black cherry, while lemon meets the goat cheese’s tang.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Listed blackberry and lemon could echo black cherry and balsamic tang; the rosemary garnish offers a herbal contrast to goat cheese and candied pecans.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/black-magic-lemonade.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Original training sheet lists blackberries, lemon juice, rosemary syrup and Benchmark Bourbon with pellet ice and torched rosemary through a lemon wheel. Retrieved menu names Benchmark Bourbon, blackberries, lemon and torched rosemary.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Earlier relationship evidence recorded 2026-12-29; reused exact drink source without new retrieval. Menu and original training sheet versions retained separately; ingredient-based expectation only, not actual smoke, sweetness, dilution or strength. Torch treatment does not establish smoke-flavored bourbon. The menu lists pecans and goat cheese, but this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -60868,8 +61219,18 @@
           {
             "dishId": "roasted-peach-salad",
             "name": "Roasted Peach Salad",
-            "reason": "Fruit notes complement roasted peach; lemon-thyme vinaigrette adds brightness against the drink and creamy ricotta.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Listed strawberry and lemon may echo roasted peach and lemon-thyme vinaigrette; basil gives a herbal direction against whipped ricotta.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/saint-vallencourt.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Retrieved menu names Tito’s, basil, lemon, orange blossom honey and strawberries. Exact original sheet instead lists strawberry puree, lemon juice, honey syrup, muddled basil and Tito’s; pellet ice and lemon wheel.",
+              "dishFacts": "Regular Roasted Peach Salad is listed for Lunch and Dinner with Arugula, Whipped Ricotta, Cornbread Crumble, Pink Peppercorn, Candied Pecans and Lemon-thyme Vinaigrette; roasted peach is named in the dish title. The menu offers optional Chicken, Shrimp, Steak or Salmon separately, not assumed here. Portion, dressing recipe and fruit ripeness unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Ingredient-based expectation, not actual finished taste or balance. Orange blossom honey is current menu wording; original sheet specifies honey syrup without the floral type. No inference about actual fruit, quantities or dilution. Actual preparation, drink balance and personal preference vary; confirm the served reference and dish."
+            }
           },
           {
             "dishId": "crab",
@@ -62751,8 +63112,18 @@
           {
             "dishId": "roasted-peach-salad",
             "name": "Roasted Peach Salad",
-            "reason": "Fruit notes complement roasted peach; lemon-thyme vinaigrette adds brightness against the drink and creamy ricotta.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Listed lime and passion-fruit liqueur suggest a citrus-fruit contrast to roasted peach and lemon-thyme vinaigrette; hibiscus and honey may complement the creamy ricotta.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/the-mixtress.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Retrieved menu names Brugal 1888, hibiscus, Chinola, lime, honey and Li Hing Mui. Original The Mistress sheet separately names hibiscus-infused rum, Chinola, lime, honey and spells the final component Li Hing Mua, with pellet ice and mint garnish.",
+              "dishFacts": "Regular Roasted Peach Salad is listed for Lunch and Dinner with Arugula, Whipped Ricotta, Cornbread Crumble, Pink Peppercorn, Candied Pecans and Lemon-thyme Vinaigrette; roasted peach is named in the dish title. The menu offers optional Chicken, Shrimp, Steak or Salmon separately, not assumed here. Portion, dressing recipe and fruit ripeness unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Ingredient-based expectation, not measured sweetness, salinity or actual balance. The menu and original sheet spell the named plum component differently; no formula or quantity reconstructed from the batch. Actual preparation, drink balance and personal preference vary; confirm the served reference and dish."
+            }
           }
         ]
       },
@@ -64255,8 +64626,18 @@
           {
             "dishId": "roasted-peach-salad",
             "name": "Roasted Peach Salad",
-            "reason": "Fruit notes complement roasted peach; lemon-thyme vinaigrette adds brightness against the drink and creamy ricotta.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Guava aroma and flavor could complement roasted peach; the light blonde ale offers contrast to whipped ricotta and cornbread crumble without assuming a very sweet beer.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://shop.barrelofmonks.com/products/single-in-havana-4pk",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Barrel of Monks describes Single in Havana as a light blonde ale with guava added during fermentation for fruit aroma/flavor without excessive sweetness. Retrieved menu names Single in Havana under drafts, guava-infused Belgian.",
+              "dishFacts": "Regular Roasted Peach Salad is listed for Lunch and Dinner with Arugula, Whipped Ricotta, Cornbread Crumble, Pink Peppercorn, Candied Pecans and Lemon-thyme Vinaigrette; roasted peach is named in the dish title. The menu offers optional Chicken, Shrimp, Steak or Salmon separately, not assumed here. Portion, dressing recipe and fruit ripeness unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Named Single in Havana reference only, not verified current venue keg, volume or ABV. Producer fruit description is not measured sweetness or sugar content. Actual preparation, drink balance and personal preference vary; confirm the served reference and dish."
+            }
           },
           {
             "dishId": "gator",
@@ -64893,8 +65274,18 @@
           {
             "dishId": "burger",
             "name": "Voodoo Smash Burger",
-            "reason": "Caramel malt meets browned beef, while grapefruit hops offset cheddar and aioli.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Grapefruit and pineapple hop flavors could contrast cheddar and Cajun aioli, with caramel malt echoing browned beef. Consider the effect of bitter hops if the seasoning is spicy.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://funkybuddha.com/beer/hop-gun-ipa/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Prior exact producer Hop Gun IPA reference identifies grapefruit and pineapple hop flavors and a caramel malt balance toward the finish; current menu lists Hop Gun IPA under drafts.",
+              "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23; earlier exact reference reused where applicable. Exact Hop Gun IPA producer profile, not a verified venue keg or fixed coast style. Separate aroma and body not established; grapefruit does not establish juice, acidity or actual spice intensity. Actual preparation, balance and personal preference vary; confirm served drink and dish."
+            }
           },
           {
             "dishId": "corn-ribs",
@@ -65642,8 +66033,18 @@
           {
             "dishId": "burger",
             "name": "Voodoo Smash Burger",
-            "reason": "Documented citrus flavor offers a contrast to cheddar and Cajun aioli; hop bitterness, if noticeable in service, may emphasize spicy seasoning.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Citrus flavor may contrast cheddar and pickles; tropical fruit aroma adds a different direction, with smooth finish in the producer reference. Consider bitterness if Cajun aioli is spicy.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.newbelgium.com/beer/voodoo-ranger-juicy-haze-ipa",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "New Belgium’s Juicy Haze IPA description assigns tropical fruit to aroma, citrus to flavor and a smooth finish; the retrieved menu names Juicy Haze IPA.",
+              "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29; earlier exact reference reused where applicable. Juicy Haze IPA only, not Juice Force, Juicifer or the original Voodoo Ranger IPA. No venue tap verification or quantified hop bitterness; citrus impressions are not actual acidity. Actual preparation, balance and personal preference vary; confirm served drink and dish."
+            }
           }
         ]
       },
@@ -66231,8 +66632,18 @@
           {
             "dishId": "redfish",
             "name": "Redfish",
-            "reason": "Light malt and a crisp finish suit charred lemon and fish.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Light crisp taste with malt and hop character could contrast rich chili butter; the fruit and malt aroma provide a gentler flavor direction beside fish and charred lemon.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.coronausa.com/pages/corona-light",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Corona Light US producer describes fruit/honey/malt aroma and light crisp clean taste with hop and malt notes. Retrieved menu lists Corona Light, but the producer and menu strengths differ.",
+              "dishFacts": "Regular Redfish menu entry is served on the Half Shell with Chili Butter, White Rice, Braised Green Beans (contains pork), and Charred Lemon. Severity and ingredients of the chili butter, cooking method beyond the named presentation, serving portion and fish provenance are not established by this listing.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact reference checked 2026-12-29 and reused without new retrieval. Corona Light US product reference; producer and listed menu strengths differ and are not independently verified venue ABV or current bottle size. Crispness is not a promise of cooling or measured acidity. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "gator",
@@ -66886,14 +67297,34 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "Black cherry flavor connects with the salad’s cherries; sparkling water contrasts with goat cheese.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Black and red cherry flavor in the earlier exact reference may echo black cherry in the salad; light sparkling texture could contrast creamy goat cheese.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.highnoonspirits.com/black-cherry-vodka-seltzer.html",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Retrieved venue menu names High Noon Black Cherry Hard Seltzer. Earlier audited US Black Cherry Vodka Seltzer reference documented black/red cherry tasting impressions and light sparkling style, without dedicated aroma or finish.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Earlier relationship evidence recorded 2026-12-29; reused exact drink source without new retrieval. Prior producer checked 2026-12-23; today menu was rechecked while producer detail had an age gate. Black Cherry Vodka Seltzer reference conditional, not current venue can or other type. No separate aroma, finish or actual sweetness claimed. The menu lists pecans and goat cheese, but this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roasted-peach-salad",
             "name": "Roasted Peach Salad",
-            "reason": "Fruit notes complement roasted peach; lemon-thyme vinaigrette adds brightness against the drink and creamy ricotta.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Black cherry flavor and light sparkling character could contrast roasted peach, creamy ricotta and cornbread crumble; not a claim of measured sweetness.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.highnoonspirits.com/black-cherry-vodka-seltzer.html",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Retrieved venue menu names High Noon Black Cherry Hard Seltzer. Earlier audited US Black Cherry Vodka Seltzer reference documented black/red cherry tasting impressions and light sparkling style, without dedicated aroma or finish.",
+              "dishFacts": "Regular Roasted Peach Salad is listed for Lunch and Dinner with Arugula, Whipped Ricotta, Cornbread Crumble, Pink Peppercorn, Candied Pecans and Lemon-thyme Vinaigrette; roasted peach is named in the dish title. The menu offers optional Chicken, Shrimp, Steak or Salmon separately, not assumed here. Portion, dressing recipe and fruit ripeness unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. The producer detail was last verified 2026-12-23; today the producer page returned an age gate, so only the menu name was rechecked. The earlier exact Black Cherry Vodka Seltzer reference is conditional, not a tequila or malt variant, confirmed venue can or serving volume. No separate aroma or finish claim. Actual preparation, drink balance and personal preference vary; confirm the served reference and dish."
+            }
           }
         ]
       },
@@ -67083,8 +67514,18 @@
           {
             "dishId": "roasted-peach-salad",
             "name": "Roasted Peach Salad",
-            "reason": "Fruit notes complement roasted peach; lemon-thyme vinaigrette adds brightness against the drink and creamy ricotta.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Menu-listed strawberry and lemon offer a fruit-led contrast to roasted peach and lemon-thyme vinaigrette alongside creamy ricotta; sweetness depends on preparation.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Retrieved menu lists Vicki Vallencourt under Mocktails with strawberries, lemon and honey.",
+              "dishFacts": "Regular Roasted Peach Salad is listed for Lunch and Dinner with Arugula, Whipped Ricotta, Cornbread Crumble, Pink Peppercorn, Candied Pecans and Lemon-thyme Vinaigrette; roasted peach is named in the dish title. The menu offers optional Chicken, Shrimp, Steak or Salmon separately, not assumed here. Portion, dressing recipe and fruit ripeness unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Menu designation only, not independent alcohol-content verification. Basil is a prior recipe expectation, not in the current menu for Vicki; do not infer the Saint Vallencourt recipe, amount, or finished sweetness. Actual preparation, drink balance and personal preference vary; confirm the served reference and dish."
+            }
           },
           {
             "dishId": "crab",
@@ -67407,8 +67848,18 @@
           {
             "dishId": "pear",
             "name": "Pear & Pecan Salad",
-            "reason": "Blackberry complements black cherry and lemon meets the goat cheese’s tang.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Listed blackberry and lemon offer a fruit-citrus contrast to Asian pear, black cherry and tangy goat cheese; torched rosemary may add a herbal impression. Menu-listed non-alcoholic option.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Retrieved menu’s nonalcoholic section names Blackberry Lemonade with blackberries, lemon and torched rosemary. No batch measures or tasting stages are supplied.",
+              "dishFacts": "Regular Pear & Pecan Salad menu lists Artisanal Lettuce, Balsamic Dressing, Asian Pear, Candied Pecan, Black Cherry and Goat Cheese for Lunch/Dinner. Chicken, shrimp, steak or salmon add-ons appear separately. Dressing recipe, fruit ripeness and amounts are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Earlier relationship evidence recorded 2026-12-29; reused exact drink source without new retrieval. Menu-designated nonalcoholic, not independently verified ABV or dietary guarantee. Not Black Magic Lemonade. No smoke flavor, sugar, dilution or recipe measures inferred. The menu lists pecans and goat cheese, but this is not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "gumbo",
@@ -67764,8 +68215,18 @@
           {
             "dishId": "burger",
             "name": "Voodoo Smash Burger",
-            "reason": "If the served tea is unsweetened, tea character may contrast with beef and cheddar; tannin intensity and sweetening are not verified.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "If the iced tea is served unsweetened, the expected brewed-tea character may offer a savory contrast to beef and cheddar; ask about sweetening.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current Non-Alcoholic menu lists Iced Tea / Southern Sweet Tea without supplying recipe, blend, sweetener or serving details.",
+              "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29; earlier exact reference reused where applicable. Unsweetened recipe is not confirmed; distinct menu-listed Iced Tea reference, not assumed Southern Sweet Tea. Tea type, strength, tannin content, sweetening and caffeine amounts unknown. Menu non-alcoholic designation is not independent alcohol-content verification; no heat relief or dietary suitability claim. Actual preparation, balance and personal preference vary; confirm served drink and dish."
+            }
           }
         ]
       },
@@ -67924,8 +68385,18 @@
           {
             "dishId": "burger",
             "name": "Voodoo Smash Burger",
-            "reason": "Sweetened tea offers an editorial sweet contrast to beef and cheddar; tannin strength is not documented.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Expected sweetened tea provides a sweet contrast to beef, cheddar and house pickles; the amount of sweetening and tea strength depend on preparation.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current Non-Alcoholic menu lists Iced Tea / Southern Sweet Tea. Sweet Tea title supports sweetened brewed-tea expectation; recipe and amounts unspecified.",
+              "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29; earlier exact reference reused where applicable. Sweetened tea is an expectation based on menu name; actual recipe, tea blend, sweetness, tannin and caffeine content unknown. Do not infer Iced Tea recipe. Menu non-alcoholic designation is not independent alcohol-content verification; no heat relief or dietary suitability claim. Actual preparation, balance and personal preference vary; confirm served drink and dish."
+            }
           }
         ]
       },
@@ -68079,8 +68550,18 @@
           {
             "dishId": "burger",
             "name": "Voodoo Smash Burger",
-            "reason": "Sweet, acidic cola contrasts with beef, cheddar and pickles.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Expected sweet cola character and bubbles could contrast savory beef, cheddar and pickles; actual formula and sweetness depend on the bottle.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.coca-cola.com/us/en/brands/coca-cola/products/original/original-taste",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current menu lists Bottled Coca-Cola; earlier checked US Original Taste product reference supports the likely unqualified identity. Cola character and carbonation are style expectations.",
+              "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23; earlier exact reference reused where applicable. Original Taste identity is not confirmed by the unqualified menu listing; no exact bottle origin, sugar source, caffeine content, measured acidity or portion inferred. Menu non-alcoholic designation is not independent alcohol-content verification; no heat relief or dietary suitability claim. Actual preparation, balance and personal preference vary; confirm served drink and dish."
+            }
           },
           {
             "dishId": "fried-chicken",
@@ -69654,8 +70135,18 @@
           {
             "dishId": "burger",
             "name": "Voodoo Smash Burger",
-            "reason": "The sweet-tart drink cuts through the impression of rich cheddar and aioli.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "If served as expected, sweet-tart energy-drink character and bubbles could contrast savory beef and cheddar; house pickles provide separate tang. A menu-listed non-alcoholic choice.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.redbull.com/us-en/energydrink/products/red-bull-energy-drink",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "US producer identifies the original Energy Drink; the restaurant menu lists Red Bull separately from Sugar-free Red Bull and Red Bull Watermelon. No detailed producer tasting profile is supplied.",
+              "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29; earlier exact reference reused where applicable. Original Energy Drink only, distinct from Zero, Sugarfree and flavored editions. Sweet-tart flavor is a sensory expectation, not manufacturer tasting data; bubbles are style expectations. Menu non-alcoholic designation is not independent alcohol-content verification; no heat relief or dietary suitability claim. Actual preparation, balance and personal preference vary; confirm served drink and dish."
+            }
           }
         ]
       },
@@ -69830,8 +70321,18 @@
           {
             "dishId": "burger",
             "name": "Voodoo Smash Burger",
-            "reason": "The sweet-tart drink cuts through the impression of rich cheddar and aioli.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Expected sweet-tart character and bubbles of the original Sugarfree option could contrast savory cheddar and beef. The exact served label matters.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.redbull.com/us-en/energydrink/products/red-bull-sugarfree",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "US producer identifies Sugarfree as its sugar-free original-style product, distinct from flavored Sugarfree editions; the menu separately lists Sugar-free Red Bull. No detailed producer tasting profile is supplied.",
+              "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29; earlier exact reference reused where applicable. Original Sugarfree reference, not Red Bull Zero or any flavored Sugarfree edition. Sweet-tart and bubbles are expectations; no precise sweetness or nutrition claim. Menu non-alcoholic designation is not independent alcohol-content verification; no heat relief or dietary suitability claim. Actual preparation, balance and personal preference vary; confirm served drink and dish."
+            }
           }
         ]
       },
@@ -71016,8 +71517,18 @@
           {
             "dishId": "roasted-peach-salad",
             "name": "Roasted Peach Salad",
-            "reason": "Fruit notes complement roasted peach; lemon-thyme vinaigrette adds brightness against the drink and creamy ricotta.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Expected aperitif bitterness and bubbles could contrast whipped ricotta and sweet roasted peach, while citrus-like impressions may complement lemon-thyme vinaigrette.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Retrieved Brunch Bubbles menu identifies Aperol, Champagne Brut and sparkling water.",
+              "dishFacts": "Regular Roasted Peach Salad is listed for Lunch and Dinner with Arugula, Whipped Ricotta, Cornbread Crumble, Pink Peppercorn, Candied Pecans and Lemon-thyme Vinaigrette; roasted peach is named in the dish title. The menu offers optional Chicken, Shrimp, Steak or Salmon separately, not assumed here. Portion, dressing recipe and fruit ripeness unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Brunch Bubbles placement only; not confirmation of availability with regular Lunch or Dinner salad. No assumed Prosecco, classic ratio, specific Champagne house, measured sweetness, or finished carbonation. Actual preparation, drink balance and personal preference vary; confirm the served reference and dish."
+            }
           }
         ]
       },
@@ -71538,9 +72049,18 @@
           {
             "dishId": "roasted-peach-salad",
             "name": "Roasted Peach Salad",
-            "reason": "If house build uses citrus, it may echo lemon-thyme vinaigrette; confirm sweetness and build first.",
+            "reason": "If the house Margarita is made with tequila and citrus, citrus may echo the lemon-thyme vinaigrette; actual sweetness and build remain unknown.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Retrieved Happy Hour Cocktails menu lists Happy Hour Margarita by name but supplies no recipe, quantities, garnish or ingredients for this item.",
+              "dishFacts": "Regular Roasted Peach Salad is listed for Lunch and Dinner with Arugula, Whipped Ricotta, Cornbread Crumble, Pink Peppercorn, Candied Pecans and Lemon-thyme Vinaigrette; roasted peach is named in the dish title. The menu offers optional Chicken, Shrimp, Steak or Salmon separately, not assumed here. Portion, dressing recipe and fruit ripeness unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Menu name only: recipe is not confirmed; tequila and citrus are a conditional conventional Margarita hypothesis. No specific sweetener, salt rim, citrus species, orange liqueur or strength inferred. Actual preparation, drink balance and personal preference vary; confirm the served reference and dish."
+            }
           }
         ]
       },
@@ -71797,9 +72317,18 @@
           {
             "dishId": "burger",
             "name": "Voodoo Smash Burger",
-            "reason": "Watermelon flavor may contrast with beef and cheddar; drink sweetness level and combined balance not verified. Editorial suggestion.",
+            "reason": "Watermelon flavor could provide a fruit contrast to beef and cheddar, while bubbles offer a contrasting texture if served carbonated.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.redbull.com/us-en/energydrink/questions/what-s-the-difference-between-the-red-bull-energy-drink-and-the-red-bull-editions",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "US producer identifies the Red Edition as watermelon-flavored, separate from other editions; its earlier launch page also identifies a historical sugarfree watermelon edition. The menu lists Red Bull Watermelon without specifying a variant.",
+              "dishFacts": "Regular Voodoo Smash Burger is listed with Double Burger Patty, Cajun Aioli, Yellow Cheddar Cheese, Lettuce, Tomatoes and House Pickles in Lunch and Dinner. The menu does not specify seasoning intensity, aioli formulation or complete ingredients. This is not the separately listed Brunch Burger.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29; earlier exact reference reused where applicable. Watermelon reference only; regular or sugarfree status is not confirmed by menu. No actual fruit ingredient, precise sweetness, caffeine, alcohol or serving amount inferred. Menu non-alcoholic designation is not independent alcohol-content verification; no heat relief or dietary suitability claim. Actual preparation, balance and personal preference vary; confirm served drink and dish."
+            }
           }
         ]
       },
@@ -72285,8 +72814,18 @@
           {
             "dishId": "roasted-peach-salad",
             "name": "Roasted Peach Salad",
-            "reason": "Peach echoes the roasted fruit; tea and bourbon provide contrast to ricotta and candied pecans.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The named peach ingredients echo roasted peach; brewed tea adds an expected herbal/tannic contrast to ricotta, cornbread crumble and candied pecans.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/bourbon-peach-tea.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Retrieved menu names peach-infused Benchmark, peach tea syrup and orchard citrus; original training sheet names peach-infused Benchmark, Bourbon Peach Oleo, tea syrup, tea cordial, Orchard and Saline Solutions, brewed tea blend.",
+              "dishFacts": "Regular Roasted Peach Salad is listed for Lunch and Dinner with Arugula, Whipped Ricotta, Cornbread Crumble, Pink Peppercorn, Candied Pecans and Lemon-thyme Vinaigrette; roasted peach is named in the dish title. The menu offers optional Chicken, Shrimp, Steak or Salmon separately, not assumed here. Portion, dressing recipe and fruit ripeness unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Original separate recipe components and menu wording retained. Orchard Solution is not evidence of a specific citrus juice, Saline Solution does not establish final salinity. No measured tannin, sweetness, alcohol, or exact batch reconstruction. Actual preparation, drink balance and personal preference vary; confirm the served reference and dish."
+            }
           },
           {
             "dishId": "cornbread",
@@ -72820,8 +73359,18 @@
           {
             "dishId": "roasted-peach-salad",
             "name": "Roasted Peach Salad",
-            "reason": "Amaretto’s almond-like character complements pecans, while lemon and thyme connect directly with the vinaigrette.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Listed lemon and thyme connect to lemon-thyme vinaigrette; the amaretto’s expected nut-like character could echo candied pecans and contrast whipped ricotta.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/jameoretto-sour.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Retrieved menu names Jameson, Luxardo Amaretto, Munyon’s Paw-Paw, citrus sherbet, lemon and thyme. Original training sheet confirms those components plus a lemon swathe and smoked thyme garnish; its description suggests creamy/savory food in general.",
+              "dishFacts": "Regular Roasted Peach Salad is listed for Lunch and Dinner with Arugula, Whipped Ricotta, Cornbread Crumble, Pink Peppercorn, Candied Pecans and Lemon-thyme Vinaigrette; roasted peach is named in the dish title. The menu offers optional Chicken, Shrimp, Steak or Salmon separately, not assumed here. Portion, dressing recipe and fruit ripeness unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Ingredient-based expectation, not an actual taste test. The original general pairing suggestion is not evidence this salad combination was tested. Smoked thyme refers to garnish; exact nut ingredients, cross contact and dietary suitability cannot be inferred from flavor. Actual preparation, drink balance and personal preference vary; confirm the served reference and dish."
+            }
           }
         ]
       },
@@ -72970,8 +73519,18 @@
           {
             "dishId": "roasted-peach-salad",
             "name": "Roasted Peach Salad",
-            "reason": "Nut-like sweetness and cinnamon complement pecans and roasted peach, with citrus matching the vinaigrette.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Grapefruit and lime could echo the vinaigrette, while amaretto, orgeat and smoked-cinnamon garnish suggest a nutty-spiced contrast to candied pecans and roasted peach.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/blanche-devereaux-vol-3.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Retrieved menu identifies Patrick’s Edition Vol. 3, Corazón Reposado, Luxardo Amaretto, grapefruit, lime, orgeat and cinnamon, with a nut allergy notice. Original Vol. 3 sheet separately lists grapefruit/lime juice, orgeat, named bitters blend and smoked cinnamon glass.",
+              "dishFacts": "Regular Roasted Peach Salad is listed for Lunch and Dinner with Arugula, Whipped Ricotta, Cornbread Crumble, Pink Peppercorn, Candied Pecans and Lemon-thyme Vinaigrette; roasted peach is named in the dish title. The menu offers optional Chicken, Shrimp, Steak or Salmon separately, not assumed here. Portion, dressing recipe and fruit ripeness unspecified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Patrick’s Edition Vol. 3 only, not Vol. 2. Nut allergy notice is retained; no allergen clearance or exact orgeat recipe inferred. Historical original sheet has separate build details; no batch reconstruction or assumed current quantities/final balance. Actual preparation, drink balance and personal preference vary; confirm the served reference and dish."
+            }
           }
         ]
       },
