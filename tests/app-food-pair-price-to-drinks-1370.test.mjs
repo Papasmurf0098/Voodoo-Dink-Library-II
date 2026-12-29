@@ -15,9 +15,9 @@ test('one explicit action opens exact two-dish reviewed drink pairings without t
  }finally{u.close();}
 });
 test('zero shared wine matches explicitly shows separate options, without clearing the current wine filter',async()=>{
- const u=await mount('?family=Wine&q='+encodeURIComponent('Compare dinner prices for Filet and Cajun Ribeye'));try{
+ const u=await mount('?family=Wine&q='+encodeURIComponent('Compare dinner prices for Filet and Raw Oysters'));try{
  await until(()=>!u.$(jump).hidden);u.click(jump);assert.match(u.$(action).textContent,/0 shared reviewed pairings.*separate options/i);assert.match(u.$('#foodPricePairingContext').textContent,/keep drink filters/i);
- u.click(action);await until(()=>!u.$(back).hidden);assert.equal(u.$('#dishSelect').value,'filet');assert.equal(u.$('#tablePairingSelect').value,'ribeye');assert.equal(new URL(u.win.location.href).searchParams.get('family'),'Wine');assert.equal(u.$('#searchInput').value,'');
+ u.click(action);await until(()=>!u.$(back).hidden);assert.equal(u.$('#dishSelect').value,'filet');assert.equal(u.$('#tablePairingSelect').value,'raw-oysters');assert.equal(new URL(u.win.location.href).searchParams.get('family'),'Wine');assert.equal(u.$('#searchInput').value,'');
  assert.doesNotMatch(u.$('#tablePairingCount').textContent,/1 shared reviewed pairing/);
  }finally{u.close();}
 });
@@ -41,7 +41,7 @@ test('optional food outage leaves exact price-to-pairing Return dormant until bo
  }
 });
 test('zero-result comparison promises separate options only if the existing table supports that exact scope',async()=>{
- const u=await mount('?family=Wine&flavor=Smoke&q='+encodeURIComponent('Compare dinner prices for Filet and Cajun Ribeye'));try{
+ const u=await mount('?family=Wine&flavor=Smoke&q='+encodeURIComponent('Compare dinner prices for Filet and Raw Oysters'));try{
  await until(()=>!u.$(jump).hidden);u.click(jump);assert.match(u.$(action).textContent,/0 shared reviewed pairings/i);assert.match(u.$('#foodPricePairingContext').textContent,/no shared match.*keep drink filters/i);assert.doesNotMatch(u.$(action).textContent,/browse separate options/i);
  u.click(action);await until(()=>!u.$(back).hidden);assert.equal(u.$('#tablePairingSeparateNonalcoholic').hidden,true);assert.equal(new URL(u.win.location.href).searchParams.get('flavor'),'Smoke');
  }finally{u.close();}

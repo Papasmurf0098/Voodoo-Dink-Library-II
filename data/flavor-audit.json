@@ -5,7 +5,7 @@
   "counts": {
     "records": 360,
     "distinctProfiles": 359,
-    "pairings": 848,
+    "pairings": 853,
     "unpaired": 11,
     "lowConfidenceProfiles": 35,
     "evaluatedRecords": 360,
@@ -3730,8 +3730,8 @@
       "corrections": [
         "Producer confirms citrus and white blossoms aroma, vine peach and white fruits palate, persistent mousse and fruit-forward close."
       ],
-      "pairingCount": 13,
-      "pairingCautionCount": 14,
+      "pairingCount": 14,
+      "pairingCautionCount": 16,
       "openQuestions": [
         "Venue vintage, label and release unknown; reference only. No venue strength assigned."
       ]
@@ -3846,8 +3846,8 @@
       "corrections": [
         "Producer distinguishes QbA restrained sweetness and crisp acidity, Dry fruit-led clean finish, and Kabinett pleasant sweetness. Exact label remains unresolved. Existing conditional pairings remain appropriate only for QbA."
       ],
-      "pairingCount": 4,
-      "pairingCautionCount": 7,
+      "pairingCount": 5,
+      "pairingCautionCount": 9,
       "openQuestions": [
         "Exact QbA, Dry, Kabinett or other Private Collection label required. The cited QbA reference cannot determine venue residual sugar or strength."
       ]
@@ -3888,8 +3888,8 @@
       "corrections": [
         "Current French-language winery page confirms hazelnut, honey, acacia and citrus nose, broad and velvety gently spiced palate. Does not specify separate finish."
       ],
-      "pairingCount": 2,
-      "pairingCautionCount": 2,
+      "pairingCount": 3,
+      "pairingCautionCount": 4,
       "openQuestions": [
         "Venue vintage, label and release unknown; reference only. No venue strength assigned."
       ]
@@ -3944,8 +3944,8 @@
       "corrections": [
         "Producer confirms clean intense aroma with Golden Delicious apple, bright well-balanced dry palate. Does not assign specific palate fruit or finish length."
       ],
-      "pairingCount": 12,
-      "pairingCautionCount": 13,
+      "pairingCount": 13,
+      "pairingCautionCount": 15,
       "openQuestions": [
         "Venue vintage, label and release unknown; reference only. No venue strength assigned."
       ]
@@ -3958,8 +3958,8 @@
       "corrections": [
         "Verified distinct nose and palate, acidity and long finish; 2024 award does not identify vintage of sensory notes."
       ],
-      "pairingCount": 6,
-      "pairingCautionCount": 7,
+      "pairingCount": 7,
+      "pairingCautionCount": 9,
       "openQuestions": [
         "Venue vintage and bottle label are unconfirmed; sensory description refers only to cited reference."
       ]
