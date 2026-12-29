@@ -90,3 +90,6 @@ Live1541 at simulated320×568/200% put selected heading top151px but price sourc
 
 ### 1546 — exact source field labels
 Previously a verified primary Aroma result could say Reference palate above actual Aroma rows (including candidate list and selected compact answer). Derive the label from the requested affirmative stage while retaining evidence type and scope; ordinary generic palate preview remains unchanged. Recipe expectations remain explicitly Expected aroma rather than a firsthand tasting. Red2, green21 price/stage/comparison tests per zone. No source data changes.
+
+### 1547 — make same-placement recovery wording explicit
+Collection, local comparison and two-dish stage recovery now distinguish keeping a comparable price criterion from retaining a numeric price limit, and explain the exact natural query in the existing Prices guide (74 example identities retained). Two-dish Citrus Body→Palate retains both dishes and shows one shared candidate with no comparable shared placement, no budget; reciprocal exact restores work. Red3; broader21/zone initially20 pass, corrected fixture to inspect separate Price details for explicit no-budget note; final3/zone pass. 44 release hashes verified. No new product claims.
