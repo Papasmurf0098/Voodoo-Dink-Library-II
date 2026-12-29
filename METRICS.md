@@ -7,8 +7,7 @@ Catalog:359/360;265 spirits reviewed.
 Food:67/70;838 editorial pairs;65/67 NA.
 25 sheets/237 exact lines;301 supplements.
 Device:iPhone/VoiceOver/offline unverified.
-Live1597: Chrome320×568/200% Turbo Lover answer→controls 827→738px; exact Undo/pause/copy.
-CI PR359:1003 files,3312/zone,744 paths; slowest full test shard 927→432s.
+Live1601:320×568/200% Prices 6264→190px;74 examples;3317/zone. [QA](audits/release-1601.md).
 
 [1018](METRICS_HISTORY_through-1018.md) [992](METRICS_HISTORY_through-992.md) [976](METRICS_HISTORY_through-976.md)
 [499](METRICS_HISTORY_through-499.md);[635](METRICS_HISTORY_through-635.md);[710](METRICS_HISTORY_through-710.md);[813](METRICS_HISTORY_through-813.md);[899](METRICS_HISTORY_through-899.md)
