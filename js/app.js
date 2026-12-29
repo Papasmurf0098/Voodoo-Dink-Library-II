@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1609;
+const APP_REVISION = 1610;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -6581,7 +6581,7 @@ function renderSeparateTableOptions(primary,second,hasShared){
   setSeparateReasonCheckpoint(previewKey,[...openedReasons]);
   detail.dataset.previewKey=previewKey;
   const reasonMarkup=(entry,pair,dish)=>{
-    const reason='<p>'+escapeHtml(pair.reason||'No specific pairing reason documented.')+'</p>';
+    const reason='<p>'+escapeHtml(pair.reason||'No specific pairing reason documented.')+'</p>'+editorialPairingEvidence(pair,{entryName:entry.name});
     if(selection.legacy||state.density!=='compact')return reason;
     const reasonKey=JSON.stringify([dish.id,entry.id]);
     return '<details class="table-separate-reason" data-reason-key="'+escapeAttribute(reasonKey)+'"'+'><summary aria-label="'+escapeAttribute('Why this dish? · '+entry.name+' · '+dish.name)+'">Why this dish?</summary>'+reason+'</details>';
@@ -6647,16 +6647,32 @@ function renderSeparateTableOptions(primary,second,hasShared){
     const focused=document.activeElement,hadFocus=content.contains(focused),oldRow=hadFocus?focused.closest('[data-separate-drink]'):null;
     const oldDish=oldRow?.closest('section[data-separate-dish]')?.dataset.separateDish;
     const oldId=oldRow?.dataset.separateDrink,wasReason=Boolean(focused?.closest('.table-separate-reason'));
+    const evidenceNodes=()=>[...content.querySelectorAll('details[data-pairing-evidence-dish]')];
+    const evidenceControls=node=>[...node.querySelectorAll('summary,a')];
+    const evidenceKey=node=>{
+      const copy=node.cloneNode(true);copy.removeAttribute('open');
+      return JSON.stringify([node.closest('[data-separate-drink]')?.dataset.separateDrink,node.dataset.pairingEvidenceDish,copy.outerHTML]);
+    };
+    const sourceFocus=oldRow?focused.closest('details[data-pairing-evidence-dish]'):null;
+    const focusKey=sourceFocus?evidenceKey(sourceFocus):'',focusIndex=sourceFocus?evidenceControls(sourceFocus).indexOf(focused):-1;
+    const openedSources=new Set(samePreview?evidenceNodes().filter(node=>node.open).map(evidenceKey):[]);
     const fixedFocus=hadFocus&&['tableSeparateDish0','tableSeparateDish1','tableSeparateSecondJump','tableSeparateFirstReturn'].includes(focused.id)?focused.id:'';
     const moreDish=hadFocus&&focused.matches('[data-action="table-separate-more"]')?focused.dataset.dish:'';
 
     renderedSeparateOptionsMarkup=markup;content.innerHTML=markup;
     for(const node of content.querySelectorAll('details.table-separate-reason'))node.open=openedReasons.has(node.dataset.reasonKey);
+    for(const source of evidenceNodes()){
+      const outer=source.closest('details.table-separate-reason');
+      source.open=(!outer||outer.open)&&openedSources.has(evidenceKey(source));
+    }
     if(hadFocus){
       const row=samePreview&&[...content.querySelectorAll('li[data-separate-drink]')].find(node=>node.dataset.separateDrink===oldId&&node.closest('section[data-separate-dish]')?.dataset.separateDish===oldDish);
       const exactFixed=samePreview&&fixedFocus?content.querySelector('#'+fixedFocus):null;
       const exactMore=samePreview&&moreDish?[...content.querySelectorAll('[data-action="table-separate-more"]')].find(node=>node.dataset.dish===moreDish):null;
-      const target=row?(wasReason?row.querySelector('details summary')||row.querySelector('button'):row.querySelector('button')):exactFixed||exactMore||summary;
+      const exactSource=samePreview&&focusKey?evidenceNodes().find(node=>evidenceKey(node)===focusKey):null;
+      const parentReason=exactSource?.closest('details.table-separate-reason');
+      const sourceTarget=exactSource&&(!parentReason||parentReason.open)&&(focusIndex===0||exactSource.open)?evidenceControls(exactSource)[focusIndex]:null;
+      const target=sourceTarget||(row?(wasReason||sourceFocus?row.querySelector('details.table-separate-reason > summary')||row.querySelector('button'):row.querySelector('button')):exactFixed||exactMore||summary);
       target?.focus({preventScroll:true});
     }
   }

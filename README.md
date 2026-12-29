@@ -12,15 +12,15 @@ Verified1603: [PR362](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pu
 - **Study:** Study action beside references; Reveal/inspect/pause/resume/reload; no streaks.
 - **Training:** 25 originals; versions separate. [Guide](README_HISTORY_through-999.md).
 
-## Privacy & offline
+## Privacy/offline
 
 No accounts/keys/telemetry/fees. Local saves/merge restore. Preserve unreadable `nightcap:v2:*`/backups.
 
-Offline repair;25 PDFs(14MB), evictable; reopen after updates. iPhone unverified.
+Offline repair;25 PDFs(14MB), evictable; reopen after update. iPhone unverified.
 
 ## Dev
 
-HTTP only: `python -m http.server 4173`. Node22.22.2+,24.15.0+ or26+:
+HTTP: `python -m http.server 4173`. Node22.22.2+,24.15.0+ or26+:
 
 ```sh
 npm ci --ignore-scripts
@@ -30,11 +30,11 @@ git diff --check
 cmp data/drinks.json drinks.json
 ```
 
-No build. CI22/NY,24/UTC,4 shards/zone; local whole. [QA](tests/browser/layout.html): simulated.
+Static; CI22/NY,24/UTC,4 shards/zone; local whole. [QA](tests/browser/layout.html): simulated.
 
 `data/`; PDFs `assets/build-sheets/`.
 
-**Never regenerate from legacy DOCX.** Preserve data/provenance/IDs/links and identical catalogs. No invented flavor/venue claims.
+**Never rebuild from legacy DOCX.** Preserve data/provenance/IDs/links and identical catalogs. No invented flavor/venue claims.
 
 ## Records
 
