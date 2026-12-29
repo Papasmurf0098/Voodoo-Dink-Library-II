@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1725;
+const APP_REVISION = 1726;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -759,6 +759,7 @@ function renderShell() {
             <button class="text-button" type="button" data-action="dish-lookup-more" hidden>Show more dishes</button>
           </details>
           <div id="selectedDish" class="selected-dish" hidden></div>
+          <div id="dishSmallCopyHome" hidden></div>
           <details id="tablePairing" class="table-pairing" hidden>
             <summary>Find one drink for two dishes</summary>
             <p class="table-pairing-note"><strong id="tablePairingPrimary"></strong> Choose another dish to see shared reviewed suggestions in your current drink selection. The catalog stays unchanged. Confirm actual bottle, recipe and service.</p>
@@ -1293,7 +1294,8 @@ function bindEvents() {
   const examplePanel=document.getElementById('dishExamples');
   examplePanel.addEventListener('toggle',()=>{
     if(examplePanel.open)return;
-    const controls=dishExampleCopyControls(),focused=controls.fallback.contains(document.activeElement);
+    const controls=dishExampleCopyControls();if(!examplePanel.contains(controls.host))return;
+    const focused=controls.fallback.contains(document.activeElement);
     ++dishExampleCopySequence;clearProfileCopyFallback(controls);
     if(focused&&!examplePanel.hidden)examplePanel.querySelector('summary').focus({preventScroll:true});
   });
@@ -5635,6 +5637,7 @@ function renderStudy() {
     document.querySelector('#menuSectionQueryJump').hidden=true;document.querySelector('#menuSectionQueryJump').disabled=true;
   elements.loadMoreWrap.hidden = true;
   document.querySelector('#dishExamples').hidden = true;
+  renderDishExampleCopy([]);
   document.querySelector('#tablePairing').hidden = true;
   renderTableSecondMenuContext(null,null);
   updateDishLookupJump();
@@ -5949,6 +5952,7 @@ function closeStudy({restoreFocus=false,discard=false}={}) {
   elements.loadMoreWrap.hidden = false;
   const examples = document.querySelector('#dishExamples');
   examples.hidden = examples.dataset.hasExamples !== 'true';
+  if(state.dish){const selection=dishReviewedCopySelection(getFiltered());renderDishExampleCopy(selection.picks,selection.mode);}
   renderTablePairing(tablePairing?.open?getFiltered():[]);
   updateDishLookupJump();
   const button = document.querySelector('[data-action="study-start"]');
@@ -7640,21 +7644,38 @@ function dishExamplePicks(results){
   const preferItemEvidence=!state.query.trim()&&!state.trainingOnly&&!state.ingredientsOnly&&!state.tastingOnly&&!state.strengthScope;
   return state.dish&&results.length>=8?pairingExamples(results,state.dish,5,{preferItemEvidence}):[];
 }
-function dishExampleCopyText(picks){
-  if(searchTimer||searchComposing||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||picks.length<3||picks.length>5)return '';
+// A small complete result deck is already a shortlist. Reuse the same
+// explicit copy control, without constructing duplicate example cards.
+function dishReviewedCopySelection(results,examples=dishExamplePicks(results)){
+  if(examples.length>=3)return {mode:'examples',picks:examples};
+  if(state.dish&&results.length>=1&&results.length<=5){
+    const picks=results.map(entry=>({entry,pair:entry.pairings?.restaurant?.find(row=>row.dishId===state.dish)}));
+    if(picks.every(({entry,pair})=>entry.menu?.status==='listed'&&!entry.menu?.seasonal&&pair))return {mode:'matches',picks};
+  }
+  return {mode:'examples',picks:[]};
+}
+function dishExampleCopyText(picks,mode='examples'){
+  if(searchTimer||searchComposing||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||picks.length<(mode==='matches'?1:3)||picks.length>5)return '';
   const dish=state.food.find(item=>item.id===state.dish&&item.status==='listed');
   if(!dish||picks.some(({pair})=>pair.dishId!==dish.id||!pair.reason||!pair.editorialReview||!safeUrl(pair.sourceUrl)||!safeUrl(pair.editorialReview.drinkSourceUrl)||!safeUrl(pair.editorialReview.foodSourceUrl)))return '';
-  return ['Reviewed examples · '+dish.name,'The exact displayed example shortlist, not an overall ranking. Confirm actual bottle or recipe, preparation and current availability.',...picks.map(({entry,pair})=>formatPairingReferenceText(entry,pair,{includeHistorical:false})),...dishHistoricalMenuCopyLines(dish)].join('\n\n');
+  const matched=mode==='matches';
+  return ['Reviewed '+mode+' · '+dish.name,'The exact displayed '+(matched?'matching profiles':'example shortlist')+', not an overall ranking. Confirm actual bottle or recipe, preparation and current availability.',...picks.map(({entry,pair})=>formatPairingReferenceText(entry,pair,{includeHistorical:false})),...dishHistoricalMenuCopyLines(dish)].join('\n\n');
 }
-function renderDishExampleCopy(picks){
-  const {host,button,fallback}=dishExampleCopyControls(),text=dishExampleCopyText(picks);
-  const label=text?'Copy '+picks.length+' reviewed examples':'Copy reviewed examples';
+function renderDishExampleCopy(picks,mode='examples'){
+  const {host,button,fallback}=dishExampleCopyControls(),text=dishExampleCopyText(picks,mode);
+  const focused=host.contains(document.activeElement),small=Boolean(text&&mode==='matches'),home=document.getElementById('dishSmallCopyHome'),deck=document.getElementById('dishExamplesResults');
+  if(small&&host.parentElement!==home)home.append(host);
+  else if(!small&&host.parentElement!==deck.parentElement)deck.before(host);
+  home.hidden=!small;
+  const kind=small?(picks.length===1?'match':'matches'):'examples';
+  const label=text?'Copy '+picks.length+' reviewed '+kind:'Copy reviewed examples';
   if(button.textContent!==label)button.textContent=label;
   const dish=text?state.food.find(item=>item.id===state.dish):null,accessible=dish?label+' for '+dish.name:'';
   if(accessible&&button.getAttribute('aria-label')!==accessible)button.setAttribute('aria-label',accessible);
   else if(!accessible&&button.hasAttribute('aria-label'))button.removeAttribute('aria-label');
+  const fieldLabel='Reviewed '+(small?'matches':'examples')+' · select to copy';
+  if(fallback.querySelector('label').textContent!==fieldLabel)fallback.querySelector('label').textContent=fieldLabel;
   if(text!==dishExampleCopySignature){
-    const focused=host.contains(document.activeElement);
     dishExampleCopySignature=text;++dishExampleCopySequence;
     clearProfileCopyFallback({button,fallback});
     host.hidden=!text;button.disabled=!text;
@@ -7665,18 +7686,18 @@ async function copyReviewedDishExamples(actionTarget){
   const {host,button,fallback}=dishExampleCopyControls();
   const visible=()=>button.isConnected&&!host.hidden&&!button.disabled&&!button.closest('[hidden],[inert],details:not([open])');
   if(actionTarget!==button||!visible()||searchTimer||searchComposing||state.selectedId||studyRound||state.pendingDish)return;
-  const read=()=>dishExampleCopyText(dishExamplePicks(getFiltered()));
+  const read=()=>{const selection=dishReviewedCopySelection(getFiltered());return dishExampleCopyText(selection.picks,selection.mode);};
   const text=read();if(!text||text!==dishExampleCopySignature)return;
-  const seq=++dishExampleCopySequence;clearProfileCopyFallback({button,fallback});
+  const noun=text.startsWith('Reviewed matches')?'matches':'examples',seq=++dishExampleCopySequence;clearProfileCopyFallback({button,fallback});
   const current=()=>seq===dishExampleCopySequence&&visible()&&read()===text;
-  try{await navigator.clipboard.writeText(text);if(current())showToast('Reviewed examples copied');}
-  catch{if(!current())return;fallback.hidden=false;button.setAttribute('aria-expanded','true');const field=fallback.querySelector('textarea');field.value=text;field.focus();field.select();showToast('Select and copy the reviewed examples');}
+  try{await navigator.clipboard.writeText(text);if(current())showToast('Reviewed '+noun+' copied');}
+  catch{if(!current())return;fallback.hidden=false;button.setAttribute('aria-expanded','true');const field=fallback.querySelector('textarea');field.value=text;field.focus();field.select();showToast('Select and copy the reviewed '+noun);}
 }
 function renderDishExamples(results) {
   const details = document.querySelector('#dishExamples');
   const deck = document.querySelector('#dishExamplesResults');
   const focused = document.activeElement;
-  const hadFocus = details.contains(focused);
+  const hadFocus = details.contains(focused)&&!dishExampleCopyControls().host.contains(focused);
   const activeId = focused?.dataset?.drinkId;
   // A small result list is already a shortlist. Preserve the entire deck.
   // Prefer exact pairing-specific references only in ordinary browsing.
@@ -7700,7 +7721,7 @@ function renderDishExamples(results) {
   const canJump=available&&!details.hidden&&!searchTimer&&!searchComposing&&!state.selectedId&&!state.foodUnavailable&&!state.pendingDish;
   if(jump){jump.hidden=!canJump;jump.disabled=!canJump;const label=headline+' ↓';if(jump.textContent!==label)jump.textContent=label;}
   back.hidden=!canJump;back.disabled=!canJump;
-  renderDishExampleCopy(canJump?picks:[]);
+  const copySelection=dishReviewedCopySelection(results,picks);renderDishExampleCopy(copySelection.picks,copySelection.mode);
   const markup = available ? picks.map(({entry,pair,style})=>{
     const nav=pairingReasonNavigation(entry,{id:state.dish,name:pair.name});
     const reasons=`<p>${escapeHtml(pair.reason)}</p>
