@@ -5605,6 +5605,19 @@ export function getNonVintageStrengthReference(entry){
   return ref&&entry.name===ref.name&&entry.research?.profileLevel===ref.profileLevel?ref:null;
 }
 
+
+// Exact second listings with conflicting published ABVs; neither number
+// establishes a venue label. Do not derive proof or treat these as a range.
+const ALTERNATE_NV_STRENGTH_REFERENCES=Object.freeze({
+  "perrier-jouet":Object.freeze({abv:12,scopeLabel:"US 750 mL product listing",url:"https://wecommerce.pernod-ricard.com/products/product?id=PRPECOM000209&market=en_US",title:"Pernod Ricard US Perrier-Jouët Grand Brut 750 mL product specification",type:"producer group US product specification",supports:"The US market Grand Brut 750 mL specification lists alcohol level 12. The dated 2024 review lists 12.5%. Neither listing confirms the current venue bottle.",accessed:"2026-12-29",accessStatus:"retrieved"}),
+  "taittinger":Object.freeze({abv:12,scopeLabel:"NV · June 1, 2014 issue",url:"https://www.wineenthusiast.com/buying-guide/taittinger-nv-brut-reserve-sparkling-champagne/",title:"Wine Enthusiast Taittinger NV Brut Réserve · June 1, 2014 issue",type:"earlier independent non-vintage review listing",supports:"The 2014 Buying Guide lists 12% alcohol for the named NV Brut Réserve; the 2022 Falstaff tasting listing gives 12.5%. No specific disgorgement or current venue bottle established.",accessed:"2026-12-29",accessStatus:"retrieved"}),
+});
+export function getAlternateNonVintageStrengthReference(entry){
+  const primary=getNonVintageStrengthReference(entry);
+  const ref=primary&&Object.hasOwn(ALTERNATE_NV_STRENGTH_REFERENCES,entry.id)?ALTERNATE_NV_STRENGTH_REFERENCES[entry.id]:null;
+  return ref&&ref.abv!==primary.abv?ref:null;
+}
+
 // Separately dated direct product-strength checks. These are not tasting
 // re-reviews, measured venue pours, or new numeric catalog values.
 const PRODUCT_STRENGTH_REFERENCES=Object.freeze({
