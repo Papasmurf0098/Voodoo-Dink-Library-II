@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1610;
+const APP_REVISION = 1611;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -9639,10 +9639,18 @@ function directPrimaryTastingMarkup(entries,get,contexts,stage='Palate'){
     <div class="compare-columns">${entries.map(entry=>`<div><p><strong>${escapeHtml(entry.name)}</strong></p>${tastingEvidenceScopeMarkup(contexts.get(entry.id))}<p>${escapeHtml(get(entry))}</p></div>`).join('')}</div>
   </div>`;
 }
+// A pairing source belongs to one exact drink and one exact dish. Keep the
+// established compact paragraph for unstructured references; never infer a
+// source from the other side of the comparison or the optional menu file.
+function comparisonPairingCell(entry,get,dishId){
+  const reason=`<p><span class="comparison-sr">${escapeHtml(entry.name)}: </span>${escapeHtml(get(entry))}</p>`;
+  const pair=entry.pairings?.restaurant?.find(row=>row.dishId===dishId);
+  return pair?.editorialReview?`<div class="compare-pairing-cell">${reason}${editorialPairingEvidence(pair,{entryName:entry.name})}</div>`:reason;
+}
 function comparisonRowMarkup([label,get,id,dishId,tail],entries) {
   const pairing=id==='comparePairingRow';
   const service=pairing&&dishId?pairingMenuServiceText(dishId):'';
-  return `<div class="compare-row"${id ? ` id="${id}"` : ''}><h4${pairing?' tabindex="-1"':''}>${escapeHtml(label)}</h4>${service?`<small class="pairing-service-context" data-compare-pairing-service>${escapeHtml(service)}</small>`:''}${pairing?'<button type="button" class="text-button compare-return-overview" data-action="compare-return-overview" aria-controls="compareHeading">Back to comparison top ↑</button>':''}<div class="compare-columns">${entries.map((entry,index)=>pairing&&!dishId?comparisonPairingListMarkup(entry,index===0?'left':'right',get):`<p><span class="comparison-sr">${escapeHtml(entry.name)}: </span>${escapeHtml(get(entry))}</p>`).join('')}</div>${tail||''}</div>`;
+  return `<div class="compare-row"${id ? ` id="${id}"` : ''}><h4${pairing?' tabindex="-1"':''}>${escapeHtml(label)}</h4>${service?`<small class="pairing-service-context" data-compare-pairing-service>${escapeHtml(service)}</small>`:''}${pairing?'<button type="button" class="text-button compare-return-overview" data-action="compare-return-overview" aria-controls="compareHeading">Back to comparison top ↑</button>':''}<div class="compare-columns">${entries.map((entry,index)=>pairing?(dishId?comparisonPairingCell(entry,get,dishId):comparisonPairingListMarkup(entry,index===0?'left':'right',get)):`<p><span class="comparison-sr">${escapeHtml(entry.name)}: </span>${escapeHtml(get(entry))}</p>`).join('')}</div>${tail||''}</div>`;
 }
 // Reuse the exact existing per-dish reason/guidance logic twice, retaining
 // one pairing jump and one return. Names stay visible on stacked screens.
@@ -9662,7 +9670,7 @@ function comparisonPairingMarkup(choice,entries){
   if(!shared||choice!==shared.id)return comparisonRowMarkup(comparisonPairingRow(comparisonDishId(choice)),entries);
   const groups=[shared.primary,shared.second].map(dish=>{
     const [,get]=comparisonPairingRow(dish.id),service=pairingMenuServiceText(dish.id);
-    return `<section class="compare-table-dish" data-compare-table-dish="${escapeAttribute(dish.id)}"><h5>${escapeHtml(dish.name)}</h5>${service?`<small class="pairing-service-context" data-compare-pairing-service>${escapeHtml(service)}</small>`:''}<div class="compare-columns">${entries.map(entry=>`<p><span class="comparison-sr">${escapeHtml(entry.name)}: </span>${escapeHtml(get(entry))}</p>`).join('')}</div></section>`;
+    return `<section class="compare-table-dish" data-compare-table-dish="${escapeAttribute(dish.id)}"><h5>${escapeHtml(dish.name)}</h5>${service?`<small class="pairing-service-context" data-compare-pairing-service>${escapeHtml(service)}</small>`:''}<div class="compare-columns">${entries.map(entry=>comparisonPairingCell(entry,get,dish.id)).join('')}</div></section>`;
   }).join('');
   return `<div class="compare-row" id="comparePairingRow"><h4 tabindex="-1">Both selected dishes</h4><button type="button" class="text-button compare-return-overview" data-action="compare-return-overview" aria-controls="compareHeading">Back to comparison top ↑</button>${groups}</div>`;
 }
@@ -9913,6 +9921,10 @@ function refreshComparisonDish(output) {
   const template=document.createElement('template');template.innerHTML=markup;const next=template.content.firstElementChild;
   // In a still-unselected overview, menu repair must not close a list or replace its focused summary.
   restoreComparisonPairingOpen(next,comparisonPairingOpen(row));
+  const evidenceNodes=parent=>[...parent.querySelectorAll('details[data-pairing-evidence-dish]')];
+  const evidenceKey=node=>{const copy=node.cloneNode(true);copy.removeAttribute('open');return copy.outerHTML;};
+  const oldSources=new Map(evidenceNodes(row).map(node=>[evidenceKey(node),node]));
+  for(const node of evidenceNodes(next))node.open=Boolean(oldSources.get(evidenceKey(node))?.open);
   const back=next.querySelector('[data-action="compare-return-overview"]');
   if(back)back.hidden=Boolean(row.querySelector('[data-action="compare-return-overview"]')?.hidden);
   // The contextual study action is not part of the pairing evidence.
@@ -9923,6 +9935,9 @@ function refreshComparisonDish(output) {
   if(slot)evidenceRow.querySelector('#compareStudyPrepareSlot')?.remove();
   if(!evidenceRow.isEqualNode(next)){
     const active=document.activeElement;const side=active?.closest('[data-compare-pair-list]')?.dataset.comparePairList;
+    const activeSource=row.contains(active)?active.closest('details[data-pairing-evidence-dish]'):null;
+    const controls=node=>[...node.querySelectorAll('summary,a')];
+    const sourceIndex=activeSource?controls(activeSource).indexOf(active):-1;
     const heading=active===row.querySelector('h4');
     const returning=active===row.querySelector('[data-action="compare-return-overview"]');
     if(slot){
@@ -9930,7 +9945,12 @@ function refreshComparisonDish(output) {
       output.querySelector('.compare-output-heading')?.after(slot);
     }
     row.replaceWith(next);
-    if(side==='left'||side==='right') (next.querySelector('[data-compare-pair-list="'+side+'"] > summary')||next.querySelector('h4')).focus({preventScroll:true});
+    if(activeSource){
+      const source=evidenceNodes(next).find(node=>evidenceKey(node)===evidenceKey(activeSource));
+      const target=source&&(sourceIndex===0||source.open)?controls(source)[sourceIndex]:null;
+      (target||next.querySelector('h4')).focus({preventScroll:true});
+    }
+    else if(side==='left'||side==='right') (next.querySelector('[data-compare-pair-list="'+side+'"] > summary')||next.querySelector('h4')).focus({preventScroll:true});
     else if(heading||returning) (returning&&back&&!back.hidden?back:next.querySelector('h4')).focus({preventScroll:true});
   }
   updateCompareDishControl(output,left,right);
