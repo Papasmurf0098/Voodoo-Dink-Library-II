@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1855;
+const APP_REVISION = 1856;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -2958,6 +2958,12 @@ function handleClick(event) {
       renderCompareResults(input.value);
       checkpointComparisonPosition();
     }
+  } else if(action==='jump-requested-pairing'){
+    const entry=state.entries.find(e=>e.id===state.selectedId),ids=requestedProfilePairingIds(entry),section=elements.profilePanel.querySelector('#profilePairings');
+    const group=actionTarget.closest('[data-pairing-dish]'),from=group?.dataset.pairingDish,to=actionTarget.dataset.dish;
+    if(ids.length!==2||!section?.contains(group)||actionTarget!==group.querySelector('[data-action="jump-requested-pairing"]')||actionTarget.closest('[hidden],[inert]')||!elements.profileLayer.classList.contains('is-open')||closingProfile||profileBackPending||!ids.includes(from)||!ids.includes(to)||from===to)return;
+    const target=[...section.querySelectorAll('[data-pairing-dish]')].find(node=>node.dataset.pairingDish===to);
+    if(target){focusProfileReadingTarget(target);rememberProfilePosition();flushProfilePosition();}
   } else if (['profile-pairing-picker','profile-jump-pairing','profile-return-pairing-picker'].includes(action)) {
     const controls=profilePairingNavControls();
     if(!controls||!actionTarget.isConnected||!elements.profilePanel.contains(actionTarget))return;
@@ -11157,10 +11163,21 @@ function profileShortlistMenuNoticeMarkup(entry,request,dishId){
   const notice=menuNoticeReference(entry);if(!notice)return '';
   return '<aside id="profileShortlistMenuNotice" class="profile-price-lookup" aria-label="Recorded menu notice"><p><strong>Menu notice:</strong> '+escapeHtml(notice.menu)+'</p><small>'+escapeHtml(MENU_NOTICE_SCOPE)+'</small> <a class="text-button" href="'+escapeAttribute(safeUrl(notice.menuUrl))+'" target="_blank" rel="noopener noreferrer">Menu source · checked '+escapeHtml(notice.checkedAt)+' ↗</a></aside>';
 }
+function requestedProfilePairingIds(entry){
+  if(!entry||studyRound||state.foodUnavailable||state.pendingDish)return [];
+  const request=shortlistProfilePairing(entry),related=relatedPairingCheckpoint(entry);
+  const ids=request?[request.dish.id,request.second?.id].filter(Boolean):related?.dishes.map(d=>d.id)||[];
+  return ids.filter(id=>entry.pairings?.restaurant?.some(p=>p.dishId===id));
+}
+function requestedPairingJumpMarkup(pair,ids,allPairs){
+  if(ids.length!==2||!ids.includes(pair.dishId))return '';
+  const first=ids[0]===pair.dishId,target=allPairs.find(p=>p.dishId===(first?ids[1]:ids[0]));
+  return target?'<button type="button" class="text-button service-pairing-jump" data-action="jump-requested-pairing" data-dish="'+escapeAttribute(target.dishId)+'" aria-controls="profilePairings">'+(first?'Jump to ':'Back to ')+escapeHtml(target.name)+(first?' ↓':' ↑')+'</button>':'';
+}
 function pairingsMarkup(entry) {
   const match = selectedPairing(entry);
   const allPairs = entry.pairings?.restaurant || [],request=shortlistProfilePairing(entry),relatedContext=relatedPairingCheckpoint(entry);
-  const requestedIds=request?[request.dish.id,request.second?.id].filter(Boolean):relatedContext?.dishes.map(d=>d.id)||[];
+  const requestedIds=requestedProfilePairingIds(entry);
   const requested=requestedIds.map(id=>allPairs.find(pair=>pair.dishId===id)).filter(Boolean);
   // Requested first and second stay adjacent in the temporary profile
   // detour. Preserve every other pairing and the existing selected dish.
@@ -11182,6 +11199,7 @@ function pairingsMarkup(entry) {
           ${pair === match ? '<span class="pairing-selected-label">Selected dish</span>' : ''}
           ${requestedIds.includes(pair.dishId)?'<span class="pairing-shortlist-request-label">'+(relatedContext?'Related dish pairing':'Requested pairing')+'</span>':''}
           <h3>${escapeHtml(pair.name)}</h3>
+          ${requestedPairingJumpMarkup(pair,requestedIds,allPairs)}
           ${notice}
           ${pairingMenuServiceMarkup(pair.dishId)}
           <p>${escapeHtml(pair.reason)}</p>
