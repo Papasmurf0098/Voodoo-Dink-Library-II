@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1616;
+const APP_REVISION = 1618;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -4348,6 +4348,30 @@ function renderRecordedQueryNotes(results,visible,exactPrice=activeRegularDrinkP
   if(availabilityNote.innerHTML!==availabilityMarkup){if(availabilityNote.contains(document.activeElement))elements.resultCount.focus({preventScroll:true});availabilityNote.innerHTML=availabilityMarkup;}
   availabilityNote.hidden=!exactAvailability||Boolean(studyRound)||Boolean(searchTimer)||searchComposing;
 }
+// Only exact evidence for the currently selected dish survives a result
+// rerender. Sorting, changing search context, or refreshing local saves must
+// not close an identical source or lose its keyboard-focused link.
+function replaceCatalogCards(markup, sameDish) {
+  const deck=elements.catalogDeck,selector='details[data-pairing-evidence-dish]';
+  const active=document.activeElement,focused=deck.contains(active)?active.closest(selector):null;
+  const identity=node=>{
+    const copy=node.cloneNode(true);copy.removeAttribute('open');
+    return JSON.stringify([node.closest('[data-card-id]')?.dataset.cardId,copy.outerHTML]);
+  };
+  const prior=new Map();
+  if(sameDish)for(const node of deck.querySelectorAll(selector)){
+    if(node.open||node===focused)prior.set(identity(node),{open:node.open,index:node===focused?[...node.querySelectorAll('summary,a')].indexOf(active):-1});
+  }
+  deck.innerHTML=markup;
+  let restored=false;
+  if(prior.size)for(const node of deck.querySelectorAll(selector)){
+    const saved=prior.get(identity(node));if(!saved)continue;
+    node.open=saved.open;
+    const target=[...node.querySelectorAll('summary,a')][saved.index];
+    if(target&&(node.open||target===node.querySelector('summary'))&&!state.selectedId&&!deck.hidden){target.focus({preventScroll:true});restored=true;}
+  }
+  if(focused&&!restored&&!state.selectedId&&!deck.hidden)elements.resultCount.focus({preventScroll:true});
+}
 function renderResults({ appendFrom = 0, navigationCounts = createNavigationCounts(), results = getFiltered(navigationCounts) } = {}) {
   const visible = results.slice(0, state.visible);
   const ids = visible.map(entry => entry.id);
@@ -4399,7 +4423,7 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
   refreshLabelScopeShortcut(navigationCounts.strengths);
   if (!results.length) {
     const markup = emptyState(navigationCounts.recovery,navigationCounts.strengths,navigationCounts.tastingStages,navigationCounts.dishes,navigationCounts.menuSections);
-    if (markup !== renderedEmptyMarkup) elements.catalogDeck.innerHTML = markup;
+    if (markup !== renderedEmptyMarkup) replaceCatalogCards(markup, false);
     renderedEmptyMarkup = markup;
     renderedCardIds = [];
     renderedDeckDish = state.dish;
@@ -4414,7 +4438,7 @@ function renderResults({ appendFrom = 0, navigationCounts = createNavigationCoun
     if (appendFrom && samePrefix && renderedCardIds.length === appendFrom) {
       elements.catalogDeck.insertAdjacentHTML('beforeend', visible.slice(appendFrom).map((entry, index) => cardMarkup(entry, appendFrom + index)).join(''));
     } else {
-      elements.catalogDeck.innerHTML = visible.map((entry, index) => cardMarkup(entry, index)).join('');
+      replaceCatalogCards(visible.map((entry, index) => cardMarkup(entry, index)).join(''),renderedDeckDish===state.dish);
     }
   }
   renderedCardIds = ids;
@@ -7571,6 +7595,7 @@ function pairingCardMarkup(entry) {
     <small>Editorial suggestion${conditional ? ' · Reference-dependent; confirm bottle or recipe' : ''}</small>
     <p class="catalog-card__pairing-reason">${escapeHtml(match.reason || 'No specific pairing reason documented.')}</p>
     ${cautions.length ? `<div class="catalog-card__pairing-caution"><strong>Consider</strong><ul>${cautions.map(note => `<li>${escapeHtml(note)}</li>`).join('')}</ul></div>` : ''}
+    ${editorialPairingEvidence(match,{entryName:entry.name})}
   </div>`;
 }
 
