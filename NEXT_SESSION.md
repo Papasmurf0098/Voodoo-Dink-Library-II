@@ -122,3 +122,4 @@ Candidate 1788
 Candidate 1789
 Candidate 1790
 Candidate 1791
+Candidate 1792
