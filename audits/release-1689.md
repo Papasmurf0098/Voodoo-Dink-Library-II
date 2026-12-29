@@ -1,0 +1,7 @@
+# Release 1689 verification · 2026-12-29 UTC
+
+- [PR379](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/379), main `570c86ab947215026bd9d10c42d21e5085fcf949`, tree `ce41ea942fc9fe8f1f6dbca82ccc8d4a8224d72b`, tested synthetic `d473896159a0f9cdcb1081824d6ca95c92c734e6`. Actual fetched exact main tree and expected parents.
+- [CI52490437137](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52490437137): 871+846+848+869=3434 tests each NY and UTC; all eight logs and both gates passed, zero fail/cancel/skip/todo; 44 hashes and nine guide contracts. [Pages52491942977](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52491942977): build/deploy/status succeeded.
+- Actual public Chrome fixture normal worker 1681→1689 at CSS320×568/200%: Chicken and Waffles56/56, Famous Cornbread61/98, shared Shakey’s Gator Tail and Famous Cornbread Both dishes1/1 with two distinct Fortunate Son evidence panels. Maker’s versus Woodford Rye left/right pairing cell regression verified in CI, not actual browser.
+- Since 1681: 101 original relationships clarified, 64 of 66 active dish collections fully sourced, 653 individual structured notes, 838 active pairing relationships unchanged. Archive manifest links remain accessible in indexed records; active recovery documents below 42k.
+- Full published byte comparison unavailable; actual desktop browser simulation, not physical iPhone, native touch, VoiceOver or offline upgrade verification.
