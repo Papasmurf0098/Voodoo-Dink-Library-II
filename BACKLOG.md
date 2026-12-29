@@ -99,4 +99,4 @@
 [1583](BACKLOG_HISTORY_through-1583.md)
 [1597](BACKLOG_HISTORY_through-1597.md)
 
-[Render check](audits/service-render-recheck-1767.md): no stable delta; measure real friction first.
+[Service audit 1838](audits/service-workflow-priorities-1838.md): 16 assessed opportunities.
