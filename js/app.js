@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1907;
+const APP_REVISION = 1908;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -15204,9 +15204,10 @@ function suspendPendingCandidateChecklist(){
 function labelWineSourceCoverage(members){
   const wines=members.filter(entry=>entry.family==='Wine'&&!entry.duplicateOf);
   if(!wines.length)return '';
-  const available=wines.filter(entry=>getVintageStrengthReference(entry)||getNonVintageStrengthReference(entry)).length;
+  const missing=wines.filter(entry=>!getVintageStrengthReference(entry)&&!getNonVintageStrengthReference(entry)),available=wines.length-missing.length;
+  const gapName=missing.length===1&&wines.length>1?' ('+missing[0].name+')':'';
   const differing=wines.filter(entry=>getAlternateNonVintageStrengthReference(entry)).length;
-  return available+' of '+wines.length+' wine'+(wines.length===1?'':'s')+(available===1||wines.length===1?' has':' have')+' scoped ABV references · '+(wines.length-available)+' without'+(differing?' · '+differing+' with differing published references':'')+'. All still need bottle checks.';
+  return available+' of '+wines.length+' wine'+(wines.length===1?'':'s')+(available===1||wines.length===1?' has':' have')+' scoped ABV references · '+missing.length+' without'+gapName+(differing?' · '+differing+' with differing published references':'')+'. All still need bottle checks.';
 }
 function renderLabelChecklistExport(results=null){
   const wrap=document.querySelector('#labelChecklistExport'),button=wrap.querySelector('[data-action="copy-label-checklist"]');
