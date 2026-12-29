@@ -49,9 +49,19 @@
           {
             "dishId": "ribeye",
             "name": "Cajun Ribeye",
-            "reason": "Roasted beef and bourbon jus support the whiskey’s darker barrel character.",
+            "reason": "Ripe fruit and bitter chocolate impressions give the rich ribeye and savory bourbon jus a fruit-and-roast contrast, rather than a smoke-heavy match. Consider the chili butter and spirit warmth.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.angelsenvy.com/us/en/whiskeys/signature-series/port-wine-finished-bourbon/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "The producer’s signature Port Finish reference includes ripe fruit, toasted notes and bitter chocolate on the palate, with a fading wine-like note in the finish.",
+              "dishFacts": "Cajun Ribeye is listed as 16 oz bone-in under Wood-Fired; the shared steak heading lists bourbon au jus and chili butter. Actual served weight, doneness, sauce recipe and heat are not established.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Signature port-finished bourbon, not the cask-strength or other finishes; confirm actual bottle. Flavor impressions are not measured sugar or ingredient content. Ethanol/capsaicin evidence is mechanistic, not a taste test of the actual preparation; perceived heat can vary."
+            }
           }
         ]
       },
@@ -244,9 +254,19 @@
           {
             "dishId": "ribeye",
             "name": "Cajun Ribeye",
-            "reason": "Roasted beef and bourbon jus support the whiskey’s darker barrel character.",
+            "reason": "Gingerbread and molasses on the palate, followed by roasted malt and cocoa impressions at the finish, offer a darker grain-roast contrast to the wood-fired ribeye.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.breakingbourbon.com/review/balcones-texas-pot-still-bourbon",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Eric Hasman’s dated review reports pecan, cream soda, molasses and gingerbread on the palate, then roasted malt, cocoa-like notes, oak and smoke in the finish.",
+              "dishFacts": "Cajun Ribeye is listed as 16 oz bone-in under Wood-Fired; the shared steak heading lists bourbon au jus and chili butter. Actual served weight, doneness, sauce recipe and heat are not established.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. 2021-12-08 independently reviewed 92-proof sample only; pecan is a tasting descriptor, not an ingredient or allergen determination. Confirm actual bottle. Flavor impressions are not measured sugar or ingredient content. Ethanol/capsaicin evidence is mechanistic, not a taste test of the actual preparation; perceived heat can vary."
+            }
           }
         ]
       },
@@ -1949,9 +1969,19 @@
           {
             "dishId": "ribeye",
             "name": "Cajun Ribeye",
-            "reason": "Roasted beef and bourbon jus support the whiskey’s darker barrel character.",
+            "reason": "Rich cocoa and candied-almond impressions with a lingering dry finish make a drier alternative to a fruit-forward bourbon with the savory ribeye and jus.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.buffalotracedistillery.com/our-brands/eagle-rare/eagle-rare-10/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Producer’s ten-year expression describes cocoa and candied almond as palate impressions and a lasting dry finish; toffee, orange, herbs and leather are aromatic references.",
+              "dishFacts": "Cajun Ribeye is listed as 16 oz bone-in under Wood-Fired; the shared steak heading lists bourbon au jus and chili butter. Actual served weight, doneness, sauce recipe and heat are not established.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Ten-year reference only, not Eagle Rare 12 or longer-aged releases; almond tasting note is not an ingredient or allergen determination. Confirm actual bottle. Flavor impressions are not measured sugar or ingredient content. Ethanol/capsaicin evidence is mechanistic, not a taste test of the actual preparation; perceived heat can vary."
+            }
           }
         ]
       },
@@ -7248,9 +7278,19 @@
           {
             "dishId": "ribeye",
             "name": "Cajun Ribeye",
-            "reason": "If the bottle matches this reference: The ribeye offers a roasted savory partner for the reference gentle smoke impressions. Chili butter can make the combined heat feel stronger, so judge the actual pour alongside the dish.",
+            "reason": "Chai spice and toasted bread add a spiced, toasty contrast, while the smoky finish can echo the wood-fired preparation. Consider the combined warmth with chili butter.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://ship.highwest.com/products/campfire",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "The current producer page identifies restrained smoke on the nose; caramel, toasted brioche, red berries and chai on the palate; persistent smoke and spice in the finish.",
+              "dishFacts": "Cajun Ribeye is listed as 16 oz bone-in under Wood-Fired; the shared steak heading lists bourbon au jus and chili butter. Actual served weight, doneness, sauce recipe and heat are not established.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact current Campfire blend reference, not any particular historical blend or actual bottle. Do not confuse the smoke stage with a separately measured palate intensity. Flavor impressions are not measured sugar or ingredient content. Ethanol/capsaicin evidence is mechanistic, not a taste test of the actual preparation; perceived heat can vary."
+            }
           }
         ]
       },
@@ -8055,9 +8095,19 @@
           {
             "dishId": "ribeye",
             "name": "Cajun Ribeye",
-            "reason": "The wood-fired beef gives the smoky spirit a robust savory partner. Go lightly on chili butter if the combined heat feels intense.",
+            "reason": "Caramel and vanilla give a sweeter aromatic contrast to beef, while the subtle applewood smoke in the finish can echo the cooking method without assuming heavy smoke. Consider combined chili and spirit heat.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://buyironsmoke.com/products/iron-smoke-straight-bourbon-whiskey?variant=37153198375077",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "The producer describes a smooth butterscotch, vanilla and caramel overall profile with light applewood smoke at the finish. The separately reviewed neat sample is not conflated with this producer reference.",
+              "dishFacts": "Cajun Ribeye is listed as 16 oz bone-in under Wood-Fired; the shared steak heading lists bourbon au jus and chili butter. Actual served weight, doneness, sauce recipe and heat are not established.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Named Straight Bourbon, not the separate cask-strength expression; confirm actual bottle. No smoke intensity ranking or wood treatment inferred. Flavor impressions are not measured sugar or ingredient content. Ethanol/capsaicin evidence is mechanistic, not a taste test of the actual preparation; perceived heat can vary."
+            }
           }
         ]
       },
@@ -30918,9 +30968,19 @@
           {
             "dishId": "ribeye",
             "name": "Cajun Ribeye",
-            "reason": "Roasted beef offers a savoriness to contrast with the whiskey’s smoky charred oak; bourbon jus supplies a direct spirit link.",
+            "reason": "Mocha and baking spices on a rounded palate, followed by smoky charred oak, offer a darker toasted complement to ribeye and bourbon jus. Consider the chili butter and spirit warmth.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.oldforester.com/products/old-forester-1910-old-fine-whisky/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Producer 1910 reference documents oatmeal-cookie, cinnamon, nutmeg and mocha taste impressions, with a somewhat dry, viscous and smoky oak finish.",
+              "dishFacts": "Cajun Ribeye is listed as 16 oz bone-in under Wood-Fired; the shared steak heading lists bourbon au jus and chili butter. Actual served weight, doneness, sauce recipe and heat are not established.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact twice-barreled 1910 reference, not 1897 or 1920; confirm actual bottle. Charred oak is a finish impression, not a claim the drink contains smoke flavoring. Flavor impressions are not measured sugar or ingredient content. Ethanol/capsaicin evidence is mechanistic, not a taste test of the actual preparation; perceived heat can vary."
+            }
           }
         ]
       },
