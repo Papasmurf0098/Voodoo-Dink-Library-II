@@ -614,7 +614,7 @@ test('pairing resume never reuses an answer for a different dish and completed p
     ui.click('[data-action="study-end"]');
     dish.value='jambalaya';dish.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
     start.click();
-    for(let i=0;i<3;i++){ui.click('[data-action="study-reveal"]');ui.click('[data-action="study-next"]');}
+    for(let i=0;i<7;i++){ui.click('[data-action="study-reveal"]');ui.click('[data-action="study-next"]');}
     assert.equal(ui.$('#studyQuestion').textContent,'Round complete');
     ui.click('[data-action="study-exit"]');assert.doesNotMatch(start.textContent,/Resume/);
   }finally{ui.close();}

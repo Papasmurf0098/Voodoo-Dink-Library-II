@@ -659,7 +659,7 @@ test('search cards explain direct and incidental matches, and update context for
 test('spicy dishes expose non-alcoholic alternatives with exact limited evidence and retain alcohol cautions',async()=>{
   const ui=await mount('?dish=jambalaya');
   try{
-    assert.equal(ui.$('#resultCount').textContent,'3 profiles');
+    assert.equal(ui.$('#resultCount').textContent,'8 profiles');
     assert.match(ui.$('#selectedDish').textContent,/Spicy;.*okra.*peppers.*Lunch \/ Dinner/s);
     const amber=ui.$('[data-card-id="spearfish-amber"] .catalog-card__pairing--selected');
     assert.match(amber.textContent,/may intensify.*chile heat/i);
@@ -677,13 +677,13 @@ test('dish pairing practice recalls exact selected suggestions, evidence and cau
   try {
     const button=ui.$('[data-action="study-start-pairing"]');
     assert.equal(button.hidden,false);
-    assert.match(button.textContent,/3/);
+    assert.equal(button.textContent,'Study pairings (7)');
     const route=ui.win.location.href,storage=JSON.stringify({...ui.win.localStorage});
     const records=JSON.parse(readFileSync(new URL('data/drinks.json',root),'utf8')).entries;
     ui.click('[data-action="study-start-pairing"]');
     const seen=new Set();
-    for(let i=0;i<3;i++){
-      assert.match(ui.$('#studyProgress').textContent,new RegExp((i+1)+' of 3'));
+    for(let i=0;i<7;i++){
+      assert.match(ui.$('#studyProgress').textContent,new RegExp((i+1)+' of 7'));
       const name=ui.$('#studyQuestion').textContent;
       assert.ok(!seen.has(name));seen.add(name);
       const e=records.find(x=>x.name===name),pair=e.pairings.restaurant.find(p=>p.dishId==='jambalaya');
@@ -700,6 +700,7 @@ test('dish pairing practice recalls exact selected suggestions, evidence and cau
       assert.ok([...ui.$('#studyAnswer').querySelectorAll('a')].some(a=>a.href==='https://voodoobayou.com/menu/'));
       ui.click('[data-action="study-next"]');
     }
+    assert.deepEqual([...seen].sort(),records.filter(e=>['aqua-panna','blackberry-lemonade','spearfish-amber','kim-crawford','laurent-perrier-brut-champagne','fleurs-de-prairie','santa-margherita'].includes(e.id)).map(e=>e.name).sort()); // unresolved exact Thomas Schmitt label remains excluded
     assert.match(ui.$('#studyQuestion').textContent,/Round complete/);
     ui.click('[data-action="study-exit"]');
     assert.equal(ui.win.document.activeElement,button);
