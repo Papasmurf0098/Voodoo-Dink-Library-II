@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1868;
+const APP_REVISION = 1869;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -2840,6 +2840,8 @@ function handleClick(event) {
     copyPublicPairingReference(actionTarget);
   } else if(action==='copy-reviewed-related'){
     copyReviewedRelatedPairings(actionTarget);
+  } else if(action==='show-more-reviewed-related'){
+    expandReviewedRelated(actionTarget);
   } else if(action==='close-reviewed-related-copy'){
     const controls=relatedPairingCopyControls(),{button,fallback}=controls;
     if(actionTarget!==fallback?.querySelector('[data-action="close-reviewed-related-copy"]')||fallback.hidden||!button?.isConnected)return;
@@ -8220,7 +8222,7 @@ function renderProfile(id, { fromHistory = false, restoredRecordedIngredientStud
   // still work normally and can change the eligible study collection.
   if (!fromHistory && !studyRound) { recordRecentHistory(id); updateStorageStatus(); }
   document.title = `${entry.name} · Voodoo`;
-  const relatedDishes=relatedProfileDishScope(entry),relatedSelection=getRelatedForReviewedDishes(state.entries,entry,relatedDishes.map(d=>d.id),6),related=relatedSelection.entries;
+  const relatedDishes=relatedProfileDishScope(entry),relatedSelection=relatedSelectionForProfile(entry,relatedDishes),related=relatedSelection.entries;
   const saved = state.favorites.has(entry.id);
   const strength = formatStrength(entry.strength);
   const sourceFields = researchFields(entry);
@@ -9127,6 +9129,8 @@ function rememberProfilePosition(trigger) {
     comparePairingRightOpen:Boolean(output&&!output.hidden&&output.querySelector('[data-compare-pair-list="right"]')?.open),
     compareFocus:comparisonFocusToken(active,compare),
     relatedFocus:active?.matches?.('.related-card') ? active.dataset.drinkId : '',
+    relatedScope:elements.profilePanel.querySelector('#profileRelated')?.dataset.relatedScope||(state.foodUnavailable?currentProfilePosition()?.relatedScope:'')||'',
+    relatedVisible:Number(elements.profilePanel.querySelector('#profileRelated')?.dataset.relatedVisible)||(state.foodUnavailable?Number(currentProfilePosition()?.relatedVisible):0)||6,
     referenceFocus:active?.matches?.('.ingredient-reference-link') ? active.dataset.referenceSource+'|'+active.dataset.drinkId : '',
     pairingFocus:active?.dataset?.action==='pair-dish' ? active.dataset.dish : '',
     pairingNavChoice:pairingNav?.target(pairingNav.select.value)?.dataset.pairingDish||'',
@@ -9266,6 +9270,8 @@ function syncUrl({ push = false, depth, parentProfileId, relatedPairing, pairing
     comparePairingLeftOpen:!incomingComparison&&previous?.selectedId===state.selectedId&&previous?.comparePairingLeftOpen===true,
     comparePairingRightOpen:!incomingComparison&&previous?.selectedId===state.selectedId&&previous?.comparePairingRightOpen===true,
     relatedFocus: previous?.selectedId === state.selectedId ? previous?.relatedFocus || '' : '',
+    relatedScope:previous?.selectedId===state.selectedId?previous.relatedScope||'':'',
+    relatedVisible:previous?.selectedId===state.selectedId?Number(previous.relatedVisible)||6:6,
     referenceFocus: previous?.selectedId === state.selectedId ? previous?.referenceFocus || '' : '',
     pairingFocus: previous?.selectedId === state.selectedId ? previous?.pairingFocus || '' : '',
     pairingNavChoice:previous?.selectedId===state.selectedId?previous?.pairingNavChoice||'':'',
@@ -9401,7 +9407,7 @@ function formatPairingReferenceText(entry,pair,{includeHistorical=true,requested
 function relatedPairingCopyControls(){return {button:elements.profilePanel.querySelector('[data-action="copy-reviewed-related"]'),fallback:elements.profilePanel.querySelector('#relatedPairingCopyFallback')};}
 function relatedPairingCopyText(origin){
   if(!origin||studyRound||state.foodUnavailable||state.pendingDish)return '';
-  const dishes=relatedProfileDishScope(origin),selection=getRelatedForReviewedDishes(state.entries,origin,dishes.map(d=>d.id),6);
+  const dishes=relatedProfileDishScope(origin),selection=displayedRelatedSelection(origin,dishes);
   if(!selection.scoped||!selection.reviewedIds.size)return '';
   const matches=selection.entries.filter(e=>selection.reviewedIds.has(e.id));
   const shown=[...elements.profilePanel.querySelectorAll('#profileRelated [data-related-pairing-match="true"]')].map(el=>el.dataset.drinkId);
@@ -11245,7 +11251,9 @@ function relatedPairingRecord(entry,snapshot=history.state?.voodoo,{allowPending
   if(!row||studyRound||(!allowPending&&(state.foodUnavailable||state.pendingDish))||snapshot.depth<1||!snapshot.parentProfileId||snapshot.selectedId!==entry?.id||row.target!==entry.id||row.source!==snapshot.parentProfileId||row.route!==relatedPairingRoute()||!Array.isArray(row.dishIds)||row.dishIds.length<1||row.dishIds.length>2||new Set(row.dishIds).size!==row.dishIds.length)return null;
   const source=state.entries.find(e=>e.id===row.source);
   if(!source)return null;
-  const related=getRelatedForReviewedDishes(state.entries,source,row.dishIds,6);
+  const visible=row.visible===undefined?6:row.visible;
+  if(!Number.isSafeInteger(visible)||visible<6||visible>Math.max(6,state.entries.length))return null;
+  const related=getRelatedForReviewedDishes(state.entries,source,row.dishIds,visible);
   return related.reviewedIds.has(entry.id)?{source,row}:null;
 }
 function relatedPairingCheckpoint(entry,snapshot=history.state?.voodoo){
@@ -11261,9 +11269,9 @@ function pendingRelatedComparisonKey(entry){
 }
 function relatedPairingFromTrigger(id,trigger){
   if(!state.selectedId||!trigger?.matches?.('.related-card[data-related-pairing-match="true"]')||trigger.dataset.drinkId!==id||!elements.profilePanel.contains(trigger))return null;
-  const source=state.entries.find(e=>e.id===state.selectedId),dishes=relatedProfileDishScope(source),dishIds=dishes.map(d=>d.id);
-  if(!getRelatedForReviewedDishes(state.entries,source,dishIds,6).reviewedIds.has(id))return null;
-  return {source:source.id,target:id,dishIds,route:relatedPairingRoute()};
+  const source=state.entries.find(e=>e.id===state.selectedId),dishes=relatedProfileDishScope(source),dishIds=dishes.map(d=>d.id),selection=displayedRelatedSelection(source,dishes);
+  if(!selection.reviewedIds.has(id))return null;
+  return {source:source.id,target:id,dishIds,visible:Math.max(6,selection.entries.length),route:relatedPairingRoute()};
 }
 function relatedProfileDishScope(entry){
   if(studyRound||state.foodUnavailable||state.pendingDish||state.dishLegacy||entry?.menu?.status!=='listed')return [];
@@ -11281,12 +11289,39 @@ function relatedProfileDishScope(entry){
   const dishes=candidates.map(d=>state.food.find(current=>current.id===d.id&&current.status==='listed'));
   return dishes.every(Boolean)?dishes:[];
 }
+// Expanded results are bounded and private to the current profile entry
+// and exact dish IDs. Fresh public links retain the original six.
+function relatedSelectionForProfile(entry,dishes,wanted=undefined){
+  const ids=dishes.map(d=>d.id),base=getRelatedForReviewedDishes(state.entries,entry,ids,6);
+  if(!base.scoped||base.eligibleCount<=6)return base;
+  const position=currentProfilePosition(),stored=position?.selectedId===entry.id&&position.relatedScope===ids.join('|')?Number(position.relatedVisible):6;
+  const limit=wanted===undefined?stored:wanted;
+  return Number.isSafeInteger(limit)&&limit>6?getRelatedForReviewedDishes(state.entries,entry,ids,Math.min(limit,base.eligibleCount)):base;
+}
+function displayedRelatedSelection(entry,dishes){
+  const scope=elements.profilePanel.querySelector('#profileRelated'),key=dishes.map(d=>d.id).join('|');
+  const visible=scope?.dataset.relatedScope===key?Number(scope.dataset.relatedVisible):6;
+  return relatedSelectionForProfile(entry,dishes,visible);
+}
+function expandReviewedRelated(button){
+  const entry=state.entries.find(e=>e.id===state.selectedId),section=elements.profilePanel.querySelector('#profileRelated'),dishes=relatedProfileDishScope(entry);
+  if(!entry||!section||button!==section.querySelector('[data-action="show-more-reviewed-related"]')||button.closest('[hidden],[inert]')||!elements.profileLayer.classList.contains('is-open')||closingProfile||profileBackPending)return;
+  const selection=displayedRelatedSelection(entry,dishes),shown=[...section.querySelectorAll('.related-card')].map(b=>b.dataset.drinkId);
+  if(!selection.scoped||selection.eligibleCount<=selection.entries.length||JSON.stringify(shown)!==JSON.stringify(selection.entries.map(e=>e.id)))return;
+  const next=relatedSelectionForProfile(entry,dishes,selection.entries.length+6),template=document.createElement('template');
+  template.innerHTML=relatedMarkup(entry,next.entries,next,dishes);
+  const replacement=template.content.querySelector('#profileRelated'),first=replacement?.querySelectorAll('.related-card')[shown.length];
+  if(!replacement||!first)return;
+  if(activeProfileCopyKind==='related-pairing'){++serviceBriefCopySequence;activeProfileCopyKind='';}
+  section.replaceWith(replacement);
+  focusProfileReadingTarget(first);rememberProfilePosition(first);flushProfilePosition();
+}
 function relatedMarkup(origin,related,selection,dishes) {
   if (!related.length) return '';
   const scoped=selection?.scoped&&dishes.length,scopeName=dishes.map(d=>d.name).join(' and '),copyCount=scoped?selection.reviewedIds.size:0;
   const scopeLine=scoped?(selection.eligibleCount?'Shared reviewed dish references first for '+scopeName+'.':'No exact reviewed related pairing for '+scopeName+'. Other related references remain below.')+' Same family and recorded connections; not interchangeable or filtered to original price, strength, tasting or ingredient conditions.':'';
   return `
-    <section class="content-section related-section" id="profileRelated" tabindex="-1">
+    <section class="content-section related-section" id="profileRelated" tabindex="-1"${scoped?' data-related-scope="'+escapeAttribute(dishes.map(d=>d.id).join('|'))+'" data-related-visible="'+Math.max(6,related.length)+'"':''}>
       <div class="section-heading"><span>03</span><h2>Related references</h2></div>
       ${scoped?'<p class="comparison-hint" id="relatedDishScope" data-related-dish-scope>'+escapeHtml(scopeLine)+'</p>':'<p class="comparison-hint">Same beverage family and recorded profile connections, not interchangeable drinks.</p>'}
       ${copyCount?'<div class="service-brief-copy"><button type="button" class="text-button" data-action="copy-reviewed-related" aria-controls="relatedPairingCopyFallback" aria-describedby="relatedDishScope" aria-expanded="false">Copy '+copyCount+' reviewed related '+(copyCount===1?'choice':'choices')+'</button><div class="pairing-copy-fallback" id="relatedPairingCopyFallback" hidden><label for="relatedPairingCopyText">Reviewed related references · select to copy</label><textarea id="relatedPairingCopyText" rows="6" readonly></textarea><button type="button" class="text-button" data-action="close-reviewed-related-copy">Hide text</button></div></div>':''}
@@ -11299,6 +11334,7 @@ function relatedMarkup(origin,related,selection,dishes) {
           ${entry._previewScope?previewReferenceMarkup(entry):''}
           ${relatedReasonMarkup(origin,entry)}
         </button>`).join('')}</div>
+      ${scoped&&selection.eligibleCount>copyCount?'<button type="button" class="text-button service-pairing-jump" data-action="show-more-reviewed-related" aria-describedby="relatedDishScope" aria-controls="profileRelated">Show '+Math.min(6,selection.eligibleCount-copyCount)+' more reviewed choices · '+copyCount+' of '+selection.eligibleCount+'</button>':''}
     </section>`;
 }
 
@@ -15458,8 +15494,8 @@ function recoverRequestedProfileReader(entry,active){
   }
   const oldRail=panel.querySelector('#profileRelated');
   if(oldRail){
-    const related=getRelatedForReviewedDishes(state.entries,entry,ids,6),markup=document.createElement('template');
-    markup.innerHTML=relatedMarkup(entry,related.entries,related,ids.map(id=>state.food.find(d=>d.id===id)).filter(Boolean));
+    const relatedDishes=ids.map(id=>state.food.find(d=>d.id===id)).filter(Boolean),related=relatedSelectionForProfile(entry,relatedDishes),markup=document.createElement('template');
+    markup.innerHTML=relatedMarkup(entry,related.entries,related,relatedDishes);
     const next=markup.content.querySelector('#profileRelated');
     if(next){
       if(oldRail.contains(active)){const id=active.closest('[data-drink-id]')?.dataset.drinkId;active=[...next.querySelectorAll('[data-drink-id]')].find(b=>b.dataset.drinkId===id)||next;}

@@ -1,0 +1,48 @@
+{
+  "contexts": 846,
+  "over": 476,
+  "total": 12540,
+  "max": 104,
+  "examples": [
+    {
+      "entry": "angels-envy-kentucky-straight-bourbon-finished-in-port-wine-barrels",
+      "dish": "chocolate",
+      "eligible": 7
+    },
+    {
+      "entry": "angels-envy-kentucky-straight-bourbon-finished-in-port-wine-barrels",
+      "dish": "ribeye",
+      "eligible": 10
+    },
+    {
+      "entry": "belle-meade-sour-mash-straight-bourbon-whiskey",
+      "dish": "roast-chicken",
+      "eligible": 92
+    },
+    {
+      "entry": "blantons-gold-edition",
+      "dish": "roast-chicken",
+      "eligible": 93
+    },
+    {
+      "entry": "colonel-eh-taylor-jr-barrel-proof",
+      "dish": "roast-chicken",
+      "eligible": 96
+    },
+    {
+      "entry": "elijah-craig-small-batch",
+      "dish": "roast-chicken",
+      "eligible": 100
+    },
+    {
+      "entry": "elijah-craig-barrel-proof",
+      "dish": "roast-chicken",
+      "eligible": 101
+    },
+    {
+      "entry": "woodford-reserve-kentucky-straight-bourbon-whiskey",
+      "dish": "roast-chicken",
+      "eligible": 104
+    }
+  ]
+}
