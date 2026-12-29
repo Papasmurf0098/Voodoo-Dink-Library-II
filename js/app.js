@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1597;
+const APP_REVISION = 1598;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -5031,13 +5031,24 @@ function renderPausedMealPairPractice(){
   const markup=rows.map(row=>'<button type="button" class="text-button" data-action="open-paused-meal-pair" data-slot="'+escapeAttribute(row.slot)+'">'+escapeHtml(row.label)+'</button>').join('');
   if(list.innerHTML!==markup){list.innerHTML=markup;if(hadFocus&&rows.length&&focusSlot&&document.activeElement!==focused){const replacement=[...list.querySelectorAll('button')].find(button=>button.dataset.slot===focusSlot);(replacement||summary).focus({preventScroll:true});}}
 }
+// A paused snapshot is a new object whenever a round pauses. The loaded
+// catalog is immutable within this page; a reload has a new cache. Reuse
+// its exact source validation during unrelated renders, not at resume.
+const pausedIngredientValidationCache=new WeakMap();
+function pausedIngredientValidation(slot,snapshot){
+  const cached=pausedIngredientValidationCache.get(snapshot);
+  if(cached?.entries===state.entries&&cached.slot===slot)return cached;
+  const pool=recordedIngredientCohortPool(slot),valid=Boolean(pool.length&&restoreStudyCheckpoint('recorded-ingredients',snapshot,pool,slot));
+  const result={entries:state.entries,slot,pool,valid};
+  pausedIngredientValidationCache.set(snapshot,result);return result;
+}
 function pausedRecordedIngredientState(){
   if(!programReferenceChooserAllowed())return {rows:[],unavailable:[]};
   const rows=[],unavailable=[];
   for(const [slot,snapshot] of [...pausedStudyRounds].reverse()){
     if(!validRecordedIngredientSnapshot(snapshot,slot)||slot===availableStudySelections['recorded-ingredients']?.key)continue;
-    const pool=recordedIngredientCohortPool(slot);
-    if(!pool.length||!restoreStudyCheckpoint('recorded-ingredients',snapshot,pool,slot)){unavailable.push(slot);continue;}
+    const {pool,valid}=pausedIngredientValidation(slot,snapshot);
+    if(!valid){unavailable.push(slot);continue;}
     const names=pool.slice(0,2).map(entry=>entry.name).join(' / ')+(pool.length>2?' +'+(pool.length-2):'');
     const position=snapshot.index<snapshot.cards.length?(snapshot.index+1)+' of '+snapshot.cards.length:'next round';
     rows.push({slot,pool,label:'Resume '+names+' · '+pool.length+' list'+(pool.length===1?'':'s')+' ('+position+')'});
