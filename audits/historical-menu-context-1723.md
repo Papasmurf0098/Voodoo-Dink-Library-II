@@ -1,0 +1,10 @@
+# Archived pork-marker context, not a current recipe claim · 1723
+
+Source check 2026-12-29:
+- [Location-linked current menu](https://voodoobayou.com/menu/): both regular Lunch/Dinner side sections list the standalone Braised Green Beans by name without a pork marker; the nearby Redfish plate does include a pork marker on its bean accompaniment. Both current Oysters Rockefeller regular listings identify garlic bread but don't state topping ingredients.
+- [Archived Voodoo Bayou dinner PDF](https://voodoobayou.com/wp-content/uploads/2025/03/VB-Menu-8.5x14-2.25.25-DINNER.pdf#page=1) (filename 2025-02-25, site-hosted historical document; location not established from PDF): the standalone Braised Green Beans under Sides and Oysters Rockefeller under oysters each have the pig icon. The legend identifies that icon as a pork marker. This is older contextual evidence, not evidence of the current recipe.
+- The existing October 12, 2026 specials PDF has a combined Wood-Fired/Rockefeller line, so its pork marker remains unassigned to either individually. No change to that source scope.
+
+The new optional historical menu context displays in a separate, labeled prior-source block beside the existing current menu note in selected dish and applicable service profiles. The archive URL and retrieval date are distinct; the current note, dish components, original check dates, prices, 67/70 dish IDs, current menu status, all drink files and all 838 active/840 stored editorial pairings are unchanged. Braised Green Beans deliberately remains at zero pairing suggestions because the standalone preparation is unspecified. No historical ingredient indexing, current pork claim, dietary/allergen clearance, or inferred pairing. Confirm current preparation with kitchen.
+
+Four new tests cover exact live/archived source separation, unpaired profile/other dish, malformed/legacy optional evidence, and separately scoped Rockefeller marker versus the ambiguous specials row. Thirty related tests per America/New_York and UTC passed, including previous side and no-pairing expectations. Full CI and offline release hashes remain the publication gate.

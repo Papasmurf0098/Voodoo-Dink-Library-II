@@ -1120,6 +1120,14 @@
       "status": "listed",
       "addedAt": "2026-12-24",
       "note": "Separate from chili-butter Wood-Fired Oysters. No current topping or allergen details established.",
+      "historicalMenuContext": [
+        {
+          "label": "Archived dinner PDF (filename 2025-02-25; location not established)",
+          "detail": "The older dinner PDF marks Oysters Rockefeller separately with its pork symbol. The current regular line names garlic bread without specifying the topping. The older marker does not establish the current preparation; confirm with the kitchen.",
+          "sourceUrl": "https://voodoobayou.com/wp-content/uploads/2025/03/VB-Menu-8.5x14-2.25.25-DINNER.pdf#page=1",
+          "checkedAt": "2026-12-29"
+        }
+      ],
       "serviceEvidence": [
         {
           "label": "Happy Hour oysters",
@@ -1494,7 +1502,15 @@
       "checkedAt": "2026-12-25",
       "status": "listed",
       "addedAt": "2026-12-25",
-      "note": "Pork marker occurs on the Redfish plate description, not on the standalone side line. No standalone recipe or dietary clearance inferred."
+      "note": "Pork marker occurs on the Redfish plate description, not on the standalone side line. No standalone recipe or dietary clearance inferred.",
+      "historicalMenuContext": [
+        {
+          "label": "Archived dinner PDF (filename 2025-02-25; location not established)",
+          "detail": "A pork marker appeared beside the standalone green beans in the older dinner PDF. Its absence from the current side line does not establish current ingredients. Confirm preparation with the kitchen before advising dietary restrictions.",
+          "sourceUrl": "https://voodoobayou.com/wp-content/uploads/2025/03/VB-Menu-8.5x14-2.25.25-DINNER.pdf#page=1",
+          "checkedAt": "2026-12-29"
+        }
+      ]
     },
     {
       "id": "cajun-waffle-fries",

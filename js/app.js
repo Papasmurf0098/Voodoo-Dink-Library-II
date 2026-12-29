@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1722;
+const APP_REVISION = 1723;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -6046,9 +6046,13 @@ function dishRegularOptionsMarkup(dish,{table=false}={}){
 function dishMenuContextMarkup(dish) {
   if(!dish||dish.status==='not-found')return '';
   const options=dishRegularOptionsMarkup(dish);
-  if(!dish.note?.trim())return options;
   const url=safeUrl(dish.sourceUrl);
-  return `<div class="dish-menu-context"><b>Menu context</b><p>${escapeHtml(dish.note)}</p><small>${dish.checkedAt?.trim()?'Source checked '+escapeHtml(dish.checkedAt):'Check date not recorded'}</small>${url?` <a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated menu source for ${escapeAttribute(dish.name)} (opens in a new tab)">Menu source ↗</a>`:''}</div>${options}`;
+  const current=dish.note?.trim()?`<div class="dish-menu-context"><b>Menu context</b><p>${escapeHtml(dish.note)}</p><small>${dish.checkedAt?.trim()?'Source checked '+escapeHtml(dish.checkedAt):'Check date not recorded'}</small>${url?` <a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="Read dated menu source for ${escapeAttribute(dish.name)} (opens in a new tab)">Menu source ↗</a>`:''}</div>`:'';
+  const prior=(dish.historicalMenuContext||[]).map(row=>{
+    const href=safeUrl(row.sourceUrl);if(!href)return '';
+    return `<div class="dish-menu-context dish-historical-menu-context"><b>Prior menu evidence · not current</b><p>${escapeHtml(row.label)}. ${escapeHtml(row.detail)}</p><small>Source checked ${escapeHtml(row.checkedAt)}</small> <a href="${escapeAttribute(href)}" target="_blank" rel="noopener noreferrer" aria-label="Read historical menu evidence for ${escapeAttribute(dish.name)} (opens in a new tab)">Archived menu ↗</a></div>`;
+  }).join('');
+  return current+prior+options;
 }
 
 function dishServiceEvidenceMarkup(dish,{selected=false}={}) {
