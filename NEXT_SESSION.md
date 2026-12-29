@@ -119,12 +119,13 @@ Audit:359/360,265 spirits;67/70 dishes,838 pairs;65 NA,301 supplements.
 [1514–16](audits/price-tasting-1514.md).
 Candidate 1682
 Candidate 1683
-Candidate 1684: all 56 Waffles sourced, 64/66 active dish collections complete; corrected Maker’s syrup scope.
-Candidate 1685: 19 individually scoped Cornbread tequilas; 20/98 Cornbread pairs now sourced.
-Candidate 1686: all remaining Cornbread beer/cocktail source notes, 25/98 sourced.
-Candidate 1687: 18 Cornbread whiskies scope, 43/98 sourced.
-Candidate 1688: 18 more Cornbread whiskies scope, 61/98 sourced.
-Candidate 1689: archive exact live1681 and resolve PR379 data-fixture/doc-budget failures.
-Candidate 1690: 18 stored rye pairings incl inactive alias; 78/98 active Cornbread sourced.
-Candidate 1691: all 98 active Cornbread and one inactive alias sourced; 65/66 complete.
-Candidate 1692: 19 roast chicken tequila source applications; 34/163 active sourced.
+Candidate 1684
+Candidate 1685
+Candidate 1686
+Candidate 1687
+Candidate 1688
+Candidate 1689
+Candidate 1690
+Candidate 1691
+Candidate 1692
+Candidate 1693
