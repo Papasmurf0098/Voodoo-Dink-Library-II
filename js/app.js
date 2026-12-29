@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1544;
+const APP_REVISION = 1545;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -8681,7 +8681,13 @@ function syncComparePriceTastingContext(){
   const match=currentComparePriceTastingMatch(output,results,elements.profilePanel.querySelector('#compareSearch'));
   if(!match){const wasFocused=section.contains(document.activeElement);section.hidden=true;section.classList.remove('compare-row');section.replaceChildren();if(wasFocused&&!output.hidden&&usableComparisonFocus(output.querySelector('#compareHeading'),output.closest('#profileCompare')))output.querySelector('#compareHeading').focus({preventScroll:true});return;}
   const {entry,rates,rows}=match,context=tastingSummary(entry);
-  const markup='<h4 id="comparePriceTastingTitle" tabindex="-1">Candidate lookup match · '+escapeHtml(entry.name)+'</h4><p class="comparison-hint">Separate recorded price and tasting references, not verified venue taste.</p><ul>'+rates.map(rate=>'<li><strong>'+escapeHtml(rate.rate)+'</strong> · '+escapeHtml((rate.section==='brunch'?'Brunch · ':'')+rate.heading)+' regular · checked '+escapeHtml(rate.checkedAt)+' · <a class="training-source-link" href="'+escapeAttribute(safeUrl(rate.sourceUrl))+'" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular menu price source checked '+escapeAttribute(rate.checkedAt)+' (opens in a new tab)">Price source ↗</a></li>').join('')+'</ul><p class="service-scope">'+escapeHtml(context.label)+(context.scope?' · '+escapeHtml(context.scope):'')+'</p><ul>'+rows.map(row=>'<li><b>'+escapeHtml(row.field)+':</b> '+escapeHtml(row.line)+'</li>').join('')+'</ul><p class="comparison-hint">Origin not evaluated by this candidate lookup. Confirm current price and bottle or recipe.</p><button type="button" class="text-button compare-return-overview" data-action="compare-return-price-tasting-candidates" aria-controls="compareResults">Back to candidate matches ↑</button>';
+  const placement=rate=>(rate.section==='brunch'?'Brunch · ':'')+rate.heading+' regular';
+  const priceRows=rates.map(rate=>'<li><strong>'+escapeHtml(rate.rate)+'</strong> · '+escapeHtml(placement(rate))+'</li>').join('');
+  const tastingRows=rows.map(row=>'<li><b>'+escapeHtml(row.field)+':</b> '+escapeHtml(row.line)+'</li>').join('');
+  const priceSources=rates.map(rate=>'<li>'+(rates.length>1?escapeHtml(rate.rate+' · '+placement(rate))+' · ':'')+'Checked '+escapeHtml(rate.checkedAt)+' · <a class="training-source-link" href="'+escapeAttribute(safeUrl(rate.sourceUrl))+'" target="_blank" rel="noopener noreferrer" aria-label="Read dated regular menu price source for '+escapeAttribute(rate.rate+' · '+placement(rate))+' checked '+escapeAttribute(rate.checkedAt)+' (opens in a new tab)">Price source ↗</a></li>').join('');
+  // Put the two requested facts together before lengthy link/date details.
+  // The short caution and evidence type stay next to the answer.
+  const markup='<h4 id="comparePriceTastingTitle" tabindex="-1">Candidate · '+escapeHtml(entry.name)+'</h4><p class="comparison-hint">Separate recorded references; not verified venue taste.</p><div class="compare-price-taste-matches"><ul>'+priceRows+'</ul><p class="service-scope">'+escapeHtml(context.label)+'</p><ul>'+tastingRows+'</ul></div>'+(context.scope?'<p class="service-scope">'+escapeHtml(context.scope)+'</p>':'')+'<ul class="compare-price-taste-sources">'+priceSources+'</ul><p class="comparison-hint">Origin not evaluated by this candidate lookup. Confirm current price and bottle or recipe.</p><button type="button" class="text-button compare-return-overview" data-action="compare-return-price-tasting-candidates" aria-controls="compareResults">Back to candidate matches ↑</button>';
   if(section.innerHTML!==markup)section.innerHTML=markup;
   section.classList.add('compare-row');section.hidden=false;
 }
