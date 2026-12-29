@@ -55837,8 +55837,18 @@
           {
             "dishId": "voodoo-krewe-snapper",
             "name": "Voodoo Krewe Snapper",
-            "reason": "In the historical 2016 reference, baked apple and pineapple offer fruit contrast to Creole sauce; vanilla and caramel suggest an aromatic link to cornbread stuffing. Exact venue vintage is unconfirmed.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "In the historical 2016 reference, baked apple and pineapple impressions could contrast Sauce Creole; vanilla and caramel give a different direction alongside crawfish-cornbread stuffing.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.bandoncrossings.com/images/Beverages/Proverb_Brand_Presentation_2018_Final.pdf#page=9",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "The 2016 Chardonnay producer presentation describes baked apple and pineapple with vanilla and caramel, without separate stage labels or body description.",
+              "dishFacts": "Regular Voodoo Krewe Snapper menu entry lists Sauce Creole, Braised Green Beans and Crawfish-Cornbread Stuffing with the snapper. This is not the separate Redfish Half Shell or Creole Mustard Salmon. The sauce formula, stuffing quantities, fish species beyond menu name, actual heat and preparation are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29; prior exact source reused where applicable. Historical 2016 California Chardonnay producer presentation, not confirmed venue bottle or current vintage. Source gives general impressions, not separate stage/body or measured sweetness. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -56057,8 +56067,18 @@
           {
             "dishId": "voodoo-krewe-snapper",
             "name": "Voodoo Krewe Snapper",
-            "reason": "If the bottle is the 2024 Sonoma Coast reference, Fuji apple, lemon curd and baking spice contrast with Creole sauce alongside cornbread stuffing. Exact bottling and body require confirmation.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Apple, lemon curd, honeydew and baking-spice impressions in the 2024 reference may contrast Creole sauce and complement the cornbread stuffing.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.chalkhill.com/wp-content/uploads/sites/8/2026/06/chardonnay-2024-sonoma-coast-fact-sheet.pdf#page=1",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "The 2024 Sonoma Coast producer fact sheet groups apple, lemon curd, honeydew, toasty oak and baking spice under aromas and flavors, with minerality and nutmeg impressions.",
+              "dishFacts": "Regular Voodoo Krewe Snapper menu entry lists Sauce Creole, Braised Green Beans and Crawfish-Cornbread Stuffing with the snapper. This is not the separate Redfish Half Shell or Creole Mustard Salmon. The sauce formula, stuffing quantities, fish species beyond menu name, actual heat and preparation are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29; prior exact source reused where applicable. 2024 Sonoma Coast Chardonnay producer fact sheet, not Chalk Hill Estate Chardonnay or verified venue bottle. Source combines aromas/flavors; no specific stage or acidity measurement inferred. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -57313,8 +57333,18 @@
           {
             "dishId": "voodoo-krewe-snapper",
             "name": "Voodoo Krewe Snapper",
-            "reason": "The 2020 reference’s honeydew, nectarine and lemon zest offer contrast to Creole sauce, while its silky texture accompanies cornbread stuffing.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Honeydew, nectarine and lemon zest impressions may contrast Sauce Creole; lively acidity and silky fruit could provide a contrast to the rich crawfish-cornbread stuffing.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://farniente.com/shop/wines/2020-far-niente-estate-bottled-chardonnay-napa-valley?id=001-CH0204W",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2020 Napa Valley Chardonnay producer describes honeydew, nectarine and lemon zest, silky fruit character with lively acidity and toasted oak finish.",
+              "dishFacts": "Regular Voodoo Krewe Snapper menu entry lists Sauce Creole, Braised Green Beans and Crawfish-Cornbread Stuffing with the snapper. This is not the separate Redfish Half Shell or Creole Mustard Salmon. The sauce formula, stuffing quantities, fish species beyond menu name, actual heat and preparation are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-25; prior exact source reused where applicable. Exact 2020 Napa Valley Estate Bottled Chardonnay reference, not a verified venue vintage. Perceived acidity is not measured acidity or proven fish pairing. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "carbonara",
@@ -57544,8 +57574,18 @@
           {
             "dishId": "voodoo-krewe-snapper",
             "name": "Voodoo Krewe Snapper",
-            "reason": "The 2022 reference’s peach, pear and lemon-pith notes contrast with Creole sauce, while the supple palate accompanies cornbread stuffing.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "White peach, pear and lemon-pith palate notes may contrast Sauce Creole; supple texture and graham-cracker aroma offer a contrasting direction with cornbread stuffing.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.orinswift.com/product/2022-mannequin/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer’s 2022 Mannequin California Chardonnay notes yellow peach, crème fraiche and graham-cracker aromas; white peach, pear, caramel apple, candied walnut and lemon pith palate; supple texture and round finish with a little toffee.",
+              "dishFacts": "Regular Voodoo Krewe Snapper menu entry lists Sauce Creole, Braised Green Beans and Crawfish-Cornbread Stuffing with the snapper. This is not the separate Redfish Half Shell or Creole Mustard Salmon. The sauce formula, stuffing quantities, fish species beyond menu name, actual heat and preparation are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29; prior exact source reused where applicable. 2022 Mannequin California Chardonnay only, not a verified venue bottle. Walnut and dessert-like sensory descriptors do not establish ingredients, sugar or dietary suitability. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -62150,8 +62190,18 @@
           {
             "dishId": "voodoo-krewe-snapper",
             "name": "Voodoo Krewe Snapper",
-            "reason": "Lime could contrast with the cornbread stuffing while chile echoes Creole seasoning; choose it only if you enjoy combined heat.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The listed lime and agave suggest a citrus-sweet contrast to the stuffing; a named jalapeño/Ancho Reyes build could reinforce a spiced Creole sauce if both are hot. Consider combined warmth rather than cooling.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/snake-oil-saloon.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current menu names Corazon Silver, Ancho Reyes, lime, jalapeno elixir, agave and Tajin; original sheet separately gives Corazon Blanco, Ancho Reyes Verde, jalapeño syrup, lime and agave with pellet ice, mint, Fresno and Tajin garnish.",
+              "dishFacts": "Regular Voodoo Krewe Snapper menu entry lists Sauce Creole, Braised Green Beans and Crawfish-Cornbread Stuffing with the snapper. This is not the separate Redfish Half Shell or Creole Mustard Salmon. The sauce formula, stuffing quantities, fish species beyond menu name, actual heat and preparation are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29; prior exact source reused where applicable. Menu Silver and original Blanco, elixir and syrup wording remain separate. Ingredient-based expectations only, no reconstruction, actual chile content or strength. Sauce Creole heat is not confirmed and actual combination varies. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -66046,8 +66096,18 @@
           {
             "dishId": "voodoo-krewe-snapper",
             "name": "Voodoo Krewe Snapper",
-            "reason": "Documented grain and spice notes offer an editorial link to crawfish-cornbread stuffing, with fruit character contrasting with Creole sauce.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Grain and spice on the palate could complement crawfish-cornbread stuffing; fruit impressions and a smooth dry finish add contrast to Sauce Creole.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.unibroue.com/en-ca/beers/classics/la-fin-du-monde",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer reference distinguishes flowers, fresh bread, honey and coriander aroma from grain, fruit, spice and mild hop bitterness on the palate, with smooth dry finish.",
+              "dishFacts": "Regular Voodoo Krewe Snapper menu entry lists Sauce Creole, Braised Green Beans and Crawfish-Cornbread Stuffing with the snapper. This is not the separate Redfish Half Shell or Creole Mustard Salmon. The sauce formula, stuffing quantities, fish species beyond menu name, actual heat and preparation are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23; prior exact source reused where applicable. Exact La Fin du Monde producer tripel profile, not verified venue keg or strength. No distinct body rating; honey-like aroma is not added ingredient or measured sweetness. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "crab",
@@ -67131,8 +67191,18 @@
           {
             "dishId": "voodoo-krewe-snapper",
             "name": "Voodoo Krewe Snapper",
-            "reason": "Documented orange and spice notes offer an editorial contrast to Creole sauce alongside crawfish-cornbread stuffing.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Orange and spice palate impressions can contrast Sauce Creole; banana/clove aroma gives a fruit-spice direction alongside the cornbread stuffing. Consider the stronger style.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://victorybeer.com/beers/golden-monkey/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Prior Victory Golden Monkey producer description identifies banana and clove aroma, orange/spice and light earthy hops in the palate and dry finish. Producer and listed venue strength references differ.",
+              "dishFacts": "Regular Voodoo Krewe Snapper menu entry lists Sauce Creole, Braised Green Beans and Crawfish-Cornbread Stuffing with the snapper. This is not the separate Redfish Half Shell or Creole Mustard Salmon. The sauce formula, stuffing quantities, fish species beyond menu name, actual heat and preparation are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23; prior exact source reused where applicable. Exact Golden Monkey Tripel reference; producer and menu strength conflict, not independently verified venue ABV or stock. No measured body or spice intensity and no fruit ingredient claim. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "waffles",
@@ -67341,8 +67411,18 @@
           {
             "dishId": "voodoo-krewe-snapper",
             "name": "Voodoo Krewe Snapper",
-            "reason": "The producer’s slightly sweet, smooth lager is a suggested accompaniment to crawfish-cornbread stuffing; fruit and citrus notes are not documented.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The producer’s smooth, slightly sweet character may complement crawfish-cornbread stuffing, while the strong finish could contrast Sauce Creole. Consider warmth of the stronger reference style.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://abita.com/brew/andygator/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Prior Abita Andygator producer reference describes a smooth, slightly sweet character and strong finish; older separate brewery tasting notes describe malty sweetness and a dry slightly fruity close.",
+              "dishFacts": "Regular Voodoo Krewe Snapper menu entry lists Sauce Creole, Braised Green Beans and Crawfish-Cornbread Stuffing with the snapper. This is not the separate Redfish Half Shell or Creole Mustard Salmon. The sauce formula, stuffing quantities, fish species beyond menu name, actual heat and preparation are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29; prior exact source reused where applicable. Named Andygator Helles Doppelbock; prior brewery reference is not a confirmed venue keg, ABV or serving size. No specific fruit or citrus palate assumed from the current producer description. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -73795,8 +73875,18 @@
           {
             "dishId": "voodoo-krewe-snapper",
             "name": "Voodoo Krewe Snapper",
-            "reason": "Citrus provides a bright contrast to the Creole sauce and cornbread stuffing; cinnamon adds aromatic warmth.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Listed grapefruit and lime could offer citrus contrast to Sauce Creole and stuffing; amaretto, orgeat and smoked-cinnamon garnish suggest a nutty-spiced direction, not a cooling claim.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/blanche-devereaux-vol-3.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Retrieved menu identifies Patrick’s Edition Vol. 3, Corazón Reposado, Luxardo Amaretto, grapefruit, lime, orgeat and cinnamon, with a nut allergy notice. Original Vol. 3 sheet separately lists grapefruit/lime juice, orgeat, named bitters blend and smoked cinnamon glass.",
+              "dishFacts": "Regular Voodoo Krewe Snapper menu entry lists Sauce Creole, Braised Green Beans and Crawfish-Cornbread Stuffing with the snapper. This is not the separate Redfish Half Shell or Creole Mustard Salmon. The sauce formula, stuffing quantities, fish species beyond menu name, actual heat and preparation are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29; prior exact source reused where applicable. Patrick’s Edition Vol. 3, not Vol. 2; menu nut allergy notice retained, no allergen clearance or exact orgeat recipe. Historical training separately lists bitters and smoked-cinnamon glass; no reconstruction of batch amounts or actual balance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roasted-peach-salad",
