@@ -478,9 +478,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "The corn base and honey butter give a mellow contrast to this spirit’s sharper spice. Neither requires extra chile heat.",
+            "reason": "The Classic reference’s caramel, vanilla and apricot palate may echo honey butter while rye spice contrasts cornbread.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.bellemeadebourbon.com/classic-bourbon",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Classic maple syrup/caramel/floral/citrus aroma, caramel/vanilla/rye spice/apricot palate, sustained cherry/plum/cinnamon finish; body not established.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Current Classic Bourbon, not different single-barrel expression. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -870,9 +879,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "The corn base and honey butter give a mellow contrast to this spirit’s sharper spice. Neither requires extra chile heat.",
+            "reason": "Honey and vanilla palate impressions may echo cornbread and honey butter, with tobacco, rye spice and charred oak providing a contrasting direction.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.blantonsbourbon.com/pages/our-bourbon",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Gold rye/tobacco/caramel/honey/dark fruit/citrus aroma, rye/tobacco/honey/charred oak/vanilla palate, round bold reference and extended oak/vanilla finish.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Named Gold Edition; single-barrel variation remains. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -1625,9 +1643,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "The corn base and honey butter give a mellow contrast to this spirit’s sharper spice. Neither requires extra chile heat.",
+            "reason": "Caramel corn and butterscotch palate impressions may echo the cornbread and honey butter, with licorice, gentle pepper and tobacco supplying contrast.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.buffalotracedistillery.com/our-brands/e-h-taylor-jr/e-h-taylor-jr-small-batch/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Small Batch caramel corn/butterscotch/licorice palate, soft aftertaste texture, gentle pepper/tobacco finish; no separate aroma.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Exact Small Batch, not Single Barrel or Barrel Proof. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -2244,9 +2271,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "Cornbread, honey butter echo warm grain and barrel-sweet aromas.",
+            "reason": "Vanilla bean aroma and gently sweet toast finish may echo honey butter and cornbread; wood, nutmeg and light smoke on the palate supply contrast.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://elijahcraig.com/small-batch",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer 94-proof Small Batch vanilla bean/sweet fruit/mint aroma, wood/nutmeg/light smoke/spice palate, smooth warming profile and long gently sweet toast finish.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Exact core Small Batch producer reference, not Barrel Proof or Toasted Barrel. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -2439,9 +2475,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "The corn base and honey butter give a mellow contrast to this spirit’s sharper spice. Neither requires extra chile heat.",
+            "reason": "Vanilla, caramel and butterscotch on the reference palate could echo honey butter beside cornbread; pepper and cinnamon contrast the grain. Consider batch intensity.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://elijahcraig.com/barrel-proof",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer general Barrel Proof reference caramel/toasted oak/apple/orange aroma; vanilla/caramel/butterscotch/black pepper/cinnamon palate; slowly fading finish. Body not separately established.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. General reference only, individual proof/age vary by batch; confirm label. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -2636,9 +2681,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "Cornbread, honey butter echo warm grain and barrel-sweet aromas.",
+            "reason": "Toasted oak and caramel aroma may echo honey butter and cornbread, while pepper, milk chocolate and faint smoke palate offer a savory contrast.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://elijahcraig.com/toasted-barrel",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer second-toasted-barrel expression toasted oak/caramel aroma, pepper/milk chocolate/spice/faint smoke palate, rich impression and warming chocolate/baking spice finish.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Not standard Small Batch or Barrel Proof. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -2829,9 +2883,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "The corn base and honey butter give a mellow contrast to this spirit’s sharper spice. Neither requires extra chile heat.",
+            "reason": "Caramel, vanilla and barley aroma may complement cornbread and honey butter; citrus and black pepper on the palate and dry finish offer contrast.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.evanwilliams.com/family-of-bourbons?bottle=bottledinbond",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer white-label Bottled-in-Bond caramel/vanilla/oak/barley aroma, citrus/vanilla/black pepper palate and warm lasting dry finish, body not separately stated.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. 100-proof named producer expression, not Black or 1783. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -3817,9 +3880,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "The corn base and honey butter give a mellow contrast to this spirit’s sharper spice. Neither requires extra chile heat.",
+            "reason": "Honey and caramel palate impressions may echo honey butter, with mild rye spice, oak and char providing a contrasting direction to cornbread.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://heavenhilldistillery.com/hh-bottled-in-bond.php",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer seven-year Bottled-in-Bond vanilla/honey/caramel aroma, caramel/honey/mild rye spice/oak/barrel char palate, smooth warming richness and long finish.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Exact seven-year expression, not Heritage Collection corn whiskey. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -4229,9 +4301,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "If the bottle matches this reference: The reference vanilla impressions can echo the cornbread’s honey butter, while the bread supplies a savory grain contrast.",
+            "reason": "If the sample matches, vanilla, pineapple and banana on palate could echo honey butter, with pepper and saline impressions offering contrast to cornbread.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.thedramble.com/tastings/king-car/kavalan-solist-ex-bourbon-cask/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Specific reviewed ex-bourbon cask vanilla/peach/coconut/cinnamon/lemon aroma, pineapple/banana/vanilla/pepper/saline palate, full coating texture and drying-spice finish.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Specific reviewer cask only, not all Solist bourbon cask releases or fixed proof. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -4634,9 +4715,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "If the bottle matches this reference: The cornbread and honey butter offer a mellow contrast to the reference oak, delicate spice impressions.",
+            "reason": "The corn-whiskey reference’s spiced sweetness and chewy finish may echo cornbread and honey butter, while oak and delicate spice aroma supply contrast.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://heavenhilldistillery.com/mellow-corn.php",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Mellow Corn oak/delicate spice aroma, spiced sweetness palate, full body and sweet-toned chewy close compared to rum.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Named corn whiskey, not bourbon. Rum comparison is sensory, not added rum. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -4823,9 +4913,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "The corn base and honey butter give a mellow contrast to this spirit’s sharper spice. Neither requires extra chile heat.",
+            "reason": "Honey and herbs on the producer reference palate may echo honey butter with cornbread, while the baking-spice and dark-chocolate finish offers contrast.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.buffalotracedistillery.com/our-brands/old-charter-oak/old-charter-chinkapin-oak/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Chinkapin Oak cherry/spearmint/floral aroma, herbs/honey palate, baking-spice then dark-chocolate finish; no body specified.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Exact Chinkapin Oak 93-proof producer reference, not other oak series or venue proof. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -5423,9 +5522,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "The corn base and honey butter give a mellow contrast to this spirit’s sharper spice. Neither requires extra chile heat.",
+            "reason": "The producer’s brown sugar and chocolate palate impressions could echo honey butter; rye spice and clove/smoke finish offer contrast with cornbread.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.buffalotracedistillery.com/our-brands/george-t-stagg/stagg-bourbon/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Stagg chocolate/brown sugar/rye spice palate and long cherry/clove/smoky finish; aroma and body not separately stated.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Stagg formerly Stagg Jr, not George T. Stagg; batch and proof vary. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -5822,9 +5930,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "Cinnamon and vanilla impressions may echo the honey butter and toasted cornbread aromas; balance is untested. Editorial suggestion.",
+            "reason": "The reviewed creamy vanilla, honey and cinnamon palate could echo honey butter beside cornbread; rye spice and dry oak/leather finish offer contrast.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.breakingbourbon.com/review/widow-jane-aged-10-years",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Independent review of bottle 906 Batch 11 gives oak/leather/chestnut/brown sugar/cinnamon aroma, vanilla/sweet cream/rye spice/oak/white pepper/honey/cinnamon palate, creamy body and lingering oak/spice/leather/tobacco/vanilla.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Exact reviewed bottle 906 from Batch 11; no other batch or grain note inferred. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -6020,9 +6137,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "The corn base and honey butter give a mellow contrast to this spirit’s sharper spice. Neither requires extra chile heat.",
+            "reason": "Maple sugar and caramel on the reviewed palate could echo honey butter and cornbread, while rye spice, clementine and leather provide contrast.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.breakingbourbon.com/review/wild-turkey-rare-breed-bourbon-116-8-proof",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Reviewed 116.8-proof Rare Breed bourbon caramel/toffee/orange zest/oak aroma, rye spice/maple sugar/caramel/leather/clementine/light tobacco palate, sustained sweet-spice/leather/tobacco/citrus finish.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Exact reviewed 116.8-proof bourbon batch, not Rare Breed Rye or verified venue proof. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -6630,9 +6756,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "The corn base and honey butter give a mellow contrast to this spirit’s sharper spice. Neither requires extra chile heat.",
+            "reason": "Dry cocoa and brown sugar palate could echo honey butter with cornbread, while candied-orange aroma and white pepper finish give contrast.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://breckenridgedistillery.com/spirits/breckenridge-bourbon/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current producer butterscotch/candied orange/apple aroma, dry cocoa/brown sugar palate and lingering vanilla/white pepper; no separate body.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Current producer description, not previous 2014 sample or venue proof. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -7266,9 +7401,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "Honey butter and maple pastry impressions may echo the cornbread and honey butter; not an assertion of sugar content. Editorial suggestion.",
+            "reason": "The 2025 release’s honey butter aroma and maple pastry palate could echo the menu’s honey butter and cornbread; black tea, ginger and orange contrast the grain.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://highwest.com/pages/limited-releases",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2025 producer limited release gives apple/caramelized peach/honey butter/bergamot/toasted almond/sandalwood aroma; maple pastry/salted custard/candied orange/chicory/black tea/ginger/oak palate; textured body, long nectarine/rye-spice finish.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. 2025 limited-release producer sample, not verified venue release; honey butter is aroma only, not ingredient. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -8565,9 +8709,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "Caramel and vanilla aromas can echo cornbread and honey butter without implying actual sugar content. Editorial suggestion.",
+            "reason": "Caramel and vanilla palate impressions could echo honey butter with cornbread; wood and drying tannin finish offer contrast.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://static.jackdaniels.com/JD_FlavorWheel_Booklet.pdf#page=2",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Official booklet and 2015 fact sheet support vanilla/caramel/almond/ripe-fruit aroma, caramel/vanilla/wood palate and dry rounded woody-tannin finish; no separately established body.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Old No.7 Tennessee whiskey, not Single Barrel; general wheel banana not asserted as stage-specific. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -8774,9 +8927,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "Caramel and vanilla impressions may echo honey butter, with cornbread as contrast. Editorial suggestion.",
+            "reason": "Caramel and vanilla palate can echo honey butter and cornbread, with oak, fruit and floral impressions supplying contrast; confirm barrel.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://static.jackdaniels.com/JD_FlavorWheel_Booklet.pdf#page=4",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer booklet and fact sheet document oak/caramel/vanilla/fruit aroma and related palate with floral accent, full body and long variable finish.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Named Select reference; single-barrel variation, no barrel-specific coffee note generalized. Sensory descriptors do not establish ingredients, allergens or measured sugar. Actual preparation, spirit intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -10394,9 +10556,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "The honey note connects with bourbon maple syrup and the browned cheddar–cornbread waffle.",
+            "reason": "Honey, butterscotch and gentle oak on the reference palate may echo bourbon maple syrup and contrast savory cheddar cornbread; delicate texture gives another direction.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.buffalotracedistillery.com/our-brands/w-l-weller/w-l-weller-special-reserve/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "90-proof Special Reserve producer reference: sweet caramel aroma, honey/butterscotch/gentle oak palate, soft honeysuckle finish, delicate smooth body.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Named 90-proof Special Reserve, not Antique 107 or verified venue bottle; honey and butterscotch impressions are not measured sugar. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -10584,9 +10755,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "Vanilla and cinnamon may complement bourbon maple syrup and browned cornbread waffle; editorial suggestion.",
+            "reason": "The Antique 107 reference’s sweet fruit, vanilla and sharp spice may contrast chicken and cheddar while cinnamon finish offers a spice direction with bourbon maple syrup.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.buffalotracedistillery.com/our-brands/w-l-weller/w-l-weller-antique-107/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Antique 107: floral sweetness and vanilla aroma, sweet fruit/vanilla/sharp spice palate, full body and cinnamon finish.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact Antique 107 producer reference, not Special Reserve or a verified venue bottle. No universal oily texture, caramel palate or measured sugar claims. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -10779,9 +10959,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "Caramel and pecan impressions may complement bourbon maple syrup and browned cheddar-cornbread waffle. Editorial suggestion.",
+            "reason": "The 10-year reference’s wheat, cherry and oak palate could echo cornbread grain and contrast cheddar; vanilla and caramel aroma offer a direction alongside bourbon maple syrup.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.buffalotracedistillery.com/our-brands/van-winkle/old-rip-van-winkle-10-year/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer describes vanilla, caramel, pecan and seasoned oak aroma; wheat/cherry/oak palate, long smoky wheat, fruit and oak grip finish. Medium-full chewy texture specifically from BTI sample quoted by producer.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact ten-year producer reference and BTI quoted sample texture, not verified venue release or another Van Winkle age. No pecan ingredient or allergen inference. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -11380,9 +11569,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "The caramel note connects with bourbon maple syrup and the browned cheddar–cornbread waffle.",
+            "reason": "Leather, oak and fruit on the 15-year producer palate may contrast cheddar and chicken; caramel-corn and vanilla aroma offer a link to bourbon maple syrup and cornbread.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.buffalotracedistillery.com/our-brands/van-winkle/pappy-van-winkle-15-year/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer standard 15-year reference records caramel corn/vanilla aroma, leather/oak/fruit palate and smooth spice/oak-tannin close; separate body not established.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Named general 15-year producer reference, not 20/23-year or specific venue release. Caramel corn is aroma only, not ingredient or palate claim. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -12419,9 +12617,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "If the bottle matches this reference: The reference honey, vanilla impressions offer an aromatic link to the menu’s bourbon maple syrup; chicken and the cheddar–cornbread waffle add savory contrast.",
+            "reason": "The 12-year reference’s honey, vanilla and butterscotch palate may echo bourbon maple syrup, while creamy texture and hazelnut-like impression offer another direction beside cheddar waffle.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.chivas.com/en/collection/chivas-12/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer 12-year notes herbs, heather, honey and orchard fruits aroma; honey, vanilla, hazelnut and butterscotch palate; round creamy texture and rich lingering close.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact Chivas Regal 12-Year producer reference, not another age or venue bottle. Nut and cream descriptors not dietary or ingredient evidence. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -12812,9 +13019,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "If the bottle matches this reference: The reference vanilla impressions offer an aromatic link to the menu’s bourbon maple syrup; chicken and the cheddar–cornbread waffle add savory contrast.",
+            "reason": "Vanilla and oak on the Deluxe reference palate could echo bourbon maple syrup and contrast savory cheddar; creamy texture offers a different direction with the waffle.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.crownroyal.com/canadian-whisky/crown-royal-deluxe",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Deluxe gives vanilla and fruit aroma, creamy oak and vanilla palate, long close with clove and nutmeg in introductory description.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Named Crown Royal Deluxe producer reference, not flavored variants or venue bottle. No quantified sweetness, ingredients or universal finish intensity. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -13001,9 +13217,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "If the bottle matches this reference: The reference vanilla, toffee impressions offer an aromatic link to the menu’s bourbon maple syrup; chicken and the cheddar–cornbread waffle add savory contrast.",
+            "reason": "Peach, pear, vanilla and toffee on the 12-year reference palate may provide fruit contrast to chicken and echo bourbon maple syrup; gentle finish offers another direction.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.theglenlivet.com/en-us/whisky/12-year-old/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer 12-year aroma banana, pineapple and meadow flowers; peach, pear, vanilla and toffee palate; gentle extended close, no separate body.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact Glenlivet 12-Year, not Cognac Cask 14-Year or 18-Year, and not verified venue bottle. No ingredients or finish flavor beyond source. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -15031,9 +15256,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "If the bottle matches this reference: The reference vanilla cake, honey impressions offer an aromatic link to the menu’s bourbon maple syrup; chicken and the cheddar–cornbread waffle add savory contrast.",
+            "reason": "The reviewed sample’s caramel, vanilla-fudge and orchard-fruit palate may echo bourbon maple syrup and contrast cheddar; creamy texture and a short spice finish offer another direction.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://dram1.com/monkey-shoulder-review/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Dram1 independent reference identifies vanilla-cake, honey, toffee and grain aroma; vanilla fudge, caramel, milk chocolate and orchard fruit creamy palate; short vanilla, oak and cinnamon finish.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Reviewed Monkey Shoulder sample, not verified venue blend or another expression. Bakery and milk-chocolate wording is sensory, not ingredients. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -15432,9 +15666,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "If the bottle matches this reference: The reference honey, vanilla impressions offer an aromatic link to the menu’s bourbon maple syrup; chicken and the cheddar–cornbread waffle add savory contrast.",
+            "reason": "The Original reference’s vanilla and toasted wood palate plus toffee-like finish may echo bourbon maple syrup while contrasting savory cheddar and chicken.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.properwhiskey.com/products/proper-no-twelve-whiskey-original",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Original expression baked apple, berry and honey aroma, vanilla and toasted wood palate, warming creamy-toffee finish; no separate body.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Original Proper No. Twelve reference, not flavored Irish Apple or verified venue bottle. Distinguish apple aroma from product ingredient. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -16466,9 +16709,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "If the bottle matches this reference: The reference honey impressions offer an aromatic link to the menu’s bourbon maple syrup; chicken and the cheddar–cornbread waffle add savory contrast.",
+            "reason": "The 12-year Yellow Spot reference’s honey, red apple and pot-still spice palate may echo bourbon maple syrup and contrast the cheddar-cornbread waffle. Coffee and oak offer a darker direction.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://midletondistillerycollection.com/spot-whiskeys/yellow-spot-product/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Distillery collection profile describes hay, pepper, nutmeg, clove, green tea, honey and peach aroma; honey, pot-still spice, coffee, milk chocolate, red apple and toasted oak palate; sweet impression followed by red grape and dry barley.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact Yellow Spot 12-Year producer collection reference, not another Spot or venue bottle. No measured sweetness, separate body or actual milk/coffee ingredient. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -16660,9 +16912,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "If the bottle matches this reference: The reference toffee, vanilla impressions offer an aromatic link to the menu’s bourbon maple syrup; chicken and the cheddar–cornbread waffle add savory contrast.",
+            "reason": "Vanilla and pine-nut-like impressions on the named blended reference palate could echo bourbon maple syrup and contrast the savory cheddar waffle; malty finish provides grain direction.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://shingroupcorp.com/products/white-oak-akashi-blended-whisky/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Named distributor White Oak Akashi Blended reference: malt, citrus, black cherry, toffee and oak aroma, vanilla/pine-nut palate, extended malty close; body not specified.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact White Oak Akashi Blended distributor reference, not a single malt or other Akashi variant or verified venue bottle. Pine-nut descriptor is not ingredient or allergen evidence. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -17237,9 +17498,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "The reference caramel and honeycomb impressions may echo the bourbon maple syrup; the chicken and cheddar-cornbread waffle add savory contrast. Editorial suggestion.",
+            "reason": "Honeycomb and dried apricot on the official 21-year palate could echo bourbon maple syrup and contrast savory chicken; sandalwood and Mizunara oak add another aromatic direction.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://house.suntory.com/hibiki-whisky/hibiki-21-years-old",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Official 21-year reference describes cooked fruit, blackberry, banana and caramel aroma; sandalwood, honeycomb, apricot and Mizunara oak palate; long incense-like close.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Official Hibiki 21-Year, not other Hibiki blends or verified venue bottle. No smoke flavor, measured texture or actual honey ingredient implied. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -21565,9 +21835,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "If the bottle matches this reference: The reference spearmint, dill impressions offer a herbal contrast to the bourbon maple syrup and savory chicken-and-waffle combination.",
+            "reason": "Spearmint and nutmeg on the reviewed Redemption Rye palate could contrast bourbon maple syrup and cheddar cornbread; the mint-and-cinnamon finish offers a spice direction.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.bourbonguy.com/blog/2022/11/3/redemption-rye",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2022 Bourbon Guy two-year sample: spearmint, dill and bubblegum aroma, bubblegum/spearmint/nutmeg/almond palate, moderate-short mint/cinnamon/caramel finish.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. 2022 2-year sample provided at no cost, not verified venue release. No nut or mint ingredient inference or fixed body. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -22715,9 +22994,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "If the bottle matches this reference: The reference caramel, honey impressions offer an aromatic link to the menu’s bourbon maple syrup; chicken and the cheddar–cornbread waffle add savory contrast.",
+            "reason": "The current Maryland reference’s golden apple, caramel, honey and baking spice palate could echo bourbon maple syrup and contrast cheddar cornbread. Confirm which sourced or Maryland bottling is served.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://sagamorewhiskey.com/spirits/sagamore-small-batch-rye-whiskey/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current Small Batch producer notes vanilla/warm spice aroma, baking spice/golden apple/caramel/honey/brown sugar palate, mild oak and fading orchard fruit after honey/spice finish. 2024 release identifies Maryland-made reference.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. 2024 100% Maryland-distilled Small Batch reference, not older sourced releases or a verified venue bottle. No measured sugar or product mashbill inference. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -23310,9 +23598,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "If the bottle matches this reference: The reference aged wood, aged oak impressions offer a spice/wood contrast to the bourbon maple syrup and savory chicken-and-waffle combination.",
+            "reason": "Aged oak, cherry and anise on the 2020 reviewed release palate may offer a savory spice contrast to bourbon maple syrup and chicken; baking-chocolate and tobacco finish give a darker direction.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://thebourbonculture.com/whiskey-reviews/sazerac-18-year-old-rye-whiskey-review/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2020 independent annual reference describes candy corn, cherry, lemon, mint and aged wood aroma; oak/tobacco/cherry/anise/cinnamon palate, dry tobacco, bark, baking-chocolate and leather finish.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact 2020 Sazerac 18-Year reviewed release, not other annual releases, younger rye or verified venue bottle. No flavor ingredient or sugar measurement. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -25048,9 +25345,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "If the bottle matches this reference: The reference caramel, smoked maple impressions offer an aromatic link to the menu’s bourbon maple syrup; chicken and the cheddar–cornbread waffle add savory contrast.",
+            "reason": "Fourth-edition reference’s smoked-maple aroma could echo the menu’s bourbon maple syrup; grassy rye, warming spice and restrained honey palate add contrast to cheddar cornbread. Confirm edition.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://tastingroom.whistlepigwhiskey.com/products/double-malt-rye-aged-18-years-4th-edition-750ml",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Fourth Edition PX Sherry-finished Double Malt producer describes toasted almond, caramel and smoked maple nose; warming spice, grassy rye and restrained honey palate, persistent dried-fruit finish.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact fourth-edition PX Sherry finished 18-Year Double Malt reference, not other editions or actual venue bottle. Smoked maple is aroma, not ingredient or proof of smoke. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -25243,9 +25549,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "If the bottle matches this reference: The reference vanilla, toffee impressions offer an aromatic link to the menu’s bourbon maple syrup; chicken and the cheddar–cornbread waffle add savory contrast.",
+            "reason": "Oak, toffee, baking spice and crème-brûlée impressions on the core FarmStock palate could echo bourbon maple syrup and contrast savory chicken and cheddar; warming rye finish supplies spice direction.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://tastingroom.whistlepigwhiskey.com/products/farmstock-rye-750ml",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Core FarmStock producer lists vanilla, maraschino cherry, roasted chestnut and cigar box aroma; oak/toffee/baking spice/crème brûlée/rose palate; extended warming rye-spice finish.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Named core FarmStock blend reference, not an assumed numbered crop release or verified venue bottle. Chestnut and custard taste descriptors are sensory, not ingredients. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -25834,9 +26149,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "The caramel note connects with bourbon maple syrup and the browned cheddar–cornbread waffle.",
+            "reason": "The reviewed rye spice, cinnamon and caramel palate may echo bourbon maple syrup while herbs offer contrast to savory cheddar-cornbread waffle.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://thebourbonculture.com/whiskey-reviews/1792-small-batch-bourbon-review/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Bourbon Culture’s Small Batch tasting reports cherry, orange, cinnamon-bread, caramel and vanilla aroma; rye spice, herbs, cinnamon, anise and fruit on the palate; lighter oak, caramel, pepper and cinnamon late.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Named Small Batch review, not Full Proof, Single Barrel, Bottled-in-Bond or a verified venue bottle. The reviewer discusses possible mash bill and age but does not establish exact mash bill or age; neither is inferred. Suggested contrast depends on actual preparation, proof, dilution and personal preference. Confirm the served bottle and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -26045,9 +26369,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "Brown sugar and vanilla impressions may echo bourbon maple syrup and contrast with the browned cheddar-cornbread waffle. Editorial suggestion.",
+            "reason": "If the bottle matches the 2019 Chardonnay-finished reference, vanilla, brown sugar and red fruit palate could echo bourbon maple syrup and contrast cheddar. Confirm expression.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://thewhiskeycowboy.wordpress.com/2019/08/23/amador-double-barrel-bourbon-whiskey-review/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2019 independent Chardonnay-finished sample describes grain, grass and oak aroma; vanilla, brown sugar and ripe red fruit palate, light texture and moderate oak/spice finish.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact 2019 Chardonnay-finished sample, not another Amador SKU or verified venue bottle; no other finish or proof transferred. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -26466,9 +26799,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "The caramel note connects with bourbon maple syrup and the browned cheddar–cornbread waffle.",
+            "reason": "Brown sugar, oak, dried fruit and black pepper on the reference palate could echo bourbon maple syrup and supply spice contrast to cheddar and chicken.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.basilhaydenbourbon.com/whiskies/basil-hayden-kentucky-straight-bourbon",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Basil Hayden core describes charred oak, vanilla, caramel and dried fruit aroma; charred oak/brown sugar/black pepper/dried fruit palate, lingering oak/fruit finish; no separate body.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact core Kentucky Straight Bourbon, not Dark Rye or other expression; caramel is aroma, not palate. No measured sugar or venue confirmation. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -27489,9 +27831,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "The maple note connects with bourbon maple syrup and the browned cheddar–cornbread waffle.",
+            "reason": "The OBSV reference’s maple-syrup aroma may echo the menu’s bourbon maple syrup; cherry and plum on palate contrast savory chicken and cheddar. Confirm recipe.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.fourrosesbourbon.com/bourbon/single-barrel",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current named OBSV Single Barrel producer reference describes dried spice, pear, cocoa, vanilla and maple aroma; ripe plum and cherry palate, gentle sustained finish.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Core OBSV Single Barrel reference, not other Four Roses single-barrel recipes or verified venue proof. Maple syrup is aroma not ingredient. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -28082,9 +28433,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "The honey note connects with bourbon maple syrup and the browned cheddar–cornbread waffle.",
+            "reason": "The honey-infused reference’s peach, apricot and wildflower honey direction could contrast cheddar while echoing bourbon maple syrup. Check actual sweetness and expression.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.garrisonbros.com/our-babies/honeydew/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer explicitly describes honey infusion; caramel, oak, toasted sugar and molasses aroma; elderberry syrup, peach, apricot, wildflower honey and white chocolate palate, light smooth body, oak/honey finish.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact honey infusion expression, not ordinary straight bourbon or venue bottle. Honey infusion is producer-stated but no actual measured sugar or cross-contact claim. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -28281,9 +28641,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "The honey aroma connects with bourbon maple syrup and the browned cheddar–cornbread waffle.",
+            "reason": "Citrus candy, pound cake and smoky baking spice on the reference palate may contrast savory cheddar and echo bourbon maple syrup; confirm individual batch and intensity.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.garrisonbros.com/our-babies/small-batch/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Small Batch reference: apple, honey, verbena, grass, leather and cinnamon aroma; citrus candy, pound cake, sugar cookie, smoky baking spice and honeysuckle palate; rich full body and long tobacco/caramel-apple/walnut/cinnamon close.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Named producer Small Batch with batch variation, not HoneyDew infusion or verified venue batch. Dessert descriptors and nuts are sensory, not ingredients. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -28485,9 +28854,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "If the bottle matches this reference: The reference oak spice, aged oak impressions offer a spice/wood contrast to the bourbon maple syrup and savory chicken-and-waffle combination.",
+            "reason": "The 2023 20-year corn-whiskey reference’s aged oak and walnut-like palate could contrast bourbon maple syrup, while corn aroma may echo the cornbread waffle. Confirm exact bottle.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://blog.heavenhilldistillery.com/detail.php?post_name=heaven-hill-heritage-collections-latest-release",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2023 second Heritage Collection 20-year corn whiskey producer release gives toasted corn and oak spice aroma, aged oak and walnut palate and wood-spice/corn-sweet finish.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact 2023 second edition 20-year corn whiskey, not bourbon despite legacy ID or other Heritage Collection releases. No proof of walnut ingredient or venue bottle. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -29482,9 +29860,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "The caramel note connects with bourbon maple syrup and the browned cheddar–cornbread waffle.",
+            "reason": "The current Jim Beam Black reference’s caramel and baking spice palate may echo bourbon maple syrup and contrast savory cheddar; full texture gives a richer direction.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.jimbeam.com/en-us/bourbons/jim-beam-black",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current producer Black describes oak, brown sugar and vanilla aroma, caramel/baking spice palate and full-bodied character; no separate finish.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Current Black producer reference, not older Black releases or verified venue bottle. No measured sugar or finish inferred. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -29881,9 +30268,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "The honey note connects with bourbon maple syrup and the browned cheddar–cornbread waffle.",
+            "reason": "The reviewed neat 9-year sample’s molasses, caramel, cherry and spice palate could echo bourbon maple syrup and contrast cheddar-cornbread waffle. Consider spirit intensity.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://dram1.com/knob-creek-9/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Independent neat Knob Creek 9 sample: molasses, oak, caramel, vanilla fudge, clove/nutmeg aroma; molasses, cherry, peanut, caramel and spice palate; full body, moderate molasses/oak/cherry/honey-like finish and walnut bitterness.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact reviewed neat sample, not water-only descriptors or verified venue bottle. Peanut and walnut tasting notes are not ingredient or allergen evidence. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -30077,9 +30473,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "The honey note connects with bourbon maple syrup and the browned cheddar–cornbread waffle.",
+            "reason": "Honey and buttery caramel on the producer reference palate may echo bourbon maple syrup; bread aroma could align with cornbread while cheddar provides savory contrast.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://larcenybourbon.com/small-batch",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Larceny Small Batch describes bread, toffee and butterscotch aroma, honey and buttery caramel palate, rich mouthfeel and sustained sweet-savory finish.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Named Small Batch reference, not Barrel Proof or verified venue bottle. Sensory buttery/honey descriptions are not ingredient or sugar measurement. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -30270,9 +30675,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "The reference vanilla and fruit impressions offer an aromatic link to the bourbon maple syrup and a contrast to the browned cheddar–cornbread waffle; balance remains a preference.",
+            "reason": "The original reference’s vanilla, oak and fruit palate could echo bourbon maple syrup and contrast cheddar and chicken; velvety texture offers another direction.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.makersmark.com/en-us/bourbons/makers-mark",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Maker’s Mark producer for original Kentucky Straight Bourbon separates sweet oak, vanilla, fruit and wheat in the nose, oak/vanilla/fruit taste, and a creamy clean softly spiced finish.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Original Maker’s Mark, not Maker’s Mark 46, Cask Strength or Wood Finishing Series. Sensory sweetness is not a sugar-content claim; the bourbon maple syrup is not established as containing this brand or proof. The suggested contrast depends on the actual served drink and preparation; confirm both."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -30916,9 +31330,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "Dried-fig and baking-spice impressions in the reviewed reference offer a fruit-and-spice contrast to the bourbon maple syrup and browned cheddar–cornbread waffle.",
+            "reason": "The 2023 reviewed sample’s dried fig, baking spice and sandalwood palate may provide a fruit/spice contrast to bourbon maple syrup and cheddar-cornbread waffle.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.breakingbourbon.com/review/milam-greene-triple-cask-bourbon",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2023 Breaking Bourbon review: cinnamon, cedar, hazelnut, tea, graham cracker and dried fruit nose; fig, baking spice, tobacco and sandalwood palate; moderate chocolate/hazelnut/spicy-oak close with lingering cinnamon.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Producer-supplied reviewed sample; documented blend of straight bourbons, not a single cask or a verified venue bottle. No separate body or ingredient claims. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -31123,9 +31546,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "The reviewed vanilla and chocolate impressions connect aromatically with browned waffle; bourbon maple syrup offers a sweet contrast to the notably dry oak finish.",
+            "reason": "The Fall 2022 19-year review’s creamy chocolate, bread and vanilla palate may contrast cheddar; the markedly dry oak/leather finish offsets the bourbon maple syrup rather than promising matching sweetness.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.breakingbourbon.com/review/old-fitzgerald-bottled-in-bond-bourbon-fall-2022-edition",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Fall 2022 independent review describes cherry chocolate, tobacco, dry oak and cinnamon aroma; creamy chocolate, leather, dry oak, peppercorn, bread and vanilla palate; markedly dry oak/leather and gentle-spice finish.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact Fall 2022 19-Year Bottled-in-Bond review, not Spring 2025 9-Year or verified venue bottle. No measured sugar, body or actual ingredient claim. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -32539,9 +32971,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "The toffee note connects with bourbon maple syrup and the browned cheddar–cornbread waffle.",
+            "reason": "The reviewed barrel’s caramel and toffee palate could echo bourbon maple syrup; rye spice, charred oak and leather offer savory contrast to cheddar and chicken. Confirm barrel.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.breakingbourbon.com/review/russells-reserve-single-barrel-bourbon",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Independent Russell’s Reserve single-barrel review describes oak, caramel, graham cracker, light smoke, cigar box and leather aroma; rye spice, charred oak, caramel, leather, tobacco and toffee palate, full body and extended spice/fruit/tobacco/oak finish.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact reviewed single barrel, not confirmed venue barrel or other Russell’s Reserve expressions. No guarantee of fixed sensory profile or strength. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -32939,9 +33380,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "The caramel note connects with bourbon maple syrup and the browned cheddar–cornbread waffle.",
+            "reason": "The core reference’s caramel, citrus and cinnamon palate could echo bourbon maple syrup and provide a spice/fruit contrast to cheddar-cornbread waffle.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.woodfordreserve.com/whiskey/straight-bourbon-whiskey/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Core Woodford producer gives dried fruit, mint, orange, cocoa, vanilla and tobacco-spice aroma; citrus, cinnamon, cocoa, toffee, caramel, chocolate and spice taste notes; chewy rounded texture and creamy-to-warming finish.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact core Kentucky Straight reference, not Double Oaked or verified venue bottle. Broader flavor-wheel descriptors are not individually staged or actual ingredients. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -33570,9 +34020,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "The honey note connects with bourbon maple syrup and the browned cheddar–cornbread waffle.",
+            "reason": "The reviewed Longbranch honey, orange, spice and oak palate may echo bourbon maple syrup and offer a citrus/spice contrast to savory cheddar and chicken.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://breakingbourbon.com/review/wild-turkey-longbranch",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Independent review records caramel, vanilla, nutmeg, toffee and oak aroma; honey, orange, spice and oak creamy palate; brief warming, dry finish with fading caramel/spice and touch of smoke.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact reviewed Longbranch sample, not verified venue release or fixed current age; smoke and honey descriptors are sensory, not actual added ingredients. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -42517,8 +42976,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "If the pour matches this reference, banana and pineapple impressions offer a fruit-aroma contrast to the cheddar-cornbread waffle and bourbon maple syrup; this does not establish the spirit’s sugar content. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The 2025 panel’s tropical/cocoa palate and grilled pineapple/spiced-cookie finish could contrast savory cheddar and echo bourbon maple syrup; no measured sweetness claim.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.tastings.com/Spirits-Review/Planteray-Stiggins-Fancy-Pineapple-Rum-Barbados-05-01-2025.aspx",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "The previously audited 2025 Tastings judging panel reference supplies tropical/cocoa palate impressions, silky medium-to-full body and grilled pineapple/spiced cookie finish.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23; prior exact reference reused where applicable. 2025 judging panel reference, not a verified venue bottle. The separate Difford aroma reference is not merged into this sample; sensory cake or cookie impressions are not ingredients. No guarantee of cooling or actual sweetness. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "fried-chicken",
@@ -43816,9 +44285,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "Vanilla and honey-like notes may echo cornbread and honey butter; sensory sweetness is not sugar content. Editorial suggestion.",
+            "reason": "Honey, roasted agave and cinnamon palate impressions could echo honey butter and cornbread, with pepper and mineral notes providing contrast.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://tequilaavion.com/reserva-44/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer reference separates vanilla/cocoa/cinnamon aroma from honey/pepper/roasted agave/cinnamon/brown sugar/mineral palate and creamy body; finish unspecified.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Producer’s aging-process descriptions conflict; no age or smoke claim. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -44254,8 +44732,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "If the pour matches this reference, caramel and cocoa impressions offer an aromatic echo or contrast to cornbread and honey butter. Honey belongs to the dish here; a sweet-smelling spirit is not assumed to contain comparable sugar. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Caramel and cocoa aroma could echo the honey butter, while dried fruit, oak spice and sweet-agave palate provide a contrast to warm cornbread.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.casamigos.com/en-us/our-tequilas/reposado",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Core producer Reposado has caramel/cocoa aroma, dried fruit/oak spice/sweet agave palate, silky body and smooth medium-to-long finish.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Not Añejo or Blanco. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -44454,8 +44942,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "If the pour matches this reference, caramel and vanilla impressions offer an aromatic echo or contrast to cornbread and honey butter. Honey belongs to the dish here; a sweet-smelling spirit is not assumed to contain comparable sugar. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Caramel and vanilla aroma may echo honey butter; agave, oak and spice palate offer a barrel-spice contrast to cornbread.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.casamigos.com/en-us/our-tequilas/anejo",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Core producer Añejo has caramel/vanilla aroma, sweet agave/oak/spice palate, velvety texture and persistent smooth finish.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Not Reposado or Blanco. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -44661,8 +45159,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "If the pour matches this reference, vanilla impressions offer an aromatic echo or contrast to cornbread and honey butter. Honey belongs to the dish here; a sweet-smelling spirit is not assumed to contain comparable sugar. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Vanilla, cinnamon and agave-nectar impressions may echo honey butter; hazelnut and clove palate supply a contrasting toasted direction with cornbread.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.dunells.com/media/xx5lxqrp/cam_2024_blue-book-en.pdf#page=15",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "2024 producer Blue Book pp.26–27 separates agave nectar/vanilla/candied orange/toasted oak/cinnamon/banana aroma; hazelnut/vanilla/clove/cinnamon/agave nectar flavor, medium body; no separate finish.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Exact 2024 Blue Book Reposado, not Plata or other release. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -45567,8 +46075,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "If the pour matches this reference, dark chocolate impressions offer an aromatic echo or contrast to cornbread and honey butter. Honey belongs to the dish here; a sweet-smelling spirit is not assumed to contain comparable sugar. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Cooked agave, fruit compote and dark chocolate impressions could echo honey butter beside cornbread; aniseed and white pepper offer a spicy counterpoint.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://donfulano.com/products/reposado",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer gives overall cooked agave/aniseed/fruit compote/dark chocolate/white pepper impressions; separate aroma, body and finish not established.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Overall producer notes, not individually staged. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -45767,8 +46285,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "If the pour matches this reference, roasted macadamia impressions offer an aromatic echo or contrast to cornbread and honey butter. Honey belongs to the dish here; a sweet-smelling spirit is not assumed to contain comparable sugar. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Dried peach, roasted macadamia and cooked agave impressions could complement cornbread and honey butter, with clove, tobacco and the light menthol finish adding contrast.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://donfulano.com/products/a%C3%B1ejo",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer overall cooked agave/cardamom/dried peach/roasted macadamia/clove/tobacco impressions; extended dried fruit/spice and light menthol finish. No separately established aroma or body.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Overall notes, not separately assigned palate stages. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -46195,8 +46723,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "If the pour matches this reference, dark chocolate and vanilla impressions offer an aromatic echo or contrast to cornbread and honey butter. Honey belongs to the dish here; a sweet-smelling spirit is not assumed to contain comparable sugar. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Vanilla, dark chocolate and cinnamon palate may echo honey butter with cornbread, while lemon and stone-fruit aroma offer contrast.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.donjulio.com/our-tequilas/don-julio-reposado-tequila",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Reposado lemon/stone fruit/spice aroma, dark chocolate/vanilla/cinnamon palate, soft character and warm dried-fruit/nut/caramel-apple finish.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Not 70 Cristalino or 1942. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -46388,8 +46926,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "If the pour matches this reference, vanilla and honey impressions offer an aromatic echo or contrast to cornbread and honey butter. Honey belongs to the dish here; a sweet-smelling spirit is not assumed to contain comparable sugar. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The vanilla, honey and toasted-oak palate may echo honey butter and contrast corn grain, with lingering oak and clean warmth alongside cornbread.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.donjulio.com/our-tequilas/don-julio-70-cristalino-tequila",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer 70 Cristalino gives general crisp aged-tequila aroma, vanilla/honey/toasted oak palate, smooth character and lingering oak/clean warmth finish.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. No more specific aroma descriptor inferred; not Blanco or standard Añejo. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -46577,8 +47125,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "If the pour matches this reference, vanilla and caramel impressions offer an aromatic echo or contrast to cornbread and honey butter. Honey belongs to the dish here; a sweet-smelling spirit is not assumed to contain comparable sugar. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Caramel and chocolate aroma and vanilla/roasted-agave palate may echo honey butter, while oak adds a contrasting barrel direction to cornbread.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.donjulio.com/our-tequilas/don-julio-1942-tequila",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer 1942 caramel/chocolate aroma; vanilla/roasted agave/oak palate; persistent oak and vanilla finish; body not separately established.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. No additional age or strength inferred. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -47245,8 +47803,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "If the pour matches this reference, vanilla and caramel impressions offer an aromatic echo or contrast to cornbread and honey butter. Honey belongs to the dish here; a sweet-smelling spirit is not assumed to contain comparable sugar. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Caramel and butter aroma may echo honey butter, while cooked agave, citrus, apple and cinnamon palate offer fruit and spice contrast to cornbread.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://tequilafortaleza.com/tequila-fortaleza-reposado/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Reposado citrus/caramel/butter/cooked agave/sage aroma, agave/citrus/vanilla/apple/earth/cinnamon palate, oily body and rich mildly spicy finish.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Exact standard Reposado, not Winter Blend; butter is a sensory note. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -47445,8 +48013,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "If the pour matches this reference, caramel and toffee impressions offer an aromatic echo or contrast to cornbread and honey butter. Honey belongs to the dish here; a sweet-smelling spirit is not assumed to contain comparable sugar. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Butterscotch, caramel and toffee palate can echo honey butter; citrus and cooked agave contrast cornbread, with a thick texture as a richer option.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://tequilafortaleza.com/tequila-fortaleza-anejo/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Añejo caramel/vanilla/butterscotch/cooked-agave aroma, cooked agave/butterscotch/caramel/toffee/citrus/hazelnut palate and thick oily body; finish unspecified.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Core producer reference, not individual taster optional notes or another expression. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -48109,8 +48687,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "If the pour matches this reference, vanilla impressions offer an aromatic echo or contrast to cornbread and honey butter. Honey belongs to the dish here; a sweet-smelling spirit is not assumed to contain comparable sugar. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Vanilla aroma and butterscotch finish may echo honey butter, while roasted agave, anise and dried fruit palate contrast cornbread.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.herradura.com/en-us/blog/product/reposado/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Reposado herbs/agave/warm wood/vanilla aroma, roasted agave/anise/dried fruit palate, smooth butterscotch/autumn-spice finish; body unestablished.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Producer aging text conflicts between 9 and 11 months; no age claim. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -48305,8 +48893,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "If the pour matches this reference, nutty caramel impressions offer an aromatic echo or contrast to cornbread and honey butter. Honey belongs to the dish here; a sweet-smelling spirit is not assumed to contain comparable sugar. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Nutty caramel palate may echo honey butter and toasted cornbread; pineapple and orange give a brighter fruit counterpoint.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.herradura.com/en-us/blog/product/anejo/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Añejo agave/toasted oak/candied nuts/cinnamon/citrus aroma, nutty caramel/pineapple/orange palate, warm baking spice finish; body not independently staged.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Nut descriptors are sensory, not ingredients. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -48724,8 +49322,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "If the pour matches this reference, vanilla impressions offer an aromatic echo or contrast to cornbread and honey butter. Honey belongs to the dish here; a sweet-smelling spirit is not assumed to contain comparable sugar. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Cinnamon, nutmeg and vanilla palate may echo honey butter with cornbread; agave and oak aromas add contrast, with full body for a richer direction.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.patrontequila.com/products/patron-extra-anejo.html",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Extra Añejo almond/oak/baking-spice aroma, cinnamon/nutmeg/vanilla/agave palate and full body; no separate finish.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Not the regular Añejo or another PATRÓN expression. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -49166,8 +49774,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "If the pour matches this reference, caramel and vanilla impressions offer an aromatic echo or contrast to cornbread and honey butter. Honey belongs to the dish here; a sweet-smelling spirit is not assumed to contain comparable sugar. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Caramel and vanilla palate may echo honey butter, while lime, grapefruit, mint and chamomile provide bright contrast to cornbread.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://casasieteleguas.com/en/nuestros-tequilas/siete-leguas-reposado/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer 38% reference gives agave/herb/wood/vanilla/dried-fruit aroma; cooked agave/mint/chamomile/grapefruit/lime/caramel/vanilla/dried-fruit palate; full silky body and persistent fruit/wood/caramel/vanilla/agave finish.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Exact 38% producer reference, not venue proof. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -49377,8 +49995,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "If the pour matches this reference, vanilla impressions offer an aromatic echo or contrast to cornbread and honey butter. Honey belongs to the dish here; a sweet-smelling spirit is not assumed to contain comparable sugar. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Maple, vanilla and coffee palate impressions may echo honey butter and cornbread, while cherry and mint give a fruit-herb contrast.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://casasieteleguas.com/en/nuestros-tequilas/siete-leguas-anejo/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer 38% reference gives agave/vanilla/raisin/quince/peach/red fruit/wood/coffee aroma; cooked agave/vanilla/maple/coffee/chocolate/dried fruit/cherry/cinnamon/mint palate, full silky texture and persistent dried/red fruit and barrel/agave finish.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Exact 38% reference, not venue proof; maple impression is not additive evidence. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -49581,9 +50209,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "Caramel and vanilla impressions may echo cornbread and honey butter; flavor impressions do not establish sugar content. Editorial suggestion.",
+            "reason": "Caramel and vanilla impressions may echo honey butter and cornbread; citrus, sage, oak and white pepper supply contrast rather than just sweetness.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://charbay.com/tapatio-tequila/tapatio-reposado-tequila/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "US importer and quoted Kara Newman review give overall caramel/oak/smoke/citrus/sage/white pepper/vanilla/mineral impressions and mild lingering oak; separate aroma/body unspecified.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. US importer and quoted review, no fixed age inferred across bottlings. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -49989,8 +50626,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "If the pour matches this reference, vanilla impressions offer an aromatic echo or contrast to cornbread and honey butter. Honey belongs to the dish here; a sweet-smelling spirit is not assumed to contain comparable sugar. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Oak and vanilla producer impressions may complement honey butter, with cornbread contributing grain contrast and a rich smooth finish.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://teremana.com/pages/tequila",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer Reposado oak/vanilla flavor and rich smooth finish; separate aroma and body not established.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Reposado-specific, not Blanco or Añejo. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -50172,8 +50819,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "If the pour matches this reference, dark chocolate impressions offer an aromatic echo or contrast to cornbread and honey butter. Honey belongs to the dish here; a sweet-smelling spirit is not assumed to contain comparable sugar. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Butter and chocolate aromas could echo honey butter, while the sweet-savory, slightly acidic palate offers contrast to cornbread.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.sanmatiasgranreserva.com/us/home.html",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer butter/ripe fruit/chocolate/toasted almond/hazelnut aroma; sweet, savory, slightly acidic palate and rich body; no separate finish.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. 38% or 40% reference variants; no venue proof, actual butter or nuts inferred. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -64511,8 +65168,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "If this historical recipe is served: peach, tea and bourbon connect with bourbon maple syrup and browned waffle.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "If the historical training recipe is served, peach, tea, bourbon and pineapple could complement bourbon maple syrup while lemon offers contrast to the cheddar-cornbread waffle.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/depeache-mode.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Original training sheet names tea infusion, Horse Soldier, peach puree, pineapple and lemon juice, garnish lemon wheel and pineapple frond; printed full batch quantity and individual components differ. Current menu separately lists Bourbon Peach Tea, not this named cocktail.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-29; prior exact reference reused where applicable. Historical DePeache Mode training recipe only, not current Bourbon Peach Tea or a currently confirmed listing. Printed batch amount and liquid sum differ; no reconstruction, recipe guarantee, measured balance or strength. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "fried-chicken",
@@ -65231,8 +65898,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "Cinnamon and vanilla connect directly with bourbon maple syrup.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The recorded cinnamon/vanilla demerara and Old Forester build could echo bourbon maple syrup, with the orange garnish and smoke direction contrasting the savory cheddar waffle.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/voodoo-smoked-old-fashioned.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Original p.14 sheet lists Old Forester, cinnamon/vanilla demerara, Voodoo Bitters, orange-peel garnish and smoke skull; menu agrees. Named 4 oz batch differs from component measures; smoke fuel and bitters contents unknown.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact original training build, not a directly tasted/current serving. 4 oz is the recorded batch and not a measured finished serving or ABV. No smoke wood or quantified recipe inferred. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -65441,8 +66118,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "Orgeat and bourbon complement honey butter.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The listed bourbon and orgeat could echo honey butter beside cornbread, while lemon juice supplies an ingredient-based tart counterpoint. Confirm the actual recipe.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/fortunate-son.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Menu lists Redemption Bourbon, lemon juice, orgeat and Angostura bitters; original sheet explicitly labels Almond Orgeat and separates Angostura float and large cube.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Ingredient-based expectation, not measured sourness, sweetness, dilution or actual strength. The original Almond Orgeat line is not an allergen declaration or proof of current ingredients; confirm dietary needs and current recipe with the venue. Actual dish preparation, drink balance and personal preference vary. Confirm current recipe or bottle and dish."
+            }
           }
         ]
       },
@@ -65652,8 +66339,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "The listed bourbon, sugar and bitters recipe could accompany honey butter; intensity varies with the chosen private barrel.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "A private-barrel whiskey Old Fashioned could offer a barrel-spice contrast to cornbread and honey butter; the actual whiskey choice and recipe determine the balance.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Menu records Blanton’s private barrel, Jefferson Ocean or Woodford Double Oak alternatives. No corresponding original training sheet, exact measures, garnish or final tasting established.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Menu alternatives are not a blend or verified venue barrel; no specific barrel flavor, selected whiskey, recipe quantities or garnish confirmed. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -66807,8 +67504,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "Wheat malt and clove-like notes connect with cornbread and honey butter.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The producer’s smooth wheat-beer body and banana, citrus and clove impressions could complement cornbread and offer fruit/spice contrast to honey butter.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://funkybuddha.com/beer/floridian/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Brewery identifies Floridian unfiltered wheat beer with banana, citrus and clove impressions and a smooth wheat body in the earlier profile evidence.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-25; prior exact reference reused where applicable. Exact Floridian wheat beer reference, not a current venue keg or serving strength. No separate aroma or finish claim. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "blackened-chicken-po-boy",
@@ -68937,8 +69644,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "Yeast spice and fruit connect with maple syrup; the dry finish contrasts with the sweet waffle.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Orange and spice on the producer reference palate could contrast cheddar and echo bourbon maple syrup; its dry finish offers a counterpoint to syrup. Confirm bottle strength.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://victorybeer.com/beers/golden-monkey/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Prior Victory Golden Monkey producer description identifies banana and clove aroma, orange/spice and light earthy hops in the palate and dry finish. Producer and listed venue strength references differ.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23; prior exact source reused where applicable. Exact Golden Monkey Tripel reference; producer and menu strength conflict, not independently verified venue ABV or stock. No measured body or spice intensity and no fruit ingredient claim. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -70854,8 +71571,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "Cane-sugar sweetness and rich root-beer character may complement bourbon maple syrup; this is a sweet-on-sweet suggestion and can feel overly sweet.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Rich creamy cane-sugar root beer is a sweet-on-sweet option with bourbon maple syrup; cheddar and fried chicken offer savory contrast, but balance may be overly sweet.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://abita.com/brew/root-beer/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Abita producer describes rich creamy root-beer taste and cane sugar; no separate aroma/finish or numerical sugar amount. Menu lists named beverage.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact producer Root Beer reference, not another Abita soda or measured venue bottle; no quantified sugar, composition, caffeine or dietary claim. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "elvis",
@@ -73658,8 +74385,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "Peach gives a fruit counterpoint to maple syrup and cheddar waffle.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The listed peach nectar, crème de pêche and Champagne Brut suggest a bright peach-and-bubble counterpoint to cheddar-cornbread waffle and bourbon maple syrup; confirm service availability.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current menu lists crème de pêche, peach nectar and Champagne Brut. Bubbles, peach and fruit sweetness/tartness are recipe expectations; exact ratios and finish not measured.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Named current menu recipe checked 2026-12-29; not a classic Prosecco assumption, specific Champagne label or finished ABV. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -73954,8 +74691,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "Orange gives a bright counterpoint to maple syrup.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The listed freshly squeezed orange juice and Champagne suggest citrus and bubbles as a counterpoint to cheddar-cornbread waffle and bourbon maple syrup; confirm service availability.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current menu lists Champagne and freshly squeezed orange juice. Orange tartness and bubbles are expectations; no ratio or measured finish.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Current menu checked 2026-12-29. Bottomless is a service designation, not a strength, per-serving volume, drinking goal or specific Champagne cuvée. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -74529,8 +75276,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "If made with whiskey, sugar and bitters, the drink can echo the cornbread’s honey butter; confirm the house recipe first.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "If made with the conventional whiskey, sweetener and bitters, the house Old Fashioned could echo honey butter and provide barrel-spice contrast to cornbread. Confirm the actual build.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Happy-hour menu lists an Old Fashioned by name only. Conventional whiskey/sweetener/bitters is a conditional style expectation, not a recorded ingredient list.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Menu name-only source, not a verified house recipe, measured serving or specific spirit. Do not borrow smoked or private-barrel components, garnish or ratios. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -74853,9 +75610,18 @@
           {
             "dishId": "waffles",
             "name": "Chicken and Waffles",
-            "reason": "Honey nougat and grain impressions may echo bourbon maple syrup and browned cheddar-cornbread waffle. Editorial suggestion.",
+            "reason": "If the bottle matches the current producer comparator, honey-nougat and cornbread impressions may echo bourbon maple syrup and cheddar-cornbread waffle. Confirm whether the historical American Prairie or current expression is served.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://ship.highwest.com/products/bourbon",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Current High West Bourbon producer reference gives caramel/vanilla aroma, earth, candy corn, honey nougat and cornbread palate, rich body and vanilla/caramel apple/pecan pastry finish. A 2015 American Prairie launch source describes similar themes but not identical sample.",
+              "dishFacts": "Regular Chicken and Waffles is listed under Famous Fried Chicken in Lunch and Dinner: cornbread cheddar waffle and bourbon maple syrup. No chicken piece count, sauce formula, syrup whiskey brand, actual alcohol content in syrup, preparation or portion inferred. Distinct from Chicken and Biscuit and Brunch cheddar waffle.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Current producer comparator and separate 2015 American Prairie launch reference, not confirmed venue historical label or a merged tasting. Nut and candy descriptions are sensory not measured sugar/ingredients. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roast-chicken",
@@ -75168,8 +75934,18 @@
           {
             "dishId": "cornbread",
             "name": "Famous Cornbread",
-            "reason": "Peach sweetness and bourbon complement warm cornbread and honey butter.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The named peach-infused bourbon and peach tea syrup could echo honey butter with warm cornbread; the menu’s orchard citrus suggests a brighter contrast. No measured sweetness or citrus type assumed.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/bourbon-peach-tea.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Retrieved menu names peach-infused Benchmark, peach tea syrup and orchard citrus; original training sheet names peach-infused Benchmark, Bourbon Peach Oleo, tea syrup, tea cordial, Orchard and Saline Solutions, brewed tea blend.",
+              "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Original separate recipe components and menu wording retained. Orchard Solution is not evidence of a specific citrus juice, Saline Solution does not establish final salinity. No measured tannin, sweetness, alcohol, or exact batch reconstruction. Actual preparation, drink balance and personal preference vary; confirm the served reference and dish."
+            }
           }
         ]
       },

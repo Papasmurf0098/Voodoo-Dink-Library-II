@@ -1,0 +1,546 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-29",
+  "dishId": "cornbread",
+  "reviewType": "same-day menu and individually reused exact prior source notes",
+  "menuReference": {
+    "url": "https://voodoobayou.com/menu/",
+    "scope": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam."
+  },
+  "items": [
+    {
+      "drinkId": "tequila-avion-reserva-44",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "Vanilla and honey-like notes may echo cornbread and honey butter; sensory sweetness is not sugar content. Editorial suggestion.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "Honey, roasted agave and cinnamon palate impressions could echo honey butter and cornbread, with pepper and mineral notes providing contrast.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://tequilaavion.com/reserva-44/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer reference separates vanilla/cocoa/cinnamon aroma from honey/pepper/roasted agave/cinnamon/brown sugar/mineral palate and creamy body; finish unspecified.",
+          "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Producer’s aging-process descriptions conflict; no age or smoke claim. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "casamigos-reposado",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "If the pour matches this reference, caramel and cocoa impressions offer an aromatic echo or contrast to cornbread and honey butter. Honey belongs to the dish here; a sweet-smelling spirit is not assumed to contain comparable sugar. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "Caramel and cocoa aroma could echo the honey butter, while dried fruit, oak spice and sweet-agave palate provide a contrast to warm cornbread.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.casamigos.com/en-us/our-tequilas/reposado",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Core producer Reposado has caramel/cocoa aroma, dried fruit/oak spice/sweet agave palate, silky body and smooth medium-to-long finish.",
+          "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Not Añejo or Blanco. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "casamigos-anejo",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "If the pour matches this reference, caramel and vanilla impressions offer an aromatic echo or contrast to cornbread and honey butter. Honey belongs to the dish here; a sweet-smelling spirit is not assumed to contain comparable sugar. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "Caramel and vanilla aroma may echo honey butter; agave, oak and spice palate offer a barrel-spice contrast to cornbread.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.casamigos.com/en-us/our-tequilas/anejo",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Core producer Añejo has caramel/vanilla aroma, sweet agave/oak/spice palate, velvety texture and persistent smooth finish.",
+          "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Not Reposado or Blanco. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "clase-azul-tequila-reposado",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "If the pour matches this reference, vanilla impressions offer an aromatic echo or contrast to cornbread and honey butter. Honey belongs to the dish here; a sweet-smelling spirit is not assumed to contain comparable sugar. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "Vanilla, cinnamon and agave-nectar impressions may echo honey butter; hazelnut and clove palate supply a contrasting toasted direction with cornbread.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.dunells.com/media/xx5lxqrp/cam_2024_blue-book-en.pdf#page=15",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "2024 producer Blue Book pp.26–27 separates agave nectar/vanilla/candied orange/toasted oak/cinnamon/banana aroma; hazelnut/vanilla/clove/cinnamon/agave nectar flavor, medium body; no separate finish.",
+          "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Exact 2024 Blue Book Reposado, not Plata or other release. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "don-fulano-reposado",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "If the pour matches this reference, dark chocolate impressions offer an aromatic echo or contrast to cornbread and honey butter. Honey belongs to the dish here; a sweet-smelling spirit is not assumed to contain comparable sugar. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "Cooked agave, fruit compote and dark chocolate impressions could echo honey butter beside cornbread; aniseed and white pepper offer a spicy counterpoint.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://donfulano.com/products/reposado",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer gives overall cooked agave/aniseed/fruit compote/dark chocolate/white pepper impressions; separate aroma, body and finish not established.",
+          "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Overall producer notes, not individually staged. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "don-fulano-anejo",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "If the pour matches this reference, roasted macadamia impressions offer an aromatic echo or contrast to cornbread and honey butter. Honey belongs to the dish here; a sweet-smelling spirit is not assumed to contain comparable sugar. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "Dried peach, roasted macadamia and cooked agave impressions could complement cornbread and honey butter, with clove, tobacco and the light menthol finish adding contrast.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://donfulano.com/products/a%C3%B1ejo",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer overall cooked agave/cardamom/dried peach/roasted macadamia/clove/tobacco impressions; extended dried fruit/spice and light menthol finish. No separately established aroma or body.",
+          "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Overall notes, not separately assigned palate stages. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "don-julio-reposado",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "If the pour matches this reference, dark chocolate and vanilla impressions offer an aromatic echo or contrast to cornbread and honey butter. Honey belongs to the dish here; a sweet-smelling spirit is not assumed to contain comparable sugar. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "Vanilla, dark chocolate and cinnamon palate may echo honey butter with cornbread, while lemon and stone-fruit aroma offer contrast.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.donjulio.com/our-tequilas/don-julio-reposado-tequila",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer Reposado lemon/stone fruit/spice aroma, dark chocolate/vanilla/cinnamon palate, soft character and warm dried-fruit/nut/caramel-apple finish.",
+          "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Not 70 Cristalino or 1942. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "don-julio-70-cristalino",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "If the pour matches this reference, vanilla and honey impressions offer an aromatic echo or contrast to cornbread and honey butter. Honey belongs to the dish here; a sweet-smelling spirit is not assumed to contain comparable sugar. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "The vanilla, honey and toasted-oak palate may echo honey butter and contrast corn grain, with lingering oak and clean warmth alongside cornbread.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.donjulio.com/our-tequilas/don-julio-70-cristalino-tequila",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer 70 Cristalino gives general crisp aged-tequila aroma, vanilla/honey/toasted oak palate, smooth character and lingering oak/clean warmth finish.",
+          "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. No more specific aroma descriptor inferred; not Blanco or standard Añejo. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "don-julio-1942",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "If the pour matches this reference, vanilla and caramel impressions offer an aromatic echo or contrast to cornbread and honey butter. Honey belongs to the dish here; a sweet-smelling spirit is not assumed to contain comparable sugar. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "Caramel and chocolate aroma and vanilla/roasted-agave palate may echo honey butter, while oak adds a contrasting barrel direction to cornbread.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.donjulio.com/our-tequilas/don-julio-1942-tequila",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer 1942 caramel/chocolate aroma; vanilla/roasted agave/oak palate; persistent oak and vanilla finish; body not separately established.",
+          "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. No additional age or strength inferred. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "fortaleza-reposado",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "If the pour matches this reference, vanilla and caramel impressions offer an aromatic echo or contrast to cornbread and honey butter. Honey belongs to the dish here; a sweet-smelling spirit is not assumed to contain comparable sugar. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "Caramel and butter aroma may echo honey butter, while cooked agave, citrus, apple and cinnamon palate offer fruit and spice contrast to cornbread.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://tequilafortaleza.com/tequila-fortaleza-reposado/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer Reposado citrus/caramel/butter/cooked agave/sage aroma, agave/citrus/vanilla/apple/earth/cinnamon palate, oily body and rich mildly spicy finish.",
+          "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Exact standard Reposado, not Winter Blend; butter is a sensory note. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "fortaleza-anejo",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "If the pour matches this reference, caramel and toffee impressions offer an aromatic echo or contrast to cornbread and honey butter. Honey belongs to the dish here; a sweet-smelling spirit is not assumed to contain comparable sugar. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "Butterscotch, caramel and toffee palate can echo honey butter; citrus and cooked agave contrast cornbread, with a thick texture as a richer option.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://tequilafortaleza.com/tequila-fortaleza-anejo/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer Añejo caramel/vanilla/butterscotch/cooked-agave aroma, cooked agave/butterscotch/caramel/toffee/citrus/hazelnut palate and thick oily body; finish unspecified.",
+          "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Core producer reference, not individual taster optional notes or another expression. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "herradura-reposado",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "If the pour matches this reference, vanilla impressions offer an aromatic echo or contrast to cornbread and honey butter. Honey belongs to the dish here; a sweet-smelling spirit is not assumed to contain comparable sugar. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "Vanilla aroma and butterscotch finish may echo honey butter, while roasted agave, anise and dried fruit palate contrast cornbread.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.herradura.com/en-us/blog/product/reposado/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer Reposado herbs/agave/warm wood/vanilla aroma, roasted agave/anise/dried fruit palate, smooth butterscotch/autumn-spice finish; body unestablished.",
+          "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Producer aging text conflicts between 9 and 11 months; no age claim. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "herradura-anejo",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "If the pour matches this reference, nutty caramel impressions offer an aromatic echo or contrast to cornbread and honey butter. Honey belongs to the dish here; a sweet-smelling spirit is not assumed to contain comparable sugar. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "Nutty caramel palate may echo honey butter and toasted cornbread; pineapple and orange give a brighter fruit counterpoint.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.herradura.com/en-us/blog/product/anejo/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer Añejo agave/toasted oak/candied nuts/cinnamon/citrus aroma, nutty caramel/pineapple/orange palate, warm baking spice finish; body not independently staged.",
+          "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Nut descriptors are sensory, not ingredients. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "patron-extra-anejo",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "If the pour matches this reference, vanilla impressions offer an aromatic echo or contrast to cornbread and honey butter. Honey belongs to the dish here; a sweet-smelling spirit is not assumed to contain comparable sugar. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "Cinnamon, nutmeg and vanilla palate may echo honey butter with cornbread; agave and oak aromas add contrast, with full body for a richer direction.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.patrontequila.com/products/patron-extra-anejo.html",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer Extra Añejo almond/oak/baking-spice aroma, cinnamon/nutmeg/vanilla/agave palate and full body; no separate finish.",
+          "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Not the regular Añejo or another PATRÓN expression. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "siete-leguas-reposado",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "If the pour matches this reference, caramel and vanilla impressions offer an aromatic echo or contrast to cornbread and honey butter. Honey belongs to the dish here; a sweet-smelling spirit is not assumed to contain comparable sugar. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "Caramel and vanilla palate may echo honey butter, while lime, grapefruit, mint and chamomile provide bright contrast to cornbread.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://casasieteleguas.com/en/nuestros-tequilas/siete-leguas-reposado/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer 38% reference gives agave/herb/wood/vanilla/dried-fruit aroma; cooked agave/mint/chamomile/grapefruit/lime/caramel/vanilla/dried-fruit palate; full silky body and persistent fruit/wood/caramel/vanilla/agave finish.",
+          "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Exact 38% producer reference, not venue proof. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "siete-leguas-anejo",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "If the pour matches this reference, vanilla impressions offer an aromatic echo or contrast to cornbread and honey butter. Honey belongs to the dish here; a sweet-smelling spirit is not assumed to contain comparable sugar. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "Maple, vanilla and coffee palate impressions may echo honey butter and cornbread, while cherry and mint give a fruit-herb contrast.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://casasieteleguas.com/en/nuestros-tequilas/siete-leguas-anejo/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer 38% reference gives agave/vanilla/raisin/quince/peach/red fruit/wood/coffee aroma; cooked agave/vanilla/maple/coffee/chocolate/dried fruit/cherry/cinnamon/mint palate, full silky texture and persistent dried/red fruit and barrel/agave finish.",
+          "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Exact 38% reference, not venue proof; maple impression is not additive evidence. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "tapatio-reposado",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "Caramel and vanilla impressions may echo cornbread and honey butter; flavor impressions do not establish sugar content. Editorial suggestion.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "Caramel and vanilla impressions may echo honey butter and cornbread; citrus, sage, oak and white pepper supply contrast rather than just sweetness.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://charbay.com/tapatio-tequila/tapatio-reposado-tequila/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "US importer and quoted Kara Newman review give overall caramel/oak/smoke/citrus/sage/white pepper/vanilla/mineral impressions and mild lingering oak; separate aroma/body unspecified.",
+          "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. US importer and quoted review, no fixed age inferred across bottlings. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "teremana-reposado",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "If the pour matches this reference, vanilla impressions offer an aromatic echo or contrast to cornbread and honey butter. Honey belongs to the dish here; a sweet-smelling spirit is not assumed to contain comparable sugar. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "Oak and vanilla producer impressions may complement honey butter, with cornbread contributing grain contrast and a rich smooth finish.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://teremana.com/pages/tequila",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer Reposado oak/vanilla flavor and rich smooth finish; separate aroma and body not established.",
+          "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. Reposado-specific, not Blanco or Añejo. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "casa-san-matias-gran-reserva-extra-anejo",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "If the pour matches this reference, dark chocolate impressions offer an aromatic echo or contrast to cornbread and honey butter. Honey belongs to the dish here; a sweet-smelling spirit is not assumed to contain comparable sugar. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "Butter and chocolate aromas could echo honey butter, while the sweet-savory, slightly acidic palate offers contrast to cornbread.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.sanmatiasgranreserva.com/us/home.html",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Producer butter/ripe fruit/chocolate/toasted almond/hazelnut aroma; sweet, savory, slightly acidic palate and rich body; no separate finish.",
+          "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact named reference checked 2026-12-23 and reused without fresh drink-source retrieval; not a verified venue bottle. 38% or 40% reference variants; no venue proof, actual butter or nuts inferred. Sensory descriptors do not establish ingredients, measured sugar or allergens. Actual preparation, intensity and personal preference vary; confirm served reference and dish."
+        }
+      }
+    }
+  ]
+}

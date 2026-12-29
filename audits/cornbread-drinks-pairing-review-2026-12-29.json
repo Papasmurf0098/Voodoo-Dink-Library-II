@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-29",
+  "dishId": "cornbread",
+  "reviewType": "same-day menu and prior exact beverage references",
+  "menuReference": {
+    "url": "https://voodoobayou.com/menu/",
+    "scope": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam."
+  },
+  "items": [
+    {
+      "drinkId": "fortunate-son",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "Orgeat and bourbon complement honey butter.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "The listed bourbon and orgeat could echo honey butter beside cornbread, while lemon juice supplies an ingredient-based tart counterpoint. Confirm the actual recipe.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/fortunate-son.pdf",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Menu lists Redemption Bourbon, lemon juice, orgeat and Angostura bitters; original sheet explicitly labels Almond Orgeat and separates Angostura float and large cube.",
+          "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Ingredient-based expectation, not measured sourness, sweetness, dilution or actual strength. The original Almond Orgeat line is not an allergen declaration or proof of current ingredients; confirm dietary needs and current recipe with the venue. Actual dish preparation, drink balance and personal preference vary. Confirm current recipe or bottle and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "blantons-private-barrel-old-fashioned",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "The listed bourbon, sugar and bitters recipe could accompany honey butter; intensity varies with the chosen private barrel.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "A private-barrel whiskey Old Fashioned could offer a barrel-spice contrast to cornbread and honey butter; the actual whiskey choice and recipe determine the balance.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://voodoobayou.com/menu/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Menu records Blanton’s private barrel, Jefferson Ocean or Woodford Double Oak alternatives. No corresponding original training sheet, exact measures, garnish or final tasting established.",
+          "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Menu alternatives are not a blend or verified venue barrel; no specific barrel flavor, selected whiskey, recipe quantities or garnish confirmed. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "funky-buddha-floridian",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "Wheat malt and clove-like notes connect with cornbread and honey butter.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "The producer’s smooth wheat-beer body and banana, citrus and clove impressions could complement cornbread and offer fruit/spice contrast to honey butter.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://funkybuddha.com/beer/floridian/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Brewery identifies Floridian unfiltered wheat beer with banana, citrus and clove impressions and a smooth wheat body in the earlier profile evidence.",
+          "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-25; prior exact reference reused where applicable. Exact Floridian wheat beer reference, not a current venue keg or serving strength. No separate aroma or finish claim. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "house-old-fashioned",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "If made with whiskey, sugar and bitters, the drink can echo the cornbread’s honey butter; confirm the house recipe first.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "If made with the conventional whiskey, sweetener and bitters, the house Old Fashioned could echo honey butter and provide barrel-spice contrast to cornbread. Confirm the actual build.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://voodoobayou.com/menu/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Happy-hour menu lists an Old Fashioned by name only. Conventional whiskey/sweetener/bitters is a conditional style expectation, not a recorded ingredient list.",
+          "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Menu name-only source, not a verified house recipe, measured serving or specific spirit. Do not borrow smoked or private-barrel components, garnish or ratios. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "bourbon-peach-tea",
+      "drinkSourceRechecked": "2026-12-23",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "Peach sweetness and bourbon complement warm cornbread and honey butter.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "cornbread",
+        "name": "Famous Cornbread",
+        "reason": "The named peach-infused bourbon and peach tea syrup could echo honey butter with warm cornbread; the menu’s orchard citrus suggests a brighter contrast. No measured sweetness or citrus type assumed.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/bourbon-peach-tea.pdf",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Retrieved menu names peach-infused Benchmark, peach tea syrup and orchard citrus; original training sheet names peach-infused Benchmark, Bourbon Peach Oleo, tea syrup, tea cordial, Orchard and Saline Solutions, brewed tea blend.",
+          "dishFacts": "Famous Cornbread is listed under Opening Act in Lunch and Dinner with Honey Butter. The recipe, portion, butter composition, sugar amount and preparation are not specified. Distinct from cornbread cheddar waffle, crawfish-cornbread stuffing and the separate biscuits with jalapeño pear jam.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Original separate recipe components and menu wording retained. Orchard Solution is not evidence of a specific citrus juice, Saline Solution does not establish final salinity. No measured tannin, sweetness, alcohol, or exact batch reconstruction. Actual preparation, drink balance and personal preference vary; confirm the served reference and dish."
+        }
+      }
+    }
+  ]
+}
