@@ -1,5 +1,5 @@
 import { loadCatalog, loadFood } from './data.js';
-import { COCKTAIL_BUILD_SHEETS, getBuildSheet, getRecipeContrast, getSupplementalIngredientNotes, buildSupplementalRecipeReferences, getIngredientTermNotes, getTrainingTechniqueNotes, getTermStudyCards, getProductStudyCards, getConsolidatedProductNote, supplementalTrainingEvidenceLabel } from './build-sheets.js';
+import { BUILD_SHEET_SOURCE, COCKTAIL_BUILD_SHEETS, getBuildSheet, getRecipeContrast, getSupplementalIngredientNotes, buildSupplementalRecipeReferences, getIngredientTermNotes, getTrainingTechniqueNotes, getTermStudyCards, getProductStudyCards, getConsolidatedProductNote, supplementalTrainingEvidenceLabel } from './build-sheets.js';
 import { getStyleGuides, getStyleStudyCards, exactStyleGuideQuestion, getWhiskeyLabelTerms, STYLE_GUIDES_CHECKED_AT } from './style-guides.js';
 import { pairingGuidance, pairingExamples, splitSharedPairingCautions } from './pairing-guidance.js';
 import { partitionSources, accessStatusLabel, reviewStatusLabel, getIndependentTastingReference, getProductStrengthReference, getAlternateStrengthReference, getWhiskeyMenuAvailabilityQualifier } from './provenance.js';
@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1584;
+const APP_REVISION = 1585;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -2700,10 +2700,10 @@ function handleClick(event) {
     if(actionTarget===document.querySelector('[data-action="offline-pdf-cancel"]')&&!actionTarget.hidden)stopOfflineOriginalPack('Stopped.');
   } else if (action === 'retry-food') {
     retryFood();
-  } else if(action==='copy-service-brief'||action==='copy-recorded-ingredients'){
-    copyPublicProfileReference(actionTarget,action==='copy-recorded-ingredients'?'ingredients':'service');
-  } else if(action==='close-service-brief-copy'||action==='close-recorded-ingredient-copy'){
-    const kind=action==='close-recorded-ingredient-copy'?'ingredients':'service',controls=profileCopyControls(kind),{fallback,button}=controls;
+  } else if(['copy-service-brief','copy-recorded-ingredients','copy-original-training'].includes(action)){
+    copyPublicProfileReference(actionTarget,action==='copy-original-training'?'training':action==='copy-recorded-ingredients'?'ingredients':'service');
+  } else if(['close-service-brief-copy','close-recorded-ingredient-copy','close-original-training-copy'].includes(action)){
+    const kind=action==='close-original-training-copy'?'training':action==='close-recorded-ingredient-copy'?'ingredients':'service',controls=profileCopyControls(kind),{fallback,button}=controls;
     if(actionTarget!==fallback?.querySelector('[data-action="'+action+'"]')||fallback.hidden||!button?.isConnected)return;
     ++serviceBriefCopySequence;clearProfileCopyFallback(controls);button.focus({preventScroll:true});
   } else if (action === 'share-profile') {
@@ -8012,7 +8012,7 @@ function renderProfile(id, { fromHistory = false, restoredRecordedIngredientStud
     // animation frame. Never replace an explicit focus in this new panel
     // with an older default landing target, including during food recovery.
     if(elements.profilePanel.contains(document.activeElement)&&document.activeElement.closest?.('#profileAdditionalExplore'))return;
-    if(['serviceBriefCopyText','recordedIngredientCopyText'].includes(document.activeElement?.id)&&!document.activeElement.closest('[hidden]'))return;
+    if(['serviceBriefCopyText','recordedIngredientCopyText','originalTrainingCopyText'].includes(document.activeElement?.id)&&!document.activeElement.closest('[hidden]'))return;
     // A fast explicit comparison action can happen before the first
     // animation frame. Never let the older landing target steal its focus
     // (or silently replace its freshly checkpointed reading position).
@@ -8797,7 +8797,7 @@ function notifyUnavailableComparison(){
 
 // Copy only the public profile reference, never the current query, saved
 // group, private table choice, or study answer. No automatic sharing.
-let serviceBriefCopySequence=0;
+let serviceBriefCopySequence=0,activeProfileCopyKind='';
 function formatServicePriceLines(entry){
   const {rows,brunchConflict}=comparisonMenuPriceRows(entry);
   const result=rows.length?['Recorded published prices, not current quotes:',...rows.map(row=>
@@ -8823,20 +8823,30 @@ function formatRecordedIngredientText(entry){
     'Recorded references may be incomplete or describe different versions. Not allergen verification and not confirmation of a current recipe.',
     'Menu scope: '+comparisonMenuAvailability(entry)+(checked?' Menu checked '+checked+'.':''),'Profile reference: '+profileUrl(location.href,entry.id)].join('\n');
 }
+function formatOriginalTrainingText(entry,sheet){
+  const contrast=getRecipeContrast(entry),profile=profileUrl(location.href,entry.id);
+  return [entry.name,'Original training page '+sheet.page+' · '+sheet.title+(sheet.text.kind?' · '+sheet.text.kind:'')+(entry.menu?.status==='not-found'?' · Historical reference':''),
+    'Source: '+BUILD_SHEET_SOURCE,'Not a confirmed current house recipe. Ingredient measures and batch pours are separate; batch preparation may not be included. Check original PDF and current service instructions.',
+    ...TRAINING_REFERENCE_FIELDS.flatMap(([key,label])=>[label+':',...sheet.text[key].map(line=>'• '+line)]),
+    ...(sheet.note?['Training scope: '+sheet.note]:[]),...(contrast?['Separate menu context (checked '+contrast.checkedAt+'): '+contrast.menu,contrast.confirm]:[]),
+    'Original source PDF: '+new URL(sheet.href,profile).href,'Profile reference: '+profile].join('\n');
+}
 function profileCopyControls(kind){
-  const ingredient=kind==='ingredients',prefix=ingredient?'recordedIngredient':'serviceBrief';
-  return {button:elements.profilePanel.querySelector('[data-action="'+(ingredient?'copy-recorded-ingredients':'copy-service-brief')+'"]'),fallback:elements.profilePanel.querySelector('#'+prefix+'CopyFallback'),label:ingredient?'Recorded ingredients':'Service reference',ingredient};
+  const ingredient=kind==='ingredients',training=kind==='training',prefix=training?'originalTraining':ingredient?'recordedIngredient':'serviceBrief';
+  return {button:elements.profilePanel.querySelector('[data-action="'+(training?'copy-original-training':ingredient?'copy-recorded-ingredients':'copy-service-brief')+'"]'),fallback:elements.profilePanel.querySelector('#'+prefix+'CopyFallback'),label:training?'Original training reference':ingredient?'Recorded ingredients':'Service reference',ingredient,training};
 }
 function clearProfileCopyFallback({button,fallback}){
   if(fallback){fallback.hidden=true;fallback.querySelector('textarea').value='';}
   if(button)button.setAttribute('aria-expanded','false');
 }
 async function copyPublicProfileReference(actionTarget,kind){
-  const entry=state.entries.find(item=>item.id===state.selectedId),controls=profileCopyControls(kind),{button,fallback,label,ingredient}=controls;
-  if(!entry||studyRound||ingredient&&(!entry.ingredients?.length||!entry.ingredients.every(line=>typeof line==='string'&&line.trim()))||actionTarget!==button||!button?.isConnected||button.closest('[hidden],[inert]')||!fallback||!elements.profileLayer.classList.contains('is-open'))return;
-  const attempt=++serviceBriefCopySequence,text=ingredient?formatRecordedIngredientText(entry):formatServiceBriefText(entry);
-  const current=()=>attempt===serviceBriefCopySequence&&button.isConnected&&state.selectedId===entry.id&&!closingProfile&&!profileBackPending&&elements.profileLayer.classList.contains('is-open');
-  clearProfileCopyFallback(profileCopyControls('service'));clearProfileCopyFallback(profileCopyControls('ingredients'));
+  const entry=state.entries.find(item=>item.id===state.selectedId),controls=profileCopyControls(kind),{button,fallback,label,ingredient,training}=controls,sheet=training&&entry?getBuildSheet(entry):null;
+  const visible=()=>button?.isConnected&&!button.closest('[hidden],[inert],details:not([open])');
+  if(!entry||studyRound||ingredient&&(!entry.ingredients?.length||!entry.ingredients.every(line=>typeof line==='string'&&line.trim()))||training&&(!sheet?.text||!TRAINING_REFERENCE_FIELDS.every(([key])=>Array.isArray(sheet.text[key])&&sheet.text[key].every(line=>typeof line==='string'&&line.trim())))||actionTarget!==button||!visible()||!fallback||!elements.profileLayer.classList.contains('is-open'))return;
+  const attempt=++serviceBriefCopySequence,text=training?formatOriginalTrainingText(entry,sheet):ingredient?formatRecordedIngredientText(entry):formatServiceBriefText(entry);
+  activeProfileCopyKind=kind;
+  const current=()=>attempt===serviceBriefCopySequence&&visible()&&state.selectedId===entry.id&&!closingProfile&&!profileBackPending&&elements.profileLayer.classList.contains('is-open');
+  for(const copyKind of ['service','ingredients','training'])clearProfileCopyFallback(profileCopyControls(copyKind));
   try{
     await navigator.clipboard.writeText(text);
     if(current())showToast(label+' copied');
@@ -10191,6 +10201,10 @@ function syncTrainingBuildJump(){
   const jump=elements.profilePanel.querySelector('[data-action="training-build-jump"]');
   const build=elements.profilePanel.querySelector('#profileTraining');
   if(jump&&build)jump.setAttribute('aria-expanded',String(build.open));
+  if(build&&!build.open){
+    if(activeProfileCopyKind==='training'){++serviceBriefCopySequence;activeProfileCopyKind='';}
+    clearProfileCopyFallback(profileCopyControls('training'));
+  }
 }
 
 // This is an optional reading aid for the exact source page, not a new recipe.
@@ -10198,7 +10212,7 @@ function trainingBuildMarkup(entry) {
   const sheet = getBuildSheet(entry);
   if (!sheet?.text) return '';
   const labels={ingredients:'Ingredients',build:'Build / batch',ice:'Ice / method',presentation:'Glass / garnish'};
-  return `<details class="training-build" id="profileTraining" tabindex="-1"><summary>Training build · readable text</summary><nav id="trainingFieldNavigation" tabindex="-1" aria-label="Jump to original training field"><p id="trainingFieldScope">Original training page ${sheet.page}${entry.menu?.status==='not-found'?' · Historical reference':''} · not a confirmed current house recipe.</p><button type="button" class="text-button training-build-hero-return" data-action="training-build-return" aria-controls="profileOverview">Back to build sheet ↑</button><div class="training-field-jumps">${TRAINING_REFERENCE_FIELDS.map(([key])=>`<button type="button" class="text-button" id="training-jump-${key}" data-action="training-field-jump" data-field="${key}" aria-controls="training-field-${key}">${labels[key]} ↓</button>`).join('')}</div></nav>${trainingReferenceMarkup(entry,sheet,true)}</details>`;
+  return `<details class="training-build" id="profileTraining" tabindex="-1"><summary>Training build · readable text</summary><nav id="trainingFieldNavigation" tabindex="-1" aria-label="Jump to original training field"><p id="trainingFieldScope">Original training page ${sheet.page}${entry.menu?.status==='not-found'?' · Historical reference':''} · not a confirmed current house recipe.</p><button type="button" class="text-button training-build-hero-return" data-action="training-build-return" aria-controls="profileOverview">Back to build sheet ↑</button><div class="training-field-jumps">${TRAINING_REFERENCE_FIELDS.map(([key])=>`<button type="button" class="text-button" id="training-jump-${key}" data-action="training-field-jump" data-field="${key}" aria-controls="training-field-${key}">${labels[key]} ↓</button>`).join('')}</div></nav>${!studyRound?'<div class="service-brief-copy"><button type="button" class="text-button" data-action="copy-original-training" aria-controls="originalTrainingCopyFallback" aria-expanded="false">Copy original training reference</button><div id="originalTrainingCopyFallback" hidden><label for="originalTrainingCopyText">Original training reference · select to copy</label><textarea id="originalTrainingCopyText" rows="6" readonly></textarea><button type="button" class="text-button" data-action="close-original-training-copy">Hide text</button></div></div>':''}${trainingReferenceMarkup(entry,sheet,true)}</details>`;
 }
 
 function trainingTechniqueMarkup(entry){
