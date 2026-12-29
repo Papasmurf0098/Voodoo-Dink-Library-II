@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1902;
+const APP_REVISION = 1903;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -15187,6 +15187,13 @@ function suspendPendingCandidateChecklist(){
   labelChecklistKey='pending-candidates';
   clearLabelChecklistFallback();
 }
+function labelWineSourceCoverage(members){
+  const wines=members.filter(entry=>entry.family==='Wine'&&!entry.duplicateOf);
+  if(!wines.length)return '';
+  const available=wines.filter(entry=>getVintageStrengthReference(entry)||getNonVintageStrengthReference(entry)).length;
+  const differing=wines.filter(entry=>getAlternateNonVintageStrengthReference(entry)).length;
+  return available+' of '+wines.length+' wine'+(wines.length===1?'':'s')+(available===1||wines.length===1?' has':' have')+' scoped ABV references · '+(wines.length-available)+' without'+(differing?' · '+differing+' with differing published references':'')+'. All still need bottle checks.';
+}
 function renderLabelChecklistExport(results=null){
   const wrap=document.querySelector('#labelChecklistExport'),button=wrap.querySelector('[data-action="copy-label-checklist"]');
   const focused=wrap.contains(document.activeElement);
@@ -15197,7 +15204,8 @@ function renderLabelChecklistExport(results=null){
   const label=(conflict?'Copy conflict checklist':candidates?'Copy candidate checklist':'Copy label checklist')+(members.length?' ('+members.length+')':'');
   if(button.textContent!==label)button.textContent=label;
   const scope=wrap.querySelector('.label-checklist-scope');
-  const scopeText=conflict?'All matching menu/product ABV conflicts. Not saved automatically.':candidates?'All matching label candidates, including beyond this page. Not saved automatically.':'All available profiles in Label checks, not just matching search results.';
+  const wineCoverage=labelWineSourceCoverage(members);
+  const scopeText=(conflict?'All matching menu/product ABV conflicts. Not saved automatically.':candidates?'All matching label candidates, including beyond this page. Not saved automatically.':'All available profiles in Label checks, not just matching search results.')+(wineCoverage?' '+wineCoverage:'');
   if(scope.textContent!==scopeText)scope.textContent=scopeText;
   if(key!==labelChecklistKey){labelChecklistKey=key;clearLabelChecklistFallback();}
   // Reuse the same text and clipboard controls, at their existing relevant
@@ -15236,7 +15244,8 @@ function formatLabelChecklist(members,mode='saved',filterScope=''){
   const clean=value=>String(value||'').replace(/\s+/g,' ').trim();
   const candidates=mode==='candidates';
   const intro='Voodoo · '+(mode==='profile'?'Profile label checklist':candidates?(filterScope==='menu-strength-conflict'?'Menu/product ABV conflicts':'Current label candidates'):'Label checks')+' ('+members.length+(candidates?' matching profile':' available profile')+(members.length===1?'':'s')+')\n'+(candidates?(filterScope==='label-identity-needed'?'Exact identity or expression unresolved only. ':filterScope==='menu-strength-conflict'?'Menu/product ABV conflicts only. ':'')+'Current selection only; not automatically saved. ':'')+(mode==='profile'?'One exact reference; not automatically saved. ':'')+'Recorded references only, not confirmation of the served bottle, keg or stock. Fill in the actual observed labels.';
-  return [intro,...members.map((e,i)=>{
+  const wineCoverage=mode==='profile'?'':labelWineSourceCoverage(members);
+  return [intro,...(wineCoverage?[wineCoverage]:[]),...members.map((e,i)=>{
     const conflict=recordedStrengthConflict(e);
     const reason=conflict?'Menu reference '+conflict.menuAbv+'% ABV; product reference '+conflict.referenceAbv+'% ABV. Verify served package or keg.':
       needsLabelCheck(e)?clean(e.research?.ambiguityStatus)||clean(e.strength?.note)||'Confirm exact expression, release or vintage and label strength.':
