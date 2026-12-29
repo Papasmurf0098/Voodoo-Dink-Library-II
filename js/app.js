@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1700;
+const APP_REVISION = 1710;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -824,7 +824,8 @@ function renderShell() {
           <button type="button" class="pairing-return" data-action="return-pairing-profile" hidden>${icon('arrow-left')} <span></span></button>
           <button type="button" class="pairing-return" data-action="return-nonalcoholic-dish" hidden>${icon('arrow-left')} <span></span></button>
           <details id="dishExamples" class="dish-examples" hidden>
-            <summary>Browse a few reviewed examples</summary>
+            <summary id="dishExamplesHeading">Browse a few reviewed examples</summary>
+            <button type="button" class="text-button dish-results-jump" data-action="dish-examples-back" aria-controls="selectedDish" hidden>Back to selected dish ↑</button>
             <p class="dish-examples-note">A few different styles from your current matching drinks, not a ranking. Nonseasonal menu-listed references only; confirm actual bottle, recipe and availability. All matching drinks, including seasonal listings, remain below.</p>
             <p id="dishExampleProgramPriceScope" class="program-price-scope" hidden></p>
             <p id="dishExampleRegularPriceScope" class="program-price-scope" hidden></p>
@@ -1154,6 +1155,10 @@ function hidePendingSearchReferenceActions(){
   for(const count of document.querySelectorAll('.table-separate-source-count'))count.hidden=true;
   const exampleSummary=document.querySelector('#dishExamples > summary');
   if(exampleSummary)exampleSummary.textContent='Browse reviewed examples';
+  const exampleJump=document.querySelector('#selectedDish [data-action="dish-examples-jump"]');
+  if(exampleJump){exampleJump.disabled=true;exampleJump.hidden=true;}
+  const exampleBack=document.querySelector('#dishExamples [data-action="dish-examples-back"]');
+  if(exampleBack){exampleBack.disabled=true;exampleBack.hidden=true;}
   renderPairingShortlistCopy(null);
   suspendPendingCandidateChecklist();
   document.querySelector('#drinkAvailabilityLookupScope').hidden=true;
@@ -2070,6 +2075,20 @@ function handleClick(event) {
        !current||actionTarget!==current||current.hidden||current.disabled||!current.isConnected||
        current.closest('[hidden],[inert]')||current.dataset.dish!==state.dish)return;
     focusSearchResults();checkpointCollectionPosition();return;
+  }
+  if(action==='dish-examples-jump'||action==='dish-examples-back'){
+    const forward=action==='dish-examples-jump',details=document.querySelector('#dishExamples'),
+      jump=document.querySelector('#selectedDish [data-action="dish-examples-jump"]'),
+      back=details.querySelector('[data-action="dish-examples-back"]');
+    const current=forward?jump:back;
+    if(searchTimer||searchComposing||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||
+       !jump||jump.hidden||jump.disabled||!current||actionTarget!==current||current.hidden||current.disabled||
+       !current.isConnected||current.closest('[hidden],[inert]')||jump.dataset.dish!==state.dish||
+       details.hidden||renderedDishExamplesId!==state.dish||details.dataset.hasExamples!=='true'||!forward&&!details.open)return;
+    if(forward)details.open=true;
+    const destination=forward?details.querySelector('summary'):jump;
+    destination.focus({preventScroll:true});destination.scrollIntoView?.({block:'start',behavior:'instant'});
+    checkpointCollectionPosition();return;
   }
   if(action==='pairing-reason-jump'||action==='pairing-reason-back'){
     navigatePairingReasons(actionTarget,action==='pairing-reason-jump');return;
@@ -3584,7 +3603,7 @@ function renderLibrary() {
   const dish = state.food.find((item) => item.id === state.dish);
   const dishDetail = document.querySelector('#selectedDish');
   dishDetail.hidden = !dish;
-  const dishDetailMarkup = dish ? `<h2 id="selectedDishTitle" tabindex="-1">${escapeHtml(dish.name)}</h2><button type="button" class="text-button dish-results-jump" data-action="dish-results-jump" data-dish="${escapeAttribute(dish.id)}"></button>${legacyDishNotice(dish)}<p>${escapeHtml(dish.components)}</p><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · Menu checked ${escapeHtml(dish.checkedAt)} · ${dishSuggestionCount(dish.id)} in full library</small><small id="dishItemSourceCount" hidden></small>${regularDishPricesMarkup(dish)}${dishNonalcoholicMarkup(dish)}${dishMenuContextMarkup(dish)}${dishServiceEvidenceMarkup(dish,{selected:true})}${dishMenuLinksMarkup(dish)}` : '';
+  const dishDetailMarkup = dish ? `<h2 id="selectedDishTitle" tabindex="-1">${escapeHtml(dish.name)}</h2><button type="button" class="text-button dish-results-jump" data-action="dish-results-jump" data-dish="${escapeAttribute(dish.id)}"></button><button type="button" class="text-button dish-results-jump" data-action="dish-examples-jump" data-dish="${escapeAttribute(dish.id)}" aria-controls="dishExamples" hidden disabled></button>${legacyDishNotice(dish)}<p>${escapeHtml(dish.components)}</p><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · Menu checked ${escapeHtml(dish.checkedAt)} · ${dishSuggestionCount(dish.id)} in full library</small><small id="dishItemSourceCount" hidden></small>${regularDishPricesMarkup(dish)}${dishNonalcoholicMarkup(dish)}${dishMenuContextMarkup(dish)}${dishServiceEvidenceMarkup(dish,{selected:true})}${dishMenuLinksMarkup(dish)}` : '';
   // Ordinary query/family changes must not close a source disclosure or
   // destroy its focused link while the exact selected dish is unchanged.
   if(renderedDishDetailMarkup!==dishDetailMarkup){
@@ -7589,6 +7608,10 @@ function renderDishExamples(results) {
   const sourced=picks.filter(row=>row.pair.editorialReview).length;
   const headline=searchTimer||searchComposing?'Browse reviewed examples':sourced===0?`Browse ${picks.length} reviewed examples`:sourced===picks.length?`Browse ${picks.length} sourced examples`:`Browse ${picks.length} examples · ${sourced} sourced`;
   if (summary.textContent !== headline) summary.textContent = headline;
+  const jump=document.querySelector('#selectedDish [data-action="dish-examples-jump"]'),back=details.querySelector('[data-action="dish-examples-back"]');
+  const canJump=available&&!details.hidden&&!searchTimer&&!searchComposing&&!state.selectedId&&!state.foodUnavailable&&!state.pendingDish;
+  if(jump){jump.hidden=!canJump;jump.disabled=!canJump;const label=headline+' ↓';if(jump.textContent!==label)jump.textContent=label;}
+  back.hidden=!canJump;back.disabled=!canJump;
   const markup = available ? picks.map(({entry,pair,style})=>{
     const nav=pairingReasonNavigation(entry,{id:state.dish,name:pair.name});
     const reasons=`<p>${escapeHtml(pair.reason)}</p>
@@ -9119,7 +9142,7 @@ function formatPairingReferenceText(entry,pair){
     'Reason: '+pair.reason,...pairingGuidance(entry,pair).map(note=>'Consider: '+note),
     ...(dish?.status==='listed'&&dish.service?[`Recorded menu service: ${dish.service}${dish.checkedAt?' · checked '+dish.checkedAt:''}. Confirm current service and preparation.`]:['Current dish service not confirmed; check actual menu.']),
     ...programs.map(note=>'Separate menu program: '+note.label+' · '+note.detail+(note.checkedAt?' · checked '+note.checkedAt:'')),
-    ...(review?['Evidence checked '+review.checkedAt,review.scope,'Drink reference: '+review.drinkFacts,'Menu components: '+review.dishFacts]:[]),
+    ...(review?['Pairing review date '+review.checkedAt,'Drink reference: '+review.drinkFacts,'Menu components: '+review.dishFacts,'Scope: '+review.scope]:[]),
     ...[...links].map(([url,roles])=>roles.join(' · ')+': '+url),'Pairing reference: '+target.href].join('\n');
 }
 function comparisonPairingCopyControls(parent=elements.profilePanel){
@@ -10648,11 +10671,11 @@ function editorialPairingEvidence(pair,{entryName=""}={}) {
     roles.push(role);
     links.set(url, roles);
   }
-  const label='Editorial suggestion · evidence checked '+review.checkedAt;
+  const label='Editorial suggestion · pairing review '+review.checkedAt;
   const cardScope=entryName?` data-pairing-evidence-dish="${escapeAttribute(pair.dishId)}"`:'';
   const summaryScope=entryName?` aria-label="${escapeAttribute(label+' · '+entryName+' · '+pair.name)}"`:'';
   return `<details class="pairing-editorial-evidence"${cardScope}><summary${summaryScope}>${escapeHtml(label)}</summary>
-    <p>${escapeHtml(review.scope)}</p><p><strong>Drink reference:</strong> ${escapeHtml(review.drinkFacts)}</p><p><strong>Menu components:</strong> ${escapeHtml(review.dishFacts)}</p>
+    <p><strong>Drink reference:</strong> ${escapeHtml(review.drinkFacts)}</p><p><strong>Menu components:</strong> ${escapeHtml(review.dishFacts)}</p><p><strong>Scope:</strong> ${escapeHtml(review.scope)}</p>
     <ul class="source-links">${[...links].map(([url,roles])=>{
       const label = roles.join(' · ');
       return `<li><a href="${escapeAttribute(url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttribute(label+' for '+(entryName?entryName+' · ':'')+pair.name+' (opens in new tab)')}">${escapeHtml(label)} ↗</a></li>`;
@@ -13211,10 +13234,13 @@ function pairingShortlistCopyText(target){
       'Recorded regular price: '+rate.rate+(quote.unit?'':' (unit not stated)')+' · '+(rate.section==='brunch'?'Brunch · ':'')+rate.heading+(rate.window?' · '+rate.window:'')+' · checked '+rate.checkedAt,
       'Price source: '+priceSource]);
     for(const {dish,pair} of pairs){
-      const review=pair.editorialReview,links=new Set([pair.sourceUrl,review?.drinkSourceUrl,review?.foodSourceUrl,review?.principleSourceUrl].map(safeUrl).filter(Boolean));
+      const review=pair.editorialReview,links=new Map();
+      for(const [role,raw] of [['Pairing source',pair.sourceUrl],['Menu components source',review?.foodSourceUrl],['Drink reference source',review?.drinkSourceUrl],['General pairing guidance source',review?.principleSourceUrl]]){
+        const url=safeUrl(raw);if(!url)continue;const roles=links.get(url)||[];roles.push(role);links.set(url,roles);
+      }
       blocks.push(['Pairing with '+dish.name+': '+pair.reason,...pairingGuidance(entry,pair).map(note=>'Consider: '+note),
-        ...(review?[review.scope,...(review.checkedAt?['Pairing evidence checked '+review.checkedAt]:[])]:['Recorded catalog rationale; no separate item-specific editorial review.']),
-        ...[...links].map(url=>'Pairing source: '+url)]);
+        ...(review?[...(review.checkedAt?['Pairing review date '+review.checkedAt]:[]),'Drink reference: '+review.drinkFacts,'Menu components: '+review.dishFacts,'Scope: '+review.scope]:['Recorded catalog rationale; no separate item-specific editorial review.']),
+        ...[...links].map(([url,roles])=>roles.join(' · ')+': '+url)]);
     }
   }
   return ['Reviewed drink shortlist · '+dishes.map(dish=>dish.name).join(' and '),

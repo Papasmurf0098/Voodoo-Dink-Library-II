@@ -1,4 +1,6 @@
-# Current audit status · December 27, 2026
+# Current audit status · December 29, 2026
+
+[Pairing source coverage milestone: 838 active / 840 stored, candidate 1702](audits/pairing-source-coverage-1703.md). Editorial applications of scoped reference evidence, not fresh drink retrieval or tested pairings. Live release verification tracked separately.
 
 ## Candidate 1330 · seven exact differing agave/Scotch strength references (Dec 28, 2026)
 

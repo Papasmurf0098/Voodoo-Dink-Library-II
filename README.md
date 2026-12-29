@@ -2,7 +2,7 @@
 
 [Live](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · iPhone-first.
 
-Verified1689: [PR379](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/379),3434/zone; [QA](audits/release-1689.md).
+Verified1700: [PR380](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/380),3445/zone; [QA](audits/release-1700.md).
 
 ## Quick guide
 
@@ -37,6 +37,8 @@ Static; CI22/NY,24/UTC,4 shards/zone; local whole. [QA](tests/browser/layout.htm
 **No legacy DOCX rebuilds.** Preserve data/provenance/IDs/links and identical catalogs. No invented claims.
 
 ## Records
+
+[Pairing source coverage](audits/pairing-source-coverage-1703.md) · candidate audit; release verification above.
 
 [Index](audits/docs-archive-index.json)·[Checkpoint segments](audits/checkpoint-segments.json)
 
