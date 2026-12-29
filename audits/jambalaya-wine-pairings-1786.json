@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-29",
+  "baselinePairings": 853,
+  "activePairings": 858,
+  "storedPairings": 860,
+  "addedPairings": 5,
+  "menuReference": {
+    "url": "https://voodoobayou.com/menu/",
+    "scope": "Regular Jambalaya in Lunch and Dinner is explicitly marked spicy: Shrimp, Andouille, Chicken, Okra, White Rice, Peppers, Tomatoes & Tasso. Crawfish or crabcake are optional additions, not assumed. Distinct from Gumbo Ya Ya and Étouffée; no actual heat, recipe, meat subtype, portion, current availability or allergen inference."
+  },
+  "principles": [
+    "https://www.wsetglobal.com/news-insights/insight-opinion/four-rules-to-masterful-food-and-wine-pairing/",
+    "https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-drinks-with-spice/"
+  ],
+  "additions": [
+    {
+      "drinkId": "laurent-perrier-brut-champagne",
+      "before": null,
+      "pair": {
+        "dishId": "jambalaya",
+        "name": "Jambalaya",
+        "reason": "For a guest who prefers brut sparkling wine, delicate white fruit and fine bubbles provide a fresh counterpoint to the mixed savory rice and seafood. Actual chili heat can make a dry wine feel sharper.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.laurent-perrier.com/en/champagnes/la-cuvee/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "La Cuvée producer page rechecked 2026-12-29 describes citrus and floral nose, peach and white-fruit palate, persistent fine bubbles and fruit-led finish.",
+          "dishFacts": "Regular Jambalaya in Lunch and Dinner is explicitly marked spicy: Shrimp, Andouille, Chicken, Okra, White Rice, Peppers, Tomatoes & Tasso. Crawfish or crabcake are optional additions, not assumed. Distinct from Gumbo Ya Ya and Étouffée; no actual heat, recipe, meat subtype, portion, current availability or allergen inference.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Exact non-vintage La Cuvée reference, not verified venue bottle or measured sugar/acid. Actual preparation, heat and personal preference vary; alcohol may intensify heat. Confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "thomas-schmitt",
+      "before": null,
+      "pair": {
+        "dishId": "jambalaya",
+        "name": "Jambalaya",
+        "reason": "If the served wine is the QbA Estate Bottled Mosel Riesling, the reference’s restrained sweetness and crisp acidity may be an attractive contrast to spicy jambalaya. Confirm the exact label before recommending for heat-sensitive guests.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.schmitt-soehne.com/products/pi-thomas-schmitt-riesling-qba-estate-bottled-984288547",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Exact Mosel QbA Estate Bottled producer page rechecked 2026-12-29 describes restrained sweetness balanced by crisp acidity.",
+          "dishFacts": "Regular Jambalaya in Lunch and Dinner is explicitly marked spicy: Shrimp, Andouille, Chicken, Okra, White Rice, Peppers, Tomatoes & Tasso. Crawfish or crabcake are optional additions, not assumed. Distinct from Gumbo Ya Ya and Étouffée; no actual heat, recipe, meat subtype, portion, current availability or allergen inference.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. QbA Estate Bottled only, not verified Dry or Kabinett expression or venue vintage. No transfer of sweetness, acidity, ABV or measured sugar. Actual preparation, heat and personal preference vary; alcohol may intensify heat. Confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "fleurs-de-prairie",
+      "before": null,
+      "pair": {
+        "dishId": "jambalaya",
+        "name": "Jambalaya",
+        "reason": "The 2024 reference’s watermelon and strawberry palate with a stony mineral impression offers a fruit-led contrast to savory jambalaya. Consider this for a guest who prefers rosé; it is not a heat remedy.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.wineenthusiast.com/buying-guide/fleurs-de-prairie-2024-rose-languedoc/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Wine Enthusiast blind-tasting review of 2024 Languedoc Rosé rechecked 2026-12-29 records peach, ripe melon and bubblegum aromas; watermelon, strawberry and stony palate.",
+          "dishFacts": "Regular Jambalaya in Lunch and Dinner is explicitly marked spicy: Shrimp, Andouille, Chicken, Okra, White Rice, Peppers, Tomatoes & Tasso. Crawfish or crabcake are optional additions, not assumed. Distinct from Gumbo Ya Ya and Étouffée; no actual heat, recipe, meat subtype, portion, current availability or allergen inference.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. 2024 Languedoc review only, not other Fleurs de Prairie editions or verified venue vintage. No sweetness, acid, tannin measurement or separate finish inferred. Actual preparation, heat and personal preference vary; alcohol may intensify heat. Confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "santa-margherita",
+      "before": null,
+      "pair": {
+        "dishId": "jambalaya",
+        "name": "Jambalaya",
+        "reason": "If the guest wants a dry white, the reference’s clean bright palate can provide a simple contrast to the savory rice and mixed proteins. A dry wine can seem harsher when spice is intense.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.santamargheritawines.com/pinotgrigio",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Named Pinot Grigio producer page rechecked 2026-12-29 identifies Golden Delicious apple aroma and a bright balanced dry taste; no distinct apple palate.",
+          "dishFacts": "Regular Jambalaya in Lunch and Dinner is explicitly marked spicy: Shrimp, Andouille, Chicken, Okra, White Rice, Peppers, Tomatoes & Tasso. Crawfish or crabcake are optional additions, not assumed. Distinct from Gumbo Ya Ya and Étouffée; no actual heat, recipe, meat subtype, portion, current availability or allergen inference.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Named producer core product reference; no measured acidity/sugar, venue bottle or vintage. Actual preparation, heat and personal preference vary; alcohol may intensify heat. Confirm served reference and dish."
+        }
+      }
+    },
+    {
+      "drinkId": "kim-crawford",
+      "before": null,
+      "pair": {
+        "dishId": "jambalaya",
+        "name": "Jambalaya",
+        "reason": "Juicy grapefruit, melon and lively acidity in the reference could provide bright contrast to savory rice, shrimp and tomatoes. Choose if the guest enjoys an assertive white and can tolerate the actual heat.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.kimcrawfordwines.com/products/sauvignon-blanc",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Core Sauvignon Blanc producer page rechecked 2026-12-29 describes grapefruit, melon and passionfruit palate, vibrant acidity and long finish.",
+          "dishFacts": "Regular Jambalaya in Lunch and Dinner is explicitly marked spicy: Shrimp, Andouille, Chicken, Okra, White Rice, Peppers, Tomatoes & Tasso. Crawfish or crabcake are optional additions, not assumed. Distinct from Gumbo Ya Ya and Étouffée; no actual heat, recipe, meat subtype, portion, current availability or allergen inference.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Core producer reference, not measured acidity, sugar or verified venue bottle/vintage. Actual preparation, heat and personal preference vary; alcohol may intensify heat. Confirm served reference and dish."
+        }
+      }
+    }
+  ]
+}

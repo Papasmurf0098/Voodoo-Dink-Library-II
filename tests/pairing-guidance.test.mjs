@@ -174,7 +174,7 @@ test('added dish suggestions preserve the exact original audit relationships and
     assert.deepEqual(original,baseline.get(entry.id),entry.id);
   }
   const addedKeys=[...expansion.additions,...wave2.additions,...wave3.additions,...wave4.additions,...wave5.additions,...wave6.additions,...wave7.additions,...wave8.additions,...wave9.additions,...wave10.additions,...wave11.additions,...wave12.additions,...wave13.additions,...wave14.additions,...wave15.additions,...reviewedAdditions].map(row=>row.drinkId+'|'+row.pair.dishId);
-  assert.equal(addedKeys.length,157);assert.equal(new Set(addedKeys).size,157);assert.ok(addedKeys.every(key=>!refined.has(key)));
+  assert.equal(addedKeys.length,162);assert.equal(new Set(addedKeys).size,162);assert.ok(addedKeys.every(key=>!refined.has(key)));
   assert.deepEqual(new Set([...addedKeys,...refined.keys()]),new Set(newPairs.map(row=>row.drinkId+'|'+row.pair.dishId)));
   for(const row of wave7.additions){
     const entry=get(row.drinkId),pair=entry.pairings.restaurant.find(p=>p.dishId===row.pair.dishId);
@@ -218,14 +218,14 @@ test('added dish suggestions preserve the exact original audit relationships and
     else assert.doesNotMatch(entry.research.flavorCheck.status,/unresolved|partial/i);
   }
   for(const dish of ['bbq-shrimp','caesar','cajun-crab-hushpuppies','salmon-tartare','carbonara','biscuits','gumbo','etouffee','jambalaya','holy-sunday']){
-    assert.equal(entries.filter(e=>!e.duplicateOf&&e.pairings.restaurant.some(p=>p.dishId===dish)).length,['cajun-crab-hushpuppies','carbonara'].includes(dish)?4:3,dish);
+    assert.equal(entries.filter(e=>!e.duplicateOf&&e.pairings.restaurant.some(p=>p.dishId===dish)).length,dish==='jambalaya'?8:['cajun-crab-hushpuppies','carbonara'].includes(dish)?4:3,dish);
   }
 });
 
 test('all formerly singleton dishes have a menu non-alcoholic alternative, with new spicy-dish cautions',()=>{
   for(const id of ['biscuits','gumbo','etouffee','jambalaya','holy-sunday']){
     const options=entries.filter(e=>!e.duplicateOf&&e.pairings.restaurant.some(p=>p.dishId===id));
-    assert.equal(options.length,3);
+    assert.equal(options.length,id==='jambalaya'?8:3);
     assert.ok(options.some(e=>['Mocktail','Soft Drink','Water'].includes(e.family)));
   }
   const amber=entries.find(e=>e.name==='Spearfish Amber');
