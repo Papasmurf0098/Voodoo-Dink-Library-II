@@ -9,7 +9,7 @@ test('food and pairing question examples precede optional full source guidance w
    assert.match(g.querySelector('.search-question-brief').textContent,/not.*allergen|not.*venue/is);
    fold.querySelector('summary').click();assert.equal(fold.open,true);fold.querySelector('summary').click();assert.equal(fold.open,false);
   }
-  const all=[...help.querySelectorAll('[data-action="search-question-example"]')];assert.equal(all.length,74);assert.equal(new Set(all.map(b=>b.dataset.example)).size,74);
+  const all=[...help.querySelectorAll('[data-action="search-question-example"]')];assert.equal(all.length,76);assert.equal(new Set(all.map(b=>b.dataset.example)).size,76);
   const button=groups[0].querySelector('[data-action="search-question-example"]'),query=button.textContent;
   button.click();assert.equal(help.open,false);assert.equal(u.$('#searchInput').value,query);assert.equal(new URL(u.win.location.href).searchParams.get('family'),'Wine');
  }finally{u.close();}
