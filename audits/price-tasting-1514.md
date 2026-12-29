@@ -81,3 +81,6 @@ Move the existing full-stage price-cohort Prepare action immediately after the s
 
 ### 1543 — verify immediate exact comparison answer and adjacent study
 Fixed public v80 honey-Aroma comparison scenario, numeric answer-heading geometry/focus, current candidate return access and adjacent-stage-study flag. No private names or queries in metrics. Red2; broad53 tested with two expected adjustment failures (new roster exact appended and synthetic geometry needed real positive rects), corrected; final47 per zone pass. Legacy fixture assertions version-only except exact one appended roster key; full CI still required.
+
+### 1544 — lowest/highest comparable recorded price with an exact tasting criterion
+Accept either order of explicit price superlative plus one affirmative recorded stage; no numeric budget or overall rank inferred. Existing comparable dated placement grouping receives only actual tasting matches. Tested citrus Palate two $7 Drafts equal; honey Aroma two $7 references have distinct placements (Drafts vs Bottles & Cans), correctly no comparable group; same criterion stage recovery and exact original return. Red3; broad85 per zone initially 84 pass (test expected a false shared group, corrected from exact source placement); final3/zone pass. 1543 restored environment legacy 116/zone pass after fresh dependency install using temporary npm cache.

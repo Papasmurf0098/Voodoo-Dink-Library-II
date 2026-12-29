@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1543;
+const APP_REVISION = 1544;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -4131,7 +4131,7 @@ function renderRegularPriceComparison(results,scope,active,priceQuery=null){
   const summary=details.querySelector('summary'),summaryLabel=(overview?(highest?'Highest':'Lowest')+' recorded amounts by placement':'Compare recorded amounts by placement')+(groups.length?' ('+groups.length+')':'');
   if(summary.textContent!==summaryLabel)summary.textContent=summaryLabel;
   const tableScope=regularPriceOverviewTableScope(priceQuery);
-  const scopeNote=details.querySelector('#drinkRegularPriceComparisonScope'),scopeLabel=(tableScope?'Reviewed suggestions for both '+tableScope.first.name+' and '+tableScope.second.name+' only. Library cards still match the first dish. ':'')+(priceQuery?'Only amounts matching your price question; same dated placement and unit.':'Only same dated placement and unit.')+' Specials, unmatched and single-record placements remain separate; not an overall rank.';
+  const scopeNote=details.querySelector('#drinkRegularPriceComparisonScope'),scopeLabel=(tableScope?'Reviewed suggestions for both '+tableScope.first.name+' and '+tableScope.second.name+' only. Library cards still match the first dish. ':'')+(priceQuery?'Only amounts matching your price question; same dated placement and unit.':'Only same dated placement and unit.')+' Specials, unmatched and single-record placements remain separate; not an overall rank.'+(priceQuery?.tastingStage?' Exact recorded '+priceQuery.tastingStage+' phrase: '+priceQuery.tastingPhrase+'. Separate price and tasting references; not verified venue taste.':'');
   if(scopeNote.textContent!==scopeLabel)scopeNote.textContent=scopeLabel;
   const money=(cents,unit)=>'$'+(cents/100).toFixed(cents%100?2:0)+(unit?' '+unit:'');
   const names=rows=>rows.slice(0,3).map(row=>row.entry.name).join(', ')+(rows.length>3?' +'+(rows.length-3)+' more':'');
