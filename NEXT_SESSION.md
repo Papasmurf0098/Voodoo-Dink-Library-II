@@ -1,4 +1,4 @@
-# Recovery
+# Recovery 813+
 5bd319828fd53d46ef3260225dbf658bd9587586
 a11131fe9a2fb52f9a66c20d8fb7ee7d8d403ba0
 6e756cbd97764b0c09c44cf71f44eeaba70b6e84
@@ -85,9 +85,9 @@ PR309: [1240](NEXT_SESSION_HISTORY_through-1240.md).
 [1209](NEXT_SESSION_HISTORY_through-1209.md)
 [1200](NEXT_SESSION_HISTORY_through-1200.md)
 [1194](NEXT_SESSION_HISTORY_through-1194.md)
-[1183](NEXT_SESSION_HISTORY_through-1183.md).
+[1183](NEXT_SESSION_HISTORY_through-1183.md)
 
-[1152](NEXT_SESSION_HISTORY_through-1152.md).
+[1152](NEXT_SESSION_HISTORY_through-1152.md)
 
 [1112 source ledger](audits/whiskey-menu-availability-2026-12-27.json): 33 dated qualifiers, seven unresolved.
 [1041](NEXT_SESSION_HISTORY_through-1041.md)
@@ -110,11 +110,11 @@ PR309: [1240](NEXT_SESSION_HISTORY_through-1240.md).
 [939](NEXT_SESSION_HISTORY_through-939.md)
 [929](NEXT_SESSION_HISTORY_through-929.md)
 [916 recovery](NEXT_SESSION_HISTORY_through-916.md)
-Baseline
+Baseline:
 - Audit:359/360,265 spirits;67/70 dishes,838 pairs;65 NA,301 supplements.
 - Preserve IDs/dates/originals/duplicate sync/local data/provenance/offline; no bottle/rate/allergen/flight inference.
 - 813: b6d3ec124cc991adae1304fdae677902e1fe982b; 296 independent samples.
-[499](NEXT_SESSION_HISTORY_through-499.md);[635](NEXT_SESSION_HISTORY_through-635.md);[710](NEXT_SESSION_HISTORY_through-710.md);[813](NEXT_SESSION_HISTORY_through-813.md);[899](NEXT_SESSION_HISTORY_through-899.md).
+[499](NEXT_SESSION_HISTORY_through-499.md);[635](NEXT_SESSION_HISTORY_through-635.md);[710](NEXT_SESSION_HISTORY_through-710.md);[813](NEXT_SESSION_HISTORY_through-813.md);[899](NEXT_SESSION_HISTORY_through-899.md)
 [1514–16](audits/price-tasting-1514.md).
 Candidate 1569
 Candidate 1570
@@ -133,3 +133,4 @@ Candidate 1582
 Candidate 1583
 Candidate 1584
 Candidate 1585
+Candidate 1586
