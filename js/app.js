@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1754;
+const APP_REVISION = 1757;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -655,12 +655,12 @@ function renderShell() {
           </label>
           <span id="labelChecklistSavedHome" hidden aria-hidden="true"></span>
           <div id="labelChecklistExport" class="label-checklist-export" hidden>
-            <button type="button" class="text-button service-label-check" data-action="copy-label-checklist" aria-controls="labelChecklistFallback" disabled>Copy label checklist</button>
-            <button type="button" class="text-button service-label-check" data-action="show-label-checklist" aria-controls="labelChecklistFallback" aria-expanded="false" disabled>Show text</button>
-            <small class="label-checklist-scope">All available profiles in Label checks, not just matching search results.</small>
+            <button type="button" class="text-button service-label-check" data-action="copy-label-checklist" aria-controls="labelChecklistFallback" aria-describedby="labelChecklistScope" disabled>Copy label checklist</button>
+            <button type="button" class="text-button service-label-check" data-action="show-label-checklist" aria-controls="labelChecklistFallback" aria-describedby="labelChecklistScope" aria-expanded="false" disabled>Show text</button>
+            <small id="labelChecklistScope" class="label-checklist-scope">All available profiles in Label checks, not just matching search results.</small>
             <div id="labelChecklistFallback" hidden>
               <label for="labelChecklistText">Label checklist text · select to copy</label>
-              <textarea id="labelChecklistText" rows="6" readonly></textarea>
+              <textarea id="labelChecklistText" rows="6" readonly aria-describedby="labelChecklistScope"></textarea>
               <button type="button" class="text-button service-label-check" data-action="hide-label-checklist">Hide checklist</button>
             </div>
           </div>
@@ -7965,8 +7965,13 @@ function cardMarkup(entry, index) {
   const alternateLabelCue=labelCue&&getAlternateStrengthReference(entry);
   const labelCueText=showIdentityReason?identityReason:alternateLabelCue?numericQuestionQualification(entry,activeExactStrengthQuery()?.unit==='proof'):'Check exact expression or release';
   const labelCueId='cardLabelCheck-'+entry.id;
+  // In the explicit conflict lens show both recorded figures in the normal
+  // strength footer; never substitute menu wording for the reference ABV.
+  const conflictCue=state.strengthScope==='menu-strength-conflict'?recordedStrengthConflict(entry):null;
+  const conflictCueId='cardStrengthConflict-'+entry.id;
   const descriptions=lookupRates?.length?['regularCardRate-'+entry.id,'drinkPriceLookupSummary']:programRate?['cardRate-'+entry.id,'drinkProgramPriceScope']:regularRate?['regularCardRate-'+entry.id,'drinkRegularPriceScope']:priceRecheck?['regularCardRate-'+entry.id+'-recheck']:[];
   if(labelCue)descriptions.push(labelCueId);
+  if(conflictCue)descriptions.push(conflictCueId);
   return `
     <article class="catalog-card" data-card-id="${escapeAttribute(entry.id)}" style="--card-order:${index % 8}">
       <div class="catalog-card__edge" aria-hidden="true"></div>
@@ -7988,7 +7993,7 @@ function cardMarkup(entry, index) {
       </div>
       <footer class="catalog-card__footer">
         <div class="micro-tags">${tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join('')}</div>
-        <div class="card-strength"><strong>${escapeHtml(strength || 'Not published')}</strong><small>${escapeHtml(strengthLabel)}</small>${strengthConflictBadge(entry)}${alternateLabelCue?'':selectionStrengthEvidenceMarkup(entry)}</div>
+        <div class="card-strength"${conflictCue?` id="${escapeAttribute(conflictCueId)}"`:""}><strong>${escapeHtml(strength || 'Not published')}</strong><small>${escapeHtml(strengthLabel)}</small>${conflictCue?`<span class="strength-conflict-badge">Menu differs · ${escapeHtml(conflictCue.menuAbv)}% menu ABV</span>`:strengthConflictBadge(entry)}${alternateLabelCue?'':selectionStrengthEvidenceMarkup(entry)}</div>
       </footer>
     </article>`;
 }
@@ -14543,7 +14548,7 @@ function labelIdentityContextLines(entry){
 function formatLabelChecklist(members,mode='saved',filterScope=''){
   const clean=value=>String(value||'').replace(/\s+/g,' ').trim();
   const candidates=mode==='candidates';
-  const intro='Voodoo · '+(mode==='profile'?'Profile label checklist':candidates?'Current label candidates':'Label checks')+' ('+members.length+(candidates?' matching profile':' available profile')+(members.length===1?'':'s')+')\n'+(candidates?(filterScope==='label-identity-needed'?'Exact identity or expression unresolved only. ':filterScope==='menu-strength-conflict'?'Menu/product ABV conflicts only. ':'')+'Current selection only; not automatically saved. ':'')+(mode==='profile'?'One exact reference; not automatically saved. ':'')+'Recorded references only, not confirmation of the served bottle, keg or stock. Fill in the actual observed labels.';
+  const intro='Voodoo · '+(mode==='profile'?'Profile label checklist':candidates?(filterScope==='menu-strength-conflict'?'Menu/product ABV conflicts':'Current label candidates'):'Label checks')+' ('+members.length+(candidates?' matching profile':' available profile')+(members.length===1?'':'s')+')\n'+(candidates?(filterScope==='label-identity-needed'?'Exact identity or expression unresolved only. ':filterScope==='menu-strength-conflict'?'Menu/product ABV conflicts only. ':'')+'Current selection only; not automatically saved. ':'')+(mode==='profile'?'One exact reference; not automatically saved. ':'')+'Recorded references only, not confirmation of the served bottle, keg or stock. Fill in the actual observed labels.';
   return [intro,...members.map((e,i)=>{
     const conflict=recordedStrengthConflict(e);
     const reason=conflict?'Menu reference '+conflict.menuAbv+'% ABV; product reference '+conflict.referenceAbv+'% ABV. Verify served package or keg.':
