@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-29",
+  "dishId": "roast-chicken",
+  "reviewType": "existing source-scoped editorial pairing review",
+  "menuReference": {
+    "url": "https://voodoobayou.com/menu/",
+    "scope": "Regular Brick Oven Roasted Chicken lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). The separate shared steak service header is not this chicken preparation; actual portion, ingredient amounts, seasoning and cooking details are not specified."
+  },
+  "principles": [
+    {
+      "url": "https://www.wsetglobal.com/news-insights/insight-opinion/beer-and-food-pairing-basics/",
+      "scope": "WSET general beer pairing guidance describes matching intensity and finding common or contrasting flavors, not testing this exact dish and beer."
+    }
+  ],
+  "items": [
+    {
+      "drinkId": "black-magic-lemonade",
+      "drinkSourceRechecked": "2026-12-29",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "roast-chicken",
+        "name": "Brick Oven Roasted Chicken",
+        "reason": "Rosemary and bourbon meet the herb butter and bourbon jus; blackberry and lemon add contrast.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "roast-chicken",
+        "name": "Brick Oven Roasted Chicken",
+        "reason": "Rosemary and Benchmark Bourbon could echo the herb butter and bourbon jus; the recorded blackberry and lemon provide fruit and tart contrast.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/black-magic-lemonade.pdf",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Original training sheet lists blackberries, lemon juice, rosemary syrup and Benchmark Bourbon with pellet ice and torched rosemary through a lemon wheel. Retrieved menu names Benchmark Bourbon, blackberries, lemon and torched rosemary.",
+          "dishFacts": "Regular Brick Oven Roasted Chicken lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). The separate shared steak service header is not this chicken preparation; actual portion, ingredient amounts, seasoning and cooking details are not specified.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Ingredient-based expectation, not measured cocktail balance or smoke flavor. The torched garnish is not evidence of a smoke-flavored bourbon. Menu and infused batch training remain separate; actual dilution, measures and strength not confirmed. The suggested contrast depends on the actual served drink and preparation; confirm both."
+        }
+      }
+    },
+    {
+      "drinkId": "voodoo-child",
+      "drinkSourceRechecked": "2026-12-29",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "roast-chicken",
+        "name": "Brick Oven Roasted Chicken",
+        "reason": "If this historical recipe is served: cinnamon and whiskey link to bourbon jus, while citrus adds brightness.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "roast-chicken",
+        "name": "Brick Oven Roasted Chicken",
+        "reason": "If the historical recipe is available, cinnamon demerara and the whiskey combination could echo bourbon jus; yuzu, pomegranate and blood orange would contrast the savory roast.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/voodoo-child.pdf",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Original Voodoo Child sheet lists yuzu, pomegranate, cinnamon demerara, blood orange puree, Bulleit Bourbon, Macallan 12, egg white and activated charcoal in a batched build.",
+          "dishFacts": "Regular Brick Oven Roasted Chicken lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). The separate shared steak service header is not this chicken preparation; actual portion, ingredient amounts, seasoning and cooking details are not specified.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Historical recipe only, not confirmed on the current retrieved menu. Ingredient-based expectation; activated charcoal does not establish smoky flavor. Exact batch and served whiskey expression, dilution and strength unresolved; egg white is a historical recipe ingredient, not a dietary guarantee. The suggested contrast depends on the actual served drink and preparation; confirm both."
+        }
+      }
+    },
+    {
+      "drinkId": "spearfish-amber",
+      "drinkSourceRechecked": "2026-12-29",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "roast-chicken",
+        "name": "Brick Oven Roasted Chicken",
+        "reason": "If the pour matches the reference, gentle caramel/toffee malt impressions can complement browned chicken and bourbon jus; herb butter supplies savory contrast. Editorial suggestion.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "roast-chicken",
+        "name": "Brick Oven Roasted Chicken",
+        "reason": "Caramel and toffee impressions can echo browned chicken and bourbon jus, while the slight hop note in the finish provides a contrasting bitter edge.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://floridakeysbrewingco.com/kegs/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Florida Keys Brewing Company’s keg page describes Spearfish Amber as American amber ale with subtle caramel/toffee impressions and a slight hop note on the finish. The seasonal page separately names a hop backbone.",
+          "dishFacts": "Regular Brick Oven Roasted Chicken lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). The separate shared steak service header is not this chicken preparation; actual portion, ingredient amounts, seasoning and cooking details are not specified.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Spearfish Amber reference, not Hurricane Hole Irish Red or its whiskey barrel-aged variant. No claim of barrel aging, malt quantities or current venue keg, package, ABV or availability; the slight hop note does not establish a measured bitterness or intensity. The suggested contrast depends on the actual served drink and preparation; confirm both. WSET general beer pairing guidance describes matching intensity and finding common or contrasting flavors, not testing this exact dish and beer.",
+          "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/beer-and-food-pairing-basics/"
+        }
+      }
+    },
+    {
+      "drinkId": "blackberry-lemonade",
+      "drinkSourceRechecked": "2026-12-29",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "roast-chicken",
+        "name": "Brick Oven Roasted Chicken",
+        "reason": "Rosemary connects with herb butter; blackberry and lemon contrast with the rich jus.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "roast-chicken",
+        "name": "Brick Oven Roasted Chicken",
+        "reason": "Rosemary could connect to the herb butter, and the blackberries and lemon can offer fruit and tart contrast to bourbon jus without selecting an alcoholic menu drink.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://voodoobayou.com/menu/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Retrieved menu’s nonalcoholic section names Blackberry Lemonade with blackberries, lemon and torched rosemary. No batch measures or tasting stages are supplied.",
+          "dishFacts": "Regular Brick Oven Roasted Chicken lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). The separate shared steak service header is not this chicken preparation; actual portion, ingredient amounts, seasoning and cooking details are not specified.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Menu-designated nonalcoholic option, not an independently verified ABV or dietary guarantee. Ingredient-based expectation only; no actual sweetness, smoke flavor, sugar, strength or preparation quantities inferred. The suggested contrast depends on the actual served drink and preparation; confirm both."
+        }
+      }
+    },
+    {
+      "drinkId": "makers-mark",
+      "drinkSourceRechecked": "2026-12-29",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "roast-chicken",
+        "name": "Brick Oven Roasted Chicken",
+        "reason": "Bourbon jus bridges the barrel flavors; herb butter and roasted chicken add a savory contrast.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "roast-chicken",
+        "name": "Brick Oven Roasted Chicken",
+        "reason": "Oak and vanilla on the palate may echo the bourbon jus, while the creamy, softly spiced finish offers contrast to the savory chicken and herb butter.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.makersmark.com/en-us/bourbons/makers-mark",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "drinkFacts": "Maker’s Mark producer for original Kentucky Straight Bourbon separates sweet oak, vanilla, fruit and wheat in the nose, oak/vanilla/fruit taste, and a creamy clean softly spiced finish.",
+          "dishFacts": "Regular Brick Oven Roasted Chicken lists Bourbon Jus, Herb Butter, White Rice and Smokey Collards (contains pork). The separate shared steak service header is not this chicken preparation; actual portion, ingredient amounts, seasoning and cooking details are not specified.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Original Maker’s Mark, not Maker’s Mark 46, Cask Strength or Wood Finishing Series. Sensory sweetness is not a sugar-content claim; the bourbon in the jus is not established as this brand or proof. The suggested contrast depends on the actual served drink and preparation; confirm both."
+        }
+      }
+    }
+  ]
+}
