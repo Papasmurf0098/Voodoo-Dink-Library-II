@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1707;
+const APP_REVISION = 1708;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -13234,10 +13234,13 @@ function pairingShortlistCopyText(target){
       'Recorded regular price: '+rate.rate+(quote.unit?'':' (unit not stated)')+' · '+(rate.section==='brunch'?'Brunch · ':'')+rate.heading+(rate.window?' · '+rate.window:'')+' · checked '+rate.checkedAt,
       'Price source: '+priceSource]);
     for(const {dish,pair} of pairs){
-      const review=pair.editorialReview,links=new Set([pair.sourceUrl,review?.drinkSourceUrl,review?.foodSourceUrl,review?.principleSourceUrl].map(safeUrl).filter(Boolean));
+      const review=pair.editorialReview,links=new Map();
+      for(const [role,raw] of [['Pairing source',pair.sourceUrl],['Menu components source',review?.foodSourceUrl],['Drink reference source',review?.drinkSourceUrl],['General pairing guidance source',review?.principleSourceUrl]]){
+        const url=safeUrl(raw);if(!url)continue;const roles=links.get(url)||[];roles.push(role);links.set(url,roles);
+      }
       blocks.push(['Pairing with '+dish.name+': '+pair.reason,...pairingGuidance(entry,pair).map(note=>'Consider: '+note),
-        ...(review?[review.scope,...(review.checkedAt?['Pairing review date '+review.checkedAt]:[])]:['Recorded catalog rationale; no separate item-specific editorial review.']),
-        ...[...links].map(url=>'Pairing source: '+url)]);
+        ...(review?[...(review.checkedAt?['Pairing review date '+review.checkedAt]:[]),'Drink reference: '+review.drinkFacts,'Menu components: '+review.dishFacts,'Scope: '+review.scope]:['Recorded catalog rationale; no separate item-specific editorial review.']),
+        ...[...links].map(([url,roles])=>roles.join(' · ')+': '+url)]);
     }
   }
   return ['Reviewed drink shortlist · '+dishes.map(dish=>dish.name).join(' and '),
