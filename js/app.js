@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1718;
+const APP_REVISION = 1719;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -1290,6 +1290,13 @@ function bindEvents() {
     focusSubmittedSearch();
   });
 
+  const examplePanel=document.getElementById('dishExamples');
+  examplePanel.addEventListener('toggle',()=>{
+    if(examplePanel.open)return;
+    const controls=dishExampleCopyControls(),focused=controls.fallback.contains(document.activeElement);
+    ++dishExampleCopySequence;clearProfileCopyFallback(controls);
+    if(focused&&!examplePanel.hidden)examplePanel.querySelector('summary').focus({preventScroll:true});
+  });
   const table=document.querySelector('#tablePairing');
   table.addEventListener('toggle',()=>{
     if(table.hidden||!tablePairing||tablePairing.primary!==state.dish||tablePairing.open===table.open)return;
@@ -7625,6 +7632,11 @@ function dishExampleCopyText(picks){
 }
 function renderDishExampleCopy(picks){
   const {host,button,fallback}=dishExampleCopyControls(),text=dishExampleCopyText(picks);
+  const label=text?'Copy '+picks.length+' reviewed examples':'Copy reviewed examples';
+  if(button.textContent!==label)button.textContent=label;
+  const dish=text?state.food.find(item=>item.id===state.dish):null,accessible=dish?label+' for '+dish.name:'';
+  if(accessible&&button.getAttribute('aria-label')!==accessible)button.setAttribute('aria-label',accessible);
+  else if(!accessible&&button.hasAttribute('aria-label'))button.removeAttribute('aria-label');
   if(text!==dishExampleCopySignature){
     const focused=host.contains(document.activeElement);
     dishExampleCopySignature=text;++dishExampleCopySequence;
