@@ -771,7 +771,6 @@ function renderShell() {
             <button type="button" class="text-button dish-kids-jump" data-action="table-ordering-reference" hidden>Open ordering reference</button>
             <label for="tablePairingSelect">Second dish</label>
             <select id="tablePairingSelect" class="select-control" aria-describedby="tablePairingCount"><option value="">Choose a second dish</option></select>
-            <p id="tableItemSourceCount" class="table-pairing-note" hidden></p>
             <p id="tablePairingCount" role="status" aria-atomic="true"></p>
             <details id="tablePairingSeparateNonalcoholic" class="table-separate-nonalcoholic" hidden>
               <summary aria-describedby="tablePairingCount">Separate non-alcoholic options</summary>
@@ -800,6 +799,7 @@ function renderShell() {
             <button type="button" class="text-button" data-action="table-pairing-swap" hidden>Swap dishes</button>
             <button type="button" class="text-button" data-action="table-pairing-clear" hidden>Clear second dish</button>
 
+            <p id="tableItemSourceCount" class="table-pairing-note" hidden></p>
             <p id="tablePairingMenuContext" class="table-pairing-note" hidden></p>
             <div id="tableSecondRegularPrices" hidden></div>
             <div id="tableSecondRegularOptions" hidden></div>
