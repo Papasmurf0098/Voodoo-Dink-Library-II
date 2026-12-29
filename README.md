@@ -16,7 +16,7 @@ Verified1730: [PR384](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pu
 
 No accounts/keys/telemetry/fees; local saves/merge restore; preserve unreadable `nightcap:v2:*`/backups.
 
-Offline repair;25 evictable PDFs(14MB); reopen after update. iPhone unverified.
+Offline repair;25 evictable PDFs(14MB); reopen on update. iPhone unverified.
 
 ## Dev
 
@@ -30,7 +30,7 @@ git diff --check
 cmp data/drinks.json drinks.json
 ```
 
-Static; CI22/NY,24/UTC,4 shards/zone; local whole. [QA](tests/browser/layout.html): simulated.
+CI22/NY,24/UTC,4 shards/zone; local whole. [QA](tests/browser/layout.html): simulated.
 
 `data/`; PDFs `assets/build-sheets/`.
 
