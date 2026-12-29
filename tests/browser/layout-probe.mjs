@@ -146,6 +146,8 @@ export const SCENARIOS=Object.freeze({
   'profile-label-checklist':'../../?drink=bud-light',
   'special-combo-copy':'../../?dish=cajun-fries-lunch-special',
   'special-detail-copy':'../../?dish=raw-oysters&q=What+is+in+House-Smoked+Angus+Prime+Rib%3F',
+  'related-ribeye-reader':'../../?drink=eagle-rare-10-year&dish=ribeye',
+  'related-large-roster':'../../?drink=woodford-reserve-kentucky-straight-bourbon-whiskey&dish=roast-chicken',
 });
 // Test-only root text scaling. It is not iOS Dynamic Type, page zoom, or
 // a guarantee that px-based app text responds to this simulation.
@@ -196,6 +198,12 @@ function focusKind(el){
     ['#foodProgramQueryRetry','menu-retry'],
     ['.profile-back','profile-close'],
     ['[data-profile-note]','product-note-link'],
+    ['.related-card','related-card'],
+    ['[data-action="show-more-reviewed-related"]','related-more'],
+    ['[data-action="show-first-reviewed-related"]','related-first'],
+    ['[data-action="related-return-copy"]','related-return-copy'],
+    ['[data-action="copy-reviewed-related"]','related-copy'],
+    ['[data-action="jump-requested-pairing"]','requested-pairing-jump'],
     ['.profile-panel button,.profile-panel a,.profile-panel input,.profile-panel summary','profile-control'],
     ['#profileLayer','profile-layer'],
     ['input,textarea,select','input'],
@@ -220,7 +228,7 @@ export function startFocusTrace(frame){
   const focus=event=>sample(event.type,focusKind(event.target));
   const click=event=>{
     const kind=focusKind(event.target);
-    if(!['product-result','catalog-card','profile-close','product-note-link','profile-control','name-choice','menu-name-choice','comparison-first-choice','name-choice-return','food-answer','pairing-answer','table-separate-summary','table-separate-option','table-separate-search','table-separate-more','table-separate-second-jump','table-separate-first-return','table-first-price-jump','table-first-price-return','table-separate-reason','table-separate-price-scan','separate-budget-cue','separate-budget-return','named-study-action','direct-answer','menu-retry'].includes(kind))return;
+    if(!['product-result','catalog-card','profile-close','product-note-link','profile-control','name-choice','menu-name-choice','comparison-first-choice','name-choice-return','food-answer','pairing-answer','table-separate-summary','table-separate-option','table-separate-search','table-separate-more','table-separate-second-jump','table-separate-first-return','table-first-price-jump','table-first-price-return','table-separate-reason','table-separate-price-scan','separate-budget-cue','separate-budget-return','named-study-action','direct-answer','menu-retry','related-card','related-more','related-first','related-return-copy','related-copy','requested-pairing-jump'].includes(kind))return;
     sample('click',kind);
     const frameId=win.requestAnimationFrame(()=>{frames.delete(frameId);sample('frame',kind);});
     frames.add(frameId);
@@ -590,7 +598,7 @@ export function measureLayout(frame){
     const heading=head.getBoundingClientRect(),first=card.getBoundingClientRect(),paragraphs=[...area.querySelectorAll(':scope > p')].filter(visible);
     return {headingToCard:Math.round(first.top-heading.bottom),paragraphCount:paragraphs.length,paragraphHeight:Math.round(paragraphs.reduce((n,p)=>n+p.getBoundingClientRect().height,0)),cardClient:card.clientWidth,cardScroll:card.scrollWidth};
   })();
-  const relatedPairingAccess=measureNameChoiceAccess(doc,win,visible,'#profileRelated .related-card,[data-action="copy-reviewed-related"],[data-action="compare-previous-related"]',{clipReader:true});
+  const relatedPairingAccess=measureNameChoiceAccess(doc,win,visible,'#profileRelated .related-card,[data-action="copy-reviewed-related"],[data-action="compare-previous-related"],[data-action="show-more-reviewed-related"],[data-action="show-first-reviewed-related"],[data-action="related-return-copy"],[data-action="jump-requested-pairing"]',{clipReader:true});
   const shortlistEvidenceGeometry=measureShortlistEvidenceGeometry(doc,visible),shortlistProfileAccess=measureNameChoiceAccess(doc,win,visible,'#pairingShortlistNames button,#pairingShortlistPricedNames button'),shortlistGapAccess=measureNameChoiceAccess(doc,win,visible,'#pairingShortlistGapReview summary,#pairingShortlistGapRows button');
   return {ready:true,labelScopeAccess,labelChecklistControlAccess,labelChecklistTextAccess,labelCardActionAccess,profileLabelCopyAccess,menuReferenceCopyAccess,relatedPairingAccess,shortlistEvidenceGeometry,shortlistProfileAccess,shortlistGapAccess,priceStageRecoveryAccess,priceTastingGeometry,comparePriceTastingSourceAccess,comparePriceTasteShortcutAccess,comparePriceTasteAnswerGeometry,comparePriceTasteReturnAccess,comparePriceTasteStudyAdjacent,comparePriceStageAccess,namedMealStudyActionAccess,namedMealStudyAfterSource,namedMealStudyGap,namedStudyActionAccess,namedStudyAnswerAccess,namedStudyActionOrder,namedStudyActionGap,directAnswerBlockGeometry,brunchProfileShortcutBlockGeometry,brunchProfileShortcutAccess,namedBrunchOtherRateAccess,namedBrunchRegularReturnAccess,separateTableSummaryAccess,separateTableOptionsAccess,separateTableCountScope,separateTableSearchAccess,separateTableMoreAccess,separateTableJumpAccess,separateTableReturnAccess,separateTableHeadingGap,separateTableReasonAccess,separateTableReasonsOpen,separateTableScanAccess,separateTablePriceReveal,separateFirstPriceNavigation,separateFirstPricePending,separateFirstPriceJumpAccess,separateFirstPriceReturnAccess,separateTableScanPriceCount,separateTableScanRecheckCount,separateTableScanScope,separateBudgetCueAccess,separateBudgetReturnAccess,compoundPriceRecoveryAccess,compoundPriceReturnAccess,tablePriceRecoveryGeometry,collectionPriceReturnAccess,collectionPriceReturnScope,priceNoticeGeometry,priceNoticeDetailAccess,dishWordingPriceClearAccess,dishWordingPriceReturnAccess,dishMealPriceSourceAccess,regularServingAnswerAccess,regularServingSourceAccess,regularServingReturnAccess,servingComparisonGeometry,dishMealRosterSourceAccess,foodPairPricePairingAccess,foodPairPriceReturnAccess,strengthTastingClearAccess,strengthTastingStageAccess,wordTastingStageAccess,strengthTastingReturnAccess,dishStrengthLimitClearAccess,tableStrengthLimitClearAccess,tableStrengthStageAccess,namedTastingStageAccess,twoStageCompareAnswerAccess,twoStageCompareSourceAccess,crossStageReaderGeometry,crossStageAlternativeAccess,crossStagePreviewAccess,pairingQueryJumpAccess,pairingQueryBackAccess,pairingWordAlternativeAccess,pairingWordAlternativeBeforeAnswer,regularPriceComparisonGeometry,regularPriceComparisonAccess,regularPriceComparisonSourceAccess,regularPriceGroupDisclosureAccess,regularPriceMemberAccess,viewport,viewportHeight:win.innerHeight,documentWidth,titleMetrics,readerHeight,profileChromeMetrics:measureProfileChrome(doc,win),comparisonStudyAccess:measureComparisonStudyAccess(doc,win,visible),nameChoiceAccess:measureNameChoiceAccess(doc,win,visible),nameChoiceScope:measureNameChoiceScope(doc,win,visible),menuChoiceAccess:measureNameChoiceAccess(doc,win,visible,MENU_CHOICE_BUTTONS),menuChoiceScope:measureNameChoiceScope(doc,win,visible,MENU_CHOICE_BUTTONS,'menuPriceNameChoiceTitle'),firstComparisonChoiceAccess:measureNameChoiceAccess(doc,win,visible,FIRST_COMPARISON_CHOICE_BUTTONS),firstComparisonChoiceScope:measureNameChoiceScope(doc,win,visible,FIRST_COMPARISON_CHOICE_BUTTONS,'comparisonFirstNameTitle'),nameChoiceReturnAccess:measureNameChoiceAccess(doc,win,visible,'#nameChoiceReturn'),rootFontSize:win.getComputedStyle(doc.documentElement).fontSize,readingMetrics,studyExampleMetrics,documentScrollWidth:doc.documentElement.scrollWidth,
     bodyScrollWidth:doc.body.scrollWidth,containerCount:boxes.length,issues:boxes.filter(x=>x.issue),
