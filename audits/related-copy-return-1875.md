@@ -1,0 +1,2 @@
+# Reciprocal copy shortcut for expanded related reader 1875
+Actual1871 verified Eagle Rare/Ribeye expands from six to eleven exact choices, but copy remains above a potentially long list; maximum eligible scope is104. Candidate adds a single footer return to the existing exact copy control only when expanded. One tap focuses the existing action without copying, changing scope, rank, list size or route. Same-entry reload retains the semantic focus and expanded selection only when exact scope validates. Synthetic tests pass both zones; physical interaction unverified.

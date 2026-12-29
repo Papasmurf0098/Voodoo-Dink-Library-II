@@ -1,0 +1,19 @@
+{
+  "queriesPerRun": 400,
+  "scopes": 4,
+  "rows": 3300,
+  "outputSha256": "7bd88061e5041ac43c96fa17a3dea883d0b6136378102f53f4994065e907c4dc",
+  "rawMs": [
+    1061.43,
+    957.81,
+    962.83
+  ],
+  "cachedMs": [
+    4.83,
+    5.05,
+    4.52
+  ],
+  "medianRawMs": 962.83,
+  "medianCachedMs": 4.83,
+  "note": "Synthetic Node process including result hashing; not physical device latency."
+}

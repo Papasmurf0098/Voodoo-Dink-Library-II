@@ -1,0 +1,2 @@
+# Return expanded related choices to first six 1872
+An expanded exact reviewed reader may contain many cards. Add a reciprocal explicit “Show first 6 reviewed choices” only when expanded; retains scoped rank and returns focus to first card, resets same-entry visible copy count and removes stale manual fallback. Default six and ordinary unscoped browse unchanged. Synthetic Eagle/Ribeye 6→11→6, same-route, copy and reload pass both zones; actual layout pending.
