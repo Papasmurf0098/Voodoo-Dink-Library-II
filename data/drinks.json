@@ -51875,9 +51875,19 @@
           {
             "dishId": "frenchmen-fried-oysters",
             "name": "Frenchmen Fried Oysters",
-            "reason": "The reference’s delicate citrus scent and vine-peach palate offer fruit contrast to honeydew and green-goddess flavors; fine bubbles contrast the fried coating.",
+            "reason": "Fine bubbles contrast the fried coating; vine peach and other white-fruit flavors complement the honeydew, while citrus on the nose sits alongside the white balsamic.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.laurent-perrier.com/en/champagnes/la-cuvee/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-wine-with-your-favourite-takeaway-meals/",
+              "drinkFacts": "The La Cuvée producer describes delicate citrus and floral aromas, a peach and white-fruit palate, persistent mousse and a fresh, fruit-led close.",
+              "dishFacts": "The recorded Frenchmen Fried Oysters menu description lists compressed honeydew, white balsamic vinegar and green goddess.",
+              "scope": "Conditional editorial suggestion using the exact beverage reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; confirm the served product."
+            }
           },
           {
             "dishId": "eggs",
@@ -52247,9 +52257,19 @@
           {
             "dishId": "frenchmen-fried-oysters",
             "name": "Frenchmen Fried Oysters",
-            "reason": "If Brut is poured, the bubbles can cut through fried oysters; fruit notes may echo the honeydew accompaniment.",
+            "reason": "If the Brut bottling is poured, lychee and gentle sweetness sit beside the honeydew, while the sparkling texture contrasts the fried oyster coating.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://garciacarrionusa.com/wp-content/uploads/2024/09/Opera-Prima-SparklingSPARKLING-WINE-OPERA-PRIMA_Part2.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-wine-with-your-favourite-takeaway-meals/",
+              "drinkFacts": "The Opera Prima Brut technical sheet describes pear and citrus aroma, lychee flavor, gentle sweetness and effervescence.",
+              "dishFacts": "The recorded Frenchmen Fried Oysters menu description lists compressed honeydew, white balsamic vinegar and green goddess.",
+              "scope": "Conditional editorial suggestion using the exact beverage reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; confirm the served product. Only the reviewed Brut expression is supported; confirm the exact venue bottle."
+            }
           },
           {
             "dishId": "eggs",
@@ -52551,9 +52571,19 @@
           {
             "dishId": "frenchmen-fried-oysters",
             "name": "Frenchmen Fried Oysters",
-            "reason": "Freshness contrasts the fried oyster coating; buttery brioche aroma supplies a pastry-like echo, while honeydew and green goddess add the dish's own fruit and herb notes.",
+            "reason": "A crisp entry contrasts the fried coating; the buttery brioche aroma echoes browned crust, and floral and fruit aromas sit beside honeydew.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.perrier-jouet.com/en-us/champagnes/grand-brut",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-wine-with-your-favourite-takeaway-meals/",
+              "drinkFacts": "The Grand Brut producer describes floral and fruit aromas with buttery bread and vanilla, a light crisp entry and a rich lingering finish.",
+              "dishFacts": "The recorded Frenchmen Fried Oysters menu description lists compressed honeydew, white balsamic vinegar and green goddess.",
+              "scope": "Conditional editorial suggestion using the exact beverage reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; confirm the served product."
+            }
           },
           {
             "dishId": "eggs",
@@ -52776,9 +52806,19 @@
           {
             "dishId": "frenchmen-fried-oysters",
             "name": "Frenchmen Fried Oysters",
-            "reason": "Fine mousse contrasts fried oyster coating; bread and toasted almond impressions provide a savory-leaning aromatic connection to the fried texture while honeydew adds fruit.",
+            "reason": "Lively fine mousse contrasts fried oysters; brioche and honey on the palate echo the browned coating and honeydew, with a toasted almond finish adding a nutty accent.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://medias.taittinger.com/files/user-1/en-brut-reserve-6a214cfa2cf46000961037.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-wine-with-your-favourite-takeaway-meals/",
+              "drinkFacts": "The Brut Réserve producer sheet describes persistent fine bubbles, brioche, honey and vanilla flavors and a long finish with lightly toasted almond.",
+              "dishFacts": "The recorded Frenchmen Fried Oysters menu description lists compressed honeydew, white balsamic vinegar and green goddess.",
+              "scope": "Conditional editorial suggestion using the exact beverage reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; confirm the served product."
+            }
           },
           {
             "dishId": "eggs",
@@ -53018,9 +53058,19 @@
           {
             "dishId": "frenchmen-fried-oysters",
             "name": "Frenchmen Fried Oysters",
-            "reason": "Pear and peach impressions sit alongside the dish’s honeydew; lively bubbles contrast fried oyster coating and the pastry note echoes its browned crust.",
+            "reason": "Pear and peach flavors echo the honeydew, while pastry notes complement the browned coating. Fine persistent bubbles provide a contrasting texture.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.veuveclicquot.com/en-us/veuve-clicquot-yellow-label-brut-champagne-11003681.html",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-wine-with-your-favourite-takeaway-meals/",
+              "drinkFacts": "The Yellow Label producer describes pear, peach, pastry and dried fruit flavors with sustained effervescence and a fresh structured style.",
+              "dishFacts": "The recorded Frenchmen Fried Oysters menu description lists compressed honeydew, white balsamic vinegar and green goddess.",
+              "scope": "Conditional editorial suggestion using the exact beverage reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; confirm the served product."
+            }
           },
           {
             "dishId": "eggs",
@@ -53233,9 +53283,19 @@
           {
             "dishId": "frenchmen-fried-oysters",
             "name": "Frenchmen Fried Oysters",
-            "reason": "Red-fruit impressions offer contrast to savory fried oysters; the biscuit and toast character suggests a link with browned coating and freshness with the green goddess.",
+            "reason": "Red-fruit and pastry impressions contrast the savory oysters and pale melon; biscuit and toast on the nose echo the browned coating, with a fresh structured palate.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.veuveclicquot.com/en-us/veuve-clicquot-rose-champagne-1100471.html",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-wine-with-your-favourite-takeaway-meals/",
+              "drinkFacts": "The Brut Rosé producer describes red and dark fruit and biscuit/toast aromas, followed by a red-fruit and pastry-led palate with freshness and structure.",
+              "dishFacts": "The recorded Frenchmen Fried Oysters menu description lists compressed honeydew, white balsamic vinegar and green goddess.",
+              "scope": "Conditional editorial suggestion using the exact beverage reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; confirm the served product."
+            }
           },
           {
             "dishId": "eggs",
@@ -53440,9 +53500,19 @@
           {
             "dishId": "frenchmen-fried-oysters",
             "name": "Frenchmen Fried Oysters",
-            "reason": "Bright red-berry impressions offer contrast to honeydew and the savory oysters; the fresh entry contrasts the fried texture.",
+            "reason": "A fresh entry and red-berry palate offer a contrast to honeydew and the savory oysters; the rounded texture sits beside the crisp fried coating.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.laurent-perrier.com/en/champagnes/cuvee-rose/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-wine-with-your-favourite-takeaway-meals/",
+              "drinkFacts": "The Cuvée Rosé producer describes red-fruit aromas, fresh attack and a supple palate reminiscent of ripe red berries.",
+              "dishFacts": "The recorded Frenchmen Fried Oysters menu description lists compressed honeydew, white balsamic vinegar and green goddess.",
+              "scope": "Conditional editorial suggestion using the exact beverage reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; confirm the served product."
+            }
           },
           {
             "dishId": "eggs",
@@ -53651,9 +53721,19 @@
           {
             "dishId": "frenchmen-fried-oysters",
             "name": "Frenchmen Fried Oysters",
-            "reason": "Pear and apple impressions complement honeydew; the fine bubbles contrast the fried coating, and cereal or brioche aromas supply a toasted-grain echo.",
+            "reason": "Pear, peach and apple sit alongside the honeydew; citrus freshness and fine bubbles contrast the fried coating, and brioche and cereal aromas echo browned crust.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.moet.com/en-us/moet-imperial",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-wine-with-your-favourite-takeaway-meals/",
+              "drinkFacts": "The Brut Impérial producer describes white-fleshed fruit on the palate, citrus liveliness and fine bubbles; cereal, brioche and nut scents are aromatic notes.",
+              "dishFacts": "The recorded Frenchmen Fried Oysters menu description lists compressed honeydew, white balsamic vinegar and green goddess.",
+              "scope": "Conditional editorial suggestion using the exact beverage reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; confirm the served product."
+            }
           },
           {
             "dishId": "eggs",
@@ -63061,8 +63141,19 @@
           {
             "dishId": "frenchmen-fried-oysters",
             "name": "Frenchmen Fried Oysters",
-            "reason": "Freshness and carbonation or acidity contrast with the fried coating; honeydew and green goddess add fruit and herbal notes.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Balanced malt and mild hop bitterness contrast the fried coating; the dry finish can keep the honeydew and dressing in focus.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.abdraught.com/assets/pdf/BEER_BRAND_PROFILES_4-16-2024_003.pdf#page=5",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.craftbeer.com/wp-content/uploads/CB_Food_Course/BeerAndFoodCourse_LR.pdf#page=54",
+              "drinkFacts": "The 2024 producer trade sheet, Stella page 5, describes a medium body, gentle malt and floral-hop aroma, balanced malt/hops and a quick dry finish.",
+              "dishFacts": "The recorded Frenchmen Fried Oysters menu description lists compressed honeydew, white balsamic vinegar and green goddess.",
+              "scope": "Conditional editorial suggestion using the exact beverage reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; confirm the served product. Trade sheet describes a reference beer, not the venue keg. No venue strength change."
+            }
           },
           {
             "dishId": "bbq-shrimp",
@@ -65065,8 +65156,19 @@
           {
             "dishId": "frenchmen-fried-oysters",
             "name": "Frenchmen Fried Oysters",
-            "reason": "Freshness and carbonation or acidity contrast with the fried coating; honeydew and green goddess add fruit and herbal notes.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Light body and crisp bitterness can refresh after the fried coating; subtle citrus aroma and gentle malt sweetness sit beside the white balsamic and honeydew.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.abdraught.com/assets/pdf/BEER_BRAND_PROFILES_4-16-2024_003.pdf#page=4",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.craftbeer.com/wp-content/uploads/CB_Food_Course/BeerAndFoodCourse_LR.pdf#page=54",
+              "drinkFacts": "The 2024 producer trade sheet, Michelob Ultra page 4, describes subtle citrus and malt scent, modest fruity character with malt sweetness and bitter contrast, light body and a smooth crisp close.",
+              "dishFacts": "The recorded Frenchmen Fried Oysters menu description lists compressed honeydew, white balsamic vinegar and green goddess.",
+              "scope": "Conditional editorial suggestion using the exact beverage reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; confirm the served product. Trade sheet describes a reference beer, not the venue package. No venue strength change."
+            }
           }
         ]
       },
@@ -69966,8 +70068,19 @@
           {
             "dishId": "frenchmen-fried-oysters",
             "name": "Frenchmen Fried Oysters",
-            "reason": "Freshness and carbonation or acidity contrast with the fried coating; honeydew and green goddess add fruit and herbal notes.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "An expected bittersweet orange and herbal character may sit alongside green goddess; the listed Champagne Brut and sparkling water suggest bubbles against the fried coating. The actual balance depends on the build.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://voodoobayou.com/menu/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://www.wsetglobal.com/news-insights/insight-opinion/how-to-pair-wine-with-your-favourite-takeaway-meals/",
+              "drinkFacts": "The venue menu lists Aperol, Champagne Brut and sparkling water in this cocktail. Citrus, bitterness and effervescence are ingredient-based expectations, not a tasted finished drink.",
+              "dishFacts": "The recorded Frenchmen Fried Oysters menu description lists compressed honeydew, white balsamic vinegar and green goddess.",
+              "scope": "Conditional editorial suggestion using the exact beverage reference and recorded dish. This is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Preparation and personal preferences matter; confirm the served product. Ingredient-based expectation only; the general sparkling-wine guidance is an analogy, not an endorsement of this cocktail or a verified recipe ratio."
+            }
           },
           {
             "dishId": "roasted-peach-salad",
