@@ -1,0 +1,9 @@
+{
+  "revision": 1766,
+  "sourceCommit": "58decfa9dd6322cba57e008c5bbdc7aeee03d098",
+  "sourceTree": "30c207226d42bbdeb8a2ee5f99052918e357370e",
+  "file": "CHECKPOINT_HANDOFF_through-1766.md",
+  "bytes": 7556,
+  "sha256": "2ad96629479d0ddd981475d41682a27f5bea385748f3ad97d30f2bbdb2d4b987",
+  "verificationScope": "exact-main-tree-and-ci-pages-ui; public-byte-comparison-unavailable"
+}

@@ -348,7 +348,7 @@ body[data-density="compact"] .catalog-card__preview { display: -webkit-box; -web
 .dish-results-jump { display: inline-flex; min-height: 44px; max-width: 100%; font-size: .875rem; text-align: left; white-space: normal; overflow-wrap: anywhere; margin: 0 0 .25rem; color: var(--gold); }
 .selected-dish p { color: #e6d9ed; font-size: 1rem; margin: 8px 0; overflow-wrap: anywhere; }
 .selected-dish small { color: var(--muted); font-size: .8125rem; overflow-wrap: anywhere; }
-.dish-regular-recheck { display: block; color: var(--muted); margin: .25rem 0; overflow-wrap: anywhere; }
+.dish-regular-recheck { display: block; color: var(--muted); margin: .25rem 0; line-height: 1.4; overflow-wrap: anywhere; }
 #dishItemSourceCount:not([hidden]) { display: block; line-height: 1.4; margin-top: .25rem; }
 .selected-dish .dish-nonalcoholic-shortcut { display: grid; justify-items: start; gap: .125rem; margin: 8px 0; min-width: 0; }
 .selected-dish .dish-nonalcoholic-action { display: inline-flex; min-height: 44px; max-width: 100%; font-size: .875rem; white-space: normal; text-align: left; overflow-wrap: anywhere; margin: 0; }
