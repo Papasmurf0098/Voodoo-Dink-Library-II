@@ -60800,8 +60800,19 @@
           {
             "dishId": "garden-district-ceviche",
             "name": "Garden District Ceviche",
-            "reason": "If the supplied yuzu/green-apple recipe is used, citrus and herbs could accompany the citrus tomato water and vegetables; the strong botanical liqueur may dominate delicate fish.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "If the historical build is served, green apple and yuzu could echo the tomato water, honey and the frothy build could round the contrast, and Chartreuse herbs may dominate the delicate catch. Consider combined chile and spirit heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/pimp-chalice.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Original Pimp Chalice sheet lists Grey Whale Gin, Grey Goose, Chartreuse (expression unspecified), green apple juice, yuzu juice, honey, egg white and Pimp Bitters; the build uses two named batch portions and dry/wet shake.",
+              "dishFacts": "Regular Garden District Ceviche lists fresh catch, citrusy tomato water, heirloom tomatoes, corn, red onion, jalapeños and crispy shallots. Actual fish species, raw preparation specifics and spice intensity are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. This is an ingredient-based expectation, not measured or tasted drink balance. Historical Pimp Chalice build only, not verified current menu availability or discontinuation. Chartreuse color and bitters composition unspecified; batch composition and actual dilution cannot be inferred. Egg white is on the original sheet, not a dietary or current recipe guarantee. Ethanol/capsaicin study is mechanistic, not a test of these drinks with this dish; actual heat varies. Confirm the served recipe and preparation."
+            }
           }
         ]
       },
@@ -61511,8 +61522,19 @@
           {
             "dishId": "garden-district-ceviche",
             "name": "Garden District Ceviche",
-            "reason": "If the historical Vol. 2 recipe is served, grapefruit, lemon and elderflower could accompany the citrus tomato water; confirm the version first.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "If the historical Vol. 2 recipe is served, grapefruit and lemon could echo the citrus tomato water; elderflower and cinnamon-vanilla sweetness may soften the fruit-led contrast. Consider jalapeño and spirit heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/blanche-devereaux-vol-2.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Original Vol. 2 sheet lists Corazón Reposado, St-Germain, lemon and cinnamon-vanilla demerara in the ingredient list; its build separately names grapefruit juice and lemon. The retrieved menu lists a Blanche Patrick’s Edition with Corazón Reposado, amaretto, grapefruit, lime, orgeat and cinnamon.",
+              "dishFacts": "Regular Garden District Ceviche lists fresh catch, citrusy tomato water, heirloom tomatoes, corn, red onion, jalapeños and crispy shallots. Actual fish species, raw preparation specifics and spice intensity are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. This is an ingredient-based expectation, not measured or tasted drink balance. Historical Vol. 2 only; Patrick’s Edition is a separate menu version, not evidence of the original current recipe. Do not reconcile infusion/build volumes or transfer ingredients between versions. Actual sweetness/heat not guaranteed. Ethanol/capsaicin study is mechanistic, not a test of these drinks with this dish; actual heat varies. Confirm the served recipe and preparation."
+            }
           }
         ]
       },
@@ -61748,8 +61770,19 @@
           {
             "dishId": "garden-district-ceviche",
             "name": "Garden District Ceviche",
-            "reason": "Lemon and sparkling wine could accompany citrus tomato water and vegetables; lavender intensity may overwhelm a delicate catch.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Lemon and Champagne could echo the citrus tomato water, while lavender syrup could add floral sweetness and the sparkling top a lighter contrast. Lavender intensity may overshadow the delicate catch; consider jalapeño heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/lavender-love.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Original Lavender Love Spell sheet lists lavender syrup, lemon juice, Empress Gin and Champagne BTG, with a shaken and strained build topped with Champagne. Retrieved menu names Empress Gin, lemon, lavender syrup and Champagne Brut.",
+              "dishFacts": "Regular Garden District Ceviche lists fresh catch, citrusy tomato water, heirloom tomatoes, corn, red onion, jalapeños and crispy shallots. Actual fish species, raw preparation specifics and spice intensity are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. This is an ingredient-based expectation, not measured or tasted drink balance. Both menu and training references name the components; the menu does not confirm training measures, exact gin expression, garnish composition or actual level of carbonation. No inferred actual served sweetness or strength. Ethanol/capsaicin study is mechanistic, not a test of these drinks with this dish; actual heat varies. Confirm the served recipe and preparation."
+            }
           }
         ]
       },
@@ -71985,8 +72018,19 @@
           {
             "dishId": "garden-district-ceviche",
             "name": "Garden District Ceviche",
-            "reason": "Lime and fresh herbs connect with the ceviche’s citrus tomato water, onion and jalapeños. The catch itself is unspecified.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Lime and fresh herbs could echo the citrus tomato water and red onion; recorded pear and aromatized wines suggest a fruit-and-herbal contrast rather than citrus alone. Consider jalapeño and spirit heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/verdita.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Retrieved menu lists Breckenridge Gin, pear, cilantro, mint, aloe liqueur, lime, Carpano Bianco, Cocchi Americano and vanilla; original sheet lists pear Verdita and Lady Creme Syrup, Chareau Aloe, gin, both aromatized wines and lime as separate components of an infused build. The sheet calls it herbaceous and suggests fish or salad generally.",
+              "dishFacts": "Regular Garden District Ceviche lists fresh catch, citrusy tomato water, heirloom tomatoes, corn, red onion, jalapeños and crispy shallots. Actual fish species, raw preparation specifics and spice intensity are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. This is an ingredient-based expectation, not measured or tasted drink balance. Menu ingredients and training batch wording remain separate. Neither batch ingredients nor quantities are reconstructed; the sheet’s general fish statement is not a test of this exact Ceviche. Ethanol/capsaicin study is mechanistic, not a test of these drinks with this dish; actual heat varies. Confirm the served recipe and preparation."
+            }
           },
           {
             "dishId": "salmon-tartare",
@@ -72154,8 +72198,19 @@
           {
             "dishId": "garden-district-ceviche",
             "name": "Garden District Ceviche",
-            "reason": "Savory pepper and lime echo the vegetable and citrus elements without assuming a particular fish species.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Savory pepper and lime could echo the vegetables and citrus tomato water; the recorded pineapple component and roasted bell pepper add a fruit-and-vegetal direction. Consider jalapeño and spirit heat, without assuming this cocktail is spicy.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/gris-gris-rita.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+              "drinkFacts": "Menu lists Corazón Blanco, Munyon’s Paw-Paw, roasted bell pepper, pineapple, lime and Tony Chachere’s; the original Gris Gris Margarita sheet lists Pepper & Pineapple Cordial, Roasted Bell Pepper Oleo and lime, with an infused batch, dirty dump and half rim.",
+              "dishFacts": "Regular Garden District Ceviche lists fresh catch, citrusy tomato water, heirloom tomatoes, corn, red onion, jalapeños and crispy shallots. Actual fish species, raw preparation specifics and spice intensity are not specified.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. This is an ingredient-based expectation, not measured or tasted drink balance. Menu and training remain separate; bell pepper taste is not evidence of chile heat or quantified spice intensity. The rim wording differs between recipe and menu; do not infer composition or actual strength. Ethanol/capsaicin study is mechanistic, not a test of these drinks with this dish; actual heat varies. Confirm the served recipe and preparation."
+            }
           },
           {
             "dishId": "corn-ribs",
