@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1724;
+const APP_REVISION = 1725;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -7644,7 +7644,7 @@ function dishExampleCopyText(picks){
   if(searchTimer||searchComposing||state.selectedId||studyRound||state.foodUnavailable||state.pendingDish||picks.length<3||picks.length>5)return '';
   const dish=state.food.find(item=>item.id===state.dish&&item.status==='listed');
   if(!dish||picks.some(({pair})=>pair.dishId!==dish.id||!pair.reason||!pair.editorialReview||!safeUrl(pair.sourceUrl)||!safeUrl(pair.editorialReview.drinkSourceUrl)||!safeUrl(pair.editorialReview.foodSourceUrl)))return '';
-  return ['Reviewed examples · '+dish.name,'The exact displayed example shortlist, not an overall ranking. Confirm actual bottle or recipe, preparation and current availability.',...picks.map(({entry,pair})=>formatPairingReferenceText(entry,pair))].join('\n\n');
+  return ['Reviewed examples · '+dish.name,'The exact displayed example shortlist, not an overall ranking. Confirm actual bottle or recipe, preparation and current availability.',...picks.map(({entry,pair})=>formatPairingReferenceText(entry,pair,{includeHistorical:false})),...dishHistoricalMenuCopyLines(dish)].join('\n\n');
 }
 function renderDishExampleCopy(picks){
   const {host,button,fallback}=dishExampleCopyControls(),text=dishExampleCopyText(picks);
@@ -9220,7 +9220,7 @@ function clearAllProfileCopyFallbacks(){
   clearProfileCopyFallback(comparisonPairingCopyControls());
   for(const group of elements.profilePanel.querySelectorAll('#profilePairings [data-pairing-dish]'))clearProfileCopyFallback(pairingCopyControls(group));
 }
-function formatPairingReferenceText(entry,pair){
+function formatPairingReferenceText(entry,pair,{includeHistorical=true}={}){
   const dish=state.food.find(item=>item.id===pair.dishId),review=pair.editorialReview,programs=dish?.status==='listed'?(dish.serviceEvidence||[]):[];
   const target=new URL(profileUrl(location.href,entry.id));target.searchParams.set('dish',pair.dishId);
   const links=new Map();
@@ -9232,6 +9232,7 @@ function formatPairingReferenceText(entry,pair){
     ...(dish?.status==='listed'&&dish.service?[`Recorded menu service: ${dish.service}${dish.checkedAt?' · checked '+dish.checkedAt:''}. Confirm current service and preparation.`]:['Current dish service not confirmed; check actual menu.']),
     ...programs.map(note=>'Separate menu program: '+note.label+' · '+note.detail+(note.checkedAt?' · checked '+note.checkedAt:'')),
     ...(review?['Pairing review date '+review.checkedAt,'Drink reference: '+review.drinkFacts,'Menu components: '+review.dishFacts,'Scope: '+review.scope]:[]),
+    ...(includeHistorical?dishHistoricalMenuCopyLines(dish):[]),
     ...[...links].map(([url,roles])=>roles.join(' · ')+': '+url),'Pairing reference: '+target.href].join('\n');
 }
 function comparisonPairingCopyControls(parent=elements.profilePanel){
@@ -9258,7 +9259,7 @@ function currentComparisonPairingCopy(output){
   const ids=shared&&choice===shared.id?[shared.primary.id,shared.second.id]:[comparisonDishId(choice)].filter(Boolean);
   const selection=comparisonPairingCopySelection([left,right],ids);
   if(!selection)return null;
-  const text=[left.name+' vs '+right.name,'Separate recorded editorial pairing references, not a tested comparison, ranking or venue endorsement.',...selection.groups.flatMap(({dish,options})=>['',dish.name,...options.flatMap(({entry,pair})=>['',pair?formatPairingReferenceText(entry,pair):entry.name+' with '+dish.name+': No reviewed suggestion recorded. Missing evidence is not incompatibility.'])])].join('\n');
+  const text=[left.name+' vs '+right.name,'Separate recorded editorial pairing references, not a tested comparison, ranking or venue endorsement.',...selection.groups.flatMap(({dish,options})=>['',dish.name,...options.flatMap(({entry,pair})=>['',pair?formatPairingReferenceText(entry,pair,{includeHistorical:false}):entry.name+' with '+dish.name+': No reviewed suggestion recorded. Missing evidence is not incompatibility.']),...dishHistoricalMenuCopyLines(dish)])].join('\n');
   return {...selection,text};
 }
 async function copyPublicComparisonPairing(actionTarget){
@@ -13335,7 +13336,7 @@ function pairingShortlistCopyText(target){
   return ['Reviewed drink shortlist · '+dishes.map(dish=>dish.name).join(' and '),
     'Recorded editorial suggestions, not tested pairings, venue endorsement, current stock, current price or dietary guarantees.',
     'Exact displayed choices only; not an overall ranking. Confirm actual bottle or recipe, service, current price and unit.',
-    ...(target.nonalcoholic?['Menu-designated non-alcoholic only; not tested alcohol content.']:[]),...blocks.flat()].join('\n');
+    ...(target.nonalcoholic?['Menu-designated non-alcoholic only; not tested alcohol content.']:[]),...blocks.flat(),...dishes.flatMap(dish=>{const prior=dishHistoricalMenuCopyLines(dish);return prior.length?['',dish.name,...prior]:[];})].join('\n');
 }
 function renderPairingShortlistCopy(target){
   const {host,button,fallback}=pairingShortlistCopyControls(),text=pairingShortlistCopyText(target);
