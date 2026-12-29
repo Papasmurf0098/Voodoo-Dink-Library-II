@@ -1,0 +1,3 @@
+# 1811 · Show exact unpriced word evidence in profile and comparison
+
+Reuse the existing exact recorded ingredient answer and reciprocal full-list inspection for unpriced all-word searches. Name the mode recorded words, never contiguous phrase. Source lines retain original order and matching markers; direct card selection focuses the exact answer, one tap opens full original ingredient list and Back returns to answer. Current selection comparison and explicit comparison candidate carry same all-word scope, exact unchanged lines, no price or recipe/allergen inference, and clearly exclude the origin from candidate evaluation. Editing the comparison clears stale evidence. Existing priced and contiguous phrase flows remain unchanged.

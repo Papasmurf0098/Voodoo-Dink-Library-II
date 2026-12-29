@@ -1,0 +1,8 @@
+# Release 1807 verification · 2026-12-29 UTC
+
+- [PR401](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/401), main `b3baa9825dc5a2235d21ca7c04156b072bd8d66e`, tree `6d3787c5398cfe7515544bf0355cb6b3bc828551`, tested synthetic `8e948f2f2474f190eebea3cbc0bb6af117f68bb4`; exact fetched main tree and ordered parents match.
+- [CI52566938635](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52566938635): 922+912+899+932=3665 tests per zone NY/UTC, eight exact shards and both gates success, zero fail/cancel/skip/todo/TypeErrors, 44 release hashes and nine guide contracts.
+- [Pages52568496695](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52568496695): three jobs success. Actual public Chrome normal update1802→1807, build276f187f 19/19 core entries, food menu and 25/25 original PDFs verified; not disconnected.
+- Filet under-100-proof bourbon: 2 of 5 eligible explicit sources; copy withheld for incomplete coverage. Exact gaps: Rough Rider casking/release requires label, Buffalo Trace alternate Sweden 40% ABV, Four Roses alternate Virginia 50%/100 proof. Oysters beer under8%: 1 of 2 eligible; Stella Artois conflicting menu5.2/product5.0 and package/keg check.
+- Actual public fixture320×568, doubled CSS text: five exact Filet wine name controls width263px vs prior 219.81px, client and scroll each261px; none clipped. Heights85.59/119.39/119.39/153.19/119.39. No broader layout-compliance claim.
+- Full public byte comparison unavailable. Physical iPhone, VoiceOver, venue bottle availability and disconnected upgrade unverified. No dataset changes: 359 distinct/360 stored, 67/70 dishes, 858 active/860 stored pairings, 301 refs.
