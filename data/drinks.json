@@ -33939,8 +33939,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "If the pour matches this reference, light vanilla and black pepper impressions offer an aromatic contrast to the Dijon and black truffle alongside the caviar; start with a small sip to keep the egg and caviar central. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The reference palate’s pepper and light vanilla could contrast Dijon and black truffle while the rounded texture offers a softer direction with egg and caviar. Start with a small sip.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.belvederevodka.com/en-us/collection/vodka/belvedere-vodka-organic",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer describes vanilla and cream nose, light vanilla and black pepper/spice palate, medium rounded velvety texture and almond, clotted cream and faint Brazil nut sensory finish.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact standard organic vodka producer reference, not verified venue pour; nut and dairy-like finish terms are sensory language, not ingredient or allergen evidence. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "crab",
@@ -34133,9 +34143,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "If the pour matches this reference, earthy and creamy impressions offer an sensory contrast to the Dijon and black truffle alongside the caviar; start with a small sip to keep the egg and caviar central. Editorial suggestion; balance has not been tested.",
+            "reason": "The reference’s earthy, creamy palate can echo the savory black-truffle direction and egg texture without claiming the same ingredient. Start with a small sip to keep caviar central.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://chopinvodka.com/product/chopin-potato-vodka/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer identifies green apple and vanilla nose, earthy creamy palate, full body and long clean finish.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact potato expression, not Chopin rye or wheat vodka, or verified venue pour. Creamy denotes texture rather than dairy content. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "crab",
@@ -34332,8 +34351,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "If the pour matches this reference, citrus and lemon zest impressions offer an aromatic link to the lemon oil, while Dijon and black truffle add a savory contrast. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Citrus on the recorded palate and lemon-zest aroma may echo the lemon EVOO direction while pepper and anise contrast Dijon. Keep to a small sip alongside the egg and caviar.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.greygoose.com/stories/entertaining/how-to-taste-vodka.html",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer tasting guide gives lemon zest and baked bread nose; almond, apple, citrus, pepper and anise palate; full rounded body and rounded finish without independently specified finish flavor.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Standard Grey Goose reference, not verified venue pour, flavored variation or a lemon ingredient statement. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "crab",
@@ -34534,9 +34563,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "A clean reference vodka may contrast with Dijon and black truffle; keep the egg and caviar central with a small sip. Editorial suggestion.",
+            "reason": "The legacy reference’s clean finish and subtle sweetness offer a possible restrained contrast to egg and Dijon. Confirm the bottle first; keep to a small sip.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.stansfeldscott.com/media/brand_assets/SVEDKA_Sell_Sheet.pdf#page=2",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Legacy Swedish reference lists subtle sweetness, clean character, smooth rounded texture and clean crisp finish. Current corn product listing differs from the legacy wheat reference.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Legacy Swedish wheat and current American corn listings conflict; no transfer of the legacy sensory profile, grain source, sweetness measurement or formulation to an unknown venue bottle. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "crab",
@@ -34745,8 +34783,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "If the pour matches this reference, citrus impressions offer an aromatic link to the lemon oil, while Dijon and black truffle add a savory contrast. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The recorded citrus palate and silky texture may echo lemon EVOO and offer a texture direction alongside egg and caviar. Keep to a small sip.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.ketelone.com/en-ca/vodkas/ketel-one-vodka",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Core vodka Canadian producer reference describes citrus and honey nose, citrus palate, silky body and long subtle citrus finish.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Core expression producer reference, not Ketel One Citroen or verified venue pour; no ingredient, measured sugar or acidity inference. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "crab",
@@ -34940,8 +34988,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "If the pour matches this reference, mineral and mild salinity impressions offer an sensory contrast to the Dijon and black truffle alongside the caviar; start with a small sip to keep the egg and caviar central. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "Mineral and mildly saline palate impressions could echo the savory caviar direction while the Dijon adds contrast. Keep to a small sip; sensory salinity is not measured salt.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.skyyvodka.com/products/skyy-vodka/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Product-specific producer reference describes toasted grain and faint fruit aroma, mineral and mild saline palate; body and finish not separately established.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact product reference, not verified venue pour. Mild salinity is sensory wording, not measured salt, mineral content or added salt; no strength or finish inference. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "crab",
@@ -35146,9 +35204,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "Mineral impressions may echo caviar brininess while vanilla-like aromas contrast with truffle and Dijon; keep the sip small. Editorial suggestion.",
+            "reason": "The 2026 reference’s mineral character and velvety texture might accompany caviar and egg; vanilla adds a different direction against Dijon and truffle. Keep to a small sip.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.tastings.com/Spirits-Review/elit-Vodka-Latvia-03-01-2026.aspx",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "March 2026 independent Latvia sample lists minerals, banana custard pastry, vanilla and rainwater impression in aroma; minerals, pastry, vanilla and faint honey on palate; velvety medium fairly dry body, smooth medium-length finish with hint of honey.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Specific March 2026 independent review sample, not the 2025 review or verified venue bottle. Pastry, vanilla and honey are sensory language, not ingredients or sugar measurement. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "crab",
@@ -35534,8 +35601,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "If the pour matches this reference, grain and black pepper impressions offer an aromatic contrast to the Dijon and black truffle alongside the caviar; start with a small sip to keep the egg and caviar central. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The reviewed sample’s black pepper palate and creamy texture may contrast Dijon and accompany the egg; keep to a small sip so caviar remains central.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.diffordsguide.com/beer-wine-spirits/1907/titos-vodka",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Dated independent reference describes white pepper and grilled corn nose, grain, black pepper, mineral and faint corn palate, creamy body and black pepper warmth with faint Brazil nut finish.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Independent sample only, not verified venue pour; corn and nut aroma/palate wording does not establish ingredient or allergen status; do not assign nose-only white pepper to palate. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "crab",
@@ -35731,8 +35808,18 @@
           {
             "dishId": "eggs",
             "name": "Deviled Eggs",
-            "reason": "If the pour matches this reference, subtle vanilla and grain impressions offer an aromatic contrast to the Dijon and black truffle alongside the caviar; start with a small sip to keep the egg and caviar central. Editorial suggestion; balance has not been tested.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The producer reference’s clean finish and delicate body could leave room for caviar and egg; subtle vanilla on the palate contrasts Dijon. Keep to a small sip.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.buffalotracedistillery.com/our-brands/wheatley/wheatley-vodka/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Producer describes grain aroma (quoted IWSC reference), subtle vanilla palate, delicate body and clean crisp finish.",
+              "dishFacts": "Regular Deviled Eggs in the Lunch and Dinner menu lists caviar, black truffle, Dijon, lemon EVOO and chive; the menu does not establish caviar species, truffle form, filling formula, actual intensity or portion. Separate bar-bite listing does not establish identical presentation.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Standard producer reference, not verified venue bottle; do not treat quoted grain aroma or vanilla wording as a formula or ingredient claim. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "crab",
