@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1797;
+const APP_REVISION = 1798;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -938,9 +938,9 @@ function renderShell() {
           <span id="pairingQuestionReturnHome" hidden aria-hidden="true"></span>
           <button type="button" id="pairingQuestionReturn" class="text-button dish-kids-jump" data-action="return-pairing-question" hidden disabled>Restore previous pairing search ↑</button>
           <div id="pairingShortlistCopy" class="pairing-shortlist-copy" hidden>
-            <div id="pairingShortlistNames" class="pairing-shortlist-names" hidden><p id="pairingShortlistNameScope">All matching reviewed menu-listed references · not ranked; confirm current availability and price.</p><ul aria-labelledby="pairingShortlistNameScope"></ul></div>
             <button type="button" class="text-button" data-action="copy-pairing-shortlist" aria-controls="pairingShortlistCopyFallback" aria-expanded="false">Copy reviewed shortlist</button>
             <div id="pairingShortlistCopyFallback" hidden><label for="pairingShortlistCopyText">Reviewed shortlist · select to copy</label><textarea id="pairingShortlistCopyText" rows="5" readonly></textarea><button type="button" class="text-button" data-action="close-pairing-shortlist-copy">Hide text</button></div>
+            <div id="pairingShortlistNames" class="pairing-shortlist-names" hidden><p id="pairingShortlistNameScope">All matching reviewed menu-listed references · not ranked; confirm current availability and price.</p><ul aria-labelledby="pairingShortlistNameScope"></ul></div>
           </div>
           <p id="collectionPriceRecoveryNotice" class="search-scope-notice" role="note" hidden>Price limit removed. Matches may exceed it or have an unverified price.</p>
           <button type="button" id="collectionPriceRecoveryReturn" class="text-button dish-kids-jump" data-action="return-collection-price" aria-describedby="collectionPriceRecoveryNotice" hidden disabled>Restore price search ↑</button>
@@ -13544,16 +13544,23 @@ function pairingShortlistCopyText(target){
 function renderPairingShortlistCopy(target){
   const {host,button,fallback}=pairingShortlistCopyControls(),text=pairingShortlistCopyText(target);
   const preview=host.querySelector('#pairingShortlistNames'),list=preview.querySelector('ul'),names=text&&target?.plainShortlist?.length===target.count?target.plainShortlist:[];
+  // Capture focus before replacement: removing a focused name moves focus
+  // to the document body before any later test can recover its identity.
+  const active=document.activeElement,focused=host.contains(active),focusId=active?.dataset.action==='open-pairing-shortlist-profile'?active.dataset.drinkId:'';
   const markup=names.map(row=>'<li><button type="button" class="text-button pairing-shortlist-profile" data-action="open-pairing-shortlist-profile" data-drink-id="'+escapeAttribute(row.id)+'" aria-label="Open '+escapeAttribute(row.name)+' pairing">'+escapeHtml(row.name)+'</button></li>').join('');
   if(list.innerHTML!==markup)list.innerHTML=markup;preview.hidden=!names.length;
   const scope=preview.querySelector('#pairingShortlistNameScope'),phrase=names.length?parseRecordedIngredientPhraseQuery(target.budget):null,tasting=names.length?pairingShortlistTastingSpec(target):null,numeric=names.length?parseLibraryStrengthQuery(target.budget):null;
   const description='All matching reviewed menu-listed references · not ranked; confirm current availability and price.'+(phrase?' '+regularPriceSubjectNote(phrase):'')+(numeric?' '+pairingShortlistStrengthLabel(numeric):'')+(tasting?' '+pairingShortlistTastingLabel(tasting)+(target.tastingExpectation?' Includes recipe or style expectations.':''):'');if(scope.textContent!==description)scope.textContent=description;
   if(names.length)button.setAttribute('aria-describedby','pairingShortlistNameScope');else button.removeAttribute('aria-describedby');
-  if(text===pairingShortlistCopySignature){host.hidden=!text;return;}
-  const focused=host.contains(document.activeElement);
+  const restoreFocus=()=>{
+    if(!focused)return;
+    const same=focusId&&[...list.querySelectorAll('[data-action="open-pairing-shortlist-profile"]')].find(node=>node.dataset.drinkId===focusId);
+    (text?same||button:elements.resultCount).focus({preventScroll:true});
+  };
+  if(text===pairingShortlistCopySignature){host.hidden=!text;if(focused&&!active.isConnected)restoreFocus();return;}
   pairingShortlistCopySignature=text;++pairingShortlistCopySequence;
   clearProfileCopyFallback({button,fallback});host.hidden=!text;
-  if(focused)(text?button:elements.resultCount).focus({preventScroll:true});
+  restoreFocus();
 }
 async function copyReviewedPairingShortlist(actionTarget){
   const {button,fallback}=pairingShortlistCopyControls(),text=pairingShortlistCopyText(pairingQuestionProspect());
