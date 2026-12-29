@@ -40,7 +40,7 @@ cmp data/drinks.json drinks.json
 
 No build. CI Node22/NY,Node24/UTC; two shards/zone. Local full suite unsharded. [Responsive QA fixture](tests/browser/layout.html): simulated.
 
-Data: `data/`; PDFs: `assets/build-sheets/`. See architecture.
+Data: `data/`; PDFs: `assets/build-sheets/`.
 
 **Never regenerate the reviewed catalog from legacy DOCX.** Preserve provenance, stable IDs/links and identical catalog copies. No invented flavor or producer-as-venue verification.
 

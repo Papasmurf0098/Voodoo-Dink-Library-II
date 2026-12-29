@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1577;
+const APP_REVISION = 1578;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -2690,12 +2690,12 @@ function handleClick(event) {
     if(actionTarget===document.querySelector('[data-action="offline-pdf-cancel"]')&&!actionTarget.hidden)stopOfflineOriginalPack('Stopped.');
   } else if (action === 'retry-food') {
     retryFood();
-  } else if(action==='copy-service-brief'){
-    copyServiceBrief(actionTarget);
-  } else if(action==='close-service-brief-copy'){
-    const fallback=elements.profilePanel.querySelector('#serviceBriefCopyFallback'),button=elements.profilePanel.querySelector('[data-action="copy-service-brief"]');
-    if(actionTarget!==fallback?.querySelector('[data-action="close-service-brief-copy"]')||fallback.hidden||!button?.isConnected)return;
-    ++serviceBriefCopySequence;fallback.hidden=true;fallback.querySelector('textarea').value='';button.setAttribute('aria-expanded','false');button.focus({preventScroll:true});
+  } else if(action==='copy-service-brief'||action==='copy-recorded-ingredients'){
+    copyPublicProfileReference(actionTarget,action==='copy-recorded-ingredients'?'ingredients':'service');
+  } else if(action==='close-service-brief-copy'||action==='close-recorded-ingredient-copy'){
+    const kind=action==='close-recorded-ingredient-copy'?'ingredients':'service',controls=profileCopyControls(kind),{fallback,button}=controls;
+    if(actionTarget!==fallback?.querySelector('[data-action="'+action+'"]')||fallback.hidden||!button?.isConnected)return;
+    ++serviceBriefCopySequence;clearProfileCopyFallback(controls);button.focus({preventScroll:true});
   } else if (action === 'share-profile') {
     shareCurrentProfile();
   } else if (action === 'share-comparison') {
@@ -7984,7 +7984,7 @@ function renderProfile(id, { fromHistory = false, restoredRecordedIngredientStud
     // animation frame. Never replace an explicit focus in this new panel
     // with an older default landing target, including during food recovery.
     if(elements.profilePanel.contains(document.activeElement)&&document.activeElement.closest?.('#profileAdditionalExplore'))return;
-    if(document.activeElement===elements.profilePanel.querySelector('#serviceBriefCopyText')&&!elements.profilePanel.querySelector('#serviceBriefCopyFallback')?.hidden)return;
+    if(['serviceBriefCopyText','recordedIngredientCopyText'].includes(document.activeElement?.id)&&!document.activeElement.closest('[hidden]'))return;
     // A fast explicit comparison action can happen before the first
     // animation frame. Never let the older landing target steal its focus
     // (or silently replace its freshly checkpointed reading position).
@@ -8779,20 +8779,34 @@ function formatServiceBriefText(entry){
   return [entry.name,flavor,qualifier,'Strength: '+strength,'Menu scope: '+menu+(checked&&!menu.includes(checked)?' Menu checked '+checked+'.':''),
     'Confirm current bottle or recipe, price and service before quoting.'+(ambiguity&&ambiguity!==summary.text?' '+ambiguity:''),'Profile reference: '+profileUrl(location.href,entry.id)].join('\n');
 }
-async function copyServiceBrief(actionTarget){
-  const entry=state.entries.find(item=>item.id===state.selectedId),button=elements.profilePanel.querySelector('[data-action="copy-service-brief"]'),fallback=elements.profilePanel.querySelector('#serviceBriefCopyFallback');
-  if(!entry||studyRound||actionTarget!==button||!button?.isConnected||button.closest('[hidden],[inert]')||!fallback||!elements.profileLayer.classList.contains('is-open'))return;
-  const attempt=++serviceBriefCopySequence,text=formatServiceBriefText(entry);
+function formatRecordedIngredientText(entry){
+  const checked=entry.menu?.checkedAt;
+  return [entry.name,'Recorded ingredient list (menu / training reference):',...entry.ingredients.map(line=>'• '+line),
+    'Recorded references may be incomplete or describe different versions. Not allergen verification and not confirmation of a current recipe.',
+    'Menu scope: '+comparisonMenuAvailability(entry)+(checked?' Menu checked '+checked+'.':''),'Profile reference: '+profileUrl(location.href,entry.id)].join('\n');
+}
+function profileCopyControls(kind){
+  const ingredient=kind==='ingredients',prefix=ingredient?'recordedIngredient':'serviceBrief';
+  return {button:elements.profilePanel.querySelector('[data-action="'+(ingredient?'copy-recorded-ingredients':'copy-service-brief')+'"]'),fallback:elements.profilePanel.querySelector('#'+prefix+'CopyFallback'),label:ingredient?'Recorded ingredients':'Service reference',ingredient};
+}
+function clearProfileCopyFallback({button,fallback}){
+  if(fallback){fallback.hidden=true;fallback.querySelector('textarea').value='';}
+  if(button)button.setAttribute('aria-expanded','false');
+}
+async function copyPublicProfileReference(actionTarget,kind){
+  const entry=state.entries.find(item=>item.id===state.selectedId),controls=profileCopyControls(kind),{button,fallback,label,ingredient}=controls;
+  if(!entry||studyRound||ingredient&&(!entry.ingredients?.length||!entry.ingredients.every(line=>typeof line==='string'&&line.trim()))||actionTarget!==button||!button?.isConnected||button.closest('[hidden],[inert]')||!fallback||!elements.profileLayer.classList.contains('is-open'))return;
+  const attempt=++serviceBriefCopySequence,text=ingredient?formatRecordedIngredientText(entry):formatServiceBriefText(entry);
   const current=()=>attempt===serviceBriefCopySequence&&button.isConnected&&state.selectedId===entry.id&&!closingProfile&&!profileBackPending&&elements.profileLayer.classList.contains('is-open');
-  fallback.hidden=true;button.setAttribute('aria-expanded','false');fallback.querySelector('textarea').value='';
+  clearProfileCopyFallback(profileCopyControls('service'));clearProfileCopyFallback(profileCopyControls('ingredients'));
   try{
     await navigator.clipboard.writeText(text);
-    if(current())showToast('Service reference copied');
+    if(current())showToast(label+' copied');
   }catch{
     if(!current())return;
     fallback.hidden=false;button.setAttribute('aria-expanded','true');
     const field=fallback.querySelector('textarea');field.value=text;field.focus();field.select();
-    showToast('Select and copy the service reference');
+    showToast('Select and copy the '+label.toLowerCase());
   }
 }
 let shareSequence = 0;
@@ -10551,6 +10565,7 @@ function profileIngredientMarkup(entry,recipe) {
       ${phrase?'<button type="button" class="text-button training-field-return" data-ingredient-phrase-return data-profile-section="'+phrase.anchor+'" aria-controls="'+phrase.anchor+'">Back to exact ingredient answer ↑</button>':''}
       ${ingredients}
       <p id="profileIngredientScope" class="service-scope">Recorded references may be incomplete or describe different versions. Not allergen verification.${references.length?' Linked names open separate library references, not a confirmation of the current recipe or bottle.':''}${notesByLine.size?' Product note buttons reveal the exact named ingredient reference in this profile.':''}</p>
+      ${!studyRound?'<div class="service-brief-copy"><button type="button" class="text-button" data-action="copy-recorded-ingredients" aria-controls="recordedIngredientCopyFallback" aria-expanded="false">Copy recorded ingredients</button><div id="recordedIngredientCopyFallback" hidden><label for="recordedIngredientCopyText">Recorded ingredients · select to copy</label><textarea id="recordedIngredientCopyText" rows="6" readonly></textarea><button type="button" class="text-button" data-action="close-recorded-ingredient-copy">Hide text</button></div></div>':''}
       ${getBuildSheet(entry)?.text?.ingredients?.length?'<button type="button" class="text-button training-field-return" data-ingredient-source-switch="original" aria-controls="profileTraining">Open original ingredient lines ↓</button>':''}
     </div>`;
 }
