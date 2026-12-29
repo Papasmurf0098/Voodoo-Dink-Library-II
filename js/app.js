@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1858;
+const APP_REVISION = 1859;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -15386,31 +15386,49 @@ function updateConnectionStatus() {
   document.querySelector('#connectionStatus').hidden = navigator.onLine !== false;
 }
 
-// Restore only the validated dormant private related context after food
+// Restore only validated dormant private requested context after food
 // recovery. Keep existing pairing nodes (including open evidence) and reader
 // position; rebuild the previously unscoped related rail from the same data.
-function recoverRelatedProfileReader(entry,active){
-  const panel=elements.profilePanel,context=relatedPairingCheckpoint(entry),section=panel.querySelector('#profilePairings'),grid=section?.querySelector('.pairing-grid');
-  if(!context||!grid||section.querySelector('#profileRelatedPairingScope'))return active;
+function recoverRequestedProfileReader(entry,active){
+  const panel=elements.profilePanel,context=relatedPairingCheckpoint(entry),request=shortlistProfilePairing(entry),section=panel.querySelector('#profilePairings'),grid=section?.querySelector('.pairing-grid');
+  if(!grid||(!context&&!request)||section.querySelector('#profileRelatedPairingScope')||request&&section.querySelector('.pairing-shortlist-request-label'))return active;
   const template=document.createElement('template');template.innerHTML=pairingsMarkup(entry);
   const note=template.content.querySelector('#profileRelatedPairingScope'),compare=template.content.querySelector('[data-action="compare-previous-related"]');
-  if(!note||!compare)return active;
-  const groups=[...grid.querySelectorAll('[data-pairing-dish]')],ids=context.dishes.map(d=>d.id);
+  if(context&&(!note||!compare))return active;
+  const groups=[...grid.querySelectorAll('[data-pairing-dish]')],ids=requestedProfilePairingIds(entry);
   const requested=ids.map(id=>groups.find(g=>g.dataset.pairingDish===id));
-  if(requested.some(g=>!g))return active;
+  if(!ids.length||requested.some(g=>!g))return active;
   const anchor=section.querySelector('#profilePairingNavigation')||grid;
-  anchor.before(note,compare);
+  if(context)anchor.before(note,compare);
   for(const group of requested){
     const replacement=[...template.content.querySelectorAll('[data-pairing-dish]')].find(g=>g.dataset.pairingDish===group.dataset.pairingDish);
     const label=replacement?.querySelector('.pairing-shortlist-request-label'),jump=replacement?.querySelector('[data-action="jump-requested-pairing"]');
     if(label&&!group.querySelector('.pairing-shortlist-request-label'))group.querySelector('h3')?.before(label);
     if(jump&&!group.querySelector('[data-action="jump-requested-pairing"]'))group.querySelector('h3')?.after(jump);
+    if(request&&replacement){
+      const notice=replacement.querySelector('#profileShortlistMenuNotice');
+      if(notice&&!group.querySelector('#profileShortlistMenuNotice'))(group.querySelector('[data-action="jump-requested-pairing"]')||group.querySelector('h3'))?.after(notice);
+      const extras=[...replacement.querySelectorAll(':scope > #profileIngredientPhraseAnswer,:scope > #profileShortlistPriceLookup,:scope > #profileShortlistStrengthLookup,:scope > #profileShortlistTastingLookup')].filter(el=>!panel.querySelector('#'+el.id));
+      const dest=group.querySelector('.pairing-editorial-evidence');
+      if(extras.length){if(dest)dest.after(...extras);else group.querySelector('.service-brief-copy,.pairing-explore')?.before(...extras);group.classList.add('pairing-group--requested-evidence');}
+      if(notice)group.classList.add('pairing-group--requested-evidence');
+      const copy=pairingCopyControls(group).button,expected=pairingCopyControls(replacement).button;
+      if(copy&&expected){copy.textContent=expected.textContent;copy.setAttribute('aria-label',expected.getAttribute('aria-label'));}
+    }
   }
   for(const group of [...requested].reverse())grid.prepend(group);
+  if(request){
+    const phrase=profileIngredientPhraseContext(entry,request),ingredients=panel.querySelector('#profileIngredients');
+    if(phrase&&ingredients&&panel.querySelector('#'+phrase.anchor)){
+      let button=ingredients.querySelector('[data-ingredient-phrase-return]');
+      if(!button){const t=document.createElement('template');t.innerHTML='<button type="button" class="text-button training-field-return" data-ingredient-phrase-return>Back to exact ingredient answer ↑</button>';button=t.content.firstElementChild;ingredients.prepend(button);}
+      button.dataset.profileSection=phrase.anchor;button.setAttribute('aria-controls',phrase.anchor);
+    }
+  }
   const oldRail=panel.querySelector('#profileRelated');
   if(oldRail){
     const related=getRelatedForReviewedDishes(state.entries,entry,ids,6),markup=document.createElement('template');
-    markup.innerHTML=relatedMarkup(entry,related.entries,related,context.dishes);
+    markup.innerHTML=relatedMarkup(entry,related.entries,related,ids.map(id=>state.food.find(d=>d.id===id)).filter(Boolean));
     const next=markup.content.querySelector('#profileRelated');
     if(next){
       if(oldRail.contains(active)){const id=active.closest('[data-drink-id]')?.dataset.drinkId;active=[...next.querySelectorAll('[data-drink-id]')].find(b=>b.dataset.drinkId===id)||next;}
@@ -15461,7 +15479,7 @@ function refreshProfileFoodContext(dishChanged) {
       }
     }
   }
-  active=recoverRelatedProfileReader(entry,active);
+  active=recoverRequestedProfileReader(entry,active);
   refreshProfileReturnCaption(entry);
   refreshPairingCheckNote(entry);
   refreshProfilePairingServiceLabels(entry);
