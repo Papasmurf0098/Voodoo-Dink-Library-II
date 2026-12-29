@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1728;
+const APP_REVISION = 1729;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -13818,9 +13818,9 @@ function exactDishDetailQuestionLabel(dish){
   const prefix='Recorded '+dish.name+' menu detail (1 dish)';
   // Never truncate a description into a misleading component list. Longer
   // descriptions stay behind the explicit exact-detail action.
-  const components=dish.components?.trim();
-  if(!components||components.length>100)return prefix+' · read full description · confirm preparation';
-  return [prefix,components,dish.service,dish.checkedAt?'checked '+dish.checkedAt:'','confirm preparation; not a complete recipe or allergen statement'].filter(Boolean).join(' · ');
+  const components=dish.components?.trim(),prior=dishHistoricalMenuNotice(dish);
+  if(!components||components.length>100)return [prefix,'read full description','confirm preparation',prior].filter(Boolean).join(' · ');
+  return [prefix,components,dish.service,dish.checkedAt?'checked '+dish.checkedAt:'',prior,'confirm preparation; not a complete recipe or allergen statement'].filter(Boolean).join(' · ');
 }
 function exactDishComponentQuestionAnswer(dish,words){
   const description=dish.components?.trim()||'',mentioned=exactComponentMention(description,words);
