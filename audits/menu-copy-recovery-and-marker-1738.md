@@ -1,0 +1,7 @@
+# Recover exact menu copy and retain the existing context marker · 1738
+
+Two synthetic optional-menu failures (503 and invalid prior URL) verified all menu-copy homes and fallback are concealed without valid data. Explicit retry restores the exact selected zero-match green beans reference, or the correct generic Rockefeller detail lookup without selecting a different dish. Denied clipboard opens only the exact valid public source; no stale or unsafe content. Service-worker cache/retry regression suite also passed.
+
+PR385 initial 1735 head `820d053329f394d21248645da15cc95f6dd21e4b`, CI52509691952 failed the same existing assertion in shard4 both zones: `app-dish-context.test.mjs:35` expected the existing “Menu context available” element while 1731 had replaced its text. Reproduced locally. The corrected markup retains the unchanged existing marker and adds independently labeled “Prior evidence available · not current” inline within the same compact small row. The old test is unchanged; the new 1731 test now requires both exact marker and scoped prior cue in the same parent, plus unchanged food search semantics. No historical ingredient indexing or source changes.
+
+32 menu context, selected/lookup recovery and worker tests passed independently in America/New_York and UTC, 44 release hashes and nine guide contracts. Synthetic fetch/worker/DOM/clipboard behavior, not actual disconnected-device or physical-phone validation. No data changes. Never merge original failed head.

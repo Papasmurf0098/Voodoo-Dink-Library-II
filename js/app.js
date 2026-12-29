@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1735;
+const APP_REVISION = 1738;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -747,6 +747,7 @@ function renderShell() {
             <button type="button" id="dishPriceStudyStart" class="text-button regular-price-scan-toggle" data-action="study-start-dish-price" aria-controls="studyPanel" aria-expanded="false" hidden disabled>Study published dish prices</button>
             <button type="button" id="dishDetailsStudyStart" class="text-button regular-price-scan-toggle" data-action="study-start-dish-details" aria-controls="studyPanel" aria-expanded="false" hidden disabled>Study recorded dish details</button>
             <div id="dishLookupResults" class="dish-lookup-results"></div>
+            <div id="dishDetailReferenceCopyHome" hidden></div>
             <div id="dishLookupEmpty" class="dish-lookup-note" hidden>
               <p id="dishLookupEmptyMessage"></p>
               <div class="dish-lookup-recovery">
@@ -6463,7 +6464,7 @@ function renderDishLookup({syncStudy=true}={}) {
       const value=ref.rate.split(' / ').map(part=>ref.matchedParts.includes(part)?'<strong>'+escapeHtml(part)+'</strong>':escapeHtml(part)).join(' / ');
       return `<small class="dish-price-match${regularRate?' dish-regular-rate':''}"${regularRate?' data-service="'+escapeAttribute(ref.service)+'"':''}>${escapeHtml(ref.service)} regular · ${value}${ref.portion&&!/ small| half dozen/i.test(ref.rate)?' · '+escapeHtml(ref.portion):''}${ref.listedServing?' · '+escapeHtml(regularDishServingText(ref)):''}</small>`;
     }).join('');
-    return `<button type="button" class="dish-lookup-choice" data-action="choose-dish" data-dish="${escapeAttribute(dish.id)}" aria-pressed="${state.dish===dish.id}"${priceQuery?' aria-describedby="dishPriceLookupScope"':wordingQuery?' aria-describedby="dishWordingLookupScope"':mealRoster?' aria-describedby="dishMealPriceRosterScope"':rate?' aria-describedby="dishProgramPriceScope"':regularRate?' aria-describedby="dishRegularPriceScope"':''}><strong>${escapeHtml(dish.name)}</strong>${rate?`<small class="dish-program-rate" data-program="${escapeAttribute(rate.programId)}"><strong>${escapeHtml(rate.rate)}</strong> · published special · ${escapeHtml(rate.groupOnly?'Confirm offered choice, portion and final price.':rate.detail)}</small>`:specialDescriptionsScope?'<small>Special price not verified for this note · select to read source</small>':''}${priceQuery?priceMatchMarkup:regularRate?`<small class="dish-regular-rate" data-service="${escapeAttribute(regularRate.service)}"><strong>${escapeHtml(regularRate.rate)}</strong> · ${escapeHtml(regularRate.service)} regular${regularRate.portion&&!/ small| half dozen/i.test(regularRate.rate)?' · '+escapeHtml(regularRate.portion):''}${regularRate.listedServing?' · '+escapeHtml(regularDishServingText(regularRate)):''}</small>`:regularDishPriceNeedsRecheck(dish,service.value)&&service.value?'<small class="dish-price-recheck">Price needs recheck</small>':''}${commonServing?`<small class="dish-regular-serving">Listed regular Lunch / Dinner · ${escapeHtml(commonServing.text)} · checked ${escapeHtml(commonServing.checkedAt)}</small>`:brunchServing?`<small class="dish-regular-serving">Listed regular Brunch · ${escapeHtml(brunchServing.text)} · checked ${escapeHtml(brunchServing.checkedAt)}</small>`:mealServing?`<small class="dish-regular-serving">${escapeHtml(regularDishServingText({listedServing:mealServing}))} · ${escapeHtml(service.value)} regular</small>`:''}${alias?`<small>Recorded alias: ${escapeHtml(alias)}</small>`:''}${context&&(!rate||field.value.trim()||context!==rate.label)?`<small class="dish-context-match">Matches special service note: ${escapeHtml(context)} · ${Object.hasOwn(DISH_PROGRAMS,service.value)?'recorded dish service below':'ordinary service below'}</small>`:''}${componentScope}<span${componentHit?' data-component-source-hit="true"':''}${regularDescription?` class="regular-dish-components"${specialDescriptionsScope&&!descriptionsShown?' hidden':''}`:''}>${scopedSpecial?(regularDescription?'Regular menu: ':'Recorded special: '):''}${escapeHtml(dish.components)}</span><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · ${selectionDishCounts.get(dish.id)||0} in your selection · ${dishSuggestionCount(dish.id)} overall</small>${dishHistoricalMenuRows(dish).length?`<small class="dish-menu-context-marker">${dish.note?.trim()?'Menu context · ':''}Prior evidence available · not current</small>`:dish.note?.trim()?`<small class="dish-menu-context-marker">Menu context available</small>`:''}${dish.regularOptions?`<small class="dish-menu-context-marker">Regular menu options available · select to read</small>`:''}${dish.serviceEvidence?.length?`<small>Special service notes (${dish.serviceEvidence.length}) · select to read</small>`:''}</button>`;
+    return `<button type="button" class="dish-lookup-choice" data-action="choose-dish" data-dish="${escapeAttribute(dish.id)}" aria-pressed="${state.dish===dish.id}"${priceQuery?' aria-describedby="dishPriceLookupScope"':wordingQuery?' aria-describedby="dishWordingLookupScope"':mealRoster?' aria-describedby="dishMealPriceRosterScope"':rate?' aria-describedby="dishProgramPriceScope"':regularRate?' aria-describedby="dishRegularPriceScope"':''}><strong>${escapeHtml(dish.name)}</strong>${rate?`<small class="dish-program-rate" data-program="${escapeAttribute(rate.programId)}"><strong>${escapeHtml(rate.rate)}</strong> · published special · ${escapeHtml(rate.groupOnly?'Confirm offered choice, portion and final price.':rate.detail)}</small>`:specialDescriptionsScope?'<small>Special price not verified for this note · select to read source</small>':''}${priceQuery?priceMatchMarkup:regularRate?`<small class="dish-regular-rate" data-service="${escapeAttribute(regularRate.service)}"><strong>${escapeHtml(regularRate.rate)}</strong> · ${escapeHtml(regularRate.service)} regular${regularRate.portion&&!/ small| half dozen/i.test(regularRate.rate)?' · '+escapeHtml(regularRate.portion):''}${regularRate.listedServing?' · '+escapeHtml(regularDishServingText(regularRate)):''}</small>`:regularDishPriceNeedsRecheck(dish,service.value)&&service.value?'<small class="dish-price-recheck">Price needs recheck</small>':''}${commonServing?`<small class="dish-regular-serving">Listed regular Lunch / Dinner · ${escapeHtml(commonServing.text)} · checked ${escapeHtml(commonServing.checkedAt)}</small>`:brunchServing?`<small class="dish-regular-serving">Listed regular Brunch · ${escapeHtml(brunchServing.text)} · checked ${escapeHtml(brunchServing.checkedAt)}</small>`:mealServing?`<small class="dish-regular-serving">${escapeHtml(regularDishServingText({listedServing:mealServing}))} · ${escapeHtml(service.value)} regular</small>`:''}${alias?`<small>Recorded alias: ${escapeHtml(alias)}</small>`:''}${context&&(!rate||field.value.trim()||context!==rate.label)?`<small class="dish-context-match">Matches special service note: ${escapeHtml(context)} · ${Object.hasOwn(DISH_PROGRAMS,service.value)?'recorded dish service below':'ordinary service below'}</small>`:''}${componentScope}<span${componentHit?' data-component-source-hit="true"':''}${regularDescription?` class="regular-dish-components"${specialDescriptionsScope&&!descriptionsShown?' hidden':''}`:''}>${scopedSpecial?(regularDescription?'Regular menu: ':'Recorded special: '):''}${escapeHtml(dish.components)}</span><small>${dish.menuSection?escapeHtml(dish.menuSection)+' · ':''}${escapeHtml(dish.service)} · ${selectionDishCounts.get(dish.id)||0} in your selection · ${dishSuggestionCount(dish.id)} overall</small>${dishHistoricalMenuRows(dish).length?`<small>${dish.note?.trim()?'<span class="dish-menu-context-marker">Menu context available</span> · ':''}<span class="dish-prior-context-marker">Prior evidence available · not current</span></small>`:dish.note?.trim()?`<small class="dish-menu-context-marker">Menu context available</small>`:''}${dish.regularOptions?`<small class="dish-menu-context-marker">Regular menu options available · select to read</small>`:''}${dish.serviceEvidence?.length?`<small>Special service notes (${dish.serviceEvidence.length}) · select to read</small>`:''}</button>`;
   }).join('');
   // Avoid replacing the focused row on a redraw that changes no dish content.
   if (renderedDishLookupMarkup !== markup) {
@@ -13972,7 +13973,20 @@ function exactServingCopyLines(item){
   return rows.flatMap(row=>[dish.name+' · '+row.service+' regular',row.text+' · checked '+row.checkedAt,'Menu source: '+safeUrl(row.sourceUrl)]);
 }
 function exactFoodCopyProspect(target){
-  if(!target?.reuse||!programReferenceChooserAllowed()||state.foodUnavailable||document.querySelector('#dishNamedPriceReference').hidden)return null;
+  if(!target?.reuse||!programReferenceChooserAllowed()||state.foodUnavailable)return null;
+  if(target.kind==='dish-detail'&&target.count===1){
+    const dish=ordinaryFoodCopyDish(target.exactId),rows=document.querySelectorAll('#dishLookupResults [data-action="choose-dish"]');
+    if(!dish||rows.length!==1||rows[0].dataset.dish!==dish.id||rows[0].hidden)return null;
+    const text=['Recorded menu detail',dish.name+' · '+dish.service+' · checked '+dish.checkedAt,
+      dish.components,'Menu source: '+safeUrl(dish.sourceUrl),
+      ...(dish.note?.trim()?['Menu context: '+dish.note]:[]),
+      'Menu wording only; not a complete recipe or allergen verification. Confirm current ingredients and preparation.',
+      ...dishHistoricalMenuCopyLines(dish)].join('\n');
+    // Only the public source, never the user's arbitrary component question
+    // or an inferred absence claim, belongs on the clipboard.
+    return {text,action:'copy-exact-food-reference',label:'Copy menu detail',name:'menu detail',detail:dish.id,accessibleLabel:'Copy menu detail for '+dish.name};
+  }
+  if(document.querySelector('#dishNamedPriceReference').hidden)return null;
   const price=exactFoodPriceCopyText(target);
   if(price)return {text:price,action:'copy-exact-food-price',label:'Copy menu price reference',name:'menu price reference'};
   const result=(lines,label,name)=>({text:lines.join('\n'),action:'copy-exact-food-reference',label,name});
@@ -14030,8 +14044,16 @@ function selectedFoodCopyLines(dish){
     'Menu wording only; not a complete recipe or allergen verification. Confirm current ingredients, preparation and availability.',
     ...dishHistoricalMenuCopyLines(dish)];
 }
+function selectedFoodCopyQueryAllowed(){
+  if(!state.query.trim())return true;
+  const query=normalizeText(state.query);
+  // Only a unique ordinary public drink name may coexist with this menu
+  // reference. Never replace an exact food, ambiguous or private question.
+  const drink=exactListedDrinkName(query);
+  return Boolean(drink&&!exactListedDishName(query)&&drink.pairings?.restaurant?.some(pair=>pair.dishId===state.dish));
+}
 function selectedFoodCopyProspect(){
-  if(!programReferenceChooserAllowed()||state.foodUnavailable||state.query.trim()||
+  if(!programReferenceChooserAllowed()||state.foodUnavailable||!selectedFoodCopyQueryAllowed()||
      document.querySelector('#selectedDish').hidden||!document.querySelector('#dishNamedPriceReference').hidden)return null;
   const dish=ordinaryFoodCopyDish(state.dish);
   if(!dish)return null;
@@ -14051,10 +14073,10 @@ function currentFoodCopyProspect(target,allowSelected){
 }
 function renderExactFoodPriceCopy(target,allowSelected=false){
   const {host,button,fallback}=exactFoodPriceCopyControls(),ref=currentFoodCopyProspect(target,allowSelected),signature=ref?JSON.stringify(ref):'';
-  const namedHome=document.querySelector('#dishNamedReferenceCopyHome'),selectedHome=document.querySelector('#dishSelectedReferenceCopyHome'),tableHome=document.querySelector('#tableMenuReferenceCopyHome'),destination=ref?.tableSecond?tableHome:ref?.selected?selectedHome:namedHome;
-  const hadFocus=host.contains(document.activeElement),wasSelected=host.parentElement!==namedHome;
+  const namedHome=document.querySelector('#dishNamedReferenceCopyHome'),selectedHome=document.querySelector('#dishSelectedReferenceCopyHome'),tableHome=document.querySelector('#tableMenuReferenceCopyHome'),detailHome=document.querySelector('#dishDetailReferenceCopyHome'),destination=ref?.tableSecond?tableHome:ref?.selected?selectedHome:ref?.detail?detailHome:namedHome;
+  const hadFocus=host.contains(document.activeElement),wasSelected=host.parentElement===selectedHome||host.parentElement===tableHome;
   if(host.parentElement!==destination)destination.append(host);
-  selectedHome.hidden=destination!==selectedHome;tableHome.hidden=destination!==tableHome;
+  selectedHome.hidden=destination!==selectedHome;tableHome.hidden=destination!==tableHome;detailHome.hidden=destination!==detailHome;
   if(signature===foodPriceCopySignature){host.hidden=!ref;return;}
   foodPriceCopySignature=signature;++foodPriceCopySequence;
   clearProfileCopyFallback({button,fallback});host.hidden=!ref;
