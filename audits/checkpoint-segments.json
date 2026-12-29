@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "segments": [
+    {
+      "revision": 1610,
+      "sourceCommit": "426e4c09e5c6d3bd0053d0329bbf007a138510f5",
+      "sourceTree": "6821a60f0837ab0cd14a8340b57359dc2558ebef",
+      "manifest": "audits/checkpoint-handoff-through-1610.json",
+      "manifestSha256": "0fcc2e11c1ab26e29c47691fbebb8f67954add59a170b75b42b4825e396a294d"
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-29",
+  "dishId": "garden-district-ceviche",
+  "reviewType": "existing source-scoped editorial pairing review",
+  "menuReference": {
+    "url": "https://voodoobayou.com/menu/",
+    "scope": "Regular Lunch and Dinner menu lists the fresh catch, citrusy tomato water, heirloom tomatoes, corn, red onion, jalapeños and crispy shallots; fish species, exact citrus varieties, preparation details and spice intensity are not specified. No special-service preparation inferred."
+  },
+  "principles": [
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+      "scope": "Trevisani et al. 2002 mechanistic experimental ethanol/capsaicin interaction, not direct tasting test. No clinical or quantified combined heat claims."
+    }
+  ],
+  "items": [
+    {
+      "drinkId": "casamigos-blanco",
+      "drinkSourceRechecked": "2026-12-29",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "garden-district-ceviche",
+        "name": "Garden District Ceviche",
+        "reason": "If the pour matches this reference, grapefruit and citrus impressions connect aromatically to the citrus tomato water; fresh catch, tomatoes, corn and red onion keep the food profile distinct. This is an aroma link, not a claim of acidity in the drink. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "garden-district-ceviche",
+        "name": "Garden District Ceviche",
+        "reason": "Grapefruit and vanilla on the palate offer a fruit-led contrast to the tangy tomato water; citrus and agave aromas add an echo to the fresh catch. Consider combined jalapeño and spirit heat.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.casamigos.com/en-us/our-tequilas/blanco",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+          "drinkFacts": "Producer distinguishes citrus and agave aromas from fruit-forward grapefruit and vanilla flavor, with a long, smooth finish.",
+          "dishFacts": "Regular Garden District Ceviche lists fresh catch, citrusy tomato water, heirloom tomatoes, corn, red onion, jalapeños and crispy shallots. Actual fish species, raw preparation specifics and spice intensity are not specified.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. The standard Blanco reference, not Reposado, Añejo or Mezcal Joven; grapefruit is a taste impression, not an ingredient confirmation. Citrus impressions are not measured acidity in the spirit. Ethanol/capsaicin study is mechanistic, not a test of these drinks with this dish; actual heat varies. Confirm the served bottle and preparation."
+        }
+      }
+    },
+    {
+      "drinkId": "espolon-blanco",
+      "drinkSourceRechecked": "2026-12-29",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "garden-district-ceviche",
+        "name": "Garden District Ceviche",
+        "reason": "If the pour matches this reference, lemon zest impressions connect aromatically to the citrus tomato water; fresh catch, tomatoes, corn and red onion keep the food profile distinct. This is an aroma link, not a claim of acidity in the drink. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "garden-district-ceviche",
+        "name": "Garden District Ceviche",
+        "reason": "Lemon zest in the aroma can echo the citrus tomato water; pepper and a soft light-to-medium body, then grilled pineapple in the finish, give contrast without claiming the actual fish. Consider jalapeño heat.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.espolontequila.com/en-us/our-tequilas/tequila-blanco/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+          "drinkFacts": "Producer assigns lemon zest and tropical fruit to aroma, pepper to the soft lighter palate, and vanilla and grilled pineapple to the finish. The producer also suggests seafood with citrus generally.",
+          "dishFacts": "Regular Garden District Ceviche lists fresh catch, citrusy tomato water, heirloom tomatoes, corn, red onion, jalapeños and crispy shallots. Actual fish species, raw preparation specifics and spice intensity are not specified.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. The standard Blanco reference only. A general producer seafood suggestion, not a test of this exact restaurant ceviche. Citrus impressions are not measured acidity in the spirit. Ethanol/capsaicin study is mechanistic, not a test of these drinks with this dish; actual heat varies. Confirm the served bottle and preparation."
+        }
+      }
+    },
+    {
+      "drinkId": "don-fulano-blanco",
+      "drinkSourceRechecked": "2026-12-29",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "garden-district-ceviche",
+        "name": "Garden District Ceviche",
+        "reason": "If the pour matches this reference, grass impressions provide a vegetal or herbal aromatic contrast to fresh catch, tomatoes, corn and citrus tomato water; use a small pour to avoid overwhelming the fish. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "garden-district-ceviche",
+        "name": "Garden District Ceviche",
+        "reason": "A light herbal impression and butterscotch oiliness offer a more vegetal and rounded contrast to the onion, corn and citrus tomato water than citrus alone. Consider spirit warmth with jalapeño.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://donfulano.com/products/blanco",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+          "drinkFacts": "Producer describes delicate fruit, herbaceous character and butterscotch oiliness; grass, grilled pineapple and cooked agave are general named notes, not assigned to a specific stage.",
+          "dishFacts": "Regular Garden District Ceviche lists fresh catch, citrusy tomato water, heirloom tomatoes, corn, red onion, jalapeños and crispy shallots. Actual fish species, raw preparation specifics and spice intensity are not specified.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. The regular Don Fulano Blanco reference, not Fuerte or aged expressions; oiliness is a sensory descriptor, not a recipe or fat-content claim. Citrus impressions are not measured acidity in the spirit. Ethanol/capsaicin study is mechanistic, not a test of these drinks with this dish; actual heat varies. Confirm the served bottle and preparation."
+        }
+      }
+    },
+    {
+      "drinkId": "ghost-blanco-tequila",
+      "drinkSourceRechecked": "2026-12-29",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "garden-district-ceviche",
+        "name": "Garden District Ceviche",
+        "reason": "If the pour matches the Blanco reference, cooked-agave sweetness and citrus aroma may contrast with the fresh catch and citrus tomato water; ghost pepper and jalapeño may combine strongly. Editorial suggestion.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true
+      },
+      "after": {
+        "dishId": "garden-district-ceviche",
+        "name": "Garden District Ceviche",
+        "reason": "Cooked-agave sweetness and citrus aroma may complement the tomato water, but the spirit’s ghost pepper and the dish’s jalapeño make this a distinctly heat-forward choice.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://ghosttequila.com/products/blanco",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+          "drinkFacts": "Producer identifies actual ghost-pepper addition; citrus and cooked agave aroma, initial agave sweetness and spice followed by pepper heat and silky finish.",
+          "dishFacts": "Regular Garden District Ceviche lists fresh catch, citrusy tomato water, heirloom tomatoes, corn, red onion, jalapeños and crispy shallots. Actual fish species, raw preparation specifics and spice intensity are not specified.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Named Ghost Blanco, not Reposado. The producer’s sensory claim is not a guarantee of mild heat or absence of burn; combined spice varies. Citrus impressions are not measured acidity in the spirit. Ethanol/capsaicin study is mechanistic, not a test of these drinks with this dish; actual heat varies. Confirm the served bottle and preparation."
+        }
+      }
+    },
+    {
+      "drinkId": "fortaleza-blanco",
+      "drinkSourceRechecked": "2026-12-29",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "garden-district-ceviche",
+        "name": "Garden District Ceviche",
+        "reason": "If the pour matches this reference, citrus and lime impressions connect aromatically to the citrus tomato water; fresh catch, tomatoes, corn and red onion keep the food profile distinct. This is an aroma link, not a claim of acidity in the drink. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "garden-district-ceviche",
+        "name": "Garden District Ceviche",
+        "reason": "Basil, olive and lime impressions can connect with the fresh vegetables and citrus tomato water; cooked-agave depth adds a more savory direction. Consider jalapeño and spirit heat.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://tequilafortaleza.com/tequila-fortaleza-blanco/",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+          "drinkFacts": "Producer assigns basil, olive, citrus and lime to flavor; vegetal, cooked-agave and pepper impressions also appear in aroma, with a lengthy finish.",
+          "dishFacts": "Regular Garden District Ceviche lists fresh catch, citrusy tomato water, heirloom tomatoes, corn, red onion, jalapeños and crispy shallots. Actual fish species, raw preparation specifics and spice intensity are not specified.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Standard 80-proof Blanco producer reference, not the separate Still Strength expression; olive/basil are tasting descriptors rather than established ingredients. Citrus impressions are not measured acidity in the spirit. Ethanol/capsaicin study is mechanistic, not a test of these drinks with this dish; actual heat varies. Confirm the served bottle and preparation."
+        }
+      }
+    },
+    {
+      "drinkId": "patron-silver",
+      "drinkSourceRechecked": "2026-12-29",
+      "foodSourceRechecked": "2026-12-29",
+      "outcome": "existing pairing clarified and source-scoped",
+      "before": {
+        "dishId": "garden-district-ceviche",
+        "name": "Garden District Ceviche",
+        "reason": "If the pour matches this reference, citrus impressions connect aromatically to the citrus tomato water; fresh catch, tomatoes, corn and red onion keep the food profile distinct. This is an aroma link, not a claim of acidity in the drink. Editorial suggestion; balance has not been tested.",
+        "sourceUrl": "https://voodoobayou.com/menu/"
+      },
+      "after": {
+        "dishId": "garden-district-ceviche",
+        "name": "Garden District Ceviche",
+        "reason": "Fresh citrus and agave aromas can echo the tomato water, with a clean light peppery finish contrasting the vegetables. Consider jalapeño and spirit heat.",
+        "sourceUrl": "https://voodoobayou.com/menu/",
+        "conditional": true,
+        "editorialReview": {
+          "checkedAt": "2026-12-29",
+          "kind": "editorial-source-application",
+          "drinkSourceUrl": "https://www.patrontequila.com/products/patron-silver.html",
+          "foodSourceUrl": "https://voodoobayou.com/menu/",
+          "principleSourceUrl": "https://pubmed.ncbi.nlm.nih.gov/11992116/",
+          "drinkFacts": "Producer describes citrus and fruit aroma, clean agave character and a light peppery finish. General honeydew and lemongrass icons are not stage-assigned.",
+          "dishFacts": "Regular Garden District Ceviche lists fresh catch, citrusy tomato water, heirloom tomatoes, corn, red onion, jalapeños and crispy shallots. Actual fish species, raw preparation specifics and spice intensity are not specified.",
+          "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Classic Silver, not Ahumado Silver, Patron 100 or El Cielo; no actual flavoring, citrus juice or pepper ingredient claim. Citrus impressions are not measured acidity in the spirit. Ethanol/capsaicin study is mechanistic, not a test of these drinks with this dish; actual heat varies. Confirm the served bottle and preparation."
+        }
+      }
+    }
+  ]
+}
