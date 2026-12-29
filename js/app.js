@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1773;
+const APP_REVISION = 1774;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -11920,6 +11920,23 @@ function pairingQuestionIntent(query){
     if(Object.hasOwn(DRINK_QUESTION_FAMILIES,scoped[1]))return {words:scoped[2],family:DRINK_QUESTION_FAMILIES[scoped[1]],category:''};
     const category=exactPairingQuestionCategory(normalizeText(strengthTastingSubject(scoped[1])?.category||scoped[1]));
     if(category)return {words:scoped[2],...category};
+  }
+  // Common restaurant-service phrasing uses the same reviewed pairing
+  // roster and exact dish resolver as "Which wines pair with ...".
+  // Do not interpret unsupported budgets, attributes, or "best" rankings.
+  if(!raw.includes('$')){
+    const request=/^(?:(?:can|could) you |please )?(?:recommend|suggest) (?:me )?(?:a |an |some )?(?:good )?(.+?) (?:for|with) (.+)$/.exec(text)||
+      /^(?:whats|what is) (?:a |an )?good (.+?) (?:for|with) (.+)$/.exec(text)||
+      /^(.+?) pairings? (?:for|with) (.+)$/.exec(text);
+    if(request){
+      const scope=request[1].replace(/ pairings?$/,''),words=request[2];
+      if(pairingNonalcoholicScope(scope))return {words,family:'',category:'',nonalcoholic:true};
+      if(['drink','drinks','beverage','beverages'].includes(scope))return {words,family:'',category:''};
+      const menuSection=regularPriceSectionSubject(scope);if(menuSection)return {words,family:'Cocktail',category:'',menuSection};
+      if(Object.hasOwn(DRINK_QUESTION_FAMILIES,scope))return {words,family:DRINK_QUESTION_FAMILIES[scope],category:''};
+      const category=exactPairingQuestionCategory(normalizeText(strengthTastingSubject(scope)?.category||scope));
+      if(category)return {words,...category};
+    }
   }
   const words=/^(?:what pairs? with|what goes with|(?:drink )?pairings for|what drinks pair with) (.+)$/.exec(text)?.[1]||'';
   return words?{words,family:'',category:''}:null;
