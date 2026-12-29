@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1882;
+const APP_REVISION = 1883;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -2848,6 +2848,11 @@ function handleClick(event) {
     focusProfileReadingTarget(button);rememberProfilePosition(button);flushProfilePosition();
   } else if(action==='toggle-related-compact'){
     toggleRelatedCompact(actionTarget);
+  } else if(action==='jump-related-name'){
+    const controls=relatedNameJumpControls();
+    if(!controls||actionTarget!==controls.jump||controls.jump.disabled)return;
+    const target=controls.target(controls.select.value);if(!target)return;
+    focusProfileReadingTarget(target);rememberProfilePosition(target);flushProfilePosition();
   } else if(action==='show-more-reviewed-related'||action==='show-first-reviewed-related'||action==='show-all-reviewed-related'){
     changeReviewedRelated(actionTarget,action==='show-first-reviewed-related',action==='show-all-reviewed-related');
   } else if(action==='close-reviewed-related-copy'){
@@ -3235,6 +3240,15 @@ function handleClick(event) {
 }
 
 function handleChange(event) {
+  if(event.target.id==='relatedNameJumpSelect'){
+    const controls=relatedNameJumpControls();
+    if(controls&&event.target===controls.select){
+      const target=controls.target(controls.select.value);
+      if(!target)controls.select.value='';
+      controls.jump.disabled=!target;
+    }
+    return;
+  }
   if(event.target.id==='programReferenceSelect'){
     renderProgramReferenceChooser();return;
   }
@@ -11339,6 +11353,27 @@ function displayedRelatedSelection(entry,dishes){
   const visible=scope?.dataset.relatedScope===key?Number(scope.dataset.relatedVisible):6;
   return relatedSelectionForProfile(entry,dishes,visible);
 }
+const RELATED_NAME_JUMP_MIN=13;
+function relatedNameJumpMarkup(related,selection,compact){
+  const ordered=related.filter(e=>selection.reviewedIds.has(e.id)).sort((a,b)=>a.name.localeCompare(b.name)||a.id.localeCompare(b.id));
+  if(ordered.length<RELATED_NAME_JUMP_MIN)return '';
+  return `<div class="profile-pairing-navigation" id="relatedNameJump"${compact?'':' hidden'}>
+    <label for="relatedNameJumpSelect">Find a displayed name</label>
+    <select id="relatedNameJumpSelect" aria-describedby="relatedNameJumpScope"><option value="">Choose from ${ordered.length} reviewed names</option>${ordered.map(e=>`<option value="${escapeAttribute(e.id)}">${escapeHtml(e.name)}</option>`).join('')}</select>
+    <button type="button" class="text-button" data-action="jump-related-name" aria-controls="relatedReaderRail" disabled>Jump to name ↓</button>
+    <small id="relatedNameJumpScope">Displayed reviewed choices only; does not change the list or copy.</small>
+  </div>`;
+}
+function relatedNameJumpControls(){
+  const entry=state.entries.find(e=>e.id===state.selectedId),section=elements.profilePanel.querySelector('#profileRelated'),nav=section?.querySelector('#relatedNameJump');
+  if(!entry||!nav||nav.closest('[hidden],[inert]')||section.dataset.relatedCompact!=='true'||!elements.profileLayer.classList.contains('is-open')||closingProfile||profileBackPending)return null;
+  const selection=displayedRelatedSelection(entry,relatedProfileDishScope(entry)),matches=selection.entries.filter(e=>selection.reviewedIds.has(e.id));
+  const cards=[...section.querySelectorAll('.related-card[data-related-pairing-match="true"]')];
+  if(!selection.scoped||matches.length<RELATED_NAME_JUMP_MIN||JSON.stringify(cards.map(c=>c.dataset.drinkId))!==JSON.stringify(matches.map(e=>e.id)))return null;
+  const select=nav.querySelector('#relatedNameJumpSelect'),jump=nav.querySelector('[data-action="jump-related-name"]');
+  if(!select||!jump)return null;
+  return {select,jump,target:id=>selection.reviewedIds.has(id)?cards.find(c=>c.dataset.drinkId===id)||null:null};
+}
 function storedRelatedCompact(entry,dishes){
   const position=currentProfilePosition();
   return position?.selectedId===entry.id&&position.relatedScope===dishes.map(d=>d.id).join('|')&&position.relatedCompact===true;
@@ -11351,6 +11386,7 @@ function toggleRelatedCompact(button){
   const compact=section.dataset.relatedCompact!=='true';
   section.dataset.relatedCompact=String(compact);button.setAttribute('aria-pressed',String(compact));button.querySelector('[data-related-compact-status]').textContent=compact?' · on':' · off';
   const all=section.querySelector('[data-action="show-all-reviewed-related"]');if(all)all.hidden=!compact;
+  const nameJump=section.querySelector('#relatedNameJump');if(nameJump)nameJump.hidden=!compact;
   focusProfileReadingTarget(button);rememberProfilePosition(button);flushProfilePosition();
 }
 function changeReviewedRelated(button,collapse=false,all=false){
@@ -11378,6 +11414,7 @@ function relatedMarkup(origin,related,selection,dishes,compact=storedRelatedComp
       ${copyCount?'<div class="service-brief-copy"><button type="button" class="text-button" data-action="copy-reviewed-related" aria-controls="relatedPairingCopyFallback" aria-describedby="relatedDishScope" aria-expanded="false">Copy '+copyCount+' reviewed related '+(copyCount===1?'choice':'choices')+'</button><div class="pairing-copy-fallback" id="relatedPairingCopyFallback" hidden><label for="relatedPairingCopyText">Reviewed related references · select to copy</label><textarea id="relatedPairingCopyText" rows="6" readonly></textarea><button type="button" class="text-button" data-action="close-reviewed-related-copy">Hide text</button></div></div>':''}
       ${compactEligible?'<button type="button" class="text-button related-compact-toggle" data-action="toggle-related-compact" aria-pressed="'+Boolean(compact)+'" aria-controls="relatedReaderRail" aria-describedby="relatedDishScope" aria-label="Names-only related cards">Names-only related cards<span aria-hidden="true" data-related-compact-status>'+(compact?' · on':' · off')+'</span></button>':''}
       ${compactEligible&&selection.eligibleCount-copyCount>6?'<button type="button" class="text-button related-compact-toggle" data-action="show-all-reviewed-related" aria-controls="relatedReaderRail" aria-describedby="relatedDishScope"'+(compact?'':' hidden')+'>Show all '+selection.eligibleCount+' reviewed names</button>':''}
+      ${compactEligible?relatedNameJumpMarkup(related,selection,compact):''}
       <div class="related-rail" id="relatedReaderRail">${related.map((entry) => `
         <button class="related-card" data-drink-id="${escapeAttribute(entry.id)}"${scoped?' data-related-pairing-match="'+selection.reviewedIds.has(entry.id)+'"':''}>
           <small>${escapeHtml(entry.category)}${entry.menu?.status==='not-found'?' · Historical reference':exactMenuQualifierLabel(getWhiskeyMenuAvailabilityQualifier(entry))?' · '+escapeHtml(exactMenuQualifierLabel(getWhiskeyMenuAvailabilityQualifier(entry))):''}</small>
