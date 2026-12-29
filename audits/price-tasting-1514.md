@@ -150,3 +150,6 @@ When a named shared pairing opens with zero intersection and no separate exact o
 
 ### 1566 — restore exact performance instrumentation
 PR351 CI Node24 shard1 revealed fail-closed synthetic benchmark matcher omitted the new explicit ingredient phrase filter guard in getFiltered's return. No performance assertion weakened or removed. Updated exact matcher to recognize the additional optional guard while preserving historic source matches and validating both instrumented boundaries. Tested fixed 1561 candidate in both timezones (1/zone), pushed minimal fast-forward to PR351 separately, rerun complete CI before merge. Same fix carried forward here and performance test green in both timezones. 44 hashes.
+
+### 1567 — verified release archive
+Verified1547 PR349 main e69fa7d35cf02ff76b150d87bc66e6681bdec351 tree f9416e232a5373d4c67f836fb0063734ec474bc8: 3205/zone;720 exact public paths. Verified1554 PR350 main 7c24461edc46a70f8db6071db939eaab9bb47633 tree dde1ec5690b844772e8b8f3dfcd68d79cc694ffb: 3219/zone;726 exact public paths; actual Chrome320×568/200% focused answer151px, price evidence top798px; no overflow or short targets, exact stage restoration. Five exact docs and manifest archived; historical IDs remain recoverable. Physical device unverified.

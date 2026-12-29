@@ -4,13 +4,13 @@
 
 ## Current release
 
-Verified1541: [PR348](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/348),3191 tests/zone,720 paths. Focused exact price+tasting answer and stage recall; iPhone unverified.
+Verified1554: [PR350](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/350),3219 tests/zone,726 paths. Price/tasting recovery; iPhone unverified.
 
 ## Quick guide
 
 - **Search/refine:** names, exact tasting stages, price, proof, training, family, dish and source. Compare recorded amounts by placement: same dated placement/unit.
 - **Profiles/compare:** sourced tasting, strength, recipe and pairing. Confirm bottle and venue.
-- **Food:** menu portions/prices and specials; distinct scopes, no allergen clearance. No shared match? Separate options retain budget, name search; jump between dish groups. Compact: reasons on demand. Optional separate price scan is not a budget; Show prices opens the list. First recorded price/Back to price controls; beyond preview, first recorded price reveals only enough. Menu-designated non-alcoholic, not tested ABV. Clear/restore scope.
+- **Food:** menu portions/prices and specials; distinct scopes, no allergen clearance. Separate options retain budget/search; jump between dishes. Compact: reasons on demand. Separate price scan (not a budget); Show prices, First recorded price/Back to price. Menu-designated NA, not tested ABV.
 - **Study:** Study action beside references; Reveal, inspect, pause/resume, reload; no streaks.
 - **Training:** 25 originals; source versions stay separate. [Verified workflows](README_HISTORY_through-999.md).
 
@@ -152,3 +152,5 @@ After verified CI/Pages: `python scripts/archive-verified-docs.py SOURCE_REV TAR
 - [1519](README_HISTORY_through-1519.md)[H](NEXT_SESSION_HISTORY_through-1519.md)[B](BACKLOG_HISTORY_through-1519.md)[M](METRICS_HISTORY_through-1519.md)[N](RELEASE_NOTES_HISTORY_through-1519.md)[X](audits/docs-archive-through-1519.json)
 - [1529](README_HISTORY_through-1529.md)[H](NEXT_SESSION_HISTORY_through-1529.md)[B](BACKLOG_HISTORY_through-1529.md)[M](METRICS_HISTORY_through-1529.md)[N](RELEASE_NOTES_HISTORY_through-1529.md)[X](audits/docs-archive-through-1529.json)
 - [1541](README_HISTORY_through-1541.md)[H](NEXT_SESSION_HISTORY_through-1541.md)[B](BACKLOG_HISTORY_through-1541.md)[M](METRICS_HISTORY_through-1541.md)[N](RELEASE_NOTES_HISTORY_through-1541.md)[X](audits/docs-archive-through-1541.json)
+
+- [1554](README_HISTORY_through-1554.md)[H](NEXT_SESSION_HISTORY_through-1554.md)[B](BACKLOG_HISTORY_through-1554.md)[M](METRICS_HISTORY_through-1554.md)[N](RELEASE_NOTES_HISTORY_through-1554.md)[X](audits/docs-archive-through-1554.json)
