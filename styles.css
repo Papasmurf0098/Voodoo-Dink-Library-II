@@ -1409,9 +1409,9 @@ body { background-color: var(--obsidian); }
 
 .service-brief-copy { margin-top: 10px; min-width: 0; }
 .service-brief-copy button { min-height: 44px; overflow-wrap: anywhere; max-width: 100%; }
-#serviceBriefCopyFallback, #recordedIngredientCopyFallback { padding: 8px 0; }
-#serviceBriefCopyFallback label, #recordedIngredientCopyFallback label { display: block; color: var(--muted); }
-#serviceBriefCopyText, #recordedIngredientCopyText { display: block; width: 100%; max-width: 100%; min-height: 104px; resize: vertical; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px; font: inherit; }
+#serviceBriefCopyFallback, #recordedIngredientCopyFallback, #originalTrainingCopyFallback, #comparisonReferenceCopyFallback { padding: 8px 0; }
+#serviceBriefCopyFallback label, #recordedIngredientCopyFallback label, #originalTrainingCopyFallback label, #comparisonReferenceCopyFallback label { display: block; color: var(--muted); }
+#serviceBriefCopyText, #recordedIngredientCopyText, #originalTrainingCopyText, #comparisonReferenceCopyText { display: block; width: 100%; max-width: 100%; min-height: 104px; resize: vertical; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px; font: inherit; }
 
 /* The hero flavor jump lands on the qualified reading group, not tall service chrome. */
 #profileServiceTaste:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }

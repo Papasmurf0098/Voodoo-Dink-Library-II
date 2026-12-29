@@ -5,17 +5,16 @@
 
 | Metric | Result |
 |---|---|
-| Catalog | 359 distinct/360 stored; all265 spirits reviewed. |
+| Catalog | 359 distinct/360 stored; 265 spirits reviewed. |
 | Food | 67 listed / 70 stored; 838 editorial pairings;65/67 with reviewed NA suggestions. |
 | Training | 25 sheets,237 exact lines. |
-| Supplements | 301; exact archive. |
+| Supplements | 301; archived. |
 | Device | iPhone/VoiceOver/offline unverified. |
-| Live1578 | Chrome320×568/200%: exact and qualified copy; no sideways overflow. |
-| CI | PR354:986 files,3269/zone,738 exact paths. |
+| Live1583 | Chrome320×568/200%: flavor landing 522→152px; doc320. |
+| CI | PR355:991 files,3278/zone,738 exact paths. |
 
 [1018](METRICS_HISTORY_through-1018.md) [992](METRICS_HISTORY_through-992.md) [976](METRICS_HISTORY_through-976.md)
-
-[499](METRICS_HISTORY_through-499.md);[635](METRICS_HISTORY_through-635.md);[710](METRICS_HISTORY_through-710.md);[813](METRICS_HISTORY_through-813.md);[899](METRICS_HISTORY_through-899.md).
+[499](METRICS_HISTORY_through-499.md);[635](METRICS_HISTORY_through-635.md);[710](METRICS_HISTORY_through-710.md);[813](METRICS_HISTORY_through-813.md);[899](METRICS_HISTORY_through-899.md)
 [1012](METRICS_HISTORY_through-1012.md),[929](METRICS_HISTORY_through-929.md)
 [939](METRICS_HISTORY_through-939.md)
 [947](METRICS_HISTORY_through-947.md)
@@ -82,16 +81,13 @@
 [1382](METRICS_HISTORY_through-1382.md)
 [1389](METRICS_HISTORY_through-1389.md)
 [1399](METRICS_HISTORY_through-1399.md)
-
 [1408](METRICS_HISTORY_through-1408.md)
 [1419](METRICS_HISTORY_through-1419.md)
-
 [1426](METRICS_HISTORY_through-1426.md)
 [1432](METRICS_HISTORY_through-1432.md)
 [1437](METRICS_HISTORY_through-1437.md)
 [1444](METRICS_HISTORY_through-1444.md)
 [1453](METRICS_HISTORY_through-1453.md)
-
 [1468](METRICS_HISTORY_through-1468.md)
 [1487](METRICS_HISTORY_through-1487.md)
 [1494](METRICS_HISTORY_through-1494.md)
@@ -99,10 +95,9 @@
 [1507](METRICS_HISTORY_through-1507.md)
 [1513](METRICS_HISTORY_through-1513.md)
 [1519](METRICS_HISTORY_through-1519.md)
+[1529](METRICS_HISTORY_through-1529.md):3154/zone,937 files,708 paths
+[1541](METRICS_HISTORY_through-1541.md)
+[1554](METRICS_HISTORY_through-1554.md)
 
-[1529](METRICS_HISTORY_through-1529.md):3154/zone,937 files,708 paths.
-[1541](METRICS_HISTORY_through-1541.md).
-
-[1554](METRICS_HISTORY_through-1554.md).
-
-[1568](METRICS_HISTORY_through-1568.md).
+[1568](METRICS_HISTORY_through-1568.md)
+[1583](METRICS_HISTORY_through-1583.md)

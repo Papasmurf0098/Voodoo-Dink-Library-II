@@ -39,8 +39,8 @@ a17d8939de3f2f86baf4f19217e3a79a14e74395
 [Archives](README.md) · [Verified index](audits/docs-archive-index.json).
 [1056](NEXT_SESSION_HISTORY_through-1056.md),[1051](NEXT_SESSION_HISTORY_through-1051.md),[1046](NEXT_SESSION_HISTORY_through-1046.md)
 [1061](NEXT_SESSION_HISTORY_through-1061.md);[1066](NEXT_SESSION_HISTORY_through-1066.md);[1071](NEXT_SESSION_HISTORY_through-1071.md);[1076](NEXT_SESSION_HISTORY_through-1076.md);[1082](NEXT_SESSION_HISTORY_through-1082.md);[1087](NEXT_SESSION_HISTORY_through-1087.md);[1092](NEXT_SESSION_HISTORY_through-1092.md);[1097](NEXT_SESSION_HISTORY_through-1097.md);[1102](NEXT_SESSION_HISTORY_through-1102.md);[1107](NEXT_SESSION_HISTORY_through-1107.md);[1112](NEXT_SESSION_HISTORY_through-1112.md);[1117](NEXT_SESSION_HISTORY_through-1117.md);[1122](NEXT_SESSION_HISTORY_through-1122.md);[1127](NEXT_SESSION_HISTORY_through-1127.md);[1133](NEXT_SESSION_HISTORY_through-1133.md);[1138](NEXT_SESSION_HISTORY_through-1138.md);[1146](NEXT_SESSION_HISTORY_through-1146.md);[1158](NEXT_SESSION_HISTORY_through-1158.md);[1166](NEXT_SESSION_HISTORY_through-1166.md);[1175](NEXT_SESSION_HISTORY_through-1175.md)
-## Latest verified
-1578 PR354: 9d6a9346e0e63c2548b75d53af2f17a7ba00b7cb;3269/zone,738 paths.
+## Verified
+1583 PR355: 152de55cb6c6bd0b7c8a30d4176f4c635dc8c7e7/861004689dbd29d835298a9f7cb4deeac05f0b43;3278/zone,738 paths. [1583](NEXT_SESSION_HISTORY_through-1583.md)
 1568 PR352: 38d9108f48c9c192a10d182f7f00ed468517c7df/28064dbc6c12a9c6b674b9e606007e44070850be;3248/zone,732 paths. [1568](NEXT_SESSION_HISTORY_through-1568.md)
 1554 PR350: 7c24461edc46a70f8db6071db939eaab9bb47633/dde1ec5690b844772e8b8f3dfcd68d79cc694ffb;3219/zone,726 paths. [1554](NEXT_SESSION_HISTORY_through-1554.md)
 1541 PR348: 3c21d1ebbf09f6e8b3086da6a8a45ae40e33a89a/1b02a44e65c9fc9b23cc1182a4143fa6a631adb8;3191/zone,720 paths. [1541](NEXT_SESSION_HISTORY_through-1541.md)
@@ -85,11 +85,11 @@ PR309: [1240](NEXT_SESSION_HISTORY_through-1240.md).
 [1209](NEXT_SESSION_HISTORY_through-1209.md)
 [1200](NEXT_SESSION_HISTORY_through-1200.md)
 [1194](NEXT_SESSION_HISTORY_through-1194.md)
-[1183](NEXT_SESSION_HISTORY_through-1183.md).
+[1183](NEXT_SESSION_HISTORY_through-1183.md)
 
-[1152](NEXT_SESSION_HISTORY_through-1152.md).
+[1152](NEXT_SESSION_HISTORY_through-1152.md)
 
-[1112 source ledger](audits/whiskey-menu-availability-2026-12-27.json): 33 dated qualifiers, seven unresolved.
+[1112 source ledger](audits/whiskey-menu-availability-2026-12-27.json): 33 qualifiers,7 unresolved.
 [1041](NEXT_SESSION_HISTORY_through-1041.md)
 [1035](NEXT_SESSION_HISTORY_through-1035.md)
 [1030](NEXT_SESSION_HISTORY_through-1030.md)
@@ -112,22 +112,12 @@ PR309: [1240](NEXT_SESSION_HISTORY_through-1240.md).
 [916 recovery](NEXT_SESSION_HISTORY_through-916.md)
 Baseline:
 - Audit:359/360,265 spirits;67/70 dishes,838 pairs;65 NA,301 supplements.
-- Preserve IDs/dates/originals/duplicate sync/local data/provenance/offline; no bottle/rate/allergen/flight inference.
+- Preserve IDs/dates/originals/duplicates/local data/provenance/offline; no bottle/rate/allergen/flight inference.
 - 813: b6d3ec124cc991adae1304fdae677902e1fe982b; 296 independent samples.
-[499](NEXT_SESSION_HISTORY_through-499.md);[635](NEXT_SESSION_HISTORY_through-635.md);[710](NEXT_SESSION_HISTORY_through-710.md);[813](NEXT_SESSION_HISTORY_through-813.md);[899](NEXT_SESSION_HISTORY_through-899.md).
+[499](NEXT_SESSION_HISTORY_through-499.md);[635](NEXT_SESSION_HISTORY_through-635.md);[710](NEXT_SESSION_HISTORY_through-710.md);[813](NEXT_SESSION_HISTORY_through-813.md);[899](NEXT_SESSION_HISTORY_through-899.md)
 [1514–16](audits/price-tasting-1514.md).
-Candidate 1569
-Candidate 1570
-Candidate 1571
-Candidate 1572
-Candidate 1573
-Candidate 1574
-Candidate 1575
-Candidate 1576
-Candidate 1577
-Candidate 1578
-Candidate 1579
-Candidate 1580
-Candidate 1581
-Candidate 1582
-Candidate 1583
+Candidate 1584
+Candidate 1585
+Candidate 1586
+Candidate 1587
+Candidate 1588

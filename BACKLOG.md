@@ -2,7 +2,7 @@
 
 [Index](README.md).
 
-| Priority | Work | Guard |
+| Rank | Work | Guard |
 |---|---|---|
 | 1 | Direct answers | Scope/source. |
 | 1 | Service UX | Exact scope. |
@@ -14,7 +14,7 @@
 
 [Handoff](NEXT_SESSION.md) · [Research](RESEARCH_AUDIT.md) · [Metrics](METRICS.md) · [Release notes](RELEASE_NOTES.md).
 
-[499](BACKLOG_HISTORY_through-499.md);[635](BACKLOG_HISTORY_through-635.md);[710](BACKLOG_HISTORY_through-710.md);[813](BACKLOG_HISTORY_through-813.md);[899](BACKLOG_HISTORY_through-899.md).
+[499](BACKLOG_HISTORY_through-499.md);[635](BACKLOG_HISTORY_through-635.md);[710](BACKLOG_HISTORY_through-710.md);[813](BACKLOG_HISTORY_through-813.md);[899](BACKLOG_HISTORY_through-899.md)
 [916](BACKLOG_HISTORY_through-916.md)
 [929](BACKLOG_HISTORY_through-929.md)
 [939](BACKLOG_HISTORY_through-939.md)
@@ -93,7 +93,6 @@
 [1437](BACKLOG_HISTORY_through-1437.md)
 [1444](BACKLOG_HISTORY_through-1444.md)
 [1453](BACKLOG_HISTORY_through-1453.md)
-
 [1468](BACKLOG_HISTORY_through-1468.md)
 [1487](BACKLOG_HISTORY_through-1487.md)
 [1494](BACKLOG_HISTORY_through-1494.md)
@@ -102,8 +101,8 @@
 [1513](BACKLOG_HISTORY_through-1513.md)
 [1519](BACKLOG_HISTORY_through-1519.md)
 [1529](BACKLOG_HISTORY_through-1529.md)
-[1541](BACKLOG_HISTORY_through-1541.md).
+[1541](BACKLOG_HISTORY_through-1541.md)
+[1554](BACKLOG_HISTORY_through-1554.md)
 
-[1554](BACKLOG_HISTORY_through-1554.md).
-
-[1568](BACKLOG_HISTORY_through-1568.md).
+[1568](BACKLOG_HISTORY_through-1568.md)
+[1583](BACKLOG_HISTORY_through-1583.md)
