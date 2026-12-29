@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1726;
+const APP_REVISION = 1727;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -802,6 +802,7 @@ function renderShell() {
 
             <p id="tableItemSourceCount" class="table-pairing-note" hidden></p>
             <p id="tablePairingMenuContext" class="table-pairing-note" hidden></p>
+            <div id="tableSecondHistoricalContext" hidden></div>
             <div id="tableSecondRegularPrices" hidden></div>
             <div id="tableSecondRegularOptions" hidden></div>
             <div id="tablePairingResultsNavigation" class="table-pairing-results-navigation" hidden>
@@ -7137,7 +7138,23 @@ function renderTableSecondMenuRegion(id,markup,primary,second,flag){
     if(box.open!==open)box.open=open;
   }
 }
+// The primary dish already shows its exact current/prior menu context.
+const tableSecondHistoricalMarkup=new WeakMap();
+function renderTableSecondHistoricalContext(primary,second){
+  const group=document.getElementById('tableSecondHistoricalContext'),note=primary&&second?dishHistoricalMenuContextMarkup(second):'';
+  const markup=note?`<p class="table-pairing-note"><strong>Second dish · ${escapeHtml(second.name)}</strong></p>${note}`:'';
+  const focused=group.contains(document.activeElement);
+  if(tableSecondHistoricalMarkup.get(group)!==markup){
+    tableSecondHistoricalMarkup.set(group,markup);group.innerHTML=markup;
+    if(focused){
+      const table=document.getElementById('tablePairing'),select=document.getElementById('tablePairingSelect');
+      (!table.hidden&&table.open&&!select.disabled?select:!table.hidden?table.querySelector('summary'):elements.resultCount)?.focus({preventScroll:true});
+    }
+  }
+  group.hidden=!markup;
+}
 function renderTableSecondMenuContext(primary,second){
+  renderTableSecondHistoricalContext(primary,second);
   const priceQuery=primary&&second?parseFoodPriceLookupQuery(tablePairing?.query||''):null;
   const regular=primary&&second?regularDishPricesMarkup(second,{table:true,priceQuery}):'';
   const matched=priceQuery?matchingRegularDishPriceRates(second,priceQuery):[];
@@ -9885,7 +9902,7 @@ function comparisonPairingCell(entry,get,dishId){
 function comparisonRowMarkup([label,get,id,dishId,tail],entries) {
   const pairing=id==='comparePairingRow';
   const service=pairing&&dishId?pairingMenuServiceText(dishId):'';
-  return `<div class="compare-row"${id ? ` id="${id}"` : ''}><h4${pairing?' tabindex="-1"':''}>${escapeHtml(label)}</h4>${service?`<small class="pairing-service-context" data-compare-pairing-service>${escapeHtml(service)}</small>`:''}${pairing?'<button type="button" class="text-button compare-return-overview" data-action="compare-return-overview" aria-controls="compareHeading">Back to comparison top ↑</button>':''}<div class="compare-columns">${entries.map((entry,index)=>pairing?(dishId?comparisonPairingCell(entry,get,dishId):comparisonPairingListMarkup(entry,index===0?'left':'right',get)):`<p><span class="comparison-sr">${escapeHtml(entry.name)}: </span>${escapeHtml(get(entry))}</p>`).join('')}</div>${pairing&&dishId?comparisonPairingCopyMarkup(entries,[dishId]):''}${tail||''}</div>`;
+  return `<div class="compare-row"${id ? ` id="${id}"` : ''}><h4${pairing?' tabindex="-1"':''}>${escapeHtml(label)}</h4>${service?`<small class="pairing-service-context" data-compare-pairing-service>${escapeHtml(service)}</small>`:''}${pairing?'<button type="button" class="text-button compare-return-overview" data-action="compare-return-overview" aria-controls="compareHeading">Back to comparison top ↑</button>':''}<div class="compare-columns">${entries.map((entry,index)=>pairing?(dishId?comparisonPairingCell(entry,get,dishId):comparisonPairingListMarkup(entry,index===0?'left':'right',get)):`<p><span class="comparison-sr">${escapeHtml(entry.name)}: </span>${escapeHtml(get(entry))}</p>`).join('')}</div>${pairing&&dishId?dishHistoricalMenuContextMarkup(state.food.find(dish=>dish.id===dishId))+comparisonPairingCopyMarkup(entries,[dishId]):''}${tail||''}</div>`;
 }
 // Reuse the exact existing per-dish reason/guidance logic twice, retaining
 // one pairing jump and one return. Names stay visible on stacked screens.
@@ -9905,7 +9922,7 @@ function comparisonPairingMarkup(choice,entries){
   if(!shared||choice!==shared.id)return comparisonRowMarkup(comparisonPairingRow(comparisonDishId(choice)),entries);
   const groups=[shared.primary,shared.second].map(dish=>{
     const [,get]=comparisonPairingRow(dish.id),service=pairingMenuServiceText(dish.id);
-    return `<section class="compare-table-dish" data-compare-table-dish="${escapeAttribute(dish.id)}"><h5>${escapeHtml(dish.name)}</h5>${service?`<small class="pairing-service-context" data-compare-pairing-service>${escapeHtml(service)}</small>`:''}<div class="compare-columns">${entries.map(entry=>comparisonPairingCell(entry,get,dish.id)).join('')}</div></section>`;
+    return `<section class="compare-table-dish" data-compare-table-dish="${escapeAttribute(dish.id)}"><h5>${escapeHtml(dish.name)}</h5>${service?`<small class="pairing-service-context" data-compare-pairing-service>${escapeHtml(service)}</small>`:''}<div class="compare-columns">${entries.map(entry=>comparisonPairingCell(entry,get,dish.id)).join('')}</div>${dishHistoricalMenuContextMarkup(dish)}</section>`;
   }).join('');
   return `<div class="compare-row" id="comparePairingRow"><h4 tabindex="-1">Both selected dishes</h4><button type="button" class="text-button compare-return-overview" data-action="compare-return-overview" aria-controls="compareHeading">Back to comparison top ↑</button>${groups}${comparisonPairingCopyMarkup(entries,[shared.primary.id,shared.second.id])}</div>`;
 }
