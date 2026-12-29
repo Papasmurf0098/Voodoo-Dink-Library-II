@@ -1415,7 +1415,7 @@ body { background-color: var(--obsidian); }
 .service-brief-copy, .food-price-reference-copy, .pairing-shortlist-copy { margin-top: 10px; min-width: 0; }
 .pairing-shortlist-names { min-width: 0; overflow-wrap: anywhere; margin-block-start: 8px; }
 .pairing-shortlist-names p { margin: 0 0 4px; font-size: .875rem; }
-.pairing-shortlist-names ul { margin: 0 0 6px; padding-inline-start: 1.35em; line-height: 1.3; }
+.pairing-shortlist-names ul { margin: 0 0 6px; list-style: none; padding-inline-start: 0; line-height: 1.3; }
 .pairing-shortlist-names li { margin-block: 3px; }
 .pairing-shortlist-names .pairing-shortlist-profile { display: block; width: 100%; text-align: start; white-space: normal; padding-block: 8px; }
 .pairing-shortlist-strength { display: block; margin-block-start: 2px; font-size: .875em; color: var(--muted); overflow-wrap: anywhere; }
