@@ -5,7 +5,7 @@
 3. Menu: no allergen/stock claims.
 4. Offline/PDFs,44px; iPhone unverified.
 5. QA/deploy.
-[Handoff](NEXT_SESSION.md)·[Research](RESEARCH_AUDIT.md)·[Metrics](METRICS.md)·[Release notes](RELEASE_NOTES.md).
+[Handoff](NEXT_SESSION.md)·[Research](RESEARCH_AUDIT.md)·[Metrics](METRICS.md)·[Releases](RELEASE_NOTES.md).
 [499](BACKLOG_HISTORY_through-499.md);[635](BACKLOG_HISTORY_through-635.md);[710](BACKLOG_HISTORY_through-710.md);[813](BACKLOG_HISTORY_through-813.md);[899](BACKLOG_HISTORY_through-899.md)
 [916](BACKLOG_HISTORY_through-916.md)
 [929](BACKLOG_HISTORY_through-929.md)
