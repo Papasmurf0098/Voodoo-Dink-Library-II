@@ -65237,8 +65237,18 @@
           {
             "dishId": "bbq-shrimp",
             "name": "BBQ Shrimp",
-            "reason": "Malt offers an editorial link to grilled baguette; a crisp lager is a contrasting accompaniment to garlic and NOLA BBQ sauce.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The trade-reference balanced malt and crisp dry finish could echo grilled baguette and offer a contrasting direction with the garlic and NOLA BBQ sauce.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.abdraught.com/assets/pdf/BEER_BRAND_PROFILES_4-16-2024_003.pdf#page=5",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "April 2024 producer trade sheet describes gentle malt sweetness and floral hops aroma, balanced malt and mild hop bitterness palate, medium body, quick dry crisp finish.",
+              "dishFacts": "Regular BBQ Shrimp Lunch/Dinner menu lists jumbo shrimp, garlic, shallot, NOLA BBQ sauce and grilled baguette. Sauce formula, butter content, heat and portion not specified here.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact 2024 producer trade sheet, not verified venue pour. Menu and producer strength differ; no venue ABV, actual sauce heat or precise bitterness inferred. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "shrimp-po-boy",
@@ -66416,9 +66426,18 @@
           {
             "dishId": "jambalaya",
             "name": "Jambalaya",
-            "reason": "A balanced amber’s caramel and toffee character can contrast with the dish’s chicken, andouille and rice; hops may intensify spice. Editorial suggestion.",
+            "reason": "The brewery reference’s gentle caramel and toffee palate could contrast smoky andouille, tasso and tomatoes; consider hop character alongside the dish’s marked spice.",
             "sourceUrl": "https://voodoobayou.com/menu/",
-            "conditional": true
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://floridakeysbrewingco.com/kegs/",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Brewery keg listing gives gentle caramel and toffee flavor, subtle hop finish; no separate aroma/body established.",
+              "dishFacts": "Regular Jambalaya is marked spicy; menu lists shrimp, andouille, chicken, okra, white rice, peppers, tomatoes and tasso. Crawfish or crab cake are optional add-ons, not included automatically.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact Spearfish Amber brewery reference, not verified venue pour. Drink is not a spice-cooling guarantee; no measured bitterness, sweetness or heat inference. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "hanger-steak",
@@ -67173,8 +67192,18 @@
           {
             "dishId": "gumbo",
             "name": "Gumbo Ya Ya",
-            "reason": "A light, restrained malt profile leaves room for shrimp, andouille and the gumbo’s savory seasoning; this is not a claim that beer reduces chile heat.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The trade sample’s light body and balanced malt palate could accompany gumbo without a heavier texture; crisp finish offers a contrasting direction to andouille and okra.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://www.abdraught.com/assets/pdf/BEER_BRAND_PROFILES_4-16-2024_003.pdf#page=2",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "April 2024 trade sheet describes subtle sweet malt and mild fruity hops nose, balanced malt and light hop bitterness palate, light body, crisp finish.",
+              "dishFacts": "Regular Gumbo Ya Ya lists shrimp, andouille, chicken, okra and white rice, with small and large listed options. No heat, roux ingredients or actual portion inferred.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact 2024 producer trade sensory sheet. Venue menu lists 5% while U.S. producer lists 4.2%; no strength change or venue bottle confirmation. Not evidence of cooling or actual sauce heat. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -74182,8 +74211,18 @@
           {
             "dishId": "salmon-tartare",
             "name": "Salmon Tartare au Citron",
-            "reason": "Herbal notes complement parsley and capers, while lime contrasts with rich salmon and lemon crème fraîche.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The documented lime, pear and herbal direction could echo the lemon crème fraîche and parsley while contrasting the salmon and kettle chips. Confirm which recipe is currently prepared.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/verdita.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Menu and original sheet share gin, pear, aloe, lime, Carpano Bianco and Cocchi Americano. Training identifies Chareau, herb rim and pear-cube garnish; menu identifies herbs and vanilla. Expected cocktail directions only.",
+              "dishFacts": "Regular Salmon Tartare au Citron lists shallots, capers, relish, parsley, white wine vinaigrette, lemon crème fraîche and kettle chips alongside the salmon. Distinct from Creole Mustard Salmon; no precise formula or preparation guarantee.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Original training sheet and separate menu version; menu names vanilla while training names its own garnish and sources, not a composite recipe. No measured texture, finished strength, raw-food safety or dietary clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           }
         ]
       },
@@ -74534,8 +74573,18 @@
           {
             "dishId": "cajun-crab-hushpuppies",
             "name": "Cajun Crab Hushpuppies",
-            "reason": "Lemon gives a tart contrast to the beer batter and remoulade; thyme adds an herbal link to the savory crab.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The recorded lemon and citrus sherbet suggest tart contrast to the crab and crisp beer batter; thyme offers an herbal direction with remoulade. Confirm the actual build and heat.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/jameoretto-sour.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Original menu/training sources agree on Jameson, Luxardo Amaretto, Paw-Paw, citrus sherbet, lemon and thyme; training specifies smoked thyme and lemon swathe garnish. Paw-Paw producer supports botanical citrus and spice expectations.",
+              "dishFacts": "Regular Cajun Crab Hushpuppies menu lists lump crab, Cajun seasoning, remoulade and crisp beer batter. No beer identity, binder, remoulade formula, heat or cooking-medium claim.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Exact original build and menu recipe expectations; Paw-Paw producer botanical description is not proof of ingredients in the served mixture, allergen clearance or actual spice, ratio or finished strength. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "roasted-peach-salad",
@@ -74867,8 +74916,18 @@
           {
             "dishId": "holy-sunday",
             "name": "Holy Sunday",
-            "reason": "Coffee and vanilla connect with the dessert’s coffee ice cream and cookie; roast offers contrast to its sweetness.",
-            "sourceUrl": "https://voodoobayou.com/menu/"
+            "reason": "The recorded espresso and chicory suggest a roasted-coffee direction that may echo the coffee ice cream, while orange bitters contrast the warm cookie and brownie. Check the actual dessert and drink sweetness.",
+            "sourceUrl": "https://voodoobayou.com/menu/",
+            "conditional": true,
+            "editorialReview": {
+              "checkedAt": "2026-12-29",
+              "kind": "editorial-source-application",
+              "drinkSourceUrl": "https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/blob/main/assets/build-sheets/espresso-old-fashioned.pdf",
+              "foodSourceUrl": "https://voodoobayou.com/menu/",
+              "drinkFacts": "Menu and training share Pierre Ferrand Cognac, Old Forester Rye, Licor 43, chicory, espresso and orange. Training names Hoodoo Chicory Liqueur, saline, Regans Orange Bitters and Lady Creme Tea Syrup; grouped batch without full composition.",
+              "dishFacts": "Regular Holy Sunday dessert lists warm chocolate-chip cookie topped with butter-pecan, cookies-and-cream and coffee ice cream, brownie bites, beignets, rolled wafers and graham crumbs. Exact portion and composition not established.",
+              "scope": "Conditional editorial suggestion; this is not a tested pairing or venue endorsement, current availability confirmation, or dietary guarantee. Drink reference checked 2026-12-23 and reused without new retrieval. Original batch and menu recipe expectations, not finished volume, measured caffeine/ABV, actual sweetness or verified dilution. No unsupported separate vanilla palate or garnish transfer; historical ingredient labels are not allergen clearance. Actual preparation, balance and personal preference vary; confirm served reference and dish."
+            }
           },
           {
             "dishId": "date-cake",
