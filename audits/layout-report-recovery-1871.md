@@ -1,0 +1,2 @@
+# Public layout fixture report compatibility 1871
+Initial PR409 CI52595529636 failed the same existing app-shortlist-evidence-layout-1825 contract in both zones: new related geometry fields were inserted between the established shortlist evidence/action keys. Restore the original uninterrupted field order and append the new geometry-only measurements at the end; retain all measurements and do not change tests. Exact failed tests and related probe checks pass locally in both zones. Full replacement CI required before merge.
