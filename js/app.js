@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1586;
+const APP_REVISION = 1587;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -1357,6 +1357,7 @@ function bindEvents() {
     // its summary should survive an immediate reload, not just a later scroll.
     const detail=event.target;
     if(detail.isConnected&&detail===elements.profilePanel.querySelector('#profileTraining'))syncTrainingBuildJump();
+    if(detail.isConnected&&detail===elements.profilePanel.querySelector('#profileCompare')&&!detail.open){if(activeProfileCopyKind==='comparison'){++serviceBriefCopySequence;activeProfileCopyKind='';}clearProfileCopyFallback(profileCopyControls('comparison'));}
     if(detail.isConnected&&detail===elements.profilePanel.querySelector('#profileSources'))syncServiceEvidenceJump();
     if(detail.isConnected&&detail.matches?.('#profileCompare,#compareTraining,#compareConfirmation,#profileAdditionalExplore,[data-compare-pair-list]')&&detail.querySelector(':scope > summary')===document.activeElement)flushProfilePosition();
   }, true);
@@ -2700,10 +2701,10 @@ function handleClick(event) {
     if(actionTarget===document.querySelector('[data-action="offline-pdf-cancel"]')&&!actionTarget.hidden)stopOfflineOriginalPack('Stopped.');
   } else if (action === 'retry-food') {
     retryFood();
-  } else if(['copy-service-brief','copy-recorded-ingredients','copy-original-training'].includes(action)){
-    copyPublicProfileReference(actionTarget,action==='copy-original-training'?'training':action==='copy-recorded-ingredients'?'ingredients':'service');
-  } else if(['close-service-brief-copy','close-recorded-ingredient-copy','close-original-training-copy'].includes(action)){
-    const kind=action==='close-original-training-copy'?'training':action==='close-recorded-ingredient-copy'?'ingredients':'service',controls=profileCopyControls(kind),{fallback,button}=controls;
+  } else if(['copy-service-brief','copy-recorded-ingredients','copy-original-training','copy-comparison-reference'].includes(action)){
+    copyPublicProfileReference(actionTarget,action==='copy-comparison-reference'?'comparison':action==='copy-original-training'?'training':action==='copy-recorded-ingredients'?'ingredients':'service');
+  } else if(['close-service-brief-copy','close-recorded-ingredient-copy','close-original-training-copy','close-comparison-reference-copy'].includes(action)){
+    const kind=action==='close-comparison-reference-copy'?'comparison':action==='close-original-training-copy'?'training':action==='close-recorded-ingredient-copy'?'ingredients':'service',controls=profileCopyControls(kind),{fallback,button}=controls;
     if(actionTarget!==fallback?.querySelector('[data-action="'+action+'"]')||fallback.hidden||!button?.isConnected)return;
     ++serviceBriefCopySequence;clearProfileCopyFallback(controls);button.focus({preventScroll:true});
   } else if (action === 'share-profile') {
@@ -8012,7 +8013,7 @@ function renderProfile(id, { fromHistory = false, restoredRecordedIngredientStud
     // animation frame. Never replace an explicit focus in this new panel
     // with an older default landing target, including during food recovery.
     if(elements.profilePanel.contains(document.activeElement)&&document.activeElement.closest?.('#profileAdditionalExplore'))return;
-    if(['serviceBriefCopyText','recordedIngredientCopyText','originalTrainingCopyText'].includes(document.activeElement?.id)&&!document.activeElement.closest('[hidden]'))return;
+    if(['serviceBriefCopyText','recordedIngredientCopyText','originalTrainingCopyText','comparisonReferenceCopyText'].includes(document.activeElement?.id)&&!document.activeElement.closest('[hidden]'))return;
     // A fast explicit comparison action can happen before the first
     // animation frame. Never let the older landing target steal its focus
     // (or silently replace its freshly checkpointed reading position).
@@ -8826,6 +8827,9 @@ function formatServiceBriefText(entry){
   return [entry.name,flavor,qualifier,'Strength: '+strength,...formatServiceStrengthEvidenceLines(entry),'Menu scope: '+menu+(checked&&!menu.includes(checked)?' Menu checked '+checked+'.':''),
     ...formatServicePriceLines(entry),'Confirm current bottle or recipe, price and service before quoting.'+(ambiguity&&ambiguity!==summary.text?' '+ambiguity:''),'Profile reference: '+profileUrl(location.href,entry.id)].join('\n');
 }
+function formatComparisonServiceText(left,right){
+  return [left.name+' vs '+right.name,'Separate recorded service references, not a verified venue comparison or ranking.','',formatServiceBriefText(left),'','---','',formatServiceBriefText(right),'','Comparison reference: '+comparisonUrl(location.href,left.id,right.id)].join('\n');
+}
 function formatRecordedIngredientText(entry){
   const checked=entry.menu?.checkedAt;
   return [entry.name,'Recorded ingredient list (menu / training reference):',...entry.ingredients.map(line=>'• '+line),
@@ -8841,21 +8845,23 @@ function formatOriginalTrainingText(entry,sheet){
     'Original source PDF: '+new URL(sheet.href,profile).href,'Profile reference: '+profile].join('\n');
 }
 function profileCopyControls(kind){
-  const ingredient=kind==='ingredients',training=kind==='training',prefix=training?'originalTraining':ingredient?'recordedIngredient':'serviceBrief';
-  return {button:elements.profilePanel.querySelector('[data-action="'+(training?'copy-original-training':ingredient?'copy-recorded-ingredients':'copy-service-brief')+'"]'),fallback:elements.profilePanel.querySelector('#'+prefix+'CopyFallback'),label:training?'Original training reference':ingredient?'Recorded ingredients':'Service reference',ingredient,training};
+  const ingredient=kind==='ingredients',training=kind==='training',comparison=kind==='comparison',prefix=comparison?'comparisonReference':training?'originalTraining':ingredient?'recordedIngredient':'serviceBrief';
+  return {button:elements.profilePanel.querySelector('[data-action="'+(comparison?'copy-comparison-reference':training?'copy-original-training':ingredient?'copy-recorded-ingredients':'copy-service-brief')+'"]'),fallback:elements.profilePanel.querySelector('#'+prefix+'CopyFallback'),label:comparison?'Comparison references':training?'Original training reference':ingredient?'Recorded ingredients':'Service reference',ingredient,training,comparison};
 }
 function clearProfileCopyFallback({button,fallback}){
   if(fallback){fallback.hidden=true;fallback.querySelector('textarea').value='';}
   if(button)button.setAttribute('aria-expanded','false');
 }
 async function copyPublicProfileReference(actionTarget,kind){
-  const entry=state.entries.find(item=>item.id===state.selectedId),controls=profileCopyControls(kind),{button,fallback,label,ingredient,training}=controls,sheet=training&&entry?getBuildSheet(entry):null;
+  const entry=state.entries.find(item=>item.id===state.selectedId),controls=profileCopyControls(kind),{button,fallback,label,ingredient,training,comparison}=controls,sheet=training&&entry?getBuildSheet(entry):null;
+  const output=comparison?elements.profilePanel.querySelector('#compareOutput'):null,right=comparison?state.entries.find(item=>item.id===output?.dataset.compareId):null;
+  const validPair=()=>!comparison||Boolean(right&&right.id!==entry?.id&&output?.isConnected&&!output.hidden&&output.dataset.compareId===right.id);
   const visible=()=>button?.isConnected&&!button.closest('[hidden],[inert],details:not([open])');
-  if(!entry||studyRound||ingredient&&(!entry.ingredients?.length||!entry.ingredients.every(line=>typeof line==='string'&&line.trim()))||training&&(!sheet?.text||!TRAINING_REFERENCE_FIELDS.every(([key])=>Array.isArray(sheet.text[key])&&sheet.text[key].every(line=>typeof line==='string'&&line.trim())))||actionTarget!==button||!visible()||!fallback||!elements.profileLayer.classList.contains('is-open'))return;
-  const attempt=++serviceBriefCopySequence,text=training?formatOriginalTrainingText(entry,sheet):ingredient?formatRecordedIngredientText(entry):formatServiceBriefText(entry);
+  if(!entry||studyRound||!validPair()||ingredient&&(!entry.ingredients?.length||!entry.ingredients.every(line=>typeof line==='string'&&line.trim()))||training&&(!sheet?.text||!TRAINING_REFERENCE_FIELDS.every(([key])=>Array.isArray(sheet.text[key])&&sheet.text[key].every(line=>typeof line==='string'&&line.trim())))||actionTarget!==button||!visible()||!fallback||!elements.profileLayer.classList.contains('is-open'))return;
+  const attempt=++serviceBriefCopySequence,text=comparison?formatComparisonServiceText(entry,right):training?formatOriginalTrainingText(entry,sheet):ingredient?formatRecordedIngredientText(entry):formatServiceBriefText(entry);
   activeProfileCopyKind=kind;
-  const current=()=>attempt===serviceBriefCopySequence&&visible()&&state.selectedId===entry.id&&!closingProfile&&!profileBackPending&&elements.profileLayer.classList.contains('is-open');
-  for(const copyKind of ['service','ingredients','training'])clearProfileCopyFallback(profileCopyControls(copyKind));
+  const current=()=>attempt===serviceBriefCopySequence&&visible()&&validPair()&&state.selectedId===entry.id&&!closingProfile&&!profileBackPending&&elements.profileLayer.classList.contains('is-open');
+  for(const copyKind of ['service','ingredients','training','comparison'])clearProfileCopyFallback(profileCopyControls(copyKind));
   try{
     await navigator.clipboard.writeText(text);
     if(current())showToast(label+' copied');
@@ -9838,7 +9844,7 @@ function showComparison(id, {restoring=false,dishChoice,trainingOpen,confirmatio
   const directTwo=exactComparisonPairMatches(tastingQuestion,left.id,right.id)?comparisonTwoTastingStages(tastingQuestion.unit):null;
   const prepareStudy=!studyRound&&!searchTimer&&!searchComposing?comparisonStudyProspect(left,right,state,comparisonDishId(choice),locallyChosenComparisonDish(choice)):null;
   const studyMarkup=comparisonStudyButtonMarkup(prepareStudy);
-  output.innerHTML = `<div class="compare-output-heading"><h3 id="compareHeading" tabindex="-1">Drink comparison</h3><div class="compare-output-actions"><button type="button" class="text-button" data-action="share-comparison">Share comparison</button><button class="text-button" data-action="compare-clear">Clear comparison</button></div></div>
+  output.innerHTML = `<div class="compare-output-heading"><h3 id="compareHeading" tabindex="-1">Drink comparison</h3><div class="compare-output-actions"><button type="button" class="text-button" data-action="share-comparison">Share comparison</button>${!studyRound?'<button type="button" class="text-button" data-action="copy-comparison-reference" aria-controls="comparisonReferenceCopyFallback" aria-expanded="false">Copy service references</button>':''}<button class="text-button" data-action="compare-clear">Clear comparison</button></div></div>${!studyRound?'<div class="service-brief-copy" id="comparisonReferenceCopyFallback" hidden><label for="comparisonReferenceCopyText">Comparison references · select to copy</label><textarea id="comparisonReferenceCopyText" rows="6" readonly></textarea><button type="button" class="text-button" data-action="close-comparison-reference-copy">Hide text</button></div>':''}
     <div id="compareStudyPrepareSlot"${studyMarkup?'':' hidden'}>${studyMarkup}</div>
     <section id="comparePriceTastingContext" aria-labelledby="comparePriceTastingTitle" hidden></section>
     ${buildComparisonGapMarkup([left,right])}
