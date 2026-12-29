@@ -132,3 +132,4 @@ Candidate 1681
 Candidate 1682
 Candidate 1683
 Candidate 1684: all 56 Waffles sourced, 64/66 active dish collections complete; corrected Maker’s syrup scope.
+Candidate 1685: 19 individually scoped Cornbread tequilas; 20/98 Cornbread pairs now sourced.
