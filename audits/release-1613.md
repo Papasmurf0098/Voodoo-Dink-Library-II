@@ -1,0 +1,8 @@
+# Release 1613 verification · 2026-12-29 UTC
+
+- [PR366](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/366), actual main `13138ce0e93cd68cbba1a2dde95d8f57cc650f98`, tree `d803ba7e63f1de5ccee932cb7859db46df838825`, synthetic `a9818aeb5b9bdb3c4bf927dd84814869d6e6f08f`.
+- [CI52459852420](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52459852420): all eight exact logs and both gates green, 946+772+871+763=3352 tests per zone, zero fail, skip, cancel or todo. Node22 shard durations ms 295611/292579/497044/420622; Node24 301231/342887/444509/292341.
+- [Pages52461044819](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/actions/runs/52461044819) all three jobs successful. Actual Chrome revision 1610 update ready, reopen displayed 1613.
+- 320×568 CSS/200% root 32px, document width 320px. Santa Margherita vs Barone Fini Raw Oysters direct comparison showed two collapsed date-specific disclosures; opening the first left the second collapsed. Source link heights 78.375/44/78.375px. Clipboard verified two exact reasons and two source dates and links, no raw query, other dish or ranking/venue guarantee; switching to library hid dedicated copy and retained ordinary Copy notes.
+- Eagle Rare 10 Cajun Ribeye profile showed cocoa/candied almond and dry finish, regular printed bone-in 16oz, shared bourbon au jus/chili butter, almond descriptor not allergen clearance and separate heat consideration. Actual preparation/weight/heat not established.
+- Full published byte comparison unavailable; not physical iPhone, VoiceOver or offline upgrade verification. Prior [1610](release-1610.md).

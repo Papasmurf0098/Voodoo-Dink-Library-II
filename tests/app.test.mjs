@@ -665,7 +665,7 @@ test('dish-filtered result cards explain the selected pairing instead of another
     assert.ok(card);
     assert.match(card.querySelector('.catalog-card__pairing').textContent, /Garden District Ceviche/);
     assert.doesNotMatch(card.querySelector('.catalog-card__pairing').textContent, /Shakey/);
-    assert.match(card.querySelector('.catalog-card__pairing-reason').textContent, /grapefruit and citrus impressions connect aromatically/);
+    assert.match(card.querySelector('.catalog-card__pairing-reason').textContent, /Grapefruit and vanilla on the palate offer a fruit-led contrast.*citrus and agave aromas.*jalapeño and spirit heat/i);
     assert.match(card.querySelector('.catalog-card__pairing-caution').textContent, /may overpower this dish/);
     assert.match(card.querySelector('.catalog-card__pairing').textContent, /reference/i);
     ui.click('[data-filter="dish"]');
@@ -678,7 +678,7 @@ test('opening a result keeps the selected dish first in service brief and kitche
   const ui = await mount('?dish=garden-district-ceviche&q=casamigos+blanco');
   try {
     ui.click('[data-drink-id="casamigos-blanco"]');
-    assert.match(ui.$('.service-pairings').textContent, /Garden District Ceviche.*grapefruit and citrus/is);
+    assert.match(ui.$('.service-pairings').textContent, /Garden District Ceviche.*Grapefruit and vanilla on the palate.*citrus and agave aromas/is);
     assert.doesNotMatch(ui.$('.service-pairings').textContent, /Shakey/);
     const groups = ui.win.document.querySelectorAll('#profilePairings .pairing-group');
     assert.match(groups[0].textContent, /Garden District Ceviche/);
@@ -713,8 +713,11 @@ test('comparison uses the selected dish for both drinks rather than unrelated su
     ui.click('[data-compare-id="bourbon-peach-tea"]');
     const row = [...ui.win.document.querySelectorAll('.compare-row')].find(node => node.querySelector('h4').textContent.includes('Garden District Ceviche'));
     assert.ok(row);
-    const cells = row.querySelectorAll('.compare-columns p');
-    assert.match(cells[0].textContent,/grapefruit and citrus impressions/);
+    const cells = row.querySelector('.compare-columns').children;
+    assert.equal(cells.length,2);
+    assert.ok(cells[0].querySelector('details[data-pairing-evidence-dish="garden-district-ceviche"]'));
+    assert.equal(cells[1].querySelector('details[data-pairing-evidence-dish]'),null);
+    assert.match(cells[0].textContent,/Grapefruit and vanilla on the palate.*citrus and agave aromas.*jalapeño and spirit heat/i);
     assert.match(cells[0].textContent,/may overpower this dish/);
     assert.match(cells[1].textContent,/No reviewed suggestion/);
     assert.doesNotMatch(row.textContent,/Shakey|Roasted Peach Salad/);

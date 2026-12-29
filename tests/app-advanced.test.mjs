@@ -1216,7 +1216,7 @@ test('compare dish selector becomes available after a food retry without rebuild
     select.value='garden-district-ceviche';select.dispatchEvent(new ui.win.Event('change',{bubbles:true}));
     assert.match(ui.$('#comparePairingRow').textContent,/Selected dish · Garden District Ceviche/);
     assert.match(ui.$('#comparePairingRow').textContent,/Lime and fresh herbs/);
-    assert.match(ui.$('#comparePairingRow').textContent,/grapefruit and citrus/);
+    assert.match(ui.$('#comparePairingRow').textContent,/Grapefruit and vanilla on the palate.*citrus and agave aromas.*jalapeño and spirit heat/is);
     assert.equal(ui.win.location.search.includes('dish='),false);
   }finally{ui.close();}
 });
