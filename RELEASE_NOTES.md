@@ -2,9 +2,11 @@
 
 [Live](https://papasmurf0098.github.io/Voodoo-Dink-Library-II/) · [Archive index](README.md)
 
-- [PR346](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/346) · [1529](RELEASE_NOTES_HISTORY_through-1529.md):3154/zone,708 paths; exact stage study/compare.
-- [PR345](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/345) · [1519](RELEASE_NOTES_HISTORY_through-1519.md):3130/zone,708 paths; exact budget/stage recovery.
-- [PR344](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/344) · [1513](RELEASE_NOTES_HISTORY_through-1513.md):3114/zone,701 paths; direct recall, paused pairs.
+- [PR348](https://github.com/Papasmurf0098/Voodoo-Dink-Library-II/pull/348) · [1541](RELEASE_NOTES_HISTORY_through-1541.md):3191/zone,720 paths; exact answer and recall.
+
+- [1529](RELEASE_NOTES_HISTORY_through-1529.md).
+- [1519](RELEASE_NOTES_HISTORY_through-1519.md).
+- [1513](RELEASE_NOTES_HISTORY_through-1513.md).
 - [1507](RELEASE_NOTES_HISTORY_through-1507.md).
 - [1501](RELEASE_NOTES_HISTORY_through-1501.md).
 - [1494](RELEASE_NOTES_HISTORY_through-1494.md).
