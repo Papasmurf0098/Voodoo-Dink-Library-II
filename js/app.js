@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1593;
+const APP_REVISION = 1596;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -938,6 +938,8 @@ function renderShell() {
             <summary class="text-button">Paused ingredient lists</summary>
             <p>Resume an exact unchanged recorded list without changing your current search. Kept in this tab only.</p>
             <div id="pausedIngredientList" class="search-question-examples"></div>
+            <p id="pausedIngredientUnavailable" class="service-scope" role="status" hidden></p>
+            <button type="button" class="text-button" data-action="discard-unavailable-ingredient-pauses" hidden>Discard unavailable pauses</button>
           </details>
           <details id="searchQuestionHelp" class="search-question-help" hidden>
             <summary class="text-button">Search question examples</summary>
@@ -1743,6 +1745,15 @@ function handleClick(event) {
     const button=help.querySelectorAll('[data-action="search-question-group"]')[index];
     if(!Number.isInteger(index)||String(index)!==actionTarget.dataset.group||!group||actionTarget!==button||button.textContent!==group.label)return;
     const heading=help.querySelector('#searchQuestionGroup'+index+'Title');heading.focus({preventScroll:true});heading.scrollIntoView?.({block:'start',behavior:'instant'});checkpointCollectionPosition();return;
+  }
+  if(action==='discard-unavailable-ingredient-pauses'){
+    const host=document.querySelector('#pausedIngredientPractice'),button=host.querySelector('[data-action="discard-unavailable-ingredient-pauses"]');
+    if(!programReferenceChooserAllowed()||host.hidden||!host.open||actionTarget!==button||button.hidden||!button.isConnected)return;
+    const {unavailable}=pausedRecordedIngredientState();if(!unavailable.length)return;
+    for(const slot of unavailable)pausedStudyRounds.delete(slot);
+    saveStudyCheckpoints();renderPausedIngredientPractice();
+    (host.hidden?elements.resultCount:host.querySelector(':scope > summary')).focus({preventScroll:true});
+    showToast(studyCheckpointUnavailable?'Unavailable pauses cleared here; reload recovery could not be saved.':'Unavailable ingredient pauses cleared');return;
   }
   if(action==='resume-paused-ingredient-cohort'){
     const host=document.querySelector('#pausedIngredientPractice'),row=pausedRecordedIngredientOptions().find(item=>item.slot===actionTarget.dataset.slot);
@@ -5020,29 +5031,36 @@ function renderPausedMealPairPractice(){
   const markup=rows.map(row=>'<button type="button" class="text-button" data-action="open-paused-meal-pair" data-slot="'+escapeAttribute(row.slot)+'">'+escapeHtml(row.label)+'</button>').join('');
   if(list.innerHTML!==markup){list.innerHTML=markup;if(hadFocus&&rows.length&&focusSlot&&document.activeElement!==focused){const replacement=[...list.querySelectorAll('button')].find(button=>button.dataset.slot===focusSlot);(replacement||summary).focus({preventScroll:true});}}
 }
-function pausedRecordedIngredientOptions(){
-  if(!programReferenceChooserAllowed())return [];
-  const choices=[];
+function pausedRecordedIngredientState(){
+  if(!programReferenceChooserAllowed())return {rows:[],unavailable:[]};
+  const rows=[],unavailable=[];
   for(const [slot,snapshot] of [...pausedStudyRounds].reverse()){
     if(!validRecordedIngredientSnapshot(snapshot,slot)||slot===availableStudySelections['recorded-ingredients']?.key)continue;
     const pool=recordedIngredientCohortPool(slot);
-    if(!pool.length||!restoreStudyCheckpoint('recorded-ingredients',snapshot,pool,slot))continue;
+    if(!pool.length||!restoreStudyCheckpoint('recorded-ingredients',snapshot,pool,slot)){unavailable.push(slot);continue;}
     const names=pool.slice(0,2).map(entry=>entry.name).join(' / ')+(pool.length>2?' +'+(pool.length-2):'');
     const position=snapshot.index<snapshot.cards.length?(snapshot.index+1)+' of '+snapshot.cards.length:'next round';
-    choices.push({slot,pool,label:'Resume '+names+' · '+pool.length+' list'+(pool.length===1?'':'s')+' ('+position+')'});
+    rows.push({slot,pool,label:'Resume '+names+' · '+pool.length+' list'+(pool.length===1?'':'s')+' ('+position+')'});
   }
-  return choices;
+  return {rows,unavailable};
 }
+function pausedRecordedIngredientOptions(){return pausedRecordedIngredientState().rows;}
 function renderPausedIngredientPractice(){
   const host=document.querySelector('#pausedIngredientPractice'),list=document.querySelector('#pausedIngredientList');
   if(!host||!list)return;
-  const rows=pausedRecordedIngredientOptions(),focused=document.activeElement,hadFocus=host.contains(focused),focusSlot=hadFocus?focused.dataset.slot:'';
-  if(!rows.length&&hadFocus)elements.resultCount.focus({preventScroll:true});
-  host.hidden=!rows.length;if(!rows.length)host.open=false;
+  const {rows,unavailable}=pausedRecordedIngredientState(),focused=document.activeElement,hadFocus=host.contains(focused),focusSlot=hadFocus?focused.dataset.slot:'';
+  const visible=Boolean(rows.length||unavailable.length);
+  if(!visible&&hadFocus)elements.resultCount.focus({preventScroll:true});
+  host.hidden=!visible;if(!visible)host.open=false;
   const title='Paused ingredient lists ('+rows.length+')',summary=host.querySelector(':scope > summary');
   if(summary.textContent!==title)summary.textContent=title;
+  const notice=host.querySelector('#pausedIngredientUnavailable'),discard=host.querySelector('[data-action="discard-unavailable-ingredient-pauses"]');
+  const message=unavailable.length?`${unavailable.length} paused ingredient list${unavailable.length===1?' no longer matches':'s no longer match'} its recorded source. Reopen the current profiles before starting new practice.`:'';
+  if(notice.textContent!==message)notice.textContent=message;
+  if(!unavailable.length&&discard===focused&&visible)summary.focus({preventScroll:true});
+  notice.hidden=!unavailable.length;discard.hidden=!unavailable.length;
   const markup=rows.map(row=>'<button type="button" class="text-button" data-action="resume-paused-ingredient-cohort" data-slot="'+escapeAttribute(row.slot)+'">'+escapeHtml(row.label)+'</button>').join('');
-  if(list.innerHTML!==markup){list.innerHTML=markup;if(hadFocus&&rows.length&&focusSlot&&document.activeElement!==focused){const replacement=[...list.querySelectorAll('button')].find(button=>button.dataset.slot===focusSlot);(replacement||summary).focus({preventScroll:true});}}
+  if(list.innerHTML!==markup){list.innerHTML=markup;if(hadFocus&&visible&&focusSlot&&document.activeElement!==focused){const replacement=[...list.querySelectorAll('button')].find(button=>button.dataset.slot===focusSlot);(replacement||summary).focus({preventScroll:true});}}
 }
 // Study controls live in the Library shell and may be moved beside an
 // exact answer. Reuse the same attached node; a replaced shell must be looked
@@ -5413,7 +5431,7 @@ function studyActionsMarkup() {
   return `<div class="study-actions">${revealed ? '' : '<button class="button button--primary" data-action="study-reveal">Reveal answer</button>'}
     <button class="text-button" data-action="study-next">${revealed ? (index+1===cards.length?(studyRound.remaining.length||studyRound.revisit.length?'Finish round':'Finish'):'Next card') : 'Skip card'}</button>
     ${revealed?'<button class="text-button" data-action="study-mark" title="Set this card aside and continue">Review again later</button>':''}
-    ${inspectableStudyProfile()?'<button type="button" class="text-button" data-action="study-open-profile">' + (studyRound.mode==='reference'?'Inspect tasting reference':studyRound.mode==='recorded-ingredients'?'Inspect recorded ingredients':'Inspect full profile') + '</button>':''}${studyUndoMarkup()}</div>`;
+    ${inspectableStudyProfile()?'<button type="button" class="text-button" data-action="study-open-profile">' + (studyRound.mode==='reference'?'Inspect tasting reference':studyRound.mode==='recorded-ingredients'?'Inspect recorded ingredients':'Inspect full profile') + '</button>':''}</div>`;
 }
 
 function visibleStudyExamples(card){
@@ -5457,7 +5475,10 @@ function renderStudy() {
     document.querySelector('#menuSectionScope').hidden=true;
     elements.menuSectionSelect.removeAttribute('aria-describedby');
     document.querySelector('#beverageHappyHourRates').hidden=true;
-    renderStageHeader(getFiltered());
+    // Entering price practice conceals service-window clues in the header.
+    // Card navigation does not change the Library selection; any actual
+    // filter/food/storage change still gets a fresh header via renderLibrary.
+    if(!studyRound.priceHeaderPrepared){renderStageHeader(getFiltered());studyRound.priceHeaderPrepared=true;}
   }
   const guide=document.querySelector('#styleGuide');
   const styleStart=guide.querySelector('[data-action="study-start-style"]');
@@ -5486,16 +5507,16 @@ function renderStudy() {
   const comparisonReturn=activeComparisonStudyReturn();
   const backLabel=mode==='style'?'Back to style guide':'Back to results';
   const crossStudy=crossStageStudyQuery(mode);
-  const header = `<div class="study-heading"><h2 id="studyTitle">${crossStudy?'Study '+crossStageStudyLabel(crossStudy):mode === 'style' ? 'Style practice' : mode === 'build' ? 'Training builds' : mode==='build-field'?'Training · '+escapeHtml(TRAINING_FIELDS[selectedBuildStudyField()]||'source field'):mode==='recorded-ingredients'?'Recorded ingredient practice':mode === 'pairing' ? (namedPairingStudyPair()?'Named dish pairing practice':'Dish pairing practice') : mode==='table-pairing'?'Two-dish pairing practice':mode==='terms'?'Ingredient & technique terms':mode==='products'?'Ingredient product practice':mode==='price'?(priceStudyScopeKey().startsWith('program:')?'Published group rate practice':'Published menu price practice'):mode==='strength'?'Product-reference strength practice':mode==='strength-source'?'Source-matched strength practice':mode==='dish-price'?'Published dish price practice':mode==='dish-details'?(dishDetailStudyScope().startsWith('options:')?'Recorded ordering option practice':dishDetailStudyScope()==='program:you-pick-2'?'Recorded combination choice practice':'Recorded dish detail practice'):mode==='reference'?('Additional tasting practice'+(referencePracticeStage()!==ADDITIONAL_TASTING_SCOPE?' · '+escapeHtml(referencePracticeStage().slice('Additional '.length)):'')):primaryStudyStage()?'Study '+primaryStudyStage().toLowerCase():'Study selection'}</h2><div class="study-return-actions"><button class="text-button" data-action="study-exit"${unfinished?' title="Keep this practice in the current tab only"':''}>${unfinished?'Pause &amp; '+(mode==='style'?'return to guide':'browse results'):backLabel}</button>${unfinished?'<button class="text-button" data-action="study-end">End practice</button>':''}${comparisonReturn?`<button type="button" class="text-button" data-action="study-return-comparison">${unfinished?'Pause &amp; return to comparison':'Return to comparison'}</button>`:''}</div></div>${studyCheckpointUnavailable?'<p class="study-recovery-note" role="status">Reload recovery unavailable. You can still pause while this page stays open.</p>':''}`;
+  const header = `<div class="study-heading"><h2 id="studyTitle">${crossStudy?'Study '+crossStageStudyLabel(crossStudy):mode === 'style' ? 'Style practice' : mode === 'build' ? 'Training builds' : mode==='build-field'?'Training · '+escapeHtml(TRAINING_FIELDS[selectedBuildStudyField()]||'source field'):mode==='recorded-ingredients'?'Recorded ingredient practice':mode === 'pairing' ? (namedPairingStudyPair()?'Named dish pairing practice':'Dish pairing practice') : mode==='table-pairing'?'Two-dish pairing practice':mode==='terms'?'Ingredient & technique terms':mode==='products'?'Ingredient product practice':mode==='price'?(priceStudyScopeKey().startsWith('program:')?'Published group rate practice':'Published menu price practice'):mode==='strength'?'Product-reference strength practice':mode==='strength-source'?'Source-matched strength practice':mode==='dish-price'?'Published dish price practice':mode==='dish-details'?(dishDetailStudyScope().startsWith('options:')?'Recorded ordering option practice':dishDetailStudyScope()==='program:you-pick-2'?'Recorded combination choice practice':'Recorded dish detail practice'):mode==='reference'?('Additional tasting practice'+(referencePracticeStage()!==ADDITIONAL_TASTING_SCOPE?' · '+escapeHtml(referencePracticeStage().slice('Additional '.length)):'')):primaryStudyStage()?'Study '+primaryStudyStage().toLowerCase():'Study selection'}</h2><div class="study-return-actions"><button class="text-button" data-action="study-exit"${unfinished?' title="Keep this practice in the current tab only"':''}>${unfinished?'Pause &amp; '+(mode==='style'?'return to guide':'browse results'):backLabel}</button>${unfinished?'<button class="text-button" data-action="study-end">End practice</button>':''}${studyUndoMarkup()}${comparisonReturn?`<button type="button" class="text-button" data-action="study-return-comparison">${unfinished?'Pause &amp; return to comparison':'Return to comparison'}</button>`:''}</div></div>${studyCheckpointUnavailable?'<p class="study-recovery-note" role="status">Reload recovery unavailable. You can still pause while this page stays open.</p>':''}`;
   if (!entry) {
     const count=studyRound.revisit.length,remaining=studyRound.remaining.length;
     const reviewLabel=count>STUDY_STEP?`Review ${STUDY_STEP} of ${count} cards`:`Review ${count} card${count===1?'':'s'} again`;
     const nextLabel=`Next ${Math.min(remaining,STUDY_STEP)} new card${remaining===1?'':'s'}`;
     panel.innerHTML = `${header}<h3 id="studyQuestion" tabindex="-1">Round complete</h3>
       <p>Reviewed or skipped ${cards.length} card${cards.length===1?'':'s'}. ${remaining?`${remaining} new card${remaining===1?'':'s'} remaining in this selection.`:'No new cards remaining in this session.'} ${count?`${count} set aside for optional review.`:''}</p>
-      ${remaining||count||canUndoStudyAdvance()?`<div class="study-actions">
+      ${remaining||count?`<div class="study-actions">
         ${remaining?`<button class="button button--primary" data-action="study-continue">${nextLabel}</button>`:''}
-        ${count?`<button class="${remaining?'text-button':'button button--primary'}" data-action="study-repeat">${reviewLabel}</button>`:''}${studyUndoMarkup()}</div>`:''}`;
+        ${count?`<button class="${remaining?'text-button':'button button--primary'}" data-action="study-repeat">${reviewLabel}</button>`:''}</div>`:''}`;
     return;
   }
   if(mode==='dish-details'){
