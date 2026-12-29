@@ -1416,3 +1416,12 @@ body { background-color: var(--obsidian); }
 /* The hero flavor jump lands on the qualified reading group, not tall service chrome. */
 #profileServiceTaste:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 #profileServiceTasteScope { margin: 3px 0 6px; }
+
+/* Keep long original-source lines readable at enlarged phone text. Reclaim
+   default list indent and margins, not text size or source qualification. */
+@media (max-width: 540px) {
+  #studyAnswer { margin-top: .5rem; padding-block: .5rem; }
+  #studyAnswer > ul:not(.study-price-rows):not(.source-links) { list-style-position: inside; padding-inline-start: 0; margin-block: .5rem; }
+  #studyAnswer > ul:not(.study-price-rows):not(.source-links) > li + li { margin-top: .25rem; }
+  #studyAnswer > .service-scope { margin-block: .5rem; }
+}
