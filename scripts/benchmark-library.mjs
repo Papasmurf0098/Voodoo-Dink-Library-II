@@ -11,7 +11,7 @@ const ref = process.argv.includes('--ref') ? process.argv[process.argv.indexOf('
 const source=(ref ? execFileSync('git',['show',ref+':js/app.js'],{cwd:fileURLToPath(root),encoding:'utf8'}) : readFileSync(new URL('js/app.js',root),'utf8'))
   .replace(/from '\.\/([^']+)'/g,(_,path)=>`from '${new URL('js/'+path,root).href}'`)
   .replace(/function getFiltered\(([^)]*)\) \{/, 'function getFiltered($1) { globalThis.bench.filterCalls++; const _t=globalThis.bench.now(); try {')
-  .replace(/(return sortCatalog\(filtered, state\.sort, (?:state\.query|activeRegularDrinkPriceQuery\(\)(?:\|\|activeMenuAvailabilityQuery\(\))?\?'':state\.query)(?:, \{trainingOnly:state\.trainingOnly(?:,tastingOnly:state\.tastingOnly(?:,tastingStage:state\.tastingStage)?)?\})?\);)\n}/, '$1\n} finally { globalThis.bench.filterMs += globalThis.bench.now()-_t; }}')
+  .replace(/(return sortCatalog\(filtered, state\.sort, (?:state\.query|activeRegularDrinkPriceQuery\(\)(?:\|\|activeRecordedIngredientPhraseQuery\(\))?(?:\|\|activeMenuAvailabilityQuery\(\))?\?'':state\.query)(?:, \{trainingOnly:state\.trainingOnly(?:,tastingOnly:state\.tastingOnly(?:,tastingStage:state\.tastingStage)?)?\})?\);)\n}/, '$1\n} finally { globalThis.bench.filterMs += globalThis.bench.now()-_t; }}')
   .replace('const button=document.querySelector(`[data-action="${action}"]`);','globalThis.bench.labelLookups++; const button=document.querySelector(`[data-action="${action}"]`);')
   .replace('function studyEvidence(entry) {','function studyEvidence(entry) { globalThis.bench.studyCalls++;')
   .replace('const { current, unmatched } = partitionSources(entry.research);','globalThis.bench.studyPartitions++; const { current, unmatched } = partitionSources(entry.research);');
