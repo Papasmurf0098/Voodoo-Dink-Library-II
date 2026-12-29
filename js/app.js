@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1861;
+const APP_REVISION = 1862;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -15399,8 +15399,8 @@ function updateConnectionStatus() {
 // recovery. Keep existing pairing nodes (including open evidence) and reader
 // position; rebuild the previously unscoped related rail from the same data.
 function recoverRequestedProfileReader(entry,active){
-  const panel=elements.profilePanel,context=relatedPairingCheckpoint(entry),request=shortlistProfilePairing(entry),section=panel.querySelector('#profilePairings'),grid=section?.querySelector('.pairing-grid');
-  if(!grid||(!context&&!request)||section.querySelector('#profileRelatedPairingScope')||request&&section.querySelector('.pairing-shortlist-request-label'))return active;
+  const panel=elements.profilePanel,context=relatedPairingCheckpoint(entry),request=shortlistProfilePairing(entry),gap=requestedStrengthGapScope(entry),section=panel.querySelector('#profilePairings'),grid=section?.querySelector('.pairing-grid');
+  if(!grid||(!context&&!request&&!gap)||section.querySelector('#profileRelatedPairingScope')||(request||gap)&&section.querySelector('.pairing-shortlist-request-label'))return active;
   const template=document.createElement('template');template.innerHTML=pairingsMarkup(entry);
   const note=template.content.querySelector('#profileRelatedPairingScope'),compare=template.content.querySelector('[data-action="compare-previous-related"]');
   if(context&&(!note||!compare))return active;
@@ -15421,11 +15421,23 @@ function recoverRequestedProfileReader(entry,active){
       const dest=group.querySelector('.pairing-editorial-evidence');
       if(extras.length){if(dest)dest.after(...extras);else group.querySelector('.service-brief-copy,.pairing-explore')?.before(...extras);group.classList.add('pairing-group--requested-evidence');}
       if(notice)group.classList.add('pairing-group--requested-evidence');
+    }
+    if(gap&&replacement){
+      const warning=replacement.querySelector('[data-pairing-strength-gap]');
+      if(warning&&!group.querySelector('[data-pairing-strength-gap]'))(group.querySelector('[data-action="jump-requested-pairing"]')||group.querySelector('h3'))?.after(warning);
+    }
+    if((request||gap)&&replacement){
       const copy=pairingCopyControls(group).button,expected=pairingCopyControls(replacement).button;
       if(copy&&expected){copy.textContent=expected.textContent;copy.setAttribute('aria-label',expected.getAttribute('aria-label'));}
     }
   }
   for(const group of [...requested].reverse())grid.prepend(group);
+  if(gap){
+    const strength=panel.querySelector('#profileServiceStrength');
+    if(strength&&!strength.querySelector('[data-strength-gap-scope]')){
+      const note=document.createElement('small');note.dataset.strengthGapScope='';note.className='service-scope';note.textContent=gap;strength.querySelector('h3')?.after(note);
+    }
+  }
   if(request){
     const phrase=profileIngredientPhraseContext(entry,request),ingredients=panel.querySelector('#profileIngredients');
     if(phrase&&ingredients&&panel.querySelector('#'+phrase.anchor)){
