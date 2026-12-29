@@ -717,7 +717,7 @@ body { background-color: var(--obsidian); }
 .catalog-card__pairing-caution ul { color: var(--muted); padding-inline-start: 1.15rem; margin: 4px 0 0; }
 .catalog-card__pairing-caution li + li { margin-top: 4px; }
 .pairing-group--selected { border-color: var(--gold); }
-.pairing-selected-label { display: block; font-size: .75rem; color: var(--gold); margin-bottom: 6px; }
+.pairing-selected-label, .pairing-shortlist-request-label { display: block; font-size: .75rem; color: var(--gold); margin-bottom: 6px; }
 
 .command-search kbd[hidden] { display: none; }
 .filter-group--keyboard .switch-row { white-space: normal; min-height: 44px; }
@@ -1413,11 +1413,12 @@ body { background-color: var(--obsidian); }
 .profile-service-jump { min-height: 44px; max-width: 100%; text-align: left; margin-bottom: 8px; overflow-wrap: anywhere; }
 
 .service-brief-copy, .food-price-reference-copy, .pairing-shortlist-copy { margin-top: 10px; min-width: 0; }
-.pairing-shortlist-names { min-width: 0; overflow-wrap: anywhere; }
+.pairing-shortlist-names { min-width: 0; overflow-wrap: anywhere; margin-block-start: 8px; }
 .pairing-shortlist-names p { margin: 0 0 4px; font-size: .875rem; }
 .pairing-shortlist-names ul { margin: 0 0 6px; padding-inline-start: 1.35em; line-height: 1.3; }
 .pairing-shortlist-names li { margin-block: 3px; }
 .pairing-shortlist-names .pairing-shortlist-profile { display: block; width: 100%; text-align: start; white-space: normal; padding-block: 8px; }
+.pairing-shortlist-strength { display: block; margin-block-start: 2px; font-size: .875em; color: var(--muted); overflow-wrap: anywhere; }
 #dishScopedPriceCopyHome:not([hidden]) { margin-block-end: 8px; }
 .service-brief-copy button, .food-price-reference-copy button, .pairing-shortlist-copy button { min-height: 44px; overflow-wrap: anywhere; max-width: 100%; }
 #serviceBriefCopyFallback, #recordedIngredientCopyFallback, #originalTrainingCopyFallback, #comparisonReferenceCopyFallback, .pairing-copy-fallback, #dishNamedPriceCopyFallback, #pairingShortlistCopyFallback { padding: 8px 0; }
