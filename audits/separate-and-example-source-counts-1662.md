@@ -1,0 +1,5 @@
+# Source coverage at separate-options and example entry points
+
+- When no shared match exists, each separate-dish group now shows its own exact individual source count over the full matching group, not merely the visible alphabetical preview. A name filter recalculates each independently; zero matches hide the note, and pending global text hides stale counts. No new filters, sources, recommendations, ranking or route state.
+- Ordinary example disclosure labels distinguish five reviewed examples with no individual notes, mixed examples with the exact sourced count, and all five sourced examples. The underlying selection is unchanged, including focused search/stage workflows.
+- Synthetic browser DOM regression: Raw Oysters/Cajun Ribeye wine groups had 3/3 and 0/12 respectively, pagination preserved totals, Barone name search 1/1 against first dish and no count on empty second. Three synthetic roast-chicken source scenarios: 5/5, 0/5, 1/5. Source details and focus preserved by existing tests. No physical device or actual live layout measurement until release.

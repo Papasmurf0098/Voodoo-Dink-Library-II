@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1661;
+const APP_REVISION = 1662;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -1151,6 +1151,9 @@ function currentLibraryControl(target,key) {
 function hidePendingSearchReferenceActions(){
   const dishSourceCount=document.querySelector('#dishItemSourceCount');if(dishSourceCount)dishSourceCount.hidden=true;
   const tableSourceCount=document.querySelector('#tableItemSourceCount');tableSourceCount.hidden=true;tableSourceCount.textContent='';
+  for(const count of document.querySelectorAll('.table-separate-source-count'))count.hidden=true;
+  const exampleSummary=document.querySelector('#dishExamples > summary');
+  if(exampleSummary)exampleSummary.textContent='Browse reviewed examples';
   renderPairingShortlistCopy(null);
   suspendPendingCandidateChecklist();
   document.querySelector('#drinkAvailabilityLookupScope').hidden=true;
@@ -6680,7 +6683,13 @@ function renderSeparateTableOptions(primary,second,hasShared){
     const id='tableSeparateStrength'+index+'-'+entry.id;
     return {id,markup:`<p id="${escapeAttribute(id)}" class="table-pairing-strength table-separate-strength"><strong>${escapeHtml(formatStrength(entry.strength)||'Not published')}</strong> · ${escapeHtml(selectionStrengthLabel(entry))}${strengthConflictBadge(entry)}${selectionStrengthEvidenceMarkup(entry)}</p>`};
   };
-  const markup=groupNav(true)+dishes.map((dish,index)=>`<section data-separate-dish="${escapeAttribute(dish.id)}" aria-labelledby="tableSeparateDish${index}"><h3 id="tableSeparateDish${index}" tabindex="-1">${escapeHtml(dish.name)} (${query?filtered[index].length+' of '+groups[index].length+' matching':groups[index].length})</h3>${index===1?groupNav(false):''}${shown[index].length<filtered[index].length?'<p>First '+shown[index].length+' alphabetically; not a ranking.</p>':''}${!groups[index].length?'<p>No reviewed menu-listed suggestion in this selection.</p>':!filtered[index].length?'<p>No separate option matches this name search.</p>':''}<ul>${shown[index].map(({entry,pair})=>{const price=priceMarkup(entry,index),numeric=numericMarkup(entry,index),describedBy=[price.describedBy,numeric.id].filter(Boolean).join(' ');return `<li data-separate-drink="${escapeAttribute(entry.id)}"><button type="button" class="text-button table-separate-open" data-drink-id="${escapeAttribute(entry.id)}" data-separate-dish="${escapeAttribute(dish.id)}" data-table-primary="${escapeAttribute(primary.id)}" data-table-secondary="${escapeAttribute(second.id)}" aria-label="Open ${escapeAttribute(entry.name)} for ${escapeAttribute(dish.name)}"${describedBy?' aria-describedby="'+escapeAttribute(describedBy)+'"':''}><strong>${escapeHtml(entry.name)}</strong> ↗</button>${numeric.markup}${price.markup}${priceReturnMarkup(entry,dish)}${selection.budget?.ingredientWords?ingredientCardMarkup(entry,ingredientEvidenceQuery(selection.budget)):selection.phrase?ingredientCardMarkup(entry,ingredientEvidenceQuery(selection.phrase)):''}${selection.numeric?.stage||selection.tasting||selection.cross||selection.budget?.tastingStage?pairingSelectionEvidenceMarkup(entry):''}${selection.legacy?'':separateTablePalateMarkup(entry)}${reasonMarkup(entry,pair,dish)}${separateTableGuidance(entry,pair,selection).map(note=>`<small>${escapeHtml(note)}</small>`).join('')}</li>`;}).join('')}</ul>${moreMarkup(dish,index)}</section>`).join('');
+  // Counts describe the entire filtered dish group, not just its visible
+  // alphabetical preview or a source for the same drink on another dish.
+  const sourceCountMarkup=index=>{
+    const matches=filtered[index],label='Individual sources: '+matches.filter(row=>row.pair.editorialReview).length+' of '+matches.length+' matches.';
+    return '<p class="table-pairing-note table-separate-source-count" data-source-matches="'+matches.length+'"'+(!matches.length?' hidden':'')+'>'+escapeHtml(label)+'</p>';
+  };
+  const markup=groupNav(true)+dishes.map((dish,index)=>`<section data-separate-dish="${escapeAttribute(dish.id)}" aria-labelledby="tableSeparateDish${index}"><h3 id="tableSeparateDish${index}" tabindex="-1">${escapeHtml(dish.name)} (${query?filtered[index].length+' of '+groups[index].length+' matching':groups[index].length})</h3>${index===1?groupNav(false):''}${sourceCountMarkup(index)}${shown[index].length<filtered[index].length?'<p>First '+shown[index].length+' alphabetically; not a ranking.</p>':''}${!groups[index].length?'<p>No reviewed menu-listed suggestion in this selection.</p>':!filtered[index].length?'<p>No separate option matches this name search.</p>':''}<ul>${shown[index].map(({entry,pair})=>{const price=priceMarkup(entry,index),numeric=numericMarkup(entry,index),describedBy=[price.describedBy,numeric.id].filter(Boolean).join(' ');return `<li data-separate-drink="${escapeAttribute(entry.id)}"><button type="button" class="text-button table-separate-open" data-drink-id="${escapeAttribute(entry.id)}" data-separate-dish="${escapeAttribute(dish.id)}" data-table-primary="${escapeAttribute(primary.id)}" data-table-secondary="${escapeAttribute(second.id)}" aria-label="Open ${escapeAttribute(entry.name)} for ${escapeAttribute(dish.name)}"${describedBy?' aria-describedby="'+escapeAttribute(describedBy)+'"':''}><strong>${escapeHtml(entry.name)}</strong> ↗</button>${numeric.markup}${price.markup}${priceReturnMarkup(entry,dish)}${selection.budget?.ingredientWords?ingredientCardMarkup(entry,ingredientEvidenceQuery(selection.budget)):selection.phrase?ingredientCardMarkup(entry,ingredientEvidenceQuery(selection.phrase)):''}${selection.numeric?.stage||selection.tasting||selection.cross||selection.budget?.tastingStage?pairingSelectionEvidenceMarkup(entry):''}${selection.legacy?'':separateTablePalateMarkup(entry)}${reasonMarkup(entry,pair,dish)}${separateTableGuidance(entry,pair,selection).map(note=>`<small>${escapeHtml(note)}</small>`).join('')}</li>`;}).join('')}</ul>${moreMarkup(dish,index)}</section>`).join('');
   // Compare canonical markup instead of serialized browser HTML. Native
   // disclosure state is restored only for the exact current preview.
   if(!samePreview||renderedSeparateOptionsMarkup!==markup){
@@ -6716,6 +6725,7 @@ function renderSeparateTableOptions(primary,second,hasShared){
       target?.focus({preventScroll:true});
     }
   }
+  for(const count of content.querySelectorAll('.table-separate-source-count'))count.hidden=!Number(count.dataset.sourceMatches)||Boolean(searchTimer||searchComposing);
   detail.hidden=false;
   refreshSeparateFirstPriceJump(prospect,scanScope);
 }
@@ -7576,7 +7586,8 @@ function renderDishExamples(results) {
   if (!sameDish || !available) details.open = false;
   renderedDishExamplesId = state.dish;
   const summary = details.querySelector('summary');
-  const headline = `Browse ${picks.length} reviewed examples`;
+  const sourced=picks.filter(row=>row.pair.editorialReview).length;
+  const headline=searchTimer||searchComposing?'Browse reviewed examples':sourced===0?`Browse ${picks.length} reviewed examples`:sourced===picks.length?`Browse ${picks.length} sourced examples`:`Browse ${picks.length} examples · ${sourced} sourced`;
   if (summary.textContent !== headline) summary.textContent = headline;
   const markup = available ? picks.map(({entry,pair,style})=>{
     const nav=pairingReasonNavigation(entry,{id:state.dish,name:pair.name});
