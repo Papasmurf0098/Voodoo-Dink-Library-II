@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1751;
+const APP_REVISION = 1752;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -3622,8 +3622,8 @@ function renderLibrary() {
   const focusKey = ['family', 'category', 'scope', 'density'].find((key) => focused?.dataset?.[key]);
   const activeFilter = elements.activeFilters.contains(focused) && focused?.dataset?.filter;
   const emptyAction = elements.catalogDeck.contains(focused) && focused?.closest('.empty-state') && focused?.dataset?.action;
-  const cardKey = elements.catalogDeck.contains(focused) ? ['drinkId', 'favoriteId'].find(key => focused?.dataset?.[key]) : null;
-  const cardAttribute = cardKey === 'drinkId' ? 'data-drink-id' : 'data-favorite-id';
+  const cardKey = elements.catalogDeck.contains(focused) ? ['drinkId', 'favoriteId', 'labelCheckId'].find(key => focused?.dataset?.[key]) : null;
+  const cardAttribute = cardKey === 'drinkId' ? 'data-drink-id' : cardKey === 'labelCheckId' ? 'data-label-check-id' : 'data-favorite-id';
   const oldCardControls = cardKey ? [...elements.catalogDeck.querySelectorAll(`[${cardAttribute}]`)] : [];
   const cardIndex = oldCardControls.indexOf(focused);
   document.body.dataset.family = state.selectedId ? state.entries.find((entry) => entry.id === state.selectedId)?.family : state.family;
@@ -3707,8 +3707,10 @@ function renderLibrary() {
     elements.resultCount.focus({preventScroll:true});
   } else if (cardKey && !focused.isConnected && !state.selectedId && !elements.catalogDeck.hidden) {
     const controls = [...elements.catalogDeck.querySelectorAll(`[${cardAttribute}]`)];
+    // An externally removed label-check card must not focus an unrelated
+    // save/remove action. The exact control or the stable result count is safe.
     const target = controls.find(node => node.dataset[cardKey] === focused.dataset[cardKey])
-      || controls[Math.max(0, Math.min(cardIndex, controls.length - 1))] || elements.resultCount;
+      || (cardKey !== 'labelCheckId' ? controls[Math.max(0, Math.min(cardIndex, controls.length - 1))] : null) || elements.resultCount;
     target.focus({ preventScroll: true });
   }
   return results;
