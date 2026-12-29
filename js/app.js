@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1766;
+const APP_REVISION = 1767;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -6063,7 +6063,13 @@ function regularDishRecheckText(dish,{field='both',meal=''}={}){
 }
 function regularDishRecheckMarkup(dish,scope){
   const text=regularDishRecheckText(dish,scope);
-  return text?`<small class="dish-regular-recheck">${escapeHtml(text)}</small>`:'';
+  if(!text)return '';
+  // Preserve the full printed-reference wording in copies; the selected
+  // menu already labels the regular published price and original date.
+  // Its combined visual cue should remain compact even with enlarged text.
+  const label=(!scope?.field||scope.field==='both')&&!scope?.meal
+    ?`Lunch/Dinner menu rechecked ${getRegularDishRecheck(dish).checkedAt} · wording + prices unchanged`:text;
+  return `<small class="dish-regular-recheck">${escapeHtml(label)}</small>`;
 }
 function dishMenuContextMarkup(dish) {
   if(!dish||dish.status==='not-found')return '';

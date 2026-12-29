@@ -1,0 +1,5 @@
+# Compact visible recheck in existing selected dish context · 1767
+
+Actual published1762 CSS320×568/200% root text Ceviche recheck note was 199px client and scroll width, height282px, no horizontal overflow. Keep the same exact regular Lunch/Dinner scope, check date and unchanged wording/price cue, with a 67-character combined visible label rather than 82 (18.3% fewer characters), line height 1.4 consistent with nearby small text, no font-size reduction or clipped/fixed height. Full printed-reference payload and exact per-meal cues remain unchanged. Three prior exact visible-label tests were updated for intentional wording only, retaining all separate copy, source date, stale-scope and zero-personal-data assertions. Initial compact-label test failed before change; 18 related tests per zone passed. Height benefit remains a hypothesis until same-width actual public browser measurement; no user speed or physical device result inferred.
+
+237 archive and guide tests per America/New_York and UTC passed after exact verified1762 handoff archival.
