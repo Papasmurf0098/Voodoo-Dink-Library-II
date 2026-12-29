@@ -18,16 +18,28 @@ jobs:
         include:
           - node: '22'
             timezone: America/New_York
-            shard: '1/2'
+            shard: '1/4'
           - node: '22'
             timezone: America/New_York
-            shard: '2/2'
+            shard: '2/4'
+          - node: '22'
+            timezone: America/New_York
+            shard: '3/4'
+          - node: '22'
+            timezone: America/New_York
+            shard: '4/4'
           - node: '24'
             timezone: UTC
-            shard: '1/2'
+            shard: '1/4'
           - node: '24'
             timezone: UTC
-            shard: '2/2'
+            shard: '2/4'
+          - node: '24'
+            timezone: UTC
+            shard: '3/4'
+          - node: '24'
+            timezone: UTC
+            shard: '4/4'
     env:
       TZ: ${{ matrix.timezone }}
       VOODOO_TEST_SHARD: ${{ matrix.shard }}
