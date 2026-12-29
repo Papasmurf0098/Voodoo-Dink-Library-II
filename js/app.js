@@ -55,7 +55,7 @@ import {
 } from './storage.js';
 
 // Increment for each meaningful published runtime revision; the worker hash generator reads this literal.
-const APP_REVISION = 1843;
+const APP_REVISION = 1844;
 const TABLE_WORD_STAGE_GROUPS=Object.freeze([TASTING_STAGES,Object.freeze(['Additional palate / texture','Additional aroma','Additional finish'])]);
 const TABLE_STAGE_OPTIONS=Object.freeze(TABLE_WORD_STAGE_GROUPS.flat());
 function tableStageActionId(stage){return 'tableStrengthStage'+String(stage||'').split(/[^a-zA-Z]+/).filter(Boolean).map(word=>word[0].toUpperCase()+word.slice(1)).join('');}
@@ -9432,7 +9432,7 @@ function requestedPairingCopyEvidence(entry,pair){
   if(spec&&tasting?.length)rows.push(pairingShortlistTastingLabel(spec),...((rate||numeric?.valid)?['Separate recorded '+(rate?'price':'strength')+' and tasting references, not necessarily from the same reviewed sample or venue bottle.']:[]),...tasting);
   return rows.length?['Requested pairing evidence:',...rows]:[];
 }
-function directPairingCopyText(entry,pair){return formatPairingReferenceText(entry,pair,{requestedEvidence:requestedPairingCopyEvidence(entry,pair)});}
+function directPairingCopyText(entry,pair){return formatPairingReferenceText(entry,pair,{requestedEvidence:[...formatBeverageMenuScopeLines(entry),...requestedPairingCopyEvidence(entry,pair)]});}
 async function copyPublicPairingReference(actionTarget){
   const group=actionTarget.closest('#profilePairings [data-pairing-dish]'),controls=pairingCopyControls(group),{button,fallback}=controls;
   const entry=state.entries.find(item=>item.id===state.selectedId),dishId=group?.dataset.pairingDish,pair=entry?.pairings?.restaurant?.find(item=>item.dishId===dishId);
@@ -13668,7 +13668,7 @@ function pairingShortlistCopyText(target){
     const ingredientTerms=phrase?(phrase.ingredientPhraseGroups||[phrase.ingredientWords]):recordedWords?recordedWords.ingredientWords.split(' '):[],ingredientLines=ingredientTerms.map(words=>recordedIngredientPhraseLines(entry,words)),ingredientSource=ingredientScope?safeUrl(entry.menu?.sourceUrl):'';
     if(ingredientScope&&(!ingredientSource||!ingredientLines.length||ingredientLines.some(lines=>!lines.length)))return '';
     const tastingEvidence=pairingShortlistTastingEvidence(entry,tasting),strengthEvidence=pairingShortlistStrengthEvidence(entry,numeric);if(tasting&&!tastingEvidence||numeric&&!strengthEvidence)return '';
-    blocks.push(['',entry.name,...formatMenuNoticeLines(entry),...(plain?['Menu-listed reference; confirm current availability and price.']:[
+    blocks.push(['',entry.name,...formatMenuNoticeLines(entry),...formatBeverageMenuScopeLines(entry),...(plain?[]:[
       'Recorded regular price: '+rate.rate+(quote.unit?'':' (unit not stated)')+' · '+(rate.section==='brunch'?'Brunch · ':'')+rate.heading+(rate.window?' · '+rate.window:'')+' · checked '+rate.checkedAt,
       'Price source: '+priceSource]),...(ingredientScope?[...[...new Set(ingredientLines.flat())].map(line=>'Recorded catalog ingredient line: '+line),'Ingredient menu reference: '+ingredientSource+(entry.menu?.checkedAt?' · listing checked '+entry.menu.checkedAt:'')]:[]),...(strengthEvidence||[]),...(tastingEvidence||[])]);
     for(const {dish,pair} of pairs){
